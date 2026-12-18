@@ -1,0 +1,5935 @@
+{
+ "schema": "ch60-evidence/1",
+ "version": "ch60-evidence-1",
+ "at": "2026-12-18T12:57:14.504Z",
+ "branch": "freebuff/chamber-determinism-containment-1218",
+ "base": "135c84777994b060a2e51c68f2e19742046fa5dc",
+ "productionBase": "f6e3bb8d64098a07c463a36106e19dc60b63e0dd",
+ "productionSrcTree": "d3a92a4b0d84630bd1d81037a2a49362a0e60d4c",
+ "owner": "fb2-chamber-determinism-containment-1218",
+ "preregistration": "docs/ch60/PREREGISTRATION.md",
+ "jobs": {
+  "new": [
+   {
+    "id": "N60-1",
+    "strategy": "legislator",
+    "st": "PA",
+    "pt": "D",
+    "sd": 610101,
+    "q": 32
+   },
+   {
+    "id": "N60-2",
+    "strategy": "ascender",
+    "st": "WI",
+    "pt": "R",
+    "sd": 610203,
+    "q": 32
+   },
+   {
+    "id": "N60-3",
+    "strategy": "climber",
+    "st": "AZ",
+    "pt": "D",
+    "sd": 610307,
+    "q": 32
+   },
+   {
+    "id": "N60-4",
+    "strategy": "networker",
+    "st": "TX",
+    "pt": "D",
+    "sd": 610517,
+    "q": 32
+   }
+  ],
+  "bridge": [
+   {
+    "id": "H49-1",
+    "strategy": "networker",
+    "st": "WA",
+    "pt": "D",
+    "sd": 512301,
+    "q": 32
+   }
+  ],
+  "brain": [
+   {
+    "id": "H49-3",
+    "strategy": "ascender",
+    "st": "MI",
+    "pt": "D",
+    "sd": 812307,
+    "q": 32
+   }
+  ]
+ },
+ "containment": {
+  "schema": "ch60-containment/1",
+  "at": "2026-12-18T12:51:11.412Z",
+  "checks": 12,
+  "failures": [],
+  "raw": "docs/ch60/raw/containment.json"
+ },
+ "provenance": {
+  "reproLog": "docs/ch60/raw/logs/repro-343-provenance.log",
+  "containedLog": "docs/ch60/raw/logs/contained-329-provenance.log",
+  "summary": "Four #343 provenance failures reproduced; restored exact #329 passes unchanged 19/19."
+ },
+ "controls": {
+  "schema": "ch60-controls/1",
+  "at": "2026-12-18T12:37:24.742Z",
+  "checks": 17,
+  "failures": [],
+  "raw": "docs/ch60/raw/controls.json"
+ },
+ "directMatrix": {
+  "schema": "ch60-direct-matrix/1",
+  "at": "2026-12-18T12:11:54.605Z",
+  "runs": 36,
+  "failures": [],
+  "bridgeComparison": {
+   "pass": true,
+   "refSource": "docs/ch49/raw/compact.json candidate/H49-1/node26-direct.json",
+   "harness": "CH60_NO_PLIB=1 matches CH49 Node harness (no portrait catalog); historical receipt had no G.pf",
+   "traceDiffs": [],
+   "summaryDiffs": [],
+   "traceHash": "056e596e397f0b56ab2cd5b10a87ec5b1da62d2e1696b53bd7989f02c0042984",
+   "summary": {
+    "q": 32,
+    "held": 1,
+    "age": 49,
+    "cash": 26,
+    "off": 4,
+    "run": "seat",
+    "en": {
+     "yr": 2034,
+     "k": "seat"
+    },
+    "obs": 0,
+    "elections": 4,
+    "won": 4,
+    "lost": 0,
+    "wonOffices": [
+     "seat",
+     "seat",
+     "ush",
+     "seat"
+    ],
+    "lostOffices": [],
+    "first": {
+     "State House": 1,
+     "U.S. House": 23
+    },
+    "bills": {
+     "filed": 11,
+     "enacted": 0,
+     "died": 0,
+     "tried": 11
+    },
+    "funnelKeys": 5,
+    "errors": 0,
+    "errs": []
+   },
+   "raw": "docs/ch60/raw/bridge.json",
+   "note": "Direct-matrix run without CH60_NO_PLIB used the browser-mirroring harness and differs from the CH49 Node receipt (G.pf); qualification bridge reruns C node26 with CH60_NO_PLIB=1 and matches all 33 quarters exactly."
+  },
+  "comparisons": {
+   "N60-1": {
+    "c": {
+     "pairs": {
+      "node26-vs-node22": {
+       "exact": true,
+       "diffCount": 0,
+       "firstDiffs": []
+      },
+      "node26-vs-chrome": {
+       "exact": false,
+       "diffCount": 8,
+       "firstDiffs": [
+        {
+         "q": 0,
+         "field": "sha256",
+         "a": "8bb435165d8d7793218ed226d63c2188fa9ef4578c62752b45bbfb654dc944c5",
+         "b": "c9f547d76af88a1496238bddbc3a0f2073e53e35ce39550e7ca1521754b0a335"
+        },
+        {
+         "q": 0,
+         "field": "env",
+         "a": {
+          "bytes": 799757,
+          "sha256": "9581249f35556a06d4d50856085077e17af6f478b09cd9e6d862d02cf916d3d9"
+         },
+         "b": {
+          "bytes": 799757,
+          "sha256": "047a32e293e7a0092552d6d8b3f74c20af14e074056ccabb30a089c1cc15add6"
+         }
+        },
+        {
+         "q": 1,
+         "field": "bytes",
+         "a": 994345,
+         "b": 994319
+        },
+        {
+         "q": 1,
+         "field": "sha256",
+         "a": "c317ac23850c021e18951940dc35928251f26a88d3af63fb6e939e33fbbf3af3",
+         "b": "e78fb0ac1dd38f9c970c39241a0e6fed7424c733c9ae0a25fe0998bfdd7a714c"
+        },
+        {
+         "q": 1,
+         "field": "env",
+         "a": {
+          "bytes": 1122648,
+          "sha256": "bb4036fe580be328ba64766026dfa1c57714225cf2422745c2bb060e0f435356"
+         },
+         "b": {
+          "bytes": 1122622,
+          "sha256": "56e32a0ccf675094ac422d4adf8ecb785745650ea371adbf694c0f7dddd1e792"
+         }
+        },
+        {
+         "q": 2,
+         "field": "bytes",
+         "a": 1053936,
+         "b": 1053942
+        },
+        {
+         "q": 2,
+         "field": "sha256",
+         "a": "ea8f23d0bd135fb9aaf19ceb80b03240d079724b612af247a2827c1ea61a6463",
+         "b": "8fab97af6995c1a16e8c0688e8baabd5bd26526520ef4113954f59a9730b94e4"
+        },
+        {
+         "q": 2,
+         "field": "env",
+         "a": {
+          "bytes": 1187367,
+          "sha256": "b15ee5ee3e8068ed105b6828b6d2927a17f3a2a3b77ae4c50e2840f15c5fd5f7"
+         },
+         "b": {
+          "bytes": 1187373,
+          "sha256": "6da15c99e3dfcd591a1834acf52c0c58b3cb8fb03388f63467ff6c6d0410c263"
+         }
+        }
+       ]
+      },
+      "node22-vs-chrome": {
+       "exact": false,
+       "diffCount": 8,
+       "firstDiffs": [
+        {
+         "q": 0,
+         "field": "sha256",
+         "a": "8bb435165d8d7793218ed226d63c2188fa9ef4578c62752b45bbfb654dc944c5",
+         "b": "c9f547d76af88a1496238bddbc3a0f2073e53e35ce39550e7ca1521754b0a335"
+        },
+        {
+         "q": 0,
+         "field": "env",
+         "a": {
+          "bytes": 799757,
+          "sha256": "9581249f35556a06d4d50856085077e17af6f478b09cd9e6d862d02cf916d3d9"
+         },
+         "b": {
+          "bytes": 799757,
+          "sha256": "047a32e293e7a0092552d6d8b3f74c20af14e074056ccabb30a089c1cc15add6"
+         }
+        },
+        {
+         "q": 1,
+         "field": "bytes",
+         "a": 994345,
+         "b": 994319
+        },
+        {
+         "q": 1,
+         "field": "sha256",
+         "a": "c317ac23850c021e18951940dc35928251f26a88d3af63fb6e939e33fbbf3af3",
+         "b": "e78fb0ac1dd38f9c970c39241a0e6fed7424c733c9ae0a25fe0998bfdd7a714c"
+        },
+        {
+         "q": 1,
+         "field": "env",
+         "a": {
+          "bytes": 1122648,
+          "sha256": "bb4036fe580be328ba64766026dfa1c57714225cf2422745c2bb060e0f435356"
+         },
+         "b": {
+          "bytes": 1122622,
+          "sha256": "56e32a0ccf675094ac422d4adf8ecb785745650ea371adbf694c0f7dddd1e792"
+         }
+        },
+        {
+         "q": 2,
+         "field": "bytes",
+         "a": 1053936,
+         "b": 1053942
+        },
+        {
+         "q": 2,
+         "field": "sha256",
+         "a": "ea8f23d0bd135fb9aaf19ceb80b03240d079724b612af247a2827c1ea61a6463",
+         "b": "8fab97af6995c1a16e8c0688e8baabd5bd26526520ef4113954f59a9730b94e4"
+        },
+        {
+         "q": 2,
+         "field": "env",
+         "a": {
+          "bytes": 1187367,
+          "sha256": "b15ee5ee3e8068ed105b6828b6d2927a17f3a2a3b77ae4c50e2840f15c5fd5f7"
+         },
+         "b": {
+          "bytes": 1187373,
+          "sha256": "6da15c99e3dfcd591a1834acf52c0c58b3cb8fb03388f63467ff6c6d0410c263"
+         }
+        }
+       ]
+      }
+     },
+     "traceQuarters": 33,
+     "summaries": {
+      "node26": {
+       "q": 32,
+       "held": 1,
+       "age": 48,
+       "cash": 30,
+       "off": 0,
+       "run": "seat",
+       "en": {
+        "yr": 2034,
+        "k": "seat"
+       },
+       "obs": 0,
+       "elections": 4,
+       "won": 3,
+       "lost": 1,
+       "wonOffices": [
+        "seat",
+        "seat",
+        "seat"
+       ],
+       "lostOffices": [
+        "seat"
+       ],
+       "first": {
+        "State House": 1,
+        "Citizen": 23
+       },
+       "bills": {
+        "filed": 14,
+        "enacted": 0,
+        "died": 0,
+        "tried": 15
+       },
+       "funnelKeys": 4,
+       "errors": 0,
+       "errs": []
+      },
+      "chrome": {
+       "q": 32,
+       "held": 1,
+       "age": 48,
+       "cash": 30,
+       "off": 0,
+       "run": "seat",
+       "en": {
+        "yr": 2034,
+        "k": "seat"
+       },
+       "obs": 0,
+       "elections": 4,
+       "won": 3,
+       "lost": 1,
+       "wonOffices": [
+        "seat",
+        "seat",
+        "seat"
+       ],
+       "lostOffices": [
+        "seat"
+       ],
+       "first": {
+        "State House": 1,
+        "Citizen": 23
+       },
+       "bills": {
+        "filed": 14,
+        "enacted": 0,
+        "died": 0,
+        "tried": 15
+       },
+       "funnelKeys": 4,
+       "errors": 0,
+       "errs": []
+      }
+     },
+     "hosts": {
+      "node26": "v26.14.0",
+      "node22": "v22.24.0",
+      "chrome": "159.0.8154.6"
+     }
+    },
+    "ct": {
+     "pairs": {
+      "node26-vs-node22": {
+       "exact": true,
+       "diffCount": 0,
+       "firstDiffs": []
+      },
+      "node26-vs-chrome": {
+       "exact": true,
+       "diffCount": 0,
+       "firstDiffs": []
+      },
+      "node22-vs-chrome": {
+       "exact": true,
+       "diffCount": 0,
+       "firstDiffs": []
+      }
+     },
+     "traceQuarters": 33,
+     "summaries": {
+      "node26": {
+       "q": 32,
+       "held": 1,
+       "age": 48,
+       "cash": 30,
+       "off": 0,
+       "run": "seat",
+       "en": {
+        "yr": 2034,
+        "k": "seat"
+       },
+       "obs": 0,
+       "elections": 4,
+       "won": 3,
+       "lost": 1,
+       "wonOffices": [
+        "seat",
+        "seat",
+        "seat"
+       ],
+       "lostOffices": [
+        "seat"
+       ],
+       "first": {
+        "State House": 1,
+        "Citizen": 23
+       },
+       "bills": {
+        "filed": 14,
+        "enacted": 0,
+        "died": 0,
+        "tried": 15
+       },
+       "funnelKeys": 4,
+       "errors": 0,
+       "errs": []
+      },
+      "chrome": {
+       "q": 32,
+       "held": 1,
+       "age": 48,
+       "cash": 30,
+       "off": 0,
+       "run": "seat",
+       "en": {
+        "yr": 2034,
+        "k": "seat"
+       },
+       "obs": 0,
+       "elections": 4,
+       "won": 3,
+       "lost": 1,
+       "wonOffices": [
+        "seat",
+        "seat",
+        "seat"
+       ],
+       "lostOffices": [
+        "seat"
+       ],
+       "first": {
+        "State House": 1,
+        "Citizen": 23
+       },
+       "bills": {
+        "filed": 14,
+        "enacted": 0,
+        "died": 0,
+        "tried": 15
+       },
+       "funnelKeys": 4,
+       "errors": 0,
+       "errs": []
+      }
+     },
+     "hosts": {
+      "node26": "v26.14.0",
+      "node22": "v22.24.0",
+      "chrome": "159.0.8154.6"
+     }
+    },
+    "p": {
+     "pairs": {
+      "node26-vs-node22": {
+       "exact": true,
+       "diffCount": 0,
+       "firstDiffs": []
+      },
+      "node26-vs-chrome": {
+       "exact": true,
+       "diffCount": 0,
+       "firstDiffs": []
+      },
+      "node22-vs-chrome": {
+       "exact": true,
+       "diffCount": 0,
+       "firstDiffs": []
+      }
+     },
+     "traceQuarters": 33,
+     "summaries": {
+      "node26": {
+       "q": 32,
+       "held": 1,
+       "age": 49,
+       "cash": 34,
+       "off": 0,
+       "run": "seat",
+       "en": {
+        "yr": 2034,
+        "k": "seat"
+       },
+       "obs": 0,
+       "elections": 4,
+       "won": 4,
+       "lost": 0,
+       "wonOffices": [
+        "seat",
+        "seat",
+        "seat",
+        "seat"
+       ],
+       "lostOffices": [],
+       "first": {
+        "State House": 1
+       },
+       "bills": {
+        "filed": 15,
+        "enacted": 0,
+        "died": 0,
+        "tried": 16
+       },
+       "funnelKeys": 3,
+       "errors": 0,
+       "errs": []
+      },
+      "chrome": {
+       "q": 32,
+       "held": 1,
+       "age": 49,
+       "cash": 34,
+       "off": 0,
+       "run": "seat",
+       "en": {
+        "yr": 2034,
+        "k": "seat"
+       },
+       "obs": 0,
+       "elections": 4,
+       "won": 4,
+       "lost": 0,
+       "wonOffices": [
+        "seat",
+        "seat",
+        "seat",
+        "seat"
+       ],
+       "lostOffices": [],
+       "first": {
+        "State House": 1
+       },
+       "bills": {
+        "filed": 15,
+        "enacted": 0,
+        "died": 0,
+        "tried": 16
+       },
+       "funnelKeys": 3,
+       "errors": 0,
+       "errs": []
+      }
+     },
+     "hosts": {
+      "node26": "v26.14.0",
+      "node22": "v22.24.0",
+      "chrome": "159.0.8154.6"
+     }
+    }
+   },
+   "N60-2": {
+    "c": {
+     "pairs": {
+      "node26-vs-node22": {
+       "exact": true,
+       "diffCount": 0,
+       "firstDiffs": []
+      },
+      "node26-vs-chrome": {
+       "exact": false,
+       "diffCount": 8,
+       "firstDiffs": [
+        {
+         "q": 0,
+         "field": "bytes",
+         "a": 648800,
+         "b": 648797
+        },
+        {
+         "q": 0,
+         "field": "sha256",
+         "a": "a2203422a5e05486c902da8437d6e78ccf2cbc568ec1696b8c4b67672d82ff5f",
+         "b": "d6a704542089c1af41c6ba2f472d8a48d22aea66f949d2c9044576fd4b8af279"
+        },
+        {
+         "q": 0,
+         "field": "env",
+         "a": {
+          "bytes": 740859,
+          "sha256": "8f3fef88ac99beb3957b63777932c5c9a0d9bbc48f9ca7d0f36d924f2f33d43c"
+         },
+         "b": {
+          "bytes": 740856,
+          "sha256": "90b2023c56aa73d7192e7832046ae04e70f33920e8c95289718cd143ea5fc98e"
+         }
+        },
+        {
+         "q": 1,
+         "field": "bytes",
+         "a": 942139,
+         "b": 942121
+        },
+        {
+         "q": 1,
+         "field": "sha256",
+         "a": "5d0b6cea609b080da1c7d69888c544424bb9832b8431db109c86ace1cb8da830",
+         "b": "3dc30e40cd4cce29a80d4f430590de69bd9436a6dc66655d345e4d0cfe608a1f"
+        },
+        {
+         "q": 1,
+         "field": "env",
+         "a": {
+          "bytes": 1062370,
+          "sha256": "2549b4f3c6d993a3636ce39132c40ab07702b125a38da518acf14dd1c3fea8d3"
+         },
+         "b": {
+          "bytes": 1062352,
+          "sha256": "f19c7ae9d1d3e228ac3a31afa748326aab094474646246699ab4b640158cb280"
+         }
+        },
+        {
+         "q": 2,
+         "field": "bytes",
+         "a": 1026537,
+         "b": 1026539
+        },
+        {
+         "q": 2,
+         "field": "sha256",
+         "a": "d4d7561301f8e4a0bd69792ba88297226736845b247d1c00bb8e13910095b243",
+         "b": "27767f5df1e284a73b5ba5242acc5ef6dfbae1ae51c128ac1e6944d69488fdfd"
+        }
+       ]
+      },
+      "node22-vs-chrome": {
+       "exact": false,
+       "diffCount": 8,
+       "firstDiffs": [
+        {
+         "q": 0,
+         "field": "bytes",
+         "a": 648800,
+         "b": 648797
+        },
+        {
+         "q": 0,
+         "field": "sha256",
+         "a": "a2203422a5e05486c902da8437d6e78ccf2cbc568ec1696b8c4b67672d82ff5f",
+         "b": "d6a704542089c1af41c6ba2f472d8a48d22aea66f949d2c9044576fd4b8af279"
+        },
+        {
+         "q": 0,
+         "field": "env",
+         "a": {
+          "bytes": 740859,
+          "sha256": "8f3fef88ac99beb3957b63777932c5c9a0d9bbc48f9ca7d0f36d924f2f33d43c"
+         },
+         "b": {
+          "bytes": 740856,
+          "sha256": "90b2023c56aa73d7192e7832046ae04e70f33920e8c95289718cd143ea5fc98e"
+         }
+        },
+        {
+         "q": 1,
+         "field": "bytes",
+         "a": 942139,
+         "b": 942121
+        },
+        {
+         "q": 1,
+         "field": "sha256",
+         "a": "5d0b6cea609b080da1c7d69888c544424bb9832b8431db109c86ace1cb8da830",
+         "b": "3dc30e40cd4cce29a80d4f430590de69bd9436a6dc66655d345e4d0cfe608a1f"
+        },
+        {
+         "q": 1,
+         "field": "env",
+         "a": {
+          "bytes": 1062370,
+          "sha256": "2549b4f3c6d993a3636ce39132c40ab07702b125a38da518acf14dd1c3fea8d3"
+         },
+         "b": {
+          "bytes": 1062352,
+          "sha256": "f19c7ae9d1d3e228ac3a31afa748326aab094474646246699ab4b640158cb280"
+         }
+        },
+        {
+         "q": 2,
+         "field": "bytes",
+         "a": 1026537,
+         "b": 1026539
+        },
+        {
+         "q": 2,
+         "field": "sha256",
+         "a": "d4d7561301f8e4a0bd69792ba88297226736845b247d1c00bb8e13910095b243",
+         "b": "27767f5df1e284a73b5ba5242acc5ef6dfbae1ae51c128ac1e6944d69488fdfd"
+        }
+       ]
+      }
+     },
+     "traceQuarters": 33,
+     "summaries": {
+      "node26": {
+       "q": 32,
+       "held": 1,
+       "age": 53,
+       "cash": 35,
+       "off": 0,
+       "run": "seat",
+       "en": {
+        "yr": 2034,
+        "k": "seat"
+       },
+       "obs": 0,
+       "elections": 4,
+       "won": 4,
+       "lost": 0,
+       "wonOffices": [
+        "seat",
+        "seat",
+        "seat",
+        "seat"
+       ],
+       "lostOffices": [],
+       "first": {
+        "State House": 1
+       },
+       "bills": {
+        "filed": 7,
+        "enacted": 0,
+        "died": 0,
+        "tried": 7
+       },
+       "funnelKeys": 3,
+       "errors": 0,
+       "errs": []
+      },
+      "chrome": {
+       "q": 32,
+       "held": 1,
+       "age": 53,
+       "cash": 35,
+       "off": 0,
+       "run": "seat",
+       "en": {
+        "yr": 2034,
+        "k": "seat"
+       },
+       "obs": 0,
+       "elections": 4,
+       "won": 4,
+       "lost": 0,
+       "wonOffices": [
+        "seat",
+        "seat",
+        "seat",
+        "seat"
+       ],
+       "lostOffices": [],
+       "first": {
+        "State House": 1
+       },
+       "bills": {
+        "filed": 7,
+        "enacted": 0,
+        "died": 0,
+        "tried": 7
+       },
+       "funnelKeys": 3,
+       "errors": 0,
+       "errs": []
+      }
+     },
+     "hosts": {
+      "node26": "v26.14.0",
+      "node22": "v22.24.0",
+      "chrome": "159.0.8154.6"
+     }
+    },
+    "ct": {
+     "pairs": {
+      "node26-vs-node22": {
+       "exact": true,
+       "diffCount": 0,
+       "firstDiffs": []
+      },
+      "node26-vs-chrome": {
+       "exact": true,
+       "diffCount": 0,
+       "firstDiffs": []
+      },
+      "node22-vs-chrome": {
+       "exact": true,
+       "diffCount": 0,
+       "firstDiffs": []
+      }
+     },
+     "traceQuarters": 33,
+     "summaries": {
+      "node26": {
+       "q": 32,
+       "held": 1,
+       "age": 53,
+       "cash": 35,
+       "off": 0,
+       "run": "seat",
+       "en": {
+        "yr": 2034,
+        "k": "seat"
+       },
+       "obs": 0,
+       "elections": 4,
+       "won": 4,
+       "lost": 0,
+       "wonOffices": [
+        "seat",
+        "seat",
+        "seat",
+        "seat"
+       ],
+       "lostOffices": [],
+       "first": {
+        "State House": 1
+       },
+       "bills": {
+        "filed": 7,
+        "enacted": 0,
+        "died": 0,
+        "tried": 7
+       },
+       "funnelKeys": 3,
+       "errors": 0,
+       "errs": []
+      },
+      "chrome": {
+       "q": 32,
+       "held": 1,
+       "age": 53,
+       "cash": 35,
+       "off": 0,
+       "run": "seat",
+       "en": {
+        "yr": 2034,
+        "k": "seat"
+       },
+       "obs": 0,
+       "elections": 4,
+       "won": 4,
+       "lost": 0,
+       "wonOffices": [
+        "seat",
+        "seat",
+        "seat",
+        "seat"
+       ],
+       "lostOffices": [],
+       "first": {
+        "State House": 1
+       },
+       "bills": {
+        "filed": 7,
+        "enacted": 0,
+        "died": 0,
+        "tried": 7
+       },
+       "funnelKeys": 3,
+       "errors": 0,
+       "errs": []
+      }
+     },
+     "hosts": {
+      "node26": "v26.14.0",
+      "node22": "v22.24.0",
+      "chrome": "159.0.8154.6"
+     }
+    },
+    "p": {
+     "pairs": {
+      "node26-vs-node22": {
+       "exact": true,
+       "diffCount": 0,
+       "firstDiffs": []
+      },
+      "node26-vs-chrome": {
+       "exact": true,
+       "diffCount": 0,
+       "firstDiffs": []
+      },
+      "node22-vs-chrome": {
+       "exact": true,
+       "diffCount": 0,
+       "firstDiffs": []
+      }
+     },
+     "traceQuarters": 33,
+     "summaries": {
+      "node26": {
+       "q": 32,
+       "held": 1,
+       "age": 53,
+       "cash": 29,
+       "off": 3,
+       "run": "uss",
+       "en": {
+        "yr": 2034,
+        "k": "ss"
+       },
+       "obs": 0,
+       "elections": 4,
+       "won": 4,
+       "lost": 0,
+       "wonOffices": [
+        "seat",
+        "seat",
+        "seat",
+        "ss"
+       ],
+       "lostOffices": [],
+       "first": {
+        "State House": 1,
+        "State Senate": 31
+       },
+       "bills": {
+        "filed": 6,
+        "enacted": 0,
+        "died": 0,
+        "tried": 7
+       },
+       "funnelKeys": 4,
+       "errors": 0,
+       "errs": []
+      },
+      "chrome": {
+       "q": 32,
+       "held": 1,
+       "age": 53,
+       "cash": 29,
+       "off": 3,
+       "run": "uss",
+       "en": {
+        "yr": 2034,
+        "k": "ss"
+       },
+       "obs": 0,
+       "elections": 4,
+       "won": 4,
+       "lost": 0,
+       "wonOffices": [
+        "seat",
+        "seat",
+        "seat",
+        "ss"
+       ],
+       "lostOffices": [],
+       "first": {
+        "State House": 1,
+        "State Senate": 31
+       },
+       "bills": {
+        "filed": 6,
+        "enacted": 0,
+        "died": 0,
+        "tried": 7
+       },
+       "funnelKeys": 4,
+       "errors": 0,
+       "errs": []
+      }
+     },
+     "hosts": {
+      "node26": "v26.14.0",
+      "node22": "v22.24.0",
+      "chrome": "159.0.8154.6"
+     }
+    }
+   },
+   "N60-3": {
+    "c": {
+     "pairs": {
+      "node26-vs-node22": {
+       "exact": true,
+       "diffCount": 0,
+       "firstDiffs": []
+      },
+      "node26-vs-chrome": {
+       "exact": false,
+       "diffCount": 8,
+       "firstDiffs": [
+        {
+         "q": 0,
+         "field": "bytes",
+         "a": 630318,
+         "b": 630335
+        },
+        {
+         "q": 0,
+         "field": "sha256",
+         "a": "36fa7b4d092b2dc5e0f6714bbe571e1c52981a81acb57d06917c4f60487772c3",
+         "b": "7ca50e634ad65432e3b1786375eeed5a27829dc0343490a6b9bcd2bf72673fd4"
+        },
+        {
+         "q": 0,
+         "field": "env",
+         "a": {
+          "bytes": 719325,
+          "sha256": "ed0e394c2e8edae8c02ab9438f0df65eaf8d08530899efe635fdb0c50237cb6d"
+         },
+         "b": {
+          "bytes": 719342,
+          "sha256": "cee2785c7e008f58e6537102ac2cb3f9ecb7f5d9f999f0902cb94ac320aea237"
+         }
+        },
+        {
+         "q": 1,
+         "field": "bytes",
+         "a": 917412,
+         "b": 917301
+        },
+        {
+         "q": 1,
+         "field": "sha256",
+         "a": "73c478ba3d0ba6a921cb6d36ec06cafe1e8b2e07316a338bd274608bfb8fba48",
+         "b": "f268129828b7e8ee79d13acfb04871dff7697cae0d1865667f53cb9ce5cdca00"
+        },
+        {
+         "q": 1,
+         "field": "env",
+         "a": {
+          "bytes": 1033099,
+          "sha256": "c121178c720527eb3e505934fce94e4dddf420e858b6244f6bae633446a2aa54"
+         },
+         "b": {
+          "bytes": 1032988,
+          "sha256": "eecc420bcdc73066851992139dbddf6184848211abdc10d6a1a7859b35b3f6ca"
+         }
+        },
+        {
+         "q": 2,
+         "field": "bytes",
+         "a": 993539,
+         "b": 993440
+        },
+        {
+         "q": 2,
+         "field": "sha256",
+         "a": "80a9752c80505529ac88e9ca01524c42aa7b6facb8d69ec7044c2926618c00a6",
+         "b": "aa7623501aa8f34c7f3658e41fc9e108d340c07d751543b1f94bbbcc9e8c80fd"
+        }
+       ]
+      },
+      "node22-vs-chrome": {
+       "exact": false,
+       "diffCount": 8,
+       "firstDiffs": [
+        {
+         "q": 0,
+         "field": "bytes",
+         "a": 630318,
+         "b": 630335
+        },
+        {
+         "q": 0,
+         "field": "sha256",
+         "a": "36fa7b4d092b2dc5e0f6714bbe571e1c52981a81acb57d06917c4f60487772c3",
+         "b": "7ca50e634ad65432e3b1786375eeed5a27829dc0343490a6b9bcd2bf72673fd4"
+        },
+        {
+         "q": 0,
+         "field": "env",
+         "a": {
+          "bytes": 719325,
+          "sha256": "ed0e394c2e8edae8c02ab9438f0df65eaf8d08530899efe635fdb0c50237cb6d"
+         },
+         "b": {
+          "bytes": 719342,
+          "sha256": "cee2785c7e008f58e6537102ac2cb3f9ecb7f5d9f999f0902cb94ac320aea237"
+         }
+        },
+        {
+         "q": 1,
+         "field": "bytes",
+         "a": 917412,
+         "b": 917301
+        },
+        {
+         "q": 1,
+         "field": "sha256",
+         "a": "73c478ba3d0ba6a921cb6d36ec06cafe1e8b2e07316a338bd274608bfb8fba48",
+         "b": "f268129828b7e8ee79d13acfb04871dff7697cae0d1865667f53cb9ce5cdca00"
+        },
+        {
+         "q": 1,
+         "field": "env",
+         "a": {
+          "bytes": 1033099,
+          "sha256": "c121178c720527eb3e505934fce94e4dddf420e858b6244f6bae633446a2aa54"
+         },
+         "b": {
+          "bytes": 1032988,
+          "sha256": "eecc420bcdc73066851992139dbddf6184848211abdc10d6a1a7859b35b3f6ca"
+         }
+        },
+        {
+         "q": 2,
+         "field": "bytes",
+         "a": 993539,
+         "b": 993440
+        },
+        {
+         "q": 2,
+         "field": "sha256",
+         "a": "80a9752c80505529ac88e9ca01524c42aa7b6facb8d69ec7044c2926618c00a6",
+         "b": "aa7623501aa8f34c7f3658e41fc9e108d340c07d751543b1f94bbbcc9e8c80fd"
+        }
+       ]
+      }
+     },
+     "traceQuarters": 33,
+     "summaries": {
+      "node26": {
+       "q": 32,
+       "held": 0,
+       "age": 42,
+       "cash": 13,
+       "off": -1,
+       "run": "seat",
+       "en": {
+        "yr": 2034,
+        "k": "ush"
+       },
+       "obs": 0,
+       "elections": 2,
+       "won": 0,
+       "lost": 2,
+       "wonOffices": [],
+       "lostOffices": [
+        "ush",
+        "ush"
+       ],
+       "first": {
+        "State House": 1,
+        "Citizen": 7
+       },
+       "bills": {
+        "filed": 5,
+        "enacted": 0,
+        "died": 0,
+        "tried": 5
+       },
+       "funnelKeys": 4,
+       "errors": 0,
+       "errs": []
+      },
+      "chrome": {
+       "q": 32,
+       "held": 0,
+       "age": 42,
+       "cash": 13,
+       "off": -1,
+       "run": "seat",
+       "en": {
+        "yr": 2034,
+        "k": "ush"
+       },
+       "obs": 0,
+       "elections": 2,
+       "won": 0,
+       "lost": 2,
+       "wonOffices": [],
+       "lostOffices": [
+        "ush",
+        "ush"
+       ],
+       "first": {
+        "State House": 1,
+        "Citizen": 7
+       },
+       "bills": {
+        "filed": 5,
+        "enacted": 0,
+        "died": 0,
+        "tried": 5
+       },
+       "funnelKeys": 4,
+       "errors": 0,
+       "errs": []
+      }
+     },
+     "hosts": {
+      "node26": "v26.14.0",
+      "node22": "v22.24.0",
+      "chrome": "159.0.8154.6"
+     }
+    },
+    "ct": {
+     "pairs": {
+      "node26-vs-node22": {
+       "exact": true,
+       "diffCount": 0,
+       "firstDiffs": []
+      },
+      "node26-vs-chrome": {
+       "exact": true,
+       "diffCount": 0,
+       "firstDiffs": []
+      },
+      "node22-vs-chrome": {
+       "exact": true,
+       "diffCount": 0,
+       "firstDiffs": []
+      }
+     },
+     "traceQuarters": 33,
+     "summaries": {
+      "node26": {
+       "q": 32,
+       "held": 0,
+       "age": 42,
+       "cash": 13,
+       "off": -1,
+       "run": "seat",
+       "en": {
+        "yr": 2034,
+        "k": "ush"
+       },
+       "obs": 0,
+       "elections": 2,
+       "won": 0,
+       "lost": 2,
+       "wonOffices": [],
+       "lostOffices": [
+        "ush",
+        "ush"
+       ],
+       "first": {
+        "State House": 1,
+        "Citizen": 7
+       },
+       "bills": {
+        "filed": 5,
+        "enacted": 0,
+        "died": 0,
+        "tried": 5
+       },
+       "funnelKeys": 4,
+       "errors": 0,
+       "errs": []
+      },
+      "chrome": {
+       "q": 32,
+       "held": 0,
+       "age": 42,
+       "cash": 13,
+       "off": -1,
+       "run": "seat",
+       "en": {
+        "yr": 2034,
+        "k": "ush"
+       },
+       "obs": 0,
+       "elections": 2,
+       "won": 0,
+       "lost": 2,
+       "wonOffices": [],
+       "lostOffices": [
+        "ush",
+        "ush"
+       ],
+       "first": {
+        "State House": 1,
+        "Citizen": 7
+       },
+       "bills": {
+        "filed": 5,
+        "enacted": 0,
+        "died": 0,
+        "tried": 5
+       },
+       "funnelKeys": 4,
+       "errors": 0,
+       "errs": []
+      }
+     },
+     "hosts": {
+      "node26": "v26.14.0",
+      "node22": "v22.24.0",
+      "chrome": "159.0.8154.6"
+     }
+    },
+    "p": {
+     "pairs": {
+      "node26-vs-node22": {
+       "exact": true,
+       "diffCount": 0,
+       "firstDiffs": []
+      },
+      "node26-vs-chrome": {
+       "exact": true,
+       "diffCount": 0,
+       "firstDiffs": []
+      },
+      "node22-vs-chrome": {
+       "exact": true,
+       "diffCount": 0,
+       "firstDiffs": []
+      }
+     },
+     "traceQuarters": 33,
+     "summaries": {
+      "node26": {
+       "q": 32,
+       "held": 0,
+       "age": 39,
+       "cash": 29,
+       "off": -1,
+       "run": "seat",
+       "en": {
+        "yr": 2034,
+        "k": "gov"
+       },
+       "obs": 0,
+       "elections": 1,
+       "won": 0,
+       "lost": 1,
+       "wonOffices": [],
+       "lostOffices": [
+        "ush"
+       ],
+       "first": {
+        "State House": 1,
+        "Citizen": 7
+       },
+       "bills": {
+        "filed": 3,
+        "enacted": 0,
+        "died": 0,
+        "tried": 3
+       },
+       "funnelKeys": 4,
+       "errors": 0,
+       "errs": []
+      },
+      "chrome": {
+       "q": 32,
+       "held": 0,
+       "age": 39,
+       "cash": 29,
+       "off": -1,
+       "run": "seat",
+       "en": {
+        "yr": 2034,
+        "k": "gov"
+       },
+       "obs": 0,
+       "elections": 1,
+       "won": 0,
+       "lost": 1,
+       "wonOffices": [],
+       "lostOffices": [
+        "ush"
+       ],
+       "first": {
+        "State House": 1,
+        "Citizen": 7
+       },
+       "bills": {
+        "filed": 3,
+        "enacted": 0,
+        "died": 0,
+        "tried": 3
+       },
+       "funnelKeys": 4,
+       "errors": 0,
+       "errs": []
+      }
+     },
+     "hosts": {
+      "node26": "v26.14.0",
+      "node22": "v22.24.0",
+      "chrome": "159.0.8154.6"
+     }
+    }
+   },
+   "N60-4": {
+    "c": {
+     "pairs": {
+      "node26-vs-node22": {
+       "exact": true,
+       "diffCount": 0,
+       "firstDiffs": []
+      },
+      "node26-vs-chrome": {
+       "exact": false,
+       "diffCount": 8,
+       "firstDiffs": [
+        {
+         "q": 0,
+         "field": "bytes",
+         "a": 669344,
+         "b": 669351
+        },
+        {
+         "q": 0,
+         "field": "sha256",
+         "a": "694f975d9b2a5a99be54faad652bb3b83e3a6d8cc11c57a531f9056433d3ecc5",
+         "b": "0f7d52a06ffbe4048adfe145cf6d24570a65ffb35baa465e00ae458bb58cd667"
+        },
+        {
+         "q": 0,
+         "field": "env",
+         "a": {
+          "bytes": 764485,
+          "sha256": "68d71d201aa63fc9db101ef4c2712a338a9d2e2b7a18674f8352241e01c23e43"
+         },
+         "b": {
+          "bytes": 764492,
+          "sha256": "4c479d305180250ff6eab4aea0c25088181823967cd6299e5cf96611c86ad4fa"
+         }
+        },
+        {
+         "q": 1,
+         "field": "bytes",
+         "a": 961461,
+         "b": 961394
+        },
+        {
+         "q": 1,
+         "field": "sha256",
+         "a": "9eb503e8a510f25eaf17e2996860831a8f53acb526be69594d65d821595499c0",
+         "b": "7ee3f1a51fa238e090eba2e81f78a3268f6225f5e2ff1d39ada370a9117ea96a"
+        },
+        {
+         "q": 1,
+         "field": "env",
+         "a": {
+          "bytes": 1084270,
+          "sha256": "1f7973bec44e4eb3ba3fdd3fbf1f5c115348bb3ab0ca13f83f5e8a27cb959a4f"
+         },
+         "b": {
+          "bytes": 1084203,
+          "sha256": "3cb1c67c701f36eb6efb55f6b94e8a386a0513d34fdcf3ea1e875ea5105032d5"
+         }
+        },
+        {
+         "q": 2,
+         "field": "bytes",
+         "a": 1026654,
+         "b": 1026599
+        },
+        {
+         "q": 2,
+         "field": "sha256",
+         "a": "ac7f023cb4857b48625dad7da767e3e1a56d68b62eed0cb355bdb085dd50fba3",
+         "b": "08d5dd37c55df6a3267320b033eabb6a97a1605cc720a09b7c0bf4fa7f82a050"
+        }
+       ]
+      },
+      "node22-vs-chrome": {
+       "exact": false,
+       "diffCount": 8,
+       "firstDiffs": [
+        {
+         "q": 0,
+         "field": "bytes",
+         "a": 669344,
+         "b": 669351
+        },
+        {
+         "q": 0,
+         "field": "sha256",
+         "a": "694f975d9b2a5a99be54faad652bb3b83e3a6d8cc11c57a531f9056433d3ecc5",
+         "b": "0f7d52a06ffbe4048adfe145cf6d24570a65ffb35baa465e00ae458bb58cd667"
+        },
+        {
+         "q": 0,
+         "field": "env",
+         "a": {
+          "bytes": 764485,
+          "sha256": "68d71d201aa63fc9db101ef4c2712a338a9d2e2b7a18674f8352241e01c23e43"
+         },
+         "b": {
+          "bytes": 764492,
+          "sha256": "4c479d305180250ff6eab4aea0c25088181823967cd6299e5cf96611c86ad4fa"
+         }
+        },
+        {
+         "q": 1,
+         "field": "bytes",
+         "a": 961461,
+         "b": 961394
+        },
+        {
+         "q": 1,
+         "field": "sha256",
+         "a": "9eb503e8a510f25eaf17e2996860831a8f53acb526be69594d65d821595499c0",
+         "b": "7ee3f1a51fa238e090eba2e81f78a3268f6225f5e2ff1d39ada370a9117ea96a"
+        },
+        {
+         "q": 1,
+         "field": "env",
+         "a": {
+          "bytes": 1084270,
+          "sha256": "1f7973bec44e4eb3ba3fdd3fbf1f5c115348bb3ab0ca13f83f5e8a27cb959a4f"
+         },
+         "b": {
+          "bytes": 1084203,
+          "sha256": "3cb1c67c701f36eb6efb55f6b94e8a386a0513d34fdcf3ea1e875ea5105032d5"
+         }
+        },
+        {
+         "q": 2,
+         "field": "bytes",
+         "a": 1026654,
+         "b": 1026599
+        },
+        {
+         "q": 2,
+         "field": "sha256",
+         "a": "ac7f023cb4857b48625dad7da767e3e1a56d68b62eed0cb355bdb085dd50fba3",
+         "b": "08d5dd37c55df6a3267320b033eabb6a97a1605cc720a09b7c0bf4fa7f82a050"
+        }
+       ]
+      }
+     },
+     "traceQuarters": 33,
+     "summaries": {
+      "node26": {
+       "q": 32,
+       "held": 0,
+       "age": 49,
+       "cash": 23,
+       "off": -1,
+       "run": "seat",
+       "en": {
+        "yr": 2034,
+        "k": "ush"
+       },
+       "obs": 0,
+       "elections": 4,
+       "won": 3,
+       "lost": 1,
+       "wonOffices": [
+        "seat",
+        "seat",
+        "seat"
+       ],
+       "lostOffices": [
+        "ush"
+       ],
+       "first": {
+        "State House": 1,
+        "Citizen": 31
+       },
+       "bills": {
+        "filed": 11,
+        "enacted": 0,
+        "died": 0,
+        "tried": 11
+       },
+       "funnelKeys": 4,
+       "errors": 0,
+       "errs": []
+      },
+      "chrome": {
+       "q": 32,
+       "held": 0,
+       "age": 49,
+       "cash": 23,
+       "off": -1,
+       "run": "seat",
+       "en": {
+        "yr": 2034,
+        "k": "ush"
+       },
+       "obs": 0,
+       "elections": 4,
+       "won": 3,
+       "lost": 1,
+       "wonOffices": [
+        "seat",
+        "seat",
+        "seat"
+       ],
+       "lostOffices": [
+        "ush"
+       ],
+       "first": {
+        "State House": 1,
+        "Citizen": 31
+       },
+       "bills": {
+        "filed": 11,
+        "enacted": 0,
+        "died": 0,
+        "tried": 11
+       },
+       "funnelKeys": 4,
+       "errors": 0,
+       "errs": []
+      }
+     },
+     "hosts": {
+      "node26": "v26.14.0",
+      "node22": "v22.24.0",
+      "chrome": "159.0.8154.6"
+     }
+    },
+    "ct": {
+     "pairs": {
+      "node26-vs-node22": {
+       "exact": true,
+       "diffCount": 0,
+       "firstDiffs": []
+      },
+      "node26-vs-chrome": {
+       "exact": true,
+       "diffCount": 0,
+       "firstDiffs": []
+      },
+      "node22-vs-chrome": {
+       "exact": true,
+       "diffCount": 0,
+       "firstDiffs": []
+      }
+     },
+     "traceQuarters": 33,
+     "summaries": {
+      "node26": {
+       "q": 32,
+       "held": 0,
+       "age": 49,
+       "cash": 23,
+       "off": -1,
+       "run": "seat",
+       "en": {
+        "yr": 2034,
+        "k": "ush"
+       },
+       "obs": 0,
+       "elections": 4,
+       "won": 3,
+       "lost": 1,
+       "wonOffices": [
+        "seat",
+        "seat",
+        "seat"
+       ],
+       "lostOffices": [
+        "ush"
+       ],
+       "first": {
+        "State House": 1,
+        "Citizen": 31
+       },
+       "bills": {
+        "filed": 11,
+        "enacted": 0,
+        "died": 0,
+        "tried": 11
+       },
+       "funnelKeys": 4,
+       "errors": 0,
+       "errs": []
+      },
+      "chrome": {
+       "q": 32,
+       "held": 0,
+       "age": 49,
+       "cash": 23,
+       "off": -1,
+       "run": "seat",
+       "en": {
+        "yr": 2034,
+        "k": "ush"
+       },
+       "obs": 0,
+       "elections": 4,
+       "won": 3,
+       "lost": 1,
+       "wonOffices": [
+        "seat",
+        "seat",
+        "seat"
+       ],
+       "lostOffices": [
+        "ush"
+       ],
+       "first": {
+        "State House": 1,
+        "Citizen": 31
+       },
+       "bills": {
+        "filed": 11,
+        "enacted": 0,
+        "died": 0,
+        "tried": 11
+       },
+       "funnelKeys": 4,
+       "errors": 0,
+       "errs": []
+      }
+     },
+     "hosts": {
+      "node26": "v26.14.0",
+      "node22": "v22.24.0",
+      "chrome": "159.0.8154.6"
+     }
+    },
+    "p": {
+     "pairs": {
+      "node26-vs-node22": {
+       "exact": true,
+       "diffCount": 0,
+       "firstDiffs": []
+      },
+      "node26-vs-chrome": {
+       "exact": true,
+       "diffCount": 0,
+       "firstDiffs": []
+      },
+      "node22-vs-chrome": {
+       "exact": true,
+       "diffCount": 0,
+       "firstDiffs": []
+      }
+     },
+     "traceQuarters": 33,
+     "summaries": {
+      "node26": {
+       "q": 32,
+       "held": 1,
+       "age": 49,
+       "cash": 25,
+       "off": 4,
+       "run": "seat",
+       "en": {
+        "yr": 2034,
+        "k": "ush"
+       },
+       "obs": 0,
+       "elections": 4,
+       "won": 4,
+       "lost": 0,
+       "wonOffices": [
+        "seat",
+        "seat",
+        "seat",
+        "ush"
+       ],
+       "lostOffices": [],
+       "first": {
+        "State House": 1,
+        "U.S. House": 31
+       },
+       "bills": {
+        "filed": 11,
+        "enacted": 0,
+        "died": 0,
+        "tried": 11
+       },
+       "funnelKeys": 5,
+       "errors": 0,
+       "errs": []
+      },
+      "chrome": {
+       "q": 32,
+       "held": 1,
+       "age": 49,
+       "cash": 25,
+       "off": 4,
+       "run": "seat",
+       "en": {
+        "yr": 2034,
+        "k": "ush"
+       },
+       "obs": 0,
+       "elections": 4,
+       "won": 4,
+       "lost": 0,
+       "wonOffices": [
+        "seat",
+        "seat",
+        "seat",
+        "ush"
+       ],
+       "lostOffices": [],
+       "first": {
+        "State House": 1,
+        "U.S. House": 31
+       },
+       "bills": {
+        "filed": 11,
+        "enacted": 0,
+        "died": 0,
+        "tried": 11
+       },
+       "funnelKeys": 5,
+       "errors": 0,
+       "errs": []
+      }
+     },
+     "hosts": {
+      "node26": "v26.14.0",
+      "node22": "v22.24.0",
+      "chrome": "159.0.8154.6"
+     }
+    }
+   }
+  },
+  "politicalOutcomes": {
+   "N60-1": {
+    "c": {
+     "allPass": true,
+     "perHost": {
+      "node26": {
+       "pass": true,
+       "checks": {
+        "heldAtMostOne": true,
+        "cashNonNegative": true,
+        "wonLostEqualsElections": true,
+        "ageInRange": true,
+        "funnelPresent": true,
+        "noErrors": true
+       },
+       "outcome": {
+        "held": 1,
+        "won": 3,
+        "lost": 1,
+        "elections": 4,
+        "age": 48,
+        "cash": 30
+       }
+      },
+      "node22": {
+       "pass": true,
+       "checks": {
+        "heldAtMostOne": true,
+        "cashNonNegative": true,
+        "wonLostEqualsElections": true,
+        "ageInRange": true,
+        "funnelPresent": true,
+        "noErrors": true
+       },
+       "outcome": {
+        "held": 1,
+        "won": 3,
+        "lost": 1,
+        "elections": 4,
+        "age": 48,
+        "cash": 30
+       }
+      },
+      "chrome": {
+       "pass": true,
+       "checks": {
+        "heldAtMostOne": true,
+        "cashNonNegative": true,
+        "wonLostEqualsElections": true,
+        "ageInRange": true,
+        "funnelPresent": true,
+        "noErrors": true
+       },
+       "outcome": {
+        "held": 1,
+        "won": 3,
+        "lost": 1,
+        "elections": 4,
+        "age": 48,
+        "cash": 30
+       }
+      }
+     }
+    },
+    "ct": {
+     "allPass": true,
+     "perHost": {
+      "node26": {
+       "pass": true,
+       "checks": {
+        "heldAtMostOne": true,
+        "cashNonNegative": true,
+        "wonLostEqualsElections": true,
+        "ageInRange": true,
+        "funnelPresent": true,
+        "noErrors": true
+       },
+       "outcome": {
+        "held": 1,
+        "won": 3,
+        "lost": 1,
+        "elections": 4,
+        "age": 48,
+        "cash": 30
+       }
+      },
+      "node22": {
+       "pass": true,
+       "checks": {
+        "heldAtMostOne": true,
+        "cashNonNegative": true,
+        "wonLostEqualsElections": true,
+        "ageInRange": true,
+        "funnelPresent": true,
+        "noErrors": true
+       },
+       "outcome": {
+        "held": 1,
+        "won": 3,
+        "lost": 1,
+        "elections": 4,
+        "age": 48,
+        "cash": 30
+       }
+      },
+      "chrome": {
+       "pass": true,
+       "checks": {
+        "heldAtMostOne": true,
+        "cashNonNegative": true,
+        "wonLostEqualsElections": true,
+        "ageInRange": true,
+        "funnelPresent": true,
+        "noErrors": true
+       },
+       "outcome": {
+        "held": 1,
+        "won": 3,
+        "lost": 1,
+        "elections": 4,
+        "age": 48,
+        "cash": 30
+       }
+      }
+     }
+    },
+    "p": {
+     "allPass": true,
+     "perHost": {
+      "node26": {
+       "pass": true,
+       "checks": {
+        "heldAtMostOne": true,
+        "cashNonNegative": true,
+        "wonLostEqualsElections": true,
+        "ageInRange": true,
+        "funnelPresent": true,
+        "noErrors": true
+       },
+       "outcome": {
+        "held": 1,
+        "won": 4,
+        "lost": 0,
+        "elections": 4,
+        "age": 49,
+        "cash": 34
+       }
+      },
+      "node22": {
+       "pass": true,
+       "checks": {
+        "heldAtMostOne": true,
+        "cashNonNegative": true,
+        "wonLostEqualsElections": true,
+        "ageInRange": true,
+        "funnelPresent": true,
+        "noErrors": true
+       },
+       "outcome": {
+        "held": 1,
+        "won": 4,
+        "lost": 0,
+        "elections": 4,
+        "age": 49,
+        "cash": 34
+       }
+      },
+      "chrome": {
+       "pass": true,
+       "checks": {
+        "heldAtMostOne": true,
+        "cashNonNegative": true,
+        "wonLostEqualsElections": true,
+        "ageInRange": true,
+        "funnelPresent": true,
+        "noErrors": true
+       },
+       "outcome": {
+        "held": 1,
+        "won": 4,
+        "lost": 0,
+        "elections": 4,
+        "age": 49,
+        "cash": 34
+       }
+      }
+     }
+    }
+   },
+   "N60-2": {
+    "c": {
+     "allPass": true,
+     "perHost": {
+      "node26": {
+       "pass": true,
+       "checks": {
+        "heldAtMostOne": true,
+        "cashNonNegative": true,
+        "wonLostEqualsElections": true,
+        "ageInRange": true,
+        "funnelPresent": true,
+        "noErrors": true
+       },
+       "outcome": {
+        "held": 1,
+        "won": 4,
+        "lost": 0,
+        "elections": 4,
+        "age": 53,
+        "cash": 35
+       }
+      },
+      "node22": {
+       "pass": true,
+       "checks": {
+        "heldAtMostOne": true,
+        "cashNonNegative": true,
+        "wonLostEqualsElections": true,
+        "ageInRange": true,
+        "funnelPresent": true,
+        "noErrors": true
+       },
+       "outcome": {
+        "held": 1,
+        "won": 4,
+        "lost": 0,
+        "elections": 4,
+        "age": 53,
+        "cash": 35
+       }
+      },
+      "chrome": {
+       "pass": true,
+       "checks": {
+        "heldAtMostOne": true,
+        "cashNonNegative": true,
+        "wonLostEqualsElections": true,
+        "ageInRange": true,
+        "funnelPresent": true,
+        "noErrors": true
+       },
+       "outcome": {
+        "held": 1,
+        "won": 4,
+        "lost": 0,
+        "elections": 4,
+        "age": 53,
+        "cash": 35
+       }
+      }
+     }
+    },
+    "ct": {
+     "allPass": true,
+     "perHost": {
+      "node26": {
+       "pass": true,
+       "checks": {
+        "heldAtMostOne": true,
+        "cashNonNegative": true,
+        "wonLostEqualsElections": true,
+        "ageInRange": true,
+        "funnelPresent": true,
+        "noErrors": true
+       },
+       "outcome": {
+        "held": 1,
+        "won": 4,
+        "lost": 0,
+        "elections": 4,
+        "age": 53,
+        "cash": 35
+       }
+      },
+      "node22": {
+       "pass": true,
+       "checks": {
+        "heldAtMostOne": true,
+        "cashNonNegative": true,
+        "wonLostEqualsElections": true,
+        "ageInRange": true,
+        "funnelPresent": true,
+        "noErrors": true
+       },
+       "outcome": {
+        "held": 1,
+        "won": 4,
+        "lost": 0,
+        "elections": 4,
+        "age": 53,
+        "cash": 35
+       }
+      },
+      "chrome": {
+       "pass": true,
+       "checks": {
+        "heldAtMostOne": true,
+        "cashNonNegative": true,
+        "wonLostEqualsElections": true,
+        "ageInRange": true,
+        "funnelPresent": true,
+        "noErrors": true
+       },
+       "outcome": {
+        "held": 1,
+        "won": 4,
+        "lost": 0,
+        "elections": 4,
+        "age": 53,
+        "cash": 35
+       }
+      }
+     }
+    },
+    "p": {
+     "allPass": true,
+     "perHost": {
+      "node26": {
+       "pass": true,
+       "checks": {
+        "heldAtMostOne": true,
+        "cashNonNegative": true,
+        "wonLostEqualsElections": true,
+        "ageInRange": true,
+        "funnelPresent": true,
+        "noErrors": true
+       },
+       "outcome": {
+        "held": 1,
+        "won": 4,
+        "lost": 0,
+        "elections": 4,
+        "age": 53,
+        "cash": 29
+       }
+      },
+      "node22": {
+       "pass": true,
+       "checks": {
+        "heldAtMostOne": true,
+        "cashNonNegative": true,
+        "wonLostEqualsElections": true,
+        "ageInRange": true,
+        "funnelPresent": true,
+        "noErrors": true
+       },
+       "outcome": {
+        "held": 1,
+        "won": 4,
+        "lost": 0,
+        "elections": 4,
+        "age": 53,
+        "cash": 29
+       }
+      },
+      "chrome": {
+       "pass": true,
+       "checks": {
+        "heldAtMostOne": true,
+        "cashNonNegative": true,
+        "wonLostEqualsElections": true,
+        "ageInRange": true,
+        "funnelPresent": true,
+        "noErrors": true
+       },
+       "outcome": {
+        "held": 1,
+        "won": 4,
+        "lost": 0,
+        "elections": 4,
+        "age": 53,
+        "cash": 29
+       }
+      }
+     }
+    }
+   },
+   "N60-3": {
+    "c": {
+     "allPass": true,
+     "perHost": {
+      "node26": {
+       "pass": true,
+       "checks": {
+        "heldAtMostOne": true,
+        "cashNonNegative": true,
+        "wonLostEqualsElections": true,
+        "ageInRange": true,
+        "funnelPresent": true,
+        "noErrors": true
+       },
+       "outcome": {
+        "held": 0,
+        "won": 0,
+        "lost": 2,
+        "elections": 2,
+        "age": 42,
+        "cash": 13
+       }
+      },
+      "node22": {
+       "pass": true,
+       "checks": {
+        "heldAtMostOne": true,
+        "cashNonNegative": true,
+        "wonLostEqualsElections": true,
+        "ageInRange": true,
+        "funnelPresent": true,
+        "noErrors": true
+       },
+       "outcome": {
+        "held": 0,
+        "won": 0,
+        "lost": 2,
+        "elections": 2,
+        "age": 42,
+        "cash": 13
+       }
+      },
+      "chrome": {
+       "pass": true,
+       "checks": {
+        "heldAtMostOne": true,
+        "cashNonNegative": true,
+        "wonLostEqualsElections": true,
+        "ageInRange": true,
+        "funnelPresent": true,
+        "noErrors": true
+       },
+       "outcome": {
+        "held": 0,
+        "won": 0,
+        "lost": 2,
+        "elections": 2,
+        "age": 42,
+        "cash": 13
+       }
+      }
+     }
+    },
+    "ct": {
+     "allPass": true,
+     "perHost": {
+      "node26": {
+       "pass": true,
+       "checks": {
+        "heldAtMostOne": true,
+        "cashNonNegative": true,
+        "wonLostEqualsElections": true,
+        "ageInRange": true,
+        "funnelPresent": true,
+        "noErrors": true
+       },
+       "outcome": {
+        "held": 0,
+        "won": 0,
+        "lost": 2,
+        "elections": 2,
+        "age": 42,
+        "cash": 13
+       }
+      },
+      "node22": {
+       "pass": true,
+       "checks": {
+        "heldAtMostOne": true,
+        "cashNonNegative": true,
+        "wonLostEqualsElections": true,
+        "ageInRange": true,
+        "funnelPresent": true,
+        "noErrors": true
+       },
+       "outcome": {
+        "held": 0,
+        "won": 0,
+        "lost": 2,
+        "elections": 2,
+        "age": 42,
+        "cash": 13
+       }
+      },
+      "chrome": {
+       "pass": true,
+       "checks": {
+        "heldAtMostOne": true,
+        "cashNonNegative": true,
+        "wonLostEqualsElections": true,
+        "ageInRange": true,
+        "funnelPresent": true,
+        "noErrors": true
+       },
+       "outcome": {
+        "held": 0,
+        "won": 0,
+        "lost": 2,
+        "elections": 2,
+        "age": 42,
+        "cash": 13
+       }
+      }
+     }
+    },
+    "p": {
+     "allPass": true,
+     "perHost": {
+      "node26": {
+       "pass": true,
+       "checks": {
+        "heldAtMostOne": true,
+        "cashNonNegative": true,
+        "wonLostEqualsElections": true,
+        "ageInRange": true,
+        "funnelPresent": true,
+        "noErrors": true
+       },
+       "outcome": {
+        "held": 0,
+        "won": 0,
+        "lost": 1,
+        "elections": 1,
+        "age": 39,
+        "cash": 29
+       }
+      },
+      "node22": {
+       "pass": true,
+       "checks": {
+        "heldAtMostOne": true,
+        "cashNonNegative": true,
+        "wonLostEqualsElections": true,
+        "ageInRange": true,
+        "funnelPresent": true,
+        "noErrors": true
+       },
+       "outcome": {
+        "held": 0,
+        "won": 0,
+        "lost": 1,
+        "elections": 1,
+        "age": 39,
+        "cash": 29
+       }
+      },
+      "chrome": {
+       "pass": true,
+       "checks": {
+        "heldAtMostOne": true,
+        "cashNonNegative": true,
+        "wonLostEqualsElections": true,
+        "ageInRange": true,
+        "funnelPresent": true,
+        "noErrors": true
+       },
+       "outcome": {
+        "held": 0,
+        "won": 0,
+        "lost": 1,
+        "elections": 1,
+        "age": 39,
+        "cash": 29
+       }
+      }
+     }
+    }
+   },
+   "N60-4": {
+    "c": {
+     "allPass": true,
+     "perHost": {
+      "node26": {
+       "pass": true,
+       "checks": {
+        "heldAtMostOne": true,
+        "cashNonNegative": true,
+        "wonLostEqualsElections": true,
+        "ageInRange": true,
+        "funnelPresent": true,
+        "noErrors": true
+       },
+       "outcome": {
+        "held": 0,
+        "won": 3,
+        "lost": 1,
+        "elections": 4,
+        "age": 49,
+        "cash": 23
+       }
+      },
+      "node22": {
+       "pass": true,
+       "checks": {
+        "heldAtMostOne": true,
+        "cashNonNegative": true,
+        "wonLostEqualsElections": true,
+        "ageInRange": true,
+        "funnelPresent": true,
+        "noErrors": true
+       },
+       "outcome": {
+        "held": 0,
+        "won": 3,
+        "lost": 1,
+        "elections": 4,
+        "age": 49,
+        "cash": 23
+       }
+      },
+      "chrome": {
+       "pass": true,
+       "checks": {
+        "heldAtMostOne": true,
+        "cashNonNegative": true,
+        "wonLostEqualsElections": true,
+        "ageInRange": true,
+        "funnelPresent": true,
+        "noErrors": true
+       },
+       "outcome": {
+        "held": 0,
+        "won": 3,
+        "lost": 1,
+        "elections": 4,
+        "age": 49,
+        "cash": 23
+       }
+      }
+     }
+    },
+    "ct": {
+     "allPass": true,
+     "perHost": {
+      "node26": {
+       "pass": true,
+       "checks": {
+        "heldAtMostOne": true,
+        "cashNonNegative": true,
+        "wonLostEqualsElections": true,
+        "ageInRange": true,
+        "funnelPresent": true,
+        "noErrors": true
+       },
+       "outcome": {
+        "held": 0,
+        "won": 3,
+        "lost": 1,
+        "elections": 4,
+        "age": 49,
+        "cash": 23
+       }
+      },
+      "node22": {
+       "pass": true,
+       "checks": {
+        "heldAtMostOne": true,
+        "cashNonNegative": true,
+        "wonLostEqualsElections": true,
+        "ageInRange": true,
+        "funnelPresent": true,
+        "noErrors": true
+       },
+       "outcome": {
+        "held": 0,
+        "won": 3,
+        "lost": 1,
+        "elections": 4,
+        "age": 49,
+        "cash": 23
+       }
+      },
+      "chrome": {
+       "pass": true,
+       "checks": {
+        "heldAtMostOne": true,
+        "cashNonNegative": true,
+        "wonLostEqualsElections": true,
+        "ageInRange": true,
+        "funnelPresent": true,
+        "noErrors": true
+       },
+       "outcome": {
+        "held": 0,
+        "won": 3,
+        "lost": 1,
+        "elections": 4,
+        "age": 49,
+        "cash": 23
+       }
+      }
+     }
+    },
+    "p": {
+     "allPass": true,
+     "perHost": {
+      "node26": {
+       "pass": true,
+       "checks": {
+        "heldAtMostOne": true,
+        "cashNonNegative": true,
+        "wonLostEqualsElections": true,
+        "ageInRange": true,
+        "funnelPresent": true,
+        "noErrors": true
+       },
+       "outcome": {
+        "held": 1,
+        "won": 4,
+        "lost": 0,
+        "elections": 4,
+        "age": 49,
+        "cash": 25
+       }
+      },
+      "node22": {
+       "pass": true,
+       "checks": {
+        "heldAtMostOne": true,
+        "cashNonNegative": true,
+        "wonLostEqualsElections": true,
+        "ageInRange": true,
+        "funnelPresent": true,
+        "noErrors": true
+       },
+       "outcome": {
+        "held": 1,
+        "won": 4,
+        "lost": 0,
+        "elections": 4,
+        "age": 49,
+        "cash": 25
+       }
+      },
+      "chrome": {
+       "pass": true,
+       "checks": {
+        "heldAtMostOne": true,
+        "cashNonNegative": true,
+        "wonLostEqualsElections": true,
+        "ageInRange": true,
+        "funnelPresent": true,
+        "noErrors": true
+       },
+       "outcome": {
+        "held": 1,
+        "won": 4,
+        "lost": 0,
+        "elections": 4,
+        "age": 49,
+        "cash": 25
+       }
+      }
+     }
+    }
+   }
+  },
+  "source": "docs/ch60/raw/direct-matrix.json",
+  "raw": "docs/ch60/raw/direct/**"
+ },
+ "bridge": {
+  "pass": true,
+  "traceCount": 33,
+  "traceHash": "056e596e397f0b56ab2cd5b10a87ec5b1da62d2e1696b53bd7989f02c0042984",
+  "diffs": [],
+  "summaryDiffs": [],
+  "harness": "CH60_NO_PLIB=1 matches CH49 Node harness (no portrait catalog); historical receipt had no G.pf",
+  "raw": "docs/ch60/raw/bridge.json"
+ },
+ "resume": {
+  "schema": "ch60-resume/1",
+  "at": "2026-12-18T12:37:17.794Z",
+  "aggregate": {
+   "statelessExact": 18,
+   "statelessTotal": 18,
+   "ascenderWithBrainExact": 12,
+   "ascenderWithBrainTotal": 12,
+   "ascenderNoBrainExact": 6,
+   "ascenderNoBrainTotal": 12,
+   "ascenderNoBrainMismatch": 6
+  },
+  "jobs": {
+   "N60-1": {
+    "node26-to-node22.stateless": {
+     "exact": true,
+     "q16Roundtrip": true,
+     "diffCount": 0,
+     "firstDiff": null
+    },
+    "node26-to-chrome.stateless": {
+     "exact": true,
+     "q16Roundtrip": true,
+     "diffCount": 0,
+     "firstDiff": null
+    },
+    "node22-to-node26.stateless": {
+     "exact": true,
+     "q16Roundtrip": true,
+     "diffCount": 0,
+     "firstDiff": null
+    },
+    "node22-to-chrome.stateless": {
+     "exact": true,
+     "q16Roundtrip": true,
+     "diffCount": 0,
+     "firstDiff": null
+    },
+    "chrome-to-node26.stateless": {
+     "exact": true,
+     "q16Roundtrip": true,
+     "diffCount": 0,
+     "firstDiff": null
+    },
+    "chrome-to-node22.stateless": {
+     "exact": true,
+     "q16Roundtrip": true,
+     "diffCount": 0,
+     "firstDiff": null
+    }
+   },
+   "N60-2": {
+    "node26-to-node22.nobrain": {
+     "exact": true,
+     "q16Roundtrip": true,
+     "diffCount": 0,
+     "firstDiff": null
+    },
+    "node26-to-node22.withbrain": {
+     "exact": true,
+     "q16Roundtrip": true,
+     "diffCount": 0,
+     "firstDiff": null
+    },
+    "node26-to-chrome.nobrain": {
+     "exact": true,
+     "q16Roundtrip": true,
+     "diffCount": 0,
+     "firstDiff": null
+    },
+    "node26-to-chrome.withbrain": {
+     "exact": true,
+     "q16Roundtrip": true,
+     "diffCount": 0,
+     "firstDiff": null
+    },
+    "node22-to-node26.nobrain": {
+     "exact": true,
+     "q16Roundtrip": true,
+     "diffCount": 0,
+     "firstDiff": null
+    },
+    "node22-to-node26.withbrain": {
+     "exact": true,
+     "q16Roundtrip": true,
+     "diffCount": 0,
+     "firstDiff": null
+    },
+    "node22-to-chrome.nobrain": {
+     "exact": true,
+     "q16Roundtrip": true,
+     "diffCount": 0,
+     "firstDiff": null
+    },
+    "node22-to-chrome.withbrain": {
+     "exact": true,
+     "q16Roundtrip": true,
+     "diffCount": 0,
+     "firstDiff": null
+    },
+    "chrome-to-node26.nobrain": {
+     "exact": true,
+     "q16Roundtrip": true,
+     "diffCount": 0,
+     "firstDiff": null
+    },
+    "chrome-to-node26.withbrain": {
+     "exact": true,
+     "q16Roundtrip": true,
+     "diffCount": 0,
+     "firstDiff": null
+    },
+    "chrome-to-node22.nobrain": {
+     "exact": true,
+     "q16Roundtrip": true,
+     "diffCount": 0,
+     "firstDiff": null
+    },
+    "chrome-to-node22.withbrain": {
+     "exact": true,
+     "q16Roundtrip": true,
+     "diffCount": 0,
+     "firstDiff": null
+    }
+   },
+   "N60-3": {
+    "node26-to-node22.stateless": {
+     "exact": true,
+     "q16Roundtrip": true,
+     "diffCount": 0,
+     "firstDiff": null
+    },
+    "node26-to-chrome.stateless": {
+     "exact": true,
+     "q16Roundtrip": true,
+     "diffCount": 0,
+     "firstDiff": null
+    },
+    "node22-to-node26.stateless": {
+     "exact": true,
+     "q16Roundtrip": true,
+     "diffCount": 0,
+     "firstDiff": null
+    },
+    "node22-to-chrome.stateless": {
+     "exact": true,
+     "q16Roundtrip": true,
+     "diffCount": 0,
+     "firstDiff": null
+    },
+    "chrome-to-node26.stateless": {
+     "exact": true,
+     "q16Roundtrip": true,
+     "diffCount": 0,
+     "firstDiff": null
+    },
+    "chrome-to-node22.stateless": {
+     "exact": true,
+     "q16Roundtrip": true,
+     "diffCount": 0,
+     "firstDiff": null
+    }
+   },
+   "N60-4": {
+    "node26-to-node22.stateless": {
+     "exact": true,
+     "q16Roundtrip": true,
+     "diffCount": 0,
+     "firstDiff": null
+    },
+    "node26-to-chrome.stateless": {
+     "exact": true,
+     "q16Roundtrip": true,
+     "diffCount": 0,
+     "firstDiff": null
+    },
+    "node22-to-node26.stateless": {
+     "exact": true,
+     "q16Roundtrip": true,
+     "diffCount": 0,
+     "firstDiff": null
+    },
+    "node22-to-chrome.stateless": {
+     "exact": true,
+     "q16Roundtrip": true,
+     "diffCount": 0,
+     "firstDiff": null
+    },
+    "chrome-to-node26.stateless": {
+     "exact": true,
+     "q16Roundtrip": true,
+     "diffCount": 0,
+     "firstDiff": null
+    },
+    "chrome-to-node22.stateless": {
+     "exact": true,
+     "q16Roundtrip": true,
+     "diffCount": 0,
+     "firstDiff": null
+    }
+   },
+   "H49-3": {
+    "node26-to-node22.nobrain": {
+     "exact": false,
+     "q16Roundtrip": true,
+     "diffCount": 6,
+     "firstDiff": {
+      "q": 17,
+      "field": "bytes",
+      "res": 2101350,
+      "ref": 2100375
+     }
+    },
+    "node26-to-node22.withbrain": {
+     "exact": true,
+     "q16Roundtrip": true,
+     "diffCount": 0,
+     "firstDiff": null
+    },
+    "node26-to-chrome.nobrain": {
+     "exact": false,
+     "q16Roundtrip": true,
+     "diffCount": 6,
+     "firstDiff": {
+      "q": 17,
+      "field": "bytes",
+      "res": 2101350,
+      "ref": 2100375
+     }
+    },
+    "node26-to-chrome.withbrain": {
+     "exact": true,
+     "q16Roundtrip": true,
+     "diffCount": 0,
+     "firstDiff": null
+    },
+    "node22-to-node26.nobrain": {
+     "exact": false,
+     "q16Roundtrip": true,
+     "diffCount": 6,
+     "firstDiff": {
+      "q": 17,
+      "field": "bytes",
+      "res": 2101350,
+      "ref": 2100375
+     }
+    },
+    "node22-to-node26.withbrain": {
+     "exact": true,
+     "q16Roundtrip": true,
+     "diffCount": 0,
+     "firstDiff": null
+    },
+    "node22-to-chrome.nobrain": {
+     "exact": false,
+     "q16Roundtrip": true,
+     "diffCount": 6,
+     "firstDiff": {
+      "q": 17,
+      "field": "bytes",
+      "res": 2101350,
+      "ref": 2100375
+     }
+    },
+    "node22-to-chrome.withbrain": {
+     "exact": true,
+     "q16Roundtrip": true,
+     "diffCount": 0,
+     "firstDiff": null
+    },
+    "chrome-to-node26.nobrain": {
+     "exact": false,
+     "q16Roundtrip": true,
+     "diffCount": 6,
+     "firstDiff": {
+      "q": 17,
+      "field": "bytes",
+      "res": 2101350,
+      "ref": 2100375
+     }
+    },
+    "chrome-to-node26.withbrain": {
+     "exact": true,
+     "q16Roundtrip": true,
+     "diffCount": 0,
+     "firstDiff": null
+    },
+    "chrome-to-node22.nobrain": {
+     "exact": false,
+     "q16Roundtrip": true,
+     "diffCount": 6,
+     "firstDiff": {
+      "q": 17,
+      "field": "bytes",
+      "res": 2101350,
+      "ref": 2100375
+     }
+    },
+    "chrome-to-node22.withbrain": {
+     "exact": true,
+     "q16Roundtrip": true,
+     "diffCount": 0,
+     "firstDiff": null
+    }
+   }
+  },
+  "brainSeparation": {
+   "gameSavePayloadTopKeys": [
+    "app",
+    "v",
+    "G",
+    "R"
+   ],
+   "checked": {
+    "N60-1": {
+     "payloadTopKeysOk": true,
+     "topKeys": [
+      "G",
+      "R",
+      "app",
+      "v"
+     ],
+     "forbiddenBrainKeysInG": [],
+     "noBrainFieldsInGameSave": true,
+     "hasSeparateBrainCheckpoint": false,
+     "brainExportDidNotChangeSave": null,
+     "brainDocs": null
+    },
+    "N60-2": {
+     "payloadTopKeysOk": true,
+     "topKeys": [
+      "G",
+      "R",
+      "app",
+      "v"
+     ],
+     "forbiddenBrainKeysInG": [],
+     "noBrainFieldsInGameSave": true,
+     "hasSeparateBrainCheckpoint": true,
+     "brainExportDidNotChangeSave": true,
+     "brainDocs": {
+      "node26": {
+       "schema": "ch60-driver-brain/1",
+       "keys": [
+        "blocked",
+        "lessons",
+        "penalty",
+        "q",
+        "seen",
+        "ui"
+       ],
+       "bytes": 187,
+       "sha256": "c80686801e754ebc6182281278a11c3fa2706bd210fcf7eddbf0a99d7227f446",
+       "savedPath": "docs/ch60/raw/resume/brains/N60-2/node26-brain.json"
+      },
+      "node22": {
+       "schema": "ch60-driver-brain/1",
+       "keys": [
+        "blocked",
+        "lessons",
+        "penalty",
+        "q",
+        "seen",
+        "ui"
+       ],
+       "bytes": 187,
+       "sha256": "c80686801e754ebc6182281278a11c3fa2706bd210fcf7eddbf0a99d7227f446",
+       "savedPath": "docs/ch60/raw/resume/brains/N60-2/node22-brain.json"
+      },
+      "chrome": {
+       "schema": "ch60-driver-brain/1",
+       "keys": [
+        "blocked",
+        "lessons",
+        "penalty",
+        "q",
+        "seen",
+        "ui"
+       ],
+       "bytes": 187,
+       "sha256": "c80686801e754ebc6182281278a11c3fa2706bd210fcf7eddbf0a99d7227f446",
+       "savedPath": "docs/ch60/raw/resume/brains/N60-2/chrome-brain.json"
+      }
+     }
+    },
+    "N60-3": {
+     "payloadTopKeysOk": true,
+     "topKeys": [
+      "G",
+      "R",
+      "app",
+      "v"
+     ],
+     "forbiddenBrainKeysInG": [],
+     "noBrainFieldsInGameSave": true,
+     "hasSeparateBrainCheckpoint": false,
+     "brainExportDidNotChangeSave": null,
+     "brainDocs": null
+    },
+    "N60-4": {
+     "payloadTopKeysOk": true,
+     "topKeys": [
+      "G",
+      "R",
+      "app",
+      "v"
+     ],
+     "forbiddenBrainKeysInG": [],
+     "noBrainFieldsInGameSave": true,
+     "hasSeparateBrainCheckpoint": false,
+     "brainExportDidNotChangeSave": null,
+     "brainDocs": null
+    },
+    "H49-3": {
+     "payloadTopKeysOk": true,
+     "topKeys": [
+      "G",
+      "R",
+      "app",
+      "v"
+     ],
+     "forbiddenBrainKeysInG": [],
+     "noBrainFieldsInGameSave": true,
+     "hasSeparateBrainCheckpoint": true,
+     "brainExportDidNotChangeSave": true,
+     "brainDocs": {
+      "node26": {
+       "schema": "ch60-driver-brain/1",
+       "keys": [
+        "blocked",
+        "lessons",
+        "penalty",
+        "q",
+        "seen",
+        "ui"
+       ],
+       "bytes": 470,
+       "sha256": "93f74c4889517402bdb8ccb503f4aeb28ae8a4f4e7ef7e314bfa52bc5925907f",
+       "savedPath": "docs/ch60/raw/resume/brains/H49-3/node26-brain.json"
+      },
+      "node22": {
+       "schema": "ch60-driver-brain/1",
+       "keys": [
+        "blocked",
+        "lessons",
+        "penalty",
+        "q",
+        "seen",
+        "ui"
+       ],
+       "bytes": 470,
+       "sha256": "93f74c4889517402bdb8ccb503f4aeb28ae8a4f4e7ef7e314bfa52bc5925907f",
+       "savedPath": "docs/ch60/raw/resume/brains/H49-3/node22-brain.json"
+      },
+      "chrome": {
+       "schema": "ch60-driver-brain/1",
+       "keys": [
+        "blocked",
+        "lessons",
+        "penalty",
+        "q",
+        "seen",
+        "ui"
+       ],
+       "bytes": 470,
+       "sha256": "93f74c4889517402bdb8ccb503f4aeb28ae8a4f4e7ef7e314bfa52bc5925907f",
+       "savedPath": "docs/ch60/raw/resume/brains/H49-3/chrome-brain.json"
+      }
+     }
+    }
+   }
+  },
+  "legacy": {
+   "producersQ16": {
+    "node26": {
+     "bytes": 2080860,
+     "sha256": "cb146bf4e0c1c16ab529f5f87d44f6a319f2eff1ab149cf9eb63cb555270fb79"
+    },
+    "node22": {
+     "bytes": 2080805,
+     "sha256": "38508c802e883ef1b8673023a4d5764698254e8208b619e3ea7edc9fdafefd55"
+    }
+   },
+   "resume": {
+    "node26-to-node26.nobrain": {
+     "exact": false,
+     "firstDiff": {
+      "q": 17,
+      "field": "bytes",
+      "res": 2122909,
+      "ref": 2121934
+     }
+    },
+    "node26-to-node26.withbrain": {
+     "exact": true,
+     "firstDiff": null
+    },
+    "node26-to-node22.nobrain": {
+     "exact": false,
+     "firstDiff": {
+      "q": 17,
+      "field": "bytes",
+      "res": 2122906,
+      "ref": 2121853
+     }
+    },
+    "node26-to-node22.withbrain": {
+     "exact": false,
+     "firstDiff": {
+      "q": 17,
+      "field": "bytes",
+      "res": 2121931,
+      "ref": 2121853
+     }
+    },
+    "node22-to-node26.nobrain": {
+     "exact": false,
+     "firstDiff": {
+      "q": 17,
+      "field": "bytes",
+      "res": 2122830,
+      "ref": 2121934
+     }
+    },
+    "node22-to-node26.withbrain": {
+     "exact": false,
+     "firstDiff": {
+      "q": 17,
+      "field": "bytes",
+      "res": 2121855,
+      "ref": 2121934
+     }
+    }
+   },
+   "note": "Legacy H49-3 shows the QA-driver artifact: no-brain resume differs after q16. Separate driver checkpoint (Brain fields plus QA drafting chamber ui.ich cleared by production loadText dfReset) restores exact same-host continuation; cross-host legacy resume remains blocked by legacy host-math divergence at q16, while CT is exact across hosts."
+  },
+  "limitations": [
+   {
+    "stage": "legacy-H49-3-withbrain-not-exact",
+    "from": "node26",
+    "to": "node22",
+    "note": "Legacy production #329 q16 payload itself differs between Node 26 and Node 22 hosts (host transcendental math), so cross-host legacy resume cannot match destination direct trace. Same-host withbrain is exact; CT portable math makes q16 and cross-host resume exact."
+   },
+   {
+    "stage": "legacy-H49-3-withbrain-not-exact",
+    "from": "node22",
+    "to": "node26",
+    "note": "Legacy production #329 q16 payload itself differs between Node 26 and Node 22 hosts (host transcendental math), so cross-host legacy resume cannot match destination direct trace. Same-host withbrain is exact; CT portable math makes q16 and cross-host resume exact."
+   }
+  ],
+  "observations": [
+   {
+    "stage": "ascender-nobrain-exact",
+    "job": "N60-2",
+    "pair": "node26-to-node22",
+    "note": "Preregistered expectation of a no-driver mismatch was not observed for N60-2: its driver Brain checkpoint is empty except blocked t84/q15, and q17-19 decisions do not use it; payload/RNG/state remain exact without driver state. H49-3 remains Brain-sensitive."
+   },
+   {
+    "stage": "ascender-nobrain-exact",
+    "job": "N60-2",
+    "pair": "node26-to-chrome",
+    "note": "Preregistered expectation of a no-driver mismatch was not observed for N60-2: its driver Brain checkpoint is empty except blocked t84/q15, and q17-19 decisions do not use it; payload/RNG/state remain exact without driver state. H49-3 remains Brain-sensitive."
+   },
+   {
+    "stage": "ascender-nobrain-exact",
+    "job": "N60-2",
+    "pair": "node22-to-node26",
+    "note": "Preregistered expectation of a no-driver mismatch was not observed for N60-2: its driver Brain checkpoint is empty except blocked t84/q15, and q17-19 decisions do not use it; payload/RNG/state remain exact without driver state. H49-3 remains Brain-sensitive."
+   },
+   {
+    "stage": "ascender-nobrain-exact",
+    "job": "N60-2",
+    "pair": "node22-to-chrome",
+    "note": "Preregistered expectation of a no-driver mismatch was not observed for N60-2: its driver Brain checkpoint is empty except blocked t84/q15, and q17-19 decisions do not use it; payload/RNG/state remain exact without driver state. H49-3 remains Brain-sensitive."
+   },
+   {
+    "stage": "ascender-nobrain-exact",
+    "job": "N60-2",
+    "pair": "chrome-to-node26",
+    "note": "Preregistered expectation of a no-driver mismatch was not observed for N60-2: its driver Brain checkpoint is empty except blocked t84/q15, and q17-19 decisions do not use it; payload/RNG/state remain exact without driver state. H49-3 remains Brain-sensitive."
+   },
+   {
+    "stage": "ascender-nobrain-exact",
+    "job": "N60-2",
+    "pair": "chrome-to-node22",
+    "note": "Preregistered expectation of a no-driver mismatch was not observed for N60-2: its driver Brain checkpoint is empty except blocked t84/q15, and q17-19 decisions do not use it; payload/RNG/state remain exact without driver state. H49-3 remains Brain-sensitive."
+   }
+  ],
+  "failures": [],
+  "notes": {
+   "driverCheckpoint": "ch60-driver-brain/1 state holds Brain penalty/lessons/seen/q/blocked plus optional QA drafting chamber ui.ich, which production loadText intentionally clears with dfReset. Restoring ui.ich after loadText reproduces the QA driver continuation without adding any driver field to game saves (game save top keys remain app/v/G/R).",
+   "observer": "QA observer baseline bot.lastEn/lastOff is aligned to loaded G.en/state after load (observer only, not game state), so an election already logged before q16 is not re-counted on resume."
+  },
+  "source": "docs/ch60/raw/resume-matrix.json",
+  "raw": "docs/ch60/raw/resume/**"
+ },
+ "desktop": {
+  "schema": "ch60-desktop-ui/1",
+  "at": "2026-12-18T12:20:06.565Z",
+  "summary": {
+   "candidateFlowPass": true,
+   "rejectionPass": true,
+   "legacyParityPass": true,
+   "referenceQ16MatchesDirect": true,
+   "appErrors": []
+  },
+  "referenceCheck": {
+   "q16MatchesDirectRun": true,
+   "ref": {
+    "schema": "ch60-desktop-reference/1",
+    "q16": {
+     "bytes": 2249655,
+     "sha256": "103051c981e20309b440b2caa6f815fd7b0c27215bb59ea08ef198318c463282"
+    },
+    "quarters": [
+     {
+      "q": 17,
+      "bytes": 2305192,
+      "sha256": "7871a862fbad16f0087d886a85a6f69dd89a2b9674edefdbabbceee1550fc896",
+      "stateQ": 17
+     },
+     {
+      "q": 18,
+      "bytes": 2402784,
+      "sha256": "b9e30f44d32f36806940103fbc428c94acd5e476eda1cb5cf6668cc0a3b6cf7b",
+      "stateQ": 18
+     },
+     {
+      "q": 19,
+      "bytes": 2478100,
+      "sha256": "eff36ab7b8530744daa5e5096ded81dac846cd09ae3686d3a57579d71599fc49",
+      "stateQ": 19
+     }
+    ]
+   }
+  },
+  "rejectionCases": {
+   "unversioned_plain_legacy": {
+    "activeUnchanged": true,
+    "message": "This save has no rules version. Candidate mode will not load an unversioned legacy save. Your current game is untouched."
+   },
+   "wrong_version": {
+    "activeUnchanged": true,
+    "message": "This save uses another rules version. This candidate will not load it. Your current game is untouched."
+   },
+   "other_candidate_version": {
+    "activeUnchanged": true,
+    "message": "This save uses another rules version. This candidate will not load it. Your current game is untouched."
+   },
+   "wrong_seed": {
+    "activeUnchanged": true,
+    "message": "This save belongs to a different seed. This candidate will not load it as a mixed state. Your current game is untouched."
+   },
+   "wrong_ruleset": {
+    "activeUnchanged": true,
+    "message": "This save was rejected by the route check (UNKNOWN_RULESET). Your current game is untouched."
+   },
+   "unknown_envelope_field": {
+    "activeUnchanged": true,
+    "message": "This save was rejected by the route check (ENVELOPE_UNKNOWN_FIELD). Your current game is untouched."
+   },
+   "unknown_route_field": {
+    "activeUnchanged": true,
+    "message": "This save was rejected by the route check (ROUTE_METADATA_UNKNOWN). Your current game is untouched."
+   },
+   "missing_route": {
+    "activeUnchanged": true,
+    "message": "This save was rejected by the route check (ENVELOPE_MISSING_FIELD). Your current game is untouched."
+   },
+   "malformed_json": {
+    "activeUnchanged": true,
+    "message": "This save was rejected by the route check (INVALID_JSON). Your current game is untouched."
+   },
+   "payload_metadata_injected": {
+    "activeUnchanged": true,
+    "message": "This save was rejected by the route check (PAYLOAD_METADATA_CONFLICT). Your current game is untouched."
+   }
+  },
+  "rejectionsAllUntouched": true,
+  "legacyParity": {
+   "slot1RawEqual": true,
+   "slot1TextEqual": true,
+   "autoRawEqual": true,
+   "exportTextEqual": true,
+   "exportSuggestedEqual": true,
+   "loadedSlot1Equal": true,
+   "importQ16Equal": true,
+   "routeStateLegacy": true
+  },
+  "exportQ17": {
+   "suggested": "republic-PA-Q2-2031.json",
+   "route": {
+    "ok": true,
+    "app": "republic-route",
+    "schema": "republic-route/1",
+    "route": {
+     "ruleset": "portable",
+     "version": "ch60-ct-1",
+     "seed": 610101
+    },
+    "keys": [
+     "app",
+     "payload",
+     "route",
+     "schema"
+    ],
+    "rkeys": [
+     "ruleset",
+     "seed",
+     "version"
+    ],
+    "payloadBytes": 2305192,
+    "payloadSha256": "7871a862fbad16f0087d886a85a6f69dd89a2b9674edefdbabbceee1550fc896"
+   },
+   "matchesReferenceQ17": true,
+   "equalsUnpackedAutosave": true,
+   "bytes": 2573062
+  },
+  "continueFlow": [
+   {
+    "q": 18,
+    "routeOk": true,
+    "sha256": "b9e30f44d32f36806940103fbc428c94acd5e476eda1cb5cf6668cc0a3b6cf7b",
+    "bytes": 2402784,
+    "matchesReference": true
+   },
+   {
+    "q": 19,
+    "routeOk": true,
+    "sha256": "eff36ab7b8530744daa5e5096ded81dac846cd09ae3686d3a57579d71599fc49",
+    "bytes": 2478100,
+    "matchesReference": true
+   }
+  ],
+  "source": "docs/ch60/raw/desktop/ui.json"
+ },
+ "gates": {
+  "schema": "ch60-gates/1",
+  "at": "2026-12-18T12:50:51.928Z",
+  "summary": {
+   "total": 12,
+   "pass": 12,
+   "fail": 0,
+   "failures": [],
+   "originalNode22FrozenFailureVisible": true,
+   "candidateCTAllPass": true
+  },
+  "runs": [
+   {
+    "id": "original-frozen-node26",
+    "ctx": "original",
+    "runtime": "node26",
+    "exit": 0,
+    "expectedFailure": false,
+    "reasonObserved": null,
+    "pass": true,
+    "ms": 19541,
+    "log": "docs/ch60/raw/gates/original-frozen-node26.log"
+   },
+   {
+    "id": "original-budget-node26",
+    "ctx": "original",
+    "runtime": "node26",
+    "exit": 0,
+    "expectedFailure": false,
+    "reasonObserved": null,
+    "pass": true,
+    "ms": 4360,
+    "log": "docs/ch60/raw/gates/original-budget-node26.log"
+   },
+   {
+    "id": "original-provenance-node26",
+    "ctx": "original",
+    "runtime": "node26",
+    "exit": 0,
+    "expectedFailure": false,
+    "reasonObserved": null,
+    "pass": true,
+    "ms": 396,
+    "log": "docs/ch60/raw/gates/original-provenance-node26.log"
+   },
+   {
+    "id": "original-frozen-node22",
+    "ctx": "original",
+    "runtime": "node22",
+    "exit": 1,
+    "expectedFailure": true,
+    "reasonObserved": true,
+    "pass": true,
+    "ms": 33196,
+    "log": "docs/ch60/raw/gates/original-frozen-node22.log"
+   },
+   {
+    "id": "original-budget-node22",
+    "ctx": "original",
+    "runtime": "node22",
+    "exit": 0,
+    "expectedFailure": false,
+    "reasonObserved": null,
+    "pass": true,
+    "ms": 7348,
+    "log": "docs/ch60/raw/gates/original-budget-node22.log"
+   },
+   {
+    "id": "original-provenance-node22",
+    "ctx": "original",
+    "runtime": "node22",
+    "exit": 0,
+    "expectedFailure": false,
+    "reasonObserved": null,
+    "pass": true,
+    "ms": 726,
+    "log": "docs/ch60/raw/gates/original-provenance-node22.log"
+   },
+   {
+    "id": "candidate-ct-frozen-node26",
+    "ctx": "candidate",
+    "runtime": "node26",
+    "exit": 0,
+    "expectedFailure": false,
+    "reasonObserved": null,
+    "pass": true,
+    "ms": 89153,
+    "log": "docs/ch60/raw/gates/candidate-ct-frozen-node26.log"
+   },
+   {
+    "id": "candidate-ct-budget-node26",
+    "ctx": "candidate",
+    "runtime": "node26",
+    "exit": 0,
+    "expectedFailure": false,
+    "reasonObserved": null,
+    "pass": true,
+    "ms": 14713,
+    "log": "docs/ch60/raw/gates/candidate-ct-budget-node26.log"
+   },
+   {
+    "id": "candidate-ct-provenance-node26",
+    "ctx": "candidate",
+    "runtime": "node26",
+    "exit": 0,
+    "expectedFailure": false,
+    "reasonObserved": null,
+    "pass": true,
+    "ms": 1069,
+    "log": "docs/ch60/raw/gates/candidate-ct-provenance-node26.log"
+   },
+   {
+    "id": "candidate-ct-frozen-node22",
+    "ctx": "candidate",
+    "runtime": "node22",
+    "exit": 0,
+    "expectedFailure": false,
+    "reasonObserved": null,
+    "pass": true,
+    "ms": 141409,
+    "log": "docs/ch60/raw/gates/candidate-ct-frozen-node22.log"
+   },
+   {
+    "id": "candidate-ct-budget-node22",
+    "ctx": "candidate",
+    "runtime": "node22",
+    "exit": 0,
+    "expectedFailure": false,
+    "reasonObserved": null,
+    "pass": true,
+    "ms": 22993,
+    "log": "docs/ch60/raw/gates/candidate-ct-budget-node22.log"
+   },
+   {
+    "id": "candidate-ct-provenance-node22",
+    "ctx": "candidate",
+    "runtime": "node22",
+    "exit": 0,
+    "expectedFailure": false,
+    "reasonObserved": null,
+    "pass": true,
+    "ms": 2319,
+    "log": "docs/ch60/raw/gates/candidate-ct-provenance-node22.log"
+   }
+  ]
+ },
+ "benchmark": {
+  "design": {
+   "host": "Node v26.14.0 Windows one process per run, sequential",
+   "jobs": [
+    "B60-1",
+    "B60-2"
+   ],
+   "arms": [
+    "legacy",
+    "c",
+    "ct",
+    "p"
+   ],
+   "warmup": "one excluded run per arm per job",
+   "rounds": 3,
+   "sweepsPerRound": 2,
+   "samplesPerArmPerJob": 6,
+   "orders": "round 1 forward/reverse; round 2 reverse/forward; round 3 forward/reverse over [legacy,c,ct,p]",
+   "note": "stepsMs = strategy.quarter + game tick only (observer after() measured separately); autosaveMs/bytes = saveStored() last quarter (route-aware packed in candidate, packed plain in legacy); plainMs/bytes = saveText(); routePersist = explicit route envelope before packing; totalMs = in-process run from harness load through measurements."
+  },
+  "at": "2026-12-18T12:57:08.053Z",
+  "jobs": {
+   "B60-1": {
+    "legacy": {
+     "samples": 6,
+     "raw": {
+      "stepsMs": [
+       1732.783,
+       1956.772,
+       2063.179,
+       1955.165,
+       2175.877,
+       1900.955
+      ],
+      "observerMs": [
+       59.432,
+       58.306,
+       64.96,
+       57.647,
+       65.252,
+       63.989
+      ],
+      "plainMs": [
+       23.101,
+       21.09,
+       21.075,
+       38.617,
+       25.28,
+       23.033
+      ],
+      "autosaveMs": [
+       219.001,
+       293.742,
+       236.447,
+       255.97,
+       317.464,
+       216.478
+      ],
+      "routePersistMs": [
+       23.101,
+       21.09,
+       21.075,
+       38.617,
+       25.28,
+       23.033
+      ],
+      "totalMs": [
+       2128.458,
+       2423.311,
+       2538.374,
+       2402.012,
+       2681.731,
+       2297.66
+      ],
+      "processMs": [
+       2199,
+       2493,
+       2635,
+       2479,
+       2774,
+       2414
+      ],
+      "loadMs": [
+       71.311,
+       87.382,
+       144.096,
+       85.855,
+       90.439,
+       83.339
+      ],
+      "plainBytes": [
+       3245813,
+       3245813,
+       3245813,
+       3245813,
+       3245813,
+       3245813
+      ],
+      "autosaveBytes": [
+       1562937,
+       1562937,
+       1562937,
+       1562937,
+       1562937,
+       1562937
+      ],
+      "routePersistBytes": [
+       3245813,
+       3245813,
+       3245813,
+       3245813,
+       3245813,
+       3245813
+      ]
+     },
+     "stats": {
+      "stepsMs": {
+       "median": 1955.968,
+       "p95": 2175.877,
+       "min": 1732.783,
+       "max": 2175.877
+      },
+      "observerMs": {
+       "median": 61.71,
+       "p95": 65.252,
+       "min": 57.647,
+       "max": 65.252
+      },
+      "plainMs": {
+       "median": 23.067,
+       "p95": 38.617,
+       "min": 21.075,
+       "max": 38.617
+      },
+      "autosaveMs": {
+       "median": 246.209,
+       "p95": 317.464,
+       "min": 216.478,
+       "max": 317.464
+      },
+      "routePersistMs": {
+       "median": 23.067,
+       "p95": 38.617,
+       "min": 21.075,
+       "max": 38.617
+      },
+      "totalMs": {
+       "median": 2412.662,
+       "p95": 2681.731,
+       "min": 2128.458,
+       "max": 2681.731
+      },
+      "processMs": {
+       "median": 2486,
+       "p95": 2774,
+       "min": 2199,
+       "max": 2774
+      },
+      "loadMs": {
+       "median": 86.619,
+       "p95": 144.096,
+       "min": 71.311,
+       "max": 144.096
+      },
+      "plainBytes": {
+       "median": 3245813,
+       "max": 3245813,
+       "min": 3245813
+      },
+      "autosaveBytes": {
+       "median": 1562937,
+       "max": 1562937,
+       "min": 1562937
+      },
+      "routePersistBytes": {
+       "median": 3245813,
+       "max": 3245813,
+       "min": 3245813
+      }
+     },
+     "pairedRatios": {
+      "stepsMs": {
+       "ratios": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "median": 1,
+       "min": 1,
+       "max": 1
+      },
+      "autosaveMs": {
+       "ratios": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "median": 1,
+       "min": 1,
+       "max": 1
+      },
+      "totalMs": {
+       "ratios": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "median": 1,
+       "min": 1,
+       "max": 1
+      },
+      "autosaveBytes": {
+       "ratios": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "median": 1,
+       "min": 1,
+       "max": 1
+      }
+     },
+     "stepsMedianRatioToLegacyMedian": 1,
+     "autosaveMedianRatioToLegacyMedian": 1,
+     "totalMedianRatioToLegacyMedian": 1,
+     "target10pctMet": true,
+     "finalHashes": [
+      "460673aa90fbcc91075b9759aaf53aa1bc74609d75630f6da1fcef642b490828"
+     ],
+     "errors": 0
+    },
+    "c": {
+     "samples": 6,
+     "raw": {
+      "stepsMs": [
+       3018.725,
+       3104.048,
+       3117.875,
+       3072.451,
+       3360.914,
+       3179.902
+      ],
+      "observerMs": [
+       120.152,
+       115.894,
+       137.309,
+       130.304,
+       132.134,
+       123.108
+      ],
+      "plainMs": [
+       43.269,
+       20.563,
+       20.18,
+       23.347,
+       35.93,
+       20.038
+      ],
+      "autosaveMs": [
+       323.183,
+       333.196,
+       258.782,
+       269.304,
+       363.894,
+       265.81
+      ],
+      "routePersistMs": [
+       46.233,
+       43.421,
+       39.983,
+       41.737,
+       28.955,
+       52.072
+      ],
+      "totalMs": [
+       3672.965,
+       3735.156,
+       3683.556,
+       3683.831,
+       4055.041,
+       3775.946
+      ],
+      "processMs": [
+       3747,
+       3808,
+       3753,
+       3806,
+       4146,
+       3880
+      ],
+      "loadMs": [
+       98.91,
+       103.888,
+       95.89,
+       127.027,
+       120.108,
+       105.232
+      ],
+      "plainBytes": [
+       3284846,
+       3284846,
+       3284846,
+       3284846,
+       3284846,
+       3284846
+      ],
+      "autosaveBytes": [
+       1621950,
+       1621950,
+       1621950,
+       1621950,
+       1621950,
+       1621950
+      ],
+      "routePersistBytes": [
+       3630651,
+       3630651,
+       3630651,
+       3630651,
+       3630651,
+       3630651
+      ]
+     },
+     "stats": {
+      "stepsMs": {
+       "median": 3110.961,
+       "p95": 3360.914,
+       "min": 3018.725,
+       "max": 3360.914
+      },
+      "observerMs": {
+       "median": 126.706,
+       "p95": 137.309,
+       "min": 115.894,
+       "max": 137.309
+      },
+      "plainMs": {
+       "median": 21.955,
+       "p95": 43.269,
+       "min": 20.038,
+       "max": 43.269
+      },
+      "autosaveMs": {
+       "median": 296.243,
+       "p95": 363.894,
+       "min": 258.782,
+       "max": 363.894
+      },
+      "routePersistMs": {
+       "median": 42.579,
+       "p95": 52.072,
+       "min": 28.955,
+       "max": 52.072
+      },
+      "totalMs": {
+       "median": 3709.494,
+       "p95": 4055.041,
+       "min": 3672.965,
+       "max": 4055.041
+      },
+      "processMs": {
+       "median": 3807,
+       "p95": 4146,
+       "min": 3747,
+       "max": 4146
+      },
+      "loadMs": {
+       "median": 104.56,
+       "p95": 127.027,
+       "min": 95.89,
+       "max": 127.027
+      },
+      "plainBytes": {
+       "median": 3284846,
+       "max": 3284846,
+       "min": 3284846
+      },
+      "autosaveBytes": {
+       "median": 1621950,
+       "max": 1621950,
+       "min": 1621950
+      },
+      "routePersistBytes": {
+       "median": 3630651,
+       "max": 3630651,
+       "min": 3630651
+      }
+     },
+     "pairedRatios": {
+      "stepsMs": {
+       "ratios": [
+        1.7421,
+        1.5863,
+        1.5112,
+        1.5715,
+        1.5446,
+        1.6728
+       ],
+       "median": 1.5789,
+       "min": 1.5112,
+       "max": 1.7421
+      },
+      "autosaveMs": {
+       "ratios": [
+        1.4757,
+        1.1343,
+        1.0945,
+        1.0521,
+        1.1463,
+        1.2279
+       ],
+       "median": 1.1403,
+       "min": 1.0521,
+       "max": 1.4757
+      },
+      "totalMs": {
+       "ratios": [
+        1.7256,
+        1.5413,
+        1.4511,
+        1.5336,
+        1.5121,
+        1.6434
+       ],
+       "median": 1.5375,
+       "min": 1.4511,
+       "max": 1.7256
+      },
+      "autosaveBytes": {
+       "ratios": [
+        1.0378,
+        1.0378,
+        1.0378,
+        1.0378,
+        1.0378,
+        1.0378
+       ],
+       "median": 1.0378,
+       "min": 1.0378,
+       "max": 1.0378
+      }
+     },
+     "stepsMedianRatioToLegacyMedian": 1.5905,
+     "autosaveMedianRatioToLegacyMedian": 1.2032,
+     "totalMedianRatioToLegacyMedian": 1.5375,
+     "target10pctMet": false,
+     "finalHashes": [
+      "22f02ddebc1eed3e7557e844d85f37a350b9d1d534394cfc5aed85f101f622d6"
+     ],
+     "errors": 0
+    },
+    "ct": {
+     "samples": 6,
+     "raw": {
+      "stepsMs": [
+       6102.065,
+       5912.211,
+       6502.133,
+       6531.877,
+       6600.788,
+       6969.293
+      ],
+      "observerMs": [
+       120.883,
+       114.418,
+       130.45,
+       134.508,
+       142.171,
+       156.823
+      ],
+      "plainMs": [
+       20.248,
+       32.184,
+       22.262,
+       22.458,
+       37.424,
+       31.799
+      ],
+      "autosaveMs": [
+       251.414,
+       249.181,
+       261.782,
+       346.646,
+       267.307,
+       392.504
+      ],
+      "routePersistMs": [
+       54.197,
+       34.666,
+       69.095,
+       50.335,
+       35.054,
+       40.725
+      ],
+      "totalMs": [
+       6855.142,
+       6646.319,
+       7332.198,
+       7457.325,
+       7418.701,
+       7994.126
+      ],
+      "processMs": [
+       6947,
+       6714,
+       7423,
+       7532,
+       7491,
+       8070
+      ],
+      "loadMs": [
+       284.315,
+       288.788,
+       310.459,
+       350.862,
+       309.996,
+       385.884
+      ],
+      "plainBytes": [
+       3284904,
+       3284904,
+       3284904,
+       3284904,
+       3284904,
+       3284904
+      ],
+      "autosaveBytes": [
+       1622838,
+       1622838,
+       1622838,
+       1622838,
+       1622838,
+       1622838
+      ],
+      "routePersistBytes": [
+       3630710,
+       3630710,
+       3630710,
+       3630710,
+       3630710,
+       3630710
+      ]
+     },
+     "stats": {
+      "stepsMs": {
+       "median": 6517.005,
+       "p95": 6969.293,
+       "min": 5912.211,
+       "max": 6969.293
+      },
+      "observerMs": {
+       "median": 132.479,
+       "p95": 156.823,
+       "min": 114.418,
+       "max": 156.823
+      },
+      "plainMs": {
+       "median": 27.128,
+       "p95": 37.424,
+       "min": 20.248,
+       "max": 37.424
+      },
+      "autosaveMs": {
+       "median": 264.544,
+       "p95": 392.504,
+       "min": 249.181,
+       "max": 392.504
+      },
+      "routePersistMs": {
+       "median": 45.53,
+       "p95": 69.095,
+       "min": 34.666,
+       "max": 69.095
+      },
+      "totalMs": {
+       "median": 7375.45,
+       "p95": 7994.126,
+       "min": 6646.319,
+       "max": 7994.126
+      },
+      "processMs": {
+       "median": 7457,
+       "p95": 8070,
+       "min": 6714,
+       "max": 8070
+      },
+      "loadMs": {
+       "median": 310.227,
+       "p95": 385.884,
+       "min": 284.315,
+       "max": 385.884
+      },
+      "plainBytes": {
+       "median": 3284904,
+       "max": 3284904,
+       "min": 3284904
+      },
+      "autosaveBytes": {
+       "median": 1622838,
+       "max": 1622838,
+       "min": 1622838
+      },
+      "routePersistBytes": {
+       "median": 3630710,
+       "max": 3630710,
+       "min": 3630710
+      }
+     },
+     "pairedRatios": {
+      "stepsMs": {
+       "ratios": [
+        3.5215,
+        3.0214,
+        3.1515,
+        3.3408,
+        3.0336,
+        3.6662
+       ],
+       "median": 3.2462,
+       "min": 3.0214,
+       "max": 3.6662
+      },
+      "autosaveMs": {
+       "ratios": [
+        1.148,
+        0.8483,
+        1.1071,
+        1.3542,
+        0.842,
+        1.8131
+       ],
+       "median": 1.1276,
+       "min": 0.842,
+       "max": 1.8131
+      },
+      "totalMs": {
+       "ratios": [
+        3.2207,
+        2.7427,
+        2.8885,
+        3.1046,
+        2.7664,
+        3.4792
+       ],
+       "median": 2.9966,
+       "min": 2.7427,
+       "max": 3.4792
+      },
+      "autosaveBytes": {
+       "ratios": [
+        1.0383,
+        1.0383,
+        1.0383,
+        1.0383,
+        1.0383,
+        1.0383
+       ],
+       "median": 1.0383,
+       "min": 1.0383,
+       "max": 1.0383
+      }
+     },
+     "stepsMedianRatioToLegacyMedian": 3.3319,
+     "autosaveMedianRatioToLegacyMedian": 1.0745,
+     "totalMedianRatioToLegacyMedian": 3.057,
+     "target10pctMet": false,
+     "finalHashes": [
+      "ae8e0914b5644c7cf6bb91be32f70655d9a85e27523b868ad5d8971444f1b84a"
+     ],
+     "errors": 0
+    },
+    "p": {
+     "samples": 6,
+     "raw": {
+      "stepsMs": [
+       4721.938,
+       4745.781,
+       4836.517,
+       5273.702,
+       4941.833,
+       4900.126
+      ],
+      "observerMs": [
+       118.347,
+       161.656,
+       128.24,
+       123.353,
+       139.344,
+       145.619
+      ],
+      "plainMs": [
+       23.583,
+       22.916,
+       22.82,
+       19.468,
+       40.493,
+       22.235
+      ],
+      "autosaveMs": [
+       294.461,
+       358.121,
+       264.287,
+       329.61,
+       349.908,
+       286.333
+      ],
+      "routePersistMs": [
+       29.015,
+       28.683,
+       31.266,
+       30.495,
+       29.649,
+       28.823
+      ],
+      "totalMs": [
+       5393.142,
+       5483.493,
+       5451.251,
+       5950.708,
+       5662.196,
+       5543.774
+      ],
+      "processMs": [
+       5481,
+       5566,
+       5530,
+       6027,
+       5743,
+       5617
+      ],
+      "loadMs": [
+       186.572,
+       150.05,
+       152.766,
+       158.828,
+       143.275,
+       146.623
+      ],
+      "plainBytes": [
+       3278276,
+       3278276,
+       3278276,
+       3278276,
+       3278276,
+       3278276
+      ],
+      "autosaveBytes": [
+       1619444,
+       1619444,
+       1619444,
+       1619444,
+       1619444,
+       1619444
+      ],
+      "routePersistBytes": [
+       3625077,
+       3625077,
+       3625077,
+       3625077,
+       3625077,
+       3625077
+      ]
+     },
+     "stats": {
+      "stepsMs": {
+       "median": 4868.322,
+       "p95": 5273.702,
+       "min": 4721.938,
+       "max": 5273.702
+      },
+      "observerMs": {
+       "median": 133.792,
+       "p95": 161.656,
+       "min": 118.347,
+       "max": 161.656
+      },
+      "plainMs": {
+       "median": 22.868,
+       "p95": 40.493,
+       "min": 19.468,
+       "max": 40.493
+      },
+      "autosaveMs": {
+       "median": 312.036,
+       "p95": 358.121,
+       "min": 264.287,
+       "max": 358.121
+      },
+      "routePersistMs": {
+       "median": 29.332,
+       "p95": 31.266,
+       "min": 28.683,
+       "max": 31.266
+      },
+      "totalMs": {
+       "median": 5513.633,
+       "p95": 5950.708,
+       "min": 5393.142,
+       "max": 5950.708
+      },
+      "processMs": {
+       "median": 5591.5,
+       "p95": 6027,
+       "min": 5481,
+       "max": 6027
+      },
+      "loadMs": {
+       "median": 151.408,
+       "p95": 186.572,
+       "min": 143.275,
+       "max": 186.572
+      },
+      "plainBytes": {
+       "median": 3278276,
+       "max": 3278276,
+       "min": 3278276
+      },
+      "autosaveBytes": {
+       "median": 1619444,
+       "max": 1619444,
+       "min": 1619444
+      },
+      "routePersistBytes": {
+       "median": 3625077,
+       "max": 3625077,
+       "min": 3625077
+      }
+     },
+     "pairedRatios": {
+      "stepsMs": {
+       "ratios": [
+        2.7251,
+        2.4253,
+        2.3442,
+        2.6973,
+        2.2712,
+        2.5777
+       ],
+       "median": 2.5015,
+       "min": 2.2712,
+       "max": 2.7251
+      },
+      "autosaveMs": {
+       "ratios": [
+        1.3446,
+        1.2192,
+        1.1177,
+        1.2877,
+        1.1022,
+        1.3227
+       ],
+       "median": 1.2534,
+       "min": 1.1022,
+       "max": 1.3446
+      },
+      "totalMs": {
+       "ratios": [
+        2.5338,
+        2.2628,
+        2.1475,
+        2.4774,
+        2.1114,
+        2.4128
+       ],
+       "median": 2.3378,
+       "min": 2.1114,
+       "max": 2.5338
+      },
+      "autosaveBytes": {
+       "ratios": [
+        1.0362,
+        1.0362,
+        1.0362,
+        1.0362,
+        1.0362,
+        1.0362
+       ],
+       "median": 1.0362,
+       "min": 1.0362,
+       "max": 1.0362
+      }
+     },
+     "stepsMedianRatioToLegacyMedian": 2.489,
+     "autosaveMedianRatioToLegacyMedian": 1.2674,
+     "totalMedianRatioToLegacyMedian": 2.2853,
+     "target10pctMet": false,
+     "finalHashes": [
+      "a630deeaae9f02b0479fa8b575bff8060a33002b7a5eef050e49db5d4696369c"
+     ],
+     "errors": 0
+    }
+   },
+   "B60-2": {
+    "legacy": {
+     "samples": 6,
+     "raw": {
+      "stepsMs": [
+       2479.333,
+       2550.796,
+       2429.288,
+       2175.667,
+       2430.221,
+       2339.785
+      ],
+      "observerMs": [
+       81.723,
+       77.957,
+       69.113,
+       70.5,
+       98.375,
+       73.722
+      ],
+      "plainMs": [
+       49.444,
+       25.185,
+       23.117,
+       21.336,
+       27.954,
+       20.99
+      ],
+      "autosaveMs": [
+       279.348,
+       258.581,
+       298.29,
+       226.602,
+       285.721,
+       219.528
+      ],
+      "routePersistMs": [
+       49.444,
+       25.185,
+       23.117,
+       21.336,
+       27.954,
+       20.99
+      ],
+      "totalMs": [
+       2995.232,
+       3010.812,
+       2910.931,
+       2611.915,
+       2958.891,
+       2769.29
+      ],
+      "processMs": [
+       3077,
+       3087,
+       2997,
+       2691,
+       3049,
+       2848
+      ],
+      "loadMs": [
+       88.698,
+       91.481,
+       83.434,
+       109.008,
+       107.697,
+       106.104
+      ],
+      "plainBytes": [
+       3224085,
+       3224085,
+       3224085,
+       3224085,
+       3224085,
+       3224085
+      ],
+      "autosaveBytes": [
+       1560008,
+       1560008,
+       1560008,
+       1560008,
+       1560008,
+       1560008
+      ],
+      "routePersistBytes": [
+       3224085,
+       3224085,
+       3224085,
+       3224085,
+       3224085,
+       3224085
+      ]
+     },
+     "stats": {
+      "stepsMs": {
+       "median": 2429.755,
+       "p95": 2550.796,
+       "min": 2175.667,
+       "max": 2550.796
+      },
+      "observerMs": {
+       "median": 75.839,
+       "p95": 98.375,
+       "min": 69.113,
+       "max": 98.375
+      },
+      "plainMs": {
+       "median": 24.151,
+       "p95": 49.444,
+       "min": 20.99,
+       "max": 49.444
+      },
+      "autosaveMs": {
+       "median": 268.965,
+       "p95": 298.29,
+       "min": 219.528,
+       "max": 298.29
+      },
+      "routePersistMs": {
+       "median": 24.151,
+       "p95": 49.444,
+       "min": 20.99,
+       "max": 49.444
+      },
+      "totalMs": {
+       "median": 2934.911,
+       "p95": 3010.812,
+       "min": 2611.915,
+       "max": 3010.812
+      },
+      "processMs": {
+       "median": 3023,
+       "p95": 3087,
+       "min": 2691,
+       "max": 3087
+      },
+      "loadMs": {
+       "median": 98.792,
+       "p95": 109.008,
+       "min": 83.434,
+       "max": 109.008
+      },
+      "plainBytes": {
+       "median": 3224085,
+       "max": 3224085,
+       "min": 3224085
+      },
+      "autosaveBytes": {
+       "median": 1560008,
+       "max": 1560008,
+       "min": 1560008
+      },
+      "routePersistBytes": {
+       "median": 3224085,
+       "max": 3224085,
+       "min": 3224085
+      }
+     },
+     "pairedRatios": {
+      "stepsMs": {
+       "ratios": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "median": 1,
+       "min": 1,
+       "max": 1
+      },
+      "autosaveMs": {
+       "ratios": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "median": 1,
+       "min": 1,
+       "max": 1
+      },
+      "totalMs": {
+       "ratios": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "median": 1,
+       "min": 1,
+       "max": 1
+      },
+      "autosaveBytes": {
+       "ratios": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "median": 1,
+       "min": 1,
+       "max": 1
+      }
+     },
+     "stepsMedianRatioToLegacyMedian": 1,
+     "autosaveMedianRatioToLegacyMedian": 1,
+     "totalMedianRatioToLegacyMedian": 1,
+     "target10pctMet": true,
+     "finalHashes": [
+      "88b393e32354882742b91a7d4973f1afabff6414f1e1824817e7770378c9b5bf"
+     ],
+     "errors": 0
+    },
+    "c": {
+     "samples": 6,
+     "raw": {
+      "stepsMs": [
+       3188.921,
+       3613.934,
+       3559.074,
+       3035.554,
+       3385.834,
+       3312.995
+      ],
+      "observerMs": [
+       145.24,
+       171.097,
+       185.906,
+       159.116,
+       163.938,
+       157.117
+      ],
+      "plainMs": [
+       33.357,
+       21.211,
+       22.418,
+       21.486,
+       21.233,
+       20.393
+      ],
+      "autosaveMs": [
+       275.512,
+       267.667,
+       351.087,
+       252.53,
+       268.477,
+       254.857
+      ],
+      "routePersistMs": [
+       36.876,
+       43.126,
+       37.108,
+       47.845,
+       40.18,
+       38.392
+      ],
+      "totalMs": [
+       3807.097,
+       4274.377,
+       4366.093,
+       3667.954,
+       4030.982,
+       3913.436
+      ],
+      "processMs": [
+       3890,
+       4358,
+       4445,
+       3799,
+       4115,
+       3998
+      ],
+      "loadMs": [
+       105.78,
+       137.024,
+       193.943,
+       129.692,
+       137.192,
+       113.988
+      ],
+      "plainBytes": [
+       3188912,
+       3188912,
+       3188912,
+       3188912,
+       3188912,
+       3188912
+      ],
+      "autosaveBytes": [
+       1589449,
+       1589449,
+       1589449,
+       1589449,
+       1589449,
+       1589449
+      ],
+      "routePersistBytes": [
+       3531371,
+       3531371,
+       3531371,
+       3531371,
+       3531371,
+       3531371
+      ]
+     },
+     "stats": {
+      "stepsMs": {
+       "median": 3349.414,
+       "p95": 3613.934,
+       "min": 3035.554,
+       "max": 3613.934
+      },
+      "observerMs": {
+       "median": 161.527,
+       "p95": 185.906,
+       "min": 145.24,
+       "max": 185.906
+      },
+      "plainMs": {
+       "median": 21.36,
+       "p95": 33.357,
+       "min": 20.393,
+       "max": 33.357
+      },
+      "autosaveMs": {
+       "median": 268.072,
+       "p95": 351.087,
+       "min": 252.53,
+       "max": 351.087
+      },
+      "routePersistMs": {
+       "median": 39.286,
+       "p95": 47.845,
+       "min": 36.876,
+       "max": 47.845
+      },
+      "totalMs": {
+       "median": 3972.209,
+       "p95": 4366.093,
+       "min": 3667.954,
+       "max": 4366.093
+      },
+      "processMs": {
+       "median": 4056.5,
+       "p95": 4445,
+       "min": 3799,
+       "max": 4445
+      },
+      "loadMs": {
+       "median": 133.358,
+       "p95": 193.943,
+       "min": 105.78,
+       "max": 193.943
+      },
+      "plainBytes": {
+       "median": 3188912,
+       "max": 3188912,
+       "min": 3188912
+      },
+      "autosaveBytes": {
+       "median": 1589449,
+       "max": 1589449,
+       "min": 1589449
+      },
+      "routePersistBytes": {
+       "median": 3531371,
+       "max": 3531371,
+       "min": 3531371
+      }
+     },
+     "pairedRatios": {
+      "stepsMs": {
+       "ratios": [
+        1.2862,
+        1.4168,
+        1.4651,
+        1.3952,
+        1.3932,
+        1.4159
+       ],
+       "median": 1.4056,
+       "min": 1.2862,
+       "max": 1.4651
+      },
+      "autosaveMs": {
+       "ratios": [
+        0.9863,
+        1.0351,
+        1.177,
+        1.1144,
+        0.9396,
+        1.1609
+       ],
+       "median": 1.0748,
+       "min": 0.9396,
+       "max": 1.177
+      },
+      "totalMs": {
+       "ratios": [
+        1.2711,
+        1.4197,
+        1.4999,
+        1.4043,
+        1.3623,
+        1.4132
+       ],
+       "median": 1.4087,
+       "min": 1.2711,
+       "max": 1.4999
+      },
+      "autosaveBytes": {
+       "ratios": [
+        1.0189,
+        1.0189,
+        1.0189,
+        1.0189,
+        1.0189,
+        1.0189
+       ],
+       "median": 1.0189,
+       "min": 1.0189,
+       "max": 1.0189
+      }
+     },
+     "stepsMedianRatioToLegacyMedian": 1.3785,
+     "autosaveMedianRatioToLegacyMedian": 0.9967,
+     "totalMedianRatioToLegacyMedian": 1.3534,
+     "target10pctMet": false,
+     "finalHashes": [
+      "5efbe0f5111f98906581afb2fac938024459788d6d20b13d8488aebca9ab14bb"
+     ],
+     "errors": 0
+    },
+    "ct": {
+     "samples": 6,
+     "raw": {
+      "stepsMs": [
+       7389.615,
+       7847.516,
+       7962.911,
+       7761.2,
+       7385.332,
+       7708.565
+      ],
+      "observerMs": [
+       283.321,
+       302.64,
+       276.108,
+       284.48,
+       275.073,
+       301.714
+      ],
+      "plainMs": [
+       22.651,
+       23.689,
+       25.683,
+       20.359,
+       45.7,
+       29.072
+      ],
+      "autosaveMs": [
+       257.388,
+       337.721,
+       323.774,
+       264.386,
+       332.344,
+       332.574
+      ],
+      "routePersistMs": [
+       33.591,
+       42.854,
+       41.05,
+       37.968,
+       74.984,
+       39.271
+      ],
+      "totalMs": [
+       8444.755,
+       8922.011,
+       9042.572,
+       8757.746,
+       8477.902,
+       8783.486
+      ],
+      "processMs": [
+       8521,
+       9002,
+       9126,
+       8827,
+       8584,
+       8866
+      ],
+      "loadMs": [
+       441.801,
+       351.905,
+       396.604,
+       373.924,
+       339.989,
+       357.04
+      ],
+      "plainBytes": [
+       3189158,
+       3189158,
+       3189158,
+       3189158,
+       3189158,
+       3189158
+      ],
+      "autosaveBytes": [
+       1590646,
+       1590646,
+       1590646,
+       1590646,
+       1590646,
+       1590646
+      ],
+      "routePersistBytes": [
+       3531618,
+       3531618,
+       3531618,
+       3531618,
+       3531618,
+       3531618
+      ]
+     },
+     "stats": {
+      "stepsMs": {
+       "median": 7734.882,
+       "p95": 7962.911,
+       "min": 7385.332,
+       "max": 7962.911
+      },
+      "observerMs": {
+       "median": 283.901,
+       "p95": 302.64,
+       "min": 275.073,
+       "max": 302.64
+      },
+      "plainMs": {
+       "median": 24.686,
+       "p95": 45.7,
+       "min": 20.359,
+       "max": 45.7
+      },
+      "autosaveMs": {
+       "median": 328.059,
+       "p95": 337.721,
+       "min": 257.388,
+       "max": 337.721
+      },
+      "routePersistMs": {
+       "median": 40.16,
+       "p95": 74.984,
+       "min": 33.591,
+       "max": 74.984
+      },
+      "totalMs": {
+       "median": 8770.616,
+       "p95": 9042.572,
+       "min": 8444.755,
+       "max": 9042.572
+      },
+      "processMs": {
+       "median": 8846.5,
+       "p95": 9126,
+       "min": 8521,
+       "max": 9126
+      },
+      "loadMs": {
+       "median": 365.482,
+       "p95": 441.801,
+       "min": 339.989,
+       "max": 441.801
+      },
+      "plainBytes": {
+       "median": 3189158,
+       "max": 3189158,
+       "min": 3189158
+      },
+      "autosaveBytes": {
+       "median": 1590646,
+       "max": 1590646,
+       "min": 1590646
+      },
+      "routePersistBytes": {
+       "median": 3531618,
+       "max": 3531618,
+       "min": 3531618
+      }
+     },
+     "pairedRatios": {
+      "stepsMs": {
+       "ratios": [
+        2.9805,
+        3.0765,
+        3.2779,
+        3.5673,
+        3.039,
+        3.2946
+       ],
+       "median": 3.1772,
+       "min": 2.9805,
+       "max": 3.5673
+      },
+      "autosaveMs": {
+       "ratios": [
+        0.9214,
+        1.3061,
+        1.0854,
+        1.1667,
+        1.1632,
+        1.515
+       ],
+       "median": 1.165,
+       "min": 0.9214,
+       "max": 1.515
+      },
+      "totalMs": {
+       "ratios": [
+        2.8194,
+        2.9633,
+        3.1064,
+        3.353,
+        2.8652,
+        3.1717
+       ],
+       "median": 3.0349,
+       "min": 2.8194,
+       "max": 3.353
+      },
+      "autosaveBytes": {
+       "ratios": [
+        1.0196,
+        1.0196,
+        1.0196,
+        1.0196,
+        1.0196,
+        1.0196
+       ],
+       "median": 1.0196,
+       "min": 1.0196,
+       "max": 1.0196
+      }
+     },
+     "stepsMedianRatioToLegacyMedian": 3.1834,
+     "autosaveMedianRatioToLegacyMedian": 1.2197,
+     "totalMedianRatioToLegacyMedian": 2.9884,
+     "target10pctMet": false,
+     "finalHashes": [
+      "27b66c3ab6766fc984ac6ae40ebe6169e0736c6a03cd754bf27b75ca54cda714"
+     ],
+     "errors": 0
+    },
+    "p": {
+     "samples": 6,
+     "raw": {
+      "stepsMs": [
+       5401.592,
+       5412.607,
+       5272.292,
+       5396.772,
+       5267.234,
+       5398.762
+      ],
+      "observerMs": [
+       142.941,
+       154.971,
+       160.551,
+       144.023,
+       180.501,
+       178.382
+      ],
+      "plainMs": [
+       21.78,
+       22.885,
+       19.643,
+       22.213,
+       23.277,
+       33.922
+      ],
+      "autosaveMs": [
+       263.409,
+       340.843,
+       259.803,
+       283.676,
+       268.989,
+       267.865
+      ],
+      "routePersistMs": [
+       28.717,
+       28.99,
+       28.93,
+       31.73,
+       34.063,
+       28.729
+      ],
+      "totalMs": [
+       6087.519,
+       6158.256,
+       5913.683,
+       6069.139,
+       5945.129,
+       6088.926
+      ],
+      "processMs": [
+       6165,
+       6289,
+       5987,
+       6155,
+       6018,
+       6180
+      ],
+      "loadMs": [
+       213.431,
+       176.985,
+       156.681,
+       173.305,
+       154.714,
+       160.819
+      ],
+      "plainBytes": [
+       3234276,
+       3234276,
+       3234276,
+       3234276,
+       3234276,
+       3234276
+      ],
+      "autosaveBytes": [
+       1606822,
+       1606822,
+       1606822,
+       1606822,
+       1606822,
+       1606822
+      ],
+      "routePersistBytes": [
+       3578961,
+       3578961,
+       3578961,
+       3578961,
+       3578961,
+       3578961
+      ]
+     },
+     "stats": {
+      "stepsMs": {
+       "median": 5397.767,
+       "p95": 5412.607,
+       "min": 5267.234,
+       "max": 5412.607
+      },
+      "observerMs": {
+       "median": 157.761,
+       "p95": 180.501,
+       "min": 142.941,
+       "max": 180.501
+      },
+      "plainMs": {
+       "median": 22.549,
+       "p95": 33.922,
+       "min": 19.643,
+       "max": 33.922
+      },
+      "autosaveMs": {
+       "median": 268.427,
+       "p95": 340.843,
+       "min": 259.803,
+       "max": 340.843
+      },
+      "routePersistMs": {
+       "median": 28.96,
+       "p95": 34.063,
+       "min": 28.717,
+       "max": 34.063
+      },
+      "totalMs": {
+       "median": 6078.329,
+       "p95": 6158.256,
+       "min": 5913.683,
+       "max": 6158.256
+      },
+      "processMs": {
+       "median": 6160,
+       "p95": 6289,
+       "min": 5987,
+       "max": 6289
+      },
+      "loadMs": {
+       "median": 167.062,
+       "p95": 213.431,
+       "min": 154.714,
+       "max": 213.431
+      },
+      "plainBytes": {
+       "median": 3234276,
+       "max": 3234276,
+       "min": 3234276
+      },
+      "autosaveBytes": {
+       "median": 1606822,
+       "max": 1606822,
+       "min": 1606822
+      },
+      "routePersistBytes": {
+       "median": 3578961,
+       "max": 3578961,
+       "min": 3578961
+      }
+     },
+     "pairedRatios": {
+      "stepsMs": {
+       "ratios": [
+        2.1786,
+        2.1219,
+        2.1703,
+        2.4805,
+        2.1674,
+        2.3074
+       ],
+       "median": 2.1745,
+       "min": 2.1219,
+       "max": 2.4805
+      },
+      "autosaveMs": {
+       "ratios": [
+        0.9429,
+        1.3181,
+        0.871,
+        1.2519,
+        0.9414,
+        1.2202
+       ],
+       "median": 1.0816,
+       "min": 0.871,
+       "max": 1.3181
+      },
+      "totalMs": {
+       "ratios": [
+        2.0324,
+        2.0454,
+        2.0315,
+        2.3236,
+        2.0092,
+        2.1987
+       ],
+       "median": 2.0389,
+       "min": 2.0092,
+       "max": 2.3236
+      },
+      "autosaveBytes": {
+       "ratios": [
+        1.03,
+        1.03,
+        1.03,
+        1.03,
+        1.03,
+        1.03
+       ],
+       "median": 1.03,
+       "min": 1.03,
+       "max": 1.03
+      }
+     },
+     "stepsMedianRatioToLegacyMedian": 2.2215,
+     "autosaveMedianRatioToLegacyMedian": 0.998,
+     "totalMedianRatioToLegacyMedian": 2.071,
+     "target10pctMet": false,
+     "finalHashes": [
+      "373b5f112fb8a3347ddcf5eb924a896939b3bd83517d6ddb5178b1d167c15020"
+     ],
+     "errors": 0
+    }
+   }
+  },
+  "target": {
+   "limit": "+10% total simulation regression vs comparable legacy",
+   "metAnyCandidateArm": false,
+   "allMet": false,
+   "conclusion": "Not met. Portable CH23 power and CH32 transcendental fixed-point math dominate candidate simulation steps; no threshold relaxation. Route envelope adds modest last-quarter autosave time/bytes. Rejected alternatives documented in README."
+  },
+  "source": "docs/ch60/raw/bench-summary.json"
+ },
+ "profile": {
+  "sampling": {
+   "profiler": "node --cpu-prof",
+   "intervalUs": 1000,
+   "runsPerArm": 1,
+   "excludedFromBenchmark": true,
+   "note": "sampling adds profiler overhead; use for hot-path ranking only"
+  },
+  "source": "docs/ch60/raw/profile-summary.json",
+  "arms": {
+   "legacy": {
+    "run": {
+     "stepsMs": 1829.581,
+     "observerMs": 61.208,
+     "autosaveMs": 226.723,
+     "totalMs": 2242.919,
+     "plainBytes": 3224085
+    },
+    "profile": {
+     "samples": 1651,
+     "totalSelfMs": 2278.06,
+     "topFiles": [
+      {
+       "file": "office.js",
+       "selfMs": 369.47,
+       "pct": 16.22
+      },
+      {
+       "file": "politics.js",
+       "selfMs": 209.27,
+       "pct": 9.19
+      },
+      {
+       "file": "pack.js",
+       "selfMs": 206.19,
+       "pct": 9.05
+      },
+      {
+       "file": "mind.js",
+       "selfMs": 162.83,
+       "pct": 7.15
+      },
+      {
+       "file": "congress.js",
+       "selfMs": 151.67,
+       "pct": 6.66
+      },
+      {
+       "file": "beliefs.js",
+       "selfMs": 124.31,
+       "pct": 5.46
+      },
+      {
+       "file": "economy.js",
+       "selfMs": 109.63,
+       "pct": 4.81
+      },
+      {
+       "file": "util.js",
+       "selfMs": 93.4,
+       "pct": 4.1
+      }
+     ],
+     "top": [
+      {
+       "site": "V@office.js:73",
+       "selfMs": 184.97,
+       "pct": 8.12
+      },
+      {
+       "site": "pkSum@pack.js:87",
+       "selfMs": 105.02,
+       "pct": 4.61
+      },
+      {
+       "site": "hn@politics.js:14",
+       "selfMs": 101.86,
+       "pct": 4.47
+      },
+      {
+       "site": "pkLz@pack.js:88",
+       "selfMs": 76.1,
+       "pct": 3.34
+      },
+      {
+       "site": "stepS@economy.js:28",
+       "selfMs": 75.28,
+       "pct": 3.3
+      },
+      {
+       "site": "cl@util.js:2",
+       "selfMs": 67.69,
+       "pct": 2.97
+      },
+      {
+       "site": "mdUtil@mind.js:26",
+       "selfMs": 64.75,
+       "pct": 2.84
+      },
+      {
+       "site": "pjBase@politics.js:61",
+       "selfMs": 60.87,
+       "pct": 2.67
+      },
+      {
+       "site": "(garbage collector)@:0",
+       "selfMs": 54.4,
+       "pct": 2.39
+      },
+      {
+       "site": "beliefValue@beliefs.js:82",
+       "selfMs": 50.34,
+       "pct": 2.21
+      },
+      {
+       "site": "vote@office.js:99",
+       "selfMs": 45.07,
+       "pct": 1.98
+      },
+      {
+       "site": "ecStep@econ.js:43",
+       "selfMs": 44.78,
+       "pct": 1.97
+      }
+     ]
+    }
+   },
+   "c": {
+    "run": {
+     "stepsMs": 2855.48,
+     "observerMs": 138.749,
+     "autosaveMs": 268.086,
+     "totalMs": 3430.079,
+     "plainBytes": 3188912
+    },
+    "profile": {
+     "samples": 2385,
+     "totalSelfMs": 3468.56,
+     "topFiles": [
+      {
+       "file": "util.js",
+       "selfMs": 1144.48,
+       "pct": 33
+      },
+      {
+       "file": "office.js",
+       "selfMs": 383.78,
+       "pct": 11.06
+      },
+      {
+       "file": "pack.js",
+       "selfMs": 226.07,
+       "pct": 6.52
+      },
+      {
+       "file": "congress.js",
+       "selfMs": 211.36,
+       "pct": 6.09
+      },
+      {
+       "file": "politics.js",
+       "selfMs": 197.39,
+       "pct": 5.69
+      },
+      {
+       "file": "beliefs.js",
+       "selfMs": 148.05,
+       "pct": 4.27
+      },
+      {
+       "file": "mind.js",
+       "selfMs": 135.98,
+       "pct": 3.92
+      },
+      {
+       "file": "",
+       "selfMs": 134.7,
+       "pct": 3.88
+      }
+     ],
+     "top": [
+      {
+       "site": "twoProd@util.js:37",
+       "selfMs": 618.68,
+       "pct": 17.84
+      },
+      {
+       "site": "power@util.js:73",
+       "selfMs": 207.66,
+       "pct": 5.99
+      },
+      {
+       "site": "V@office.js:73",
+       "selfMs": 185.38,
+       "pct": 5.34
+      },
+      {
+       "site": "pkSum@pack.js:87",
+       "selfMs": 112.28,
+       "pct": 3.24
+      },
+      {
+       "site": "stepS@economy.js:28",
+       "selfMs": 94.61,
+       "pct": 2.73
+      },
+      {
+       "site": "(garbage collector)@:0",
+       "selfMs": 94.43,
+       "pct": 2.72
+      },
+      {
+       "site": "hn@politics.js:14",
+       "selfMs": 90,
+       "pct": 2.59
+      },
+      {
+       "site": "pkLz@pack.js:88",
+       "selfMs": 88.91,
+       "pct": 2.56
+      },
+      {
+       "site": "twoSum@util.js:29",
+       "selfMs": 86.26,
+       "pct": 2.49
+      },
+      {
+       "site": "cl@util.js:2",
+       "selfMs": 83.01,
+       "pct": 2.39
+      },
+      {
+       "site": "beliefValue@beliefs.js:82",
+       "selfMs": 71.97,
+       "pct": 2.07
+      },
+      {
+       "site": "mdUtil@mind.js:26",
+       "selfMs": 55.11,
+       "pct": 1.59
+      }
+     ]
+    }
+   },
+   "ct": {
+    "run": {
+     "stepsMs": 6669.283,
+     "observerMs": 233.946,
+     "autosaveMs": 269.095,
+     "totalMs": 7550.948,
+     "plainBytes": 3189158
+    },
+    "profile": {
+     "samples": 4945,
+     "totalSelfMs": 7579.35,
+     "topFiles": [
+      {
+       "file": "util.js",
+       "selfMs": 4714.48,
+       "pct": 62.2
+      },
+      {
+       "file": "office.js",
+       "selfMs": 486.77,
+       "pct": 6.42
+      },
+      {
+       "file": "congress.js",
+       "selfMs": 259.52,
+       "pct": 3.42
+      },
+      {
+       "file": "",
+       "selfMs": 250.19,
+       "pct": 3.3
+      },
+      {
+       "file": "politics.js",
+       "selfMs": 243.26,
+       "pct": 3.21
+      },
+      {
+       "file": "pack.js",
+       "selfMs": 228.22,
+       "pct": 3.01
+      },
+      {
+       "file": "mind.js",
+       "selfMs": 202.17,
+       "pct": 2.67
+      },
+      {
+       "file": "beliefs.js",
+       "selfMs": 166.49,
+       "pct": 2.2
+      }
+     ],
+     "top": [
+      {
+       "site": "trig@util.js:390",
+       "selfMs": 1224.96,
+       "pct": 16.16
+      },
+      {
+       "site": "mul@util.js:376",
+       "selfMs": 1218.56,
+       "pct": 16.08
+      },
+      {
+       "site": "twoProd@util.js:37",
+       "selfMs": 542.64,
+       "pct": 7.16
+      },
+      {
+       "site": "nearest@util.js:377",
+       "selfMs": 286.18,
+       "pct": 3.78
+      },
+      {
+       "site": "power@util.js:73",
+       "selfMs": 224.71,
+       "pct": 2.96
+      },
+      {
+       "site": "(garbage collector)@:0",
+       "selfMs": 213.53,
+       "pct": 2.82
+      },
+      {
+       "site": "V@office.js:73",
+       "selfMs": 210.56,
+       "pct": 2.78
+      },
+      {
+       "site": "functions.<computed>@util.js:461",
+       "selfMs": 207.44,
+       "pct": 2.74
+      },
+      {
+       "site": "fixed@util.js:375",
+       "selfMs": 143.94,
+       "pct": 1.9
+      },
+      {
+       "site": "out@util.js:375",
+       "selfMs": 138.43,
+       "pct": 1.83
+      },
+      {
+       "site": "pkSum@pack.js:87",
+       "selfMs": 120.76,
+       "pct": 1.59
+      },
+      {
+       "site": "log@util.js:424",
+       "selfMs": 113.07,
+       "pct": 1.49
+      }
+     ]
+    }
+   },
+   "p": {
+    "run": {
+     "stepsMs": 4676.211,
+     "observerMs": 133.024,
+     "autosaveMs": 270.115,
+     "totalMs": 5296.509,
+     "plainBytes": 3234276
+    },
+    "profile": {
+     "samples": 3536,
+     "totalSelfMs": 5328.71,
+     "topFiles": [
+      {
+       "file": "util.js",
+       "selfMs": 2594.69,
+       "pct": 48.69
+      },
+      {
+       "file": "office.js",
+       "selfMs": 421.45,
+       "pct": 7.91
+      },
+      {
+       "file": "congress.js",
+       "selfMs": 235.28,
+       "pct": 4.42
+      },
+      {
+       "file": "pack.js",
+       "selfMs": 232.49,
+       "pct": 4.36
+      },
+      {
+       "file": "politics.js",
+       "selfMs": 229.37,
+       "pct": 4.3
+      },
+      {
+       "file": "",
+       "selfMs": 205.12,
+       "pct": 3.85
+      },
+      {
+       "file": "beliefs.js",
+       "selfMs": 193.72,
+       "pct": 3.64
+      },
+      {
+       "file": "mind.js",
+       "selfMs": 178.8,
+       "pct": 3.36
+      }
+     ],
+     "top": [
+      {
+       "site": "twoProd@util.js:37",
+       "selfMs": 533.03,
+       "pct": 10
+      },
+      {
+       "site": "mul@util.js:376",
+       "selfMs": 457.81,
+       "pct": 8.59
+      },
+      {
+       "site": "trig@util.js:390",
+       "selfMs": 358.67,
+       "pct": 6.73
+      },
+      {
+       "site": "power@util.js:73",
+       "selfMs": 229.69,
+       "pct": 4.31
+      },
+      {
+       "site": "math.<computed>@util.js:482",
+       "selfMs": 188.94,
+       "pct": 3.55
+      },
+      {
+       "site": "V@office.js:73",
+       "selfMs": 175.52,
+       "pct": 3.29
+      },
+      {
+       "site": "(garbage collector)@:0",
+       "selfMs": 172.48,
+       "pct": 3.24
+      },
+      {
+       "site": "pkSum@pack.js:87",
+       "selfMs": 133.95,
+       "pct": 2.51
+      },
+      {
+       "site": "twoSum@util.js:29",
+       "selfMs": 97.24,
+       "pct": 1.82
+      },
+      {
+       "site": "stepS@economy.js:28",
+       "selfMs": 94.37,
+       "pct": 1.77
+      },
+      {
+       "site": "ch60Math@util.js:502",
+       "selfMs": 91.39,
+       "pct": 1.72
+      },
+      {
+       "site": "pjBase@politics.js:61",
+       "selfMs": 89.28,
+       "pct": 1.68
+      }
+     ]
+    }
+   }
+  }
+ },
+ "failuresAndExplicitLimits": [
+  {
+   "id": "historical-original-node22-frozen-failure",
+   "status": "expected historical failure remains visible",
+   "detail": {
+    "exit": 1,
+    "reasonObserved": true,
+    "log": "docs/ch60/raw/gates/original-frozen-node22.log"
+   }
+  },
+  {
+   "id": "arm-C-chromium-residual",
+   "job": "N60-1",
+   "detail": [
+    {
+     "q": 0,
+     "field": "sha256",
+     "a": "8bb435165d8d7793218ed226d63c2188fa9ef4578c62752b45bbfb654dc944c5",
+     "b": "c9f547d76af88a1496238bddbc3a0f2073e53e35ce39550e7ca1521754b0a335"
+    },
+    {
+     "q": 0,
+     "field": "env",
+     "a": {
+      "bytes": 799757,
+      "sha256": "9581249f35556a06d4d50856085077e17af6f478b09cd9e6d862d02cf916d3d9"
+     },
+     "b": {
+      "bytes": 799757,
+      "sha256": "047a32e293e7a0092552d6d8b3f74c20af14e074056ccabb30a089c1cc15add6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "arm-C-chromium-residual",
+   "job": "N60-2",
+   "detail": [
+    {
+     "q": 0,
+     "field": "bytes",
+     "a": 648800,
+     "b": 648797
+    },
+    {
+     "q": 0,
+     "field": "sha256",
+     "a": "a2203422a5e05486c902da8437d6e78ccf2cbc568ec1696b8c4b67672d82ff5f",
+     "b": "d6a704542089c1af41c6ba2f472d8a48d22aea66f949d2c9044576fd4b8af279"
+    }
+   ]
+  },
+  {
+   "id": "arm-C-chromium-residual",
+   "job": "N60-3",
+   "detail": [
+    {
+     "q": 0,
+     "field": "bytes",
+     "a": 630318,
+     "b": 630335
+    },
+    {
+     "q": 0,
+     "field": "sha256",
+     "a": "36fa7b4d092b2dc5e0f6714bbe571e1c52981a81acb57d06917c4f60487772c3",
+     "b": "7ca50e634ad65432e3b1786375eeed5a27829dc0343490a6b9bcd2bf72673fd4"
+    }
+   ]
+  },
+  {
+   "id": "arm-C-chromium-residual",
+   "job": "N60-4",
+   "detail": [
+    {
+     "q": 0,
+     "field": "bytes",
+     "a": 669344,
+     "b": 669351
+    },
+    {
+     "q": 0,
+     "field": "sha256",
+     "a": "694f975d9b2a5a99be54faad652bb3b83e3a6d8cc11c57a531f9056433d3ecc5",
+     "b": "0f7d52a06ffbe4048adfe145cf6d24570a65ffb35baa465e00ae458bb58cd667"
+    }
+   ]
+  },
+  {
+   "id": "arm-P-comparison-only",
+   "detail": "P uses keyed SHA selection/cache; not adopted as desktop candidate."
+  },
+  {
+   "id": "N60-2-no-driver-state-exact",
+   "detail": "Preregistered expectation of mismatch without driver checkpoint was not observed for N60-2; Brain checkpoint is empty except blocked t84/q15 and q17-19 decisions do not use it. H49-3 is Brain-sensitive and demonstrates separation."
+  },
+  {
+   "id": "legacy-H49-3-cross-host-limitation",
+   "detail": "Production #329 q16 payload differs between Node26 and Node22; legacy cross-host continuation cannot match direct destination trace. CT q16/resume are exact across Node26/22/Chrome."
+  },
+  {
+   "id": "performance-target-not-met",
+   "job": "B60-1",
+   "arm": "c",
+   "stepsRatio": 1.5905,
+   "totalRatio": 1.5375,
+   "autosaveTimeRatio": 1.2032,
+   "autosaveBytes": 1621950,
+   "legacyAutosaveBytes": 1562937
+  },
+  {
+   "id": "performance-target-not-met",
+   "job": "B60-1",
+   "arm": "ct",
+   "stepsRatio": 3.3319,
+   "totalRatio": 3.057,
+   "autosaveTimeRatio": 1.0745,
+   "autosaveBytes": 1622838,
+   "legacyAutosaveBytes": 1562937
+  },
+  {
+   "id": "performance-target-not-met",
+   "job": "B60-1",
+   "arm": "p",
+   "stepsRatio": 2.489,
+   "totalRatio": 2.2853,
+   "autosaveTimeRatio": 1.2674,
+   "autosaveBytes": 1619444,
+   "legacyAutosaveBytes": 1562937
+  },
+  {
+   "id": "performance-target-not-met",
+   "job": "B60-2",
+   "arm": "c",
+   "stepsRatio": 1.3785,
+   "totalRatio": 1.3534,
+   "autosaveTimeRatio": 0.9967,
+   "autosaveBytes": 1589449,
+   "legacyAutosaveBytes": 1560008
+  },
+  {
+   "id": "performance-target-not-met",
+   "job": "B60-2",
+   "arm": "ct",
+   "stepsRatio": 3.1834,
+   "totalRatio": 2.9884,
+   "autosaveTimeRatio": 1.2197,
+   "autosaveBytes": 1590646,
+   "legacyAutosaveBytes": 1560008
+  },
+  {
+   "id": "performance-target-not-met",
+   "job": "B60-2",
+   "arm": "p",
+   "stepsRatio": 2.2215,
+   "totalRatio": 2.071,
+   "autosaveTimeRatio": 0.998,
+   "autosaveBytes": 1606822,
+   "legacyAutosaveBytes": 1560008
+  }
+ ],
+ "qualification": {
+  "arm": "ct",
+  "version": "ch60-ct-1",
+  "directExactAcrossHosts": true,
+  "politicalInvariantsPass": true,
+  "unchangedGatesCandidatePass": true,
+  "desktopUiPass": true,
+  "resumeDriverCheckpointPass": true,
+  "controlsPass": true,
+  "containmentPass": true,
+  "bridgePass": true,
+  "performance10pctMet": false,
+  "ctQualifiedForExplicitOptInDesktopCandidate": true,
+  "decision": "CT qualifies under preregistered correctness/safety criteria for explicit opt-in QA desktop candidate only (?rules=ch60-ct-1&seed=<seed>); default remains legacy; no production merge; independent non-author confirmation remains required."
+ },
+ "limits": {
+  "authorOnly": true,
+  "independentConfirmationRequired": true,
+  "hosts": [
+   "Windows Node 26.14.0",
+   "Node 22.24.0",
+   "Playwright Chromium 159.0.8154.6"
+  ],
+  "noLinuxRun": true,
+  "noDefaultActivation": true,
+  "noProductionMerge": true,
+  "noPaidResources": true
+ }
+}

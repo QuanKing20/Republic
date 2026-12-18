@@ -13,11 +13,17 @@ function loadCandidate(arm, skip) {
   const store = {}, els = {};
   const el = id => els[id] || (els[id] = { id, value: "", innerHTML: "", style: {} });
   const ctx = vm.createContext({
-    document: { getElementById: el }, console, Date, Math, JSON,
+    document: { getElementById: el }, console, Date, Math, JSON, URLSearchParams,
     localStorage: { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); } },
   });
   const skipSet = new Set(Array.isArray(skip) ? skip : []);
-  for (const f of HARNESS_ORDER) if (!skipSet.has(f)) vm.runInContext(fs.readFileSync(path.join(srcDir, f + ".js"), "utf8"), ctx, { filename: f + ".js" });
+  for (const f of HARNESS_ORDER) {
+    if (skipSet.has(f)) continue;
+    // Mirror the real page: assets/portraits/index.js is loaded before pface.js (CH32 precedent).
+    // CH60_NO_PLIB=1 reproduces the CH49 Node harness (no portrait catalog) for the C bridge only.
+    if (f === "pface" && process.env.CH60_NO_PLIB !== "1") vm.runInContext(fs.readFileSync(path.join(ROOT, "assets/portraits/index.js"), "utf8"), ctx, { filename: "assets/portraits/index.js" });
+    vm.runInContext(fs.readFileSync(path.join(srcDir, f + ".js"), "utf8"), ctx, { filename: f + ".js" });
+  }
   function run(code, data) {
     if (arguments.length === 1) return vm.runInContext(code, ctx);
     if (Object.hasOwn(ctx, "__qaData")) throw Error("Nested QA data binding");

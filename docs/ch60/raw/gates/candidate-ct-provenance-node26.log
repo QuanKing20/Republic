@@ -1,0 +1,27 @@
+✔ V7/V8 integrates the exact qualified shell, career-navigation and CH19 national-screen sources without touching V6/V5 tooling (7.6926ms)
+✔ Foundation button overrides exclude the Executive .xg workspace so selection hierarchy survives (0.492ms)
+✔ V7 Designs Navigation and Settings share ST.shell while legacy proto shells stay explicit (0.4698ms)
+✔ V7 review fixes cover Dispatch focus overlay, collapsed labels and rail-pin accessible name (0.8405ms)
+✔ V8 source integrity validates LF and complete CRLF checkouts of every pinned V7/V8 source (19.3371ms)
+✔ V8 source-integrity manifest records the exact upstream pins and the three minimal CH19 hook deltas (0.7572ms)
+✔ V8 CH19 changes only the recorded hooks relative to the pinned V7 base in ui.js, menu.js and index.html (3.1121ms)
+✔ V8 pinned source files carry -text attributes so fresh Windows and Linux checkouts preserve the LF blob (0.597ms)
+✔ V8 source integrity rejects changed content, mixed endings, lone CR, invalid UTF-8 and wrong Git blobs (11.2118ms)
+✔ the runner exercises the defect, can fail, and measures the real page (1.6897ms)
+✔ the evidence was measured on this revision and rejected nothing (3.557ms)
+✔ installing the player in an executive office stores that office's constituency and round-trips it (0.2531ms)
+✔ a stale district record is preserved by the load and reconciled by the next quarter (0.1964ms)
+✔ five save/load cycles in every office level keep the same stored game (0.2511ms)
+✔ a governorship saved mid-career replays identically from the save (0.2003ms)
+✔ an older save with no district still loads, gets one, and invents nobody (0.2524ms)
+✔ the real page loads the governor save unchanged and names the state as the constituency (0.1793ms)
+✔ in process: loading a governor's save changes no stored field, and the quarter reconciles it (630.8196ms)
+✔ the load path keeps a stored district; the derivation lives in the office change and the quarter (246.4621ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1005.6568

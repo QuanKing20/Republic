@@ -1,0 +1,13 @@
+original-frozen-node26 exit=0 pass=true ms=19541
+original-budget-node26 exit=0 pass=true ms=4360
+original-provenance-node26 exit=0 pass=true ms=396
+original-frozen-node22 exit=1 pass=true ms=33196
+original-budget-node22 exit=0 pass=true ms=7348
+original-provenance-node22 exit=0 pass=true ms=726
+candidate-ct-frozen-node26 exit=0 pass=true ms=89153
+candidate-ct-budget-node26 exit=0 pass=true ms=14713
+candidate-ct-provenance-node26 exit=0 pass=true ms=1069
+candidate-ct-frozen-node22 exit=0 pass=true ms=141409
+candidate-ct-budget-node22 exit=0 pass=true ms=22993
+candidate-ct-provenance-node22 exit=0 pass=true ms=2319
+DONE pass=12/12 failures=[]

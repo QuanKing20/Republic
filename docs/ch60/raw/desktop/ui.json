@@ -1,0 +1,497 @@
+{
+ "schema": "ch60-desktop-ui/1",
+ "at": "2026-12-18T12:20:06.565Z",
+ "referenceCheck": {
+  "q16MatchesDirectRun": true,
+  "ref": {
+   "schema": "ch60-desktop-reference/1",
+   "q16": {
+    "bytes": 2249655,
+    "sha256": "103051c981e20309b440b2caa6f815fd7b0c27215bb59ea08ef198318c463282"
+   },
+   "quarters": [
+    {
+     "q": 17,
+     "bytes": 2305192,
+     "sha256": "7871a862fbad16f0087d886a85a6f69dd89a2b9674edefdbabbceee1550fc896",
+     "stateQ": 17
+    },
+    {
+     "q": 18,
+     "bytes": 2402784,
+     "sha256": "b9e30f44d32f36806940103fbc428c94acd5e476eda1cb5cf6668cc0a3b6cf7b",
+     "stateQ": 18
+    },
+    {
+     "q": 19,
+     "bytes": 2478100,
+     "sha256": "eff36ab7b8530744daa5e5096ded81dac846cd09ae3686d3a57579d71599fc49",
+     "stateQ": 19
+    }
+   ]
+  }
+ },
+ "flows": {
+  "candidateCT": {
+   "optIn": {
+    "current": {
+     "ruleset": "candidate",
+     "version": "ch60-ct-1",
+     "seed": 610101
+    },
+    "optIn": {
+     "attempted": true,
+     "ok": true,
+     "error": null,
+     "route": {
+      "ruleset": "candidate",
+      "version": "ch60-ct-1",
+      "seed": 610101
+     }
+    }
+   },
+   "importQ16": {
+    "state": {
+     "q": 16,
+     "R": 1315656558,
+     "sxr": -623783300,
+     "nm": "QA Player",
+     "len": 2243791,
+     "fnv": 4192860765
+    },
+    "saveText": {
+     "bytes": 2249655,
+     "sha256": "103051c981e20309b440b2caa6f815fd7b0c27215bb59ea08ef198318c463282"
+    },
+    "matchesReferenceQ16": true
+   },
+   "saveSlot1": {
+    "storedPacked": true,
+    "route": {
+     "ok": true,
+     "app": "republic-route",
+     "schema": "republic-route/1",
+     "route": {
+      "ruleset": "portable",
+      "version": "ch60-ct-1",
+      "seed": 610101
+     },
+     "keys": [
+      "app",
+      "payload",
+      "route",
+      "schema"
+     ],
+     "rkeys": [
+      "ruleset",
+      "seed",
+      "version"
+     ],
+     "payloadBytes": 2249655,
+     "payloadSha256": "103051c981e20309b440b2caa6f815fd7b0c27215bb59ea08ef198318c463282"
+    },
+    "matchesReferenceQ16": true,
+    "rpmPresent": true
+   },
+   "autosaveQ17": {
+    "route": {
+     "ok": true,
+     "app": "republic-route",
+     "schema": "republic-route/1",
+     "route": {
+      "ruleset": "portable",
+      "version": "ch60-ct-1",
+      "seed": 610101
+     },
+     "keys": [
+      "app",
+      "payload",
+      "route",
+      "schema"
+     ],
+     "rkeys": [
+      "ruleset",
+      "seed",
+      "version"
+     ],
+     "payloadBytes": 2305192,
+     "payloadSha256": "7871a862fbad16f0087d886a85a6f69dd89a2b9674edefdbabbceee1550fc896"
+    },
+    "matchesReferenceQ17": true,
+    "matchesReferenceBytes": true
+   },
+   "exportQ17": {
+    "suggested": "republic-PA-Q2-2031.json",
+    "route": {
+     "ok": true,
+     "app": "republic-route",
+     "schema": "republic-route/1",
+     "route": {
+      "ruleset": "portable",
+      "version": "ch60-ct-1",
+      "seed": 610101
+     },
+     "keys": [
+      "app",
+      "payload",
+      "route",
+      "schema"
+     ],
+     "rkeys": [
+      "ruleset",
+      "seed",
+      "version"
+     ],
+     "payloadBytes": 2305192,
+     "payloadSha256": "7871a862fbad16f0087d886a85a6f69dd89a2b9674edefdbabbceee1550fc896"
+    },
+    "matchesReferenceQ17": true,
+    "equalsUnpackedAutosave": true,
+    "bytes": 2573062
+   },
+   "afterReloadOptIn": {
+    "current": {
+     "ruleset": "candidate",
+     "version": "ch60-ct-1",
+     "seed": 610101
+    },
+    "optIn": {
+     "attempted": true,
+     "ok": true,
+     "error": null,
+     "route": {
+      "ruleset": "candidate",
+      "version": "ch60-ct-1",
+      "seed": 610101
+     }
+    }
+   },
+   "reloadLoadSlot1": {
+    "state": {
+     "q": 16,
+     "R": 1315656558,
+     "sxr": -623783300,
+     "nm": "QA Player",
+     "len": 2243791,
+     "fnv": 4192860765
+    },
+    "saveText": {
+     "bytes": 2249655,
+     "sha256": "103051c981e20309b440b2caa6f815fd7b0c27215bb59ea08ef198318c463282"
+    },
+    "matchesReferenceQ16": true
+   },
+   "reloadImportExportQ17": {
+    "state": {
+     "q": 17,
+     "R": 965645373,
+     "sxr": -740758597,
+     "nm": "QA Player",
+     "len": 2299048,
+     "fnv": 3025457862
+    },
+    "saveText": {
+     "bytes": 2305192,
+     "sha256": "7871a862fbad16f0087d886a85a6f69dd89a2b9674edefdbabbceee1550fc896"
+    },
+    "matchesReferenceQ17": true
+   },
+   "continue": [
+    {
+     "q": 18,
+     "routeOk": true,
+     "sha256": "b9e30f44d32f36806940103fbc428c94acd5e476eda1cb5cf6668cc0a3b6cf7b",
+     "bytes": 2402784,
+     "matchesReference": true
+    },
+    {
+     "q": 19,
+     "routeOk": true,
+     "sha256": "eff36ab7b8530744daa5e5096ded81dac846cd09ae3686d3a57579d71599fc49",
+     "bytes": 2478100,
+     "matchesReference": true
+    }
+   ],
+   "appErrors": []
+  }
+ },
+ "rejections": {
+  "candidateMode": {
+   "cases": {
+    "unversioned_plain_legacy": {
+     "file": "C:\\Users\\dquan\\AppData\\Local\\Temp\\ch60\\desktop-bad\\unversioned-plain-legacy.json",
+     "message": "This save has no rules version. Candidate mode will not load an unversioned legacy save. Your current game is untouched.",
+     "statusText": "This save has no rules version. Candidate mode will not load an unversioned legacy save. Your current game is untouched.",
+     "activeUnchanged": true,
+     "after": {
+      "q": 16,
+      "fnv": 4192860765,
+      "len": 2243791
+     }
+    },
+    "wrong_version": {
+     "file": "C:\\Users\\dquan\\AppData\\Local\\Temp\\ch60\\desktop-bad\\wrong-version.json",
+     "message": "This save uses another rules version. This candidate will not load it. Your current game is untouched.",
+     "statusText": "This save uses another rules version. This candidate will not load it. Your current game is untouched.",
+     "activeUnchanged": true,
+     "after": {
+      "q": 16,
+      "fnv": 4192860765,
+      "len": 2243791
+     }
+    },
+    "other_candidate_version": {
+     "file": "C:\\Users\\dquan\\AppData\\Local\\Temp\\ch60\\desktop-bad\\other-candidate-version.json",
+     "message": "This save uses another rules version. This candidate will not load it. Your current game is untouched.",
+     "statusText": "This save uses another rules version. This candidate will not load it. Your current game is untouched.",
+     "activeUnchanged": true,
+     "after": {
+      "q": 16,
+      "fnv": 4192860765,
+      "len": 2243791
+     }
+    },
+    "wrong_seed": {
+     "file": "C:\\Users\\dquan\\AppData\\Local\\Temp\\ch60\\desktop-bad\\wrong-seed.json",
+     "message": "This save belongs to a different seed. This candidate will not load it as a mixed state. Your current game is untouched.",
+     "statusText": "This save belongs to a different seed. This candidate will not load it as a mixed state. Your current game is untouched.",
+     "activeUnchanged": true,
+     "after": {
+      "q": 16,
+      "fnv": 4192860765,
+      "len": 2243791
+     }
+    },
+    "wrong_ruleset": {
+     "file": "C:\\Users\\dquan\\AppData\\Local\\Temp\\ch60\\desktop-bad\\wrong-ruleset.json",
+     "message": "This save was rejected by the route check (UNKNOWN_RULESET). Your current game is untouched.",
+     "statusText": "This save was rejected by the route check (UNKNOWN_RULESET). Your current game is untouched.",
+     "activeUnchanged": true,
+     "after": {
+      "q": 16,
+      "fnv": 4192860765,
+      "len": 2243791
+     }
+    },
+    "unknown_envelope_field": {
+     "file": "C:\\Users\\dquan\\AppData\\Local\\Temp\\ch60\\desktop-bad\\unknown-envelope-field.json",
+     "message": "This save was rejected by the route check (ENVELOPE_UNKNOWN_FIELD). Your current game is untouched.",
+     "statusText": "This save was rejected by the route check (ENVELOPE_UNKNOWN_FIELD). Your current game is untouched.",
+     "activeUnchanged": true,
+     "after": {
+      "q": 16,
+      "fnv": 4192860765,
+      "len": 2243791
+     }
+    },
+    "unknown_route_field": {
+     "file": "C:\\Users\\dquan\\AppData\\Local\\Temp\\ch60\\desktop-bad\\unknown-route-field.json",
+     "message": "This save was rejected by the route check (ROUTE_METADATA_UNKNOWN). Your current game is untouched.",
+     "statusText": "This save was rejected by the route check (ROUTE_METADATA_UNKNOWN). Your current game is untouched.",
+     "activeUnchanged": true,
+     "after": {
+      "q": 16,
+      "fnv": 4192860765,
+      "len": 2243791
+     }
+    },
+    "missing_route": {
+     "file": "C:\\Users\\dquan\\AppData\\Local\\Temp\\ch60\\desktop-bad\\missing-route.json",
+     "message": "This save was rejected by the route check (ENVELOPE_MISSING_FIELD). Your current game is untouched.",
+     "statusText": "This save was rejected by the route check (ENVELOPE_MISSING_FIELD). Your current game is untouched.",
+     "activeUnchanged": true,
+     "after": {
+      "q": 16,
+      "fnv": 4192860765,
+      "len": 2243791
+     }
+    },
+    "malformed_json": {
+     "file": "C:\\Users\\dquan\\AppData\\Local\\Temp\\ch60\\desktop-bad\\malformed-json.json",
+     "message": "This save was rejected by the route check (INVALID_JSON). Your current game is untouched.",
+     "statusText": "This save was rejected by the route check (INVALID_JSON). Your current game is untouched.",
+     "activeUnchanged": true,
+     "after": {
+      "q": 16,
+      "fnv": 4192860765,
+      "len": 2243791
+     }
+    },
+    "payload_metadata_injected": {
+     "file": "C:\\Users\\dquan\\AppData\\Local\\Temp\\ch60\\desktop-bad\\payload-metadata-injected.json",
+     "message": "This save was rejected by the route check (PAYLOAD_METADATA_CONFLICT). Your current game is untouched.",
+     "statusText": "This save was rejected by the route check (PAYLOAD_METADATA_CONFLICT). Your current game is untouched.",
+     "activeUnchanged": true,
+     "after": {
+      "q": 16,
+      "fnv": 4192860765,
+      "len": 2243791
+     }
+    }
+   },
+   "errors": [],
+   "before": {
+    "q": 16,
+    "R": 1315656558,
+    "sxr": -623783300,
+    "nm": "QA Player",
+    "len": 2243791,
+    "fnv": 4192860765
+   },
+   "appErrors": []
+  }
+ },
+ "legacyParity": {
+  "parity": {
+   "slot1RawEqual": true,
+   "slot1TextEqual": true,
+   "autoRawEqual": true,
+   "exportTextEqual": true,
+   "exportSuggestedEqual": true,
+   "loadedSlot1Equal": true,
+   "importQ16Equal": true,
+   "routeStateLegacy": true
+  },
+  "production": {
+   "fatal": null,
+   "routeState": {
+    "ruleset": "legacy",
+    "productionNoCh60Wrapper": true
+   },
+   "importQ16": {
+    "state": {
+     "q": 16,
+     "R": 1315656558,
+     "sxr": -1733512549,
+     "nm": "QA Player",
+     "len": 2248756,
+     "fnv": 4057169705
+    },
+    "saveText": {
+     "bytes": 2254644,
+     "sha256": "3009d0bb290d56bce8bb2311b5ed44f42e3f62e95ff7bec035e01569da23a170"
+    }
+   },
+   "slot1RawBytes": 1116395,
+   "slot1RawSha256": "4ca991dbd25ba3e87d2c57d09d4b56b0bf6a5b7f8d805a9a2e66b84718ec6fb8",
+   "slot1Packed": true,
+   "slot1RpmPresent": true,
+   "autoRawBytes": 1141807,
+   "autoRawSha256": "bd4b8f3ca051ecae16803258ab37f9225f1c4d5bb7f3c1d3d7352dd0575606ca",
+   "autoState": {
+    "q": 17,
+    "R": 965645373,
+    "sxr": 1180808110,
+    "nm": "QA Player",
+    "len": 2306991,
+    "fnv": 4038972607
+   },
+   "exportSha": "337620a9425a2344f585966c649420e59390bff39a84adc080fef8f8af9fb8cd",
+   "exportBytes": 2313169,
+   "exportSuggested": "republic-PA-Q2-2031.json",
+   "loadedSlot1": {
+    "state": {
+     "q": 16,
+     "R": 1315656558,
+     "sxr": -1733512549,
+     "nm": "QA Player",
+     "len": 2248756,
+     "fnv": 4057169705
+    },
+    "saveText": {
+     "bytes": 2254644,
+     "sha256": "3009d0bb290d56bce8bb2311b5ed44f42e3f62e95ff7bec035e01569da23a170"
+    }
+   },
+   "rejectCandidateEnvelope": {
+    "message": "That save is damaged.",
+    "statusText": "That save is damaged.",
+    "active": {
+     "q": 16,
+     "R": 1315656558,
+     "sxr": -1733512549,
+     "nm": "QA Player",
+     "len": 2248756,
+     "fnv": 4057169705
+    }
+   },
+   "activeUnchangedAfterReject": true,
+   "appErrors": []
+  },
+  "candidateNoQuery": {
+   "fatal": null,
+   "routeState": {
+    "ruleset": "legacy",
+    "version": "legacy",
+    "seed": null
+   },
+   "importQ16": {
+    "state": {
+     "q": 16,
+     "R": 1315656558,
+     "sxr": -1733512549,
+     "nm": "QA Player",
+     "len": 2248756,
+     "fnv": 4057169705
+    },
+    "saveText": {
+     "bytes": 2254644,
+     "sha256": "3009d0bb290d56bce8bb2311b5ed44f42e3f62e95ff7bec035e01569da23a170"
+    }
+   },
+   "slot1RawBytes": 1116395,
+   "slot1RawSha256": "4ca991dbd25ba3e87d2c57d09d4b56b0bf6a5b7f8d805a9a2e66b84718ec6fb8",
+   "slot1Packed": true,
+   "slot1RpmPresent": true,
+   "autoRawBytes": 1141807,
+   "autoRawSha256": "bd4b8f3ca051ecae16803258ab37f9225f1c4d5bb7f3c1d3d7352dd0575606ca",
+   "autoState": {
+    "q": 17,
+    "R": 965645373,
+    "sxr": 1180808110,
+    "nm": "QA Player",
+    "len": 2306991,
+    "fnv": 4038972607
+   },
+   "exportSha": "337620a9425a2344f585966c649420e59390bff39a84adc080fef8f8af9fb8cd",
+   "exportBytes": 2313169,
+   "exportSuggested": "republic-PA-Q2-2031.json",
+   "loadedSlot1": {
+    "state": {
+     "q": 16,
+     "R": 1315656558,
+     "sxr": -1733512549,
+     "nm": "QA Player",
+     "len": 2248756,
+     "fnv": 4057169705
+    },
+    "saveText": {
+     "bytes": 2254644,
+     "sha256": "3009d0bb290d56bce8bb2311b5ed44f42e3f62e95ff7bec035e01569da23a170"
+    }
+   },
+   "rejectCandidateEnvelope": {
+    "message": "This save uses a different rules version. This career is in legacy mode; your current game is untouched.",
+    "statusText": "This save uses a different rules version. This career is in legacy mode; your current game is untouched.",
+    "active": {
+     "q": 16,
+     "R": 1315656558,
+     "sxr": -1733512549,
+     "nm": "QA Player",
+     "len": 2248756,
+     "fnv": 4057169705
+    }
+   },
+   "activeUnchangedAfterReject": true,
+   "appErrors": []
+  }
+ },
+ "errors": [],
+ "summary": {
+  "candidateFlowPass": true,
+  "rejectionPass": true,
+  "legacyParityPass": true,
+  "referenceQ16MatchesDirect": true,
+  "appErrors": []
+ }
+}

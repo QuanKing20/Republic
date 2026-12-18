@@ -1,0 +1,71 @@
+CH60 resume matrix 2026-12-18T12:37:17.793Z
+2026-12-18T12:37:25.462Z direct H49-3 CT node26 exit=0 ms=7660
+2026-12-18T12:37:38.637Z direct H49-3 CT node22 exit=0 ms=13173
+2026-12-18T12:37:48.377Z direct H49-3 CT chrome exit=0 ms=9739
+2026-12-18T12:37:52.937Z producer N60-1 node26 exit=0 ms=4558
+2026-12-18T12:38:00.551Z producer N60-1 node22 exit=0 ms=7607
+2026-12-18T12:38:05.877Z producer N60-1 chrome exit=0 ms=5320
+2026-12-18T12:38:10.189Z producer N60-2 node26 exit=0 ms=4305
+2026-12-18T12:38:17.336Z producer N60-2 node22 exit=0 ms=7139
+2026-12-18T12:38:22.790Z producer N60-2 chrome exit=0 ms=5449
+2026-12-18T12:38:26.541Z producer N60-3 node26 exit=0 ms=3736
+2026-12-18T12:38:33.127Z producer N60-3 node22 exit=0 ms=6579
+2026-12-18T12:38:38.405Z producer N60-3 chrome exit=0 ms=5272
+2026-12-18T12:38:42.916Z producer N60-4 node26 exit=0 ms=4505
+2026-12-18T12:38:51.579Z producer N60-4 node22 exit=0 ms=8656
+2026-12-18T12:38:57.361Z producer N60-4 chrome exit=0 ms=5771
+2026-12-18T12:39:02.369Z producer H49-3 node26 exit=0 ms=5000
+2026-12-18T12:39:10.192Z producer H49-3 node22 exit=0 ms=7812
+2026-12-18T12:39:15.884Z producer H49-3 chrome exit=0 ms=5682
+2026-12-18T12:39:19.045Z resume N60-1 node26-to-node22 stateless exit=0 ms=3036
+2026-12-18T12:39:22.510Z resume N60-1 node26-to-chrome stateless exit=0 ms=3464
+2026-12-18T12:39:24.401Z resume N60-1 node22-to-node26 stateless exit=0 ms=1888
+2026-12-18T12:39:27.628Z resume N60-1 node22-to-chrome stateless exit=0 ms=3225
+2026-12-18T12:39:29.561Z resume N60-1 chrome-to-node26 stateless exit=0 ms=1931
+2026-12-18T12:39:32.833Z resume N60-1 chrome-to-node22 stateless exit=0 ms=3270
+2026-12-18T12:39:35.367Z resume N60-2 node26-to-node22 nobrain exit=0 ms=2533
+2026-12-18T12:39:37.623Z resume N60-2 node26-to-node22 withbrain exit=0 ms=2254
+2026-12-18T12:39:40.315Z resume N60-2 node26-to-chrome nobrain exit=0 ms=2692
+2026-12-18T12:39:43.161Z resume N60-2 node26-to-chrome withbrain exit=0 ms=2844
+2026-12-18T12:39:44.465Z resume N60-2 node22-to-node26 nobrain exit=0 ms=1301
+2026-12-18T12:39:45.692Z resume N60-2 node22-to-node26 withbrain exit=0 ms=1225
+2026-12-18T12:39:48.457Z resume N60-2 node22-to-chrome nobrain exit=0 ms=2764
+2026-12-18T12:39:51.155Z resume N60-2 node22-to-chrome withbrain exit=0 ms=2696
+2026-12-18T12:39:52.600Z resume N60-2 chrome-to-node26 nobrain exit=0 ms=1443
+2026-12-18T12:39:53.934Z resume N60-2 chrome-to-node26 withbrain exit=0 ms=1333
+2026-12-18T12:39:56.205Z resume N60-2 chrome-to-node22 nobrain exit=0 ms=2270
+2026-12-18T12:39:58.380Z resume N60-2 chrome-to-node22 withbrain exit=0 ms=2174
+2026-12-18T12:40:00.702Z resume N60-3 node26-to-node22 stateless exit=0 ms=2321
+2026-12-18T12:40:03.237Z resume N60-3 node26-to-chrome stateless exit=0 ms=2534
+2026-12-18T12:40:04.826Z resume N60-3 node22-to-node26 stateless exit=0 ms=1588
+2026-12-18T12:40:07.709Z resume N60-3 node22-to-chrome stateless exit=0 ms=2880
+2026-12-18T12:40:09.048Z resume N60-3 chrome-to-node26 stateless exit=0 ms=1337
+2026-12-18T12:40:11.327Z resume N60-3 chrome-to-node22 stateless exit=0 ms=2278
+2026-12-18T12:40:13.931Z resume N60-4 node26-to-node22 stateless exit=0 ms=2603
+2026-12-18T12:40:17.059Z resume N60-4 node26-to-chrome stateless exit=0 ms=3127
+2026-12-18T12:40:19.232Z resume N60-4 node22-to-node26 stateless exit=0 ms=2171
+2026-12-18T12:40:22.869Z resume N60-4 node22-to-chrome stateless exit=0 ms=3635
+2026-12-18T12:40:25.098Z resume N60-4 chrome-to-node26 stateless exit=0 ms=2227
+2026-12-18T12:40:28.674Z resume N60-4 chrome-to-node22 stateless exit=0 ms=3573
+2026-12-18T12:40:32.372Z resume H49-3 node26-to-node22 nobrain exit=0 ms=3697
+2026-12-18T12:40:36.045Z resume H49-3 node26-to-node22 withbrain exit=0 ms=3671
+2026-12-18T12:40:38.817Z resume H49-3 node26-to-chrome nobrain exit=0 ms=2771
+2026-12-18T12:40:41.644Z resume H49-3 node26-to-chrome withbrain exit=0 ms=2825
+2026-12-18T12:40:43.076Z resume H49-3 node22-to-node26 nobrain exit=0 ms=1430
+2026-12-18T12:40:44.508Z resume H49-3 node22-to-node26 withbrain exit=0 ms=1430
+2026-12-18T12:40:47.216Z resume H49-3 node22-to-chrome nobrain exit=0 ms=2706
+2026-12-18T12:40:49.970Z resume H49-3 node22-to-chrome withbrain exit=0 ms=2751
+2026-12-18T12:40:51.696Z resume H49-3 chrome-to-node26 nobrain exit=0 ms=1725
+2026-12-18T12:40:53.306Z resume H49-3 chrome-to-node26 withbrain exit=0 ms=1607
+2026-12-18T12:40:55.801Z resume H49-3 chrome-to-node22 nobrain exit=0 ms=2494
+2026-12-18T12:40:58.192Z resume H49-3 chrome-to-node22 withbrain exit=0 ms=2390
+2026-12-18T12:41:01.302Z legacy H49-3 direct node26 exit=0 ms=3108
+2026-12-18T12:41:05.920Z legacy H49-3 direct node22 exit=0 ms=4616
+2026-12-18T12:41:07.632Z legacy H49-3 producer node26 exit=0 ms=1711
+2026-12-18T12:41:09.804Z legacy H49-3 producer node22 exit=0 ms=2162
+2026-12-18T12:41:10.613Z legacy H49-3 resume node26->node26 nobrain exit=0 ms=798
+2026-12-18T12:41:11.362Z legacy H49-3 resume node26->node26 withbrain exit=0 ms=748
+2026-12-18T12:41:12.358Z legacy H49-3 resume node26->node22 nobrain exit=0 ms=994
+2026-12-18T12:41:13.285Z legacy H49-3 resume node26->node22 withbrain exit=0 ms=926
+2026-12-18T12:41:13.900Z legacy H49-3 resume node22->node26 nobrain exit=0 ms=614
+2026-12-18T12:41:14.464Z legacy H49-3 resume node22->node26 withbrain exit=0 ms=562
