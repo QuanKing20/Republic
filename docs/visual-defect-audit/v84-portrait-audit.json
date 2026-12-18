@@ -1,0 +1,1156 @@
+{
+  "schema": "republic-portrait-collision-audit/1",
+  "scope": "Q0 State House/NE unicameral, leadership-first People results; core VM only, not browser",
+  "files": {
+    "src/pface.js": "ddbc52fc1a69d7fe4c71504543f126447175be93600817f94ceb04090680501d",
+    "src/screens.js": "dc67acf92ddd7118c19c06346605e026f6b86725653dddc4a5e33300552301f3",
+    "assets/portraits/index.js": "845beb2399ca42eee0d10f0328d21b75a615e47661ce73e1c447e2e4c81a597a"
+  },
+  "panel": [
+    {
+      "state": "OH",
+      "seed": 42,
+      "chamber": "SH",
+      "catalog": 100,
+      "visibleImage": {
+        "people": 36,
+        "painted": 36,
+        "unique": 33,
+        "repeatAssignments": 3,
+        "unpainted": 0,
+        "collisions": [
+          {
+            "asset": "cast173b",
+            "people": [
+              {
+                "id": 1,
+                "name": "Opal Quigley"
+              },
+              {
+                "id": 47,
+                "name": "Imani Barlow"
+              }
+            ]
+          },
+          {
+            "asset": "cast215c",
+            "people": [
+              {
+                "id": 6,
+                "name": "Joan Cole"
+              },
+              {
+                "id": 31,
+                "name": "Pat Patel"
+              }
+            ]
+          },
+          {
+            "asset": "cast095b",
+            "people": [
+              {
+                "id": 46,
+                "name": "Celeste Sandoval"
+              },
+              {
+                "id": 53,
+                "name": "Imani Castillo"
+              }
+            ]
+          }
+        ]
+      },
+      "visibleIdentity": {
+        "people": 36,
+        "painted": 36,
+        "unique": 28,
+        "repeatAssignments": 8,
+        "unpainted": 0,
+        "collisions": [
+          {
+            "asset": "cast173",
+            "people": [
+              {
+                "id": 1,
+                "name": "Opal Quigley"
+              },
+              {
+                "id": 47,
+                "name": "Imani Barlow"
+              }
+            ]
+          },
+          {
+            "asset": "cast215",
+            "people": [
+              {
+                "id": 6,
+                "name": "Joan Cole"
+              },
+              {
+                "id": 31,
+                "name": "Pat Patel"
+              }
+            ]
+          },
+          {
+            "asset": "cast095",
+            "people": [
+              {
+                "id": 49,
+                "name": "Ingrid Ramirez"
+              },
+              {
+                "id": 46,
+                "name": "Celeste Sandoval"
+              },
+              {
+                "id": 53,
+                "name": "Imani Castillo"
+              }
+            ]
+          },
+          {
+            "asset": "cast206",
+            "people": [
+              {
+                "id": 79,
+                "name": "Silas Bennett"
+              },
+              {
+                "id": 61,
+                "name": "Jerome Mbeki"
+              }
+            ]
+          },
+          {
+            "asset": "cast263",
+            "people": [
+              {
+                "id": 25,
+                "name": "Yasmin Sandoval"
+              },
+              {
+                "id": 34,
+                "name": "Carmen Bennett"
+              }
+            ]
+          },
+          {
+            "asset": "cast151",
+            "people": [
+              {
+                "id": 33,
+                "name": "Dana Iverson"
+              },
+              {
+                "id": 62,
+                "name": "Celeste Zielinski"
+              }
+            ]
+          },
+          {
+            "asset": "cast214",
+            "people": [
+              {
+                "id": 63,
+                "name": "Avery Bennett"
+              },
+              {
+                "id": 17,
+                "name": "Kofi Ruiz"
+              }
+            ]
+          }
+        ]
+      },
+      "rosterImage": {
+        "people": 98,
+        "painted": 98,
+        "unique": 75,
+        "repeatAssignments": 23,
+        "unpainted": 0
+      },
+      "rosterIdentity": {
+        "people": 98,
+        "painted": 98,
+        "unique": 60,
+        "repeatAssignments": 38,
+        "unpainted": 0
+      },
+      "unknownRelationshipLabels": 36
+    },
+    {
+      "state": "OH",
+      "seed": 417,
+      "chamber": "SH",
+      "catalog": 100,
+      "visibleImage": {
+        "people": 36,
+        "painted": 36,
+        "unique": 32,
+        "repeatAssignments": 4,
+        "unpainted": 0,
+        "collisions": [
+          {
+            "asset": "cast054b",
+            "people": [
+              {
+                "id": 59,
+                "name": "Dwight Quigley"
+              },
+              {
+                "id": 50,
+                "name": "Tomas Walker"
+              }
+            ]
+          },
+          {
+            "asset": "cast215c",
+            "people": [
+              {
+                "id": 31,
+                "name": "Maya Lindqvist"
+              },
+              {
+                "id": 6,
+                "name": "Sam Moreno"
+              }
+            ]
+          },
+          {
+            "asset": "cast214c",
+            "people": [
+              {
+                "id": 91,
+                "name": "Walter Garcia"
+              },
+              {
+                "id": 45,
+                "name": "Quinn Keane"
+              },
+              {
+                "id": 2,
+                "name": "Raul Pruitt"
+              }
+            ]
+          }
+        ]
+      },
+      "visibleIdentity": {
+        "people": 36,
+        "painted": 36,
+        "unique": 29,
+        "repeatAssignments": 7,
+        "unpainted": 0,
+        "collisions": [
+          {
+            "asset": "cast054",
+            "people": [
+              {
+                "id": 59,
+                "name": "Dwight Quigley"
+              },
+              {
+                "id": 50,
+                "name": "Tomas Walker"
+              }
+            ]
+          },
+          {
+            "asset": "cast215",
+            "people": [
+              {
+                "id": 31,
+                "name": "Maya Lindqvist"
+              },
+              {
+                "id": 6,
+                "name": "Sam Moreno"
+              }
+            ]
+          },
+          {
+            "asset": "cast136",
+            "people": [
+              {
+                "id": 83,
+                "name": "Dev Espinoza"
+              },
+              {
+                "id": 95,
+                "name": "Jerome Abbott"
+              }
+            ]
+          },
+          {
+            "asset": "cast214",
+            "people": [
+              {
+                "id": 91,
+                "name": "Walter Garcia"
+              },
+              {
+                "id": 45,
+                "name": "Quinn Keane"
+              },
+              {
+                "id": 2,
+                "name": "Raul Pruitt"
+              }
+            ]
+          },
+          {
+            "asset": "cast151",
+            "people": [
+              {
+                "id": 33,
+                "name": "Ada Hayes"
+              },
+              {
+                "id": 62,
+                "name": "Tamika Okafor"
+              }
+            ]
+          },
+          {
+            "asset": "cast286",
+            "people": [
+              {
+                "id": 1,
+                "name": "Stan Mahoney"
+              },
+              {
+                "id": 18,
+                "name": "Devon Underhill"
+              }
+            ]
+          }
+        ]
+      },
+      "rosterImage": {
+        "people": 98,
+        "painted": 98,
+        "unique": 78,
+        "repeatAssignments": 20,
+        "unpainted": 0
+      },
+      "rosterIdentity": {
+        "people": 98,
+        "painted": 98,
+        "unique": 58,
+        "repeatAssignments": 40,
+        "unpainted": 0
+      },
+      "unknownRelationshipLabels": 36
+    },
+    {
+      "state": "PA",
+      "seed": 42,
+      "chamber": "SH",
+      "catalog": 100,
+      "visibleImage": {
+        "people": 36,
+        "painted": 36,
+        "unique": 30,
+        "repeatAssignments": 6,
+        "unpainted": 0,
+        "collisions": [
+          {
+            "asset": "cast049b",
+            "people": [
+              {
+                "id": 132,
+                "name": "Chris Ruiz"
+              },
+              {
+                "id": 198,
+                "name": "Lila Iverson"
+              }
+            ]
+          },
+          {
+            "asset": "new22c",
+            "people": [
+              {
+                "id": 162,
+                "name": "Victor Nguyen"
+              },
+              {
+                "id": 141,
+                "name": "Silas Quigley"
+              },
+              {
+                "id": 7,
+                "name": "Stan Lombardi"
+              }
+            ]
+          },
+          {
+            "asset": "cast194c",
+            "people": [
+              {
+                "id": 14,
+                "name": "Gus Hayes"
+              },
+              {
+                "id": 31,
+                "name": "Andre Kim"
+              }
+            ]
+          },
+          {
+            "asset": "cast135c",
+            "people": [
+              {
+                "id": 129,
+                "name": "Carmen Hart"
+              },
+              {
+                "id": 179,
+                "name": "Noor Lombardi"
+              }
+            ]
+          },
+          {
+            "asset": "cast269c",
+            "people": [
+              {
+                "id": 186,
+                "name": "Jordan Tran"
+              },
+              {
+                "id": 70,
+                "name": "Chris Holloway"
+              }
+            ]
+          }
+        ]
+      },
+      "visibleIdentity": {
+        "people": 36,
+        "painted": 36,
+        "unique": 27,
+        "repeatAssignments": 9,
+        "unpainted": 0,
+        "collisions": [
+          {
+            "asset": "cast175",
+            "people": [
+              {
+                "id": 115,
+                "name": "Jamie Ruiz"
+              },
+              {
+                "id": 30,
+                "name": "Chris Delgado"
+              }
+            ]
+          },
+          {
+            "asset": "cast049",
+            "people": [
+              {
+                "id": 132,
+                "name": "Chris Ruiz"
+              },
+              {
+                "id": 198,
+                "name": "Lila Iverson"
+              }
+            ]
+          },
+          {
+            "asset": "new22",
+            "people": [
+              {
+                "id": 162,
+                "name": "Victor Nguyen"
+              },
+              {
+                "id": 141,
+                "name": "Silas Quigley"
+              },
+              {
+                "id": 7,
+                "name": "Stan Lombardi"
+              },
+              {
+                "id": 72,
+                "name": "Andre Jablonski"
+              }
+            ]
+          },
+          {
+            "asset": "cast194",
+            "people": [
+              {
+                "id": 14,
+                "name": "Gus Hayes"
+              },
+              {
+                "id": 31,
+                "name": "Andre Kim"
+              }
+            ]
+          },
+          {
+            "asset": "cast265",
+            "people": [
+              {
+                "id": 59,
+                "name": "Ingrid Espinoza"
+              },
+              {
+                "id": 156,
+                "name": "Devon Delgado"
+              }
+            ]
+          },
+          {
+            "asset": "cast135",
+            "people": [
+              {
+                "id": 129,
+                "name": "Carmen Hart"
+              },
+              {
+                "id": 179,
+                "name": "Noor Lombardi"
+              }
+            ]
+          },
+          {
+            "asset": "cast269",
+            "people": [
+              {
+                "id": 186,
+                "name": "Jordan Tran"
+              },
+              {
+                "id": 70,
+                "name": "Chris Holloway"
+              }
+            ]
+          }
+        ]
+      },
+      "rosterImage": {
+        "people": 202,
+        "painted": 202,
+        "unique": 111,
+        "repeatAssignments": 91,
+        "unpainted": 0
+      },
+      "rosterIdentity": {
+        "people": 202,
+        "painted": 202,
+        "unique": 74,
+        "repeatAssignments": 128,
+        "unpainted": 0
+      },
+      "unknownRelationshipLabels": 36
+    },
+    {
+      "state": "TX",
+      "seed": 42,
+      "chamber": "SH",
+      "catalog": 100,
+      "visibleImage": {
+        "people": 36,
+        "painted": 36,
+        "unique": 29,
+        "repeatAssignments": 7,
+        "unpainted": 0,
+        "collisions": [
+          {
+            "asset": "cast255c",
+            "people": [
+              {
+                "id": 124,
+                "name": "Maya Thatcher"
+              },
+              {
+                "id": 36,
+                "name": "Joan Ulrich"
+              },
+              {
+                "id": 18,
+                "name": "Frances Banks"
+              }
+            ]
+          },
+          {
+            "asset": "cast106c",
+            "people": [
+              {
+                "id": 67,
+                "name": "Jamie Yamada"
+              },
+              {
+                "id": 49,
+                "name": "Silas Walker"
+              }
+            ]
+          },
+          {
+            "asset": "cast214c",
+            "people": [
+              {
+                "id": 45,
+                "name": "Boris Nakamura"
+              },
+              {
+                "id": 12,
+                "name": "Jamie Novak"
+              }
+            ]
+          },
+          {
+            "asset": "cast127c",
+            "people": [
+              {
+                "id": 77,
+                "name": "Dana Lindqvist"
+              },
+              {
+                "id": 148,
+                "name": "Yasmin Pruitt"
+              }
+            ]
+          },
+          {
+            "asset": "cast175c",
+            "people": [
+              {
+                "id": 114,
+                "name": "Jamie Barlow"
+              },
+              {
+                "id": 30,
+                "name": "Imani Brooks"
+              }
+            ]
+          },
+          {
+            "asset": "cast275b",
+            "people": [
+              {
+                "id": 96,
+                "name": "Tamika Osei"
+              },
+              {
+                "id": 105,
+                "name": "Nora Underhill"
+              }
+            ]
+          }
+        ]
+      },
+      "visibleIdentity": {
+        "people": 36,
+        "painted": 36,
+        "unique": 24,
+        "repeatAssignments": 12,
+        "unpainted": 0,
+        "collisions": [
+          {
+            "asset": "cast255",
+            "people": [
+              {
+                "id": 124,
+                "name": "Maya Thatcher"
+              },
+              {
+                "id": 36,
+                "name": "Joan Ulrich"
+              },
+              {
+                "id": 18,
+                "name": "Frances Banks"
+              }
+            ]
+          },
+          {
+            "asset": "cast106",
+            "people": [
+              {
+                "id": 67,
+                "name": "Jamie Yamada"
+              },
+              {
+                "id": 49,
+                "name": "Silas Walker"
+              },
+              {
+                "id": 53,
+                "name": "Gus Larsen"
+              }
+            ]
+          },
+          {
+            "asset": "cast214",
+            "people": [
+              {
+                "id": 45,
+                "name": "Boris Nakamura"
+              },
+              {
+                "id": 12,
+                "name": "Jamie Novak"
+              }
+            ]
+          },
+          {
+            "asset": "cast127",
+            "people": [
+              {
+                "id": 77,
+                "name": "Dana Lindqvist"
+              },
+              {
+                "id": 55,
+                "name": "Ingrid Espinoza"
+              },
+              {
+                "id": 148,
+                "name": "Yasmin Pruitt"
+              }
+            ]
+          },
+          {
+            "asset": "cast175",
+            "people": [
+              {
+                "id": 114,
+                "name": "Jamie Barlow"
+              },
+              {
+                "id": 30,
+                "name": "Imani Brooks"
+              }
+            ]
+          },
+          {
+            "asset": "cast054",
+            "people": [
+              {
+                "id": 32,
+                "name": "Raul Dietrich"
+              },
+              {
+                "id": 50,
+                "name": "Kofi Wozniak"
+              }
+            ]
+          },
+          {
+            "asset": "cast275",
+            "people": [
+              {
+                "id": 90,
+                "name": "Pat Kowalski"
+              },
+              {
+                "id": 96,
+                "name": "Tamika Osei"
+              },
+              {
+                "id": 105,
+                "name": "Nora Underhill"
+              }
+            ]
+          },
+          {
+            "asset": "cast049",
+            "people": [
+              {
+                "id": 101,
+                "name": "Imani Cole"
+              },
+              {
+                "id": 4,
+                "name": "Opal Mahoney"
+              }
+            ]
+          }
+        ]
+      },
+      "rosterImage": {
+        "people": 149,
+        "painted": 149,
+        "unique": 94,
+        "repeatAssignments": 55,
+        "unpainted": 0
+      },
+      "rosterIdentity": {
+        "people": 149,
+        "painted": 149,
+        "unique": 69,
+        "repeatAssignments": 80,
+        "unpainted": 0
+      },
+      "unknownRelationshipLabels": 36
+    },
+    {
+      "state": "CA",
+      "seed": 42,
+      "chamber": "SH",
+      "catalog": 100,
+      "visibleImage": {
+        "people": 36,
+        "painted": 36,
+        "unique": 33,
+        "repeatAssignments": 3,
+        "unpainted": 0,
+        "collisions": [
+          {
+            "asset": "cast214c",
+            "people": [
+              {
+                "id": 63,
+                "name": "Boris Hart"
+              },
+              {
+                "id": 45,
+                "name": "Morgan Fitzgerald"
+              }
+            ]
+          },
+          {
+            "asset": "cast095c",
+            "people": [
+              {
+                "id": 20,
+                "name": "Robin Patel"
+              },
+              {
+                "id": 49,
+                "name": "Nora Alvarez"
+              }
+            ]
+          },
+          {
+            "asset": "cast286c",
+            "people": [
+              {
+                "id": 18,
+                "name": "Kofi Ramirez"
+              },
+              {
+                "id": 30,
+                "name": "Kofi Gallagher"
+              }
+            ]
+          }
+        ]
+      },
+      "visibleIdentity": {
+        "people": 36,
+        "painted": 36,
+        "unique": 30,
+        "repeatAssignments": 6,
+        "unpainted": 0,
+        "collisions": [
+          {
+            "asset": "cast214",
+            "people": [
+              {
+                "id": 63,
+                "name": "Boris Hart"
+              },
+              {
+                "id": 12,
+                "name": "Tomas Holloway"
+              },
+              {
+                "id": 45,
+                "name": "Morgan Fitzgerald"
+              }
+            ]
+          },
+          {
+            "asset": "cast194",
+            "people": [
+              {
+                "id": 46,
+                "name": "Quinn Xiong"
+              },
+              {
+                "id": 14,
+                "name": "Ray Mahoney"
+              }
+            ]
+          },
+          {
+            "asset": "cast095",
+            "people": [
+              {
+                "id": 20,
+                "name": "Robin Patel"
+              },
+              {
+                "id": 49,
+                "name": "Nora Alvarez"
+              }
+            ]
+          },
+          {
+            "asset": "cast054",
+            "people": [
+              {
+                "id": 50,
+                "name": "Cliff Ibarra"
+              },
+              {
+                "id": 32,
+                "name": "Tomas Dunn"
+              }
+            ]
+          },
+          {
+            "asset": "cast286",
+            "people": [
+              {
+                "id": 18,
+                "name": "Kofi Ramirez"
+              },
+              {
+                "id": 30,
+                "name": "Kofi Gallagher"
+              }
+            ]
+          }
+        ]
+      },
+      "rosterImage": {
+        "people": 79,
+        "painted": 79,
+        "unique": 64,
+        "repeatAssignments": 15,
+        "unpainted": 0
+      },
+      "rosterIdentity": {
+        "people": 79,
+        "painted": 79,
+        "unique": 51,
+        "repeatAssignments": 28,
+        "unpainted": 0
+      },
+      "unknownRelationshipLabels": 36
+    },
+    {
+      "state": "NE",
+      "seed": 42,
+      "chamber": "SH",
+      "catalog": 100,
+      "visibleImage": {
+        "people": 36,
+        "painted": 36,
+        "unique": 31,
+        "repeatAssignments": 5,
+        "unpainted": 0,
+        "collisions": [
+          {
+            "asset": "cast286c",
+            "people": [
+              {
+                "id": 28,
+                "name": "Hugo Lombardi"
+              },
+              {
+                "id": 44,
+                "name": "Luis Yamada"
+              },
+              {
+                "id": 19,
+                "name": "Dev Iverson"
+              }
+            ]
+          },
+          {
+            "asset": "cast214c",
+            "people": [
+              {
+                "id": 12,
+                "name": "Riley Ortega"
+              },
+              {
+                "id": 45,
+                "name": "Hugo Fitzgerald"
+              }
+            ]
+          },
+          {
+            "asset": "cast215c",
+            "people": [
+              {
+                "id": 35,
+                "name": "Ada Quigley"
+              },
+              {
+                "id": 6,
+                "name": "Dana Ramirez"
+              }
+            ]
+          },
+          {
+            "asset": "cast173b",
+            "people": [
+              {
+                "id": 1,
+                "name": "Joan Okafor"
+              },
+              {
+                "id": 47,
+                "name": "Thea Cole"
+              }
+            ]
+          }
+        ]
+      },
+      "visibleIdentity": {
+        "people": 36,
+        "painted": 36,
+        "unique": 29,
+        "repeatAssignments": 7,
+        "unpainted": 0,
+        "collisions": [
+          {
+            "asset": "cast286",
+            "people": [
+              {
+                "id": 28,
+                "name": "Hugo Lombardi"
+              },
+              {
+                "id": 44,
+                "name": "Luis Yamada"
+              },
+              {
+                "id": 19,
+                "name": "Dev Iverson"
+              }
+            ]
+          },
+          {
+            "asset": "cast214",
+            "people": [
+              {
+                "id": 12,
+                "name": "Riley Ortega"
+              },
+              {
+                "id": 45,
+                "name": "Hugo Fitzgerald"
+              }
+            ]
+          },
+          {
+            "asset": "cast215",
+            "people": [
+              {
+                "id": 35,
+                "name": "Ada Quigley"
+              },
+              {
+                "id": 6,
+                "name": "Dana Ramirez"
+              },
+              {
+                "id": 31,
+                "name": "Tamika Ulrich"
+              }
+            ]
+          },
+          {
+            "asset": "cast230",
+            "people": [
+              {
+                "id": 33,
+                "name": "Silas Hughes"
+              },
+              {
+                "id": 3,
+                "name": "Marcus Mbeki"
+              }
+            ]
+          },
+          {
+            "asset": "cast173",
+            "people": [
+              {
+                "id": 1,
+                "name": "Joan Okafor"
+              },
+              {
+                "id": 47,
+                "name": "Thea Cole"
+              }
+            ]
+          }
+        ]
+      },
+      "rosterImage": {
+        "people": 48,
+        "painted": 48,
+        "unique": 41,
+        "repeatAssignments": 7,
+        "unpainted": 0
+      },
+      "rosterIdentity": {
+        "people": 48,
+        "painted": 48,
+        "unique": 35,
+        "repeatAssignments": 13,
+        "unpainted": 0
+      },
+      "unknownRelationshipLabels": 36
+    }
+  ],
+  "summary": {
+    "visiblePeople": 216,
+    "exactImageRepeatAssignments": 28,
+    "identityRepeatAssignments": 49,
+    "visibleIdentityCollisionCases": 6,
+    "unknownRelationshipLabels": 216
+  },
+  "proposedGate": {
+    "name": "No painted identity repeated in the default visible roster",
+    "passes": false,
+    "failures": [
+      {
+        "state": "OH",
+        "seed": 42,
+        "repeats": 8
+      },
+      {
+        "state": "OH",
+        "seed": 417,
+        "repeats": 7
+      },
+      {
+        "state": "PA",
+        "seed": 42,
+        "repeats": 9
+      },
+      {
+        "state": "TX",
+        "seed": 42,
+        "repeats": 12
+      },
+      {
+        "state": "CA",
+        "seed": 42,
+        "repeats": 6
+      },
+      {
+        "state": "NE",
+        "seed": 42,
+        "repeats": 7
+      }
+    ],
+    "caveat": "A text/initials fallback is allowed only with identity continuity and a separate visual approval; this audit merely measures the current allocator."
+  },
+  "receiptNote": "Compact receipt: full-roster collision group names omitted; script emits full detail."
+}
