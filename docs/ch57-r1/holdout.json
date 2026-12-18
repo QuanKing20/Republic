@@ -1,0 +1,440 @@
+{
+  "schema": "republic-ch57-r1-holdout/1",
+  "test": "tests/career-holdout.test.js:43",
+  "baseCommit": "19db7c22c7e88b038b233197378abb31356a45cb",
+  "candidateCommit": "eff8951cb30e467da37b6c4274436b4e772dffc8",
+  "platform": "Windows 11 Git Bash, same machine; identical commands and seeds",
+  "seedJobs": [
+    {
+      "strategy": "cautious",
+      "st": "OH",
+      "pt": "D",
+      "sd": 301,
+      "q": 64
+    },
+    {
+      "strategy": "chaos",
+      "st": "TX",
+      "pt": "R",
+      "sd": 302,
+      "q": 64
+    },
+    {
+      "strategy": "idle",
+      "st": "NE",
+      "pt": "D",
+      "sd": 303,
+      "q": 64
+    },
+    {
+      "strategy": "statesman",
+      "st": "KY",
+      "pt": "R",
+      "sd": 304,
+      "q": 64
+    },
+    {
+      "strategy": "grassroots",
+      "st": "VT",
+      "pt": "D",
+      "sd": 305,
+      "q": 64
+    }
+  ],
+  "fullTest": {
+    "command22": "npx -y node@22.23.5 --test tests/career-holdout.test.js",
+    "node22_23_5": {
+      "base": {
+        "pass": 3,
+        "fail": 1,
+        "exit": 1,
+        "error": "passive and noisy play is not ejected from every office (1 of 5 hold one)"
+      },
+      "candidate": {
+        "pass": 3,
+        "fail": 1,
+        "exit": 1,
+        "error": "passive and noisy play is not ejected from every office (1 of 5 hold one)"
+      }
+    },
+    "command26": "node --test tests/career-holdout.test.js",
+    "node26_14_0": {
+      "base": {
+        "pass": 4,
+        "fail": 0,
+        "exit": 0
+      },
+      "candidate": {
+        "pass": 4,
+        "fail": 0,
+        "exit": 0
+      }
+    }
+  },
+  "probe": {
+    "node22_23_5": {
+      "base": {
+        "node": "v22.23.5",
+        "root": "D:/Documents/Republic/Republic-worktrees/ch57-r1-base",
+        "runs": [
+          {
+            "job": {
+              "strategy": "cautious",
+              "st": "OH",
+              "pt": "D",
+              "sd": 301,
+              "q": 64
+            },
+            "held": 0,
+            "won": 4,
+            "lost": 1,
+            "elections": 5,
+            "age": 52,
+            "errors": 0,
+            "crashed": false
+          },
+          {
+            "job": {
+              "strategy": "chaos",
+              "st": "TX",
+              "pt": "R",
+              "sd": 302,
+              "q": 64
+            },
+            "held": 0,
+            "won": 4,
+            "lost": 4,
+            "elections": 8,
+            "age": 52,
+            "errors": 0,
+            "crashed": false
+          },
+          {
+            "job": {
+              "strategy": "idle",
+              "st": "NE",
+              "pt": "D",
+              "sd": 303,
+              "q": 64
+            },
+            "held": 0,
+            "won": 2,
+            "lost": 6,
+            "elections": 8,
+            "age": 46,
+            "errors": 0,
+            "crashed": false
+          },
+          {
+            "job": {
+              "strategy": "statesman",
+              "st": "KY",
+              "pt": "R",
+              "sd": 304,
+              "q": 64
+            },
+            "held": 0,
+            "won": 6,
+            "lost": 3,
+            "elections": 9,
+            "age": 61,
+            "errors": 0,
+            "crashed": false
+          },
+          {
+            "job": {
+              "strategy": "grassroots",
+              "st": "VT",
+              "pt": "D",
+              "sd": 305,
+              "q": 64
+            },
+            "held": 1,
+            "won": 5,
+            "lost": 1,
+            "elections": 6,
+            "age": 50,
+            "errors": 0,
+            "crashed": false
+          }
+        ],
+        "holding": 1,
+        "won": 21,
+        "pass": false
+      },
+      "candidate": {
+        "node": "v22.23.5",
+        "root": "D:/Documents/Republic/Republic-worktrees/chamber-people-redesign",
+        "runs": [
+          {
+            "job": {
+              "strategy": "cautious",
+              "st": "OH",
+              "pt": "D",
+              "sd": 301,
+              "q": 64
+            },
+            "held": 0,
+            "won": 4,
+            "lost": 1,
+            "elections": 5,
+            "age": 52,
+            "errors": 0,
+            "crashed": false
+          },
+          {
+            "job": {
+              "strategy": "chaos",
+              "st": "TX",
+              "pt": "R",
+              "sd": 302,
+              "q": 64
+            },
+            "held": 0,
+            "won": 4,
+            "lost": 4,
+            "elections": 8,
+            "age": 52,
+            "errors": 0,
+            "crashed": false
+          },
+          {
+            "job": {
+              "strategy": "idle",
+              "st": "NE",
+              "pt": "D",
+              "sd": 303,
+              "q": 64
+            },
+            "held": 0,
+            "won": 2,
+            "lost": 6,
+            "elections": 8,
+            "age": 46,
+            "errors": 0,
+            "crashed": false
+          },
+          {
+            "job": {
+              "strategy": "statesman",
+              "st": "KY",
+              "pt": "R",
+              "sd": 304,
+              "q": 64
+            },
+            "held": 0,
+            "won": 6,
+            "lost": 3,
+            "elections": 9,
+            "age": 61,
+            "errors": 0,
+            "crashed": false
+          },
+          {
+            "job": {
+              "strategy": "grassroots",
+              "st": "VT",
+              "pt": "D",
+              "sd": 305,
+              "q": 64
+            },
+            "held": 1,
+            "won": 5,
+            "lost": 1,
+            "elections": 6,
+            "age": 50,
+            "errors": 0,
+            "crashed": false
+          }
+        ],
+        "holding": 1,
+        "won": 21,
+        "pass": false
+      },
+      "identicalRuns": true
+    },
+    "node26_14_0": {
+      "base": {
+        "node": "v26.14.0",
+        "root": "D:/Documents/Republic/Republic-worktrees/ch57-r1-base",
+        "runs": [
+          {
+            "job": {
+              "strategy": "cautious",
+              "st": "OH",
+              "pt": "D",
+              "sd": 301,
+              "q": 64
+            },
+            "held": 1,
+            "won": 8,
+            "lost": 0,
+            "elections": 8,
+            "age": 62,
+            "errors": 0,
+            "crashed": false
+          },
+          {
+            "job": {
+              "strategy": "chaos",
+              "st": "TX",
+              "pt": "R",
+              "sd": 302,
+              "q": 64
+            },
+            "held": 1,
+            "won": 3,
+            "lost": 4,
+            "elections": 7,
+            "age": 46,
+            "errors": 0,
+            "crashed": false
+          },
+          {
+            "job": {
+              "strategy": "idle",
+              "st": "NE",
+              "pt": "D",
+              "sd": 303,
+              "q": 64
+            },
+            "held": 0,
+            "won": 1,
+            "lost": 7,
+            "elections": 8,
+            "age": 42,
+            "errors": 0,
+            "crashed": false
+          },
+          {
+            "job": {
+              "strategy": "statesman",
+              "st": "KY",
+              "pt": "R",
+              "sd": 304,
+              "q": 64
+            },
+            "held": 1,
+            "won": 7,
+            "lost": 1,
+            "elections": 8,
+            "age": 61,
+            "errors": 0,
+            "crashed": false
+          },
+          {
+            "job": {
+              "strategy": "grassroots",
+              "st": "VT",
+              "pt": "D",
+              "sd": 305,
+              "q": 64
+            },
+            "held": 1,
+            "won": 5,
+            "lost": 1,
+            "elections": 6,
+            "age": 52,
+            "errors": 0,
+            "crashed": false
+          }
+        ],
+        "holding": 4,
+        "won": 24,
+        "pass": true
+      },
+      "candidate": {
+        "node": "v26.14.0",
+        "root": "D:/Documents/Republic/Republic-worktrees/chamber-people-redesign",
+        "runs": [
+          {
+            "job": {
+              "strategy": "cautious",
+              "st": "OH",
+              "pt": "D",
+              "sd": 301,
+              "q": 64
+            },
+            "held": 1,
+            "won": 8,
+            "lost": 0,
+            "elections": 8,
+            "age": 62,
+            "errors": 0,
+            "crashed": false
+          },
+          {
+            "job": {
+              "strategy": "chaos",
+              "st": "TX",
+              "pt": "R",
+              "sd": 302,
+              "q": 64
+            },
+            "held": 1,
+            "won": 3,
+            "lost": 4,
+            "elections": 7,
+            "age": 46,
+            "errors": 0,
+            "crashed": false
+          },
+          {
+            "job": {
+              "strategy": "idle",
+              "st": "NE",
+              "pt": "D",
+              "sd": 303,
+              "q": 64
+            },
+            "held": 0,
+            "won": 1,
+            "lost": 7,
+            "elections": 8,
+            "age": 42,
+            "errors": 0,
+            "crashed": false
+          },
+          {
+            "job": {
+              "strategy": "statesman",
+              "st": "KY",
+              "pt": "R",
+              "sd": 304,
+              "q": 64
+            },
+            "held": 1,
+            "won": 7,
+            "lost": 1,
+            "elections": 8,
+            "age": 61,
+            "errors": 0,
+            "crashed": false
+          },
+          {
+            "job": {
+              "strategy": "grassroots",
+              "st": "VT",
+              "pt": "D",
+              "sd": 305,
+              "q": 64
+            },
+            "held": 1,
+            "won": 5,
+            "lost": 1,
+            "elections": 6,
+            "age": 52,
+            "errors": 0,
+            "crashed": false
+          }
+        ],
+        "holding": 4,
+        "won": 24,
+        "pass": true
+      },
+      "identicalRuns": true
+    }
+  },
+  "finding": "Inherited and Node-version dependent: on Node 22.23.5 (hosted CI version) both exact #340 base and candidate fail identically with holding=1 of 5 (only grassroots/VT/D/305 holds office at Q64; won 21). On Node 26.14.0 both pass identically with holding=4 of 5 (won 24). Per-career held/won/lost/elections/age are identical between base and candidate on each Node version. No simulation files changed in CH57 (base..candidate diff is tests/docs/tools only). No simulation or test edits made in this portrait lane.",
+  "action": "Evidence sent to political correctness lane via #63/#65/#344; no simulation mechanics changed and no test threshold weakened."
+}

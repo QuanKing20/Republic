@@ -4,6 +4,7 @@
 // Browser evidence is regenerated with tools/qa/ch57/audit.cjs and capture.cjs.
 const test = require("node:test"), assert = require("node:assert/strict");
 const fs = require("fs"), path = require("path"), crypto = require("crypto");
+const { hashBaseIndex, canonicalText, sha256 } = require("../tools/qa/ch57/catalog-hash.cjs");
 const root = path.join(__dirname, "..");
 const read = p => fs.readFileSync(path.join(root, p), "utf8");
 const exists = p => fs.existsSync(path.join(root, p));
@@ -40,7 +41,21 @@ test("CH57 is a default-off candidate: production source, index, assets and save
   for (const id of newIds) for (const st of stages) assert.ok(!exists(`assets/portraits/${id}${st}.webp`), `production asset must not contain ${id}${st}`);
   assert.equal(baseIds.length, 100, "base catalog stays 100 identities");
   assert.equal(catalog.baseCount, 100);
-  assert.equal(catalog.baseIndexSha256, sha("assets/portraits/index.js"), "catalog pins the base index hash");
+  // Checkout-independent base index identity: LF-canonical SHA-256 + committed git blob + retained legacy CRLF pin.
+  const baseBuf = fs.readFileSync(path.join(root, "assets/portraits/index.js"));
+  const bh = hashBaseIndex(baseBuf);
+  assert.equal(catalog.baseIndexHashMode, "canonical-lf");
+  assert.equal(catalog.baseIndexSha256, "c723279d0314da7d3743e4a611382a5bc788c2844d160b34a317020074d33d72", "canonical LF SHA-256 equals the committed base blob bytes");
+  assert.equal(bh.sha256, catalog.baseIndexSha256, "working-tree CRLF or LF both canonicalize to the pinned SHA-256");
+  assert.equal(catalog.baseIndexGitBlob, "b5e5644bc160a566507ff4a023098c6ec392d836", "committed base git blob is pinned");
+  assert.equal(bh.gitBlob, catalog.baseIndexGitBlob);
+  assert.equal(catalog.baseIndexSha256LegacyCrlf, "845beb2399ca42eee0d10f0328d21b75a615e47661ce73e1c447e2e4c81a597a", "historical Windows CRLF working-tree pin is retained");
+  assert.equal(sha256(Buffer.from(canonicalText(baseBuf).toString("utf8").replace(/\n/g, "\r\n"), "utf8")), catalog.baseIndexSha256LegacyCrlf, "the legacy pin is exactly the CRLF variant of the same bytes");
+  assert.equal(hashBaseIndex(Buffer.from("a\r\nb\r\n", "utf8")).sha256, hashBaseIndex(Buffer.from("a\nb\n", "utf8")).sha256, "LF and CRLF checkouts hash identically");
+  assert.equal(hashBaseIndex(Buffer.from("a\r\nb\r\n", "utf8")).gitBlob, hashBaseIndex(Buffer.from("a\nb\n", "utf8")).gitBlob, "LF and CRLF checkouts give the same git blob id");
+  const tampered = Buffer.from(baseBuf.toString("utf8").replace('"unique05"', '"unique99"'), "utf8");
+  assert.notEqual(hashBaseIndex(tampered).sha256, catalog.baseIndexSha256, "tampered base index changes the canonical SHA-256");
+  assert.notEqual(hashBaseIndex(tampered).gitBlob, catalog.baseIndexGitBlob, "tampered base index changes the git blob id");
   assert.match(install, /html\.replace\("<\/head>"/, "installer appends overlay CSS last");
   assert.match(install, /html\.replace\('<script src="src\/main\.js"><\/script>'/, "installer appends overlay/catalog JS before main.js");
   assert.match(install, /productionFilesChanged: false/);
@@ -324,4 +339,55 @@ test("CH57 four-size captures, extras and contact sheets are complete and clean"
   for (const phrase of ["Catalog selection", "Stable People plan", "Near-duplicate research check", "Framing limitation", "Limitations"]) assert.ok(readme.includes(phrase), "README covers " + phrase);
   assert.ok(read("DEVELOPMENT.md").includes("CH57"), "DEVELOPMENT.md records CH57");
   assert.ok(read("docs/COMPLETION.md").includes("CH57"), "COMPLETION.md records CH57");
+});
+
+test("CH57-R1 publishes hash, holdout, before/after, age-sheet and coverage receipts", () => {
+  const r1 = JSON.parse(read("docs/ch57-r1/holdout.json"));
+  assert.equal(r1.schema, "republic-ch57-r1-holdout/1");
+  assert.equal(r1.baseCommit, "19db7c22c7e88b038b233197378abb31356a45cb");
+  assert.equal(r1.fullTest.node22_23_5.base.fail, 1);
+  assert.equal(r1.fullTest.node22_23_5.candidate.fail, 1);
+  assert.match(r1.fullTest.node22_23_5.candidate.error, /1 of 5 hold one/);
+  assert.deepEqual(r1.fullTest.node26_14_0.base, { pass: 4, fail: 0, exit: 0 });
+  assert.deepEqual(r1.fullTest.node26_14_0.candidate, { pass: 4, fail: 0, exit: 0 });
+  assert.equal(r1.probe.node22_23_5.identicalRuns, true);
+  assert.equal(r1.probe.node26_14_0.identicalRuns, true);
+  assert.equal(r1.probe.node22_23_5.base.holding, 1);
+  assert.equal(r1.probe.node22_23_5.candidate.holding, 1);
+  assert.equal(r1.probe.node26_14_0.base.holding, 4);
+  assert.equal(r1.probe.node26_14_0.candidate.holding, 4);
+  assert.equal(r1.probe.node22_23_5.base.pass, false);
+  assert.equal(r1.probe.node26_14_0.candidate.pass, true);
+  assert.deepEqual(r1.probe.node22_23_5.base.runs.map(r => r.job.strategy), ["cautious", "chaos", "idle", "statesman", "grassroots"]);
+  for (const key of ["base", "candidate"]) {
+    assert.equal(r1.probe.node22_23_5[key].runs.length, 5);
+    assert.equal(r1.probe.node26_14_0[key].runs.length, 5);
+  }
+  for (const f of [
+    "docs/ch57-r1/README.md", "docs/ch57-r1/coverage.json", "docs/ch57-r1/before-after-sparse-1440.jpg", "docs/ch57-r1/before-after-rich-1440.jpg",
+    "docs/ch57-r1/before/sparse-A-1440x900.jpg", "docs/ch57-r1/after/sparse-A-1440x900.jpg", "docs/ch57-r1/before/rich-C-1440x900.jpg", "docs/ch57-r1/after/rich-C-1440x900.jpg",
+    "docs/ch57-r1/age-sheets/pilot-01.jpg", "docs/ch57-r1/age-sheets/pilot-04.jpg"
+  ]) assert.ok(exists(f), "R1 evidence exists: " + f);
+  for (const v of ["A", "B", "C"]) for (const state of ["sparse", "rich"]) {
+    const id = `${state}-${v}-1440x900.jpg`;
+    assert.ok(exists("docs/ch57-r1/before/" + id) && exists("docs/ch57-r1/after/" + id), "before/after pair " + id);
+    assert.notEqual(sha("docs/ch57-r1/before/" + id), sha("docs/ch57-r1/after/" + id), "after capture changed " + id);
+  }
+  const cov = JSON.parse(read("docs/ch57-r1/coverage.json"));
+  assert.equal(cov.schema, "republic-ch57-r1-portrait-coverage/1");
+  assert.deepEqual(cov.coverage, audit.ch57.coverage);
+  assert.equal(cov.seeds.length, 12);
+  assert.equal(cov.totals.newIdentities, 12);
+  assert.equal(cov.totals.stageFiles, 60);
+  assert.deepEqual(cov.ageSheets, ["docs/ch57-r1/age-sheets/pilot-01.jpg", "docs/ch57-r1/age-sheets/pilot-02.jpg", "docs/ch57-r1/age-sheets/pilot-03.jpg", "docs/ch57-r1/age-sheets/pilot-04.jpg"]);
+  assert.equal(cov.catalog.baseIndexSha256, catalog.baseIndexSha256);
+  assert.equal(cov.catalog.baseIndexGitBlob, catalog.baseIndexGitBlob);
+  const r1readme = read("docs/ch57-r1/README.md");
+  for (const phrase of ["Hosted hash failure", "Inherited career holdout failure", "Same-size before/after", "canonical-lf", "No new portraits were generated"]) assert.ok(r1readme.includes(phrase), "R1 README covers " + phrase);
+  assert.equal(overlayJs.includes("Select a colleague to pin their dossier here."), true, "empty-dossier copy is shortened");
+  assert.equal(overlayJs.includes("Select a colleague to pin their political dossier here. It is the same record"), false);
+  assert.equal(overlayJs.includes("The same reservation holds in every layout, filter, sort and selection; saved faces are unchanged."), false, "long plan note is not shown inline");
+  assert.equal(overlayJs.includes("Each painted portrait is reserved for one colleague per chamber"), true, "full plan explanation is kept as tooltip");
+  assert.match(overlayCss, /html\[data-ch57="C"\] \.view\[data-screen="People"\] > header\.scene \{ height: 72px/);
+  assert.match(overlayCss, /html\[data-ch57="B"\] \.view\[data-screen="People"\] > header\.scene \{ height: 96px/);
 });

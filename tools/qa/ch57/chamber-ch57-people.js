@@ -164,7 +164,7 @@
     return rows.join("");
   }
   function emptyDossierHtml(r, ch) {
-    return `<div class="ch57-empty"><p>Select a colleague to pin their political dossier here. It is the same record the game already keeps: party, faction, office, aims, trust and the memories behind it.</p><small class="ch57-kick">Quick open</small><div class="ch57-quick">${quickPicksHtml(r, ch)}</div></div>`;
+    return `<div class="ch57-empty"><p>Select a colleague to pin their dossier here.</p><small class="ch57-kick">Quick open</small><div class="ch57-quick">${quickPicksHtml(r, ch)}</div></div>`;
   }
   function styleInlineDrawer(drawer, m, plan) {
     try {
@@ -245,6 +245,8 @@
     if (filters) toolbar.append(filters);
     const summary = el("div", "ch57-summary");
     const sum = dir.querySelector(".people-summary"); if (sum) summary.append(sum);
+    const sumNote = summary.querySelector(".people-summary-note");
+    if (sumNote) { sumNote.title = sumNote.textContent; sumNote.textContent = "Trust: friendly ≥15, wary ≤−15."; }
     const layout = dir.querySelector(".people-layout");
     const side = layout && layout.children[1] ? layout.children[1] : null;
     if (variant === "A") {
@@ -337,7 +339,7 @@
       }
     }
     const maj = ld.maj === "R" ? "R" : ld.maj === "D" ? "D" : (cnt.D >= cnt.R ? "D" : "R");
-    return `<small class="ch57-kick">Whole chamber · ${cnt.n} members</small><h3>${safe(typeof CHN !== "undefined" ? CHN[ch] : ch)}</h3><div class="ch57-cheadmeta">${splitBar(cnt)} <span>${cnt.D} Democrat${cnt.D === 1 ? "" : "s"} · ${cnt.R} Republican${cnt.R === 1 ? "" : "s"}${cnt.I ? ` · ${cnt.I} independent${cnt.I === 1 ? "" : "s"}` : ""} · ${maj === "D" ? "Democratic" : "Republican"} majority</span></div><div class="ch57-cheadmeta"><span>Choose a committee or caucus on the left to see who sits there and how they stand with you.</span></div>`;
+    return `<small class="ch57-kick">Whole chamber · ${cnt.n} members</small><h3>${safe(typeof CHN !== "undefined" ? CHN[ch] : ch)}</h3><div class="ch57-cheadmeta">${splitBar(cnt)} <span>${cnt.D} Democrat${cnt.D === 1 ? "" : "s"} · ${cnt.R} Republican${cnt.R === 1 ? "" : "s"}${cnt.I ? ` · ${cnt.I} independent${cnt.I === 1 ? "" : "s"}` : ""} · ${maj === "D" ? "Democratic" : "Republican"} majority</span></div>`;
   }
   function clusterListHtml(r, ch) {
     const ld = G.ld[ch] || {}, cats = G.cm[ch] || [], caus = G.cau || [];
@@ -348,7 +350,7 @@
       h += `<button type="button" class="ch57-clusterbtn${active ? " on" : ""}" data-ch57-cluster="cm" data-cluster-id="${safe(c.id)}" aria-pressed="${active}" title="${safe(`${c.nm}: ${cc.D} Democrat, ${cc.R} Republican${cc.I ? `, ${cc.I} independent` : ""}`)}"><span class="ch57-cbtop"><b>${safe(c.nm)}</b><small>${ms.length}</small></span><span class="ch57-cbmeta">${chair ? `${partyChip(chair)} <span>${safe(chair.nm)}</span>` : ""}</span><span class="ch57-cbmeta">${splitBar(cc)}${(c.mem || []).includes(0) ? `<b class="ch57-yours">Your seat</b>` : ""}</span></button>`;
     }
     h += `<div class="ch57-clustersec"><small class="ch57-kick">Caucuses · ${caus.length}</small></div>`;
-    if (!caus.length) h += `<p class="ch57-empty-note">No caucuses have formed yet. They appear once enough members share a concern, usually in the second year.</p>`;
+    if (!caus.length) h += `<p class="ch57-empty-note">No caucuses yet; they form as members share concerns.</p>`;
     for (const c of caus) {
       const ms = (c.mem || []).map(id => who(id)).filter(Boolean), cc = countsOf(ms), lead = who(c.lead);
       const active = cluster.kind === "cau" && String(cluster.id) === String(c.id);
@@ -356,12 +358,12 @@
     }
     return h;
   }
+  const planTitle = "Each painted portrait is reserved for one colleague per chamber. The same plan holds in every layout, filter, sort and selection; saved faces are unchanged.";
   function noteHtml(list, r, plan) {
     const fbHere = list.filter(m => plan.fallback.has(m.id)).length;
-    const fbAll = plan.fallback.size, painted = plan.painted, total = plan.list;
-    const tail = `Chamber plan: ${painted} of ${total} colleagues show their own unique painted portrait and ${fbAll} use initials. The same reservation holds in every layout, filter, sort and selection; saved faces are unchanged.`;
-    if (!fbHere) return `<span class="ch57-ok">All ${list.length} colleagues shown here have their own unique painted portrait.</span> <span>${tail}</span>`;
-    return `<span>${fbHere} of ${list.length} shown here use initials because their unique painted portrait is reserved for another colleague in this chamber. ${tail}</span>`;
+    const fbAll = plan.fallback.size, painted = plan.painted;
+    if (!fbHere) return `<span class="ch57-ok">All ${list.length} painted</span> · chamber: ${painted} painted / ${fbAll} initials`;
+    return `<span>${fbHere} of ${list.length} show initials</span> · reserved faces; chamber: ${painted} painted / ${fbAll} initials`;
   }
   function cardsHtml(list, r, ch, plan, selectedId) {
     return list.map((m, i) => {
@@ -391,8 +393,8 @@
     if (variant !== "A" && variant !== "C") { if (meta) meta.remove(); return; }
     if (!meta) { meta = document.createElement("span"); meta.className = "ch57-hero-meta"; cap.append(meta); }
     const title = variant === "A" ? "Leadership desk" : "Political directory";
-    const cat = catalogVersion === 2 ? ` · Catalog v2 (+${CAT57 ? CAT57.added.length : 0} new identities)` : "";
-    const txt = `${title} · ${(typeof CHN !== "undefined" && CHN[ch]) || ch} · ${r.chamber.length} colleagues · ${plan.painted} painted, ${plan.fallback.size} initials${cat}`;
+    const cat = catalogVersion === 2 ? ` · v2 +${CAT57 ? CAT57.added.length : 0}` : "";
+    const txt = `${title} · ${(typeof CHN !== "undefined" && CHN[ch]) || ch} · ${r.chamber.length} colleagues · ${plan.painted} painted / ${plan.fallback.size} initials${cat}`;
     if (meta.textContent !== txt) meta.textContent = txt;
   }
   function syncCatalogBar() {
@@ -402,8 +404,8 @@
     const show = catOpt || catalogVersion === 2;
     if (!show) { if (existing) existing.remove(); return; }
     const txt = catalogVersion === 2
-      ? `Catalog v2 pilot · ${CAT57 ? CAT57.added.length : 0} new identities in the pool · new career opt-in; recorded G.pf, character pid and saved faces are kept`
-      : `Catalog v1 preserved · existing save keeps the original ${BASE_PFL.length}-identity pool (no recasting)`;
+      ? `Catalog v2 pilot · +${CAT57 ? CAT57.added.length : 0} identities · new-career opt-in; recorded faces kept`
+      : `Catalog v1 preserved · existing save keeps ${BASE_PFL.length} identities (no recasting)`;
     let bar = existing;
     if (!bar) { bar = document.createElement("div"); bar.className = "ch57-catbar"; bar.setAttribute("role", "status"); const anchor = main.querySelector(".people-directory"); if (anchor) main.insertBefore(bar, anchor); else main.append(bar); }
     if (bar.textContent !== txt) bar.textContent = txt;
@@ -424,11 +426,11 @@
     syncHeroMeta(variant, r, ch, plan);
     syncCatalogBar();
     const count = ws.querySelector("#ch57-count"), note = ws.querySelector('[data-ch57-dyn="note"]');
-    const setNote = () => { if (note) note.innerHTML = noteHtml(list, r, plan); };
+    const setNote = () => { if (note) { note.innerHTML = noteHtml(list, r, plan); note.title = planTitle; } };
     const filtered = (typeof PQ !== "undefined" && String(PQ).trim()) || (typeof PPF !== "undefined" && PPF !== "all") || (typeof PRF !== "undefined" && PRF !== "all");
     if (variant === "A") {
       ws.querySelector('[data-ch57-dyn="lead"]').innerHTML = leadRailHtml(r, ch);
-      if (count) count.textContent = `Showing ${list.length} of ${r.chamber.length} chamber colleagues${filtered ? ` · ${r.matches.length} match the current search and filters` : ""}. Select a colleague to pin their dossier.`;
+      if (count) count.textContent = `Showing ${list.length} of ${r.chamber.length} colleagues${filtered ? ` · ${r.matches.length} match filters` : ""}`;
       setNote();
       ws.querySelector('[data-ch57-dyn="cards"]').innerHTML = cardsHtml(list, r, ch, plan, selId);
       const slot = ws.querySelector('[data-ch57-dyn="dossier"]');
@@ -437,12 +439,12 @@
       ws.querySelector('[data-ch57-dyn="clusters"]').innerHTML = clusterListHtml(r, ch);
       ws.querySelector('[data-ch57-dyn="clusterhead"]').innerHTML = clusterHeadHtml(r, ch);
       const cAll = clusterMembers(r, ch, r.chamber).length;
-      if (count) count.textContent = `Showing ${list.length} of ${cAll} colleague${cAll === 1 ? "" : "s"}${cluster.kind === "all" ? " in the chamber" : cluster.kind === "cm" ? " in this committee" : " in this caucus"}${filtered ? ` · ${r.matches.length} chamber members match the current search and filters` : ""}. Select a colleague to open their dossier.`;
+      if (count) count.textContent = `Showing ${list.length} of ${cAll}${cluster.kind === "all" ? " in chamber" : cluster.kind === "cm" ? " in committee" : " in caucus"}${filtered ? ` · ${r.matches.length} match filters` : ""}`;
       setNote();
       ws.querySelector('[data-ch57-dyn="members"]').innerHTML = memberRowsHtml(list, ch, plan, selId);
       if (selId != null) { const ext = extProfileDrawer(); if (ext) tagDrawer(ext, selId, "modal", plan); }
     } else {
-      if (count) count.textContent = `Showing ${list.length} of ${r.chamber.length} chamber colleagues${filtered ? ` · ${r.matches.length} match the current search and filters` : ""}. Select a row to open the member file.`;
+      if (count) count.textContent = `Showing ${list.length} of ${r.chamber.length} colleagues${filtered ? ` · ${r.matches.length} match filters` : ""}`;
       setNote();
       ws.querySelector('[data-ch57-dyn="rows"]').innerHTML = directoryRowsHtml(list, ch, plan, selId);
       const slot = ws.querySelector('[data-ch57-dyn="dossier"]');

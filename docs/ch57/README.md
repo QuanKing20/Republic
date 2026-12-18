@@ -1,6 +1,6 @@
 # CH57 — portrait catalog pilot and People presentation polish
 
-Branch `freebuff/chamber-portrait-catalog-pilot-1217`, base `19db7c22c7e88b038b233197378abb31356a45cb` (#340 CH53). This is a **default-off candidate package**. Production `src/`, `index.html`, approved assets, saves, earlier packages and the V8.4 ZIP are unchanged. No production merge, release or owner catalog acceptance is claimed.
+Branch `freebuff/chamber-portrait-catalog-pilot-1217`, base `19db7c22c7e88b038b233197378abb31356a45cb` (#340 CH53). This is a **default-off candidate package**. Production `src/`, `index.html`, approved assets, saves, earlier packages and the V8.4 ZIP are unchanged. No production merge, release or owner catalog acceptance is claimed. Revision **CH57-R1** fixes the cross-platform catalog hash check, records the inherited Node-22 career-holdout failure and tightens People copy/spacing; see `docs/ch57-r1/README.md`.
 
 ## What changed
 
@@ -8,7 +8,7 @@ Branch `freebuff/chamber-portrait-catalog-pilot-1217`, base `19db7c22c7e88b038b2
 - **Versioned catalog v2** in `tools/qa/ch57/catalog-v2.json` (base 100 + 12 additions, with file hashes and provenance). The candidate installer copies the new files into the candidate's `assets/portraits/` only and injects `src/chamber-ch57-catalog.js` before the overlay.
 - **Catalog selection:** default is the frozen 100-identity v1 pool. `?ch57cat=1` opts a **new career** into v2 (`G.catV = 2`, optional field; save version stays 11). Legacy saves without `G.catV === 2` stay on v1 even when loaded in an opt-in page. A v2 save loaded without the query selects v2 from the saved field. Recorded `G.pf` and the player's `app.pid` always win; no recast.
 - **Stable People plan:** one deterministic plan per chamber over the unfiltered roster (leadership ids, then member id). Layout, search, filter, sort, cluster and selection never change who owns a painted face. A duplicate would-be owner shows initials with an owner link; the pinned/modal dossier applies the same fallback for that person and shows the painted face only for the owner.
-- **People polish:** A/C use an 82 px compact hero (B 108 px, baseline 150 px), an at-a-glance hero meta line, larger/brighter card, row and table text (11–15.5 px), 82 px card portraits, 48 px member rows and 40 px table thumbnails, and a plan note that explains initials reservation. B keeps its real committee/caucus groups and baseline context.
+- **People polish (R1 tightened):** A/C use a compact hero (72 px after R1; B 96 px; baseline 150 px), a single-line hero meta box, larger/brighter card, row and table text (11–15.5 px), 82 px card portraits, 48 px member rows and 40 px table thumbnails, and a compact one-line plan note that keeps painted/initials counts and meaning. R1 also shortened status, summary note, empty-dossier and no-caucus copy and reduced toolbar, summary, panel and row spacing. B keeps its real committee/caucus groups and baseline context.
 - **Former & candidates** keeps the baseline layout and applies only the same unique-face fallback.
 
 ## How to view locally
@@ -77,6 +77,7 @@ Same method as CH53 `near.py`: RGB, face-focused central 60% width / top 75% hei
 - **Legacy v1 freeze:** a save created without opt-in has catalog v1, pool 100, no added IDs. Loaded in a page with `?ch57cat=1`, it still selects v1 (pool 100), keeps `G.pf`, `app.pid`, 25 sampled faces and the chamber plan identical; `G.catV` is not set to 2.
 - **v2 opt-in new career:** `?ch57cat=1` new career selects pool 112, `G.catV = 2`, save text contains `"catV":2`. After 8 real quarters (`tick(1)`), the player age moved 36 → 38, `app.pid` stayed `unique05`, the player's face file stayed `unique05b`, and all 27 recorded `G.pf` entries were kept. Loading that save in a fresh page **without** the query selects v2 (pool 112), keeps `G.pf`, `app.pid`, sampled faces and the chamber plan identical.
 - **Default-off equality:** base V8.4 vs candidate without a query is pixel-identical at 1440×900 for sparse OH42 and rich net22 (0 differing pixels; PNG SHA-256 equal in `audit.json`). No overlay DOM or `data-ch57` is present.
+- **Catalog hash portability (R1):** `assets/portraits/index.js` has the same git blob at base and head (`b5e5644b...`). Windows CRLF checkouts hashed bytes to `845beb23...`; committed LF bytes hash to `c723279d...`. Catalog v2 now pins the checkout-independent canonical LF SHA-256 (`c723279d...`), the git blob id, and keeps the historical CRLF pin as `baseIndexSha256LegacyCrlf`. Tampered-index, LF/CRLF and git-blob checks are in the test.
 - **State preservation:** in the rich authentic net22 save, opening dossiers, switching A→B→C and selecting a caucus leaves `JSON.stringify(G)`, `G.pf` and `localStorage` unchanged. Save version stays 11.
 
 ## People presentation evidence
@@ -88,6 +89,7 @@ Same method as CH53 `near.py`: RGB, face-focused central 60% width / top 75% hei
 
 ## Evidence files
 
+- `docs/ch57-r1/` — R1 portability note, same-size before/after 1440×900 captures and contact sheets, age-sheet copies, `coverage.json`, and `holdout.json` with exact base/candidate Node 22 vs Node 26 evidence.
 - `docs/ch57/audit.json` — full audit (baseline, overlay, CH57 12-seed panel, catalog, axe, keyboard, interactions, pixel equality, save preservation).
 - `docs/ch57/captures.json` — 32 + 9 capture manifest with hashes and metrics.
 - `docs/ch57/portrait-manifest.json`, `docs/ch57/timing.jsonl`, `docs/ch57/sheets/` — artwork review sheets and generation records.
@@ -105,3 +107,4 @@ Same method as CH53 `near.py`: RGB, face-focused central 60% width / top 75% hei
 - Near-duplicate analysis is a face-crop MAE/correlation research aid, not a trained face recognizer and not proof of dissimilarity.
 - Catalog tags are prompt-derived with visual corrections noted above; the original 100 tags remain provisional.
 - The candidate is default-off and separate: no production/default switch, no merge, no ZIP rebuild, no production asset changes. The candidate build `dist/ChamberV84PeopleCh57/Game` is gitignored and rebuilt by `tools/qa/ch57/install.cjs`.
+- R1 inherited holdout: `tests/career-holdout.test.js:43` fails identically on exact #340 base and candidate with Node 22.23.5 (holding 1/5) and passes identically with Node 26.14.0 (holding 4/5). No simulation change was made; see `docs/ch57-r1/README.md` and `holdout.json`.

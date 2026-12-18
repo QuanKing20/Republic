@@ -27,10 +27,12 @@ Status: implementation and author QA note for the CH57 default-off pilot (2026-1
 
 ## Presentation changes (People polish)
 
-- A and C keep the compact 82 px People banner (measured; B remains 108 px, baseline 150 px) and add an at-a-glance hero meta line with office, chamber size, painted/initials counts and catalog version.
-- A/C cards, rows and tables use 11–15.5 px body text (up from 9.5–13 px), brighter secondary ink, 82 px card portraits and 48 px rows / 40 px table thumbnails, with a clear plan-note explaining initials reservation and stable ownership.
-- B keeps its real committee/caucus groups and baseline context; only the shared legibility, portrait-size and initials-fallback rules changed.
+- A and C use a compact People banner (72 px after CH57-R1; B 96 px; baseline 150 px) and a single-line hero meta box with office, chamber size, painted/initials counts and catalog version.
+- A/C cards, rows and tables use 11–15.5 px body text (up from 9.5–13 px), brighter secondary ink, 82 px card portraits and 48 px rows / 40 px table thumbnails. CH57-R1 shortened the status line, plan note, summary note, empty-dossier copy and no-caucus copy so counts and initials reservation stay visible without repeated sentences; it also reduced toolbar, summary, panel and row spacing (C table viewport `100vh - 270px`).
+- B keeps its real committee/caucus groups and baseline context; only the shared legibility, portrait-size, copy/height and initials-fallback rules changed.
 - The overlay still owns only presentation; all roles, committee seats, caucuses, trust, memories and handlers come from the real model. No `rnd()` calls, no network, no storage and no state writes occur during rendering.
+- **Cross-platform catalog provenance (CH57-R1):** the frozen `assets/portraits/index.js` is identical at base and head as git blob `b5e5644bc160a566507ff4a023098c6ec392d836`. Because Windows may check it out as CRLF while Linux checks it out as LF, catalog v2 hashes canonical LF text (`c723279d...`), records the git blob id, and retains the historical Windows CRLF hash (`845beb23...`) as `baseIndexSha256LegacyCrlf`. Tampered-index, LF/CRLF and git-blob tests preserve meaningful integrity checking. Full note: `docs/ch57-r1/README.md`.
+- **Inherited holdout (CH57-R1):** `tests/career-holdout.test.js:43` fails identically on exact #340 base and candidate with Node 22.23.5 (1 of 5 hold one) and passes identically with Node 26.14.0 (4 of 5). No simulation file changed in CH57 and no simulation/test edit was made in the portrait lane; evidence is in `docs/ch57-r1/holdout.json` and was sent to the political correctness lane.
 
 ## Measurement plan and verification
 

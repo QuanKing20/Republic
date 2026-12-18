@@ -2,7 +2,7 @@
   "schema": "republic-ch57-people-catalog-audit/2",
   "baseGame": "D:\\Documents\\Republic\\Republic-worktrees\\chamber-people-redesign\\dist\\ChamberV84\\Game",
   "candGame": "D:\\Documents\\Republic\\Republic-worktrees\\chamber-people-redesign\\dist\\ChamberV84PeopleCh57\\Game",
-  "generated": "2026-12-18T12:07:20.312Z",
+  "generated": "2026-12-18T12:35:35.286Z",
   "panel": [
     [
       "OH",
@@ -4199,44 +4199,44 @@
           {
             "cls": "ch57-rail ch57-lead",
             "x": 224,
-            "y": 402,
+            "y": 366,
             "w": 232,
             "h": 880
           },
           {
             "cls": "ch57-roster",
-            "x": 467,
-            "y": 402,
-            "w": 566,
-            "h": 7682
+            "x": 464,
+            "y": 366,
+            "w": 572,
+            "h": 7132
           },
           {
             "cls": "ch57-dossier",
             "x": 1044,
-            "y": 402,
+            "y": 366,
             "w": 372,
-            "h": 371
+            "h": 300
           }
         ],
         "firstCard": {
-          "x": 480,
-          "y": 496,
-          "w": 266,
-          "h": 145
+          "x": 475,
+          "y": 401,
+          "w": 272,
+          "h": 137
         },
         "firstRow": null,
         "firstTable": null,
         "summary": {
           "x": 224,
-          "y": 281,
+          "y": 258,
           "w": 1192,
-          "h": 94
+          "h": 84
         },
         "toolbar": {
           "x": 224,
-          "y": 169,
+          "y": 157,
           "w": 1192,
-          "h": 102
+          "h": 93
         },
         "banner": null,
         "scrollHeight": 900
@@ -4254,44 +4254,44 @@
           {
             "cls": "ch57-rail ch57-clusters",
             "x": 224,
-            "y": 430,
+            "y": 392,
             "w": 218,
-            "h": 585
+            "h": 517
           },
           {
             "cls": "ch57-clusterpane",
-            "x": 453,
-            "y": 430,
-            "w": 660,
-            "h": 7751
+            "x": 450,
+            "y": 392,
+            "w": 666,
+            "h": 7390
           },
           {
             "cls": "ch57-context ch57-context-b",
             "x": 1124,
-            "y": 430,
+            "y": 392,
             "w": 292,
-            "h": 2144
+            "h": 2122
           }
         ],
         "firstCard": null,
         "firstRow": {
-          "x": 466,
-          "y": 604,
-          "w": 634,
-          "h": 74
+          "x": 461,
+          "y": 502,
+          "w": 644,
+          "h": 72
         },
         "firstTable": null,
         "summary": {
           "x": 224,
-          "y": 309,
+          "y": 284,
           "w": 1192,
-          "h": 94
+          "h": 84
         },
         "toolbar": {
           "x": 224,
-          "y": 197,
+          "y": 183,
           "w": 1192,
-          "h": 102
+          "h": 93
         },
         "banner": null,
         "scrollHeight": 900
@@ -4309,37 +4309,37 @@
           {
             "cls": "ch57-dirwrap",
             "x": 224,
-            "y": 402,
-            "w": 815,
-            "h": 679
+            "y": 366,
+            "w": 818,
+            "h": 683
           },
           {
             "cls": "ch57-detail",
             "x": 1050,
-            "y": 402,
+            "y": 366,
             "w": 366,
-            "h": 371
+            "h": 300
           }
         ],
         "firstCard": null,
         "firstRow": null,
         "firstTable": {
-          "x": 236,
-          "y": 469,
-          "w": 791,
-          "h": 600
+          "x": 234,
+          "y": 409,
+          "w": 798,
+          "h": 630
         },
         "summary": {
           "x": 224,
-          "y": 281,
+          "y": 258,
           "w": 1192,
-          "h": 94
+          "h": 84
         },
         "toolbar": {
           "x": 224,
-          "y": 169,
+          "y": 157,
           "w": 1192,
-          "h": 102
+          "h": 93
         },
         "banner": null,
         "scrollHeight": 900
@@ -4357,7 +4357,7 @@
       "violations": [],
       "incomplete": [
         "aria-prohibited-attr:2",
-        "color-contrast:71"
+        "color-contrast:87"
       ]
     },
     {
@@ -4368,7 +4368,7 @@
       "violations": [],
       "incomplete": [
         "aria-prohibited-attr:2",
-        "color-contrast:60"
+        "color-contrast:61"
       ]
     },
     {
@@ -4379,7 +4379,7 @@
       "violations": [],
       "incomplete": [
         "aria-prohibited-attr:2",
-        "color-contrast:61"
+        "color-contrast:68"
       ]
     },
     {
@@ -6188,6 +6188,6 @@
     },
     "failures": 0
   },
-  "generatedEnd": "2026-12-18T12:09:25.812Z",
+  "generatedEnd": "2026-12-18T12:37:45.921Z",
   "pass": true
 }
