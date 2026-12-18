@@ -1,0 +1,352 @@
+[
+  {
+    "id": "cast301",
+    "meta": {
+      "g": 0,
+      "sk": [
+        1,
+        2
+      ],
+      "hc": 0,
+      "fh": 0,
+      "gl": 1
+    },
+    "factory": {
+      "source": null,
+      "age": 42,
+      "face": "woman, East Asian features, light skin, high cheekbones, hooded eyes, thin rectangular glasses",
+      "hair": "straight shoulder-length hair",
+      "color": "black",
+      "clothing": "cobalt blazer",
+      "expression": "confident expression",
+      "ref": 1,
+      "seed": 140397,
+      "design_version": 6,
+      "glasses": true,
+      "build": "slender build",
+      "shape": "high cheekbones, hooded eyes"
+    },
+    "target": "woman, East Asian light-skin group; rectangular glasses; under-used g0/sk[1,2]"
+  },
+  {
+    "id": "cast302",
+    "meta": {
+      "g": 2,
+      "sk": [
+        6,
+        7
+      ],
+      "hc": 0,
+      "fh": 1,
+      "gl": 0
+    },
+    "factory": {
+      "source": null,
+      "age": 42,
+      "face": "man, deep brown skin, square jaw, broad nose, clean shaven",
+      "hair": "short natural coils",
+      "color": "black",
+      "clothing": "charcoal suit, white shirt",
+      "expression": "reserved expression",
+      "ref": 2,
+      "seed": 140594,
+      "design_version": 6,
+      "glasses": false,
+      "build": "stocky build",
+      "shape": "square jaw, broad nose"
+    },
+    "target": "man, deep brown skin g2/sk[6,7]; rendered with moustache/goatee (tagged fh=1); new face shape"
+  },
+  {
+    "id": "cast303",
+    "meta": {
+      "g": 0,
+      "sk": [
+        0,
+        1
+      ],
+      "hc": 2,
+      "fh": 0,
+      "gl": 1
+    },
+    "factory": {
+      "source": null,
+      "age": 42,
+      "face": "woman, fair freckled skin, angular cheekbones, subtle oval glasses",
+      "hair": "layered bob",
+      "color": "auburn",
+      "clothing": "forest green blazer",
+      "expression": "warm smile",
+      "ref": 1,
+      "seed": 140791,
+      "design_version": 6,
+      "glasses": true,
+      "build": "average build",
+      "shape": "angular cheekbones"
+    },
+    "target": "woman, fair freckled g0/sk[0,1]; auburn (red) hair; oval glasses"
+  },
+  {
+    "id": "cast304",
+    "meta": {
+      "g": 2,
+      "sk": [
+        0,
+        1
+      ],
+      "hc": 3,
+      "fh": 1,
+      "gl": 0
+    },
+    "factory": {
+      "source": null,
+      "age": 42,
+      "face": "man, fair freckled skin, long narrow face, light stubble",
+      "hair": "short textured crop",
+      "color": "blond",
+      "clothing": "light gray blazer",
+      "expression": "friendly smile",
+      "ref": 0,
+      "seed": 140988,
+      "design_version": 6,
+      "glasses": false,
+      "build": "lean face, narrow shoulders",
+      "shape": "long narrow face"
+    },
+    "target": "man, fair freckled g2/sk[0,1]; blond hair; light stubble"
+  },
+  {
+    "id": "cast305",
+    "meta": {
+      "g": 0,
+      "sk": [
+        6,
+        7
+      ],
+      "hc": 0,
+      "fh": 0,
+      "gl": 0
+    },
+    "factory": {
+      "source": null,
+      "age": 42,
+      "face": "woman, deep brown skin, round full face",
+      "hair": "sleek bun",
+      "color": "black",
+      "clothing": "plum blazer",
+      "expression": "thoughtful expression",
+      "ref": 2,
+      "seed": 141185,
+      "design_version": 6,
+      "glasses": false,
+      "build": "average build",
+      "shape": "round full face"
+    },
+    "target": "woman, deep brown skin g0/sk[6,7]; sleek bun; no glasses"
+  },
+  {
+    "id": "cast306",
+    "meta": {
+      "g": 2,
+      "sk": [
+        2,
+        3,
+        4
+      ],
+      "hc": 0,
+      "fh": 1,
+      "gl": 1
+    },
+    "factory": {
+      "source": null,
+      "age": 42,
+      "face": "man, East Asian features, medium skin, heavy brows, wide cheeks, modern square glasses, light stubble",
+      "hair": "wavy hair",
+      "color": "black",
+      "clothing": "burgundy blazer",
+      "expression": "serious expression",
+      "ref": 0,
+      "seed": 141382,
+      "design_version": 6,
+      "glasses": true,
+      "build": "stocky build",
+      "shape": "heavy brows, wide cheeks"
+    },
+    "target": "man, East Asian medium-skin g2/sk[2,3,4]; square glasses; stubble"
+  },
+  {
+    "id": "cast307",
+    "meta": {
+      "g": 0,
+      "sk": [
+        0,
+        1
+      ],
+      "hc": 2,
+      "fh": 0,
+      "gl": 0
+    },
+    "factory": {
+      "source": null,
+      "age": 42,
+      "face": "woman, fair freckled skin, soft heart-shaped face",
+      "hair": "long waves",
+      "color": "auburn",
+      "clothing": "cream jacket",
+      "expression": "gentle smile",
+      "ref": 1,
+      "seed": 141579,
+      "design_version": 6,
+      "glasses": false,
+      "build": "slender build",
+      "shape": "soft heart-shaped face"
+    },
+    "target": "woman, fair freckled g0/sk[0,1]; auburn long waves; no glasses"
+  },
+  {
+    "id": "cast308",
+    "meta": {
+      "g": 2,
+      "sk": [
+        0,
+        1
+      ],
+      "hc": 3,
+      "fh": 0,
+      "gl": 0
+    },
+    "factory": {
+      "source": null,
+      "age": 42,
+      "face": "man, pale skin, round full face, clean shaven",
+      "hair": "modern side part",
+      "color": "blond",
+      "clothing": "navy knit jacket",
+      "expression": "confident expression",
+      "ref": 0,
+      "seed": 141776,
+      "design_version": 6,
+      "glasses": false,
+      "build": "average build",
+      "shape": "round full face"
+    },
+    "target": "man, pale g2/sk[0,1]; blond side part; clean shaven"
+  },
+  {
+    "id": "cast309",
+    "meta": {
+      "g": 0,
+      "sk": [
+        2,
+        3,
+        4
+      ],
+      "hc": 1,
+      "fh": 0,
+      "gl": 0
+    },
+    "factory": {
+      "source": null,
+      "age": 42,
+      "face": "woman, olive skin, broad forehead, small chin",
+      "hair": "asymmetric bob",
+      "color": "silver gray",
+      "clothing": "maroon sweater",
+      "expression": "reserved expression",
+      "ref": 1,
+      "seed": 141973,
+      "design_version": 6,
+      "glasses": false,
+      "build": "average build",
+      "shape": "broad forehead, small chin"
+    },
+    "target": "woman, olive g0/sk[2,3,4]; bob; requested silver-gray but rendered dark brown at anchor (tagged hc=1; gray appears only at 85)"
+  },
+  {
+    "id": "cast310",
+    "meta": {
+      "g": 2,
+      "sk": [
+        4,
+        5
+      ],
+      "hc": 0,
+      "fh": 1,
+      "gl": 0
+    },
+    "factory": {
+      "source": null,
+      "age": 42,
+      "face": "man, medium brown skin, strong jaw, long face, short beard",
+      "hair": "neat locs",
+      "color": "black",
+      "clothing": "forest green blazer",
+      "expression": "focused expression",
+      "ref": 2,
+      "seed": 142170,
+      "design_version": 6,
+      "glasses": false,
+      "build": "broad shoulders",
+      "shape": "strong jaw, long face"
+    },
+    "target": "man, medium brown g2/sk[4,5]; neat locs; short beard"
+  },
+  {
+    "id": "cast311",
+    "meta": {
+      "g": 0,
+      "sk": [
+        4,
+        5
+      ],
+      "hc": 0,
+      "fh": 0,
+      "gl": 0
+    },
+    "factory": {
+      "source": null,
+      "age": 42,
+      "face": "woman, South Asian features, warm brown skin, high cheekbones, hooded eyes",
+      "hair": "braided updo",
+      "color": "black",
+      "clothing": "cobalt blazer",
+      "expression": "reserved expression",
+      "ref": 1,
+      "seed": 142367,
+      "design_version": 6,
+      "glasses": false,
+      "build": "slender build",
+      "shape": "high cheekbones, hooded eyes"
+    },
+    "target": "woman, South Asian warm brown g0/sk[4,5]; braided updo; no glasses"
+  },
+  {
+    "id": "cast312",
+    "meta": {
+      "g": 2,
+      "sk": [
+        2,
+        3
+      ],
+      "hc": 1,
+      "fh": 0,
+      "gl": 1
+    },
+    "factory": {
+      "source": null,
+      "age": 42,
+      "face": "man, warm tan skin, rounded jaw, small nose, modern square glasses, clean shaven",
+      "hair": "wavy hair",
+      "color": "auburn",
+      "clothing": "black blazer",
+      "expression": "thoughtful expression",
+      "ref": 0,
+      "seed": 142564,
+      "design_version": 6,
+      "glasses": true,
+      "build": "average build",
+      "shape": "rounded jaw, small nose"
+    },
+    "target": "man, warm tan g2/sk[2,3]; square glasses; clean shaven; requested auburn but rendered warm dark brown (tagged hc=1)"
+  }
+]
