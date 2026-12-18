@@ -56,6 +56,7 @@ test("CH71 pin preflight is fail-closed, bounded, hash-checks pinned blobs, and 
   assert.match(p, /GIT_NO_LAZY_FETCH/); assert.match(p, /PIN-PREFLIGHT INFRA/); assert.match(p, /PIN-PREFLIGHT SOURCE/);
   assert.match(p, /FETCH_TIMEOUT_MS = 90000/); assert.match(p, /RETRIES = 2/);
   assert.match(p, /--no-filter/); assert.match(p, /--depth=1/); assert.match(p, /GIT_TERMINAL_PROMPT: "0"/); assert.match(p, /GIT_ASKPASS: "echo"/);
+  assert.match(p, /function fetchBlob/); assert.match(p, /cat-file", "blob", oid/); assert.match(p, /rev-parse", sha \+ ":" \+ b\.path/);
   assert.match(p, /cd0bce41f575679b5d64921d6681357894346e43/); assert.match(p, /chamber-office-national\.css/);
   assert.match(p, /19a50c7c9c4f1849e65e666b36108f87f7e4c0a3/); assert.match(p, /tool:.*hash mismatch|hash mismatch/);
   assert.doesNotMatch(p, /x-access-token|ghp_|github_pat_|Authorization:/);

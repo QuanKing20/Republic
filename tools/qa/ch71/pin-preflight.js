@@ -43,6 +43,7 @@ const env = { ...process.env, GIT_NO_LAZY_FETCH: "1", GIT_TERMINAL_PROMPT: "0", 
 const run = (args, opts = {}) => cp.execFileSync("git", args, { cwd: ROOT, env, stdio: opts.stdio || ["ignore", "pipe", "pipe"], maxBuffer: 64 * 1024 * 1024, timeout: opts.timeout });
 const has = args => { try { run(args, { stdio: "ignore" }); return true; } catch (e) { return false; } };
 const quietEnv = { ...process.env, GIT_TERMINAL_PROMPT: "0", GIT_ASKPASS: "echo" };
+delete quietEnv.GIT_NO_LAZY_FETCH;
 
 function fetchPin(name, sha) {
   if (!FETCH) return { ok: false, why: "missing and --fetch was not given" };
@@ -58,6 +59,23 @@ function fetchPin(name, sha) {
     }
   }
   return { ok: false, why: last };
+}
+// A commit fetch is a no-op when the commit/tree already exist (partial clone), so missing content must be requested by
+// its own object id. The tree entry is readable locally; `git cat-file blob <oid>` then asks the promisor remote for
+// exactly that pinned blob (bounded), with lazy fetching disabled for every other command.
+function fetchBlob(label, oid) {
+  if (!FETCH) return { ok: false, why: "blob content missing and --fetch was not given" };
+  let last = "";
+  for (let i = 1; i <= RETRIES; i++) {
+    try {
+      cp.execFileSync("git", ["cat-file", "blob", oid], { cwd: ROOT, env: quietEnv, stdio: ["ignore", "ignore", "pipe"], timeout: FETCH_TIMEOUT_MS, maxBuffer: 16 * 1024 * 1024 });
+      if (has(["cat-file", "-e", oid])) return { ok: true, why: "fetched blob " + oid.slice(0, 12) + " for " + label + " (attempt " + i + ")" };
+    } catch (e) {
+      const msg = String((e.stderr && e.stderr.toString()) || e.message || e).split(/\r?\n/).filter(Boolean).slice(-2).join(" | ");
+      last = "blob fetch attempt " + i + "/" + RETRIES + " for " + label + " (" + oid.slice(0, 12) + ") " + (e.code === "ETIMEDOUT" ? "timed out after " + FETCH_TIMEOUT_MS + "ms" : "failed after exit " + e.status + ": " + msg);
+    }
+  }
+  return { ok: false, why: last || "blob " + oid.slice(0, 12) + " still missing after fetch" };
 }
 
 const report = { mode: FETCH ? "fetch" : "check", commits: [], blobs: [], infra: [], source: [] };
@@ -78,15 +96,19 @@ for (const b of BLOBS) {
   let present = has(["cat-file", "-e", sha + ":" + b.path]);
   let note = present ? "present" : "missing";
   if (!present) {
-    const f = fetchPin(b.commit, sha);
+    // Resolve the pinned blob id from the tree (no content needed). If the commit is missing, fetch it first.
+    let oid = null;
+    try { oid = run(["rev-parse", sha + ":" + b.path]).toString().trim(); } catch (e) { oid = null; }
+    if (!oid && !has(["cat-file", "-e", sha + "^{commit}"])) {
+      const fc = fetchPin(b.commit, sha); note = fc.why;
+      if (fc.ok && has(["cat-file", "-e", sha + "^{commit}"])) { try { oid = run(["rev-parse", sha + ":" + b.path]).toString().trim(); } catch (e) { oid = null; } }
+      else { report.infra.push("commit " + b.commit + " for blob " + b.path + ": " + fc.why); exit = 2; report.blobs.push({ ...b, present: false, note }); continue; }
+    }
+    if (!oid) { report.source.push("path " + b.path + " absent in pinned commit " + b.commit); exit = Math.max(exit, 3); report.blobs.push({ ...b, present: false, note: "path absent in pinned tree" }); continue; }
+    const f = fetchBlob(b.label, oid);
     note = f.why;
     present = f.ok && has(["cat-file", "-e", sha + ":" + b.path]);
-    if (!present) {
-      // A successful fetch that still lacks the path is a source/pin mismatch; a failed fetch is infrastructure.
-      if (f.ok) { report.source.push("blob " + b.commit + ":" + b.path + " absent in pinned commit after fetch"); exit = Math.max(exit, 3); }
-      else { report.infra.push("blob " + b.commit + ":" + b.path + " (" + (b.gitBlob || "pinned") + "): " + f.why); exit = 2; }
-      report.blobs.push({ ...b, present: false, note }); continue;
-    }
+    if (!present) { report.infra.push("blob " + b.commit + ":" + b.path + " (" + oid + "): " + f.why); exit = 2; report.blobs.push({ ...b, present: false, note }); continue; }
   }
   if (b.gitBlob || b.sha256) {
     let actualBlob = null, data = null;
