@@ -6,26 +6,36 @@ const CC = require("../tools/qa/career/coverage");
 
 const endEl = b => b.call("c", "(()=>{try{if(G.en&&!G.en.seen){enSkip();enClose()}}catch(e){}})()");
 
-test("declining 'Supporters urge you to run again' withdraws the campaign that opened automatically after a defeat", () => {
-  // found in natural play: Ohio, Republican, an 'up' seat, the legislator strategy; lost the seat, the prompt arrives while G.run is still 'seat'
+test("after a defeat no campaign opens by itself, and declining 'Supporters urge you to run again' leaves the player out", () => {
+  // CH66: losing a seat used to set G.run='seat' and open a next-cycle campaign automatically. A defeated incumbent is
+  // a challenger in the next cycle; only an explicit, qualified declaration opens a campaign.
   const b = new Bot({ st: "OH", pt: "R", sd: 9100, start: "office", se: "up", age: 45 }, { label: "t" });
   let found = null;
-  for (let i = 0; i < 40 && !found; i++) { STRATEGIES.legislator.quarter(b, i); b.tick(); endEl(b); found = b.call("o", "(()=>{const i=openI().find(i=>i.k=='run');return i&&G.off<0&&G.run=='seat'?{id:i.id}:null})()"); }
+  for (let i = 0; i < 40 && !found; i++) { STRATEGIES.legislator.quarter(b, i); b.tick(); endEl(b); found = b.call("o", "(()=>{const i=openI().find(i=>i.k=='run');return i&&G.off<0&&G.run=='none'&&!G.camp?{id:i.id}:null})()"); }
   assert.ok(found, "the situation is reached by natural play");
+  assert.strictEqual(b.call("camp", "G.camp&&!G.camp.dead?G.camp.k:null"), null, "no campaign opened automatically after the defeat");
   b.call("no", "inboxAct(__qaData.id,'no')", found);
-  assert.strictEqual(b.call("run", "G.run"), "none", "declining takes the player out of the race");
+  assert.strictEqual(b.call("run", "G.run"), "none", "declining leaves the player out of the race");
   for (let i = 0; i < 3; i++) { b.tick(); endEl(b); }
   assert.strictEqual(b.call("camp", "G.camp&&!G.camp.dead?G.camp.k:null"), null, "no seat campaign runs after the player said no");
   assert.strictEqual(b.call("off", "G.off"), -1);
 });
 
-test("accepting the same prompt still announces the comeback", () => {
+test("accepting the same prompt still announces the comeback once the challenger qualifies for the ballot", () => {
   const b = new Bot({ st: "OH", pt: "R", sd: 9100, start: "office", se: "up", age: 45 }, { label: "t" });
   let found = null;
-  for (let i = 0; i < 40 && !found; i++) { STRATEGIES.legislator.quarter(b, i); b.tick(); endEl(b); found = b.call("o", "(()=>{const i=openI().find(i=>i.k=='run');return i&&G.off<0&&G.run=='seat'?{id:i.id}:null})()"); }
+  for (let i = 0; i < 40 && !found; i++) { STRATEGIES.legislator.quarter(b, i); b.tick(); endEl(b); found = b.call("o", "(()=>{const i=openI().find(i=>i.k=='run');return i&&G.off<0&&G.run=='none'&&!G.camp?{id:i.id}:null})()"); }
   assert.ok(found);
+  // A former officeholder is not an established candidate for a new cycle: declaring without signatures is refused.
+  const refused = b.call("noqual", "(()=>{const why=setRun('seat')||'';return{why,run:G.run,camp:!!(G.camp&&!G.camp.dead)}})()");
+  assert.match(refused.why, /signatures/i, "the refusal names the real ballot-access rule");
+  assert.strictEqual(refused.run, "none", "no free ballot access after a defeat");
+  assert.strictEqual(refused.camp, false);
+  const need = b.call("need", "grSigNeed()");
+  b.call("qual", "(()=>{G.me.gr=G.me.gr||{sig:0};G.me.gr.sig=" + need + "})()");
   b.call("yes", "inboxAct(__qaData.id,'yes')", found);
   assert.strictEqual(b.call("run", "G.run"), "seat");
+  assert.strictEqual(b.call("camp", "G.camp&&!G.camp.dead?G.camp.k:null"), "seat");
 });
 
 test("the ladder strategies take the State Senate rung and go on to Congress or the presidency (the other bots rarely or never do)", () => {

@@ -19,17 +19,24 @@ const { NEXT } = require("../lab/funnel");
 /** One quarter of a ladder strategy: the strategist's work in the chamber, a campaign when one is running, and a climb to the next rung of `route` ({office level: [rungs in order]}). */
 function ladderQuarter(b, route, o = {}) {
   const I = require("../lab/intel").of(b); I.observe(b); I.decide();
-  const s = b.state(); if (s.camp && o.campaign !== false) I.campaign(2); if (o.campaign !== false) I.finance();
-  if (s.off >= 0 && s.off !== 2) { if (!I.file({ maxLive: 2 })) I.network(); I.work(2); }
-  const s2 = b.state();
+  const s = b.state();
   // an automatic re-election campaign (G.camp.k == the seat) does not stop the player from declaring for another rung; a campaign already aimed at a higher rung does
-  const higher = s2.camp && !(s2.camp === "seat" && s2.off >= 0);
-  if (higher || s2.off < 0 && s2.camp) return;
-  for (const k of route[s2.off] || []) {
-    const ok = b.call("ladder cand", "(()=>{const k=__qaData,a=avail(k,NEXTY());return a.ok&&!eligP(k)&&filingOpen()&&viab(k).s>=.4})()", k); if (!ok) continue;
-    const p = b.prepare(k) || {}; if (!p.ready) continue;
-    const r = b.climb([k]); if (r && r.ok) { b.m.declared = b.m.declared || []; b.m.declared.push({ q: s2.q, k }); return; }
+  const higher = s.camp && !(s.camp === "seat" && s.off >= 0), canClimb = !higher && !(s.off < 0 && s.camp);
+  // Ballot access comes first: candidate signatures expire with the election under the lifecycle rule, so finish
+  // qualifying before spending the quarter's slots on the old seat's campaign. Once qualified, declare at once.
+  const rungs = route[s.off] || (s.off < 0 ? ["seat"] : []);
+  const cand = canClimb ? rungs.find(k => b.call("ladder cand", "(()=>{const k=__qaData,a=avail(k,NEXTY());return a.ok&&!eligP(k)&&filingOpen()&&viab(k).s>=.4})()", k)) : null;
+  // In the final open filing quarter (Q1 of the election year), ballot access comes before optional campaign work so
+  // fresh signatures can finish in time; in other quarters the usual campaign work keeps its slots.
+  if (cand && s.q % 4 === 0) {
+    b.call("prep1", "(()=>{const K=__qaData;let l=legal(K);if(l.ok||G.cap<1)return;const r=balRoute(K),b=r&&r.b||{};if(b.fee&&G.cash<b.fee&&(!b.sig||(r.have||0)>=b.sig*0.8||G.cash>=b.fee*0.5))fund();else if(b.sig&&!r.ok)balDrive(K);else if(b.fee&&G.cash<b.fee)fund()})()", cand);
+    if (b.call("prep1-ready", "legal(__qaData).ok", cand)) { const r = b.climb([cand]); if (r && r.ok) { b.m.declared = b.m.declared || []; b.m.declared.push({ q: s.q, k: cand }); return; } }
   }
+  if (s.camp && o.campaign !== false) I.campaign(2); if (o.campaign !== false) I.finance();
+  if (s.off >= 0 && s.off !== 2) { if (!I.file({ maxLive: 2 })) I.network(); I.work(2); }
+  if (!cand) return;
+  const p2 = b.prepare(cand) || {}; if (!p2.ready) return;
+  const r = b.climb([cand]); if (r && r.ok) { b.m.declared = b.m.declared || []; b.m.declared.push({ q: b.state().q, k: cand }); }
 }
 
 const STRATEGIES = {
