@@ -1,0 +1,23 @@
+{
+  "schema": "republic-ch61-package/1",
+  "label": "INTERNAL COMPARISON \u2014 NOT AN APPROVED RELEASE",
+  "branch": "freebuff/chamber-integrated-visual-review-1218",
+  "base": "a78f29c4c2ed89e3c5971a58f9f09607d7660eee",
+  "files": 702,
+  "indexSha256": "68a3367e9bde8c6837baba04dec2ce65a2757a6c4f21b4b6b37a08d7c99403ea",
+  "zip": "dist/Republic-Chamber-Consolidated-Internal-1218.zip",
+  "bytes": 16520764,
+  "sha256": "c6234e05dd6bca30f81c1a35537289e682b5cc35176368ca81a3ec4155409d4a",
+  "entries": 705,
+  "verifiedExtractionFiles": 702,
+  "badFiles": 0,
+  "contains": [
+    "Game/ (V8.4.1 + CH58 + consolidated default-off CH57/CH56 layers)",
+    "CH61-MANIFEST.json",
+    "CH58-INHERITED.json",
+    "START HERE.html",
+    "INTERNAL-COMPARISON-NOT-FOR-RELEASE.txt",
+    "PACKAGE-README.txt",
+    "PACKAGE-SHA256SUMS.txt"
+  ]
+}

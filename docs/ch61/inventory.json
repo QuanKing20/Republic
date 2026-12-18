@@ -1,0 +1,5626 @@
+{
+  "schema": "republic-ch61-inventory/1",
+  "generated": "2026-12-18T17:05:09.408Z",
+  "method": "Playwright DOM inventory at 1440x900; visible controls only; labels from aria-label/title/text/placeholder.",
+  "tabs": [
+    {
+      "tab": "Office",
+      "id": "office",
+      "label": "Office"
+    },
+    {
+      "tab": "Stories",
+      "id": "book",
+      "label": "Stories"
+    },
+    {
+      "tab": "People",
+      "id": "people",
+      "label": "People"
+    },
+    {
+      "tab": "Elections",
+      "id": "ballot",
+      "label": "Elections"
+    },
+    {
+      "tab": "Legislature",
+      "id": "chamber",
+      "label": "Chamber"
+    },
+    {
+      "tab": "Draft",
+      "id": "draft",
+      "label": "Drafting"
+    },
+    {
+      "tab": "Laws",
+      "id": "laws",
+      "label": "Laws"
+    },
+    {
+      "tab": "Executive",
+      "id": "flag",
+      "label": "Executive"
+    },
+    {
+      "tab": "Courts",
+      "id": "gavel",
+      "label": "Courts"
+    },
+    {
+      "tab": "Justice",
+      "id": "shield",
+      "label": "Justice"
+    },
+    {
+      "tab": "State",
+      "id": "map",
+      "label": "Nation"
+    },
+    {
+      "tab": "Economy",
+      "id": "coin",
+      "label": "Economy"
+    },
+    {
+      "tab": "Energy",
+      "id": "bolt",
+      "label": "Energy"
+    },
+    {
+      "tab": "News",
+      "id": "news",
+      "label": "Press"
+    },
+    {
+      "tab": "History",
+      "id": "history",
+      "label": "History"
+    }
+  ],
+  "states": {
+    "dense": {
+      "office": {
+        "state": "dense",
+        "variant": "off",
+        "screen": "Office",
+        "tab": "Office",
+        "label": "Office",
+        "textLength": 4911,
+        "scrollHeight": 2246,
+        "headings": [
+          {
+            "level": "h1",
+            "text": "Dana Whitfield"
+          },
+          {
+            "level": "h2",
+            "text": "What only you can sign"
+          },
+          {
+            "level": "h2",
+            "text": "What needs a decision"
+          },
+          {
+            "level": "h2",
+            "text": "Running the state government"
+          },
+          {
+            "level": "h3",
+            "text": "Your agenda"
+          },
+          {
+            "level": "h3",
+            "text": "Recently"
+          },
+          {
+            "level": "h3",
+            "text": "Your constituency: all of Ohio ?"
+          },
+          {
+            "level": "h3",
+            "text": "The people who matter"
+          },
+          {
+            "level": "h3",
+            "text": "Political standing"
+          },
+          {
+            "level": "h3",
+            "text": "Casework"
+          },
+          {
+            "level": "h3",
+            "text": "Staff and budget"
+          },
+          {
+            "level": "h3",
+            "text": "In the papers"
+          }
+        ],
+        "topChildren": [
+          "section.office-head.has-art",
+          "div.office-front"
+        ],
+        "sectionClasses": {
+          "office-head": 1,
+          "c": 9
+        },
+        "counts": {
+          "buttons": 18,
+          "links": 0,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 10,
+          "tables": 0,
+          "cards": 12
+        },
+        "controlLabels": [
+          "Open your own dossier",
+          "Sign: Fast-track permits for construction and housing",
+          "Sign: Tighten safety and consumer-protection standards",
+          "Pledge to support it",
+          "Hear them out, no promise",
+          "Ignore",
+          "Review decision",
+          "Review for signature",
+          "Read briefing",
+          "Open the Executive tab",
+          "Draft a bill",
+          "Everyone",
+          "Open dossier for Speaker · Lee Moreno",
+          "Open dossier for Member · Priya Lindqvist",
+          "Open dossier for Member · Yasmin Cole",
+          "Hire a staffer (5k/qtr)",
+          "You have no staff to let go.",
+          "Open press"
+        ],
+        "handlers": [
+          "hire",
+          "inboxAct",
+          "letGo",
+          "openPro",
+          "xOrder"
+        ],
+        "tabName": "Office"
+      },
+      "book": {
+        "state": "dense",
+        "variant": "off",
+        "screen": "Stories",
+        "tab": "Stories",
+        "label": "Stories",
+        "textLength": 8891,
+        "scrollHeight": 4580,
+        "headings": [
+          {
+            "level": "h2",
+            "text": "Developing situations"
+          },
+          {
+            "level": "h3",
+            "text": "Ohio housing costs hit 6.18× income"
+          },
+          {
+            "level": "h3",
+            "text": "Frontier Systems shops a 990-job plant"
+          },
+          {
+            "level": "h3",
+            "text": "Recently closed"
+          },
+          {
+            "level": "h3",
+            "text": "Liberty Resorts weighs closing its California operations"
+          },
+          {
+            "level": "h3",
+            "text": "Heritage Resorts weighs closing its Michigan operations"
+          },
+          {
+            "level": "h3",
+            "text": "Louisiana housing costs hit 6.85× income"
+          },
+          {
+            "level": "h3",
+            "text": "Questions about Lila Garcia’s Attorney General"
+          },
+          {
+            "level": "h3",
+            "text": "In the papers"
+          }
+        ],
+        "topChildren": [
+          "header.scene",
+          "header.sxh.story-command",
+          "div.cols.story-columns"
+        ],
+        "sectionClasses": {},
+        "counts": {
+          "buttons": 12,
+          "links": 0,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "summaries": 4,
+          "sections": 0,
+          "tables": 0,
+          "cards": 4
+        },
+        "controlLabels": [
+          "Open profile",
+          "Draft a supply bill (homes + looser zoning)",
+          "Draft a rent cap",
+          "Order fast-track permits1 slot",
+          "you chair no hearing",
+          "Walk the neighborhoods1 slot",
+          "Wait for the numbers to improve",
+          "Open profile",
+          "Open profile",
+          "The record",
+          "Open profile",
+          "The record",
+          "Open profile",
+          "The record",
+          "Open profile",
+          "The record"
+        ],
+        "handlers": [
+          "openPro",
+          "sxDo"
+        ],
+        "tabName": "Stories"
+      },
+      "people": {
+        "state": "dense",
+        "variant": "off",
+        "screen": "People",
+        "tab": "People",
+        "label": "People",
+        "textLength": 5063,
+        "scrollHeight": 4066,
+        "headings": [
+          {
+            "level": "h2",
+            "text": "People"
+          },
+          {
+            "level": "h3",
+            "text": "99 colleagues"
+          },
+          {
+            "level": "h3",
+            "text": "Working relationships"
+          },
+          {
+            "level": "h3",
+            "text": "Interest groups"
+          },
+          {
+            "level": "h3",
+            "text": "Constituents who wrote"
+          }
+        ],
+        "topChildren": [
+          "header.scene",
+          "div.people-directory"
+        ],
+        "sectionClasses": {},
+        "counts": {
+          "buttons": 42,
+          "links": 0,
+          "inputs": 1,
+          "selects": 3,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 0,
+          "tables": 0,
+          "cards": 5
+        },
+        "controlLabels": [
+          "State House",
+          "State Senate",
+          "U.S. House",
+          "U.S. Senate",
+          "Former & candidates",
+          "Search people",
+          "Party",
+          "Relationship",
+          "Sort by",
+          "Clear filters",
+          "R Lee MorenoSpeakerfarm co-op managerhas not dealt with you",
+          "R Robin ReyesChair, Housinghomebuildercordial",
+          "D Thea OkaforMinority leaderretired teacherhas not dealt with you",
+          "R Silas OkaforChair, Educationsmall-business ownercordial",
+          "R Hugo IversonChair, Labor & Human Servicesretired teacherhas not dealt with you",
+          "R Marisol RossiChair, Infrastructuresmall-business ownerhas not dealt with you",
+          "R Raul ColeChair, Healthpharmacisthas not dealt with you",
+          "R Wendy MahoneyMainstream Republicanssmall-business ownercordial",
+          "D Pat AlvarezMainstream Democratsunion electriciancordial",
+          "D Yasmin ColeMainstream Democratsretired firefightercordial",
+          "R Victor RamirezMainstream Republicansattorneycordial",
+          "D Robin AbbottMainstream Democratsschool principalcordial",
+          "R Calvin LarsenFreedom Caucusreal-estate brokerhas not dealt with you",
+          "D Wendy JablonskiMainstream Democratsfarm co-op managerhas not dealt with you",
+          "R Morgan NakamuraMainstream Republicansattorneyhas not dealt with you",
+          "R Wendy GomezFreedom Caucusradio hosthas not dealt with you",
+          "R Hannah EllisonFreedom Caucuslabor organizerhas not dealt with you",
+          "R Casey RossiFreedom Caucusattorneyhas not dealt with you",
+          "R Carmen GallagherFreedom Caucussmall-business ownerhas not dealt with you",
+          "D Noor TranMainstream Democratsretired teacherhas not dealt with you",
+          "D Wendy DelgadoProgressive Caucusretired teacherhas not dealt with you",
+          "D Omar ZielinskiMainstream Democratstenant lawyerhas not dealt with you",
+          "D Jordan NovakMainstream Democratshomebuilderhas not dealt with you",
+          "R Alex SandovalModerate Republicanspharmacisthas not dealt with you",
+          "D Wendy UlrichBlue Dog Coalitionreal-estate brokerhas not dealt with you",
+          "R Imani VanceMainstream Republicansretired teacherhas not dealt with you",
+          "R Morgan BarlowModerate Republicansfarm co-op managerhas not dealt with you",
+          "D Devon XiongMainstream Democratsnurse practitionerhas not dealt with you",
+          "D Hugo ShawMainstream Democratstenant lawyerhas not dealt with you",
+          "R Stan HartMainstream Republicanssmall-business ownerhas not dealt with you",
+          "R Andre UnderhillModerate Republicanshospital administratorhas not dealt with you",
+          "R Dwight GarciaMainstream Republicansunion electricianhas not dealt with you",
+          "R Kofi UnderhillMainstream Republicanssmall-business ownerhas not dealt with you",
+          "D Jerome JablonskiMainstream Democratstenant lawyerhas not dealt with you",
+          "R Grace HayesMainstream Republicansretired firefighterhas not dealt with you",
+          "R Robin EllisonMainstream Republicanscommunity bankerhas not dealt with you"
+        ],
+        "handlers": [
+          "openPro"
+        ],
+        "tabName": "People"
+      },
+      "ballot": {
+        "state": "dense",
+        "variant": "off",
+        "screen": "Elections",
+        "tab": "Elections",
+        "label": "Elections",
+        "textLength": 5565,
+        "scrollHeight": 2602,
+        "headings": [
+          {
+            "level": "h1",
+            "text": "State legislative seat"
+          },
+          {
+            "level": "h2",
+            "text": "Polling"
+          },
+          {
+            "level": "h2",
+            "text": "Your opponents"
+          },
+          {
+            "level": "h2",
+            "text": "Campaign operations"
+          },
+          {
+            "level": "h3",
+            "text": "Money"
+          },
+          {
+            "level": "h3",
+            "text": "Persuasion"
+          },
+          {
+            "level": "h3",
+            "text": "Field"
+          },
+          {
+            "level": "h3",
+            "text": "Schedule"
+          },
+          {
+            "level": "h2",
+            "text": "The wider race"
+          },
+          {
+            "level": "h3",
+            "text": "Your approval ?"
+          },
+          {
+            "level": "h3",
+            "text": "2028 presidential election: Republican Omar Thatcher wins with 274 electoral votes"
+          },
+          {
+            "level": "h3",
+            "text": "You win the legislative seat race"
+          },
+          {
+            "level": "h3",
+            "text": "Campaign log"
+          },
+          {
+            "level": "h2",
+            "text": "On the ballot"
+          },
+          {
+            "level": "h2",
+            "text": "Finances"
+          },
+          {
+            "level": "h2",
+            "text": "Endorsements"
+          },
+          {
+            "level": "h2",
+            "text": "Campaign staff"
+          },
+          {
+            "level": "h2",
+            "text": "The record you run on"
+          },
+          {
+            "level": "h3",
+            "text": "Platform promises"
+          }
+        ],
+        "topChildren": [
+          "div.elw.el-c"
+        ],
+        "sectionClasses": {
+          "el-panel": 9
+        },
+        "counts": {
+          "buttons": 26,
+          "links": 8,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 10,
+          "tables": 0,
+          "cards": 1
+        },
+        "controlLabels": [
+          "Campaign desk",
+          "Polling",
+          "Opponents",
+          "Finances",
+          "Coalition",
+          "Filing",
+          "Record",
+          "Context",
+          "R Beth Fosterhomebuilder · 2 years in officegrassroots organization · Weak point unknown —",
+          "Raise money",
+          "$11k",
+          "$29k",
+          "$72k",
+          "$11k",
+          "$29k",
+          "$72k",
+          "$11k",
+          "$29k",
+          "$72k",
+          "City 0%",
+          "Suburbs 0%",
+          "Rural 0%",
+          "Hold town halls",
+          "Prepare",
+          "Exploring another office",
+          "Withdraw from the race",
+          "Endorsements add standing with a political network.",
+          "Endorsements add standing with a political network.",
+          "Endorsements add standing with a political network.",
+          "Endorsements add standing with a political network.",
+          "Hire — $12,000",
+          "Hire — $8,000",
+          "Hire — $10,000",
+          "Hire — $10,000"
+        ],
+        "handlers": [
+          "adBuy",
+          "appear",
+          "askEnd",
+          "cdAsk",
+          "cdOpen",
+          "fieldBuy",
+          "fund",
+          "hqHire",
+          "openPro",
+          "outreach",
+          "prepDebate"
+        ],
+        "tabName": "Elections"
+      },
+      "chamber": {
+        "state": "dense",
+        "variant": "off",
+        "screen": "Legislature",
+        "tab": "Legislature",
+        "label": "Chamber",
+        "textLength": 19317,
+        "scrollHeight": 3117,
+        "headings": [
+          {
+            "level": "h1",
+            "text": "State House"
+          },
+          {
+            "level": "h2",
+            "text": "Awaiting your signature"
+          },
+          {
+            "level": "h2",
+            "text": "Recorded division"
+          },
+          {
+            "level": "h3",
+            "text": "Sales Tax Relief Act"
+          },
+          {
+            "level": "h2",
+            "text": "The chamber"
+          },
+          {
+            "level": "h2",
+            "text": "Chamber business"
+          },
+          {
+            "level": "h2",
+            "text": "The seating"
+          },
+          {
+            "level": "h2",
+            "text": "Leadership"
+          },
+          {
+            "level": "h2",
+            "text": "Committees of the State House"
+          },
+          {
+            "level": "h3",
+            "text": "Finance & Revenue"
+          },
+          {
+            "level": "h3",
+            "text": "Labor & Human Services"
+          },
+          {
+            "level": "h3",
+            "text": "Education"
+          },
+          {
+            "level": "h3",
+            "text": "Health"
+          },
+          {
+            "level": "h3",
+            "text": "Infrastructure"
+          },
+          {
+            "level": "h3",
+            "text": "Housing"
+          },
+          {
+            "level": "h2",
+            "text": "Caucuses"
+          }
+        ],
+        "topChildren": [
+          "div.lgx.lgx-a"
+        ],
+        "sectionClasses": {
+          "lgx-panel": 8
+        },
+        "counts": {
+          "buttons": 20,
+          "links": 0,
+          "inputs": 0,
+          "selects": 2,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 8,
+          "tables": 0,
+          "cards": 0
+        },
+        "controlLabels": [
+          "State House",
+          "State Senate",
+          "U.S. House",
+          "U.S. Senate",
+          "Sign",
+          "Veto",
+          "Project vote: color the seating plan by likely vote on Wage Uniformity Act",
+          "Project vote: color the seating plan by likely vote on Minimum Wage Act",
+          "Project vote: color the seating plan by likely vote on Public Housing Renewal Act",
+          "Project vote: color the seating plan by likely vote on Family Support Act",
+          "Project vote: color the seating plan by likely vote on Regulatory Relief Act",
+          "Wendy Delgado · Democrat · Progressive Caucus",
+          "Raul Ellison · Democrat · Progressive Caucus",
+          "Taylor Garcia · Democrat · Progressive Caucus",
+          "Robin Whitfield · Democrat · Progressive Caucus",
+          "Walter Ruiz · Democrat · Progressive Caucus",
+          "Alex Holloway · Democrat · Progressive Caucus",
+          "Victor Pruitt · Democrat · Mainstream Democrats",
+          "Pat Alvarez · Democrat · Mainstream Democrats",
+          "Sam Shaw · Democrat · Mainstream Democrats",
+          "Thea Dunn · Democrat · Mainstream Democrats",
+          "Casey Nguyen · Democrat · Mainstream Democrats",
+          "Hugo Shaw · Democrat · Mainstream Democrats",
+          "Yasmin Foster · Democrat · Mainstream Democrats",
+          "Marcus Petrov · Democrat · Mainstream Democrats",
+          "Gus Garcia · Democrat · Mainstream Democrats",
+          "Cliff Ortega · Democrat · Mainstream Democrats",
+          "Casey Dietrich · Democrat · Mainstream Democrats",
+          "Robin Abbott · Democrat · Mainstream Democrats",
+          "Wendy Jablonski · Democrat · Mainstream Democrats",
+          "Carmen Voss · Democrat · Mainstream Democrats",
+          "Noor Tran · Democrat · Mainstream Democrats",
+          "Jordan Shaw · Democrat · Mainstream Democrats",
+          "Omar Zielinski · Democrat · Mainstream Democrats",
+          "Beth Patel · Democrat · Mainstream Democrats",
+          "Jordan Novak · Democrat · Mainstream Democrats",
+          "Jerome Jablonski · Democrat · Mainstream Democrats",
+          "Avery Brooks · Democrat · Mainstream Democrats",
+          "Thea Okafor · Democrat · Mainstream Democrats",
+          "Yasmin Cole · Democrat · Mainstream Democrats",
+          "Avery Larsen · Democrat · Mainstream Democrats",
+          "Devon Xiong · Democrat · Mainstream Democrats",
+          "Jamie Dietrich · Democrat · Blue Dog Coalition",
+          "Pat Lombardi · Democrat · Blue Dog Coalition",
+          "Priya Lindqvist · Democrat · Blue Dog Coalition",
+          "Dev Ibarra · Democrat · Blue Dog Coalition",
+          "Wendy Ulrich · Democrat · Blue Dog Coalition",
+          "Alex Sandoval · Republican · Moderate Republicans",
+          "Imani Kowalski · Republican · Moderate Republicans",
+          "Morgan Barlow · Republican · Moderate Republicans",
+          "Marcus Lindqvist · Republican · Moderate Republicans",
+          "Avery Nguyen · Republican · Moderate Republicans",
+          "Cliff Schmidt · Republican · Moderate Republicans",
+          "Dev Kowalski · Republican · Moderate Republicans",
+          "Andre Underhill · Republican · Moderate Republicans",
+          "Ingrid Underhill · Republican · Moderate Republicans",
+          "Mateo Ellison · Republican · Moderate Republicans",
+          "Frances Fitzgerald · Republican · Moderate Republicans",
+          "Morgan Sutter · Republican · Moderate Republicans",
+          "Robin Reyes · Republican · Mainstream Republicans",
+          "Calvin Ulrich · Republican · Mainstream Republicans",
+          "Silas Okafor · Republican · Mainstream Republicans",
+          "Boris Jensen · Republican · Mainstream Republicans",
+          "Thea Lombardi · Republican · Mainstream Republicans",
+          "Sam Novak · Republican · Mainstream Republicans",
+          "Robin Ellison · Republican · Mainstream Republicans",
+          "Lila Pruitt · Republican · Mainstream Republicans",
+          "Tamika Shaw · Republican · Mainstream Republicans",
+          "Stan Alvarez · Republican · Mainstream Republicans",
+          "Hugo Iverson · Republican · Mainstream Republicans",
+          "Sam Ramirez · Republican · Mainstream Republicans",
+          "Elena Ramirez · Republican · Mainstream Republicans",
+          "Wendy Mahoney · Republican · Mainstream Republicans",
+          "Nora Sandoval · Republican · Mainstream Republicans",
+          "Omar Rossi · Republican · Mainstream Republicans",
+          "Victor Wozniak · Republican · Mainstream Republicans",
+          "Raul Cole · Republican · Mainstream Republicans",
+          "Imani Vance · Republican · Mainstream Republicans",
+          "Beth Carver · Republican · Mainstream Republicans",
+          "Stan Hart · Republican · Mainstream Republicans",
+          "Kofi Underhill · Republican · Mainstream Republicans",
+          "Lee Moreno · Republican · Mainstream Republicans",
+          "Victor Garcia · Republican · Mainstream Republicans",
+          "Jamie Hart · Republican · Mainstream Republicans",
+          "Grace Hayes · Republican · Mainstream Republicans",
+          "Morgan Nakamura · Republican · Mainstream Republicans",
+          "Felix Mbeki · Republican · Mainstream Republicans",
+          "Sam Schmidt · Republican · Mainstream Republicans",
+          "Dwight Garcia · Republican · Mainstream Republicans",
+          "Marcus Reyes · Republican · Mainstream Republicans",
+          "Andre Mbeki · Republican · Mainstream Republicans",
+          "Morgan Kowalski · Republican · Mainstream Republicans",
+          "Victor Ramirez · Republican · Mainstream Republicans",
+          "Elena Abbott · Republican · Freedom Caucus",
+          "Calvin Lindqvist · Republican · Freedom Caucus",
+          "Casey Rossi · Republican · Freedom Caucus",
+          "Wendy Quigley · Republican · Freedom Caucus",
+          "Felix Kowalski · Republican · Freedom Caucus",
+          "Wendy Gomez · Republican · Freedom Caucus",
+          "Kofi Dunn · Republican · Freedom Caucus",
+          "Luis Jablonski · Republican · Freedom Caucus",
+          "Calvin Larsen · Republican · Freedom Caucus",
+          "Dana Kowalski · Republican · Freedom Caucus",
+          "Carmen Gallagher · Republican · Freedom Caucus",
+          "Marisol Rossi · Republican · Freedom Caucus",
+          "Opal Lindqvist · Republican · Freedom Caucus",
+          "Rosa Quigley · Republican · Freedom Caucus",
+          "Mateo Zimmer · Republican · Freedom Caucus",
+          "Hannah Ellison · Republican · Freedom Caucus",
+          "Casey Mbeki · Republican · Freedom Caucus",
+          "Color the chamber by",
+          "Find a member by name",
+          "Open profile",
+          "Lee Moreno",
+          "Thea Okafor",
+          "Lee Moreno",
+          "Hugo Iverson",
+          "Silas Okafor",
+          "Raul Cole",
+          "Marisol Rossi",
+          "Robin Reyes"
+        ],
+        "handlers": [
+          "openPro",
+          "setAct"
+        ],
+        "tabName": "Legislature"
+      },
+      "draft": {
+        "state": "dense",
+        "variant": "off",
+        "screen": "Draft",
+        "tab": "Draft",
+        "label": "Drafting",
+        "textLength": 1493,
+        "scrollHeight": 1088,
+        "headings": [
+          {
+            "level": "h2",
+            "text": "Write the law"
+          },
+          {
+            "level": "h3",
+            "text": "What the desk understands"
+          },
+          {
+            "level": "h3",
+            "text": "The process"
+          }
+        ],
+        "topChildren": [
+          "header.scene",
+          "div.draft-workspace"
+        ],
+        "sectionClasses": {},
+        "counts": {
+          "buttons": 13,
+          "links": 0,
+          "inputs": 1,
+          "selects": 1,
+          "textareas": 1,
+          "summaries": 0,
+          "sections": 0,
+          "tables": 0,
+          "cards": 3
+        },
+        "controlLabels": [
+          "Suggested: Minimum Wage Increase Act",
+          "Raise the minimum wage by $2. Spend $400 million on education. Raise the income tax by 0.5",
+          "Insert a sample provision and select it for editing.",
+          "Insert a sample provision and select it for editing.",
+          "Insert a sample provision and select it for editing.",
+          "Insert a sample provision and select it for editing.",
+          "Insert a sample provision and select it for editing.",
+          "Insert a sample provision and select it for editing.",
+          "Insert a sample provision and select it for editing.",
+          "Insert a sample provision and select it for editing.",
+          "Insert a sample provision and select it for editing.",
+          "Insert a sample provision and select it for editing.",
+          "Chamber for introduction",
+          "Analyze bill",
+          "Save draft",
+          "New draft"
+        ],
+        "handlers": [
+          "addTpl",
+          "an",
+          "dfNew",
+          "dfSave"
+        ],
+        "tabName": "Draft"
+      },
+      "laws": {
+        "state": "dense",
+        "variant": "off",
+        "screen": "Laws",
+        "tab": "Laws",
+        "label": "Laws",
+        "textLength": 3778,
+        "scrollHeight": 4153,
+        "headings": [
+          {
+            "level": "h2",
+            "text": "Laws in force"
+          },
+          {
+            "level": "h2",
+            "text": "Laws the legislature passed without you"
+          },
+          {
+            "level": "h3",
+            "text": "Property Tax Relief Act"
+          },
+          {
+            "level": "h3",
+            "text": "Justice Reinvestment Act"
+          },
+          {
+            "level": "h3",
+            "text": "Taxpayer Relief Act"
+          },
+          {
+            "level": "h3",
+            "text": "Jobs Competitiveness Act"
+          },
+          {
+            "level": "h3",
+            "text": "Enacted laws in Ohio"
+          },
+          {
+            "level": "h3",
+            "text": "Surge funding for infrastructure Q2 2030 · active"
+          },
+          {
+            "level": "h3",
+            "text": "[Federal] Fast-track permits for construction and housing Q2 2030 · active"
+          },
+          {
+            "level": "h3",
+            "text": "[Federal] Defense Readiness Act Q1 2030 · active"
+          },
+          {
+            "level": "h3",
+            "text": "Property Tax Relief Act Q1 2030 · active"
+          },
+          {
+            "level": "h3",
+            "text": "[Federal] Legal Immigration Act Q4 2029 · active"
+          },
+          {
+            "level": "h3",
+            "text": "Justice Reinvestment Act Q4 2029 · active"
+          },
+          {
+            "level": "h3",
+            "text": "Taxpayer Relief Act Q2 2029 · active"
+          },
+          {
+            "level": "h3",
+            "text": "Jobs Competitiveness Act Q1 2029 · active"
+          },
+          {
+            "level": "h3",
+            "text": "Housing Supply Reform Act Q4 2028 · active"
+          },
+          {
+            "level": "h3",
+            "text": "Surge funding for infrastructure Q4 2027 · struck"
+          }
+        ],
+        "topChildren": [
+          "header.scene",
+          "section.policy-portfolio.npc-laws",
+          "div.c",
+          "div.doc",
+          "div.doc",
+          "div.doc",
+          "div.doc",
+          "div.doc",
+          "div.doc",
+          "div.doc",
+          "div.doc",
+          "div.doc",
+          "div.doc"
+        ],
+        "sectionClasses": {
+          "policy-portfolio": 1,
+          "c": 4
+        },
+        "counts": {
+          "buttons": 0,
+          "links": 0,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 5,
+          "tables": 0,
+          "cards": 5
+        },
+        "controlLabels": [],
+        "handlers": [],
+        "tabName": "Laws"
+      },
+      "flag": {
+        "state": "dense",
+        "variant": "off",
+        "screen": "Executive",
+        "tab": "Executive",
+        "label": "Executive",
+        "textLength": 2153,
+        "scrollHeight": 1319,
+        "headings": [
+          {
+            "level": "h2",
+            "text": "The Governor’s Mansion"
+          },
+          {
+            "level": "h3",
+            "text": "Needs your decision 1"
+          },
+          {
+            "level": "h3",
+            "text": "Your cabinet"
+          },
+          {
+            "level": "h3",
+            "text": "Levers of office"
+          }
+        ],
+        "topChildren": [
+          "div.xg.xg-a"
+        ],
+        "sectionClasses": {
+          "xg-sec": 3,
+          "cir-exec-record": 1
+        },
+        "counts": {
+          "buttons": 27,
+          "links": 0,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 7,
+          "tables": 1,
+          "cards": 0
+        },
+        "controlLabels": [
+          "Open profile of Lee Lombardi",
+          "Sign",
+          "Veto",
+          "Open profile of Luis Abbott",
+          "Luis Abbott",
+          "Replace Luis Abbott",
+          "Open profile of Calvin Shaw",
+          "Calvin Shaw",
+          "Replace Calvin Shaw",
+          "Open profile of Riley Voss",
+          "Riley Voss",
+          "Replace Riley Voss",
+          "Open profile of Raul Sandoval",
+          "Raul Sandoval",
+          "Replace Raul Sandoval",
+          "Open profile of Tomas Barlow",
+          "Tomas Barlow",
+          "Replace Tomas Barlow",
+          "Open profile of Maya Ruiz",
+          "Maya Ruiz",
+          "Replace Maya Ruiz",
+          "Open profile of Dana Cole",
+          "Dana Cole",
+          "Replace Dana Cole",
+          "A · Briefing",
+          "B · Cabinet room",
+          "Original"
+        ],
+        "handlers": [
+          "openPro",
+          "setAct",
+          "xFire",
+          "xgSet"
+        ],
+        "tabName": "Executive"
+      },
+      "gavel": {
+        "state": "dense",
+        "variant": "off",
+        "screen": "Courts",
+        "tab": "Courts",
+        "label": "Courts",
+        "textLength": 3050,
+        "scrollHeight": 1629,
+        "headings": [
+          {
+            "level": "h2",
+            "text": "U.S. Supreme Court"
+          },
+          {
+            "level": "h3",
+            "text": "The justices"
+          },
+          {
+            "level": "h3",
+            "text": "Docket"
+          },
+          {
+            "level": "h3",
+            "text": "Nominees"
+          },
+          {
+            "level": "h3",
+            "text": "Precedent"
+          }
+        ],
+        "topChildren": [
+          "section.economic-report.institutional-report"
+        ],
+        "sectionClasses": {
+          "economic-report": 1,
+          "court-strip": 1,
+          "judicial-alignment": 1
+        },
+        "counts": {
+          "buttons": 12,
+          "links": 0,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 3,
+          "tables": 0,
+          "cards": 4
+        },
+        "controlLabels": [
+          "Federal courts",
+          "Ohio courts",
+          "Chief Justice Victor Thatcher",
+          "Justice Tomas Vance",
+          "Justice Avery Pruitt",
+          "Justice Ingrid Barlow",
+          "Justice Elena Okafor",
+          "Justice Celeste Petrov",
+          "Justice Harold Tran",
+          "Justice Chris Espinoza",
+          "Justice Noor Dunn",
+          "Open"
+        ],
+        "handlers": [
+          "openPro"
+        ],
+        "tabName": "Courts"
+      },
+      "shield": {
+        "state": "dense",
+        "variant": "off",
+        "screen": "Justice",
+        "tab": "Justice",
+        "label": "Justice",
+        "textLength": 4118,
+        "scrollHeight": 2490,
+        "headings": [
+          {
+            "level": "h2",
+            "text": "Ohio · justice system"
+          },
+          {
+            "level": "h3",
+            "text": "Crime, quarter by quarter"
+          },
+          {
+            "level": "h3",
+            "text": "Prisons"
+          },
+          {
+            "level": "h3",
+            "text": "Where Ohio stands"
+          },
+          {
+            "level": "h3",
+            "text": "Who runs it"
+          },
+          {
+            "level": "h3",
+            "text": "Justice laws in force"
+          },
+          {
+            "level": "h3",
+            "text": "Draft a justice bill"
+          }
+        ],
+        "topChildren": [
+          "section.economic-report.institutional-report"
+        ],
+        "sectionClasses": {
+          "economic-report": 1
+        },
+        "counts": {
+          "buttons": 11,
+          "links": 0,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 1,
+          "tables": 0,
+          "cards": 6
+        },
+        "controlLabels": [
+          "Your state",
+          "Compare states",
+          "Draft",
+          "Draft",
+          "Draft",
+          "Draft",
+          "Draft",
+          "Draft",
+          "Draft",
+          "Draft",
+          "Draft"
+        ],
+        "handlers": [
+          "jDraft"
+        ],
+        "tabName": "Justice"
+      },
+      "map": {
+        "state": "dense",
+        "variant": "off",
+        "screen": "State",
+        "tab": "State",
+        "label": "Nation",
+        "textLength": 2491,
+        "scrollHeight": 1716,
+        "headings": [
+          {
+            "level": "h2",
+            "text": "The fifty states"
+          },
+          {
+            "level": "h3",
+            "text": "The United States Partisan leanUnemploymentPovertyHousing costsFinancial hardshipNet migrationVoter "
+          },
+          {
+            "level": "h3",
+            "text": "Unemployment in Ohio"
+          },
+          {
+            "level": "h3",
+            "text": "Ohio · your state"
+          },
+          {
+            "level": "h3",
+            "text": "Conditions at home"
+          },
+          {
+            "level": "h3",
+            "text": "State budget per person"
+          },
+          {
+            "level": "h3",
+            "text": "National conditions"
+          }
+        ],
+        "topChildren": [
+          "header.scene.editorial-hero",
+          "div.cols"
+        ],
+        "sectionClasses": {},
+        "counts": {
+          "buttons": 7,
+          "links": 0,
+          "inputs": 0,
+          "selects": 1,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 0,
+          "tables": 0,
+          "cards": 6
+        },
+        "controlLabels": [
+          "National map metric",
+          "Alabama: 3.7",
+          "Alaska: 3.7",
+          "Arizona: 3.8",
+          "Colorado: 3.6",
+          "Florida: 4.3",
+          "Georgia: 3.1",
+          "Indiana: 2.8",
+          "Kansas: 4.0",
+          "Maine: 3.8",
+          "Massachusetts: 3.0",
+          "Minnesota: 4.7",
+          "New Jersey: 3.4",
+          "North Carolina: 3.5",
+          "North Dakota: 3.6",
+          "Oklahoma: 3.4",
+          "Pennsylvania: 4.1",
+          "South Dakota: 3.7",
+          "Texas: 4.0",
+          "Wyoming: 3.5",
+          "Connecticut: 3.9",
+          "Missouri: 3.9",
+          "West Virginia: 4.3",
+          "Illinois: 3.2",
+          "New Mexico: 3.8",
+          "Arkansas: 2.9",
+          "California: 4.3",
+          "Delaware: 3.5",
+          "District of Columbia",
+          "Hawaii: 4.0",
+          "Iowa: 3.5",
+          "Kentucky: 3.9",
+          "Maryland: 3.4",
+          "Michigan: 3.8",
+          "Mississippi: 3.6",
+          "Montana: 3.9",
+          "New Hampshire: 2.9",
+          "New York: 3.2",
+          "Ohio: 3.6",
+          "Oregon: 3.2",
+          "Tennessee: 3.6",
+          "Utah: 3.6",
+          "Virginia: 4.2",
+          "Washington: 3.8",
+          "Wisconsin: 3.8",
+          "Nebraska: 4.0",
+          "South Carolina: 3.8",
+          "Idaho: 3.6",
+          "Nevada: 3.0",
+          "Vermont: 3.5",
+          "Louisiana: 3.0",
+          "Rhode Island: 3.4",
+          "Unemployment: 3.6%. Showing trend",
+          "Average pay: $62.8k. View trend",
+          "Poverty: 11.7%. View trend",
+          "Housing cost ratio: 6.06. View trend",
+          "Population: 11.77M. View trend",
+          "Rainy-day fund: $72 each. View trend",
+          "Run 30-year stress test"
+        ],
+        "handlers": [
+          "selSt",
+          "stress"
+        ],
+        "tabName": "State"
+      },
+      "coin": {
+        "state": "dense",
+        "variant": "off",
+        "screen": "Economy",
+        "tab": "Economy",
+        "label": "Economy",
+        "textLength": 2584,
+        "scrollHeight": 2241,
+        "headings": [
+          {
+            "level": "h2",
+            "text": "National economic outlook"
+          },
+          {
+            "level": "h3",
+            "text": "One year of change"
+          },
+          {
+            "level": "h3",
+            "text": "Growth, prices and jobs"
+          },
+          {
+            "level": "h3",
+            "text": "Interest rates and credit"
+          },
+          {
+            "level": "h3",
+            "text": "Federal finances"
+          },
+          {
+            "level": "h3",
+            "text": "Briefing"
+          },
+          {
+            "level": "h3",
+            "text": "Shocks and exposure"
+          }
+        ],
+        "topChildren": [
+          "section.economic-report"
+        ],
+        "sectionClasses": {
+          "economic-report": 1,
+          "c": 1
+        },
+        "counts": {
+          "buttons": 3,
+          "links": 0,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 2,
+          "tables": 0,
+          "cards": 6
+        },
+        "controlLabels": [
+          "The nation",
+          "Your state",
+          "Federal budget"
+        ],
+        "handlers": [],
+        "tabName": "Economy"
+      },
+      "bolt": {
+        "state": "dense",
+        "variant": "off",
+        "screen": "Energy",
+        "tab": "Energy",
+        "label": "Energy",
+        "textLength": 4987,
+        "scrollHeight": 2558,
+        "headings": [
+          {
+            "level": "h2",
+            "text": "Ohio · electricity system"
+          },
+          {
+            "level": "h3",
+            "text": "Briefing"
+          },
+          {
+            "level": "h3",
+            "text": "Where the power comes from"
+          },
+          {
+            "level": "h3",
+            "text": "Price, reserve and emissions"
+          },
+          {
+            "level": "h3",
+            "text": "Power plants"
+          },
+          {
+            "level": "h3",
+            "text": "Projects in the pipeline"
+          },
+          {
+            "level": "h3",
+            "text": "Who runs the grid"
+          },
+          {
+            "level": "h3",
+            "text": "Energy laws in force"
+          }
+        ],
+        "topChildren": [
+          "section.economic-report.institutional-report"
+        ],
+        "sectionClasses": {
+          "economic-report": 1
+        },
+        "counts": {
+          "buttons": 3,
+          "links": 0,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 1,
+          "tables": 1,
+          "cards": 7
+        },
+        "controlLabels": [
+          "Your grid",
+          "The nation",
+          "Policy"
+        ],
+        "handlers": [],
+        "tabName": "Energy"
+      },
+      "news": {
+        "state": "dense",
+        "variant": "off",
+        "screen": "News",
+        "tab": "News",
+        "label": "Press",
+        "textLength": 2370,
+        "scrollHeight": 1476,
+        "headings": [
+          {
+            "level": "h2",
+            "text": "The Capitol Ledger"
+          },
+          {
+            "level": "h3",
+            "text": "Lawsuit challenges Surge funding for infrastructure"
+          },
+          {
+            "level": "h3",
+            "text": "Poll Watch"
+          },
+          {
+            "level": "h3",
+            "text": "Job approval"
+          },
+          {
+            "level": "h3",
+            "text": "In this edition"
+          },
+          {
+            "level": "h3",
+            "text": "Capitol notebook"
+          }
+        ],
+        "topChildren": [
+          "section.mp.mp-A"
+        ],
+        "sectionClasses": {
+          "mp": 1,
+          "mp-brief": 1,
+          "mp-chart": 1,
+          "mp-index": 1,
+          "mp-wire": 1
+        },
+        "counts": {
+          "buttons": 20,
+          "links": 0,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 5,
+          "tables": 0,
+          "cards": 0
+        },
+        "controlLabels": [
+          "The Capitol Ledger",
+          "Commonwealth Herald",
+          "The Free Dispatch",
+          "Poll Watch",
+          "Print",
+          "Broadcast",
+          "Original",
+          "Front page",
+          "Ohio",
+          "National",
+          "All stories",
+          "Open Poll Watch →",
+          "01Politics Q2 2030Lawsuit challenges Surge funding for infrastructure",
+          "02News Q2 2030Tenants rally for rent relief in Ohio",
+          "03News Q2 2030Governor Hannah Lombardi breaks with the White House over deficits",
+          "04News Q2 2030Gov. Celeste Mbeki of California attacks the President’s deficits",
+          "05News Q2 2030Court test for Fast-track permits for construction and housing",
+          "06News Q2 2030U.S. House investigates the Department of Labor and Welfare",
+          "07News Q2 2030Governor Yasmin Quigley signs an order: Surge funding for infrastructure",
+          "Show more ↓"
+        ],
+        "handlers": [],
+        "tabName": "News"
+      },
+      "history": {
+        "state": "dense",
+        "variant": "off",
+        "screen": "History",
+        "tab": "History",
+        "label": "History",
+        "textLength": 1189,
+        "scrollHeight": 1049,
+        "headings": [
+          {
+            "level": "h2",
+            "text": "Personal political record"
+          },
+          {
+            "level": "h3",
+            "text": "Dana Whitfield: your record"
+          },
+          {
+            "level": "h3",
+            "text": "Voting record"
+          },
+          {
+            "level": "h3",
+            "text": "Laws you sponsored"
+          },
+          {
+            "level": "h3",
+            "text": "Allies and rivals"
+          },
+          {
+            "level": "h3",
+            "text": "Career timeline"
+          }
+        ],
+        "topChildren": [
+          "section.economic-report.institutional-report"
+        ],
+        "sectionClasses": {
+          "economic-report": 1
+        },
+        "counts": {
+          "buttons": 2,
+          "links": 0,
+          "inputs": 1,
+          "selects": 1,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 1,
+          "tables": 0,
+          "cards": 5
+        },
+        "controlLabels": [
+          "Your career",
+          "The world",
+          "Search your votes",
+          "Filter your votes"
+        ],
+        "handlers": [
+          "hSet"
+        ],
+        "tabName": "History"
+      },
+      "var_people_A": {
+        "state": "dense",
+        "variant": "ch57=A",
+        "screen": "People",
+        "tab": "People",
+        "label": "People",
+        "textLength": 15915,
+        "scrollHeight": 8797,
+        "headings": [
+          {
+            "level": "h2",
+            "text": "People"
+          },
+          {
+            "level": "h3",
+            "text": "99 colleagues"
+          },
+          {
+            "level": "h3",
+            "text": "Who holds the gavel"
+          },
+          {
+            "level": "h3",
+            "text": "Selected member"
+          },
+          {
+            "level": "h3",
+            "text": "Working relationships"
+          },
+          {
+            "level": "h3",
+            "text": "Interest groups"
+          },
+          {
+            "level": "h3",
+            "text": "Constituents who wrote"
+          }
+        ],
+        "topChildren": [
+          "header.scene",
+          "div.people-directory"
+        ],
+        "sectionClasses": {
+          "ch57-roster": 1
+        },
+        "counts": {
+          "buttons": 126,
+          "links": 0,
+          "inputs": 1,
+          "selects": 3,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 1,
+          "tables": 0,
+          "cards": 5
+        },
+        "controlLabels": [
+          "State House",
+          "State Senate",
+          "U.S. House",
+          "U.S. Senate",
+          "Former & candidates",
+          "Search people",
+          "Party",
+          "Relationship",
+          "Sort by",
+          "Clear filters",
+          "SpeakerLee MorenoRepublican has not dealt with you",
+          "Minority leaderThea OkaforDemocrat has not dealt with you",
+          "Chair, Finance & RevenueLee MorenoRepublican has not dealt with you",
+          "Chair, Labor & Human ServicesHugo IversonRepublican has not dealt with you",
+          "Chair, EducationSilas OkaforRepublican cordial · trust 0",
+          "Chair, HealthRaul ColeRepublican has not dealt with you",
+          "Chair, InfrastructureMarisol RossiRepublican has not dealt with you",
+          "Chair, HousingRobin ReyesRepublican cordial · trust 0",
+          "Ranking member, Finance & RevenueThea OkaforDemocrat has not dealt with you",
+          "Ranking member, Labor & Human ServicesOmar ZielinskiDemocrat has not dealt with you",
+          "Ranking member, EducationWendy JablonskiDemocrat has not dealt with you",
+          "Ranking member, HealthDevon XiongDemocrat has not dealt with you",
+          "Ranking member, InfrastructureWendy DelgadoDemocrat has not dealt with you",
+          "Ranking member, HousingWendy UlrichDemocrat has not dealt with you",
+          "Open dossier for Lee Moreno",
+          "Open dossier for Robin Reyes",
+          "Open dossier for Thea Okafor",
+          "Open dossier for Silas Okafor",
+          "Open dossier for Hugo Iverson",
+          "Open dossier for Marisol Rossi",
+          "Open dossier for Raul Cole",
+          "Open dossier for Wendy Mahoney",
+          "Open dossier for Pat Alvarez",
+          "Open dossier for Yasmin Cole",
+          "Open dossier for Victor Ramirez",
+          "Open dossier for Robin Abbott",
+          "Open dossier for Calvin Larsen",
+          "Open dossier for Wendy Jablonski",
+          "Open dossier for Morgan Nakamura",
+          "Open dossier for Wendy Gomez",
+          "Open dossier for Hannah Ellison",
+          "Open dossier for Casey Rossi",
+          "Open dossier for Carmen Gallagher",
+          "Open dossier for Noor Tran",
+          "Open dossier for Wendy Delgado",
+          "Open dossier for Omar Zielinski",
+          "Open dossier for Jordan Novak",
+          "Open dossier for Alex Sandoval",
+          "Open dossier for Wendy Ulrich",
+          "Open dossier for Imani Vance",
+          "Open dossier for Morgan Barlow",
+          "Open dossier for Devon Xiong",
+          "Open dossier for Hugo Shaw",
+          "Open dossier for Stan Hart",
+          "Open dossier for Andre Underhill",
+          "Open dossier for Dwight Garcia",
+          "Open dossier for Kofi Underhill",
+          "Open dossier for Jerome Jablonski",
+          "Open dossier for Grace Hayes",
+          "Open dossier for Robin Ellison",
+          "Open dossier for Frances Fitzgerald",
+          "Open dossier for Ingrid Underhill",
+          "Open dossier for Calvin Ulrich",
+          "Open dossier for Omar Rossi",
+          "Open dossier for Yasmin Foster",
+          "Open dossier for Casey Nguyen",
+          "Open dossier for Stan Alvarez",
+          "Open dossier for Thea Lombardi",
+          "Open dossier for Victor Garcia",
+          "Open dossier for Robin Whitfield",
+          "Open dossier for Sam Novak",
+          "Open dossier for Alex Holloway",
+          "Open dossier for Beth Carver",
+          "Open dossier for Dev Ibarra",
+          "Open dossier for Wendy Quigley",
+          "Open dossier for Morgan Sutter",
+          "Open dossier for Victor Pruitt",
+          "Open dossier for Lila Pruitt",
+          "Open dossier for Thea Dunn",
+          "Open dossier for Morgan Kowalski",
+          "Open dossier for Taylor Garcia",
+          "Open dossier for Carmen Voss",
+          "Open dossier for Cliff Ortega",
+          "Open dossier for Dana Kowalski",
+          "Open dossier for Felix Mbeki",
+          "Open dossier for Walter Ruiz",
+          "Open dossier for Avery Larsen",
+          "Open dossier for Sam Shaw",
+          "Open dossier for Casey Mbeki",
+          "Open dossier for Tamika Shaw",
+          "Open dossier for Jamie Hart",
+          "Open dossier for Mateo Ellison",
+          "Open dossier for Felix Kowalski",
+          "Open dossier for Mateo Zimmer",
+          "Open dossier for Cliff Schmidt",
+          "Open dossier for Marcus Petrov",
+          "Open dossier for Marcus Reyes",
+          "Open dossier for Boris Jensen",
+          "Open dossier for Jamie Dietrich",
+          "Open dossier for Gus Garcia",
+          "Open dossier for Nora Sandoval",
+          "Open dossier for Jordan Shaw",
+          "Open dossier for Pat Lombardi",
+          "Open dossier for Elena Ramirez",
+          "Open dossier for Kofi Dunn",
+          "Open dossier for Victor Wozniak",
+          "Open dossier for Opal Lindqvist",
+          "Open dossier for Andre Mbeki",
+          "Open dossier for Sam Schmidt",
+          "Open dossier for Casey Dietrich",
+          "Open dossier for Sam Ramirez",
+          "Open dossier for Rosa Quigley",
+          "Open dossier for Avery Brooks",
+          "Open dossier for Elena Abbott",
+          "Open dossier for Raul Ellison",
+          "Open dossier for Calvin Lindqvist",
+          "Open dossier for Luis Jablonski",
+          "Open dossier for Dev Kowalski",
+          "Open dossier for Avery Nguyen",
+          "Open dossier for Imani Kowalski",
+          "Open dossier for Marcus Lindqvist",
+          "Open dossier for Beth Patel",
+          "Open dossier for Priya Lindqvist",
+          "Speaker Republican Lee Moreno",
+          "Minority leader Democrat Thea Okafor",
+          "Chair, Labor & Human Services Republican Hugo Iverson",
+          "Chair, Education Republican Silas Okafor",
+          "Chair, Health Republican Raul Cole",
+          "Chair, Infrastructure Republican Marisol Rossi",
+          "Chair, Housing Republican Robin Reyes"
+        ],
+        "handlers": [
+          "openPro"
+        ],
+        "tabName": "People"
+      },
+      "var_people_B": {
+        "state": "dense",
+        "variant": "ch57=B",
+        "screen": "People",
+        "tab": "People",
+        "label": "People",
+        "textLength": 16562,
+        "scrollHeight": 7904,
+        "headings": [
+          {
+            "level": "h2",
+            "text": "People"
+          },
+          {
+            "level": "h3",
+            "text": "99 colleagues"
+          },
+          {
+            "level": "h3",
+            "text": "Committees and caucuses"
+          },
+          {
+            "level": "h3",
+            "text": "State House"
+          },
+          {
+            "level": "h3",
+            "text": "Working relationships"
+          },
+          {
+            "level": "h3",
+            "text": "Interest groups"
+          },
+          {
+            "level": "h3",
+            "text": "Constituents who wrote"
+          }
+        ],
+        "topChildren": [
+          "header.scene",
+          "div.people-directory"
+        ],
+        "sectionClasses": {
+          "ch57-clusterpane": 1
+        },
+        "counts": {
+          "buttons": 113,
+          "links": 0,
+          "inputs": 1,
+          "selects": 3,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 1,
+          "tables": 0,
+          "cards": 5
+        },
+        "controlLabels": [
+          "State House",
+          "State Senate",
+          "U.S. House",
+          "U.S. Senate",
+          "Former & candidates",
+          "Search people",
+          "Party",
+          "Relationship",
+          "Sort by",
+          "Clear filters",
+          "All chamber members99Republican majority",
+          "Finance & Revenue: 12 Democrat, 21 Republican",
+          "Labor & Human Services: 12 Democrat, 21 Republican",
+          "Education: 12 Democrat, 21 Republican",
+          "Health: 12 Democrat, 21 Republican",
+          "Infrastructure: 12 Democrat, 21 Republican",
+          "Housing: 12 Democrat, 21 Republican",
+          "Infrastructure Caucus: 2 Democrat, 7 Republican",
+          "Lee Moreno RepublicanSpeaker · farm co-op manager · 9 yrshas not dealt with youhas not dea",
+          "Robin Reyes RepublicanChair, Housing · homebuilder · 9 yrscordial · trust 0cordial",
+          "Thea Okafor DemocratMinority leader · retired teacher · 9 yrshas not dealt with youhas not",
+          "Silas Okafor RepublicanChair, Education · small-business owner · 9 yrscordial · trust 0cor",
+          "Hugo Iverson RepublicanChair, Labor & Human Services · retired teacher · 9 yrshas not deal",
+          "Marisol Rossi RepublicanChair, Infrastructure · small-business owner · 9 yrshas not dealt ",
+          "Raul Cole RepublicanChair, Health · pharmacist · 9 yrshas not dealt with youhas not dealt ",
+          "Wendy Mahoney RepublicanMainstream Republicans · small-business owner · 7 yrscordial · tru",
+          "PAPat Alvarez DemocratMainstream Democrats · union electrician · 7 yrscordial · trust -1co",
+          "Yasmin Cole DemocratMainstream Democrats · retired firefighter · 5 yrscordial · trust -1co",
+          "VRVictor Ramirez RepublicanMainstream Republicans · attorney · 3 yrscordial · trust -1cord",
+          "Robin Abbott DemocratMainstream Democrats · school principal · 2 yrscordial · trust -1cord",
+          "Calvin Larsen RepublicanFreedom Caucus · real-estate broker · 9 yrshas not dealt with youh",
+          "Wendy Jablonski DemocratRanking member, Education · farm co-op manager · 9 yrshas not deal",
+          "Morgan Nakamura RepublicanMainstream Republicans · attorney · 9 yrshas not dealt with youh",
+          "Wendy Gomez RepublicanFreedom Caucus · radio host · 9 yrshas not dealt with youhas not dea",
+          "Hannah Ellison RepublicanFreedom Caucus · labor organizer · 8 yrshas not dealt with youhas",
+          "Casey Rossi RepublicanFreedom Caucus · attorney · 8 yrshas not dealt with youhas not dealt",
+          "Carmen Gallagher RepublicanFreedom Caucus · small-business owner · 8 yrshas not dealt with",
+          "NTNoor Tran DemocratMainstream Democrats · retired teacher · 8 yrshas not dealt with youha",
+          "Wendy Delgado DemocratRanking member, Infrastructure · retired teacher · 8 yrshas not deal",
+          "Omar Zielinski DemocratRanking member, Labor & Human Services · tenant lawyer · 8 yrshas n",
+          "JNJordan Novak DemocratMainstream Democrats · homebuilder · 8 yrshas not dealt with youhas",
+          "ASAlex Sandoval RepublicanModerate Republicans · pharmacist · 8 yrshas not dealt with youh",
+          "Wendy Ulrich DemocratRanking member, Housing · real-estate broker · 8 yrshas not dealt wit",
+          "Imani Vance RepublicanMainstream Republicans · retired teacher · 8 yrshas not dealt with y",
+          "MBMorgan Barlow RepublicanModerate Republicans · farm co-op manager · 8 yrshas not dealt w",
+          "Devon Xiong DemocratRanking member, Health · nurse practitioner · 8 yrshas not dealt with ",
+          "Hugo Shaw DemocratMainstream Democrats · tenant lawyer · 8 yrshas not dealt with youhas no",
+          "Stan Hart RepublicanMainstream Republicans · small-business owner · 7 yrshas not dealt wit",
+          "AUAndre Underhill RepublicanModerate Republicans · hospital administrator · 7 yrshas not d",
+          "Dwight Garcia RepublicanMainstream Republicans · union electrician · 7 yrshas not dealt wi",
+          "Kofi Underhill RepublicanMainstream Republicans · small-business owner · 7 yrshas not deal",
+          "JJJerome Jablonski DemocratMainstream Democrats · tenant lawyer · 7 yrshas not dealt with ",
+          "GHGrace Hayes RepublicanMainstream Republicans · retired firefighter · 7 yrshas not dealt ",
+          "Robin Ellison RepublicanMainstream Republicans · community banker · 7 yrshas not dealt wit",
+          "FFFrances Fitzgerald RepublicanModerate Republicans · attorney · 6 yrshas not dealt with y",
+          "IUIngrid Underhill RepublicanModerate Republicans · retired firefighter · 6 yrshas not dea",
+          "CUCalvin Ulrich RepublicanMainstream Republicans · union electrician · 6 yrshas not dealt ",
+          "Omar Rossi RepublicanMainstream Republicans · tenant lawyer · 6 yrshas not dealt with youh",
+          "YFYasmin Foster DemocratMainstream Democrats · union electrician · 6 yrshas not dealt with",
+          "Casey Nguyen DemocratMainstream Democrats · labor organizer · 6 yrshas not dealt with youh",
+          "SAStan Alvarez RepublicanMainstream Republicans · farm co-op manager · 6 yrshas not dealt ",
+          "TLThea Lombardi RepublicanMainstream Republicans · pharmacist · 6 yrshas not dealt with yo",
+          "VGVictor Garcia RepublicanMainstream Republicans · farm co-op manager · 6 yrshas not dealt",
+          "RWRobin Whitfield DemocratProgressive Caucus · labor organizer · 6 yrshas not dealt with y",
+          "Sam Novak RepublicanMainstream Republicans · farm co-op manager · 6 yrshas not dealt with ",
+          "AHAlex Holloway DemocratProgressive Caucus · social worker · 6 yrshas not dealt with youha",
+          "BCBeth Carver RepublicanMainstream Republicans · retired teacher · 6 yrshas not dealt with",
+          "DIDev Ibarra DemocratBlue Dog Coalition · social worker · 6 yrshas not dealt with youhas n",
+          "Wendy Quigley RepublicanFreedom Caucus · attorney · 6 yrshas not dealt with youhas not dea",
+          "Morgan Sutter RepublicanModerate Republicans · attorney · 5 yrshas not dealt with youhas n",
+          "Victor Pruitt DemocratMainstream Democrats · hospital administrator · 5 yrshas not dealt w",
+          "Lila Pruitt RepublicanMainstream Republicans · real-estate broker · 5 yrshas not dealt wit",
+          "TDThea Dunn DemocratMainstream Democrats · tenant lawyer · 5 yrshas not dealt with youhas ",
+          "Morgan Kowalski RepublicanMainstream Republicans · attorney · 5 yrshas not dealt with youh",
+          "TGTaylor Garcia DemocratProgressive Caucus · county accountant · 5 yrshas not dealt with y",
+          "Carmen Voss DemocratMainstream Democrats · labor organizer · 5 yrshas not dealt with youha",
+          "COCliff Ortega DemocratMainstream Democrats · hospital administrator · 5 yrshas not dealt ",
+          "Dana Kowalski RepublicanFreedom Caucus · retired firefighter · 5 yrshas not dealt with you",
+          "FMFelix Mbeki RepublicanMainstream Republicans · attorney · 5 yrscordial · trust 0cordial",
+          "WRWalter Ruiz DemocratProgressive Caucus · school principal · 5 yrshas not dealt with youh",
+          "ALAvery Larsen DemocratMainstream Democrats · small-business owner · 5 yrshas not dealt wi",
+          "SSSam Shaw DemocratMainstream Democrats · tenant lawyer · 5 yrshas not dealt with youhas n",
+          "CMCasey Mbeki RepublicanFreedom Caucus · labor organizer · 5 yrshas not dealt with youhas ",
+          "Tamika Shaw RepublicanMainstream Republicans · attorney · 5 yrshas not dealt with youhas n",
+          "Jamie Hart RepublicanMainstream Republicans · retired teacher · 5 yrshas not dealt with yo",
+          "MEMateo Ellison RepublicanModerate Republicans · real-estate broker · 5 yrshas not dealt w",
+          "FKFelix Kowalski RepublicanFreedom Caucus · nurse practitioner · 5 yrshas not dealt with y",
+          "Mateo Zimmer RepublicanFreedom Caucus · retired teacher · 4 yrshas not dealt with youhas n",
+          "CSCliff Schmidt RepublicanModerate Republicans · real-estate broker · 4 yrshas not dealt w",
+          "Marcus Petrov DemocratMainstream Democrats · retired firefighter · 4 yrshas not dealt with",
+          "Marcus Reyes RepublicanMainstream Republicans · small-business owner · 4 yrscordial · trus",
+          "BJBoris Jensen RepublicanMainstream Republicans · hospital administrator · 4 yrshas not de",
+          "JDJamie Dietrich DemocratBlue Dog Coalition · homebuilder · 4 yrshas not dealt with youhas",
+          "GGGus Garcia DemocratMainstream Democrats · hospital administrator · 3 yrshas not dealt wi",
+          "Nora Sandoval RepublicanMainstream Republicans · community banker · 3 yrshas not dealt wit",
+          "Jordan Shaw DemocratMainstream Democrats · radio host · 3 yrshas not dealt with youhas not",
+          "PLPat Lombardi DemocratBlue Dog Coalition · labor organizer · 3 yrshas not dealt with youh",
+          "ERElena Ramirez RepublicanMainstream Republicans · attorney · 3 yrshas not dealt with youh",
+          "KDKofi Dunn RepublicanFreedom Caucus · farm co-op manager · 3 yrscordial · trust 0cordial",
+          "VWVictor Wozniak RepublicanMainstream Republicans · farm co-op manager · 3 yrshas not deal",
+          "OLOpal Lindqvist RepublicanFreedom Caucus · real-estate broker · 3 yrshas not dealt with y",
+          "Andre Mbeki RepublicanMainstream Republicans · union electrician · 3 yrshas not dealt with",
+          "Sam Schmidt RepublicanMainstream Republicans · hospital administrator · 2 yrshas not dealt",
+          "Casey Dietrich DemocratMainstream Democrats · social worker · 2 yrshas not dealt with youh",
+          "Sam Ramirez RepublicanMainstream Republicans · social worker · 2 yrshas not dealt with you",
+          "RQRosa Quigley RepublicanFreedom Caucus · radio host · 2 yrshas not dealt with youhas not ",
+          "Avery Brooks DemocratMainstream Democrats · hospital administrator · 2 yrshas not dealt wi",
+          "Elena Abbott RepublicanFreedom Caucus · farm co-op manager · 2 yrshas not dealt with youha",
+          "Raul Ellison DemocratProgressive Caucus · nurse practitioner · 2 yrshas not dealt with you",
+          "CLCalvin Lindqvist RepublicanFreedom Caucus · radio host · 2 yrshas not dealt with youhas ",
+          "LJLuis Jablonski RepublicanFreedom Caucus · community banker · 2 yrshas not dealt with you",
+          "Dev Kowalski RepublicanModerate Republicans · radio host · 2 yrshas not dealt with youhas ",
+          "Avery Nguyen RepublicanModerate Republicans · real-estate broker · 2 yrshas not dealt with",
+          "IKImani Kowalski RepublicanModerate Republicans · radio host · 2 yrshas not dealt with you",
+          "MLMarcus Lindqvist RepublicanModerate Republicans · attorney · 1 yrhas not dealt with youh",
+          "Beth Patel DemocratMainstream Democrats · tenant lawyer · 1 yrhas not dealt with youhas no",
+          "PLPriya Lindqvist DemocratBlue Dog Coalition · tenant lawyer · 0 yrshas not dealt with you"
+        ],
+        "handlers": [
+          "openPro"
+        ],
+        "tabName": "People"
+      },
+      "var_people_C": {
+        "state": "dense",
+        "variant": "ch57=C",
+        "screen": "People",
+        "tab": "People",
+        "label": "People",
+        "textLength": 16053,
+        "scrollHeight": 2266,
+        "headings": [
+          {
+            "level": "h2",
+            "text": "People"
+          },
+          {
+            "level": "h3",
+            "text": "99 colleagues"
+          },
+          {
+            "level": "h3",
+            "text": "Member file"
+          },
+          {
+            "level": "h3",
+            "text": "Working relationships"
+          },
+          {
+            "level": "h3",
+            "text": "Interest groups"
+          },
+          {
+            "level": "h3",
+            "text": "Constituents who wrote"
+          }
+        ],
+        "topChildren": [
+          "header.scene",
+          "div.people-directory"
+        ],
+        "sectionClasses": {
+          "ch57-dirwrap": 1
+        },
+        "counts": {
+          "buttons": 112,
+          "links": 0,
+          "inputs": 1,
+          "selects": 3,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 1,
+          "tables": 1,
+          "cards": 5
+        },
+        "controlLabels": [
+          "State House",
+          "State Senate",
+          "U.S. House",
+          "U.S. Senate",
+          "Former & candidates",
+          "Search people",
+          "Party",
+          "Relationship",
+          "Sort by",
+          "Clear filters",
+          "Open dossier for Lee Moreno",
+          "Open dossier for Robin Reyes",
+          "Open dossier for Thea Okafor",
+          "Open dossier for Silas Okafor",
+          "Open dossier for Hugo Iverson",
+          "Open dossier for Marisol Rossi",
+          "Open dossier for Raul Cole",
+          "Open dossier for Wendy Mahoney",
+          "Open dossier for Pat Alvarez",
+          "Open dossier for Yasmin Cole",
+          "Open dossier for Victor Ramirez",
+          "Open dossier for Robin Abbott",
+          "Open dossier for Calvin Larsen",
+          "Open dossier for Wendy Jablonski",
+          "Open dossier for Morgan Nakamura",
+          "Open dossier for Wendy Gomez",
+          "Open dossier for Hannah Ellison",
+          "Open dossier for Casey Rossi",
+          "Open dossier for Carmen Gallagher",
+          "Open dossier for Noor Tran",
+          "Open dossier for Wendy Delgado",
+          "Open dossier for Omar Zielinski",
+          "Open dossier for Jordan Novak",
+          "Open dossier for Alex Sandoval",
+          "Open dossier for Wendy Ulrich",
+          "Open dossier for Imani Vance",
+          "Open dossier for Morgan Barlow",
+          "Open dossier for Devon Xiong",
+          "Open dossier for Hugo Shaw",
+          "Open dossier for Stan Hart",
+          "Open dossier for Andre Underhill",
+          "Open dossier for Dwight Garcia",
+          "Open dossier for Kofi Underhill",
+          "Open dossier for Jerome Jablonski",
+          "Open dossier for Grace Hayes",
+          "Open dossier for Robin Ellison",
+          "Open dossier for Frances Fitzgerald",
+          "Open dossier for Ingrid Underhill",
+          "Open dossier for Calvin Ulrich",
+          "Open dossier for Omar Rossi",
+          "Open dossier for Yasmin Foster",
+          "Open dossier for Casey Nguyen",
+          "Open dossier for Stan Alvarez",
+          "Open dossier for Thea Lombardi",
+          "Open dossier for Victor Garcia",
+          "Open dossier for Robin Whitfield",
+          "Open dossier for Sam Novak",
+          "Open dossier for Alex Holloway",
+          "Open dossier for Beth Carver",
+          "Open dossier for Dev Ibarra",
+          "Open dossier for Wendy Quigley",
+          "Open dossier for Morgan Sutter",
+          "Open dossier for Victor Pruitt",
+          "Open dossier for Lila Pruitt",
+          "Open dossier for Thea Dunn",
+          "Open dossier for Morgan Kowalski",
+          "Open dossier for Taylor Garcia",
+          "Open dossier for Carmen Voss",
+          "Open dossier for Cliff Ortega",
+          "Open dossier for Dana Kowalski",
+          "Open dossier for Felix Mbeki",
+          "Open dossier for Walter Ruiz",
+          "Open dossier for Avery Larsen",
+          "Open dossier for Sam Shaw",
+          "Open dossier for Casey Mbeki",
+          "Open dossier for Tamika Shaw",
+          "Open dossier for Jamie Hart",
+          "Open dossier for Mateo Ellison",
+          "Open dossier for Felix Kowalski",
+          "Open dossier for Mateo Zimmer",
+          "Open dossier for Cliff Schmidt",
+          "Open dossier for Marcus Petrov",
+          "Open dossier for Marcus Reyes",
+          "Open dossier for Boris Jensen",
+          "Open dossier for Jamie Dietrich",
+          "Open dossier for Gus Garcia",
+          "Open dossier for Nora Sandoval",
+          "Open dossier for Jordan Shaw",
+          "Open dossier for Pat Lombardi",
+          "Open dossier for Elena Ramirez",
+          "Open dossier for Kofi Dunn",
+          "Open dossier for Victor Wozniak",
+          "Open dossier for Opal Lindqvist",
+          "Open dossier for Andre Mbeki",
+          "Open dossier for Sam Schmidt",
+          "Open dossier for Casey Dietrich",
+          "Open dossier for Sam Ramirez",
+          "Open dossier for Rosa Quigley",
+          "Open dossier for Avery Brooks",
+          "Open dossier for Elena Abbott",
+          "Open dossier for Raul Ellison",
+          "Open dossier for Calvin Lindqvist",
+          "Open dossier for Luis Jablonski",
+          "Open dossier for Dev Kowalski",
+          "Open dossier for Avery Nguyen",
+          "Open dossier for Imani Kowalski",
+          "Open dossier for Marcus Lindqvist",
+          "Open dossier for Beth Patel",
+          "Open dossier for Priya Lindqvist",
+          "Speaker Republican Lee Moreno",
+          "Minority leader Democrat Thea Okafor",
+          "Chair, Labor & Human Services Republican Hugo Iverson",
+          "Chair, Education Republican Silas Okafor",
+          "Chair, Health Republican Raul Cole",
+          "Chair, Infrastructure Republican Marisol Rossi",
+          "Chair, Housing Republican Robin Reyes"
+        ],
+        "handlers": [
+          "openPro"
+        ],
+        "tabName": "People"
+      },
+      "var_elections_1": {
+        "state": "dense",
+        "variant": "elx=1",
+        "screen": "Elections",
+        "tab": "Elections",
+        "label": "Elections",
+        "textLength": 7026,
+        "scrollHeight": 3656,
+        "headings": [
+          {
+            "level": "h3",
+            "text": "On the ballot: State legislative seat"
+          },
+          {
+            "level": "h2",
+            "text": "Win the general election"
+          },
+          {
+            "level": "h3",
+            "text": "Where you stand"
+          },
+          {
+            "level": "h3",
+            "text": "The field"
+          },
+          {
+            "level": "h3",
+            "text": "Campaign log"
+          },
+          {
+            "level": "h3",
+            "text": "This quarter’s moves"
+          },
+          {
+            "level": "h3",
+            "text": "Endorsements 0.0 points banked"
+          },
+          {
+            "level": "h3",
+            "text": "Campaign file everything else the standard Elections screen holds"
+          },
+          {
+            "level": "h3",
+            "text": "Build a winning coalition"
+          },
+          {
+            "level": "h3",
+            "text": "Your opponents"
+          },
+          {
+            "level": "h3",
+            "text": "Campaign headquarters"
+          },
+          {
+            "level": "h3",
+            "text": "Campaign log"
+          },
+          {
+            "level": "h3",
+            "text": "The record you run on"
+          },
+          {
+            "level": "h3",
+            "text": "Platform promises"
+          },
+          {
+            "level": "h3",
+            "text": "Your approval ?"
+          },
+          {
+            "level": "h3",
+            "text": "2028 presidential election: Republican Omar Thatcher wins with 274 electoral votes"
+          },
+          {
+            "level": "h3",
+            "text": "You win the legislative seat race"
+          },
+          {
+            "level": "h3",
+            "text": "2028 Electoral College: Democrats 264, Republicans 274"
+          }
+        ],
+        "topChildren": [
+          "div.rkv.rkv-a"
+        ],
+        "sectionClasses": {
+          "rk-pane": 3,
+          "rk-file": 1,
+          "c": 1
+        },
+        "counts": {
+          "buttons": 35,
+          "links": 0,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 5,
+          "tables": 1,
+          "cards": 11
+        },
+        "controlLabels": [
+          "A · Race board",
+          "B · Standings sheet",
+          "C · Terrain desk",
+          "Original",
+          "Exploring another office",
+          "Withdraw from the race",
+          "Beth Foster",
+          "Raise money",
+          "You have $0k in hand.",
+          "You have $0k in hand.",
+          "You have $0k in hand.",
+          "You have $0k in hand.",
+          "You have $0k in hand.",
+          "You have $0k in hand.",
+          "You have $0k in hand.",
+          "You have $0k in hand.",
+          "You have $0k in hand.",
+          "City 0%",
+          "Suburbs 0%",
+          "Rural 0%",
+          "Hold",
+          "Prepare",
+          "Ask",
+          "Ask",
+          "Ask",
+          "Ask",
+          "Raise campaign funds",
+          "Strengthen field organization",
+          "Prepare for the debate",
+          "Meet voters",
+          "R Beth Foster homebuilder · 2 years in office Style: grassroots organization. Weak point: ",
+          "Hire — $12,000",
+          "Hire — $8,000",
+          "Hire — $10,000",
+          "Hire — $10,000"
+        ],
+        "handlers": [
+          "adBuy",
+          "appear",
+          "askEnd",
+          "cdAsk",
+          "cdOpen",
+          "fieldBuy",
+          "fund",
+          "hqHire",
+          "openPro",
+          "outreach",
+          "prepDebate",
+          "stSet"
+        ],
+        "tabName": "Elections"
+      },
+      "var_elections_2": {
+        "state": "dense",
+        "variant": "elx=2",
+        "screen": "Elections",
+        "tab": "Elections",
+        "label": "Elections",
+        "textLength": 6979,
+        "scrollHeight": 3626,
+        "headings": [
+          {
+            "level": "h3",
+            "text": "On the ballot: State legislative seat"
+          },
+          {
+            "level": "h2",
+            "text": "State legislative seat"
+          },
+          {
+            "level": "h3",
+            "text": "2 quarters to the general election"
+          },
+          {
+            "level": "h3",
+            "text": "Endorsements"
+          },
+          {
+            "level": "h3",
+            "text": "Campaign file everything else the standard Elections screen holds"
+          },
+          {
+            "level": "h3",
+            "text": "Build a winning coalition"
+          },
+          {
+            "level": "h3",
+            "text": "Your opponents"
+          },
+          {
+            "level": "h3",
+            "text": "Campaign headquarters"
+          },
+          {
+            "level": "h3",
+            "text": "Campaign log"
+          },
+          {
+            "level": "h3",
+            "text": "The record you run on"
+          },
+          {
+            "level": "h3",
+            "text": "Platform promises"
+          },
+          {
+            "level": "h3",
+            "text": "Your approval ?"
+          },
+          {
+            "level": "h3",
+            "text": "2028 presidential election: Republican Omar Thatcher wins with 274 electoral votes"
+          },
+          {
+            "level": "h3",
+            "text": "You win the legislative seat race"
+          },
+          {
+            "level": "h3",
+            "text": "2028 Electoral College: Democrats 264, Republicans 274"
+          }
+        ],
+        "topChildren": [
+          "div.rkv.rkv-b"
+        ],
+        "sectionClasses": {
+          "rk-file": 1,
+          "c": 1
+        },
+        "counts": {
+          "buttons": 36,
+          "links": 0,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 2,
+          "tables": 0,
+          "cards": 11
+        },
+        "controlLabels": [
+          "A · Race board",
+          "B · Standings sheet",
+          "C · Terrain desk",
+          "Original",
+          "Exploring another office",
+          "Withdraw from the race",
+          "Dana Whitfield",
+          "Beth Foster",
+          "Do it",
+          "You have $0k in hand.",
+          "You have $0k in hand.",
+          "You have $0k in hand.",
+          "You have $0k in hand.",
+          "You have $0k in hand.",
+          "You have $0k in hand.",
+          "You have $0k in hand.",
+          "You have $0k in hand.",
+          "You have $0k in hand.",
+          "City 0%",
+          "Suburbs 0%",
+          "Rural 0%",
+          "Do it",
+          "Do it",
+          "Ask",
+          "Ask",
+          "Ask",
+          "Ask",
+          "Raise campaign funds",
+          "Strengthen field organization",
+          "Prepare for the debate",
+          "Meet voters",
+          "R Beth Foster homebuilder · 2 years in office Style: grassroots organization. Weak point: ",
+          "Hire — $12,000",
+          "Hire — $8,000",
+          "Hire — $10,000",
+          "Hire — $10,000"
+        ],
+        "handlers": [
+          "adBuy",
+          "appear",
+          "askEnd",
+          "cdAsk",
+          "cdOpen",
+          "fieldBuy",
+          "fund",
+          "hqHire",
+          "openPro",
+          "outreach",
+          "prepDebate",
+          "stSet"
+        ],
+        "tabName": "Elections"
+      },
+      "var_elections_3": {
+        "state": "dense",
+        "variant": "elx=3",
+        "screen": "Elections",
+        "tab": "Elections",
+        "label": "Elections",
+        "textLength": 6833,
+        "scrollHeight": 3318,
+        "headings": [
+          {
+            "level": "h3",
+            "text": "On the ballot: State legislative seat"
+          },
+          {
+            "level": "h2",
+            "text": "Where the votes are"
+          },
+          {
+            "level": "h3",
+            "text": "Trail coverage by area"
+          },
+          {
+            "level": "h3",
+            "text": "Spend"
+          },
+          {
+            "level": "h3",
+            "text": "Spend time"
+          },
+          {
+            "level": "h3",
+            "text": "Endorsements 0.0 points banked"
+          },
+          {
+            "level": "h3",
+            "text": "Campaign file everything else the standard Elections screen holds"
+          },
+          {
+            "level": "h3",
+            "text": "Build a winning coalition"
+          },
+          {
+            "level": "h3",
+            "text": "Your opponents"
+          },
+          {
+            "level": "h3",
+            "text": "Campaign headquarters"
+          },
+          {
+            "level": "h3",
+            "text": "Campaign log"
+          },
+          {
+            "level": "h3",
+            "text": "The record you run on"
+          },
+          {
+            "level": "h3",
+            "text": "Platform promises"
+          },
+          {
+            "level": "h3",
+            "text": "Your approval ?"
+          },
+          {
+            "level": "h3",
+            "text": "2028 presidential election: Republican Omar Thatcher wins with 274 electoral votes"
+          },
+          {
+            "level": "h3",
+            "text": "You win the legislative seat race"
+          },
+          {
+            "level": "h3",
+            "text": "2028 Electoral College: Democrats 264, Republicans 274"
+          }
+        ],
+        "topChildren": [
+          "div.rkv.rkv-c"
+        ],
+        "sectionClasses": {
+          "rk-stage": 1,
+          "rk-file": 1,
+          "c": 1
+        },
+        "counts": {
+          "buttons": 34,
+          "links": 0,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 3,
+          "tables": 0,
+          "cards": 11
+        },
+        "controlLabels": [
+          "A · Race board",
+          "B · Standings sheet",
+          "C · Terrain desk",
+          "Original",
+          "Exploring another office",
+          "Withdraw from the race",
+          "Campaign here · 1 slot",
+          "Campaign here · 1 slot",
+          "Campaign here · 1 slot",
+          "Do it",
+          "You have $0k in hand.",
+          "You have $0k in hand.",
+          "You have $0k in hand.",
+          "You have $0k in hand.",
+          "You have $0k in hand.",
+          "You have $0k in hand.",
+          "You have $0k in hand.",
+          "You have $0k in hand.",
+          "You have $0k in hand.",
+          "Do it",
+          "Do it",
+          "Ask",
+          "Ask",
+          "Ask",
+          "Ask",
+          "Raise campaign funds",
+          "Strengthen field organization",
+          "Prepare for the debate",
+          "Meet voters",
+          "R Beth Foster homebuilder · 2 years in office Style: grassroots organization. Weak point: ",
+          "Hire — $12,000",
+          "Hire — $8,000",
+          "Hire — $10,000",
+          "Hire — $10,000"
+        ],
+        "handlers": [
+          "adBuy",
+          "appear",
+          "askEnd",
+          "cdAsk",
+          "cdOpen",
+          "fieldBuy",
+          "fund",
+          "hqHire",
+          "openPro",
+          "outreach",
+          "prepDebate",
+          "stSet"
+        ],
+        "tabName": "Elections"
+      },
+      "var_office_1": {
+        "state": "dense",
+        "variant": "ofx=1",
+        "screen": "Office",
+        "tab": "Office",
+        "label": "Office",
+        "textLength": 4716,
+        "scrollHeight": 2926,
+        "headings": [
+          {
+            "level": "h2",
+            "text": "Dana Whitfield D Democrat"
+          },
+          {
+            "level": "h3",
+            "text": "Waiting on you 4"
+          },
+          {
+            "level": "h3",
+            "text": "Next on the calendar"
+          },
+          {
+            "level": "h2",
+            "text": "What only you can sign"
+          },
+          {
+            "level": "h3",
+            "text": "Desk file everything else the standard Office screen holds"
+          },
+          {
+            "level": "h3",
+            "text": "Your agenda"
+          },
+          {
+            "level": "h3",
+            "text": "Your constituency: all of Ohio ?"
+          },
+          {
+            "level": "h3",
+            "text": "The people who matter"
+          },
+          {
+            "level": "h3",
+            "text": "Political standing"
+          },
+          {
+            "level": "h3",
+            "text": "Casework"
+          },
+          {
+            "level": "h3",
+            "text": "Staff and budget"
+          },
+          {
+            "level": "h3",
+            "text": "In the papers"
+          },
+          {
+            "level": "h3",
+            "text": "Recently"
+          }
+        ],
+        "topChildren": [
+          "div.dkv.dkv-a"
+        ],
+        "sectionClasses": {
+          "c": 7,
+          "dk-file": 1
+        },
+        "counts": {
+          "buttons": 19,
+          "links": 0,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 9,
+          "tables": 0,
+          "cards": 12
+        },
+        "controlLabels": [
+          "A · Triage",
+          "B · Day sheet",
+          "C · Authority board",
+          "Original",
+          "Open your own dossier",
+          "Only youA nomination or order is yours to make",
+          "Interest groupThe Labor Federation’s position on “Minimum Wage Act”2 quarters",
+          "HousingOhio housing costs hit 6.18× income",
+          "SignatureSmall Business Relief Act",
+          "Sign: Fast-track permits for construction and housing",
+          "Sign: Tighten safety and consumer-protection standards",
+          "Draft a bill",
+          "Everyone",
+          "Open dossier for Speaker · Lee Moreno",
+          "Open dossier for Member · Priya Lindqvist",
+          "Open dossier for Member · Yasmin Cole",
+          "Hire a staffer (5k/qtr)",
+          "You have no staff to let go.",
+          "Open press"
+        ],
+        "handlers": [
+          "dkSel",
+          "hire",
+          "letGo",
+          "openPro",
+          "stSet",
+          "xOrder"
+        ],
+        "tabName": "Office"
+      },
+      "var_office_2": {
+        "state": "dense",
+        "variant": "ofx=2",
+        "screen": "Office",
+        "tab": "Office",
+        "label": "Office",
+        "textLength": 5162,
+        "scrollHeight": 3385,
+        "headings": [
+          {
+            "level": "h2",
+            "text": "Dana Whitfield D Democrat"
+          },
+          {
+            "level": "h2",
+            "text": "Your quarter"
+          },
+          {
+            "level": "h3",
+            "text": "Waiting on you"
+          },
+          {
+            "level": "h2",
+            "text": "What only you can sign"
+          },
+          {
+            "level": "h3",
+            "text": "In motion"
+          },
+          {
+            "level": "h2",
+            "text": "Running the state government"
+          },
+          {
+            "level": "h3",
+            "text": "Standing"
+          },
+          {
+            "level": "h3",
+            "text": "The people who matter"
+          },
+          {
+            "level": "h3",
+            "text": "Political standing"
+          },
+          {
+            "level": "h3",
+            "text": "Casework"
+          },
+          {
+            "level": "h3",
+            "text": "Ahead"
+          },
+          {
+            "level": "h3",
+            "text": "Desk file everything else the standard Office screen holds"
+          },
+          {
+            "level": "h3",
+            "text": "Your agenda"
+          },
+          {
+            "level": "h3",
+            "text": "Your constituency: all of Ohio ?"
+          },
+          {
+            "level": "h3",
+            "text": "Staff and budget"
+          },
+          {
+            "level": "h3",
+            "text": "In the papers"
+          },
+          {
+            "level": "h3",
+            "text": "Recently"
+          }
+        ],
+        "topChildren": [
+          "div.dkv.dkv-b"
+        ],
+        "sectionClasses": {
+          "dk-sheet": 1,
+          "dk-lane": 4,
+          "c": 8,
+          "dk-file": 1
+        },
+        "counts": {
+          "buttons": 22,
+          "links": 0,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 14,
+          "tables": 0,
+          "cards": 12
+        },
+        "controlLabels": [
+          "A · Triage",
+          "B · Day sheet",
+          "C · Authority board",
+          "Original",
+          "Open your own dossier",
+          "Sign: Fast-track permits for construction and housing",
+          "Sign: Tighten safety and consumer-protection standards",
+          "Pledge to support it",
+          "Hear them out, no promise",
+          "Ignore",
+          "Review decision",
+          "Review for signature",
+          "Read briefing",
+          "Open the Executive tab",
+          "Everyone",
+          "Open dossier for Speaker · Lee Moreno",
+          "Open dossier for Member · Priya Lindqvist",
+          "Open dossier for Member · Yasmin Cole",
+          "Draft a bill",
+          "Hire a staffer (5k/qtr)",
+          "You have no staff to let go.",
+          "Open press"
+        ],
+        "handlers": [
+          "hire",
+          "inboxAct",
+          "letGo",
+          "openPro",
+          "stSet",
+          "xOrder"
+        ],
+        "tabName": "Office"
+      },
+      "var_office_3": {
+        "state": "dense",
+        "variant": "ofx=3",
+        "screen": "Office",
+        "tab": "Office",
+        "label": "Office",
+        "textLength": 5662,
+        "scrollHeight": 3682,
+        "headings": [
+          {
+            "level": "h2",
+            "text": "Dana Whitfield D Democrat"
+          },
+          {
+            "level": "h3",
+            "text": "Within your authority now"
+          },
+          {
+            "level": "h3",
+            "text": "Decide"
+          },
+          {
+            "level": "h2",
+            "text": "What only you can sign"
+          },
+          {
+            "level": "h3",
+            "text": "Moving"
+          },
+          {
+            "level": "h2",
+            "text": "Running the state government"
+          },
+          {
+            "level": "h3",
+            "text": "Result"
+          },
+          {
+            "level": "h3",
+            "text": "Political standing"
+          },
+          {
+            "level": "h3",
+            "text": "The people who matter"
+          },
+          {
+            "level": "h3",
+            "text": "Desk file everything else the standard Office screen holds"
+          },
+          {
+            "level": "h3",
+            "text": "Your agenda"
+          },
+          {
+            "level": "h3",
+            "text": "Your constituency: all of Ohio ?"
+          },
+          {
+            "level": "h3",
+            "text": "Staff and budget"
+          },
+          {
+            "level": "h3",
+            "text": "In the papers"
+          },
+          {
+            "level": "h3",
+            "text": "Recently"
+          }
+        ],
+        "topChildren": [
+          "div.dkv.dkv-c"
+        ],
+        "sectionClasses": {
+          "dk-powerbar": 1,
+          "dk-col": 3,
+          "c": 7,
+          "dk-file": 1
+        },
+        "counts": {
+          "buttons": 27,
+          "links": 0,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 12,
+          "tables": 0,
+          "cards": 11
+        },
+        "controlLabels": [
+          "A · Triage",
+          "B · Day sheet",
+          "C · Authority board",
+          "Original",
+          "Open your own dossier",
+          "Draft a billWrite the text, check its cost, then file it.free",
+          "Hire a stafferAdds a schedule slot; 5k a quarter.5k/qtr",
+          "Run the governmentAgencies, orders and the courts.free",
+          "Open the ChamberCommittees, the calendar and the floor.free",
+          "ElectionsYour seat, the cycle and the campaign.free",
+          "Sign: Fast-track permits for construction and housing",
+          "Sign: Tighten safety and consumer-protection standards",
+          "Pledge to support it",
+          "Hear them out, no promise",
+          "Ignore",
+          "Review decision",
+          "Review for signature",
+          "Read briefing",
+          "Open the Executive tab",
+          "Everyone",
+          "Open dossier for Speaker · Lee Moreno",
+          "Open dossier for Member · Priya Lindqvist",
+          "Open dossier for Member · Yasmin Cole",
+          "Draft a bill",
+          "Hire a staffer (5k/qtr)",
+          "You have no staff to let go.",
+          "Open press"
+        ],
+        "handlers": [
+          "hire",
+          "inboxAct",
+          "letGo",
+          "openPro",
+          "stSet",
+          "xOrder"
+        ],
+        "tabName": "Office"
+      },
+      "var_people_cat2_A": {
+        "state": "dense",
+        "variant": "ch57cat=1&ch57=A",
+        "screen": "People",
+        "tab": "People",
+        "label": "People",
+        "textLength": 15990,
+        "scrollHeight": 8835,
+        "headings": [
+          {
+            "level": "h2",
+            "text": "People"
+          },
+          {
+            "level": "h3",
+            "text": "99 colleagues"
+          },
+          {
+            "level": "h3",
+            "text": "Who holds the gavel"
+          },
+          {
+            "level": "h3",
+            "text": "Selected member"
+          },
+          {
+            "level": "h3",
+            "text": "Working relationships"
+          },
+          {
+            "level": "h3",
+            "text": "Interest groups"
+          },
+          {
+            "level": "h3",
+            "text": "Constituents who wrote"
+          }
+        ],
+        "topChildren": [
+          "header.scene",
+          "div.ch57-catbar",
+          "div.people-directory"
+        ],
+        "sectionClasses": {
+          "ch57-roster": 1
+        },
+        "counts": {
+          "buttons": 126,
+          "links": 0,
+          "inputs": 1,
+          "selects": 3,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 1,
+          "tables": 0,
+          "cards": 5
+        },
+        "controlLabels": [
+          "State House",
+          "State Senate",
+          "U.S. House",
+          "U.S. Senate",
+          "Former & candidates",
+          "Search people",
+          "Party",
+          "Relationship",
+          "Sort by",
+          "Clear filters",
+          "SpeakerLee MorenoRepublican has not dealt with you",
+          "Minority leaderThea OkaforDemocrat has not dealt with you",
+          "Chair, Finance & RevenueLee MorenoRepublican has not dealt with you",
+          "Chair, Labor & Human ServicesHugo IversonRepublican has not dealt with you",
+          "Chair, EducationSilas OkaforRepublican cordial · trust 0",
+          "Chair, HealthRaul ColeRepublican has not dealt with you",
+          "Chair, InfrastructureMarisol RossiRepublican has not dealt with you",
+          "Chair, HousingRobin ReyesRepublican cordial · trust 0",
+          "Ranking member, Finance & RevenueThea OkaforDemocrat has not dealt with you",
+          "Ranking member, Labor & Human ServicesOmar ZielinskiDemocrat has not dealt with you",
+          "Ranking member, EducationWendy JablonskiDemocrat has not dealt with you",
+          "Ranking member, HealthDevon XiongDemocrat has not dealt with you",
+          "Ranking member, InfrastructureWendy DelgadoDemocrat has not dealt with you",
+          "Ranking member, HousingWendy UlrichDemocrat has not dealt with you",
+          "Open dossier for Lee Moreno",
+          "Open dossier for Robin Reyes",
+          "Open dossier for Thea Okafor",
+          "Open dossier for Silas Okafor",
+          "Open dossier for Hugo Iverson",
+          "Open dossier for Marisol Rossi",
+          "Open dossier for Raul Cole",
+          "Open dossier for Wendy Mahoney",
+          "Open dossier for Pat Alvarez",
+          "Open dossier for Yasmin Cole",
+          "Open dossier for Victor Ramirez",
+          "Open dossier for Robin Abbott",
+          "Open dossier for Calvin Larsen",
+          "Open dossier for Wendy Jablonski",
+          "Open dossier for Morgan Nakamura",
+          "Open dossier for Wendy Gomez",
+          "Open dossier for Hannah Ellison",
+          "Open dossier for Casey Rossi",
+          "Open dossier for Carmen Gallagher",
+          "Open dossier for Noor Tran",
+          "Open dossier for Wendy Delgado",
+          "Open dossier for Omar Zielinski",
+          "Open dossier for Jordan Novak",
+          "Open dossier for Alex Sandoval",
+          "Open dossier for Wendy Ulrich",
+          "Open dossier for Imani Vance",
+          "Open dossier for Morgan Barlow",
+          "Open dossier for Devon Xiong",
+          "Open dossier for Hugo Shaw",
+          "Open dossier for Stan Hart",
+          "Open dossier for Andre Underhill",
+          "Open dossier for Dwight Garcia",
+          "Open dossier for Kofi Underhill",
+          "Open dossier for Jerome Jablonski",
+          "Open dossier for Grace Hayes",
+          "Open dossier for Robin Ellison",
+          "Open dossier for Frances Fitzgerald",
+          "Open dossier for Ingrid Underhill",
+          "Open dossier for Calvin Ulrich",
+          "Open dossier for Omar Rossi",
+          "Open dossier for Yasmin Foster",
+          "Open dossier for Casey Nguyen",
+          "Open dossier for Stan Alvarez",
+          "Open dossier for Thea Lombardi",
+          "Open dossier for Victor Garcia",
+          "Open dossier for Robin Whitfield",
+          "Open dossier for Sam Novak",
+          "Open dossier for Alex Holloway",
+          "Open dossier for Beth Carver",
+          "Open dossier for Dev Ibarra",
+          "Open dossier for Wendy Quigley",
+          "Open dossier for Morgan Sutter",
+          "Open dossier for Victor Pruitt",
+          "Open dossier for Lila Pruitt",
+          "Open dossier for Thea Dunn",
+          "Open dossier for Morgan Kowalski",
+          "Open dossier for Taylor Garcia",
+          "Open dossier for Carmen Voss",
+          "Open dossier for Cliff Ortega",
+          "Open dossier for Dana Kowalski",
+          "Open dossier for Felix Mbeki",
+          "Open dossier for Walter Ruiz",
+          "Open dossier for Avery Larsen",
+          "Open dossier for Sam Shaw",
+          "Open dossier for Casey Mbeki",
+          "Open dossier for Tamika Shaw",
+          "Open dossier for Jamie Hart",
+          "Open dossier for Mateo Ellison",
+          "Open dossier for Felix Kowalski",
+          "Open dossier for Mateo Zimmer",
+          "Open dossier for Cliff Schmidt",
+          "Open dossier for Marcus Petrov",
+          "Open dossier for Marcus Reyes",
+          "Open dossier for Boris Jensen",
+          "Open dossier for Jamie Dietrich",
+          "Open dossier for Gus Garcia",
+          "Open dossier for Nora Sandoval",
+          "Open dossier for Jordan Shaw",
+          "Open dossier for Pat Lombardi",
+          "Open dossier for Elena Ramirez",
+          "Open dossier for Kofi Dunn",
+          "Open dossier for Victor Wozniak",
+          "Open dossier for Opal Lindqvist",
+          "Open dossier for Andre Mbeki",
+          "Open dossier for Sam Schmidt",
+          "Open dossier for Casey Dietrich",
+          "Open dossier for Sam Ramirez",
+          "Open dossier for Rosa Quigley",
+          "Open dossier for Avery Brooks",
+          "Open dossier for Elena Abbott",
+          "Open dossier for Raul Ellison",
+          "Open dossier for Calvin Lindqvist",
+          "Open dossier for Luis Jablonski",
+          "Open dossier for Dev Kowalski",
+          "Open dossier for Avery Nguyen",
+          "Open dossier for Imani Kowalski",
+          "Open dossier for Marcus Lindqvist",
+          "Open dossier for Beth Patel",
+          "Open dossier for Priya Lindqvist",
+          "Speaker Republican Lee Moreno",
+          "Minority leader Democrat Thea Okafor",
+          "Chair, Labor & Human Services Republican Hugo Iverson",
+          "Chair, Education Republican Silas Okafor",
+          "Chair, Health Republican Raul Cole",
+          "Chair, Infrastructure Republican Marisol Rossi",
+          "Chair, Housing Republican Robin Reyes"
+        ],
+        "handlers": [
+          "openPro"
+        ],
+        "tabName": "People"
+      }
+    },
+    "sparse": {
+      "office": {
+        "state": "sparse",
+        "variant": "off",
+        "screen": "Office",
+        "tab": "Office",
+        "label": "Office",
+        "textLength": 3958,
+        "scrollHeight": 1913,
+        "headings": [
+          {
+            "level": "h1",
+            "text": "Dana Whitfield"
+          },
+          {
+            "level": "h2",
+            "text": "What the State House is doing"
+          },
+          {
+            "level": "h2",
+            "text": "Your legislation"
+          },
+          {
+            "level": "h3",
+            "text": "Your agenda"
+          },
+          {
+            "level": "h3",
+            "text": "Your first term ? Hide"
+          },
+          {
+            "level": "h3",
+            "text": "Your district: Maple Heights ?"
+          },
+          {
+            "level": "h3",
+            "text": "The people who matter"
+          },
+          {
+            "level": "h3",
+            "text": "Political standing"
+          },
+          {
+            "level": "h3",
+            "text": "Casework"
+          },
+          {
+            "level": "h3",
+            "text": "Staff and budget"
+          },
+          {
+            "level": "h3",
+            "text": "In the papers"
+          }
+        ],
+        "topChildren": [
+          "section.office-head.has-art",
+          "div.office-front"
+        ],
+        "sectionClasses": {
+          "office-head": 1,
+          "c": 7
+        },
+        "counts": {
+          "buttons": 13,
+          "links": 0,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 8,
+          "tables": 0,
+          "cards": 11
+        },
+        "controlLabels": [
+          "Open your own dossier",
+          "Draft a bill",
+          "Open the Chamber",
+          "Your election",
+          "Draft a bill",
+          "Hide",
+          "Everyone",
+          "Open dossier for Speaker · Andre Barlow",
+          "Open dossier for Committee chair · Opal Quigley",
+          "Open dossier for Member · Celeste Novak",
+          "Hire a staffer (5k/qtr)",
+          "You have no staff to let go.",
+          "Open press"
+        ],
+        "handlers": [
+          "hire",
+          "letGo",
+          "openPro"
+        ],
+        "tabName": "Office"
+      },
+      "book": {
+        "state": "sparse",
+        "variant": "off",
+        "screen": "Stories",
+        "tab": "Stories",
+        "label": "Stories",
+        "textLength": 856,
+        "scrollHeight": 991,
+        "headings": [
+          {
+            "level": "h2",
+            "text": "Developing situations"
+          },
+          {
+            "level": "h3",
+            "text": "In the papers"
+          }
+        ],
+        "topChildren": [
+          "header.scene",
+          "header.sxh.story-command",
+          "div.cols.story-columns"
+        ],
+        "sectionClasses": {},
+        "counts": {
+          "buttons": 0,
+          "links": 0,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 0,
+          "tables": 0,
+          "cards": 5
+        },
+        "controlLabels": [],
+        "handlers": [],
+        "tabName": "Stories"
+      },
+      "people": {
+        "state": "sparse",
+        "variant": "off",
+        "screen": "People",
+        "tab": "People",
+        "label": "People",
+        "textLength": 5194,
+        "scrollHeight": 4066,
+        "headings": [
+          {
+            "level": "h2",
+            "text": "People"
+          },
+          {
+            "level": "h3",
+            "text": "98 colleagues"
+          },
+          {
+            "level": "h3",
+            "text": "Working relationships"
+          },
+          {
+            "level": "h3",
+            "text": "Interest groups"
+          },
+          {
+            "level": "h3",
+            "text": "Constituents who wrote"
+          }
+        ],
+        "topChildren": [
+          "header.scene",
+          "div.people-directory"
+        ],
+        "sectionClasses": {},
+        "counts": {
+          "buttons": 50,
+          "links": 0,
+          "inputs": 1,
+          "selects": 3,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 0,
+          "tables": 0,
+          "cards": 5
+        },
+        "controlLabels": [
+          "State House",
+          "State Senate",
+          "U.S. House",
+          "U.S. Senate",
+          "Former & candidates",
+          "Search people",
+          "Party",
+          "Relationship",
+          "Sort by",
+          "Clear filters",
+          "R Andre BarlowSpeakerretired teacherhas not dealt with you",
+          "R Opal QuigleyChair, Healthretired firefighterhas not dealt with you",
+          "R Joan ColeChair, Labor & Human Servicesradio hosthas not dealt with you",
+          "R Ingrid RamirezChair, Infrastructurecounty accountanthas not dealt with you",
+          "R Carmen VossChair, Educationhomebuilderhas not dealt with you",
+          "R Silas BennettChair, Housingtenant lawyerhas not dealt with you",
+          "D Priya HayesMinority leaderretired teacherhas not dealt with you",
+          "R Chris ZimmerModerate Republicansreal-estate brokerhas not dealt with you",
+          "D Walter AlvarezMainstream Democratsretired teacherhas not dealt with you",
+          "D Cliff VanceBlue Dog Coalitionsocial workerhas not dealt with you",
+          "R Yasmin SandovalModerate Republicansschool principalhas not dealt with you",
+          "D Dana IversonMainstream Democratshospital administratorhas not dealt with you",
+          "D Quinn BennettMainstream Democratshospital administratorhas not dealt with you",
+          "R Jerome MbekiModerate Republicansschool principalhas not dealt with you",
+          "R Noor DelgadoMainstream Republicansradio hosthas not dealt with you",
+          "R Dwight HollowayModerate Republicanshomebuilderhas not dealt with you",
+          "D Ingrid KimBlue Dog Coalitionschool principalhas not dealt with you",
+          "D Omar OrtegaProgressive Caucusschool principalhas not dealt with you",
+          "R Sam YoderMainstream Republicansfarm co-op managerhas not dealt with you",
+          "R Frances BennettMainstream Republicansradio hosthas not dealt with you",
+          "R Carmen BennettModerate Republicanscommunity bankerhas not dealt with you",
+          "R Boris BennettMainstream Republicanssmall-business ownerhas not dealt with you",
+          "R Celeste SandovalMainstream Republicansnurse practitionerhas not dealt with you",
+          "R Celeste ZielinskiMainstream Republicansreal-estate brokerhas not dealt with you",
+          "D Avery BennettProgressive Caucushospital administratorhas not dealt with you",
+          "D Opal OrtegaBlue Dog Coalitionretired teacherhas not dealt with you",
+          "D Kofi SandovalMainstream Democratsunion electricianhas not dealt with you",
+          "R Tamika SutterModerate Republicansattorneyhas not dealt with you",
+          "D Kofi RuizMainstream Democratspharmacisthas not dealt with you",
+          "R Casey DelgadoMainstream Republicansreal-estate brokerhas not dealt with you",
+          "R Tomas MbekiFreedom Caucushospital administratorhas not dealt with you",
+          "R Pat PatelMainstream Republicanscounty accountanthas not dealt with you",
+          "D Imani BarlowMainstream Democratssmall-business ownerhas not dealt with you",
+          "R Sam GarciaMainstream Republicansretired firefighterhas not dealt with you",
+          "R Opal ZimmerFreedom Caucusattorneyhas not dealt with you",
+          "R Imani CastilloFreedom Caucusretired firefighterhas not dealt with you",
+          "Priya Hayes",
+          "Ask (1 slot)",
+          "Dana Iverson",
+          "Ask (1 slot)",
+          "Quinn Bennett",
+          "Ask (1 slot)",
+          "Walter Alvarez",
+          "Ask (1 slot)"
+        ],
+        "handlers": [
+          "mtAsk",
+          "openPro"
+        ],
+        "tabName": "People"
+      },
+      "ballot": {
+        "state": "sparse",
+        "variant": "off",
+        "screen": "Elections",
+        "tab": "Elections",
+        "label": "Elections",
+        "textLength": 3454,
+        "scrollHeight": 1677,
+        "headings": [
+          {
+            "level": "h1",
+            "text": "The 2028 election"
+          },
+          {
+            "level": "h2",
+            "text": "The 2028 election"
+          },
+          {
+            "level": "h2",
+            "text": "State House of Representatives"
+          },
+          {
+            "level": "h3",
+            "text": "Powers of the office"
+          },
+          {
+            "level": "h3",
+            "text": "Legal eligibility not a measure of ability"
+          },
+          {
+            "level": "h3",
+            "text": "Political viability · Incumbent"
+          },
+          {
+            "level": "h3",
+            "text": "The race"
+          },
+          {
+            "level": "h3",
+            "text": "Calendar"
+          },
+          {
+            "level": "h2",
+            "text": "The wider race"
+          },
+          {
+            "level": "h3",
+            "text": "Inside the State House"
+          },
+          {
+            "level": "h2",
+            "text": "Finances"
+          },
+          {
+            "level": "h2",
+            "text": "The record you run on"
+          },
+          {
+            "level": "h3",
+            "text": "Platform promises"
+          }
+        ],
+        "topChildren": [
+          "div.elw.el-c"
+        ],
+        "sectionClasses": {
+          "el-panel": 5
+        },
+        "counts": {
+          "buttons": 8,
+          "links": 3,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 5,
+          "tables": 0,
+          "cards": 0
+        },
+        "controlLabels": [
+          "Filing",
+          "Record",
+          "Context",
+          "State House of RepresentativesIncumbentTwo-year term · One legislative districtIncumbent ·",
+          "State SenateSignatures neededFour-year term · One Senate district, larger than a House dis",
+          "U.S. HouseFiling fee neededTwo-year term · One congressional districtyou need a $1,740 fil",
+          "U.S. SenateNot on the ballotSix-year term · The whole stateNeither of your state’s Senate ",
+          "GovernorNot on the ballotFour-year term · The whole stateOhio elects its governor in 2030,",
+          "PresidentLong shotFour-year term · The nation, through the Electoral College (270 of 538 t",
+          "Not seeking re-electionSit outBuild your record and relationships instead.",
+          "Seek re-election…"
+        ],
+        "handlers": [
+          "cdAsk",
+          "cdSel"
+        ],
+        "tabName": "Elections"
+      },
+      "chamber": {
+        "state": "sparse",
+        "variant": "off",
+        "screen": "Legislature",
+        "tab": "Legislature",
+        "label": "Chamber",
+        "textLength": 15647,
+        "scrollHeight": 2068,
+        "headings": [
+          {
+            "level": "h1",
+            "text": "State House"
+          },
+          {
+            "level": "h2",
+            "text": "Recorded division"
+          },
+          {
+            "level": "h2",
+            "text": "The chamber"
+          },
+          {
+            "level": "h2",
+            "text": "Chamber business"
+          },
+          {
+            "level": "h2",
+            "text": "The seating"
+          },
+          {
+            "level": "h2",
+            "text": "Leadership"
+          },
+          {
+            "level": "h2",
+            "text": "Your legislation"
+          },
+          {
+            "level": "h2",
+            "text": "Committees of the State House"
+          },
+          {
+            "level": "h3",
+            "text": "Finance & Revenue"
+          },
+          {
+            "level": "h3",
+            "text": "Labor & Human Services"
+          },
+          {
+            "level": "h3",
+            "text": "Education"
+          },
+          {
+            "level": "h3",
+            "text": "Health"
+          },
+          {
+            "level": "h3",
+            "text": "Infrastructure"
+          },
+          {
+            "level": "h3",
+            "text": "Housing"
+          },
+          {
+            "level": "h2",
+            "text": "Caucuses"
+          }
+        ],
+        "topChildren": [
+          "div.lgx.lgx-a"
+        ],
+        "sectionClasses": {
+          "lgx-panel": 8
+        },
+        "counts": {
+          "buttons": 16,
+          "links": 0,
+          "inputs": 0,
+          "selects": 4,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 8,
+          "tables": 0,
+          "cards": 0
+        },
+        "controlLabels": [
+          "State House · your chamber",
+          "State Senate",
+          "U.S. House",
+          "U.S. Senate",
+          "Project vote: color the seating plan by likely vote on Schools Investment Act",
+          "Rosa Moreno · Democrat · Progressive Caucus",
+          "Avery Bennett · Democrat · Progressive Caucus",
+          "Thea Schmidt · Democrat · Progressive Caucus",
+          "Lila Yoder · Democrat · Progressive Caucus",
+          "Omar Ortega · Democrat · Progressive Caucus",
+          "Calvin Mahoney · Democrat · Progressive Caucus",
+          "Pat Keane · Democrat · Mainstream Democrats",
+          "Carmen Mbeki · Democrat · Mainstream Democrats",
+          "Carmen Kowalski · Democrat · Mainstream Democrats",
+          "Carmen Ortega · Democrat · Mainstream Democrats",
+          "Kofi Sandoval · Democrat · Mainstream Democrats",
+          "Imani Ibarra · Democrat · Mainstream Democrats",
+          "Kofi Ruiz · Democrat · Mainstream Democrats",
+          "Dana Iverson · Democrat · Mainstream Democrats",
+          "Priya Hayes · Democrat · Mainstream Democrats",
+          "Dana Whitfield · Democrat · Independent",
+          "Quinn Bennett · Democrat · Mainstream Democrats",
+          "Walter Alvarez · Democrat · Mainstream Democrats",
+          "Calvin Whitfield · Democrat · Mainstream Democrats",
+          "Gus Bennett · Democrat · Mainstream Democrats",
+          "Silas Osei · Democrat · Mainstream Democrats",
+          "Robin Ruiz · Democrat · Mainstream Democrats",
+          "Ray Jensen · Democrat · Mainstream Democrats",
+          "Thea Yoder · Democrat · Mainstream Democrats",
+          "Quinn Iverson · Democrat · Mainstream Democrats",
+          "Nora Dunn · Democrat · Mainstream Democrats",
+          "Imani Barlow · Democrat · Mainstream Democrats",
+          "Victor Castillo · Democrat · Mainstream Democrats",
+          "Cliff Vance · Democrat · Blue Dog Coalition",
+          "Luis Mahoney · Democrat · Blue Dog Coalition",
+          "Luis Ulrich · Democrat · Blue Dog Coalition",
+          "Lila Okafor · Democrat · Blue Dog Coalition",
+          "Opal Pruitt · Democrat · Blue Dog Coalition",
+          "Hannah Whitfield · Democrat · Blue Dog Coalition",
+          "Raul Nakamura · Democrat · Blue Dog Coalition",
+          "Opal Ortega · Democrat · Blue Dog Coalition",
+          "Ingrid Kim · Democrat · Blue Dog Coalition",
+          "Yasmin Sandoval · Republican · Moderate Republicans",
+          "Elena Holloway · Republican · Moderate Republicans",
+          "Stan Pruitt · Republican · Moderate Republicans",
+          "Gus Voss · Republican · Moderate Republicans",
+          "Lila Ruiz · Democrat · Blue Dog Coalition",
+          "Tamika Sutter · Republican · Moderate Republicans",
+          "Sam Mbeki · Republican · Moderate Republicans",
+          "Pat Barlow · Republican · Moderate Republicans",
+          "Jerome Mbeki · Republican · Moderate Republicans",
+          "Dev Pruitt · Republican · Moderate Republicans",
+          "Kofi Underhill · Republican · Moderate Republicans",
+          "Silas Bennett · Republican · Moderate Republicans",
+          "Hugo Osei · Republican · Moderate Republicans",
+          "Victor Alvarez · Republican · Moderate Republicans",
+          "Joan Ellison · Republican · Moderate Republicans",
+          "Carmen Bennett · Republican · Moderate Republicans",
+          "Boris Hughes · Republican · Moderate Republicans",
+          "Omar Ibarra · Republican · Moderate Republicans",
+          "Dwight Holloway · Republican · Moderate Republicans",
+          "Chris Zimmer · Republican · Moderate Republicans",
+          "Opal Quigley · Republican · Mainstream Republicans",
+          "Casey Delgado · Republican · Mainstream Republicans",
+          "Noor Xiong · Republican · Mainstream Republicans",
+          "Celeste Sandoval · Republican · Mainstream Republicans",
+          "Tamika Bennett · Republican · Mainstream Republicans",
+          "Raul Dunn · Republican · Mainstream Republicans",
+          "Beth Vasquez · Republican · Mainstream Republicans",
+          "Sam Garcia · Republican · Mainstream Republicans",
+          "Marcus Espinoza · Republican · Mainstream Republicans",
+          "Hugo Yoder · Republican · Mainstream Republicans",
+          "Frances Bennett · Republican · Mainstream Republicans",
+          "Jerome Quigley · Republican · Mainstream Republicans",
+          "Celeste Novak · Republican · Mainstream Republicans",
+          "Sam Yoder · Republican · Mainstream Republicans",
+          "Noor Delgado · Republican · Mainstream Republicans",
+          "Celeste Zielinski · Republican · Mainstream Republicans",
+          "Kofi Cole · Republican · Mainstream Republicans",
+          "Andre Barlow · Republican · Mainstream Republicans",
+          "Boris Bennett · Republican · Mainstream Republicans",
+          "Riley Rossi · Republican · Mainstream Republicans",
+          "Ray Gallagher · Republican · Mainstream Republicans",
+          "Carmen Dunn · Republican · Mainstream Republicans",
+          "Casey Schmidt · Republican · Mainstream Republicans",
+          "Pat Patel · Republican · Mainstream Republicans",
+          "Casey Osei · Republican · Mainstream Republicans",
+          "Walter Castillo · Republican · Mainstream Republicans",
+          "Jamie Lindqvist · Republican · Mainstream Republicans",
+          "Carmen Voss · Republican · Mainstream Republicans",
+          "Ingrid Ramirez · Republican · Mainstream Republicans",
+          "Joan Cole · Republican · Mainstream Republicans",
+          "Leah Jensen · Republican · Freedom Caucus",
+          "Omar Hart · Republican · Freedom Caucus",
+          "Taylor Okafor · Republican · Freedom Caucus",
+          "Imani Mbeki · Republican · Freedom Caucus",
+          "Pat Lombardi · Republican · Freedom Caucus",
+          "Cliff Sutter · Republican · Freedom Caucus",
+          "Jamie Novak · Republican · Freedom Caucus",
+          "Leah Voss · Republican · Freedom Caucus",
+          "Opal Zimmer · Republican · Freedom Caucus",
+          "Tomas Mbeki · Republican · Freedom Caucus",
+          "Jordan Zielinski · Republican · Freedom Caucus",
+          "Imani Castillo · Republican · Freedom Caucus",
+          "Color the chamber by",
+          "Find a member by name",
+          "Open profile",
+          "Andre Barlow",
+          "Priya Hayes",
+          "Hugo Pruitt",
+          "Draft a bill",
+          "Andre Barlow",
+          "Joan Cole",
+          "Carmen Voss",
+          "Opal Quigley",
+          "Ingrid Ramirez",
+          "Silas Bennett",
+          "Committee seat preference 1",
+          "Committee seat preference 2"
+        ],
+        "handlers": [
+          "openPro"
+        ],
+        "tabName": "Legislature"
+      },
+      "draft": {
+        "state": "sparse",
+        "variant": "off",
+        "screen": "Draft",
+        "tab": "Draft",
+        "label": "Drafting",
+        "textLength": 1481,
+        "scrollHeight": 1088,
+        "headings": [
+          {
+            "level": "h2",
+            "text": "Write the law"
+          },
+          {
+            "level": "h3",
+            "text": "What the desk understands"
+          },
+          {
+            "level": "h3",
+            "text": "The process"
+          }
+        ],
+        "topChildren": [
+          "header.scene",
+          "div.draft-workspace"
+        ],
+        "sectionClasses": {},
+        "counts": {
+          "buttons": 13,
+          "links": 0,
+          "inputs": 1,
+          "selects": 1,
+          "textareas": 1,
+          "summaries": 0,
+          "sections": 0,
+          "tables": 0,
+          "cards": 3
+        },
+        "controlLabels": [
+          "Suggested: Minimum Wage Increase Act",
+          "Raise the minimum wage by $2. Spend $400 million on education. Raise the income tax by 0.5",
+          "Insert a sample provision and select it for editing.",
+          "Insert a sample provision and select it for editing.",
+          "Insert a sample provision and select it for editing.",
+          "Insert a sample provision and select it for editing.",
+          "Insert a sample provision and select it for editing.",
+          "Insert a sample provision and select it for editing.",
+          "Insert a sample provision and select it for editing.",
+          "Insert a sample provision and select it for editing.",
+          "Insert a sample provision and select it for editing.",
+          "Insert a sample provision and select it for editing.",
+          "Chamber for introduction",
+          "Analyze bill",
+          "Save draft",
+          "New draft"
+        ],
+        "handlers": [
+          "addTpl",
+          "an",
+          "dfNew",
+          "dfSave"
+        ],
+        "tabName": "Draft"
+      },
+      "laws": {
+        "state": "sparse",
+        "variant": "off",
+        "screen": "Laws",
+        "tab": "Laws",
+        "label": "Laws",
+        "textLength": 304,
+        "scrollHeight": 481,
+        "headings": [
+          {
+            "level": "h2",
+            "text": "Laws in force"
+          },
+          {
+            "level": "h3",
+            "text": "Enacted laws in Ohio"
+          }
+        ],
+        "topChildren": [
+          "header.scene",
+          "div.c",
+          "div.c"
+        ],
+        "sectionClasses": {},
+        "counts": {
+          "buttons": 0,
+          "links": 0,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 0,
+          "tables": 0,
+          "cards": 2
+        },
+        "controlLabels": [],
+        "handlers": [],
+        "tabName": "Laws"
+      },
+      "flag": {
+        "state": "sparse",
+        "variant": "off",
+        "screen": "Executive",
+        "tab": "Executive",
+        "label": "Executive",
+        "textLength": 1687,
+        "scrollHeight": 1328,
+        "headings": [
+          {
+            "level": "h2",
+            "text": "The executive branch"
+          },
+          {
+            "level": "h2",
+            "text": "Governor Hugo Pruitt"
+          },
+          {
+            "level": "h3",
+            "text": "Your role"
+          },
+          {
+            "level": "h3",
+            "text": "The cabinet"
+          },
+          {
+            "level": "h3",
+            "text": "Orders and inquiries"
+          }
+        ],
+        "topChildren": [
+          "header.scene",
+          "div.xg.xg-a"
+        ],
+        "sectionClasses": {
+          "xg-sec": 3,
+          "cir-exec-record": 1
+        },
+        "counts": {
+          "buttons": 17,
+          "links": 0,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 7,
+          "tables": 1,
+          "cards": 1
+        },
+        "controlLabels": [
+          "Open profile of Hannah Jensen",
+          "Hannah Jensen",
+          "Open profile of Dev Ramirez",
+          "Dev Ramirez",
+          "Open profile of Avery Gomez",
+          "Avery Gomez",
+          "Open profile of Taylor Carver",
+          "Taylor Carver",
+          "Open profile of Carmen Fitzgerald",
+          "Carmen Fitzgerald",
+          "Open profile of Jamie Gallagher",
+          "Jamie Gallagher",
+          "Open profile of Thea Brooks",
+          "Thea Brooks",
+          "A · Briefing",
+          "B · Cabinet room",
+          "Original"
+        ],
+        "handlers": [
+          "openPro",
+          "xgSet"
+        ],
+        "tabName": "Executive"
+      },
+      "gavel": {
+        "state": "sparse",
+        "variant": "off",
+        "screen": "Courts",
+        "tab": "Courts",
+        "label": "Courts",
+        "textLength": 2889,
+        "scrollHeight": 1513,
+        "headings": [
+          {
+            "level": "h2",
+            "text": "U.S. Supreme Court"
+          },
+          {
+            "level": "h3",
+            "text": "The justices"
+          },
+          {
+            "level": "h3",
+            "text": "Docket"
+          },
+          {
+            "level": "h3",
+            "text": "Nominees"
+          },
+          {
+            "level": "h3",
+            "text": "Precedent"
+          }
+        ],
+        "topChildren": [
+          "section.economic-report.institutional-report"
+        ],
+        "sectionClasses": {
+          "economic-report": 1,
+          "court-strip": 1,
+          "judicial-alignment": 1
+        },
+        "counts": {
+          "buttons": 11,
+          "links": 0,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 3,
+          "tables": 0,
+          "cards": 4
+        },
+        "controlLabels": [
+          "Federal courts",
+          "Ohio courts",
+          "Chief Justice Alex Jablonski",
+          "Justice Dev Rossi",
+          "Justice Frances Kowalski",
+          "Justice Lila Okafor",
+          "Justice Nora Nguyen",
+          "Justice Ingrid Ibarra",
+          "Justice Cliff Larsen",
+          "Justice Walter Yamada",
+          "Justice Stan Ibarra"
+        ],
+        "handlers": [
+          "openPro"
+        ],
+        "tabName": "Courts"
+      },
+      "shield": {
+        "state": "sparse",
+        "variant": "off",
+        "screen": "Justice",
+        "tab": "Justice",
+        "label": "Justice",
+        "textLength": 3762,
+        "scrollHeight": 2423,
+        "headings": [
+          {
+            "level": "h2",
+            "text": "Ohio · justice system"
+          },
+          {
+            "level": "h3",
+            "text": "Crime, quarter by quarter"
+          },
+          {
+            "level": "h3",
+            "text": "Prisons"
+          },
+          {
+            "level": "h3",
+            "text": "Where Ohio stands"
+          },
+          {
+            "level": "h3",
+            "text": "Who runs it"
+          },
+          {
+            "level": "h3",
+            "text": "Justice laws in force"
+          },
+          {
+            "level": "h3",
+            "text": "Draft a justice bill"
+          }
+        ],
+        "topChildren": [
+          "section.economic-report.institutional-report"
+        ],
+        "sectionClasses": {
+          "economic-report": 1
+        },
+        "counts": {
+          "buttons": 11,
+          "links": 0,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 1,
+          "tables": 0,
+          "cards": 6
+        },
+        "controlLabels": [
+          "Your state",
+          "Compare states",
+          "Draft",
+          "Draft",
+          "Draft",
+          "Draft",
+          "Draft",
+          "Draft",
+          "Draft",
+          "Draft",
+          "Draft"
+        ],
+        "handlers": [
+          "jDraft"
+        ],
+        "tabName": "Justice"
+      },
+      "map": {
+        "state": "sparse",
+        "variant": "off",
+        "screen": "State",
+        "tab": "State",
+        "label": "Nation",
+        "textLength": 2457,
+        "scrollHeight": 1573,
+        "headings": [
+          {
+            "level": "h2",
+            "text": "The fifty states"
+          },
+          {
+            "level": "h3",
+            "text": "The United States Partisan leanUnemploymentPovertyHousing costsFinancial hardshipNet migrationVoter "
+          },
+          {
+            "level": "h3",
+            "text": "Unemployment in Ohio"
+          },
+          {
+            "level": "h3",
+            "text": "Ohio · your state"
+          },
+          {
+            "level": "h3",
+            "text": "Conditions at home"
+          },
+          {
+            "level": "h3",
+            "text": "State budget per person"
+          },
+          {
+            "level": "h3",
+            "text": "National conditions"
+          }
+        ],
+        "topChildren": [
+          "header.scene.editorial-hero",
+          "div.cols"
+        ],
+        "sectionClasses": {},
+        "counts": {
+          "buttons": 7,
+          "links": 0,
+          "inputs": 0,
+          "selects": 1,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 0,
+          "tables": 0,
+          "cards": 6
+        },
+        "controlLabels": [
+          "National map metric",
+          "Alabama: 4.0",
+          "Alaska: 4.0",
+          "Arizona: 4.0",
+          "Colorado: 4.0",
+          "Florida: 4.0",
+          "Georgia: 4.0",
+          "Indiana: 4.0",
+          "Kansas: 4.0",
+          "Maine: 4.0",
+          "Massachusetts: 4.0",
+          "Minnesota: 4.0",
+          "New Jersey: 4.0",
+          "North Carolina: 4.0",
+          "North Dakota: 4.0",
+          "Oklahoma: 4.0",
+          "Pennsylvania: 4.0",
+          "South Dakota: 4.0",
+          "Texas: 4.0",
+          "Wyoming: 4.0",
+          "Connecticut: 4.0",
+          "Missouri: 4.0",
+          "West Virginia: 4.0",
+          "Illinois: 4.0",
+          "New Mexico: 4.0",
+          "Arkansas: 4.0",
+          "California: 4.0",
+          "Delaware: 4.0",
+          "District of Columbia",
+          "Hawaii: 4.0",
+          "Iowa: 4.0",
+          "Kentucky: 4.0",
+          "Maryland: 4.0",
+          "Michigan: 4.0",
+          "Mississippi: 4.0",
+          "Montana: 4.0",
+          "New Hampshire: 4.0",
+          "New York: 4.0",
+          "Ohio: 4.0",
+          "Oregon: 4.0",
+          "Tennessee: 4.0",
+          "Utah: 4.0",
+          "Virginia: 4.0",
+          "Washington: 4.0",
+          "Wisconsin: 4.0",
+          "Nebraska: 4.0",
+          "South Carolina: 4.0",
+          "Idaho: 4.0",
+          "Nevada: 4.0",
+          "Vermont: 4.0",
+          "Louisiana: 4.0",
+          "Rhode Island: 4.0",
+          "Unemployment: 4.0%. Showing trend",
+          "Average pay: $60.9k. View trend",
+          "Poverty: 11.3%. View trend",
+          "Housing cost ratio: 5.51. View trend",
+          "Population: 11.80M. View trend",
+          "Rainy-day fund: $185 each. View trend",
+          "Run 30-year stress test"
+        ],
+        "handlers": [
+          "selSt",
+          "stress"
+        ],
+        "tabName": "State"
+      },
+      "coin": {
+        "state": "sparse",
+        "variant": "off",
+        "screen": "Economy",
+        "tab": "Economy",
+        "label": "Economy",
+        "textLength": 2028,
+        "scrollHeight": 1588,
+        "headings": [
+          {
+            "level": "h2",
+            "text": "National economic outlook"
+          },
+          {
+            "level": "h3",
+            "text": "Year-over-year comparison"
+          },
+          {
+            "level": "h3",
+            "text": "Growth, prices and jobs"
+          },
+          {
+            "level": "h3",
+            "text": "Interest rates and credit"
+          },
+          {
+            "level": "h3",
+            "text": "Federal finances"
+          },
+          {
+            "level": "h3",
+            "text": "Briefing"
+          },
+          {
+            "level": "h3",
+            "text": "Shocks and exposure"
+          }
+        ],
+        "topChildren": [
+          "section.economic-report"
+        ],
+        "sectionClasses": {
+          "economic-report": 1,
+          "c": 1
+        },
+        "counts": {
+          "buttons": 3,
+          "links": 0,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 2,
+          "tables": 0,
+          "cards": 6
+        },
+        "controlLabels": [
+          "The nation",
+          "Your state",
+          "Federal budget"
+        ],
+        "handlers": [],
+        "tabName": "Economy"
+      },
+      "bolt": {
+        "state": "sparse",
+        "variant": "off",
+        "screen": "Energy",
+        "tab": "Energy",
+        "label": "Energy",
+        "textLength": 2599,
+        "scrollHeight": 2058,
+        "headings": [
+          {
+            "level": "h2",
+            "text": "Ohio · electricity system"
+          },
+          {
+            "level": "h3",
+            "text": "Opening grid report"
+          },
+          {
+            "level": "h3",
+            "text": "Briefing"
+          },
+          {
+            "level": "h3",
+            "text": "Where the power comes from"
+          },
+          {
+            "level": "h3",
+            "text": "Price, reserve and emissions"
+          },
+          {
+            "level": "h3",
+            "text": "Power plants"
+          },
+          {
+            "level": "h3",
+            "text": "Projects in the pipeline"
+          },
+          {
+            "level": "h3",
+            "text": "Who runs the grid"
+          },
+          {
+            "level": "h3",
+            "text": "Energy laws in force"
+          }
+        ],
+        "topChildren": [
+          "section.economic-report.institutional-report"
+        ],
+        "sectionClasses": {
+          "economic-report": 1
+        },
+        "counts": {
+          "buttons": 3,
+          "links": 0,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 1,
+          "tables": 1,
+          "cards": 8
+        },
+        "controlLabels": [
+          "Your grid",
+          "The nation",
+          "Policy"
+        ],
+        "handlers": [],
+        "tabName": "Energy"
+      },
+      "news": {
+        "state": "sparse",
+        "variant": "off",
+        "screen": "News",
+        "tab": "News",
+        "label": "Press",
+        "textLength": 978,
+        "scrollHeight": 993,
+        "headings": [
+          {
+            "level": "h2",
+            "text": "The Capitol Ledger"
+          },
+          {
+            "level": "h3",
+            "text": "Welcome to Ohio"
+          },
+          {
+            "level": "h3",
+            "text": "Poll Watch"
+          },
+          {
+            "level": "h3",
+            "text": "Job approval"
+          },
+          {
+            "level": "h3",
+            "text": "In this edition"
+          },
+          {
+            "level": "h3",
+            "text": "Capitol notebook"
+          }
+        ],
+        "topChildren": [
+          "section.mp.mp-A"
+        ],
+        "sectionClasses": {
+          "mp": 1,
+          "mp-brief": 1,
+          "mp-chart": 1,
+          "mp-index": 1,
+          "mp-wire": 1
+        },
+        "counts": {
+          "buttons": 13,
+          "links": 0,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 5,
+          "tables": 0,
+          "cards": 0
+        },
+        "controlLabels": [
+          "The Capitol Ledger",
+          "Commonwealth Herald",
+          "The Free Dispatch",
+          "Poll Watch",
+          "Print",
+          "Broadcast",
+          "Original",
+          "Front page",
+          "Ohio",
+          "National",
+          "All stories",
+          "Open Poll Watch →",
+          "01News Q1 2027Welcome to Ohio"
+        ],
+        "handlers": [],
+        "tabName": "News"
+      },
+      "history": {
+        "state": "sparse",
+        "variant": "off",
+        "screen": "History",
+        "tab": "History",
+        "label": "History",
+        "textLength": 841,
+        "scrollHeight": 857,
+        "headings": [
+          {
+            "level": "h2",
+            "text": "Personal political record"
+          },
+          {
+            "level": "h3",
+            "text": "Dana Whitfield: your record"
+          },
+          {
+            "level": "h3",
+            "text": "Voting record"
+          },
+          {
+            "level": "h3",
+            "text": "Laws you sponsored"
+          },
+          {
+            "level": "h3",
+            "text": "Allies and rivals"
+          },
+          {
+            "level": "h3",
+            "text": "Career timeline"
+          }
+        ],
+        "topChildren": [
+          "section.economic-report.institutional-report"
+        ],
+        "sectionClasses": {
+          "economic-report": 1
+        },
+        "counts": {
+          "buttons": 2,
+          "links": 0,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 1,
+          "tables": 0,
+          "cards": 5
+        },
+        "controlLabels": [
+          "Your career",
+          "The world"
+        ],
+        "handlers": [
+          "hSet"
+        ],
+        "tabName": "History"
+      }
+    },
+    "citizen": {
+      "office": {
+        "state": "citizen",
+        "variant": "off",
+        "screen": "Office",
+        "tab": "Office",
+        "label": "Office",
+        "textLength": 2802,
+        "scrollHeight": 1590,
+        "headings": [
+          {
+            "level": "h1",
+            "text": "Dana Whitfield"
+          },
+          {
+            "level": "h2",
+            "text": "Your path to the ballot"
+          },
+          {
+            "level": "h2",
+            "text": "What needs a decision"
+          },
+          {
+            "level": "h3",
+            "text": "Your crew"
+          },
+          {
+            "level": "h3",
+            "text": "Grassroots network"
+          },
+          {
+            "level": "h3",
+            "text": "Your district"
+          },
+          {
+            "level": "h3",
+            "text": "In the papers"
+          }
+        ],
+        "topChildren": [
+          "section.office-head.has-art",
+          "div.office-front"
+        ],
+        "sectionClasses": {
+          "office-head": 1,
+          "c": 5
+        },
+        "counts": {
+          "buttons": 7,
+          "links": 0,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 6,
+          "tables": 0,
+          "cards": 7
+        },
+        "controlLabels": [
+          "Open your own dossier",
+          "No schedule slots remain this quarter.",
+          "Build local relationships",
+          "Open the Elections tab",
+          "Review decision",
+          "Review decision",
+          "Open press"
+        ],
+        "handlers": [
+          "balDrive",
+          "openPro"
+        ],
+        "tabName": "Office"
+      },
+      "book": {
+        "state": "citizen",
+        "variant": "off",
+        "screen": "Stories",
+        "tab": "Stories",
+        "label": "Stories",
+        "textLength": 5115,
+        "scrollHeight": 3123,
+        "headings": [
+          {
+            "level": "h2",
+            "text": "Developing situations"
+          },
+          {
+            "level": "h3",
+            "text": "Out of office: what now?"
+          },
+          {
+            "level": "h3",
+            "text": "A fight at Lincoln Elementary"
+          },
+          {
+            "level": "h3",
+            "text": "In the papers"
+          }
+        ],
+        "topChildren": [
+          "header.scene",
+          "header.sxh.story-command",
+          "div.cols.story-columns"
+        ],
+        "sectionClasses": {},
+        "counts": {
+          "buttons": 23,
+          "links": 0,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 0,
+          "tables": 0,
+          "cards": 4
+        },
+        "controlLabels": [
+          "your schedule is full this quarter",
+          "your schedule is full this quarter",
+          "your schedule is full this quarter",
+          "your schedule is full this quarter",
+          "you need either a volunteer organization or colleagues who back you",
+          "your schedule is full this quarter",
+          "your schedule is full this quarter",
+          "the governor must be of your party and you need some record or years of service",
+          "your schedule is full this quarter",
+          "your schedule is full this quarter",
+          "your schedule is full this quarter",
+          "your schedule is full this quarter",
+          "your schedule is full this quarter",
+          "your schedule is full this quarter",
+          "Take the quarter off",
+          "Open profile",
+          "Open profile",
+          "your schedule is full this quarter",
+          "your schedule is full this quarter",
+          "your schedule is full this quarter",
+          "your schedule is full this quarter",
+          "Ask Quinn Bennett to act on it",
+          "Leave it for now"
+        ],
+        "handlers": [
+          "openPro",
+          "sxDo"
+        ],
+        "tabName": "Stories"
+      },
+      "people": {
+        "state": "citizen",
+        "variant": "off",
+        "screen": "People",
+        "tab": "People",
+        "label": "People",
+        "textLength": 4626,
+        "scrollHeight": 4066,
+        "headings": [
+          {
+            "level": "h2",
+            "text": "People"
+          },
+          {
+            "level": "h3",
+            "text": "99 colleagues"
+          },
+          {
+            "level": "h3",
+            "text": "Working relationships"
+          },
+          {
+            "level": "h3",
+            "text": "Interest groups"
+          },
+          {
+            "level": "h3",
+            "text": "Constituents who wrote"
+          }
+        ],
+        "topChildren": [
+          "header.scene",
+          "div.people-directory"
+        ],
+        "sectionClasses": {},
+        "counts": {
+          "buttons": 42,
+          "links": 0,
+          "inputs": 1,
+          "selects": 3,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 0,
+          "tables": 0,
+          "cards": 5
+        },
+        "controlLabels": [
+          "State House",
+          "State Senate",
+          "U.S. House",
+          "U.S. Senate",
+          "Former & candidates",
+          "Search people",
+          "Party",
+          "Relationship",
+          "Sort by",
+          "Clear filters",
+          "R Andre BarlowSpeakerretired teacherhas not dealt with you",
+          "R Opal QuigleyChair, Healthretired firefighterhas not dealt with you",
+          "R Joan ColeChair, Labor & Human Servicesradio hosthas not dealt with you",
+          "R Ingrid RamirezChair, Infrastructurecounty accountanthas not dealt with you",
+          "R Carmen VossChair, Educationhomebuilderhas not dealt with you",
+          "R Silas BennettChair, Housingtenant lawyerhas not dealt with you",
+          "D Priya HayesMinority leaderretired teacherhas not dealt with you",
+          "R Chris ZimmerModerate Republicansreal-estate brokerhas not dealt with you",
+          "D Walter AlvarezMainstream Democratsretired teacherhas not dealt with you",
+          "D Cliff VanceBlue Dog Coalitionsocial workerhas not dealt with you",
+          "R Yasmin SandovalModerate Republicansschool principalhas not dealt with you",
+          "D Dana IversonMainstream Democratshospital administratorhas not dealt with you",
+          "D Quinn BennettMainstream Democratshospital administratorhas not dealt with you",
+          "R Jerome MbekiModerate Republicansschool principalhas not dealt with you",
+          "R Noor DelgadoMainstream Republicansradio hosthas not dealt with you",
+          "R Dwight HollowayModerate Republicanshomebuilderhas not dealt with you",
+          "D Ingrid KimBlue Dog Coalitionschool principalhas not dealt with you",
+          "D Omar OrtegaProgressive Caucusschool principalhas not dealt with you",
+          "R Sam YoderMainstream Republicansfarm co-op managerhas not dealt with you",
+          "R Frances BennettMainstream Republicansradio hosthas not dealt with you",
+          "R Carmen BennettModerate Republicanscommunity bankerhas not dealt with you",
+          "R Boris BennettMainstream Republicanssmall-business ownerhas not dealt with you",
+          "R Celeste SandovalMainstream Republicansnurse practitionerhas not dealt with you",
+          "R Celeste ZielinskiMainstream Republicansreal-estate brokerhas not dealt with you",
+          "D Avery BennettProgressive Caucushospital administratorhas not dealt with you",
+          "D Opal OrtegaBlue Dog Coalitionretired teacherhas not dealt with you",
+          "D Kofi SandovalMainstream Democratsunion electricianhas not dealt with you",
+          "R Tamika SutterModerate Republicansattorneyhas not dealt with you",
+          "D Kofi RuizMainstream Democratspharmacisthas not dealt with you",
+          "R Casey DelgadoMainstream Republicansreal-estate brokerhas not dealt with you",
+          "R Tomas MbekiFreedom Caucushospital administratorhas not dealt with you",
+          "R Pat PatelMainstream Republicanscounty accountanthas not dealt with you",
+          "D Imani BarlowMainstream Democratssmall-business ownerhas not dealt with you",
+          "R Sam GarciaMainstream Republicansretired firefighterhas not dealt with you",
+          "R Opal ZimmerFreedom Caucusattorneyhas not dealt with you",
+          "R Imani CastilloFreedom Caucusretired firefighterhas not dealt with you"
+        ],
+        "handlers": [
+          "openPro"
+        ],
+        "tabName": "People"
+      },
+      "ballot": {
+        "state": "citizen",
+        "variant": "off",
+        "screen": "Elections",
+        "tab": "Elections",
+        "label": "Elections",
+        "textLength": 4756,
+        "scrollHeight": 2253,
+        "headings": [
+          {
+            "level": "h1",
+            "text": "The 2028 election"
+          },
+          {
+            "level": "h2",
+            "text": "The 2028 election"
+          },
+          {
+            "level": "h3",
+            "text": "Petition drive — Ohio ballot access"
+          },
+          {
+            "level": "h2",
+            "text": "State legislative seat"
+          },
+          {
+            "level": "h3",
+            "text": "Powers of the office"
+          },
+          {
+            "level": "h3",
+            "text": "Legal eligibility not a measure of ability"
+          },
+          {
+            "level": "h3",
+            "text": "Political viability · Long shot"
+          },
+          {
+            "level": "h3",
+            "text": "The race"
+          },
+          {
+            "level": "h3",
+            "text": "Calendar"
+          },
+          {
+            "level": "h2",
+            "text": "The wider race"
+          },
+          {
+            "level": "h2",
+            "text": "Finances"
+          },
+          {
+            "level": "h2",
+            "text": "The record you run on"
+          },
+          {
+            "level": "h3",
+            "text": "Platform promises"
+          }
+        ],
+        "topChildren": [
+          "div.elw.el-c"
+        ],
+        "sectionClasses": {
+          "el-panel": 5
+        },
+        "counts": {
+          "buttons": 11,
+          "links": 3,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 5,
+          "tables": 0,
+          "cards": 1
+        },
+        "controlLabels": [
+          "Filing",
+          "Record",
+          "Context",
+          "Collect signatures 1 slot",
+          "Put volunteers on petitions 1 slot",
+          "Hire a firm $6k",
+          "State legislative seatSignatures neededTwo-year term · One legislative district0 of 100 si",
+          "State SenateSignatures neededFour-year term · One Senate district, larger than a House dis",
+          "U.S. HouseFiling fee neededTwo-year term · One congressional districtyou need a $1,740 fil",
+          "U.S. SenateNot on the ballotSix-year term · The whole stateNeither of your state’s Senate ",
+          "GovernorNot on the ballotFour-year term · The whole stateOhio elects its governor in 2030,",
+          "PresidentLong shotFour-year term · The nation, through the Electoral College (270 of 538 t",
+          "Not runningYour decisionBuild your record and relationships instead.",
+          "Collect petition signatures (1 slot)"
+        ],
+        "handlers": [
+          "balDrive",
+          "cdAsk",
+          "cdSel",
+          "grPetition"
+        ],
+        "tabName": "Elections"
+      },
+      "chamber": {
+        "state": "citizen",
+        "variant": "off",
+        "screen": "Legislature",
+        "tab": "Legislature",
+        "label": "Chamber",
+        "textLength": 15310,
+        "scrollHeight": 1815,
+        "headings": [
+          {
+            "level": "h1",
+            "text": "State House"
+          },
+          {
+            "level": "h2",
+            "text": "Recorded division"
+          },
+          {
+            "level": "h2",
+            "text": "The chamber"
+          },
+          {
+            "level": "h2",
+            "text": "Chamber business"
+          },
+          {
+            "level": "h2",
+            "text": "The seating"
+          },
+          {
+            "level": "h2",
+            "text": "Leadership"
+          },
+          {
+            "level": "h2",
+            "text": "Committees of the State House"
+          },
+          {
+            "level": "h3",
+            "text": "Finance & Revenue"
+          },
+          {
+            "level": "h3",
+            "text": "Labor & Human Services"
+          },
+          {
+            "level": "h3",
+            "text": "Education"
+          },
+          {
+            "level": "h3",
+            "text": "Health"
+          },
+          {
+            "level": "h3",
+            "text": "Infrastructure"
+          },
+          {
+            "level": "h3",
+            "text": "Housing"
+          },
+          {
+            "level": "h2",
+            "text": "Caucuses"
+          }
+        ],
+        "topChildren": [
+          "div.lgx.lgx-a"
+        ],
+        "sectionClasses": {
+          "lgx-panel": 7
+        },
+        "counts": {
+          "buttons": 15,
+          "links": 0,
+          "inputs": 0,
+          "selects": 2,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 7,
+          "tables": 0,
+          "cards": 0
+        },
+        "controlLabels": [
+          "State House",
+          "State Senate",
+          "U.S. House",
+          "U.S. Senate",
+          "Project vote: color the seating plan by likely vote on Minimum Wage Act",
+          "Rosa Moreno · Democrat · Progressive Caucus",
+          "Avery Bennett · Democrat · Progressive Caucus",
+          "Thea Schmidt · Democrat · Progressive Caucus",
+          "Lila Yoder · Democrat · Progressive Caucus",
+          "Omar Ortega · Democrat · Progressive Caucus",
+          "Calvin Mahoney · Democrat · Progressive Caucus",
+          "Pat Keane · Democrat · Mainstream Democrats",
+          "Carmen Mbeki · Democrat · Mainstream Democrats",
+          "Carmen Kowalski · Democrat · Mainstream Democrats",
+          "Carmen Ortega · Democrat · Mainstream Democrats",
+          "Kofi Sandoval · Democrat · Mainstream Democrats",
+          "Imani Ibarra · Democrat · Mainstream Democrats",
+          "Kofi Ruiz · Democrat · Mainstream Democrats",
+          "Dana Iverson · Democrat · Mainstream Democrats",
+          "Priya Hayes · Democrat · Mainstream Democrats",
+          "Quinn Bennett · Democrat · Mainstream Democrats",
+          "Walter Alvarez · Democrat · Mainstream Democrats",
+          "Calvin Whitfield · Democrat · Mainstream Democrats",
+          "Gus Bennett · Democrat · Mainstream Democrats",
+          "Silas Osei · Democrat · Mainstream Democrats",
+          "Robin Ruiz · Democrat · Mainstream Democrats",
+          "Ray Jensen · Democrat · Mainstream Democrats",
+          "Thea Yoder · Democrat · Mainstream Democrats",
+          "Quinn Iverson · Democrat · Mainstream Democrats",
+          "Nora Dunn · Democrat · Mainstream Democrats",
+          "Imani Barlow · Democrat · Mainstream Democrats",
+          "Victor Castillo · Democrat · Mainstream Democrats",
+          "Cliff Vance · Democrat · Blue Dog Coalition",
+          "Luis Mahoney · Democrat · Blue Dog Coalition",
+          "Luis Ulrich · Democrat · Blue Dog Coalition",
+          "Lila Okafor · Democrat · Blue Dog Coalition",
+          "Opal Pruitt · Democrat · Blue Dog Coalition",
+          "Hannah Whitfield · Democrat · Blue Dog Coalition",
+          "Raul Nakamura · Democrat · Blue Dog Coalition",
+          "Opal Ortega · Democrat · Blue Dog Coalition",
+          "Ingrid Kim · Democrat · Blue Dog Coalition",
+          "Yasmin Sandoval · Republican · Moderate Republicans",
+          "Elena Holloway · Republican · Moderate Republicans",
+          "Lee Yamada · Democrat · Blue Dog Coalition",
+          "Stan Pruitt · Republican · Moderate Republicans",
+          "Gus Voss · Republican · Moderate Republicans",
+          "Lila Ruiz · Democrat · Blue Dog Coalition",
+          "Tamika Sutter · Republican · Moderate Republicans",
+          "Sam Mbeki · Republican · Moderate Republicans",
+          "Pat Barlow · Republican · Moderate Republicans",
+          "Jerome Mbeki · Republican · Moderate Republicans",
+          "Dev Pruitt · Republican · Moderate Republicans",
+          "Kofi Underhill · Republican · Moderate Republicans",
+          "Silas Bennett · Republican · Moderate Republicans",
+          "Hugo Osei · Republican · Moderate Republicans",
+          "Victor Alvarez · Republican · Moderate Republicans",
+          "Joan Ellison · Republican · Moderate Republicans",
+          "Carmen Bennett · Republican · Moderate Republicans",
+          "Boris Hughes · Republican · Moderate Republicans",
+          "Omar Ibarra · Republican · Moderate Republicans",
+          "Dwight Holloway · Republican · Moderate Republicans",
+          "Chris Zimmer · Republican · Moderate Republicans",
+          "Opal Quigley · Republican · Mainstream Republicans",
+          "Casey Delgado · Republican · Mainstream Republicans",
+          "Noor Xiong · Republican · Mainstream Republicans",
+          "Celeste Sandoval · Republican · Mainstream Republicans",
+          "Tamika Bennett · Republican · Mainstream Republicans",
+          "Raul Dunn · Republican · Mainstream Republicans",
+          "Beth Vasquez · Republican · Mainstream Republicans",
+          "Sam Garcia · Republican · Mainstream Republicans",
+          "Marcus Espinoza · Republican · Mainstream Republicans",
+          "Hugo Yoder · Republican · Mainstream Republicans",
+          "Frances Bennett · Republican · Mainstream Republicans",
+          "Jerome Quigley · Republican · Mainstream Republicans",
+          "Celeste Novak · Republican · Mainstream Republicans",
+          "Sam Yoder · Republican · Mainstream Republicans",
+          "Noor Delgado · Republican · Mainstream Republicans",
+          "Celeste Zielinski · Republican · Mainstream Republicans",
+          "Kofi Cole · Republican · Mainstream Republicans",
+          "Andre Barlow · Republican · Mainstream Republicans",
+          "Boris Bennett · Republican · Mainstream Republicans",
+          "Riley Rossi · Republican · Mainstream Republicans",
+          "Ray Gallagher · Republican · Mainstream Republicans",
+          "Carmen Dunn · Republican · Mainstream Republicans",
+          "Casey Schmidt · Republican · Mainstream Republicans",
+          "Pat Patel · Republican · Mainstream Republicans",
+          "Casey Osei · Republican · Mainstream Republicans",
+          "Walter Castillo · Republican · Mainstream Republicans",
+          "Jamie Lindqvist · Republican · Mainstream Republicans",
+          "Carmen Voss · Republican · Mainstream Republicans",
+          "Ingrid Ramirez · Republican · Mainstream Republicans",
+          "Joan Cole · Republican · Mainstream Republicans",
+          "Leah Jensen · Republican · Freedom Caucus",
+          "Omar Hart · Republican · Freedom Caucus",
+          "Taylor Okafor · Republican · Freedom Caucus",
+          "Imani Mbeki · Republican · Freedom Caucus",
+          "Pat Lombardi · Republican · Freedom Caucus",
+          "Cliff Sutter · Republican · Freedom Caucus",
+          "Jamie Novak · Republican · Freedom Caucus",
+          "Leah Voss · Republican · Freedom Caucus",
+          "Opal Zimmer · Republican · Freedom Caucus",
+          "Tomas Mbeki · Republican · Freedom Caucus",
+          "Jordan Zielinski · Republican · Freedom Caucus",
+          "Imani Castillo · Republican · Freedom Caucus",
+          "Color the chamber by",
+          "Find a member by name",
+          "Open profile",
+          "Andre Barlow",
+          "Priya Hayes",
+          "Hugo Pruitt",
+          "Andre Barlow",
+          "Joan Cole",
+          "Carmen Voss",
+          "Opal Quigley",
+          "Ingrid Ramirez",
+          "Silas Bennett"
+        ],
+        "handlers": [
+          "openPro"
+        ],
+        "tabName": "Legislature"
+      },
+      "draft": {
+        "state": "citizen",
+        "variant": "off",
+        "screen": "Draft",
+        "tab": "Draft",
+        "label": "Drafting",
+        "textLength": 1686,
+        "scrollHeight": 1162,
+        "headings": [
+          {
+            "level": "h2",
+            "text": "Write the law"
+          },
+          {
+            "level": "h3",
+            "text": "What the desk understands"
+          },
+          {
+            "level": "h3",
+            "text": "The process"
+          }
+        ],
+        "topChildren": [
+          "header.scene",
+          "div.draft-workspace"
+        ],
+        "sectionClasses": {},
+        "counts": {
+          "buttons": 13,
+          "links": 0,
+          "inputs": 1,
+          "selects": 1,
+          "textareas": 1,
+          "summaries": 0,
+          "sections": 0,
+          "tables": 0,
+          "cards": 3
+        },
+        "controlLabels": [
+          "Suggested: Minimum Wage Increase Act",
+          "Raise the minimum wage by $2. Spend $400 million on education. Raise the income tax by 0.5",
+          "Insert a sample provision and select it for editing.",
+          "Insert a sample provision and select it for editing.",
+          "Insert a sample provision and select it for editing.",
+          "Insert a sample provision and select it for editing.",
+          "Insert a sample provision and select it for editing.",
+          "Insert a sample provision and select it for editing.",
+          "Insert a sample provision and select it for editing.",
+          "Insert a sample provision and select it for editing.",
+          "Insert a sample provision and select it for editing.",
+          "Insert a sample provision and select it for editing.",
+          "Legislative jurisdiction for analysis",
+          "Analyze bill",
+          "Save draft",
+          "New draft"
+        ],
+        "handlers": [
+          "addTpl",
+          "an",
+          "dfNew",
+          "dfSave"
+        ],
+        "tabName": "Draft"
+      },
+      "laws": {
+        "state": "citizen",
+        "variant": "off",
+        "screen": "Laws",
+        "tab": "Laws",
+        "label": "Laws",
+        "textLength": 304,
+        "scrollHeight": 481,
+        "headings": [
+          {
+            "level": "h2",
+            "text": "Laws in force"
+          },
+          {
+            "level": "h3",
+            "text": "Enacted laws in Ohio"
+          }
+        ],
+        "topChildren": [
+          "header.scene",
+          "div.c",
+          "div.c"
+        ],
+        "sectionClasses": {},
+        "counts": {
+          "buttons": 0,
+          "links": 0,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 0,
+          "tables": 0,
+          "cards": 2
+        },
+        "controlLabels": [],
+        "handlers": [],
+        "tabName": "Laws"
+      },
+      "flag": {
+        "state": "citizen",
+        "variant": "off",
+        "screen": "Executive",
+        "tab": "Executive",
+        "label": "Executive",
+        "textLength": 1687,
+        "scrollHeight": 1328,
+        "headings": [
+          {
+            "level": "h2",
+            "text": "The executive branch"
+          },
+          {
+            "level": "h2",
+            "text": "Governor Hugo Pruitt"
+          },
+          {
+            "level": "h3",
+            "text": "Your role"
+          },
+          {
+            "level": "h3",
+            "text": "The cabinet"
+          },
+          {
+            "level": "h3",
+            "text": "Orders and inquiries"
+          }
+        ],
+        "topChildren": [
+          "header.scene",
+          "div.xg.xg-a"
+        ],
+        "sectionClasses": {
+          "xg-sec": 3,
+          "cir-exec-record": 1
+        },
+        "counts": {
+          "buttons": 17,
+          "links": 0,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 7,
+          "tables": 1,
+          "cards": 1
+        },
+        "controlLabels": [
+          "Open profile of Hannah Jensen",
+          "Hannah Jensen",
+          "Open profile of Dev Ramirez",
+          "Dev Ramirez",
+          "Open profile of Avery Gomez",
+          "Avery Gomez",
+          "Open profile of Taylor Carver",
+          "Taylor Carver",
+          "Open profile of Carmen Fitzgerald",
+          "Carmen Fitzgerald",
+          "Open profile of Jamie Gallagher",
+          "Jamie Gallagher",
+          "Open profile of Thea Brooks",
+          "Thea Brooks",
+          "A · Briefing",
+          "B · Cabinet room",
+          "Original"
+        ],
+        "handlers": [
+          "openPro",
+          "xgSet"
+        ],
+        "tabName": "Executive"
+      },
+      "gavel": {
+        "state": "citizen",
+        "variant": "off",
+        "screen": "Courts",
+        "tab": "Courts",
+        "label": "Courts",
+        "textLength": 2889,
+        "scrollHeight": 1513,
+        "headings": [
+          {
+            "level": "h2",
+            "text": "U.S. Supreme Court"
+          },
+          {
+            "level": "h3",
+            "text": "The justices"
+          },
+          {
+            "level": "h3",
+            "text": "Docket"
+          },
+          {
+            "level": "h3",
+            "text": "Nominees"
+          },
+          {
+            "level": "h3",
+            "text": "Precedent"
+          }
+        ],
+        "topChildren": [
+          "section.economic-report.institutional-report"
+        ],
+        "sectionClasses": {
+          "economic-report": 1,
+          "court-strip": 1,
+          "judicial-alignment": 1
+        },
+        "counts": {
+          "buttons": 11,
+          "links": 0,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 3,
+          "tables": 0,
+          "cards": 4
+        },
+        "controlLabels": [
+          "Federal courts",
+          "Ohio courts",
+          "Chief Justice Alex Jablonski",
+          "Justice Dev Rossi",
+          "Justice Frances Kowalski",
+          "Justice Lila Okafor",
+          "Justice Nora Nguyen",
+          "Justice Ingrid Ibarra",
+          "Justice Cliff Larsen",
+          "Justice Walter Yamada",
+          "Justice Stan Ibarra"
+        ],
+        "handlers": [
+          "openPro"
+        ],
+        "tabName": "Courts"
+      },
+      "shield": {
+        "state": "citizen",
+        "variant": "off",
+        "screen": "Justice",
+        "tab": "Justice",
+        "label": "Justice",
+        "textLength": 3762,
+        "scrollHeight": 2423,
+        "headings": [
+          {
+            "level": "h2",
+            "text": "Ohio · justice system"
+          },
+          {
+            "level": "h3",
+            "text": "Crime, quarter by quarter"
+          },
+          {
+            "level": "h3",
+            "text": "Prisons"
+          },
+          {
+            "level": "h3",
+            "text": "Where Ohio stands"
+          },
+          {
+            "level": "h3",
+            "text": "Who runs it"
+          },
+          {
+            "level": "h3",
+            "text": "Justice laws in force"
+          },
+          {
+            "level": "h3",
+            "text": "Draft a justice bill"
+          }
+        ],
+        "topChildren": [
+          "section.economic-report.institutional-report"
+        ],
+        "sectionClasses": {
+          "economic-report": 1
+        },
+        "counts": {
+          "buttons": 11,
+          "links": 0,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 1,
+          "tables": 0,
+          "cards": 6
+        },
+        "controlLabels": [
+          "Your state",
+          "Compare states",
+          "Draft",
+          "Draft",
+          "Draft",
+          "Draft",
+          "Draft",
+          "Draft",
+          "Draft",
+          "Draft",
+          "Draft"
+        ],
+        "handlers": [
+          "jDraft"
+        ],
+        "tabName": "Justice"
+      },
+      "map": {
+        "state": "citizen",
+        "variant": "off",
+        "screen": "State",
+        "tab": "State",
+        "label": "Nation",
+        "textLength": 2457,
+        "scrollHeight": 1573,
+        "headings": [
+          {
+            "level": "h2",
+            "text": "The fifty states"
+          },
+          {
+            "level": "h3",
+            "text": "The United States Partisan leanUnemploymentPovertyHousing costsFinancial hardshipNet migrationVoter "
+          },
+          {
+            "level": "h3",
+            "text": "Unemployment in Ohio"
+          },
+          {
+            "level": "h3",
+            "text": "Ohio · your state"
+          },
+          {
+            "level": "h3",
+            "text": "Conditions at home"
+          },
+          {
+            "level": "h3",
+            "text": "State budget per person"
+          },
+          {
+            "level": "h3",
+            "text": "National conditions"
+          }
+        ],
+        "topChildren": [
+          "header.scene.editorial-hero",
+          "div.cols"
+        ],
+        "sectionClasses": {},
+        "counts": {
+          "buttons": 7,
+          "links": 0,
+          "inputs": 0,
+          "selects": 1,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 0,
+          "tables": 0,
+          "cards": 6
+        },
+        "controlLabels": [
+          "National map metric",
+          "Alabama: 4.0",
+          "Alaska: 4.0",
+          "Arizona: 4.0",
+          "Colorado: 4.0",
+          "Florida: 4.0",
+          "Georgia: 4.0",
+          "Indiana: 4.0",
+          "Kansas: 4.0",
+          "Maine: 4.0",
+          "Massachusetts: 4.0",
+          "Minnesota: 4.0",
+          "New Jersey: 4.0",
+          "North Carolina: 4.0",
+          "North Dakota: 4.0",
+          "Oklahoma: 4.0",
+          "Pennsylvania: 4.0",
+          "South Dakota: 4.0",
+          "Texas: 4.0",
+          "Wyoming: 4.0",
+          "Connecticut: 4.0",
+          "Missouri: 4.0",
+          "West Virginia: 4.0",
+          "Illinois: 4.0",
+          "New Mexico: 4.0",
+          "Arkansas: 4.0",
+          "California: 4.0",
+          "Delaware: 4.0",
+          "District of Columbia",
+          "Hawaii: 4.0",
+          "Iowa: 4.0",
+          "Kentucky: 4.0",
+          "Maryland: 4.0",
+          "Michigan: 4.0",
+          "Mississippi: 4.0",
+          "Montana: 4.0",
+          "New Hampshire: 4.0",
+          "New York: 4.0",
+          "Ohio: 4.0",
+          "Oregon: 4.0",
+          "Tennessee: 4.0",
+          "Utah: 4.0",
+          "Virginia: 4.0",
+          "Washington: 4.0",
+          "Wisconsin: 4.0",
+          "Nebraska: 4.0",
+          "South Carolina: 4.0",
+          "Idaho: 4.0",
+          "Nevada: 4.0",
+          "Vermont: 4.0",
+          "Louisiana: 4.0",
+          "Rhode Island: 4.0",
+          "Unemployment: 4.0%. Showing trend",
+          "Average pay: $60.9k. View trend",
+          "Poverty: 11.3%. View trend",
+          "Housing cost ratio: 5.51. View trend",
+          "Population: 11.80M. View trend",
+          "Rainy-day fund: $185 each. View trend",
+          "Run 30-year stress test"
+        ],
+        "handlers": [
+          "selSt",
+          "stress"
+        ],
+        "tabName": "State"
+      },
+      "coin": {
+        "state": "citizen",
+        "variant": "off",
+        "screen": "Economy",
+        "tab": "Economy",
+        "label": "Economy",
+        "textLength": 2029,
+        "scrollHeight": 1588,
+        "headings": [
+          {
+            "level": "h2",
+            "text": "National economic outlook"
+          },
+          {
+            "level": "h3",
+            "text": "Year-over-year comparison"
+          },
+          {
+            "level": "h3",
+            "text": "Growth, prices and jobs"
+          },
+          {
+            "level": "h3",
+            "text": "Interest rates and credit"
+          },
+          {
+            "level": "h3",
+            "text": "Federal finances"
+          },
+          {
+            "level": "h3",
+            "text": "Briefing"
+          },
+          {
+            "level": "h3",
+            "text": "Shocks and exposure"
+          }
+        ],
+        "topChildren": [
+          "section.economic-report"
+        ],
+        "sectionClasses": {
+          "economic-report": 1,
+          "c": 1
+        },
+        "counts": {
+          "buttons": 3,
+          "links": 0,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 2,
+          "tables": 0,
+          "cards": 6
+        },
+        "controlLabels": [
+          "The nation",
+          "Your state",
+          "Federal budget"
+        ],
+        "handlers": [],
+        "tabName": "Economy"
+      },
+      "bolt": {
+        "state": "citizen",
+        "variant": "off",
+        "screen": "Energy",
+        "tab": "Energy",
+        "label": "Energy",
+        "textLength": 2549,
+        "scrollHeight": 2058,
+        "headings": [
+          {
+            "level": "h2",
+            "text": "Ohio · electricity system"
+          },
+          {
+            "level": "h3",
+            "text": "Opening grid report"
+          },
+          {
+            "level": "h3",
+            "text": "Briefing"
+          },
+          {
+            "level": "h3",
+            "text": "Where the power comes from"
+          },
+          {
+            "level": "h3",
+            "text": "Price, reserve and emissions"
+          },
+          {
+            "level": "h3",
+            "text": "Power plants"
+          },
+          {
+            "level": "h3",
+            "text": "Projects in the pipeline"
+          },
+          {
+            "level": "h3",
+            "text": "Who runs the grid"
+          },
+          {
+            "level": "h3",
+            "text": "Energy laws in force"
+          }
+        ],
+        "topChildren": [
+          "section.economic-report.institutional-report"
+        ],
+        "sectionClasses": {
+          "economic-report": 1
+        },
+        "counts": {
+          "buttons": 3,
+          "links": 0,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 1,
+          "tables": 1,
+          "cards": 8
+        },
+        "controlLabels": [
+          "Your grid",
+          "The nation",
+          "Policy"
+        ],
+        "handlers": [],
+        "tabName": "Energy"
+      },
+      "news": {
+        "state": "citizen",
+        "variant": "off",
+        "screen": "News",
+        "tab": "News",
+        "label": "Press",
+        "textLength": 1078,
+        "scrollHeight": 1124,
+        "headings": [
+          {
+            "level": "h2",
+            "text": "The Capitol Ledger"
+          },
+          {
+            "level": "h3",
+            "text": "Welcome to Ohio"
+          },
+          {
+            "level": "h3",
+            "text": "Poll Watch"
+          },
+          {
+            "level": "h3",
+            "text": "Name recognition"
+          },
+          {
+            "level": "h3",
+            "text": "In this edition"
+          },
+          {
+            "level": "h3",
+            "text": "Capitol notebook"
+          }
+        ],
+        "topChildren": [
+          "section.mp.mp-A"
+        ],
+        "sectionClasses": {
+          "mp": 1,
+          "mp-brief": 1,
+          "mp-chart": 1,
+          "mp-index": 1,
+          "mp-wire": 1
+        },
+        "counts": {
+          "buttons": 13,
+          "links": 0,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 5,
+          "tables": 0,
+          "cards": 0
+        },
+        "controlLabels": [
+          "The Capitol Ledger",
+          "Commonwealth Herald",
+          "The Free Dispatch",
+          "Poll Watch",
+          "Print",
+          "Broadcast",
+          "Original",
+          "Front page",
+          "Ohio",
+          "National",
+          "All stories",
+          "Open Poll Watch →",
+          "01News Q1 2027Welcome to Ohio"
+        ],
+        "handlers": [],
+        "tabName": "News"
+      },
+      "history": {
+        "state": "citizen",
+        "variant": "off",
+        "screen": "History",
+        "tab": "History",
+        "label": "History",
+        "textLength": 836,
+        "scrollHeight": 857,
+        "headings": [
+          {
+            "level": "h2",
+            "text": "Personal political record"
+          },
+          {
+            "level": "h3",
+            "text": "Dana Whitfield: your record"
+          },
+          {
+            "level": "h3",
+            "text": "Voting record"
+          },
+          {
+            "level": "h3",
+            "text": "Laws you sponsored"
+          },
+          {
+            "level": "h3",
+            "text": "Allies and rivals"
+          },
+          {
+            "level": "h3",
+            "text": "Career timeline"
+          }
+        ],
+        "topChildren": [
+          "section.economic-report.institutional-report"
+        ],
+        "sectionClasses": {
+          "economic-report": 1
+        },
+        "counts": {
+          "buttons": 2,
+          "links": 0,
+          "inputs": 0,
+          "selects": 0,
+          "textareas": 0,
+          "summaries": 0,
+          "sections": 1,
+          "tables": 0,
+          "cards": 5
+        },
+        "controlLabels": [
+          "Your career",
+          "The world"
+        ],
+        "handlers": [
+          "hSet"
+        ],
+        "tabName": "History"
+      }
+    }
+  }
+}
