@@ -1,0 +1,45 @@
+{
+ "log": [
+  {
+   "sc": "sparse",
+   "off": 0,
+   "camp": true,
+   "k": "seat",
+   "open": 3,
+   "q": 2
+  },
+  {
+   "sc": "mid",
+   "off": 0,
+   "camp": true,
+   "k": "seat",
+   "open": 7,
+   "q": 6
+  },
+  {
+   "sc": "governor",
+   "off": 1,
+   "camp": true,
+   "k": "seat",
+   "open": 1,
+   "q": 9
+  },
+  {
+   "sc": "former",
+   "off": -1,
+   "camp": true,
+   "k": "seat",
+   "open": 1,
+   "q": 11
+  },
+  {
+   "sc": "president-race",
+   "off": 2,
+   "camp": true,
+   "k": "pres",
+   "open": 3,
+   "q": 2
+  }
+ ],
+ "errors": []
+}

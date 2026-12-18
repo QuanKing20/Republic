@@ -1,0 +1,80 @@
+{
+ "results": [
+  {
+   "name": "Office A lists the waiting items",
+   "ok": true,
+   "detail": "items=3"
+  },
+  {
+   "name": "Office A: clicking an item moves it into the reading pane",
+   "ok": true
+  },
+  {
+   "name": "Office A: answering the decision resolves it in the model",
+   "ok": true,
+   "detail": "3 -> 2"
+  },
+  {
+   "name": "Office A: the queue redraws and selects the next item",
+   "ok": true
+  },
+  {
+   "name": "Office B: answering a decision",
+   "ok": true,
+   "detail": "2 -> 1"
+  },
+  {
+   "name": "Office C: a story decision opens its story",
+   "ok": true
+  },
+  {
+   "name": "Office C: Hire a staffer adds staff and a slot",
+   "ok": true,
+   "detail": "0 -> 1"
+  },
+  {
+   "name": "Office C: Open the Chamber changes tab",
+   "ok": true
+  },
+  {
+   "name": "Elections A: Fundraise costs a slot and raises money",
+   "ok": true,
+   "detail": "slots 4->3, cash 200->227"
+  },
+  {
+   "name": "Elections A: first ad tier is a real purchase",
+   "ok": true,
+   "detail": "cash 227->216"
+  },
+  {
+   "name": "Elections B: Fundraise costs a slot and raises money",
+   "ok": true,
+   "detail": "slots 4->3, cash 200->227"
+  },
+  {
+   "name": "Elections B: first ad tier is a real purchase",
+   "ok": true,
+   "detail": "cash 227->216"
+  },
+  {
+   "name": "Elections C: Fundraise costs a slot and raises money",
+   "ok": true,
+   "detail": "slots 4->3, cash 200->227"
+  },
+  {
+   "name": "Elections C: first ad tier is a real purchase",
+   "ok": true,
+   "detail": "cash 227->216"
+  },
+  {
+   "name": "Elections C: state tile buys ads in that state",
+   "ok": true,
+   "detail": "tiles=50, cash 500->476"
+  },
+  {
+   "name": "Elections: Original returns the shipped screen",
+   "ok": true
+  }
+ ],
+ "pageErrors": []
+}
