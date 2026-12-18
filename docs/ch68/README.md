@@ -7,7 +7,7 @@
 - Incorporated CH67 `54a32f6c80e8f57573a4ba5810e571878ca22ff5` (#354 Stories/Laws workspaces, pinned evidence preserved)
 - Incorporated CH66 `a0131f98988112475cf1d1e230192e51ea3d0f32` (#355 election lifecycle mechanics, intentional production mechanics delta)
 - Candidate build: `dist/ChamberV847` (manifest `CH68-MANIFEST.json`, copy in `docs/ch68/manifest.json`)
-- Single-extraction ZIP: `dist/Republic-CH68-Combined-Successor-1218.zip` — **18,766,454 bytes**, SHA-256 **`5aac6bdbc77d887846c30b26781769f2b99da375761e384fec8ab427f02cd8a7`**, 723 entries, 720 files verified on fresh extraction, 0 nested ZIPs
+- Single-extraction ZIP: `dist/Republic-CH68-Combined-Successor-1218.zip` — **18,766,454 bytes**, SHA-256 **`52ac0ff5b14485e2eaa512df45095e5db14ae537539fb58b2393cf689a31cf2a`** (hosted CI artifact, adopted like CH65; local Windows build before adoption was `5aac6bdb…`, differing only in 7 inherited upstream manifest/sums files while all Game files were identical), 723 entries, 720 files verified on fresh extraction, 0 nested ZIPs
 - Entry `index.html` SHA-256 `04cbc1a8b4779a0eef89eb33954eb9142952651a297caeb52fc2d727497b17ba`; launcher SHA-256 `6b18c7b0b5fe9dea8d0d4819922ab4db34202960642b1259acfda3fad70a02dd`.
 
 ## How to run (plain steps)
@@ -39,7 +39,7 @@
 
 ## Remaining defects and limits
 
-- **Not independently reviewed or accepted.** Author-collected evidence on one Windows machine; no hosted gates verified yet; no merge.
+- **Not independently reviewed or accepted.** Author-collected evidence on one Windows machine; no merge. Hosted CH68 workflow run `50398571575` (head `0ce3d4b86`) built and uploaded the package artifact and failed only the transferred `career-coverage` test below; no hosted gate waiver.
 - **Hosted CH68 workflow** `.github/workflows/ch68-combined-successor.yml` was run on the draft PR. Run `50398007476` (head `b3c3e0c`) failed one focused test on the hosted Linux/Node 22 runner: `tests/career-coverage.test.js` line 41 'held the State Senate' (fixed-seed 60-quarter ascender career did not reach the rung); the same test passes locally on Windows/Node 26 in the 106/106 focused run. It is a CH66-transferred test/strategy threshold issue, not touched or weakened here, and is reported for follow-up in #63/#65. Exact results for the final head are linked on PR #357.
 - **Hosted CH65 regression failure in the base** (`Regression shard 1/4`, `career-holdout` 1/5 vs required ≥2) is a pre-existing gate outside this candidate; `tests/career-holdout.test.js` passes locally (4/4). Not weakened or waived.
 - **CH65 unresolved visual items remain:** default People shared portrait assets and 45% initials coverage, People A tall default, repeated hero/metric strips, CH59 History A large empty area, CH59 Economy rough ticks, sparse Legislature/Laws dead space, Chamber seating below initial 1440×900 viewport; portrait identity/coverage remains a dedicated follow-up.
