@@ -13,8 +13,6 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || github.head_ref == 'freebuff/ch71-combined-ch70-1218'
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    env:
-      GIT_NO_LAZY_FETCH: "1"
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -26,6 +24,8 @@ jobs:
       - name: Pin preflight (fail-closed bounded acquisition)
         run: node tools/qa/ch71/pin-preflight.js --fetch
       - name: Build CH65 layer (includes CH66 production mechanics)
+        env:
+          GIT_NO_LAZY_FETCH: "1"
         run: |
           node tools/package.js
           python3 tools/qa/comparison-v8_4/build.py
@@ -33,6 +33,8 @@ jobs:
           python3 tools/qa/comparison-v8_4_2/build.py
           node tools/qa/ch65/build.js --force
       - name: Build CH68 and CH71 combined successors and package
+        env:
+          GIT_NO_LAZY_FETCH: "1"
         run: |
           node tools/qa/ch68/build.js --force
           node tools/qa/ch71/build.js --force
