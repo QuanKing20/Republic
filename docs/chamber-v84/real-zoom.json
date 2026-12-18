@@ -1,0 +1,3449 @@
+{
+  "schema": "republic-ch47-real-zoom/1",
+  "method": "Actual Chromium browser page zoom via chrome.tabs.setZoom (local MV3 helper extension), headed Chromium channel",
+  "game": "D:\\Documents\\Republic\\Republic-worktrees\\chamber-v84-creator-integration\\dist\\ChamberV84\\Game",
+  "sizes": [
+    [
+      1280,
+      720
+    ],
+    [
+      1440,
+      900
+    ],
+    [
+      1920,
+      1080
+    ],
+    [
+      2560,
+      1600
+    ]
+  ],
+  "zooms": [
+    1.25,
+    1.5,
+    2
+  ],
+  "matrix": {
+    "creator": [
+      "A-portrait",
+      "A-identity",
+      "A-review",
+      "B-portrait",
+      "B-identity",
+      "B-review"
+    ],
+    "info": [
+      "citizen-Office",
+      "citizen-People",
+      "citizen-Stories",
+      "office-Office"
+    ]
+  },
+  "rows": [
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 1.25,
+      "group": "creator",
+      "screen": "A-portrait",
+      "viewport": {
+        "innerWidth": 1024,
+        "innerHeight": 576,
+        "dpr": 1.25
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "A",
+        "file": true,
+        "years": false,
+        "step": 0
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 1.25,
+      "group": "creator",
+      "screen": "A-identity",
+      "viewport": {
+        "innerWidth": 1024,
+        "innerHeight": 576,
+        "dpr": 1.25
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "A",
+        "file": true,
+        "years": true,
+        "step": 1
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 1.25,
+      "group": "creator",
+      "screen": "A-review",
+      "viewport": {
+        "innerWidth": 1024,
+        "innerHeight": 576,
+        "dpr": 1.25
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "A",
+        "file": true,
+        "years": false,
+        "step": 5
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 1.25,
+      "group": "creator",
+      "screen": "B-portrait",
+      "viewport": {
+        "innerWidth": 1024,
+        "innerHeight": 576,
+        "dpr": 1.25
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "B",
+        "file": false,
+        "years": false,
+        "step": 0
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 1.25,
+      "group": "creator",
+      "screen": "B-identity",
+      "viewport": {
+        "innerWidth": 1024,
+        "innerHeight": 576,
+        "dpr": 1.25
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "B",
+        "file": false,
+        "years": true,
+        "step": 1
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 1.25,
+      "group": "creator",
+      "screen": "B-review",
+      "viewport": {
+        "innerWidth": 1024,
+        "innerHeight": 576,
+        "dpr": 1.25
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "B",
+        "file": false,
+        "years": false,
+        "step": 5
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 1.25,
+      "group": "info",
+      "screen": "citizen-Office",
+      "viewport": {
+        "innerWidth": 1024,
+        "innerHeight": 576,
+        "dpr": 1.25
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": true,
+        "screen": "Office"
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 1.25,
+      "group": "info",
+      "screen": "citizen-People",
+      "viewport": {
+        "innerWidth": 1024,
+        "innerHeight": 576,
+        "dpr": 1.25
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": false,
+        "screen": "People"
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 1.25,
+      "group": "info",
+      "screen": "citizen-Stories",
+      "viewport": {
+        "innerWidth": 1024,
+        "innerHeight": 576,
+        "dpr": 1.25
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": false,
+        "screen": "Stories"
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 1.25,
+      "group": "info",
+      "screen": "office-Office",
+      "viewport": {
+        "innerWidth": 1024,
+        "innerHeight": 576,
+        "dpr": 1.25
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": true,
+        "screen": "Office"
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 1.5,
+      "group": "creator",
+      "screen": "A-portrait",
+      "viewport": {
+        "innerWidth": 853,
+        "innerHeight": 480,
+        "dpr": 1.5
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "A",
+        "file": true,
+        "years": false,
+        "step": 0
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 1.5,
+      "group": "creator",
+      "screen": "A-identity",
+      "viewport": {
+        "innerWidth": 853,
+        "innerHeight": 480,
+        "dpr": 1.5
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "A",
+        "file": true,
+        "years": true,
+        "step": 1
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 1.5,
+      "group": "creator",
+      "screen": "A-review",
+      "viewport": {
+        "innerWidth": 853,
+        "innerHeight": 480,
+        "dpr": 1.5
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "A",
+        "file": true,
+        "years": false,
+        "step": 5
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 1.5,
+      "group": "creator",
+      "screen": "B-portrait",
+      "viewport": {
+        "innerWidth": 853,
+        "innerHeight": 480,
+        "dpr": 1.5
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "B",
+        "file": false,
+        "years": false,
+        "step": 0
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 1.5,
+      "group": "creator",
+      "screen": "B-identity",
+      "viewport": {
+        "innerWidth": 853,
+        "innerHeight": 480,
+        "dpr": 1.5
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "B",
+        "file": false,
+        "years": true,
+        "step": 1
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 1.5,
+      "group": "creator",
+      "screen": "B-review",
+      "viewport": {
+        "innerWidth": 853,
+        "innerHeight": 480,
+        "dpr": 1.5
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "B",
+        "file": false,
+        "years": false,
+        "step": 5
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 1.5,
+      "group": "info",
+      "screen": "citizen-Office",
+      "viewport": {
+        "innerWidth": 853,
+        "innerHeight": 480,
+        "dpr": 1.5
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": true,
+        "screen": "Office"
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 1.5,
+      "group": "info",
+      "screen": "citizen-People",
+      "viewport": {
+        "innerWidth": 853,
+        "innerHeight": 480,
+        "dpr": 1.5
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": false,
+        "screen": "People"
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 1.5,
+      "group": "info",
+      "screen": "citizen-Stories",
+      "viewport": {
+        "innerWidth": 853,
+        "innerHeight": 480,
+        "dpr": 1.5
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": false,
+        "screen": "Stories"
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 1.5,
+      "group": "info",
+      "screen": "office-Office",
+      "viewport": {
+        "innerWidth": 853,
+        "innerHeight": 480,
+        "dpr": 1.5
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": true,
+        "screen": "Office"
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 2,
+      "group": "creator",
+      "screen": "A-portrait",
+      "viewport": {
+        "innerWidth": 640,
+        "innerHeight": 360,
+        "dpr": 2
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "A",
+        "file": true,
+        "years": false,
+        "step": 0
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 2,
+      "group": "creator",
+      "screen": "A-identity",
+      "viewport": {
+        "innerWidth": 640,
+        "innerHeight": 360,
+        "dpr": 2
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "A",
+        "file": true,
+        "years": true,
+        "step": 1
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 2,
+      "group": "creator",
+      "screen": "A-review",
+      "viewport": {
+        "innerWidth": 640,
+        "innerHeight": 360,
+        "dpr": 2
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "A",
+        "file": true,
+        "years": false,
+        "step": 5
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 2,
+      "group": "creator",
+      "screen": "B-portrait",
+      "viewport": {
+        "innerWidth": 640,
+        "innerHeight": 360,
+        "dpr": 2
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "B",
+        "file": false,
+        "years": false,
+        "step": 0
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 2,
+      "group": "creator",
+      "screen": "B-identity",
+      "viewport": {
+        "innerWidth": 640,
+        "innerHeight": 360,
+        "dpr": 2
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "B",
+        "file": false,
+        "years": true,
+        "step": 1
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 2,
+      "group": "creator",
+      "screen": "B-review",
+      "viewport": {
+        "innerWidth": 640,
+        "innerHeight": 360,
+        "dpr": 2
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "B",
+        "file": false,
+        "years": false,
+        "step": 5
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 2,
+      "group": "info",
+      "screen": "citizen-Office",
+      "viewport": {
+        "innerWidth": 640,
+        "innerHeight": 360,
+        "dpr": 2
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": true,
+        "screen": "Office"
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 2,
+      "group": "info",
+      "screen": "citizen-People",
+      "viewport": {
+        "innerWidth": 640,
+        "innerHeight": 360,
+        "dpr": 2
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": false,
+        "screen": "People"
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 2,
+      "group": "info",
+      "screen": "citizen-Stories",
+      "viewport": {
+        "innerWidth": 640,
+        "innerHeight": 360,
+        "dpr": 2
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": false,
+        "screen": "Stories"
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 2,
+      "group": "info",
+      "screen": "office-Office",
+      "viewport": {
+        "innerWidth": 640,
+        "innerHeight": 360,
+        "dpr": 2
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": true,
+        "screen": "Office"
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 1.25,
+      "group": "creator",
+      "screen": "A-portrait",
+      "viewport": {
+        "innerWidth": 1152,
+        "innerHeight": 720,
+        "dpr": 1.25
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "A",
+        "file": true,
+        "years": false,
+        "step": 0
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 1.25,
+      "group": "creator",
+      "screen": "A-identity",
+      "viewport": {
+        "innerWidth": 1152,
+        "innerHeight": 720,
+        "dpr": 1.25
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "A",
+        "file": true,
+        "years": true,
+        "step": 1
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 1.25,
+      "group": "creator",
+      "screen": "A-review",
+      "viewport": {
+        "innerWidth": 1152,
+        "innerHeight": 720,
+        "dpr": 1.25
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "A",
+        "file": true,
+        "years": false,
+        "step": 5
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 1.25,
+      "group": "creator",
+      "screen": "B-portrait",
+      "viewport": {
+        "innerWidth": 1152,
+        "innerHeight": 720,
+        "dpr": 1.25
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "B",
+        "file": false,
+        "years": false,
+        "step": 0
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 1.25,
+      "group": "creator",
+      "screen": "B-identity",
+      "viewport": {
+        "innerWidth": 1152,
+        "innerHeight": 720,
+        "dpr": 1.25
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "B",
+        "file": false,
+        "years": true,
+        "step": 1
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 1.25,
+      "group": "creator",
+      "screen": "B-review",
+      "viewport": {
+        "innerWidth": 1152,
+        "innerHeight": 720,
+        "dpr": 1.25
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "B",
+        "file": false,
+        "years": false,
+        "step": 5
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 1.25,
+      "group": "info",
+      "screen": "citizen-Office",
+      "viewport": {
+        "innerWidth": 1152,
+        "innerHeight": 720,
+        "dpr": 1.25
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": true,
+        "screen": "Office"
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 1.25,
+      "group": "info",
+      "screen": "citizen-People",
+      "viewport": {
+        "innerWidth": 1152,
+        "innerHeight": 720,
+        "dpr": 1.25
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": false,
+        "screen": "People"
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 1.25,
+      "group": "info",
+      "screen": "citizen-Stories",
+      "viewport": {
+        "innerWidth": 1152,
+        "innerHeight": 720,
+        "dpr": 1.25
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": false,
+        "screen": "Stories"
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 1.25,
+      "group": "info",
+      "screen": "office-Office",
+      "viewport": {
+        "innerWidth": 1152,
+        "innerHeight": 720,
+        "dpr": 1.25
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": true,
+        "screen": "Office"
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 1.5,
+      "group": "creator",
+      "screen": "A-portrait",
+      "viewport": {
+        "innerWidth": 960,
+        "innerHeight": 600,
+        "dpr": 1.5
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "A",
+        "file": true,
+        "years": false,
+        "step": 0
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 1.5,
+      "group": "creator",
+      "screen": "A-identity",
+      "viewport": {
+        "innerWidth": 960,
+        "innerHeight": 600,
+        "dpr": 1.5
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "A",
+        "file": true,
+        "years": true,
+        "step": 1
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 1.5,
+      "group": "creator",
+      "screen": "A-review",
+      "viewport": {
+        "innerWidth": 960,
+        "innerHeight": 600,
+        "dpr": 1.5
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "A",
+        "file": true,
+        "years": false,
+        "step": 5
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 1.5,
+      "group": "creator",
+      "screen": "B-portrait",
+      "viewport": {
+        "innerWidth": 960,
+        "innerHeight": 600,
+        "dpr": 1.5
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "B",
+        "file": false,
+        "years": false,
+        "step": 0
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 1.5,
+      "group": "creator",
+      "screen": "B-identity",
+      "viewport": {
+        "innerWidth": 960,
+        "innerHeight": 600,
+        "dpr": 1.5
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "B",
+        "file": false,
+        "years": true,
+        "step": 1
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 1.5,
+      "group": "creator",
+      "screen": "B-review",
+      "viewport": {
+        "innerWidth": 960,
+        "innerHeight": 600,
+        "dpr": 1.5
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "B",
+        "file": false,
+        "years": false,
+        "step": 5
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 1.5,
+      "group": "info",
+      "screen": "citizen-Office",
+      "viewport": {
+        "innerWidth": 960,
+        "innerHeight": 600,
+        "dpr": 1.5
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": true,
+        "screen": "Office"
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 1.5,
+      "group": "info",
+      "screen": "citizen-People",
+      "viewport": {
+        "innerWidth": 960,
+        "innerHeight": 600,
+        "dpr": 1.5
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": false,
+        "screen": "People"
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 1.5,
+      "group": "info",
+      "screen": "citizen-Stories",
+      "viewport": {
+        "innerWidth": 960,
+        "innerHeight": 600,
+        "dpr": 1.5
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": false,
+        "screen": "Stories"
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 1.5,
+      "group": "info",
+      "screen": "office-Office",
+      "viewport": {
+        "innerWidth": 960,
+        "innerHeight": 600,
+        "dpr": 1.5
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": true,
+        "screen": "Office"
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 2,
+      "group": "creator",
+      "screen": "A-portrait",
+      "viewport": {
+        "innerWidth": 720,
+        "innerHeight": 450,
+        "dpr": 2
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "A",
+        "file": true,
+        "years": false,
+        "step": 0
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 2,
+      "group": "creator",
+      "screen": "A-identity",
+      "viewport": {
+        "innerWidth": 720,
+        "innerHeight": 450,
+        "dpr": 2
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "A",
+        "file": true,
+        "years": true,
+        "step": 1
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 2,
+      "group": "creator",
+      "screen": "A-review",
+      "viewport": {
+        "innerWidth": 720,
+        "innerHeight": 450,
+        "dpr": 2
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "A",
+        "file": true,
+        "years": false,
+        "step": 5
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 2,
+      "group": "creator",
+      "screen": "B-portrait",
+      "viewport": {
+        "innerWidth": 720,
+        "innerHeight": 450,
+        "dpr": 2
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "B",
+        "file": false,
+        "years": false,
+        "step": 0
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 2,
+      "group": "creator",
+      "screen": "B-identity",
+      "viewport": {
+        "innerWidth": 720,
+        "innerHeight": 450,
+        "dpr": 2
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "B",
+        "file": false,
+        "years": true,
+        "step": 1
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 2,
+      "group": "creator",
+      "screen": "B-review",
+      "viewport": {
+        "innerWidth": 720,
+        "innerHeight": 450,
+        "dpr": 2
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "B",
+        "file": false,
+        "years": false,
+        "step": 5
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 2,
+      "group": "info",
+      "screen": "citizen-Office",
+      "viewport": {
+        "innerWidth": 720,
+        "innerHeight": 450,
+        "dpr": 2
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": true,
+        "screen": "Office"
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 2,
+      "group": "info",
+      "screen": "citizen-People",
+      "viewport": {
+        "innerWidth": 720,
+        "innerHeight": 450,
+        "dpr": 2
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": false,
+        "screen": "People"
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 2,
+      "group": "info",
+      "screen": "citizen-Stories",
+      "viewport": {
+        "innerWidth": 720,
+        "innerHeight": 450,
+        "dpr": 2
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": false,
+        "screen": "Stories"
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 2,
+      "group": "info",
+      "screen": "office-Office",
+      "viewport": {
+        "innerWidth": 720,
+        "innerHeight": 450,
+        "dpr": 2
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": true,
+        "screen": "Office"
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 1.25,
+      "group": "creator",
+      "screen": "A-portrait",
+      "viewport": {
+        "innerWidth": 1536,
+        "innerHeight": 864,
+        "dpr": 1.25
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "A",
+        "file": true,
+        "years": false,
+        "step": 0
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 1.25,
+      "group": "creator",
+      "screen": "A-identity",
+      "viewport": {
+        "innerWidth": 1536,
+        "innerHeight": 864,
+        "dpr": 1.25
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "A",
+        "file": true,
+        "years": true,
+        "step": 1
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 1.25,
+      "group": "creator",
+      "screen": "A-review",
+      "viewport": {
+        "innerWidth": 1536,
+        "innerHeight": 864,
+        "dpr": 1.25
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "A",
+        "file": true,
+        "years": false,
+        "step": 5
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 1.25,
+      "group": "creator",
+      "screen": "B-portrait",
+      "viewport": {
+        "innerWidth": 1536,
+        "innerHeight": 864,
+        "dpr": 1.25
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "B",
+        "file": false,
+        "years": false,
+        "step": 0
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 1.25,
+      "group": "creator",
+      "screen": "B-identity",
+      "viewport": {
+        "innerWidth": 1536,
+        "innerHeight": 864,
+        "dpr": 1.25
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "B",
+        "file": false,
+        "years": true,
+        "step": 1
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 1.25,
+      "group": "creator",
+      "screen": "B-review",
+      "viewport": {
+        "innerWidth": 1536,
+        "innerHeight": 864,
+        "dpr": 1.25
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "B",
+        "file": false,
+        "years": false,
+        "step": 5
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 1.25,
+      "group": "info",
+      "screen": "citizen-Office",
+      "viewport": {
+        "innerWidth": 1536,
+        "innerHeight": 864,
+        "dpr": 1.25
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": true,
+        "screen": "Office"
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 1.25,
+      "group": "info",
+      "screen": "citizen-People",
+      "viewport": {
+        "innerWidth": 1536,
+        "innerHeight": 864,
+        "dpr": 1.25
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": false,
+        "screen": "People"
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 1.25,
+      "group": "info",
+      "screen": "citizen-Stories",
+      "viewport": {
+        "innerWidth": 1536,
+        "innerHeight": 864,
+        "dpr": 1.25
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": false,
+        "screen": "Stories"
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 1.25,
+      "group": "info",
+      "screen": "office-Office",
+      "viewport": {
+        "innerWidth": 1536,
+        "innerHeight": 864,
+        "dpr": 1.25
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": true,
+        "screen": "Office"
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 1.5,
+      "group": "creator",
+      "screen": "A-portrait",
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 720,
+        "dpr": 1.5
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "A",
+        "file": true,
+        "years": false,
+        "step": 0
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 1.5,
+      "group": "creator",
+      "screen": "A-identity",
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 720,
+        "dpr": 1.5
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "A",
+        "file": true,
+        "years": true,
+        "step": 1
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 1.5,
+      "group": "creator",
+      "screen": "A-review",
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 720,
+        "dpr": 1.5
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "A",
+        "file": true,
+        "years": false,
+        "step": 5
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 1.5,
+      "group": "creator",
+      "screen": "B-portrait",
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 720,
+        "dpr": 1.5
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "B",
+        "file": false,
+        "years": false,
+        "step": 0
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 1.5,
+      "group": "creator",
+      "screen": "B-identity",
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 720,
+        "dpr": 1.5
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "B",
+        "file": false,
+        "years": true,
+        "step": 1
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 1.5,
+      "group": "creator",
+      "screen": "B-review",
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 720,
+        "dpr": 1.5
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "B",
+        "file": false,
+        "years": false,
+        "step": 5
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 1.5,
+      "group": "info",
+      "screen": "citizen-Office",
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 720,
+        "dpr": 1.5
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": true,
+        "screen": "Office"
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 1.5,
+      "group": "info",
+      "screen": "citizen-People",
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 720,
+        "dpr": 1.5
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": false,
+        "screen": "People"
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 1.5,
+      "group": "info",
+      "screen": "citizen-Stories",
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 720,
+        "dpr": 1.5
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": false,
+        "screen": "Stories"
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 1.5,
+      "group": "info",
+      "screen": "office-Office",
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 720,
+        "dpr": 1.5
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": true,
+        "screen": "Office"
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 2,
+      "group": "creator",
+      "screen": "A-portrait",
+      "viewport": {
+        "innerWidth": 960,
+        "innerHeight": 540,
+        "dpr": 2
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "A",
+        "file": true,
+        "years": false,
+        "step": 0
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 2,
+      "group": "creator",
+      "screen": "A-identity",
+      "viewport": {
+        "innerWidth": 960,
+        "innerHeight": 540,
+        "dpr": 2
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "A",
+        "file": true,
+        "years": true,
+        "step": 1
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 2,
+      "group": "creator",
+      "screen": "A-review",
+      "viewport": {
+        "innerWidth": 960,
+        "innerHeight": 540,
+        "dpr": 2
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "A",
+        "file": true,
+        "years": false,
+        "step": 5
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 2,
+      "group": "creator",
+      "screen": "B-portrait",
+      "viewport": {
+        "innerWidth": 960,
+        "innerHeight": 540,
+        "dpr": 2
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "B",
+        "file": false,
+        "years": false,
+        "step": 0
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 2,
+      "group": "creator",
+      "screen": "B-identity",
+      "viewport": {
+        "innerWidth": 960,
+        "innerHeight": 540,
+        "dpr": 2
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "B",
+        "file": false,
+        "years": true,
+        "step": 1
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 2,
+      "group": "creator",
+      "screen": "B-review",
+      "viewport": {
+        "innerWidth": 960,
+        "innerHeight": 540,
+        "dpr": 2
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "B",
+        "file": false,
+        "years": false,
+        "step": 5
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 2,
+      "group": "info",
+      "screen": "citizen-Office",
+      "viewport": {
+        "innerWidth": 960,
+        "innerHeight": 540,
+        "dpr": 2
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": true,
+        "screen": "Office"
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 2,
+      "group": "info",
+      "screen": "citizen-People",
+      "viewport": {
+        "innerWidth": 960,
+        "innerHeight": 540,
+        "dpr": 2
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": false,
+        "screen": "People"
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 2,
+      "group": "info",
+      "screen": "citizen-Stories",
+      "viewport": {
+        "innerWidth": 960,
+        "innerHeight": 540,
+        "dpr": 2
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": false,
+        "screen": "Stories"
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 2,
+      "group": "info",
+      "screen": "office-Office",
+      "viewport": {
+        "innerWidth": 960,
+        "innerHeight": 540,
+        "dpr": 2
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": true,
+        "screen": "Office"
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 1.25,
+      "group": "creator",
+      "screen": "A-portrait",
+      "viewport": {
+        "innerWidth": 2048,
+        "innerHeight": 1280,
+        "dpr": 1.25
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "A",
+        "file": true,
+        "years": false,
+        "step": 0
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 1.25,
+      "group": "creator",
+      "screen": "A-identity",
+      "viewport": {
+        "innerWidth": 2048,
+        "innerHeight": 1280,
+        "dpr": 1.25
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "A",
+        "file": true,
+        "years": true,
+        "step": 1
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 1.25,
+      "group": "creator",
+      "screen": "A-review",
+      "viewport": {
+        "innerWidth": 2048,
+        "innerHeight": 1280,
+        "dpr": 1.25
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "A",
+        "file": true,
+        "years": false,
+        "step": 5
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 1.25,
+      "group": "creator",
+      "screen": "B-portrait",
+      "viewport": {
+        "innerWidth": 2048,
+        "innerHeight": 1280,
+        "dpr": 1.25
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "B",
+        "file": false,
+        "years": false,
+        "step": 0
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 1.25,
+      "group": "creator",
+      "screen": "B-identity",
+      "viewport": {
+        "innerWidth": 2048,
+        "innerHeight": 1280,
+        "dpr": 1.25
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "B",
+        "file": false,
+        "years": true,
+        "step": 1
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 1.25,
+      "group": "creator",
+      "screen": "B-review",
+      "viewport": {
+        "innerWidth": 2048,
+        "innerHeight": 1280,
+        "dpr": 1.25
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "B",
+        "file": false,
+        "years": false,
+        "step": 5
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 1.25,
+      "group": "info",
+      "screen": "citizen-Office",
+      "viewport": {
+        "innerWidth": 2048,
+        "innerHeight": 1280,
+        "dpr": 1.25
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": true,
+        "screen": "Office"
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 1.25,
+      "group": "info",
+      "screen": "citizen-People",
+      "viewport": {
+        "innerWidth": 2048,
+        "innerHeight": 1280,
+        "dpr": 1.25
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": false,
+        "screen": "People"
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 1.25,
+      "group": "info",
+      "screen": "citizen-Stories",
+      "viewport": {
+        "innerWidth": 2048,
+        "innerHeight": 1280,
+        "dpr": 1.25
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": false,
+        "screen": "Stories"
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 1.25,
+      "group": "info",
+      "screen": "office-Office",
+      "viewport": {
+        "innerWidth": 2048,
+        "innerHeight": 1280,
+        "dpr": 1.25
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": true,
+        "screen": "Office"
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 1.5,
+      "group": "creator",
+      "screen": "A-portrait",
+      "viewport": {
+        "innerWidth": 1706,
+        "innerHeight": 1066,
+        "dpr": 1.5
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "A",
+        "file": true,
+        "years": false,
+        "step": 0
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 1.5,
+      "group": "creator",
+      "screen": "A-identity",
+      "viewport": {
+        "innerWidth": 1706,
+        "innerHeight": 1066,
+        "dpr": 1.5
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "A",
+        "file": true,
+        "years": true,
+        "step": 1
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 1.5,
+      "group": "creator",
+      "screen": "A-review",
+      "viewport": {
+        "innerWidth": 1706,
+        "innerHeight": 1066,
+        "dpr": 1.5
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "A",
+        "file": true,
+        "years": false,
+        "step": 5
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 1.5,
+      "group": "creator",
+      "screen": "B-portrait",
+      "viewport": {
+        "innerWidth": 1706,
+        "innerHeight": 1066,
+        "dpr": 1.5
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "B",
+        "file": false,
+        "years": false,
+        "step": 0
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 1.5,
+      "group": "creator",
+      "screen": "B-identity",
+      "viewport": {
+        "innerWidth": 1706,
+        "innerHeight": 1066,
+        "dpr": 1.5
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "B",
+        "file": false,
+        "years": true,
+        "step": 1
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 1.5,
+      "group": "creator",
+      "screen": "B-review",
+      "viewport": {
+        "innerWidth": 1706,
+        "innerHeight": 1066,
+        "dpr": 1.5
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "B",
+        "file": false,
+        "years": false,
+        "step": 5
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 1.5,
+      "group": "info",
+      "screen": "citizen-Office",
+      "viewport": {
+        "innerWidth": 1706,
+        "innerHeight": 1066,
+        "dpr": 1.5
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": true,
+        "screen": "Office"
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 1.5,
+      "group": "info",
+      "screen": "citizen-People",
+      "viewport": {
+        "innerWidth": 1706,
+        "innerHeight": 1066,
+        "dpr": 1.5
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": false,
+        "screen": "People"
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 1.5,
+      "group": "info",
+      "screen": "citizen-Stories",
+      "viewport": {
+        "innerWidth": 1706,
+        "innerHeight": 1066,
+        "dpr": 1.5
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": false,
+        "screen": "Stories"
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 1.5,
+      "group": "info",
+      "screen": "office-Office",
+      "viewport": {
+        "innerWidth": 1706,
+        "innerHeight": 1066,
+        "dpr": 1.5
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": true,
+        "screen": "Office"
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 2,
+      "group": "creator",
+      "screen": "A-portrait",
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 800,
+        "dpr": 2
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "A",
+        "file": true,
+        "years": false,
+        "step": 0
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 2,
+      "group": "creator",
+      "screen": "A-identity",
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 800,
+        "dpr": 2
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "A",
+        "file": true,
+        "years": true,
+        "step": 1
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 2,
+      "group": "creator",
+      "screen": "A-review",
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 800,
+        "dpr": 2
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "A",
+        "file": true,
+        "years": false,
+        "step": 5
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 2,
+      "group": "creator",
+      "screen": "B-portrait",
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 800,
+        "dpr": 2
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "B",
+        "file": false,
+        "years": false,
+        "step": 0
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 2,
+      "group": "creator",
+      "screen": "B-identity",
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 800,
+        "dpr": 2
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "B",
+        "file": false,
+        "years": true,
+        "step": 1
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 2,
+      "group": "creator",
+      "screen": "B-review",
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 800,
+        "dpr": 2
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "creator": {
+        "ch42": "B",
+        "file": false,
+        "years": false,
+        "step": 5
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 2,
+      "group": "info",
+      "screen": "citizen-Office",
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 800,
+        "dpr": 2
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": true,
+        "screen": "Office"
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 2,
+      "group": "info",
+      "screen": "citizen-People",
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 800,
+        "dpr": 2
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": false,
+        "screen": "People"
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 2,
+      "group": "info",
+      "screen": "citizen-Stories",
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 800,
+        "dpr": 2
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": false,
+        "screen": "Stories"
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 2,
+      "group": "info",
+      "screen": "office-Office",
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 800,
+        "dpr": 2
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "info": {
+        "ch42i": "R",
+        "ch40": "A",
+        "fold": true,
+        "screen": "Office"
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    }
+  ],
+  "failures": 0,
+  "axeViolations": 0,
+  "errors": []
+}
