@@ -10,7 +10,7 @@
 // ============================================================================================================
 const STY={},BN1=["Apex","Harbor","Meridian","Liberty","Granite","Summit","Prairie","Atlas","Keystone","Beacon","Frontier","Crescent","Heritage","Cardinal"],
  BN2={0:["Energy","Grain Cooperative","Farms"],1:["Steel","Motors","Machinery","Fabrication"],3:["Foods","Logistics","Markets"],5:["Software","Labs","Systems"],6:["Medical Group","Health"],7:["Resorts","Hospitality"],2:["Builders","Homes"],4:["Bancorp","Credit"]},
- SXC={clo:["#c9863e","fire","Employer"],site:["#5b9a6a","coin","Investment"],hou:["#7aa7d9","office","Housing"],cor:["#b55a5a","gavel","Integrity"],agf:["#b55a5a","bell","Agency failure"],inf:["#d9a441","chart","Infrastructure"],crt:["#9a8ac9","laws","Courts"],fed:["#c97a9a","flag","Federal-state"],chr:["#c9a24e","star","Career"],int:["#7aa7d9","mic","Press"],con:["#b08968","people","Constituent"],rvl:["#b55a5a","people","Rivalry"],ald:["#6aa58a","people","Ally"],out:["#8a93a6","flag","Rebuilding"],
+ SXC={clo:["#c9863e","fire","Employer"],site:["#5b9a6a","coin","Investment"],hou:["#7aa7d9","office","Housing"],cor:["#b55a5a","gavel","Integrity"],agf:["#b55a5a","bell","Agency failure"],inf:["#d9a441","chart","Infrastructure"],crt:["#9a8ac9","laws","Courts"],fed:["#c97a9a","flag","Federal-state"],chr:["#c9a24e","star","Career"],int:["#7aa7d9","mic","Press"],con:["#b08968","people","Constituent"],rvl:["#b55a5a","people","Rivalry"],ald:["#6aa58a","people","Ally"],get out(){return ["#8a93a6","flag",G?.me?.cit&&!G.me.held?"Grassroots":"Rebuilding"]},
   // An untitled kind used to fall back to the plant-closure entry, so a special
   // election arrived on the desk labelled "Employer". Every kind now names itself.
   spe:["#c9a24e","ballot","Special election"],ele:["#7aa7d9","ballot","Election"],
@@ -52,7 +52,7 @@ function sxPrior(k,sc,cast,q,hist){
 function sxMake(k,sc,cast,d,why,slant){const X=G.sx,s={id:X.sid++,k,q:G.n.q,t0:G.n.q,sc,stg:0,open:1,cast,d:d||{},log:[],act:[],why:why||"",slant:slant||{},pend:0,ign:0,urg:0};const prev=sxPrior(k,sc,cast,G.n.q,X.hist);if(prev)s.prior={id:prev.id,t:prev.t,out:prev.out,end:prev.end};X.st.push(s);return s}
 function sxLog(s,t,you){s.log.push({q:G.n.q,d:dt(),t,y:you?1:0})}
 function sxStage(s,n){s.stg=n;s.t0=G.n.q;s.pend=0}
-function sxEnd(s,t){if(!s.open)return;s.open=0;s.end=G.n.q;if(t)sxLog(s,t);const X=G.sx;X.hist.unshift({id:s.id,k:s.k,q:s.q,end:G.n.q,sc:s.sc,t:s.t,out:t||"",you:s.act.length,actors:sxCastKeys(s.cast)});if(s.t&&s.sc)alog("crisis",`${sn(s.sc)}: ${s.t}${t?" — "+t:""}`,{w:s.act.length?2:1,st:s.sc,ids:s.act.length?[0]:[]});if(X.hist.length>40)X.hist.pop();
+function sxEnd(s,t){if(!s.open)return;if(firstBase(s))s.t=storyTitle(s);s.open=0;s.end=G.n.q;if(t)sxLog(s,t);const X=G.sx;X.hist.unshift({id:s.id,k:s.k,q:s.q,end:G.n.q,sc:s.sc,t:s.t,out:t||"",you:s.act.length,actors:sxCastKeys(s.cast)});if(s.t&&s.sc)alog("crisis",`${sn(s.sc)}: ${s.t}${t?" — "+t:""}`,{w:s.act.length?2:1,st:s.sc,ids:s.act.length?[0]:[]});if(X.hist.length>40)X.hist.pop();
  const it=G.inbox.find(i=>i.k=="sx"&&i.sid==s.id&&i.st=="open");if(it){it.st="expired";it.res=s.t?`“${s.t}” closed: ${t||"the story ended."}`:(t||"Overtaken by events.")}}
 // the three outlets report each development in their own way; interest depends on theme, region and their investigative priorities
 function sxCover(s,h,d,her,dis){const X=G.sx,lean=G.S[s.sc]?G.S[s.sc].lean:0;news(h,d);
@@ -99,7 +99,7 @@ function sxTick0(){const X=G.sx;X.halt=null;if(typeof pfAssign=="function")pfAss
  govTick();bizTick();ooTick();crewTick();grTick();enTick();frTick();alTick();
  // An out-of-office file cannot outlive the office. Election night stops the clock, so the
  // guard runs here rather than waiting on the story's own step to notice.
- for(const s of sxOpen())if(s.k==="out"&&G.off>=0)sxEnd(s,"You returned to office.");
+ for(const s of sxOpen())if(s.k==="out"&&G.off>=0)sxEnd(s,firstBase(s)?"You took office for the first time.":"You returned to office.");
  for(const s of sxOpen()){const T=STY[s.k];if(!T)continue;if(s.pend&&!sxLiveAsk(s)&&s.sc==G.home)s.pend=0;try{T.step(s)}catch(e){sxEnd(s,"The story fizzled out.")}if(s.open&&!s.pend&&!(T.once&&s.act.length)&&!sxMuted(s))sxAsk(s,!s.asked&&T.urgent&&T.urgent(s))}
  if(q>=1)sxSpawn();for(const s of sxOpen())if(!s.asked&&!s.pend&&s.sc==G.home){const T=STY[s.k];sxAsk(s,T.urgent&&T.urgent(s))}
  intTick();chrTick();

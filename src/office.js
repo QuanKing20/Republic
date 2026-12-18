@@ -435,9 +435,53 @@ function moment(k,kicker,title,lines){G.mm=G.mm||[];if(G.mm.some(x=>x.k==k))retu
 function mmNext(){if(G.mm&&G.mm.length)G.mm.shift();render()}
 function momentH(){const m=G&&G.mm&&G.mm[0];if(!m)return"";return`<div class="mm" role="dialog" aria-label="${esc(m.kicker)}"><div class="mmc">${momentScene(m)}<small class="kick">${esc(m.kicker)} · ${esc(m.q)}</small><h2>${esc(m.title)}</h2>${m.lines.map(l=>`<p><b>${esc(l[0])}</b> ${esc(l[1])}</p>`).join("")}<button class="big" onclick="mmNext()">${G.mm.length>1?`Continue (${G.mm.length-1} more)`:"Continue"}</button></div></div>`}
 function milestone(k,t){if(G.ms.some(x=>x.k==k))return;G.ms.push({k,q:dt(),t});alog("people",t+".",{w:2,ids:[0]});news(t,"A career milestone, recorded in your history and on the record your rivals will run against.");digest(t)}
+// Use the provisions actually voted on. In particular an education program isn't welfare.
+function pledgeIssues(P){
+ const issues=new Set();
+ for(const p of P){
+  const k=p.k||p.area;
+  if(Object.hasOwn(CATS,k))issues.add(k);
+  else if(["housing","rentcap","reg"].includes(p.t))issues.add("hou");
+  else if(["mw","credit","exempt"].includes(p.t))issues.add("wel");
+ }
+ return [...issues];
+}
+// A legacy event has only a display date and prose. Require affirmative evidence,
+// never an event tag alone. We cannot order two legacy actions in the same quarter.
+function legacyPledge(b,e,iss){
+ if(typeof e.t!=="string")return false;
+ const P=e.ev==="law"?b.fin:b.p;
+ if(!Array.isArray(P)||!pledgeIssues(P).includes(iss))return false;
+ if(e.ev==="law")return b.st==="law"&&/^Signed into law by the (?:Governor|President)(?: \(veto overridden\))?\.$/.test(e.t);
+ if(b.ver?.[e.ch]&&!pledgeIssues(b.ver[e.ch]).includes(iss))return false;
+ if(e.ev==="markup"){
+  const m=/(?:^| )Markup: [^\n]+ Committee voted (\d+)–(\d+) to report the bill to the floor(?:; second reading, and the bill is placed on the calendar)?\.$/.exec(e.t);
+  return !!m&&Number(m[1])>Number(m[2]);
+ }
+ if(e.ev!=="passage"||!e.t.startsWith("Passed the "+CHN[e.ch]))return false;
+ return (b.rc||[]).some(r=>r.ch===e.ch&&r.q===e.q&&["passage","suspension"].includes(r.kind)
+  &&r.y>r.n&&(r.kind!=="suspension"||r.y>=2*r.n)&&e.t.includes(`: Yeas ${r.y}, Nays ${r.n} `));
+}
+function pledgeHit(d,b){
+ if(b.sp?.id!==0||b.req||(d.bill!=null&&d.bill!==b.id)||!Number.isInteger(b.qn)||b.qn<d.q-1||
+    !Number.isInteger(d.q)||!Number.isInteger(d.due)||!Object.hasOwn(CATS,d.iss))return false;
+ return (b.hist||[]).some(e=>{
+  if(!e||!["markup","passage","law"].includes(e.ev)||!Object.hasOwn(CHN,e.ch))return false;
+  const m=/^Q([1-4]) (\d{4})$/.exec(e.q);
+  if(!m)return false;
+  const q=(Number(m[2])-2027)*4+Number(m[1])-1;
+  if(q<b.qn||q<d.q||q>d.due||q>G.n.q)return false;
+  if(!Object.hasOwn(e,"outcome"))return q>d.q&&legacyPledge(b,e,d.iss);
+  const o=e.outcome;
+  if(!o||o.q!==q||!Array.isArray(o.issues)||!o.issues.includes(d.iss))return false;
+  if(q===d.q&&!(Number.isInteger(o.nextDeal)&&Number.isInteger(d.id)&&d.id<o.nextDeal))return false;
+  if(e.ev==="markup")return o.kind==="reported"&&Number.isInteger(o.yes)&&Number.isInteger(o.no)&&o.no>=0&&o.yes>o.no;
+  return e.ev==="passage"?o.kind==="passed":o.kind==="enacted";
+ });
+}
 function pledgesDue(){for(const d of G.dl){if(d.st!="open"||d.k!="pledge"||!d.cid)continue;
-  const hit=G.bills.concat(G.done).some(b=>b.sp.id==0&&!b.req&&(b.qn||0)>=d.q-1&&(b.p||[]).some(p=>(p.k||p.area)==d.iss||(d.iss=="hou"&&["housing","rentcap","reg"].includes(p.t))||(d.iss=="wel"&&["mw","credit","program","exempt"].includes(p.t)))&&(b.hist||[]).some(e=>/markup|passage|law/.test(e.ev)));
-  const c=G.con.find(x=>x.id==d.cid);if(hit){closeDeal(d,true);if(c)c.mood+=1.5}else if(G.n.q>=d.due){closeDeal(d,false,"no bill on the issue reached markup in time");if(c)c.mood-=2}}
+  const hit=G.bills.concat(G.done).some(b=>pledgeHit(d,b));
+  const c=G.con.find(x=>x.id==d.cid);if(hit){closeDeal(d,true);if(c)c.mood+=1.5}else if(G.n.q>=d.due){closeDeal(d,false,"no qualifying bill on the issue won committee approval, passed a chamber or became law in time");if(c)c.mood-=2}}
  // A promise that needed a recorded vote cannot be judged after the bill leaves the docket without one. "void" says that;
  // it used to drop the promise silently, and an archived bill voided live promises it had nothing to do with.
  for(const d of G.dl)if(d.st=="open"&&d.bill){const b=G.bills.find(x=>x.id==d.bill);if(!b&&(G.done.some(x=>x.id==d.bill)||G.arch.some(x=>x.id==d.bill))){d.st="void";d.end=G.n.q;d.why=d.why||"The bill was decided without the recorded vote this promise needed, so it could not be kept or broken."}}}
