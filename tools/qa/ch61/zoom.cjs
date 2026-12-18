@@ -1,6 +1,6 @@
 "use strict";
 // CH61 actual Chromium browser page zoom (chrome.tabs.setZoom via local MV3 helper, headed Chromium).
-// Screens: People A (CH57), Elections A (CH56), Office A (CH56), Press CH58 on; 1440x900 at 150% and 200%.
+// Screens: People A/B (CH57), Elections A/B (CH56), Office A/C (CH56), Nation default, Press CH58 on; 1440x900 at 150% and 200%.
 // Usage: NODE_PATH=<node_modules with playwright> node tools/qa/ch61/zoom.cjs
 const fs = require("fs"), os = require("os"), path = require("path"), { pathToFileURL } = require("url");
 const { chromium } = require("playwright");
@@ -9,7 +9,10 @@ const GAME = path.join(ROOT, "dist", "ChamberV84Consolidated", "Game");
 const OUT = path.join(ROOT, "docs", "ch61");
 const DENSE = `newGame({st:"OH",pt:"D",sd:5,ix:-40,se:"comp",nm:"Dana Whitfield",age:36,bg:"teacher",pri:["edu","hlt"],start:"office"});G.intro=0;G.inbox=[];for(let i=0;i<13;i++)tick(1);G.en=null;G.off=1;syncSeat();setExec("gov",G.me);G.cap=4;MN.on=0;PRO=null;render();`;
 const CASES = [
-  ["People-A", "?ch57=A", "People"], ["Elections-A", "?elx=1", "Elections"], ["Office-A", "?ofx=1", "Office"], ["Press-CH58", "?ch58=on", "News"]
+  ["People-A", "?ch57=A", "People"], ["People-B", "?ch57=B", "People"],
+  ["Elections-A", "?elx=1", "Elections"], ["Elections-B", "?elx=2", "Elections"],
+  ["Office-A", "?ofx=1", "Office"], ["Office-C", "?ofx=3", "Office"],
+  ["Nation-default", "", "State"], ["Press-CH58", "?ch58=on", "News"]
 ];
 (async () => {
   const work = fs.mkdtempSync(path.join(os.tmpdir(), "republic-ch61-zoom-"));

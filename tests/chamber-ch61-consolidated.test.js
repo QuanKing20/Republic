@@ -125,11 +125,14 @@ test("CH61 package metadata records one extraction ZIP, checksum and internal-on
   assert.match(p.sha256, /^[0-9a-f]{64}$/);
   assert.ok(p.bytes > 1000000); assert.ok(p.entries > 500);
   assert.equal(p.badFiles, 0); assert.equal(p.verifiedExtractionFiles, p.files);
+  assert.equal(p.sha256, "ed80b0a65a6678c987531e4ff96be0c5a46eafa93eeddef71958bf47cead3aef");
+  assert.equal(p.bytes, 16526391); assert.equal(p.entries, 707); assert.equal(p.files, 704);
   assert.ok(p.contains.some(x => /INTERNAL-COMPARISON-NOT-FOR-RELEASE/.test(x)));
   const r = fs.readFileSync(path.join(ROOT, "tools/qa/ch61/PACKAGE-README.txt"), "utf8");
   assert.match(r, /INTERNAL COMPARISON PACKAGE — NOT AN APPROVED RELEASE/);
   assert.match(r, /Freebuff 1 authored CH57 and does not certify its own artwork/);
   assert.match(r, /45% initials coverage in People is unresolved/);
+  assert.match(r, /CH61-R1 corrective overlay/);
 });
 
 test("CH61 audit evidence records all tabs, four sizes, sparse/dense/citizen, journeys, parity and axe", () => {
@@ -151,4 +154,65 @@ test("CH61 audit evidence records all tabs, four sizes, sparse/dense/citizen, jo
   assert.ok(files.some(c => c.name === "ch57-A-sparse-people-1440x900") && files.some(c => c.name === "ch57-B-citizen-people-1440x900"));
   assert.ok(files.some(c => c.name === "ch56elx-3-dense-ballot-2560x1600") && files.some(c => c.name === "ch56ofx-2-dense-office-1280x720"));
   for (const s of ["contact-tabs-1440.jpg", "contact-variants-1440.jpg", "contact-sizes.jpg", "contact-states-sparse-citizen.jpg", "contact-ch58-creator.jpg"]) assert.equal(fs.existsSync(path.join(ROOT, "docs/ch61", s)), true, s);
+});
+
+test("CH61-R1 corrective overlay is scoped, default-off, view-only and recorded in the manifest", () => {
+  const css = lf("tools/qa/ch61/r1.css"), js = lf("tools/qa/ch61/r1.js");
+  assert.match(css, /html \.view \.rkv \.rk-switch button/);
+  assert.match(css, /html \.view \.dkv \.dk-switch button/);
+  assert.match(css, /html \.view \.dkv \.dk-q/);
+  assert.match(css, /html\[data-ch57="A"\] \.view\[data-screen="People"\] > header\.scene/);
+  assert.match(css, /height: auto !important/);
+  assert.match(css, /\.rk-ballot h2 \{ color: var\(--pi\) !important; \}/);
+  const code = js.replace(/\/\/[^\n]*/g, "");
+  assert.doesNotMatch(code, /Math\.random|localStorage|rnd\(|G\.[A-Za-z]+\s*=/);
+  assert.match(js, /let compact = false/);
+  assert.match(js, /const PER = 24/);
+  assert.match(js, /data-ch61-compact-toggle/);
+  for (const f of ["src/ch61-r1.css", "src/ch61-r1.js"]) assert.equal(fs.existsSync(path.join(ROOT, f)), false, "production must not contain CH61-R1 overlay " + f);
+  const index = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  assert.doesNotMatch(index, /ch61-r1/);
+  const build = fs.readFileSync(path.join(ROOT, "tools/qa/ch61/build.js"), "utf8");
+  for (const s of ["CH61-R1 Elections switch type=button", "CH61-R1 Office Original aria-pressed", "CH61-R1 Nation metric accessible name", "src/ch61-r1.css", "src/ch61-r1.js"]) assert.ok(build.includes(s), "R1 build hook missing: " + s);
+  const m = JSON.parse(fs.readFileSync(path.join(ROOT, "docs/ch61/manifest.json"), "utf8"));
+  assert.equal(m.schema, "republic-ch61-consolidated-comparison/1");
+  assert.equal(m.ch61R1.files["src/ch61-r1.css"].sha256, sha(read("tools/qa/ch61/r1.css")));
+  assert.equal(m.ch61R1.files["src/ch61-r1.js"].sha256, sha(read("tools/qa/ch61/r1.js")));
+  assert.ok(m.ch61R1.corrections.some(c => c.id === "ch56-switch"));
+  assert.ok(m.ch61R1.corrections.some(c => c.id === "ch56-contrast"));
+  assert.ok(m.ch61R1.corrections.some(c => c.id === "people-header-clip"));
+  assert.ok(m.ch61R1.corrections.some(c => c.id === "nation-map-a11y"));
+  assert.ok(m.ch61R1.corrections.some(c => c.id === "people-compact"));
+  assert.equal(m.files["src/ch61-r1.css"], sha(read("tools/qa/ch61/r1.css")));
+  assert.equal(m.files["src/ch61-r1.js"], sha(read("tools/qa/ch61/r1.js")));
+});
+
+test("CH61-R1 checks record passing contrast states, axe, keyboard, compact paging, geometry, zoom and save parity", () => {
+  const r = JSON.parse(fs.readFileSync(path.join(ROOT, "docs/ch61/r1-checks.json"), "utf8"));
+  assert.equal(r.pass, true);
+  assert.equal(r.contrast.failures.length, 0);
+  assert.equal(r.contrast.rows.length, 36);
+  assert.equal(r.axe.failures.length, 0);
+  assert.ok(r.axe.rows.length >= 40);
+  assert.equal(r.geometry.failures.length, 0);
+  assert.equal(r.geometry.rows.length, 84);
+  assert.equal(r.keyboard.pass, true);
+  assert.equal(r.compact.pass, true);
+  assert.equal(r.compact.facesStable, true);
+  assert.equal(r.compact.duplicatePortraits, 0);
+  assert.equal(r.compact.saveRoundtrip.stateEqual, true);
+  assert.equal(r.compact.baseSaveLoadsInCandidate.exactState, true);
+  const themes = new Set(r.contrast.rows.map(x => x.theme));
+  for (const t of ["original", "foundation", "chamber-a", "chamber-b"]) assert.ok(themes.has(t), "theme missing: " + t);
+  const z = JSON.parse(fs.readFileSync(path.join(ROOT, "docs/ch61/zoom.json"), "utf8"));
+  assert.equal(z.rows.length, 16); assert.equal(z.failures, 0); assert.equal(z.errors.length, 0);
+  for (const s of ["People-A", "People-B", "Elections-A", "Elections-B", "Office-A", "Office-C", "Nation-default"]) assert.ok(z.rows.some(x => x.screen === s && x.zoom === 2), "zoom screen missing: " + s);
+  const sh = JSON.parse(fs.readFileSync(path.join(ROOT, "docs/ch61/r1-shots.json"), "utf8"));
+  assert.equal(sh.rows.length, 8); assert.equal(fs.existsSync(path.join(ROOT, "docs/ch61", sh.sheet)), true);
+  for (const row of sh.rows) assert.equal(fs.existsSync(path.join(ROOT, "docs/ch61", row.file)), true, row.file);
+  const a = JSON.parse(fs.readFileSync(path.join(ROOT, "docs/ch61/audit.json"), "utf8"));
+  assert.equal(a.overview.axeTabViolations.length, 0, "default tab axe violations remain");
+  assert.equal(a.overview.axeVariantViolations.length, 0, "variant axe violations remain");
+  assert.equal(a.overview.parityFailures, 0);
+  assert.equal(a.overview.pageErrors, 0);
 });

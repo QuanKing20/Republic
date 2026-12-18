@@ -87,7 +87,8 @@ const manifest = {
   },
   layers: {},
   conflicts: [],
-  controls: {}
+  controls: {},
+  ch61R1: { task: "CH61-R1 integrated compatibility and usability blockers (same branch/PR #349)", files: {}, patches: [], corrections: [] }
 };
 
 // 1) CH56: copy pinned overlay sources and apply adapted, single-match patches to the COPY only.
@@ -95,6 +96,21 @@ const ch56 = manifest.layers.ch56 = { overlays: [], patches: [], adaptation: "CH
 const ch56Dst = p => path.join(GAME, p);
 for (const [src, dst] of [["raceview.js", "src/raceview.js"], ["deskview.js", "src/deskview.js"], ["ch56.css", "src/ch56.css"]]) {
   ch56.overlays.push({ file: dst, ...copyVerified(CH56, src, ch56Dst(dst), "ch56") });
+}
+// CH61-R1: explicit switch semantics in the COPY only (type=button, aria-pressed on Original). Source pins stay frozen.
+{
+  let race = fs.readFileSync(path.join(GAME, "src", "raceview.js"), "utf8").replace(/\r\n/g, "\n");
+  race = patchOnce(race, "raceview.js", '<button class="${i===v?"on":""}" aria-pressed="${i===v}" onclick="stSet(\'elx\',${i})">', '<button type="button" class="${i===v?"on":""}" aria-pressed="${i===v}" onclick="stSet(\'elx\',${i})">', "CH61-R1 Elections switch type=button");
+  race = patchOnce(race, "raceview.js", '<button onclick="stSet(\'elx\',0)" data-t="Return to the shipped Elections screen">Original</button>', '<button type="button" aria-pressed="false" onclick="stSet(\'elx\',0)" data-t="Return to the shipped Elections screen">Original</button>', "CH61-R1 Elections Original aria-pressed");
+  fs.writeFileSync(path.join(GAME, "src", "raceview.js"), race);
+  let desk = fs.readFileSync(path.join(GAME, "src", "deskview.js"), "utf8").replace(/\r\n/g, "\n");
+  desk = patchOnce(desk, "deskview.js", '<button class="${i===v?"on":""}" aria-pressed="${i===v}" onclick="stSet(\'ofx\',${i})">', '<button type="button" class="${i===v?"on":""}" aria-pressed="${i===v}" onclick="stSet(\'ofx\',${i})">', "CH61-R1 Office switch type=button");
+  desk = patchOnce(desk, "deskview.js", '<button onclick="stSet(\'ofx\',0)" data-t="Return to the shipped Office screen">Original</button>', '<button type="button" aria-pressed="false" onclick="stSet(\'ofx\',0)" data-t="Return to the shipped Office screen">Original</button>', "CH61-R1 Office Original aria-pressed");
+  fs.writeFileSync(path.join(GAME, "src", "deskview.js"), desk);
+  manifest.ch61R1.patches.push({ file: "src/raceview.js", change: "switch buttons get type=button; Original gets aria-pressed=false (selected variant already has aria-pressed=true)" });
+  manifest.ch61R1.patches.push({ file: "src/deskview.js", change: "switch buttons get type=button; Original gets aria-pressed=false (selected variant already has aria-pressed=true)" });
+  manifest.ch61R1.corrections.push({ id: "ch56-switch", issue: "P1 active variant visually indistinguishable and Original missing aria-pressed", fix: "CH61-R1 CSS gives selected (gold fill + ring) and unselected (dark outline) distinct states with hover/focus/disabled; markup records aria-pressed on all four buttons" });
+  manifest.ch61R1.corrections.push({ id: "ch56-contrast", issue: "P1 washed-out Office A/C and Elections B contrast under foundation theme", fix: "CH61-R1 CSS overrides the global brass button fill for Office queue rows, power cards and ballot heading, with readable hover/focus/disabled states" });
 }
 let idx = fs.readFileSync(path.join(GAME, "index.html"), "utf8").replace(/\r\n/g, "\n");
 const anchors = {
@@ -116,8 +132,17 @@ ch56.patches.push({ file: "src/menu.js", change: "ST defaults add elx/ofx; two e
 let ui = fs.readFileSync(path.join(GAME, "src", "ui.js"), "utf8").replace(/\r\n/g, "\n");
 ui = patchOnce(ui, "ui.js", "V={Office:vOf,", "dk_=f=>typeof dkPick===\"function\"?dkPick(f):f,rk_=f=>typeof rkPick===\"function\"?rkPick(f):f,V={Office:dk_(vOf),", "CH56 Office dispatch");
 ui = patchOnce(ui, "ui.js", "Elections:vE,", "Elections:rk_(vE),", "CH56 Elections dispatch");
+// CH61-R1 explicitly recorded default-off accessibility repair: the Nation metric buttons showed visible text
+// that was not included in their aria-label. Let the visible text be the accessible name (aria-pressed stays).
+{
+  const findMetric = 'aria-pressed="${k[0]==kk[0]}" aria-label="${esc(k[1])}: ${esc(k[2])}. ${k[0]==kk[0]?"Showing trend":"View trend"}"';
+  const keepMetric = 'aria-pressed="${k[0]==kk[0]}"';
+  ui = patchOnce(ui, "ui.js", findMetric, keepMetric, "CH61-R1 Nation metric accessible name");
+}
 fs.writeFileSync(path.join(GAME, "src", "ui.js"), ui);
 ch56.patches.push({ file: "src/ui.js", change: "dispatch Office through dkPick and Elections through rkPick; identity functions when off" });
+manifest.ch61R1.patches.push({ file: "src/ui.js", change: "default-off accessibility repair: Nation metric button accessible name now comes from its visible text (fixes label-content-name-mismatch); no visual change" });
+manifest.ch61R1.corrections.push({ id: "nation-map-a11y", issue: "inherited label-content-name-mismatch on two Nation condition metric buttons", fix: "removed the conflicting aria-label in the copy so the visible text is the accessible name; aria-pressed retained; screenshots/text unchanged" });
 // Explicit precedence: V8.4.1's own Elections preview (CH19/CH26 A-E, default dusk = C) short-circuits V[tab].
 // When a CH56 Elections variant is explicitly chosen (ST.elx > 0), it must take the Elections screen; when elx=0
 // (default) the inherited V8.4.1 preview Elections choice renders unchanged. Disclosed as a controlled interaction.
@@ -153,9 +178,17 @@ for (const e of cat.added) {
     ch57.assets["assets/portraits/" + name] = copyVerified(CH57, "portraits/" + name, path.join(GAME, "assets", "portraits", name), "ch57asset").sha256;
   }
 }
-idx = idx.replace("</head>", '<link rel="stylesheet" href="src/chamber-ch57-people.css">\n</head>');
-idx = idx.replace(anchors.ch58js, anchors.ch58js + '\n<script src="src/chamber-ch57-catalog.js"></script>\n<script src="src/chamber-ch57-people.js"></script>');
-ch57.patches = [{ file: "index.html", change: "load ch57 People CSS last and catalog + People script after CH58, before main.js" }];
+// CH61-R1 corrective overlay files (new in this package; source pins unchanged).
+for (const [src, dst] of [["r1.css", "src/ch61-r1.css"], ["r1.js", "src/ch61-r1.js"]]) {
+  const data = fs.readFileSync(path.join(SRC, src));
+  fs.writeFileSync(path.join(GAME, dst), data);
+  manifest.ch61R1.files[dst] = { sha256: sha(data), bytes: data.length };
+}
+idx = idx.replace("</head>", '<link rel="stylesheet" href="src/chamber-ch57-people.css">\n<link rel="stylesheet" href="src/ch61-r1.css">\n</head>');
+idx = idx.replace(anchors.ch58js, anchors.ch58js + '\n<script src="src/chamber-ch57-catalog.js"></script>\n<script src="src/chamber-ch57-people.js"></script>\n<script src="src/ch61-r1.js"></script>');
+ch57.patches = [{ file: "index.html", change: "load ch57 People CSS last and catalog + People script after CH58, before main.js; CH61-R1 CSS and JS load after CH57" }];
+manifest.ch61R1.corrections.push({ id: "people-header-clip", issue: "P1 CH57 People B subtitle clipped/occluded by directory panel; A/C fixed-height headers risked the same at wraps or zoom", fix: "CH61-R1 CSS sets content-aware auto height with 72px/96px minimum for all three People heroes and wraps the heading row" });
+manifest.ch61R1.corrections.push({ id: "people-compact", issue: "P2 People A roster is 8797px tall in dense 1440 and hard to scan", fix: "CH61-R1 adds an optional Compact · 24 per page view in People A, default Show all. It only hides card boxes visually; all people, stable portrait allocation, search/filter/dossiers, initials counts and saves are unchanged. No game state or storage is written." });
 
 // 3) CH58 and CH51 inherited layers must be present and unchanged in the copy.
 manifest.layers.ch51 = { pin: CH51, checks: [] };
@@ -193,7 +226,7 @@ manifest.controls = {
 manifest.provenanceMethod = "Frozen overlay copies under tools/qa/ch61 are hash-verified against the exact git blobs of their source pins at build time; base dist/ChamberV84Consolidated is copied from dist/ChamberV842 (V8.4.1 + CH58).";
 fs.writeFileSync(path.join(GAME, "index.html"), idx);
 manifest.files = {};
-for (const f of ["index.html", "src/menu.js", "src/ui.js", "src/elections.js", "src/raceview.js", "src/deskview.js", "src/ch56.css", "src/chamber-ch57-catalog.js", "src/chamber-ch57-people.js", "src/chamber-ch57-people.css"]) {
+for (const f of ["index.html", "src/menu.js", "src/ui.js", "src/elections.js", "src/raceview.js", "src/deskview.js", "src/ch56.css", "src/chamber-ch57-catalog.js", "src/chamber-ch57-people.js", "src/chamber-ch57-people.css", "src/ch61-r1.css", "src/ch61-r1.js"]) {
   manifest.files[f] = shaFile(path.join(GAME, f));
 }
 manifest.frozenBaseV842 = { files: "copied from dist/ChamberV842 (V8.4.1 built from pin 4be6ae7b + CH58 a78f29c4)", indexSha256BeforeCh61: sha(fs.readFileSync(path.join(V842, "Game", "index.html"))) };
@@ -205,5 +238,5 @@ if (t.includes('aria-label="CH61 internal comparison"')) fail("START HERE alread
 if (t.includes("</main>")) t = t.replace("</main>", note + "</main>"); else t = t.replace("</body>", note + "</body>");
 fs.writeFileSync(start, t);
 fs.writeFileSync(path.join(DEST, "CH61-MANIFEST.json"), JSON.stringify(manifest, null, 2) + "\n");
-fs.writeFileSync(path.join(DEST, "INTERNAL-COMPARISON-NOT-FOR-RELEASE.txt"), "INTERNAL COMPARISON PACKAGE — NOT AN APPROVED RELEASE\nBranch: freebuff/chamber-integrated-visual-review-1218\nBase: #345 a78f29c4c2ed89e3c5971a58f9f09607d7660eee\nAll overlays default off. See CH61-MANIFEST.json for provenance.\n");
-console.log(JSON.stringify({ built: DEST, layers: { ch51: manifest.layers.ch51.checks.length, ch58: manifest.layers.ch58.checks.length, ch57: Object.keys(manifest.layers.ch57.assets).length, ch56: manifest.layers.ch56.overlays.length }, indexSha256: manifest.files["index.html"], manifest: "CH61-MANIFEST.json" }, null, 2));
+fs.writeFileSync(path.join(DEST, "INTERNAL-COMPARISON-NOT-FOR-RELEASE.txt"), "INTERNAL COMPARISON PACKAGE — NOT AN APPROVED RELEASE\nBranch: freebuff/chamber-integrated-visual-review-1218\nBase: #345 a78f29c4c2ed89e3c5971a58f9f09607d7660eee\nIncludes CH61-R1 corrective overlay (contrast, switch state, clipped headers, Nation accessible names, optional compact People A).\nAll overlays default off. See CH61-MANIFEST.json for provenance.\n");
+console.log(JSON.stringify({ built: DEST, layers: { ch51: manifest.layers.ch51.checks.length, ch58: manifest.layers.ch58.checks.length, ch57: Object.keys(manifest.layers.ch57.assets).length, ch56: manifest.layers.ch56.overlays.length }, ch61R1: Object.keys(manifest.ch61R1.files).length, indexSha256: manifest.files["index.html"], manifest: "CH61-MANIFEST.json" }, null, 2));
