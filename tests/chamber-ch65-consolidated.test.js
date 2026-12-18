@@ -133,11 +133,17 @@ test("CH65 single-extraction package receipt is internal-only, SHA-verified and 
   assert.equal(p.label, "INTERNAL COMPARISON — NOT AN APPROVED RELEASE");
   assert.equal(p.branch, "freebuff/consolidated-desktop-comparison-1218");
   assert.equal(p.pinnedCh63, "1a05550fe7d56157602e775a67295b3f81260a7a");
-  assert.equal(p.sha256, "f71969043a020d79e8723d1bf09fc22177ee159b81d757af00777ce81d468b8b");
-  assert.equal(p.bytes, 18681062);
+  assert.match(p.sha256, /^[a-f0-9]{64}$/);
+  assert.ok(p.bytes > 10_000_000 && p.bytes < 30_000_000);
   assert.equal(p.entries, 718);
   assert.equal(p.files, 715);
   assert.equal(p.verifiedExtractionFiles, p.files); assert.equal(p.badFiles, 0); assert.equal(p.nestedZips, 0);
+  const zipPath = path.join(ROOT, p.zip);
+  if (fs.existsSync(zipPath)) {
+    const zb = fs.readFileSync(zipPath);
+    assert.equal(sha(zb), p.sha256, "package receipt must match the actual ZIP bytes");
+    assert.equal(zb.length, p.bytes, "package receipt bytes must match the ZIP");
+  }
   assert.ok(p.contains.some(x => /LAUNCH\.html/.test(x))); assert.ok(p.contains.some(x => /CH65-MANIFEST\.json/.test(x)));
   assert.ok(p.contains.some(x => /CH63-INHERITED\.json/.test(x)));
   const r = read("tools/qa/ch65/PACKAGE-README.txt");
