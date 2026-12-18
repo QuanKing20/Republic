@@ -48,5 +48,5 @@ $res = [ordered]@{
   peakAtMs = $peakAtMs
   peakProcessNames = $peakNames
 }
-$res | ConvertTo-Json -Depth 5 | Set-Content -Path $Result -Encoding utf8
+[System.IO.File]::WriteAllText([System.IO.Path]::GetFullPath($Result), ($res | ConvertTo-Json -Depth 5) + [Environment]::NewLine, (New-Object System.Text.UTF8Encoding($false)))
 Write-Output ("exit=" + $proc.ExitCode + " peakMiB=" + $res.peakWorkingSetMiB + " samples=" + $samples + " elapsedMs=" + $res.elapsedMs)
