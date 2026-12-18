@@ -1,0 +1,591 @@
+{
+ "schema": "republic-ch71-pin-blobs/1",
+ "note": "Pinned blobs read by the CH65->CH68->CH71 build chain (recorded from GIT_TRACE on a clean build; used only for fail-closed preflight acquisition).",
+ "blobs": [
+  {
+   "commit": "12e991719b05b218d92ed6592dfe80b1caf5f23f",
+   "path": "tools/qa/comparison-ch42/ch42.css",
+   "gitBlob": "ffed65215fe12ebee01eab2758ca51baaf4959f3"
+  },
+  {
+   "commit": "12e991719b05b218d92ed6592dfe80b1caf5f23f",
+   "path": "tools/qa/comparison-ch42/ch42.js",
+   "gitBlob": "843096882a7dbb676184ad3bc2bf89cb72311b16"
+  },
+  {
+   "commit": "12e991719b05b218d92ed6592dfe80b1caf5f23f",
+   "path": "tools/qa/comparison-ch42/info.css",
+   "gitBlob": "ec4b11ce1ea53833e38f1f4b45b9db9d4c85e7a2"
+  },
+  {
+   "commit": "19a50c7c9c4f1849e65e666b36108f87f7e4c0a3",
+   "path": "tools/qa/comparison-v8_4_6/chamber-ch70.css",
+   "gitBlob": "42527f422d32d13f557177aaefd946714bfeecfb"
+  },
+  {
+   "commit": "19a50c7c9c4f1849e65e666b36108f87f7e4c0a3",
+   "path": "tools/qa/comparison-v8_4_6/chamber-ch70.js",
+   "gitBlob": "ee0541f16a4cfd0ad6f299f8ecb38087e1b3eb47"
+  },
+  {
+   "commit": "1c0d01e1789a5eb2562f35c735d6646f57ecf005",
+   "path": "comparison/ch56/ch56.css",
+   "gitBlob": "01fd07e3958ada342030df17fdec5943b80759c6"
+  },
+  {
+   "commit": "1c0d01e1789a5eb2562f35c735d6646f57ecf005",
+   "path": "comparison/ch56/deskview.js",
+   "gitBlob": "5f7f2426df4511d53b87a3c689e630619d1fc959"
+  },
+  {
+   "commit": "1c0d01e1789a5eb2562f35c735d6646f57ecf005",
+   "path": "comparison/ch56/raceview.js",
+   "gitBlob": "0e768cafc576d34647747b0ac400fe50a78168ed"
+  },
+  {
+   "commit": "4be6ae7b6ee295b6a850dc3d3d3dc9652393edfa",
+   "path": "tools/qa/comparison-v8_4_1/chamber-v84-a11y.js",
+   "gitBlob": "8cfb0b5e9e61c9a1f43aaad30ed186b45ffdb781"
+  },
+  {
+   "commit": "529e9109adaa7ffd057e1694889d9330bdd1f69c",
+   "path": "chamber/chamber.css",
+   "gitBlob": "7ca953ef2f2e8c117fd9c73c7d1f454da8a34144"
+  },
+  {
+   "commit": "529e9109adaa7ffd057e1694889d9330bdd1f69c",
+   "path": "chamber/chamber.js",
+   "gitBlob": "62eaabc625a96d2a640b759fc3e49a1bf16a297f"
+  },
+  {
+   "commit": "529e9109adaa7ffd057e1694889d9330bdd1f69c",
+   "path": "chamber/index.html",
+   "gitBlob": "65d6ce287e9078428a1ed123907a33e5601305d6"
+  },
+  {
+   "commit": "529e9109adaa7ffd057e1694889d9330bdd1f69c",
+   "path": "docs/chamber-01/README.md",
+   "gitBlob": "b3ac297fa281695428c8208968ccd9984d5af7f9"
+  },
+  {
+   "commit": "54a32f6c80e8f57573a4ba5810e571878ca22ff5",
+   "path": "tools/qa/comparison-v8_4_5/chamber-ch67.css",
+   "gitBlob": "59594f7bdfd81b84963b70505f1831091bbdd8b7"
+  },
+  {
+   "commit": "54a32f6c80e8f57573a4ba5810e571878ca22ff5",
+   "path": "tools/qa/comparison-v8_4_5/chamber-ch67.js",
+   "gitBlob": "a3191a8483aa58e21d937b4630cbf87756a0ce7f"
+  },
+  {
+   "commit": "5b492b051a0186652116c2f6241fb549647ca990",
+   "path": "tools/qa/comparison-ch40/ch40.css",
+   "gitBlob": "7f7e75281844df5834d8f585352db8e4d54fa312"
+  },
+  {
+   "commit": "5b492b051a0186652116c2f6241fb549647ca990",
+   "path": "tools/qa/comparison-ch40/ch40.js",
+   "gitBlob": "7fe5039b31ddfc9147d64aabb8d05c365518c5ed"
+  },
+  {
+   "commit": "7329462a4ae9f49b53a0fddbab5cd71c6bc6f83a",
+   "path": "tools/qa/comparison-v8/chamber-office-national.css",
+   "gitBlob": "cd0bce41f575679b5d64921d6681357894346e43"
+  },
+  {
+   "commit": "7329462a4ae9f49b53a0fddbab5cd71c6bc6f83a",
+   "path": "tools/qa/comparison-v8/chamber-office-national.js",
+   "gitBlob": "4943e9f9ed6624acdcc21af8bb75343267ed7106"
+  },
+  {
+   "commit": "79e732ca06a77dc5ec2020216ad8f72ecd5db10e",
+   "path": "tests/courts-judicial-classification.test.js",
+   "gitBlob": "e2603bf2d6d05524d590128a2293fa8fc65854c8"
+  },
+  {
+   "commit": "79e732ca06a77dc5ec2020216ad8f72ecd5db10e",
+   "path": "tests/desktop-security-closure.test.js",
+   "gitBlob": "b39659472ae2c41ed37825aeff06b1c447737be2"
+  },
+  {
+   "commit": "79e732ca06a77dc5ec2020216ad8f72ecd5db10e",
+   "path": "tools/qa/save/old-save.js",
+   "gitBlob": "2eef1a06e121f6b41f0c69d7288fae6e5f06a495"
+  },
+  {
+   "commit": "7b9081342c17b983a06c089bed1fee769e2ca600",
+   "path": "src/exgov.css",
+   "gitBlob": "3fc510bfa3689b1987746bf0bc24dd55ce0e6ca6"
+  },
+  {
+   "commit": "7b9081342c17b983a06c089bed1fee769e2ca600",
+   "path": "src/exgov.js",
+   "gitBlob": "7c175f49a99a6a7b57c13dfdb466a33ec169613d"
+  },
+  {
+   "commit": "839fbfa1567f5dee7275219ed57f3c6d14489b67",
+   "path": "tools/qa/chamber-art-coherence/chamber-art.css",
+   "gitBlob": "af4a4e2683f3c8651bc6b05e188df407670dd6fe"
+  },
+  {
+   "commit": "839fbfa1567f5dee7275219ed57f3c6d14489b67",
+   "path": "tools/qa/chamber-art-coherence/chamber-art.js",
+   "gitBlob": "03fcaa6caa93ad9b34fdcd2eb339f63b7dc49780"
+  },
+  {
+   "commit": "86cba824b1a40a801fd003c285edb5bb4aa4e2c1",
+   "path": "tools/qa/chamber-institutional-refinement/chamber-institutional.css",
+   "gitBlob": "3d5c81e5166815d900b50865a1038ef497d86896"
+  },
+  {
+   "commit": "86cba824b1a40a801fd003c285edb5bb4aa4e2c1",
+   "path": "tools/qa/chamber-institutional-refinement/chamber-institutional.js",
+   "gitBlob": "338b834c14522b5c4968a0292a3743c2fbf75a3b"
+  },
+  {
+   "commit": "9c2b61e0a7c558863b8dfaa62545a84e3a303156",
+   "path": "assets/scenes/legislative-chamber.webp",
+   "gitBlob": "2e3d23496cb73a91fa13420d8c11dfa72e5038e9"
+  },
+  {
+   "commit": "9c2b61e0a7c558863b8dfaa62545a84e3a303156",
+   "path": "tools/qa/opening/opening.css",
+   "gitBlob": "7c504397719bb983d58bb405831a9680eca0f89d"
+  },
+  {
+   "commit": "9c2b61e0a7c558863b8dfaa62545a84e3a303156",
+   "path": "tools/qa/opening/opening.js",
+   "gitBlob": "afe8667b55a0e575a93dbaa2cf9b765c8457366c"
+  },
+  {
+   "commit": "a78f29c4c2ed89e3c5971a58f9f09607d7660eee",
+   "path": "assets/portraits/index.js",
+   "gitBlob": "b5e5644bc160a566507ff4a023098c6ec392d836"
+  },
+  {
+   "commit": "a78f29c4c2ed89e3c5971a58f9f09607d7660eee",
+   "path": "index.html",
+   "gitBlob": "e1bdbc41b7ff2d5eebb31164bd7e9ff73b3da6f5"
+  },
+  {
+   "commit": "a78f29c4c2ed89e3c5971a58f9f09607d7660eee",
+   "path": "src/menu.js",
+   "gitBlob": "c2f7475b81081a624fa9f2bc90b1ecff3d21db62"
+  },
+  {
+   "commit": "a78f29c4c2ed89e3c5971a58f9f09607d7660eee",
+   "path": "src/screens.js",
+   "gitBlob": "d589777379c81e39f206f773bd8db9aa3818bc75"
+  },
+  {
+   "commit": "a78f29c4c2ed89e3c5971a58f9f09607d7660eee",
+   "path": "src/ui.js",
+   "gitBlob": "17c95b1bacec7ca0dd156cc3f4a5d55d9160816d"
+  },
+  {
+   "commit": "a78f29c4c2ed89e3c5971a58f9f09607d7660eee",
+   "path": "tools/qa/comparison-v8_4_2/chamber-ch58.css",
+   "gitBlob": "09ecbfb79f4a5c5f56bdeb413a579f161e256faf"
+  },
+  {
+   "commit": "a78f29c4c2ed89e3c5971a58f9f09607d7660eee",
+   "path": "tools/qa/comparison-v8_4_2/chamber-ch58.js",
+   "gitBlob": "022f7c479b1cb031edd0fd5d6949f99eb6a9244a"
+  },
+  {
+   "commit": "b24a51ba4a0dc5ec372cd41e6d6800541801fc90",
+   "path": "index.html",
+   "gitBlob": "579c9626ebd3516aee64020eaf46ea801f803024"
+  },
+  {
+   "commit": "b24a51ba4a0dc5ec372cd41e6d6800541801fc90",
+   "path": "src/legislature.css",
+   "gitBlob": "fd911ef58b06899edca9ad4d2b78535004f94189"
+  },
+  {
+   "commit": "b24a51ba4a0dc5ec372cd41e6d6800541801fc90",
+   "path": "src/legislature.js",
+   "gitBlob": "5dae55213a22f8c0d6c09a519c1f909ca5316d05"
+  },
+  {
+   "commit": "b488f1a9bb71e36896d1a9832631f3ab3c63ddbf",
+   "path": "chamber/sl.css",
+   "gitBlob": "3674ca961f0eab415343e7233fa774a9d8eadf50"
+  },
+  {
+   "commit": "ba6473c41dc57a84904906a55f5de712b47a2c97",
+   "path": "tools/qa/ch52/ch52.css",
+   "gitBlob": "731b7e7b6947eaa7882ccbe34b7d6f0136c8a613"
+  },
+  {
+   "commit": "ba6473c41dc57a84904906a55f5de712b47a2c97",
+   "path": "tools/qa/ch52/ch52.js",
+   "gitBlob": "a05cfd70f1a7ec9b7d2b84edea52cbe69dd62ba0"
+  },
+  {
+   "commit": "bb75ba218fd497dfd9bb4330200fe9c8b09316b9",
+   "path": "src/career.js",
+   "gitBlob": "541818431d6b8105f8d7ac611419b98d2b400fbc"
+  },
+  {
+   "commit": "bb75ba218fd497dfd9bb4330200fe9c8b09316b9",
+   "path": "src/office.js",
+   "gitBlob": "96f50110d8ea89e87172cfa33e0b2b327558121f"
+  },
+  {
+   "commit": "c0f9bac6d27e95f2192f725cfd7cf8c4e6f2de96",
+   "path": "src/night.css",
+   "gitBlob": "b038c71ce7a7c7b8e41b02d381b0db4a497888f5"
+  },
+  {
+   "commit": "c0f9bac6d27e95f2192f725cfd7cf8c4e6f2de96",
+   "path": "src/nightview.js",
+   "gitBlob": "8bafa7a90aa3e2353a7e43b9c988cd59c3a120ad"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/catalog-v2.json",
+   "gitBlob": "94594598b522afdd9a07a72b84542716309fe658"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/chamber-ch57-people.css",
+   "gitBlob": "dfbb21059229d271801d178af3d726a67af50e86"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/chamber-ch57-people.js",
+   "gitBlob": "c08f0ff5a9282bb1beb03c591ef2638220a0c39d"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast301a.webp",
+   "gitBlob": "605c4b2219035d192757c639a2346798471180b1"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast301b.webp",
+   "gitBlob": "9d01032ec131fded61487a78445dce320488e828"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast301c.webp",
+   "gitBlob": "9510605223d1d69cef97d60cfc1e392f727e84c6"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast301d.webp",
+   "gitBlob": "a3065f411ddfb88dc112de36fe885cdeb77efdb2"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast301e.webp",
+   "gitBlob": "2695e24b90983870e80041ed80b7e0eeaf77639b"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast302a.webp",
+   "gitBlob": "e877e56362072a0f7c8f1fd6b788fa2dd31c321d"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast302b.webp",
+   "gitBlob": "7612a909790deabdba255f3a7bf002c42a1163cd"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast302c.webp",
+   "gitBlob": "66afedbbcbd9f524226724742c5bbce43ec63b22"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast302d.webp",
+   "gitBlob": "c8aa39b1953b0b838d6a6b617f82f5eb3de5da43"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast302e.webp",
+   "gitBlob": "b76fdd88e4a4d46f3bc82b547d3d4a87f8248b6b"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast303a.webp",
+   "gitBlob": "0e6a81b963702b6afa6f9c6a50b054e7220da5f9"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast303b.webp",
+   "gitBlob": "610838ecb86ee12bf0cdc36421ac7ac1fb57f812"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast303c.webp",
+   "gitBlob": "cc9a69b21ab86caa9b3fff3eca2b985a7012fc7f"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast303d.webp",
+   "gitBlob": "94c1097eefd2507210317d90cc1b1ffc6ba181ee"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast303e.webp",
+   "gitBlob": "f2a7e9b2af0b12bfed75ff418bba8ec3538e185d"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast304a.webp",
+   "gitBlob": "a1f6584b870e43212515c064e16786b9b37202db"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast304b.webp",
+   "gitBlob": "545b6f82ff8f174f110ff2714c63ad8f8e971cec"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast304c.webp",
+   "gitBlob": "70a9ba71ea7d7afed4a1ec5cdbc745a50283bf6e"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast304d.webp",
+   "gitBlob": "a4f5560a452402c6c44125a1e464cec07d7779ff"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast304e.webp",
+   "gitBlob": "c5143e659be3e9ec7919f309064788c4a18e8c3e"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast305a.webp",
+   "gitBlob": "209121eff542e6ca7fc3d223b670f733a37dd440"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast305b.webp",
+   "gitBlob": "95b02510a276f263d895e0bc389657dcdeb9fbd3"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast305c.webp",
+   "gitBlob": "cfebce152d7c8ff8101a80e9796192433cdc233f"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast305d.webp",
+   "gitBlob": "880c9df12d1af8d4ca840455984da2eea4081d02"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast305e.webp",
+   "gitBlob": "18aba49731a94be74e03765068bbc6ba3f36c854"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast306a.webp",
+   "gitBlob": "a30013e9d589e55212034da0fbd1d6f29d76f8f1"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast306b.webp",
+   "gitBlob": "97c741288ecd33199262185f40c70bf5301f7957"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast306c.webp",
+   "gitBlob": "4b5f8f97c9e6f040cde8dff1fdb81ff24f610cfc"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast306d.webp",
+   "gitBlob": "4705f1b24d7cc68a21741c6532f307fa92556d54"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast306e.webp",
+   "gitBlob": "8c8a0d94b0f7919757c4f188e095ab51f9544a93"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast307a.webp",
+   "gitBlob": "495a0e1d83cb20c54176dde42cef4b09a1e98160"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast307b.webp",
+   "gitBlob": "646d7d1aa8f322c2c5e9b08f2a46e8c89cff4e34"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast307c.webp",
+   "gitBlob": "4815f6db1d6d80fffc978b93fc1f58a27b12c628"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast307d.webp",
+   "gitBlob": "a2e0224ddf8d41b97079b7f73f9bc3d6a40839ad"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast307e.webp",
+   "gitBlob": "1d417f654a1b46493d6f69b3ef407a38bc972449"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast308a.webp",
+   "gitBlob": "a6ca61249de221bd951c9402e2b6909414220094"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast308b.webp",
+   "gitBlob": "512859f595a48b7877a0ec790a773b235cbfd2f0"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast308c.webp",
+   "gitBlob": "11dee23998f5f6f60fae4827ca9365a8e542f02f"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast308d.webp",
+   "gitBlob": "aedecb06fe8378928d79ed30d33348eb3eaa6d95"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast308e.webp",
+   "gitBlob": "1127d1dd5035d14008e5a51b16affb91076477a3"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast309a.webp",
+   "gitBlob": "bb331526757658e0a98fe1c0412556fc7e1f2b9c"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast309b.webp",
+   "gitBlob": "d5cfc070c8fd94354bac4a4078ad75b2a69dd466"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast309c.webp",
+   "gitBlob": "d01bf6f8e09b2895e25c1d01f40812553ffbc5ca"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast309d.webp",
+   "gitBlob": "62a6a71190acb24329c65c9f782296b00e7d6ad0"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast309e.webp",
+   "gitBlob": "5ff3dd33cd5f0ec88fbac176ec0175115c716205"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast310a.webp",
+   "gitBlob": "eb068e910394a148dba25218803555bfc04ccdc8"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast310b.webp",
+   "gitBlob": "437828ee66b8158f712724f7626d20ab72d93fe9"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast310c.webp",
+   "gitBlob": "d1f09d7188d55a2813d49fe9d27c765bc34b61c7"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast310d.webp",
+   "gitBlob": "5003efc64eb424c7dfa9b635bbf6c66564748dc0"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast310e.webp",
+   "gitBlob": "85653cd0e1db4a322c09756cee8f92ada4fb501b"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast311a.webp",
+   "gitBlob": "808768655a06e7d886568fcb92ae8fb157c81824"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast311b.webp",
+   "gitBlob": "3bd5716f9f284beddecd44720e3e5d45c580d8a2"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast311c.webp",
+   "gitBlob": "562c4b7a360e825c7ad581940937d9126fbb7533"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast311d.webp",
+   "gitBlob": "f5dfbc9a5fccf1bd45e8266783c1c2b4de76723a"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast311e.webp",
+   "gitBlob": "89502f9e57dabebd07993857f90028986ca619bc"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast312a.webp",
+   "gitBlob": "682df0ad1015c6fc4265e76e511be5a1835406ae"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast312b.webp",
+   "gitBlob": "2d4eb420e861dede0a82408df46673773601edc2"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast312c.webp",
+   "gitBlob": "dc1c504d009acc1a1ae098b31ac3d4f5cd19db32"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast312d.webp",
+   "gitBlob": "94a3321873100504f915994c2c6cae043ec1e8cc"
+  },
+  {
+   "commit": "c2f810becc3d8142402f7413c86572185c69d190",
+   "path": "tools/qa/ch57/portraits/cast312e.webp",
+   "gitBlob": "46c0c837d8a98b8ab36f9a26341d110741322a36"
+  },
+  {
+   "commit": "eed83de2ff525ec22c005cbb52bfbbb640afafc2",
+   "path": "chamber/pj.css",
+   "gitBlob": "14e721e15ab634800a5bab1c26465e04059ae103"
+  },
+  {
+   "commit": "f8247bdd7da41d7ffff87f56fcd5bad0c8c07f1f",
+   "path": "src/elections.css",
+   "gitBlob": "ae7d61785c6c9e68a3ef42cd3ff88f533f2fd686"
+  },
+  {
+   "commit": "f8247bdd7da41d7ffff87f56fcd5bad0c8c07f1f",
+   "path": "src/elections.js",
+   "gitBlob": "49b29cb8aeff768d44d898440c8d6cfd2a8ce76f"
+  },
+  {
+   "commit": "fb858015070153dd48ec737e30707c445f654cdf",
+   "path": "src/proto.css",
+   "gitBlob": "2924066adc90fe511b41466b19920c4a85372ed8"
+  },
+  {
+   "commit": "fe9540c76d124f816c214890d344476cb5b57707",
+   "path": "tools/qa/press-preview/media.css",
+   "gitBlob": "60e5ea50b228fe61659659f88f84dab4bac76db1"
+  },
+  {
+   "commit": "fe9540c76d124f816c214890d344476cb5b57707",
+   "path": "tools/qa/press-preview/media.js",
+   "gitBlob": "8e1c1358d26592570978b2b373f38b8735387f7a"
+  }
+ ]
+}
