@@ -1,0 +1,5793 @@
+{
+  "schema": "republic-ch50-memory-trace/1",
+  "generatedAt": "2026-12-18T03:26:48.922Z",
+  "node": "v26.14.0",
+  "v8": "14.6.202.34-node.58",
+  "platform": "win32",
+  "osRelease": "10.0.26300",
+  "arch": "x64",
+  "case": {
+    "key": "FL",
+    "strategy": "networker",
+    "st": "FL",
+    "pt": "R",
+    "sd": 174,
+    "n": 64,
+    "arm": "bot",
+    "player": "Bot"
+  },
+  "source": {
+    "remember": "src/office.js:10",
+    "prunePool": "src/campaign.js:18"
+  },
+  "rows": [
+    {
+      "phase": "start",
+      "q": 0,
+      "off": 0,
+      "run": "seat",
+      "cash": 0,
+      "cap": 4,
+      "R": -438321243,
+      "camp": null,
+      "mem": 0,
+      "vote": 0,
+      "help": 0,
+      "other": 0,
+      "withMem": 0,
+      "activeMem": 0,
+      "retiredMem": 0,
+      "people": 81,
+      "bills": 5,
+      "done": 0,
+      "arch": 0,
+      "inbox": 0,
+      "openInbox": 0,
+      "laws": 0,
+      "deck": 0,
+      "calls": 0,
+      "prunes": 0,
+      "saveSha": "9c8719aae7e4117338fae53581e86bd0bd9835c4e530432359d3ac4e3fd2bc4c"
+    },
+    {
+      "phase": "q1",
+      "q": 1,
+      "off": 0,
+      "run": "seat",
+      "cash": 18,
+      "cap": 4,
+      "R": 493822309,
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2028,
+        "dead": false
+      },
+      "mem": 0,
+      "vote": 0,
+      "help": 0,
+      "other": 0,
+      "withMem": 0,
+      "activeMem": 0,
+      "retiredMem": 0,
+      "people": 101,
+      "bills": 11,
+      "done": 0,
+      "arch": 0,
+      "inbox": 3,
+      "openInbox": 3,
+      "laws": 0,
+      "deck": 0,
+      "calls": 3,
+      "prunes": 0,
+      "saveSha": "d4134bc5b5fbc7e7417f674ed9779506f3094c59e085f4010251de5dd621ff5e"
+    },
+    {
+      "phase": "q2",
+      "q": 2,
+      "off": 0,
+      "run": "seat",
+      "cash": 48,
+      "cap": 4,
+      "R": -623483240,
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2028,
+        "dead": false
+      },
+      "mem": 1,
+      "vote": 0,
+      "help": 0,
+      "other": 1,
+      "withMem": 1,
+      "activeMem": 1,
+      "retiredMem": 0,
+      "people": 121,
+      "bills": 16,
+      "done": 0,
+      "arch": 0,
+      "inbox": 6,
+      "openInbox": 3,
+      "laws": 0,
+      "deck": 0,
+      "calls": 7,
+      "prunes": 0,
+      "saveSha": "b6d44a2e4a28ebfb4f9871fcc9e0ab84642ef226921144c0b3d51354352f8af8"
+    },
+    {
+      "phase": "q3",
+      "q": 3,
+      "off": 0,
+      "run": "seat",
+      "cash": 8,
+      "cap": 4,
+      "R": -1876247483,
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2028,
+        "dead": false
+      },
+      "mem": 1,
+      "vote": 0,
+      "help": 0,
+      "other": 1,
+      "withMem": 1,
+      "activeMem": 1,
+      "retiredMem": 0,
+      "people": 138,
+      "bills": 21,
+      "done": 0,
+      "arch": 0,
+      "inbox": 10,
+      "openInbox": 4,
+      "laws": 0,
+      "deck": 0,
+      "calls": 9,
+      "prunes": 0,
+      "saveSha": "3ee71d81248c48c870c2ad79377811bfa4c1a2d25c4f3927008aaf583ae9a060"
+    },
+    {
+      "phase": "q4",
+      "q": 4,
+      "off": 0,
+      "run": "seat",
+      "cash": 3,
+      "cap": 4,
+      "R": -1181385322,
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2028,
+        "dead": false
+      },
+      "mem": 1,
+      "vote": 0,
+      "help": 0,
+      "other": 1,
+      "withMem": 1,
+      "activeMem": 1,
+      "retiredMem": 0,
+      "people": 154,
+      "bills": 27,
+      "done": 0,
+      "arch": 0,
+      "inbox": 16,
+      "openInbox": 6,
+      "laws": 0,
+      "deck": 0,
+      "calls": 17,
+      "prunes": 0,
+      "saveSha": "9b8375ac711322d5c71106778f97b18850189a4c1f17fc110346da4e75fa8046"
+    },
+    {
+      "phase": "q5",
+      "q": 5,
+      "off": 0,
+      "run": "seat",
+      "cash": 24.218,
+      "cap": 4,
+      "R": 405322800,
+      "camp": {
+        "k": "seat",
+        "ph": "gen",
+        "yr": 2028,
+        "dead": false
+      },
+      "mem": 1,
+      "vote": 0,
+      "help": 0,
+      "other": 1,
+      "withMem": 1,
+      "activeMem": 1,
+      "retiredMem": 0,
+      "people": 158,
+      "bills": 31,
+      "done": 1,
+      "arch": 0,
+      "inbox": 21,
+      "openInbox": 5,
+      "laws": 0,
+      "deck": 0,
+      "calls": 22,
+      "prunes": 0,
+      "saveSha": "829a1dce27a6cdb451229b311f85736437b1f9386925a49c06bd7a329e3ccef8"
+    },
+    {
+      "phase": "q6",
+      "q": 6,
+      "off": 0,
+      "run": "seat",
+      "cash": 18.218000000000004,
+      "cap": 4,
+      "R": 1510806546,
+      "camp": {
+        "k": "seat",
+        "ph": "gen",
+        "yr": 2028,
+        "dead": false
+      },
+      "mem": 1,
+      "vote": 0,
+      "help": 0,
+      "other": 1,
+      "withMem": 1,
+      "activeMem": 1,
+      "retiredMem": 0,
+      "people": 158,
+      "bills": 35,
+      "done": 2,
+      "arch": 0,
+      "inbox": 25,
+      "openInbox": 4,
+      "laws": 0,
+      "deck": 0,
+      "calls": 26,
+      "prunes": 0,
+      "saveSha": "3859c32783668fe14f7a7e9eaef9b2ecf63f90365d1ddbe9e920fa7fe5b7122f"
+    },
+    {
+      "phase": "q7",
+      "q": 7,
+      "off": 0,
+      "run": "seat",
+      "cash": 0,
+      "cap": 4,
+      "R": 1044924047,
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2030,
+        "dead": false
+      },
+      "mem": 2,
+      "vote": 0,
+      "help": 0,
+      "other": 2,
+      "withMem": 2,
+      "activeMem": 1,
+      "retiredMem": 1,
+      "people": 226,
+      "bills": 40,
+      "done": 3,
+      "arch": 0,
+      "inbox": 30,
+      "openInbox": 5,
+      "laws": 0,
+      "deck": 0,
+      "calls": 34,
+      "prunes": 0,
+      "saveSha": "49da4c3c8becf70e8567892b29241b5d2d818c53071cf0ee17ebad0454b0d978"
+    },
+    {
+      "phase": "q8",
+      "q": 8,
+      "off": 0,
+      "run": "seat",
+      "cash": 21,
+      "cap": 4,
+      "R": -723615275,
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2030,
+        "dead": false
+      },
+      "mem": 2,
+      "vote": 0,
+      "help": 0,
+      "other": 2,
+      "withMem": 2,
+      "activeMem": 1,
+      "retiredMem": 1,
+      "people": 229,
+      "bills": 43,
+      "done": 4,
+      "arch": 0,
+      "inbox": 37,
+      "openInbox": 7,
+      "laws": 0,
+      "deck": 0,
+      "calls": 36,
+      "prunes": 0,
+      "saveSha": "0e96daefb4950403618048079d9c3328a8ceb4a82f4f3cd5cad3dd055aad0451"
+    },
+    {
+      "phase": "q9",
+      "q": 9,
+      "off": 0,
+      "run": "seat",
+      "cash": 48,
+      "cap": 4,
+      "R": 1596751214,
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2030,
+        "dead": false
+      },
+      "mem": 3,
+      "vote": 0,
+      "help": 0,
+      "other": 3,
+      "withMem": 3,
+      "activeMem": 2,
+      "retiredMem": 1,
+      "people": 229,
+      "bills": 42,
+      "done": 8,
+      "arch": 0,
+      "inbox": 40,
+      "openInbox": 3,
+      "laws": 0,
+      "deck": 0,
+      "calls": 64,
+      "prunes": 0,
+      "saveSha": "f1f8602108064f007d71c69de12157b659cc8c1672bdbbd46e3d0a9e6d49fb41"
+    },
+    {
+      "phase": "q10",
+      "q": 10,
+      "off": 0,
+      "run": "seat",
+      "cash": 80,
+      "cap": 4,
+      "R": 1073399835,
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2030,
+        "dead": false
+      },
+      "mem": 4,
+      "vote": 0,
+      "help": 1,
+      "other": 3,
+      "withMem": 4,
+      "activeMem": 3,
+      "retiredMem": 1,
+      "people": 229,
+      "bills": 45,
+      "done": 9,
+      "arch": 0,
+      "inbox": 46,
+      "openInbox": 6,
+      "laws": 0,
+      "deck": 0,
+      "calls": 80,
+      "prunes": 0,
+      "saveSha": "44c7015ef92dc2995caf196c193f85fe24419b66aaf1050d475f2f3507b167aa"
+    },
+    {
+      "phase": "q11",
+      "q": 11,
+      "off": 0,
+      "run": "seat",
+      "cash": 38,
+      "cap": 4,
+      "R": -404823996,
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2030,
+        "dead": false
+      },
+      "mem": 4,
+      "vote": 0,
+      "help": 1,
+      "other": 3,
+      "withMem": 4,
+      "activeMem": 3,
+      "retiredMem": 1,
+      "people": 230,
+      "bills": 43,
+      "done": 14,
+      "arch": 0,
+      "inbox": 53,
+      "openInbox": 7,
+      "laws": 0,
+      "deck": 0,
+      "calls": 89,
+      "prunes": 0,
+      "saveSha": "a87c171145ab5eb7a9684a2db6715bc0cae8af6a830ba84d6f1498ae5427df02"
+    },
+    {
+      "phase": "q12",
+      "q": 12,
+      "off": 0,
+      "run": "seat",
+      "cash": 6,
+      "cap": 4,
+      "R": -1338796960,
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2030,
+        "dead": false
+      },
+      "mem": 6,
+      "vote": 0,
+      "help": 2,
+      "other": 4,
+      "withMem": 4,
+      "activeMem": 5,
+      "retiredMem": 1,
+      "people": 232,
+      "bills": 41,
+      "done": 19,
+      "arch": 0,
+      "inbox": 57,
+      "openInbox": 4,
+      "laws": 0,
+      "deck": 0,
+      "calls": 96,
+      "prunes": 0,
+      "saveSha": "fcda2917536f6723d2e36b2fb4b5b661eee0f9cf3eeedf84260e4a9b2e8f16c5"
+    },
+    {
+      "phase": "q13",
+      "q": 13,
+      "off": 0,
+      "run": "seat",
+      "cash": 24.218,
+      "cap": 4,
+      "R": 1007629226,
+      "camp": {
+        "k": "seat",
+        "ph": "gen",
+        "yr": 2030,
+        "dead": false
+      },
+      "mem": 7,
+      "vote": 0,
+      "help": 2,
+      "other": 5,
+      "withMem": 5,
+      "activeMem": 6,
+      "retiredMem": 1,
+      "people": 232,
+      "bills": 39,
+      "done": 25,
+      "arch": 0,
+      "inbox": 25,
+      "openInbox": 5,
+      "laws": 0,
+      "deck": 0,
+      "calls": 111,
+      "prunes": 0,
+      "saveSha": "6e9af9d1c4972512c92164e4ed58a80a4151e5b2c98acdb12fc4e9de1864e807"
+    },
+    {
+      "phase": "q14",
+      "q": 14,
+      "off": 0,
+      "run": "seat",
+      "cash": 24.218000000000004,
+      "cap": 4,
+      "R": -579993602,
+      "camp": {
+        "k": "seat",
+        "ph": "gen",
+        "yr": 2030,
+        "dead": false
+      },
+      "mem": 7,
+      "vote": 0,
+      "help": 2,
+      "other": 5,
+      "withMem": 5,
+      "activeMem": 6,
+      "retiredMem": 1,
+      "people": 232,
+      "bills": 38,
+      "done": 28,
+      "arch": 0,
+      "inbox": 31,
+      "openInbox": 6,
+      "laws": 0,
+      "deck": 0,
+      "calls": 232,
+      "prunes": 0,
+      "saveSha": "90a60f5208900b354eeeee03004ac7af3cbbb53a0aa887f1e2e77b98cdd74174"
+    },
+    {
+      "phase": "q15",
+      "q": 15,
+      "off": 0,
+      "run": "seat",
+      "cash": 0,
+      "cap": 4,
+      "R": 1812079661,
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2032,
+        "dead": false
+      },
+      "mem": 21,
+      "vote": 11,
+      "help": 2,
+      "other": 8,
+      "withMem": 18,
+      "activeMem": 6,
+      "retiredMem": 15,
+      "people": 291,
+      "bills": 38,
+      "done": 34,
+      "arch": 0,
+      "inbox": 38,
+      "openInbox": 7,
+      "laws": 0,
+      "deck": 0,
+      "calls": 242,
+      "prunes": 0,
+      "saveSha": "cf62dec62391e15dfe5a04d16a84f249dc615ae388cb3d32772866cc1396ca06"
+    },
+    {
+      "phase": "q16",
+      "q": 16,
+      "off": 0,
+      "run": "seat",
+      "cash": 1,
+      "cap": 4,
+      "R": 427187521,
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2032,
+        "dead": false
+      },
+      "mem": 22,
+      "vote": 12,
+      "help": 2,
+      "other": 8,
+      "withMem": 18,
+      "activeMem": 6,
+      "retiredMem": 16,
+      "people": 291,
+      "bills": 35,
+      "done": 42,
+      "arch": 0,
+      "inbox": 44,
+      "openInbox": 6,
+      "laws": 0,
+      "deck": 0,
+      "calls": 296,
+      "prunes": 0,
+      "saveSha": "05c4f6b7d217ff178e26fcc258acf3095c527f0c1792ea0a57ab41a9f32bd608"
+    },
+    {
+      "phase": "q17",
+      "q": 17,
+      "off": 0,
+      "run": "seat",
+      "cash": 28,
+      "cap": 4,
+      "R": -1235283601,
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2032,
+        "dead": false
+      },
+      "mem": 22,
+      "vote": 12,
+      "help": 2,
+      "other": 8,
+      "withMem": 18,
+      "activeMem": 6,
+      "retiredMem": 16,
+      "people": 291,
+      "bills": 37,
+      "done": 44,
+      "arch": 0,
+      "inbox": 48,
+      "openInbox": 4,
+      "laws": 0,
+      "deck": 0,
+      "calls": 304,
+      "prunes": 0,
+      "saveSha": "49fb5377c0571c7ca14051a7092735e0ac7b374f19f6f1b6f29456c4e0d7cf9f"
+    },
+    {
+      "phase": "q18",
+      "q": 18,
+      "off": 0,
+      "run": "seat",
+      "cash": 1,
+      "cap": 4,
+      "R": -1901669974,
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2032,
+        "dead": false
+      },
+      "mem": 22,
+      "vote": 12,
+      "help": 2,
+      "other": 8,
+      "withMem": 18,
+      "activeMem": 6,
+      "retiredMem": 16,
+      "people": 292,
+      "bills": 35,
+      "done": 48,
+      "arch": 0,
+      "inbox": 52,
+      "openInbox": 4,
+      "laws": 0,
+      "deck": 0,
+      "calls": 423,
+      "prunes": 0,
+      "saveSha": "e864c28c561839c6b14cef8497263de86f0776324eeb0b712bbfbff7c1717616"
+    },
+    {
+      "phase": "q19",
+      "q": 19,
+      "off": 0,
+      "run": "seat",
+      "cash": 29,
+      "cap": 4,
+      "R": -1980763771,
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2032,
+        "dead": false
+      },
+      "mem": 22,
+      "vote": 12,
+      "help": 2,
+      "other": 8,
+      "withMem": 18,
+      "activeMem": 6,
+      "retiredMem": 16,
+      "people": 295,
+      "bills": 36,
+      "done": 51,
+      "arch": 0,
+      "inbox": 59,
+      "openInbox": 7,
+      "laws": 0,
+      "deck": 0,
+      "calls": 430,
+      "prunes": 0,
+      "saveSha": "3b6d808f91f715f54f287d57a752e422150a5d290457220254c3022191ede9c3"
+    },
+    {
+      "phase": "q20",
+      "q": 20,
+      "off": 0,
+      "run": "seat",
+      "cash": 24,
+      "cap": 4,
+      "R": -492547549,
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2032,
+        "dead": false
+      },
+      "mem": 22,
+      "vote": 12,
+      "help": 2,
+      "other": 8,
+      "withMem": 18,
+      "activeMem": 6,
+      "retiredMem": 16,
+      "people": 296,
+      "bills": 35,
+      "done": 53,
+      "arch": 0,
+      "inbox": 27,
+      "openInbox": 7,
+      "laws": 0,
+      "deck": 0,
+      "calls": 600,
+      "prunes": 0,
+      "saveSha": "9c92556609b21207be73babaad9fc9207851a0b58181c1063c62df95f4dc166a"
+    },
+    {
+      "phase": "q21",
+      "q": 21,
+      "off": 0,
+      "run": "seat",
+      "cash": 53.218,
+      "cap": 4,
+      "R": -1459241804,
+      "camp": {
+        "k": "seat",
+        "ph": "gen",
+        "yr": 2032,
+        "dead": false
+      },
+      "mem": 22,
+      "vote": 12,
+      "help": 2,
+      "other": 8,
+      "withMem": 18,
+      "activeMem": 6,
+      "retiredMem": 16,
+      "people": 296,
+      "bills": 34,
+      "done": 55,
+      "arch": 0,
+      "inbox": 33,
+      "openInbox": 7,
+      "laws": 1,
+      "deck": 0,
+      "calls": 643,
+      "prunes": 0,
+      "saveSha": "dac7074ab6c85fe96cbbae335ce008f9af4022bcfc3e07e0e6c3257e4239387d"
+    },
+    {
+      "phase": "q22",
+      "q": 22,
+      "off": 0,
+      "run": "seat",
+      "cash": 14.218000000000004,
+      "cap": 4,
+      "R": -2031381780,
+      "camp": {
+        "k": "seat",
+        "ph": "gen",
+        "yr": 2032,
+        "dead": false
+      },
+      "mem": 22,
+      "vote": 12,
+      "help": 2,
+      "other": 8,
+      "withMem": 18,
+      "activeMem": 6,
+      "retiredMem": 16,
+      "people": 297,
+      "bills": 35,
+      "done": 57,
+      "arch": 0,
+      "inbox": 39,
+      "openInbox": 7,
+      "laws": 1,
+      "deck": 0,
+      "calls": 689,
+      "prunes": 0,
+      "saveSha": "41995dc225b9c53ff8be7262a1cd9a1e39e79477edd3c8ad5582278b43288547"
+    },
+    {
+      "phase": "q23",
+      "q": 23,
+      "off": 0,
+      "run": "seat",
+      "cash": 0,
+      "cap": 4,
+      "R": 1436784735,
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2034,
+        "dead": false
+      },
+      "mem": 117,
+      "vote": 66,
+      "help": 10,
+      "other": 41,
+      "withMem": 36,
+      "activeMem": 6,
+      "retiredMem": 111,
+      "people": 357,
+      "bills": 35,
+      "done": 59,
+      "arch": 0,
+      "inbox": 46,
+      "openInbox": 8,
+      "laws": 2,
+      "deck": 0,
+      "calls": 740,
+      "prunes": 0,
+      "saveSha": "c8178b1eff5a9ce526d034e8edcd03cd50cccf18975f47cc8f918c4bfbf24781"
+    },
+    {
+      "phase": "q24",
+      "q": 24,
+      "off": 0,
+      "run": "seat",
+      "cash": 21,
+      "cap": 4,
+      "R": -843284163,
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2034,
+        "dead": false
+      },
+      "mem": 120,
+      "vote": 66,
+      "help": 12,
+      "other": 42,
+      "withMem": 36,
+      "activeMem": 6,
+      "retiredMem": 114,
+      "people": 357,
+      "bills": 35,
+      "done": 60,
+      "arch": 1,
+      "inbox": 50,
+      "openInbox": 6,
+      "laws": 2,
+      "deck": 0,
+      "calls": 864,
+      "prunes": 0,
+      "saveSha": "d41934556d7ce67b51891cf6eeb4f6f026b43dd68177e44bc5e190c8b5858f64"
+    },
+    {
+      "phase": "q25",
+      "q": 25,
+      "off": 0,
+      "run": "seat",
+      "cash": 44,
+      "cap": 4,
+      "R": 1646177017,
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2034,
+        "dead": false
+      },
+      "mem": 122,
+      "vote": 66,
+      "help": 12,
+      "other": 44,
+      "withMem": 36,
+      "activeMem": 6,
+      "retiredMem": 116,
+      "people": 357,
+      "bills": 36,
+      "done": 60,
+      "arch": 3,
+      "inbox": 56,
+      "openInbox": 6,
+      "laws": 2,
+      "deck": 0,
+      "calls": 1005,
+      "prunes": 0,
+      "saveSha": "b4a19dea8c7ab0ce99e08f7442f8321c909e9afd4c32cdeae5ef771b51bcb9cd"
+    },
+    {
+      "phase": "q26",
+      "q": 26,
+      "off": 0,
+      "run": "ush",
+      "cash": 13.56,
+      "cap": 4,
+      "R": -908140066,
+      "camp": {
+        "k": "ush",
+        "ph": "prim",
+        "yr": 2034,
+        "dead": false
+      },
+      "mem": 123,
+      "vote": 66,
+      "help": 12,
+      "other": 45,
+      "withMem": 36,
+      "activeMem": 6,
+      "retiredMem": 117,
+      "people": 357,
+      "bills": 34,
+      "done": 60,
+      "arch": 8,
+      "inbox": 26,
+      "openInbox": 6,
+      "laws": 2,
+      "deck": 0,
+      "calls": 1049,
+      "prunes": 0,
+      "saveSha": "72ea79e52bd66abb2de0a1c9f950def5d11946e46a9b9509dd1d9dbf9d4a5666"
+    },
+    {
+      "phase": "q27",
+      "q": 27,
+      "off": 0,
+      "run": "ush",
+      "cash": 83.56,
+      "cap": 4,
+      "R": 1084944138,
+      "camp": {
+        "k": "ush",
+        "ph": "prim",
+        "yr": 2034,
+        "dead": false
+      },
+      "mem": 125,
+      "vote": 66,
+      "help": 13,
+      "other": 46,
+      "withMem": 37,
+      "activeMem": 7,
+      "retiredMem": 118,
+      "people": 359,
+      "bills": 32,
+      "done": 60,
+      "arch": 15,
+      "inbox": 34,
+      "openInbox": 8,
+      "laws": 3,
+      "deck": 0,
+      "calls": 1139,
+      "prunes": 0,
+      "saveSha": "2af99af0381ec8ba35e0661e9880502f70036f571f098e3cfff567ce01ea0c34"
+    },
+    {
+      "phase": "q28",
+      "q": 28,
+      "off": 0,
+      "run": "ush",
+      "cash": 47.56,
+      "cap": 4,
+      "R": -412677796,
+      "camp": {
+        "k": "ush",
+        "ph": "prim",
+        "yr": 2034,
+        "dead": false
+      },
+      "mem": 126,
+      "vote": 66,
+      "help": 13,
+      "other": 47,
+      "withMem": 37,
+      "activeMem": 7,
+      "retiredMem": 119,
+      "people": 362,
+      "bills": 31,
+      "done": 60,
+      "arch": 22,
+      "inbox": 42,
+      "openInbox": 8,
+      "laws": 4,
+      "deck": 0,
+      "calls": 1192,
+      "prunes": 0,
+      "saveSha": "0f8e9c3e3a9c8042a0ae327cff4f71cc134af4afefcc4ca5b3c09de9c2aec129"
+    },
+    {
+      "phase": "q29",
+      "q": 29,
+      "off": 0,
+      "run": "ush",
+      "cash": 111.56,
+      "cap": 4,
+      "R": -939359972,
+      "camp": {
+        "k": "ush",
+        "ph": "gen",
+        "yr": 2034,
+        "dead": false
+      },
+      "mem": 130,
+      "vote": 66,
+      "help": 13,
+      "other": 51,
+      "withMem": 37,
+      "activeMem": 6,
+      "retiredMem": 124,
+      "people": 362,
+      "bills": 32,
+      "done": 60,
+      "arch": 25,
+      "inbox": 48,
+      "openInbox": 7,
+      "laws": 4,
+      "deck": 0,
+      "calls": 1322,
+      "prunes": 0,
+      "saveSha": "a006ee6ca67f76a9b03000cb07ebcb3d30dfee19f2eddb0d902cdefb5ad36aa7"
+    },
+    {
+      "phase": "q30",
+      "q": 30,
+      "off": 0,
+      "run": "ush",
+      "cash": 171.56,
+      "cap": 4,
+      "R": -593594290,
+      "camp": {
+        "k": "ush",
+        "ph": "gen",
+        "yr": 2034,
+        "dead": false
+      },
+      "mem": 131,
+      "vote": 66,
+      "help": 13,
+      "other": 52,
+      "withMem": 37,
+      "activeMem": 6,
+      "retiredMem": 125,
+      "people": 363,
+      "bills": 33,
+      "done": 60,
+      "arch": 26,
+      "inbox": 55,
+      "openInbox": 7,
+      "laws": 4,
+      "deck": 0,
+      "calls": 1353,
+      "prunes": 0,
+      "saveSha": "add1b8fa1e63a36de52495b97f6d603129f7478b0d7f36d399d38fec1672bc11"
+    },
+    {
+      "phase": "q31",
+      "q": 31,
+      "off": 4,
+      "run": "seat",
+      "cash": 0,
+      "cap": 4,
+      "R": -1307665277,
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2036,
+        "dead": false
+      },
+      "mem": 217,
+      "vote": 135,
+      "help": 13,
+      "other": 69,
+      "withMem": 50,
+      "activeMem": 6,
+      "retiredMem": 211,
+      "people": 469,
+      "bills": 29,
+      "done": 64,
+      "arch": 29,
+      "inbox": 29,
+      "openInbox": 9,
+      "laws": 4,
+      "deck": 0,
+      "calls": 1421,
+      "prunes": 0,
+      "saveSha": "4488d0c616730c1f62f7d78b2d2f600823c0cb4da316f9bb284edd89a3c75d42"
+    },
+    {
+      "phase": "q32",
+      "q": 32,
+      "off": 4,
+      "run": "seat",
+      "cash": 12,
+      "cap": 4,
+      "R": -44908643,
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2036,
+        "dead": false
+      },
+      "mem": 218,
+      "vote": 135,
+      "help": 13,
+      "other": 70,
+      "withMem": 50,
+      "activeMem": 6,
+      "retiredMem": 212,
+      "people": 470,
+      "bills": 25,
+      "done": 60,
+      "arch": 38,
+      "inbox": 35,
+      "openInbox": 8,
+      "laws": 5,
+      "deck": 0,
+      "calls": 1482,
+      "prunes": 0,
+      "saveSha": "b08f6b15d6877536e846bd61a2346a688c3c22a8190b97cacda9fd4419b7e319"
+    },
+    {
+      "phase": "q33",
+      "q": 33,
+      "off": 4,
+      "run": "seat",
+      "cash": 78,
+      "cap": 4,
+      "R": -1594649971,
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2036,
+        "dead": false
+      },
+      "mem": 220,
+      "vote": 136,
+      "help": 13,
+      "other": 71,
+      "withMem": 51,
+      "activeMem": 6,
+      "retiredMem": 214,
+      "people": 470,
+      "bills": 25,
+      "done": 60,
+      "arch": 40,
+      "inbox": 37,
+      "openInbox": 4,
+      "laws": 5,
+      "deck": 0,
+      "calls": 1506,
+      "prunes": 0,
+      "saveSha": "fe6f3373e113c77b6ab434a5aa3bf419983086c56810217ac3f7d71ac9501f7c"
+    },
+    {
+      "phase": "q34",
+      "q": 34,
+      "off": 4,
+      "run": "seat",
+      "cash": 65,
+      "cap": 4,
+      "R": -1384342983,
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2036,
+        "dead": false
+      },
+      "mem": 223,
+      "vote": 136,
+      "help": 15,
+      "other": 72,
+      "withMem": 51,
+      "activeMem": 6,
+      "retiredMem": 217,
+      "people": 470,
+      "bills": 25,
+      "done": 60,
+      "arch": 42,
+      "inbox": 42,
+      "openInbox": 5,
+      "laws": 5,
+      "deck": 0,
+      "calls": 1512,
+      "prunes": 0,
+      "saveSha": "a83c7f2c7ca5cf09c400fb75939fbf2f354d03222ccd6b28f57dbfe8c4b3d9e4"
+    },
+    {
+      "phase": "q35",
+      "q": 35,
+      "off": 4,
+      "run": "seat",
+      "cash": 58,
+      "cap": 4,
+      "R": 1624224073,
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2036,
+        "dead": false
+      },
+      "mem": 225,
+      "vote": 136,
+      "help": 15,
+      "other": 74,
+      "withMem": 51,
+      "activeMem": 6,
+      "retiredMem": 219,
+      "people": 472,
+      "bills": 25,
+      "done": 60,
+      "arch": 43,
+      "inbox": 48,
+      "openInbox": 6,
+      "laws": 5,
+      "deck": 0,
+      "calls": 1521,
+      "prunes": 0,
+      "saveSha": "433da624de076f50a8d4c2d647a051447321ac1e4e48c890b4f72a4df145792e"
+    },
+    {
+      "phase": "q36",
+      "q": 36,
+      "off": 4,
+      "run": "seat",
+      "cash": 100,
+      "cap": 4,
+      "R": -1185857798,
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2036,
+        "dead": false
+      },
+      "mem": 227,
+      "vote": 136,
+      "help": 15,
+      "other": 76,
+      "withMem": 52,
+      "activeMem": 7,
+      "retiredMem": 220,
+      "people": 472,
+      "bills": 23,
+      "done": 60,
+      "arch": 45,
+      "inbox": 50,
+      "openInbox": 2,
+      "laws": 5,
+      "deck": 0,
+      "calls": 1529,
+      "prunes": 0,
+      "saveSha": "0182ed4c23a15c9bdb451f92f3f896874ff0977a67453d4b9e6413a4972ba7a3"
+    },
+    {
+      "phase": "q37",
+      "q": 37,
+      "off": 4,
+      "run": "seat",
+      "cash": 134.56,
+      "cap": 4,
+      "R": 1608156767,
+      "camp": {
+        "k": "seat",
+        "ph": "gen",
+        "yr": 2036,
+        "dead": false
+      },
+      "mem": 228,
+      "vote": 136,
+      "help": 15,
+      "other": 77,
+      "withMem": 52,
+      "activeMem": 7,
+      "retiredMem": 221,
+      "people": 473,
+      "bills": 22,
+      "done": 60,
+      "arch": 49,
+      "inbox": 52,
+      "openInbox": 2,
+      "laws": 5,
+      "deck": 0,
+      "calls": 1536,
+      "prunes": 0,
+      "saveSha": "c55b00c124e1a2d9ee8ca9a941254cf02ae936513ec21471239b6f899a062432"
+    },
+    {
+      "phase": "q38",
+      "q": 38,
+      "off": 4,
+      "run": "seat",
+      "cash": 119.56,
+      "cap": 4,
+      "R": -1573750483,
+      "camp": {
+        "k": "seat",
+        "ph": "gen",
+        "yr": 2036,
+        "dead": false
+      },
+      "mem": 229,
+      "vote": 136,
+      "help": 15,
+      "other": 78,
+      "withMem": 52,
+      "activeMem": 7,
+      "retiredMem": 222,
+      "people": 474,
+      "bills": 19,
+      "done": 60,
+      "arch": 52,
+      "inbox": 58,
+      "openInbox": 6,
+      "laws": 5,
+      "deck": 0,
+      "calls": 1550,
+      "prunes": 0,
+      "saveSha": "53c04805ce26d647a0927e60942aab17b8bbb01854f603066ee3b4b382377685"
+    },
+    {
+      "phase": "q39",
+      "q": 39,
+      "off": 4,
+      "run": "seat",
+      "cash": 0,
+      "cap": 4,
+      "R": 96486216,
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2038,
+        "dead": false
+      },
+      "mem": 320,
+      "vote": 188,
+      "help": 24,
+      "other": 108,
+      "withMem": 65,
+      "activeMem": 8,
+      "retiredMem": 312,
+      "people": 563,
+      "bills": 18,
+      "done": 60,
+      "arch": 55,
+      "inbox": 23,
+      "openInbox": 3,
+      "laws": 5,
+      "deck": 0,
+      "calls": 1573,
+      "prunes": 0,
+      "saveSha": "53c0fa495cad732a0afbc37d62ed11338d79d213e5cfefed2a211fdc1eac9392"
+    },
+    {
+      "phase": "q40",
+      "q": 40,
+      "off": 4,
+      "run": "seat",
+      "cash": 12,
+      "cap": 4,
+      "R": 69511813,
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2038,
+        "dead": false
+      },
+      "mem": 321,
+      "vote": 188,
+      "help": 24,
+      "other": 109,
+      "withMem": 65,
+      "activeMem": 8,
+      "retiredMem": 313,
+      "people": 567,
+      "bills": 18,
+      "done": 60,
+      "arch": 58,
+      "inbox": 28,
+      "openInbox": 5,
+      "laws": 5,
+      "deck": 0,
+      "calls": 1592,
+      "prunes": 0,
+      "saveSha": "0b601923ca0f9dab298f8c1614ed83a71574e1f31646216ded6807ede57cff19"
+    },
+    {
+      "phase": "q41",
+      "q": 41,
+      "off": 4,
+      "run": "seat",
+      "cash": 52,
+      "cap": 4,
+      "R": 430430095,
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2038,
+        "dead": false
+      },
+      "mem": 322,
+      "vote": 188,
+      "help": 24,
+      "other": 110,
+      "withMem": 65,
+      "activeMem": 8,
+      "retiredMem": 314,
+      "people": 567,
+      "bills": 17,
+      "done": 60,
+      "arch": 63,
+      "inbox": 32,
+      "openInbox": 4,
+      "laws": 5,
+      "deck": 0,
+      "calls": 1612,
+      "prunes": 0,
+      "saveSha": "c2964b0e066a13476524921a9286778fb90b2bd25a5e145cea6af6bdd0c25771"
+    },
+    {
+      "phase": "q42",
+      "q": 42,
+      "off": 4,
+      "run": "gov",
+      "cash": 33.516,
+      "cap": 4,
+      "R": -487475563,
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2038,
+        "dead": false
+      },
+      "mem": 323,
+      "vote": 188,
+      "help": 24,
+      "other": 111,
+      "withMem": 65,
+      "activeMem": 8,
+      "retiredMem": 315,
+      "people": 567,
+      "bills": 17,
+      "done": 60,
+      "arch": 65,
+      "inbox": 36,
+      "openInbox": 4,
+      "laws": 5,
+      "deck": 0,
+      "calls": 1616,
+      "prunes": 0,
+      "saveSha": "de5e84c51f27854585de78466d4004d4787416cd503d8c1a514e38ca46b4c91f"
+    },
+    {
+      "phase": "q43",
+      "q": 43,
+      "off": 4,
+      "run": "gov",
+      "cash": 32.51599999999999,
+      "cap": 4,
+      "R": -1390228621,
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2038,
+        "dead": false
+      },
+      "mem": 324,
+      "vote": 188,
+      "help": 24,
+      "other": 112,
+      "withMem": 65,
+      "activeMem": 8,
+      "retiredMem": 316,
+      "people": 568,
+      "bills": 17,
+      "done": 60,
+      "arch": 67,
+      "inbox": 42,
+      "openInbox": 6,
+      "laws": 5,
+      "deck": 0,
+      "calls": 1648,
+      "prunes": 0,
+      "saveSha": "255aff3507351c021b56644ad77a0a931e9d83f87adbc11d6ca2d38ce0b6eec7"
+    },
+    {
+      "phase": "q44",
+      "q": 44,
+      "off": 4,
+      "run": "gov",
+      "cash": 139.516,
+      "cap": 4,
+      "R": 4655910,
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2038,
+        "dead": false
+      },
+      "mem": 325,
+      "vote": 188,
+      "help": 24,
+      "other": 113,
+      "withMem": 65,
+      "activeMem": 8,
+      "retiredMem": 317,
+      "people": 569,
+      "bills": 16,
+      "done": 60,
+      "arch": 68,
+      "inbox": 48,
+      "openInbox": 6,
+      "laws": 5,
+      "deck": 0,
+      "calls": 1667,
+      "prunes": 0,
+      "saveSha": "e02a7343cde38a74e85275de450aef2a7ba41ac29784d8435c0ee1782cb93f1e"
+    },
+    {
+      "phase": "q45",
+      "q": 45,
+      "off": 4,
+      "run": "gov",
+      "cash": 240.516,
+      "cap": 4,
+      "R": 117385704,
+      "camp": {
+        "k": "gov",
+        "ph": "gen",
+        "yr": 2038,
+        "dead": false
+      },
+      "mem": 327,
+      "vote": 188,
+      "help": 24,
+      "other": 115,
+      "withMem": 66,
+      "activeMem": 9,
+      "retiredMem": 318,
+      "people": 569,
+      "bills": 16,
+      "done": 60,
+      "arch": 69,
+      "inbox": 51,
+      "openInbox": 3,
+      "laws": 5,
+      "deck": 0,
+      "calls": 1689,
+      "prunes": 0,
+      "saveSha": "453b827e7e2c61c629016fa6afc60e91b09e91097ee1f5dc79a934a0045ce900"
+    },
+    {
+      "phase": "q46",
+      "q": 46,
+      "off": 4,
+      "run": "gov",
+      "cash": 68.51599999999996,
+      "cap": 4,
+      "R": -529602566,
+      "camp": {
+        "k": "gov",
+        "ph": "gen",
+        "yr": 2038,
+        "dead": false
+      },
+      "mem": 328,
+      "vote": 188,
+      "help": 24,
+      "other": 116,
+      "withMem": 66,
+      "activeMem": 9,
+      "retiredMem": 319,
+      "people": 569,
+      "bills": 17,
+      "done": 60,
+      "arch": 70,
+      "inbox": 55,
+      "openInbox": 4,
+      "laws": 5,
+      "deck": 0,
+      "calls": 1705,
+      "prunes": 0,
+      "saveSha": "eac66e44c058df25b98bbe769a4d0ccfb3ec766cb242b0cd1f2ca64f71f60f49"
+    },
+    {
+      "phase": "q47",
+      "q": 47,
+      "off": 1,
+      "run": "seat",
+      "cash": 0,
+      "cap": 4,
+      "R": -1706414532,
+      "camp": null,
+      "mem": 513,
+      "vote": 274,
+      "help": 45,
+      "other": 194,
+      "withMem": 89,
+      "activeMem": 10,
+      "retiredMem": 503,
+      "people": 650,
+      "bills": 18,
+      "done": 60,
+      "arch": 70,
+      "inbox": 57,
+      "openInbox": 2,
+      "laws": 5,
+      "deck": 0,
+      "calls": 1739,
+      "prunes": 1,
+      "saveSha": "67cbaabfbb349219619577eb873d85443f85a178741c2ee698d07d0ad992664d"
+    },
+    {
+      "phase": "q48",
+      "q": 48,
+      "off": 1,
+      "run": "seat",
+      "cash": 24,
+      "cap": 4,
+      "R": -574871089,
+      "camp": null,
+      "mem": 514,
+      "vote": 274,
+      "help": 45,
+      "other": 195,
+      "withMem": 89,
+      "activeMem": 10,
+      "retiredMem": 504,
+      "people": 650,
+      "bills": 19,
+      "done": 60,
+      "arch": 70,
+      "inbox": 25,
+      "openInbox": 5,
+      "laws": 5,
+      "deck": 0,
+      "calls": 1744,
+      "prunes": 1,
+      "saveSha": "8f6fd969a4551c659b12313511a7ab6bfe591dd849fc94ed34a5159f804497c5"
+    },
+    {
+      "phase": "q49",
+      "q": 49,
+      "off": 1,
+      "run": "seat",
+      "cash": 47,
+      "cap": 4,
+      "R": 105753178,
+      "camp": null,
+      "mem": 517,
+      "vote": 274,
+      "help": 46,
+      "other": 197,
+      "withMem": 89,
+      "activeMem": 12,
+      "retiredMem": 505,
+      "people": 650,
+      "bills": 21,
+      "done": 60,
+      "arch": 71,
+      "inbox": 28,
+      "openInbox": 3,
+      "laws": 5,
+      "deck": 0,
+      "calls": 1763,
+      "prunes": 1,
+      "saveSha": "8bd5e630a7380755108934e458fa0ccac7b55f5e7d776e5d9c785fd1f738e178"
+    },
+    {
+      "phase": "q50",
+      "q": 50,
+      "off": 1,
+      "run": "pres",
+      "cash": 77,
+      "cap": 4,
+      "R": -1244588259,
+      "camp": {
+        "k": "pres",
+        "ph": "prim",
+        "yr": 2040,
+        "dead": false
+      },
+      "mem": 520,
+      "vote": 274,
+      "help": 47,
+      "other": 199,
+      "withMem": 91,
+      "activeMem": 14,
+      "retiredMem": 506,
+      "people": 650,
+      "bills": 21,
+      "done": 60,
+      "arch": 73,
+      "inbox": 34,
+      "openInbox": 6,
+      "laws": 5,
+      "deck": 0,
+      "calls": 1768,
+      "prunes": 1,
+      "saveSha": "c2391c7e0cde229a929eec367810fef9d2ff7bc4b7ee3ea56d62502eb59f92bd"
+    },
+    {
+      "phase": "q51",
+      "q": 51,
+      "off": 1,
+      "run": "pres",
+      "cash": 567,
+      "cap": 4,
+      "R": 3930481,
+      "camp": {
+        "k": "pres",
+        "ph": "prim",
+        "yr": 2040,
+        "dead": false
+      },
+      "mem": 521,
+      "vote": 274,
+      "help": 47,
+      "other": 200,
+      "withMem": 91,
+      "activeMem": 14,
+      "retiredMem": 507,
+      "people": 653,
+      "bills": 22,
+      "done": 60,
+      "arch": 74,
+      "inbox": 41,
+      "openInbox": 7,
+      "laws": 5,
+      "deck": 0,
+      "calls": 1778,
+      "prunes": 1,
+      "saveSha": "2384ea955cf6c6443c78f28c7ee2a9c2ffe261392afb1da232ce6f4e4cd446f2"
+    },
+    {
+      "phase": "q52",
+      "q": 52,
+      "off": 1,
+      "run": "pres",
+      "cash": 1004,
+      "cap": 4,
+      "R": 270602366,
+      "camp": {
+        "k": "pres",
+        "ph": "prim",
+        "yr": 2040,
+        "dead": false
+      },
+      "mem": 527,
+      "vote": 274,
+      "help": 50,
+      "other": 203,
+      "withMem": 91,
+      "activeMem": 19,
+      "retiredMem": 508,
+      "people": 653,
+      "bills": 22,
+      "done": 60,
+      "arch": 77,
+      "inbox": 45,
+      "openInbox": 4,
+      "laws": 5,
+      "deck": 0,
+      "calls": 1786,
+      "prunes": 1,
+      "saveSha": "3785b76668952bfb09a0fca0ad1b1e7b214fd19573509b08281754f06915baec"
+    },
+    {
+      "phase": "q53",
+      "q": 53,
+      "off": 1,
+      "run": "pres",
+      "cash": 1611,
+      "cap": 4,
+      "R": -1805821138,
+      "camp": {
+        "k": "pres",
+        "ph": "gen",
+        "yr": 2040,
+        "dead": false
+      },
+      "mem": 529,
+      "vote": 274,
+      "help": 50,
+      "other": 205,
+      "withMem": 92,
+      "activeMem": 20,
+      "retiredMem": 509,
+      "people": 657,
+      "bills": 22,
+      "done": 60,
+      "arch": 80,
+      "inbox": 48,
+      "openInbox": 3,
+      "laws": 5,
+      "deck": 0,
+      "calls": 1791,
+      "prunes": 1,
+      "saveSha": "1c51c89701a94c7654b1383276a7b3b2a1b900b9640bcccbc922b31353995136"
+    },
+    {
+      "phase": "q54",
+      "q": 54,
+      "off": 1,
+      "run": "pres",
+      "cash": 2157,
+      "cap": 4,
+      "R": 1834581588,
+      "camp": {
+        "k": "pres",
+        "ph": "gen",
+        "yr": 2040,
+        "dead": false
+      },
+      "mem": 531,
+      "vote": 274,
+      "help": 50,
+      "other": 207,
+      "withMem": 93,
+      "activeMem": 21,
+      "retiredMem": 510,
+      "people": 657,
+      "bills": 22,
+      "done": 60,
+      "arch": 83,
+      "inbox": 54,
+      "openInbox": 6,
+      "laws": 5,
+      "deck": 0,
+      "calls": 1795,
+      "prunes": 1,
+      "saveSha": "8efc8e9d2bc3db23619198b91ded4cef372e35e4e715afcd4c02a49ac0df5fda"
+    },
+    {
+      "phase": "q55",
+      "q": 55,
+      "off": 1,
+      "run": "seat",
+      "cash": 0,
+      "cap": 4,
+      "R": 381692025,
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2042,
+        "dead": false
+      },
+      "mem": 721,
+      "vote": 378,
+      "help": 67,
+      "other": 276,
+      "withMem": 122,
+      "activeMem": 22,
+      "retiredMem": 699,
+      "people": 754,
+      "bills": 22,
+      "done": 60,
+      "arch": 86,
+      "inbox": 58,
+      "openInbox": 4,
+      "laws": 5,
+      "deck": 0,
+      "calls": 1807,
+      "prunes": 1,
+      "saveSha": "f250485aa0471cf8dfe0c148b5aa857778f5d1cbc9daeddd141157f0a3173966"
+    },
+    {
+      "phase": "q56",
+      "q": 56,
+      "off": 1,
+      "run": "seat",
+      "cash": 105,
+      "cap": 4,
+      "R": -604400333,
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2042,
+        "dead": false
+      },
+      "mem": 722,
+      "vote": 378,
+      "help": 67,
+      "other": 277,
+      "withMem": 122,
+      "activeMem": 22,
+      "retiredMem": 700,
+      "people": 754,
+      "bills": 22,
+      "done": 60,
+      "arch": 88,
+      "inbox": 24,
+      "openInbox": 4,
+      "laws": 5,
+      "deck": 0,
+      "calls": 1825,
+      "prunes": 1,
+      "saveSha": "1b6708c026d13fc66b77f244dd2c656e8882f7dfbd894c0946de3dfd9810003e"
+    },
+    {
+      "phase": "q57",
+      "q": 57,
+      "off": 1,
+      "run": "seat",
+      "cash": 193,
+      "cap": 4,
+      "R": -811376524,
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2042,
+        "dead": false
+      },
+      "mem": 734,
+      "vote": 384,
+      "help": 72,
+      "other": 278,
+      "withMem": 123,
+      "activeMem": 22,
+      "retiredMem": 712,
+      "people": 755,
+      "bills": 20,
+      "done": 60,
+      "arch": 90,
+      "inbox": 28,
+      "openInbox": 4,
+      "laws": 5,
+      "deck": 0,
+      "calls": 1841,
+      "prunes": 1,
+      "saveSha": "2a7816048a26fda299901e5748c179175524f1ea1365fda6deeb9dac44d5bd73"
+    },
+    {
+      "phase": "q58",
+      "q": 58,
+      "off": 1,
+      "run": "seat",
+      "cash": 193,
+      "cap": 4,
+      "R": -1394423597,
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2042,
+        "dead": false
+      },
+      "mem": 738,
+      "vote": 384,
+      "help": 74,
+      "other": 280,
+      "withMem": 123,
+      "activeMem": 19,
+      "retiredMem": 719,
+      "people": 755,
+      "bills": 19,
+      "done": 60,
+      "arch": 92,
+      "inbox": 33,
+      "openInbox": 5,
+      "laws": 6,
+      "deck": 0,
+      "calls": 1898,
+      "prunes": 1,
+      "saveSha": "5d8e620dd68a7bc5502b282fc496347be1d2a5863d1f4b55a841c572921d4339"
+    },
+    {
+      "phase": "q59",
+      "q": 59,
+      "off": 1,
+      "run": "seat",
+      "cash": 273,
+      "cap": 4,
+      "R": -1345635000,
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2042,
+        "dead": false
+      },
+      "mem": 744,
+      "vote": 384,
+      "help": 76,
+      "other": 284,
+      "withMem": 125,
+      "activeMem": 24,
+      "retiredMem": 720,
+      "people": 757,
+      "bills": 19,
+      "done": 60,
+      "arch": 93,
+      "inbox": 36,
+      "openInbox": 3,
+      "laws": 6,
+      "deck": 0,
+      "calls": 1904,
+      "prunes": 1,
+      "saveSha": "2dae2160f94d19e1182aaaa9c70c2b0b19a6f3117681bc5ec1bb697474832f16"
+    },
+    {
+      "phase": "q60",
+      "q": 60,
+      "off": 1,
+      "run": "seat",
+      "cash": 93,
+      "cap": 4,
+      "R": -1485339197,
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2042,
+        "dead": false
+      },
+      "mem": 747,
+      "vote": 384,
+      "help": 77,
+      "other": 286,
+      "withMem": 125,
+      "activeMem": 24,
+      "retiredMem": 723,
+      "people": 757,
+      "bills": 18,
+      "done": 60,
+      "arch": 98,
+      "inbox": 39,
+      "openInbox": 3,
+      "laws": 7,
+      "deck": 0,
+      "calls": 1941,
+      "prunes": 1,
+      "saveSha": "bb3cd596846c7f3d164c7c11d36ffe77fcf67f7672bcd8e7cb0df954325a6e08"
+    },
+    {
+      "phase": "q61",
+      "q": 61,
+      "off": 1,
+      "run": "seat",
+      "cash": 179.516,
+      "cap": 4,
+      "R": -2068386270,
+      "camp": {
+        "k": "gov",
+        "ph": "gen",
+        "yr": 2042,
+        "dead": false
+      },
+      "mem": 748,
+      "vote": 384,
+      "help": 77,
+      "other": 287,
+      "withMem": 125,
+      "activeMem": 24,
+      "retiredMem": 724,
+      "people": 757,
+      "bills": 20,
+      "done": 60,
+      "arch": 99,
+      "inbox": 41,
+      "openInbox": 2,
+      "laws": 7,
+      "deck": 0,
+      "calls": 1957,
+      "prunes": 1,
+      "saveSha": "7576a34a551c35cc4c7af3e6c292ac69c488982dc8ad2e8d3b1ca36e1dce0d0f"
+    },
+    {
+      "phase": "q62",
+      "q": 62,
+      "off": 1,
+      "run": "seat",
+      "cash": 95.51599999999999,
+      "cap": 4,
+      "R": 1579592756,
+      "camp": {
+        "k": "gov",
+        "ph": "gen",
+        "yr": 2042,
+        "dead": false
+      },
+      "mem": 749,
+      "vote": 384,
+      "help": 77,
+      "other": 288,
+      "withMem": 125,
+      "activeMem": 24,
+      "retiredMem": 725,
+      "people": 757,
+      "bills": 16,
+      "done": 60,
+      "arch": 103,
+      "inbox": 45,
+      "openInbox": 4,
+      "laws": 7,
+      "deck": 0,
+      "calls": 1974,
+      "prunes": 1,
+      "saveSha": "c689a2f24f16908b6b1a0de348bf6da851545d217f2fadeb99d5dfc5bf01067f"
+    },
+    {
+      "phase": "q63",
+      "q": 63,
+      "off": 1,
+      "run": "seat",
+      "cash": 0,
+      "cap": 4,
+      "R": -1053628847,
+      "camp": null,
+      "mem": 925,
+      "vote": 471,
+      "help": 112,
+      "other": 342,
+      "withMem": 154,
+      "activeMem": 24,
+      "retiredMem": 901,
+      "people": 871,
+      "bills": 16,
+      "done": 60,
+      "arch": 105,
+      "inbox": 50,
+      "openInbox": 5,
+      "laws": 7,
+      "deck": 0,
+      "calls": 1991,
+      "prunes": 1,
+      "saveSha": "b528be0e3f36502805edb185ead78a7802092ca2deac46d13591a72ad1ede68e"
+    },
+    {
+      "phase": "q64",
+      "q": 64,
+      "off": 1,
+      "run": "seat",
+      "cash": 28,
+      "cap": 4,
+      "R": 341255684,
+      "camp": null,
+      "mem": 926,
+      "vote": 471,
+      "help": 112,
+      "other": 343,
+      "withMem": 154,
+      "activeMem": 24,
+      "retiredMem": 902,
+      "people": 871,
+      "bills": 17,
+      "done": 60,
+      "arch": 105,
+      "inbox": 54,
+      "openInbox": 4,
+      "laws": 7,
+      "deck": 0,
+      "calls": 1993,
+      "prunes": 1,
+      "saveSha": "68ceeeb83411f32663e61270933751fff77b5a031718d6b3dc18fa1d38b0144e"
+    }
+  ],
+  "attempts": [
+    {
+      "q": 0,
+      "off": 0,
+      "eligible": [
+        "SH"
+      ],
+      "ICH": "",
+      "cap": 4,
+      "R": -438321243,
+      "title": "Corporate Tax Act",
+      "ok": true,
+      "after": "",
+      "capAfter": 4,
+      "analyzed": null,
+      "reason": ""
+    },
+    {
+      "q": 3,
+      "off": 0,
+      "eligible": [
+        "SH"
+      ],
+      "ICH": "SH",
+      "cap": 4,
+      "R": -1876247483,
+      "title": "Sales Tax Relief Act",
+      "ok": true,
+      "after": "SH",
+      "capAfter": 4,
+      "analyzed": null,
+      "reason": "Debate preparation session 1 of 2 done."
+    },
+    {
+      "q": 6,
+      "off": 0,
+      "eligible": [
+        "SH"
+      ],
+      "ICH": "SH",
+      "cap": 4,
+      "R": 1510806546,
+      "title": "Roads and Transit Act",
+      "ok": true,
+      "after": "SH",
+      "capAfter": 4,
+      "analyzed": null,
+      "reason": "Your team says you are as ready as you can be."
+    },
+    {
+      "q": 9,
+      "off": 0,
+      "eligible": [
+        "SH"
+      ],
+      "ICH": "SH",
+      "cap": 2,
+      "R": 1596751214,
+      "title": "Housing Supply Act",
+      "ok": true,
+      "after": "SH",
+      "capAfter": 2,
+      "analyzed": null,
+      "reason": "You said the official deserves due process."
+    },
+    {
+      "q": 12,
+      "off": 0,
+      "eligible": [
+        "SH"
+      ],
+      "ICH": "SH",
+      "cap": 4,
+      "R": -1338796960,
+      "title": "Living Wage Act",
+      "ok": true,
+      "after": "SH",
+      "capAfter": 4,
+      "analyzed": null,
+      "reason": "The reporter found a decision letter had already been mailed. You look hasty."
+    },
+    {
+      "q": 15,
+      "off": 0,
+      "eligible": [
+        "SH"
+      ],
+      "ICH": "SH",
+      "cap": 3,
+      "R": 1812079661,
+      "title": "Health Access Act",
+      "ok": true,
+      "after": "SH",
+      "capAfter": 3,
+      "analyzed": null,
+      "reason": "The profile was fair and credited your honesty."
+    },
+    {
+      "q": 18,
+      "off": 0,
+      "eligible": [
+        "SH"
+      ],
+      "ICH": "SH",
+      "cap": 4,
+      "R": -1901669974,
+      "title": "Schools Investment Act",
+      "ok": true,
+      "after": "SH",
+      "capAfter": 4,
+      "analyzed": null,
+      "reason": "Debate preparation session 1 of 2 done."
+    },
+    {
+      "q": 21,
+      "off": 0,
+      "eligible": [
+        "SH"
+      ],
+      "ICH": "SH",
+      "cap": 4,
+      "R": -1459241804,
+      "title": "Income Tax Cut Act",
+      "ok": true,
+      "after": "SH",
+      "capAfter": 4,
+      "analyzed": null,
+      "reason": "You no longer hold that office; the matter passed to your successor."
+    },
+    {
+      "q": 24,
+      "off": 0,
+      "eligible": [
+        "SH"
+      ],
+      "ICH": "SH",
+      "cap": 4,
+      "R": -843284163,
+      "title": "Corporate Tax Act",
+      "ok": true,
+      "after": "SH",
+      "capAfter": 4,
+      "analyzed": null,
+      "reason": "Debate preparation session 1 of 2 done."
+    },
+    {
+      "q": 27,
+      "off": 0,
+      "eligible": [
+        "SH"
+      ],
+      "ICH": "SH",
+      "cap": 2,
+      "R": 1084944138,
+      "title": "Sales Tax Relief Act",
+      "ok": true,
+      "after": "SH",
+      "capAfter": 2,
+      "analyzed": null,
+      "reason": "The profile was fair."
+    },
+    {
+      "q": 30,
+      "off": 0,
+      "eligible": [
+        "SH"
+      ],
+      "ICH": "SH",
+      "cap": 4,
+      "R": -593594290,
+      "title": "Roads and Transit Act",
+      "ok": true,
+      "after": "SH",
+      "capAfter": 4,
+      "analyzed": null,
+      "reason": "You left it to state officials."
+    },
+    {
+      "q": 33,
+      "off": 4,
+      "eligible": [
+        "USH"
+      ],
+      "ICH": "SH",
+      "cap": 4,
+      "R": -1594649971,
+      "title": "Housing Supply Act",
+      "ok": false,
+      "after": "SH",
+      "capAfter": 4,
+      "analyzed": "SH",
+      "reason": "As U.S. Representative you cannot introduce bills in the State House: state bills need a state office."
+    },
+    {
+      "q": 36,
+      "off": 4,
+      "eligible": [
+        "USH"
+      ],
+      "ICH": "SH",
+      "cap": 3,
+      "R": -1185857798,
+      "title": "Living Wage Act",
+      "ok": false,
+      "after": "SH",
+      "capAfter": 3,
+      "analyzed": "SH",
+      "reason": "As U.S. Representative you cannot introduce bills in the State House: state bills need a state office."
+    },
+    {
+      "q": 39,
+      "off": 4,
+      "eligible": [
+        "USH"
+      ],
+      "ICH": "SH",
+      "cap": 3,
+      "R": 96486216,
+      "title": "Health Access Act",
+      "ok": false,
+      "after": "SH",
+      "capAfter": 3,
+      "analyzed": "SH",
+      "reason": "As U.S. Representative you cannot introduce bills in the State House: state bills need a state office."
+    },
+    {
+      "q": 42,
+      "off": 4,
+      "eligible": [
+        "USH"
+      ],
+      "ICH": "SH",
+      "cap": 4,
+      "R": -487475563,
+      "title": "Schools Investment Act",
+      "ok": false,
+      "after": "SH",
+      "capAfter": 4,
+      "analyzed": "SH",
+      "reason": "As U.S. Representative you cannot introduce bills in the State House: state bills need a state office."
+    },
+    {
+      "q": 45,
+      "off": 4,
+      "eligible": [
+        "USH"
+      ],
+      "ICH": "SH",
+      "cap": 3,
+      "R": 117385704,
+      "title": "Income Tax Cut Act",
+      "ok": false,
+      "after": "SH",
+      "capAfter": 3,
+      "analyzed": "SH",
+      "reason": "As U.S. Representative you cannot introduce bills in the State House: state bills need a state office."
+    },
+    {
+      "q": 48,
+      "off": 1,
+      "eligible": [
+        "SH",
+        "SS"
+      ],
+      "ICH": "SH",
+      "cap": 3,
+      "R": -574871089,
+      "title": "Corporate Tax Act",
+      "ok": true,
+      "after": "SH",
+      "capAfter": 3,
+      "analyzed": null,
+      "reason": ""
+    },
+    {
+      "q": 51,
+      "off": 1,
+      "eligible": [
+        "SH",
+        "SS"
+      ],
+      "ICH": "SH",
+      "cap": 2,
+      "R": 3930481,
+      "title": "Sales Tax Relief Act",
+      "ok": true,
+      "after": "SH",
+      "capAfter": 2,
+      "analyzed": null,
+      "reason": "You said publicly that the plant should not be built."
+    },
+    {
+      "q": 54,
+      "off": 1,
+      "eligible": [
+        "SH",
+        "SS"
+      ],
+      "ICH": "SH",
+      "cap": 3,
+      "R": 1834581588,
+      "title": "Roads and Transit Act",
+      "ok": true,
+      "after": "SH",
+      "capAfter": 3,
+      "analyzed": null,
+      "reason": "You are no longer in the race."
+    },
+    {
+      "q": 57,
+      "off": 1,
+      "eligible": [
+        "SH",
+        "SS"
+      ],
+      "ICH": "SH",
+      "cap": 1,
+      "R": -811376524,
+      "title": "Housing Supply Act",
+      "ok": false,
+      "after": "SH",
+      "capAfter": 1,
+      "analyzed": "SH",
+      "reason": "This draft has rejected provisions. Correct them, or accept the revised bill (without them) before you introduce it."
+    },
+    {
+      "q": 60,
+      "off": 1,
+      "eligible": [
+        "SH",
+        "SS"
+      ],
+      "ICH": "SH",
+      "cap": 3,
+      "R": -1485339197,
+      "title": "Living Wage Act",
+      "ok": true,
+      "after": "SH",
+      "capAfter": 3,
+      "analyzed": null,
+      "reason": "Debate preparation session 2 of 2 done."
+    },
+    {
+      "q": 63,
+      "off": 1,
+      "eligible": [
+        "SH",
+        "SS"
+      ],
+      "ICH": "SH",
+      "cap": 3,
+      "R": -1053628847,
+      "title": "Health Access Act",
+      "ok": true,
+      "after": "SH",
+      "capAfter": 3,
+      "analyzed": null,
+      "reason": "The profile was fair."
+    }
+  ],
+  "actions": [
+    {
+      "q": 0,
+      "where": "draft",
+      "result": true
+    },
+    {
+      "q": 0,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 0,
+      "where": "fund",
+      "result": null
+    },
+    {
+      "q": 1,
+      "where": "inboxAct grp",
+      "result": null
+    },
+    {
+      "q": 1,
+      "where": "sxDo con",
+      "result": "The reporter found a decision letter had already been mailed. You look hasty."
+    },
+    {
+      "q": 1,
+      "where": "sxDo hou",
+      "result": "The drafting desk is open with “Cap rent increases at 4 percent”. Nothing changes until a bill passes."
+    },
+    {
+      "q": 1,
+      "where": "sxDo hou",
+      "result": "The drafting desk is open with “Build 88000 homes over 4 years; loosen zoning regulation by 2 points”. Nothing changes until a bill passes."
+    },
+    {
+      "q": 1,
+      "where": "sxDo hou",
+      "result": "Tenants described eviction notices; builders described permit queues of 14 months. Both sides were heard."
+    },
+    {
+      "q": 1,
+      "where": "sxDo hou",
+      "result": "You walked rent-burdened blocks. The Tenants Union noticed."
+    },
+    {
+      "q": 1,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 1,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 1,
+      "where": "climb",
+      "result": null
+    },
+    {
+      "q": 2,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 2,
+      "where": "inboxAct grp",
+      "result": null
+    },
+    {
+      "q": 2,
+      "where": "sxDo hou",
+      "result": "You waited."
+    },
+    {
+      "q": 2,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 2,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 3,
+      "where": "inboxAct sto",
+      "result": null
+    },
+    {
+      "q": 3,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 3,
+      "where": "inboxAct grp",
+      "result": null
+    },
+    {
+      "q": 3,
+      "where": "inboxAct con",
+      "result": null
+    },
+    {
+      "q": 3,
+      "where": "draft",
+      "result": true
+    },
+    {
+      "q": 3,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 3,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 4,
+      "where": "inboxAct vote",
+      "result": null
+    },
+    {
+      "q": 4,
+      "where": "inboxAct hear",
+      "result": null
+    },
+    {
+      "q": 4,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 4,
+      "where": "inboxAct grp",
+      "result": null
+    },
+    {
+      "q": 4,
+      "where": "inboxAct con",
+      "result": null
+    },
+    {
+      "q": 4,
+      "where": "sxDo hou",
+      "result": "The drafting desk is open with “Cap rent increases at 4 percent”. Nothing changes until a bill passes."
+    },
+    {
+      "q": 4,
+      "where": "sxDo hou",
+      "result": "The drafting desk is open with “Build 88000 homes over 4 years; loosen zoning regulation by 2 points”. Nothing changes until a bill passes."
+    },
+    {
+      "q": 4,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 4,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 5,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 5,
+      "where": "inboxAct obj",
+      "result": null
+    },
+    {
+      "q": 5,
+      "where": "inboxAct grp",
+      "result": null
+    },
+    {
+      "q": 5,
+      "where": "inboxAct camp",
+      "result": null
+    },
+    {
+      "q": 5,
+      "where": "sxDo hou",
+      "result": "You waited."
+    },
+    {
+      "q": 5,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 5,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 5,
+      "where": "climb",
+      "result": null
+    },
+    {
+      "q": 6,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 6,
+      "where": "inboxAct camp",
+      "result": null
+    },
+    {
+      "q": 6,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 6,
+      "where": "inboxAct grp",
+      "result": null
+    },
+    {
+      "q": 6,
+      "where": "draft",
+      "result": true
+    },
+    {
+      "q": 6,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 6,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 7,
+      "where": "inboxAct floor",
+      "result": null
+    },
+    {
+      "q": 7,
+      "where": "inboxAct hear",
+      "result": null
+    },
+    {
+      "q": 7,
+      "where": "inboxAct sto",
+      "result": null
+    },
+    {
+      "q": 7,
+      "where": "inboxAct grp",
+      "result": null
+    },
+    {
+      "q": 7,
+      "where": "inboxAct con",
+      "result": null
+    },
+    {
+      "q": 7,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 7,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 8,
+      "where": "inboxAct vote",
+      "result": null
+    },
+    {
+      "q": 8,
+      "where": "inboxAct sto",
+      "result": null
+    },
+    {
+      "q": 8,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 8,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 8,
+      "where": "inboxAct obj",
+      "result": null
+    },
+    {
+      "q": 8,
+      "where": "inboxAct grp",
+      "result": null
+    },
+    {
+      "q": 8,
+      "where": "sxDo con",
+      "result": "The reporter found a decision letter had already been mailed. You look hasty."
+    },
+    {
+      "q": 8,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 8,
+      "where": "fund",
+      "result": null
+    },
+    {
+      "q": 8,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 9,
+      "where": "inboxAct grp",
+      "result": null
+    },
+    {
+      "q": 9,
+      "where": "inboxAct fail",
+      "result": null
+    },
+    {
+      "q": 9,
+      "where": "sxDo cor",
+      "result": "Alex Pruitt says: “Honestly, the paper trail is thinner than the tip suggested.”"
+    },
+    {
+      "q": 9,
+      "where": "sxDo cor",
+      "result": "The hearing is set; the committee will see the invoices within a quarter."
+    },
+    {
+      "q": 9,
+      "where": "sxDo cor",
+      "result": "You called for them to step aside. Their allies noticed."
+    },
+    {
+      "q": 9,
+      "where": "sxDo cor",
+      "result": "You said the official deserves due process."
+    },
+    {
+      "q": 9,
+      "where": "draft",
+      "result": true
+    },
+    {
+      "q": 9,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 9,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 9,
+      "where": "climb",
+      "result": null
+    },
+    {
+      "q": 10,
+      "where": "inboxAct sto",
+      "result": null
+    },
+    {
+      "q": 10,
+      "where": "inboxAct hear",
+      "result": null
+    },
+    {
+      "q": 10,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 10,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 10,
+      "where": "inboxAct grp",
+      "result": null
+    },
+    {
+      "q": 10,
+      "where": "sxDo cor",
+      "result": "Stay out of it"
+    },
+    {
+      "q": 10,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 10,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 11,
+      "where": "inboxAct vote",
+      "result": null
+    },
+    {
+      "q": 11,
+      "where": "inboxAct sto",
+      "result": null
+    },
+    {
+      "q": 11,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 11,
+      "where": "inboxAct obj",
+      "result": null
+    },
+    {
+      "q": 11,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 11,
+      "where": "inboxAct grp",
+      "result": null
+    },
+    {
+      "q": 11,
+      "where": "sxDo cor",
+      "result": "Stay out of it"
+    },
+    {
+      "q": 11,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 11,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 12,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 12,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 12,
+      "where": "inboxAct grp",
+      "result": null
+    },
+    {
+      "q": 12,
+      "where": "sxDo con",
+      "result": "The reporter found a decision letter had already been mailed. You look hasty."
+    },
+    {
+      "q": 12,
+      "where": "draft",
+      "result": true
+    },
+    {
+      "q": 12,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 12,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 13,
+      "where": "inboxAct floor",
+      "result": null
+    },
+    {
+      "q": 13,
+      "where": "inboxAct sto",
+      "result": null
+    },
+    {
+      "q": 13,
+      "where": "inboxAct sto",
+      "result": null
+    },
+    {
+      "q": 13,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 13,
+      "where": "inboxAct grp",
+      "result": null
+    },
+    {
+      "q": 13,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 13,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 13,
+      "where": "climb",
+      "result": null
+    },
+    {
+      "q": 14,
+      "where": "inboxAct carry",
+      "result": null
+    },
+    {
+      "q": 14,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 14,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 14,
+      "where": "inboxAct camp",
+      "result": null
+    },
+    {
+      "q": 14,
+      "where": "inboxAct grp",
+      "result": null
+    },
+    {
+      "q": 14,
+      "where": "inboxAct con",
+      "result": null
+    },
+    {
+      "q": 14,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 14,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 15,
+      "where": "inboxAct hear",
+      "result": null
+    },
+    {
+      "q": 15,
+      "where": "inboxAct sto",
+      "result": null
+    },
+    {
+      "q": 15,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 15,
+      "where": "inboxAct obj",
+      "result": null
+    },
+    {
+      "q": 15,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 15,
+      "where": "inboxAct grp",
+      "result": null
+    },
+    {
+      "q": 15,
+      "where": "sxDo int",
+      "result": "The profile was fair and credited your honesty."
+    },
+    {
+      "q": 15,
+      "where": "draft",
+      "result": true
+    },
+    {
+      "q": 15,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 15,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 16,
+      "where": "inboxAct hear",
+      "result": null
+    },
+    {
+      "q": 16,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 16,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 16,
+      "where": "inboxAct obj",
+      "result": null
+    },
+    {
+      "q": 16,
+      "where": "inboxAct grp",
+      "result": null
+    },
+    {
+      "q": 16,
+      "where": "inboxAct fail",
+      "result": null
+    },
+    {
+      "q": 16,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 16,
+      "where": "fund",
+      "result": null
+    },
+    {
+      "q": 16,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 17,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 17,
+      "where": "inboxAct obj",
+      "result": null
+    },
+    {
+      "q": 17,
+      "where": "inboxAct grp",
+      "result": null
+    },
+    {
+      "q": 17,
+      "where": "inboxAct ecn",
+      "result": null
+    },
+    {
+      "q": 17,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 17,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 17,
+      "where": "climb",
+      "result": null
+    },
+    {
+      "q": 18,
+      "where": "inboxAct carry",
+      "result": null
+    },
+    {
+      "q": 18,
+      "where": "inboxAct grp",
+      "result": null
+    },
+    {
+      "q": 18,
+      "where": "inboxAct ecn",
+      "result": null
+    },
+    {
+      "q": 18,
+      "where": "inboxAct ecn",
+      "result": null
+    },
+    {
+      "q": 18,
+      "where": "draft",
+      "result": true
+    },
+    {
+      "q": 18,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 18,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 19,
+      "where": "inboxAct hear",
+      "result": null
+    },
+    {
+      "q": 19,
+      "where": "inboxAct sto",
+      "result": null
+    },
+    {
+      "q": 19,
+      "where": "inboxAct obj",
+      "result": null
+    },
+    {
+      "q": 19,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 19,
+      "where": "inboxAct grp",
+      "result": null
+    },
+    {
+      "q": 19,
+      "where": "inboxAct con",
+      "result": null
+    },
+    {
+      "q": 19,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 19,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 20,
+      "where": "inboxAct carry",
+      "result": null
+    },
+    {
+      "q": 20,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 20,
+      "where": "inboxAct obj",
+      "result": null
+    },
+    {
+      "q": 20,
+      "where": "inboxAct ecn",
+      "result": null
+    },
+    {
+      "q": 20,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 20,
+      "where": "inboxAct grp",
+      "result": null
+    },
+    {
+      "q": 20,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 20,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 21,
+      "where": "inboxAct exec",
+      "result": null
+    },
+    {
+      "q": 21,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 21,
+      "where": "inboxAct obj",
+      "result": null
+    },
+    {
+      "q": 21,
+      "where": "inboxAct con",
+      "result": null
+    },
+    {
+      "q": 21,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 21,
+      "where": "inboxAct grp",
+      "result": null
+    },
+    {
+      "q": 21,
+      "where": "draft",
+      "result": true
+    },
+    {
+      "q": 21,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 21,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 21,
+      "where": "climb",
+      "result": null
+    },
+    {
+      "q": 22,
+      "where": "inboxAct floor",
+      "result": null
+    },
+    {
+      "q": 22,
+      "where": "inboxAct hear",
+      "result": null
+    },
+    {
+      "q": 22,
+      "where": "inboxAct sto",
+      "result": null
+    },
+    {
+      "q": 22,
+      "where": "inboxAct camp",
+      "result": null
+    },
+    {
+      "q": 22,
+      "where": "inboxAct con",
+      "result": null
+    },
+    {
+      "q": 22,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 22,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 22,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 23,
+      "where": "inboxAct exec",
+      "result": null
+    },
+    {
+      "q": 23,
+      "where": "inboxAct sto",
+      "result": null
+    },
+    {
+      "q": 23,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 23,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 23,
+      "where": "inboxAct grp",
+      "result": null
+    },
+    {
+      "q": 23,
+      "where": "inboxAct obj",
+      "result": null
+    },
+    {
+      "q": 23,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 23,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 24,
+      "where": "inboxAct carry",
+      "result": null
+    },
+    {
+      "q": 24,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 24,
+      "where": "inboxAct con",
+      "result": null
+    },
+    {
+      "q": 24,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 24,
+      "where": "inboxAct grp",
+      "result": null
+    },
+    {
+      "q": 24,
+      "where": "inboxAct con",
+      "result": null
+    },
+    {
+      "q": 24,
+      "where": "draft",
+      "result": true
+    },
+    {
+      "q": 24,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 24,
+      "where": "fund",
+      "result": null
+    },
+    {
+      "q": 24,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 25,
+      "where": "inboxAct floor",
+      "result": null
+    },
+    {
+      "q": 25,
+      "where": "inboxAct carry",
+      "result": null
+    },
+    {
+      "q": 25,
+      "where": "inboxAct obj",
+      "result": null
+    },
+    {
+      "q": 25,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 25,
+      "where": "inboxAct grp",
+      "result": null
+    },
+    {
+      "q": 25,
+      "where": "inboxAct con",
+      "result": null
+    },
+    {
+      "q": 25,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 25,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 25,
+      "where": "climb",
+      "result": "ush"
+    },
+    {
+      "q": 26,
+      "where": "inboxAct sto",
+      "result": null
+    },
+    {
+      "q": 26,
+      "where": "inboxAct sto",
+      "result": null
+    },
+    {
+      "q": 26,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 26,
+      "where": "inboxAct obj",
+      "result": null
+    },
+    {
+      "q": 26,
+      "where": "inboxAct grp",
+      "result": null
+    },
+    {
+      "q": 26,
+      "where": "sxDo cor",
+      "result": "Carmen Kim says: “Honestly, the paper trail is thinner than the tip suggested.”"
+    },
+    {
+      "q": 26,
+      "where": "sxDo cor",
+      "result": "The hearing is set; the committee will see the invoices within a quarter."
+    },
+    {
+      "q": 26,
+      "where": "sxDo cor",
+      "result": "You called for them to step aside. Their allies noticed."
+    },
+    {
+      "q": 26,
+      "where": "sxDo cor",
+      "result": "You said the official deserves due process."
+    },
+    {
+      "q": 26,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 26,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 27,
+      "where": "inboxAct sto",
+      "result": null
+    },
+    {
+      "q": 27,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 27,
+      "where": "inboxAct camp",
+      "result": null
+    },
+    {
+      "q": 27,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 27,
+      "where": "inboxAct grp",
+      "result": null
+    },
+    {
+      "q": 27,
+      "where": "inboxAct con",
+      "result": null
+    },
+    {
+      "q": 27,
+      "where": "sxDo cor",
+      "result": "Stay out of it"
+    },
+    {
+      "q": 27,
+      "where": "sxDo int",
+      "result": "The profile was fair."
+    },
+    {
+      "q": 27,
+      "where": "draft",
+      "result": true
+    },
+    {
+      "q": 27,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 27,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 28,
+      "where": "inboxAct exec",
+      "result": null
+    },
+    {
+      "q": 28,
+      "where": "inboxAct sto",
+      "result": null
+    },
+    {
+      "q": 28,
+      "where": "inboxAct hear",
+      "result": null
+    },
+    {
+      "q": 28,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 28,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 28,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 28,
+      "where": "sxDo cor",
+      "result": "Stay out of it"
+    },
+    {
+      "q": 28,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 28,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 29,
+      "where": "inboxAct exec",
+      "result": null
+    },
+    {
+      "q": 29,
+      "where": "inboxAct carry",
+      "result": null
+    },
+    {
+      "q": 29,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 29,
+      "where": "inboxAct grp",
+      "result": null
+    },
+    {
+      "q": 29,
+      "where": "inboxAct obj",
+      "result": null
+    },
+    {
+      "q": 29,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 29,
+      "where": "sxDo clo",
+      "result": "Omar Hughes laid out the numbers: Hospitality & services margins in Florida are 4.5% against a normal 5%: demand for hospitality & services is 25% below normal. A package near $1.9 billion “would be taken seriously.”"
+    },
+    {
+      "q": 29,
+      "where": "sxDo clo",
+      "result": "The drafting desk is open with “Spend $667 million on infrastructure”. Nothing changes until a bill passes."
+    },
+    {
+      "q": 29,
+      "where": "sxDo clo",
+      "result": "You met workers at the gate. The union will remember; the company noted who stood where."
+    },
+    {
+      "q": 29,
+      "where": "sxDo clo",
+      "result": "Your statement ran in the local paper."
+    },
+    {
+      "q": 29,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 29,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 29,
+      "where": "climb",
+      "result": null
+    },
+    {
+      "q": 30,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 30,
+      "where": "inboxAct obj",
+      "result": null
+    },
+    {
+      "q": 30,
+      "where": "inboxAct camp",
+      "result": null
+    },
+    {
+      "q": 30,
+      "where": "inboxAct grp",
+      "result": null
+    },
+    {
+      "q": 30,
+      "where": "inboxAct ecn",
+      "result": null
+    },
+    {
+      "q": 30,
+      "where": "inboxAct ecn",
+      "result": null
+    },
+    {
+      "q": 30,
+      "where": "sxDo clo",
+      "result": "You left it to state officials."
+    },
+    {
+      "q": 30,
+      "where": "draft",
+      "result": true
+    },
+    {
+      "q": 30,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 30,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 31,
+      "where": "inboxAct exec",
+      "result": null
+    },
+    {
+      "q": 31,
+      "where": "inboxAct floor",
+      "result": null
+    },
+    {
+      "q": 31,
+      "where": "inboxAct hear",
+      "result": null
+    },
+    {
+      "q": 31,
+      "where": "inboxAct sto",
+      "result": null
+    },
+    {
+      "q": 31,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 31,
+      "where": "inboxAct grp",
+      "result": null
+    },
+    {
+      "q": 31,
+      "where": "sxDo audit",
+      "result": "Consulted Priya Quigley about the review"
+    },
+    {
+      "q": 31,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 31,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 32,
+      "where": "inboxAct exec",
+      "result": null
+    },
+    {
+      "q": 32,
+      "where": "inboxAct vote",
+      "result": null
+    },
+    {
+      "q": 32,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 32,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 32,
+      "where": "inboxAct con",
+      "result": null
+    },
+    {
+      "q": 32,
+      "where": "inboxAct ecn",
+      "result": null
+    },
+    {
+      "q": 32,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 32,
+      "where": "fund",
+      "result": null
+    },
+    {
+      "q": 32,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 33,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 33,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 33,
+      "where": "inboxAct grp",
+      "result": null
+    },
+    {
+      "q": 33,
+      "where": "inboxAct con",
+      "result": null
+    },
+    {
+      "q": 33,
+      "where": "draft",
+      "result": false
+    },
+    {
+      "q": 33,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 33,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 33,
+      "where": "climb",
+      "result": null
+    },
+    {
+      "q": 34,
+      "where": "inboxAct vote",
+      "result": null
+    },
+    {
+      "q": 34,
+      "where": "inboxAct vote",
+      "result": null
+    },
+    {
+      "q": 34,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 34,
+      "where": "inboxAct grp",
+      "result": null
+    },
+    {
+      "q": 34,
+      "where": "inboxAct con",
+      "result": null
+    },
+    {
+      "q": 34,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 34,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 35,
+      "where": "inboxAct sto",
+      "result": null
+    },
+    {
+      "q": 35,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 35,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 35,
+      "where": "inboxAct grp",
+      "result": null
+    },
+    {
+      "q": 35,
+      "where": "sxDo audit",
+      "result": "Consulted Priya Quigley about the review"
+    },
+    {
+      "q": 35,
+      "where": "sxDo con",
+      "result": "The reporter found a decision letter had already been mailed. You look hasty."
+    },
+    {
+      "q": 35,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 35,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 36,
+      "where": "inboxAct grp",
+      "result": null
+    },
+    {
+      "q": 36,
+      "where": "sxDo audit",
+      "result": "Consulted Priya Quigley about the review"
+    },
+    {
+      "q": 36,
+      "where": "draft",
+      "result": false
+    },
+    {
+      "q": 36,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 36,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 37,
+      "where": "inboxAct grp",
+      "result": null
+    },
+    {
+      "q": 37,
+      "where": "inboxAct con",
+      "result": null
+    },
+    {
+      "q": 37,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 37,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 37,
+      "where": "climb",
+      "result": null
+    },
+    {
+      "q": 38,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 38,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 38,
+      "where": "inboxAct camp",
+      "result": null
+    },
+    {
+      "q": 38,
+      "where": "inboxAct grp",
+      "result": null
+    },
+    {
+      "q": 38,
+      "where": "inboxAct con",
+      "result": null
+    },
+    {
+      "q": 38,
+      "where": "sxDo con",
+      "result": "The reporter found a decision letter had already been mailed. You look hasty."
+    },
+    {
+      "q": 38,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 38,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 39,
+      "where": "inboxAct sto",
+      "result": null
+    },
+    {
+      "q": 39,
+      "where": "inboxAct grp",
+      "result": null
+    },
+    {
+      "q": 39,
+      "where": "sxDo int",
+      "result": "The profile was fair."
+    },
+    {
+      "q": 39,
+      "where": "draft",
+      "result": false
+    },
+    {
+      "q": 39,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 39,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 40,
+      "where": "inboxAct vote",
+      "result": null
+    },
+    {
+      "q": 40,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 40,
+      "where": "inboxAct grp",
+      "result": null
+    },
+    {
+      "q": 40,
+      "where": "inboxAct con",
+      "result": null
+    },
+    {
+      "q": 40,
+      "where": "sxDo audit",
+      "result": "Consulted Priya Quigley about the review"
+    },
+    {
+      "q": 40,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 40,
+      "where": "fund",
+      "result": null
+    },
+    {
+      "q": 40,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 41,
+      "where": "inboxAct sto",
+      "result": null
+    },
+    {
+      "q": 41,
+      "where": "inboxAct grp",
+      "result": null
+    },
+    {
+      "q": 41,
+      "where": "inboxAct con",
+      "result": null
+    },
+    {
+      "q": 41,
+      "where": "sxDo audit",
+      "result": "Consulted Priya Quigley about the review"
+    },
+    {
+      "q": 41,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 41,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 41,
+      "where": "climb",
+      "result": "gov"
+    },
+    {
+      "q": 42,
+      "where": "inboxAct vote",
+      "result": null
+    },
+    {
+      "q": 42,
+      "where": "inboxAct vote",
+      "result": null
+    },
+    {
+      "q": 42,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 42,
+      "where": "inboxAct grp",
+      "result": null
+    },
+    {
+      "q": 42,
+      "where": "draft",
+      "result": false
+    },
+    {
+      "q": 42,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 42,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 43,
+      "where": "inboxAct vote",
+      "result": null
+    },
+    {
+      "q": 43,
+      "where": "inboxAct sto",
+      "result": null
+    },
+    {
+      "q": 43,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 43,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 43,
+      "where": "inboxAct grp",
+      "result": null
+    },
+    {
+      "q": 43,
+      "where": "inboxAct con",
+      "result": null
+    },
+    {
+      "q": 43,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 43,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 44,
+      "where": "inboxAct vote",
+      "result": null
+    },
+    {
+      "q": 44,
+      "where": "inboxAct sto",
+      "result": null
+    },
+    {
+      "q": 44,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 44,
+      "where": "inboxAct grp",
+      "result": null
+    },
+    {
+      "q": 44,
+      "where": "sxDo audit",
+      "result": "Consulted Priya Quigley about the review"
+    },
+    {
+      "q": 44,
+      "where": "sxDo con",
+      "result": "The reporter found a decision letter had already been mailed. You look hasty."
+    },
+    {
+      "q": 44,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 44,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 45,
+      "where": "inboxAct vote",
+      "result": null
+    },
+    {
+      "q": 45,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 45,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 45,
+      "where": "draft",
+      "result": false
+    },
+    {
+      "q": 45,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 45,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 45,
+      "where": "climb",
+      "result": null
+    },
+    {
+      "q": 46,
+      "where": "inboxAct vote",
+      "result": null
+    },
+    {
+      "q": 46,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 46,
+      "where": "inboxAct camp",
+      "result": null
+    },
+    {
+      "q": 46,
+      "where": "sxDo cor",
+      "result": "Harold Iverson says: “Honestly, the paper trail is thinner than the tip suggested.”"
+    },
+    {
+      "q": 46,
+      "where": "sxDo cor",
+      "result": "The hearing is set; the committee will see the invoices within a quarter."
+    },
+    {
+      "q": 46,
+      "where": "sxDo cor",
+      "result": "You called for them to step aside. Their allies noticed."
+    },
+    {
+      "q": 46,
+      "where": "sxDo cor",
+      "result": "You said the official deserves due process."
+    },
+    {
+      "q": 46,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 46,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 47,
+      "where": "inboxAct sto",
+      "result": null
+    },
+    {
+      "q": 47,
+      "where": "sxDo cor",
+      "result": "Stay out of it"
+    },
+    {
+      "q": 47,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 48,
+      "where": "inboxAct exec",
+      "result": null
+    },
+    {
+      "q": 48,
+      "where": "inboxAct exec",
+      "result": null
+    },
+    {
+      "q": 48,
+      "where": "inboxAct exec",
+      "result": null
+    },
+    {
+      "q": 48,
+      "where": "inboxAct ecn",
+      "result": null
+    },
+    {
+      "q": 48,
+      "where": "sxDo cor",
+      "result": "Stay out of it"
+    },
+    {
+      "q": 48,
+      "where": "draft",
+      "result": true
+    },
+    {
+      "q": 48,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 48,
+      "where": "fund",
+      "result": null
+    },
+    {
+      "q": 49,
+      "where": "inboxAct exec",
+      "result": null
+    },
+    {
+      "q": 49,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 49,
+      "where": "sxDo grid",
+      "result": "Plants scheduled to close stay open for two years. The Clean Air Alliance noted it."
+    },
+    {
+      "q": 49,
+      "where": "sxDo grid",
+      "result": "Several manufacturers agreed to shift shifts and shed load at the peak. Some output was lost."
+    },
+    {
+      "q": 49,
+      "where": "sxDo grid",
+      "result": "You bought emergency power from neighboring states for $144 million. It helps this season only."
+    },
+    {
+      "q": 49,
+      "where": "sxDo grid",
+      "result": "Crews upgrade lines and substations over two years."
+    },
+    {
+      "q": 49,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 49,
+      "where": "climb",
+      "result": "pres"
+    },
+    {
+      "q": 50,
+      "where": "inboxAct exec",
+      "result": null
+    },
+    {
+      "q": 50,
+      "where": "inboxAct exec",
+      "result": null
+    },
+    {
+      "q": 50,
+      "where": "inboxAct exec",
+      "result": null
+    },
+    {
+      "q": 50,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 50,
+      "where": "inboxAct con",
+      "result": null
+    },
+    {
+      "q": 50,
+      "where": "sxDo grid",
+      "result": "Florida Power & Light was ordered to site gas capacity; permits will move at half the usual pace."
+    },
+    {
+      "q": 50,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 50,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 51,
+      "where": "inboxAct exec",
+      "result": null
+    },
+    {
+      "q": 51,
+      "where": "inboxAct exec",
+      "result": null
+    },
+    {
+      "q": 51,
+      "where": "inboxAct sto",
+      "result": null
+    },
+    {
+      "q": 51,
+      "where": "inboxAct con",
+      "result": null
+    },
+    {
+      "q": 51,
+      "where": "inboxAct ecn",
+      "result": null
+    },
+    {
+      "q": 51,
+      "where": "sxDo plant",
+      "result": "A benefits package for the host community lowers opposition. The utility adds about $32 million to the cost."
+    },
+    {
+      "q": 51,
+      "where": "sxDo int",
+      "result": "The profile was fair."
+    },
+    {
+      "q": 51,
+      "where": "sxDo plant",
+      "result": "The permit schedule shrinks. Opponents say they will go to court."
+    },
+    {
+      "q": 51,
+      "where": "sxDo plant",
+      "result": "You said publicly that the plant should not be built."
+    },
+    {
+      "q": 51,
+      "where": "draft",
+      "result": true
+    },
+    {
+      "q": 51,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 51,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 52,
+      "where": "inboxAct exec",
+      "result": null
+    },
+    {
+      "q": 52,
+      "where": "inboxAct exec",
+      "result": null
+    },
+    {
+      "q": 52,
+      "where": "inboxAct con",
+      "result": null
+    },
+    {
+      "q": 52,
+      "where": "sxDo plant",
+      "result": "Let the process run"
+    },
+    {
+      "q": 52,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 52,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 53,
+      "where": "inboxAct exec",
+      "result": null
+    },
+    {
+      "q": 53,
+      "where": "inboxAct exec",
+      "result": null
+    },
+    {
+      "q": 53,
+      "where": "sxDo con",
+      "result": "The reporter found a decision letter had already been mailed. You look hasty."
+    },
+    {
+      "q": 53,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 53,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 53,
+      "where": "climb",
+      "result": null
+    },
+    {
+      "q": 54,
+      "where": "inboxAct exec",
+      "result": null
+    },
+    {
+      "q": 54,
+      "where": "inboxAct exec",
+      "result": null
+    },
+    {
+      "q": 54,
+      "where": "inboxAct exec",
+      "result": null
+    },
+    {
+      "q": 54,
+      "where": "inboxAct exec",
+      "result": null
+    },
+    {
+      "q": 54,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 54,
+      "where": "inboxAct ecn",
+      "result": null
+    },
+    {
+      "q": 54,
+      "where": "draft",
+      "result": true
+    },
+    {
+      "q": 54,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 54,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 55,
+      "where": "inboxAct exec",
+      "result": null
+    },
+    {
+      "q": 55,
+      "where": "inboxAct exec",
+      "result": null
+    },
+    {
+      "q": 55,
+      "where": "inboxAct sto",
+      "result": null
+    },
+    {
+      "q": 55,
+      "where": "inboxAct con",
+      "result": null
+    },
+    {
+      "q": 55,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 55,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 56,
+      "where": "inboxAct exec",
+      "result": null
+    },
+    {
+      "q": 56,
+      "where": "inboxAct exec",
+      "result": null
+    },
+    {
+      "q": 56,
+      "where": "inboxAct exec",
+      "result": null
+    },
+    {
+      "q": 56,
+      "where": "inboxAct con",
+      "result": null
+    },
+    {
+      "q": 56,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 56,
+      "where": "fund",
+      "result": null
+    },
+    {
+      "q": 56,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 57,
+      "where": "inboxAct exec",
+      "result": null
+    },
+    {
+      "q": 57,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 57,
+      "where": "inboxAct con",
+      "result": null
+    },
+    {
+      "q": 57,
+      "where": "sxDo cor",
+      "result": "Opal Kowalski says: “I have invoices that do not add up.”"
+    },
+    {
+      "q": 57,
+      "where": "sxDo cor",
+      "result": "The inspector general has the files and reports back soon."
+    },
+    {
+      "q": 57,
+      "where": "sxDo cor",
+      "result": "Jordan Patel was removed immediately."
+    },
+    {
+      "q": 57,
+      "where": "sxDo cor",
+      "result": "You said the official deserves due process."
+    },
+    {
+      "q": 57,
+      "where": "draft",
+      "result": false
+    },
+    {
+      "q": 57,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 57,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 57,
+      "where": "climb",
+      "result": null
+    },
+    {
+      "q": 58,
+      "where": "inboxAct exec",
+      "result": null
+    },
+    {
+      "q": 58,
+      "where": "inboxAct exec",
+      "result": null
+    },
+    {
+      "q": 58,
+      "where": "inboxAct exec",
+      "result": null
+    },
+    {
+      "q": 58,
+      "where": "sxDo cor",
+      "result": "Stay out of it"
+    },
+    {
+      "q": 58,
+      "where": "sxDo rate",
+      "result": "Grace Banks thanked you; Kofi Kim did not. The commission is likely to grant a bit more."
+    },
+    {
+      "q": 58,
+      "where": "sxDo rate",
+      "result": "You testified beside Kofi Kim. The commission is likely to grant less."
+    },
+    {
+      "q": 58,
+      "where": "sxDo rate",
+      "result": "Ada Okafor listened, and noted that it is the commission’s decision, not yours."
+    },
+    {
+      "q": 58,
+      "where": "sxDo rate",
+      "result": "The drafting desk is open with “Limit increases in electricity rates to 3 percent a year”. Nothing changes until a bill passes."
+    },
+    {
+      "q": 58,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 58,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 59,
+      "where": "inboxAct exec",
+      "result": null
+    },
+    {
+      "q": 59,
+      "where": "inboxAct sto",
+      "result": null
+    },
+    {
+      "q": 59,
+      "where": "sxDo cor",
+      "result": "Jordan Patel was removed immediately."
+    },
+    {
+      "q": 59,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 59,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 60,
+      "where": "inboxAct exec",
+      "result": null
+    },
+    {
+      "q": 60,
+      "where": "inboxAct exec",
+      "result": null
+    },
+    {
+      "q": 60,
+      "where": "inboxAct con",
+      "result": null
+    },
+    {
+      "q": 60,
+      "where": "draft",
+      "result": true
+    },
+    {
+      "q": 60,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 60,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 61,
+      "where": "inboxAct exec",
+      "result": null
+    },
+    {
+      "q": 61,
+      "where": "inboxAct ask",
+      "result": null
+    },
+    {
+      "q": 61,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 61,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 61,
+      "where": "climb",
+      "result": null
+    },
+    {
+      "q": 62,
+      "where": "inboxAct exec",
+      "result": null
+    },
+    {
+      "q": 62,
+      "where": "inboxAct exec",
+      "result": null
+    },
+    {
+      "q": 62,
+      "where": "inboxAct camp",
+      "result": null
+    },
+    {
+      "q": 62,
+      "where": "inboxAct con",
+      "result": null
+    },
+    {
+      "q": 62,
+      "where": "relationships",
+      "result": null
+    },
+    {
+      "q": 62,
+      "where": "campaign",
+      "result": null
+    },
+    {
+      "q": 63,
+      "where": "inboxAct exec",
+      "result": null
+    },
+    {
+      "q": 63,
+      "where": "inboxAct exec",
+      "result": null
+    },
+    {
+      "q": 63,
+      "where": "inboxAct exec",
+      "result": null
+    },
+    {
+      "q": 63,
+      "where": "inboxAct sto",
+      "result": null
+    },
+    {
+      "q": 63,
+      "where": "sxDo int",
+      "result": "The profile was fair."
+    },
+    {
+      "q": 63,
+      "where": "draft",
+      "result": true
+    },
+    {
+      "q": 63,
+      "where": "relationships",
+      "result": null
+    }
+  ],
+  "end": {
+    "q": 64,
+    "R": 341255684,
+    "saveSha": "68ceeeb83411f32663e61270933751fff77b5a031718d6b3dc18fa1d38b0144e",
+    "saveBytes": 4254514,
+    "poolCount": 871,
+    "rosterCount": 1566,
+    "total": 926,
+    "poolTotal": 926,
+    "poolKinds": {
+      "vote": 471,
+      "ally": 73,
+      "help": 112,
+      "bond": 7,
+      "slight": 153,
+      "kept": 6,
+      "rival": 10,
+      "note": 38,
+      "mentor": 50,
+      "snub": 6
+    },
+    "fullRosterTotal": 1955,
+    "fullRosterKinds": {
+      "vote": 961,
+      "ally": 154,
+      "help": 329,
+      "bond": 14,
+      "slight": 344,
+      "kept": 14,
+      "rival": 13,
+      "note": 64,
+      "mentor": 50,
+      "snub": 6,
+      "met": 6
+    },
+    "roleCounts": {
+      "retired:defeated": {
+        "people": 38,
+        "records": 181,
+        "vote": 122,
+        "help": 27,
+        "other": 32
+      },
+      "retired:retired": {
+        "people": 96,
+        "records": 669,
+        "vote": 331,
+        "help": 68,
+        "other": 270
+      },
+      "retired:died": {
+        "people": 5,
+        "records": 41,
+        "vote": 18,
+        "help": 4,
+        "other": 19
+      },
+      "retired:dismissed": {
+        "people": 2,
+        "records": 11,
+        "vote": 0,
+        "help": 5,
+        "other": 6
+      },
+      "other": {
+        "people": 13,
+        "records": 24,
+        "vote": 0,
+        "help": 8,
+        "other": 16
+      },
+      "chamber:SH": {
+        "people": 52,
+        "records": 451,
+        "vote": 277,
+        "help": 24,
+        "other": 150
+      },
+      "chamber:SS": {
+        "people": 34,
+        "records": 386,
+        "vote": 176,
+        "help": 168,
+        "other": 42
+      },
+      "chamber:USH": {
+        "people": 43,
+        "records": 182,
+        "vote": 33,
+        "help": 23,
+        "other": 126
+      },
+      "chamber:USS": {
+        "people": 3,
+        "records": 10,
+        "vote": 4,
+        "help": 2,
+        "other": 4
+      }
+    },
+    "producerByKind": {
+      "ally": 154,
+      "note": 77,
+      "help": 350,
+      "vote": 963,
+      "kept": 14,
+      "rival": 13,
+      "slight": 345,
+      "mentor": 50,
+      "met": 6,
+      "bond": 14,
+      "snub": 7
+    },
+    "producerByKindSite": [
+      {
+        "kind": "vote",
+        "site": "congress.js:92",
+        "calls": 937,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "slight",
+        "site": "office.js:148",
+        "calls": 336,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "help",
+        "site": "congress.js:270",
+        "calls": 234,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "ally",
+        "site": "alliance.js:133",
+        "calls": 74,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "mentor",
+        "site": "alliance.js:64",
+        "calls": 47,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "help",
+        "site": "office.js:271",
+        "calls": 42,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "note",
+        "site": "office.js:637",
+        "calls": 28,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "vote",
+        "site": "congress.js:94",
+        "calls": 26,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "ally",
+        "site": "alliance.js:33",
+        "calls": 21,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "help",
+        "site": "world.js:54",
+        "calls": 21,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "note",
+        "site": "alliance.js:67",
+        "calls": 15,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "ally",
+        "site": "alliance.js:47",
+        "calls": 15,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "note",
+        "site": "stories.js:323",
+        "calls": 14,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "kept",
+        "site": "office.js:146",
+        "calls": 14,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "bond",
+        "site": "alliance.js:113",
+        "calls": 14,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "rival",
+        "site": "career.js:124",
+        "calls": 12,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "ally",
+        "site": "alliance.js:49",
+        "calls": 12,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "ally",
+        "site": "alliance.js:151",
+        "calls": 12,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "help",
+        "site": "office.js:272",
+        "calls": 11,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "note",
+        "site": "office.js:597",
+        "calls": 11,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "help",
+        "site": "stories.js:322",
+        "calls": 7,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "ally",
+        "site": "alliance.js:145",
+        "calls": 7,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "met",
+        "site": "stories.js:449",
+        "calls": 6,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "slight",
+        "site": "stories.js:124",
+        "calls": 5,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "help",
+        "site": "stories.js:220",
+        "calls": 5,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "help",
+        "site": "congress.js:260",
+        "calls": 5,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "ally",
+        "site": "alliance.js:149",
+        "calls": 5,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "note",
+        "site": "alliance.js:61",
+        "calls": 4,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "ally",
+        "site": "alliance.js:42",
+        "calls": 4,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "help",
+        "site": "stories.js:133",
+        "calls": 4,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "help",
+        "site": "stories.js:138",
+        "calls": 4,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "note",
+        "site": "stories.js:124",
+        "calls": 4,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "help",
+        "site": "stories.js:134",
+        "calls": 3,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "help",
+        "site": "stories.js:124",
+        "calls": 3,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "help",
+        "site": "office.js:419",
+        "calls": 3,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "ally",
+        "site": "alliance.js:50",
+        "calls": 2,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "ally",
+        "site": "alliance.js:48",
+        "calls": 2,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "mentor",
+        "site": "alliance.js:71",
+        "calls": 2,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "slight",
+        "site": "exec.js:37",
+        "calls": 2,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "slight",
+        "site": "office.js:419",
+        "calls": 1,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "mentor",
+        "site": "alliance.js:60",
+        "calls": 1,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "help",
+        "site": "stories.js:121",
+        "calls": 1,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "help",
+        "site": "stories.js:50",
+        "calls": 1,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "slight",
+        "site": "stories.js:53",
+        "calls": 1,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "note",
+        "site": "stories.js:54",
+        "calls": 1,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "snub",
+        "site": "energyui.js:117",
+        "calls": 1,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "help",
+        "site": "energyui.js:117",
+        "calls": 1,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "snub",
+        "site": "energyui.js:118",
+        "calls": 1,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "help",
+        "site": "energyui.js:136",
+        "calls": 1,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "snub",
+        "site": "energyui.js:135",
+        "calls": 1,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "help",
+        "site": "energyui.js:135",
+        "calls": 1,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "help",
+        "site": "energyui.js:137",
+        "calls": 1,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "snub",
+        "site": "energyui.js:137",
+        "calls": 1,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "rival",
+        "site": "career.js:59",
+        "calls": 1,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "help",
+        "site": "energyui.js:97",
+        "calls": 1,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "snub",
+        "site": "energyui.js:97",
+        "calls": 1,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "help",
+        "site": "energyui.js:98",
+        "calls": 1,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "snub",
+        "site": "energyui.js:98",
+        "calls": 1,
+        "droppedByTrim": 0
+      },
+      {
+        "kind": "snub",
+        "site": "energyui.js:99",
+        "calls": 1,
+        "droppedByTrim": 0
+      }
+    ],
+    "recordCounts": {
+      "produced": 1993,
+      "droppedByTrim": 0,
+      "droppedByPrune": 3,
+      "retainedPool": 926,
+      "retainedFullRoster": 1955,
+      "producedNetOfDrops": 1990,
+      "unmatchedCalls": 35
+    },
+    "trim": {
+      "events": 0,
+      "dropped": 0,
+      "people": [],
+      "capRule": "remember(): >100 -> keep top 70 by |wt|, then sort by q"
+    },
+    "prune": {
+      "events": [
+        {
+          "q": 47,
+          "people": 3,
+          "records": 3
+        }
+      ],
+      "people": 3,
+      "dropped": 3,
+      "rule": "prunePool(): pool person out.q < q-28 and no hi>=2/now/|w|>1/rv -> mem=[]"
+    },
+    "dedup": {
+      "exactDuplicateGroups": 4,
+      "exactExtraRecords": 4,
+      "exactExamples": [
+        {
+          "owner": 13,
+          "rec": {
+            "q": 30,
+            "k": "slight",
+            "w": -2,
+            "t": "heard that you broke your word to a constituency",
+            "b": 0
+          },
+          "count": 2
+        },
+        {
+          "owner": 24,
+          "rec": {
+            "q": 30,
+            "k": "slight",
+            "w": -2,
+            "t": "heard that you broke your word to a constituency",
+            "b": 0
+          },
+          "count": 2
+        },
+        {
+          "owner": 25,
+          "rec": {
+            "q": 30,
+            "k": "slight",
+            "w": -2,
+            "t": "heard that you broke your word to a constituency",
+            "b": 0
+          },
+          "count": 2
+        },
+        {
+          "owner": 53,
+          "rec": {
+            "q": 30,
+            "k": "slight",
+            "w": -2,
+            "t": "heard that you broke your word to a constituency",
+            "b": 0
+          },
+          "count": 2
+        }
+      ],
+      "sameEventGroups": 51,
+      "sameEventExtraRecords": 126,
+      "sameEventSameQuarterGroups": 0,
+      "sameEventCrossQuarterGroups": 51,
+      "sameEventExamples": [
+        {
+          "owner": 25,
+          "k": "slight",
+          "w": -2,
+          "t": "heard that you broke your word to a constituency",
+          "b": 0,
+          "count": 7,
+          "quarters": [
+            9,
+            25,
+            27,
+            28,
+            30,
+            30,
+            31
+          ]
+        },
+        {
+          "owner": 1107,
+          "k": "slight",
+          "w": -2,
+          "t": "heard that you broke your word to a constituency",
+          "b": 0,
+          "count": 7,
+          "quarters": [
+            33,
+            38,
+            40,
+            43,
+            44,
+            46,
+            47
+          ]
+        },
+        {
+          "owner": 13,
+          "k": "slight",
+          "w": -2,
+          "t": "heard that you broke your word to a constituency",
+          "b": 0,
+          "count": 6,
+          "quarters": [
+            25,
+            27,
+            28,
+            30,
+            30,
+            31
+          ]
+        },
+        {
+          "owner": 29,
+          "k": "slight",
+          "w": -2,
+          "t": "heard that you broke your word to a constituency",
+          "b": 0,
+          "count": 6,
+          "quarters": [
+            9,
+            20,
+            25,
+            28,
+            30,
+            31
+          ]
+        },
+        {
+          "owner": 79,
+          "k": "mentor",
+          "w": 0.62,
+          "t": "met with you for advice",
+          "b": 0,
+          "count": 6,
+          "quarters": [
+            54,
+            55,
+            56,
+            57,
+            58,
+            59
+          ]
+        },
+        {
+          "owner": 19,
+          "k": "slight",
+          "w": -2,
+          "t": "heard that you broke your word to a constituency",
+          "b": 0,
+          "count": 5,
+          "quarters": [
+            39,
+            40,
+            43,
+            44,
+            46
+          ]
+        },
+        {
+          "owner": 24,
+          "k": "slight",
+          "w": -2,
+          "t": "heard that you broke your word to a constituency",
+          "b": 0,
+          "count": 5,
+          "quarters": [
+            25,
+            27,
+            28,
+            30,
+            30
+          ]
+        },
+        {
+          "owner": 35,
+          "k": "slight",
+          "w": -2,
+          "t": "heard that you broke your word to a constituency",
+          "b": 0,
+          "count": 5,
+          "quarters": [
+            9,
+            20,
+            25,
+            27,
+            30
+          ]
+        }
+      ],
+      "repeatedVoteHelpSameBillGroups": 3,
+      "repeatedVoteHelpSameBillExtra": 3,
+      "repeatedVoteHelpSameBillExamples": [
+        {
+          "owner": 112,
+          "k": "help",
+          "t": "you agreed to back their Infrastructure Jobs Act",
+          "b": 113,
+          "count": 2,
+          "quarters": [
+            15,
+            20
+          ]
+        },
+        {
+          "owner": 117,
+          "k": "help",
+          "t": "you returned their co-sponsorship",
+          "b": 65,
+          "count": 2,
+          "quarters": [
+            11,
+            21
+          ]
+        },
+        {
+          "owner": 117,
+          "k": "vote",
+          "t": "voted against your Sales Tax Relief Act",
+          "b": 35,
+          "count": 2,
+          "quarters": [
+            14,
+            16
+          ]
+        }
+      ],
+      "repeatedVoteHelpNoBillGroups": 5,
+      "repeatedVoteHelpNoBillExtra": 8
+    },
+    "aging": {
+      "ageBuckets": {
+        "0-3": 12,
+        "4-11": 53,
+        "12-27": 113,
+        "28-59": 737,
+        "60+": 11
+      },
+      "noBillRecords": 297,
+      "absDecayedWeightSum": 308.15,
+      "absWtBelow005": 146,
+      "absWtBelow001": 24,
+      "absWtBelow001AndRawLE1": 23,
+      "retiredBeyond28qRecords": 220,
+      "retiredBeyond28qExamples": [
+        {
+          "owner": 2,
+          "k": "vote",
+          "w": 3,
+          "q": 14
+        },
+        {
+          "owner": 7,
+          "k": "vote",
+          "w": 3,
+          "q": 14
+        },
+        {
+          "owner": 7,
+          "k": "vote",
+          "w": 3,
+          "q": 18
+        },
+        {
+          "owner": 7,
+          "k": "vote",
+          "w": 3,
+          "q": 20
+        },
+        {
+          "owner": 20,
+          "k": "slight",
+          "w": -2,
+          "q": 10
+        }
+      ]
+    }
+  }
+}

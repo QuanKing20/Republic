@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: age doubt is zero up to 72, grows 0.18 points a year to 80, half a point a year after, and is capped at 12
+ok 1 - age doubt is zero up to 72, grows 0.18 points a year to 80, half a point a year after, and is capped at 12
+  ---
+  duration_ms: 944.4707
+  type: 'test'
+  ...
+# Subtest: age gap favours the younger nominee and is symmetric
+ok 2 - age gap favours the younger nominee and is symmetric
+  ---
+  duration_ms: 48.8279
+  type: 'test'
+  ...
+# Subtest: the age term is a public term of the general election and moves the result
+ok 3 - the age term is a public term of the general election and moves the result
+  ---
+  duration_ms: 53.7042
+  type: 'test'
+  ...
+# Subtest: a committee chair and a chamber leader hold institutional standing, a backbencher does not
+ok 4 - a committee chair and a chamber leader hold institutional standing, a backbencher does not
+  ---
+  duration_ms: 155.1733
+  type: 'test'
+  ...
+# Subtest: leadership raises name recognition, standing with party leaders and fundraising
+ok 5 - leadership raises name recognition, standing with party leaders and fundraising
+  ---
+  duration_ms: 146.2544
+  type: 'test'
+  ...
+# Subtest: an executive holds no chamber post, so leadership adds nothing there
+ok 6 - an executive holds no chamber post, so leadership adds nothing there
+  ---
+  duration_ms: 49.6639
+  type: 'test'
+  ...
+# Subtest: the readiness checklist counts in presidential and statewide primaries, never as a lock
+ok 7 - the readiness checklist counts in presidential and statewide primaries, never as a lock
+  ---
+  duration_ms: 51.5308
+  type: 'test'
+  ...
+# Subtest: the player's primary score and the explained primary terms both carry the qualifications term
+ok 8 - the player's primary score and the explained primary terms both carry the qualifications term
+  ---
+  duration_ms: 50.0942
+  type: 'test'
+  ...
+# Subtest: natural careers are reproducible and reach higher office without any state edit
+ok 9 - natural careers are reproducible and reach higher office without any state edit
+  ---
+  duration_ms: 30991.3743
+  type: 'test'
+  ...
+# Subtest: the viability label the player sees is the standing party leaders act on: one missing requirement cannot be averaged away
+ok 10 - the viability label the player sees is the standing party leaders act on: one missing requirement cannot be averaged away
+  ---
+  duration_ms: 58.5617
+  type: 'test'
+  ...
+# Subtest: age also counts in the party's choice of nominee and is explained like every other primary term
+ok 11 - age also counts in the party's choice of nominee and is explained like every other primary term
+  ---
+  duration_ms: 52.3651
+  type: 'test'
+  ...
+# Subtest: the race outlook is pure, follows the player's party and says who holds the seat
+ok 12 - the race outlook is pure, follows the player's party and says who holds the seat
+  ---
+  duration_ms: 62.4859
+  type: 'test'
+  ...
+# Subtest: a 15-year career stays inside its state, collection and time budgets
+ok 13 - a 15-year career stays inside its state, collection and time budgets
+  ---
+  duration_ms: 4673.1433
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 37532.8586
