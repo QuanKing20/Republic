@@ -372,6 +372,15 @@
         "?? docs/ch66/",
         "?? tools/qa/ch66/"
       ]
+    },
+    {
+      "at": "2026-12-18T22:00:56.641Z",
+      "branch": "freebuff/ch69-regression-gates-1218",
+      "head": "22b63e0ff05f85d0211ec7a8bc1a0cfe225719b7",
+      "owner": "fb2-ch69-regression-gates-1218",
+      "remote": "22b63e0ff05f85d0211ec7a8bc1a0cfe225719b7",
+      "note": "CH69 checkpoint: deterministic math fixes career-holdout and m14b on Node22/26; save-integrity evidence and CH61 LF attrs repaired",
+      "dirty": []
     }
   ]
 }
