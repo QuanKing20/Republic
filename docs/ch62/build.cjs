@@ -8,9 +8,10 @@ const BASE_SRC_TREE = "d3a92a4b0d84630bd1d81037a2a49362a0e60d4c";
 const HARNESS_ORDER = ["util", "pack", "data", "mapdata", "helpers", "parser", "policy", "economy", "econ", "macro", "fiscal", "justice", "energy", "politics", "congress", "calendar", "office", "alliance", "sim", "art", "look", "paint", "pface", "beliefs", "world", "mind", "campaign", "contest", "career", "candidacy", "exec", "courts", "ui", "drafting", "screens", "hq", "nightview", "story", "stories", "govui", "econui", "justui", "storyui", "grassroots", "crew", "projects", "energyui", "foreign", "polling", "pollwatch", "help", "encyc", "almanac", "natview", "scenes", "menu", "legview", "exdesk", "exview", "save-store", "save-browser"];
 const ARMS = {
   ct: { version: "ch60-ct-1", selection: "rng-free", math: true, cache: false, reference: true, referenceDir: "docs/ch60/candidate/ct" },
-  opt: { version: "ch62-opt-1", selection: "rng-free", math: true, cache: "optimized", optimized: true }
+  opt: { version: "ch62-opt-1", selection: "rng-free", math: true, cache: "optimized", optimized: true },
+  proto: { version: "ch62-proto-1", selection: "rng-free", math: true, cache: "optimized", optimized: true, prototype: true }
 };
-const BUILD_ARMS = ["opt"];
+const BUILD_ARMS = ["opt", "proto"];
 const sha = x => crypto.createHash("sha256").update(x).digest("hex");
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
 const readBuf = f => fs.readFileSync(path.join(ROOT, f));
@@ -119,7 +120,7 @@ function transformSource(files, arm) {
   if (vc !== 1) throw Error("CH49 common version placeholder count " + vc);
   common = common.replace("ch49-deterministic-candidate-1", cfg.version);
   const routeUi = read("docs/ch62/runtime/route-ui.js");
-  const runtime = [common, routeUi, cfg.math ? mathBlock(cfg.cache) : "", cfg.cache === "ch33" ? pSelectionBlock() : "", cfg.optimized ? read("docs/ch62/runtime/fast-sin.cjs") : "", cfg.optimized ? read("docs/ch62/runtime/opt-cache.cjs") : ""].join("\n");
+  const runtime = [common, routeUi, cfg.math ? mathBlock(cfg.cache) : "", cfg.cache === "ch33" ? pSelectionBlock() : "", cfg.optimized ? read(cfg.prototype ? "docs/ch62/runtime/proto-fast-sin.cjs" : "docs/ch62/runtime/fast-sin.cjs") : "", cfg.optimized ? read("docs/ch62/runtime/opt-cache.cjs") : ""].join("\n");
   // Apply deterministic source transforms to base files only; append runtime after.
   let powCount = 0;
   for (const f of Object.keys(files).sort()) {
@@ -181,6 +182,12 @@ function transformSource(files, arm) {
     files["main.js"] = files["main.js"].replace(mm[0], '"use strict";' + mm[1] + 'ch60OptInFromUrl();' + mm[1] + 'stApply();');
   }
   files["util.js"] = files["util.js"] + "\n" + runtime + "\n";
+  if (cfg.prototype) {
+    const oldProd = "const [ah, al] = split(a), [bh, bl] = split(b);";
+    const newProd = "const ca = SPLIT * a, ah = ca - (ca - a), al = a - ah; const cb = SPLIT * b, bh = cb - (cb - b), bl = b - bh;";
+    files["util.js"] = replaceOne(files["util.js"], oldProd, newProd, "prototype allocation-free twoProd");
+    counts.prototypeTwoProd = "inline-split";
+  }
   counts.routeUi = true;
   // Sanity: no remaining raw pow/star/transcendental call sites in generated game code (runtime excluded).
   for (const f of Object.keys(files).sort()) {
@@ -190,7 +197,7 @@ function transformSource(files, arm) {
     if (cfg.math && /Math\.(exp|log10|log|sin|cos|tanh|sqrt)\(/.test(code)) throw Error("math site remains in " + f);
     if (/\*\*/.test(code.replace(/\/\/.*$/gm, ""))) { /* comments may contain **; runtime check below covers code */ }
   }
-  return { files, counts, runtimeFiles: ["vendor/ch49-common.js", "runtime/route-ui.js", ...(cfg.math ? ["vendor/ch32-math.cjs", "vendor/ch33-cache.cjs"] : []), ...(cfg.cache === "ch33" ? ["vendor/ch23-rules.cjs"] : []), ...(cfg.optimized ? ["runtime/fast-sin.cjs", "runtime/opt-cache.cjs"] : [])] };
+  return { files, counts, runtimeFiles: ["vendor/ch49-common.js", "runtime/route-ui.js", ...(cfg.math ? ["vendor/ch32-math.cjs", "vendor/ch33-cache.cjs"] : []), ...(cfg.cache === "ch33" ? ["vendor/ch23-rules.cjs"] : []), ...(cfg.optimized ? [cfg.prototype ? "runtime/proto-fast-sin.cjs" : "runtime/fast-sin.cjs", "runtime/opt-cache.cjs"] : [])] };
 }
 function buildArm(arm, mf) {
   const outDir = path.join(ROOT, "docs/ch62/candidate", arm);

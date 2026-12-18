@@ -11,7 +11,7 @@ const args = parseArgs(process.argv.slice(2));
 const job = JSON.parse(fs.readFileSync(path.join(ROOT, "docs/ch62/bench-jobs.json"), "utf8")).jobs.find(j => j.id === args.job);
 if (!job) throw Error("unknown job " + args.job);
 const arm = args.arm || "legacy";
-if (!["legacy", "ct", "opt"].includes(arm)) throw Error("unknown arm " + arm);
+if (!["legacy", "ct", "opt", "proto"].includes(arm)) throw Error("unknown arm " + arm);
 const isCand = arm !== "legacy";
 if (isCand && !ARMS[arm]) throw Error("unknown arm " + arm);
 const version = isCand ? ARMS[arm].version : null;
@@ -99,7 +99,7 @@ const out = {
   autosaveMs: +autosaveMs.toFixed(3), routePersistMs: +routePersistMs.toFixed(3), totalMs: +totalMs.toFixed(3),
   sizes: { plainBytes, autosaveBytes, routePersistBytes, maxPlainBytes: plainBytes },
   finalPlainSha256: finalPlainHash, finalState: { q: summary.q, off: summary.off, cash: summary.cash, age: summary.age }, errors: bot.errors.length,
-  routeEnvelopeMeta, cacheStats: isCand ? bot.g.run("ch60CacheStats()") : null, fastSinStats: isCand ? bot.g.run("typeof CH62_FAST_SIN !== 'undefined' ? CH62_FAST_SIN.stats : null") : null,
+  routeEnvelopeMeta, cacheStats: isCand ? bot.g.run("ch60CacheStats()") : null, fastSinStats: isCand ? bot.g.run("typeof CH62_FAST_SIN !== 'undefined' ? CH62_FAST_SIN.stats : null") : null, protoSinStats: isCand ? bot.g.run("typeof CH62_PROTO_SIN !== 'undefined' ? CH62_PROTO_SIN.stats : null") : null,
   peakRssKb: process.resourceUsage().maxRSS,
   samples: { stepMs, observerMs }, storedSha256: hash(storedText)
 };

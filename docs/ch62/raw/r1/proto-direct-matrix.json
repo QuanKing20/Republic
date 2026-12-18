@@ -1,0 +1,357 @@
+{
+ "schema": "ch62-r1-proto-direct/1",
+ "version": "ch62-proto-1",
+ "at": "2026-12-18T17:17:56.578Z",
+ "hosts": [
+  "node26",
+  "node22",
+  "chrome"
+ ],
+ "comparisons": {
+  "P62-1/node26": {
+   "ref": "docs/ch62/raw/direct/ct/P62-1/node26-direct.json",
+   "exact": true,
+   "diffCount": 0,
+   "diffs": [],
+   "refTraceHash": "cae0f2eff5c7fe341cf06673a91a470009c5b70da9eb52b36dfe590f2da2e777",
+   "gotTraceHash": "7413bd3894c073121591d12d82cc8497f72237345d7913b636fd64139af693e9"
+  },
+  "P62-1/node22": {
+   "ref": "docs/ch62/raw/direct/ct/P62-1/node22-direct.json",
+   "exact": true,
+   "diffCount": 0,
+   "diffs": [],
+   "refTraceHash": "cae0f2eff5c7fe341cf06673a91a470009c5b70da9eb52b36dfe590f2da2e777",
+   "gotTraceHash": "7413bd3894c073121591d12d82cc8497f72237345d7913b636fd64139af693e9"
+  },
+  "P62-1/chrome": {
+   "ref": "docs/ch62/raw/direct/ct/P62-1/chrome-direct.json",
+   "exact": true,
+   "diffCount": 0,
+   "diffs": [],
+   "refTraceHash": "cae0f2eff5c7fe341cf06673a91a470009c5b70da9eb52b36dfe590f2da2e777",
+   "gotTraceHash": "7413bd3894c073121591d12d82cc8497f72237345d7913b636fd64139af693e9"
+  },
+  "P62-2/node26": {
+   "ref": "docs/ch62/raw/direct/ct/P62-2/node26-direct.json",
+   "exact": true,
+   "diffCount": 0,
+   "diffs": [],
+   "refTraceHash": "7ff3394a7a0a321003958cdbcd03ba6e872aa7a00deb853c5c22184a0c111745",
+   "gotTraceHash": "4b9ad68cef5a02d7703dc02dbb801abf05d3c39bb4caad1b85095cd803325928"
+  },
+  "P62-2/node22": {
+   "ref": "docs/ch62/raw/direct/ct/P62-2/node22-direct.json",
+   "exact": true,
+   "diffCount": 0,
+   "diffs": [],
+   "refTraceHash": "7ff3394a7a0a321003958cdbcd03ba6e872aa7a00deb853c5c22184a0c111745",
+   "gotTraceHash": "4b9ad68cef5a02d7703dc02dbb801abf05d3c39bb4caad1b85095cd803325928"
+  },
+  "P62-2/chrome": {
+   "ref": "docs/ch62/raw/direct/ct/P62-2/chrome-direct.json",
+   "exact": true,
+   "diffCount": 0,
+   "diffs": [],
+   "refTraceHash": "7ff3394a7a0a321003958cdbcd03ba6e872aa7a00deb853c5c22184a0c111745",
+   "gotTraceHash": "4b9ad68cef5a02d7703dc02dbb801abf05d3c39bb4caad1b85095cd803325928"
+  }
+ },
+ "runs": {
+  "P62-1/node26": {
+   "arm": "proto",
+   "runtime": "v26.14.0",
+   "browser": null,
+   "qEnd": 32,
+   "pass": true,
+   "summary": {
+    "q": 32,
+    "held": 1,
+    "age": 46,
+    "cash": 0,
+    "off": 0,
+    "run": "seat",
+    "en": {
+     "yr": 2034,
+     "k": "seat"
+    },
+    "obs": 0,
+    "elections": 4,
+    "won": 3,
+    "lost": 1,
+    "wonOffices": [
+     "seat",
+     "seat",
+     "seat"
+    ],
+    "lostOffices": [
+     "ush"
+    ],
+    "first": {
+     "State House": 1,
+     "Citizen": 23
+    },
+    "bills": {
+     "filed": 7,
+     "enacted": 0,
+     "died": 0,
+     "tried": 8
+    },
+    "funnelKeys": 4,
+    "errors": 0,
+    "errs": []
+   },
+   "timings": {
+    "totalMs": 4106.9,
+    "stepsMs": 2866.4
+   },
+   "traceHash": "7413bd3894c073121591d12d82cc8497f72237345d7913b636fd64139af693e9",
+   "ms": 4201
+  },
+  "P62-1/node22": {
+   "arm": "proto",
+   "runtime": "v22.24.0",
+   "browser": null,
+   "qEnd": 32,
+   "pass": true,
+   "summary": {
+    "q": 32,
+    "held": 1,
+    "age": 46,
+    "cash": 0,
+    "off": 0,
+    "run": "seat",
+    "en": {
+     "yr": 2034,
+     "k": "seat"
+    },
+    "obs": 0,
+    "elections": 4,
+    "won": 3,
+    "lost": 1,
+    "wonOffices": [
+     "seat",
+     "seat",
+     "seat"
+    ],
+    "lostOffices": [
+     "ush"
+    ],
+    "first": {
+     "State House": 1,
+     "Citizen": 23
+    },
+    "bills": {
+     "filed": 7,
+     "enacted": 0,
+     "died": 0,
+     "tried": 8
+    },
+    "funnelKeys": 4,
+    "errors": 0,
+    "errs": []
+   },
+   "timings": {
+    "totalMs": 6602.1,
+    "stepsMs": 3969.2
+   },
+   "traceHash": "7413bd3894c073121591d12d82cc8497f72237345d7913b636fd64139af693e9",
+   "ms": 6680
+  },
+  "P62-1/chrome": {
+   "arm": "proto",
+   "runtime": "v26.14.0",
+   "browser": "159.0.8154.6",
+   "qEnd": 32,
+   "pass": true,
+   "summary": {
+    "q": 32,
+    "held": 1,
+    "age": 46,
+    "cash": 0,
+    "off": 0,
+    "run": "seat",
+    "en": {
+     "yr": 2034,
+     "k": "seat"
+    },
+    "obs": 0,
+    "elections": 4,
+    "won": 3,
+    "lost": 1,
+    "wonOffices": [
+     "seat",
+     "seat",
+     "seat"
+    ],
+    "lostOffices": [
+     "ush"
+    ],
+    "first": {
+     "State House": 1,
+     "Citizen": 23
+    },
+    "bills": {
+     "filed": 7,
+     "enacted": 0,
+     "died": 0,
+     "tried": 8
+    },
+    "funnelKeys": 4,
+    "errors": 0,
+    "errs": []
+   },
+   "timings": {
+    "totalMs": 6834.2,
+    "stepsMs": 1467.4
+   },
+   "traceHash": "7413bd3894c073121591d12d82cc8497f72237345d7913b636fd64139af693e9",
+   "ms": 7412
+  },
+  "P62-2/node26": {
+   "arm": "proto",
+   "runtime": "v26.14.0",
+   "browser": null,
+   "qEnd": 32,
+   "pass": true,
+   "summary": {
+    "q": 32,
+    "held": 1,
+    "age": 49,
+    "cash": 36,
+    "off": 0,
+    "run": "seat",
+    "en": {
+     "yr": 2034,
+     "k": "seat"
+    },
+    "obs": 0,
+    "elections": 4,
+    "won": 4,
+    "lost": 0,
+    "wonOffices": [
+     "seat",
+     "seat",
+     "seat",
+     "seat"
+    ],
+    "lostOffices": [],
+    "first": {
+     "State House": 1
+    },
+    "bills": {
+     "filed": 16,
+     "enacted": 0,
+     "died": 0,
+     "tried": 16
+    },
+    "funnelKeys": 3,
+    "errors": 0,
+    "errs": []
+   },
+   "timings": {
+    "totalMs": 3978.1,
+    "stepsMs": 2809.8
+   },
+   "traceHash": "4b9ad68cef5a02d7703dc02dbb801abf05d3c39bb4caad1b85095cd803325928",
+   "ms": 4085
+  },
+  "P62-2/node22": {
+   "arm": "proto",
+   "runtime": "v22.24.0",
+   "browser": null,
+   "qEnd": 32,
+   "pass": true,
+   "summary": {
+    "q": 32,
+    "held": 1,
+    "age": 49,
+    "cash": 36,
+    "off": 0,
+    "run": "seat",
+    "en": {
+     "yr": 2034,
+     "k": "seat"
+    },
+    "obs": 0,
+    "elections": 4,
+    "won": 4,
+    "lost": 0,
+    "wonOffices": [
+     "seat",
+     "seat",
+     "seat",
+     "seat"
+    ],
+    "lostOffices": [],
+    "first": {
+     "State House": 1
+    },
+    "bills": {
+     "filed": 16,
+     "enacted": 0,
+     "died": 0,
+     "tried": 16
+    },
+    "funnelKeys": 3,
+    "errors": 0,
+    "errs": []
+   },
+   "timings": {
+    "totalMs": 5798,
+    "stepsMs": 4035.2
+   },
+   "traceHash": "4b9ad68cef5a02d7703dc02dbb801abf05d3c39bb4caad1b85095cd803325928",
+   "ms": 5891
+  },
+  "P62-2/chrome": {
+   "arm": "proto",
+   "runtime": "v26.14.0",
+   "browser": "159.0.8154.6",
+   "qEnd": 32,
+   "pass": true,
+   "summary": {
+    "q": 32,
+    "held": 1,
+    "age": 49,
+    "cash": 36,
+    "off": 0,
+    "run": "seat",
+    "en": {
+     "yr": 2034,
+     "k": "seat"
+    },
+    "obs": 0,
+    "elections": 4,
+    "won": 4,
+    "lost": 0,
+    "wonOffices": [
+     "seat",
+     "seat",
+     "seat",
+     "seat"
+    ],
+    "lostOffices": [],
+    "first": {
+     "State House": 1
+    },
+    "bills": {
+     "filed": 16,
+     "enacted": 0,
+     "died": 0,
+     "tried": 16
+    },
+    "funnelKeys": 3,
+    "errors": 0,
+    "errs": []
+   },
+   "timings": {
+    "totalMs": 6397.4,
+    "stepsMs": 1382.5
+   },
+   "traceHash": "4b9ad68cef5a02d7703dc02dbb801abf05d3c39bb4caad1b85095cd803325928",
+   "ms": 6996
+  }
+ },
+ "failures": []
+}

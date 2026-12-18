@@ -30,16 +30,16 @@ Preregistration is in `docs/ch62/PREREGISTRATION.md` (untouched; holdouts P62-1 
 
 ### 2. Paired benchmark (B62-1 and B62-2, Node 26.14.0, fresh processes)
 
-Design: 1 excluded warm-up per arm/job, 3 paired rounds × 2 mirrored sweeps = 6 samples per arm/job; arms `legacy,ct,opt`; medians, p95 and paired ratios are computed in `docs/ch62/raw/bench-summary.json`; raw runs are under `docs/ch62/raw/bench/runs/` and warm-ups under `docs/ch62/raw/bench/warmup/`.
+Design: 1 excluded warm-up per arm/job, 3 paired rounds × 2 mirrored sweeps = 6 samples per arm/job; arms `legacy,ct,opt`; raw runs are under `docs/ch62/raw/bench/runs/` and warm-ups under `docs/ch62/raw/bench/warmup/`. **Correction (CH62-R1):** the original `docs/ch62/raw/bench-summary.json` receipt is retained unchanged but has `jobs: {}`; corrected independent recomputation is in `docs/ch62/raw/bench-summary.v2.json` (schema `ch62-bench/2`, 36 raw sources, populated jobs, finite ratios). The table ratios below come from that v2 report; `aggregate-recompute.test.cjs` covers missing arms/jobs, missing/non-finite metrics, duplicate samples and invalid denominators.
 
 | Job | Arm | stepsMs median | stepsMs p95 | totalMs median | totalMs p95 | autosaveMs median | peak RSS median KB | peak RSS p95 KB | steps ratio vs legacy | total ratio vs legacy |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| B62-1 | legacy | 1590.0 | 1758.3 | 1944.8 | 2103.9 | 192.8 | 186598 | 187796 | - | - |
-| B62-1 | ct | 5122.9 | 5336.0 | 5907.8 | 6126.2 | 227.4 | 221696 | 224188 | - | - |
-| B62-1 | opt | 3027.1 | 3084.6 | 3503.2 | 3539.0 | 227.3 | 241964 | 247816 | - | - |
-| B62-2 | legacy | 1551.5 | 1658.5 | 1907.4 | 2039.0 | 213.8 | 186932 | 187784 | - | - |
-| B62-2 | ct | 4914.0 | 4976.8 | 5614.0 | 5660.9 | 222.2 | 217776 | 227756 | - | - |
-| B62-2 | opt | 3051.3 | 3346.2 | 3502.1 | 3776.8 | 221.9 | 243758 | 250064 | - | - |
+| B62-1 | legacy | 1590.0 | 1758.3 | 1944.8 | 2103.9 | 192.8 | 186598 | 187796 | 1.0000 | 1.0000 |
+| B62-1 | ct | 5122.9 | 5336.0 | 5907.8 | 6126.2 | 227.4 | 221696 | 224188 | 3.2219 | 3.0378 |
+| B62-1 | opt | 3027.1 | 3084.6 | 3503.2 | 3539.0 | 227.3 | 241964 | 247816 | 1.9038 | 1.8013 |
+| B62-2 | legacy | 1551.5 | 1658.5 | 1907.4 | 2039.0 | 213.8 | 186932 | 187784 | 1.0000 | 1.0000 |
+| B62-2 | ct | 4914.0 | 4976.8 | 5614.0 | 5660.9 | 222.2 | 217776 | 227756 | 3.1672 | 2.9433 |
+| B62-2 | opt | 3051.3 | 3346.2 | 3502.1 | 3776.8 | 221.9 | 243758 | 250064 | 1.9667 | 1.8361 |
 
 Raw paired samples (6 per arm/job; mirrored sweep order; all raw receipts under `docs/ch62/raw/bench/runs/`):
 
@@ -53,7 +53,7 @@ Raw paired samples (6 per arm/job; mirrored sweep order; all raw receipts under 
 | B62-2 | opt | 3207.3, 3040.8, 3346.2, 2923.8, 3000.6, 3061.9 | 3677.2, 3485.0, 3776.8, 3355.3, 3446.6, 3519.2 | 240.2, 227.6, 212.4, 215.9, 216.1, 242.6 |
 
 
-**Benchmark result: performance target NOT met.** On B62-1, opt steps median 3027.1 ms is -× legacy (NaN%; limit +10%), and total is -× (NaN%). On B62-2, opt steps median 3051.3 ms is -× legacy (NaN%), and total is -× (NaN%). CT reproduces the CH60 regression: -× legacy on B62-1 (NaN%) and -× on B62-2 (NaN%). Opt reduces steps versus CT by NaN% on B62-1 and NaN% on B62-2, but remains about 1.9–2.0× legacy. Opt peak RSS median is 241964/243758 KB versus legacy 186598/186932 KB and CT 221696/217776 KB. All runs had 0 errors and opt final plain hashes equal CT (B62-1 `f9562216be739f239f564efaf58e7b5a2d5ee96e722a1660c809874b215fab71`; B62-2 `04aac348290aee8389810a7c3adcaefb0b6571b6b6a3eac7f38ec137ba27a487`). The <=10% step regression target is not attainable with the preregistered exact bounded-cache/fixed-point-sine candidate: stop honestly, report failure, and do not activate or merge.
+**Benchmark result: performance target NOT met.** On B62-1, opt steps median 3027.1 ms is 1.9038× legacy (+90.4%; limit +10%), and total 3503.2 ms is 1.8013× (+80.1%). On B62-2, opt steps median 3051.3 ms is 1.9667× legacy (+96.7%), and total 3502.1 ms is 1.8361× (+83.6%). CT reproduces the CH60 regression: 3.2219× legacy on B62-1 (+222.2%) and 3.1672× on B62-2 (+216.7%). Opt reduces steps versus CT by 40.9% on B62-1 and 37.9% on B62-2, but remains about 1.9–2.0× legacy. Opt peak RSS median is 241964/243758 KB versus legacy 186598/186932 KB and CT 221696/217776 KB. All runs had 0 errors and opt final plain hashes equal CT (B62-1 `f9562216be739f239f564efaf58e7b5a2d5ee96e722a1660c809874b215fab71`; B62-2 `04aac348290aee8389810a7c3adcaefb0b6571b6b6a3eac7f38ec137ba27a487`). The <=10% step regression target is not attainable with the preregistered exact bounded-cache/fixed-point-sine candidate: stop honestly, report failure, and do not activate or merge.
 
 ### 3. CPU profile (`docs/ch62/raw/profile-summary.json`, B62-1, excluded from benchmark)
 
@@ -67,6 +67,35 @@ Total sampled self time: legacy 2,104.76 ms; CT 6,292.49 ms; opt 3,826.60 ms. CT
 - Fixed `Float64Array` open-addressed hash cache: same hit rates but slower on this host than Map due to hash/probe overhead; rejected.
 - Approximate or native Math fast paths or tolerance guards: prohibited; only the exact-guarded 128-bit sine path with CH32 fallback was retained.
 - Route serialization-only optimization: serialization is a small share; cannot close the gap.
+
+## CH62-R1 — evidence correction and performance feasibility
+
+**R1 status:** draft evidence correction only; no production merge or default activation. Full machine receipt: `docs/ch62/raw/evidence-r1.json`.
+
+### 1. Benchmark aggregation correction
+
+The historical `docs/ch62/raw/bench-summary.json` receipt is preserved byte-for-byte (including its empty `jobs: {}` object), and all 36 raw sample files are unchanged. The original code initialized `jobs: {}` but did not populate it, and the original README renderer read a non-existent `stepRatio` field, which produced `-` and `NaN`. The corrected independent recomputation is `docs/ch62/raw/bench-summary.v2.json` (schema `ch62-bench/2`): 36 raw sources, source manifest SHA-256 `fb42c897f23524d7f642338ed2773e02c7aa36b988307196351385afa4c63081`, populated jobs and 6 samples per arm/job. The table and ratios above are corrected from this v2 report. No benchmark was rerun for this documentation fix.
+
+`docs/ch62/aggregate-recompute.cjs` reads only raw run receipts and validates expected jobs/arms, sample counts, finite metrics, duplicate samples, arm order, versions and positive legacy denominators. `docs/ch62/aggregate-recompute.test.cjs` passes **6/6** tests, covering valid full matrix, missing job/arm, missing/non-finite metrics, duplicate samples, invalid denominators and actual raw recomputation (`docs/ch62/raw/r1/aggregate-tests.log`).
+
+### 2. Exact-performance feasibility study (35-minute timebox, stopped honestly)
+
+Profile findings: opt is dominated by cache dispatch (`CH62_MATH` wrapper ~334 ms), BigInt fixed-point sine (`fast@` ~309 ms), `twoProd` (~282 ms), `rPower` wrapper (~144 ms), `power` (~88 ms), `expParts` (~89 ms) and GC (~122 ms). This supported one strongest prototype: `proto` / `ch62-proto-1` under `docs/ch62/candidate/proto` (default-off, CT reference unchanged), with a guarded pure-IEEE double-double sine fast path for `|x| <= 2^32` (guard `2^-64`, CH32 fallback on uncertainty/range) and an allocation-free inline split in exact `twoProd`. The CH23 power algorithm and CH32 fallback remain exact CT references.
+
+Exactness: **0 differences** on 29,883 grid fast cases (3,127 exercised fallback) and **6/6 exact** cross-host holdouts P62-1/P62-2 on Node 26.14.0, Node 22.24.0 and Chromium 159.0.8154.6 against CT (`docs/ch62/raw/r1/proto-direct-matrix.json`). The 146,838 career sine misses in B62-1 were 146,272 fast + 566 guarded fallback + 0 out-of-range. Both B62 benchmark jobs had 0 errors and proto final plain hashes equal opt.
+
+| Job | Arm | stepsMs median | totalMs median | peak RSS median KB | steps ratio vs legacy | total ratio vs legacy |
+|---|---|---:|---:|---:|---:|---:|
+| B62-1 | legacy | 1484.9 | 1816.5 | 182454 | 1.0000 | 1.0000 |
+| B62-1 | opt | 2879.7 | 3351.7 | 241100 | 1.9394 | 1.8451 |
+| B62-1 | proto | 2782.4 | 3237.5 | 239156 | 1.8739 | 1.7822 |
+| B62-2 | legacy | 1487.4 | 1834.8 | 182610 | 1.0000 | 1.0000 |
+| B62-2 | opt | 3139.8 | 3634.1 | 242874 | 2.1110 | 1.9807 |
+| B62-2 | proto | 2948.0 | 3383.4 | 244446 | 1.9821 | 1.8440 |
+
+Fresh paired benchmark: 3 rounds × 2 mirrored sweeps, 1 excluded warm-up per arm/job, raw receipts in `docs/ch62/raw/bench-r1/`. Proto is modestly faster than opt: paired median steps ratio to legacy 1.8662 vs 1.9599 on B62-1 and 1.9200 vs 2.0470 on B62-2 (about 4.8% and 6.2% lower than opt), and sampled util self time fell from 1783.0 to 1594.4 ms. **The <=10% target is still far away:** proto remains ~1.87–1.98× legacy and would need about 1.1 seconds removed from a run. The profile shows the remaining cost is spread across cache dispatch, exact double-double power, CH32 fallback and GC, so further micro-optimization cannot plausibly close that gap within the timebox. Inline `twoProd` split gave no measurable gain (V8 likely already inlined it). Compiled deterministic math was unavailable (no `clang`, `gcc`, `emcc`, `wat2wasm` or `wasm-ld` in PATH; MSVC has no wasm path; no new dependency or spend allowed). Input-specific lookup tables were rejected because 146k unique sine and 95k unique power misses vary broadly and would not generalize to untouched holdouts.
+
+Limits: proto was validated only for grid exactness, six cross-host holdouts and benchmark hash equality; desktop, resume, gates and long-career qualification were not rerun because the target still fails and the timebox ended. All evidence is author-only Windows. Stop honestly: no production activation or merge.
 
 ## Inherited production holdout isolation
 
