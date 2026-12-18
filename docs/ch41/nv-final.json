@@ -1,0 +1,293 @@
+{
+  "cfg": {
+    "st": "NV",
+    "pt": "D",
+    "sd": 391057,
+    "start": "office",
+    "se": "comp",
+    "nm": "QA Player",
+    "ix": -40,
+    "pri": [
+      "edu",
+      "hlt"
+    ],
+    "age": 45
+  },
+  "timeline": [
+    {
+      "q": 1,
+      "office": 0,
+      "ICH": "SH",
+      "eligible": [
+        "SH"
+      ],
+      "draft": "SH"
+    },
+    {
+      "q": 2,
+      "office": 0,
+      "ICH": "SH",
+      "eligible": [
+        "SH"
+      ],
+      "draft": "SH"
+    },
+    {
+      "q": 3,
+      "office": 0,
+      "ICH": "SH",
+      "eligible": [
+        "SH"
+      ],
+      "draft": "SH"
+    },
+    {
+      "q": 4,
+      "office": 0,
+      "ICH": "SH",
+      "eligible": [
+        "SH"
+      ],
+      "draft": "SH"
+    },
+    {
+      "q": 5,
+      "office": 0,
+      "ICH": "SH",
+      "eligible": [
+        "SH"
+      ],
+      "draft": "SH"
+    },
+    {
+      "q": 6,
+      "office": 0,
+      "ICH": "SH",
+      "eligible": [
+        "SH"
+      ],
+      "draft": "SH"
+    },
+    {
+      "q": 7,
+      "office": 0,
+      "ICH": "SH",
+      "eligible": [
+        "SH"
+      ],
+      "draft": "SH"
+    },
+    {
+      "q": 8,
+      "office": 0,
+      "ICH": "SH",
+      "eligible": [
+        "SH"
+      ],
+      "draft": "SH"
+    },
+    {
+      "q": 9,
+      "office": 0,
+      "ICH": "SH",
+      "eligible": [
+        "SH"
+      ],
+      "draft": "SH"
+    },
+    {
+      "q": 10,
+      "office": 0,
+      "ICH": "SH",
+      "eligible": [
+        "SH"
+      ],
+      "draft": "SH"
+    },
+    {
+      "q": 11,
+      "office": 0,
+      "ICH": "SH",
+      "eligible": [
+        "SH"
+      ],
+      "draft": "SH"
+    },
+    {
+      "q": 12,
+      "office": 0,
+      "ICH": "SH",
+      "eligible": [
+        "SH"
+      ],
+      "draft": "SH"
+    },
+    {
+      "q": 13,
+      "office": 0,
+      "ICH": "SH",
+      "eligible": [
+        "SH"
+      ],
+      "draft": "SH"
+    },
+    {
+      "q": 14,
+      "office": 0,
+      "ICH": "SH",
+      "eligible": [
+        "SH"
+      ],
+      "draft": "SH"
+    },
+    {
+      "q": 15,
+      "office": 4,
+      "ICH": "SH",
+      "eligible": [
+        "USH"
+      ],
+      "draft": "SH"
+    },
+    {
+      "q": 16,
+      "office": 4,
+      "ICH": "SH",
+      "eligible": [
+        "USH"
+      ],
+      "draft": "SH"
+    }
+  ],
+  "continuation": [
+    {
+      "q": 17,
+      "live": {
+        "calls": [
+          {
+            "args": [
+              "Cut sales tax by 0.3 points.",
+              "Sales Tax Relief Act"
+            ],
+            "before": {
+              "q": 16,
+              "office": 4,
+              "ICH": "SH",
+              "eligible": [
+                "USH"
+              ],
+              "draft": "SH"
+            },
+            "ok": true,
+            "message": ""
+          }
+        ],
+        "hash": "d230152986a51f681c86cddbee82132e3fbe310c4d85fe0115ef12ebc4bf4cab"
+      },
+      "loaded": {
+        "calls": [
+          {
+            "args": [
+              "Cut sales tax by 0.3 points.",
+              "Sales Tax Relief Act"
+            ],
+            "before": {
+              "q": 16,
+              "office": 4,
+              "ICH": "",
+              "eligible": [
+                "USH"
+              ],
+              "draft": "USH"
+            },
+            "ok": true,
+            "message": ""
+          }
+        ],
+        "hash": "d230152986a51f681c86cddbee82132e3fbe310c4d85fe0115ef12ebc4bf4cab"
+      },
+      "equal": true
+    },
+    {
+      "q": 18,
+      "live": {
+        "calls": [],
+        "hash": "9ed24e6e3b4f0d49e734141a7185432950d889a54fedb09577bc11d2bc15e56b"
+      },
+      "loaded": {
+        "calls": [],
+        "hash": "9ed24e6e3b4f0d49e734141a7185432950d889a54fedb09577bc11d2bc15e56b"
+      },
+      "equal": true
+    },
+    {
+      "q": 19,
+      "live": {
+        "calls": [
+          {
+            "args": [
+              "Increase the minimum wage by $1.",
+              "Living Wage Act"
+            ],
+            "before": {
+              "q": 18,
+              "office": 4,
+              "ICH": "USH",
+              "eligible": [
+                "USH"
+              ],
+              "draft": "USH"
+            },
+            "ok": true,
+            "message": "Paid organizers and canvassers ($29k): your ground game grows, and fades if you stop."
+          }
+        ],
+        "hash": "a5444ee3e7103e894184d11e11fd391c6441df1c24c8804b9c56349f4c2b5f18"
+      },
+      "loaded": {
+        "calls": [
+          {
+            "args": [
+              "Increase the minimum wage by $1.",
+              "Living Wage Act"
+            ],
+            "before": {
+              "q": 18,
+              "office": 4,
+              "ICH": "USH",
+              "eligible": [
+                "USH"
+              ],
+              "draft": "USH"
+            },
+            "ok": true,
+            "message": "Paid organizers and canvassers ($29k): your ground game grows, and fades if you stop."
+          }
+        ],
+        "hash": "a5444ee3e7103e894184d11e11fd391c6441df1c24c8804b9c56349f4c2b5f18"
+      },
+      "equal": true
+    }
+  ],
+  "reload": {
+    "sha256": "1e06bb6d674ca899a0068ef8719de80f54131cb04eababee6a95586c4f5c997e",
+    "live": {
+      "q": 16,
+      "office": 4,
+      "ICH": "SH",
+      "eligible": [
+        "USH"
+      ],
+      "draft": "SH"
+    },
+    "loaded": {
+      "q": 16,
+      "office": 4,
+      "ICH": "",
+      "eligible": [
+        "USH"
+      ],
+      "draft": "USH"
+    }
+  }
+}

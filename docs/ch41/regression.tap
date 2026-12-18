@@ -1,0 +1,1161 @@
+TAP version 13
+# Subtest: nq(4) autosaves once, and the autosave is the state after the fourth quarter
+ok 1 - nq(4) autosaves once, and the autosave is the state after the fourth quarter
+  ---
+  duration_ms: 2374.139673
+  type: 'test'
+  ...
+# Subtest: an interrupted advance still autosaves where it stopped
+ok 2 - an interrupted advance still autosaves where it stopped
+  ---
+  duration_ms: 1193.211329
+  type: 'test'
+  ...
+# Subtest: IndexedDB load does not read an older slot while worker serialization is pending
+ok 3 - IndexedDB load does not read an older slot while worker serialization is pending
+  ---
+  duration_ms: 509.90722
+  type: 'test'
+  ...
+# Subtest: IndexedDB authorizes the exact record only after successful semantic load
+ok 4 - IndexedDB authorizes the exact record only after successful semantic load
+  ---
+  duration_ms: 589.52816
+  type: 'test'
+  ...
+# Subtest: a bill that has passed both chambers and waits for the executive blocks an identical filing (QA-59ac08)
+ok 5 - a bill that has passed both chambers and waits for the executive blocks an identical filing (QA-59ac08)
+  ---
+  duration_ms: 279.584544
+  type: 'test'
+  ...
+# Subtest: a bill amended into the text of a new filing blocks it, whatever its title (QA-59ac08)
+ok 6 - a bill amended into the text of a new filing blocks it, whatever its title (QA-59ac08)
+  ---
+  duration_ms: 150.867069
+  type: 'test'
+  ...
+# Subtest: a bill another member sponsors blocks an identical filing and is named with its number
+ok 7 - a bill another member sponsors blocks an identical filing and is named with its number
+  ---
+  duration_ms: 175.989431
+  type: 'test'
+  ...
+# Subtest: a bill that died, failed or became law may be reintroduced; every live state refuses it
+ok 8 - a bill that died, failed or became law may be reintroduced; every live state refuses it
+  ---
+  duration_ms: 884.867218
+  type: 'test'
+  ...
+# Subtest: two of the player's own bills that negotiation makes identical are consolidated: the older is kept (QA-59ac08)
+ok 9 - two of the player's own bills that negotiation makes identical are consolidated: the older is kept (QA-59ac08)
+  ---
+  duration_ms: 104.77126
+  type: 'test'
+  ...
+# Subtest: the player's bill is never the one set aside for another sponsor's: the twin of it is
+ok 10 - the player's bill is never the one set aside for another sponsor's: the twin of it is
+  ---
+  duration_ms: 123.802304
+  type: 'test'
+  ...
+# Subtest: a bill already in conference or on the executive's desk is the one kept; two such bills are left alone; different bills are never merged
+ok 11 - a bill already in conference or on the executive's desk is the one kept; two such bills are left alone; different bills are never merged
+  ---
+  duration_ms: 128.011072
+  type: 'test'
+  ...
+# Subtest: QA-59ac08 original: strategist, Vermont, Democrat, seed 163 never has two identical live bills in a chamber
+ok 12 - QA-59ac08 original: strategist, Vermont, Democrat, seed 163 never has two identical live bills in a chamber
+  ---
+  duration_ms: 6066.036017
+  type: 'test'
+  ...
+# Subtest: the Chamber tab follows the player's chamber when the office changes, and keeps a manual choice until then
+ok 13 - the Chamber tab follows the player's chamber when the office changes, and keeps a manual choice until then
+  ---
+  duration_ms: 242.668852
+  type: 'test'
+  ...
+# Subtest: loading or starting a game forgets the last office, so the tab re-syncs
+ok 14 - loading or starting a game forgets the last office, so the tab re-syncs
+  ---
+  duration_ms: 134.805571
+  type: 'test'
+  ...
+# Subtest: citizen begins without government budget or staff
+ok 15 - citizen begins without government budget or staff
+  ---
+  duration_ms: 514.606144
+  type: 'test'
+  ...
+# Subtest: organizer begins without government budget or staff
+ok 16 - organizer begins without government budget or staff
+  ---
+  duration_ms: 294.963434
+  type: 'test'
+  ...
+# Subtest: structure: 435 representatives, 100 senators, 538 electors including DC
+ok 17 - structure: 435 representatives, 100 senators, 538 electors including DC
+  ---
+  duration_ms: 256.187186
+  type: 'test'
+  ...
+# Subtest: state House and Senate are independent chambers
+ok 18 - state House and Senate are independent chambers
+  ---
+  duration_ms: 396.591175
+  type: 'test'
+  ...
+# Subtest: members are persistent politicians with districts, ideology, ambition
+ok 19 - members are persistent politicians with districts, ideology, ambition
+  ---
+  duration_ms: 294.699728
+  type: 'test'
+  ...
+# Subtest: committees: chairs come from the majority, every chamber is organized
+ok 20 - committees: chairs come from the majority, every chamber is organized
+  ---
+  duration_ms: 152.531033
+  type: 'test'
+  ...
+# Subtest: player can request committee seats
+ok 21 - player can request committee seats
+  ---
+  duration_ms: 191.156958
+  type: 'test'
+  ...
+# Subtest: elections: chambers elect on independent cycles; senate classes are staggered
+ok 22 - elections: chambers elect on independent cycles; senate classes are staggered
+  ---
+  duration_ms: 1047.402088
+  type: 'test'
+  ...
+# Subtest: process: a state bill passes committee, both chambers, and the governor with a recorded history
+ok 23 - process: a state bill passes committee, both chambers, and the governor with a recorded history
+  ---
+  duration_ms: 813.498185
+  type: 'test'
+  ...
+# Subtest: process: a chair from the other party can bottle a bill in committee, and the history says why
+ok 24 - process: a chair from the other party can bottle a bill in committee, and the history says why
+  ---
+  duration_ms: 561.909667
+  type: 'test'
+  ...
+# Subtest: process: committees amend bills that cannot win a majority at full strength
+ok 25 - process: committees amend bills that cannot win a majority at full strength
+  ---
+  duration_ms: 654.897082
+  type: 'test'
+  ...
+# Subtest: filibuster: cloture needs 60 votes in the U.S. Senate; reconciliation bypasses it for fiscal bills
+ok 26 - filibuster: cloture needs 60 votes in the U.S. Senate; reconciliation bypasses it for fiscal bills
+  ---
+  duration_ms: 3969.417818
+  type: 'test'
+  ...
+# Subtest: bicameral differences go to conference and are reconciled
+ok 27 - bicameral differences go to conference and are reconciled
+  ---
+  duration_ms: 1366.438911
+  type: 'test'
+  ...
+# Subtest: executive: vetoes and two-thirds overrides
+ok 28 - executive: vetoes and two-thirds overrides
+  ---
+  duration_ms: 3941.408147
+  type: 'test'
+  ...
+# Subtest: distinct powers: state officials cannot make federal law and vice versa
+ok 29 - distinct powers: state officials cannot make federal law and vice versa
+  ---
+  duration_ms: 778.120956
+  type: 'test'
+  ...
+# Subtest: federal laws apply to every state; state laws only to the home state
+ok 30 - federal laws apply to every state; state laws only to the home state
+  ---
+  duration_ms: 4718.569875
+  type: 'test'
+  ...
+# Subtest: whip count matches the roll call
+ok 31 - whip count matches the roll call
+  ---
+  duration_ms: 872.113597
+  type: 'test'
+  ...
+# Subtest: career: winning a federal race moves the player into Congress
+ok 32 - career: winning a federal race moves the player into Congress
+  ---
+  duration_ms: 2901.489574
+  type: 'test'
+  ...
+# Subtest: career: running for a state office and losing keeps your seat if it is not up
+ok 33 - career: running for a state office and losing keeps your seat if it is not up
+  ---
+  duration_ms: 804.619625
+  type: 'test'
+  ...
+# Subtest: history explains outcomes
+ok 34 - history explains outcomes
+  ---
+  duration_ms: 1048.045424
+  type: 'test'
+  ...
+# Subtest: save, load and migration keep institutions
+ok 35 - save, load and migration keep institutions
+  ---
+  duration_ms: 2468.501854
+  type: 'test'
+  ...
+# Subtest: UI renders every chamber, the bill cards and the elections tab
+ok 36 - UI renders every chamber, the bill cards and the elections tab
+  ---
+  duration_ms: 502.785643
+  type: 'test'
+  ...
+# Subtest: long run with institutions stays finite and bills are bounded
+ok 37 - long run with institutions stays finite and bills are bounded
+  ---
+  duration_ms: 9966.562443
+  type: 'test'
+  ...
+# refused b8d77c60cb6ef5db3edcd8bfba5a33539f68a166b5e6f9cf75b1963a9a95e52b {
+#   q: 'Q2 2027',
+#   ch: 'SH',
+#   ev: 'markup',
+#   t: 'Chair Carmen Voss (R) refused to hold a markup.',
+#   outcome: {
+#     kind: 'refused',
+#     q: 1,
+#     nextDeal: 2,
+#     issues: [],
+#     yes: undefined,
+#     no: undefined
+#   }
+# } open
+# refused b8d77c60cb6ef5db3edcd8bfba5a33539f68a166b5e6f9cf75b1963a9a95e52b {
+#   q: 'Q2 2027',
+#   ch: 'SH',
+#   ev: 'markup',
+#   t: 'Chair Carmen Voss (R) refused to hold a markup.',
+#   outcome: {
+#     kind: 'refused',
+#     q: 1,
+#     nextDeal: 2,
+#     issues: [],
+#     yes: undefined,
+#     no: undefined
+#   }
+# } open
+# failed c551100ae8c0e4904158f23c2302b295295248008dae4499cef1b4cf64b4e668 {
+#   q: 'Q2 2027',
+#   ch: 'SH',
+#   ev: 'dead',
+#   t: 'Education Committee voted 1–32 against reporting; no compromise amendment (budget offset, means-test, pilot, audits, local projects) could win a majority.',
+#   outcome: {
+#     kind: 'failed',
+#     q: 1,
+#     nextDeal: 2,
+#     issues: [ 'edu' ],
+#     yes: 1,
+#     no: 32
+#   }
+# } open
+# failed c551100ae8c0e4904158f23c2302b295295248008dae4499cef1b4cf64b4e668 {
+#   q: 'Q2 2027',
+#   ch: 'SH',
+#   ev: 'dead',
+#   t: 'Education Committee voted 1–32 against reporting; no compromise amendment (budget offset, means-test, pilot, audits, local projects) could win a majority.',
+#   outcome: {
+#     kind: 'failed',
+#     q: 1,
+#     nextDeal: 2,
+#     issues: [ 'edu' ],
+#     yes: 1,
+#     no: 32
+#   }
+# } open
+# reported 8018b96ef00e8185d809a3307f5e450f303eeac51496887ee3bad152b6dd4d4f {
+#   q: 'Q2 2027',
+#   ch: 'SH',
+#   ev: 'markup',
+#   t: 'Markup: Education Committee voted 33–0 to report the bill to the floor; second reading, and the bill is placed on the calendar.',
+#   outcome: {
+#     kind: 'reported',
+#     q: 1,
+#     nextDeal: 2,
+#     issues: [ 'edu' ],
+#     yes: 33,
+#     no: 0
+#   }
+# } kept
+# reported 8018b96ef00e8185d809a3307f5e450f303eeac51496887ee3bad152b6dd4d4f {
+#   q: 'Q2 2027',
+#   ch: 'SH',
+#   ev: 'markup',
+#   t: 'Markup: Education Committee voted 33–0 to report the bill to the floor; second reading, and the bill is placed on the calendar.',
+#   outcome: {
+#     kind: 'reported',
+#     q: 1,
+#     nextDeal: 2,
+#     issues: [ 'edu' ],
+#     yes: 33,
+#     no: 0
+#   }
+# } kept
+# base import refused 38f446aba3aa66bd8cd26363cccef67679451595774dd3392ba887fb1e48965d
+# base import failed 1b3b73378bfc4ea53c5f406a146807695569e18d56cfc8aa3bf9f2cb5cedeba2
+# base import reported 524267b7ffb6d52a95a812d7c67fd3db256e8426a30b2e2778a08bb4076f1c0c
+# {
+#   legacy: 'kept',
+#   deadline: 'kept',
+#   late: 'broken',
+#   early: 'broken',
+#   ambiguous: 'broken',
+#   stale: 'broken',
+#   unknown: 'broken',
+#   tie: 'broken',
+#   refused: 'broken',
+#   hearing: 'broken',
+#   missing: 'broken',
+#   wrong: 'broken',
+#   npc: 'broken',
+#   request: 'broken',
+#   program: 'broken',
+#   invalid: 'broken',
+#   minority: 'broken',
+#   unrelated: 'broken',
+#   signed: 'kept',
+#   veto: 'broken',
+#   pass: 'kept',
+#   beforeDeal: 'broken',
+#   otherBill: 'broken',
+#   changed: 'broken'
+# }
+# Subtest: committee refused survives exact reload
+ok 38 - committee refused survives exact reload
+  ---
+  duration_ms: 904.351013
+  type: 'test'
+  ...
+# Subtest: committee failed survives exact reload
+ok 39 - committee failed survives exact reload
+  ---
+  duration_ms: 634.887369
+  type: 'test'
+  ...
+# Subtest: committee reported survives exact reload
+ok 40 - committee reported survives exact reload
+  ---
+  duration_ms: 553.65232
+  type: 'test'
+  ...
+# Subtest: import base refused
+ok 41 - import base refused
+  ---
+  duration_ms: 210.478974
+  type: 'test'
+  ...
+# Subtest: import base failed
+ok 42 - import base failed
+  ---
+  duration_ms: 255.438364
+  type: 'test'
+  ...
+# Subtest: import base reported
+ok 43 - import base reported
+  ---
+  duration_ms: 181.618777
+  type: 'test'
+  ...
+# Subtest: outcome, timing, sponsor and subject controls
+ok 44 - outcome, timing, sponsor and subject controls
+  ---
+  duration_ms: 397.441835
+  type: 'test'
+  ...
+# Subtest: passage and enactment use the text actually advanced
+ok 45 - passage and enactment use the text actually advanced
+  ---
+  duration_ms: 343.373686
+  type: 'test'
+  ...
+# Subtest: the title is its own field and becomes the bill's title
+ok 46 - the title is its own field and becomes the bill's title
+  ---
+  duration_ms: 734.137807
+  type: 'test'
+  ...
+# Subtest: a Title line pasted into the text moves into the title field
+ok 47 - a Title line pasted into the text moves into the title field
+  ---
+  duration_ms: 405.471268
+  type: 'test'
+  ...
+# Subtest: editing the text after analysis makes the analysis stale and blocks introduction
+ok 48 - editing the text after analysis makes the analysis stale and blocks introduction
+  ---
+  duration_ms: 488.12655
+  type: 'test'
+  ...
+# Subtest: changing the title or the chamber also invalidates the analysis
+ok 49 - changing the title or the chamber also invalidates the analysis
+  ---
+  duration_ms: 581.38047
+  type: 'test'
+  ...
+# Subtest: analyzing consumes no bill number and changes nothing in the game
+ok 50 - analyzing consumes no bill number and changes nothing in the game
+  ---
+  duration_ms: 688.808572
+  type: 'test'
+  ...
+# Subtest: rejected provisions are never filed silently under the original title
+ok 51 - rejected provisions are never filed silently under the original title
+  ---
+  duration_ms: 176.421254
+  type: 'test'
+  ...
+# Subtest: a federal $400 million proposal is analyzed at national scale
+ok 52 - a federal $400 million proposal is analyzed at national scale
+  ---
+  duration_ms: 252.352229
+  type: 'test'
+  ...
+# Subtest: a private citizen sees a practice desk with no filing controls or committee claims
+ok 53 - a private citizen sees a practice desk with no filing controls or committee claims
+  ---
+  duration_ms: 208.975204
+  type: 'test'
+  ...
+# Subtest: saved drafts keep title and text, reopen, delete, and survive save and load
+ok 54 - saved drafts keep title and text, reopen, delete, and survive save and load
+  ---
+  duration_ms: 190.877554
+  type: 'test'
+  ...
+# Subtest: the title survives committee, the floor and enactment
+ok 55 - the title survives committee, the floor and enactment
+  ---
+  duration_ms: 715.304427
+  type: 'test'
+  ...
+# Subtest: a title with markup is escaped where it is shown
+ok 56 - a title with markup is escaped where it is shown
+  ---
+  duration_ms: 184.323028
+  type: 'test'
+  ...
+# Subtest: starting a new career clears the previous career's analysis and title
+ok 57 - starting a new career clears the previous career's analysis and title
+  ---
+  duration_ms: 238.791681
+  type: 'test'
+  ...
+# Subtest: the Office agenda shows where legislation on each platform promise stands, and updates as a bill moves
+ok 58 - the Office agenda shows where legislation on each platform promise stands, and updates as a bill moves
+  ---
+  duration_ms: 321.840051
+  type: 'test'
+  ...
+# Subtest: a pasted Title line survives repeated splitting, analysis and rendering
+ok 59 - a pasted Title line survives repeated splitting, analysis and rendering
+  ---
+  duration_ms: 422.145894
+  type: 'test'
+  ...
+# Subtest: an analysis expires when time passes, even though the draft is unchanged
+ok 60 - an analysis expires when time passes, even though the draft is unchanged
+  ---
+  duration_ms: 413.216785
+  type: 'test'
+  ...
+# Subtest: an analysis also expires when the bill numbering or the laws in force change
+ok 61 - an analysis also expires when the bill numbering or the laws in force change
+  ---
+  duration_ms: 353.91783
+  type: 'test'
+  ...
+# Subtest: unsaved drafting state never leaks between careers or into a loaded save
+ok 62 - unsaved drafting state never leaks between careers or into a loaded save
+  ---
+  duration_ms: 352.810952
+  type: 'test'
+  ...
+# Subtest: automatic repeated increase/reduction titles remain unique beyond five bills
+ok 63 - automatic repeated increase/reduction titles remain unique beyond five bills
+  ---
+  duration_ms: 121.512881
+  type: 'test'
+  ...
+# Subtest: citizen first run, lost race and first win
+ok 64 - citizen first run, lost race and first win
+  ---
+  duration_ms: 543.486771
+  type: 'test'
+  ...
+# Subtest: organizer first run, lost race and first win
+ok 65 - organizer first run, lost race and first win
+  ---
+  duration_ms: 182.224037
+  type: 'test'
+  ...
+# Subtest: legacy opening and pending decision render without rewriting the save
+ok 66 - legacy opening and pending decision render without rewriting the save
+  ---
+  duration_ms: 323.269861
+  type: 'test'
+  ...
+# Subtest: a former citizen who served and lost keeps the comeback route
+ok 67 - a former citizen who served and lost keeps the comeback route
+  ---
+  duration_ms: 215.801637
+  type: 'test'
+  ...
+# Subtest: opinion: a private citizen has no job approval, only name identification
+ok 68 - opinion: a private citizen has no job approval, only name identification
+  ---
+  duration_ms: 492.724382
+  type: 'test'
+  ...
+# Subtest: opinion: name identification, favorability, job approval and ballot support are separate numbers
+ok 69 - opinion: name identification, favorability, job approval and ballot support are separate numbers
+  ---
+  duration_ms: 189.779434
+  type: 'test'
+  ...
+# Subtest: polls: deterministic, published with sample size and margin of error, and use no random numbers
+ok 70 - polls: deterministic, published with sample size and margin of error, and use no random numbers
+  ---
+  duration_ms: 227.910626
+  type: 'test'
+  ...
+# Subtest: ballot access: a first-time candidate needs petition signatures, and filing is then possible
+ok 71 - ballot access: a first-time candidate needs petition signatures, and filing is then possible
+  ---
+  duration_ms: 189.36845
+  type: 'test'
+  ...
+# Subtest: a local fight: a named leader, a real place, choices that change support, and a lasting record
+ok 72 - a local fight: a named leader, a real place, choices that change support, and a lasting record
+  ---
+  duration_ms: 673.966819
+  type: 'test'
+  ...
+# Subtest: the county party: your answer is remembered by the chair
+ok 73 - the county party: your answer is remembered by the chair
+  ---
+  duration_ms: 174.976364
+  type: 'test'
+  ...
+# Subtest: opposition research: a false denial costs more than disclosure
+ok 74 - opposition research: a false denial costs more than disclosure
+  ---
+  duration_ms: 345.433576
+  type: 'test'
+  ...
+# Subtest: a full natural career: build a base, file, win the primary and the general, take office
+ok 75 - a full natural career: build a base, file, win the primary and the general, take office
+  ---
+  duration_ms: 2909.425324
+  type: 'test'
+  ...
+# Subtest: loading a save keeps the executive-transition marker so a change of governor is still noticed
+ok 76 - loading a save keeps the executive-transition marker so a change of governor is still noticed
+  ---
+  duration_ms: 215.499186
+  type: 'test'
+  ...
+# Subtest: door-knocking and house meetings do not repeat the same paragraph quarter after quarter
+ok 77 - door-knocking and house meetings do not repeat the same paragraph quarter after quarter
+  ---
+  duration_ms: 151.176288
+  type: 'test'
+  ...
+# Subtest: campaign offers that are still open on election night are closed, not carried into office
+ok 78 - campaign offers that are still open on election night are closed, not carried into office
+  ---
+  duration_ms: 314.728641
+  type: 'test'
+  ...
+# Subtest: Poll Watch: a sitting member is never shown as their own opponent
+ok 79 - Poll Watch: a sitting member is never shown as their own opponent
+  ---
+  duration_ms: 356.895971
+  type: 'test'
+  ...
+# Subtest: Poll Watch: polls are kept per race, and an independent faces a three-way field
+ok 80 - Poll Watch: polls are kept per race, and an independent faces a three-way field
+  ---
+  duration_ms: 267.33573
+  type: 'test'
+  ...
+# Subtest: a filed campaign is withdrawn deliberately, and the card says what is lost
+ok 81 - a filed campaign is withdrawn deliberately, and the card says what is lost
+  ---
+  duration_ms: 186.230051
+  type: 'test'
+  ...
+# Subtest: a declared candidate's race card opens the campaign, and names the primary when the seat is held by your own party
+ok 82 - a declared candidate's race card opens the campaign, and names the primary when the seat is held by your own party
+  ---
+  duration_ms: 229.296653
+  type: 'test'
+  ...
+# Subtest: the petition drive is offered again in a later cycle if it closed without a filing
+ok 83 - the petition drive is offered again in a later cycle if it closed without a filing
+  ---
+  duration_ms: 374.014576
+  type: 'test'
+  ...
+# Subtest: a waiting story is never described as nothing waiting on the citizen's front page
+ok 84 - a waiting story is never described as nothing waiting on the citizen's front page
+  ---
+  duration_ms: 197.724685
+  type: 'test'
+  ...
+# Subtest: the petition drive is an Elections operation, and the story file only reports it
+ok 85 - the petition drive is an Elections operation, and the story file only reports it
+  ---
+  duration_ms: 172.663717
+  type: 'test'
+  ...
+# Subtest: a citizen without a ballot-access rule is not shown a drive
+ok 86 - a citizen without a ballot-access rule is not shown a drive
+  ---
+  duration_ms: 149.239982
+  type: 'test'
+  ...
+# Subtest: the desk count is the real total and appears exactly once
+ok 87 - the desk count is the real total and appears exactly once
+  ---
+  duration_ms: 983.122965
+  type: 'test'
+  ...
+# Subtest: the desk total counts a signature waiting on the executive
+ok 88 - the desk total counts a signature waiting on the executive
+  ---
+  duration_ms: 172.777852
+  type: 'test'
+  ...
+# Subtest: every role renders the Office without mutating the game or consuming the random stream
+ok 89 - every role renders the Office without mutating the game or consuming the random stream
+  ---
+  duration_ms: 1142.303985
+  type: 'test'
+  ...
+# Subtest: the Office gives each office the duties that office actually has
+ok 90 - the Office gives each office the duties that office actually has
+  ---
+  duration_ms: 656.869065
+  type: 'test'
+  ...
+# Subtest: the executive summary reports the real agencies, orders and cases
+ok 91 - the executive summary reports the real agencies, orders and cases
+  ---
+  duration_ms: 164.786324
+  type: 'test'
+  ...
+# Subtest: an executive is never offered a floor vote it cannot cast
+ok 92 - an executive is never offered a floor vote it cannot cast
+  ---
+  duration_ms: 254.840456
+  type: 'test'
+  ...
+# Subtest: the citizen path presents one set of named actions before the decision desk
+ok 93 - the citizen path presents one set of named actions before the decision desk
+  ---
+  duration_ms: 260.215043
+  type: 'test'
+  ...
+# Subtest: no office means no job approval, and no promises means no invented word score
+ok 94 - no office means no job approval, and no promises means no invented word score
+  ---
+  duration_ms: 233.770543
+  type: 'test'
+  ...
+# Subtest: the command header is the only page title
+ok 95 - the command header is the only page title
+  ---
+  duration_ms: 218.334879
+  type: 'test'
+  ...
+# Subtest: disabled office controls explain themselves
+ok 96 - disabled office controls explain themselves
+  ---
+  duration_ms: 105.584125
+  type: 'test'
+  ...
+# Subtest: a former official has no payroll panel to tend
+ok 97 - a former official has no payroll panel to tend
+  ---
+  duration_ms: 291.1702
+  type: 'test'
+  ...
+# Subtest: the briefing never repeats the desk count it sits under
+ok 98 - the briefing never repeats the desk count it sits under
+  ---
+  duration_ms: 162.685213
+  type: 'test'
+  ...
+# Subtest: a citizen is not told their staff will handle the rest
+ok 99 - a citizen is not told their staff will handle the rest
+  ---
+  duration_ms: 227.641753
+  type: 'test'
+  ...
+# Subtest: out-of-office work arrives with a real headline
+ok 100 - out-of-office work arrives with a real headline
+  ---
+  duration_ms: 147.434115
+  type: 'test'
+  ...
+# Subtest: constituent casework requires an office to do it
+ok 101 - constituent casework requires an office to do it
+  ---
+  duration_ms: 328.700686
+  type: 'test'
+  ...
+# Subtest: the rail badge and the desk show the same number
+ok 102 - the rail badge and the desk show the same number
+  ---
+  duration_ms: 185.296163
+  type: 'test'
+  ...
+# Subtest: the shell shows no office money to someone who holds no office
+ok 103 - the shell shows no office money to someone who holds no office
+  ---
+  duration_ms: 452.832709
+  type: 'test'
+  ...
+# Subtest: a story addressed to a chamber leaves the desk with that chamber
+ok 104 - a story addressed to a chamber leaves the desk with that chamber
+  ---
+  duration_ms: 560.392922
+  type: 'test'
+  ...
+# Subtest: an executive's platform promise is credited through the request channel
+ok 105 - an executive's platform promise is credited through the request channel
+  ---
+  duration_ms: 574.153832
+  type: 'test'
+  ...
+# Subtest: an incumbent is not urged to run for the seat they already hold
+ok 106 - an incumbent is not urged to run for the seat they already hold
+  ---
+  duration_ms: 300.439783
+  type: 'test'
+  ...
+# Subtest: the desk does not claim staff the office does not have
+ok 107 - the desk does not claim staff the office does not have
+  ---
+  duration_ms: 233.465735
+  type: 'test'
+  ...
+# Subtest: a group card asks for a pledge on that group's own subject
+ok 108 - a group card asks for a pledge on that group's own subject
+  ---
+  duration_ms: 156.662151
+  type: 'test'
+  ...
+# Subtest: a platform reminder addressed to an old office leaves with it
+ok 109 - a platform reminder addressed to an old office leaves with it
+  ---
+  duration_ms: 126.083099
+  type: 'test'
+  ...
+# Subtest: a member's request for your vote does not follow you into the executive
+ok 110 - a member's request for your vote does not follow you into the executive
+  ---
+  duration_ms: 148.00744
+  type: 'test'
+  ...
+# Subtest: the Office names the colleagues who actually decide the quarter
+ok 111 - the Office names the colleagues who actually decide the quarter
+  ---
+  duration_ms: 107.780329
+  type: 'test'
+  ...
+# Subtest: casework counts the residents the office actually helped, disappointed or left waiting
+ok 112 - casework counts the residents the office actually helped, disappointed or left waiting
+  ---
+  duration_ms: 111.611411
+  type: 'test'
+  ...
+# Subtest: the staff panel states the capacity and payroll the model actually gives
+ok 113 - the staff panel states the capacity and payroll the model actually gives
+  ---
+  duration_ms: 119.012937
+  type: 'test'
+  ...
+# Subtest: the president answers to the country, not to a district archetype
+ok 114 - the president answers to the country, not to a district archetype
+  ---
+  duration_ms: 599.020165
+  type: 'test'
+  ...
+# Subtest: a governor reads the state's own unemployment, pay and legislature
+ok 115 - a governor reads the state's own unemployment, pay and legislature
+  ---
+  duration_ms: 165.340818
+  type: 'test'
+  ...
+# Subtest: a member still reads a district: competitiveness, industry and drift
+ok 116 - a member still reads a district: competitiveness, industry and drift
+  ---
+  duration_ms: 180.909824
+  type: 'test'
+  ...
+# Subtest: the nomination sheet names the arithmetic, the experience and whose agenda it is
+ok 117 - the nomination sheet names the arithmetic, the experience and whose agenda it is
+  ---
+  duration_ms: 238.336453
+  type: 'test'
+  ...
+# Subtest: a vacancy names the department's real condition and a real act
+ok 118 - a vacancy names the department's real condition and a real act
+  ---
+  duration_ms: 363.751747
+  type: 'test'
+  ...
+# Subtest: a sitting official is never shown the out-of-office file
+ok 119 - a sitting official is never shown the out-of-office file
+  ---
+  duration_ms: 335.127738
+  type: 'test'
+  ...
+# Subtest: the out-of-office file closes once the office is held
+ok 120 - the out-of-office file closes once the office is held
+  ---
+  duration_ms: 369.350258
+  type: 'test'
+  ...
+# Subtest: a president is given the nomination itself, with the Senate arithmetic
+ok 121 - a president is given the nomination itself, with the Senate arithmetic
+  ---
+  duration_ms: 290.050765
+  type: 'test'
+  ...
+# Subtest: a governor with every post filled is offered the orders only they can sign
+ok 122 - a governor with every post filled is offered the orders only they can sign
+  ---
+  duration_ms: 124.758825
+  type: 'test'
+  ...
+# Subtest: a quiet legislative quarter offers a stalled bill's real options and their price
+ok 123 - a quiet legislative quarter offers a stalled bill's real options and their price
+  ---
+  duration_ms: 225.686719
+  type: 'test'
+  ...
+# Subtest: a member with no bill is asked to start the work, and the duplicate CTA is gone
+ok 124 - a member with no bill is asked to start the work, and the duplicate CTA is gone
+  ---
+  duration_ms: 295.32725
+  type: 'test'
+  ...
+# Subtest: the Office follows the last enacted law into its outcome reviews
+ok 125 - the Office follows the last enacted law into its outcome reviews
+  ---
+  duration_ms: 160.643202
+  type: 'test'
+  ...
+# Subtest: defeat clears office budget and staff in the same quarter (OH R seed 2)
+ok 126 - defeat clears office budget and staff in the same quarter (OH R seed 2)
+  ---
+  duration_ms: 2848.896108
+  type: 'test'
+  ...
+# Subtest: defeat clears office budget and staff in the same quarter (TX D seed 1)
+ok 127 - defeat clears office budget and staff in the same quarter (TX D seed 1)
+  ---
+  duration_ms: 1655.850585
+  type: 'test'
+  ...
+# Subtest: holding office keeps its budget (the clear is only for office loss)
+ok 128 - holding office keeps its budget (the clear is only for office loss)
+  ---
+  duration_ms: 465.773666
+  type: 'test'
+  ...
+# Subtest: a bill another member carries becomes a law with its own measured record
+ok 129 - a bill another member carries becomes a law with its own measured record
+  ---
+  duration_ms: 223.122761
+  type: 'test'
+  ...
+# Subtest: the player's own bill is not recorded as someone else's law
+ok 130 - the player's own bill is not recorded as someone else's law
+  ---
+  duration_ms: 100.989269
+  type: 'test'
+  ...
+# Subtest: a clear verdict moves the sponsor, the record and the issue
+ok 131 - a clear verdict moves the sponsor, the record and the issue
+  ---
+  duration_ms: 113.820164
+  type: 'test'
+  ...
+# Subtest: a recorded vote on another member's bill is judged by what the law did
+ok 132 - a recorded vote on another member's bill is judged by what the law did
+  ---
+  duration_ms: 203.782678
+  type: 'test'
+  ...
+# Subtest: a resident judges a law the player did not carry, without claiming it as the player's
+ok 133 - a resident judges a law the player did not carry, without claiming it as the player's
+  ---
+  duration_ms: 99.130274
+  type: 'test'
+  ...
+# Subtest: a law still being measured is described by what the resident sees, not as a cause
+ok 134 - a law still being measured is described by what the resident sees, not as a cause
+  ---
+  duration_ms: 95.098276
+  type: 'test'
+  ...
+# Subtest: pledging to change a law the player did not carry opens the desk on it
+ok 135 - pledging to change a law the player did not carry opens the desk on it
+  ---
+  duration_ms: 96.489763
+  type: 'test'
+  ...
+# Subtest: the new record and its wording consume no random numbers
+ok 136 - the new record and its wording consume no random numbers
+  ---
+  duration_ms: 96.011117
+  type: 'test'
+  ...
+# Subtest: a resident names the law that worked, with its measured result
+ok 137 - a resident names the law that worked, with its measured result
+  ---
+  duration_ms: 235.461848
+  type: 'test'
+  ...
+# Subtest: a law that backfired is named as a failure and offers an amendment
+ok 138 - a law that backfired is named as a failure and offers an amendment
+  ---
+  duration_ms: 161.210859
+  type: 'test'
+  ...
+# Subtest: pledging to amend a failing law opens the drafting desk and records the promise
+ok 139 - pledging to amend a failing law opens the drafting desk and records the promise
+  ---
+  duration_ms: 151.042454
+  type: 'test'
+  ...
+# Subtest: a letter about conditions is used when the law has no verdict yet
+ok 140 - a letter about conditions is used when the law has no verdict yet
+  ---
+  duration_ms: 150.54277
+  type: 'test'
+  ...
+# Subtest: the letter's wording consumes no random numbers
+ok 141 - the letter's wording consumes no random numbers
+  ---
+  duration_ms: 151.797
+  type: 'test'
+  ...
+# Subtest: resigning removes the player from the state House (no phantom votes)
+ok 142 - resigning removes the player from the state House (no phantom votes)
+  ---
+  duration_ms: 356.661744
+  type: 'test'
+  ...
+# Subtest: choosing not to run ends the term; the seat is not retained
+ok 143 - choosing not to run ends the term; the seat is not retained
+  ---
+  duration_ms: 792.781573
+  type: 'test'
+  ...
+# Subtest: state chambers use their real sizes
+ok 144 - state chambers use their real sizes
+  ---
+  duration_ms: 932.628607
+  type: 'test'
+  ...
+# Subtest: politicians keep a long, decaying memory of what you did
+ok 145 - politicians keep a long, decaying memory of what you did
+  ---
+  duration_ms: 160.101651
+  type: 'test'
+  ...
+# Subtest: talking is a conversation, not a trust button
+ok 146 - talking is a conversation, not a trust button
+  ---
+  duration_ms: 205.161222
+  type: 'test'
+  ...
+# Subtest: an idle bill cannot reach law; an engaged one can
+ok 147 - an idle bill cannot reach law; an engaged one can
+  ---
+  duration_ms: 1192.94442
+  type: 'test'
+  ...
+# Subtest: amendments change individual provisions, eligibility, audits and funding
+ok 148 - amendments change individual provisions, eligibility, audits and funding
+  ---
+  duration_ms: 173.796839
+  type: 'test'
+  ...
+# Subtest: audits reduce improper payments
+ok 149 - audits reduce improper payments
+  ---
+  duration_ms: 96.827883
+  type: 'test'
+  ...
+# Subtest: the archive keeps resolved bills instead of truncating history
+ok 150 - the archive keeps resolved bills instead of truncating history
+  ---
+  duration_ms: 217.474518
+  type: 'test'
+  ...
+# Subtest: the inbox fills with requests that expire with consequences
+ok 151 - the inbox fills with requests that expire with consequences
+  ---
+  duration_ms: 263.925373
+  type: 'test'
+  ...
+# Subtest: deals: kept promises build standing, broken ones cost reputation and memory
+ok 152 - deals: kept promises build standing, broken ones cost reputation and memory
+  ---
+  duration_ms: 110.640239
+  type: 'test'
+  ...
+# Subtest: votes are explained: ideology, factions, groups, district concern and commitments all feed in
+ok 153 - votes are explained: ideology, factions, groups, district concern and commitments all feed in
+  ---
+  duration_ms: 181.889863
+  type: 'test'
+  ...
+# Subtest: hearings take testimony and tilt the vote
+ok 154 - hearings take testimony and tilt the vote
+  ---
+  duration_ms: 176.611743
+  type: 'test'
+  ...
+# Subtest: stories emerge: scandals, rivals and leadership challenges are persistent
+ok 155 - stories emerge: scandals, rivals and leadership challenges are persistent
+  ---
+  duration_ms: 123.893691
+  type: 'test'
+  ...
+# Subtest: failed legislation has consequences and can be refiled
+ok 156 - failed legislation has consequences and can be refiled
+  ---
+  duration_ms: 471.396707
+  type: 'test'
+  ...
+# Subtest: the calendar and digest summarise what needs attention
+ok 157 - the calendar and digest summarise what needs attention
+  ---
+  duration_ms: 221.184827
+  type: 'test'
+  ...
+# Subtest: every screen renders without errors, including conversations
+ok 158 - every screen renders without errors, including conversations
+  ---
+  duration_ms: 388.856112
+  type: 'test'
+  ...
+# Subtest: player-written text is escaped in the Office screens
+ok 159 - player-written text is escaped in the Office screens
+  ---
+  duration_ms: 154.484871
+  type: 'test'
+  ...
+# Subtest: saves round-trip and old (v4) saves migrate string memories to records
+ok 160 - saves round-trip and old (v4) saves migrate string memories to records
+  ---
+  duration_ms: 132.209819
+  type: 'test'
+  ...
+# Subtest: routine NPC business passes without the player
+ok 161 - routine NPC business passes without the player
+  ---
+  duration_ms: 2474.904469
+  type: 'test'
+  ...
+# Subtest: a member's promise is settled by the recorded roll call and nothing else
+ok 162 - a member's promise is settled by the recorded roll call and nothing else
+  ---
+  duration_ms: 362.99655
+  type: 'test'
+  ...
+# Subtest: the player's promise is judged by the player's own recorded vote, both directions
+ok 163 - the player's promise is judged by the player's own recorded vote, both directions
+  ---
+  duration_ms: 176.276104
+  type: 'test'
+  ...
+# Subtest: a bill decided without a recorded vote leaves the promise unresolved and says why
+ok 164 - a bill decided without a recorded vote leaves the promise unresolved and says why
+  ---
+  duration_ms: 321.216561
+  type: 'test'
+  ...
+# Subtest: an archived bill does not void a live promise on another bill
+ok 165 - an archived bill does not void a live promise on another bill
+  ---
+  duration_ms: 183.371324
+  type: 'test'
+  ...
+# Subtest: election night shows the legislative-record term only when the experiment switch is on
+ok 166 - election night shows the legislative-record term only when the experiment switch is on
+  ---
+  duration_ms: 162.491076
+  type: 'test'
+  ...
+# Subtest: a case file leads with the people, the stakes and the decision before its history
+ok 167 - a case file leads with the people, the stakes and the decision before its history
+  ---
+  duration_ms: 517.327982
+  type: 'test'
+  ...
+# Subtest: the decision itself is printed in the file, with its deadline
+ok 168 - the decision itself is printed in the file, with its deadline
+  ---
+  duration_ms: 270.335483
+  type: 'test'
+  ...
+# Subtest: the record of what the player did is printed with the consequence the model returned
+ok 169 - the record of what the player did is printed with the consequence the model returned
+  ---
+  duration_ms: 283.64543
+  type: 'test'
+  ...
+# Subtest: a schedule slot is printed as a price on the key, not buried in the sentence
+ok 170 - a schedule slot is printed as a price on the key, not buried in the sentence
+  ---
+  duration_ms: 248.900846
+  type: 'test'
+  ...
+# Subtest: a locked option states why it is unavailable and still shows its cost
+ok 171 - a locked option states why it is unavailable and still shows its cost
+  ---
+  duration_ms: 277.352985
+  type: 'test'
+  ...
+# Subtest: the situation header does not put a second introduction above the files
+ok 172 - the situation header does not put a second introduction above the files
+  ---
+  duration_ms: 302.819689
+  type: 'test'
+  ...
+# Subtest: different political kinds are marked as different files
+ok 173 - different political kinds are marked as different files
+  ---
+  duration_ms: 225.460637
+  type: 'test'
+  ...
+1..173
+# tests 173
+# suites 0
+# pass 173
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 38473.412004

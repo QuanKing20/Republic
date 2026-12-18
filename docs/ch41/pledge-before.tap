@@ -64,9 +64,9 @@ not ok 1 - committee refused survives exact reload
   failureType: 'testCodeFailure'
   error: |-
     Expected values to be strictly equal:
-    
+
     'kept' !== 'open'
-    
+
   code: 'ERR_ASSERTION'
   name: 'AssertionError'
   expected: 'open'
@@ -126,9 +126,9 @@ not ok 4 - outcome, timing, sponsor and subject controls
   failureType: 'testCodeFailure'
   error: |-
     late
-    
+
     'kept' !== 'broken'
-    
+
   code: 'ERR_ASSERTION'
   name: 'AssertionError'
   expected: 'broken'
