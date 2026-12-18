@@ -134,7 +134,7 @@ function govTick(){const X=G.sx,q=G.n.q;for(const st in X.gv){const m=who(X.gv[s
  // governor scandal resolution
  for(const st in X.gv){const m=who(X.gv[st]);if(m&&m.sc&&G.n.q%4==2&&rnd()<.35){m.sc=0;if(rnd()<.4+(1-m.int)*.3){news(`Gov. ${m.nm} resigns`,`Prosecutors in ${sn(st)} reached a deal; the lieutenant governor takes over.`);m.gq=G.n.q;m.gz=1;m.ap=20}else news(`Gov. ${m.nm} cleared in ${sn(st)}`,"The probe ended without charges.")}}}
 // ---- the player's profile with the press: journalists keep their own memories of how you treat them
-function intTick(){const X=G.sx,q=G.n.q;if(q<4||q%12!=3||sxOpen().some(s=>s.k=="int"))return;const j=X.jr.slice().sort((a,b)=>(b.skep*rnd())-(a.skep*rnd()))[0];if(!j)return;
+function intTick(){const X=G.sx,q=G.n.q;if(q<4||q%12!=3||sxOpen().some(s=>s.k=="int"))return;const j=RULESET==="legacy"?X.jr.slice().sort((a,b)=>(b.skep*rnd())-(a.skep*rnd()))[0]:rPickTop(X.jr,x=>x.skep);if(!j)return;
  const s=sxMake("int",G.home,{j:{k:"j",id:j.id}},{j:j.id,top:null},"A journalist is writing about your record and wants to hear from you.");s.t=STY.int.title(s);sxAsk(s,0)}
 // ---- committee chairs: a vacancy is a real contest decided by relationships, seniority and what members were promised
 function sxChairs(ch,C,a,def){const o=G.cmo&&G.cmo[ch+C];return o!=null&&a.some(m=>m.id==o)?o:def}

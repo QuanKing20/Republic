@@ -343,6 +343,24 @@
       "remote": "d4d6578bf5d14888f7b05d4e60cbbf5268245353",
       "note": "CHAMBER 07 V6 consolidated integration published: #288 People/Courts, CH05 Stories/Laws/Drafting, #291 refinements; 13-field Designs compare10; browser 4 sizes/144 captures/62 axe 0/0 errors, contrast 76 screens 0 failures, 54 tests; V6 ZIP 35,054,547 bytes SHA-256 726c993b3e82187da0e0c7522a1a104a77a92eec35647bb21ee0c3deebfa74e2 manifest 78ce3221e; extracted verify 763 hashes/142 images OK",
       "dirty": []
+    },
+    {
+      "at": "2026-12-18T05:37:37.547Z",
+      "branch": "freebuff/chamber-deterministic-career-1217",
+      "head": "181575a477b2150f48dd1095ef6ead5744048b3b",
+      "owner": "fb2-chamber-deterministic-career-1217",
+      "remote": "360ece4ce8f3c9798130c943dab9ed0b72c654c3",
+      "note": "CH49 initial checkpoint: claim, exact base f6e3bb8, inputs reviewed (#329/#330/#335, CH23/32/35/38/44), preregistered targeted pow+RNG-in-sort candidate vs broader portable P, frozen panel + 5 untouched holdouts; implementation next",
+      "dirty": []
+    },
+    {
+      "at": "2026-12-18T06:15:02.733Z",
+      "branch": "freebuff/chamber-deterministic-career-1217",
+      "head": "74bed80701d254ea99937ed1c8b712d923d4942a",
+      "owner": "fb2-chamber-deterministic-career-1217",
+      "remote": "517447446766707be3b3d65964d9b5e2688f207e",
+      "note": "CH49 candidate C implemented/evidenced: Node22/26 full traces exact on 10 prereg jobs; frozen holdout gate candidate 4/4 both runtimes; legacy base exact; 9/10 resume exact (H49-3 QA Brain); Chromium exp/log residual documented; provenance pin noted; draft PR next",
+      "dirty": []
     }
   ]
 }

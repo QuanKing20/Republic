@@ -1,0 +1,121 @@
+{
+ "checks": [
+  {
+   "name": "default mode is legacy",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "legacy saveText is plain exact save v11",
+   "ok": true,
+   "detail": {
+    "bytes": 648470,
+    "sha256": "4d78f8497554a4618220188aeb24310d34b41867dbf02a60f37cf27b873d57fd"
+   }
+  },
+  {
+   "name": "legacy route save passthrough exact",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "legacy route open expected legacy exact",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "candidate enable valid metadata",
+   "ok": true,
+   "detail": {
+    "ruleset": "candidate",
+    "version": "ch49-deterministic-candidate-1",
+    "seed": 301
+   }
+  },
+  {
+   "name": "candidate saveText remains plain payload format (route layer adds envelope)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "candidate route save envelope explicit version",
+   "ok": true,
+   "detail": {
+    "bytes": 740442,
+    "sha256": "23812c002da81feff8d4ad68bb81826c6086892621848a27db8915a7122588c7",
+    "payloadSha256": "4d78f8497554a4618220188aeb24310d34b41867dbf02a60f37cf27b873d57fd"
+   }
+  },
+  {
+   "name": "candidate envelope open expected candidate roundtrip exact",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "legacy save with expected candidate fails closed (no migration)",
+   "ok": true,
+   "detail": "MISSING_ROUTE_METADATA"
+  },
+  {
+   "name": "candidate envelope with expected legacy fails closed",
+   "ok": true,
+   "detail": "RULESET_MISMATCH"
+  },
+  {
+   "name": "unknown version fails closed",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "unknown ruleset fails closed",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "wrong expected seed fails closed",
+   "ok": true,
+   "detail": "SEED_MISMATCH"
+  },
+  {
+   "name": "legacy save with injected route metadata fails closed",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "envelope with extra top-level field fails closed",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "routed payload with injected metadata fails closed",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "routed payload wrong save version fails closed",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "invalid seed / metadata / json / app fail closed",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "createRouter dispatches and counts calls",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "invalid enable metadata leaves mode unchanged",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "candidate mode does not auto-activate legacy game contexts",
+   "ok": true,
+   "detail": null
+  }
+ ],
+ "failures": []
+}
