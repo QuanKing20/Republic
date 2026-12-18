@@ -1,0 +1,72 @@
+{
+  "schema": "republic-ch55-ab/1",
+  "status": "advisory only — local Qwen3-VL model UNQUALIFIED for holistic grading; order randomized; single perspective; not adopted as approval",
+  "model": "qwen3-vl:8b-instruct",
+  "referenceScreen": "Chamber (dense 1440 Legislature)",
+  "pairs": [
+    {
+      "candidate": "Office",
+      "reference": "dense-1440-Legislature.jpg",
+      "order": [
+        "reference",
+        "candidate"
+      ],
+      "choice": "A",
+      "decodedWinner": "reference",
+      "reason": "A shows a clear task-driven composition with distinct sections (Your Desk, Your Constituency, Relationships) and a strong visual hierarchy, while B's layout is more generic and less focused on task-driven organization.",
+      "ms": 12027,
+      "sha256": {
+        "reference": "0b97a094c206bfb85b3dd43960eb4f5a7b17a592d09e82643a532a2a3922c40d",
+        "candidate": "60d5de3d89f0189f607330226d76e436d60ac75e057f5e66edcedce9cf4c4d48"
+      }
+    },
+    {
+      "candidate": "People",
+      "reference": "dense-1440-Legislature.jpg",
+      "order": [
+        "candidate",
+        "reference"
+      ],
+      "choice": "A",
+      "decodedWinner": "candidate",
+      "reason": "Screenshot A shows the 'People' tab with a clear focal hierarchy: a prominent header, relationship metrics, and a grid of portraits with labels, all designed for task-driven interaction. Screenshot B, while functional, has a more generic layout focused on legislative actions, and",
+      "ms": 4229,
+      "sha256": {
+        "reference": "0b97a094c206bfb85b3dd43960eb4f5a7b17a592d09e82643a532a2a3922c40d",
+        "candidate": "48677c91deb394de021b1c46223b28f201f57efd48a4e6fec8b789a7a6e93cb2"
+      }
+    },
+    {
+      "candidate": "News",
+      "reference": "dense-1440-Legislature.jpg",
+      "order": [
+        "reference",
+        "candidate"
+      ],
+      "choice": "A",
+      "decodedWinner": "reference",
+      "reason": "A shows a focused, task-driven interface with clear visual hierarchy (bill status, action buttons, division results), readable labels, and a distinctive institutional layout for legislative action. B is a news tab with less task-driven composition and more generic news layout.",
+      "ms": 3133,
+      "sha256": {
+        "reference": "0b97a094c206bfb85b3dd43960eb4f5a7b17a592d09e82643a532a2a3922c40d",
+        "candidate": "7c6755350e6aaa548eedcb7839f15ac8ab4bb2a440cc93fd507f53aa5292880b"
+      }
+    },
+    {
+      "candidate": "Stories",
+      "reference": "dense-1440-Legislature.jpg",
+      "order": [
+        "candidate",
+        "reference"
+      ],
+      "choice": "A",
+      "decodedWinner": "candidate",
+      "reason": "Screenshot A shows the 'State House' chamber with a clear visual hierarchy: a prominent title, a progress bar, and distinct sections for 'Awaiting your signature' and 'Recorded division'. The layout is institutional and task-driven, with clear labels like 'Sign' and 'Veto', and a",
+      "ms": 4387,
+      "sha256": {
+        "reference": "0b97a094c206bfb85b3dd43960eb4f5a7b17a592d09e82643a532a2a3922c40d",
+        "candidate": "b526dd4cf5840311cf1824d6ebc27ef68b27b12a73ee26633c90ec631cc125de"
+      }
+    }
+  ]
+}

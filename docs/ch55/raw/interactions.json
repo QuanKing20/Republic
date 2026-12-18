@@ -1,0 +1,777 @@
+{
+  "schema": "republic-ch55-interactions/1",
+  "interactions": [
+    {
+      "id": "sparse-1440-people-dossier",
+      "state": "sparse",
+      "viewport": [
+        1440,
+        900
+      ],
+      "file": "screens/interaction-sparse-1440-people-dossier.jpg",
+      "sha256": "ad8aa4b1d4f45f4775116d544957a32d10ea3722c7800e10867c441844922a10",
+      "bytes": 132868,
+      "detail": {
+        "opened": 1
+      },
+      "tab": "People",
+      "scroll": 291,
+      "active": "BUTTON"
+    },
+    {
+      "id": "sparse-1440-courts-case",
+      "state": "sparse",
+      "viewport": [
+        1440,
+        900
+      ],
+      "file": "screens/interaction-sparse-1440-courts-case.jpg",
+      "sha256": "73f148c30418ef7d833ccb1e472098d97dcab86bd684750da4d5f2820d9e497f",
+      "bytes": 219034,
+      "detail": {
+        "noCase": true
+      },
+      "tab": "Courts",
+      "scroll": 0,
+      "active": "BODY"
+    },
+    {
+      "id": "sparse-1440-laws-details",
+      "state": "sparse",
+      "viewport": [
+        1440,
+        900
+      ],
+      "file": "screens/interaction-sparse-1440-laws-details.jpg",
+      "sha256": "00f678116b5b1d88b06f3110d0f8f82a0ec76d67c11945365d61bf5d8b3e9b96",
+      "bytes": 142841,
+      "detail": {
+        "noDetails": true
+      },
+      "tab": "Laws",
+      "scroll": 0,
+      "active": "BODY"
+    },
+    {
+      "id": "sparse-1440-stories-files",
+      "state": "sparse",
+      "viewport": [
+        1440,
+        900
+      ],
+      "file": "screens/interaction-sparse-1440-stories-files.jpg",
+      "sha256": "a038648f3c2a07598f19d81f307f5d686d3b3c629eff124ece7e3878f37ae2f3",
+      "bytes": 136159,
+      "detail": {
+        "open": 1
+      },
+      "tab": "Stories",
+      "scroll": 213,
+      "active": "SUMMARY"
+    },
+    {
+      "id": "sparse-1440-draft-analyzed",
+      "state": "sparse",
+      "viewport": [
+        1440,
+        900
+      ],
+      "file": "screens/interaction-sparse-1440-draft-analyzed.jpg",
+      "sha256": "4745165a96222c1457b630d7782b680e943b7734fc1e82dbbda12ee8c2d14964",
+      "bytes": 220756,
+      "detail": {
+        "analysis": "The analysis below matches this draft."
+      },
+      "tab": "Draft",
+      "scroll": 310,
+      "active": "BODY"
+    },
+    {
+      "id": "sparse-1440-exec-cabinet",
+      "state": "sparse",
+      "viewport": [
+        1440,
+        900
+      ],
+      "file": "screens/interaction-sparse-1440-exec-cabinet.jpg",
+      "sha256": "f8ebcdf6469a7abb65e4b2932bc065c8c2a99687c4299df6c0c70e7db9d05150",
+      "bytes": 174205,
+      "detail": {
+        "clicked": "Cabinet room"
+      },
+      "tab": "Executive",
+      "scroll": 550,
+      "active": "BODY"
+    },
+    {
+      "id": "sparse-1440-press-poll",
+      "state": "sparse",
+      "viewport": [
+        1440,
+        900
+      ],
+      "file": "screens/interaction-sparse-1440-press-poll.jpg",
+      "sha256": "ea6fe50cf03b4d4bc5253e908b294d4f81d81bc550ba6a01c6fcd1e88be21558",
+      "bytes": 181410,
+      "detail": {
+        "clicked": "poll"
+      },
+      "tab": "News",
+      "scroll": 0,
+      "active": "BUTTON"
+    },
+    {
+      "id": "sparse-1440-chamber-names",
+      "state": "sparse",
+      "viewport": [
+        1440,
+        900
+      ],
+      "file": "screens/interaction-sparse-1440-chamber-names.jpg",
+      "sha256": "d6b218853f3b23321a7f040ce13296f0a30e89c0b433701a20c6df77dcf7deb1",
+      "bytes": 189797,
+      "detail": {
+        "noNames": true
+      },
+      "tab": "Legislature",
+      "scroll": 0,
+      "active": "BODY"
+    },
+    {
+      "id": "sparse-1440-people-lower",
+      "state": "sparse",
+      "viewport": [
+        1440,
+        900
+      ],
+      "file": "screens/interaction-sparse-1440-people-lower.jpg",
+      "sha256": "8b4e8a0076047c83a919fea545e9029486dd85748ba75f06eb892f7c688fcd00",
+      "bytes": 212309,
+      "detail": {
+        "scrolled": true
+      },
+      "tab": "People",
+      "scroll": 2466,
+      "active": "BODY"
+    },
+    {
+      "id": "sparse-1440-designs-dialog",
+      "state": "sparse",
+      "viewport": [
+        1440,
+        900
+      ],
+      "file": "screens/interaction-sparse-1440-designs-dialog.jpg",
+      "sha256": "5db3e47b14e5567bb50f8b95efd6dc412b4fdd3618a57fc2b003c3b6ffd9fafe",
+      "bytes": 162195,
+      "detail": {
+        "open": 1
+      },
+      "tab": "Office",
+      "scroll": 0,
+      "active": "BUTTON"
+    },
+    {
+      "id": "sparse-1440-save-load-drawer",
+      "state": "sparse",
+      "viewport": [
+        1440,
+        900
+      ],
+      "file": "screens/interaction-sparse-1440-save-load-drawer.jpg",
+      "sha256": "a17196a4c2374ba7eece9433f00d9125f0dd37de0e1a53e09120cb2e9b98e113",
+      "bytes": 64739,
+      "detail": {
+        "clicked": "Save and load"
+      },
+      "tab": "Office",
+      "scroll": 0,
+      "active": "BUTTON"
+    },
+    {
+      "id": "dense-1440-people-dossier",
+      "state": "dense",
+      "viewport": [
+        1440,
+        900
+      ],
+      "file": "screens/interaction-dense-1440-people-dossier.jpg",
+      "sha256": "18a3b9d59c501e2459a2ba2a29491c8612083a3a2962e8407c5bee44b44ecb60",
+      "bytes": 134229,
+      "detail": {
+        "opened": 1
+      },
+      "tab": "People",
+      "scroll": 283,
+      "active": "BUTTON"
+    },
+    {
+      "id": "dense-1440-courts-case",
+      "state": "dense",
+      "viewport": [
+        1440,
+        900
+      ],
+      "file": "screens/interaction-dense-1440-courts-case.jpg",
+      "sha256": "c8761f39d286360e4a31b7d826f2eb0ed0840f63ea8c78f4c9b9572209e58073",
+      "bytes": 182724,
+      "detail": {
+        "caseShown": true
+      },
+      "tab": "Courts",
+      "scroll": 751,
+      "active": "BODY"
+    },
+    {
+      "id": "dense-1440-laws-details",
+      "state": "dense",
+      "viewport": [
+        1440,
+        900
+      ],
+      "file": "screens/interaction-dense-1440-laws-details.jpg",
+      "sha256": "dbbaa2a917033df698a2139c545907a1ce83fa28091a72079ba6b975f5fe62b8",
+      "bytes": 168672,
+      "detail": {
+        "details": 1
+      },
+      "tab": "Laws",
+      "scroll": 321,
+      "active": "SUMMARY"
+    },
+    {
+      "id": "dense-1440-stories-files",
+      "state": "dense",
+      "viewport": [
+        1440,
+        900
+      ],
+      "file": "screens/interaction-dense-1440-stories-files.jpg",
+      "sha256": "a80293cae7018af5fe2fecee2363b5b203119fdbf117f1c12f283a3dc1afba6f",
+      "bytes": 170285,
+      "detail": {
+        "open": 1
+      },
+      "tab": "Stories",
+      "scroll": 3802,
+      "active": "SUMMARY"
+    },
+    {
+      "id": "dense-1440-draft-analyzed",
+      "state": "dense",
+      "viewport": [
+        1440,
+        900
+      ],
+      "file": "screens/interaction-dense-1440-draft-analyzed.jpg",
+      "sha256": "686f9f7b5f3e390c4f35fcb8d8479a7d50ef326f746e5425a7f234abefeec573",
+      "bytes": 222373,
+      "detail": {
+        "analysis": "The analysis below matches this draft."
+      },
+      "tab": "Draft",
+      "scroll": 310,
+      "active": "BODY"
+    },
+    {
+      "id": "dense-1440-exec-cabinet",
+      "state": "dense",
+      "viewport": [
+        1440,
+        900
+      ],
+      "file": "screens/interaction-dense-1440-exec-cabinet.jpg",
+      "sha256": "c1da6970f9e5f9692932c876dcab688f04650ab7a6ac265b4e2c9e1276824526",
+      "bytes": 124235,
+      "detail": {
+        "clicked": "Cabinet room"
+      },
+      "tab": "Executive",
+      "scroll": 537,
+      "active": "BODY"
+    },
+    {
+      "id": "dense-1440-press-poll",
+      "state": "dense",
+      "viewport": [
+        1440,
+        900
+      ],
+      "file": "screens/interaction-dense-1440-press-poll.jpg",
+      "sha256": "c53c42fb0ba941644319d5e71bddd715e6088285de1de5526188603a8e41034d",
+      "bytes": 174179,
+      "detail": {
+        "clicked": "poll"
+      },
+      "tab": "News",
+      "scroll": 0,
+      "active": "BUTTON"
+    },
+    {
+      "id": "dense-1440-chamber-names",
+      "state": "dense",
+      "viewport": [
+        1440,
+        900
+      ],
+      "file": "screens/interaction-dense-1440-chamber-names.jpg",
+      "sha256": "2873ae0d4acc4cff4ec49d5539a100fb606e554dc99ec3f434c9b0283a490467",
+      "bytes": 240756,
+      "detail": {
+        "opened": 1
+      },
+      "tab": "Legislature",
+      "scroll": 424,
+      "active": "SUMMARY"
+    },
+    {
+      "id": "dense-1440-people-lower",
+      "state": "dense",
+      "viewport": [
+        1440,
+        900
+      ],
+      "file": "screens/interaction-dense-1440-people-lower.jpg",
+      "sha256": "7890a0f52540af4843e6e7fde0c084df2290a24a8d608c10769abd835703527b",
+      "bytes": 220715,
+      "detail": {
+        "scrolled": true
+      },
+      "tab": "People",
+      "scroll": 2466,
+      "active": "BODY"
+    },
+    {
+      "id": "dense-1440-designs-dialog",
+      "state": "dense",
+      "viewport": [
+        1440,
+        900
+      ],
+      "file": "screens/interaction-dense-1440-designs-dialog.jpg",
+      "sha256": "a20fbc1abd5604ae97ee577eafaccd6ad34c46d30fb06e213089df7a24271121",
+      "bytes": 168338,
+      "detail": {
+        "open": 1
+      },
+      "tab": "Office",
+      "scroll": 0,
+      "active": "BUTTON"
+    },
+    {
+      "id": "dense-1440-save-load-drawer",
+      "state": "dense",
+      "viewport": [
+        1440,
+        900
+      ],
+      "file": "screens/interaction-dense-1440-save-load-drawer.jpg",
+      "sha256": "c0d892c3f4bd7ef58c5621d9a067f9475b8f4b4d8a6dab941e7970937859a9cf",
+      "bytes": 68562,
+      "detail": {
+        "clicked": "Save and load"
+      },
+      "tab": "Office",
+      "scroll": 0,
+      "active": "BUTTON"
+    },
+    {
+      "id": "sparse-1920-people-dossier",
+      "state": "sparse",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "file": "screens/interaction-sparse-1920-people-dossier.jpg",
+      "sha256": "15ba8b4282fb9a25ef7ee6a04de21c0e8b76008528f3e3dbba9d6c68c35b6948",
+      "bytes": 183865,
+      "detail": {
+        "opened": 1
+      },
+      "tab": "People",
+      "scroll": 186,
+      "active": "BUTTON"
+    },
+    {
+      "id": "sparse-1920-courts-case",
+      "state": "sparse",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "file": "screens/interaction-sparse-1920-courts-case.jpg",
+      "sha256": "895468376b5b12ab5d3cfe735c086bc08750b9235089d9fa33ebc79cf246cc28",
+      "bytes": 294073,
+      "detail": {
+        "noCase": true
+      },
+      "tab": "Courts",
+      "scroll": 0,
+      "active": "BODY"
+    },
+    {
+      "id": "sparse-1920-laws-details",
+      "state": "sparse",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "file": "screens/interaction-sparse-1920-laws-details.jpg",
+      "sha256": "d907ebbead53673408dd559a91c05e9f73113ef23fbcabf93b1d15633eb4af86",
+      "bytes": 170831,
+      "detail": {
+        "noDetails": true
+      },
+      "tab": "Laws",
+      "scroll": 0,
+      "active": "BODY"
+    },
+    {
+      "id": "sparse-1920-stories-files",
+      "state": "sparse",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "file": "screens/interaction-sparse-1920-stories-files.jpg",
+      "sha256": "c80cb3ca4961506b01769777a90f1692de3789c7c6c0ce745c4fa670d72a3f14",
+      "bytes": 205839,
+      "detail": {
+        "open": 1
+      },
+      "tab": "Stories",
+      "scroll": 37,
+      "active": "SUMMARY"
+    },
+    {
+      "id": "sparse-1920-draft-analyzed",
+      "state": "sparse",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "file": "screens/interaction-sparse-1920-draft-analyzed.jpg",
+      "sha256": "c3445c261449b8e5cd02169e8340ac70c801a1b7b28edf53838396b6c44b42cf",
+      "bytes": 276093,
+      "detail": {
+        "analysis": "The analysis below matches this draft."
+      },
+      "tab": "Draft",
+      "scroll": 134,
+      "active": "BODY"
+    },
+    {
+      "id": "sparse-1920-exec-cabinet",
+      "state": "sparse",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "file": "screens/interaction-sparse-1920-exec-cabinet.jpg",
+      "sha256": "9c02fa00580f8acb359edfc113a83561be5ab3250fbbc5a4055f4823d7405ad7",
+      "bytes": 231611,
+      "detail": {
+        "clicked": "Cabinet room"
+      },
+      "tab": "Executive",
+      "scroll": 373,
+      "active": "BODY"
+    },
+    {
+      "id": "sparse-1920-press-poll",
+      "state": "sparse",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "file": "screens/interaction-sparse-1920-press-poll.jpg",
+      "sha256": "4b7e29021981815b8a83c9b1f84746ffe601f3934e480aa3ff033f2677f91027",
+      "bytes": 216883,
+      "detail": {
+        "clicked": "poll"
+      },
+      "tab": "News",
+      "scroll": 0,
+      "active": "BUTTON"
+    },
+    {
+      "id": "sparse-1920-chamber-names",
+      "state": "sparse",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "file": "screens/interaction-sparse-1920-chamber-names.jpg",
+      "sha256": "5e3eea0e64639ffe735ffc7876247b8159809a90046ae0e94827316da22c902e",
+      "bytes": 239056,
+      "detail": {
+        "noNames": true
+      },
+      "tab": "Legislature",
+      "scroll": 0,
+      "active": "BODY"
+    },
+    {
+      "id": "sparse-1920-people-lower",
+      "state": "sparse",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "file": "screens/interaction-sparse-1920-people-lower.jpg",
+      "sha256": "186290d9b1be375834d52a9904d22461998e2f1985e1fa4037d92db0386381f9",
+      "bytes": 405032,
+      "detail": {
+        "scrolled": true
+      },
+      "tab": "People",
+      "scroll": 1351,
+      "active": "BODY"
+    },
+    {
+      "id": "sparse-1920-designs-dialog",
+      "state": "sparse",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "file": "screens/interaction-sparse-1920-designs-dialog.jpg",
+      "sha256": "d3074b4bf12e7c1331fa98596490ab93bea215c94f66376247869262a8edcc91",
+      "bytes": 234475,
+      "detail": {
+        "open": 1
+      },
+      "tab": "Office",
+      "scroll": 0,
+      "active": "BUTTON"
+    },
+    {
+      "id": "sparse-1920-save-load-drawer",
+      "state": "sparse",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "file": "screens/interaction-sparse-1920-save-load-drawer.jpg",
+      "sha256": "b0b6e681bf86afc1a54ca404c745b3437745ac246147e719c70b3173363b0425",
+      "bytes": 89381,
+      "detail": {
+        "clicked": "Save and load"
+      },
+      "tab": "Office",
+      "scroll": 0,
+      "active": "BUTTON"
+    },
+    {
+      "id": "dense-1920-people-dossier",
+      "state": "dense",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "file": "screens/interaction-dense-1920-people-dossier.jpg",
+      "sha256": "e8a7e2324fc7c0af80f0f68df0c410393aaef597b3b2ca36ead27c6cc36a42a2",
+      "bytes": 184761,
+      "detail": {
+        "opened": 1
+      },
+      "tab": "People",
+      "scroll": 186,
+      "active": "BUTTON"
+    },
+    {
+      "id": "dense-1920-courts-case",
+      "state": "dense",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "file": "screens/interaction-dense-1920-courts-case.jpg",
+      "sha256": "0746275cf6c495f9c25736915bcb18bd7bcff05d8ae924203b096d50e4bd76e9",
+      "bytes": 257309,
+      "detail": {
+        "caseShown": true
+      },
+      "tab": "Courts",
+      "scroll": 694,
+      "active": "BODY"
+    },
+    {
+      "id": "dense-1920-laws-details",
+      "state": "dense",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "file": "screens/interaction-dense-1920-laws-details.jpg",
+      "sha256": "1dbd61ac7c5b90542d7eb886dae78da857343765bf45e76b4e88a80e50004e79",
+      "bytes": 227184,
+      "detail": {
+        "details": 1
+      },
+      "tab": "Laws",
+      "scroll": 214,
+      "active": "SUMMARY"
+    },
+    {
+      "id": "dense-1920-stories-files",
+      "state": "dense",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "file": "screens/interaction-dense-1920-stories-files.jpg",
+      "sha256": "1743bbf62524341b4d92d781ee096934aafb743a2b2629f3910a2f006ba995bf",
+      "bytes": 216456,
+      "detail": {
+        "open": 1
+      },
+      "tab": "Stories",
+      "scroll": 3458,
+      "active": "SUMMARY"
+    },
+    {
+      "id": "dense-1920-draft-analyzed",
+      "state": "dense",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "file": "screens/interaction-dense-1920-draft-analyzed.jpg",
+      "sha256": "8d2221d5f3019c084a0f7f5c002ad580953a434d03cd56ce44b6be9fbf9cb437",
+      "bytes": 277654,
+      "detail": {
+        "analysis": "The analysis below matches this draft."
+      },
+      "tab": "Draft",
+      "scroll": 134,
+      "active": "BODY"
+    },
+    {
+      "id": "dense-1920-exec-cabinet",
+      "state": "dense",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "file": "screens/interaction-dense-1920-exec-cabinet.jpg",
+      "sha256": "dbd497a262d1ea4e2c453fe743672b2d1b26564f326a7088a4415eae8acbb721",
+      "bytes": 177617,
+      "detail": {
+        "clicked": "Cabinet room"
+      },
+      "tab": "Executive",
+      "scroll": 361,
+      "active": "BODY"
+    },
+    {
+      "id": "dense-1920-press-poll",
+      "state": "dense",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "file": "screens/interaction-dense-1920-press-poll.jpg",
+      "sha256": "cba0eefd500968c0e5eac9fc4a7060138649d7ed171b071440e1918a05379149",
+      "bytes": 207494,
+      "detail": {
+        "clicked": "poll"
+      },
+      "tab": "News",
+      "scroll": 0,
+      "active": "BUTTON"
+    },
+    {
+      "id": "dense-1920-chamber-names",
+      "state": "dense",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "file": "screens/interaction-dense-1920-chamber-names.jpg",
+      "sha256": "ae7b46a4583fe50b0e3a1007ad03df34279b5f6c636d0326f8e8067f6f38c4a3",
+      "bytes": 278416,
+      "detail": {
+        "opened": 1
+      },
+      "tab": "Legislature",
+      "scroll": 319,
+      "active": "SUMMARY"
+    },
+    {
+      "id": "dense-1920-people-lower",
+      "state": "dense",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "file": "screens/interaction-dense-1920-people-lower.jpg",
+      "sha256": "0a0fc220ee4f45cd21ca26ee124b1c6a80eae6704730238ae3f90dc486e1ab49",
+      "bytes": 399327,
+      "detail": {
+        "scrolled": true
+      },
+      "tab": "People",
+      "scroll": 1412,
+      "active": "BODY"
+    },
+    {
+      "id": "dense-1920-designs-dialog",
+      "state": "dense",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "file": "screens/interaction-dense-1920-designs-dialog.jpg",
+      "sha256": "d595938bb34a3a0bb5e505e85365d2c7cef894d33b6920c40bedd735e3a446cb",
+      "bytes": 250590,
+      "detail": {
+        "open": 1
+      },
+      "tab": "Office",
+      "scroll": 0,
+      "active": "BUTTON"
+    },
+    {
+      "id": "dense-1920-save-load-drawer",
+      "state": "dense",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "file": "screens/interaction-dense-1920-save-load-drawer.jpg",
+      "sha256": "1931509d9359b7170adbbd8f1e273cbb222696434cce41a9ecf346c33cae3005",
+      "bytes": 96320,
+      "detail": {
+        "clicked": "Save and load"
+      },
+      "tab": "Office",
+      "scroll": 0,
+      "active": "BUTTON"
+    },
+    {
+      "id": "creator-identity-1440",
+      "state": "natural",
+      "viewport": [
+        1440,
+        900
+      ],
+      "file": "screens/creator-identity-1440.jpg",
+      "sha256": "e55f48ec505c01623ff903d8c5f32c87e243bdd6f11280c565116518a231b502",
+      "bytes": 178682
+    },
+    {
+      "id": "creator-identity-1920",
+      "state": "natural",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "file": "screens/creator-identity-1920.jpg",
+      "sha256": "3a8c720d1bdedbe7244170cbe4b0dca11771dcaa3ffca0fc0c54c7607a450b47",
+      "bytes": 151079
+    }
+  ],
+  "skip": [],
+  "errors": []
+}

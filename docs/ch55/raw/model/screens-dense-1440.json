@@ -1,0 +1,478 @@
+{
+  "schema": "republic-ch55-model-run/1",
+  "date": "2026-12-18",
+  "model": {
+    "name": "qwen3-vl:8b-instruct",
+    "digest": "70e58e37beb15464e19aa903dedb2cba828b89c0fb186f75ff2738c7347b96eb",
+    "size": 6190971795
+  },
+  "endpoint": "http://127.0.0.1:11434",
+  "mode": "screens",
+  "calls": [
+    {
+      "screen": "Office",
+      "viewport": [
+        1440,
+        900
+      ],
+      "state": "dense",
+      "file": "raw/screens/dense-1440-Office.jpg",
+      "sha256": "60d5de3d89f0189f607330226d76e436d60ac75e057f5e66edcedce9cf4c4d48",
+      "ms": 13404,
+      "loadMs": 7954,
+      "totalMs": 13399,
+      "eval": 130,
+      "prompt": 1640,
+      "done": "stop",
+      "raw": "{\n  \"ratings\": {\n    \"V1\": 4,\n    \"V2\": 4,\n    \"V3\": 4,\n    \"V4\": 4\n  },\n  \"defects\": [],\n  \"strengths\": [\n    \"Artwork matches mature political theme with realistic portrait and office setting.\",\n    \"Clear visual hierarchy: main title, actionable orders, and decision count are prominent and legible with strong contrast and spacing.\"\n  ],\n  \"summary\": \"Exceptional visual design with strong institutional identity, clear task prioritization, and polished consistency. No structural or aesthetic flaws.\"\n}",
+      "json": {
+        "ratings": {
+          "V1": 4,
+          "V2": 4,
+          "V3": 4,
+          "V4": 4
+        },
+        "defects": [],
+        "strengths": [
+          "Artwork matches mature political theme with realistic portrait and office setting.",
+          "Clear visual hierarchy: main title, actionable orders, and decision count are prominent and legible with strong contrast and spacing."
+        ],
+        "summary": "Exceptional visual design with strong institutional identity, clear task prioritization, and polished consistency. No structural or aesthetic flaws."
+      }
+    },
+    {
+      "screen": "Stories",
+      "viewport": [
+        1440,
+        900
+      ],
+      "state": "dense",
+      "file": "raw/screens/dense-1440-Stories.jpg",
+      "sha256": "b526dd4cf5840311cf1824d6ebc27ef68b27b12a73ee26633c90ec631cc125de",
+      "ms": 5317,
+      "loadMs": 26,
+      "totalMs": 5307,
+      "eval": 136,
+      "prompt": 1634,
+      "done": "stop",
+      "raw": "{\n  \"ratings\": {\n    \"V1\": 4,\n    \"V2\": 4,\n    \"V3\": 4,\n    \"V4\": 4\n  },\n  \"defects\": [],\n  \"strengths\": [\n    \"Artwork (V1) matches mature political theme with consistent dark UI and period-appropriate illustration.\",\n    \"Visual hierarchy (V2) prioritizes headline, stakes, and actionable decisions with clear typography and spacing for readability and task focus.\"\n  ],\n  \"summary\": \"Exceptional visual design with strong institutional identity, clear task prioritization, and polished consistency across all elements.\"\n}",
+      "json": {
+        "ratings": {
+          "V1": 4,
+          "V2": 4,
+          "V3": 4,
+          "V4": 4
+        },
+        "defects": [],
+        "strengths": [
+          "Artwork (V1) matches mature political theme with consistent dark UI and period-appropriate illustration.",
+          "Visual hierarchy (V2) prioritizes headline, stakes, and actionable decisions with clear typography and spacing for readability and task focus."
+        ],
+        "summary": "Exceptional visual design with strong institutional identity, clear task prioritization, and polished consistency across all elements."
+      }
+    },
+    {
+      "screen": "People",
+      "viewport": [
+        1440,
+        900
+      ],
+      "state": "dense",
+      "file": "raw/screens/dense-1440-People.jpg",
+      "sha256": "48677c91deb394de021b1c46223b28f201f57efd48a4e6fec8b789a7a6e93cb2",
+      "ms": 4938,
+      "loadMs": 10,
+      "totalMs": 4931,
+      "eval": 127,
+      "prompt": 1639,
+      "done": "stop",
+      "raw": "{\n  \"ratings\": {\n    \"V1\": 4,\n    \"V2\": 4,\n    \"V3\": 4,\n    \"V4\": 4\n  },\n  \"defects\": [],\n  \"strengths\": [\n    \"Artwork is mature, consistent, and semantically appropriate for a political simulation.\",\n    \"Visual hierarchy is strong: main title, filters, and action buttons are clearly prioritized and legible.\"\n  ],\n  \"summary\": \"Exceptional visual design with strong institutional identity, clear task prioritization, and polished consistency across all elements.\"\n}",
+      "json": {
+        "ratings": {
+          "V1": 4,
+          "V2": 4,
+          "V3": 4,
+          "V4": 4
+        },
+        "defects": [],
+        "strengths": [
+          "Artwork is mature, consistent, and semantically appropriate for a political simulation.",
+          "Visual hierarchy is strong: main title, filters, and action buttons are clearly prioritized and legible."
+        ],
+        "summary": "Exceptional visual design with strong institutional identity, clear task prioritization, and polished consistency across all elements."
+      }
+    },
+    {
+      "screen": "Elections",
+      "viewport": [
+        1440,
+        900
+      ],
+      "state": "dense",
+      "file": "raw/screens/dense-1440-Elections.jpg",
+      "sha256": "497bbfbffa2a08ec9da46a0da288e370573253be27aeb321dc545b120f851f5a",
+      "ms": 5154,
+      "loadMs": 33,
+      "totalMs": 5149,
+      "eval": 134,
+      "prompt": 1637,
+      "done": "stop",
+      "raw": "{\n  \"ratings\": {\n    \"V1\": 4,\n    \"V2\": 4,\n    \"V3\": 4,\n    \"V4\": 4\n  },\n  \"defects\": [],\n  \"strengths\": [\n    \"Mature political aesthetic with consistent dark theme and professional typography.\",\n    \"Clear visual hierarchy: polling estimate is prominent, campaign operations are grouped logically, and key actions (Raise money, Prepare) are highlighted with UI\"\n  ],\n  \"summary\": \"Exceptional visual design with strong institutional identity, clear task prioritization, and polished consistency. No structural or aesthetic flaws.\"\n}",
+      "json": {
+        "ratings": {
+          "V1": 4,
+          "V2": 4,
+          "V3": 4,
+          "V4": 4
+        },
+        "defects": [],
+        "strengths": [
+          "Mature political aesthetic with consistent dark theme and professional typography.",
+          "Clear visual hierarchy: polling estimate is prominent, campaign operations are grouped logically, and key actions (Raise money, Prepare) are highlighted with UI"
+        ],
+        "summary": "Exceptional visual design with strong institutional identity, clear task prioritization, and polished consistency. No structural or aesthetic flaws."
+      }
+    },
+    {
+      "screen": "Legislature",
+      "viewport": [
+        1440,
+        900
+      ],
+      "state": "dense",
+      "file": "raw/screens/dense-1440-Legislature.jpg",
+      "sha256": "0b97a094c206bfb85b3dd43960eb4f5a7b17a592d09e82643a532a2a3922c40d",
+      "ms": 5251,
+      "loadMs": 9,
+      "totalMs": 5248,
+      "eval": 139,
+      "prompt": 1637,
+      "done": "stop",
+      "raw": "{\n  \"ratings\": {\n    \"V1\": 4,\n    \"V2\": 4,\n    \"V3\": 4,\n    \"V4\": 4\n  },\n  \"defects\": [],\n  \"strengths\": [\n    \"Artwork and UI match mature political simulation style.\",\n    \"Clear visual hierarchy: main bill (Small Business Relief Act) is focal, with distinct phases (HEARING, MARKUP, etc.) and action buttons (Sign/Veto).\"\n  ],\n  \"summary\": \"Exceptional visual design with strong institutional identity, clear task prioritization, and polished consistency. No structural or aesthetic flaws.\"\n}",
+      "json": {
+        "ratings": {
+          "V1": 4,
+          "V2": 4,
+          "V3": 4,
+          "V4": 4
+        },
+        "defects": [],
+        "strengths": [
+          "Artwork and UI match mature political simulation style.",
+          "Clear visual hierarchy: main bill (Small Business Relief Act) is focal, with distinct phases (HEARING, MARKUP, etc.) and action buttons (Sign/Veto)."
+        ],
+        "summary": "Exceptional visual design with strong institutional identity, clear task prioritization, and polished consistency. No structural or aesthetic flaws."
+      }
+    },
+    {
+      "screen": "Draft",
+      "viewport": [
+        1440,
+        900
+      ],
+      "state": "dense",
+      "file": "raw/screens/dense-1440-Draft.jpg",
+      "sha256": "2c91fc1bf99b92ee6ed1b47452e35fab3fdd534259f13970ddc664c049287c2e",
+      "ms": 5101,
+      "loadMs": 11,
+      "totalMs": 5099,
+      "eval": 128,
+      "prompt": 1640,
+      "done": "stop",
+      "raw": "{\n  \"ratings\": {\n    \"V1\": 4,\n    \"V2\": 4,\n    \"V3\": 4,\n    \"V4\": 4\n  },\n  \"defects\": [],\n  \"strengths\": [\n    \"Mature political aesthetic with consistent dark theme and professional typography.\",\n    \"Clear visual hierarchy: bill title, legislative text, and process steps are prioritized and legible with appropriate spacing and contrast.\"\n  ],\n  \"summary\": \"Exceptional visual design with strong institutional identity, coherent layout, and polished finish. No structural or aesthetic flaws.\"\n}",
+      "json": {
+        "ratings": {
+          "V1": 4,
+          "V2": 4,
+          "V3": 4,
+          "V4": 4
+        },
+        "defects": [],
+        "strengths": [
+          "Mature political aesthetic with consistent dark theme and professional typography.",
+          "Clear visual hierarchy: bill title, legislative text, and process steps are prioritized and legible with appropriate spacing and contrast."
+        ],
+        "summary": "Exceptional visual design with strong institutional identity, coherent layout, and polished finish. No structural or aesthetic flaws."
+      }
+    },
+    {
+      "screen": "Laws",
+      "viewport": [
+        1440,
+        900
+      ],
+      "state": "dense",
+      "file": "raw/screens/dense-1440-Laws.jpg",
+      "sha256": "8f8f844c07e3c2a3f826e1d2bc19f4cb2048b2140c162d217beaf47431cd6dc5",
+      "ms": 5485,
+      "loadMs": 10,
+      "totalMs": 5480,
+      "eval": 144,
+      "prompt": 1634,
+      "done": "stop",
+      "raw": "{\n  \"ratings\": {\n    \"V1\": 4,\n    \"V2\": 4,\n    \"V3\": 4,\n    \"V4\": 4\n  },\n  \"defects\": [],\n  \"strengths\": [\n    \"Artwork (bookshelves, formal typography) matches mature political theme.\",\n    \"Clear visual hierarchy: law titles prominent, status indicators (e.g., '2Q REVIEWED') legible, action buttons (Advance a quarter) distinctively placed at bottom\"\n  ],\n  \"summary\": \"Exceptional visual design with strong institutional identity, clear task prioritization, and polished consistency. No structural or aesthetic flaws.\"\n}",
+      "json": {
+        "ratings": {
+          "V1": 4,
+          "V2": 4,
+          "V3": 4,
+          "V4": 4
+        },
+        "defects": [],
+        "strengths": [
+          "Artwork (bookshelves, formal typography) matches mature political theme.",
+          "Clear visual hierarchy: law titles prominent, status indicators (e.g., '2Q REVIEWED') legible, action buttons (Advance a quarter) distinctively placed at bottom"
+        ],
+        "summary": "Exceptional visual design with strong institutional identity, clear task prioritization, and polished consistency. No structural or aesthetic flaws."
+      }
+    },
+    {
+      "screen": "Executive",
+      "viewport": [
+        1440,
+        900
+      ],
+      "state": "dense",
+      "file": "raw/screens/dense-1440-Executive.jpg",
+      "sha256": "0c19f51e9999dfde66ad0eb7a0ee4b98c7f857af4416140a6e138124fdfe514e",
+      "ms": 5114,
+      "loadMs": 25,
+      "totalMs": 5109,
+      "eval": 128,
+      "prompt": 1634,
+      "done": "stop",
+      "raw": "{\n  \"ratings\": {\n    \"V1\": 4,\n    \"V2\": 4,\n    \"V3\": 4,\n    \"V4\": 4\n  },\n  \"defects\": [],\n  \"strengths\": [\n    \"Artwork matches mature political theme with consistent dark UI and realistic portraits.\",\n    \"Clear visual hierarchy: decision queue is focal point, cabinet is secondary, levers are tertiary, all with distinct sections and readable typography.\"\n  ],\n  \"summary\": \"Exceptional visual design with strong institutional identity, clear task prioritization, and polished consistency.\"\n}",
+      "json": {
+        "ratings": {
+          "V1": 4,
+          "V2": 4,
+          "V3": 4,
+          "V4": 4
+        },
+        "defects": [],
+        "strengths": [
+          "Artwork matches mature political theme with consistent dark UI and realistic portraits.",
+          "Clear visual hierarchy: decision queue is focal point, cabinet is secondary, levers are tertiary, all with distinct sections and readable typography."
+        ],
+        "summary": "Exceptional visual design with strong institutional identity, clear task prioritization, and polished consistency."
+      }
+    },
+    {
+      "screen": "Courts",
+      "viewport": [
+        1440,
+        900
+      ],
+      "state": "dense",
+      "file": "raw/screens/dense-1440-Courts.jpg",
+      "sha256": "a82c092c8eb57f947a721b5d9b2ab93c330507600c3dd9484e935ca9071e1d9d",
+      "ms": 5471,
+      "loadMs": 13,
+      "totalMs": 5466,
+      "eval": 124,
+      "prompt": 1632,
+      "done": "stop",
+      "raw": "{\n  \"ratings\": {\n    \"V1\": 4,\n    \"V2\": 4,\n    \"V3\": 4,\n    \"V4\": 4\n  },\n  \"defects\": [],\n  \"strengths\": [\n    \"Artwork is mature and semantically appropriate for a judicial setting.\",\n    \"Visual hierarchy is strong: main title, key stats, and action buttons are clearly prioritized and legible.\"\n  ],\n  \"summary\": \"Exceptional visual design with strong institutional identity, clear hierarchy, and polished consistency. No defects found.\"\n}",
+      "json": {
+        "ratings": {
+          "V1": 4,
+          "V2": 4,
+          "V3": 4,
+          "V4": 4
+        },
+        "defects": [],
+        "strengths": [
+          "Artwork is mature and semantically appropriate for a judicial setting.",
+          "Visual hierarchy is strong: main title, key stats, and action buttons are clearly prioritized and legible."
+        ],
+        "summary": "Exceptional visual design with strong institutional identity, clear hierarchy, and polished consistency. No defects found."
+      }
+    },
+    {
+      "screen": "Justice",
+      "viewport": [
+        1440,
+        900
+      ],
+      "state": "dense",
+      "file": "raw/screens/dense-1440-Justice.jpg",
+      "sha256": "f7fa7349154ab65dd7d053913e63b07dafc673e4bee2d58694ebd7effba70108",
+      "ms": 5693,
+      "loadMs": 13,
+      "totalMs": 5689,
+      "eval": 129,
+      "prompt": 1630,
+      "done": "stop",
+      "raw": "{\n  \"ratings\": {\n    \"V1\": 4,\n    \"V2\": 4,\n    \"V3\": 4,\n    \"V4\": 4\n  },\n  \"defects\": [],\n  \"strengths\": [\n    \"Mature political aesthetic with consistent dark theme and gold accents.\",\n    \"Clear visual hierarchy: key metrics (violent crime, property crime, prisons) are prominent and grouped logically under 'Public institutions'.\"\n  ],\n  \"summary\": \"Exceptional visual design with strong institutional identity, clear hierarchy, and polished consistency. No structural or aesthetic flaws.\"\n}",
+      "json": {
+        "ratings": {
+          "V1": 4,
+          "V2": 4,
+          "V3": 4,
+          "V4": 4
+        },
+        "defects": [],
+        "strengths": [
+          "Mature political aesthetic with consistent dark theme and gold accents.",
+          "Clear visual hierarchy: key metrics (violent crime, property crime, prisons) are prominent and grouped logically under 'Public institutions'."
+        ],
+        "summary": "Exceptional visual design with strong institutional identity, clear hierarchy, and polished consistency. No structural or aesthetic flaws."
+      }
+    },
+    {
+      "screen": "State",
+      "viewport": [
+        1440,
+        900
+      ],
+      "state": "dense",
+      "file": "raw/screens/dense-1440-State.jpg",
+      "sha256": "f1332d58045f91afea33309d09bc59e0586b3a980c140383b36ade86bd79873d",
+      "ms": 5394,
+      "loadMs": 15,
+      "totalMs": 5388,
+      "eval": 127,
+      "prompt": 1627,
+      "done": "stop",
+      "raw": "{\n  \"ratings\": {\n    \"V1\": 4,\n    \"V2\": 4,\n    \"V3\": 4,\n    \"V4\": 4\n  },\n  \"defects\": [],\n  \"strengths\": [\n    \"Artwork and UI elements are mature and semantically appropriate for a political strategy game.\",\n    \"Clear visual hierarchy: map is focal, state data is grouped and labeled, action buttons are prominent and legible.\"\n  ],\n  \"summary\": \"Exceptional visual design with strong institutional identity, clear task prioritization, and polished consistency.\"\n}",
+      "json": {
+        "ratings": {
+          "V1": 4,
+          "V2": 4,
+          "V3": 4,
+          "V4": 4
+        },
+        "defects": [],
+        "strengths": [
+          "Artwork and UI elements are mature and semantically appropriate for a political strategy game.",
+          "Clear visual hierarchy: map is focal, state data is grouped and labeled, action buttons are prominent and legible."
+        ],
+        "summary": "Exceptional visual design with strong institutional identity, clear task prioritization, and polished consistency."
+      }
+    },
+    {
+      "screen": "Economy",
+      "viewport": [
+        1440,
+        900
+      ],
+      "state": "dense",
+      "file": "raw/screens/dense-1440-Economy.jpg",
+      "sha256": "a6d19ea58a798b93d1b49bed23387446d26eb5484f04757a42481657643cc765",
+      "ms": 5448,
+      "loadMs": 14,
+      "totalMs": 5446,
+      "eval": 133,
+      "prompt": 1631,
+      "done": "stop",
+      "raw": "{\n  \"ratings\": {\n    \"V1\": 4,\n    \"V2\": 4,\n    \"V3\": 4,\n    \"V4\": 4\n  },\n  \"defects\": [],\n  \"strengths\": [\n    \"Artwork matches mature political theme with professional imagery.\",\n    \"Clear visual hierarchy: key metrics (GDP, inflation, unemployment) are prominent and legible with consistent typography and spacing for easy scanning and action\"\n  ],\n  \"summary\": \"Exceptional visual design with strong institutional identity, clear task prioritization, and polished consistency. No structural or aesthetic flaws.\"\n}",
+      "json": {
+        "ratings": {
+          "V1": 4,
+          "V2": 4,
+          "V3": 4,
+          "V4": 4
+        },
+        "defects": [],
+        "strengths": [
+          "Artwork matches mature political theme with professional imagery.",
+          "Clear visual hierarchy: key metrics (GDP, inflation, unemployment) are prominent and legible with consistent typography and spacing for easy scanning and action"
+        ],
+        "summary": "Exceptional visual design with strong institutional identity, clear task prioritization, and polished consistency. No structural or aesthetic flaws."
+      }
+    },
+    {
+      "screen": "Energy",
+      "viewport": [
+        1440,
+        900
+      ],
+      "state": "dense",
+      "file": "raw/screens/dense-1440-Energy.jpg",
+      "sha256": "13de557f8e1ae01cad2b81cb9cc7413a06354f15d7b8071265b03c85eeb72151",
+      "ms": 5801,
+      "loadMs": 12,
+      "totalMs": 5797,
+      "eval": 144,
+      "prompt": 1627,
+      "done": "stop",
+      "raw": "{\n  \"ratings\": {\n    \"V1\": 4,\n    \"V2\": 4,\n    \"V3\": 4,\n    \"V4\": 4\n  },\n  \"defects\": [],\n  \"strengths\": [\n    \"Artwork matches mature political strategy game aesthetic with industrial electricity grid imagery.\",\n    \"Clear visual hierarchy: main metrics (price, capacity, emissions) are prominent and legible with color coding and bold typography for key data points (e.g., 12.\"\n  ],\n  \"summary\": \"Exceptional visual design with strong institutional identity, clear task prioritization, and polished consistency. No structural or aesthetic flaws.\"\n}",
+      "json": {
+        "ratings": {
+          "V1": 4,
+          "V2": 4,
+          "V3": 4,
+          "V4": 4
+        },
+        "defects": [],
+        "strengths": [
+          "Artwork matches mature political strategy game aesthetic with industrial electricity grid imagery.",
+          "Clear visual hierarchy: main metrics (price, capacity, emissions) are prominent and legible with color coding and bold typography for key data points (e.g., 12."
+        ],
+        "summary": "Exceptional visual design with strong institutional identity, clear task prioritization, and polished consistency. No structural or aesthetic flaws."
+      }
+    },
+    {
+      "screen": "News",
+      "viewport": [
+        1440,
+        900
+      ],
+      "state": "dense",
+      "file": "raw/screens/dense-1440-News.jpg",
+      "sha256": "7c6755350e6aaa548eedcb7839f15ac8ab4bb2a440cc93fd507f53aa5292880b",
+      "ms": 6248,
+      "loadMs": 15,
+      "totalMs": 6243,
+      "eval": 160,
+      "prompt": 1631,
+      "done": "stop",
+      "raw": "{\n  \"ratings\": {\n    \"V1\": 4,\n    \"V2\": 4,\n    \"V3\": 4,\n    \"V4\": 4\n  },\n  \"defects\": [],\n  \"strengths\": [\n    \"Mature political aesthetic with consistent dark theme and serif typography.\",\n    \"Clear visual hierarchy: headline, subhead, editor's note, poll watch, and sidebar headlines are distinct and legible with appropriate contrast and spacing.\"\n  ],\n  \"summary\": \"Exceptional visual coherence and institutional identity. Layout is purposeful, with clear focal priority on the main article and poll watch. No generic template repetition or weak action hierarchy. All labels are present and unambiguous. Artwork and style are \"\n}",
+      "json": {
+        "ratings": {
+          "V1": 4,
+          "V2": 4,
+          "V3": 4,
+          "V4": 4
+        },
+        "defects": [],
+        "strengths": [
+          "Mature political aesthetic with consistent dark theme and serif typography.",
+          "Clear visual hierarchy: headline, subhead, editor's note, poll watch, and sidebar headlines are distinct and legible with appropriate contrast and spacing."
+        ],
+        "summary": "Exceptional visual coherence and institutional identity. Layout is purposeful, with clear focal priority on the main article and poll watch. No generic template repetition or weak action hierarchy. All labels are present and unambiguous. Artwork and style are "
+      }
+    },
+    {
+      "screen": "History",
+      "viewport": [
+        1440,
+        900
+      ],
+      "state": "dense",
+      "file": "raw/screens/dense-1440-History.jpg",
+      "sha256": "1dadac036f1d6440b7adb478ebe42b50955e4289419344696cd2c97f88ae4921",
+      "ms": 5123,
+      "loadMs": 15,
+      "totalMs": 5118,
+      "eval": 126,
+      "prompt": 1627,
+      "done": "stop",
+      "raw": "{\n  \"ratings\": {\n    \"V1\": 4,\n    \"V2\": 4,\n    \"V3\": 4,\n    \"V4\": 4\n  },\n  \"defects\": [],\n  \"strengths\": [\n    \"Artwork matches mature political theme with archival library aesthetic.\",\n    \"Clear visual hierarchy: main stats, voting record, and timeline are prioritized and legible with consistent typography and spacing.\"\n  ],\n  \"summary\": \"Exceptional visual design with strong institutional identity, coherent layout, and polished finish. No structural or aesthetic flaws.\"\n}",
+      "json": {
+        "ratings": {
+          "V1": 4,
+          "V2": 4,
+          "V3": 4,
+          "V4": 4
+        },
+        "defects": [],
+        "strengths": [
+          "Artwork matches mature political theme with archival library aesthetic.",
+          "Clear visual hierarchy: main stats, voting record, and timeline are prioritized and legible with consistent typography and spacing."
+        ],
+        "summary": "Exceptional visual design with strong institutional identity, coherent layout, and polished finish. No structural or aesthetic flaws."
+      }
+    }
+  ]
+}
