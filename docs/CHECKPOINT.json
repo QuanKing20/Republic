@@ -390,6 +390,26 @@
       "remote": "3ea47bea13f5d3538ea4a3ca4d9a44fcaad21ff9",
       "note": "CH69 docs, receipts and raw logs committed; local exact Node22 shard 1 416 pass/0 fail; post-fix holdout Node22/26 identical; ready for hosted PR checks",
       "dirty": []
+    },
+    {
+      "at": "2026-12-18T22:44:39.554Z",
+      "branch": "freebuff/ch69-regression-gates-1218",
+      "head": "0fde898b7f5f0d2a099b257eeb2cbf8e1d050f41",
+      "owner": "fb2-ch69-regression-gates-1218",
+      "remote": "d131125ac1d3b34ea4689b9925a1533d71402eb7",
+      "note": "CH69: restore pinned natview, keep portable power and Node22 small-array sort parity; local holdout 2/5 both runtimes, M14b and courts pass",
+      "dirty": [
+        "M docs/ch69/holdout-after.json",
+        " M docs/ch69/logs/ch61-after.log",
+        " M docs/ch69/logs/ch66-focused-130-node26.log",
+        " M docs/ch69/logs/holdout-after-node22.log",
+        " M docs/ch69/logs/holdout-after-node26.log",
+        " M docs/ch69/logs/m14b-after-node22.log",
+        " M docs/ch69/logs/m14b-after-node26.log",
+        "?? docs/ch69/logs/courts-after-node22.log",
+        "?? docs/ch69/logs/courts-pins-after-node26.log",
+        "?? docs/ch69/logs/hosted-first-run-shard4-failure.log"
+      ]
     }
   ]
 }
