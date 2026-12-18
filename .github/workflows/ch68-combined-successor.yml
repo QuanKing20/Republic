@@ -32,8 +32,6 @@ jobs:
         run: |
           node tools/qa/ch68/build.js --force
           python3 tools/qa/ch68/package.py
-      - name: Focused CH68/CH67/CH65/CH66 tests
-        run: node --test tests/chamber-ch68-combined.test.js tests/chamber-ch67-workspaces.test.js tests/chamber-ch65-consolidated.test.js tests/chamber-ch61-consolidated.test.js tests/chamber-ch63-institutional.test.js tests/chamber-ch59-analytic-layouts.test.js tests/ch66-election-lifecycle.test.js tests/campaign-lifecycle.test.js tests/career-coverage.test.js tests/election-lost-primary.test.js tests/m6.test.js
       - name: Record package receipt and manifest
         run: |
           mkdir -p qa-report
@@ -51,3 +49,5 @@ jobs:
             dist/ChamberV847/CH68-MANIFEST.json
             dist/ChamberV847/LAUNCH.html
           retention-days: 14
+      - name: Focused CH68/CH67/CH65/CH66 tests
+        run: node --test tests/chamber-ch68-combined.test.js tests/chamber-ch67-workspaces.test.js tests/chamber-ch65-consolidated.test.js tests/chamber-ch61-consolidated.test.js tests/chamber-ch63-institutional.test.js tests/chamber-ch59-analytic-layouts.test.js tests/ch66-election-lifecycle.test.js tests/campaign-lifecycle.test.js tests/career-coverage.test.js tests/election-lost-primary.test.js tests/m6.test.js

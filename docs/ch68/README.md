@@ -32,15 +32,15 @@
 | --- | --- |
 | `docs/ch68/verify.json` | **0 failures**; 60 tab captures (15 tabs × default + combined × dense + sparse), 0 page errors, 0 console errors, 0 horizontal overflow; CH67 default-off text parity 2/2; CH67 evidence-mode state/RNG purity 5/5; real quarter advance q10→q11; save export 1,645,789 bytes imported with exact state hash; CH19/CH56 phase-label checks **12/12** |
 | `docs/ch68/receipts-ch66.json` | CH66 real-click audit on candidate `dist/ChamberV847`: seeds 101/202/303, primary loss/re-entry/incumbency/withdrawal, old-save import, 8 modes; **0 errors** (fresh rerun on final build) |
-| `docs/ch68/ch67-verify.json` | CH67 checks on the combined candidate (see receipt; if absent, outstanding below) |
+| `docs/ch68/ch67-verify.json` | CH67 checks on combined candidate `dist/ChamberV847`: **0 failures, 0 errors**, 48/48 authentic law-transition records, default-off text parity 0 mismatches, state/RNG parity 0 mismatches, keyboard 4, axe 0 violations |
 | Focused tests | `node --test` on CH68/CH67/CH65/CH61/CH63/CH59/CH66/campaign/career/election-lost-primary/m6: **106 pass, 0 fail** |
 | Package | Fresh extraction verified all 720 files against SHA-256 sums; 0 nested ZIP; 21 launcher modes; default all-off |
-| Screenshots | `docs/ch68/shots/` (60 captures) and `docs/ch68/shots-ch66/` (real-click journeys) |
+| Screenshots | `docs/ch68/shots/` (60 tab captures plus 19 real-click CH66 journey captures) |
 
 ## Remaining defects and limits
 
 - **Not independently reviewed or accepted.** Author-collected evidence on one Windows machine; no hosted gates verified yet; no merge.
-- **Hosted CH68 workflow** `.github/workflows/ch68-combined-successor.yml` is added but not awaited here; hosted results remain outstanding.
+- **Hosted CH68 workflow** `.github/workflows/ch68-combined-successor.yml` was run on the draft PR. Run `50398007476` (head `b3c3e0c`) failed one focused test on the hosted Linux/Node 22 runner: `tests/career-coverage.test.js` line 41 'held the State Senate' (fixed-seed 60-quarter ascender career did not reach the rung); the same test passes locally on Windows/Node 26 in the 106/106 focused run. It is a CH66-transferred test/strategy threshold issue, not touched or weakened here, and is reported for follow-up in #63/#65. Exact results for the final head are linked on PR #357.
 - **Hosted CH65 regression failure in the base** (`Regression shard 1/4`, `career-holdout` 1/5 vs required ≥2) is a pre-existing gate outside this candidate; `tests/career-holdout.test.js` passes locally (4/4). Not weakened or waived.
 - **CH65 unresolved visual items remain:** default People shared portrait assets and 45% initials coverage, People A tall default, repeated hero/metric strips, CH59 History A large empty area, CH59 Economy rough ticks, sparse Legislature/Laws dead space, Chamber seating below initial 1440×900 viewport; portrait identity/coverage remains a dedicated follow-up.
 - **CH56 overlays** still lack the production phase tracker (labels are corrected; layout unchanged). CH19/CH56 are comparison layers, not production screen replacements.
