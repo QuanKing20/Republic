@@ -108,7 +108,7 @@ function shellDecH(ni){if(!(+ST.shell))return"";const w=ni?ni+(ni==1?" decision 
 /* Dispatch rail: the icon rail opens on hover; this button keeps it open (or shut) and the choice is remembered. Wide windows open it by default. */
 function railOpenNow(){return ST.rail===1||(ST.rail!==0&&innerWidth>=1700)}
 function shellPinH(){if(+ST.shell!==2)return"";const o=railOpenNow();return`<button class="nv rail-pin" aria-pressed="${o}" aria-label="${o?"Collapse the menu to icons":"Keep the menu open with names"}" data-t="${o?"Collapse the menu to icons":"Keep the menu open with names"}" onclick="stSet('rail',railOpenNow()?0:1)">${ic("pin",19)}<span>${o?"Collapse menu":"Keep menu open"}</span></button>`}
-function render(){const s=snap();render0();restore(s);hdrPad()}
+function render(){const s=snap();render0();if(typeof pidFlush=="function"&&pidFlush())render0();if(typeof document!="undefined"&&document.body&&document.body.classList&&typeof pidOn=="function")document.body.classList.toggle("pid-on",pidOn());restore(s);hdrPad()}
 function render0(){const a=$("app"),b=$("bar");
  if(typeof SB!=="undefined"&&SB.enabled&&SB.busy){a.innerHTML=saveBrowserBusyH();b.style.display="none";LT=null;return}
  if(!G||MN.on){a.innerHTML=menuScreen()+(typeof SB!=="undefined"&&SB.enabled?saveBrowserStatusH():"");msg="";b.style.display="none";LT=null;return}

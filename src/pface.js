@@ -27,6 +27,7 @@ function pfRank(a,id,taken){const L=PFL.filter(e=>pfCompatible(a,e)).map(e=>({e,
 // A few near-equal matches per person: the winner is chosen by the person's id, so two people with the same look rarely share a face.
 function pfBest(a,id,taken){const R=pfRank(a,id,taken);if(!R.length)return null;const top=pfCost(a,R[0]);let n=1;while(n<R.length&&n<6&&pfCost(a,R[n])<=top+2.5)n++;return R[Math.floor(pfHash(id,"pick")*n)]}
 function pfPick(m){if(!PFL.length)return null;const a=lookOf(m),ix=pfIdx();
+ if(typeof pidPick=="function"){const r=pidPick(m);if(r!==undefined)return r}
  if(m.P&&a.pid&&ix.has(a.pid))return ix.get(a.pid);
  const as=typeof G!="undefined"&&G&&G.pf&&G.pf[m.id];if(as&&ix.has(as))return ix.get(as);
  const k=(m.id||0)+"|"+a.g+a.sk+a.hairC+a.facial+a.glasses;let e=pfPick.memo.get(k);if(e===undefined){e=pfBest(a,m.id||0,null);if(pfPick.memo.size>3000)pfPick.memo.clear();pfPick.memo.set(k,e)}return e}
@@ -52,7 +53,7 @@ function pfProminent(){const ids=[];const add=x=>{if(x!=null&&typeof x!="object"
   ((G.ct&&G.ct.sc&&G.ct.sc.F)||[]).forEach(add);((G.ct&&G.ct.sc&&G.ct.sc.S)||[]).forEach(add);
   ((G.ex&&G.ex.ag)||[]).forEach(a=>{try{add(headOf(a))}catch(e){}})}catch(e){}
  return[...new Set(ids)].filter(i=>i!=null).sort((a,b)=>a-b)}
-function pfAssign(){if(!PFL.length||typeof G=="undefined"||!G||!G.me)return;G.pf=G.pf||{};const taken=new Set(Object.values(G.pf));const pa=G.me.app&&G.me.app.pid;if(pa)taken.add(pa);
+function pfAssign(){if(typeof pidOn=="function"&&pidOn())return pidAssign();if(!PFL.length||typeof G=="undefined"||!G||!G.me)return;G.pf=G.pf||{};const taken=new Set(Object.values(G.pf));const pa=G.me.app&&G.me.app.pid;if(pa)taken.add(pa);
  for(const id of pfProminent()){if(G.pf[id]!=null&&pfIdx().has(G.pf[id]))continue;const m=who(id);if(!m||m.P)continue;const e=pfBest(lookOf(m),id,taken);if(e){G.pf[id]=e.i;taken.add(e.i)}}}
 // The identities that suit a look, for the character creator: what you see is what you will have for the whole career.
 function pfChoices(a,n){const R=PFL.filter(e=>pfCompatible(a,e)).map(e=>({e,c:pfCost(a,e)}));R.sort((x,y)=>x.c-y.c||(x.e.i<y.e.i?-1:1));return R.slice(0,n||8).map(x=>x.e)}
