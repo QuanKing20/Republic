@@ -25,7 +25,7 @@ test("the pinned CH52 files are exactly the reviewed blobs", { skip: !hasCommit(
   for (const [f, blob] of [["ch52.js", "a05cfd70f1a7ec9b7d2b84edea52cbe69dd62ba0"], ["ch52.css", "731b7e7b6947eaa7882ccbe34b7d6f0136c8a613"]])
     assert.equal(cp.execFileSync("git", ["rev-parse", "ba6473c41dc57a84904906a55f5de712b47a2c97:tools/qa/ch52/" + f]).toString().trim(), blob);
 });
-test("production sources and earlier overlays are untouched by this lane", () => {
+test("production sources and earlier overlays are untouched by this lane", { skip: !hasCommit("ccd4c8eef3855bf22e3cd7134d2acfe2700ee994") }, () => {
   const changed = cp.execFileSync("git", ["diff", "--name-only", "ccd4c8eef3855bf22e3cd7134d2acfe2700ee994", "--", "src", "index.html", "tools/qa/comparison-v8_4_3", "tools/qa/comparison-v8_4_2"]).toString().trim();
   assert.equal(changed, "");
 });
@@ -48,4 +48,4 @@ test("the repeal fixture names a real law and title (the parser always writes bo
   const fx = read(path.join(__dirname, "..", "tools/qa/ch63/fixture.cjs"));
   assert.match(fx, /\{t:"repeal",law:w0\.id,title:w0\.title\}/); assert.doesNotMatch(fx, /\{t:"repeal",law:1\}/);
 });
-function hasCommit() { try { cp.execFileSync("git", ["cat-file", "-e", "ba6473c41dc57a84904906a55f5de712b47a2c97"], { stdio: "ignore" }); return true; } catch (e) { return false; } }
+function hasCommit(ref = "ba6473c41dc57a84904906a55f5de712b47a2c97") { try { cp.execFileSync("git", ["cat-file", "-e", ref], { stdio: "ignore" }); return true; } catch (e) { return false; } }

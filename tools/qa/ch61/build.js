@@ -180,7 +180,9 @@ for (const e of cat.added) {
 }
 // CH61-R1 corrective overlay files (new in this package; source pins unchanged).
 for (const [src, dst] of [["r1.css", "src/ch61-r1.css"], ["r1.js", "src/ch61-r1.js"]]) {
-  const data = fs.readFileSync(path.join(SRC, src));
+  const data = Buffer.from(fs.readFileSync(path.join(SRC, src), "utf8").replace(/
+/g, "
+"), "utf8");
   fs.writeFileSync(path.join(GAME, dst), data);
   manifest.ch61R1.files[dst] = { sha256: sha(data), bytes: data.length };
 }

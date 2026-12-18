@@ -84,3 +84,7 @@ docs/ch65/*.json -text
 docs/ch65/*.md -text
 tests/chamber-ch65-consolidated.test.js -text
 .github/workflows/ch65-comparison-package.yml -text
+
+# Byte-exact CH61-R1 overlay sources (LF preserved for manifest checks)
+tools/qa/ch61/r1.css -text
+tools/qa/ch61/r1.js -text

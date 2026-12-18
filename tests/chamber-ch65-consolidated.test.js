@@ -14,11 +14,14 @@ test("CH65 pins corrected CH63-R1, CH59-R2, CH52, CH61-R1 and leaves production 
   for (const pin of ["1a05550fe7d56157602e775a67295b3f81260a7a", "ccd4c8eef3855bf22e3cd7134d2acfe2700ee994", "ba6473c41dc57a84904906a55f5de712b47a2c97", "bcaaafd0f857ba99747239e6de187e2673faaf83", "a78f29c4c2ed89e3c5971a58f9f09607d7660eee"]) assert.ok(b.includes(pin), "missing pin " + pin);
   assert.match(b, /correctedReceipt: true/); assert.match(b, /status: "corrected_pinned_commit"/);
   assert.match(b, /merge-base/); assert.match(b, /refusing to overwrite existing file/); assert.match(b, /no nested ZIP in candidate/);
-  const changed = cp.execFileSync("git", ["diff", "--name-only", "bcaaafd0f857ba99747239e6de187e2673faaf83", "--", "src", "index.html", "assets"], { cwd: ROOT }).toString().trim();
-  assert.equal(changed, "", "production source, index and assets must remain untouched");
   for (const f of ["src/ch65-r1.css", "src/ch65-r1.js"]) assert.equal(fs.existsSync(path.join(ROOT, f)), false, "production must not contain " + f);
   assert.doesNotMatch(read("index.html"), /ch65-r1|ch61-r1|chamber-ch63/);
 });
+test("CH65 leaves production sources and assets untouched against the pinned base", { skip: !hasObj("bcaaafd0f857ba99747239e6de187e2673faaf83") }, () => {
+  const changed = cp.execFileSync("git", ["diff", "--name-only", "bcaaafd0f857ba99747239e6de187e2673faaf83", "--", "src", "index.html", "assets"], { cwd: ROOT }).toString().trim();
+  assert.equal(changed, "", "production source, index and assets must remain untouched");
+});
+function hasObj(ref) { try { cp.execFileSync("git", ["cat-file", "-e", ref], { stdio: "ignore" }); return true; } catch (e) { return false; } }
 
 test("CH65-R1 Elections selected-card overlay is package-only, scoped and fixes both dark-gradient and gold themes", () => {
   const css = read("tools/qa/ch65/r1.css"), js = strip(css);
