@@ -404,6 +404,15 @@
       "remote": "6f61d9dbe6b5d7c2f152c2ea48f640fa6a19d833",
       "note": "CH38 complete: isolated opt-in versioned routing prototype, fail-closed controls, 48-trial Node 26/22 + Chromium exact parity/performance/memory receipts and migration/rollback report; hold production enablement",
       "dirty": []
+    },
+    {
+      "at": "2026-12-18T00:28:52.462Z",
+      "branch": "freebuff/portable-cost-and-provenance-1217",
+      "head": "f188bcc06b7769ed241a39d0757cf4ba488e71b5",
+      "owner": "fb2-portable-cost-and-provenance-1217",
+      "remote": "14231b8232ef9d26f675a364f2d545438f1dab97",
+      "note": "CH44 complete: bounded cost profiling, rejected slower candidate O with exact 36-trial parity/continuation receipts, fresh H44 holdout, and isolated executive evidence refresh (22/22); hold production",
+      "dirty": []
     }
   ]
 }

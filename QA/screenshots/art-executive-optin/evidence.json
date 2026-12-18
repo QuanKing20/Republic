@@ -1,13 +1,13 @@
 {
  "schema": "republic.art.executive-optin/1",
- "at": "2026-12-15T14:14:04.515Z",
+ "at": "2026-12-18T00:24:55.300Z",
  "screen": "Executive",
  "candidate": "L2 (accepted at 8cb41169) behind a player setting",
  "base": {
   "branch": "chatgpt/integrated-alpha",
   "revision": "f933a28c250175a2d8c5ee59f637806b294396a9"
  },
- "head": "80afdf30a5f2c16d2e5e0dee84dc3dfb9878f889",
+ "head": "14231b8232ef9d26f675a364f2d545438f1dab97",
  "setting": {
   "key": "ex2",
   "storage": "rpsSet",
@@ -30,7 +30,7 @@
   },
   "menu": {
    "file": "src/menu.js",
-   "gitBlob": "f377f176f4c9e1206aa18ba0d63d24ef62f149a5"
+   "gitBlob": "cf7a56bdec857bf7676827ad7040f4100f76d4a5"
   },
   "entry": {
    "file": "index.html",

@@ -1,0 +1,3516 @@
+{
+ "meta": {
+  "base": "5a273e2bc0b168b17258a77786e16acdca7f90d5",
+  "schema": "ch44-bounded-pilot/1",
+  "sequence": [
+   "L",
+   "P",
+   "O",
+   "O",
+   "P",
+   "L"
+  ],
+  "trials": 36,
+  "jobs": [
+   "PA",
+   "AZ",
+   "H44"
+  ],
+  "hosts": [
+   "node",
+   "chrome"
+  ],
+  "arms": [
+   "L",
+   "P",
+   "O"
+  ],
+  "at": "2026-12-18T00:24:33.646Z",
+  "notes": "Descriptive pilot timings on one shared Windows host; bounded panel, not full matrix. Heap/RSS are process peak/renderer peak measurements from the runner."
+ },
+ "validation": {
+  "protectedDiff": "",
+  "exactParity": true,
+  "receiptsChecked": 36,
+  "sourceIdentityMatches": true,
+  "identity": {
+   "docs/ch44/run.cjs": {
+    "lf": "69fa46be6a112c51e62291a6b0d0ab7f09c43ef4ba62da22688f21218a6204df",
+    "raw": "69fa46be6a112c51e62291a6b0d0ab7f09c43ef4ba62da22688f21218a6204df"
+   },
+   "docs/ch44/math-opt.cjs": {
+    "lf": "8b9a58f8416862b097b1a546846c0c0c2a7ced8e1cb62e87ef5f4241222b15e7",
+    "raw": "8b9a58f8416862b097b1a546846c0c0c2a7ced8e1cb62e87ef5f4241222b15e7"
+   },
+   "docs/ch44/cache-opt.cjs": {
+    "lf": "3e7043eae8c1657ac5fa72c6057d66221d9ed6b0c70e908fa1f50576db3813ff",
+    "raw": "3e7043eae8c1657ac5fa72c6057d66221d9ed6b0c70e908fa1f50576db3813ff"
+   },
+   "docs/ch44/power-opt.cjs": {
+    "lf": "ee9421177898114477b2800aef76f90720eb63d9489adde67d78fd54892bed08",
+    "raw": "ee9421177898114477b2800aef76f90720eb63d9489adde67d78fd54892bed08"
+   },
+   "docs/ch44/router-opt.cjs": {
+    "lf": "1b563de278ea6a5c136c43452f6fcf89e4f2eff9421a63a7e67adb2711e54cb5",
+    "raw": "1b563de278ea6a5c136c43452f6fcf89e4f2eff9421a63a7e67adb2711e54cb5"
+   },
+   "docs/ch44/probe.cjs": {
+    "lf": "8c2577c316271227603cb4587fff5bd39612648348bb73a59994e24fb5eda112",
+    "raw": "8c2577c316271227603cb4587fff5bd39612648348bb73a59994e24fb5eda112"
+   },
+   "docs/ch38/router.cjs": {
+    "lf": "f52e6ed26ef970c05814dbea865a316b35afbe0808e2c250bbc5e9db972f34f7",
+    "raw": "5017eac6c6cd1b76930133a0f24c7145985feafba6e348aa7ce6d00a0afba08d"
+   },
+   "docs/ch33/cache.cjs": {
+    "lf": "1e1ec932dddb2b6ec2a4ce1ef457f674cd1e80f782df2d24ecb2617dd4175baf",
+    "raw": "4441b8159dd6cefdb575a6a7542dd842cf5191eb5f9c864c80a9c25fd25d0955"
+   },
+   "docs/ch32/careers.json": {
+    "lf": "2349df59951eead89eacc6aa70b50843a665f2152199d06ae0a051d89f7913a9",
+    "raw": "03386f2edc50fa2a2a5b2978e4c2f4f406e906d16aa37e9248ae94653109c119"
+   },
+   "tools/qa/ch32/math.cjs": {
+    "lf": "32b30697c407067d2239cc1db6134b10a183aef96203d2f92b8326b7e86898cb",
+    "raw": "e75cb3d55eff940ec52edb7b4a1595b361cfa074d38b17adcbcccc9c734a0b88"
+   },
+   "tools/qa/ch32/adapter.cjs": {
+    "lf": "8c1ebbe829ea7c2a80bdeceb3eaf68a30b66c2b52a4342ff791e57dedc2dc688",
+    "raw": "8589a33e0992060d28c540ce1ccce11b458a2c3c29afa90a26078d6db643d835"
+   },
+   "tools/qa/ch23/rules.cjs": {
+    "lf": "d54410c06bca3503e8f0b381c5cfa28ca52c86376513a80ac175803bfb421fe1",
+    "raw": "0d2d93cb4092fa449c0265f41b60006162bbc8b2812d7f2f774580b094d6c95f"
+   },
+   "tools/qa/ch23/adapter.cjs": {
+    "lf": "b1d866b03f9c28e411434e95033337f5cdd579612955d5420180f96cedab50d7",
+    "raw": "206f7352cb720392fe0ac55583ff5579f0fcad318dc901e12c51518f2653ce1a"
+   },
+   "tests/career-holdout.test.js": {
+    "lf": "742abca313e10fab4176002765be823a78c455075d105b5d35b8ebe657856550",
+    "raw": "923189ea2f7ef4c82c4110e7a7f472b53373a510198b5422745d2e3f19e32a33"
+   }
+  }
+ },
+ "rawReceipts": {
+  "docs/ch44/raw/node/PA-L-1.json": "0f30c0cb7a804209aae3cf9469313bd17b7b8d7e89a73c91783d17808ed8c379",
+  "docs/ch44/raw/node/PA-P-2.json": "d72a44e648d0f04d19ba8ce93b121af6eb310cb84fb83931a318798d61e6cc44",
+  "docs/ch44/raw/node/PA-O-3.json": "60a29ce7b5df9f56dfbe39b13d46656b4ea0639a14e111d08e02e779f0e7f56f",
+  "docs/ch44/raw/node/PA-O-4.json": "884040dfd19cd04d64fc263f771210c6611cde3c8da93623eea9e42af99226bd",
+  "docs/ch44/raw/node/PA-P-5.json": "d589188d296e2bc13dc3f1c7a1ff72552c1fdab61db66d8f5d3b1809e03b6769",
+  "docs/ch44/raw/node/PA-L-6.json": "958c69926e1b9828f9b835f1aeab3ce881b16eb6f8de887d1774cd1d7584a4e9",
+  "docs/ch44/raw/node/AZ-L-1.json": "f7cc4e7e6e9f718d7256bb27e8409412688148dad99139640904abb899ce283b",
+  "docs/ch44/raw/node/AZ-P-2.json": "7d86365a1da8e9f6d15cefd8a82ffdb86313ca28d090e20ce019f19f3f87f27c",
+  "docs/ch44/raw/node/AZ-O-3.json": "bad24ecf55c23e64c3b194edf3452e216d235f915b4bd77510967902732df074",
+  "docs/ch44/raw/node/AZ-O-4.json": "d6cad404723bbf0ee3425ae9c5abe7a1413547d2a2f85fe7b2ff928999cad35d",
+  "docs/ch44/raw/node/AZ-P-5.json": "145a693367b8090f6a824183d6f0feac04b933ed12399b3f00d776d35c498354",
+  "docs/ch44/raw/node/AZ-L-6.json": "5883f077f2a5272d8eb105ec86eb756495d9104ce1f2c9a275e754754f478fde",
+  "docs/ch44/raw/node/H44-L-1.json": "1b90a16e0087ffcf576957494d3ec1e3dbcb1c168673f89b47b25c2b75a941f9",
+  "docs/ch44/raw/node/H44-P-2.json": "0f3a316c79ee55dd3ce22ab25bb252eaf616b149b6b16f2a9773e21d7c40d56b",
+  "docs/ch44/raw/node/H44-O-3.json": "aa487f23304fec089f4350db49fa18a430a7a1e00024a3700e54f19df25a0136",
+  "docs/ch44/raw/node/H44-O-4.json": "0dc75f392840c1e6e3dea43e22d03ca880940e679ebf11d3504da43dc75b6f9c",
+  "docs/ch44/raw/node/H44-P-5.json": "c16b08cc9b3b3104e09922e66528aa03af4b92d9712aec7e28ff5452f1a61b43",
+  "docs/ch44/raw/node/H44-L-6.json": "b2307f0790bf35d6617b898318cde473fb470f9a28000213b96a2cf29cc09d1f",
+  "docs/ch44/raw/chrome/PA-L-1.json": "9970e25ef49cebc23305e9fae84627f31c840c5e68a6ad2a4ea34fbe23f02f4a",
+  "docs/ch44/raw/chrome/PA-P-2.json": "cda3b8f0f27a48d1e4e3c414583631c52c0c3bc43dd99c1ab357e36ba6230de3",
+  "docs/ch44/raw/chrome/PA-O-3.json": "63335d114f78ab165b0606c8bd39b9f44257c33a3df7c925972f7011b5b6c610",
+  "docs/ch44/raw/chrome/PA-O-4.json": "6fb3ce6bd9a66e44860c5084c86248b947b148964e1b75086cb9952383d53f0b",
+  "docs/ch44/raw/chrome/PA-P-5.json": "b279db6bf31c6823c763fc597cc1e8ab3961a6cf6d092435883b1abec6620c7f",
+  "docs/ch44/raw/chrome/PA-L-6.json": "266c6c358e3b93c6d4b48d3503a303ece98ee288e792c4569d48565ffe0a42d5",
+  "docs/ch44/raw/chrome/AZ-L-1.json": "70b9d428e876a2621c3b1b1523c6f3b4dbb1319a21db6a4ac8133a47897113a5",
+  "docs/ch44/raw/chrome/AZ-P-2.json": "227833ee4b8b58e7292546a7d84b883d9737d0f4dac2d42dd0d13cf07d99e9f3",
+  "docs/ch44/raw/chrome/AZ-O-3.json": "a290afa34669db9c086b3706a9704be5f8b4634b71dbdbaa37f709b23b8270e4",
+  "docs/ch44/raw/chrome/AZ-O-4.json": "e0cad141871563371ebd6fbe47cd786544b54cfaa7abc7817440d34a44377c6c",
+  "docs/ch44/raw/chrome/AZ-P-5.json": "cf66a2975647681f2d28756f47ee728e853205f5563b402c67b952041e17d8c7",
+  "docs/ch44/raw/chrome/AZ-L-6.json": "6049c5951a61ae6284d26e948ae5cbfb90f27f569aa3bd67c86d54dcf3a1dbf6",
+  "docs/ch44/raw/chrome/H44-L-1.json": "c1e9327c43a384480c86bd7a1f33ce8a0c956d75d56a1247a49e9a18c98dc86a",
+  "docs/ch44/raw/chrome/H44-P-2.json": "8d366552554b00bda9734e41ff15e045011bcb65e04ce1005d1d3ff3323576b5",
+  "docs/ch44/raw/chrome/H44-O-3.json": "8a14e7331a0216811e6cf347b0dfda6f54b8ae07f24e4ce56161ee55a94ff385",
+  "docs/ch44/raw/chrome/H44-O-4.json": "a352937d1fe01f0d05401b95de7c3ccb3fd8858542263286945bf8e4da6aa0ac",
+  "docs/ch44/raw/chrome/H44-P-5.json": "bcd2480069220f780df39b6a5d2253ed1987d3addb4a2bfe00053477ea60be17",
+  "docs/ch44/raw/chrome/H44-L-6.json": "92a5f169359859b390da81340833be0e84a165bb63a79f47fdd53b010d8d0793"
+ },
+ "groups": {
+  "node/PA/L": {
+   "runs": [
+    {
+     "stepSum": 1739.5,
+     "stepMedian": 47.623,
+     "stepP95": 108.787,
+     "serializeSum": 380.5,
+     "serializeMedian": 12.207,
+     "routerSaveSum": 0.7,
+     "routerSaveMedian": 0.017,
+     "heapMiB": 160.78,
+     "rssMiB": 311.77,
+     "stats": null
+    },
+    {
+     "stepSum": 1634.1,
+     "stepMedian": 44.478,
+     "stepP95": 97.628,
+     "serializeSum": 383.9,
+     "serializeMedian": 13.187,
+     "routerSaveSum": 0.5,
+     "routerSaveMedian": 0.014,
+     "heapMiB": 174.8,
+     "rssMiB": 326.49,
+     "stats": null
+    }
+   ],
+   "pooled": {
+    "quarters": 64,
+    "stepMedian": 46.761,
+    "stepP95": 105.885,
+    "stepMean": 52.713,
+    "serializeMedian": 12.801,
+    "routerSaveMedian": 0.015,
+    "heapMedianMiB": 160.78,
+    "rssMedianMiB": 311.77,
+    "stats": null
+   }
+  },
+  "node/PA/P": {
+   "runs": [
+    {
+     "stepSum": 2964.5,
+     "stepMedian": 84.782,
+     "stepP95": 180.562,
+     "serializeSum": 735,
+     "serializeMedian": 23.034,
+     "routerSaveSum": 341.3,
+     "routerSaveMedian": 10.206,
+     "heapMiB": 213.43,
+     "rssMiB": 379.46,
+     "stats": {
+      "exp": {
+       "calls": 47265,
+       "hits": 7599,
+       "evicted": 36864,
+       "peak": 4096
+      },
+      "log": {
+       "calls": 28724,
+       "hits": 12351,
+       "evicted": 12288,
+       "peak": 4096
+      },
+      "log10": {
+       "calls": 23470,
+       "hits": 17911,
+       "evicted": 4096,
+       "peak": 4096
+      },
+      "sin": {
+       "calls": 2005562,
+       "hits": 1700885,
+       "evicted": 303104,
+       "peak": 4096
+      },
+      "cos": {
+       "calls": 0,
+       "hits": 0,
+       "evicted": 0,
+       "peak": 0
+      },
+      "sqrt": {
+       "calls": 20999,
+       "hits": 20255,
+       "evicted": 0,
+       "peak": 744
+      },
+      "tanh": {
+       "calls": 5732,
+       "hits": 198,
+       "evicted": 0,
+       "peak": 2719
+      }
+     }
+    },
+    {
+     "stepSum": 2849.6,
+     "stepMedian": 74.367,
+     "stepP95": 161.496,
+     "serializeSum": 706,
+     "serializeMedian": 22.154,
+     "routerSaveSum": 332.6,
+     "routerSaveMedian": 10.229,
+     "heapMiB": 218.41,
+     "rssMiB": 369.8,
+     "stats": {
+      "exp": {
+       "calls": 47265,
+       "hits": 7599,
+       "evicted": 36864,
+       "peak": 4096
+      },
+      "log": {
+       "calls": 28724,
+       "hits": 12351,
+       "evicted": 12288,
+       "peak": 4096
+      },
+      "log10": {
+       "calls": 23470,
+       "hits": 17911,
+       "evicted": 4096,
+       "peak": 4096
+      },
+      "sin": {
+       "calls": 2005562,
+       "hits": 1700885,
+       "evicted": 303104,
+       "peak": 4096
+      },
+      "cos": {
+       "calls": 0,
+       "hits": 0,
+       "evicted": 0,
+       "peak": 0
+      },
+      "sqrt": {
+       "calls": 20999,
+       "hits": 20255,
+       "evicted": 0,
+       "peak": 744
+      },
+      "tanh": {
+       "calls": 5732,
+       "hits": 198,
+       "evicted": 0,
+       "peak": 2719
+      }
+     }
+    }
+   ],
+   "pooled": {
+    "quarters": 64,
+    "stepMedian": 80.861,
+    "stepP95": 163.39,
+    "stepMean": 90.845,
+    "serializeMedian": 22.646,
+    "routerSaveMedian": 10.229,
+    "heapMedianMiB": 213.43,
+    "rssMedianMiB": 369.8,
+    "stats": {
+     "exp": {
+      "calls": 47265,
+      "hits": 7599,
+      "evicted": 36864,
+      "peak": 4096
+     },
+     "log": {
+      "calls": 28724,
+      "hits": 12351,
+      "evicted": 12288,
+      "peak": 4096
+     },
+     "log10": {
+      "calls": 23470,
+      "hits": 17911,
+      "evicted": 4096,
+      "peak": 4096
+     },
+     "sin": {
+      "calls": 2005562,
+      "hits": 1700885,
+      "evicted": 303104,
+      "peak": 4096
+     },
+     "cos": {
+      "calls": 0,
+      "hits": 0,
+      "evicted": 0,
+      "peak": 0
+     },
+     "sqrt": {
+      "calls": 20999,
+      "hits": 20255,
+      "evicted": 0,
+      "peak": 744
+     },
+     "tanh": {
+      "calls": 5732,
+      "hits": 198,
+      "evicted": 0,
+      "peak": 2719
+     }
+    }
+   }
+  },
+  "node/PA/O": {
+   "runs": [
+    {
+     "stepSum": 3379.8,
+     "stepMedian": 91.348,
+     "stepP95": 182.078,
+     "serializeSum": 752.8,
+     "serializeMedian": 25.054,
+     "routerSaveSum": 343.5,
+     "routerSaveMedian": 11.392,
+     "heapMiB": 206.42,
+     "rssMiB": 379.89,
+     "stats": {
+      "math": {
+       "exp": {
+        "calls": 47265,
+        "hits": 7619,
+        "evicted": 34960,
+        "clears": 0,
+        "fifoDeletes": 34960,
+        "peak": 4096
+       },
+       "log": {
+        "calls": 28724,
+        "hits": 12352,
+        "evicted": 12276,
+        "clears": 0,
+        "fifoDeletes": 12276,
+        "peak": 4096
+       },
+       "log10": {
+        "calls": 23470,
+        "hits": 17990,
+        "evicted": 1384,
+        "clears": 0,
+        "fifoDeletes": 1384,
+        "peak": 4096
+       },
+       "sin": {
+        "calls": 2005562,
+        "hits": 1734223,
+        "evicted": 267243,
+        "clears": 0,
+        "fifoDeletes": 267243,
+        "peak": 4096
+       },
+       "cos": {
+        "calls": 0,
+        "hits": 0,
+        "evicted": 0,
+        "clears": 0,
+        "fifoDeletes": 0,
+        "peak": 0
+       },
+       "sqrt": {
+        "calls": 20999,
+        "hits": 20255,
+        "evicted": 0,
+        "clears": 0,
+        "fifoDeletes": 0,
+        "peak": 744
+       },
+       "tanh": {
+        "calls": 5732,
+        "hits": 198,
+        "evicted": 0,
+        "clears": 0,
+        "fifoDeletes": 0,
+        "peak": 2719
+       }
+      },
+      "power": {
+       "calls": 179294,
+       "hits": 34663,
+       "misses": 80356,
+       "evicted": 76260,
+       "clears": 289,
+       "peak": 4096,
+       "size": 4096
+      }
+     }
+    },
+    {
+     "stepSum": 3097.9,
+     "stepMedian": 89.99,
+     "stepP95": 182.864,
+     "serializeSum": 693.9,
+     "serializeMedian": 22.878,
+     "routerSaveSum": 318.4,
+     "routerSaveMedian": 10.108,
+     "heapMiB": 206.14,
+     "rssMiB": 379.02,
+     "stats": {
+      "math": {
+       "exp": {
+        "calls": 47265,
+        "hits": 7619,
+        "evicted": 34960,
+        "clears": 0,
+        "fifoDeletes": 34960,
+        "peak": 4096
+       },
+       "log": {
+        "calls": 28724,
+        "hits": 12352,
+        "evicted": 12276,
+        "clears": 0,
+        "fifoDeletes": 12276,
+        "peak": 4096
+       },
+       "log10": {
+        "calls": 23470,
+        "hits": 17990,
+        "evicted": 1384,
+        "clears": 0,
+        "fifoDeletes": 1384,
+        "peak": 4096
+       },
+       "sin": {
+        "calls": 2005562,
+        "hits": 1734223,
+        "evicted": 267243,
+        "clears": 0,
+        "fifoDeletes": 267243,
+        "peak": 4096
+       },
+       "cos": {
+        "calls": 0,
+        "hits": 0,
+        "evicted": 0,
+        "clears": 0,
+        "fifoDeletes": 0,
+        "peak": 0
+       },
+       "sqrt": {
+        "calls": 20999,
+        "hits": 20255,
+        "evicted": 0,
+        "clears": 0,
+        "fifoDeletes": 0,
+        "peak": 744
+       },
+       "tanh": {
+        "calls": 5732,
+        "hits": 198,
+        "evicted": 0,
+        "clears": 0,
+        "fifoDeletes": 0,
+        "peak": 2719
+       }
+      },
+      "power": {
+       "calls": 179294,
+       "hits": 34663,
+       "misses": 80356,
+       "evicted": 76260,
+       "clears": 289,
+       "peak": 4096,
+       "size": 4096
+      }
+     }
+    }
+   ],
+   "pooled": {
+    "quarters": 64,
+    "stepMedian": 91.202,
+    "stepP95": 182.078,
+    "stepMean": 101.214,
+    "serializeMedian": 24.884,
+    "routerSaveMedian": 10.879,
+    "heapMedianMiB": 206.14,
+    "rssMedianMiB": 379.02,
+    "stats": {
+     "math": {
+      "exp": {
+       "calls": 47265,
+       "hits": 7619,
+       "evicted": 34960,
+       "clears": 0,
+       "fifoDeletes": 34960,
+       "peak": 4096
+      },
+      "log": {
+       "calls": 28724,
+       "hits": 12352,
+       "evicted": 12276,
+       "clears": 0,
+       "fifoDeletes": 12276,
+       "peak": 4096
+      },
+      "log10": {
+       "calls": 23470,
+       "hits": 17990,
+       "evicted": 1384,
+       "clears": 0,
+       "fifoDeletes": 1384,
+       "peak": 4096
+      },
+      "sin": {
+       "calls": 2005562,
+       "hits": 1734223,
+       "evicted": 267243,
+       "clears": 0,
+       "fifoDeletes": 267243,
+       "peak": 4096
+      },
+      "cos": {
+       "calls": 0,
+       "hits": 0,
+       "evicted": 0,
+       "clears": 0,
+       "fifoDeletes": 0,
+       "peak": 0
+      },
+      "sqrt": {
+       "calls": 20999,
+       "hits": 20255,
+       "evicted": 0,
+       "clears": 0,
+       "fifoDeletes": 0,
+       "peak": 744
+      },
+      "tanh": {
+       "calls": 5732,
+       "hits": 198,
+       "evicted": 0,
+       "clears": 0,
+       "fifoDeletes": 0,
+       "peak": 2719
+      }
+     },
+     "power": {
+      "calls": 179294,
+      "hits": 34663,
+      "misses": 80356,
+      "evicted": 76260,
+      "clears": 289,
+      "peak": 4096,
+      "size": 4096
+     }
+    }
+   }
+  },
+  "node/AZ/L": {
+   "runs": [
+    {
+     "stepSum": 1343.6,
+     "stepMedian": 37.955,
+     "stepP95": 74.625,
+     "serializeSum": 360.8,
+     "serializeMedian": 11.517,
+     "routerSaveSum": 0.5,
+     "routerSaveMedian": 0.013,
+     "heapMiB": 185.57,
+     "rssMiB": 340.13,
+     "stats": null
+    },
+    {
+     "stepSum": 1338.3,
+     "stepMedian": 39.569,
+     "stepP95": 73.11,
+     "serializeSum": 372.4,
+     "serializeMedian": 12.211,
+     "routerSaveSum": 0.6,
+     "routerSaveMedian": 0.015,
+     "heapMiB": 185.83,
+     "rssMiB": 340.18,
+     "stats": null
+    }
+   ],
+   "pooled": {
+    "quarters": 64,
+    "stepMedian": 39.434,
+    "stepP95": 73.11,
+    "stepMean": 41.906,
+    "serializeMedian": 11.972,
+    "routerSaveMedian": 0.014,
+    "heapMedianMiB": 185.57,
+    "rssMedianMiB": 340.13,
+    "stats": null
+   }
+  },
+  "node/AZ/P": {
+   "runs": [
+    {
+     "stepSum": 2604.4,
+     "stepMedian": 73.213,
+     "stepP95": 125.851,
+     "serializeSum": 689.3,
+     "serializeMedian": 22.713,
+     "routerSaveSum": 313.9,
+     "routerSaveMedian": 10.066,
+     "heapMiB": 220.33,
+     "rssMiB": 369.68,
+     "stats": {
+      "exp": {
+       "calls": 60307,
+       "hits": 9897,
+       "evicted": 49152,
+       "peak": 4096
+      },
+      "log": {
+       "calls": 36884,
+       "hits": 15832,
+       "evicted": 20480,
+       "peak": 4096
+      },
+      "log10": {
+       "calls": 25007,
+       "hits": 20472,
+       "evicted": 4096,
+       "peak": 4096
+      },
+      "sin": {
+       "calls": 700287,
+       "hits": 459394,
+       "evicted": 237568,
+       "peak": 4096
+      },
+      "cos": {
+       "calls": 0,
+       "hits": 0,
+       "evicted": 0,
+       "peak": 0
+      },
+      "sqrt": {
+       "calls": 20316,
+       "hits": 19657,
+       "evicted": 0,
+       "peak": 659
+      },
+      "tanh": {
+       "calls": 7364,
+       "hits": 306,
+       "evicted": 0,
+       "peak": 3462
+      }
+     }
+    },
+    {
+     "stepSum": 2490.1,
+     "stepMedian": 71.078,
+     "stepP95": 118.502,
+     "serializeSum": 678.2,
+     "serializeMedian": 21.843,
+     "routerSaveSum": 313.5,
+     "routerSaveMedian": 9.826,
+     "heapMiB": 205.48,
+     "rssMiB": 370.49,
+     "stats": {
+      "exp": {
+       "calls": 60307,
+       "hits": 9897,
+       "evicted": 49152,
+       "peak": 4096
+      },
+      "log": {
+       "calls": 36884,
+       "hits": 15832,
+       "evicted": 20480,
+       "peak": 4096
+      },
+      "log10": {
+       "calls": 25007,
+       "hits": 20472,
+       "evicted": 4096,
+       "peak": 4096
+      },
+      "sin": {
+       "calls": 700287,
+       "hits": 459394,
+       "evicted": 237568,
+       "peak": 4096
+      },
+      "cos": {
+       "calls": 0,
+       "hits": 0,
+       "evicted": 0,
+       "peak": 0
+      },
+      "sqrt": {
+       "calls": 20316,
+       "hits": 19657,
+       "evicted": 0,
+       "peak": 659
+      },
+      "tanh": {
+       "calls": 7364,
+       "hits": 306,
+       "evicted": 0,
+       "peak": 3462
+      }
+     }
+    }
+   ],
+   "pooled": {
+    "quarters": 64,
+    "stepMedian": 72.778,
+    "stepP95": 118.502,
+    "stepMean": 79.601,
+    "serializeMedian": 22.177,
+    "routerSaveMedian": 9.955,
+    "heapMedianMiB": 205.48,
+    "rssMedianMiB": 369.68,
+    "stats": {
+     "exp": {
+      "calls": 60307,
+      "hits": 9897,
+      "evicted": 49152,
+      "peak": 4096
+     },
+     "log": {
+      "calls": 36884,
+      "hits": 15832,
+      "evicted": 20480,
+      "peak": 4096
+     },
+     "log10": {
+      "calls": 25007,
+      "hits": 20472,
+      "evicted": 4096,
+      "peak": 4096
+     },
+     "sin": {
+      "calls": 700287,
+      "hits": 459394,
+      "evicted": 237568,
+      "peak": 4096
+     },
+     "cos": {
+      "calls": 0,
+      "hits": 0,
+      "evicted": 0,
+      "peak": 0
+     },
+     "sqrt": {
+      "calls": 20316,
+      "hits": 19657,
+      "evicted": 0,
+      "peak": 659
+     },
+     "tanh": {
+      "calls": 7364,
+      "hits": 306,
+      "evicted": 0,
+      "peak": 3462
+     }
+    }
+   }
+  },
+  "node/AZ/O": {
+   "runs": [
+    {
+     "stepSum": 2864.7,
+     "stepMedian": 79.149,
+     "stepP95": 131.425,
+     "serializeSum": 708.9,
+     "serializeMedian": 23.86,
+     "routerSaveSum": 322.2,
+     "routerSaveMedian": 10.567,
+     "heapMiB": 203.86,
+     "rssMiB": 373.8,
+     "stats": {
+      "math": {
+       "exp": {
+        "calls": 60307,
+        "hits": 10047,
+        "evicted": 45634,
+        "clears": 0,
+        "fifoDeletes": 45634,
+        "peak": 4096
+       },
+       "log": {
+        "calls": 36884,
+        "hits": 15924,
+        "evicted": 16864,
+        "clears": 0,
+        "fifoDeletes": 16864,
+        "peak": 4096
+       },
+       "log10": {
+        "calls": 25007,
+        "hits": 20494,
+        "evicted": 417,
+        "clears": 0,
+        "fifoDeletes": 417,
+        "peak": 4096
+       },
+       "sin": {
+        "calls": 700287,
+        "hits": 488283,
+        "evicted": 207908,
+        "clears": 0,
+        "fifoDeletes": 207908,
+        "peak": 4096
+       },
+       "cos": {
+        "calls": 0,
+        "hits": 0,
+        "evicted": 0,
+        "clears": 0,
+        "fifoDeletes": 0,
+        "peak": 0
+       },
+       "sqrt": {
+        "calls": 20316,
+        "hits": 19657,
+        "evicted": 0,
+        "clears": 0,
+        "fifoDeletes": 0,
+        "peak": 659
+       },
+       "tanh": {
+        "calls": 7364,
+        "hits": 306,
+        "evicted": 0,
+        "clears": 0,
+        "fifoDeletes": 0,
+        "peak": 3462
+       }
+      },
+      "power": {
+       "calls": 260839,
+       "hits": 74957,
+       "misses": 102856,
+       "evicted": 98760,
+       "clears": 477,
+       "peak": 4096,
+       "size": 4096
+      }
+     }
+    },
+    {
+     "stepSum": 2700,
+     "stepMedian": 77.126,
+     "stepP95": 128.65,
+     "serializeSum": 685.3,
+     "serializeMedian": 22.454,
+     "routerSaveSum": 318.6,
+     "routerSaveMedian": 9.88,
+     "heapMiB": 213.34,
+     "rssMiB": 374.61,
+     "stats": {
+      "math": {
+       "exp": {
+        "calls": 60307,
+        "hits": 10047,
+        "evicted": 45634,
+        "clears": 0,
+        "fifoDeletes": 45634,
+        "peak": 4096
+       },
+       "log": {
+        "calls": 36884,
+        "hits": 15924,
+        "evicted": 16864,
+        "clears": 0,
+        "fifoDeletes": 16864,
+        "peak": 4096
+       },
+       "log10": {
+        "calls": 25007,
+        "hits": 20494,
+        "evicted": 417,
+        "clears": 0,
+        "fifoDeletes": 417,
+        "peak": 4096
+       },
+       "sin": {
+        "calls": 700287,
+        "hits": 488283,
+        "evicted": 207908,
+        "clears": 0,
+        "fifoDeletes": 207908,
+        "peak": 4096
+       },
+       "cos": {
+        "calls": 0,
+        "hits": 0,
+        "evicted": 0,
+        "clears": 0,
+        "fifoDeletes": 0,
+        "peak": 0
+       },
+       "sqrt": {
+        "calls": 20316,
+        "hits": 19657,
+        "evicted": 0,
+        "clears": 0,
+        "fifoDeletes": 0,
+        "peak": 659
+       },
+       "tanh": {
+        "calls": 7364,
+        "hits": 306,
+        "evicted": 0,
+        "clears": 0,
+        "fifoDeletes": 0,
+        "peak": 3462
+       }
+      },
+      "power": {
+       "calls": 260839,
+       "hits": 74957,
+       "misses": 102856,
+       "evicted": 98760,
+       "clears": 477,
+       "peak": 4096,
+       "size": 4096
+      }
+     }
+    }
+   ],
+   "pooled": {
+    "quarters": 64,
+    "stepMedian": 78.73,
+    "stepP95": 131.357,
+    "stepMean": 86.947,
+    "serializeMedian": 23.368,
+    "routerSaveMedian": 10.362,
+    "heapMedianMiB": 203.86,
+    "rssMedianMiB": 373.8,
+    "stats": {
+     "math": {
+      "exp": {
+       "calls": 60307,
+       "hits": 10047,
+       "evicted": 45634,
+       "clears": 0,
+       "fifoDeletes": 45634,
+       "peak": 4096
+      },
+      "log": {
+       "calls": 36884,
+       "hits": 15924,
+       "evicted": 16864,
+       "clears": 0,
+       "fifoDeletes": 16864,
+       "peak": 4096
+      },
+      "log10": {
+       "calls": 25007,
+       "hits": 20494,
+       "evicted": 417,
+       "clears": 0,
+       "fifoDeletes": 417,
+       "peak": 4096
+      },
+      "sin": {
+       "calls": 700287,
+       "hits": 488283,
+       "evicted": 207908,
+       "clears": 0,
+       "fifoDeletes": 207908,
+       "peak": 4096
+      },
+      "cos": {
+       "calls": 0,
+       "hits": 0,
+       "evicted": 0,
+       "clears": 0,
+       "fifoDeletes": 0,
+       "peak": 0
+      },
+      "sqrt": {
+       "calls": 20316,
+       "hits": 19657,
+       "evicted": 0,
+       "clears": 0,
+       "fifoDeletes": 0,
+       "peak": 659
+      },
+      "tanh": {
+       "calls": 7364,
+       "hits": 306,
+       "evicted": 0,
+       "clears": 0,
+       "fifoDeletes": 0,
+       "peak": 3462
+      }
+     },
+     "power": {
+      "calls": 260839,
+      "hits": 74957,
+      "misses": 102856,
+      "evicted": 98760,
+      "clears": 477,
+      "peak": 4096,
+      "size": 4096
+     }
+    }
+   }
+  },
+  "node/H44/L": {
+   "runs": [
+    {
+     "stepSum": 1136.4,
+     "stepMedian": 39.479,
+     "stepP95": 86.613,
+     "serializeSum": 239.8,
+     "serializeMedian": 9.368,
+     "routerSaveSum": 0.3,
+     "routerSaveMedian": 0.012,
+     "heapMiB": 144.42,
+     "rssMiB": 295.8,
+     "stats": null
+    },
+    {
+     "stepSum": 1156.3,
+     "stepMedian": 43.606,
+     "stepP95": 83.893,
+     "serializeSum": 237.7,
+     "serializeMedian": 9.021,
+     "routerSaveSum": 0.3,
+     "routerSaveMedian": 0.012,
+     "heapMiB": 163.56,
+     "rssMiB": 291.41,
+     "stats": null
+    }
+   ],
+   "pooled": {
+    "quarters": 48,
+    "stepMedian": 42.951,
+    "stepP95": 86.613,
+    "stepMean": 47.764,
+    "serializeMedian": 9.368,
+    "routerSaveMedian": 0.012,
+    "heapMedianMiB": 144.42,
+    "rssMedianMiB": 291.41,
+    "stats": null
+   }
+  },
+  "node/H44/P": {
+   "runs": [
+    {
+     "stepSum": 2262.1,
+     "stepMedian": 87.375,
+     "stepP95": 155.747,
+     "serializeSum": 459.3,
+     "serializeMedian": 16.687,
+     "routerSaveSum": 212.3,
+     "routerSaveMedian": 8.099,
+     "heapMiB": 196.73,
+     "rssMiB": 355.15,
+     "stats": {
+      "exp": {
+       "calls": 38185,
+       "hits": 5958,
+       "evicted": 28672,
+       "peak": 4096
+      },
+      "log": {
+       "calls": 23188,
+       "hits": 10011,
+       "evicted": 12288,
+       "peak": 4096
+      },
+      "log10": {
+       "calls": 23421,
+       "hits": 19591,
+       "evicted": 0,
+       "peak": 3830
+      },
+      "sin": {
+       "calls": 687835,
+       "hits": 470104,
+       "evicted": 217088,
+       "peak": 4096
+      },
+      "cos": {
+       "calls": 0,
+       "hits": 0,
+       "evicted": 0,
+       "peak": 0
+      },
+      "sqrt": {
+       "calls": 20318,
+       "hits": 19732,
+       "evicted": 0,
+       "peak": 586
+      },
+      "tanh": {
+       "calls": 4628,
+       "hits": 138,
+       "evicted": 0,
+       "peak": 2198
+      }
+     }
+    },
+    {
+     "stepSum": 2089.8,
+     "stepMedian": 75.658,
+     "stepP95": 138.629,
+     "serializeSum": 457.3,
+     "serializeMedian": 19.444,
+     "routerSaveSum": 213.8,
+     "routerSaveMedian": 9.111,
+     "heapMiB": 196.78,
+     "rssMiB": 355.2,
+     "stats": {
+      "exp": {
+       "calls": 38185,
+       "hits": 5958,
+       "evicted": 28672,
+       "peak": 4096
+      },
+      "log": {
+       "calls": 23188,
+       "hits": 10011,
+       "evicted": 12288,
+       "peak": 4096
+      },
+      "log10": {
+       "calls": 23421,
+       "hits": 19591,
+       "evicted": 0,
+       "peak": 3830
+      },
+      "sin": {
+       "calls": 687835,
+       "hits": 470104,
+       "evicted": 217088,
+       "peak": 4096
+      },
+      "cos": {
+       "calls": 0,
+       "hits": 0,
+       "evicted": 0,
+       "peak": 0
+      },
+      "sqrt": {
+       "calls": 20318,
+       "hits": 19732,
+       "evicted": 0,
+       "peak": 586
+      },
+      "tanh": {
+       "calls": 4628,
+       "hits": 138,
+       "evicted": 0,
+       "peak": 2198
+      }
+     }
+    }
+   ],
+   "pooled": {
+    "quarters": 48,
+    "stepMedian": 83.507,
+    "stepP95": 155.747,
+    "stepMean": 90.664,
+    "serializeMedian": 19.444,
+    "routerSaveMedian": 9.111,
+    "heapMedianMiB": 196.73,
+    "rssMedianMiB": 355.15,
+    "stats": {
+     "exp": {
+      "calls": 38185,
+      "hits": 5958,
+      "evicted": 28672,
+      "peak": 4096
+     },
+     "log": {
+      "calls": 23188,
+      "hits": 10011,
+      "evicted": 12288,
+      "peak": 4096
+     },
+     "log10": {
+      "calls": 23421,
+      "hits": 19591,
+      "evicted": 0,
+      "peak": 3830
+     },
+     "sin": {
+      "calls": 687835,
+      "hits": 470104,
+      "evicted": 217088,
+      "peak": 4096
+     },
+     "cos": {
+      "calls": 0,
+      "hits": 0,
+      "evicted": 0,
+      "peak": 0
+     },
+     "sqrt": {
+      "calls": 20318,
+      "hits": 19732,
+      "evicted": 0,
+      "peak": 586
+     },
+     "tanh": {
+      "calls": 4628,
+      "hits": 138,
+      "evicted": 0,
+      "peak": 2198
+     }
+    }
+   }
+  },
+  "node/H44/O": {
+   "runs": [
+    {
+     "stepSum": 2343.3,
+     "stepMedian": 88.177,
+     "stepP95": 159.517,
+     "serializeSum": 449.4,
+     "serializeMedian": 19.345,
+     "routerSaveSum": 206.1,
+     "routerSaveMedian": 9.1,
+     "heapMiB": 204.25,
+     "rssMiB": 360.57,
+     "stats": {
+      "math": {
+       "exp": {
+        "calls": 38185,
+        "hits": 6076,
+        "evicted": 27407,
+        "clears": 0,
+        "fifoDeletes": 27407,
+        "peak": 4096
+       },
+       "log": {
+        "calls": 23188,
+        "hits": 10014,
+        "evicted": 9078,
+        "clears": 0,
+        "fifoDeletes": 9078,
+        "peak": 4096
+       },
+       "log10": {
+        "calls": 23421,
+        "hits": 19591,
+        "evicted": 0,
+        "clears": 0,
+        "fifoDeletes": 0,
+        "peak": 3830
+       },
+       "sin": {
+        "calls": 687835,
+        "hits": 489064,
+        "evicted": 194675,
+        "clears": 0,
+        "fifoDeletes": 194675,
+        "peak": 4096
+       },
+       "cos": {
+        "calls": 0,
+        "hits": 0,
+        "evicted": 0,
+        "clears": 0,
+        "fifoDeletes": 0,
+        "peak": 0
+       },
+       "sqrt": {
+        "calls": 20318,
+        "hits": 19732,
+        "evicted": 0,
+        "clears": 0,
+        "fifoDeletes": 0,
+        "peak": 586
+       },
+       "tanh": {
+        "calls": 4628,
+        "hits": 138,
+        "evicted": 0,
+        "clears": 0,
+        "fifoDeletes": 0,
+        "peak": 2198
+       }
+      },
+      "power": {
+       "calls": 182427,
+       "hits": 59590,
+       "misses": 66402,
+       "evicted": 62306,
+       "clears": 278,
+       "peak": 4096,
+       "size": 4096
+      }
+     }
+    },
+    {
+     "stepSum": 2258.7,
+     "stepMedian": 79.211,
+     "stepP95": 159.264,
+     "serializeSum": 442.6,
+     "serializeMedian": 17.181,
+     "routerSaveSum": 207.2,
+     "routerSaveMedian": 8.126,
+     "heapMiB": 203.81,
+     "rssMiB": 360.15,
+     "stats": {
+      "math": {
+       "exp": {
+        "calls": 38185,
+        "hits": 6076,
+        "evicted": 27407,
+        "clears": 0,
+        "fifoDeletes": 27407,
+        "peak": 4096
+       },
+       "log": {
+        "calls": 23188,
+        "hits": 10014,
+        "evicted": 9078,
+        "clears": 0,
+        "fifoDeletes": 9078,
+        "peak": 4096
+       },
+       "log10": {
+        "calls": 23421,
+        "hits": 19591,
+        "evicted": 0,
+        "clears": 0,
+        "fifoDeletes": 0,
+        "peak": 3830
+       },
+       "sin": {
+        "calls": 687835,
+        "hits": 489064,
+        "evicted": 194675,
+        "clears": 0,
+        "fifoDeletes": 194675,
+        "peak": 4096
+       },
+       "cos": {
+        "calls": 0,
+        "hits": 0,
+        "evicted": 0,
+        "clears": 0,
+        "fifoDeletes": 0,
+        "peak": 0
+       },
+       "sqrt": {
+        "calls": 20318,
+        "hits": 19732,
+        "evicted": 0,
+        "clears": 0,
+        "fifoDeletes": 0,
+        "peak": 586
+       },
+       "tanh": {
+        "calls": 4628,
+        "hits": 138,
+        "evicted": 0,
+        "clears": 0,
+        "fifoDeletes": 0,
+        "peak": 2198
+       }
+      },
+      "power": {
+       "calls": 182427,
+       "hits": 59590,
+       "misses": 66402,
+       "evicted": 62306,
+       "clears": 278,
+       "peak": 4096,
+       "size": 4096
+      }
+     }
+    }
+   ],
+   "pooled": {
+    "quarters": 48,
+    "stepMedian": 84.549,
+    "stepP95": 159.517,
+    "stepMean": 95.875,
+    "serializeMedian": 18.282,
+    "routerSaveMedian": 8.551,
+    "heapMedianMiB": 203.81,
+    "rssMedianMiB": 360.15,
+    "stats": {
+     "math": {
+      "exp": {
+       "calls": 38185,
+       "hits": 6076,
+       "evicted": 27407,
+       "clears": 0,
+       "fifoDeletes": 27407,
+       "peak": 4096
+      },
+      "log": {
+       "calls": 23188,
+       "hits": 10014,
+       "evicted": 9078,
+       "clears": 0,
+       "fifoDeletes": 9078,
+       "peak": 4096
+      },
+      "log10": {
+       "calls": 23421,
+       "hits": 19591,
+       "evicted": 0,
+       "clears": 0,
+       "fifoDeletes": 0,
+       "peak": 3830
+      },
+      "sin": {
+       "calls": 687835,
+       "hits": 489064,
+       "evicted": 194675,
+       "clears": 0,
+       "fifoDeletes": 194675,
+       "peak": 4096
+      },
+      "cos": {
+       "calls": 0,
+       "hits": 0,
+       "evicted": 0,
+       "clears": 0,
+       "fifoDeletes": 0,
+       "peak": 0
+      },
+      "sqrt": {
+       "calls": 20318,
+       "hits": 19732,
+       "evicted": 0,
+       "clears": 0,
+       "fifoDeletes": 0,
+       "peak": 586
+      },
+      "tanh": {
+       "calls": 4628,
+       "hits": 138,
+       "evicted": 0,
+       "clears": 0,
+       "fifoDeletes": 0,
+       "peak": 2198
+      }
+     },
+     "power": {
+      "calls": 182427,
+      "hits": 59590,
+      "misses": 66402,
+      "evicted": 62306,
+      "clears": 278,
+      "peak": 4096,
+      "size": 4096
+     }
+    }
+   }
+  },
+  "chrome/PA/L": {
+   "runs": [
+    {
+     "stepSum": 844,
+     "stepMedian": 22.1,
+     "stepP95": 50.5,
+     "serializeSum": 346.2,
+     "serializeMedian": 11.5,
+     "routerSaveSum": 0.5,
+     "routerSaveMedian": 0,
+     "heapMiB": 43.02,
+     "rssMiB": 304.11,
+     "stats": null
+    },
+    {
+     "stepSum": 740.9,
+     "stepMedian": 20.3,
+     "stepP95": 45.9,
+     "serializeSum": 311.3,
+     "serializeMedian": 10.2,
+     "routerSaveSum": 0.1,
+     "routerSaveMedian": 0,
+     "heapMiB": 44.38,
+     "rssMiB": 314.65,
+     "stats": null
+    }
+   ],
+   "pooled": {
+    "quarters": 64,
+    "stepMedian": 20.7,
+    "stepP95": 47.5,
+    "stepMean": 24.764,
+    "serializeMedian": 10.6,
+    "routerSaveMedian": 0,
+    "heapMedianMiB": 43.02,
+    "rssMedianMiB": 304.11,
+    "stats": null
+   }
+  },
+  "chrome/PA/P": {
+   "runs": [
+    {
+     "stepSum": 1616.1,
+     "stepMedian": 42.9,
+     "stepP95": 88.3,
+     "serializeSum": 634,
+     "serializeMedian": 20.8,
+     "routerSaveSum": 298.7,
+     "routerSaveMedian": 9.7,
+     "heapMiB": 69.61,
+     "rssMiB": 341.41,
+     "stats": {
+      "exp": {
+       "calls": 47265,
+       "hits": 7599,
+       "evicted": 36864,
+       "peak": 4096
+      },
+      "log": {
+       "calls": 28724,
+       "hits": 12351,
+       "evicted": 12288,
+       "peak": 4096
+      },
+      "log10": {
+       "calls": 23470,
+       "hits": 17911,
+       "evicted": 4096,
+       "peak": 4096
+      },
+      "sin": {
+       "calls": 2006287,
+       "hits": 1701610,
+       "evicted": 303104,
+       "peak": 4096
+      },
+      "cos": {
+       "calls": 0,
+       "hits": 0,
+       "evicted": 0,
+       "peak": 0
+      },
+      "sqrt": {
+       "calls": 20999,
+       "hits": 20255,
+       "evicted": 0,
+       "peak": 744
+      },
+      "tanh": {
+       "calls": 5732,
+       "hits": 198,
+       "evicted": 0,
+       "peak": 2719
+      }
+     }
+    },
+    {
+     "stepSum": 1454.4,
+     "stepMedian": 37.8,
+     "stepP95": 84.1,
+     "serializeSum": 580.2,
+     "serializeMedian": 19.6,
+     "routerSaveSum": 277,
+     "routerSaveMedian": 9.1,
+     "heapMiB": 68.24,
+     "rssMiB": 337.37,
+     "stats": {
+      "exp": {
+       "calls": 47265,
+       "hits": 7599,
+       "evicted": 36864,
+       "peak": 4096
+      },
+      "log": {
+       "calls": 28724,
+       "hits": 12351,
+       "evicted": 12288,
+       "peak": 4096
+      },
+      "log10": {
+       "calls": 23470,
+       "hits": 17911,
+       "evicted": 4096,
+       "peak": 4096
+      },
+      "sin": {
+       "calls": 2006288,
+       "hits": 1701611,
+       "evicted": 303104,
+       "peak": 4096
+      },
+      "cos": {
+       "calls": 0,
+       "hits": 0,
+       "evicted": 0,
+       "peak": 0
+      },
+      "sqrt": {
+       "calls": 20999,
+       "hits": 20255,
+       "evicted": 0,
+       "peak": 744
+      },
+      "tanh": {
+       "calls": 5732,
+       "hits": 198,
+       "evicted": 0,
+       "peak": 2719
+      }
+     }
+    }
+   ],
+   "pooled": {
+    "quarters": 64,
+    "stepMedian": 40.5,
+    "stepP95": 84.1,
+    "stepMean": 47.977,
+    "serializeMedian": 19.9,
+    "routerSaveMedian": 9.2,
+    "heapMedianMiB": 68.24,
+    "rssMedianMiB": 337.37,
+    "stats": {
+     "exp": {
+      "calls": 47265,
+      "hits": 7599,
+      "evicted": 36864,
+      "peak": 4096
+     },
+     "log": {
+      "calls": 28724,
+      "hits": 12351,
+      "evicted": 12288,
+      "peak": 4096
+     },
+     "log10": {
+      "calls": 23470,
+      "hits": 17911,
+      "evicted": 4096,
+      "peak": 4096
+     },
+     "sin": {
+      "calls": 2006287,
+      "hits": 1701610,
+      "evicted": 303104,
+      "peak": 4096
+     },
+     "cos": {
+      "calls": 0,
+      "hits": 0,
+      "evicted": 0,
+      "peak": 0
+     },
+     "sqrt": {
+      "calls": 20999,
+      "hits": 20255,
+      "evicted": 0,
+      "peak": 744
+     },
+     "tanh": {
+      "calls": 5732,
+      "hits": 198,
+      "evicted": 0,
+      "peak": 2719
+     }
+    }
+   }
+  },
+  "chrome/PA/O": {
+   "runs": [
+    {
+     "stepSum": 1788.1,
+     "stepMedian": 45.8,
+     "stepP95": 104.1,
+     "serializeSum": 608.2,
+     "serializeMedian": 20.2,
+     "routerSaveSum": 291.3,
+     "routerSaveMedian": 9.7,
+     "heapMiB": 86.26,
+     "rssMiB": 341.27,
+     "stats": {
+      "math": {
+       "exp": {
+        "calls": 47265,
+        "hits": 7619,
+        "evicted": 34960,
+        "clears": 0,
+        "fifoDeletes": 34960,
+        "peak": 4096
+       },
+       "log": {
+        "calls": 28724,
+        "hits": 12352,
+        "evicted": 12276,
+        "clears": 0,
+        "fifoDeletes": 12276,
+        "peak": 4096
+       },
+       "log10": {
+        "calls": 23470,
+        "hits": 17990,
+        "evicted": 1384,
+        "clears": 0,
+        "fifoDeletes": 1384,
+        "peak": 4096
+       },
+       "sin": {
+        "calls": 2006287,
+        "hits": 1734927,
+        "evicted": 267264,
+        "clears": 0,
+        "fifoDeletes": 267264,
+        "peak": 4096
+       },
+       "cos": {
+        "calls": 0,
+        "hits": 0,
+        "evicted": 0,
+        "clears": 0,
+        "fifoDeletes": 0,
+        "peak": 0
+       },
+       "sqrt": {
+        "calls": 20999,
+        "hits": 20255,
+        "evicted": 0,
+        "clears": 0,
+        "fifoDeletes": 0,
+        "peak": 744
+       },
+       "tanh": {
+        "calls": 5732,
+        "hits": 198,
+        "evicted": 0,
+        "clears": 0,
+        "fifoDeletes": 0,
+        "peak": 2719
+       }
+      },
+      "power": {
+       "calls": 179294,
+       "hits": 34663,
+       "misses": 80356,
+       "evicted": 76260,
+       "clears": 289,
+       "peak": 4096,
+       "size": 4096
+      }
+     }
+    },
+    {
+     "stepSum": 1769.2,
+     "stepMedian": 44.5,
+     "stepP95": 115.6,
+     "serializeSum": 590.1,
+     "serializeMedian": 19.6,
+     "routerSaveSum": 278.7,
+     "routerSaveMedian": 9.1,
+     "heapMiB": 86.26,
+     "rssMiB": 346.77,
+     "stats": {
+      "math": {
+       "exp": {
+        "calls": 47265,
+        "hits": 7619,
+        "evicted": 34960,
+        "clears": 0,
+        "fifoDeletes": 34960,
+        "peak": 4096
+       },
+       "log": {
+        "calls": 28724,
+        "hits": 12352,
+        "evicted": 12276,
+        "clears": 0,
+        "fifoDeletes": 12276,
+        "peak": 4096
+       },
+       "log10": {
+        "calls": 23470,
+        "hits": 17990,
+        "evicted": 1384,
+        "clears": 0,
+        "fifoDeletes": 1384,
+        "peak": 4096
+       },
+       "sin": {
+        "calls": 2006287,
+        "hits": 1734927,
+        "evicted": 267264,
+        "clears": 0,
+        "fifoDeletes": 267264,
+        "peak": 4096
+       },
+       "cos": {
+        "calls": 0,
+        "hits": 0,
+        "evicted": 0,
+        "clears": 0,
+        "fifoDeletes": 0,
+        "peak": 0
+       },
+       "sqrt": {
+        "calls": 20999,
+        "hits": 20255,
+        "evicted": 0,
+        "clears": 0,
+        "fifoDeletes": 0,
+        "peak": 744
+       },
+       "tanh": {
+        "calls": 5732,
+        "hits": 198,
+        "evicted": 0,
+        "clears": 0,
+        "fifoDeletes": 0,
+        "peak": 2719
+       }
+      },
+      "power": {
+       "calls": 179294,
+       "hits": 34663,
+       "misses": 80356,
+       "evicted": 76260,
+       "clears": 289,
+       "peak": 4096,
+       "size": 4096
+      }
+     }
+    }
+   ],
+   "pooled": {
+    "quarters": 64,
+    "stepMedian": 45.4,
+    "stepP95": 104.1,
+    "stepMean": 55.583,
+    "serializeMedian": 19.9,
+    "routerSaveMedian": 9.3,
+    "heapMedianMiB": 86.26,
+    "rssMedianMiB": 341.27,
+    "stats": {
+     "math": {
+      "exp": {
+       "calls": 47265,
+       "hits": 7619,
+       "evicted": 34960,
+       "clears": 0,
+       "fifoDeletes": 34960,
+       "peak": 4096
+      },
+      "log": {
+       "calls": 28724,
+       "hits": 12352,
+       "evicted": 12276,
+       "clears": 0,
+       "fifoDeletes": 12276,
+       "peak": 4096
+      },
+      "log10": {
+       "calls": 23470,
+       "hits": 17990,
+       "evicted": 1384,
+       "clears": 0,
+       "fifoDeletes": 1384,
+       "peak": 4096
+      },
+      "sin": {
+       "calls": 2006287,
+       "hits": 1734927,
+       "evicted": 267264,
+       "clears": 0,
+       "fifoDeletes": 267264,
+       "peak": 4096
+      },
+      "cos": {
+       "calls": 0,
+       "hits": 0,
+       "evicted": 0,
+       "clears": 0,
+       "fifoDeletes": 0,
+       "peak": 0
+      },
+      "sqrt": {
+       "calls": 20999,
+       "hits": 20255,
+       "evicted": 0,
+       "clears": 0,
+       "fifoDeletes": 0,
+       "peak": 744
+      },
+      "tanh": {
+       "calls": 5732,
+       "hits": 198,
+       "evicted": 0,
+       "clears": 0,
+       "fifoDeletes": 0,
+       "peak": 2719
+      }
+     },
+     "power": {
+      "calls": 179294,
+      "hits": 34663,
+      "misses": 80356,
+      "evicted": 76260,
+      "clears": 289,
+      "peak": 4096,
+      "size": 4096
+     }
+    }
+   }
+  },
+  "chrome/AZ/L": {
+   "runs": [
+    {
+     "stepSum": 689.5,
+     "stepMedian": 20.6,
+     "stepP95": 37.2,
+     "serializeSum": 306.7,
+     "serializeMedian": 10,
+     "routerSaveSum": 0.8,
+     "routerSaveMedian": 0,
+     "heapMiB": 52.24,
+     "rssMiB": 320.25,
+     "stats": null
+    },
+    {
+     "stepSum": 726.9,
+     "stepMedian": 22.5,
+     "stepP95": 34,
+     "serializeSum": 320.3,
+     "serializeMedian": 10.6,
+     "routerSaveSum": 0.5,
+     "routerSaveMedian": 0,
+     "heapMiB": 45.37,
+     "rssMiB": 315.01,
+     "stats": null
+    }
+   ],
+   "pooled": {
+    "quarters": 64,
+    "stepMedian": 22.2,
+    "stepP95": 34,
+    "stepMean": 22.131,
+    "serializeMedian": 10.3,
+    "routerSaveMedian": 0,
+    "heapMedianMiB": 45.37,
+    "rssMedianMiB": 315.01,
+    "stats": null
+   }
+  },
+  "chrome/AZ/P": {
+   "runs": [
+    {
+     "stepSum": 1400.6,
+     "stepMedian": 38.7,
+     "stepP95": 72.6,
+     "serializeSum": 572.8,
+     "serializeMedian": 19.1,
+     "routerSaveSum": 274,
+     "routerSaveMedian": 8.9,
+     "heapMiB": 72.66,
+     "rssMiB": 351.21,
+     "stats": {
+      "exp": {
+       "calls": 60307,
+       "hits": 9897,
+       "evicted": 49152,
+       "peak": 4096
+      },
+      "log": {
+       "calls": 36884,
+       "hits": 15832,
+       "evicted": 20480,
+       "peak": 4096
+      },
+      "log10": {
+       "calls": 25007,
+       "hits": 20472,
+       "evicted": 4096,
+       "peak": 4096
+      },
+      "sin": {
+       "calls": 700110,
+       "hits": 459217,
+       "evicted": 237568,
+       "peak": 4096
+      },
+      "cos": {
+       "calls": 0,
+       "hits": 0,
+       "evicted": 0,
+       "peak": 0
+      },
+      "sqrt": {
+       "calls": 20316,
+       "hits": 19657,
+       "evicted": 0,
+       "peak": 659
+      },
+      "tanh": {
+       "calls": 7364,
+       "hits": 306,
+       "evicted": 0,
+       "peak": 3462
+      }
+     }
+    },
+    {
+     "stepSum": 1413.3,
+     "stepMedian": 40.4,
+     "stepP95": 67,
+     "serializeSum": 574.7,
+     "serializeMedian": 18.9,
+     "routerSaveSum": 272.6,
+     "routerSaveMedian": 8.1,
+     "heapMiB": 76.65,
+     "rssMiB": 345.7,
+     "stats": {
+      "exp": {
+       "calls": 60307,
+       "hits": 9897,
+       "evicted": 49152,
+       "peak": 4096
+      },
+      "log": {
+       "calls": 36884,
+       "hits": 15832,
+       "evicted": 20480,
+       "peak": 4096
+      },
+      "log10": {
+       "calls": 25007,
+       "hits": 20472,
+       "evicted": 4096,
+       "peak": 4096
+      },
+      "sin": {
+       "calls": 700111,
+       "hits": 459218,
+       "evicted": 237568,
+       "peak": 4096
+      },
+      "cos": {
+       "calls": 0,
+       "hits": 0,
+       "evicted": 0,
+       "peak": 0
+      },
+      "sqrt": {
+       "calls": 20316,
+       "hits": 19657,
+       "evicted": 0,
+       "peak": 659
+      },
+      "tanh": {
+       "calls": 7364,
+       "hits": 306,
+       "evicted": 0,
+       "peak": 3462
+      }
+     }
+    }
+   ],
+   "pooled": {
+    "quarters": 64,
+    "stepMedian": 40.4,
+    "stepP95": 67,
+    "stepMean": 43.967,
+    "serializeMedian": 19,
+    "routerSaveMedian": 8.6,
+    "heapMedianMiB": 72.66,
+    "rssMedianMiB": 345.7,
+    "stats": {
+     "exp": {
+      "calls": 60307,
+      "hits": 9897,
+      "evicted": 49152,
+      "peak": 4096
+     },
+     "log": {
+      "calls": 36884,
+      "hits": 15832,
+      "evicted": 20480,
+      "peak": 4096
+     },
+     "log10": {
+      "calls": 25007,
+      "hits": 20472,
+      "evicted": 4096,
+      "peak": 4096
+     },
+     "sin": {
+      "calls": 700110,
+      "hits": 459217,
+      "evicted": 237568,
+      "peak": 4096
+     },
+     "cos": {
+      "calls": 0,
+      "hits": 0,
+      "evicted": 0,
+      "peak": 0
+     },
+     "sqrt": {
+      "calls": 20316,
+      "hits": 19657,
+      "evicted": 0,
+      "peak": 659
+     },
+     "tanh": {
+      "calls": 7364,
+      "hits": 306,
+      "evicted": 0,
+      "peak": 3462
+     }
+    }
+   }
+  },
+  "chrome/AZ/O": {
+   "runs": [
+    {
+     "stepSum": 1565.9,
+     "stepMedian": 43.9,
+     "stepP95": 77.3,
+     "serializeSum": 579.7,
+     "serializeMedian": 18.9,
+     "routerSaveSum": 273.5,
+     "routerSaveMedian": 8.8,
+     "heapMiB": 78.93,
+     "rssMiB": 363.54,
+     "stats": {
+      "math": {
+       "exp": {
+        "calls": 60307,
+        "hits": 10047,
+        "evicted": 45634,
+        "clears": 0,
+        "fifoDeletes": 45634,
+        "peak": 4096
+       },
+       "log": {
+        "calls": 36884,
+        "hits": 15924,
+        "evicted": 16864,
+        "clears": 0,
+        "fifoDeletes": 16864,
+        "peak": 4096
+       },
+       "log10": {
+        "calls": 25007,
+        "hits": 20494,
+        "evicted": 417,
+        "clears": 0,
+        "fifoDeletes": 417,
+        "peak": 4096
+       },
+       "sin": {
+        "calls": 700110,
+        "hits": 488085,
+        "evicted": 207929,
+        "clears": 0,
+        "fifoDeletes": 207929,
+        "peak": 4096
+       },
+       "cos": {
+        "calls": 0,
+        "hits": 0,
+        "evicted": 0,
+        "clears": 0,
+        "fifoDeletes": 0,
+        "peak": 0
+       },
+       "sqrt": {
+        "calls": 20316,
+        "hits": 19657,
+        "evicted": 0,
+        "clears": 0,
+        "fifoDeletes": 0,
+        "peak": 659
+       },
+       "tanh": {
+        "calls": 7364,
+        "hits": 306,
+        "evicted": 0,
+        "clears": 0,
+        "fifoDeletes": 0,
+        "peak": 3462
+       }
+      },
+      "power": {
+       "calls": 260839,
+       "hits": 74957,
+       "misses": 102856,
+       "evicted": 98760,
+       "clears": 477,
+       "peak": 4096,
+       "size": 4096
+      }
+     }
+    },
+    {
+     "stepSum": 1557.9,
+     "stepMedian": 43.6,
+     "stepP95": 71.1,
+     "serializeSum": 576,
+     "serializeMedian": 19.7,
+     "routerSaveSum": 270.1,
+     "routerSaveMedian": 8.9,
+     "heapMiB": 78,
+     "rssMiB": 361.71,
+     "stats": {
+      "math": {
+       "exp": {
+        "calls": 60307,
+        "hits": 10047,
+        "evicted": 45634,
+        "clears": 0,
+        "fifoDeletes": 45634,
+        "peak": 4096
+       },
+       "log": {
+        "calls": 36884,
+        "hits": 15924,
+        "evicted": 16864,
+        "clears": 0,
+        "fifoDeletes": 16864,
+        "peak": 4096
+       },
+       "log10": {
+        "calls": 25007,
+        "hits": 20494,
+        "evicted": 417,
+        "clears": 0,
+        "fifoDeletes": 417,
+        "peak": 4096
+       },
+       "sin": {
+        "calls": 700111,
+        "hits": 488085,
+        "evicted": 207930,
+        "clears": 0,
+        "fifoDeletes": 207930,
+        "peak": 4096
+       },
+       "cos": {
+        "calls": 0,
+        "hits": 0,
+        "evicted": 0,
+        "clears": 0,
+        "fifoDeletes": 0,
+        "peak": 0
+       },
+       "sqrt": {
+        "calls": 20316,
+        "hits": 19657,
+        "evicted": 0,
+        "clears": 0,
+        "fifoDeletes": 0,
+        "peak": 659
+       },
+       "tanh": {
+        "calls": 7364,
+        "hits": 306,
+        "evicted": 0,
+        "clears": 0,
+        "fifoDeletes": 0,
+        "peak": 3462
+       }
+      },
+      "power": {
+       "calls": 260839,
+       "hits": 74957,
+       "misses": 102856,
+       "evicted": 98760,
+       "clears": 477,
+       "peak": 4096,
+       "size": 4096
+      }
+     }
+    }
+   ],
+   "pooled": {
+    "quarters": 64,
+    "stepMedian": 43.9,
+    "stepP95": 71.1,
+    "stepMean": 48.809,
+    "serializeMedian": 19.7,
+    "routerSaveMedian": 8.9,
+    "heapMedianMiB": 78,
+    "rssMedianMiB": 361.71,
+    "stats": {
+     "math": {
+      "exp": {
+       "calls": 60307,
+       "hits": 10047,
+       "evicted": 45634,
+       "clears": 0,
+       "fifoDeletes": 45634,
+       "peak": 4096
+      },
+      "log": {
+       "calls": 36884,
+       "hits": 15924,
+       "evicted": 16864,
+       "clears": 0,
+       "fifoDeletes": 16864,
+       "peak": 4096
+      },
+      "log10": {
+       "calls": 25007,
+       "hits": 20494,
+       "evicted": 417,
+       "clears": 0,
+       "fifoDeletes": 417,
+       "peak": 4096
+      },
+      "sin": {
+       "calls": 700110,
+       "hits": 488085,
+       "evicted": 207929,
+       "clears": 0,
+       "fifoDeletes": 207929,
+       "peak": 4096
+      },
+      "cos": {
+       "calls": 0,
+       "hits": 0,
+       "evicted": 0,
+       "clears": 0,
+       "fifoDeletes": 0,
+       "peak": 0
+      },
+      "sqrt": {
+       "calls": 20316,
+       "hits": 19657,
+       "evicted": 0,
+       "clears": 0,
+       "fifoDeletes": 0,
+       "peak": 659
+      },
+      "tanh": {
+       "calls": 7364,
+       "hits": 306,
+       "evicted": 0,
+       "clears": 0,
+       "fifoDeletes": 0,
+       "peak": 3462
+      }
+     },
+     "power": {
+      "calls": 260839,
+      "hits": 74957,
+      "misses": 102856,
+      "evicted": 98760,
+      "clears": 477,
+      "peak": 4096,
+      "size": 4096
+     }
+    }
+   }
+  },
+  "chrome/H44/L": {
+   "runs": [
+    {
+     "stepSum": 587.6,
+     "stepMedian": 20.9,
+     "stepP95": 46.4,
+     "serializeSum": 208.8,
+     "serializeMedian": 7.6,
+     "routerSaveSum": 0.3,
+     "routerSaveMedian": 0,
+     "heapMiB": 33.59,
+     "rssMiB": 277.05,
+     "stats": null
+    },
+    {
+     "stepSum": 604.2,
+     "stepMedian": 21,
+     "stepP95": 48.6,
+     "serializeSum": 199.7,
+     "serializeMedian": 7.8,
+     "routerSaveSum": 0.1,
+     "routerSaveMedian": 0,
+     "heapMiB": 33.61,
+     "rssMiB": 282.44,
+     "stats": null
+    }
+   ],
+   "pooled": {
+    "quarters": 48,
+    "stepMedian": 21,
+    "stepP95": 48.6,
+    "stepMean": 24.829,
+    "serializeMedian": 7.7,
+    "routerSaveMedian": 0,
+    "heapMedianMiB": 33.59,
+    "rssMedianMiB": 277.05,
+    "stats": null
+   }
+  },
+  "chrome/H44/P": {
+   "runs": [
+    {
+     "stepSum": 1203.8,
+     "stepMedian": 42,
+     "stepP95": 83.3,
+     "serializeSum": 384.9,
+     "serializeMedian": 16.1,
+     "routerSaveSum": 182.2,
+     "routerSaveMedian": 8.3,
+     "heapMiB": 75.88,
+     "rssMiB": 335.98,
+     "stats": {
+      "exp": {
+       "calls": 38185,
+       "hits": 5958,
+       "evicted": 28672,
+       "peak": 4096
+      },
+      "log": {
+       "calls": 23188,
+       "hits": 10011,
+       "evicted": 12288,
+       "peak": 4096
+      },
+      "log10": {
+       "calls": 23421,
+       "hits": 19591,
+       "evicted": 0,
+       "peak": 3830
+      },
+      "sin": {
+       "calls": 687755,
+       "hits": 470024,
+       "evicted": 217088,
+       "peak": 4096
+      },
+      "cos": {
+       "calls": 0,
+       "hits": 0,
+       "evicted": 0,
+       "peak": 0
+      },
+      "sqrt": {
+       "calls": 20318,
+       "hits": 19732,
+       "evicted": 0,
+       "peak": 586
+      },
+      "tanh": {
+       "calls": 4628,
+       "hits": 138,
+       "evicted": 0,
+       "peak": 2198
+      }
+     }
+    },
+    {
+     "stepSum": 1312.9,
+     "stepMedian": 45.7,
+     "stepP95": 99.2,
+     "serializeSum": 406.7,
+     "serializeMedian": 16.1,
+     "routerSaveSum": 191.1,
+     "routerSaveMedian": 8.2,
+     "heapMiB": 75.78,
+     "rssMiB": 336.02,
+     "stats": {
+      "exp": {
+       "calls": 38185,
+       "hits": 5958,
+       "evicted": 28672,
+       "peak": 4096
+      },
+      "log": {
+       "calls": 23188,
+       "hits": 10011,
+       "evicted": 12288,
+       "peak": 4096
+      },
+      "log10": {
+       "calls": 23421,
+       "hits": 19591,
+       "evicted": 0,
+       "peak": 3830
+      },
+      "sin": {
+       "calls": 687756,
+       "hits": 470025,
+       "evicted": 217088,
+       "peak": 4096
+      },
+      "cos": {
+       "calls": 0,
+       "hits": 0,
+       "evicted": 0,
+       "peak": 0
+      },
+      "sqrt": {
+       "calls": 20318,
+       "hits": 19732,
+       "evicted": 0,
+       "peak": 586
+      },
+      "tanh": {
+       "calls": 4628,
+       "hits": 138,
+       "evicted": 0,
+       "peak": 2198
+      }
+     }
+    }
+   ],
+   "pooled": {
+    "quarters": 48,
+    "stepMedian": 45.3,
+    "stepP95": 99.2,
+    "stepMean": 52.431,
+    "serializeMedian": 16.1,
+    "routerSaveMedian": 8.3,
+    "heapMedianMiB": 75.78,
+    "rssMedianMiB": 335.98,
+    "stats": {
+     "exp": {
+      "calls": 38185,
+      "hits": 5958,
+      "evicted": 28672,
+      "peak": 4096
+     },
+     "log": {
+      "calls": 23188,
+      "hits": 10011,
+      "evicted": 12288,
+      "peak": 4096
+     },
+     "log10": {
+      "calls": 23421,
+      "hits": 19591,
+      "evicted": 0,
+      "peak": 3830
+     },
+     "sin": {
+      "calls": 687755,
+      "hits": 470024,
+      "evicted": 217088,
+      "peak": 4096
+     },
+     "cos": {
+      "calls": 0,
+      "hits": 0,
+      "evicted": 0,
+      "peak": 0
+     },
+     "sqrt": {
+      "calls": 20318,
+      "hits": 19732,
+      "evicted": 0,
+      "peak": 586
+     },
+     "tanh": {
+      "calls": 4628,
+      "hits": 138,
+      "evicted": 0,
+      "peak": 2198
+     }
+    }
+   }
+  },
+  "chrome/H44/O": {
+   "runs": [
+    {
+     "stepSum": 1303.9,
+     "stepMedian": 46.1,
+     "stepP95": 87.9,
+     "serializeSum": 383,
+     "serializeMedian": 15.4,
+     "routerSaveSum": 180.4,
+     "routerSaveMedian": 7.2,
+     "heapMiB": 67.74,
+     "rssMiB": 340.32,
+     "stats": {
+      "math": {
+       "exp": {
+        "calls": 38185,
+        "hits": 6076,
+        "evicted": 27407,
+        "clears": 0,
+        "fifoDeletes": 27407,
+        "peak": 4096
+       },
+       "log": {
+        "calls": 23188,
+        "hits": 10014,
+        "evicted": 9078,
+        "clears": 0,
+        "fifoDeletes": 9078,
+        "peak": 4096
+       },
+       "log10": {
+        "calls": 23421,
+        "hits": 19591,
+        "evicted": 0,
+        "clears": 0,
+        "fifoDeletes": 0,
+        "peak": 3830
+       },
+       "sin": {
+        "calls": 687756,
+        "hits": 488964,
+        "evicted": 194696,
+        "clears": 0,
+        "fifoDeletes": 194696,
+        "peak": 4096
+       },
+       "cos": {
+        "calls": 0,
+        "hits": 0,
+        "evicted": 0,
+        "clears": 0,
+        "fifoDeletes": 0,
+        "peak": 0
+       },
+       "sqrt": {
+        "calls": 20318,
+        "hits": 19732,
+        "evicted": 0,
+        "clears": 0,
+        "fifoDeletes": 0,
+        "peak": 586
+       },
+       "tanh": {
+        "calls": 4628,
+        "hits": 138,
+        "evicted": 0,
+        "clears": 0,
+        "fifoDeletes": 0,
+        "peak": 2198
+       }
+      },
+      "power": {
+       "calls": 182427,
+       "hits": 59590,
+       "misses": 66402,
+       "evicted": 62306,
+       "clears": 278,
+       "peak": 4096,
+       "size": 4096
+      }
+     }
+    },
+    {
+     "stepSum": 1293.9,
+     "stepMedian": 45.8,
+     "stepP95": 85.5,
+     "serializeSum": 379.7,
+     "serializeMedian": 14.9,
+     "routerSaveSum": 181.9,
+     "routerSaveMedian": 7.4,
+     "heapMiB": 67.66,
+     "rssMiB": 348.13,
+     "stats": {
+      "math": {
+       "exp": {
+        "calls": 38185,
+        "hits": 6076,
+        "evicted": 27407,
+        "clears": 0,
+        "fifoDeletes": 27407,
+        "peak": 4096
+       },
+       "log": {
+        "calls": 23188,
+        "hits": 10014,
+        "evicted": 9078,
+        "clears": 0,
+        "fifoDeletes": 9078,
+        "peak": 4096
+       },
+       "log10": {
+        "calls": 23421,
+        "hits": 19591,
+        "evicted": 0,
+        "clears": 0,
+        "fifoDeletes": 0,
+        "peak": 3830
+       },
+       "sin": {
+        "calls": 687756,
+        "hits": 488964,
+        "evicted": 194696,
+        "clears": 0,
+        "fifoDeletes": 194696,
+        "peak": 4096
+       },
+       "cos": {
+        "calls": 0,
+        "hits": 0,
+        "evicted": 0,
+        "clears": 0,
+        "fifoDeletes": 0,
+        "peak": 0
+       },
+       "sqrt": {
+        "calls": 20318,
+        "hits": 19732,
+        "evicted": 0,
+        "clears": 0,
+        "fifoDeletes": 0,
+        "peak": 586
+       },
+       "tanh": {
+        "calls": 4628,
+        "hits": 138,
+        "evicted": 0,
+        "clears": 0,
+        "fifoDeletes": 0,
+        "peak": 2198
+       }
+      },
+      "power": {
+       "calls": 182427,
+       "hits": 59590,
+       "misses": 66402,
+       "evicted": 62306,
+       "clears": 278,
+       "peak": 4096,
+       "size": 4096
+      }
+     }
+    }
+   ],
+   "pooled": {
+    "quarters": 48,
+    "stepMedian": 46.1,
+    "stepP95": 87.9,
+    "stepMean": 54.121,
+    "serializeMedian": 15.1,
+    "routerSaveMedian": 7.4,
+    "heapMedianMiB": 67.66,
+    "rssMedianMiB": 340.32,
+    "stats": {
+     "math": {
+      "exp": {
+       "calls": 38185,
+       "hits": 6076,
+       "evicted": 27407,
+       "clears": 0,
+       "fifoDeletes": 27407,
+       "peak": 4096
+      },
+      "log": {
+       "calls": 23188,
+       "hits": 10014,
+       "evicted": 9078,
+       "clears": 0,
+       "fifoDeletes": 9078,
+       "peak": 4096
+      },
+      "log10": {
+       "calls": 23421,
+       "hits": 19591,
+       "evicted": 0,
+       "clears": 0,
+       "fifoDeletes": 0,
+       "peak": 3830
+      },
+      "sin": {
+       "calls": 687756,
+       "hits": 488964,
+       "evicted": 194696,
+       "clears": 0,
+       "fifoDeletes": 194696,
+       "peak": 4096
+      },
+      "cos": {
+       "calls": 0,
+       "hits": 0,
+       "evicted": 0,
+       "clears": 0,
+       "fifoDeletes": 0,
+       "peak": 0
+      },
+      "sqrt": {
+       "calls": 20318,
+       "hits": 19732,
+       "evicted": 0,
+       "clears": 0,
+       "fifoDeletes": 0,
+       "peak": 586
+      },
+      "tanh": {
+       "calls": 4628,
+       "hits": 138,
+       "evicted": 0,
+       "clears": 0,
+       "fifoDeletes": 0,
+       "peak": 2198
+      }
+     },
+     "power": {
+      "calls": 182427,
+      "hits": 59590,
+      "misses": 66402,
+      "evicted": 62306,
+      "clears": 278,
+      "peak": 4096,
+      "size": 4096
+     }
+    }
+   }
+  }
+ },
+ "comparisons": [
+  {
+   "host": "node",
+   "job": "PA",
+   "P_vs_L": {
+    "stepMedianPct": 72.9,
+    "stepMeanPct": 72.3,
+    "heapPct": 32.7,
+    "rssPct": 18.6
+   },
+   "O_vs_P": {
+    "stepMedianPct": 12.8,
+    "stepMeanPct": 11.4,
+    "heapPct": -3.4,
+    "rssPct": 2.5
+   },
+   "O_vs_L": {
+    "stepMedianPct": 95,
+    "stepMeanPct": 92,
+    "heapPct": 28.2,
+    "rssPct": 21.6
+   }
+  },
+  {
+   "host": "node",
+   "job": "AZ",
+   "P_vs_L": {
+    "stepMedianPct": 84.6,
+    "stepMeanPct": 90,
+    "heapPct": 10.7,
+    "rssPct": 8.7
+   },
+   "O_vs_P": {
+    "stepMedianPct": 8.2,
+    "stepMeanPct": 9.2,
+    "heapPct": -0.8,
+    "rssPct": 1.1
+   },
+   "O_vs_L": {
+    "stepMedianPct": 99.7,
+    "stepMeanPct": 107.5,
+    "heapPct": 9.9,
+    "rssPct": 9.9
+   }
+  },
+  {
+   "host": "node",
+   "job": "H44",
+   "P_vs_L": {
+    "stepMedianPct": 94.4,
+    "stepMeanPct": 89.8,
+    "heapPct": 36.2,
+    "rssPct": 21.9
+   },
+   "O_vs_P": {
+    "stepMedianPct": 1.2,
+    "stepMeanPct": 5.7,
+    "heapPct": 3.6,
+    "rssPct": 1.4
+   },
+   "O_vs_L": {
+    "stepMedianPct": 96.8,
+    "stepMeanPct": 100.7,
+    "heapPct": 41.1,
+    "rssPct": 23.6
+   }
+  },
+  {
+   "host": "chrome",
+   "job": "PA",
+   "P_vs_L": {
+    "stepMedianPct": 95.7,
+    "stepMeanPct": 93.7,
+    "heapPct": 58.6,
+    "rssPct": 10.9
+   },
+   "O_vs_P": {
+    "stepMedianPct": 12.1,
+    "stepMeanPct": 15.9,
+    "heapPct": 26.4,
+    "rssPct": 1.2
+   },
+   "O_vs_L": {
+    "stepMedianPct": 119.3,
+    "stepMeanPct": 124.5,
+    "heapPct": 100.5,
+    "rssPct": 12.2
+   }
+  },
+  {
+   "host": "chrome",
+   "job": "AZ",
+   "P_vs_L": {
+    "stepMedianPct": 82,
+    "stepMeanPct": 98.7,
+    "heapPct": 60.1,
+    "rssPct": 9.7
+   },
+   "O_vs_P": {
+    "stepMedianPct": 8.7,
+    "stepMeanPct": 11,
+    "heapPct": 7.3,
+    "rssPct": 4.6
+   },
+   "O_vs_L": {
+    "stepMedianPct": 97.7,
+    "stepMeanPct": 120.5,
+    "heapPct": 71.9,
+    "rssPct": 14.8
+   }
+  },
+  {
+   "host": "chrome",
+   "job": "H44",
+   "P_vs_L": {
+    "stepMedianPct": 115.7,
+    "stepMeanPct": 111.2,
+    "heapPct": 125.6,
+    "rssPct": 21.3
+   },
+   "O_vs_P": {
+    "stepMedianPct": 1.8,
+    "stepMeanPct": 3.2,
+    "heapPct": -10.7,
+    "rssPct": 1.3
+   },
+   "O_vs_L": {
+    "stepMedianPct": 119.5,
+    "stepMeanPct": 118,
+    "heapPct": 101.4,
+    "rssPct": 22.8
+   }
+  }
+ ],
+ "pooledByHost": {
+  "node": {
+   "L": {
+    "stepMedian": 42.951,
+    "stepP95": 94.395,
+    "stepMean": 47.433,
+    "serializeMedian": 11.865,
+    "routerSaveMedian": 0.014
+   },
+   "P": {
+    "stepMedian": 77.854,
+    "stepP95": 161.192,
+    "stepMean": 86.707,
+    "serializeMedian": 21.843,
+    "routerSaveMedian": 10.066
+   },
+   "O": {
+    "stepMedian": 84.785,
+    "stepP95": 172.348,
+    "stepMean": 94.57,
+    "serializeMedian": 22.452,
+    "routerSaveMedian": 10.114
+   }
+  },
+  "chrome": {
+   "L": {
+    "stepMedian": 21.3,
+    "stepP95": 45.9,
+    "stepMean": 23.824,
+    "serializeMedian": 10,
+    "routerSaveMedian": 0
+   },
+   "P": {
+    "stepMedian": 41.6,
+    "stepP95": 88.3,
+    "stepMean": 47.734,
+    "serializeMedian": 18.9,
+    "routerSaveMedian": 8.7
+   },
+   "O": {
+    "stepMedian": 45.4,
+    "stepP95": 100.3,
+    "stepMean": 52.721,
+    "serializeMedian": 18.8,
+    "routerSaveMedian": 8.8
+   }
+  }
+ },
+ "cache": {
+  "P": {
+   "node": {
+    "exp": {
+     "calls": 291514,
+     "hits": 46908,
+     "hitRate": 16.1,
+     "evicted": 229376,
+     "peak": 4096
+    },
+    "log": {
+     "calls": 177592,
+     "hits": 76388,
+     "hitRate": 43,
+     "evicted": 90112,
+     "peak": 4096
+    },
+    "log10": {
+     "calls": 143796,
+     "hits": 115948,
+     "hitRate": 80.6,
+     "evicted": 16384,
+     "peak": 4096
+    },
+    "sin": {
+     "calls": 6787368,
+     "hits": 5260766,
+     "hitRate": 77.5,
+     "evicted": 1515520,
+     "peak": 4096
+    },
+    "cos": {
+     "calls": 0,
+     "hits": 0,
+     "hitRate": 0,
+     "evicted": 0,
+     "peak": 0
+    },
+    "sqrt": {
+     "calls": 123266,
+     "hits": 119288,
+     "hitRate": 96.8,
+     "evicted": 0,
+     "peak": 744
+    },
+    "tanh": {
+     "calls": 35448,
+     "hits": 1284,
+     "hitRate": 3.6,
+     "evicted": 0,
+     "peak": 3462
+    }
+   },
+   "chrome": {
+    "exp": {
+     "calls": 291514,
+     "hits": 46908,
+     "hitRate": 16.1,
+     "evicted": 229376,
+     "peak": 4096
+    },
+    "log": {
+     "calls": 177592,
+     "hits": 76388,
+     "hitRate": 43,
+     "evicted": 90112,
+     "peak": 4096
+    },
+    "log10": {
+     "calls": 143796,
+     "hits": 115948,
+     "hitRate": 80.6,
+     "evicted": 16384,
+     "peak": 4096
+    },
+    "sin": {
+     "calls": 6788307,
+     "hits": 5261705,
+     "hitRate": 77.5,
+     "evicted": 1515520,
+     "peak": 4096
+    },
+    "cos": {
+     "calls": 0,
+     "hits": 0,
+     "hitRate": 0,
+     "evicted": 0,
+     "peak": 0
+    },
+    "sqrt": {
+     "calls": 123266,
+     "hits": 119288,
+     "hitRate": 96.8,
+     "evicted": 0,
+     "peak": 744
+    },
+    "tanh": {
+     "calls": 35448,
+     "hits": 1284,
+     "hitRate": 3.6,
+     "evicted": 0,
+     "peak": 3462
+    }
+   }
+  },
+  "O": {
+   "node": {
+    "exp": {
+     "calls": 291514,
+     "hits": 47484,
+     "hitRate": 16.3,
+     "evicted": 216002,
+     "peak": 4096
+    },
+    "log": {
+     "calls": 177592,
+     "hits": 76580,
+     "hitRate": 43.1,
+     "evicted": 76436,
+     "peak": 4096
+    },
+    "log10": {
+     "calls": 143796,
+     "hits": 116150,
+     "hitRate": 80.8,
+     "evicted": 3602,
+     "peak": 4096
+    },
+    "sin": {
+     "calls": 6787368,
+     "hits": 5423140,
+     "hitRate": 79.9,
+     "evicted": 1339652,
+     "peak": 4096
+    },
+    "cos": {
+     "calls": 0,
+     "hits": 0,
+     "hitRate": 0,
+     "evicted": 0,
+     "peak": 0
+    },
+    "sqrt": {
+     "calls": 123266,
+     "hits": 119288,
+     "hitRate": 96.8,
+     "evicted": 0,
+     "peak": 744
+    },
+    "tanh": {
+     "calls": 35448,
+     "hits": 1284,
+     "hitRate": 3.6,
+     "evicted": 0,
+     "peak": 3462
+    },
+    "power": {
+     "calls": 1245120,
+     "hits": 338420,
+     "misses": 499228,
+     "evicted": 474652,
+     "peak": 4096,
+     "size": 4096
+    }
+   },
+   "chrome": {
+    "exp": {
+     "calls": 291514,
+     "hits": 47484,
+     "hitRate": 16.3,
+     "evicted": 216002,
+     "peak": 4096
+    },
+    "log": {
+     "calls": 177592,
+     "hits": 76580,
+     "hitRate": 43.1,
+     "evicted": 76436,
+     "peak": 4096
+    },
+    "log10": {
+     "calls": 143796,
+     "hits": 116150,
+     "hitRate": 80.8,
+     "evicted": 3602,
+     "peak": 4096
+    },
+    "sin": {
+     "calls": 6788307,
+     "hits": 5423952,
+     "hitRate": 79.9,
+     "evicted": 1339779,
+     "peak": 4096
+    },
+    "cos": {
+     "calls": 0,
+     "hits": 0,
+     "hitRate": 0,
+     "evicted": 0,
+     "peak": 0
+    },
+    "sqrt": {
+     "calls": 123266,
+     "hits": 119288,
+     "hitRate": 96.8,
+     "evicted": 0,
+     "peak": 744
+    },
+    "tanh": {
+     "calls": 35448,
+     "hits": 1284,
+     "hitRate": 3.6,
+     "evicted": 0,
+     "peak": 3462
+    },
+    "power": {
+     "calls": 1245120,
+     "hits": 338420,
+     "misses": 499228,
+     "evicted": 474652,
+     "peak": 4096,
+     "size": 4096
+    }
+   }
+  }
+ },
+ "probe": {
+  "runtime": "v26.14.0",
+  "jobs": [
+   {
+    "job": "PA",
+    "st": "PA",
+    "pt": "D",
+    "strategy": "cautious",
+    "seed": 520219,
+    "qmax": 32,
+    "traceHash": "18af9db58d306285ecb5d5f6baf54d01d90e18587f6d591ac6dd2bad2e8cc410",
+    "step": {
+     "totalMs": 4036.1,
+     "medianMs": 106.477
+    },
+    "attribution": {
+     "powerMs": 175.7,
+     "powerCalls": 176193,
+     "mathByFn": {
+      "exp": {
+       "calls": 44315,
+       "hits": 6976,
+       "misses": 37339,
+       "evicted": 36864,
+       "clears": 9,
+       "ms": 0,
+       "hitMs": 0.3402000000061207,
+       "missMs": 157.46369999997955
+      },
+      "log": {
+       "calls": 28224,
+       "hits": 11900,
+       "misses": 16324,
+       "evicted": 12288,
+       "clears": 3,
+       "ms": 0,
+       "hitMs": 0.5939999999959582,
+       "missMs": 65.48719999997815
+      },
+      "log10": {
+       "calls": 23470,
+       "hits": 17911,
+       "misses": 5559,
+       "evicted": 4096,
+       "clears": 1,
+       "ms": 0,
+       "hitMs": 0.732500000014511,
+       "missMs": 26.301899999997545
+      },
+      "sin": {
+       "calls": 1950810,
+       "hits": 1650229,
+       "misses": 300581,
+       "evicted": 299008,
+       "clears": 73,
+       "ms": 0,
+       "hitMs": 72.50279999992125,
+       "missMs": 831.8948000000846
+      },
+      "cos": {
+       "calls": 0,
+       "hits": 0,
+       "misses": 0,
+       "evicted": 0,
+       "clears": 0,
+       "ms": 0,
+       "hitMs": 0,
+       "missMs": 0
+      },
+      "sqrt": {
+       "calls": 1696,
+       "hits": 1034,
+       "misses": 662,
+       "evicted": 0,
+       "clears": 0,
+       "ms": 0,
+       "hitMs": 0.05969999999808806,
+       "missMs": 2.098500000003469
+      },
+      "tanh": {
+       "calls": 5632,
+       "hits": 197,
+       "misses": 5435,
+       "evicted": 0,
+       "clears": 0,
+       "ms": 0,
+       "hitMs": 0.010199999996928,
+       "missMs": 13.774100000001454
+      }
+     },
+     "mathTotalMs": 0,
+     "mathHitMs": 74.2,
+     "mathMissMs": 1097,
+     "choiceMs": 0.8,
+     "choiceCalls": 2,
+     "press": 2,
+     "shift": 0,
+     "routerSaveMs": 424.2,
+     "serializeTotalMs": 888.9,
+     "remainderMs": 3859.6,
+     "note": "Instrumented P pass; per-call timing overhead included in math/power/choice. Remainder = step - instrumented components, so remainder is negative only if overlap/overhead accounting fails."
+    },
+    "micro": {
+     "payloadBytes": 2200787,
+     "envelopeBytes": 2461520,
+     "routerOpen": {
+      "median": 13.162599999999657,
+      "min": 12.854500000000371,
+      "max": 14.708700000000135,
+      "reps": 7
+     },
+     "routerSave": {
+      "median": 13.582800000000134,
+      "min": 10.54989999999998,
+      "max": 15.962099999999737,
+      "reps": 7
+     },
+     "parsePayload": {
+      "median": 5.086299999999937,
+      "min": 4.588300000000345,
+      "max": 6.6927999999998065,
+      "reps": 7
+     },
+     "parseEnvelopeOuter": {
+      "median": 5.580600000000231,
+      "min": 3.118899999999485,
+      "max": 6.391099999999824,
+      "reps": 7
+     },
+     "stringifyEnvelope": {
+      "median": 4.627900000000409,
+      "min": 3.921200000000681,
+      "max": 6.539699999999357,
+      "reps": 7
+     }
+    }
+   },
+   {
+    "job": "AZ",
+    "st": "AZ",
+    "pt": "R",
+    "strategy": "chaos",
+    "seed": 660239,
+    "qmax": 32,
+    "traceHash": "104b0b906f9b44f12da84a0f12f87cf94ae747b561a348482ed8104cd5583031",
+    "step": {
+     "totalMs": 3320.8,
+     "medianMs": 94.237
+    },
+    "attribution": {
+     "powerMs": 243.2,
+     "powerCalls": 257740,
+     "mathByFn": {
+      "exp": {
+       "calls": 57357,
+       "hits": 9493,
+       "misses": 47864,
+       "evicted": 45056,
+       "clears": 11,
+       "ms": 0,
+       "hitMs": 0.47389999994175014,
+       "missMs": 209.66699999986122
+      },
+      "log": {
+       "calls": 36384,
+       "hits": 15402,
+       "misses": 20982,
+       "evicted": 20480,
+       "clears": 5,
+       "ms": 0,
+       "hitMs": 0.7178999999232474,
+       "missMs": 71.13279999997394
+      },
+      "log10": {
+       "calls": 25007,
+       "hits": 20472,
+       "misses": 4535,
+       "evicted": 4096,
+       "clears": 1,
+       "ms": 0,
+       "hitMs": 0.937799999967865,
+       "missMs": 21.280099999982667
+      },
+      "sin": {
+       "calls": 657036,
+       "hits": 422225,
+       "misses": 234811,
+       "evicted": 233472,
+       "clears": 57,
+       "ms": 0,
+       "hitMs": 19.97599999927297,
+       "missMs": 640.4771000001647
+      },
+      "cos": {
+       "calls": 0,
+       "hits": 0,
+       "misses": 0,
+       "evicted": 0,
+       "clears": 0,
+       "ms": 0,
+       "hitMs": 0,
+       "missMs": 0
+      },
+      "sqrt": {
+       "calls": 1013,
+       "hits": 436,
+       "misses": 577,
+       "evicted": 0,
+       "clears": 0,
+       "ms": 0,
+       "hitMs": 0.019100000014077523,
+       "missMs": 1.7233999999807565
+      },
+      "tanh": {
+       "calls": 7264,
+       "hits": 306,
+       "misses": 6958,
+       "evicted": 0,
+       "clears": 0,
+       "ms": 0,
+       "hitMs": 0.017799999998715066,
+       "missMs": 18.44279999997434
+      }
+     },
+     "mathTotalMs": 0,
+     "mathHitMs": 22.1,
+     "mathMissMs": 962.7,
+     "choiceMs": 0.3,
+     "choiceCalls": 2,
+     "press": 2,
+     "shift": 0,
+     "routerSaveMs": 389.3,
+     "serializeTotalMs": 807.8,
+     "remainderMs": 3077.4,
+     "note": "Instrumented P pass; per-call timing overhead included in math/power/choice. Remainder = step - instrumented components, so remainder is negative only if overlap/overhead accounting fails."
+    },
+    "micro": {
+     "payloadBytes": 2136999,
+     "envelopeBytes": 2375165,
+     "routerOpen": {
+      "median": 11.392000000001644,
+      "min": 9.451399999999921,
+      "max": 12.734499999998661,
+      "reps": 7
+     },
+     "routerSave": {
+      "median": 9.580200000000332,
+      "min": 8.769000000000233,
+      "max": 12.250599999999395,
+      "reps": 7
+     },
+     "parsePayload": {
+      "median": 4.906399999999849,
+      "min": 4.675100000000384,
+      "max": 5.898199999999633,
+      "reps": 7
+     },
+     "parseEnvelopeOuter": {
+      "median": 3.1856000000007043,
+      "min": 3.0733000000000175,
+      "max": 3.7883999999994558,
+      "reps": 7
+     },
+     "stringifyEnvelope": {
+      "median": 3.9632999999994354,
+      "min": 3.0461000000013883,
+      "max": 4.204200000000128,
+      "reps": 7
+     }
+    }
+   }
+  ]
+ }
+}

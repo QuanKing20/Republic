@@ -1,0 +1,277 @@
+{
+ "runtime": "v26.14.0",
+ "v8": "14.6.202.34-node.58",
+ "platform": "win32",
+ "arch": "x64",
+ "at": "2026-12-18T00:03:25.986Z",
+ "jobs": [
+  {
+   "job": "PA",
+   "st": "PA",
+   "pt": "D",
+   "strategy": "cautious",
+   "seed": 520219,
+   "qmax": 32,
+   "traceHash": "18af9db58d306285ecb5d5f6baf54d01d90e18587f6d591ac6dd2bad2e8cc410",
+   "step": {
+    "totalMs": 4036.1,
+    "medianMs": 106.477
+   },
+   "attribution": {
+    "powerMs": 175.7,
+    "powerCalls": 176193,
+    "mathByFn": {
+     "exp": {
+      "calls": 44315,
+      "hits": 6976,
+      "misses": 37339,
+      "evicted": 36864,
+      "clears": 9,
+      "ms": 0,
+      "hitMs": 0.3402000000061207,
+      "missMs": 157.46369999997955
+     },
+     "log": {
+      "calls": 28224,
+      "hits": 11900,
+      "misses": 16324,
+      "evicted": 12288,
+      "clears": 3,
+      "ms": 0,
+      "hitMs": 0.5939999999959582,
+      "missMs": 65.48719999997815
+     },
+     "log10": {
+      "calls": 23470,
+      "hits": 17911,
+      "misses": 5559,
+      "evicted": 4096,
+      "clears": 1,
+      "ms": 0,
+      "hitMs": 0.732500000014511,
+      "missMs": 26.301899999997545
+     },
+     "sin": {
+      "calls": 1950810,
+      "hits": 1650229,
+      "misses": 300581,
+      "evicted": 299008,
+      "clears": 73,
+      "ms": 0,
+      "hitMs": 72.50279999992125,
+      "missMs": 831.8948000000846
+     },
+     "cos": {
+      "calls": 0,
+      "hits": 0,
+      "misses": 0,
+      "evicted": 0,
+      "clears": 0,
+      "ms": 0,
+      "hitMs": 0,
+      "missMs": 0
+     },
+     "sqrt": {
+      "calls": 1696,
+      "hits": 1034,
+      "misses": 662,
+      "evicted": 0,
+      "clears": 0,
+      "ms": 0,
+      "hitMs": 0.05969999999808806,
+      "missMs": 2.098500000003469
+     },
+     "tanh": {
+      "calls": 5632,
+      "hits": 197,
+      "misses": 5435,
+      "evicted": 0,
+      "clears": 0,
+      "ms": 0,
+      "hitMs": 0.010199999996928,
+      "missMs": 13.774100000001454
+     }
+    },
+    "mathTotalMs": 0,
+    "mathHitMs": 74.2,
+    "mathMissMs": 1097,
+    "choiceMs": 0.8,
+    "choiceCalls": 2,
+    "press": 2,
+    "shift": 0,
+    "routerSaveMs": 424.2,
+    "serializeTotalMs": 888.9,
+    "remainderMs": 3859.6,
+    "note": "Instrumented P pass; per-call timing overhead included in math/power/choice. Remainder = step - instrumented components, so remainder is negative only if overlap/overhead accounting fails."
+   },
+   "micro": {
+    "payloadBytes": 2200787,
+    "envelopeBytes": 2461520,
+    "routerOpen": {
+     "median": 13.162599999999657,
+     "min": 12.854500000000371,
+     "max": 14.708700000000135,
+     "reps": 7
+    },
+    "routerSave": {
+     "median": 13.582800000000134,
+     "min": 10.54989999999998,
+     "max": 15.962099999999737,
+     "reps": 7
+    },
+    "parsePayload": {
+     "median": 5.086299999999937,
+     "min": 4.588300000000345,
+     "max": 6.6927999999998065,
+     "reps": 7
+    },
+    "parseEnvelopeOuter": {
+     "median": 5.580600000000231,
+     "min": 3.118899999999485,
+     "max": 6.391099999999824,
+     "reps": 7
+    },
+    "stringifyEnvelope": {
+     "median": 4.627900000000409,
+     "min": 3.921200000000681,
+     "max": 6.539699999999357,
+     "reps": 7
+    }
+   }
+  },
+  {
+   "job": "AZ",
+   "st": "AZ",
+   "pt": "R",
+   "strategy": "chaos",
+   "seed": 660239,
+   "qmax": 32,
+   "traceHash": "104b0b906f9b44f12da84a0f12f87cf94ae747b561a348482ed8104cd5583031",
+   "step": {
+    "totalMs": 3320.8,
+    "medianMs": 94.237
+   },
+   "attribution": {
+    "powerMs": 243.2,
+    "powerCalls": 257740,
+    "mathByFn": {
+     "exp": {
+      "calls": 57357,
+      "hits": 9493,
+      "misses": 47864,
+      "evicted": 45056,
+      "clears": 11,
+      "ms": 0,
+      "hitMs": 0.47389999994175014,
+      "missMs": 209.66699999986122
+     },
+     "log": {
+      "calls": 36384,
+      "hits": 15402,
+      "misses": 20982,
+      "evicted": 20480,
+      "clears": 5,
+      "ms": 0,
+      "hitMs": 0.7178999999232474,
+      "missMs": 71.13279999997394
+     },
+     "log10": {
+      "calls": 25007,
+      "hits": 20472,
+      "misses": 4535,
+      "evicted": 4096,
+      "clears": 1,
+      "ms": 0,
+      "hitMs": 0.937799999967865,
+      "missMs": 21.280099999982667
+     },
+     "sin": {
+      "calls": 657036,
+      "hits": 422225,
+      "misses": 234811,
+      "evicted": 233472,
+      "clears": 57,
+      "ms": 0,
+      "hitMs": 19.97599999927297,
+      "missMs": 640.4771000001647
+     },
+     "cos": {
+      "calls": 0,
+      "hits": 0,
+      "misses": 0,
+      "evicted": 0,
+      "clears": 0,
+      "ms": 0,
+      "hitMs": 0,
+      "missMs": 0
+     },
+     "sqrt": {
+      "calls": 1013,
+      "hits": 436,
+      "misses": 577,
+      "evicted": 0,
+      "clears": 0,
+      "ms": 0,
+      "hitMs": 0.019100000014077523,
+      "missMs": 1.7233999999807565
+     },
+     "tanh": {
+      "calls": 7264,
+      "hits": 306,
+      "misses": 6958,
+      "evicted": 0,
+      "clears": 0,
+      "ms": 0,
+      "hitMs": 0.017799999998715066,
+      "missMs": 18.44279999997434
+     }
+    },
+    "mathTotalMs": 0,
+    "mathHitMs": 22.1,
+    "mathMissMs": 962.7,
+    "choiceMs": 0.3,
+    "choiceCalls": 2,
+    "press": 2,
+    "shift": 0,
+    "routerSaveMs": 389.3,
+    "serializeTotalMs": 807.8,
+    "remainderMs": 3077.4,
+    "note": "Instrumented P pass; per-call timing overhead included in math/power/choice. Remainder = step - instrumented components, so remainder is negative only if overlap/overhead accounting fails."
+   },
+   "micro": {
+    "payloadBytes": 2136999,
+    "envelopeBytes": 2375165,
+    "routerOpen": {
+     "median": 11.392000000001644,
+     "min": 9.451399999999921,
+     "max": 12.734499999998661,
+     "reps": 7
+    },
+    "routerSave": {
+     "median": 9.580200000000332,
+     "min": 8.769000000000233,
+     "max": 12.250599999999395,
+     "reps": 7
+    },
+    "parsePayload": {
+     "median": 4.906399999999849,
+     "min": 4.675100000000384,
+     "max": 5.898199999999633,
+     "reps": 7
+    },
+    "parseEnvelopeOuter": {
+     "median": 3.1856000000007043,
+     "min": 3.0733000000000175,
+     "max": 3.7883999999994558,
+     "reps": 7
+    },
+    "stringifyEnvelope": {
+     "median": 3.9632999999994354,
+     "min": 3.0461000000013883,
+     "max": 4.204200000000128,
+     "reps": 7
+    }
+   }
+  }
+ ]
+}

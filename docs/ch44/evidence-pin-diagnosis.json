@@ -1,0 +1,78 @@
+{
+ "schema": "ch44-evidence-pin-diagnosis/1",
+ "base": "5a273e2bc0b168b17258a77786e16acdca7f90d5",
+ "tests": {
+  "command": "node --test tests/executive-optin.test.js tests/executive-optin-resilience.test.js",
+  "runtime": "v26.14.0",
+  "total": 22,
+  "pass": 20,
+  "fail": 2,
+  "failures": [
+   {
+    "file": "tests/executive-optin.test.js",
+    "line": 64,
+    "test": "the evidence was measured on this revision and names the files it measured",
+    "field": "source.menu",
+    "actualGitBlob": "cf7a56bdec857bf7676827ad7040f4100f76d4a5",
+    "expectedGitBlob": "f377f176f4c9e1206aa18ba0d63d24ef62f149a5",
+    "evidenceFile": "QA/screenshots/art-executive-optin/evidence.json"
+   },
+   {
+    "file": "tests/executive-optin-resilience.test.js",
+    "line": 47,
+    "test": "the evidence was measured on this revision and names the files it measured",
+    "field": "source.menu",
+    "actualGitBlob": "cf7a56bdec857bf7676827ad7040f4100f76d4a5",
+    "expectedGitBlob": "f377f176f4c9e1206aa18ba0d63d24ef62f149a5",
+    "evidenceFile": "QA/screenshots/art-executive-optin/resilience.json"
+   }
+  ]
+ },
+ "cause": "Stale evidence source pin after src/menu.js changed.",
+ "evidenceGeneratedAt": "2026-12-15T14:14:33.664Z",
+ "evidenceHead": "80afdf30a5f2c16d2e5e0dee84dc3dfb9878f889",
+ "evidenceRefreshCommit": "fa308975fe0d0e90959de0f42ce7dbee382b5ccf",
+ "evidenceRefreshCommitDate": "2026-12-15T14:27:09Z",
+ "menuBlobAtEvidenceHead": "f377f176f4c9e1206aa18ba0d63d24ef62f149a5",
+ "menuBlobNow": "cf7a56bdec857bf7676827ad7040f4100f76d4a5",
+ "firstMenuChangeAfterEvidence": {
+  "commit": "d38071776ae5c029a09eda276ca322661293b58a",
+  "date": "2026-12-16T13:43:40Z",
+  "subject": "CHAMBER 09: reset tab scroll on screen change and publish career evidence",
+  "diffSummary": "3 lines in snap()/restore(): adds prev:LT to snapshot and skips restoring main.view/window scroll when the tab changed."
+ },
+ "otherPinnedSourcesMatch": true,
+ "otherPinnedSources": {
+  "src/exdesk.js": "34a9aac421c00a0912b8416484ead78800a81a49",
+  "src/exdesk.css": "ca0c41e28f0edf351953eb2ff7eeb5a7b6f0b818",
+  "src/exview.js": "e491e605ce394f0505127045d70ff58a1cef2561",
+  "index.html": "c0800264b9199abf23cf48f900d8cb5afd57118a",
+  "tools/qa/art-director/prototypes/executive.js": "422052582e583ac5d3438fdb16d599fe3c93e85e",
+  "tools/qa/art-director/prototypes/executive-l2.css": "2f2c64b77d876fe83cf6322efb190e71c7db080c"
+ },
+ "generators": {
+  "evidence": "tools/qa/art-director/integration-optin.js",
+  "resilience": "tools/qa/art-director/optin-resilience.js",
+  "bothRewrite": "QA/screenshots/art-executive-optin/*.json and png captures",
+  "status": "rerun succeeded on current tree",
+  "integrationExit": 0,
+  "resilienceExit": 0,
+  "rejects": [],
+  "errors": [],
+  "refreshCommit": "d2e7c9a0848ca09e53bb5f05eb7073d93b277342",
+  "refreshedHeadField": "14231b8232ef9d26f675a364f2d545438f1dab97",
+  "refreshedMenuBlob": "cf7a56bdec857bf7676827ad7040f4100f76d4a5",
+  "changedFiles": [
+   "QA/screenshots/art-executive-optin/evidence.json",
+   "QA/screenshots/art-executive-optin/resilience.json",
+   "QA/screenshots/art-executive-optin/matrix-pres-TX.png"
+  ],
+  "testsAfterRefresh": {
+   "total": 22,
+   "pass": 22,
+   "fail": 0
+  },
+  "log": "docs/ch44/evidence-generation.log"
+ },
+ "integrity": "No expected hash, test, or source file was modified by CH44. The isolated evidence refresh commit changed only the regenerated evidence JSON/capture files listed above."
+}

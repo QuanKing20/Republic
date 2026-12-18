@@ -1,0 +1,35 @@
+{
+ "math": {
+  "compared": 28207,
+  "failures": 0,
+  "cases": []
+ },
+ "cache": {
+  "samples": 30000,
+  "baseCalls": 30000,
+  "optCalls": 30000,
+  "baseHits": 0,
+  "optHits": 0,
+  "baseEvicted": 28672,
+  "optEvicted": 25304,
+  "optPeak": 4096,
+  "optFifoDeletes": 25304
+ },
+ "power": {
+  "stats": {
+   "calls": 45004,
+   "hits": 8892,
+   "misses": 21108,
+   "evicted": 21044,
+   "clears": 1049,
+   "peak": 64,
+   "size": 64
+  },
+  "controls": 45000
+ },
+ "router": {
+  "compared": 119,
+  "payloads": 13,
+  "envelopeBytes": 195
+ }
+}

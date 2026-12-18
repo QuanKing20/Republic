@@ -1,0 +1,305 @@
+{
+ "base": "5a273e2bc0b168b17258a77786e16acdca7f90d5",
+ "sequence": [
+  "L",
+  "P",
+  "O",
+  "O",
+  "P",
+  "L"
+ ],
+ "refDirRemoved": true,
+ "runtime": "v26.14.0",
+ "browser": "C:/Users/dquan/AppData/Local/ms-playwright/chromium-1259/chrome-win64/chrome.exe",
+ "runs": [
+  {
+   "host": "node",
+   "job": "PA",
+   "arm": "L",
+   "pos": 1,
+   "file": "docs/ch44/raw/node/PA-L-1.json",
+   "wallMs": 5247
+  },
+  {
+   "host": "node",
+   "job": "PA",
+   "arm": "P",
+   "pos": 2,
+   "file": "docs/ch44/raw/node/PA-P-2.json",
+   "wallMs": 7252
+  },
+  {
+   "host": "node",
+   "job": "PA",
+   "arm": "O",
+   "pos": 3,
+   "file": "docs/ch44/raw/node/PA-O-3.json",
+   "wallMs": 7715
+  },
+  {
+   "host": "node",
+   "job": "PA",
+   "arm": "O",
+   "pos": 4,
+   "file": "docs/ch44/raw/node/PA-O-4.json",
+   "wallMs": 6944
+  },
+  {
+   "host": "node",
+   "job": "PA",
+   "arm": "P",
+   "pos": 5,
+   "file": "docs/ch44/raw/node/PA-P-5.json",
+   "wallMs": 6726
+  },
+  {
+   "host": "node",
+   "job": "PA",
+   "arm": "L",
+   "pos": 6,
+   "file": "docs/ch44/raw/node/PA-L-6.json",
+   "wallMs": 5130
+  },
+  {
+   "host": "node",
+   "job": "AZ",
+   "arm": "L",
+   "pos": 1,
+   "file": "docs/ch44/raw/node/AZ-L-1.json",
+   "wallMs": 4748
+  },
+  {
+   "host": "node",
+   "job": "AZ",
+   "arm": "P",
+   "pos": 2,
+   "file": "docs/ch44/raw/node/AZ-P-2.json",
+   "wallMs": 6652
+  },
+  {
+   "host": "node",
+   "job": "AZ",
+   "arm": "O",
+   "pos": 3,
+   "file": "docs/ch44/raw/node/AZ-O-3.json",
+   "wallMs": 6947
+  },
+  {
+   "host": "node",
+   "job": "AZ",
+   "arm": "O",
+   "pos": 4,
+   "file": "docs/ch44/raw/node/AZ-O-4.json",
+   "wallMs": 6679
+  },
+  {
+   "host": "node",
+   "job": "AZ",
+   "arm": "P",
+   "pos": 5,
+   "file": "docs/ch44/raw/node/AZ-P-5.json",
+   "wallMs": 6344
+  },
+  {
+   "host": "node",
+   "job": "AZ",
+   "arm": "L",
+   "pos": 6,
+   "file": "docs/ch44/raw/node/AZ-L-6.json",
+   "wallMs": 4618
+  },
+  {
+   "host": "node",
+   "job": "H44",
+   "arm": "L",
+   "pos": 1,
+   "file": "docs/ch44/raw/node/H44-L-1.json",
+   "wallMs": 4255
+  },
+  {
+   "host": "node",
+   "job": "H44",
+   "arm": "P",
+   "pos": 2,
+   "file": "docs/ch44/raw/node/H44-P-2.json",
+   "wallMs": 5941
+  },
+  {
+   "host": "node",
+   "job": "H44",
+   "arm": "O",
+   "pos": 3,
+   "file": "docs/ch44/raw/node/H44-O-3.json",
+   "wallMs": 6165
+  },
+  {
+   "host": "node",
+   "job": "H44",
+   "arm": "O",
+   "pos": 4,
+   "file": "docs/ch44/raw/node/H44-O-4.json",
+   "wallMs": 5885
+  },
+  {
+   "host": "node",
+   "job": "H44",
+   "arm": "P",
+   "pos": 5,
+   "file": "docs/ch44/raw/node/H44-P-5.json",
+   "wallMs": 5946
+  },
+  {
+   "host": "node",
+   "job": "H44",
+   "arm": "L",
+   "pos": 6,
+   "file": "docs/ch44/raw/node/H44-L-6.json",
+   "wallMs": 4295
+  },
+  {
+   "host": "chrome",
+   "job": "PA",
+   "arm": "L",
+   "pos": 1,
+   "file": "docs/ch44/raw/chrome/PA-L-1.json",
+   "wallMs": 10360
+  },
+  {
+   "host": "chrome",
+   "job": "PA",
+   "arm": "P",
+   "pos": 2,
+   "file": "docs/ch44/raw/chrome/PA-P-2.json",
+   "wallMs": 11450
+  },
+  {
+   "host": "chrome",
+   "job": "PA",
+   "arm": "O",
+   "pos": 3,
+   "file": "docs/ch44/raw/chrome/PA-O-3.json",
+   "wallMs": 11397
+  },
+  {
+   "host": "chrome",
+   "job": "PA",
+   "arm": "O",
+   "pos": 4,
+   "file": "docs/ch44/raw/chrome/PA-O-4.json",
+   "wallMs": 11748
+  },
+  {
+   "host": "chrome",
+   "job": "PA",
+   "arm": "P",
+   "pos": 5,
+   "file": "docs/ch44/raw/chrome/PA-P-5.json",
+   "wallMs": 10996
+  },
+  {
+   "host": "chrome",
+   "job": "PA",
+   "arm": "L",
+   "pos": 6,
+   "file": "docs/ch44/raw/chrome/PA-L-6.json",
+   "wallMs": 9335
+  },
+  {
+   "host": "chrome",
+   "job": "AZ",
+   "arm": "L",
+   "pos": 1,
+   "file": "docs/ch44/raw/chrome/AZ-L-1.json",
+   "wallMs": 9289
+  },
+  {
+   "host": "chrome",
+   "job": "AZ",
+   "arm": "P",
+   "pos": 2,
+   "file": "docs/ch44/raw/chrome/AZ-P-2.json",
+   "wallMs": 10680
+  },
+  {
+   "host": "chrome",
+   "job": "AZ",
+   "arm": "O",
+   "pos": 3,
+   "file": "docs/ch44/raw/chrome/AZ-O-3.json",
+   "wallMs": 11123
+  },
+  {
+   "host": "chrome",
+   "job": "AZ",
+   "arm": "O",
+   "pos": 4,
+   "file": "docs/ch44/raw/chrome/AZ-O-4.json",
+   "wallMs": 10692
+  },
+  {
+   "host": "chrome",
+   "job": "AZ",
+   "arm": "P",
+   "pos": 5,
+   "file": "docs/ch44/raw/chrome/AZ-P-5.json",
+   "wallMs": 10866
+  },
+  {
+   "host": "chrome",
+   "job": "AZ",
+   "arm": "L",
+   "pos": 6,
+   "file": "docs/ch44/raw/chrome/AZ-L-6.json",
+   "wallMs": 9616
+  },
+  {
+   "host": "chrome",
+   "job": "H44",
+   "arm": "L",
+   "pos": 1,
+   "file": "docs/ch44/raw/chrome/H44-L-1.json",
+   "wallMs": 8392
+  },
+  {
+   "host": "chrome",
+   "job": "H44",
+   "arm": "P",
+   "pos": 2,
+   "file": "docs/ch44/raw/chrome/H44-P-2.json",
+   "wallMs": 9491
+  },
+  {
+   "host": "chrome",
+   "job": "H44",
+   "arm": "O",
+   "pos": 3,
+   "file": "docs/ch44/raw/chrome/H44-O-3.json",
+   "wallMs": 9259
+  },
+  {
+   "host": "chrome",
+   "job": "H44",
+   "arm": "O",
+   "pos": 4,
+   "file": "docs/ch44/raw/chrome/H44-O-4.json",
+   "wallMs": 9710
+  },
+  {
+   "host": "chrome",
+   "job": "H44",
+   "arm": "P",
+   "pos": 5,
+   "file": "docs/ch44/raw/chrome/H44-P-5.json",
+   "wallMs": 9703
+  },
+  {
+   "host": "chrome",
+   "job": "H44",
+   "arm": "L",
+   "pos": 6,
+   "file": "docs/ch44/raw/chrome/H44-L-6.json",
+   "wallMs": 7876
+  }
+ ],
+ "at": "2026-12-18T00:24:14.693Z"
+}
