@@ -1,7 +1,9 @@
 """CH63 (V8.4.4): layer the CH52 institutional overlay and a small compatibility layer over the CH59-R2 build (dist/ChamberV843).
 
 Run the V8.4 .. V8.4.3 builds first. This copies dist/ChamberV843 to dist/ChamberV844, then adds:
-  chamber-ch52.js / chamber-ch52.css  read verbatim from the pinned CH52 commit (blob and sha256 verified, fail closed)
+  chamber-ch52.css                    read verbatim from the pinned CH52 commit (blob and sha256 verified, fail closed)
+  chamber-ch52.js                     the pinned CH52 script with ONE documented patch (ch52-status-patch.py: provenance-based
+                                      law status, CH63-R1); input and output sha256 are both verified, fail closed
   chamber-ch63.js / chamber-ch63.css  the compatibility layer in this folder (precedence, conflict check, shared switch)
 Production src/, every earlier overlay and all saves are untouched. Everything stays OFF unless a switch is on:
   ?ch52=on (Alt+Shift+L)  ?ch59=on (Alt+Shift+G)  ?ch63=on turns both on.
@@ -25,9 +27,14 @@ for n, (blob, h) in PINS.items():
     if sp.run(['git', 'rev-parse', f'{CH52}:tools/qa/ch52/{n}'], capture_output=True, text=True).stdout.strip() != blob or sha(got.stdout) != h:
         raise SystemExit(f'CH52 {n} does not match its pin: refusing to build')
     blobs[n] = got.stdout
+# CH63-R1: derive the patched CH52 script from the verified blob (anchors asserted inside)
+import importlib.util
+spec = importlib.util.spec_from_file_location('ch52patch', here / 'ch52-status-patch.py'); mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+patched = mod.patch(blobs['ch52.js'].decode('utf-8')).encode('utf-8')
+PATCHED_SHA = sha(patched)
 shutil.copytree(base, root)
 src = root / 'Game' / 'src'
-(src / 'chamber-ch52.js').write_bytes(blobs['ch52.js']); (src / 'chamber-ch52.css').write_bytes(blobs['ch52.css'])
+(src / 'chamber-ch52.js').write_bytes(patched); (src / 'chamber-ch52.css').write_bytes(blobs['ch52.css'])
 for n in ['chamber-ch63.css', 'chamber-ch63.js']: shutil.copyfile(here / n, src / n)
 idx = root / 'Game' / 'index.html'
 h = idx.read_text(encoding='utf-8')
@@ -39,6 +46,7 @@ h = h.replace(b, b + '\n<script src="src/chamber-ch52.js"></script>\n<script src
 idx.write_text(h, encoding='utf-8')
 (root / 'CH63.json').write_text(json.dumps({'schema': 'republic-ch63-overlay/1', 'base': 'dist/ChamberV843', 'ch52Commit': CH52,
   'pins': {n: {'blob': PINS[n][0], 'sha256': PINS[n][1]} for n in PINS},
+  'ch52PatchedSha256': PATCHED_SHA, 'ch52PatchScript': sha((here / 'ch52-status-patch.py').read_bytes()),
   'own': {n: sha((here / n).read_bytes()) for n in ['chamber-ch63.css', 'chamber-ch63.js']},
   'switches': '?ch52=on|off, ?ch59=on|off, ?ch63=on|off (both)', 'default': 'off'}, indent=1))
 print('built', root)

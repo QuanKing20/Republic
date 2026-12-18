@@ -4,7 +4,7 @@ Internal comparison package. **No production merge, owner acceptance, default sw
 
 ## What it is
 `tools/qa/comparison-v8_4_4/build.py` copies `dist/ChamberV843` to `dist/ChamberV844` and adds:
-- the **CH52 overlay verbatim**, read from the pinned commit `ba6473c41dc57a84904906a55f5de712b47a2c97` (`ch52.js` blob `a05cfd70…`, `ch52.css` blob `731b7e7b…`, sha256 in `build.py`); the build refuses on any mismatch or missing commit;
+- the CH52 overlay from the pinned commit `ba6473c41dc57a84904906a55f5de712b47a2c97` (`ch52.js` blob `a05cfd70…`, `ch52.css` blob `731b7e7b…`, sha256 in `build.py`); the build refuses on any mismatch or missing commit. `ch52.css` is copied verbatim; `ch52.js` gets one documented patch (CH63-R1 below) whose input and output hashes are both checked;
 - `chamber-ch63.js/css`, a small read-only compatibility layer.
 Build order: `node tools/package.js`, then `comparison-v8_4`, `_v8_4_1`, `_v8_4_2`, `_v8_4_3`, `_v8_4_4` build scripts.
 
@@ -32,3 +32,25 @@ Docket-first Courts is CH52's; CH59 does not touch Courts. Alt-B Designs "Docket
 
 ## Limits
 One machine, fixture states (hand-built laws for every status), governor for screenshots, no human or assistive-technology run, no real browser zoom. The fixture's repeal law prints `repeal "undefined"` (a fixture target that does not exist; engine unchanged). A void provision of a non-repealed law with no court record is still read as a court strike (CH52 limit). CH61 compatibility: the layer only decorates rendered DOM and the two switches, so a successor that keeps `.just-draft`, `.court-docket`, `.doc` and `main-content[data-screen]` should layer the same way; not tested against CH61.
+
+## CH63-R1: Laws status semantics from actual provenance
+Defects corrected (the pinned CH52 rule was "void means court strike unless repealed", and `done` was filed under "Expired or ended"):
+| Engine record | Status shown | Basis |
+|---|---|---|
+| `active` / `pending` | In force / Scheduled | provision state |
+| `enj` | Suspended | court record (case number shown from `blk[].c`) |
+| `void` + `blk[].m == "void"`, law not repealed | **Struck down** | a court record exists; the case number is shown |
+| `void`, law repealed (`repealLaw` turns pending provisions void) | **Repealed** ("canceled by repeal") | law status |
+| `void` with neither | **Unresolved**: "marked void; no court record or repeal explains it" | no cause or date is invented |
+| `ended` + law repealed or `it.rep` | Repealed | |
+| `ended` otherwise | Expired or ended: "expired Qn" only when `end <= now`, "replaced" only when `out.superseded`, else "ended; the record gives no cause" | |
+| `done` | **Carried out** (its own status and tile, no longer under Expired) | a repeal provision that ran |
+Ten tiles: All, eight statuses, Mixed. Counts, filters and chips come from one classifier; the patch (`ch52-status-patch.py`) replaces three blocks of the pinned script and asserts every anchor once. Everything else in CH52 is the reviewed file.
+
+**`repeal "undefined"` was a fixture defect, not a simulation defect.** The real parser always writes `{t:"repeal",law,title}` (`src/policy.js` `law()`); the CH52 fixture wrote `{t:"repeal",law:1}` with no title and a law id that did not exist. The local fixture now references a real law and title. The real repeal path is exercised below.
+
+**Authentic transitions** (`tools/qa/ch63/transitions.cjs`, `transitions.json`, `screens-transitions/`): three seeds, real `enact`, `tick`, `ctFile`/`ctSet` and a real repeal provision run by `sched`: enacted → court pauses provision → court strikes another → ruling reversed → repeal cancels a scheduled law (repealing law becomes Carried out) → short-term provision expires → repeal of a law with paused and struck provisions → one hand-built void provision (labeled as such). Every rendered chip, provision label, tile count and filter result is compared with an independently written classifier over the engine rows: 0 failures. The real court also advanced cases during the run; the screens show what the engine did, not what was scripted.
+
+**Engine limitation found, not changed (simulation untouched):** `repealLaw` clears `it.blk`, so a provision that a court had struck or paused and that is then repealed shows only "Repealed"; the court record is lost. A fix belongs in a separate simulation change.
+
+Verification rerun after the change: default-off equality 90/90, state/RNG parity 288/288 over all four modes, 0 conflicts, 0 wrong provision labels (dense fixtures now include an unresolved void and a corrected repeal), 0 axe violations, 0 page errors, nothing obscured at four sizes, 96 new screenshots, 19 focused tests pass.

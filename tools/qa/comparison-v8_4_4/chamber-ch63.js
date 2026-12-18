@@ -12,25 +12,12 @@
   const go = (label, to) => { const b = el("button", "s ch63-go", label); b.type = "button"; b.addEventListener("click", () => { try { tab = to; render(); } catch (e) {} }); return b; };
 
   // 1. Laws: CH59 owns the empty lawbook, so CH52's index of zero-count tiles is hidden there; CH52 owns every lawbook that has laws.
-  // A law whose every provision was carried out (a repeal that has run) is "carried out", not "expired or ended".
+  // Status provenance (repeal, court strike, expiry, carried out, unresolved) is computed by the patched CH52 script from engine records.
   function laws(main) {
     const idx = main.querySelector(".ch52-index");
     if (idx && ch59() && main.querySelector(".ch59-lawbook-empty")) { idx.hidden = true; idx.dataset.ch63 = "empty"; }
     else if (idx && idx.dataset.ch63 === "empty") { idx.hidden = false; delete idx.dataset.ch63; }
     if (ch52()) tiles(main);
-    if (!ch52() || !window.CH52 || typeof G === "undefined" || !G || !G.S || !G.S[G.home]) return;
-    const L = [...(G.S[G.home].laws || [])].reverse(), docs = [...main.querySelectorAll(".doc.ch52-law")];
-    if (L.length < docs.length) return;
-    // docs are the shown subset in lawbook order; match by order against laws that still have a chip
-    let j = 0;
-    for (const d of docs) {
-      const chip = d.querySelector(".ch52-chip"); if (!chip) continue;
-      const title = (d.querySelector(":scope > h3") || {}).firstChild; const t = title && title.textContent ? title.textContent.trim() : "";
-      while (j < L.length && L[j].title !== t) j++;
-      const law = L[j]; if (!law) { j = 0; continue; }
-      j++;
-      if (law.items.length && law.items.every(it => it.st === "done") && chip.dataset.ch63 !== "1") { chip.textContent = "Carried out"; chip.dataset.ch63 = "1"; }
-    }
   }
 
   // CH52 gives each status tile an aria-label ("In force: 18") that omits the visible description, which axe reports as
