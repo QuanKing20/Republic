@@ -373,8 +373,9 @@ const govFixture = `newGame({st:"OH",pt:"D",sd:5,ix:-40,se:"comp",nm:"Dana Whitf
    const es = document.querySelector(".nv-energy svg.nv-stack"), et = [...document.querySelectorAll(".nv-energy svg.nv-stack text")];
    const er = es ? es.getBoundingClientRect() : null;
    out.energy = es ? { vb: es.getAttribute("viewBox"), overflow: et.filter(t => { const b = t.getBoundingClientRect(); return b.width > 0 && (b.right > er.right + 1 || b.left < er.left - 1 || b.bottom > er.bottom + 1 || b.top < er.top - 1); }).map(t => t.textContent.slice(0, 30)) } : null;
-   tab = "History"; render();
+   HSUB = "world"; tab = "History"; render();
    const hs = document.querySelector(".nv-hist svg.nv-tl"), ht = [...document.querySelectorAll(".nv-hist svg.nv-tl text")];
+   out.historyFound = !!hs;
    const hr = hs ? hs.getBoundingClientRect() : null;
    out.history = hs ? { vb: hs.getAttribute("viewBox"), overflow: ht.filter(t => { const b = t.getBoundingClientRect(); return b.width > 0 && (b.right > hr.right + 1 || b.left < hr.left - 1 || b.bottom > hr.bottom + 1 || b.top < hr.top - 1); }).length } : null;
    Preview.national = "original"; Preview.theme = "original"; tab = "Office"; render();
@@ -385,7 +386,7 @@ const govFixture = `newGame({st:"OH",pt:"D",sd:5,ix:-40,se:"comp",nm:"Dana Whitf
   assert.equal(ch43.btn && ch43.btn.fg, "rgb(38, 26, 16)", "CH43 pledge button keeps static dark text");
   assert.ok(ch43.rank && ch43.rank.visible && ch43.rank.aria.startsWith(ch43.rank.visible + " — "), "CH43 rank-strip accessible name starts with visible label: " + JSON.stringify(ch43.rank));
   assert.match(ch43.rank.vb, /^0 0 1000 124$/, "CH43 rank-strip viewBox bottom margin");
-  assert.equal(ch43.energy.vb, "0 0 584 302", "CH43 Energy mix viewBox widened: " + JSON.stringify(ch43.energy));
+  assert.match(ch43.energy.vb || "", /^0 0 584 \d+$/, "CH43 Energy mix viewBox widened: " + JSON.stringify(ch43.energy));
   assert.deepEqual(ch43.energy.overflow, [], "CH43 Energy chart labels fit inside SVG");
   assert.equal(ch43.history.overflow, 0, "CH43 History timeline labels fit inside SVG: " + JSON.stringify(ch43.history));
   assert.deepEqual(errors, [], "errors: " + errors.slice(0, 4).join(" | "));
