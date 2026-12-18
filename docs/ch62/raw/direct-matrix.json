@@ -1,0 +1,1658 @@
+{
+ "schema": "ch62-direct-matrix/1",
+ "at": "2026-12-18T16:42:24.889Z",
+ "runs": {
+  "opt/N60-1/node26": {
+   "runtime": "v26.14.0",
+   "browser": null,
+   "qEnd": 32,
+   "pass": true,
+   "summary": {
+    "q": 32,
+    "held": 1,
+    "age": 48,
+    "cash": 30,
+    "off": 0,
+    "run": "seat",
+    "en": {
+     "yr": 2034,
+     "k": "seat"
+    },
+    "obs": 0,
+    "elections": 4,
+    "won": 3,
+    "lost": 1,
+    "wonOffices": [
+     "seat",
+     "seat",
+     "seat"
+    ],
+    "lostOffices": [
+     "seat"
+    ],
+    "first": {
+     "State House": 1,
+     "Citizen": 23
+    },
+    "bills": {
+     "filed": 14,
+     "enacted": 0,
+     "died": 0,
+     "tried": 15
+    },
+    "funnelKeys": 4,
+    "errors": 0,
+    "errs": []
+   },
+   "traceHash": "b135582b33cead16396b407b928708e69988ee67b05ba5d0bc9ad57d267dc643",
+   "bytes": {
+    "maxPayload": 3189158,
+    "meanPayload": 2134565,
+    "maxEnvelope": 3531619,
+    "meanEnvelope": 2378127
+   },
+   "timings": {
+    "totalMs": 8567,
+    "stepsMs": 6593.3
+   },
+   "peakRssKb": 446284,
+   "at": "2026-12-18T16:41:01.882Z"
+  },
+  "opt/N60-1/node22": {
+   "runtime": "v22.24.0",
+   "browser": null,
+   "qEnd": 32,
+   "pass": true,
+   "summary": {
+    "q": 32,
+    "held": 1,
+    "age": 48,
+    "cash": 30,
+    "off": 0,
+    "run": "seat",
+    "en": {
+     "yr": 2034,
+     "k": "seat"
+    },
+    "obs": 0,
+    "elections": 4,
+    "won": 3,
+    "lost": 1,
+    "wonOffices": [
+     "seat",
+     "seat",
+     "seat"
+    ],
+    "lostOffices": [
+     "seat"
+    ],
+    "first": {
+     "State House": 1,
+     "Citizen": 23
+    },
+    "bills": {
+     "filed": 14,
+     "enacted": 0,
+     "died": 0,
+     "tried": 15
+    },
+    "funnelKeys": 4,
+    "errors": 0,
+    "errs": []
+   },
+   "traceHash": "b135582b33cead16396b407b928708e69988ee67b05ba5d0bc9ad57d267dc643",
+   "bytes": {
+    "maxPayload": 3189158,
+    "meanPayload": 2134565,
+    "maxEnvelope": 3531619,
+    "meanEnvelope": 2378127
+   },
+   "timings": {
+    "totalMs": 13348.8,
+    "stepsMs": 9047.2
+   },
+   "peakRssKb": 318108,
+   "at": "2026-12-18T16:41:15.421Z"
+  },
+  "opt/N60-1/chrome": {
+   "runtime": "v26.14.0",
+   "browser": "159.0.8154.6",
+   "qEnd": 32,
+   "pass": true,
+   "summary": {
+    "q": 32,
+    "held": 1,
+    "age": 48,
+    "cash": 30,
+    "off": 0,
+    "run": "seat",
+    "en": {
+     "yr": 2034,
+     "k": "seat"
+    },
+    "obs": 0,
+    "elections": 4,
+    "won": 3,
+    "lost": 1,
+    "wonOffices": [
+     "seat",
+     "seat",
+     "seat"
+    ],
+    "lostOffices": [
+     "seat"
+    ],
+    "first": {
+     "State House": 1,
+     "Citizen": 23
+    },
+    "bills": {
+     "filed": 14,
+     "enacted": 0,
+     "died": 0,
+     "tried": 15
+    },
+    "funnelKeys": 4,
+    "errors": 0,
+    "errs": []
+   },
+   "traceHash": "b135582b33cead16396b407b928708e69988ee67b05ba5d0bc9ad57d267dc643",
+   "bytes": {
+    "maxPayload": 3189158,
+    "meanPayload": 2134565,
+    "maxEnvelope": 3531619,
+    "meanEnvelope": 2378127
+   },
+   "timings": {
+    "totalMs": 11007.1,
+    "stepsMs": 3108.3
+   },
+   "peakRssKb": null,
+   "at": "2026-12-18T16:41:27.563Z"
+  },
+  "opt/N60-2/node26": {
+   "runtime": "v26.14.0",
+   "browser": null,
+   "qEnd": 32,
+   "pass": true,
+   "summary": {
+    "q": 32,
+    "held": 1,
+    "age": 53,
+    "cash": 35,
+    "off": 0,
+    "run": "seat",
+    "en": {
+     "yr": 2034,
+     "k": "seat"
+    },
+    "obs": 0,
+    "elections": 4,
+    "won": 4,
+    "lost": 0,
+    "wonOffices": [
+     "seat",
+     "seat",
+     "seat",
+     "seat"
+    ],
+    "lostOffices": [],
+    "first": {
+     "State House": 1
+    },
+    "bills": {
+     "filed": 7,
+     "enacted": 0,
+     "died": 0,
+     "tried": 7
+    },
+    "funnelKeys": 3,
+    "errors": 0,
+    "errs": []
+   },
+   "traceHash": "c414664b90c72621db8279c4b912fac751258ac53a5a40b51a34a766f3c835c0",
+   "bytes": {
+    "maxPayload": 2993952,
+    "meanPayload": 2004877,
+    "maxEnvelope": 3318701,
+    "meanEnvelope": 2231638
+   },
+   "timings": {
+    "totalMs": 6808.3,
+    "stepsMs": 5012.5
+   },
+   "peakRssKb": 380360,
+   "at": "2026-12-18T16:41:34.666Z"
+  },
+  "opt/N60-2/node22": {
+   "runtime": "v22.24.0",
+   "browser": null,
+   "qEnd": 32,
+   "pass": true,
+   "summary": {
+    "q": 32,
+    "held": 1,
+    "age": 53,
+    "cash": 35,
+    "off": 0,
+    "run": "seat",
+    "en": {
+     "yr": 2034,
+     "k": "seat"
+    },
+    "obs": 0,
+    "elections": 4,
+    "won": 4,
+    "lost": 0,
+    "wonOffices": [
+     "seat",
+     "seat",
+     "seat",
+     "seat"
+    ],
+    "lostOffices": [],
+    "first": {
+     "State House": 1
+    },
+    "bills": {
+     "filed": 7,
+     "enacted": 0,
+     "died": 0,
+     "tried": 7
+    },
+    "funnelKeys": 3,
+    "errors": 0,
+    "errs": []
+   },
+   "traceHash": "c414664b90c72621db8279c4b912fac751258ac53a5a40b51a34a766f3c835c0",
+   "bytes": {
+    "maxPayload": 2993952,
+    "meanPayload": 2004877,
+    "maxEnvelope": 3318701,
+    "meanEnvelope": 2231638
+   },
+   "timings": {
+    "totalMs": 10430.3,
+    "stepsMs": 7671.7
+   },
+   "peakRssKb": 299192,
+   "at": "2026-12-18T16:41:45.311Z"
+  },
+  "opt/N60-2/chrome": {
+   "runtime": "v26.14.0",
+   "browser": "159.0.8154.6",
+   "qEnd": 32,
+   "pass": true,
+   "summary": {
+    "q": 32,
+    "held": 1,
+    "age": 53,
+    "cash": 35,
+    "off": 0,
+    "run": "seat",
+    "en": {
+     "yr": 2034,
+     "k": "seat"
+    },
+    "obs": 0,
+    "elections": 4,
+    "won": 4,
+    "lost": 0,
+    "wonOffices": [
+     "seat",
+     "seat",
+     "seat",
+     "seat"
+    ],
+    "lostOffices": [],
+    "first": {
+     "State House": 1
+    },
+    "bills": {
+     "filed": 7,
+     "enacted": 0,
+     "died": 0,
+     "tried": 7
+    },
+    "funnelKeys": 3,
+    "errors": 0,
+    "errs": []
+   },
+   "traceHash": "c414664b90c72621db8279c4b912fac751258ac53a5a40b51a34a766f3c835c0",
+   "bytes": {
+    "maxPayload": 2993952,
+    "meanPayload": 2004877,
+    "maxEnvelope": 3318701,
+    "meanEnvelope": 2231638
+   },
+   "timings": {
+    "totalMs": 9793.7,
+    "stepsMs": 2531.8
+   },
+   "peakRssKb": null,
+   "at": "2026-12-18T16:41:55.911Z"
+  },
+  "opt/N60-3/node26": {
+   "runtime": "v26.14.0",
+   "browser": null,
+   "qEnd": 32,
+   "pass": true,
+   "summary": {
+    "q": 32,
+    "held": 0,
+    "age": 42,
+    "cash": 13,
+    "off": -1,
+    "run": "seat",
+    "en": {
+     "yr": 2034,
+     "k": "ush"
+    },
+    "obs": 0,
+    "elections": 2,
+    "won": 0,
+    "lost": 2,
+    "wonOffices": [],
+    "lostOffices": [
+     "ush",
+     "ush"
+    ],
+    "first": {
+     "State House": 1,
+     "Citizen": 7
+    },
+    "bills": {
+     "filed": 5,
+     "enacted": 0,
+     "died": 0,
+     "tried": 5
+    },
+    "funnelKeys": 4,
+    "errors": 0,
+    "errs": []
+   },
+   "traceHash": "4ec7e2d8d0ac0ff3d3c138c52923e1b1c2d143707643a24c4874d2f3d9d4a539",
+   "bytes": {
+    "maxPayload": 2945243,
+    "meanPayload": 2001580,
+    "maxEnvelope": 3248829,
+    "meanEnvelope": 2220647
+   },
+   "timings": {
+    "totalMs": 6401.1,
+    "stepsMs": 4672.9
+   },
+   "peakRssKb": 389132,
+   "at": "2026-12-18T16:42:02.570Z"
+  },
+  "opt/N60-3/node22": {
+   "runtime": "v22.24.0",
+   "browser": null,
+   "qEnd": 32,
+   "pass": true,
+   "summary": {
+    "q": 32,
+    "held": 0,
+    "age": 42,
+    "cash": 13,
+    "off": -1,
+    "run": "seat",
+    "en": {
+     "yr": 2034,
+     "k": "ush"
+    },
+    "obs": 0,
+    "elections": 2,
+    "won": 0,
+    "lost": 2,
+    "wonOffices": [],
+    "lostOffices": [
+     "ush",
+     "ush"
+    ],
+    "first": {
+     "State House": 1,
+     "Citizen": 7
+    },
+    "bills": {
+     "filed": 5,
+     "enacted": 0,
+     "died": 0,
+     "tried": 5
+    },
+    "funnelKeys": 4,
+    "errors": 0,
+    "errs": []
+   },
+   "traceHash": "4ec7e2d8d0ac0ff3d3c138c52923e1b1c2d143707643a24c4874d2f3d9d4a539",
+   "bytes": {
+    "maxPayload": 2945243,
+    "meanPayload": 2001580,
+    "maxEnvelope": 3248829,
+    "meanEnvelope": 2220647
+   },
+   "timings": {
+    "totalMs": 9977.3,
+    "stepsMs": 7227.1
+   },
+   "peakRssKb": 320308,
+   "at": "2026-12-18T16:42:12.722Z"
+  },
+  "opt/N60-3/chrome": {
+   "runtime": "v26.14.0",
+   "browser": "159.0.8154.6",
+   "qEnd": 32,
+   "pass": true,
+   "summary": {
+    "q": 32,
+    "held": 0,
+    "age": 42,
+    "cash": 13,
+    "off": -1,
+    "run": "seat",
+    "en": {
+     "yr": 2034,
+     "k": "ush"
+    },
+    "obs": 0,
+    "elections": 2,
+    "won": 0,
+    "lost": 2,
+    "wonOffices": [],
+    "lostOffices": [
+     "ush",
+     "ush"
+    ],
+    "first": {
+     "State House": 1,
+     "Citizen": 7
+    },
+    "bills": {
+     "filed": 5,
+     "enacted": 0,
+     "died": 0,
+     "tried": 5
+    },
+    "funnelKeys": 4,
+    "errors": 0,
+    "errs": []
+   },
+   "traceHash": "4ec7e2d8d0ac0ff3d3c138c52923e1b1c2d143707643a24c4874d2f3d9d4a539",
+   "bytes": {
+    "maxPayload": 2945243,
+    "meanPayload": 2001580,
+    "maxEnvelope": 3248829,
+    "meanEnvelope": 2220647
+   },
+   "timings": {
+    "totalMs": 8292.1,
+    "stepsMs": 1891.4
+   },
+   "peakRssKb": null,
+   "at": "2026-12-18T16:42:33.847Z"
+  },
+  "opt/N60-4/node26": {
+   "runtime": "v26.14.0",
+   "browser": null,
+   "qEnd": 32,
+   "pass": true,
+   "summary": {
+    "q": 32,
+    "held": 0,
+    "age": 49,
+    "cash": 23,
+    "off": -1,
+    "run": "seat",
+    "en": {
+     "yr": 2034,
+     "k": "ush"
+    },
+    "obs": 0,
+    "elections": 4,
+    "won": 3,
+    "lost": 1,
+    "wonOffices": [
+     "seat",
+     "seat",
+     "seat"
+    ],
+    "lostOffices": [
+     "ush"
+    ],
+    "first": {
+     "State House": 1,
+     "Citizen": 31
+    },
+    "bills": {
+     "filed": 11,
+     "enacted": 0,
+     "died": 0,
+     "tried": 11
+    },
+    "funnelKeys": 4,
+    "errors": 0,
+    "errs": []
+   },
+   "traceHash": "58f7172cc905bf635760eb18ea7e7d4136d3d1c0d4e95e3b6444b2ea6903011e",
+   "bytes": {
+    "maxPayload": 2946119,
+    "meanPayload": 1994361,
+    "maxEnvelope": 3268969,
+    "meanEnvelope": 2222227
+   },
+   "timings": {
+    "totalMs": 6970.2,
+    "stepsMs": 5376.5
+   },
+   "peakRssKb": 411584,
+   "at": "2026-12-18T16:42:41.090Z"
+  },
+  "opt/N60-4/node22": {
+   "runtime": "v22.24.0",
+   "browser": null,
+   "qEnd": 32,
+   "pass": true,
+   "summary": {
+    "q": 32,
+    "held": 0,
+    "age": 49,
+    "cash": 23,
+    "off": -1,
+    "run": "seat",
+    "en": {
+     "yr": 2034,
+     "k": "ush"
+    },
+    "obs": 0,
+    "elections": 4,
+    "won": 3,
+    "lost": 1,
+    "wonOffices": [
+     "seat",
+     "seat",
+     "seat"
+    ],
+    "lostOffices": [
+     "ush"
+    ],
+    "first": {
+     "State House": 1,
+     "Citizen": 31
+    },
+    "bills": {
+     "filed": 11,
+     "enacted": 0,
+     "died": 0,
+     "tried": 11
+    },
+    "funnelKeys": 4,
+    "errors": 0,
+    "errs": []
+   },
+   "traceHash": "58f7172cc905bf635760eb18ea7e7d4136d3d1c0d4e95e3b6444b2ea6903011e",
+   "bytes": {
+    "maxPayload": 2946119,
+    "meanPayload": 1994361,
+    "maxEnvelope": 3268969,
+    "meanEnvelope": 2222227
+   },
+   "timings": {
+    "totalMs": 11067.9,
+    "stepsMs": 8116.2
+   },
+   "peakRssKb": 319944,
+   "at": "2026-12-18T16:42:52.338Z"
+  },
+  "opt/N60-4/chrome": {
+   "runtime": "v26.14.0",
+   "browser": "159.0.8154.6",
+   "qEnd": 32,
+   "pass": true,
+   "summary": {
+    "q": 32,
+    "held": 0,
+    "age": 49,
+    "cash": 23,
+    "off": -1,
+    "run": "seat",
+    "en": {
+     "yr": 2034,
+     "k": "ush"
+    },
+    "obs": 0,
+    "elections": 4,
+    "won": 3,
+    "lost": 1,
+    "wonOffices": [
+     "seat",
+     "seat",
+     "seat"
+    ],
+    "lostOffices": [
+     "ush"
+    ],
+    "first": {
+     "State House": 1,
+     "Citizen": 31
+    },
+    "bills": {
+     "filed": 11,
+     "enacted": 0,
+     "died": 0,
+     "tried": 11
+    },
+    "funnelKeys": 4,
+    "errors": 0,
+    "errs": []
+   },
+   "traceHash": "58f7172cc905bf635760eb18ea7e7d4136d3d1c0d4e95e3b6444b2ea6903011e",
+   "bytes": {
+    "maxPayload": 2946119,
+    "meanPayload": 1994361,
+    "maxEnvelope": 3268969,
+    "meanEnvelope": 2222227
+   },
+   "timings": {
+    "totalMs": 10435.3,
+    "stepsMs": 2848.9
+   },
+   "peakRssKb": null,
+   "at": "2026-12-18T16:43:03.527Z"
+  },
+  "opt/P62-1/node26": {
+   "runtime": "v26.14.0",
+   "browser": null,
+   "qEnd": 32,
+   "pass": true,
+   "summary": {
+    "q": 32,
+    "held": 1,
+    "age": 46,
+    "cash": 0,
+    "off": 0,
+    "run": "seat",
+    "en": {
+     "yr": 2034,
+     "k": "seat"
+    },
+    "obs": 0,
+    "elections": 4,
+    "won": 3,
+    "lost": 1,
+    "wonOffices": [
+     "seat",
+     "seat",
+     "seat"
+    ],
+    "lostOffices": [
+     "ush"
+    ],
+    "first": {
+     "State House": 1,
+     "Citizen": 23
+    },
+    "bills": {
+     "filed": 7,
+     "enacted": 0,
+     "died": 0,
+     "tried": 8
+    },
+    "funnelKeys": 4,
+    "errors": 0,
+    "errs": []
+   },
+   "traceHash": "2a7718cd8801e2cf22672828d44cf3ae2295e0641788823bbde828506873456b",
+   "bytes": {
+    "maxPayload": 3106526,
+    "meanPayload": 2079425,
+    "maxEnvelope": 3442548,
+    "meanEnvelope": 2316568
+   },
+   "timings": {
+    "totalMs": 6841,
+    "stepsMs": 5132.1
+   },
+   "peakRssKb": 393836,
+   "at": "2026-12-18T16:43:21.288Z"
+  },
+  "opt/P62-1/node22": {
+   "runtime": "v22.24.0",
+   "browser": null,
+   "qEnd": 32,
+   "pass": true,
+   "summary": {
+    "q": 32,
+    "held": 1,
+    "age": 46,
+    "cash": 0,
+    "off": 0,
+    "run": "seat",
+    "en": {
+     "yr": 2034,
+     "k": "seat"
+    },
+    "obs": 0,
+    "elections": 4,
+    "won": 3,
+    "lost": 1,
+    "wonOffices": [
+     "seat",
+     "seat",
+     "seat"
+    ],
+    "lostOffices": [
+     "ush"
+    ],
+    "first": {
+     "State House": 1,
+     "Citizen": 23
+    },
+    "bills": {
+     "filed": 7,
+     "enacted": 0,
+     "died": 0,
+     "tried": 8
+    },
+    "funnelKeys": 4,
+    "errors": 0,
+    "errs": []
+   },
+   "traceHash": "2a7718cd8801e2cf22672828d44cf3ae2295e0641788823bbde828506873456b",
+   "bytes": {
+    "maxPayload": 3106526,
+    "meanPayload": 2079425,
+    "maxEnvelope": 3442548,
+    "meanEnvelope": 2316568
+   },
+   "timings": {
+    "totalMs": 10186.8,
+    "stepsMs": 7165.9
+   },
+   "peakRssKb": 308584,
+   "at": "2026-12-18T16:43:50.097Z"
+  },
+  "opt/P62-1/chrome": {
+   "runtime": "v26.14.0",
+   "browser": "159.0.8154.6",
+   "qEnd": 32,
+   "pass": true,
+   "summary": {
+    "q": 32,
+    "held": 1,
+    "age": 46,
+    "cash": 0,
+    "off": 0,
+    "run": "seat",
+    "en": {
+     "yr": 2034,
+     "k": "seat"
+    },
+    "obs": 0,
+    "elections": 4,
+    "won": 3,
+    "lost": 1,
+    "wonOffices": [
+     "seat",
+     "seat",
+     "seat"
+    ],
+    "lostOffices": [
+     "ush"
+    ],
+    "first": {
+     "State House": 1,
+     "Citizen": 23
+    },
+    "bills": {
+     "filed": 7,
+     "enacted": 0,
+     "died": 0,
+     "tried": 8
+    },
+    "funnelKeys": 4,
+    "errors": 0,
+    "errs": []
+   },
+   "traceHash": "2a7718cd8801e2cf22672828d44cf3ae2295e0641788823bbde828506873456b",
+   "bytes": {
+    "maxPayload": 3106526,
+    "meanPayload": 2079425,
+    "maxEnvelope": 3442548,
+    "meanEnvelope": 2316568
+   },
+   "timings": {
+    "totalMs": 10108.3,
+    "stepsMs": 2657
+   },
+   "peakRssKb": null,
+   "at": "2026-12-18T16:44:12.246Z"
+  },
+  "opt/P62-2/node26": {
+   "runtime": "v26.14.0",
+   "browser": null,
+   "qEnd": 32,
+   "pass": true,
+   "summary": {
+    "q": 32,
+    "held": 1,
+    "age": 49,
+    "cash": 36,
+    "off": 0,
+    "run": "seat",
+    "en": {
+     "yr": 2034,
+     "k": "seat"
+    },
+    "obs": 0,
+    "elections": 4,
+    "won": 4,
+    "lost": 0,
+    "wonOffices": [
+     "seat",
+     "seat",
+     "seat",
+     "seat"
+    ],
+    "lostOffices": [],
+    "first": {
+     "State House": 1
+    },
+    "bills": {
+     "filed": 16,
+     "enacted": 0,
+     "died": 0,
+     "tried": 16
+    },
+    "funnelKeys": 3,
+    "errors": 0,
+    "errs": []
+   },
+   "traceHash": "2c25324de8d426117f060a95a8f518b421be8b710e1bb885f8b3fe02e3f6e4f2",
+   "bytes": {
+    "maxPayload": 2953351,
+    "meanPayload": 1986996,
+    "maxEnvelope": 3276006,
+    "meanEnvelope": 2212323
+   },
+   "timings": {
+    "totalMs": 6220.7,
+    "stepsMs": 4572.4
+   },
+   "peakRssKb": 398916,
+   "at": "2026-12-18T16:44:28.884Z"
+  },
+  "opt/P62-2/node22": {
+   "runtime": "v22.24.0",
+   "browser": null,
+   "qEnd": 32,
+   "pass": true,
+   "summary": {
+    "q": 32,
+    "held": 1,
+    "age": 49,
+    "cash": 36,
+    "off": 0,
+    "run": "seat",
+    "en": {
+     "yr": 2034,
+     "k": "seat"
+    },
+    "obs": 0,
+    "elections": 4,
+    "won": 4,
+    "lost": 0,
+    "wonOffices": [
+     "seat",
+     "seat",
+     "seat",
+     "seat"
+    ],
+    "lostOffices": [],
+    "first": {
+     "State House": 1
+    },
+    "bills": {
+     "filed": 16,
+     "enacted": 0,
+     "died": 0,
+     "tried": 16
+    },
+    "funnelKeys": 3,
+    "errors": 0,
+    "errs": []
+   },
+   "traceHash": "2c25324de8d426117f060a95a8f518b421be8b710e1bb885f8b3fe02e3f6e4f2",
+   "bytes": {
+    "maxPayload": 2953351,
+    "meanPayload": 1986996,
+    "maxEnvelope": 3276006,
+    "meanEnvelope": 2212323
+   },
+   "timings": {
+    "totalMs": 9971.8,
+    "stepsMs": 7220.3
+   },
+   "peakRssKb": 309768,
+   "at": "2026-12-18T16:44:54.858Z"
+  },
+  "opt/P62-2/chrome": {
+   "runtime": "v26.14.0",
+   "browser": "159.0.8154.6",
+   "qEnd": 32,
+   "pass": true,
+   "summary": {
+    "q": 32,
+    "held": 1,
+    "age": 49,
+    "cash": 36,
+    "off": 0,
+    "run": "seat",
+    "en": {
+     "yr": 2034,
+     "k": "seat"
+    },
+    "obs": 0,
+    "elections": 4,
+    "won": 4,
+    "lost": 0,
+    "wonOffices": [
+     "seat",
+     "seat",
+     "seat",
+     "seat"
+    ],
+    "lostOffices": [],
+    "first": {
+     "State House": 1
+    },
+    "bills": {
+     "filed": 16,
+     "enacted": 0,
+     "died": 0,
+     "tried": 16
+    },
+    "funnelKeys": 3,
+    "errors": 0,
+    "errs": []
+   },
+   "traceHash": "2c25324de8d426117f060a95a8f518b421be8b710e1bb885f8b3fe02e3f6e4f2",
+   "bytes": {
+    "maxPayload": 2953351,
+    "meanPayload": 1986996,
+    "maxEnvelope": 3276006,
+    "meanEnvelope": 2212323
+   },
+   "timings": {
+    "totalMs": 8474,
+    "stepsMs": 2249.7
+   },
+   "peakRssKb": null,
+   "at": "2026-12-18T16:45:14.342Z"
+  }
+ },
+ "comparisons": {
+  "N60-1/node26": {
+   "arm": "opt",
+   "ref": "ct-ch60-raw",
+   "refSource": "docs/ch60/raw/direct/ct/N60-1/node26-direct.json",
+   "exact": true,
+   "diffCount": 0,
+   "diffs": [],
+   "summaryDiffs": [],
+   "traceHashA": "b135582b33cead16396b407b928708e69988ee67b05ba5d0bc9ad57d267dc643",
+   "traceHashB": "aa1a589ba3d3af25587ece241e8d0095e0bb4dea0465e1cbf23d9e31f17310ce"
+  },
+  "N60-1/node22": {
+   "arm": "opt",
+   "ref": "ct-ch60-raw",
+   "refSource": "docs/ch60/raw/direct/ct/N60-1/node22-direct.json",
+   "exact": true,
+   "diffCount": 0,
+   "diffs": [],
+   "summaryDiffs": [],
+   "traceHashA": "b135582b33cead16396b407b928708e69988ee67b05ba5d0bc9ad57d267dc643",
+   "traceHashB": "aa1a589ba3d3af25587ece241e8d0095e0bb4dea0465e1cbf23d9e31f17310ce"
+  },
+  "N60-1/chrome": {
+   "arm": "opt",
+   "ref": "ct-ch60-raw",
+   "refSource": "docs/ch60/raw/direct/ct/N60-1/chrome-direct.json",
+   "exact": true,
+   "diffCount": 0,
+   "diffs": [],
+   "summaryDiffs": [],
+   "traceHashA": "b135582b33cead16396b407b928708e69988ee67b05ba5d0bc9ad57d267dc643",
+   "traceHashB": "aa1a589ba3d3af25587ece241e8d0095e0bb4dea0465e1cbf23d9e31f17310ce"
+  },
+  "N60-1/opt-node26-vs-node22": {
+   "arm": "opt",
+   "ref": "opt-node26",
+   "exact": true,
+   "diffCount": 0,
+   "diffs": [],
+   "summaryDiffs": [],
+   "traceHashA": "b135582b33cead16396b407b928708e69988ee67b05ba5d0bc9ad57d267dc643",
+   "traceHashB": "b135582b33cead16396b407b928708e69988ee67b05ba5d0bc9ad57d267dc643"
+  },
+  "N60-1/opt-node26-vs-chrome": {
+   "arm": "opt",
+   "ref": "opt-node26",
+   "exact": true,
+   "diffCount": 0,
+   "diffs": [],
+   "summaryDiffs": [],
+   "traceHashA": "b135582b33cead16396b407b928708e69988ee67b05ba5d0bc9ad57d267dc643",
+   "traceHashB": "b135582b33cead16396b407b928708e69988ee67b05ba5d0bc9ad57d267dc643"
+  },
+  "N60-2/node26": {
+   "arm": "opt",
+   "ref": "ct-ch60-raw",
+   "refSource": "docs/ch60/raw/direct/ct/N60-2/node26-direct.json",
+   "exact": true,
+   "diffCount": 0,
+   "diffs": [],
+   "summaryDiffs": [],
+   "traceHashA": "c414664b90c72621db8279c4b912fac751258ac53a5a40b51a34a766f3c835c0",
+   "traceHashB": "286c82e96f543f762ed9ccddebfa72e8bc6d0db25772d02cda1caedea89835d2"
+  },
+  "N60-2/node22": {
+   "arm": "opt",
+   "ref": "ct-ch60-raw",
+   "refSource": "docs/ch60/raw/direct/ct/N60-2/node22-direct.json",
+   "exact": true,
+   "diffCount": 0,
+   "diffs": [],
+   "summaryDiffs": [],
+   "traceHashA": "c414664b90c72621db8279c4b912fac751258ac53a5a40b51a34a766f3c835c0",
+   "traceHashB": "286c82e96f543f762ed9ccddebfa72e8bc6d0db25772d02cda1caedea89835d2"
+  },
+  "N60-2/chrome": {
+   "arm": "opt",
+   "ref": "ct-ch60-raw",
+   "refSource": "docs/ch60/raw/direct/ct/N60-2/chrome-direct.json",
+   "exact": true,
+   "diffCount": 0,
+   "diffs": [],
+   "summaryDiffs": [],
+   "traceHashA": "c414664b90c72621db8279c4b912fac751258ac53a5a40b51a34a766f3c835c0",
+   "traceHashB": "286c82e96f543f762ed9ccddebfa72e8bc6d0db25772d02cda1caedea89835d2"
+  },
+  "N60-2/opt-node26-vs-node22": {
+   "arm": "opt",
+   "ref": "opt-node26",
+   "exact": true,
+   "diffCount": 0,
+   "diffs": [],
+   "summaryDiffs": [],
+   "traceHashA": "c414664b90c72621db8279c4b912fac751258ac53a5a40b51a34a766f3c835c0",
+   "traceHashB": "c414664b90c72621db8279c4b912fac751258ac53a5a40b51a34a766f3c835c0"
+  },
+  "N60-2/opt-node26-vs-chrome": {
+   "arm": "opt",
+   "ref": "opt-node26",
+   "exact": true,
+   "diffCount": 0,
+   "diffs": [],
+   "summaryDiffs": [],
+   "traceHashA": "c414664b90c72621db8279c4b912fac751258ac53a5a40b51a34a766f3c835c0",
+   "traceHashB": "c414664b90c72621db8279c4b912fac751258ac53a5a40b51a34a766f3c835c0"
+  },
+  "N60-3/node26": {
+   "arm": "opt",
+   "ref": "ct-ch60-raw",
+   "refSource": "docs/ch60/raw/direct/ct/N60-3/node26-direct.json",
+   "exact": true,
+   "diffCount": 0,
+   "diffs": [],
+   "summaryDiffs": [],
+   "traceHashA": "4ec7e2d8d0ac0ff3d3c138c52923e1b1c2d143707643a24c4874d2f3d9d4a539",
+   "traceHashB": "c88ca9f62ed84844162e11a9c6720a1606ad9bd1c038e70f5e1ea63ef3cee61a"
+  },
+  "N60-3/node22": {
+   "arm": "opt",
+   "ref": "ct-ch60-raw",
+   "refSource": "docs/ch60/raw/direct/ct/N60-3/node22-direct.json",
+   "exact": true,
+   "diffCount": 0,
+   "diffs": [],
+   "summaryDiffs": [],
+   "traceHashA": "4ec7e2d8d0ac0ff3d3c138c52923e1b1c2d143707643a24c4874d2f3d9d4a539",
+   "traceHashB": "c88ca9f62ed84844162e11a9c6720a1606ad9bd1c038e70f5e1ea63ef3cee61a"
+  },
+  "N60-3/chrome": {
+   "arm": "opt",
+   "ref": "ct-ch60-raw",
+   "refSource": "docs/ch60/raw/direct/ct/N60-3/chrome-direct.json",
+   "exact": true,
+   "diffCount": 0,
+   "diffs": [],
+   "summaryDiffs": [],
+   "traceHashA": "4ec7e2d8d0ac0ff3d3c138c52923e1b1c2d143707643a24c4874d2f3d9d4a539",
+   "traceHashB": "c88ca9f62ed84844162e11a9c6720a1606ad9bd1c038e70f5e1ea63ef3cee61a"
+  },
+  "N60-3/opt-node26-vs-node22": {
+   "arm": "opt",
+   "ref": "opt-node26",
+   "exact": true,
+   "diffCount": 0,
+   "diffs": [],
+   "summaryDiffs": [],
+   "traceHashA": "4ec7e2d8d0ac0ff3d3c138c52923e1b1c2d143707643a24c4874d2f3d9d4a539",
+   "traceHashB": "4ec7e2d8d0ac0ff3d3c138c52923e1b1c2d143707643a24c4874d2f3d9d4a539"
+  },
+  "N60-3/opt-node26-vs-chrome": {
+   "arm": "opt",
+   "ref": "opt-node26",
+   "exact": true,
+   "diffCount": 0,
+   "diffs": [],
+   "summaryDiffs": [],
+   "traceHashA": "4ec7e2d8d0ac0ff3d3c138c52923e1b1c2d143707643a24c4874d2f3d9d4a539",
+   "traceHashB": "4ec7e2d8d0ac0ff3d3c138c52923e1b1c2d143707643a24c4874d2f3d9d4a539"
+  },
+  "N60-4/node26": {
+   "arm": "opt",
+   "ref": "ct-ch60-raw",
+   "refSource": "docs/ch60/raw/direct/ct/N60-4/node26-direct.json",
+   "exact": true,
+   "diffCount": 0,
+   "diffs": [],
+   "summaryDiffs": [],
+   "traceHashA": "58f7172cc905bf635760eb18ea7e7d4136d3d1c0d4e95e3b6444b2ea6903011e",
+   "traceHashB": "5f097c14cc288f991e514a8c006d6a0401bc6e844cedf01afdf6aafd4a8b4bc1"
+  },
+  "N60-4/node22": {
+   "arm": "opt",
+   "ref": "ct-ch60-raw",
+   "refSource": "docs/ch60/raw/direct/ct/N60-4/node22-direct.json",
+   "exact": true,
+   "diffCount": 0,
+   "diffs": [],
+   "summaryDiffs": [],
+   "traceHashA": "58f7172cc905bf635760eb18ea7e7d4136d3d1c0d4e95e3b6444b2ea6903011e",
+   "traceHashB": "5f097c14cc288f991e514a8c006d6a0401bc6e844cedf01afdf6aafd4a8b4bc1"
+  },
+  "N60-4/chrome": {
+   "arm": "opt",
+   "ref": "ct-ch60-raw",
+   "refSource": "docs/ch60/raw/direct/ct/N60-4/chrome-direct.json",
+   "exact": true,
+   "diffCount": 0,
+   "diffs": [],
+   "summaryDiffs": [],
+   "traceHashA": "58f7172cc905bf635760eb18ea7e7d4136d3d1c0d4e95e3b6444b2ea6903011e",
+   "traceHashB": "5f097c14cc288f991e514a8c006d6a0401bc6e844cedf01afdf6aafd4a8b4bc1"
+  },
+  "N60-4/opt-node26-vs-node22": {
+   "arm": "opt",
+   "ref": "opt-node26",
+   "exact": true,
+   "diffCount": 0,
+   "diffs": [],
+   "summaryDiffs": [],
+   "traceHashA": "58f7172cc905bf635760eb18ea7e7d4136d3d1c0d4e95e3b6444b2ea6903011e",
+   "traceHashB": "58f7172cc905bf635760eb18ea7e7d4136d3d1c0d4e95e3b6444b2ea6903011e"
+  },
+  "N60-4/opt-node26-vs-chrome": {
+   "arm": "opt",
+   "ref": "opt-node26",
+   "exact": true,
+   "diffCount": 0,
+   "diffs": [],
+   "summaryDiffs": [],
+   "traceHashA": "58f7172cc905bf635760eb18ea7e7d4136d3d1c0d4e95e3b6444b2ea6903011e",
+   "traceHashB": "58f7172cc905bf635760eb18ea7e7d4136d3d1c0d4e95e3b6444b2ea6903011e"
+  },
+  "P62-1/node26": {
+   "arm": "opt",
+   "ref": "ct-fresh",
+   "refSource": "docs/ch62/raw/direct/ct/P62-1/node26-direct.json",
+   "exact": true,
+   "diffCount": 0,
+   "diffs": [],
+   "summaryDiffs": [],
+   "traceHashA": "2a7718cd8801e2cf22672828d44cf3ae2295e0641788823bbde828506873456b",
+   "traceHashB": "cae0f2eff5c7fe341cf06673a91a470009c5b70da9eb52b36dfe590f2da2e777"
+  },
+  "P62-1/node22": {
+   "arm": "opt",
+   "ref": "ct-fresh",
+   "refSource": "docs/ch62/raw/direct/ct/P62-1/node22-direct.json",
+   "exact": true,
+   "diffCount": 0,
+   "diffs": [],
+   "summaryDiffs": [],
+   "traceHashA": "2a7718cd8801e2cf22672828d44cf3ae2295e0641788823bbde828506873456b",
+   "traceHashB": "cae0f2eff5c7fe341cf06673a91a470009c5b70da9eb52b36dfe590f2da2e777"
+  },
+  "P62-1/chrome": {
+   "arm": "opt",
+   "ref": "ct-fresh",
+   "refSource": "docs/ch62/raw/direct/ct/P62-1/chrome-direct.json",
+   "exact": true,
+   "diffCount": 0,
+   "diffs": [],
+   "summaryDiffs": [],
+   "traceHashA": "2a7718cd8801e2cf22672828d44cf3ae2295e0641788823bbde828506873456b",
+   "traceHashB": "cae0f2eff5c7fe341cf06673a91a470009c5b70da9eb52b36dfe590f2da2e777"
+  },
+  "P62-1/opt-node26-vs-node22": {
+   "arm": "opt",
+   "ref": "opt-node26",
+   "exact": true,
+   "diffCount": 0,
+   "diffs": [],
+   "summaryDiffs": [],
+   "traceHashA": "2a7718cd8801e2cf22672828d44cf3ae2295e0641788823bbde828506873456b",
+   "traceHashB": "2a7718cd8801e2cf22672828d44cf3ae2295e0641788823bbde828506873456b"
+  },
+  "P62-1/opt-node26-vs-chrome": {
+   "arm": "opt",
+   "ref": "opt-node26",
+   "exact": true,
+   "diffCount": 0,
+   "diffs": [],
+   "summaryDiffs": [],
+   "traceHashA": "2a7718cd8801e2cf22672828d44cf3ae2295e0641788823bbde828506873456b",
+   "traceHashB": "2a7718cd8801e2cf22672828d44cf3ae2295e0641788823bbde828506873456b"
+  },
+  "P62-2/node26": {
+   "arm": "opt",
+   "ref": "ct-fresh",
+   "refSource": "docs/ch62/raw/direct/ct/P62-2/node26-direct.json",
+   "exact": true,
+   "diffCount": 0,
+   "diffs": [],
+   "summaryDiffs": [],
+   "traceHashA": "2c25324de8d426117f060a95a8f518b421be8b710e1bb885f8b3fe02e3f6e4f2",
+   "traceHashB": "7ff3394a7a0a321003958cdbcd03ba6e872aa7a00deb853c5c22184a0c111745"
+  },
+  "P62-2/node22": {
+   "arm": "opt",
+   "ref": "ct-fresh",
+   "refSource": "docs/ch62/raw/direct/ct/P62-2/node22-direct.json",
+   "exact": true,
+   "diffCount": 0,
+   "diffs": [],
+   "summaryDiffs": [],
+   "traceHashA": "2c25324de8d426117f060a95a8f518b421be8b710e1bb885f8b3fe02e3f6e4f2",
+   "traceHashB": "7ff3394a7a0a321003958cdbcd03ba6e872aa7a00deb853c5c22184a0c111745"
+  },
+  "P62-2/chrome": {
+   "arm": "opt",
+   "ref": "ct-fresh",
+   "refSource": "docs/ch62/raw/direct/ct/P62-2/chrome-direct.json",
+   "exact": true,
+   "diffCount": 0,
+   "diffs": [],
+   "summaryDiffs": [],
+   "traceHashA": "2c25324de8d426117f060a95a8f518b421be8b710e1bb885f8b3fe02e3f6e4f2",
+   "traceHashB": "7ff3394a7a0a321003958cdbcd03ba6e872aa7a00deb853c5c22184a0c111745"
+  },
+  "P62-2/opt-node26-vs-node22": {
+   "arm": "opt",
+   "ref": "opt-node26",
+   "exact": true,
+   "diffCount": 0,
+   "diffs": [],
+   "summaryDiffs": [],
+   "traceHashA": "2c25324de8d426117f060a95a8f518b421be8b710e1bb885f8b3fe02e3f6e4f2",
+   "traceHashB": "2c25324de8d426117f060a95a8f518b421be8b710e1bb885f8b3fe02e3f6e4f2"
+  },
+  "P62-2/opt-node26-vs-chrome": {
+   "arm": "opt",
+   "ref": "opt-node26",
+   "exact": true,
+   "diffCount": 0,
+   "diffs": [],
+   "summaryDiffs": [],
+   "traceHashA": "2c25324de8d426117f060a95a8f518b421be8b710e1bb885f8b3fe02e3f6e4f2",
+   "traceHashB": "2c25324de8d426117f060a95a8f518b421be8b710e1bb885f8b3fe02e3f6e4f2"
+  }
+ },
+ "political": {
+  "N60-1/node26": {
+   "pass": true,
+   "checks": {
+    "heldAtMostOne": true,
+    "cashNonNegative": true,
+    "wonLostEqualsElections": true,
+    "ageInRange": true,
+    "funnelPresent": true,
+    "noErrors": true
+   },
+   "outcome": {
+    "held": 1,
+    "won": 3,
+    "lost": 1,
+    "elections": 4,
+    "age": 48,
+    "cash": 30
+   }
+  },
+  "N60-1/node22": {
+   "pass": true,
+   "checks": {
+    "heldAtMostOne": true,
+    "cashNonNegative": true,
+    "wonLostEqualsElections": true,
+    "ageInRange": true,
+    "funnelPresent": true,
+    "noErrors": true
+   },
+   "outcome": {
+    "held": 1,
+    "won": 3,
+    "lost": 1,
+    "elections": 4,
+    "age": 48,
+    "cash": 30
+   }
+  },
+  "N60-1/chrome": {
+   "pass": true,
+   "checks": {
+    "heldAtMostOne": true,
+    "cashNonNegative": true,
+    "wonLostEqualsElections": true,
+    "ageInRange": true,
+    "funnelPresent": true,
+    "noErrors": true
+   },
+   "outcome": {
+    "held": 1,
+    "won": 3,
+    "lost": 1,
+    "elections": 4,
+    "age": 48,
+    "cash": 30
+   }
+  },
+  "N60-2/node26": {
+   "pass": true,
+   "checks": {
+    "heldAtMostOne": true,
+    "cashNonNegative": true,
+    "wonLostEqualsElections": true,
+    "ageInRange": true,
+    "funnelPresent": true,
+    "noErrors": true
+   },
+   "outcome": {
+    "held": 1,
+    "won": 4,
+    "lost": 0,
+    "elections": 4,
+    "age": 53,
+    "cash": 35
+   }
+  },
+  "N60-2/node22": {
+   "pass": true,
+   "checks": {
+    "heldAtMostOne": true,
+    "cashNonNegative": true,
+    "wonLostEqualsElections": true,
+    "ageInRange": true,
+    "funnelPresent": true,
+    "noErrors": true
+   },
+   "outcome": {
+    "held": 1,
+    "won": 4,
+    "lost": 0,
+    "elections": 4,
+    "age": 53,
+    "cash": 35
+   }
+  },
+  "N60-2/chrome": {
+   "pass": true,
+   "checks": {
+    "heldAtMostOne": true,
+    "cashNonNegative": true,
+    "wonLostEqualsElections": true,
+    "ageInRange": true,
+    "funnelPresent": true,
+    "noErrors": true
+   },
+   "outcome": {
+    "held": 1,
+    "won": 4,
+    "lost": 0,
+    "elections": 4,
+    "age": 53,
+    "cash": 35
+   }
+  },
+  "N60-3/node26": {
+   "pass": true,
+   "checks": {
+    "heldAtMostOne": true,
+    "cashNonNegative": true,
+    "wonLostEqualsElections": true,
+    "ageInRange": true,
+    "funnelPresent": true,
+    "noErrors": true
+   },
+   "outcome": {
+    "held": 0,
+    "won": 0,
+    "lost": 2,
+    "elections": 2,
+    "age": 42,
+    "cash": 13
+   }
+  },
+  "N60-3/node22": {
+   "pass": true,
+   "checks": {
+    "heldAtMostOne": true,
+    "cashNonNegative": true,
+    "wonLostEqualsElections": true,
+    "ageInRange": true,
+    "funnelPresent": true,
+    "noErrors": true
+   },
+   "outcome": {
+    "held": 0,
+    "won": 0,
+    "lost": 2,
+    "elections": 2,
+    "age": 42,
+    "cash": 13
+   }
+  },
+  "N60-3/chrome": {
+   "pass": true,
+   "checks": {
+    "heldAtMostOne": true,
+    "cashNonNegative": true,
+    "wonLostEqualsElections": true,
+    "ageInRange": true,
+    "funnelPresent": true,
+    "noErrors": true
+   },
+   "outcome": {
+    "held": 0,
+    "won": 0,
+    "lost": 2,
+    "elections": 2,
+    "age": 42,
+    "cash": 13
+   }
+  },
+  "N60-4/node26": {
+   "pass": true,
+   "checks": {
+    "heldAtMostOne": true,
+    "cashNonNegative": true,
+    "wonLostEqualsElections": true,
+    "ageInRange": true,
+    "funnelPresent": true,
+    "noErrors": true
+   },
+   "outcome": {
+    "held": 0,
+    "won": 3,
+    "lost": 1,
+    "elections": 4,
+    "age": 49,
+    "cash": 23
+   }
+  },
+  "N60-4/node22": {
+   "pass": true,
+   "checks": {
+    "heldAtMostOne": true,
+    "cashNonNegative": true,
+    "wonLostEqualsElections": true,
+    "ageInRange": true,
+    "funnelPresent": true,
+    "noErrors": true
+   },
+   "outcome": {
+    "held": 0,
+    "won": 3,
+    "lost": 1,
+    "elections": 4,
+    "age": 49,
+    "cash": 23
+   }
+  },
+  "N60-4/chrome": {
+   "pass": true,
+   "checks": {
+    "heldAtMostOne": true,
+    "cashNonNegative": true,
+    "wonLostEqualsElections": true,
+    "ageInRange": true,
+    "funnelPresent": true,
+    "noErrors": true
+   },
+   "outcome": {
+    "held": 0,
+    "won": 3,
+    "lost": 1,
+    "elections": 4,
+    "age": 49,
+    "cash": 23
+   }
+  },
+  "P62-1/node26": {
+   "pass": true,
+   "checks": {
+    "heldAtMostOne": true,
+    "cashNonNegative": true,
+    "wonLostEqualsElections": true,
+    "ageInRange": true,
+    "funnelPresent": true,
+    "noErrors": true
+   },
+   "outcome": {
+    "held": 1,
+    "won": 3,
+    "lost": 1,
+    "elections": 4,
+    "age": 46,
+    "cash": 0
+   }
+  },
+  "P62-1/node22": {
+   "pass": true,
+   "checks": {
+    "heldAtMostOne": true,
+    "cashNonNegative": true,
+    "wonLostEqualsElections": true,
+    "ageInRange": true,
+    "funnelPresent": true,
+    "noErrors": true
+   },
+   "outcome": {
+    "held": 1,
+    "won": 3,
+    "lost": 1,
+    "elections": 4,
+    "age": 46,
+    "cash": 0
+   }
+  },
+  "P62-1/chrome": {
+   "pass": true,
+   "checks": {
+    "heldAtMostOne": true,
+    "cashNonNegative": true,
+    "wonLostEqualsElections": true,
+    "ageInRange": true,
+    "funnelPresent": true,
+    "noErrors": true
+   },
+   "outcome": {
+    "held": 1,
+    "won": 3,
+    "lost": 1,
+    "elections": 4,
+    "age": 46,
+    "cash": 0
+   }
+  },
+  "P62-2/node26": {
+   "pass": true,
+   "checks": {
+    "heldAtMostOne": true,
+    "cashNonNegative": true,
+    "wonLostEqualsElections": true,
+    "ageInRange": true,
+    "funnelPresent": true,
+    "noErrors": true
+   },
+   "outcome": {
+    "held": 1,
+    "won": 4,
+    "lost": 0,
+    "elections": 4,
+    "age": 49,
+    "cash": 36
+   }
+  },
+  "P62-2/node22": {
+   "pass": true,
+   "checks": {
+    "heldAtMostOne": true,
+    "cashNonNegative": true,
+    "wonLostEqualsElections": true,
+    "ageInRange": true,
+    "funnelPresent": true,
+    "noErrors": true
+   },
+   "outcome": {
+    "held": 1,
+    "won": 4,
+    "lost": 0,
+    "elections": 4,
+    "age": 49,
+    "cash": 36
+   }
+  },
+  "P62-2/chrome": {
+   "pass": true,
+   "checks": {
+    "heldAtMostOne": true,
+    "cashNonNegative": true,
+    "wonLostEqualsElections": true,
+    "ageInRange": true,
+    "funnelPresent": true,
+    "noErrors": true
+   },
+   "outcome": {
+    "held": 1,
+    "won": 4,
+    "lost": 0,
+    "elections": 4,
+    "age": 49,
+    "cash": 36
+   }
+  }
+ },
+ "failures": []
+}

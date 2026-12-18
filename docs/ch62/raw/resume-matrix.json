@@ -1,0 +1,899 @@
+{
+ "schema": "ch62-resume/1",
+ "at": "2026-12-18T16:45:26.451Z",
+ "jobs": [
+  "P62-1",
+  "P62-2"
+ ],
+ "producers": {
+  "P62-1": {
+   "node26": {
+    "runtime": "v26.14.0",
+    "browser": null,
+    "q16": {
+     "bytes": 2405525,
+     "sha256": "0747eaad624e40e4aa813fdf47329727ef3e3849512833dfee3ecd2d9db26169"
+    },
+    "entry": {
+     "app": "republic-route",
+     "schema": "republic-route/1",
+     "route": {
+      "ruleset": "portable",
+      "version": "ch62-opt-1",
+      "seed": 620101
+     }
+    },
+    "payloadTopKeys": [
+     "G",
+     "R",
+     "app",
+     "v"
+    ],
+    "noBrainFieldsInSave": true,
+    "matchesDirectQ16": true,
+    "traceQs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
+    "peakRssKb": 289880
+   },
+   "node22": {
+    "runtime": "v26.14.0",
+    "browser": null,
+    "q16": {
+     "bytes": 2405525,
+     "sha256": "0747eaad624e40e4aa813fdf47329727ef3e3849512833dfee3ecd2d9db26169"
+    },
+    "entry": {
+     "app": "republic-route",
+     "schema": "republic-route/1",
+     "route": {
+      "ruleset": "portable",
+      "version": "ch62-opt-1",
+      "seed": 620101
+     }
+    },
+    "payloadTopKeys": [
+     "G",
+     "R",
+     "app",
+     "v"
+    ],
+    "noBrainFieldsInSave": true,
+    "matchesDirectQ16": true,
+    "traceQs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
+    "peakRssKb": 289340
+   },
+   "chrome": {
+    "runtime": "v26.14.0",
+    "browser": "159.0.8154.6",
+    "q16": {
+     "bytes": 2405525,
+     "sha256": "0747eaad624e40e4aa813fdf47329727ef3e3849512833dfee3ecd2d9db26169"
+    },
+    "entry": {
+     "app": "republic-route",
+     "schema": "republic-route/1",
+     "route": {
+      "ruleset": "portable",
+      "version": "ch62-opt-1",
+      "seed": 620101
+     }
+    },
+    "payloadTopKeys": [
+     "G",
+     "R",
+     "app",
+     "v"
+    ],
+    "noBrainFieldsInSave": true,
+    "matchesDirectQ16": true,
+    "traceQs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
+    "peakRssKb": null
+   }
+  },
+  "P62-2": {
+   "node26": {
+    "runtime": "v26.14.0",
+    "browser": null,
+    "q16": {
+     "bytes": 2270803,
+     "sha256": "8024cea6d7de41f0d0244ce3f68ba0fea4e9950fed2a4221fbef8fefc36ed8e6"
+    },
+    "entry": {
+     "app": "republic-route",
+     "schema": "republic-route/1",
+     "route": {
+      "ruleset": "portable",
+      "version": "ch62-opt-1",
+      "seed": 620203
+     }
+    },
+    "payloadTopKeys": [
+     "G",
+     "R",
+     "app",
+     "v"
+    ],
+    "noBrainFieldsInSave": true,
+    "matchesDirectQ16": true,
+    "traceQs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
+    "peakRssKb": 279544
+   },
+   "node22": {
+    "runtime": "v26.14.0",
+    "browser": null,
+    "q16": {
+     "bytes": 2270803,
+     "sha256": "8024cea6d7de41f0d0244ce3f68ba0fea4e9950fed2a4221fbef8fefc36ed8e6"
+    },
+    "entry": {
+     "app": "republic-route",
+     "schema": "republic-route/1",
+     "route": {
+      "ruleset": "portable",
+      "version": "ch62-opt-1",
+      "seed": 620203
+     }
+    },
+    "payloadTopKeys": [
+     "G",
+     "R",
+     "app",
+     "v"
+    ],
+    "noBrainFieldsInSave": true,
+    "matchesDirectQ16": true,
+    "traceQs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
+    "peakRssKb": 298460
+   },
+   "chrome": {
+    "runtime": "v26.14.0",
+    "browser": "159.0.8154.6",
+    "q16": {
+     "bytes": 2270803,
+     "sha256": "8024cea6d7de41f0d0244ce3f68ba0fea4e9950fed2a4221fbef8fefc36ed8e6"
+    },
+    "entry": {
+     "app": "republic-route",
+     "schema": "republic-route/1",
+     "route": {
+      "ruleset": "portable",
+      "version": "ch62-opt-1",
+      "seed": 620203
+     }
+    },
+    "payloadTopKeys": [
+     "G",
+     "R",
+     "app",
+     "v"
+    ],
+    "noBrainFieldsInSave": true,
+    "matchesDirectQ16": true,
+    "traceQs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
+    "peakRssKb": null
+   }
+  }
+ },
+ "resumes": {
+  "P62-1": {
+   "node26-to-node22": {
+    "exact": true,
+    "diffCount": 0,
+    "diffs": [],
+    "q16RoundtripExact": true,
+    "traceQs": [
+     16,
+     17,
+     18,
+     19
+    ],
+    "summary": {
+     "q": 19,
+     "held": 1,
+     "age": 44,
+     "cash": 86,
+     "off": 0,
+     "run": "ush",
+     "en": {
+      "yr": 2030,
+      "k": "seat"
+     },
+     "obs": 0,
+     "elections": 0,
+     "won": 0,
+     "lost": 0,
+     "wonOffices": [],
+     "lostOffices": [],
+     "first": {},
+     "bills": {
+      "filed": 0,
+      "enacted": 0,
+      "died": 0,
+      "tried": 1
+     },
+     "funnelKeys": 3,
+     "errors": 0,
+     "errs": []
+    },
+    "timings": {
+     "totalMs": 942.1,
+     "stepsMs": 538.5
+    },
+    "peakRssKb": 240832,
+    "out": "docs\\ch62\\raw\\resume\\candidate\\P62-1\\node26-to-node22.json"
+   },
+   "node26-to-chrome": {
+    "exact": true,
+    "diffCount": 0,
+    "diffs": [],
+    "q16RoundtripExact": true,
+    "traceQs": [
+     16,
+     17,
+     18,
+     19
+    ],
+    "summary": {
+     "q": 19,
+     "held": 1,
+     "age": 44,
+     "cash": 86,
+     "off": 0,
+     "run": "ush",
+     "en": {
+      "yr": 2030,
+      "k": "seat"
+     },
+     "obs": 0,
+     "elections": 0,
+     "won": 0,
+     "lost": 0,
+     "wonOffices": [],
+     "lostOffices": [],
+     "first": {},
+     "bills": {
+      "filed": 0,
+      "enacted": 0,
+      "died": 0,
+      "tried": 1
+     },
+     "funnelKeys": 3,
+     "errors": 0,
+     "errs": []
+    },
+    "timings": {
+     "totalMs": 1660.4,
+     "stepsMs": 277.2
+    },
+    "peakRssKb": null,
+    "out": "docs\\ch62\\raw\\resume\\candidate\\P62-1\\node26-to-chrome.json"
+   },
+   "node22-to-node26": {
+    "exact": true,
+    "diffCount": 0,
+    "diffs": [],
+    "q16RoundtripExact": true,
+    "traceQs": [
+     16,
+     17,
+     18,
+     19
+    ],
+    "summary": {
+     "q": 19,
+     "held": 1,
+     "age": 44,
+     "cash": 86,
+     "off": 0,
+     "run": "ush",
+     "en": {
+      "yr": 2030,
+      "k": "seat"
+     },
+     "obs": 0,
+     "elections": 0,
+     "won": 0,
+     "lost": 0,
+     "wonOffices": [],
+     "lostOffices": [],
+     "first": {},
+     "bills": {
+      "filed": 0,
+      "enacted": 0,
+      "died": 0,
+      "tried": 1
+     },
+     "funnelKeys": 3,
+     "errors": 0,
+     "errs": []
+    },
+    "timings": {
+     "totalMs": 901,
+     "stepsMs": 484.4
+    },
+    "peakRssKb": 240640,
+    "out": "docs\\ch62\\raw\\resume\\candidate\\P62-1\\node22-to-node26.json"
+   },
+   "node22-to-chrome": {
+    "exact": true,
+    "diffCount": 0,
+    "diffs": [],
+    "q16RoundtripExact": true,
+    "traceQs": [
+     16,
+     17,
+     18,
+     19
+    ],
+    "summary": {
+     "q": 19,
+     "held": 1,
+     "age": 44,
+     "cash": 86,
+     "off": 0,
+     "run": "ush",
+     "en": {
+      "yr": 2030,
+      "k": "seat"
+     },
+     "obs": 0,
+     "elections": 0,
+     "won": 0,
+     "lost": 0,
+     "wonOffices": [],
+     "lostOffices": [],
+     "first": {},
+     "bills": {
+      "filed": 0,
+      "enacted": 0,
+      "died": 0,
+      "tried": 1
+     },
+     "funnelKeys": 3,
+     "errors": 0,
+     "errs": []
+    },
+    "timings": {
+     "totalMs": 1672.3,
+     "stepsMs": 337.5
+    },
+    "peakRssKb": null,
+    "out": "docs\\ch62\\raw\\resume\\candidate\\P62-1\\node22-to-chrome.json"
+   },
+   "chrome-to-node26": {
+    "exact": true,
+    "diffCount": 0,
+    "diffs": [],
+    "q16RoundtripExact": true,
+    "traceQs": [
+     16,
+     17,
+     18,
+     19
+    ],
+    "summary": {
+     "q": 19,
+     "held": 1,
+     "age": 44,
+     "cash": 86,
+     "off": 0,
+     "run": "ush",
+     "en": {
+      "yr": 2030,
+      "k": "seat"
+     },
+     "obs": 0,
+     "elections": 0,
+     "won": 0,
+     "lost": 0,
+     "wonOffices": [],
+     "lostOffices": [],
+     "first": {},
+     "bills": {
+      "filed": 0,
+      "enacted": 0,
+      "died": 0,
+      "tried": 1
+     },
+     "funnelKeys": 3,
+     "errors": 0,
+     "errs": []
+    },
+    "timings": {
+     "totalMs": 869.3,
+     "stepsMs": 504.5
+    },
+    "peakRssKb": 241408,
+    "out": "docs\\ch62\\raw\\resume\\candidate\\P62-1\\chrome-to-node26.json"
+   },
+   "chrome-to-node22": {
+    "exact": true,
+    "diffCount": 0,
+    "diffs": [],
+    "q16RoundtripExact": true,
+    "traceQs": [
+     16,
+     17,
+     18,
+     19
+    ],
+    "summary": {
+     "q": 19,
+     "held": 1,
+     "age": 44,
+     "cash": 86,
+     "off": 0,
+     "run": "ush",
+     "en": {
+      "yr": 2030,
+      "k": "seat"
+     },
+     "obs": 0,
+     "elections": 0,
+     "won": 0,
+     "lost": 0,
+     "wonOffices": [],
+     "lostOffices": [],
+     "first": {},
+     "bills": {
+      "filed": 0,
+      "enacted": 0,
+      "died": 0,
+      "tried": 1
+     },
+     "funnelKeys": 3,
+     "errors": 0,
+     "errs": []
+    },
+    "timings": {
+     "totalMs": 843.9,
+     "stepsMs": 513.9
+    },
+    "peakRssKb": 241548,
+    "out": "docs\\ch62\\raw\\resume\\candidate\\P62-1\\chrome-to-node22.json"
+   }
+  },
+  "P62-2": {
+   "node26-to-node22": {
+    "exact": true,
+    "diffCount": 0,
+    "diffs": [],
+    "q16RoundtripExact": true,
+    "traceQs": [
+     16,
+     17,
+     18,
+     19
+    ],
+    "summary": {
+     "q": 19,
+     "held": 1,
+     "age": 44,
+     "cash": 90,
+     "off": 0,
+     "run": "seat",
+     "en": {
+      "yr": 2030,
+      "k": "seat"
+     },
+     "obs": 0,
+     "elections": 0,
+     "won": 0,
+     "lost": 0,
+     "wonOffices": [],
+     "lostOffices": [],
+     "first": {},
+     "bills": {
+      "filed": 2,
+      "enacted": 0,
+      "died": 0,
+      "tried": 2
+     },
+     "funnelKeys": 3,
+     "errors": 0,
+     "errs": []
+    },
+    "timings": {
+     "totalMs": 787.3,
+     "stepsMs": 473.5
+    },
+    "peakRssKb": 235292,
+    "out": "docs\\ch62\\raw\\resume\\candidate\\P62-2\\node26-to-node22.json"
+   },
+   "node26-to-chrome": {
+    "exact": true,
+    "diffCount": 0,
+    "diffs": [],
+    "q16RoundtripExact": true,
+    "traceQs": [
+     16,
+     17,
+     18,
+     19
+    ],
+    "summary": {
+     "q": 19,
+     "held": 1,
+     "age": 44,
+     "cash": 90,
+     "off": 0,
+     "run": "seat",
+     "en": {
+      "yr": 2030,
+      "k": "seat"
+     },
+     "obs": 0,
+     "elections": 0,
+     "won": 0,
+     "lost": 0,
+     "wonOffices": [],
+     "lostOffices": [],
+     "first": {},
+     "bills": {
+      "filed": 2,
+      "enacted": 0,
+      "died": 0,
+      "tried": 2
+     },
+     "funnelKeys": 3,
+     "errors": 0,
+     "errs": []
+    },
+    "timings": {
+     "totalMs": 1382.9,
+     "stepsMs": 235.5
+    },
+    "peakRssKb": null,
+    "out": "docs\\ch62\\raw\\resume\\candidate\\P62-2\\node26-to-chrome.json"
+   },
+   "node22-to-node26": {
+    "exact": true,
+    "diffCount": 0,
+    "diffs": [],
+    "q16RoundtripExact": true,
+    "traceQs": [
+     16,
+     17,
+     18,
+     19
+    ],
+    "summary": {
+     "q": 19,
+     "held": 1,
+     "age": 44,
+     "cash": 90,
+     "off": 0,
+     "run": "seat",
+     "en": {
+      "yr": 2030,
+      "k": "seat"
+     },
+     "obs": 0,
+     "elections": 0,
+     "won": 0,
+     "lost": 0,
+     "wonOffices": [],
+     "lostOffices": [],
+     "first": {},
+     "bills": {
+      "filed": 2,
+      "enacted": 0,
+      "died": 0,
+      "tried": 2
+     },
+     "funnelKeys": 3,
+     "errors": 0,
+     "errs": []
+    },
+    "timings": {
+     "totalMs": 768,
+     "stepsMs": 463.2
+    },
+    "peakRssKb": 235720,
+    "out": "docs\\ch62\\raw\\resume\\candidate\\P62-2\\node22-to-node26.json"
+   },
+   "node22-to-chrome": {
+    "exact": true,
+    "diffCount": 0,
+    "diffs": [],
+    "q16RoundtripExact": true,
+    "traceQs": [
+     16,
+     17,
+     18,
+     19
+    ],
+    "summary": {
+     "q": 19,
+     "held": 1,
+     "age": 44,
+     "cash": 90,
+     "off": 0,
+     "run": "seat",
+     "en": {
+      "yr": 2030,
+      "k": "seat"
+     },
+     "obs": 0,
+     "elections": 0,
+     "won": 0,
+     "lost": 0,
+     "wonOffices": [],
+     "lostOffices": [],
+     "first": {},
+     "bills": {
+      "filed": 2,
+      "enacted": 0,
+      "died": 0,
+      "tried": 2
+     },
+     "funnelKeys": 3,
+     "errors": 0,
+     "errs": []
+    },
+    "timings": {
+     "totalMs": 1357.6,
+     "stepsMs": 250.5
+    },
+    "peakRssKb": null,
+    "out": "docs\\ch62\\raw\\resume\\candidate\\P62-2\\node22-to-chrome.json"
+   },
+   "chrome-to-node26": {
+    "exact": true,
+    "diffCount": 0,
+    "diffs": [],
+    "q16RoundtripExact": true,
+    "traceQs": [
+     16,
+     17,
+     18,
+     19
+    ],
+    "summary": {
+     "q": 19,
+     "held": 1,
+     "age": 44,
+     "cash": 90,
+     "off": 0,
+     "run": "seat",
+     "en": {
+      "yr": 2030,
+      "k": "seat"
+     },
+     "obs": 0,
+     "elections": 0,
+     "won": 0,
+     "lost": 0,
+     "wonOffices": [],
+     "lostOffices": [],
+     "first": {},
+     "bills": {
+      "filed": 2,
+      "enacted": 0,
+      "died": 0,
+      "tried": 2
+     },
+     "funnelKeys": 3,
+     "errors": 0,
+     "errs": []
+    },
+    "timings": {
+     "totalMs": 734.1,
+     "stepsMs": 434.2
+    },
+    "peakRssKb": 235700,
+    "out": "docs\\ch62\\raw\\resume\\candidate\\P62-2\\chrome-to-node26.json"
+   },
+   "chrome-to-node22": {
+    "exact": true,
+    "diffCount": 0,
+    "diffs": [],
+    "q16RoundtripExact": true,
+    "traceQs": [
+     16,
+     17,
+     18,
+     19
+    ],
+    "summary": {
+     "q": 19,
+     "held": 1,
+     "age": 44,
+     "cash": 90,
+     "off": 0,
+     "run": "seat",
+     "en": {
+      "yr": 2030,
+      "k": "seat"
+     },
+     "obs": 0,
+     "elections": 0,
+     "won": 0,
+     "lost": 0,
+     "wonOffices": [],
+     "lostOffices": [],
+     "first": {},
+     "bills": {
+      "filed": 2,
+      "enacted": 0,
+      "died": 0,
+      "tried": 2
+     },
+     "funnelKeys": 3,
+     "errors": 0,
+     "errs": []
+    },
+    "timings": {
+     "totalMs": 764.4,
+     "stepsMs": 455.8
+    },
+    "peakRssKb": 235704,
+    "out": "docs\\ch62\\raw\\resume\\candidate\\P62-2\\chrome-to-node22.json"
+   }
+  }
+ },
+ "saveTopKeys": {
+  "P62-1/node26": {
+   "topKeys": [
+    "G",
+    "R",
+    "app",
+    "v"
+   ],
+   "noBrainFieldsInSave": true
+  },
+  "P62-1/node22": {
+   "topKeys": [
+    "G",
+    "R",
+    "app",
+    "v"
+   ],
+   "noBrainFieldsInSave": true
+  },
+  "P62-1/chrome": {
+   "topKeys": [
+    "G",
+    "R",
+    "app",
+    "v"
+   ],
+   "noBrainFieldsInSave": true
+  },
+  "P62-2/node26": {
+   "topKeys": [
+    "G",
+    "R",
+    "app",
+    "v"
+   ],
+   "noBrainFieldsInSave": true
+  },
+  "P62-2/node22": {
+   "topKeys": [
+    "G",
+    "R",
+    "app",
+    "v"
+   ],
+   "noBrainFieldsInSave": true
+  },
+  "P62-2/chrome": {
+   "topKeys": [
+    "G",
+    "R",
+    "app",
+    "v"
+   ],
+   "noBrainFieldsInSave": true
+  }
+ },
+ "failures": []
+}

@@ -1,0 +1,75 @@
+{
+ "schema": "ch62-containment/1",
+ "at": "2026-12-18T16:56:43.160Z",
+ "branch": "freebuff/chamber-portable-performance-1218",
+ "base": "2d1406899aa97b9801c463e995545f20f102e48d",
+ "productionBase": "f6e3bb8d64098a07c463a36106e19dc60b63e0dd",
+ "ch49Head": "135c84777994b060a2e51c68f2e19742046fa5dc",
+ "checks": [
+  {
+   "name": "production src/ files equal exact #329 manifest",
+   "ok": true,
+   "detail": {
+    "files": 63,
+    "srcTree": "d3a92a4b0d84630bd1d81037a2a49362a0e60d4c",
+    "baseSrcTree": "d3a92a4b0d84630bd1d81037a2a49362a0e60d4c"
+   }
+  },
+  {
+   "name": "index.html equals exact #329",
+   "ok": true,
+   "detail": "3eeb5f701e14a953585da1529de67c0a4c7a23f4fc21cfb3533836cc1306235b"
+  },
+  {
+   "name": "protected paths unchanged vs exact #346 base",
+   "ok": true,
+   "detail": "clean"
+  },
+  {
+   "name": "CH49 historical evidence byte-identical to CH49 head",
+   "ok": true,
+   "detail": "clean"
+  },
+  {
+   "name": "CH60 historical evidence byte-identical to #346 base",
+   "ok": true,
+   "detail": "clean"
+  },
+  {
+   "name": "only docs/ch62 added/changed relative to #346 base",
+   "ok": true,
+   "detail": {
+    "changed": 0,
+    "untracked": 229
+   }
+  },
+  {
+   "name": "production index does not reference candidate builds",
+   "ok": true,
+   "detail": true
+  },
+  {
+   "name": "CT reference build manifest unchanged and verifies",
+   "ok": true,
+   "detail": {
+    "version": "ch60-ct-1",
+    "files": 63
+   }
+  },
+  {
+   "name": "opt candidate build manifest verifies isolated output",
+   "ok": true,
+   "detail": {
+    "version": "ch62-opt-1",
+    "files": 63,
+    "tree": "8b98e1c30f9704fa6bf8f77e08c63f7b6fffeac28e1364ceefdf06e9d6bd4912"
+   }
+  },
+  {
+   "name": "CH62 raw evidence receipts present",
+   "ok": true,
+   "detail": true
+  }
+ ],
+ "failures": []
+}

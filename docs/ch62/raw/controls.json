@@ -1,0 +1,142 @@
+{
+ "schema": "ch62-controls/1",
+ "at": "2026-12-18T16:42:19.862Z",
+ "checks": [
+  {
+   "name": "protected base paths unchanged from exact #346 base",
+   "ok": true,
+   "detail": {
+    "base": "2d1406899aa97b9801c463e995545f20f102e48d",
+    "protectedDiffEmpty": true
+   }
+  },
+  {
+   "name": "production src/index equals exact #329 base manifest",
+   "ok": true,
+   "detail": {
+    "files": 63,
+    "srcTree": "d3a92a4b0d84630bd1d81037a2a49362a0e60d4c"
+   }
+  },
+  {
+   "name": "opt build manifest and runtime hashes match files",
+   "ok": true,
+   "detail": {
+    "version": "ch62-opt-1",
+    "candidateTreeHash": "8b98e1c30f9704fa6bf8f77e08c63f7b6fffeac28e1364ceefdf06e9d6bd4912",
+    "transforms": {
+     "pow:alliance.js": 1,
+     "math:almanac.js": 2,
+     "pow:art.js": 1,
+     "math:art.js": 4,
+     "math:campaign.js": 1,
+     "math:congress.js": 1,
+     "math:contest.js": 9,
+     "pow:courts.js": 1,
+     "math:econ.js": 4,
+     "pow:energy.js": 3,
+     "math:energy.js": 9,
+     "math:exdesk.js": 2,
+     "pow:justice.js": 19,
+     "math:justice.js": 2,
+     "pow:natview.js": 1,
+     "math:natview.js": 1,
+     "pow:office.js": 2,
+     "math:office.js": 5,
+     "math:paint.js": 13,
+     "math:policy.js": 8,
+     "pow:politics.js": 2,
+     "math:politics.js": 4,
+     "math:polling.js": 3,
+     "math:scenes.js": 10,
+     "pow:stories.js": 1,
+     "powTotal": 31,
+     "starTotal": 7,
+     "selection": "rng-free",
+     "routeUi": true
+    },
+    "runtime": [
+     "vendor/ch49-common.js",
+     "runtime/route-ui.js",
+     "vendor/ch32-math.cjs",
+     "vendor/ch33-cache.cjs",
+     "runtime/fast-sin.cjs",
+     "runtime/opt-cache.cjs"
+    ]
+   }
+  },
+  {
+   "name": "CT reference remains exact ch60-ct-1 in unchanged docs/ch60",
+   "ok": true,
+   "detail": {
+    "version": "ch60-ct-1",
+    "candidateTreeHash": "dd5db0efeacba8ad2daa0eb0ac62c79f53a3d9ed58cabfc3992df44f056e43d6"
+   }
+  },
+  {
+   "name": "loading and running opt never mutates global Math",
+   "ok": true,
+   "detail": {
+    "mathUntouched": true,
+    "route": {
+     "ruleset": "candidate",
+     "version": "ch62-opt-1",
+     "seed": 301
+    }
+   }
+  },
+  {
+   "name": "opt default no-query is legacy and save bytes equal production #329",
+   "ok": true,
+   "detail": {
+    "exactQuarters": 9,
+    "trace": [
+     {
+      "q": 0,
+      "bytes": 648470,
+      "sha256": "4d78f8497554a4618220188aeb24310d34b41867dbf02a60f37cf27b873d57fd"
+     },
+     {
+      "q": 1,
+      "bytes": 936451,
+      "sha256": "1548a62bb63112487a7cc43247e706be600a58df5e7b57c46fe615633f4c34e8"
+     }
+    ]
+   }
+  },
+  {
+   "name": "opt route opt-in rejects wrong version and envelope validation fails closed",
+   "ok": true,
+   "detail": {
+    "goodRoute": "candidate",
+    "plainCode": "MISSING_ROUTE_METADATA",
+    "oldVersionRejected": "UNKNOWN_VERSION",
+    "seedCode": "SEED_MISMATCH"
+   }
+  },
+  {
+   "name": "opt math cache and fast-sin match CT exact values on deterministic grid",
+   "ok": true,
+   "detail": {
+    "comparisons": 5715,
+    "sinFast": {
+     "calls": 1515,
+     "fast": 1497,
+     "zero": 2,
+     "outOfRange": 0,
+     "small": 2,
+     "sumZero": 0,
+     "guardFallback": 14
+    }
+   }
+  },
+  {
+   "name": "CH32/CH62 math wrapper never assigns global Math",
+   "ok": true,
+   "detail": {
+    "isolatedWrapper": true
+   }
+  }
+ ],
+ "failures": []
+}

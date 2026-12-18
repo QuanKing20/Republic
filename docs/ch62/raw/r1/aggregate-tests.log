@@ -1,0 +1,14 @@
+✔ valid full matrix returns 6 samples per arm and exact paired ratios (0.8736ms)
+✔ rejects missing job and missing arm (0.4032ms)
+✔ rejects missing and non-finite metrics (0.1612ms)
+✔ rejects duplicate samples (0.095ms)
+✔ rejects invalid legacy denominator (0.7111ms)
+✔ actual raw recomputation has populated jobs and finite README-facing values (7.5755ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 72.2466

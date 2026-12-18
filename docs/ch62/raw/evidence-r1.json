@@ -1,0 +1,799 @@
+{
+ "schema": "ch62-r1-evidence/1",
+ "version": "ch62-r1-evidence-v1",
+ "at": "2026-12-18T17:22:15.141Z",
+ "branch": "freebuff/chamber-portable-performance-1218",
+ "base": "2d1406899aa97b9801c463e995545f20f102e48d",
+ "priorHead": "fa56ca67c1e05a9437678d0ebc081fe557c154a4",
+ "owner": "fb2-chamber-portable-performance-1218-r1",
+ "aggregationCorrection": {
+  "defect": "Historical docs/ch62/raw/bench-summary.json has jobs={} because run-bench.cjs initialized jobs:{} and never populated it; README ratio text read a non-existent stepRatio field and rendered '-' / NaN.",
+  "originalReceiptPreserved": {
+   "path": "docs/ch62/raw/bench-summary.json",
+   "jobsEmpty": true,
+   "samples": 36,
+   "sha256": "b553452012d27bb5d2adc90204df3930d3da0e74d2d3cd94aa437df2df3e358f"
+  },
+  "correctedReport": {
+   "path": "docs/ch62/raw/bench-summary.v2.json",
+   "schema": "ch62-bench/2",
+   "sources": 36,
+   "sourceManifestSha256": "fb42c897f23524d7f642338ed2773e02c7aa36b988307196351385afa4c63081",
+   "jobs": {
+    "B62-1": {
+     "arms": [
+      "legacy",
+      "ct",
+      "opt"
+     ],
+     "samplesPerArm": 6,
+     "totalSamples": 18,
+     "rawDir": "docs/ch62/raw/bench/runs/B62-1"
+    },
+    "B62-2": {
+     "arms": [
+      "legacy",
+      "ct",
+      "opt"
+     ],
+     "samplesPerArm": 6,
+     "totalSamples": 18,
+     "rawDir": "docs/ch62/raw/bench/runs/B62-2"
+    }
+   },
+   "summary": {
+    "B62-1": {
+     "legacy": {
+      "samples": 6,
+      "stepsMs": {
+       "median": 1590.0325,
+       "p95": 1758.313,
+       "min": 1544.633,
+       "max": 1758.313
+      },
+      "totalMs": {
+       "median": 1944.7575,
+       "p95": 2103.933,
+       "min": 1888.97,
+       "max": 2103.933
+      },
+      "autosaveMs": {
+       "median": 192.7835,
+       "p95": 224.727,
+       "min": 181.034,
+       "max": 224.727
+      },
+      "peakRssKb": {
+       "median": 186598,
+       "p95": 187796,
+       "min": 185432,
+       "max": 187796
+      },
+      "stepsRatio": 1,
+      "totalRatio": 1,
+      "pairedSteps": {
+       "ratios": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "median": 1,
+       "min": 1,
+       "max": 1
+      },
+      "targetMet": true,
+      "errors": 0,
+      "hashes": [
+       "5708655ce0d3196565d97f3c8354c51332dbc3824662737871696e96d8ac69b7"
+      ]
+     },
+     "ct": {
+      "samples": 6,
+      "stepsMs": {
+       "median": 5122.9025,
+       "p95": 5336.044,
+       "min": 5078.53,
+       "max": 5336.044
+      },
+      "totalMs": {
+       "median": 5907.833,
+       "p95": 6126.232,
+       "min": 5881.333,
+       "max": 6126.232
+      },
+      "autosaveMs": {
+       "median": 227.442,
+       "p95": 245.975,
+       "min": 217.116,
+       "max": 245.975
+      },
+      "peakRssKb": {
+       "median": 221696,
+       "p95": 224188,
+       "min": 212684,
+       "max": 224188
+      },
+      "stepsRatio": 3.2219,
+      "totalRatio": 3.0378,
+      "pairedSteps": {
+       "ratios": [
+        3.3014,
+        3.2179,
+        3.1454,
+        3.3434,
+        3.4021,
+        2.8883
+       ],
+       "median": 3.2596,
+       "min": 2.8883,
+       "max": 3.4021
+      },
+      "targetMet": false,
+      "errors": 0,
+      "hashes": [
+       "f9562216be739f239f564efaf58e7b5a2d5ee96e722a1660c809874b215fab71"
+      ]
+     },
+     "opt": {
+      "samples": 6,
+      "stepsMs": {
+       "median": 3027.109,
+       "p95": 3084.551,
+       "min": 2957.448,
+       "max": 3084.551
+      },
+      "totalMs": {
+       "median": 3503.1675,
+       "p95": 3539.006,
+       "min": 3466.498,
+       "max": 3539.006
+      },
+      "autosaveMs": {
+       "median": 227.2785,
+       "p95": 273.598,
+       "min": 216.615,
+       "max": 273.598
+      },
+      "peakRssKb": {
+       "median": 241964,
+       "p95": 247816,
+       "min": 240144,
+       "max": 247816
+      },
+      "stepsRatio": 1.9038,
+      "totalRatio": 1.8013,
+      "pairedSteps": {
+       "ratios": [
+        1.9839,
+        1.867,
+        1.8708,
+        1.8841,
+        1.9345,
+        1.7543
+       ],
+       "median": 1.8774,
+       "min": 1.7543,
+       "max": 1.9839
+      },
+      "targetMet": false,
+      "errors": 0,
+      "hashes": [
+       "f9562216be739f239f564efaf58e7b5a2d5ee96e722a1660c809874b215fab71"
+      ]
+     }
+    },
+    "B62-2": {
+     "legacy": {
+      "samples": 6,
+      "stepsMs": {
+       "median": 1551.505,
+       "p95": 1658.456,
+       "min": 1457.624,
+       "max": 1658.456
+      },
+      "totalMs": {
+       "median": 1907.354,
+       "p95": 2039.016,
+       "min": 1801.525,
+       "max": 2039.016
+      },
+      "autosaveMs": {
+       "median": 213.783,
+       "p95": 230.352,
+       "min": 187.912,
+       "max": 230.352
+      },
+      "peakRssKb": {
+       "median": 186932,
+       "p95": 187784,
+       "min": 186556,
+       "max": 187784
+      },
+      "stepsRatio": 1,
+      "totalRatio": 1,
+      "pairedSteps": {
+       "ratios": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "median": 1,
+       "min": 1,
+       "max": 1
+      },
+      "targetMet": true,
+      "errors": 0,
+      "hashes": [
+       "b05fcab48aaea1429b48951fd1cca434028ccdb4f8f65c22b951fa0bc3cd5ec2"
+      ]
+     },
+     "ct": {
+      "samples": 6,
+      "stepsMs": {
+       "median": 4913.9975,
+       "p95": 4976.8,
+       "min": 4561.745,
+       "max": 4976.8
+      },
+      "totalMs": {
+       "median": 5614.003,
+       "p95": 5660.853,
+       "min": 5201.095,
+       "max": 5660.853
+      },
+      "autosaveMs": {
+       "median": 222.163,
+       "p95": 228.994,
+       "min": 212.749,
+       "max": 228.994
+      },
+      "peakRssKb": {
+       "median": 217776,
+       "p95": 227756,
+       "min": 209480,
+       "max": 227756
+      },
+      "stepsRatio": 3.1672,
+      "totalRatio": 2.9433,
+      "pairedSteps": {
+       "ratios": [
+        3.4143,
+        3.1771,
+        3.1572,
+        3.1419,
+        2.9699,
+        3.1052
+       ],
+       "median": 3.1495,
+       "min": 2.9699,
+       "max": 3.4143
+      },
+      "targetMet": false,
+      "errors": 0,
+      "hashes": [
+       "04aac348290aee8389810a7c3adcaefb0b6571b6b6a3eac7f38ec137ba27a487"
+      ]
+     },
+     "opt": {
+      "samples": 6,
+      "stepsMs": {
+       "median": 3051.329,
+       "p95": 3346.178,
+       "min": 2923.75,
+       "max": 3346.178
+      },
+      "totalMs": {
+       "median": 3502.1075,
+       "p95": 3776.784,
+       "min": 3355.289,
+       "max": 3776.784
+      },
+      "autosaveMs": {
+       "median": 221.8865,
+       "p95": 242.616,
+       "min": 212.397,
+       "max": 242.616
+      },
+      "peakRssKb": {
+       "median": 243758,
+       "p95": 250064,
+       "min": 239156,
+       "max": 250064
+      },
+      "stepsRatio": 1.9667,
+      "totalRatio": 1.8361,
+      "pairedSteps": {
+       "ratios": [
+        2.2004,
+        1.9706,
+        2.1267,
+        1.8743,
+        1.8093,
+        2.0842
+       ],
+       "median": 2.0274,
+       "min": 1.8093,
+       "max": 2.2004
+      },
+      "targetMet": false,
+      "errors": 0,
+      "hashes": [
+       "04aac348290aee8389810a7c3adcaefb0b6571b6b6a3eac7f38ec137ba27a487"
+      ]
+     }
+    }
+   }
+  },
+  "rawSamplesModified": false,
+  "recomputationScript": "docs/ch62/aggregate-recompute.cjs",
+  "regressionTests": {
+   "path": "docs/ch62/aggregate-recompute.test.cjs",
+   "log": "docs/ch62/raw/r1/aggregate-tests.log",
+   "cases": [
+    "valid full matrix",
+    "missing job/arm",
+    "missing/non-finite metric",
+    "duplicate samples",
+    "invalid denominator",
+    "actual raw recomputation"
+   ]
+  },
+  "noBenchmarkRerunForDocumentation": true
+ },
+ "feasibilityStudy": {
+  "timeboxMinutes": 35,
+  "decision": "STOP: strongest evidenced pure-JS exact prototype improves opt by ~4.8-6.2% paired median steps but remains ~1.87-1.98x legacy; target <=1.10x not met; no endless optimization.",
+  "profileFindings": {
+   "source": "docs/ch62/raw/profile-summary.json and docs/ch62/raw/r1/profile-r1.json",
+   "optHotspots": [
+    "CH62_MATH cache dispatch wrapper 334.4 ms",
+    "BigInt fast sine 308.8 ms",
+    "twoProd 282.3 ms",
+    "rPower wrapper 144.4 ms",
+    "power 87.9 ms",
+    "expParts 89.2 ms",
+    "GC 122.1 ms"
+   ],
+   "protoHotspots": [
+    "CH62_MATH cache dispatch wrapper 299.3 ms",
+    "twoProd 281.6 ms",
+    "rPower wrapper 128.6 ms",
+    "expParts 93.1 ms",
+    "GC 125.8 ms"
+   ],
+   "observedChange": "Replacing BigInt sine removes the 308.8 ms fast@ site; util.js sampled self time falls from 1783.0 to 1594.4 ms in the one-run profile."
+  },
+  "consideredOptions": [
+   {
+    "option": "guarded pure-IEEE double-double sine fast path (range |x|<=2^32, guard 2^-64, CH32 fallback)",
+    "verdict": "prototyped; exact on grid and careers; removes BigInt fast-sin hotspot; modest gain only"
+   },
+   {
+    "option": "allocation-free inline split inside exact twoProd",
+    "verdict": "prototyped; exact bitwise; no measurable hotspot reduction (V8 likely inlined split already)"
+   },
+   {
+    "option": "compiled deterministic math (WASM/native)",
+    "verdict": "not pursued; no clang/gcc/emcc/wat2wasm/wasm-ld in PATH; MSVC install has no wasm compiler path; no new dependency or spend allowed"
+   },
+   {
+    "option": "domain-specialized tables / input-specific precomputation",
+    "verdict": "rejected; 146k unique sine and 95k unique power misses in B62-1 vary broadly across inputs; input-specific tables would not generalize to untouched holdouts and would be overfit"
+   },
+   {
+    "option": "further cache/dispatch micro-optimization only",
+    "verdict": "insufficient; target requires cutting ~1.1 s from proto, while cache wrapper is only ~0.3 s and many independent exact-math sites remain"
+   }
+  ],
+  "prototype": {
+   "arm": "proto",
+   "version": "ch62-proto-1",
+   "candidate": "docs/ch62/candidate/proto",
+   "runtime": {
+    "vendor/ch49-common.js": "35605b7a2c670cc5c56b78aadba852c6ee538e9358f8b5561012493999e62082",
+    "runtime/route-ui.js": "30d5f27b458f500c392a351183d25c8f379ac2f351c26113e3589cd293489949",
+    "vendor/ch32-math.cjs": "e75cb3d55eff940ec52edb7b4a1595b361cfa074d38b17adcbcccc9c734a0b88",
+    "vendor/ch33-cache.cjs": "4441b8159dd6cefdb575a6a7542dd842cf5191eb5f9c864c80a9c25fd25d0955",
+    "runtime/proto-fast-sin.cjs": "3f8e05c5e4b97752e540e7ca2ba584fb28576fcf9d5986e8e24083f7fc420acd",
+    "runtime/opt-cache.cjs": "0794418af2b92b31b046474ec99f458c78a54783b8897875a0390eff9aa3a8cb"
+   },
+   "transforms": {
+    "prototypeTwoProd": "inline-split"
+   },
+   "defaultOff": true,
+   "preservedOptAndCT": true
+  },
+  "gridCheck": {
+   "log": "docs/ch62/raw/r1/proto-grid-check.log"
+  },
+  "crossHostHoldouts": {
+   "source": "docs/ch62/raw/r1/proto-direct-matrix.json",
+   "comparisons": 6,
+   "failures": [],
+   "exact": true,
+   "details": {
+    "P62-1/node26": {
+     "ref": "docs/ch62/raw/direct/ct/P62-1/node26-direct.json",
+     "exact": true,
+     "diffCount": 0,
+     "diffs": [],
+     "refTraceHash": "cae0f2eff5c7fe341cf06673a91a470009c5b70da9eb52b36dfe590f2da2e777",
+     "gotTraceHash": "7413bd3894c073121591d12d82cc8497f72237345d7913b636fd64139af693e9"
+    },
+    "P62-1/node22": {
+     "ref": "docs/ch62/raw/direct/ct/P62-1/node22-direct.json",
+     "exact": true,
+     "diffCount": 0,
+     "diffs": [],
+     "refTraceHash": "cae0f2eff5c7fe341cf06673a91a470009c5b70da9eb52b36dfe590f2da2e777",
+     "gotTraceHash": "7413bd3894c073121591d12d82cc8497f72237345d7913b636fd64139af693e9"
+    },
+    "P62-1/chrome": {
+     "ref": "docs/ch62/raw/direct/ct/P62-1/chrome-direct.json",
+     "exact": true,
+     "diffCount": 0,
+     "diffs": [],
+     "refTraceHash": "cae0f2eff5c7fe341cf06673a91a470009c5b70da9eb52b36dfe590f2da2e777",
+     "gotTraceHash": "7413bd3894c073121591d12d82cc8497f72237345d7913b636fd64139af693e9"
+    },
+    "P62-2/node26": {
+     "ref": "docs/ch62/raw/direct/ct/P62-2/node26-direct.json",
+     "exact": true,
+     "diffCount": 0,
+     "diffs": [],
+     "refTraceHash": "7ff3394a7a0a321003958cdbcd03ba6e872aa7a00deb853c5c22184a0c111745",
+     "gotTraceHash": "4b9ad68cef5a02d7703dc02dbb801abf05d3c39bb4caad1b85095cd803325928"
+    },
+    "P62-2/node22": {
+     "ref": "docs/ch62/raw/direct/ct/P62-2/node22-direct.json",
+     "exact": true,
+     "diffCount": 0,
+     "diffs": [],
+     "refTraceHash": "7ff3394a7a0a321003958cdbcd03ba6e872aa7a00deb853c5c22184a0c111745",
+     "gotTraceHash": "4b9ad68cef5a02d7703dc02dbb801abf05d3c39bb4caad1b85095cd803325928"
+    },
+    "P62-2/chrome": {
+     "ref": "docs/ch62/raw/direct/ct/P62-2/chrome-direct.json",
+     "exact": true,
+     "diffCount": 0,
+     "diffs": [],
+     "refTraceHash": "7ff3394a7a0a321003958cdbcd03ba6e872aa7a00deb853c5c22184a0c111745",
+     "gotTraceHash": "4b9ad68cef5a02d7703dc02dbb801abf05d3c39bb4caad1b85095cd803325928"
+    }
+   }
+  },
+  "pairedBenchmark": {
+   "source": "docs/ch62/raw/bench-r1/bench-summary-r1.json",
+   "design": {
+    "host": "Node v26.14.0 Windows, one fresh process per run, sequential",
+    "jobs": [
+     "B62-1",
+     "B62-2"
+    ],
+    "arms": [
+     "legacy",
+     "opt",
+     "proto"
+    ],
+    "warmup": "one excluded run per arm per job",
+    "rounds": 3,
+    "sweepsPerRound": 2,
+    "samplesPerArmPerJob": 6,
+    "orders": "r1 forward/reverse; r2 reverse/forward; r3 forward/reverse over [legacy,opt,proto]",
+    "note": "proto=ch62-proto-1 (guarded double-double sine + inline twoProd split); opt=ch62-opt-1 historical candidate. Fresh paired run; historical raw/bench-summary.v2.json untouched."
+   },
+   "jobs": {
+    "B62-1": {
+     "legacy": {
+      "samples": 6,
+      "stepsMs": {
+       "median": 1484.855,
+       "p95": 1567.287,
+       "min": 1445.547,
+       "max": 1567.287
+      },
+      "totalMs": {
+       "median": 1816.5435,
+       "p95": 1899.729,
+       "min": 1766.783,
+       "max": 1899.729
+      },
+      "autosaveMs": {
+       "median": 187.078,
+       "p95": 190.397,
+       "min": 181.143,
+       "max": 190.397
+      },
+      "peakRssKb": {
+       "median": 182454,
+       "p95": 183776,
+       "min": 181692,
+       "max": 183776
+      },
+      "stepsRatio": 1,
+      "totalRatio": 1,
+      "pairedSteps": {
+       "ratios": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "median": 1,
+       "min": 1,
+       "max": 1
+      },
+      "targetMet": true,
+      "errors": 0,
+      "hashes": [
+       "5708655ce0d3196565d97f3c8354c51332dbc3824662737871696e96d8ac69b7"
+      ]
+     },
+     "opt": {
+      "samples": 6,
+      "stepsMs": {
+       "median": 2879.7145,
+       "p95": 2969.785,
+       "min": 2801.513,
+       "max": 2969.785
+      },
+      "totalMs": {
+       "median": 3351.6865,
+       "p95": 3505.774,
+       "min": 3255.371,
+       "max": 3505.774
+      },
+      "autosaveMs": {
+       "median": 225.3085,
+       "p95": 272.53,
+       "min": 211.661,
+       "max": 272.53
+      },
+      "peakRssKb": {
+       "median": 241100,
+       "p95": 245668,
+       "min": 235060,
+       "max": 245668
+      },
+      "stepsRatio": 1.9394,
+      "totalRatio": 1.8451,
+      "pairedSteps": {
+       "ratios": [
+        1.96,
+        1.9598,
+        1.9653,
+        1.947,
+        2.0033,
+        1.7875
+       ],
+       "median": 1.9599,
+       "min": 1.7875,
+       "max": 2.0033
+      },
+      "targetMet": false,
+      "errors": 0,
+      "hashes": [
+       "f9562216be739f239f564efaf58e7b5a2d5ee96e722a1660c809874b215fab71"
+      ]
+     },
+     "proto": {
+      "samples": 6,
+      "stepsMs": {
+       "median": 2782.397,
+       "p95": 3135.199,
+       "min": 2720.212,
+       "max": 3135.199
+      },
+      "totalMs": {
+       "median": 3237.4525,
+       "p95": 3605.763,
+       "min": 3171.112,
+       "max": 3605.763
+      },
+      "autosaveMs": {
+       "median": 223.87,
+       "p95": 226.458,
+       "min": 220.523,
+       "max": 226.458
+      },
+      "peakRssKb": {
+       "median": 239156,
+       "p95": 247280,
+       "min": 234768,
+       "max": 247280
+      },
+      "stepsRatio": 1.8739,
+      "totalRatio": 1.7822,
+      "pairedSteps": {
+       "ratios": [
+        2.1689,
+        1.997,
+        1.8194,
+        1.8975,
+        1.8349,
+        1.75
+       ],
+       "median": 1.8662,
+       "min": 1.75,
+       "max": 2.1689
+      },
+      "targetMet": false,
+      "errors": 0,
+      "hashes": [
+       "f9562216be739f239f564efaf58e7b5a2d5ee96e722a1660c809874b215fab71"
+      ]
+     }
+    },
+    "B62-2": {
+     "legacy": {
+      "samples": 6,
+      "stepsMs": {
+       "median": 1487.35,
+       "p95": 2004.649,
+       "min": 1376.777,
+       "max": 2004.649
+      },
+      "totalMs": {
+       "median": 1834.7645,
+       "p95": 2400.343,
+       "min": 1704.266,
+       "max": 2400.343
+      },
+      "autosaveMs": {
+       "median": 192.935,
+       "p95": 232.575,
+       "min": 179.781,
+       "max": 232.575
+      },
+      "peakRssKb": {
+       "median": 182610,
+       "p95": 184016,
+       "min": 180712,
+       "max": 184016
+      },
+      "stepsRatio": 1,
+      "totalRatio": 1,
+      "pairedSteps": {
+       "ratios": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "median": 1,
+       "min": 1,
+       "max": 1
+      },
+      "targetMet": true,
+      "errors": 0,
+      "hashes": [
+       "b05fcab48aaea1429b48951fd1cca434028ccdb4f8f65c22b951fa0bc3cd5ec2"
+      ]
+     },
+     "opt": {
+      "samples": 6,
+      "stepsMs": {
+       "median": 3139.821,
+       "p95": 3630.522,
+       "min": 2746.48,
+       "max": 3630.522
+      },
+      "totalMs": {
+       "median": 3634.1045,
+       "p95": 4081.6,
+       "min": 3194.457,
+       "max": 4081.6
+      },
+      "autosaveMs": {
+       "median": 221.013,
+       "p95": 296.325,
+       "min": 219.025,
+       "max": 296.325
+      },
+      "peakRssKb": {
+       "median": 242874,
+       "p95": 247788,
+       "min": 235620,
+       "max": 247788
+      },
+      "stepsRatio": 2.111,
+      "totalRatio": 1.9807,
+      "pairedSteps": {
+       "ratios": [
+        1.9949,
+        2.1482,
+        2.4666,
+        1.7172,
+        1.6805,
+        2.0991
+       ],
+       "median": 2.047,
+       "min": 1.6805,
+       "max": 2.4666
+      },
+      "targetMet": false,
+      "errors": 0,
+      "hashes": [
+       "04aac348290aee8389810a7c3adcaefb0b6571b6b6a3eac7f38ec137ba27a487"
+      ]
+     },
+     "proto": {
+      "samples": 6,
+      "stepsMs": {
+       "median": 2948.037,
+       "p95": 3404.423,
+       "min": 2702.29,
+       "max": 3404.423
+      },
+      "totalMs": {
+       "median": 3383.3705,
+       "p95": 3852.477,
+       "min": 3126.88,
+       "max": 3852.477
+      },
+      "autosaveMs": {
+       "median": 217.4395,
+       "p95": 272.793,
+       "min": 214.967,
+       "max": 272.793
+      },
+      "peakRssKb": {
+       "median": 244446,
+       "p95": 246916,
+       "min": 236004,
+       "max": 246916
+      },
+      "stepsRatio": 1.9821,
+      "totalRatio": 1.844,
+      "pairedSteps": {
+       "ratios": [
+        1.9628,
+        1.8773,
+        2.0135,
+        1.5108,
+        1.6089,
+        2.2654
+       ],
+       "median": 1.92,
+       "min": 1.5108,
+       "max": 2.2654
+      },
+      "targetMet": false,
+      "errors": 0,
+      "hashes": [
+       "04aac348290aee8389810a7c3adcaefb0b6571b6b6a3eac7f38ec137ba27a487"
+      ]
+     }
+    }
+   },
+   "protoMatchesOptHashes": true
+  },
+  "targetMet": false,
+  "explicitLimitOfPrototype": "Prototype was validated for direct cross-host holdouts and benchmark hash equality only; full desktop/resume/gates/long qualification was not rerun because the performance target still fails and the timebox ended. No production activation or merge."
+ },
+ "preservedHistoricalReceipts": [
+  "docs/ch62/raw/bench-summary.json",
+  "docs/ch62/raw/evidence.json",
+  "docs/ch62/raw/containment.json",
+  "docs/ch62/raw/bench/runs/",
+  "docs/ch62/raw/bench/warmup/"
+ ],
+ "limits": [
+  "author-only Windows evidence",
+  "Node 26.14.0 and Node 22.24.0 plus Playwright Chromium 159.0.8154.6",
+  "no Linux/mobile/paid resources",
+  "no independent non-author qualification yet",
+  "no production merge"
+ ],
+ "noProductionMerge": true
+}

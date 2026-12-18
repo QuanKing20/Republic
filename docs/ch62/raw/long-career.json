@@ -1,0 +1,537 @@
+{
+ "schema": "ch62-long/1",
+ "at": "2026-12-18T16:51:42.061Z",
+ "job": {
+  "id": "L62-1",
+  "strategy": "climber",
+  "st": "OR",
+  "pt": "D",
+  "sd": 620307,
+  "q": 128
+ },
+ "comparisons": {
+  "opt-node26-vs-ct-node26": {
+   "exact": true,
+   "diffCount": 0,
+   "diffs": [],
+   "traceLength": 129
+  },
+  "opt-node22-vs-ct-node22": {
+   "exact": true,
+   "diffCount": 0,
+   "diffs": [],
+   "traceLength": 129
+  },
+  "opt-node26-vs-opt-node22": {
+   "exact": true,
+   "diffCount": 0,
+   "diffs": [],
+   "traceLength": 129
+  },
+  "ct-node26-vs-ct-node22": {
+   "exact": true,
+   "diffCount": 0,
+   "diffs": [],
+   "traceLength": 129
+  }
+ },
+ "runs": {
+  "ct/node26": {
+   "q": 128,
+   "runtime": "v26.14.0",
+   "summary": {
+    "q": 128,
+    "held": 1,
+    "age": 61,
+    "cash": 22,
+    "off": 5,
+    "run": "pres",
+    "en": {
+     "yr": 2058,
+     "k": "seat"
+    },
+    "obs": 0,
+    "elections": 9,
+    "won": 5,
+    "lost": 4,
+    "wonOffices": [
+     "seat",
+     "seat",
+     "ush",
+     "uss",
+     "seat"
+    ],
+    "lostOffices": [
+     "ush",
+     "ush",
+     "ush",
+     "pres"
+    ],
+    "first": {
+     "State House": 1,
+     "Citizen": 7,
+     "U.S. House": 95,
+     "U.S. Senate": 103
+    },
+    "bills": {
+     "filed": 10,
+     "enacted": 0,
+     "died": 0,
+     "tried": 20
+    },
+    "funnelKeys": 6,
+    "errors": 0,
+    "errs": []
+   },
+   "timings": {
+    "totalMs": 32112,
+    "stepsMs": 22608.3
+   },
+   "peakRssKb": 522164,
+   "cacheStats": null,
+   "traceHash": "7d1f997e4905bbc2eea0e8a2e29b14be8eed57724bf040bd45752f1e912d01f2"
+  },
+  "opt/node26": {
+   "q": 128,
+   "runtime": "v26.14.0",
+   "summary": {
+    "q": 128,
+    "held": 1,
+    "age": 61,
+    "cash": 22,
+    "off": 5,
+    "run": "pres",
+    "en": {
+     "yr": 2058,
+     "k": "seat"
+    },
+    "obs": 0,
+    "elections": 9,
+    "won": 5,
+    "lost": 4,
+    "wonOffices": [
+     "seat",
+     "seat",
+     "ush",
+     "uss",
+     "seat"
+    ],
+    "lostOffices": [
+     "ush",
+     "ush",
+     "ush",
+     "pres"
+    ],
+    "first": {
+     "State House": 1,
+     "Citizen": 7,
+     "U.S. House": 95,
+     "U.S. Senate": 103
+    },
+    "bills": {
+     "filed": 10,
+     "enacted": 0,
+     "died": 0,
+     "tried": 20
+    },
+    "funnelKeys": 6,
+    "errors": 0,
+    "errs": []
+   },
+   "timings": {
+    "totalMs": 39549.9,
+    "stepsMs": 28885.6
+   },
+   "peakRssKb": 592676,
+   "cacheStats": {
+    "exp": {
+     "calls": 175670,
+     "hits": 30299,
+     "evicted": 79229,
+     "peak": 65536,
+     "cap": 65536
+    },
+    "log": {
+     "calls": 108596,
+     "hits": 45915,
+     "evicted": 0,
+     "peak": 62681,
+     "cap": 65536
+    },
+    "log10": {
+     "calls": 107117,
+     "hits": 90599,
+     "evicted": 134,
+     "peak": 16384,
+     "cap": 16384
+    },
+    "sin": {
+     "calls": 2898570,
+     "hits": 2505909,
+     "evicted": 261589,
+     "peak": 131072,
+     "cap": 131072
+    },
+    "cos": {
+     "calls": 0,
+     "hits": 0,
+     "evicted": 0,
+     "peak": 0,
+     "cap": 65536
+    },
+    "sqrt": {
+     "calls": 22585,
+     "hits": 20555,
+     "evicted": 0,
+     "peak": 2030,
+     "cap": 16384
+    },
+    "tanh": {
+     "calls": 21668,
+     "hits": 873,
+     "evicted": 0,
+     "peak": 10356,
+     "cap": 16384
+    },
+    "power": {
+     "calls": 1659037,
+     "hits": 1350725,
+     "evicted": 177240,
+     "peak": 131072,
+     "cap": 131072
+    }
+   },
+   "traceHash": "7d1f997e4905bbc2eea0e8a2e29b14be8eed57724bf040bd45752f1e912d01f2"
+  },
+  "ct/node22": {
+   "q": 128,
+   "runtime": "v22.24.0",
+   "summary": {
+    "q": 128,
+    "held": 1,
+    "age": 61,
+    "cash": 22,
+    "off": 5,
+    "run": "pres",
+    "en": {
+     "yr": 2058,
+     "k": "seat"
+    },
+    "obs": 0,
+    "elections": 9,
+    "won": 5,
+    "lost": 4,
+    "wonOffices": [
+     "seat",
+     "seat",
+     "ush",
+     "uss",
+     "seat"
+    ],
+    "lostOffices": [
+     "ush",
+     "ush",
+     "ush",
+     "pres"
+    ],
+    "first": {
+     "State House": 1,
+     "Citizen": 7,
+     "U.S. House": 95,
+     "U.S. Senate": 103
+    },
+    "bills": {
+     "filed": 10,
+     "enacted": 0,
+     "died": 0,
+     "tried": 20
+    },
+    "funnelKeys": 6,
+    "errors": 0,
+    "errs": []
+   },
+   "timings": {
+    "totalMs": 63909.4,
+    "stepsMs": 46925.7
+   },
+   "peakRssKb": 558184,
+   "cacheStats": null,
+   "traceHash": "7d1f997e4905bbc2eea0e8a2e29b14be8eed57724bf040bd45752f1e912d01f2"
+  },
+  "opt/node22": {
+   "q": 128,
+   "runtime": "v22.24.0",
+   "summary": {
+    "q": 128,
+    "held": 1,
+    "age": 61,
+    "cash": 22,
+    "off": 5,
+    "run": "pres",
+    "en": {
+     "yr": 2058,
+     "k": "seat"
+    },
+    "obs": 0,
+    "elections": 9,
+    "won": 5,
+    "lost": 4,
+    "wonOffices": [
+     "seat",
+     "seat",
+     "ush",
+     "uss",
+     "seat"
+    ],
+    "lostOffices": [
+     "ush",
+     "ush",
+     "ush",
+     "pres"
+    ],
+    "first": {
+     "State House": 1,
+     "Citizen": 7,
+     "U.S. House": 95,
+     "U.S. Senate": 103
+    },
+    "bills": {
+     "filed": 10,
+     "enacted": 0,
+     "died": 0,
+     "tried": 20
+    },
+    "funnelKeys": 6,
+    "errors": 0,
+    "errs": []
+   },
+   "timings": {
+    "totalMs": 42853.8,
+    "stepsMs": 28653.7
+   },
+   "peakRssKb": 679028,
+   "cacheStats": {
+    "exp": {
+     "calls": 175670,
+     "hits": 30299,
+     "evicted": 79229,
+     "peak": 65536,
+     "cap": 65536
+    },
+    "log": {
+     "calls": 108596,
+     "hits": 45915,
+     "evicted": 0,
+     "peak": 62681,
+     "cap": 65536
+    },
+    "log10": {
+     "calls": 116863,
+     "hits": 100345,
+     "evicted": 134,
+     "peak": 16384,
+     "cap": 16384
+    },
+    "sin": {
+     "calls": 2918062,
+     "hits": 2525401,
+     "evicted": 261589,
+     "peak": 131072,
+     "cap": 131072
+    },
+    "cos": {
+     "calls": 0,
+     "hits": 0,
+     "evicted": 0,
+     "peak": 0,
+     "cap": 65536
+    },
+    "sqrt": {
+     "calls": 22585,
+     "hits": 20555,
+     "evicted": 0,
+     "peak": 2030,
+     "cap": 16384
+    },
+    "tanh": {
+     "calls": 21668,
+     "hits": 873,
+     "evicted": 0,
+     "peak": 10356,
+     "cap": 16384
+    },
+    "power": {
+     "calls": 1659037,
+     "hits": 1350725,
+     "evicted": 177240,
+     "peak": 131072,
+     "cap": 131072
+    }
+   },
+   "traceHash": "7d1f997e4905bbc2eea0e8a2e29b14be8eed57724bf040bd45752f1e912d01f2"
+  }
+ },
+ "cacheBounds": [
+  {
+   "run": "opt/node26",
+   "name": "exp",
+   "peak": 65536,
+   "cap": 65536,
+   "hits": 30299,
+   "calls": 175670,
+   "evicted": 79229,
+   "withinCap": true
+  },
+  {
+   "run": "opt/node26",
+   "name": "log",
+   "peak": 62681,
+   "cap": 65536,
+   "hits": 45915,
+   "calls": 108596,
+   "evicted": 0,
+   "withinCap": true
+  },
+  {
+   "run": "opt/node26",
+   "name": "log10",
+   "peak": 16384,
+   "cap": 16384,
+   "hits": 90599,
+   "calls": 107117,
+   "evicted": 134,
+   "withinCap": true
+  },
+  {
+   "run": "opt/node26",
+   "name": "sin",
+   "peak": 131072,
+   "cap": 131072,
+   "hits": 2505909,
+   "calls": 2898570,
+   "evicted": 261589,
+   "withinCap": true
+  },
+  {
+   "run": "opt/node26",
+   "name": "cos",
+   "peak": 0,
+   "cap": 65536,
+   "hits": 0,
+   "calls": 0,
+   "evicted": 0,
+   "withinCap": true
+  },
+  {
+   "run": "opt/node26",
+   "name": "sqrt",
+   "peak": 2030,
+   "cap": 16384,
+   "hits": 20555,
+   "calls": 22585,
+   "evicted": 0,
+   "withinCap": true
+  },
+  {
+   "run": "opt/node26",
+   "name": "tanh",
+   "peak": 10356,
+   "cap": 16384,
+   "hits": 873,
+   "calls": 21668,
+   "evicted": 0,
+   "withinCap": true
+  },
+  {
+   "run": "opt/node26",
+   "name": "power",
+   "peak": 131072,
+   "cap": 131072,
+   "hits": 1350725,
+   "calls": 1659037,
+   "evicted": 177240,
+   "withinCap": true
+  },
+  {
+   "run": "opt/node22",
+   "name": "exp",
+   "peak": 65536,
+   "cap": 65536,
+   "hits": 30299,
+   "calls": 175670,
+   "evicted": 79229,
+   "withinCap": true
+  },
+  {
+   "run": "opt/node22",
+   "name": "log",
+   "peak": 62681,
+   "cap": 65536,
+   "hits": 45915,
+   "calls": 108596,
+   "evicted": 0,
+   "withinCap": true
+  },
+  {
+   "run": "opt/node22",
+   "name": "log10",
+   "peak": 16384,
+   "cap": 16384,
+   "hits": 100345,
+   "calls": 116863,
+   "evicted": 134,
+   "withinCap": true
+  },
+  {
+   "run": "opt/node22",
+   "name": "sin",
+   "peak": 131072,
+   "cap": 131072,
+   "hits": 2525401,
+   "calls": 2918062,
+   "evicted": 261589,
+   "withinCap": true
+  },
+  {
+   "run": "opt/node22",
+   "name": "cos",
+   "peak": 0,
+   "cap": 65536,
+   "hits": 0,
+   "calls": 0,
+   "evicted": 0,
+   "withinCap": true
+  },
+  {
+   "run": "opt/node22",
+   "name": "sqrt",
+   "peak": 2030,
+   "cap": 16384,
+   "hits": 20555,
+   "calls": 22585,
+   "evicted": 0,
+   "withinCap": true
+  },
+  {
+   "run": "opt/node22",
+   "name": "tanh",
+   "peak": 10356,
+   "cap": 16384,
+   "hits": 873,
+   "calls": 21668,
+   "evicted": 0,
+   "withinCap": true
+  },
+  {
+   "run": "opt/node22",
+   "name": "power",
+   "peak": 131072,
+   "cap": 131072,
+   "hits": 1350725,
+   "calls": 1659037,
+   "evicted": 177240,
+   "withinCap": true
+  }
+ ],
+ "failures": []
+}

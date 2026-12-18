@@ -379,6 +379,15 @@
       "remote": "698db327ce530e51f69c6409794761482c1df243",
       "note": "CH60 evidence complete: CT qualified for explicit opt-in QA desktop candidate; direct/resume/desktop/gates/controls/bridge pass; performance target not met and documented; draft PR next.",
       "dirty": []
+    },
+    {
+      "at": "2026-12-18T17:23:23.000Z",
+      "branch": "freebuff/chamber-portable-performance-1218",
+      "head": "26d3ccb53c11350ed98ac0f3722565e749c0b820",
+      "owner": "fb2-chamber-portable-performance-1218-r1",
+      "remote": "f003247c7cf0391aa7df1545c1027fe6bb6d03f1",
+      "note": "CH62-R1: aggregation corrected in bench-summary.v2.json with 6 tests; proto exact on 6 cross-host holdouts and modestly faster than opt, target still not met; stopping with limits.",
+      "dirty": []
     }
   ]
 }
