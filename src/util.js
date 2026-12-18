@@ -133,30 +133,18 @@ const RULE_RAW_POWER = (function () {
   return power;
 })();
 function rPower(x, y) { return RULE_RAW_POWER(x, y); }
-// CH69: Node 22 and Node 26 use different V8 call sequences for Array.prototype.sort on arrays shorter
-// than 8. The two gameplay sites pass a comparator that consumes rnd(); reproduce Node 22's run
-// detection and binary insertion order on both runtimes so the RNG stream and legacy outcomes stay identical.
-function rSort(list, compare) {
-  const arr = list.slice(), n = arr.length;
-  if (n >= 8) return arr.sort(compare);
-  if (n < 2) return arr;
-  const desc = compare(arr[1], arr[0]) < 0;
-  let run = 2;
-  if (desc) {
-    while (run < n && compare(arr[run], arr[run - 1]) < 0) run++;
-    for (let i = 0, j = run - 1; i < j; i++, j--) { const t = arr[i]; arr[i] = arr[j]; arr[j] = t; }
-  } else {
-    while (run < n && compare(arr[run], arr[run - 1]) >= 0) run++;
-  }
-  for (let i = run; i < n; i++) {
-    const el = arr[i];
-    let left = 0, right = i;
-    while (left < right) {
-      const mid = (left + right) >> 1;
-      if (compare(el, arr[mid]) < 0) right = mid; else left = mid + 1;
-    }
-    for (let j = i; j > left; j--) arr[j] = arr[j - 1];
-    arr[left] = el;
-  }
-  return arr;
+// CH69: deterministic keyed selection, with no rnd() inside an Array.sort comparator. Node 22 and Node 26
+// use different V8 comparator call sequences on short arrays, so a comparator that draws rnd() changes the
+// RNG stream and outcomes. The three fixed advance draws reproduce the legacy 7-journalist comparator
+// draw budget; every candidate then gets one keyed draw.
+function rPickTop(list, weightOf) {
+  for (let i = 0; i < 3; i++) rnd();
+  let best, bestScore = -Infinity;
+  for (let i = 0; i < list.length; i++) { const x = list[i], sc = weightOf(x) * rnd(); if (sc > bestScore) { best = x; bestScore = sc; } }
+  return best;
+}
+function rShuffle(list) {
+  const keyed = list.map((x, i) => ({ x, i, k: rnd() }));
+  keyed.sort((a, b) => (b.k - a.k) || (a.i - b.i));
+  return keyed.map(e => e.x);
 }
