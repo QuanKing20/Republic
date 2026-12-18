@@ -1,0 +1,2111 @@
+{
+ "schema": "republic-ch67-verify/1",
+ "defaultOff": [
+  {
+   "tag": "s5-sparse",
+   "tab": "Stories",
+   "sameText": true
+  },
+  {
+   "tag": "s5-sparse",
+   "tab": "Laws",
+   "sameText": true
+  },
+  {
+   "tag": "s5-mid",
+   "tab": "Stories",
+   "sameText": true
+  },
+  {
+   "tag": "s5-mid",
+   "tab": "Laws",
+   "sameText": true
+  },
+  {
+   "tag": "s5-lawsparse",
+   "tab": "Stories",
+   "sameText": true
+  },
+  {
+   "tag": "s5-lawsparse",
+   "tab": "Laws",
+   "sameText": true
+  },
+  {
+   "tag": "s5-lawdense",
+   "tab": "Stories",
+   "sameText": true
+  },
+  {
+   "tag": "s5-lawdense",
+   "tab": "Laws",
+   "sameText": true
+  },
+  {
+   "tag": "s11-sparse",
+   "tab": "Stories",
+   "sameText": true
+  },
+  {
+   "tag": "s11-sparse",
+   "tab": "Laws",
+   "sameText": true
+  },
+  {
+   "tag": "s11-mid",
+   "tab": "Stories",
+   "sameText": true
+  },
+  {
+   "tag": "s11-mid",
+   "tab": "Laws",
+   "sameText": true
+  },
+  {
+   "tag": "s11-lawsparse",
+   "tab": "Stories",
+   "sameText": true
+  },
+  {
+   "tag": "s11-lawsparse",
+   "tab": "Laws",
+   "sameText": true
+  },
+  {
+   "tag": "s11-lawdense",
+   "tab": "Stories",
+   "sameText": true
+  },
+  {
+   "tag": "s11-lawdense",
+   "tab": "Laws",
+   "sameText": true
+  },
+  {
+   "tag": "s23-sparse",
+   "tab": "Stories",
+   "sameText": true
+  },
+  {
+   "tag": "s23-sparse",
+   "tab": "Laws",
+   "sameText": true
+  },
+  {
+   "tag": "s23-mid",
+   "tab": "Stories",
+   "sameText": true
+  },
+  {
+   "tag": "s23-mid",
+   "tab": "Laws",
+   "sameText": true
+  },
+  {
+   "tag": "s23-lawsparse",
+   "tab": "Stories",
+   "sameText": true
+  },
+  {
+   "tag": "s23-lawsparse",
+   "tab": "Laws",
+   "sameText": true
+  },
+  {
+   "tag": "s23-lawdense",
+   "tab": "Stories",
+   "sameText": true
+  },
+  {
+   "tag": "s23-lawdense",
+   "tab": "Laws",
+   "sameText": true
+  }
+ ],
+ "parity": [
+  {
+   "tag": "s5-sparse",
+   "tab": "Stories",
+   "mode": "A",
+   "same": true
+  },
+  {
+   "tag": "s5-sparse",
+   "tab": "Laws",
+   "mode": "A",
+   "same": true
+  },
+  {
+   "tag": "s5-sparse",
+   "tab": "Stories",
+   "mode": "B",
+   "same": true
+  },
+  {
+   "tag": "s5-sparse",
+   "tab": "Laws",
+   "mode": "B",
+   "same": true
+  },
+  {
+   "tag": "s5-sparse",
+   "tab": "Stories",
+   "mode": "off",
+   "same": true
+  },
+  {
+   "tag": "s5-sparse",
+   "tab": "Laws",
+   "mode": "off",
+   "same": true
+  },
+  {
+   "tag": "s5-mid",
+   "tab": "Stories",
+   "mode": "A",
+   "same": true
+  },
+  {
+   "tag": "s5-mid",
+   "tab": "Laws",
+   "mode": "A",
+   "same": true
+  },
+  {
+   "tag": "s5-mid",
+   "tab": "Stories",
+   "mode": "B",
+   "same": true
+  },
+  {
+   "tag": "s5-mid",
+   "tab": "Laws",
+   "mode": "B",
+   "same": true
+  },
+  {
+   "tag": "s5-mid",
+   "tab": "Stories",
+   "mode": "off",
+   "same": true
+  },
+  {
+   "tag": "s5-mid",
+   "tab": "Laws",
+   "mode": "off",
+   "same": true
+  },
+  {
+   "tag": "s5-lawsparse",
+   "tab": "Stories",
+   "mode": "A",
+   "same": true
+  },
+  {
+   "tag": "s5-lawsparse",
+   "tab": "Laws",
+   "mode": "A",
+   "same": true
+  },
+  {
+   "tag": "s5-lawsparse",
+   "tab": "Stories",
+   "mode": "B",
+   "same": true
+  },
+  {
+   "tag": "s5-lawsparse",
+   "tab": "Laws",
+   "mode": "B",
+   "same": true
+  },
+  {
+   "tag": "s5-lawsparse",
+   "tab": "Stories",
+   "mode": "off",
+   "same": true
+  },
+  {
+   "tag": "s5-lawsparse",
+   "tab": "Laws",
+   "mode": "off",
+   "same": true
+  },
+  {
+   "tag": "s5-lawdense",
+   "tab": "Stories",
+   "mode": "A",
+   "same": true
+  },
+  {
+   "tag": "s5-lawdense",
+   "tab": "Laws",
+   "mode": "A",
+   "same": true
+  },
+  {
+   "tag": "s5-lawdense",
+   "tab": "Stories",
+   "mode": "B",
+   "same": true
+  },
+  {
+   "tag": "s5-lawdense",
+   "tab": "Laws",
+   "mode": "B",
+   "same": true
+  },
+  {
+   "tag": "s5-lawdense",
+   "tab": "Stories",
+   "mode": "off",
+   "same": true
+  },
+  {
+   "tag": "s5-lawdense",
+   "tab": "Laws",
+   "mode": "off",
+   "same": true
+  },
+  {
+   "tag": "s11-sparse",
+   "tab": "Stories",
+   "mode": "A",
+   "same": true
+  },
+  {
+   "tag": "s11-sparse",
+   "tab": "Laws",
+   "mode": "A",
+   "same": true
+  },
+  {
+   "tag": "s11-sparse",
+   "tab": "Stories",
+   "mode": "B",
+   "same": true
+  },
+  {
+   "tag": "s11-sparse",
+   "tab": "Laws",
+   "mode": "B",
+   "same": true
+  },
+  {
+   "tag": "s11-sparse",
+   "tab": "Stories",
+   "mode": "off",
+   "same": true
+  },
+  {
+   "tag": "s11-sparse",
+   "tab": "Laws",
+   "mode": "off",
+   "same": true
+  },
+  {
+   "tag": "s11-mid",
+   "tab": "Stories",
+   "mode": "A",
+   "same": true
+  },
+  {
+   "tag": "s11-mid",
+   "tab": "Laws",
+   "mode": "A",
+   "same": true
+  },
+  {
+   "tag": "s11-mid",
+   "tab": "Stories",
+   "mode": "B",
+   "same": true
+  },
+  {
+   "tag": "s11-mid",
+   "tab": "Laws",
+   "mode": "B",
+   "same": true
+  },
+  {
+   "tag": "s11-mid",
+   "tab": "Stories",
+   "mode": "off",
+   "same": true
+  },
+  {
+   "tag": "s11-mid",
+   "tab": "Laws",
+   "mode": "off",
+   "same": true
+  },
+  {
+   "tag": "s11-lawsparse",
+   "tab": "Stories",
+   "mode": "A",
+   "same": true
+  },
+  {
+   "tag": "s11-lawsparse",
+   "tab": "Laws",
+   "mode": "A",
+   "same": true
+  },
+  {
+   "tag": "s11-lawsparse",
+   "tab": "Stories",
+   "mode": "B",
+   "same": true
+  },
+  {
+   "tag": "s11-lawsparse",
+   "tab": "Laws",
+   "mode": "B",
+   "same": true
+  },
+  {
+   "tag": "s11-lawsparse",
+   "tab": "Stories",
+   "mode": "off",
+   "same": true
+  },
+  {
+   "tag": "s11-lawsparse",
+   "tab": "Laws",
+   "mode": "off",
+   "same": true
+  },
+  {
+   "tag": "s11-lawdense",
+   "tab": "Stories",
+   "mode": "A",
+   "same": true
+  },
+  {
+   "tag": "s11-lawdense",
+   "tab": "Laws",
+   "mode": "A",
+   "same": true
+  },
+  {
+   "tag": "s11-lawdense",
+   "tab": "Stories",
+   "mode": "B",
+   "same": true
+  },
+  {
+   "tag": "s11-lawdense",
+   "tab": "Laws",
+   "mode": "B",
+   "same": true
+  },
+  {
+   "tag": "s11-lawdense",
+   "tab": "Stories",
+   "mode": "off",
+   "same": true
+  },
+  {
+   "tag": "s11-lawdense",
+   "tab": "Laws",
+   "mode": "off",
+   "same": true
+  },
+  {
+   "tag": "s23-sparse",
+   "tab": "Stories",
+   "mode": "A",
+   "same": true
+  },
+  {
+   "tag": "s23-sparse",
+   "tab": "Laws",
+   "mode": "A",
+   "same": true
+  },
+  {
+   "tag": "s23-sparse",
+   "tab": "Stories",
+   "mode": "B",
+   "same": true
+  },
+  {
+   "tag": "s23-sparse",
+   "tab": "Laws",
+   "mode": "B",
+   "same": true
+  },
+  {
+   "tag": "s23-sparse",
+   "tab": "Stories",
+   "mode": "off",
+   "same": true
+  },
+  {
+   "tag": "s23-sparse",
+   "tab": "Laws",
+   "mode": "off",
+   "same": true
+  },
+  {
+   "tag": "s23-mid",
+   "tab": "Stories",
+   "mode": "A",
+   "same": true
+  },
+  {
+   "tag": "s23-mid",
+   "tab": "Laws",
+   "mode": "A",
+   "same": true
+  },
+  {
+   "tag": "s23-mid",
+   "tab": "Stories",
+   "mode": "B",
+   "same": true
+  },
+  {
+   "tag": "s23-mid",
+   "tab": "Laws",
+   "mode": "B",
+   "same": true
+  },
+  {
+   "tag": "s23-mid",
+   "tab": "Stories",
+   "mode": "off",
+   "same": true
+  },
+  {
+   "tag": "s23-mid",
+   "tab": "Laws",
+   "mode": "off",
+   "same": true
+  },
+  {
+   "tag": "s23-lawsparse",
+   "tab": "Stories",
+   "mode": "A",
+   "same": true
+  },
+  {
+   "tag": "s23-lawsparse",
+   "tab": "Laws",
+   "mode": "A",
+   "same": true
+  },
+  {
+   "tag": "s23-lawsparse",
+   "tab": "Stories",
+   "mode": "B",
+   "same": true
+  },
+  {
+   "tag": "s23-lawsparse",
+   "tab": "Laws",
+   "mode": "B",
+   "same": true
+  },
+  {
+   "tag": "s23-lawsparse",
+   "tab": "Stories",
+   "mode": "off",
+   "same": true
+  },
+  {
+   "tag": "s23-lawsparse",
+   "tab": "Laws",
+   "mode": "off",
+   "same": true
+  },
+  {
+   "tag": "s23-lawdense",
+   "tab": "Stories",
+   "mode": "A",
+   "same": true
+  },
+  {
+   "tag": "s23-lawdense",
+   "tab": "Laws",
+   "mode": "A",
+   "same": true
+  },
+  {
+   "tag": "s23-lawdense",
+   "tab": "Stories",
+   "mode": "B",
+   "same": true
+  },
+  {
+   "tag": "s23-lawdense",
+   "tab": "Laws",
+   "mode": "B",
+   "same": true
+  },
+  {
+   "tag": "s23-lawdense",
+   "tab": "Stories",
+   "mode": "off",
+   "same": true
+  },
+  {
+   "tag": "s23-lawdense",
+   "tab": "Laws",
+   "mode": "off",
+   "same": true
+  }
+ ],
+ "laws": [
+  {
+   "tag": "s5-mid",
+   "variant": "A",
+   "laws": 10,
+   "chips": {
+    "All laws": 10,
+    "In force": 9,
+    "Scheduled": 0,
+    "Suspended": 0,
+    "Struck down": 1,
+    "Repealed": 0,
+    "Expired or ended": 0,
+    "Carried out": 0,
+    "Unresolved": 0,
+    "Mixed": 0
+   },
+   "rows": 10
+  },
+  {
+   "tag": "s5-mid",
+   "variant": "B",
+   "laws": 10,
+   "chips": {
+    "All laws": 10,
+    "In force": 9,
+    "Scheduled": 0,
+    "Suspended": 0,
+    "Struck down": 1,
+    "Repealed": 0,
+    "Expired or ended": 0,
+    "Carried out": 0,
+    "Unresolved": 0,
+    "Mixed": 0
+   },
+   "rows": 10
+  },
+  {
+   "tag": "s5-lawdense",
+   "variant": "A",
+   "laws": 27,
+   "chips": {
+    "All laws": 27,
+    "In force": 18,
+    "Scheduled": 2,
+    "Suspended": 2,
+    "Struck down": 2,
+    "Repealed": 1,
+    "Expired or ended": 3,
+    "Carried out": 1,
+    "Unresolved": 1,
+    "Mixed": 2
+   },
+   "rows": 27
+  },
+  {
+   "tag": "s5-lawdense",
+   "variant": "B",
+   "laws": 27,
+   "chips": {
+    "All laws": 27,
+    "In force": 18,
+    "Scheduled": 2,
+    "Suspended": 2,
+    "Struck down": 2,
+    "Repealed": 1,
+    "Expired or ended": 3,
+    "Carried out": 1,
+    "Unresolved": 1,
+    "Mixed": 2
+   },
+   "rows": 27
+  },
+  {
+   "tag": "s11-mid",
+   "variant": "A",
+   "laws": 8,
+   "chips": {
+    "All laws": 8,
+    "In force": 8,
+    "Scheduled": 0,
+    "Suspended": 0,
+    "Struck down": 0,
+    "Repealed": 0,
+    "Expired or ended": 0,
+    "Carried out": 0,
+    "Unresolved": 0,
+    "Mixed": 0
+   },
+   "rows": 8
+  },
+  {
+   "tag": "s11-mid",
+   "variant": "B",
+   "laws": 8,
+   "chips": {
+    "All laws": 8,
+    "In force": 8,
+    "Scheduled": 0,
+    "Suspended": 0,
+    "Struck down": 0,
+    "Repealed": 0,
+    "Expired or ended": 0,
+    "Carried out": 0,
+    "Unresolved": 0,
+    "Mixed": 0
+   },
+   "rows": 8
+  },
+  {
+   "tag": "s11-lawdense",
+   "variant": "A",
+   "laws": 28,
+   "chips": {
+    "All laws": 28,
+    "In force": 21,
+    "Scheduled": 2,
+    "Suspended": 2,
+    "Struck down": 2,
+    "Repealed": 1,
+    "Expired or ended": 2,
+    "Carried out": 1,
+    "Unresolved": 1,
+    "Mixed": 3
+   },
+   "rows": 28
+  },
+  {
+   "tag": "s11-lawdense",
+   "variant": "B",
+   "laws": 28,
+   "chips": {
+    "All laws": 28,
+    "In force": 21,
+    "Scheduled": 2,
+    "Suspended": 2,
+    "Struck down": 2,
+    "Repealed": 1,
+    "Expired or ended": 2,
+    "Carried out": 1,
+    "Unresolved": 1,
+    "Mixed": 3
+   },
+   "rows": 28
+  },
+  {
+   "tag": "s23-mid",
+   "variant": "A",
+   "laws": 7,
+   "chips": {
+    "All laws": 7,
+    "In force": 7,
+    "Scheduled": 0,
+    "Suspended": 0,
+    "Struck down": 0,
+    "Repealed": 0,
+    "Expired or ended": 0,
+    "Carried out": 0,
+    "Unresolved": 0,
+    "Mixed": 0
+   },
+   "rows": 7
+  },
+  {
+   "tag": "s23-mid",
+   "variant": "B",
+   "laws": 7,
+   "chips": {
+    "All laws": 7,
+    "In force": 7,
+    "Scheduled": 0,
+    "Suspended": 0,
+    "Struck down": 0,
+    "Repealed": 0,
+    "Expired or ended": 0,
+    "Carried out": 0,
+    "Unresolved": 0,
+    "Mixed": 0
+   },
+   "rows": 7
+  },
+  {
+   "tag": "s23-lawdense",
+   "variant": "A",
+   "laws": 30,
+   "chips": {
+    "All laws": 30,
+    "In force": 21,
+    "Scheduled": 2,
+    "Suspended": 2,
+    "Struck down": 3,
+    "Repealed": 1,
+    "Expired or ended": 2,
+    "Carried out": 1,
+    "Unresolved": 1,
+    "Mixed": 2
+   },
+   "rows": 30
+  },
+  {
+   "tag": "s23-lawdense",
+   "variant": "B",
+   "laws": 30,
+   "chips": {
+    "All laws": 30,
+    "In force": 21,
+    "Scheduled": 2,
+    "Suspended": 2,
+    "Struck down": 3,
+    "Repealed": 1,
+    "Expired or ended": 2,
+    "Carried out": 1,
+    "Unresolved": 1,
+    "Mixed": 2
+   },
+   "rows": 30
+  }
+ ],
+ "lawsSearch": [],
+ "stories": [
+  {
+   "tag": "s5-sparse",
+   "variant": "A",
+   "home": 0,
+   "decide": 0,
+   "elsewhere": 0,
+   "closed": 0,
+   "cards": 0,
+   "files": 0
+  },
+  {
+   "tag": "s5-sparse",
+   "variant": "B",
+   "home": 0,
+   "decide": 0,
+   "elsewhere": 0,
+   "closed": 0,
+   "cards": 0,
+   "files": 0
+  },
+  {
+   "tag": "s5-mid",
+   "variant": "A",
+   "home": 2,
+   "decide": 1,
+   "elsewhere": 2,
+   "closed": 4,
+   "cards": 0,
+   "files": 8
+  },
+  {
+   "tag": "s5-mid",
+   "variant": "B",
+   "home": 2,
+   "decide": 1,
+   "elsewhere": 2,
+   "closed": 4,
+   "cards": 8,
+   "files": 0
+  },
+  {
+   "tag": "s5-lawsparse",
+   "variant": "A",
+   "home": 2,
+   "decide": 2,
+   "elsewhere": 1,
+   "closed": 0,
+   "cards": 0,
+   "files": 3
+  },
+  {
+   "tag": "s5-lawsparse",
+   "variant": "B",
+   "home": 2,
+   "decide": 2,
+   "elsewhere": 1,
+   "closed": 0,
+   "cards": 3,
+   "files": 0
+  },
+  {
+   "tag": "s5-lawdense",
+   "variant": "A",
+   "home": 3,
+   "decide": 0,
+   "elsewhere": 3,
+   "closed": 4,
+   "cards": 0,
+   "files": 10
+  },
+  {
+   "tag": "s5-lawdense",
+   "variant": "B",
+   "home": 3,
+   "decide": 0,
+   "elsewhere": 3,
+   "closed": 4,
+   "cards": 10,
+   "files": 0
+  },
+  {
+   "tag": "s11-sparse",
+   "variant": "A",
+   "home": 0,
+   "decide": 0,
+   "elsewhere": 0,
+   "closed": 0,
+   "cards": 0,
+   "files": 0
+  },
+  {
+   "tag": "s11-sparse",
+   "variant": "B",
+   "home": 0,
+   "decide": 0,
+   "elsewhere": 0,
+   "closed": 0,
+   "cards": 0,
+   "files": 0
+  },
+  {
+   "tag": "s11-mid",
+   "variant": "A",
+   "home": 3,
+   "decide": 2,
+   "elsewhere": 2,
+   "closed": 4,
+   "cards": 0,
+   "files": 9
+  },
+  {
+   "tag": "s11-mid",
+   "variant": "B",
+   "home": 3,
+   "decide": 2,
+   "elsewhere": 2,
+   "closed": 4,
+   "cards": 9,
+   "files": 0
+  },
+  {
+   "tag": "s11-lawsparse",
+   "variant": "A",
+   "home": 2,
+   "decide": 2,
+   "elsewhere": 0,
+   "closed": 0,
+   "cards": 0,
+   "files": 2
+  },
+  {
+   "tag": "s11-lawsparse",
+   "variant": "B",
+   "home": 2,
+   "decide": 2,
+   "elsewhere": 0,
+   "closed": 0,
+   "cards": 2,
+   "files": 0
+  },
+  {
+   "tag": "s11-lawdense",
+   "variant": "A",
+   "home": 2,
+   "decide": 1,
+   "elsewhere": 3,
+   "closed": 4,
+   "cards": 0,
+   "files": 9
+  },
+  {
+   "tag": "s11-lawdense",
+   "variant": "B",
+   "home": 2,
+   "decide": 1,
+   "elsewhere": 3,
+   "closed": 4,
+   "cards": 9,
+   "files": 0
+  },
+  {
+   "tag": "s23-sparse",
+   "variant": "A",
+   "home": 0,
+   "decide": 0,
+   "elsewhere": 0,
+   "closed": 0,
+   "cards": 0,
+   "files": 0
+  },
+  {
+   "tag": "s23-sparse",
+   "variant": "B",
+   "home": 0,
+   "decide": 0,
+   "elsewhere": 0,
+   "closed": 0,
+   "cards": 0,
+   "files": 0
+  },
+  {
+   "tag": "s23-mid",
+   "variant": "A",
+   "home": 3,
+   "decide": 1,
+   "elsewhere": 3,
+   "closed": 4,
+   "cards": 0,
+   "files": 10
+  },
+  {
+   "tag": "s23-mid",
+   "variant": "B",
+   "home": 3,
+   "decide": 1,
+   "elsewhere": 3,
+   "closed": 4,
+   "cards": 10,
+   "files": 0
+  },
+  {
+   "tag": "s23-lawsparse",
+   "variant": "A",
+   "home": 1,
+   "decide": 1,
+   "elsewhere": 2,
+   "closed": 0,
+   "cards": 0,
+   "files": 3
+  },
+  {
+   "tag": "s23-lawsparse",
+   "variant": "B",
+   "home": 1,
+   "decide": 1,
+   "elsewhere": 2,
+   "closed": 0,
+   "cards": 3,
+   "files": 0
+  },
+  {
+   "tag": "s23-lawdense",
+   "variant": "A",
+   "home": 3,
+   "decide": 0,
+   "elsewhere": 1,
+   "closed": 4,
+   "cards": 0,
+   "files": 8
+  },
+  {
+   "tag": "s23-lawdense",
+   "variant": "B",
+   "home": 3,
+   "decide": 0,
+   "elsewhere": 1,
+   "closed": 4,
+   "cards": 8,
+   "files": 0
+  }
+ ],
+ "actions": [
+  {
+   "seed": 5,
+   "ok": true,
+   "orig": "Draft a supply bill (homes + looser zoning)",
+   "same": true
+  },
+  {
+   "seed": 11,
+   "ok": true,
+   "orig": "Offer a $13 million package",
+   "same": true
+  },
+  {
+   "seed": 23,
+   "ok": true,
+   "orig": "Order coal and gas retirements paused for two years",
+   "same": true
+  }
+ ],
+ "transitions": [
+  {
+   "seed": 5,
+   "label": "enacted",
+   "variant": "A",
+   "laws": 3,
+   "bad": 0
+  },
+  {
+   "seed": 5,
+   "label": "enacted",
+   "variant": "B",
+   "laws": 3,
+   "bad": 0
+  },
+  {
+   "seed": 5,
+   "label": "court pauses",
+   "variant": "A",
+   "laws": 3,
+   "bad": 0
+  },
+  {
+   "seed": 5,
+   "label": "court pauses",
+   "variant": "B",
+   "laws": 3,
+   "bad": 0
+  },
+  {
+   "seed": 5,
+   "label": "court strikes",
+   "variant": "A",
+   "laws": 3,
+   "bad": 0
+  },
+  {
+   "seed": 5,
+   "label": "court strikes",
+   "variant": "B",
+   "laws": 3,
+   "bad": 0
+  },
+  {
+   "seed": 5,
+   "label": "ruling reversed",
+   "variant": "A",
+   "laws": 3,
+   "bad": 0
+  },
+  {
+   "seed": 5,
+   "label": "ruling reversed",
+   "variant": "B",
+   "laws": 3,
+   "bad": 0
+  },
+  {
+   "seed": 5,
+   "label": "repeal runs",
+   "variant": "A",
+   "laws": 4,
+   "bad": 0
+  },
+  {
+   "seed": 5,
+   "label": "repeal runs",
+   "variant": "B",
+   "laws": 4,
+   "bad": 0
+  },
+  {
+   "seed": 5,
+   "label": "term expires",
+   "variant": "A",
+   "laws": 4,
+   "bad": 0
+  },
+  {
+   "seed": 5,
+   "label": "term expires",
+   "variant": "B",
+   "laws": 4,
+   "bad": 0
+  },
+  {
+   "seed": 5,
+   "label": "repeal of struck law",
+   "variant": "A",
+   "laws": 5,
+   "bad": 0
+  },
+  {
+   "seed": 5,
+   "label": "repeal of struck law",
+   "variant": "B",
+   "laws": 5,
+   "bad": 0
+  },
+  {
+   "seed": 5,
+   "label": "void no record",
+   "variant": "A",
+   "laws": 6,
+   "bad": 0
+  },
+  {
+   "seed": 5,
+   "label": "void no record",
+   "variant": "B",
+   "laws": 6,
+   "bad": 0
+  },
+  {
+   "seed": 11,
+   "label": "enacted",
+   "variant": "A",
+   "laws": 3,
+   "bad": 0
+  },
+  {
+   "seed": 11,
+   "label": "enacted",
+   "variant": "B",
+   "laws": 3,
+   "bad": 0
+  },
+  {
+   "seed": 11,
+   "label": "court pauses",
+   "variant": "A",
+   "laws": 3,
+   "bad": 0
+  },
+  {
+   "seed": 11,
+   "label": "court pauses",
+   "variant": "B",
+   "laws": 3,
+   "bad": 0
+  },
+  {
+   "seed": 11,
+   "label": "court strikes",
+   "variant": "A",
+   "laws": 3,
+   "bad": 0
+  },
+  {
+   "seed": 11,
+   "label": "court strikes",
+   "variant": "B",
+   "laws": 3,
+   "bad": 0
+  },
+  {
+   "seed": 11,
+   "label": "ruling reversed",
+   "variant": "A",
+   "laws": 3,
+   "bad": 0
+  },
+  {
+   "seed": 11,
+   "label": "ruling reversed",
+   "variant": "B",
+   "laws": 3,
+   "bad": 0
+  },
+  {
+   "seed": 11,
+   "label": "repeal runs",
+   "variant": "A",
+   "laws": 4,
+   "bad": 0
+  },
+  {
+   "seed": 11,
+   "label": "repeal runs",
+   "variant": "B",
+   "laws": 4,
+   "bad": 0
+  },
+  {
+   "seed": 11,
+   "label": "term expires",
+   "variant": "A",
+   "laws": 4,
+   "bad": 0
+  },
+  {
+   "seed": 11,
+   "label": "term expires",
+   "variant": "B",
+   "laws": 4,
+   "bad": 0
+  },
+  {
+   "seed": 11,
+   "label": "repeal of struck law",
+   "variant": "A",
+   "laws": 5,
+   "bad": 0
+  },
+  {
+   "seed": 11,
+   "label": "repeal of struck law",
+   "variant": "B",
+   "laws": 5,
+   "bad": 0
+  },
+  {
+   "seed": 11,
+   "label": "void no record",
+   "variant": "A",
+   "laws": 6,
+   "bad": 0
+  },
+  {
+   "seed": 11,
+   "label": "void no record",
+   "variant": "B",
+   "laws": 6,
+   "bad": 0
+  },
+  {
+   "seed": 23,
+   "label": "enacted",
+   "variant": "A",
+   "laws": 3,
+   "bad": 0
+  },
+  {
+   "seed": 23,
+   "label": "enacted",
+   "variant": "B",
+   "laws": 3,
+   "bad": 0
+  },
+  {
+   "seed": 23,
+   "label": "court pauses",
+   "variant": "A",
+   "laws": 3,
+   "bad": 0
+  },
+  {
+   "seed": 23,
+   "label": "court pauses",
+   "variant": "B",
+   "laws": 3,
+   "bad": 0
+  },
+  {
+   "seed": 23,
+   "label": "court strikes",
+   "variant": "A",
+   "laws": 3,
+   "bad": 0
+  },
+  {
+   "seed": 23,
+   "label": "court strikes",
+   "variant": "B",
+   "laws": 3,
+   "bad": 0
+  },
+  {
+   "seed": 23,
+   "label": "ruling reversed",
+   "variant": "A",
+   "laws": 3,
+   "bad": 0
+  },
+  {
+   "seed": 23,
+   "label": "ruling reversed",
+   "variant": "B",
+   "laws": 3,
+   "bad": 0
+  },
+  {
+   "seed": 23,
+   "label": "repeal runs",
+   "variant": "A",
+   "laws": 4,
+   "bad": 0
+  },
+  {
+   "seed": 23,
+   "label": "repeal runs",
+   "variant": "B",
+   "laws": 4,
+   "bad": 0
+  },
+  {
+   "seed": 23,
+   "label": "term expires",
+   "variant": "A",
+   "laws": 4,
+   "bad": 0
+  },
+  {
+   "seed": 23,
+   "label": "term expires",
+   "variant": "B",
+   "laws": 4,
+   "bad": 0
+  },
+  {
+   "seed": 23,
+   "label": "repeal of struck law",
+   "variant": "A",
+   "laws": 5,
+   "bad": 0
+  },
+  {
+   "seed": 23,
+   "label": "repeal of struck law",
+   "variant": "B",
+   "laws": 5,
+   "bad": 0
+  },
+  {
+   "seed": 23,
+   "label": "void no record",
+   "variant": "A",
+   "laws": 6,
+   "bad": 0
+  },
+  {
+   "seed": 23,
+   "label": "void no record",
+   "variant": "B",
+   "laws": 6,
+   "bad": 0
+  }
+ ],
+ "sizes": [
+  {
+   "size": "1280x720",
+   "tab": "Stories",
+   "kind": "mid",
+   "orig": {
+    "overflowX": 0,
+    "chars": 977,
+    "controls": 2,
+    "first": {
+     "inView": false,
+     "hit": true
+    },
+    "lawRowsAboveFold": 0
+   },
+   "A": {
+    "overflowX": 0,
+    "chars": 1288,
+    "controls": 9,
+    "first": {
+     "inView": true,
+     "hit": true
+    },
+    "lawRowsAboveFold": 0
+   },
+   "B": {
+    "overflowX": 0,
+    "chars": 1210,
+    "controls": 6,
+    "first": {
+     "inView": true,
+     "hit": true
+    },
+    "lawRowsAboveFold": 0
+   }
+  },
+  {
+   "size": "1280x720",
+   "tab": "Stories",
+   "kind": "sparse",
+   "orig": {
+    "overflowX": 0,
+    "chars": 407,
+    "controls": 0,
+    "first": null,
+    "lawRowsAboveFold": 0
+   },
+   "A": {
+    "overflowX": 0,
+    "chars": 578,
+    "controls": 4,
+    "first": {
+     "inView": true,
+     "hit": true
+    },
+    "lawRowsAboveFold": 0
+   },
+   "B": {
+    "overflowX": 0,
+    "chars": 615,
+    "controls": 4,
+    "first": {
+     "inView": true,
+     "hit": true
+    },
+    "lawRowsAboveFold": 0
+   }
+  },
+  {
+   "size": "1280x720",
+   "tab": "Laws",
+   "kind": "lawdense",
+   "orig": {
+    "overflowX": 0,
+    "chars": 722,
+    "controls": 1,
+    "first": null,
+    "lawRowsAboveFold": 0
+   },
+   "A": {
+    "overflowX": 0,
+    "chars": 751,
+    "controls": 18,
+    "first": {
+     "inView": true,
+     "hit": true
+    },
+    "lawRowsAboveFold": 6
+   },
+   "B": {
+    "overflowX": 0,
+    "chars": 646,
+    "controls": 21,
+    "first": {
+     "inView": true,
+     "hit": true
+    },
+    "lawRowsAboveFold": 9
+   }
+  },
+  {
+   "size": "1280x720",
+   "tab": "Laws",
+   "kind": "lawsparse",
+   "orig": {
+    "overflowX": 0,
+    "chars": 303,
+    "controls": 0,
+    "first": null,
+    "lawRowsAboveFold": 0
+   },
+   "A": {
+    "overflowX": 0,
+    "chars": 537,
+    "controls": 2,
+    "first": {
+     "inView": true,
+     "hit": true
+    },
+    "lawRowsAboveFold": 0
+   },
+   "B": {
+    "overflowX": 0,
+    "chars": 537,
+    "controls": 2,
+    "first": {
+     "inView": true,
+     "hit": true
+    },
+    "lawRowsAboveFold": 0
+   }
+  },
+  {
+   "size": "1440x900",
+   "tab": "Stories",
+   "kind": "mid",
+   "orig": {
+    "overflowX": 0,
+    "chars": 1523,
+    "controls": 5,
+    "first": {
+     "inView": true,
+     "hit": true
+    },
+    "lawRowsAboveFold": 0
+   },
+   "A": {
+    "overflowX": 0,
+    "chars": 1751,
+    "controls": 12,
+    "first": {
+     "inView": true,
+     "hit": true
+    },
+    "lawRowsAboveFold": 0
+   },
+   "B": {
+    "overflowX": 0,
+    "chars": 1670,
+    "controls": 7,
+    "first": {
+     "inView": true,
+     "hit": true
+    },
+    "lawRowsAboveFold": 0
+   }
+  },
+  {
+   "size": "1440x900",
+   "tab": "Stories",
+   "kind": "sparse",
+   "orig": {
+    "overflowX": 0,
+    "chars": 645,
+    "controls": 0,
+    "first": null,
+    "lawRowsAboveFold": 0
+   },
+   "A": {
+    "overflowX": 0,
+    "chars": 599,
+    "controls": 4,
+    "first": {
+     "inView": true,
+     "hit": true
+    },
+    "lawRowsAboveFold": 0
+   },
+   "B": {
+    "overflowX": 0,
+    "chars": 636,
+    "controls": 4,
+    "first": {
+     "inView": true,
+     "hit": true
+    },
+    "lawRowsAboveFold": 0
+   }
+  },
+  {
+   "size": "1440x900",
+   "tab": "Laws",
+   "kind": "lawdense",
+   "orig": {
+    "overflowX": 0,
+    "chars": 918,
+    "controls": 1,
+    "first": null,
+    "lawRowsAboveFold": 0
+   },
+   "A": {
+    "overflowX": 0,
+    "chars": 1099,
+    "controls": 25,
+    "first": {
+     "inView": true,
+     "hit": true
+    },
+    "lawRowsAboveFold": 11
+   },
+   "B": {
+    "overflowX": 0,
+    "chars": 902,
+    "controls": 25,
+    "first": {
+     "inView": true,
+     "hit": true
+    },
+    "lawRowsAboveFold": 12
+   }
+  },
+  {
+   "size": "1440x900",
+   "tab": "Laws",
+   "kind": "lawsparse",
+   "orig": {
+    "overflowX": 0,
+    "chars": 303,
+    "controls": 0,
+    "first": null,
+    "lawRowsAboveFold": 0
+   },
+   "A": {
+    "overflowX": 0,
+    "chars": 537,
+    "controls": 2,
+    "first": {
+     "inView": true,
+     "hit": true
+    },
+    "lawRowsAboveFold": 0
+   },
+   "B": {
+    "overflowX": 0,
+    "chars": 537,
+    "controls": 2,
+    "first": {
+     "inView": true,
+     "hit": true
+    },
+    "lawRowsAboveFold": 0
+   }
+  },
+  {
+   "size": "1920x1080",
+   "tab": "Stories",
+   "kind": "mid",
+   "orig": {
+    "overflowX": 0,
+    "chars": 1849,
+    "controls": 7,
+    "first": {
+     "inView": true,
+     "hit": true
+    },
+    "lawRowsAboveFold": 0
+   },
+   "A": {
+    "overflowX": 0,
+    "chars": 1906,
+    "controls": 14,
+    "first": {
+     "inView": true,
+     "hit": true
+    },
+    "lawRowsAboveFold": 0
+   },
+   "B": {
+    "overflowX": 0,
+    "chars": 2068,
+    "controls": 10,
+    "first": {
+     "inView": true,
+     "hit": true
+    },
+    "lawRowsAboveFold": 0
+   }
+  },
+  {
+   "size": "1920x1080",
+   "tab": "Stories",
+   "kind": "sparse",
+   "orig": {
+    "overflowX": 0,
+    "chars": 677,
+    "controls": 1,
+    "first": null,
+    "lawRowsAboveFold": 0
+   },
+   "A": {
+    "overflowX": 0,
+    "chars": 599,
+    "controls": 4,
+    "first": {
+     "inView": true,
+     "hit": true
+    },
+    "lawRowsAboveFold": 0
+   },
+   "B": {
+    "overflowX": 0,
+    "chars": 636,
+    "controls": 4,
+    "first": {
+     "inView": true,
+     "hit": true
+    },
+    "lawRowsAboveFold": 0
+   }
+  },
+  {
+   "size": "1920x1080",
+   "tab": "Laws",
+   "kind": "lawdense",
+   "orig": {
+    "overflowX": 0,
+    "chars": 1124,
+    "controls": 2,
+    "first": null,
+    "lawRowsAboveFold": 0
+   },
+   "A": {
+    "overflowX": 0,
+    "chars": 1414,
+    "controls": 31,
+    "first": {
+     "inView": true,
+     "hit": true
+    },
+    "lawRowsAboveFold": 17
+   },
+   "B": {
+    "overflowX": 0,
+    "chars": 1110,
+    "controls": 28,
+    "first": {
+     "inView": true,
+     "hit": true
+    },
+    "lawRowsAboveFold": 15
+   }
+  },
+  {
+   "size": "1920x1080",
+   "tab": "Laws",
+   "kind": "lawsparse",
+   "orig": {
+    "overflowX": 0,
+    "chars": 303,
+    "controls": 0,
+    "first": null,
+    "lawRowsAboveFold": 0
+   },
+   "A": {
+    "overflowX": 0,
+    "chars": 537,
+    "controls": 2,
+    "first": {
+     "inView": true,
+     "hit": true
+    },
+    "lawRowsAboveFold": 0
+   },
+   "B": {
+    "overflowX": 0,
+    "chars": 537,
+    "controls": 2,
+    "first": {
+     "inView": true,
+     "hit": true
+    },
+    "lawRowsAboveFold": 0
+   }
+  },
+  {
+   "size": "2560x1600",
+   "tab": "Stories",
+   "kind": "mid",
+   "orig": {
+    "overflowX": 0,
+    "chars": 1879,
+    "controls": 7,
+    "first": {
+     "inView": true,
+     "hit": true
+    },
+    "lawRowsAboveFold": 0
+   },
+   "A": {
+    "overflowX": 0,
+    "chars": 1967,
+    "controls": 15,
+    "first": {
+     "inView": true,
+     "hit": true
+    },
+    "lawRowsAboveFold": 0
+   },
+   "B": {
+    "overflowX": 0,
+    "chars": 2262,
+    "controls": 12,
+    "first": {
+     "inView": true,
+     "hit": true
+    },
+    "lawRowsAboveFold": 0
+   }
+  },
+  {
+   "size": "2560x1600",
+   "tab": "Stories",
+   "kind": "sparse",
+   "orig": {
+    "overflowX": 0,
+    "chars": 677,
+    "controls": 1,
+    "first": null,
+    "lawRowsAboveFold": 0
+   },
+   "A": {
+    "overflowX": 0,
+    "chars": 599,
+    "controls": 4,
+    "first": {
+     "inView": true,
+     "hit": true
+    },
+    "lawRowsAboveFold": 0
+   },
+   "B": {
+    "overflowX": 0,
+    "chars": 636,
+    "controls": 4,
+    "first": {
+     "inView": true,
+     "hit": true
+    },
+    "lawRowsAboveFold": 0
+   }
+  },
+  {
+   "size": "2560x1600",
+   "tab": "Laws",
+   "kind": "lawdense",
+   "orig": {
+    "overflowX": 0,
+    "chars": 1223,
+    "controls": 2,
+    "first": null,
+    "lawRowsAboveFold": 0
+   },
+   "A": {
+    "overflowX": 0,
+    "chars": 1602,
+    "controls": 34,
+    "first": {
+     "inView": true,
+     "hit": true
+    },
+    "lawRowsAboveFold": 20
+   },
+   "B": {
+    "overflowX": 0,
+    "chars": 1169,
+    "controls": 29,
+    "first": {
+     "inView": true,
+     "hit": true
+    },
+    "lawRowsAboveFold": 17
+   }
+  },
+  {
+   "size": "2560x1600",
+   "tab": "Laws",
+   "kind": "lawsparse",
+   "orig": {
+    "overflowX": 0,
+    "chars": 303,
+    "controls": 0,
+    "first": null,
+    "lawRowsAboveFold": 0
+   },
+   "A": {
+    "overflowX": 0,
+    "chars": 537,
+    "controls": 2,
+    "first": {
+     "inView": true,
+     "hit": true
+    },
+    "lawRowsAboveFold": 0
+   },
+   "B": {
+    "overflowX": 0,
+    "chars": 537,
+    "controls": 2,
+    "first": {
+     "inView": true,
+     "hit": true
+    },
+    "lawRowsAboveFold": 0
+   }
+  }
+ ],
+ "keyboard": [
+  {
+   "screen": "Laws",
+   "q": "ch67l=A",
+   "toSearch": 28,
+   "afterType": 0,
+   "toChip": 2,
+   "chipPressed": "true",
+   "toRow": 9,
+   "rowActivated": true,
+   "ring": true
+  },
+  {
+   "screen": "Laws",
+   "q": "ch67l=B",
+   "toSearch": 28,
+   "afterType": 0,
+   "toChip": 2,
+   "chipPressed": "true",
+   "toRow": 10,
+   "rowActivated": true,
+   "ring": true
+  },
+  {
+   "screen": "Stories",
+   "q": "ch67s=A",
+   "toFile": 28,
+   "ring": true,
+   "afterEnterSelected": "Housing · Your stateOhio housing costs hit 6.18× incomeDecide within 2 quarters"
+  },
+  {
+   "screen": "Stories",
+   "q": "ch67s=B",
+   "toFile": 28,
+   "ring": true,
+   "toOption": 1
+  }
+ ],
+ "axe": [
+  {
+   "screen": "Stories",
+   "q": "ch67s=A",
+   "kind": "mid",
+   "violations": []
+  },
+  {
+   "screen": "Stories",
+   "q": "ch67s=B",
+   "kind": "mid",
+   "violations": []
+  },
+  {
+   "screen": "Stories",
+   "q": "ch67s=A",
+   "kind": "sparse",
+   "violations": []
+  },
+  {
+   "screen": "Stories",
+   "q": "ch67s=B",
+   "kind": "sparse",
+   "violations": []
+  },
+  {
+   "screen": "Laws",
+   "q": "ch67l=A",
+   "kind": "lawdense",
+   "violations": []
+  },
+  {
+   "screen": "Laws",
+   "q": "ch67l=B",
+   "kind": "lawdense",
+   "violations": []
+  },
+  {
+   "screen": "Laws",
+   "q": "ch67l=A",
+   "kind": "lawsparse",
+   "violations": []
+  },
+  {
+   "screen": "Laws",
+   "q": "ch67l=B",
+   "kind": "lawsparse",
+   "violations": []
+  }
+ ],
+ "emptyStates": [
+  {
+   "tag": "s5-sparse",
+   "variant": "A",
+   "tab": "Laws",
+   "ok": true
+  },
+  {
+   "tag": "s5-sparse",
+   "variant": "B",
+   "tab": "Laws",
+   "ok": true
+  },
+  {
+   "tag": "s5-sparse",
+   "variant": "A",
+   "tab": "Stories",
+   "ok": true,
+   "bills": 5
+  },
+  {
+   "tag": "s5-sparse",
+   "variant": "B",
+   "tab": "Stories",
+   "ok": true,
+   "bills": 5
+  },
+  {
+   "tag": "s5-lawsparse",
+   "variant": "A",
+   "tab": "Laws",
+   "ok": true
+  },
+  {
+   "tag": "s5-lawsparse",
+   "variant": "B",
+   "tab": "Laws",
+   "ok": true
+  },
+  {
+   "tag": "s11-sparse",
+   "variant": "A",
+   "tab": "Laws",
+   "ok": true
+  },
+  {
+   "tag": "s11-sparse",
+   "variant": "B",
+   "tab": "Laws",
+   "ok": true
+  },
+  {
+   "tag": "s11-sparse",
+   "variant": "A",
+   "tab": "Stories",
+   "ok": true,
+   "bills": 5
+  },
+  {
+   "tag": "s11-sparse",
+   "variant": "B",
+   "tab": "Stories",
+   "ok": true,
+   "bills": 5
+  },
+  {
+   "tag": "s11-lawsparse",
+   "variant": "A",
+   "tab": "Laws",
+   "ok": true
+  },
+  {
+   "tag": "s11-lawsparse",
+   "variant": "B",
+   "tab": "Laws",
+   "ok": true
+  },
+  {
+   "tag": "s23-sparse",
+   "variant": "A",
+   "tab": "Laws",
+   "ok": true
+  },
+  {
+   "tag": "s23-sparse",
+   "variant": "B",
+   "tab": "Laws",
+   "ok": true
+  },
+  {
+   "tag": "s23-sparse",
+   "variant": "A",
+   "tab": "Stories",
+   "ok": true,
+   "bills": 5
+  },
+  {
+   "tag": "s23-sparse",
+   "variant": "B",
+   "tab": "Stories",
+   "ok": true,
+   "bills": 5
+  },
+  {
+   "tag": "s23-lawsparse",
+   "variant": "A",
+   "tab": "Laws",
+   "ok": true
+  },
+  {
+   "tag": "s23-lawsparse",
+   "variant": "B",
+   "tab": "Laws",
+   "ok": true
+  }
+ ],
+ "failures": [],
+ "errors": 0,
+ "shots": 48
+}
