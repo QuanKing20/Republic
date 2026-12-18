@@ -1,0 +1,375 @@
+[
+  {
+    "runs": [
+      {
+        "width": 1280,
+        "height": 720,
+        "dpr": 1,
+        "initial": "dusk",
+        "shots": [
+          "original-title",
+          "ink-title",
+          "studio-title",
+          "dusk-title",
+          "dusk-portrait",
+          "original-office",
+          "original-elections",
+          "original-press",
+          "original-poll",
+          "ink-office",
+          "ink-elections",
+          "ink-press",
+          "ink-poll",
+          "studio-office",
+          "studio-elections",
+          "studio-press",
+          "studio-poll",
+          "dusk-office",
+          "dusk-elections",
+          "dusk-press",
+          "dusk-poll"
+        ],
+        "timing": {
+          "originalElections": {
+            "median": 45.7,
+            "max": 59.2,
+            "heap": 7210860
+          },
+          "originalPress": {
+            "median": 21.4,
+            "max": 43.8,
+            "heap": 7271044
+          },
+          "inkElections": {
+            "median": 33.5,
+            "max": 100.4,
+            "heap": 7394924
+          },
+          "inkPress": {
+            "median": 14.1,
+            "max": 31.4,
+            "heap": 7415152
+          },
+          "studioElections": {
+            "median": 38.7,
+            "max": 66.7,
+            "heap": 7449016
+          },
+          "studioPress": {
+            "median": 16.4,
+            "max": 38.9,
+            "heap": 7463452
+          },
+          "duskElections": {
+            "median": 36.9,
+            "max": 153.3,
+            "heap": 7496312
+          },
+          "duskPress": {
+            "median": 15.8,
+            "max": 25.8,
+            "heap": 7507908
+          }
+        },
+        "axe": [
+          [
+            "ink-title",
+            []
+          ],
+          [
+            "studio-title",
+            []
+          ],
+          [
+            "dusk-title",
+            []
+          ],
+          [
+            "ink-office",
+            []
+          ],
+          [
+            "ink-elections",
+            []
+          ],
+          [
+            "ink-press",
+            []
+          ],
+          [
+            "ink-poll",
+            []
+          ],
+          [
+            "studio-office",
+            []
+          ],
+          [
+            "studio-elections",
+            []
+          ],
+          [
+            "studio-press",
+            []
+          ],
+          [
+            "studio-poll",
+            []
+          ],
+          [
+            "dusk-office",
+            []
+          ],
+          [
+            "dusk-elections",
+            []
+          ],
+          [
+            "dusk-press",
+            []
+          ],
+          [
+            "dusk-poll",
+            []
+          ]
+        ]
+      }
+    ],
+    "errors": [],
+    "chromium": "158.0.8127.0"
+  },
+  {
+    "runs": [
+      {
+        "width": 1440,
+        "height": 900,
+        "dpr": 1,
+        "initial": "studio",
+        "shots": [
+          "original-title",
+          "ink-title",
+          "studio-title",
+          "dusk-title",
+          "studio-portrait",
+          "original-office",
+          "original-elections",
+          "original-press",
+          "original-poll",
+          "ink-office",
+          "ink-elections",
+          "ink-press",
+          "ink-poll",
+          "studio-office",
+          "studio-elections",
+          "studio-press",
+          "studio-poll",
+          "dusk-office",
+          "dusk-elections",
+          "dusk-press",
+          "dusk-poll"
+        ],
+        "timing": {
+          "originalElections": {
+            "median": 46.3,
+            "max": 69.6,
+            "heap": 7085908
+          },
+          "originalPress": {
+            "median": 19.7,
+            "max": 44,
+            "heap": 7145696
+          },
+          "inkElections": {
+            "median": 59.1,
+            "max": 84.3,
+            "heap": 7270344
+          },
+          "inkPress": {
+            "median": 23.4,
+            "max": 52.2,
+            "heap": 7294000
+          },
+          "studioElections": {
+            "median": 71.9,
+            "max": 101.4,
+            "heap": 7328896
+          },
+          "studioPress": {
+            "median": 23.7,
+            "max": 47.7,
+            "heap": 7343652
+          },
+          "duskElections": {
+            "median": 53.5,
+            "max": 108.9,
+            "heap": 7377912
+          },
+          "duskPress": {
+            "median": 29.4,
+            "max": 73.5,
+            "heap": 7389332
+          }
+        },
+        "axe": []
+      }
+    ],
+    "errors": [],
+    "chromium": "158.0.8127.0"
+  },
+  {
+    "runs": [
+      {
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "initial": "ink",
+        "shots": [
+          "original-title",
+          "ink-title",
+          "studio-title",
+          "dusk-title",
+          "ink-portrait",
+          "original-office",
+          "original-elections",
+          "original-press",
+          "original-poll",
+          "ink-office",
+          "ink-elections",
+          "ink-press",
+          "ink-poll",
+          "studio-office",
+          "studio-elections",
+          "studio-press",
+          "studio-poll",
+          "dusk-office",
+          "dusk-elections",
+          "dusk-press",
+          "dusk-poll"
+        ],
+        "timing": {
+          "originalElections": {
+            "median": 83.8,
+            "max": 221.4,
+            "heap": 7075412
+          },
+          "originalPress": {
+            "median": 33.4,
+            "max": 83.7,
+            "heap": 7135648
+          },
+          "inkElections": {
+            "median": 40,
+            "max": 89.9,
+            "heap": 7258360
+          },
+          "inkPress": {
+            "median": 20.4,
+            "max": 33.9,
+            "heap": 7278724
+          },
+          "studioElections": {
+            "median": 40.8,
+            "max": 73.9,
+            "heap": 7315208
+          },
+          "studioPress": {
+            "median": 22.9,
+            "max": 54,
+            "heap": 7331300
+          },
+          "duskElections": {
+            "median": 56.9,
+            "max": 81.8,
+            "heap": 7363984
+          },
+          "duskPress": {
+            "median": 23.5,
+            "max": 87.3,
+            "heap": 7375276
+          }
+        },
+        "axe": []
+      }
+    ],
+    "errors": [],
+    "chromium": "158.0.8127.0"
+  },
+  {
+    "runs": [
+      {
+        "width": 2560,
+        "height": 1600,
+        "dpr": 1.25,
+        "initial": "original",
+        "shots": [
+          "original-title",
+          "ink-title",
+          "studio-title",
+          "dusk-title",
+          "original-portrait",
+          "original-office",
+          "original-elections",
+          "original-press",
+          "original-poll",
+          "ink-office",
+          "ink-elections",
+          "ink-press",
+          "ink-poll",
+          "studio-office",
+          "studio-elections",
+          "studio-press",
+          "studio-poll",
+          "dusk-office",
+          "dusk-elections",
+          "dusk-press",
+          "dusk-poll"
+        ],
+        "timing": {
+          "originalElections": {
+            "median": 59.3,
+            "max": 167.8,
+            "heap": 7058072
+          },
+          "originalPress": {
+            "median": 13.6,
+            "max": 49.9,
+            "heap": 7117424
+          },
+          "inkElections": {
+            "median": 63.3,
+            "max": 155.5,
+            "heap": 7247536
+          },
+          "inkPress": {
+            "median": 16.3,
+            "max": 55.7,
+            "heap": 7262296
+          },
+          "studioElections": {
+            "median": 63.8,
+            "max": 108.6,
+            "heap": 7299296
+          },
+          "studioPress": {
+            "median": 19.1,
+            "max": 108.5,
+            "heap": 7315280
+          },
+          "duskElections": {
+            "median": 71.5,
+            "max": 103.5,
+            "heap": 7347904
+          },
+          "duskPress": {
+            "median": 43.3,
+            "max": 64.2,
+            "heap": 7359324
+          }
+        },
+        "axe": []
+      }
+    ],
+    "errors": [],
+    "chromium": "158.0.8127.0"
+  }
+]

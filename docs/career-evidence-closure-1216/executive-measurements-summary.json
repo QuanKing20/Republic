@@ -1,0 +1,398 @@
+{
+ "evAt": "2026-12-16T20:16:20.822Z",
+ "evHead": "f7174d88a118d79c466f6c512df5acab9fe35eec",
+ "menuBlob": "cf7a56bdec857bf7676827ad7040f4100f76d4a5",
+ "gates": {
+  "defaultOff": {
+   "production": true,
+   "dir": null,
+   "ex": "F"
+  },
+  "settingRow": {
+   "checked": "false",
+   "role": "switch"
+  },
+  "pointerEnable": {
+   "stored": 1,
+   "mounted": true,
+   "top": "102px"
+  },
+  "focus": {
+   "ok": true,
+   "scroll": 260,
+   "wanted": 260
+  },
+  "navigation": {
+   "away": {
+    "board": false,
+    "dir": null
+   },
+   "back": {
+    "board": true,
+    "dir": "L2"
+   }
+  },
+  "quarter": {
+   "before": "Dana Whitfield · President of the United States · Q1 2028",
+   "after": "Dana Whitfield · President of the United States · Q2 2028",
+   "beforeSlots": 4,
+   "q": 5,
+   "board": true
+  },
+  "transition": {
+   "asPresident": true,
+   "out": {
+    "board": false,
+    "observer": true
+   },
+   "back": {
+    "board": true
+   }
+  },
+  "persistence": {
+   "st": 1,
+   "stored": 1,
+   "recovered": {
+    "ok": true,
+    "board": true,
+    "round": true
+   },
+   "savedBytes": 1244075
+  },
+  "fallback": {
+   "off": {
+    "board": false,
+    "dir": null,
+    "production": true,
+    "top": ""
+   },
+   "back": {
+    "board": true
+   }
+  }
+ },
+ "interactions": {
+  "budgetStep": {
+   "ok": true,
+   "remounted": true
+  },
+  "signature": {
+   "ok": true,
+   "id": 6,
+   "recorded": 1,
+   "state": "exec"
+  },
+  "decision": {
+   "ok": true
+  },
+  "queueJump": {
+   "ok": true,
+   "target": "#xp-L2-matter-7",
+   "board": true
+  },
+  "courtsLink": {
+   "ok": true
+  }
+ },
+ "roles": {
+  "pres": {
+   "1440": {
+    "dir": "L2",
+    "board": true,
+    "observer": false,
+    "overflowX": 0,
+    "lowContrast": 0,
+    "controls": 35,
+    "focusable": 46,
+    "hiddenControls": 0,
+    "sheets": [
+     337,
+     167
+    ],
+    "railBesideDesk": true,
+    "sheetAlign": "start",
+    "jumpClamped": "none"
+   },
+   "1920": {
+    "dir": "L2",
+    "board": true,
+    "observer": false,
+    "overflowX": 0,
+    "lowContrast": 0,
+    "controls": 35,
+    "focusable": 46,
+    "hiddenControls": 0,
+    "sheets": [
+     369,
+     275
+    ],
+    "railBesideDesk": true,
+    "sheetAlign": "start",
+    "jumpClamped": "none"
+   }
+  },
+  "gov": {
+   "1440": {
+    "dir": "L2",
+    "board": true,
+    "observer": false,
+    "overflowX": 0,
+    "lowContrast": 0,
+    "controls": 48,
+    "focusable": 60,
+    "hiddenControls": 0,
+    "sheets": [
+     224,
+     262
+    ],
+    "railBesideDesk": true,
+    "sheetAlign": "start",
+    "jumpClamped": "none"
+   },
+   "1920": {
+    "dir": "L2",
+    "board": true,
+    "observer": false,
+    "overflowX": 0,
+    "lowContrast": 0,
+    "controls": 48,
+    "focusable": 60,
+    "hiddenControls": 0,
+    "sheets": [
+     335,
+     332
+    ],
+    "railBesideDesk": true,
+    "sheetAlign": "start",
+    "jumpClamped": "none"
+   }
+  },
+  "obs": {
+   "1440": {
+    "dir": "LO",
+    "board": false,
+    "observer": true,
+    "overflowX": 0,
+    "lowContrast": 0,
+    "controls": 9,
+    "focusable": 9,
+    "hiddenControls": 0,
+    "sheets": [],
+    "railBesideDesk": false,
+    "sheetAlign": "",
+    "jumpClamped": ""
+   },
+   "1920": {
+    "dir": "LO",
+    "board": false,
+    "observer": true,
+    "overflowX": 0,
+    "lowContrast": 0,
+    "controls": 9,
+    "focusable": 9,
+    "hiddenControls": 0,
+    "sheets": [],
+    "railBesideDesk": false,
+    "sheetAlign": "",
+    "jumpClamped": ""
+   }
+  }
+ },
+ "shotsCount": 13,
+ "resAt": "2026-12-16T20:16:49.531Z",
+ "resHead": "f7174d88a118d79c466f6c512df5acab9fe35eec",
+ "resMenu": "cf7a56bdec857bf7676827ad7040f4100f76d4a5",
+ "restoration": {
+  "build": true,
+  "empty": true,
+  "swap": true,
+  "throwinswap": true,
+  "after": true
+ },
+ "matrixSummary": {
+  "rows": 27,
+  "mounted": 27,
+  "overflow": 0,
+  "deadHandlers": 0,
+  "boxless": 0
+ },
+ "failures": {
+  "build": {
+   "production": true,
+   "board": false,
+   "observer": false,
+   "dir": null,
+   "top": "",
+   "restores": 1,
+   "errors": 1,
+   "deadHandlers": [],
+   "controls": 23
+  },
+  "empty": {
+   "production": true,
+   "board": false,
+   "observer": false,
+   "dir": null,
+   "top": "",
+   "restores": 1,
+   "errors": 1,
+   "deadHandlers": [],
+   "controls": 23
+  },
+  "swap": {
+   "production": true,
+   "board": false,
+   "observer": false,
+   "dir": null,
+   "top": "",
+   "restores": 1,
+   "errors": 1,
+   "deadHandlers": [],
+   "controls": 23
+  },
+  "throwinswap": {
+   "production": true,
+   "board": false,
+   "observer": false,
+   "dir": null,
+   "top": "",
+   "restores": 1,
+   "errors": 1,
+   "deadHandlers": [],
+   "controls": 23
+  },
+  "after": {
+   "production": true,
+   "board": false,
+   "observer": false,
+   "dir": null,
+   "top": "",
+   "restores": 1,
+   "errors": 1,
+   "deadHandlers": [],
+   "controls": 23
+  }
+ },
+ "legislation": {
+  "pres": {
+   "ok": true,
+   "sid": 6,
+   "vid": 13,
+   "titles": {
+    "signed": "Wage Uniformity Act",
+    "vetoed": "Jobs Competitiveness Act"
+   },
+   "recorded": {
+    "signed": 1,
+    "vetoed": 0
+   },
+   "signedState": "law",
+   "signedInLaws": true,
+   "vetoState": "dead",
+   "vetoChron": [
+    "veto"
+   ],
+   "vetoInLaws": false,
+   "lawCount": 1,
+   "q": 4
+  },
+  "gov": {
+   "ok": true,
+   "sid": 1,
+   "vid": 2,
+   "titles": {
+    "signed": "Health Access Act",
+    "vetoed": "Taxpayer Relief Act"
+   },
+   "recorded": {
+    "signed": 1,
+    "vetoed": 0
+   },
+   "signedState": "law",
+   "signedInLaws": true,
+   "vetoState": "dead",
+   "vetoChron": [
+    "veto"
+   ],
+   "vetoInLaws": false,
+   "lawCount": 1,
+   "q": 4
+  }
+ },
+ "painted": {
+  "pres@1440": {
+   "candidates": 219,
+   "samples": 44,
+   "skipped": 0,
+   "min": 5.27,
+   "below": 0
+  },
+  "pres@1920": {
+   "candidates": 219,
+   "samples": 44,
+   "skipped": 0,
+   "min": 5.27,
+   "below": 0
+  },
+  "gov@1440": {
+   "candidates": 221,
+   "samples": 45,
+   "skipped": 0,
+   "min": 5.71,
+   "below": 0
+  },
+  "gov@1920": {
+   "candidates": 221,
+   "samples": 45,
+   "skipped": 0,
+   "min": 5.52,
+   "below": 0
+  }
+ },
+ "keyboard": {
+  "tabReachedDesk": 6,
+  "withVisibleFocus": 6,
+  "budgetByEnter": {
+   "changed": true,
+   "board": true,
+   "focused": "bSet('edu',-1)"
+  },
+  "queueByEnter": {
+   "ok": true,
+   "href": "#xp-L2-matter-5",
+   "active": null,
+   "hash": "#xp-L2-matter-5"
+  },
+  "switchOff": {
+   "stored": 0,
+   "checked": "false"
+  }
+ },
+ "persistence": {
+  "switch": {
+   "stored": 0,
+   "checked": "false"
+  },
+  "afterReload": {
+   "set": 1,
+   "ok": true,
+   "board": true,
+   "round": true
+  },
+  "lawAfterReload": {
+   "ok": true,
+   "laws": 1,
+   "round": true,
+   "at": -1,
+   "lenA": 1183814,
+   "lenB": 1183814,
+   "around": null
+  },
+  "governorRound": {
+   "shipped": true,
+   "preview": true
+  },
+  "saveBytes": 1105241
+ },
+ "resShotsCount": 7
+}

@@ -1,0 +1,170 @@
+/* Republic · Chamber design system (CHAMBER 01) — isolated prototype.
+   Source of truth: Opening C · Chamber (#266 9c2b61e0, tools/qa/opening/opening.css, tokens pinned below).
+   Everything is scoped to body.chm so the production shell, Original and Opening C are untouched.
+   Part 1  tokens            Part 2  shared shell/controls/documents
+   Part 3  Office A · Institutional (immersive)   Part 4  Office B · Command desk (editorial) */
+
+/* ---------- Part 1 · tokens ---------- */
+body.chm{
+ /* pinned from Opening C */
+ --ch-paper:#10151c;--ch-panel:#1b2128;--ch-ink:#fff4d9;--ch-soft:#d3cabb;--ch-line:#59554e;--ch-accent:#f4cd85;--ch-inverse:#261a10;
+ /* derived: hairlines, wells, and semantic colours kept warm so nothing reads as a default blue/green UI kit */
+ --ch-line-soft:#3a3a38;--ch-well:#151b22;--ch-raise:#222a33;--ch-mute:#a79f92;
+ --ch-good:#a9d6a6;--ch-warn:#f4cd85;--ch-bad:#f0a08a;--ch-info:#9cc3e6;
+ --ch-D:#7fb0ee;--ch-R:#ee8a78;--ch-I:#c0a6e2;
+ --ch-serif:Georgia,"Times New Roman",serif;--ch-sans:"Segoe UI",Arial,sans-serif;
+ /* spacing scale (4px base) and type scale */
+ --ch-s1:4px;--ch-s2:8px;--ch-s3:12px;--ch-s4:16px;--ch-s5:24px;--ch-s6:32px;--ch-s7:48px;
+ --ch-kick:700 calc(11px*var(--ts,1))/1.4 var(--ch-sans);
+ /* re-point the game's own tokens so every legacy screen inherits the palette */
+ --bg:var(--ch-paper);--rail:#0c1117;--pan:var(--ch-panel);--pan2:var(--ch-raise);--ln:var(--ch-line-soft);
+ --tx:var(--ch-ink);--mut:var(--ch-soft);--br:var(--ch-accent);--br2:var(--ch-accent);--ok:var(--ch-good);--no:var(--ch-bad);--warn:var(--ch-warn);
+ --D:var(--ch-D);--R:var(--ch-R);--serif:var(--ch-serif);
+ background:var(--ch-paper);color:var(--ch-ink);
+}
+body.chm:before{background:radial-gradient(1100px 420px at 72% -8%,#ffdc8c1a,transparent 62%)}
+
+/* ---------- Part 2 · shared shell, controls, documents ---------- */
+body.chm :is(h1,h2,h3){letter-spacing:0}
+body.chm .rail{background:#0c1117;border-right:1px solid var(--ch-line-soft)}
+body.chm .brand{border-bottom:1px solid var(--ch-line-soft)}
+body.chm .brand h1{font-family:var(--ch-serif);font-weight:400;letter-spacing:.2em;color:var(--ch-accent)}
+body.chm .brand small{color:var(--ch-mute);letter-spacing:.16em}
+body.chm .nv{border-radius:0;border-left:2px solid transparent;color:var(--ch-soft)}
+body.chm .nv:hover{background:#ffffff08;color:var(--ch-ink)}
+body.chm .nv.on{background:linear-gradient(90deg,#f4cd8520,transparent);color:var(--ch-accent);border-left-color:var(--ch-accent)}
+body.chm .nv .nb{background:var(--ch-accent);color:var(--ch-inverse)}
+body.chm .rail nav h4,body.chm .rail .grp{color:var(--ch-mute);letter-spacing:.18em}
+body.chm .top{background:#10151cf0;border-bottom:1px solid var(--ch-line-soft);backdrop-filter:blur(8px)}
+body.chm .top h2{font-family:var(--ch-serif);font-weight:400;letter-spacing:.02em;color:var(--ch-ink)}
+body.chm .chip{background:transparent;border:0;border-left:1px solid var(--ch-line-soft);border-radius:0;color:var(--ch-soft)}
+body.chm .chip b,body.chm .chip strong{font-family:var(--ch-serif);font-weight:400;color:var(--ch-ink)}
+/* cards become ruled sections: hairlines instead of boxed, shadowed panels.
+   The shipped clarity layer styles cards at (0,6,0); this selector is deliberately stronger. */
+body.chm .shell .view{--workspace-accent:var(--ch-accent)}
+body.chm .shell .view[data-screen] .c:not(.career-brief):not(.policy-outcome),body.chm .shell .view[data-screen] .doc:not(.paper):not(.career-brief){background:transparent;border:0;border-top:1px solid var(--ch-line);border-radius:0;box-shadow:none;padding:var(--ch-s4) 0 var(--ch-s5)}
+body.chm .shell .view[data-screen] .c:not(.career-brief):not(.policy-outcome)>h3,body.chm .shell .view[data-screen] .c:not(.career-brief):not(.policy-outcome)>.ch{font:var(--ch-kick);letter-spacing:.16em;text-transform:uppercase;color:var(--ch-accent);border-bottom:1px solid var(--ch-line-soft);padding-bottom:var(--ch-s2)}
+body.chm .shell .view[data-screen] .c .c:not(.career-brief){border-top:1px solid var(--ch-line-soft)}
+body.chm .view :is(h2,h3){font-family:var(--ch-serif);color:var(--ch-ink);font-weight:400}
+body.chm .view :is(.command-kicker,.tag,.kk){font:var(--ch-kick);letter-spacing:.16em;text-transform:uppercase;color:var(--ch-accent)}
+body.chm .view .m,body.chm .view small.m{color:var(--ch-soft)}
+body.chm .view .row.n{border-top:1px solid var(--ch-line-soft);border-radius:0;background:none}
+/* buttons: text-first controls; one filled accent action per view */
+body.chm button.s,body.chm .view button:not(.big):not(.nv):not(.lnk):not(.plat-chip):not([class*=office-head-portrait]){border-radius:3px}
+body.chm button.s,body.chm .view .office-row>button,body.chm .view .office-urgent>button{background:transparent;color:var(--ch-ink);border:1px solid var(--ch-line);box-shadow:none;font-weight:600}
+body.chm button.s:hover,body.chm .view .office-row>button:hover{border-color:var(--ch-accent);color:var(--ch-accent);background:#f4cd8512}
+body.chm button.big,body.chm .view button.big{background:var(--ch-accent);color:var(--ch-inverse);border:0;border-radius:3px;box-shadow:none;font-weight:700;text-shadow:none}
+body.chm button.big:hover{background:var(--ch-ink)}
+body.chm :is(button,a,input,select,summary,[tabindex]):focus-visible{outline:3px solid var(--ch-accent)!important;outline-offset:2px}
+body.chm #bar{background:#0c1117f2;border-top:1px solid var(--ch-line);box-shadow:none}
+body.chm #bar .date,body.chm #bar .q{font-family:var(--ch-serif)}
+/* party colours stay the semantic D/R/I trio */
+body.chm .view .pb,body.chm .view [class^=pb]{border-radius:2px}
+/* reduced-motion-aware ambience (same contract as Opening C) */
+@media(prefers-reduced-motion:no-preference){
+ body.chm:not(.rm) .office-head .scene-paint{animation:chm-drift 40s ease-in-out infinite alternate}
+ body.chm:not(.rm) .chm-arrive{animation:chm-arrive .5s ease-out}
+}
+@keyframes chm-drift{to{transform:scale(1.035) translateX(-.6%)}}
+@keyframes chm-arrive{from{opacity:.25;translate:0 8px}}
+/* mode switch pill */
+#chm-sw{position:fixed;z-index:60;left:calc(var(--rw,208px) + 372px);bottom:20px;display:flex;gap:2px;background:#0c131cf0;border:1px solid var(--ch-line,#59554e);border-radius:3px;padding:3px;font:600 12px "Segoe UI",Arial,sans-serif}
+#chm-sw span{padding:6px 8px 6px 10px;color:#a79f92;letter-spacing:.14em;text-transform:uppercase;font-size:10px;align-self:center}
+#chm-sw button{background:none;border:0;border-bottom:2px solid transparent;color:#d3cabb;padding:6px 10px;cursor:pointer;border-radius:0;min-height:30px}
+#chm-sw button[aria-pressed=true]{color:#f4cd85;border-color:#f4cd85}
+#chm-sw button:hover{color:#fff4d9}
+
+/* ---------- Part 3 · Office A · Institutional (immersive) ---------- */
+/* One cinematic moment at the top (office-specific art, Opening C gradient); working views below stay quiet. */
+body.chm[data-chm=a] .view[data-screen=Office] .office-head{
+ min-height:clamp(230px,27vh,340px);padding:clamp(20px,2.4vw,40px);margin:0 0 var(--ch-s6);border:0;border-radius:0;box-shadow:none;
+ background:var(--ch-paper);grid-template-columns:auto minmax(0,1fr);align-items:end;
+}
+body.chm[data-chm=a] .office-head.has-art::after{background:linear-gradient(90deg,#090e16f7 1%,#090e16d9 30%,#0c121a77 62%,#14152214),linear-gradient(0deg,#10151c 0%,transparent 45%,#10202a0d 75%,#0e1825a6)}
+body.chm[data-chm=a] .office-head>.scene-paint{mask-image:none;width:100%;inset:0}
+body.chm[data-chm=a] .office-head::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 68% 8%,#ffdc8c30,transparent 45%);pointer-events:none}
+body.chm[data-chm=a] .view[data-screen=Office] .office-head-portrait .pt{width:clamp(96px,8.4vw,128px);border:1px solid var(--ch-accent);border-radius:2px;box-shadow:0 16px 36px #000a}
+body.chm[data-chm=a] .view[data-screen=Office] .office-head h1{font:400 calc(clamp(30px,3.5vw,56px)*var(--ts,1))/1.08 var(--ch-serif);letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase;color:var(--ch-ink);margin:8px 0 10px}
+body.chm[data-chm=a] .office-head-id{max-width:60ch}
+body.chm[data-chm=a] .office-head-id .command-kicker{color:var(--ch-accent)}
+body.chm[data-chm=a] .view[data-screen=Office] .office-head-role{font:italic calc(clamp(16px,1.6vw,24px)*var(--ts,1))/1.3 var(--ch-serif);color:var(--ch-ink)}
+body.chm[data-chm=a] .view[data-screen=Office] .office-head-party{font:600 12px var(--ch-sans);font-style:normal;color:var(--ch-soft)}
+body.chm[data-chm=a] .view[data-screen=Office] .office-head-line{color:var(--ch-soft);font-size:calc(15px*var(--ts,1));max-width:52ch}
+body.chm[data-chm=a] .view[data-screen=Office] .office-front{grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:var(--ch-s7)}
+body.chm[data-chm=a] .view[data-screen=Office] :is(.office-main,.office-rail){gap:var(--ch-s5)}
+/* the first desk section is the player's decision queue: it gets the accent edge and larger type */
+body.chm[data-chm=a] .view[data-screen=Office] .office-main>.office-desk:first-child{border-top:2px solid var(--ch-accent);padding-top:var(--ch-s5)}
+body.chm[data-chm=a] .view[data-screen=Office] .office-sec-head h2{font:400 calc(clamp(24px,2.2vw,34px)*var(--ts,1))/1.15 var(--ch-serif);letter-spacing:.01em;color:var(--ch-ink)}
+body.chm[data-chm=a] .view[data-screen=Office] .office-sec-head h3{font:var(--ch-kick);letter-spacing:.16em;text-transform:uppercase;color:var(--ch-accent)}
+body.chm[data-chm=a] .view[data-screen=Office] .office-count{font:400 calc(20px*var(--ts,1))/1 var(--ch-serif);color:var(--ch-accent);border:1px solid var(--ch-accent);background:transparent}
+body.chm[data-chm=a] .view[data-screen=Office] .office-row{border-top:1px solid var(--ch-line-soft);padding:var(--ch-s4) 0}
+body.chm[data-chm=a] .view[data-screen=Office] .office-row b{font:400 calc(19px*var(--ts,1))/1.3 var(--ch-serif);color:var(--ch-ink)}
+body.chm[data-chm=a] .view[data-screen=Office] .office-row p{color:var(--ch-soft);font-size:calc(14px*var(--ts,1))}
+body.chm[data-chm=a] .view[data-screen=Office] .office-row .tag{color:var(--ch-accent)}
+body.chm[data-chm=a] .view[data-screen=Office] .office-desk .it{background:transparent;border:0;border-left:2px solid var(--ch-accent);border-radius:0;padding:var(--ch-s2) 0 var(--ch-s2) var(--ch-s4)}
+body.chm[data-chm=a] .view[data-screen=Office] .office-desk .it b{font:400 calc(19px*var(--ts,1))/1.3 var(--ch-serif);color:var(--ch-ink)}
+body.chm[data-chm=a] .view[data-screen=Office] .office-desk .it p,body.chm[data-chm=a] .view[data-screen=Office] .office-desk .it .why{color:var(--ch-soft)}
+body.chm[data-chm=a] .view[data-screen=Office] .office-urgent{background:#f4cd8512;border:0;border-left:3px solid var(--ch-accent);border-radius:0}
+body.chm[data-chm=a] .view[data-screen=Office] .office-urgent b{color:var(--ch-ink);font-weight:400}
+body.chm[data-chm=a] .view[data-screen=Office] .office-urgent p{color:var(--ch-soft)}
+body.chm[data-chm=a] .view[data-screen=Office] .office-exec-grid>div,body.chm[data-chm=a] .view[data-screen=Office] .office-standing-grid>div{background:transparent;border:0;border-left:1px solid var(--ch-line);border-radius:0;padding:2px 0 2px var(--ch-s3)}
+body.chm[data-chm=a] .view[data-screen=Office] :is(.office-exec-grid,.office-standing-grid) b{font:400 calc(26px*var(--ts,1))/1.15 var(--ch-serif);color:var(--ch-accent)}
+body.chm[data-chm=a] .view[data-screen=Office] :is(.office-exec-grid,.office-standing-grid) small{color:var(--ch-mute);letter-spacing:.14em}
+body.chm[data-chm=a] .view[data-screen=Office] :is(.office-exec-grid,.office-standing-grid) span{color:var(--ch-soft)}
+body.chm[data-chm=a] .view[data-screen=Office] .office-rail>.c{border-top-color:var(--ch-line-soft)}
+
+/* ---------- Part 4 · Office B · Command desk (editorial, no wallpaper) ---------- */
+/* A masthead and a ledger: dense, quiet, hairline columns. Art is reduced to the portrait. */
+body.chm[data-chm=b] .view[data-screen=Office] .office-head{
+ display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;min-height:0;gap:var(--ch-s5);
+ padding:var(--ch-s4) 0 var(--ch-s4);margin:0 0 var(--ch-s5);border:0;border-top:1px solid var(--ch-ink);border-bottom:4px double var(--ch-line);border-radius:0;background:none;box-shadow:none;overflow:visible
+}
+body.chm[data-chm=b] .office-head>.scene-paint,body.chm[data-chm=b] .office-head::before,body.chm[data-chm=b] .office-head::after{display:none!important}
+body.chm[data-chm=b] .view[data-screen=Office] .office-head-portrait .pt{width:92px;border:1px solid var(--ch-line);border-radius:2px;box-shadow:none}
+body.chm[data-chm=b] .view[data-screen=Office] .office-head h1{font:400 calc(clamp(30px,3.2vw,48px)*var(--ts,1))/1.05 var(--ch-serif);letter-spacing:-.01em;text-transform:none;color:var(--ch-ink);margin:2px 0 4px}
+body.chm[data-chm=b] .office-head-id{max-width:none;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:var(--ch-s6);align-items:end}
+body.chm[data-chm=b] .office-head-id .command-kicker{grid-column:1 / -1}
+body.chm[data-chm=b] .view[data-screen=Office] .office-head-role{grid-column:1;font:italic calc(16px*var(--ts,1))/1.3 var(--ch-serif);color:var(--ch-soft)}
+body.chm[data-chm=b] .view[data-screen=Office] .office-head-line{grid-column:2;grid-row:2 / span 2;margin:0;padding-left:var(--ch-s4);border-left:1px solid var(--ch-line);color:var(--ch-ink);font:calc(14px*var(--ts,1))/1.5 var(--ch-serif);max-width:none}
+body.chm[data-chm=b] .view[data-screen=Office] .office-head h1{grid-column:1}
+body.chm[data-chm=b] .view[data-screen=Office] .office-front{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:0}
+body.chm[data-chm=b] .view[data-screen=Office] .office-main{padding-right:var(--ch-s5);border-right:1px solid var(--ch-line)}
+body.chm[data-chm=b] .view[data-screen=Office] .office-rail{padding-left:var(--ch-s5)}
+body.chm[data-chm=b] .view[data-screen=Office] :is(.office-main,.office-rail){gap:var(--ch-s4)}
+body.chm[data-chm=b] .view[data-screen=Office] :is(.office-main,.office-rail)>:is(.c,.doc){border-top:1px solid var(--ch-line-soft);padding:var(--ch-s3) 0 var(--ch-s4)}
+body.chm[data-chm=b] .view[data-screen=Office] .office-main>:first-child{border-top:0;padding-top:0}
+body.chm[data-chm=b] .view[data-screen=Office] .office-rail>:first-child{border-top:0;padding-top:0}
+body.chm[data-chm=b] .view[data-screen=Office] .office-sec-head h2{font:700 calc(15px*var(--ts,1))/1.2 var(--ch-serif);text-transform:uppercase;letter-spacing:.12em;color:var(--ch-ink)}
+body.chm[data-chm=b] .view[data-screen=Office] .office-sec-head h3{font:var(--ch-kick);letter-spacing:.16em;text-transform:uppercase;color:var(--ch-accent)}
+body.chm[data-chm=b] .view[data-screen=Office] .office-sec-head{border-bottom:1px solid var(--ch-ink);padding-bottom:var(--ch-s2);margin-bottom:var(--ch-s2)}
+body.chm[data-chm=b] .view[data-screen=Office] .office-desk-note{color:var(--ch-mute)}
+body.chm[data-chm=b] .view[data-screen=Office] .office-count{font:700 calc(13px*var(--ts,1))/1 var(--ch-sans);color:var(--ch-inverse);background:var(--ch-accent);border:0;border-radius:2px;padding:4px 8px}
+/* ledger rows: numbered, tight, serif headline */
+body.chm[data-chm=b] .view[data-screen=Office] .office-main{counter-reset:chm-row}
+body.chm[data-chm=b] .view[data-screen=Office] .office-row{border-top:1px solid var(--ch-line-soft);padding:var(--ch-s3) 0;counter-increment:chm-row}
+body.chm[data-chm=b] .view[data-screen=Office] .office-row>div::before{content:counter(chm-row,decimal-leading-zero);float:left;margin:2px var(--ch-s3) 0 0;font:700 11px var(--ch-sans);letter-spacing:.1em;color:var(--ch-accent)}
+body.chm[data-chm=b] .view[data-screen=Office] .office-row>div>*{margin-left:30px}
+body.chm[data-chm=b] .view[data-screen=Office] .office-row b{font:700 calc(15px*var(--ts,1))/1.3 var(--ch-serif);color:var(--ch-ink)}
+body.chm[data-chm=b] .view[data-screen=Office] .office-row p{color:var(--ch-soft);font-size:calc(13px*var(--ts,1));margin-top:2px}
+body.chm[data-chm=b] .view[data-screen=Office] .office-row .tag{display:block}
+body.chm[data-chm=b] .view[data-screen=Office] .office-desk .it{background:none;border:0;border-top:1px solid var(--ch-line-soft);border-radius:0;margin:0;padding:var(--ch-s3) 0}
+body.chm[data-chm=b] .view[data-screen=Office] .office-desk .it b{font:700 calc(15px*var(--ts,1))/1.3 var(--ch-serif);color:var(--ch-ink)}
+body.chm[data-chm=b] .view[data-screen=Office] .office-desk .it p,body.chm[data-chm=b] .view[data-screen=Office] .office-desk .it .why{color:var(--ch-soft)}
+body.chm[data-chm=b] .view[data-screen=Office] .office-urgent{background:#f4cd8514;border:0;border-top:2px solid var(--ch-accent);border-radius:0;padding:var(--ch-s3)}
+body.chm[data-chm=b] .view[data-screen=Office] .office-urgent b{color:var(--ch-ink);font-weight:700}
+body.chm[data-chm=b] .view[data-screen=Office] .office-urgent p{color:var(--ch-soft)}
+body.chm[data-chm=b] .view[data-screen=Office] :is(.office-exec-grid,.office-standing-grid){grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--ch-line);border-width:1px 0}
+body.chm[data-chm=b] .view[data-screen=Office] :is(.office-exec-grid,.office-standing-grid)>div{background:none;border:0;border-left:1px solid var(--ch-line);border-radius:0;padding:var(--ch-s2) var(--ch-s3)}
+body.chm[data-chm=b] .view[data-screen=Office] :is(.office-exec-grid,.office-standing-grid)>div:first-child{border-left:0}
+body.chm[data-chm=b] .view[data-screen=Office] :is(.office-exec-grid,.office-standing-grid) b{font:400 calc(22px*var(--ts,1))/1.15 var(--ch-serif);color:var(--ch-ink)}
+body.chm[data-chm=b] .view[data-screen=Office] :is(.office-exec-grid,.office-standing-grid) small{color:var(--ch-accent);letter-spacing:.14em}
+body.chm[data-chm=b] .view[data-screen=Office] :is(.office-exec-grid,.office-standing-grid) span{color:var(--ch-soft)}
+
+/* ---------- Office controls (beats the shipped clarity layer on the Office screen only) ---------- */
+body.chm .shell .view[data-screen=Office] :is(button.s,.office-row>button,.office-urgent>button,.office-sec-head>button,.office-watch-act button:not(.big)){
+ background:transparent!important;color:var(--ch-ink);border:1px solid var(--ch-line)!important;border-radius:3px;box-shadow:none;font-weight:600;text-shadow:none}
+body.chm .shell .view[data-screen=Office] :is(button.s,.office-row>button,.office-urgent>button,.office-sec-head>button,.office-watch-act button:not(.big)):hover:not(:disabled){border-color:var(--ch-accent)!important;color:var(--ch-accent);background:#f4cd8512!important}
+body.chm .shell .view[data-screen=Office] .plat-chip.on{background:#f4cd8518;border-color:var(--ch-accent);color:var(--ch-accent)}
+body.chm .shell .view[data-screen=Office] button.big{background:var(--ch-accent);color:var(--ch-inverse);border:0}
+body.chm .shell .view[data-screen=Office] button.big:hover:not(:disabled){background:var(--ch-ink)}
+body.chm .shell .view[data-screen=Office] button.big{background-image:none!important}

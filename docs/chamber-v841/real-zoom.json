@@ -1,0 +1,1005 @@
+{
+  "schema": "republic-ch51-real-zoom/1",
+  "method": "Actual Chromium browser page zoom via chrome.tabs.setZoom (local MV3 helper extension), headed Chromium channel",
+  "game": "D:\\Documents\\Republic\\Republic-worktrees\\chamber-v84-accessibility-closure\\dist\\ChamberV841\\Game",
+  "sizes": [
+    [
+      1280,
+      720
+    ],
+    [
+      1440,
+      900
+    ],
+    [
+      1920,
+      1080
+    ],
+    [
+      2560,
+      1600
+    ]
+  ],
+  "zooms": [
+    1.25,
+    1.5,
+    2
+  ],
+  "rows": [
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 1.25,
+      "stage": "portrait",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": "0",
+        "own": "1",
+        "scrolls": true,
+        "sh": 569,
+        "ch": 526
+      },
+      "axe": [],
+      "ch42": false,
+      "viewport": {
+        "innerWidth": 1024,
+        "innerHeight": 576,
+        "dpr": 1.25
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 1.25,
+      "stage": "identity",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": "0",
+        "own": "1",
+        "scrolls": true,
+        "sh": 546,
+        "ch": 526
+      },
+      "axe": [],
+      "ch42": false,
+      "viewport": {
+        "innerWidth": 1024,
+        "innerHeight": 576,
+        "dpr": 1.25
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 1.25,
+      "stage": "review",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": "0",
+        "own": "1",
+        "scrolls": true,
+        "sh": 569,
+        "ch": 526
+      },
+      "axe": [],
+      "ch42": false,
+      "viewport": {
+        "innerWidth": 1024,
+        "innerHeight": 576,
+        "dpr": 1.25
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 1.5,
+      "stage": "portrait",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": "0",
+        "own": "1",
+        "scrolls": true,
+        "sh": 540,
+        "ch": 526
+      },
+      "axe": [],
+      "ch42": false,
+      "viewport": {
+        "innerWidth": 853,
+        "innerHeight": 480,
+        "dpr": 1.5
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 1.5,
+      "stage": "identity",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "scrolls": false,
+        "sh": 526,
+        "ch": 526
+      },
+      "axe": [],
+      "ch42": false,
+      "viewport": {
+        "innerWidth": 853,
+        "innerHeight": 480,
+        "dpr": 1.5
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 1.5,
+      "stage": "review",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "scrolls": false,
+        "sh": 526,
+        "ch": 526
+      },
+      "axe": [],
+      "ch42": false,
+      "viewport": {
+        "innerWidth": 853,
+        "innerHeight": 480,
+        "dpr": 1.5
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 2,
+      "stage": "portrait",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "scrolls": false,
+        "sh": 526,
+        "ch": 526
+      },
+      "axe": [],
+      "ch42": false,
+      "viewport": {
+        "innerWidth": 640,
+        "innerHeight": 360,
+        "dpr": 2
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 2,
+      "stage": "identity",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "scrolls": false,
+        "sh": 526,
+        "ch": 526
+      },
+      "axe": [],
+      "ch42": false,
+      "viewport": {
+        "innerWidth": 640,
+        "innerHeight": 360,
+        "dpr": 2
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 2,
+      "stage": "review",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "scrolls": false,
+        "sh": 526,
+        "ch": 526
+      },
+      "axe": [],
+      "ch42": false,
+      "viewport": {
+        "innerWidth": 640,
+        "innerHeight": 360,
+        "dpr": 2
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 1.25,
+      "stage": "portrait",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "scrolls": false,
+        "sh": 666,
+        "ch": 666
+      },
+      "axe": [],
+      "ch42": false,
+      "viewport": {
+        "innerWidth": 1152,
+        "innerHeight": 720,
+        "dpr": 1.25
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 1.25,
+      "stage": "identity",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "scrolls": false,
+        "sh": 666,
+        "ch": 666
+      },
+      "axe": [],
+      "ch42": false,
+      "viewport": {
+        "innerWidth": 1152,
+        "innerHeight": 720,
+        "dpr": 1.25
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 1.25,
+      "stage": "review",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "scrolls": false,
+        "sh": 666,
+        "ch": 666
+      },
+      "axe": [],
+      "ch42": false,
+      "viewport": {
+        "innerWidth": 1152,
+        "innerHeight": 720,
+        "dpr": 1.25
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 1.5,
+      "stage": "portrait",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": "0",
+        "own": "1",
+        "scrolls": true,
+        "sh": 582,
+        "ch": 546
+      },
+      "axe": [],
+      "ch42": false,
+      "viewport": {
+        "innerWidth": 960,
+        "innerHeight": 600,
+        "dpr": 1.5
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 1.5,
+      "stage": "identity",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": "0",
+        "own": "1",
+        "scrolls": true,
+        "sh": 558,
+        "ch": 546
+      },
+      "axe": [],
+      "ch42": false,
+      "viewport": {
+        "innerWidth": 960,
+        "innerHeight": 600,
+        "dpr": 1.5
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 1.5,
+      "stage": "review",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": "0",
+        "own": "1",
+        "scrolls": true,
+        "sh": 582,
+        "ch": 546
+      },
+      "axe": [],
+      "ch42": false,
+      "viewport": {
+        "innerWidth": 960,
+        "innerHeight": 600,
+        "dpr": 1.5
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 2,
+      "stage": "portrait",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": "0",
+        "own": "1",
+        "scrolls": true,
+        "sh": 552,
+        "ch": 526
+      },
+      "axe": [],
+      "ch42": false,
+      "viewport": {
+        "innerWidth": 720,
+        "innerHeight": 450,
+        "dpr": 2
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 2,
+      "stage": "identity",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "scrolls": false,
+        "sh": 526,
+        "ch": 526
+      },
+      "axe": [],
+      "ch42": false,
+      "viewport": {
+        "innerWidth": 720,
+        "innerHeight": 450,
+        "dpr": 2
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 2,
+      "stage": "review",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": "0",
+        "own": "1",
+        "scrolls": true,
+        "sh": 552,
+        "ch": 526
+      },
+      "axe": [],
+      "ch42": false,
+      "viewport": {
+        "innerWidth": 720,
+        "innerHeight": 450,
+        "dpr": 2
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 1.25,
+      "stage": "portrait",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "scrolls": false,
+        "sh": 795,
+        "ch": 795
+      },
+      "axe": [],
+      "ch42": false,
+      "viewport": {
+        "innerWidth": 1536,
+        "innerHeight": 864,
+        "dpr": 1.25
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 1.25,
+      "stage": "identity",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "scrolls": false,
+        "sh": 795,
+        "ch": 795
+      },
+      "axe": [],
+      "ch42": false,
+      "viewport": {
+        "innerWidth": 1536,
+        "innerHeight": 864,
+        "dpr": 1.25
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 1.25,
+      "stage": "review",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "scrolls": false,
+        "sh": 795,
+        "ch": 795
+      },
+      "axe": [],
+      "ch42": false,
+      "viewport": {
+        "innerWidth": 1536,
+        "innerHeight": 864,
+        "dpr": 1.25
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 1.5,
+      "stage": "portrait",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": "0",
+        "own": "1",
+        "scrolls": true,
+        "sh": 673,
+        "ch": 662
+      },
+      "axe": [],
+      "ch42": false,
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 720,
+        "dpr": 1.5
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 1.5,
+      "stage": "identity",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "scrolls": false,
+        "sh": 662,
+        "ch": 662
+      },
+      "axe": [],
+      "ch42": false,
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 720,
+        "dpr": 1.5
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 1.5,
+      "stage": "review",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": "0",
+        "own": "1",
+        "scrolls": true,
+        "sh": 673,
+        "ch": 662
+      },
+      "axe": [],
+      "ch42": false,
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 720,
+        "dpr": 1.5
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 2,
+      "stage": "portrait",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": "0",
+        "own": "1",
+        "scrolls": true,
+        "sh": 553,
+        "ch": 526
+      },
+      "axe": [],
+      "ch42": false,
+      "viewport": {
+        "innerWidth": 960,
+        "innerHeight": 540,
+        "dpr": 2
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 2,
+      "stage": "identity",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": "0",
+        "own": "1",
+        "scrolls": true,
+        "sh": 529,
+        "ch": 526
+      },
+      "axe": [],
+      "ch42": false,
+      "viewport": {
+        "innerWidth": 960,
+        "innerHeight": 540,
+        "dpr": 2
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 2,
+      "stage": "review",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": "0",
+        "own": "1",
+        "scrolls": true,
+        "sh": 553,
+        "ch": 526
+      },
+      "axe": [],
+      "ch42": false,
+      "viewport": {
+        "innerWidth": 960,
+        "innerHeight": 540,
+        "dpr": 2
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 1.25,
+      "stage": "portrait",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "scrolls": false,
+        "sh": 1112,
+        "ch": 1112
+      },
+      "axe": [],
+      "ch42": false,
+      "viewport": {
+        "innerWidth": 2048,
+        "innerHeight": 1280,
+        "dpr": 1.25
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 1.25,
+      "stage": "identity",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "scrolls": false,
+        "sh": 1112,
+        "ch": 1112
+      },
+      "axe": [],
+      "ch42": false,
+      "viewport": {
+        "innerWidth": 2048,
+        "innerHeight": 1280,
+        "dpr": 1.25
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 1.25,
+      "stage": "review",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "scrolls": false,
+        "sh": 1112,
+        "ch": 1112
+      },
+      "axe": [],
+      "ch42": false,
+      "viewport": {
+        "innerWidth": 2048,
+        "innerHeight": 1280,
+        "dpr": 1.25
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 1.5,
+      "stage": "portrait",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "scrolls": false,
+        "sh": 986,
+        "ch": 986
+      },
+      "axe": [],
+      "ch42": false,
+      "viewport": {
+        "innerWidth": 1706,
+        "innerHeight": 1066,
+        "dpr": 1.5
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 1.5,
+      "stage": "identity",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "scrolls": false,
+        "sh": 986,
+        "ch": 986
+      },
+      "axe": [],
+      "ch42": false,
+      "viewport": {
+        "innerWidth": 1706,
+        "innerHeight": 1066,
+        "dpr": 1.5
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 1.5,
+      "stage": "review",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "scrolls": false,
+        "sh": 986,
+        "ch": 986
+      },
+      "axe": [],
+      "ch42": false,
+      "viewport": {
+        "innerWidth": 1706,
+        "innerHeight": 1066,
+        "dpr": 1.5
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 2,
+      "stage": "portrait",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "scrolls": false,
+        "sh": 740,
+        "ch": 740
+      },
+      "axe": [],
+      "ch42": false,
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 800,
+        "dpr": 2
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 2,
+      "stage": "identity",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "scrolls": false,
+        "sh": 740,
+        "ch": 740
+      },
+      "axe": [],
+      "ch42": false,
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 800,
+        "dpr": 2
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 2,
+      "stage": "review",
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "pv": {
+        "tabindex": null,
+        "own": null,
+        "scrolls": false,
+        "sh": 740,
+        "ch": 740
+      },
+      "axe": [],
+      "ch42": false,
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 800,
+        "dpr": 2
+      },
+      "failures": []
+    }
+  ],
+  "failures": 0,
+  "axeViolations": 0,
+  "errors": []
+}

@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "authority": "diagnostic only",
+  "worlds": {"reference":"7bcdea6c06f2eafc04cd1d395e71b2c377547e8b","candidate":"8374b033f94a0f30090fe6ebba296facc02d3238"},
+  "anchors": [["CA",12],["OH",8]],
+  "modes":[0,1,2],
+  "cohort": {"states":["CA","OH"], "seeds":[1,2,3,4,5,6], "modeRule":"(seed-1)%3"},
+  "strategy":"Original controls for anchors. For cohort prioritize field and outreach after a recorded loss, seek one additional swing contact when projected votes fall short. No reloads or substitutions.",
+  "limits":{"electionQuarters":40,"billQuarters":20,"campaignChoices":5,"swingContacts":3},
+  "capabilities":["filing","seating","introduction","chair","agreement","coalition","amendment","SH","SS","signature"],
+  "rule":"All declared rows required. Separate terminal evidence from missing coverage. Report any lost capability or lower per-state counts for review. No automatic promotion or rate threshold. Existing six-case gate remains mandatory."
+}

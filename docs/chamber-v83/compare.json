@@ -1,0 +1,1513 @@
+{
+  "schema": "republic-ch43-compare/1",
+  "v82": "D:\\Documents\\Republic\\Republic-worktrees\\chamber-v82-coherence\\dist\\ChamberV82\\Game",
+  "v83": "D:\\Documents\\Republic\\Republic-worktrees\\chamber-v83-chart-accessibility\\dist\\ChamberV83\\Game",
+  "sizes": [
+    [
+      1280,
+      720,
+      1
+    ],
+    [
+      1440,
+      900,
+      1
+    ],
+    [
+      1920,
+      1080,
+      1
+    ],
+    [
+      2560,
+      1600,
+      1.25
+    ]
+  ],
+  "shots": [
+    "docs/chamber-v83/compare/1280-V82-default-national-nation.jpg",
+    "docs/chamber-v83/compare/1280-V82-office.jpg",
+    "docs/chamber-v83/compare/1280-V82-national-A-nation.jpg",
+    "docs/chamber-v83/compare/1280-V82-national-A-economy.jpg",
+    "docs/chamber-v83/compare/1280-V82-national-A-energy.jpg",
+    "docs/chamber-v83/compare/1280-V82-national-A-justice.jpg",
+    "docs/chamber-v83/compare/1280-V82-national-A-history.jpg",
+    "docs/chamber-v83/compare/1280-V82-national-B-nation.jpg",
+    "docs/chamber-v83/compare/1280-V83-default-national-nation.jpg",
+    "docs/chamber-v83/compare/1280-V83-office.jpg",
+    "docs/chamber-v83/compare/1280-V83-national-A-nation.jpg",
+    "docs/chamber-v83/compare/1280-V83-national-A-economy.jpg",
+    "docs/chamber-v83/compare/1280-V83-national-A-energy.jpg",
+    "docs/chamber-v83/compare/1280-V83-national-A-justice.jpg",
+    "docs/chamber-v83/compare/1280-V83-national-A-history.jpg",
+    "docs/chamber-v83/compare/1280-V83-national-B-nation.jpg",
+    "docs/chamber-v83/compare/1440-V82-default-national-nation.jpg",
+    "docs/chamber-v83/compare/1440-V82-office.jpg",
+    "docs/chamber-v83/compare/1440-V82-national-A-nation.jpg",
+    "docs/chamber-v83/compare/1440-V82-national-A-economy.jpg",
+    "docs/chamber-v83/compare/1440-V82-national-A-energy.jpg",
+    "docs/chamber-v83/compare/1440-V82-national-A-justice.jpg",
+    "docs/chamber-v83/compare/1440-V82-national-A-history.jpg",
+    "docs/chamber-v83/compare/1440-V82-national-B-nation.jpg",
+    "docs/chamber-v83/compare/1440-V83-default-national-nation.jpg",
+    "docs/chamber-v83/compare/1440-V83-office.jpg",
+    "docs/chamber-v83/compare/1440-V83-national-A-nation.jpg",
+    "docs/chamber-v83/compare/1440-V83-national-A-economy.jpg",
+    "docs/chamber-v83/compare/1440-V83-national-A-energy.jpg",
+    "docs/chamber-v83/compare/1440-V83-national-A-justice.jpg",
+    "docs/chamber-v83/compare/1440-V83-national-A-history.jpg",
+    "docs/chamber-v83/compare/1440-V83-national-B-nation.jpg",
+    "docs/chamber-v83/compare/1920-V82-default-national-nation.jpg",
+    "docs/chamber-v83/compare/1920-V82-office.jpg",
+    "docs/chamber-v83/compare/1920-V82-national-A-nation.jpg",
+    "docs/chamber-v83/compare/1920-V82-national-A-economy.jpg",
+    "docs/chamber-v83/compare/1920-V82-national-A-energy.jpg",
+    "docs/chamber-v83/compare/1920-V82-national-A-justice.jpg",
+    "docs/chamber-v83/compare/1920-V82-national-A-history.jpg",
+    "docs/chamber-v83/compare/1920-V82-national-B-nation.jpg",
+    "docs/chamber-v83/compare/1920-V83-default-national-nation.jpg",
+    "docs/chamber-v83/compare/1920-V83-office.jpg",
+    "docs/chamber-v83/compare/1920-V83-national-A-nation.jpg",
+    "docs/chamber-v83/compare/1920-V83-national-A-economy.jpg",
+    "docs/chamber-v83/compare/1920-V83-national-A-energy.jpg",
+    "docs/chamber-v83/compare/1920-V83-national-A-justice.jpg",
+    "docs/chamber-v83/compare/1920-V83-national-A-history.jpg",
+    "docs/chamber-v83/compare/1920-V83-national-B-nation.jpg",
+    "docs/chamber-v83/compare/2560-V82-default-national-nation.jpg",
+    "docs/chamber-v83/compare/2560-V82-office.jpg",
+    "docs/chamber-v83/compare/2560-V82-national-A-nation.jpg",
+    "docs/chamber-v83/compare/2560-V82-national-A-economy.jpg",
+    "docs/chamber-v83/compare/2560-V82-national-A-energy.jpg",
+    "docs/chamber-v83/compare/2560-V82-national-A-justice.jpg",
+    "docs/chamber-v83/compare/2560-V82-national-A-history.jpg",
+    "docs/chamber-v83/compare/2560-V82-national-B-nation.jpg",
+    "docs/chamber-v83/compare/2560-V83-default-national-nation.jpg",
+    "docs/chamber-v83/compare/2560-V83-office.jpg",
+    "docs/chamber-v83/compare/2560-V83-national-A-nation.jpg",
+    "docs/chamber-v83/compare/2560-V83-national-A-economy.jpg",
+    "docs/chamber-v83/compare/2560-V83-national-A-energy.jpg",
+    "docs/chamber-v83/compare/2560-V83-national-A-justice.jpg",
+    "docs/chamber-v83/compare/2560-V83-national-A-history.jpg",
+    "docs/chamber-v83/compare/2560-V83-national-B-nation.jpg"
+  ],
+  "rows": [
+    {
+      "size": [
+        1280,
+        720,
+        1
+      ],
+      "builds": {
+        "V82": {
+          "officeAxe": {
+            "violations": [],
+            "itAnimation": "fade",
+            "settled": {
+              "fg": "rgb(38, 26, 16)",
+              "bg": "rgb(244, 205, 133)",
+              "fw": "700",
+              "fs": "14px"
+            }
+          },
+          "defaultNational": {
+            "nat": 0,
+            "head": false,
+            "sky": false
+          },
+          "nationalA": {
+            "nation": {
+              "axe": [],
+              "overflow": [],
+              "nation": {
+                "mapLabel": "Map of the United States"
+              },
+              "rankStrip": {
+                "buttons": 50,
+                "mismatches": 1,
+                "sample": {
+                  "visible": "OH",
+                  "aria": "Ohio: 3.6%, 28th highest"
+                },
+                "viewBox": "0 0 1000 120",
+                "mapLabels": [
+                  "AL",
+                  "AK",
+                  "AZ",
+                  "CO",
+                  "FL"
+                ]
+              }
+            },
+            "economy": {
+              "axe": [],
+              "overflow": []
+            },
+            "energy": {
+              "axe": [],
+              "overflow": [
+                {
+                  "svg": "nv-stack",
+                  "text": "■ Natural gas",
+                  "overR": 3.39,
+                  "overB": -192.77,
+                  "overT": -94.3,
+                  "overL": -462.67
+                }
+              ],
+              "energy": {
+                "viewBox": "0 0 560 316",
+                "legend": [
+                  {
+                    "text": "■ Coal",
+                    "overRight": -35.71
+                  },
+                  {
+                    "text": "■ Natural gas",
+                    "overRight": 3.39
+                  },
+                  {
+                    "text": "■ Nuclear",
+                    "overRight": -16.93
+                  },
+                  {
+                    "text": "12.3¢",
+                    "overRight": -42.82
+                  }
+                ],
+                "headingY": "12",
+                "tableRows": 13,
+                "units": {
+                  "generation": true,
+                  "price": true,
+                  "naturalGas": true
+                }
+              }
+            },
+            "justice": {
+              "axe": [],
+              "overflow": []
+            },
+            "history": {
+              "axe": [],
+              "overflow": [
+                {
+                  "svg": "nv-tl",
+                  "text": "Q2 2027",
+                  "overR": -860.2,
+                  "overB": 3,
+                  "overT": -215.25,
+                  "overL": -105.41
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q3 2027",
+                  "overR": -790.31,
+                  "overB": 3,
+                  "overT": -215.25,
+                  "overL": -175.3
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q4 2027",
+                  "overR": -720.52,
+                  "overB": 3,
+                  "overT": -215.25,
+                  "overL": -245.09
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q1 2028",
+                  "overR": -650.63,
+                  "overB": 3,
+                  "overT": -215.25,
+                  "overL": -314.98
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q2 2028",
+                  "overR": -580.74,
+                  "overB": 3,
+                  "overT": -215.25,
+                  "overL": -384.86
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q3 2028",
+                  "overR": -510.96,
+                  "overB": 3,
+                  "overT": -215.25,
+                  "overL": -454.65
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q4 2028",
+                  "overR": -441.07,
+                  "overB": 3,
+                  "overT": -215.25,
+                  "overL": -524.54
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q1 2029",
+                  "overR": -371.18,
+                  "overB": 3,
+                  "overT": -215.25,
+                  "overL": -594.43
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q2 2029",
+                  "overR": -301.39,
+                  "overB": 3,
+                  "overT": -215.25,
+                  "overL": -664.22
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q3 2029",
+                  "overR": -231.5,
+                  "overB": 3,
+                  "overT": -215.25,
+                  "overL": -734.11
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q4 2029",
+                  "overR": -161.61,
+                  "overB": 3,
+                  "overT": -215.25,
+                  "overL": -804
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q1 2030",
+                  "overR": -91.82,
+                  "overB": 3,
+                  "overT": -215.25,
+                  "overL": -873.78
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q2 2030",
+                  "overR": -21.94,
+                  "overB": 3,
+                  "overT": -215.25,
+                  "overL": -943.67
+                }
+              ],
+              "history": {
+                "viewBox": "0 0 1000 226"
+              }
+            }
+          },
+          "nationalB": {
+            "tiles": 50,
+            "mapLabel": "Equal-area map: every state is one tile"
+          },
+          "legislature": {
+            "display": "block",
+            "visibility": "visible",
+            "w": 393.4,
+            "h": 33.8,
+            "text": "Work the legislation you have introduced, or draft a new proposal. A vote or signature is never guaranteed."
+          },
+          "purity": {
+            "stateSame": true,
+            "rndSame": true
+          }
+        },
+        "V83": {
+          "officeAxe": {
+            "violations": [],
+            "itAnimation": "none",
+            "settled": {
+              "fg": "rgb(38, 26, 16)",
+              "bg": "rgb(244, 205, 133)",
+              "fw": "700",
+              "fs": "14px"
+            }
+          },
+          "defaultNational": {
+            "nat": 0,
+            "head": false,
+            "sky": false
+          },
+          "nationalA": {
+            "nation": {
+              "axe": [],
+              "overflow": [],
+              "nation": {
+                "mapLabel": "Map of the United States"
+              },
+              "rankStrip": {
+                "buttons": 50,
+                "mismatches": 0,
+                "sample": null,
+                "viewBox": "0 0 1000 124",
+                "mapLabels": [
+                  "AL",
+                  "AK",
+                  "AZ",
+                  "CO",
+                  "FL"
+                ]
+              }
+            },
+            "economy": {
+              "axe": [],
+              "overflow": []
+            },
+            "energy": {
+              "axe": [],
+              "overflow": [],
+              "energy": {
+                "viewBox": "0 0 584 316",
+                "legend": [
+                  {
+                    "text": "■ Coal",
+                    "overRight": -56.28
+                  },
+                  {
+                    "text": "■ Natural gas",
+                    "overRight": -18.72
+                  },
+                  {
+                    "text": "■ Nuclear",
+                    "overRight": -38.07
+                  },
+                  {
+                    "text": "12.3¢",
+                    "overRight": -63.08
+                  }
+                ],
+                "headingY": "16",
+                "tableRows": 13,
+                "units": {
+                  "generation": true,
+                  "price": true,
+                  "naturalGas": true
+                }
+              }
+            },
+            "justice": {
+              "axe": [],
+              "overflow": []
+            },
+            "history": {
+              "axe": [],
+              "overflow": [],
+              "history": {
+                "viewBox": "0 0 1000 232"
+              }
+            }
+          },
+          "nationalB": {
+            "tiles": 50,
+            "mapLabel": "Equal-area map: every state is one tile"
+          },
+          "legislature": {
+            "display": "block",
+            "visibility": "visible",
+            "w": 393.4,
+            "h": 33.8,
+            "text": "Work the legislation you have introduced, or draft a new proposal. A vote or signature is never guaranteed."
+          },
+          "purity": {
+            "stateSame": true,
+            "rndSame": true
+          }
+        }
+      },
+      "baseline": {
+        "energyLegendOverflow": 1,
+        "historyOverflow": 13,
+        "rankMismatch": 1,
+        "stateAxe": 0
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900,
+        1
+      ],
+      "builds": {
+        "V82": {
+          "officeAxe": {
+            "violations": [],
+            "itAnimation": "fade",
+            "settled": {
+              "fg": "rgb(38, 26, 16)",
+              "bg": "rgb(244, 205, 133)",
+              "fw": "700",
+              "fs": "14px"
+            }
+          },
+          "defaultNational": {
+            "nat": 0,
+            "head": false,
+            "sky": false
+          },
+          "nationalA": {
+            "nation": {
+              "axe": [],
+              "overflow": [],
+              "nation": {
+                "mapLabel": "Map of the United States"
+              },
+              "rankStrip": {
+                "buttons": 50,
+                "mismatches": 1,
+                "sample": {
+                  "visible": "OH",
+                  "aria": "Ohio: 3.6%, 28th highest"
+                },
+                "viewBox": "0 0 1000 120",
+                "mapLabels": [
+                  "AL",
+                  "AK",
+                  "AZ",
+                  "CO",
+                  "FL"
+                ]
+              }
+            },
+            "economy": {
+              "axe": [],
+              "overflow": []
+            },
+            "energy": {
+              "axe": [],
+              "overflow": [
+                {
+                  "svg": "nv-stack",
+                  "text": "■ Natural gas",
+                  "overR": 3.99,
+                  "overB": -222.03,
+                  "overT": -108.19,
+                  "overL": -531.82
+                }
+              ],
+              "energy": {
+                "viewBox": "0 0 560 316",
+                "legend": [
+                  {
+                    "text": "■ Coal",
+                    "overRight": -40.88
+                  },
+                  {
+                    "text": "■ Natural gas",
+                    "overRight": 3.99
+                  },
+                  {
+                    "text": "■ Nuclear",
+                    "overRight": -19.22
+                  },
+                  {
+                    "text": "12.3¢",
+                    "overRight": -49.23
+                  }
+                ],
+                "headingY": "12",
+                "tableRows": 13,
+                "units": {
+                  "generation": true,
+                  "price": true,
+                  "naturalGas": true
+                }
+              }
+            },
+            "justice": {
+              "axe": [],
+              "overflow": []
+            },
+            "history": {
+              "axe": [],
+              "overflow": [
+                {
+                  "svg": "nv-tl",
+                  "text": "Q2 2027",
+                  "overR": -983.59,
+                  "overB": 3,
+                  "overT": -246.8,
+                  "overL": -120.42
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q3 2027",
+                  "overR": -903.74,
+                  "overB": 3,
+                  "overT": -246.8,
+                  "overL": -200.28
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q4 2027",
+                  "overR": -824,
+                  "overB": 3,
+                  "overT": -246.8,
+                  "overL": -280.02
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q1 2028",
+                  "overR": -744.14,
+                  "overB": 3,
+                  "overT": -246.8,
+                  "overL": -359.87
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q2 2028",
+                  "overR": -664.29,
+                  "overB": 3,
+                  "overT": -246.8,
+                  "overL": -439.73
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q3 2028",
+                  "overR": -584.55,
+                  "overB": 3,
+                  "overT": -246.8,
+                  "overL": -519.47
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q4 2028",
+                  "overR": -504.7,
+                  "overB": 3,
+                  "overT": -246.8,
+                  "overL": -599.32
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q1 2029",
+                  "overR": -424.84,
+                  "overB": 3,
+                  "overT": -246.8,
+                  "overL": -679.18
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q2 2029",
+                  "overR": -345.1,
+                  "overB": 3,
+                  "overT": -246.8,
+                  "overL": -758.91
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q3 2029",
+                  "overR": -265.25,
+                  "overB": 3,
+                  "overT": -246.8,
+                  "overL": -838.77
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q4 2029",
+                  "overR": -185.39,
+                  "overB": 3,
+                  "overT": -246.8,
+                  "overL": -918.62
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q1 2030",
+                  "overR": -105.65,
+                  "overB": 3,
+                  "overT": -246.8,
+                  "overL": -998.36
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q2 2030",
+                  "overR": -25.8,
+                  "overB": 3,
+                  "overT": -246.8,
+                  "overL": -1078.22
+                }
+              ],
+              "history": {
+                "viewBox": "0 0 1000 226"
+              }
+            }
+          },
+          "nationalB": {
+            "tiles": 50,
+            "mapLabel": "Equal-area map: every state is one tile"
+          },
+          "legislature": {
+            "display": "block",
+            "visibility": "visible",
+            "w": 553.4,
+            "h": 33.8,
+            "text": "Work the legislation you have introduced, or draft a new proposal. A vote or signature is never guaranteed."
+          },
+          "purity": {
+            "stateSame": true,
+            "rndSame": true
+          }
+        },
+        "V83": {
+          "officeAxe": {
+            "violations": [],
+            "itAnimation": "none",
+            "settled": {
+              "fg": "rgb(38, 26, 16)",
+              "bg": "rgb(244, 205, 133)",
+              "fw": "700",
+              "fs": "14px"
+            }
+          },
+          "defaultNational": {
+            "nat": 0,
+            "head": false,
+            "sky": false
+          },
+          "nationalA": {
+            "nation": {
+              "axe": [],
+              "overflow": [],
+              "nation": {
+                "mapLabel": "Map of the United States"
+              },
+              "rankStrip": {
+                "buttons": 50,
+                "mismatches": 0,
+                "sample": null,
+                "viewBox": "0 0 1000 124",
+                "mapLabels": [
+                  "AL",
+                  "AK",
+                  "AZ",
+                  "CO",
+                  "FL"
+                ]
+              }
+            },
+            "economy": {
+              "axe": [],
+              "overflow": []
+            },
+            "energy": {
+              "axe": [],
+              "overflow": [],
+              "energy": {
+                "viewBox": "0 0 584 316",
+                "legend": [
+                  {
+                    "text": "■ Coal",
+                    "overRight": -64.33
+                  },
+                  {
+                    "text": "■ Natural gas",
+                    "overRight": -21.21
+                  },
+                  {
+                    "text": "■ Nuclear",
+                    "overRight": -43.47
+                  },
+                  {
+                    "text": "12.3¢",
+                    "overRight": -72.48
+                  }
+                ],
+                "headingY": "16",
+                "tableRows": 13,
+                "units": {
+                  "generation": true,
+                  "price": true,
+                  "naturalGas": true
+                }
+              }
+            },
+            "justice": {
+              "axe": [],
+              "overflow": []
+            },
+            "history": {
+              "axe": [],
+              "overflow": [],
+              "history": {
+                "viewBox": "0 0 1000 232"
+              }
+            }
+          },
+          "nationalB": {
+            "tiles": 50,
+            "mapLabel": "Equal-area map: every state is one tile"
+          },
+          "legislature": {
+            "display": "block",
+            "visibility": "visible",
+            "w": 553.4,
+            "h": 33.8,
+            "text": "Work the legislation you have introduced, or draft a new proposal. A vote or signature is never guaranteed."
+          },
+          "purity": {
+            "stateSame": true,
+            "rndSame": true
+          }
+        }
+      },
+      "baseline": {
+        "energyLegendOverflow": 1,
+        "historyOverflow": 13,
+        "rankMismatch": 1,
+        "stateAxe": 0
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080,
+        1
+      ],
+      "builds": {
+        "V82": {
+          "officeAxe": {
+            "violations": [
+              {
+                "id": "color-contrast",
+                "nodes": 1,
+                "target": "button[onclick=\"inboxAct(40,'pledge')\"]",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.03 (foreground color: #4c3c27, background color: #b89c69, font size: 10.5pt (14px), font weight: bold). Exp"
+              }
+            ],
+            "itAnimation": "fade",
+            "settled": {
+              "fg": "rgb(38, 26, 16)",
+              "bg": "rgb(244, 205, 133)",
+              "fw": "700",
+              "fs": "14px"
+            }
+          },
+          "defaultNational": {
+            "nat": 0,
+            "head": false,
+            "sky": false
+          },
+          "nationalA": {
+            "nation": {
+              "axe": [],
+              "overflow": [
+                {
+                  "svg": "nv-rkstrip",
+                  "text": "OH",
+                  "overR": -550.16,
+                  "overB": 1.25,
+                  "overT": -124.25,
+                  "overL": -675.16
+                }
+              ],
+              "nation": {
+                "mapLabel": "Map of the United States"
+              },
+              "rankStrip": {
+                "buttons": 50,
+                "mismatches": 1,
+                "sample": {
+                  "visible": "OH",
+                  "aria": "Ohio: 3.6%, 28th highest"
+                },
+                "viewBox": "0 0 1000 120",
+                "mapLabels": [
+                  "AL",
+                  "AK",
+                  "AZ",
+                  "CO",
+                  "FL"
+                ]
+              }
+            },
+            "economy": {
+              "axe": [],
+              "overflow": []
+            },
+            "energy": {
+              "axe": [],
+              "overflow": [
+                {
+                  "svg": "nv-stack",
+                  "text": "GenerationTWh a year",
+                  "overR": -593.5,
+                  "overB": -461.72,
+                  "overT": 1.58,
+                  "overL": -73.7
+                },
+                {
+                  "svg": "nv-stack",
+                  "text": "■ Natural gas",
+                  "overR": 5.43,
+                  "overB": -309.42,
+                  "overT": -150.72,
+                  "overL": -743.07
+                }
+              ],
+              "energy": {
+                "viewBox": "0 0 560 316",
+                "legend": [
+                  {
+                    "text": "■ Coal",
+                    "overRight": -57.36
+                  },
+                  {
+                    "text": "■ Natural gas",
+                    "overRight": 5.43
+                  },
+                  {
+                    "text": "■ Nuclear",
+                    "overRight": -27.22
+                  },
+                  {
+                    "text": "12.3¢",
+                    "overRight": -68.77
+                  }
+                ],
+                "headingY": "12",
+                "tableRows": 13,
+                "units": {
+                  "generation": true,
+                  "price": true,
+                  "naturalGas": true
+                }
+              }
+            },
+            "justice": {
+              "axe": [],
+              "overflow": []
+            },
+            "history": {
+              "axe": [],
+              "overflow": [
+                {
+                  "svg": "nv-tl",
+                  "text": "Q2 2027",
+                  "overR": -1358.62,
+                  "overB": 5,
+                  "overT": -340.23,
+                  "overL": -166.34
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q3 2027",
+                  "overR": -1248.32,
+                  "overB": 5,
+                  "overT": -340.23,
+                  "overL": -276.65
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q4 2027",
+                  "overR": -1138.18,
+                  "overB": 5,
+                  "overT": -340.23,
+                  "overL": -386.79
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q1 2028",
+                  "overR": -1027.88,
+                  "overB": 5,
+                  "overT": -340.23,
+                  "overL": -497.09
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q2 2028",
+                  "overR": -917.57,
+                  "overB": 5,
+                  "overT": -340.23,
+                  "overL": -607.39
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q3 2028",
+                  "overR": -807.43,
+                  "overB": 5,
+                  "overT": -340.23,
+                  "overL": -717.53
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q4 2028",
+                  "overR": -697.13,
+                  "overB": 5,
+                  "overT": -340.23,
+                  "overL": -827.84
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q1 2029",
+                  "overR": -586.83,
+                  "overB": 5,
+                  "overT": -340.23,
+                  "overL": -938.14
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q2 2029",
+                  "overR": -476.69,
+                  "overB": 5,
+                  "overT": -340.23,
+                  "overL": -1048.28
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q3 2029",
+                  "overR": -366.38,
+                  "overB": 5,
+                  "overT": -340.23,
+                  "overL": -1158.58
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q4 2029",
+                  "overR": -256.08,
+                  "overB": 5,
+                  "overT": -340.23,
+                  "overL": -1268.88
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q1 2030",
+                  "overR": -145.94,
+                  "overB": 5,
+                  "overT": -340.23,
+                  "overL": -1379.03
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q2 2030",
+                  "overR": -35.64,
+                  "overB": 5,
+                  "overT": -340.23,
+                  "overL": -1489.33
+                }
+              ],
+              "history": {
+                "viewBox": "0 0 1000 226"
+              }
+            }
+          },
+          "nationalB": {
+            "tiles": 50,
+            "mapLabel": "Equal-area map: every state is one tile"
+          },
+          "legislature": {
+            "display": "block",
+            "visibility": "visible",
+            "w": 1001.4,
+            "h": 16.9,
+            "text": "Work the legislation you have introduced, or draft a new proposal. A vote or signature is never guaranteed."
+          },
+          "purity": {
+            "stateSame": true,
+            "rndSame": true
+          }
+        },
+        "V83": {
+          "officeAxe": {
+            "violations": [],
+            "itAnimation": "none",
+            "settled": {
+              "fg": "rgb(38, 26, 16)",
+              "bg": "rgb(244, 205, 133)",
+              "fw": "700",
+              "fs": "14px"
+            }
+          },
+          "defaultNational": {
+            "nat": 0,
+            "head": false,
+            "sky": false
+          },
+          "nationalA": {
+            "nation": {
+              "axe": [],
+              "overflow": [],
+              "nation": {
+                "mapLabel": "Map of the United States"
+              },
+              "rankStrip": {
+                "buttons": 50,
+                "mismatches": 0,
+                "sample": null,
+                "viewBox": "0 0 1000 124",
+                "mapLabels": [
+                  "AL",
+                  "AK",
+                  "AZ",
+                  "CO",
+                  "FL"
+                ]
+              }
+            },
+            "economy": {
+              "axe": [],
+              "overflow": []
+            },
+            "energy": {
+              "axe": [],
+              "overflow": [],
+              "energy": {
+                "viewBox": "0 0 584 316",
+                "legend": [
+                  {
+                    "text": "■ Coal",
+                    "overRight": -90.34
+                  },
+                  {
+                    "text": "■ Natural gas",
+                    "overRight": -30.03
+                  },
+                  {
+                    "text": "■ Nuclear",
+                    "overRight": -61.12
+                  },
+                  {
+                    "text": "12.3¢",
+                    "overRight": -101.29
+                  }
+                ],
+                "headingY": "16",
+                "tableRows": 13,
+                "units": {
+                  "generation": true,
+                  "price": true,
+                  "naturalGas": true
+                }
+              }
+            },
+            "justice": {
+              "axe": [],
+              "overflow": []
+            },
+            "history": {
+              "axe": [],
+              "overflow": [],
+              "history": {
+                "viewBox": "0 0 1000 232"
+              }
+            }
+          },
+          "nationalB": {
+            "tiles": 50,
+            "mapLabel": "Equal-area map: every state is one tile"
+          },
+          "legislature": {
+            "display": "block",
+            "visibility": "visible",
+            "w": 1001.4,
+            "h": 16.9,
+            "text": "Work the legislation you have introduced, or draft a new proposal. A vote or signature is never guaranteed."
+          },
+          "purity": {
+            "stateSame": true,
+            "rndSame": true
+          }
+        }
+      },
+      "baselineOfficeAxe": [
+        {
+          "id": "color-contrast",
+          "nodes": 1,
+          "target": "button[onclick=\"inboxAct(40,'pledge')\"]",
+          "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.03 (foreground color: #4c3c27, background color: #b89c69, font size: 10.5pt (14px), font weight: bold). Exp"
+        }
+      ],
+      "baseline": {
+        "energyLegendOverflow": 2,
+        "historyOverflow": 13,
+        "rankMismatch": 1,
+        "stateAxe": 0
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600,
+        1.25
+      ],
+      "builds": {
+        "V82": {
+          "officeAxe": {
+            "violations": [
+              {
+                "id": "color-contrast",
+                "nodes": 1,
+                "target": "button[onclick=\"inboxAct(40,'pledge')\"]",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.11 (foreground color: #51412b, background color: #a68e60, font size: 12.0pt (16px), font weight: bold). Exp"
+              }
+            ],
+            "itAnimation": "fade",
+            "settled": {
+              "fg": "rgb(38, 26, 16)",
+              "bg": "rgb(244, 205, 133)",
+              "fw": "700",
+              "fs": "16px"
+            }
+          },
+          "defaultNational": {
+            "nat": 0,
+            "head": false,
+            "sky": false
+          },
+          "nationalA": {
+            "nation": {
+              "axe": [
+                {
+                  "id": "label-content-name-mismatch",
+                  "target": "g[aria-label=\"Ohio: 3.6%, 28th highest\"]",
+                  "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+                }
+              ],
+              "overflow": [
+                {
+                  "svg": "nv-rkstrip",
+                  "text": "OH",
+                  "overR": -731.04,
+                  "overB": 2,
+                  "overT": -165.94,
+                  "overL": -897.65
+                }
+              ],
+              "nation": {
+                "mapLabel": "Map of the United States"
+              },
+              "rankStrip": {
+                "buttons": 50,
+                "mismatches": 1,
+                "sample": {
+                  "visible": "OH",
+                  "aria": "Ohio: 3.6%, 28th highest"
+                },
+                "viewBox": "0 0 1000 120",
+                "mapLabels": [
+                  "AL",
+                  "AK",
+                  "AZ",
+                  "CO",
+                  "FL"
+                ]
+              }
+            },
+            "economy": {
+              "axe": [],
+              "overflow": []
+            },
+            "energy": {
+              "axe": [],
+              "overflow": [
+                {
+                  "svg": "nv-stack",
+                  "text": "GenerationTWh a year",
+                  "overR": -789.76,
+                  "overB": -615.11,
+                  "overT": 1.48,
+                  "overL": -98.08
+                },
+                {
+                  "svg": "nv-stack",
+                  "text": "■ Natural gas",
+                  "overR": 7.5,
+                  "overB": -412.43,
+                  "overT": -201.19,
+                  "overL": -988.88
+                }
+              ],
+              "energy": {
+                "viewBox": "0 0 560 316",
+                "legend": [
+                  {
+                    "text": "■ Coal",
+                    "overRight": -76.23
+                  },
+                  {
+                    "text": "■ Natural gas",
+                    "overRight": 7.5
+                  },
+                  {
+                    "text": "■ Nuclear",
+                    "overRight": -35.73
+                  },
+                  {
+                    "text": "12.3¢",
+                    "overRight": -91.43
+                  }
+                ],
+                "headingY": "12",
+                "tableRows": 13,
+                "units": {
+                  "generation": true,
+                  "price": true,
+                  "naturalGas": true
+                }
+              }
+            },
+            "justice": {
+              "axe": [],
+              "overflow": []
+            },
+            "history": {
+              "axe": [],
+              "overflow": [
+                {
+                  "svg": "nv-tl",
+                  "text": "Q2 2027",
+                  "overR": -1807.59,
+                  "overB": 6,
+                  "overT": -453.3,
+                  "overL": -221.25
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q3 2027",
+                  "overR": -1660.84,
+                  "overB": 6,
+                  "overT": -453.3,
+                  "overL": -368.01
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q4 2027",
+                  "overR": -1514.29,
+                  "overB": 6,
+                  "overT": -453.3,
+                  "overL": -514.55
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q1 2028",
+                  "overR": -1367.53,
+                  "overB": 6,
+                  "overT": -453.3,
+                  "overL": -661.31
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q2 2028",
+                  "overR": -1220.77,
+                  "overB": 6,
+                  "overT": -453.3,
+                  "overL": -808.07
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q3 2028",
+                  "overR": -1074.23,
+                  "overB": 6,
+                  "overT": -453.3,
+                  "overL": -954.62
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q4 2028",
+                  "overR": -927.47,
+                  "overB": 6,
+                  "overT": -453.3,
+                  "overL": -1101.37
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q1 2029",
+                  "overR": -780.71,
+                  "overB": 6,
+                  "overT": -453.3,
+                  "overL": -1248.13
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q2 2029",
+                  "overR": -634.17,
+                  "overB": 6,
+                  "overT": -453.3,
+                  "overL": -1394.68
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q3 2029",
+                  "overR": -487.41,
+                  "overB": 6,
+                  "overT": -453.3,
+                  "overL": -1541.44
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q4 2029",
+                  "overR": -340.65,
+                  "overB": 6,
+                  "overT": -453.3,
+                  "overL": -1688.19
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q1 2030",
+                  "overR": -194.1,
+                  "overB": 6,
+                  "overT": -453.3,
+                  "overL": -1834.74
+                },
+                {
+                  "svg": "nv-tl",
+                  "text": "Q2 2030",
+                  "overR": -47.35,
+                  "overB": 6,
+                  "overT": -453.3,
+                  "overL": -1981.5
+                }
+              ],
+              "history": {
+                "viewBox": "0 0 1000 226"
+              }
+            }
+          },
+          "nationalB": {
+            "tiles": 50,
+            "mapLabel": "Equal-area map: every state is one tile"
+          },
+          "legislature": {
+            "display": "block",
+            "visibility": "visible",
+            "w": 1277.2,
+            "h": 22.5,
+            "text": "Work the legislation you have introduced, or draft a new proposal. A vote or signature is never guaranteed."
+          },
+          "purity": {
+            "stateSame": true,
+            "rndSame": true
+          }
+        },
+        "V83": {
+          "officeAxe": {
+            "violations": [],
+            "itAnimation": "none",
+            "settled": {
+              "fg": "rgb(38, 26, 16)",
+              "bg": "rgb(244, 205, 133)",
+              "fw": "700",
+              "fs": "16px"
+            }
+          },
+          "defaultNational": {
+            "nat": 0,
+            "head": false,
+            "sky": false
+          },
+          "nationalA": {
+            "nation": {
+              "axe": [],
+              "overflow": [],
+              "nation": {
+                "mapLabel": "Map of the United States"
+              },
+              "rankStrip": {
+                "buttons": 50,
+                "mismatches": 0,
+                "sample": null,
+                "viewBox": "0 0 1000 124",
+                "mapLabels": [
+                  "AL",
+                  "AK",
+                  "AZ",
+                  "CO",
+                  "FL"
+                ]
+              }
+            },
+            "economy": {
+              "axe": [],
+              "overflow": []
+            },
+            "energy": {
+              "axe": [],
+              "overflow": [],
+              "energy": {
+                "viewBox": "0 0 584 316",
+                "legend": [
+                  {
+                    "text": "■ Coal",
+                    "overRight": -120.12
+                  },
+                  {
+                    "text": "■ Natural gas",
+                    "overRight": -39.39
+                  },
+                  {
+                    "text": "■ Nuclear",
+                    "overRight": -81.84
+                  },
+                  {
+                    "text": "12.3¢",
+                    "overRight": -134.69
+                  }
+                ],
+                "headingY": "16",
+                "tableRows": 13,
+                "units": {
+                  "generation": true,
+                  "price": true,
+                  "naturalGas": true
+                }
+              }
+            },
+            "justice": {
+              "axe": [],
+              "overflow": []
+            },
+            "history": {
+              "axe": [],
+              "overflow": [],
+              "history": {
+                "viewBox": "0 0 1000 232"
+              }
+            }
+          },
+          "nationalB": {
+            "tiles": 50,
+            "mapLabel": "Equal-area map: every state is one tile"
+          },
+          "legislature": {
+            "display": "block",
+            "visibility": "visible",
+            "w": 1277.2,
+            "h": 22.5,
+            "text": "Work the legislation you have introduced, or draft a new proposal. A vote or signature is never guaranteed."
+          },
+          "purity": {
+            "stateSame": true,
+            "rndSame": true
+          }
+        }
+      },
+      "baselineOfficeAxe": [
+        {
+          "id": "color-contrast",
+          "nodes": 1,
+          "target": "button[onclick=\"inboxAct(40,'pledge')\"]",
+          "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.11 (foreground color: #51412b, background color: #a68e60, font size: 12.0pt (16px), font weight: bold). Exp"
+        }
+      ],
+      "baseline": {
+        "energyLegendOverflow": 2,
+        "historyOverflow": 13,
+        "rankMismatch": 1,
+        "stateAxe": 1
+      },
+      "failures": []
+    }
+  ],
+  "axeViolationsNew": 0,
+  "failures": 0,
+  "errors": [],
+  "limitations": [
+    "Author-collected on one Windows machine with fixture state; V8.2 and V8.3 packages built from the same production source differ only by the V8.3 comparison overlay.",
+    "Office axe is recorded at the inherited 120ms scan timing to reproduce the fade-opacity false negative; settled static colors are recorded separately.",
+    "Chart overflow is measured against each SVG viewBox rect; data values and units are checked by Node tests and extraction checks."
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "republic-ch68-package/1",
+  "label": "INTERNAL COMPARISON \u2014 NOT AN APPROVED RELEASE",
+  "branch": "freebuff/ch68-combined-successor-1218",
+  "base": "45343068927caf75cd3f88b5952b7fbe9fad7aa0",
+  "pinnedCh67": "54a32f6c80e8f57573a4ba5810e571878ca22ff5",
+  "pinnedCh66": "a0131f98988112475cf1d1e230192e51ea3d0f32",
+  "files": 720,
+  "indexSha256": "04cbc1a8b4779a0eef89eb33954eb9142952651a297caeb52fc2d727497b17ba",
+  "launcherSha256": "6b18c7b0b5fe9dea8d0d4819922ab4db34202960642b1259acfda3fad70a02dd",
+  "zip": "dist/Republic-CH68-Combined-Successor-1218.zip",
+  "bytes": 18766454,
+  "sha256": "52ac0ff5b14485e2eaa512df45095e5db14ae537539fb58b2393cf689a31cf2a",
+  "entries": 723,
+  "verifiedExtractionFiles": 720,
+  "badFiles": 0,
+  "nestedZips": 0,
+  "contains": [
+    "Game/ (CH65 layers + CH66 mechanics + CH67 Stories/Laws workspaces + CH68 phase-label fixes)",
+    "LAUNCH.html (21 modes, default all-off)",
+    "CH68-MANIFEST.json",
+    "CH65-INHERITED.json",
+    "CH67-INHERITED.json",
+    "START HERE.html",
+    "INTERNAL-COMPARISON-NOT-FOR-RELEASE.txt",
+    "PACKAGE-README.txt",
+    "PACKAGE-SHA256SUMS.txt"
+  ]
+}

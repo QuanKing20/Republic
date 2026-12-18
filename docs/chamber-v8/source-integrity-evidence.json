@@ -1,0 +1,166 @@
+{
+  "schema": "republic-chamber-v18-source-integrity/1",
+  "branch": "freebuff/chamber-v8-1217",
+  "base": "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b",
+  "claim": "0174ab9833ff99a02efee91bc48322229e062856",
+  "fixCommit": "9763f9d2ccf2667450a6cf47f4347a4d80287f68",
+  "hostedFailure": {
+    "run": 49925909848,
+    "job": 153876801930,
+    "test": "tests/chamber-v7.test.js",
+    "file": "src/lg-paper.css",
+    "actual": "9dcf9d89188e8bf2842ddeb09a91a1f749507f115b504a554a3d5a7f88cd2bf7",
+    "expected": "2d27f4c604940b63024746e73be5d66fd724beb7c1686424957f036b493acc2e"
+  },
+  "rootCause": "The V7 test hashed raw working-tree bytes. The pinned Git blobs are LF; Windows core.autocrlf=true checked them out as CRLF (expected hashes), while the hosted Ubuntu checkout is LF. The loop stopped at the first mismatch (src/lg-paper.css), hiding the same issue for the other six entries.",
+  "reproductionBeforeFix": {
+    "command": "export base e1c3474e8 with core.autocrlf=false; node --test tests/chamber-v7.test.js",
+    "result": "1 fail, 3 pass; src/lg-paper.css actual 9dcf9d89188e8bf2842ddeb09a91a1f749507f115b504a554a3d5a7f88cd2bf7 expected 2d27f4c604940b63024746e73be5d66fd724beb7c1686424957f036b493acc2e",
+    "windowsBaseline": "The pre-fix Windows worktree was CRLF, so the raw-byte test passed against the CRLF expected hashes and did not catch the Linux failure."
+  },
+  "upstreamBlobVerification": {
+    "method": "git rev-parse HEAD:<path> compared with git rev-parse <upstream>:<path>",
+    "results": {
+      "src/lg-paper.css": {
+        "upstream": "7fd947f2ce32f3ea87aef55d1cf54cc3760f9d5f",
+        "headBlob": "ee705e6763b66f6f673aae4f8ccdbb8dc9825470",
+        "upstreamBlob": "ee705e6763b66f6f673aae4f8ccdbb8dc9825470"
+      },
+      "src/ui.js": {
+        "upstream": "7fd947f2ce32f3ea87aef55d1cf54cc3760f9d5f",
+        "headBlob": "0c707343d42d803b1136753f834c301c2b128dc6",
+        "upstreamBlob": "0c707343d42d803b1136753f834c301c2b128dc6"
+      },
+      "src/screens.js": {
+        "upstream": "7fd947f2ce32f3ea87aef55d1cf54cc3760f9d5f",
+        "headBlob": "d589777379c81e39f206f773bd8db9aa3818bc75",
+        "upstreamBlob": "d589777379c81e39f206f773bd8db9aa3818bc75"
+      },
+      "src/ui3.css": {
+        "upstream": "7fd947f2ce32f3ea87aef55d1cf54cc3760f9d5f",
+        "headBlob": "e6da8334a4e7436e0e31caef174cea99c1d345da",
+        "upstreamBlob": "e6da8334a4e7436e0e31caef174cea99c1d345da"
+      },
+      "src/ui4.css": {
+        "upstream": "7fd947f2ce32f3ea87aef55d1cf54cc3760f9d5f",
+        "headBlob": "0fa74b0462ba21bdcb3f03c09f532a3953f41b5b",
+        "upstreamBlob": "0fa74b0462ba21bdcb3f03c09f532a3953f41b5b"
+      },
+      "src/menu.js": {
+        "upstream": "b6ea8344a8f8b7e6a52c5f5e40ef98b91e119461",
+        "headBlob": "cf7a56bdec857bf7676827ad7040f4100f76d4a5",
+        "upstreamBlob": "cf7a56bdec857bf7676827ad7040f4100f76d4a5"
+      },
+      "index.html": {
+        "upstream": "e1c3474e8ccd2aa9b0cd01934afe8762ad8e9f5b",
+        "headBlob": "c0800264b9199abf23cf48f900d8cb5afd57118a",
+        "upstreamBlob": "c0800264b9199abf23cf48f900d8cb5afd57118a",
+        "note": "V7 base and exact V6 release a7886c038996f8bf8387b0b150f49980ef3cb253 have the same blob."
+      }
+    }
+  },
+  "fix": {
+    "attributes": "Added -text for the seven pinned sources in .gitattributes (LF preserved on Windows and Linux checkouts).",
+    "guard": "tools/qa/source-integrity.js with tools/qa/source-integrity.json",
+    "accepted": [
+      "exact LF blob",
+      "complete CRLF translation of the LF blob"
+    ],
+    "rejected": [
+      "mixed line endings",
+      "lone carriage return",
+      "invalid UTF-8",
+      "content change (SHA-256)",
+      "wrong Git blob pin (SHA-1)"
+    ],
+    "tests": [
+      "tests/chamber-v7.test.js",
+      "tests/chamber-v8.test.js"
+    ]
+  },
+  "verification": {
+    "environment": "Windows, Node v26.14.0, Git 2.56.1.windows.2; Linux simulation with core.autocrlf=false; no physical Linux host",
+    "focusedSuite": {
+      "files": [
+        "tests/chamber-v7.test.js",
+        "tests/chamber-v8.test.js",
+        "tests/shell-1216-unit.test.js",
+        "tests/chamber-foundation.test.js",
+        "tests/chamber-v6.test.js"
+      ],
+      "pass": 30,
+      "fail": 0
+    },
+    "lfExport": {
+      "command": "git archive HEAD | tar -x; node --test tests/chamber-v7.test.js tests/chamber-v8.test.js",
+      "lgPaperSha256": "9dcf9d89188e8bf2842ddeb09a91a1f749507f115b504a554a3d5a7f88cd2bf7",
+      "pass": 8,
+      "fail": 0
+    },
+    "crlfSimulation": {
+      "description": "Copied the LF export and converted all seven pinned files to complete CRLF; node --test tests/chamber-v7.test.js tests/chamber-v8.test.js",
+      "lgPaperSha256": "2d27f4c604940b63024746e73be5d66fd724beb7c1686424957f036b493acc2e",
+      "pass": 8,
+      "fail": 0
+    },
+    "corruptedSource": {
+      "description": "Copied the LF export and appended /* tampered */ to src/lg-paper.css; node --test tests/chamber-v7.test.js tests/chamber-v8.test.js",
+      "pass": 6,
+      "fail": 2,
+      "error": "src/lg-paper.css: canonical LF SHA-256 mismatch (actual 581c841443946e9420bae4adec52fc7efb1f470ac243a46164d5d3dcd24e8227, expected 9dcf9d89188e8bf2842ddeb09a91a1f749507f115b504a554a3d5a7f88cd2bf7); src/lg-paper.css: Git blob SHA-1 mismatch"
+    },
+    "freshWindowsClone": {
+      "config": "core.autocrlf=true",
+      "eol": "i/lf w/lf attr/-text",
+      "lgPaperSha256": "9dcf9d89188e8bf2842ddeb09a91a1f749507f115b504a554a3d5a7f88cd2bf7",
+      "pass": 8,
+      "fail": 0
+    },
+    "freshLinuxStyleClone": {
+      "config": "core.autocrlf=false",
+      "eol": "i/lf w/lf attr/-text",
+      "lgPaperSha256": "9dcf9d89188e8bf2842ddeb09a91a1f749507f115b504a554a3d5a7f88cd2bf7",
+      "pass": 8,
+      "fail": 0
+    },
+    "shardCoverage": "node tools/ci/shard.js verify --of=4: ok: 230 files, each in exactly one of 4 shards",
+    "hosted": {
+      "pr": 305,
+      "head": "2b0f1f5b508263bb41ef36eeebf754868af2402f",
+      "run": 49992446972,
+      "shards": {
+        "1/4": "pass (V8 guard tests ok 63-66)",
+        "2/4": "pass",
+        "3/4": "384 pass, 1 fail: frozen tests/career-holdout.test.js:43 Node 22 failure; V7 source-integrity test ok 46",
+        "4/4": "pass"
+      },
+      "windows": "pass 5m35s",
+      "quick": "pass 5m2s",
+      "desktopPackage": "pass 2m44s",
+      "studio": "pass 17s",
+      "ingameFault": "pass 1m7s",
+      "inventory": "pass 29s",
+      "testGate": "fail 2s only because shard 3/4 is red on the frozen holdout"
+    }
+  },
+  "preserved": {
+    "v7Zip": {
+      "bytes": 36438747,
+      "sha256": "d305422001d81d1b487deb33238fe8b411adc9c209200272d04c15aa09afb24e",
+      "manifestRevision": "05e6089ce4b47c0442fee91643a3963030562df1"
+    },
+    "v6ZipSha256": "726c993b3e82187da0e0c7522a1a104a77a92eec35647bb21ee0c3deebfa74e2",
+    "v5ZipSha256": "09393b0c926ff5ff1a6d39668e21f4ea7cf04f99a236e6bff639368458dc7881"
+  },
+  "ch19Dependency": {
+    "branch": "claude/chamber-national-hardening-1217",
+    "observedHead": "a0b8577ee60a0455a6e707a6938f8d9ae90d0b80",
+    "status": "not_published_or_qualified_at_checkpoint; no national-screen inclusion"
+  },
+  "limits": [
+    "CH19 hardening/release patch was unavailable; national intelligence screens were inspected but not integrated.",
+    "No full V8 integration ZIP was produced at this correction checkpoint; V7 ZIP remains unchanged.",
+    "Hosted Ubuntu run 49992446972 confirmed all V7/V8 guard tests pass; the test gate stays red only on the pre-existing frozen career-holdout.test.js:43 Node 22 failure, which was not weakened.",
+    "No physical Linux host was used locally; the Linux checkout was simulated with core.autocrlf=false and an LF archive before the hosted run."
+  ]
+}

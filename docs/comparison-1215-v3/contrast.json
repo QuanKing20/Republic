@@ -1,0 +1,215 @@
+{
+  "schema": "republic-comparison-contrast-v3",
+  "viewportSizes": [
+    [
+      1280,
+      720
+    ],
+    [
+      1440,
+      900
+    ]
+  ],
+  "screens": [
+    {
+      "screen": "elections-original",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 184,
+      "glyphSamples": 214489,
+      "minRatio": 6.97,
+      "failures": []
+    },
+    {
+      "screen": "elections-A",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 198,
+      "glyphSamples": 176332,
+      "minRatio": 6.79,
+      "failures": []
+    },
+    {
+      "screen": "elections-B",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 197,
+      "glyphSamples": 175705,
+      "minRatio": 5.85,
+      "failures": []
+    },
+    {
+      "screen": "elections-C",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 224,
+      "glyphSamples": 182243,
+      "minRatio": 6.88,
+      "failures": []
+    },
+    {
+      "screen": "executive-original",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 140,
+      "glyphSamples": 210115,
+      "minRatio": 6.45,
+      "failures": []
+    },
+    {
+      "screen": "executive-a",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 97,
+      "glyphSamples": 67784,
+      "minRatio": 5.14,
+      "failures": []
+    },
+    {
+      "screen": "executive-b",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 23,
+      "glyphSamples": 40330,
+      "minRatio": 5.14,
+      "failures": []
+    },
+    {
+      "screen": "legislature-A",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 159,
+      "glyphSamples": 142757,
+      "minRatio": 6.8,
+      "failures": []
+    },
+    {
+      "screen": "legislature-B",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 218,
+      "glyphSamples": 203137,
+      "minRatio": 6.8,
+      "failures": []
+    },
+    {
+      "screen": "elections-original",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 184,
+      "glyphSamples": 282475,
+      "minRatio": 6.96,
+      "failures": []
+    },
+    {
+      "screen": "elections-A",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 198,
+      "glyphSamples": 200514,
+      "minRatio": 6.63,
+      "failures": []
+    },
+    {
+      "screen": "elections-B",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 202,
+      "glyphSamples": 205539,
+      "minRatio": 5.85,
+      "failures": []
+    },
+    {
+      "screen": "elections-C",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 224,
+      "glyphSamples": 204561,
+      "minRatio": 6.97,
+      "failures": []
+    },
+    {
+      "screen": "executive-original",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 140,
+      "glyphSamples": 250315,
+      "minRatio": 6.45,
+      "failures": []
+    },
+    {
+      "screen": "executive-a",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 97,
+      "glyphSamples": 91514,
+      "minRatio": 5.14,
+      "failures": []
+    },
+    {
+      "screen": "executive-b",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 23,
+      "glyphSamples": 20167,
+      "minRatio": 5.14,
+      "failures": []
+    },
+    {
+      "screen": "legislature-A",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 159,
+      "glyphSamples": 196724,
+      "minRatio": 6.8,
+      "failures": []
+    },
+    {
+      "screen": "legislature-B",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 218,
+      "glyphSamples": 244990,
+      "minRatio": 6.8,
+      "failures": []
+    }
+  ],
+  "failures": 0,
+  "errors": []
+}

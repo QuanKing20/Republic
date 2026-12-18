@@ -1,0 +1,704 @@
+{
+  "schema": "republic-ch61-audit/1",
+  "startedAt": "2026-12-18T17:47:46.792Z",
+  "environment": {
+    "node": "v26.14.0",
+    "browser": "159.0.8154.6",
+    "platform": "win32",
+    "viewports": [
+      [
+        1280,
+        720
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        1920,
+        1080
+      ],
+      [
+        2560,
+        1600
+      ]
+    ],
+    "authorNote": "Author-run; Freebuff 1 authored CH57. Author does not certify CH57 art. One machine; fixture states; emulated zoom unless labeled actual."
+  },
+  "overview": {
+    "captures": 164,
+    "defaultOffCaptures": 92,
+    "variantCaptures": 55,
+    "ch58Captures": 15,
+    "parityPairs": 30,
+    "parityFailures": 0,
+    "pageErrors": 0,
+    "axeTabViolations": [],
+    "axeVariantViolations": [],
+    "clippedTotal": 0,
+    "mainOverflowCaptures": [],
+    "failures": []
+  },
+  "inventory": "inventory.json",
+  "captures": "shots",
+  "parity": {
+    "method": "Playwright PNG screenshots at 1440x900, default-off consolidated vs dist/ChamberV842, same fixture and tab; plus text and [G,R,DR] JSON equality.",
+    "rows": [
+      {
+        "state": "dense",
+        "tab": "Office",
+        "id": "office",
+        "equal": true,
+        "differingPixels": 0,
+        "maxChannelSumDiff": 0,
+        "textEqual": true,
+        "stateEqual": true
+      },
+      {
+        "state": "dense",
+        "tab": "Stories",
+        "id": "book",
+        "equal": true,
+        "differingPixels": 0,
+        "maxChannelSumDiff": 0,
+        "textEqual": true,
+        "stateEqual": true
+      },
+      {
+        "state": "dense",
+        "tab": "People",
+        "id": "people",
+        "equal": true,
+        "differingPixels": 0,
+        "maxChannelSumDiff": 0,
+        "textEqual": true,
+        "stateEqual": true
+      },
+      {
+        "state": "dense",
+        "tab": "Elections",
+        "id": "ballot",
+        "equal": true,
+        "differingPixels": 0,
+        "maxChannelSumDiff": 0,
+        "textEqual": true,
+        "stateEqual": true
+      },
+      {
+        "state": "dense",
+        "tab": "Legislature",
+        "id": "chamber",
+        "equal": true,
+        "differingPixels": 0,
+        "maxChannelSumDiff": 0,
+        "textEqual": true,
+        "stateEqual": true
+      },
+      {
+        "state": "dense",
+        "tab": "Draft",
+        "id": "draft",
+        "equal": true,
+        "differingPixels": 0,
+        "maxChannelSumDiff": 0,
+        "textEqual": true,
+        "stateEqual": true
+      },
+      {
+        "state": "dense",
+        "tab": "Laws",
+        "id": "laws",
+        "equal": true,
+        "differingPixels": 0,
+        "maxChannelSumDiff": 0,
+        "textEqual": true,
+        "stateEqual": true
+      },
+      {
+        "state": "dense",
+        "tab": "Executive",
+        "id": "flag",
+        "equal": true,
+        "differingPixels": 0,
+        "maxChannelSumDiff": 0,
+        "textEqual": true,
+        "stateEqual": true
+      },
+      {
+        "state": "dense",
+        "tab": "Courts",
+        "id": "gavel",
+        "equal": true,
+        "differingPixels": 0,
+        "maxChannelSumDiff": 0,
+        "textEqual": true,
+        "stateEqual": true
+      },
+      {
+        "state": "dense",
+        "tab": "Justice",
+        "id": "shield",
+        "equal": true,
+        "differingPixels": 0,
+        "maxChannelSumDiff": 0,
+        "textEqual": true,
+        "stateEqual": true
+      },
+      {
+        "state": "dense",
+        "tab": "State",
+        "id": "map",
+        "equal": true,
+        "differingPixels": 0,
+        "maxChannelSumDiff": 0,
+        "textEqual": true,
+        "stateEqual": true
+      },
+      {
+        "state": "dense",
+        "tab": "Economy",
+        "id": "coin",
+        "equal": true,
+        "differingPixels": 0,
+        "maxChannelSumDiff": 0,
+        "textEqual": true,
+        "stateEqual": true
+      },
+      {
+        "state": "dense",
+        "tab": "Energy",
+        "id": "bolt",
+        "equal": true,
+        "differingPixels": 0,
+        "maxChannelSumDiff": 0,
+        "textEqual": true,
+        "stateEqual": true
+      },
+      {
+        "state": "dense",
+        "tab": "News",
+        "id": "news",
+        "equal": true,
+        "differingPixels": 0,
+        "maxChannelSumDiff": 0,
+        "textEqual": true,
+        "stateEqual": true
+      },
+      {
+        "state": "dense",
+        "tab": "History",
+        "id": "history",
+        "equal": true,
+        "differingPixels": 0,
+        "maxChannelSumDiff": 0,
+        "textEqual": true,
+        "stateEqual": true
+      },
+      {
+        "state": "sparse",
+        "tab": "Office",
+        "id": "office",
+        "equal": true,
+        "differingPixels": 0,
+        "maxChannelSumDiff": 0,
+        "textEqual": true,
+        "stateEqual": true
+      },
+      {
+        "state": "sparse",
+        "tab": "Stories",
+        "id": "book",
+        "equal": true,
+        "differingPixels": 0,
+        "maxChannelSumDiff": 0,
+        "textEqual": true,
+        "stateEqual": true
+      },
+      {
+        "state": "sparse",
+        "tab": "People",
+        "id": "people",
+        "equal": true,
+        "differingPixels": 0,
+        "maxChannelSumDiff": 0,
+        "textEqual": true,
+        "stateEqual": true
+      },
+      {
+        "state": "sparse",
+        "tab": "Elections",
+        "id": "ballot",
+        "equal": true,
+        "differingPixels": 0,
+        "maxChannelSumDiff": 0,
+        "textEqual": true,
+        "stateEqual": true
+      },
+      {
+        "state": "sparse",
+        "tab": "Legislature",
+        "id": "chamber",
+        "equal": true,
+        "differingPixels": 0,
+        "maxChannelSumDiff": 0,
+        "textEqual": true,
+        "stateEqual": true
+      },
+      {
+        "state": "sparse",
+        "tab": "Draft",
+        "id": "draft",
+        "equal": true,
+        "differingPixels": 0,
+        "maxChannelSumDiff": 0,
+        "textEqual": true,
+        "stateEqual": true
+      },
+      {
+        "state": "sparse",
+        "tab": "Laws",
+        "id": "laws",
+        "equal": true,
+        "differingPixels": 0,
+        "maxChannelSumDiff": 0,
+        "textEqual": true,
+        "stateEqual": true
+      },
+      {
+        "state": "sparse",
+        "tab": "Executive",
+        "id": "flag",
+        "equal": true,
+        "differingPixels": 0,
+        "maxChannelSumDiff": 0,
+        "textEqual": true,
+        "stateEqual": true
+      },
+      {
+        "state": "sparse",
+        "tab": "Courts",
+        "id": "gavel",
+        "equal": true,
+        "differingPixels": 0,
+        "maxChannelSumDiff": 0,
+        "textEqual": true,
+        "stateEqual": true
+      },
+      {
+        "state": "sparse",
+        "tab": "Justice",
+        "id": "shield",
+        "equal": true,
+        "differingPixels": 0,
+        "maxChannelSumDiff": 0,
+        "textEqual": true,
+        "stateEqual": true
+      },
+      {
+        "state": "sparse",
+        "tab": "State",
+        "id": "map",
+        "equal": true,
+        "differingPixels": 0,
+        "maxChannelSumDiff": 0,
+        "textEqual": true,
+        "stateEqual": true
+      },
+      {
+        "state": "sparse",
+        "tab": "Economy",
+        "id": "coin",
+        "equal": true,
+        "differingPixels": 0,
+        "maxChannelSumDiff": 0,
+        "textEqual": true,
+        "stateEqual": true
+      },
+      {
+        "state": "sparse",
+        "tab": "Energy",
+        "id": "bolt",
+        "equal": true,
+        "differingPixels": 0,
+        "maxChannelSumDiff": 0,
+        "textEqual": true,
+        "stateEqual": true
+      },
+      {
+        "state": "sparse",
+        "tab": "News",
+        "id": "news",
+        "equal": true,
+        "differingPixels": 0,
+        "maxChannelSumDiff": 0,
+        "textEqual": true,
+        "stateEqual": true
+      },
+      {
+        "state": "sparse",
+        "tab": "History",
+        "id": "history",
+        "equal": true,
+        "differingPixels": 0,
+        "maxChannelSumDiff": 0,
+        "textEqual": true,
+        "stateEqual": true
+      }
+    ],
+    "failures": 0
+  },
+  "journeys": {
+    "wizard": {
+      "pass": true,
+      "beginText": "Begin your career →",
+      "steps": [
+        "portrait selected",
+        "identity open"
+      ],
+      "result": {
+        "inGame": true,
+        "hasMe": true,
+        "tab": "Office",
+        "main": true
+      },
+      "errors": 0
+    },
+    "navigation": {
+      "pass": true,
+      "rows": [
+        {
+          "label": "Office",
+          "clicked": true,
+          "tab": "Office",
+          "screen": "Office",
+          "ok": true
+        },
+        {
+          "label": "Stories",
+          "clicked": true,
+          "tab": "Stories",
+          "screen": "Stories",
+          "ok": true
+        },
+        {
+          "label": "People",
+          "clicked": true,
+          "tab": "People",
+          "screen": "People",
+          "ok": true
+        },
+        {
+          "label": "Elections",
+          "clicked": true,
+          "tab": "Elections",
+          "screen": "Elections",
+          "ok": true
+        },
+        {
+          "label": "Chamber",
+          "clicked": true,
+          "tab": "Legislature",
+          "screen": "Legislature",
+          "ok": true
+        },
+        {
+          "label": "Drafting",
+          "clicked": true,
+          "tab": "Draft",
+          "screen": "Draft",
+          "ok": true
+        },
+        {
+          "label": "Laws",
+          "clicked": true,
+          "tab": "Laws",
+          "screen": "Laws",
+          "ok": true
+        },
+        {
+          "label": "Executive",
+          "clicked": true,
+          "tab": "Executive",
+          "screen": "Executive",
+          "ok": true
+        },
+        {
+          "label": "Courts",
+          "clicked": true,
+          "tab": "Courts",
+          "screen": "Courts",
+          "ok": true
+        },
+        {
+          "label": "Justice",
+          "clicked": true,
+          "tab": "Justice",
+          "screen": "Justice",
+          "ok": true
+        },
+        {
+          "label": "Nation",
+          "clicked": true,
+          "tab": "State",
+          "screen": "State",
+          "ok": true
+        },
+        {
+          "label": "Economy",
+          "clicked": true,
+          "tab": "Economy",
+          "screen": "Economy",
+          "ok": true
+        },
+        {
+          "label": "Energy",
+          "clicked": true,
+          "tab": "Energy",
+          "screen": "Energy",
+          "ok": true
+        },
+        {
+          "label": "Press",
+          "clicked": true,
+          "tab": "News",
+          "screen": "News",
+          "ok": true
+        },
+        {
+          "label": "History",
+          "clicked": true,
+          "tab": "History",
+          "screen": "History",
+          "ok": true
+        }
+      ],
+      "errors": 0
+    },
+    "keyboard_people": {
+      "pass": true,
+      "afterP": "A",
+      "afterP2": "B",
+      "afterF": "on",
+      "afterF2": "off",
+      "sameAppShellWhileTyping": true,
+      "counts": {
+        "before": 98,
+        "search": 1,
+        "filterD": 42
+      },
+      "cardClick": {
+        "drawer": true,
+        "dossier": 997
+      },
+      "errors": 0
+    },
+    "focus": {
+      "tag": "A",
+      "label": "Skip to main content",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "hasVisibleFocus": true
+    },
+    "elections_clicks": {
+      "clicks": [
+        {
+          "label": "B · Standings sheet",
+          "variant": "2",
+          "stateUnchanged": true
+        },
+        {
+          "label": "C · Terrain desk",
+          "variant": "3",
+          "stateUnchanged": true
+        },
+        {
+          "label": "A · Race board",
+          "variant": "1",
+          "stateUnchanged": true
+        }
+      ],
+      "afterOriginal": {
+        "root": false,
+        "st": {
+          "elx": 0,
+          "ofx": 0
+        }
+      },
+      "pass": true,
+      "errors": 0
+    },
+    "office_clicks": {
+      "clicks": [
+        {
+          "label": "B · Day sheet",
+          "variant": "2",
+          "stateUnchanged": true
+        },
+        {
+          "label": "C · Authority board",
+          "variant": "3",
+          "stateUnchanged": true
+        },
+        {
+          "label": "A · Triage",
+          "variant": "1",
+          "stateUnchanged": true
+        }
+      ],
+      "afterOriginal": {
+        "root": false,
+        "st": {
+          "elx": 0,
+          "ofx": 0
+        }
+      },
+      "pass": true,
+      "errors": 0
+    },
+    "save_export_import": {
+      "pass": true,
+      "storedKeys": [
+        "republic.compare12.rpsSet",
+        "republic.compare12.rpsA"
+      ],
+      "exportBytes": 1791653,
+      "changed": true,
+      "importRestoredExactState": true,
+      "errors": 0
+    }
+  },
+  "axe": {
+    "ch58_draft_1440": {
+      "violations": []
+    },
+    "ch58_flag_1440": {
+      "violations": []
+    },
+    "ch58_news_1440": {
+      "violations": []
+    },
+    "tabs": {
+      "office": {
+        "violations": []
+      },
+      "book": {
+        "violations": []
+      },
+      "people": {
+        "violations": []
+      },
+      "ballot": {
+        "violations": []
+      },
+      "chamber": {
+        "violations": []
+      },
+      "draft": {
+        "violations": []
+      },
+      "laws": {
+        "violations": []
+      },
+      "flag": {
+        "violations": []
+      },
+      "gavel": {
+        "violations": []
+      },
+      "shield": {
+        "violations": []
+      },
+      "map": {
+        "violations": []
+      },
+      "coin": {
+        "violations": []
+      },
+      "bolt": {
+        "violations": []
+      },
+      "news": {
+        "violations": []
+      },
+      "history": {
+        "violations": []
+      }
+    },
+    "ch57A": {
+      "violations": []
+    },
+    "ch57B": {
+      "violations": []
+    },
+    "ch57C": {
+      "violations": []
+    },
+    "ch56E1": {
+      "violations": []
+    },
+    "ch56E2": {
+      "violations": []
+    },
+    "ch56E3": {
+      "violations": []
+    },
+    "ch56O1": {
+      "violations": []
+    },
+    "ch56O2": {
+      "violations": []
+    },
+    "ch56O3": {
+      "violations": []
+    },
+    "cat2": {
+      "violations": []
+    },
+    "summary": {
+      "tabViolations": [],
+      "variantViolations": []
+    }
+  },
+  "catalog": {
+    "v2_A": {
+      "catV": 2,
+      "pool": 112,
+      "overlayVersion": "2",
+      "variants": 2,
+      "added": 12,
+      "base": 100
+    },
+    "v2_B": {
+      "catV": 2,
+      "pool": 112,
+      "overlayVersion": "2",
+      "variants": 2,
+      "added": 12,
+      "base": 100
+    },
+    "legacy": {
+      "ok": true,
+      "pool": 100,
+      "overlay": "1"
+    },
+    "newCareer": {
+      "catV": 2,
+      "pool": 112,
+      "overlay": "2",
+      "added": 12
+    },
+    "pass": true
+  },
+  "failures": [],
+  "settings": {
+    "elxSelectPresent": true,
+    "ofxSelectPresent": true,
+    "selectingElx1SetsST": true,
+    "localStorageKeys": [
+      "republic.compare12.rpsSet"
+    ],
+    "productionKeyRpsSetTouched": false,
+    "pass": true
+  },
+  "endedAt": "2026-12-18T17:52:19.004Z"
+}

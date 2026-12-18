@@ -1,0 +1,71 @@
+{
+  "schema": "republic-ch61-r1-shots/1",
+  "generated": "2026-12-18T17:48:38.867Z",
+  "sheet": "contact-r1-fixes.jpg",
+  "rows": [
+    {
+      "name": "r1-people-B-1440x900",
+      "file": "shots/r1-people-B-1440x900.jpg",
+      "label": "People B · content-aware hero",
+      "query": "?ch57=B",
+      "tab": "People",
+      "errors": 0
+    },
+    {
+      "name": "r1-people-A-compact-1440x900",
+      "file": "shots/r1-people-A-compact-1440x900.jpg",
+      "label": "People A · optional Compact 24/page",
+      "query": "?ch57=A",
+      "tab": "People",
+      "errors": 0
+    },
+    {
+      "name": "r1-elections-B-1440x900",
+      "file": "shots/r1-elections-B-1440x900.jpg",
+      "label": "Elections B · ballot heading ink + switch",
+      "query": "?elx=2",
+      "tab": "Elections",
+      "errors": 0
+    },
+    {
+      "name": "r1-office-A-1440x900",
+      "file": "shots/r1-office-A-1440x900.jpg",
+      "label": "Office A · readable queue + switch",
+      "query": "?ofx=1",
+      "tab": "Office",
+      "errors": 0
+    },
+    {
+      "name": "r1-office-C-1440x900",
+      "file": "shots/r1-office-C-1440x900.jpg",
+      "label": "Office C · readable power cards + switch",
+      "query": "?ofx=3",
+      "tab": "Office",
+      "errors": 0
+    },
+    {
+      "name": "r1-nation-1440x900",
+      "file": "shots/r1-nation-1440x900.jpg",
+      "label": "Nation default · metric accessible names",
+      "query": "",
+      "tab": "State",
+      "errors": 0
+    },
+    {
+      "name": "r1-office-A-chamber-a-1440x900",
+      "file": "shots/r1-office-A-chamber-a-1440x900.jpg",
+      "label": "Office A · Chamber 01 A theme",
+      "query": "?ofx=1&theme=chamber-a",
+      "tab": "Office",
+      "errors": 0
+    },
+    {
+      "name": "r1-elections-B-chamber-b-1440x900",
+      "file": "shots/r1-elections-B-chamber-b-1440x900.jpg",
+      "label": "Elections B · Chamber 01 B theme",
+      "query": "?elx=2&theme=chamber-b",
+      "tab": "Elections",
+      "errors": 0
+    }
+  ]
+}

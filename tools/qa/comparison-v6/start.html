@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Republic • Chamber consolidated V6</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1117;color:#fff4d9;font:16px/1.45 "Segoe UI",Arial,sans-serif}
+main{max-width:1800px;width:90%;margin:auto;padding:3vh 0}
+header,nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:15px}
+header,footer{border-block:1px solid #59554e;padding:16px 0}header{border-top:0}
+small{font:bold 12px/1.5 "Segoe UI",Arial,sans-serif;letter-spacing:.18em;color:#f4cd85;text-transform:uppercase}
+h1,h2,h3,p,figure{margin:0}h1{font:64px/1.1 Georgia,serif;letter-spacing:-.04em;font-weight:400}h2{font:30px Georgia,serif;margin:26px 0 12px;font-weight:400}h3{font:22px/1.2 Georgia,serif;font-weight:400}
+p{color:#d3cabb;max-width:65ch}header p{margin-top:6px}a,button,select{font:inherit;color:inherit;border:1px solid #6a6960;background:#1b2128;padding:8px 14px;text-decoration:none;cursor:pointer;border-radius:3px}
+a{white-space:nowrap}.primary{color:#261a10;background:#f4cd85;font-weight:700;padding:13px 24px;border-color:#b8934e}a:hover,button:hover{border-color:#f4cd85;color:#ffe6b0}.primary:hover{color:#261a10;background:#ffe6b0}
+:focus-visible{outline:3px solid #f4cd85;outline-offset:3px}nav{margin:22px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 30px}.found-grid,.leg-grid,.exec-grid,.night-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+figure{min-width:0}.shot{display:block;padding:0;width:100%;overflow:hidden}img{display:block;width:100%;height:auto}figcaption{padding:10px 0}figcaption p{font-size:14px;margin-top:5px}
+figcaption .row{align-items:flex-start}figcaption a{padding:6px 10px;font-size:14px}
+.found-grid figcaption,.leg-grid figcaption,.exec-grid figcaption,.night-grid figcaption{padding:10px 0}.found-grid h3,.leg-grid h3,.exec-grid h3,.night-grid h3{font-size:18px}.found-grid p,.leg-grid p,.exec-grid p,.night-grid p{font-size:13px}
+.chamber01-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.chamber02-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.people-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.sl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.refine-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.chamber01-grid figcaption,.chamber02-grid figcaption,.people-grid figcaption,.sl-grid figcaption,.refine-grid figcaption{padding:10px 0}.chamber01-grid h3,.chamber02-grid h3,.people-grid h3,.sl-grid h3,.refine-grid h3{font-size:18px}.chamber01-grid p,.chamber02-grid p,.people-grid p,.sl-grid p,.refine-grid p{font-size:13px}
+footer{margin-top:24px;font-size:14px;border-bottom:0;display:block}footer p{max-width:110ch;margin:6px 0}
+.lock{border:1px solid #59554e;border-left:3px solid #f4cd85;background:#1b2128;padding:12px 16px;margin:18px 0}.lock p{margin:4px 0}
+dialog{max-width:none;width:96vw;padding:12px;background:#0d1117;color:inherit;border:0}dialog::backdrop{background:#05090deF}dialog img{object-fit:contain;max-height:86vh;margin-top:8px}
+@media(max-width:1100px){.found-grid,.leg-grid,.exec-grid,.night-grid,.chamber01-grid,.chamber02-grid,.people-grid,.sl-grid,.refine-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<header><div><small>Political sandbox &nbsp; / &nbsp; Chamber consolidated V6</small><h1>Republic</h1></div>
+<div><strong>One career, one unified design panel</strong><p>Open Designs or press Alt+G to switch styles, treatments, theme and groups without leaving your career. Reload restores the launch preset.</p></div>
+<a class="primary" href="Game/index.html?look=dusk">Play suggested dark →</a></header>
+<nav aria-label="Comparison"><h2>Compare the review screens</h2><div class="row">
+<label>Screen <select id="scene"><option value="legislature">Chamber</option><option value="executive">Executive</option><option value="elections">Elections</option><option value="night">Election night</option><option value="title">Opening</option><option value="office">Office</option><option value="press">Press</option><option value="poll">Poll Watch</option></select></label>
+<label>Desktop <select id="size"><option value="1440">1440 × 900</option><option value="1280">1280 × 720</option></select></label></div></nav>
+<p>Office, Elections, Press, Poll watch and Executive show one Ohio career. Executive uses a governed Ohio fixture with a real bill on the desk; Chamber uses a controlled Pennsylvania chamber with live bills and a recorded division. Opening is the main menu. Election night captures a real U.S. House result produced by the game simulation. People, Courts, Stories, Laws and Drafting show the same real Ohio governor career at Q2 2030.</p>
+<section class="lock" aria-label="Opening C reference lock"><small>Approved reference preserved</small><p>Opening C (Chamber) from exact #266 <code>9c2b61e0</code> is reference-locked: <code>opening.css</code> and <code>assets/scenes/legislative-chamber.webp</code> are copied byte-exact; <code>opening.js</code> keeps the exact #266 source plus only the reversible preview dispatcher (Designs button, Preview.opening select, inactive click guard), proven style-identical in browser evidence. The Chamber foundation derives its palette and type from that reference but never edits or repaints the Opening C screen.</p></section>
+<section id="presets" class="grid" aria-label="Play a preset"></section>
+<h2>Chamber foundation</h2>
+<p>The foundation is a scoped token and component layer: dark institutional ink, parchment text, one brass accent for hierarchy and focus, serif display headings, journal rules and unified controls. It is not a global recolor: Opening C is untouched, paper documents keep their own dark inks, and Original removes every foundation attribute.</p>
+<section id="found-grid" class="found-grid" aria-label="Play the Chamber foundation"></section>
+<h2>Legislature designs</h2>
+<p>Original keeps the shipped Legislature. M1/M2 are the earlier previews; A · Institutional Chamber and B · Floor Operations are the reviewed alternatives and now use the released institutional refinement by default. Choose Refinement → Classic A/B in Designs to compare the earlier A/B presentation.</p>
+<section id="leg-grid" class="leg-grid" aria-label="Play a Legislature design"></section>
+<h2>Executive designs</h2>
+<p>Original keeps the shipped Executive screen. A · Briefing puts decisions and the cabinet first; B · Cabinet room is a tabbed workspace with a master/detail cabinet. Both carry the released institutional refinement by default with Classic A/B selectable in Designs.</p>
+<section id="exec-grid" class="exec-grid" aria-label="Play an Executive design"></section>
+<h2>Election night designs</h2>
+<p>Original keeps the shipped night overlay unchanged. A · Broadcast is a live count desk with real state results; B · Dossier is a results sheet with the reporting ledger and career record.</p>
+<section id="night-grid" class="night-grid" aria-label="Play an Election night design"></section>
+<h2>Chamber 01 · Office alternatives (Claude)</h2>
+<p>Released draft #287 <code>529e9109</code>. Two Office treatments are transferred through the theme adapter boundary: A · Institutional (cinematic office-specific hero) and B · Command desk (restrained ruled ledger, no wallpaper). The standalone pill and its <code>republic.chamber01.mode</code> storage are not loaded; switch them in Designs under Chamber layer. Owner choice A vs B is not inferred.</p>
+<section id="chamber01-grid" class="chamber01-grid" aria-label="Play a Chamber 01 Office treatment"></section>
+<h2>Chamber 02 · Elections and Press art coherence (Freebuff 2)</h2>
+<p>Released draft #289 <code>839fbfa1</code>. Elections D · Chamber Console (portrait-led, plate-free) and E · Chamber Folio (typographic); Press/Poll Watch C · Chamber Gallery (labeled <code>news-room.webp</code> plate) and D · Chamber Folio (typographic). <code>campaign-hq.webp</code> stays excluded from Elections per owner direction. Both alternatives remain review choices; no approval is inferred.</p>
+<section id="chamber02-grid" class="chamber02-grid" aria-label="Play a Chamber 02 Elections or Press treatment"></section>
+<h2>Chamber 04 · People and Courts (Claude, #288)</h2>
+<p>Released draft #288 <code>eed83de2</code>. People A · Portrait gallery and B · Influence roll; Courts A · The bench and B · Docket first. All four render on the real People and Courts markup with real portraits, dossiers and cases. They are now Designs fields (People, Courts) and work under every chamber theme; the standalone pill and <code>republic.chamber04.*</code> storage are not loaded.</p>
+<section id="people-grid" class="people-grid" aria-label="Play a People or Courts treatment"></section>
+<h2>Chamber 05 · Stories, Laws and Drafting (Claude)</h2>
+<p>Commit <code>b488f1a9</code>. Stories A · Case file and B · Front page; Laws A · Statute book and B · Review desk; Drafting follows the Laws choice. Every treatment uses the game's own stories, decisions, laws, reviews and provisions; the standalone pill and <code>republic.chamber05.*</code> storage are not loaded. Drafting has one released bill-paper treatment that follows the Laws choice, so the two Drafting cards show it under Laws A and Laws B.</p>
+<section id="sl-grid" class="sl-grid" aria-label="Play a Stories, Laws or Drafting treatment"></section>
+<h2>Chamber 06 · Institutional refinement (Freebuff 2, #291)</h2>
+<p>Released draft #291 <code>86cba824</code>. Legislature A/B and Executive A/B receive compact Chamber headers, ruled sections and real standing-record context. The refinement is on by default in V6 and can be compared with the released classic A/B presentation through Designs → Refinement → Classic A/B. No new colours, assets, handlers or state.</p>
+<section id="refine-grid" class="refine-grid" aria-label="Play refined or classic Legislature and Executive A/B"></section>
+<section class="lock" aria-label="Chamber lane handoffs"><small>Consolidated V6 provenance</small><p>All released lanes are transferred from pinned commits: #287 <code>529e9109</code> Office theme, #289 <code>839fbfa1</code> Elections/Press art coherence, #288 <code>eed83de2</code> People/Courts, CH05 <code>b488f1a9</code> Stories/Laws/Drafting and #291 <code>86cba824</code> Legislature/Executive refinement. The #288 and CH05 stylesheets use a deterministic <code>body.chm</code> → <code>body</code> scope transform and one shared <code>--ch-*</code> token block so every treatment works under Original, Foundation and Chamber 01 themes. Owner acceptance is not inferred; no choice is made for the owner.</p></section>
+<footer><p>Separate preview slots under <code>republic.compare10</code>, shared by all presets. Your normal saves, the V5 preview namespace (<code>republic.compare09</code>) and all earlier preview namespaces (<code>republic.compare08</code>, <code>republic.compare07</code>, <code>republic.compare06</code> and <code>republic.compare05</code>) are not touched. Browser quota is shared; back up important careers first. Use Load career to import a copy, or Designs → Import previous preview save to copy a slot from an earlier preview. Export progress before moving the folder.</p>
+<p>Included: exact Opening C lock (#266), Elections refinement (#273), Legislature Original/M1/M2/A/B (#274) with body-only render-bounding, Executive Original/A/B (#277), Election Night Original/A/B (#281) runtime only, transferred Chamber 01 Office A/B (#287), transferred Chamber 02 Elections D/E and Press/Poll C/D (#289), transferred People/Courts A/B (#288), transferred Stories/Laws/Drafting A/B (CH05 <code>b488f1a9</code>), transferred Legislature/Executive refinement (#291), FB2's desktop security closure (#284, 79e732ca) and Claude's carry-decision fix (#285, f0adfc98). The V5 package and ZIP are preserved separately. #293 career-interface recovery and #294 shared shell are not qualified yet and are not included. Career holdout remains blocked; this is an internal consolidated preview with no production merge or owner acceptance claim.</p><small>Build REVISION_ID</small></footer>
+<dialog id="dialog" aria-label="Screenshot"><div class="row"><button id="prev" type="button">← Previous</button><span id="label"></span><button id="next" type="button">Next →</button><button id="close" type="button">Close</button></div><img alt=""></dialog>
+</main>
+<script>
+"use strict";
+const SIZES={1440:"1440 × 900",1280:"1280 × 720"};
+const SCENES={legislature:"Chamber",executive:"Executive",elections:"Elections",night:"Election night",title:"Opening",office:"Office",press:"Press",poll:"Poll Watch"};
+const PRESETS=[
+ ["dusk","Suggested dark","Chamber · Ledger · Elections C · Print · Legislature A (refined) · Executive A (refined) · Night A · Chamber foundation · People A · Courts A · Stories A · Laws A"],
+ ["original","Original","Reference presentation with every group Original"],
+ ["ink","Civic","Civic · Ledger · Elections A · Print · Legislature A (refined) · Executive A (refined) · Night A · Chamber foundation · People A · Courts A · Stories A · Laws A"],
+ ["studio","Studio","Gazette · Horizontal · Elections B · Broadcast · Legislature B (refined) · Executive B (refined) · Night B · Chamber foundation · People B · Courts B · Stories B · Laws B"]
+];
+const LEG_ENTRIES=[["original","Original","Shipped Legislature renderer"],["M1","M1 · Division Floor","Division floor preview"],["M2","M2 · Order Paper","Order Paper preview"],["A","A · Institutional Chamber","Seating, committees and arithmetic (refined)"],["B","B · Floor Operations","Next actions, pipeline and floor count (refined)"]];
+const EXEC_ENTRIES=[["original","Original","Shipped Executive screen"],["a","A · Briefing","Decision queue, cabinet table and lazy levers (refined)"],["b","B · Cabinet room","Tabbed workspace and master/detail cabinet (refined)"]];
+const NIGHT_ENTRIES=[["original","Original","Shipped election-night overlay"],["a","A · Broadcast","Live count desk, trend chart, map and final card"],["b","B · Dossier","Reporting ledger, performance, consequences and record"]];
+const CHAMBER01_ENTRIES=[
+ ["chamber-a","Chamber 01 · A · Institutional","Cinematic office-specific hero with Opening C gradient and decision-first desk","Game/index.html?look=original&theme=chamber-a","chamber-a-office.jpg"],
+ ["chamber-b","Chamber 01 · B · Command desk","Restrained editorial masthead, ruled columns and numbered ledger, no wallpaper","Game/index.html?look=original&theme=chamber-b","chamber-b-office.jpg"]
+];
+const CHAMBER02_ENTRIES=[
+ ["elections-D","Elections D · Chamber Console","Portrait-led, plate-free single-column deployment console","Game/index.html?look=original&elections=D","elections-D.jpg"],
+ ["elections-E","Elections E · Chamber Folio","Typographic ruled desk with a two-column action ledger","Game/index.html?look=original&elections=E","elections-E.jpg"],
+ ["press-C","Press C · Chamber Gallery","Front page with a labeled news-room.webp plate and real Poll Watch view","Game/index.html?look=original&press=C","press-C.jpg"],
+ ["press-D","Press D · Chamber Folio","Typographic three-column front page and flat poll report","Game/index.html?look=original&press=D","press-D.jpg"],
+ ["poll-C","Poll Watch C · Gallery","Chamber Gallery poll overview, archive and detailed analysis","Game/index.html?look=original&press=C&poll=1","poll-C.jpg"],
+ ["poll-D","Poll Watch D · Folio","Chamber Folio poll overview, archive and detailed analysis","Game/index.html?look=original&press=D&poll=1","poll-D.jpg"]
+];
+const PEOPLE_ENTRIES=[
+ ["people","A","People A · Portrait gallery","Faces lead: painted portraits, party-coloured top edge, serif names and a thin relationship bar","Game/index.html?look=original&people=A","people-A.jpg"],
+ ["people","B","People B · Influence roll","A ruled roll for working through colleagues: round portrait, name and office, trust bar on one line","Game/index.html?look=original&people=B","people-B.jpg"],
+ ["courts","A","Courts A · The bench","Nine justices as one row of faces with the Chief Justice at centre, philosophy bands and docket below","Game/index.html?look=original&courts=A","courts-A.jpg"],
+ ["courts","B","Courts B · Docket first","Case-file reading: the docket and live cases lead, the bench becomes a compact ruled list","Game/index.html?look=original&courts=B","courts-B.jpg"]
+];
+const SL_ENTRIES=[
+ ["stories","A","Stories A · Case file","One lead file with a sticky ruled papers rail, one illustration and ruled decision options","Game/index.html?look=original&stories=A","stories-A.jpg"],
+ ["stories","B","Stories B · Front page","Slim outlet masthead band, one reading column of cases and the first available option in gold","Game/index.html?look=original&stories=B","stories-B.jpg"],
+ ["laws","A","Laws A · Statute book","Law titles in serif with enacted quarter kickers, numbered provisions and a review timeline","Game/index.html?look=original&laws=A","laws-A.jpg"],
+ ["laws","B","Laws B · Review desk","Two-column measured-outcome ledger, masthead instead of wallpaper and the same numbered statute","Game/index.html?look=original&laws=B","laws-B.jpg"],
+ ["draft","A","Drafting · Bill paper under Laws A","Serif title field, ruled legislative paper with a margin rule and quiet sample provisions. Drafting follows Laws with one bill-paper treatment.","Game/index.html?look=original&laws=A","draft-A.jpg"],
+ ["draft","B","Drafting · Bill paper under Laws B","The same bill-paper drafting desk with Laws B active. Both cards show the one released treatment; Drafting follows Laws rather than having a separate A/B style.","Game/index.html?look=original&laws=B","draft-B.jpg"]
+];
+const REFINE_ENTRIES=[
+ ["leg-A","Legislature A · Refined","Compact Chamber header, recorded division and chamber business above the seating plan","Game/index.html?look=original&leg=A","leg-A.jpg"],
+ ["leg-B","Legislature B · Refined","Compact header, one four-item strip, division in the side rail and bills before process detail","Game/index.html?look=original&leg=B","leg-B.jpg"],
+ ["exec-a","Executive A · Refined","Decision first with a standing-record strip and levers in a right rail","Game/index.html?look=original&executive=a","exec-a.jpg"],
+ ["exec-b","Executive B · Refined","Persistent standing-record aside, cabinet performance bars and real watch flags","Game/index.html?look=original&executive=b","exec-b.jpg"],
+ ["leg-A-classic","Legislature A · Classic","Released A/B presentation before the Chamber 06 refinement","Game/index.html?look=original&leg=A&refine=classic","leg-A-classic.jpg"],
+ ["exec-a-classic","Executive A · Classic","Released A/B presentation before the Chamber 06 refinement","Game/index.html?look=original&executive=a&refine=classic","exec-a-classic.jpg"]
+];
+const one=id=>document.getElementById(id);
+const sceneSel=one("scene"),sizeSel=one("size"),dialog=one("dialog"),presetsEl=one("presets"),foundEl=one("found-grid"),legEl=one("leg-grid"),execEl=one("exec-grid"),nightEl=one("night-grid"),ch01El=one("chamber01-grid"),ch02El=one("chamber02-grid"),peopleEl=one("people-grid"),slEl=one("sl-grid"),refineEl=one("refine-grid");
+let current=0,images=[];
+function el(tag,className,text){const node=document.createElement(tag);if(className)node.className=className;if(text!=null)node.textContent=text;return node;}
+function shotButton(src,alt,title,description,playLabel,playHref,dataKey,dataValue){
+ const fig=el("figure");
+ const button=el("button","shot");button.type="button";
+ const img=document.createElement("img");img.src=src;img.alt=alt;img.loading="eager";button.append(img);
+ const cap=el("figcaption","row"),text=el("div");
+ text.append(el("h3",null,title),el("p",null,description));
+ const link=el("a",null,"Play →");link.href=playHref;link.setAttribute("aria-label",playLabel);link.setAttribute("data-"+dataKey,dataValue);
+ cap.append(text,link);fig.append(button,cap);
+ button.addEventListener("click",()=>openShot(img));
+ return fig;
+}
+function fillGrids(){
+ const sizeKey=Object.hasOwn(SIZES,sizeSel.value)?sizeSel.value:"1440";
+ const sceneKey=Object.hasOwn(SCENES,sceneSel.value)?sceneSel.value:"legislature";
+ const sizeText=SIZES[sizeKey],sceneText=SCENES[sceneKey];
+ presetsEl.replaceChildren();foundEl.replaceChildren();legEl.replaceChildren();execEl.replaceChildren();nightEl.replaceChildren();ch01El.replaceChildren();ch02El.replaceChildren();peopleEl.replaceChildren();slEl.replaceChildren();refineEl.replaceChildren();
+ for(const [key,title,desc] of PRESETS){
+  presetsEl.append(shotButton("Screens/"+sizeKey+"-"+key+"-"+sceneKey+".jpg",title+" · "+sceneText+" · "+sizeText,title,desc,"Play "+title,"Game/index.html?look="+encodeURIComponent(key),"look",key));
+ }
+ foundEl.append(shotButton("Screens/"+sizeKey+"-foundation-"+sceneKey+".jpg","Chamber foundation · "+sceneText+" · "+sizeText,"Chamber foundation","Scoped tokens, journal surfaces, brass controls and serif display with the original groups available.","Play Chamber foundation","Game/index.html?look=original&theme=foundation","foundation","foundation"));
+ for(const [key,title,desc] of LEG_ENTRIES){
+  legEl.append(shotButton("Screens/"+sizeKey+"-leg-"+key+".jpg",title+" · Legislature · "+sizeText,title,desc,"Play "+title+" Legislature","Game/index.html?look=original&leg="+encodeURIComponent(key),"leg",key));
+ }
+ for(const [key,title,desc] of EXEC_ENTRIES){
+  execEl.append(shotButton("Screens/"+sizeKey+"-exec-"+key+".jpg",title+" · Executive · "+sizeText,title,desc,"Play "+title+" Executive","Game/index.html?look=original&executive="+encodeURIComponent(key),"exec",key));
+ }
+ for(const [key,title,desc] of NIGHT_ENTRIES){
+  const param=key==="original"?"original":key.toUpperCase();
+  nightEl.append(shotButton("Screens/"+sizeKey+"-night-"+key+".jpg",title+" · Election night · "+sizeText,title,desc,"Play "+title+" Election night","Game/index.html?look=original&night="+encodeURIComponent(param),"night",key));
+ }
+ for(const [key,title,desc,play,img] of CHAMBER01_ENTRIES){
+  ch01El.append(shotButton("Screens/"+sizeKey+"-"+img,title+" · Office · "+sizeText,title,desc,"Play "+title,play,"chamber01",key));
+ }
+ for(const [key,title,desc,play,img] of CHAMBER02_ENTRIES){
+  ch02El.append(shotButton("Screens/"+sizeKey+"-"+img,title+" · "+sizeText,title,desc,"Play "+title,play,"chamber02",key));
+ }
+ for(const [key,mode,title,desc,play,img] of PEOPLE_ENTRIES){
+  const attr=key==="people"?"people":"courts";
+  peopleEl.append(shotButton("Screens/"+sizeKey+"-"+img,title+" · "+sizeText,title,desc,"Play "+title,play,attr,mode));
+ }
+ for(const [key,mode,title,desc,play,img] of SL_ENTRIES){
+  slEl.append(shotButton("Screens/"+sizeKey+"-"+img,title+" · "+sizeText,title,desc,"Play "+title,play,key,mode));
+ }
+ for(const [key,title,desc,play,img] of REFINE_ENTRIES){
+  refineEl.append(shotButton("Screens/"+sizeKey+"-"+img,title+" · "+sizeText,title,desc,"Play "+title,play,"refine",key));
+ }
+ images=[...document.querySelectorAll(".shot img")];
+}
+function show(i){
+ if(!images.length)return;
+ current=(i+images.length)%images.length;
+ const photo=images[current],dialogImg=dialog.querySelector("img");
+ dialogImg.src=photo.getAttribute("src");dialogImg.alt=photo.alt;
+ one("label").textContent=photo.alt;
+ if(!dialog.open)dialog.showModal();
+}
+function openShot(img){images=[...document.querySelectorAll(".shot img")];show(images.indexOf(img));}
+sceneSel.addEventListener("change",fillGrids);
+sizeSel.addEventListener("change",fillGrids);
+one("close").addEventListener("click",()=>dialog.close());
+one("prev").addEventListener("click",()=>show(current-1));
+one("next").addEventListener("click",()=>show(current+1));
+dialog.addEventListener("keydown",e=>{if(e.key==="ArrowRight")show(current+1);if(e.key==="ArrowLeft")show(current-1);});
+fillGrids();
+</script></body></html>

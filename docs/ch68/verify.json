@@ -1,0 +1,816 @@
+{
+  "schema": "republic-ch68-verify/1",
+  "entry": "dist/ChamberV847/Game/index.html",
+  "entrySha256": "04cbc1a8b4779a0eef89eb33954eb9142952651a297caeb52fc2d727497b17ba",
+  "failures": [],
+  "captures": [
+    {
+      "name": "dense-default-Office",
+      "state": "dense",
+      "mode": "default",
+      "tab": "Office",
+      "screen": "Office",
+      "textLen": 6012,
+      "shot": "shots/dense-default-Office.jpg",
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "dense-default-Stories",
+      "state": "dense",
+      "mode": "default",
+      "tab": "Stories",
+      "screen": "Stories",
+      "textLen": 4392,
+      "shot": "shots/dense-default-Stories.jpg",
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "dense-default-People",
+      "state": "dense",
+      "mode": "default",
+      "tab": "People",
+      "screen": "People",
+      "textLen": 5197,
+      "shot": "shots/dense-default-People.jpg",
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "dense-default-Elections",
+      "state": "dense",
+      "mode": "default",
+      "tab": "Elections",
+      "screen": "Elections",
+      "textLen": 5255,
+      "shot": "shots/dense-default-Elections.jpg",
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "dense-default-Legislature",
+      "state": "dense",
+      "mode": "default",
+      "tab": "Legislature",
+      "screen": "Legislature",
+      "textLen": 7808,
+      "shot": "shots/dense-default-Legislature.jpg",
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "dense-default-Draft",
+      "state": "dense",
+      "mode": "default",
+      "tab": "Draft",
+      "screen": "Draft",
+      "textLen": 1400,
+      "shot": "shots/dense-default-Draft.jpg",
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "dense-default-Laws",
+      "state": "dense",
+      "mode": "default",
+      "tab": "Laws",
+      "screen": "Laws",
+      "textLen": 2067,
+      "shot": "shots/dense-default-Laws.jpg",
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "dense-default-Executive",
+      "state": "dense",
+      "mode": "default",
+      "tab": "Executive",
+      "screen": "Executive",
+      "textLen": 2097,
+      "shot": "shots/dense-default-Executive.jpg",
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "dense-default-Courts",
+      "state": "dense",
+      "mode": "default",
+      "tab": "Courts",
+      "screen": "Courts",
+      "textLen": 1527,
+      "shot": "shots/dense-default-Courts.jpg",
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "dense-default-Justice",
+      "state": "dense",
+      "mode": "default",
+      "tab": "Justice",
+      "screen": "Justice",
+      "textLen": 4099,
+      "shot": "shots/dense-default-Justice.jpg",
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "dense-default-State",
+      "state": "dense",
+      "mode": "default",
+      "tab": "State",
+      "screen": "State",
+      "textLen": 1901,
+      "shot": "shots/dense-default-State.jpg",
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "dense-default-Economy",
+      "state": "dense",
+      "mode": "default",
+      "tab": "Economy",
+      "screen": "Economy",
+      "textLen": 2456,
+      "shot": "shots/dense-default-Economy.jpg",
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "dense-default-Energy",
+      "state": "dense",
+      "mode": "default",
+      "tab": "Energy",
+      "screen": "Energy",
+      "textLen": 3856,
+      "shot": "shots/dense-default-Energy.jpg",
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "dense-default-News",
+      "state": "dense",
+      "mode": "default",
+      "tab": "News",
+      "screen": "News",
+      "textLen": 1855,
+      "shot": "shots/dense-default-News.jpg",
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "dense-default-History",
+      "state": "dense",
+      "mode": "default",
+      "tab": "History",
+      "screen": "History",
+      "textLen": 1180,
+      "shot": "shots/dense-default-History.jpg",
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "dense-combined-Office",
+      "state": "dense",
+      "mode": "combined",
+      "tab": "Office",
+      "screen": "Office",
+      "textLen": 6012,
+      "shot": "shots/dense-combined-Office.jpg",
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "dense-combined-Stories",
+      "state": "dense",
+      "mode": "combined",
+      "tab": "Stories",
+      "screen": "Stories",
+      "textLen": 2970,
+      "shot": "shots/dense-combined-Stories.jpg",
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "dense-combined-People",
+      "state": "dense",
+      "mode": "combined",
+      "tab": "People",
+      "screen": "People",
+      "textLen": 5197,
+      "shot": "shots/dense-combined-People.jpg",
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "dense-combined-Elections",
+      "state": "dense",
+      "mode": "combined",
+      "tab": "Elections",
+      "screen": "Elections",
+      "textLen": 5255,
+      "shot": "shots/dense-combined-Elections.jpg",
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "dense-combined-Legislature",
+      "state": "dense",
+      "mode": "combined",
+      "tab": "Legislature",
+      "screen": "Legislature",
+      "textLen": 7808,
+      "shot": "shots/dense-combined-Legislature.jpg",
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "dense-combined-Draft",
+      "state": "dense",
+      "mode": "combined",
+      "tab": "Draft",
+      "screen": "Draft",
+      "textLen": 1400,
+      "shot": "shots/dense-combined-Draft.jpg",
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "dense-combined-Laws",
+      "state": "dense",
+      "mode": "combined",
+      "tab": "Laws",
+      "screen": "Laws",
+      "textLen": 942,
+      "shot": "shots/dense-combined-Laws.jpg",
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "dense-combined-Executive",
+      "state": "dense",
+      "mode": "combined",
+      "tab": "Executive",
+      "screen": "Executive",
+      "textLen": 2097,
+      "shot": "shots/dense-combined-Executive.jpg",
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "dense-combined-Courts",
+      "state": "dense",
+      "mode": "combined",
+      "tab": "Courts",
+      "screen": "Courts",
+      "textLen": 1527,
+      "shot": "shots/dense-combined-Courts.jpg",
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "dense-combined-Justice",
+      "state": "dense",
+      "mode": "combined",
+      "tab": "Justice",
+      "screen": "Justice",
+      "textLen": 4099,
+      "shot": "shots/dense-combined-Justice.jpg",
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "dense-combined-State",
+      "state": "dense",
+      "mode": "combined",
+      "tab": "State",
+      "screen": "State",
+      "textLen": 1901,
+      "shot": "shots/dense-combined-State.jpg",
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "dense-combined-Economy",
+      "state": "dense",
+      "mode": "combined",
+      "tab": "Economy",
+      "screen": "Economy",
+      "textLen": 2456,
+      "shot": "shots/dense-combined-Economy.jpg",
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "dense-combined-Energy",
+      "state": "dense",
+      "mode": "combined",
+      "tab": "Energy",
+      "screen": "Energy",
+      "textLen": 3856,
+      "shot": "shots/dense-combined-Energy.jpg",
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "dense-combined-News",
+      "state": "dense",
+      "mode": "combined",
+      "tab": "News",
+      "screen": "News",
+      "textLen": 1855,
+      "shot": "shots/dense-combined-News.jpg",
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "dense-combined-History",
+      "state": "dense",
+      "mode": "combined",
+      "tab": "History",
+      "screen": "History",
+      "textLen": 1180,
+      "shot": "shots/dense-combined-History.jpg",
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "sparse-default-Office",
+      "state": "sparse",
+      "mode": "default",
+      "tab": "Office",
+      "screen": "Office",
+      "textLen": 3814,
+      "shot": null,
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "sparse-default-Stories",
+      "state": "sparse",
+      "mode": "default",
+      "tab": "Stories",
+      "screen": "Stories",
+      "textLen": 706,
+      "shot": "shots/sparse-default-Stories.jpg",
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "sparse-default-People",
+      "state": "sparse",
+      "mode": "default",
+      "tab": "People",
+      "screen": "People",
+      "textLen": 5274,
+      "shot": null,
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "sparse-default-Elections",
+      "state": "sparse",
+      "mode": "default",
+      "tab": "Elections",
+      "screen": "Elections",
+      "textLen": 3500,
+      "shot": null,
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "sparse-default-Legislature",
+      "state": "sparse",
+      "mode": "default",
+      "tab": "Legislature",
+      "screen": "Legislature",
+      "textLen": 6612,
+      "shot": null,
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "sparse-default-Draft",
+      "state": "sparse",
+      "mode": "default",
+      "tab": "Draft",
+      "screen": "Draft",
+      "textLen": 1387,
+      "shot": null,
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "sparse-default-Laws",
+      "state": "sparse",
+      "mode": "default",
+      "tab": "Laws",
+      "screen": "Laws",
+      "textLen": 312,
+      "shot": "shots/sparse-default-Laws.jpg",
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "sparse-default-Executive",
+      "state": "sparse",
+      "mode": "default",
+      "tab": "Executive",
+      "screen": "Executive",
+      "textLen": 1495,
+      "shot": null,
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "sparse-default-Courts",
+      "state": "sparse",
+      "mode": "default",
+      "tab": "Courts",
+      "screen": "Courts",
+      "textLen": 1472,
+      "shot": null,
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "sparse-default-Justice",
+      "state": "sparse",
+      "mode": "default",
+      "tab": "Justice",
+      "screen": "Justice",
+      "textLen": 3837,
+      "shot": null,
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "sparse-default-State",
+      "state": "sparse",
+      "mode": "default",
+      "tab": "State",
+      "screen": "State",
+      "textLen": 1867,
+      "shot": null,
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "sparse-default-Economy",
+      "state": "sparse",
+      "mode": "default",
+      "tab": "Economy",
+      "screen": "Economy",
+      "textLen": 2096,
+      "shot": null,
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "sparse-default-Energy",
+      "state": "sparse",
+      "mode": "default",
+      "tab": "Energy",
+      "screen": "Energy",
+      "textLen": 2667,
+      "shot": null,
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "sparse-default-News",
+      "state": "sparse",
+      "mode": "default",
+      "tab": "News",
+      "screen": "News",
+      "textLen": 838,
+      "shot": null,
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "sparse-default-History",
+      "state": "sparse",
+      "mode": "default",
+      "tab": "History",
+      "screen": "History",
+      "textLen": 872,
+      "shot": null,
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "sparse-combined-Office",
+      "state": "sparse",
+      "mode": "combined",
+      "tab": "Office",
+      "screen": "Office",
+      "textLen": 3814,
+      "shot": null,
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "sparse-combined-Stories",
+      "state": "sparse",
+      "mode": "combined",
+      "tab": "Stories",
+      "screen": "Stories",
+      "textLen": 662,
+      "shot": "shots/sparse-combined-Stories.jpg",
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "sparse-combined-People",
+      "state": "sparse",
+      "mode": "combined",
+      "tab": "People",
+      "screen": "People",
+      "textLen": 5274,
+      "shot": null,
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "sparse-combined-Elections",
+      "state": "sparse",
+      "mode": "combined",
+      "tab": "Elections",
+      "screen": "Elections",
+      "textLen": 3500,
+      "shot": null,
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "sparse-combined-Legislature",
+      "state": "sparse",
+      "mode": "combined",
+      "tab": "Legislature",
+      "screen": "Legislature",
+      "textLen": 6612,
+      "shot": null,
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "sparse-combined-Draft",
+      "state": "sparse",
+      "mode": "combined",
+      "tab": "Draft",
+      "screen": "Draft",
+      "textLen": 1387,
+      "shot": null,
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "sparse-combined-Laws",
+      "state": "sparse",
+      "mode": "combined",
+      "tab": "Laws",
+      "screen": "Laws",
+      "textLen": 560,
+      "shot": "shots/sparse-combined-Laws.jpg",
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "sparse-combined-Executive",
+      "state": "sparse",
+      "mode": "combined",
+      "tab": "Executive",
+      "screen": "Executive",
+      "textLen": 1495,
+      "shot": null,
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "sparse-combined-Courts",
+      "state": "sparse",
+      "mode": "combined",
+      "tab": "Courts",
+      "screen": "Courts",
+      "textLen": 1472,
+      "shot": null,
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "sparse-combined-Justice",
+      "state": "sparse",
+      "mode": "combined",
+      "tab": "Justice",
+      "screen": "Justice",
+      "textLen": 3837,
+      "shot": null,
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "sparse-combined-State",
+      "state": "sparse",
+      "mode": "combined",
+      "tab": "State",
+      "screen": "State",
+      "textLen": 1867,
+      "shot": null,
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "sparse-combined-Economy",
+      "state": "sparse",
+      "mode": "combined",
+      "tab": "Economy",
+      "screen": "Economy",
+      "textLen": 2096,
+      "shot": null,
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "sparse-combined-Energy",
+      "state": "sparse",
+      "mode": "combined",
+      "tab": "Energy",
+      "screen": "Energy",
+      "textLen": 2667,
+      "shot": null,
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "sparse-combined-News",
+      "state": "sparse",
+      "mode": "combined",
+      "tab": "News",
+      "screen": "News",
+      "textLen": 838,
+      "shot": null,
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    },
+    {
+      "name": "sparse-combined-History",
+      "state": "sparse",
+      "mode": "combined",
+      "tab": "History",
+      "screen": "History",
+      "textLen": 872,
+      "shot": null,
+      "docOverflow": 0,
+      "bodyOverflow": 0
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "parity": [
+    {
+      "tab": "Stories",
+      "equal": true
+    },
+    {
+      "tab": "Laws",
+      "equal": true
+    }
+  ],
+  "purity": [
+    {
+      "stories": "A",
+      "laws": "off",
+      "same": true
+    },
+    {
+      "stories": "B",
+      "laws": "off",
+      "same": true
+    },
+    {
+      "stories": "off",
+      "laws": "A",
+      "same": true
+    },
+    {
+      "stories": "off",
+      "laws": "B",
+      "same": true
+    },
+    {
+      "stories": "off",
+      "laws": "off",
+      "same": true
+    }
+  ],
+  "save": {
+    "exportedBytes": 1645789,
+    "loaded": true,
+    "qAfterLoad": 11,
+    "hashMatch": true
+  },
+  "quarter": {
+    "clickable": true,
+    "q0": 10,
+    "q1": 11,
+    "advanced": true
+  },
+  "overlayLabels": {
+    "rows": [
+      {
+        "mode": "ch19-C-default",
+        "phase": "primary",
+        "noOldBallot": true,
+        "noAheadBadge": true,
+        "primaryBallot": true,
+        "ifWin": true
+      },
+      {
+        "mode": "ch19-C-default",
+        "phase": "loss",
+        "no2028": true,
+        "next2030": true
+      },
+      {
+        "mode": "ch19-A",
+        "phase": "primary",
+        "noOldBallot": true,
+        "noAheadBadge": true,
+        "primaryBallot": true,
+        "ifWin": true
+      },
+      {
+        "mode": "ch19-A",
+        "phase": "loss",
+        "no2028": true,
+        "next2030": true
+      },
+      {
+        "mode": "ch19-B",
+        "phase": "primary",
+        "noOldBallot": true,
+        "noAheadBadge": true,
+        "primaryBallot": true,
+        "ifWin": true
+      },
+      {
+        "mode": "ch19-B",
+        "phase": "loss",
+        "no2028": true,
+        "next2030": true
+      },
+      {
+        "mode": "ch56-A",
+        "phase": "primary",
+        "oldBallot": true,
+        "primaryBallot": true,
+        "primaryFiled": true
+      },
+      {
+        "mode": "ch56-A",
+        "phase": "loss",
+        "no2028": true,
+        "next2030": true
+      },
+      {
+        "mode": "ch56-B",
+        "phase": "primary",
+        "oldBallot": true,
+        "primaryBallot": true,
+        "primaryFiled": true
+      },
+      {
+        "mode": "ch56-B",
+        "phase": "loss",
+        "no2028": true,
+        "next2030": true
+      },
+      {
+        "mode": "ch56-C",
+        "phase": "primary",
+        "oldBallot": true,
+        "primaryBallot": true,
+        "primaryFiled": true
+      },
+      {
+        "mode": "ch56-C",
+        "phase": "loss",
+        "no2028": true,
+        "next2030": true
+      }
+    ],
+    "passed": true
+  },
+  "summary": {
+    "captures": 60,
+    "tabs": 15,
+    "pageErrors": 0,
+    "consoleErrors": 0,
+    "parity": 2,
+    "parityFailures": 0,
+    "purity": 5,
+    "purityFailures": 0,
+    "failures": 0
+  }
+}

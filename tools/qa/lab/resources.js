@@ -8,7 +8,9 @@ const MB = 1024 * 1024, IS_WIN = process.platform === "win32";
 function cpuSample() { return os.cpus().map(c => ({ idle: c.times.idle, total: Object.values(c.times).reduce((a, b) => a + b, 0) })); }
 /** CPU busy fraction over `ms` (blocking wait kept short so a governor tick stays cheap) */
 function cpuLoad(ms = 250) {
-  const a = cpuSample(); const end = Date.now() + ms; while (Date.now() < end) { /* sample window */ }
+  const a = cpuSample();
+  // Sleep rather than spin a CPU core and contaminate our own measurement.
+  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, Math.max(0, ms));
   const b = cpuSample(); let idle = 0, total = 0; for (let i = 0; i < a.length; i++) { idle += b[i].idle - a[i].idle; total += b[i].total - a[i].total; }
   return total > 0 ? +(1 - idle / total).toFixed(3) : 0;
 }
@@ -41,12 +43,14 @@ function budget(p, { perWorkerMB = 700, reserveMB = 1500, max = 8, want, own = 0
   const ext = Math.max(0, Math.min(1, (p.load * p.cores - own) / p.cores)), idleCores = Math.max(0, Math.floor(p.cores * (1 - ext)));
   if (ext > 0.35 && idleCores - 1 < n) { n = Math.max(1, idleCores - 1); why.push(`other programs use ${Math.round(ext * 100)}% of the CPU (${idleCores} cores idle)`); }
   p = { ...p, ext };
-  const memFit = Math.floor((p.freeMB - reserveMB) / perWorkerMB);
-  if (memFit < n) { n = Math.max(1, memFit); why.push(`only ${p.freeMB} MB RAM free (each worker needs about ${perWorkerMB} MB, ${reserveMB} MB stays free)`); }
+  const memFit = Math.max(0, Math.floor((p.freeMB - reserveMB) / perWorkerMB));
+  // Free RAM already excludes the active workers; budget new workers separately.
+  const totalFit = own + memFit;
+  if (totalFit < n) { n = Math.max(0, totalFit); why.push(`only ${p.freeMB} MB RAM free (each worker needs about ${perWorkerMB} MB, ${reserveMB} MB stays free)`); }
   const gpuBusy = p.portrait.running || (p.gpu && p.gpu.util >= 25);
   if (gpuBusy) { const cap = Math.max(1, Math.min(n, Math.ceil(p.cores / 3))); if (cap < n) { n = cap; why.push(`portrait generation is using the GPU (${p.portrait.processes[0] || p.portrait.gpuApps[0] || "GPU " + (p.gpu && p.gpu.util) + "% busy"}); QA yields CPU to it`); } }
   if (want && want < n) { n = want; why.push(`limited to ${want} by request`); }
-  const pause = p.freeMB < 700; if (pause) why.push(`RAM is critically low (${p.freeMB} MB): pausing new jobs until it recovers`);
+  const pause = memFit === 0; if (pause) why.push(`RAM cannot fit another worker while preserving ${reserveMB} MB reserve (${p.freeMB} MB free): pausing new jobs`);
   return { workers: n, base, pause, why, niceness: gpuBusy || p.load > 0.5 ? "low" : "normal" };
 }
 /** a governor for the pool: re-probes (cheaply) at most every `everyMs` and returns the current budget */

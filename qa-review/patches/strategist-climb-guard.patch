@@ -1,0 +1,13 @@
+diff --git a/tools/qa/lab/intel.js b/tools/qa/lab/intel.js
+index 2dfe488..546684c 100644
+--- a/tools/qa/lab/intel.js
++++ b/tools/qa/lab/intel.js
+@@ -301,7 +301,7 @@ class Brain {
+     const b = this.b, s = b.state();
+     if (s.off < 0 && !s.cit) return null;
+     const NEXT = order || ({ "-1": ["seat"], 0: ["ss", "ush", "gov"], 3: ["uss", "ush", "gov"], 4: ["uss", "gov", "pres"], 5: ["pres"], 1: ["uss", "pres"] }[s.off] || []);
+-    if (s.camp) return null;
++    if (s.camp && !(s.camp === "seat" && s.off >= 0 && s.ph !== "gen")) return null;
+     for (const k of NEXT) {
+       const ok = b.call("cand", "(()=>{const k=__qaData,a=avail(k,NEXTY());let r={ok:false};try{r=ready(k)}catch(e){}return a.ok&&!eligP(k)&&filingOpen()&&r.ok&&viab(k).s>=.6})()",k);
+       if (!ok) continue;
