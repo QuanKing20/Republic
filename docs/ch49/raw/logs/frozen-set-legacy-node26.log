@@ -1,0 +1,121 @@
+✔ nq(4) autosaves once, and the autosave is the state after the fourth quarter (403.164ms)
+✔ an interrupted advance still autosaves where it stopped (124.6931ms)
+✔ IndexedDB load does not read an older slot while worker serialization is pending (55.0281ms)
+✔ IndexedDB authorizes the exact record only after successful semantic load (75.1421ms)
+✔ story continuity links only prior involved cases of the same kind, region and stable actor (115.7665ms)
+✔ story history survives closing action and records the source stage (69.0137ms)
+✔ dossier ally suggestion is read-only and rejects former out-of-chamber ally (65.4039ms)
+✔ all six distinct runs are mandatory (2.5489ms)
+✔ reject office start (0.2095ms)
+✔ reject no candidacy (0.0671ms)
+✔ reject no election result (0.057ms)
+✔ reject not seated (0.0587ms)
+✔ reject no earned office (0.0789ms)
+✔ reject no player filing (0.0545ms)
+✔ reject wrong sponsor (0.0589ms)
+✔ reject fallback instead of requested layout (0.0738ms)
+✔ reject meeting alone (0.1094ms)
+✔ reject unrelated deal (0.0703ms)
+✔ reject old commitment (0.0437ms)
+✔ reject another member (0.0895ms)
+✔ reject no response (0.0364ms)
+✔ reject hearing skipped (0.0547ms)
+✔ reject no Senate vote (0.0303ms)
+✔ reject failed House vote (0.0266ms)
+✔ reject lost passage (0.0282ms)
+✔ reject missing chair meeting (0.0256ms)
+✔ reject no co-sponsor (0.0234ms)
+✔ reject no amendment (0.0235ms)
+✔ reject no executive referral (0.0244ms)
+✔ reject lost signature (0.0252ms)
+✔ reject override is not signature (0.0304ms)
+✔ reject unfinished calendar (0.0384ms)
+✔ reject law missing from final state (0.0334ms)
+✔ procedural defeat, automation error and missing coverage are distinct and all fail (0.0591ms)
+✔ age doubt is zero up to 72, grows 0.18 points a year to 80, half a point a year after, and is capped at 12 (115.9357ms)
+✔ age gap favours the younger nominee and is symmetric (63.3811ms)
+✔ the age term is a public term of the general election and moves the result (61.5221ms)
+✔ a committee chair and a chamber leader hold institutional standing, a backbencher does not (170.7856ms)
+✔ leadership raises name recognition, standing with party leaders and fundraising (159.7536ms)
+✔ an executive holds no chamber post, so leadership adds nothing there (48.017ms)
+✔ the readiness checklist counts in presidential and statewide primaries, never as a lock (50.1486ms)
+✔ the player's primary score and the explained primary terms both carry the qualifications term (52.4689ms)
+✔ natural careers are reproducible and reach higher office without any state edit (32414.7191ms)
+✔ the viability label the player sees is the standing party leaders act on: one missing requirement cannot be averaged away (46.641ms)
+✔ age also counts in the party's choice of nominee and is explained like every other primary term (55.4603ms)
+✔ the race outlook is pure, follows the player's party and says who holds the seat (60.5549ms)
+✔ a forty-year career keeps the conviction measure and its series honest (6902.5502ms)
+✔ an older save with nine-field history rows opens, then records the new field (1018.4555ms)
+✔ a state vacancy names the state senate and is filled on the state bench (765.0736ms)
+✔ a federal confirmation card states the votes it needs (769.2438ms)
+✔ a staff appointment by a non-player chief leaves no phantom vacancy (959.8946ms)
+✔ Justice: starting crime and incarceration follow real FBI and BJS state baselines (117.1608ms)
+✔ a confirmed nominee is one record after a load, and stays one when they leave office (187.9761ms)
+✔ repeated save and load cycles change nothing: same text, same people, same nominee ids (287.1165ms)
+✔ a save written while the copies had already split loads with the pool record as the person (117.4785ms)
+✔ a pending nominee's shortlist is left alone: its candidates are in no pool and are not invented into one (94.0894ms)
+✔ after a load no pool person (id+nm+ideo) exists as two records (5236.9724ms)
+✔ a confirmed judicial nominee is the pool record after a load, even from a split save (127.9521ms)
+✔ a save one format version behind still loads, repairs and then stays stable (115.8273ms)
+✔ regression: 'ban rent increases above 3%' is a rent cap, never housing spending (260.1886ms)
+✔ regression: sequential 'to' levels use the running value (59.2329ms)
+✔ regression: per-bill tax limit is cumulative (157.4414ms)
+✔ regression: income-specific taxes are brackets, never universal (49.2286ms)
+✔ support classification is explicit (60.1164ms)
+✔ rent cap suppresses rents, builds pressure, and repeal releases it (320.9747ms)
+✔ housing construction completes homes after a lag, lowering housing costs, and costs money (402.1737ms)
+✔ construction is costlier and slower under strict regulation (264.4465ms)
+✔ tax brackets, credits and exemptions change revenue through the mechanism (384.7236ms)
+✔ targeted benefits: group size drives cost; low-income targeting beats universal on poverty (484.8057ms)
+✔ administration costs raise total spending; programs ramp up (99.0043ms)
+✔ grants spend for their term, then leave a decaying asset (219.5543ms)
+✔ expiration: temporary provisions revert automatically (372.8631ms)
+✔ repeal and amend enacted laws (77.7126ms)
+✔ custom bill titles (47.4742ms)
+✔ laws persist through save, export and import (357.3264ms)
+✔ v2 saves with pending provisions migrate into laws (123.0803ms)
+✔ laws tab and draft analysis render with all mechanisms (123.2409ms)
+✔ 40-year simulation with laws stays finite and balanced (2929.0771ms)
+✔ the runner exercises the defect, can fail, and measures the real page (1.7391ms)
+✖ the evidence was measured on this revision and rejected nothing (3.7256ms)
+✔ installing the player in an executive office stores that office's constituency and round-trips it (1.0816ms)
+✔ a stale district record is preserved by the load and reconciled by the next quarter (1.0091ms)
+✔ five save/load cycles in every office level keep the same stored game (0.9902ms)
+✔ a governorship saved mid-career replays identically from the save (0.9484ms)
+✔ an older save with no district still loads, gets one, and invents nobody (1.7406ms)
+✔ the real page loads the governor save unchanged and names the state as the constituency (0.8784ms)
+✔ in process: loading a governor's save changes no stored field, and the quarter reconciles it (235.2106ms)
+✔ the load path keeps a stored district; the derivation lives in the office change and the quarter (73.4125ms)
+ℹ tests 88
+ℹ suites 0
+ℹ pass 87
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 33562.7346
+
+✖ failing tests:
+
+test at tests\save-gov-integrity.test.js:47:1
+✖ the evidence was measured on this revision and rejected nothing (3.7256ms)
+  AssertionError [ERR_ASSERTION]: src/sim.js: src/sim.js is not the file this evidence measured
+  + actual - expected
+  
+  + '6c2d1f6a2a0c486af6426a45a55238118041e094'
+  - 'db8477969eee74b98b8a75a15688785060f7c92a'
+  
+      at TestContext.<anonymous> (C:\Users\dquan\Projects\Republic-worktrees\chamber-deterministic-career\tests\save-gov-integrity.test.js:54:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '6c2d1f6a2a0c486af6426a45a55238118041e094',
+    expected: 'db8477969eee74b98b8a75a15688785060f7c92a',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

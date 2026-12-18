@@ -20,7 +20,7 @@ function nvSpark(vals,o={}){const V=vals.filter(Number.isFinite);if(V.length<3)r
  const pts=V.map((v,i)=>`${(i/(V.length-1)*w).toFixed(1)},${(h-2-((v-mn)/r)*(h-4)).toFixed(1)}`);
  return`<svg class="nv-spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polyline points="${pts.join(" ")}" fill="none" stroke="${o.c||"currentColor"}" stroke-width="1.6" stroke-linejoin="round"/><circle cx="${w}" cy="${pts[pts.length-1].split(",")[1]}" r="2.2" fill="${o.c||"currentColor"}"/></svg>`}
 // Round tick values (about k of them) covering [mn,mx]; the chart's scale is the first to the last tick.
-function nvNice(mn,mx,k=3){if(!(mx>mn)){mx=mn+1}const raw=(mx-mn)/k,p=Math.pow(10,Math.floor(Math.log10(raw))),m=raw/p,st=(m<1.5?1:m<3?2:m<7?5:10)*p,t=[];for(let v=Math.floor(mn/st+1e-9)*st;v<=Math.ceil(mx/st-1e-9)*st+st/2;v+=st)t.push(+v.toFixed(10));return t}
+function nvNice(mn,mx,k=3){if(!(mx>mn)){mx=mn+1}const raw=(mx-mn)/k,p=rPower(10,Math.floor(Math.log10(raw))),m=raw/p,st=(m<1.5?1:m<3?2:m<7?5:10)*p,t=[];for(let v=Math.floor(mn/st+1e-9)*st;v<=Math.ceil(mx/st-1e-9)*st+st/2;v+=st)t.push(+v.toFixed(10));return t}
 // Keep right-hand end labels at least gap px apart (sorted by y).
 function nvSpread(ys,gap){const o=ys.map((y,i)=>[y,i]).sort((a,b)=>a[0]-b[0]);for(let i=1;i<o.length;i++)if(o[i][0]-o[i-1][0]<gap)o[i][0]=o[i-1][0]+gap;const r=[];o.forEach(([y,i])=>r[i]=y);return r}
 // An aligned small-multiples panel set sharing one time axis. rows: [{label,unit,series:[{n,c,d,dash}],fmt,ref,refLabel,bars,min,max}]

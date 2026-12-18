@@ -69,7 +69,7 @@ function ecStep(s,n,X,E){const ec=s.ec,dm=ec.dm,hs=ec.hs,Em=EL.m,q=.25,N={...NAT
   const gm=k=="gov"?r[4]:z.m;z.inv=cl(z.inv+.2*(1+.05*(gm-r[4])-.1*Math.max(0,N.mr-7)+.25*(N.cr-1)-z.inv),.5,1.5);
   z.fm=cl(1.2+.15*(gm-r[4])-.06*Math.max(0,s.reg-5)*r[8]-.25*stress,.2,4);z.bk=cl(1.2+.35*Math.max(0,r[4]-gm)+.2*stress+2.5*Math.max(0,1-z.d),.1,15);
   z.f=cl(z.f*(1+(z.fm-z.bk)/400),30,200);z.db=cl(z.db+(z.bk>3?-.004:.002),.1,.9);
-  z.e=z.eh*(z.f/100)**.35*z.d**.6;Dem+=z.e;Ehi+=z.eh;INV+=z.inv*z.eh}
+  z.e=z.eh*rPower(z.f/100,.35)*rPower(z.d,.6);Dem+=z.e;Ehi+=z.eh;INV+=z.inv*z.eh}
  let tot=0;ec.ind.forEach(z=>tot+=z.e);ec.ind.forEach(z=>z.sh=z.e/tot);const Dn=ec.Dn=Dem/Ehi,ig=INV/Ehi;
  // ---- 4. labor market: jobs against workers decide unemployment; pay follows tightness and productivity; investment follows margins
  const m=s.mw/(s.w*1000/2080*.8),bd=Math.max(0,m-.4),lwE=ec.ind.reduce((a,z,i)=>a+z.sh*IND[i][7],0),mwE=Math.max(0,bd);

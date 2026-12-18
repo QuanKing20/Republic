@@ -1,0 +1,14 @@
+{
+  "jobs": [
+    {"id": "F1", "group": "frozen", "strategy": "cautious", "st": "OH", "pt": "D", "sd": 301, "q": 64},
+    {"id": "F2", "group": "frozen", "strategy": "chaos", "st": "TX", "pt": "R", "sd": 302, "q": 64},
+    {"id": "F3", "group": "frozen", "strategy": "idle", "st": "NE", "pt": "D", "sd": 303, "q": 64},
+    {"id": "F4", "group": "frozen", "strategy": "statesman", "st": "KY", "pt": "R", "sd": 304, "q": 64},
+    {"id": "F5", "group": "frozen", "strategy": "grassroots", "st": "VT", "pt": "D", "sd": 305, "q": 64},
+    {"id": "H49-1", "group": "holdout", "strategy": "networker", "st": "WA", "pt": "D", "sd": 512301, "q": 32},
+    {"id": "H49-2", "group": "holdout", "strategy": "legislator", "st": "FL", "pt": "R", "sd": 712303, "q": 32},
+    {"id": "H49-3", "group": "holdout", "strategy": "ascender", "st": "MI", "pt": "D", "sd": 812307, "q": 32},
+    {"id": "H49-4", "group": "holdout", "strategy": "organizer", "st": "NH", "pt": "R", "sd": 912311, "q": 32},
+    {"id": "H49-5", "group": "holdout", "strategy": "climber", "st": "CA", "pt": "D", "sd": 612313, "q": 48}
+  ]
+}
