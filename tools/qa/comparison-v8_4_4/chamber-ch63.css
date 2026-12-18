@@ -18,3 +18,8 @@ html[data-ch63-courts] .view[data-screen="Courts"] .ch63-docket-empty ul { margi
 html[data-ch63-courts] .view[data-screen="Courts"] .ch63-docket-empty .ch63-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 /* keyboard focus ring on the CH52 status tiles (CH52 sets none) */
 html[data-ch52="on"] .view[data-screen="Laws"] button.ch52-tile:focus-visible { outline: 2px solid #f2d48a; outline-offset: 2px; }
+/* CH63-R1: ten status tiles (All, eight statuses, Mixed); provision edges for the two statuses added to CH52 */
+@media (min-width: 1700px) { html[data-ch52="on"] body .view[data-screen="Laws"] .ch52-tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+html[data-ch52="on"] .view[data-screen="Laws"] .ch52-law .n[data-ch52-item="unres"] { border-left: 3px dashed #c96a63; }
+html[data-ch52="on"] .view[data-screen="Laws"] .ch52-law .n[data-ch52-item="carried"] { border-left: 3px solid #9fb2c4; }
+html[data-ch52="on"] .view[data-screen="Laws"] .ch52-law .n[data-ch52-item="ended"] { border-left: 3px solid #6b7886; }

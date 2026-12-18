@@ -2612,15 +2612,16 @@
   {
    "seed": 5,
    "role": "citizen",
-   "shown": 29,
-   "total": 29,
+   "shown": 30,
+   "total": 30,
    "mixed": 2,
    "carriedOut": 1,
+   "unresolved": 1,
    "wrongLabels": [],
    "tiles": [
     [
      "All laws",
-     29
+     30
     ],
     [
      "In force",
@@ -2644,7 +2645,15 @@
     ],
     [
      "Expired or ended",
-     4
+     3
+    ],
+    [
+     "Carried out",
+     1
+    ],
+    [
+     "Unresolved",
+     1
     ],
     [
      "Mixed",
@@ -2659,15 +2668,16 @@
   {
    "seed": 5,
    "role": "legislator",
-   "shown": 26,
-   "total": 26,
+   "shown": 27,
+   "total": 27,
    "mixed": 2,
    "carriedOut": 1,
+   "unresolved": 1,
    "wrongLabels": [],
    "tiles": [
     [
      "All laws",
-     26
+     27
     ],
     [
      "In force",
@@ -2691,7 +2701,15 @@
     ],
     [
      "Expired or ended",
-     4
+     3
+    ],
+    [
+     "Carried out",
+     1
+    ],
+    [
+     "Unresolved",
+     1
     ],
     [
      "Mixed",
@@ -2706,15 +2724,16 @@
   {
    "seed": 5,
    "role": "governor",
-   "shown": 26,
-   "total": 26,
+   "shown": 27,
+   "total": 27,
    "mixed": 2,
    "carriedOut": 1,
+   "unresolved": 1,
    "wrongLabels": [],
    "tiles": [
     [
      "All laws",
-     26
+     27
     ],
     [
      "In force",
@@ -2738,7 +2757,15 @@
     ],
     [
      "Expired or ended",
-     4
+     3
+    ],
+    [
+     "Carried out",
+     1
+    ],
+    [
+     "Unresolved",
+     1
     ],
     [
      "Mixed",
@@ -2753,15 +2780,16 @@
   {
    "seed": 11,
    "role": "citizen",
-   "shown": 31,
-   "total": 31,
+   "shown": 32,
+   "total": 32,
    "mixed": 4,
    "carriedOut": 1,
+   "unresolved": 1,
    "wrongLabels": [],
    "tiles": [
     [
      "All laws",
-     31
+     32
     ],
     [
      "In force",
@@ -2785,7 +2813,15 @@
     ],
     [
      "Expired or ended",
-     4
+     3
+    ],
+    [
+     "Carried out",
+     1
+    ],
+    [
+     "Unresolved",
+     1
     ],
     [
      "Mixed",
@@ -2800,15 +2836,16 @@
   {
    "seed": 11,
    "role": "legislator",
-   "shown": 27,
-   "total": 27,
+   "shown": 28,
+   "total": 28,
    "mixed": 3,
    "carriedOut": 1,
+   "unresolved": 1,
    "wrongLabels": [],
    "tiles": [
     [
      "All laws",
-     27
+     28
     ],
     [
      "In force",
@@ -2832,7 +2869,15 @@
     ],
     [
      "Expired or ended",
-     3
+     2
+    ],
+    [
+     "Carried out",
+     1
+    ],
+    [
+     "Unresolved",
+     1
     ],
     [
      "Mixed",
@@ -2847,15 +2892,16 @@
   {
    "seed": 11,
    "role": "governor",
-   "shown": 27,
-   "total": 27,
+   "shown": 28,
+   "total": 28,
    "mixed": 3,
    "carriedOut": 1,
+   "unresolved": 1,
    "wrongLabels": [],
    "tiles": [
     [
      "All laws",
-     27
+     28
     ],
     [
      "In force",
@@ -2879,7 +2925,15 @@
     ],
     [
      "Expired or ended",
-     3
+     2
+    ],
+    [
+     "Carried out",
+     1
+    ],
+    [
+     "Unresolved",
+     1
     ],
     [
      "Mixed",
@@ -2894,15 +2948,16 @@
   {
    "seed": 23,
    "role": "citizen",
-   "shown": 23,
-   "total": 23,
+   "shown": 24,
+   "total": 24,
    "mixed": 2,
    "carriedOut": 1,
+   "unresolved": 1,
    "wrongLabels": [],
    "tiles": [
     [
      "All laws",
-     23
+     24
     ],
     [
      "In force",
@@ -2926,7 +2981,15 @@
     ],
     [
      "Expired or ended",
-     2
+     1
+    ],
+    [
+     "Carried out",
+     1
+    ],
+    [
+     "Unresolved",
+     1
     ],
     [
      "Mixed",
@@ -2941,15 +3004,16 @@
   {
    "seed": 23,
    "role": "legislator",
-   "shown": 29,
-   "total": 29,
+   "shown": 30,
+   "total": 30,
    "mixed": 2,
    "carriedOut": 1,
+   "unresolved": 1,
    "wrongLabels": [],
    "tiles": [
     [
      "All laws",
-     29
+     30
     ],
     [
      "In force",
@@ -2973,7 +3037,15 @@
     ],
     [
      "Expired or ended",
-     3
+     2
+    ],
+    [
+     "Carried out",
+     1
+    ],
+    [
+     "Unresolved",
+     1
     ],
     [
      "Mixed",
@@ -2988,15 +3060,16 @@
   {
    "seed": 23,
    "role": "governor",
-   "shown": 29,
-   "total": 29,
+   "shown": 30,
+   "total": 30,
    "mixed": 2,
    "carriedOut": 1,
+   "unresolved": 1,
    "wrongLabels": [],
    "tiles": [
     [
      "All laws",
-     29
+     30
     ],
     [
      "In force",
@@ -3020,7 +3093,15 @@
     ],
     [
      "Expired or ended",
-     3
+     2
+    ],
+    [
+     "Carried out",
+     1
+    ],
+    [
+     "Unresolved",
+     1
     ],
     [
      "Mixed",
@@ -3112,7 +3193,7 @@
    "screen": "Laws",
    "tabsToFirstTile": 28,
    "reached": true,
-   "afterEnter": "Showing 26 of 26 laws",
+   "afterEnter": "Showing 27 of 27 laws",
    "focusIndicator": false
   },
   {

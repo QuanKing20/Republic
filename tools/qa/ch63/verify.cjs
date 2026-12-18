@@ -49,14 +49,17 @@ const textOf = p => p.evaluate(() => document.querySelector("#main-content").inn
     const p = await open(b, R44, 1440, 900, "ch63=on", role, true, seed, "Laws");
     const r = await p.evaluate(() => {
       const L = [...G.S[G.home].laws].reverse(), docs = [...document.querySelectorAll(".doc.ch52-law")], res = [];
+      const lab = { inforce: "In force", sched: "Scheduled", susp: "Suspended", struck: "Struck down", repealed: "Repealed", ended: "Expired or ended", carried: "Carried out", unres: "Unresolved" };
+      const expect = (l, it) => { if (it.st === "active") return "In force"; if (it.st === "pending") return "Scheduled"; if (it.st === "enj") return "Suspended"; if (it.st === "done") return "Carried out"; const rp = l.st === "repealed" || it.rep;
+        if (it.st === "void") return rp ? "Repealed" : (it.blk || []).some(b => b.m === "void") ? "Struck down" : "Unresolved"; if (it.st === "ended") return rp ? "Repealed" : "Expired or ended"; return "Unresolved"; };
       docs.forEach((d, i) => { const law = L[i], cats = CH52.lawCats(law), chip = d.querySelector(".ch52-chip").textContent;
-        const per = law.items.map(it => CH52.itemCat(law, it));
-        res.push({ title: law.title, chip, cats, mixedHonest: cats.length < 2 || /^Mixed/.test(chip), allDone: law.items.length > 0 && law.items.every(it => it.st === "done") }); });
+        const shown = [...d.querySelectorAll(":scope > .n")].map(n => lab[n.dataset.ch52Item]), want = law.items.map(it => expect(law, it));
+        res.push({ title: law.title, chip, cats, mixedHonest: cats.length < 2 || /^Mixed/.test(chip), itemsMatch: JSON.stringify(shown) === JSON.stringify(want), hasUndefined: /undefined/.test(d.innerText) }); });
       const tiles = [...document.querySelectorAll(".ch52-tile")].map(t => [t.querySelector("small").textContent, +t.querySelector("b").textContent]);
       return { n: docs.length, total: L.length, res, tiles };
     });
-    const bad = r.res.filter(x => !x.mixedHonest || (x.allDone && x.chip !== "Carried out"));
-    R.lawStatus.push({ seed, role, shown: r.n, total: r.total, mixed: r.res.filter(x => x.cats.length > 1).length, carriedOut: r.res.filter(x => x.chip === "Carried out").length, wrongLabels: bad.map(x => x.title), tiles: r.tiles });
+    const bad = r.res.filter(x => !x.mixedHonest || !x.itemsMatch || x.hasUndefined);
+    R.lawStatus.push({ seed, role, shown: r.n, total: r.total, mixed: r.res.filter(x => x.cats.length > 1).length, carriedOut: r.res.filter(x => x.chip === "Carried out").length, unresolved: r.res.filter(x => x.chip === "Unresolved").length, wrongLabels: bad.map(x => x.title), tiles: r.tiles });
     // click the Suspended tile: only laws with a suspended provision remain, in the real engine data
     await p.click('.ch52-tile:has-text("Suspended")'); await p.waitForTimeout(300);
     const f = await p.evaluate(() => ({ shown: document.querySelectorAll(".doc.ch52-law").length, expect: G.S[G.home].laws.filter(l => l.items.some(it => it.st === "enj")).length }));
