@@ -40,7 +40,23 @@ const TABS = ["Justice", "Economy", "Energy", "History", "Stories", "Laws"];
     const o = await p.evaluate(() => { const m = document.querySelector("#main-content"); return { sw: m.scrollWidth, cw: m.clientWidth }; });
     R.zoom.push({ tag, tab: t, overflowPx: o.sw - o.cw, emulated: true }); await p.context().close();
   }
+  // shell: full-document axe (label-content-name-mismatch, landmark-unique, region) and the Designs dialog colour contrast, off vs on; real keyboard + click on the decisions button
+  R.shell = [];
+  for (const on of [false, true]) {
+    const p = await open(b, root, 1440, 900, 1, "?look=dusk&theme=foundation&ch59=" + (on ? "on" : "off")); await game(p, "Office", "dense");
+    await p.evaluate(src => (0, eval)(src), axeSrc);
+    const doc = await p.evaluate(async () => (await axe.run(document, { runOnly: ["label-content-name-mismatch", "landmark-unique", "region"] })).violations.map(v => v.id + ":" + v.nodes.length));
+    await p.evaluate(() => Preview.open()); await p.waitForTimeout(250);
+    const dlg = await p.evaluate(async () => (await axe.run(document.querySelector("dialog"), { runOnly: ["color-contrast"] })).violations.map(v => v.id + ":" + v.nodes.length + ":" + v.nodes[0].any[0].message.slice(0, 60)));
+    await p.evaluate(() => document.querySelector("dialog").close());
+    await p.focus("button.dec"); const focused = await p.evaluate(() => document.activeElement.className);
+    await p.keyboard.press("Enter"); await p.waitForTimeout(250); const afterKey = await p.evaluate(() => tab);
+    await p.evaluate(() => { tab = "Stories"; render(); }); await p.waitForTimeout(200);
+    const box = await p.locator("button.dec").boundingBox(); await p.mouse.click(box.x + box.width / 2, box.y + box.height / 2); await p.waitForTimeout(250);
+    const afterClick = await p.evaluate(() => tab);
+    R.shell.push({ overlay: on ? "on" : "off", documentViolations: doc, designsDialog: dlg, decFocusable: /dec/.test(focused), keyboardOpensDesk: afterKey === "Office", clickOpensDesk: afterClick === "Office" }); await p.context().close();
+  }
   fs.writeFileSync(out, JSON.stringify(R, null, 1));
-  console.log("axe violations", R.axe.reduce((a, x) => a + (x.violations || []).length, 0), "parity", R.parity.every(x => x.same), "missing", R.actions.reduce((a, x) => a + x.missingWithOn.length, 0), "kbd", R.keyboard.map(k => k.ok), "overflow>2", R.zoom.filter(z => z.overflowPx > 2).length);
+  console.log("axe violations", R.axe.reduce((a, x) => a + (x.violations || []).length, 0), "parity", R.parity.every(x => x.same), "missing", R.actions.reduce((a, x) => a + x.missingWithOn.length, 0), "kbd", R.keyboard.map(k => k.ok), "shell", JSON.stringify(R.shell), "overflow>2", R.zoom.filter(z => z.overflowPx > 2).length);
   await b.close();
 })();

@@ -396,5 +396,29 @@
    "controlsOff": 0,
    "missingWithOn": []
   }
+ ],
+ "shell": [
+  {
+   "overlay": "off",
+   "documentViolations": [
+    "label-content-name-mismatch:1",
+    "landmark-unique:1",
+    "region:2"
+   ],
+   "designsDialog": [
+    "color-contrast:2:Element has insufficient color contrast of 1.37 (foreground "
+   ],
+   "decFocusable": true,
+   "keyboardOpensDesk": true,
+   "clickOpensDesk": true
+  },
+  {
+   "overlay": "on",
+   "documentViolations": [],
+   "designsDialog": [],
+   "decFocusable": true,
+   "keyboardOpensDesk": true,
+   "clickOpensDesk": true
+  }
  ]
 }

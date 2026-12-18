@@ -11,6 +11,30 @@
     for (const c of main.querySelectorAll(".cols .c")) { const h = c.querySelector("h3"); if (h && LEAD[tab].test(h.textContent)) { c.dataset.ch59Lead = "1"; return; } }
   }
   function tagWide(main) { for (const c of main.querySelectorAll(".cols .c")) { const h = c.querySelector("h3"); if (h && /briefing/i.test(h.textContent)) c.dataset.ch59Wide = "1"; } }
+  function history(main) {
+    const sec = main.querySelector(".history-report"); if (!sec || sec.dataset.ch59) return;
+    const sheet = [...sec.children].find(c => c.classList.contains("c")); if (sheet) sheet.classList.add("ch59-sheet");
+    const lead = main.querySelector("[data-ch59-lead]"), first = sec.querySelector(".cols > div");
+    if (lead && first && lead.parentNode !== first || (lead && first && first.firstElementChild !== lead)) first.prepend(lead);
+    sec.dataset.ch59 = "1";
+  }
+  function justice(main) {
+    const sec = main.querySelector(".economic-report"); if (!sec || sec.dataset.ch59) return;
+    const k = sec.querySelector(":scope > .justice-kpis"), br = sec.querySelector(":scope > .just-brief"), dr = sec.querySelector(".just-draft");
+    if (!k || !br || !dr) return;
+    const top = el("div", "ch59-top"); k.before(top); top.append(k, br, dr); sec.dataset.ch59 = "1";
+  }
+  function shell() {
+    const dec = document.querySelector("button.dec");
+    if (dec && !dec.dataset.ch59) {
+      const t = (dec.querySelector("span") || {}).textContent;
+      const b = dec.querySelector("b"); if (b && b.textContent) { b.dataset.n = b.textContent; b.textContent = ""; }
+      if (t) dec.setAttribute("aria-label", t.trim() + ", open your desk");
+      dec.dataset.ch59 = "1";
+    }
+    const rail = document.querySelector("aside.rail"); if (rail && !rail.getAttribute("aria-label")) rail.setAttribute("aria-label", "Republic sidebar");
+    const bar = document.getElementById("bar"); if (bar && !bar.getAttribute("role")) { bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Quarter controls"); }
+  }
   function dateline(main, tab) {
     const hero = main.querySelector(".report-hero"); if (!hero || hero.dataset.ch59) return;
     const k = hero.querySelector("small"), t = hero.querySelector("time"), h = hero.querySelector("h2");
@@ -72,7 +96,8 @@
     try {
       if (html.dataset.ch59 === "on") {
         const main = document.getElementById("main-content"), tab = main && main.dataset.screen;
-        if (main && LEAD[tab]) { tagLead(main, tab); tagWide(main); dateline(main, tab); if (tab === "Energy") energyDedupe(main); }
+        if (main && LEAD[tab]) { tagLead(main, tab); tagWide(main); dateline(main, tab); if (tab === "Energy") energyDedupe(main); if (tab === "History") history(main); if (tab === "Justice") justice(main); }
+        shell();
         if (main && tab === "Stories") sparseStories(main);
         if (main && tab === "Laws") sparseLaws(main);
       }
