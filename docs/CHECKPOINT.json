@@ -343,6 +343,24 @@
       "remote": "d4d6578bf5d14888f7b05d4e60cbbf5268245353",
       "note": "CHAMBER 07 V6 consolidated integration published: #288 People/Courts, CH05 Stories/Laws/Drafting, #291 refinements; 13-field Designs compare10; browser 4 sizes/144 captures/62 axe 0/0 errors, contrast 76 screens 0 failures, 54 tests; V6 ZIP 35,054,547 bytes SHA-256 726c993b3e82187da0e0c7522a1a104a77a92eec35647bb21ee0c3deebfa74e2 manifest 78ce3221e; extracted verify 763 hashes/142 images OK",
       "dirty": []
+    },
+    {
+      "at": "2026-12-18T04:38:55.731Z",
+      "branch": "freebuff/chamber-independent-visual-critic-1217",
+      "head": "7e02de8b681194e7110587f4e7f9dfb988bc6b19",
+      "owner": "fb2-chamber-independent-visual-critic-1217",
+      "remote": "450359416668d7beaa0c973a81344c808a6b0d7a",
+      "note": "CH55 initial checkpoint: V8.4.1 ZIP verified, model live, calibration shows localized checks pass but multi-view duplicate comparison and generic holistic rating unreliable",
+      "dirty": []
+    },
+    {
+      "at": "2026-12-18T05:15:20.837Z",
+      "branch": "freebuff/chamber-independent-visual-critic-1217",
+      "head": "9e25ca0516d1b66314bee9591695443daf55e24f",
+      "owner": "fb2-chamber-independent-visual-critic-1217",
+      "remote": "9e25ca0516d1b66314bee9591695443daf55e24f",
+      "note": "CH55 final: 67-row independent reviewer ratings, 10 prioritized defects, 60 screens + 46 interactions, annotated evidence and reproducible tooling; model unqualified for holistic V1-V4; draft PR #341",
+      "dirty": []
     }
   ]
 }

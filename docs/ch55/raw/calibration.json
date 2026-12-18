@@ -1,0 +1,135 @@
+{
+  "schema": "republic-ch55-calibration/1",
+  "date": "2026-12-18",
+  "artifact": {
+    "zipSha256": "9f604565437d590733ee4f9684449a65046f1efe968fa50a8d1877a60185fa03",
+    "bytes": 39658945,
+    "entries": 801,
+    "manifestRevision": "0d8c0848dd53b40a151dd2c652e2b3b45f61decd",
+    "missing": 0,
+    "bad": 0,
+    "unlisted": [
+      "MANIFEST.json"
+    ],
+    "suppliedVerifyExit": 0
+  },
+  "model": {
+    "name": "qwen3-vl:8b-instruct",
+    "digest": "70e58e37beb15464e19aa903dedb2cba828b89c0fb186f75ff2738c7347b96eb",
+    "ollama": "0.40.22",
+    "runtime": "Windows local Ollama, single job at a time",
+    "status": "PARTIALLY QUALIFIED: localized binary portrait-pair reuse and localized 200% text/overlap crops; UNQUALIFIED for holistic V1-V4 grading and full-roster cross-view duplicate comparison",
+    "finalized": true,
+    "rawSweep": "raw/model/screens-dense-1440.json"
+  },
+  "checks": [
+    {
+      "id": "model-live",
+      "result": "pass",
+      "detail": "READY reply, stop"
+    },
+    {
+      "id": "portrait-duplicate-positive-crop",
+      "images": [
+        "dup-pair-positive.jpg"
+      ],
+      "expected": true,
+      "result": "pass",
+      "observed": {
+        "same_painted_image": true,
+        "confidence": "high"
+      },
+      "note": "Pair: Opal Quigley and Imani Barlow cards, both rendered from cast173b.webp (DOM corroboration in people-OH42-cards.json)."
+    },
+    {
+      "id": "portrait-duplicate-negative-crop",
+      "images": [
+        "dup-pair-negative.jpg"
+      ],
+      "expected": false,
+      "result": "pass",
+      "observed": {
+        "same_painted_image": false,
+        "confidence": "high"
+      },
+      "note": "Two different rendered cards (Opal Quigley vs Joan Cole)."
+    },
+    {
+      "id": "known-ch51-nav-touch-crop",
+      "images": [
+        "crop-nav-200.png"
+      ],
+      "expected": "Background and Home state labels touch",
+      "result": "pass",
+      "observed": "Detected Background/Home state touching plus Home state/Review too close; notes no clipping."
+    },
+    {
+      "id": "known-ch51-profession-orphan-crop",
+      "images": [
+        "crop-preview-200.png"
+      ],
+      "expected": "Profession wraps orphan n",
+      "result": "pass-with-false-positives",
+      "observed": "Detected Profession on two lines with orphan n; also reported Liberal orphan and right-edge clipping of public school teacher / Sitting legislator that are not present in the uncropped screen."
+    },
+    {
+      "id": "cross-view-full-roster-duplicate-compare",
+      "images": [
+        "people-OH42-1440-top.jpg",
+        "people-OH42-1440-bottom.jpg"
+      ],
+      "expected": "2 visible cross-view duplicate pairs (Opal Quigley-Imani Barlow; Joan Cole-Pat Patel)",
+      "result": "fail",
+      "observed": {
+        "truePositive": 1,
+        "falsePositive": 4,
+        "note": "Reported Opal Quigley-Imani Barlow correctly; missed Joan Cole-Pat Patel; falsely matched Joan Cole-Sam Garcia, Ingrid Ramirez-Opal Zimmer, Andre Barlow-Kofi Ruiz, Opal Quigley-Imani Castillo."
+      }
+    },
+    {
+      "id": "uncalibrated-holistic-rating-people",
+      "images": [
+        "people-OH42-1440-top.jpg"
+      ],
+      "result": "over-lenient / not accepted",
+      "observed": {
+        "V1": 4,
+        "V2": 4,
+        "V3": 4,
+        "V4": 4,
+        "defects": []
+      },
+      "note": "Generic rubric prompt gave 4/4 and no defects on the owner-confirmed uniform oversized portrait gallery with no visible party labels on cards. Used only to design a calibrated protocol; not a final rating."
+    },
+    {
+      "id": "strict-calibrated-holistic-rating-people",
+      "images": [
+        "calibration/people-OH42-1440-top.jpg"
+      ],
+      "result": "fail",
+      "observed": {
+        "ratings": {
+          "V1": 4,
+          "V2": 4,
+          "V3": 4,
+          "V4": 4
+        },
+        "defects": []
+      },
+      "note": "Second prompt added anti-inflation anchors and explicit V3 grade-2 definition for uniform oversized cards with no priority and missing party labels. Model still gave 4/4 and no defects on the owner-confirmed People negative anchor."
+    },
+    {
+      "id": "per-screen-dense-1440-sweep",
+      "images": [
+        "raw/model/screens-dense-1440.json"
+      ],
+      "result": "fail — unqualified for holistic grades",
+      "observed": "15/15 dense 1440 screens (Office, Stories, People, Elections, Legislature, Draft, Laws, Executive, Courts, Justice, State, Economy, Energy, News, History) rated V1-V4 = 4/4 with zero defects, including People, News (broken ordinals), Executive (merged case names), Courts (bench dominance), Justice/Economy/Energy/History (template repetition). Raw responses retained in raw/model/screens-dense-1440.json; not adopted as rubric grades."
+    }
+  ],
+  "limitations": [
+    "Calibration images are actual V8.4.1 pixels from a fresh extraction; duplicate pairs are card element captures and crops, not source art.",
+    "Model call latency 22-77 s per image on this host; keep_alive serial.",
+    "Known CH51 defects reproduced in actual V8.4.1 at 720x450 CSS @ DSF2 after scrolling .op and #pv to the bottom."
+  ]
+}
