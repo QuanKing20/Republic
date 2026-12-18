@@ -1,0 +1,883 @@
+{
+  "schema": "republic-ch64-order-probe/1",
+  "startedAt": "2026-12-18T18:27:04.865Z",
+  "fixture": "Same labelled synthetic governor start as J3: newGame(WI, R, seed 303, sitting legislator) then G.off=1; syncSeat(); setExec('gov', G.me); G.cap=4. All actions after setup are real Chromium clicks.",
+  "actions": [
+    {
+      "action": "sign_order",
+      "q": 0,
+      "card": "Surge funding for… education healthcare infrastructure welfare housing Surge funding for education add about $201M a year for education; cut about $201M a year for healthcare Legal authority 26%: no statute covers this; inherent powers only. Sign (1 slot)",
+      "toast": "Order signed: Surge funding for education. Legal authority 26%.",
+      "cap": [
+        4,
+        3
+      ],
+      "ordersBefore": [],
+      "ordersAfter": [
+        {
+          "id": 1,
+          "nm": "Surge funding for education",
+          "l": "S",
+          "q": 0,
+          "st": "active",
+          "au": 0.26,
+          "bs": "no statute covers this; inherent powers only",
+          "by": 0,
+          "proc": 0
+        }
+      ]
+    },
+    {
+      "action": "advance_quarter",
+      "qBefore": 0,
+      "qAfter": 1,
+      "date": "Q2 2027",
+      "digest": [
+        "You issued an order: Surge funding for education"
+      ]
+    },
+    {
+      "action": "advance_quarter",
+      "qBefore": 1,
+      "qAfter": 2,
+      "date": "Q3 2027",
+      "digest": [
+        "You issued an order: Surge funding for education"
+      ]
+    },
+    {
+      "action": "advance_quarter",
+      "qBefore": 2,
+      "qAfter": 3,
+      "date": "Q4 2027",
+      "digest": [
+        "Staff nominated 7: 7 confirmed. Your lawyers will argue: purpose, consequences and the public interest.",
+        "You issued an order: Surge funding for education"
+      ]
+    },
+    {
+      "action": "advance_quarter",
+      "qBefore": 3,
+      "qAfter": 4,
+      "date": "Q1 2028",
+      "digest": [
+        "You did not answer Noor Delgado of Cedarburg; the letter went unanswered. You let the moment pass on “Celeste Okafor is stuck at Housing Director”. The case sat in the queue.",
+        "Staff nominated 7: 7 confirmed. Your lawyers will argue: purpose, consequences and the public interest.",
+        "You issued an order: Surge funding for education"
+      ]
+    },
+    {
+      "action": "advance_quarter",
+      "qBefore": 4,
+      "qAfter": 5,
+      "date": "Q2 2028",
+      "digest": [
+        "You shelved “Tenant habitability and anti-retaliation standards”. You let the moment pass on “Wisconsin Utilities asks for higher rates”. You stayed out of it; the commission decided.",
+        "You did not answer Noor Delgado of Cedarburg; the letter went unanswered. You let the moment pass on “Celeste Okafor is stuck at Housing Director”. The case sat in the queue.",
+        "Staff nominated 7: 7 confirmed. Your lawyers will argue: purpose, consequences and the public interest.",
+        "You issued an order: Surge funding for education"
+      ]
+    },
+    {
+      "action": "advance_quarter",
+      "qBefore": 5,
+      "qAfter": 6,
+      "date": "Q3 2028",
+      "digest": [
+        "You shelved “Small-business licensing overhaul”. You gave a general report and set no priority.",
+        "Federal law enacted: Taxpayer Relief Act",
+        "You shelved “Tenant habitability and anti-retaliation standards”. You let the moment pass on “Wisconsin Utilities asks for higher rates”. You stayed out of it; the commission decided.",
+        "You did not answer Noor Delgado of Cedarburg; the letter went unanswered. You let the moment pass on “Celeste Okafor is stuck at Housing Director”. The case sat in the queue."
+      ]
+    },
+    {
+      "action": "advance_quarter",
+      "qBefore": 6,
+      "qAfter": 7,
+      "date": "Q4 2028",
+      "digest": [
+        "You never answered; they noticed. You did not answer Jamie Patel of Pineville; the letter went unanswered.",
+        "Federal law enacted: Minimum Wage Act",
+        "You shelved “Small-business licensing overhaul”. You gave a general report and set no priority.",
+        "Federal law enacted: Taxpayer Relief Act"
+      ]
+    },
+    {
+      "action": "advance_quarter",
+      "qBefore": 7,
+      "qAfter": 8,
+      "date": "Q1 2029",
+      "digest": [
+        "You did not answer Quinn Banks of Riverford; the letter went unanswered. You shelved “Domestic-content and safety rule for contractors”.",
+        "Federal law enacted: Jobs Competitiveness Act",
+        "You never answered; they noticed. You did not answer Jamie Patel of Pineville; the letter went unanswered.",
+        "Federal law enacted: Minimum Wage Act"
+      ]
+    }
+  ],
+  "quarters": [
+    {
+      "step": 0,
+      "q": 1,
+      "date": "Q2 2027",
+      "cap": 4,
+      "approval": 50,
+      "state": {
+        "u": 3.83,
+        "w": 63.58,
+        "res": 198.04
+      },
+      "orders": [
+        {
+          "id": 1,
+          "nm": "Surge funding for education",
+          "l": "S",
+          "q": 0,
+          "st": "active",
+          "au": 0.26,
+          "bs": "no statute covers this; inherent powers only",
+          "by": 0,
+          "proc": 0
+        }
+      ],
+      "activeOrders": 1,
+      "cases": [
+        {
+          "id": 1,
+          "nm": "Taxpayers Association v. State of WI",
+          "lv": "S",
+          "st": "inj",
+          "res": null,
+          "src": "order",
+          "ord": 1,
+          "q": 1,
+          "due": 2,
+          "sub": "Surge funding for education",
+          "hist": []
+        }
+      ],
+      "courtText": "JUDICIAL BRANCH WI SUPREME COURT Judicial record REPORTING PERIOD Q2 2027 Republic · Public record Federal courts Wisconsin courts Courts hear only cases that arise from laws and orders actually enacted. A ruling can strike a single provision and keep the rest standing. STATE BENCH · Q2 2027 7 of 7 seats confirmed. 1 case pending. Rulings bind later cases on the same question. SEATS 7 / 7 confirmed DOCKET 1 cases pending PRECEDENT 0 binding rulings NEXT RULING 1 quarter away THE JUDGES PHILOSOPHY OF THE BENCH The bench is evenly split. Alignment, not predicted votes. Liberal 3 Centrist 1 Conservative 3 Chief Justice Celeste Carver AGE 48 · LIBERAL Justice Jamie Schmidt AGE 50 · LIBERAL Justice Riley Patel AGE 52 · LIBERAL Justice Thea Castillo AGE 49 · MODERATE-CONSERVATIVE Justice Dana Vasquez AGE 63 · CONSERVATIVE Justice Luis Thatcher AGE 66 · CONSERVATIVE Justice Dwight Abbott AGE 69 · CENTRIST DOCKET 1 pending Injunction 1 Trial 0 Appeal 0 Supreme Court 0 Taxpayers Association v. State of WI your case Surge funding for education · Spending and separation of powers · filed Q2 2027 Open INJUNCTION TRIAL APPEAL SUPREME Next step in 1 quarter YOUR DECISIONS EXECUTIVELawsuit: Taxpayers Association v. State of WI · No. 1 2 quarters left Taxpayers Association challenges “Surge funding for education”, arguing money moved without an appropriation. Filed Q2 2027. 2 separate provisions are at issue and the court can strike some and keep others. Your lawyers need to choose the main line of argument. Why it matters: Textualist judges respond to the statute’s words and delegated authority, purposivists to consequences, precedent-minded judges to earlier rulings, and deferential judges to the legislature and agency expertise. Match the bench. The plain text and delegated authority (1 of 7 judges lean this way; weak here) Purpose, consequences and the public interest (1 of 7 judges lean this way; moderate here) Precedent and analogous rulings (4 of 7 judges lean this way; weak here) Deference to the legislature and agency expertise (1 of 7 judges lean this way; moderate here) NOMINEES Every seat is filled. A nomination appears here when a justice leaves the bench. PRECEDEN",
+      "execText": "AT YOUR DESK The Governor’s Mansion 1 order in force · 1 case before the courts Needs your decision 2 EXECUTIVE Name your Education Director 2 quarters left Education Director is without a confirmed head and run by acting officials. Each nominee needs confirmation by the State Senate. Why it matters: Staff can recommend nominees most likely to be confirmed. Choosing yourself lets you pick loyalists, specialists or bipartisan names, and the Executive desk shows how each would fare. Education Director Mateo Keane R retired general capable · clean record · moderate Chamber outlook 21–12: likely confirmed Nominate Tomas Gallagher R law professor highly capable · ordinary record · strongly conservative Chamber outlook 21–12: likely confirmed Nominate Raul Hart D county administrator highly capable · ethics questions · moderate · bipartisan pick Chamber outlook 13–20: likely rejected Nominate Health Commissioner Imani Tran R think-tank scholar thin résumé · clean record · conservative Chamber outlook 21–12: likely confirmed Nominate Hugo Ortega R law professor thin résumé · ethics questions · strongly conservative Chamber outlook 18–15: likely confirmed Nominate Victor Hart D union organizer capable · ethics questions · moderate · bipartisan pick Chamber outlook 7–26: likely rejected Nominate Transportation Director Casey Jensen R former state official capable · ethics questions · strongly conservative Chamber outlook 21–12: likely confirmed Nominate Joan Foster R big-city deputy mayor highly capable · clean record · strongly conservative Chamber outlook 21–12: likely confirmed Nominate Silas Nguyen D school superintendent highly capable · ethics questions · moderate · bipartisan pick Chamber outlook 9–24: likely rejected Nominate Social Services Director Opal Mbeki R big-cit",
+      "digest": [
+        "You issued an order: Surge funding for education"
+      ]
+    },
+    {
+      "step": 1,
+      "q": 2,
+      "date": "Q3 2027",
+      "cap": 4,
+      "approval": 50,
+      "state": {
+        "u": 3.86,
+        "w": 64.18,
+        "res": 204.62
+      },
+      "orders": [
+        {
+          "id": 1,
+          "nm": "Surge funding for education",
+          "l": "S",
+          "q": 0,
+          "st": "active",
+          "au": 0.26,
+          "bs": "no statute covers this; inherent powers only",
+          "by": 0,
+          "proc": 0
+        }
+      ],
+      "activeOrders": 1,
+      "cases": [
+        {
+          "id": 1,
+          "nm": "Taxpayers Association v. State of WI",
+          "lv": "S",
+          "st": "trial",
+          "res": null,
+          "src": "order",
+          "ord": 1,
+          "q": 1,
+          "due": 4,
+          "sub": "Surge funding for education",
+          "hist": [
+            {
+              "k": "Preliminary injunction",
+              "tier": 0,
+              "vt": {
+                "y": 0,
+                "n": 1
+              }
+            }
+          ]
+        }
+      ],
+      "courtText": "JUDICIAL BRANCH WI SUPREME COURT Judicial record REPORTING PERIOD Q3 2027 Republic · Public record Federal courts Wisconsin courts Courts hear only cases that arise from laws and orders actually enacted. A ruling can strike a single provision and keep the rest standing. STATE BENCH · Q3 2027 7 of 7 seats confirmed. 1 case pending. Rulings bind later cases on the same question. SEATS 7 / 7 confirmed DOCKET 1 cases pending PRECEDENT 0 binding rulings NEXT RULING 2 quarters away THE JUDGES PHILOSOPHY OF THE BENCH The bench is evenly split. Alignment, not predicted votes. Liberal 3 Centrist 1 Conservative 3 Chief Justice Celeste Carver AGE 49 · LIBERAL Justice Jamie Schmidt AGE 51 · LIBERAL Justice Riley Patel AGE 53 · LIBERAL Justice Thea Castillo AGE 50 · MODERATE-CONSERVATIVE Justice Dana Vasquez AGE 64 · CONSERVATIVE Justice Luis Thatcher AGE 67 · CONSERVATIVE Justice Dwight Abbott AGE 70 · CENTRIST DOCKET 1 pending Injunction 0 Trial 1 Appeal 0 Supreme Court 0 Taxpayers Association v. State of WI your case Surge funding for education · Spending and separation of powers · filed Q2 2027 Open INJUNCTION TRIAL APPEAL SUPREME Next step in 2 quarters YOUR DECISIONS EXECUTIVELawsuit: Taxpayers Association v. State of WI · No. 1 by next quarter Taxpayers Association challenges “Surge funding for education”, arguing money moved without an appropriation. Filed Q2 2027. 2 separate provisions are at issue and the court can strike some and keep others. Your lawyers need to choose the main line of argument. Why it matters: Textualist judges respond to the statute’s words and delegated authority, purposivists to consequences, precedent-minded judges to earlier rulings, and deferential judges to the legislature and agency expertise. Match the bench. The plain text and delegated authority (1 of 7 judges lean this way; weak here) Purpose, consequences and the public interest (1 of 7 judges lean this way; moderate here) Precedent and analogous rulings (4 of 7 judges lean this way; weak here) Deference to the legislature and agency expertise (1 of 7 judges lean this way; moderate here) NOMINEES Every seat is filled. A nomination appears here when a justice leaves the bench. PRECED",
+      "execText": "AT YOUR DESK The Governor’s Mansion 1 order in force · 1 case before the courts · FY2028 budget open Needs your decision 3 EXECUTIVE Name your Education Director By next quarter Education Director is without a confirmed head and run by acting officials. Each nominee needs confirmation by the State Senate. Why it matters: Staff can recommend nominees most likely to be confirmed. Choosing yourself lets you pick loyalists, specialists or bipartisan names, and the Executive desk shows how each would fare. Education Director Mateo Keane R retired general capable · clean record · moderate Chamber outlook 21–12: likely confirmed Nominate Tomas Gallagher R law professor highly capable · ordinary record · strongly conservative Chamber outlook 21–12: likely confirmed Nominate Raul Hart D county administrator highly capable · ethics questions · moderate · bipartisan pick Chamber outlook 13–20: likely rejected Nominate Health Commissioner Imani Tran R think-tank scholar thin résumé · clean record · conservative Chamber outlook 21–12: likely confirmed Nominate Hugo Ortega R law professor thin résumé · ethics questions · strongly conservative Chamber outlook 18–15: likely confirmed Nominate Victor Hart D union organizer capable · ethics questions · moderate · bipartisan pick Chamber outlook 7–26: likely rejected Nominate Transportation Director Casey Jensen R former state official capable · ethics questions · strongly conservative Chamber outlook 21–12: likely confirmed Nominate Joan Foster R big-city deputy mayor highly capable · clean record · strongly conservative Chamber outlook 21–12: likely confirmed Nominate Silas Nguyen D school superintendent highly capable · ethics questions · moderate · bipartisan pick Chamber outlook 9–24: likely rejected Nominate Social Services Director",
+      "digest": [
+        "You issued an order: Surge funding for education"
+      ]
+    },
+    {
+      "step": 2,
+      "q": 3,
+      "date": "Q4 2027",
+      "cap": 4,
+      "approval": 48,
+      "state": {
+        "u": 4.04,
+        "w": 64.77,
+        "res": 209.69
+      },
+      "orders": [
+        {
+          "id": 1,
+          "nm": "Surge funding for education",
+          "l": "S",
+          "q": 0,
+          "st": "active",
+          "au": 0.26,
+          "bs": "no statute covers this; inherent powers only",
+          "by": 0,
+          "proc": 0
+        }
+      ],
+      "activeOrders": 1,
+      "cases": [
+        {
+          "id": 1,
+          "nm": "Taxpayers Association v. State of WI",
+          "lv": "S",
+          "st": "trial",
+          "res": null,
+          "src": "order",
+          "ord": 1,
+          "q": 1,
+          "due": 4,
+          "sub": "Surge funding for education",
+          "hist": [
+            {
+              "k": "Preliminary injunction",
+              "tier": 0,
+              "vt": {
+                "y": 0,
+                "n": 1
+              }
+            }
+          ]
+        }
+      ],
+      "courtText": "JUDICIAL BRANCH WI SUPREME COURT Judicial record REPORTING PERIOD Q4 2027 Republic · Public record Federal courts Wisconsin courts Courts hear only cases that arise from laws and orders actually enacted. A ruling can strike a single provision and keep the rest standing. STATE BENCH · Q4 2027 7 of 7 seats confirmed. 1 case pending. Rulings bind later cases on the same question. SEATS 7 / 7 confirmed DOCKET 1 cases pending PRECEDENT 0 binding rulings NEXT RULING 1 quarter away THE JUDGES PHILOSOPHY OF THE BENCH The bench is evenly split. Alignment, not predicted votes. Liberal 3 Centrist 1 Conservative 3 Chief Justice Celeste Carver AGE 49 · LIBERAL Justice Jamie Schmidt AGE 51 · LIBERAL Justice Riley Patel AGE 53 · LIBERAL Justice Thea Castillo AGE 50 · MODERATE-CONSERVATIVE Justice Dana Vasquez AGE 64 · CONSERVATIVE Justice Luis Thatcher AGE 67 · CONSERVATIVE Justice Dwight Abbott AGE 70 · CENTRIST DOCKET 1 pending Injunction 0 Trial 1 Appeal 0 Supreme Court 0 Taxpayers Association v. State of WI your case Surge funding for education · Spending and separation of powers · filed Q2 2027 Open INJUNCTION TRIAL APPEAL SUPREME Next step in 1 quarter · defense: purpose, consequences and the public interest NOMINEES Every seat is filled. A nomination appears here when a justice leaves the bench. PRECEDENT No precedent yet. An appeals or Supreme Court ruling binds later cases on the same question, and the court reads it in every later case it hears. HOW A CASE MOVES THROUGH THE COURTS",
+      "execText": "AT YOUR DESK The Governor’s Mansion 1 order in force · 1 case before the courts · FY2028 budget open Needs your decision 2 EXECUTIVE Budget season: FY2028 2 quarters left Your fiscal-year budget is due. Department heads have submitted requests. The legislature controls the money and members will want something for their districts. Why it matters: Budgets are where priorities become real: each step is about 4% of an area’s spending. Spending more than revenue forces cuts later; asking for nothing leaves programs frozen. Open the budget desk EXECUTIVE · HOUSING Pat Carver proposes a rule: Tenant habitability and anti-retaliation standards 2 quarters left Housing Director Pat Carver (R) wants to finalize: “Tenant habitability and anti-retaliation standards”. It shifts regulation tighter. The Tenants Union and Realtors & Builders have lobbied on both sides. county administrator · has not dealt with you Why it matters: A rule issued through notice-and-comment is more defensible in court than a quick order, but it rests only on authority the legislature has already given. Tenants Union gains, Realtors & Builders loses. Approve as drafted Negotiate a milder version Shelve it ORDERS IN FORCE 1 Surge funding for education BEFORE THE COURT 1 Taxpayers Association v. State of WI AWAITING SIGNATURE 0 Nothing from the chamber. Your cabinet Average performance 62 · 0 acting heads Cabinet departments, their heads and performance DEPARTMENT HEAD PERFORMANCE WATCH ACTION Education Education Director Tomas Gallagher R highly capable 68 adequate · +0.7% education — Replace Health Health Commissioner Imani Tran R inexperienced, clean record 56 adequate — Replace Transportation Transportation Director Joan Foster R highly capable, clean record 63 adequate — Replace Labor and Welfare Social ",
+      "digest": [
+        "Staff nominated 7: 7 confirmed. Your lawyers will argue: purpose, consequences and the public interest.",
+        "You issued an order: Surge funding for education"
+      ]
+    },
+    {
+      "step": 3,
+      "q": 4,
+      "date": "Q1 2028",
+      "cap": 4,
+      "approval": 47,
+      "state": {
+        "u": 3.93,
+        "w": 65.36,
+        "res": 214.99
+      },
+      "orders": [
+        {
+          "id": 1,
+          "nm": "Surge funding for education",
+          "l": "S",
+          "q": 0,
+          "st": "active",
+          "au": 0.26,
+          "bs": "no statute covers this; inherent powers only",
+          "by": 0,
+          "proc": 0
+        }
+      ],
+      "activeOrders": 1,
+      "cases": [
+        {
+          "id": 1,
+          "nm": "Taxpayers Association v. State of WI",
+          "lv": "S",
+          "st": "appeal",
+          "res": null,
+          "src": "order",
+          "ord": 1,
+          "q": 1,
+          "due": 6,
+          "sub": "Surge funding for education",
+          "hist": [
+            {
+              "k": "Preliminary injunction",
+              "tier": 0,
+              "vt": {
+                "y": 0,
+                "n": 1
+              }
+            },
+            {
+              "k": "Trial ruling",
+              "tier": 0,
+              "vt": {
+                "y": 0,
+                "n": 1
+              }
+            }
+          ]
+        }
+      ],
+      "courtText": "JUDICIAL BRANCH WI SUPREME COURT Judicial record REPORTING PERIOD Q1 2028 Republic · Public record Federal courts Wisconsin courts Courts hear only cases that arise from laws and orders actually enacted. A ruling can strike a single provision and keep the rest standing. STATE BENCH · Q1 2028 7 of 7 seats confirmed. 1 case pending. Rulings bind later cases on the same question. SEATS 7 / 7 confirmed DOCKET 1 cases pending PRECEDENT 0 binding rulings NEXT RULING 2 quarters away THE JUDGES PHILOSOPHY OF THE BENCH The bench is evenly split. Alignment, not predicted votes. Liberal 3 Centrist 1 Conservative 3 Chief Justice Celeste Carver AGE 49 · LIBERAL Justice Jamie Schmidt AGE 51 · LIBERAL Justice Riley Patel AGE 53 · LIBERAL Justice Thea Castillo AGE 50 · MODERATE-CONSERVATIVE Justice Dana Vasquez AGE 64 · CONSERVATIVE Justice Luis Thatcher AGE 67 · CONSERVATIVE Justice Dwight Abbott AGE 70 · CENTRIST DOCKET 1 pending Injunction 0 Trial 0 Appeal 1 Supreme Court 0 Taxpayers Association v. State of WI your case Surge funding for education · Spending and separation of powers · filed Q2 2027 Open INJUNCTION TRIAL APPEAL SUPREME Next step in 2 quarters · defense: purpose, consequences and the public interest YOUR DECISIONS EXECUTIVEAppeal: Taxpayers Association v. State of WI · No. 1 2 quarters left Taxpayers Association challenges “Surge funding for education”, arguing money moved without an appropriation. Filed Q2 2027. 2 separate provisions are at issue and the court can strike some and keep others. Your lawyers need to choose the main line of argument. The stakes are higher at this level. Why it matters: Textualist judges respond to the statute’s words and delegated authority, purposivists to consequences, precedent-minded judges to earlier rulings, and deferential judges to the legislature and agency expertise. Match the bench. The plain text and delegated authority (1 of 7 judges lean this way; weak here) Purpose, consequences and the public interest (1 of 7 judges lean this way; moderate here) Precedent and analogous rulings (4 of 7 judges lean this way; weak here) Deference to the legislature and agency expertise (1 of 7 judges lean this way; moderate here) NOM",
+      "execText": "AT YOUR DESK The Governor’s Mansion 1 order in force · 1 case before the courts · FY2028 budget settled Needs your decision 5 EXECUTIVE Budget season: FY2028 By next quarter Your fiscal-year budget is due. Department heads have submitted requests. The legislature controls the money and members will want something for their districts. Why it matters: Budgets are where priorities become real: each step is about 4% of an area’s spending. Spending more than revenue forces cuts later; asking for nothing leaves programs frozen. Open the budget desk EXECUTIVE · HOUSING Pat Carver proposes a rule: Tenant habitability and anti-retaliation standards By next quarter Housing Director Pat Carver (R) wants to finalize: “Tenant habitability and anti-retaliation standards”. It shifts regulation tighter. The Tenants Union and Realtors & Builders have lobbied on both sides. county administrator · has not dealt with you Why it matters: A rule issued through notice-and-comment is more defensible in court than a quick order, but it rests only on authority the legislature has already given. Tenants Union gains, Realtors & Builders loses. Approve as drafted Negotiate a milder version Shelve it EXECUTIVE Appeal: Taxpayers Association v. State of WI · No. 1 2 quarters left Taxpayers Association challenges “Surge funding for education”, arguing money moved without an appropriation. Filed Q2 2027. 2 separate provisions are at issue and the court can strike some and keep others. Your lawyers need to choose the main line of argument. The stakes are higher at this level. Why it matters: Textualist judges respond to the statute’s words and delegated authority, purposivists to consequences, precedent-minded judges to earlier rulings, and deferential judges to the legislature and agency expertise. Matc",
+      "digest": [
+        "You did not answer Noor Delgado of Cedarburg; the letter went unanswered. You let the moment pass on “Celeste Okafor is stuck at Housing Director”. The case sat in the queue.",
+        "Staff nominated 7: 7 confirmed. Your lawyers will argue: purpose, consequences and the public interest.",
+        "You issued an order: Surge funding for education"
+      ]
+    },
+    {
+      "step": 4,
+      "q": 5,
+      "date": "Q2 2028",
+      "cap": 4,
+      "approval": 47,
+      "state": {
+        "u": 4.11,
+        "w": 66.14,
+        "res": 209.34
+      },
+      "orders": [
+        {
+          "id": 1,
+          "nm": "Surge funding for education",
+          "l": "S",
+          "q": 0,
+          "st": "active",
+          "au": 0.26,
+          "bs": "no statute covers this; inherent powers only",
+          "by": 0,
+          "proc": 0
+        }
+      ],
+      "activeOrders": 1,
+      "cases": [
+        {
+          "id": 1,
+          "nm": "Taxpayers Association v. State of WI",
+          "lv": "S",
+          "st": "appeal",
+          "res": null,
+          "src": "order",
+          "ord": 1,
+          "q": 1,
+          "due": 6,
+          "sub": "Surge funding for education",
+          "hist": [
+            {
+              "k": "Preliminary injunction",
+              "tier": 0,
+              "vt": {
+                "y": 0,
+                "n": 1
+              }
+            },
+            {
+              "k": "Trial ruling",
+              "tier": 0,
+              "vt": {
+                "y": 0,
+                "n": 1
+              }
+            }
+          ]
+        }
+      ],
+      "courtText": "JUDICIAL BRANCH WI SUPREME COURT Judicial record REPORTING PERIOD Q2 2028 Republic · Public record Federal courts Wisconsin courts Courts hear only cases that arise from laws and orders actually enacted. A ruling can strike a single provision and keep the rest standing. STATE BENCH · Q2 2028 7 of 7 seats confirmed. 1 case pending. Rulings bind later cases on the same question. SEATS 7 / 7 confirmed DOCKET 1 cases pending PRECEDENT 0 binding rulings NEXT RULING 1 quarter away THE JUDGES PHILOSOPHY OF THE BENCH The bench is evenly split. Alignment, not predicted votes. Liberal 3 Centrist 1 Conservative 3 Chief Justice Celeste Carver AGE 49 · LIBERAL Justice Jamie Schmidt AGE 51 · LIBERAL Justice Riley Patel AGE 53 · LIBERAL Justice Thea Castillo AGE 50 · MODERATE-CONSERVATIVE Justice Dana Vasquez AGE 64 · CONSERVATIVE Justice Luis Thatcher AGE 67 · CONSERVATIVE Justice Dwight Abbott AGE 70 · CENTRIST DOCKET 1 pending Injunction 0 Trial 0 Appeal 1 Supreme Court 0 Taxpayers Association v. State of WI your case Surge funding for education · Spending and separation of powers · filed Q2 2027 Open INJUNCTION TRIAL APPEAL SUPREME Next step in 1 quarter · defense: purpose, consequences and the public interest YOUR DECISIONS EXECUTIVEAppeal: Taxpayers Association v. State of WI · No. 1 by next quarter Taxpayers Association challenges “Surge funding for education”, arguing money moved without an appropriation. Filed Q2 2027. 2 separate provisions are at issue and the court can strike some and keep others. Your lawyers need to choose the main line of argument. The stakes are higher at this level. Why it matters: Textualist judges respond to the statute’s words and delegated authority, purposivists to consequences, precedent-minded judges to earlier rulings, and deferential judges to the legislature and agency expertise. Match the bench. The plain text and delegated authority (1 of 7 judges lean this way; weak here) Purpose, consequences and the public interest (1 of 7 judges lean this way; moderate here) Precedent and analogous rulings (4 of 7 judges lean this way; weak here) Deference to the legislature and agency expertise (1 of 7 judges lean this way; moderate here) NOMIN",
+      "execText": "AT YOUR DESK The Governor’s Mansion 1 order in force · 1 case before the courts · FY2028 budget settled Needs your decision 3 EXECUTIVE Appeal: Taxpayers Association v. State of WI · No. 1 By next quarter Taxpayers Association challenges “Surge funding for education”, arguing money moved without an appropriation. Filed Q2 2027. 2 separate provisions are at issue and the court can strike some and keep others. Your lawyers need to choose the main line of argument. The stakes are higher at this level. Why it matters: Textualist judges respond to the statute’s words and delegated authority, purposivists to consequences, precedent-minded judges to earlier rulings, and deferential judges to the legislature and agency expertise. Match the bench. The plain text and delegated authority (1 of 7 judges lean this way; weak here) Purpose, consequences and the public interest (1 of 7 judges lean this way; moderate here) Precedent and analogous rulings (4 of 7 judges lean this way; weak here) Deference to the legislature and agency expertise (1 of 7 judges lean this way; moderate here) EXECUTIVE · COMMERCE Opal Osei proposes a rule: Small-business licensing overhaul By next quarter Commerce Director Opal Osei (R) wants to finalize: “Small-business licensing overhaul”. It shifts regulation looser. The Chamber of Commerce and Labor Federation have lobbied on both sides. think-tank scholar · has not dealt with you Why it matters: A rule issued through notice-and-comment is more defensible in court than a quick order, but it rests only on authority the legislature has already given. Chamber of Commerce gains, Labor Federation loses. Approve as drafted Negotiate a milder version Shelve it EXECUTIVE The annual address By next quarter It is time for your annual address to the legislature and",
+      "digest": [
+        "You shelved “Tenant habitability and anti-retaliation standards”. You let the moment pass on “Wisconsin Utilities asks for higher rates”. You stayed out of it; the commission decided.",
+        "You did not answer Noor Delgado of Cedarburg; the letter went unanswered. You let the moment pass on “Celeste Okafor is stuck at Housing Director”. The case sat in the queue.",
+        "Staff nominated 7: 7 confirmed. Your lawyers will argue: purpose, consequences and the public interest.",
+        "You issued an order: Surge funding for education"
+      ]
+    },
+    {
+      "step": 5,
+      "q": 6,
+      "date": "Q3 2028",
+      "cap": 4,
+      "approval": 48,
+      "state": {
+        "u": 4.12,
+        "w": 67,
+        "res": 202.47
+      },
+      "orders": [
+        {
+          "id": 1,
+          "nm": "Surge funding for education",
+          "l": "S",
+          "q": 0,
+          "st": "active",
+          "au": 0.26,
+          "bs": "no statute covers this; inherent powers only",
+          "by": 0,
+          "proc": 0
+        },
+        {
+          "id": 2,
+          "nm": "Fast-track permits for construction and housing",
+          "l": "F",
+          "q": 6,
+          "st": "active",
+          "au": 0.41,
+          "bs": "no statute covers this; inherent powers only",
+          "by": 1569,
+          "proc": 1
+        }
+      ],
+      "activeOrders": 2,
+      "cases": [
+        {
+          "id": 1,
+          "nm": "Taxpayers Association v. State of WI",
+          "lv": "S",
+          "st": "sc",
+          "res": null,
+          "src": "order",
+          "ord": 1,
+          "q": 1,
+          "due": 9,
+          "sub": "Surge funding for education",
+          "hist": [
+            {
+              "k": "Preliminary injunction",
+              "tier": 0,
+              "vt": {
+                "y": 0,
+                "n": 1
+              }
+            },
+            {
+              "k": "Trial ruling",
+              "tier": 0,
+              "vt": {
+                "y": 0,
+                "n": 1
+              }
+            },
+            {
+              "k": "Appeals ruling",
+              "tier": 1,
+              "vt": {
+                "y": 2,
+                "n": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "nm": "Chamber of Commerce v. United States",
+          "lv": "F",
+          "st": "inj",
+          "res": null,
+          "src": "law",
+          "ord": null,
+          "q": 6,
+          "due": 7,
+          "sub": "Taxpayer Relief Act",
+          "hist": []
+        }
+      ],
+      "courtText": "JUDICIAL BRANCH WI SUPREME COURT Judicial record REPORTING PERIOD Q3 2028 Republic · Public record Federal courts Wisconsin courts Courts hear only cases that arise from laws and orders actually enacted. A ruling can strike a single provision and keep the rest standing. STATE BENCH · Q3 2028 7 of 7 seats confirmed. 1 case pending. Rulings bind later cases on the same question. SEATS 7 / 7 confirmed DOCKET 1 cases pending PRECEDENT 1 binding rulings NEXT RULING 3 quarters away THE JUDGES PHILOSOPHY OF THE BENCH The bench is evenly split. Alignment, not predicted votes. Liberal 3 Centrist 1 Conservative 3 Chief Justice Celeste Carver AGE 50 · LIBERAL Justice Jamie Schmidt AGE 52 · LIBERAL Justice Riley Patel AGE 54 · LIBERAL Justice Thea Castillo AGE 51 · MODERATE-CONSERVATIVE Justice Dana Vasquez AGE 65 · CONSERVATIVE Justice Luis Thatcher AGE 68 · CONSERVATIVE Justice Dwight Abbott AGE 71 · CENTRIST DOCKET 1 pending Injunction 0 Trial 0 Appeal 0 Supreme Court 1 Taxpayers Association v. State of WI your case Surge funding for education · Spending and separation of powers · filed Q2 2027 Open INJUNCTION TRIAL APPEAL SUPREME Next step in 3 quarters · defense: deference to the legislature and agency expertise YOUR DECISIONS EXECUTIVEAppeal: Taxpayers Association v. State of WI · No. 1 2 quarters left Taxpayers Association challenges “Surge funding for education”, arguing money moved without an appropriation. Filed Q2 2027. 2 separate provisions are at issue and the court can strike some and keep others. Your lawyers need to choose the main line of argument. The stakes are higher at this level. Why it matters: Textualist judges respond to the statute’s words and delegated authority, purposivists to consequences, precedent-minded judges to earlier rulings, and deferential judges to the legislature and agency expertise. Match the bench. The plain text and delegated authority (1 of 7 judges lean this way; weak here) Purpose, consequences and the public interest (1 of 7 judges lean this way; moderate here) Precedent and analogous rulings (4 of 7 judges lean this way; weak here) Deference to the legislature and agency expertise (1 of 7 judges lean this way; strong here) N",
+      "execText": "AT YOUR DESK The Governor’s Mansion 1 order in force · 2 cases before the courts · FY2029 budget open Needs your decision 3 EXECUTIVE Appeal: Taxpayers Association v. State of WI · No. 1 2 quarters left Taxpayers Association challenges “Surge funding for education”, arguing money moved without an appropriation. Filed Q2 2027. 2 separate provisions are at issue and the court can strike some and keep others. Your lawyers need to choose the main line of argument. The stakes are higher at this level. Why it matters: Textualist judges respond to the statute’s words and delegated authority, purposivists to consequences, precedent-minded judges to earlier rulings, and deferential judges to the legislature and agency expertise. Match the bench. The plain text and delegated authority (1 of 7 judges lean this way; weak here) Purpose, consequences and the public interest (1 of 7 judges lean this way; moderate here) Precedent and analogous rulings (4 of 7 judges lean this way; weak here) Deference to the legislature and agency expertise (1 of 7 judges lean this way; strong here) EXECUTIVE · TRANSPORTATION Joan Foster proposes a rule: Domestic-content and safety rule for contractors 2 quarters left Transportation Director Joan Foster (R) wants to finalize: “Domestic-content and safety rule for contractors”. It shifts regulation tighter. The Labor Federation and Chamber of Commerce have lobbied on both sides. big-city deputy mayor · has not dealt with you Why it matters: A rule issued through notice-and-comment is more defensible in court than a quick order, but it rests only on authority the legislature has already given. Labor Federation gains, Chamber of Commerce loses. Approve as drafted Negotiate a milder version Shelve it EXECUTIVE Budget season: FY2029 3 quarters left Your fis",
+      "digest": [
+        "You shelved “Small-business licensing overhaul”. You gave a general report and set no priority.",
+        "Federal law enacted: Taxpayer Relief Act",
+        "You shelved “Tenant habitability and anti-retaliation standards”. You let the moment pass on “Wisconsin Utilities asks for higher rates”. You stayed out of it; the commission decided.",
+        "You did not answer Noor Delgado of Cedarburg; the letter went unanswered. You let the moment pass on “Celeste Okafor is stuck at Housing Director”. The case sat in the queue."
+      ]
+    },
+    {
+      "step": 6,
+      "q": 7,
+      "date": "Q4 2028",
+      "cap": 4,
+      "approval": 46,
+      "state": {
+        "u": 4.11,
+        "w": 67.88,
+        "res": 214.34
+      },
+      "orders": [
+        {
+          "id": 1,
+          "nm": "Surge funding for education",
+          "l": "S",
+          "q": 0,
+          "st": "active",
+          "au": 0.26,
+          "bs": "no statute covers this; inherent powers only",
+          "by": 0,
+          "proc": 0
+        },
+        {
+          "id": 2,
+          "nm": "Fast-track permits for construction and housing",
+          "l": "F",
+          "q": 6,
+          "st": "active",
+          "au": 0.41,
+          "bs": "no statute covers this; inherent powers only",
+          "by": 1569,
+          "proc": 1
+        }
+      ],
+      "activeOrders": 2,
+      "cases": [
+        {
+          "id": 1,
+          "nm": "Taxpayers Association v. State of WI",
+          "lv": "S",
+          "st": "sc",
+          "res": null,
+          "src": "order",
+          "ord": 1,
+          "q": 1,
+          "due": 9,
+          "sub": "Surge funding for education",
+          "hist": [
+            {
+              "k": "Preliminary injunction",
+              "tier": 0,
+              "vt": {
+                "y": 0,
+                "n": 1
+              }
+            },
+            {
+              "k": "Trial ruling",
+              "tier": 0,
+              "vt": {
+                "y": 0,
+                "n": 1
+              }
+            },
+            {
+              "k": "Appeals ruling",
+              "tier": 1,
+              "vt": {
+                "y": 2,
+                "n": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "nm": "Chamber of Commerce v. United States",
+          "lv": "F",
+          "st": "trial",
+          "res": null,
+          "src": "law",
+          "ord": null,
+          "q": 6,
+          "due": 9,
+          "sub": "Taxpayer Relief Act",
+          "hist": [
+            {
+              "k": "Preliminary injunction",
+              "tier": 0,
+              "vt": {
+                "y": 0,
+                "n": 1
+              }
+            }
+          ]
+        }
+      ],
+      "courtText": "JUDICIAL BRANCH WI SUPREME COURT Judicial record REPORTING PERIOD Q4 2028 Republic · Public record Federal courts Wisconsin courts Courts hear only cases that arise from laws and orders actually enacted. A ruling can strike a single provision and keep the rest standing. STATE BENCH · Q4 2028 6 of 7 seats confirmed, 1 vacant. 1 case pending. Rulings bind later cases on the same question. SEATS 6 / 7 confirmed DOCKET 1 cases pending PRECEDENT 1 binding rulings NEXT RULING 2 quarters away THE JUDGES PHILOSOPHY OF THE BENCH A vacancy leaves 3 liberals, 0 centrists, 3 conservatives. The bench is evenly split. Alignment, not predicted votes. Liberal 3 Centrist 0 Conservative 3 Chief Justice Celeste Carver AGE 50 · LIBERAL Justice Jamie Schmidt AGE 52 · LIBERAL Justice Riley Patel AGE 54 · LIBERAL Justice Thea Castillo AGE 51 · MODERATE-CONSERVATIVE Justice Dana Vasquez AGE 65 · CONSERVATIVE Justice Luis Thatcher AGE 68 · CONSERVATIVE Vacant awaiting a nominee DOCKET 1 pending · 1 seat vacant Injunction 0 Trial 0 Appeal 0 Supreme Court 1 Taxpayers Association v. State of WI your case Surge funding for education · Spending and separation of powers · filed Q2 2027 Open INJUNCTION TRIAL APPEAL SUPREME Next step in 2 quarters · defense: deference to the legislature and agency expertise YOUR DECISIONS EXECUTIVEAppeal: Taxpayers Association v. State of WI · No. 1 by next quarter Taxpayers Association challenges “Surge funding for education”, arguing money moved without an appropriation. Filed Q2 2027. 2 separate provisions are at issue and the court can strike some and keep others. Your lawyers need to choose the main line of argument. The stakes are higher at this level. Why it matters: Textualist judges respond to the statute’s words and delegated authority, purposivists to consequences, precedent-minded judges to earlier rulings, and deferential judges to the legislature and agency expertise. Match the bench. The plain text and delegated authority (1 of 7 judges lean this way; weak here) Purpose, consequences and the public interest (1 of 7 judges lean this way; moderate here) Precedent and analogous rulings (4 of 7 judges lean this way; weak here) Deference to the legisl",
+      "execText": "AT YOUR DESK The Governor’s Mansion 1 order in force · 2 cases before the courts · FY2029 budget open Needs your decision 3 EXECUTIVE Appeal: Taxpayers Association v. State of WI · No. 1 By next quarter Taxpayers Association challenges “Surge funding for education”, arguing money moved without an appropriation. Filed Q2 2027. 2 separate provisions are at issue and the court can strike some and keep others. Your lawyers need to choose the main line of argument. The stakes are higher at this level. Why it matters: Textualist judges respond to the statute’s words and delegated authority, purposivists to consequences, precedent-minded judges to earlier rulings, and deferential judges to the legislature and agency expertise. Match the bench. The plain text and delegated authority (1 of 7 judges lean this way; weak here) Purpose, consequences and the public interest (1 of 7 judges lean this way; moderate here) Precedent and analogous rulings (4 of 7 judges lean this way; weak here) Deference to the legislature and agency expertise (1 of 7 judges lean this way; strong here) EXECUTIVE · TRANSPORTATION Joan Foster proposes a rule: Domestic-content and safety rule for contractors By next quarter Transportation Director Joan Foster (R) wants to finalize: “Domestic-content and safety rule for contractors”. It shifts regulation tighter. The Labor Federation and Chamber of Commerce have lobbied on both sides. big-city deputy mayor · has not dealt with you Why it matters: A rule issued through notice-and-comment is more defensible in court than a quick order, but it rests only on authority the legislature has already given. Labor Federation gains, Chamber of Commerce loses. Approve as drafted Negotiate a milder version Shelve it EXECUTIVE Budget season: FY2029 2 quarters left Your fis",
+      "digest": [
+        "You never answered; they noticed. You did not answer Jamie Patel of Pineville; the letter went unanswered.",
+        "Federal law enacted: Minimum Wage Act",
+        "You shelved “Small-business licensing overhaul”. You gave a general report and set no priority.",
+        "Federal law enacted: Taxpayer Relief Act"
+      ]
+    },
+    {
+      "step": 7,
+      "q": 8,
+      "date": "Q1 2029",
+      "cap": 4,
+      "approval": 46,
+      "state": {
+        "u": 4.09,
+        "w": 68.79,
+        "res": 215.85
+      },
+      "orders": [
+        {
+          "id": 1,
+          "nm": "Surge funding for education",
+          "l": "S",
+          "q": 0,
+          "st": "expired",
+          "au": 0.26,
+          "bs": "no statute covers this; inherent powers only",
+          "by": 0,
+          "proc": 0
+        },
+        {
+          "id": 2,
+          "nm": "Fast-track permits for construction and housing",
+          "l": "F",
+          "q": 6,
+          "st": "active",
+          "au": 0.41,
+          "bs": "no statute covers this; inherent powers only",
+          "by": 1569,
+          "proc": 1
+        }
+      ],
+      "activeOrders": 1,
+      "cases": [
+        {
+          "id": 1,
+          "nm": "Taxpayers Association v. State of WI",
+          "lv": "S",
+          "st": "closed",
+          "res": "moot",
+          "src": "order",
+          "ord": 1,
+          "q": 1,
+          "due": 9,
+          "sub": "Surge funding for education",
+          "hist": [
+            {
+              "k": "Preliminary injunction",
+              "tier": 0,
+              "vt": {
+                "y": 0,
+                "n": 1
+              }
+            },
+            {
+              "k": "Trial ruling",
+              "tier": 0,
+              "vt": {
+                "y": 0,
+                "n": 1
+              }
+            },
+            {
+              "k": "Appeals ruling",
+              "tier": 1,
+              "vt": {
+                "y": 2,
+                "n": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "nm": "Chamber of Commerce v. United States",
+          "lv": "F",
+          "st": "trial",
+          "res": null,
+          "src": "law",
+          "ord": null,
+          "q": 6,
+          "due": 9,
+          "sub": "Taxpayer Relief Act",
+          "hist": [
+            {
+              "k": "Preliminary injunction",
+              "tier": 0,
+              "vt": {
+                "y": 0,
+                "n": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "nm": "Tenants Union v. United States",
+          "lv": "F",
+          "st": "inj",
+          "res": null,
+          "src": "order",
+          "ord": 2,
+          "q": 8,
+          "due": 9,
+          "sub": "Fast-track permits for construction and housing",
+          "hist": []
+        }
+      ],
+      "courtText": "JUDICIAL BRANCH WI SUPREME COURT Judicial record REPORTING PERIOD Q1 2029 Republic · Public record Federal courts Wisconsin courts Courts hear only cases that arise from laws and orders actually enacted. A ruling can strike a single provision and keep the rest standing. STATE BENCH · Q1 2029 6 of 7 seats confirmed, 1 vacant. Nothing is pending. Rulings bind later cases on the same question. SEATS 6 / 7 confirmed DOCKET 0 cases pending PRECEDENT 1 binding rulings NEXT RULING — scheduled THE JUDGES PHILOSOPHY OF THE BENCH A vacancy leaves 3 liberals, 0 centrists, 3 conservatives. The bench is evenly split. Alignment, not predicted votes. Liberal 3 Centrist 0 Conservative 3 Chief Justice Celeste Carver AGE 50 · LIBERAL Justice Jamie Schmidt AGE 52 · LIBERAL Justice Riley Patel AGE 54 · LIBERAL Justice Thea Castillo AGE 51 · MODERATE-CONSERVATIVE Justice Dana Vasquez AGE 65 · CONSERVATIVE Justice Luis Thatcher AGE 68 · CONSERVATIVE Vacant nomination pending DOCKET 0 pending · 1 seat vacant Injunction 0 Trial 0 Appeal 0 Supreme Court 0 No cases pending. Lawsuits follow controversial laws and orders, usually within a few quarters of enactment. RECENT DECISIONS Taxpayers Association v. State of WI your case Surge funding for education · Spending and separation of powers · filed Q2 2027 Open INJUNCTION TRIAL APPEAL SUPREME Closed: moot by 2–1 · defense: deference to the legislature and agency expertise YOUR DECISIONS EXECUTIVEA vacancy on the WI Supreme Court 2 quarters left You may name a new justice. Joan Larsen (appeals-court judge; centrist, purposivist, age 51; ethics questions) · Jordan Dunn (state supreme court justice; moderate-conservative, purposivist, age 59; spotless record) · Elena Sutter (appeals-court judge; centrist, textualist, age 49; ethics questions). Current bench balance: 3 liberals, 0 centrists, 3 conservatives. Why it matters: A justice serves for decades and shapes every ruling. The State Senate has 33 members and 17 votes confirm; the bench is evenly split, and a nominee far from the Senate’s middle may fail. Nominate Joan Larsen Nominate Jordan Dunn Nominate Elena Sutter Take my staff’s pick PRECEDENT Spending and separation of powers 0 upheld",
+      "execText": "AT YOUR DESK The Governor’s Mansion 0 orders in force · 2 cases before the courts · FY2029 budget settled Needs your decision 5 EXECUTIVE Budget season: FY2029 By next quarter Your fiscal-year budget is due. Department heads have submitted requests. The legislature controls the money and members will want something for their districts. Why it matters: Budgets are where priorities become real: each step is about 4% of an area’s spending. Spending more than revenue forces cuts later; asking for nothing leaves programs frozen. Open the budget desk EXECUTIVE A vacancy on the WI Supreme Court 2 quarters left You may name a new justice. Joan Larsen (appeals-court judge; centrist, purposivist, age 51; ethics questions) · Jordan Dunn (state supreme court justice; moderate-conservative, purposivist, age 59; spotless record) · Elena Sutter (appeals-court judge; centrist, textualist, age 49; ethics questions). Current bench balance: 3 liberals, 0 centrists, 3 conservatives. Why it matters: A justice serves for decades and shapes every ruling. The State Senate has 33 members and 17 votes confirm; the bench is evenly split, and a nominee far from the Senate’s middle may fail. Nominate Joan Larsen Nominate Jordan Dunn Nominate Elena Sutter Take my staff’s pick EXECUTIVE · HOUSING Pat Carver proposes a rule: Tenant habitability and anti-retaliation standards 2 quarters left Housing Director Pat Carver (R) wants to finalize: “Tenant habitability and anti-retaliation standards”. It shifts regulation tighter. The Tenants Union and Realtors & Builders have lobbied on both sides. county administrator · has not dealt with you Why it matters: A rule issued through notice-and-comment is more defensible in court than a quick order, but it rests only on authority the legislature has already giv",
+      "digest": [
+        "You did not answer Quinn Banks of Riverford; the letter went unanswered. You shelved “Domestic-content and safety rule for contractors”.",
+        "Federal law enacted: Jobs Competitiveness Act",
+        "You never answered; they noticed. You did not answer Jamie Patel of Pineville; the letter went unanswered.",
+        "Federal law enacted: Minimum Wage Act"
+      ]
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "shots/j3-09-orders-panel.jpg",
+    "shots/j3-10-order-signed.jpg",
+    "shots/j3-12-orders-after-3q.jpg",
+    "shots/j3-11-state-court-ruling.jpg",
+    "shots/j3-13-orders-final.jpg"
+  ],
+  "start": {
+    "q": 0,
+    "date": "Q1 2027",
+    "cap": 4,
+    "approval": 50,
+    "state": {
+      "u": 4,
+      "w": 62.96,
+      "res": 190.99
+    },
+    "orders": [],
+    "activeOrders": 0,
+    "cases": [],
+    "digest": []
+  },
+  "foldFound": 1,
+  "ordersPanelText": "AT YOUR DESK The Governor’s Mansion 0 orders in force · 0 cases before the courts Nothing is waiting Department heads bring matters to you when they need a decision. Use the quarter on the levers. ORDERS IN FORCE 0 No order in force. BEFORE THE COURT 0 No case pending. AWAITING SIGNATURE 0 Nothing from the chamber. Your cabinet Average performance 62 · 0 acting heads Cabinet departments, their heads and performance DEPARTMENT HEAD PERFORMANCE WATCH ACTION Education Education Director Hannah Gomez D capable 62 adequate — Replace Health Health Commissioner Victor Bennett D inexperienced, clean record 62 adequate — Replace Transportation Transportation Director Tamika Espinoza D capable 62 adequate — Replace Labor and Welfare Social Services Director Tomas Zimmer D capable 62 adequate — Replace Housing Housing Director Riley Cole D inexperienced 62 adequate Ethics questions Replace Commerce Commerce Director Gus Larsen D inexperienced 62 adequate Ethics questions Replace Justice Attorney General Calvin Kowalski D capable, clean record 62 adequate — Replace You have not dealt with these officials yet; their standing with you appears here once you do. Levers of office Legislative program 0 requests in the legislature · 0 bills awaiting signature Budget No budget is open this quarter Executive orders 4 slots left · each order costs 1 An order is only as strong as the law behind it. Statutes, an emergency declaration and a proper rulemaking all raise legal authority; past rulings can lower it. Surge funding for… education healthcare infrastructure welfare housing Surge funding for education add about $201M a year for education; cut about $201M a year for healthcare Legal authority 26%: no statute covers this; inherent powers only. Sign (1 slot) Fast-track permits for construct",
+  "orderCards": [
+    "Surge funding for… education healthcare infrastructure welfare housing Surge funding for education add about $201M a year for education; cut about $201M a year for healthcare Legal authority 26%: no statute covers this; inherent powers only. Sign (1 slot)",
+    "Fast-track permits for construction and housing loosen business regulation by 1.0 pts Legal authority 41%: no statute covers this; inherent powers only; issued through notice and comment. Sign (1 slot)",
+    "Tighten safety and consumer-protection standards tighten business regulation by 1.0 pts Legal authority 41%: no statute covers this; inherent powers only; issued through notice and comment. Sign (1 slot)",
+    "Raise the wage floor for government contractors require government contractors to pay at least $0.75 an hour above the minimum wage (covers about 1.3% of workers, those on public contracts) Legal authority 26%: no statute covers this; inherent powers only. Sign (1 slot)"
+  ],
+  "courtShot": true,
+  "end": {
+    "q": 8,
+    "date": "Q1 2029",
+    "cap": 4,
+    "approval": 46,
+    "state": {
+      "u": 4.09,
+      "w": 68.79,
+      "res": 215.85
+    },
+    "orders": [
+      {
+        "id": 1,
+        "nm": "Surge funding for education",
+        "l": "S",
+        "q": 0,
+        "st": "expired",
+        "au": 0.26,
+        "bs": "no statute covers this; inherent powers only",
+        "by": 0,
+        "proc": 0
+      },
+      {
+        "id": 2,
+        "nm": "Fast-track permits for construction and housing",
+        "l": "F",
+        "q": 6,
+        "st": "active",
+        "au": 0.41,
+        "bs": "no statute covers this; inherent powers only",
+        "by": 1569,
+        "proc": 1
+      }
+    ],
+    "activeOrders": 1,
+    "cases": [
+      {
+        "id": 1,
+        "nm": "Taxpayers Association v. State of WI",
+        "lv": "S",
+        "st": "closed",
+        "res": "moot",
+        "src": "order",
+        "ord": 1,
+        "q": 1,
+        "due": 9,
+        "sub": "Surge funding for education",
+        "hist": [
+          {
+            "k": "Preliminary injunction",
+            "tier": 0,
+            "vt": {
+              "y": 0,
+              "n": 1
+            }
+          },
+          {
+            "k": "Trial ruling",
+            "tier": 0,
+            "vt": {
+              "y": 0,
+              "n": 1
+            }
+          },
+          {
+            "k": "Appeals ruling",
+            "tier": 1,
+            "vt": {
+              "y": 2,
+              "n": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "nm": "Chamber of Commerce v. United States",
+        "lv": "F",
+        "st": "trial",
+        "res": null,
+        "src": "law",
+        "ord": null,
+        "q": 6,
+        "due": 9,
+        "sub": "Taxpayer Relief Act",
+        "hist": [
+          {
+            "k": "Preliminary injunction",
+            "tier": 0,
+            "vt": {
+              "y": 0,
+              "n": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "nm": "Tenants Union v. United States",
+        "lv": "F",
+        "st": "inj",
+        "res": null,
+        "src": "order",
+        "ord": 2,
+        "q": 8,
+        "due": 9,
+        "sub": "Fast-track permits for construction and housing",
+        "hist": []
+      }
+    ],
+    "digest": [
+      "You did not answer Quinn Banks of Riverford; the letter went unanswered. You shelved “Domestic-content and safety rule for contractors”.",
+      "Federal law enacted: Jobs Competitiveness Act",
+      "You never answered; they noticed. You did not answer Jamie Patel of Pineville; the letter went unanswered.",
+      "Federal law enacted: Minimum Wage Act"
+    ]
+  },
+  "endedAt": "2026-12-18T18:27:33.950Z"
+}
