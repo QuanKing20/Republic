@@ -370,6 +370,15 @@
       "remote": "5c5bf12da56bb711fc54dfdaab5df12ba1a4f21d",
       "note": "First checkpoint: protected production restored to exact #329 (src tree d3a92a4..., provenance 4 failures reproduced on #343 then 19/19 pass), CH49 evidence unchanged, C/CT/P isolated candidate builds + route-aware persistence scaffolded over #329, preregistration and containment checks committed. Next: candidate evidence runs.",
       "dirty": []
+    },
+    {
+      "at": "2026-12-18T13:00:47.062Z",
+      "branch": "freebuff/chamber-determinism-containment-1218",
+      "head": "8caa1c5a89c0986296bff6136aa3ce01daa6cb9a",
+      "owner": "fb2-chamber-determinism-containment-1218",
+      "remote": "698db327ce530e51f69c6409794761482c1df243",
+      "note": "CH60 evidence complete: CT qualified for explicit opt-in QA desktop candidate; direct/resume/desktop/gates/controls/bridge pass; performance target not met and documented; draft PR next.",
+      "dirty": []
     }
   ]
 }
