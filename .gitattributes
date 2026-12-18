@@ -1,2 +1,72 @@
 *.cmd text eol=crlf
 *.bat text eol=crlf
+*.patch -text
+
+# Byte-exact pinned Chamber lane transfers (LF preserved on checkout)
+tools/qa/comparison-v5/chamber01.css -text
+tools/qa/comparison-v5/chamber-art.css -text
+tools/qa/comparison-v5/chamber-art.js -text
+
+# Byte-exact V6 lane transfers (LF preserved on checkout)
+tools/qa/comparison-v6/chamber01.css -text
+tools/qa/comparison-v6/chamber-art.css -text
+tools/qa/comparison-v6/chamber-art.js -text
+tools/qa/comparison-v6/people-courts.css -text
+tools/qa/comparison-v6/stories-laws.css -text
+tools/qa/comparison-v6/chamber-institutional.css -text
+tools/qa/comparison-v6/chamber-institutional.js -text
+
+# Byte-exact V7 source transfers (LF preserved on Windows and Linux checkouts)
+src/lg-paper.css -text
+src/ui.js -text
+src/screens.js -text
+src/ui3.css -text
+src/ui4.css -text
+src/menu.js -text
+index.html -text
+# Byte-exact CH19 national screen transfers (LF preserved on Windows and Linux checkouts)
+src/natview.js -text
+src/natview.css -text
+# V8.1 comparison tooling text transfers (LF preserved for pinned blob checks on Windows and Linux)
+tools/qa/comparison-v8_1/*.css -text
+tools/qa/comparison-v8_1/*.js -text
+tools/qa/comparison-v8_1/*.cjs -text
+tools/qa/comparison-v8_1/*.html -text
+tools/qa/comparison-v8_1/*.py -text
+tools/qa/comparison-v8_1/*.json -text
+# V8.2 comparison tooling text transfers (LF preserved for pinned blob checks on Windows and Linux)
+tools/qa/comparison-v8_2/*.css -text
+tools/qa/comparison-v8_2/*.js -text
+tools/qa/comparison-v8_2/*.cjs -text
+tools/qa/comparison-v8_2/*.html -text
+tools/qa/comparison-v8_2/*.py -text
+tools/qa/comparison-v8_2/*.json -text
+tools/qa/ch37/*.cjs -text
+tools/qa/ch37/*.js -text
+# V8.3 CH43 comparison tooling and CH43 QA scripts (LF preserved for pinned blob checks)
+tools/qa/comparison-v8_3/*.css -text
+tools/qa/comparison-v8_3/*.js -text
+tools/qa/comparison-v8_3/*.cjs -text
+tools/qa/comparison-v8_3/*.html -text
+tools/qa/comparison-v8_3/*.py -text
+tools/qa/comparison-v8_3/*.json -text
+tools/qa/ch43/*.cjs -text
+tools/qa/ch43/*.js -text
+# V8.4 CH47 comparison tooling and QA scripts (LF preserved for pinned blob checks)
+tools/qa/comparison-v8_4/*.css -text
+tools/qa/comparison-v8_4/*.js -text
+tools/qa/comparison-v8_4/*.cjs -text
+tools/qa/comparison-v8_4/*.html -text
+tools/qa/comparison-v8_4/*.py -text
+tools/qa/comparison-v8_4/*.json -text
+tools/qa/ch47/*.cjs -text
+tools/qa/ch47/*.js -text
+# V8.4.1 CH51 comparison tooling and QA scripts (LF preserved for pinned blob checks)
+tools/qa/comparison-v8_4_1/*.css -text
+tools/qa/comparison-v8_4_1/*.js -text
+tools/qa/comparison-v8_4_1/*.cjs -text
+tools/qa/comparison-v8_4_1/*.html -text
+tools/qa/comparison-v8_4_1/*.py -text
+tools/qa/comparison-v8_4_1/*.json -text
+tools/qa/ch51/*.cjs -text
+tools/qa/ch51/*.js -text

@@ -1,0 +1,55 @@
+{
+  "revision": "b569785e8096b7ad1dc9b8a77d4eb2bfbdb75747",
+  "browser": "159.0.8154.6",
+  "accepted": true,
+  "cases": [
+    {
+      "state": "CA",
+      "seed": 12,
+      "mode": 0,
+      "status": "legislative-slice-reached",
+      "ms": 53910,
+      "agreements": 4
+    },
+    {
+      "state": "CA",
+      "seed": 12,
+      "mode": 1,
+      "status": "legislative-slice-reached",
+      "ms": 56076,
+      "agreements": 4
+    },
+    {
+      "state": "CA",
+      "seed": 12,
+      "mode": 2,
+      "status": "legislative-slice-reached",
+      "ms": 48892,
+      "agreements": 4
+    },
+    {
+      "state": "OH",
+      "seed": 8,
+      "mode": 0,
+      "status": "legislative-slice-reached",
+      "ms": 47338,
+      "agreements": 1
+    },
+    {
+      "state": "OH",
+      "seed": 8,
+      "mode": 1,
+      "status": "legislative-slice-reached",
+      "ms": 60039,
+      "agreements": 1
+    },
+    {
+      "state": "OH",
+      "seed": 8,
+      "mode": 2,
+      "status": "legislative-slice-reached",
+      "ms": 64090,
+      "agreements": 1
+    }
+  ]
+}

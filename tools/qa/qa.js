@@ -4,56 +4,97 @@
 //   node tools/qa/qa.js quick      ~30 s   static checks, 8 short careers, determinism, migrations      (pull requests)
 //   node tools/qa/qa.js full       ~5 min  every strategy x 6 states, 40 quarters, GUI sweep, fuzz/soak   (before merging a milestone)
 //   node tools/qa/qa.js long       hours   40-year careers, 50-year idle worlds, GUI at all sizes        (nightly / manual)
-// Other commands: repro, reload, profile, static, determinism, checks, gui, report. Options: --jobs=N --out=DIR --quarters=N --seeds=N --strategies=a,b --fail-on=high|medium|never --gui --tools --no-gui
+// Other commands: repro, reload, advise, longcareer, hybrid, profile, static, determinism, checks, gui, report. Options: --jobs=N --out=DIR --quarters=N --seeds=N --strategies=a,b --fail-on=high|medium|never --gui --tools --no-gui
 const fs = require("node:fs"), path = require("node:path"), os = require("node:os"), cp = require("node:child_process");
 const ROOT = path.resolve(__dirname, "../.."), R = require("./report"), { runPool } = require("./pool");
 const PF = require("./lab/perf"), P = require("./lab/provenance"), H = require("./lab/history"), RES = require("./lab/resources"), { JobStore } = require("./lab/jobstore");
-const FN = require("./lab/funnel"), PR = require("./lab/props"), WT = require("./lab/witness");
+const FN = require("./lab/funnel"), PR = require("./lab/props"), WT = require("./lab/witness"), SH = require("./lab/shards");
+const DIST = require("./lab/distributed-careers");
 const D = require("./diag"), { staticChecks } = require("./diag/static"), { aggregate } = require("./play/aggregate"), { STRATEGIES } = require("./play/strategies");
+const { plan } = require("./lab/case-plan");
 
 const args = process.argv.slice(2), cmd = args.find(a => !a.startsWith("--")) || "quick";
 const opt = Object.fromEntries(args.filter(a => a.startsWith("--")).map(a => { const [k, v] = a.slice(2).split("="); return [k, v === undefined ? true : v]; }));
 const commit = (() => { try { return cp.execSync("git rev-parse --short HEAD", { cwd: ROOT, encoding: "utf8" }).trim(); } catch (e) { return "unknown"; } })();
 const known = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, "known-issues.json"), "utf8")).issues; } catch (e) { return []; } })();
-const MATRIX = [["OH", "D"], ["TX", "R"], ["NE", "D"], ["CA", "R"], ["VT", "D"], ["FL", "R"], ["NH", "R"], ["WA", "D"], ["KY", "R"], ["NY", "D"]];
 const NATURAL = Object.keys(STRATEGIES).filter(k => !STRATEGIES[k].controlled), CONTROLLED = Object.keys(STRATEGIES).filter(k => STRATEGIES[k].controlled);
-
-function plan(mode) {
-  const sd0 = +opt["seed-base"] || 101, Q = +opt.quarters, S = opt.strategies ? opt.strategies.split(",") : null, jobs = [];
-  const add = (strategy, [st, pt], sd, quarters, extra) => jobs.push({ type: "play", spec: { strategy, st, pt, sd, quarters, every: 4, heavyEvery: extra && extra.heavyEvery || 12, ...(extra || {}) } });
-  if (mode === "quick") {
-    const q = Q || 12; for (const s of S || ["legislator", "climber", "grassroots", "chaos", "governor", "president", "congress", "comeback", "statesman"]) add(s, MATRIX[jobs.length % 2 ? 1 : 0], sd0 + jobs.length, q, { heavyEvery: 12 });
-    jobs.push({ type: "determinism", spec: { strategy: "legislator", st: "OH", pt: "D", sd: 3, quarters: 10 } }, { type: "migrations", spec: { st: "OH", pt: "D", sd: 4 } });
-  } else if (mode === "full") {
-    const q = Q || 40, n = +opt.seeds || 6; for (const s of S || Object.keys(STRATEGIES)) for (let i = 0, nn = s === "planner" ? Math.min(n, 2) : n; i < nn; i++) add(s, MATRIX[i % MATRIX.length], sd0 + i * 13 + s.length, q, { heavyEvery: 20 });
-    for (let i = 0; i < 3; i++) jobs.push({ type: "determinism", spec: { strategy: ["legislator", "grassroots", "chaos"][i], st: ["OH", "TX", "NE"][i], pt: i % 2 ? "R" : "D", sd: 3 + i, quarters: 14 } });
-    jobs.push({ type: "migrations", spec: { st: "OH", pt: "D", sd: 4 } }, { type: "migrations", spec: { st: "TX", pt: "R", sd: 9 } });
-  } else if (mode === "long") {
-    const q = Q || 160, n = +opt.seeds || 8; for (const s of S || Object.keys(STRATEGIES)) for (let i = 0, nn = s === "planner" ? Math.min(n, 3) : n; i < nn; i++) add(s, MATRIX[i % MATRIX.length], sd0 + i * 17 + s.length, q, { heavyEvery: 40, every: 8 });
-    for (let i = 0; i < 4; i++) add("idle", MATRIX[i], 900 + i, 200, { heavyEvery: 50, every: 8 });
-    for (let i = 0; i < 4; i++) jobs.push({ type: "determinism", spec: { strategy: ["legislator", "grassroots", "chaos", "climber"][i], st: MATRIX[i][0], pt: MATRIX[i][1], sd: 30 + i, quarters: 30 } });
-    jobs.push({ type: "migrations", spec: { st: "OH", pt: "D", sd: 4 } });
-  }
-  return jobs;
-}
 
 const now = () => new Date().toISOString().replace("T", " ").slice(0, 19);
 const say = (...a) => console.log(...a);
 
-async function runMode(mode) {
+// CI-only optional preparation: the same plan, independent processes, existing JobStore.
+async function prepareCareerShard(mode) {
+  if (!["quick", "full", "long"].includes(mode) || opt.resume || opt["require-resume"]) throw Error("Career preparation needs quick/full/long and a fresh output directory");
+  const prov = P.capture("qa.js " + args.join(" ")), all = plan(mode,opt), jobs = SH.partition(all, opt["career-shard"]), t0 = Date.now();
+  if (prov.dirty) throw Error("Distributed QA needs a clean source checkout");
+  const out = path.resolve(opt.out || path.join(ROOT, "qa-report", mode)), store = new JobStore(path.join(out, "jobs"), SH.stamp(prov, process.version));
+  store.clear();
+  const workers = opt.jobs ? +opt.jobs : RES.governor({ perWorkerMB: 700, gpu: !opt["no-gpu-check"] });
+  say("Career shard " + opt["career-shard"] + ": " + jobs.length + " of " + all.length + " cases");
+  const res = await runPool(jobs, { jobs: workers, store, timeoutMs: (mode === "long" ? 3600 : 600) * 1000, onDone: (r, d, tot) => say(d + "/" + tot, r.job.type, JSON.stringify(r.job.spec), r.ok ? "ok" : "FAILED", r.wall + "ms") });
+  const failed = res.filter(r => !r.ok);
+  if (failed.length) throw Error(failed.length + " career workers failed: " + String(failed[0].error).slice(0, 500));
+  SH.requireComplete(jobs, store);
+  say("Career shard complete: " + jobs.length + " cases, " + ((Date.now() - t0) / 1000).toFixed(1) + "s");
+}
+
+async function distributedFull() {
+  const action = opt.distributed;
+  const flags = ["distributed","shards","out","timings","jobs","no-gui","no-perf","no-gpu-check","prop-seed","fail-on","shard","from"];
+  if (cmd !== "full" || args.filter(a=>!a.startsWith("--")).length!==1 || Object.keys(opt).some(k=>!flags.includes(k)) ||
+      new Set(args.filter(a=>a.startsWith("--")).map(a=>a.split("=")[0])).size!==args.length-1 ||
+      !["prepare","assemble"].includes(action) || typeof opt.out!=="string" || opt["prop-seed"]!==String(DIST.SEED) ||
+      !["no-gui","no-perf","no-gpu-check"].every(k=>opt[k]===true) || opt["fail-on"]!=="high" ||
+      (opt.jobs!==undefined && !/^(?:[1-9]|1[0-6])$/.test(opt.jobs))) throw Error("Distributed full requires the fixed full simulation acceptance contract");
+  const isCI = process.env.GITHUB_ACTIONS === "true";
+  const run = isCI ? process.env.GITHUB_RUN_ID : process.env.REPUBLIC_SIM_RUN;
+  const attempt = isCI ? process.env.GITHUB_RUN_ATTEMPT : process.env.REPUBLIC_SIM_ATTEMPT;
+  const context = () => DIST.contract(ROOT,plan("full",opt),Number(opt.shards),opt.timings,run,attempt);
+  const ctx = context(), out = path.resolve(opt.out);
+  const matches = next => JSON.stringify(ctx.proof)===JSON.stringify(next.proof);
+  if (action === "prepare") {
+    const shard = ctx.shards.find(s=>s.index===Number(opt.shard));
+    if (!shard || opt.from!==undefined) throw Error("Supply an exact shard index");
+    DIST.fresh(out);
+    const store = new JobStore(path.join(out,"jobs"),ctx.stamp);
+    const workers = opt.jobs ? +opt.jobs : RES.governor({perWorkerMB:700,gpu:false});
+    const results = await runPool(shard.cases,{jobs:workers,store,onDone:(r,n,total)=>say(n+"/"+total,r.job.type,r.ok?"ok":"FAILED",r.wall+"ms")});
+    const failed = results.find(r=>!r.ok);
+    if (failed) throw Error("Distributed case failed: "+JSON.stringify(failed.job)+" "+String(failed.error).slice(0,500));
+    SH.requireComplete(shard.cases,store);
+    if (!matches(context())) throw Error("Checkout or plan changed during shard execution");
+    DIST.writeProof(out,ctx,shard);
+    return;
+  }
+  if (typeof opt.from!=="string" || opt.shard!==undefined) throw Error("Supply the shard artifact directory");
+  const proof = DIST.assemble(ctx,path.resolve(opt.from),out);
+  opt.resume = opt["require-resume"] = true;
+  const result = await runMode("full",ctx.stamp);
+  if (!matches(context())) throw Error("Checkout or plan changed during assembly");
+  if (result.rep.limits.some(x=>/planner rewind self-test could not run/i.test(x))) throw Error("Required simulation stage could not run");
+  say("DISTRIBUTED_EVIDENCE "+JSON.stringify({cases:proof.cases,caseDigest:proof.caseDigest,summary:result.rep.summary,timings:result.rep.timings}));
+  process.exitCode = exitCode(result.rep);
+}
+
+async function runMode(mode, distributedStamp) {
   const prov = P.capture("qa.js " + args.join(" ")), t0 = Date.now(), timings = {}, col = new D.Collector(), all = [], coverage = [], limits = [];
   const tick = (name, t) => { timings[name] = +((Date.now() - t) / 1000).toFixed(1); };
   // 1. static
   let t = Date.now(); const st = staticChecks(); col.add(st); tick("static checks", t); say(`static: ${st.length} findings`);
   // 2. careers in parallel
-  t = Date.now(); const jobs = plan(mode), gov = opt.jobs ? +opt.jobs : RES.governor({ perWorkerMB: 700, want: +opt.max || undefined, gpu: !opt["no-gpu-check"] }), n = typeof gov === "function" ? gov(true).workers : gov;
-  const outDir = path.resolve(opt.out || path.join(ROOT, "qa-report", mode)), store = new JobStore(path.join(outDir, "jobs"));
+  t = Date.now(); const jobs = plan(mode,opt), gov = opt.jobs ? +opt.jobs : RES.governor({ perWorkerMB: 700, want: +opt.max || undefined, gpu: !opt["no-gpu-check"] }), n = typeof gov === "function" ? gov(true).workers : gov;
+  if (opt["require-resume"] && (!opt.resume || prov.dirty)) throw Error("--require-resume needs --resume and a clean checkout");
+  const outDir = path.resolve(opt.out || path.join(ROOT, "qa-report", mode)), store = new JobStore(path.join(outDir, "jobs"), distributedStamp || (opt["require-resume"] ? SH.stamp(prov, process.version) : undefined));
+  if (opt["require-resume"]) { SH.requireComplete(jobs, store); limits.push("Career cases were executed in separate runners on the same commit and Node version; report duration is assembly time, not end-to-end CI time."); }
   if (!opt.resume) store.clear(); const have = opt.resume ? store.count(jobs) : 0;
   if (typeof gov === "function") say(`${mode}: ${jobs.length} jobs; ${RES.describe(gov())}`); else say(`${mode}: ${jobs.length} jobs on ${n} workers (fixed)`);
   if (opt.resume) say(`resuming: ${have} of ${jobs.length} jobs already done by this exact source`);
   store.manifest({ mode, jobs: jobs.length, stamp: store.stamp, started: new Date().toISOString(), prov: prov.short });
   const res = await runPool(jobs, { jobs: gov, store, resume: !!opt.resume, timeoutMs: (mode === "long" ? 3600 : 600) * 1000, onGovern: b => { if (!opt.quiet) say(`\n  [resources] ${b.workers} workers${b.why && b.why.length ? " — " + b.why.join("; ") : ""}`); }, onDone: (r, d, tot) => { if (!opt.quiet) process.stdout.write(`\r  ${d}/${tot} done  `); } });
   say(""); tick("careers and scenarios", t);
+  if (opt["require-resume"] && res.some(r => !r.resumed)) throw Error("Distributed assembly unexpectedly executed a case");
+  const slow = res.slice().sort((a,b)=>(b.ms||0)-(a.ms||0)).slice(0,8);
+  for (const r of slow) say("case timing:", r.job.type, JSON.stringify(r.job.spec), r.ms || 0, "ms" + (r.resumed ? " (reused)" : ""));
   const runs = [], seen = new Set(); let quarters = 0, sweeps = 0;
   for (const r of res) {
     if (!r.ok) { col.add([{ check: "play.worker", key: "worker:" + JSON.stringify(r.job.spec || {}).slice(0, 80), system: "harness", sev: "high", title: "A QA job crashed or timed out", expect: "Every job finishes.", actual: String(r.error).slice(0, 700), src: [], fix: "Run the job alone: node tools/qa/qa.js repro with the same spec.", cfg: r.job.spec && r.job.spec.strategy ? { strategy: r.job.spec.strategy, st: r.job.spec.st, pt: r.job.spec.pt, sd: r.job.spec.sd } : null, q: null, label: "worker", extra: null }]); continue; }
@@ -62,6 +103,7 @@ async function runMode(mode) {
       for (const f of x.findings) { const ff = { ...f, controlled: x.controlled }; col.map.has(ff.check + "|" + ff.key.replace(/\d+/g, "#")) ? (col.map.get(ff.check + "|" + ff.key.replace(/\d+/g, "#")).count += f.count || 1) : col.map.set(ff.check + "|" + ff.key.replace(/\d+/g, "#"), { ...ff, count: f.count || 1, examples: f.examples && f.examples.length ? f.examples : [{ cfg: f.cfg, q: f.q, actual: f.actual, label: f.label }] }); }
     } else col.add(r.res.findings.map(f => ({ ...f })));
   }
+  const metrics = distributedStamp ? DIST.careerRecords(jobs, runs) : Object.fromEntries(runs.slice(0, 200).map(r => [r.label, r.metrics]));
   const ag = aggregate(runs); col.add(ag.observations); const funnel = FN.aggregate(runs); if (funnel.careers) coverage.push(...funnel.summary.lines.slice(0, 2));
   // a finding that only ever appeared in controlled scenarios is labeled so
   for (const e of col.map.values()) if (e.controlled && e.examples.every(x => x.cfg && STRATEGIES[x.cfg.strategy] && STRATEGIES[x.cfg.strategy].controlled)) e.controlled = true; else delete e.controlled;
@@ -78,7 +120,7 @@ async function runMode(mode) {
   else limits.push("Graphical checks were not run in this mode (use --gui or run full).");
   coverage.unshift(`${runs.length} careers, ${quarters} simulated quarters (${(quarters / 4).toFixed(0)} game years) across ${new Set(runs.map(r => r.spec.strategy)).size} strategies and ${new Set(runs.map(r => r.spec.st)).size} states`, `${D.REGISTRY.length} diagnostic checks run on each of ${sweeps} careers, repeatedly (every 4 quarters; render and save checks every ${mode === "full" ? 20 : mode === "long" ? 40 : 12})`, `static checks over ${fs.readdirSync(path.join(ROOT, "src")).length} source files, determinism replays, synthetic save-migration loads`);
   limits.push("Controlled scenarios (governor, president, congress, comeback) edit state once to reach rare situations; their findings are labeled and need natural-play confirmation.", "Careers are scripted by simple strategies, not people: unfun or confusing gameplay is invisible to them.", "Migration tests use synthetic downgrades of current saves; real archived old saves are not available.", "The headless game has no layout engine: visual and layout checks only happen in the graphical stage.");
-  const findings = R.annotate(col.list(), known), rep = { backlog: R.knownStatus(findings, known), mode, when: now(), durationSec: +((Date.now() - t0) / 1000).toFixed(1), commit, provenance: prov, finishedAt: new Date().toISOString(), jobs: n, perf, funnel: funnel.careers ? { careers: funnel.careers, dominant: funnel.dominant, lines: funnel.summary.lines, table: FN.table(funnel), byRung: funnel.byRung } : null, resources: typeof gov === "function" ? { workers: n, why: gov().why } : null, findings, summary: R.summarize(findings), coverage, limits, timings, table: ag.table, fixes: null, metrics: Object.fromEntries(runs.slice(0, 200).map(r => [r.label, r.metrics])) };
+  const findings = R.annotate(col.list(), known), rep = { backlog: R.knownStatus(findings, known), mode, when: now(), durationSec: +((Date.now() - t0) / 1000).toFixed(1), commit, provenance: prov, finishedAt: new Date().toISOString(), jobs: n, perf, funnel: funnel.careers ? { careers: funnel.careers, dominant: funnel.dominant, lines: funnel.summary.lines, table: FN.table(funnel), byRung: funnel.byRung } : null, resources: typeof gov === "function" ? { workers: n, why: gov().why } : null, findings, summary: R.summarize(findings), coverage, limits, timings, table: ag.table, fixes: null, metrics };
   rep.fixes = WT.verdictsFromRuns(rep, known, runs);
   const out = path.resolve(opt.out || path.join(ROOT, "qa-report", mode)); R.write(out, rep); try { H.saveLocal(rep); } catch (e) { say("history not saved: " + e.message); }
   return { rep, out };
@@ -124,7 +166,9 @@ function exitCode(rep) { const lim = failOn(); if (lim < 0) return 0; return rep
 
 // ---------------------------------------------------------------------------------------------------------------- commands
 (async () => {
-  if (cmd === "verify") { // full matrix + the per-item status of every triaged backlog entry (used to decide which exemptions can be removed)
+  if (opt.distributed) { await distributedFull(); return; }
+  if (opt["career-shard"]) { await prepareCareerShard(cmd); process.exit(0); }
+  else if (cmd === "verify") { // full matrix + the per-item status of every triaged backlog entry (used to decide which exemptions can be removed)
     opt.gui = opt.gui !== false; const { rep, out } = await runMode("full"); printSummary(rep, out);
     say("\nBacklog items against this run:"); for (const b of rep.backlog) say(`  ${b.id.padEnd(7)} ${b.check.padEnd(22)} ${(b.key || "").padEnd(18)} ${b.status}${b.occurrences ? " (" + b.occurrences + ")" : ""}`);
     const cand = [...new Set(rep.backlog.filter(b => !b.findings).map(b => b.id))].filter(id => !rep.backlog.some(b => b.id === id && b.findings)); say(cand.length ? `\nNot seen anywhere in this run: ${cand.join(", ")}. Read the source and the item's repro before removing the entry.` : "\nEvery triaged item still reproduces."); process.exit(exitCode(rep)); }
@@ -182,6 +226,27 @@ function exitCode(rep) { const lim = failOn(); if (lim < 0) return 0; return rep
     say(`Played ${Q} quarters (quarter ${bot.q}, office ${bot.lastOff}${S.controlled ? ", CONTROLLED scenario" : ", natural play"}).`); const rep = RL.compare(bot, +opt.more || 16); for (const l of RL.lines(rep)) say(l); process.exit(rep.visible ? 1 : 0);
   }
   else if (cmd === "gui") { const gui = require("./gui/gui"); const g = await gui.run({ mode: opt.quick ? "quick" : "full", outDir: path.resolve(opt.out || path.join(ROOT, "qa-report", "gui")), quiet: false, only: opt.tab, width: opt.width && +opt.width, sd: opt.sd && +opt.sd, headed: !!opt.headed }); const f = R.annotate(g.findings.map(x => ({ ...x, count: 1, examples: [] })), known); for (const x of f) say(`${x.sev} ${x.check} ${x.title}: ${String(x.actual).slice(0, 200)}${x.screenshot ? "  [" + x.screenshot + "]" : ""}`); say(f.length + " graphical findings"); process.exit(f.some(x => R.SEV[x.sev] <= 1 && !x.known) ? 1 : 0); }
+  else if (cmd === "advise") { // what the planner advisor tells a vision model: qa.js advise [--st=OH --pt=D --sd=1 --q=24] (one career, prints the prompt block) or --bench [--q=80]
+    if (opt.bench) { const B = require("./lab/advisor-bench"), rep = B.run({ q: opt.q && +opt.q, strategy: opt.strategy }); say(B.table(rep)); process.exit(rep.disagree ? 1 : 0); }
+    const { Bot } = require("./play/bot"), A = require("./lab/advisor"), S = STRATEGIES[opt.strategy || "climber"], bot = new Bot({ st: opt.st || "OH", pt: opt.pt || "D", sd: +opt.sd || 1, start: S.start, se: S.se || "comp" }, { label: "advise" });
+    const Q = opt.q !== undefined ? +opt.q : 24; for (let i = 0; i < Q && !bot.crashed; i++) { try { S.quarter(bot, i); } catch (e) { bot.exception("strategy", e); } bot.tick(); }
+    const a = A.adviseWith(e => bot.g.run(e)); say(A.render(a)); if (opt.json) say(JSON.stringify(a, null, 1)); process.exit(0);
+  }
+  else if (cmd === "longcareer") { // BL-040: qa.js longcareer [--q=200] [--every=20] [--strategy=climber] [--st=OH --pt=D --sd=42] [--phase=growth,quota,corrupt,migrate,reload]
+    const LC = require("./lab/longcareer"), ph = String(opt.phase || "growth,quota,corrupt,migrate,reload").split(","), c = { st: opt.st || "OH", pt: opt.pt || "D", sd: +opt.sd || 42 }, q = +opt.q || 200, out = {};
+    const gr = LC.growth(c, { q, every: +opt.every || 20, strategy: opt.strategy }); say(LC.table(gr)); out.growth = { ...gr, bot: undefined };
+    if (ph.includes("quota")) { const r = LC.quota(c, { q: Math.max(q, 220), strategy: opt.strategy }); out.quota = r; say(`Storage fills at 5 MB (simulated): first failed autosave at quarter ${r.firstFail}; messages the player saw: ${r.messages.map(m => `q${m.q} "${m.text}"`).join(" | ") || "none"}; stored save behind by ${r.staleAt.map(s => `${s.behind} quarters at q${s.q}`).join(", ") || "n/a"}; manual save then says: "${r.manualMessage}"`); }
+    if (ph.includes("corrupt")) { const rows = LC.corrupt(gr.bot.g); out.corrupt = rows; say("Damaged saves (controlled): " + rows.map(r => `${r.name}: ${r.refused ? "refused" : "ACCEPTED" + (r.poolBefore !== undefined ? ` (people kept: ${r.poolBefore} before, ${r.poolAfter} after)` : "")}${r.thrown ? " THREW " + r.thrown : ""}${r.refused && !r.intact ? " GAME CHANGED" : ""}`).join("; ")); }
+    if (ph.includes("migrate")) { const rows = LC.migrations(gr.bot.g); out.migrate = rows; say("Older saves (controlled): " + rows.map(r => `v${r.from}->v${r.to}: ${r.loaded ? "loads" : "REFUSED"}${r.loaded ? (r.played ? " and plays" : " but does not advance") : ""}${r.err ? " " + r.err : ""}`).join("; ")); }
+    if (ph.includes("reload")) { const r = LC.reload(gr.bot, 8); out.reload = r; say("Reload at quarter " + q + ": " + (r.loaded ? `${r.fields} stored fields differ at load; ${r.visible ? "VISIBLE DIFFERENCE: " + JSON.stringify(r.visible).slice(0, 200) : "nothing a player can see differs over 8 quarters"}` : "THE SAVE DID NOT LOAD")); }
+    if (opt.out) { fs.mkdirSync(path.dirname(path.resolve(opt.out)), { recursive: true }); fs.writeFileSync(path.resolve(opt.out), JSON.stringify({ ...out, commit }, null, 1)); } process.exit(0);
+  }
+  else if (cmd === "hybrid") { // scorecard for a local vision playtest report: qa.js hybrid [--report=FILE | latest.json on origin/qa-local-reports] [--refs] [--gui=qa-report/gui/report.json]
+    const H = require("./lab/hybrid-bench"), refFile = path.join(__dirname, "lab", "hybrid-refs.json");
+    if (opt.refs) { const r = H.reference({ engine: commit }); fs.writeFileSync(refFile, JSON.stringify(r, null, 1)); say("Reference careers written to " + path.relative(ROOT, refFile)); say(JSON.stringify(r.citizen)); process.exit(0); }
+    const rep = H.load(opt.report), refs = fs.existsSync(refFile) ? JSON.parse(fs.readFileSync(refFile, "utf8")) : null; let gui = null; try { const gp = path.resolve(opt.gui || path.join(ROOT, "qa-report", "gui", "report.json")); if (fs.existsSync(gp)) { const g = JSON.parse(fs.readFileSync(gp, "utf8")); gui = { file: path.relative(ROOT, gp), findings: (g.findings || g.items || []).length }; } } catch (e) { /* none */ }
+    const sc = H.score(rep, refs, gui); for (const l of H.lines(sc)) say(l); if (opt.json) say(JSON.stringify(sc, null, 1)); process.exit(0);
+  }
   else if (cmd === "profile") { // player-facing speed in a real browser: qa.js profile [--q=120] [--st=OH] [--pt=D] [--sd=42] [--game=DIR]
     const pr = require("./gui/profile"), rep = await pr.main({ q: opt.q, st: opt.st, pt: opt.pt, sd: opt.sd, tabs: opt.tabs, game: opt.game }); say(pr.table(rep));
     const out = path.resolve(opt.out || path.join(ROOT, "qa-report", "profile.json")); fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, JSON.stringify({ ...rep, commit }, null, 1)); process.exit(rep.findings.length ? 1 : 0);
@@ -190,5 +255,5 @@ function exitCode(rep) { const lim = failOn(); if (lim < 0) return 0; return rep
     const pp = require("./gui/portrait-perf"), rep = await pp.main({ ids: opt.ids, lib: opt.lib, missing: opt.missing, seed: opt.seed, tabs: opt.tabs }); say(pp.table(rep));
     const out = path.resolve(opt.out || path.join(ROOT, "qa-report", "portraits.json")); fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, JSON.stringify({ ...rep, commit }, null, 1)); process.exit(rep.findings.length ? 1 : 0);
   }
-  else { say("commands: quick | full | long | verify | perf | doctor | compare | props | fixes | dashboard | repro | static | determinism | checks | gui | portraits"); process.exit(2); }
+  else { say("commands: quick | full | long | verify | perf | doctor | compare | props | fixes | dashboard | repro | static | determinism | checks | gui | advise | longcareer | hybrid | portraits"); process.exit(2); }
 })().catch(e => { console.error("QA runner failed:", e && e.stack || e); process.exit(3); });

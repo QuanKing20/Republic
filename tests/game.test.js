@@ -11,11 +11,17 @@ test("same seed gives identical games", () => {
   const a = newGame("TX", "R", 5), b = newGame("TX", "R", 5);
   for (const g of [a, b]) g.run("for(let i=0;i<20;i++)tick(1)");
   assert.equal(a.run("JSON.stringify(G.S.TX)"), b.run("JSON.stringify(G.S.TX)"));
+  const whole = g => g.run("JSON.stringify({q:G.n.q,S:G.S,pool:G.pool,al:G.al&&G.al.lb,me:G.me,F:G.F})");
+  assert.equal(whole(a), whole(b), "the whole world (every state, people, federal ledger, the player) is identical, not only Texas");
+  assert.ok(a.run("G.n.q") >= 20, "the games really advanced");
+  const c = newGame("TX", "R", 6); c.run("for(let i=0;i<20;i++)tick(1)");
+  assert.notEqual(whole(a), whole(c), "a different seed gives a different world (the comparison can fail)");
 });
 test("save and load round-trips", () => {
   const g = newGame(); g.run("tick(1);sv('1',1)");
-  const q = g.run("G.n.q"); g.run("tick(1);tick(1);ld('1')");
+  const q = g.run("G.n.q"), snap = g.run("JSON.stringify({S:G.S,me:G.me,F:G.F})"); g.run("tick(1);tick(1);ld('1')");
   assert.equal(g.run("G.n.q"), q);
+  assert.equal(g.run("JSON.stringify({S:G.S,me:G.me,F:G.F})"), snap, "the loaded game holds the same states, player and federal ledger as the saved one");
 });
 test("player text cannot inject HTML", () => {
   const g = newGame(); g.run("TXT='</textarea><img src=x onerror=alert(1)>';tab='Draft';DR=null;render()");

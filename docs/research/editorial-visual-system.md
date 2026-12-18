@@ -1,0 +1,5 @@
+# Editorial visual system
+
+Owner feedback: outdated bars, dots, maps, glaring newspaper. Reviewed actual archived 1440px screenshots of Chamber, Press and Nation. Research: [Victoria 3 graphics](https://www.paradoxinteractive.com/games/victoria-3/news/dev-diary-49-graphic-overview), [Victoria 3 UX](https://www.paradoxinteractive.com/games/victoria-3/news/dev-diary-74-ux-improvements), [Harvard visualization accessibility](https://accessibility.huit.harvard.edu/data-viz-charts-graphs), [UK Analysis Function charts](https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/).
+
+Implemented: quiet dark slate surfaces; dark outlet-specific editions; individual seat tiles on assembly floor; real census map geometry with relative metric scale, neutral uniform values and separate outlines; compact instruments; latest actual readings and change, gap-aware plots, distinguishable line styles. No gameplay rebalance, save changes or new dependencies. Requires actual visual and browser verification; archived screenshots are not current previews. Existing approved art protected; separate artwork pipeline still pending.

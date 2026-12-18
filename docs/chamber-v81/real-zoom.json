@@ -1,0 +1,1113 @@
+{
+  "schema": "republic-ch29-real-zoom/1",
+  "method": "Actual Chromium browser page zoom via chrome.tabs.setZoom (local MV3 helper extension), headed Chromium channel",
+  "game": "D:\\Documents\\Republic\\Republic-worktrees\\chamber-v8-playability\\dist\\ChamberV81\\Game",
+  "sizes": [
+    [
+      1280,
+      720
+    ],
+    [
+      1440,
+      900
+    ],
+    [
+      1920,
+      1080
+    ],
+    [
+      2560,
+      1600
+    ]
+  ],
+  "zooms": [
+    1.25,
+    1.5,
+    2
+  ],
+  "rows": [
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 1.25,
+      "screen": "Elections",
+      "expectedCssWidth": 1024,
+      "viewport": {
+        "innerWidth": 1024,
+        "innerHeight": 576,
+        "dpr": 1.25,
+        "clientWidth": 1024
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "elections": {
+        "count": 4,
+        "minTextWidth": 373.6000061035156,
+        "maxLines": 2,
+        "allInside": true,
+        "allBelow": true
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 1.25,
+      "screen": "Legislature",
+      "expectedCssWidth": 1024,
+      "viewport": {
+        "innerWidth": 1024,
+        "innerHeight": 576,
+        "dpr": 1.25,
+        "clientWidth": 1024
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "legislature": {
+        "headH": 131.6,
+        "floorTop": 583.3,
+        "guidanceVisible": true,
+        "guidanceText": "Work the legislation you have introduced, or draft a new proposal. A vote or signature is never guaranteed."
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 1.25,
+      "screen": "News",
+      "expectedCssWidth": 1024,
+      "viewport": {
+        "innerWidth": 1024,
+        "innerHeight": 576,
+        "dpr": 1.25,
+        "clientWidth": 1024
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "press": {
+        "grid": "grid",
+        "items": 6,
+        "overlap": 0,
+        "columns": 2,
+        "leadTop": 701.1
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 1.5,
+      "screen": "Elections",
+      "expectedCssWidth": 853,
+      "viewport": {
+        "innerWidth": 853,
+        "innerHeight": 480,
+        "dpr": 1.5,
+        "clientWidth": 853
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "elections": {
+        "count": 4,
+        "minTextWidth": 319.8888854980469,
+        "maxLines": 2,
+        "allInside": true,
+        "allBelow": true
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 1.5,
+      "screen": "Legislature",
+      "expectedCssWidth": 853,
+      "viewport": {
+        "innerWidth": 853,
+        "innerHeight": 480,
+        "dpr": 1.5,
+        "clientWidth": 853
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "legislature": {
+        "headH": 115.7,
+        "floorTop": 619.6,
+        "guidanceVisible": true,
+        "guidanceText": "Work the legislation you have introduced, or draft a new proposal. A vote or signature is never guaranteed."
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 1.5,
+      "screen": "News",
+      "expectedCssWidth": 853,
+      "viewport": {
+        "innerWidth": 853,
+        "innerHeight": 480,
+        "dpr": 1.5,
+        "clientWidth": 853
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "press": {
+        "grid": "grid",
+        "items": 6,
+        "overlap": 0,
+        "columns": 1,
+        "leadTop": 703.1
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 2,
+      "screen": "Elections",
+      "expectedCssWidth": 640,
+      "viewport": {
+        "innerWidth": 640,
+        "innerHeight": 360,
+        "dpr": 2,
+        "clientWidth": 640
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "elections": {
+        "count": 4,
+        "minTextWidth": 490.3333435058594,
+        "maxLines": 2,
+        "allInside": true,
+        "allBelow": true
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 2,
+      "screen": "Legislature",
+      "expectedCssWidth": 640,
+      "viewport": {
+        "innerWidth": 640,
+        "innerHeight": 360,
+        "dpr": 2,
+        "clientWidth": 640
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "legislature": {
+        "headH": 130,
+        "floorTop": 631.5,
+        "guidanceVisible": true,
+        "guidanceText": "Work the legislation you have introduced, or draft a new proposal. A vote or signature is never guaranteed."
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 2,
+      "screen": "News",
+      "expectedCssWidth": 640,
+      "viewport": {
+        "innerWidth": 640,
+        "innerHeight": 360,
+        "dpr": 2,
+        "clientWidth": 640
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "press": {
+        "grid": "grid",
+        "items": 6,
+        "overlap": 0,
+        "columns": 1,
+        "leadTop": 786.7
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 1.25,
+      "screen": "Elections",
+      "expectedCssWidth": 1152,
+      "viewport": {
+        "innerWidth": 1152,
+        "innerHeight": 720,
+        "dpr": 1.25,
+        "clientWidth": 1152
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "elections": {
+        "count": 4,
+        "minTextWidth": 462.0917053222656,
+        "maxLines": 1,
+        "allInside": true,
+        "allBelow": true
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 1.25,
+      "screen": "Legislature",
+      "expectedCssWidth": 1152,
+      "viewport": {
+        "innerWidth": 1152,
+        "innerHeight": 720,
+        "dpr": 1.25,
+        "clientWidth": 1152
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "legislature": {
+        "headH": 81,
+        "floorTop": 515.6,
+        "guidanceVisible": true,
+        "guidanceText": "Work the legislation you have introduced, or draft a new proposal. A vote or signature is never guaranteed."
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 1.25,
+      "screen": "News",
+      "expectedCssWidth": 1152,
+      "viewport": {
+        "innerWidth": 1152,
+        "innerHeight": 720,
+        "dpr": 1.25,
+        "clientWidth": 1152
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "press": {
+        "grid": "grid",
+        "items": 6,
+        "overlap": 0,
+        "columns": 2,
+        "leadTop": 687
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 1.5,
+      "screen": "Elections",
+      "expectedCssWidth": 960,
+      "viewport": {
+        "innerWidth": 960,
+        "innerHeight": 600,
+        "dpr": 1.5,
+        "clientWidth": 960
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "elections": {
+        "count": 4,
+        "minTextWidth": 373.22222900390625,
+        "maxLines": 2,
+        "allInside": true,
+        "allBelow": true
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 1.5,
+      "screen": "Legislature",
+      "expectedCssWidth": 960,
+      "viewport": {
+        "innerWidth": 960,
+        "innerHeight": 600,
+        "dpr": 1.5,
+        "clientWidth": 960
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "legislature": {
+        "headH": 81.9,
+        "floorTop": 585.8,
+        "guidanceVisible": true,
+        "guidanceText": "Work the legislation you have introduced, or draft a new proposal. A vote or signature is never guaranteed."
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 1.5,
+      "screen": "News",
+      "expectedCssWidth": 960,
+      "viewport": {
+        "innerWidth": 960,
+        "innerHeight": 600,
+        "dpr": 1.5,
+        "clientWidth": 960
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "press": {
+        "grid": "grid",
+        "items": 6,
+        "overlap": 0,
+        "columns": 2,
+        "leadTop": 697.1
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 2,
+      "screen": "Elections",
+      "expectedCssWidth": 720,
+      "viewport": {
+        "innerWidth": 720,
+        "innerHeight": 450,
+        "dpr": 2,
+        "clientWidth": 720
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "elections": {
+        "count": 4,
+        "minTextWidth": 546.3333740234375,
+        "maxLines": 1,
+        "allInside": true,
+        "allBelow": true
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 2,
+      "screen": "Legislature",
+      "expectedCssWidth": 720,
+      "viewport": {
+        "innerWidth": 720,
+        "innerHeight": 450,
+        "dpr": 2,
+        "clientWidth": 720
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "legislature": {
+        "headH": 89.1,
+        "floorTop": 577.4,
+        "guidanceVisible": true,
+        "guidanceText": "Work the legislation you have introduced, or draft a new proposal. A vote or signature is never guaranteed."
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 2,
+      "screen": "News",
+      "expectedCssWidth": 720,
+      "viewport": {
+        "innerWidth": 720,
+        "innerHeight": 450,
+        "dpr": 2,
+        "clientWidth": 720
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "press": {
+        "grid": "grid",
+        "items": 6,
+        "overlap": 0,
+        "columns": 1,
+        "leadTop": 788.1
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 1.25,
+      "screen": "Elections",
+      "expectedCssWidth": 1536,
+      "viewport": {
+        "innerWidth": 1536,
+        "innerHeight": 864,
+        "dpr": 1.25,
+        "clientWidth": 1536
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "elections": {
+        "count": 4,
+        "minTextWidth": 328.2166748046875,
+        "maxLines": 2,
+        "allInside": true,
+        "allBelow": true
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 1.25,
+      "screen": "Legislature",
+      "expectedCssWidth": 1536,
+      "viewport": {
+        "innerWidth": 1536,
+        "innerHeight": 864,
+        "dpr": 1.25,
+        "clientWidth": 1536
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "legislature": {
+        "headH": 54.3,
+        "floorTop": 472.7,
+        "guidanceVisible": true,
+        "guidanceText": "Work the legislation you have introduced, or draft a new proposal. A vote or signature is never guaranteed."
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 1.25,
+      "screen": "News",
+      "expectedCssWidth": 1536,
+      "viewport": {
+        "innerWidth": 1536,
+        "innerHeight": 864,
+        "dpr": 1.25,
+        "clientWidth": 1536
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "press": {
+        "grid": "grid",
+        "items": 6,
+        "overlap": 0,
+        "columns": 2,
+        "leadTop": 668
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 1.5,
+      "screen": "Elections",
+      "expectedCssWidth": 1280,
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 720,
+        "dpr": 1.5,
+        "clientWidth": 1280
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "elections": {
+        "count": 4,
+        "minTextWidth": 539.7152709960938,
+        "maxLines": 1,
+        "allInside": true,
+        "allBelow": true
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 1.5,
+      "screen": "Legislature",
+      "expectedCssWidth": 1280,
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 720,
+        "dpr": 1.5,
+        "clientWidth": 1280
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "legislature": {
+        "headH": 64.4,
+        "floorTop": 483.1,
+        "guidanceVisible": true,
+        "guidanceText": "Work the legislation you have introduced, or draft a new proposal. A vote or signature is never guaranteed."
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 1.5,
+      "screen": "News",
+      "expectedCssWidth": 1280,
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 720,
+        "dpr": 1.5,
+        "clientWidth": 1280
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "press": {
+        "grid": "grid",
+        "items": 6,
+        "overlap": 0,
+        "columns": 2,
+        "leadTop": 672.2
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 2,
+      "screen": "Elections",
+      "expectedCssWidth": 960,
+      "viewport": {
+        "innerWidth": 960,
+        "innerHeight": 540,
+        "dpr": 2,
+        "clientWidth": 960
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "elections": {
+        "count": 4,
+        "minTextWidth": 374.16668701171875,
+        "maxLines": 2,
+        "allInside": true,
+        "allBelow": true
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 2,
+      "screen": "Legislature",
+      "expectedCssWidth": 960,
+      "viewport": {
+        "innerWidth": 960,
+        "innerHeight": 540,
+        "dpr": 2,
+        "clientWidth": 960
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "legislature": {
+        "headH": 82,
+        "floorTop": 567.4,
+        "guidanceVisible": true,
+        "guidanceText": "Work the legislation you have introduced, or draft a new proposal. A vote or signature is never guaranteed."
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 2,
+      "screen": "News",
+      "expectedCssWidth": 960,
+      "viewport": {
+        "innerWidth": 960,
+        "innerHeight": 540,
+        "dpr": 2,
+        "clientWidth": 960
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "press": {
+        "grid": "grid",
+        "items": 6,
+        "overlap": 0,
+        "columns": 2,
+        "leadTop": 698.7
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 1.25,
+      "screen": "Elections",
+      "expectedCssWidth": 2048,
+      "viewport": {
+        "innerWidth": 2048,
+        "innerHeight": 1280,
+        "dpr": 1.25,
+        "clientWidth": 2048
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "elections": {
+        "count": 4,
+        "minTextWidth": 474.5333557128906,
+        "maxLines": 2,
+        "allInside": true,
+        "allBelow": true
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 1.25,
+      "screen": "Legislature",
+      "expectedCssWidth": 2048,
+      "viewport": {
+        "innerWidth": 2048,
+        "innerHeight": 1280,
+        "dpr": 1.25,
+        "clientWidth": 2048
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "legislature": {
+        "headH": 58.5,
+        "floorTop": 514,
+        "guidanceVisible": true,
+        "guidanceText": "Work the legislation you have introduced, or draft a new proposal. A vote or signature is never guaranteed."
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 1.25,
+      "screen": "News",
+      "expectedCssWidth": 2048,
+      "viewport": {
+        "innerWidth": 2048,
+        "innerHeight": 1280,
+        "dpr": 1.25,
+        "clientWidth": 2048
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "press": {
+        "grid": "grid",
+        "items": 6,
+        "overlap": 0,
+        "columns": 2,
+        "leadTop": 682.7
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 1.5,
+      "screen": "Elections",
+      "expectedCssWidth": 1707,
+      "viewport": {
+        "innerWidth": 1706,
+        "innerHeight": 1066,
+        "dpr": 1.5,
+        "clientWidth": 1706
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "elections": {
+        "count": 4,
+        "minTextWidth": 379.6736145019531,
+        "maxLines": 2,
+        "allInside": true,
+        "allBelow": true
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 1.5,
+      "screen": "Legislature",
+      "expectedCssWidth": 1707,
+      "viewport": {
+        "innerWidth": 1706,
+        "innerHeight": 1066,
+        "dpr": 1.5,
+        "clientWidth": 1706
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "legislature": {
+        "headH": 54.7,
+        "floorTop": 480.6,
+        "guidanceVisible": true,
+        "guidanceText": "Work the legislation you have introduced, or draft a new proposal. A vote or signature is never guaranteed."
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 1.5,
+      "screen": "News",
+      "expectedCssWidth": 1707,
+      "viewport": {
+        "innerWidth": 1706,
+        "innerHeight": 1066,
+        "dpr": 1.5,
+        "clientWidth": 1706
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "press": {
+        "grid": "grid",
+        "items": 6,
+        "overlap": 0,
+        "columns": 2,
+        "leadTop": 657.4
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 2,
+      "screen": "Elections",
+      "expectedCssWidth": 1280,
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 800,
+        "dpr": 2,
+        "clientWidth": 1280
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "elections": {
+        "count": 4,
+        "minTextWidth": 540.828125,
+        "maxLines": 1,
+        "allInside": true,
+        "allBelow": true
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 2,
+      "screen": "Legislature",
+      "expectedCssWidth": 1280,
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 800,
+        "dpr": 2,
+        "clientWidth": 1280
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "legislature": {
+        "headH": 64.5,
+        "floorTop": 484.3,
+        "guidanceVisible": true,
+        "guidanceText": "Work the legislation you have introduced, or draft a new proposal. A vote or signature is never guaranteed."
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 2,
+      "screen": "News",
+      "expectedCssWidth": 1280,
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 800,
+        "dpr": 2,
+        "clientWidth": 1280
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "stateSame": true,
+      "rndSame": true,
+      "press": {
+        "grid": "grid",
+        "items": 6,
+        "overlap": 0,
+        "columns": 2,
+        "leadTop": 673.8
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    }
+  ],
+  "failures": 0,
+  "axeViolations": 0,
+  "errors": []
+}

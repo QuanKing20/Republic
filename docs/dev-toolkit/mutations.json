@@ -1,0 +1,76 @@
+{
+ "generatedAt": "2026-12-14T19:28:58.022Z",
+ "node": "v26.14.0",
+ "mutants": 6,
+ "ran": 6,
+ "killed": 6,
+ "survived": [],
+ "score": 1,
+ "results": [
+  {
+   "id": "digest-off",
+   "file": "tools/dev/eval/provenance.js",
+   "why": "the record no longer has to match its own digest",
+   "ms": 9044,
+   "status": "killed",
+   "test": "tests/dev-toolkit-evidence.test.js",
+   "baseline": 0,
+   "detail": ""
+  },
+  {
+   "id": "expected-dropped",
+   "file": "tools/dev/eval/provenance.js",
+   "why": "an expected file does not have to be in the commit",
+   "ms": 8854,
+   "status": "killed",
+   "test": "tests/dev-toolkit-evidence.test.js",
+   "baseline": 0,
+   "detail": ""
+  },
+  {
+   "id": "sha-swapped",
+   "file": "tools/dev/eval/provenance.js",
+   "why": "a case may name a different commit than its record",
+   "ms": 8957,
+   "status": "killed",
+   "test": "tests/dev-toolkit-evidence.test.js",
+   "baseline": 0,
+   "detail": ""
+  },
+  {
+   "id": "coverage-unchecked",
+   "file": "tools/dev/eval/provenance.js",
+   "why": "a record may cover only some cases",
+   "ms": 9049,
+   "status": "killed",
+   "test": "tests/dev-toolkit-evidence.test.js",
+   "baseline": 0,
+   "detail": ""
+  },
+  {
+   "id": "missing-never-reported",
+   "file": "tools/dev/eval/provenance.js",
+   "why": "git mode silently accepts a shallow checkout",
+   "ms": 5310,
+   "status": "killed",
+   "test": "tests/dev-toolkit-evidence.test.js",
+   "baseline": 0,
+   "detail": ""
+  },
+  {
+   "id": "path-unchecked",
+   "file": "tools/dev/eval/provenance.js",
+   "why": "any string passes as a changed path",
+   "ms": 8855,
+   "status": "killed",
+   "test": "tests/dev-toolkit-evidence.test.js",
+   "baseline": 0,
+   "detail": ""
+  }
+ ],
+ "limits": [
+  "Six hand-written mutants in one module: this measures the assertions that guard the evidence path, not the whole repository.",
+  "A killed mutant proves one test failed, not that the failure named the right reason.",
+  "Mutants are applied to the working tree and restored with a digest check; do not run this on a dirty tree."
+ ]
+}

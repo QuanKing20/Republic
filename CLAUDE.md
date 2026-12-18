@@ -1,6 +1,6 @@
 # Republic: Political Sandbox — project instructions
 
-> **Mandatory first read:** [Permanent owner directive and team handbook](docs/OWNER-DIRECTIVE.md). It governs team ownership, autonomous next assignments, costs, QA, artwork and communication. Existing technical invariants below remain in force. Where older milestone notes prohibit binary art or describe a procedural-only portrait engine, the approved curated painted portrait library is the specific exception; ChatGPT owns its integration. The owner retains final merge and spending approval. Read the latest repository evidence rather than treating historical milestone notes as current implementation status.
+> **Mandatory first read:** [Permanent owner directive and team handbook](docs/OWNER-DIRECTIVE.md). It governs team ownership, autonomous next assignments, costs, QA, artwork and communication. Existing technical invariants below remain in force. Where older milestone notes prohibit binary art or describe a procedural-only portrait engine, the approved curated painted portrait library is the specific exception; ChatGPT owns its integration. The owner authorizes evidence-gated merges (including main); spending and release approval remain owner-only. See the current handbook. Read the latest repository evidence rather than treating historical milestone notes as current implementation status.
 
 The owner has NO programming experience and a Claude Pro budget only. Act independently, keep explanations short, never add paid services/APIs, and always give plain "how to run it" steps for user-visible changes.
 
@@ -18,7 +18,7 @@ The owner has NO programming experience and a Claude Pro budget only. Act indepe
 - `legacy/Republic_original_v0.html` is the untouched original backup. Never edit it.
 
 ## Rules
-- Run `npm test` before every commit; all tests must pass. Add a test with each bug fix or feature.
+- Run focused regression tests before intermediate branch commits; add a test for each bug fix or feature. Run the complete regression and applicable deep integration/browser gates on the exact merge candidate before merging. Equivalent current CI evidence can satisfy the full-suite requirement; do not repeat it locally without a reason. Never merge failed or incomplete checks.
 - Any player-typed text shown in HTML must go through `esc()`.
 - Use the seeded `rnd()` only (never Math.random) so games and tests are reproducible.
 - Saves carry `SAVE_VER`; changing state shape requires bumping it and adding a `MIGR[n]` migration in sim.js.

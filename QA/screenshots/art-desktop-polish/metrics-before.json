@@ -1,0 +1,243 @@
+{
+ "schema": "republic.art.desktop-polish/1",
+ "label": "before",
+ "at": "2026-12-14T21:10:19.035Z",
+ "viewport": [
+  1440,
+  900
+ ],
+ "dpr": 1,
+ "head": null,
+ "rows": [
+  {
+   "screen": "executive",
+   "name": "Executive",
+   "focus": "the room hero",
+   "renderMedianMs": 3.4,
+   "renderMaxMs": 6,
+   "art": {
+    "src": "assets/scenes/governor-office.webp",
+    "natural": [
+     830,
+     465
+    ],
+    "box": {
+     "x": 233,
+     "y": 117,
+     "w": 1182,
+     "h": 164
+    },
+    "fit": "cover",
+    "mask": false,
+    "scale": 1.424,
+    "shown": 0.248
+   },
+   "decodedMB": 19.47,
+   "pictureCount": 10,
+   "heading": {
+    "x": 257,
+    "y": 178,
+    "w": 432,
+    "h": 39
+   },
+   "layoutMs": 15.6,
+   "styleMs": 11.2,
+   "taskMs": 44.3,
+   "layoutCount": 12,
+   "heapMB": 14.11,
+   "contrast": {
+    "ink": 0.823,
+    "background": 0.008,
+    "ratio": 15.11
+   },
+   "sharpness": {
+    "gradient": 2.297,
+    "edgeShare": 0.0816
+   }
+  },
+  {
+   "screen": "office",
+   "name": "Office",
+   "focus": "the office head",
+   "renderMedianMs": 3.9,
+   "renderMaxMs": 6.4,
+   "art": {
+    "src": "assets/scenes/legislative-office.webp",
+    "natural": [
+     830,
+     464
+    ],
+    "box": {
+     "x": 233,
+     "y": 117,
+     "w": 1182,
+     "h": 252
+    },
+    "fit": "cover",
+    "mask": false,
+    "scale": 1.424,
+    "shown": 0.381
+   },
+   "decodedMB": 11.78,
+   "pictureCount": 6,
+   "heading": {
+    "x": 456,
+    "y": 192,
+    "w": 347,
+    "h": 44
+   },
+   "layoutMs": 15.3,
+   "styleMs": 13,
+   "taskMs": 47.1,
+   "layoutCount": 11,
+   "heapMB": 11.23,
+   "contrast": {
+    "ink": 0.823,
+    "background": 0.009,
+    "ratio": 14.83
+   },
+   "sharpness": {
+    "gradient": 5.141,
+    "edgeShare": 0.1604
+   }
+  },
+  {
+   "screen": "people",
+   "name": "People",
+   "focus": "the portrait column",
+   "renderMedianMs": 6.4,
+   "renderMaxMs": 8.4,
+   "art": {
+    "src": "assets/portraits/cast214c.webp",
+    "natural": [
+     640,
+     800
+    ],
+    "box": {
+     "x": 244,
+     "y": 551,
+     "w": 96,
+     "h": 116
+    },
+    "fit": "cover",
+    "mask": false,
+    "scale": 0.15,
+    "shown": 0.967
+   },
+   "decodedMB": 77.32,
+   "pictureCount": 38,
+   "heading": {
+    "x": 257,
+    "y": 154,
+    "w": 233,
+    "h": 39
+   },
+   "layoutMs": 30.4,
+   "styleMs": 16.7,
+   "taskMs": 75.5,
+   "layoutCount": 12,
+   "heapMB": 20.54,
+   "contrast": {
+    "ink": 0.823,
+    "background": 0.008,
+    "ratio": 15.11
+   },
+   "sharpness": {
+    "gradient": 4.777,
+    "edgeShare": 0.2093
+   }
+  },
+  {
+   "screen": "elections",
+   "name": "Elections",
+   "focus": "the candidate portrait",
+   "renderMedianMs": 5.6,
+   "renderMaxMs": 6.2,
+   "art": {
+    "src": "assets/portraits/cast295b.webp",
+    "natural": [
+     640,
+     800
+    ],
+    "box": {
+     "x": 265,
+     "y": 139,
+     "w": 100,
+     "h": 126
+    },
+    "fit": "cover",
+    "mask": false,
+    "scale": 0.158,
+    "shown": 0.992
+   },
+   "decodedMB": 8.5,
+   "pictureCount": 4,
+   "heading": {
+    "x": 385,
+    "y": 177,
+    "w": 850,
+    "h": 46
+   },
+   "layoutMs": 22.4,
+   "styleMs": 13.4,
+   "taskMs": 64,
+   "layoutCount": 11,
+   "heapMB": 36.07,
+   "contrast": {
+    "ink": 0.863,
+    "background": 0.034,
+    "ratio": 10.82
+   },
+   "sharpness": {
+    "gradient": 2.778,
+    "edgeShare": 0.1307
+   }
+  },
+  {
+   "screen": "press",
+   "name": "Press",
+   "focus": "the lead portrait",
+   "renderMedianMs": 2.2,
+   "renderMaxMs": 3.5,
+   "art": {
+    "src": "assets/portraits/cast295b.webp",
+    "natural": [
+     640,
+     800
+    ],
+    "box": {
+     "x": 271,
+     "y": 756,
+     "w": 104,
+     "h": 125
+    },
+    "fit": "cover",
+    "mask": false,
+    "scale": 0.163,
+    "shown": 0.962
+   },
+   "decodedMB": 6.46,
+   "pictureCount": 3,
+   "heading": {
+    "x": 261,
+    "y": 167,
+    "w": 958,
+    "h": 46
+   },
+   "layoutMs": 9.6,
+   "styleMs": 6,
+   "taskMs": 27.2,
+   "layoutCount": 12,
+   "heapMB": 53.48,
+   "contrast": {
+    "ink": 0.785,
+    "background": 0.018,
+    "ratio": 12.34
+   },
+   "sharpness": {
+    "gradient": 4.112,
+    "edgeShare": 0.1209
+   }
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "closestPairs": [
+  {
+   "a": "cast112a.webp",
+   "b": "cast115a.webp",
+   "dhash": 8,
+   "ahash": 6
+  },
+  {
+   "a": "cast025b.webp",
+   "b": "cast241b.webp",
+   "dhash": 8,
+   "ahash": 7
+  },
+  {
+   "a": "cast075b.webp",
+   "b": "cast263b.webp",
+   "dhash": 8,
+   "ahash": 7
+  },
+  {
+   "a": "cast025d.webp",
+   "b": "cast263d.webp",
+   "dhash": 9,
+   "ahash": 6
+  },
+  {
+   "a": "cast241d.webp",
+   "b": "cast263d.webp",
+   "dhash": 8,
+   "ahash": 8
+  }
+ ],
+ "files": 500,
+ "identities": 100,
+ "libraryEntries": 100,
+ "inFilesNotLibrary": [],
+ "inLibraryNotFiles": [],
+ "sizes": [
+  "(575, 719)",
+  "(580, 725)",
+  "(582, 728)",
+  "(588, 735)",
+  "(598, 748)",
+  "(640, 800)"
+ ],
+ "exactDuplicateGroups": [],
+ "nearDuplicateThreshold": "dHash<=6 and aHash<=6 of 64 bits, same stage, different identity",
+ "nearDuplicatePairs": [],
+ "nearDuplicateIdentities": [],
+ "stagesPerIdentity": {
+  "1": 0,
+  "2": 0,
+  "3": 0,
+  "4": 0,
+  "5": 100
+ }
+}

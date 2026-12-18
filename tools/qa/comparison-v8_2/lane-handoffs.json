@@ -1,0 +1,303 @@
+{
+  "schema": "republic.chamber-lanes/2",
+  "theme": {
+    "id": "shared-theme",
+    "label": "Shared theme",
+    "owner": "Claude (Chamber 01)",
+    "branch": "claude/chamber-design-system-1215",
+    "observedHead": "529e9109adaa7ffd057e1694889d9330bdd1f69c",
+    "pr": 287,
+    "status": "integrated_in_preview",
+    "commit": "529e9109adaa7ffd057e1694889d9330bdd1f69c",
+    "files": {
+      "chamber/chamber.css": {
+        "sha256": "86934cf4bb025cb690865cb400ccba365fc854c3d6606b5f6ad33037208092ba",
+        "gitBlob": "7ca953ef2f2e8c117fd9c73c7d1f454da8a34144"
+      },
+      "docs/chamber-01/README.md": {
+        "sha256": "e44f45ec496b1d8fc051dfeb09442bf1dce2ddb9fabdf8d2097300e8cfb97490",
+        "gitBlob": "b3ac297fa281695428c8208968ccd9984d5af7f9"
+      }
+    },
+    "transferred": {
+      "css": "src/chamber01.css",
+      "sha256": "86934cf4bb025cb690865cb400ccba365fc854c3d6606b5f6ad33037208092ba"
+    },
+    "treatments": {
+      "A": "Office A · Institutional",
+      "B": "Office B · Command desk"
+    },
+    "adapter": {
+      "themes": [
+        "chamber-a",
+        "chamber-b"
+      ],
+      "body": "body.chm + data-chm=a|b mounted and removed by Chamber adapter",
+      "scope": "CSS byte-exact from #287; standalone pill, Alt+Shift+C and republic.chamber01.mode storage are not loaded; Designs owns switching and preview storage remains republic.compare10"
+    },
+    "review": "Token values match Opening C; both Office alternatives are preserved and selectable as theme adapters; owner choice A vs B is not inferred; Opening C style lock is rechecked in browser evidence."
+  },
+  "art": {
+    "id": "scene-art",
+    "label": "Scene art",
+    "owner": "Freebuff 2 (Chamber 02)",
+    "branch": "freebuff/chamber-art-coherence-1215",
+    "observedHead": "839fbfa1567f5dee7275219ed57f3c6d14489b67",
+    "implementationHead": "7557c7bae12695ec9364ff7989bb241debcf1dc8",
+    "pr": 289,
+    "status": "integrated_in_preview",
+    "files": {
+      "tools/qa/chamber-art-coherence/chamber-art.css": {
+        "sourceSha256": "ceb128472c5730bb04e7bbcff364fd6acca3e0b549036951a2cbfd49220b6df6",
+        "gitBlob": "af4a4e2683f3c8651bc6b05e188df407670dd6fe",
+        "transferredSha256": "a86cb368123c5cabc91529fa28c5c1bd32627e0e2066b3b169051c0dd33b2e72"
+      },
+      "tools/qa/chamber-art-coherence/chamber-art.js": {
+        "sourceSha256": "ca858dc0eb96c8f76ea2807b69c4f7d575f9ce41abb0682e4ab9ad5f12ac66e2",
+        "gitBlob": "03fcaa6caa93ad9b34fdcd2eb339f63b7dc49780",
+        "transferredSha256": "877cff081614baee357077081a11ae33e574e26ead482704737a7019781d7b98"
+      }
+    },
+    "transferred": {
+      "css": "src/chamber-art.css",
+      "js": "src/chamber-art.js"
+    },
+    "transform": "Deterministic token-prefix reconciliation: --ca-* renamed to shared --ch-* with identical values and unchanged .ca-el/.ca-press scope; no functional code change.",
+    "treatments": {
+      "elections": {
+        "D": "Chamber Console",
+        "E": "Chamber Folio"
+      },
+      "press": {
+        "C": "Chamber Gallery",
+        "D": "Chamber Folio"
+      }
+    },
+    "art": {
+      "Elections": "plate-free; campaign-hq.webp excluded per owner direction",
+      "Press": "news-room.webp with explicit newsroom/research desk label",
+      "Poll Watch": "news-room.webp labeled; no poll-specific plate exists"
+    },
+    "review": "Pinned overlay transferred into V6 preview fields Elections D/E and Press C/D; existing groups and save namespace unchanged; owner choice is not inferred."
+  },
+  "peopleCourts": {
+    "id": "people-courts",
+    "label": "People and Courts",
+    "owner": "Claude (Chamber 04)",
+    "branch": "claude/chamber-people-justice-1215",
+    "observedHead": "eed83de2ff525ec22c005cbb52bfbbb640afafc2",
+    "pr": 288,
+    "status": "integrated_in_preview",
+    "head": "eed83de2ff525ec22c005cbb52bfbbb640afafc2",
+    "files": {
+      "chamber/pj.css": {
+        "sourceSha256": "7d2cedeba1c5d742d65fb7d03ddded3bc9e8446a8d796f13a2e008d34a2b993e",
+        "transferredSha256": "1a25f2d2500a80ab7c4a7afeb9dc2f51c9ac31e4991db93d2859719b69fd4267"
+      }
+    },
+    "transferred": {
+      "css": "src/people-courts.css"
+    },
+    "transform": "Deterministic selector scope replacement body.chm -> body; token block supplied by src/comparison-v6.css. No rule values or treatments changed.",
+    "treatments": {
+      "people": {
+        "A": "Portrait gallery",
+        "B": "Influence roll"
+      },
+      "courts": {
+        "A": "The bench",
+        "B": "Docket first"
+      }
+    },
+    "adapter": {
+      "fields": [
+        "people",
+        "courts"
+      ],
+      "body": "body[data-pp]=a|b and body[data-pc]=a|b set from Designs and removed for Original",
+      "scope": "Standalone pj.js, the A/B pill, Alt+Shift+P and republic.chamber04.* storage are not loaded; Designs owns switching and preview storage remains republic.compare10"
+    },
+    "review": "All four treatments render on the real People and Courts markup; real dossier and case interactions, portraits, keyboard and save purity are rechecked in V6 browser evidence; owner choice is not inferred."
+  },
+  "storiesLaws": {
+    "id": "stories-laws",
+    "label": "Stories, laws and drafting",
+    "owner": "Claude (Chamber 05)",
+    "branch": "claude/chamber-stories-laws-1215",
+    "observedHead": "b488f1a9bb71e36896d1a9832631f3ab3c63ddbf",
+    "status": "integrated_in_preview",
+    "head": "b488f1a9bb71e36896d1a9832631f3ab3c63ddbf",
+    "files": {
+      "chamber/sl.css": {
+        "sourceSha256": "6695ff441cd84ca7cd93e421df9985aaaaae0ba840e7bdf1d4f739f21d96ca27",
+        "transferredSha256": "dd02f09472637a11cb9ce8705dac66e78964b33d833a788830973a8872b5066d"
+      }
+    },
+    "transferred": {
+      "css": "src/stories-laws.css"
+    },
+    "transform": "Deterministic selector scope replacement body.chm -> body; token block supplied by src/comparison-v6.css. No rule values or treatments changed.",
+    "treatments": {
+      "stories": {
+        "A": "Case file",
+        "B": "Front page"
+      },
+      "laws": {
+        "A": "Statute book",
+        "B": "Review desk"
+      },
+      "draft": "Follows the laws choice"
+    },
+    "adapter": {
+      "fields": [
+        "stories",
+        "laws"
+      ],
+      "body": "body[data-ss]=a|b and body[data-sl]=a|b set from Designs and removed for Original",
+      "scope": "Standalone sl.js, the A/B pill, Alt+Shift+S and republic.chamber05.* storage are not loaded; Designs owns switching and preview storage remains republic.compare10"
+    },
+    "review": "Stories, Laws and Drafting treatments render the game's real text; controls and documents are unchanged across treatments; typing and Analyze bill are rechecked; owner choice is not inferred."
+  },
+  "institutional": {
+    "id": "institutional-refinement",
+    "label": "Institutional refinement",
+    "owner": "Freebuff 2 (Chamber 06)",
+    "branch": "freebuff/chamber-institutional-refinement-1215",
+    "observedHead": "86cba824b1a40a801fd003c285edb5bb4aa4e2c1",
+    "pr": 291,
+    "status": "integrated_in_preview",
+    "head": "86cba824b1a40a801fd003c285edb5bb4aa4e2c1",
+    "files": {
+      "tools/qa/chamber-institutional-refinement/chamber-institutional.css": {
+        "sourceSha256": "841510e4cc81da96e1afddd9c77cee69e67dc7ba99c4ab3d2b43074256b68725",
+        "transferredSha256": "841510e4cc81da96e1afddd9c77cee69e67dc7ba99c4ab3d2b43074256b68725"
+      },
+      "tools/qa/chamber-institutional-refinement/chamber-institutional.js": {
+        "sourceSha256": "843ddaaf4ce6204ac849cd464c7a9c4d3874b5d9e213a1df9c5772a704595b4b",
+        "transferredSha256": "843ddaaf4ce6204ac849cd464c7a9c4d3874b5d9e213a1df9c5772a704595b4b"
+      }
+    },
+    "transferred": {
+      "css": "src/chamber-institutional.css",
+      "js": "src/chamber-institutional.js"
+    },
+    "transform": "Byte-exact copy from #291 release.",
+    "treatments": {
+      "legislature": {
+        "A": "Institutional Chamber (refined)",
+        "B": "Floor Operations (refined)"
+      },
+      "executive": {
+        "a": "Briefing (refined)",
+        "b": "Cabinet room (refined)"
+      },
+      "classic": "Designs refinement Classic A/B restores the released A/B presentation"
+    },
+    "adapter": {
+      "field": "refine",
+      "values": [
+        "on",
+        "classic"
+      ],
+      "mapping": "install.js maps Preview.refine to window.__CIR_REFINE__ before each draw; the old V3 checkbox and ?refine=classic wrapper are not imported"
+    },
+    "review": "Wraps the real LGX.render and window.vX, keeps Original/M1/M2, handlers, save and RNG untouched; browser evidence checks refined and classic shapes, real Project vote and signing actions, four sizes, contrast and axe."
+  },
+  "shell": {
+    "id": "shared-shell",
+    "label": "Interface shell",
+    "owner": "Claude (Chamber 08/11)",
+    "branch": "claude/chamber-shell-1216",
+    "observedHead": "41c07b10601ee0aa509d675022e508b6ee922e45",
+    "pr": 294,
+    "prs": [
+      294,
+      297
+    ],
+    "status": "integrated_in_preview",
+    "head": "7fd947f2ce32f3ea87aef55d1cf54cc3760f9d5f",
+    "releases": [
+      {
+        "pr": 294,
+        "commit": "41c07b10601ee0aa509d675022e508b6ee922e45",
+        "release": true
+      },
+      {
+        "pr": 297,
+        "commit": "7fd947f2ce32f3ea87aef55d1cf54cc3760f9d5f",
+        "release": false,
+        "note": "Draft PR head after the released #294 base; pinned byte-exact by the V7 build validation."
+      }
+    ],
+    "files": {
+      "src/lg-paper.css": {
+        "gitBlob": "ee705e6763b66f6f673aae4f8ccdbb8dc9825470"
+      },
+      "src/ui.js": {
+        "gitBlob": "0c707343d42d803b1136753f834c301c2b128dc6"
+      },
+      "src/screens.js": {
+        "gitBlob": "d589777379c81e39f206f773bd8db9aa3818bc75"
+      },
+      "src/ui3.css": {
+        "gitBlob": "e6da8334a4e7436e0e31caef174cea99c1d345da"
+      },
+      "src/ui4.css": {
+        "gitBlob": "0fa74b0462ba21bdcb3f03c09f532a3953f41b5b"
+      }
+    },
+    "transferred": {
+      "files": [
+        "src/lg-paper.css",
+        "src/ui.js",
+        "src/screens.js",
+        "src/ui3.css",
+        "src/ui4.css"
+      ],
+      "branch": true
+    },
+    "transform": "Byte-exact branch sources from #297 (which includes the released #294 shell); no transform.",
+    "treatments": {
+      "A": "A · Ledger (shared shell)",
+      "B": "B · Dispatch (shared shell)",
+      "legacy": {
+        "proto-a": "Earlier A · Slate prototype",
+        "proto-b": "Earlier B · Top navigation"
+      }
+    },
+    "adapter": {
+      "field": "shell",
+      "values": [
+        "original",
+        "A",
+        "B",
+        "proto-a",
+        "proto-b"
+      ],
+      "storage": "ST.shell (0 original / 1 Ledger / 2 Dispatch) persisted in the preview rpsSet",
+      "mapping": "install.js adopts Settings #shell-sel changes into Preview.shell before drawing and writes Designs changes through stSet(\"shell\", n, 1); A/B apply body[data-shell] through shellAttrs(); proto-a/proto-b keep ST.shell=0 and apply html.proto-a/proto-b via proto.css.",
+      "scope": "No standalone shell pill, hash-leak or shell storage is loaded; Settings owns the visible control and Designs stays in sync."
+    },
+    "review": "Preserves prior slate/top-nav prototypes as explicit legacy options while making the shared Ledger/Dispatch shells first-class under one persisted state."
+  },
+  "national": {
+    "id": "national-screens",
+    "label": "National screens",
+    "owner": "Claude (Chamber 16/19)",
+    "branch": "claude/chamber-national-hardening-1217",
+    "pr": 306,
+    "basePr": 301,
+    "status": "integrated_in_preview",
+    "head": "b0e8203a6519f23cc7668857ae49bd101a2be53a",
+    "release": false,
+    "note": "Scoped correction to #301 published with REPORT.md, targeted natview tests and hosted CI; PR #306 remains draft and no release marker was published; hosted failures match the unmodified base.",
+    "files": {
+      "src/natview.js": {
+        "gitBlob": "4e1d373fc3d12232049da15f178201e170369972"
+      },
+      "src/natview.css": {
+        "gitBlob": "8af96b90f968c86e1eee0db0a641430d3322258d"
+      }
+    }
+  }
+}

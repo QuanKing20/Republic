@@ -1,0 +1,391 @@
+{
+  "schema": "republic-graphics-comparison-night-v4",
+  "chromium": "159.0.8154.6",
+  "scenarios": {
+    "seatWin": {
+      "A": {
+        "winner": "Tester",
+        "share": 54.75896339543649,
+        "cons": "You are sworn in as State Representative. The campaign account is spent; your do"
+      },
+      "B": {
+        "winner": "Tester",
+        "share": 54.75896339543649,
+        "cons": "You are sworn in as State Representative. The campaign account is spent; your do"
+      }
+    },
+    "seatLoss": {
+      "A": {
+        "winner": "Ingrid Barlow",
+        "share": 49.105811667862774,
+        "cons": "You lost. Your record, relationships and name recognition carry into your next c"
+      },
+      "B": {
+        "winner": "Ingrid Barlow",
+        "share": 49.105811667862774,
+        "cons": "You lost. Your record, relationships and name recognition carry into your next c"
+      }
+    },
+    "houseWin": {
+      "A": {
+        "winner": "Tester",
+        "share": 51.67874393937757,
+        "cons": "You are sworn in as U.S. Representative. The campaign account is spent; your don"
+      },
+      "B": {
+        "winner": "Tester",
+        "share": 51.67874393937757,
+        "cons": "You are sworn in as U.S. Representative. The campaign account is spent; your don"
+      }
+    },
+    "houseLoss": {
+      "A": {
+        "winner": "Tamika Hayes",
+        "share": 31.20019868849959,
+        "cons": "You lost. You keep your current office. Tamika Hayes is the new face to watch."
+      },
+      "B": {
+        "winner": "Tamika Hayes",
+        "share": 31.20019868849959,
+        "cons": "You lost. You keep your current office. Tamika Hayes is the new face to watch."
+      }
+    },
+    "primaryLoss": {
+      "A": {
+        "winner": "Kofi Lindqvist",
+        "share": null,
+        "cons": "You were eliminated before November. You keep your current office. Kofi Lindqvis"
+      },
+      "B": {
+        "winner": "Kofi Lindqvist",
+        "share": null,
+        "cons": "You were eliminated before November. You keep your current office. Kofi Lindqvis"
+      }
+    },
+    "uncontested": {
+      "A": {
+        "winner": "Tester",
+        "share": 54.67498108678296,
+        "cons": "You are sworn in as State Representative. The campaign account is spent; your do"
+      },
+      "B": {
+        "winner": "Tester",
+        "share": 54.67498108678296,
+        "cons": "You are sworn in as State Representative. The campaign account is spent; your do"
+      }
+    },
+    "govWin": {
+      "A": {
+        "winner": "Tester",
+        "share": 75.55268266149385,
+        "cons": "You are sworn in as Governor. The campaign account is spent; your donors expect "
+      },
+      "B": {
+        "winner": "Tester",
+        "share": 75.55268266149385,
+        "cons": "You are sworn in as Governor. The campaign account is spent; your donors expect "
+      }
+    },
+    "senateWin": {
+      "A": {
+        "winner": "Tester",
+        "share": 57.01048784976804,
+        "cons": "You are sworn in as U.S. Senator. The campaign account is spent; your donors exp"
+      },
+      "B": {
+        "winner": "Tester",
+        "share": 57.01048784976804,
+        "cons": "You are sworn in as U.S. Senator. The campaign account is spent; your donors exp"
+      }
+    },
+    "presWin": {
+      "A": {
+        "winner": "Tester",
+        "share": 53.43557189352376,
+        "cons": "You are President of the United States. Congress, the press and the world are no"
+      },
+      "B": {
+        "winner": "Tester",
+        "share": 53.43557189352376,
+        "cons": "You are President of the United States. Congress, the press and the world are no"
+      }
+    },
+    "presLoss": {
+      "A": {
+        "winner": "Tomas Holloway",
+        "share": 43.10121208477467,
+        "cons": "You lost. You keep your current office. Tomas Holloway is the new face to watch."
+      },
+      "B": {
+        "winner": "Tomas Holloway",
+        "share": 43.10121208477467,
+        "cons": "You lost. You keep your current office. Tomas Holloway is the new face to watch."
+      }
+    }
+  },
+  "interactions": {
+    "count": {
+      "A": {
+        "note1": "Suburban counties report: the race tightens.",
+        "pct": 12,
+        "skip": 99
+      },
+      "B": {
+        "note1": "Suburban counties report: the race tightens.",
+        "pct": 12,
+        "skip": 99
+      }
+    }
+  },
+  "keyboard": {
+    "A": {
+      "wrap": true,
+      "finalFocus": "Continue"
+    },
+    "B": {
+      "wrap": true,
+      "finalFocus": "Continue"
+    }
+  },
+  "saveEquivalence": {
+    "original": {
+      "closedLen": 1186306,
+      "nextLen": 1223883
+    },
+    "A": {
+      "sameClosed": true,
+      "sameNext": true
+    },
+    "B": {
+      "sameClosed": true,
+      "sameNext": true
+    }
+  },
+  "viewport": {
+    "1280x720@1": {
+      "houseWin@final-original": {
+        "htmlLen": 3149,
+        "nodes": 48,
+        "overflow": false
+      },
+      "houseWin@final-A": {
+        "htmlLen": 4221,
+        "nodes": 83,
+        "overflow": false
+      },
+      "houseWin@final-B": {
+        "htmlLen": 4339,
+        "nodes": 114,
+        "overflow": false
+      },
+      "presWin@final-original": {
+        "htmlLen": 77804,
+        "nodes": 212,
+        "overflow": false
+      },
+      "presWin@final-A": {
+        "htmlLen": 4336,
+        "nodes": 100,
+        "overflow": false
+      },
+      "presWin@final-B": {
+        "htmlLen": 3253,
+        "nodes": 95,
+        "overflow": false
+      },
+      "presWin@4-A": {
+        "htmlLen": 78260,
+        "nodes": 211,
+        "overflow": false
+      },
+      "presWin@4-B": {
+        "htmlLen": 3238,
+        "nodes": 108,
+        "overflow": false
+      }
+    },
+    "1440x900@1": {
+      "houseWin@final-original": {
+        "htmlLen": 3149,
+        "nodes": 48,
+        "overflow": false
+      },
+      "houseWin@final-A": {
+        "htmlLen": 4221,
+        "nodes": 83,
+        "overflow": false
+      },
+      "houseWin@final-B": {
+        "htmlLen": 4339,
+        "nodes": 114,
+        "overflow": false
+      },
+      "presWin@final-original": {
+        "htmlLen": 77804,
+        "nodes": 212,
+        "overflow": false
+      },
+      "presWin@final-A": {
+        "htmlLen": 4336,
+        "nodes": 100,
+        "overflow": false
+      },
+      "presWin@final-B": {
+        "htmlLen": 3253,
+        "nodes": 95,
+        "overflow": false
+      },
+      "presWin@4-A": {
+        "htmlLen": 78260,
+        "nodes": 211,
+        "overflow": false
+      },
+      "presWin@4-B": {
+        "htmlLen": 3238,
+        "nodes": 108,
+        "overflow": false
+      }
+    },
+    "1920x1080@1": {
+      "houseWin@final-original": {
+        "htmlLen": 3149,
+        "nodes": 48,
+        "overflow": false
+      },
+      "houseWin@final-A": {
+        "htmlLen": 4221,
+        "nodes": 83,
+        "overflow": false
+      },
+      "houseWin@final-B": {
+        "htmlLen": 4339,
+        "nodes": 114,
+        "overflow": false
+      },
+      "presWin@final-original": {
+        "htmlLen": 77804,
+        "nodes": 212,
+        "overflow": false
+      },
+      "presWin@final-A": {
+        "htmlLen": 4336,
+        "nodes": 100,
+        "overflow": false
+      },
+      "presWin@final-B": {
+        "htmlLen": 3253,
+        "nodes": 95,
+        "overflow": false
+      },
+      "presWin@4-A": {
+        "htmlLen": 78260,
+        "nodes": 211,
+        "overflow": false
+      },
+      "presWin@4-B": {
+        "htmlLen": 3238,
+        "nodes": 108,
+        "overflow": false
+      }
+    },
+    "2560x1600@1.25": {
+      "houseWin@final-original": {
+        "htmlLen": 3149,
+        "nodes": 48,
+        "overflow": false
+      },
+      "houseWin@final-A": {
+        "htmlLen": 4221,
+        "nodes": 83,
+        "overflow": false
+      },
+      "houseWin@final-B": {
+        "htmlLen": 4339,
+        "nodes": 114,
+        "overflow": false
+      },
+      "presWin@final-original": {
+        "htmlLen": 77804,
+        "nodes": 212,
+        "overflow": false
+      },
+      "presWin@final-A": {
+        "htmlLen": 4336,
+        "nodes": 100,
+        "overflow": false
+      },
+      "presWin@final-B": {
+        "htmlLen": 3253,
+        "nodes": 95,
+        "overflow": false
+      },
+      "presWin@4-A": {
+        "htmlLen": 78260,
+        "nodes": 211,
+        "overflow": false
+      },
+      "presWin@4-B": {
+        "htmlLen": 3238,
+        "nodes": 108,
+        "overflow": false
+      }
+    }
+  },
+  "performance": {
+    "houseWin-final-original": {
+      "samples": 30,
+      "medianMs": 6.5,
+      "p95Ms": 9.3,
+      "p99Ms": 13.2,
+      "maxMs": "13.20",
+      "nodes": 48,
+      "htmlLen": 3140
+    },
+    "houseWin-final-A": {
+      "samples": 30,
+      "medianMs": 6.9,
+      "p95Ms": 9,
+      "p99Ms": 10.3,
+      "maxMs": "10.30",
+      "nodes": 83,
+      "htmlLen": 4221
+    },
+    "houseWin-final-B": {
+      "samples": 30,
+      "medianMs": 7.7,
+      "p95Ms": 13.1,
+      "p99Ms": 16.3,
+      "maxMs": "16.30",
+      "nodes": 114,
+      "htmlLen": 4339
+    },
+    "presWin-4-original": {
+      "samples": 30,
+      "medianMs": 6.2,
+      "p95Ms": 9.8,
+      "p99Ms": 18.6,
+      "maxMs": "18.60",
+      "nodes": 213,
+      "htmlLen": 76622
+    },
+    "presWin-4-A": {
+      "samples": 30,
+      "medianMs": 6.2,
+      "p95Ms": 8.2,
+      "p99Ms": 10.2,
+      "maxMs": "10.20",
+      "nodes": 211,
+      "htmlLen": 78260
+    },
+    "presWin-4-B": {
+      "samples": 30,
+      "medianMs": 5.3,
+      "p95Ms": 6.2,
+      "p99Ms": 7.2,
+      "maxMs": "7.20",
+      "nodes": 108,
+      "htmlLen": 3238
+    }
+  },
+  "errors": []
+}

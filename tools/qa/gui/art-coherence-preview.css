@@ -1,0 +1,46 @@
+/* Republic art-coherence experiment. Opt-in screenshot comparison only.
+   No asset changes, no skin-color filters, no changes to game state. */
+:root {
+  --art-frame: #655d51;
+  --art-frame-dark: #484d55;
+  --art-canvas: #171c23;
+  --art-accent: #c9a96d;
+}
+/* Ordinary portraits are characters, not awards. Reserve gold for selection. */
+img.pt.pf, svg.pt {
+  border: 1px solid var(--art-frame);
+  border-radius: 5px;
+  background: var(--art-canvas);
+  box-shadow: 0 2px 5px #0004;
+  vertical-align: middle;
+}
+img.pt.pf {object-fit:cover;object-position:50% 22%;}
+img.pt.pf.sq,svg.pt.sq {
+  border-radius:5px;
+  aspect-ratio:1;
+}
+.top .who img.pt.sq,.top .who svg.pt.sq {width:42px;height:42px;}
+/* Full-size candidate art gets a deliberate, quiet rectangular gallery treatment. */
+.pvp {
+  padding:7px;border-radius:7px;
+  background:linear-gradient(145deg,#34312b,#1c242e);
+}
+.pvp img.pt.pf,.pvp svg.pt {
+  border:1px solid var(--art-accent);
+  border-radius:4px;
+  box-shadow:0 5px 18px #0005;
+}
+.pf-gallery .pfo {background:#20252d;border:1px solid #4b5057;border-radius:5px;}
+.pf-gallery .pfo .pt {border:0;border-radius:0;}
+.pf-gallery .pfo.on {border-color:var(--art-accent);box-shadow:0 0 0 2px var(--art-accent);}
+.pfo:hover img.pt.pf {filter:none;}
+.pfo:focus-visible,.pf-gallery .pfo:focus-visible {outline:2px solid #efcf8d!important;outline-offset:2px!important;}
+/* Keep the current illustrations as secondary environmental context. No global tint on people. */
+.scene {border-color:#39424e;border-radius:6px;box-shadow:none;}
+.scene .cap {background:linear-gradient(90deg,#101720f7 0%,#101720e8 43%,#10172040 82%,transparent);}
+.scene .cap h2 {color:#f1eae0;}
+.scene .cap small {color:#dfc18a;}
+.scene svg.bgs {opacity:.65;}
+@media(max-width:700px){.scene .cap{background:linear-gradient(90deg,#101720f5,#101720b5);}.scene svg.bgs{opacity:.45;}}
+/* Restrained paper-vs-chrome contrast. Retain readable document colors. */
+.doc,.paper,.dossier {box-shadow:0 3px 12px #0003;}

@@ -1,0 +1,685 @@
+{
+ "schema": "republic.art.executive-optin-resilience/1",
+ "at": "2026-12-17T07:43:47.722Z",
+ "screen": "Executive",
+ "candidate": "L2 behind ST.ex2",
+ "base": {
+  "branch": "chatgpt/integrated-alpha",
+  "revision": "f933a28c250175a2d8c5ee59f637806b294396a9"
+ },
+ "head": "71f4cb7f042eeb9da068322f7d3f20d60ac764ae",
+ "source": {
+  "adapter": {
+   "file": "src/exview.js",
+   "gitBlob": "e491e605ce394f0505127045d70ff58a1cef2561"
+  },
+  "desk": {
+   "file": "src/exdesk.js",
+   "gitBlob": "34a9aac421c00a0912b8416484ead78800a81a49"
+  },
+  "styles": {
+   "file": "src/exdesk.css",
+   "gitBlob": "ca0c41e28f0edf351953eb2ff7eeb5a7b6f0b818"
+  },
+  "menu": {
+   "file": "src/menu.js",
+   "gitBlob": "c2f7475b81081a624fa9f2bc90b1ecff3d21db62"
+  },
+  "entry": {
+   "file": "index.html",
+   "gitBlob": "e1bdbc41b7ff2d5eebb31164bd7e9ff73b3da6f5"
+  }
+ },
+ "failures": {
+  "build": {
+   "production": true,
+   "board": false,
+   "observer": false,
+   "dir": null,
+   "top": "",
+   "productionText": "The White HousePresident Dana WhitfieldYour orders, appointments, budget and crises.At you",
+   "restores": 1,
+   "errors": 1,
+   "failure": "injected: the desk could not be built",
+   "controls": 23,
+   "deadHandlers": []
+  },
+  "empty": {
+   "production": true,
+   "board": false,
+   "observer": false,
+   "dir": null,
+   "top": "",
+   "productionText": "The White HousePresident Dana WhitfieldYour orders, appointments, budget and crises.At you",
+   "restores": 1,
+   "errors": 1,
+   "failure": "the desk produced no markup",
+   "controls": 23,
+   "deadHandlers": []
+  },
+  "swap": {
+   "production": true,
+   "board": false,
+   "observer": false,
+   "dir": null,
+   "top": "",
+   "productionText": "The White HousePresident Dana WhitfieldYour orders, appointments, budget and crises.At you",
+   "restores": 1,
+   "errors": 1,
+   "failure": "the preview root is missing after the swap",
+   "controls": 23,
+   "deadHandlers": []
+  },
+  "throwinswap": {
+   "production": true,
+   "board": false,
+   "observer": false,
+   "dir": null,
+   "top": "",
+   "productionText": "The White HousePresident Dana WhitfieldYour orders, appointments, budget and crises.At you",
+   "restores": 1,
+   "errors": 1,
+   "failure": "injected mid-build",
+   "controls": 23,
+   "deadHandlers": []
+  },
+  "after": {
+   "production": true,
+   "board": false,
+   "observer": false,
+   "dir": null,
+   "top": "",
+   "productionText": "The White HousePresident Dana WhitfieldYour orders, appointments, budget and crises.At you",
+   "restores": 1,
+   "errors": 1,
+   "failure": "injected: a step after the swap failed",
+   "controls": 23,
+   "deadHandlers": []
+  }
+ },
+ "restoration": {
+  "build": true,
+  "empty": true,
+  "swap": true,
+  "throwinswap": true,
+  "after": true
+ },
+ "matrix": [
+  {
+   "seed": 21,
+   "state": "OH",
+   "role": "pres",
+   "ex": "F",
+   "board": true,
+   "observer": false,
+   "dir": "L2",
+   "overflowX": 0,
+   "controls": 39,
+   "boxless": 0,
+   "missing": 0,
+   "heading": "State of the administration",
+   "kicker": " THE PRESIDENT’S MORNING BRIEF State of "
+  },
+  {
+   "seed": 21,
+   "state": "OH",
+   "role": "gov",
+   "ex": "S",
+   "board": true,
+   "observer": false,
+   "dir": "L2",
+   "overflowX": 0,
+   "controls": 53,
+   "boxless": 0,
+   "missing": 0,
+   "heading": "State of Ohio",
+   "kicker": " THE GOVERNOR’S WORKING PAPERS · Ohio St"
+  },
+  {
+   "seed": 21,
+   "state": "OH",
+   "role": "obs",
+   "ex": null,
+   "board": false,
+   "observer": true,
+   "dir": "LO",
+   "overflowX": 0,
+   "controls": 9,
+   "boxless": 0,
+   "missing": 0,
+   "heading": "Gus Carver",
+   "kicker": " THE EXECUTIVE BRANCH · Ohio · Q4 2027Ob"
+  },
+  {
+   "seed": 21,
+   "state": "TX",
+   "role": "pres",
+   "ex": "F",
+   "board": true,
+   "observer": false,
+   "dir": "L2",
+   "overflowX": 0,
+   "controls": 43,
+   "boxless": 0,
+   "missing": 0,
+   "heading": "State of the administration",
+   "kicker": " THE PRESIDENT’S MORNING BRIEF State of "
+  },
+  {
+   "seed": 21,
+   "state": "TX",
+   "role": "gov",
+   "ex": "S",
+   "board": true,
+   "observer": false,
+   "dir": "L2",
+   "overflowX": 0,
+   "controls": 53,
+   "boxless": 0,
+   "missing": 0,
+   "heading": "State of Texas",
+   "kicker": " THE GOVERNOR’S WORKING PAPERS · Texas S"
+  },
+  {
+   "seed": 21,
+   "state": "TX",
+   "role": "obs",
+   "ex": null,
+   "board": false,
+   "observer": true,
+   "dir": "LO",
+   "overflowX": 0,
+   "controls": 9,
+   "boxless": 0,
+   "missing": 0,
+   "heading": "Maya Brooks",
+   "kicker": " THE EXECUTIVE BRANCH · Texas · Q4 2027O"
+  },
+  {
+   "seed": 21,
+   "state": "NE",
+   "role": "pres",
+   "ex": "F",
+   "board": true,
+   "observer": false,
+   "dir": "L2",
+   "overflowX": 0,
+   "controls": 47,
+   "boxless": 0,
+   "missing": 0,
+   "heading": "State of the administration",
+   "kicker": " THE PRESIDENT’S MORNING BRIEF State of "
+  },
+  {
+   "seed": 21,
+   "state": "NE",
+   "role": "gov",
+   "ex": "S",
+   "board": true,
+   "observer": false,
+   "dir": "L2",
+   "overflowX": 0,
+   "controls": 53,
+   "boxless": 0,
+   "missing": 0,
+   "heading": "State of Nebraska",
+   "kicker": " THE GOVERNOR’S WORKING PAPERS · Nebrask"
+  },
+  {
+   "seed": 21,
+   "state": "NE",
+   "role": "obs",
+   "ex": null,
+   "board": false,
+   "observer": true,
+   "dir": "LO",
+   "overflowX": 0,
+   "controls": 9,
+   "boxless": 0,
+   "missing": 0,
+   "heading": "Ingrid Vance",
+   "kicker": " THE EXECUTIVE BRANCH · Nebraska · Q4 20"
+  },
+  {
+   "seed": 7,
+   "state": "OH",
+   "role": "pres",
+   "ex": "F",
+   "board": true,
+   "observer": false,
+   "dir": "L2",
+   "overflowX": 0,
+   "controls": 54,
+   "boxless": 0,
+   "missing": 0,
+   "heading": "State of the administration",
+   "kicker": " THE PRESIDENT’S MORNING BRIEF State of "
+  },
+  {
+   "seed": 7,
+   "state": "OH",
+   "role": "gov",
+   "ex": "S",
+   "board": true,
+   "observer": false,
+   "dir": "L2",
+   "overflowX": 0,
+   "controls": 51,
+   "boxless": 0,
+   "missing": 0,
+   "heading": "State of Ohio",
+   "kicker": " THE GOVERNOR’S WORKING PAPERS · Ohio St"
+  },
+  {
+   "seed": 7,
+   "state": "OH",
+   "role": "obs",
+   "ex": null,
+   "board": false,
+   "observer": true,
+   "dir": "LO",
+   "overflowX": 0,
+   "controls": 9,
+   "boxless": 0,
+   "missing": 0,
+   "heading": "Thea Cole",
+   "kicker": " THE EXECUTIVE BRANCH · Ohio · Q4 2027Ob"
+  },
+  {
+   "seed": 7,
+   "state": "TX",
+   "role": "pres",
+   "ex": "F",
+   "board": true,
+   "observer": false,
+   "dir": "L2",
+   "overflowX": 0,
+   "controls": 56,
+   "boxless": 0,
+   "missing": 0,
+   "heading": "State of the administration",
+   "kicker": " THE PRESIDENT’S MORNING BRIEF State of "
+  },
+  {
+   "seed": 7,
+   "state": "TX",
+   "role": "gov",
+   "ex": "S",
+   "board": true,
+   "observer": false,
+   "dir": "L2",
+   "overflowX": 0,
+   "controls": 53,
+   "boxless": 0,
+   "missing": 0,
+   "heading": "State of Texas",
+   "kicker": " THE GOVERNOR’S WORKING PAPERS · Texas S"
+  },
+  {
+   "seed": 7,
+   "state": "TX",
+   "role": "obs",
+   "ex": null,
+   "board": false,
+   "observer": true,
+   "dir": "LO",
+   "overflowX": 0,
+   "controls": 9,
+   "boxless": 0,
+   "missing": 0,
+   "heading": "Tomas Patel",
+   "kicker": " THE EXECUTIVE BRANCH · Texas · Q4 2027O"
+  },
+  {
+   "seed": 7,
+   "state": "NE",
+   "role": "pres",
+   "ex": "F",
+   "board": true,
+   "observer": false,
+   "dir": "L2",
+   "overflowX": 0,
+   "controls": 51,
+   "boxless": 0,
+   "missing": 0,
+   "heading": "State of the administration",
+   "kicker": " THE PRESIDENT’S MORNING BRIEF State of "
+  },
+  {
+   "seed": 7,
+   "state": "NE",
+   "role": "gov",
+   "ex": "S",
+   "board": true,
+   "observer": false,
+   "dir": "L2",
+   "overflowX": 0,
+   "controls": 47,
+   "boxless": 0,
+   "missing": 0,
+   "heading": "State of Nebraska",
+   "kicker": " THE GOVERNOR’S WORKING PAPERS · Nebrask"
+  },
+  {
+   "seed": 7,
+   "state": "NE",
+   "role": "obs",
+   "ex": null,
+   "board": false,
+   "observer": true,
+   "dir": "LO",
+   "overflowX": 0,
+   "controls": 9,
+   "boxless": 0,
+   "missing": 0,
+   "heading": "Harold Hughes",
+   "kicker": " THE EXECUTIVE BRANCH · Nebraska · Q4 20"
+  },
+  {
+   "seed": 55,
+   "state": "OH",
+   "role": "pres",
+   "ex": "F",
+   "board": true,
+   "observer": false,
+   "dir": "L2",
+   "overflowX": 0,
+   "controls": 45,
+   "boxless": 0,
+   "missing": 0,
+   "heading": "State of the administration",
+   "kicker": " THE PRESIDENT’S MORNING BRIEF State of "
+  },
+  {
+   "seed": 55,
+   "state": "OH",
+   "role": "gov",
+   "ex": "S",
+   "board": true,
+   "observer": false,
+   "dir": "L2",
+   "overflowX": 0,
+   "controls": 41,
+   "boxless": 0,
+   "missing": 0,
+   "heading": "State of Ohio",
+   "kicker": " THE GOVERNOR’S WORKING PAPERS · Ohio St"
+  },
+  {
+   "seed": 55,
+   "state": "OH",
+   "role": "obs",
+   "ex": null,
+   "board": false,
+   "observer": true,
+   "dir": "LO",
+   "overflowX": 0,
+   "controls": 9,
+   "boxless": 0,
+   "missing": 0,
+   "heading": "Robin Gomez",
+   "kicker": " THE EXECUTIVE BRANCH · Ohio · Q4 2027Ob"
+  },
+  {
+   "seed": 55,
+   "state": "TX",
+   "role": "pres",
+   "ex": "F",
+   "board": true,
+   "observer": false,
+   "dir": "L2",
+   "overflowX": 0,
+   "controls": 45,
+   "boxless": 0,
+   "missing": 0,
+   "heading": "State of the administration",
+   "kicker": " THE PRESIDENT’S MORNING BRIEF State of "
+  },
+  {
+   "seed": 55,
+   "state": "TX",
+   "role": "gov",
+   "ex": "S",
+   "board": true,
+   "observer": false,
+   "dir": "L2",
+   "overflowX": 0,
+   "controls": 53,
+   "boxless": 0,
+   "missing": 0,
+   "heading": "State of Texas",
+   "kicker": " THE GOVERNOR’S WORKING PAPERS · Texas S"
+  },
+  {
+   "seed": 55,
+   "state": "TX",
+   "role": "obs",
+   "ex": null,
+   "board": false,
+   "observer": true,
+   "dir": "LO",
+   "overflowX": 0,
+   "controls": 9,
+   "boxless": 0,
+   "missing": 0,
+   "heading": "Gus Schmidt",
+   "kicker": " THE EXECUTIVE BRANCH · Texas · Q4 2027O"
+  },
+  {
+   "seed": 55,
+   "state": "NE",
+   "role": "pres",
+   "ex": "F",
+   "board": true,
+   "observer": false,
+   "dir": "L2",
+   "overflowX": 0,
+   "controls": 51,
+   "boxless": 0,
+   "missing": 0,
+   "heading": "State of the administration",
+   "kicker": " THE PRESIDENT’S MORNING BRIEF State of "
+  },
+  {
+   "seed": 55,
+   "state": "NE",
+   "role": "gov",
+   "ex": "S",
+   "board": true,
+   "observer": false,
+   "dir": "L2",
+   "overflowX": 0,
+   "controls": 47,
+   "boxless": 0,
+   "missing": 0,
+   "heading": "State of Nebraska",
+   "kicker": " THE GOVERNOR’S WORKING PAPERS · Nebrask"
+  },
+  {
+   "seed": 55,
+   "state": "NE",
+   "role": "obs",
+   "ex": null,
+   "board": false,
+   "observer": true,
+   "dir": "LO",
+   "overflowX": 0,
+   "controls": 9,
+   "boxless": 0,
+   "missing": 0,
+   "heading": "Dana Moreno",
+   "kicker": " THE EXECUTIVE BRANCH · Nebraska · Q4 20"
+  }
+ ],
+ "matrixSummary": {
+  "rows": 27,
+  "mounted": 27,
+  "overflow": 0,
+  "deadHandlers": 0,
+  "boxless": 0
+ },
+ "legislation": {
+  "pres": {
+   "ok": true,
+   "sid": 6,
+   "vid": 13,
+   "titles": {
+    "signed": "Wage Uniformity Act",
+    "vetoed": "Jobs Competitiveness Act"
+   },
+   "recorded": {
+    "signed": 1,
+    "vetoed": 0
+   },
+   "signedState": "law",
+   "signedInLaws": true,
+   "vetoState": "dead",
+   "vetoChron": [
+    "veto"
+   ],
+   "vetoInLaws": false,
+   "lawCount": 1,
+   "q": 4
+  },
+  "gov": {
+   "ok": true,
+   "sid": 1,
+   "vid": 2,
+   "titles": {
+    "signed": "Health Access Act",
+    "vetoed": "Taxpayer Relief Act"
+   },
+   "recorded": {
+    "signed": 1,
+    "vetoed": 0
+   },
+   "signedState": "law",
+   "signedInLaws": true,
+   "vetoState": "dead",
+   "vetoChron": [
+    "veto"
+   ],
+   "vetoInLaws": false,
+   "lawCount": 1,
+   "q": 4
+  }
+ },
+ "painted": {
+  "pres@1440": {
+   "candidates": 219,
+   "samples": 44,
+   "skipped": 0,
+   "why": [],
+   "min": 5.27,
+   "below": []
+  },
+  "pres@1920": {
+   "candidates": 219,
+   "samples": 44,
+   "skipped": 0,
+   "why": [],
+   "min": 5.27,
+   "below": []
+  },
+  "gov@1440": {
+   "candidates": 221,
+   "samples": 45,
+   "skipped": 0,
+   "why": [],
+   "min": 5.71,
+   "below": []
+  },
+  "gov@1920": {
+   "candidates": 221,
+   "samples": 45,
+   "skipped": 0,
+   "why": [],
+   "min": 5.52,
+   "below": []
+  }
+ },
+ "keyboard": {
+  "tabReachedDesk": 6,
+  "withVisibleFocus": 6,
+  "budgetByEnter": {
+   "changed": true,
+   "board": true,
+   "focused": "bSet('edu',-1)"
+  },
+  "queueByEnter": {
+   "ok": true,
+   "href": "#xp-L2-matter-5",
+   "active": null,
+   "hash": "#xp-L2-matter-5"
+  },
+  "switchOff": {
+   "stored": 0,
+   "checked": "false"
+  }
+ },
+ "persistence": {
+  "switch": {
+   "stored": 0,
+   "checked": "false"
+  },
+  "afterReload": {
+   "set": 1,
+   "ok": true,
+   "board": true,
+   "round": true
+  },
+  "lawAfterReload": {
+   "ok": true,
+   "laws": 1,
+   "round": true,
+   "at": -1,
+   "lenA": 1183814,
+   "lenB": 1183814,
+   "around": null
+  },
+  "governorRound": {
+   "shipped": true,
+   "preview": true
+  },
+  "saveBytes": 1105241
+ },
+ "shots": {
+  "restored-after-failure": {
+   "file": "QA/screenshots/art-executive-optin/restored-after-failure.png",
+   "sha256": "6ed45aba08e813bbbe1759da4b16330e466c24b3bd1b09daef2531717e5917a1",
+   "bytes": 390645
+  },
+  "matrix-pres-TX": {
+   "file": "QA/screenshots/art-executive-optin/matrix-pres-TX.png",
+   "sha256": "c3458892616b833f403bcdf04fd667877aed5b5fc0ded1dfc13389957e21b678",
+   "bytes": 399360
+  },
+  "matrix-gov-NE": {
+   "file": "QA/screenshots/art-executive-optin/matrix-gov-NE.png",
+   "sha256": "8e1aa14e4341ca7e80119ea2668468ff426ad55adb994e31b70dd150de5edd54",
+   "bytes": 376357
+  },
+  "painted-pres-1440": {
+   "file": "QA/screenshots/art-executive-optin/painted-pres-1440.png",
+   "sha256": "493d15cee565b93743eabe8ac791443e913dc541e6f499e72b97f596f8b09721",
+   "bytes": 193608
+  },
+  "painted-pres-1920": {
+   "file": "QA/screenshots/art-executive-optin/painted-pres-1920.png",
+   "sha256": "8e9ce5eac581ea2c74c10eda7e0160f5eee0e8dbd127854feb1ae4b8a9645690",
+   "bytes": 217834
+  },
+  "painted-gov-1440": {
+   "file": "QA/screenshots/art-executive-optin/painted-gov-1440.png",
+   "sha256": "e3a2214c9c8ca1ca7c36b72609ebb02ec3ac0f322f276878fb7a631761addfca",
+   "bytes": 182709
+  },
+  "painted-gov-1920": {
+   "file": "QA/screenshots/art-executive-optin/painted-gov-1920.png",
+   "sha256": "86c0d9b50be1ac859e0f282ee581c11f85e24c0a845294fd54d3a1f201cff199",
+   "bytes": 221076
+  }
+ },
+ "errors": [],
+ "rejects": []
+}

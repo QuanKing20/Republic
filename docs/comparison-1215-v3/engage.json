@@ -1,0 +1,294 @@
+{
+  "legislature": {
+    "original": {
+      "variant": "original",
+      "shape": {
+        "lgx": null,
+        "m1": false,
+        "m2": false,
+        "tabs": 1,
+        "seats": 203,
+        "expected": 203
+      },
+      "vote": {
+        "yea": 1,
+        "nay": 0
+      },
+      "hasExistingControls": true,
+      "projection": {
+        "beforeCount": null
+      }
+    },
+    "M1": {
+      "variant": "M1",
+      "shape": {
+        "lgx": null,
+        "m1": true,
+        "m2": false,
+        "tabs": 0,
+        "seats": 203,
+        "expected": 203
+      },
+      "vote": {
+        "yea": 1,
+        "nay": 0
+      },
+      "hasExistingControls": true,
+      "memberProfile": 54,
+      "projection": {
+        "beforeCount": null
+      }
+    },
+    "M2": {
+      "variant": "M2",
+      "shape": {
+        "lgx": null,
+        "m1": false,
+        "m2": true,
+        "tabs": 0,
+        "seats": 203,
+        "expected": 203
+      },
+      "vote": {
+        "yea": 1,
+        "nay": 0
+      },
+      "hasExistingControls": true,
+      "memberProfile": 54,
+      "projection": {
+        "beforeCount": null
+      }
+    },
+    "A": {
+      "variant": "A",
+      "shape": {
+        "lgx": "institutional",
+        "m1": false,
+        "m2": false,
+        "tabs": 0,
+        "seats": 203,
+        "expected": 203
+      },
+      "vote": {
+        "yea": 1,
+        "nay": 0
+      },
+      "projection": {
+        "beforeCount": 116,
+        "yeaCount": 95,
+        "nayCount": 94
+      },
+      "committee": "fin",
+      "keyboard": {
+        "member": 54,
+        "seat": 19,
+        "tabStops": 8
+      },
+      "amendment": {
+        "amBefore": 0,
+        "amAfter": 1,
+        "budBefore": 120,
+        "budAfter": 118
+      },
+      "caucus": {
+        "before": 8,
+        "after": 7
+      }
+    },
+    "B": {
+      "variant": "B",
+      "shape": {
+        "lgx": "operations",
+        "m1": false,
+        "m2": false,
+        "tabs": 0,
+        "seats": 203,
+        "expected": 203
+      },
+      "vote": {
+        "yea": 1,
+        "nay": 0
+      },
+      "projection": {
+        "beforeCount": 116,
+        "yeaCount": 95,
+        "nayCount": 94
+      },
+      "committee": "fin",
+      "keyboard": {
+        "member": 54,
+        "seat": 19,
+        "tabStops": 8
+      },
+      "amendment": {
+        "amBefore": 0,
+        "amAfter": 1,
+        "budBefore": 120,
+        "budAfter": 118
+      },
+      "caucus": {
+        "before": 8,
+        "after": 7
+      }
+    }
+  },
+  "elections": {
+    "original": {
+      "variant": "original",
+      "a11yShape": {
+        "clsA": false,
+        "clsB": false,
+        "clsC": false,
+        "sceneArt": false,
+        "mapNodes": 52,
+        "fold": false,
+        "briefFold": false,
+        "candidateLines": 3
+      },
+      "ad": {
+        "cashBefore": 68,
+        "cashAfter": 57
+      },
+      "campaign": {
+        "cap0": 4,
+        "cap1": 3,
+        "cash0": 60,
+        "cash1": 68
+      }
+    },
+    "A": {
+      "variant": "A",
+      "a11yShape": {
+        "clsA": true,
+        "clsB": false,
+        "clsC": false,
+        "sceneArt": false,
+        "mapNodes": 0,
+        "fold": true,
+        "briefFold": true,
+        "candidateLines": 2
+      },
+      "ad": {
+        "cashBefore": 68,
+        "cashAfter": 57
+      },
+      "campaign": {
+        "cap0": 4,
+        "cap1": 3,
+        "cash0": 60,
+        "cash1": 68
+      }
+    },
+    "B": {
+      "variant": "B",
+      "a11yShape": {
+        "clsA": false,
+        "clsB": true,
+        "clsC": false,
+        "sceneArt": false,
+        "mapNodes": 0,
+        "fold": true,
+        "briefFold": true,
+        "candidateLines": 2
+      },
+      "ad": {
+        "cashBefore": 68,
+        "cashAfter": 57
+      },
+      "campaign": {
+        "cap0": 4,
+        "cap1": 3,
+        "cash0": 60,
+        "cash1": 68
+      }
+    },
+    "C": {
+      "variant": "C",
+      "a11yShape": {
+        "clsA": false,
+        "clsB": false,
+        "clsC": true,
+        "sceneArt": false,
+        "mapNodes": 0,
+        "fold": true,
+        "briefFold": true,
+        "candidateLines": 2
+      },
+      "ad": {
+        "cashBefore": 68,
+        "cashAfter": 57
+      },
+      "campaign": {
+        "cap0": 4,
+        "cap1": 3,
+        "cash0": 60,
+        "cash1": 68
+      }
+    }
+  },
+  "executive": {
+    "a": {
+      "mode": "a",
+      "lazy": {
+        "ordc": 0,
+        "open": 0,
+        "lazy": 1
+      },
+      "order": {
+        "slotsBefore": 4,
+        "slotsAfter": 3,
+        "ordersBefore": 2,
+        "ordersAfter": 3
+      },
+      "bill": {
+        "signed": 1,
+        "vetoed": 0
+      },
+      "replace": {
+        "before": 0,
+        "after": 1
+      },
+      "nomination": {
+        "before": 1,
+        "after": 0
+      },
+      "budget": {
+        "changed": true
+      }
+    },
+    "b": {
+      "mode": "b",
+      "order": {
+        "slotsBefore": 4,
+        "slotsAfter": 3,
+        "ordersBefore": 2,
+        "ordersAfter": 3
+      },
+      "bill": {
+        "signed": 1,
+        "vetoed": 0
+      },
+      "replace": {
+        "before": 0,
+        "after": 1
+      },
+      "nomination": {
+        "before": 1,
+        "after": 0
+      },
+      "budget": {
+        "changed": true
+      },
+      "tabs": {
+        "focus": "xgt-cabinet",
+        "selected": "xgt-cabinet"
+      }
+    }
+  },
+  "errors": [],
+  "executiveFallback": {
+    "partial": true,
+    "whole": true,
+    "rows": 7
+  }
+}
