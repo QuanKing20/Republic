@@ -1,0 +1,101 @@
+/* CH40 comparison-only overlay. Nothing applies unless <html data-ch40="A|B"> is set (default: off = exact V8.1).
+   Scope: citizen Office, People, History, Stories (creator assessed only; no effective change). Uses existing tokens and approved painted scenes only.
+   A "Working desk": compact identity, action first, empty cards folded, rails stay but shrink.
+   B "Briefing & roster": art stays large, one reading order (brief, then desk), roster rows instead of portrait cards. */
+
+/* ---------- shared: calm empties, no all-caps display titles ---------- */
+html[data-ch40] .shell .view[data-screen="Stories"] .scene-heading h2{text-transform:none;letter-spacing:0;font-family:var(--ch-serif,Georgia,serif);font-weight:400}
+html[data-ch40] .shell .view[data-screen="Office"] .office-district-note p.m:nth-of-type(2){display:none} /* generic filler sentence */
+html[data-ch40] .ch40-none{display:none}
+html[data-ch40] .front.ch40-allnone::after{content:"No paper has covered you yet. Coverage follows what you do in the district.";display:block;padding:10px 2px;color:var(--ch-soft,#d3cabb);font-size:14px;line-height:1.5}
+html[data-ch40] .ch40-empty{opacity:.92}
+
+/* =====================  A · WORKING DESK  ===================== */
+/* Office */
+html[data-ch40="A"] .shell .view[data-screen="Office"] .office-head{min-height:0;padding:14px 20px;margin-bottom:14px;grid-template-columns:auto minmax(0,1fr)}
+html[data-ch40="A"] .shell .view[data-screen="Office"] .office-head-portrait .pt{width:88px}
+html[data-ch40="A"] .shell .view[data-screen="Office"] .office-head h1{font-size:clamp(26px,2.4vw,34px);margin:2px 0}
+html[data-ch40="A"] .shell .view[data-screen="Office"] .office-head-line{margin:2px 0 0}
+html[data-ch40="A"] .office-front{grid-template-columns:minmax(0,1.5fr) minmax(300px,.8fr);gap:14px}
+html[data-ch40="A"] .office-path{border-left:3px solid var(--ch-accent,#f4cd85)}
+html[data-ch40="A"] .office-rail{position:sticky;top:8px;max-height:calc(100vh - 150px);overflow:auto;scrollbar-width:thin}
+html[data-ch40="A"] .office-rail>.c{padding:12px 14px}
+html[data-ch40="A"] .office-rail .office-press{display:none} /* press echo repeats the Press tab */
+/* People */
+html[data-ch40="A"] .shell .view[data-screen="People"] header.scene{min-height:0}
+html[data-ch40="A"] .shell .view[data-screen="People"] header.scene .cap{min-height:0;padding-block:10px}
+html[data-ch40="A"] .shell .view[data-screen="People"] header.scene,
+html[data-ch40="A"] .shell .view[data-screen="Stories"] header.scene{height:96px;min-height:96px;margin-bottom:12px}
+html[data-ch40="A"] .people-summary.ch40-flat{display:block;padding:10px 16px}
+html[data-ch40="A"] .people-summary.ch40-flat>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;width:auto}
+html[data-ch40="A"] .people-summary.ch40-flat .relationship-distribution,
+html[data-ch40="A"] .people-summary.ch40-flat .relationship-labels,
+html[data-ch40="A"] .people-summary.ch40-flat .people-summary-note{display:none}
+html[data-ch40="A"] .people-summary.ch40-flat h3{margin:0;font-size:22px}
+html[data-ch40="A"] .people-summary.ch40-flat .command-kicker{display:inline-block;margin-right:12px}
+html[data-ch40="A"] .people-summary.ch40-flat .relationship-bar-note{display:inline;margin:0}
+html[data-ch40="A"] .people-filters{grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:end;gap:10px;margin-block:8px}
+html[data-ch40="A"] #people-cards.people-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+html[data-ch40="A"] #people-cards.people-grid .person-card .person-art img{width:100%;height:auto;aspect-ratio:5/6;object-fit:cover}
+html[data-ch40="A"] #people-cards.people-grid .person-background{display:none}
+html[data-ch40="A"] .people-layout{grid-template-columns:minmax(0,1fr) 270px}
+html[data-ch40="A"] .people-layout>div:nth-child(2){position:sticky;top:8px;align-self:start;max-height:calc(100vh - 150px);overflow:auto;scrollbar-width:thin}
+/* History */
+html[data-ch40="A"] .history-report .report-hero{min-height:0;height:128px}
+html[data-ch40="A"] .history-report .ch40-empty{padding:10px 14px}
+html[data-ch40="A"] .history-report .ch40-empty h3{margin:0 0 4px;font-size:12px}
+html[data-ch40="A"] .history-report .ch40-empty p{margin:0}
+html[data-ch40="A"] .history-report .cols{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+/* Stories */
+html[data-ch40="A"] .story-command{padding-block:6px}
+html[data-ch40="A"] body[data-ss] .view[data-screen="Stories"] .story-columns{grid-template-columns:minmax(0,1fr) 260px}
+html[data-ch40="A"] body[data-ss] .view[data-screen="Stories"] .story-columns .case{max-width:78ch}
+html[data-ch40="A"] body[data-ss] .view[data-screen="Stories"] .story-columns .case h3{font-size:clamp(26px,2.3vw,34px)}
+
+/* =====================  B · BRIEFING & ROSTER  ===================== */
+/* Office: one reading order. Art band stays large; the briefing, desk and standing sit in a 3-zone grid. */
+html[data-ch40="B"] .shell .view[data-screen="Office"] .office-head{min-height:200px;padding:18px 24px;grid-template-columns:auto minmax(0,1fr)}
+html[data-ch40="B"] .shell .view[data-screen="Office"] .office-head-portrait .pt{width:120px}
+html[data-ch40="B"] .office-front{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;align-items:start}
+html[data-ch40="B"] .office-main,html[data-ch40="B"] .office-rail{display:contents}
+html[data-ch40="B"] .office-path{grid-column:1/-1;order:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);column-gap:22px;border-top:2px solid var(--ch-accent,#f4cd85)}
+html[data-ch40="B"] .office-path>header{grid-column:1;grid-row:1/4}
+html[data-ch40="B"] .office-path .office-path-tasks{grid-column:2;grid-row:1}
+html[data-ch40="B"] .office-path>button.s{grid-column:2;grid-row:2;justify-self:start}
+html[data-ch40="B"] .office-path .office-path-steps{grid-column:2;grid-row:3}
+html[data-ch40="B"] .office-deskcol{order:2}
+html[data-ch40="B"] .office-rail>section:first-child{order:3} /* Grassroots */
+html[data-ch40="B"] .office-main>div.c{order:5}
+html[data-ch40="B"] .office-rail>details{order:4}
+html[data-ch40="B"] .office-district-note{order:6}
+html[data-ch40="B"] .office-brief{order:7}
+html[data-ch40="B"] .office-press{order:8;grid-column:1/-1}
+html[data-ch40="B"] .office-press .office-news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* People: roster rows, portraits small, relationship readable */
+html[data-ch40="B"] .shell .view[data-screen="People"] header.scene{height:120px;min-height:120px}
+html[data-ch40="B"] .people-summary.ch40-flat{grid-template-columns:1fr auto;padding:12px 16px}
+html[data-ch40="B"] .people-summary.ch40-flat .relationship-distribution{display:none}
+html[data-ch40="B"] .people-summary.ch40-flat .people-summary-note{display:none}
+html[data-ch40="B"] .people-filters{grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:end;gap:10px}
+html[data-ch40="B"] .people-layout{grid-template-columns:minmax(0,1fr) 300px}
+html[data-ch40="B"] #people-cards.people-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+html[data-ch40="B"] #people-cards.people-grid .person-card{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;text-align:left;padding:6px 10px 6px 6px;min-height:68px}
+html[data-ch40="B"] #people-cards.people-grid .person-card .person-art img{width:56px;height:68px;object-fit:cover;border-radius:3px;display:block}
+html[data-ch40="B"] #people-cards.people-grid .person-card .person-info{display:grid;gap:1px;min-width:0}
+html[data-ch40="B"] #people-cards.people-grid .person-name{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-ch40="B"] #people-cards.people-grid .person-background{display:none}
+html[data-ch40="B"] #people-cards.people-grid .person-relationship{display:flex;align-items:center;gap:8px}
+/* History: timeline spine first */
+html[data-ch40="B"] .history-report .report-hero{height:128px;min-height:0}
+html[data-ch40="B"] .history-report .ch40-empty{display:flex;gap:14px;align-items:baseline;padding:10px 16px;border-style:dashed}
+html[data-ch40="B"] .history-report .ch40-empty h3{margin:0;min-width:150px;font-size:12px}
+html[data-ch40="B"] .history-report .ch40-empty p{margin:0}
+html[data-ch40="B"] .history-report .cols{display:grid;grid-template-columns:1fr;gap:8px}
+html[data-ch40="B"] .history-report .cols>div{display:grid;gap:8px}
+html[data-ch40="B"] .history-report .cols>div:last-child{order:-1}
+/* Stories: filing index on the left, one case on the right */
+html[data-ch40="B"] .shell .view[data-screen="Stories"] header.scene{height:120px;min-height:120px}
+html[data-ch40="B"] body[data-ss] .view[data-screen="Stories"] .story-columns{display:grid;align-items:start;grid-template-columns:280px minmax(0,1fr);gap:20px}
+html[data-ch40="B"] body[data-ss] .view[data-screen="Stories"] .story-columns>div:first-child{grid-column:2;grid-row:1;max-width:none;margin:0;width:auto}
+html[data-ch40="B"] body[data-ss] .view[data-screen="Stories"] .story-columns>div:last-child{grid-column:1;grid-row:1;position:sticky;top:8px;align-self:start;max-height:calc(100vh - 150px);overflow:auto;scrollbar-width:thin}
+html[data-ch40="B"] body[data-ss] .view[data-screen="Stories"] .story-columns .case{max-width:80ch}
