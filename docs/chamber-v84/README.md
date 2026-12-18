@@ -50,7 +50,13 @@ Under `?ch42=off` at 1440×900 with 200% zoom emulation, the two Portrait creato
 
 ## V8.4 ZIP (fresh extraction verified)
 
-ZIP built after the packaging checkpoint; exact path, bytes, SHA-256 and fresh-extraction verification are recorded in the follow-up documentation commit.
+- **Absolute path:** `D:\Documents\Republic\Republic-worktrees\chamber-v84-creator-integration\dist\Republic-Chamber-V8.4-1217.zip`
+- **Bytes:** 39,655,398
+- **SHA-256:** `a0987ff3ff2db9a29798400811234a64c56b982548232fe5d76f4e3b0bfe6be2`
+- **Entries:** 801 (top-level `Game/`, `Screens/`, `SOURCES.json`, `START HERE.html`, `READ ME.txt`, `MANIFEST.json`; no nested ZIP)
+- **Package manifest revision:** `b440d6eb09a516d827931b0f24efff3bda9fa6e1` (commit at which `bundle.py` built the ZIP; a later commit only updates documentation and verification tooling, not payload files)
+- **Fresh extraction:** extracted with Python `zipfile` to `D:\Documents\Republic\Freebuff-PoliticalIntelligence\qa-report\ch47\extract-V84`; `node tools/qa/comparison-v8_4/verify.cjs <extract>` passed **800 payload hashes**, 170 screenshot images (162 inherited + 8 V8.4), manifest schema and pins (including #326 `12e99171` and #321 `5b492b05`, #325 absent), Opening C lock, V7/V6/V5 preservation, CH19/CH22 national screens, CH27 playability and visible legislative guidance, shell/Executive hierarchy/People/Courts/Stories/Laws/Drafting and refinement interactions, CH43 corrections, and CH47 default-off, creator A/B and R information assertions (including the Identity-only aging strip).
+- **V8.3 ZIP preserved unchanged:** `..\chamber-v83-chart-accessibility\dist\Republic-Chamber-V8.3-1217.zip`, 38,307,403 bytes, SHA-256 `c399a6944329dab024965bb485481d8e19a8549c5c1eb80c20e329eb87fef7e5`. V7/V8/V8.1/V8.2 packages, tooling and ZIPs remain untouched; production source hashes are unchanged.
 
 ## How to open the package (plain steps)
 
