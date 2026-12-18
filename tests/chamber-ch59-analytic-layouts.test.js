@@ -10,7 +10,7 @@ test("CH59 stylesheet is fully scoped to the default-off switch", () => {
   const sels = css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/@media[^{]*\{/g, "").split("}").map(b => b.split("{")[0].trim()).filter(Boolean);
   assert.ok(sels.length >= 40);
   const top = g => { const out = []; let d = 0, cur = ""; for (const ch of g) { if (ch === "(" || ch === "[") d++; if (ch === ")" || ch === "]") d--; if (ch === "," && !d) { out.push(cur); cur = ""; } else cur += ch; } out.push(cur); return out; };
-  for (const g of sels) for (const s of top(g)) assert.match(s.trim(), /^html\[data-ch59="on"\] /, "unscoped selector: " + s);
+  for (const g of sels) for (const s of top(g)) assert.match(s.trim(), /^html\[data-ch59="on"\](\[data-ch59v(="[AB]")?\])? /, "unscoped selector: " + s);
 });
 test("each analytic screen has its own composition rules", () => {
   for (const t of ["Justice", "Economy", "Energy", "History"]) assert.ok(css.includes(`[data-screen="${t}"]`), t);
