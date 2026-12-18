@@ -82,6 +82,8 @@ test("CH47 preserves V8.3 corrections, presets, national default and unique legi
   assert.match(build84, new RegExp("'guidanceText': '" + GUIDANCE.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "'"));
   assert.doesNotMatch(js42 + js40, /Preview\.national\s*=|ST\.nat\s*=/);
   assert.match(start84, /default off/);
+  assert.match(start84, /Game\/index\.html\?ch42=A/);
+  assert.doesNotMatch(start84, /Game\/index\.html\?look=original&ch42=/);
 });
 
 test("CH47 extracted verification covers creator A/B, R info, default off, independent switches and CH43", () => {
