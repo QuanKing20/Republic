@@ -287,8 +287,8 @@
       "task": "CH61-R1 integrated compatibility and usability blockers (same branch/PR #349)",
       "files": {
         "src/ch61-r1.css": {
-          "sha256": "851a4b610e97ba763c052dd4d90cd686598658831e8cf1571be21038b83e054a",
-          "bytes": 9763
+          "sha256": "60fb2b4859fc12881872d908c16fcb7c8c26764dabc99dfcc3104ed94690cc68",
+          "bytes": 9620
         },
         "src/ch61-r1.js": {
           "sha256": "1958f3f72301f6a06e03cc3127e7b1887ec3d0d50720ef36dd478789a236ce56",
@@ -354,10 +354,10 @@
         }
       },
       "ch52PatchedSha256": "1e68c4938e78a4bc64301fa5f51d8712154c2f2f8eb6df5b6756d33fe5d0abaf",
-      "ch52PatchScript": "005667f703d181423a4d5d0e8c49c179731f44dd4ac5b870d67cdb6421bfc498",
+      "ch52PatchScript": "13128524b61323bd537fd0b1740c563135bfdce4cfc4d6b97fb8d96bf542e40a",
       "own": {
-        "chamber-ch63.css": "f8666b6463ce819148268a48810fb2508de3d633297eae4c7c9e32cb6c3cab23",
-        "chamber-ch63.js": "078904c52b29c63f6a3e1b95da813cde94895ec048af3b7ef77238f4f57e0c56"
+        "chamber-ch63.css": "d0572618ef0551e83f309982ba77aa9c8b20aae515b1401d9db382a091ee4f36",
+        "chamber-ch63.js": "0af556fdf352596777abc3d6aad3ae947fe904714e7e6a3fe51944fab252d39a"
       },
       "switches": "?ch52=on|off, ?ch59=on|off, ?ch63=on|off (both)",
       "default": "off"
@@ -508,7 +508,7 @@
     "src/chamber-ch52.css": "9ab151cfb171d44e8e495fb8eb8fae2a89f69c7c826fcaf4ec45f78f028cad3b",
     "src/chamber-ch63.js": "0af556fdf352596777abc3d6aad3ae947fe904714e7e6a3fe51944fab252d39a",
     "src/chamber-ch63.css": "d0572618ef0551e83f309982ba77aa9c8b20aae515b1401d9db382a091ee4f36",
-    "CH63-INHERITED.json": "47a7256b97c0f7bdad20d2c122ce4f751ee2915263029f10fe1762792824c787"
+    "CH63-INHERITED.json": "45058214d0748d5e4835b0edcd6de6d033f321cee7220796f0f8df82b4a5a74d"
   },
   "ch61Patches": [
     {
