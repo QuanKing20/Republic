@@ -3,7 +3,7 @@
 // substantive amendments, negotiation (deals/commitments), hearings with testimony, inbox, stories, consequences.
 // ---- memory: every relationship is the decayed sum of things that actually happened
 const HL={vote:10,help:12,slight:12,betray:30,kept:20,sw:20,end:12,note:8,met:6};
-const decay=e=>rPower(.5,(G.n.q-e.q)/(HL[e.k]||10)),wt=e=>e.w*decay(e);
+const decay=e=>Math.pow(.5,(G.n.q-e.q)/(HL[e.k]||10)),wt=e=>e.w*decay(e);
 // the same standing as relOf, without storing it: for screens, which must not change the game
 function relPeek(m){let s=0;for(const e of m.mem||[])s+=wt(e);return cl(Math.round(s),-100,100)}
 function relOf(m){let s=0;for(const e of m.mem||[])s+=wt(e);m.rel=cl(Math.round(s),-100,100);return m.rel}
@@ -660,7 +660,7 @@ function officeTick(){if(G.off<0)G.inbox.forEach(i=>{if(i.st=="open"&&OFFK.inclu
 // reward effective legislators (Volden and Wiseman, Legislative Effectiveness in the U.S. Congress), but the effect is modest next to
 // partisanship, so the term is bounded. It is deliberately not part of approval (laws already lift approval for a while): approval is
 // what voters feel now; this is the career record the press and rivals cite when you run for a higher seat.
-function recordPts(){const acc=G.me.acc||[];let L=0;for(const a of acc)if(a&&a.q!=null)L+=rPower(.5,Math.max(0,G.n.q-a.q)/12);const E=.15*Math.max(0,G.yrs||0);return cl(.45*(L-E),-1.5,3)}
+function recordPts(){const acc=G.me.acc||[];let L=0;for(const a of acc)if(a&&a.q!=null)L+=Math.pow(.5,Math.max(0,G.n.q-a.q)/12);const E=.15*Math.max(0,G.yrs||0);return cl(.45*(L-E),-1.5,3)}
 // Experiment switch (not saved): ELX 0 = current rules, 1 = moderate, 2 = strong consequences. Extra weight on approval is relative to what
 // peers in that office typically have (APM), so the average player is unchanged and only better or worse performance moves the result.
 const APM={ush:38,uss:26,gov:25,pres:23,seat:43,ss:38},APS=[[0,0],[1,{seat:.13,ss:.14,ush:.16,gov:.2,uss:.2,pres:.25}],[2,{seat:.2,ss:.22,ush:.25,gov:.33,uss:.33,pres:.4}]];

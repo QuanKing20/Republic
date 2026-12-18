@@ -79,7 +79,7 @@ PROV.housing={sup:"full",stat:(s,p)=>p.units/((p.len||16)/4)*p.cost/pp(s),lean:(
  val(p,x,s){if(!(p.units>=1))return"must build at least one home";p.len=p.len||16;if(p.len<4||p.len>80)return"construction must take 1–20 years";if(p.cost<50000||p.cost>1e6)return"cost per home must be $50,000–$1,000,000";
   const hh=pp(s)/2.5,rate=p.units/(p.len/4)/hh;if(rate>.015)return`${(rate*100).toFixed(1)}% of the housing stock a year exceeds realistic construction capacity (max 1.5%)`;return null},
  tk(s,it,X,rat,P){const p=it.p,rt=it.rt,qa=rt.qa++,yrs=p.len/4,hh=P/2.5;rt.pipe=rt.pipe||[0,0,0,0];
-  const cap=cl(1-.06*(s.reg-5),.4,1.3),uc=p.cost*(1+.05*(s.reg-5)),st=qa<yrs*4?p.units/(yrs*4)*cap*(1-rPower(.5,qa+1))*rat:0,done=rt.pipe.shift();rt.pipe.push(st);
+  const cap=cl(1-.06*(s.reg-5),.4,1.3),uc=p.cost*(1+.05*(s.reg-5)),st=qa<yrs*4?p.units/(yrs*4)*cap*(1-.5**(qa+1))*rat:0,done=rt.pipe.shift();rt.pipe.push(st);
   X.hb+=1.2*done/hh;X.cost+=st*uc*4/P;X.adm+=st*uc*4/P*.04;rec(it,"started",st);rec(it,"homesCompleted",done);rec(it,"spent",st*uc);it.out.unitCost=Math.round(uc)},
  msg:(p,s,A,B)=>`Construction runs ${(p.len)/4} years with a 1-year build lag; stricter regulation slows and raises the cost of building. Housing cost ratio ${sg(B.h-A.h)} over the window.`};
 PROV.bracket={sup:"partial",note:"income distribution approximated (lognormal); behavioral response works through investment",
@@ -92,7 +92,7 @@ PROV.bracket={sup:"partial",note:"income distribution approximated (lognormal); 
 PROV.credit={sup:"partial",note:"refundable credit; recipient counts approximate population shares",stat:(s,p)=>.9*p.amt*elig(s,p),lean:()=>.3,
  desc:p=>`${usd(p.amt)} ${TX[p.k]}-tax credit for ${elDesc(p)}`,
  val:p=>p.amt<1||p.amt>20000?"credit must be $1–$20,000 per recipient":null,
- tk(s,it,X,rat,P){const p=it.p,qa=it.rt.qa++,tk=.9*(1-rPower(.4,qa+1)),el=elig(s,p),c=p.amt*el*tk*rat;const lk=p.aud?.01:.06;X.rev-=c;X.adm+=c*(p.aud?.06:.03);{const pf=poorFrac(s,p);X.cp+=c*(1-lk)*pf;X.co+=c*(1-lk)*(1-pf)}rec(it,"forgoneRevenue",c*P/4);rec(it,"improper",c*lk*P/4);it.out.claims=Math.round(el*P*tk)},
+ tk(s,it,X,rat,P){const p=it.p,qa=it.rt.qa++,tk=.9*(1-.4**(qa+1)),el=elig(s,p),c=p.amt*el*tk*rat;const lk=p.aud?.01:.06;X.rev-=c;X.adm+=c*(p.aud?.06:.03);{const pf=poorFrac(s,p);X.cp+=c*(1-lk)*pf;X.co+=c*(1-lk)*(1-pf)}rec(it,"forgoneRevenue",c*P/4);rec(it,"improper",c*lk*P/4);it.out.claims=Math.round(el*P*tk)},
  msg:(p,s,A,B)=>`About ${Math.round(elig(s,p)*100)}% of residents are eligible; claims ramp up over several quarters and relieve poverty in proportion to how many recipients are poor.`};
 PROV.exempt={sup:"partial",note:"group shares of the tax base are approximated by population shares",
  stat:(s,p)=>exBase(s,p)*exShare(s,p),lean:()=>.1,desc:p=>`exempt ${p.cat||elDesc(p)} from the ${TX[p.k]} tax`,
@@ -103,7 +103,7 @@ const FBK={inc:"inc",sal:"exc",corp:"corp",prop:"prop"},exBase=(s,p,fed)=>{const
 PROV.program={sup:"full",stat:(s,p)=>p.per!=null?p.per*elig(s,p)*MAXT:p.budget/pp(s),lean:()=>.5,
  desc:p=>`${AREAN[p.area]} program: ${p.per!=null?usd(p.per)+" per recipient":usd(p.budget/1e6)+"M a year"} for ${elDesc(p)}`,
  val:p=>p.per!=null&&(p.per<1||p.per>50000)?"benefit must be $1–$50,000 per recipient a year":p.budget!=null&&p.budget<1e5?"program budget is too small to matter":null,
- tk(s,it,X,rat,P){const p=it.p,qa=it.rt.qa++,ra=1-rPower(.6,qa+1),el=elig(s,p);let cost,en=0;
+ tk(s,it,X,rat,P){const p=it.p,qa=it.rt.qa++,ra=1-.6**(qa+1),el=elig(s,p);let cost,en=0;
   if(p.per!=null){en=el*P*MAXT*ra;cost=en*p.per/P}else cost=p.budget/P*ra;cost*=rat;const ad=cost*(.08+(qa<2?.04:0));
   const lk=p.aud?.01:.06,ad2=ad+(p.aud?cost*.03:0);X.cost+=cost;X.adm+=ad2;if(p.area=="wel"){const pf=poorFrac(s,p);X.cp+=cost*(1-lk)*pf;X.co+=cost*(1-lk)*(1-pf)}else X.pe[p.area]=(X.pe[p.area]||0)+cost*(1-lk);
   rec(it,"spent",cost*P/4);rec(it,"admin",ad2*P/4);rec(it,"improper",cost*lk*P/4);it.out.eligible=Math.round(el*P);it.out.enrolled=Math.round(en||el*P*ra*MAXT)},

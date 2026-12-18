@@ -1,0 +1,95 @@
+✖ V7/V8 integrates the exact qualified shell, career-navigation and CH19 national-screen sources without touching V6/V5 tooling (11.2531ms)
+✔ Foundation button overrides exclude the Executive .xg workspace so selection hierarchy survives (1.1455ms)
+✔ V7 Designs Navigation and Settings share ST.shell while legacy proto shells stay explicit (17.0246ms)
+✔ V7 review fixes cover Dispatch focus overlay, collapsed labels and rail-pin accessible name (2.5809ms)
+✖ V8 source integrity validates LF and complete CRLF checkouts of every pinned V7/V8 source (17.0712ms)
+✔ V8 source-integrity manifest records the exact upstream pins and the three minimal CH19 hook deltas (1.3993ms)
+✖ V8 CH19 changes only the recorded hooks relative to the pinned V7 base in ui.js, menu.js and index.html (4.1861ms)
+✔ V8 pinned source files carry -text attributes so fresh Windows and Linux checkouts preserve the LF blob (0.6897ms)
+✔ V8 source integrity rejects changed content, mixed endings, lone CR, invalid UTF-8 and wrong Git blobs (15.229ms)
+✔ the runner exercises the defect, can fail, and measures the real page (1.2625ms)
+✖ the evidence was measured on this revision and rejected nothing (4.3957ms)
+✔ installing the player in an executive office stores that office's constituency and round-trips it (1.1695ms)
+✔ a stale district record is preserved by the load and reconciled by the next quarter (0.6731ms)
+✔ five save/load cycles in every office level keep the same stored game (0.8017ms)
+✔ a governorship saved mid-career replays identically from the save (0.4651ms)
+✔ an older save with no district still loads, gets one, and invents nobody (0.942ms)
+✔ the real page loads the governor save unchanged and names the state as the constituency (0.5639ms)
+✔ in process: loading a governor's save changes no stored field, and the quarter reconciles it (199.8643ms)
+✔ the load path keeps a stored district; the derivation lives in the office change and the quarter (74.5736ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 15
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 376.6062
+
+✖ failing tests:
+
+test at tests\chamber-v7.test.js:8:1
+✖ V7/V8 integrates the exact qualified shell, career-navigation and CH19 national-screen sources without touching V6/V5 tooling (11.2531ms)
+  Error: src/natview.js: canonical LF SHA-256 mismatch (actual 9da7228fb7824c14732c520eeaefd6a47d36865bd455c2dfceeac83e3c05d172, expected 3adbc395d2e1bfdd83367965a157e687bbc6de088a0c32400515f0743ef9929e); src/natview.js: Git blob SHA-1 mismatch (actual c50d9cbe6d4bdb129bfe36ad0c2a62f6c326a6a4, expected e66bb054bc37f9dc7b2687214220dbc14131c033)
+      at Object.verify (C:\Users\dquan\Projects\Republic-worktrees\chamber-determinism-containment\tools\qa\source-integrity.js:59:25)
+      at TestContext.<anonymous> (C:\Users\dquan\Projects\Republic-worktrees\chamber-determinism-containment\tests\chamber-v7.test.js:15:30)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+
+test at tests\chamber-v8.test.js:10:1
+✖ V8 source integrity validates LF and complete CRLF checkouts of every pinned V7/V8 source (17.0712ms)
+  Error: src/natview.js: canonical LF SHA-256 mismatch (actual 9da7228fb7824c14732c520eeaefd6a47d36865bd455c2dfceeac83e3c05d172, expected 3adbc395d2e1bfdd83367965a157e687bbc6de088a0c32400515f0743ef9929e); src/natview.js: Git blob SHA-1 mismatch (actual c50d9cbe6d4bdb129bfe36ad0c2a62f6c326a6a4, expected e66bb054bc37f9dc7b2687214220dbc14131c033)
+      at Object.verify (C:\Users\dquan\Projects\Republic-worktrees\chamber-determinism-containment\tools\qa\source-integrity.js:59:25)
+      at TestContext.<anonymous> (C:\Users\dquan\Projects\Republic-worktrees\chamber-determinism-containment\tests\chamber-v8.test.js:13:30)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+
+test at tests\chamber-v8.test.js:93:1
+✖ V8 CH19 changes only the recorded hooks relative to the pinned V7 base in ui.js, menu.js and index.html (4.1861ms)
+  AssertionError [ERR_ASSERTION]: natview.js reversed fix equals exact CH22 LF hash
+  + actual - expected
+  
+  + 'aa45636b08d8740833589763e4910c38d93120c6579a5e61522d5dcb9a70ba89'
+  - 'c06ddb6aabb89eb4a688797f5ddfbfe2f6caeec9f0951cfe1e82dc63cdb945d7'
+  
+      at TestContext.<anonymous> (C:\Users\dquan\Projects\Republic-worktrees\chamber-determinism-containment\tests\chamber-v8.test.js:140:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'aa45636b08d8740833589763e4910c38d93120c6579a5e61522d5dcb9a70ba89',
+    expected: 'c06ddb6aabb89eb4a688797f5ddfbfe2f6caeec9f0951cfe1e82dc63cdb945d7',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\save-gov-integrity.test.js:47:1
+✖ the evidence was measured on this revision and rejected nothing (4.3957ms)
+  AssertionError [ERR_ASSERTION]: src/sim.js: src/sim.js is not the file this evidence measured
+  + actual - expected
+  
+  + '6c2d1f6a2a0c486af6426a45a55238118041e094'
+  - 'db8477969eee74b98b8a75a15688785060f7c92a'
+  
+      at TestContext.<anonymous> (C:\Users\dquan\Projects\Republic-worktrees\chamber-determinism-containment\tests\save-gov-integrity.test.js:54:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '6c2d1f6a2a0c486af6426a45a55238118041e094',
+    expected: 'db8477969eee74b98b8a75a15688785060f7c92a',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

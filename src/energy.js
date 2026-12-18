@@ -60,7 +60,7 @@ function enDisp(s,E,P,N,w,init){const pop=s.pop,cap=E.c,yr=enYr(),q=G.n.q,sd=E.s
  const pw=Math.min(400,Math.max(gg>.02*R0?mcg:0,gc>.02*R0?mcc:0,mcg*.9)+120*Math.max(0,.12-rmH)+(ue>0?150:0));
  // costs, $ million a year (TWh x $/MWh = $M; GW x $/kW-yr = $M)
  const sub={},subT=ENS.reduce((a,k)=>{sub[k]=(P.sub[k]||0)+(P.rec&&P.rec[k]||0);return a+sub[k]*g[k]},0);
- const fuel=gc*10.5*N.c+gg*7*N.g,vc=ENS.reduce((a,k)=>a+g[k]*ENP[k].vo,0),carbon=cp*(gc*.95+gg*.4),env=(gc*2.2+gg*.5)*Math.max(0,rg-5),impc=imp*pw*1.3,fixed=ENS.reduce((a,k)=>a+cap[k]*ENP[k].fo,0),td=D*36/rPower(E.gq,.4)*(E.esc||1);
+ const fuel=gc*10.5*N.c+gg*7*N.g,vc=ENS.reduce((a,k)=>a+g[k]*ENP[k].vo,0),carbon=cp*(gc*.95+gg*.4),env=(gc*2.2+gg*.5)*Math.max(0,rg-5),impc=imp*pw*1.3,fixed=ENS.reduce((a,k)=>a+cap[k]*ENP[k].fo,0),td=D*36/Math.pow(E.gq,.4)*(E.esc||1);
  const fuelc=fuel+carbon+impc,RRn=fuel+vc+carbon+env+impc+fixed+td-subT*(P.pass==null?1:P.pass),co2=gc*.95+gg*.4;
  const hz=3+40*Math.exp(-(rmH+.02)*14),H=cl((2.5/E.gq+hz)*(1+(ue>0?8*ue/.05:0)),2,400);
  const abt=cl(rg/10,0,1),PI=gc*(1-.6*abt)+gg*.12*(1-.4*abt),PIpc=PI/pop,aq=25+110*(1-Math.exp(-PIpc/3)),deaths=9*PI;
@@ -83,7 +83,7 @@ function enStep(s,n){const E=s.en||enInit(s),real=G&&G.S&&G.S[s.id]===s,N=enNat(
  if(nonf<E.base)E.base+=.06*(nonf-E.base);
  if(!E.rc&&nonf-E.base>.012*E.p0&&q-E.lq>=8){E.rc={ask:+(nonf-E.base).toFixed(3),q,a:null,hold:0}}
  if(E.rc&&!E.rc.hold&&q-E.rc.q>=2)enRateDecide(s,E.rc.a==null?E.pa:E.rc.a,real);
- const sf=Math.max(0,(nonf-E.base)/E.p0);E.cr+=.1*(cl(1.12-3.2*sf,.4,1.15)-E.cr);E.p=E.base+E.fcl;E.pe+=.2*(rPower(E.p/E.p0,-.12)-E.pe);E.bill=110*E.hf*E.p;
+ const sf=Math.max(0,(nonf-E.base)/E.p0);E.cr+=.1*(cl(1.12-3.2*sf,.4,1.15)-E.cr);E.p=E.base+E.fcl;E.pe+=.2*(Math.pow(E.p/E.p0,-.12)-E.pe);E.bill=110*E.hf*E.p;
  E.ixo=(E.ixo||0)*.9;E.ix=cl(8*(E.p/E.p0-1)*.7+.03*(E.H-E.H0)+(E.ixo||0),-3,8);if(E.imx>0)E.imx--;
  // money: health costs fall partly on the state; public plants under construction are paid by the state
  E.hc=9*E.PIpc;E.dc=E.pubq||0;
@@ -109,7 +109,7 @@ function enTick(){const N=enNat(),q=G.n.q,X=G.sx;let cum=0;
   // retirements: age, economics, and the law
   const g=E.g||{},hzc=.006*(1+cl(((E.mgc||0)),0,3)),cap=E.c;E.pubq=0;
   for(const k of["coal","gas","nuc"]){const gg=g[k]||0,own=cap[k]>0&&gg>0?(ENP[k].fo*cap[k])/gg+(k=="coal"?10.5*N.c+5+.95*(P.ct+E.lam)+2.2*Math.max(0,E.rg+P.ab-5):k=="gas"?7*N.g+3+.4*(P.ct+E.lam):11):9e9,alt=k=="nuc"?E.pw+(P.sub.nuc||0)+(P.rec&&P.rec.nuc||0):lc2(E,N,P);
-   const mg=cl((own-alt)/Math.max(10,alt),0,2);let hz=({coal:.006,gas:.003,nuc:.002}[k])*(1+3*mg);if(k=="coal"&&P.std&&P.std.kind=="coal"){const left=Math.max(0,P.std.yr-enYr()+1);hz=Math.max(hz,1-rPower(1,1)-0+(1/Math.max(1,left*4)))}
+   const mg=cl((own-alt)/Math.max(10,alt),0,2);let hz=({coal:.006,gas:.003,nuc:.002}[k])*(1+3*mg);if(k=="coal"&&P.std&&P.std.kind=="coal"){const left=Math.max(0,P.std.yr-enYr()+1);hz=Math.max(hz,1-Math.pow(1,1)-0+(1/Math.max(1,left*4)))}
    const out=E.hold>0&&k!="nuc"?0:cap[k]*Math.min(.25,hz);if(out>.001){cap[k]-=out;E.rt+=out}}
   // fuel-clause shocks aside, utilities plan to keep the reserve margin above 17% (five-year view, counting plants already being built)
   const pk=(E.D||1)/8.76*1.55,pj=E.pj,under=pj.filter(j=>j.st!="dead");let fut=ENS.reduce((a,k)=>a+cap[k]*ENP[k].fm,0)+E.tr*.6;for(const j of under)fut+=j.gw*ENP[j.src].fm;

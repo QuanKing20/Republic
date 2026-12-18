@@ -9,7 +9,7 @@ const COSMAX=4,wrS=()=>{const me=G.me;return me.al||(me.al={xp:0,mt:null,pr:[],c
 function svRec(){const me=G.me;if(!me.sv){const run=G.off>=0?Math.round((me.yrs||0)*4):0;me.sv={tot:Math.round((G.yrs||0)*4),run,gap:0,lq:null,d:me.lost||0}}return me.sv}
 function svPeek(){const s=G.me.sv||{tot:Math.round((G.yrs||0)*4),run:G.off>=0?Math.round((G.me.yrs||0)*4):0,gap:0,lq:null,d:G.me.lost||0};return{tot:s.tot/4,run:s.run/4,gap:s.gap,lq:s.lq,d:s.d||0}}
 // the recognition a former officeholder keeps: it fades but is not erased
-function svFloor(s){return s.tot>0?Math.min(38,5+.4*s.tot)*rPower(.96,s.gap):0}
+function svFloor(s){return s.tot>0?Math.min(38,5+.4*s.tot)*Math.pow(.96,s.gap):0}
 function svTick(){const s=svRec(),me=G.me,pc=G.off>=0&&[0,3,4,5].includes(G.off)?pch():null;if(s.pc&&s.pc!=pc)wrBonds(s.pc);s.pc=pc;
  if(G.off>=0){s.tot++;s.run++;s.gap=0;if([0,3,4,5].includes(G.off))me.yrs=+(s.run/4).toFixed(2)}
  else{if(s.run>0){s.lq=G.n.q;s.run=0;s.d=(me.lost||0);me.yrs=0;pchron(`Left office after ${(G.yrs||0).toFixed(0)} year${Math.round(G.yrs||0)==1?"":"s"} in public life`)}s.gap++;const f=svFloor(s);if(f>(me.nid||0))me.nid=+f.toFixed(1)}}
