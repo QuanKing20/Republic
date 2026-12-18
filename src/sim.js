@@ -3,7 +3,7 @@ function tick(sim){const n=G.n,S=G.S,h=S[G.home];
  n.q++;if(G.off>=0)G.yrs+=.25;distSync();svTick();wrTick();
  natStep(n);
  for(const id in S){const s=S[id];
-  if(rnd()<rPower(s.risk,3)*.02){const da=2+2*rnd(),dk=pick(["Hurricane","Wildfire","Flood","Tornado outbreak"]);s.sh+=da;if(G.ex)exDisaster(id,dk,da);news(`${dk} hits ${sn(id)}`,`Business closures lift joblessness about ${f1(s.sh)} points until rebuilding catches up; repair costs strain the state budget.`)}
+  if(rnd()<s.risk**3*.02){const da=2+2*rnd(),dk=pick(["Hurricane","Wildfire","Flood","Tornado outbreak"]);s.sh+=da;if(G.ex)exDisaster(id,dk,da);news(`${dk} hits ${sn(id)}`,`Business closures lift joblessness about ${f1(s.sh)} points until rebuilding catches up; repair costs strain the state budget.`)}
   s.pend=s.pend.filter(x=>x.due>n.q||(ap(s,x.p),false));if(s.laws)sched(s,n.q);stepS(s,n);s.hist.push([s.u,s.w,s.pop,s.pov,s.h,s.res,s.rv,s.tot]);if(s.hist.length>60)s.hist.shift()}
  agg();fedPolitics();fedStep();natAgg();procTick();officeTick();econEvents();worldTick();exTick();ctTick();sxTick();
  if(h.cutq>.01){h.cutn=(h.cutn||0)+1;const k=h.cutn,pc=f1(h.cutq*100);

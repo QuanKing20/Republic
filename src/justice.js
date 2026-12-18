@@ -18,8 +18,8 @@ const JK={v:{n:"violent crime",o:390,len:3.0,cl:.50,pr:.55},p:{n:"property crime
 // versions of the violent-crime ratio because no state series for them is used here; sentencing intensity is incarceration relative to what crime would predict.
 const JDAT={AK:[744,724.1],AL:[898,359.9],AR:[912,579.4],AZ:[710,421.9],CA:[494,486.0],CO:[556,476.3],CT:[326,136.0],DE:[539,360.8],FL:[705,267.1],GA:[881,325.7],HI:[367,217.7],IA:[550,243.3],ID:[720,230.6],IL:[433,289.2],IN:[721,312.9],KS:[648,438.7],KY:[889,213.1],LA:[1067,519.8],MA:[241,314.7],MD:[475,420.4],ME:[272,100.1],MI:[535,434.3],MN:[323,256.6],MO:[713,462.0],MS:[1020,210.5],MT:[758,423.5],NC:[559,375.8],ND:[560,254.3],NE:[591,220.5],NH:[278,110.1],NJ:[270,217.7],NM:[647,717.1],NV:[610,402.0],NY:[317,380.2],OH:[621,293.7],OK:[905,422.8],OR:[494,331.0],PA:[589,245.6],RI:[254,153.6],SC:[606,436.7],SD:[812,362.3],TN:[817,592.3],TX:[751,389.4],UT:[396,229.6],VA:[679,217.9],VT:[245,219.1],WA:[373,326.1],WI:[615,278.5],WV:[674,248.8],WY:[785,203.4]},JINC=608,JVIO=359.1;
 const jsm=s=>{const d=JDAT[s.id];return d?cl(d[1]/JVIO,.28,2.1):.78+((s.id.charCodeAt(0)*7+s.id.charCodeAt(1)*13)%50)/100},
- jmc=s=>{const m=jsm(s);return{v:m,p:rPower(m,.35),d:rPower(m,.25)}},
- jsi=s=>{const d=JDAT[s.id];return d?cl((d[0]/JINC)/rPower(jsm(s),.35),.45,2):1},jsum=o=>JCN.reduce((a,c)=>a+o[c],0),jpp=s=>s.pop*10; // jpp: population in units of 100,000
+ jmc=s=>{const m=jsm(s);return{v:m,p:Math.pow(m,.35),d:Math.pow(m,.25)}},
+ jsi=s=>{const d=JDAT[s.id];return d?cl((d[0]/JINC)/Math.pow(jsm(s),.35),.45,2):1},jsum=o=>JCN.reduce((a,c)=>a+o[c],0),jpp=s=>s.pop*10; // jpp: population in units of 100,000
 // helpers for NPC bills and state agendas: a number scaled to this state's own starting budgets, and how pressing crime and crowding are
 const JLAW_=["jus","prison","sent","mand","decrim","divert"],jb=(s,k,f)=>+(((s.jx||jxInit(s)).b0[k])*f).toFixed(1),jxRise=s=>{const J=s.jx;return J&&J.V0?cl((J.O.v/J.V0-1)*6,0,1.2):0},jxCrowdN=s=>{const J=s.jx;return J&&J.cap?cl(jsum(J.inm)/J.cap-.9,0,1):0};
 function jxInit(s){const J0=.7*s.oth,m=jsm(s),mc=jmc(s),si=jsi(s),pp=jpp(s),J={mc,si,b0:{p:JSH.p*J0,c:JSH.c*J0,r:JSH.r*J0,v:JSH.v*J0},k0:JSH.k*J0,m,pov0:s.pov,u0:s.u,h0:s.h,po:JPO,off:6,O:{},A:{},clr:{},inm:{},bl:0,pend:0,cr:JCR,oc:.96,rr0:.55,rr:.55,pf:1,dc:0,vc:0,ho:[],ord:0,over:0,rel:0,adm:0,len:1,div:0,pc:{v:0,p:0,d:0},mm0:{v:1,p:0,d:1},prA:0,cvA:0,q0:G.n.q};
@@ -39,19 +39,19 @@ function jxStep(s,n){const J=s.jx||jxInit(s),X=(s.px&&s.px.jx)||jxX({}),pp=jpp(s
  // police: hiring and attrition take years
  J.po+=.12*(JPO*b.p/J.b0.p-J.po);const poR=J.po/JPO;
  // structural pressure on offending: poverty, joblessness, housing stress (relative to this state's own starting point)
- const pv=rPower(s.pov/J.pov0,.55),ue=rPower(Math.max(.5,s.u)/J.u0,.3),hs=rPower(s.h/J.h0,.1),inmT=jsum(J.inm),inmR=inmT/J.inm0;
+ const pv=Math.pow(s.pov/J.pov0,.55),ue=Math.pow(Math.max(.5,s.u)/J.u0,.3),hs=Math.pow(s.h/J.h0,.1),inmT=jsum(J.inm),inmR=inmT/J.inm0;
  // recidivism: rehabilitation per inmate, overcrowding, sentence length, joblessness, diversion
  const mmv=X.mmv||J.mm0,mf=c=>mmv[c]-J.mm0[c],dec=JDM*(X.dm||0)+(1-JDM)*(X.dh||0);
  const rf=(b.r/J.b0.r)/Math.max(.5,inmR*pp/J.pp0),lenW=JCN.reduce((a,c)=>a+J.inm[c]*X.sen[c]*(1+.15*mf(c)),0)/Math.max(1,inmT);
  let rr=J.rr0*(rf>=1?1-.32*(1-Math.exp(-1.6*(rf-1))):1+.12*(1-rf));rr*=(1+.25*Math.max(0,J.oc-1))*(1+.03*(s.u-J.u0))*(1+.06*Math.max(0,lenW-1))*(1-.2*J.div);J.rr=cl(rr,.2,.9);
  // the pool of active offenders (per 1,000) moves slowly toward what structure, prevention, incapacitation and recidivism imply
- const tgt=6*pv*ue*hs*rPower(b.v/J.b0.v,-.07)*(1+.55*(J.rr/J.rr0-1)*.45)*(1-.12*Math.tanh(inmR*pp/J.pp0-1));J.off+=.06*(tgt-J.off);
- const pool=rPower(J.off/6,.9),crimeIdx=.6*J.O.v/J.V0+.4*J.O.p/J.P0;
+ const tgt=6*pv*ue*hs*Math.pow(b.v/J.b0.v,-.07)*(1+.55*(J.rr/J.rr0-1)*.45)*(1-.12*Math.tanh(inmR*pp/J.pp0-1));J.off+=.06*(tgt-J.off);
+ const pool=Math.pow(J.off/6,.9),crimeIdx=.6*J.O.v/J.V0+.4*J.O.p/J.P0;
  // clearance depends on detectives' workload; offenses on pool, police presence and certainty of being caught
- const cw=Math.min(1.4,Math.max(.6,rPower(poR/Math.max(.5,crimeIdx),.45))),cert=rPower(cw,-.25);
- const mc=J.mc||{v:J.m,p:J.m,d:J.m},T={v:mc.v*390*pool*pv*rPower(ue,.8)*rPower(poR,-.3)*cert,p:mc.p*2100*pool*rPower(ue,1.5)*rPower(pv,.5)*hs*rPower(poR,-.35)*cert,
-  d:mc.d*600*rPower(pv,.6)*rPower(b.r/J.b0.r,-.1)*(1-.7*dec)*rPower(poR,.5)};
- for(const c of JCN){J.O[c]+=.35*(T[c]-J.O[c]);J.clr[c]=JK[c].cl*(c=="d"?rPower(poR,.3):cw)}
+ const cw=Math.min(1.4,Math.max(.6,Math.pow(poR/Math.max(.5,crimeIdx),.45))),cert=Math.pow(cw,-.25);
+ const mc=J.mc||{v:J.m,p:J.m,d:J.m},T={v:mc.v*390*pool*pv*Math.pow(ue,.8)*Math.pow(poR,-.3)*cert,p:mc.p*2100*pool*Math.pow(ue,1.5)*Math.pow(pv,.5)*hs*Math.pow(poR,-.35)*cert,
+  d:mc.d*600*Math.pow(pv,.6)*Math.pow(b.r/J.b0.r,-.1)*(1-.7*dec)*Math.pow(poR,.5)};
+ for(const c of JCN){J.O[c]+=.35*(T[c]-J.O[c]);J.clr[c]=JK[c].cl*(c=="d"?Math.pow(poR,.3):cw)}
  // courts: capacity follows the courts budget; arrests that cannot be processed become backlog, and delay lowers convictions
  let ar=0;const A={};for(const c of JCN){A[c]=J.O[c]*J.clr[c]*pp;ar+=A[c]}J.A=A;
  const capC=J.A0*1.04*(pp/J.pp0)*(b.c/J.b0.c);

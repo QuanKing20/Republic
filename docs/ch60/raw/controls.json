@@ -1,0 +1,353 @@
+{
+ "schema": "ch60-controls/1",
+ "at": "2026-12-18T12:37:24.742Z",
+ "checks": [
+  {
+   "name": "build manifest c matches files and keeps legacy default",
+   "ok": true,
+   "detail": {
+    "version": "ch60-c-1",
+    "outputs": 63,
+    "candidateTreeHash": "a26f2e1c7179331f7a7df4bb261b294ca1d3d743ad5806ae95bedf2dc5154748",
+    "transforms": {
+     "pow:alliance.js": 1,
+     "pow:art.js": 1,
+     "pow:courts.js": 1,
+     "pow:energy.js": 3,
+     "pow:justice.js": 19,
+     "pow:natview.js": 1,
+     "pow:office.js": 2,
+     "pow:politics.js": 2,
+     "pow:stories.js": 1,
+     "powTotal": 31,
+     "starTotal": 7,
+     "selection": "rng-free",
+     "routeUi": true
+    }
+   }
+  },
+  {
+   "name": "build manifest ct matches files and keeps legacy default",
+   "ok": true,
+   "detail": {
+    "version": "ch60-ct-1",
+    "outputs": 63,
+    "candidateTreeHash": "dd5db0efeacba8ad2daa0eb0ac62c79f53a3d9ed58cabfc3992df44f056e43d6",
+    "transforms": {
+     "pow:alliance.js": 1,
+     "math:almanac.js": 2,
+     "pow:art.js": 1,
+     "math:art.js": 4,
+     "math:campaign.js": 1,
+     "math:congress.js": 1,
+     "math:contest.js": 9,
+     "pow:courts.js": 1,
+     "math:econ.js": 4,
+     "pow:energy.js": 3,
+     "math:energy.js": 9,
+     "math:exdesk.js": 2,
+     "pow:justice.js": 19,
+     "math:justice.js": 2,
+     "pow:natview.js": 1,
+     "math:natview.js": 1,
+     "pow:office.js": 2,
+     "math:office.js": 5,
+     "math:paint.js": 13,
+     "math:policy.js": 8,
+     "pow:politics.js": 2,
+     "math:politics.js": 4,
+     "math:polling.js": 3,
+     "math:scenes.js": 10,
+     "pow:stories.js": 1,
+     "powTotal": 31,
+     "starTotal": 7,
+     "selection": "rng-free",
+     "routeUi": true
+    }
+   }
+  },
+  {
+   "name": "build manifest p matches files and keeps legacy default",
+   "ok": true,
+   "detail": {
+    "version": "ch60-p-1",
+    "outputs": 63,
+    "candidateTreeHash": "69fe37a4148729da153ee234c2f58504f1b0cc0a1cd49c94f0ac200777729d98",
+    "transforms": {
+     "pow:alliance.js": 1,
+     "math:almanac.js": 2,
+     "pow:art.js": 1,
+     "math:art.js": 4,
+     "math:campaign.js": 1,
+     "math:congress.js": 1,
+     "math:contest.js": 9,
+     "pow:courts.js": 1,
+     "math:econ.js": 4,
+     "pow:energy.js": 3,
+     "math:energy.js": 9,
+     "math:exdesk.js": 2,
+     "pow:justice.js": 19,
+     "math:justice.js": 2,
+     "pow:natview.js": 1,
+     "math:natview.js": 1,
+     "pow:office.js": 2,
+     "math:office.js": 5,
+     "math:paint.js": 13,
+     "math:policy.js": 8,
+     "pow:politics.js": 2,
+     "math:politics.js": 4,
+     "math:polling.js": 3,
+     "math:scenes.js": 10,
+     "pow:stories.js": 1,
+     "powTotal": 31,
+     "starTotal": 7,
+     "selection": "ch23-sha",
+     "routeUi": true
+    }
+   }
+  },
+  {
+   "name": "production src/index still equals exact #329 base manifest",
+   "ok": true,
+   "detail": {
+    "files": 63,
+    "indexHtml": "3eeb5f701e14a953585da1529de67c0a4c7a23f4fc21cfb3533836cc1306235b",
+    "srcTree": "d3a92a4b0d84630bd1d81037a2a49362a0e60d4c"
+   }
+  },
+  {
+   "name": "candidate arms are isolated builds with distinct new versions",
+   "ok": true,
+   "detail": [
+    "ch60-c-1",
+    "ch60-ct-1",
+    "ch60-p-1"
+   ]
+  },
+  {
+   "name": "loading and running all candidate arms never mutates global Math",
+   "ok": true,
+   "detail": {
+    "c": {
+     "mathUntouched": true,
+     "route": {
+      "ruleset": "candidate",
+      "version": "ch60-c-1",
+      "seed": 301
+     }
+    },
+    "ct": {
+     "mathUntouched": true,
+     "route": {
+      "ruleset": "candidate",
+      "version": "ch60-ct-1",
+      "seed": 301
+     }
+    },
+    "p": {
+     "mathUntouched": true,
+     "route": {
+      "ruleset": "candidate",
+      "version": "ch60-p-1",
+      "seed": 301
+     }
+    }
+   }
+  },
+  {
+   "name": "wrapped CH32/CH60 math is isolated (no root.Math assignment; wrapper throws outside module)",
+   "ok": true,
+   "detail": {
+    "buildReplacesRootAssignment": true
+   }
+  },
+  {
+   "name": "candidate default legacy mode reproduces production #329 saves byte-identically",
+   "ok": true,
+   "detail": {
+    "exactQuarters": 9,
+    "trace": [
+     {
+      "q": 0,
+      "bytes": 648470,
+      "sha256": "4d78f8497554a4618220188aeb24310d34b41867dbf02a60f37cf27b873d57fd"
+     },
+     {
+      "q": 1,
+      "bytes": 936451,
+      "sha256": "1548a62bb63112487a7cc43247e706be600a58df5e7b57c46fe615633f4c34e8"
+     },
+     {
+      "q": 2,
+      "bytes": 993140,
+      "sha256": "d07ba080047a22cee7d4e94d58311d8bb89937489372cd286d166bd468dfc387"
+     },
+     {
+      "q": 3,
+      "bytes": 1070082,
+      "sha256": "bdb251b8775ca6ddcfb207f33bbca79e43d3d0458f3d37c149ffc10ea1525a35"
+     },
+     {
+      "q": 4,
+      "bytes": 1148267,
+      "sha256": "8bebf1f597bda5b5d370a8d018c2eb6a817d07c2d263d51999a8abf34d86e48f"
+     },
+     {
+      "q": 5,
+      "bytes": 1209824,
+      "sha256": "2d4fbf7fb957177fbb636b1bb259414784e99f2e1cc92cf7048df1abac91ad53"
+     },
+     {
+      "q": 6,
+      "bytes": 1274389,
+      "sha256": "bf14efb55aef6996e8911de0fdd3e0dbdd74ce7d6e53850c1e7d21dbcea60621"
+     },
+     {
+      "q": 7,
+      "bytes": 1363280,
+      "sha256": "aeb66bc1c677c0c3f500a38038528f7b4b3d7e7cebc64cb896821ab3c73d35c1"
+     },
+     {
+      "q": 8,
+      "bytes": 1420942,
+      "sha256": "7208000987593dac5ff78c59fb1bb731dd3955ddee5953e9a7e70842aa381578"
+     }
+    ]
+   }
+  },
+  {
+   "name": "default mode is legacy and legacy route save/open is exact passthrough",
+   "ok": true,
+   "detail": {
+    "bytes": 648470,
+    "sha256": "4d78f8497554a4618220188aeb24310d34b41867dbf02a60f37cf27b873d57fd"
+   }
+  },
+  {
+   "name": "candidate enable valid metadata; saveText stays plain v11; route save adds explicit version",
+   "ok": true,
+   "detail": {
+    "envelopeBytes": 740421,
+    "payloadSha256": "4d78f8497554a4618220188aeb24310d34b41867dbf02a60f37cf27b873d57fd",
+    "envelopeSha256": "d3ca759127b9ed902bb9dd3b85996f631c03fb6d32433d6bf2121a27b0032b54"
+   }
+  },
+  {
+   "name": "router rejects mixed/unversioned/unknown states with exact historical codes",
+   "ok": true,
+   "detail": {
+    "legacyWithExpectedCandidate": "MISSING_ROUTE_METADATA",
+    "envelopeWithExpectedLegacy": "RULESET_MISMATCH",
+    "unknownVersion": "UNKNOWN_VERSION",
+    "otherVersion": "UNKNOWN_VERSION",
+    "unknownRuleset": "UNKNOWN_RULESET",
+    "wrongSeed": "SEED_MISMATCH",
+    "legacyMetadataInjected": "LEGACY_METADATA_INJECTED",
+    "envelopeExtra": "ENVELOPE_UNKNOWN_FIELD",
+    "missingRoute": "ENVELOPE_MISSING_FIELD",
+    "payloadMetadata": "PAYLOAD_METADATA_CONFLICT",
+    "payloadVersion": "PAYLOAD_VERSION_MISMATCH",
+    "invalidJson": "INVALID_JSON",
+    "unknownApp": "UNKNOWN_APP",
+    "invalidSeed": "INVALID_SEED",
+    "routeExtra": "ROUTE_METADATA_UNKNOWN"
+   }
+  },
+  {
+   "name": "createRouter dispatches and counts calls",
+   "ok": true,
+   "detail": {
+    "calls": {
+     "legacy": 1,
+     "candidate": 1
+    }
+   }
+  },
+  {
+   "name": "invalid enable metadata leaves mode unchanged",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "URL opt-in requires explicit valid rules and seed; no query stays legacy",
+   "ok": true,
+   "detail": {
+    "(none)": {
+     "ok": false,
+     "error": null,
+     "current": {
+      "ruleset": "legacy",
+      "version": "legacy",
+      "seed": null
+     }
+    },
+    "?rules=ch60-ct-1": {
+     "ok": false,
+     "error": "ROUTE_OPTIN_INVALID",
+     "current": {
+      "ruleset": "legacy",
+      "version": "legacy",
+      "seed": null
+     }
+    },
+    "?rules=ch60-ct-1&seed=0": {
+     "ok": false,
+     "error": "ROUTE_OPTIN_INVALID",
+     "current": {
+      "ruleset": "legacy",
+      "version": "legacy",
+      "seed": null
+     }
+    },
+    "?rules=ch60-ct-2&seed=301": {
+     "ok": false,
+     "error": "UNKNOWN_VERSION",
+     "current": {
+      "ruleset": "legacy",
+      "version": "legacy",
+      "seed": null
+     }
+    },
+    "?rules=ch60-c-1&seed=301": {
+     "ok": false,
+     "error": "UNKNOWN_VERSION",
+     "current": {
+      "ruleset": "legacy",
+      "version": "legacy",
+      "seed": null
+     }
+    },
+    "?rules=ch60-ct-1&seed=301": {
+     "ok": true,
+     "error": null,
+     "current": {
+      "ruleset": "candidate",
+      "version": "ch60-ct-1",
+      "seed": 301
+     }
+    }
+   }
+  },
+  {
+   "name": "candidate route load fails closed on legacy save and valid envelope round-trips",
+   "ok": true,
+   "detail": {
+    "rejectedLegacyCode": "This save has no rules version. Candidate mode will not load an unversioned legacy save. Your current game is untouched.",
+    "validRoundtrip": true
+   }
+  },
+  {
+   "name": "legacy mode route load rejects candidate envelope and leaves active career untouched",
+   "ok": true,
+   "detail": {
+    "rejectedMessage": "This save uses a different rules version. This career is in legacy mode; your current game is untouched."
+   }
+  },
+  {
+   "name": "new legacy game contexts do not auto-activate candidate",
+   "ok": true,
+   "detail": null
+  }
+ ],
+ "failures": []
+}

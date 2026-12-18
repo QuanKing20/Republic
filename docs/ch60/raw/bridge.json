@@ -1,0 +1,48 @@
+{
+ "schema": "ch60-bridge/1",
+ "at": "2026-12-18T12:51:10.175Z",
+ "pass": true,
+ "harness": "CH60_NO_PLIB=1 matches CH49 Node harness (no portrait catalog); historical receipt had no G.pf",
+ "note": "CH49 compact trace has no elections field; elections compared where present in our receipt and summary counts match. The browser-mirroring run with portraits loaded is retained at docs/ch60/raw/direct/bridge/H49-1/node26-direct.json and is not the CH49 bridge comparator.",
+ "ref": "docs/ch49/raw/compact.json candidate/H49-1/node26-direct.json",
+ "traceHash": "056e596e397f0b56ab2cd5b10a87ec5b1da62d2e1696b53bd7989f02c0042984",
+ "traceCount": 33,
+ "diffs": [],
+ "summaryDiffs": [],
+ "summary": {
+  "q": 32,
+  "held": 1,
+  "age": 49,
+  "cash": 26,
+  "off": 4,
+  "run": "seat",
+  "en": {
+   "yr": 2034,
+   "k": "seat"
+  },
+  "obs": 0,
+  "elections": 4,
+  "won": 4,
+  "lost": 0,
+  "wonOffices": [
+   "seat",
+   "seat",
+   "ush",
+   "seat"
+  ],
+  "lostOffices": [],
+  "first": {
+   "State House": 1,
+   "U.S. House": 23
+  },
+  "bills": {
+   "filed": 11,
+   "enacted": 0,
+   "died": 0,
+   "tried": 11
+  },
+  "funnelKeys": 5,
+  "errors": 0,
+  "errs": []
+ }
+}

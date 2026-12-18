@@ -1,6 +1,6 @@
 "use strict";
 const CUTCAP=.25,resTxt=r=>r<0?`arrears of $${-Math.round(r)}`:`reserve $${Math.round(r)}`,y=s=>s.w*1000*(s.ls||.48)*(1-s.u/100),// base erosion (avoidance, relocation, cross-border shopping, profit shifting) makes very high rates raise less than their face value: a Laffer curve
-base=(r,k,x)=>Math.max(.3,1-k*rPower(Math.max(0,r-x),1.25)),eIn=s=>base(s.tx.inc,.02,6),eSa=s=>base(s.tx.sal,.025,5),eCo=s=>base(s.tx.corp,.03,7),
+base=(r,k,x)=>Math.max(.3,1-k*Math.max(0,r-x)**1.25),eIn=s=>base(s.tx.inc,.02,6),eSa=s=>base(s.tx.sal,.025,5),eCo=s=>base(s.tx.corp,.03,7),
 rev=s=>y(s)*(s.tx.inc/100*RF.inc*eIn(s)+s.tx.sal/100*RF.sal*(s.cf||1)*eSa(s)+s.tx.corp/100*RF.corp*s.inv*eCo(s)+s.tx.prop/100*RF.prop)+(s.px?s.px.rev:0),ev=s=>G&&G.ev?G.ev[s.id]:Math.max(3,Math.round(2+s.pop*1.3));
 // ---- state creditworthiness (calibrated to Illinois 2015-2017; see docs/research/sim-fiscal-fed-review.md section 6)
 // Unpaid bills carry statutory late-payment interest (Illinois State Prompt Payment Act: 1% a month, 12% a year, after 90 days). The state's rating follows the weight of what it owes (arrears plus bonds) against a year's revenue; the

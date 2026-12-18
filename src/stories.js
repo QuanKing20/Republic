@@ -2,7 +2,7 @@
 // Story templates for the engine in story.js. Every template reads real simulation numbers to spawn, every option changes the real
 // simulation (jobs, reserves, agencies, laws, relationships), and the cast are persistent entities that remember what the player did.
 const sxDraft=txt=>{TTL="";DFID=0;TXT=txt;ICH=introOpts()[0]||"";DR=null;tab="Draft";return`The drafting desk is open with “${txt}”. Nothing changes until a bill passes.`},
- sxJobs=(st,i,d)=>{const s=G.S[st],z=s.ec.ind[i],emp=Math.max(1000,s.pop*1e6*s.ls*(1-s.u/100)*z.sh),f=Math.max(.05,1+d/emp);z.f=cl(z.f*rPower(f,1/.35),30,200)},
+ sxJobs=(st,i,d)=>{const s=G.S[st],z=s.ec.ind[i],emp=Math.max(1000,s.pop*1e6*s.ls*(1-s.u/100)*z.sh),f=Math.max(.05,1+d/emp);z.f=cl(z.f*Math.pow(f,1/.35),30,200)},
  sxPay=(st,M)=>{const s=G.S[st];s.res-=M/s.pop},sxRes=st=>G.S[st].res*G.S[st].pop,
  sxAct=s=>s.act.filter(a=>a.r).length;
 // the main reason an industry in a state is struggling, from the same numbers the economy uses

@@ -1,0 +1,340 @@
+{
+ "schema": "ch60-gates/1",
+ "at": "2026-12-18T12:50:51.928Z",
+ "preflight": "git status / base tree checked by verify-containment",
+ "runs": [
+  {
+   "id": "original-frozen-node26",
+   "ctx": "original",
+   "runtime": "node26",
+   "nodeVersion": "v26.14.0",
+   "command": "node --test tests/career-holdout.test.js",
+   "env": "production (no preload)",
+   "exit": 0,
+   "ms": 19541,
+   "expectedFailure": false,
+   "expectedReason": null,
+   "reasonObserved": null,
+   "pass": true,
+   "log": "docs/ch60/raw/gates/original-frozen-node26.log",
+   "tap": {
+    "plan": null,
+    "passLines": [],
+    "failLines": []
+   },
+   "summary": [
+    "ℹ tests 4",
+    "ℹ pass 4",
+    "ℹ fail 0"
+   ]
+  },
+  {
+   "id": "original-budget-node26",
+   "ctx": "original",
+   "runtime": "node26",
+   "nodeVersion": "v26.14.0",
+   "command": "node --test tests/runtime-budget.test.js",
+   "env": "production (no preload)",
+   "exit": 0,
+   "ms": 4360,
+   "expectedFailure": false,
+   "expectedReason": null,
+   "reasonObserved": null,
+   "pass": true,
+   "log": "docs/ch60/raw/gates/original-budget-node26.log",
+   "tap": {
+    "plan": null,
+    "passLines": [],
+    "failLines": []
+   },
+   "summary": [
+    "ℹ tests 1",
+    "ℹ pass 1",
+    "ℹ fail 0"
+   ]
+  },
+  {
+   "id": "original-provenance-node26",
+   "ctx": "original",
+   "runtime": "node26",
+   "nodeVersion": "v26.14.0",
+   "command": "node --test tests/chamber-v7.test.js tests/chamber-v8.test.js tests/save-gov-integrity.test.js",
+   "env": "production (no preload)",
+   "exit": 0,
+   "ms": 396,
+   "expectedFailure": false,
+   "expectedReason": null,
+   "reasonObserved": null,
+   "pass": true,
+   "log": "docs/ch60/raw/gates/original-provenance-node26.log",
+   "tap": {
+    "plan": null,
+    "passLines": [],
+    "failLines": []
+   },
+   "summary": [
+    "ℹ tests 19",
+    "ℹ pass 19",
+    "ℹ fail 0"
+   ]
+  },
+  {
+   "id": "original-frozen-node22",
+   "ctx": "original",
+   "runtime": "node22",
+   "nodeVersion": "v22.24.0",
+   "command": "node --test tests/career-holdout.test.js",
+   "env": "production (no preload)",
+   "exit": 1,
+   "ms": 33196,
+   "expectedFailure": true,
+   "expectedReason": "1 of 5 hold one",
+   "reasonObserved": true,
+   "pass": true,
+   "log": "docs/ch60/raw/gates/original-frozen-node22.log",
+   "tap": {
+    "plan": 4,
+    "passLines": [
+     3
+    ],
+    "failLines": [
+     1
+    ]
+   },
+   "summary": [
+    "not ok 2 - held-back careers keep the world consistent and still move",
+    "# tests 4",
+    "# pass 3",
+    "# fail 1"
+   ]
+  },
+  {
+   "id": "original-budget-node22",
+   "ctx": "original",
+   "runtime": "node22",
+   "nodeVersion": "v22.24.0",
+   "command": "node --test tests/runtime-budget.test.js",
+   "env": "production (no preload)",
+   "exit": 0,
+   "ms": 7348,
+   "expectedFailure": false,
+   "expectedReason": null,
+   "reasonObserved": null,
+   "pass": true,
+   "log": "docs/ch60/raw/gates/original-budget-node22.log",
+   "tap": {
+    "plan": 1,
+    "passLines": [
+     1
+    ],
+    "failLines": [
+     0
+    ]
+   },
+   "summary": [
+    "# tests 1",
+    "# pass 1",
+    "# fail 0"
+   ]
+  },
+  {
+   "id": "original-provenance-node22",
+   "ctx": "original",
+   "runtime": "node22",
+   "nodeVersion": "v22.24.0",
+   "command": "node --test tests/chamber-v7.test.js tests/chamber-v8.test.js tests/save-gov-integrity.test.js",
+   "env": "production (no preload)",
+   "exit": 0,
+   "ms": 726,
+   "expectedFailure": false,
+   "expectedReason": null,
+   "reasonObserved": null,
+   "pass": true,
+   "log": "docs/ch60/raw/gates/original-provenance-node22.log",
+   "tap": {
+    "plan": 19,
+    "passLines": [
+     19
+    ],
+    "failLines": [
+     0
+    ]
+   },
+   "summary": [
+    "# tests 19",
+    "# pass 19",
+    "# fail 0"
+   ]
+  },
+  {
+   "id": "candidate-ct-frozen-node26",
+   "ctx": "candidate",
+   "runtime": "node26",
+   "nodeVersion": "v26.14.0",
+   "command": "node --test tests/career-holdout.test.js",
+   "env": "NODE_OPTIONS=--require docs/ch60/gate-preload.cjs CH60_ARM=ct",
+   "exit": 0,
+   "ms": 89153,
+   "expectedFailure": false,
+   "expectedReason": null,
+   "reasonObserved": null,
+   "pass": true,
+   "log": "docs/ch60/raw/gates/candidate-ct-frozen-node26.log",
+   "tap": {
+    "plan": null,
+    "passLines": [],
+    "failLines": []
+   },
+   "summary": [
+    "ℹ tests 4",
+    "ℹ pass 4",
+    "ℹ fail 0"
+   ]
+  },
+  {
+   "id": "candidate-ct-budget-node26",
+   "ctx": "candidate",
+   "runtime": "node26",
+   "nodeVersion": "v26.14.0",
+   "command": "node --test tests/runtime-budget.test.js",
+   "env": "NODE_OPTIONS=--require docs/ch60/gate-preload.cjs CH60_ARM=ct",
+   "exit": 0,
+   "ms": 14713,
+   "expectedFailure": false,
+   "expectedReason": null,
+   "reasonObserved": null,
+   "pass": true,
+   "log": "docs/ch60/raw/gates/candidate-ct-budget-node26.log",
+   "tap": {
+    "plan": null,
+    "passLines": [],
+    "failLines": []
+   },
+   "summary": [
+    "ℹ tests 1",
+    "ℹ pass 1",
+    "ℹ fail 0"
+   ]
+  },
+  {
+   "id": "candidate-ct-provenance-node26",
+   "ctx": "candidate",
+   "runtime": "node26",
+   "nodeVersion": "v26.14.0",
+   "command": "node --test tests/chamber-v7.test.js tests/chamber-v8.test.js tests/save-gov-integrity.test.js",
+   "env": "NODE_OPTIONS=--require docs/ch60/gate-preload.cjs CH60_ARM=ct",
+   "exit": 0,
+   "ms": 1069,
+   "expectedFailure": false,
+   "expectedReason": null,
+   "reasonObserved": null,
+   "pass": true,
+   "log": "docs/ch60/raw/gates/candidate-ct-provenance-node26.log",
+   "tap": {
+    "plan": null,
+    "passLines": [],
+    "failLines": []
+   },
+   "summary": [
+    "ℹ tests 19",
+    "ℹ pass 19",
+    "ℹ fail 0"
+   ]
+  },
+  {
+   "id": "candidate-ct-frozen-node22",
+   "ctx": "candidate",
+   "runtime": "node22",
+   "nodeVersion": "v22.24.0",
+   "command": "node --test tests/career-holdout.test.js",
+   "env": "NODE_OPTIONS=--require docs/ch60/gate-preload.cjs CH60_ARM=ct",
+   "exit": 0,
+   "ms": 141409,
+   "expectedFailure": false,
+   "expectedReason": null,
+   "reasonObserved": null,
+   "pass": true,
+   "log": "docs/ch60/raw/gates/candidate-ct-frozen-node22.log",
+   "tap": {
+    "plan": 4,
+    "passLines": [
+     4
+    ],
+    "failLines": [
+     0
+    ]
+   },
+   "summary": [
+    "# tests 4",
+    "# pass 4",
+    "# fail 0"
+   ]
+  },
+  {
+   "id": "candidate-ct-budget-node22",
+   "ctx": "candidate",
+   "runtime": "node22",
+   "nodeVersion": "v22.24.0",
+   "command": "node --test tests/runtime-budget.test.js",
+   "env": "NODE_OPTIONS=--require docs/ch60/gate-preload.cjs CH60_ARM=ct",
+   "exit": 0,
+   "ms": 22993,
+   "expectedFailure": false,
+   "expectedReason": null,
+   "reasonObserved": null,
+   "pass": true,
+   "log": "docs/ch60/raw/gates/candidate-ct-budget-node22.log",
+   "tap": {
+    "plan": 1,
+    "passLines": [
+     1
+    ],
+    "failLines": [
+     0
+    ]
+   },
+   "summary": [
+    "# tests 1",
+    "# pass 1",
+    "# fail 0"
+   ]
+  },
+  {
+   "id": "candidate-ct-provenance-node22",
+   "ctx": "candidate",
+   "runtime": "node22",
+   "nodeVersion": "v22.24.0",
+   "command": "node --test tests/chamber-v7.test.js tests/chamber-v8.test.js tests/save-gov-integrity.test.js",
+   "env": "NODE_OPTIONS=--require docs/ch60/gate-preload.cjs CH60_ARM=ct",
+   "exit": 0,
+   "ms": 2319,
+   "expectedFailure": false,
+   "expectedReason": null,
+   "reasonObserved": null,
+   "pass": true,
+   "log": "docs/ch60/raw/gates/candidate-ct-provenance-node22.log",
+   "tap": {
+    "plan": 19,
+    "passLines": [
+     19
+    ],
+    "failLines": [
+     0
+    ]
+   },
+   "summary": [
+    "# tests 19",
+    "# pass 19",
+    "# fail 0"
+   ]
+  }
+ ],
+ "summary": {
+  "total": 12,
+  "pass": 12,
+  "fail": 0,
+  "failures": [],
+  "originalNode22FrozenFailureVisible": true,
+  "candidateCTAllPass": true
+ }
+}

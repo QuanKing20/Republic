@@ -1,0 +1,169 @@
+{
+ "schema": "ch60-containment/1",
+ "at": "2026-12-18T12:51:11.412Z",
+ "branch": "freebuff/chamber-determinism-containment-1218",
+ "base": "f6e3bb8d64098a07c463a36106e19dc60b63e0dd",
+ "ch49Head": "135c84777994b060a2e51c68f2e19742046fa5dc",
+ "checks": [
+  {
+   "name": "production src/ files equal exact #329 manifest",
+   "ok": true,
+   "detail": {
+    "files": 63,
+    "srcTree": "d3a92a4b0d84630bd1d81037a2a49362a0e60d4c",
+    "baseSrcTree": "d3a92a4b0d84630bd1d81037a2a49362a0e60d4c"
+   }
+  },
+  {
+   "name": "index.html equals exact #329",
+   "ok": true,
+   "detail": "3eeb5f701e14a953585da1529de67c0a4c7a23f4fc21cfb3533836cc1306235b"
+  },
+  {
+   "name": "production src tree equals #329 tree after commit",
+   "ok": true,
+   "detail": "d3a92a4b0d84630bd1d81037a2a49362a0e60d4c"
+  },
+  {
+   "name": "working tree has no diff vs #329 in src or index.html",
+   "ok": true,
+   "detail": "clean"
+  },
+  {
+   "name": "tests, QA, tools, workflows and package.json unchanged vs CH49 head",
+   "ok": true,
+   "detail": "clean"
+  },
+  {
+   "name": "CH49 historical evidence byte-identical to CH49 head",
+   "ok": true,
+   "detail": "clean"
+  },
+  {
+   "name": "natview.js and sim.js match #329 pinned bytes",
+   "ok": true,
+   "detail": {
+    "natviewLf": "3adbc395d2e1bfdd83367965a157e687bbc6de088a0c32400515f0743ef9929e",
+    "natviewGitBlob": "e66bb054bc37f9dc7b2687214220dbc14131c033",
+    "simGitBlob": "db8477969eee74b98b8a75a15688785060f7c92a"
+   }
+  },
+  {
+   "name": "production index.html does not reference isolated candidate builds",
+   "ok": true,
+   "detail": true
+  },
+  {
+   "name": "candidate build c: manifest verifies isolated outputs",
+   "ok": true,
+   "detail": {
+    "tree": "a26f2e1c7179331f7a7df4bb261b294ca1d3d743ad5806ae95bedf2dc5154748",
+    "files": 63,
+    "transforms": {
+     "pow:alliance.js": 1,
+     "pow:art.js": 1,
+     "pow:courts.js": 1,
+     "pow:energy.js": 3,
+     "pow:justice.js": 19,
+     "pow:natview.js": 1,
+     "pow:office.js": 2,
+     "pow:politics.js": 2,
+     "pow:stories.js": 1,
+     "powTotal": 31,
+     "starTotal": 7,
+     "selection": "rng-free",
+     "routeUi": true
+    }
+   }
+  },
+  {
+   "name": "candidate build ct: manifest verifies isolated outputs",
+   "ok": true,
+   "detail": {
+    "tree": "dd5db0efeacba8ad2daa0eb0ac62c79f53a3d9ed58cabfc3992df44f056e43d6",
+    "files": 63,
+    "transforms": {
+     "pow:alliance.js": 1,
+     "math:almanac.js": 2,
+     "pow:art.js": 1,
+     "math:art.js": 4,
+     "math:campaign.js": 1,
+     "math:congress.js": 1,
+     "math:contest.js": 9,
+     "pow:courts.js": 1,
+     "math:econ.js": 4,
+     "pow:energy.js": 3,
+     "math:energy.js": 9,
+     "math:exdesk.js": 2,
+     "pow:justice.js": 19,
+     "math:justice.js": 2,
+     "pow:natview.js": 1,
+     "math:natview.js": 1,
+     "pow:office.js": 2,
+     "math:office.js": 5,
+     "math:paint.js": 13,
+     "math:policy.js": 8,
+     "pow:politics.js": 2,
+     "math:politics.js": 4,
+     "math:polling.js": 3,
+     "math:scenes.js": 10,
+     "pow:stories.js": 1,
+     "powTotal": 31,
+     "starTotal": 7,
+     "selection": "rng-free",
+     "routeUi": true
+    }
+   }
+  },
+  {
+   "name": "candidate build p: manifest verifies isolated outputs",
+   "ok": true,
+   "detail": {
+    "tree": "69fe37a4148729da153ee234c2f58504f1b0cc0a1cd49c94f0ac200777729d98",
+    "files": 63,
+    "transforms": {
+     "pow:alliance.js": 1,
+     "math:almanac.js": 2,
+     "pow:art.js": 1,
+     "math:art.js": 4,
+     "math:campaign.js": 1,
+     "math:congress.js": 1,
+     "math:contest.js": 9,
+     "pow:courts.js": 1,
+     "math:econ.js": 4,
+     "pow:energy.js": 3,
+     "math:energy.js": 9,
+     "math:exdesk.js": 2,
+     "pow:justice.js": 19,
+     "math:justice.js": 2,
+     "pow:natview.js": 1,
+     "math:natview.js": 1,
+     "pow:office.js": 2,
+     "math:office.js": 5,
+     "math:paint.js": 13,
+     "math:policy.js": 8,
+     "pow:politics.js": 2,
+     "math:politics.js": 4,
+     "math:polling.js": 3,
+     "math:scenes.js": 10,
+     "pow:stories.js": 1,
+     "powTotal": 31,
+     "starTotal": 7,
+     "selection": "ch23-sha",
+     "routeUi": true
+    }
+   }
+  },
+  {
+   "name": "four #343 provenance failures were reproduced and now pass",
+   "ok": true,
+   "detail": {
+    "reproTests": 19,
+    "reproFail": 4,
+    "containedPass": 19,
+    "containedFail": 0
+   }
+  }
+ ],
+ "failures": []
+}
