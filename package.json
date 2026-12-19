@@ -21,6 +21,9 @@
     "dev:status": "node tools/dev/plan.js",
     "dev:gpu": "node tools/dev/gpu.js status",
     "dev:report": "node tools/dev/report.js",
-    "dev:triage": "node tools/dev/triage.js"
+    "dev:triage": "node tools/dev/triage.js",
+    "test:impact": "node tools/dev/impact.cjs run",
+    "test:impact:collect": "node tools/dev/impact.cjs collect",
+    "dev:handoff": "node tools/dev/handoff.cjs"
   }
 }

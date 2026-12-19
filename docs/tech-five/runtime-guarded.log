@@ -1,0 +1,20 @@
+reuse 0 true true true
+reuse 1 true true true
+reuse 2 true true true
+reuse 3 true true true
+reuse 4 true true true
+reuse 5 true true true
+reuse 6 true true true
+reuse 7 true true true
+reuse 8 true true true
+reuse 9 true true true
+reuse 10 true true true
+reuse 11 true true true
+OH 51.899999998509884 55.5 { hit: 10221, miss: 15074, entries: 6882, clears: 1 }
+TX 38.75 35.34999999962747 { hit: 62563, miss: 103047, entries: 4743, clears: 12 }
+NY 57.84999999962747 56.79999999888241 { hit: 144145, miss: 247194, entries: 1434, clears: 30 }
+PASS { base: 12.149999998509884, both: 10.149999998509884 } { full: 1, patch: 30, railKept: 13, headerKept: 28, barKept: 28 } [
+  [ 'OH', 51.899999998509884, 55.5 ],
+  [ 'TX', 38.75, 35.34999999962747 ],
+  [ 'NY', 57.84999999962747, 56.79999999888241 ]
+]

@@ -1,0 +1,536 @@
+{
+  "build": {
+    "schema": 1,
+    "archiveSha256": "ca05065c58cec1db0526449dab59cc6a15c1e45f7320e89418479c1080661af3",
+    "inputEntries": 892,
+    "changed": {
+      "Game/src/ui.js": {
+        "before": "81e28f9382dbdc899c01c1cb596473117078a059e1d82999cb28e90171eeb48f",
+        "after": "8cd491fa3606901b388280bacc20ae821bd655b0c4b918f94844f8283e0c7b17"
+      },
+      "Game/src/util.js": {
+        "before": "c200f5bdc9ba74fccfe165401807f8d883ae9562abc8f379ab5b15692d59f576",
+        "after": "496fa27612c6cdb755f707d464f82e8db15415b02efef76db4abb76b1d354473"
+      }
+    },
+    "unchanged": 890,
+    "flags": [
+      "tfui=1",
+      "tfpower=1"
+    ],
+    "scope": "isolated opt-in exact CH106 overlay, no save or asset edits"
+  },
+  "powerVectors": 24026,
+  "ui": [
+    {
+      "tab": "Office",
+      "state": "fd44e3764da2acdb29c8b2e2a50df607a1fff8da44700fc78232a83ed93b6093",
+      "domExact": true,
+      "pixelHashMatch": true,
+      "hashes": [
+        "d783c16d6ad35918b5d96486b271e432ca0d01512eaa9d638e4fbbca8d4d1c08",
+        "d783c16d6ad35918b5d96486b271e432ca0d01512eaa9d638e4fbbca8d4d1c08"
+      ]
+    },
+    {
+      "tab": "Stories",
+      "state": "fd44e3764da2acdb29c8b2e2a50df607a1fff8da44700fc78232a83ed93b6093",
+      "domExact": true,
+      "pixelHashMatch": true,
+      "hashes": [
+        "49963a2c048ea2b342297343bef59a608e47c5fbcfeef2a9c73974627f3d4b01",
+        "49963a2c048ea2b342297343bef59a608e47c5fbcfeef2a9c73974627f3d4b01"
+      ]
+    },
+    {
+      "tab": "People",
+      "state": "fd44e3764da2acdb29c8b2e2a50df607a1fff8da44700fc78232a83ed93b6093",
+      "domExact": true,
+      "pixelHashMatch": true,
+      "hashes": [
+        "a332731d31ab5ad24427e0421fb17cd6cd44f4ec7ae346b6969bac962de1d69a",
+        "a332731d31ab5ad24427e0421fb17cd6cd44f4ec7ae346b6969bac962de1d69a"
+      ]
+    },
+    {
+      "tab": "Elections",
+      "state": "fd44e3764da2acdb29c8b2e2a50df607a1fff8da44700fc78232a83ed93b6093",
+      "domExact": true,
+      "pixelHashMatch": true,
+      "hashes": [
+        "040ecba2b8255c455d049b340f1e3b63e1c658ecd8e69af970b2bed22d3e5770",
+        "040ecba2b8255c455d049b340f1e3b63e1c658ecd8e69af970b2bed22d3e5770"
+      ]
+    },
+    {
+      "tab": "Legislature",
+      "state": "fd44e3764da2acdb29c8b2e2a50df607a1fff8da44700fc78232a83ed93b6093",
+      "domExact": true,
+      "pixelHashMatch": true,
+      "hashes": [
+        "ccb4ff7e5cfa359d074310d120638ec462c9a265d096e37fc832eceac49b4b41",
+        "ccb4ff7e5cfa359d074310d120638ec462c9a265d096e37fc832eceac49b4b41"
+      ]
+    },
+    {
+      "tab": "Draft",
+      "state": "fd44e3764da2acdb29c8b2e2a50df607a1fff8da44700fc78232a83ed93b6093",
+      "domExact": true,
+      "pixelHashMatch": true,
+      "hashes": [
+        "7b060e295af14c84dc72643a029a1535eab937aa06d8fcf7609e41ab4091aa08",
+        "7b060e295af14c84dc72643a029a1535eab937aa06d8fcf7609e41ab4091aa08"
+      ]
+    },
+    {
+      "tab": "Laws",
+      "state": "fd44e3764da2acdb29c8b2e2a50df607a1fff8da44700fc78232a83ed93b6093",
+      "domExact": true,
+      "pixelHashMatch": true,
+      "hashes": [
+        "2820a271ac64ca32f753c15b9d8caa7a20182e5989e4ae4363172d56714587a3",
+        "2820a271ac64ca32f753c15b9d8caa7a20182e5989e4ae4363172d56714587a3"
+      ]
+    },
+    {
+      "tab": "Executive",
+      "state": "fd44e3764da2acdb29c8b2e2a50df607a1fff8da44700fc78232a83ed93b6093",
+      "domExact": true,
+      "pixelHashMatch": true,
+      "hashes": [
+        "c9e06a9d6a7702ba540a71c1f0d85e158c3dead87a27e92f822af02e880187e3",
+        "c9e06a9d6a7702ba540a71c1f0d85e158c3dead87a27e92f822af02e880187e3"
+      ]
+    },
+    {
+      "tab": "Courts",
+      "state": "fd44e3764da2acdb29c8b2e2a50df607a1fff8da44700fc78232a83ed93b6093",
+      "domExact": true,
+      "pixelHashMatch": true,
+      "hashes": [
+        "91aaec9984ee0fbd31d63037ed885b7455d3faa47063e6d507ec7076c4dcf08f",
+        "91aaec9984ee0fbd31d63037ed885b7455d3faa47063e6d507ec7076c4dcf08f"
+      ]
+    },
+    {
+      "tab": "Justice",
+      "state": "fd44e3764da2acdb29c8b2e2a50df607a1fff8da44700fc78232a83ed93b6093",
+      "domExact": true,
+      "pixelHashMatch": true,
+      "hashes": [
+        "c0c7b9cf4e0f5f8126ea1679a5459073c373b9d37ce7e6522b8baf95f6e8a87f",
+        "c0c7b9cf4e0f5f8126ea1679a5459073c373b9d37ce7e6522b8baf95f6e8a87f"
+      ]
+    },
+    {
+      "tab": "State",
+      "state": "fd44e3764da2acdb29c8b2e2a50df607a1fff8da44700fc78232a83ed93b6093",
+      "domExact": true,
+      "pixelHashMatch": true,
+      "hashes": [
+        "245db4418e703a7edb63b9a016f0464247f2ccbd1ea112dfe6e4ce57cb9e19d6",
+        "245db4418e703a7edb63b9a016f0464247f2ccbd1ea112dfe6e4ce57cb9e19d6"
+      ]
+    },
+    {
+      "tab": "Economy",
+      "state": "fd44e3764da2acdb29c8b2e2a50df607a1fff8da44700fc78232a83ed93b6093",
+      "domExact": true,
+      "pixelHashMatch": true,
+      "hashes": [
+        "869a8435b04f705116ea5670935884c928c23ceb12ced04e71ba0f213d2a3c55",
+        "869a8435b04f705116ea5670935884c928c23ceb12ced04e71ba0f213d2a3c55"
+      ]
+    },
+    {
+      "tab": "Energy",
+      "state": "fd44e3764da2acdb29c8b2e2a50df607a1fff8da44700fc78232a83ed93b6093",
+      "domExact": true,
+      "pixelHashMatch": true,
+      "hashes": [
+        "7e4e916698018ddbdb3884d0bd3bd84a1edd374c9f27c4c1f6bd226796411047",
+        "7e4e916698018ddbdb3884d0bd3bd84a1edd374c9f27c4c1f6bd226796411047"
+      ]
+    },
+    {
+      "tab": "News",
+      "state": "fd44e3764da2acdb29c8b2e2a50df607a1fff8da44700fc78232a83ed93b6093",
+      "domExact": true,
+      "pixelHashMatch": true,
+      "hashes": [
+        "932dec6163f43d52ba8105c4d25b228a4fe3e9a0a432276dc3281d588f83b17e",
+        "932dec6163f43d52ba8105c4d25b228a4fe3e9a0a432276dc3281d588f83b17e"
+      ]
+    },
+    {
+      "tab": "History",
+      "state": "fd44e3764da2acdb29c8b2e2a50df607a1fff8da44700fc78232a83ed93b6093",
+      "domExact": true,
+      "pixelHashMatch": true,
+      "hashes": [
+        "0c6be7ce2a94ea7797174699421e83f269e4c4b3f5071663e8a59e6a7f5541aa",
+        "0c6be7ce2a94ea7797174699421e83f269e4c4b3f5071663e8a59e6a7f5541aa"
+      ]
+    },
+    {
+      "tab": "Office",
+      "state": "fd44e3764da2acdb29c8b2e2a50df607a1fff8da44700fc78232a83ed93b6093",
+      "domExact": true,
+      "pixelHashMatch": true,
+      "hashes": [
+        "d783c16d6ad35918b5d96486b271e432ca0d01512eaa9d638e4fbbca8d4d1c08",
+        "d783c16d6ad35918b5d96486b271e432ca0d01512eaa9d638e4fbbca8d4d1c08"
+      ]
+    }
+  ],
+  "sim": [
+    {
+      "st": "OH",
+      "seed": 31,
+      "warm": 0,
+      "rows": [
+        {
+          "q": 1,
+          "hash": "459422c26925ca20a8ea8a08eefd124246756f1de0b455ba4b33f91b57c0a28b",
+          "base": 58.900000002235174,
+          "power": 64.59999999776483
+        },
+        {
+          "q": 2,
+          "hash": "0758098973721f400c24bda803aa0487730bb80d64d510619bb44bd899e83622",
+          "base": 145.39999999850988,
+          "power": 35.399999998509884
+        },
+        {
+          "q": 3,
+          "hash": "6dda7f2c47132a4bb000ded937f9692b65000a52e6d18c8ef1db5c5e6a4baa30",
+          "base": 51.19999999925494,
+          "power": 47.100000001490116
+        },
+        {
+          "q": 4,
+          "hash": "b3a4be19c9c077554c7b4fb7c8f0824c9f030abd03982a0f9d79253be45842e9",
+          "base": 63,
+          "power": 69.19999999925494
+        },
+        {
+          "q": 5,
+          "hash": "812a4a909b89bf0fd589b638b8d5ba76b77a0e66a20da7108d36020d7ceb898d",
+          "base": 54.600000001490116,
+          "power": 64.60000000149012
+        },
+        {
+          "q": 6,
+          "hash": "a00ae0e9a0a7ca0f97a5c998c7eb9766a03101c499ce926e8c0beaf3e0f38315",
+          "base": 50,
+          "power": 54.69999999925494
+        }
+      ],
+      "stats": {
+        "hit": 10221,
+        "miss": 15074,
+        "entries": 6882,
+        "clears": 1
+      },
+      "baseMedian": 56.750000001862645,
+      "powerMedian": 59.649999998509884,
+      "continueExact": true
+    },
+    {
+      "st": "TX",
+      "seed": 19,
+      "warm": 40,
+      "rows": [
+        {
+          "q": 41,
+          "hash": "3f4c63df6fae669e6bad60ba623bfdddb96da3589aa0000ccc4aa58086ead0dd",
+          "base": 38.100000001490116,
+          "power": 32.599999997764826
+        },
+        {
+          "q": 42,
+          "hash": "c861516dfe7982090d8dba82e15b25b55033a04c4b5fa648cb9b6e3eaf8e0a4c",
+          "base": 36.600000001490116,
+          "power": 30.300000000745058
+        },
+        {
+          "q": 43,
+          "hash": "4e9e2fd402da81ed27b58d7567e96432b49ee02f4e734072dcc284d049a26200",
+          "base": 41.19999999925494,
+          "power": 35.899999998509884
+        },
+        {
+          "q": 44,
+          "hash": "32d1baa4e314aee5ea21f3330c11e91bd3c4521c8b243004454b2ac370d66ff8",
+          "base": 28.5,
+          "power": 28
+        },
+        {
+          "q": 45,
+          "hash": "c18207c4c9390fd4c496349b8adea00c99bb173f521407eaeae78392166905f6",
+          "base": 38,
+          "power": 48.399999998509884
+        },
+        {
+          "q": 46,
+          "hash": "243e2961cc487635a9e300ba881dfa5e04fbb3f7a1a5ef3f1f460de6b36739ac",
+          "base": 48.5,
+          "power": 34
+        }
+      ],
+      "stats": {
+        "hit": 62563,
+        "miss": 103047,
+        "entries": 4743,
+        "clears": 12
+      },
+      "baseMedian": 38.05000000074506,
+      "powerMedian": 33.29999999888241,
+      "continueExact": true
+    },
+    {
+      "st": "NY",
+      "seed": 91,
+      "warm": 100,
+      "rows": [
+        {
+          "q": 101,
+          "hash": "f4d66c480e0310c9d9f930c6cd290af01838ebe3725c55c55532891e522b491a",
+          "base": 39,
+          "power": 39.19999999925494
+        },
+        {
+          "q": 102,
+          "hash": "9e5859f887ad04d2552140fe8c8547f1441db227cd83ec3f5b869363afaf867b",
+          "base": 41.29999999701977,
+          "power": 47.900000002235174
+        },
+        {
+          "q": 103,
+          "hash": "dfba597d02b5b1dd618a49996b61972822e0910d0f2d7cb22bebae87a70137a5",
+          "base": 100.5,
+          "power": 115.89999999850988
+        },
+        {
+          "q": 104,
+          "hash": "6bf66b45ee78cf9aeeef67811fcd3e38cca4fb340aef5a3a2b28c8b3f9a37b14",
+          "base": 50.5,
+          "power": 41.599999997764826
+        },
+        {
+          "q": 105,
+          "hash": "665e75870ce54258abc2a22523066783528a15c40ce4550e039fba788fb3dc26",
+          "base": 53.69999999925494,
+          "power": 43.899999998509884
+        },
+        {
+          "q": 106,
+          "hash": "ad433604c09631748be58bd97071f3dbe2203ca010e1d665f2fbd6cdd0a0d265",
+          "base": 71.19999999925494,
+          "power": 60.599999997764826
+        }
+      ],
+      "stats": {
+        "hit": 144145,
+        "miss": 247194,
+        "entries": 1434,
+        "clears": 30
+      },
+      "baseMedian": 52.09999999962747,
+      "powerMedian": 45.90000000037253,
+      "continueExact": true
+    }
+  ],
+  "errors": [],
+  "powerStress": {
+    "hit": 12002,
+    "miss": 12002,
+    "entries": 3810,
+    "clears": 1
+  },
+  "uiClicks": {
+    "base": [
+      {
+        "ms": 14.699999999254942,
+        "header": false,
+        "bar": false,
+        "rail": false,
+        "view": false
+      },
+      {
+        "ms": 18.699999999254942,
+        "header": false,
+        "bar": false,
+        "rail": false,
+        "view": false
+      },
+      {
+        "ms": 13.400000002235174,
+        "header": false,
+        "bar": false,
+        "rail": false,
+        "view": false
+      },
+      {
+        "ms": 11.800000000745058,
+        "header": false,
+        "bar": false,
+        "rail": false,
+        "view": false
+      },
+      {
+        "ms": 13.800000000745058,
+        "header": false,
+        "bar": false,
+        "rail": false,
+        "view": false
+      },
+      {
+        "ms": 11.199999999254942,
+        "header": false,
+        "bar": false,
+        "rail": false,
+        "view": false
+      },
+      {
+        "ms": 10.399999998509884,
+        "header": false,
+        "bar": false,
+        "rail": false,
+        "view": false
+      },
+      {
+        "ms": 12.199999999254942,
+        "header": false,
+        "bar": false,
+        "rail": false,
+        "view": false
+      },
+      {
+        "ms": 11.700000002980232,
+        "header": false,
+        "bar": false,
+        "rail": false,
+        "view": false
+      },
+      {
+        "ms": 12.099999997764826,
+        "header": false,
+        "bar": false,
+        "rail": false,
+        "view": false
+      },
+      {
+        "ms": 11.099999997764826,
+        "header": false,
+        "bar": false,
+        "rail": false,
+        "view": false
+      },
+      {
+        "ms": 11.600000001490116,
+        "header": false,
+        "bar": false,
+        "rail": false,
+        "view": false
+      }
+    ],
+    "both": [
+      {
+        "ms": 11.299999997019768,
+        "header": true,
+        "bar": true,
+        "rail": true,
+        "view": false
+      },
+      {
+        "ms": 12.399999998509884,
+        "header": true,
+        "bar": true,
+        "rail": true,
+        "view": false
+      },
+      {
+        "ms": 11.899999998509884,
+        "header": true,
+        "bar": true,
+        "rail": true,
+        "view": false
+      },
+      {
+        "ms": 12.5,
+        "header": true,
+        "bar": true,
+        "rail": true,
+        "view": false
+      },
+      {
+        "ms": 10,
+        "header": true,
+        "bar": true,
+        "rail": true,
+        "view": false
+      },
+      {
+        "ms": 10.699999999254942,
+        "header": true,
+        "bar": true,
+        "rail": true,
+        "view": false
+      },
+      {
+        "ms": 9.899999998509884,
+        "header": true,
+        "bar": true,
+        "rail": true,
+        "view": false
+      },
+      {
+        "ms": 10.099999997764826,
+        "header": true,
+        "bar": true,
+        "rail": true,
+        "view": false
+      },
+      {
+        "ms": 10,
+        "header": true,
+        "bar": true,
+        "rail": true,
+        "view": false
+      },
+      {
+        "ms": 15.5,
+        "header": true,
+        "bar": true,
+        "rail": true,
+        "view": false
+      },
+      {
+        "ms": 9.900000002235174,
+        "header": true,
+        "bar": true,
+        "rail": true,
+        "view": false
+      },
+      {
+        "ms": 9.5,
+        "header": true,
+        "bar": true,
+        "rail": true,
+        "view": false
+      }
+    ]
+  },
+  "uiStats": {
+    "full": 1,
+    "patch": 29,
+    "railKept": 14,
+    "headerKept": 29,
+    "barKept": 29
+  },
+  "uiMedian": {
+    "base": 11.949999999254942,
+    "both": 10.399999998509884
+  }
+}

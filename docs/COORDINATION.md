@@ -4,6 +4,10 @@ Republic is built by several contributors who never share a conversation: the ow
 Claude Code sessions, and ChatGPT. This file is how they avoid duplicating or undoing each other's work. Read it at the start of every session and update
 it at the end.
 
+## Reusable engineering knowledge (developer startup)
+
+The versioned, read-only knowledge index in `docs/agent-knowledge/registry.json` records actual candidate evidence, caveats, and reusable lessons. After reading this page and the owner directive, run `npm run dev:handoff -- packet <topic>` (for example, `npm run dev:handoff -- packet save runtime`). Before claiming overlapping work use `npm run dev:handoff -- claim-check src/sim.js`; exit 3 means a recorded overlap to investigate. Entries are a snapshot, not live ownership or scheduling: always verify #63/#65 and exact GitHub heads. Never treat a packet as merge approval. `npm run dev:handoff -- validate` checks local receipt hashes and registry shape; external PR heads still require live verification. Append or update evidence-backed lessons at a safe checkpoint, without changing permanent policy.
+
 ## Roles
 | Who | Does | Does not |
 | --- | --- | --- |

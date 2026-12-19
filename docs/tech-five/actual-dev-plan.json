@@ -1,0 +1,14 @@
+{
+  "first": [
+    "tests/dev-selector-failclosed.test.js"
+  ],
+  "rest": [
+    "tests/tech-handoff.test.js",
+    "tests/tech-impact.test.js"
+  ],
+  "fallback": false,
+  "changed": [
+    "tools/dev/select.js"
+  ],
+  "scope": "observed dependency priority; all remaining tests still required"
+}
