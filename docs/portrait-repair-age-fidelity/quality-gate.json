@@ -1,0 +1,873 @@
+{
+  "schema": "republic.portrait-age-fidelity.quality-gate/1",
+  "generatedAt": "2026-12-19T22:26:03.770Z",
+  "branch": "freebuff/portrait-age-fidelity-1219",
+  "baseCommit": "50ac4d49b031116c5ee8aa10c191e7b0e7657db2",
+  "machineValidation": {
+    "ok": true,
+    "note": "Machine checks validate measurable file, decode, coverage, hash and real-UI save/load facts only. They do not judge or certify artwork.",
+    "checks": [
+      {
+        "id": "exact-stage-coverage",
+        "ok": true,
+        "detail": {
+          "identityCount": 100,
+          "stageCount": 500,
+          "missingStages": [],
+          "unparsedAssetFiles": [],
+          "legacyNonCastIdentities": [
+            "new09",
+            "new22",
+            "new23",
+            "unique05"
+          ]
+        }
+      },
+      {
+        "id": "index-unchanged",
+        "ok": true,
+        "detail": {
+          "indexSha256": "845beb2399ca42eee0d10f0328d21b75a615e47661ce73e1c447e2e4c81a597a",
+          "expectedFromFirstReceipts": "845beb2399ca42eee0d10f0328d21b75a615e47661ce73e1c447e2e4c81a597a"
+        }
+      },
+      {
+        "id": "first-candidates-preserved",
+        "ok": true,
+        "detail": {
+          "checked": 9
+        }
+      },
+      {
+        "id": "originals-byte-identical",
+        "ok": true,
+        "detail": {
+          "checked": 9,
+          "comparedTo": "docs/portrait-repair/receipts.json old sha256"
+        }
+      },
+      {
+        "id": "first-capture-preserved",
+        "ok": true,
+        "detail": {
+          "sha256": "839b31c11d8477908d40f5900f570ce4f342ab325f97b0c21bdfbe51a720ab33"
+        }
+      },
+      {
+        "id": "overlay-inventory",
+        "ok": true,
+        "detail": {
+          "revised": [
+            "cast103e.webp",
+            "cast127d.webp",
+            "cast127e.webp",
+            "cast238d.webp",
+            "cast251e.webp",
+            "cast253d.webp",
+            "cast253e.webp",
+            "cast261e.webp",
+            "cast280e.webp"
+          ],
+          "firstFileCount": 9
+        }
+      },
+      {
+        "id": "distinct-payloads",
+        "ok": true,
+        "detail": {
+          "resultingUnique": 500,
+          "duplicates": 0,
+          "revisedOverlayUnique": 9
+        }
+      },
+      {
+        "id": "changed-stage-inventory",
+        "ok": true,
+        "detail": {
+          "repairedStages": [
+            "cast103e",
+            "cast127d",
+            "cast127e",
+            "cast238d",
+            "cast251e",
+            "cast253d",
+            "cast253e",
+            "cast261e",
+            "cast280e"
+          ],
+          "changedFromFirst": [
+            "cast127d",
+            "cast127e",
+            "cast238d",
+            "cast251e",
+            "cast253d",
+            "cast253e",
+            "cast261e",
+            "cast280e"
+          ],
+          "retainedFromFirst": [
+            "cast103e"
+          ],
+          "newIdentitiesAdded": 0
+        }
+      },
+      {
+        "id": "file-size-nonzero",
+        "ok": true,
+        "detail": {
+          "minimumBytesThreshold": 1000,
+          "smallFiles": [],
+          "revisedOverlayBytes": {
+            "cast251e": 33250,
+            "cast253d": 28932,
+            "cast253e": 33126,
+            "cast103e": 33182,
+            "cast238d": 24454,
+            "cast280e": 33796,
+            "cast261e": 26974,
+            "cast127d": 22316,
+            "cast127e": 23550
+          }
+        }
+      },
+      {
+        "id": "image-decode-4to5",
+        "ok": true,
+        "detail": {
+          "total": 518,
+          "originals": 500,
+          "firstOverlays": 9,
+          "revisedOverlays": 9,
+          "failed": [],
+          "preexistingNon640Originals": [
+            {
+              "file": "unique05a.webp",
+              "width": 588,
+              "height": 735
+            },
+            {
+              "file": "unique05b.webp",
+              "width": 580,
+              "height": 725
+            },
+            {
+              "file": "unique05c.webp",
+              "width": 582,
+              "height": 728
+            },
+            {
+              "file": "unique05d.webp",
+              "width": 598,
+              "height": 748
+            },
+            {
+              "file": "unique05e.webp",
+              "width": 575,
+              "height": 719
+            }
+          ]
+        }
+      },
+      {
+        "id": "individual-before-after-pngs",
+        "ok": true,
+        "detail": {
+          "count": 18,
+          "expected": 18
+        }
+      },
+      {
+        "id": "five-stage-strips",
+        "ok": true,
+        "detail": {
+          "count": 21,
+          "expected": 21
+        }
+      },
+      {
+        "id": "side-by-side-review-sheets",
+        "ok": true,
+        "detail": {
+          "count": 7,
+          "expected": 7
+        }
+      },
+      {
+        "id": "real-ui-save-continue-proof",
+        "ok": true,
+        "detail": {
+          "checks": 3,
+          "identities": [
+            {
+              "identity": "cast251",
+              "stage": "cast251e",
+              "age": 85,
+              "ok": true,
+              "exactState": true
+            },
+            {
+              "identity": "cast280",
+              "stage": "cast280e",
+              "age": 85,
+              "ok": true,
+              "exactState": true
+            },
+            {
+              "identity": "cast238",
+              "stage": "cast238d",
+              "age": 72,
+              "ok": true,
+              "exactState": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "candidate-overlay-requests",
+        "ok": true,
+        "detail": {
+          "original": [],
+          "first": [
+            "cast103e.webp",
+            "cast127d.webp",
+            "cast127e.webp",
+            "cast238d.webp",
+            "cast251e.webp",
+            "cast253d.webp",
+            "cast253e.webp",
+            "cast261e.webp",
+            "cast280e.webp"
+          ],
+          "revised": [
+            "cast103e.webp",
+            "cast127d.webp",
+            "cast127e.webp",
+            "cast238d.webp",
+            "cast251e.webp",
+            "cast253d.webp",
+            "cast253e.webp",
+            "cast261e.webp",
+            "cast280e.webp"
+          ]
+        }
+      },
+      {
+        "id": "candidate-overlay-served-bytes",
+        "ok": true,
+        "detail": {
+          "first": 9,
+          "revised": 9
+        }
+      },
+      {
+        "id": "synthetic-stage-parity-labelled",
+        "ok": true,
+        "detail": {
+          "count": 14,
+          "note": "Synthetic direct newGame/age/q snapshot checks; not natural career aging."
+        }
+      },
+      {
+        "id": "capture-report-ok",
+        "ok": true,
+        "detail": {
+          "ok": true,
+          "errors": []
+        }
+      },
+      {
+        "id": "selection-variants-documented",
+        "ok": true,
+        "detail": {
+          "stages": 9,
+          "visualReviewPolicy": "Visual judgment is manual and is not produced, scored or certified by the machine checks. No visual score automatically certifies artwork. Owner acceptance is pending."
+        }
+      }
+    ],
+    "summary": {
+      "total": 19,
+      "passed": 19,
+      "failed": []
+    }
+  },
+  "inventory": {
+    "identityCount": 100,
+    "stageCount": 500,
+    "overlayStages": 9,
+    "newIdentitiesAdded": 0,
+    "resultingUniquePayloads": 500,
+    "duplicatePayloadGroups": 0,
+    "indexSha256": "845beb2399ca42eee0d10f0328d21b75a615e47661ce73e1c447e2e4c81a597a",
+    "changedFromFirst": [
+      "cast127d",
+      "cast127e",
+      "cast238d",
+      "cast251e",
+      "cast253d",
+      "cast253e",
+      "cast261e",
+      "cast280e"
+    ],
+    "retainedFromFirst": [
+      "cast103e"
+    ],
+    "differsFromOriginal": [
+      "cast103e",
+      "cast127d",
+      "cast127e",
+      "cast238d",
+      "cast251e",
+      "cast253d",
+      "cast253e",
+      "cast261e",
+      "cast280e"
+    ]
+  },
+  "variants": {
+    "cast251e": {
+      "identity_id": "cast251",
+      "stage": "e",
+      "age": 85,
+      "variant": "revC",
+      "decision": "revised candidate",
+      "original": {
+        "path": "assets/portraits/cast251e.webp",
+        "sha256": "e68e08c3ae884548d888d0d9889cc5cb5de478f5360524ce5a687166eaa529a2",
+        "bytes": 25574
+      },
+      "first": {
+        "path": "docs/portrait-repair/overlay/assets/portraits/cast251e.webp",
+        "sha256": "ebcd8859e53f324c9cbe98208afd503ff97c8daccca8acc6fa65fef4b6847699",
+        "bytes": 30262
+      },
+      "revised": {
+        "path": "docs/portrait-repair-age-fidelity/overlay/assets/portraits/cast251e.webp",
+        "sha256": "2821c964bd04a7c8155c7a992179cee24d8b051354b99d3d8e40084df2dc6e0c",
+        "bytes": 33250
+      },
+      "revisedDiffersFromOriginal": true,
+      "revisedDiffersFromFirst": true
+    },
+    "cast253d": {
+      "identity_id": "cast253",
+      "stage": "d",
+      "age": 72,
+      "variant": "revA",
+      "decision": "revised candidate",
+      "original": {
+        "path": "assets/portraits/cast253d.webp",
+        "sha256": "a6f4b22a9f9bfcb26afcc990df8f5180846eb0199ef0d1dace530fa161a45d1b",
+        "bytes": 26622
+      },
+      "first": {
+        "path": "docs/portrait-repair/overlay/assets/portraits/cast253d.webp",
+        "sha256": "6b4b7bdf240f3d978e9bdeb1ccc376fabd03d4fcd9a8d5dafe7717cb366e79df",
+        "bytes": 29098
+      },
+      "revised": {
+        "path": "docs/portrait-repair-age-fidelity/overlay/assets/portraits/cast253d.webp",
+        "sha256": "58632d76a976f495c76c50006086890c978482c68b9a4ffc66668afdf26f9856",
+        "bytes": 28932
+      },
+      "revisedDiffersFromOriginal": true,
+      "revisedDiffersFromFirst": true
+    },
+    "cast253e": {
+      "identity_id": "cast253",
+      "stage": "e",
+      "age": 85,
+      "variant": "revB",
+      "decision": "revised candidate",
+      "original": {
+        "path": "assets/portraits/cast253e.webp",
+        "sha256": "f5d421f822657704ff88a8dbd5f5bfd8f14d2e17eb832afaf6c5706039ab0f77",
+        "bytes": 28460
+      },
+      "first": {
+        "path": "docs/portrait-repair/overlay/assets/portraits/cast253e.webp",
+        "sha256": "956ce55a2acdabd4262d4c7107615235d5242de29584ef38e675a10e5b8029f0",
+        "bytes": 29170
+      },
+      "revised": {
+        "path": "docs/portrait-repair-age-fidelity/overlay/assets/portraits/cast253e.webp",
+        "sha256": "ea71dcd5b7e605043ded45ac42d680bb33f682f2d65a8b861e92b5326bd49471",
+        "bytes": 33126
+      },
+      "revisedDiffersFromOriginal": true,
+      "revisedDiffersFromFirst": true
+    },
+    "cast103e": {
+      "identity_id": "cast103",
+      "stage": "e",
+      "age": 85,
+      "variant": "retained-first",
+      "decision": "retain first candidate unchanged",
+      "original": {
+        "path": "assets/portraits/cast103e.webp",
+        "sha256": "feb8f7978125e825ad8212567e009fbdfe133b2ace1aa4181601922fc5b8c29f",
+        "bytes": 22294
+      },
+      "first": {
+        "path": "docs/portrait-repair/overlay/assets/portraits/cast103e.webp",
+        "sha256": "3fb97ba32376736fa20a28d6ed950c9e9d74c22634f3a2dd3b2dc7938a057520",
+        "bytes": 33182
+      },
+      "revised": {
+        "path": "docs/portrait-repair-age-fidelity/overlay/assets/portraits/cast103e.webp",
+        "sha256": "3fb97ba32376736fa20a28d6ed950c9e9d74c22634f3a2dd3b2dc7938a057520",
+        "bytes": 33182
+      },
+      "revisedDiffersFromOriginal": true,
+      "revisedDiffersFromFirst": false
+    },
+    "cast238d": {
+      "identity_id": "cast238",
+      "stage": "d",
+      "age": 72,
+      "variant": "revA",
+      "decision": "revised candidate",
+      "original": {
+        "path": "assets/portraits/cast238d.webp",
+        "sha256": "652933bcdfb238dd3ab60cc9fe630853fcd3bef7b8ba5776511e04a5171d386e",
+        "bytes": 21808
+      },
+      "first": {
+        "path": "docs/portrait-repair/overlay/assets/portraits/cast238d.webp",
+        "sha256": "93689ef309a35b73f90a2b68d591f81f97af86a1430379de1cd70b9af479b6c9",
+        "bytes": 25168
+      },
+      "revised": {
+        "path": "docs/portrait-repair-age-fidelity/overlay/assets/portraits/cast238d.webp",
+        "sha256": "2be9b0fca0f90c9cde08bf6010ece26dd460c87fd66e068c1cb91ba1c2803173",
+        "bytes": 24454
+      },
+      "revisedDiffersFromOriginal": true,
+      "revisedDiffersFromFirst": true
+    },
+    "cast280e": {
+      "identity_id": "cast280",
+      "stage": "e",
+      "age": 85,
+      "variant": "revE",
+      "decision": "revised candidate",
+      "original": {
+        "path": "assets/portraits/cast280e.webp",
+        "sha256": "c77707e2d2099094ac133928f3a050c111a03bdda0b10e1862f30bd254280393",
+        "bytes": 31200
+      },
+      "first": {
+        "path": "docs/portrait-repair/overlay/assets/portraits/cast280e.webp",
+        "sha256": "526036d1554ef93cb6fb3a44fc6a84cb2898b8d44d7f1745203e551699e8b5f9",
+        "bytes": 30510
+      },
+      "revised": {
+        "path": "docs/portrait-repair-age-fidelity/overlay/assets/portraits/cast280e.webp",
+        "sha256": "ec410141961231ea515e20de48b619460275367150f4bf9123fa9363846478cf",
+        "bytes": 33796
+      },
+      "revisedDiffersFromOriginal": true,
+      "revisedDiffersFromFirst": true
+    },
+    "cast261e": {
+      "identity_id": "cast261",
+      "stage": "e",
+      "age": 85,
+      "variant": "revA",
+      "decision": "revised candidate",
+      "original": {
+        "path": "assets/portraits/cast261e.webp",
+        "sha256": "8b5119c79cd0f4c26e2ffe0980366df617e7722e0ce50fb93fe0458c7e23cf3f",
+        "bytes": 24716
+      },
+      "first": {
+        "path": "docs/portrait-repair/overlay/assets/portraits/cast261e.webp",
+        "sha256": "9252b88278c0dc0d1a87a746d79df210e32c2a09bcfab2017a31a20564027a1d",
+        "bytes": 26800
+      },
+      "revised": {
+        "path": "docs/portrait-repair-age-fidelity/overlay/assets/portraits/cast261e.webp",
+        "sha256": "eb7419c48fd518bec4ca921be2a11c035d0710194256b93328db6c3cfb4c698c",
+        "bytes": 26974
+      },
+      "revisedDiffersFromOriginal": true,
+      "revisedDiffersFromFirst": true
+    },
+    "cast127d": {
+      "identity_id": "cast127",
+      "stage": "d",
+      "age": 72,
+      "variant": "revA",
+      "decision": "revised candidate",
+      "original": {
+        "path": "assets/portraits/cast127d.webp",
+        "sha256": "fcbf4d52deeda8d81340b6f601132d9abf6ec79830a2c3086c1f40f1a6d87941",
+        "bytes": 20744
+      },
+      "first": {
+        "path": "docs/portrait-repair/overlay/assets/portraits/cast127d.webp",
+        "sha256": "b86f0675c819617dd766e1b2164b17592dfccb4f31287cc34ad80841cc06f3f0",
+        "bytes": 23082
+      },
+      "revised": {
+        "path": "docs/portrait-repair-age-fidelity/overlay/assets/portraits/cast127d.webp",
+        "sha256": "f3c32818b3e528723a1df616ee923eb534e48773d190c90dbfb49d083f5d90bc",
+        "bytes": 22316
+      },
+      "revisedDiffersFromOriginal": true,
+      "revisedDiffersFromFirst": true
+    },
+    "cast127e": {
+      "identity_id": "cast127",
+      "stage": "e",
+      "age": 85,
+      "variant": "revB",
+      "decision": "revised candidate",
+      "original": {
+        "path": "assets/portraits/cast127e.webp",
+        "sha256": "f6a36dfdb4e9bc53aa62639834ae710cd4a818af84646cbe68fcf644dc781ef0",
+        "bytes": 21408
+      },
+      "first": {
+        "path": "docs/portrait-repair/overlay/assets/portraits/cast127e.webp",
+        "sha256": "5d519f71eb94766afe16f160867a3a027dfc12306f02d719f092e24e8d5faad6",
+        "bytes": 24066
+      },
+      "revised": {
+        "path": "docs/portrait-repair-age-fidelity/overlay/assets/portraits/cast127e.webp",
+        "sha256": "16198927f6e217732f2f3751dcb8d725adebd16df38c4d8d62eb998cafb9d2b2",
+        "bytes": 23550
+      },
+      "revisedDiffersFromOriginal": true,
+      "revisedDiffersFromFirst": true
+    }
+  },
+  "visualReview": {
+    "machineCertified": false,
+    "ownerAcceptance": "pending",
+    "policy": "Visual judgment is manual and is not produced, scored or certified by the machine checks. No visual score automatically certifies artwork. Owner acceptance is pending.",
+    "criteria": [
+      "crop and scale continuity",
+      "age progression (face detail, hair, skin - not stereotypes or a numeric biological age score)",
+      "identity continuity",
+      "painterly texture (matte, no plastic/gloss)",
+      "unintended accessory or artifact checks",
+      "side-by-side owner review"
+    ],
+    "agentNotes": {
+      "cast251e": {
+        "axes": {
+          "crop_scale": "Head and shoulders keep original framing and scale.",
+          "age_progression": "Original 85 deep wrinkles and skin folds are preserved exactly; hair is silver-gray layered bob, visibly older than the 72 stage.",
+          "identity_continuity": "Face pixels are the original 85 stage; hair silhouette follows the identity's 72 layered bob.",
+          "painterly_texture": "Matte oil brushwork with taupe painted background; no glossy plastic finish.",
+          "accessory_artifact_check": "Hood removed from head; generated necklace artifact removed; no text/signature/watermark."
+        },
+        "limitations": "Hair is newly painted around the protected face; owner must judge whether the bob silhouette matches the identity's style. The costume drape uses the original 85 garment.",
+        "rejected_variants": "revA/revB had a leftover hood cap at the top edge and a generated necklace artifact; mask extended to the top edge and revC/revD fixed the cap, revC chosen after necklace cleanup. revD had more white hair but a similar artifact."
+      },
+      "cast253d": {
+        "axes": {
+          "crop_scale": "Framing and scale identical to original.",
+          "age_progression": "Original 72 face shape and age lines preserved rather than de-aged toward 57; e stage remains visibly older.",
+          "identity_continuity": "Original face geometry and expression retained.",
+          "painterly_texture": "Matte painted skin; original brush texture and hair retained.",
+          "accessory_artifact_check": "Signature mark removed; no text, watermark or hood."
+        },
+        "limitations": "A specular forehead highlight from the original painted stage remains; the edit is intentionally conservative.",
+        "rejected_variants": "revB (denoise 0.50) smoothed and pinked the cheeks more; revA chosen to preserve older facial detail."
+      },
+      "cast253e": {
+        "axes": {
+          "crop_scale": "Identical framing and scale to original.",
+          "age_progression": "Original 85 deep wrinkles, jowls and gray front streak are preserved; top hair gains more silver-gray.",
+          "identity_continuity": "Face is original 85 pixels unchanged; hair waves follow the identity.",
+          "painterly_texture": "Matte painted waves and original matte skin; no smooth plastic hair.",
+          "accessory_artifact_check": "No hood silhouette, text, signature or watermark."
+        },
+        "limitations": "The retained original 85 asset is also a defensible owner choice if no hair revision is wanted; revB is offered for extra gray-hair continuity without de-aging.",
+        "rejected_variants": "revA (denoise 0.78) strengthened gray hair but changed lips and produced a background halo; revB chosen with hair-pixel recomposite to restore the exact background."
+      },
+      "cast103e": {
+        "axes": {
+          "crop_scale": "Head scale and centering align with adjacent 72 stage.",
+          "age_progression": "Original 85 stage pixels retained (no generative de-aging).",
+          "identity_continuity": "Same source stage; no generated pixels.",
+          "painterly_texture": "Unchanged original brushwork.",
+          "accessory_artifact_check": "No generated accessories, text or watermark."
+        },
+        "limitations": "Crop leaves right edge framing slightly tighter than some adjacent stages; no meaningful further crop refinement was needed.",
+        "rejected_variants": "No additional variant generated; first candidate retained as assigned."
+      },
+      "cast238d": {
+        "axes": {
+          "crop_scale": "Original framing and scale preserved.",
+          "age_progression": "Original forehead lines, eye wrinkles and mature skin around the edit retained; upper face not de-aged to the 57 stage.",
+          "identity_continuity": "Original head and upper face retained; broad smile follows the original expression.",
+          "painterly_texture": "Matte original skin and brushwork outside the mask; clean matte lower face.",
+          "accessory_artifact_check": "Gray goatee and moustache removed; no text or watermark."
+        },
+        "limitations": "The lower face is smoother than the original wrinkled chin; revA reads older than the first repair but younger than the original 72 face. Owner may compare against the original with goatee.",
+        "rejected_variants": "revB (denoise 0.88) generated a white goatee patch and darker lips; revA chosen."
+      },
+      "cast280e": {
+        "axes": {
+          "crop_scale": "Framing and scale identical to original.",
+          "age_progression": "Original 85 gray wavy hair, forehead lines, eye lines and matte skin are preserved exactly.",
+          "identity_continuity": "Unmasked face is unchanged; mouth edit is localized.",
+          "painterly_texture": "Original matte brushwork kept; no gloss.",
+          "accessory_artifact_check": "No white chin patch, goatee, text or watermark."
+        },
+        "limitations": "The expression change is intentionally subtle: the mouth is relaxed but not a broad smile. Stronger edits produced a white chin patch or goatee artifact. Retain-original is also a valid owner option if the stern original expression is preferred.",
+        "rejected_variants": "revA and revB (larger chin mask) produced a white patch/goatee on the chin; revC and revD (medium mask) left a pale chin patch and changed expression little; revE has a tighter mouth mask and no white patch."
+      },
+      "cast261e": {
+        "axes": {
+          "crop_scale": "Identical framing and scale to original.",
+          "age_progression": "Original 85 face lines and cheeks preserved exactly; hair gains visible silver-gray streaks at temples and top.",
+          "identity_continuity": "Face is original 85 pixels; updo silhouette follows the identity.",
+          "painterly_texture": "Matte painted hair and original matte skin; no glossy finish.",
+          "accessory_artifact_check": "No hood, hat, text or watermark."
+        },
+        "limitations": "Hair changes are subtle; retain-original remains a valid option for the owner.",
+        "rejected_variants": "revB (denoise 0.55) had less gray variation; revA chosen with hair-pixel recomposite."
+      },
+      "cast127d": {
+        "axes": {
+          "crop_scale": "Original framing and scale preserved.",
+          "age_progression": "Original 72 deep nasolabial lines and cheek structure preserved; not de-aged toward the 57 stage.",
+          "identity_continuity": "Original face geometry and focused expression retained.",
+          "painterly_texture": "Matte painted skin and original brushwork.",
+          "accessory_artifact_check": "No text, watermark or added accessory."
+        },
+        "limitations": "The original gaunt cheek shadow is retained; a brighter forehead highlight from the original remains.",
+        "rejected_variants": "revB (denoise 0.50) smoothed the face and added pinker lips, reading younger; revA chosen."
+      },
+      "cast127e": {
+        "axes": {
+          "crop_scale": "Identical framing and scale to original.",
+          "age_progression": "Original 85 deep line structure and sagging cheeks preserved exactly; silver-gray detail at hairline retained/enhanced.",
+          "identity_continuity": "Face is original 85 pixels; bun shape unchanged.",
+          "painterly_texture": "Original matte skin and brushwork.",
+          "accessory_artifact_check": "No hood, text or watermark."
+        },
+        "limitations": "Original 85 asset is also a defensible choice; revB adds only modest gray detail. Owner must judge if the change justifies replacement.",
+        "rejected_variants": "revA (denoise 0.62) produced a too-smooth shiny bun and background halo; revB chosen with hair-pixel recomposite."
+      }
+    },
+    "ownerReviewLinks": {
+      "cast251": {
+        "reviewSheet": "screenshots/review_cast251.png",
+        "strips": {
+          "original": "screenshots/strip_original_cast251.png",
+          "first": "screenshots/strip_first_cast251.png",
+          "revised": "screenshots/strip_revised_cast251.png"
+        },
+        "individual": {
+          "before_cast251e": "screenshots/before_cast251e.png",
+          "after_cast251e": "screenshots/after_cast251e.png"
+        }
+      },
+      "cast253": {
+        "reviewSheet": "screenshots/review_cast253.png",
+        "strips": {
+          "original": "screenshots/strip_original_cast253.png",
+          "first": "screenshots/strip_first_cast253.png",
+          "revised": "screenshots/strip_revised_cast253.png"
+        },
+        "individual": {
+          "before_cast253d": "screenshots/before_cast253d.png",
+          "after_cast253d": "screenshots/after_cast253d.png",
+          "before_cast253e": "screenshots/before_cast253e.png",
+          "after_cast253e": "screenshots/after_cast253e.png"
+        }
+      },
+      "cast103": {
+        "reviewSheet": "screenshots/review_cast103.png",
+        "strips": {
+          "original": "screenshots/strip_original_cast103.png",
+          "first": "screenshots/strip_first_cast103.png",
+          "revised": "screenshots/strip_revised_cast103.png"
+        },
+        "individual": {
+          "before_cast103e": "screenshots/before_cast103e.png",
+          "after_cast103e": "screenshots/after_cast103e.png"
+        }
+      },
+      "cast238": {
+        "reviewSheet": "screenshots/review_cast238.png",
+        "strips": {
+          "original": "screenshots/strip_original_cast238.png",
+          "first": "screenshots/strip_first_cast238.png",
+          "revised": "screenshots/strip_revised_cast238.png"
+        },
+        "individual": {
+          "before_cast238d": "screenshots/before_cast238d.png",
+          "after_cast238d": "screenshots/after_cast238d.png"
+        }
+      },
+      "cast280": {
+        "reviewSheet": "screenshots/review_cast280.png",
+        "strips": {
+          "original": "screenshots/strip_original_cast280.png",
+          "first": "screenshots/strip_first_cast280.png",
+          "revised": "screenshots/strip_revised_cast280.png"
+        },
+        "individual": {
+          "before_cast280e": "screenshots/before_cast280e.png",
+          "after_cast280e": "screenshots/after_cast280e.png"
+        }
+      },
+      "cast261": {
+        "reviewSheet": "screenshots/review_cast261.png",
+        "strips": {
+          "original": "screenshots/strip_original_cast261.png",
+          "first": "screenshots/strip_first_cast261.png",
+          "revised": "screenshots/strip_revised_cast261.png"
+        },
+        "individual": {
+          "before_cast261e": "screenshots/before_cast261e.png",
+          "after_cast261e": "screenshots/after_cast261e.png"
+        }
+      },
+      "cast127": {
+        "reviewSheet": "screenshots/review_cast127.png",
+        "strips": {
+          "original": "screenshots/strip_original_cast127.png",
+          "first": "screenshots/strip_first_cast127.png",
+          "revised": "screenshots/strip_revised_cast127.png"
+        },
+        "individual": {
+          "before_cast127d": "screenshots/before_cast127d.png",
+          "after_cast127d": "screenshots/after_cast127d.png",
+          "before_cast127e": "screenshots/before_cast127e.png",
+          "after_cast127e": "screenshots/after_cast127e.png"
+        }
+      }
+    },
+    "disclaimer": "Agent visual notes are not owner approval and are not generated by an automatic visual score."
+  },
+  "ownerReviewLinks": {
+    "cast251": {
+      "reviewSheet": "screenshots/review_cast251.png",
+      "strips": {
+        "original": "screenshots/strip_original_cast251.png",
+        "first": "screenshots/strip_first_cast251.png",
+        "revised": "screenshots/strip_revised_cast251.png"
+      },
+      "individual": {
+        "before_cast251e": "screenshots/before_cast251e.png",
+        "after_cast251e": "screenshots/after_cast251e.png"
+      }
+    },
+    "cast253": {
+      "reviewSheet": "screenshots/review_cast253.png",
+      "strips": {
+        "original": "screenshots/strip_original_cast253.png",
+        "first": "screenshots/strip_first_cast253.png",
+        "revised": "screenshots/strip_revised_cast253.png"
+      },
+      "individual": {
+        "before_cast253d": "screenshots/before_cast253d.png",
+        "after_cast253d": "screenshots/after_cast253d.png",
+        "before_cast253e": "screenshots/before_cast253e.png",
+        "after_cast253e": "screenshots/after_cast253e.png"
+      }
+    },
+    "cast103": {
+      "reviewSheet": "screenshots/review_cast103.png",
+      "strips": {
+        "original": "screenshots/strip_original_cast103.png",
+        "first": "screenshots/strip_first_cast103.png",
+        "revised": "screenshots/strip_revised_cast103.png"
+      },
+      "individual": {
+        "before_cast103e": "screenshots/before_cast103e.png",
+        "after_cast103e": "screenshots/after_cast103e.png"
+      }
+    },
+    "cast238": {
+      "reviewSheet": "screenshots/review_cast238.png",
+      "strips": {
+        "original": "screenshots/strip_original_cast238.png",
+        "first": "screenshots/strip_first_cast238.png",
+        "revised": "screenshots/strip_revised_cast238.png"
+      },
+      "individual": {
+        "before_cast238d": "screenshots/before_cast238d.png",
+        "after_cast238d": "screenshots/after_cast238d.png"
+      }
+    },
+    "cast280": {
+      "reviewSheet": "screenshots/review_cast280.png",
+      "strips": {
+        "original": "screenshots/strip_original_cast280.png",
+        "first": "screenshots/strip_first_cast280.png",
+        "revised": "screenshots/strip_revised_cast280.png"
+      },
+      "individual": {
+        "before_cast280e": "screenshots/before_cast280e.png",
+        "after_cast280e": "screenshots/after_cast280e.png"
+      }
+    },
+    "cast261": {
+      "reviewSheet": "screenshots/review_cast261.png",
+      "strips": {
+        "original": "screenshots/strip_original_cast261.png",
+        "first": "screenshots/strip_first_cast261.png",
+        "revised": "screenshots/strip_revised_cast261.png"
+      },
+      "individual": {
+        "before_cast261e": "screenshots/before_cast261e.png",
+        "after_cast261e": "screenshots/after_cast261e.png"
+      }
+    },
+    "cast127": {
+      "reviewSheet": "screenshots/review_cast127.png",
+      "strips": {
+        "original": "screenshots/strip_original_cast127.png",
+        "first": "screenshots/strip_first_cast127.png",
+        "revised": "screenshots/strip_revised_cast127.png"
+      },
+      "individual": {
+        "before_cast127d": "screenshots/before_cast127d.png",
+        "after_cast127d": "screenshots/after_cast127d.png",
+        "before_cast127e": "screenshots/before_cast127e.png",
+        "after_cast127e": "screenshots/after_cast127e.png"
+      }
+    }
+  },
+  "decodeDetails": {
+    "total": 518,
+    "originals": 500,
+    "firstOverlays": 9,
+    "revisedOverlays": 9,
+    "failed": [],
+    "preexistingNon640Originals": [
+      {
+        "file": "unique05a.webp",
+        "width": 588,
+        "height": 735
+      },
+      {
+        "file": "unique05b.webp",
+        "width": 580,
+        "height": 725
+      },
+      {
+        "file": "unique05c.webp",
+        "width": 582,
+        "height": 728
+      },
+      {
+        "file": "unique05d.webp",
+        "width": 598,
+        "height": 748
+      },
+      {
+        "file": "unique05e.webp",
+        "width": 575,
+        "height": 719
+      }
+    ]
+  }
+}

@@ -1,0 +1,1281 @@
+{
+  "schema": "republic.portrait-age-fidelity.capture/1",
+  "createdAt": "2026-12-19T22:26:03.770Z",
+  "branch": "freebuff/portrait-age-fidelity-1219",
+  "seed": "1219",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "deviceScaleFactor": 2,
+  "identities": [
+    "cast251",
+    "cast253",
+    "cast103",
+    "cast238",
+    "cast280",
+    "cast261",
+    "cast127"
+  ],
+  "targets": {
+    "cast251e": "cast251",
+    "cast253d": "cast253",
+    "cast253e": "cast253",
+    "cast103e": "cast103",
+    "cast238d": "cast238",
+    "cast280e": "cast280",
+    "cast261e": "cast261",
+    "cast127d": "cast127",
+    "cast127e": "cast127"
+  },
+  "stageAges": {
+    "cast251e": 85,
+    "cast253d": 72,
+    "cast253e": 85,
+    "cast103e": 85,
+    "cast238d": 72,
+    "cast280e": 85,
+    "cast261e": 85,
+    "cast127d": 72,
+    "cast127e": 85
+  },
+  "syntheticSetup": "Stage snapshots use direct newGame config plus G.me.age0/G.n.q changes, not natural career aging.",
+  "variants": [
+    "original",
+    "first",
+    "revised"
+  ],
+  "screenshots": [
+    {
+      "version": "original",
+      "stage": "cast251e",
+      "identity": "cast251",
+      "age": 85,
+      "file": "screenshots/before_cast251e.png",
+      "role": "before",
+      "sha256": "d7f5ba268dfea49db981c4f5419398bb2ea436194c8000c71c015c0d692e3381",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "renderedSrc": "assets/portraits/cast251e.webp",
+      "renderedNatural": [
+        640,
+        800
+      ],
+      "renderedFile": "cast251e",
+      "overlaySource": "assets/portraits/cast251e.webp"
+    },
+    {
+      "version": "original",
+      "stage": "cast253d",
+      "identity": "cast253",
+      "age": 72,
+      "file": "screenshots/before_cast253d.png",
+      "role": "before",
+      "sha256": "78f9f9672c821524ef5b2f2b529f962fe4aaebf0b0915331f3dee7779b5e6d0e",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "renderedSrc": "assets/portraits/cast253d.webp",
+      "renderedNatural": [
+        640,
+        800
+      ],
+      "renderedFile": "cast253d",
+      "overlaySource": "assets/portraits/cast253d.webp"
+    },
+    {
+      "version": "original",
+      "stage": "cast253e",
+      "identity": "cast253",
+      "age": 85,
+      "file": "screenshots/before_cast253e.png",
+      "role": "before",
+      "sha256": "74e261c2abe5665ae69aaac044320beb375bf3d8bba0e52e601b707ea96acd90",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "renderedSrc": "assets/portraits/cast253e.webp",
+      "renderedNatural": [
+        640,
+        800
+      ],
+      "renderedFile": "cast253e",
+      "overlaySource": "assets/portraits/cast253e.webp"
+    },
+    {
+      "version": "original",
+      "stage": "cast103e",
+      "identity": "cast103",
+      "age": 85,
+      "file": "screenshots/before_cast103e.png",
+      "role": "before",
+      "sha256": "86b44c86600340d1ef31c3345f4eab32025177d4113884389754ef901c1d2712",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "renderedSrc": "assets/portraits/cast103e.webp",
+      "renderedNatural": [
+        640,
+        800
+      ],
+      "renderedFile": "cast103e",
+      "overlaySource": "assets/portraits/cast103e.webp"
+    },
+    {
+      "version": "original",
+      "stage": "cast238d",
+      "identity": "cast238",
+      "age": 72,
+      "file": "screenshots/before_cast238d.png",
+      "role": "before",
+      "sha256": "61e90f7fb78df254fda9c29e68813b491c99ea47e6297a99685930a1b773415c",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "renderedSrc": "assets/portraits/cast238d.webp",
+      "renderedNatural": [
+        640,
+        800
+      ],
+      "renderedFile": "cast238d",
+      "overlaySource": "assets/portraits/cast238d.webp"
+    },
+    {
+      "version": "original",
+      "stage": "cast280e",
+      "identity": "cast280",
+      "age": 85,
+      "file": "screenshots/before_cast280e.png",
+      "role": "before",
+      "sha256": "cd3d952ef5490ca15e81478621cf3c5e8a5f8d537bba81aeab71091fbd101289",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "renderedSrc": "assets/portraits/cast280e.webp",
+      "renderedNatural": [
+        640,
+        800
+      ],
+      "renderedFile": "cast280e",
+      "overlaySource": "assets/portraits/cast280e.webp"
+    },
+    {
+      "version": "original",
+      "stage": "cast261e",
+      "identity": "cast261",
+      "age": 85,
+      "file": "screenshots/before_cast261e.png",
+      "role": "before",
+      "sha256": "9ddd9c20934e55355c95afd67cf71a02183be7c91b55bc508a0ce63e62cbfea7",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "renderedSrc": "assets/portraits/cast261e.webp",
+      "renderedNatural": [
+        640,
+        800
+      ],
+      "renderedFile": "cast261e",
+      "overlaySource": "assets/portraits/cast261e.webp"
+    },
+    {
+      "version": "original",
+      "stage": "cast127d",
+      "identity": "cast127",
+      "age": 72,
+      "file": "screenshots/before_cast127d.png",
+      "role": "before",
+      "sha256": "34f8123726e13085730ef131b3ad457558d564b3f7247fed837afd91f14bfc37",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "renderedSrc": "assets/portraits/cast127d.webp",
+      "renderedNatural": [
+        640,
+        800
+      ],
+      "renderedFile": "cast127d",
+      "overlaySource": "assets/portraits/cast127d.webp"
+    },
+    {
+      "version": "original",
+      "stage": "cast127e",
+      "identity": "cast127",
+      "age": 85,
+      "file": "screenshots/before_cast127e.png",
+      "role": "before",
+      "sha256": "902f0f004b9c4fbd7e9361cd83fd778e8449e212d0aece6229f45e0690159aba",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "renderedSrc": "assets/portraits/cast127e.webp",
+      "renderedNatural": [
+        640,
+        800
+      ],
+      "renderedFile": "cast127e",
+      "overlaySource": "assets/portraits/cast127e.webp"
+    },
+    {
+      "version": "revised",
+      "stage": "cast251e",
+      "identity": "cast251",
+      "age": 85,
+      "file": "screenshots/after_cast251e.png",
+      "role": "after",
+      "sha256": "2dfc2f0b36664b0197491ada2cc2d7341b4e4c9ce3cafdc8fbe3f53cfa836b14",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "renderedSrc": "assets/portraits/cast251e.webp",
+      "renderedNatural": [
+        640,
+        800
+      ],
+      "renderedFile": "cast251e",
+      "overlaySource": "overlay/assets/portraits/cast251e.webp"
+    },
+    {
+      "version": "revised",
+      "stage": "cast253d",
+      "identity": "cast253",
+      "age": 72,
+      "file": "screenshots/after_cast253d.png",
+      "role": "after",
+      "sha256": "5a9b2e394c741b153e32017188a503279684b0c190f023509bcf789965c7d7d8",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "renderedSrc": "assets/portraits/cast253d.webp",
+      "renderedNatural": [
+        640,
+        800
+      ],
+      "renderedFile": "cast253d",
+      "overlaySource": "overlay/assets/portraits/cast253d.webp"
+    },
+    {
+      "version": "revised",
+      "stage": "cast253e",
+      "identity": "cast253",
+      "age": 85,
+      "file": "screenshots/after_cast253e.png",
+      "role": "after",
+      "sha256": "311aaf4668bd67631e83ecf812e74820e10f1b564b6730bade01734bbdb03b1c",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "renderedSrc": "assets/portraits/cast253e.webp",
+      "renderedNatural": [
+        640,
+        800
+      ],
+      "renderedFile": "cast253e",
+      "overlaySource": "overlay/assets/portraits/cast253e.webp"
+    },
+    {
+      "version": "revised",
+      "stage": "cast103e",
+      "identity": "cast103",
+      "age": 85,
+      "file": "screenshots/after_cast103e.png",
+      "role": "after",
+      "sha256": "f54f1db0263c7c7b45e1c9ca1ee51700d028ad88910279d15dde3bb37ad122f2",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "renderedSrc": "assets/portraits/cast103e.webp",
+      "renderedNatural": [
+        640,
+        800
+      ],
+      "renderedFile": "cast103e",
+      "overlaySource": "overlay/assets/portraits/cast103e.webp"
+    },
+    {
+      "version": "revised",
+      "stage": "cast238d",
+      "identity": "cast238",
+      "age": 72,
+      "file": "screenshots/after_cast238d.png",
+      "role": "after",
+      "sha256": "b8b5c095f8fada7aee71ad8d2d61480017cb1287e718369a04c6185a9e4f2c57",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "renderedSrc": "assets/portraits/cast238d.webp",
+      "renderedNatural": [
+        640,
+        800
+      ],
+      "renderedFile": "cast238d",
+      "overlaySource": "overlay/assets/portraits/cast238d.webp"
+    },
+    {
+      "version": "revised",
+      "stage": "cast280e",
+      "identity": "cast280",
+      "age": 85,
+      "file": "screenshots/after_cast280e.png",
+      "role": "after",
+      "sha256": "586614c47c7d5fa72bd4ef30f1df899e750b42431ead2db1d291bb8f372ac705",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "renderedSrc": "assets/portraits/cast280e.webp",
+      "renderedNatural": [
+        640,
+        800
+      ],
+      "renderedFile": "cast280e",
+      "overlaySource": "overlay/assets/portraits/cast280e.webp"
+    },
+    {
+      "version": "revised",
+      "stage": "cast261e",
+      "identity": "cast261",
+      "age": 85,
+      "file": "screenshots/after_cast261e.png",
+      "role": "after",
+      "sha256": "6b68839a17649808f3a2e5215ea000d39bf3e73da1bd9f4b03a13d67ea605bf9",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "renderedSrc": "assets/portraits/cast261e.webp",
+      "renderedNatural": [
+        640,
+        800
+      ],
+      "renderedFile": "cast261e",
+      "overlaySource": "overlay/assets/portraits/cast261e.webp"
+    },
+    {
+      "version": "revised",
+      "stage": "cast127d",
+      "identity": "cast127",
+      "age": 72,
+      "file": "screenshots/after_cast127d.png",
+      "role": "after",
+      "sha256": "79eb2f00a8432675330b104869558cf4eec1384bc55257197c3a4cabe8c9a1b8",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "renderedSrc": "assets/portraits/cast127d.webp",
+      "renderedNatural": [
+        640,
+        800
+      ],
+      "renderedFile": "cast127d",
+      "overlaySource": "overlay/assets/portraits/cast127d.webp"
+    },
+    {
+      "version": "revised",
+      "stage": "cast127e",
+      "identity": "cast127",
+      "age": 85,
+      "file": "screenshots/after_cast127e.png",
+      "role": "after",
+      "sha256": "a69a7f3d2b3869ac9a4b9c68d0cc2dfd284a788ac3c6666493a580d1b4b042eb",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "renderedSrc": "assets/portraits/cast127e.webp",
+      "renderedNatural": [
+        640,
+        800
+      ],
+      "renderedFile": "cast127e",
+      "overlaySource": "overlay/assets/portraits/cast127e.webp"
+    }
+  ],
+  "strips": [
+    {
+      "version": "original",
+      "identity": "cast251",
+      "file": "docs/portrait-repair-age-fidelity/screenshots/strip_original_cast251.png",
+      "sha256": "b8d5fe3cd9433ad5524deed837cc2cdb755e3c5d2dd51e81e5c69b9feb7199fd"
+    },
+    {
+      "version": "original",
+      "identity": "cast253",
+      "file": "docs/portrait-repair-age-fidelity/screenshots/strip_original_cast253.png",
+      "sha256": "2bc39fdf9ce57682ab0f07665871e15eec95562cf403916d4feec858da8a79ea"
+    },
+    {
+      "version": "original",
+      "identity": "cast103",
+      "file": "docs/portrait-repair-age-fidelity/screenshots/strip_original_cast103.png",
+      "sha256": "8a79b069b69c8ab26bd0d72b45f0d7ab6e8088100707f59b6ec454bdb043569c"
+    },
+    {
+      "version": "original",
+      "identity": "cast238",
+      "file": "docs/portrait-repair-age-fidelity/screenshots/strip_original_cast238.png",
+      "sha256": "ab3c66c65e756791140b6ea2dc327dce1ca19fab0d050e90f0a815a62098c571"
+    },
+    {
+      "version": "original",
+      "identity": "cast280",
+      "file": "docs/portrait-repair-age-fidelity/screenshots/strip_original_cast280.png",
+      "sha256": "bd679245f1b229fd98aad0ad0cc74cdcdd177a57ad66c99b2c8fdddcd9feb7bf"
+    },
+    {
+      "version": "original",
+      "identity": "cast261",
+      "file": "docs/portrait-repair-age-fidelity/screenshots/strip_original_cast261.png",
+      "sha256": "31dc549b6e2176ac91de7ea8e0f6398ba291b67f932b58bdf7b6e844bdde59fe"
+    },
+    {
+      "version": "original",
+      "identity": "cast127",
+      "file": "docs/portrait-repair-age-fidelity/screenshots/strip_original_cast127.png",
+      "sha256": "a22c8bf0d8e339c304a8c21f85a0d4082f79a26e666658205cd3d418060f92b1"
+    },
+    {
+      "version": "first",
+      "identity": "cast251",
+      "file": "docs/portrait-repair-age-fidelity/screenshots/strip_first_cast251.png",
+      "sha256": "0a6ef290e8a50e863e8af45671e370e0cc6e479a9df35d3e110b9e2058de59b9"
+    },
+    {
+      "version": "first",
+      "identity": "cast253",
+      "file": "docs/portrait-repair-age-fidelity/screenshots/strip_first_cast253.png",
+      "sha256": "858d102498c986022a6dabaf78098dd97a2dca8c11fcc5c889da62e029fa8974"
+    },
+    {
+      "version": "first",
+      "identity": "cast103",
+      "file": "docs/portrait-repair-age-fidelity/screenshots/strip_first_cast103.png",
+      "sha256": "cb7773900b25d5a36fd03a44e6405ebaf84954e80d3360314ec1c9515dce7733"
+    },
+    {
+      "version": "first",
+      "identity": "cast238",
+      "file": "docs/portrait-repair-age-fidelity/screenshots/strip_first_cast238.png",
+      "sha256": "668776f83c7c311c7f5ef8ee33366acb1ea0eb7e1bc69a2b8d2b2199d137a480"
+    },
+    {
+      "version": "first",
+      "identity": "cast280",
+      "file": "docs/portrait-repair-age-fidelity/screenshots/strip_first_cast280.png",
+      "sha256": "9d8629094d9a7c7a5765802768a799ef6fd2a6d08008f2da8aa5e11b1e688b2f"
+    },
+    {
+      "version": "first",
+      "identity": "cast261",
+      "file": "docs/portrait-repair-age-fidelity/screenshots/strip_first_cast261.png",
+      "sha256": "f6d3b153185a192c8591da0d733edd9127979f1148a02ea715713b6ef2f3c172"
+    },
+    {
+      "version": "first",
+      "identity": "cast127",
+      "file": "docs/portrait-repair-age-fidelity/screenshots/strip_first_cast127.png",
+      "sha256": "622d50d3e8a593ed888e0de07e31a82f05b226da5fec8603638c51fb4845e07a"
+    },
+    {
+      "version": "revised",
+      "identity": "cast251",
+      "file": "docs/portrait-repair-age-fidelity/screenshots/strip_revised_cast251.png",
+      "sha256": "0997eafbe940e46cc943f202ffb5888c49095b6b7b7b7f2dd29c00b50899865f"
+    },
+    {
+      "version": "revised",
+      "identity": "cast253",
+      "file": "docs/portrait-repair-age-fidelity/screenshots/strip_revised_cast253.png",
+      "sha256": "d565c78d2ae89e89b3e350c4ef0ee72cac94ceac67a0b6d8496aaa0d129ca362"
+    },
+    {
+      "version": "revised",
+      "identity": "cast103",
+      "file": "docs/portrait-repair-age-fidelity/screenshots/strip_revised_cast103.png",
+      "sha256": "e0beda33729dcb4616873c1fcd495f011842a65a760f1377e7129037569fc90a"
+    },
+    {
+      "version": "revised",
+      "identity": "cast238",
+      "file": "docs/portrait-repair-age-fidelity/screenshots/strip_revised_cast238.png",
+      "sha256": "d6b30307a427e5777de61f9d6485c01eb10ac8cf51e462c28938681716c76eb2"
+    },
+    {
+      "version": "revised",
+      "identity": "cast280",
+      "file": "docs/portrait-repair-age-fidelity/screenshots/strip_revised_cast280.png",
+      "sha256": "5b6df830d93d3f10015f65d7573beb216599bace1db71a8a06097919ee033672"
+    },
+    {
+      "version": "revised",
+      "identity": "cast261",
+      "file": "docs/portrait-repair-age-fidelity/screenshots/strip_revised_cast261.png",
+      "sha256": "6e872c5989125f5338241edfbedcd6cbdbd81f345d974a7db8b60a4499ee58a6"
+    },
+    {
+      "version": "revised",
+      "identity": "cast127",
+      "file": "docs/portrait-repair-age-fidelity/screenshots/strip_revised_cast127.png",
+      "sha256": "8a5f162d5f9caeac560f4e03d66af0e05bc69f411848810de523914174698051"
+    }
+  ],
+  "reviewSheets": [
+    {
+      "identity": "cast251",
+      "file": "docs/portrait-repair-age-fidelity/screenshots/review_cast251.png",
+      "sha256": "a4fef5080b70075aec2403bad83d3fcce657476745b597faf052a492714c90c9"
+    },
+    {
+      "identity": "cast253",
+      "file": "docs/portrait-repair-age-fidelity/screenshots/review_cast253.png",
+      "sha256": "9ddb478ef51a79dc14566fe2298cb6c61966ac08599a7072d94ff09555e80ffb"
+    },
+    {
+      "identity": "cast103",
+      "file": "docs/portrait-repair-age-fidelity/screenshots/review_cast103.png",
+      "sha256": "f56c9d37f8235aa9ec3342969dd4f7ddad21f40031d24e9083f9e71a8a900f2f"
+    },
+    {
+      "identity": "cast238",
+      "file": "docs/portrait-repair-age-fidelity/screenshots/review_cast238.png",
+      "sha256": "657570fd7a18a4e50938b71fefbd277da5c140051c33b299d58f583b4301197e"
+    },
+    {
+      "identity": "cast280",
+      "file": "docs/portrait-repair-age-fidelity/screenshots/review_cast280.png",
+      "sha256": "650d5d981edfb76563619ab3947774374b0cd8b6d9708d7de671e84a15cd1938"
+    },
+    {
+      "identity": "cast261",
+      "file": "docs/portrait-repair-age-fidelity/screenshots/review_cast261.png",
+      "sha256": "3a5e5f35337afa9a41cc3955aeff9d90af4a155f3f9fa3f9dd206619c2326cea"
+    },
+    {
+      "identity": "cast127",
+      "file": "docs/portrait-repair-age-fidelity/screenshots/review_cast127.png",
+      "sha256": "bc338e2849aa8066cd213a4db21f16f5be3a1845033af7083d37ec0134b3ddc0"
+    }
+  ],
+  "parity": [
+    {
+      "version": "first",
+      "identity": "cast251",
+      "syntheticStageSnapshot": true,
+      "ok": true,
+      "samePid": true,
+      "sameApp": true,
+      "sameFile": true,
+      "pid": "cast251",
+      "file": "cast251e",
+      "initial": {
+        "pid": "cast251",
+        "age": 28,
+        "app": {
+          "pid": "cast251",
+          "g": 0,
+          "sk": 6,
+          "hairC": 1,
+          "facial": 0,
+          "glasses": 0
+        }
+      }
+    },
+    {
+      "version": "first",
+      "identity": "cast253",
+      "syntheticStageSnapshot": true,
+      "ok": true,
+      "samePid": true,
+      "sameApp": true,
+      "sameFile": true,
+      "pid": "cast253",
+      "file": "cast253e",
+      "initial": {
+        "pid": "cast253",
+        "age": 28,
+        "app": {
+          "pid": "cast253",
+          "g": 0,
+          "sk": 1,
+          "hairC": 0,
+          "facial": 0,
+          "glasses": 0
+        }
+      }
+    },
+    {
+      "version": "first",
+      "identity": "cast103",
+      "syntheticStageSnapshot": true,
+      "ok": true,
+      "samePid": true,
+      "sameApp": true,
+      "sameFile": true,
+      "pid": "cast103",
+      "file": "cast103e",
+      "initial": {
+        "pid": "cast103",
+        "age": 28,
+        "app": {
+          "pid": "cast103",
+          "g": 0,
+          "sk": 0,
+          "hairC": 0,
+          "facial": 0,
+          "glasses": 0
+        }
+      }
+    },
+    {
+      "version": "first",
+      "identity": "cast238",
+      "syntheticStageSnapshot": true,
+      "ok": true,
+      "samePid": true,
+      "sameApp": true,
+      "sameFile": true,
+      "pid": "cast238",
+      "file": "cast238e",
+      "initial": {
+        "pid": "cast238",
+        "age": 28,
+        "app": {
+          "pid": "cast238",
+          "g": 2,
+          "sk": 6,
+          "hairC": 0,
+          "facial": 0,
+          "glasses": 0
+        }
+      }
+    },
+    {
+      "version": "first",
+      "identity": "cast280",
+      "syntheticStageSnapshot": true,
+      "ok": true,
+      "samePid": true,
+      "sameApp": true,
+      "sameFile": true,
+      "pid": "cast280",
+      "file": "cast280e",
+      "initial": {
+        "pid": "cast280",
+        "age": 28,
+        "app": {
+          "pid": "cast280",
+          "g": 2,
+          "sk": 0,
+          "hairC": 0,
+          "facial": 1,
+          "glasses": 0
+        }
+      }
+    },
+    {
+      "version": "first",
+      "identity": "cast261",
+      "syntheticStageSnapshot": true,
+      "ok": true,
+      "samePid": true,
+      "sameApp": true,
+      "sameFile": true,
+      "pid": "cast261",
+      "file": "cast261e",
+      "initial": {
+        "pid": "cast261",
+        "age": 28,
+        "app": {
+          "pid": "cast261",
+          "g": 0,
+          "sk": 0,
+          "hairC": 1,
+          "facial": 0,
+          "glasses": 0
+        }
+      }
+    },
+    {
+      "version": "first",
+      "identity": "cast127",
+      "syntheticStageSnapshot": true,
+      "ok": true,
+      "samePid": true,
+      "sameApp": true,
+      "sameFile": true,
+      "pid": "cast127",
+      "file": "cast127e",
+      "initial": {
+        "pid": "cast127",
+        "age": 28,
+        "app": {
+          "pid": "cast127",
+          "g": 0,
+          "sk": 2,
+          "hairC": 1,
+          "facial": 0,
+          "glasses": 0
+        }
+      }
+    },
+    {
+      "version": "revised",
+      "identity": "cast251",
+      "syntheticStageSnapshot": true,
+      "ok": true,
+      "samePid": true,
+      "sameApp": true,
+      "sameFile": true,
+      "pid": "cast251",
+      "file": "cast251e",
+      "initial": {
+        "pid": "cast251",
+        "age": 28,
+        "app": {
+          "pid": "cast251",
+          "g": 0,
+          "sk": 6,
+          "hairC": 1,
+          "facial": 0,
+          "glasses": 0
+        }
+      }
+    },
+    {
+      "version": "revised",
+      "identity": "cast253",
+      "syntheticStageSnapshot": true,
+      "ok": true,
+      "samePid": true,
+      "sameApp": true,
+      "sameFile": true,
+      "pid": "cast253",
+      "file": "cast253e",
+      "initial": {
+        "pid": "cast253",
+        "age": 28,
+        "app": {
+          "pid": "cast253",
+          "g": 0,
+          "sk": 1,
+          "hairC": 0,
+          "facial": 0,
+          "glasses": 0
+        }
+      }
+    },
+    {
+      "version": "revised",
+      "identity": "cast103",
+      "syntheticStageSnapshot": true,
+      "ok": true,
+      "samePid": true,
+      "sameApp": true,
+      "sameFile": true,
+      "pid": "cast103",
+      "file": "cast103e",
+      "initial": {
+        "pid": "cast103",
+        "age": 28,
+        "app": {
+          "pid": "cast103",
+          "g": 0,
+          "sk": 0,
+          "hairC": 0,
+          "facial": 0,
+          "glasses": 0
+        }
+      }
+    },
+    {
+      "version": "revised",
+      "identity": "cast238",
+      "syntheticStageSnapshot": true,
+      "ok": true,
+      "samePid": true,
+      "sameApp": true,
+      "sameFile": true,
+      "pid": "cast238",
+      "file": "cast238e",
+      "initial": {
+        "pid": "cast238",
+        "age": 28,
+        "app": {
+          "pid": "cast238",
+          "g": 2,
+          "sk": 6,
+          "hairC": 0,
+          "facial": 0,
+          "glasses": 0
+        }
+      }
+    },
+    {
+      "version": "revised",
+      "identity": "cast280",
+      "syntheticStageSnapshot": true,
+      "ok": true,
+      "samePid": true,
+      "sameApp": true,
+      "sameFile": true,
+      "pid": "cast280",
+      "file": "cast280e",
+      "initial": {
+        "pid": "cast280",
+        "age": 28,
+        "app": {
+          "pid": "cast280",
+          "g": 2,
+          "sk": 0,
+          "hairC": 0,
+          "facial": 1,
+          "glasses": 0
+        }
+      }
+    },
+    {
+      "version": "revised",
+      "identity": "cast261",
+      "syntheticStageSnapshot": true,
+      "ok": true,
+      "samePid": true,
+      "sameApp": true,
+      "sameFile": true,
+      "pid": "cast261",
+      "file": "cast261e",
+      "initial": {
+        "pid": "cast261",
+        "age": 28,
+        "app": {
+          "pid": "cast261",
+          "g": 0,
+          "sk": 0,
+          "hairC": 1,
+          "facial": 0,
+          "glasses": 0
+        }
+      }
+    },
+    {
+      "version": "revised",
+      "identity": "cast127",
+      "syntheticStageSnapshot": true,
+      "ok": true,
+      "samePid": true,
+      "sameApp": true,
+      "sameFile": true,
+      "pid": "cast127",
+      "file": "cast127e",
+      "initial": {
+        "pid": "cast127",
+        "age": 28,
+        "app": {
+          "pid": "cast127",
+          "g": 0,
+          "sk": 2,
+          "hairC": 1,
+          "facial": 0,
+          "glasses": 0
+        }
+      }
+    }
+  ],
+  "overlayRequests": {
+    "original": [],
+    "first": [
+      "cast103e.webp",
+      "cast127d.webp",
+      "cast127e.webp",
+      "cast238d.webp",
+      "cast251e.webp",
+      "cast253d.webp",
+      "cast253e.webp",
+      "cast261e.webp",
+      "cast280e.webp"
+    ],
+    "revised": [
+      "cast103e.webp",
+      "cast127d.webp",
+      "cast127e.webp",
+      "cast238d.webp",
+      "cast251e.webp",
+      "cast253d.webp",
+      "cast253e.webp",
+      "cast261e.webp",
+      "cast280e.webp"
+    ]
+  },
+  "overlayBytes": {
+    "first": [
+      {
+        "identity": "cast251",
+        "file": "cast251e.webp",
+        "expectedSha256": "ebcd8859e53f324c9cbe98208afd503ff97c8daccca8acc6fa65fef4b6847699",
+        "servedSha256": "ebcd8859e53f324c9cbe98208afd503ff97c8daccca8acc6fa65fef4b6847699",
+        "bytes": 30262,
+        "matches": true
+      },
+      {
+        "identity": "cast253",
+        "file": "cast253d.webp",
+        "expectedSha256": "6b4b7bdf240f3d978e9bdeb1ccc376fabd03d4fcd9a8d5dafe7717cb366e79df",
+        "servedSha256": "6b4b7bdf240f3d978e9bdeb1ccc376fabd03d4fcd9a8d5dafe7717cb366e79df",
+        "bytes": 29098,
+        "matches": true
+      },
+      {
+        "identity": "cast253",
+        "file": "cast253e.webp",
+        "expectedSha256": "956ce55a2acdabd4262d4c7107615235d5242de29584ef38e675a10e5b8029f0",
+        "servedSha256": "956ce55a2acdabd4262d4c7107615235d5242de29584ef38e675a10e5b8029f0",
+        "bytes": 29170,
+        "matches": true
+      },
+      {
+        "identity": "cast103",
+        "file": "cast103e.webp",
+        "expectedSha256": "3fb97ba32376736fa20a28d6ed950c9e9d74c22634f3a2dd3b2dc7938a057520",
+        "servedSha256": "3fb97ba32376736fa20a28d6ed950c9e9d74c22634f3a2dd3b2dc7938a057520",
+        "bytes": 33182,
+        "matches": true
+      },
+      {
+        "identity": "cast238",
+        "file": "cast238d.webp",
+        "expectedSha256": "93689ef309a35b73f90a2b68d591f81f97af86a1430379de1cd70b9af479b6c9",
+        "servedSha256": "93689ef309a35b73f90a2b68d591f81f97af86a1430379de1cd70b9af479b6c9",
+        "bytes": 25168,
+        "matches": true
+      },
+      {
+        "identity": "cast280",
+        "file": "cast280e.webp",
+        "expectedSha256": "526036d1554ef93cb6fb3a44fc6a84cb2898b8d44d7f1745203e551699e8b5f9",
+        "servedSha256": "526036d1554ef93cb6fb3a44fc6a84cb2898b8d44d7f1745203e551699e8b5f9",
+        "bytes": 30510,
+        "matches": true
+      },
+      {
+        "identity": "cast261",
+        "file": "cast261e.webp",
+        "expectedSha256": "9252b88278c0dc0d1a87a746d79df210e32c2a09bcfab2017a31a20564027a1d",
+        "servedSha256": "9252b88278c0dc0d1a87a746d79df210e32c2a09bcfab2017a31a20564027a1d",
+        "bytes": 26800,
+        "matches": true
+      },
+      {
+        "identity": "cast127",
+        "file": "cast127d.webp",
+        "expectedSha256": "b86f0675c819617dd766e1b2164b17592dfccb4f31287cc34ad80841cc06f3f0",
+        "servedSha256": "b86f0675c819617dd766e1b2164b17592dfccb4f31287cc34ad80841cc06f3f0",
+        "bytes": 23082,
+        "matches": true
+      },
+      {
+        "identity": "cast127",
+        "file": "cast127e.webp",
+        "expectedSha256": "5d519f71eb94766afe16f160867a3a027dfc12306f02d719f092e24e8d5faad6",
+        "servedSha256": "5d519f71eb94766afe16f160867a3a027dfc12306f02d719f092e24e8d5faad6",
+        "bytes": 24066,
+        "matches": true
+      }
+    ],
+    "revised": [
+      {
+        "identity": "cast251",
+        "file": "cast251e.webp",
+        "expectedSha256": "2821c964bd04a7c8155c7a992179cee24d8b051354b99d3d8e40084df2dc6e0c",
+        "servedSha256": "2821c964bd04a7c8155c7a992179cee24d8b051354b99d3d8e40084df2dc6e0c",
+        "bytes": 33250,
+        "matches": true
+      },
+      {
+        "identity": "cast253",
+        "file": "cast253d.webp",
+        "expectedSha256": "58632d76a976f495c76c50006086890c978482c68b9a4ffc66668afdf26f9856",
+        "servedSha256": "58632d76a976f495c76c50006086890c978482c68b9a4ffc66668afdf26f9856",
+        "bytes": 28932,
+        "matches": true
+      },
+      {
+        "identity": "cast253",
+        "file": "cast253e.webp",
+        "expectedSha256": "ea71dcd5b7e605043ded45ac42d680bb33f682f2d65a8b861e92b5326bd49471",
+        "servedSha256": "ea71dcd5b7e605043ded45ac42d680bb33f682f2d65a8b861e92b5326bd49471",
+        "bytes": 33126,
+        "matches": true
+      },
+      {
+        "identity": "cast103",
+        "file": "cast103e.webp",
+        "expectedSha256": "3fb97ba32376736fa20a28d6ed950c9e9d74c22634f3a2dd3b2dc7938a057520",
+        "servedSha256": "3fb97ba32376736fa20a28d6ed950c9e9d74c22634f3a2dd3b2dc7938a057520",
+        "bytes": 33182,
+        "matches": true
+      },
+      {
+        "identity": "cast238",
+        "file": "cast238d.webp",
+        "expectedSha256": "2be9b0fca0f90c9cde08bf6010ece26dd460c87fd66e068c1cb91ba1c2803173",
+        "servedSha256": "2be9b0fca0f90c9cde08bf6010ece26dd460c87fd66e068c1cb91ba1c2803173",
+        "bytes": 24454,
+        "matches": true
+      },
+      {
+        "identity": "cast280",
+        "file": "cast280e.webp",
+        "expectedSha256": "ec410141961231ea515e20de48b619460275367150f4bf9123fa9363846478cf",
+        "servedSha256": "ec410141961231ea515e20de48b619460275367150f4bf9123fa9363846478cf",
+        "bytes": 33796,
+        "matches": true
+      },
+      {
+        "identity": "cast261",
+        "file": "cast261e.webp",
+        "expectedSha256": "eb7419c48fd518bec4ca921be2a11c035d0710194256b93328db6c3cfb4c698c",
+        "servedSha256": "eb7419c48fd518bec4ca921be2a11c035d0710194256b93328db6c3cfb4c698c",
+        "bytes": 26974,
+        "matches": true
+      },
+      {
+        "identity": "cast127",
+        "file": "cast127d.webp",
+        "expectedSha256": "f3c32818b3e528723a1df616ee923eb534e48773d190c90dbfb49d083f5d90bc",
+        "servedSha256": "f3c32818b3e528723a1df616ee923eb534e48773d190c90dbfb49d083f5d90bc",
+        "bytes": 22316,
+        "matches": true
+      },
+      {
+        "identity": "cast127",
+        "file": "cast127e.webp",
+        "expectedSha256": "16198927f6e217732f2f3751dcb8d725adebd16df38c4d8d62eb998cafb9d2b2",
+        "servedSha256": "16198927f6e217732f2f3751dcb8d725adebd16df38c4d8d62eb998cafb9d2b2",
+        "bytes": 23550,
+        "matches": true
+      }
+    ]
+  },
+  "realUiSaveLoad": [
+    {
+      "identity": "cast251",
+      "stage": "cast251e",
+      "age": 85,
+      "uiFlow": "real UI Save button in Save & Load drawer (slot 2) -> page reload -> main menu Continue button",
+      "continueText": "Continue Dana Whitfield · State Representative · Q1 2027 ›",
+      "before": {
+        "pid": "cast251",
+        "age": 85,
+        "file": "cast251e",
+        "q": 0,
+        "off": 0,
+        "name": "Dana Whitfield",
+        "home": "OH",
+        "stateSha256": "5ddd43bf379afadd6a8ac2be77079ab0548b4c33cbfe1ef68a528abe589feab0",
+        "saveTextSha256": "5ee0bdc8603d2d8a3591550088a53bd1a6ee4990e971099f88dee3585794b566"
+      },
+      "saved": {
+        "slot": "2",
+        "rawPresent": true,
+        "slotTextEqualsBeforeSaveText": true,
+        "metaPid": "cast251",
+        "metaAge": 85,
+        "pid": "cast251",
+        "age": 85,
+        "file": "cast251e"
+      },
+      "after": {
+        "pid": "cast251",
+        "age": 85,
+        "file": "cast251e",
+        "q": 0,
+        "off": 0,
+        "name": "Dana Whitfield",
+        "home": "OH",
+        "src": "assets/portraits/cast251e.webp",
+        "natural": [
+          640,
+          800
+        ],
+        "stateSha256": "5ddd43bf379afadd6a8ac2be77079ab0548b4c33cbfe1ef68a528abe589feab0"
+      },
+      "exactRelevantState": {
+        "sameStateJson": true,
+        "sameApp": true,
+        "samePid": true,
+        "sameAge": true,
+        "sameFile": true,
+        "renderedExpected": true
+      },
+      "overlayServed": {
+        "file": "cast251e.webp",
+        "expectedSha256": "2821c964bd04a7c8155c7a992179cee24d8b051354b99d3d8e40084df2dc6e0c",
+        "servedSha256": "2821c964bd04a7c8155c7a992179cee24d8b051354b99d3d8e40084df2dc6e0c",
+        "bytes": 33250,
+        "matches": true
+      },
+      "screenshots": [
+        "docs/portrait-repair-age-fidelity/screenshots/ui_save_cast251.png",
+        "docs/portrait-repair-age-fidelity/screenshots/ui_continue_menu_cast251.png",
+        "docs/portrait-repair-age-fidelity/screenshots/ui_continue_loaded_cast251.png"
+      ],
+      "errors": [],
+      "ok": true
+    },
+    {
+      "identity": "cast280",
+      "stage": "cast280e",
+      "age": 85,
+      "uiFlow": "real UI Save button in Save & Load drawer (slot 2) -> page reload -> main menu Continue button",
+      "continueText": "Continue Dana Whitfield · State Representative · Q1 2027 ›",
+      "before": {
+        "pid": "cast280",
+        "age": 85,
+        "file": "cast280e",
+        "q": 0,
+        "off": 0,
+        "name": "Dana Whitfield",
+        "home": "OH",
+        "stateSha256": "82080fdc0b6b6e42db37d0e935fa86308f8d57c50400addf7666ab81ac2ae33b",
+        "saveTextSha256": "c1493c5d50e357b4b5f07d2ddbc140409393210c99e1c1a98b75c8e6b594dfb6"
+      },
+      "saved": {
+        "slot": "2",
+        "rawPresent": true,
+        "slotTextEqualsBeforeSaveText": true,
+        "metaPid": "cast280",
+        "metaAge": 85,
+        "pid": "cast280",
+        "age": 85,
+        "file": "cast280e"
+      },
+      "after": {
+        "pid": "cast280",
+        "age": 85,
+        "file": "cast280e",
+        "q": 0,
+        "off": 0,
+        "name": "Dana Whitfield",
+        "home": "OH",
+        "src": "assets/portraits/cast280e.webp",
+        "natural": [
+          640,
+          800
+        ],
+        "stateSha256": "82080fdc0b6b6e42db37d0e935fa86308f8d57c50400addf7666ab81ac2ae33b"
+      },
+      "exactRelevantState": {
+        "sameStateJson": true,
+        "sameApp": true,
+        "samePid": true,
+        "sameAge": true,
+        "sameFile": true,
+        "renderedExpected": true
+      },
+      "overlayServed": {
+        "file": "cast280e.webp",
+        "expectedSha256": "ec410141961231ea515e20de48b619460275367150f4bf9123fa9363846478cf",
+        "servedSha256": "ec410141961231ea515e20de48b619460275367150f4bf9123fa9363846478cf",
+        "bytes": 33796,
+        "matches": true
+      },
+      "screenshots": [
+        "docs/portrait-repair-age-fidelity/screenshots/ui_save_cast280.png",
+        "docs/portrait-repair-age-fidelity/screenshots/ui_continue_menu_cast280.png",
+        "docs/portrait-repair-age-fidelity/screenshots/ui_continue_loaded_cast280.png"
+      ],
+      "errors": [],
+      "ok": true
+    },
+    {
+      "identity": "cast238",
+      "stage": "cast238d",
+      "age": 72,
+      "uiFlow": "real UI Save button in Save & Load drawer (slot 2) -> page reload -> main menu Continue button",
+      "continueText": "Continue Dana Whitfield · State Representative · Q1 2027 ›",
+      "before": {
+        "pid": "cast238",
+        "age": 72,
+        "file": "cast238d",
+        "q": 0,
+        "off": 0,
+        "name": "Dana Whitfield",
+        "home": "OH",
+        "stateSha256": "ab19842b11f47a9c3dd4cae74c097201e0ca01c781c113912d2818cc9b53fb8f",
+        "saveTextSha256": "f1422d45fd80aa531356a5df66bfb33b662cf4e0bc3d31e836fd8232aefb698b"
+      },
+      "saved": {
+        "slot": "2",
+        "rawPresent": true,
+        "slotTextEqualsBeforeSaveText": true,
+        "metaPid": "cast238",
+        "metaAge": 72,
+        "pid": "cast238",
+        "age": 72,
+        "file": "cast238d"
+      },
+      "after": {
+        "pid": "cast238",
+        "age": 72,
+        "file": "cast238d",
+        "q": 0,
+        "off": 0,
+        "name": "Dana Whitfield",
+        "home": "OH",
+        "src": "assets/portraits/cast238d.webp",
+        "natural": [
+          640,
+          800
+        ],
+        "stateSha256": "ab19842b11f47a9c3dd4cae74c097201e0ca01c781c113912d2818cc9b53fb8f"
+      },
+      "exactRelevantState": {
+        "sameStateJson": true,
+        "sameApp": true,
+        "samePid": true,
+        "sameAge": true,
+        "sameFile": true,
+        "renderedExpected": true
+      },
+      "overlayServed": {
+        "file": "cast238d.webp",
+        "expectedSha256": "2be9b0fca0f90c9cde08bf6010ece26dd460c87fd66e068c1cb91ba1c2803173",
+        "servedSha256": "2be9b0fca0f90c9cde08bf6010ece26dd460c87fd66e068c1cb91ba1c2803173",
+        "bytes": 24454,
+        "matches": true
+      },
+      "screenshots": [
+        "docs/portrait-repair-age-fidelity/screenshots/ui_save_cast238.png",
+        "docs/portrait-repair-age-fidelity/screenshots/ui_continue_menu_cast238.png",
+        "docs/portrait-repair-age-fidelity/screenshots/ui_continue_loaded_cast238.png"
+      ],
+      "errors": [],
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "counts": {
+    "individualPngs": 18,
+    "strips": 21,
+    "reviewSheets": 7,
+    "overlayBytesCheckedFirst": 9,
+    "overlayBytesCheckedRevised": 9,
+    "realUiChecks": 3
+  },
+  "ok": true
+}

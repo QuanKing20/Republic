@@ -1,0 +1,185 @@
+{
+  "schema": "republic.portrait-age-fidelity.selection/1",
+  "branch": "freebuff/portrait-age-fidelity-1219",
+  "base_commit": "50ac4d49b031116c5ee8aa10c191e7b0e7657db2",
+  "assignment": {
+    "issue": 65,
+    "comment_id": 7875173635,
+    "title": "PORTRAIT-AGE-FIDELITY-1219"
+  },
+  "previous_candidates": "docs/portrait-repair/ (branch freebuff/portrait-repair-1219, head 50ac4d49) preserved unchanged",
+  "visual_review_policy": "Visual judgment is manual and is not produced, scored or certified by the machine checks. No visual score automatically certifies artwork. Owner acceptance is pending.",
+  "stages": {
+    "cast251e": {
+      "identity_id": "cast251",
+      "stage": "e",
+      "age": 85,
+      "variant": "revC",
+      "decision": "revised candidate",
+      "source_first_candidate": "docs/portrait-repair/overlay/assets/portraits/cast251e.webp",
+      "approach": "Original 85 stage used as init. Hood/head silhouette masked outside protected face, neck and costume; adjacent 72 stage used only as weak IP-Adapter reference (weight 0.34). Generated pixels composited only inside the hood mask so the original aged face, wrinkles and neck stay exact.",
+      "postprocess": "Telea inpaint (radius 5) removed a small generated necklace artifact at x398..442, y516..568; 1695 mask pixels cleaned.",
+      "axes": {
+        "crop_scale": "Head and shoulders keep original framing and scale.",
+        "age_progression": "Original 85 deep wrinkles and skin folds are preserved exactly; hair is silver-gray layered bob, visibly older than the 72 stage.",
+        "identity_continuity": "Face pixels are the original 85 stage; hair silhouette follows the identity's 72 layered bob.",
+        "painterly_texture": "Matte oil brushwork with taupe painted background; no glossy plastic finish.",
+        "accessory_artifact_check": "Hood removed from head; generated necklace artifact removed; no text/signature/watermark."
+      },
+      "limitations": "Hair is newly painted around the protected face; owner must judge whether the bob silhouette matches the identity's style. The costume drape uses the original 85 garment.",
+      "rejected_variants": "revA/revB had a leftover hood cap at the top edge and a generated necklace artifact; mask extended to the top edge and revC/revD fixed the cap, revC chosen after necklace cleanup. revD had more white hair but a similar artifact."
+    },
+    "cast280e": {
+      "identity_id": "cast280",
+      "stage": "e",
+      "age": 85,
+      "variant": "revE",
+      "decision": "revised candidate",
+      "source_first_candidate": "docs/portrait-repair/overlay/assets/portraits/cast280e.webp",
+      "approach": "Original 85 stage used as init. Only a small mouth/cheek-corner mask was repainted using the smiling 57 stage as weak reference (weight 0.45) to relax the mouth slightly. All hair, forehead, eyes, skin folds, suit and background outside the mask remain exact original pixels.",
+      "postprocess": "None.",
+      "axes": {
+        "crop_scale": "Framing and scale identical to original.",
+        "age_progression": "Original 85 gray wavy hair, forehead lines, eye lines and matte skin are preserved exactly.",
+        "identity_continuity": "Unmasked face is unchanged; mouth edit is localized.",
+        "painterly_texture": "Original matte brushwork kept; no gloss.",
+        "accessory_artifact_check": "No white chin patch, goatee, text or watermark."
+      },
+      "limitations": "The expression change is intentionally subtle: the mouth is relaxed but not a broad smile. Stronger edits produced a white chin patch or goatee artifact. Retain-original is also a valid owner option if the stern original expression is preferred.",
+      "rejected_variants": "revA and revB (larger chin mask) produced a white patch/goatee on the chin; revC and revD (medium mask) left a pale chin patch and changed expression little; revE has a tighter mouth mask and no white patch."
+    },
+    "cast253d": {
+      "identity_id": "cast253",
+      "stage": "d",
+      "age": 72,
+      "variant": "revA",
+      "decision": "revised candidate",
+      "source_first_candidate": "docs/portrait-repair/overlay/assets/portraits/cast253d.webp",
+      "approach": "Original 72 stage used as init. Face-skin mask repainted at low denoise (0.42) with original 57 stage as weak reference (weight 0.40) to add matte natural aging while preserving original face shape, hair, jacket, white blouse and background.",
+      "postprocess": "Telea inpaint (radius 5) removed the copied bottom-right signature mark at x510..640, y735..800; 760 mask pixels cleaned.",
+      "axes": {
+        "crop_scale": "Framing and scale identical to original.",
+        "age_progression": "Original 72 face shape and age lines preserved rather than de-aged toward 57; e stage remains visibly older.",
+        "identity_continuity": "Original face geometry and expression retained.",
+        "painterly_texture": "Matte painted skin; original brush texture and hair retained.",
+        "accessory_artifact_check": "Signature mark removed; no text, watermark or hood."
+      },
+      "limitations": "A specular forehead highlight from the original painted stage remains; the edit is intentionally conservative.",
+      "rejected_variants": "revB (denoise 0.50) smoothed and pinked the cheeks more; revA chosen to preserve older facial detail."
+    },
+    "cast253e": {
+      "identity_id": "cast253",
+      "stage": "e",
+      "age": 85,
+      "variant": "revB",
+      "decision": "revised candidate",
+      "source_first_candidate": "docs/portrait-repair/overlay/assets/portraits/cast253e.webp",
+      "approach": "Original 85 stage used as init. Top/side hair region was repainted (denoise 0.68, weight 0.34) for loose silver-streaked waves; final composite uses only the original dark-hair pixel mask so the original aged face, neck, jacket, lower waves and background remain exact.",
+      "postprocess": "Hair-pixel recomposite (luminance < 95 within revision mask, dilated 13 px, 2 px feather) to keep the original background exact and remove a generated halo; corner mark check removed 158 light-stroke pixels at x500..640, y735..800.",
+      "axes": {
+        "crop_scale": "Identical framing and scale to original.",
+        "age_progression": "Original 85 deep wrinkles, jowls and gray front streak are preserved; top hair gains more silver-gray.",
+        "identity_continuity": "Face is original 85 pixels unchanged; hair waves follow the identity.",
+        "painterly_texture": "Matte painted waves and original matte skin; no smooth plastic hair.",
+        "accessory_artifact_check": "No hood silhouette, text, signature or watermark."
+      },
+      "limitations": "The retained original 85 asset is also a defensible owner choice if no hair revision is wanted; revB is offered for extra gray-hair continuity without de-aging.",
+      "rejected_variants": "revA (denoise 0.78) strengthened gray hair but changed lips and produced a background halo; revB chosen with hair-pixel recomposite to restore the exact background."
+    },
+    "cast103e": {
+      "identity_id": "cast103",
+      "stage": "e",
+      "age": 85,
+      "variant": "retained-first",
+      "decision": "retain first candidate unchanged",
+      "source_first_candidate": "docs/portrait-repair/overlay/assets/portraits/cast103e.webp",
+      "approach": "No new generation. The non-generative crop from the original 768x960 factory raw stage (box 68,0,768,875 -> 640x800 LANCZOS) already fixes head/body scale and centering.",
+      "postprocess": "None beyond the original crop.",
+      "axes": {
+        "crop_scale": "Head scale and centering align with adjacent 72 stage.",
+        "age_progression": "Original 85 stage pixels retained (no generative de-aging).",
+        "identity_continuity": "Same source stage; no generated pixels.",
+        "painterly_texture": "Unchanged original brushwork.",
+        "accessory_artifact_check": "No generated accessories, text or watermark."
+      },
+      "limitations": "Crop leaves right edge framing slightly tighter than some adjacent stages; no meaningful further crop refinement was needed.",
+      "rejected_variants": "No additional variant generated; first candidate retained as assigned."
+    },
+    "cast238d": {
+      "identity_id": "cast238",
+      "stage": "d",
+      "age": 72,
+      "variant": "revA",
+      "decision": "revised candidate",
+      "source_first_candidate": "docs/portrait-repair/overlay/assets/portraits/cast238d.webp",
+      "approach": "Original 72 stage used as init. Localized mask around moustache, mouth and goatee only, repainted at denoise 0.80 with clean-shaven 57 stage as weak reference (weight 0.38); forehead, eyes, bald head, skin tone, suit and background remain original.",
+      "postprocess": "None.",
+      "axes": {
+        "crop_scale": "Original framing and scale preserved.",
+        "age_progression": "Original forehead lines, eye wrinkles and mature skin around the edit retained; upper face not de-aged to the 57 stage.",
+        "identity_continuity": "Original head and upper face retained; broad smile follows the original expression.",
+        "painterly_texture": "Matte original skin and brushwork outside the mask; clean matte lower face.",
+        "accessory_artifact_check": "Gray goatee and moustache removed; no text or watermark."
+      },
+      "limitations": "The lower face is smoother than the original wrinkled chin; revA reads older than the first repair but younger than the original 72 face. Owner may compare against the original with goatee.",
+      "rejected_variants": "revB (denoise 0.88) generated a white goatee patch and darker lips; revA chosen."
+    },
+    "cast261e": {
+      "identity_id": "cast261",
+      "stage": "e",
+      "age": 85,
+      "variant": "revA",
+      "decision": "revised candidate",
+      "source_first_candidate": "docs/portrait-repair/overlay/assets/portraits/cast261e.webp",
+      "approach": "Original 85 stage used as init. Hair region repainted (denoise 0.62, weight 0.38) for brown hair with silver-gray streaks in a neat updo; final composite uses only the original dark-hair pixel mask so the aged face, neck, olive jacket and background stay exact.",
+      "postprocess": "Hair-pixel recomposite (luminance < 95 within mask, dilated 13 px, 2 px feather) to keep the original background and face exact.",
+      "axes": {
+        "crop_scale": "Identical framing and scale to original.",
+        "age_progression": "Original 85 face lines and cheeks preserved exactly; hair gains visible silver-gray streaks at temples and top.",
+        "identity_continuity": "Face is original 85 pixels; updo silhouette follows the identity.",
+        "painterly_texture": "Matte painted hair and original matte skin; no glossy finish.",
+        "accessory_artifact_check": "No hood, hat, text or watermark."
+      },
+      "limitations": "Hair changes are subtle; retain-original remains a valid option for the owner.",
+      "rejected_variants": "revB (denoise 0.55) had less gray variation; revA chosen with hair-pixel recomposite."
+    },
+    "cast127d": {
+      "identity_id": "cast127",
+      "stage": "d",
+      "age": 72,
+      "variant": "revA",
+      "decision": "revised candidate",
+      "source_first_candidate": "docs/portrait-repair/overlay/assets/portraits/cast127d.webp",
+      "approach": "Original 72 stage used as init. Face-skin mask repainted at low denoise (0.42) with original 57 stage as weak reference (weight 0.38) to keep angular aged structure with matte finish; bun, navy suit, shirt and background remain exact original.",
+      "postprocess": "None.",
+      "axes": {
+        "crop_scale": "Original framing and scale preserved.",
+        "age_progression": "Original 72 deep nasolabial lines and cheek structure preserved; not de-aged toward the 57 stage.",
+        "identity_continuity": "Original face geometry and focused expression retained.",
+        "painterly_texture": "Matte painted skin and original brushwork.",
+        "accessory_artifact_check": "No text, watermark or added accessory."
+      },
+      "limitations": "The original gaunt cheek shadow is retained; a brighter forehead highlight from the original remains.",
+      "rejected_variants": "revB (denoise 0.50) smoothed the face and added pinker lips, reading younger; revA chosen."
+    },
+    "cast127e": {
+      "identity_id": "cast127",
+      "stage": "e",
+      "age": 85,
+      "variant": "revB",
+      "decision": "revised candidate",
+      "source_first_candidate": "docs/portrait-repair/overlay/assets/portraits/cast127e.webp",
+      "approach": "Original 85 stage used as init. Bun/top hair region lightly repainted (denoise 0.55, weight 0.32) for extra silver-gray at the hairline; final composite keeps only original dark-hair pixels so the aged face, neck, suit and background remain exact.",
+      "postprocess": "Hair-pixel recomposite (luminance < 95 within mask, dilated 13 px, 2 px feather) to keep the original background exact and remove a generated halo.",
+      "axes": {
+        "crop_scale": "Identical framing and scale to original.",
+        "age_progression": "Original 85 deep line structure and sagging cheeks preserved exactly; silver-gray detail at hairline retained/enhanced.",
+        "identity_continuity": "Face is original 85 pixels; bun shape unchanged.",
+        "painterly_texture": "Original matte skin and brushwork.",
+        "accessory_artifact_check": "No hood, text or watermark."
+      },
+      "limitations": "Original 85 asset is also a defensible choice; revB adds only modest gray detail. Owner must judge if the change justifies replacement.",
+      "rejected_variants": "revA (denoise 0.62) produced a too-smooth shiny bun and background halo; revB chosen with hair-pixel recomposite."
+    }
+  }
+}
