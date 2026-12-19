@@ -1,0 +1,22 @@
+{
+  "checks": {
+    "root": 302,
+    "game": 200,
+    "head": 200,
+    "outside": 404,
+    "unknown": 404,
+    "externalHost": 403,
+    "externalOrigin": 403,
+    "post": 405
+  },
+  "fixedPortConflictRejected": true,
+  "tamperedManifestRejected": true,
+  "tamperedAssetRejected": true,
+  "serverRestart": true,
+  "browserProcessRestart": true,
+  "continueExact": true,
+  "legacySentinelPreserved": true,
+  "hash": "29d284116a6ea0acb0726856f1a25e5223617b32b01cecffb606da75080c6530",
+  "sourcePath": "CH110 integrated candidate",
+  "fixture": "disposable persistent browser profile, orderly process restart; not a crash or power-loss test"
+}
