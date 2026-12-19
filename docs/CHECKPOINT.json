@@ -446,6 +446,33 @@
       "remote": "8ba6d61d7b0e20d97ca915e1baef142dc5306e30",
       "note": "CH74: pinned lg-paper.css restored; zoom override in lg-floor.css; pin 24/24 + zoom 4/4 local; docs updated",
       "dirty": []
+    },
+    {
+      "at": "2026-12-19T15:16:22.213Z",
+      "branch": "freebuff/ch78-seed-robustness-1219",
+      "head": "e5db849f6cf95bde75a1a786dd034443b5f49613",
+      "owner": "fb2-ch78-seed-robustness-1219",
+      "remote": "55fad3acaaa87b20f6b01356c5c660a61edbe7ce",
+      "note": "CH78 panel frozen and published before comparative execution; harness runner ready",
+      "dirty": []
+    },
+    {
+      "at": "2026-12-19T15:24:50.669Z",
+      "branch": "freebuff/ch78-seed-robustness-1219",
+      "head": "5d110166c3090bce90ee606d87ffe78216d74bc9",
+      "owner": "fb2-ch78-seed-robustness-1219",
+      "remote": "4d621ad19dd57da8f8efb7f7fbb3a8ef6be46ae7",
+      "note": "CH78 Q64 completed 180 rows (24 fresh + 6 controls x 3 revisions x Node22/26); proceeding Q160/Q450",
+      "dirty": []
+    },
+    {
+      "at": "2026-12-19T15:41:16.165Z",
+      "branch": "freebuff/ch78-seed-robustness-1219",
+      "head": "989f519a577a703ab61a9ce4804c71fcb2a0596f",
+      "owner": "fb2-ch78-seed-robustness-1219",
+      "remote": "f9d58cac7583833e2ac4a7ae516a390812010829",
+      "note": "CH78 panel completed all 234 runs; raw JSON/CSV, summary, drift probe, gates 34/34 and report published",
+      "dirty": []
     }
   ]
 }

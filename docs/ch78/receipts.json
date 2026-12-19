@@ -1,0 +1,69 @@
+{
+  "schema": "republic-ch78-receipts/1",
+  "mission": "CH78",
+  "assignment": "https://github.com/QuanKing20/Republic/issues/65#issuecomment-7869341039",
+  "branch": "freebuff/ch78-seed-robustness-1219",
+  "owner": "fb2-ch78-seed-robustness-1219",
+  "base": {
+    "sha": "030478197cabe01faf363b2053718758cb69acda",
+    "pullRequest": 361
+  },
+  "claim": "55fad3acaaa87b20f6b01356c5c660a61edbe7ce",
+  "panel": {
+    "file": "tools/qa/ch78/seed-panel.json",
+    "sha256": "e356c94fb1c2972c5d22260c7ece0998da62ab95258d3a57e74a62b49cba1f08",
+    "commit": "e5db849f",
+    "frozenBeforeExecution": true,
+    "freshSeeds": 24,
+    "seedRange": "7801-7824",
+    "states": ["OH", "CA", "TX"],
+    "parties": ["D", "R"],
+    "routes": ["office", "citizen"],
+    "controls": ["c601", "h301", "h302", "h303", "h304", "h305"],
+    "preRegistrationComment": "https://github.com/QuanKing20/Republic/issues/65#issuecomment-7869497126"
+  },
+  "revisions": {
+    "b355": "a0131f98988112475cf1d1e230192e51ea3d0f32",
+    "ch69": "a12db965674d5192788520e3b895c4451d33cee9",
+    "ch74": "030478197cabe01faf363b2053718758cb69acda"
+  },
+  "preQ64Checkpoint": "f9d58cac7583833e2ac4a7ae516a390812010829",
+  "stages": {
+    "q64": { "jobs": 30, "runs": 180, "raw": "docs/ch78/raw/q64-runs.json", "csv": "docs/ch78/raw/q64-runs.csv" },
+    "q160": { "jobs": 5, "runs": 30, "raw": "docs/ch78/raw/q160-runs.json", "csv": "docs/ch78/raw/q160-runs.csv" },
+    "q450": { "jobs": 4, "runs": 24, "raw": "docs/ch78/raw/q450-runs.json", "csv": "docs/ch78/raw/q450-runs.csv" }
+  },
+  "runtimes": { "node22": "v22.24.0", "node26": "v26.14.0" },
+  "summary": "docs/ch78/summary.json",
+  "summaryCsv": "docs/ch78/summary.csv",
+  "integrity": { "totalRuns": 234, "crashed": 0, "dead": 0, "nonfinite": 0, "invalidBounds": 0, "roundTripSame": "234/234" },
+  "parity": {
+    "sameRevisionNode22VsNode26": {
+      "b355": { "q64": "30/30 differ", "q160": "5/5 differ", "q450": "4/4 differ", "firstFresh": "f01 q14 u", "seed601": "q4 u" },
+      "ch69": { "q64": "0/30", "q160": "0/5", "q450": "0/4" },
+      "ch74": { "q64": "1/30", "q160": "0/5", "q450": "1/4", "onlyJob": "f09 q39 newsH only: vote share rounds 74.4% Node22 vs 74.5% Node26; same winner/state/RNG" }
+    },
+    "crossRevisionFirstDifference": "q15 story RNG sxr / story history sxH on fresh rows for b355->ch69, b355->ch74, ch69->ch74"
+  },
+  "seed601q450": {
+    "b355Node22": { "prod": 4.461966771482392, "consR": 0.735852196444123, "u": 4.490039113903434 },
+    "b355Node26": { "prod": 4.403341874510567, "consR": 0.6935146366528979, "u": 5.176681974128269 },
+    "ch69Both": { "prod": 3.838060003649279, "consR": 0.7096227579344397, "u": 5.430795653354788 },
+    "ch74Both": { "prod": 4.6095613471007955, "consR": 0.7586696210807667, "u": 5.157186377348242, "inf": 2.05703433213632, "debt": 103.282065914845 }
+  },
+  "holdoutQ64": { "held": "2/5 (h301,h305)", "wins": 14, "losses": 10, "threshold": ">=2 unchanged", "existingTest": "tests/career-holdout.test.js pass" },
+  "driftProbe": { "file": "docs/ch78/drift-probe.json", "exp": "0/1421 differ", "log": "0/900 differ", "log10": "0/900 differ" },
+  "gates": {
+    "command": "node --test tests/chamber-v7.test.js tests/chamber-v8.test.js tests/chamber-v82-coherence.test.js tests/chamber-v841-accessibility-closure.test.js tests/productivity-ceiling.test.js tests/career-holdout.test.js tests/ch78-harness.test.js",
+    "pass": 34, "fail": 0, "rawLog": "docs/ch78/logs/gates.log"
+  },
+  "productionEdits": false,
+  "browserRun": "not run; all CH78 results are Node fixture-only simulation, distinguished from actual browser navigation",
+  "limits": [
+    "Fresh panel uses natural strategist/strategist-citizen; no non-seat campaign launches; ballot-ready and funnel-declared metrics reported.",
+    "Holdout outcome 2/5 under CH74, threshold >=2 unchanged.",
+    "Only one display news rounding drift in CH74; exact host-math site not isolated; no gameplay-state or save drift.",
+    "Pinned Chromium run not done within time box.",
+    "No production merge, default change, spending, security or release acceptance."
+  ]
+}
