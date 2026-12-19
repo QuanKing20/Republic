@@ -1,0 +1,18 @@
+{
+  "schema": "republic.tech-save-build/1",
+  "archiveSha256": "ca05065c58cec1db0526449dab59cc6a15c1e45f7320e89418479c1080661af3",
+  "manifestMembers": 891,
+  "changed": {
+    "Game/src/preview.js": {
+      "before": "7f8b98b5c7afc634d37538547a8d421494f082f8583348a6b81a66ea0e359f87",
+      "after": "beb6080675ca3e573da8c05a2d647882e2a7186baec9bee2beb4b9c4cb1a2b92"
+    },
+    "Game/src/save-browser.js": {
+      "before": "d5bd338c604ed5b4d7b6c6c7f628454d58f66d846d367a2c2d804645bfb29605",
+      "after": "d9b9ccc854f9d59fa849849a8dbda25f9d7b6091e332c80e7d1824c06bae59fc"
+    }
+  },
+  "unchanged": 890,
+  "entrySha256": "9aa3e62f97a1c362bd4fe05ed692baeb23b014d3d4309661b3bf33f4eda58f4c",
+  "source": "disposable lab, original CH106 manifest retained as historical evidence; not a qualified package"
+}

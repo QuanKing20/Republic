@@ -1,0 +1,13 @@
+OH 9 {"legacy":["167.4","170.2","81.8"],"sync":["121.2","124.2","117.1"],"worker":["126.3","132.2","237.5"]}
+AssertionError [ERR_ASSERTION]: {"st":"OH","arm":"sync","round":1,"data":{"q":10,"block":113.90000000223517,"frame":115.70000000298023,"commit":183,"ok":false,"errors":{"A":"This slot may have changed in another tab. Your current career is still open. Export it or save to another slot before loading the newer save; retrying this slot will not overwrite it."},"warn":"This slot may have changed in another tab. Your current career is still open. Export it or save to another slot before loading the newer save; retrying this slot will not overwrite it.","pending":0,"worker":false}}
+
+false !== true
+
+    at /workspace/scratch/c23cedd102b6/tech-runtime/benchmark.cjs:14:698 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

@@ -1,0 +1,79 @@
+{
+  "bounded": true,
+  "benchmarkRows": 54,
+  "exactStateRows": 18,
+  "safetyRows": 18,
+  "stats": {
+    "OH": {
+      "syncBlockReduction": 0.4991544532319879,
+      "workerBlockReduction": 0.47519729424849444,
+      "medians": {
+        "legacy": {
+          "block": 177.40000000223517,
+          "frame": 179.90000000223517,
+          "commit": 96.30000000074506
+        },
+        "sync": {
+          "block": 88.84999999776483,
+          "frame": 91.09999999776483,
+          "commit": 104.39999999850988
+        },
+        "worker": {
+          "block": 93.10000000149012,
+          "frame": 96.35000000149012,
+          "commit": 144.2000000011176
+        }
+      }
+    },
+    "TX": {
+      "syncBlockReduction": 0.5098039215765628,
+      "workerBlockReduction": 0.6025437201892097,
+      "medians": {
+        "legacy": {
+          "block": 188.69999999925494,
+          "frame": 190.34999999962747,
+          "commit": 130.10000000149012
+        },
+        "sync": {
+          "block": 92.49999999813735,
+          "frame": 94.25,
+          "commit": 146.69999999925494
+        },
+        "worker": {
+          "block": 75,
+          "frame": 77,
+          "commit": 165.05000000074506
+        }
+      }
+    },
+    "NY": {
+      "syncBlockReduction": 0.5703165542266132,
+      "workerBlockReduction": 0.6030098598804121,
+      "medians": {
+        "legacy": {
+          "block": 289.05000000074506,
+          "frame": 290.55000000074506,
+          "commit": 229.94999999925494
+        },
+        "sync": {
+          "block": 124.20000000111759,
+          "frame": 127.09999999962747,
+          "commit": 228.30000000074506
+        },
+        "worker": {
+          "block": 114.75000000186265,
+          "frame": 117.20000000111759,
+          "commit": 334.5
+        }
+      }
+    }
+  },
+  "workerMedianReduction": 0.6025437201892097,
+  "responsivenessTarget": true,
+  "rejected": 15,
+  "receiptHashes": {
+    "benchmark": "c9516ccd0f53941157612d0580a30b691d84d9ab7d074235d36e2ae112628b37",
+    "safety": "8d088273dc2dc653ab8f73abea3a4d4f4f4a88e9eba1f7142cba9f12f2ad3e28"
+  },
+  "scope": "local isolated evidence, not independent hosted acceptance or proof of crash/power-loss durability"
+}
