@@ -1,0 +1,32 @@
+{
+  "case_id": "oh-d-9601-citizen-seat-ss",
+  "all_match": true,
+  "harness_unchanged": true,
+  "run_exit": 0,
+  "fields_different": [],
+  "differences": [],
+  "replay_summary": {
+    "q": 80,
+    "status": "completed",
+    "failures": 0,
+    "actions": 1150,
+    "saveLoad": 9,
+    "general": [
+      "2028:seat:true:0",
+      "2030:seat:true:0",
+      "2032:seat:true:0",
+      "2034:ss:true:3",
+      "2036:seat:true:3",
+      "2040:seat:true:3",
+      "2044:seat:true:3"
+    ],
+    "transitions": [
+      "7:won-office:State Representative",
+      "31:office-transition:State Senator"
+    ],
+    "registrations": [
+      "1:first-office:seat:true",
+      "24:target:ss:true"
+    ]
+  }
+}
