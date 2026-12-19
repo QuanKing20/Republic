@@ -1,0 +1,44 @@
+[
+  {
+    "name": "pid75.js",
+    "git": "20d6d16abf3b7f68309de12fdb78882c9efe94d2",
+    "sha256": "c967ec3ad5adfdd27ff4cd0c502603db966f8f3c5e0bb9add29cdaac62455249",
+    "source": "693a036da6658b4328f5c8f91ee4c787bdf294be",
+    "path": "tools/qa/ch75/overlay/pid75.js"
+  },
+  {
+    "name": "pid75.css",
+    "git": "b6d3ed400b6ae036674795d5dc20f0aabf8f26fb",
+    "sha256": "a459be36108617e7a0891a63d2857af29eb99e12891521c9f2df4a06d128081e",
+    "source": "693a036da6658b4328f5c8f91ee4c787bdf294be",
+    "path": "tools/qa/ch75/overlay/pid75.css"
+  },
+  {
+    "name": "ch80.js",
+    "git": "f8d5bf16362699a973707baa7dc1d2730b83cba7",
+    "sha256": "d081b0c56753deb9f4a10b56cd9919d183dc2940ed50258d543f882ec440288b",
+    "source": "1138dbc5d54cfda6746598c151bee1de28a89912",
+    "path": "tools/qa/ch80/overlay/ch80.js"
+  },
+  {
+    "name": "ch80.css",
+    "git": "65d80590c3fc8dbd072cbfbff0ea7c8e2f64c3fa",
+    "sha256": "0caa92b0fd46dc9685e496eedec1404248c1a22337808a099b11e993f64a3eb0",
+    "source": "1138dbc5d54cfda6746598c151bee1de28a89912",
+    "path": "tools/qa/ch80/overlay/ch80.css"
+  },
+  {
+    "name": "verify.cjs",
+    "git": "9842bf90e31609580ad930a76cc9defe19cb5d26",
+    "sha256": "d9ab59aec46fba98c21cf55a3ab516f7b929f36f525782c208beaf09c01fadf1",
+    "source": "1138dbc5d54cfda6746598c151bee1de28a89912",
+    "path": "tools/qa/ch80/verify.cjs"
+  },
+  {
+    "name": "lib.cjs",
+    "git": "47f4f731ee6c88686de5ed70135aa7775a46d00c",
+    "sha256": "7b76667aedd5289f71b9b5df1f910d552f66e12a62619550414d487831917d3e",
+    "source": "1138dbc5d54cfda6746598c151bee1de28a89912",
+    "path": "tools/qa/ch80/lib.cjs"
+  }
+]
