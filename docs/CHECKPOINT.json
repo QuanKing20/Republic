@@ -482,6 +482,19 @@
       "remote": "922f45cf7f51a0a83e84abe63d9bbe1ef3fc86d0",
       "note": "CH81 real-browser career panel complete; 4/4 save/load parity; evidence published",
       "dirty": []
+    },
+    {
+      "at": "2026-12-19T17:26:27.836Z",
+      "branch": "freebuff/ch90-higher-office-coverage-1219",
+      "head": "b35b84cbc6e0139ef21317b10e5a5ac8354b84c6",
+      "owner": "fb2-ch90-higher-office-coverage-1219",
+      "remote": "6971d7b8044701a19bf6f42da3b301bdc06edf86",
+      "note": "CH90 work in progress: harness and first frozen runs; summarizing next",
+      "dirty": [
+        "?? docs/ch90/raw/",
+        "?? docs/ch90/shots/",
+        "?? tools/qa/ch90/"
+      ]
     }
   ]
 }
