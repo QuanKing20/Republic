@@ -54,6 +54,15 @@ const CHECKED = [
   { label: "CH70 Chamber/History CSS", commit: "ch70", path: "tools/qa/comparison-v8_4_6/chamber-ch70.css", sha256: "e841d2cd7538b4dfc8b38487b89d0cf3a04ae99649ab53ea3b9d18600efe2e66" },
   { label: "CH70 Chamber/History JS", commit: "ch70", path: "tools/qa/comparison-v8_4_6/chamber-ch70.js", sha256: "41d36b46c1783d5389d670cd5b6bf52e1378ac5b720578f468273c533994bc30" }
 ];
+// Base CH73 production runtime sources: the CH76 gate temporarily restores these pinned blobs to rebuild the frozen
+// historical CH65 -> CH73 chain, then overlays the 16 corrected runtime files. Add them to the fail-closed check so a
+// blob:none partial checkout fetches every one explicitly before any `git show <base>:<path>`.
+const BASE_RUNTIME_SOURCES = [
+  "src/alliance.js", "src/art.js", "src/courts.js", "src/econ.js", "src/economy.js", "src/energy.js", "src/exec.js",
+  "src/justice.js", "src/lg-floor.css", "src/office.js", "src/policy.js", "src/politics.js", "src/sim.js",
+  "src/stories.js", "src/story.js", "src/util.js"
+];
+for (const rel of BASE_RUNTIME_SOURCES) CHECKED.push({ label: "CH73 base runtime " + rel, commit: "ch76baseCh73", path: rel });
 const bulk = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "ch71", "pins-blobs.json"), "utf8")).blobs;
 const resolve = c => COMMITS[c] || c;
 const ALL = new Map();

@@ -87,7 +87,7 @@ test("CH76 package is independent, single-extraction and the gate builds the gen
   assert.match(g, /tools\/qa\/ch76\/build\.js", "--force"/); assert.match(g, /tools\/qa\/ch76\/package\.py/); assert.match(g, /checkOne\("ch76"\)/);
   assert.match(g, /ensureAncestry\(ROOT\)/); assert.match(g, /PACKAGE-GATE PREPARED/); assert.match(g, /PACKAGE-GATE OK/);
   assert.match(pre, /ch76baseCh73: "0083e09ecdfc7b814cdbf8e7ca2107d84df38b62"/); assert.match(pre, /docs\/ch73\/manifest\.json/);
-  assert.match(pre, /build-commits\.json/); assert.match(pre, /FETCH_TIMEOUT_MS = 90000/); assert.match(pre, /RETRIES = 2/);
+  assert.match(pre, /build-commits\.json/); assert.match(pre, /FETCH_TIMEOUT_MS = 90000/); assert.match(pre, /RETRIES = 2/); assert.match(pre, /BASE_RUNTIME_SOURCES/); assert.match(pre, /CHECKED\.push\(\{ label: "CH73 base runtime " \+ rel/);
   const bc = JSON.parse(read("tools/qa/ch76/build-commits.json"));
   assert.equal(bc.commits.length, 59); assert.ok(bc.commits.includes("b6bdc24106ea62252ac7df640f6f5ddd7d3a37aa"));
   assert.doesNotMatch(g + pre, /x-access-token|ghp_|github_pat_|Authorization:/);
