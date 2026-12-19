@@ -1,0 +1,3042 @@
+{
+  "scope": "Exact #417 packaged raw-power simulation; only art.js intercepted. Controlled starts, actual live Chamber dropdown and seat keyboard/click. No player data.",
+  "base": "6fd8f667bfd7cda12f0ef5541eb99e12dbdc5d43f074e39d2338c8fe6002a842",
+  "candidate": "0db03583dcc6eefdfc68757970e6b3b8b0e8fad8c03273009543c9c16902cc30",
+  "platform": "linux",
+  "node": "v24.24.0",
+  "cases": [
+    {
+      "st": "OH",
+      "seed": 31,
+      "warm": 12,
+      "pt": "D",
+      "direct": [
+        {
+          "ch": "SH",
+          "seats": 99,
+          "mode": "party",
+          "originalCalls": {
+            "base": 0,
+            "next": 0
+          },
+          "htmlBytes": 77489,
+          "times": {
+            "base": [
+              2,
+              2,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              1,
+              1,
+              1,
+              1
+            ],
+            "next": [
+              2,
+              2,
+              2,
+              2,
+              1,
+              2,
+              1,
+              2,
+              1,
+              1,
+              2,
+              1
+            ]
+          },
+          "check": 7438944
+        },
+        {
+          "ch": "SH",
+          "seats": 99,
+          "mode": "trust",
+          "originalCalls": {
+            "base": 0,
+            "next": 0
+          },
+          "htmlBytes": 74823,
+          "times": {
+            "base": [
+              1,
+              1,
+              1,
+              0,
+              1,
+              0,
+              2,
+              1,
+              2,
+              1,
+              0,
+              1
+            ],
+            "next": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              1,
+              0,
+              1,
+              1
+            ]
+          },
+          "check": 7183008
+        },
+        {
+          "ch": "SH",
+          "seats": 99,
+          "mode": "bill",
+          "bill": 41,
+          "originalCalls": {
+            "base": 99,
+            "next": 1
+          },
+          "htmlBytes": 75368,
+          "times": {
+            "base": [
+              3,
+              4,
+              3,
+              2,
+              2,
+              4,
+              2,
+              3,
+              3,
+              2,
+              3,
+              2
+            ],
+            "next": [
+              1,
+              2,
+              1,
+              2,
+              2,
+              2,
+              2,
+              1,
+              1,
+              2,
+              1,
+              1
+            ]
+          },
+          "check": 7235328
+        },
+        {
+          "ch": "SH",
+          "seats": 99,
+          "mode": "bill",
+          "bill": 46,
+          "originalCalls": {
+            "base": 99,
+            "next": 1
+          },
+          "htmlBytes": 75412,
+          "times": {
+            "base": [
+              3,
+              3,
+              2,
+              2,
+              3,
+              2,
+              2,
+              2,
+              2,
+              3,
+              3,
+              3
+            ],
+            "next": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              2,
+              2,
+              1,
+              2,
+              1,
+              1
+            ]
+          },
+          "check": 7239552
+        },
+        {
+          "ch": "SS",
+          "seats": 33,
+          "mode": "party",
+          "originalCalls": {
+            "base": 0,
+            "next": 0
+          },
+          "htmlBytes": 23547,
+          "times": {
+            "base": [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "next": [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0
+            ]
+          },
+          "check": 2260512
+        },
+        {
+          "ch": "SS",
+          "seats": 33,
+          "mode": "trust",
+          "originalCalls": {
+            "base": 0,
+            "next": 0
+          },
+          "htmlBytes": 22656,
+          "times": {
+            "base": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "next": [
+              0,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              1,
+              0
+            ]
+          },
+          "check": 2174976
+        },
+        {
+          "ch": "SS",
+          "seats": 33,
+          "mode": "bill",
+          "bill": 35,
+          "originalCalls": {
+            "base": 33,
+            "next": 1
+          },
+          "htmlBytes": 22849,
+          "times": {
+            "base": [
+              0,
+              1,
+              1,
+              1,
+              0,
+              1,
+              0,
+              1,
+              2,
+              2,
+              1,
+              0
+            ],
+            "next": [
+              1,
+              0,
+              0,
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "check": 2193504
+        },
+        {
+          "ch": "SS",
+          "seats": 33,
+          "mode": "bill",
+          "bill": 36,
+          "originalCalls": {
+            "base": 33,
+            "next": 1
+          },
+          "htmlBytes": 22843,
+          "times": {
+            "base": [
+              1,
+              0,
+              0,
+              1,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "next": [
+              0,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "check": 2192928
+        },
+        {
+          "ch": "USH",
+          "seats": 435,
+          "mode": "party",
+          "originalCalls": {
+            "base": 0,
+            "next": 0
+          },
+          "htmlBytes": 285853,
+          "times": {
+            "base": [
+              7,
+              5,
+              4,
+              4,
+              4,
+              4,
+              5,
+              5,
+              5,
+              5,
+              5,
+              4
+            ],
+            "next": [
+              4,
+              5,
+              3,
+              4,
+              4,
+              7,
+              5,
+              5,
+              4,
+              6,
+              5,
+              6
+            ]
+          },
+          "check": 27441888
+        },
+        {
+          "ch": "USH",
+          "seats": 435,
+          "mode": "trust",
+          "originalCalls": {
+            "base": 0,
+            "next": 0
+          },
+          "htmlBytes": 274256,
+          "times": {
+            "base": [
+              4,
+              4,
+              5,
+              4,
+              5,
+              5,
+              5,
+              6,
+              4,
+              4,
+              4,
+              5
+            ],
+            "next": [
+              5,
+              4,
+              6,
+              5,
+              5,
+              5,
+              4,
+              6,
+              4,
+              5,
+              6,
+              4
+            ]
+          },
+          "check": 26328576
+        },
+        {
+          "ch": "USH",
+          "seats": 435,
+          "mode": "bill",
+          "bill": 11,
+          "originalCalls": {
+            "base": 435,
+            "next": 1
+          },
+          "htmlBytes": 276803,
+          "times": {
+            "base": [
+              10,
+              12,
+              11,
+              16,
+              13,
+              11,
+              11,
+              11,
+              16,
+              14,
+              10,
+              56
+            ],
+            "next": [
+              7,
+              6,
+              6,
+              6,
+              7,
+              6,
+              5,
+              6,
+              9,
+              6,
+              8,
+              14
+            ]
+          },
+          "check": 26573088
+        },
+        {
+          "ch": "USH",
+          "seats": 435,
+          "mode": "bill",
+          "bill": 29,
+          "originalCalls": {
+            "base": 435,
+            "next": 1
+          },
+          "htmlBytes": 276837,
+          "times": {
+            "base": [
+              24,
+              44,
+              12,
+              14,
+              16,
+              19,
+              12,
+              13,
+              11,
+              11,
+              11,
+              12
+            ],
+            "next": [
+              19,
+              22,
+              6,
+              8,
+              11,
+              12,
+              10,
+              5,
+              5,
+              8,
+              6,
+              5
+            ]
+          },
+          "check": 26576352
+        },
+        {
+          "ch": "USS",
+          "seats": 100,
+          "mode": "party",
+          "originalCalls": {
+            "base": 0,
+            "next": 0
+          },
+          "htmlBytes": 79648,
+          "times": {
+            "base": [
+              1,
+              1,
+              1,
+              2,
+              1,
+              1,
+              1,
+              2,
+              1,
+              2,
+              1,
+              1
+            ],
+            "next": [
+              2,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "check": 7646208
+        },
+        {
+          "ch": "USS",
+          "seats": 100,
+          "mode": "trust",
+          "originalCalls": {
+            "base": 0,
+            "next": 0
+          },
+          "htmlBytes": 76940,
+          "times": {
+            "base": [
+              1,
+              1,
+              1,
+              0,
+              2,
+              1,
+              0,
+              1,
+              1,
+              1,
+              2,
+              1
+            ],
+            "next": [
+              1,
+              1,
+              1,
+              1,
+              0,
+              1,
+              1,
+              1,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "check": 7386240
+        },
+        {
+          "ch": "USS",
+          "seats": 100,
+          "mode": "bill",
+          "bill": 14,
+          "originalCalls": {
+            "base": 100,
+            "next": 1
+          },
+          "htmlBytes": 77527,
+          "times": {
+            "base": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              4,
+              3,
+              3,
+              5
+            ],
+            "next": [
+              2,
+              1,
+              1,
+              2,
+              1,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              1
+            ]
+          },
+          "check": 7442592
+        },
+        {
+          "ch": "USS",
+          "seats": 100,
+          "mode": "bill",
+          "bill": 19,
+          "originalCalls": {
+            "base": 100,
+            "next": 1
+          },
+          "htmlBytes": 77509,
+          "times": {
+            "base": [
+              5,
+              2,
+              3,
+              3,
+              4,
+              4,
+              4,
+              5,
+              3,
+              3,
+              3,
+              3
+            ],
+            "next": [
+              3,
+              2,
+              2,
+              1,
+              1,
+              2,
+              1,
+              2,
+              1,
+              2,
+              1,
+              2
+            ]
+          },
+          "check": 7440864
+        }
+      ],
+      "actual": [
+        {
+          "ch": "SH",
+          "mode": "party",
+          "seats": 99,
+          "svgHash": "239dc2c46213d854348bf2e5ba23fa6ee55126bec2fef5e28e726754661ef055",
+          "stateHash": "deb3a8838d3ea77f9ef5b5483a3e407cba07a930caec972aaae7c889a2625c8d",
+          "png": {
+            "base": "a13b4f0da4a967a4360dd52293a1ce36dfc6e3cbea4cd9670f1aa574a01432a8",
+            "next": "a13b4f0da4a967a4360dd52293a1ce36dfc6e3cbea4cd9670f1aa574a01432a8"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true
+        },
+        {
+          "ch": "SH",
+          "mode": "b41",
+          "seats": 99,
+          "svgHash": "84ec73f04fae63e2e520f15d09e435c238c302cf27e2487946b2830fc96c20ca",
+          "stateHash": "deb3a8838d3ea77f9ef5b5483a3e407cba07a930caec972aaae7c889a2625c8d",
+          "png": {
+            "base": "d43f736f66f8fc7faf8e34393470db2a7a770f1b6dfe331ec12489f7e669b651",
+            "next": "d43f736f66f8fc7faf8e34393470db2a7a770f1b6dfe331ec12489f7e669b651"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true
+        },
+        {
+          "ch": "SH",
+          "mode": "trust",
+          "seats": 99,
+          "svgHash": "f2b4ddcc08a8b2a5f2857849dccd9f7f6b902dbda20d65dd80fba27c8f0192cf",
+          "stateHash": "deb3a8838d3ea77f9ef5b5483a3e407cba07a930caec972aaae7c889a2625c8d",
+          "png": {
+            "base": "c1740d74edb9c626ed9cb1041d3565ae04ccd774d6ba25e80219184819d97ac6",
+            "next": "c1740d74edb9c626ed9cb1041d3565ae04ccd774d6ba25e80219184819d97ac6"
+          },
+          "pngEqual": true,
+          "fullAppEqual": false
+        },
+        {
+          "ch": "SH",
+          "mode": "b41",
+          "seats": 99,
+          "svgHash": "84ec73f04fae63e2e520f15d09e435c238c302cf27e2487946b2830fc96c20ca",
+          "stateHash": "deb3a8838d3ea77f9ef5b5483a3e407cba07a930caec972aaae7c889a2625c8d",
+          "png": {
+            "base": "d43f736f66f8fc7faf8e34393470db2a7a770f1b6dfe331ec12489f7e669b651",
+            "next": "d43f736f66f8fc7faf8e34393470db2a7a770f1b6dfe331ec12489f7e669b651"
+          },
+          "pngEqual": true,
+          "fullAppEqual": false
+        },
+        {
+          "ch": "SH",
+          "keyboard": true,
+          "pro": 63
+        },
+        {
+          "ch": "USH",
+          "mode": "party",
+          "seats": 435,
+          "svgHash": "c7de254b6a2d5a40495cdce0bf65a34daecb5bd31e6a4e739de5b46d54ec9399",
+          "stateHash": "deb3a8838d3ea77f9ef5b5483a3e407cba07a930caec972aaae7c889a2625c8d",
+          "png": {
+            "base": "dfdd48e0c013ff0854daa81aeefbfb70407a928bcb9562e41d14750982c269cc",
+            "next": "dfdd48e0c013ff0854daa81aeefbfb70407a928bcb9562e41d14750982c269cc"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true
+        },
+        {
+          "ch": "USH",
+          "mode": "b11",
+          "seats": 435,
+          "svgHash": "2dc53755292aebb6da398bfcd07479992d6beb8474d5a44a0bb8a53c8dfa470e",
+          "stateHash": "deb3a8838d3ea77f9ef5b5483a3e407cba07a930caec972aaae7c889a2625c8d",
+          "png": {
+            "base": "b061fcb770e54b3315e112258852771e065044d30c334b702389e5a2b340e8f3",
+            "next": "b061fcb770e54b3315e112258852771e065044d30c334b702389e5a2b340e8f3"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true
+        },
+        {
+          "ch": "USH",
+          "mode": "trust",
+          "seats": 435,
+          "svgHash": "127af9d7f69fec82db103bc75f1fa957655074db8b838e26e35bf548578d9668",
+          "stateHash": "deb3a8838d3ea77f9ef5b5483a3e407cba07a930caec972aaae7c889a2625c8d",
+          "png": {
+            "base": "925db0425726995aeef23bcbd62441d9b71926a331a76bffc5a78f733603bacf",
+            "next": "925db0425726995aeef23bcbd62441d9b71926a331a76bffc5a78f733603bacf"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true
+        },
+        {
+          "ch": "USH",
+          "mode": "b11",
+          "seats": 435,
+          "svgHash": "2dc53755292aebb6da398bfcd07479992d6beb8474d5a44a0bb8a53c8dfa470e",
+          "stateHash": "deb3a8838d3ea77f9ef5b5483a3e407cba07a930caec972aaae7c889a2625c8d",
+          "png": {
+            "base": "b061fcb770e54b3315e112258852771e065044d30c334b702389e5a2b340e8f3",
+            "next": "b061fcb770e54b3315e112258852771e065044d30c334b702389e5a2b340e8f3"
+          },
+          "pngEqual": true,
+          "fullAppEqual": false
+        },
+        {
+          "ch": "USH",
+          "keyboard": true,
+          "pro": 1071
+        }
+      ]
+    },
+    {
+      "st": "TX",
+      "seed": 19,
+      "warm": 40,
+      "pt": "R",
+      "direct": [
+        {
+          "ch": "SH",
+          "seats": 150,
+          "mode": "party",
+          "originalCalls": {
+            "base": 0,
+            "next": 0
+          },
+          "htmlBytes": 116529,
+          "times": {
+            "base": [
+              2,
+              2,
+              2,
+              1,
+              2,
+              2,
+              1,
+              3,
+              2,
+              2,
+              2,
+              1
+            ],
+            "next": [
+              3,
+              2,
+              1,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              1,
+              1
+            ]
+          },
+          "check": 11186784
+        },
+        {
+          "ch": "SH",
+          "seats": 150,
+          "mode": "trust",
+          "originalCalls": {
+            "base": 0,
+            "next": 0
+          },
+          "htmlBytes": 112511,
+          "times": {
+            "base": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              2,
+              1,
+              1,
+              1,
+              1,
+              1,
+              2
+            ],
+            "next": [
+              2,
+              1,
+              1,
+              1,
+              2,
+              1,
+              1,
+              1,
+              2,
+              1,
+              2,
+              1
+            ]
+          },
+          "check": 10801056
+        },
+        {
+          "ch": "SH",
+          "seats": 150,
+          "mode": "bill",
+          "bill": 228,
+          "originalCalls": {
+            "base": 150,
+            "next": 1
+          },
+          "htmlBytes": 113318,
+          "times": {
+            "base": [
+              4,
+              5,
+              3,
+              6,
+              6,
+              6,
+              6,
+              4,
+              5,
+              4,
+              4,
+              6
+            ],
+            "next": [
+              2,
+              1,
+              2,
+              2,
+              2,
+              3,
+              3,
+              3,
+              2,
+              2,
+              3,
+              1
+            ]
+          },
+          "check": 10878528
+        },
+        {
+          "ch": "SH",
+          "seats": 150,
+          "mode": "bill",
+          "bill": 229,
+          "originalCalls": {
+            "base": 150,
+            "next": 1
+          },
+          "htmlBytes": 113396,
+          "times": {
+            "base": [
+              5,
+              3,
+              4,
+              5,
+              4,
+              5,
+              4,
+              4,
+              5,
+              4,
+              4,
+              3
+            ],
+            "next": [
+              3,
+              2,
+              3,
+              3,
+              3,
+              2,
+              2,
+              3,
+              2,
+              2,
+              3,
+              2
+            ]
+          },
+          "check": 10886016
+        },
+        {
+          "ch": "SS",
+          "seats": 31,
+          "mode": "party",
+          "originalCalls": {
+            "base": 0,
+            "next": 0
+          },
+          "htmlBytes": 22147,
+          "times": {
+            "base": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "next": [
+              1,
+              0,
+              1,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0
+            ]
+          },
+          "check": 2126112
+        },
+        {
+          "ch": "SS",
+          "seats": 31,
+          "mode": "trust",
+          "originalCalls": {
+            "base": 0,
+            "next": 0
+          },
+          "htmlBytes": 21311,
+          "times": {
+            "base": [
+              1,
+              0,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "next": [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "check": 2045856
+        },
+        {
+          "ch": "SS",
+          "seats": 31,
+          "mode": "bill",
+          "bill": 242,
+          "originalCalls": {
+            "base": 31,
+            "next": 1
+          },
+          "htmlBytes": 21482,
+          "times": {
+            "base": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1
+            ],
+            "next": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "check": 2062272
+        },
+        {
+          "ch": "SS",
+          "seats": 31,
+          "mode": "bill",
+          "bill": 264,
+          "originalCalls": {
+            "base": 31,
+            "next": 1
+          },
+          "htmlBytes": 21486,
+          "times": {
+            "base": [
+              0,
+              1,
+              1,
+              0,
+              1,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "next": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "check": 2062656
+        },
+        {
+          "ch": "USH",
+          "seats": 435,
+          "mode": "party",
+          "originalCalls": {
+            "base": 0,
+            "next": 0
+          },
+          "htmlBytes": 285537,
+          "times": {
+            "base": [
+              4,
+              4,
+              4,
+              4,
+              5,
+              3,
+              4,
+              4,
+              4,
+              5,
+              3,
+              4
+            ],
+            "next": [
+              4,
+              4,
+              4,
+              5,
+              4,
+              5,
+              4,
+              3,
+              4,
+              3,
+              4,
+              3
+            ]
+          },
+          "check": 27411552
+        },
+        {
+          "ch": "USH",
+          "seats": 435,
+          "mode": "trust",
+          "originalCalls": {
+            "base": 0,
+            "next": 0
+          },
+          "htmlBytes": 274054,
+          "times": {
+            "base": [
+              4,
+              4,
+              5,
+              3,
+              3,
+              3,
+              3,
+              4,
+              5,
+              4,
+              4,
+              3
+            ],
+            "next": [
+              3,
+              3,
+              3,
+              4,
+              4,
+              3,
+              4,
+              3,
+              4,
+              3,
+              3,
+              4
+            ]
+          },
+          "check": 26309184
+        },
+        {
+          "ch": "USH",
+          "seats": 435,
+          "mode": "bill",
+          "bill": 234,
+          "originalCalls": {
+            "base": 435,
+            "next": 1
+          },
+          "htmlBytes": 276637,
+          "times": {
+            "base": [
+              11,
+              10,
+              11,
+              10,
+              10,
+              10,
+              11,
+              10,
+              12,
+              16,
+              11,
+              10
+            ],
+            "next": [
+              6,
+              5,
+              5,
+              5,
+              6,
+              5,
+              5,
+              6,
+              10,
+              6,
+              7,
+              7
+            ]
+          },
+          "check": 26557152
+        },
+        {
+          "ch": "USH",
+          "seats": 435,
+          "mode": "bill",
+          "bill": 241,
+          "originalCalls": {
+            "base": 435,
+            "next": 1
+          },
+          "htmlBytes": 276637,
+          "times": {
+            "base": [
+              10,
+              11,
+              11,
+              10,
+              10,
+              12,
+              11,
+              11,
+              11,
+              12,
+              12,
+              12
+            ],
+            "next": [
+              6,
+              5,
+              6,
+              7,
+              5,
+              5,
+              5,
+              6,
+              6,
+              5,
+              5,
+              6
+            ]
+          },
+          "check": 26557152
+        },
+        {
+          "ch": "USS",
+          "seats": 100,
+          "mode": "party",
+          "originalCalls": {
+            "base": 0,
+            "next": 0
+          },
+          "htmlBytes": 79586,
+          "times": {
+            "base": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              2,
+              1,
+              1,
+              0,
+              1,
+              1
+            ],
+            "next": [
+              4,
+              0,
+              2,
+              1,
+              1,
+              0,
+              1,
+              0,
+              2,
+              1,
+              1,
+              1
+            ]
+          },
+          "check": 7640256
+        },
+        {
+          "ch": "USS",
+          "seats": 100,
+          "mode": "trust",
+          "originalCalls": {
+            "base": 0,
+            "next": 0
+          },
+          "htmlBytes": 76904,
+          "times": {
+            "base": [
+              1,
+              1,
+              0,
+              1,
+              1,
+              1,
+              1,
+              0,
+              1,
+              1,
+              0,
+              1
+            ],
+            "next": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              1,
+              1,
+              1,
+              0,
+              1,
+              1
+            ]
+          },
+          "check": 7382784
+        },
+        {
+          "ch": "USS",
+          "seats": 100,
+          "mode": "bill",
+          "bill": 217,
+          "originalCalls": {
+            "base": 100,
+            "next": 1
+          },
+          "htmlBytes": 77489,
+          "times": {
+            "base": [
+              2,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              4,
+              2,
+              3,
+              2
+            ],
+            "next": [
+              2,
+              1,
+              1,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              1,
+              1
+            ]
+          },
+          "check": 7438944
+        },
+        {
+          "ch": "USS",
+          "seats": 100,
+          "mode": "bill",
+          "bill": 271,
+          "originalCalls": {
+            "base": 100,
+            "next": 1
+          },
+          "htmlBytes": 77491,
+          "times": {
+            "base": [
+              2,
+              2,
+              3,
+              2,
+              2,
+              2,
+              3,
+              2,
+              2,
+              2,
+              2,
+              3
+            ],
+            "next": [
+              1,
+              1,
+              1,
+              2,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "check": 7439136
+        }
+      ],
+      "actual": [
+        {
+          "ch": "SH",
+          "mode": "party",
+          "seats": 150,
+          "svgHash": "57a93f956cb01cdb9b5695aebf43ee05158f16ca25fd5a495ad1c732afd811df",
+          "stateHash": "c4c9856681c09cad09a22fe55d517ce8f813ae89fe99f1ed6a81346a6260e713",
+          "png": {
+            "base": "6305e46de5820b6154ca5c0afde965cdd01b7ff0aed32a0027e542438938f315",
+            "next": "6305e46de5820b6154ca5c0afde965cdd01b7ff0aed32a0027e542438938f315"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true
+        },
+        {
+          "ch": "SH",
+          "mode": "b228",
+          "seats": 150,
+          "svgHash": "a0c3e8e888d488231e99d87693c9eab1165316fba3ccfed63521b4f3a6a75b21",
+          "stateHash": "c4c9856681c09cad09a22fe55d517ce8f813ae89fe99f1ed6a81346a6260e713",
+          "png": {
+            "base": "27a6ecb1f237e7198f1142f1fed9823401587efed05812a523cbf353342db352",
+            "next": "27a6ecb1f237e7198f1142f1fed9823401587efed05812a523cbf353342db352"
+          },
+          "pngEqual": true,
+          "fullAppEqual": false
+        },
+        {
+          "ch": "SH",
+          "mode": "trust",
+          "seats": 150,
+          "svgHash": "60e5b90f4d8355207550f86c49dd7ca3f7801080271b385a588121cecfab8093",
+          "stateHash": "c4c9856681c09cad09a22fe55d517ce8f813ae89fe99f1ed6a81346a6260e713",
+          "png": {
+            "base": "d05c73e3e16078e036688856d5400e83a20b6e55599f381d8845a973599f5374",
+            "next": "d05c73e3e16078e036688856d5400e83a20b6e55599f381d8845a973599f5374"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true
+        },
+        {
+          "ch": "SH",
+          "mode": "b228",
+          "seats": 150,
+          "svgHash": "a0c3e8e888d488231e99d87693c9eab1165316fba3ccfed63521b4f3a6a75b21",
+          "stateHash": "c4c9856681c09cad09a22fe55d517ce8f813ae89fe99f1ed6a81346a6260e713",
+          "png": {
+            "base": "27a6ecb1f237e7198f1142f1fed9823401587efed05812a523cbf353342db352",
+            "next": "27a6ecb1f237e7198f1142f1fed9823401587efed05812a523cbf353342db352"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true
+        },
+        {
+          "ch": "SH",
+          "keyboard": true,
+          "pro": 4166
+        },
+        {
+          "ch": "USH",
+          "mode": "party",
+          "seats": 435,
+          "svgHash": "7842e550b4e0fd74f6268e5020c3fe70aa97efec82efd967e95903b5414d3402",
+          "stateHash": "c4c9856681c09cad09a22fe55d517ce8f813ae89fe99f1ed6a81346a6260e713",
+          "png": {
+            "base": "6c5de65eb1d1f90860e85cff7008f06a07c83a72a5743ad9250eb892cdd3f99a",
+            "next": "6c5de65eb1d1f90860e85cff7008f06a07c83a72a5743ad9250eb892cdd3f99a"
+          },
+          "pngEqual": true,
+          "fullAppEqual": false
+        },
+        {
+          "ch": "USH",
+          "mode": "b234",
+          "seats": 435,
+          "svgHash": "6cfdfb56832d71811f776f8bddecc6a85cd4b47dfb7431291271921bcc595062",
+          "stateHash": "c4c9856681c09cad09a22fe55d517ce8f813ae89fe99f1ed6a81346a6260e713",
+          "png": {
+            "base": "8e166a15b208912f3d178b41417cae941be0b1db038efa163e412adb7b5fbeaf",
+            "next": "8e166a15b208912f3d178b41417cae941be0b1db038efa163e412adb7b5fbeaf"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true
+        },
+        {
+          "ch": "USH",
+          "mode": "trust",
+          "seats": 435,
+          "svgHash": "f223403f11025b7d05fa6b22384150b67b6315553bc476dd31f229c828bf4af7",
+          "stateHash": "c4c9856681c09cad09a22fe55d517ce8f813ae89fe99f1ed6a81346a6260e713",
+          "png": {
+            "base": "925db0425726995aeef23bcbd62441d9b71926a331a76bffc5a78f733603bacf",
+            "next": "925db0425726995aeef23bcbd62441d9b71926a331a76bffc5a78f733603bacf"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true
+        },
+        {
+          "ch": "USH",
+          "mode": "b234",
+          "seats": 435,
+          "svgHash": "6cfdfb56832d71811f776f8bddecc6a85cd4b47dfb7431291271921bcc595062",
+          "stateHash": "c4c9856681c09cad09a22fe55d517ce8f813ae89fe99f1ed6a81346a6260e713",
+          "png": {
+            "base": "8e166a15b208912f3d178b41417cae941be0b1db038efa163e412adb7b5fbeaf",
+            "next": "8e166a15b208912f3d178b41417cae941be0b1db038efa163e412adb7b5fbeaf"
+          },
+          "pngEqual": true,
+          "fullAppEqual": false
+        },
+        {
+          "ch": "USH",
+          "keyboard": true,
+          "pro": 1130
+        }
+      ]
+    },
+    {
+      "st": "NY",
+      "seed": 91,
+      "warm": 100,
+      "pt": "D",
+      "direct": [
+        {
+          "ch": "SH",
+          "seats": 150,
+          "mode": "party",
+          "originalCalls": {
+            "base": 0,
+            "next": 0
+          },
+          "htmlBytes": 116610,
+          "times": {
+            "base": [
+              3,
+              2,
+              3,
+              2,
+              2,
+              5,
+              2,
+              2,
+              2,
+              1,
+              2,
+              1
+            ],
+            "next": [
+              3,
+              3,
+              2,
+              2,
+              2,
+              2,
+              3,
+              2,
+              2,
+              2,
+              1,
+              1
+            ]
+          },
+          "check": 11194560
+        },
+        {
+          "ch": "SH",
+          "seats": 150,
+          "mode": "trust",
+          "originalCalls": {
+            "base": 0,
+            "next": 0
+          },
+          "htmlBytes": 112727,
+          "times": {
+            "base": [
+              1,
+              1,
+              2,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "next": [
+              1,
+              1,
+              1,
+              2,
+              1,
+              1,
+              2,
+              1,
+              1,
+              2,
+              1,
+              1
+            ]
+          },
+          "check": 10821792
+        },
+        {
+          "ch": "SH",
+          "seats": 150,
+          "mode": "bill",
+          "bill": 467,
+          "originalCalls": {
+            "base": 150,
+            "next": 1
+          },
+          "htmlBytes": 113570,
+          "times": {
+            "base": [
+              4,
+              3,
+              4,
+              4,
+              3,
+              5,
+              4,
+              3,
+              4,
+              3,
+              5,
+              3
+            ],
+            "next": [
+              2,
+              2,
+              1,
+              2,
+              1,
+              2,
+              2,
+              2,
+              6,
+              2,
+              2,
+              2
+            ]
+          },
+          "check": 10902720
+        },
+        {
+          "ch": "SS",
+          "seats": 63,
+          "mode": "party",
+          "originalCalls": {
+            "base": 0,
+            "next": 0
+          },
+          "htmlBytes": 43824,
+          "times": {
+            "base": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1
+            ],
+            "next": [
+              0,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              1,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "check": 4207104
+        },
+        {
+          "ch": "SS",
+          "seats": 63,
+          "mode": "trust",
+          "originalCalls": {
+            "base": 0,
+            "next": 0
+          },
+          "htmlBytes": 42205,
+          "times": {
+            "base": [
+              1,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              0,
+              1,
+              1,
+              0,
+              1
+            ],
+            "next": [
+              0,
+              1,
+              1,
+              0,
+              0,
+              1,
+              0,
+              1,
+              1,
+              0,
+              1,
+              1
+            ]
+          },
+          "check": 4051680
+        },
+        {
+          "ch": "USH",
+          "seats": 435,
+          "mode": "party",
+          "originalCalls": {
+            "base": 0,
+            "next": 0
+          },
+          "htmlBytes": 285980,
+          "times": {
+            "base": [
+              8,
+              7,
+              8,
+              10,
+              7,
+              6,
+              4,
+              4,
+              6,
+              15,
+              6,
+              6
+            ],
+            "next": [
+              9,
+              9,
+              6,
+              8,
+              9,
+              9,
+              4,
+              5,
+              11,
+              14,
+              9,
+              6
+            ]
+          },
+          "check": 27454080
+        },
+        {
+          "ch": "USH",
+          "seats": 435,
+          "mode": "trust",
+          "originalCalls": {
+            "base": 0,
+            "next": 0
+          },
+          "htmlBytes": 274446,
+          "times": {
+            "base": [
+              5,
+              6,
+              4,
+              8,
+              6,
+              5,
+              4,
+              6,
+              5,
+              6,
+              5,
+              5
+            ],
+            "next": [
+              7,
+              5,
+              7,
+              5,
+              5,
+              5,
+              5,
+              4,
+              6,
+              8,
+              4,
+              5
+            ]
+          },
+          "check": 26346816
+        },
+        {
+          "ch": "USH",
+          "seats": 435,
+          "mode": "bill",
+          "bill": 469,
+          "originalCalls": {
+            "base": 435,
+            "next": 1
+          },
+          "htmlBytes": 277035,
+          "times": {
+            "base": [
+              14,
+              11,
+              13,
+              12,
+              11,
+              13,
+              13,
+              12,
+              20,
+              14,
+              14,
+              16
+            ],
+            "next": [
+              6,
+              7,
+              8,
+              6,
+              8,
+              6,
+              6,
+              6,
+              7,
+              6,
+              9,
+              8
+            ]
+          },
+          "check": 26595360
+        },
+        {
+          "ch": "USH",
+          "seats": 435,
+          "mode": "bill",
+          "bill": 470,
+          "originalCalls": {
+            "base": 435,
+            "next": 1
+          },
+          "htmlBytes": 277029,
+          "times": {
+            "base": [
+              12,
+              14,
+              15,
+              15,
+              16,
+              12,
+              14,
+              10,
+              10,
+              9,
+              10,
+              10
+            ],
+            "next": [
+              7,
+              7,
+              9,
+              10,
+              12,
+              7,
+              7,
+              5,
+              5,
+              7,
+              5,
+              5
+            ]
+          },
+          "check": 26594784
+        },
+        {
+          "ch": "USS",
+          "seats": 100,
+          "mode": "party",
+          "originalCalls": {
+            "base": 0,
+            "next": 0
+          },
+          "htmlBytes": 79566,
+          "times": {
+            "base": [
+              1,
+              1,
+              1,
+              1,
+              2,
+              1,
+              1,
+              1,
+              3,
+              1,
+              1,
+              2
+            ],
+            "next": [
+              1,
+              1,
+              1,
+              3,
+              1,
+              2,
+              2,
+              2,
+              2,
+              1,
+              2,
+              1
+            ]
+          },
+          "check": 7638336
+        },
+        {
+          "ch": "USS",
+          "seats": 100,
+          "mode": "trust",
+          "originalCalls": {
+            "base": 0,
+            "next": 0
+          },
+          "htmlBytes": 76882,
+          "times": {
+            "base": [
+              1,
+              2,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              1,
+              1,
+              1,
+              1
+            ],
+            "next": [
+              2,
+              1,
+              0,
+              1,
+              1,
+              0,
+              1,
+              1,
+              1,
+              1,
+              0,
+              2
+            ]
+          },
+          "check": 7380672
+        },
+        {
+          "ch": "USS",
+          "seats": 100,
+          "mode": "bill",
+          "bill": 459,
+          "originalCalls": {
+            "base": 100,
+            "next": 1
+          },
+          "htmlBytes": 77461,
+          "times": {
+            "base": [
+              3,
+              4,
+              7,
+              6,
+              6,
+              37,
+              12,
+              4,
+              4,
+              4,
+              2,
+              3
+            ],
+            "next": [
+              2,
+              2,
+              3,
+              4,
+              4,
+              4,
+              4,
+              2,
+              2,
+              2,
+              2,
+              1
+            ]
+          },
+          "check": 7436256
+        },
+        {
+          "ch": "USS",
+          "seats": 100,
+          "mode": "bill",
+          "bill": 466,
+          "originalCalls": {
+            "base": 100,
+            "next": 1
+          },
+          "htmlBytes": 77471,
+          "times": {
+            "base": [
+              13,
+              2,
+              3,
+              3,
+              3,
+              3,
+              4,
+              3,
+              3,
+              3,
+              2,
+              3
+            ],
+            "next": [
+              14,
+              2,
+              2,
+              2,
+              1,
+              1,
+              1,
+              4,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "check": 7437216
+        }
+      ],
+      "actual": [
+        {
+          "ch": "SH",
+          "mode": "party",
+          "seats": 150,
+          "svgHash": "2202ff2588a71ce7e38a46676f505f87037ef325ff2f37f7760462feacd82424",
+          "stateHash": "70eb2332d5f506378672ff166d31c7366a5c3504597af4df411906e28ea732c3",
+          "png": {
+            "base": "23990b8343f3c1d9eb1974242da6e4e123b80fe0ae4d0cb00f2add3b3b7cc7eb",
+            "next": "23990b8343f3c1d9eb1974242da6e4e123b80fe0ae4d0cb00f2add3b3b7cc7eb"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true
+        },
+        {
+          "ch": "SH",
+          "mode": "b467",
+          "seats": 150,
+          "svgHash": "bc8e3e866e1774db9c44fe44df22282bc2d27c69d9d34a9c34ad133d271a0dd8",
+          "stateHash": "70eb2332d5f506378672ff166d31c7366a5c3504597af4df411906e28ea732c3",
+          "png": {
+            "base": "87f65c64eef0ab87de63e6ed1656e9ca818d4a3ddff1f0e458244bdac255a38f",
+            "next": "87f65c64eef0ab87de63e6ed1656e9ca818d4a3ddff1f0e458244bdac255a38f"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true
+        },
+        {
+          "ch": "SH",
+          "mode": "trust",
+          "seats": 150,
+          "svgHash": "0db704f11db0359f7bb751ff0713be1b2fa1bdad342df2397d6751302b972c60",
+          "stateHash": "70eb2332d5f506378672ff166d31c7366a5c3504597af4df411906e28ea732c3",
+          "png": {
+            "base": "d05c73e3e16078e036688856d5400e83a20b6e55599f381d8845a973599f5374",
+            "next": "d05c73e3e16078e036688856d5400e83a20b6e55599f381d8845a973599f5374"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true
+        },
+        {
+          "ch": "SH",
+          "mode": "b467",
+          "seats": 150,
+          "svgHash": "bc8e3e866e1774db9c44fe44df22282bc2d27c69d9d34a9c34ad133d271a0dd8",
+          "stateHash": "70eb2332d5f506378672ff166d31c7366a5c3504597af4df411906e28ea732c3",
+          "png": {
+            "base": "87f65c64eef0ab87de63e6ed1656e9ca818d4a3ddff1f0e458244bdac255a38f",
+            "next": "87f65c64eef0ab87de63e6ed1656e9ca818d4a3ddff1f0e458244bdac255a38f"
+          },
+          "pngEqual": true,
+          "fullAppEqual": false
+        },
+        {
+          "ch": "SH",
+          "keyboard": true,
+          "pro": 126
+        },
+        {
+          "ch": "USH",
+          "mode": "party",
+          "seats": 435,
+          "svgHash": "2d9bed986055a0f3baa785edbb3119464c657021fa277dede8d52ec59ea07b67",
+          "stateHash": "70eb2332d5f506378672ff166d31c7366a5c3504597af4df411906e28ea732c3",
+          "png": {
+            "base": "3fc6c20cc65d478ad549486557e00f4c1cb4d258659eef3c4cef0613f31beb20",
+            "next": "3fc6c20cc65d478ad549486557e00f4c1cb4d258659eef3c4cef0613f31beb20"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true
+        },
+        {
+          "ch": "USH",
+          "mode": "b469",
+          "seats": 435,
+          "svgHash": "6f78bdff0f89bcb914239ede04faae6323fffef8383b1d58ed72d5323af5f6d4",
+          "stateHash": "70eb2332d5f506378672ff166d31c7366a5c3504597af4df411906e28ea732c3",
+          "png": {
+            "base": "dbd8228aca8a323b402ef2c91bf02ae97cc5d75bf43d1325c9a986a44896819a",
+            "next": "dbd8228aca8a323b402ef2c91bf02ae97cc5d75bf43d1325c9a986a44896819a"
+          },
+          "pngEqual": true,
+          "fullAppEqual": false
+        },
+        {
+          "ch": "USH",
+          "mode": "trust",
+          "seats": 435,
+          "svgHash": "72299e18acf7f0dc721ed4818885768b5f82da6bf60105accd1966163f3c9e7f",
+          "stateHash": "70eb2332d5f506378672ff166d31c7366a5c3504597af4df411906e28ea732c3",
+          "png": {
+            "base": "925db0425726995aeef23bcbd62441d9b71926a331a76bffc5a78f733603bacf",
+            "next": "925db0425726995aeef23bcbd62441d9b71926a331a76bffc5a78f733603bacf"
+          },
+          "pngEqual": true,
+          "fullAppEqual": false
+        },
+        {
+          "ch": "USH",
+          "mode": "b469",
+          "seats": 435,
+          "svgHash": "6f78bdff0f89bcb914239ede04faae6323fffef8383b1d58ed72d5323af5f6d4",
+          "stateHash": "70eb2332d5f506378672ff166d31c7366a5c3504597af4df411906e28ea732c3",
+          "png": {
+            "base": "dbd8228aca8a323b402ef2c91bf02ae97cc5d75bf43d1325c9a986a44896819a",
+            "next": "dbd8228aca8a323b402ef2c91bf02ae97cc5d75bf43d1325c9a986a44896819a"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true
+        },
+        {
+          "ch": "USH",
+          "keyboard": true,
+          "pro": 3351
+        }
+      ]
+    },
+    {
+      "st": "CA",
+      "seed": 81,
+      "warm": 12,
+      "pt": "R",
+      "direct": [
+        {
+          "ch": "SH",
+          "seats": 80,
+          "mode": "party",
+          "originalCalls": {
+            "base": 0,
+            "next": 0
+          },
+          "htmlBytes": 55331,
+          "times": {
+            "base": [
+              1,
+              2,
+              1,
+              1,
+              0,
+              2,
+              0,
+              1,
+              0,
+              1,
+              1,
+              1
+            ],
+            "next": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              1,
+              1,
+              1,
+              0,
+              1,
+              0
+            ]
+          },
+          "check": 5311776
+        },
+        {
+          "ch": "SH",
+          "seats": 80,
+          "mode": "trust",
+          "originalCalls": {
+            "base": 0,
+            "next": 0
+          },
+          "htmlBytes": 53218,
+          "times": {
+            "base": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            "next": [
+              0,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "check": 5108928
+        },
+        {
+          "ch": "SH",
+          "seats": 80,
+          "mode": "bill",
+          "bill": 36,
+          "originalCalls": {
+            "base": 80,
+            "next": 1
+          },
+          "htmlBytes": 53677,
+          "times": {
+            "base": [
+              3,
+              3,
+              3,
+              2,
+              3,
+              1,
+              3,
+              2,
+              2,
+              3,
+              3,
+              1
+            ],
+            "next": [
+              2,
+              1,
+              1,
+              1,
+              1,
+              2,
+              2,
+              1,
+              2,
+              0,
+              1,
+              1
+            ]
+          },
+          "check": 5152992
+        },
+        {
+          "ch": "SH",
+          "seats": 80,
+          "mode": "bill",
+          "bill": 41,
+          "originalCalls": {
+            "base": 80,
+            "next": 1
+          },
+          "htmlBytes": 53667,
+          "times": {
+            "base": [
+              2,
+              3,
+              1,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "next": [
+              2,
+              1,
+              1,
+              1,
+              2,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "check": 5152032
+        },
+        {
+          "ch": "SS",
+          "seats": 40,
+          "mode": "party",
+          "originalCalls": {
+            "base": 0,
+            "next": 0
+          },
+          "htmlBytes": 28245,
+          "times": {
+            "base": [
+              1,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "next": [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0
+            ]
+          },
+          "check": 2711520
+        },
+        {
+          "ch": "SS",
+          "seats": 40,
+          "mode": "trust",
+          "originalCalls": {
+            "base": 0,
+            "next": 0
+          },
+          "htmlBytes": 27187,
+          "times": {
+            "base": [
+              0,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              1,
+              0,
+              1
+            ],
+            "next": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "check": 2609952
+        },
+        {
+          "ch": "SS",
+          "seats": 40,
+          "mode": "bill",
+          "bill": 37,
+          "originalCalls": {
+            "base": 40,
+            "next": 1
+          },
+          "htmlBytes": 27416,
+          "times": {
+            "base": [
+              1,
+              1,
+              3,
+              1,
+              4,
+              4,
+              2,
+              2,
+              2,
+              3,
+              3,
+              3
+            ],
+            "next": [
+              1,
+              0,
+              1,
+              1,
+              2,
+              0,
+              1,
+              1,
+              1,
+              1,
+              2,
+              2
+            ]
+          },
+          "check": 2631936
+        },
+        {
+          "ch": "SS",
+          "seats": 40,
+          "mode": "bill",
+          "bill": 58,
+          "originalCalls": {
+            "base": 40,
+            "next": 1
+          },
+          "htmlBytes": 27418,
+          "times": {
+            "base": [
+              5,
+              4,
+              9,
+              2,
+              3,
+              1,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "next": [
+              2,
+              1,
+              2,
+              2,
+              3,
+              1,
+              2,
+              0,
+              1,
+              1,
+              1,
+              5
+            ]
+          },
+          "check": 2632128
+        },
+        {
+          "ch": "USH",
+          "seats": 435,
+          "mode": "party",
+          "originalCalls": {
+            "base": 0,
+            "next": 0
+          },
+          "htmlBytes": 285836,
+          "times": {
+            "base": [
+              10,
+              11,
+              8,
+              9,
+              10,
+              5,
+              5,
+              6,
+              3,
+              6,
+              6,
+              4
+            ],
+            "next": [
+              11,
+              12,
+              12,
+              7,
+              14,
+              6,
+              5,
+              8,
+              5,
+              5,
+              7,
+              4
+            ]
+          },
+          "check": 27440256
+        },
+        {
+          "ch": "USH",
+          "seats": 435,
+          "mode": "trust",
+          "originalCalls": {
+            "base": 0,
+            "next": 0
+          },
+          "htmlBytes": 274224,
+          "times": {
+            "base": [
+              5,
+              4,
+              3,
+              4,
+              3,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              5
+            ],
+            "next": [
+              3,
+              3,
+              3,
+              3,
+              4,
+              3,
+              3,
+              3,
+              3,
+              5,
+              3,
+              3
+            ]
+          },
+          "check": 26325504
+        },
+        {
+          "ch": "USH",
+          "seats": 435,
+          "mode": "bill",
+          "bill": 61,
+          "originalCalls": {
+            "base": 435,
+            "next": 1
+          },
+          "htmlBytes": 276665,
+          "times": {
+            "base": [
+              14,
+              13,
+              12,
+              13,
+              13,
+              13,
+              12,
+              13,
+              12,
+              17,
+              15,
+              17
+            ],
+            "next": [
+              7,
+              9,
+              6,
+              6,
+              7,
+              6,
+              6,
+              7,
+              7,
+              7,
+              8,
+              6
+            ]
+          },
+          "check": 26559840
+        },
+        {
+          "ch": "USH",
+          "seats": 435,
+          "mode": "bill",
+          "bill": 79,
+          "originalCalls": {
+            "base": 435,
+            "next": 1
+          },
+          "htmlBytes": 276781,
+          "times": {
+            "base": [
+              15,
+              11,
+              13,
+              10,
+              10,
+              10,
+              11,
+              10,
+              12,
+              11,
+              12,
+              10
+            ],
+            "next": [
+              7,
+              8,
+              6,
+              6,
+              7,
+              6,
+              8,
+              9,
+              7,
+              5,
+              6,
+              6
+            ]
+          },
+          "check": 26570976
+        },
+        {
+          "ch": "USS",
+          "seats": 100,
+          "mode": "party",
+          "originalCalls": {
+            "base": 0,
+            "next": 0
+          },
+          "htmlBytes": 79471,
+          "times": {
+            "base": [
+              1,
+              1,
+              2,
+              1,
+              1,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "next": [
+              1,
+              1,
+              0,
+              0,
+              1,
+              1,
+              2,
+              1,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "check": 7629216
+        },
+        {
+          "ch": "USS",
+          "seats": 100,
+          "mode": "trust",
+          "originalCalls": {
+            "base": 0,
+            "next": 0
+          },
+          "htmlBytes": 76778,
+          "times": {
+            "base": [
+              1,
+              0,
+              1,
+              0,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              1,
+              1
+            ],
+            "next": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ]
+          },
+          "check": 7370688
+        },
+        {
+          "ch": "USS",
+          "seats": 100,
+          "mode": "bill",
+          "bill": 4,
+          "originalCalls": {
+            "base": 100,
+            "next": 1
+          },
+          "htmlBytes": 77353,
+          "times": {
+            "base": [
+              2,
+              3,
+              2,
+              3,
+              2,
+              2,
+              2,
+              3,
+              3,
+              3,
+              4,
+              2
+            ],
+            "next": [
+              1,
+              1,
+              2,
+              3,
+              2,
+              1,
+              2,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "check": 7425888
+        },
+        {
+          "ch": "USS",
+          "seats": 100,
+          "mode": "bill",
+          "bill": 11,
+          "originalCalls": {
+            "base": 100,
+            "next": 1
+          },
+          "htmlBytes": 77369,
+          "times": {
+            "base": [
+              3,
+              2,
+              2,
+              3,
+              2,
+              2,
+              2,
+              3,
+              3,
+              2,
+              3,
+              3
+            ],
+            "next": [
+              1,
+              2,
+              2,
+              1,
+              2,
+              2,
+              2,
+              1,
+              1,
+              2,
+              1,
+              2
+            ]
+          },
+          "check": 7427424
+        }
+      ],
+      "actual": [
+        {
+          "ch": "SH",
+          "mode": "party",
+          "seats": 80,
+          "svgHash": "9f22d4c409d955b8db1354d64fe989ee47e43bfcaaaa85c5dbdb0dfcc0353aef",
+          "stateHash": "c27dcd48673315d1336f4fa8cdf5833f1694c256a92554ed3d4a0fbead22057c",
+          "png": {
+            "base": "c6fd0ba9ab4d88515d8c5635389c27749b0cba686d0d8d23b2ac8e28b337acd5",
+            "next": "c6fd0ba9ab4d88515d8c5635389c27749b0cba686d0d8d23b2ac8e28b337acd5"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true
+        },
+        {
+          "ch": "SH",
+          "mode": "b36",
+          "seats": 80,
+          "svgHash": "85c7859b9283da3c655c73ff02a3b3dd37746f261feb7adf9221946a4086e1c0",
+          "stateHash": "c27dcd48673315d1336f4fa8cdf5833f1694c256a92554ed3d4a0fbead22057c",
+          "png": {
+            "base": "7bae277ee055b80e8c11ca676264221d9d85a279904a2488110d5a7c32c07b64",
+            "next": "7bae277ee055b80e8c11ca676264221d9d85a279904a2488110d5a7c32c07b64"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true
+        },
+        {
+          "ch": "SH",
+          "mode": "trust",
+          "seats": 80,
+          "svgHash": "595948bac7043497b0ab1471fe8934a2eaeed70af2ad017dcb4f1d0d90b3c1dc",
+          "stateHash": "c27dcd48673315d1336f4fa8cdf5833f1694c256a92554ed3d4a0fbead22057c",
+          "png": {
+            "base": "ef9055cb03f53fd3f27db9215220d140cdc066d80181c0c65d86adae980b8ec6",
+            "next": "ef9055cb03f53fd3f27db9215220d140cdc066d80181c0c65d86adae980b8ec6"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true
+        },
+        {
+          "ch": "SH",
+          "mode": "b36",
+          "seats": 80,
+          "svgHash": "85c7859b9283da3c655c73ff02a3b3dd37746f261feb7adf9221946a4086e1c0",
+          "stateHash": "c27dcd48673315d1336f4fa8cdf5833f1694c256a92554ed3d4a0fbead22057c",
+          "png": {
+            "base": "7bae277ee055b80e8c11ca676264221d9d85a279904a2488110d5a7c32c07b64",
+            "next": "7bae277ee055b80e8c11ca676264221d9d85a279904a2488110d5a7c32c07b64"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true
+        },
+        {
+          "ch": "SH",
+          "keyboard": true,
+          "pro": 74
+        },
+        {
+          "ch": "USH",
+          "mode": "party",
+          "seats": 435,
+          "svgHash": "d21343c6330c7ff883c13ef9ff469dae26aa4ea418570285de57b5aa0ffdf175",
+          "stateHash": "c27dcd48673315d1336f4fa8cdf5833f1694c256a92554ed3d4a0fbead22057c",
+          "png": {
+            "base": "e2e1774b6867167f938224271eddfccb3500279dccf4bebb46982041ea2f79a3",
+            "next": "e2e1774b6867167f938224271eddfccb3500279dccf4bebb46982041ea2f79a3"
+          },
+          "pngEqual": true,
+          "fullAppEqual": false
+        },
+        {
+          "ch": "USH",
+          "mode": "b61",
+          "seats": 435,
+          "svgHash": "0b97b8608442ee90a4477e6a28ae4a63103c0ac2a0dd681a31d52fae3e209312",
+          "stateHash": "c27dcd48673315d1336f4fa8cdf5833f1694c256a92554ed3d4a0fbead22057c",
+          "png": {
+            "base": "deff1d753f4216ea31384b3d5bd7cc06c9940f73fd856d3a0309093d4b80c529",
+            "next": "deff1d753f4216ea31384b3d5bd7cc06c9940f73fd856d3a0309093d4b80c529"
+          },
+          "pngEqual": true,
+          "fullAppEqual": false
+        },
+        {
+          "ch": "USH",
+          "mode": "trust",
+          "seats": 435,
+          "svgHash": "0e5cd585c5834f979df44027bf3041e18283c67b704bc797b421c5b2762dd3b0",
+          "stateHash": "c27dcd48673315d1336f4fa8cdf5833f1694c256a92554ed3d4a0fbead22057c",
+          "png": {
+            "base": "925db0425726995aeef23bcbd62441d9b71926a331a76bffc5a78f733603bacf",
+            "next": "925db0425726995aeef23bcbd62441d9b71926a331a76bffc5a78f733603bacf"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true
+        },
+        {
+          "ch": "USH",
+          "mode": "b61",
+          "seats": 435,
+          "svgHash": "0b97b8608442ee90a4477e6a28ae4a63103c0ac2a0dd681a31d52fae3e209312",
+          "stateHash": "c27dcd48673315d1336f4fa8cdf5833f1694c256a92554ed3d4a0fbead22057c",
+          "png": {
+            "base": "deff1d753f4216ea31384b3d5bd7cc06c9940f73fd856d3a0309093d4b80c529",
+            "next": "deff1d753f4216ea31384b3d5bd7cc06c9940f73fd856d3a0309093d4b80c529"
+          },
+          "pngEqual": true,
+          "fullAppEqual": false
+        },
+        {
+          "ch": "USH",
+          "keyboard": true,
+          "pro": 1036
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "browser": "158.0.8127.0",
+  "accept": {
+    "direct": true,
+    "actual": true,
+    "nonBillUnchanged": true
+  }
+}

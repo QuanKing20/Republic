@@ -1,0 +1,155 @@
+{
+  "scope": "Exact #417 packaged raw-power simulation; only art.js intercepted. Controlled starts, actual live Chamber dropdown and seat keyboard/click. No player data.",
+  "base": "6fd8f667bfd7cda12f0ef5541eb99e12dbdc5d43f074e39d2338c8fe6002a842",
+  "candidate": "6fd8f667bfd7cda12f0ef5541eb99e12dbdc5d43f074e39d2338c8fe6002a842",
+  "platform": "linux",
+  "node": "v24.24.0",
+  "cases": [
+    {
+      "st": "OH",
+      "seed": 31,
+      "warm": 12,
+      "pt": "D",
+      "direct": [],
+      "actual": [
+        {
+          "ch": "SH",
+          "mode": "party",
+          "seats": 99,
+          "svgHash": "239dc2c46213d854348bf2e5ba23fa6ee55126bec2fef5e28e726754661ef055",
+          "stateHash": "deb3a8838d3ea77f9ef5b5483a3e407cba07a930caec972aaae7c889a2625c8d",
+          "png": {
+            "base": "a13b4f0da4a967a4360dd52293a1ce36dfc6e3cbea4cd9670f1aa574a01432a8",
+            "next": "a13b4f0da4a967a4360dd52293a1ce36dfc6e3cbea4cd9670f1aa574a01432a8"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true,
+          "fullAppDiff": null
+        },
+        {
+          "ch": "SH",
+          "mode": "b41",
+          "seats": 99,
+          "svgHash": "84ec73f04fae63e2e520f15d09e435c238c302cf27e2487946b2830fc96c20ca",
+          "stateHash": "deb3a8838d3ea77f9ef5b5483a3e407cba07a930caec972aaae7c889a2625c8d",
+          "png": {
+            "base": "d43f736f66f8fc7faf8e34393470db2a7a770f1b6dfe331ec12489f7e669b651",
+            "next": "d43f736f66f8fc7faf8e34393470db2a7a770f1b6dfe331ec12489f7e669b651"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true,
+          "fullAppDiff": null
+        },
+        {
+          "ch": "SH",
+          "mode": "trust",
+          "seats": 99,
+          "svgHash": "f2b4ddcc08a8b2a5f2857849dccd9f7f6b902dbda20d65dd80fba27c8f0192cf",
+          "stateHash": "deb3a8838d3ea77f9ef5b5483a3e407cba07a930caec972aaae7c889a2625c8d",
+          "png": {
+            "base": "c1740d74edb9c626ed9cb1041d3565ae04ccd774d6ba25e80219184819d97ac6",
+            "next": "c1740d74edb9c626ed9cb1041d3565ae04ccd774d6ba25e80219184819d97ac6"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true,
+          "fullAppDiff": null
+        },
+        {
+          "ch": "SH",
+          "mode": "b41",
+          "seats": 99,
+          "svgHash": "84ec73f04fae63e2e520f15d09e435c238c302cf27e2487946b2830fc96c20ca",
+          "stateHash": "deb3a8838d3ea77f9ef5b5483a3e407cba07a930caec972aaae7c889a2625c8d",
+          "png": {
+            "base": "d43f736f66f8fc7faf8e34393470db2a7a770f1b6dfe331ec12489f7e669b651",
+            "next": "d43f736f66f8fc7faf8e34393470db2a7a770f1b6dfe331ec12489f7e669b651"
+          },
+          "pngEqual": true,
+          "fullAppEqual": false,
+          "fullAppDiff": {
+            "offset": 134,
+            "base": "urn skipToMain()\">Skip to main content</a><div class=\"shell\"><aside class=\"rail\"><div class=\"brand\"><svg class=\"seal\" viewBox=\"0 0 40 40\"><circle cx=\"20\" cy=\"20\" r=\"18\" fill=\"none\" stroke=\"#c9a24e\" stroke-width=\"1.600\"></circle><c",
+            "next": "urn skipToMain()\">Skip to main content</a><div class=\"shell\"><aside class=\"rail\" aria-label=\"Republic sidebar\"><div class=\"brand\"><svg class=\"seal\" viewBox=\"0 0 40 40\"><circle cx=\"20\" cy=\"20\" r=\"18\" fill=\"none\" stroke=\"#c9a24e\" st"
+          }
+        },
+        {
+          "ch": "SH",
+          "keyboard": true,
+          "pro": 63
+        },
+        {
+          "ch": "USH",
+          "mode": "party",
+          "seats": 435,
+          "svgHash": "c7de254b6a2d5a40495cdce0bf65a34daecb5bd31e6a4e739de5b46d54ec9399",
+          "stateHash": "deb3a8838d3ea77f9ef5b5483a3e407cba07a930caec972aaae7c889a2625c8d",
+          "png": {
+            "base": "dfdd48e0c013ff0854daa81aeefbfb70407a928bcb9562e41d14750982c269cc",
+            "next": "dfdd48e0c013ff0854daa81aeefbfb70407a928bcb9562e41d14750982c269cc"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true,
+          "fullAppDiff": null
+        },
+        {
+          "ch": "USH",
+          "mode": "b11",
+          "seats": 435,
+          "svgHash": "2dc53755292aebb6da398bfcd07479992d6beb8474d5a44a0bb8a53c8dfa470e",
+          "stateHash": "deb3a8838d3ea77f9ef5b5483a3e407cba07a930caec972aaae7c889a2625c8d",
+          "png": {
+            "base": "b061fcb770e54b3315e112258852771e065044d30c334b702389e5a2b340e8f3",
+            "next": "b061fcb770e54b3315e112258852771e065044d30c334b702389e5a2b340e8f3"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true,
+          "fullAppDiff": null
+        },
+        {
+          "ch": "USH",
+          "mode": "trust",
+          "seats": 435,
+          "svgHash": "127af9d7f69fec82db103bc75f1fa957655074db8b838e26e35bf548578d9668",
+          "stateHash": "deb3a8838d3ea77f9ef5b5483a3e407cba07a930caec972aaae7c889a2625c8d",
+          "png": {
+            "base": "925db0425726995aeef23bcbd62441d9b71926a331a76bffc5a78f733603bacf",
+            "next": "925db0425726995aeef23bcbd62441d9b71926a331a76bffc5a78f733603bacf"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true,
+          "fullAppDiff": null
+        },
+        {
+          "ch": "USH",
+          "mode": "b11",
+          "seats": 435,
+          "svgHash": "2dc53755292aebb6da398bfcd07479992d6beb8474d5a44a0bb8a53c8dfa470e",
+          "stateHash": "deb3a8838d3ea77f9ef5b5483a3e407cba07a930caec972aaae7c889a2625c8d",
+          "png": {
+            "base": "b061fcb770e54b3315e112258852771e065044d30c334b702389e5a2b340e8f3",
+            "next": "b061fcb770e54b3315e112258852771e065044d30c334b702389e5a2b340e8f3"
+          },
+          "pngEqual": true,
+          "fullAppEqual": false,
+          "fullAppDiff": {
+            "offset": 134,
+            "base": "urn skipToMain()\">Skip to main content</a><div class=\"shell\"><aside class=\"rail\" aria-label=\"Republic sidebar\"><div class=\"brand\"><svg class=\"seal\" viewBox=\"0 0 40 40\"><circle cx=\"20\" cy=\"20\" r=\"18\" fill=\"none\" stroke=\"#c9a24e\" st",
+            "next": "urn skipToMain()\">Skip to main content</a><div class=\"shell\"><aside class=\"rail\"><div class=\"brand\"><svg class=\"seal\" viewBox=\"0 0 40 40\"><circle cx=\"20\" cy=\"20\" r=\"18\" fill=\"none\" stroke=\"#c9a24e\" stroke-width=\"1.600\"></circle><c"
+          }
+        },
+        {
+          "ch": "USH",
+          "keyboard": true,
+          "pro": 1071
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "browser": "158.0.8127.0",
+  "accept": {
+    "direct": false,
+    "actual": true,
+    "nonBillUnchanged": true
+  }
+}

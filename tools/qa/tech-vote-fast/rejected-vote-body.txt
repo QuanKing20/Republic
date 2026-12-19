@@ -1,0 +1,47 @@
+// ---- voting: one place, every term explainable
+// Vote-only callers should not build explanation callbacks or retain the last output array.
+// Keep one ordered sum for both paths: each term is added before its optional explanation.
+function V(m,b,out){
+ const x=bx(b),sp=b.sp;let v=0,a;
+ v+=a=.5*(1-1.1*Math.abs(m.ideo-b.i));
+ if(out)out.push(["ideo",a,"how close the bill is to their overall ideology"]);
+ if(out){const bt=beliefTerm(m,x.pv);if(bt[0]){v+=bt[0];out.push(["beliefs",bt[0],`their position on ${POL[bt[1]][1].toLowerCase()} (${stLab(bt[1],posOf(m)[bt[1]]).toLowerCase()})`])}}
+ else{const value=beliefValue(m,x.pv);if(value)v+=value}
+ if(sp.id==0){
+  v+=a=.005*m.rel+(m.p==sp.p?.3*m.loy:-.1*m.loy);
+  if(out)out.push(["sponsor",a,m.rel<-10?"their strained relationship with you":m.rel>10?"their trust in you":"party ties to you"]);
+  const w=word();if(w<.45){v+=a=(w-.5)*.8;if(out)out.push(["word",a,"your record of broken commitments"])}
+ }else{
+  v+=a=(m.p==sp.p?.25:-.25)*(.5+m.loy/2)*(m.aff=="I"?.35:1);
+  if(out)out.push(["sponsor",a,m.p==sp.p?"loyalty to the sponsor’s party":"party opposition"])
+ }
+ if(m.id==sp.id){v+=1;if(out)out.push(["author",1,"authorship"])}
+ if(b.cos&&b.cos.length)cosTerm(m,b,sp,(k,a,t)=>{v+=a;if(out)out.push([k,a,typeof t=="function"?t():t])});
+ if(sp.id!=0&&!m.P&&m.gr){const lg=mdLedger(m,sp.id);if(lg){v+=a=lg*.7;if(out)out.push(["grudge",a,lg<0?`their grudge against the sponsor (${mdLedgerWhy(m,sp.id)})`:`their goodwill toward the sponsor (${mdLedgerWhy(m,sp.id)})`])}}
+ if(b.req&&G.me&&sp.id!=0){
+  const xp=G.me.p==m.p;v+=a=.006*cl(m.rel||0,-60,60)+(xp?.12*m.loy:-.08*m.loy);
+  if(out)out.push(["executive",a,(m.rel||0)<-10?`their poor standing with the ${b.lvl=="F"?"President":"Governor"}`:(m.rel||0)>10?`their trust in the ${b.lvl=="F"?"President":"Governor"}`:`${xp?"loyalty to":"distance from"} the ${b.lvl=="F"?"President":"Governor"}’s administration`])
+ }
+ if(b.vt&&G.me&&m.p==G.me.p&&sp.id!=0&&!b.req){v+=a=-.55*(.35+.65*m.loy);if(out)out.push(["veto",a,`the ${b.lvl=="F"?"President":"Governor"}’s veto threat`])}
+ const issue=x.iss.has(m.cat);
+ if(issue){v+=.25;if(out)out.push(["issue",.25,`it addresses ${CATS[m.cat]}, the concern in their district`])}
+ const sal=((G.sal||{})[m.cat]||0);if(sal&&issue){v+=a=.1*sal;if(out)out.push(["issue",a,"public attention to the issue"])}
+ if(G.sal){let pr=0;for(const k of x.iss)pr+=G.sal[k]||0;if(pr>.5){v+=a=.05*Math.min(3,pr);if(out)out.push(["pressure",a,"public pressure to act"])}}
+ if(sp.id==0&&G.trk){v+=a=.04*cl(G.trk,-5,5);if(out)out.push(["record",a,G.trk>0?"your record of getting bills passed":"your record of failed bills"])}
+ const df=x.def>0?-4.9*x.def*(m.ideo>0?1.2:.4):0;if(df){v+=df;if(out)out.push(["fiscal",df,"the cost to the budget"])}
+ const fv=x.fx[m.fac]||0;if(fv){v+=a=fv*(.5+.5*m.loy)*.8;if(out)out.push(["faction",a,`their ${FNAME(m.fac)} objects: ${x.fr[m.fac]}`])}
+ let gv=0,gt="",gm=0;for(const g in m.ties){const a=(x.gs[g]||0)*m.ties[g]*.45;gv+=a;if(out&&Math.abs(a)>gm){gm=Math.abs(a);gt=g}}
+ if(gv){v+=gv;if(out)out.push(["group:"+gt,gv,`the ${GNAME(gt)} ${gv>0?"supports":"opposes"} ${x.bad[gt]||"it"}`])}
+ if(b.cau)for(const c of G.cau||[]){
+  const k=b.cau[c.id];
+  if(k&&c.mem.includes(m.id)&&m.id!=c.lead){v+=a=k*.4*(.4+.6*m.loy);if(out)out.push(["caucus",a,`the ${c.nm} ${k>0?"backs":"opposes"} it`])}
+  else if(k>0&&sp.id==0&&c.mem.includes(0)&&c.mem.includes(m.id)){v+=.15;if(out)out.push(["caucus",.15,`you and they sit in the ${c.nm}`])}
+ }
+ if(b.cmt&&b.cmt[m.id]){v+=a=b.cmt[m.id]>0?1.6:-1.6;if(out)out.push(["commit",a,b.cmt[m.id]>0?(sp.id==0?"their commitment to you":"their deal with the sponsor"):(sp.id==0?"their promise to oppose":"their pledge to the opposition")])}
+ if(m.fd!=null&&m.fd==sp.id){v-=.55;if(out)out.push(["feud",-.55,"their feud with the sponsor"])}
+ if(sp.id==0&&G.me.exp&&x.iss.has(G.me.exp)){v+=.15;if(out)out.push(["expert",.15,`your background in ${CATS[G.me.exp]}`])}
+ if(b.tst&&b.tst[m.id]){v+=a=b.tst[m.id];if(out)out.push(["hearing",a,"testimony at the hearing"])}
+ if(m.rv&&sp.id==0){v-=.5;if(out)out.push(["rival",-.5,"their rivalry with you"])}
+ v+=a=(hn(m.id,b.id)-.5)*.3;if(out)out.push(["noise",a,"personal judgment"]);
+ return v
+}

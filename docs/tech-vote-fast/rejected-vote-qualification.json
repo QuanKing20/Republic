@@ -1,0 +1,3123 @@
+{
+  "scope": "Controlled actual packaged simulation, raw power and no storage; exact office.js replacement only. No live saves.",
+  "baseline": "279744e213fbec04cc58bb30740f81ee29bb9d61041a884665536d20c7a6d418",
+  "candidate": "46dc8705e0fb92c37d0fe656938ece091443a33ab7fcc7f9491058486014d16d",
+  "cases": [
+    {
+      "st": "OH",
+      "seed": 31,
+      "warm": 0,
+      "pt": "D",
+      "ticks": [
+        {
+          "times": {
+            "base": 86,
+            "next": 51
+          },
+          "states": {
+            "base": {
+              "q": 1,
+              "raw": "459422c26925ca20a8ea8a08eefd124246756f1de0b455ba4b33f91b57c0a28b",
+              "normalized": "459422c26925ca20a8ea8a08eefd124246756f1de0b455ba4b33f91b57c0a28b"
+            },
+            "next": {
+              "q": 1,
+              "raw": "459422c26925ca20a8ea8a08eefd124246756f1de0b455ba4b33f91b57c0a28b",
+              "normalized": "459422c26925ca20a8ea8a08eefd124246756f1de0b455ba4b33f91b57c0a28b"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 42,
+            "base": 32
+          },
+          "states": {
+            "next": {
+              "q": 2,
+              "raw": "0758098973721f400c24bda803aa0487730bb80d64d510619bb44bd899e83622",
+              "normalized": "0758098973721f400c24bda803aa0487730bb80d64d510619bb44bd899e83622"
+            },
+            "base": {
+              "q": 2,
+              "raw": "0758098973721f400c24bda803aa0487730bb80d64d510619bb44bd899e83622",
+              "normalized": "0758098973721f400c24bda803aa0487730bb80d64d510619bb44bd899e83622"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 38,
+            "base": 37
+          },
+          "states": {
+            "next": {
+              "q": 3,
+              "raw": "6dda7f2c47132a4bb000ded937f9692b65000a52e6d18c8ef1db5c5e6a4baa30",
+              "normalized": "6dda7f2c47132a4bb000ded937f9692b65000a52e6d18c8ef1db5c5e6a4baa30"
+            },
+            "base": {
+              "q": 3,
+              "raw": "6dda7f2c47132a4bb000ded937f9692b65000a52e6d18c8ef1db5c5e6a4baa30",
+              "normalized": "6dda7f2c47132a4bb000ded937f9692b65000a52e6d18c8ef1db5c5e6a4baa30"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 55,
+            "next": 57
+          },
+          "states": {
+            "base": {
+              "q": 4,
+              "raw": "b3a4be19c9c077554c7b4fb7c8f0824c9f030abd03982a0f9d79253be45842e9",
+              "normalized": "b3a4be19c9c077554c7b4fb7c8f0824c9f030abd03982a0f9d79253be45842e9"
+            },
+            "next": {
+              "q": 4,
+              "raw": "b3a4be19c9c077554c7b4fb7c8f0824c9f030abd03982a0f9d79253be45842e9",
+              "normalized": "b3a4be19c9c077554c7b4fb7c8f0824c9f030abd03982a0f9d79253be45842e9"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 59,
+            "next": 53
+          },
+          "states": {
+            "base": {
+              "q": 5,
+              "raw": "812a4a909b89bf0fd589b638b8d5ba76b77a0e66a20da7108d36020d7ceb898d",
+              "normalized": "812a4a909b89bf0fd589b638b8d5ba76b77a0e66a20da7108d36020d7ceb898d"
+            },
+            "next": {
+              "q": 5,
+              "raw": "812a4a909b89bf0fd589b638b8d5ba76b77a0e66a20da7108d36020d7ceb898d",
+              "normalized": "812a4a909b89bf0fd589b638b8d5ba76b77a0e66a20da7108d36020d7ceb898d"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 48,
+            "base": 40
+          },
+          "states": {
+            "next": {
+              "q": 6,
+              "raw": "a00ae0e9a0a7ca0f97a5c998c7eb9766a03101c499ce926e8c0beaf3e0f38315",
+              "normalized": "a00ae0e9a0a7ca0f97a5c998c7eb9766a03101c499ce926e8c0beaf3e0f38315"
+            },
+            "base": {
+              "q": 6,
+              "raw": "a00ae0e9a0a7ca0f97a5c998c7eb9766a03101c499ce926e8c0beaf3e0f38315",
+              "normalized": "a00ae0e9a0a7ca0f97a5c998c7eb9766a03101c499ce926e8c0beaf3e0f38315"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 101,
+            "base": 93
+          },
+          "states": {
+            "next": {
+              "q": 7,
+              "raw": "07c48313b1bf0c31bd170377fca8a4ed9dce1148de7ff44ca2a0139701a92c48",
+              "normalized": "a2295f6bc62afb8134e566bdcea8ada7902fe6da2fdffb8b7c4c0e15eddbd8c9"
+            },
+            "base": {
+              "q": 7,
+              "raw": "07c48313b1bf0c31bd170377fca8a4ed9dce1148de7ff44ca2a0139701a92c48",
+              "normalized": "a2295f6bc62afb8134e566bdcea8ada7902fe6da2fdffb8b7c4c0e15eddbd8c9"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 68,
+            "next": 65
+          },
+          "states": {
+            "base": {
+              "q": 8,
+              "raw": "3f803c5ff469eb1da36d551b7fc89cbcf379a97f9870128f3fc81d1ab8fc803f",
+              "normalized": "1a43d226bda1bc989540a333eb01f4a6eb24d48e5063747413b720842f5bda78"
+            },
+            "next": {
+              "q": 8,
+              "raw": "3f803c5ff469eb1da36d551b7fc89cbcf379a97f9870128f3fc81d1ab8fc803f",
+              "normalized": "1a43d226bda1bc989540a333eb01f4a6eb24d48e5063747413b720842f5bda78"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 54,
+            "next": 62
+          },
+          "states": {
+            "base": {
+              "q": 9,
+              "raw": "460dda1db8a5fe553c327f61b3fe760c4e645427cab0368d7a51dd65c5751100",
+              "normalized": "d093efbb95d1fa4e969891d6a372ba2a41181a699e2c6d1c277f33e06806f2f7"
+            },
+            "next": {
+              "q": 9,
+              "raw": "460dda1db8a5fe553c327f61b3fe760c4e645427cab0368d7a51dd65c5751100",
+              "normalized": "d093efbb95d1fa4e969891d6a372ba2a41181a699e2c6d1c277f33e06806f2f7"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 48,
+            "base": 74
+          },
+          "states": {
+            "next": {
+              "q": 10,
+              "raw": "a905d9b366917c8115043f2c4a20919b568a3909a408338287f0e8b6ef9258b3",
+              "normalized": "c9d5af299caf7d18a689893d2de067c7d0162e3a5a6c5a25665e619766cd0d5a"
+            },
+            "base": {
+              "q": 10,
+              "raw": "a905d9b366917c8115043f2c4a20919b568a3909a408338287f0e8b6ef9258b3",
+              "normalized": "c9d5af299caf7d18a689893d2de067c7d0162e3a5a6c5a25665e619766cd0d5a"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 69,
+            "base": 53
+          },
+          "states": {
+            "next": {
+              "q": 11,
+              "raw": "e290193081b6d5a8d78ed242e5605c6c4e82471ed7595d6e49dfe79cc4c1181d",
+              "normalized": "0c57e9f3acb8f9d9883aa90585dde7b784b46d74ed88116de787d031036845c8"
+            },
+            "base": {
+              "q": 11,
+              "raw": "e290193081b6d5a8d78ed242e5605c6c4e82471ed7595d6e49dfe79cc4c1181d",
+              "normalized": "0c57e9f3acb8f9d9883aa90585dde7b784b46d74ed88116de787d031036845c8"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 44,
+            "next": 62
+          },
+          "states": {
+            "base": {
+              "q": 12,
+              "raw": "ec3db502cf6f600bd7f2c08741985ba706a77b69ae5530578d0bfd1a1e198641",
+              "normalized": "0411a36c29832557573e2437ea86c98ad203cf176a9c91b38a97b72fc51b0dd3"
+            },
+            "next": {
+              "q": 12,
+              "raw": "ec3db502cf6f600bd7f2c08741985ba706a77b69ae5530578d0bfd1a1e198641",
+              "normalized": "0411a36c29832557573e2437ea86c98ad203cf176a9c91b38a97b72fc51b0dd3"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 56,
+            "next": 55
+          },
+          "states": {
+            "base": {
+              "q": 13,
+              "raw": "033f0824badd5de6b5b5c2415a980647d312e41ef3c05d49909c4f34846a8ce6",
+              "normalized": "9d3f5dd8043b816e050b138a22c0612471a17fbb57801019e00f860bac645fe1"
+            },
+            "next": {
+              "q": 13,
+              "raw": "033f0824badd5de6b5b5c2415a980647d312e41ef3c05d49909c4f34846a8ce6",
+              "normalized": "9d3f5dd8043b816e050b138a22c0612471a17fbb57801019e00f860bac645fe1"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 38,
+            "base": 40
+          },
+          "states": {
+            "next": {
+              "q": 14,
+              "raw": "9544c9e841adf9f2f72ea378f3d51579b5b521140faa38fe2d13112dfabeadca",
+              "normalized": "fa41050d2c7d51659c9eaae0ce2da8c62d058e7e7e0e00182d7ab31b2a5322e3"
+            },
+            "base": {
+              "q": 14,
+              "raw": "9544c9e841adf9f2f72ea378f3d51579b5b521140faa38fe2d13112dfabeadca",
+              "normalized": "fa41050d2c7d51659c9eaae0ce2da8c62d058e7e7e0e00182d7ab31b2a5322e3"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 76,
+            "base": 65
+          },
+          "states": {
+            "next": {
+              "q": 15,
+              "raw": "bbe047356cb0a1896136168a76508eafc5146254d6b9057a62f6d9ffe3daf33b",
+              "normalized": "104e82b3ad2b0df647bebb748ac42b6c1007d01147b368c7f6397084cdfe4527"
+            },
+            "base": {
+              "q": 15,
+              "raw": "bbe047356cb0a1896136168a76508eafc5146254d6b9057a62f6d9ffe3daf33b",
+              "normalized": "104e82b3ad2b0df647bebb748ac42b6c1007d01147b368c7f6397084cdfe4527"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 58,
+            "next": 58
+          },
+          "states": {
+            "base": {
+              "q": 16,
+              "raw": "817b97aca5bfc7b32a165f0779a3bd1cf22f4349b5283862df92e14b74fe9cb5",
+              "normalized": "918e9975a51575b9d20acadc426c793e3835fd6fdd8e235baac3b49a65423a68"
+            },
+            "next": {
+              "q": 16,
+              "raw": "817b97aca5bfc7b32a165f0779a3bd1cf22f4349b5283862df92e14b74fe9cb5",
+              "normalized": "918e9975a51575b9d20acadc426c793e3835fd6fdd8e235baac3b49a65423a68"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 58,
+            "next": 67
+          },
+          "states": {
+            "base": {
+              "q": 17,
+              "raw": "d7858519eed6ef8c33bd6e499e445856871a7966de52be7427fa0d6dc834539c",
+              "normalized": "0eea7fcac35adc968802c0d91061fcbcd2556e3c29060950c49dccba4b3ea1a5"
+            },
+            "next": {
+              "q": 17,
+              "raw": "d7858519eed6ef8c33bd6e499e445856871a7966de52be7427fa0d6dc834539c",
+              "normalized": "0eea7fcac35adc968802c0d91061fcbcd2556e3c29060950c49dccba4b3ea1a5"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 73,
+            "base": 63
+          },
+          "states": {
+            "next": {
+              "q": 18,
+              "raw": "d273dcd8920186c52f4de1fe5989588180b7a1551276da03b9577a05c6a98fcc",
+              "normalized": "cad506ae0846d61d790b32105f44b92dc884d0e7840ed62c80cd2841ae16ab36"
+            },
+            "base": {
+              "q": 18,
+              "raw": "d273dcd8920186c52f4de1fe5989588180b7a1551276da03b9577a05c6a98fcc",
+              "normalized": "cad506ae0846d61d790b32105f44b92dc884d0e7840ed62c80cd2841ae16ab36"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 51,
+            "base": 67
+          },
+          "states": {
+            "next": {
+              "q": 19,
+              "raw": "1a773cffc4ba2ada647e003fdabe173820290eb1190208c417d3936d1519189a",
+              "normalized": "2fa1273a6507b3e54a3e1c2af47987d39c6671d1edbf1ec4d5fb6bbdcf0d8eaa"
+            },
+            "base": {
+              "q": 19,
+              "raw": "1a773cffc4ba2ada647e003fdabe173820290eb1190208c417d3936d1519189a",
+              "normalized": "2fa1273a6507b3e54a3e1c2af47987d39c6671d1edbf1ec4d5fb6bbdcf0d8eaa"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 38,
+            "next": 59
+          },
+          "states": {
+            "base": {
+              "q": 20,
+              "raw": "913b9f55546099401ac60ccc9c3243e02cc2f33defd52a873d54c7649b54a2db",
+              "normalized": "9308ba64ecc836e4f4cc9425958a98c0291b672093ca77583e17e69ae59f0ac9"
+            },
+            "next": {
+              "q": 20,
+              "raw": "913b9f55546099401ac60ccc9c3243e02cc2f33defd52a873d54c7649b54a2db",
+              "normalized": "9308ba64ecc836e4f4cc9425958a98c0291b672093ca77583e17e69ae59f0ac9"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 42,
+            "next": 52
+          },
+          "states": {
+            "base": {
+              "q": 21,
+              "raw": "6848cba2026fe0ff211517f7185138cba2c77626f07b6a2ca2b1b3423ab6e1f3",
+              "normalized": "77015577983c9b1ac0ffbb75a6bb2b5f91d7fba2826ab19407ae0cb803ef16bc"
+            },
+            "next": {
+              "q": 21,
+              "raw": "6848cba2026fe0ff211517f7185138cba2c77626f07b6a2ca2b1b3423ab6e1f3",
+              "normalized": "77015577983c9b1ac0ffbb75a6bb2b5f91d7fba2826ab19407ae0cb803ef16bc"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 40,
+            "base": 49
+          },
+          "states": {
+            "next": {
+              "q": 22,
+              "raw": "464114550a606afb5afef1c9084b56788bfda6047f0884d11ed0ecad894b5641",
+              "normalized": "7cba6e02390bb6903f5c2914632292d1a07ec845be7a0d0ac5ea1e8c362096a5"
+            },
+            "base": {
+              "q": 22,
+              "raw": "464114550a606afb5afef1c9084b56788bfda6047f0884d11ed0ecad894b5641",
+              "normalized": "7cba6e02390bb6903f5c2914632292d1a07ec845be7a0d0ac5ea1e8c362096a5"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 73,
+            "base": 72
+          },
+          "states": {
+            "next": {
+              "q": 23,
+              "raw": "cd2efdf594ddf38610561d6e5de6f3e46ea3d46349c02896d1c2c908a6f14aa7",
+              "normalized": "f7016b4ffb260b1961d91cd0516b7ad0ea2955145eaa403088b496ebfc46206c"
+            },
+            "base": {
+              "q": 23,
+              "raw": "cd2efdf594ddf38610561d6e5de6f3e46ea3d46349c02896d1c2c908a6f14aa7",
+              "normalized": "f7016b4ffb260b1961d91cd0516b7ad0ea2955145eaa403088b496ebfc46206c"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 61,
+            "next": 51
+          },
+          "states": {
+            "base": {
+              "q": 24,
+              "raw": "29d005f526e64d62e1c8551bce46c5ece52551f6009e07836bf9848278f6aaff",
+              "normalized": "9f83bc1f4b5e21afe8a426451fe5bebaa2fd6a92834a9cefa967da385a12f3c1"
+            },
+            "next": {
+              "q": 24,
+              "raw": "29d005f526e64d62e1c8551bce46c5ece52551f6009e07836bf9848278f6aaff",
+              "normalized": "9f83bc1f4b5e21afe8a426451fe5bebaa2fd6a92834a9cefa967da385a12f3c1"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 43,
+            "next": 48
+          },
+          "states": {
+            "base": {
+              "q": 25,
+              "raw": "ea82b19be80326a490fa5b8b88e5411d3b2e2143893cd50ab643f0ef9ef971f8",
+              "normalized": "8d187a08b63c36e45935cefe2a6928c759ab68621bf275eed986e4ce8e41a275"
+            },
+            "next": {
+              "q": 25,
+              "raw": "ea82b19be80326a490fa5b8b88e5411d3b2e2143893cd50ab643f0ef9ef971f8",
+              "normalized": "8d187a08b63c36e45935cefe2a6928c759ab68621bf275eed986e4ce8e41a275"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 43,
+            "base": 40
+          },
+          "states": {
+            "next": {
+              "q": 26,
+              "raw": "e9a449d943fe94aed2652d6a613abd92b93982455d497fe80fbdeae413aac717",
+              "normalized": "94de47eda3a3711f7286755a70798fef2ec040e3c884e65663650f76b53c5cf2"
+            },
+            "base": {
+              "q": 26,
+              "raw": "e9a449d943fe94aed2652d6a613abd92b93982455d497fe80fbdeae413aac717",
+              "normalized": "94de47eda3a3711f7286755a70798fef2ec040e3c884e65663650f76b53c5cf2"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 51,
+            "base": 45
+          },
+          "states": {
+            "next": {
+              "q": 27,
+              "raw": "898d62e9cb300d25da80351b2a7b03a6cd63f664575e076879b62b28137f5da0",
+              "normalized": "ec0f8ff8cb076e5e23817b460297a7a15b83cdc6a4478f3bde20415e9a2e552d"
+            },
+            "base": {
+              "q": 27,
+              "raw": "898d62e9cb300d25da80351b2a7b03a6cd63f664575e076879b62b28137f5da0",
+              "normalized": "ec0f8ff8cb076e5e23817b460297a7a15b83cdc6a4478f3bde20415e9a2e552d"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 52,
+            "next": 50
+          },
+          "states": {
+            "base": {
+              "q": 28,
+              "raw": "adf1b9fc778fa6c96e21eff1e5c6f5cb3ce78f7773d1ea15454b26d1fba8247e",
+              "normalized": "08e444e77db9f4b795316938af28a9684ab9910139902692969de60d987a7258"
+            },
+            "next": {
+              "q": 28,
+              "raw": "adf1b9fc778fa6c96e21eff1e5c6f5cb3ce78f7773d1ea15454b26d1fba8247e",
+              "normalized": "08e444e77db9f4b795316938af28a9684ab9910139902692969de60d987a7258"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 36,
+            "next": 34
+          },
+          "states": {
+            "base": {
+              "q": 29,
+              "raw": "5af665a349bb0657487b2420a3b26f8a5af96677f0d039b54bd63fb58109d723",
+              "normalized": "8f62c9f79777d7b07e9c76d3e612197b3ec221900694deaa6c8a764d877e96da"
+            },
+            "next": {
+              "q": 29,
+              "raw": "5af665a349bb0657487b2420a3b26f8a5af96677f0d039b54bd63fb58109d723",
+              "normalized": "8f62c9f79777d7b07e9c76d3e612197b3ec221900694deaa6c8a764d877e96da"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 83,
+            "base": 53
+          },
+          "states": {
+            "next": {
+              "q": 30,
+              "raw": "8748a0dec9d8f17e531d08588691acf5a2bb2944cdfd7bb81a028ae2cc83f13d",
+              "normalized": "7946529b9bbcd862661c0b295c128507bc96f53df1d6178b4fd60d94647cf76d"
+            },
+            "base": {
+              "q": 30,
+              "raw": "8748a0dec9d8f17e531d08588691acf5a2bb2944cdfd7bb81a028ae2cc83f13d",
+              "normalized": "7946529b9bbcd862661c0b295c128507bc96f53df1d6178b4fd60d94647cf76d"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 61,
+            "base": 52
+          },
+          "states": {
+            "next": {
+              "q": 31,
+              "raw": "7c21ddd704981377c317dea04f5d6b79d83f79e776e5b7cc6d6c1907e70f18da",
+              "normalized": "ef9d7ef7c18e4a54fa139bb4bf06612bd02c136741e2c3025ce93d48ec0ac6ef"
+            },
+            "base": {
+              "q": 31,
+              "raw": "7c21ddd704981377c317dea04f5d6b79d83f79e776e5b7cc6d6c1907e70f18da",
+              "normalized": "ef9d7ef7c18e4a54fa139bb4bf06612bd02c136741e2c3025ce93d48ec0ac6ef"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 43,
+            "next": 40
+          },
+          "states": {
+            "base": {
+              "q": 32,
+              "raw": "12a91651a626ede1d48de7e22d47d9ca27542135deb0f306cdc1b04d0f80bc52",
+              "normalized": "33e8b498fd4dcc3645a3b108fda0ab8662a24669248927dc3cc7978bed43895a"
+            },
+            "next": {
+              "q": 32,
+              "raw": "12a91651a626ede1d48de7e22d47d9ca27542135deb0f306cdc1b04d0f80bc52",
+              "normalized": "33e8b498fd4dcc3645a3b108fda0ab8662a24669248927dc3cc7978bed43895a"
+            }
+          }
+        }
+      ],
+      "votes": [
+        {
+          "q": 0,
+          "votes": 221,
+          "expl": 221,
+          "terms": [
+            "author",
+            "beliefs",
+            "faction",
+            "fiscal",
+            "group:cha",
+            "group:lab",
+            "group:tea",
+            "group:tpa",
+            "ideo",
+            "issue",
+            "noise",
+            "sponsor"
+          ],
+          "times": {
+            "base": [
+              7,
+              4,
+              3,
+              1,
+              1,
+              1,
+              2,
+              2,
+              1,
+              1
+            ],
+            "next": [
+              3,
+              2,
+              3,
+              2,
+              1,
+              1,
+              1,
+              1,
+              2,
+              1
+            ]
+          },
+          "sampled": 221,
+          "guard": -11022.72730726882
+        },
+        {
+          "q": 32,
+          "votes": 1283,
+          "expl": 1283,
+          "terms": [
+            "author",
+            "beliefs",
+            "commit",
+            "cosponsor",
+            "cosponsors",
+            "faction",
+            "fiscal",
+            "group:cha",
+            "group:hos",
+            "group:lab",
+            "group:rea",
+            "group:sen",
+            "group:tea",
+            "group:ten",
+            "group:tpa",
+            "grudge",
+            "hearing",
+            "ideo",
+            "issue",
+            "noise",
+            "pressure",
+            "sponsor"
+          ],
+          "times": {
+            "base": [
+              9,
+              8,
+              8,
+              8,
+              8,
+              7,
+              7,
+              9,
+              6,
+              7
+            ],
+            "next": [
+              9,
+              11,
+              6,
+              8,
+              8,
+              8,
+              6,
+              6,
+              6,
+              6
+            ]
+          },
+          "sampled": 1283,
+          "guard": -22636.834609693786
+        }
+      ],
+      "ui": [
+        {
+          "tab": "Office",
+          "htmlEqual": true,
+          "barEqual": true,
+          "dom": [
+            "d1521a6c7e9e1b462732e55d7b08cc2a02584509275b63c468bda46737180736",
+            "d1521a6c7e9e1b462732e55d7b08cc2a02584509275b63c468bda46737180736"
+          ]
+        },
+        {
+          "tab": "Chamber",
+          "htmlEqual": true,
+          "barEqual": true,
+          "dom": [
+            "d1521a6c7e9e1b462732e55d7b08cc2a02584509275b63c468bda46737180736",
+            "d1521a6c7e9e1b462732e55d7b08cc2a02584509275b63c468bda46737180736"
+          ]
+        },
+        {
+          "tab": "People",
+          "htmlEqual": true,
+          "barEqual": true,
+          "dom": [
+            "ebff724aee6ddbca7c5e5b7b21c862a3721434b20b51f246c4eac9818c69f7a3",
+            "ebff724aee6ddbca7c5e5b7b21c862a3721434b20b51f246c4eac9818c69f7a3"
+          ]
+        },
+        {
+          "tab": "Draft",
+          "htmlEqual": true,
+          "barEqual": true,
+          "dom": [
+            "b613a3a06f9338eedcd659214f00ae22c4b71a6415b79b4c6f1a6419866b5928",
+            "b613a3a06f9338eedcd659214f00ae22c4b71a6415b79b4c6f1a6419866b5928"
+          ]
+        }
+      ],
+      "heap": {
+        "base": 12890996,
+        "next": 12942948
+      },
+      "start": {
+        "base": {
+          "q": 0,
+          "raw": "3d27a4c5815aef9c8f0d2dbae4fdf95759e020ff3e9480d3a204e5ea2116a09c",
+          "normalized": "3d27a4c5815aef9c8f0d2dbae4fdf95759e020ff3e9480d3a204e5ea2116a09c"
+        },
+        "next": {
+          "q": 0,
+          "raw": "3d27a4c5815aef9c8f0d2dbae4fdf95759e020ff3e9480d3a204e5ea2116a09c",
+          "normalized": "3d27a4c5815aef9c8f0d2dbae4fdf95759e020ff3e9480d3a204e5ea2116a09c"
+        }
+      },
+      "timing": {
+        "base": {
+          "n": 32,
+          "median": 53,
+          "p95": 86,
+          "mean": 54
+        },
+        "next": {
+          "n": 32,
+          "median": 52.5,
+          "p95": 83,
+          "mean": 56.21875
+        }
+      },
+      "voteTiming": {
+        "base": {
+          "n": 20,
+          "median": 6.5,
+          "p95": 9,
+          "mean": 5
+        },
+        "next": {
+          "n": 20,
+          "median": 4.5,
+          "p95": 9,
+          "mean": 4.55
+        }
+      }
+    },
+    {
+      "st": "TX",
+      "seed": 19,
+      "warm": 40,
+      "pt": "R",
+      "ticks": [
+        {
+          "times": {
+            "base": 59,
+            "next": 60
+          },
+          "states": {
+            "base": {
+              "q": 41,
+              "raw": "aed42df5ce3392f6488d8f4b7d863a59ce30f5db6576d0b90105109dd88ff986",
+              "normalized": "a1801b6a0c489873d1701e35ca7ffe2f5f13739d031a7fab65a2c57c56741178"
+            },
+            "next": {
+              "q": 41,
+              "raw": "8b08e58831ad791831769da96ade59f3aab014eea6ba3b7578b82c7483598333",
+              "normalized": "a1801b6a0c489873d1701e35ca7ffe2f5f13739d031a7fab65a2c57c56741178"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 32,
+            "base": 34
+          },
+          "states": {
+            "next": {
+              "q": 42,
+              "raw": "e127a7d898447496911df1af161c14447678aff3106d36d718f01d90d1dd458a",
+              "normalized": "c6e65fbfdcd805718c40631c9b6d44380f25e63b943ec82fd7ff10b1de2f5c32"
+            },
+            "base": {
+              "q": 42,
+              "raw": "219bc48d35b911c203b534f004994d009f691408d601b440308e9a4bcec959f3",
+              "normalized": "c6e65fbfdcd805718c40631c9b6d44380f25e63b943ec82fd7ff10b1de2f5c32"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 33,
+            "base": 42
+          },
+          "states": {
+            "next": {
+              "q": 43,
+              "raw": "6601fdfc8030f0ce63f1f48aa2e6f0c5e07d8deaf94c41b1644667d4e8c4bfdf",
+              "normalized": "ce0db79d004e3bc9e2258a9314942378f565b2650ea1bdc97f25a01b6d636c65"
+            },
+            "base": {
+              "q": 43,
+              "raw": "82704e7da4a941d89cb33d658345d7159f589601c9c8607e65131a8456045aac",
+              "normalized": "ce0db79d004e3bc9e2258a9314942378f565b2650ea1bdc97f25a01b6d636c65"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 41,
+            "next": 101
+          },
+          "states": {
+            "base": {
+              "q": 44,
+              "raw": "bd9842e41d2b78546e999e70af8da9534f80b48ff266ed0045135f254e75df9e",
+              "normalized": "37de1305241e90e3be3bbcb63c80f23be43d40628541e16e05e7c760072cb1c1"
+            },
+            "next": {
+              "q": 44,
+              "raw": "2097c0508dcd102c0112b1c34f2b65ebc3aef2c6494b0eacbf7620f5c6a5734d",
+              "normalized": "37de1305241e90e3be3bbcb63c80f23be43d40628541e16e05e7c760072cb1c1"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 36,
+            "next": 31
+          },
+          "states": {
+            "base": {
+              "q": 45,
+              "raw": "c10ac99e9bcd04509362fd8c8441e6012fee800b0b73aa185a76dc9eaa54d46e",
+              "normalized": "7df1e366f40ffb56317445947f41ad94ef8dd40cbd0b42dfc2bd0b8fb5351bf3"
+            },
+            "next": {
+              "q": 45,
+              "raw": "67ae55f61f81f4390dc0ad359aae54828892c2de4a36c769918653ff81154bf0",
+              "normalized": "7df1e366f40ffb56317445947f41ad94ef8dd40cbd0b42dfc2bd0b8fb5351bf3"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 29,
+            "base": 29
+          },
+          "states": {
+            "next": {
+              "q": 46,
+              "raw": "8f1ce50666a154f055225c947107c37fb5dff6659948cec259e893dced380a45",
+              "normalized": "c917073925367ac5d2fe395e462fa77cece0027070f698ad60249aaad1d35f6c"
+            },
+            "base": {
+              "q": 46,
+              "raw": "a1bb7c7bcd4403441a2b2918554e67f7236b3c092a2e8f912c958c2c7536d940",
+              "normalized": "c917073925367ac5d2fe395e462fa77cece0027070f698ad60249aaad1d35f6c"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 61,
+            "base": 56
+          },
+          "states": {
+            "next": {
+              "q": 47,
+              "raw": "4c860f6f4b97574a7bfbab01a81471d22f576c8e22e86cb4979732952dcd42a5",
+              "normalized": "bcd1274f7ce9dca044e6cdb3b182933f66a353b904e555b2f958cb3ba47b344a"
+            },
+            "base": {
+              "q": 47,
+              "raw": "4c860f6f4b97574a7bfbab01a81471d22f576c8e22e86cb4979732952dcd42a5",
+              "normalized": "bcd1274f7ce9dca044e6cdb3b182933f66a353b904e555b2f958cb3ba47b344a"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 45,
+            "next": 32
+          },
+          "states": {
+            "base": {
+              "q": 48,
+              "raw": "e4842768ace4fd089bedbbf2a6545468ad317230c5067e7686202a544fcfd5b2",
+              "normalized": "44066a3cc7946abc0ac88bbffe689009bfc7338e5517cfaa818cfd756ce3d531"
+            },
+            "next": {
+              "q": 48,
+              "raw": "e4842768ace4fd089bedbbf2a6545468ad317230c5067e7686202a544fcfd5b2",
+              "normalized": "44066a3cc7946abc0ac88bbffe689009bfc7338e5517cfaa818cfd756ce3d531"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 32,
+            "next": 30
+          },
+          "states": {
+            "base": {
+              "q": 49,
+              "raw": "6f6fe20e629564f4c0c20bf24d67ae9ac40733c0655b84ac287df04a19c37ec4",
+              "normalized": "2b7d5dd862fb4e9d94abddcf68a2f3e4edffee16b8544ba79cabac39a26b28a7"
+            },
+            "next": {
+              "q": 49,
+              "raw": "6f6fe20e629564f4c0c20bf24d67ae9ac40733c0655b84ac287df04a19c37ec4",
+              "normalized": "2b7d5dd862fb4e9d94abddcf68a2f3e4edffee16b8544ba79cabac39a26b28a7"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 35,
+            "base": 42
+          },
+          "states": {
+            "next": {
+              "q": 50,
+              "raw": "377f4c1e1c03f568fdbb03f428c6eb18a63ff56dd5f98636204c5720df77cd98",
+              "normalized": "47e4b53f797bc1f837c574b6e72b79386e65dd89dac7f5f059fb325316a21e07"
+            },
+            "base": {
+              "q": 50,
+              "raw": "377f4c1e1c03f568fdbb03f428c6eb18a63ff56dd5f98636204c5720df77cd98",
+              "normalized": "47e4b53f797bc1f837c574b6e72b79386e65dd89dac7f5f059fb325316a21e07"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 33,
+            "base": 68
+          },
+          "states": {
+            "next": {
+              "q": 51,
+              "raw": "921ca1dfe78b33b366c6f5a794f3285f03d15f3b70bb7518a5e6792cc54f8117",
+              "normalized": "bf09e2b1db1565ff7ce3f1ae36dfc9a5ee89260599ccb74f508cd3b63be51ffc"
+            },
+            "base": {
+              "q": 51,
+              "raw": "921ca1dfe78b33b366c6f5a794f3285f03d15f3b70bb7518a5e6792cc54f8117",
+              "normalized": "bf09e2b1db1565ff7ce3f1ae36dfc9a5ee89260599ccb74f508cd3b63be51ffc"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 37,
+            "next": 37
+          },
+          "states": {
+            "base": {
+              "q": 52,
+              "raw": "a09ca2ca2c91d8371fea5e755843e5284fb4c4406a16376c2f71a56dd0024d91",
+              "normalized": "c1818e9c716a34470d1be8d72634b56caaf2ef5eca15ab55e4d676a8cd58527b"
+            },
+            "next": {
+              "q": 52,
+              "raw": "a09ca2ca2c91d8371fea5e755843e5284fb4c4406a16376c2f71a56dd0024d91",
+              "normalized": "c1818e9c716a34470d1be8d72634b56caaf2ef5eca15ab55e4d676a8cd58527b"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 35,
+            "next": 48
+          },
+          "states": {
+            "base": {
+              "q": 53,
+              "raw": "86dbb7280dea9f9ce571920cd44d256398489292a0abbe4f5cb457c0176a7dd7",
+              "normalized": "b4078fd025bdfb4c44b33310e2a77bcf0f8544e6a20fdb3dd568ea4d6911b580"
+            },
+            "next": {
+              "q": 53,
+              "raw": "86dbb7280dea9f9ce571920cd44d256398489292a0abbe4f5cb457c0176a7dd7",
+              "normalized": "b4078fd025bdfb4c44b33310e2a77bcf0f8544e6a20fdb3dd568ea4d6911b580"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 30,
+            "base": 45
+          },
+          "states": {
+            "next": {
+              "q": 54,
+              "raw": "b59b886bb17833655f98d36e191408ad1896d83e6d88e20f5f7a1c1abbf5247e",
+              "normalized": "4f597a502a3500ac17eb1f1bb65600d55bc977b0855af26721a129ab00a3c0e7"
+            },
+            "base": {
+              "q": 54,
+              "raw": "b59b886bb17833655f98d36e191408ad1896d83e6d88e20f5f7a1c1abbf5247e",
+              "normalized": "4f597a502a3500ac17eb1f1bb65600d55bc977b0855af26721a129ab00a3c0e7"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 102,
+            "base": 94
+          },
+          "states": {
+            "next": {
+              "q": 55,
+              "raw": "95b19db334281f4f508fb125d0eb8948ca9d25e8a13e25c8d40df6b690f4944c",
+              "normalized": "792f056b8e94160557f57c4f6893fc42e8c4a30feaca90c67ce02aa252c91291"
+            },
+            "base": {
+              "q": 55,
+              "raw": "95b19db334281f4f508fb125d0eb8948ca9d25e8a13e25c8d40df6b690f4944c",
+              "normalized": "792f056b8e94160557f57c4f6893fc42e8c4a30feaca90c67ce02aa252c91291"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 70,
+            "next": 64
+          },
+          "states": {
+            "base": {
+              "q": 56,
+              "raw": "ba34e0ec5563c46c248c2929a83a82e604dbfe4ab22e59db625311ae1a674ef9",
+              "normalized": "99a25ef20a1384340f6af0bdddb75cf9c67df1526277c502136f4d9e138a1472"
+            },
+            "next": {
+              "q": 56,
+              "raw": "ba34e0ec5563c46c248c2929a83a82e604dbfe4ab22e59db625311ae1a674ef9",
+              "normalized": "99a25ef20a1384340f6af0bdddb75cf9c67df1526277c502136f4d9e138a1472"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 143,
+            "next": 69
+          },
+          "states": {
+            "base": {
+              "q": 57,
+              "raw": "9287aad73512b8b169c4743b82cd06d5c44eaaa96f26a985b01be76391106708",
+              "normalized": "21ced497062d013909ef024c9bed556a9c6338b3f1967534a409ca9dd54a1a40"
+            },
+            "next": {
+              "q": 57,
+              "raw": "9287aad73512b8b169c4743b82cd06d5c44eaaa96f26a985b01be76391106708",
+              "normalized": "21ced497062d013909ef024c9bed556a9c6338b3f1967534a409ca9dd54a1a40"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 48,
+            "base": 39
+          },
+          "states": {
+            "next": {
+              "q": 58,
+              "raw": "6391337d827348dcb180b8421a1589b7e3b9fe8412cb6e4ebed7160d2e4cc986",
+              "normalized": "e68cde51e2f781f481b38434c71e5ca44ddf7e8b80587687ad1077cbb8507437"
+            },
+            "base": {
+              "q": 58,
+              "raw": "6391337d827348dcb180b8421a1589b7e3b9fe8412cb6e4ebed7160d2e4cc986",
+              "normalized": "e68cde51e2f781f481b38434c71e5ca44ddf7e8b80587687ad1077cbb8507437"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 51,
+            "base": 51
+          },
+          "states": {
+            "next": {
+              "q": 59,
+              "raw": "b3bca0ee61601fec116337f250ed8d03692392b3065b195b97ba47e5251f8eb6",
+              "normalized": "2b78ac0f383efb9d764ebf6a9116ce98439067e2f292827cb17c5819e12ca512"
+            },
+            "base": {
+              "q": 59,
+              "raw": "b3bca0ee61601fec116337f250ed8d03692392b3065b195b97ba47e5251f8eb6",
+              "normalized": "2b78ac0f383efb9d764ebf6a9116ce98439067e2f292827cb17c5819e12ca512"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 38,
+            "next": 58
+          },
+          "states": {
+            "base": {
+              "q": 60,
+              "raw": "c1d7b881330e4a7cac452b9afa6582e8d0e7f8b5d0afc9759a1a98f4b454f256",
+              "normalized": "b2dec643b099a0a641b89358a044d28c6120c1e519270ebb442f2d941d61567e"
+            },
+            "next": {
+              "q": 60,
+              "raw": "c1d7b881330e4a7cac452b9afa6582e8d0e7f8b5d0afc9759a1a98f4b454f256",
+              "normalized": "b2dec643b099a0a641b89358a044d28c6120c1e519270ebb442f2d941d61567e"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 38,
+            "next": 39
+          },
+          "states": {
+            "base": {
+              "q": 61,
+              "raw": "ef7df66c66f3e117acd38db112445b188403b91fd131be2ab5cf3d1e9e9667df",
+              "normalized": "ce2a393948021096aac8b398f5bef2e73ebc233ba8131472a10a9530d095118c"
+            },
+            "next": {
+              "q": 61,
+              "raw": "ef7df66c66f3e117acd38db112445b188403b91fd131be2ab5cf3d1e9e9667df",
+              "normalized": "ce2a393948021096aac8b398f5bef2e73ebc233ba8131472a10a9530d095118c"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 39,
+            "base": 54
+          },
+          "states": {
+            "next": {
+              "q": 62,
+              "raw": "acef4447f686a4d5732a9e4e50aeaa81d7ca76076d9b44968cf1f442a31bb1c3",
+              "normalized": "78bcb40bf2ac0a64d9f72b68c3effcb229fc3c357fd12c1c597b5353399273a5"
+            },
+            "base": {
+              "q": 62,
+              "raw": "acef4447f686a4d5732a9e4e50aeaa81d7ca76076d9b44968cf1f442a31bb1c3",
+              "normalized": "78bcb40bf2ac0a64d9f72b68c3effcb229fc3c357fd12c1c597b5353399273a5"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 84,
+            "base": 81
+          },
+          "states": {
+            "next": {
+              "q": 63,
+              "raw": "63ed82337d69e765044fbd4ab4d61869b30331a735f5b2b7ed323184a6f7aadf",
+              "normalized": "a0c8c6a0326d43723957317fd99d01970a96a07072a73782fcae81c906297970"
+            },
+            "base": {
+              "q": 63,
+              "raw": "63ed82337d69e765044fbd4ab4d61869b30331a735f5b2b7ed323184a6f7aadf",
+              "normalized": "a0c8c6a0326d43723957317fd99d01970a96a07072a73782fcae81c906297970"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 29,
+            "next": 34
+          },
+          "states": {
+            "base": {
+              "q": 64,
+              "raw": "cb20232c333c7556b2c89e093a50be4f6bc80e244daed855929b74929360742a",
+              "normalized": "a6c908a667964f8eedc71c5ca8bded27db3ac38efbe9af476fbe5b036efa8079"
+            },
+            "next": {
+              "q": 64,
+              "raw": "cb20232c333c7556b2c89e093a50be4f6bc80e244daed855929b74929360742a",
+              "normalized": "a6c908a667964f8eedc71c5ca8bded27db3ac38efbe9af476fbe5b036efa8079"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 24,
+            "next": 35
+          },
+          "states": {
+            "base": {
+              "q": 65,
+              "raw": "c406fb29b8f67decf37cb529f6ec8efebf90a860c2a3432fc49fa43b0fed54fe",
+              "normalized": "ab716eb7ef576c0ba1ec4b5b7c9fbb397b199e9a8730011dd0882fad1ebf776c"
+            },
+            "next": {
+              "q": 65,
+              "raw": "c406fb29b8f67decf37cb529f6ec8efebf90a860c2a3432fc49fa43b0fed54fe",
+              "normalized": "ab716eb7ef576c0ba1ec4b5b7c9fbb397b199e9a8730011dd0882fad1ebf776c"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 54,
+            "base": 31
+          },
+          "states": {
+            "next": {
+              "q": 66,
+              "raw": "e0ff8b77ceced9c1de49f6308dcbd3aad6df434396aa4cd91f89abeff388e580",
+              "normalized": "71994a8636ebaa61663ad31b4cb9040ca9d8a6974e3fa3b0f56e84f5144e810d"
+            },
+            "base": {
+              "q": 66,
+              "raw": "e0ff8b77ceced9c1de49f6308dcbd3aad6df434396aa4cd91f89abeff388e580",
+              "normalized": "71994a8636ebaa61663ad31b4cb9040ca9d8a6974e3fa3b0f56e84f5144e810d"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 47,
+            "base": 30
+          },
+          "states": {
+            "next": {
+              "q": 67,
+              "raw": "865efffbb6b9f6a22068088430f0f09075ebc29fa3b9802e8a2b675bc1ebb3db",
+              "normalized": "9eea82aef6ee35c86a3ba9b7cee02cf4194d92fbb17d1e9d466c0b196ef2831f"
+            },
+            "base": {
+              "q": 67,
+              "raw": "865efffbb6b9f6a22068088430f0f09075ebc29fa3b9802e8a2b675bc1ebb3db",
+              "normalized": "9eea82aef6ee35c86a3ba9b7cee02cf4194d92fbb17d1e9d466c0b196ef2831f"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 30,
+            "next": 50
+          },
+          "states": {
+            "base": {
+              "q": 68,
+              "raw": "0646778990104203ebd1b9b1f199d35997b8806ca668b28ec6ce60f61522dd68",
+              "normalized": "34c8bd8d533a125146b646a5f649a9c23fa61dd1dd0e13233603e02d417261b1"
+            },
+            "next": {
+              "q": 68,
+              "raw": "0646778990104203ebd1b9b1f199d35997b8806ca668b28ec6ce60f61522dd68",
+              "normalized": "34c8bd8d533a125146b646a5f649a9c23fa61dd1dd0e13233603e02d417261b1"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 35,
+            "next": 42
+          },
+          "states": {
+            "base": {
+              "q": 69,
+              "raw": "f10ccc30e9bbcb6e8823a359b6364b112025c4bf877b99255384bffd59229404",
+              "normalized": "3715d45a40aee8849bf7c25a5d61069a56db91cf1cd096c3079aeb5378aad7da"
+            },
+            "next": {
+              "q": 69,
+              "raw": "f10ccc30e9bbcb6e8823a359b6364b112025c4bf877b99255384bffd59229404",
+              "normalized": "3715d45a40aee8849bf7c25a5d61069a56db91cf1cd096c3079aeb5378aad7da"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 60,
+            "base": 42
+          },
+          "states": {
+            "next": {
+              "q": 70,
+              "raw": "f0d4aec5f8233df5e56baefbb52ab57774699e454ec48bd4e8de8dc8a8ca510f",
+              "normalized": "5f31490e0b7bab8e7fbc1c98813f300be7e0b443dac486357e1f4db31a78c2e0"
+            },
+            "base": {
+              "q": 70,
+              "raw": "f0d4aec5f8233df5e56baefbb52ab57774699e454ec48bd4e8de8dc8a8ca510f",
+              "normalized": "5f31490e0b7bab8e7fbc1c98813f300be7e0b443dac486357e1f4db31a78c2e0"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 104,
+            "base": 89
+          },
+          "states": {
+            "next": {
+              "q": 71,
+              "raw": "75544d778430e4ac5764c87b587f14a44c2e50b0b2c32d8601eb7663897ab06d",
+              "normalized": "a6f3209c7bc04eee967fc8ec5da1a2ccb6471ea5fbf36e034a19e28c4741d515"
+            },
+            "base": {
+              "q": 71,
+              "raw": "75544d778430e4ac5764c87b587f14a44c2e50b0b2c32d8601eb7663897ab06d",
+              "normalized": "a6f3209c7bc04eee967fc8ec5da1a2ccb6471ea5fbf36e034a19e28c4741d515"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 54,
+            "next": 45
+          },
+          "states": {
+            "base": {
+              "q": 72,
+              "raw": "0af364297ec25e02b58cda91b6930332c94cf75abcf6f1d3225ed1ff4640659a",
+              "normalized": "3cd8163fcfb0c819647292c93290751d2833d67c5e6c7724c4a80e8220c50b8b"
+            },
+            "next": {
+              "q": 72,
+              "raw": "0af364297ec25e02b58cda91b6930332c94cf75abcf6f1d3225ed1ff4640659a",
+              "normalized": "3cd8163fcfb0c819647292c93290751d2833d67c5e6c7724c4a80e8220c50b8b"
+            }
+          }
+        }
+      ],
+      "votes": [
+        {
+          "q": 40,
+          "votes": 895,
+          "expl": 895,
+          "terms": [
+            "author",
+            "beliefs",
+            "commit",
+            "cosponsor",
+            "cosponsors",
+            "faction",
+            "fiscal",
+            "group:cha",
+            "group:hos",
+            "group:lab",
+            "group:rea",
+            "group:sen",
+            "group:tea",
+            "group:ten",
+            "group:tpa",
+            "grudge",
+            "hearing",
+            "ideo",
+            "issue",
+            "noise",
+            "pressure",
+            "sponsor"
+          ],
+          "times": {
+            "base": [
+              5,
+              6,
+              5,
+              8,
+              6,
+              5,
+              9,
+              6,
+              5,
+              5
+            ],
+            "next": [
+              5,
+              5,
+              5,
+              5,
+              6,
+              5,
+              5,
+              5,
+              4,
+              4
+            ]
+          },
+          "sampled": 895,
+          "guard": -36686.52869389635
+        },
+        {
+          "q": 72,
+          "votes": 802,
+          "expl": 802,
+          "terms": [
+            "author",
+            "beliefs",
+            "commit",
+            "cosponsors",
+            "faction",
+            "fiscal",
+            "group:cha",
+            "group:hos",
+            "group:lab",
+            "group:rea",
+            "group:sen",
+            "group:tea",
+            "group:ten",
+            "group:tpa",
+            "hearing",
+            "ideo",
+            "issue",
+            "noise",
+            "pressure",
+            "sponsor"
+          ],
+          "times": {
+            "base": [
+              6,
+              5,
+              5,
+              8,
+              5,
+              5,
+              4,
+              4,
+              4,
+              4
+            ],
+            "next": [
+              5,
+              4,
+              7,
+              7,
+              4,
+              4,
+              5,
+              4,
+              4,
+              3
+            ]
+          },
+          "sampled": 802,
+          "guard": -25598.515006248246
+        }
+      ],
+      "ui": [
+        {
+          "tab": "Office",
+          "htmlEqual": true,
+          "barEqual": true,
+          "dom": [
+            "33edc80ec74efd708e3dcd18325963a931ceee8f758a5e2b6fae8f4c54ca964b",
+            "33edc80ec74efd708e3dcd18325963a931ceee8f758a5e2b6fae8f4c54ca964b"
+          ]
+        },
+        {
+          "tab": "Chamber",
+          "htmlEqual": true,
+          "barEqual": true,
+          "dom": [
+            "33edc80ec74efd708e3dcd18325963a931ceee8f758a5e2b6fae8f4c54ca964b",
+            "33edc80ec74efd708e3dcd18325963a931ceee8f758a5e2b6fae8f4c54ca964b"
+          ]
+        },
+        {
+          "tab": "People",
+          "htmlEqual": true,
+          "barEqual": true,
+          "dom": [
+            "cc99db776216fc38f9b1936467067a224b5ea268599f28a79c874b53dbef55b1",
+            "cc99db776216fc38f9b1936467067a224b5ea268599f28a79c874b53dbef55b1"
+          ]
+        },
+        {
+          "tab": "Draft",
+          "htmlEqual": true,
+          "barEqual": true,
+          "dom": [
+            "14271e7b1414f8de5010ee793c973771c5dcffcec3bba2b9b40636cd0e0e7597",
+            "14271e7b1414f8de5010ee793c973771c5dcffcec3bba2b9b40636cd0e0e7597"
+          ]
+        }
+      ],
+      "heap": {
+        "base": 16604144,
+        "next": 16612816
+      },
+      "start": {
+        "base": {
+          "q": 40,
+          "raw": "a8fa3bd9d6a1a31cd5f2e3038f406b0a0f1df088d1d0edb06324cb32a505cc94",
+          "normalized": "fea9d0ab5834dc0914ef4d1c89cbc979c768f530ace79a527774d9e9c7cbd0f5"
+        },
+        "next": {
+          "q": 40,
+          "raw": "c6302d9b1b5c9fe895c8ef5320904efa432220e0bf5ac8bbd2ef6d785067e078",
+          "normalized": "fea9d0ab5834dc0914ef4d1c89cbc979c768f530ace79a527774d9e9c7cbd0f5"
+        }
+      },
+      "timing": {
+        "base": {
+          "n": 32,
+          "median": 41.5,
+          "p95": 94,
+          "mean": 49.15625
+        },
+        "next": {
+          "n": 32,
+          "median": 46,
+          "p95": 102,
+          "mean": 50.53125
+        }
+      },
+      "voteTiming": {
+        "base": {
+          "n": 20,
+          "median": 5,
+          "p95": 8,
+          "mean": 5.5
+        },
+        "next": {
+          "n": 20,
+          "median": 5,
+          "p95": 7,
+          "mean": 4.8
+        }
+      }
+    },
+    {
+      "st": "NY",
+      "seed": 91,
+      "warm": 100,
+      "pt": "D",
+      "ticks": [
+        {
+          "times": {
+            "base": 246,
+            "next": 50
+          },
+          "states": {
+            "base": {
+              "q": 101,
+              "raw": "5581c78954516a34c077e590f53137060b6a01ab58b5ac11953119f471cbe78b",
+              "normalized": "d0e61a242153a40b64738d0052e519e483b9c87208f6783d2f2029abb04b0141"
+            },
+            "next": {
+              "q": 101,
+              "raw": "f997f896503d539feeaf31e2e68f8072a6603e5dffcc16411c79e64f51844486",
+              "normalized": "d0e61a242153a40b64738d0052e519e483b9c87208f6783d2f2029abb04b0141"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 36,
+            "base": 39
+          },
+          "states": {
+            "next": {
+              "q": 102,
+              "raw": "854424250f5ce4c09db2095db31c3462e842b036dfbd60920a06628d535a8e89",
+              "normalized": "788a857a50c5fe3a8becea27dd3e3a87e073006930d171448dc07d51777f75d6"
+            },
+            "base": {
+              "q": 102,
+              "raw": "9f93d94e219287193750d6c5646af9442e12284ee6cdebd28ba29ac9cad88978",
+              "normalized": "788a857a50c5fe3a8becea27dd3e3a87e073006930d171448dc07d51777f75d6"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 83,
+            "base": 88
+          },
+          "states": {
+            "next": {
+              "q": 103,
+              "raw": "cddbadce4b4c2da54898563cb6eb7f13762f3b2d0e498f2874ac9813e69631f1",
+              "normalized": "00d29de7e6a02d1ca06e1f343848de2ea6bc49cbc7a2a895e3238bc595ca553c"
+            },
+            "base": {
+              "q": 103,
+              "raw": "cddbadce4b4c2da54898563cb6eb7f13762f3b2d0e498f2874ac9813e69631f1",
+              "normalized": "00d29de7e6a02d1ca06e1f343848de2ea6bc49cbc7a2a895e3238bc595ca553c"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 45,
+            "next": 35
+          },
+          "states": {
+            "base": {
+              "q": 104,
+              "raw": "ab556424f8f4bb9c7372ddf2bcc1770e8d610090074c00b6ab8c05cd6c2b1779",
+              "normalized": "395918546f8a4c232e2083e8da88b87756fe815dbd82b5070850d500122dc235"
+            },
+            "next": {
+              "q": 104,
+              "raw": "ab556424f8f4bb9c7372ddf2bcc1770e8d610090074c00b6ab8c05cd6c2b1779",
+              "normalized": "395918546f8a4c232e2083e8da88b87756fe815dbd82b5070850d500122dc235"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 40,
+            "next": 33
+          },
+          "states": {
+            "base": {
+              "q": 105,
+              "raw": "d32c32d12ebb2e571e6b44b3dfe34e4219f1cbd1e553e7b2a46265a092fd4357",
+              "normalized": "1410c82f468f511df323ef6dbaeda46233c3d6a59aae869ec648557d97938159"
+            },
+            "next": {
+              "q": 105,
+              "raw": "d32c32d12ebb2e571e6b44b3dfe34e4219f1cbd1e553e7b2a46265a092fd4357",
+              "normalized": "1410c82f468f511df323ef6dbaeda46233c3d6a59aae869ec648557d97938159"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 46,
+            "base": 47
+          },
+          "states": {
+            "next": {
+              "q": 106,
+              "raw": "6215959be2566bba172c4e0dd874f79725af2c62c248a4b49328c06657068376",
+              "normalized": "536bf1163e3f0d42d3f6e8315a886967418fea030d28d863617dee5d0590bb2c"
+            },
+            "base": {
+              "q": 106,
+              "raw": "6215959be2566bba172c4e0dd874f79725af2c62c248a4b49328c06657068376",
+              "normalized": "536bf1163e3f0d42d3f6e8315a886967418fea030d28d863617dee5d0590bb2c"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 24,
+            "base": 28
+          },
+          "states": {
+            "next": {
+              "q": 107,
+              "raw": "8dd5e9245eb6fd27a6bc6302db6af5a08616f3920a44db01b6198ad4f404a226",
+              "normalized": "6b310de0d0faddd96975432e6c5cf2b3661a0da8def3f60fd94e9dcd34c901b4"
+            },
+            "base": {
+              "q": 107,
+              "raw": "8dd5e9245eb6fd27a6bc6302db6af5a08616f3920a44db01b6198ad4f404a226",
+              "normalized": "6b310de0d0faddd96975432e6c5cf2b3661a0da8def3f60fd94e9dcd34c901b4"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 26,
+            "next": 33
+          },
+          "states": {
+            "base": {
+              "q": 108,
+              "raw": "96d04eb49f89e80de4c4a6cdd2a7e1caea4b951c036ccfd11e8c59335eb55ada",
+              "normalized": "1dd70170e98a46525f47b5d0ef143a2b539d01f2354f02f612d1e1ce0f6e2a27"
+            },
+            "next": {
+              "q": 108,
+              "raw": "96d04eb49f89e80de4c4a6cdd2a7e1caea4b951c036ccfd11e8c59335eb55ada",
+              "normalized": "1dd70170e98a46525f47b5d0ef143a2b539d01f2354f02f612d1e1ce0f6e2a27"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 39,
+            "next": 44
+          },
+          "states": {
+            "base": {
+              "q": 109,
+              "raw": "72c715a6375bdbe15e37321b498d7d2a298cb67b26e2e0432a4d9340ea3b03ef",
+              "normalized": "e0478bb1db9af42414d26d4b1e700ebece86c5ba3b898cd706d13360191bd564"
+            },
+            "next": {
+              "q": 109,
+              "raw": "72c715a6375bdbe15e37321b498d7d2a298cb67b26e2e0432a4d9340ea3b03ef",
+              "normalized": "e0478bb1db9af42414d26d4b1e700ebece86c5ba3b898cd706d13360191bd564"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 31,
+            "base": 128
+          },
+          "states": {
+            "next": {
+              "q": 110,
+              "raw": "d1ef2b51fe36fe8a5043a81a6de9eb25ae0fcd9fe5df9561c6cf6d37980ecc95",
+              "normalized": "b290ca190521c06a267ffa114b20a4ff842d3185b01cde2dcaaf493a18e9de36"
+            },
+            "base": {
+              "q": 110,
+              "raw": "d1ef2b51fe36fe8a5043a81a6de9eb25ae0fcd9fe5df9561c6cf6d37980ecc95",
+              "normalized": "b290ca190521c06a267ffa114b20a4ff842d3185b01cde2dcaaf493a18e9de36"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 59,
+            "base": 70
+          },
+          "states": {
+            "next": {
+              "q": 111,
+              "raw": "8068eb285a4ab0a65c1c04838a279cd110a1c78a0233f2349a5abe4e3746fac0",
+              "normalized": "193be6ed9b4441203ece856a9ef33dd7fc4034e3bf6bde7face35cb68e979f6b"
+            },
+            "base": {
+              "q": 111,
+              "raw": "8068eb285a4ab0a65c1c04838a279cd110a1c78a0233f2349a5abe4e3746fac0",
+              "normalized": "193be6ed9b4441203ece856a9ef33dd7fc4034e3bf6bde7face35cb68e979f6b"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 36,
+            "next": 42
+          },
+          "states": {
+            "base": {
+              "q": 112,
+              "raw": "c855984ead51a16fe609713f6418362a061ca7b17e9a75565a44febc1f3d095e",
+              "normalized": "df2da684be22d483d33bb3a52f0ec4918d520935f2cf1366b127d4a6329305fc"
+            },
+            "next": {
+              "q": 112,
+              "raw": "c855984ead51a16fe609713f6418362a061ca7b17e9a75565a44febc1f3d095e",
+              "normalized": "df2da684be22d483d33bb3a52f0ec4918d520935f2cf1366b127d4a6329305fc"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 43,
+            "next": 38
+          },
+          "states": {
+            "base": {
+              "q": 113,
+              "raw": "b57f62e76105b298839455a326a78b93ca940792c3b7b865f0a76170d9bbc53d",
+              "normalized": "581ae850acd954fc0b7e85fc264da3c0e79aa570e577dfa5f17a777213f6d26c"
+            },
+            "next": {
+              "q": 113,
+              "raw": "b57f62e76105b298839455a326a78b93ca940792c3b7b865f0a76170d9bbc53d",
+              "normalized": "581ae850acd954fc0b7e85fc264da3c0e79aa570e577dfa5f17a777213f6d26c"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 24,
+            "base": 29
+          },
+          "states": {
+            "next": {
+              "q": 114,
+              "raw": "5a7e43860a3e5913d03b625f51c71e3b44254ce8d77f48b5b1e29d7cd9b457c9",
+              "normalized": "e0fd92d83cf1df5b59aae84d4ad3062144d6cec32ec4fba777f9e2008a5cce67"
+            },
+            "base": {
+              "q": 114,
+              "raw": "5a7e43860a3e5913d03b625f51c71e3b44254ce8d77f48b5b1e29d7cd9b457c9",
+              "normalized": "e0fd92d83cf1df5b59aae84d4ad3062144d6cec32ec4fba777f9e2008a5cce67"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 37,
+            "base": 41
+          },
+          "states": {
+            "next": {
+              "q": 115,
+              "raw": "f7d1ddd4d256f224052af06ef7b64e73c01ec02cdf026f091e858a0b71795fb1",
+              "normalized": "d8dfa99037403e19f7731e086109358fc4109a418e8dfdf215ecd880b669f499"
+            },
+            "base": {
+              "q": 115,
+              "raw": "f7d1ddd4d256f224052af06ef7b64e73c01ec02cdf026f091e858a0b71795fb1",
+              "normalized": "d8dfa99037403e19f7731e086109358fc4109a418e8dfdf215ecd880b669f499"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 35,
+            "next": 38
+          },
+          "states": {
+            "base": {
+              "q": 116,
+              "raw": "fafba0f143c8c84b9493648642fcae711e6ea58270350b8a4713b76a809fbc46",
+              "normalized": "a1f6cf39f104530b516f4d75bb858900770419cff3686dd8d3a518f243d210c8"
+            },
+            "next": {
+              "q": 116,
+              "raw": "fafba0f143c8c84b9493648642fcae711e6ea58270350b8a4713b76a809fbc46",
+              "normalized": "a1f6cf39f104530b516f4d75bb858900770419cff3686dd8d3a518f243d210c8"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 34,
+            "next": 34
+          },
+          "states": {
+            "base": {
+              "q": 117,
+              "raw": "0918ced7b1b1e68d0fae709e78f19e3a5322b5773606cbc3634a3ca16890a589",
+              "normalized": "7e201cd9160e43499005dd64f1fb61af8dc3684c4e5b4453695b291a5be359ef"
+            },
+            "next": {
+              "q": 117,
+              "raw": "0918ced7b1b1e68d0fae709e78f19e3a5322b5773606cbc3634a3ca16890a589",
+              "normalized": "7e201cd9160e43499005dd64f1fb61af8dc3684c4e5b4453695b291a5be359ef"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 41,
+            "base": 35
+          },
+          "states": {
+            "next": {
+              "q": 118,
+              "raw": "6a3dd797ddb6d7c24c0485c81dda619e329603a909d98774f96cebe3d06fe7a7",
+              "normalized": "cdf2967160db5cf7bfa92d4239b6a0e3ba591fbfcb1294cad2820f7750314e9e"
+            },
+            "base": {
+              "q": 118,
+              "raw": "6a3dd797ddb6d7c24c0485c81dda619e329603a909d98774f96cebe3d06fe7a7",
+              "normalized": "cdf2967160db5cf7bfa92d4239b6a0e3ba591fbfcb1294cad2820f7750314e9e"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 102,
+            "base": 93
+          },
+          "states": {
+            "next": {
+              "q": 119,
+              "raw": "edb4ced829d92a8f9500b23c31a9b4cdff07ff48006e178790414aaeca77c6c4",
+              "normalized": "b8c6f17b7e258964a98893fdd2e157f9836c47e73d8a933f6bb2b774b8830a40"
+            },
+            "base": {
+              "q": 119,
+              "raw": "edb4ced829d92a8f9500b23c31a9b4cdff07ff48006e178790414aaeca77c6c4",
+              "normalized": "b8c6f17b7e258964a98893fdd2e157f9836c47e73d8a933f6bb2b774b8830a40"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 32,
+            "next": 36
+          },
+          "states": {
+            "base": {
+              "q": 120,
+              "raw": "7024e3a040cdf4733e439249fba6669bd44d903e09779e056ef6e62b71b89044",
+              "normalized": "1ad0a4d21801dd73d57e40512402d195e3be9a10ca06ce70fd22d15e6e57ec8a"
+            },
+            "next": {
+              "q": 120,
+              "raw": "7024e3a040cdf4733e439249fba6669bd44d903e09779e056ef6e62b71b89044",
+              "normalized": "1ad0a4d21801dd73d57e40512402d195e3be9a10ca06ce70fd22d15e6e57ec8a"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 31,
+            "next": 28
+          },
+          "states": {
+            "base": {
+              "q": 121,
+              "raw": "6f3447ddc9c381df39889989bbad4ef4d2da8480b13783284992c3888a49002d",
+              "normalized": "81bbdd8a1192196d721e22844aaede2fcbb2742f602c7980dcd9736a537675c3"
+            },
+            "next": {
+              "q": 121,
+              "raw": "6f3447ddc9c381df39889989bbad4ef4d2da8480b13783284992c3888a49002d",
+              "normalized": "81bbdd8a1192196d721e22844aaede2fcbb2742f602c7980dcd9736a537675c3"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 39,
+            "base": 36
+          },
+          "states": {
+            "next": {
+              "q": 122,
+              "raw": "a8c30875a71aaeccfc84cf971c62d2db40967966eac14fa625c2f1c2df863abf",
+              "normalized": "6894b6158e2076d43cd32bd076453329f0d1ce8c229baad9f6157c82cfcf0d3f"
+            },
+            "base": {
+              "q": 122,
+              "raw": "a8c30875a71aaeccfc84cf971c62d2db40967966eac14fa625c2f1c2df863abf",
+              "normalized": "6894b6158e2076d43cd32bd076453329f0d1ce8c229baad9f6157c82cfcf0d3f"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 29,
+            "base": 29
+          },
+          "states": {
+            "next": {
+              "q": 123,
+              "raw": "fca07f5f50bbe491760a239fc015812e45343e6d620708c490d6e6f96d80406a",
+              "normalized": "5a8819d11e0efb14c5eb9c65ded7df536e8c71024d1e8fe458a3d3dee6af531b"
+            },
+            "base": {
+              "q": 123,
+              "raw": "fca07f5f50bbe491760a239fc015812e45343e6d620708c490d6e6f96d80406a",
+              "normalized": "5a8819d11e0efb14c5eb9c65ded7df536e8c71024d1e8fe458a3d3dee6af531b"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 25,
+            "next": 32
+          },
+          "states": {
+            "base": {
+              "q": 124,
+              "raw": "3a5e019c917fe6154897e7820ad45db33b232413656811bbcc88989ad5d32203",
+              "normalized": "16c563ebd69af87c186ebdbdc4d8e27eac4901a6e5804caa6d70cbd2e8aa3426"
+            },
+            "next": {
+              "q": 124,
+              "raw": "3a5e019c917fe6154897e7820ad45db33b232413656811bbcc88989ad5d32203",
+              "normalized": "16c563ebd69af87c186ebdbdc4d8e27eac4901a6e5804caa6d70cbd2e8aa3426"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 38,
+            "next": 31
+          },
+          "states": {
+            "base": {
+              "q": 125,
+              "raw": "22998af33cf08569df42c6d3811e411b23fb60e7591a09c2487c2a5bde53088c",
+              "normalized": "6e37c7e4deb1ad809b74a2d1c9fd1f45632957f7d9795a52f6bdf74e87465056"
+            },
+            "next": {
+              "q": 125,
+              "raw": "22998af33cf08569df42c6d3811e411b23fb60e7591a09c2487c2a5bde53088c",
+              "normalized": "6e37c7e4deb1ad809b74a2d1c9fd1f45632957f7d9795a52f6bdf74e87465056"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 22,
+            "base": 22
+          },
+          "states": {
+            "next": {
+              "q": 126,
+              "raw": "e7f3cbb1e75547b27fa953c545200a491632c6c58793b1385579424e8705c744",
+              "normalized": "56470e511b7bb30f0d9602a47e630efe2535a6e63ff7a37ab4bb18c24ed75c0b"
+            },
+            "base": {
+              "q": 126,
+              "raw": "e7f3cbb1e75547b27fa953c545200a491632c6c58793b1385579424e8705c744",
+              "normalized": "56470e511b7bb30f0d9602a47e630efe2535a6e63ff7a37ab4bb18c24ed75c0b"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 79,
+            "base": 72
+          },
+          "states": {
+            "next": {
+              "q": 127,
+              "raw": "3ccf342083f1f1459494e7de75576c822087b623e3b96e970994bd1fe9a774e2",
+              "normalized": "cff420348e24e6444ee20b1ee3770f6e4fc1a776853a14d676af129e4b2c9567"
+            },
+            "base": {
+              "q": 127,
+              "raw": "3ccf342083f1f1459494e7de75576c822087b623e3b96e970994bd1fe9a774e2",
+              "normalized": "cff420348e24e6444ee20b1ee3770f6e4fc1a776853a14d676af129e4b2c9567"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 24,
+            "next": 30
+          },
+          "states": {
+            "base": {
+              "q": 128,
+              "raw": "fe11a48e0e078d1ca42cabd3b5967c3d975f51ad8306b296c636c2d26dd7230f",
+              "normalized": "d657ae8f31ce47a1fe86d7400aa2e0ca633db73cea39c07965098d1fb3bf754e"
+            },
+            "next": {
+              "q": 128,
+              "raw": "fe11a48e0e078d1ca42cabd3b5967c3d975f51ad8306b296c636c2d26dd7230f",
+              "normalized": "d657ae8f31ce47a1fe86d7400aa2e0ca633db73cea39c07965098d1fb3bf754e"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 21,
+            "next": 26
+          },
+          "states": {
+            "base": {
+              "q": 129,
+              "raw": "f96667746e47f396f5e2cc9f3cd4331bc4ac8ede9d6c2d7770e7641a8f23a0f8",
+              "normalized": "9ea8e6f494c1244c89b20759c369273e3b1a1bd5894a2b047df9118c90730e66"
+            },
+            "next": {
+              "q": 129,
+              "raw": "f96667746e47f396f5e2cc9f3cd4331bc4ac8ede9d6c2d7770e7641a8f23a0f8",
+              "normalized": "9ea8e6f494c1244c89b20759c369273e3b1a1bd5894a2b047df9118c90730e66"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 27,
+            "base": 40
+          },
+          "states": {
+            "next": {
+              "q": 130,
+              "raw": "9531477773cc94c155413699aff37f55d09ef127540e87a0abb92b0f96272e27",
+              "normalized": "8704ab1009df39d4cee56f35e447afe737c352fd1ee0fe2a8c41badb3b31e74b"
+            },
+            "base": {
+              "q": 130,
+              "raw": "9531477773cc94c155413699aff37f55d09ef127540e87a0abb92b0f96272e27",
+              "normalized": "8704ab1009df39d4cee56f35e447afe737c352fd1ee0fe2a8c41badb3b31e74b"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 30,
+            "base": 39
+          },
+          "states": {
+            "next": {
+              "q": 131,
+              "raw": "0604a82caa92e194c2691ed9fbe7304c144581eec6e493d01b8be278c0cb28e9",
+              "normalized": "821c576b34d6fbb985d220cb57c4659fa661ea87b958718eadebb8420b51fb06"
+            },
+            "base": {
+              "q": 131,
+              "raw": "0604a82caa92e194c2691ed9fbe7304c144581eec6e493d01b8be278c0cb28e9",
+              "normalized": "821c576b34d6fbb985d220cb57c4659fa661ea87b958718eadebb8420b51fb06"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 30,
+            "next": 32
+          },
+          "states": {
+            "base": {
+              "q": 132,
+              "raw": "b9e70c6f51c594c5ed01d54b9b8dfdbf94c60ddb33de264319f098f4140aaf8e",
+              "normalized": "8d4a8ecf1e0e304f01143dd321181a2be949c2e8fe7f6b2dd4c76d294922e5ee"
+            },
+            "next": {
+              "q": 132,
+              "raw": "b9e70c6f51c594c5ed01d54b9b8dfdbf94c60ddb33de264319f098f4140aaf8e",
+              "normalized": "8d4a8ecf1e0e304f01143dd321181a2be949c2e8fe7f6b2dd4c76d294922e5ee"
+            }
+          }
+        }
+      ],
+      "votes": [
+        {
+          "q": 100,
+          "votes": 338,
+          "expl": 338,
+          "terms": [
+            "author",
+            "beliefs",
+            "commit",
+            "cosponsor",
+            "cosponsors",
+            "faction",
+            "fiscal",
+            "group:cha",
+            "group:hos",
+            "group:lab",
+            "group:rea",
+            "group:sen",
+            "group:tea",
+            "group:ten",
+            "group:tpa",
+            "grudge",
+            "hearing",
+            "ideo",
+            "issue",
+            "noise",
+            "pressure",
+            "sponsor"
+          ],
+          "times": {
+            "base": [
+              4,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              3,
+              1,
+              2
+            ],
+            "next": [
+              4,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ]
+          },
+          "sampled": 338,
+          "guard": 11302.50705281333
+        },
+        {
+          "q": 132,
+          "votes": 63,
+          "expl": 63,
+          "terms": [
+            "beliefs",
+            "commit",
+            "cosponsor",
+            "cosponsors",
+            "faction",
+            "fiscal",
+            "group:rea",
+            "group:ten",
+            "hearing",
+            "ideo",
+            "issue",
+            "noise",
+            "sponsor"
+          ],
+          "times": {
+            "base": [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              1,
+              1,
+              1
+            ],
+            "next": [
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "sampled": 63,
+          "guard": 9472.395457140005
+        }
+      ],
+      "ui": [
+        {
+          "tab": "Office",
+          "htmlEqual": true,
+          "barEqual": true,
+          "dom": [
+            "60b9f12785b0deb81994d4f8f82ff634a38bd11096a41a6c81fe4435f9e48842",
+            "60b9f12785b0deb81994d4f8f82ff634a38bd11096a41a6c81fe4435f9e48842"
+          ]
+        },
+        {
+          "tab": "Chamber",
+          "htmlEqual": true,
+          "barEqual": true,
+          "dom": [
+            "60b9f12785b0deb81994d4f8f82ff634a38bd11096a41a6c81fe4435f9e48842",
+            "60b9f12785b0deb81994d4f8f82ff634a38bd11096a41a6c81fe4435f9e48842"
+          ]
+        },
+        {
+          "tab": "People",
+          "htmlEqual": false,
+          "barEqual": true,
+          "dom": [
+            "edf484dd7ade021b8e825cee369991bb3cd0e72eec80cfa84e966be68742ea90",
+            "1905f068b01b027ecff2f88921c4d9d4d523ba89c92ef4e4003c332c5fbadd3b"
+          ]
+        },
+        {
+          "tab": "Draft",
+          "htmlEqual": true,
+          "barEqual": true,
+          "dom": [
+            "7c7212a0ba0d5ce73f4680144e158008d42045b4dfe597e38c1b7d1832f415a5",
+            "7c7212a0ba0d5ce73f4680144e158008d42045b4dfe597e38c1b7d1832f415a5"
+          ]
+        }
+      ],
+      "heap": {
+        "base": 20598736,
+        "next": 20659412
+      },
+      "start": {
+        "base": {
+          "q": 100,
+          "raw": "c6aea45a5064f8ed2b66f98698e1e5cdc74fd5374b6556ee8560b2de52e17983",
+          "normalized": "20304b2fe2ffe4329378256c028004f077e884206e786479f89470c1087e7343"
+        },
+        "next": {
+          "q": 100,
+          "raw": "b88957d1744c2945056c3d597476cfaa966da9f35116c0707d89cab892d7160b",
+          "normalized": "20304b2fe2ffe4329378256c028004f077e884206e786479f89470c1087e7343"
+        }
+      },
+      "timing": {
+        "base": {
+          "n": 32,
+          "median": 37,
+          "p95": 128,
+          "mean": 49.40625
+        },
+        "next": {
+          "n": 32,
+          "median": 34.5,
+          "p95": 83,
+          "mean": 39.71875
+        }
+      },
+      "voteTiming": {
+        "base": {
+          "n": 20,
+          "median": 1,
+          "p95": 3,
+          "mean": 1.45
+        },
+        "next": {
+          "n": 20,
+          "median": 1.5,
+          "p95": 2,
+          "mean": 1.35
+        }
+      }
+    },
+    {
+      "st": "CA",
+      "seed": 81,
+      "warm": 12,
+      "pt": "R",
+      "ticks": [
+        {
+          "times": {
+            "base": 43,
+            "next": 45
+          },
+          "states": {
+            "base": {
+              "q": 13,
+              "raw": "1c2b7cba6170d72a67babdadc2a264a93acc9a3a8468ff9d7d64f10a3eb8232c",
+              "normalized": "2798e45b437c52aa51917d03bc009ecc2ca7ab8ed305239c99c48b453ba7d7e4"
+            },
+            "next": {
+              "q": 13,
+              "raw": "347a2df8ceeeb40b20f490ea7c097fbb176dfc73d51c533e2171f303c3813d5d",
+              "normalized": "2798e45b437c52aa51917d03bc009ecc2ca7ab8ed305239c99c48b453ba7d7e4"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 51,
+            "base": 64
+          },
+          "states": {
+            "next": {
+              "q": 14,
+              "raw": "02696773bd13f852cb14c46b302d2820ec032783aea19383f60f92ea7a95b2e8",
+              "normalized": "9667593015eab020c1655e393e638202b50bab16ab45ebb960051c5500ec29c0"
+            },
+            "base": {
+              "q": 14,
+              "raw": "0326e4c9b1b89b578f58ba7135987401b6707fcab1d9aa58636d0ebb00dc4331",
+              "normalized": "9667593015eab020c1655e393e638202b50bab16ab45ebb960051c5500ec29c0"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 142,
+            "base": 51
+          },
+          "states": {
+            "next": {
+              "q": 15,
+              "raw": "7ea6c7ad15805ec694437de17a3e6cc5550adf43199b32906ac36c4f9cb0bca2",
+              "normalized": "bf274492a3d84c37f917f51f379976165fc9b0c36a3ac5f60282ade88ae63e56"
+            },
+            "base": {
+              "q": 15,
+              "raw": "7ea6c7ad15805ec694437de17a3e6cc5550adf43199b32906ac36c4f9cb0bca2",
+              "normalized": "bf274492a3d84c37f917f51f379976165fc9b0c36a3ac5f60282ade88ae63e56"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 35,
+            "next": 34
+          },
+          "states": {
+            "base": {
+              "q": 16,
+              "raw": "30a650f3f20aa937e819b9bd1febee7abde9866d9563387d43aad2b83748811b",
+              "normalized": "809e5dda7469ef1e888f07231aa0433144a2d8bab7cdc7fd59f12143feea8729"
+            },
+            "next": {
+              "q": 16,
+              "raw": "30a650f3f20aa937e819b9bd1febee7abde9866d9563387d43aad2b83748811b",
+              "normalized": "809e5dda7469ef1e888f07231aa0433144a2d8bab7cdc7fd59f12143feea8729"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 44,
+            "next": 49
+          },
+          "states": {
+            "base": {
+              "q": 17,
+              "raw": "0aaf396698e839950ab73d85a3033fbd22fa91a9b62bd4f656ac114922282c13",
+              "normalized": "e7bec8611e92796402af0634d910b687470f735912491da4349095d00b7300ec"
+            },
+            "next": {
+              "q": 17,
+              "raw": "0aaf396698e839950ab73d85a3033fbd22fa91a9b62bd4f656ac114922282c13",
+              "normalized": "e7bec8611e92796402af0634d910b687470f735912491da4349095d00b7300ec"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 32,
+            "base": 31
+          },
+          "states": {
+            "next": {
+              "q": 18,
+              "raw": "e78ca0fa8579dfae6d02128d8b8b99685f4b278f65308ee61a952bbe3f40e4ca",
+              "normalized": "4ec7899771e95482afdebe67c926aeb14d1d4e26fc60871d1102cb53ac3d5c66"
+            },
+            "base": {
+              "q": 18,
+              "raw": "e78ca0fa8579dfae6d02128d8b8b99685f4b278f65308ee61a952bbe3f40e4ca",
+              "normalized": "4ec7899771e95482afdebe67c926aeb14d1d4e26fc60871d1102cb53ac3d5c66"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 44,
+            "base": 45
+          },
+          "states": {
+            "next": {
+              "q": 19,
+              "raw": "8605e83010c3e0c9147696c39490bd8c71d4540b0faf3a91681063df438e1e96",
+              "normalized": "b76473132d5d1eae18546d0cdd532c26451419f88516aecee76381874f5ea8ab"
+            },
+            "base": {
+              "q": 19,
+              "raw": "8605e83010c3e0c9147696c39490bd8c71d4540b0faf3a91681063df438e1e96",
+              "normalized": "b76473132d5d1eae18546d0cdd532c26451419f88516aecee76381874f5ea8ab"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 35,
+            "next": 44
+          },
+          "states": {
+            "base": {
+              "q": 20,
+              "raw": "d30c703a0e74746f695ef3ce0397b398824dd65d33141b694bf5cd07dc1fc798",
+              "normalized": "1908114210f9ecfe88a86c6c3213b0173c6903cd3e62966616504202f7da393b"
+            },
+            "next": {
+              "q": 20,
+              "raw": "d30c703a0e74746f695ef3ce0397b398824dd65d33141b694bf5cd07dc1fc798",
+              "normalized": "1908114210f9ecfe88a86c6c3213b0173c6903cd3e62966616504202f7da393b"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 37,
+            "next": 68
+          },
+          "states": {
+            "base": {
+              "q": 21,
+              "raw": "f584b47f8ca3122038ee794c2b35ed40c8fd7063d82ffdaa97d3c3d61fe6d755",
+              "normalized": "139418c02d90c847a6ebc08a6365d1bcdeb0f1c1f70f4c2d16d3de7c64b531a2"
+            },
+            "next": {
+              "q": 21,
+              "raw": "f584b47f8ca3122038ee794c2b35ed40c8fd7063d82ffdaa97d3c3d61fe6d755",
+              "normalized": "139418c02d90c847a6ebc08a6365d1bcdeb0f1c1f70f4c2d16d3de7c64b531a2"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 46,
+            "base": 44
+          },
+          "states": {
+            "next": {
+              "q": 22,
+              "raw": "e8b4e6c2f07bd31d22bb265909f1d5d32ffb869abc2069e8751c9cdc442ab4cd",
+              "normalized": "06597777cbb9f4ca753fa4187db9cc2803b2554e4be7ea9ef64ac710316b955a"
+            },
+            "base": {
+              "q": 22,
+              "raw": "e8b4e6c2f07bd31d22bb265909f1d5d32ffb869abc2069e8751c9cdc442ab4cd",
+              "normalized": "06597777cbb9f4ca753fa4187db9cc2803b2554e4be7ea9ef64ac710316b955a"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 366,
+            "base": 76
+          },
+          "states": {
+            "next": {
+              "q": 23,
+              "raw": "dcffa52e344f7a7192b0f41c9125157ae68ee256568f2bc7535ff4323a213e26",
+              "normalized": "0afaf1cfe3bc457096ef71b15462cbc17a6de4f7fa3619335fc8bd06e6e079a5"
+            },
+            "base": {
+              "q": 23,
+              "raw": "dcffa52e344f7a7192b0f41c9125157ae68ee256568f2bc7535ff4323a213e26",
+              "normalized": "0afaf1cfe3bc457096ef71b15462cbc17a6de4f7fa3619335fc8bd06e6e079a5"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 47,
+            "next": 62
+          },
+          "states": {
+            "base": {
+              "q": 24,
+              "raw": "7f9eb8eda7b714080048563f07996408abde3bd41a8de7831a58728b92212d42",
+              "normalized": "e18455b612af2b8ba5bba38d0d808628694884bafd0d2145ef1ecbe20332b5a2"
+            },
+            "next": {
+              "q": 24,
+              "raw": "7f9eb8eda7b714080048563f07996408abde3bd41a8de7831a58728b92212d42",
+              "normalized": "e18455b612af2b8ba5bba38d0d808628694884bafd0d2145ef1ecbe20332b5a2"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 34,
+            "next": 34
+          },
+          "states": {
+            "base": {
+              "q": 25,
+              "raw": "18c93a5b8840c7cc64d9d1ad398fa60ba297d1be1fa900f5820a08276680ef2d",
+              "normalized": "faa8e9b8a6986564e9d9b99379bd68acd109a84da8becb1e4b63883aef9b7f86"
+            },
+            "next": {
+              "q": 25,
+              "raw": "18c93a5b8840c7cc64d9d1ad398fa60ba297d1be1fa900f5820a08276680ef2d",
+              "normalized": "faa8e9b8a6986564e9d9b99379bd68acd109a84da8becb1e4b63883aef9b7f86"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 40,
+            "base": 41
+          },
+          "states": {
+            "next": {
+              "q": 26,
+              "raw": "d4b650d3fe0893065c4918a69683fbcb10917220215e05b0fe35bdc986230ed1",
+              "normalized": "6606042c52d5eb0a44268609222f8e6096a339536facb3e893f1e3adaf4de112"
+            },
+            "base": {
+              "q": 26,
+              "raw": "d4b650d3fe0893065c4918a69683fbcb10917220215e05b0fe35bdc986230ed1",
+              "normalized": "6606042c52d5eb0a44268609222f8e6096a339536facb3e893f1e3adaf4de112"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 43,
+            "base": 36
+          },
+          "states": {
+            "next": {
+              "q": 27,
+              "raw": "5b086082c3560e68478ca461499d7f2592b0563311ed8d21815be258e590cba5",
+              "normalized": "8fd50a78fb7f83b3be646e13aa8980d477653caec365a453d3d9e786a1dd6569"
+            },
+            "base": {
+              "q": 27,
+              "raw": "5b086082c3560e68478ca461499d7f2592b0563311ed8d21815be258e590cba5",
+              "normalized": "8fd50a78fb7f83b3be646e13aa8980d477653caec365a453d3d9e786a1dd6569"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 33,
+            "next": 34
+          },
+          "states": {
+            "base": {
+              "q": 28,
+              "raw": "f4a1db52e596b6d68650097d8e82c423f6f0ce161676d7dc812f3453a71b42d7",
+              "normalized": "8ea31d5ad374701eb971e0268335cc7d29c9115158bdbb180f13dab3187e0c4a"
+            },
+            "next": {
+              "q": 28,
+              "raw": "f4a1db52e596b6d68650097d8e82c423f6f0ce161676d7dc812f3453a71b42d7",
+              "normalized": "8ea31d5ad374701eb971e0268335cc7d29c9115158bdbb180f13dab3187e0c4a"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 35,
+            "next": 33
+          },
+          "states": {
+            "base": {
+              "q": 29,
+              "raw": "669f7244e430955935311dd8860bb35c9f2254eb7191aed75505575f1707f4ac",
+              "normalized": "9412fe7941252e215bdd89a3537cc7a87cac1fb10c1046d6df61f45f21e26c8c"
+            },
+            "next": {
+              "q": 29,
+              "raw": "669f7244e430955935311dd8860bb35c9f2254eb7191aed75505575f1707f4ac",
+              "normalized": "9412fe7941252e215bdd89a3537cc7a87cac1fb10c1046d6df61f45f21e26c8c"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 124,
+            "base": 52
+          },
+          "states": {
+            "next": {
+              "q": 30,
+              "raw": "a423846ce5147a7c2a2900ec7252d561e817d54155ba2235a27a51b9d11f3465",
+              "normalized": "542bf4be43730fff40cd64b4ddde3a57ee6f99a4f89ced96eb997ff0e34a8ef3"
+            },
+            "base": {
+              "q": 30,
+              "raw": "a423846ce5147a7c2a2900ec7252d561e817d54155ba2235a27a51b9d11f3465",
+              "normalized": "542bf4be43730fff40cd64b4ddde3a57ee6f99a4f89ced96eb997ff0e34a8ef3"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 89,
+            "base": 71
+          },
+          "states": {
+            "next": {
+              "q": 31,
+              "raw": "7e2fed66e8981089318a2f430fa98534be168729764b62f48137f23506b955b2",
+              "normalized": "6bd6a2aaeb554152f6cf0a44ff8a03efa0fe9bce8f2a9d4d94d62030630d2d79"
+            },
+            "base": {
+              "q": 31,
+              "raw": "7e2fed66e8981089318a2f430fa98534be168729764b62f48137f23506b955b2",
+              "normalized": "6bd6a2aaeb554152f6cf0a44ff8a03efa0fe9bce8f2a9d4d94d62030630d2d79"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 73,
+            "next": 60
+          },
+          "states": {
+            "base": {
+              "q": 32,
+              "raw": "dccb9233fdb9852d50116ffe20927be5a30b58ab6d0516e2ad0506c31d9a67b2",
+              "normalized": "e0de43193f8c7e3031a833099b125b9aab05d75f3b77615f1df4092b5a218737"
+            },
+            "next": {
+              "q": 32,
+              "raw": "dccb9233fdb9852d50116ffe20927be5a30b58ab6d0516e2ad0506c31d9a67b2",
+              "normalized": "e0de43193f8c7e3031a833099b125b9aab05d75f3b77615f1df4092b5a218737"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 39,
+            "next": 49
+          },
+          "states": {
+            "base": {
+              "q": 33,
+              "raw": "e933875f34b439d3557efc84cea756b4260d9b65c3b7a0d1eda2fddc8bfe6a01",
+              "normalized": "523739e1c0c1160b1fcda22bd3dd8ae999271ae63217308118e89cb01e4a2e2f"
+            },
+            "next": {
+              "q": 33,
+              "raw": "e933875f34b439d3557efc84cea756b4260d9b65c3b7a0d1eda2fddc8bfe6a01",
+              "normalized": "523739e1c0c1160b1fcda22bd3dd8ae999271ae63217308118e89cb01e4a2e2f"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 47,
+            "base": 50
+          },
+          "states": {
+            "next": {
+              "q": 34,
+              "raw": "30145d311aed7c5dd9d12c883a65bdd3d0d2f5ed2258d81710b8408fb400f3e0",
+              "normalized": "471e152f2b883adc6f964a34fc123698fa5d87fe5a5ee798abcc30c7709c4132"
+            },
+            "base": {
+              "q": 34,
+              "raw": "30145d311aed7c5dd9d12c883a65bdd3d0d2f5ed2258d81710b8408fb400f3e0",
+              "normalized": "471e152f2b883adc6f964a34fc123698fa5d87fe5a5ee798abcc30c7709c4132"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 47,
+            "base": 41
+          },
+          "states": {
+            "next": {
+              "q": 35,
+              "raw": "dd77176cdbc868458db2d2638158d3c5b492b71ed1a8c9ae4cbd497880ecafcd",
+              "normalized": "e89026e2d57a89fb87385894ee9c8684f7233723a44ad57c3849ba42c037661a"
+            },
+            "base": {
+              "q": 35,
+              "raw": "dd77176cdbc868458db2d2638158d3c5b492b71ed1a8c9ae4cbd497880ecafcd",
+              "normalized": "e89026e2d57a89fb87385894ee9c8684f7233723a44ad57c3849ba42c037661a"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 537,
+            "next": 46
+          },
+          "states": {
+            "base": {
+              "q": 36,
+              "raw": "ae5ec8e1b2b8fd9ad4cb0835beeed6bd89cd17951a7b105d34908d0138c85728",
+              "normalized": "a01552f6fe5e371f767489d871001f0fb38710454458428a06363f934f65d4f9"
+            },
+            "next": {
+              "q": 36,
+              "raw": "ae5ec8e1b2b8fd9ad4cb0835beeed6bd89cd17951a7b105d34908d0138c85728",
+              "normalized": "a01552f6fe5e371f767489d871001f0fb38710454458428a06363f934f65d4f9"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 44,
+            "next": 46
+          },
+          "states": {
+            "base": {
+              "q": 37,
+              "raw": "540c52bc96a4ba105fc35cb9c9994a9dc9aa678ef8f91a0683bee9399d94d07f",
+              "normalized": "9d26642f78ae32ec76f9949eaf1141af5401d65d09fdf04fbf0a3f4b145388c7"
+            },
+            "next": {
+              "q": 37,
+              "raw": "540c52bc96a4ba105fc35cb9c9994a9dc9aa678ef8f91a0683bee9399d94d07f",
+              "normalized": "9d26642f78ae32ec76f9949eaf1141af5401d65d09fdf04fbf0a3f4b145388c7"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 30,
+            "base": 23
+          },
+          "states": {
+            "next": {
+              "q": 38,
+              "raw": "d99487c85aeb0421c3998df5c9bc95e522b9ff64783e4059cc368f92cdd01a81",
+              "normalized": "cf8ca0128873b0b52a0a1964968cb68a1f3f53bb8b6150c10fd81b0ba420f357"
+            },
+            "base": {
+              "q": 38,
+              "raw": "d99487c85aeb0421c3998df5c9bc95e522b9ff64783e4059cc368f92cdd01a81",
+              "normalized": "cf8ca0128873b0b52a0a1964968cb68a1f3f53bb8b6150c10fd81b0ba420f357"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 73,
+            "base": 62
+          },
+          "states": {
+            "next": {
+              "q": 39,
+              "raw": "39973af66b22c1ed2a6556ceaa899b28ce5dc963dbda176b90ff3a2dfc55a164",
+              "normalized": "b7d5a702c9f9d07f4ea85e31154fb562878af9900833d26af39e040cbf932eea"
+            },
+            "base": {
+              "q": 39,
+              "raw": "39973af66b22c1ed2a6556ceaa899b28ce5dc963dbda176b90ff3a2dfc55a164",
+              "normalized": "b7d5a702c9f9d07f4ea85e31154fb562878af9900833d26af39e040cbf932eea"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 34,
+            "next": 43
+          },
+          "states": {
+            "base": {
+              "q": 40,
+              "raw": "f472ca64bfb1184d0e67f68f5f82b2cc9e54a3168ea98032170b3cb2306b7477",
+              "normalized": "670ec8ab011585d746c983d1cc5aefdb71aff9babbb81093bcbc55c3e380b1c5"
+            },
+            "next": {
+              "q": 40,
+              "raw": "f472ca64bfb1184d0e67f68f5f82b2cc9e54a3168ea98032170b3cb2306b7477",
+              "normalized": "670ec8ab011585d746c983d1cc5aefdb71aff9babbb81093bcbc55c3e380b1c5"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 38,
+            "next": 37
+          },
+          "states": {
+            "base": {
+              "q": 41,
+              "raw": "00b674e196b43b86beb36e314548e1675a8c559431a67f66515a48ad4ca8d6fa",
+              "normalized": "86d1c803b8a30cf4ea11406bcb5652c7d38993e2cb70d77a6206aa1d2567e23d"
+            },
+            "next": {
+              "q": 41,
+              "raw": "00b674e196b43b86beb36e314548e1675a8c559431a67f66515a48ad4ca8d6fa",
+              "normalized": "86d1c803b8a30cf4ea11406bcb5652c7d38993e2cb70d77a6206aa1d2567e23d"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 50,
+            "base": 37
+          },
+          "states": {
+            "next": {
+              "q": 42,
+              "raw": "7531dbab84afcc97de9f97835e7ef6c9d3c699c2e1ec56c610b980e1f8799a0a",
+              "normalized": "4a6a0abf2cd6480aea041ef4b26b1f8a135666cfb35631b4263d352cec0614ee"
+            },
+            "base": {
+              "q": 42,
+              "raw": "7531dbab84afcc97de9f97835e7ef6c9d3c699c2e1ec56c610b980e1f8799a0a",
+              "normalized": "4a6a0abf2cd6480aea041ef4b26b1f8a135666cfb35631b4263d352cec0614ee"
+            }
+          }
+        },
+        {
+          "times": {
+            "next": 44,
+            "base": 36
+          },
+          "states": {
+            "next": {
+              "q": 43,
+              "raw": "5f7037c277e9559d8e8b214117998b9cc7d6cff1636fd3f239524c845c871e36",
+              "normalized": "2cbca736e75ab2d455a51df61c4b0c786ee153dc281af6e91fb950109ca8a343"
+            },
+            "base": {
+              "q": 43,
+              "raw": "5f7037c277e9559d8e8b214117998b9cc7d6cff1636fd3f239524c845c871e36",
+              "normalized": "2cbca736e75ab2d455a51df61c4b0c786ee153dc281af6e91fb950109ca8a343"
+            }
+          }
+        },
+        {
+          "times": {
+            "base": 34,
+            "next": 50
+          },
+          "states": {
+            "base": {
+              "q": 44,
+              "raw": "84582720cd6d10327eeeb7939071644cd3fc4a1c92cf4d043285550a2aa01f86",
+              "normalized": "85d0d8659051c37755c815ed818fcae15c932bf69b28348581c4faaeb1762cf2"
+            },
+            "next": {
+              "q": 44,
+              "raw": "84582720cd6d10327eeeb7939071644cd3fc4a1c92cf4d043285550a2aa01f86",
+              "normalized": "85d0d8659051c37755c815ed818fcae15c932bf69b28348581c4faaeb1762cf2"
+            }
+          }
+        }
+      ],
+      "votes": [
+        {
+          "q": 12,
+          "votes": 1148,
+          "expl": 1148,
+          "terms": [
+            "author",
+            "beliefs",
+            "commit",
+            "cosponsor",
+            "cosponsors",
+            "faction",
+            "fiscal",
+            "group:cha",
+            "group:hos",
+            "group:lab",
+            "group:rea",
+            "group:sen",
+            "group:tea",
+            "group:ten",
+            "group:tpa",
+            "grudge",
+            "hearing",
+            "ideo",
+            "issue",
+            "noise",
+            "sponsor"
+          ],
+          "times": {
+            "base": [
+              11,
+              6,
+              7,
+              8,
+              6,
+              6,
+              5,
+              5,
+              5,
+              6
+            ],
+            "next": [
+              16,
+              13,
+              10,
+              10,
+              9,
+              10,
+              10,
+              10,
+              10,
+              9
+            ]
+          },
+          "sampled": 1148,
+          "guard": 18324.16292662766
+        },
+        {
+          "q": 44,
+          "votes": 792,
+          "expl": 792,
+          "terms": [
+            "author",
+            "beliefs",
+            "commit",
+            "cosponsor",
+            "cosponsors",
+            "faction",
+            "fiscal",
+            "group:cha",
+            "group:hos",
+            "group:lab",
+            "group:rea",
+            "group:sen",
+            "group:tea",
+            "group:ten",
+            "group:tpa",
+            "hearing",
+            "ideo",
+            "issue",
+            "noise",
+            "pressure",
+            "sponsor"
+          ],
+          "times": {
+            "base": [
+              5,
+              5,
+              5,
+              6,
+              4,
+              5,
+              4,
+              4,
+              5,
+              4
+            ],
+            "next": [
+              8,
+              9,
+              8,
+              8,
+              10,
+              7,
+              6,
+              10,
+              10,
+              7
+            ]
+          },
+          "sampled": 792,
+          "guard": -8269.819465392884
+        }
+      ],
+      "ui": [
+        {
+          "tab": "Office",
+          "htmlEqual": true,
+          "barEqual": true,
+          "dom": [
+            "9d76c63a2292b7f3b784b417a487abd80ba68e8d8d05ec735f8cc7a0d90889ca",
+            "9d76c63a2292b7f3b784b417a487abd80ba68e8d8d05ec735f8cc7a0d90889ca"
+          ]
+        },
+        {
+          "tab": "Chamber",
+          "htmlEqual": true,
+          "barEqual": true,
+          "dom": [
+            "9d76c63a2292b7f3b784b417a487abd80ba68e8d8d05ec735f8cc7a0d90889ca",
+            "9d76c63a2292b7f3b784b417a487abd80ba68e8d8d05ec735f8cc7a0d90889ca"
+          ]
+        },
+        {
+          "tab": "People",
+          "htmlEqual": true,
+          "barEqual": true,
+          "dom": [
+            "1f49adf70c824252680e1b1ba13d5ee1c93bcc02f10d376d753e3c68902016be",
+            "1f49adf70c824252680e1b1ba13d5ee1c93bcc02f10d376d753e3c68902016be"
+          ]
+        },
+        {
+          "tab": "Draft",
+          "htmlEqual": true,
+          "barEqual": true,
+          "dom": [
+            "bd615a1fb7b8f8155a8c5d53e6cbd395c681f1f3b20663b9a6606dae169d8eaf",
+            "bd615a1fb7b8f8155a8c5d53e6cbd395c681f1f3b20663b9a6606dae169d8eaf"
+          ]
+        }
+      ],
+      "heap": {
+        "base": 14511820,
+        "next": 14666104
+      },
+      "start": {
+        "base": {
+          "q": 12,
+          "raw": "88e992ee4a5f7d78781b0d3bbb02f4258223e0b698011a135bd515d6ef5281a5",
+          "normalized": "5c202e91b849df394e54b2fd2e7876c65565c34dded40aa0dce5c52652df53b4"
+        },
+        "next": {
+          "q": 12,
+          "raw": "bc7352aebfacac747bcba8c9939c512714fbc82ba176e28d45d6aadc04e2dea3",
+          "normalized": "5c202e91b849df394e54b2fd2e7876c65565c34dded40aa0dce5c52652df53b4"
+        }
+      },
+      "timing": {
+        "base": {
+          "n": 32,
+          "median": 41,
+          "p95": 76,
+          "mean": 59.4375
+        },
+        "next": {
+          "n": 32,
+          "median": 46,
+          "p95": 142,
+          "mean": 62.5625
+        }
+      },
+      "voteTiming": {
+        "base": {
+          "n": 20,
+          "median": 5,
+          "p95": 8,
+          "mean": 5.6
+        },
+        "next": {
+          "n": 20,
+          "median": 10,
+          "p95": 13,
+          "mean": 9.5
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "browser": "/tmp/chromium",
+  "node": "v24.24.0",
+  "platform": "linux",
+  "browserVersion": "158.0.8127.0",
+  "decision": {
+    "votes": true,
+    "states": true,
+    "dom": false,
+    "perf": false
+  }
+}
