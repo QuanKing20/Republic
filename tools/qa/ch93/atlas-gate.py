@@ -1,0 +1,50 @@
+"""CH93 route-evidence gate: reject missing/duplicate/mismatched screenshot or fixture data.
+Exit 0 only if the entire registered machine panel is clear; human review still required."""
+import hashlib,json,sys,zipfile
+from pathlib import Path
+from PIL import Image
+def sha(b):return hashlib.sha256(b).hexdigest()
+def req(ok,msg):
+ if not ok:raise ValueError(msg)
+def verify(r,p,shots,archive=None):
+ errors=[];findings=[]
+ try:
+  req(r.get('panel')==p,"panel mismatch")
+  if archive is not None:
+   req(sha(Path(archive).read_bytes())==p['base']['archiveSha256'],"wrong archive")
+   with zipfile.ZipFile(archive) as z:
+    entry=[x for x in z.namelist() if x.endswith('/Game/index.html')]
+    req(len(entry)==1 and sha(z.read(entry[0]))==r.get('entrySha256'),"entry hash mismatch")
+  req(type(r.get('errors')) is list and not r['errors'],"missing/nonempty runtime error list")
+  expect={(w,h,q,route) for w,h in p['viewports'] for q in p['quarters'] for route,_ in p['routes']}
+  req(type(r.get('results')) is list and len(r['results'])==len(expect),"incomplete route panel")
+  req(type(r.get('actions')) is list and len(r['actions'])==len(p['viewports']),"missing quarter action proof")
+  req({(a['w'],a['actual'],a['action']) for a in r['actions']}=={(w,1,'advance quarter') for w,h in p['viewports']},"wrong quarter action proof")
+  seen=set()
+  for a in r['results']:
+   k=tuple(a[j] for j in ('w','h','q','route'));req(k in expect and k not in seen,"duplicate/unknown route");seen.add(k)
+   req(a.get('passRoute') is True and a.get('actualRoute')==a['route'] and a.get('actualQ')==a['q'],"wrong rendered route/quarter")
+   fn=f"{a['w']}-q{a['q']}-{a['route']}.png";req(a.get('shot')==fn,"wrong screenshot path")
+   f=Path(shots)/fn;req(sha(f.read_bytes())==a.get('shotSha256'),"screenshot hash mismatch")
+   with Image.open(f) as im:req(im.size==(a['w'],a['h']),"screenshot dimensions mismatch");im.verify()
+   for field in ('tiny','clipped','unnamed','invalidNumeric','visibleButtons','roster','painted'):
+    req(type(a.get(field)) is int and a[field]>=0,"invalid metric "+field)
+   for field in ('mainOverflow','docOverflow'):req(type(a.get(field)) in (int,float),"invalid metric "+field)
+   ex=a.get('examples');req(type(ex) is dict and all(type(ex.get(k)) is list for k in ('tiny','clipped','unnamed','invalidNumeric','broken','fallback','duplicateIds')),"missing findings inventory")
+   flags={}
+   for field in ('tiny','unnamed','invalidNumeric','mainOverflow','docOverflow'):
+    if a[field]>0:flags[field]=a[field]
+   # Screen-reader-only .sr text is intentionally clipped. Do not suppress other evidence or incomplete examples.
+   sr=sum(x.get('cls')=='sr' for x in ex['clipped'])
+   if a['clipped']>sr:flags['clipping_candidates']=a['clipped']-sr
+   for field in ('broken','fallback','duplicateIds'):
+    if ex[field]:flags[field]=len(ex[field])
+   if a['route']=='People' and a['painted']<a['roster']:flags['roster_gaps']=a['roster']-a['painted']
+   if flags:findings.append({'w':a['w'],'q':a['q'],'route':a['route'],'flags':flags})
+  req(seen==expect,"incomplete route inventory")
+ except Exception as e:errors.append(str(e))
+ return {'complete_machine_evidence':not errors,'machine_visual_clear':not errors and not findings,'human_review_required':True,'release_accepted':False,'errors':errors,'findings':findings}
+if __name__=='__main__':
+ try:a=verify(json.load(open(sys.argv[1])),json.load(open(sys.argv[2])),sys.argv[3],sys.argv[4])
+ except Exception as e:a={'complete_machine_evidence':False,'machine_visual_clear':False,'errors':[str(e)]}
+ print(json.dumps(a,indent=2));sys.exit(0 if a['machine_visual_clear'] else 1)
