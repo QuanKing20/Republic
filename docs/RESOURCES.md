@@ -76,10 +76,15 @@ pages/sec and the private bytes of the run's own process tree once a second; it 
 ## No duplicate work
 
 * A single lock (`locks/tests.lock`) means a second `run.js test` refuses to start while one is running, naming the
-  holder and its start time. `--wait=120` queues instead. A lock whose owner has died is reclaimed automatically.
-* `--cache` reuses a pass only for the identical command on an identical tree (HEAD plus `git status`). Anything
-  uncommitted changes the fingerprint - including a second edit to an already-modified file - and CI never passes
-  `--cache`. A `--changed` run caches the exact selected file list, so an unrelated edit does not re-run it.
+  holder and its start time. `--wait=120` waits up to 120 seconds for release, then makes a new exclusive acquisition;
+  it never steals a live lock. A dead owner's lock can be reclaimed under a separate recovery mutex.
+  If a recovery process itself dies, inspect the owner before manually removing an orphaned `*.reclaiming` file.
+* `--cache` reuses a local pass only for the same observed checkout, exact command (including worker count),
+  runtime, environment, Git inventory, tracked raw bytes and bounded untracked/ignored inputs. On a stable hit
+  the key is checked again; successful runs are cached only if their pre/post keys match. The runner's own
+  untracked lock/cache/log outputs are excluded, not project evidence. An incomplete/oversized snapshot runs
+  without reuse. CI and full release gates never rely on this local cache. See [cache integrity](tech-cache/README.md)
+  for exact limits and remaining external/time-dependence caveats.
 * Processes started outside this tooling are reported, never killed. `.\Republic.ps1 sweep` lists them.
 
 ## Run only what changed

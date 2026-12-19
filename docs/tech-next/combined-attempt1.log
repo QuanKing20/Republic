@@ -1,0 +1,89 @@
+✔ stable exact ordinary Git fixture produces a reusable key (169.530071ms)
+✔ environment changes invalidate a fingerprint without exposing values (171.673039ms)
+✔ two same-HEAD working directories do not share a key (136.832446ms)
+✔ ignored dependency bytes invalidate the key (119.743706ms)
+✔ Git assume-unchanged and skip-worktree make evidence uncacheable (116.306961ms)
+✔ an external untracked symlink cannot be treated as exact input (98.857405ms)
+✔ ignored input budget fails closed instead of hashing an unbounded tree (102.56181ms)
+✔ real run cache hits unchanged input but reruns when environment changes (1268.553413ms)
+✔ real pass cannot be stored for inputs modified during execution (1028.430855ms)
+✔ real run does not reuse a pass made in a different checkout (1045.889067ms)
+✔ real cache hit does not accept a future-dated success record (946.478204ms)
+✔ raw tracked bytes invalidate even with Git newline normalization (106.322954ms)
+✔ different actual worker configurations require a separate run (737.537378ms)
+✔ nested runner marker cannot turn a failing test into an empty success (316.056383ms)
+✔ real ignored dependency failure cannot reuse a success (732.129948ms)
+✔ project-local runner metadata does not invalidate an otherwise unchanged pass (603.860864ms)
+✔ waiter actually waits for live test owner instead of immediately refusing (388.877825ms)
+✔ bounded wait times out without removing live ownership (418.193206ms)
+✔ concurrent recovery of a stale lock leaves exactly one live owner (464.171396ms)
+✔ overlapping identical real runners queue, then reuse one exact result (1346.695191ms)
+✔ a signaled generic command cannot be reported as success (148.865224ms)
+✔ real referenced prose is not silently skipped by changed-file selection (36.370168ms)
+✔ unreadable reference inventory cannot authorize a prose-only skip (39.843142ms)
+✔ explicit changed test still selects only that test (1.970848ms)
+✔ delete test is not a successful no-op (0.23564ms)
+✔ machine-readable docs evidence and text source fail closed (0.954068ms)
+✔ prose docs change still bypasses unit suite (0.240047ms)
+✔ non-git working directory forces full suite (27.792286ms)
+✔ unborn git HEAD forces full suite (17.958452ms)
+✔ real tracked deletion forces remaining full suite (32.35749ms)
+✔ real staged rename preserves old and new paths (40.345528ms)
+✔ real clean git tree can still skip (104.069113ms)
+✔ tracked file with non-ASCII name stays intact (58.846409ms)
+✔ selector: a documentation-only change runs no unit tests and says the merge gate still applies (1.897909ms)
+✔ selector: unclassified QA screenshots are evidence, not a prose-only exemption (0.238324ms)
+✔ selector: shared harness files always run the whole suite (1.500059ms)
+✔ selector: a source file with a direct test runs that test, not everything (0.243411ms)
+✔ selector: a source file with no mapping and no history falls back to the full suite (0.468316ms)
+✔ selector: a path outside source, tools, tests and docs is not guessed at (0.163553ms)
+✔ selector: history must show a source and a test changing together at least twice (0.340306ms)
+✔ selector: a changed test runs itself, and a tool runs the tests that load it (0.174669ms)
+✔ triage: each failure kind is named from evidence, not from the test name (0.578159ms)
+✖ triage: a TAP log produces grouped kinds, a likely source and a one-file reproduction (1.87777ms)
+✔ triage: a passing log says so instead of inventing a failure (0.205045ms)
+✔ query batches fixed repo, both ledgers, and all pins without embedding topic or secrets (1.451237ms)
+✔ fresh packet attaches exact live head/bases, ledger URLs and advisory overlap (2.529599ms)
+✔ changed head and closed PR are surfaced, never silently accepted (0.324412ms)
+✔ missing/partial/malformed graph, foreign repo, wrong PR or URL fail closed (13.560738ms)
+✔ comment contents are data and large bodies explicitly truncated (0.500494ms)
+✔ conflicting duplicate pins rejected before any external request (2.588446ms)
+✔ 64-bit comment IDs preserved as strings and exact URLs checked (0.948189ms)
+✔ CLI argv is shell-free, bounded and rejects failed or malformed responses (0.67286ms)
+✔ topic packet includes only relevant lesson, policy and actual status (6.705392ms)
+✔ scope overlap catches parent and child; no false prefix match (0.743525ms)
+✔ duplicate ids, invalid head and traversal rejected (24.288696ms)
+✔ local receipt must still match actual content (2.623678ms)
+✔ actual module and fixture dependency observation, prioritized not omitted (1292.740466ms)
+✔ unmapped or stale graph falls back to all (352.011051ms)
+✔ missing, duplicate or fabricated dependency inventory falls back (391.967887ms)
+✔ collect refuses dirty or failed baseline (327.960715ms)
+✔ actual runner executes impacted first, then all remaining on pass; fails fast on a real regression (1920.62996ms)
+ℹ tests 61
+ℹ suites 0
+ℹ pass 60
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10675.256439
+
+✖ failing tests:
+
+test at tests/devselect.test.js:76:1
+✖ triage: a TAP log produces grouped kinds, a likely source and a one-file reproduction (1.87777ms)
+  AssertionError [ERR_ASSERTION]: a non-test stack file is reported
+      at TestContext.<anonymous> (/workspace/scratch/c23cedd102b6/tech-next/stage/tests/devselect.test.js:96:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'src/congress.js',
+    operator: '==',
+    diff: 'simple'
+  }

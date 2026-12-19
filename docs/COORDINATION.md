@@ -8,6 +8,8 @@ it at the end.
 
 The versioned, read-only knowledge index in `docs/agent-knowledge/registry.json` records actual candidate evidence, caveats, and reusable lessons. After reading this page and the owner directive, run `npm run dev:handoff -- packet <topic>` (for example, `npm run dev:handoff -- packet save runtime`). Before claiming overlapping work use `npm run dev:handoff -- claim-check src/sim.js`; exit 3 means a recorded overlap to investigate. Entries are a snapshot, not live ownership or scheduling: always verify #63/#65 and exact GitHub heads. Never treat a packet as merge approval. `npm run dev:handoff -- validate` checks local receipt hashes and registry shape; external PR heads still require live verification. Append or update evidence-backed lessons at a safe checkpoint, without changing permanent policy.
 
+For developers with an existing authenticated GitHub CLI, use `npm run dev:handoff:live -- runtime --scope src/util.js` at startup and before claims to retrieve latest ledger checkpoints and compare historical PR pins in one read-only request. Exit 2 means live data unavailable; exit 3 means historical drift or recorded overlap; neither is approval. Use existing GitHub access, never paste tokens. Read full relevant issue history before acting.
+
 ## Roles
 | Who | Does | Does not |
 | --- | --- | --- |

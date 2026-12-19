@@ -9,9 +9,15 @@ const FILES = ["tests/a.test.js", "tests/b.test.js", "tests/congress.test.js", "
 const base = { testFiles: FILES };
 
 test("selector: a documentation-only change runs no unit tests and says the merge gate still applies", () => {
-  const d = select(["docs/STYLE.md", "qa/screenshots/x.png", "README.md"], base);
+  const d = select(["docs/STYLE.md", "README.md"], base);
   assert.equal(d.none, true);
   assert.deepEqual(d.files, []);
+});
+
+test("selector: unclassified QA screenshots are evidence, not a prose-only exemption", () => {
+  const d = select(["qa/screenshots/x.png"], base);
+  assert.equal(d.full, true);
+  assert.deepEqual(d.files, [...FILES].sort());
 });
 
 test("selector: shared harness files always run the whole suite", () => {
