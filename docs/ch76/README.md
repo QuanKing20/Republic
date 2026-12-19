@@ -12,10 +12,10 @@ Mission: #65 comment `7869258199`. Branch `freebuff/ch76-qualified-combined-1219
 ## Local package receipt
 
 - `dist/Republic-CH76-Qualified-Combined-1219.zip`
-- **18,876,051 bytes**, SHA-256 `378b708374b6b9336fd1ec487ffb7e6efe4754d75aa9bc845b3d7ed0d6000c7f`
+- **18,876,051 bytes**. Hosted Linux artifact (run `50507769252`, exact code head `d929af74`): SHA-256 `5acdad87d2bb5f076a004947677ee7809102274fdd145532ceabbf38ed6d2408` (adopted in `docs/ch76/package.json`). Local Windows build: SHA-256 `378b708374b6b9336fd1ec487ffb7e6efe4754d75aa9bc845b3d7ed0d6000c7f`; same bytes/entries, differing only in inherited platform-generated manifest/checksum line endings (known CH68/CH71/CH73 pattern).
 - 735 entries, 732 files verified on fresh extraction, bad 0, nested ZIP 0, modes 26, all-off default.
 - Index SHA-256 `d4ddbc53f37f11ef0afe5c4c3b976aeda0be20bf9c6292f65ece4d39433ccb69`; launcher SHA-256 `253f9914bb87fd7377bd131658ac6c88fc355aa93908e0b618a5fa71c1794dc8`.
-- Every one of the 16 corrected runtime blobs matches production and the donor delta in the manifest and inside the extracted package (`docs/ch76/manifest.json`, `docs/ch76/package.json`).
+- Every one of the 16 corrected runtime blobs matches production and the donor delta in the manifest and inside the extracted hosted package (`docs/ch76/manifest.json`, `docs/ch76/package.json`).
 
 ## Browser verification (local Chromium)
 
@@ -36,13 +36,14 @@ At 450 quarters all 8 CH76 worlds reached q450 with no thrown errors. Medians (b
 ## Local checks and save evidence
 
 - `tests/m14b.test.js`, `career-coverage`, `courts-orphan-nomination`, `executive-optin`, `executive-optin-resilience`: **37/37 pass** (Node 26).
-- Node 22 `tests/career-holdout.test.js tests/productivity-ceiling.test.js tests/m14b.test.js`: **15/15 pass**.
-- CH76/CH73/CH71 + related historical delta tests pass after scoping the documented 16-file runtime delta.
-- Renewed governor and nominee save-integrity evidence is recorded below after regeneration on the clean code head.
+- Node 22 `tests/career-holdout.test.js tests/productivity-ceiling.test.js tests/m14b.test.js`: **15/15 pass** (holdout 4/4, productivity 3/3, M14b 8/8).
+- Real career-interface driver (`NODE_PATH=<playwright> node tools/qa/gui/career-interface.js`) on head `049eaa15`: `accepted: true`, all six cases `legislative-slice-reached` (CA seed 12 modes 0/1/2 each 4 real agreements; OH seed 8 modes 0/1/2 each 1 real agreement), Chromium 159.0.8154.6. Raw matrix: `docs/ch76/career-matrix.json`; per-case reports/screenshots in gitignored `qa-report/career-interface/`.
+- Focused Node 26 suite (24 files incl. CH76/CH73/CH71/CH70/CH68/CH67/CH65/CH63/CH59/CH61, CH66 lifecycle, campaign, save-gov, election, m6, holdout, productivity, coverage, nominee, shell, career-gate, grassroots, calendar, audit4): **255/256 pass**; the sole local failure is the CH71 package receipt check on Windows (`docs/ch71/package.json` keeps the hosted Linux hash `f215b482…` while the local Windows rebuild is `1d434159…`), and it passes when the Windows rebuild receipt is present; hosted Linux gate rebuilds the hosted hash. Historical 5-file delta suite: **35/35 pass**.
+- Renewed save evidence on clean code head `c5d29dac` (`049eaa15` committed the receipts): governor runner `gov.json` — 39 cases, 90 cycles, maxDiff 0, rejects [], browser ok true, errors []; nominee browser runner `nominee-browser.json` — ok true, dirty false, 5 cycles, nominee ids 1608/1611, errors [], screenshot `nominee-browser.png` renewed.
 
 ## Limits
 
 - Desktop Chromium only; no mobile, Firefox, Safari or human screen-reader check. Zoom is a body-zoom approximation.
 - Original all-off layout is intentionally unchanged (long page; full seating not above the fold; 5/6 live actions in view at 1280/1440). Full seating above the fold and 6/6 live actions are verified for CH70 A/B at all four sizes.
 - Donor CH74 K=4 vs #355 changes the deterministic random stream; multi-seed outcomes differ as reported above, including a few adverse seed-level shifts. Bounds and invariants pass; no regression threshold was weakened.
-- Hosted exact-head receipts are added after the draft PR is opened and workflows settle.
+- Hosted workflows on code head `d929af74b59e8ca070395dffeb36aef7d6185e67` (draft PR #368): dedicated CH76 package run `50507769252` **success** (pin preflight 60 commits + 140 blobs after base-CH73 runtime preflight fix; genuine build, check before upload, artifact, focused tests); general `tests` run `50507769423` **success** (all 4 shards + aggregate on Node 22); `career-interface` run `50507769221` **success**; `windows-compatibility` run `50507769363` **success**; `qa` run `50507769612` **success**; `repository-audit` run `50507769283` **success**; `visual-studio` `50507769275`, `graphical-playtest-smoke` `50507769204`, `portrait-preview` `50507769206`, `executive-design-lock` `50507769315` all **success**. Final docs/evidence head is the merged tip of this branch; exact-head results are linked on PR #368 and #63/#65.
