@@ -1,0 +1,785 @@
+{
+  "schema": "republic.portrait-repair.receipts/1",
+  "assignment": {
+    "issue": 65,
+    "comment_id": 7874065339,
+    "branch": "freebuff/portrait-repair-1219",
+    "base_pr": 397,
+    "base_head": "fa32a28e6b99dd7413ad7ff1ec769f8eed8aedec"
+  },
+  "status": {
+    "implementation": "repaired candidate overlay complete",
+    "owner_visual_acceptance": "pending",
+    "integration": "not merged into assets/portraits; non-destructive overlay only",
+    "production_merge": false,
+    "spending": false,
+    "downloads_or_installs": false
+  },
+  "assets_preserved": {
+    "assets_portraits_files_untouched": true,
+    "assets_portraits_index_unchanged": true,
+    "saves_untouched": true,
+    "original_git_head_base": "fa32a28e6b99dd7413ad7ff1ec769f8eed8aedec"
+  },
+  "library": {
+    "identity_count_before": 100,
+    "identity_count_after_overlay": 100,
+    "stage_count_before": 500,
+    "stage_count_after_overlay": 500,
+    "new_identities_added": 0,
+    "repaired_stages_overlaid": 9,
+    "unique_payloads_before": 500,
+    "unique_payloads_after_overlay": 500,
+    "duplicate_payload_groups_after_overlay": 0,
+    "index_sha256": "845beb2399ca42eee0d10f0328d21b75a615e47661ce73e1c447e2e4c81a597a"
+  },
+  "model_and_runtime": {
+    "engine": "ComfyUI 0.47.0 portable, existing embedded Python 3.13.14 / torch 2.14.1+cu130",
+    "endpoint_used": "http://127.0.0.1:8189 (new local instance; old PID 31024 on 8188 was unreachable/hung and left alone)",
+    "weights": {
+      "sdxl_base_checkpoint": {
+        "file": "sd_xl_base_1.0.safetensors",
+        "bytes": 6938078334,
+        "sha256": "31e35c80fc4829d14f90153f4c74cd59c90b779f6afe05a74cd6120b893f7e5b"
+      },
+      "ipadapter_plus_sdxl_vit_h": {
+        "file": "ip-adapter_sdxl_vit-h.safetensors",
+        "bytes": 847517512,
+        "sha256": "3f5062b8400c94b7159665b21ba5c62acdcd7682262743d7f2aefedef00e6581"
+      },
+      "clip_vision_vit_h": {
+        "file": "CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors",
+        "bytes": 2528373448,
+        "sha256": "6ca9667da1ca9e0b0f75e46bb030f7e011f44f86cbfb8d5a36590fcd7507b030"
+      }
+    },
+    "workflow": "nodes: CheckpointLoaderSimple -> IPAdapterAdvanced(clip_vision, ipadapter) -> KSampler(dpmpp_2m, karras) -> VAEDecode -> SaveImage; 640x800 source anchors resized to 640x800 and VAE-encoded",
+    "not_used": "FLUX.2 klein 4B, SD1.5/LCM, Z-Image-Turbo, cloud services, paid APIs, downloads, package installs"
+  },
+  "repairs": {
+    "cast251e": {
+      "issue": "Acquired unwanted hood over head at age 85; identity drift",
+      "identity_id": "cast251",
+      "method": "SDXL image-to-image reference edit with IP-Adapter Plus (existing local weights), low-denoise matte-preserving pass",
+      "anchor_asset": {
+        "path": "assets/portraits/cast251d.webp",
+        "sha256": "47bdbe8e760aa6de941221ca612624b98cc6cd7c209904c4df90a5eb68a96fab",
+        "bytes": 26286,
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          640,
+          800
+        ]
+      },
+      "init_image_asset": {
+        "path": "assets/portraits/cast251d.webp",
+        "sha256": "47bdbe8e760aa6de941221ca612624b98cc6cd7c209904c4df90a5eb68a96fab",
+        "bytes": 26286,
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          640,
+          800
+        ]
+      },
+      "source_factory_stage": "Portrait-Lab-Factory-V6/batch-21/framed/cast251-85.webp",
+      "old": {
+        "path": "assets/portraits/cast251e.webp",
+        "sha256": "e68e08c3ae884548d888d0d9889cc5cb5de478f5360524ce5a687166eaa529a2",
+        "bytes": 25574,
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          640,
+          800
+        ]
+      },
+      "new": {
+        "path": "docs/portrait-repair/overlay/assets/portraits/cast251e.webp",
+        "sha256": "ebcd8859e53f324c9cbe98208afd503ff97c8daccca8acc6fa65fef4b6847699",
+        "bytes": 30262,
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          640,
+          800
+        ]
+      },
+      "raw_final_png_sha256": "3ccb64055166cfd08d3f6c75b2ade5df1ed778c5c698c40a7aaf17e87058f0c3",
+      "mean_luminance_old_255": 66.53,
+      "mean_luminance_new_255": 67.13,
+      "params": {
+        "seed": 251202,
+        "denoise": 0.36,
+        "steps": 30,
+        "cfg": 6.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "width": 640,
+        "height": 800,
+        "size": [
+          640,
+          800
+        ],
+        "ipadapter_weight": 0.44,
+        "ipadapter_weight_type": "linear",
+        "ipadapter_combine_embeds": "concat",
+        "ipadapter_embeds_scaling": "V only",
+        "positive_prompt": "Realistic hand-painted oil portrait, matte brushwork, muted earth tones, taupe background, close head and shoulders, soft light, editorial political portrait. 85-year-old woman with deep brown skin, high cheekbones, dark brown and silver-gray layered chin-length bob, black blazer, calm subtle closed-mouth smile, same face, same clothing, natural gradual aging, soft matte wrinkles, no hood.",
+        "negative_prompt": "hood, hooded cloak, veil, shawl, head covering, headscarf, hat, cowl, open mouth, teeth, young face, different face, cartoon, caricature, anime, vector, sketch, photo, glossy, shiny, plastic, neon, text, signature, initials, artist mark, watermark, frame, border, cropped head, full body, distorted face, different person, different face, bright background, oversaturated, harsh lines, vertical streaks"
+      },
+      "raw_intermediate_filename": "cast251e_v6.png",
+      "postprocess": "Selected low-denoise v6 after larger strip review; hood removed from head, costume drape retained; corner checked clean; no retouch needed.",
+      "source_factory_stage_sha256": "e68e08c3ae884548d888d0d9889cc5cb5de478f5360524ce5a687166eaa529a2",
+      "old_matches_factory_framed": true
+    },
+    "cast253d": {
+      "issue": "Age and identity drift at age 72; copied anchor signature mark",
+      "identity_id": "cast253",
+      "method": "SDXL image-to-image reference edit with IP-Adapter Plus (existing local weights), low-denoise matte-preserving pass",
+      "anchor_asset": {
+        "path": "assets/portraits/cast253c.webp",
+        "sha256": "433681343a470d97c51f957aaae1c7ac1996d5bde4aed55d340ba0854cfcf467",
+        "bytes": 25802,
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          640,
+          800
+        ]
+      },
+      "init_image_asset": {
+        "path": "assets/portraits/cast253c.webp",
+        "sha256": "433681343a470d97c51f957aaae1c7ac1996d5bde4aed55d340ba0854cfcf467",
+        "bytes": 25802,
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          640,
+          800
+        ]
+      },
+      "source_factory_stage": "Portrait-Lab-Factory-V6/batch-22/framed/cast253-72.webp",
+      "old": {
+        "path": "assets/portraits/cast253d.webp",
+        "sha256": "a6f4b22a9f9bfcb26afcc990df8f5180846eb0199ef0d1dace530fa161a45d1b",
+        "bytes": 26622,
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          640,
+          800
+        ]
+      },
+      "new": {
+        "path": "docs/portrait-repair/overlay/assets/portraits/cast253d.webp",
+        "sha256": "6b4b7bdf240f3d978e9bdeb1ccc376fabd03d4fcd9a8d5dafe7717cb366e79df",
+        "bytes": 29098,
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          640,
+          800
+        ]
+      },
+      "raw_final_png_sha256": "74a810aa0b9e42d829af0795ad06e21e4ce21b1b39ea7885600bfcce2da63cd3",
+      "mean_luminance_old_255": 69.53,
+      "mean_luminance_new_255": 67.58,
+      "params": {
+        "seed": 253102,
+        "denoise": 0.34,
+        "steps": 30,
+        "cfg": 6.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "width": 640,
+        "height": 800,
+        "size": [
+          640,
+          800
+        ],
+        "ipadapter_weight": 0.42,
+        "ipadapter_weight_type": "linear",
+        "ipadapter_combine_embeds": "concat",
+        "ipadapter_embeds_scaling": "V only",
+        "positive_prompt": "Realistic hand-painted oil portrait, matte brushwork, muted earth tones, taupe background, close head and shoulders, soft light, editorial political portrait. 72-year-old woman, East Asian features, light warm skin, angular cheekbones, long dark wavy hair with subtle gray streaks, dark olive green jacket, white blouse, gentle warm closed-mouth smile, same face, same clothing, natural gradual aging, soft matte fine wrinkles.",
+        "negative_prompt": "hood, hooded cloak, veil, shawl, head covering, headscarf, hat, cowl, open mouth, teeth, young face, different face, cartoon, caricature, anime, vector, sketch, photo, glossy, shiny, plastic, neon, text, signature, initials, artist mark, watermark, frame, border, cropped head, full body, distorted face, different person, different face, bright background, oversaturated, harsh lines, vertical streaks"
+      },
+      "raw_intermediate_filename": "cast253d_v6.png",
+      "postprocess": "Generation used a temp corner-cleaned copy of the anchor; final raw/overlay corner inpainted (179 detected light-stroke pixels in x515..575, y740..795, Telea radius 5). No other retouch.",
+      "anchor_note": "Anchor and init are identical temp PNG copies of cast253c with the bottom-right signature removed.",
+      "source_factory_stage_sha256": "a6f4b22a9f9bfcb26afcc990df8f5180846eb0199ef0d1dace530fa161a45d1b",
+      "old_matches_factory_framed": true
+    },
+    "cast253e": {
+      "issue": "Unwanted hood-like hair and late-stage identity drift at age 85",
+      "identity_id": "cast253",
+      "method": "SDXL image-to-image reference edit with IP-Adapter Plus (existing local weights), low-denoise matte-preserving pass",
+      "anchor_asset": {
+        "path": "docs/portrait-repair/raw/cast253d.png",
+        "sha256": "74a810aa0b9e42d829af0795ad06e21e4ce21b1b39ea7885600bfcce2da63cd3",
+        "bytes": 560432,
+        "format": "PNG",
+        "mode": "RGB",
+        "size": [
+          640,
+          800
+        ]
+      },
+      "init_image_asset": {
+        "path": "docs/portrait-repair/raw/cast253d.png",
+        "sha256": "74a810aa0b9e42d829af0795ad06e21e4ce21b1b39ea7885600bfcce2da63cd3",
+        "bytes": 560432,
+        "format": "PNG",
+        "mode": "RGB",
+        "size": [
+          640,
+          800
+        ]
+      },
+      "source_factory_stage": "Portrait-Lab-Factory-V6/batch-22/framed/cast253-85.webp",
+      "old": {
+        "path": "assets/portraits/cast253e.webp",
+        "sha256": "f5d421f822657704ff88a8dbd5f5bfd8f14d2e17eb832afaf6c5706039ab0f77",
+        "bytes": 28460,
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          640,
+          800
+        ]
+      },
+      "new": {
+        "path": "docs/portrait-repair/overlay/assets/portraits/cast253e.webp",
+        "sha256": "956ce55a2acdabd4262d4c7107615235d5242de29584ef38e675a10e5b8029f0",
+        "bytes": 29170,
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          640,
+          800
+        ]
+      },
+      "raw_final_png_sha256": "3cae05247a9986262679545dc62a9ef974df479d0a171db16315f681cdb19554",
+      "mean_luminance_old_255": 69.72,
+      "mean_luminance_new_255": 68.17,
+      "params": {
+        "seed": 253401,
+        "denoise": 0.42,
+        "steps": 34,
+        "cfg": 5.2,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "width": 640,
+        "height": 800,
+        "size": [
+          640,
+          800
+        ],
+        "ipadapter_weight": 0.22,
+        "ipadapter_weight_type": "linear",
+        "ipadapter_combine_embeds": "concat",
+        "ipadapter_embeds_scaling": "V only",
+        "positive_prompt": "Realistic hand-painted oil portrait, matte brushwork, muted earth tones, taupe background, close head and shoulders, soft light, editorial political portrait. elderly 85-year-old woman, East Asian features, light warm skin, long dark wavy hair with silver-gray streaks, dark olive green jacket, white blouse, gentle warm closed-mouth smile, same face, same clothing, pronounced natural age lines, sagging cheeks, soft matte deep wrinkles, aged 85.",
+        "negative_prompt": "cartoon, caricature, anime, vector, sketch, photo, glossy, shiny, plastic, neon, text, signature, initials, artist mark, watermark, frame, border, cropped head, full body, distorted face, different person, different face, bright background, oversaturated, harsh lines, vertical streaks, hood, hat, hair down, open mouth, teeth, young face, youthful skin, smooth skin"
+      },
+      "raw_intermediate_filename": "cast253e_v9.png",
+      "postprocess": "Generated from repaired cast253d overlay candidate at low IP-Adapter weight to avoid the hood silhouette and keep matte brushwork; final raw/overlay corner inpainted (58 detected light-stroke pixels in x510..585, y745..798, Telea radius 5). No other retouch.",
+      "anchor_note": "Generation input was cast253d_v6 before the final 179-pixel corner inpaint; the final overlay d differs only in that corner.",
+      "source_factory_stage_sha256": "f5d421f822657704ff88a8dbd5f5bfd8f14d2e17eb832afaf6c5706039ab0f77",
+      "old_matches_factory_framed": true
+    },
+    "cast103e": {
+      "issue": "Head and body scale shrink plus rightward shift at age 85",
+      "identity_id": "cast103",
+      "method": "Non-generative geometric salvage from original 768x960 factory raw stage to match adjacent 72-year-old framing",
+      "anchor_asset": {
+        "path": "assets/portraits/cast103d.webp",
+        "sha256": "2ecfb9c5afabef7de19bafc0449b30b2fcfe7bbdc3e0c7d384d0c9daf9321b63",
+        "bytes": 22086,
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          640,
+          800
+        ]
+      },
+      "source_factory_stage": "Portrait-Lab-Factory-V6/batch-09/framed/cast103-85.webp",
+      "source_factory_raw": {
+        "path": "D:/Documents/Republic/Portrait-Lab-Factory-V6/batch-09/raw/cast103-85.png",
+        "sha256": "0c549ca88f0952ff390d7d1646a0447e5a391d7ea941ee9b15b790c4ab56f4cd",
+        "bytes": 873462,
+        "format": "PNG",
+        "mode": "RGB",
+        "size": [
+          768,
+          960
+        ]
+      },
+      "old": {
+        "path": "assets/portraits/cast103e.webp",
+        "sha256": "feb8f7978125e825ad8212567e009fbdfe133b2ace1aa4181601922fc5b8c29f",
+        "bytes": 22294,
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          640,
+          800
+        ]
+      },
+      "new": {
+        "path": "docs/portrait-repair/overlay/assets/portraits/cast103e.webp",
+        "sha256": "3fb97ba32376736fa20a28d6ed950c9e9d74c22634f3a2dd3b2dc7938a057520",
+        "bytes": 33182,
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          640,
+          800
+        ]
+      },
+      "raw_final_png_sha256": "0957e355c714c702cbf70e2257708dd7c7781c82bcd243160597edde581a3a7e",
+      "mean_luminance_old_255": 85.0,
+      "mean_luminance_new_255": 86.45,
+      "params": {
+        "source_raw_size": [
+          768,
+          960
+        ],
+        "crop_box_xyxy": [
+          68,
+          0,
+          768,
+          875
+        ],
+        "crop_size": [
+          700,
+          875
+        ],
+        "output_size": [
+          640,
+          800
+        ],
+        "resample": "LANCZOS",
+        "note": "Face-width fraction changes from .366 to .401 and face-centre x from .549 to .505; adjacent d uses face-width fraction ~.399 and centre ~.500."
+      },
+      "postprocess": "None beyond crop and 4:5 resize; no generated pixels.",
+      "source_factory_stage_sha256": "feb8f7978125e825ad8212567e009fbdfe133b2ace1aa4181601922fc5b8c29f",
+      "old_matches_factory_framed": true
+    },
+    "cast238d": {
+      "issue": "Abrupt grey goatee/facial hair at age 72; expression continuity break",
+      "identity_id": "cast238",
+      "method": "SDXL image-to-image reference edit with IP-Adapter Plus (existing local weights), low-denoise matte-preserving pass",
+      "anchor_asset": {
+        "path": "assets/portraits/cast238c.webp",
+        "sha256": "18c41b1d3f7c2b1e785531bcfa72157999d7bfc86e91ecc6ee14d98ba0c48545",
+        "bytes": 20020,
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          640,
+          800
+        ]
+      },
+      "init_image_asset": {
+        "path": "assets/portraits/cast238c.webp",
+        "sha256": "18c41b1d3f7c2b1e785531bcfa72157999d7bfc86e91ecc6ee14d98ba0c48545",
+        "bytes": 20020,
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          640,
+          800
+        ]
+      },
+      "source_factory_stage": "Portrait-Lab-Factory-V6/batch-20/framed/cast238-72.webp",
+      "old": {
+        "path": "assets/portraits/cast238d.webp",
+        "sha256": "652933bcdfb238dd3ab60cc9fe630853fcd3bef7b8ba5776511e04a5171d386e",
+        "bytes": 21808,
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          640,
+          800
+        ]
+      },
+      "new": {
+        "path": "docs/portrait-repair/overlay/assets/portraits/cast238d.webp",
+        "sha256": "93689ef309a35b73f90a2b68d591f81f97af86a1430379de1cd70b9af479b6c9",
+        "bytes": 25168,
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          640,
+          800
+        ]
+      },
+      "raw_final_png_sha256": "c0b0ed4ba23253d664db84d5651fa68f630179f4b69d7b6b642462d0d3c88042",
+      "mean_luminance_old_255": 91.75,
+      "mean_luminance_new_255": 88.94,
+      "params": {
+        "seed": 238202,
+        "denoise": 0.36,
+        "steps": 30,
+        "cfg": 6.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "width": 640,
+        "height": 800,
+        "size": [
+          640,
+          800
+        ],
+        "ipadapter_weight": 0.44,
+        "ipadapter_weight_type": "linear",
+        "ipadapter_combine_embeds": "concat",
+        "ipadapter_embeds_scaling": "V only",
+        "positive_prompt": "Realistic hand-painted oil portrait, matte brushwork, muted earth tones, taupe background, close head and shoulders, soft light, editorial political portrait. 72-year-old bald Black man, dark brown skin, broad warm smile, clean-shaven, no beard, no goatee, no mustache, navy suit, white shirt, same face, same clothing, natural gradual aging, soft matte wrinkles.",
+        "negative_prompt": "beard, goatee, mustache, facial hair, stubble, closed mouth, frown, different face, young face, cartoon, caricature, anime, vector, sketch, photo, glossy, shiny, plastic, neon, text, signature, initials, artist mark, watermark, frame, border, cropped head, full body, distorted face, different person, different face, bright background, oversaturated, harsh lines, vertical streaks"
+      },
+      "raw_intermediate_filename": "cast238d_v6.png",
+      "postprocess": "Selected low-denoise v6 after larger strip review; clean-shaven broad smile retained; corner checked clean; no retouch needed.",
+      "source_factory_stage_sha256": "652933bcdfb238dd3ab60cc9fe630853fcd3bef7b8ba5776511e04a5171d386e",
+      "old_matches_factory_framed": true
+    },
+    "cast280e": {
+      "issue": "Expression and facial structure change at age 85",
+      "identity_id": "cast280",
+      "method": "SDXL image-to-image reference edit with IP-Adapter Plus (existing local weights), low-denoise matte-preserving pass",
+      "anchor_asset": {
+        "path": "assets/portraits/cast280c.webp",
+        "sha256": "ad83c4063e2ea5aa25a48841502f45952644eb6fa583e9dbe965ce04ede61b89",
+        "bytes": 25236,
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          640,
+          800
+        ]
+      },
+      "init_image_asset": {
+        "path": "assets/portraits/cast280d.webp",
+        "sha256": "9ab97fc7ed7d19a6e4b9cd242a3307682619dd5d3205e957223dc62893990c46",
+        "bytes": 26322,
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          640,
+          800
+        ]
+      },
+      "source_factory_stage": "Portrait-Lab-Factory-V6/batch-24/framed/cast280-85.webp",
+      "old": {
+        "path": "assets/portraits/cast280e.webp",
+        "sha256": "c77707e2d2099094ac133928f3a050c111a03bdda0b10e1862f30bd254280393",
+        "bytes": 31200,
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          640,
+          800
+        ]
+      },
+      "new": {
+        "path": "docs/portrait-repair/overlay/assets/portraits/cast280e.webp",
+        "sha256": "526036d1554ef93cb6fb3a44fc6a84cb2898b8d44d7f1745203e551699e8b5f9",
+        "bytes": 30510,
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          640,
+          800
+        ]
+      },
+      "raw_final_png_sha256": "f29ec561902420b3c45d294d1c654fa618492dd203f6f6052b012c76d2641cec",
+      "mean_luminance_old_255": 90.03,
+      "mean_luminance_new_255": 88.74,
+      "params": {
+        "seed": 280203,
+        "denoise": 0.36,
+        "steps": 30,
+        "cfg": 6.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "width": 640,
+        "height": 800,
+        "size": [
+          640,
+          800
+        ],
+        "ipadapter_weight": 0.44,
+        "ipadapter_weight_type": "linear",
+        "ipadapter_combine_embeds": "concat",
+        "ipadapter_embeds_scaling": "V only",
+        "positive_prompt": "Realistic hand-painted oil portrait, matte brushwork, muted earth tones, taupe background, close head and shoulders, soft light, editorial political portrait. 85-year-old man, light skin, salt-and-pepper gray wavy hair, light gray stubble, warm subtle gentle smile, charcoal suit, dark red tie, white shirt, same face, same clothing, natural gradual aging, soft matte wrinkles, plain taupe background.",
+        "negative_prompt": "beard, full beard, long hair, stern frown, angry, open mouth, teeth, paint blotch, different face, young face, cartoon, caricature, anime, vector, sketch, photo, glossy, shiny, plastic, neon, text, signature, initials, artist mark, watermark, frame, border, cropped head, full body, distorted face, different person, different face, bright background, oversaturated, harsh lines, vertical streaks"
+      },
+      "raw_intermediate_filename": "cast280e_v7.png",
+      "postprocess": "Selected low-denoise v7 using the warm-smiling c stage as IP-Adapter anchor and d as init for expression continuity; no retouch needed.",
+      "source_factory_stage_sha256": "c77707e2d2099094ac133928f3a050c111a03bdda0b10e1862f30bd254280393",
+      "old_matches_factory_framed": true
+    },
+    "cast261e": {
+      "issue": "Late-stage age and identity drift at age 85",
+      "identity_id": "cast261",
+      "method": "SDXL image-to-image reference edit with IP-Adapter Plus (existing local weights), low-denoise matte-preserving pass",
+      "anchor_asset": {
+        "path": "assets/portraits/cast261d.webp",
+        "sha256": "c3492ef58ac6507315a00686613686560ea492c24660df544a097fae2754192c",
+        "bytes": 22164,
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          640,
+          800
+        ]
+      },
+      "init_image_asset": {
+        "path": "assets/portraits/cast261d.webp",
+        "sha256": "c3492ef58ac6507315a00686613686560ea492c24660df544a097fae2754192c",
+        "bytes": 22164,
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          640,
+          800
+        ]
+      },
+      "source_factory_stage": "Portrait-Lab-Factory-V6/batch-22/framed/cast261-85.webp",
+      "old": {
+        "path": "assets/portraits/cast261e.webp",
+        "sha256": "8b5119c79cd0f4c26e2ffe0980366df617e7722e0ce50fb93fe0458c7e23cf3f",
+        "bytes": 24716,
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          640,
+          800
+        ]
+      },
+      "new": {
+        "path": "docs/portrait-repair/overlay/assets/portraits/cast261e.webp",
+        "sha256": "9252b88278c0dc0d1a87a746d79df210e32c2a09bcfab2017a31a20564027a1d",
+        "bytes": 26800,
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          640,
+          800
+        ]
+      },
+      "raw_final_png_sha256": "58221c8f1c496e82d0e485ae19b3b0082fe620bdbc81c1d0388d0a5696429875",
+      "mean_luminance_old_255": 71.95,
+      "mean_luminance_new_255": 74.55,
+      "params": {
+        "seed": 261202,
+        "denoise": 0.34,
+        "steps": 30,
+        "cfg": 6.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "width": 640,
+        "height": 800,
+        "size": [
+          640,
+          800
+        ],
+        "ipadapter_weight": 0.44,
+        "ipadapter_weight_type": "linear",
+        "ipadapter_combine_embeds": "concat",
+        "ipadapter_embeds_scaling": "V only",
+        "positive_prompt": "Realistic hand-painted oil portrait, matte brushwork, muted earth tones, taupe background, close head and shoulders, soft light, editorial political portrait. 85-year-old woman, olive skin, silver-streaked dark brown hair in a neat bun, olive green jacket, white top, calm slight smile, same face, same clothing, natural gradual aging, soft matte wrinkles.",
+        "negative_prompt": "hood, hat, hair down, open mouth, teeth, different face, young face, cartoon, caricature, anime, vector, sketch, photo, glossy, shiny, plastic, neon, text, signature, initials, artist mark, watermark, frame, border, cropped head, full body, distorted face, different person, different face, bright background, oversaturated, harsh lines, vertical streaks"
+      },
+      "raw_intermediate_filename": "cast261e_v6.png",
+      "postprocess": "Selected low-denoise v6 after larger strip review; retains olive jacket, bun silhouette and matte texture; corner checked clean; no retouch needed.",
+      "source_factory_stage_sha256": "8b5119c79cd0f4c26e2ffe0980366df617e7722e0ce50fb93fe0458c7e23cf3f",
+      "old_matches_factory_framed": true
+    },
+    "cast127d": {
+      "issue": "Age and identity drift at age 72",
+      "identity_id": "cast127",
+      "method": "SDXL image-to-image reference edit with IP-Adapter Plus (existing local weights), low-denoise matte-preserving pass",
+      "anchor_asset": {
+        "path": "assets/portraits/cast127c.webp",
+        "sha256": "1296afe2879a2eee9e275aaa813e6c69518187ba8396fa2b59944d08a4c0b26b",
+        "bytes": 18976,
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          640,
+          800
+        ]
+      },
+      "init_image_asset": {
+        "path": "assets/portraits/cast127c.webp",
+        "sha256": "1296afe2879a2eee9e275aaa813e6c69518187ba8396fa2b59944d08a4c0b26b",
+        "bytes": 18976,
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          640,
+          800
+        ]
+      },
+      "source_factory_stage": "Portrait-Lab-Factory-V6/batch-11/framed/cast127-72.webp",
+      "old": {
+        "path": "assets/portraits/cast127d.webp",
+        "sha256": "fcbf4d52deeda8d81340b6f601132d9abf6ec79830a2c3086c1f40f1a6d87941",
+        "bytes": 20744,
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          640,
+          800
+        ]
+      },
+      "new": {
+        "path": "docs/portrait-repair/overlay/assets/portraits/cast127d.webp",
+        "sha256": "b86f0675c819617dd766e1b2164b17592dfccb4f31287cc34ad80841cc06f3f0",
+        "bytes": 23082,
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          640,
+          800
+        ]
+      },
+      "raw_final_png_sha256": "3bd611eeea3823cd818c3c1345ae49dc33b9d0c86f9ec63432e2fdf6561bd69f",
+      "mean_luminance_old_255": 91.39,
+      "mean_luminance_new_255": 90.22,
+      "params": {
+        "seed": 127102,
+        "denoise": 0.34,
+        "steps": 30,
+        "cfg": 6.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "width": 640,
+        "height": 800,
+        "size": [
+          640,
+          800
+        ],
+        "ipadapter_weight": 0.42,
+        "ipadapter_weight_type": "linear",
+        "ipadapter_combine_embeds": "concat",
+        "ipadapter_embeds_scaling": "V only",
+        "positive_prompt": "Realistic hand-painted oil portrait, matte brushwork, muted earth tones, taupe background, close head and shoulders, soft light, editorial political portrait. 72-year-old woman, olive skin, angular cheekbones, sleek dark brown bun hair with subtle gray at temples, navy suit, pale blue shirt, composed focused expression, same face, same clothing, natural gradual aging, soft matte fine lines.",
+        "negative_prompt": "narrow gaunt face, severe frown, angry, open mouth, teeth, hair down, young face, scar, cartoon, caricature, anime, vector, sketch, photo, glossy, shiny, plastic, neon, text, signature, initials, artist mark, watermark, frame, border, cropped head, full body, distorted face, different person, different face, bright background, oversaturated, harsh lines, vertical streaks"
+      },
+      "raw_intermediate_filename": "cast127d_v6.png",
+      "postprocess": "Selected low-denoise v6 after rejecting cheek/neck crack artifacts in the first high-IP-Adapter pass; no retouch needed.",
+      "source_factory_stage_sha256": "fcbf4d52deeda8d81340b6f601132d9abf6ec79830a2c3086c1f40f1a6d87941",
+      "old_matches_factory_framed": true
+    },
+    "cast127e": {
+      "issue": "Age and identity drift at age 85",
+      "identity_id": "cast127",
+      "method": "SDXL image-to-image reference edit with IP-Adapter Plus (existing local weights), low-denoise matte-preserving pass",
+      "anchor_asset": {
+        "path": "docs/portrait-repair/raw/cast127d.png",
+        "sha256": "3bd611eeea3823cd818c3c1345ae49dc33b9d0c86f9ec63432e2fdf6561bd69f",
+        "bytes": 498781,
+        "format": "PNG",
+        "mode": "RGB",
+        "size": [
+          640,
+          800
+        ]
+      },
+      "init_image_asset": {
+        "path": "docs/portrait-repair/raw/cast127d.png",
+        "sha256": "3bd611eeea3823cd818c3c1345ae49dc33b9d0c86f9ec63432e2fdf6561bd69f",
+        "bytes": 498781,
+        "format": "PNG",
+        "mode": "RGB",
+        "size": [
+          640,
+          800
+        ]
+      },
+      "source_factory_stage": "Portrait-Lab-Factory-V6/batch-11/framed/cast127-85.webp",
+      "old": {
+        "path": "assets/portraits/cast127e.webp",
+        "sha256": "f6a36dfdb4e9bc53aa62639834ae710cd4a818af84646cbe68fcf644dc781ef0",
+        "bytes": 21408,
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          640,
+          800
+        ]
+      },
+      "new": {
+        "path": "docs/portrait-repair/overlay/assets/portraits/cast127e.webp",
+        "sha256": "5d519f71eb94766afe16f160867a3a027dfc12306f02d719f092e24e8d5faad6",
+        "bytes": 24066,
+        "format": "WEBP",
+        "mode": "RGB",
+        "size": [
+          640,
+          800
+        ]
+      },
+      "raw_final_png_sha256": "2c454c73ce2bd61dfe0cf7d38917964248b8fc7f06981446786bfab6a3b776b2",
+      "mean_luminance_old_255": 95.06,
+      "mean_luminance_new_255": 91.43,
+      "params": {
+        "seed": 127403,
+        "denoise": 0.42,
+        "steps": 34,
+        "cfg": 5.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "width": 640,
+        "height": 800,
+        "size": [
+          640,
+          800
+        ],
+        "ipadapter_weight": 0.22,
+        "ipadapter_weight_type": "linear",
+        "ipadapter_combine_embeds": "concat",
+        "ipadapter_embeds_scaling": "V only",
+        "positive_prompt": "Realistic hand-painted oil portrait, matte brushwork, muted earth tones, taupe background, close head and shoulders, soft light, editorial political portrait. elderly 85-year-old woman, olive skin, angular cheekbones, silver-gray brown bun hair, navy suit, pale blue shirt, calm dignified expression, same face, same clothing, pronounced natural age lines, sagging cheeks, soft matte deep wrinkles, aged 85.",
+        "negative_prompt": "cartoon, caricature, anime, vector, sketch, photo, glossy, shiny, plastic, neon, text, signature, initials, artist mark, watermark, frame, border, cropped head, full body, distorted face, different person, different face, bright background, oversaturated, harsh lines, vertical streaks, hood, hat, hair down, open mouth, teeth, young face, youthful skin, smooth skin, red cheeks, rosy cheeks, blush, heavy makeup"
+      },
+      "raw_intermediate_filename": "cast127e_v11.png",
+      "postprocess": "Generated from repaired cast127d at low IP-Adapter weight; selected v11 after rejecting glossy cheeks, rosy blotches and vertical background strokes; no retouch needed.",
+      "source_factory_stage_sha256": "f6a36dfdb4e9bc53aa62639834ae710cd4a818af84646cbe68fcf644dc781ef0",
+      "old_matches_factory_framed": true
+    }
+  },
+  "screenshots": {
+    "capture_report": "docs/portrait-repair/capture-report.json",
+    "capture_report_sha256": "839b31c11d8477908d40f5900f570ce4f342ab325f97b0c21bdfbe51a720ab33",
+    "screen": "actual game Office screen via index.html, 1440x900 CSS viewport, device scale 2, seed 1219, same name/identity/office state",
+    "individual_before_after_pngs": 18,
+    "full_five_stage_strip_pngs": 14,
+    "overlay_requests_before": [],
+    "overlay_requests_after": [
+      "cast103e.webp",
+      "cast127d.webp",
+      "cast127e.webp",
+      "cast238d.webp",
+      "cast251e.webp",
+      "cast253d.webp",
+      "cast253e.webp",
+      "cast261e.webp",
+      "cast280e.webp"
+    ],
+    "save_load_identity_parity": {
+      "checks": 14,
+      "all_ok": true
+    }
+  },
+  "review": {
+    "agent_visual_review": "Reviewed all full 5-stage strips and larger crops after regeneration: cast251e/cast253e have no head hood; cast253d/e and cast127d/e age gradually from the same face; cast103e aligns head scale with adjacent d; cast238d is clean-shaven with smile continuity; cast280e keeps a warm subtle smile and light stubble; cast261e retains the bun and olive jacket; taupe/dark matte backgrounds and brushwork retained. This is agent review, not owner acceptance.",
+    "rejected_variants": "First high-IP-Adapter pass (weight .78-.84, denoise .46-.52) rejected after larger strip review showed glossy skin, vertical background panels and cheek/neck crack artifacts (especially cast127d/e and cast253d/e). Low-denoise pass selected. cast253d v7/v8, cast253e v10/v11 and cast127e v10/v12 rejected for background panels, gloss or rosy blotches; cast127e v11 selected.",
+    "limits": "No claim of perfection; owner must review the PNG evidence before any integration. Identity preservation is visual judgment, not biometric verification."
+  }
+}

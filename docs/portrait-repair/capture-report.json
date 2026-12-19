@@ -1,0 +1,789 @@
+{
+  "schema": "republic.portrait-repair.capture/1",
+  "createdAt": "2026-12-19T21:27:13.099Z",
+  "branch": "freebuff/portrait-repair-1219",
+  "seed": "1219",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "deviceScaleFactor": 2,
+  "identities": [
+    "cast251",
+    "cast253",
+    "cast103",
+    "cast238",
+    "cast280",
+    "cast261",
+    "cast127"
+  ],
+  "targets": {
+    "cast251e": "cast251",
+    "cast253d": "cast253",
+    "cast253e": "cast253",
+    "cast103e": "cast103",
+    "cast238d": "cast238",
+    "cast280e": "cast280",
+    "cast261e": "cast261",
+    "cast127d": "cast127",
+    "cast127e": "cast127"
+  },
+  "screenshots": [
+    {
+      "version": "before",
+      "stage": "cast251e",
+      "identity": "cast251",
+      "age": 85,
+      "file": "screenshots/before_cast251e.png",
+      "sha256": "d7f5ba268dfea49db981c4f5419398bb2ea436194c8000c71c015c0d692e3381",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "renderedSrc": "assets/portraits/cast251e.webp",
+      "renderedNatural": [
+        640,
+        800
+      ],
+      "renderedFile": "cast251e",
+      "overlaySource": "assets/portraits/cast251e.webp"
+    },
+    {
+      "version": "before",
+      "stage": "cast253d",
+      "identity": "cast253",
+      "age": 72,
+      "file": "screenshots/before_cast253d.png",
+      "sha256": "78f9f9672c821524ef5b2f2b529f962fe4aaebf0b0915331f3dee7779b5e6d0e",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "renderedSrc": "assets/portraits/cast253d.webp",
+      "renderedNatural": [
+        640,
+        800
+      ],
+      "renderedFile": "cast253d",
+      "overlaySource": "assets/portraits/cast253d.webp"
+    },
+    {
+      "version": "before",
+      "stage": "cast253e",
+      "identity": "cast253",
+      "age": 85,
+      "file": "screenshots/before_cast253e.png",
+      "sha256": "74e261c2abe5665ae69aaac044320beb375bf3d8bba0e52e601b707ea96acd90",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "renderedSrc": "assets/portraits/cast253e.webp",
+      "renderedNatural": [
+        640,
+        800
+      ],
+      "renderedFile": "cast253e",
+      "overlaySource": "assets/portraits/cast253e.webp"
+    },
+    {
+      "version": "before",
+      "stage": "cast103e",
+      "identity": "cast103",
+      "age": 85,
+      "file": "screenshots/before_cast103e.png",
+      "sha256": "86b44c86600340d1ef31c3345f4eab32025177d4113884389754ef901c1d2712",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "renderedSrc": "assets/portraits/cast103e.webp",
+      "renderedNatural": [
+        640,
+        800
+      ],
+      "renderedFile": "cast103e",
+      "overlaySource": "assets/portraits/cast103e.webp"
+    },
+    {
+      "version": "before",
+      "stage": "cast238d",
+      "identity": "cast238",
+      "age": 72,
+      "file": "screenshots/before_cast238d.png",
+      "sha256": "61e90f7fb78df254fda9c29e68813b491c99ea47e6297a99685930a1b773415c",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "renderedSrc": "assets/portraits/cast238d.webp",
+      "renderedNatural": [
+        640,
+        800
+      ],
+      "renderedFile": "cast238d",
+      "overlaySource": "assets/portraits/cast238d.webp"
+    },
+    {
+      "version": "before",
+      "stage": "cast280e",
+      "identity": "cast280",
+      "age": 85,
+      "file": "screenshots/before_cast280e.png",
+      "sha256": "cd3d952ef5490ca15e81478621cf3c5e8a5f8d537bba81aeab71091fbd101289",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "renderedSrc": "assets/portraits/cast280e.webp",
+      "renderedNatural": [
+        640,
+        800
+      ],
+      "renderedFile": "cast280e",
+      "overlaySource": "assets/portraits/cast280e.webp"
+    },
+    {
+      "version": "before",
+      "stage": "cast261e",
+      "identity": "cast261",
+      "age": 85,
+      "file": "screenshots/before_cast261e.png",
+      "sha256": "9ddd9c20934e55355c95afd67cf71a02183be7c91b55bc508a0ce63e62cbfea7",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "renderedSrc": "assets/portraits/cast261e.webp",
+      "renderedNatural": [
+        640,
+        800
+      ],
+      "renderedFile": "cast261e",
+      "overlaySource": "assets/portraits/cast261e.webp"
+    },
+    {
+      "version": "before",
+      "stage": "cast127d",
+      "identity": "cast127",
+      "age": 72,
+      "file": "screenshots/before_cast127d.png",
+      "sha256": "34f8123726e13085730ef131b3ad457558d564b3f7247fed837afd91f14bfc37",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "renderedSrc": "assets/portraits/cast127d.webp",
+      "renderedNatural": [
+        640,
+        800
+      ],
+      "renderedFile": "cast127d",
+      "overlaySource": "assets/portraits/cast127d.webp"
+    },
+    {
+      "version": "before",
+      "stage": "cast127e",
+      "identity": "cast127",
+      "age": 85,
+      "file": "screenshots/before_cast127e.png",
+      "sha256": "902f0f004b9c4fbd7e9361cd83fd778e8449e212d0aece6229f45e0690159aba",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "renderedSrc": "assets/portraits/cast127e.webp",
+      "renderedNatural": [
+        640,
+        800
+      ],
+      "renderedFile": "cast127e",
+      "overlaySource": "assets/portraits/cast127e.webp"
+    },
+    {
+      "version": "after",
+      "stage": "cast251e",
+      "identity": "cast251",
+      "age": 85,
+      "file": "screenshots/after_cast251e.png",
+      "sha256": "360b24bba955fb41a6f7099874ec781db355aaf344b19f3d4e98c57bad5031ca",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "renderedSrc": "assets/portraits/cast251e.webp",
+      "renderedNatural": [
+        640,
+        800
+      ],
+      "renderedFile": "cast251e",
+      "overlaySource": "overlay/assets/portraits/cast251e.webp"
+    },
+    {
+      "version": "after",
+      "stage": "cast253d",
+      "identity": "cast253",
+      "age": 72,
+      "file": "screenshots/after_cast253d.png",
+      "sha256": "a63a5f1649011f357615594b1e0e73679391b7f2d33092a458481fc1abd71976",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "renderedSrc": "assets/portraits/cast253d.webp",
+      "renderedNatural": [
+        640,
+        800
+      ],
+      "renderedFile": "cast253d",
+      "overlaySource": "overlay/assets/portraits/cast253d.webp"
+    },
+    {
+      "version": "after",
+      "stage": "cast253e",
+      "identity": "cast253",
+      "age": 85,
+      "file": "screenshots/after_cast253e.png",
+      "sha256": "0f4152f23f147257a25cfdb164822f4ec938ac673fa8d2f08a6caa0cf3be6fff",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "renderedSrc": "assets/portraits/cast253e.webp",
+      "renderedNatural": [
+        640,
+        800
+      ],
+      "renderedFile": "cast253e",
+      "overlaySource": "overlay/assets/portraits/cast253e.webp"
+    },
+    {
+      "version": "after",
+      "stage": "cast103e",
+      "identity": "cast103",
+      "age": 85,
+      "file": "screenshots/after_cast103e.png",
+      "sha256": "f54f1db0263c7c7b45e1c9ca1ee51700d028ad88910279d15dde3bb37ad122f2",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "renderedSrc": "assets/portraits/cast103e.webp",
+      "renderedNatural": [
+        640,
+        800
+      ],
+      "renderedFile": "cast103e",
+      "overlaySource": "overlay/assets/portraits/cast103e.webp"
+    },
+    {
+      "version": "after",
+      "stage": "cast238d",
+      "identity": "cast238",
+      "age": 72,
+      "file": "screenshots/after_cast238d.png",
+      "sha256": "3c62560eeadf49643d89de286840fd67d15344e6864feba48cffc8cf64f39e3f",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "renderedSrc": "assets/portraits/cast238d.webp",
+      "renderedNatural": [
+        640,
+        800
+      ],
+      "renderedFile": "cast238d",
+      "overlaySource": "overlay/assets/portraits/cast238d.webp"
+    },
+    {
+      "version": "after",
+      "stage": "cast280e",
+      "identity": "cast280",
+      "age": 85,
+      "file": "screenshots/after_cast280e.png",
+      "sha256": "d6a5d12ff5635e94d0362d28856ff763c4c752130192c63c0499295c3add83fb",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "renderedSrc": "assets/portraits/cast280e.webp",
+      "renderedNatural": [
+        640,
+        800
+      ],
+      "renderedFile": "cast280e",
+      "overlaySource": "overlay/assets/portraits/cast280e.webp"
+    },
+    {
+      "version": "after",
+      "stage": "cast261e",
+      "identity": "cast261",
+      "age": 85,
+      "file": "screenshots/after_cast261e.png",
+      "sha256": "989b7edb0ac5185d116cc8ead18ee9510bf53fad3b7246b401c045f540b04a15",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "renderedSrc": "assets/portraits/cast261e.webp",
+      "renderedNatural": [
+        640,
+        800
+      ],
+      "renderedFile": "cast261e",
+      "overlaySource": "overlay/assets/portraits/cast261e.webp"
+    },
+    {
+      "version": "after",
+      "stage": "cast127d",
+      "identity": "cast127",
+      "age": 72,
+      "file": "screenshots/after_cast127d.png",
+      "sha256": "7aa740ac91d849d832f5d719c7da52544a8419dc12a7fb899ca50e7ec3fc5798",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "renderedSrc": "assets/portraits/cast127d.webp",
+      "renderedNatural": [
+        640,
+        800
+      ],
+      "renderedFile": "cast127d",
+      "overlaySource": "overlay/assets/portraits/cast127d.webp"
+    },
+    {
+      "version": "after",
+      "stage": "cast127e",
+      "identity": "cast127",
+      "age": 85,
+      "file": "screenshots/after_cast127e.png",
+      "sha256": "fef00fe61423e967a76b93dce6308cdf0e51e9be2180f077a660dc65a893ed1c",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "renderedSrc": "assets/portraits/cast127e.webp",
+      "renderedNatural": [
+        640,
+        800
+      ],
+      "renderedFile": "cast127e",
+      "overlaySource": "overlay/assets/portraits/cast127e.webp"
+    }
+  ],
+  "strips": [
+    {
+      "version": "before",
+      "identity": "cast251",
+      "file": "docs/portrait-repair/screenshots/before_cast251_strip.png",
+      "sha256": "92458e1572af7ea0d8fd20f130ff162bbb03e8029584afe88537f73bb4d9d0aa"
+    },
+    {
+      "version": "before",
+      "identity": "cast253",
+      "file": "docs/portrait-repair/screenshots/before_cast253_strip.png",
+      "sha256": "2f30f903cdcd4817051f03bf1b88dc5441df19a9c9ec8b5a8b51970163e31b99"
+    },
+    {
+      "version": "before",
+      "identity": "cast103",
+      "file": "docs/portrait-repair/screenshots/before_cast103_strip.png",
+      "sha256": "78231eff9cbffc471bab0f284d14e327ab1764c276f1f0be6499c2a7b440c2ce"
+    },
+    {
+      "version": "before",
+      "identity": "cast238",
+      "file": "docs/portrait-repair/screenshots/before_cast238_strip.png",
+      "sha256": "3c9e7c2a0298e74be7663eb87e223ff7ea9c4fb256926d10cb5d9bdbdc55281c"
+    },
+    {
+      "version": "before",
+      "identity": "cast280",
+      "file": "docs/portrait-repair/screenshots/before_cast280_strip.png",
+      "sha256": "f66a4f3cb320e715bb571189958c904d828ad6a5aea8daf50abeff4b5ddc79a9"
+    },
+    {
+      "version": "before",
+      "identity": "cast261",
+      "file": "docs/portrait-repair/screenshots/before_cast261_strip.png",
+      "sha256": "63b2d882bad6d0c72460f2e9d3c4cafc8848222e2c0ff26d7630a4eac51e9874"
+    },
+    {
+      "version": "before",
+      "identity": "cast127",
+      "file": "docs/portrait-repair/screenshots/before_cast127_strip.png",
+      "sha256": "ee7b8dbc421357a1fac1bd17c45042d09e993ca27d1b6e2400f011b310257892"
+    },
+    {
+      "version": "after",
+      "identity": "cast251",
+      "file": "docs/portrait-repair/screenshots/after_cast251_strip.png",
+      "sha256": "c44c7548f8be6c657942cff0137983b620b325411ef897b329540d98760dd49d"
+    },
+    {
+      "version": "after",
+      "identity": "cast253",
+      "file": "docs/portrait-repair/screenshots/after_cast253_strip.png",
+      "sha256": "206c1ccfbaf79d6baf990ca7f679ad0b022155a9b22afced637f5fcf511ae86c"
+    },
+    {
+      "version": "after",
+      "identity": "cast103",
+      "file": "docs/portrait-repair/screenshots/after_cast103_strip.png",
+      "sha256": "f88c7b67bb235fe34d99906a31b4187e76c741d485514ddef3c1a8931cb046e6"
+    },
+    {
+      "version": "after",
+      "identity": "cast238",
+      "file": "docs/portrait-repair/screenshots/after_cast238_strip.png",
+      "sha256": "48123cbda34edaa7b3d58f3991f47a02b9ab4a9208d92222ab53dfa7b9e9726f"
+    },
+    {
+      "version": "after",
+      "identity": "cast280",
+      "file": "docs/portrait-repair/screenshots/after_cast280_strip.png",
+      "sha256": "699b239f878cc515a3c2cf2442eca9fda981473fbcbbde79e6aa1e1128e179db"
+    },
+    {
+      "version": "after",
+      "identity": "cast261",
+      "file": "docs/portrait-repair/screenshots/after_cast261_strip.png",
+      "sha256": "3decb37b9892daa21d1c746a1b2911e38224e0e650268ec0fc5fd3f06f9eb79b"
+    },
+    {
+      "version": "after",
+      "identity": "cast127",
+      "file": "docs/portrait-repair/screenshots/after_cast127_strip.png",
+      "sha256": "e5058dcf3626271e57840a919d52a394fde7a748cad4a8f8c53f54c1ecfc095e"
+    }
+  ],
+  "parity": [
+    {
+      "version": "before",
+      "identity": "cast251",
+      "ok": true,
+      "samePid": true,
+      "sameApp": true,
+      "sameFile": true,
+      "pid": "cast251",
+      "file": "cast251e",
+      "initial": {
+        "pid": "cast251",
+        "age": 28,
+        "app": {
+          "pid": "cast251",
+          "g": 0,
+          "sk": 6,
+          "hairC": 1,
+          "facial": 0,
+          "glasses": 0
+        }
+      }
+    },
+    {
+      "version": "before",
+      "identity": "cast253",
+      "ok": true,
+      "samePid": true,
+      "sameApp": true,
+      "sameFile": true,
+      "pid": "cast253",
+      "file": "cast253e",
+      "initial": {
+        "pid": "cast253",
+        "age": 28,
+        "app": {
+          "pid": "cast253",
+          "g": 0,
+          "sk": 1,
+          "hairC": 0,
+          "facial": 0,
+          "glasses": 0
+        }
+      }
+    },
+    {
+      "version": "before",
+      "identity": "cast103",
+      "ok": true,
+      "samePid": true,
+      "sameApp": true,
+      "sameFile": true,
+      "pid": "cast103",
+      "file": "cast103e",
+      "initial": {
+        "pid": "cast103",
+        "age": 28,
+        "app": {
+          "pid": "cast103",
+          "g": 0,
+          "sk": 0,
+          "hairC": 0,
+          "facial": 0,
+          "glasses": 0
+        }
+      }
+    },
+    {
+      "version": "before",
+      "identity": "cast238",
+      "ok": true,
+      "samePid": true,
+      "sameApp": true,
+      "sameFile": true,
+      "pid": "cast238",
+      "file": "cast238e",
+      "initial": {
+        "pid": "cast238",
+        "age": 28,
+        "app": {
+          "pid": "cast238",
+          "g": 2,
+          "sk": 6,
+          "hairC": 0,
+          "facial": 0,
+          "glasses": 0
+        }
+      }
+    },
+    {
+      "version": "before",
+      "identity": "cast280",
+      "ok": true,
+      "samePid": true,
+      "sameApp": true,
+      "sameFile": true,
+      "pid": "cast280",
+      "file": "cast280e",
+      "initial": {
+        "pid": "cast280",
+        "age": 28,
+        "app": {
+          "pid": "cast280",
+          "g": 2,
+          "sk": 0,
+          "hairC": 0,
+          "facial": 1,
+          "glasses": 0
+        }
+      }
+    },
+    {
+      "version": "before",
+      "identity": "cast261",
+      "ok": true,
+      "samePid": true,
+      "sameApp": true,
+      "sameFile": true,
+      "pid": "cast261",
+      "file": "cast261e",
+      "initial": {
+        "pid": "cast261",
+        "age": 28,
+        "app": {
+          "pid": "cast261",
+          "g": 0,
+          "sk": 0,
+          "hairC": 1,
+          "facial": 0,
+          "glasses": 0
+        }
+      }
+    },
+    {
+      "version": "before",
+      "identity": "cast127",
+      "ok": true,
+      "samePid": true,
+      "sameApp": true,
+      "sameFile": true,
+      "pid": "cast127",
+      "file": "cast127e",
+      "initial": {
+        "pid": "cast127",
+        "age": 28,
+        "app": {
+          "pid": "cast127",
+          "g": 0,
+          "sk": 2,
+          "hairC": 1,
+          "facial": 0,
+          "glasses": 0
+        }
+      }
+    },
+    {
+      "version": "after",
+      "identity": "cast251",
+      "ok": true,
+      "samePid": true,
+      "sameApp": true,
+      "sameFile": true,
+      "pid": "cast251",
+      "file": "cast251e",
+      "initial": {
+        "pid": "cast251",
+        "age": 28,
+        "app": {
+          "pid": "cast251",
+          "g": 0,
+          "sk": 6,
+          "hairC": 1,
+          "facial": 0,
+          "glasses": 0
+        }
+      }
+    },
+    {
+      "version": "after",
+      "identity": "cast253",
+      "ok": true,
+      "samePid": true,
+      "sameApp": true,
+      "sameFile": true,
+      "pid": "cast253",
+      "file": "cast253e",
+      "initial": {
+        "pid": "cast253",
+        "age": 28,
+        "app": {
+          "pid": "cast253",
+          "g": 0,
+          "sk": 1,
+          "hairC": 0,
+          "facial": 0,
+          "glasses": 0
+        }
+      }
+    },
+    {
+      "version": "after",
+      "identity": "cast103",
+      "ok": true,
+      "samePid": true,
+      "sameApp": true,
+      "sameFile": true,
+      "pid": "cast103",
+      "file": "cast103e",
+      "initial": {
+        "pid": "cast103",
+        "age": 28,
+        "app": {
+          "pid": "cast103",
+          "g": 0,
+          "sk": 0,
+          "hairC": 0,
+          "facial": 0,
+          "glasses": 0
+        }
+      }
+    },
+    {
+      "version": "after",
+      "identity": "cast238",
+      "ok": true,
+      "samePid": true,
+      "sameApp": true,
+      "sameFile": true,
+      "pid": "cast238",
+      "file": "cast238e",
+      "initial": {
+        "pid": "cast238",
+        "age": 28,
+        "app": {
+          "pid": "cast238",
+          "g": 2,
+          "sk": 6,
+          "hairC": 0,
+          "facial": 0,
+          "glasses": 0
+        }
+      }
+    },
+    {
+      "version": "after",
+      "identity": "cast280",
+      "ok": true,
+      "samePid": true,
+      "sameApp": true,
+      "sameFile": true,
+      "pid": "cast280",
+      "file": "cast280e",
+      "initial": {
+        "pid": "cast280",
+        "age": 28,
+        "app": {
+          "pid": "cast280",
+          "g": 2,
+          "sk": 0,
+          "hairC": 0,
+          "facial": 1,
+          "glasses": 0
+        }
+      }
+    },
+    {
+      "version": "after",
+      "identity": "cast261",
+      "ok": true,
+      "samePid": true,
+      "sameApp": true,
+      "sameFile": true,
+      "pid": "cast261",
+      "file": "cast261e",
+      "initial": {
+        "pid": "cast261",
+        "age": 28,
+        "app": {
+          "pid": "cast261",
+          "g": 0,
+          "sk": 0,
+          "hairC": 1,
+          "facial": 0,
+          "glasses": 0
+        }
+      }
+    },
+    {
+      "version": "after",
+      "identity": "cast127",
+      "ok": true,
+      "samePid": true,
+      "sameApp": true,
+      "sameFile": true,
+      "pid": "cast127",
+      "file": "cast127e",
+      "initial": {
+        "pid": "cast127",
+        "age": 28,
+        "app": {
+          "pid": "cast127",
+          "g": 0,
+          "sk": 2,
+          "hairC": 1,
+          "facial": 0,
+          "glasses": 0
+        }
+      }
+    }
+  ],
+  "overlayHits": {
+    "before": [],
+    "after": [
+      "cast103e.webp",
+      "cast127d.webp",
+      "cast127e.webp",
+      "cast238d.webp",
+      "cast251e.webp",
+      "cast253d.webp",
+      "cast253e.webp",
+      "cast261e.webp",
+      "cast280e.webp"
+    ]
+  },
+  "errors": [],
+  "screenshotCount": 18,
+  "stripCount": 14,
+  "ok": true
+}
