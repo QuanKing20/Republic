@@ -1,0 +1,511 @@
+{
+  "source": {
+    "files": 97,
+    "lines": 17285,
+    "functions": 6615,
+    "parseErrors": [],
+    "signalCounts": {
+      "html-insertion": 87,
+      "empty-catch": 73
+    }
+  },
+  "runtime": {
+    "functionCounts": {
+      "matched_zero": 2249,
+      "entered": 1969,
+      "unmatched": 2397
+    },
+    "totalFunctions": 6615,
+    "exactRangeMatches": 4218,
+    "files": {
+      "alliance.js": {
+        "matched_zero": 36,
+        "entered": 20,
+        "unmatched": 24
+      },
+      "almanac.js": {
+        "entered": 53,
+        "matched_zero": 71,
+        "unmatched": 58
+      },
+      "art.js": {
+        "entered": 54,
+        "matched_zero": 4
+      },
+      "beliefs.js": {
+        "entered": 18,
+        "matched_zero": 8,
+        "unmatched": 4
+      },
+      "calendar.js": {
+        "entered": 15,
+        "matched_zero": 4
+      },
+      "campaign.js": {
+        "entered": 18,
+        "matched_zero": 25,
+        "unmatched": 24
+      },
+      "candidacy.js": {
+        "entered": 31,
+        "matched_zero": 22,
+        "unmatched": 5
+      },
+      "career.js": {
+        "entered": 42,
+        "matched_zero": 46,
+        "unmatched": 42
+      },
+      "ch61-r1.js": {
+        "entered": 4,
+        "matched_zero": 10,
+        "unmatched": 1
+      },
+      "ch65-r1.js": {
+        "entered": 1,
+        "matched_zero": 1
+      },
+      "ch76-workspace.js": {
+        "entered": 32,
+        "matched_zero": 5
+      },
+      "ch79-editorial.js": {
+        "entered": 3
+      },
+      "ch80.js": {
+        "entered": 46,
+        "matched_zero": 28,
+        "unmatched": 4
+      },
+      "chamber-adapter.js": {
+        "entered": 10,
+        "matched_zero": 9,
+        "unmatched": 9
+      },
+      "chamber-art.js": {
+        "entered": 4,
+        "matched_zero": 36,
+        "unmatched": 26
+      },
+      "chamber-ch40.js": {
+        "entered": 8,
+        "matched_zero": 1
+      },
+      "chamber-ch42.js": {
+        "entered": 6,
+        "matched_zero": 7,
+        "unmatched": 5
+      },
+      "chamber-ch52.js": {
+        "entered": 10,
+        "matched_zero": 22,
+        "unmatched": 14
+      },
+      "chamber-ch57-people.js": {
+        "entered": 9,
+        "matched_zero": 44,
+        "unmatched": 46
+      },
+      "chamber-ch58.js": {
+        "entered": 5,
+        "matched_zero": 4,
+        "unmatched": 2
+      },
+      "chamber-ch59.js": {
+        "entered": 31,
+        "matched_zero": 4
+      },
+      "chamber-ch63.js": {
+        "entered": 11,
+        "matched_zero": 6
+      },
+      "chamber-ch67.js": {
+        "entered": 48,
+        "matched_zero": 24,
+        "unmatched": 37
+      },
+      "chamber-ch70.js": {
+        "entered": 11,
+        "matched_zero": 22,
+        "unmatched": 7
+      },
+      "chamber-ch73.js": {
+        "entered": 11,
+        "matched_zero": 1
+      },
+      "chamber-institutional.js": {
+        "entered": 16,
+        "matched_zero": 13,
+        "unmatched": 13
+      },
+      "chamber-office-national.js": {
+        "entered": 9,
+        "matched_zero": 2
+      },
+      "chamber-v83-charts.js": {
+        "entered": 3
+      },
+      "chamber-v84-a11y.js": {
+        "entered": 7,
+        "matched_zero": 2
+      },
+      "congress.js": {
+        "entered": 81,
+        "matched_zero": 73,
+        "unmatched": 91
+      },
+      "contest.js": {
+        "entered": 40,
+        "matched_zero": 34,
+        "unmatched": 31
+      },
+      "courts.js": {
+        "entered": 15,
+        "matched_zero": 35,
+        "unmatched": 64
+      },
+      "crew.js": {
+        "entered": 4,
+        "matched_zero": 32,
+        "unmatched": 31
+      },
+      "data.js": {
+        "entered": 1
+      },
+      "deskview.js": {
+        "entered": 32,
+        "matched_zero": 10,
+        "unmatched": 11
+      },
+      "drafting.js": {
+        "matched_zero": 25,
+        "entered": 12,
+        "unmatched": 32
+      },
+      "econ.js": {
+        "entered": 18
+      },
+      "economy.js": {
+        "entered": 28,
+        "matched_zero": 3
+      },
+      "econui.js": {
+        "entered": 26,
+        "matched_zero": 12,
+        "unmatched": 21
+      },
+      "elections.js": {
+        "matched_zero": 42,
+        "entered": 1,
+        "unmatched": 50
+      },
+      "encyc.js": {
+        "entered": 8
+      },
+      "energy.js": {
+        "entered": 36,
+        "matched_zero": 65,
+        "unmatched": 20
+      },
+      "energyui.js": {
+        "entered": 33,
+        "matched_zero": 40,
+        "unmatched": 47
+      },
+      "exdesk.js": {
+        "entered": 1,
+        "matched_zero": 42,
+        "unmatched": 130
+      },
+      "exec.js": {
+        "entered": 23,
+        "matched_zero": 96,
+        "unmatched": 77
+      },
+      "exgov.js": {
+        "entered": 34,
+        "matched_zero": 36,
+        "unmatched": 30
+      },
+      "exview.js": {
+        "entered": 5,
+        "matched_zero": 3,
+        "unmatched": 7
+      },
+      "fiscal.js": {
+        "entered": 16,
+        "matched_zero": 2
+      },
+      "foreign.js": {
+        "entered": 3,
+        "matched_zero": 14,
+        "unmatched": 5
+      },
+      "govui.js": {
+        "matched_zero": 41,
+        "unmatched": 58,
+        "entered": 22
+      },
+      "grassroots.js": {
+        "matched_zero": 30,
+        "entered": 10,
+        "unmatched": 45
+      },
+      "help.js": {
+        "entered": 1,
+        "matched_zero": 12,
+        "unmatched": 13
+      },
+      "helpers.js": {
+        "entered": 13,
+        "matched_zero": 4,
+        "unmatched": 1
+      },
+      "hq.js": {
+        "entered": 35,
+        "matched_zero": 37,
+        "unmatched": 41
+      },
+      "install.js": {
+        "entered": 16,
+        "matched_zero": 11,
+        "unmatched": 5
+      },
+      "justice.js": {
+        "entered": 24,
+        "matched_zero": 31,
+        "unmatched": 16
+      },
+      "justui.js": {
+        "entered": 35,
+        "matched_zero": 4,
+        "unmatched": 4
+      },
+      "legislature.js": {
+        "entered": 75,
+        "matched_zero": 25,
+        "unmatched": 30
+      },
+      "legview.js": {
+        "entered": 1,
+        "matched_zero": 49,
+        "unmatched": 40
+      },
+      "look.js": {
+        "entered": 14,
+        "matched_zero": 1,
+        "unmatched": 12
+      },
+      "macro.js": {
+        "entered": 10,
+        "matched_zero": 4
+      },
+      "main.js": {
+        "entered": 6,
+        "matched_zero": 5
+      },
+      "media.js": {
+        "entered": 33,
+        "matched_zero": 11,
+        "unmatched": 14
+      },
+      "menu.js": {
+        "entered": 16,
+        "matched_zero": 99,
+        "unmatched": 80
+      },
+      "mind.js": {
+        "entered": 24,
+        "matched_zero": 16,
+        "unmatched": 16
+      },
+      "natview.js": {
+        "entered": 3,
+        "matched_zero": 62,
+        "unmatched": 222
+      },
+      "nightview.js": {
+        "entered": 3,
+        "matched_zero": 49,
+        "unmatched": 50
+      },
+      "office.js": {
+        "matched_zero": 121,
+        "entered": 97,
+        "unmatched": 139
+      },
+      "opening.js": {
+        "entered": 11,
+        "matched_zero": 16,
+        "unmatched": 21
+      },
+      "pack.js": {
+        "matched_zero": 11,
+        "unmatched": 3
+      },
+      "paint.js": {
+        "entered": 18,
+        "matched_zero": 2
+      },
+      "parser.js": {
+        "matched_zero": 13,
+        "unmatched": 24
+      },
+      "pface.js": {
+        "entered": 25,
+        "matched_zero": 7,
+        "unmatched": 4
+      },
+      "pid75.js": {
+        "entered": 26,
+        "matched_zero": 4,
+        "unmatched": 3
+      },
+      "policy.js": {
+        "entered": 20,
+        "matched_zero": 108,
+        "unmatched": 34
+      },
+      "politics.js": {
+        "entered": 59,
+        "matched_zero": 16,
+        "unmatched": 2
+      },
+      "polling.js": {
+        "entered": 31,
+        "matched_zero": 7,
+        "unmatched": 3
+      },
+      "pollwatch.js": {
+        "matched_zero": 12,
+        "unmatched": 34
+      },
+      "preview.js": {
+        "entered": 13,
+        "matched_zero": 3,
+        "unmatched": 1
+      },
+      "projects.js": {
+        "matched_zero": 10,
+        "unmatched": 9,
+        "entered": 1
+      },
+      "raceview.js": {
+        "entered": 51,
+        "matched_zero": 27,
+        "unmatched": 28
+      },
+      "save-browser.js": {
+        "matched_zero": 13,
+        "unmatched": 9,
+        "entered": 1
+      },
+      "save-store.js": {
+        "entered": 1,
+        "matched_zero": 2,
+        "unmatched": 35
+      },
+      "save-worker.js": {
+        "unmatched": 1
+      },
+      "scenes.js": {
+        "matched_zero": 15,
+        "unmatched": 32,
+        "entered": 4
+      },
+      "screens.js": {
+        "entered": 102,
+        "matched_zero": 96,
+        "unmatched": 132
+      },
+      "sim.js": {
+        "entered": 17,
+        "matched_zero": 48,
+        "unmatched": 35
+      },
+      "stories.js": {
+        "matched_zero": 87,
+        "unmatched": 173,
+        "entered": 12
+      },
+      "story.js": {
+        "matched_zero": 28,
+        "entered": 48,
+        "unmatched": 16
+      },
+      "storyui.js": {
+        "entered": 32,
+        "matched_zero": 11,
+        "unmatched": 9
+      },
+      "ui.js": {
+        "entered": 51,
+        "matched_zero": 18,
+        "unmatched": 14
+      },
+      "util.js": {
+        "entered": 20,
+        "matched_zero": 4,
+        "unmatched": 3
+      },
+      "world.js": {
+        "matched_zero": 58,
+        "entered": 35,
+        "unmatched": 18
+      }
+    }
+  },
+  "assets": {
+    "summary": {
+      "archives": 7,
+      "imageEntries": 4018,
+      "uniqueImages": 574,
+      "decodeFailures": 0,
+      "nearBlankCandidates": 0
+    },
+    "archives": [
+      {
+        "archive": "Republic-CH76-ECO-Desktop-Comparison.zip",
+        "sha256": "83bc32b1c83e1456d02743eb6b0dc500e88e52e03df6294e8d79f9aa0696e607",
+        "failures": [],
+        "imageEntries": 574
+      },
+      {
+        "archive": "Republic-CH79-Editorial-Desktop-Comparison.zip",
+        "sha256": "2c27d2c16dab4c5b90600e5520879419730b445edf1c321bb5e8a0f5186c8f66",
+        "failures": [],
+        "imageEntries": 574
+      },
+      {
+        "archive": "Republic-CH83-Qualified-Editorial-Comparison.zip",
+        "sha256": "a15b26ac470baecbb7d9088d2d2af319978f962e33dea6cbbf2bb7dd051dc5b9",
+        "failures": [],
+        "imageEntries": 574
+      },
+      {
+        "archive": "Republic-CH85-Safe-Import-Comparison.zip",
+        "sha256": "b524f0a9f5f922bbf9997746d44c332b8644f845b527c139e93e450a5ee34365",
+        "failures": [],
+        "imageEntries": 574
+      },
+      {
+        "archive": "Republic-CH86-Qualified-People-Comparison.zip",
+        "sha256": "e26ecb2373ceefd9940b8f57d7e4810b00eed889060427359b3d190b972f5b94",
+        "failures": [],
+        "imageEntries": 574
+      },
+      {
+        "archive": "Republic-CH89-Office-Triage-Comparison.zip",
+        "sha256": "e8abc8e6f61711e19da2938c403cc4c2631bac169ec922d29e05f6a3b636e6a9",
+        "failures": [],
+        "imageEntries": 574
+      },
+      {
+        "archive": "Republic-CH92-Portrait-Mitigation-Pilot.zip",
+        "sha256": "2eb26d617c3d70ca11168cff6afa22136a6eead4dbe2463d7e2be40d936ba434",
+        "failures": [],
+        "imageEntries": 574
+      }
+    ]
+  }
+}
