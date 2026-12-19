@@ -1,0 +1,108 @@
+{
+ "schema": "republic-ch77-coverage/1",
+ "note": "own-view = prominent people, the player's own chamber, the home state's chambers and congressional delegation (roster tiers <= 1.5); world = every person the game can draw. projectionAll160 uses synthetic catalog entries from the queue and NO artwork.",
+ "careers": [
+  {
+   "state": "OH",
+   "seed": 7,
+   "before": {
+    "libraryIdentities": 100,
+    "world": {
+     "painted": 99,
+     "of": 781,
+     "pct": 12.7
+    },
+    "ownView": {
+     "painted": 99,
+     "of": 170,
+     "pct": 58.2
+    },
+    "shared": 0,
+    "error": null
+   },
+   "projectionAll160": {
+    "libraryIdentities": 260,
+    "world": {
+     "painted": 259,
+     "of": 781,
+     "pct": 33.2
+    },
+    "ownView": {
+     "painted": 168,
+     "of": 170,
+     "pct": 98.8
+    },
+    "shared": 0,
+    "error": null
+   }
+  },
+  {
+   "state": "CA",
+   "seed": 11,
+   "before": {
+    "libraryIdentities": 100,
+    "world": {
+     "painted": 99,
+     "of": 769,
+     "pct": 12.9
+    },
+    "ownView": {
+     "painted": 99,
+     "of": 194,
+     "pct": 51
+    },
+    "shared": 0,
+    "error": null
+   },
+   "projectionAll160": {
+    "libraryIdentities": 260,
+    "world": {
+     "painted": 259,
+     "of": 769,
+     "pct": 33.7
+    },
+    "ownView": {
+     "painted": 194,
+     "of": 194,
+     "pct": 100
+    },
+    "shared": 0,
+    "error": null
+   }
+  },
+  {
+   "state": "TX",
+   "seed": 5,
+   "before": {
+    "libraryIdentities": 100,
+    "world": {
+     "painted": 99,
+     "of": 832,
+     "pct": 11.9
+    },
+    "ownView": {
+     "painted": 99,
+     "of": 242,
+     "pct": 40.9
+    },
+    "shared": 0,
+    "error": null
+   },
+   "projectionAll160": {
+    "libraryIdentities": 260,
+    "world": {
+     "painted": 259,
+     "of": 832,
+     "pct": 31.1
+    },
+    "ownView": {
+     "painted": 228,
+     "of": 242,
+     "pct": 94.2
+    },
+    "shared": 0,
+    "error": null
+   }
+  }
+ ]
+}

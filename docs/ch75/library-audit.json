@@ -1,0 +1,22 @@
+{
+ "files": 500,
+ "identities": 100,
+ "exactDuplicatePairs": [],
+ "nearDuplicatePairs": [],
+ "threshold": "dHash<=6 and aHash<=6 of 64 bits, same stage, different identity",
+ "sizes": [
+  "(575, 719)",
+  "(580, 725)",
+  "(582, 728)",
+  "(588, 735)",
+  "(598, 748)",
+  "(640, 800)"
+ ],
+ "stagesPerIdentity": {
+  "1": 0,
+  "2": 0,
+  "3": 0,
+  "4": 0,
+  "5": 100
+ }
+}

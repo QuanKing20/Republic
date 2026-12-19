@@ -1,0 +1,2155 @@
+{
+ "schema": "republic-ch77-verify/1",
+ "failures": [],
+ "launcher": {
+  "links": 28,
+  "ids": [
+   "default",
+   "ch58",
+   "people-a",
+   "people-b",
+   "people-c",
+   "people-a-cat2",
+   "elections-a",
+   "elections-b",
+   "elections-c",
+   "office-a",
+   "office-b",
+   "office-c",
+   "ch59-a",
+   "ch59-b",
+   "ch52",
+   "ch63-both",
+   "stories-a",
+   "stories-b",
+   "laws-a",
+   "laws-b",
+   "provisional-combined",
+   "chamber-a",
+   "chamber-b",
+   "history-a",
+   "history-b",
+   "provisional-full",
+   "portrait-ids",
+   "portrait-full"
+  ]
+ },
+ "modes": {
+  "default": {
+   "errs": 0,
+   "failedRequests": 0,
+   "tabs": {
+    "Office": {
+     "images": 4,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    },
+    "Legislature": {
+     "images": 9,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 1,
+     "hOverflow": false
+    },
+    "People": {
+     "images": 36,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 7,
+     "hOverflow": false
+    },
+    "Elections": {
+     "images": 0,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    }
+   }
+  },
+  "ch58": {
+   "errs": 0,
+   "failedRequests": 0,
+   "tabs": {
+    "Office": {
+     "images": 4,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    },
+    "Legislature": {
+     "images": 9,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 1,
+     "hOverflow": false
+    },
+    "People": {
+     "images": 36,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 7,
+     "hOverflow": false
+    },
+    "Elections": {
+     "images": 0,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    }
+   }
+  },
+  "people-a": {
+   "errs": 0,
+   "failedRequests": 0,
+   "tabs": {
+    "Office": {
+     "images": 4,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    },
+    "Legislature": {
+     "images": 9,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 1,
+     "hOverflow": false
+    },
+    "People": {
+     "images": 91,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 36,
+     "hOverflow": false
+    },
+    "Elections": {
+     "images": 0,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    }
+   }
+  },
+  "people-b": {
+   "errs": 0,
+   "failedRequests": 0,
+   "tabs": {
+    "Office": {
+     "images": 4,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    },
+    "Legislature": {
+     "images": 9,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 1,
+     "hOverflow": false
+    },
+    "People": {
+     "images": 91,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 36,
+     "hOverflow": false
+    },
+    "Elections": {
+     "images": 0,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    }
+   }
+  },
+  "people-c": {
+   "errs": 0,
+   "failedRequests": 0,
+   "tabs": {
+    "Office": {
+     "images": 4,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    },
+    "Legislature": {
+     "images": 9,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 1,
+     "hOverflow": false
+    },
+    "People": {
+     "images": 91,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 36,
+     "hOverflow": false
+    },
+    "Elections": {
+     "images": 0,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    }
+   }
+  },
+  "people-a-cat2": {
+   "errs": 0,
+   "failedRequests": 0,
+   "tabs": {
+    "Office": {
+     "images": 4,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    },
+    "Legislature": {
+     "images": 9,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 1,
+     "hOverflow": false
+    },
+    "People": {
+     "images": 93,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 36,
+     "hOverflow": false
+    },
+    "Elections": {
+     "images": 0,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    }
+   }
+  },
+  "elections-a": {
+   "errs": 0,
+   "failedRequests": 0,
+   "tabs": {
+    "Office": {
+     "images": 4,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    },
+    "Legislature": {
+     "images": 9,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 1,
+     "hOverflow": false
+    },
+    "People": {
+     "images": 36,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 7,
+     "hOverflow": false
+    },
+    "Elections": {
+     "images": 1,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    }
+   }
+  },
+  "elections-b": {
+   "errs": 0,
+   "failedRequests": 0,
+   "tabs": {
+    "Office": {
+     "images": 4,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    },
+    "Legislature": {
+     "images": 9,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 1,
+     "hOverflow": false
+    },
+    "People": {
+     "images": 36,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 7,
+     "hOverflow": false
+    },
+    "Elections": {
+     "images": 1,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    }
+   }
+  },
+  "elections-c": {
+   "errs": 0,
+   "failedRequests": 0,
+   "tabs": {
+    "Office": {
+     "images": 4,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    },
+    "Legislature": {
+     "images": 9,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 1,
+     "hOverflow": false
+    },
+    "People": {
+     "images": 36,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 7,
+     "hOverflow": false
+    },
+    "Elections": {
+     "images": 1,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    }
+   }
+  },
+  "office-a": {
+   "errs": 0,
+   "failedRequests": 0,
+   "tabs": {
+    "Office": {
+     "images": 4,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    },
+    "Legislature": {
+     "images": 9,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 1,
+     "hOverflow": false
+    },
+    "People": {
+     "images": 36,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 7,
+     "hOverflow": false
+    },
+    "Elections": {
+     "images": 0,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    }
+   }
+  },
+  "office-b": {
+   "errs": 0,
+   "failedRequests": 0,
+   "tabs": {
+    "Office": {
+     "images": 4,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    },
+    "Legislature": {
+     "images": 9,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 1,
+     "hOverflow": false
+    },
+    "People": {
+     "images": 36,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 7,
+     "hOverflow": false
+    },
+    "Elections": {
+     "images": 0,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    }
+   }
+  },
+  "office-c": {
+   "errs": 0,
+   "failedRequests": 0,
+   "tabs": {
+    "Office": {
+     "images": 4,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    },
+    "Legislature": {
+     "images": 9,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 1,
+     "hOverflow": false
+    },
+    "People": {
+     "images": 36,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 7,
+     "hOverflow": false
+    },
+    "Elections": {
+     "images": 0,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    }
+   }
+  },
+  "ch59-a": {
+   "errs": 0,
+   "failedRequests": 0,
+   "tabs": {
+    "Office": {
+     "images": 4,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    },
+    "Legislature": {
+     "images": 9,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 1,
+     "hOverflow": false
+    },
+    "People": {
+     "images": 36,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 7,
+     "hOverflow": false
+    },
+    "Elections": {
+     "images": 0,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    }
+   }
+  },
+  "ch59-b": {
+   "errs": 0,
+   "failedRequests": 0,
+   "tabs": {
+    "Office": {
+     "images": 4,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    },
+    "Legislature": {
+     "images": 9,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 1,
+     "hOverflow": false
+    },
+    "People": {
+     "images": 36,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 7,
+     "hOverflow": false
+    },
+    "Elections": {
+     "images": 0,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    }
+   }
+  },
+  "ch52": {
+   "errs": 0,
+   "failedRequests": 0,
+   "tabs": {
+    "Office": {
+     "images": 4,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    },
+    "Legislature": {
+     "images": 9,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 1,
+     "hOverflow": false
+    },
+    "People": {
+     "images": 36,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 7,
+     "hOverflow": false
+    },
+    "Elections": {
+     "images": 0,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    }
+   }
+  },
+  "ch63-both": {
+   "errs": 0,
+   "failedRequests": 0,
+   "tabs": {
+    "Office": {
+     "images": 4,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    },
+    "Legislature": {
+     "images": 9,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 1,
+     "hOverflow": false
+    },
+    "People": {
+     "images": 36,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 7,
+     "hOverflow": false
+    },
+    "Elections": {
+     "images": 0,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    }
+   }
+  },
+  "stories-a": {
+   "errs": 0,
+   "failedRequests": 0,
+   "tabs": {
+    "Office": {
+     "images": 4,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    },
+    "Legislature": {
+     "images": 9,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 1,
+     "hOverflow": false
+    },
+    "People": {
+     "images": 36,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 7,
+     "hOverflow": false
+    },
+    "Elections": {
+     "images": 0,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    }
+   }
+  },
+  "stories-b": {
+   "errs": 0,
+   "failedRequests": 0,
+   "tabs": {
+    "Office": {
+     "images": 4,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    },
+    "Legislature": {
+     "images": 9,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 1,
+     "hOverflow": false
+    },
+    "People": {
+     "images": 36,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 7,
+     "hOverflow": false
+    },
+    "Elections": {
+     "images": 0,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    }
+   }
+  },
+  "laws-a": {
+   "errs": 0,
+   "failedRequests": 0,
+   "tabs": {
+    "Office": {
+     "images": 4,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    },
+    "Legislature": {
+     "images": 9,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 1,
+     "hOverflow": false
+    },
+    "People": {
+     "images": 36,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 7,
+     "hOverflow": false
+    },
+    "Elections": {
+     "images": 0,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    }
+   }
+  },
+  "laws-b": {
+   "errs": 0,
+   "failedRequests": 0,
+   "tabs": {
+    "Office": {
+     "images": 4,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    },
+    "Legislature": {
+     "images": 9,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 1,
+     "hOverflow": false
+    },
+    "People": {
+     "images": 36,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 7,
+     "hOverflow": false
+    },
+    "Elections": {
+     "images": 0,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    }
+   }
+  },
+  "provisional-combined": {
+   "errs": 0,
+   "failedRequests": 0,
+   "tabs": {
+    "Office": {
+     "images": 4,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    },
+    "Legislature": {
+     "images": 9,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 1,
+     "hOverflow": false
+    },
+    "People": {
+     "images": 36,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 7,
+     "hOverflow": false
+    },
+    "Elections": {
+     "images": 0,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    }
+   }
+  },
+  "chamber-a": {
+   "errs": 0,
+   "failedRequests": 0,
+   "tabs": {
+    "Office": {
+     "images": 4,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    },
+    "Legislature": {
+     "images": 9,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 1,
+     "hOverflow": false
+    },
+    "People": {
+     "images": 36,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 7,
+     "hOverflow": false
+    },
+    "Elections": {
+     "images": 0,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    }
+   }
+  },
+  "chamber-b": {
+   "errs": 0,
+   "failedRequests": 0,
+   "tabs": {
+    "Office": {
+     "images": 4,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    },
+    "Legislature": {
+     "images": 9,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 1,
+     "hOverflow": false
+    },
+    "People": {
+     "images": 36,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 7,
+     "hOverflow": false
+    },
+    "Elections": {
+     "images": 0,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    }
+   }
+  },
+  "history-a": {
+   "errs": 0,
+   "failedRequests": 0,
+   "tabs": {
+    "Office": {
+     "images": 4,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    },
+    "Legislature": {
+     "images": 9,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 1,
+     "hOverflow": false
+    },
+    "People": {
+     "images": 36,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 7,
+     "hOverflow": false
+    },
+    "Elections": {
+     "images": 0,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    }
+   }
+  },
+  "history-b": {
+   "errs": 0,
+   "failedRequests": 0,
+   "tabs": {
+    "Office": {
+     "images": 4,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    },
+    "Legislature": {
+     "images": 9,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 1,
+     "hOverflow": false
+    },
+    "People": {
+     "images": 36,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 7,
+     "hOverflow": false
+    },
+    "Elections": {
+     "images": 0,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    }
+   }
+  },
+  "provisional-full": {
+   "errs": 0,
+   "failedRequests": 0,
+   "tabs": {
+    "Office": {
+     "images": 4,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    },
+    "Legislature": {
+     "images": 9,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 1,
+     "hOverflow": false
+    },
+    "People": {
+     "images": 36,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 7,
+     "hOverflow": false
+    },
+    "Elections": {
+     "images": 0,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    }
+   }
+  },
+  "portrait-ids": {
+   "errs": 0,
+   "failedRequests": 0,
+   "tabs": {
+    "Office": {
+     "images": 3,
+     "procedural": 0,
+     "gapMarked": 1,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    },
+    "Legislature": {
+     "images": 8,
+     "procedural": 0,
+     "gapMarked": 1,
+     "brokenImages": 0,
+     "duplicateFacesInView": 1,
+     "hOverflow": false
+    },
+    "People": {
+     "images": 27,
+     "procedural": 0,
+     "gapMarked": 9,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    },
+    "Elections": {
+     "images": 0,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    }
+   }
+  },
+  "portrait-full": {
+   "errs": 0,
+   "failedRequests": 0,
+   "tabs": {
+    "Office": {
+     "images": 3,
+     "procedural": 0,
+     "gapMarked": 1,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    },
+    "Legislature": {
+     "images": 8,
+     "procedural": 0,
+     "gapMarked": 1,
+     "brokenImages": 0,
+     "duplicateFacesInView": 1,
+     "hOverflow": false
+    },
+    "People": {
+     "images": 27,
+     "procedural": 0,
+     "gapMarked": 9,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    },
+    "Elections": {
+     "images": 0,
+     "procedural": 0,
+     "gapMarked": 0,
+     "brokenImages": 0,
+     "duplicateFacesInView": 0,
+     "hOverflow": false
+    }
+   }
+  }
+ },
+ "parity": {
+  "gSame": true,
+  "tabs": {
+   "Office": true,
+   "Legislature": true,
+   "People": true,
+   "Elections": true,
+   "Laws": true,
+   "News": true,
+   "Economy": true
+  }
+ },
+ "scenes": [
+  {
+   "scene": "people-A",
+   "size": "1280x720",
+   "images": 95,
+   "procedural": 0,
+   "gapMarked": 39,
+   "brokenImages": 0,
+   "duplicateFacesInView": 26,
+   "hOverflow": false,
+   "errs": 0,
+   "failedRequests": 0,
+   "stats": {
+    "roster": 898,
+    "painted": 99,
+    "gaps": 799,
+    "distinct": 99,
+    "sharedPeople": 0,
+    "sharedGroups": 0,
+    "library": 100,
+    "migrated": 0
+   }
+  },
+  {
+   "scene": "people-A",
+   "size": "1440x900",
+   "images": 95,
+   "procedural": 0,
+   "gapMarked": 39,
+   "brokenImages": 0,
+   "duplicateFacesInView": 26,
+   "hOverflow": false,
+   "errs": 0,
+   "failedRequests": 0,
+   "stats": {
+    "roster": 898,
+    "painted": 99,
+    "gaps": 799,
+    "distinct": 99,
+    "sharedPeople": 0,
+    "sharedGroups": 0,
+    "library": 100,
+    "migrated": 0
+   }
+  },
+  {
+   "scene": "people-A",
+   "size": "1920x1080",
+   "images": 95,
+   "procedural": 0,
+   "gapMarked": 39,
+   "brokenImages": 0,
+   "duplicateFacesInView": 26,
+   "hOverflow": false,
+   "errs": 0,
+   "failedRequests": 0,
+   "stats": {
+    "roster": 898,
+    "painted": 99,
+    "gaps": 799,
+    "distinct": 99,
+    "sharedPeople": 0,
+    "sharedGroups": 0,
+    "library": 100,
+    "migrated": 0
+   }
+  },
+  {
+   "scene": "people-A",
+   "size": "2560x1600",
+   "images": 95,
+   "procedural": 0,
+   "gapMarked": 39,
+   "brokenImages": 0,
+   "duplicateFacesInView": 26,
+   "hOverflow": false,
+   "errs": 0,
+   "failedRequests": 0,
+   "stats": {
+    "roster": 898,
+    "painted": 99,
+    "gaps": 799,
+    "distinct": 99,
+    "sharedPeople": 0,
+    "sharedGroups": 0,
+    "library": 100,
+    "migrated": 0
+   }
+  },
+  {
+   "scene": "people-B",
+   "size": "1280x720",
+   "images": 95,
+   "procedural": 0,
+   "gapMarked": 39,
+   "brokenImages": 0,
+   "duplicateFacesInView": 26,
+   "hOverflow": false,
+   "errs": 0,
+   "failedRequests": 0,
+   "stats": {
+    "roster": 898,
+    "painted": 99,
+    "gaps": 799,
+    "distinct": 99,
+    "sharedPeople": 0,
+    "sharedGroups": 0,
+    "library": 100,
+    "migrated": 0
+   }
+  },
+  {
+   "scene": "people-B",
+   "size": "1440x900",
+   "images": 95,
+   "procedural": 0,
+   "gapMarked": 39,
+   "brokenImages": 0,
+   "duplicateFacesInView": 26,
+   "hOverflow": false,
+   "errs": 0,
+   "failedRequests": 0,
+   "stats": {
+    "roster": 898,
+    "painted": 99,
+    "gaps": 799,
+    "distinct": 99,
+    "sharedPeople": 0,
+    "sharedGroups": 0,
+    "library": 100,
+    "migrated": 0
+   }
+  },
+  {
+   "scene": "people-B",
+   "size": "1920x1080",
+   "images": 95,
+   "procedural": 0,
+   "gapMarked": 39,
+   "brokenImages": 0,
+   "duplicateFacesInView": 26,
+   "hOverflow": false,
+   "errs": 0,
+   "failedRequests": 0,
+   "stats": {
+    "roster": 898,
+    "painted": 99,
+    "gaps": 799,
+    "distinct": 99,
+    "sharedPeople": 0,
+    "sharedGroups": 0,
+    "library": 100,
+    "migrated": 0
+   }
+  },
+  {
+   "scene": "people-B",
+   "size": "2560x1600",
+   "images": 95,
+   "procedural": 0,
+   "gapMarked": 39,
+   "brokenImages": 0,
+   "duplicateFacesInView": 26,
+   "hOverflow": false,
+   "errs": 0,
+   "failedRequests": 0,
+   "stats": {
+    "roster": 898,
+    "painted": 99,
+    "gaps": 799,
+    "distinct": 99,
+    "sharedPeople": 0,
+    "sharedGroups": 0,
+    "library": 100,
+    "migrated": 0
+   }
+  },
+  {
+   "scene": "people-A-cat2",
+   "size": "1280x720",
+   "images": 110,
+   "procedural": 0,
+   "gapMarked": 24,
+   "brokenImages": 0,
+   "duplicateFacesInView": 32,
+   "hOverflow": false,
+   "errs": 0,
+   "failedRequests": 0,
+   "stats": {
+    "roster": 898,
+    "painted": 111,
+    "gaps": 787,
+    "distinct": 111,
+    "sharedPeople": 0,
+    "sharedGroups": 0,
+    "library": 112,
+    "migrated": 0
+   }
+  },
+  {
+   "scene": "people-A-cat2",
+   "size": "1440x900",
+   "images": 110,
+   "procedural": 0,
+   "gapMarked": 24,
+   "brokenImages": 0,
+   "duplicateFacesInView": 32,
+   "hOverflow": false,
+   "errs": 0,
+   "failedRequests": 0,
+   "stats": {
+    "roster": 898,
+    "painted": 111,
+    "gaps": 787,
+    "distinct": 111,
+    "sharedPeople": 0,
+    "sharedGroups": 0,
+    "library": 112,
+    "migrated": 0
+   }
+  },
+  {
+   "scene": "people-A-cat2",
+   "size": "1920x1080",
+   "images": 110,
+   "procedural": 0,
+   "gapMarked": 24,
+   "brokenImages": 0,
+   "duplicateFacesInView": 32,
+   "hOverflow": false,
+   "errs": 0,
+   "failedRequests": 0,
+   "stats": {
+    "roster": 898,
+    "painted": 111,
+    "gaps": 787,
+    "distinct": 111,
+    "sharedPeople": 0,
+    "sharedGroups": 0,
+    "library": 112,
+    "migrated": 0
+   }
+  },
+  {
+   "scene": "people-A-cat2",
+   "size": "2560x1600",
+   "images": 110,
+   "procedural": 0,
+   "gapMarked": 24,
+   "brokenImages": 0,
+   "duplicateFacesInView": 32,
+   "hOverflow": false,
+   "errs": 0,
+   "failedRequests": 0,
+   "stats": {
+    "roster": 898,
+    "painted": 111,
+    "gaps": 787,
+    "distinct": 111,
+    "sharedPeople": 0,
+    "sharedGroups": 0,
+    "library": 112,
+    "migrated": 0
+   }
+  },
+  {
+   "scene": "people-B-cat2",
+   "size": "1280x720",
+   "images": 110,
+   "procedural": 0,
+   "gapMarked": 24,
+   "brokenImages": 0,
+   "duplicateFacesInView": 32,
+   "hOverflow": false,
+   "errs": 0,
+   "failedRequests": 0,
+   "stats": {
+    "roster": 898,
+    "painted": 111,
+    "gaps": 787,
+    "distinct": 111,
+    "sharedPeople": 0,
+    "sharedGroups": 0,
+    "library": 112,
+    "migrated": 0
+   }
+  },
+  {
+   "scene": "people-B-cat2",
+   "size": "1440x900",
+   "images": 110,
+   "procedural": 0,
+   "gapMarked": 24,
+   "brokenImages": 0,
+   "duplicateFacesInView": 32,
+   "hOverflow": false,
+   "errs": 0,
+   "failedRequests": 0,
+   "stats": {
+    "roster": 898,
+    "painted": 111,
+    "gaps": 787,
+    "distinct": 111,
+    "sharedPeople": 0,
+    "sharedGroups": 0,
+    "library": 112,
+    "migrated": 0
+   }
+  },
+  {
+   "scene": "people-B-cat2",
+   "size": "1920x1080",
+   "images": 110,
+   "procedural": 0,
+   "gapMarked": 24,
+   "brokenImages": 0,
+   "duplicateFacesInView": 32,
+   "hOverflow": false,
+   "errs": 0,
+   "failedRequests": 0,
+   "stats": {
+    "roster": 898,
+    "painted": 111,
+    "gaps": 787,
+    "distinct": 111,
+    "sharedPeople": 0,
+    "sharedGroups": 0,
+    "library": 112,
+    "migrated": 0
+   }
+  },
+  {
+   "scene": "people-B-cat2",
+   "size": "2560x1600",
+   "images": 110,
+   "procedural": 0,
+   "gapMarked": 24,
+   "brokenImages": 0,
+   "duplicateFacesInView": 32,
+   "hOverflow": false,
+   "errs": 0,
+   "failedRequests": 0,
+   "stats": {
+    "roster": 898,
+    "painted": 111,
+    "gaps": 787,
+    "distinct": 111,
+    "sharedPeople": 0,
+    "sharedGroups": 0,
+    "library": 112,
+    "migrated": 0
+   }
+  },
+  {
+   "scene": "people-full",
+   "size": "1280x720",
+   "images": 26,
+   "procedural": 0,
+   "gapMarked": 10,
+   "brokenImages": 0,
+   "duplicateFacesInView": 0,
+   "hOverflow": false,
+   "errs": 0,
+   "failedRequests": 0,
+   "stats": {
+    "roster": 898,
+    "painted": 99,
+    "gaps": 799,
+    "distinct": 99,
+    "sharedPeople": 0,
+    "sharedGroups": 0,
+    "library": 100,
+    "migrated": 0
+   }
+  },
+  {
+   "scene": "people-full",
+   "size": "1440x900",
+   "images": 26,
+   "procedural": 0,
+   "gapMarked": 10,
+   "brokenImages": 0,
+   "duplicateFacesInView": 0,
+   "hOverflow": false,
+   "errs": 0,
+   "failedRequests": 0,
+   "stats": {
+    "roster": 898,
+    "painted": 99,
+    "gaps": 799,
+    "distinct": 99,
+    "sharedPeople": 0,
+    "sharedGroups": 0,
+    "library": 100,
+    "migrated": 0
+   }
+  },
+  {
+   "scene": "people-full",
+   "size": "1920x1080",
+   "images": 26,
+   "procedural": 0,
+   "gapMarked": 10,
+   "brokenImages": 0,
+   "duplicateFacesInView": 0,
+   "hOverflow": false,
+   "errs": 0,
+   "failedRequests": 0,
+   "stats": {
+    "roster": 898,
+    "painted": 99,
+    "gaps": 799,
+    "distinct": 99,
+    "sharedPeople": 0,
+    "sharedGroups": 0,
+    "library": 100,
+    "migrated": 0
+   }
+  },
+  {
+   "scene": "people-full",
+   "size": "2560x1600",
+   "images": 26,
+   "procedural": 0,
+   "gapMarked": 10,
+   "brokenImages": 0,
+   "duplicateFacesInView": 0,
+   "hOverflow": false,
+   "errs": 0,
+   "failedRequests": 0,
+   "stats": {
+    "roster": 898,
+    "painted": 99,
+    "gaps": 799,
+    "distinct": 99,
+    "sharedPeople": 0,
+    "sharedGroups": 0,
+    "library": 100,
+    "migrated": 0
+   }
+  },
+  {
+   "scene": "elections-A",
+   "size": "1280x720",
+   "images": 1,
+   "procedural": 0,
+   "gapMarked": 0,
+   "brokenImages": 0,
+   "duplicateFacesInView": 0,
+   "hOverflow": false,
+   "errs": 0,
+   "failedRequests": 0,
+   "stats": {
+    "roster": 898,
+    "painted": 99,
+    "gaps": 799,
+    "distinct": 99,
+    "sharedPeople": 0,
+    "sharedGroups": 0,
+    "library": 100,
+    "migrated": 0
+   }
+  },
+  {
+   "scene": "elections-A",
+   "size": "1440x900",
+   "images": 1,
+   "procedural": 0,
+   "gapMarked": 0,
+   "brokenImages": 0,
+   "duplicateFacesInView": 0,
+   "hOverflow": false,
+   "errs": 0,
+   "failedRequests": 0,
+   "stats": {
+    "roster": 898,
+    "painted": 99,
+    "gaps": 799,
+    "distinct": 99,
+    "sharedPeople": 0,
+    "sharedGroups": 0,
+    "library": 100,
+    "migrated": 0
+   }
+  },
+  {
+   "scene": "elections-A",
+   "size": "1920x1080",
+   "images": 1,
+   "procedural": 0,
+   "gapMarked": 0,
+   "brokenImages": 0,
+   "duplicateFacesInView": 0,
+   "hOverflow": false,
+   "errs": 0,
+   "failedRequests": 0,
+   "stats": {
+    "roster": 898,
+    "painted": 99,
+    "gaps": 799,
+    "distinct": 99,
+    "sharedPeople": 0,
+    "sharedGroups": 0,
+    "library": 100,
+    "migrated": 0
+   }
+  },
+  {
+   "scene": "elections-A",
+   "size": "2560x1600",
+   "images": 1,
+   "procedural": 0,
+   "gapMarked": 0,
+   "brokenImages": 0,
+   "duplicateFacesInView": 0,
+   "hOverflow": false,
+   "errs": 0,
+   "failedRequests": 0,
+   "stats": {
+    "roster": 898,
+    "painted": 99,
+    "gaps": 799,
+    "distinct": 99,
+    "sharedPeople": 0,
+    "sharedGroups": 0,
+    "library": 100,
+    "migrated": 0
+   }
+  },
+  {
+   "scene": "elections-B",
+   "size": "1280x720",
+   "images": 1,
+   "procedural": 0,
+   "gapMarked": 0,
+   "brokenImages": 0,
+   "duplicateFacesInView": 0,
+   "hOverflow": false,
+   "errs": 0,
+   "failedRequests": 0,
+   "stats": {
+    "roster": 898,
+    "painted": 99,
+    "gaps": 799,
+    "distinct": 99,
+    "sharedPeople": 0,
+    "sharedGroups": 0,
+    "library": 100,
+    "migrated": 0
+   }
+  },
+  {
+   "scene": "elections-B",
+   "size": "1440x900",
+   "images": 1,
+   "procedural": 0,
+   "gapMarked": 0,
+   "brokenImages": 0,
+   "duplicateFacesInView": 0,
+   "hOverflow": false,
+   "errs": 0,
+   "failedRequests": 0,
+   "stats": {
+    "roster": 898,
+    "painted": 99,
+    "gaps": 799,
+    "distinct": 99,
+    "sharedPeople": 0,
+    "sharedGroups": 0,
+    "library": 100,
+    "migrated": 0
+   }
+  },
+  {
+   "scene": "elections-B",
+   "size": "1920x1080",
+   "images": 1,
+   "procedural": 0,
+   "gapMarked": 0,
+   "brokenImages": 0,
+   "duplicateFacesInView": 0,
+   "hOverflow": false,
+   "errs": 0,
+   "failedRequests": 0,
+   "stats": {
+    "roster": 898,
+    "painted": 99,
+    "gaps": 799,
+    "distinct": 99,
+    "sharedPeople": 0,
+    "sharedGroups": 0,
+    "library": 100,
+    "migrated": 0
+   }
+  },
+  {
+   "scene": "elections-B",
+   "size": "2560x1600",
+   "images": 1,
+   "procedural": 0,
+   "gapMarked": 0,
+   "brokenImages": 0,
+   "duplicateFacesInView": 0,
+   "hOverflow": false,
+   "errs": 0,
+   "failedRequests": 0,
+   "stats": {
+    "roster": 898,
+    "painted": 99,
+    "gaps": 799,
+    "distinct": 99,
+    "sharedPeople": 0,
+    "sharedGroups": 0,
+    "library": 100,
+    "migrated": 0
+   }
+  },
+  {
+   "scene": "chamber-B",
+   "size": "1280x720",
+   "images": 8,
+   "procedural": 0,
+   "gapMarked": 1,
+   "brokenImages": 0,
+   "duplicateFacesInView": 1,
+   "hOverflow": false,
+   "errs": 0,
+   "failedRequests": 0,
+   "stats": {
+    "roster": 898,
+    "painted": 99,
+    "gaps": 799,
+    "distinct": 99,
+    "sharedPeople": 0,
+    "sharedGroups": 0,
+    "library": 100,
+    "migrated": 0
+   }
+  },
+  {
+   "scene": "chamber-B",
+   "size": "1440x900",
+   "images": 8,
+   "procedural": 0,
+   "gapMarked": 1,
+   "brokenImages": 0,
+   "duplicateFacesInView": 1,
+   "hOverflow": false,
+   "errs": 0,
+   "failedRequests": 0,
+   "stats": {
+    "roster": 898,
+    "painted": 99,
+    "gaps": 799,
+    "distinct": 99,
+    "sharedPeople": 0,
+    "sharedGroups": 0,
+    "library": 100,
+    "migrated": 0
+   }
+  },
+  {
+   "scene": "chamber-B",
+   "size": "1920x1080",
+   "images": 8,
+   "procedural": 0,
+   "gapMarked": 1,
+   "brokenImages": 0,
+   "duplicateFacesInView": 1,
+   "hOverflow": false,
+   "errs": 0,
+   "failedRequests": 0,
+   "stats": {
+    "roster": 898,
+    "painted": 99,
+    "gaps": 799,
+    "distinct": 99,
+    "sharedPeople": 0,
+    "sharedGroups": 0,
+    "library": 100,
+    "migrated": 0
+   }
+  },
+  {
+   "scene": "chamber-B",
+   "size": "2560x1600",
+   "images": 8,
+   "procedural": 0,
+   "gapMarked": 1,
+   "brokenImages": 0,
+   "duplicateFacesInView": 1,
+   "hOverflow": false,
+   "errs": 0,
+   "failedRequests": 0,
+   "stats": {
+    "roster": 898,
+    "painted": 99,
+    "gaps": 799,
+    "distinct": 99,
+    "sharedPeople": 0,
+    "sharedGroups": 0,
+    "library": 100,
+    "migrated": 0
+   }
+  },
+  {
+   "scene": "chamber-default",
+   "size": "1280x720",
+   "images": 8,
+   "procedural": 0,
+   "gapMarked": 1,
+   "brokenImages": 0,
+   "duplicateFacesInView": 1,
+   "hOverflow": false,
+   "errs": 0,
+   "failedRequests": 0,
+   "stats": {
+    "roster": 898,
+    "painted": 99,
+    "gaps": 799,
+    "distinct": 99,
+    "sharedPeople": 0,
+    "sharedGroups": 0,
+    "library": 100,
+    "migrated": 0
+   }
+  },
+  {
+   "scene": "chamber-default",
+   "size": "1440x900",
+   "images": 8,
+   "procedural": 0,
+   "gapMarked": 1,
+   "brokenImages": 0,
+   "duplicateFacesInView": 1,
+   "hOverflow": false,
+   "errs": 0,
+   "failedRequests": 0,
+   "stats": {
+    "roster": 898,
+    "painted": 99,
+    "gaps": 799,
+    "distinct": 99,
+    "sharedPeople": 0,
+    "sharedGroups": 0,
+    "library": 100,
+    "migrated": 0
+   }
+  },
+  {
+   "scene": "chamber-default",
+   "size": "1920x1080",
+   "images": 8,
+   "procedural": 0,
+   "gapMarked": 1,
+   "brokenImages": 0,
+   "duplicateFacesInView": 1,
+   "hOverflow": false,
+   "errs": 0,
+   "failedRequests": 0,
+   "stats": {
+    "roster": 898,
+    "painted": 99,
+    "gaps": 799,
+    "distinct": 99,
+    "sharedPeople": 0,
+    "sharedGroups": 0,
+    "library": 100,
+    "migrated": 0
+   }
+  },
+  {
+   "scene": "chamber-default",
+   "size": "2560x1600",
+   "images": 8,
+   "procedural": 0,
+   "gapMarked": 1,
+   "brokenImages": 0,
+   "duplicateFacesInView": 1,
+   "hOverflow": false,
+   "errs": 0,
+   "failedRequests": 0,
+   "stats": {
+    "roster": 898,
+    "painted": 99,
+    "gaps": 799,
+    "distinct": 99,
+    "sharedPeople": 0,
+    "sharedGroups": 0,
+    "library": 100,
+    "migrated": 0
+   }
+  },
+  {
+   "scene": "office",
+   "size": "1280x720",
+   "images": 3,
+   "procedural": 0,
+   "gapMarked": 1,
+   "brokenImages": 0,
+   "duplicateFacesInView": 0,
+   "hOverflow": false,
+   "errs": 0,
+   "failedRequests": 0,
+   "stats": {
+    "roster": 898,
+    "painted": 99,
+    "gaps": 799,
+    "distinct": 99,
+    "sharedPeople": 0,
+    "sharedGroups": 0,
+    "library": 100,
+    "migrated": 0
+   }
+  },
+  {
+   "scene": "office",
+   "size": "1440x900",
+   "images": 3,
+   "procedural": 0,
+   "gapMarked": 1,
+   "brokenImages": 0,
+   "duplicateFacesInView": 0,
+   "hOverflow": false,
+   "errs": 0,
+   "failedRequests": 0,
+   "stats": {
+    "roster": 898,
+    "painted": 99,
+    "gaps": 799,
+    "distinct": 99,
+    "sharedPeople": 0,
+    "sharedGroups": 0,
+    "library": 100,
+    "migrated": 0
+   }
+  },
+  {
+   "scene": "office",
+   "size": "1920x1080",
+   "images": 3,
+   "procedural": 0,
+   "gapMarked": 1,
+   "brokenImages": 0,
+   "duplicateFacesInView": 0,
+   "hOverflow": false,
+   "errs": 0,
+   "failedRequests": 0,
+   "stats": {
+    "roster": 898,
+    "painted": 99,
+    "gaps": 799,
+    "distinct": 99,
+    "sharedPeople": 0,
+    "sharedGroups": 0,
+    "library": 100,
+    "migrated": 0
+   }
+  },
+  {
+   "scene": "office",
+   "size": "2560x1600",
+   "images": 3,
+   "procedural": 0,
+   "gapMarked": 1,
+   "brokenImages": 0,
+   "duplicateFacesInView": 0,
+   "hOverflow": false,
+   "errs": 0,
+   "failedRequests": 0,
+   "stats": {
+    "roster": 898,
+    "painted": 99,
+    "gaps": 799,
+    "distinct": 99,
+    "sharedPeople": 0,
+    "sharedGroups": 0,
+    "library": 100,
+    "migrated": 0
+   }
+  }
+ ],
+ "dossier": {
+  "id": 21,
+  "face": "cast041c",
+  "inDossier": true,
+  "stable": true
+ },
+ "saveLoad": {
+  "people": 898,
+  "ok": true,
+  "same": true,
+  "err": null
+ },
+ "denominators": {
+  "world": {
+   "painted": 99,
+   "of": 898
+  },
+  "ownView": {
+   "painted": 92,
+   "of": 170
+  },
+  "library": 100,
+  "shared": 0
+ },
+ "starts": {
+  "sparse": {
+   "errs": 0,
+   "People": {
+    "images": 28,
+    "procedural": 0,
+    "gapMarked": 8,
+    "brokenImages": 0,
+    "duplicateFacesInView": 0,
+    "hOverflow": false
+   },
+   "Legislature": {
+    "images": 4,
+    "procedural": 0,
+    "gapMarked": 5,
+    "brokenImages": 0,
+    "duplicateFacesInView": 0,
+    "hOverflow": false
+   },
+   "Elections": {
+    "images": 0,
+    "procedural": 0,
+    "gapMarked": 0,
+    "brokenImages": 0,
+    "duplicateFacesInView": 0,
+    "hOverflow": false
+   },
+   "stats": {
+    "roster": 747,
+    "painted": 99,
+    "gaps": 648,
+    "distinct": 99,
+    "sharedPeople": 0,
+    "sharedGroups": 0,
+    "library": 100,
+    "migrated": 0
+   },
+   "p75err": null
+  },
+  "full": {
+   "errs": 0,
+   "People": {
+    "images": 28,
+    "procedural": 0,
+    "gapMarked": 8,
+    "brokenImages": 0,
+    "duplicateFacesInView": 0,
+    "hOverflow": false
+   },
+   "Legislature": {
+    "images": 4,
+    "procedural": 0,
+    "gapMarked": 5,
+    "brokenImages": 0,
+    "duplicateFacesInView": 0,
+    "hOverflow": false
+   },
+   "Elections": {
+    "images": 0,
+    "procedural": 0,
+    "gapMarked": 1,
+    "brokenImages": 0,
+    "duplicateFacesInView": 0,
+    "hOverflow": false
+   },
+   "stats": {
+    "roster": 902,
+    "painted": 99,
+    "gaps": 803,
+    "distinct": 99,
+    "sharedPeople": 0,
+    "sharedGroups": 0,
+    "library": 100,
+    "migrated": 0
+   },
+   "p75err": null
+  },
+  "citizen": {
+   "errs": 0,
+   "People": {
+    "images": 28,
+    "procedural": 0,
+    "gapMarked": 8,
+    "brokenImages": 0,
+    "duplicateFacesInView": 0,
+    "hOverflow": false
+   },
+   "Legislature": {
+    "images": 4,
+    "procedural": 0,
+    "gapMarked": 5,
+    "brokenImages": 0,
+    "duplicateFacesInView": 0,
+    "hOverflow": false
+   },
+   "Elections": {
+    "images": 0,
+    "procedural": 0,
+    "gapMarked": 0,
+    "brokenImages": 0,
+    "duplicateFacesInView": 0,
+    "hOverflow": false
+   },
+   "stats": {
+    "roster": 787,
+    "painted": 99,
+    "gaps": 688,
+    "distinct": 99,
+    "sharedPeople": 0,
+    "sharedGroups": 0,
+    "library": 100,
+    "migrated": 0
+   },
+   "p75err": null
+  }
+ },
+ "keyboard": {
+  "portrait": {
+   "presses": 36,
+   "moved": true,
+   "enterOpensDossier": true,
+   "kbdFlag": "1",
+   "errs": 0,
+   "plan": 99
+  },
+  "ch73": {
+   "presses": 36,
+   "moved": true,
+   "enterOpensDossier": true,
+   "kbdFlag": "1",
+   "errs": 0,
+   "plan": 99
+  }
+ }
+}
