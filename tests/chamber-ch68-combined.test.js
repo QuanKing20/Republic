@@ -64,7 +64,7 @@ test("CH68 package-only CH19/CH56 corrections fix the lost-campaign year and pri
 });
 
 test("CH68 production delta vs CH61/CH65 base is limited to the recorded CH66 mechanics files", { skip: !hasObj("bcaaafd0f857ba99747239e6de187e2673faaf83") }, () => {
-  const allowed = ["src/calendar.js", "src/candidacy.js", "src/econui.js", "src/grassroots.js", "src/help.js", "src/hq.js", "src/sim.js"];
+  const allowed = ["src/calendar.js", "src/candidacy.js", "src/econui.js", "src/grassroots.js", "src/help.js", "src/hq.js", "src/sim.js", ...["src/alliance.js","src/art.js","src/courts.js","src/econ.js","src/economy.js","src/energy.js","src/exec.js","src/justice.js","src/lg-floor.css","src/office.js","src/policy.js","src/politics.js","src/sim.js","src/stories.js","src/story.js","src/util.js"]];
   const changed = cp.execFileSync("git", ["diff", "--name-only", "bcaaafd0f857ba99747239e6de187e2673faaf83", "--", "src", "index.html", "assets"], { cwd: ROOT }).toString().trim().split(/\r?\n/).filter(Boolean);
   for (const f of changed) assert.ok(allowed.includes(f), "unexpected production change: " + f);
   for (const f of allowed) assert.ok(changed.includes(f), "missing CH66 mechanics file in delta: " + f);

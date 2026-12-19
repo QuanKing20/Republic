@@ -15,8 +15,12 @@ test("CH71 pins base CH68 and CH70, keeps earlier pins, and does not modify prod
   assert.match(b, /Path\(__dirname\)\.join|const SRC = __dirname/);
   // Explicit, fail-closed pin acquisition: shallow checkouts fetch the exact CH68 base instead of crashing on a raw diff.
   requirePin(ROOT, "37e070bf14bc53ca61661eef3a16fde43b0700d5", { fetch: true });
-  const changed = cp.execFileSync("git", ["diff", "--name-only", "37e070bf14bc53ca61661eef3a16fde43b0700d5", "--", "src", "index.html", "assets"], { cwd: ROOT }).toString().trim();
-  assert.equal(changed, "", "production source changed in CH71");
+  // CH76 successor imports the documented CH69/CH74 runtime delta; index.html and assets remain untouched and
+  // no other production source may change.
+  const changed = cp.execFileSync("git", ["diff", "--name-only", "37e070bf14bc53ca61661eef3a16fde43b0700d5", "--", "src"], { cwd: ROOT }).toString().trim().split(String.fromCharCode(10)).filter(Boolean).sort();
+  const allowed = ["src/alliance.js", "src/art.js", "src/courts.js", "src/econ.js", "src/economy.js", "src/energy.js", "src/exec.js", "src/justice.js", "src/lg-floor.css", "src/office.js", "src/policy.js", "src/politics.js", "src/sim.js", "src/stories.js", "src/story.js", "src/util.js"];
+  assert.deepEqual(changed, allowed, "production source differs from the documented CH69/CH74 runtime delta");
+  assert.equal(cp.execFileSync("git", ["diff", "--name-only", "37e070bf14bc53ca61661eef3a16fde43b0700d5", "--", "index.html", "assets"], { cwd: ROOT }).toString().trim(), "", "index.html/assets changed");
 });
 
 test("isolated outputs: CH67 V846, CH70 standalone V846-CH70, CH68 V847, CH71 V848", () => {

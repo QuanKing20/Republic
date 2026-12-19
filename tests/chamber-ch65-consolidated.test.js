@@ -19,8 +19,8 @@ test("CH65 pins corrected CH63-R1, CH59-R2, CH52, CH61-R1 and leaves production 
 });
 test("CH65 leaves production sources and assets untouched against the pinned base, except the recorded CH66 mechanics delta on the CH68 successor", { skip: !hasObj("bcaaafd0f857ba99747239e6de187e2673faaf83") }, () => {
   const changed = cp.execFileSync("git", ["diff", "--name-only", "bcaaafd0f857ba99747239e6de187e2673faaf83", "--", "src", "index.html", "assets"], { cwd: ROOT }).toString().trim().split(/\r?\n/).filter(Boolean);
-  const ch66 = ["src/calendar.js", "src/candidacy.js", "src/econui.js", "src/grassroots.js", "src/help.js", "src/hq.js", "src/sim.js"];
-  for (const f of changed) assert.ok(ch66.includes(f), "unexpected production change beyond CH66: " + f);
+  const ch66 = ["src/calendar.js", "src/candidacy.js", "src/econui.js", "src/grassroots.js", "src/help.js", "src/hq.js", "src/sim.js", ...["src/alliance.js", "src/art.js", "src/courts.js", "src/econ.js", "src/economy.js", "src/energy.js", "src/exec.js", "src/justice.js", "src/lg-floor.css", "src/office.js", "src/policy.js", "src/politics.js", "src/sim.js", "src/stories.js", "src/story.js", "src/util.js"]];
+  for (const f of changed) assert.ok(ch66.includes(f), "unexpected production change beyond CH66 + CH69/CH74: " + f);
   assert.equal(changed.includes("index.html"), false, "index.html must remain untouched");
   assert.ok(changed.filter(f => f.startsWith("assets/")).length === 0, "assets must remain untouched");
 });

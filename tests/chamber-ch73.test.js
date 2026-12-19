@@ -15,8 +15,12 @@ test("CH73 pins CH71 base, preserves CH71/CH70/CH67 pins and leaves production s
   assert.doesNotMatch(b, /writeFileSync\(path\.join\(ROOT, "src"/);
   assert.match(b, /"ChamberV849"/); assert.match(b, /dist\/ChamberV848/);
   requirePin(ROOT, "37e070bf14bc53ca61661eef3a16fde43b0700d5", { fetch: true });
-  const changed = cp.execFileSync("git", ["diff", "--name-only", BASE, "--", "src", "index.html", "assets"], { cwd: ROOT }).toString().trim();
-  assert.equal(changed, "", "production source changed in CH73");
+  // CH76 successor imports the documented CH69/CH74 runtime delta; index.html and assets remain untouched and
+  // no other production source may change.
+  const changed = cp.execFileSync("git", ["diff", "--name-only", BASE, "--", "src"], { cwd: ROOT }).toString().trim().split(String.fromCharCode(10)).filter(Boolean).sort();
+  const allowed = ["src/alliance.js", "src/art.js", "src/courts.js", "src/econ.js", "src/economy.js", "src/energy.js", "src/exec.js", "src/justice.js", "src/lg-floor.css", "src/office.js", "src/policy.js", "src/politics.js", "src/sim.js", "src/stories.js", "src/story.js", "src/util.js"];
+  assert.deepEqual(changed, allowed, "production source differs from the documented CH69/CH74 runtime delta");
+  assert.equal(cp.execFileSync("git", ["diff", "--name-only", BASE, "--", "index.html", "assets"], { cwd: ROOT }).toString().trim(), "", "index.html/assets changed");
   const earlier = cp.execFileSync("git", ["diff", "--name-only", BASE, "--", "tools/qa/comparison-v8_4_6", "tools/qa/comparison-v8_4_5", "tools/qa/ch70", "tools/qa/ch71"], { cwd: ROOT }).toString().trim();
   assert.equal(earlier, "", "previous pinned/source layer changed: " + earlier);
 });

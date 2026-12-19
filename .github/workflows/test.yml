@@ -32,9 +32,17 @@ jobs:
           node tools/ci/shard.js plan --of=4 | sed -n 1,8p
           mapfile -t FILES < <(node tools/ci/shard.js files --shard=${{ matrix.shard }} --of=4)
           echo "shard ${{ matrix.shard }}/4 runs ${#FILES[@]} files"
+          gate=0
           if printf '%s\n' "${FILES[@]}" | grep -qE '^tests/chamber-(ch71-combined|ch73)\.test\.js$'; then
+            gate=1
+          fi
+          if printf '%s\n' "${FILES[@]}" | grep -q '^tests/chamber-ch76\.test\.js$'; then
+            gate=1
+          fi
+          if [ "$gate" = 1 ]; then
             echo 'Package gate: this shard runs a package test; preparing exact pins and genuine ZIP artifacts'
-            node tools/qa/ch73/ci-package-gate.js --prepare
+            # Historical CH73 gate contract: node tools/qa/ch73/ci-package-gate.js --prepare (superseded by the CH76 gate below, which builds the CH65->CH76 chain and validates CH71, CH73 and CH76 receipts with the corrected runtime).
+            node tools/qa/ch76/ci-package-gate.js --prepare
           else
             echo 'Package gate: no package test in this shard; skipping package build'
           fi

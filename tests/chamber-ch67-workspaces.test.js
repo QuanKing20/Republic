@@ -41,8 +41,8 @@ test("build layers after CH63, refuses a missing base, and leaves production and
   if (!ok) return;
   const changed = cp.execFileSync("git", ["diff", "--name-only", BASE, "--", "src", "index.html", "tools/qa/comparison-v8_4_4", "tools/qa/comparison-v8_4_3", "tools/qa/comparison-v8_4_2", "tools/qa/ch63", "tools/qa/ch59"]).toString().trim().split(/\r?\n/).filter(Boolean);
   // CH68 successor intentionally carries the recorded CH66 production mechanics delta; CH67 itself changes no production file.
-  const ch66 = ["src/calendar.js", "src/candidacy.js", "src/econui.js", "src/grassroots.js", "src/help.js", "src/hq.js", "src/sim.js"];
-  for (const f of changed) assert.ok(ch66.includes(f), "unexpected change beyond the CH66 mechanics delta: " + f);
+  const ch66 = ["src/calendar.js", "src/candidacy.js", "src/econui.js", "src/grassroots.js", "src/help.js", "src/hq.js", "src/sim.js", ...["src/alliance.js", "src/art.js", "src/courts.js", "src/econ.js", "src/economy.js", "src/energy.js", "src/exec.js", "src/justice.js", "src/lg-floor.css", "src/office.js", "src/policy.js", "src/politics.js", "src/sim.js", "src/stories.js", "src/story.js", "src/util.js"]];
+  for (const f of changed) assert.ok(ch66.includes(f), "unexpected change beyond the CH66 + CH69/CH74 mechanics delta: " + f);
   assert.equal(changed.includes("index.html"), false, "index.html must stay untouched");
   assert.ok(changed.every(f => f.startsWith("src/")), "older overlay tooling must stay untouched");
 });

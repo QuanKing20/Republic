@@ -28,8 +28,8 @@ test("the pinned CH52 files are exactly the reviewed blobs", { skip: !hasCommit(
 test("production sources and earlier overlays are untouched by this lane", { skip: !hasCommit("ccd4c8eef3855bf22e3cd7134d2acfe2700ee994") }, () => {
   const changed = cp.execFileSync("git", ["diff", "--name-only", "ccd4c8eef3855bf22e3cd7134d2acfe2700ee994", "--", "src", "index.html", "tools/qa/comparison-v8_4_3", "tools/qa/comparison-v8_4_2"]).toString().trim().split(/\r?\n/).filter(Boolean);
   // CH68 successor intentionally carries the recorded CH66 production mechanics delta; CH63 itself changes no production file.
-  const ch66 = ["src/calendar.js", "src/candidacy.js", "src/econui.js", "src/grassroots.js", "src/help.js", "src/hq.js", "src/sim.js"];
-  for (const f of changed) assert.ok(ch66.includes(f), "unexpected change beyond the CH66 mechanics delta: " + f);
+  const ch66 = ["src/calendar.js", "src/candidacy.js", "src/econui.js", "src/grassroots.js", "src/help.js", "src/hq.js", "src/sim.js", ...["src/alliance.js", "src/art.js", "src/courts.js", "src/econ.js", "src/economy.js", "src/energy.js", "src/exec.js", "src/justice.js", "src/lg-floor.css", "src/office.js", "src/policy.js", "src/politics.js", "src/sim.js", "src/stories.js", "src/story.js", "src/util.js"]];
+  for (const f of changed) assert.ok(ch66.includes(f), "unexpected change beyond the CH66 + CH69/CH74 runtime delta: " + f);
   assert.equal(changed.includes("index.html"), false, "index.html must stay untouched");
   assert.ok(changed.every(f => f.startsWith("src/")), "earlier overlay tools must stay untouched");
 });
