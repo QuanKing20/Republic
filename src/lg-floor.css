@@ -269,3 +269,9 @@
 .shell .view[data-screen="News"]>.editorial-hero[data-k="press"] .scene-heading p{display:none}
 /* WCAG 2.2 target size (2.5.8): name links that act as buttons reach at least 24 px without moving their text. */
 .view button.lnk{min-height:24px;display:inline-flex;align-items:center}
+
+/* CH74: compact Ledger bar at 200% zoom (720x450) without changing hash-pinned lg-paper.css. */
+@media (max-width:760px) and (max-height:500px){
+body[data-shell="a"] .shell .dossier-ribbon{padding-block:2px!important}
+body[data-shell="a"] #bar.cmd{padding-block:1px!important}
+}

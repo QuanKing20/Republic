@@ -1,0 +1,27 @@
+✔ V7/V8 integrates the exact qualified shell, career-navigation and CH19 national-screen sources without touching V6/V5 tooling (7.8719ms)
+✔ Foundation button overrides exclude the Executive .xg workspace so selection hierarchy survives (0.4985ms)
+✔ V7 Designs Navigation and Settings share ST.shell while legacy proto shells stay explicit (0.4264ms)
+✔ V7 review fixes cover Dispatch focus overlay, collapsed labels and rail-pin accessible name (0.7424ms)
+✔ V8 source integrity validates LF and complete CRLF checkouts of every pinned V7/V8 source (16.8113ms)
+✔ V8 source-integrity manifest records the exact upstream pins and the three minimal CH19 hook deltas (1.3413ms)
+✔ V8 CH19 changes only the recorded hooks relative to the pinned V7 base in ui.js, menu.js and index.html (3.6981ms)
+✔ V8 pinned source files carry -text attributes so fresh Windows and Linux checkouts preserve the LF blob (0.3879ms)
+✔ V8 source integrity rejects changed content, mixed endings, lone CR, invalid UTF-8 and wrong Git blobs (10.4425ms)
+✔ CH37 CH34 overlay is wired only into the V8.2 comparison build (0.6947ms)
+✔ CH37 CH34 overlay inventory is scoped to the foundation theme and approved plates (1.5219ms)
+✔ CH37 preserves the unique visible Legislature guidance from V8.1 (0.1428ms)
+✔ CH37 keeps every preset and the default national choice unchanged (0.634ms)
+✔ CH37 pins the independent Energy band correction at 2560 auto-zoom (0.1515ms)
+✔ CH51 V8.4.1 is a separate package that preserves V8.4 tooling and pins (1.5214ms)
+✔ CH51 copies the V8.4 overlays byte-exact and adds only the a11y overlay (1.6232ms)
+✔ CH51 overlay is default-off, scoped, read-only, and adds tabindex only while a region scrolls (0.2702ms)
+✔ CH51 package metadata, README and START HERE describe V8.4.1 and preserve V8.4 (0.2802ms)
+✔ CH51 leaves production source and approved national files untouched (0.3794ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 112.2904

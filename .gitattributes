@@ -88,3 +88,10 @@ tests/chamber-ch65-consolidated.test.js -text
 # Byte-exact CH61-R1 overlay sources (LF preserved for manifest checks)
 tools/qa/ch61/r1.css -text
 tools/qa/ch61/r1.js -text
+# CH69: pinned CH61 overlay files keep LF bytes on every checkout for raw SHA-256 checks
+tools/qa/ch61/ch57/chamber-ch57-people.js -text
+tools/qa/ch61/ch57/chamber-ch57-people.css -text
+tools/qa/ch61/ch57/catalog-v2.json -text
+tools/qa/ch61/ch56/raceview.js -text
+tools/qa/ch61/ch56/deskview.js -text
+tools/qa/ch61/ch56/ch56.css -text

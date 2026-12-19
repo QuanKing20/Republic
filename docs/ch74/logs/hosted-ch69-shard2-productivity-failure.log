@@ -1,0 +1,2753 @@
+﻿2026-12-18T23:13:30.7983692Z Current runner version: '2.338.2'
+2026-12-18T23:13:30.8019571Z ##[group]Runner Image Provisioner
+2026-12-18T23:13:30.8020886Z Hosted Compute Agent
+2026-12-18T23:13:30.8021655Z Version: 20261207.648
+2026-12-18T23:13:30.8022603Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-18T23:13:30.8023696Z Build Date: 2026-12-07T12:11:09Z
+2026-12-18T23:13:30.8024696Z Worker ID: {7cde64f9-4e60-4c95-872a-32755872ff6d}
+2026-12-18T23:13:30.8025645Z Region: eastus2
+2026-12-18T23:13:30.8026419Z Cloud: Azure
+2026-12-18T23:13:30.8027140Z ##[endgroup]
+2026-12-18T23:13:30.8029674Z ##[group]Operating System
+2026-12-18T23:13:30.8030600Z Ubuntu
+2026-12-18T23:13:30.8031354Z 26.04.1
+2026-12-18T23:13:30.8032163Z LTS
+2026-12-18T23:13:30.8032828Z ##[endgroup]
+2026-12-18T23:13:30.8033683Z ##[group]Runner Image
+2026-12-18T23:13:30.8034491Z Image: ubuntu-26.04
+2026-12-18T23:13:30.8035265Z Version: 20261214.36.1
+2026-12-18T23:13:30.8036967Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-18T23:13:30.8039454Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-18T23:13:30.8040894Z ##[endgroup]
+2026-12-18T23:13:30.8042429Z ##[group]GITHUB_TOKEN Permissions
+2026-12-18T23:13:30.8045693Z Contents: read
+2026-12-18T23:13:30.8046470Z Metadata: read
+2026-12-18T23:13:30.8047352Z ##[endgroup]
+2026-12-18T23:13:30.8050793Z Secret source: Actions
+2026-12-18T23:13:30.8052051Z Cache mode: write
+2026-12-18T23:13:30.8053533Z Prepare workflow directory
+2026-12-18T23:13:30.8538193Z Prepare all required actions
+2026-12-18T23:13:30.8596437Z Getting action download info
+2026-12-18T23:13:31.1372141Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-18T23:13:31.5495827Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-18T23:13:31.7684672Z Complete job name: Regression shard 2/4
+2026-12-18T23:13:31.8613684Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-18T23:13:31.8615061Z with:
+2026-12-18T23:13:31.8615782Z   persist-credentials: false
+2026-12-18T23:13:31.8616596Z   repository: QuanKing20/Republic
+2026-12-18T23:13:31.8624512Z   token: ***
+2026-12-18T23:13:31.8625122Z   ssh-strict: true
+2026-12-18T23:13:31.8625741Z   ssh-user: git
+2026-12-18T23:13:31.8626431Z   clean: true
+2026-12-18T23:13:31.8627073Z   sparse-checkout-cone-mode: true
+2026-12-18T23:13:31.8627855Z   fetch-depth: 1
+2026-12-18T23:13:31.8628519Z   fetch-tags: false
+2026-12-18T23:13:31.8629294Z   show-progress: true
+2026-12-18T23:13:31.8629975Z   lfs: false
+2026-12-18T23:13:31.8630556Z   submodules: false
+2026-12-18T23:13:31.8631267Z   set-safe-directory: true
+2026-12-18T23:13:31.8632043Z   allow-unsafe-pr-checkout: false
+2026-12-18T23:13:31.8633049Z ##[endgroup]
+2026-12-18T23:13:31.9687356Z Syncing repository: QuanKing20/Republic
+2026-12-18T23:13:31.9691128Z ##[group]Getting Git version info
+2026-12-18T23:13:31.9692867Z Working directory is '/home/runner/work/Republic/Republic'
+2026-12-18T23:13:31.9695088Z [command]/usr/bin/git version
+2026-12-18T23:13:31.9710954Z git version 2.56.1
+2026-12-18T23:13:31.9734495Z ##[endgroup]
+2026-12-18T23:13:31.9750344Z Temporarily overriding HOME='/home/runner/work/_temp/14517fec-0e80-4e99-9fc9-7e050468c6da' before making global git config changes
+2026-12-18T23:13:31.9752713Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-18T23:13:31.9755711Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Republic/Republic
+2026-12-18T23:13:31.9823069Z Deleting the contents of '/home/runner/work/Republic/Republic'
+2026-12-18T23:13:31.9827618Z ##[group]Initializing the repository
+2026-12-18T23:13:31.9834019Z [command]/usr/bin/git init /home/runner/work/Republic/Republic
+2026-12-18T23:13:31.9950513Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-18T23:13:31.9953059Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-18T23:13:31.9954646Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-18T23:13:31.9955863Z hint: call:
+2026-12-18T23:13:31.9956497Z hint:
+2026-12-18T23:13:31.9957244Z hint: 	git config --global init.defaultBranch <name>
+2026-12-18T23:13:31.9958190Z hint:
+2026-12-18T23:13:31.9959437Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-18T23:13:31.9961209Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-18T23:13:31.9962478Z hint:
+2026-12-18T23:13:31.9963237Z hint: 	git branch -m <name>
+2026-12-18T23:13:31.9964184Z hint:
+2026-12-18T23:13:31.9965695Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-18T23:13:31.9968096Z Initialized empty Git repository in /home/runner/work/Republic/Republic/.git/
+2026-12-18T23:13:31.9976563Z [command]/usr/bin/git remote add origin https://github.com/QuanKing20/Republic
+2026-12-18T23:13:32.0028620Z ##[endgroup]
+2026-12-18T23:13:32.0030211Z ##[group]Disabling automatic garbage collection
+2026-12-18T23:13:32.0034499Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-18T23:13:32.0075756Z ##[endgroup]
+2026-12-18T23:13:32.0077997Z ##[group]Setting up auth
+2026-12-18T23:13:32.0084256Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-18T23:13:32.0129317Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-18T23:13:32.0585678Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-18T23:13:32.0623440Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-18T23:13:32.0866413Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-18T23:13:32.0897219Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-18T23:13:32.1129487Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-18T23:13:32.1171671Z ##[endgroup]
+2026-12-18T23:13:32.1181445Z ##[group]Fetching the repository
+2026-12-18T23:13:32.1183940Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +968d4b5500581de3d09013d5b7875be6c91a9e83:refs/remotes/pull/356/merge
+2026-12-18T23:13:48.1437974Z From https://github.com/QuanKing20/Republic
+2026-12-18T23:13:48.1439156Z  * [new ref]         968d4b5500581de3d09013d5b7875be6c91a9e83 -> pull/356/merge
+2026-12-18T23:13:48.1442423Z ##[endgroup]
+2026-12-18T23:13:48.1443447Z ##[group]Determining the checkout info
+2026-12-18T23:13:48.1444710Z ##[endgroup]
+2026-12-18T23:13:48.1450835Z [command]/usr/bin/git sparse-checkout disable
+2026-12-18T23:13:48.1506158Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-18T23:13:48.1536842Z ##[group]Checking out the ref
+2026-12-18T23:13:48.1538619Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/356/merge
+2026-12-18T23:13:49.2004920Z Updating files:  40% (1511/3736)
+2026-12-18T23:13:49.2309999Z Updating files:  41% (1532/3736)
+2026-12-18T23:13:49.2625814Z Updating files:  42% (1570/3736)
+2026-12-18T23:13:49.3007410Z Updating files:  43% (1607/3736)
+2026-12-18T23:13:49.3556571Z Updating files:  44% (1644/3736)
+2026-12-18T23:13:49.4534149Z Updating files:  45% (1682/3736)
+2026-12-18T23:13:49.4818221Z Updating files:  46% (1719/3736)
+2026-12-18T23:13:49.5250694Z Updating files:  47% (1756/3736)
+2026-12-18T23:13:49.5266639Z Updating files:  48% (1794/3736)
+2026-12-18T23:13:49.5289715Z Updating files:  49% (1831/3736)
+2026-12-18T23:13:49.5307039Z Updating files:  50% (1868/3736)
+2026-12-18T23:13:49.5346818Z Updating files:  51% (1906/3736)
+2026-12-18T23:13:49.5594966Z Updating files:  52% (1943/3736)
+2026-12-18T23:13:49.6511027Z Updating files:  53% (1981/3736)
+2026-12-18T23:13:49.7547781Z Updating files:  54% (2018/3736)
+2026-12-18T23:13:49.8643226Z Updating files:  55% (2055/3736)
+2026-12-18T23:13:49.9954736Z Updating files:  56% (2093/3736)
+2026-12-18T23:13:50.1156679Z Updating files:  57% (2130/3736)
+2026-12-18T23:13:50.1612434Z Updating files:  58% (2167/3736)
+2026-12-18T23:13:50.2415331Z Updating files:  58% (2181/3736)
+2026-12-18T23:13:50.3592162Z Updating files:  59% (2205/3736)
+2026-12-18T23:13:50.4551996Z Updating files:  60% (2242/3736)
+2026-12-18T23:13:50.5691974Z Updating files:  61% (2279/3736)
+2026-12-18T23:13:50.6638974Z Updating files:  62% (2317/3736)
+2026-12-18T23:13:50.7130818Z Updating files:  63% (2354/3736)
+2026-12-18T23:13:50.8344679Z Updating files:  64% (2392/3736)
+2026-12-18T23:13:50.9744397Z Updating files:  65% (2429/3736)
+2026-12-18T23:13:51.0916602Z Updating files:  66% (2466/3736)
+2026-12-18T23:13:51.1613784Z Updating files:  67% (2504/3736)
+2026-12-18T23:13:51.2130595Z Updating files:  67% (2528/3736)
+2026-12-18T23:13:51.3181091Z Updating files:  68% (2541/3736)
+2026-12-18T23:13:51.4307169Z Updating files:  69% (2578/3736)
+2026-12-18T23:13:51.5701268Z Updating files:  70% (2616/3736)
+2026-12-18T23:13:51.6283586Z Updating files:  71% (2653/3736)
+2026-12-18T23:13:51.6342478Z Updating files:  72% (2690/3736)
+2026-12-18T23:13:51.6397131Z Updating files:  73% (2728/3736)
+2026-12-18T23:13:51.6416499Z Updating files:  74% (2765/3736)
+2026-12-18T23:13:51.6435825Z Updating files:  75% (2802/3736)
+2026-12-18T23:13:51.6459766Z Updating files:  76% (2840/3736)
+2026-12-18T23:13:51.6485186Z Updating files:  77% (2877/3736)
+2026-12-18T23:13:51.6503181Z Updating files:  78% (2915/3736)
+2026-12-18T23:13:51.6524843Z Updating files:  79% (2952/3736)
+2026-12-18T23:13:51.6544862Z Updating files:  80% (2989/3736)
+2026-12-18T23:13:51.6565020Z Updating files:  81% (3027/3736)
+2026-12-18T23:13:51.6583549Z Updating files:  82% (3064/3736)
+2026-12-18T23:13:51.6607259Z Updating files:  83% (3101/3736)
+2026-12-18T23:13:51.6640962Z Updating files:  84% (3139/3736)
+2026-12-18T23:13:51.6661883Z Updating files:  85% (3176/3736)
+2026-12-18T23:13:51.6678660Z Updating files:  86% (3213/3736)
+2026-12-18T23:13:51.6705358Z Updating files:  87% (3251/3736)
+2026-12-18T23:13:51.6735013Z Updating files:  88% (3288/3736)
+2026-12-18T23:13:51.6754663Z Updating files:  89% (3326/3736)
+2026-12-18T23:13:51.6772934Z Updating files:  90% (3363/3736)
+2026-12-18T23:13:51.6793770Z Updating files:  91% (3400/3736)
+2026-12-18T23:13:51.6818210Z Updating files:  92% (3438/3736)
+2026-12-18T23:13:51.6836944Z Updating files:  93% (3475/3736)
+2026-12-18T23:13:51.6852636Z Updating files:  94% (3512/3736)
+2026-12-18T23:13:51.6881005Z Updating files:  95% (3550/3736)
+2026-12-18T23:13:51.6903459Z Updating files:  96% (3587/3736)
+2026-12-18T23:13:51.6931677Z Updating files:  97% (3624/3736)
+2026-12-18T23:13:51.6953288Z Updating files:  98% (3662/3736)
+2026-12-18T23:13:51.6976117Z Updating files:  99% (3699/3736)
+2026-12-18T23:13:51.6977418Z Updating files: 100% (3736/3736)
+2026-12-18T23:13:51.6978232Z Updating files: 100% (3736/3736), done.
+2026-12-18T23:13:51.7011013Z Note: switching to 'refs/remotes/pull/356/merge'.
+2026-12-18T23:13:51.7011353Z 
+2026-12-18T23:13:51.7011794Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-18T23:13:51.7012357Z changes and commit them, and you can discard any commits you make in this
+2026-12-18T23:13:51.7012883Z state without impacting any branches by switching back to a branch.
+2026-12-18T23:13:51.7013256Z 
+2026-12-18T23:13:51.7013471Z If you want to create a new branch to retain commits you create, you may
+2026-12-18T23:13:51.7014027Z do so (now or later) by using -c with the switch command. Example:
+2026-12-18T23:13:51.7014320Z 
+2026-12-18T23:13:51.7014519Z   git switch -c <new-branch-name>
+2026-12-18T23:13:51.7014976Z 
+2026-12-18T23:13:51.7015497Z Or undo this operation with:
+2026-12-18T23:13:51.7015865Z 
+2026-12-18T23:13:51.7016197Z   git switch -
+2026-12-18T23:13:51.7016519Z 
+2026-12-18T23:13:51.7016939Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-18T23:13:51.7017564Z 
+2026-12-18T23:13:51.7018274Z HEAD is now at 968d4b5 Merge a12db965674d5192788520e3b895c4451d33cee9 into a0131f98988112475cf1d1e230192e51ea3d0f32
+2026-12-18T23:13:51.7078438Z ##[endgroup]
+2026-12-18T23:13:51.7116135Z [command]/usr/bin/git log -1 --format=%H
+2026-12-18T23:13:51.7141854Z 968d4b5500581de3d09013d5b7875be6c91a9e83
+2026-12-18T23:13:51.7155251Z ##[group]Removing auth
+2026-12-18T23:13:51.7155803Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-18T23:13:51.7184151Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-18T23:13:51.7415689Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-18T23:13:51.7438661Z http.https://github.com/.extraheader
+2026-12-18T23:13:51.7457806Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-18T23:13:51.7481103Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-18T23:13:51.7714964Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-18T23:13:51.7760253Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-18T23:13:51.7967202Z ##[endgroup]
+2026-12-18T23:13:51.8215350Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+2026-12-18T23:13:51.8215836Z with:
+2026-12-18T23:13:51.8216157Z   node-version: 22
+2026-12-18T23:13:51.8216491Z   always-auth: false
+2026-12-18T23:13:51.8216851Z   check-latest: false
+2026-12-18T23:13:51.8219393Z   token: ***
+2026-12-18T23:13:51.8219724Z ##[endgroup]
+2026-12-18T23:13:51.9695504Z Found in cache @ /opt/hostedtoolcache/node/22.24.0/x64
+2026-12-18T23:13:51.9700062Z (node:2408) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-18T23:13:51.9700841Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-18T23:13:51.9702971Z ##[group]Environment details
+2026-12-18T23:13:52.5351129Z node: v22.24.0
+2026-12-18T23:13:52.5351793Z npm: 10.9.9
+2026-12-18T23:13:52.5352276Z yarn: 1.22.22
+2026-12-18T23:13:52.5353333Z ##[endgroup]
+2026-12-18T23:13:52.5516745Z ##[group]Run # Fails before running anything unless every tests/*.test.js is in exactly one shard.
+2026-12-18T23:13:52.5517616Z # Fails before running anything unless every tests/*.test.js is in exactly one shard.
+2026-12-18T23:13:52.5518234Z node tools/ci/shard.js verify --of=4
+2026-12-18T23:13:52.5518701Z node tools/ci/shard.js plan --of=4 | sed -n 1,8p
+2026-12-18T23:13:52.5519597Z mapfile -t FILES < <(node tools/ci/shard.js files --shard=2 --of=4)
+2026-12-18T23:13:52.5520131Z echo "shard 2/4 runs ${#FILES[@]} files"
+2026-12-18T23:13:52.5520614Z node --test "${FILES[@]}" | tee regression-timing.log
+2026-12-18T23:13:52.5562152Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-18T23:13:52.5562758Z ##[endgroup]
+2026-12-18T23:13:52.5976636Z note: times.json lists m14b-rates.test.js, which no longer exists
+2026-12-18T23:13:52.5977449Z note: times.json lists m14b-plants.test.js, which no longer exists
+2026-12-18T23:13:52.5978347Z note: times.json lists m14b-policy.test.js, which no longer exists
+2026-12-18T23:13:52.5979160Z ok: 242 files, each in exactly one of 4 shards
+2026-12-18T23:13:52.6339590Z 242 test files, 2208 s of recorded work, 4 shards, 3 files at a time per shard
+2026-12-18T23:13:52.6340682Z   shard 1: ~  184.0 s wall (552 s of work, largest file 92 s)  53 files
+2026-12-18T23:13:52.6341588Z   shard 2: ~  184.0 s wall (552 s of work, largest file 119 s)  53 files
+2026-12-18T23:13:52.6342299Z   shard 3: ~  184.0 s wall (552 s of work, largest file 129 s)  55 files
+2026-12-18T23:13:52.6342888Z   shard 4: ~  184.0 s wall (552 s of work, largest file 159 s)  81 files
+2026-12-18T23:13:52.6343621Z predicted critical path 184 s (ideal 184 s; the largest file is govterms.test.js, 159 s)
+2026-12-18T23:13:52.6359154Z size-estimated (not yet measured): artwork-autopilot.test.js, artwork-lab-gallery.test.js, bench-brief.test.js, branch-owner.test.js, campaign-lifecycle.test.js, career-coverage.test.js, career-dual-office.test.js, career-endurance-200.test.js, career-gate.test.js, career-holdout.test.js, career-progression.test.js, ch66-election-lifecycle.test.js, chamber-ch58-cross-screen.test.js, chamber-ch61-consolidated.test.js, chamber-foundation.test.js, chamber-playability-1217.test.js, chamber-v6.test.js, chamber-v7.test.js, chamber-v8.test.js, chamber-v82-coherence.test.js, chamber-v83-charts-a11y.test.js, chamber-v84-creator-integration.test.js, chamber-v841-accessibility-closure.test.js, checkpoint.test.js, ci-simulation-plan.test.js, citizen-budget.test.js, comparison-v2.test.js, comparison-v3.test.js, comparison-v4.test.js, cosponsor-obligations.test.js, courts-evidence-path.test.js, courts-judicial-classification.test.js, courts-jurisdiction-decisions.test.js, courts-justice-lifecycle.test.js, courts-justice-state.test.js, courts-justice-workspaces.test.js, courts-orphan-nomination.test.js, credibility.test.js, desktop-audit-integration.test.js, desktop-design.test.js, desktop-sarif.test.js, desktop-security-closure.test.js, desktop-successor.test.js, dev-toolkit-brief-eval.test.js, dev-toolkit-corpus.test.js, dev-toolkit-evidence.test.js, dev-toolkit-intel.test.js, dev-toolkit-replay.test.js, dev-toolkit-scheduler.test.js, dev-toolkit-scope.test.js, devselect.test.js, distributed-careers-evidence.test.js, efficiency-privacy.test.js, election-consequence.test.js, election-integrity.test.js, election-lost-primary.test.js, executive-design-preservation.test.js, executive-optin-resilience.test.js, executive-optin.test.js, executive-polish.test.js, experience.test.js, globals.test.js, ingame-faults.test.js, integration-controller.test.js, integration-plan.test.js, integration-shards.test.js, justice-baselines.test.js, leadership-reload.test.js, natview-hardening.test.js, natview-v8-a11y.test.js, natview-v8-compat.test.js, natview.test.js, nightview.test.js, nominee-browser.test.js, nominee-save.test.js, npc-politics.test.js, office-casework-text.test.js, office-constituency.test.js, office-law-evidence.test.js, office-law-twelve.test.js, office-npc-laws.test.js, office-record-letters.test.js, office-tab-scroll.test.js, orchestrator.test.js, owner-review.test.js, paper-tone.test.js, people-coalition.test.js, political-hardening.test.js, political-shadow.test.js, portrait-matching.test.js, promise-votes.test.js, qa-html-text.test.js, qa-migrations.test.js, qa-natural-play.test.js, qa-networker-regression.test.js, qa-package-acceptance.test.js, qa-props-replay.test.js, qa-release-evidence.test.js, qa-shards.test.js, qa-static-hygiene.test.js, qa-visual-core.test.js, record-term.test.js, recovery-233.test.js, release-import.test.js, release-package.test.js, runtime-budget.test.js, save-gov-integrity.test.js, seat-alias.test.js, shell-1216-unit.test.js, shell-1216.test.js, sprint-visual.test.js, toolkit-foundation.test.js, ui-action-parity.test.js, visual-intelligence.test.js, visual-studio.test.js, workflow-evidence.test.js
+2026-12-18T23:13:52.6681720Z shard 2/4 runs 53 files
+2026-12-18T23:13:52.7278230Z TAP version 13
+2026-12-18T23:13:53.2840911Z # Subtest: every drawer is announced as a modal dialog with a name and a labelled close button
+2026-12-18T23:13:53.2964001Z ok 1 - every drawer is announced as a modal dialog with a name and a labelled close button
+2026-12-18T23:13:53.3029891Z   ---
+2026-12-18T23:13:53.3092563Z   duration_ms: 310.067757
+2026-12-18T23:13:53.3139967Z   type: 'test'
+2026-12-18T23:13:53.3179792Z   ...
+2026-12-18T23:13:53.3200380Z # Subtest: a visible focus outline is declared last so no control style can remove it
+2026-12-18T23:13:53.3230565Z ok 2 - a visible focus outline is declared last so no control style can remove it
+2026-12-18T23:13:53.3255103Z   ---
+2026-12-18T23:13:53.3255670Z   duration_ms: 1.337759
+2026-12-18T23:13:53.3256195Z   type: 'test'
+2026-12-18T23:13:53.3256818Z   ...
+2026-12-18T23:13:53.3257595Z # Subtest: dialogs take focus when they open and give it back when they close
+2026-12-18T23:13:53.3258699Z ok 3 - dialogs take focus when they open and give it back when they close
+2026-12-18T23:13:53.3259671Z   ---
+2026-12-18T23:13:53.3260058Z   duration_ms: 0.480503
+2026-12-18T23:13:53.3260586Z   type: 'test'
+2026-12-18T23:13:53.3261097Z   ...
+2026-12-18T23:13:53.3261861Z # Subtest: the Office first-day briefing is readable on the dark document (4.5:1)
+2026-12-18T23:13:53.3262938Z ok 4 - the Office first-day briefing is readable on the dark document (4.5:1)
+2026-12-18T23:13:53.3263597Z   ---
+2026-12-18T23:13:53.3264061Z   duration_ms: 1.488707
+2026-12-18T23:13:53.3264561Z   type: 'test'
+2026-12-18T23:13:53.3264979Z   ...
+2026-12-18T23:13:53.3265674Z # Subtest: the banner folio sits on a dark scrim so it reads over any scene
+2026-12-18T23:13:53.3266649Z ok 5 - the banner folio sits on a dark scrim so it reads over any scene
+2026-12-18T23:13:53.3267343Z   ---
+2026-12-18T23:13:53.3267834Z   duration_ms: 1.314477
+2026-12-18T23:13:53.3268336Z   type: 'test'
+2026-12-18T23:13:53.3269037Z   ...
+2026-12-18T23:13:53.3269995Z # Subtest: the report-hero issue block (Economy, Energy, Courts, History) has the same dark scrim
+2026-12-18T23:13:53.3271246Z ok 6 - the report-hero issue block (Economy, Energy, Courts, History) has the same dark scrim
+2026-12-18T23:13:53.3272005Z   ---
+2026-12-18T23:13:53.3272491Z   duration_ms: 1.01715
+2026-12-18T23:13:53.3272991Z   type: 'test'
+2026-12-18T23:13:53.3273455Z   ...
+2026-12-18T23:13:53.3274301Z # Subtest: state descriptions are named images and selectable states remain keyboard buttons
+2026-12-18T23:13:53.3275455Z ok 7 - state descriptions are named images and selectable states remain keyboard buttons
+2026-12-18T23:13:53.3276260Z   ---
+2026-12-18T23:13:53.3276705Z   duration_ms: 199.489201
+2026-12-18T23:13:53.3277225Z   type: 'test'
+2026-12-18T23:13:53.3277676Z   ...
+2026-12-18T23:13:53.8891036Z # Subtest: the address is offered once each January to an executive, with platform issues first
+2026-12-18T23:13:53.8900188Z ok 8 - the address is offered once each January to an executive, with platform issues first
+2026-12-18T23:13:53.8938116Z   ---
+2026-12-18T23:13:53.8963222Z   duration_ms: 274.605172
+2026-12-18T23:13:53.8980193Z   type: 'test'
+2026-12-18T23:13:53.8981055Z   ...
+2026-12-18T23:13:53.8987036Z # Subtest: a legislator is never offered it
+2026-12-18T23:13:53.8987895Z ok 9 - a legislator is never offered it
+2026-12-18T23:13:53.8989884Z   ---
+2026-12-18T23:13:53.8990473Z   duration_ms: 165.865119
+2026-12-18T23:13:53.8991070Z   type: 'test'
+2026-12-18T23:13:53.8991593Z   ...
+2026-12-18T23:13:53.8992485Z # Subtest: naming a priority raises public attention, costs a slot and is recorded
+2026-12-18T23:13:53.8993753Z ok 10 - naming a priority raises public attention, costs a slot and is recorded
+2026-12-18T23:13:53.8994602Z   ---
+2026-12-18T23:13:53.8995158Z   duration_ms: 224.461395
+2026-12-18T23:13:53.8995753Z   type: 'test'
+2026-12-18T23:13:53.8996343Z   ...
+2026-12-18T23:13:53.8997256Z # Subtest: a year later, acting on the priority is credited and ignoring it is reported
+2026-12-18T23:13:53.8998386Z ok 11 - a year later, acting on the priority is credited and ignoring it is reported
+2026-12-18T23:13:53.8999471Z   ---
+2026-12-18T23:13:53.9000070Z   duration_ms: 456.523766
+2026-12-18T23:13:53.9000691Z   type: 'test'
+2026-12-18T23:13:53.9011175Z   ...
+2026-12-18T23:13:54.1576696Z # Subtest: the scan only offers allies with a real positive memory, and not twice in two years
+2026-12-18T23:13:54.1611337Z ok 12 - the scan only offers allies with a real positive memory, and not twice in two years
+2026-12-18T23:13:54.1620590Z   ---
+2026-12-18T23:13:54.1621532Z   duration_ms: 304.24449
+2026-12-18T23:13:54.1622384Z   type: 'test'
+2026-12-18T23:13:54.1623414Z   ...
+2026-12-18T23:13:54.1624488Z # Subtest: the story names the thing the ally did for you
+2026-12-18T23:13:54.1625617Z ok 13 - the story names the thing the ally did for you
+2026-12-18T23:13:54.1626439Z   ---
+2026-12-18T23:13:54.1627130Z   duration_ms: 202.869217
+2026-12-18T23:13:54.1627946Z   type: 'test'
+2026-12-18T23:13:54.1628652Z   ...
+2026-12-18T23:13:54.1630113Z # Subtest: standing with them in public is remembered by the ally and costs you with their opponents
+2026-12-18T23:13:54.1631781Z ok 14 - standing with them in public is remembered by the ally and costs you with their opponents
+2026-12-18T23:13:54.1632792Z   ---
+2026-12-18T23:13:54.1633581Z   duration_ms: 226.452903
+2026-12-18T23:13:54.1634368Z   type: 'test'
+2026-12-18T23:13:54.1635131Z   ...
+2026-12-18T23:13:54.1636153Z # Subtest: later the ally repays you with a firm commitment on your bill
+2026-12-18T23:13:54.1637382Z ok 15 - later the ally repays you with a firm commitment on your bill
+2026-12-18T23:13:54.1638416Z   ---
+2026-12-18T23:13:54.1639303Z   duration_ms: 262.4128
+2026-12-18T23:13:54.1639981Z   type: 'test'
+2026-12-18T23:13:54.1640577Z   ...
+2026-12-18T23:13:54.1641325Z # Subtest: keeping your distance costs the friendship
+2026-12-18T23:13:54.1642243Z ok 16 - keeping your distance costs the friendship
+2026-12-18T23:13:54.1642957Z   ---
+2026-12-18T23:13:54.1643556Z   duration_ms: 212.87199
+2026-12-18T23:13:54.1644222Z   type: 'test'
+2026-12-18T23:13:54.1644861Z   ...
+2026-12-18T23:13:54.1646052Z # Subtest: a governor of another state who becomes President is never retired from the office they now hold
+2026-12-18T23:13:54.1647747Z ok 17 - a governor of another state who becomes President is never retired from the office they now hold
+2026-12-18T23:13:54.1649074Z   ---
+2026-12-18T23:13:54.1649977Z   duration_ms: 175.665543
+2026-12-18T23:13:54.1650714Z   type: 'test'
+2026-12-18T23:13:54.1651456Z   ...
+2026-12-18T23:13:54.1810788Z # Subtest: art autopilot discovers missing scene slots and protects existing assets
+2026-12-18T23:13:54.1817610Z ok 18 - art autopilot discovers missing scene slots and protects existing assets
+2026-12-18T23:13:54.1818524Z   ---
+2026-12-18T23:13:54.1819400Z   duration_ms: 5.609411
+2026-12-18T23:13:54.1820078Z   type: 'test'
+2026-12-18T23:13:54.1820623Z   ...
+2026-12-18T23:13:54.1821423Z # Subtest: art autopilot rejects low scores, defects and malformed review output
+2026-12-18T23:13:54.1822817Z ok 19 - art autopilot rejects low scores, defects and malformed review output
+2026-12-18T23:13:54.1823604Z   ---
+2026-12-18T23:13:54.1824252Z   duration_ms: 1.403212
+2026-12-18T23:13:54.1824759Z   type: 'test'
+2026-12-18T23:13:54.1825415Z   ...
+2026-12-18T23:13:54.1826356Z # Subtest: regeneration uses a deterministic fresh seed, known issue corrections and valid reference nodes
+2026-12-18T23:13:54.1828044Z ok 20 - regeneration uses a deterministic fresh seed, known issue corrections and valid reference nodes
+2026-12-18T23:13:54.1829325Z   ---
+2026-12-18T23:13:54.1829820Z   duration_ms: 1.522553
+2026-12-18T23:13:54.1830419Z   type: 'test'
+2026-12-18T23:13:54.1831245Z   ...
+2026-12-18T23:13:54.1832554Z # ART REVIEW: http://127.0.0.1:0/  (/tmp/artwork-lab-gallery-k8Tt43/gallery)
+2026-12-18T23:13:54.1833394Z # Press Ctrl+C to stop.
+2026-12-18T23:13:54.1834261Z # Subtest: all three sources render one page with the three sections and no broken link
+2026-12-18T23:13:54.1835473Z ok 21 - all three sources render one page with the three sections and no broken link
+2026-12-18T23:13:54.1836252Z   ---
+2026-12-18T23:13:54.1836883Z   duration_ms: 35.702876
+2026-12-18T23:13:54.1837394Z   type: 'test'
+2026-12-18T23:13:54.1837854Z   ...
+2026-12-18T23:13:54.1838639Z # Subtest: an absent source renders a stated panel instead of a broken page
+2026-12-18T23:13:54.1840360Z ok 22 - an absent source renders a stated panel instead of a broken page
+2026-12-18T23:13:54.1841255Z   ---
+2026-12-18T23:13:54.1841822Z   duration_ms: 6.663769
+2026-12-18T23:13:54.1842447Z   type: 'test'
+2026-12-18T23:13:54.1843022Z   ...
+2026-12-18T23:13:54.1843749Z # Subtest: a picture named by a record but missing on disk fails the build
+2026-12-18T23:13:54.1844747Z ok 23 - a picture named by a record but missing on disk fails the build
+2026-12-18T23:13:54.1845451Z   ---
+2026-12-18T23:13:54.1845944Z   duration_ms: 84.935719
+2026-12-18T23:13:54.1846597Z   type: 'test'
+2026-12-18T23:13:54.1847143Z   ...
+2026-12-18T23:13:54.1847974Z # Subtest: candidates are ordered by the control, not by the reviewer's score
+2026-12-18T23:13:54.1849441Z ok 24 - candidates are ordered by the control, not by the reviewer's score
+2026-12-18T23:13:54.1850247Z   ---
+2026-12-18T23:13:54.1850753Z   duration_ms: 4.072108
+2026-12-18T23:13:54.1851317Z   type: 'test'
+2026-12-18T23:13:54.1851878Z   ...
+2026-12-18T23:13:54.1870588Z # Subtest: a frame at the record's floor scores 0.5 on the parts that use that floor
+2026-12-18T23:13:54.1930325Z ok 25 - a frame at the record's floor scores 0.5 on the parts that use that floor
+2026-12-18T23:13:54.1945787Z   ---
+2026-12-18T23:13:54.1959964Z   duration_ms: 0.494753
+2026-12-18T23:13:54.1989877Z   type: 'test'
+2026-12-18T23:13:54.1999930Z   ...
+2026-12-18T23:13:54.2001148Z # Subtest: the variety pass keeps one candidate per direction and demotes a near-copy
+2026-12-18T23:13:54.2002442Z ok 26 - the variety pass keeps one candidate per direction and demotes a near-copy
+2026-12-18T23:13:54.2003577Z   ---
+2026-12-18T23:13:54.2014421Z   duration_ms: 3.235386
+2026-12-18T23:13:54.2015124Z   type: 'test'
+2026-12-18T23:13:54.2015813Z   ...
+2026-12-18T23:13:54.2016812Z # Subtest: without a pairwise block every candidate is ranked and the page says the variety pass did not run
+2026-12-18T23:13:54.2018279Z ok 27 - without a pairwise block every candidate is ranked and the page says the variety pass did not run
+2026-12-18T23:13:54.2019530Z   ---
+2026-12-18T23:13:54.2020071Z   duration_ms: 2.891118
+2026-12-18T23:13:54.2020756Z   type: 'test'
+2026-12-18T23:13:54.2021327Z   ...
+2026-12-18T23:13:54.2022269Z # Subtest: the guidance study shows a before-and-after at the band and the reviewer agreement test
+2026-12-18T23:13:54.2023648Z ok 28 - the guidance study shows a before-and-after at the band and the reviewer agreement test
+2026-12-18T23:13:54.2024593Z   ---
+2026-12-18T23:13:54.2025163Z   duration_ms: 5.18617
+2026-12-18T23:13:54.2025770Z   type: 'test'
+2026-12-18T23:13:54.2026289Z   ...
+2026-12-18T23:13:54.2027503Z # Subtest: a band cut that is not on disk fails the build instead of showing an empty frame
+2026-12-18T23:13:54.2028745Z ok 29 - a band cut that is not on disk fails the build instead of showing an empty frame
+2026-12-18T23:13:54.2029765Z   ---
+2026-12-18T23:13:54.2030352Z   duration_ms: 2.759074
+2026-12-18T23:13:54.2030912Z   type: 'test'
+2026-12-18T23:13:54.2031502Z   ...
+2026-12-18T23:13:54.2032419Z # Subtest: the rubric mean is the seven named dimensions and never an unreviewed frame
+2026-12-18T23:13:54.2033641Z ok 30 - the rubric mean is the seven named dimensions and never an unreviewed frame
+2026-12-18T23:13:54.2034503Z   ---
+2026-12-18T23:13:54.2035053Z   duration_ms: 0.604846
+2026-12-18T23:13:54.2035784Z   type: 'test'
+2026-12-18T23:13:54.2036348Z   ...
+2026-12-18T23:13:54.2037293Z # Subtest: every picture is copied beside the page: no link leaves the served folder
+2026-12-18T23:13:54.2038457Z ok 31 - every picture is copied beside the page: no link leaves the served folder
+2026-12-18T23:13:54.2039552Z   ---
+2026-12-18T23:13:54.2040188Z   duration_ms: 25.441256
+2026-12-18T23:13:54.2040774Z   type: 'test'
+2026-12-18T23:13:54.2041371Z   ...
+2026-12-18T23:13:54.2042226Z # Subtest: a link outside the gallery folder is a failure even when the file exists
+2026-12-18T23:13:54.2043441Z ok 32 - a link outside the gallery folder is a failure even when the file exists
+2026-12-18T23:13:54.2044542Z   ---
+2026-12-18T23:13:54.2045042Z   duration_ms: 1.198597
+2026-12-18T23:13:54.2045670Z   type: 'test'
+2026-12-18T23:13:54.2046167Z   ...
+2026-12-18T23:13:54.2047059Z # Subtest: the server answers 200 for every picture and every picture has real pixels
+2026-12-18T23:13:54.2048155Z ok 33 - the server answers 200 for every picture and every picture has real pixels
+2026-12-18T23:13:54.2049098Z   ---
+2026-12-18T23:13:54.2049794Z   duration_ms: 146.816283
+2026-12-18T23:13:54.2050378Z   type: 'test'
+2026-12-18T23:13:54.2050982Z   ...
+2026-12-18T23:13:54.2051911Z # Subtest: in a browser, every preview decodes over the server and the page never scrolls sideways
+2026-12-18T23:13:54.2053451Z ok 34 - in a browser, every preview decodes over the server and the page never scrolls sideways # SKIP playwright is not installed
+2026-12-18T23:13:54.2054520Z   ---
+2026-12-18T23:13:54.2055113Z   duration_ms: 0.193379
+2026-12-18T23:13:54.2055722Z   type: 'test'
+2026-12-18T23:13:54.2056261Z   ...
+2026-12-18T23:13:54.2057238Z # Subtest: --serve builds the page, answers on loopback, and stops when killed
+2026-12-18T23:13:54.2058290Z ok 35 - --serve builds the page, answers on loopback, and stops when killed
+2026-12-18T23:13:54.2059291Z   ---
+2026-12-18T23:13:54.2059861Z   duration_ms: 191.57591
+2026-12-18T23:13:54.2060447Z   type: 'test'
+2026-12-18T23:13:54.2061008Z   ...
+2026-12-18T23:13:54.2062127Z # Subtest: every frame carries the owner's three choice buttons, and the bar says where they are kept
+2026-12-18T23:13:54.2063384Z ok 36 - every frame carries the owner's three choice buttons, and the bar says where they are kept
+2026-12-18T23:13:54.2064222Z   ---
+2026-12-18T23:13:54.2064730Z   duration_ms: 8.674797
+2026-12-18T23:13:54.2065304Z   type: 'test'
+2026-12-18T23:13:54.2065901Z   ...
+2026-12-18T23:13:54.2066774Z # Subtest: the judgment section reports the abstention, the false approvals and the semantic limit
+2026-12-18T23:13:54.2068195Z ok 37 - the judgment section reports the abstention, the false approvals and the semantic limit
+2026-12-18T23:13:54.2069272Z   ---
+2026-12-18T23:13:54.2069853Z   duration_ms: 6.431892
+2026-12-18T23:13:54.2070450Z   type: 'test'
+2026-12-18T23:13:54.2070974Z   ...
+2026-12-18T23:13:54.2071881Z # Subtest: the page pins the revision it was built from, so the evidence names the code
+2026-12-18T23:13:54.2073111Z ok 38 - the page pins the revision it was built from, so the evidence names the code
+2026-12-18T23:13:54.2073982Z   ---
+2026-12-18T23:13:54.2074563Z   duration_ms: 3.330854
+2026-12-18T23:13:54.2075136Z   type: 'test'
+2026-12-18T23:13:54.2075697Z   ...
+2026-12-18T23:13:54.2076727Z # Subtest: the next-generation section reports false approvals before and after the fault detectors
+2026-12-18T23:13:54.2078393Z ok 39 - the next-generation section reports false approvals before and after the fault detectors
+2026-12-18T23:13:54.2079586Z   ---
+2026-12-18T23:13:54.2080126Z   duration_ms: 4.626244
+2026-12-18T23:13:54.2080849Z   type: 'test'
+2026-12-18T23:13:54.2081504Z   ...
+2026-12-18T23:13:54.2082579Z # Subtest: the in-game section shows the banner as the game draws it, with a caption contrast verdict
+2026-12-18T23:13:54.2083939Z ok 40 - the in-game section shows the banner as the game draws it, with a caption contrast verdict
+2026-12-18T23:13:54.2084864Z   ---
+2026-12-18T23:13:54.2085438Z   duration_ms: 2.133516
+2026-12-18T23:13:54.2086064Z   type: 'test'
+2026-12-18T23:13:54.2086607Z   ...
+2026-12-18T23:13:54.2087612Z # Subtest: the preference section states how to open the review and export, and labels a simulation as one
+2026-12-18T23:13:54.2089167Z ok 41 - the preference section states how to open the review and export, and labels a simulation as one
+2026-12-18T23:13:54.2090318Z   ---
+2026-12-18T23:13:54.2090955Z   duration_ms: 4.770546
+2026-12-18T23:13:54.2091552Z   type: 'test'
+2026-12-18T23:13:54.2092075Z   ...
+2026-12-18T23:13:54.2092826Z # Subtest: the next section states how far the paper can be dimmed and where AA breaks
+2026-12-18T23:13:54.2094057Z ok 42 - the next section states how far the paper can be dimmed and where AA breaks
+2026-12-18T23:13:54.2095118Z   ---
+2026-12-18T23:13:54.2095645Z   duration_ms: 2.491361
+2026-12-18T23:13:54.2096204Z   type: 'test'
+2026-12-18T23:13:54.2096832Z   ...
+2026-12-18T23:13:56.0308693Z # Subtest: nq(4) autosaves once, and the autosave is the state after the fourth quarter
+2026-12-18T23:13:56.0321047Z ok 43 - nq(4) autosaves once, and the autosave is the state after the fourth quarter
+2026-12-18T23:13:56.0322152Z   ---
+2026-12-18T23:13:56.0322714Z   duration_ms: 1245.96221
+2026-12-18T23:13:56.0323414Z   type: 'test'
+2026-12-18T23:13:56.0323965Z   ...
+2026-12-18T23:13:56.0324876Z # Subtest: an interrupted advance still autosaves where it stopped
+2026-12-18T23:13:56.0325966Z ok 44 - an interrupted advance still autosaves where it stopped
+2026-12-18T23:13:56.0326701Z   ---
+2026-12-18T23:13:56.0327365Z   duration_ms: 383.959295
+2026-12-18T23:13:56.0328018Z   type: 'test'
+2026-12-18T23:13:56.0328604Z   ...
+2026-12-18T23:13:56.0329946Z # Subtest: IndexedDB load does not read an older slot while worker serialization is pending
+2026-12-18T23:13:56.0331166Z ok 45 - IndexedDB load does not read an older slot while worker serialization is pending
+2026-12-18T23:13:56.0332092Z   ---
+2026-12-18T23:13:56.0332690Z   duration_ms: 237.943626
+2026-12-18T23:13:56.0333316Z   type: 'test'
+2026-12-18T23:13:56.0333881Z   ...
+2026-12-18T23:13:56.0334734Z # Subtest: IndexedDB authorizes the exact record only after successful semantic load
+2026-12-18T23:13:56.0335925Z ok 46 - IndexedDB authorizes the exact record only after successful semantic load
+2026-12-18T23:13:56.0336680Z   ---
+2026-12-18T23:13:56.0337194Z   duration_ms: 207.528449
+2026-12-18T23:13:56.0337715Z   type: 'test'
+2026-12-18T23:13:56.0338208Z   ...
+2026-12-18T23:13:56.0540070Z # Subtest: the wider reservoir does not file an excluded title while another title is available
+2026-12-18T23:13:56.0604727Z ok 47 - the wider reservoir does not file an excluded title while another title is available
+2026-12-18T23:13:56.0660535Z   ---
+2026-12-18T23:13:56.0719905Z   duration_ms: 234.357411
+2026-12-18T23:13:56.0739846Z   type: 'test'
+2026-12-18T23:13:56.0760384Z   ...
+2026-12-18T23:13:56.0793145Z # Subtest: an exhausted reservoir returns no bill instead of a duplicate in-force title
+2026-12-18T23:13:56.0820474Z ok 48 - an exhausted reservoir returns no bill instead of a duplicate in-force title
+2026-12-18T23:13:56.0865009Z   ---
+2026-12-18T23:13:56.0869790Z   duration_ms: 143.887615
+2026-12-18T23:13:56.0870477Z   type: 'test'
+2026-12-18T23:13:56.0871025Z   ...
+2026-12-18T23:13:56.0871805Z # Subtest: npcBill survives an exhausted state reservoir
+2026-12-18T23:13:56.0872794Z ok 49 - npcBill survives an exhausted state reservoir
+2026-12-18T23:13:56.0873931Z   ---
+2026-12-18T23:13:56.0874468Z   duration_ms: 131.240497
+2026-12-18T23:13:56.0875041Z   type: 'test'
+2026-12-18T23:13:56.0875613Z   ...
+2026-12-18T23:13:56.0876463Z # Subtest: npcBill's federal brake does not dereference an empty reservoir
+2026-12-18T23:13:56.0877612Z ok 50 - npcBill's federal brake does not dereference an empty reservoir
+2026-12-18T23:13:56.0878369Z   ---
+2026-12-18T23:13:56.0879015Z   duration_ms: 197.64727
+2026-12-18T23:13:56.0879668Z   type: 'test'
+2026-12-18T23:13:56.0880233Z   ...
+2026-12-18T23:13:56.0881302Z # Subtest: blocs group the chamber by faction and their counts add up to the non-player members considered
+2026-12-18T23:13:56.0882674Z ok 51 - blocs group the chamber by faction and their counts add up to the non-player members considered
+2026-12-18T23:13:56.0883547Z   ---
+2026-12-18T23:13:56.0884120Z   duration_ms: 429.939605
+2026-12-18T23:13:56.0884787Z   type: 'test'
+2026-12-18T23:13:56.0885311Z   ...
+2026-12-18T23:13:56.0974748Z # Subtest: bloc counts agree with the vote model member by member
+2026-12-18T23:13:56.1039762Z ok 52 - bloc counts agree with the vote model member by member
+2026-12-18T23:13:56.1040832Z   ---
+2026-12-18T23:13:56.1046395Z   duration_ms: 209.010569
+2026-12-18T23:13:56.1047158Z   type: 'test'
+2026-12-18T23:13:56.1048140Z   ...
+2026-12-18T23:13:56.1049404Z # Subtest: the panel renders, escapes text and offers a conversation with the most movable member
+2026-12-18T23:13:56.1050866Z ok 53 - the panel renders, escapes text and offers a conversation with the most movable member
+2026-12-18T23:13:56.1051742Z   ---
+2026-12-18T23:13:56.1052318Z   duration_ms: 263.841752
+2026-12-18T23:13:56.1052951Z   type: 'test'
+2026-12-18T23:13:56.1053461Z   ...
+2026-12-18T23:13:56.1054352Z # Subtest: blocs are not computed for a bill outside committee or calendar
+2026-12-18T23:13:56.1055427Z ok 54 - blocs are not computed for a bill outside committee or calendar
+2026-12-18T23:13:56.1056230Z   ---
+2026-12-18T23:13:56.1056797Z   duration_ms: 203.146387
+2026-12-18T23:13:56.1057447Z   type: 'test'
+2026-12-18T23:13:56.1057992Z   ...
+2026-12-18T23:14:00.9261931Z # Subtest: Alabama's House serves four-year terms elected in midterm years: nothing is on the ballot in 2028
+2026-12-18T23:14:00.9263857Z ok 55 - Alabama's House serves four-year terms elected in midterm years: nothing is on the ballot in 2028
+2026-12-18T23:14:00.9265000Z   ---
+2026-12-18T23:14:00.9265587Z   duration_ms: 3810.011164
+2026-12-18T23:14:00.9266289Z   type: 'test'
+2026-12-18T23:14:00.9266939Z   ...
+2026-12-18T23:14:00.9267919Z # Subtest: other states: two-year houses, staggered senates, governors in presidential years
+2026-12-18T23:14:00.9269455Z ok 56 - other states: two-year houses, staggered senates, governors in presidential years
+2026-12-18T23:14:00.9270546Z   ---
+2026-12-18T23:14:00.9274412Z   duration_ms: 218.514002
+2026-12-18T23:14:00.9275098Z   type: 'test'
+2026-12-18T23:14:00.9275717Z   ...
+2026-12-18T23:14:00.9277313Z # Subtest: a save made before state calendars keeps the original calendar
+2026-12-18T23:14:00.9278567Z ok 57 - a save made before state calendars keeps the original calendar
+2026-12-18T23:14:00.9279500Z   ---
+2026-12-18T23:14:00.9279915Z   duration_ms: 389.176724
+2026-12-18T23:14:00.9280484Z   type: 'test'
+2026-12-18T23:14:00.9280944Z   ...
+2026-12-18T23:14:00.9282019Z # Subtest: table: SC and SD across 2026-2032, plus ND's staggered four-year house and the odd-year states
+2026-12-18T23:14:00.9283306Z ok 58 - table: SC and SD across 2026-2032, plus ND's staggered four-year house and the odd-year states
+2026-12-18T23:14:00.9284106Z   ---
+2026-12-18T23:14:00.9284617Z   duration_ms: 868.412597
+2026-12-18T23:14:00.9285087Z   type: 'test'
+2026-12-18T23:14:00.9285594Z   ...
+2026-12-18T23:14:00.9286423Z # Subtest: careers created before the SC/SD correction keep the schedule they already had
+2026-12-18T23:14:00.9287708Z ok 59 - careers created before the SC/SD correction keep the schedule they already had
+2026-12-18T23:14:00.9288653Z   ---
+2026-12-18T23:14:00.9289314Z   duration_ms: 250.582669
+2026-12-18T23:14:00.9290297Z   type: 'test'
+2026-12-18T23:14:00.9290842Z   ...
+2026-12-18T23:14:00.9291725Z # Subtest: ballot access differs by state, and names on a community petition never count
+2026-12-18T23:14:00.9293127Z ok 60 - ballot access differs by state, and names on a community petition never count
+2026-12-18T23:14:00.9293972Z   ---
+2026-12-18T23:14:00.9296252Z   duration_ms: 315.923535
+2026-12-18T23:14:00.9296792Z   type: 'test'
+2026-12-18T23:14:00.9297291Z   ...
+2026-12-18T23:14:00.9302948Z # Subtest: all 50 states: full-chamber and staggered schedules agree with their patterns
+2026-12-18T23:14:00.9304277Z ok 61 - all 50 states: full-chamber and staggered schedules agree with their patterns
+2026-12-18T23:14:00.9305187Z   ---
+2026-12-18T23:14:00.9305733Z   duration_ms: 162.95165
+2026-12-18T23:14:00.9306304Z   type: 'test'
+2026-12-18T23:14:00.9306867Z   ...
+2026-12-18T23:14:00.9460056Z # Subtest: promise news is bounded, does not mark strangers as personally betrayed, and direct betrayal remains consequential
+2026-12-18T23:14:00.9465155Z ok 62 - promise news is bounded, does not mark strangers as personally betrayed, and direct betrayal remains consequential
+2026-12-18T23:14:00.9466334Z   ---
+2026-12-18T23:14:00.9466909Z   duration_ms: 323.754487
+2026-12-18T23:14:00.9467932Z   type: 'test'
+2026-12-18T23:14:00.9468461Z   ...
+2026-12-18T23:14:00.9469554Z # Subtest: citizen briefing uses real eligibility and does not change saved state
+2026-12-18T23:14:00.9470734Z ok 63 - citizen briefing uses real eligibility and does not change saved state
+2026-12-18T23:14:00.9471569Z   ---
+2026-12-18T23:14:00.9472195Z   duration_ms: 295.103522
+2026-12-18T23:14:00.9472777Z   type: 'test'
+2026-12-18T23:14:00.9473321Z   ...
+2026-12-18T23:14:00.9474145Z # Subtest: active campaign briefing provides existing campaign actions
+2026-12-18T23:14:00.9475248Z ok 64 - active campaign briefing provides existing campaign actions
+2026-12-18T23:14:00.9476021Z   ---
+2026-12-18T23:14:00.9476556Z   duration_ms: 196.908613
+2026-12-18T23:14:00.9477171Z   type: 'test'
+2026-12-18T23:14:00.9477720Z   ...
+2026-12-18T23:14:00.9478601Z # Subtest: press edition collapses identical reports without deleting history
+2026-12-18T23:14:00.9480078Z ok 65 - press edition collapses identical reports without deleting history
+2026-12-18T23:14:00.9480940Z   ---
+2026-12-18T23:14:00.9481513Z   duration_ms: 170.463045
+2026-12-18T23:14:00.9482141Z   type: 'test'
+2026-12-18T23:14:00.9482743Z   ...
+2026-12-18T23:14:00.9483660Z # Subtest: independent candidate has real three-way estimates and no party primary briefing
+2026-12-18T23:14:00.9484930Z ok 66 - independent candidate has real three-way estimates and no party primary briefing
+2026-12-18T23:14:00.9486442Z   ---
+2026-12-18T23:14:00.9487186Z   duration_ms: 210.102424
+2026-12-18T23:14:00.9488067Z   type: 'test'
+2026-12-18T23:14:00.9489064Z   ...
+2026-12-18T23:14:00.9490133Z # Subtest: historical comparison uses exact year-ago quarter and separates causality
+2026-12-18T23:14:00.9491551Z ok 67 - historical comparison uses exact year-ago quarter and separates causality
+2026-12-18T23:14:00.9492550Z   ---
+2026-12-18T23:14:00.9493176Z   duration_ms: 198.400816
+2026-12-18T23:14:00.9493851Z   type: 'test'
+2026-12-18T23:14:00.9494558Z   ...
+2026-12-18T23:14:00.9495626Z # Subtest: legislative desk belongs only to a sitting member and exposes existing drafting control
+2026-12-18T23:14:00.9497212Z ok 68 - legislative desk belongs only to a sitting member and exposes existing drafting control
+2026-12-18T23:14:00.9498186Z   ---
+2026-12-18T23:14:00.9499020Z   duration_ms: 414.989118
+2026-12-18T23:14:00.9499749Z   type: 'test'
+2026-12-18T23:14:00.9500547Z   ...
+2026-12-18T23:14:00.9501496Z # Subtest: outlets discuss actual headlines from different editorial perspectives
+2026-12-18T23:14:00.9502737Z ok 69 - outlets discuss actual headlines from different editorial perspectives
+2026-12-18T23:14:00.9503707Z   ---
+2026-12-18T23:14:00.9504308Z   duration_ms: 183.472349
+2026-12-18T23:14:00.9505101Z   type: 'test'
+2026-12-18T23:14:00.9506057Z   ...
+2026-12-18T23:14:00.9507244Z # Subtest: campaign countdown uses grammatical singular/plural with and without a primary gap
+2026-12-18T23:14:00.9508907Z ok 70 - campaign countdown uses grammatical singular/plural with and without a primary gap
+2026-12-18T23:14:00.9509915Z   ---
+2026-12-18T23:14:00.9510641Z   duration_ms: 176.020534
+2026-12-18T23:14:00.9511319Z   type: 'test'
+2026-12-18T23:14:00.9511942Z   ...
+2026-12-18T23:14:00.9512703Z # Subtest: all six distinct runs are mandatory
+2026-12-18T23:14:00.9513680Z ok 71 - all six distinct runs are mandatory
+2026-12-18T23:14:00.9514563Z   ---
+2026-12-18T23:14:00.9570159Z   duration_ms: 4.867902
+2026-12-18T23:14:00.9571449Z   type: 'test'
+2026-12-18T23:14:00.9572042Z   ...
+2026-12-18T23:14:00.9572698Z # Subtest: reject office start
+2026-12-18T23:14:00.9573478Z ok 72 - reject office start
+2026-12-18T23:14:00.9574065Z   ---
+2026-12-18T23:14:00.9574617Z   duration_ms: 0.54544
+2026-12-18T23:14:00.9575213Z   type: 'test'
+2026-12-18T23:14:00.9575723Z   ...
+2026-12-18T23:14:00.9576423Z # Subtest: reject no candidacy
+2026-12-18T23:14:00.9577007Z ok 73 - reject no candidacy
+2026-12-18T23:14:00.9577525Z   ---
+2026-12-18T23:14:00.9578052Z   duration_ms: 0.216525
+2026-12-18T23:14:00.9586443Z   type: 'test'
+2026-12-18T23:14:00.9587425Z   ...
+2026-12-18T23:14:00.9588091Z # Subtest: reject no election result
+2026-12-18T23:14:00.9646991Z ok 74 - reject no election result
+2026-12-18T23:14:00.9647759Z   ---
+2026-12-18T23:14:00.9648588Z   duration_ms: 0.203267
+2026-12-18T23:14:00.9649528Z   type: 'test'
+2026-12-18T23:14:00.9650084Z   ...
+2026-12-18T23:14:00.9650707Z # Subtest: reject not seated
+2026-12-18T23:14:00.9651363Z ok 75 - reject not seated
+2026-12-18T23:14:00.9652018Z   ---
+2026-12-18T23:14:00.9652608Z   duration_ms: 0.20633
+2026-12-18T23:14:00.9653192Z   type: 'test'
+2026-12-18T23:14:00.9653765Z   ...
+2026-12-18T23:14:00.9654438Z # Subtest: reject no earned office
+2026-12-18T23:14:00.9655173Z ok 76 - reject no earned office
+2026-12-18T23:14:00.9657310Z   ---
+2026-12-18T23:14:00.9658054Z   duration_ms: 0.211393
+2026-12-18T23:14:00.9658731Z   type: 'test'
+2026-12-18T23:14:00.9661337Z   ...
+2026-12-18T23:14:00.9662030Z # Subtest: reject no player filing
+2026-12-18T23:14:00.9662785Z ok 77 - reject no player filing
+2026-12-18T23:14:00.9663447Z   ---
+2026-12-18T23:14:00.9664055Z   duration_ms: 0.275522
+2026-12-18T23:14:00.9671161Z   type: 'test'
+2026-12-18T23:14:00.9672011Z   ...
+2026-12-18T23:14:00.9672676Z # Subtest: reject wrong sponsor
+2026-12-18T23:14:00.9673398Z ok 78 - reject wrong sponsor
+2026-12-18T23:14:00.9674051Z   ---
+2026-12-18T23:14:00.9674590Z   duration_ms: 0.187349
+2026-12-18T23:14:00.9675228Z   type: 'test'
+2026-12-18T23:14:00.9675791Z   ...
+2026-12-18T23:14:00.9676532Z # Subtest: reject fallback instead of requested layout
+2026-12-18T23:14:00.9677475Z ok 79 - reject fallback instead of requested layout
+2026-12-18T23:14:00.9678184Z   ---
+2026-12-18T23:14:00.9678919Z   duration_ms: 0.460127
+2026-12-18T23:14:00.9679614Z   type: 'test'
+2026-12-18T23:14:00.9680184Z   ...
+2026-12-18T23:14:00.9680843Z # Subtest: reject meeting alone
+2026-12-18T23:14:00.9681508Z ok 80 - reject meeting alone
+2026-12-18T23:14:00.9682155Z   ---
+2026-12-18T23:14:00.9682755Z   duration_ms: 1.682116
+2026-12-18T23:14:00.9683320Z   type: 'test'
+2026-12-18T23:14:00.9683915Z   ...
+2026-12-18T23:14:00.9684558Z # Subtest: reject unrelated deal
+2026-12-18T23:14:00.9685251Z ok 81 - reject unrelated deal
+2026-12-18T23:14:00.9685906Z   ---
+2026-12-18T23:14:00.9686438Z   duration_ms: 0.297385
+2026-12-18T23:14:00.9687080Z   type: 'test'
+2026-12-18T23:14:00.9687670Z   ...
+2026-12-18T23:14:00.9688293Z # Subtest: reject old commitment
+2026-12-18T23:14:00.9689188Z ok 82 - reject old commitment
+2026-12-18T23:14:00.9689939Z   ---
+2026-12-18T23:14:00.9690522Z   duration_ms: 0.149104
+2026-12-18T23:14:00.9691432Z   type: 'test'
+2026-12-18T23:14:00.9692006Z   ...
+2026-12-18T23:14:00.9692682Z # Subtest: reject another member
+2026-12-18T23:14:00.9693340Z ok 83 - reject another member
+2026-12-18T23:14:00.9694003Z   ---
+2026-12-18T23:14:00.9697528Z   duration_ms: 0.109156
+2026-12-18T23:14:00.9698265Z   type: 'test'
+2026-12-18T23:14:00.9699031Z   ...
+2026-12-18T23:14:00.9699644Z # Subtest: reject no response
+2026-12-18T23:14:00.9700457Z ok 84 - reject no response
+2026-12-18T23:14:00.9701055Z   ---
+2026-12-18T23:14:00.9701614Z   duration_ms: 0.107654
+2026-12-18T23:14:00.9702230Z   type: 'test'
+2026-12-18T23:14:00.9702784Z   ...
+2026-12-18T23:14:00.9703456Z # Subtest: reject hearing skipped
+2026-12-18T23:14:00.9704162Z ok 85 - reject hearing skipped
+2026-12-18T23:14:00.9704964Z   ---
+2026-12-18T23:14:00.9705550Z   duration_ms: 0.14348
+2026-12-18T23:14:00.9706099Z   type: 'test'
+2026-12-18T23:14:00.9706673Z   ...
+2026-12-18T23:14:00.9707279Z # Subtest: reject no Senate vote
+2026-12-18T23:14:00.9708137Z ok 86 - reject no Senate vote
+2026-12-18T23:14:00.9708739Z   ---
+2026-12-18T23:14:00.9709432Z   duration_ms: 0.120188
+2026-12-18T23:14:00.9710061Z   type: 'test'
+2026-12-18T23:14:00.9710605Z   ...
+2026-12-18T23:14:00.9711460Z # Subtest: reject failed House vote
+2026-12-18T23:14:00.9712171Z ok 87 - reject failed House vote
+2026-12-18T23:14:00.9712797Z   ---
+2026-12-18T23:14:00.9713381Z   duration_ms: 0.119925
+2026-12-18T23:14:00.9713964Z   type: 'test'
+2026-12-18T23:14:00.9714573Z   ...
+2026-12-18T23:14:00.9715428Z # Subtest: reject lost passage
+2026-12-18T23:14:00.9716141Z ok 88 - reject lost passage
+2026-12-18T23:14:00.9716756Z   ---
+2026-12-18T23:14:00.9717263Z   duration_ms: 0.112692
+2026-12-18T23:14:00.9717860Z   type: 'test'
+2026-12-18T23:14:00.9718351Z   ...
+2026-12-18T23:14:00.9719182Z # Subtest: reject missing chair meeting
+2026-12-18T23:14:00.9719970Z ok 89 - reject missing chair meeting
+2026-12-18T23:14:00.9720574Z   ---
+2026-12-18T23:14:00.9721167Z   duration_ms: 0.114307
+2026-12-18T23:14:00.9721729Z   type: 'test'
+2026-12-18T23:14:00.9722295Z   ...
+2026-12-18T23:14:00.9722885Z # Subtest: reject no co-sponsor
+2026-12-18T23:14:00.9723557Z ok 90 - reject no co-sponsor
+2026-12-18T23:14:00.9724236Z   ---
+2026-12-18T23:14:00.9724788Z   duration_ms: 0.104066
+2026-12-18T23:14:00.9725408Z   type: 'test'
+2026-12-18T23:14:00.9725963Z   ...
+2026-12-18T23:14:00.9726566Z # Subtest: reject no amendment
+2026-12-18T23:14:00.9727300Z ok 91 - reject no amendment
+2026-12-18T23:14:00.9727925Z   ---
+2026-12-18T23:14:00.9728456Z   duration_ms: 0.114168
+2026-12-18T23:14:00.9729287Z   type: 'test'
+2026-12-18T23:14:00.9729829Z   ...
+2026-12-18T23:14:00.9730569Z # Subtest: reject no executive referral
+2026-12-18T23:14:00.9731325Z ok 92 - reject no executive referral
+2026-12-18T23:14:00.9731908Z   ---
+2026-12-18T23:14:00.9732455Z   duration_ms: 0.14421
+2026-12-18T23:14:00.9733027Z   type: 'test'
+2026-12-18T23:14:00.9733630Z   ...
+2026-12-18T23:14:00.9734290Z # Subtest: reject lost signature
+2026-12-18T23:14:00.9735003Z ok 93 - reject lost signature
+2026-12-18T23:14:00.9741000Z   ---
+2026-12-18T23:14:00.9742192Z   duration_ms: 0.140862
+2026-12-18T23:14:00.9742801Z   type: 'test'
+2026-12-18T23:14:00.9743376Z   ...
+2026-12-18T23:14:00.9743922Z # Subtest: reject override is not signature
+2026-12-18T23:14:00.9744574Z ok 94 - reject override is not signature
+2026-12-18T23:14:00.9745279Z   ---
+2026-12-18T23:14:00.9745685Z   duration_ms: 0.133475
+2026-12-18T23:14:00.9746191Z   type: 'test'
+2026-12-18T23:14:00.9746591Z   ...
+2026-12-18T23:14:00.9747091Z # Subtest: reject unfinished calendar
+2026-12-18T23:14:00.9747727Z ok 95 - reject unfinished calendar
+2026-12-18T23:14:00.9748238Z   ---
+2026-12-18T23:14:00.9748691Z   duration_ms: 0.118309
+2026-12-18T23:14:00.9749311Z   type: 'test'
+2026-12-18T23:14:00.9749729Z   ...
+2026-12-18T23:14:00.9750296Z # Subtest: reject law missing from final state
+2026-12-18T23:14:00.9750962Z ok 96 - reject law missing from final state
+2026-12-18T23:14:00.9751573Z   ---
+2026-12-18T23:14:00.9751984Z   duration_ms: 0.113654
+2026-12-18T23:14:00.9752952Z   type: 'test'
+2026-12-18T23:14:00.9753373Z   ...
+2026-12-18T23:14:00.9754196Z # Subtest: procedural defeat, automation error and missing coverage are distinct and all fail
+2026-12-18T23:14:00.9755689Z ok 97 - procedural defeat, automation error and missing coverage are distinct and all fail
+2026-12-18T23:14:00.9756438Z   ---
+2026-12-18T23:14:00.9756903Z   duration_ms: 0.179027
+2026-12-18T23:14:00.9757369Z   type: 'test'
+2026-12-18T23:14:00.9757799Z   ...
+2026-12-18T23:14:00.9758480Z # Subtest: frozen overlay copies match their exact source pins
+2026-12-18T23:14:00.9759721Z ok 98 - frozen overlay copies match their exact source pins
+2026-12-18T23:14:00.9760383Z   ---
+2026-12-18T23:14:00.9760818Z   duration_ms: 6.16788
+2026-12-18T23:14:00.9761312Z   type: 'test'
+2026-12-18T23:14:00.9761766Z   ...
+2026-12-18T23:14:00.9762590Z # Subtest: production source, index, gates and approved assets remain untouched on this branch
+2026-12-18T23:14:00.9763867Z ok 99 - production source, index, gates and approved assets remain untouched on this branch
+2026-12-18T23:14:00.9764635Z   ---
+2026-12-18T23:14:00.9765038Z   duration_ms: 1.189459
+2026-12-18T23:14:00.9765543Z   type: 'test'
+2026-12-18T23:14:00.9766298Z   ...
+2026-12-18T23:14:00.9767223Z # Subtest: base portrait catalog v1 stays frozen and catalog v2 is append-only 12 x 5 stages
+2026-12-18T23:14:00.9768360Z ok 100 - base portrait catalog v1 stays frozen and catalog v2 is append-only 12 x 5 stages
+2026-12-18T23:14:00.9769450Z   ---
+2026-12-18T23:14:00.9769907Z   duration_ms: 8.073441
+2026-12-18T23:14:00.9770409Z   type: 'test'
+2026-12-18T23:14:00.9770783Z   ...
+2026-12-18T23:14:00.9771661Z # Subtest: CH57 People overlay is default-off, read-only and keeps saves and legacy v1 frozen
+2026-12-18T23:14:00.9772818Z ok 101 - CH57 People overlay is default-off, read-only and keeps saves and legacy v1 frozen
+2026-12-18T23:14:00.9780752Z   ---
+2026-12-18T23:14:00.9781292Z   duration_ms: 0.849736
+2026-12-18T23:14:00.9781785Z   type: 'test'
+2026-12-18T23:14:00.9782291Z   ...
+2026-12-18T23:14:00.9783138Z # Subtest: CH56 Elections/Office overlays are default-off and keep the real handlers
+2026-12-18T23:14:00.9784237Z ok 102 - CH56 Elections/Office overlays are default-off and keep the real handlers
+2026-12-18T23:14:00.9784955Z   ---
+2026-12-18T23:14:00.9785346Z   duration_ms: 1.086882
+2026-12-18T23:14:00.9785868Z   type: 'test'
+2026-12-18T23:14:00.9786331Z   ...
+2026-12-18T23:14:00.9787060Z # Subtest: CH58 overlay remains default-off and scoped to its own attribute
+2026-12-18T23:14:00.9788049Z ok 103 - CH58 overlay remains default-off and scoped to its own attribute
+2026-12-18T23:14:00.9788703Z   ---
+2026-12-18T23:14:00.9789384Z   duration_ms: 0.662959
+2026-12-18T23:14:00.9789821Z   type: 'test'
+2026-12-18T23:14:00.9790334Z   ...
+2026-12-18T23:14:00.9791126Z # Subtest: build script freezes production and rejects conflicts, missing anchors and overwrites
+2026-12-18T23:14:00.9792294Z ok 104 - build script freezes production and rejects conflicts, missing anchors and overwrites
+2026-12-18T23:14:00.9793102Z   ---
+2026-12-18T23:14:00.9793511Z   duration_ms: 0.910151
+2026-12-18T23:14:00.9794057Z   type: 'test'
+2026-12-18T23:14:00.9794470Z   ...
+2026-12-18T23:14:00.9795367Z # Subtest: committed CH61 evidence manifests are present, labeled internal and match frozen overlay hashes
+2026-12-18T23:14:00.9796660Z ok 105 - committed CH61 evidence manifests are present, labeled internal and match frozen overlay hashes
+2026-12-18T23:14:00.9797430Z   ---
+2026-12-18T23:14:00.9797865Z   duration_ms: 0.659294
+2026-12-18T23:14:00.9798412Z   type: 'test'
+2026-12-18T23:14:00.9808136Z   ...
+2026-12-18T23:14:00.9809610Z # Subtest: CH61 package metadata records one extraction ZIP, checksum and internal-only label
+2026-12-18T23:14:00.9810758Z ok 106 - CH61 package metadata records one extraction ZIP, checksum and internal-only label
+2026-12-18T23:14:00.9811624Z   ---
+2026-12-18T23:14:00.9812119Z   duration_ms: 0.720869
+2026-12-18T23:14:00.9812582Z   type: 'test'
+2026-12-18T23:14:00.9813054Z   ...
+2026-12-18T23:14:00.9813941Z # Subtest: CH61 audit evidence records all tabs, four sizes, sparse/dense/citizen, journeys, parity and axe
+2026-12-18T23:14:00.9815490Z ok 107 - CH61 audit evidence records all tabs, four sizes, sparse/dense/citizen, journeys, parity and axe
+2026-12-18T23:14:00.9816359Z   ---
+2026-12-18T23:14:00.9816761Z   duration_ms: 3.845561
+2026-12-18T23:14:00.9817255Z   type: 'test'
+2026-12-18T23:14:00.9817655Z   ...
+2026-12-18T23:14:00.9818415Z # Subtest: CH51 V8.4.1 is a separate package that preserves V8.4 tooling and pins
+2026-12-18T23:14:00.9819633Z ok 108 - CH51 V8.4.1 is a separate package that preserves V8.4 tooling and pins
+2026-12-18T23:14:00.9820331Z   ---
+2026-12-18T23:14:00.9820781Z   duration_ms: 4.507038
+2026-12-18T23:14:00.9821282Z   type: 'test'
+2026-12-18T23:14:00.9821713Z   ...
+2026-12-18T23:14:00.9822421Z # Subtest: CH51 copies the V8.4 overlays byte-exact and adds only the a11y overlay
+2026-12-18T23:14:00.9823384Z ok 109 - CH51 copies the V8.4 overlays byte-exact and adds only the a11y overlay
+2026-12-18T23:14:00.9824121Z   ---
+2026-12-18T23:14:00.9824573Z   duration_ms: 1.266804
+2026-12-18T23:14:00.9825044Z   type: 'test'
+2026-12-18T23:14:00.9825472Z   ...
+2026-12-18T23:14:00.9826347Z # Subtest: CH51 overlay is default-off, scoped, read-only, and adds tabindex only while a region scrolls
+2026-12-18T23:14:00.9827720Z ok 110 - CH51 overlay is default-off, scoped, read-only, and adds tabindex only while a region scrolls
+2026-12-18T23:14:00.9828702Z   ---
+2026-12-18T23:14:00.9829349Z   duration_ms: 0.461332
+2026-12-18T23:14:00.9829830Z   type: 'test'
+2026-12-18T23:14:00.9830219Z   ...
+2026-12-18T23:14:00.9830935Z # Subtest: CH51 package metadata, README and START HERE describe V8.4.1 and preserve V8.4
+2026-12-18T23:14:00.9832048Z ok 111 - CH51 package metadata, README and START HERE describe V8.4.1 and preserve V8.4
+2026-12-18T23:14:00.9832778Z   ---
+2026-12-18T23:14:00.9833205Z   duration_ms: 0.447323
+2026-12-18T23:14:00.9833647Z   type: 'test'
+2026-12-18T23:14:00.9834070Z   ...
+2026-12-18T23:14:00.9834761Z # Subtest: CH51 leaves production source and approved national files untouched
+2026-12-18T23:14:00.9835754Z ok 112 - CH51 leaves production source and approved national files untouched
+2026-12-18T23:14:00.9836420Z   ---
+2026-12-18T23:14:00.9836867Z   duration_ms: 0.855506
+2026-12-18T23:14:00.9837413Z   type: 'test'
+2026-12-18T23:14:00.9838014Z   ...
+2026-12-18T23:14:00.9839061Z # Subtest: the shared projection drops only the added conviction field
+2026-12-18T23:14:00.9840027Z ok 113 - the shared projection drops only the added conviction field
+2026-12-18T23:14:00.9840646Z   ---
+2026-12-18T23:14:00.9841296Z   duration_ms: 1.96007
+2026-12-18T23:14:00.9841708Z   type: 'test'
+2026-12-18T23:14:00.9842100Z   ...
+2026-12-18T23:14:00.9842793Z # Subtest: the projection keeps a genuine state difference
+2026-12-18T23:14:00.9843579Z ok 114 - the projection keeps a genuine state difference
+2026-12-18T23:14:00.9844229Z   ---
+2026-12-18T23:14:00.9844652Z   duration_ms: 0.370208
+2026-12-18T23:14:00.9845109Z   type: 'test'
+2026-12-18T23:14:00.9845570Z   ...
+2026-12-18T23:14:00.9846348Z # Subtest: Nebraska confirms judges and cabinet officers in its one elected chamber
+2026-12-18T23:14:00.9847491Z ok 115 - Nebraska confirms judges and cabinet officers in its one elected chamber
+2026-12-18T23:14:00.9848207Z   ---
+2026-12-18T23:14:00.9848610Z   duration_ms: 258.508503
+2026-12-18T23:14:00.9849352Z   type: 'test'
+2026-12-18T23:14:00.9849821Z   ...
+2026-12-18T23:14:00.9850730Z # Subtest: Nebraska's budget is voted in the legislature it has, and a friendly chamber can pass it
+2026-12-18T23:14:00.9851931Z ok 116 - Nebraska's budget is voted in the legislature it has, and a friendly chamber can pass it
+2026-12-18T23:14:00.9852674Z   ---
+2026-12-18T23:14:00.9853159Z   duration_ms: 278.211673
+2026-12-18T23:14:00.9853638Z   type: 'test'
+2026-12-18T23:14:00.9854155Z   ...
+2026-12-18T23:14:00.9854911Z # Subtest: a tied chamber keeps its organized leadership's party on the third nominee
+2026-12-18T23:14:00.9855947Z ok 117 - a tied chamber keeps its organized leadership's party on the third nominee
+2026-12-18T23:14:00.9856688Z   ---
+2026-12-18T23:14:00.9857109Z   duration_ms: 203.864592
+2026-12-18T23:14:00.9857971Z   type: 'test'
+2026-12-18T23:14:00.9858405Z   ...
+2026-12-18T23:14:00.9859384Z # Subtest: a valid obligation ledger round-trips and malformed ledgers cannot replace the career
+2026-12-18T23:14:00.9860634Z ok 118 - a valid obligation ledger round-trips and malformed ledgers cannot replace the career
+2026-12-18T23:14:00.9861461Z   ---
+2026-12-18T23:14:00.9861972Z   duration_ms: 985.833302
+2026-12-18T23:14:00.9862425Z   type: 'test'
+2026-12-18T23:14:00.9862820Z   ...
+2026-12-18T23:14:00.9863540Z # Subtest: the four-signature cap is enforced for the player's own bill
+2026-12-18T23:14:00.9864616Z ok 119 - the four-signature cap is enforced for the player's own bill
+2026-12-18T23:14:00.9865308Z   ---
+2026-12-18T23:14:00.9865790Z   duration_ms: 235.635692
+2026-12-18T23:14:00.9866295Z   type: 'test'
+2026-12-18T23:14:00.9866740Z   ...
+2026-12-18T23:14:00.9867338Z # Subtest: NPC recruitment never passes the cap
+2026-12-18T23:14:00.9868079Z ok 120 - NPC recruitment never passes the cap
+2026-12-18T23:14:00.9868654Z   ---
+2026-12-18T23:14:00.9869375Z   duration_ms: 225.73782
+2026-12-18T23:14:00.9869912Z   type: 'test'
+2026-12-18T23:14:00.9870350Z   ...
+2026-12-18T23:14:00.9871002Z # Subtest: the inbox calls the creditor the sponsor only when they are
+2026-12-18T23:14:00.9871880Z ok 121 - the inbox calls the creditor the sponsor only when they are
+2026-12-18T23:14:00.9872783Z   ---
+2026-12-18T23:14:00.9873256Z   duration_ms: 170.535114
+2026-12-18T23:14:00.9873707Z   type: 'test'
+2026-12-18T23:14:00.9881997Z   ...
+2026-12-18T23:14:00.9882767Z # Subtest: the inbox calls the creditor the supporter only when they are
+2026-12-18T23:14:00.9883682Z ok 122 - the inbox calls the creditor the supporter only when they are
+2026-12-18T23:14:00.9884448Z   ---
+2026-12-18T23:14:00.9884917Z   duration_ms: 151.586557
+2026-12-18T23:14:00.9885439Z   type: 'test'
+2026-12-18T23:14:00.9885870Z   ...
+2026-12-18T23:14:00.9886582Z # Subtest: accessible names match the visible control names (label in name)
+2026-12-18T23:14:00.9887649Z ok 123 - accessible names match the visible control names (label in name)
+2026-12-18T23:14:00.9888383Z   ---
+2026-12-18T23:14:00.9889038Z   duration_ms: 202.423774
+2026-12-18T23:14:00.9889530Z   type: 'test'
+2026-12-18T23:14:00.9889931Z   ...
+2026-12-18T23:14:00.9890795Z # Subtest: manual slot 1 restores the whole career and a fractional hiring charge is exact
+2026-12-18T23:14:00.9891971Z ok 124 - manual slot 1 restores the whole career and a fractional hiring charge is exact
+2026-12-18T23:14:00.9892820Z   ---
+2026-12-18T23:14:00.9893241Z   duration_ms: 228.050323
+2026-12-18T23:14:00.9893710Z   type: 'test'
+2026-12-18T23:14:00.9894184Z   ...
+2026-12-18T23:14:00.9895020Z # Subtest: the corpus has at least five real defects, each naming its defect and fix revision
+2026-12-18T23:14:00.9896240Z ok 125 - the corpus has at least five real defects, each naming its defect and fix revision
+2026-12-18T23:14:00.9896993Z   ---
+2026-12-18T23:14:00.9897413Z   duration_ms: 1.946923
+2026-12-18T23:14:00.9897937Z   type: 'test'
+2026-12-18T23:14:00.9898400Z   ...
+2026-12-18T23:14:00.9899440Z # Subtest: every scenario is clean on the current tree, including the twelve-quarter case
+2026-12-18T23:14:00.9900615Z ok 126 - every scenario is clean on the current tree, including the twelve-quarter case
+2026-12-18T23:14:00.9901339Z   ---
+2026-12-18T23:14:00.9901844Z   duration_ms: 1276.451452
+2026-12-18T23:14:00.9902383Z   type: 'test'
+2026-12-18T23:14:00.9902845Z   ...
+2026-12-18T23:14:00.9903613Z # Subtest: the synthetic crash stays separate from the real-defect rate
+2026-12-18T23:14:00.9904536Z ok 127 - the synthetic crash stays separate from the real-defect rate
+2026-12-18T23:14:00.9905230Z   ---
+2026-12-18T23:14:00.9905703Z   duration_ms: 313.100163
+2026-12-18T23:14:00.9906201Z   type: 'test'
+2026-12-18T23:14:00.9906638Z   ...
+2026-12-18T23:14:01.4811659Z # Subtest: the committed record covers every case and its digest is recomputable
+2026-12-18T23:14:01.4812855Z ok 128 - the committed record covers every case and its digest is recomputable
+2026-12-18T23:14:01.4860198Z   ---
+2026-12-18T23:14:01.4919972Z   duration_ms: 4.782789
+2026-12-18T23:14:01.4949783Z   type: 'test'
+2026-12-18T23:14:01.4950617Z   ...
+2026-12-18T23:14:01.4980351Z # Subtest: this checkout verifies every case with the strongest path it actually has
+2026-12-18T23:14:01.5010273Z ok 129 - this checkout verifies every case with the strongest path it actually has
+2026-12-18T23:14:01.5039835Z   ---
+2026-12-18T23:14:01.5040658Z   duration_ms: 14.126412
+2026-12-18T23:14:01.5041295Z   type: 'test'
+2026-12-18T23:14:01.5041902Z   ...
+2026-12-18T23:14:01.5043014Z # Subtest: a shallow checkout verifies the record and a strict git run names the missing commits
+2026-12-18T23:14:01.5044330Z ok 130 - a shallow checkout verifies the record and a strict git run names the missing commits
+2026-12-18T23:14:01.5045304Z   ---
+2026-12-18T23:14:01.5045852Z   duration_ms: 1205.712979
+2026-12-18T23:14:01.5046498Z   type: 'test'
+2026-12-18T23:14:01.5047048Z   ...
+2026-12-18T23:14:01.5047923Z # Subtest: an edited record is rejected: a changed file list breaks the digest
+2026-12-18T23:14:01.5049226Z ok 131 - an edited record is rejected: a changed file list breaks the digest
+2026-12-18T23:14:01.5050054Z   ---
+2026-12-18T23:14:01.5050649Z   duration_ms: 167.881103
+2026-12-18T23:14:01.5051554Z   type: 'test'
+2026-12-18T23:14:01.5052108Z   ...
+2026-12-18T23:14:01.5053164Z # Subtest: a case whose expected file its commit did not change is rejected
+2026-12-18T23:14:01.5054643Z ok 132 - a case whose expected file its commit did not change is rejected
+2026-12-18T23:14:01.5055446Z   ---
+2026-12-18T23:14:01.5056015Z   duration_ms: 40.086099
+2026-12-18T23:14:01.5056636Z   type: 'test'
+2026-12-18T23:14:01.5057219Z   ...
+2026-12-18T23:14:01.5058053Z # Subtest: a case that names a different commit than its record is rejected
+2026-12-18T23:14:01.5059244Z ok 133 - a case that names a different commit than its record is rejected
+2026-12-18T23:14:01.5060103Z   ---
+2026-12-18T23:14:01.5060615Z   duration_ms: 171.956742
+2026-12-18T23:14:01.5061274Z   type: 'test'
+2026-12-18T23:14:01.5061843Z   ...
+2026-12-18T23:14:01.5062727Z # Subtest: a record that covers only some cases is rejected even with a matching digest
+2026-12-18T23:14:01.5064009Z ok 134 - a record that covers only some cases is rejected even with a matching digest
+2026-12-18T23:14:01.5064798Z   ---
+2026-12-18T23:14:01.5065366Z   duration_ms: 198.155804
+2026-12-18T23:14:01.5065980Z   type: 'test'
+2026-12-18T23:14:01.5066491Z   ...
+2026-12-18T23:14:01.5067261Z # Subtest: an implausible path in the record is rejected
+2026-12-18T23:14:01.5068093Z ok 135 - an implausible path in the record is rejected
+2026-12-18T23:14:01.5068957Z   ---
+2026-12-18T23:14:01.5069588Z   duration_ms: 212.38812
+2026-12-18T23:14:01.5070235Z   type: 'test'
+2026-12-18T23:14:01.5070770Z   ...
+2026-12-18T23:14:01.5071770Z # Subtest: the evidence CLI verifies the record everywhere and fails honestly without history
+2026-12-18T23:14:01.5073131Z ok 136 - the evidence CLI verifies the record everywhere and fails honestly without history
+2026-12-18T23:14:01.5073995Z   ---
+2026-12-18T23:14:01.5074640Z   duration_ms: 129.180966
+2026-12-18T23:14:01.5075232Z   type: 'test'
+2026-12-18T23:14:01.5075781Z   ...
+2026-12-18T23:14:01.5087526Z # Subtest: selector: a documentation-only change runs no unit tests and says the merge gate still applies
+2026-12-18T23:14:01.5102061Z ok 137 - selector: a documentation-only change runs no unit tests and says the merge gate still applies
+2026-12-18T23:14:01.5103263Z   ---
+2026-12-18T23:14:01.5103836Z   duration_ms: 1.721651
+2026-12-18T23:14:01.5104491Z   type: 'test'
+2026-12-18T23:14:01.5105053Z   ...
+2026-12-18T23:14:01.5105835Z # Subtest: selector: shared harness files always run the whole suite
+2026-12-18T23:14:01.5106885Z ok 138 - selector: shared harness files always run the whole suite
+2026-12-18T23:14:01.5107632Z   ---
+2026-12-18T23:14:01.5108205Z   duration_ms: 0.335326
+2026-12-18T23:14:01.5108994Z   type: 'test'
+2026-12-18T23:14:01.5109560Z   ...
+2026-12-18T23:14:01.5111270Z # Subtest: selector: a source file with a direct test runs that test, not everything
+2026-12-18T23:14:01.5112435Z ok 139 - selector: a source file with a direct test runs that test, not everything
+2026-12-18T23:14:01.5113300Z   ---
+2026-12-18T23:14:01.5113903Z   duration_ms: 1.409132
+2026-12-18T23:14:01.5114475Z   type: 'test'
+2026-12-18T23:14:01.5115058Z   ...
+2026-12-18T23:14:01.5116015Z # Subtest: selector: a source file with no mapping and no history falls back to the full suite
+2026-12-18T23:14:01.5117301Z ok 140 - selector: a source file with no mapping and no history falls back to the full suite
+2026-12-18T23:14:01.5118398Z   ---
+2026-12-18T23:14:01.5119070Z   duration_ms: 0.304429
+2026-12-18T23:14:01.5119730Z   type: 'test'
+2026-12-18T23:14:01.5120299Z   ...
+2026-12-18T23:14:01.5121233Z # Subtest: selector: a path outside source, tools, tests and docs is not guessed at
+2026-12-18T23:14:01.5122450Z ok 141 - selector: a path outside source, tools, tests and docs is not guessed at
+2026-12-18T23:14:01.5123169Z   ---
+2026-12-18T23:14:01.5123768Z   duration_ms: 0.237649
+2026-12-18T23:14:01.5124362Z   type: 'test'
+2026-12-18T23:14:01.5124955Z   ...
+2026-12-18T23:14:01.5125863Z # Subtest: selector: history must show a source and a test changing together at least twice
+2026-12-18T23:14:01.5127285Z ok 142 - selector: history must show a source and a test changing together at least twice
+2026-12-18T23:14:01.5128180Z   ---
+2026-12-18T23:14:01.5128742Z   duration_ms: 0.382327
+2026-12-18T23:14:01.5129548Z   type: 'test'
+2026-12-18T23:14:01.5130084Z   ...
+2026-12-18T23:14:01.5130824Z # Subtest: selector: a changed test runs itself, and a tool runs the tests that load it
+2026-12-18T23:14:01.5131929Z ok 143 - selector: a changed test runs itself, and a tool runs the tests that load it
+2026-12-18T23:14:01.5132750Z   ---
+2026-12-18T23:14:01.5133348Z   duration_ms: 0.213861
+2026-12-18T23:14:01.5133852Z   type: 'test'
+2026-12-18T23:14:01.5134305Z   ...
+2026-12-18T23:14:01.5135101Z # Subtest: triage: each failure kind is named from evidence, not from the test name
+2026-12-18T23:14:01.5136149Z ok 144 - triage: each failure kind is named from evidence, not from the test name
+2026-12-18T23:14:01.5136884Z   ---
+2026-12-18T23:14:01.5137348Z   duration_ms: 0.787349
+2026-12-18T23:14:01.5137843Z   type: 'test'
+2026-12-18T23:14:01.5138354Z   ...
+2026-12-18T23:14:01.5139320Z # Subtest: triage: a TAP log produces grouped kinds, a likely source and a one-file reproduction
+2026-12-18T23:14:01.5140493Z ok 145 - triage: a TAP log produces grouped kinds, a likely source and a one-file reproduction
+2026-12-18T23:14:01.5141233Z   ---
+2026-12-18T23:14:01.5141706Z   duration_ms: 1.629495
+2026-12-18T23:14:01.5142288Z   type: 'test'
+2026-12-18T23:14:01.5142703Z   ...
+2026-12-18T23:14:01.5143431Z # Subtest: triage: a passing log says so instead of inventing a failure
+2026-12-18T23:14:01.5144403Z ok 146 - triage: a passing log says so instead of inventing a failure
+2026-12-18T23:14:01.5145132Z   ---
+2026-12-18T23:14:01.5145745Z   duration_ms: 0.451233
+2026-12-18T23:14:01.5146436Z   type: 'test'
+2026-12-18T23:14:01.5146973Z   ...
+2026-12-18T23:14:09.1537809Z # Subtest: a stalled House bill with a majority behind it collects signatures and is called up over the leadership
+2026-12-18T23:14:09.1570986Z ok 147 - a stalled House bill with a majority behind it collects signatures and is called up over the leadership
+2026-12-18T23:14:09.1579918Z   ---
+2026-12-18T23:14:09.1602365Z   duration_ms: 216.284513
+2026-12-18T23:14:09.1619884Z   type: 'test'
+2026-12-18T23:14:09.1620692Z   ...
+2026-12-18T23:14:09.1621976Z # Subtest: no petition is filed on a bill a majority would vote down, and none exists in the Senate
+2026-12-18T23:14:09.1623455Z ok 148 - no petition is filed on a bill a majority would vote down, and none exists in the Senate
+2026-12-18T23:14:09.1624403Z   ---
+2026-12-18T23:14:09.1624988Z   duration_ms: 135.287387
+2026-12-18T23:14:09.1625599Z   type: 'test'
+2026-12-18T23:14:09.1626290Z   ...
+2026-12-18T23:14:09.1627775Z # Subtest: over twelve idle years the House actually uses the procedure, and every completion is a majority
+2026-12-18T23:14:09.1629386Z ok 149 - over twelve idle years the House actually uses the procedure, and every completion is a majority
+2026-12-18T23:14:09.1630246Z   ---
+2026-12-18T23:14:09.1661616Z   duration_ms: 9278.782976
+2026-12-18T23:14:09.1662512Z   type: 'test'
+2026-12-18T23:14:09.1663043Z   ...
+2026-12-18T23:14:09.1960680Z # Subtest: the title is its own field and becomes the bill's title
+2026-12-18T23:14:09.1990386Z ok 150 - the title is its own field and becomes the bill's title
+2026-12-18T23:14:09.1999837Z   ---
+2026-12-18T23:14:09.2041048Z   duration_ms: 302.831954
+2026-12-18T23:14:09.2041685Z   type: 'test'
+2026-12-18T23:14:09.2050663Z   ...
+2026-12-18T23:14:09.2051957Z # Subtest: a Title line pasted into the text moves into the title field
+2026-12-18T23:14:09.2053302Z ok 151 - a Title line pasted into the text moves into the title field
+2026-12-18T23:14:09.2054292Z   ---
+2026-12-18T23:14:09.2055024Z   duration_ms: 159.584415
+2026-12-18T23:14:09.2055847Z   type: 'test'
+2026-12-18T23:14:09.2056639Z   ...
+2026-12-18T23:14:09.2057637Z # Subtest: editing the text after analysis makes the analysis stale and blocks introduction
+2026-12-18T23:14:09.2059120Z ok 152 - editing the text after analysis makes the analysis stale and blocks introduction
+2026-12-18T23:14:09.2060404Z   ---
+2026-12-18T23:14:09.2061169Z   duration_ms: 238.822781
+2026-12-18T23:14:09.2061860Z   type: 'test'
+2026-12-18T23:14:09.2062553Z   ...
+2026-12-18T23:14:09.2063516Z # Subtest: changing the title or the chamber also invalidates the analysis
+2026-12-18T23:14:09.2064692Z ok 153 - changing the title or the chamber also invalidates the analysis
+2026-12-18T23:14:09.2065716Z   ---
+2026-12-18T23:14:09.2066441Z   duration_ms: 322.540768
+2026-12-18T23:14:09.2067198Z   type: 'test'
+2026-12-18T23:14:09.2067935Z   ...
+2026-12-18T23:14:09.2068913Z # Subtest: analyzing consumes no bill number and changes nothing in the game
+2026-12-18T23:14:09.2070343Z ok 154 - analyzing consumes no bill number and changes nothing in the game
+2026-12-18T23:14:09.2071230Z   ---
+2026-12-18T23:14:09.2071856Z   duration_ms: 402.48933
+2026-12-18T23:14:09.2072600Z   type: 'test'
+2026-12-18T23:14:09.2073382Z   ...
+2026-12-18T23:14:09.2074369Z # Subtest: rejected provisions are never filed silently under the original title
+2026-12-18T23:14:09.2075613Z ok 155 - rejected provisions are never filed silently under the original title
+2026-12-18T23:14:09.2076551Z   ---
+2026-12-18T23:14:09.2077320Z   duration_ms: 225.151115
+2026-12-18T23:14:09.2078165Z   type: 'test'
+2026-12-18T23:14:09.2079019Z   ...
+2026-12-18T23:14:09.2086404Z # Subtest: a federal $400 million proposal is analyzed at national scale
+2026-12-18T23:14:09.2087603Z ok 156 - a federal $400 million proposal is analyzed at national scale
+2026-12-18T23:14:09.2088645Z   ---
+2026-12-18T23:14:09.2089708Z   duration_ms: 325.487753
+2026-12-18T23:14:09.2090588Z   type: 'test'
+2026-12-18T23:14:09.2091427Z   ...
+2026-12-18T23:14:09.2092711Z # Subtest: a private citizen sees a practice desk with no filing controls or committee claims
+2026-12-18T23:14:09.2094399Z ok 157 - a private citizen sees a practice desk with no filing controls or committee claims
+2026-12-18T23:14:09.2095406Z   ---
+2026-12-18T23:14:09.2096163Z   duration_ms: 283.361042
+2026-12-18T23:14:09.2096925Z   type: 'test'
+2026-12-18T23:14:09.2097612Z   ...
+2026-12-18T23:14:09.2098698Z # Subtest: saved drafts keep title and text, reopen, delete, and survive save and load
+2026-12-18T23:14:09.2100178Z ok 158 - saved drafts keep title and text, reopen, delete, and survive save and load
+2026-12-18T23:14:09.2101114Z   ---
+2026-12-18T23:14:09.2101828Z   duration_ms: 197.697367
+2026-12-18T23:14:09.2102579Z   type: 'test'
+2026-12-18T23:14:09.2103241Z   ...
+2026-12-18T23:14:09.2104065Z # Subtest: the title survives committee, the floor and enactment
+2026-12-18T23:14:09.2105227Z ok 159 - the title survives committee, the floor and enactment
+2026-12-18T23:14:09.2106015Z   ---
+2026-12-18T23:14:09.2106656Z   duration_ms: 1011.190336
+2026-12-18T23:14:09.2107719Z   type: 'test'
+2026-12-18T23:14:09.2108257Z   ...
+2026-12-18T23:14:09.2109182Z # Subtest: a title with markup is escaped where it is shown
+2026-12-18T23:14:09.2110133Z ok 160 - a title with markup is escaped where it is shown
+2026-12-18T23:14:09.2111030Z   ---
+2026-12-18T23:14:09.2111729Z   duration_ms: 207.377333
+2026-12-18T23:14:09.2112321Z   type: 'test'
+2026-12-18T23:14:09.2112926Z   ...
+2026-12-18T23:14:09.2113780Z # Subtest: starting a new career clears the previous career's analysis and title
+2026-12-18T23:14:09.2115011Z ok 161 - starting a new career clears the previous career's analysis and title
+2026-12-18T23:14:09.2115849Z   ---
+2026-12-18T23:14:09.2116384Z   duration_ms: 285.296428
+2026-12-18T23:14:09.2117020Z   type: 'test'
+2026-12-18T23:14:09.2117619Z   ...
+2026-12-18T23:14:09.2119126Z # Subtest: the Office agenda shows where legislation on each platform promise stands, and updates as a bill moves
+2026-12-18T23:14:09.2120827Z ok 162 - the Office agenda shows where legislation on each platform promise stands, and updates as a bill moves
+2026-12-18T23:14:09.2121787Z   ---
+2026-12-18T23:14:09.2122395Z   duration_ms: 422.886018
+2026-12-18T23:14:09.2123057Z   type: 'test'
+2026-12-18T23:14:09.2123676Z   ...
+2026-12-18T23:14:09.2124551Z # Subtest: a pasted Title line survives repeated splitting, analysis and rendering
+2026-12-18T23:14:09.2125883Z ok 163 - a pasted Title line survives repeated splitting, analysis and rendering
+2026-12-18T23:14:09.2126817Z   ---
+2026-12-18T23:14:09.2127377Z   duration_ms: 261.664518
+2026-12-18T23:14:09.2128343Z   type: 'test'
+2026-12-18T23:14:09.2129066Z   ...
+2026-12-18T23:14:09.2129953Z # Subtest: an analysis expires when time passes, even though the draft is unchanged
+2026-12-18T23:14:09.2131222Z ok 164 - an analysis expires when time passes, even though the draft is unchanged
+2026-12-18T23:14:09.2132057Z   ---
+2026-12-18T23:14:09.2133348Z   duration_ms: 346.613174
+2026-12-18T23:14:09.2134113Z   type: 'test'
+2026-12-18T23:14:09.2134650Z   ...
+2026-12-18T23:14:09.2135751Z # Subtest: an analysis also expires when the bill numbering or the laws in force change
+2026-12-18T23:14:09.2137012Z ok 165 - an analysis also expires when the bill numbering or the laws in force change
+2026-12-18T23:14:09.2137878Z   ---
+2026-12-18T23:14:09.2138443Z   duration_ms: 227.835584
+2026-12-18T23:14:09.2139194Z   type: 'test'
+2026-12-18T23:14:09.2139680Z   ...
+2026-12-18T23:14:09.2140491Z # Subtest: unsaved drafting state never leaks between careers or into a loaded save
+2026-12-18T23:14:09.2141573Z ok 166 - unsaved drafting state never leaks between careers or into a loaded save
+2026-12-18T23:14:09.2142336Z   ---
+2026-12-18T23:14:09.2142913Z   duration_ms: 376.024554
+2026-12-18T23:14:09.2143494Z   type: 'test'
+2026-12-18T23:14:09.2144028Z   ...
+2026-12-18T23:14:09.2144816Z # Subtest: automatic repeated increase/reduction titles remain unique beyond five bills
+2026-12-18T23:14:09.2145908Z ok 167 - automatic repeated increase/reduction titles remain unique beyond five bills
+2026-12-18T23:14:09.2146685Z   ---
+2026-12-18T23:14:09.2147305Z   duration_ms: 200.046488
+2026-12-18T23:14:09.2147874Z   type: 'test'
+2026-12-18T23:14:09.2148386Z   ...
+2026-12-18T23:14:09.2149509Z # Subtest: provisions that differ in timing, duration, amount or level have different signatures
+2026-12-18T23:14:09.2150882Z ok 168 - provisions that differ in timing, duration, amount or level have different signatures
+2026-12-18T23:14:09.2151769Z   ---
+2026-12-18T23:14:09.2152291Z   duration_ms: 329.638461
+2026-12-18T23:14:09.2152990Z   type: 'test'
+2026-12-18T23:14:09.2153549Z   ...
+2026-12-18T23:14:09.2154668Z # Subtest: identical provisions have the same signature however the sentence is worded
+2026-12-18T23:14:09.2155936Z ok 169 - identical provisions have the same signature however the sentence is worded
+2026-12-18T23:14:09.2156762Z   ---
+2026-12-18T23:14:09.2157416Z   duration_ms: 210.752849
+2026-12-18T23:14:09.2158030Z   type: 'test'
+2026-12-18T23:14:09.2158590Z   ...
+2026-12-18T23:14:09.2160111Z # Subtest: a decimal written without its leading zero keeps its size (.2 is 0.2, never 2)
+2026-12-18T23:14:09.2161621Z ok 170 - a decimal written without its leading zero keeps its size (.2 is 0.2, never 2)
+2026-12-18T23:14:09.2162683Z   ---
+2026-12-18T23:14:09.2163227Z   duration_ms: 192.74016
+2026-12-18T23:14:09.2163889Z   type: 'test'
+2026-12-18T23:14:09.2164425Z   ...
+2026-12-18T23:14:09.2165368Z # Subtest: a different bill is filed, and the true duplicate is refused with a reason
+2026-12-18T23:14:09.2166485Z ok 171 - a different bill is filed, and the true duplicate is refused with a reason
+2026-12-18T23:14:09.2167284Z   ---
+2026-12-18T23:14:09.2167918Z   duration_ms: 281.262089
+2026-12-18T23:14:09.2168515Z   type: 'test'
+2026-12-18T23:14:09.2169406Z   ...
+2026-12-18T23:14:09.2170517Z # Subtest: members' own bills are never duplicates of a bill already moving in the same chamber (BL-004)
+2026-12-18T23:14:09.2171916Z ok 172 - members' own bills are never duplicates of a bill already moving in the same chamber (BL-004)
+2026-12-18T23:14:09.2172917Z   ---
+2026-12-18T23:14:09.2173530Z   duration_ms: 3137.207691
+2026-12-18T23:14:09.2174154Z   type: 'test'
+2026-12-18T23:14:09.2174891Z   ...
+2026-12-18T23:14:09.2175784Z # Subtest: Claude OTLP strips nested content and identifiers before persistence
+2026-12-18T23:14:09.2177221Z ok 173 - Claude OTLP strips nested content and identifiers before persistence
+2026-12-18T23:14:09.2178073Z   ---
+2026-12-18T23:14:09.2178638Z   duration_ms: 7.274175
+2026-12-18T23:14:09.2179440Z   type: 'test'
+2026-12-18T23:14:09.2180028Z   ...
+2026-12-18T23:14:09.2181048Z # Subtest: compact extraction is deterministic and keeps exact raw line references without text
+2026-12-18T23:14:09.2182444Z ok 174 - compact extraction is deterministic and keeps exact raw line references without text
+2026-12-18T23:14:09.2183351Z   ---
+2026-12-18T23:14:09.2183926Z   duration_ms: 3.723642
+2026-12-18T23:14:09.2184551Z   type: 'test'
+2026-12-18T23:14:09.2185190Z   ...
+2026-12-18T23:14:09.2186053Z # Subtest: Ollama timings preserve unknown values instead of assuming zero
+2026-12-18T23:14:09.2187159Z ok 175 - Ollama timings preserve unknown values instead of assuming zero
+2026-12-18T23:14:09.2187964Z   ---
+2026-12-18T23:14:09.2202755Z   duration_ms: 0.283358
+2026-12-18T23:14:09.2203693Z   type: 'test'
+2026-12-18T23:14:09.2204236Z   ...
+2026-12-18T23:14:09.2205206Z # Subtest: local OTLP HTTP replay drops raw payload, foreign origins and duplicate events
+2026-12-18T23:14:09.2206479Z ok 176 - local OTLP HTTP replay drops raw payload, foreign origins and duplicate events
+2026-12-18T23:14:09.2207400Z   ---
+2026-12-18T23:14:09.2207975Z   duration_ms: 78.47455
+2026-12-18T23:14:09.2208553Z   type: 'test'
+2026-12-18T23:14:09.2209310Z   ...
+2026-12-18T23:14:09.2210177Z # Subtest: QA summary refuses mismatched or incomplete reports and preserves failure index order
+2026-12-18T23:14:09.2211376Z ok 177 - QA summary refuses mismatched or incomplete reports and preserves failure index order
+2026-12-18T23:14:09.2212197Z   ---
+2026-12-18T23:14:09.2212785Z   duration_ms: 1.629031
+2026-12-18T23:14:09.2213373Z   type: 'test'
+2026-12-18T23:14:09.2213926Z   ...
+2026-12-18T23:14:09.2214845Z # Subtest: a live campaign still reads as a candidacy (the normal case the fix must not break)
+2026-12-18T23:14:09.2216062Z ok 178 - a live campaign still reads as a candidacy (the normal case the fix must not break)
+2026-12-18T23:14:09.2216963Z   ---
+2026-12-18T23:14:09.2217600Z   duration_ms: 291.455206
+2026-12-18T23:14:09.2229758Z   type: 'test'
+2026-12-18T23:14:09.2230508Z   ...
+2026-12-18T23:14:09.2231685Z # Subtest: a lost primary is not a candidacy: the filed card tells the truth and offers no withdrawal
+2026-12-18T23:14:09.2233032Z ok 179 - a lost primary is not a candidacy: the filed card tells the truth and offers no withdrawal
+2026-12-18T23:14:09.2233980Z   ---
+2026-12-18T23:14:09.2234559Z   duration_ms: 211.896567
+2026-12-18T23:14:09.2235164Z   type: 'test'
+2026-12-18T23:14:09.2235714Z   ...
+2026-12-18T23:14:09.2236918Z # Subtest: the office card and detail pane stop inviting a declaration after a lost primary
+2026-12-18T23:14:09.2238259Z ok 180 - the office card and detail pane stop inviting a declaration after a lost primary
+2026-12-18T23:14:09.2239356Z   ---
+2026-12-18T23:14:09.2239920Z   duration_ms: 225.817335
+2026-12-18T23:14:09.2240531Z   type: 'test'
+2026-12-18T23:14:09.2241079Z   ...
+2026-12-18T23:14:09.2242035Z # Subtest: the office grid offers no withdrawal and records no sit-out after a lost primary
+2026-12-18T23:14:09.2243256Z ok 181 - the office grid offers no withdrawal and records no sit-out after a lost primary
+2026-12-18T23:14:09.2244096Z   ---
+2026-12-18T23:14:09.2244650Z   duration_ms: 331.985287
+2026-12-18T23:14:09.2245261Z   type: 'test'
+2026-12-18T23:14:09.2245846Z   ...
+2026-12-18T23:14:09.2246772Z # Subtest: a lost primary stops new hires but lets the player release the staff it still charges for
+2026-12-18T23:14:09.2248339Z ok 182 - a lost primary stops new hires but lets the player release the staff it still charges for
+2026-12-18T23:14:09.2249451Z   ---
+2026-12-18T23:14:09.2250043Z   duration_ms: 208.976306
+2026-12-18T23:14:09.2250679Z   type: 'test'
+2026-12-18T23:14:09.2251228Z   ...
+2026-12-18T23:14:09.2252208Z # Subtest: an independent who lost the primary sees the independent's share, not the party nominee's
+2026-12-18T23:14:09.2253839Z ok 183 - an independent who lost the primary sees the independent's share, not the party nominee's
+2026-12-18T23:14:09.2254774Z   ---
+2026-12-18T23:14:09.2255345Z   duration_ms: 150.002861
+2026-12-18T23:14:09.2255928Z   type: 'test'
+2026-12-18T23:14:09.2256483Z   ...
+2026-12-18T23:14:09.2257235Z # Subtest: the lost race belongs to one office only
+2026-12-18T23:14:09.2258088Z ok 184 - the lost race belongs to one office only
+2026-12-18T23:14:09.2258956Z   ---
+2026-12-18T23:14:09.2259532Z   duration_ms: 150.865783
+2026-12-18T23:14:09.2260143Z   type: 'test'
+2026-12-18T23:14:09.2260757Z   ...
+2026-12-18T23:14:09.2261453Z # Subtest: a nominee's name is escaped on both screens
+2026-12-18T23:14:09.2262342Z ok 185 - a nominee's name is escaped on both screens
+2026-12-18T23:14:09.2263014Z   ---
+2026-12-18T23:14:09.2263573Z   duration_ms: 182.885126
+2026-12-18T23:14:09.2264276Z   type: 'test'
+2026-12-18T23:14:09.2264801Z   ...
+2026-12-18T23:14:15.2350681Z # Subtest: the governor's Executive tab keeps the accepted hero and priorities brief
+2026-12-18T23:14:15.2352388Z ok 186 - the governor's Executive tab keeps the accepted hero and priorities brief
+2026-12-18T23:14:15.2352976Z   ---
+2026-12-18T23:14:15.2353470Z   duration_ms: 2027.085554
+2026-12-18T23:14:15.2353915Z   type: 'test'
+2026-12-18T23:14:15.2354359Z   ...
+2026-12-18T23:14:15.2355075Z # Subtest: the president's Executive tab keeps the accepted hero and priorities brief
+2026-12-18T23:14:15.2356014Z ok 187 - the president's Executive tab keeps the accepted hero and priorities brief
+2026-12-18T23:14:15.2356700Z   ---
+2026-12-18T23:14:15.2357198Z   duration_ms: 1682.362443
+2026-12-18T23:14:15.2357627Z   type: 'test'
+2026-12-18T23:14:15.2361209Z   ...
+2026-12-18T23:14:15.2362485Z # Subtest: a legislator sees the hero for the executive they serve under, without the executive brief
+2026-12-18T23:14:15.2363946Z ok 188 - a legislator sees the hero for the executive they serve under, without the executive brief
+2026-12-18T23:14:15.2386049Z   ---
+2026-12-18T23:14:15.2386625Z   duration_ms: 900.181231
+2026-12-18T23:14:15.2387007Z   type: 'test'
+2026-12-18T23:14:15.2387306Z   ...
+2026-12-18T23:14:15.2387893Z # Subtest: the brief's counts come from live state and its buttons reveal sections that exist
+2026-12-18T23:14:15.2389408Z ok 189 - the brief's counts come from live state and its buttons reveal sections that exist
+2026-12-18T23:14:15.2390165Z   ---
+2026-12-18T23:14:15.2390579Z   duration_ms: 1909.041381
+2026-12-18T23:14:15.2391185Z   type: 'test'
+2026-12-18T23:14:15.2391655Z   ...
+2026-12-18T23:14:15.2392432Z # Subtest: negative controls: the contract rejects an overwritten Executive header
+2026-12-18T23:14:15.2393880Z ok 190 - negative controls: the contract rejects an overwritten Executive header
+2026-12-18T23:14:15.2394573Z   ---
+2026-12-18T23:14:15.2394975Z   duration_ms: 1855.678464
+2026-12-18T23:14:15.2395487Z   type: 'test'
+2026-12-18T23:14:15.2395929Z   ...
+2026-12-18T23:14:15.2820989Z # Subtest: election night describes a defeated challenger without assuming a former office
+2026-12-18T23:14:15.2833826Z ok 191 - election night describes a defeated challenger without assuming a former office
+2026-12-18T23:14:15.2835034Z   ---
+2026-12-18T23:14:15.2835610Z   duration_ms: 342.639658
+2026-12-18T23:14:15.2836234Z   type: 'test'
+2026-12-18T23:14:15.2836786Z   ...
+2026-12-18T23:14:15.2837612Z # Subtest: election-night details retain and escape the final words of a long report
+2026-12-18T23:14:15.2838749Z ok 192 - election-night details retain and escape the final words of a long report
+2026-12-18T23:14:15.2839803Z   ---
+2026-12-18T23:14:15.2840315Z   duration_ms: 180.283592
+2026-12-18T23:14:15.2840909Z   type: 'test'
+2026-12-18T23:14:15.2841395Z   ...
+2026-12-18T23:14:15.2842225Z # Subtest: negotiation identifies the full bill the legislator is discussing
+2026-12-18T23:14:15.2843363Z ok 193 - negotiation identifies the full bill the legislator is discussing
+2026-12-18T23:14:15.2844148Z   ---
+2026-12-18T23:14:15.2844677Z   duration_ms: 259.854075
+2026-12-18T23:14:15.2845468Z   type: 'test'
+2026-12-18T23:14:15.2845989Z   ...
+2026-12-18T23:14:15.2846731Z # Subtest: no top-level function name is declared in two places
+2026-12-18T23:14:15.2847658Z ok 194 - no top-level function name is declared in two places
+2026-12-18T23:14:15.2848378Z   ---
+2026-12-18T23:14:15.2849031Z   duration_ms: 24.040038
+2026-12-18T23:14:15.2849655Z   type: 'test'
+2026-12-18T23:14:15.2850263Z   ...
+2026-12-18T23:14:15.2851065Z # Subtest: failed import closes stale confirmation, retains career and exposes error
+2026-12-18T23:14:15.2852260Z ok 195 - failed import closes stale confirmation, retains career and exposes error
+2026-12-18T23:14:15.2853030Z   ---
+2026-12-18T23:14:15.2853524Z   duration_ms: 338.52276
+2026-12-18T23:14:15.2855831Z   type: 'test'
+2026-12-18T23:14:15.2856444Z   ...
+2026-12-18T23:14:15.2857790Z # Subtest: failed import from empty menu permits retry
+2026-12-18T23:14:15.2858460Z ok 196 - failed import from empty menu permits retry
+2026-12-18T23:14:15.2859484Z   ---
+2026-12-18T23:14:15.2863105Z   duration_ms: 14.972398
+2026-12-18T23:14:15.2863527Z   type: 'test'
+2026-12-18T23:14:15.2863979Z   ...
+2026-12-18T23:14:15.2864693Z # Subtest: import failure survives a subsequent menu render and clears when navigating
+2026-12-18T23:14:15.2865678Z ok 197 - import failure survives a subsequent menu render and clears when navigating
+2026-12-18T23:14:15.2866401Z   ---
+2026-12-18T23:14:15.2866803Z   duration_ms: 165.899016
+2026-12-18T23:14:15.2867321Z   type: 'test'
+2026-12-18T23:14:15.2867778Z   ...
+2026-12-18T23:14:15.2868407Z # Subtest: proof exact PR, base, head, combined and run attempt
+2026-12-18T23:14:15.2884159Z ok 198 - proof exact PR, base, head, combined and run attempt
+2026-12-18T23:14:15.2885173Z   ---
+2026-12-18T23:14:15.2885919Z   duration_ms: 1.185353
+2026-12-18T23:14:15.2886526Z   type: 'test'
+2026-12-18T23:14:15.2886975Z   ...
+2026-12-18T23:14:15.2887774Z # Subtest: draft, conflict, failure or stale base cannot qualify
+2026-12-18T23:14:15.2889009Z ok 199 - draft, conflict, failure or stale base cannot qualify
+2026-12-18T23:14:15.2889806Z   ---
+2026-12-18T23:14:15.2890294Z   duration_ms: 0.297402
+2026-12-18T23:14:15.2890915Z   type: 'test'
+2026-12-18T23:14:15.2891482Z   ...
+2026-12-18T23:14:15.2892381Z # Subtest: strict branch protection required; missing or loose settings fail
+2026-12-18T23:14:15.2893620Z ok 200 - strict branch protection required; missing or loose settings fail
+2026-12-18T23:14:15.2894409Z   ---
+2026-12-18T23:14:15.2894851Z   duration_ms: 0.396265
+2026-12-18T23:14:15.2895539Z   type: 'test'
+2026-12-18T23:14:15.2896103Z   ...
+2026-12-18T23:14:15.2897149Z # Subtest: required checks must be bound to the real Actions app and no PR bypass allowances
+2026-12-18T23:14:15.2898990Z ok 201 - required checks must be bound to the real Actions app and no PR bypass allowances
+2026-12-18T23:14:15.2899891Z   ---
+2026-12-18T23:14:15.2900496Z   duration_ms: 0.240014
+2026-12-18T23:14:15.2900982Z   type: 'test'
+2026-12-18T23:14:15.2901608Z   ...
+2026-12-18T23:14:15.2902451Z # Subtest: a successful check from another PR, base or workflow cannot qualify
+2026-12-18T23:14:15.2903685Z ok 202 - a successful check from another PR, base or workflow cannot qualify
+2026-12-18T23:14:15.2904563Z   ---
+2026-12-18T23:14:15.2904996Z   duration_ms: 0.385947
+2026-12-18T23:14:15.2905629Z   type: 'test'
+2026-12-18T23:14:15.2906246Z   ...
+2026-12-18T23:14:15.2907130Z # Subtest: post-merge proof must be the exact successful push and run attempt
+2026-12-18T23:14:15.2908420Z ok 203 - post-merge proof must be the exact successful push and run attempt
+2026-12-18T23:14:15.2909306Z   ---
+2026-12-18T23:14:15.2909869Z   duration_ms: 0.363852
+2026-12-18T23:14:15.2910343Z   type: 'test'
+2026-12-18T23:14:15.2910953Z   ...
+2026-12-18T23:15:55.1113367Z # Subtest: M14b a nuclear plant cannot lower prices at once: permit, build, overrun, then ratepayers pay
+2026-12-18T23:15:55.1117606Z ok 204 - M14b a nuclear plant cannot lower prices at once: permit, build, overrun, then ratepayers pay
+2026-12-18T23:15:55.1119230Z   ---
+2026-12-18T23:15:55.1119791Z   duration_ms: 105784.503587
+2026-12-18T23:15:55.1120486Z   type: 'test'
+2026-12-18T23:15:55.1120987Z   ...
+2026-12-18T23:15:55.1770859Z # Subtest: M14b stories spawn from real conditions over a long game, and every option runs
+2026-12-18T23:15:55.1790591Z ok 205 - M14b stories spawn from real conditions over a long game, and every option runs
+2026-12-18T23:15:55.1791425Z   ---
+2026-12-18T23:15:55.1792127Z   duration_ms: 103934.745931
+2026-12-18T23:15:55.1792649Z   type: 'test'
+2026-12-18T23:15:55.1793134Z   ...
+2026-12-18T23:15:55.1794060Z # Subtest: M14b contrasting policies on identical seeded worlds do different, understandable things
+2026-12-18T23:15:55.1795390Z ok 206 - M14b contrasting policies on identical seeded worlds do different, understandable things
+2026-12-18T23:15:55.1796352Z   ---
+2026-12-18T23:15:55.1796775Z   duration_ms: 94771.164054
+2026-12-18T23:15:55.1797304Z   type: 'test'
+2026-12-18T23:15:55.1797741Z   ...
+2026-12-18T23:17:41.9051869Z # Subtest: M14b rate caps starve the utility: approvals fall, credit weakens, building slows
+2026-12-18T23:17:41.9071053Z ok 207 - M14b rate caps starve the utility: approvals fall, credit weakens, building slows
+2026-12-18T23:17:41.9081398Z   ---
+2026-12-18T23:17:41.9082099Z   duration_ms: 111697.776693
+2026-12-18T23:17:41.9083089Z   type: 'test'
+2026-12-18T23:17:41.9083671Z   ...
+2026-12-18T23:17:41.9574467Z # Subtest: M17 immigration text parses into a federal provision with a size, and refuses to guess without one
+2026-12-18T23:17:41.9576933Z ok 208 - M17 immigration text parses into a federal provision with a size, and refuses to guess without one
+2026-12-18T23:17:41.9578024Z   ---
+2026-12-18T23:17:41.9578962Z   duration_ms: 291.73782
+2026-12-18T23:17:41.9579901Z   type: 'test'
+2026-12-18T23:17:41.9580547Z   ...
+2026-12-18T23:17:41.9581789Z # Subtest: M17 a state legislature cannot set immigration levels and the bill desk says so
+2026-12-18T23:17:41.9583187Z ok 209 - M17 a state legislature cannot set immigration levels and the bill desk says so
+2026-12-18T23:17:41.9584139Z   ---
+2026-12-18T23:17:41.9584853Z   duration_ms: 272.197704
+2026-12-18T23:17:41.9585664Z   type: 'test'
+2026-12-18T23:17:41.9586250Z   ...
+2026-12-18T23:17:41.9587685Z # Subtest: M17 raising legal immigration changes migration, population and housing on identical seeds; cutting does the opposite
+2026-12-18T23:17:41.9589690Z ok 210 - M17 raising legal immigration changes migration, population and housing on identical seeds; cutting does the opposite
+2026-12-18T23:17:41.9590826Z   ---
+2026-12-18T23:17:41.9591456Z   duration_ms: 7044.578667
+2026-12-18T23:17:41.9592078Z   type: 'test'
+2026-12-18T23:17:41.9592591Z   ...
+2026-12-18T23:17:41.9593724Z # Subtest: M17 repealing the immigration law restores the baseline level
+2026-12-18T23:17:41.9594779Z ok 211 - M17 repealing the immigration law restores the baseline level
+2026-12-18T23:17:41.9595582Z   ---
+2026-12-18T23:17:41.9596096Z   duration_ms: 330.873971
+2026-12-18T23:17:41.9596648Z   type: 'test'
+2026-12-18T23:17:41.9597193Z   ...
+2026-12-18T23:17:41.9598108Z # Subtest: M17 legislators' immigration beliefs shape their votes on an immigration bill
+2026-12-18T23:17:41.9599568Z ok 212 - M17 legislators' immigration beliefs shape their votes on an immigration bill
+2026-12-18T23:17:41.9600354Z   ---
+2026-12-18T23:17:41.9600828Z   duration_ms: 176.338867
+2026-12-18T23:17:41.9601414Z   type: 'test'
+2026-12-18T23:17:41.9601962Z   ...
+2026-12-18T23:17:41.9602828Z # Subtest: M17 defense spending is a federal law; it moves the index and, over years, readiness
+2026-12-18T23:17:41.9603999Z ok 213 - M17 defense spending is a federal law; it moves the index and, over years, readiness
+2026-12-18T23:17:41.9604822Z   ---
+2026-12-18T23:17:41.9605468Z   duration_ms: 4633.085031
+2026-12-18T23:17:41.9606035Z   type: 'test'
+2026-12-18T23:17:41.9606583Z   ...
+2026-12-18T23:17:41.9607752Z # Subtest: M17 a foreign crisis is a story whose responses change the real model; waiting is not free
+2026-12-18T23:17:41.9610056Z ok 214 - M17 a foreign crisis is a story whose responses change the real model; waiting is not free
+2026-12-18T23:17:41.9611094Z   ---
+2026-12-18T23:17:41.9611621Z   duration_ms: 1088.431876
+2026-12-18T23:17:41.9612179Z   type: 'test'
+2026-12-18T23:17:41.9612724Z   ...
+2026-12-18T23:17:41.9616431Z # Subtest: M17 a world crisis does not exist for a player with no office, and tension stays bounded over 30 idle years
+2026-12-18T23:17:41.9617778Z ok 215 - M17 a world crisis does not exist for a player with no office, and tension stays bounded over 30 idle years
+2026-12-18T23:17:41.9618616Z   ---
+2026-12-18T23:17:41.9619814Z   duration_ms: 348.077463
+2026-12-18T23:17:41.9620708Z   type: 'test'
+2026-12-18T23:17:41.9621452Z   ...
+2026-12-18T23:17:41.9622696Z # Subtest: M17 foreign affairs never consume the random streams, and viewing the Economy tab never creates state
+2026-12-18T23:17:41.9624287Z ok 216 - M17 foreign affairs never consume the random streams, and viewing the Economy tab never creates state
+2026-12-18T23:17:41.9625534Z   ---
+2026-12-18T23:17:41.9626297Z   duration_ms: 2159.200755
+2026-12-18T23:17:41.9627099Z   type: 'test'
+2026-12-18T23:17:41.9627834Z   ...
+2026-12-18T23:17:41.9629454Z # Subtest: M17 fiscal: fifty idle years stay bounded on the seeds that used to spiral (taxes may rise further and a crisis reforms entitlements)
+2026-12-18T23:17:41.9631636Z ok 217 - M17 fiscal: fifty idle years stay bounded on the seeds that used to spiral (taxes may rise further and a crisis reforms entitlements)
+2026-12-18T23:17:41.9632942Z   ---
+2026-12-18T23:17:41.9633514Z   duration_ms: 44421.817951
+2026-12-18T23:17:41.9634111Z   type: 'test'
+2026-12-18T23:17:41.9634599Z   ...
+2026-12-18T23:17:41.9635826Z # Subtest: M17 editorial: quarter labels before the game starts are real quarters; the budget office never prints a negative dollar sign
+2026-12-18T23:17:41.9637558Z ok 218 - M17 editorial: quarter labels before the game starts are real quarters; the budget office never prints a negative dollar sign
+2026-12-18T23:17:41.9638648Z   ---
+2026-12-18T23:17:41.9639373Z   duration_ms: 206.880882
+2026-12-18T23:17:41.9640042Z   type: 'test'
+2026-12-18T23:17:41.9640602Z   ...
+2026-12-18T23:17:41.9641882Z # Subtest: M17 editorial: amending a bill that sets a level never pushes the minimum wage or a tax below its legal floor; committee chair race text uses a real plural
+2026-12-18T23:17:41.9644079Z ok 219 - M17 editorial: amending a bill that sets a level never pushes the minimum wage or a tax below its legal floor; committee chair race text uses a real plural
+2026-12-18T23:17:41.9645325Z   ---
+2026-12-18T23:17:41.9645910Z   duration_ms: 188.093588
+2026-12-18T23:17:41.9646527Z   type: 'test'
+2026-12-18T23:17:41.9647102Z   ...
+2026-12-18T23:17:41.9648407Z # Subtest: M17 elections: a candidate who already holds another seat in the chamber cannot also win the player's contest (no one sits twice)
+2026-12-18T23:17:41.9650320Z ok 220 - M17 elections: a candidate who already holds another seat in the chamber cannot also win the player's contest (no one sits twice)
+2026-12-18T23:17:41.9651337Z   ---
+2026-12-18T23:17:41.9651874Z   duration_ms: 184.499362
+2026-12-18T23:17:41.9652504Z   type: 'test'
+2026-12-18T23:17:41.9653124Z   ...
+2026-12-18T23:17:41.9654155Z # Subtest: M17 editorial: counts use the right plural and a deficit is never printed as a negative dollar amount
+2026-12-18T23:17:41.9655629Z ok 221 - M17 editorial: counts use the right plural and a deficit is never printed as a negative dollar amount
+2026-12-18T23:17:41.9656568Z   ---
+2026-12-18T23:17:41.9657186Z   duration_ms: 174.244046
+2026-12-18T23:17:41.9657797Z   type: 'test'
+2026-12-18T23:17:41.9658341Z   ...
+2026-12-18T23:17:41.9659625Z # Subtest: M17 editorial: an enacted minimum-wage law reports the wage it set, not the wage plus the change again
+2026-12-18T23:17:41.9661158Z ok 222 - M17 editorial: an enacted minimum-wage law reports the wage it set, not the wage plus the change again
+2026-12-18T23:17:41.9662033Z   ---
+2026-12-18T23:17:41.9662544Z   duration_ms: 149.655919
+2026-12-18T23:17:41.9663274Z   type: 'test'
+2026-12-18T23:17:41.9663840Z   ...
+2026-12-18T23:17:41.9664745Z # Subtest: CH19 national metric buttons include their visible label, value and rank in the accessible name
+2026-12-18T23:17:41.9666132Z ok 223 - CH19 national metric buttons include their visible label, value and rank in the accessible name
+2026-12-18T23:17:41.9667168Z   ---
+2026-12-18T23:17:41.9667692Z   duration_ms: 279.745023
+2026-12-18T23:17:41.9668331Z   type: 'test'
+2026-12-18T23:17:41.9669187Z   ...
+2026-12-18T23:17:41.9670177Z # Subtest: CH19 equal-area tile buttons include their visible state abbreviation and value in the accessible name
+2026-12-18T23:17:41.9671960Z ok 224 - CH19 equal-area tile buttons include their visible state abbreviation and value in the accessible name
+2026-12-18T23:17:41.9673107Z   ---
+2026-12-18T23:17:41.9673922Z   duration_ms: 213.284642
+2026-12-18T23:17:41.9674738Z   type: 'test'
+2026-12-18T23:17:41.9675370Z   ...
+2026-12-18T23:17:41.9676328Z # Subtest: provNear: the QA-9720bf amounts are one measure
+2026-12-18T23:17:41.9677572Z ok 225 - provNear: the QA-9720bf amounts are one measure
+2026-12-18T23:17:41.9678671Z   ---
+2026-12-18T23:17:41.9679588Z   duration_ms: 1.749537
+2026-12-18T23:17:41.9680344Z   type: 'test'
+2026-12-18T23:17:41.9681051Z   ...
+2026-12-18T23:17:41.9682285Z # Subtest: provNear boundaries: 1% merges, 1.1% and 2% do not, and the band is relative to the larger amount
+2026-12-18T23:17:41.9683906Z ok 226 - provNear boundaries: 1% merges, 1.1% and 2% do not, and the band is relative to the larger amount
+2026-12-18T23:17:41.9685076Z   ---
+2026-12-18T23:17:41.9685821Z   duration_ms: 0.710461
+2026-12-18T23:17:41.9686631Z   type: 'test'
+2026-12-18T23:17:41.9687447Z   ...
+2026-12-18T23:17:41.9688427Z # Subtest: provNear never merges different policies
+2026-12-18T23:17:41.9689499Z ok 227 - provNear never merges different policies
+2026-12-18T23:17:41.9690377Z   ---
+2026-12-18T23:17:41.9691016Z   duration_ms: 0.67754
+2026-12-18T23:17:41.9691682Z   type: 'test'
+2026-12-18T23:17:41.9692282Z   ...
+2026-12-18T23:17:41.9693053Z # Subtest: a near-identical second bill is not filed and a materially different one is
+2026-12-18T23:17:41.9694420Z ok 228 - a near-identical second bill is not filed and a materially different one is
+2026-12-18T23:17:41.9695272Z   ---
+2026-12-18T23:17:41.9695898Z   duration_ms: 250.827006
+2026-12-18T23:17:41.9696579Z   type: 'test'
+2026-12-18T23:17:41.9697154Z   ...
+2026-12-18T23:17:41.9698119Z # Subtest: two live near-identical bills are consolidated: the chamber takes up one and sets the other aside
+2026-12-18T23:17:41.9700132Z ok 229 - two live near-identical bills are consolidated: the chamber takes up one and sets the other aside
+2026-12-18T23:17:41.9701226Z   ---
+2026-12-18T23:17:41.9701949Z   duration_ms: 177.752093
+2026-12-18T23:17:41.9702498Z   type: 'test'
+2026-12-18T23:17:41.9703217Z   ...
+2026-12-18T23:17:41.9704241Z # Subtest: NPC incumbents lose general elections at a realistic rate, neither never nor constantly
+2026-12-18T23:17:41.9705480Z ok 230 - NPC incumbents lose general elections at a realistic rate, neither never nor constantly
+2026-12-18T23:17:41.9706275Z   ---
+2026-12-18T23:17:41.9706743Z   duration_ms: 38224.321665
+2026-12-18T23:17:41.9707372Z   type: 'test'
+2026-12-18T23:17:41.9707865Z   ...
+2026-12-18T23:17:41.9708661Z # Subtest: the president answers to the country, not to a district archetype
+2026-12-18T23:17:41.9710401Z ok 231 - the president answers to the country, not to a district archetype
+2026-12-18T23:17:41.9711100Z   ---
+2026-12-18T23:17:41.9711702Z   duration_ms: 371.781431
+2026-12-18T23:17:41.9712259Z   type: 'test'
+2026-12-18T23:17:41.9712766Z   ...
+2026-12-18T23:17:41.9713553Z # Subtest: a governor reads the state's own unemployment, pay and legislature
+2026-12-18T23:17:41.9714608Z ok 232 - a governor reads the state's own unemployment, pay and legislature
+2026-12-18T23:17:41.9715491Z   ---
+2026-12-18T23:17:41.9716041Z   duration_ms: 221.550926
+2026-12-18T23:17:41.9716763Z   type: 'test'
+2026-12-18T23:17:41.9717551Z   ...
+2026-12-18T23:17:41.9718441Z # Subtest: a member still reads a district: competitiveness, industry and drift
+2026-12-18T23:17:41.9719875Z ok 233 - a member still reads a district: competitiveness, industry and drift
+2026-12-18T23:17:41.9720699Z   ---
+2026-12-18T23:17:41.9721236Z   duration_ms: 239.486539
+2026-12-18T23:17:41.9721837Z   type: 'test'
+2026-12-18T23:17:41.9722402Z   ...
+2026-12-18T23:17:41.9723413Z # Subtest: the nomination sheet names the arithmetic, the experience and whose agenda it is
+2026-12-18T23:17:41.9724718Z ok 234 - the nomination sheet names the arithmetic, the experience and whose agenda it is
+2026-12-18T23:17:41.9725607Z   ---
+2026-12-18T23:17:41.9726192Z   duration_ms: 222.428782
+2026-12-18T23:17:41.9726801Z   type: 'test'
+2026-12-18T23:17:41.9727372Z   ...
+2026-12-18T23:17:41.9728176Z # Subtest: a vacancy names the department's real condition and a real act
+2026-12-18T23:17:41.9729429Z ok 235 - a vacancy names the department's real condition and a real act
+2026-12-18T23:17:41.9730265Z   ---
+2026-12-18T23:17:41.9730809Z   duration_ms: 175.592185
+2026-12-18T23:17:41.9731366Z   type: 'test'
+2026-12-18T23:17:41.9731811Z   ...
+2026-12-18T23:17:41.9732617Z # Subtest: the Office relationship panel shows a painted face for every person it names
+2026-12-18T23:17:41.9733939Z ok 236 - the Office relationship panel shows a painted face for every person it names
+2026-12-18T23:17:41.9734815Z   ---
+2026-12-18T23:17:41.9735377Z   duration_ms: 956.024682
+2026-12-18T23:17:41.9735950Z   type: 'test'
+2026-12-18T23:17:41.9736551Z   ...
+2026-12-18T23:17:41.9737339Z # Subtest: default is a side-effect-free plan with QA and publication
+2026-12-18T23:17:41.9738404Z ok 237 - default is a side-effect-free plan with QA and publication
+2026-12-18T23:17:41.9739375Z   ---
+2026-12-18T23:17:41.9739911Z   duration_ms: 1.308488
+2026-12-18T23:17:41.9740617Z   type: 'test'
+2026-12-18T23:17:41.9741190Z   ...
+2026-12-18T23:17:41.9741986Z # Subtest: combined queue keeps performance and GPU stages separate
+2026-12-18T23:17:41.9743149Z ok 238 - combined queue keeps performance and GPU stages separate
+2026-12-18T23:17:41.9743906Z   ---
+2026-12-18T23:17:41.9744496Z   duration_ms: 0.388764
+2026-12-18T23:17:41.9745110Z   type: 'test'
+2026-12-18T23:17:41.9745646Z   ...
+2026-12-18T23:17:41.9746307Z # Subtest: refuse invalid or injected options
+2026-12-18T23:17:41.9747101Z ok 239 - refuse invalid or injected options
+2026-12-18T23:17:41.9747825Z   ---
+2026-12-18T23:17:41.9748380Z   duration_ms: 0.35224
+2026-12-18T23:17:41.9749075Z   type: 'test'
+2026-12-18T23:17:41.9749632Z   ...
+2026-12-18T23:17:41.9750536Z # Subtest: art-only queue does not generate or publish QA
+2026-12-18T23:17:41.9751597Z ok 240 - art-only queue does not generate or publish QA
+2026-12-18T23:17:41.9752548Z   ---
+2026-12-18T23:17:41.9753106Z   duration_ms: 0.212004
+2026-12-18T23:17:41.9753695Z   type: 'test'
+2026-12-18T23:17:41.9754246Z   ...
+2026-12-18T23:17:41.9755115Z # Subtest: software cooling pauses disabled by default and explicitly
+2026-12-18T23:17:41.9756171Z ok 241 - software cooling pauses disabled by default and explicitly
+2026-12-18T23:17:41.9756939Z   ---
+2026-12-18T23:17:41.9757466Z   duration_ms: 0.169424
+2026-12-18T23:17:41.9758063Z   type: 'test'
+2026-12-18T23:17:41.9759033Z   ...
+2026-12-18T23:17:41.9759737Z # Subtest: without a library the painter is used, and nothing breaks
+2026-12-18T23:17:41.9760697Z ok 242 - without a library the painter is used, and nothing breaks
+2026-12-18T23:17:41.9761438Z   ---
+2026-12-18T23:17:41.9762003Z   duration_ms: 303.058908
+2026-12-18T23:17:41.9762662Z   type: 'test'
+2026-12-18T23:17:41.9763200Z   ...
+2026-12-18T23:17:41.9764255Z # Subtest: with a library a person's portrait is an image file chosen to suit their look, and the player's look steers it
+2026-12-18T23:17:41.9765827Z ok 243 - with a library a person's portrait is an image file chosen to suit their look, and the player's look steers it
+2026-12-18T23:17:41.9766776Z   ---
+2026-12-18T23:17:41.9767385Z   duration_ms: 199.221987
+2026-12-18T23:17:41.9768163Z   type: 'test'
+2026-12-18T23:17:41.9768706Z   ...
+2026-12-18T23:17:41.9770013Z # Subtest: the same person always gets the same face, and a chosen portrait overrides the match
+2026-12-18T23:17:41.9771220Z ok 244 - the same person always gets the same face, and a chosen portrait overrides the match
+2026-12-18T23:17:41.9772181Z   ---
+2026-12-18T23:17:41.9772720Z   duration_ms: 203.543105
+2026-12-18T23:17:41.9773385Z   type: 'test'
+2026-12-18T23:17:41.9773922Z   ...
+2026-12-18T23:17:41.9774709Z # Subtest: ageing keeps the identity and changes only the age band
+2026-12-18T23:17:41.9794940Z ok 245 - ageing keeps the identity and changes only the age band
+2026-12-18T23:17:41.9795801Z   ---
+2026-12-18T23:17:41.9796531Z   duration_ms: 178.265484
+2026-12-18T23:17:41.9797163Z   type: 'test'
+2026-12-18T23:17:41.9797741Z   ...
+2026-12-18T23:17:41.9798664Z # Subtest: prominent people get distinct faces, recorded once and never changed
+2026-12-18T23:17:41.9800091Z ok 246 - prominent people get distinct faces, recorded once and never changed
+2026-12-18T23:17:41.9800993Z   ---
+2026-12-18T23:17:41.9801584Z   duration_ms: 175.292011
+2026-12-18T23:17:41.9860320Z   type: 'test'
+2026-12-18T23:17:41.9920078Z   ...
+2026-12-18T23:17:41.9960529Z # Subtest: assignment survives a save and load, and portrait choice uses no random numbers
+2026-12-18T23:17:41.9990685Z ok 247 - assignment survives a save and load, and portrait choice uses no random numbers
+2026-12-18T23:17:42.0001862Z   ---
+2026-12-18T23:17:42.0002777Z   duration_ms: 531.567893
+2026-12-18T23:17:42.0003434Z   type: 'test'
+2026-12-18T23:17:42.0004010Z   ...
+2026-12-18T23:17:42.0004875Z # Subtest: the character creator can list the identities that suit a look
+2026-12-18T23:17:42.0006034Z ok 248 - the character creator can list the identities that suit a look
+2026-12-18T23:17:42.0006848Z   ---
+2026-12-18T23:17:42.0007456Z   duration_ms: 175.197399
+2026-12-18T23:17:42.0008032Z   type: 'test'
+2026-12-18T23:17:42.0008628Z   ...
+2026-12-18T23:17:42.0009862Z # Subtest: the creator fixes a portrait for the career: what is chosen is what the game keeps
+2026-12-18T23:17:42.0011112Z ok 249 - the creator fixes a portrait for the career: what is chosen is what the game keeps
+2026-12-18T23:17:42.0012066Z   ---
+2026-12-18T23:17:42.0012602Z   duration_ms: 20.659223
+2026-12-18T23:17:42.0013252Z   type: 'test'
+2026-12-18T23:17:42.0013847Z   ...
+2026-12-18T23:17:42.0014864Z # Subtest: a five-stage identity ages through five bands with one face, beside three-stage identities
+2026-12-18T23:17:42.0016215Z ok 250 - a five-stage identity ages through five bands with one face, beside three-stage identities
+2026-12-18T23:17:42.0017095Z   ---
+2026-12-18T23:17:42.0017655Z   duration_ms: 158.822958
+2026-12-18T23:17:42.0018265Z   type: 'test'
+2026-12-18T23:17:42.0019504Z   ...
+2026-12-18T23:17:42.0020793Z # Subtest: BL-035: missing painted files recover to a deterministic drawn face without changing identity or RNG
+2026-12-18T23:17:42.0022130Z ok 251 - BL-035: missing painted files recover to a deterministic drawn face without changing identity or RNG
+2026-12-18T23:17:42.0023117Z   ---
+2026-12-18T23:17:42.0023620Z   duration_ms: 357.309474
+2026-12-18T23:17:42.0024267Z   type: 'test'
+2026-12-18T23:17:42.0024792Z   ...
+2026-12-18T23:17:42.0025722Z # Subtest: the primary field is a real distribution over the named candidates, including the player
+2026-12-18T23:17:42.0027098Z ok 252 - the primary field is a real distribution over the named candidates, including the player
+2026-12-18T23:17:42.0028039Z   ---
+2026-12-18T23:17:42.0028613Z   duration_ms: 394.638585
+2026-12-18T23:17:42.0029416Z   type: 'test'
+2026-12-18T23:17:42.0029933Z   ...
+2026-12-18T23:17:42.0031007Z # Subtest: the explainer names the leader and reports only gaps that are actually against the player
+2026-12-18T23:17:42.0032380Z ok 253 - the explainer names the leader and reports only gaps that are actually against the player
+2026-12-18T23:17:42.0033360Z   ---
+2026-12-18T23:17:42.0033911Z   duration_ms: 191.506755
+2026-12-18T23:17:42.0034479Z   type: 'test'
+2026-12-18T23:17:42.0035486Z   ...
+2026-12-18T23:17:42.0036418Z # Subtest: building recognition and organization raises the share the engine projects
+2026-12-18T23:17:42.0037693Z ok 254 - building recognition and organization raises the share the engine projects
+2026-12-18T23:17:42.0038533Z   ---
+2026-12-18T23:17:42.0039349Z   duration_ms: 216.599895
+2026-12-18T23:17:42.0040003Z   type: 'test'
+2026-12-18T23:17:42.0040508Z   ...
+2026-12-18T23:17:42.0041544Z # Subtest: the Elections tab shows the primary as its own card with the explanation and no buried standing line
+2026-12-18T23:17:42.0043075Z ok 255 - the Elections tab shows the primary as its own card with the explanation and no buried standing line
+2026-12-18T23:17:42.0044175Z   ---
+2026-12-18T23:17:42.0044738Z   duration_ms: 261.743439
+2026-12-18T23:17:42.0045326Z   type: 'test'
+2026-12-18T23:17:42.0045923Z   ...
+2026-12-18T23:17:42.0046826Z # Subtest: a share below one percent reads as <1%, never as a demoralising 0.0%
+2026-12-18T23:17:42.0048013Z ok 256 - a share below one percent reads as <1%, never as a demoralising 0.0%
+2026-12-18T23:17:42.0048977Z   ---
+2026-12-18T23:17:42.0049541Z   duration_ms: 205.160159
+2026-12-18T23:17:42.0050189Z   type: 'test'
+2026-12-18T23:17:42.0050764Z   ...
+2026-12-18T23:17:42.0051581Z # Subtest: drawing the Elections tab does not change the game state
+2026-12-18T23:17:42.0052554Z ok 257 - drawing the Elections tab does not change the game state
+2026-12-18T23:17:42.0053367Z   ---
+2026-12-18T23:17:42.0053977Z   duration_ms: 264.810666
+2026-12-18T23:17:42.0054667Z   type: 'test'
+2026-12-18T23:17:42.0055236Z   ...
+2026-12-18T23:17:42.0056111Z # Subtest: a live campaign hides the office ladder until the player asks to reopen it
+2026-12-18T23:17:42.0057250Z ok 258 - a live campaign hides the office ladder until the player asks to reopen it
+2026-12-18T23:17:42.0058390Z   ---
+2026-12-18T23:17:42.0059253Z   duration_ms: 253.973489
+2026-12-18T23:17:42.0059916Z   type: 'test'
+2026-12-18T23:17:42.0060456Z   ...
+2026-12-18T23:17:42.0061915Z # Subtest: a first-time candidate short of signatures is told what is missing, not that the law bars them
+2026-12-18T23:17:42.0259727Z ok 259 - a first-time candidate short of signatures is told what is missing, not that the law bars them
+2026-12-18T23:17:42.0261176Z   ---
+2026-12-18T23:17:42.0261679Z   duration_ms: 193.445094
+2026-12-18T23:17:42.0262198Z   type: 'test'
+2026-12-18T23:17:42.0262636Z   ...
+2026-12-18T23:17:42.0263426Z # Subtest: a fee-only race identifies the missing filing fee and exposes fundraising
+2026-12-18T23:17:42.0264531Z ok 260 - a fee-only race identifies the missing filing fee and exposes fundraising
+2026-12-18T23:17:42.0265257Z   ---
+2026-12-18T23:17:42.0265708Z   duration_ms: 191.679518
+2026-12-18T23:17:42.0266645Z   type: 'test'
+2026-12-18T23:17:42.0267085Z   ...
+2026-12-18T23:17:42.0267776Z # Subtest: a private citizen is not shown an empty job-approval chart
+2026-12-18T23:17:42.0268711Z ok 261 - a private citizen is not shown an empty job-approval chart
+2026-12-18T23:17:42.0269566Z   ---
+2026-12-18T23:17:42.0270005Z   duration_ms: 249.692898
+2026-12-18T23:17:42.0270937Z   type: 'test'
+2026-12-18T23:17:42.0271379Z   ...
+2026-12-18T23:19:01.7600508Z # Subtest: productivity grows past 3x instead of stopping there
+2026-12-18T23:19:01.7650122Z ok 262 - productivity grows past 3x instead of stopping there
+2026-12-18T23:19:01.7700986Z   ---
+2026-12-18T23:19:01.7710021Z   duration_ms: 1971.716071
+2026-12-18T23:19:01.7710643Z   type: 'test'
+2026-12-18T23:19:01.7711151Z   ...
+2026-12-18T23:19:01.7711992Z # Subtest: a world at quarter 600 is not in a debt spiral and keeps 2%-ish inflation
+2026-12-18T23:19:01.7713086Z ok 263 - a world at quarter 600 is not in a debt spiral and keeps 2%-ish inflation
+2026-12-18T23:19:01.7713831Z   ---
+2026-12-18T23:19:01.7714288Z   duration_ms: 83871.077697
+2026-12-18T23:19:01.7714804Z   type: 'test'
+2026-12-18T23:19:01.7715249Z   ...
+2026-12-18T23:19:01.7716303Z # Subtest: consumer demand is measured against productivity, so a high-productivity economy is not read as a demand collapse
+2026-12-18T23:19:01.7718275Z not ok 264 - consumer demand is measured against productivity, so a high-productivity economy is not read as a demand collapse
+2026-12-18T23:19:01.7719455Z   ---
+2026-12-18T23:19:01.7719911Z   duration_ms: 53912.250382
+2026-12-18T23:19:01.7720417Z   type: 'test'
+2026-12-18T23:19:01.7721130Z   location: '/home/runner/work/Republic/Republic/tests/productivity-ceiling.test.js:26:1'
+2026-12-18T23:19:01.7721970Z   failureType: 'testCodeFailure'
+2026-12-18T23:19:01.7722768Z   error: 'fixture: productivity is well past the old ceiling 3.838060003649279'
+2026-12-18T23:19:01.7723510Z   code: 'ERR_ASSERTION'
+2026-12-18T23:19:01.7724017Z   name: 'AssertionError'
+2026-12-18T23:19:01.7724537Z   expected: true
+2026-12-18T23:19:01.7724997Z   actual: false
+2026-12-18T23:19:01.7725462Z   operator: '=='
+2026-12-18T23:19:01.7725924Z   stack: |-
+2026-12-18T23:19:01.7726887Z     TestContext.<anonymous> (/home/runner/work/Republic/Republic/tests/productivity-ceiling.test.js:31:10)
+2026-12-18T23:19:01.7727927Z     Test.runInAsyncScope (node:async_hooks:214:14)
+2026-12-18T23:19:01.7728657Z     Test.run (node:internal/test_runner/test:1047:25)
+2026-12-18T23:19:01.7729657Z     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+2026-12-18T23:19:01.7730523Z     Test.postRun (node:internal/test_runner/test:1173:19)
+2026-12-18T23:19:01.7731258Z     Test.run (node:internal/test_runner/test:1101:12)
+2026-12-18T23:19:01.7732086Z     async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+2026-12-18T23:19:01.7732822Z   ...
+2026-12-18T23:19:01.8286351Z # Subtest: a member's promise is settled by the recorded roll call and nothing else
+2026-12-18T23:19:01.8287543Z ok 265 - a member's promise is settled by the recorded roll call and nothing else
+2026-12-18T23:19:01.8300426Z   ---
+2026-12-18T23:19:01.8300864Z   duration_ms: 310.198089
+2026-12-18T23:19:01.8301279Z   type: 'test'
+2026-12-18T23:19:01.8301564Z   ...
+2026-12-18T23:19:01.8302206Z # Subtest: the player's promise is judged by the player's own recorded vote, both directions
+2026-12-18T23:19:01.8303206Z ok 266 - the player's promise is judged by the player's own recorded vote, both directions
+2026-12-18T23:19:01.8303767Z   ---
+2026-12-18T23:19:01.8304056Z   duration_ms: 183.169614
+2026-12-18T23:19:01.8304353Z   type: 'test'
+2026-12-18T23:19:01.8304623Z   ...
+2026-12-18T23:19:01.8305204Z # Subtest: a bill decided without a recorded vote leaves the promise unresolved and says why
+2026-12-18T23:19:01.8306100Z ok 267 - a bill decided without a recorded vote leaves the promise unresolved and says why
+2026-12-18T23:19:01.8306651Z   ---
+2026-12-18T23:19:01.8306928Z   duration_ms: 180.570305
+2026-12-18T23:19:01.8307267Z   type: 'test'
+2026-12-18T23:19:01.8307815Z   ...
+2026-12-18T23:19:01.8308361Z # Subtest: an archived bill does not void a live promise on another bill
+2026-12-18T23:19:01.8309310Z ok 268 - an archived bill does not void a live promise on another bill
+2026-12-18T23:19:01.8309832Z   ---
+2026-12-18T23:19:01.8310156Z   duration_ms: 168.592136
+2026-12-18T23:19:01.8310514Z   type: 'test'
+2026-12-18T23:19:01.8310808Z   ...
+2026-12-18T23:19:01.8311570Z # Subtest: election night shows the legislative-record term only when the experiment switch is on
+2026-12-18T23:19:01.8312545Z ok 269 - election night shows the legislative-record term only when the experiment switch is on
+2026-12-18T23:19:01.8313086Z   ---
+2026-12-18T23:19:01.8313309Z   duration_ms: 179.931522
+2026-12-18T23:19:01.8313553Z   type: 'test'
+2026-12-18T23:19:01.8313834Z   ...
+2026-12-18T23:19:01.8314378Z # Subtest: advisor reads the game without changing it (saved state and random stream)
+2026-12-18T23:19:01.8315095Z ok 270 - advisor reads the game without changing it (saved state and random stream)
+2026-12-18T23:19:01.8315543Z   ---
+2026-12-18T23:19:01.8315811Z   duration_ms: 3496.200471
+2026-12-18T23:19:01.8316111Z   type: 'test'
+2026-12-18T23:19:01.8316355Z   ...
+2026-12-18T23:19:01.8316885Z # Subtest: a changed game changes the advice (the page expression is not a constant)
+2026-12-18T23:19:01.8317879Z ok 271 - a changed game changes the advice (the page expression is not a constant)
+2026-12-18T23:19:01.8318326Z   ---
+2026-12-18T23:19:01.8318577Z   duration_ms: 3376.070448
+2026-12-18T23:19:01.8319163Z   type: 'test'
+2026-12-18T23:19:01.8319432Z   ...
+2026-12-18T23:19:01.8320321Z # Subtest: offices: age, term limit and residency are CLOSED; an election that is not open is WAIT; a missing fee is WORK; far rungs are FAR; legal and open is READY
+2026-12-18T23:19:01.8321808Z ok 272 - offices: age, term limit and residency are CLOSED; an election that is not open is WAIT; a missing fee is WORK; far rungs are FAR; legal and open is READY
+2026-12-18T23:19:01.8322629Z   ---
+2026-12-18T23:19:01.8322956Z   duration_ms: 2.753304
+2026-12-18T23:19:01.8323255Z   type: 'test'
+2026-12-18T23:19:01.8323523Z   ...
+2026-12-18T23:19:01.8324147Z # Subtest: vet refuses every blocked office with the game's own reason and names what to do instead
+2026-12-18T23:19:01.8325161Z ok 273 - vet refuses every blocked office with the game's own reason and names what to do instead
+2026-12-18T23:19:01.8325765Z   ---
+2026-12-18T23:19:01.8326044Z   duration_ms: 1.043352
+2026-12-18T23:19:01.8326368Z   type: 'test'
+2026-12-18T23:19:01.8326646Z   ...
+2026-12-18T23:19:01.8327257Z # Subtest: the advisor offers an eligible switch from automatic reelection before nomination only
+2026-12-18T23:19:01.8328251Z ok 274 - the advisor offers an eligible switch from automatic reelection before nomination only
+2026-12-18T23:19:01.8329036Z   ---
+2026-12-18T23:19:01.8329317Z   duration_ms: 0.750831
+2026-12-18T23:19:01.8329626Z   type: 'test'
+2026-12-18T23:19:01.8329905Z   ...
+2026-12-18T23:19:01.8330923Z # Subtest: promise discipline: pledges to constituents and groups and unkeepable vote promises are named and avoided; locked options never recommended
+2026-12-18T23:19:01.8332294Z ok 275 - promise discipline: pledges to constituents and groups and unkeepable vote promises are named and avoided; locked options never recommended
+2026-12-18T23:19:01.8333085Z   ---
+2026-12-18T23:19:01.8333385Z   duration_ms: 0.654602
+2026-12-18T23:19:01.8333729Z   type: 'test'
+2026-12-18T23:19:01.8334024Z   ...
+2026-12-18T23:19:01.8334713Z # Subtest: ineffective repeats are flagged after two unchanged tries and cleared by a change
+2026-12-18T23:19:01.8335721Z ok 276 - ineffective repeats are flagged after two unchanged tries and cleared by a change
+2026-12-18T23:19:01.8336294Z   ---
+2026-12-18T23:19:01.8336614Z   duration_ms: 0.768853
+2026-12-18T23:19:01.8336960Z   type: 'test'
+2026-12-18T23:19:01.8337271Z   ...
+2026-12-18T23:19:01.8338654Z # Subtest: agreement with the game, approvals: across guided citizen careers the advisor never approves a declaration the game refuses, and it does approve some
+2026-12-18T23:19:01.8340802Z ok 277 - agreement with the game, approvals: across guided citizen careers the advisor never approves a declaration the game refuses, and it does approve some
+2026-12-18T23:19:01.8341782Z   ---
+2026-12-18T23:19:01.8342120Z   duration_ms: 61319.567818
+2026-12-18T23:19:01.8342508Z   type: 'test'
+2026-12-18T23:19:01.8342825Z   ...
+2026-12-18T23:19:01.8343814Z # Subtest: agreement with the game, closed offices: a 22-year-old's closed offices are refused by the game, and the advisor does report some
+2026-12-18T23:19:01.8345271Z ok 278 - agreement with the game, closed offices: a 22-year-old's closed offices are refused by the game, and the advisor does report some
+2026-12-18T23:19:01.8346123Z   ---
+2026-12-18T23:19:01.8346437Z   duration_ms: 2204.348559
+2026-12-18T23:19:01.8346801Z   type: 'test'
+2026-12-18T23:19:01.8347116Z   ...
+2026-12-18T23:19:01.8348139Z # Subtest: vet refuses a new race after this year's filing deadline, as the game does; a sitting member's own seat is exempt (found by the batch 027 read of qa-advisor.test.js)
+2026-12-18T23:19:01.8349485Z ok 279 - vet refuses a new race after this year's filing deadline, as the game does; a sitting member's own seat is exempt (found by the batch 027 read of qa-advisor.test.js)
+2026-12-18T23:19:01.8350241Z   ---
+2026-12-18T23:19:01.8350463Z   duration_ms: 1.049263
+2026-12-18T23:19:01.8350705Z   type: 'test'
+2026-12-18T23:19:01.8350918Z   ...
+2026-12-18T23:19:01.8351370Z # Subtest: render stays short enough for a vision prompt and mentions closed offices and the route
+2026-12-18T23:19:01.8352076Z ok 280 - render stays short enough for a vision prompt and mentions closed offices and the route
+2026-12-18T23:19:01.8352490Z   ---
+2026-12-18T23:19:01.8352701Z   duration_ms: 4030.13383
+2026-12-18T23:19:01.8352941Z   type: 'test'
+2026-12-18T23:19:01.8353152Z   ...
+2026-12-18T23:19:01.8353657Z # Subtest: the prompt states a repeated caution once and leaves out requirements already shown with their control
+2026-12-18T23:19:01.8354412Z ok 281 - the prompt states a repeated caution once and leaves out requirements already shown with their control
+2026-12-18T23:19:01.8354865Z   ---
+2026-12-18T23:19:01.8355069Z   duration_ms: 0.576728
+2026-12-18T23:19:01.8355300Z   type: 'test'
+2026-12-18T23:19:01.8355512Z   ...
+2026-12-18T23:19:01.8356080Z # Subtest: a private citizen gets the weakest requirement, the control that works on it, the filing window and an engaging story choice
+2026-12-18T23:19:01.8356948Z ok 282 - a private citizen gets the weakest requirement, the control that works on it, the filing window and an engaging story choice
+2026-12-18T23:19:01.8357522Z   ---
+2026-12-18T23:19:01.8357751Z   duration_ms: 1352.993963
+2026-12-18T23:19:01.8358009Z   type: 'test'
+2026-12-18T23:19:01.8358229Z   ...
+2026-12-18T23:19:01.8358952Z # Subtest: a viable but unfinished run may be declared with a warning, a long shot may not; nothing is a lock but the law
+2026-12-18T23:19:01.8359798Z ok 283 - a viable but unfinished run may be declared with a warning, a long shot may not; nothing is a lock but the law
+2026-12-18T23:19:01.8360282Z   ---
+2026-12-18T23:19:01.8360512Z   duration_ms: 0.268024
+2026-12-18T23:19:01.8360763Z   type: 'test'
+2026-12-18T23:19:01.8360983Z   ...
+2026-12-18T23:19:01.8361518Z # Subtest: following the recommendations is actionable: a citizen reaches a seat and one who only advances does not
+2026-12-18T23:19:01.8362310Z ok 284 - following the recommendations is actionable: a citizen reaches a seat and one who only advances does not
+2026-12-18T23:19:01.8362781Z   ---
+2026-12-18T23:19:01.8363008Z   duration_ms: 11320.441282
+2026-12-18T23:19:01.8363274Z   type: 'test'
+2026-12-18T23:19:01.8363497Z   ...
+2026-12-18T23:19:01.8363981Z # Subtest: the stored reference careers are current: re-measuring one reproduces its first-office quarter
+2026-12-18T23:19:01.8364722Z ok 285 - the stored reference careers are current: re-measuring one reproduces its first-office quarter
+2026-12-18T23:19:01.8365163Z   ---
+2026-12-18T23:19:01.8365532Z   duration_ms: 1688.783439
+2026-12-18T23:19:01.8365791Z   type: 'test'
+2026-12-18T23:19:01.8366023Z   ...
+2026-12-18T23:19:01.8366589Z # Subtest: scorecard separates autonomous decisions, scripted assistance, outcome, interface coverage and visual defects
+2026-12-18T23:19:01.8367451Z ok 286 - scorecard separates autonomous decisions, scripted assistance, outcome, interface coverage and visual defects
+2026-12-18T23:19:01.8367985Z   ---
+2026-12-18T23:19:01.8368189Z   duration_ms: 1.048922
+2026-12-18T23:19:01.8368413Z   type: 'test'
+2026-12-18T23:19:01.8368611Z   ...
+2026-12-18T23:19:01.8369253Z # Subtest: recommendations map onto the controls a browser observer lists, skipping covered and stale ones
+2026-12-18T23:19:01.8369975Z ok 287 - recommendations map onto the controls a browser observer lists, skipping covered and stale ones
+2026-12-18T23:19:01.8370409Z   ---
+2026-12-18T23:19:01.8370616Z   duration_ms: 1.109929
+2026-12-18T23:19:01.8370846Z   type: 'test'
+2026-12-18T23:19:01.8371102Z   ...
+2026-12-18T23:19:01.8371575Z # Subtest: QA values are data, not code; binding is cleaned on success and failure
+2026-12-18T23:19:01.8372121Z ok 288 - QA values are data, not code; binding is cleaned on success and failure
+2026-12-18T23:19:01.8372475Z   ---
+2026-12-18T23:19:01.8372790Z   duration_ms: 60.77185
+2026-12-18T23:19:01.8373018Z   type: 'test'
+2026-12-18T23:19:01.8373224Z   ...
+2026-12-18T23:20:56.9143199Z # Subtest: diagnostic ct.bench fires on: a Supreme Court with eight seats
+2026-12-18T23:20:56.9147874Z ok 289 - diagnostic ct.bench fires on: a Supreme Court with eight seats
+2026-12-18T23:20:56.9149054Z   ---
+2026-12-18T23:20:56.9149944Z   duration_ms: 3241.061734
+2026-12-18T23:20:56.9150479Z   type: 'test'
+2026-12-18T23:20:56.9150920Z   ...
+2026-12-18T23:20:56.9151608Z # Subtest: diagnostic ct.bench fires on: a justice who sits on two benches
+2026-12-18T23:20:56.9152552Z ok 290 - diagnostic ct.bench fires on: a justice who sits on two benches
+2026-12-18T23:20:56.9153201Z   ---
+2026-12-18T23:20:56.9153669Z   duration_ms: 252.545727
+2026-12-18T23:20:56.9154170Z   type: 'test'
+2026-12-18T23:20:56.9154588Z   ...
+2026-12-18T23:20:56.9155312Z # Subtest: diagnostic ct.bench fires on: a vacant seat with no vacancy recorded
+2026-12-18T23:20:56.9156323Z ok 291 - diagnostic ct.bench fires on: a vacant seat with no vacancy recorded
+2026-12-18T23:20:56.9157075Z   ---
+2026-12-18T23:20:56.9157514Z   duration_ms: 213.549228
+2026-12-18T23:20:56.9158016Z   type: 'test'
+2026-12-18T23:20:56.9158465Z   ...
+2026-12-18T23:20:56.9159878Z # Subtest: diagnostic ct.bench fires on: a justice who is also a legislator
+2026-12-18T23:20:56.9160891Z ok 292 - diagnostic ct.bench fires on: a justice who is also a legislator
+2026-12-18T23:20:56.9161578Z   ---
+2026-12-18T23:20:56.9162016Z   duration_ms: 196.428193
+2026-12-18T23:20:56.9162486Z   type: 'test'
+2026-12-18T23:20:56.9162871Z   ...
+2026-12-18T23:20:56.9163576Z # Subtest: diagnostic ct.cases fires on: an open case that cites a law that was never enacted
+2026-12-18T23:20:56.9164824Z ok 293 - diagnostic ct.cases fires on: an open case that cites a law that was never enacted
+2026-12-18T23:20:56.9165586Z   ---
+2026-12-18T23:20:56.9166010Z   duration_ms: 182.979553
+2026-12-18T23:20:56.9166497Z   type: 'test'
+2026-12-18T23:20:56.9166919Z   ...
+2026-12-18T23:20:56.9167631Z # Subtest: diagnostic ct.cases fires on: a case with an invalid status
+2026-12-18T23:20:56.9168556Z ok 294 - diagnostic ct.cases fires on: a case with an invalid status
+2026-12-18T23:20:56.9169454Z   ---
+2026-12-18T23:20:56.9169903Z   duration_ms: 218.011019
+2026-12-18T23:20:56.9170391Z   type: 'test'
+2026-12-18T23:20:56.9170815Z   ...
+2026-12-18T23:20:56.9171474Z # Subtest: diagnostic en.grid fires on: a negative generation value
+2026-12-18T23:20:56.9172529Z ok 295 - diagnostic en.grid fires on: a negative generation value
+2026-12-18T23:20:56.9173136Z   ---
+2026-12-18T23:20:56.9173543Z   duration_ms: 218.144467
+2026-12-18T23:20:56.9174053Z   type: 'test'
+2026-12-18T23:20:56.9174501Z   ...
+2026-12-18T23:20:56.9175569Z # Subtest: diagnostic en.grid fires on: a plant that has spent far more than its cost
+2026-12-18T23:20:56.9176683Z ok 296 - diagnostic en.grid fires on: a plant that has spent far more than its cost
+2026-12-18T23:20:56.9177401Z   ---
+2026-12-18T23:20:56.9177851Z   duration_ms: 270.34602
+2026-12-18T23:20:56.9178356Z   type: 'test'
+2026-12-18T23:20:56.9178734Z   ...
+2026-12-18T23:20:56.9179489Z # Subtest: diagnostic en.grid fires on: NaN national emissions
+2026-12-18T23:20:56.9180207Z ok 297 - diagnostic en.grid fires on: NaN national emissions
+2026-12-18T23:20:56.9180795Z   ---
+2026-12-18T23:20:56.9181162Z   duration_ms: 215.429414
+2026-12-18T23:20:56.9181599Z   type: 'test'
+2026-12-18T23:20:56.9181982Z   ...
+2026-12-18T23:20:56.9182532Z # Subtest: diagnostic jus.state fires on: a clearance rate of 140%
+2026-12-18T23:20:56.9183766Z ok 298 - diagnostic jus.state fires on: a clearance rate of 140%
+2026-12-18T23:20:56.9184320Z   ---
+2026-12-18T23:20:56.9184726Z   duration_ms: 251.089331
+2026-12-18T23:20:56.9185217Z   type: 'test'
+2026-12-18T23:20:56.9185641Z   ...
+2026-12-18T23:20:56.9186270Z # Subtest: diagnostic jus.state fires on: negative inmates
+2026-12-18T23:20:56.9187068Z ok 299 - diagnostic jus.state fires on: negative inmates
+2026-12-18T23:20:56.9187656Z   ---
+2026-12-18T23:20:56.9188485Z   duration_ms: 216.33704
+2026-12-18T23:20:56.9189216Z   type: 'test'
+2026-12-18T23:20:56.9189668Z   ...
+2026-12-18T23:20:56.9190470Z # Subtest: diagnostic for.state fires on: tension of 140
+2026-12-18T23:20:56.9191265Z ok 300 - diagnostic for.state fires on: tension of 140
+2026-12-18T23:20:56.9191803Z   ---
+2026-12-18T23:20:56.9192237Z   duration_ms: 232.389866
+2026-12-18T23:20:56.9192699Z   type: 'test'
+2026-12-18T23:20:56.9193123Z   ...
+2026-12-18T23:20:56.9193988Z # Subtest: diagnostic disp.stale: quiet on a healthy game, and reports a promise of a past election year
+2026-12-18T23:20:56.9195272Z ok 301 - diagnostic disp.stale: quiet on a healthy game, and reports a promise of a past election year
+2026-12-18T23:20:56.9196062Z   ---
+2026-12-18T23:20:56.9196464Z   duration_ms: 737.832213
+2026-12-18T23:20:56.9196927Z   type: 'test'
+2026-12-18T23:20:56.9197360Z   ...
+2026-12-18T23:20:56.9198044Z # Subtest: diagnostic eco.finite fires on: NaN unemployment in a state
+2026-12-18T23:20:56.9199214Z ok 302 - diagnostic eco.finite fires on: NaN unemployment in a state
+2026-12-18T23:20:56.9199926Z   ---
+2026-12-18T23:20:56.9200375Z   duration_ms: 216.02434
+2026-12-18T23:20:56.9200866Z   type: 'test'
+2026-12-18T23:20:56.9201296Z   ...
+2026-12-18T23:20:56.9202002Z # Subtest: diagnostic eco.finite fires on: Infinity in the federal ledger
+2026-12-18T23:20:56.9202943Z ok 303 - diagnostic eco.finite fires on: Infinity in the federal ledger
+2026-12-18T23:20:56.9203609Z   ---
+2026-12-18T23:20:56.9204055Z   duration_ms: 199.360134
+2026-12-18T23:20:56.9204513Z   type: 'test'
+2026-12-18T23:20:56.9204924Z   ...
+2026-12-18T23:20:56.9205547Z # Subtest: diagnostic eco.ranges fires on: unemployment of 80%
+2026-12-18T23:20:56.9206523Z ok 304 - diagnostic eco.ranges fires on: unemployment of 80%
+2026-12-18T23:20:56.9207140Z   ---
+2026-12-18T23:20:56.9207569Z   duration_ms: 201.070209
+2026-12-18T23:20:56.9208030Z   type: 'test'
+2026-12-18T23:20:56.9208421Z   ...
+2026-12-18T23:20:56.9209151Z # Subtest: diagnostic eco.ranges fires on: negative population
+2026-12-18T23:20:56.9210005Z ok 305 - diagnostic eco.ranges fires on: negative population
+2026-12-18T23:20:56.9210533Z   ---
+2026-12-18T23:20:56.9210933Z   duration_ms: 192.285201
+2026-12-18T23:20:56.9211407Z   type: 'test'
+2026-12-18T23:20:56.9211794Z   ...
+2026-12-18T23:20:56.9212433Z # Subtest: diagnostic fed.ledger fires on: federal revenue total off by 100
+2026-12-18T23:20:56.9213277Z ok 306 - diagnostic fed.ledger fires on: federal revenue total off by 100
+2026-12-18T23:20:56.9213880Z   ---
+2026-12-18T23:20:56.9214274Z   duration_ms: 194.029901
+2026-12-18T23:20:56.9214731Z   type: 'test'
+2026-12-18T23:20:56.9215150Z   ...
+2026-12-18T23:20:56.9216005Z # Subtest: diagnostic fed.ledger fires on: federal outlay total off
+2026-12-18T23:20:56.9216833Z ok 307 - diagnostic fed.ledger fires on: federal outlay total off
+2026-12-18T23:20:56.9217429Z   ---
+2026-12-18T23:20:56.9217848Z   duration_ms: 225.128253
+2026-12-18T23:20:56.9218311Z   type: 'test'
+2026-12-18T23:20:56.9218714Z   ...
+2026-12-18T23:20:56.9219551Z # Subtest: diagnostic fed.ledger fires on: negative federal debt
+2026-12-18T23:20:56.9220442Z ok 308 - diagnostic fed.ledger fires on: negative federal debt
+2026-12-18T23:20:56.9221068Z   ---
+2026-12-18T23:20:56.9221462Z   duration_ms: 193.563459
+2026-12-18T23:20:56.9221860Z   type: 'test'
+2026-12-18T23:20:56.9222243Z   ...
+2026-12-18T23:20:56.9222977Z # Subtest: diagnostic fed.debt-bounded fires on: debt at 300% of GDP
+2026-12-18T23:20:56.9223948Z ok 309 - diagnostic fed.debt-bounded fires on: debt at 300% of GDP
+2026-12-18T23:20:56.9224636Z   ---
+2026-12-18T23:20:56.9225088Z   duration_ms: 194.208974
+2026-12-18T23:20:56.9225593Z   type: 'test'
+2026-12-18T23:20:56.9226041Z   ...
+2026-12-18T23:20:56.9230062Z # Subtest: diagnostic eco.sectors fires on: sector shares that do not sum to one
+2026-12-18T23:20:56.9231417Z ok 310 - diagnostic eco.sectors fires on: sector shares that do not sum to one
+2026-12-18T23:20:56.9232213Z   ---
+2026-12-18T23:20:56.9232663Z   duration_ms: 239.30408
+2026-12-18T23:20:56.9233362Z   type: 'test'
+2026-12-18T23:20:56.9233822Z   ...
+2026-12-18T23:20:56.9234608Z # Subtest: diagnostic elec.apportion fires on: an extra House seat in apportionment
+2026-12-18T23:20:56.9235637Z ok 311 - diagnostic elec.apportion fires on: an extra House seat in apportionment
+2026-12-18T23:20:56.9236347Z   ---
+2026-12-18T23:20:56.9236798Z   duration_ms: 217.996182
+2026-12-18T23:20:56.9237289Z   type: 'test'
+2026-12-18T23:20:56.9237721Z   ...
+2026-12-18T23:20:56.9238601Z # Subtest: diagnostic elec.apportion fires on: electoral votes that disagree with seats
+2026-12-18T23:20:56.9239928Z ok 312 - diagnostic elec.apportion fires on: electoral votes that disagree with seats
+2026-12-18T23:20:56.9240688Z   ---
+2026-12-18T23:20:56.9241134Z   duration_ms: 265.289701
+2026-12-18T23:20:56.9241612Z   type: 'test'
+2026-12-18T23:20:56.9242031Z   ...
+2026-12-18T23:20:56.9242738Z # Subtest: diagnostic elec.chambers fires on: a missing U.S. House member
+2026-12-18T23:20:56.9243706Z ok 313 - diagnostic elec.chambers fires on: a missing U.S. House member
+2026-12-18T23:20:56.9244390Z   ---
+2026-12-18T23:20:56.9244817Z   duration_ms: 225.662337
+2026-12-18T23:20:56.9245302Z   type: 'test'
+2026-12-18T23:20:56.9245728Z   ...
+2026-12-18T23:20:56.9246452Z # Subtest: diagnostic elec.chambers fires on: a senator removed from a state
+2026-12-18T23:20:56.9247431Z ok 314 - diagnostic elec.chambers fires on: a senator removed from a state
+2026-12-18T23:20:56.9248107Z   ---
+2026-12-18T23:20:56.9248532Z   duration_ms: 243.890806
+2026-12-18T23:20:56.9249177Z   type: 'test'
+2026-12-18T23:20:56.9249619Z   ...
+2026-12-18T23:20:56.9250455Z # Subtest: diagnostic elec.chambers fires on: two members in one state district
+2026-12-18T23:20:56.9251775Z ok 315 - diagnostic elec.chambers fires on: two members in one state district
+2026-12-18T23:20:56.9252382Z   ---
+2026-12-18T23:20:56.9252890Z   duration_ms: 203.370668
+2026-12-18T23:20:56.9253322Z   type: 'test'
+2026-12-18T23:20:56.9253698Z   ...
+2026-12-18T23:20:56.9254518Z # Subtest: diagnostic elec.leaders fires on: a leadership table that disagrees with the members
+2026-12-18T23:20:56.9255781Z ok 316 - diagnostic elec.leaders fires on: a leadership table that disagrees with the members
+2026-12-18T23:20:56.9256581Z   ---
+2026-12-18T23:20:56.9257011Z   duration_ms: 221.841657
+2026-12-18T23:20:56.9257490Z   type: 'test'
+2026-12-18T23:20:56.9257898Z   ...
+2026-12-18T23:20:56.9258637Z # Subtest: diagnostic elec.leaders fires on: a majority leader who left the chamber
+2026-12-18T23:20:56.9259789Z ok 317 - diagnostic elec.leaders fires on: a majority leader who left the chamber
+2026-12-18T23:20:56.9260476Z   ---
+2026-12-18T23:20:56.9260894Z   duration_ms: 170.30565
+2026-12-18T23:20:56.9261369Z   type: 'test'
+2026-12-18T23:20:56.9261980Z   ...
+2026-12-18T23:20:56.9262966Z # Subtest: diagnostic elec.night: quiet on a consistent night, fires on 540 electoral votes, wrong winner and bad shares
+2026-12-18T23:20:56.9270678Z ok 318 - diagnostic elec.night: quiet on a consistent night, fires on 540 electoral votes, wrong winner and bad shares
+2026-12-18T23:20:56.9271516Z   ---
+2026-12-18T23:20:56.9277980Z   duration_ms: 180.910289
+2026-12-18T23:20:56.9278459Z   type: 'test'
+2026-12-18T23:20:56.9279304Z   ...
+2026-12-18T23:20:56.9279838Z # Subtest: diagnostic pos.unique fires on: one person in two chambers
+2026-12-18T23:20:56.9280579Z ok 319 - diagnostic pos.unique fires on: one person in two chambers
+2026-12-18T23:20:56.9281066Z   ---
+2026-12-18T23:20:56.9281357Z   duration_ms: 171.410091
+2026-12-18T23:20:56.9281671Z   type: 'test'
+2026-12-18T23:20:56.9281971Z   ...
+2026-12-18T23:20:56.9282489Z # Subtest: diagnostic pos.unique fires on: a legislator who is also governor
+2026-12-18T23:20:56.9283247Z ok 320 - diagnostic pos.unique fires on: a legislator who is also governor
+2026-12-18T23:20:56.9283761Z   ---
+2026-12-18T23:20:56.9284053Z   duration_ms: 188.989079
+2026-12-18T23:20:56.9284388Z   type: 'test'
+2026-12-18T23:20:56.9284683Z   ...
+2026-12-18T23:20:56.9285254Z # Subtest: diagnostic pos.pool fires on: a defeated member still holding a seat
+2026-12-18T23:20:56.9286331Z ok 321 - diagnostic pos.pool fires on: a defeated member still holding a seat
+2026-12-18T23:20:56.9286827Z   ---
+2026-12-18T23:20:56.9287111Z   duration_ms: 236.459947
+2026-12-18T23:20:56.9287440Z   type: 'test'
+2026-12-18T23:20:56.9287746Z   ...
+2026-12-18T23:20:56.9288312Z # Subtest: diagnostic pos.pool fires on: a stale 'President' flag in the pool
+2026-12-18T23:20:56.9289342Z ok 322 - diagnostic pos.pool fires on: a stale 'President' flag in the pool
+2026-12-18T23:20:56.9289916Z   ---
+2026-12-18T23:20:56.9290230Z   duration_ms: 215.72756
+2026-12-18T23:20:56.9290590Z   type: 'test'
+2026-12-18T23:20:56.9290903Z   ...
+2026-12-18T23:20:56.9291655Z # Subtest: diagnostic pos.player-seat fires on: a player claiming a Senate seat while in the House
+2026-12-18T23:20:56.9292744Z ok 323 - diagnostic pos.player-seat fires on: a player claiming a Senate seat while in the House
+2026-12-18T23:20:56.9293422Z   ---
+2026-12-18T23:20:56.9293741Z   duration_ms: 207.934783
+2026-12-18T23:20:56.9294093Z   type: 'test'
+2026-12-18T23:20:56.9294416Z   ...
+2026-12-18T23:20:56.9295058Z # Subtest: diagnostic pos.eligible fires on: a president elected three times
+2026-12-18T23:20:56.9295908Z ok 324 - diagnostic pos.eligible fires on: a president elected three times
+2026-12-18T23:20:56.9296433Z   ---
+2026-12-18T23:20:56.9296731Z   duration_ms: 174.836504
+2026-12-18T23:20:56.9297095Z   type: 'test'
+2026-12-18T23:20:56.9297411Z   ...
+2026-12-18T23:20:56.9298104Z # Subtest: diagnostic pos.eligible fires on: a story-engine governor in a third consecutive term
+2026-12-18T23:20:56.9300210Z ok 325 - diagnostic pos.eligible fires on: a story-engine governor in a third consecutive term
+2026-12-18T23:20:56.9300888Z   ---
+2026-12-18T23:20:56.9301204Z   duration_ms: 174.556455
+2026-12-18T23:20:56.9301566Z   type: 'test'
+2026-12-18T23:20:56.9301880Z   ...
+2026-12-18T23:20:56.9302396Z # Subtest: diagnostic pos.eligible fires on: a member with party X
+2026-12-18T23:20:56.9303111Z ok 326 - diagnostic pos.eligible fires on: a member with party X
+2026-12-18T23:20:56.9303608Z   ---
+2026-12-18T23:20:56.9303920Z   duration_ms: 279.578162
+2026-12-18T23:20:56.9304270Z   type: 'test'
+2026-12-18T23:20:56.9304594Z   ...
+2026-12-18T23:20:56.9305254Z # Subtest: diagnostic auth.bill-level fires on: a federal bill filed in a state chamber
+2026-12-18T23:20:56.9306273Z ok 327 - diagnostic auth.bill-level fires on: a federal bill filed in a state chamber
+2026-12-18T23:20:56.9306884Z   ---
+2026-12-18T23:20:56.9307197Z   duration_ms: 269.726289
+2026-12-18T23:20:56.9307557Z   type: 'test'
+2026-12-18T23:20:56.9307874Z   ...
+2026-12-18T23:20:56.9308451Z # Subtest: diagnostic auth.bill-level fires on: a state bill with a tariff
+2026-12-18T23:20:56.9317534Z ok 328 - diagnostic auth.bill-level fires on: a state bill with a tariff
+2026-12-18T23:20:56.9318110Z   ---
+2026-12-18T23:20:56.9318427Z   duration_ms: 222.323007
+2026-12-18T23:20:56.9318982Z   type: 'test'
+2026-12-18T23:20:56.9319315Z   ...
+2026-12-18T23:20:56.9319905Z # Subtest: diagnostic auth.laws fires on: a [Federal] law not flagged federal
+2026-12-18T23:20:56.9320753Z ok 329 - diagnostic auth.laws fires on: a [Federal] law not flagged federal
+2026-12-18T23:20:56.9321308Z   ---
+2026-12-18T23:20:56.9321620Z   duration_ms: 199.534374
+2026-12-18T23:20:56.9321949Z   type: 'test'
+2026-12-18T23:20:56.9322251Z   ...
+2026-12-18T23:20:56.9322786Z # Subtest: diagnostic auth.laws fires on: a state law that sets immigration
+2026-12-18T23:20:56.9323620Z ok 330 - diagnostic auth.laws fires on: a state law that sets immigration
+2026-12-18T23:20:56.9324160Z   ---
+2026-12-18T23:20:56.9324480Z   duration_ms: 209.659442
+2026-12-18T23:20:56.9324837Z   type: 'test'
+2026-12-18T23:20:56.9325158Z   ...
+2026-12-18T23:20:56.9325778Z # Subtest: diagnostic auth.exec fires on: an agency whose head does not exist
+2026-12-18T23:20:56.9326642Z ok 331 - diagnostic auth.exec fires on: an agency whose head does not exist
+2026-12-18T23:20:56.9327215Z   ---
+2026-12-18T23:20:56.9328237Z   duration_ms: 180.6918
+2026-12-18T23:20:56.9328608Z   type: 'test'
+2026-12-18T23:20:56.9329108Z   ...
+2026-12-18T23:20:56.9329703Z # Subtest: diagnostic leg.bill-state fires on: a bill in an impossible stage
+2026-12-18T23:20:56.9330558Z ok 332 - diagnostic leg.bill-state fires on: a bill in an impossible stage
+2026-12-18T23:20:56.9331128Z   ---
+2026-12-18T23:20:56.9331438Z   duration_ms: 199.010191
+2026-12-18T23:20:56.9331799Z   type: 'test'
+2026-12-18T23:20:56.9332119Z   ...
+2026-12-18T23:20:56.9332710Z # Subtest: diagnostic leg.bill-state fires on: a bill whose sponsor vanished
+2026-12-18T23:20:56.9333588Z ok 333 - diagnostic leg.bill-state fires on: a bill whose sponsor vanished
+2026-12-18T23:20:56.9334145Z   ---
+2026-12-18T23:20:56.9334470Z   duration_ms: 194.151832
+2026-12-18T23:20:56.9334821Z   type: 'test'
+2026-12-18T23:20:56.9335140Z   ...
+2026-12-18T23:20:56.9335752Z # Subtest: diagnostic leg.bill-state fires on: a committee with no chair who exists
+2026-12-18T23:20:56.9336671Z ok 334 - diagnostic leg.bill-state fires on: a committee with no chair who exists
+2026-12-18T23:20:56.9337271Z   ---
+2026-12-18T23:20:56.9337591Z   duration_ms: 242.231834
+2026-12-18T23:20:56.9337950Z   type: 'test'
+2026-12-18T23:20:56.9338267Z   ...
+2026-12-18T23:20:56.9339573Z # Subtest: diagnostic leg.duplicate-bills: is quiet in a healthy game and fires on an injected duplicate
+2026-12-18T23:20:56.9340582Z ok 335 - diagnostic leg.duplicate-bills: is quiet in a healthy game and fires on an injected duplicate
+2026-12-18T23:20:56.9341189Z   ---
+2026-12-18T23:20:56.9341514Z   duration_ms: 233.567013
+2026-12-18T23:20:56.9341852Z   type: 'test'
+2026-12-18T23:20:56.9342140Z   ...
+2026-12-18T23:20:56.9342893Z # Subtest: diagnostic leg.duplicate-bills also reports bills that differ by under 1% in an amount (QA-9720bf)
+2026-12-18T23:20:56.9344120Z ok 336 - diagnostic leg.duplicate-bills also reports bills that differ by under 1% in an amount (QA-9720bf)
+2026-12-18T23:20:56.9344889Z   ---
+2026-12-18T23:20:56.9345215Z   duration_ms: 256.201878
+2026-12-18T23:20:56.9345574Z   type: 'test'
+2026-12-18T23:20:56.9345905Z   ...
+2026-12-18T23:20:56.9346721Z # Subtest: diagnostic leg.credit fires on: an enacted player bill missing from the player's record
+2026-12-18T23:20:56.9347867Z ok 337 - diagnostic leg.credit fires on: an enacted player bill missing from the player's record
+2026-12-18T23:20:56.9348563Z   ---
+2026-12-18T23:20:56.9349328Z   duration_ms: 232.106979
+2026-12-18T23:20:56.9349706Z   type: 'test'
+2026-12-18T23:20:56.9350105Z   ...
+2026-12-18T23:20:56.9350860Z # Subtest: diagnostic leg.credit fires on: an executive-requested law counted as the player's own
+2026-12-18T23:20:56.9351887Z ok 338 - diagnostic leg.credit fires on: an executive-requested law counted as the player's own
+2026-12-18T23:20:56.9353098Z   ---
+2026-12-18T23:20:56.9353428Z   duration_ms: 212.52782
+2026-12-18T23:20:56.9353785Z   type: 'test'
+2026-12-18T23:20:56.9354094Z   ...
+2026-12-18T23:20:56.9354643Z # Subtest: save size is judged on what the browser stores (packed), not on the plain JSON
+2026-12-18T23:20:56.9355452Z ok 339 - save size is judged on what the browser stores (packed), not on the plain JSON
+2026-12-18T23:20:56.9356084Z   ---
+2026-12-18T23:20:56.9356424Z   duration_ms: 16386.434856
+2026-12-18T23:20:56.9356809Z   type: 'test'
+2026-12-18T23:20:56.9357168Z   ...
+2026-12-18T23:20:56.9358050Z # Subtest: an executive-requested law recorded as an administration achievement (ex flag) is not a credit defect
+2026-12-18T23:20:56.9359414Z ok 340 - an executive-requested law recorded as an administration achievement (ex flag) is not a credit defect
+2026-12-18T23:20:56.9360071Z   ---
+2026-12-18T23:20:56.9360374Z   duration_ms: 229.928257
+2026-12-18T23:20:56.9360711Z   type: 'test'
+2026-12-18T23:20:56.9361002Z   ...
+2026-12-18T23:20:56.9361914Z # Subtest: the player's own earlier law, already in the archive, with the same title as a later executive request is not a credit defect
+2026-12-18T23:20:56.9363335Z ok 341 - the player's own earlier law, already in the archive, with the same title as a later executive request is not a credit defect
+2026-12-18T23:20:56.9364358Z   ---
+2026-12-18T23:20:56.9364668Z   duration_ms: 163.99468
+2026-12-18T23:20:56.9365031Z   type: 'test'
+2026-12-18T23:20:56.9365328Z   ...
+2026-12-18T23:20:56.9365985Z # Subtest: diagnostic leg.credit fires on: one enacted bill credited twice to the player
+2026-12-18T23:20:56.9366961Z ok 342 - diagnostic leg.credit fires on: one enacted bill credited twice to the player
+2026-12-18T23:20:56.9367593Z   ---
+2026-12-18T23:20:56.9367876Z   duration_ms: 198.467415
+2026-12-18T23:20:56.9368230Z   type: 'test'
+2026-12-18T23:20:56.9368505Z   ...
+2026-12-18T23:20:56.9369408Z # Subtest: two different enacted bills with one title in the same quarter are two credits, not double credit
+2026-12-18T23:20:56.9370569Z ok 343 - two different enacted bills with one title in the same quarter are two credits, not double credit
+2026-12-18T23:20:56.9371278Z   ---
+2026-12-18T23:20:56.9371578Z   duration_ms: 160.062615
+2026-12-18T23:20:56.9371946Z   type: 'test'
+2026-12-18T23:20:56.9372229Z   ...
+2026-12-18T23:20:56.9372935Z # Subtest: diagnostic mem.premature fires on: a project opening remembered when no project opened
+2026-12-18T23:20:56.9373997Z ok 344 - diagnostic mem.premature fires on: a project opening remembered when no project opened
+2026-12-18T23:20:56.9374654Z   ---
+2026-12-18T23:20:56.9374968Z   duration_ms: 223.992482
+2026-12-18T23:20:56.9375329Z   type: 'test'
+2026-12-18T23:20:56.9375635Z   ...
+2026-12-18T23:20:56.9376227Z # Subtest: diagnostic leg.rollcall fires on: a passed bill whose recorded vote lost
+2026-12-18T23:20:56.9377059Z ok 345 - diagnostic leg.rollcall fires on: a passed bill whose recorded vote lost
+2026-12-18T23:20:56.9377584Z   ---
+2026-12-18T23:20:56.9377967Z   duration_ms: 215.386653
+2026-12-18T23:20:56.9378336Z   type: 'test'
+2026-12-18T23:20:56.9378600Z   ...
+2026-12-18T23:20:56.9379466Z # Subtest: diagnostic leg.rollcall fires on: a vote code of 7
+2026-12-18T23:20:56.9380219Z ok 346 - diagnostic leg.rollcall fires on: a vote code of 7
+2026-12-18T23:20:56.9380694Z   ---
+2026-12-18T23:20:56.9380978Z   duration_ms: 232.642467
+2026-12-18T23:20:56.9381297Z   type: 'test'
+2026-12-18T23:20:56.9381560Z   ...
+2026-12-18T23:20:56.9382132Z # Subtest: diagnostic leg.committees fires on: a committee chair outside the chamber
+2026-12-18T23:20:56.9383061Z ok 347 - diagnostic leg.committees fires on: a committee chair outside the chamber
+2026-12-18T23:20:56.9383637Z   ---
+2026-12-18T23:20:56.9383960Z   duration_ms: 312.343128
+2026-12-18T23:20:56.9384259Z   type: 'test'
+2026-12-18T23:20:56.9384547Z   ...
+2026-12-18T23:20:56.9385108Z # Subtest: diagnostic mem.entries fires on: a memory with NaN weight
+2026-12-18T23:20:56.9386143Z ok 348 - diagnostic mem.entries fires on: a memory with NaN weight
+2026-12-18T23:20:56.9386690Z   ---
+2026-12-18T23:20:56.9387010Z   duration_ms: 230.511498
+2026-12-18T23:20:56.9387382Z   type: 'test'
+2026-12-18T23:20:56.9387695Z   ...
+2026-12-18T23:20:56.9388321Z # Subtest: diagnostic mem.entries fires on: a memory dated in the future
+2026-12-18T23:20:56.9389333Z ok 349 - diagnostic mem.entries fires on: a memory dated in the future
+2026-12-18T23:20:56.9389895Z   ---
+2026-12-18T23:20:56.9390216Z   duration_ms: 241.78198
+2026-12-18T23:20:56.9390591Z   type: 'test'
+2026-12-18T23:20:56.9390887Z   ...
+2026-12-18T23:20:56.9391447Z # Subtest: diagnostic mem.entries fires on: a memory without text
+2026-12-18T23:20:56.9392226Z ok 350 - diagnostic mem.entries fires on: a memory without text
+2026-12-18T23:20:56.9392751Z   ---
+2026-12-18T23:20:56.9393067Z   duration_ms: 247.176818
+2026-12-18T23:20:56.9393438Z   type: 'test'
+2026-12-18T23:20:56.9393742Z   ...
+2026-12-18T23:20:56.9394283Z # Subtest: diagnostic mem.entries fires on: a relationship of 500
+2026-12-18T23:20:56.9395088Z ok 351 - diagnostic mem.entries fires on: a relationship of 500
+2026-12-18T23:20:56.9395608Z   ---
+2026-12-18T23:20:56.9395920Z   duration_ms: 252.203244
+2026-12-18T23:20:56.9396288Z   type: 'test'
+2026-12-18T23:20:56.9396624Z   ...
+2026-12-18T23:20:56.9397427Z # Subtest: diagnostic ref.inbox fires on: an open inbox item with no action
+2026-12-18T23:20:56.9398252Z ok 352 - diagnostic ref.inbox fires on: an open inbox item with no action
+2026-12-18T23:20:56.9398956Z   ---
+2026-12-18T23:20:56.9399252Z   duration_ms: 296.417686
+2026-12-18T23:20:56.9399578Z   type: 'test'
+2026-12-18T23:20:56.9399851Z   ...
+2026-12-18T23:20:56.9400450Z # Subtest: diagnostic ref.inbox fires on: an inbox item naming a missing member
+2026-12-18T23:20:56.9401330Z ok 353 - diagnostic ref.inbox fires on: an inbox item naming a missing member
+2026-12-18T23:20:56.9401886Z   ---
+2026-12-18T23:20:56.9402179Z   duration_ms: 224.751168
+2026-12-18T23:20:56.9402541Z   type: 'test'
+2026-12-18T23:20:56.9402839Z   ...
+2026-12-18T23:20:56.9403380Z # Subtest: diagnostic ref.inbox fires on: an inbox item that says NaN
+2026-12-18T23:20:56.9404146Z ok 354 - diagnostic ref.inbox fires on: an inbox item that says NaN
+2026-12-18T23:20:56.9404650Z   ---
+2026-12-18T23:20:56.9404947Z   duration_ms: 231.157814
+2026-12-18T23:20:56.9405305Z   type: 'test'
+2026-12-18T23:20:56.9405609Z   ...
+2026-12-18T23:20:56.9406210Z # Subtest: diagnostic ref.people fires on: a caucus member who does not exist
+2026-12-18T23:20:56.9407084Z ok 355 - diagnostic ref.people fires on: a caucus member who does not exist
+2026-12-18T23:20:56.9407658Z   ---
+2026-12-18T23:20:56.9407969Z   duration_ms: 204.76736
+2026-12-18T23:20:56.9408327Z   type: 'test'
+2026-12-18T23:20:56.9408636Z   ...
+2026-12-18T23:20:56.9409494Z # Subtest: diagnostic poll.sums fires on: a poll whose shares sum to 140
+2026-12-18T23:20:56.9410268Z ok 356 - diagnostic poll.sums fires on: a poll whose shares sum to 140
+2026-12-18T23:20:56.9410791Z   ---
+2026-12-18T23:20:56.9411108Z   duration_ms: 234.494717
+2026-12-18T23:20:56.9411460Z   type: 'test'
+2026-12-18T23:20:56.9411770Z   ...
+2026-12-18T23:20:56.9412387Z # Subtest: diagnostic int.federal-split fires on: a federal revenue line doubled
+2026-12-18T23:20:56.9413276Z ok 357 - diagnostic int.federal-split fires on: a federal revenue line doubled
+2026-12-18T23:20:56.9413862Z   ---
+2026-12-18T23:20:56.9414160Z   duration_ms: 281.568839
+2026-12-18T23:20:56.9414521Z   type: 'test'
+2026-12-18T23:20:56.9414828Z   ...
+2026-12-18T23:20:56.9415547Z # Subtest: diagnostic mem.rel-stale fires on: a stored relationship far from its memories
+2026-12-18T23:20:56.9416536Z ok 358 - diagnostic mem.rel-stale fires on: a stored relationship far from its memories
+2026-12-18T23:20:56.9417157Z   ---
+2026-12-18T23:20:56.9417479Z   duration_ms: 265.598459
+2026-12-18T23:20:56.9417842Z   type: 'test'
+2026-12-18T23:20:56.9418138Z   ...
+2026-12-18T23:20:56.9418980Z # Subtest: diagnostic elec.night-seats fires when a candidate race does not total 100%
+2026-12-18T23:20:56.9420250Z ok 359 - diagnostic elec.night-seats fires when a candidate race does not total 100%
+2026-12-18T23:20:56.9420872Z   ---
+2026-12-18T23:20:56.9421185Z   duration_ms: 205.138095
+2026-12-18T23:20:56.9421546Z   type: 'test'
+2026-12-18T23:20:56.9421855Z   ...
+2026-12-18T23:20:56.9422554Z # Subtest: diagnostic disp.seats fires when the Legislature tab shows a split no chamber has
+2026-12-18T23:20:56.9423561Z ok 360 - diagnostic disp.seats fires when the Legislature tab shows a split no chamber has
+2026-12-18T23:20:56.9424204Z   ---
+2026-12-18T23:20:56.9424514Z   duration_ms: 377.091361
+2026-12-18T23:20:56.9424834Z   type: 'test'
+2026-12-18T23:20:56.9425192Z   ...
+2026-12-18T23:20:56.9425715Z # Subtest: diagnostic int.player fires on: more schedule slots than the maximum
+2026-12-18T23:20:56.9426523Z ok 361 - diagnostic int.player fires on: more schedule slots than the maximum
+2026-12-18T23:20:56.9427006Z   ---
+2026-12-18T23:20:56.9427299Z   duration_ms: 230.397669
+2026-12-18T23:20:56.9427642Z   type: 'test'
+2026-12-18T23:20:56.9427955Z   ...
+2026-12-18T23:20:56.9428485Z # Subtest: diagnostic int.player fires on: non-finite campaign money
+2026-12-18T23:20:56.9429811Z ok 362 - diagnostic int.player fires on: non-finite campaign money
+2026-12-18T23:20:56.9430392Z   ---
+2026-12-18T23:20:56.9430958Z   duration_ms: 249.111279
+2026-12-18T23:20:56.9431377Z   type: 'test'
+2026-12-18T23:20:56.9431784Z   ...
+2026-12-18T23:20:56.9432563Z # Subtest: diagnostic disp.render-pure fires when a screen mutates the game, and is quiet otherwise
+2026-12-18T23:20:56.9433644Z ok 363 - diagnostic disp.render-pure fires when a screen mutates the game, and is quiet otherwise
+2026-12-18T23:20:56.9434231Z   ---
+2026-12-18T23:20:56.9434450Z   duration_ms: 972.231809
+2026-12-18T23:20:56.9434697Z   type: 'test'
+2026-12-18T23:20:56.9434905Z   ...
+2026-12-18T23:20:56.9435292Z # Subtest: diagnostic disp.header fires when the top bar disagrees with the state
+2026-12-18T23:20:56.9435858Z ok 364 - diagnostic disp.header fires when the top bar disagrees with the state
+2026-12-18T23:20:56.9436215Z   ---
+2026-12-18T23:20:56.9436416Z   duration_ms: 242.420938
+2026-12-18T23:20:56.9436655Z   type: 'test'
+2026-12-18T23:20:56.9436856Z   ...
+2026-12-18T23:20:56.9437312Z # Subtest: controlled comeback starts without payroll and still flags injected stale office resources
+2026-12-18T23:20:56.9437995Z ok 365 - controlled comeback starts without payroll and still flags injected stale office resources
+2026-12-18T23:20:56.9438410Z   ---
+2026-12-18T23:20:56.9438614Z   duration_ms: 230.64111
+2026-12-18T23:20:56.9439218Z   type: 'test'
+2026-12-18T23:20:56.9439502Z   ...
+2026-12-18T23:20:56.9439951Z # Subtest: diagnostic disp.tokens fires on undefined text in a screen
+2026-12-18T23:20:56.9440433Z ok 366 - diagnostic disp.tokens fires on undefined text in a screen
+2026-12-18T23:20:56.9440755Z   ---
+2026-12-18T23:20:56.9440960Z   duration_ms: 901.241315
+2026-12-18T23:20:56.9441196Z   type: 'test'
+2026-12-18T23:20:56.9441397Z   ...
+2026-12-18T23:20:56.9441801Z # Subtest: diagnostic save.corrupt fires when a failed load clobbers the running game
+2026-12-18T23:20:56.9442378Z ok 367 - diagnostic save.corrupt fires when a failed load clobbers the running game
+2026-12-18T23:20:56.9442742Z   ---
+2026-12-18T23:20:56.9442945Z   duration_ms: 1084.39439
+2026-12-18T23:20:56.9443187Z   type: 'test'
+2026-12-18T23:20:56.9443389Z   ...
+2026-12-18T23:20:56.9443901Z # Subtest: diagnostic save.roundtrip fires when loading changes or loses state, and when a version cannot be loaded
+2026-12-18T23:20:56.9444698Z ok 368 - diagnostic save.roundtrip fires when loading changes or loses state, and when a version cannot be loaded
+2026-12-18T23:20:56.9445162Z   ---
+2026-12-18T23:20:56.9445377Z   duration_ms: 2106.609593
+2026-12-18T23:20:56.9445612Z   type: 'test'
+2026-12-18T23:20:56.9445814Z   ...
+2026-12-18T23:20:56.9446140Z # Subtest: a check that throws becomes a finding instead of hiding
+2026-12-18T23:20:56.9446594Z ok 369 - a check that throws becomes a finding instead of hiding
+2026-12-18T23:20:56.9446910Z   ---
+2026-12-18T23:20:56.9447281Z   duration_ms: 255.567366
+2026-12-18T23:20:56.9447526Z   type: 'test'
+2026-12-18T23:20:56.9447730Z   ...
+2026-12-18T23:20:56.9448158Z # Subtest: collector merges repeats of one defect across games but keeps distinct ones apart
+2026-12-18T23:20:56.9448923Z ok 370 - collector merges repeats of one defect across games but keeps distinct ones apart
+2026-12-18T23:20:56.9449365Z   ---
+2026-12-18T23:20:56.9449581Z   duration_ms: 1.904676
+2026-12-18T23:20:56.9449813Z   type: 'test'
+2026-12-18T23:20:56.9450074Z   ...
+2026-12-18T23:20:56.9450606Z # Subtest: every registered check is exercised by a test that makes it fire (a check that cannot fail protects nothing)
+2026-12-18T23:20:56.9451371Z ok 371 - every registered check is exercised by a test that makes it fire (a check that cannot fail protects nothing)
+2026-12-18T23:20:56.9451817Z   ---
+2026-12-18T23:20:56.9452028Z   duration_ms: 0.538712
+2026-12-18T23:20:56.9452255Z   type: 'test'
+2026-12-18T23:20:56.9452462Z   ...
+2026-12-18T23:20:56.9452911Z # Subtest: every registered check has what a reviewer needs: expectation, system, severity, title
+2026-12-18T23:20:56.9453554Z ok 372 - every registered check has what a reviewer needs: expectation, system, severity, title
+2026-12-18T23:20:56.9454048Z   ---
+2026-12-18T23:20:56.9454264Z   duration_ms: 0.660343
+2026-12-18T23:20:56.9454490Z   type: 'test'
+2026-12-18T23:20:56.9454695Z   ...
+2026-12-18T23:20:56.9455022Z # Subtest: source references resolve to real file:line locations
+2026-12-18T23:20:56.9455464Z ok 373 - source references resolve to real file:line locations
+2026-12-18T23:20:56.9455772Z   ---
+2026-12-18T23:20:56.9455980Z   duration_ms: 0.774121
+2026-12-18T23:20:56.9456207Z   type: 'test'
+2026-12-18T23:20:56.9456413Z   ...
+2026-12-18T23:20:56.9456875Z # Subtest: static checks report a syntax error, a missing module, an unregistered module and Math.random
+2026-12-18T23:20:56.9457551Z ok 374 - static checks report a syntax error, a missing module, an unregistered module and Math.random
+2026-12-18T23:20:56.9457964Z   ---
+2026-12-18T23:20:56.9458480Z   duration_ms: 2772.443594
+2026-12-18T23:20:56.9458718Z   type: 'test'
+2026-12-18T23:20:56.9459055Z   ...
+2026-12-18T23:20:56.9459700Z # Subtest: a scripted career is reproducible: same strategy, seed and start give the same game
+2026-12-18T23:20:56.9460449Z ok 375 - a scripted career is reproducible: same strategy, seed and start give the same game
+2026-12-18T23:20:56.9460952Z   ---
+2026-12-18T23:20:56.9461214Z   duration_ms: 2757.828829
+2026-12-18T23:20:56.9461510Z   type: 'test'
+2026-12-18T23:20:56.9461793Z   ...
+2026-12-18T23:20:56.9462364Z # Subtest: the bot reports an exception thrown by the game as a finding with a source location and repro data
+2026-12-18T23:20:56.9463208Z ok 376 - the bot reports an exception thrown by the game as a finding with a source location and repro data
+2026-12-18T23:20:56.9463720Z   ---
+2026-12-18T23:20:56.9463984Z   duration_ms: 141.557423
+2026-12-18T23:20:56.9464277Z   type: 'test'
+2026-12-18T23:20:56.9464566Z   ...
+2026-12-18T23:20:56.9465140Z # Subtest: aggregate flags a game where idling wins as often as playing, and a legislator who never passes a law
+2026-12-18T23:20:56.9465963Z ok 377 - aggregate flags a game where idling wins as often as playing, and a legislator who never passes a law
+2026-12-18T23:20:56.9466495Z   ---
+2026-12-18T23:20:56.9466752Z   duration_ms: 1.582234
+2026-12-18T23:20:56.9467035Z   type: 'test'
+2026-12-18T23:20:56.9467295Z   ...
+2026-12-18T23:20:56.9467773Z # Subtest: reports are produced in three formats, escape HTML, and mark known findings
+2026-12-18T23:20:56.9468443Z ok 378 - reports are produced in three formats, escape HTML, and mark known findings
+2026-12-18T23:20:56.9469073Z   ---
+2026-12-18T23:20:56.9469321Z   duration_ms: 3.008451
+2026-12-18T23:20:56.9469602Z   type: 'test'
+2026-12-18T23:20:56.9469864Z   ...
+2026-12-18T23:20:56.9470427Z # Subtest: every known issue points at an item in docs/BACKLOG.md, and no backlog id is missing from the list
+2026-12-18T23:20:56.9471348Z ok 379 - every known issue points at an item in docs/BACKLOG.md, and no backlog id is missing from the list
+2026-12-18T23:20:56.9471861Z   ---
+2026-12-18T23:20:56.9472117Z   duration_ms: 0.435445
+2026-12-18T23:20:56.9472398Z   type: 'test'
+2026-12-18T23:20:56.9472661Z   ...
+2026-12-18T23:20:56.9473327Z # Subtest: publish.js writes a report to a results branch of a remote without touching the working tree and keeps one row per mode
+2026-12-18T23:20:56.9474275Z ok 380 - publish.js writes a report to a results branch of a remote without touching the working tree and keeps one row per mode
+2026-12-18T23:20:56.9474841Z   ---
+2026-12-18T23:20:56.9475099Z   duration_ms: 6928.082037
+2026-12-18T23:20:56.9475416Z   type: 'test'
+2026-12-18T23:20:56.9475678Z   ...
+2026-12-18T23:20:56.9476359Z # Subtest: diagnostic law.ledger-null: fires when an empty law is judged to have worked, stays quiet when the verdict is 'no visible effect'
+2026-12-18T23:20:56.9477411Z ok 381 - diagnostic law.ledger-null: fires when an empty law is judged to have worked, stays quiet when the verdict is 'no visible effect'
+2026-12-18T23:20:56.9478022Z   ---
+2026-12-18T23:20:56.9478250Z   duration_ms: 140117.729434
+2026-12-18T23:20:56.9478543Z   type: 'test'
+2026-12-18T23:20:56.9478918Z   ...
+2026-12-18T23:20:57.0074278Z # Subtest: natural strategies never edit slots, money, office or staff
+2026-12-18T23:20:57.0075330Z ok 382 - natural strategies never edit slots, money, office or staff
+2026-12-18T23:20:57.0075869Z   ---
+2026-12-18T23:20:57.0076196Z   duration_ms: 2.121351
+2026-12-18T23:20:57.0076609Z   type: 'test'
+2026-12-18T23:20:57.0076849Z   ...
+2026-12-18T23:20:57.0077331Z # Subtest: controlled strategies are the only ones that promote the player, and each says so
+2026-12-18T23:20:57.0077982Z ok 383 - controlled strategies are the only ones that promote the player, and each says so
+2026-12-18T23:20:57.0078399Z   ---
+2026-12-18T23:20:57.0078632Z   duration_ms: 0.364322
+2026-12-18T23:20:57.0079181Z   type: 'test'
+2026-12-18T23:20:57.0079422Z   ...
+2026-12-18T23:20:57.0079851Z # Subtest: the shared bot grants no slots, money or office to any strategy
+2026-12-18T23:20:57.0080376Z ok 384 - the shared bot grants no slots, money or office to any strategy
+2026-12-18T23:20:57.0080821Z   ---
+2026-12-18T23:20:57.0081144Z   duration_ms: 1.837835
+2026-12-18T23:20:57.0081489Z   type: 'test'
+2026-12-18T23:20:57.0081817Z   ...
+2026-12-18T23:20:57.0082507Z # Subtest: every rule finds its token shape and reports file, line and rule but not the value
+2026-12-18T23:20:57.0083470Z ok 385 - every rule finds its token shape and reports file, line and rule but not the value
+2026-12-18T23:20:57.0084071Z   ---
+2026-12-18T23:20:57.0084328Z   duration_ms: 2.560131
+2026-12-18T23:20:57.0084563Z   type: 'test'
+2026-12-18T23:20:57.0084778Z   ...
+2026-12-18T23:20:57.0085172Z # Subtest: ordinary text, short strings, hashes and placeholder URLs are not findings
+2026-12-18T23:20:57.0085743Z ok 386 - ordinary text, short strings, hashes and placeholder URLs are not findings
+2026-12-18T23:20:57.0086124Z   ---
+2026-12-18T23:20:57.0086327Z   duration_ms: 1.011969
+2026-12-18T23:20:57.0086557Z   type: 'test'
+2026-12-18T23:20:57.0086765Z   ...
+2026-12-18T23:20:57.0087269Z # Subtest: the tree scan reads tracked files only, skips binary extensions and flags a tracked .env
+2026-12-18T23:20:57.0087952Z ok 387 - the tree scan reads tracked files only, skips binary extensions and flags a tracked .env
+2026-12-18T23:20:57.0088376Z   ---
+2026-12-18T23:20:57.0088645Z   duration_ms: 29.541419
+2026-12-18T23:20:57.0089081Z   type: 'test'
+2026-12-18T23:20:57.0089348Z   ...
+2026-12-18T23:20:57.0090095Z # Subtest: the history scan finds a token that was added and later removed, on any branch, and fails loudly when git cannot run
+2026-12-18T23:20:57.0091122Z ok 388 - the history scan finds a token that was added and later removed, on any branch, and fails loudly when git cannot run
+2026-12-18T23:20:57.0091593Z   ---
+2026-12-18T23:20:57.0091803Z   duration_ms: 50.726106
+2026-12-18T23:20:57.0092101Z   type: 'test'
+2026-12-18T23:20:57.0092589Z   ...
+2026-12-18T23:20:57.0092937Z # Subtest: the repository itself has no tracked secret-shaped text
+2026-12-18T23:20:57.0093402Z ok 389 - the repository itself has no tracked secret-shaped text
+2026-12-18T23:20:57.0093716Z   ---
+2026-12-18T23:20:57.0093932Z   duration_ms: 308.480036
+2026-12-18T23:20:57.0094174Z   type: 'test'
+2026-12-18T23:20:57.0094389Z   ...
+2026-12-18T23:20:57.0094821Z # Subtest: long generated lines are scanned, and allowlisted text cannot conceal another token
+2026-12-18T23:20:57.0095453Z ok 390 - long generated lines are scanned, and allowlisted text cannot conceal another token
+2026-12-18T23:20:57.0095845Z   ---
+2026-12-18T23:20:57.0096046Z   duration_ms: 0.436177
+2026-12-18T23:20:57.0096274Z   type: 'test'
+2026-12-18T23:20:57.0096490Z   ...
+2026-12-18T23:20:57.0096913Z # Subtest: a history exception excuses exactly one commit, file and rule, and nothing near it
+2026-12-18T23:20:57.0097541Z ok 391 - a history exception excuses exactly one commit, file and rule, and nothing near it
+2026-12-18T23:20:57.0097941Z   ---
+2026-12-18T23:20:57.0098146Z   duration_ms: 67.723054
+2026-12-18T23:20:57.0098380Z   type: 'test'
+2026-12-18T23:20:57.0098591Z   ...
+2026-12-18T23:20:57.0099543Z # Subtest: a fingerprinted exception leaves a second credential URL in the same commit and file visible
+2026-12-18T23:20:57.0100850Z ok 392 - a fingerprinted exception leaves a second credential URL in the same commit and file visible
+2026-12-18T23:20:57.0101495Z   ---
+2026-12-18T23:20:57.0101794Z   duration_ms: 174.221798
+2026-12-18T23:20:57.0102190Z   type: 'test'
+2026-12-18T23:20:57.0102403Z   ...
+2026-12-18T23:20:57.0102936Z # Subtest: a malformed history exception is an error, never a silent pass: short hash, unknown rule, missing file or reason
+2026-12-18T23:20:57.0103731Z ok 393 - a malformed history exception is an error, never a silent pass: short hash, unknown rule, missing file or reason
+2026-12-18T23:20:57.0104193Z   ---
+2026-12-18T23:20:57.0104398Z   duration_ms: 47.836454
+2026-12-18T23:20:57.0104642Z   type: 'test'
+2026-12-18T23:20:57.0104844Z   ...
+2026-12-18T23:20:57.0105513Z # Subtest: the repository's real exceptions excuse nothing in any other history: the same file path and rule in a different commit is still a finding
+2026-12-18T23:20:57.0106470Z ok 394 - the repository's real exceptions excuse nothing in any other history: the same file path and rule in a different commit is still a finding
+2026-12-18T23:20:57.0107012Z   ---
+2026-12-18T23:20:57.0107217Z   duration_ms: 57.295304
+2026-12-18T23:20:57.0107445Z   type: 'test'
+2026-12-18T23:20:57.0107646Z   ...
+2026-12-18T23:20:57.0108152Z # Subtest: the repository's own exceptions are valid and each one still matches a real finding or is harmlessly stale
+2026-12-18T23:20:57.0109056Z ok 395 - the repository's own exceptions are valid and each one still matches a real finding or is harmlessly stale
+2026-12-18T23:20:57.0109522Z   ---
+2026-12-18T23:20:57.0109732Z   duration_ms: 4129.408617
+2026-12-18T23:20:57.0109972Z   type: 'test'
+2026-12-18T23:20:57.0110178Z   ...
+2026-12-18T23:20:57.0110634Z # Subtest: the default build does not read the legislative record in an election
+2026-12-18T23:20:57.0111300Z ok 396 - the default build does not read the legislative record in an election
+2026-12-18T23:20:57.0111755Z   ---
+2026-12-18T23:20:57.0112032Z   duration_ms: 270.848972
+2026-12-18T23:20:57.0112338Z   type: 'test'
+2026-12-18T23:20:57.0112643Z   ...
+2026-12-18T23:20:57.0113344Z # Subtest: a new member carries no record penalty, a long career with nothing to show for it does, and a delivered record is rewarded
+2026-12-18T23:20:57.0114356Z ok 397 - a new member carries no record penalty, a long career with nothing to show for it does, and a delivered record is rewarded
+2026-12-18T23:20:57.0114938Z   ---
+2026-12-18T23:20:57.0115166Z   duration_ms: 783.309462
+2026-12-18T23:20:57.0115450Z   type: 'test'
+2026-12-18T23:20:57.0115705Z   ...
+2026-12-18T23:20:57.0116376Z # Subtest: laws fade: the same laws count for less when they are old, and the term is bounded
+2026-12-18T23:20:57.0117066Z ok 398 - laws fade: the same laws count for less when they are old, and the term is bounded
+2026-12-18T23:20:57.0117570Z   ---
+2026-12-18T23:20:57.0117866Z   duration_ms: 628.486931
+2026-12-18T23:20:57.0118188Z   type: 'test'
+2026-12-18T23:20:57.0118489Z   ...
+2026-12-18T23:20:57.0119215Z # Subtest: the term appears among the election terms so election night can explain it
+2026-12-18T23:20:57.0119942Z ok 399 - the term appears among the election terms so election night can explain it
+2026-12-18T23:20:57.0120410Z   ---
+2026-12-18T23:20:57.0120686Z   duration_ms: 137.755307
+2026-12-18T23:20:57.0120957Z   type: 'test'
+2026-12-18T23:20:57.0121186Z   ...
+2026-12-18T23:20:57.0121642Z # Subtest: every offered project is named, selectable and commits to precisely that project
+2026-12-18T23:20:57.0122270Z ok 400 - every offered project is named, selectable and commits to precisely that project
+2026-12-18T23:20:57.0122808Z   ---
+2026-12-18T23:20:57.0123110Z   duration_ms: 2650.413074
+2026-12-18T23:20:57.0123442Z   type: 'test'
+2026-12-18T23:20:57.0123721Z   ...
+2026-12-18T23:20:57.0124376Z # Subtest: an exhausted finance leader cannot subtract money or provide free fundraising
+2026-12-18T23:20:57.0125354Z ok 401 - an exhausted finance leader cannot subtract money or provide free fundraising
+2026-12-18T23:20:57.0126073Z   ---
+2026-12-18T23:20:57.0126341Z   duration_ms: 136.142565
+2026-12-18T23:20:57.0126716Z   type: 'test'
+2026-12-18T23:20:57.0127068Z   ...
+2026-12-18T23:20:57.0127473Z # Subtest: exhausted canvassers fall back to a player action with a real schedule cost
+2026-12-18T23:20:57.0128060Z ok 402 - exhausted canvassers fall back to a player action with a real schedule cost
+2026-12-18T23:20:57.0128431Z   ---
+2026-12-18T23:20:57.0128637Z   duration_ms: 137.009873
+2026-12-18T23:20:57.0129059Z   type: 'test'
+2026-12-18T23:20:57.0129269Z   ...
+2026-12-18T23:20:57.0129683Z # Subtest: planning an opening never claims the project is already guaranteed to succeed
+2026-12-18T23:20:57.0130285Z ok 403 - planning an opening never claims the project is already guaranteed to succeed
+2026-12-18T23:20:57.0130660Z   ---
+2026-12-18T23:20:57.0130866Z   duration_ms: 137.024673
+2026-12-18T23:20:57.0131099Z   type: 'test'
+2026-12-18T23:20:57.0131305Z   ...
+2026-12-18T23:20:57.0131671Z # Subtest: citizens are not members of committees or legislative leadership
+2026-12-18T23:20:57.0132193Z ok 404 - citizens are not members of committees or legislative leadership
+2026-12-18T23:20:57.0132536Z   ---
+2026-12-18T23:20:57.0132733Z   duration_ms: 409.721405
+2026-12-18T23:20:57.0132958Z   type: 'test'
+2026-12-18T23:20:57.0133238Z   ...
+2026-12-18T23:20:57.0133564Z # Subtest: citizen not punished for failing to file legislation
+2026-12-18T23:20:57.0134025Z ok 405 - citizen not punished for failing to file legislation
+2026-12-18T23:20:57.0134373Z   ---
+2026-12-18T23:20:57.0134588Z   duration_ms: 599.230922
+2026-12-18T23:20:57.0134820Z   type: 'test'
+2026-12-18T23:20:57.0135020Z   ...
+2026-12-18T23:20:57.0135390Z # Subtest: sitting legislator is still accountable for legislative promises
+2026-12-18T23:20:57.0135911Z ok 406 - sitting legislator is still accountable for legislative promises
+2026-12-18T23:20:57.0136250Z   ---
+2026-12-18T23:20:57.0136450Z   duration_ms: 409.679249
+2026-12-18T23:20:57.0136691Z   type: 'test'
+2026-12-18T23:20:57.0136890Z   ...
+2026-12-18T23:20:57.0137238Z # Subtest: Poll Watch uses the district rather than state political lean
+2026-12-18T23:20:57.0137735Z ok 407 - Poll Watch uses the district rather than state political lean
+2026-12-18T23:20:57.0138065Z   ---
+2026-12-18T23:20:57.0138271Z   duration_ms: 457.60194
+2026-12-18T23:20:57.0138504Z   type: 'test'
+2026-12-18T23:20:57.0138706Z   ...
+2026-12-18T23:20:57.0139236Z # Subtest: citizen candidacy briefing names the same incumbent as the actual contest
+2026-12-18T23:20:57.0139812Z ok 408 - citizen candidacy briefing names the same incumbent as the actual contest
+2026-12-18T23:20:57.0140181Z   ---
+2026-12-18T23:20:57.0140507Z   duration_ms: 261.223187
+2026-12-18T23:20:57.0140747Z   type: 'test'
+2026-12-18T23:20:57.0140996Z   ...
+2026-12-18T23:20:57.0141427Z # Subtest: workflow evidence is scoped, replayable and changes only when job state changes
+2026-12-18T23:20:57.0142032Z ok 409 - workflow evidence is scoped, replayable and changes only when job state changes
+2026-12-18T23:20:57.0142425Z   ---
+2026-12-18T23:20:57.0142630Z   duration_ms: 2.329787
+2026-12-18T23:20:57.0142863Z   type: 'test'
+2026-12-18T23:20:57.0143066Z   ...
+2026-12-18T23:20:57.0143414Z # Subtest: unattributed PR runs deduplicate only within an exact head
+2026-12-18T23:20:57.0143941Z ok 410 - unattributed PR runs deduplicate only within an exact head
+2026-12-18T23:20:57.0144285Z   ---
+2026-12-18T23:20:57.0144486Z   duration_ms: 0.352574
+2026-12-18T23:20:57.0144716Z   type: 'test'
+2026-12-18T23:20:57.0144921Z   ...
+2026-12-18T23:20:57.0145323Z # Subtest: a special election is labelled a special election, never an employer
+2026-12-18T23:20:57.0145922Z ok 411 - a special election is labelled a special election, never an employer
+2026-12-18T23:20:57.0146305Z   ---
+2026-12-18T23:20:57.0146585Z   duration_ms: 63.248381
+2026-12-18T23:20:57.0146918Z   type: 'test'
+2026-12-18T23:20:57.0147187Z   ...
+2026-12-18T23:20:57.0147566Z # Subtest: the Office desk labels a special-election file from its own kind
+2026-12-18T23:20:57.0148235Z ok 412 - the Office desk labels a special-election file from its own kind
+2026-12-18T23:20:57.0148587Z   ---
+2026-12-18T23:20:57.0148951Z   duration_ms: 194.72033
+2026-12-18T23:20:57.0149207Z   type: 'test'
+2026-12-18T23:20:57.0149412Z   ...
+2026-12-18T23:20:57.0149656Z 1..412
+2026-12-18T23:20:57.0149860Z # tests 412
+2026-12-18T23:20:57.0150070Z # suites 0
+2026-12-18T23:20:57.0150345Z # pass 410
+2026-12-18T23:20:57.0150595Z # fail 1
+2026-12-18T23:20:57.0150843Z # cancelled 0
+2026-12-18T23:20:57.0151127Z # skipped 1
+2026-12-18T23:20:57.0151399Z # todo 0
+2026-12-18T23:20:57.0151715Z # duration_ms 424307.214791
+2026-12-18T23:20:57.0170105Z ##[error]Process completed with exit code 1.
+2026-12-18T23:20:57.0274171Z ##[group]Run if test -f regression-timing.log; then
+2026-12-18T23:20:57.0274587Z if test -f regression-timing.log; then
+2026-12-18T23:20:57.0275301Z   { echo '### Regression shard timing and counts'; echo '```text'; grep -E '^# (tests|pass|fail|skipped|duration_ms) ' regression-timing.log || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+2026-12-18T23:20:57.0275989Z fi
+2026-12-18T23:20:57.0300004Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-18T23:20:57.0300355Z ##[endgroup]
+2026-12-18T23:20:57.0486266Z Post job cleanup.
+2026-12-18T23:20:57.1361691Z [command]/usr/bin/git version
+2026-12-18T23:20:57.1436557Z git version 2.56.1
+2026-12-18T23:20:57.1471458Z Temporarily overriding HOME='/home/runner/work/_temp/bbc7e0d1-c2c1-4546-8622-4c924f275a3f' before making global git config changes
+2026-12-18T23:20:57.1472734Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-18T23:20:57.1475864Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Republic/Republic
+2026-12-18T23:20:57.1519224Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-18T23:20:57.1553717Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-18T23:20:57.1835902Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-18T23:20:57.1876497Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-18T23:20:57.2165643Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-18T23:20:57.2199746Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-18T23:20:57.2685553Z Cleaning up orphan processes
+2026-12-18T23:20:57.2987590Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
