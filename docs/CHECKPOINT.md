@@ -4,6 +4,7 @@ Written by `node tools/checkpoint.js --owner=lane-session --note="…"`. A check
 
 | When (UTC) | Branch | HEAD | Writer | Note | Worktree |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-19T17:35:14.732Z | freebuff/ch90-higher-office-coverage-1219 | 390f452aaf5c8b6a5f3b48378cde7bc5bb331794 | fb2-ch90-higher-office-coverage-1219 | CH90 evidence committed: six frozen runs&#44; summary&#44; receipts&#44; tests | clean |
 | 2026-12-19T17:34:37.870Z | freebuff/ch90-higher-office-coverage-1219 | cd69095b11074fb2d600a5bc86c116c35d12d7bb | fb2-ch90-higher-office-coverage-1219 | CH90 complete: frozen six-case higher-office real-browser coverage&#44; summary&#44; receipts&#44; focused tests | 9 file&#40;s&#41; |
 | 2026-12-19T17:26:27.836Z | freebuff/ch90-higher-office-coverage-1219 | b35b84cbc6e0139ef21317b10e5a5ac8354b84c6 | fb2-ch90-higher-office-coverage-1219 | CH90 work in progress: harness and first frozen runs&#59; summarizing next | 3 file&#40;s&#41; |
 | 2026-12-19T16:49:16.109Z | freebuff/ch81-real-career-coverage-1219 | 95000e9f91c2099e751d7cd9d97bf5c70c40d07c | fb2-ch81-real-career-coverage-1219 | CH81 real-browser career panel complete&#59; 4/4 save/load parity&#59; evidence published | clean |
@@ -43,4 +44,3 @@ Written by `node tools/checkpoint.js --owner=lane-session --note="…"`. A check
 | 2026-12-13T23:40:23.398Z | freebuff/desktop-successor-228 | c5139acf | legacy | Gameplay audit 2026-12-13: lost-primary screens and payroll release fixed&#59; poll instrument &#40;mine/ind/res&#41; and federal QA play corrected&#59; five-career holdout added&#59; full suite 1499/1499 and six-career contract accepted:true on 5b6de4d3&#59; 160-quarter profile no limit broken. No merge&#44; release&#44; spending or GPU work. | 1 file&#40;s&#41; |
 | 2026-12-13T22:27:49.472Z | freebuff/desktop-successor-228 | 210dab5d | legacy | Final tree: atlas ribbon fixed&#59; full suite 1487/1487&#59; package 139f7e7b accepted 9/9 | 1 file&#40;s&#41; |
 | 2026-12-13T22:09:27.182Z | freebuff/desktop-successor-228 | c40c4f9c | legacy | Package 60dbdd46fa42 accepted 9/9&#59; evidence and checksum recorded | 1 file&#40;s&#41; |
-| 2026-12-13T22:08:36.836Z | freebuff/desktop-successor-228 | d3368201 | legacy | Accepted &#35;228 obligations&#59; Courts stranding corrected&#59; 8 GUI notes fixed&#59; 1487/1487&#44; six careers accepted&#44; desktop 252/252 | 1 file&#40;s&#41; |
