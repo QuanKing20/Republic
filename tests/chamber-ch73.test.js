@@ -63,6 +63,10 @@ test("general regression package gate: explicit exact-pin acquisition, genuine p
   assert.match(gate, /PACKAGE-GATE OK/); assert.match(gate, /PACKAGE-GATE PREPARED/);
   assert.match(pre, /ch73baseCh71: "8a1966860a54d6123f6b14f7053307e36a4493be"/);
   assert.match(pre, /pins-blobs\.json/); assert.match(pre, /FETCH_TIMEOUT_MS = 90000/); assert.match(pre, /RETRIES = 2/);
+  assert.match(pre, /build-commits\.json/); assert.match(pre, /function fetchCommits/);
+  const bc = JSON.parse(read("tools/qa/ch73/build-commits.json"));
+  assert.equal(bc.commits.length, 59); assert.ok(bc.commits.includes("b6bdc24106ea62252ac7df640f6f5ddd7d3a37aa")); assert.ok(bc.commits.includes("f8247bdd7da41d7ffff87f56fcd5bad0c8c07f1f"));
+  assert.ok(bc.commits.every(x => /^[0-9a-f]{40}$/.test(x)));
   assert.doesNotMatch(gate + pre, /x-access-token|ghp_|github_pat_|Authorization:/);
   const wf = read(".github/workflows/ch73-package-gate-keyboard.yml");
   assert.match(wf, /pin-preflight\.js --fetch/); assert.match(wf, /ch73\/package\.py/); assert.match(wf, /ci-package-gate\.js --check/);

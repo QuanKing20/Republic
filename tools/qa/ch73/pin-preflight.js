@@ -30,6 +30,15 @@ const COMMITS = {
   ch61R1: "bcaaafd0f857ba99747239e6de187e2673faaf83",
   ch34: "7329462a4ae9f49b53a0fddbab5cd71c6bc6f83a"
 };
+// Every other historical commit pin referenced by the CH65 -> CH68 -> CH71 -> CH73 build scripts. A shallow checkout
+// needs these commit/tree objects even when all pinned blobs are present, because the build chain runs git diff/show
+// against them. They are fetched explicitly in bounded batches and checked fail-closed.
+const BUILD_COMMITS = JSON.parse(fs.readFileSync(path.join(__dirname, "build-commits.json"), "utf8")).commits;
+for (const sha of BUILD_COMMITS) {
+  if (Object.values(COMMITS).includes(sha)) continue;
+  let key = "buildPin"; for (let i = 1; Object.prototype.hasOwnProperty.call(COMMITS, key); i++) key = "buildPin" + i;
+  COMMITS[key] = sha;
+}
 // Blobs with recorded content hashes (git blob id and LF-normalized sha256) verified after acquisition.
 const CHECKED = [
   { label: "CH34 office overlay CSS", commit: "ch34", path: "tools/qa/comparison-v8/chamber-office-national.css", gitBlob: "cd0bce41f575679b5d64921d6681357894346e43", sha256: "230b8e6d0b35e69ab693b63602df8987f79b08545729fbe7742e71a1247feab8" },
@@ -104,18 +113,42 @@ function fetchBlobs(missing) {
   return failed.length ? { ok: false, why: last || (failed.length + " pinned objects still missing after fetch"), failed: failed.map(x => x.oid) } : { ok: true, why: "fetched " + missing.length + " pinned object(s)" };
 }
 
+function fetchCommits(missing) {
+  if (!FETCH) return { ok: false, why: "missing and --fetch was not given" };
+  let last = "";
+  for (let i = 0; i < missing.length; i += BATCH) {
+    const chunk = missing.slice(i, i + BATCH).map(x => x.sha);
+    for (let a = 1; a <= RETRIES; a++) {
+      try {
+        cp.execFileSync("git", ["fetch", "--no-tags", "--no-write-fetch-head", "--no-filter", "--depth=1", "origin", ...chunk], { cwd: ROOT, env: quietEnv, stdio: ["ignore", "pipe", "pipe"], timeout: FETCH_TIMEOUT_MS, maxBuffer: 16 * 1024 * 1024 });
+        break;
+      } catch (e) {
+        const msg = String((e.stderr && e.stderr.toString()) || e.message || e).split(/\r?\n/).filter(Boolean).slice(-2).join(" | ");
+        last = "commit batch fetch attempt " + a + "/" + RETRIES + " failed after " + (e.status === null ? "timeout/" + FETCH_TIMEOUT_MS + "ms" : "exit " + e.status) + ": " + msg;
+      }
+    }
+  }
+  const failed = missing.filter(x => !has(["cat-file", "-e", x.sha + "^{commit}"]));
+  return failed.length ? { ok: false, why: last || (failed.length + " pinned commits still missing after fetch"), failed } : { ok: true, why: "fetched " + missing.length + " pinned commit(s)" };
+}
 const report = { mode: FETCH ? "fetch" : "check", commits: [], blobs: [], infra: [], source: [], fetched: 0 };
 let exit = 0;
+const missingCommits = [];
 for (const [name, sha] of Object.entries(COMMITS)) {
-  let present = has(["cat-file", "-e", sha + "^{commit}"]);
-  let note = present ? "present" : "missing";
-  if (!present) {
-    const f = fetchPin(name, sha);
-    note = f.why;
-    present = f.ok && has(["cat-file", "-e", sha + "^{commit}"]);
-    if (!present) { (f.ok ? report.source : report.infra).push("commit " + name + " " + sha + ": " + f.why); exit = f.ok ? Math.max(exit, 3) : 2; }
+  const present = has(["cat-file", "-e", sha + "^{commit}"]);
+  report.commits.push({ name, sha, present, note: present ? "present" : "missing" });
+  if (!present) missingCommits.push({ name, sha });
+}
+if (missingCommits.length) {
+  const f = fetchCommits(missingCommits);
+  if (f.ok) {
+    report.fetched += missingCommits.length;
+    for (const m of missingCommits) { const r = report.commits.find(x => x.sha === m.sha); if (r) { r.present = true; r.note = "fetched"; } }
+  } else {
+    const failed = f.failed || missingCommits;
+    for (const m of failed) { const r = report.commits.find(x => x.sha === m.sha); if (r) r.note = "fetch failed: " + f.why; report.infra.push("commit " + m.name + " " + m.sha + ": " + f.why); }
+    exit = 2;
   }
-  report.commits.push({ name, sha, present, note });
 }
 const missing = [], absentPath = [], checkedRows = [];
 for (const [key, b] of ALL) {
