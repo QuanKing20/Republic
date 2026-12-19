@@ -1,0 +1,17 @@
+"use strict";
+const assert=require("node:assert/strict"),{test}=require("node:test"),fs=require("node:fs"),path=require("node:path"),os=require("node:os"),cp=require("node:child_process");
+const {select,changedFiles,decide}=require("../tools/dev/select");
+const files=["tests/alpha.test.js","tests/beta.test.js"];
+const put=(root,f,body="x")=>{const p=path.join(root,f);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,body)};
+const git=(root,...args)=>{const x=cp.spawnSync("git",args,{cwd:root,encoding:"utf8"});assert.equal(x.status,0,x.stderr);return x.stdout};
+const fixture=(fn,init=true)=>{const root=fs.mkdtempSync(path.join(os.tmpdir(),"republic-selector-"));try{for(const f of files)put(root,f);if(init){git(root,"init","-q");git(root,"add",".");git(root,"-c","user.name=Fixture","-c","user.email=fixture@example.invalid","commit","-qm","baseline")}fn(root)}finally{fs.rmSync(root,{recursive:true,force:true})}};
+test("explicit changed test still selects only that test",()=>assert.deepEqual(select([files[0]],{testFiles:files}).files,[files[0]]));
+test("delete test is not a successful no-op",()=>{const d=select(["tests/removed.test.js"],{testFiles:files});assert.equal(d.full,true);assert.deepEqual(d.files,files)});
+test("machine-readable docs evidence and text source fail closed",()=>{for(const f of ["docs/receipts/save.json","QA/fixture.txt","src/data.txt","reports/result.json","README.js"])assert.equal(select([f],{testFiles:files}).full,true,f)});
+test("prose docs change still bypasses unit suite",()=>assert.equal(select(["docs/guide.md","README.md"],{testFiles:files}).none,true));
+test("non-git working directory forces full suite",()=>fixture(root=>{assert.throws(()=>changedFiles(root));const d=decide(root).decision;assert.equal(d.full,true);assert.deepEqual(d.files,files)},false));
+test("unborn git HEAD forces full suite",()=>fixture(root=>{git(root,"init","-q");assert.equal(decide(root).decision.full,true)},false));
+test("real tracked deletion forces remaining full suite",()=>fixture(root=>{fs.unlinkSync(path.join(root,files[0]));const r=decide(root);assert.deepEqual(r.changed,[files[0]]);assert.equal(r.decision.full,true);assert.deepEqual(r.decision.files,[files[1]])}));
+test("real staged rename preserves old and new paths",()=>fixture(root=>{git(root,"mv",files[0],"tests/renamed.test.js");const r=decide(root);assert.deepEqual(r.changed,[files[0],"tests/renamed.test.js"]);assert.equal(r.decision.full,true);assert.deepEqual(r.decision.files,[files[1],"tests/renamed.test.js"])}));
+test("real clean git tree can still skip",()=>fixture(root=>assert.equal(decide(root).decision.none,true)));
+test("tracked file with non-ASCII name stays intact",()=>fixture(root=>{const f="src/測試 data.txt";put(root,f);git(root,"add",f);git(root,"-c","user.name=Fixture","-c","user.email=fixture@example.invalid","commit","-qm","data");put(root,f,"changed");assert.deepEqual(changedFiles(root),[f]);assert.equal(decide(root).decision.full,true)}));
