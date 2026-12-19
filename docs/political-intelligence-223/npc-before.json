@@ -1,0 +1,437 @@
+{
+ "quarters": 100,
+ "seeds": 1,
+ "states": 12,
+ "worlds": [
+  {
+   "st": "OH",
+   "sd": 1,
+   "pt": "D",
+   "bills": 72,
+   "fed": 27,
+   "fedLaw": 10,
+   "state": 33,
+   "stateLaw": 3,
+   "groups": {
+    "stateMin": {
+     "n": 13,
+     "law": 0
+    },
+    "stateMaj": {
+     "n": 20,
+     "law": 3
+    },
+    "fedMaj": {
+     "n": 11,
+     "law": 4
+    },
+    "fedMin": {
+     "n": 16,
+     "law": 6
+    }
+   },
+   "chambers": {
+    "SH": "R",
+    "SS": "R",
+    "USH": "D",
+    "USS": "D"
+   }
+  },
+  {
+   "st": "TX",
+   "sd": 1,
+   "pt": "D",
+   "bills": 77,
+   "fed": 37,
+   "fedLaw": 8,
+   "state": 23,
+   "stateLaw": 1,
+   "groups": {
+    "fedMaj": {
+     "n": 14,
+     "law": 4
+    },
+    "stateMaj": {
+     "n": 18,
+     "law": 1
+    },
+    "fedMin": {
+     "n": 23,
+     "law": 4
+    },
+    "stateMin": {
+     "n": 5,
+     "law": 0
+    }
+   },
+   "chambers": {
+    "SH": "R",
+    "SS": "R",
+    "USH": "D",
+    "USS": "R"
+   }
+  },
+  {
+   "st": "CA",
+   "sd": 1,
+   "pt": "D",
+   "bills": 70,
+   "fed": 56,
+   "fedLaw": 8,
+   "state": 4,
+   "stateLaw": 2,
+   "groups": {
+    "fedMin": {
+     "n": 22,
+     "law": 3
+    },
+    "fedMaj": {
+     "n": 34,
+     "law": 5
+    },
+    "stateMaj": {
+     "n": 3,
+     "law": 1
+    },
+    "stateMin": {
+     "n": 1,
+     "law": 1
+    }
+   },
+   "chambers": {
+    "SH": "D",
+    "SS": "D",
+    "USH": "D",
+    "USS": "D"
+   }
+  },
+  {
+   "st": "NY",
+   "sd": 1,
+   "pt": "D",
+   "bills": 69,
+   "fed": 39,
+   "fedLaw": 7,
+   "state": 21,
+   "stateLaw": 4,
+   "groups": {
+    "fedMaj": {
+     "n": 25,
+     "law": 5
+    },
+    "stateMaj": {
+     "n": 16,
+     "law": 2
+    },
+    "fedMin": {
+     "n": 14,
+     "law": 2
+    },
+    "stateMin": {
+     "n": 5,
+     "law": 2
+    }
+   },
+   "chambers": {
+    "SH": "D",
+    "SS": "D",
+    "USH": "D",
+    "USS": "D"
+   }
+  },
+  {
+   "st": "FL",
+   "sd": 1,
+   "pt": "D",
+   "bills": 63,
+   "fed": 39,
+   "fedLaw": 12,
+   "state": 21,
+   "stateLaw": 3,
+   "groups": {
+    "fedMin": {
+     "n": 12,
+     "law": 4
+    },
+    "fedMaj": {
+     "n": 27,
+     "law": 8
+    },
+    "stateMaj": {
+     "n": 11,
+     "law": 2
+    },
+    "stateMin": {
+     "n": 10,
+     "law": 1
+    }
+   },
+   "chambers": {
+    "SH": "R",
+    "SS": "R",
+    "USH": "D",
+    "USS": "D"
+   }
+  },
+  {
+   "st": "PA",
+   "sd": 1,
+   "pt": "D",
+   "bills": 62,
+   "fed": 43,
+   "fedLaw": 14,
+   "state": 17,
+   "stateLaw": 8,
+   "groups": {
+    "fedMin": {
+     "n": 21,
+     "law": 4
+    },
+    "fedMaj": {
+     "n": 22,
+     "law": 10
+    },
+    "stateMaj": {
+     "n": 8,
+     "law": 5
+    },
+    "stateMin": {
+     "n": 9,
+     "law": 3
+    }
+   },
+   "chambers": {
+    "SH": "D",
+    "SS": "R",
+    "USH": "D",
+    "USS": "D"
+   }
+  },
+  {
+   "st": "MI",
+   "sd": 1,
+   "pt": "D",
+   "bills": 62,
+   "fed": 34,
+   "fedLaw": 14,
+   "state": 26,
+   "stateLaw": 9,
+   "groups": {
+    "stateMaj": {
+     "n": 14,
+     "law": 8
+    },
+    "fedMaj": {
+     "n": 13,
+     "law": 4
+    },
+    "stateMin": {
+     "n": 12,
+     "law": 1
+    },
+    "fedMin": {
+     "n": 21,
+     "law": 10
+    }
+   },
+   "chambers": {
+    "SH": "D",
+    "SS": "D",
+    "USH": "D",
+    "USS": "R"
+   }
+  },
+  {
+   "st": "GA",
+   "sd": 1,
+   "pt": "D",
+   "bills": 72,
+   "fed": 33,
+   "fedLaw": 5,
+   "state": 27,
+   "stateLaw": 7,
+   "groups": {
+    "fedMin": {
+     "n": 22,
+     "law": 2
+    },
+    "stateMaj": {
+     "n": 14,
+     "law": 4
+    },
+    "stateMin": {
+     "n": 13,
+     "law": 3
+    },
+    "fedMaj": {
+     "n": 11,
+     "law": 3
+    }
+   },
+   "chambers": {
+    "SH": "D",
+    "SS": "D",
+    "USH": "D",
+    "USS": "R"
+   }
+  },
+  {
+   "st": "WA",
+   "sd": 1,
+   "pt": "D",
+   "bills": 68,
+   "fed": 37,
+   "fedLaw": 9,
+   "state": 23,
+   "stateLaw": 3,
+   "groups": {
+    "fedMaj": {
+     "n": 23,
+     "law": 2
+    },
+    "fedMin": {
+     "n": 14,
+     "law": 7
+    },
+    "stateMaj": {
+     "n": 18,
+     "law": 2
+    },
+    "stateMin": {
+     "n": 5,
+     "law": 1
+    }
+   },
+   "chambers": {
+    "SH": "D",
+    "SS": "D",
+    "USH": "D",
+    "USS": "D"
+   }
+  },
+  {
+   "st": "IL",
+   "sd": 1,
+   "pt": "D",
+   "bills": 76,
+   "fed": 53,
+   "fedLaw": 3,
+   "state": 7,
+   "stateLaw": 1,
+   "groups": {
+    "fedMin": {
+     "n": 34,
+     "law": 2
+    },
+    "stateMaj": {
+     "n": 3,
+     "law": 1
+    },
+    "fedMaj": {
+     "n": 19,
+     "law": 1
+    },
+    "stateMin": {
+     "n": 4,
+     "law": 0
+    }
+   },
+   "chambers": {
+    "SH": "D",
+    "SS": "D",
+    "USH": "D",
+    "USS": "R"
+   }
+  },
+  {
+   "st": "NC",
+   "sd": 1,
+   "pt": "D",
+   "bills": 68,
+   "fed": 42,
+   "fedLaw": 2,
+   "state": 18,
+   "stateLaw": 6,
+   "groups": {
+    "fedMin": {
+     "n": 26,
+     "law": 0
+    },
+    "fedMaj": {
+     "n": 16,
+     "law": 2
+    },
+    "stateMaj": {
+     "n": 10,
+     "law": 4
+    },
+    "stateMin": {
+     "n": 8,
+     "law": 2
+    }
+   },
+   "chambers": {
+    "SH": "R",
+    "SS": "R",
+    "USH": "D",
+    "USS": "R"
+   }
+  },
+  {
+   "st": "AZ",
+   "sd": 1,
+   "pt": "D",
+   "bills": 62,
+   "fed": 35,
+   "fedLaw": 17,
+   "state": 25,
+   "stateLaw": 7,
+   "groups": {
+    "stateMaj": {
+     "n": 15,
+     "law": 4
+    },
+    "fedMaj": {
+     "n": 19,
+     "law": 13
+    },
+    "fedMin": {
+     "n": 16,
+     "law": 4
+    },
+    "stateMin": {
+     "n": 10,
+     "law": 3
+    }
+   },
+   "chambers": {
+    "SH": "D",
+    "SS": "D",
+    "USH": "D",
+    "USS": "D"
+   }
+  }
+ ],
+ "summary": {
+  "state-min": {
+   "n": 95,
+   "law": 17,
+   "enact": 17.9
+  },
+  "state-maj": {
+   "n": 150,
+   "law": 37,
+   "enact": 24.7
+  },
+  "fed-maj": {
+   "n": 234,
+   "law": 61,
+   "enact": 26.1
+  },
+  "fed-min": {
+   "n": 241,
+   "law": 48,
+   "enact": 19.9
+  }
+ }
+}

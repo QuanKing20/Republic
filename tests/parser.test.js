@@ -98,9 +98,10 @@ test("projection applies per-provision timing", () => {
 });
 test("old (v1) saves load; damaged and newer saves are refused safely", () => {
   const h = newGame(); h.run("tick(1);tick(1)");
-  const q = h.run("G.n.q"), g1 = h.run("JSON.stringify({G,R})");
+  const q = h.run("G.n.q"), g1 = h.run("JSON.stringify({v:1,G,R})"); // explicitly versioned legacy migration fixture
   h.store.rps1 = g1; h.run("tick(1);ld('1')"); assert.equal(h.run("G.n.q"), q);
   h.run("sv('2',1)"); assert.equal(JSON.parse(h.store.rps2).v, h.run("SAVE_VER"));
+  const before=h.run("saveText()"); h.store.rps3=h.run("JSON.stringify({G,R})");h.run("ld('3')");assert.equal(h.run("saveText()"),before,"unversioned modern save must not silently migrate");
   h.store.rps3 = JSON.stringify({ v: 99, G: {}, R: 1 }); h.run("ld('3')"); assert.equal(h.run("G.n.q"), q);
   h.store.rps3 = "{not json"; h.run("ld('3')"); assert.equal(h.run("G.n.q"), q);
   h.store.rps3 = JSON.stringify({ v: 2, G: { S: {} }, R: 1 }); h.run("ld('3')"); assert.equal(h.run("G.n.q"), q);

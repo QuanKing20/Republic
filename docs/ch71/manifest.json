@@ -1,0 +1,347 @@
+{
+  "schema": "republic-ch71-combined-ch70/1",
+  "name": "Republic Combined CH70 Successor Candidate CH71 (internal)",
+  "label": "INTERNAL COMPARISON \u2014 NOT AN APPROVED RELEASE",
+  "branch": "freebuff/ch71-combined-ch70-1218",
+  "base": {
+    "commit": "37e070bf14bc53ca61661eef3a16fde43b0700d5",
+    "pr": 357,
+    "role": "CH68 combined successor candidate (CH65 layers + CH66 mechanics + CH67 workspaces + phase-label fixes)"
+  },
+  "pinned": {
+    "ch68": {
+      "commit": "37e070bf14bc53ca61661eef3a16fde43b0700d5",
+      "pr": 357
+    },
+    "ch70": {
+      "commit": "19a50c7c9c4f1849e65e666b36108f87f7e4c0a3",
+      "pr": 358,
+      "branch": "claude/project-thread-9ar445",
+      "role": "Chamber A/B and History A/B desktop designs; default off; standalone output isolated to dist/ChamberV846-CH70; CH71 combined output dist/ChamberV848"
+    },
+    "ch65": {
+      "commit": "45343068927caf75cd3f88b5952b7fbe9fad7aa0",
+      "pr": 353
+    },
+    "ch67": {
+      "commit": "54a32f6c80e8f57573a4ba5810e571878ca22ff5",
+      "pr": 354
+    },
+    "ch66": {
+      "commit": "a0131f98988112475cf1d1e230192e51ea3d0f32",
+      "pr": 355
+    }
+  },
+  "ch70Layer": {
+    "inherited": {
+      "schema": "republic-ch70-overlay/1",
+      "pin": "19a50c7c9c4f1849e65e666b36108f87f7e4c0a3",
+      "pr": 358,
+      "branch": "claude/project-thread-9ar445 (claude/ch70-chamber-history-1218)",
+      "base": "54a32f6c80e8f57573a4ba5810e571878ca22ff5",
+      "role": "Chamber A/B and History A/B desktop designs; default off; controls are production controls moved, not rebuilt",
+      "overlay": {
+        "src/chamber-ch70.css": {
+          "sha256": "e841d2cd7538b4dfc8b38487b89d0cf3a04ae99649ab53ea3b9d18600efe2e66",
+          "bytes": 11365
+        },
+        "src/chamber-ch70.js": {
+          "sha256": "41d36b46c1783d5389d670cd5b6bf52e1378ac5b720578f468273c533994bc30",
+          "bytes": 15108
+        }
+      },
+      "switches": "?ch70c=A|B|off (Chamber, Alt+Shift+Y), ?ch70h=A|B|off (History, Alt+Shift+U)",
+      "default": "off",
+      "provisionalPreference": "CH70 Chamber B and History A preferred provisionally as part of the full-play combination; all variants retained and default stays off",
+      "standaloneIsolation": "dist/ChamberV846-CH70 (PR #358 originally wrote dist/ChamberV846, which collides with isolated CH67 standalone V846; CH71 redirects it)",
+      "standaloneBuildSha256": "821f71d7ab80ad1e60fcba4df0f21ebc8dd6736f080c2c86e27cb5a6c8f9d71a"
+    },
+    "loadOrder": "after CH63 and CH67 CSS/JS, before CH61-R1 and CH65-R1",
+    "standaloneIsolation": "dist/ChamberV846-CH70",
+    "combinedIsolation": "dist/ChamberV848"
+  },
+  "provisional": {
+    "note": "Chamber B + History A + Laws A + Stories B is the CH71 provisional full-play combination. It is offered as one launcher mode and is never selected automatically; all 21 CH68 modes and the four CH70 alternatives remain available and default stays all-off.",
+    "mode": "provisional-full",
+    "query": "Game/index.html?ch70c=B&ch70h=A&ch67l=A&ch67s=B"
+  },
+  "defaultOff": {
+    "rule": "With no query or setting, all CH65/CH67/CH70 overlays are off; CH71 does not select a winner.",
+    "switches": {
+      "ch58": "?ch58=on|off or Alt+Shift+F",
+      "ch57": "?ch57=A|B|C (or ?ch53=A|B|C) or Alt+Shift+P",
+      "ch57cat": "?ch57cat=1 opts a NEW career into catalog v2; legacy saves stay v1",
+      "elections": "Settings > Elections screen, ?elx=0|1|2|3, or in-page switch",
+      "office": "Settings > Office screen, ?ofx=0|1|2|3, or in-page switch",
+      "ch59": "?ch59=on|off (Alt+Shift+G); variants ?ch59v=A|B (Alt+Shift+H)",
+      "ch52": "?ch52=on|off (Alt+Shift+L)",
+      "ch63": "?ch63=on|off turns both CH52 and CH59 on (Alt+Shift+K); fails closed if either layer is missing",
+      "ch67Stories": "?ch67s=A|B|off or Alt+Shift+J",
+      "ch67Laws": "?ch67l=A|B|off or Alt+Shift+M",
+      "ch70Chamber": "?ch70c=A|B|off or Alt+Shift+Y",
+      "ch70History": "?ch70h=A|B|off or Alt+Shift+U"
+    }
+  },
+  "modes": [
+    {
+      "id": "default",
+      "label": "Default \u00b7 all overlays off",
+      "query": "Game/index.html",
+      "note": "Exact V8.4.2 default presentation; no automatic winner."
+    },
+    {
+      "id": "ch58",
+      "label": "CH58 finish",
+      "query": "Game/index.html?ch58=on",
+      "note": "Cross-screen finish overlay."
+    },
+    {
+      "id": "people-a",
+      "label": "People A \u00b7 Directory cards",
+      "query": "Game/index.html?ch57=A",
+      "note": "CH57 People A with CH61-R1 header/compact fixes."
+    },
+    {
+      "id": "people-b",
+      "label": "People B \u00b7 Split directory",
+      "query": "Game/index.html?ch57=B",
+      "note": "CH57 People B with content-aware hero."
+    },
+    {
+      "id": "people-c",
+      "label": "People C \u00b7 Compact table",
+      "query": "Game/index.html?ch57=C",
+      "note": "CH57 People C with content-aware hero."
+    },
+    {
+      "id": "people-a-cat2",
+      "label": "People A + catalog v2",
+      "query": "Game/index.html?ch57=A&ch57cat=1",
+      "note": "New career only: 112 identities (12 appended CH57 identities)."
+    },
+    {
+      "id": "elections-a",
+      "label": "Elections A \u00b7 Race board",
+      "query": "Game/index.html?elx=1",
+      "note": "CH56 Elections A."
+    },
+    {
+      "id": "elections-b",
+      "label": "Elections B \u00b7 Ballot sheet",
+      "query": "Game/index.html?elx=2",
+      "note": "CH56 Elections B with CH61-R1 contrast fix."
+    },
+    {
+      "id": "elections-c",
+      "label": "Elections C \u00b7 Terrain desk",
+      "query": "Game/index.html?elx=3",
+      "note": "CH56 Elections C."
+    },
+    {
+      "id": "office-a",
+      "label": "Office A \u00b7 Triage desk",
+      "query": "Game/index.html?ofx=1",
+      "note": "CH56 Office A with CH61-R1 queue contrast fix."
+    },
+    {
+      "id": "office-b",
+      "label": "Office B \u00b7 Day sheet",
+      "query": "Game/index.html?ofx=2",
+      "note": "CH56 Office B with CH61-R1 power-card contrast fix."
+    },
+    {
+      "id": "office-c",
+      "label": "Office C \u00b7 Authority board",
+      "query": "Game/index.html?ofx=3",
+      "note": "CH56 Office C with CH61-R1 contrast fix."
+    },
+    {
+      "id": "ch59-a",
+      "label": "CH59 A \u00b7 Analytic layouts",
+      "query": "Game/index.html?ch59=on&ch59v=A",
+      "note": "Economy/Energy/History/Justice layouts."
+    },
+    {
+      "id": "ch59-b",
+      "label": "CH59 B \u00b7 Analytic layouts",
+      "query": "Game/index.html?ch59=on&ch59v=B",
+      "note": "Alternate compact analytic layouts."
+    },
+    {
+      "id": "ch52",
+      "label": "CH52 \u00b7 Institutional overlay",
+      "query": "Game/index.html?ch52=on",
+      "note": "Laws status index/filter, Courts docket first, Justice levers."
+    },
+    {
+      "id": "ch63-both",
+      "label": "CH63 \u00b7 CH52 + CH59 together",
+      "query": "Game/index.html?ch63=on",
+      "note": "Both switches on, with CH63 resolved precedence."
+    },
+    {
+      "id": "stories-a",
+      "label": "Stories A \u00b7 Case workbench",
+      "query": "Game/index.html?ch67s=A",
+      "note": "CH67 Stories workbench: file list left, selected decision and record right."
+    },
+    {
+      "id": "stories-b",
+      "label": "Stories B \u00b7 Agenda",
+      "query": "Game/index.html?ch67s=B",
+      "note": "CH67 Stories agenda: live decisions on cards with world chronology alongside."
+    },
+    {
+      "id": "laws-a",
+      "label": "Laws A \u00b7 Register",
+      "query": "Game/index.html?ch67l=A",
+      "note": "CH67 Lawbook register: status chips, dense table, provisions and history pane."
+    },
+    {
+      "id": "laws-b",
+      "label": "Laws B \u00b7 Statute book",
+      "query": "Game/index.html?ch67l=B",
+      "note": "CH67 Lawbook statute book: status rail, chapters by year, expandable laws."
+    },
+    {
+      "id": "provisional-combined",
+      "label": "Provisional \u00b7 Laws A + Stories B",
+      "query": "Game/index.html?ch67l=A&ch67s=B",
+      "note": "Reviewer's provisional preference; not selected automatically and not a release choice."
+    },
+    {
+      "id": "chamber-a",
+      "label": "Chamber A \u00b7 Floor board",
+      "query": "Game/index.html?ch70c=A",
+      "note": "CH70 Chamber A: seating plan and live desk beside each other."
+    },
+    {
+      "id": "chamber-b",
+      "label": "Chamber B \u00b7 Rail board",
+      "query": "Game/index.html?ch70c=B",
+      "note": "CH70 Chamber B: desk left, hemicycle centre, floor right."
+    },
+    {
+      "id": "history-a",
+      "label": "History A \u00b7 Ledger",
+      "query": "Game/index.html?ch70h=A",
+      "note": "CH70 History A: chronological career ledger with production record panels."
+    },
+    {
+      "id": "history-b",
+      "label": "History B \u00b7 Year board",
+      "query": "Game/index.html?ch70h=B",
+      "note": "CH70 History B: year columns with production record panels below."
+    },
+    {
+      "id": "provisional-full",
+      "label": "Provisional full play \u00b7 Chamber B + History A + Laws A + Stories B",
+      "query": "Game/index.html?ch70c=B&ch70h=A&ch67l=A&ch67s=B",
+      "note": "CH71 provisional full-play combination: Chamber B, History A, Laws A, Stories B. Not selected automatically; not a release choice."
+    }
+  ],
+  "launcher": {
+    "file": "LAUNCH.html",
+    "sha256": "fc2090258fe881d6e29eb8e554b39f73e926b37052fcf7e0cb396a297cfd7eb1",
+    "modes": 26
+  },
+  "files": {
+    "index.html": "fc0c817036d52f76bad40ff4136f3bfd2755835d1a905cc299b2a3489c4361f2",
+    "LAUNCH.html": "fc2090258fe881d6e29eb8e554b39f73e926b37052fcf7e0cb396a297cfd7eb1",
+    "src/chamber-ch70.css": {
+      "sha256": "e841d2cd7538b4dfc8b38487b89d0cf3a04ae99649ab53ea3b9d18600efe2e66",
+      "bytes": 11365
+    },
+    "src/chamber-ch70.js": {
+      "sha256": "41d36b46c1783d5389d670cd5b6bf52e1378ac5b720578f468273c533994bc30",
+      "bytes": 15108
+    },
+    "src/chamber-ch67.css": "7e6953cbfe8de5e0bcb99c5f81143acf986b6673f790358326b82a6e75d632e9",
+    "src/chamber-ch67.js": "1a520e327bc158d9c81deb489ce96117516b66aef5aef0cc275e71e400bd8fe1",
+    "CH70-INHERITED.json": "bd9fb3ec6031bcb9c6d43646c772fe0c2b278c7983cb967a5f79cec841b0f809",
+    "CH68-INHERITED.json": "bbefc45ea564fe3e8f6bae2151be1dfb51e63c283444c1091988a4e6b57f197a"
+  },
+  "compatibility": [
+    {
+      "rule": "Default mode is all overlays off",
+      "result": "compatible"
+    },
+    {
+      "rule": "CH70 overlay present",
+      "result": "compatible"
+    },
+    {
+      "rule": "CH70 loads after CH63 and CH67",
+      "result": "compatible"
+    },
+    {
+      "rule": "CH70 loads before CH61-R1 and CH65-R1",
+      "result": "compatible"
+    },
+    {
+      "rule": "CH67 loads before CH70",
+      "result": "compatible"
+    },
+    {
+      "rule": "CH65-R1 stays last comparison layer",
+      "result": "compatible"
+    },
+    {
+      "rule": "CH66 elect() mechanics present in candidate",
+      "result": "compatible"
+    },
+    {
+      "rule": "CH66 nextBallotYr present in candidate",
+      "result": "compatible"
+    },
+    {
+      "rule": "CH66 hq overrides present in candidate",
+      "result": "compatible"
+    },
+    {
+      "rule": "CH68 CH19 corrections present in candidate",
+      "result": "compatible"
+    },
+    {
+      "rule": "CH68 CH56 correction present in candidate",
+      "result": "compatible"
+    },
+    {
+      "rule": "CH67 files still match pinned overlay",
+      "result": "compatible"
+    },
+    {
+      "rule": "CH70 files match pinned overlay",
+      "result": "compatible"
+    },
+    {
+      "rule": "CH70 standalone build output isolated from CH67 V846 and CH71 V848",
+      "result": "compatible"
+    },
+    {
+      "rule": "CH70 standalone build present in CH71 tree",
+      "result": "compatible"
+    },
+    {
+      "rule": "All 21 CH68 modes preserved",
+      "result": "compatible"
+    },
+    {
+      "rule": "26 launcher modes",
+      "result": "compatible"
+    },
+    {
+      "rule": "provisional full-play mode includes Chamber B, History A, Laws A, Stories B",
+      "result": "compatible"
+    },
+    {
+      "rule": "CH70 small-window control tradeoff reported (A loses controls at 1280x720; B keeps them)",
+      "result": "compatible"
+    },
+    {
+      "rule": "no nested ZIP in candidate",
+      "result": "compatible"
+    }
+  ],
+  "provenanceMethod": "Reuses the verified CH68 candidate (V847), adds the pinned CH70 overlay verified byte-for-byte (LF-normalized) against 19a50c7c9, adds CH70 after CH67 and before CH61-R1/CH65-R1, keeps all earlier pins/receipts, and writes CH71-MANIFEST.json. CH70 standalone output is isolated to dist/ChamberV846-CH70; CH71 writes dist/ChamberV848."
+}

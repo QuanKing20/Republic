@@ -1,0 +1,6 @@
+{
+ "_note": "Shrunk counterexamples found by tools/qa/lab/props.js. Each is replayed on every run so a fixed defect cannot return unnoticed. Remove an entry only when the rule itself changes.",
+ "cases": [
+  { "prop": "parser-decimal-forms", "value": { "tenths": 5, "tax": "income" }, "why": "\"by .5 points\" parsed as 5 points, ten times the stated tax change (fixed in 7af2122)", "found": "2026-12-07" }
+ ]
+}

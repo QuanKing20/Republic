@@ -1,0 +1,33 @@
+{
+  "schema": "republic-ch73-package/1",
+  "label": "INTERNAL COMPARISON \u2014 NOT AN APPROVED RELEASE",
+  "branch": "freebuff/ch73-package-gate-keyboard-1219",
+  "base": "8a1966860a54d6123f6b14f7053307e36a4493be",
+  "pinnedCh70": "19a50c7c9c4f1849e65e666b36108f87f7e4c0a3",
+  "files": 730,
+  "indexSha256": "d4ddbc53f37f11ef0afe5c4c3b976aeda0be20bf9c6292f65ece4d39433ccb69",
+  "launcherSha256": "2fd749335f572322a604b9568f596c6a8be095b67dfc70e3b04e968f1f4d14ba",
+  "modes": 26,
+  "zip": "dist/Republic-CH73-Package-Gate-Keyboard-1219.zip",
+  "bytes": 18856735,
+  "sha256": "c781ac8d53ed7d734903332594140fc3f63dc897ec83faf855afda992c811307",
+  "entries": 733,
+  "verifiedExtractionFiles": 730,
+  "badFiles": 0,
+  "nestedZips": 0,
+  "contains": [
+    "Game/ (CH71 candidate + CH73 keyboard overlay + CH70 Chamber/History + CH66/67/68 layers)",
+    "LAUNCH.html (26 modes, default all-off)",
+    "CH73-MANIFEST.json",
+    "CH73-INHERITED.json",
+    "CH71-INHERITED.json",
+    "CH68-INHERITED.json",
+    "CH65-INHERITED.json",
+    "CH67-INHERITED.json",
+    "CH70-INHERITED.json",
+    "START HERE.html",
+    "INTERNAL-COMPARISON-NOT-FOR-RELEASE.txt",
+    "PACKAGE-README.txt",
+    "PACKAGE-SHA256SUMS.txt"
+  ]
+}

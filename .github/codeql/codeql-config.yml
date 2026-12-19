@@ -1,0 +1,9 @@
+name: republic-codeql
+# Default query suite (low false-positive rate). `security-extended` and `security-and-quality` are deliberately not enabled until
+# the default results have been triaged: a noisy scan trains reviewers to ignore it.
+paths-ignore:
+  - legacy            # the untouched original game, never edited
+  - assets            # binary art
+  - qa-report         # generated evidence
+  - node_modules
+  - tests/fixtures    # vendored audit data

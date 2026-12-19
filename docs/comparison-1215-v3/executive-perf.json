@@ -1,0 +1,39 @@
+{
+  "schema": "republic-executive-perf-v3",
+  "chromium": "159.0.8154.6",
+  "viewport": "1440x900",
+  "fixture": "governor seed 5, 13 ticks, one bill on desk",
+  "modes": {
+    "original": {
+      "fullMedianMs": 3.7,
+      "fullP95Ms": 6.5,
+      "samples": 42,
+      "nodes": 276,
+      "viewHtml": 18431,
+      "hero": true,
+      "banner": true,
+      "heapAfterGC": 9186668
+    },
+    "a": {
+      "fullMedianMs": 2.7,
+      "fullP95Ms": 3.4,
+      "samples": 42,
+      "nodes": 229,
+      "viewHtml": 14136,
+      "hero": true,
+      "banner": false,
+      "heapAfterGC": 9189636
+    },
+    "b": {
+      "fullMedianMs": 1.4,
+      "fullP95Ms": 1.7,
+      "samples": 42,
+      "nodes": 39,
+      "viewHtml": 3515,
+      "hero": true,
+      "banner": false,
+      "heapAfterGC": 9187592
+    }
+  },
+  "errors": []
+}

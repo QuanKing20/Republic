@@ -59,7 +59,9 @@ test("the Executive tab lists the legislative program: control, leaders, request
 test("player text in a bill title is escaped in the program", () => {
   const { g, spId } = setup(37);
   g.run(`(function(){const lead=who(${spId});const b=mkB('<img src=x>',[{t:'sp',k:'inf',d:1}],{id:lead.id,p:lead.p},h0(),G.bid++);fileBill(b,'SH',true);G.bills.push(b)})()`);
-  assert.ok(!/<img src=x>/.test(g.run("progH('S')")));
+  const html = g.run("progH('S')");
+  assert.ok(!/<img src=x>/.test(html), "the raw tag never reaches the page");
+  assert.match(html, /&lt;img src=x&gt;/, "the title is shown, escaped (a page that drops the bill would pass the check above for the wrong reason)");
 });
 test("the desk panel reports the implementing department's capacity", () => {
   const { g, bid } = setup(38);

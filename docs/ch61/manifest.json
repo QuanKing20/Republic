@@ -1,0 +1,395 @@
+{
+  "schema": "republic-ch61-consolidated-comparison/1",
+  "name": "Chamber Consolidated Desktop Comparison (internal)",
+  "label": "INTERNAL COMPARISON — NOT AN APPROVED RELEASE",
+  "base": {
+    "pr": 345,
+    "head": "a78f29c4c2ed89e3c5971a58f9f09607d7660eee",
+    "branch": "claude/chamber-cross-screen-finish-1217",
+    "content": "V8.4.1 (#337/#51 4be6ae7b) + CH58 a78f29c4"
+  },
+  "sourcePins": {
+    "ch51V841": {
+      "pin": "4be6ae7b6ee295b6a850dc3d3d3dc9652393edfa",
+      "pr": 337,
+      "role": "verified V8.4.1 package base and default-off overlay"
+    },
+    "ch58": {
+      "pin": "a78f29c4c2ed89e3c5971a58f9f09607d7660eee",
+      "pr": 345,
+      "role": "cross-screen finish overlay"
+    },
+    "ch57R1": {
+      "pin": "c2f810becc3d8142402f7413c86572185c69d190",
+      "pr": 344,
+      "role": "People layouts A/B/C and versioned portrait catalog v2 (author: Freebuff 1; not independently certified)"
+    },
+    "ch56": {
+      "pin": "1c0d01e1789a5eb2562f35c735d6646f57ecf005",
+      "pr": 342,
+      "role": "Elections A/B/C and Office A/B/C comparison views (author: Claude)"
+    }
+  },
+  "productionFrozen": {
+    "index.html": {
+      "sha256Lf": "3eeb5f701e14a953585da1529de67c0a4c7a23f4fc21cfb3533836cc1306235b",
+      "gitBlob": "e1bdbc41b7ff2d5eebb31164bd7e9ff73b3da6f5",
+      "status": "frozen_unchanged",
+      "note": "LF"
+    },
+    "src/menu.js": {
+      "sha256Lf": "9cf79804aa7af5173a4507b3b1f5c264ab4101afaa6c02c04e748246a00706b7",
+      "gitBlob": "c2f7475b81081a624fa9f2bc90b1ecff3d21db62",
+      "status": "frozen_unchanged",
+      "note": "LF"
+    },
+    "src/ui.js": {
+      "sha256Lf": "136bbc2ebf17fb3487bbe59a61f018214993f77a1a7b94ee643a2cca38f3e6be",
+      "gitBlob": "17c95b1bacec7ca0dd156cc3f4a5d55d9160816d",
+      "status": "frozen_unchanged",
+      "note": "LF"
+    },
+    "src/screens.js": {
+      "sha256Lf": "c89215dd86cd4c43880884f9f4c1d68ebdcfe6fd40daf14ab6f21c0fac21f26a",
+      "gitBlob": "d589777379c81e39f206f773bd8db9aa3818bc75",
+      "status": "frozen_unchanged",
+      "note": "LF"
+    },
+    "assets/portraits/index.js": {
+      "sha256Lf": "c723279d0314da7d3743e4a611382a5bc788c2844d160b34a317020074d33d72",
+      "gitBlob": "b5e5644bc160a566507ff4a023098c6ec392d836",
+      "status": "frozen_unchanged",
+      "note": "working tree CRLF canonicalized to LF for comparison (see CH57-R1)"
+    }
+  },
+  "defaultOff": {
+    "rule": "With no query or setting, every game screen renders the exact V8.4.1/CH58-off default (V8.4.2 default).",
+    "newSettings": "Settings gains two explicit comparison fields: Elections screen (comparison build) and Office screen (comparison build). Both default to Original and are stored in the V8.4.1 comparison namespace (comparisonStorage rpsSet), never production rpsSet.",
+    "switches": {
+      "ch57": "?ch57=A|B|C (or ?ch53=A|B|C); Alt+Shift+P cycles off -> A -> B -> C -> off",
+      "catalog": "?ch57cat=1 opts a NEW career into catalog v2 (base 100 + 12 CH57 identities). Legacy saves keep v1.",
+      "elections": "Settings > Elections screen, or ?elx=0|1|2|3, or the in-page Original/A/B/C switch (ST.elx)",
+      "office": "Settings > Office screen, or ?ofx=0|1|2|3, or the in-page Original/A/B/C switch (ST.ofx)",
+      "ch58": "?ch58=on|off or Alt+Shift+F"
+    }
+  },
+  "layers": {
+    "ch56": {
+      "overlays": [
+        {
+          "file": "src/raceview.js",
+          "source": "comparison/ch56/raceview.js",
+          "pin": "1c0d01e1789a5eb2562f35c735d6646f57ecf005",
+          "gitBlob": "0e768cafc576d34647747b0ac400fe50a78168ed",
+          "sha256": "bd570db8d13bb6f8bce00632fe28b74485c57f78700ba3db29016e31bcbedc32",
+          "bytes": 28086
+        },
+        {
+          "file": "src/deskview.js",
+          "source": "comparison/ch56/deskview.js",
+          "pin": "1c0d01e1789a5eb2562f35c735d6646f57ecf005",
+          "gitBlob": "5f7f2426df4511d53b87a3c689e630619d1fc959",
+          "sha256": "95203221a5871381b1deb0dd33f445d186ecd1760b137944a24cfab75f14d7a9",
+          "bytes": 13812
+        },
+        {
+          "file": "src/ch56.css",
+          "source": "comparison/ch56/ch56.css",
+          "pin": "1c0d01e1789a5eb2562f35c735d6646f57ecf005",
+          "gitBlob": "01fd07e3958ada342030df17fdec5943b80759c6",
+          "sha256": "c908b7200e9e0e44d878e40a717e65773ba9698c298ab17afaa860c27b8820c5",
+          "bytes": 22715
+        }
+      ],
+      "patches": [
+        {
+          "file": "src/menu.js",
+          "change": "ST defaults add elx/ofx; two explicit Settings selects; banner yields to active Elections/Office comparison views"
+        },
+        {
+          "file": "src/ui.js",
+          "change": "dispatch Office through dkPick and Elections through rkPick; identity functions when off"
+        },
+        {
+          "file": "src/elections.js",
+          "change": "explicit precedence: while CH56 ST.elx > 0 the Elections screen uses the CH56 variant; at elx=0 the inherited V8.4.1 Elections preview choice is unchanged"
+        },
+        {
+          "file": "index.html",
+          "change": "load ch56.css and raceview.js/deskview.js"
+        }
+      ],
+      "adaptation": "CH56 targeted production localStorage rpsSet; this package stores ST.elx/ST.ofx in V8.4.1 comparisonStorage (rpsSet), matching the preview namespace and leaving production settings untouched. All other CH56 logic and CSS are byte-identical to #342."
+    },
+    "ch57": {
+      "overlays": [
+        {
+          "file": "src/chamber-ch57-people.js",
+          "source": "tools/qa/ch57/chamber-ch57-people.js",
+          "pin": "c2f810becc3d8142402f7413c86572185c69d190",
+          "gitBlob": "c08f0ff5a9282bb1beb03c591ef2638220a0c39d",
+          "sha256": "2e9c9126fe5fd3f58f7882e1950cd3303ea2cce2c384578a07e4e7853fe83032",
+          "bytes": 39526
+        },
+        {
+          "file": "src/chamber-ch57-people.css",
+          "source": "tools/qa/ch57/chamber-ch57-people.css",
+          "pin": "c2f810becc3d8142402f7413c86572185c69d190",
+          "gitBlob": "dfbb21059229d271801d178af3d726a67af50e86",
+          "sha256": "298577931507ea29d031cd6974c928557413742113da6d93a7d5e43bcc7205ac",
+          "bytes": 31057
+        },
+        {
+          "file": "src/chamber-ch57-catalog.js",
+          "source": "tools/qa/ch57/catalog-v2.json",
+          "pin": "c2f810becc3d8142402f7413c86572185c69d190",
+          "gitBlob": "94594598b522afdd9a07a72b84542716309fe658",
+          "sha256": "7dffb4f2cdc1035c1eb74d00639f2ef26298262d317422dfd00d7233ca207b77",
+          "bytes": 11956
+        }
+      ],
+      "assets": {
+        "assets/portraits/cast301a.webp": "cb53474a5a2dc1f405ac98c5b81f5b322f0f551e3aeded4a22dba36da3f272cb",
+        "assets/portraits/cast301b.webp": "8317e04d47aa1fffaf6357513d33b5b4c15e413f67684cab39369e6a93166f78",
+        "assets/portraits/cast301c.webp": "d425b3d56280501c45a232640549de1aabeec766846d5dc060abe47e24b0ce5f",
+        "assets/portraits/cast301d.webp": "6205b0e8d6084de1ef237014c77475ec46902e157c28280e1d710bb4e031bcd4",
+        "assets/portraits/cast301e.webp": "0e0b996026771f892b7bcc4111c0658d5bab7f4c4d640dbef3707d0e08f55d25",
+        "assets/portraits/cast302a.webp": "37634bda285ab2fb614b68947663d0b9565e0c99e3d50bf073dd6cd93c40cc97",
+        "assets/portraits/cast302b.webp": "4a5c2bee2bcbc20a8f791af7ca46a407c14016bece34437436fd91acbf256f1e",
+        "assets/portraits/cast302c.webp": "b3bf2b6b9817dd9fd0905fae0816e87b5fc8d1b26e3c4b79c77a1878b368d9a4",
+        "assets/portraits/cast302d.webp": "fb7a92290acc6b036219f0a8a421f30a7c0428c2bd86b881eb47c1289bad9d1a",
+        "assets/portraits/cast302e.webp": "60913c39642f1bfef1fa8a78d04cbdfc15ed30773baddd47c09331a426a4db76",
+        "assets/portraits/cast303a.webp": "797b02d20a5f977b7b7805e030fc82d55a6c0b15546b153c3c92e56cb3803085",
+        "assets/portraits/cast303b.webp": "b3c60d06e80bb21068dbdd31e14f6e813abef8e4e4d8b686c5c3eb132b8d65d5",
+        "assets/portraits/cast303c.webp": "3c1bbcb19addc1b731f05eb8901c8c60e379d9de9a2fbd99b45891ed226002ae",
+        "assets/portraits/cast303d.webp": "06afc44f5ca700a667d7950c1f1baba7e7094aa6a194fe3f01941e124e67852e",
+        "assets/portraits/cast303e.webp": "0c8f2179d1b9e72df9935c4d90b1263e20956489714cf518dd32528ce3e29200",
+        "assets/portraits/cast304a.webp": "b8c67eb8037b160aa58e97b7707323611e863557973dc0d5f39ba63bd8567032",
+        "assets/portraits/cast304b.webp": "88ef39ccb441adb3269a116a92b7e527bd63101862f8aac26cbd9f8c00ec5124",
+        "assets/portraits/cast304c.webp": "65e73ac6cad6baf07b49e6e502e94d372276718e1da78d22d69fe9db28aa349a",
+        "assets/portraits/cast304d.webp": "5993d71e3f703f9104d72a08a9879798577120702cab6065dd18491058eeb654",
+        "assets/portraits/cast304e.webp": "9bbb7f6430ec4ed3b22a6f5587c29f351aa81a8a5d34210b296a50a0a3e5ae24",
+        "assets/portraits/cast305a.webp": "8faecf549ab6af7dc3ecd487cf9b4e2a6f82974cb1937c7eecbf15cc39f57b0b",
+        "assets/portraits/cast305b.webp": "ab7e9c96669760d2c399e996d5f0827c476264e5ca3c1ce6e8db814eddb0f4ca",
+        "assets/portraits/cast305c.webp": "5d83384dec47e48a0c4b77ad04028fbe2a62de0c75e5be7259b15cbd9098b726",
+        "assets/portraits/cast305d.webp": "59f057f001da6744444073d20ac2313ddddb47ff3b00ba797f69963983dada93",
+        "assets/portraits/cast305e.webp": "93dd3c75cc34fddaafe35193e56a215cf52b090d992734bd8d85cac85456ccb6",
+        "assets/portraits/cast306a.webp": "5e819169e31b8ee8c52d68f150111ca1d07be8ee200bd741d0194eed522ee152",
+        "assets/portraits/cast306b.webp": "4548d37ed2e023d53ffe10c034a3ee71865c5b1520393a22d1a5009ed5dcc668",
+        "assets/portraits/cast306c.webp": "59c772e15258ff5c5bcbc6ec41f4019042307cf47d6bbaf4082be7344bd351da",
+        "assets/portraits/cast306d.webp": "eb794c5411639686ca295c7a5f007770e1a83645759162c33eefc3642fd19da8",
+        "assets/portraits/cast306e.webp": "4488d6ed1307ef36bdd4e041032349bbc8b297ac953de69a501ac661b72abd90",
+        "assets/portraits/cast307a.webp": "f77fb36c41e7b7ed656ada6b5b95b8b90f1c7a91f0ad40ea7e7684c259b6963f",
+        "assets/portraits/cast307b.webp": "21d1341b52704b08d3cb8002352ba73e1d6bd576d9c05ad88dc142c3d6adadf8",
+        "assets/portraits/cast307c.webp": "a36ddc4242d6294a8d7cf155437a4ae2b10bd1d30fe39ae3c23805454f12095f",
+        "assets/portraits/cast307d.webp": "a509dbaaec0f9162a4a90bd4789720966aa6a3319154d236a810a896570ebb49",
+        "assets/portraits/cast307e.webp": "b1041a67356de134e0e17eb1840d61983d687541be9f0f5465446d9c094057b6",
+        "assets/portraits/cast308a.webp": "157197656701d10b1ab05e4293c4bb4340458383d7b64045949ab2ed54e6d4f8",
+        "assets/portraits/cast308b.webp": "fc3ec093b5018346466a949b002e400d1c64ca3779d506dc05d249b9a0ffa475",
+        "assets/portraits/cast308c.webp": "8caa424c4c5a2d62d19a1fd696b1500ea25056fb24908bb775208e72fc590406",
+        "assets/portraits/cast308d.webp": "8e683e0b77487e965b40295f8b525c5ba371c0c68001b2e7cf63189a8e4a6bc7",
+        "assets/portraits/cast308e.webp": "d7095a9a58be326bdca4bac09fa666f18a8320350cd15282b6c31d5f2da1a5ed",
+        "assets/portraits/cast309a.webp": "377a6c8ebb09aa078a8bede7193a0adae436d1654ca48996ce7b66dfdd17a071",
+        "assets/portraits/cast309b.webp": "2a061afea33346184226002e2f27a47d2950a2e69801eeeb4051abd238d8d059",
+        "assets/portraits/cast309c.webp": "ef4daf4b2e40793da06ede4a3fff7c78ff541e56b05e63f55be006b898a2c2a7",
+        "assets/portraits/cast309d.webp": "586b53a410bddd27b448c13791606fe5a88503e1971419ccbdad8d0f294cfe2c",
+        "assets/portraits/cast309e.webp": "fb1a3614cbaef828b5e0ab987fcbc9c7d5c77f8dfc8390a28f28642055448417",
+        "assets/portraits/cast310a.webp": "ef976ddd21fc68bf4a0a6b1263ec6ea8e43e2ed0288c9f2c365d8fb62c26c9f2",
+        "assets/portraits/cast310b.webp": "d912e8dad8b1dab5a860aafb9daa6901fddbeb6388ff3e16e58ecc23d4efa3bb",
+        "assets/portraits/cast310c.webp": "b7a3b94ae29d7ca8889448b6045a04018eda6498c0d1e240f73e4dd2e80010ea",
+        "assets/portraits/cast310d.webp": "67350b781101fae0fbc55e8bcf860eadaf04c4a26cc09dc4742400dc21c86585",
+        "assets/portraits/cast310e.webp": "c222b79a86111ce6a75bb2909f28da111710ee6035b9c1f3463a9e27790e2ca5",
+        "assets/portraits/cast311a.webp": "d37b2b15100b5962e109c68ff661127cdc844a4997f1be7d588c943b6734466a",
+        "assets/portraits/cast311b.webp": "059dc1566eb30ab6c33f955ab485a194350a62ce218d1f691ff58d78bc1438a6",
+        "assets/portraits/cast311c.webp": "8a90fcdda58e83374ca91c65bf6c0d5eca8f6db010246ac20423930a4e640f81",
+        "assets/portraits/cast311d.webp": "3238abd257de44ef2a07df041a1d662c759dc382fdd59511d5ef90c06f9d9a0c",
+        "assets/portraits/cast311e.webp": "98e54f8594131f5f48ba731a26185b2bb8b1e2510f34d6878e598eafefc591bc",
+        "assets/portraits/cast312a.webp": "3b0a278fd7018e7fcbbd9b9fbd482ecd618deb23f1eff62ebe49edd28a80fd15",
+        "assets/portraits/cast312b.webp": "ed06fe2b282967dac7aa943c8c1bb84067be63f454e78323f246d2b9374d73f5",
+        "assets/portraits/cast312c.webp": "a57c3e0d1a0534611ceddcc1019d04ddac89752c9a96bbf8c0833531598a3c06",
+        "assets/portraits/cast312d.webp": "c4967f344cdd72faf3b59b4c05c05b6a64f41838d42ec03abd8388c6d7558b5d",
+        "assets/portraits/cast312e.webp": "d7508f4620e9cb492b17209767ceac50b37200c5f5165cc4a939a0db0b0b4dfb"
+      },
+      "catalog": {
+        "version": 2,
+        "baseVersion": 1,
+        "baseCount": 100,
+        "added": [
+          "cast301",
+          "cast302",
+          "cast303",
+          "cast304",
+          "cast305",
+          "cast306",
+          "cast307",
+          "cast308",
+          "cast309",
+          "cast310",
+          "cast311",
+          "cast312"
+        ],
+        "scriptSha256": "f6d8c63766d6d9b862eb8fab3f61f34b4992672e429948a14d9f57a26d98c2b7"
+      },
+      "patches": [
+        {
+          "file": "index.html",
+          "change": "load ch57 People CSS last and catalog + People script after CH58, before main.js; CH61-R1 CSS and JS load after CH57"
+        }
+      ]
+    },
+    "ch51": {
+      "pin": "4be6ae7b6ee295b6a850dc3d3d3dc9652393edfa",
+      "checks": [
+        {
+          "file": "src/chamber-v84-a11y.js",
+          "sha256": "1a812ad8296d6735b54c7e446087942b200f824d2559a242d52543bb34caffca",
+          "match": true
+        }
+      ]
+    },
+    "ch58": {
+      "pin": "a78f29c4c2ed89e3c5971a58f9f09607d7660eee",
+      "checks": [
+        {
+          "file": "src/chamber-ch58.js",
+          "sha256": "39795f04b739764cd1e843b92a32f1c42ae74cf51b7509dc83196e7ebe988bae",
+          "match": true
+        },
+        {
+          "file": "src/chamber-ch58.css",
+          "sha256": "d402c89ede351d22634fe13ce3fa33ecd557aa08b109c1345ce282a2003aa707",
+          "match": true
+        }
+      ]
+    }
+  },
+  "conflicts": [
+    {
+      "rule": "CH57 overlay does not overwrite any catalog id",
+      "result": "compatible"
+    },
+    {
+      "rule": "CH56 patch targets unique in built copy",
+      "result": "compatible"
+    },
+    {
+      "rule": "CH56/CH57/CH58 target distinct screens",
+      "result": "compatible"
+    },
+    {
+      "rule": "CH56 overlay keeps its own comparison views only when ST.elx/ST.ofx > 0",
+      "result": "compatible"
+    },
+    {
+      "rule": "CH56 Elections overrides CH19 preview only when explicitly active",
+      "result": "compatible"
+    },
+    {
+      "rule": "CH57 overlay defaults off",
+      "result": "compatible"
+    },
+    {
+      "rule": "CH58 overlay defaults off",
+      "result": "compatible"
+    }
+  ],
+  "controls": {
+    "note": "No automatic best-of: every overlay is default off and every variant is chosen explicitly by the player/reviewer.",
+    "settings": [
+      "Elections screen (comparison build): Original / A · Race board / B · Standings sheet / C · Terrain desk",
+      "Office screen (comparison build): Original / A · Triage / B · Day sheet / C · Authority board"
+    ],
+    "queries": {
+      "ch57": "?ch57=A|B|C (or ?ch53=A|B|C); Alt+Shift+P cycles off -> A -> B -> C -> off",
+      "catalog": "?ch57cat=1 opts a NEW career into catalog v2 (base 100 + 12 CH57 identities). Legacy saves keep v1.",
+      "elections": "Settings > Elections screen, or ?elx=0|1|2|3, or the in-page Original/A/B/C switch (ST.elx)",
+      "office": "Settings > Office screen, or ?ofx=0|1|2|3, or the in-page Original/A/B/C switch (ST.ofx)",
+      "ch58": "?ch58=on|off or Alt+Shift+F"
+    },
+    "keys": [
+      "Alt+Shift+P CH57 off/A/B/C cycle",
+      "Alt+Shift+F CH58 on/off",
+      "Alt+G Designs"
+    ]
+  },
+  "ch61R1": {
+    "task": "CH61-R1 integrated compatibility and usability blockers (same branch/PR #349)",
+    "files": {
+      "src/ch61-r1.css": {
+        "sha256": "60fb2b4859fc12881872d908c16fcb7c8c26764dabc99dfcc3104ed94690cc68",
+        "bytes": 9763
+      },
+      "src/ch61-r1.js": {
+        "sha256": "1958f3f72301f6a06e03cc3127e7b1887ec3d0d50720ef36dd478789a236ce56",
+        "bytes": 4718
+      }
+    },
+    "patches": [
+      {
+        "file": "src/raceview.js",
+        "change": "switch buttons get type=button; Original gets aria-pressed=false (selected variant already has aria-pressed=true)"
+      },
+      {
+        "file": "src/deskview.js",
+        "change": "switch buttons get type=button; Original gets aria-pressed=false (selected variant already has aria-pressed=true)"
+      },
+      {
+        "file": "src/ui.js",
+        "change": "default-off accessibility repair: Nation metric button accessible name now comes from its visible text (fixes label-content-name-mismatch); no visual change"
+      }
+    ],
+    "corrections": [
+      {
+        "id": "ch56-switch",
+        "issue": "P1 active variant visually indistinguishable and Original missing aria-pressed",
+        "fix": "CH61-R1 CSS gives selected (gold fill + ring) and unselected (dark outline) distinct states with hover/focus/disabled; markup records aria-pressed on all four buttons"
+      },
+      {
+        "id": "ch56-contrast",
+        "issue": "P1 washed-out Office A/C and Elections B contrast under foundation theme",
+        "fix": "CH61-R1 CSS overrides the global brass button fill for Office queue rows, power cards and ballot heading, with readable hover/focus/disabled states"
+      },
+      {
+        "id": "nation-map-a11y",
+        "issue": "inherited label-content-name-mismatch on two Nation condition metric buttons",
+        "fix": "removed the conflicting aria-label in the copy so the visible text is the accessible name; aria-pressed retained; screenshots/text unchanged"
+      },
+      {
+        "id": "people-header-clip",
+        "issue": "P1 CH57 People B subtitle clipped/occluded by directory panel; A/C fixed-height headers risked the same at wraps or zoom",
+        "fix": "CH61-R1 CSS sets content-aware auto height with 72px/96px minimum for all three People heroes and wraps the heading row"
+      },
+      {
+        "id": "people-compact",
+        "issue": "P2 People A roster is 8797px tall in dense 1440 and hard to scan",
+        "fix": "CH61-R1 adds an optional Compact · 24 per page view in People A, default Show all. It only hides card boxes visually; all people, stable portrait allocation, search/filter/dossiers, initials counts and saves are unchanged. No game state or storage is written."
+      }
+    ]
+  },
+  "priorities": [
+    {
+      "conflict": "CH56 Elections views vs inherited V8.4.1 CH19/CH26 Elections preview (A-E; default dusk = C)",
+      "resolution": "Explicit variant wins only while ST.elx > 0 (Settings, ?elx, or in-page switch). Default CH56 Original (elx=0) leaves the inherited V8.4.1 preview untouched. No automatic best-of.",
+      "disclosed": true
+    }
+  ],
+  "provenanceMethod": "Frozen overlay copies under tools/qa/ch61 are hash-verified against the exact git blobs of their source pins at build time; base dist/ChamberV84Consolidated is copied from dist/ChamberV842 (V8.4.1 + CH58).",
+  "files": {
+    "index.html": "0b854e52bb759cd9226671a8f7e3aafb73c371e14e3325af2588ee064012efe6",
+    "src/menu.js": "2c5de1a243980705dcc4e90187f642823994b79d6197705c7262b82390dcd7d0",
+    "src/ui.js": "d68a358d9d13c1ec4d3698268889f5724f2deeb0e66c51eb0881f01d39509ab2",
+    "src/elections.js": "85ea0bddbd55c349a0bdf5a8c50e88bdc0f2df8d399cee83cdcc7ed13bbe0a48",
+    "src/raceview.js": "302188966826d47b3b6d20c11903e7f385c7161eb61b2826e3cd6a014601d09c",
+    "src/deskview.js": "a86e247d0224850118d884ca05f4bea77a0e12bf53c163804247e068fc940e85",
+    "src/ch56.css": "c908b7200e9e0e44d878e40a717e65773ba9698c298ab17afaa860c27b8820c5",
+    "src/chamber-ch57-catalog.js": "f6d8c63766d6d9b862eb8fab3f61f34b4992672e429948a14d9f57a26d98c2b7",
+    "src/chamber-ch57-people.js": "2e9c9126fe5fd3f58f7882e1950cd3303ea2cce2c384578a07e4e7853fe83032",
+    "src/chamber-ch57-people.css": "298577931507ea29d031cd6974c928557413742113da6d93a7d5e43bcc7205ac",
+    "src/ch61-r1.css": "60fb2b4859fc12881872d908c16fcb7c8c26764dabc99dfcc3104ed94690cc68",
+    "src/ch61-r1.js": "1958f3f72301f6a06e03cc3127e7b1887ec3d0d50720ef36dd478789a236ce56"
+  },
+  "frozenBaseV842": {
+    "files": "copied from dist/ChamberV842 (V8.4.1 built from pin 4be6ae7b + CH58 a78f29c4)",
+    "indexSha256BeforeCh61": "38f2a40f35318e70f0473400a6284725b5a990304680a704b5663396298952e2"
+  }
+}

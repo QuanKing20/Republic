@@ -9,7 +9,11 @@ const pwSgn=v=>(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(1);
 const pwBar=(v,max,tip)=>{const w=Math.min(50,Math.abs(v)/max*50);return`<span class="mtb sg" data-t="${esc(tip||"")}" tabindex="0"><u></u><i style="${v>=0?`left:50%;width:${w}%;background:var(--ok)`:`right:50%;width:${w}%;background:var(--no)`}"></i></span>`};
 const pwPos=(v,max,tip)=>`<span class="mtb" data-t="${esc(tip||"")}" tabindex="0"><i style="left:0;width:${Math.min(100,v/max*100)}%;background:var(--br)"></i></span>`;
 function pwDrivers(){const dr={};for(const e of G.pub||[])dr[e.k]=(dr[e.k]||0)+wt(e);return Object.entries(dr).filter(x=>Math.abs(x[1])>=.3).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,8)}
-function pwHead(){return`<div class="tabs"><button class="${PWV?"":"on"}" onclick="PWV=0;render()">Newspapers</button><button class="${PWV?"on":""}" onclick="PWV=1;render()">Poll Watch</button></div>`}
+// One row of press navigation. The mastheads and Poll Watch used to be two stacked rows of tabs, and the right 40 % of
+// both rows was empty. The mastheads are the papers, not a second level, so they share the row with the report; the
+// edition date closes it on the right so the bar reads as front matter, not as a settings panel.
+function pwHead(){const o=OUT[NWS]?NWS:"led";
+ return `<div class="tabs press-tabs" role="group" aria-label="Press views">${Object.keys(OUT).map(k=>`<button class="${!PWV&&k===o?"on":""}" aria-pressed="${!PWV&&k===o}" onclick="NWS='${k}';PWV=0;render()">${esc(OUT[k].n)}</button>`).join("")}<span class="press-tabs-sep" aria-hidden="true"></span><button class="${PWV?"on":""}" aria-pressed="${!!PWV}" onclick="PWV=1;render()">Poll Watch</button><span class="press-tabs-meta">${esc(dt())} · ${esc(sn(G.home))} edition</span></div>`}
 // ---- Poll Watch: four separate measurements, then the race analysis
 const pwCard=(lab,val,sub,tip,cls)=>`<div class="pwc ${cls||""}" data-t="${esc(tip)}" tabindex="0"><small>${lab}</small><b>${val}</b><span>${sub}</span></div>`;
 const pwStack=(L)=>`<div class="stk" role="img" aria-label="${L.map(x=>x[2]+" "+Math.round(x[0])+"%").join(", ")}">${L.map(x=>`<i style="width:${Math.max(0,x[0])}%;background:${x[1]}" data-t="${esc(x[2]+": "+Math.round(x[0])+"%")}" tabindex="0"></i>`).join("")}</div><div class="legend">${L.map(x=>`<span><i style="background:${x[1]}"></i>${x[2]} ${Math.round(x[0])}%</span>`).join("")}</div>`;

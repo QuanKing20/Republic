@@ -187,7 +187,7 @@ test("legal arguments matter: the same case scores differently when the argument
 test("an order struck down as exceeding authority has consequences for the agency, the official and the record", () => {
   const g = fresh2(20); quiet(g); asExec(g, "gov"); g.run("tick(1);xNomAll('S');G.cap=4;xOrder('permit',null)");
   const o = g.run("G.ex.ord[G.ex.ord.length-1]"), a0 = g.run("agOf('S','com').ov"), er0 = g.run("agOf('S','com').err"), ap0 = g.run("appr()");
-  g.run(`(()=>{const k=ctOpen({lv:'S',src:'order',ord:${o.id},t:${JSON.stringify(o.nm)},P:[{t:'reg',d:-1,len:12}],doc:'ultra',au:.1,par:'D',pl:'state'},G.ex.ord.find(x=>x.id==${o.id}));k.provs.forEach(p=>{p.m=.99;p.ln=0});k.sal=.2;k.arg='text';k.jus=0})()`);
+  g.run(`(()=>{const k=ctOpen({lv:'S',src:'order',ord:${o.id},t:__qaData.v0,P:[{t:'reg',d:-1,len:12}],doc:'ultra',au:.1,par:'D',pl:'state'},G.ex.ord.find(x=>x.id==${o.id}));k.provs.forEach(p=>{p.m=.99;p.ln=0});k.sal=.2;k.arg='text';k.jus=0})()`, { v0: o.nm });
   for (let i = 0; i < 14 && g.run("G.ct.cs.some(c=>c.st!='closed')"); i++) g.run("tick(1)");
   assert.ok(["struck", "limited"].includes(g.run(`G.ex.ord.find(x=>x.id==${o.id}).st`)), "the order was struck"); assert.ok(g.run("agOf('S','com').ov") > a0, "the agency carries the legal setback");
   assert.ok(g.run("agOf('S','com').err") >= er0, "oversight risk rises"); assert.ok(g.run("G.pub.some(e=>e.k=='court'&&e.w<0)"), "the public notices an overreaching executive");
