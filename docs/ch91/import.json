@@ -1,0 +1,123 @@
+{
+  "expected": "safe",
+  "browser": "Chromium",
+  "fixture": "disposable genuine seeded careers, real modal/import/load/cancel clicks; no actual owner data",
+  "errors": [],
+  "results": [
+    {
+      "kind": "collision",
+      "changed": [
+        "republic.compare12.rps1"
+      ],
+      "protection": true,
+      "imported": true,
+      "blocked": false,
+      "dialogOpen": true,
+      "note": "Copied into Slot 1. Your current career and all existing saves are unchanged. Open the archive to load it.",
+      "stateUnchanged": true,
+      "archive": {
+        "visible": true,
+        "cancelStateUnchanged": true,
+        "unchangedAfterCancel": true,
+        "loadedHistorical": true,
+        "noWriteOnLoad": true
+      },
+      "pass": true
+    },
+    {
+      "kind": "full",
+      "changed": [],
+      "protection": true,
+      "imported": false,
+      "blocked": true,
+      "dialogOpen": true,
+      "note": "No empty manual save slot. Nothing was overwritten. Open the earlier preview to export that career to a file, then use Import save file in the career archive.",
+      "stateUnchanged": true,
+      "archive": null,
+      "pass": true
+    },
+    {
+      "kind": "corrupt",
+      "changed": [],
+      "protection": true,
+      "imported": false,
+      "blocked": true,
+      "dialogOpen": true,
+      "note": "That earlier save is damaged or unsupported. Nothing was changed.",
+      "stateUnchanged": true,
+      "archive": null,
+      "pass": true
+    },
+    {
+      "kind": "orphan",
+      "changed": [
+        "republic.compare12.rps2"
+      ],
+      "protection": true,
+      "imported": true,
+      "blocked": false,
+      "dialogOpen": true,
+      "note": "Copied into Slot 2. Your current career and all existing saves are unchanged. Open the archive to load it.",
+      "stateUnchanged": true,
+      "archive": {
+        "visible": true,
+        "cancelStateUnchanged": true,
+        "unchangedAfterCancel": true,
+        "loadedHistorical": true,
+        "noWriteOnLoad": true
+      },
+      "pass": true
+    },
+    {
+      "kind": "packed",
+      "changed": [
+        "republic.compare12.rps1"
+      ],
+      "protection": true,
+      "imported": true,
+      "blocked": false,
+      "dialogOpen": true,
+      "note": "Copied into Slot 1. Your current career and all existing saves are unchanged. Open the archive to load it.",
+      "stateUnchanged": true,
+      "archive": {
+        "visible": true,
+        "cancelStateUnchanged": true,
+        "unchangedAfterCancel": true,
+        "loadedHistorical": true,
+        "noWriteOnLoad": true
+      },
+      "pass": true
+    },
+    {
+      "kind": "duplicate",
+      "changed": [],
+      "protection": true,
+      "imported": true,
+      "blocked": true,
+      "dialogOpen": true,
+      "note": "Already copied into Slot 1. Your current career and all existing saves are unchanged. Open the archive to load it.",
+      "stateUnchanged": true,
+      "archive": {
+        "visible": true,
+        "cancelStateUnchanged": true,
+        "unchangedAfterCancel": true,
+        "loadedHistorical": true,
+        "noWriteOnLoad": true
+      },
+      "pass": true
+    },
+    {
+      "kind": "quota",
+      "changed": [],
+      "protection": true,
+      "imported": false,
+      "blocked": true,
+      "dialogOpen": true,
+      "note": "The earlier save could not be copied. Existing saves are untouched.",
+      "stateUnchanged": true,
+      "archive": null,
+      "pass": true
+    }
+  ],
+  "pass": true
+}
