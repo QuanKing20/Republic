@@ -1,0 +1,141 @@
+{
+  "schema": "republic-career-holdout-panel/1",
+  "mission": "CAREER-HOLDOUT-1219",
+  "assignment_comment": "https://github.com/QuanKing20/Republic/issues/65#issuecomment-7875124057",
+  "base": "829f83b3be253708d89f4522ff82581506f85eea",
+  "source_base": "0cddf1f3668faed4cb400635870d2a4b8f502d06",
+  "branch_base": "freebuff/career-path-lab-1219",
+  "artifact": {
+    "kind": "exact corrected #392 source inherited unchanged by #403 head 829f83b3be253708d89f4522ff82581506f85eea",
+    "source_label": "corrected-pr392-0cddf1f3-via-pr403-829f83b3-distinct-from-ch101-ch106",
+    "entry": "index.html",
+    "pr392": 392,
+    "pr392_head": "0cddf1f3668faed4cb400635870d2a4b8f502d06",
+    "pr403": 403,
+    "pr403_head": "829f83b3be253708d89f4522ff82581506f85eea",
+    "note": "Playwright opens this worktree's index.html and loads src/*.js directly. git diff 0cddf1f3..829f83b3 -- index.html src is empty. This is the exact corrected #392 package as inherited by #403, with legacy evidence base 0cddf1f3 and holdout base 829f83b3. It is distinct from CH101 (its candidate SHA c0db3b22... was unavailable on origin per #403) and is not conflated with CH106 (#404 renderer). No production file is edited.",
+    "ch101_comparison": {
+      "expected_sha": "c0db3b221d2ae8f4ca5bcbf9212dae0289f29099ddb1735aefa274edd9ae7a39",
+      "available": false,
+      "status": "Distinct from this source; unavailable on origin per #403. No comparison invented.",
+      "label_distinct": true
+    },
+    "ch106_comparison": {
+      "available": false,
+      "status": "CH106 is the separate #404 renderer; not used, not compared, and not conflated with this exact corrected #392 source."
+    }
+  },
+  "policies": {
+    "common": {
+      "same_schedule_budget": true,
+      "max_campaign_slots_per_quarter": 2,
+      "max_paid_buys_per_quarter": 2,
+      "note": "All holdout cases use one frozen reasonable-legal policy with the same 2 campaign schedule slots and 2 paid campaign-fund buys per quarter. No external spending. Every active campaign quarter gets a strict budget row even when zero actions are taken."
+    },
+    "reasonable": {
+      "name": "reasonable-legal",
+      "description": "During a live campaign, within the declared 2 scheduled slots and 2 paid campaign-fund buys per quarter: raise funds with the real Fundraise control while visible cash is below two paid-buy costs; use paid Field organization (fieldBuy(0)) when visible ground<55 and cash>=visible cost, and Record ads (adBuy('rec',0)) when visible recognition<60 and cash>=visible cost; spend remaining scheduled slots on a visible 'would say yes' endorsement ask, debate preparation (up to 2), a town hall only when visible preview shows +4.5 or +2.5 favorability (never the platform-penalty preview), and campaign appearances rotated to the least-covered visible bloc; if no other lawful action was available, fundraise. All effects come only from actual UI clicks and the game's own rules. Filing, petition/fee, drafting, relationships, inbox and story actions use the common non-campaign agenda."
+    }
+  },
+  "common": {
+    "timebox_minutes_per_case": 25,
+    "route_rule": "Use lawful natural gameplay only. For a citizen/organizer path, build a real grassroots base and run for the State House through actual petition/fee and filing controls; after winning and holding that first office, work toward the declared higher target when it is available, legally qualified through real controls, and ready(k) is met. For a sitting legislator path, work toward the declared target when available and ready(k) is met. If a higher target is not ready, record the exact readyMissing/availability/ballot blockers and keep working the current office. After a natural loss and departure from office, try lawful re-entry to the same path: the declared higher target when actually available and ready, else the State House when available. Never force outcomes, substitute an unrelated office, or count prepared intent as registration.",
+    "non_campaign_agenda": "Answer open inbox items with real buttons; build working relationships through People controls (1 action in a campaign quarter, 2 otherwise); draft or work bills through Drafting and Chamber controls with remaining schedule; answer stories through real story buttons (1 per quarter in office; up to 3 while out of office, prioritizing base-building: doors, house meetings, kitchen-table fundraisers, county party, local projects and crew); advance one real quarter with the visible nq(1) control.",
+    "save_load": "Mid-run once while in a live filed campaign through the real Save and Load UI slot 2: save, advance one real quarter, load, and compare exact saveText() hash and key fields. After each natural election outcome or office transition, repeat through the real UI slot 3: save, advance one real quarter, load, and compare exact saveText() hash and key fields. A final slot 3 check runs at the end.",
+    "declared_ceilings": "Every case runs at most 80 or 84 quarters within its declared ceiling and a hard 25-minute browser timebox, whichever is reached first. Quarter ceilings are frozen here before the first holdout run.",
+    "no_seed_shopping": true,
+    "no_forced_wins_or_eligibility": true,
+    "no_threshold_rng_edits": true,
+    "no_clock_manipulation": true,
+    "no_simulation_edits": true,
+    "no_production_merge": true,
+    "no_spending": true,
+    "max_campaign_slots_per_quarter": 2,
+    "max_paid_buys_per_quarter": 2
+  },
+  "cases": [
+    {
+      "id": "oh-d-9601-citizen-seat-ss",
+      "pair": "oh-d-9601",
+      "state": "OH",
+      "party": "D",
+      "name": "Avery Quinn",
+      "age": 36,
+      "start": "citizen",
+      "district": "safe",
+      "seed": 9601,
+      "background": "teacher",
+      "priorities": ["edu", "hlt"],
+      "policy": "reasonable",
+      "path": ["seat", "ss"],
+      "path_label": "citizen -> first office (State House) -> State Senate",
+      "path_class": "citizen-grassroots-first-office-to-higher",
+      "target": "ss",
+      "seed_origin": "fresh holdout seed 9601, not used in #403",
+      "max_quarters": 80
+    },
+    {
+      "id": "tx-r-9602-organizer-seat-ush",
+      "pair": "tx-r-9602",
+      "state": "TX",
+      "party": "R",
+      "name": "Blake Mercer",
+      "age": 38,
+      "start": "organizer",
+      "district": "safe",
+      "seed": 9602,
+      "background": "owner",
+      "priorities": ["inf", "tax"],
+      "policy": "reasonable",
+      "path": ["seat", "ush"],
+      "path_label": "community organizer -> first office (State House) -> U.S. House",
+      "path_class": "citizen-grassroots-first-office-to-higher",
+      "target": "ush",
+      "seed_origin": "fresh holdout seed 9602, not used in #403",
+      "max_quarters": 84
+    },
+    {
+      "id": "nc-d-9603-legislator-gov",
+      "pair": "nc-d-9603",
+      "state": "NC",
+      "party": "D",
+      "name": "Dana Whitaker",
+      "age": 45,
+      "start": "office",
+      "district": "safe",
+      "seed": 9603,
+      "background": "organizer",
+      "priorities": ["wel", "jobs"],
+      "policy": "reasonable",
+      "path": ["gov"],
+      "path_label": "sitting legislator (State House) -> Governor",
+      "path_class": "existing-legislator-to-statewide-or-federal",
+      "target": "gov",
+      "seed_origin": "fresh holdout seed 9603, not used in #403",
+      "max_quarters": 84
+    },
+    {
+      "id": "tx-r-9604-legislator-uss",
+      "pair": "tx-r-9604",
+      "state": "TX",
+      "party": "R",
+      "name": "Reese Calder",
+      "age": 42,
+      "start": "office",
+      "district": "safe",
+      "seed": 9604,
+      "background": "owner",
+      "priorities": ["inf", "tax"],
+      "policy": "reasonable",
+      "path": ["uss"],
+      "path_label": "sitting legislator (State House) -> U.S. Senate",
+      "path_class": "existing-legislator-to-statewide-or-federal",
+      "target": "uss",
+      "seed_origin": "fresh holdout seed 9604, not used in #403",
+      "max_quarters": 84
+    }
+  ],
+  "frozen_at": "2026-12-19T21:58:29Z",
+  "frozen_before_first_holdout_run": true,
+  "distinguish_start_coverage": "No appointed-start exists in the actual wizard: the only starts are Sitting legislator (office, off=0), Community organizer (off=-1, cit=2) and Private citizen (off=-1, cit=1). Cases 9601/9602 cover citizen and organizer starts and are not treated as current or appointed officeholders."
+}

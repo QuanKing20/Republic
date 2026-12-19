@@ -1,0 +1,393 @@
+{
+  "case": "tx-r-9602-organizer-seat-ush",
+  "pair": "tx-r-9602",
+  "policy": "reasonable",
+  "status": "completed",
+  "q": 84,
+  "actions": 1293,
+  "failures": 0,
+  "pageErrors": 0,
+  "consoleErrors": 0,
+  "filings": [
+    {
+      "kind": "first-office",
+      "k": "seat",
+      "passed": true,
+      "via": "fee"
+    },
+    {
+      "kind": "first-office",
+      "k": "seat",
+      "passed": true,
+      "via": "fee"
+    },
+    {
+      "kind": "target",
+      "k": "ush",
+      "passed": true,
+      "via": "fee"
+    }
+  ],
+  "registrations": [
+    {
+      "kind": "first-office",
+      "k": "seat",
+      "passed": true
+    },
+    {
+      "kind": "first-office",
+      "k": "seat",
+      "passed": true
+    },
+    {
+      "kind": "target",
+      "k": "ush",
+      "passed": true
+    }
+  ],
+  "primaries": [
+    {
+      "yr": 2028,
+      "k": "seat",
+      "won": false,
+      "lost": true
+    },
+    {
+      "yr": 2030,
+      "k": "seat",
+      "won": true,
+      "lost": false
+    },
+    {
+      "yr": 2032,
+      "k": "seat",
+      "won": true,
+      "lost": false
+    },
+    {
+      "yr": 2034,
+      "k": "seat",
+      "won": true,
+      "lost": false
+    },
+    {
+      "yr": 2036,
+      "k": "ush",
+      "won": true,
+      "lost": false
+    },
+    {
+      "yr": 2038,
+      "k": "seat",
+      "won": true,
+      "lost": false
+    },
+    {
+      "yr": 2040,
+      "k": "seat",
+      "won": true,
+      "lost": false
+    },
+    {
+      "yr": 2042,
+      "k": "seat",
+      "won": true,
+      "lost": false
+    },
+    {
+      "yr": 2044,
+      "k": "seat",
+      "won": true,
+      "lost": false
+    },
+    {
+      "yr": 2046,
+      "k": "seat",
+      "won": true,
+      "lost": false
+    }
+  ],
+  "general": [
+    {
+      "yr": 2028,
+      "k": "seat",
+      "w": "Raul Zielinski",
+      "playerWon": false,
+      "onBallot": false,
+      "offAfter": -1
+    },
+    {
+      "yr": 2030,
+      "k": "seat",
+      "w": "Blake Mercer",
+      "playerWon": true,
+      "onBallot": true,
+      "offAfter": 0
+    },
+    {
+      "yr": 2032,
+      "k": "seat",
+      "w": "Blake Mercer",
+      "playerWon": true,
+      "onBallot": true,
+      "offAfter": 0
+    },
+    {
+      "yr": 2034,
+      "k": "seat",
+      "w": "Blake Mercer",
+      "playerWon": true,
+      "onBallot": true,
+      "offAfter": 0
+    },
+    {
+      "yr": 2036,
+      "k": "ush",
+      "w": "Blake Mercer",
+      "playerWon": true,
+      "onBallot": true,
+      "offAfter": 4
+    },
+    {
+      "yr": 2038,
+      "k": "seat",
+      "w": "Blake Mercer",
+      "playerWon": true,
+      "onBallot": true,
+      "offAfter": 4
+    },
+    {
+      "yr": 2040,
+      "k": "seat",
+      "w": "Blake Mercer",
+      "playerWon": true,
+      "onBallot": true,
+      "offAfter": 4
+    },
+    {
+      "yr": 2042,
+      "k": "seat",
+      "w": "Blake Mercer",
+      "playerWon": true,
+      "onBallot": true,
+      "offAfter": 4
+    },
+    {
+      "yr": 2044,
+      "k": "seat",
+      "w": "Blake Mercer",
+      "playerWon": true,
+      "onBallot": true,
+      "offAfter": 4
+    },
+    {
+      "yr": 2046,
+      "k": "seat",
+      "w": "Blake Mercer",
+      "playerWon": true,
+      "onBallot": true,
+      "offAfter": 4
+    }
+  ],
+  "transitions": [
+    {
+      "q": 15,
+      "kind": "won-office",
+      "from": "Community organizer",
+      "to": "State Representative",
+      "offBefore": -1,
+      "offAfter": 0,
+      "fromChamber": null,
+      "toChamber": "SH",
+      "campaignCh": "SH",
+      "campaignK": "seat",
+      "car": [
+        "Elected county party chair",
+        "Lost the 2028 race for legislative seat",
+        "Elected: legislative seat, 2030",
+        "Sworn in for the first time"
+      ]
+    },
+    {
+      "q": 39,
+      "kind": "office-transition",
+      "from": "State Representative",
+      "to": "U.S. Representative",
+      "offBefore": 0,
+      "offAfter": 4,
+      "fromChamber": "SH",
+      "toChamber": "USH",
+      "campaignCh": "USH",
+      "campaignK": "ush",
+      "car": [
+        "Elected county party chair",
+        "Lost the 2028 race for legislative seat",
+        "Elected: legislative seat, 2030",
+        "Sworn in for the first time",
+        "Elected: legislative seat, 2032",
+        "Elected: legislative seat, 2034",
+        "Elected: U.S. House, 2036"
+      ]
+    }
+  ],
+  "authorityChecks": [
+    {
+      "trigger": {
+        "q": 15,
+        "kind": "won-office",
+        "from": "Community organizer",
+        "to": "State Representative",
+        "offBefore": -1,
+        "offAfter": 0,
+        "fromChamber": null,
+        "toChamber": "SH",
+        "campaignCh": "SH",
+        "campaignK": "seat",
+        "car": [
+          "Elected county party chair",
+          "Lost the 2028 race for legislative seat",
+          "Elected: legislative seat, 2030",
+          "Sworn in for the first time"
+        ]
+      },
+      "passed": true,
+      "checks": {
+        "offCorrect": true,
+        "officeNameCorrect": true,
+        "chamberMatches": true,
+        "memberInChamber": true,
+        "introOptsHasChamber": true,
+        "draftingSelectHasChamber": true,
+        "chamberTabHasChamber": true,
+        "committeesAssigned": true
+      }
+    },
+    {
+      "trigger": {
+        "q": 39,
+        "kind": "office-transition",
+        "from": "State Representative",
+        "to": "U.S. Representative",
+        "offBefore": 0,
+        "offAfter": 4,
+        "fromChamber": "SH",
+        "toChamber": "USH",
+        "campaignCh": "USH",
+        "campaignK": "ush",
+        "car": [
+          "Elected county party chair",
+          "Lost the 2028 race for legislative seat",
+          "Elected: legislative seat, 2030",
+          "Sworn in for the first time",
+          "Elected: legislative seat, 2032",
+          "Elected: legislative seat, 2034",
+          "Elected: U.S. House, 2036"
+        ]
+      },
+      "passed": true,
+      "checks": {
+        "offCorrect": true,
+        "officeNameCorrect": true,
+        "chamberMatches": true,
+        "memberInChamber": true,
+        "introOptsHasChamber": true,
+        "draftingSelectHasChamber": true,
+        "chamberTabHasChamber": true,
+        "committeesAssigned": true
+      }
+    }
+  ],
+  "saveLoad": [
+    {
+      "kind": "mid-run",
+      "q": 0,
+      "loadedQ": 0,
+      "sameText": true,
+      "sameFields": true
+    },
+    {
+      "kind": "post-outcome",
+      "q": 7,
+      "loadedQ": 7,
+      "sameText": true,
+      "sameFields": true
+    },
+    {
+      "kind": "post-outcome",
+      "q": 15,
+      "loadedQ": 15,
+      "sameText": true,
+      "sameFields": true
+    },
+    {
+      "kind": "post-outcome",
+      "q": 23,
+      "loadedQ": 23,
+      "sameText": true,
+      "sameFields": true
+    },
+    {
+      "kind": "post-outcome",
+      "q": 31,
+      "loadedQ": 31,
+      "sameText": true,
+      "sameFields": true
+    },
+    {
+      "kind": "post-outcome",
+      "q": 39,
+      "loadedQ": 39,
+      "sameText": true,
+      "sameFields": true
+    },
+    {
+      "kind": "post-outcome",
+      "q": 47,
+      "loadedQ": 47,
+      "sameText": true,
+      "sameFields": true
+    },
+    {
+      "kind": "post-outcome",
+      "q": 55,
+      "loadedQ": 55,
+      "sameText": true,
+      "sameFields": true
+    },
+    {
+      "kind": "post-outcome",
+      "q": 63,
+      "loadedQ": 63,
+      "sameText": true,
+      "sameFields": true
+    },
+    {
+      "kind": "post-outcome",
+      "q": 71,
+      "loadedQ": 71,
+      "sameText": true,
+      "sameFields": true
+    },
+    {
+      "kind": "post-outcome",
+      "q": 79,
+      "loadedQ": 79,
+      "sameText": true,
+      "sameFields": true
+    },
+    {
+      "kind": "final",
+      "q": 84,
+      "loadedQ": 84,
+      "sameText": true,
+      "sameFields": true
+    }
+  ],
+  "final": {
+    "q": 84,
+    "office": "U.S. Representative",
+    "off": 4,
+    "laws": 7,
+    "cash": 9
+  }
+}

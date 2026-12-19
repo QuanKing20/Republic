@@ -1,0 +1,280 @@
+{
+  "case": "tx-r-9604-legislator-uss",
+  "pair": "tx-r-9604",
+  "policy": "reasonable",
+  "status": "completed",
+  "q": 84,
+  "actions": 1190,
+  "failures": 0,
+  "pageErrors": 0,
+  "consoleErrors": 0,
+  "filings": [
+    {
+      "kind": "target",
+      "k": "uss",
+      "passed": true,
+      "via": "fee"
+    }
+  ],
+  "registrations": [
+    {
+      "kind": "target",
+      "k": "uss",
+      "passed": true
+    }
+  ],
+  "primaries": [
+    {
+      "yr": 2028,
+      "k": "seat",
+      "won": true,
+      "lost": false
+    },
+    {
+      "yr": 2030,
+      "k": "seat",
+      "won": true,
+      "lost": false
+    },
+    {
+      "yr": 2032,
+      "k": "seat",
+      "won": true,
+      "lost": false
+    },
+    {
+      "yr": 2034,
+      "k": "seat",
+      "won": true,
+      "lost": false
+    },
+    {
+      "yr": 2036,
+      "k": "seat",
+      "won": true,
+      "lost": false
+    },
+    {
+      "yr": 2038,
+      "k": "seat",
+      "won": true,
+      "lost": false
+    },
+    {
+      "yr": 2040,
+      "k": "uss",
+      "won": true,
+      "lost": false
+    },
+    {
+      "yr": 2046,
+      "k": "seat",
+      "won": true,
+      "lost": false
+    }
+  ],
+  "general": [
+    {
+      "yr": 2028,
+      "k": "seat",
+      "w": "Reese Calder",
+      "playerWon": true,
+      "onBallot": true,
+      "offAfter": 0
+    },
+    {
+      "yr": 2030,
+      "k": "seat",
+      "w": "Reese Calder",
+      "playerWon": true,
+      "onBallot": true,
+      "offAfter": 0
+    },
+    {
+      "yr": 2032,
+      "k": "seat",
+      "w": "Reese Calder",
+      "playerWon": true,
+      "onBallot": true,
+      "offAfter": 0
+    },
+    {
+      "yr": 2034,
+      "k": "seat",
+      "w": "Reese Calder",
+      "playerWon": true,
+      "onBallot": true,
+      "offAfter": 0
+    },
+    {
+      "yr": 2036,
+      "k": "seat",
+      "w": "Reese Calder",
+      "playerWon": true,
+      "onBallot": true,
+      "offAfter": 0
+    },
+    {
+      "yr": 2038,
+      "k": "seat",
+      "w": "Reese Calder",
+      "playerWon": true,
+      "onBallot": true,
+      "offAfter": 0
+    },
+    {
+      "yr": 2040,
+      "k": "uss",
+      "w": "Reese Calder",
+      "playerWon": true,
+      "onBallot": true,
+      "offAfter": 5
+    },
+    {
+      "yr": 2046,
+      "k": "seat",
+      "w": "Reese Calder",
+      "playerWon": true,
+      "onBallot": true,
+      "offAfter": 5
+    }
+  ],
+  "transitions": [
+    {
+      "q": 55,
+      "kind": "office-transition",
+      "from": "State Representative",
+      "to": "U.S. Senator",
+      "offBefore": 0,
+      "offAfter": 5,
+      "fromChamber": "SH",
+      "toChamber": "USS",
+      "campaignCh": "USS",
+      "campaignK": "uss",
+      "car": [
+        "Elected: legislative seat, 2028",
+        "Elected: legislative seat, 2030",
+        "Elected: legislative seat, 2032",
+        "Elected: legislative seat, 2034",
+        "Elected: legislative seat, 2036",
+        "Elected: legislative seat, 2038",
+        "Elected: U.S. Senate, 2040"
+      ]
+    }
+  ],
+  "authorityChecks": [
+    {
+      "trigger": {
+        "q": 55,
+        "kind": "office-transition",
+        "from": "State Representative",
+        "to": "U.S. Senator",
+        "offBefore": 0,
+        "offAfter": 5,
+        "fromChamber": "SH",
+        "toChamber": "USS",
+        "campaignCh": "USS",
+        "campaignK": "uss",
+        "car": [
+          "Elected: legislative seat, 2028",
+          "Elected: legislative seat, 2030",
+          "Elected: legislative seat, 2032",
+          "Elected: legislative seat, 2034",
+          "Elected: legislative seat, 2036",
+          "Elected: legislative seat, 2038",
+          "Elected: U.S. Senate, 2040"
+        ]
+      },
+      "passed": true,
+      "checks": {
+        "offCorrect": true,
+        "officeNameCorrect": true,
+        "chamberMatches": true,
+        "memberInChamber": true,
+        "introOptsHasChamber": true,
+        "draftingSelectHasChamber": true,
+        "chamberTabHasChamber": true,
+        "committeesAssigned": true
+      }
+    }
+  ],
+  "saveLoad": [
+    {
+      "kind": "mid-run",
+      "q": 5,
+      "loadedQ": 5,
+      "sameText": true,
+      "sameFields": true
+    },
+    {
+      "kind": "post-outcome",
+      "q": 7,
+      "loadedQ": 7,
+      "sameText": true,
+      "sameFields": true
+    },
+    {
+      "kind": "post-outcome",
+      "q": 15,
+      "loadedQ": 15,
+      "sameText": true,
+      "sameFields": true
+    },
+    {
+      "kind": "post-outcome",
+      "q": 23,
+      "loadedQ": 23,
+      "sameText": true,
+      "sameFields": true
+    },
+    {
+      "kind": "post-outcome",
+      "q": 31,
+      "loadedQ": 31,
+      "sameText": true,
+      "sameFields": true
+    },
+    {
+      "kind": "post-outcome",
+      "q": 39,
+      "loadedQ": 39,
+      "sameText": true,
+      "sameFields": true
+    },
+    {
+      "kind": "post-outcome",
+      "q": 47,
+      "loadedQ": 47,
+      "sameText": true,
+      "sameFields": true
+    },
+    {
+      "kind": "post-outcome",
+      "q": 55,
+      "loadedQ": 55,
+      "sameText": true,
+      "sameFields": true
+    },
+    {
+      "kind": "post-outcome",
+      "q": 79,
+      "loadedQ": 79,
+      "sameText": true,
+      "sameFields": true
+    },
+    {
+      "kind": "final",
+      "q": 84,
+      "loadedQ": 84,
+      "sameText": true,
+      "sameFields": true
+    }
+  ],
+  "final": {
+    "q": 84,
+    "office": "U.S. Senator",
+    "off": 5,
+    "laws": 6,
+    "cash": 0
+  }
+}

@@ -1,0 +1,317 @@
+{
+  "case": "oh-d-9601-citizen-seat-ss",
+  "pair": "oh-d-9601",
+  "policy": "reasonable",
+  "status": "completed",
+  "q": 80,
+  "actions": 1150,
+  "failures": 0,
+  "pageErrors": 0,
+  "consoleErrors": 0,
+  "filings": [
+    {
+      "kind": "first-office",
+      "k": "seat",
+      "passed": true,
+      "via": "petition"
+    },
+    {
+      "kind": "target",
+      "k": "ss",
+      "passed": true,
+      "via": "petition"
+    }
+  ],
+  "registrations": [
+    {
+      "kind": "first-office",
+      "k": "seat",
+      "passed": true
+    },
+    {
+      "kind": "target",
+      "k": "ss",
+      "passed": true
+    }
+  ],
+  "primaries": [
+    {
+      "yr": 2028,
+      "k": "seat",
+      "won": true,
+      "lost": false
+    },
+    {
+      "yr": 2030,
+      "k": "seat",
+      "won": true,
+      "lost": false
+    },
+    {
+      "yr": 2032,
+      "k": "seat",
+      "won": true,
+      "lost": false
+    },
+    {
+      "yr": 2034,
+      "k": "ss",
+      "won": true,
+      "lost": false
+    },
+    {
+      "yr": 2036,
+      "k": "seat",
+      "won": true,
+      "lost": false
+    },
+    {
+      "yr": 2040,
+      "k": "seat",
+      "won": true,
+      "lost": false
+    },
+    {
+      "yr": 2044,
+      "k": "seat",
+      "won": true,
+      "lost": false
+    }
+  ],
+  "general": [
+    {
+      "yr": 2028,
+      "k": "seat",
+      "w": "Avery Quinn",
+      "playerWon": true,
+      "onBallot": true,
+      "offAfter": 0
+    },
+    {
+      "yr": 2030,
+      "k": "seat",
+      "w": "Avery Quinn",
+      "playerWon": true,
+      "onBallot": true,
+      "offAfter": 0
+    },
+    {
+      "yr": 2032,
+      "k": "seat",
+      "w": "Avery Quinn",
+      "playerWon": true,
+      "onBallot": true,
+      "offAfter": 0
+    },
+    {
+      "yr": 2034,
+      "k": "ss",
+      "w": "Avery Quinn",
+      "playerWon": true,
+      "onBallot": true,
+      "offAfter": 3
+    },
+    {
+      "yr": 2036,
+      "k": "seat",
+      "w": "Avery Quinn",
+      "playerWon": true,
+      "onBallot": true,
+      "offAfter": 3
+    },
+    {
+      "yr": 2040,
+      "k": "seat",
+      "w": "Avery Quinn",
+      "playerWon": true,
+      "onBallot": true,
+      "offAfter": 3
+    },
+    {
+      "yr": 2044,
+      "k": "seat",
+      "w": "Avery Quinn",
+      "playerWon": true,
+      "onBallot": true,
+      "offAfter": 3
+    }
+  ],
+  "transitions": [
+    {
+      "q": 7,
+      "kind": "won-office",
+      "from": "Private citizen",
+      "to": "State Representative",
+      "offBefore": -1,
+      "offAfter": 0,
+      "fromChamber": null,
+      "toChamber": "SH",
+      "campaignCh": "SH",
+      "campaignK": "seat",
+      "car": [
+        "The school board voted to keep Lincoln Elementary open.",
+        "Elected: legislative seat, 2028",
+        "Sworn in for the first time"
+      ]
+    },
+    {
+      "q": 31,
+      "kind": "office-transition",
+      "from": "State Representative",
+      "to": "State Senator",
+      "offBefore": 0,
+      "offAfter": 3,
+      "fromChamber": "SH",
+      "toChamber": "SS",
+      "campaignCh": "SS",
+      "campaignK": "ss",
+      "car": [
+        "The school board voted to keep Lincoln Elementary open.",
+        "Elected: legislative seat, 2028",
+        "Sworn in for the first time",
+        "The county found money to keep the Maple Street program running.",
+        "Elected: legislative seat, 2030",
+        "Elected: legislative seat, 2032",
+        "Elected: State Senate, 2034"
+      ]
+    }
+  ],
+  "authorityChecks": [
+    {
+      "trigger": {
+        "q": 7,
+        "kind": "won-office",
+        "from": "Private citizen",
+        "to": "State Representative",
+        "offBefore": -1,
+        "offAfter": 0,
+        "fromChamber": null,
+        "toChamber": "SH",
+        "campaignCh": "SH",
+        "campaignK": "seat",
+        "car": [
+          "The school board voted to keep Lincoln Elementary open.",
+          "Elected: legislative seat, 2028",
+          "Sworn in for the first time"
+        ]
+      },
+      "passed": true,
+      "checks": {
+        "offCorrect": true,
+        "officeNameCorrect": true,
+        "chamberMatches": true,
+        "memberInChamber": true,
+        "introOptsHasChamber": true,
+        "draftingSelectHasChamber": true,
+        "chamberTabHasChamber": true,
+        "committeesAssigned": true
+      }
+    },
+    {
+      "trigger": {
+        "q": 31,
+        "kind": "office-transition",
+        "from": "State Representative",
+        "to": "State Senator",
+        "offBefore": 0,
+        "offAfter": 3,
+        "fromChamber": "SH",
+        "toChamber": "SS",
+        "campaignCh": "SS",
+        "campaignK": "ss",
+        "car": [
+          "The school board voted to keep Lincoln Elementary open.",
+          "Elected: legislative seat, 2028",
+          "Sworn in for the first time",
+          "The county found money to keep the Maple Street program running.",
+          "Elected: legislative seat, 2030",
+          "Elected: legislative seat, 2032",
+          "Elected: State Senate, 2034"
+        ]
+      },
+      "passed": true,
+      "checks": {
+        "offCorrect": true,
+        "officeNameCorrect": true,
+        "chamberMatches": true,
+        "memberInChamber": true,
+        "introOptsHasChamber": true,
+        "draftingSelectHasChamber": true,
+        "chamberTabHasChamber": true,
+        "committeesAssigned": true
+      }
+    }
+  ],
+  "saveLoad": [
+    {
+      "kind": "mid-run",
+      "q": 1,
+      "loadedQ": 1,
+      "sameText": true,
+      "sameFields": true
+    },
+    {
+      "kind": "post-outcome",
+      "q": 7,
+      "loadedQ": 7,
+      "sameText": true,
+      "sameFields": true
+    },
+    {
+      "kind": "post-outcome",
+      "q": 15,
+      "loadedQ": 15,
+      "sameText": true,
+      "sameFields": true
+    },
+    {
+      "kind": "post-outcome",
+      "q": 23,
+      "loadedQ": 23,
+      "sameText": true,
+      "sameFields": true
+    },
+    {
+      "kind": "post-outcome",
+      "q": 31,
+      "loadedQ": 31,
+      "sameText": true,
+      "sameFields": true
+    },
+    {
+      "kind": "post-outcome",
+      "q": 39,
+      "loadedQ": 39,
+      "sameText": true,
+      "sameFields": true
+    },
+    {
+      "kind": "post-outcome",
+      "q": 55,
+      "loadedQ": 55,
+      "sameText": true,
+      "sameFields": true
+    },
+    {
+      "kind": "post-outcome",
+      "q": 71,
+      "loadedQ": 71,
+      "sameText": true,
+      "sameFields": true
+    },
+    {
+      "kind": "final",
+      "q": 80,
+      "loadedQ": 80,
+      "sameText": true,
+      "sameFields": true
+    }
+  ],
+  "final": {
+    "q": 80,
+    "office": "State Senator",
+    "off": 3,
+    "laws": 8,
+    "cash": 12
+  }
+}

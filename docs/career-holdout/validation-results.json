@@ -1,0 +1,768 @@
+{
+  "schema": "republic-career-holdout-validation-results/1",
+  "mission": "CAREER-HOLDOUT-1219",
+  "assignment_comment": 7875124057,
+  "gate": {
+    "path": "tools/qa/career-holdout/strict-gate.cjs",
+    "sha256_lf": "008b93f9f0da03709efbdf1657f901f847245e86d2b15c4ac54328be10267a9a",
+    "schema": "republic-career-holdout-strict-gate/1",
+    "tree_algorithm": "Sorted top-level src/*.js basenames (JavaScript default .sort()); each line is '<basename>:<sha256 hex of LF-normalized UTF-8 bytes>'; lines are joined with a single '\\n' (no trailing newline); the UTF-8 result is hashed with SHA-256. The entry hash is SHA-256 of LF-normalized index.html bytes."
+  },
+  "runner": {
+    "path": "tools/qa/career-holdout/run-validation.cjs",
+    "sha256_lf": "67541447e20a2a4de4f87485e8a8115744036b0eb052cdabebbfc23f2b0e4bfb"
+  },
+  "legacy_panel": {
+    "path": "docs/career-path/panel.json",
+    "base": "0cddf1f3668faed4cb400635870d2a4b8f502d06",
+    "sha256_lf": "bd3df51c12d977c453ad59d41992b434331a63e0a67211b99e07bbce73452bfe"
+  },
+  "old_evidence": {
+    "panel": {
+      "path": "docs/career-path/panel.json",
+      "bytes": 8766,
+      "sha256_lf": "bd3df51c12d977c453ad59d41992b434331a63e0a67211b99e07bbce73452bfe"
+    },
+    "summary_json": {
+      "path": "docs/career-path/summary.json",
+      "bytes": 324843,
+      "sha256_lf": "8f09e269bdc4faa0c793a395bca3a0adcc03e632f1745931c6798a580a05c355"
+    },
+    "summary_csv": {
+      "path": "docs/career-path/summary.csv",
+      "bytes": 2071,
+      "sha256_lf": "4b160150e46e1c37a824e37a8a32b9913e1458cc588ba3808fff7ef04a8edb1b"
+    },
+    "receipts_json": {
+      "path": "docs/career-path/receipts.json",
+      "bytes": 70208,
+      "sha256_lf": "9b3f573b28d866f94356b38515b88dfe01ec4f26819245ef944659353c8933d1"
+    },
+    "screenshots_json": {
+      "path": "docs/career-path/screenshots.json",
+      "bytes": 80983,
+      "sha256_lf": "c872f29d2d59e4acef8c67ae2e5585688e7685ae050b7d8d5472915f108585b7"
+    },
+    "replay_json": {
+      "path": "docs/career-path/replay/replay.json",
+      "bytes": 6014,
+      "sha256_lf": "edfe3e95f4b7ac651aaa611cea403dc89cc84ef79a1c0fc1bc290801bd3025d0"
+    },
+    "career_fix_hosted_json": {
+      "path": "docs/career-path/career-fix-hosted.json",
+      "bytes": 4213,
+      "sha256_lf": "23790cd985c8692c3acaa0c34ff407e4285776f8bb312fb8cf8bb8c35f61fa4f"
+    },
+    "old_test": {
+      "path": "tests/career-path-harness.test.js",
+      "bytes": 30417,
+      "sha256_lf": "d29be1ff2c4f68d3cc0c45b2011d917e6593fad685c2ae1ca0aae3c16cdafd49"
+    },
+    "old_harness": {
+      "path": "tools/qa/career-path/career-path.cjs",
+      "bytes": 74788,
+      "sha256_lf": "0645b3b653b33f4f4636c3a1a404b5e0cf3d589b241ff932b244de44b41317b7"
+    },
+    "old_summarize": {
+      "path": "tools/qa/career-path/summarize.cjs",
+      "bytes": 20561,
+      "sha256_lf": "0e4236048d25beb5bdc4e35b8ab495816b0210f4ba705bf445a02b6709573f13"
+    },
+    "old_replay": {
+      "path": "tools/qa/career-path/replay.cjs",
+      "bytes": 17092,
+      "sha256_lf": "07fc3e2559e422e6fa9e4080781d0a716406fce0d70490ed7f29e23031269041"
+    },
+    "old_receipts": {
+      "path": "tools/qa/career-path/receipts.cjs",
+      "bytes": 13596,
+      "sha256_lf": "a6f12c4ff1f2d4ef7c0425877a06d0d7e5de00b66e4ebe89d9635b2622201acb"
+    },
+    "raw_ca-d-9401-ordinary": {
+      "path": "docs/career-path/raw/ca-d-9401-ordinary.json",
+      "bytes": 901521,
+      "sha256_lf": "cefa136a59a854812166836ec23df9ee189628b70e0a75b3735deaef891eff5c"
+    },
+    "raw_ca-d-9401-reasonable": {
+      "path": "docs/career-path/raw/ca-d-9401-reasonable.json",
+      "bytes": 928820,
+      "sha256_lf": "0c663454d8176f24a9902341aa09a4e65548fbd0173cf48ebd1f68735d4cf1e8"
+    },
+    "raw_tx-r-9402-ordinary": {
+      "path": "docs/career-path/raw/tx-r-9402-ordinary.json",
+      "bytes": 865118,
+      "sha256_lf": "1604eaca251b62a2b241f6a2b4dc1b8835ffc7fb1eae339f5e3c9d7702082ce4"
+    },
+    "raw_tx-r-9402-reasonable": {
+      "path": "docs/career-path/raw/tx-r-9402-reasonable.json",
+      "bytes": 877131,
+      "sha256_lf": "18b95a3b5c59e0cee8f3b2bc041cd9ff08b3ffe69785b0fcc3ef667c6ddc4120"
+    },
+    "raw_oh-r-9403-ordinary": {
+      "path": "docs/career-path/raw/oh-r-9403-ordinary.json",
+      "bytes": 923290,
+      "sha256_lf": "8f2fc1e539b221c4487bbdefeb953b7e3731e0cd0bca70ced4b97f20261b82eb"
+    },
+    "raw_oh-r-9403-reasonable": {
+      "path": "docs/career-path/raw/oh-r-9403-reasonable.json",
+      "bytes": 903859,
+      "sha256_lf": "7871d429b3b352dfee693c8064dd8353ba43d5ac3c34411daabb990643fc086b"
+    },
+    "raw_nc-d-9404-ordinary": {
+      "path": "docs/career-path/raw/nc-d-9404-ordinary.json",
+      "bytes": 905546,
+      "sha256_lf": "e31ee1a502ca79097acc24ff395471458513c377870f332de3e65490f5975e04"
+    },
+    "raw_nc-d-9404-reasonable": {
+      "path": "docs/career-path/raw/nc-d-9404-reasonable.json",
+      "bytes": 909649,
+      "sha256_lf": "6b1a947aed489ecbac4f85d78bd667d56aa99cb2b7c52395ab1785d59e3a6a11"
+    }
+  },
+  "original_records": [
+    {
+      "id": "ca-d-9401-ordinary",
+      "path": "docs/career-path/raw/ca-d-9401-ordinary.json",
+      "sha256_lf": "cefa136a59a854812166836ec23df9ee189628b70e0a75b3735deaef891eff5c",
+      "expected": {
+        "budget": true,
+        "provenance": true
+      },
+      "budget": {
+        "ok": true,
+        "errors": [],
+        "summary": {
+          "policy": "ordinary",
+          "caps": {
+            "maxScheduled": 2,
+            "maxPaidBuys": 2
+          },
+          "rows": 44,
+          "inventory_quarters": 44,
+          "scheduled_used": 88,
+          "paid_buys_used": 0,
+          "did_total": 88,
+          "zero_action_rows": [],
+          "campaign_action_rows": 44,
+          "action_trace_campaign_clicks": 88
+        },
+        "inventory_quarters": 44
+      },
+      "provenance": {
+        "ok": true,
+        "errors": [],
+        "summary": {
+          "base": "0cddf1f3668faed4cb400635870d2a4b8f502d06",
+          "tree_algorithm": "Sorted top-level src/*.js basenames (JavaScript default .sort()); each line is '<basename>:<sha256 hex of LF-normalized UTF-8 bytes>'; lines are joined with a single '\\n' (no trailing newline); the UTF-8 result is hashed with SHA-256. The entry hash is SHA-256 of LF-normalized index.html bytes.",
+          "entry_sha256": "3eeb5f701e14a953585da1529de67c0a4c7a23f4fc21cfb3533836cc1306235b",
+          "src_tree_sha256": "f38dfa132237000e75774963ac0be7b3d9d7a24f5e99cebeda84b6d7d00ab793",
+          "src_tree_raw_sha256": "f38dfa132237000e75774963ac0be7b3d9d7a24f5e99cebeda84b6d7d00ab793",
+          "src_js_files": 63,
+          "harness_path": "tools/qa/career-path/career-path.cjs",
+          "harness_sha256": "0645b3b653b33f4f4636c3a1a404b5e0cf3d589b241ff932b244de44b41317b7",
+          "intel_sha256": "b985fa461de875eb04a1b0d983a080bd12c232b7c560675fc7d699cfd3ebbb3f",
+          "worktree_entry_sha256": "3eeb5f701e14a953585da1529de67c0a4c7a23f4fc21cfb3533836cc1306235b",
+          "worktree_src_tree_sha256": "f38dfa132237000e75774963ac0be7b3d9d7a24f5e99cebeda84b6d7d00ab793"
+        }
+      }
+    },
+    {
+      "id": "ca-d-9401-reasonable",
+      "path": "docs/career-path/raw/ca-d-9401-reasonable.json",
+      "sha256_lf": "0c663454d8176f24a9902341aa09a4e65548fbd0173cf48ebd1f68735d4cf1e8",
+      "expected": {
+        "budget": true,
+        "provenance": true
+      },
+      "budget": {
+        "ok": true,
+        "errors": [],
+        "summary": {
+          "policy": "reasonable",
+          "caps": {
+            "maxScheduled": 2,
+            "maxPaidBuys": 2
+          },
+          "rows": 44,
+          "inventory_quarters": 44,
+          "scheduled_used": 84,
+          "paid_buys_used": 76,
+          "did_total": 160,
+          "zero_action_rows": [
+            15
+          ],
+          "campaign_action_rows": 43,
+          "action_trace_campaign_clicks": 160
+        },
+        "inventory_quarters": 44
+      },
+      "provenance": {
+        "ok": true,
+        "errors": [],
+        "summary": {
+          "base": "0cddf1f3668faed4cb400635870d2a4b8f502d06",
+          "tree_algorithm": "Sorted top-level src/*.js basenames (JavaScript default .sort()); each line is '<basename>:<sha256 hex of LF-normalized UTF-8 bytes>'; lines are joined with a single '\\n' (no trailing newline); the UTF-8 result is hashed with SHA-256. The entry hash is SHA-256 of LF-normalized index.html bytes.",
+          "entry_sha256": "3eeb5f701e14a953585da1529de67c0a4c7a23f4fc21cfb3533836cc1306235b",
+          "src_tree_sha256": "f38dfa132237000e75774963ac0be7b3d9d7a24f5e99cebeda84b6d7d00ab793",
+          "src_tree_raw_sha256": "f38dfa132237000e75774963ac0be7b3d9d7a24f5e99cebeda84b6d7d00ab793",
+          "src_js_files": 63,
+          "harness_path": "tools/qa/career-path/career-path.cjs",
+          "harness_sha256": "0645b3b653b33f4f4636c3a1a404b5e0cf3d589b241ff932b244de44b41317b7",
+          "intel_sha256": "b985fa461de875eb04a1b0d983a080bd12c232b7c560675fc7d699cfd3ebbb3f",
+          "worktree_entry_sha256": "3eeb5f701e14a953585da1529de67c0a4c7a23f4fc21cfb3533836cc1306235b",
+          "worktree_src_tree_sha256": "f38dfa132237000e75774963ac0be7b3d9d7a24f5e99cebeda84b6d7d00ab793"
+        }
+      }
+    },
+    {
+      "id": "tx-r-9402-ordinary",
+      "path": "docs/career-path/raw/tx-r-9402-ordinary.json",
+      "sha256_lf": "1604eaca251b62a2b241f6a2b4dc1b8835ffc7fb1eae339f5e3c9d7702082ce4",
+      "expected": {
+        "budget": true,
+        "provenance": true
+      },
+      "budget": {
+        "ok": true,
+        "errors": [],
+        "summary": {
+          "policy": "ordinary",
+          "caps": {
+            "maxScheduled": 2,
+            "maxPaidBuys": 2
+          },
+          "rows": 39,
+          "inventory_quarters": 39,
+          "scheduled_used": 78,
+          "paid_buys_used": 0,
+          "did_total": 78,
+          "zero_action_rows": [],
+          "campaign_action_rows": 39,
+          "action_trace_campaign_clicks": 78
+        },
+        "inventory_quarters": 39
+      },
+      "provenance": {
+        "ok": true,
+        "errors": [],
+        "summary": {
+          "base": "0cddf1f3668faed4cb400635870d2a4b8f502d06",
+          "tree_algorithm": "Sorted top-level src/*.js basenames (JavaScript default .sort()); each line is '<basename>:<sha256 hex of LF-normalized UTF-8 bytes>'; lines are joined with a single '\\n' (no trailing newline); the UTF-8 result is hashed with SHA-256. The entry hash is SHA-256 of LF-normalized index.html bytes.",
+          "entry_sha256": "3eeb5f701e14a953585da1529de67c0a4c7a23f4fc21cfb3533836cc1306235b",
+          "src_tree_sha256": "f38dfa132237000e75774963ac0be7b3d9d7a24f5e99cebeda84b6d7d00ab793",
+          "src_tree_raw_sha256": "f38dfa132237000e75774963ac0be7b3d9d7a24f5e99cebeda84b6d7d00ab793",
+          "src_js_files": 63,
+          "harness_path": "tools/qa/career-path/career-path.cjs",
+          "harness_sha256": "0645b3b653b33f4f4636c3a1a404b5e0cf3d589b241ff932b244de44b41317b7",
+          "intel_sha256": "b985fa461de875eb04a1b0d983a080bd12c232b7c560675fc7d699cfd3ebbb3f",
+          "worktree_entry_sha256": "3eeb5f701e14a953585da1529de67c0a4c7a23f4fc21cfb3533836cc1306235b",
+          "worktree_src_tree_sha256": "f38dfa132237000e75774963ac0be7b3d9d7a24f5e99cebeda84b6d7d00ab793"
+        }
+      }
+    },
+    {
+      "id": "tx-r-9402-reasonable",
+      "path": "docs/career-path/raw/tx-r-9402-reasonable.json",
+      "sha256_lf": "18b95a3b5c59e0cee8f3b2bc041cd9ff08b3ffe69785b0fcc3ef667c6ddc4120",
+      "expected": {
+        "budget": true,
+        "provenance": true
+      },
+      "budget": {
+        "ok": true,
+        "errors": [],
+        "summary": {
+          "policy": "reasonable",
+          "caps": {
+            "maxScheduled": 2,
+            "maxPaidBuys": 2
+          },
+          "rows": 39,
+          "inventory_quarters": 39,
+          "scheduled_used": 78,
+          "paid_buys_used": 75,
+          "did_total": 153,
+          "zero_action_rows": [],
+          "campaign_action_rows": 39,
+          "action_trace_campaign_clicks": 153
+        },
+        "inventory_quarters": 39
+      },
+      "provenance": {
+        "ok": true,
+        "errors": [],
+        "summary": {
+          "base": "0cddf1f3668faed4cb400635870d2a4b8f502d06",
+          "tree_algorithm": "Sorted top-level src/*.js basenames (JavaScript default .sort()); each line is '<basename>:<sha256 hex of LF-normalized UTF-8 bytes>'; lines are joined with a single '\\n' (no trailing newline); the UTF-8 result is hashed with SHA-256. The entry hash is SHA-256 of LF-normalized index.html bytes.",
+          "entry_sha256": "3eeb5f701e14a953585da1529de67c0a4c7a23f4fc21cfb3533836cc1306235b",
+          "src_tree_sha256": "f38dfa132237000e75774963ac0be7b3d9d7a24f5e99cebeda84b6d7d00ab793",
+          "src_tree_raw_sha256": "f38dfa132237000e75774963ac0be7b3d9d7a24f5e99cebeda84b6d7d00ab793",
+          "src_js_files": 63,
+          "harness_path": "tools/qa/career-path/career-path.cjs",
+          "harness_sha256": "0645b3b653b33f4f4636c3a1a404b5e0cf3d589b241ff932b244de44b41317b7",
+          "intel_sha256": "b985fa461de875eb04a1b0d983a080bd12c232b7c560675fc7d699cfd3ebbb3f",
+          "worktree_entry_sha256": "3eeb5f701e14a953585da1529de67c0a4c7a23f4fc21cfb3533836cc1306235b",
+          "worktree_src_tree_sha256": "f38dfa132237000e75774963ac0be7b3d9d7a24f5e99cebeda84b6d7d00ab793"
+        }
+      }
+    },
+    {
+      "id": "oh-r-9403-ordinary",
+      "path": "docs/career-path/raw/oh-r-9403-ordinary.json",
+      "sha256_lf": "8f2fc1e539b221c4487bbdefeb953b7e3731e0cd0bca70ced4b97f20261b82eb",
+      "expected": {
+        "budget": true,
+        "provenance": true
+      },
+      "budget": {
+        "ok": true,
+        "errors": [],
+        "summary": {
+          "policy": "ordinary",
+          "caps": {
+            "maxScheduled": 2,
+            "maxPaidBuys": 2
+          },
+          "rows": 45,
+          "inventory_quarters": 45,
+          "scheduled_used": 90,
+          "paid_buys_used": 0,
+          "did_total": 90,
+          "zero_action_rows": [],
+          "campaign_action_rows": 45,
+          "action_trace_campaign_clicks": 90
+        },
+        "inventory_quarters": 45
+      },
+      "provenance": {
+        "ok": true,
+        "errors": [],
+        "summary": {
+          "base": "0cddf1f3668faed4cb400635870d2a4b8f502d06",
+          "tree_algorithm": "Sorted top-level src/*.js basenames (JavaScript default .sort()); each line is '<basename>:<sha256 hex of LF-normalized UTF-8 bytes>'; lines are joined with a single '\\n' (no trailing newline); the UTF-8 result is hashed with SHA-256. The entry hash is SHA-256 of LF-normalized index.html bytes.",
+          "entry_sha256": "3eeb5f701e14a953585da1529de67c0a4c7a23f4fc21cfb3533836cc1306235b",
+          "src_tree_sha256": "f38dfa132237000e75774963ac0be7b3d9d7a24f5e99cebeda84b6d7d00ab793",
+          "src_tree_raw_sha256": "f38dfa132237000e75774963ac0be7b3d9d7a24f5e99cebeda84b6d7d00ab793",
+          "src_js_files": 63,
+          "harness_path": "tools/qa/career-path/career-path.cjs",
+          "harness_sha256": "0645b3b653b33f4f4636c3a1a404b5e0cf3d589b241ff932b244de44b41317b7",
+          "intel_sha256": "b985fa461de875eb04a1b0d983a080bd12c232b7c560675fc7d699cfd3ebbb3f",
+          "worktree_entry_sha256": "3eeb5f701e14a953585da1529de67c0a4c7a23f4fc21cfb3533836cc1306235b",
+          "worktree_src_tree_sha256": "f38dfa132237000e75774963ac0be7b3d9d7a24f5e99cebeda84b6d7d00ab793"
+        }
+      }
+    },
+    {
+      "id": "oh-r-9403-reasonable",
+      "path": "docs/career-path/raw/oh-r-9403-reasonable.json",
+      "sha256_lf": "7871d429b3b352dfee693c8064dd8353ba43d5ac3c34411daabb990643fc086b",
+      "expected": {
+        "budget": true,
+        "provenance": true
+      },
+      "budget": {
+        "ok": true,
+        "errors": [],
+        "summary": {
+          "policy": "reasonable",
+          "caps": {
+            "maxScheduled": 2,
+            "maxPaidBuys": 2
+          },
+          "rows": 39,
+          "inventory_quarters": 39,
+          "scheduled_used": 76,
+          "paid_buys_used": 73,
+          "did_total": 149,
+          "zero_action_rows": [],
+          "campaign_action_rows": 39,
+          "action_trace_campaign_clicks": 149
+        },
+        "inventory_quarters": 39
+      },
+      "provenance": {
+        "ok": true,
+        "errors": [],
+        "summary": {
+          "base": "0cddf1f3668faed4cb400635870d2a4b8f502d06",
+          "tree_algorithm": "Sorted top-level src/*.js basenames (JavaScript default .sort()); each line is '<basename>:<sha256 hex of LF-normalized UTF-8 bytes>'; lines are joined with a single '\\n' (no trailing newline); the UTF-8 result is hashed with SHA-256. The entry hash is SHA-256 of LF-normalized index.html bytes.",
+          "entry_sha256": "3eeb5f701e14a953585da1529de67c0a4c7a23f4fc21cfb3533836cc1306235b",
+          "src_tree_sha256": "f38dfa132237000e75774963ac0be7b3d9d7a24f5e99cebeda84b6d7d00ab793",
+          "src_tree_raw_sha256": "f38dfa132237000e75774963ac0be7b3d9d7a24f5e99cebeda84b6d7d00ab793",
+          "src_js_files": 63,
+          "harness_path": "tools/qa/career-path/career-path.cjs",
+          "harness_sha256": "0645b3b653b33f4f4636c3a1a404b5e0cf3d589b241ff932b244de44b41317b7",
+          "intel_sha256": "b985fa461de875eb04a1b0d983a080bd12c232b7c560675fc7d699cfd3ebbb3f",
+          "worktree_entry_sha256": "3eeb5f701e14a953585da1529de67c0a4c7a23f4fc21cfb3533836cc1306235b",
+          "worktree_src_tree_sha256": "f38dfa132237000e75774963ac0be7b3d9d7a24f5e99cebeda84b6d7d00ab793"
+        }
+      }
+    },
+    {
+      "id": "nc-d-9404-ordinary",
+      "path": "docs/career-path/raw/nc-d-9404-ordinary.json",
+      "sha256_lf": "e31ee1a502ca79097acc24ff395471458513c377870f332de3e65490f5975e04",
+      "expected": {
+        "budget": true,
+        "provenance": true
+      },
+      "budget": {
+        "ok": true,
+        "errors": [],
+        "summary": {
+          "policy": "ordinary",
+          "caps": {
+            "maxScheduled": 2,
+            "maxPaidBuys": 2
+          },
+          "rows": 45,
+          "inventory_quarters": 45,
+          "scheduled_used": 89,
+          "paid_buys_used": 0,
+          "did_total": 89,
+          "zero_action_rows": [],
+          "campaign_action_rows": 45,
+          "action_trace_campaign_clicks": 89
+        },
+        "inventory_quarters": 45
+      },
+      "provenance": {
+        "ok": true,
+        "errors": [],
+        "summary": {
+          "base": "0cddf1f3668faed4cb400635870d2a4b8f502d06",
+          "tree_algorithm": "Sorted top-level src/*.js basenames (JavaScript default .sort()); each line is '<basename>:<sha256 hex of LF-normalized UTF-8 bytes>'; lines are joined with a single '\\n' (no trailing newline); the UTF-8 result is hashed with SHA-256. The entry hash is SHA-256 of LF-normalized index.html bytes.",
+          "entry_sha256": "3eeb5f701e14a953585da1529de67c0a4c7a23f4fc21cfb3533836cc1306235b",
+          "src_tree_sha256": "f38dfa132237000e75774963ac0be7b3d9d7a24f5e99cebeda84b6d7d00ab793",
+          "src_tree_raw_sha256": "f38dfa132237000e75774963ac0be7b3d9d7a24f5e99cebeda84b6d7d00ab793",
+          "src_js_files": 63,
+          "harness_path": "tools/qa/career-path/career-path.cjs",
+          "harness_sha256": "0645b3b653b33f4f4636c3a1a404b5e0cf3d589b241ff932b244de44b41317b7",
+          "intel_sha256": "b985fa461de875eb04a1b0d983a080bd12c232b7c560675fc7d699cfd3ebbb3f",
+          "worktree_entry_sha256": "3eeb5f701e14a953585da1529de67c0a4c7a23f4fc21cfb3533836cc1306235b",
+          "worktree_src_tree_sha256": "f38dfa132237000e75774963ac0be7b3d9d7a24f5e99cebeda84b6d7d00ab793"
+        }
+      }
+    },
+    {
+      "id": "nc-d-9404-reasonable",
+      "path": "docs/career-path/raw/nc-d-9404-reasonable.json",
+      "sha256_lf": "6b1a947aed489ecbac4f85d78bd667d56aa99cb2b7c52395ab1785d59e3a6a11",
+      "expected": {
+        "budget": true,
+        "provenance": true
+      },
+      "budget": {
+        "ok": true,
+        "errors": [],
+        "summary": {
+          "policy": "reasonable",
+          "caps": {
+            "maxScheduled": 2,
+            "maxPaidBuys": 2
+          },
+          "rows": 47,
+          "inventory_quarters": 47,
+          "scheduled_used": 92,
+          "paid_buys_used": 86,
+          "did_total": 178,
+          "zero_action_rows": [
+            15
+          ],
+          "campaign_action_rows": 46,
+          "action_trace_campaign_clicks": 178
+        },
+        "inventory_quarters": 47
+      },
+      "provenance": {
+        "ok": true,
+        "errors": [],
+        "summary": {
+          "base": "0cddf1f3668faed4cb400635870d2a4b8f502d06",
+          "tree_algorithm": "Sorted top-level src/*.js basenames (JavaScript default .sort()); each line is '<basename>:<sha256 hex of LF-normalized UTF-8 bytes>'; lines are joined with a single '\\n' (no trailing newline); the UTF-8 result is hashed with SHA-256. The entry hash is SHA-256 of LF-normalized index.html bytes.",
+          "entry_sha256": "3eeb5f701e14a953585da1529de67c0a4c7a23f4fc21cfb3533836cc1306235b",
+          "src_tree_sha256": "f38dfa132237000e75774963ac0be7b3d9d7a24f5e99cebeda84b6d7d00ab793",
+          "src_tree_raw_sha256": "f38dfa132237000e75774963ac0be7b3d9d7a24f5e99cebeda84b6d7d00ab793",
+          "src_js_files": 63,
+          "harness_path": "tools/qa/career-path/career-path.cjs",
+          "harness_sha256": "0645b3b653b33f4f4636c3a1a404b5e0cf3d589b241ff932b244de44b41317b7",
+          "intel_sha256": "b985fa461de875eb04a1b0d983a080bd12c232b7c560675fc7d699cfd3ebbb3f",
+          "worktree_entry_sha256": "3eeb5f701e14a953585da1529de67c0a4c7a23f4fc21cfb3533836cc1306235b",
+          "worktree_src_tree_sha256": "f38dfa132237000e75774963ac0be7b3d9d7a24f5e99cebeda84b6d7d00ab793"
+        }
+      }
+    }
+  ],
+  "malformed_controls": [
+    {
+      "name": "null_usage",
+      "kind": "budget",
+      "expected_code": "invalid_usage",
+      "rejected": true,
+      "observed_codes": [
+        "invalid_usage",
+        "campaign_action_usage_mismatch"
+      ],
+      "passed": true
+    },
+    {
+      "name": "negative_usage",
+      "kind": "budget",
+      "expected_code": "invalid_usage",
+      "rejected": true,
+      "observed_codes": [
+        "invalid_usage",
+        "campaign_action_usage_mismatch"
+      ],
+      "passed": true
+    },
+    {
+      "name": "fractional_usage",
+      "kind": "budget",
+      "expected_code": "invalid_usage",
+      "rejected": true,
+      "observed_codes": [
+        "invalid_usage",
+        "campaign_action_usage_mismatch"
+      ],
+      "passed": true
+    },
+    {
+      "name": "nan_usage",
+      "kind": "budget",
+      "expected_code": "invalid_usage",
+      "rejected": true,
+      "observed_codes": [
+        "invalid_usage",
+        "campaign_action_usage_mismatch"
+      ],
+      "passed": true
+    },
+    {
+      "name": "string_usage",
+      "kind": "budget",
+      "expected_code": "invalid_usage",
+      "rejected": true,
+      "observed_codes": [
+        "invalid_usage",
+        "campaign_action_usage_mismatch"
+      ],
+      "passed": true
+    },
+    {
+      "name": "null_paid_usage",
+      "kind": "budget",
+      "expected_code": "invalid_usage",
+      "rejected": true,
+      "observed_codes": [
+        "invalid_usage",
+        "campaign_action_usage_mismatch"
+      ],
+      "passed": true
+    },
+    {
+      "name": "duplicate_budget_row",
+      "kind": "budget",
+      "expected_code": "duplicate_quarter_key",
+      "rejected": true,
+      "observed_codes": [
+        "duplicate_quarter_key"
+      ],
+      "passed": true
+    },
+    {
+      "name": "duplicate_campaign_action_row",
+      "kind": "budget",
+      "expected_code": "duplicate_campaign_action_row",
+      "rejected": true,
+      "observed_codes": [
+        "duplicate_campaign_action_row"
+      ],
+      "passed": true
+    },
+    {
+      "name": "missing_active_row",
+      "kind": "budget",
+      "expected_code": "missing_active_row",
+      "rejected": true,
+      "observed_codes": [
+        "missing_active_row",
+        "unexpected_campaign_action_row",
+        "missing_active_row"
+      ],
+      "passed": true
+    },
+    {
+      "name": "missing_campaign_action_row",
+      "kind": "budget",
+      "expected_code": "missing_campaign_action_row",
+      "rejected": true,
+      "observed_codes": [
+        "missing_campaign_action_row"
+      ],
+      "passed": true
+    },
+    {
+      "name": "empty_inventory",
+      "kind": "budget",
+      "expected_code": "empty_inventory",
+      "rejected": true,
+      "observed_codes": [
+        "empty_inventory"
+      ],
+      "passed": true
+    },
+    {
+      "name": "unknown_action",
+      "kind": "budget",
+      "expected_code": "unknown_action",
+      "rejected": true,
+      "observed_codes": [
+        "unknown_action",
+        "campaign_action_did_mismatch",
+        "action_trace_mismatch"
+      ],
+      "passed": true
+    },
+    {
+      "name": "underreported_usage",
+      "kind": "budget",
+      "expected_code": "usage_count_mismatch",
+      "rejected": true,
+      "observed_codes": [
+        "usage_count_mismatch",
+        "campaign_action_usage_mismatch"
+      ],
+      "passed": true
+    },
+    {
+      "name": "overreported_usage",
+      "kind": "budget",
+      "expected_code": "usage_count_mismatch",
+      "rejected": true,
+      "observed_codes": [
+        "usage_count_mismatch",
+        "overbudget_scheduled",
+        "campaign_action_usage_mismatch"
+      ],
+      "passed": true
+    },
+    {
+      "name": "overbudget_scheduled",
+      "kind": "budget",
+      "expected_code": "overbudget_scheduled",
+      "rejected": true,
+      "observed_codes": [
+        "overbudget_scheduled",
+        "action_trace_mismatch"
+      ],
+      "passed": true
+    },
+    {
+      "name": "overbudget_paid",
+      "kind": "budget",
+      "expected_code": "overbudget_paid",
+      "rejected": true,
+      "observed_codes": [
+        "overbudget_paid",
+        "action_trace_mismatch"
+      ],
+      "passed": true
+    },
+    {
+      "name": "action_trace_mismatch",
+      "kind": "budget",
+      "expected_code": "action_trace_mismatch",
+      "rejected": true,
+      "observed_codes": [
+        "action_trace_mismatch"
+      ],
+      "passed": true
+    },
+    {
+      "name": "zero_row_with_campaign_action",
+      "kind": "budget",
+      "expected_code": "unexpected_campaign_action_row",
+      "rejected": true,
+      "observed_codes": [
+        "unexpected_campaign_action_row",
+        "unexpected_campaign_action_row"
+      ],
+      "passed": true
+    },
+    {
+      "name": "entry_mismatch",
+      "kind": "provenance",
+      "expected_code": "entry_mismatch",
+      "rejected": true,
+      "observed_codes": [
+        "entry_mismatch"
+      ],
+      "passed": true
+    },
+    {
+      "name": "source_tree_mismatch",
+      "kind": "provenance",
+      "expected_code": "source_tree_mismatch",
+      "rejected": true,
+      "observed_codes": [
+        "source_tree_mismatch"
+      ],
+      "passed": true
+    },
+    {
+      "name": "source_file_mismatch",
+      "kind": "provenance",
+      "expected_code": "source_file_mismatch",
+      "rejected": true,
+      "observed_codes": [
+        "source_file_mismatch"
+      ],
+      "passed": true
+    },
+    {
+      "name": "harness_mismatch",
+      "kind": "provenance",
+      "expected_code": "harness_mismatch",
+      "rejected": true,
+      "observed_codes": [
+        "harness_mismatch"
+      ],
+      "passed": true
+    },
+    {
+      "name": "base_mismatch",
+      "kind": "provenance",
+      "expected_code": "base_mismatch",
+      "rejected": true,
+      "observed_codes": [
+        "base_mismatch"
+      ],
+      "passed": true
+    }
+  ],
+  "positive_controls": [
+    {
+      "name": "legitimate_zero_action_row_q15",
+      "row": {
+        "q": 15,
+        "did": [],
+        "scheduledUsed": 0,
+        "paidBuysUsed": 0
+      },
+      "passed": true
+    }
+  ],
+  "totals": {
+    "original_records": 8,
+    "original_records_passed": 8,
+    "malformed_controls": 23,
+    "malformed_controls_rejected_as_expected": 23,
+    "positive_controls": 1,
+    "positive_controls_passed": 1,
+    "all_original_pass": true,
+    "all_controls_pass": true,
+    "total_budget_rows_validated": 342
+  },
+  "expected_outcomes_note": "Original records are positive controls and must pass; every malformed copy must fail closed with its expected error code; the genuine zero-action row q15 must pass. No legacy file is changed."
+}
