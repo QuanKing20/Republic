@@ -1,0 +1,1157 @@
+{
+  "schema": 1,
+  "pin": "ca05065c58cec1db0526449dab59cc6a15c1e45f7320e89418479c1080661af3",
+  "build": {
+    "schema": "republic.tech-save-build/1",
+    "archiveSha256": "ca05065c58cec1db0526449dab59cc6a15c1e45f7320e89418479c1080661af3",
+    "manifestMembers": 891,
+    "changed": {
+      "Game/src/preview.js": {
+        "before": "7f8b98b5c7afc634d37538547a8d421494f082f8583348a6b81a66ea0e359f87",
+        "after": "beb6080675ca3e573da8c05a2d647882e2a7186baec9bee2beb4b9c4cb1a2b92"
+      },
+      "Game/src/save-browser.js": {
+        "before": "d5bd338c604ed5b4d7b6c6c7f628454d58f66d846d367a2c2d804645bfb29605",
+        "after": "9f5f6c9f08bc5dd39df0a4475e8ef03a063fa76f59a0e75c9dfdaa3ff82933a0"
+      },
+      "Game/src/sim.js": {
+        "before": "f1e8a3f52ecb945c06b089611949bc4183e3ed83cf3e29e48317c8f083d570be",
+        "after": "3221bd26735054ede50a357d7ba16ad92445967e9f9a7cc25f77cc00eca47ec7"
+      }
+    },
+    "unchanged": 889,
+    "entrySha256": "9aa3e62f97a1c362bd4fe05ed692baeb23b014d3d4309661b3bf33f4eda58f4c",
+    "source": "bounded per-tab three-snapshot isolated lab successor; no production migration"
+  },
+  "panel": [
+    [
+      "OH",
+      7,
+      8
+    ],
+    [
+      "TX",
+      19,
+      40
+    ],
+    [
+      "NY",
+      91,
+      120
+    ]
+  ],
+  "query": "?pid75=1&ch80=1&ch79=on&ch76=on&ch70c=B&ch70h=A&ch67l=A&ch67s=B&ch59=on&ch59v=A&elx=1&ofx=1&ch89=1&ch57cat=1&ch92=1&ch94=1&ch95=1&ch96=1&ch97=1&ch98=1&ch100=1&ch101=1&ch102=1&ch103=1&ch104=1&ch105=1&ch106=1",
+  "rounds": 6,
+  "cases": [
+    {
+      "st": "OH",
+      "seed": 7,
+      "warm": 8,
+      "initial": {
+        "size": 1501398,
+        "sha": "7a22ed1cd5dedd28b1517e39281c6a6b2fdaddf442614cd1427c6e3d257505f2"
+      },
+      "rows": [
+        {
+          "round": 0,
+          "order": [
+            "legacy",
+            "sync",
+            "worker"
+          ],
+          "q": 9,
+          "arms": {
+            "legacy": {
+              "q": 9,
+              "block": 180.10000000149012,
+              "frame": 182.40000000223517,
+              "commit": 94.5,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": false,
+              "exact": true,
+              "revision": null,
+              "rawChars": 1564961,
+              "hash": "e1ee6438704afe14a191fb0acb8b1bf12e4a4b182b07d1e679ef635c0cd3f609"
+            },
+            "sync": {
+              "q": 9,
+              "block": 88.59999999776483,
+              "frame": 91.09999999776483,
+              "commit": 90.40000000223517,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": false,
+              "exact": true,
+              "revision": 1,
+              "rawChars": 1564961,
+              "hash": "e1ee6438704afe14a191fb0acb8b1bf12e4a4b182b07d1e679ef635c0cd3f609"
+            },
+            "worker": {
+              "q": 9,
+              "block": 100.60000000149012,
+              "frame": 104,
+              "commit": 163.60000000149012,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": true,
+              "exact": true,
+              "revision": 1,
+              "rawChars": 1564961,
+              "hash": "e1ee6438704afe14a191fb0acb8b1bf12e4a4b182b07d1e679ef635c0cd3f609"
+            }
+          }
+        },
+        {
+          "round": 1,
+          "order": [
+            "sync",
+            "worker",
+            "legacy"
+          ],
+          "q": 10,
+          "arms": {
+            "sync": {
+              "q": 10,
+              "block": 106.20000000298023,
+              "frame": 108.5,
+              "commit": 107.19999999925494,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": false,
+              "exact": true,
+              "revision": 2,
+              "rawChars": 1614178,
+              "hash": "3092fa33cc6a01deb434c214c77fd46647ec70c6f65a65176eb5c41fcc2fddd3"
+            },
+            "worker": {
+              "q": 10,
+              "block": 123.30000000074506,
+              "frame": 125.19999999925494,
+              "commit": 159.10000000149012,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": true,
+              "exact": true,
+              "revision": 2,
+              "rawChars": 1614178,
+              "hash": "3092fa33cc6a01deb434c214c77fd46647ec70c6f65a65176eb5c41fcc2fddd3"
+            },
+            "legacy": {
+              "q": 10,
+              "block": 208.69999999925494,
+              "frame": 211.59999999776483,
+              "commit": 97.5,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": false,
+              "exact": true,
+              "revision": null,
+              "rawChars": 1614178,
+              "hash": "3092fa33cc6a01deb434c214c77fd46647ec70c6f65a65176eb5c41fcc2fddd3"
+            }
+          }
+        },
+        {
+          "round": 2,
+          "order": [
+            "worker",
+            "legacy",
+            "sync"
+          ],
+          "q": 11,
+          "arms": {
+            "worker": {
+              "q": 11,
+              "block": 83.89999999850988,
+              "frame": 85.80000000074506,
+              "commit": 129.30000000074506,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": true,
+              "exact": true,
+              "revision": 3,
+              "rawChars": 1685003,
+              "hash": "fd0537fc3757d46c1089fbad5c65f9f3439a5ab186d355f2e494c17ed0342dfc"
+            },
+            "legacy": {
+              "q": 11,
+              "block": 154.30000000074506,
+              "frame": 156.10000000149012,
+              "commit": 95.10000000149012,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": false,
+              "exact": true,
+              "revision": null,
+              "rawChars": 1685003,
+              "hash": "fd0537fc3757d46c1089fbad5c65f9f3439a5ab186d355f2e494c17ed0342dfc"
+            },
+            "sync": {
+              "q": 11,
+              "block": 89.09999999776483,
+              "frame": 91.09999999776483,
+              "commit": 101.59999999776483,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": false,
+              "exact": true,
+              "revision": 3,
+              "rawChars": 1685003,
+              "hash": "fd0537fc3757d46c1089fbad5c65f9f3439a5ab186d355f2e494c17ed0342dfc"
+            }
+          }
+        },
+        {
+          "round": 3,
+          "order": [
+            "worker",
+            "sync",
+            "legacy"
+          ],
+          "q": 12,
+          "arms": {
+            "worker": {
+              "q": 12,
+              "block": 85.60000000149012,
+              "frame": 88.70000000298023,
+              "commit": 112.39999999850988,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": true,
+              "exact": true,
+              "revision": 4,
+              "rawChars": 1750957,
+              "hash": "8f05afc6a22414a25af2bc85f80c465f6463271c2a7ff3d30d072c99f81131b9"
+            },
+            "sync": {
+              "q": 12,
+              "block": 73.19999999925494,
+              "frame": 75.59999999776483,
+              "commit": 110.80000000074506,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": false,
+              "exact": true,
+              "revision": 4,
+              "rawChars": 1750957,
+              "hash": "8f05afc6a22414a25af2bc85f80c465f6463271c2a7ff3d30d072c99f81131b9"
+            },
+            "legacy": {
+              "q": 12,
+              "block": 184.09999999776483,
+              "frame": 185.79999999701977,
+              "commit": 113,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": false,
+              "exact": true,
+              "revision": null,
+              "rawChars": 1750957,
+              "hash": "8f05afc6a22414a25af2bc85f80c465f6463271c2a7ff3d30d072c99f81131b9"
+            }
+          }
+        },
+        {
+          "round": 4,
+          "order": [
+            "legacy",
+            "worker",
+            "sync"
+          ],
+          "q": 13,
+          "arms": {
+            "legacy": {
+              "q": 13,
+              "block": 157.69999999925494,
+              "frame": 159.5,
+              "commit": 91.90000000223517,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": false,
+              "exact": true,
+              "revision": null,
+              "rawChars": 1801262,
+              "hash": "f52022b90a9d9464c2fea8f82bb8be719c162e6f23282f3de9240d271317928a"
+            },
+            "worker": {
+              "q": 13,
+              "block": 84.60000000149012,
+              "frame": 88.60000000149012,
+              "commit": 104.30000000074506,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": true,
+              "exact": true,
+              "revision": 5,
+              "rawChars": 1801262,
+              "hash": "f52022b90a9d9464c2fea8f82bb8be719c162e6f23282f3de9240d271317928a"
+            },
+            "sync": {
+              "q": 13,
+              "block": 82.19999999925494,
+              "frame": 84.09999999776483,
+              "commit": 116.20000000298023,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": false,
+              "exact": true,
+              "revision": 5,
+              "rawChars": 1801262,
+              "hash": "f52022b90a9d9464c2fea8f82bb8be719c162e6f23282f3de9240d271317928a"
+            }
+          }
+        },
+        {
+          "round": 5,
+          "order": [
+            "sync",
+            "legacy",
+            "worker"
+          ],
+          "q": 14,
+          "arms": {
+            "sync": {
+              "q": 14,
+              "block": 90.60000000149012,
+              "frame": 92.5,
+              "commit": 98.39999999850988,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": false,
+              "exact": true,
+              "revision": 6,
+              "rawChars": 1864545,
+              "hash": "1cedb528283185c68f231011a34c484440fa30b33a52c1cb14f611a840d8b7b9"
+            },
+            "legacy": {
+              "q": 14,
+              "block": 174.70000000298023,
+              "frame": 177.40000000223517,
+              "commit": 103,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": false,
+              "exact": true,
+              "revision": null,
+              "rawChars": 1864545,
+              "hash": "1cedb528283185c68f231011a34c484440fa30b33a52c1cb14f611a840d8b7b9"
+            },
+            "worker": {
+              "q": 14,
+              "block": 106.89999999850988,
+              "frame": 115.30000000074506,
+              "commit": 190.39999999850988,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": true,
+              "exact": true,
+              "revision": 6,
+              "rawChars": 1864545,
+              "hash": "1cedb528283185c68f231011a34c484440fa30b33a52c1cb14f611a840d8b7b9"
+            }
+          }
+        }
+      ],
+      "continued": {
+        "legacy": "1cedb528283185c68f231011a34c484440fa30b33a52c1cb14f611a840d8b7b9",
+        "sync": "1cedb528283185c68f231011a34c484440fa30b33a52c1cb14f611a840d8b7b9",
+        "worker": "1cedb528283185c68f231011a34c484440fa30b33a52c1cb14f611a840d8b7b9"
+      },
+      "medians": {
+        "legacy": {
+          "block": 177.40000000223517,
+          "frame": 179.90000000223517,
+          "commit": 96.30000000074506
+        },
+        "sync": {
+          "block": 88.84999999776483,
+          "frame": 91.09999999776483,
+          "commit": 104.39999999850988
+        },
+        "worker": {
+          "block": 93.10000000149012,
+          "frame": 96.35000000149012,
+          "commit": 144.2000000011176
+        }
+      }
+    },
+    {
+      "st": "TX",
+      "seed": 19,
+      "warm": 40,
+      "initial": {
+        "size": 3122523,
+        "sha": "a376be48023b8cfff95a716b20cc4134720f935ac301b287e8d4eca51517afae"
+      },
+      "rows": [
+        {
+          "round": 0,
+          "order": [
+            "legacy",
+            "sync",
+            "worker"
+          ],
+          "q": 41,
+          "arms": {
+            "legacy": {
+              "q": 41,
+              "block": 180.19999999925494,
+              "frame": 182.10000000149012,
+              "commit": 117.60000000149012,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": false,
+              "exact": true,
+              "revision": null,
+              "rawChars": 3114791,
+              "hash": "148931e80e2f7c1ef5c71428754fdb3cf55e6f8ecd15a9782bf8fe7a76e46a2c"
+            },
+            "sync": {
+              "q": 41,
+              "block": 103.80000000074506,
+              "frame": 106.5,
+              "commit": 206.30000000074506,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": false,
+              "exact": true,
+              "revision": 1,
+              "rawChars": 3114791,
+              "hash": "148931e80e2f7c1ef5c71428754fdb3cf55e6f8ecd15a9782bf8fe7a76e46a2c"
+            },
+            "worker": {
+              "q": 41,
+              "block": 69.59999999776483,
+              "frame": 72.09999999776483,
+              "commit": 268.5,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": true,
+              "exact": true,
+              "revision": 1,
+              "rawChars": 3114791,
+              "hash": "148931e80e2f7c1ef5c71428754fdb3cf55e6f8ecd15a9782bf8fe7a76e46a2c"
+            }
+          }
+        },
+        {
+          "round": 1,
+          "order": [
+            "sync",
+            "worker",
+            "legacy"
+          ],
+          "q": 42,
+          "arms": {
+            "sync": {
+              "q": 42,
+              "block": 149.59999999776483,
+              "frame": 151.89999999850988,
+              "commit": 256,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": false,
+              "exact": true,
+              "revision": 2,
+              "rawChars": 3142900,
+              "hash": "399f217512fea9cadd6bb241cae90f4aa25fcc3783d01fd6a6563c1eea30c750"
+            },
+            "worker": {
+              "q": 42,
+              "block": 96.79999999701977,
+              "frame": 98.19999999925494,
+              "commit": 210.39999999850988,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": true,
+              "exact": true,
+              "revision": 2,
+              "rawChars": 3142900,
+              "hash": "399f217512fea9cadd6bb241cae90f4aa25fcc3783d01fd6a6563c1eea30c750"
+            },
+            "legacy": {
+              "q": 42,
+              "block": 211.39999999850988,
+              "frame": 213.29999999701977,
+              "commit": 155.19999999925494,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": false,
+              "exact": true,
+              "revision": null,
+              "rawChars": 3142900,
+              "hash": "399f217512fea9cadd6bb241cae90f4aa25fcc3783d01fd6a6563c1eea30c750"
+            }
+          }
+        },
+        {
+          "round": 2,
+          "order": [
+            "worker",
+            "legacy",
+            "sync"
+          ],
+          "q": 43,
+          "arms": {
+            "worker": {
+              "q": 43,
+              "block": 74.40000000223517,
+              "frame": 76.60000000149012,
+              "commit": 185.10000000149012,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": true,
+              "exact": true,
+              "revision": 3,
+              "rawChars": 3135623,
+              "hash": "e1a2000bfa8ac09c8854dde1239a4a506139d7483b0c7ced414efd2ce3e55391"
+            },
+            "legacy": {
+              "q": 43,
+              "block": 180.69999999925494,
+              "frame": 182.80000000074506,
+              "commit": 125.80000000074506,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": false,
+              "exact": true,
+              "revision": null,
+              "rawChars": 3135623,
+              "hash": "e1a2000bfa8ac09c8854dde1239a4a506139d7483b0c7ced414efd2ce3e55391"
+            },
+            "sync": {
+              "q": 43,
+              "block": 80.39999999850988,
+              "frame": 82.19999999925494,
+              "commit": 138.40000000223517,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": false,
+              "exact": true,
+              "revision": 3,
+              "rawChars": 3135623,
+              "hash": "e1a2000bfa8ac09c8854dde1239a4a506139d7483b0c7ced414efd2ce3e55391"
+            }
+          }
+        },
+        {
+          "round": 3,
+          "order": [
+            "worker",
+            "sync",
+            "legacy"
+          ],
+          "q": 44,
+          "arms": {
+            "worker": {
+              "q": 44,
+              "block": 73.39999999850988,
+              "frame": 75.19999999925494,
+              "commit": 145,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": true,
+              "exact": true,
+              "revision": 4,
+              "rawChars": 3160454,
+              "hash": "3d541a27b630a9622ef6b6c43d239b487bf1733c203c07ef4cb21219d41bc278"
+            },
+            "sync": {
+              "q": 44,
+              "block": 83.20000000298023,
+              "frame": 85,
+              "commit": 138.89999999850988,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": false,
+              "exact": true,
+              "revision": 4,
+              "rawChars": 3160454,
+              "hash": "3d541a27b630a9622ef6b6c43d239b487bf1733c203c07ef4cb21219d41bc278"
+            },
+            "legacy": {
+              "q": 44,
+              "block": 195.69999999925494,
+              "frame": 197.5,
+              "commit": 134.40000000223517,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": false,
+              "exact": true,
+              "revision": null,
+              "rawChars": 3160454,
+              "hash": "3d541a27b630a9622ef6b6c43d239b487bf1733c203c07ef4cb21219d41bc278"
+            }
+          }
+        },
+        {
+          "round": 4,
+          "order": [
+            "legacy",
+            "worker",
+            "sync"
+          ],
+          "q": 45,
+          "arms": {
+            "legacy": {
+              "q": 45,
+              "block": 181.69999999925494,
+              "frame": 183.19999999925494,
+              "commit": 117.89999999850988,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": false,
+              "exact": true,
+              "revision": null,
+              "rawChars": 3188635,
+              "hash": "2f5e53c2314d51fe9b9f2f0bbaaa9995a6b7eee4799d43d409a7db872dbe50df"
+            },
+            "worker": {
+              "q": 45,
+              "block": 99,
+              "frame": 100.89999999850988,
+              "commit": 137.30000000074506,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": true,
+              "exact": true,
+              "revision": 5,
+              "rawChars": 3188635,
+              "hash": "2f5e53c2314d51fe9b9f2f0bbaaa9995a6b7eee4799d43d409a7db872dbe50df"
+            },
+            "sync": {
+              "q": 45,
+              "block": 87.79999999701977,
+              "frame": 89.5,
+              "commit": 121.40000000223517,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": false,
+              "exact": true,
+              "revision": 5,
+              "rawChars": 3188635,
+              "hash": "2f5e53c2314d51fe9b9f2f0bbaaa9995a6b7eee4799d43d409a7db872dbe50df"
+            }
+          }
+        },
+        {
+          "round": 5,
+          "order": [
+            "sync",
+            "legacy",
+            "worker"
+          ],
+          "q": 46,
+          "arms": {
+            "sync": {
+              "q": 46,
+              "block": 97.19999999925494,
+              "frame": 99,
+              "commit": 154.5,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": false,
+              "exact": true,
+              "revision": 6,
+              "rawChars": 3217633,
+              "hash": "94d65b110d89a9494cf5b1374c34794aac8a5284dcd475a02485b7e902767b19"
+            },
+            "legacy": {
+              "q": 46,
+              "block": 206.69999999925494,
+              "frame": 208.19999999925494,
+              "commit": 134.5,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": false,
+              "exact": true,
+              "revision": null,
+              "rawChars": 3217633,
+              "hash": "94d65b110d89a9494cf5b1374c34794aac8a5284dcd475a02485b7e902767b19"
+            },
+            "worker": {
+              "q": 46,
+              "block": 75.59999999776483,
+              "frame": 77.39999999850988,
+              "commit": 136.19999999925494,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": true,
+              "exact": true,
+              "revision": 6,
+              "rawChars": 3217633,
+              "hash": "94d65b110d89a9494cf5b1374c34794aac8a5284dcd475a02485b7e902767b19"
+            }
+          }
+        }
+      ],
+      "continued": {
+        "legacy": "94d65b110d89a9494cf5b1374c34794aac8a5284dcd475a02485b7e902767b19",
+        "sync": "94d65b110d89a9494cf5b1374c34794aac8a5284dcd475a02485b7e902767b19",
+        "worker": "94d65b110d89a9494cf5b1374c34794aac8a5284dcd475a02485b7e902767b19"
+      },
+      "medians": {
+        "legacy": {
+          "block": 188.69999999925494,
+          "frame": 190.34999999962747,
+          "commit": 130.10000000149012
+        },
+        "sync": {
+          "block": 92.49999999813735,
+          "frame": 94.25,
+          "commit": 146.69999999925494
+        },
+        "worker": {
+          "block": 75,
+          "frame": 77,
+          "commit": 165.05000000074506
+        }
+      }
+    },
+    {
+      "st": "NY",
+      "seed": 91,
+      "warm": 120,
+      "initial": {
+        "size": 5423634,
+        "sha": "d9c569fbac3645cad9a521e9849a37966445a56c81e5dd58041d9f4d4ff4c5f9"
+      },
+      "rows": [
+        {
+          "round": 0,
+          "order": [
+            "legacy",
+            "sync",
+            "worker"
+          ],
+          "q": 121,
+          "arms": {
+            "legacy": {
+              "q": 121,
+              "block": 340.1000000014901,
+              "frame": 342.30000000074506,
+              "commit": 281.30000000074506,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": false,
+              "exact": true,
+              "revision": null,
+              "rawChars": 5417484,
+              "hash": "1503cd64563939e9606d4b1626a712ccc8c00f54d28141d3e2142cb77af267ec"
+            },
+            "sync": {
+              "q": 121,
+              "block": 126.80000000074506,
+              "frame": 130.69999999925494,
+              "commit": 244.80000000074506,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": false,
+              "exact": true,
+              "revision": 1,
+              "rawChars": 5417484,
+              "hash": "1503cd64563939e9606d4b1626a712ccc8c00f54d28141d3e2142cb77af267ec"
+            },
+            "worker": {
+              "q": 121,
+              "block": 104.10000000149012,
+              "frame": 106.19999999925494,
+              "commit": 474.29999999701977,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": true,
+              "exact": true,
+              "revision": 1,
+              "rawChars": 5417484,
+              "hash": "1503cd64563939e9606d4b1626a712ccc8c00f54d28141d3e2142cb77af267ec"
+            }
+          }
+        },
+        {
+          "round": 1,
+          "order": [
+            "sync",
+            "worker",
+            "legacy"
+          ],
+          "q": 122,
+          "arms": {
+            "sync": {
+              "q": 122,
+              "block": 116.19999999925494,
+              "frame": 117.90000000223517,
+              "commit": 211.80000000074506,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": false,
+              "exact": true,
+              "revision": 2,
+              "rawChars": 5450364,
+              "hash": "5556086af1a87b7e7662309ff923e65d438fdd86c8ad01acbcf8331bd8545390"
+            },
+            "worker": {
+              "q": 122,
+              "block": 137.79999999701977,
+              "frame": 140.59999999776483,
+              "commit": 400.29999999701977,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": true,
+              "exact": true,
+              "revision": 2,
+              "rawChars": 5450364,
+              "hash": "5556086af1a87b7e7662309ff923e65d438fdd86c8ad01acbcf8331bd8545390"
+            },
+            "legacy": {
+              "q": 122,
+              "block": 347.29999999701977,
+              "frame": 348.69999999925494,
+              "commit": 279.1000000014901,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": false,
+              "exact": true,
+              "revision": null,
+              "rawChars": 5450364,
+              "hash": "5556086af1a87b7e7662309ff923e65d438fdd86c8ad01acbcf8331bd8545390"
+            }
+          }
+        },
+        {
+          "round": 2,
+          "order": [
+            "worker",
+            "legacy",
+            "sync"
+          ],
+          "q": 123,
+          "arms": {
+            "worker": {
+              "q": 123,
+              "block": 118.80000000074506,
+              "frame": 121.5,
+              "commit": 312,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": true,
+              "exact": true,
+              "revision": 3,
+              "rawChars": 5446389,
+              "hash": "198a117acf5c1261290bd8ece02bf0d4015bb249b13b6861e416be7689ebc3ae"
+            },
+            "legacy": {
+              "q": 123,
+              "block": 298,
+              "frame": 299.4000000022352,
+              "commit": 239.5,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": false,
+              "exact": true,
+              "revision": null,
+              "rawChars": 5446389,
+              "hash": "198a117acf5c1261290bd8ece02bf0d4015bb249b13b6861e416be7689ebc3ae"
+            },
+            "sync": {
+              "q": 123,
+              "block": 161.20000000298023,
+              "frame": 162.90000000223517,
+              "commit": 331.19999999925494,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": false,
+              "exact": true,
+              "revision": 3,
+              "rawChars": 5446389,
+              "hash": "198a117acf5c1261290bd8ece02bf0d4015bb249b13b6861e416be7689ebc3ae"
+            }
+          }
+        },
+        {
+          "round": 3,
+          "order": [
+            "worker",
+            "sync",
+            "legacy"
+          ],
+          "q": 124,
+          "arms": {
+            "worker": {
+              "q": 124,
+              "block": 100.09999999776483,
+              "frame": 102,
+              "commit": 258.79999999701977,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": true,
+              "exact": true,
+              "revision": 4,
+              "rawChars": 5452721,
+              "hash": "5267aa3337d46956a473f5bb546d84ec2f1de983b032efdad5356e89fd10250b"
+            },
+            "sync": {
+              "q": 124,
+              "block": 114.39999999850988,
+              "frame": 116.89999999850988,
+              "commit": 181.90000000223517,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": false,
+              "exact": true,
+              "revision": 4,
+              "rawChars": 5452721,
+              "hash": "5267aa3337d46956a473f5bb546d84ec2f1de983b032efdad5356e89fd10250b"
+            },
+            "legacy": {
+              "q": 124,
+              "block": 272.69999999925494,
+              "frame": 275.19999999925494,
+              "commit": 220.39999999850988,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": false,
+              "exact": true,
+              "revision": null,
+              "rawChars": 5452721,
+              "hash": "5267aa3337d46956a473f5bb546d84ec2f1de983b032efdad5356e89fd10250b"
+            }
+          }
+        },
+        {
+          "round": 4,
+          "order": [
+            "legacy",
+            "worker",
+            "sync"
+          ],
+          "q": 125,
+          "arms": {
+            "legacy": {
+              "q": 125,
+              "block": 280.1000000014901,
+              "frame": 281.69999999925494,
+              "commit": 203.40000000223517,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": false,
+              "exact": true,
+              "revision": null,
+              "rawChars": 5454957,
+              "hash": "08f51ec5b012c58b26e91f2b0e47e29f627319c2db1794ad8512c2ada3ab2211"
+            },
+            "worker": {
+              "q": 125,
+              "block": 124.69999999925494,
+              "frame": 126.59999999776483,
+              "commit": 285.69999999925494,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": true,
+              "exact": true,
+              "revision": 5,
+              "rawChars": 5454957,
+              "hash": "08f51ec5b012c58b26e91f2b0e47e29f627319c2db1794ad8512c2ada3ab2211"
+            },
+            "sync": {
+              "q": 125,
+              "block": 148.09999999776483,
+              "frame": 151.30000000074506,
+              "commit": 249.39999999850988,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": false,
+              "exact": true,
+              "revision": 5,
+              "rawChars": 5454957,
+              "hash": "08f51ec5b012c58b26e91f2b0e47e29f627319c2db1794ad8512c2ada3ab2211"
+            }
+          }
+        },
+        {
+          "round": 5,
+          "order": [
+            "sync",
+            "legacy",
+            "worker"
+          ],
+          "q": 126,
+          "arms": {
+            "sync": {
+              "q": 126,
+              "block": 121.60000000149012,
+              "frame": 123.5,
+              "commit": 201.10000000149012,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": false,
+              "exact": true,
+              "revision": 6,
+              "rawChars": 5473370,
+              "hash": "d2851e1078ad723fb309418db8ee113f9110239e3fb6fbed93e880331339a1ae"
+            },
+            "legacy": {
+              "q": 126,
+              "block": 276.5,
+              "frame": 278.19999999925494,
+              "commit": 216.09999999776483,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": false,
+              "exact": true,
+              "revision": null,
+              "rawChars": 5473370,
+              "hash": "d2851e1078ad723fb309418db8ee113f9110239e3fb6fbed93e880331339a1ae"
+            },
+            "worker": {
+              "q": 126,
+              "block": 110.70000000298023,
+              "frame": 112.90000000223517,
+              "commit": 357,
+              "ok": true,
+              "errors": {},
+              "warn": "",
+              "pending": 0,
+              "worker": true,
+              "exact": true,
+              "revision": 6,
+              "rawChars": 5473370,
+              "hash": "d2851e1078ad723fb309418db8ee113f9110239e3fb6fbed93e880331339a1ae"
+            }
+          }
+        }
+      ],
+      "continued": {
+        "legacy": "d2851e1078ad723fb309418db8ee113f9110239e3fb6fbed93e880331339a1ae",
+        "sync": "d2851e1078ad723fb309418db8ee113f9110239e3fb6fbed93e880331339a1ae",
+        "worker": "d2851e1078ad723fb309418db8ee113f9110239e3fb6fbed93e880331339a1ae"
+      },
+      "medians": {
+        "legacy": {
+          "block": 289.05000000074506,
+          "frame": 290.55000000074506,
+          "commit": 229.94999999925494
+        },
+        "sync": {
+          "block": 124.20000000111759,
+          "frame": 127.09999999962747,
+          "commit": 228.30000000074506
+        },
+        "worker": {
+          "block": 114.75000000186265,
+          "frame": 117.20000000111759,
+          "commit": 334.5
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "parity": [],
+  "browser": "158.0.8127.0"
+}

@@ -1,0 +1,13 @@
+OH 9 {"legacy":["155.8","158.0","72.5"],"sync":["99.9","102.4","116.1"],"worker":["82.1","87.6","164.5"]}
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+false !== true
+
+    at /workspace/scratch/c23cedd102b6/tech-runtime/benchmark.cjs:14:669 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
