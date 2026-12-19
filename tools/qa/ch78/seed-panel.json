@@ -1,0 +1,91 @@
+{
+  "schema": "republic-ch78-seed-panel/1",
+  "frozenAt": "2026-12-19T15:20:00Z",
+  "purpose": "CH78 pre-registered simulation robustness panel; frozen before any CH78 run.",
+  "base": "030478197cabe01faf363b2053718758cb69acda",
+  "revisions": {
+    "b355": "a0131f98988112475cf1d1e230192e51ea3d0f32",
+    "ch69": "a12db965674d5192788520e3b895c4451d33cee9",
+    "ch74": "030478197cabe01faf363b2053718758cb69acda"
+  },
+  "policies": {
+    "office": {
+      "strategy": "strategist",
+      "start": "office",
+      "description": "Natural strategist from a competitive State House seat: reads the chamber, files only movable bills, negotiates, campaigns, climbs when the game rates the rung reachable. No state edits."
+    },
+    "citizen": {
+      "strategy": "strategist-citizen",
+      "start": "citizen",
+      "description": "Same natural strategist from a private-citizen start: builds a base, petitions, wins the State House, then climbs. No state edits."
+    },
+    "holdout": {
+      "description": "Exact existing CH69 holdout strategies/states/parties/seeds; kept separate from the fresh panel.",
+      "rows": [
+        { "id": "h301", "strategy": "cautious", "st": "OH", "pt": "D", "sd": 301 },
+        { "id": "h302", "strategy": "chaos", "st": "TX", "pt": "R", "sd": 302 },
+        { "id": "h303", "strategy": "idle", "st": "NE", "pt": "D", "sd": 303 },
+        { "id": "h304", "strategy": "statesman", "st": "KY", "pt": "R", "sd": 304 },
+        { "id": "h305", "strategy": "grassroots", "st": "VT", "pt": "D", "sd": 305 }
+      ]
+    },
+    "fixture601": {
+      "id": "c601",
+      "strategy": "fixture601",
+      "st": "OH",
+      "pt": "D",
+      "sd": 601,
+      "description": "CH74 productivity fixture control: newGame(OH,D,601), tick(1), then clear inbox and mark en seen; same idle fixture policy on every revision. Kept separate from the fresh panel."
+    }
+  },
+  "freshPanel": [
+    { "id": "f01", "st": "OH", "pt": "D", "sd": 7801, "route": "office" },
+    { "id": "f02", "st": "OH", "pt": "D", "sd": 7802, "route": "citizen" },
+    { "id": "f03", "st": "OH", "pt": "R", "sd": 7803, "route": "office" },
+    { "id": "f04", "st": "OH", "pt": "R", "sd": 7804, "route": "citizen" },
+    { "id": "f05", "st": "CA", "pt": "D", "sd": 7805, "route": "office" },
+    { "id": "f06", "st": "CA", "pt": "D", "sd": 7806, "route": "citizen" },
+    { "id": "f07", "st": "CA", "pt": "R", "sd": 7807, "route": "office" },
+    { "id": "f08", "st": "CA", "pt": "R", "sd": 7808, "route": "citizen" },
+    { "id": "f09", "st": "TX", "pt": "D", "sd": 7809, "route": "office" },
+    { "id": "f10", "st": "TX", "pt": "D", "sd": 7810, "route": "citizen" },
+    { "id": "f11", "st": "TX", "pt": "R", "sd": 7811, "route": "office" },
+    { "id": "f12", "st": "TX", "pt": "R", "sd": 7812, "route": "citizen" },
+    { "id": "f13", "st": "OH", "pt": "D", "sd": 7813, "route": "office" },
+    { "id": "f14", "st": "OH", "pt": "D", "sd": 7814, "route": "citizen" },
+    { "id": "f15", "st": "OH", "pt": "R", "sd": 7815, "route": "office" },
+    { "id": "f16", "st": "OH", "pt": "R", "sd": 7816, "route": "citizen" },
+    { "id": "f17", "st": "CA", "pt": "D", "sd": 7817, "route": "office" },
+    { "id": "f18", "st": "CA", "pt": "D", "sd": 7818, "route": "citizen" },
+    { "id": "f19", "st": "CA", "pt": "R", "sd": 7819, "route": "office" },
+    { "id": "f20", "st": "CA", "pt": "R", "sd": 7820, "route": "citizen" },
+    { "id": "f21", "st": "TX", "pt": "D", "sd": 7821, "route": "office" },
+    { "id": "f22", "st": "TX", "pt": "D", "sd": 7822, "route": "citizen" },
+    { "id": "f23", "st": "TX", "pt": "R", "sd": 7823, "route": "office" },
+    { "id": "f24", "st": "TX", "pt": "R", "sd": 7824, "route": "citizen" }
+  ],
+  "stages": {
+    "q64": {
+      "horizon": 64,
+      "fresh": "all 24",
+      "controls": ["c601", "h301", "h302", "h303", "h304", "h305"],
+      "note": "Full frozen panel and all baseline/holdout controls at Q64."
+    },
+    "q160": {
+      "horizon": 160,
+      "fresh": ["f01", "f06", "f08", "f11"],
+      "controls": ["c601"],
+      "note": "Fixed pre-registered subset: OH D office, CA D citizen, CA R citizen, TX R office; plus 601."
+    },
+    "q450": {
+      "horizon": 450,
+      "fresh": ["f01", "f08", "f09"],
+      "controls": ["c601"],
+      "note": "Fixed pre-registered subset: OH D office, CA R citizen, TX D office; plus 601."
+    }
+  },
+  "controlsSeparate": true,
+  "noSeedShopping": true,
+  "noThresholdChanges": true,
+  "noStateInjection": true
+}
