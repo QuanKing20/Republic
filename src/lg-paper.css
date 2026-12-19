@@ -484,6 +484,13 @@ body[data-shell="b"][data-rail="open"] .rail .nv .nb { position: static; margin-
   body[data-shell="a"] .shell .dossier-identity, body[data-shell="a"] .shell .dossier-guide { display: none; }
   body[data-shell="a"] .shell .dossier-ribbon { grid-template-columns: minmax(0, 1fr); }
 }
+/* At 200 percent zoom on 1440x900 (720x450 CSS px) the hosted Linux fallback font makes the Ledger ribbon and command
+   bar 4 px taller than the 60 percent work-height contract allows. Keep all metrics and controls, and tighten only the
+   vertical padding of those two bars; the 55 percent wide-font and 420 px compact rules stay in force. */
+@media (max-width: 760px) and (max-height: 500px) {
+  body[data-shell="a"] .shell .dossier-ribbon { padding-block: 2px; }
+  body[data-shell="a"] #bar.cmd { padding-block: 1px; }
+}
 @media (prefers-reduced-motion: reduce) { body[data-shell="b"] .rail { transition: none; } }
 
 }
