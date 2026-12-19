@@ -18,11 +18,10 @@ async function saveBrowserInit(){
  finally{SB.ready=true;SB.busy="";render()}
  window.addEventListener("beforeunload",e=>{if(SB.pending){e.preventDefault();e.returnValue=""}});
 }
-// Default worker only inside the existing hosted IndexedDB preview; saveworker=0 rolls back.
-// Ordinary and offline/file storage remain unchanged.
+// Hosted opt-in only. Offline/file URLs keep the original synchronous serializer.
 // A worker failure is a failed save, never a delayed snapshot of newer game state.
 let SBWorker=null,SBWorkerId=0,SBWorkerPending=new Map(),SBWriteTail=Promise.resolve();
-function saveWorkerEnabled(){return SB.enabled&&typeof location!=="undefined"&&/^https?:$/.test(location.protocol)&&new URLSearchParams(location.search).get("saveworker")!=="0"&&typeof Worker==="function"}
+function saveWorkerEnabled(){return typeof location!=="undefined"&&/^https?:$/.test(location.protocol)&&new URLSearchParams(location.search).get("saveworker")==="1"&&typeof Worker==="function"}
 function saveWorkerReset(w,err){if(SBWorker===w)SBWorker=null;try{w.terminate()}catch(e){}for(const [id,p] of SBWorkerPending){if(p.worker===w){clearTimeout(p.timer);SBWorkerPending.delete(id);p.reject(err)}}}
 function saveWorkerSnapshot(){
  if(!saveWorkerEnabled())return Promise.resolve(saveText());
@@ -50,26 +49,18 @@ function saveBrowserCommit(k,meta){
  SBWriteTail=p.catch(()=>{});
  return p;
 }
-// Reject input before advancing a career that cannot be queued for durable save.
-const TECH_RUNTIME_PENDING_LIMIT=3;
-function saveBrowserQueueFull(){return SB.enabled&&SB.pending>=TECH_RUNTIME_PENDING_LIMIT}
-function saveBrowserQueueNotice(){msg="Three saves are still pending. Wait for storage to finish, then try again.";render()}
 async function saveBrowserWrite(k,q){
- if(saveBrowserQueueFull()){saveBrowserQueueNotice();return false}
  k=String(k);
  if(!G||!SB.ready||!SB.store||!["A","1","2","3"].includes(k)){if(G&&["A","1","2","3"].includes(k))SB.errors[k]="Storage is unavailable; current career kept.";return false}
  const career=G,request=++SB.seq;SB.latest[k]=request;SB.pending++;
  try{
   const meta=JSON.parse(JSON.stringify(metaOf()));
-  await saveBrowserCommit(k,meta);
+  if(saveWorkerEnabled())await saveBrowserCommit(k,meta);
+  else await SB.store.write(k,saveText(),meta);
   SB.metas[k]=meta;
   if(SB.latest[k]===request){delete SB.errors[k];if(k==="A"&&career===G){SVWARN=0;SVFAIL=""}if(!q&&career===G)msg="Saved to slot "+k+"."}
   return true;
  }catch(e){
-  // Display the conflicting slot without authorizing overwrite from the stale career.
-  if(e?.name==="SaveConflictError"&&SB.latest[k]===request){
-   try{const record=await SB.store.read(k,{observe:false});if(SB.latest[k]===request)saveBrowserRemember(k,record)}catch(_){if(SB.latest[k]===request)SB.metas[k]={bad:1}}
-  }
   if(SB.latest[k]===request){const reason=e?.name==="SaveConflictError"?"This slot may have changed in another tab. Your current career is still open. Export it or save to another slot before loading the newer save; retrying this slot will not overwrite it.":"Save failed. The previous committed save is preserved. Export the current career or retry.";SB.errors[k]=reason;if(k==="A"&&career===G){SVWARN=1;SVFAIL=reason}if(!q&&career===G)msg=reason}
   return false;
  }finally{SB.pending--;if(!SB.busy)render()}
@@ -96,25 +87,7 @@ async function saveBrowserThenProceed(k){
  try{ok=await saveBrowserWrite(k,1)}
  finally{SB.busy="";render()}
  if(ok)proceed();
- else{MN.saveError="Save failed or the slot changed. Your current career is still open. Review the updated choices, export, or cancel.";render()}
  return ok;
-}
-// Legacy payloads AND orphan labels count as occupied. Fail closed if unavailable.
-function saveBrowserFreshArchive(){
- if(!SB.enabled||!SB.ready||SB.busy||SB.pending||!["A","1","2","3"].every(k=>SB.metas[k]===null))return false;
- try{return ["A","1","2","3"].every(k=>localStorage.getItem("rps"+k)===null&&localStorage.getItem("rpm"+k)===null)}catch(e){return false}
-}
-// A user-selected import into an empty isolated archive gets an acknowledged
-// first autosave. Never migrate automatically; never overwrite an observed or
-// concurrently created slot. The existing revision check remains authoritative.
-async function saveBrowserImportedCareer(){
- if(!G||!saveBrowserFreshArchive())return false;
- SB.busy="Keeping imported career";render();
- try{
-  const ok=await saveBrowserWrite("A",1);
-  msg=ok?"Imported career saved to autosave.":"Imported career is open but not saved. Export it or save to another slot before closing.";
-  return ok;
- }finally{SB.busy="";render()}
 }
 async function saveBrowserExit(){
  if(SB.busy)return false;

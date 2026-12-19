@@ -1,0 +1,86 @@
+{
+  "ch18": [
+    {
+      "k": "src/lg-paper.css",
+      "sha": "9dcf9d89188e8bf2842ddeb09a91a1f749507f115b504a554a3d5a7f88cd2bf7",
+      "blob": "ee705e6763b66f6f673aae4f8ccdbb8dc9825470"
+    },
+    {
+      "k": "src/ui.js",
+      "sha": "136bbc2ebf17fb3487bbe59a61f018214993f77a1a7b94ee643a2cca38f3e6be",
+      "blob": "17c95b1bacec7ca0dd156cc3f4a5d55d9160816d"
+    },
+    {
+      "k": "src/screens.js",
+      "sha": "c89215dd86cd4c43880884f9f4c1d68ebdcfe6fd40daf14ab6f21c0fac21f26a",
+      "blob": "d589777379c81e39f206f773bd8db9aa3818bc75"
+    },
+    {
+      "k": "src/ui3.css",
+      "sha": "a08bdfa3930a4dff1cfe7a7c272b9ebd56f97ab98ba83a2a3800344e6637be4c",
+      "blob": "e6da8334a4e7436e0e31caef174cea99c1d345da"
+    },
+    {
+      "k": "src/ui4.css",
+      "sha": "94d7482873eb666377c89adec5b0005a7b1c648ec6a883cb8c3d10d4664b5c3b",
+      "blob": "0fa74b0462ba21bdcb3f03c09f532a3953f41b5b"
+    },
+    {
+      "k": "src/menu.js",
+      "sha": "9cf79804aa7af5173a4507b3b1f5c264ab4101afaa6c02c04e748246a00706b7",
+      "blob": "c2f7475b81081a624fa9f2bc90b1ecff3d21db62"
+    },
+    {
+      "k": "index.html",
+      "sha": "3eeb5f701e14a953585da1529de67c0a4c7a23f4fc21cfb3533836cc1306235b",
+      "blob": "e1bdbc41b7ff2d5eebb31164bd7e9ff73b3da6f5"
+    },
+    {
+      "k": "src/natview.js",
+      "sha": "3adbc395d2e1bfdd83367965a157e687bbc6de088a0c32400515f0743ef9929e",
+      "blob": "e66bb054bc37f9dc7b2687214220dbc14131c033"
+    },
+    {
+      "k": "src/natview.css",
+      "sha": "9014e9a974a393613249600deef0ce8db9a9f1b679155e0e03e0eff27a498a21",
+      "blob": "a6e54b4a20f974f62aba5cb0029d9cd15557bc7a"
+    }
+  ],
+  "executive": [
+    {
+      "k": "adapter",
+      "file": "src/exview.js",
+      "blob": "e491e605ce394f0505127045d70ff58a1cef2561"
+    },
+    {
+      "k": "desk",
+      "file": "src/exdesk.js",
+      "blob": "34a9aac421c00a0912b8416484ead78800a81a49"
+    },
+    {
+      "k": "styles",
+      "file": "src/exdesk.css",
+      "blob": "ca0c41e28f0edf351953eb2ff7eeb5a7b6f0b818"
+    },
+    {
+      "k": "menu",
+      "file": "src/menu.js",
+      "blob": "c2f7475b81081a624fa9f2bc90b1ecff3d21db62"
+    },
+    {
+      "k": "entry",
+      "file": "index.html",
+      "blob": "e1bdbc41b7ff2d5eebb31164bd7e9ff73b3da6f5"
+    }
+  ],
+  "negative": [
+    {
+      "k": "src/ui.js",
+      "modifiedPreviousSourceRejected": true
+    },
+    {
+      "k": "src/menu.js",
+      "modifiedPreviousSourceRejected": true
+    }
+  ]
+}
