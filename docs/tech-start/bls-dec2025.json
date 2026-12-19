@@ -1,0 +1,363 @@
+{
+  "schema": "republic.calibration.blspilot/1",
+  "source": "https://www.bls.gov/news.release/archives/laus_01272026.htm",
+  "sourceRelease": "2026-01-27",
+  "table": "1 (seasonally adjusted)",
+  "referenceMonth": "2025-12",
+  "status": "preliminary as published; later revisions expected",
+  "unit": "unemployment rate, percent of civilian labor force",
+  "coverage": "50 states only; excludes DC and Puerto Rico",
+  "sourceNote": "Official HTML table authoritative for this snapshot. PDF text extraction presented South Carolina 4.6, inconsistent with its counts; HTML reports 4.8, consistent. Retain published counts; no inferred replacements.",
+  "rows": [
+    {
+      "state": "Alabama",
+      "rateDec2025": 2.7,
+      "rateDec2024": 3.3,
+      "laborForceDec2025": 2381356,
+      "unemployedDec2025": 64150
+    },
+    {
+      "state": "Alaska",
+      "rateDec2025": 4.8,
+      "rateDec2024": 4.7,
+      "laborForceDec2025": 369297,
+      "unemployedDec2025": 17656
+    },
+    {
+      "state": "Arizona",
+      "rateDec2025": 4.3,
+      "rateDec2024": 3.8,
+      "laborForceDec2025": 3853102,
+      "unemployedDec2025": 167230
+    },
+    {
+      "state": "Arkansas",
+      "rateDec2025": 4.2,
+      "rateDec2024": 3.6,
+      "laborForceDec2025": 1444246,
+      "unemployedDec2025": 60987
+    },
+    {
+      "state": "California",
+      "rateDec2025": 5.5,
+      "rateDec2024": 5.5,
+      "laborForceDec2025": 19935157,
+      "unemployedDec2025": 1096058
+    },
+    {
+      "state": "Colorado",
+      "rateDec2025": 3.8,
+      "rateDec2024": 4.6,
+      "laborForceDec2025": 3259440,
+      "unemployedDec2025": 123798
+    },
+    {
+      "state": "Connecticut",
+      "rateDec2025": 4.2,
+      "rateDec2024": 3.2,
+      "laborForceDec2025": 1935670,
+      "unemployedDec2025": 80351
+    },
+    {
+      "state": "Delaware",
+      "rateDec2025": 5.2,
+      "rateDec2024": 3.6,
+      "laborForceDec2025": 516226,
+      "unemployedDec2025": 26621
+    },
+    {
+      "state": "Florida",
+      "rateDec2025": 4.3,
+      "rateDec2024": 3.4,
+      "laborForceDec2025": 11224836,
+      "unemployedDec2025": 486118
+    },
+    {
+      "state": "Georgia",
+      "rateDec2025": 3.6,
+      "rateDec2024": 3.6,
+      "laborForceDec2025": 5412470,
+      "unemployedDec2025": 192721
+    },
+    {
+      "state": "Hawaii",
+      "rateDec2025": 2.2,
+      "rateDec2024": 3,
+      "laborForceDec2025": 689243,
+      "unemployedDec2025": 15188
+    },
+    {
+      "state": "Idaho",
+      "rateDec2025": 3.6,
+      "rateDec2024": 3.8,
+      "laborForceDec2025": 1013141,
+      "unemployedDec2025": 36883
+    },
+    {
+      "state": "Illinois",
+      "rateDec2025": 4.6,
+      "rateDec2024": 4.9,
+      "laborForceDec2025": 6545379,
+      "unemployedDec2025": 301823
+    },
+    {
+      "state": "Indiana",
+      "rateDec2025": 3.5,
+      "rateDec2024": 4.4,
+      "laborForceDec2025": 3495276,
+      "unemployedDec2025": 123873
+    },
+    {
+      "state": "Iowa",
+      "rateDec2025": 3.5,
+      "rateDec2024": 3.3,
+      "laborForceDec2025": 1750096,
+      "unemployedDec2025": 61376
+    },
+    {
+      "state": "Kansas",
+      "rateDec2025": 3.8,
+      "rateDec2024": 3.8,
+      "laborForceDec2025": 1572551,
+      "unemployedDec2025": 59742
+    },
+    {
+      "state": "Kentucky",
+      "rateDec2025": 4.5,
+      "rateDec2024": 5.3,
+      "laborForceDec2025": 2117499,
+      "unemployedDec2025": 95327
+    },
+    {
+      "state": "Louisiana",
+      "rateDec2025": 4.2,
+      "rateDec2024": 4.6,
+      "laborForceDec2025": 2089060,
+      "unemployedDec2025": 88396
+    },
+    {
+      "state": "Maine",
+      "rateDec2025": 3.2,
+      "rateDec2024": 3.4,
+      "laborForceDec2025": 705956,
+      "unemployedDec2025": 22672
+    },
+    {
+      "state": "Maryland",
+      "rateDec2025": 4.2,
+      "rateDec2024": 3.1,
+      "laborForceDec2025": 3232441,
+      "unemployedDec2025": 136376
+    },
+    {
+      "state": "Massachusetts",
+      "rateDec2025": 4.8,
+      "rateDec2024": 4.1,
+      "laborForceDec2025": 3945988,
+      "unemployedDec2025": 188782
+    },
+    {
+      "state": "Michigan",
+      "rateDec2025": 5,
+      "rateDec2024": 5.2,
+      "laborForceDec2025": 5033425,
+      "unemployedDec2025": 252045
+    },
+    {
+      "state": "Minnesota",
+      "rateDec2025": 4.1,
+      "rateDec2024": 3,
+      "laborForceDec2025": 3170051,
+      "unemployedDec2025": 131525
+    },
+    {
+      "state": "Mississippi",
+      "rateDec2025": 3.7,
+      "rateDec2024": 3.6,
+      "laborForceDec2025": 1285150,
+      "unemployedDec2025": 48082
+    },
+    {
+      "state": "Missouri",
+      "rateDec2025": 3.9,
+      "rateDec2024": 3.6,
+      "laborForceDec2025": 3200946,
+      "unemployedDec2025": 126420
+    },
+    {
+      "state": "Montana",
+      "rateDec2025": 3.4,
+      "rateDec2024": 2.9,
+      "laborForceDec2025": 579949,
+      "unemployedDec2025": 19486
+    },
+    {
+      "state": "Nebraska",
+      "rateDec2025": 3,
+      "rateDec2024": 2.9,
+      "laborForceDec2025": 1099318,
+      "unemployedDec2025": 33085
+    },
+    {
+      "state": "Nevada",
+      "rateDec2025": 5.2,
+      "rateDec2024": 5.8,
+      "laborForceDec2025": 1700180,
+      "unemployedDec2025": 88569
+    },
+    {
+      "state": "New Hampshire",
+      "rateDec2025": 3.1,
+      "rateDec2024": 2.8,
+      "laborForceDec2025": 775626,
+      "unemployedDec2025": 23965
+    },
+    {
+      "state": "New Jersey",
+      "rateDec2025": 5.4,
+      "rateDec2024": 4.6,
+      "laborForceDec2025": 4913773,
+      "unemployedDec2025": 264686
+    },
+    {
+      "state": "New Mexico",
+      "rateDec2025": 4.3,
+      "rateDec2024": 4.3,
+      "laborForceDec2025": 991030,
+      "unemployedDec2025": 42663
+    },
+    {
+      "state": "New York",
+      "rateDec2025": 4.6,
+      "rateDec2024": 4.4,
+      "laborForceDec2025": 9982148,
+      "unemployedDec2025": 457838
+    },
+    {
+      "state": "North Carolina",
+      "rateDec2025": 3.9,
+      "rateDec2024": 3.7,
+      "laborForceDec2025": 5308829,
+      "unemployedDec2025": 204751
+    },
+    {
+      "state": "North Dakota",
+      "rateDec2025": 2.6,
+      "rateDec2024": 2.5,
+      "laborForceDec2025": 432590,
+      "unemployedDec2025": 11382
+    },
+    {
+      "state": "Ohio",
+      "rateDec2025": 4.5,
+      "rateDec2024": 4.5,
+      "laborForceDec2025": 5940036,
+      "unemployedDec2025": 264505
+    },
+    {
+      "state": "Oklahoma",
+      "rateDec2025": 3.6,
+      "rateDec2024": 3.3,
+      "laborForceDec2025": 2020233,
+      "unemployedDec2025": 73425
+    },
+    {
+      "state": "Oregon",
+      "rateDec2025": 5.2,
+      "rateDec2024": 4.3,
+      "laborForceDec2025": 2231230,
+      "unemployedDec2025": 116797
+    },
+    {
+      "state": "Pennsylvania",
+      "rateDec2025": 4.2,
+      "rateDec2024": 3.7,
+      "laborForceDec2025": 6570445,
+      "unemployedDec2025": 277617
+    },
+    {
+      "state": "Rhode Island",
+      "rateDec2025": 4.3,
+      "rateDec2024": 4.5,
+      "laborForceDec2025": 590401,
+      "unemployedDec2025": 25568
+    },
+    {
+      "state": "South Carolina",
+      "rateDec2025": 4.8,
+      "rateDec2024": 4.4,
+      "laborForceDec2025": 2614214,
+      "unemployedDec2025": 124807
+    },
+    {
+      "state": "South Dakota",
+      "rateDec2025": 2.2,
+      "rateDec2024": 1.9,
+      "laborForceDec2025": 492625,
+      "unemployedDec2025": 10596
+    },
+    {
+      "state": "Tennessee",
+      "rateDec2025": 3.6,
+      "rateDec2024": 3.7,
+      "laborForceDec2025": 3527884,
+      "unemployedDec2025": 125705
+    },
+    {
+      "state": "Texas",
+      "rateDec2025": 4.3,
+      "rateDec2024": 4.2,
+      "laborForceDec2025": 15964045,
+      "unemployedDec2025": 680422
+    },
+    {
+      "state": "Utah",
+      "rateDec2025": 3.6,
+      "rateDec2024": 3.3,
+      "laborForceDec2025": 1853126,
+      "unemployedDec2025": 67256
+    },
+    {
+      "state": "Vermont",
+      "rateDec2025": 2.6,
+      "rateDec2024": 2.5,
+      "laborForceDec2025": 349308,
+      "unemployedDec2025": 9019
+    },
+    {
+      "state": "Virginia",
+      "rateDec2025": 3.6,
+      "rateDec2024": 2.9,
+      "laborForceDec2025": 4526820,
+      "unemployedDec2025": 163222
+    },
+    {
+      "state": "Washington",
+      "rateDec2025": 4.7,
+      "rateDec2024": 4.4,
+      "laborForceDec2025": 4067228,
+      "unemployedDec2025": 192851
+    },
+    {
+      "state": "West Virginia",
+      "rateDec2025": 4.6,
+      "rateDec2024": 4.1,
+      "laborForceDec2025": 785631,
+      "unemployedDec2025": 35777
+    },
+    {
+      "state": "Wisconsin",
+      "rateDec2025": 3.1,
+      "rateDec2024": 3.1,
+      "laborForceDec2025": 3118713,
+      "unemployedDec2025": 97555
+    },
+    {
+      "state": "Wyoming",
+      "rateDec2025": 3.4,
+      "rateDec2024": 3.5,
+      "laborForceDec2025": 289997,
+      "unemployedDec2025": 9914
+    }
+  ]
+}
