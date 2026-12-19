@@ -1,0 +1,95 @@
+{
+ "controls": {
+  "positive control (real receipt)": {
+   "expect": null,
+   "errors": 0,
+   "ok": true
+  },
+  "empty receipt": {
+   "expect": "no cases",
+   "errors": 3,
+   "ok": true
+  },
+  "zero rows": {
+   "expect": "no cases",
+   "errors": 2,
+   "ok": true
+  },
+  "dropped case": {
+   "expect": "missing 1 cases",
+   "errors": 1,
+   "ok": true
+  },
+  "duplicate case": {
+   "expect": "duplicate case",
+   "errors": 1,
+   "ok": true
+  },
+  "screenshot deleted": {
+   "expect": "screenshot missing",
+   "errors": 1,
+   "ok": true
+  },
+  "screenshot blank": {
+   "expect": "near-blank",
+   "errors": 1,
+   "ok": true
+  },
+  "component dropped": {
+   "expect": "components missing",
+   "errors": 1,
+   "ok": true
+  },
+  "no text measured": {
+   "expect": "too little text",
+   "errors": 1,
+   "ok": true
+  },
+  "contrast pairs unmeasured": {
+   "expect": "contrast pairs",
+   "errors": 1,
+   "ok": true
+  },
+  "failure field dropped": {
+   "expect": "field tiny absent",
+   "errors": 1,
+   "ok": true
+  },
+  "portrait gap hidden in failure demo": {
+   "expect": "control not detected",
+   "errors": 8,
+   "ok": true
+  },
+  "portrait gap in normal state": {
+   "expect": "outside the failure demo",
+   "errors": 1,
+   "ok": true
+  },
+  "recorded failure": {
+   "expect": "['tiny']",
+   "errors": 1,
+   "ok": true
+  },
+  "keyboard block missing": {
+   "expect": "keyboard.",
+   "errors": 8,
+   "ok": true
+  },
+  "keyboard trap": {
+   "expect": "keyboard.noTrap",
+   "errors": 1,
+   "ok": true
+  },
+  "page error": {
+   "expect": "page errors",
+   "errors": 1,
+   "ok": true
+  },
+  "negative control flag false": {
+   "expect": "negative control",
+   "errors": 1,
+   "ok": true
+  }
+ },
+ "pass": true
+}

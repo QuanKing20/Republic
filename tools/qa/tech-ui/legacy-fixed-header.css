@@ -1,0 +1,4 @@
+/* REPRODUCTION, not the exact historic overlay (the CH92 ZIP was not available to this lane).
+   It re-creates only the constraint CH93 measured: a header fixed at 84px with an absolutely positioned caption. */
+.shell .view[data-screen="Executive"] > header.scene { height: 84px !important; overflow: hidden !important; }
+.shell .view[data-screen="Executive"] > header.scene .cap { position: absolute !important; inset: 0 !important; height: 84px !important; padding: 0 20px 0 !important; display: block; }

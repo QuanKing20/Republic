@@ -1,0 +1,93 @@
+{
+ "rows": [
+  {
+   "mutation": "control",
+   "expected": null,
+   "exit": 0,
+   "classes": [],
+   "ok": true
+  },
+  {
+   "mutation": "tiny-text",
+   "expected": "tiny",
+   "exit": 1,
+   "classes": [
+    "tiny"
+   ],
+   "ok": true
+  },
+  {
+   "mutation": "low-contrast",
+   "expected": "contrast",
+   "exit": 1,
+   "classes": [
+    "contrast"
+   ],
+   "ok": true
+  },
+  {
+   "mutation": "overflow",
+   "expected": "overflow",
+   "exit": 1,
+   "classes": [
+    "overflow"
+   ],
+   "ok": true
+  },
+  {
+   "mutation": "small-target",
+   "expected": "target",
+   "exit": 1,
+   "classes": [
+    "target"
+   ],
+   "ok": true
+  },
+  {
+   "mutation": "clipped-text",
+   "expected": "clip",
+   "exit": 1,
+   "classes": [
+    "clip"
+   ],
+   "ok": true
+  },
+  {
+   "mutation": "no-focus-ring",
+   "expected": "keyboard",
+   "exit": 1,
+   "classes": [
+    "keyboard"
+   ],
+   "ok": true
+  },
+  {
+   "mutation": "wrong-portrait-size",
+   "expected": "ptsize",
+   "exit": 1,
+   "classes": [
+    "ptsize"
+   ],
+   "ok": true
+  },
+  {
+   "mutation": "portrait-gap-outside-failure-state",
+   "expected": "portrait",
+   "exit": 1,
+   "classes": [
+    "portrait"
+   ],
+   "ok": true
+  },
+  {
+   "mutation": "unnamed-control",
+   "expected": "unnamed",
+   "exit": 1,
+   "classes": [
+    "unnamed"
+   ],
+   "ok": true
+  }
+ ],
+ "pass": true
+}

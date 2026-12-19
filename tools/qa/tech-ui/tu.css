@@ -1,0 +1,145 @@
+/* TECH-UI: Chamber-led desktop semantic tokens and component contract (isolated, opt-in).
+   Everything is scoped to .tu so nothing here can touch the shipped game or any existing overlay.
+   Palette and type are the project-approved warm Chamber foundation (tools/qa/comparison-v8/chamber-foundation.css);
+   no new colours were invented. Layer order is the contract: later layers win, so a pilot can never be overridden by
+   an accident of selector weight. Container queries (not viewport queries) size panels to the space they receive. */
+@layer tu.reset, tu.tokens, tu.base, tu.components, tu.states, tu.pilot;
+
+@layer tu.reset {
+  .tu, .tu *, .tu *::before, .tu *::after { box-sizing: border-box; }
+  .tu :where(h1,h2,h3,h4,p,dl,dd,figure,ul,ol) { margin: 0; padding: 0; }
+  .tu :where(ul,ol) { list-style: none; }
+  .tu :where(button,input,select,textarea) { font: inherit; color: inherit; }
+}
+
+@layer tu.tokens {
+  .tu {
+    /* surfaces */
+    --tu-paper: #10151c; --tu-ground: #0b1017;
+    --tu-panel: #1b2128; --tu-panel-2: #202730; --tu-panel-3: #262e37;
+    /* ink */
+    --tu-ink: #fff4d9; --tu-soft: #d3cabb;
+    --tu-line: #59554e; --tu-line-soft: #393b3d;
+    /* one brass accent for hierarchy and focus only, plus two status inks */
+    --tu-accent: #f4cd85; --tu-accent-hi: #ffe6b0; --tu-accent-ink: #261a10;
+    --tu-ok: #a8d5bf; --tu-danger: #f2a08f;
+    /* type: serif for institutional headings, sans for working text; 12px is the floor, never below */
+    --tu-serif: Georgia, "Times New Roman", serif;
+    --tu-sans: "Segoe UI", Arial, sans-serif;
+    --tu-fs-xs: 12px; --tu-fs-sm: 13px; --tu-fs-md: 15px; --tu-fs-lg: 18px; --tu-fs-xl: 22px; --tu-fs-2xl: 28px; --tu-fs-3xl: 36px;
+    --tu-lh-tight: 1.2; --tu-lh-body: 1.45;
+    /* spacing: 4px base */
+    --tu-s1: 4px; --tu-s2: 8px; --tu-s3: 12px; --tu-s4: 16px; --tu-s5: 24px; --tu-s6: 32px; --tu-s7: 48px;
+    --tu-r1: 4px; --tu-r2: 8px;
+    /* portrait frames: the only sizes a portrait may be drawn at (width x height, 5:6) */
+    --tu-pt-xs-w: 32px; --tu-pt-xs-h: 38px;   /* inline mention */
+    --tu-pt-sm-w: 52px; --tu-pt-sm-h: 62px;   /* roster row */
+    --tu-pt-md-w: 84px; --tu-pt-md-h: 101px;  /* card; first size above the painter's lite threshold */
+    --tu-pt-lg-w: 144px; --tu-pt-lg-h: 173px; /* dossier */
+    /* interaction */
+    --tu-target: 32px;   /* minimum control height; WCAG 2.2 AA asks for 24px */
+    --tu-focus: 3px solid var(--tu-accent);
+    color: var(--tu-ink); background: var(--tu-ground);
+    font: 400 var(--tu-fs-md)/var(--tu-lh-body) var(--tu-sans);
+  }
+}
+
+@layer tu.base {
+  .tu { min-height: 100vh; padding: var(--tu-s5); display: grid; gap: var(--tu-s5); align-content: start; }
+  .tu :where(h1,h2,h3) { font-family: var(--tu-serif); font-weight: 400; line-height: var(--tu-lh-tight); color: var(--tu-ink); overflow-wrap: anywhere; }
+  .tu h1 { font-size: var(--tu-fs-2xl); } .tu h2 { font-size: var(--tu-fs-xl); } .tu h3 { font-size: var(--tu-fs-lg); }
+  .tu :where(p,li,dd,dt,td,th) { overflow-wrap: anywhere; }
+  .tu a { color: var(--tu-accent); text-underline-offset: 3px; }
+  .tu :focus-visible { outline: var(--tu-focus); outline-offset: 2px; }
+  .tu .tu-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .tu .tu-skip { position: absolute; left: var(--tu-s2); top: -80px; background: var(--tu-accent); color: var(--tu-accent-ink); padding: var(--tu-s2) var(--tu-s3); border-radius: var(--tu-r1); z-index: 5; }
+  .tu .tu-skip:focus { top: var(--tu-s2); }
+  .tu .tu-kicker { font: 600 var(--tu-fs-xs)/1.3 var(--tu-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--tu-soft); }
+  .tu .tu-note { font-size: var(--tu-fs-sm); color: var(--tu-soft); }
+}
+
+@layer tu.components {
+  /* panel: the container every other component lives in; it is a size container so children react to the space they get */
+  .tu .tu-panel { container: tu-panel / inline-size; background: var(--tu-panel); border: 1px solid var(--tu-line-soft); border-radius: var(--tu-r2); padding: var(--tu-s4); display: grid; gap: var(--tu-s3); align-content: start; min-width: 0; }
+  .tu .tu-panel > .tu-grid + .tu-grid { padding-top: var(--tu-s4); border-top: 1px solid var(--tu-line-soft); }
+  .tu .tu-panel > header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--tu-s1) var(--tu-s3); border-bottom: 1px solid var(--tu-line-soft); padding-bottom: var(--tu-s2); }
+  .tu .tu-grid { display: grid; gap: var(--tu-s4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); align-items: start; }
+
+  /* banner: height follows content, never a fixed pixel height; this is the contract the Executive pilot enforces */
+  .tu .tu-banner { background: linear-gradient(180deg, var(--tu-panel-3), var(--tu-panel)); border: 1px solid var(--tu-line); border-radius: var(--tu-r2); padding: var(--tu-s3) var(--tu-s5); display: grid; gap: var(--tu-s1); min-height: 84px; align-content: center; }
+  .tu .tu-banner h1 { color: var(--tu-accent); }
+
+  /* controls */
+  .tu .tu-btn { min-height: var(--tu-target); padding: var(--tu-s1) var(--tu-s4); background: var(--tu-panel-2); color: var(--tu-ink); border: 1px solid var(--tu-line); border-radius: var(--tu-r1); cursor: pointer; font-size: var(--tu-fs-sm); }
+  .tu .tu-btn:hover { border-color: var(--tu-accent); }
+  .tu .tu-btn[aria-pressed="true"], .tu .tu-btn[aria-selected="true"], .tu .tu-btn.tu-primary { background: var(--tu-accent); color: var(--tu-accent-ink); border-color: var(--tu-accent); font-weight: 600; }
+  .tu .tu-btn[disabled], .tu .tu-btn[aria-disabled="true"] { cursor: not-allowed; color: var(--tu-soft); border-style: dashed; background: transparent; }
+  .tu .tu-row { display: flex; flex-wrap: wrap; gap: var(--tu-s2); align-items: center; }
+  .tu .tu-chip { display: inline-flex; align-items: center; min-height: 24px; padding: 0 var(--tu-s2); border: 1px solid var(--tu-line); border-radius: 999px; font-size: var(--tu-fs-xs); color: var(--tu-soft); }
+  .tu .tu-chip.tu-ok { color: var(--tu-ok); border-color: var(--tu-ok); } .tu .tu-chip.tu-bad { color: var(--tu-danger); border-color: var(--tu-danger); }
+  .tu .tu-tabs { display: flex; flex-wrap: wrap; gap: var(--tu-s1); border-bottom: 1px solid var(--tu-line-soft); }
+  .tu .tu-tabs .tu-btn { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+
+  /* figures: label, value, unit-aware note */
+  .tu .tu-figures { display: grid; gap: var(--tu-s3); grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+  .tu .tu-figures dt { font-size: var(--tu-fs-xs); color: var(--tu-soft); letter-spacing: .04em; }
+  .tu .tu-figures dd b { display: block; font: 400 var(--tu-fs-xl)/1.15 var(--tu-serif); color: var(--tu-ink); font-variant-numeric: tabular-nums; }
+  .tu .tu-figures dd small { font-size: var(--tu-fs-xs); color: var(--tu-soft); }
+
+  /* data table: scrolls inside its own region at narrow widths, never the page */
+  .tu .tu-tablewrap { overflow-x: auto; border: 1px solid var(--tu-line-soft); border-radius: var(--tu-r1); }
+  .tu .tu-tablewrap:focus-visible { outline-offset: -3px; }
+  .tu table { width: 100%; border-collapse: collapse; font-size: var(--tu-fs-sm); }
+  .tu caption { text-align: left; padding: var(--tu-s2) var(--tu-s3); color: var(--tu-soft); font-size: var(--tu-fs-xs); }
+  .tu th, .tu td { text-align: left; padding: var(--tu-s2) var(--tu-s3); border-top: 1px solid var(--tu-line-soft); vertical-align: top; }
+  .tu th { font-size: var(--tu-fs-xs); letter-spacing: .06em; text-transform: uppercase; color: var(--tu-soft); font-weight: 600; background: var(--tu-panel-2); }
+  .tu td.tu-num, .tu th.tu-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; overflow-wrap: normal; }
+
+  /* portrait slot: a frame of fixed size. Content may be painted art (img/svg) or a flagged gap. A gap is never dressed up. */
+  .tu .tu-pt { flex: none; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--tu-line); border-radius: var(--tu-r1); background: var(--tu-panel-3); width: var(--tu-pt-sm-w); height: var(--tu-pt-sm-h); }
+  .tu .tu-pt[data-size="xs"] { width: var(--tu-pt-xs-w); height: var(--tu-pt-xs-h); }
+  .tu .tu-pt[data-size="md"] { width: var(--tu-pt-md-w); height: var(--tu-pt-md-h); }
+  .tu .tu-pt[data-size="lg"] { width: var(--tu-pt-lg-w); height: var(--tu-pt-lg-h); }
+  .tu .tu-pt > :where(img,svg) { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tu .tu-pt[data-portrait="missing"] { border: 2px dashed var(--tu-danger); color: var(--tu-danger); font-size: var(--tu-fs-xs); text-align: center; padding: 2px; }
+
+  /* roster row: portrait, identity, facts. Reflows by the panel's own width. */
+  .tu .tu-roster { display: grid; gap: var(--tu-s2); }
+  .tu .tu-person { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--tu-s3); align-items: start; padding: var(--tu-s2); border: 1px solid var(--tu-line-soft); border-radius: var(--tu-r1); background: var(--tu-panel-2); }
+  .tu .tu-person b { font: 400 var(--tu-fs-lg)/1.2 var(--tu-serif); display: block; }
+  .tu .tu-person .tu-facts { display: flex; flex-wrap: wrap; gap: var(--tu-s1) var(--tu-s3); font-size: var(--tu-fs-sm); color: var(--tu-soft); }
+  @container tu-panel (min-width: 560px) { .tu .tu-person { grid-template-columns: auto minmax(160px, 1.2fr) minmax(0, 2fr); } }
+
+  /* decision card: the consequential-action pattern; the action stays reachable and labelled by its consequence */
+  .tu .tu-decision { display: grid; gap: var(--tu-s2); padding: var(--tu-s3); border: 1px solid var(--tu-accent); border-radius: var(--tu-r2); background: var(--tu-panel-2); }
+  .tu .tu-decision p { color: var(--tu-soft); font-size: var(--tu-fs-sm); }
+
+  /* chart: SVG text never below the 12px floor; data points are marked, gaps are shown as gaps */
+  .tu .tu-chart { width: 100%; height: auto; display: block; }
+  .tu .tu-chart text { font: 400 12px var(--tu-sans); fill: var(--tu-soft); }
+  .tu .tu-chart .ln { stroke: var(--tu-accent); fill: none; stroke-width: 2; }
+  .tu .tu-chart .ax { stroke: var(--tu-line); stroke-width: 1; }
+  .tu .tu-chart .pt { fill: var(--tu-accent); }
+
+  /* swatches */
+  .tu .tu-sw { display: grid; grid-template-columns: 40px 1fr; gap: var(--tu-s2); align-items: center; font-size: var(--tu-fs-xs); }
+  .tu .tu-sw i { width: 40px; height: 28px; border-radius: var(--tu-r1); border: 1px solid var(--tu-line); display: block; }
+  .tu .tu-scale { display: grid; gap: var(--tu-s1); }
+  .tu .tu-space { display: flex; align-items: center; gap: var(--tu-s2); font-size: var(--tu-fs-xs); color: var(--tu-soft); }
+  .tu .tu-space i { display: block; height: 12px; background: var(--tu-accent); border-radius: 2px; }
+}
+
+@layer tu.states {
+  /* content states, one vocabulary for every panel */
+  .tu .tu-empty, .tu .tu-error, .tu .tu-loading { display: grid; gap: var(--tu-s2); padding: var(--tu-s4); border: 1px dashed var(--tu-line); border-radius: var(--tu-r1); }
+  .tu .tu-empty b, .tu .tu-error b, .tu .tu-loading b { font: 400 var(--tu-fs-lg)/1.2 var(--tu-serif); }
+  .tu .tu-error { border-color: var(--tu-danger); } .tu .tu-error b { color: var(--tu-danger); }
+  .tu .tu-loading .tu-bar { height: 10px; border-radius: 5px; background: linear-gradient(90deg, var(--tu-panel-3) 0 40%, var(--tu-line) 50%, var(--tu-panel-3) 60% 100%); background-size: 200% 100%; animation: tu-sheen 1.6s linear infinite; }
+  @keyframes tu-sheen { to { background-position: -200% 0; } }
+  @media (prefers-reduced-motion: reduce) { .tu .tu-loading .tu-bar { animation: none; } }
+  .tu .tu-v { display: none; }
+  .tu[data-state="normal"] .tu-v[data-for~="normal"], .tu[data-state="long"] .tu-v[data-for~="long"], .tu[data-state="empty"] .tu-v[data-for~="empty"],
+  .tu[data-state="loading"] .tu-v[data-for~="loading"], .tu[data-state="error"] .tu-v[data-for~="error"], .tu[data-state="failure"] .tu-v[data-for~="failure"] { display: grid; gap: var(--tu-s3); }
+  .tu .tu-v[data-for="all"] { display: grid; gap: var(--tu-s3); }
+  @media (forced-colors: active) { .tu .tu-btn[aria-pressed="true"], .tu .tu-btn[aria-selected="true"] { outline: 2px solid Highlight; } }
+}
