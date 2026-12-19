@@ -532,6 +532,15 @@
       "remote": "7a6f9558bcc51eac9b4e9753c5176e7342311251",
       "note": "TECH-QD evidence: CH90 verification/isolation, frozen panel, 8 final runs, replay, controls, negative coverage result",
       "dirty": []
+    },
+    {
+      "at": "2026-12-19T18:39:17.505Z",
+      "branch": "freebuff/tech-qd-1219",
+      "head": "f1a6c5710051ebbc6337ab2a4c9bc09a156f4c6d",
+      "owner": "fb2-tech-qd-1219",
+      "remote": "7e2e09aee054cdcaa3a47554cd40ce5bea59b3fb",
+      "note": "TECH-QD adaptive discovery: fixed cell-key matching and budget allocation; 8 clean final runs; exploration 1.26x cells/min discovery+holdout, 1.56x/1.50x categories, 2x not reached; replay pass; tests 6/6",
+      "dirty": []
     }
   ]
 }
