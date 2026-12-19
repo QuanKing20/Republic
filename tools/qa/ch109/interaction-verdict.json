@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "counts": {
+    "contexts": 12,
+    "quarter_pairs": 48,
+    "off_identical": 8,
+    "calculations": 864,
+    "rank_values": 2400,
+    "rank_orders": 48,
+    "focus": 48,
+    "activity_values": 24,
+    "screenshots": 28
+  },
+  "negative_controls": [
+    "state mutation",
+    "missing fixture",
+    "wrong total",
+    "wrong delta",
+    "focus lost",
+    "rank reversed",
+    "overflow",
+    "wrong shot"
+  ],
+  "release_accepted": false
+}
