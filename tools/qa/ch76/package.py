@@ -45,7 +45,7 @@ if ZIP.exists():
     ZIP.unlink()
 files = []
 sums = []
-for p in sorted(SRC.rglob('*')):
+for p in sorted(SRC.rglob('*'), key=lambda q: q.relative_to(SRC).as_posix()):
     if p.is_file():
         rel = p.relative_to(SRC).as_posix()
         if rel.lower().endswith('.zip'):

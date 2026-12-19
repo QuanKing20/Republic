@@ -42,6 +42,7 @@ Focused suite (14 files): **133 tests, 133 pass, 0 fail, 0 skipped** (`PATH` nee
 - Local: **18,856,735 bytes**, SHA-256 `c781ac8d53ed7d734903332594140fc3f63dc897ec83faf855afda992c811307`
 - 733 entries, **730 files verified on fresh extraction**, bad 0, nested ZIP 0, modes 26.
 - `docs/ch73/package.json` and `docs/ch73/manifest.json` are the local receipts. Hosted artifact hash may differ only in inherited platform-generated manifest/sums files (same known pattern as CH68/CH71); adopt the hosted artifact receipt when available.
+- CH84 correction (isolated packaging): the original local Windows hash `c781ac8d…` came from CRLF checkout hashing of `comparison-v8_4_2..5` inputs and case-insensitive path ordering. The canonical LF/POSIX package is **18,856,735 bytes**, SHA-256 `02f51942d46f196ccc5335596faf6e5bffaf28e4b28fe770bd1c1e183cd0d382` (identical to the hosted artifact); `docs/ch73/package.json` now records the canonical hash. See `docs/ch84/`.
 
 ## Hosted receipts
 
