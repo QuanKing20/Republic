@@ -1,0 +1,7 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> republic-political-sandbox@0.1.0 dev:handoff:live
+> node tools/dev/handoff-live.cjs runtime --scope src/util.js
+
+LIVE HANDOFF UNAVAILABLE: GitHub CLI query failed or timed out; use previously verified ledger manually (no live handoff).
+Exit: 2

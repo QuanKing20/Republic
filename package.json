@@ -24,6 +24,7 @@
     "dev:triage": "node tools/dev/triage.js",
     "test:impact": "node tools/dev/impact.cjs run",
     "test:impact:collect": "node tools/dev/impact.cjs collect",
-    "dev:handoff": "node tools/dev/handoff.cjs"
+    "dev:handoff": "node tools/dev/handoff.cjs",
+    "dev:handoff:live": "node tools/dev/handoff-live.cjs"
   }
 }

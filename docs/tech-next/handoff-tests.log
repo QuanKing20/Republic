@@ -1,0 +1,16 @@
+✔ query batches fixed repo, both ledgers, and all pins without embedding topic or secrets (1.290667ms)
+✔ fresh packet attaches exact live head/bases, ledger URLs and advisory overlap (2.132708ms)
+✔ changed head and closed PR are surfaced, never silently accepted (0.333836ms)
+✔ missing/partial/malformed graph, foreign repo, wrong PR or URL fail closed (7.179284ms)
+✔ comment contents are data and large bodies explicitly truncated (0.324212ms)
+✔ conflicting duplicate pins rejected before any external request (1.33949ms)
+✔ 64-bit comment IDs preserved as strings and exact URLs checked (0.704847ms)
+✔ CLI argv is shell-free, bounded and rejects failed or malformed responses (0.639179ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 184.529791
