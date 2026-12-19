@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "inputSha256": "07b510b3917944d7958f41faba60e0e1b19d5384abae9e5e0d454bb6aa60fe5d",
+  "inputMembers": 884,
+  "changed": {
+    "Game/src/pack.js": {
+      "before": "7ff6203198ec325e922b591447c5447511ccdb32bd6d2044dec6d4405d8e778c",
+      "after": "ff10dfe5176895303e1617ec8cbf969a7b16122e4d329fe2723fae3b8af60022"
+    }
+  },
+  "unchanged": 883,
+  "entrySha256": "c4442d00863094299bc6e3e1b44c5b75e1c065b7c7b2aaab947c1956b80e9c35",
+  "mode": "techcodec=1",
+  "scope": "disposable exact-CH102 overlay; no storage changes, release promotion or save migration"
+}
