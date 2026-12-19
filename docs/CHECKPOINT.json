@@ -550,6 +550,15 @@
       "remote": "c9f0750f32ed87bb5d0fe03708512374e6114f08",
       "note": "CAREER-FIX-1219 repair + tests 11/11, 6 clean real-UI cases, 4 registrations, TX natural block, NE control, 10/10 save parity; no wins in panel, unit win transition; draft PR next",
       "dirty": []
+    },
+    {
+      "at": "2026-12-19T19:51:57.601Z",
+      "branch": "freebuff/career-filing-fix-1219",
+      "head": "eb472aba50cb453d0124c577e59195787a5dc447",
+      "owner": "fb2-career-fix-1219",
+      "remote": "9f945be0e66092418ee9fa92bf2e6b07408e6e7b",
+      "note": "CAREER-FIX-1219 correction: election-night consequence fixed and rendered UI verified; LF-normalized source identity with historical provenance retained; tests 12/12 and focused 52/52; 6 clean real-UI runs, 4 registrations, 10/10 save parity, 4/4 explicit term-expiration outcomes",
+      "dirty": []
     }
   ]
 }
