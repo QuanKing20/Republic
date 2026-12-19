@@ -1,0 +1,33 @@
+# TECH-SAVE — transaction UI qualification (draft research only)
+
+## Exact source and scope
+Owner requested continuing all technology lanes while other developers work. Branch from TECH-START #384 `80d2349fdc8da68ba8fec97d2a92777b5f8ea11b`; test the latest available exact CH98 #391 `e8c65fe1930dbf18b3d49b373780054af3cf38a1` archive (SHA 9e8c9fae6591e734fc77346dfe12ba22b5fd22df1ad73349ddfc9f3fc56bc204, 769 entries, 768 manifest members, all hashes checked). No source/production/launcher change, no player-package promotion, no spending. CH98 remains immutable; only two files in a disposable extracted lab are changed, 767 files byte-identical. CH98's original manifest is historical, not a new candidate manifest. The builder verifies the complete immutable input archive and rejects an existing output; it creates a lab-only directory.
+
+Earlier #384 tested the real IndexedDB adapter's compare-and-swap directly; UI was disabled in comparison, even with storage=idb. Direct activation would reuse normal DB `republic-careers-v1` and raw legacy localStorage keys. This lab requires explicit techsave=1 and HTTP 127.0.0.1. Requested mode on unsupported origin fails closed; default is still original comparison localStorage. Lab DB `republic-techsave-ch98-v1`, settings prefix `republic.techsave.ch98.`; no legacy fallback or previous preview import. Explicit JSON import/export remains available. No automatic migration. Current-schema lab records get a structural check before startup metadata can authorize overwrites; invalid records hidden from overwrite and left untouched. Not a formal validation of arbitrary hostile data.
+
+The existing IDB adapter remains unchanged. Writes serialize per tab by capture-time snapshot; CAS revision comparison and replacement in one readwrite transaction. A conflict refreshes metadata without acknowledging the slot; repeated stale writes cannot overwrite it. Replacement prompt stays open with explicit error on failure and offers updated safe destination; successful load acknowledges the exact record only after real semantic load. Explicit export/cancel preserves live state. Keep independent interpretation: across different origins there is no shared IDB, and old localStorage clients do not use this CAS.
+
+## Reproduction
+Node + installed Playwright Chromium, Python 3. Use exact archive from project Library; never point the harness at an owner's browser profile. From repo root (or with analogous absolute paths):
+```sh
+python tools/qa/tech-save/build.py /path/to/Republic-CH98-Observation-Safety-Verified-Comparison.zip /tmp/republic-tech-save-lab
+# Extract the immutable archive to a separate directory first (the archive's root is Republic-CH76-Qualified-Combined-1219).
+node tools/qa/tech-save/ui-test.cjs /tmp/republic-tech-save-lab /tmp/exact/Republic-CH76-Qualified-Combined-1219 /tmp/ui-receipt.json
+node tools/qa/tech-save/evidence-gate.cjs /tmp/ui-receipt.json
+```
+Set CHROMIUM_EXECUTABLE if not /tmp/chromium. Test runner serves ephemeral 127.0.0.1 origin, fresh isolated browser contexts, no external resources. Uses production newGame for synthetic named fixtures only; actual archive, save, load, export, cancel, import and quarter controls for tested interactions. Synthetic ordinary DB/localStorage sentinels and simulated QuotaExceededError were deliberately injected in disposable test context only. No actual owner data or external network, no real quota exhaustion claim.
+
+## Results
+17/17 actual-browser scenario rows over four desktop widths:
+- 4 manual tab races, both tabs target empty slot concurrently. Exactly one revision 1 commit (raw equals winner); loser retained, stale retry refused, exact file export and cancel, semantic load + legitimate revision 2. All four ordinary DB / raw production / earlier & current preview sentinel groups unchanged. Worker usage verified where requested.
+- 4 confirmation races: after prompt opens, another tab fills exact displayed slot. Stale action neither overwrites nor replaces live career; explicit notice, newly available slot 3, cancel/export exact, save to slot 3 and load target slot exact.
+- 2 synthetic storage quota abort/retry: previous archive exact, failed Save and quit preserves current career, retry commits exact autosave then exits.
+- 2 invalid lab record scenarios: misleading metadata does not expose overwrite control, record stays intact, unrelated legitimate slot still works.
+- 2 default-off comparisons: exact initial G/R-derived serialized save, exact Office DOM, identical first quarter and unchanged localStorage storage backend.
+- 2 four-quarter autosave panels: 8/8 actual commits exact to live save, revisions 1–4, real refresh/Continue exact, cancel and explicit JSON import exact. Snapshot size 942,201–1,149,135 bytes. Click-to-observed-commit includes UI, transport, serialization and DB overhead; nonworker 1280 median 350.1 ms, worker 1440 median 309.7 ms, n=4 each, unequal viewport and tiny sample: **not a speed comparison or claimed optimization**.
+- 1 unsupported file-origin case: requested mode remains isolated, no fallback to normal DB, four blocked slots.
+- No observed page/request errors. Final run verifies exact 769 and candidate 770 files (includes build receipt) before launching browser; intermediate successful preflight-v1 receipt retained. First attempt stopped after 9 valid rows because harness waited for the intentionally absent corrupt-slot save button; retained separately. Fixed only test selector and expanded mandatory tests; reran entire panel.
+- Evidence gate requires all 17 unique expected rows, exact archive/build metadata, correct typed and nonnegative values, test-specific assertions; 14/14 corrupted/missing/duplicate/false evidence controls rejected. These controls are synthetic validator tests, not additional gameplay evidence. It verifies receipt predicates, not external authenticity of screenshot/run claims.
+
+## Limits and next gates
+Not a release or production migration. Explicit manual save to an already observed occupied slot remains allowed by current UI (not a stale CAS overwrite), and no automatic migration from legacy stores. Real disk/quota exhaustion, crash/power loss, browser restart across processes, storage eviction, inaccessible IndexedDB, other browsers/Windows hardware, full long-career >5MB, simultaneous async worker backlog, cancellation under pending writes, old-format migration and legacy import on actual game remain unqualified. No visual acceptance, no game stability guarantee. Existing CH98 graphical/portrait, career #392, judicial/Executive and atlas lanes remain independent.

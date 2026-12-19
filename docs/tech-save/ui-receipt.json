@@ -1,0 +1,366 @@
+{
+  "schema": "republic.tech-save-ui/1",
+  "build": {
+    "schema": "republic.tech-save-build/1",
+    "archiveSha256": "9e8c9fae6591e734fc77346dfe12ba22b5fd22df1ad73349ddfc9f3fc56bc204",
+    "manifestMembers": 768,
+    "changed": {
+      "Game/src/preview.js": {
+        "before": "7f8b98b5c7afc634d37538547a8d421494f082f8583348a6b81a66ea0e359f87",
+        "after": "47d83b6271116caae4d694358c9a0fd46d530fddef3a17680dc4c3a0247f974f"
+      },
+      "Game/src/save-browser.js": {
+        "before": "d5bd338c604ed5b4d7b6c6c7f628454d58f66d846d367a2c2d804645bfb29605",
+        "after": "d9b9ccc854f9d59fa849849a8dbda25f9d7b6091e332c80e7d1824c06bae59fc"
+      }
+    },
+    "unchanged": 767,
+    "entrySha256": "37d7836b30479b2d66781a6400da56b770292e65538ab857c81e1d8a0811eeee",
+    "source": "disposable lab, original CH98 manifest retained as historical evidence; not a qualified package"
+  },
+  "browser": "158.0.8127.0",
+  "frozenModes": [
+    {
+      "worker": false,
+      "w": 1280,
+      "h": 720
+    },
+    {
+      "worker": false,
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "worker": true,
+      "w": 1440,
+      "h": 900
+    },
+    {
+      "worker": true,
+      "w": 2560,
+      "h": 1600
+    }
+  ],
+  "verifiedRoots": {
+    "exact": 769,
+    "candidate": 770
+  },
+  "fixture": "disposable newGame setup only, actual UI controls; synthetic data sentinels and quota injection explicitly labeled",
+  "rows": [
+    {
+      "type": "manual-race",
+      "mode": {
+        "worker": false,
+        "w": 1280,
+        "h": 720
+      },
+      "winner": 1,
+      "winningHash": "5c86b657db4f9d4f121cf09a61d3091f182596d283a83c43c90e774ced27b98f",
+      "winningRevision": 1,
+      "staleRetryBlocked": true,
+      "exportExact": true,
+      "cancelExact": true,
+      "semanticLoadExact": true,
+      "nextRevision": 2,
+      "ordinaryPreserved": true,
+      "workers": 0,
+      "pass": true
+    },
+    {
+      "type": "confirmation-race",
+      "mode": {
+        "worker": false,
+        "w": 1280,
+        "h": 720
+      },
+      "staleDestinationPreserved": true,
+      "stillOpen": true,
+      "updatedNextSlot": 3,
+      "exportExact": true,
+      "cancelExact": true,
+      "continueExact": true,
+      "savedHash": "a5a55aaf4257da0ff66fc1dc83026ba8cf932cae613f0131141c69dfec236ff6",
+      "loadedHash": "cdebcef242bf3a41e3100e25362c2c28cdaaeb7c98c4e46b3c5fc2d50b812219",
+      "pass": true
+    },
+    {
+      "type": "manual-race",
+      "mode": {
+        "worker": false,
+        "w": 1920,
+        "h": 1080
+      },
+      "winner": 0,
+      "winningHash": "86aa3c1600186950e5edb6ff239812acd61cc3c58b29ce8d41736880c1e0b459",
+      "winningRevision": 1,
+      "staleRetryBlocked": true,
+      "exportExact": true,
+      "cancelExact": true,
+      "semanticLoadExact": true,
+      "nextRevision": 2,
+      "ordinaryPreserved": true,
+      "workers": 0,
+      "pass": true
+    },
+    {
+      "type": "confirmation-race",
+      "mode": {
+        "worker": false,
+        "w": 1920,
+        "h": 1080
+      },
+      "staleDestinationPreserved": true,
+      "stillOpen": true,
+      "updatedNextSlot": 3,
+      "exportExact": true,
+      "cancelExact": true,
+      "continueExact": true,
+      "savedHash": "a5a55aaf4257da0ff66fc1dc83026ba8cf932cae613f0131141c69dfec236ff6",
+      "loadedHash": "cdebcef242bf3a41e3100e25362c2c28cdaaeb7c98c4e46b3c5fc2d50b812219",
+      "pass": true
+    },
+    {
+      "type": "manual-race",
+      "mode": {
+        "worker": true,
+        "w": 1440,
+        "h": 900
+      },
+      "winner": 0,
+      "winningHash": "86aa3c1600186950e5edb6ff239812acd61cc3c58b29ce8d41736880c1e0b459",
+      "winningRevision": 1,
+      "staleRetryBlocked": true,
+      "exportExact": true,
+      "cancelExact": true,
+      "semanticLoadExact": true,
+      "nextRevision": 2,
+      "ordinaryPreserved": true,
+      "workers": 2,
+      "pass": true
+    },
+    {
+      "type": "confirmation-race",
+      "mode": {
+        "worker": true,
+        "w": 1440,
+        "h": 900
+      },
+      "staleDestinationPreserved": true,
+      "stillOpen": true,
+      "updatedNextSlot": 3,
+      "exportExact": true,
+      "cancelExact": true,
+      "continueExact": true,
+      "savedHash": "a5a55aaf4257da0ff66fc1dc83026ba8cf932cae613f0131141c69dfec236ff6",
+      "loadedHash": "cdebcef242bf3a41e3100e25362c2c28cdaaeb7c98c4e46b3c5fc2d50b812219",
+      "pass": true
+    },
+    {
+      "type": "manual-race",
+      "mode": {
+        "worker": true,
+        "w": 2560,
+        "h": 1600
+      },
+      "winner": 1,
+      "winningHash": "5c86b657db4f9d4f121cf09a61d3091f182596d283a83c43c90e774ced27b98f",
+      "winningRevision": 1,
+      "staleRetryBlocked": true,
+      "exportExact": true,
+      "cancelExact": true,
+      "semanticLoadExact": true,
+      "nextRevision": 2,
+      "ordinaryPreserved": true,
+      "workers": 2,
+      "pass": true
+    },
+    {
+      "type": "confirmation-race",
+      "mode": {
+        "worker": true,
+        "w": 2560,
+        "h": 1600
+      },
+      "staleDestinationPreserved": true,
+      "stillOpen": true,
+      "updatedNextSlot": 3,
+      "exportExact": true,
+      "cancelExact": true,
+      "continueExact": true,
+      "savedHash": "a5a55aaf4257da0ff66fc1dc83026ba8cf932cae613f0131141c69dfec236ff6",
+      "loadedHash": "cdebcef242bf3a41e3100e25362c2c28cdaaeb7c98c4e46b3c5fc2d50b812219",
+      "pass": true
+    },
+    {
+      "type": "abort-recovery",
+      "mode": {
+        "worker": false,
+        "w": 1280,
+        "h": 720
+      },
+      "syntheticQuotaInjection": true,
+      "priorSlotPreserved": true,
+      "failedExitRetainedCareer": true,
+      "retryExitExact": true,
+      "pass": true
+    },
+    {
+      "type": "corrupt-record",
+      "mode": {
+        "worker": false,
+        "w": 1280,
+        "h": 720
+      },
+      "badRecordPreserved": true,
+      "validSlotUsable": true,
+      "pass": true
+    },
+    {
+      "type": "disabled-parity",
+      "mode": {
+        "worker": false,
+        "w": 1280,
+        "h": 720
+      },
+      "stateExact": true,
+      "domExact": true,
+      "quarterExact": true,
+      "legacyBackendPreserved": true,
+      "pass": true
+    },
+    {
+      "type": "quarter-autosave",
+      "mode": {
+        "worker": false,
+        "w": 1280,
+        "h": 720
+      },
+      "records": [
+        {
+          "q": 1,
+          "revision": 1,
+          "hash": "343720d53d5b1843fcfc8e22cd9446b2120a0a4e1c5d8cae5bb54e1fb282f628",
+          "bytes": 942201,
+          "clickToCommitMs": 366.91
+        },
+        {
+          "q": 2,
+          "revision": 2,
+          "hash": "89578494a439dde4092ac4f99e65b29161b783703709bff30fff85708b8204b7",
+          "bytes": 1002332,
+          "clickToCommitMs": 276.7
+        },
+        {
+          "q": 3,
+          "revision": 3,
+          "hash": "8852771b98b266a2201dd2b11be6d3140eb2bd835c967dd92c8feefcdc4ee75a",
+          "bytes": 1081586,
+          "clickToCommitMs": 333.36
+        },
+        {
+          "q": 4,
+          "revision": 4,
+          "hash": "c4a9a4e3f436456621941b769310419c8f50463e8b9596e8b70e5ef773489884",
+          "bytes": 1149135,
+          "clickToCommitMs": 416.59
+        }
+      ],
+      "reloadExact": true,
+      "cancelImportExact": true,
+      "explicitImportExact": true,
+      "pass": true
+    },
+    {
+      "type": "abort-recovery",
+      "mode": {
+        "worker": true,
+        "w": 1440,
+        "h": 900
+      },
+      "syntheticQuotaInjection": true,
+      "priorSlotPreserved": true,
+      "failedExitRetainedCareer": true,
+      "retryExitExact": true,
+      "pass": true
+    },
+    {
+      "type": "corrupt-record",
+      "mode": {
+        "worker": true,
+        "w": 1440,
+        "h": 900
+      },
+      "badRecordPreserved": true,
+      "validSlotUsable": true,
+      "pass": true
+    },
+    {
+      "type": "disabled-parity",
+      "mode": {
+        "worker": true,
+        "w": 1440,
+        "h": 900
+      },
+      "stateExact": true,
+      "domExact": true,
+      "quarterExact": true,
+      "legacyBackendPreserved": true,
+      "pass": true
+    },
+    {
+      "type": "quarter-autosave",
+      "mode": {
+        "worker": true,
+        "w": 1440,
+        "h": 900
+      },
+      "records": [
+        {
+          "q": 1,
+          "revision": 1,
+          "hash": "343720d53d5b1843fcfc8e22cd9446b2120a0a4e1c5d8cae5bb54e1fb282f628",
+          "bytes": 942201,
+          "clickToCommitMs": 336.99
+        },
+        {
+          "q": 2,
+          "revision": 2,
+          "hash": "89578494a439dde4092ac4f99e65b29161b783703709bff30fff85708b8204b7",
+          "bytes": 1002332,
+          "clickToCommitMs": 270.63
+        },
+        {
+          "q": 3,
+          "revision": 3,
+          "hash": "8852771b98b266a2201dd2b11be6d3140eb2bd835c967dd92c8feefcdc4ee75a",
+          "bytes": 1081586,
+          "clickToCommitMs": 284.81
+        },
+        {
+          "q": 4,
+          "revision": 4,
+          "hash": "c4a9a4e3f436456621941b769310419c8f50463e8b9596e8b70e5ef773489884",
+          "bytes": 1149135,
+          "clickToCommitMs": 334.67
+        }
+      ],
+      "reloadExact": true,
+      "cancelImportExact": true,
+      "explicitImportExact": true,
+      "pass": true
+    },
+    {
+      "type": "unsupported-origin",
+      "result": {
+        "enabled": true,
+        "allowed": false,
+        "store": false,
+        "bad": 4,
+        "ns": "republic.techsave.ch98."
+      },
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "pass": true
+}
