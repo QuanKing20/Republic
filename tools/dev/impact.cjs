@@ -13,5 +13,25 @@ function collect(root,selected){root=path.resolve(root);const head=git(root,["re
 }
 function plan(root,graph){const all=testList(root),fallback=why=>({first:all,rest:[],fallback:true,why,scope:"full suite"});try{const head=git(root,["rev-parse","HEAD"]).trim(),changed=changes(root);if(graph.schema!==1||graph.head!==head||graph.node!==process.version||!Array.isArray(graph.entries))return fallback("stale or incompatible graph");const changedSet=new Set(changed),seen=new Set(),picked=new Set();for(const e of graph.entries){if(!all.includes(e.test)||seen.has(e.test)||!e.files||!Object.hasOwn(e.files,e.test))return fallback("invalid trace inventory");seen.add(e.test);for(const [k,h] of Object.entries(e.files)){if(!safe(k)||!/^[a-f0-9]{64}$/.test(h))return fallback("invalid trace path or hash");if(changedSet.has(k)){picked.add(e.test);continue}if(fileHash(root,k)!==h)return fallback("unreported dependency hash change")}}for(const t of changed)if(all.includes(t))picked.add(t);if(!picked.size)return fallback("no proven dependency match");const first=all.filter(t=>picked.has(t)),rest=all.filter(t=>!picked.has(t));return {first,rest,fallback:false,changed,scope:"observed dependency priority; all remaining tests still required"}}catch(e){return fallback("inventory/trace unavailable: "+e.message)}}
 function run(root,graph,{firstOnly=false,workers=1}={}){assert.ok(Number.isSafeInteger(workers)&&workers>=1&&workers<=32);const p=plan(root,graph),stages=[p.first,...(!firstOnly&&p.rest.length?[p.rest]:[])];for(const stage of stages){if(!stage.length)continue;console.log("Running "+stage.length+" test files: "+stage.join(", "));const r=cp.spawnSync(process.execPath,["--test","--test-concurrency="+workers,...stage],{cwd:root,stdio:"inherit",env:childEnv()});if(r.status!==0)return r.status??2}if(firstOnly)console.log("Targeted first wave only; NOT full acceptance.");return 0}
-function main(){const [cmd,graphPath,...args]=process.argv.slice(2);assert.ok(["collect","plan","run"].includes(cmd)&&graphPath,"usage: node tools/dev/impact.cjs collect|plan|run /path/graph.json [test paths|--first|--workers=N]");const root=process.cwd();if(cmd==="collect"){const dst=path.resolve(graphPath);assert.ok(!dst.startsWith(root+path.sep),"write graph outside checkout");fs.writeFileSync(dst,JSON.stringify(collect(root,args.length?args:undefined),null,2)+"\n");return}let graph;try{graph=JSON.parse(fs.readFileSync(graphPath))}catch(_){graph={}}if(cmd==="plan")console.log(JSON.stringify(plan(root,graph),null,2));else process.exitCode=run(root,graph,{firstOnly:args.includes("--first"),workers:Number(args.find(x=>x.startsWith("--workers="))?.split("=")[1]||1)})}
+// Share the established run.js lock for every CLI that executes a test suite.
+function main(){
+ const [cmd,graphPath,...opts]=process.argv.slice(2);
+ assert.ok(["collect","plan","run"].includes(cmd)&&graphPath,"usage: node tools/dev/impact.cjs collect|plan|run /path/graph.json [test paths|--first|--workers=N|--wait=N]");
+ const waits=opts.filter(x=>x.startsWith("--wait="));
+ assert.ok(waits.length<=1&&(!waits.length||/^--wait=\d+$/.test(waits[0])),"invalid --wait seconds");
+ const waitSec=waits.length?Number(waits[0].slice(7)):0;
+ assert.ok(Number.isSafeInteger(waitSec)&&waitSec>=0&&waitSec<=3600,"--wait must be 0–3600 seconds");
+ const args=opts.filter(x=>!x.startsWith("--wait=")),root=process.cwd();
+ let graph;try{graph=JSON.parse(fs.readFileSync(graphPath))}catch(_){graph={}}
+ if(cmd==="plan"){console.log(JSON.stringify(plan(root,graph),null,2));return}
+ const guard=require("./guard"),got=guard.acquire("tests",{cmd:"impact:"+cmd,waitMs:waitSec*1000});
+ if(!got.ok){console.error("Shared test lock unavailable ("+got.reason+"); no tests launched. Use --wait=120 to queue.");process.exitCode=3;return}
+ try{
+  if(cmd==="collect"){
+   const dst=path.resolve(graphPath);assert.ok(!dst.startsWith(root+path.sep),"write graph outside checkout");
+   fs.writeFileSync(dst,JSON.stringify(collect(root,args.length?args:undefined),null,2)+"\n");return
+  }
+  process.exitCode=run(root,graph,{firstOnly:args.includes("--first"),workers:Number(args.find(x=>x.startsWith("--workers="))?.split("=")[1]||1)})
+ }finally{guard.release("tests")}
+}
 if(require.main===module)main();module.exports={collect,plan,run,changes};
