@@ -417,6 +417,81 @@
           "sha256": "f72dbb204d14370f9f395d617c2ff75bcc5ecffad909257604ff6c9a04db930e"
         }
       ]
+    },
+    {
+      "id": "USABLE-TECH-LAB",
+      "status": "local-qualified",
+      "tags": [
+        "runtime",
+        "ui",
+        "save",
+        "integration"
+      ],
+      "scope": [
+        "tools/qa/tech-integrated",
+        "Game/src/ui.js",
+        "Game/src/util.js"
+      ],
+      "lesson": "CH108 plus selectable incremental renderer and exact power alternatives ran all 117 real actions per mode, 16 matching routes, exact mode-switch persistence and queue recovery.",
+      "avoid": "This separate playable lab is not production-approved; performance mixed and independent full Windows/atlas gates pending.",
+      "next": "Use test profile at fixed port 47721; no important saves or default promotion before independent acceptance.",
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "docs/tech-integrated/gate.json",
+          "sha256": "6646222e905482ee0b738cd18d9a8f5c61bd688dddef7874b0faebf189b1fd0b"
+        },
+        {
+          "kind": "file",
+          "path": "docs/tech-integrated/switch.json",
+          "sha256": "9f6c6a604da8f65e5e2dba64a95dc9be7cbb426740f2db3b3533886cd4821445"
+        },
+        {
+          "kind": "file",
+          "path": "docs/tech-integrated/backlog.json",
+          "sha256": "e3605d5d0697c1e9d55a4fbc77ff7944c459f3d0ee40c725f73032ec2051e707"
+        },
+        {
+          "kind": "pr",
+          "number": 414,
+          "head": "e13d7e447a9d6ce60a6e09eaef5cf58f3d955af6"
+        }
+      ]
+    },
+    {
+      "id": "TEST-MODE-KEY",
+      "status": "local-qualified",
+      "tags": [
+        "test",
+        "cache",
+        "development",
+        "qa"
+      ],
+      "scope": [
+        "tools/dev/guard.js",
+        "tests/dev-cache-integrity.test.js",
+        "tools/dev/impact.cjs"
+      ],
+      "lesson": "Actual prior cache key collided on permission changes. Schema v3 binds modes/ownership and caller IDs; retain #412 shared test lock.",
+      "avoid": "Windows ACLs/external dependencies not fully captured; local cache is no substitute for full hosted tests.",
+      "next": "Independent Windows full suite and test lock verification before integration.",
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "docs/tech-integrated/mode-repro.json",
+          "sha256": "1c45a491cbe1da0b2b4986aa3355c3790791a4414d8fec788913efcaaa2aa0a8"
+        },
+        {
+          "kind": "file",
+          "path": "docs/tech-integrated/dev-tests.log",
+          "sha256": "404bed30233a28c5dc6c205e3ce680698b413c54f8aea907dde9b48386e3efd8"
+        },
+        {
+          "kind": "pr",
+          "number": 412,
+          "head": "bf3d2fd503f7f3c29982023fd9bbf250e70844dc"
+        }
+      ]
     }
   ]
 }

@@ -195,3 +195,22 @@ test("unreadable reference inventory cannot authorize a prose-only skip",t=>{
     assert.equal(d.full,true);assert.deepEqual(d.files,["tests/only.test.js"]);
   }finally{fs.readFileSync=orig}
 });
+
+// Git core.filemode=false and untracked files hide permission changes from Git diff.
+test("cache key binds real tracked and untracked executable modes even with core.filemode disabled",t=>{
+  if(process.platform==="win32")return t.skip("POSIX execute bits not meaningful on Windows");
+  const {root}=fixture(t);git(root,"config","core.filemode","false");
+  const tracked="tracked.sh",extra="untracked.sh";
+  write(root,tracked,"#!/bin/sh\nexit 0\n");fs.chmodSync(path.join(root,tracked),0o755);
+  git(root,"add",tracked);git(root,"-c","user.name=Test","-c","user.email=test@example.invalid","commit","-qm","executable");
+  write(root,extra,"#!/bin/sh\nexit 0\n");fs.chmodSync(path.join(root,extra),0o755);
+  for(const name of [tracked,extra]){const p=path.join(root,name),a=fingerprint(argv,root);assert.match(a,/^v3-/);assert.equal(fingerprint(argv,root),a);assert.equal(cp.spawnSync(p,[],{cwd:root}).status,0);
+    const diff=git(root,"diff","HEAD");fs.chmodSync(p,0o644);const b=fingerprint(argv,root);assert.ok(b);assert.notEqual(a,b);assert.equal(git(root,"diff","HEAD"),diff);assert.equal(cp.spawnSync(p,[],{cwd:root}).error?.code,"EACCES");fs.chmodSync(p,0o755);assert.equal(fingerprint(argv,root),a);}
+});
+test("cached real test must rerun and fail after executable permissions are revoked",t=>{
+  if(process.platform==="win32")return t.skip("POSIX execute bits not meaningful on Windows");
+  const f=fixture(t,{runner:true,script:"require('node:test')('script',()=>{const p=require('node:child_process').spawnSync('./tool.sh');require('node:assert/strict').equal(p.status,0)});"});
+  git(f.root,"config","core.filemode","false");write(f.root,"tool.sh","#!/bin/sh\nexit 0\n");fs.chmodSync(path.join(f.root,"tool.sh"),0o755);
+  const a=run(f);pass(a);assert.equal(duplicate(a),false);const b=run(f);pass(b);assert.equal(duplicate(b),true);
+  fs.chmodSync(path.join(f.root,"tool.sh"),0o644);const c=run(f);assert.notEqual(c.status,0,c.stdout);assert.equal(duplicate(c),false);
+});

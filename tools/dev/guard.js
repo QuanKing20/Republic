@@ -81,10 +81,10 @@ function withLock(label, o, fn) {
   try { return fn(); } finally { release(label); }
 }
 
-// Local cache evidence v2. This is a convenience, not a release result. Bound the Git
+// Local cache evidence v3. This is a convenience, not a release result. Bound the Git
 // snapshot to its actual checkout, runtime and inherited environment. Ignored files can
 // be inputs (e.g. node_modules), so hash a bounded inventory or decline reuse.
-const CACHE_SCHEMA = 2;
+const CACHE_SCHEMA = 3;
 const MAX_EXTRA_FILES = 4096, MAX_EXTRA_BYTES = 64 * 2 ** 20;
 const MAX_EXTRA_FILE_BYTES = 8 * 2 ** 20;
 const MAX_TRACKED_FILES = 20000, MAX_TRACKED_BYTES = 1536 * 2 ** 20, MAX_TRACKED_FILE_BYTES = 16 * 2 ** 20;
@@ -164,6 +164,7 @@ function fingerprint(argv, root = ROOT) {
     add({ schema: CACHE_SCHEMA, root, execPath: process.execPath,
       versions: process.versions, execArgv: process.execArgv,
       platform: process.platform, arch: process.arch, osRelease: require("os").release(),
+      uid:process.getuid?.(),gid:process.getgid?.(),euid:process.geteuid?.(),egid:process.getegid?.(),groups:process.getgroups?.().sort((a,b)=>a-b),
       env: Object.entries(process.env).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0) });
     add(head.trim()); add(index); add(diff); add(untrackedInputs); add(ignoredInputs);
     // Git diff is not a raw-byte inventory: line-ending conversions/filters
@@ -185,9 +186,9 @@ function fingerprint(argv, root = ROOT) {
         const bytes = fs.readFileSync(p), after = fs.lstatSync(p);
         if (!after.isFile() || bytes.length !== before.size || after.size !== before.size ||
             after.mtimeMs !== before.mtimeMs || after.ctimeMs !== before.ctimeMs ||
-            after.ino !== before.ino || after.dev !== before.dev) return false;
+            after.ino !== before.ino || after.dev !== before.dev || after.mode !== before.mode || after.uid !== before.uid || after.gid !== before.gid) return false;
         total += bytes.length;
-        add(f); add(bytes);
+        add(f); add({mode:before.mode,uid:before.uid,gid:before.gid}); add(bytes);
       }
       return true;
     }
@@ -196,12 +197,12 @@ function fingerprint(argv, root = ROOT) {
     add("extra");
     if (!scan(extra,MAX_EXTRA_BYTES,MAX_EXTRA_FILE_BYTES,false)) return null;
     add(argv);
-    return "v2-" + h.digest("hex");
+    return "v3-" + h.digest("hex");
   } catch (e) { return null; } // partial inventory is not evidence
 }
 
 const cacheFile = () => path.join(DIRS.cache, "runs.json");
-const validKey = fp => typeof fp === "string" && /^v2-[a-f0-9]{64}$/.test(fp);
+const validKey = fp => typeof fp === "string" && /^v3-[a-f0-9]{64}$/.test(fp);
 function cache() {
   try {
     const c = JSON.parse(fs.readFileSync(cacheFile(), "utf8"));
