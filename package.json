@@ -26,6 +26,8 @@
     "test:impact:collect": "node tools/dev/impact.cjs collect",
     "dev:handoff": "node tools/dev/handoff.cjs",
     "dev:handoff:live": "node tools/dev/handoff-live.cjs",
+    "start": "node tools/runtime-profile/desktop.cjs",
+    "game:rollback": "node tools/runtime-profile/desktop.cjs --rollback",
     "game:tech": "node tools/runtime-profile/launch.cjs",
     "game:tech:baseline": "node tools/runtime-profile/launch.cjs --baseline"
   }

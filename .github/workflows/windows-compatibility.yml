@@ -8,6 +8,8 @@ on:
       - 'tools/orchestrator/**'
       - 'tools/qa/**'
       - 'tools/runtime-profile/**'
+      - 'START-REPUBLIC.cmd'
+      - 'tests/tech-desktop.test.js'
       - 'tests/tech-runtime-profile.test.js'
       - 'tests/tech-default-source.test.js'
       - 'tests/tech-runtime-profile-accept.test.js'
@@ -104,6 +106,17 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           node -e "const r=require('./qa-report/runtime-profile/report.json'); if(!r.ok || r.environment.platform!=='win32' || r.summary.routePairs!==28 || r.summary.statePairs!==32 || r.summary.continue!==2 || r.summary.rollback!==2)process.exit(1); console.log(r.summary)"
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Default desktop launcher — real process and browser restarts
+        if: ${{ hashFiles('tools/runtime-profile/desktop.cjs') != '' }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          node --test tests/tech-desktop.test.js
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          node tools/runtime-profile/desktop-play.cjs . docs/tech-next/natural-walk.json qa-report/runtime-profile/desktop-play.json
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          node -e "const r=require('./qa-report/runtime-profile/desktop-play.json'); if(!r.ok||r.platform!=='win32'||r.launches.length!==4||r.states.length!==5||r.workerRequests<2||r.errors.length||r.launches.some(l=>l.entry!=='START-REPUBLIC.cmd')||r.states[0].hash!==r.states[1].hash||r.states[0].hash!==r.states[2].hash||r.states[3].hash!==r.states[4].hash)process.exit(1); console.log('Native desktop launch and durable restarts accepted')"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: ${{ always() && hashFiles('tools/runtime-profile/manifest.json') != '' }}
         with:
@@ -145,3 +158,4 @@ jobs:
             dist/desktop.sha256
           if-no-files-found: error
           retention-days: 14
+

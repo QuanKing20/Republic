@@ -1,0 +1,24 @@
+✔ worker defaults only on explicit hosted IndexedDB; rollback and file mode stay synchronous (9.425389ms)
+✔ ordered immutable snapshots, three-request bound, quarter rejects before mutation (2.968211ms)
+✔ fresh import saves once, preserves legacy/orphan slots, refuses occupied or unknown archive (1.712546ms)
+✔ IDB conflict refresh does not acknowledge or retry and failed imported career stays live (2.773242ms)
+✔ replacement confirmation never falls back to an occupied slot, including an orphan legacy label (1.723712ms)
+✔ actual source numeric modes preserve SameValue against original raw, including special numbers (3018.287239ms)
+✔ disabled renderer writes original markup directly, does not allocate retained bar snapshots (1.269909ms)
+✔ headless simulation harness with a location stub has no new URL API dependency (2.279379ms)
+✔ quiet active career avoids an idle storage banner; pending/error/menu statuses remain visible (1.532509ms)
+✔ normal desktop default, explicit rollback, and no accidental experimental modes (5.287759ms)
+✔ port conflict or corrupt snapshot never opens another server or browser (0.592741ms)
+✔ native browser launch accepts only the fixed origin and degrades to manual instructions (1.336797ms)
+✔ repository normal npm and Windows desktop entry point select the same qualified implementation (0.477901ms)
+✔ actual checked-out historical pins and immutable overlay bytes both verified; only the five named runtime paths change (533.107706ms)
+✔ clean fixture snapshot rejects mutated base, committed base drift, overlay drift, tampered manifest, and missing dependency; LF CRLF checkout accepted (305.470714ms)
+✔ runtime serves an immutable allowlist, rejects traversal/untracked/private/host/method/origin and supports explicit rollback (448.99331ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3194.379525
