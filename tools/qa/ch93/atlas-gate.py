@@ -16,7 +16,7 @@ def read_json(path):
  return json.loads(Path(path).read_text(),object_pairs_hook=unique_pairs,parse_constant=bad)
 def canonical_digest(p):return sha(json.dumps(p,sort_keys=True,separators=(',',':'),allow_nan=False).encode())
 # New evidence panels require a reviewed code change/register before any results are collected.
-APPROVED_PANELS={"7e8639cbcc2d7e8eb826f3a0545eed44a6049316ca8b0d996a6531ceae3c75b1","1e2abe9e00a111e3f08f51d924841e8c97347f06774f25966d99b48e048e2cf5"}
+APPROVED_PANELS={"c7a26beb26895fa032c8447f03780b45f38b67a371648106d5fd6aab6eae3cfb","7e8639cbcc2d7e8eb826f3a0545eed44a6049316ca8b0d996a6531ceae3c75b1","1e2abe9e00a111e3f08f51d924841e8c97347f06774f25966d99b48e048e2cf5"}
 def verify(r,p,shots,archive=None):
  errors=[];findings=[]
  try:
@@ -35,12 +35,13 @@ def verify(r,p,shots,archive=None):
   req(type(r.get('actions')) is list and len(r['actions'])==len(p['viewports']),"missing quarter action proof")
   req({(a['w'],a['actual'],a['action']) for a in r['actions']}=={(w,1,'advance quarter') for w,h in p['viewports']},"wrong quarter action proof")
   req(len(expect)==120,"frozen panel must contain 120 cases")
-  seen=set()
+  seen=set();shot_hashes=set()
   for a in r['results']:
    k=tuple(a[j] for j in ('w','h','q','route'));req(type(a['w']) is int and type(a['h']) is int and type(a['q']) is int and type(a['route']) is str and k in expect and k not in seen,"duplicate/unknown route");seen.add(k)
    req(a.get('passRoute') is True and a.get('actualRoute')==a['route'] and a.get('actualQ')==a['q'],"wrong rendered route/quarter")
    fn=f"{a['w']}-q{a['q']}-{a['route']}.png";req(a.get('shot')==fn,"wrong screenshot path")
    f=Path(shots)/fn;req(sha(f.read_bytes())==a.get('shotSha256'),"screenshot hash mismatch")
+   req(a['shotSha256'] not in shot_hashes,'repeated screenshot bytes');shot_hashes.add(a['shotSha256'])
    with Image.open(f) as im:req(im.size==(a['w'],a['h']),"screenshot dimensions mismatch");im.verify()
    for field in ('tiny','clipped','unnamed','invalidNumeric','visibleButtons','roster','painted'):
     req(type(a.get(field)) is int and a[field]>=0,"invalid metric "+field)
@@ -48,8 +49,8 @@ def verify(r,p,shots,archive=None):
    ex=a.get('examples');req(type(ex) is dict and all(type(ex.get(k)) is list for k in ('tiny','clipped','unnamed','invalidNumeric','broken','fallback','duplicateIds')),"missing findings inventory")
    req(a['painted']<=a['roster'],"painted count exceeds roster")
    req(a['roster']==(98 if a['route']=='People' else 0),"wrong fixture roster count")
-   for field in ('tiny','clipped','unnamed','invalidNumeric'):
-    req(len(ex[field])<=a[field],"example count exceeds metric "+field)
+   for field,cap in [('tiny',12),('clipped',12),('unnamed',10),('invalidNumeric',8)]:
+    req(len(ex[field])==min(a[field],cap),"example count inconsistent with metric "+field)
    flags={}
    for field in ('tiny','unnamed','invalidNumeric','mainOverflow','docOverflow'):
     if a[field]>0:flags[field]=a[field]
