@@ -1,0 +1,83 @@
+{
+  "complete": true,
+  "coverageClear": false,
+  "rows": 1608,
+  "painted": 1504,
+  "cases": 16,
+  "findings": [
+    {
+      "fixture": [
+        "TX",
+        "R",
+        43,
+        0
+      ],
+      "rows": 149,
+      "painted": 123,
+      "decoded": 123,
+      "fallback": 26,
+      "duplicateFiles": 0,
+      "sharedPeople": 0,
+      "metadataIncompatible": []
+    },
+    {
+      "fixture": [
+        "TX",
+        "R",
+        43,
+        1
+      ],
+      "rows": 149,
+      "painted": 123,
+      "decoded": 123,
+      "fallback": 26,
+      "duplicateFiles": 0,
+      "sharedPeople": 0,
+      "metadataIncompatible": []
+    },
+    {
+      "fixture": [
+        "TX",
+        "D",
+        55,
+        0
+      ],
+      "rows": 149,
+      "painted": 123,
+      "decoded": 123,
+      "fallback": 26,
+      "duplicateFiles": 0,
+      "sharedPeople": 0,
+      "metadataIncompatible": []
+    },
+    {
+      "fixture": [
+        "TX",
+        "D",
+        55,
+        1
+      ],
+      "rows": 149,
+      "painted": 123,
+      "decoded": 123,
+      "fallback": 26,
+      "duplicateFiles": 0,
+      "sharedPeople": 0,
+      "metadataIncompatible": []
+    }
+  ],
+  "errors": [],
+  "humanVisualReviewRequired": true,
+  "releaseAccepted": false,
+  "negativeControls": [
+    "missing case",
+    "duplicate case",
+    "missing paint",
+    "failed decode",
+    "duplicate file",
+    "shared identity",
+    "metadata mismatch",
+    "invalid counts",
+    "browser error"
+  ]
+}
