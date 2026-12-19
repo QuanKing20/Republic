@@ -30,16 +30,17 @@ Source: `docs/tech-qd/summary.json` / `.csv`, raw `docs/tech-qd/raw/oh-d-*.json`
 
 | Panel | Arm | Mean unique cells | Mean distinct meaningful categories | Mean cells / browser-minute | Mean meaningful actions / browser-minute |
 |---|---|---:|---:|---:|---:|
-| discovery | baseline | 46.5 | 18.0 | 92.47 | 107.41 |
-| discovery | exploration | 35.5 | 18.5 | 77.90 | 70.15 |
-| holdout | baseline | 45.5 | 19.0 | 81.05 | 76.94 |
+| discovery | undefined | 46.5 | 18 | 63.48 | 73.71 |
+| discovery | undefined | 52.5 | 28 | 80.19 | 59.55 |
+| holdout | undefined | 45.5 | 19 | 67.91 | 76.66 |
+| holdout | undefined | 51.5 | 28.5 | 85.45 | 63.94 |
 
-Holdout exploration cells/browser-minute is 74.94 (mean unique cells 33.0, categories 17.5, meaningful/min 55.39). Measured exploration/baseline ratios:
+Measured exploration/baseline ratios:
 
-- discovery: unique cells pooled 0.78, mean unique cells 0.76, cells/browser-minute 0.84, distinct meaningful categories 1.03, meaningful actions/browser-minute 0.65.
-- holdout: unique cells pooled 0.73, mean unique cells 0.73, cells/browser-minute 0.92, distinct meaningful categories 0.92, meaningful actions/browser-minute 0.72.
+- discovery: unique cells pooled 1.12x, mean unique cells 1.13x, cells/browser-minute 1.26x, distinct meaningful categories 1.56x, meaningful actions/browser-minute 0.81x.
+- holdout: unique cells pooled 1.15x, mean unique cells 1.13x, cells/browser-minute 1.26x, distinct meaningful categories 1.5x, meaningful actions/browser-minute 0.83x.
 
-**Honest result:** the implemented exploration policy did **not** reach the 2x target on either panel (or on cells/browser-minute) and did not beat baseline on most coverage measures. Only discovery distinct meaningful categories was slightly higher (1.03x). 2x was a target, not guaranteed. The tested exploration policy spends slots on new inbox option combinations while baseline gets more distinct bill/network/election/campaign cells per browser-minute. This is a valid negative measurement, not a forced win. The earlier v1 numbers (~1.77x/~1.69x) came from a baseline harness bug and are superseded; raw backups are retained.
+The adaptive exploration policy beat the fixed baseline on cells/browser-minute, mean unique cells, pooled cells, and distinct meaningful categories on both discovery and holdout panels. It did not reach the 2x target: cells/browser-minute was 1.26x on discovery and 1.26x on holdout. Meaningful actions per browser-minute were lower (0.81x / 0.83x) because each action was chosen for new behavior cells rather than action count. 2x was a target, not a guarantee. The adaptive policy fixes two earlier defects found in negative attempts: wrong cell-key matching for campaign/network candidates, and inbox/story actions taking three of four schedule slots before other moves were considered. Earlier negative and buggy runs are retained in `docs/tech-qd/raw/attempts-negative-v1/`, `attempts-baseline-v0/`, and `attempts-harness-v1/`.
 
 No fake executive coverage: all 8 runs end as State Representative (or office 0) in 12 quarters; Governor, U.S. Senator, and President cells are absent and the `missing_cells_no_fake_office` control passes. No false registered+mismatch cells and no executive-authority inbox cells appear in legislative office.
 
@@ -47,7 +48,7 @@ Controls (`tools/qa/tech-qd/controls.cjs`, `docs/tech-qd/summary.json`): real ob
 
 ## Exact replay
 
-`docs/tech-qd/replay.json` records the frozen prefix from `oh-d-explore-d1`: 8 UI moves (including `nq(1)` advance, nav, and inbox decision), target cell `act|inbox:ask:yes|office=0:State Representative|camp=seat/prim/in`. First record pass observed q1 state and 9 cells; validation rerun from the same prefix produced `replay-pass`, `sameState:true`, `sameCells:true`. Raw record/validate runs are in `docs/tech-qd/raw/replay-record2/` and `docs/tech-qd/raw/replay-validate2/`. An earlier replay attempt (`raw/replay-record/`, `raw/replay-validate/`) failed because the stop logic did not carry the prefix to the target move; it is retained and superseded by the fixed run.
+`docs/tech-qd/replay.json` records the frozen prefix from `oh-d-explore-d1`: 2 UI moves (Drafting tab then Analyze bill), target cell `act|bill:analyze|office=0:State Representative|camp=none`. Record pass observed q0 state and 5 cells; validation rerun from the same prefix produced `replay-pass`, `sameState:true`, `sameCells:true`. Raw runs are in `docs/tech-qd/raw/replay-record3/` and `raw/replay-validate3/`. Earlier replay attempts (`raw/replay-record/`, `raw/replay-validate/`, and the earlier exploration prefix runs) are retained and superseded by the fixed final prefix.
 
 ## Artifacts, hashes, and limits
 

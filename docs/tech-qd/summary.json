@@ -3,7 +3,7 @@
   "mission": "TECH-QD",
   "dispatch": "TECH-1219-v1",
   "assignmentComment": 7871695849,
-  "generatedAt": "2026-12-19T18:13:10.017Z",
+  "generatedAt": "2026-12-19T18:37:35.426Z",
   "branch": "freebuff/tech-qd-1219",
   "base": "ea0d60056811ea9ac4f2a88b359e5a74eb70ae2d",
   "owner": "fb2-tech-qd-1219",
@@ -113,9 +113,9 @@
         "inbox:carry:c1544": 1,
         "inbox:carry:c1560": 1
       },
-      "cellsPerBrowserMinute": 90.36,
-      "meaningfulActionsPerBrowserMinute": 104.12,
-      "browserMinutes": 0.509,
+      "cellsPerBrowserMinute": 64.23,
+      "meaningfulActionsPerBrowserMinute": 74,
+      "browserMinutes": 0.716,
       "saveLoad": [
         {
           "q": 4,
@@ -123,8 +123,8 @@
           "advancedQ": 5,
           "loadedQ": 4,
           "sameText": true,
-          "beforeHash": "5392335eb13576a6d9cf30b53b902362ae40a2ee5fb1601b6ea0dd96bb996eaf",
-          "afterHash": "5392335eb13576a6d9cf30b53b902362ae40a2ee5fb1601b6ea0dd96bb996eaf",
+          "beforeHash": "a7b03267a139373a2956bb0ada4e1b58f2009e0e5cbc7bef86089b2583f1f95b",
+          "afterHash": "a7b03267a139373a2956bb0ada4e1b58f2009e0e5cbc7bef86089b2583f1f95b",
           "sameFields": true
         }
       ],
@@ -203,78 +203,101 @@
       "state": "OH",
       "status": "completed",
       "quarters": 12,
-      "moves": 114,
-      "decisions": 40,
-      "cells": 36,
-      "uniqueCells": 36,
+      "moves": 107,
+      "decisions": 44,
+      "cells": 51,
+      "uniqueCells": 51,
       "stateCells": [
         "state|office=0:State Representative|camp=none|intent=aligned",
         "state|office=0:State Representative|camp=seat/prim/in|intent=aligned",
         "state|office=0:State Representative|camp=seat/gen/in|intent=aligned"
       ],
       "actionCells": [
-        "act|nav:Office|office=0:State Representative|camp=none",
+        "act|nav:Drafting|office=0:State Representative|camp=none",
+        "act|bill:analyze|office=0:State Representative|camp=none",
+        "act|bill:review|office=0:State Representative|camp=none",
+        "act|bill:file|office=0:State Representative|camp=none",
+        "act|nav:People|office=0:State Representative|camp=none",
         "act|advance|office=0:State Representative|camp=seat/prim/in",
-        "act|nav:Office|office=0:State Representative|camp=seat/prim/in",
-        "act|inbox:ask:yes|office=0:State Representative|camp=seat/prim/in",
-        "act|inbox:grp:pledge|office=0:State Representative|camp=seat/prim/in",
         "act|nav:Stories|office=0:State Representative|camp=seat/prim/in",
         "act|story:choice|office=0:State Representative|camp=seat/prim/in",
-        "act|inbox:ask:no|office=0:State Representative|camp=seat/prim/in",
-        "act|inbox:con:pledge|office=0:State Representative|camp=seat/prim/in",
+        "act|nav:Office|office=0:State Representative|camp=seat/prim/in",
+        "act|inbox:sto:talk|office=0:State Representative|camp=seat/prim/in",
+        "act|inbox:hear:go|office=0:State Representative|camp=seat/prim/in",
+        "act|nav:Drafting|office=0:State Representative|camp=seat/prim/in",
+        "act|bill:analyze|office=0:State Representative|camp=seat/prim/in",
+        "act|bill:review|office=0:State Representative|camp=seat/prim/in",
+        "act|bill:file|office=0:State Representative|camp=seat/prim/in",
         "act|inbox:sto:go|office=0:State Representative|camp=seat/prim/in",
-        "act|inbox:vote:y|office=0:State Representative|camp=seat/prim/in",
-        "act|inbox:grp:hear|office=0:State Representative|camp=seat/prim/in",
+        "act|inbox:hear:staff|office=0:State Representative|camp=seat/prim/in",
+        "act|nav:Elections|office=0:State Representative|camp=seat/prim/in",
+        "act|campaign:field|office=0:State Representative|camp=seat/prim/in",
+        "act|campaign:appear|office=0:State Representative|camp=seat/prim/in",
+        "act|inbox:sto:ok|office=0:State Representative|camp=seat/prim/in",
+        "act|inbox:ask:yes|office=0:State Representative|camp=seat/prim/in",
+        "act|campaign:outreach|office=0:State Representative|camp=seat/prim/in",
+        "act|campaign:debate|office=0:State Representative|camp=seat/prim/in",
         "act|save:open|office=0:State Representative|camp=seat/prim/in",
         "act|save:save|office=0:State Representative|camp=seat/prim/in",
         "act|advance|office=0:State Representative|camp=seat/gen/in",
         "act|save:open|office=0:State Representative|camp=seat/gen/in",
         "act|save:load|office=0:State Representative|camp=seat/prim/in",
-        "act|nav:Office|office=0:State Representative|camp=seat/gen/in",
-        "act|inbox:con:pledge|office=0:State Representative|camp=seat/gen/in",
-        "act|inbox:con:help|office=0:State Representative|camp=seat/gen/in",
+        "act|inbox:vote:y|office=0:State Representative|camp=seat/prim/in",
+        "act|inbox:floor:go|office=0:State Representative|camp=seat/prim/in",
+        "act|campaign:ad|office=0:State Representative|camp=seat/prim/in",
         "act|nav:Stories|office=0:State Representative|camp=seat/gen/in",
         "act|story:choice|office=0:State Representative|camp=seat/gen/in",
-        "act|inbox:grp:pledge|office=0:State Representative|camp=seat/gen/in",
-        "act|inbox:camp:ok|office=0:State Representative|camp=seat/gen/in",
-        "act|inbox:sto:ok|office=0:State Representative|camp=seat/prim/in",
-        "act|inbox:ecn:pledge|office=0:State Representative|camp=seat/prim/in",
-        "act|inbox:vote:n|office=0:State Representative|camp=seat/prim/in",
+        "act|nav:Office|office=0:State Representative|camp=seat/gen/in",
+        "act|inbox:floor:go|office=0:State Representative|camp=seat/gen/in",
+        "act|inbox:con:pledge|office=0:State Representative|camp=seat/gen/in",
+        "act|nav:Elections|office=0:State Representative|camp=seat/gen/in",
+        "act|inbox:vote:y|office=0:State Representative|camp=seat/gen/in",
+        "act|inbox:ask:yes|office=0:State Representative|camp=seat/gen/in",
         "act|inbox:sto:inc|office=0:State Representative|camp=seat/prim/in",
-        "act|inbox:con:help|office=0:State Representative|camp=seat/prim/in",
-        "act|inbox:con:ign|office=0:State Representative|camp=seat/prim/in",
-        "act|inbox:vote:p|office=0:State Representative|camp=seat/prim/in"
+        "act|inbox:ask:swap|office=0:State Representative|camp=seat/prim/in",
+        "act|inbox:grp:pledge|office=0:State Representative|camp=seat/prim/in",
+        "act|inbox:ask:no|office=0:State Representative|camp=seat/prim/in",
+        "act|inbox:vote:n|office=0:State Representative|camp=seat/prim/in",
+        "act|inbox:carry:c1550|office=0:State Representative|camp=seat/prim/in"
       ],
       "eventCells": [
         "save|boundary=q4|result=exact",
         "event|election-win|seat|office=State Representative"
       ],
-      "meaningfulMoves": 31,
-      "distinctMeaningfulCategories": 19,
+      "meaningfulMoves": 39,
+      "distinctMeaningfulCategories": 27,
       "meaningfulCategoryCounts": {
-        "inbox:ask:yes": 3,
-        "inbox:grp:pledge": 2,
-        "story:choice": 6,
-        "inbox:ask:no": 1,
-        "inbox:con:pledge": 2,
+        "bill:analyze": 2,
+        "bill:review": 2,
+        "bill:file": 2,
+        "story:choice": 2,
+        "inbox:sto:talk": 3,
+        "inbox:hear:go": 1,
         "inbox:sto:go": 2,
-        "inbox:vote:y": 1,
-        "inbox:grp:hear": 1,
+        "inbox:hear:staff": 1,
+        "campaign:field": 1,
+        "campaign:appear": 1,
+        "inbox:sto:ok": 1,
+        "inbox:ask:yes": 3,
+        "campaign:outreach": 1,
+        "campaign:debate": 1,
         "save:open": 2,
         "save:save": 1,
         "save:load": 1,
-        "inbox:con:help": 2,
-        "inbox:camp:ok": 1,
-        "inbox:sto:ok": 1,
-        "inbox:ecn:pledge": 1,
-        "inbox:vote:n": 1,
+        "inbox:vote:y": 2,
+        "inbox:floor:go": 2,
+        "campaign:ad": 1,
+        "inbox:con:pledge": 1,
         "inbox:sto:inc": 1,
-        "inbox:con:ign": 1,
-        "inbox:vote:p": 1
+        "inbox:ask:swap": 1,
+        "inbox:grp:pledge": 1,
+        "inbox:ask:no": 1,
+        "inbox:vote:n": 1,
+        "inbox:carry:c1550": 1
       },
-      "cellsPerBrowserMinute": 80.54,
-      "meaningfulActionsPerBrowserMinute": 69.35,
-      "browserMinutes": 0.447,
+      "cellsPerBrowserMinute": 76.94,
+      "meaningfulActionsPerBrowserMinute": 58.84,
+      "browserMinutes": 0.663,
       "saveLoad": [
         {
           "q": 4,
@@ -282,8 +305,8 @@
           "advancedQ": 5,
           "loadedQ": 4,
           "sameText": true,
-          "beforeHash": "443dcda216f687113daf79b9bb4eb772a945460cebfc9cd44220436e40a15716",
-          "afterHash": "443dcda216f687113daf79b9bb4eb772a945460cebfc9cd44220436e40a15716",
+          "beforeHash": "c3cc07f293e2b371b1a40a2d38fb5e8594b118664e6f7c7af2067416ca939f88",
+          "afterHash": "c3cc07f293e2b371b1a40a2d38fb5e8594b118664e6f7c7af2067416ca939f88",
           "sameFields": true
         }
       ],
@@ -293,7 +316,7 @@
           "k": "seat",
           "yr": 2028,
           "mine": true,
-          "myShare": 64.83021439891623,
+          "myShare": 68.5248006683195,
           "cons": "You are sworn in as State Representative. The campaign account is spent; your donors expect to be heard, and your opponents will be back.",
           "won": true
         }
@@ -323,58 +346,28 @@
         "mismatch": false,
         "standing": {
           "laws": 0,
-          "ally": 0,
-          "par": 0,
+          "ally": 1,
+          "par": 1,
           "fame": 10.7,
           "hi": 0,
           "yrs": 3
         },
-        "cells": 36,
-        "moves": 114
+        "cells": 51,
+        "moves": 107
       },
       "replayPrefix": {
-        "targetCell": "act|inbox:ask:yes|office=0:State Representative|camp=seat/prim/in",
-        "nMoves": 8,
+        "targetCell": "act|bill:analyze|office=0:State Representative|camp=none",
+        "nMoves": 2,
         "moves": [
           {
             "q": 0,
-            "kind": "nav:Office",
-            "sel": ".rail nav button:has-text(\"Office\")"
+            "kind": "nav:Drafting",
+            "sel": ".rail nav button:has-text(\"Drafting\")"
           },
           {
             "q": 0,
-            "kind": "nav:Office",
-            "sel": ".rail nav button:has-text(\"Office\")"
-          },
-          {
-            "q": 0,
-            "kind": "nav:Office",
-            "sel": ".rail nav button:has-text(\"Office\")"
-          },
-          {
-            "q": 0,
-            "kind": "nav:Office",
-            "sel": ".rail nav button:has-text(\"Office\")"
-          },
-          {
-            "q": 0,
-            "kind": "nav:Office",
-            "sel": ".rail nav button:has-text(\"Office\")"
-          },
-          {
-            "q": 0,
-            "kind": "advance",
-            "sel": "button[onclick=\"nq(1)\"]"
-          },
-          {
-            "q": 1,
-            "kind": "nav:Office",
-            "sel": ".rail nav button:has-text(\"Office\")"
-          },
-          {
-            "q": 1,
-            "kind": "inbox:ask:yes",
-            "sel": "button[onclick=\"inboxAct(1,'yes')\"]"
+            "kind": "bill:analyze",
+            "sel": "button:has-text(\"Analyze bill\")"
           }
         ]
       }
@@ -467,9 +460,9 @@
         "inbox:sto:talk": 1,
         "inbox:carry:c1552": 1
       },
-      "cellsPerBrowserMinute": 94.59,
-      "meaningfulActionsPerBrowserMinute": 110.69,
-      "browserMinutes": 0.497,
+      "cellsPerBrowserMinute": 62.74,
+      "meaningfulActionsPerBrowserMinute": 73.42,
+      "browserMinutes": 0.749,
       "saveLoad": [
         {
           "q": 4,
@@ -477,8 +470,8 @@
           "advancedQ": 5,
           "loadedQ": 4,
           "sameText": true,
-          "beforeHash": "3daea509f885c41459ef75c414e7252ca3594e10b33c41b87ec644b36e694aa5",
-          "afterHash": "3daea509f885c41459ef75c414e7252ca3594e10b33c41b87ec644b36e694aa5",
+          "beforeHash": "fb682b5903f008dd383dc7ab78cae63e933f828829aa88a5d903f10b3979b0e4",
+          "afterHash": "fb682b5903f008dd383dc7ab78cae63e933f828829aa88a5d903f10b3979b0e4",
           "sameFields": true
         }
       ],
@@ -557,76 +550,106 @@
       "state": "OH",
       "status": "completed",
       "quarters": 12,
-      "moves": 119,
-      "decisions": 42,
-      "cells": 35,
-      "uniqueCells": 35,
+      "moves": 105,
+      "decisions": 44,
+      "cells": 54,
+      "uniqueCells": 54,
       "stateCells": [
         "state|office=0:State Representative|camp=none|intent=aligned",
         "state|office=0:State Representative|camp=seat/prim/in|intent=aligned",
         "state|office=0:State Representative|camp=seat/gen/in|intent=aligned"
       ],
       "actionCells": [
-        "act|nav:Office|office=0:State Representative|camp=none",
+        "act|nav:Drafting|office=0:State Representative|camp=none",
+        "act|bill:analyze|office=0:State Representative|camp=none",
+        "act|bill:review|office=0:State Representative|camp=none",
+        "act|bill:file|office=0:State Representative|camp=none",
+        "act|nav:People|office=0:State Representative|camp=none",
         "act|advance|office=0:State Representative|camp=seat/prim/in",
-        "act|nav:Office|office=0:State Representative|camp=seat/prim/in",
-        "act|inbox:con:pledge|office=0:State Representative|camp=seat/prim/in",
         "act|nav:Stories|office=0:State Representative|camp=seat/prim/in",
         "act|story:choice|office=0:State Representative|camp=seat/prim/in",
+        "act|nav:Office|office=0:State Representative|camp=seat/prim/in",
+        "act|inbox:hear:go|office=0:State Representative|camp=seat/prim/in",
+        "act|inbox:grp:pledge|office=0:State Representative|camp=seat/prim/in",
+        "act|nav:Drafting|office=0:State Representative|camp=seat/prim/in",
+        "act|bill:analyze|office=0:State Representative|camp=seat/prim/in",
+        "act|bill:review|office=0:State Representative|camp=seat/prim/in",
+        "act|bill:file|office=0:State Representative|camp=seat/prim/in",
+        "act|inbox:hear:staff|office=0:State Representative|camp=seat/prim/in",
         "act|inbox:ask:yes|office=0:State Representative|camp=seat/prim/in",
-        "act|inbox:con:help|office=0:State Representative|camp=seat/prim/in",
-        "act|inbox:sto:go|office=0:State Representative|camp=seat/prim/in",
+        "act|nav:Elections|office=0:State Representative|camp=seat/prim/in",
+        "act|campaign:field|office=0:State Representative|camp=seat/prim/in",
+        "act|campaign:appear|office=0:State Representative|camp=seat/prim/in",
         "act|inbox:vote:y|office=0:State Representative|camp=seat/prim/in",
-        "act|inbox:ask:swap|office=0:State Representative|camp=seat/prim/in",
+        "act|inbox:sto:go|office=0:State Representative|camp=seat/prim/in",
+        "act|campaign:outreach|office=0:State Representative|camp=seat/prim/in",
+        "act|campaign:debate|office=0:State Representative|camp=seat/prim/in",
         "act|save:open|office=0:State Representative|camp=seat/prim/in",
         "act|save:save|office=0:State Representative|camp=seat/prim/in",
         "act|advance|office=0:State Representative|camp=seat/gen/in",
         "act|save:open|office=0:State Representative|camp=seat/gen/in",
         "act|save:load|office=0:State Representative|camp=seat/prim/in",
-        "act|nav:Office|office=0:State Representative|camp=seat/gen/in",
-        "act|inbox:vote:y|office=0:State Representative|camp=seat/gen/in",
-        "act|inbox:con:pledge|office=0:State Representative|camp=seat/gen/in",
+        "act|inbox:floor:go|office=0:State Representative|camp=seat/prim/in",
+        "act|inbox:ask:swap|office=0:State Representative|camp=seat/prim/in",
+        "act|campaign:ad|office=0:State Representative|camp=seat/prim/in",
         "act|nav:Stories|office=0:State Representative|camp=seat/gen/in",
         "act|story:choice|office=0:State Representative|camp=seat/gen/in",
+        "act|nav:Office|office=0:State Representative|camp=seat/gen/in",
+        "act|inbox:floor:go|office=0:State Representative|camp=seat/gen/in",
+        "act|inbox:con:pledge|office=0:State Representative|camp=seat/gen/in",
+        "act|nav:Elections|office=0:State Representative|camp=seat/gen/in",
+        "act|inbox:vote:y|office=0:State Representative|camp=seat/gen/in",
         "act|inbox:ask:yes|office=0:State Representative|camp=seat/gen/in",
-        "act|inbox:camp:ok|office=0:State Representative|camp=seat/gen/in",
         "act|inbox:sto:ok|office=0:State Representative|camp=seat/prim/in",
-        "act|inbox:con:ign|office=0:State Representative|camp=seat/prim/in",
-        "act|inbox:ask:no|office=0:State Representative|camp=seat/prim/in",
         "act|inbox:ecn:pledge|office=0:State Representative|camp=seat/prim/in",
-        "act|inbox:grp:pledge|office=0:State Representative|camp=seat/prim/in",
+        "act|inbox:ask:no|office=0:State Representative|camp=seat/prim/in",
+        "act|inbox:grp:hear|office=0:State Representative|camp=seat/prim/in",
+        "act|inbox:con:pledge|office=0:State Representative|camp=seat/prim/in",
+        "act|inbox:grp:ign|office=0:State Representative|camp=seat/prim/in",
         "act|inbox:vote:n|office=0:State Representative|camp=seat/prim/in",
-        "act|inbox:vote:p|office=0:State Representative|camp=seat/prim/in"
+        "act|inbox:sto:talk|office=0:State Representative|camp=seat/prim/in",
+        "act|inbox:carry:c1552|office=0:State Representative|camp=seat/prim/in"
       ],
       "eventCells": [
         "save|boundary=q4|result=exact",
         "event|election-win|seat|office=State Representative"
       ],
-      "meaningfulMoves": 33,
-      "distinctMeaningfulCategories": 18,
+      "meaningfulMoves": 39,
+      "distinctMeaningfulCategories": 29,
       "meaningfulCategoryCounts": {
-        "inbox:con:pledge": 3,
-        "story:choice": 9,
-        "inbox:ask:yes": 3,
-        "inbox:con:help": 1,
-        "inbox:sto:go": 2,
+        "bill:analyze": 2,
+        "bill:review": 2,
+        "bill:file": 2,
+        "story:choice": 2,
+        "inbox:hear:go": 1,
+        "inbox:grp:pledge": 1,
+        "inbox:hear:staff": 1,
+        "inbox:ask:yes": 2,
+        "campaign:field": 1,
+        "campaign:appear": 1,
         "inbox:vote:y": 2,
-        "inbox:ask:swap": 1,
+        "inbox:sto:go": 2,
+        "campaign:outreach": 1,
+        "campaign:debate": 1,
         "save:open": 2,
         "save:save": 1,
         "save:load": 1,
-        "inbox:camp:ok": 1,
+        "inbox:floor:go": 2,
+        "inbox:ask:swap": 1,
+        "campaign:ad": 1,
+        "inbox:con:pledge": 2,
         "inbox:sto:ok": 1,
-        "inbox:con:ign": 1,
-        "inbox:ask:no": 1,
         "inbox:ecn:pledge": 1,
-        "inbox:grp:pledge": 1,
+        "inbox:ask:no": 1,
+        "inbox:grp:hear": 1,
+        "inbox:grp:ign": 1,
         "inbox:vote:n": 1,
-        "inbox:vote:p": 1
+        "inbox:sto:talk": 1,
+        "inbox:carry:c1552": 1
       },
-      "cellsPerBrowserMinute": 75.25,
-      "meaningfulActionsPerBrowserMinute": 70.95,
-      "browserMinutes": 0.465,
+      "cellsPerBrowserMinute": 83.44,
+      "meaningfulActionsPerBrowserMinute": 60.26,
+      "browserMinutes": 0.647,
       "saveLoad": [
         {
           "q": 4,
@@ -634,8 +657,8 @@
           "advancedQ": 5,
           "loadedQ": 4,
           "sameText": true,
-          "beforeHash": "daef6035acfc02dd8cb9f7653f8b1af9809165863e33aa799b73e11af646abfa",
-          "afterHash": "daef6035acfc02dd8cb9f7653f8b1af9809165863e33aa799b73e11af646abfa",
+          "beforeHash": "b414e8061e5d63d6c9b46a02d14c0d59ef99b450b7f75e1b6efe9733fe1b5dcb",
+          "afterHash": "b414e8061e5d63d6c9b46a02d14c0d59ef99b450b7f75e1b6efe9733fe1b5dcb",
           "sameFields": true
         }
       ],
@@ -645,7 +668,7 @@
           "k": "seat",
           "yr": 2028,
           "mine": true,
-          "myShare": 63.3405460149985,
+          "myShare": 63.1663812233485,
           "cons": "You are sworn in as State Representative. The campaign account is spent; your donors expect to be heard, and your opponents will be back.",
           "won": true
         }
@@ -676,57 +699,27 @@
         "standing": {
           "laws": 0,
           "ally": 0,
-          "par": 0,
-          "fame": 10.45,
+          "par": 0.75,
+          "fame": 11.2,
           "hi": 0,
           "yrs": 3
         },
-        "cells": 35,
-        "moves": 119
+        "cells": 54,
+        "moves": 105
       },
       "replayPrefix": {
-        "targetCell": "act|inbox:con:pledge|office=0:State Representative|camp=seat/prim/in",
-        "nMoves": 8,
+        "targetCell": "act|bill:analyze|office=0:State Representative|camp=none",
+        "nMoves": 2,
         "moves": [
           {
             "q": 0,
-            "kind": "nav:Office",
-            "sel": ".rail nav button:has-text(\"Office\")"
+            "kind": "nav:Drafting",
+            "sel": ".rail nav button:has-text(\"Drafting\")"
           },
           {
             "q": 0,
-            "kind": "nav:Office",
-            "sel": ".rail nav button:has-text(\"Office\")"
-          },
-          {
-            "q": 0,
-            "kind": "nav:Office",
-            "sel": ".rail nav button:has-text(\"Office\")"
-          },
-          {
-            "q": 0,
-            "kind": "nav:Office",
-            "sel": ".rail nav button:has-text(\"Office\")"
-          },
-          {
-            "q": 0,
-            "kind": "nav:Office",
-            "sel": ".rail nav button:has-text(\"Office\")"
-          },
-          {
-            "q": 0,
-            "kind": "advance",
-            "sel": "button[onclick=\"nq(1)\"]"
-          },
-          {
-            "q": 1,
-            "kind": "nav:Office",
-            "sel": ".rail nav button:has-text(\"Office\")"
-          },
-          {
-            "q": 1,
-            "kind": "inbox:con:pledge",
-            "sel": "button[onclick=\"inboxAct(1,'pledge')\"]"
+            "kind": "bill:analyze",
+            "sel": "button:has-text(\"Analyze bill\")"
           }
         ]
       }
@@ -818,9 +811,9 @@
         "inbox:grp:pledge": 1,
         "inbox:carry:c1548": 1
       },
-      "cellsPerBrowserMinute": 80.11,
-      "meaningfulActionsPerBrowserMinute": 95.79,
-      "browserMinutes": 0.574,
+      "cellsPerBrowserMinute": 65.52,
+      "meaningfulActionsPerBrowserMinute": 78.33,
+      "browserMinutes": 0.702,
       "saveLoad": [
         {
           "q": 4,
@@ -828,8 +821,8 @@
           "advancedQ": 5,
           "loadedQ": 4,
           "sameText": true,
-          "beforeHash": "835c55097ca5383936edbc22fc6fa2a5685cf5e6a1f097426cec43092da97041",
-          "afterHash": "835c55097ca5383936edbc22fc6fa2a5685cf5e6a1f097426cec43092da97041",
+          "beforeHash": "7350b0918f6655b732901ab5be4fbe3e1c17c274ac804dae1678c70d6f66317e",
+          "afterHash": "7350b0918f6655b732901ab5be4fbe3e1c17c274ac804dae1678c70d6f66317e",
           "sameFields": true
         }
       ],
@@ -908,75 +901,105 @@
       "state": "OH",
       "status": "completed",
       "quarters": 12,
-      "moves": 115,
-      "decisions": 39,
-      "cells": 34,
-      "uniqueCells": 34,
+      "moves": 104,
+      "decisions": 44,
+      "cells": 53,
+      "uniqueCells": 53,
       "stateCells": [
         "state|office=0:State Representative|camp=none|intent=aligned",
         "state|office=0:State Representative|camp=seat/prim/in|intent=aligned",
         "state|office=0:State Representative|camp=seat/gen/in|intent=aligned"
       ],
       "actionCells": [
-        "act|nav:Office|office=0:State Representative|camp=none",
+        "act|nav:Drafting|office=0:State Representative|camp=none",
+        "act|bill:analyze|office=0:State Representative|camp=none",
+        "act|bill:review|office=0:State Representative|camp=none",
+        "act|bill:file|office=0:State Representative|camp=none",
+        "act|nav:People|office=0:State Representative|camp=none",
         "act|advance|office=0:State Representative|camp=seat/prim/in",
-        "act|nav:Office|office=0:State Representative|camp=seat/prim/in",
-        "act|inbox:ask:yes|office=0:State Representative|camp=seat/prim/in",
         "act|nav:Stories|office=0:State Representative|camp=seat/prim/in",
         "act|story:choice|office=0:State Representative|camp=seat/prim/in",
-        "act|inbox:ask:swap|office=0:State Representative|camp=seat/prim/in",
+        "act|nav:Office|office=0:State Representative|camp=seat/prim/in",
+        "act|inbox:hear:go|office=0:State Representative|camp=seat/prim/in",
+        "act|inbox:ask:yes|office=0:State Representative|camp=seat/prim/in",
+        "act|nav:Drafting|office=0:State Representative|camp=seat/prim/in",
+        "act|bill:analyze|office=0:State Representative|camp=seat/prim/in",
+        "act|bill:review|office=0:State Representative|camp=seat/prim/in",
+        "act|bill:file|office=0:State Representative|camp=seat/prim/in",
+        "act|inbox:hear:staff|office=0:State Representative|camp=seat/prim/in",
         "act|inbox:grp:pledge|office=0:State Representative|camp=seat/prim/in",
+        "act|nav:Elections|office=0:State Representative|camp=seat/prim/in",
+        "act|campaign:field|office=0:State Representative|camp=seat/prim/in",
+        "act|campaign:appear|office=0:State Representative|camp=seat/prim/in",
         "act|inbox:vote:y|office=0:State Representative|camp=seat/prim/in",
         "act|inbox:sto:go|office=0:State Representative|camp=seat/prim/in",
-        "act|inbox:grp:hear|office=0:State Representative|camp=seat/prim/in",
-        "act|inbox:con:pledge|office=0:State Representative|camp=seat/prim/in",
+        "act|campaign:outreach|office=0:State Representative|camp=seat/prim/in",
+        "act|campaign:debate|office=0:State Representative|camp=seat/prim/in",
         "act|save:open|office=0:State Representative|camp=seat/prim/in",
         "act|save:save|office=0:State Representative|camp=seat/prim/in",
         "act|advance|office=0:State Representative|camp=seat/gen/in",
         "act|save:open|office=0:State Representative|camp=seat/gen/in",
         "act|save:load|office=0:State Representative|camp=seat/prim/in",
-        "act|nav:Office|office=0:State Representative|camp=seat/gen/in",
-        "act|inbox:sto:call|office=0:State Representative|camp=seat/gen/in",
-        "act|inbox:ask:yes|office=0:State Representative|camp=seat/gen/in",
-        "act|inbox:grp:pledge|office=0:State Representative|camp=seat/gen/in",
-        "act|inbox:camp:yes|office=0:State Representative|camp=seat/gen/in",
+        "act|inbox:vote:n|office=0:State Representative|camp=seat/prim/in",
+        "act|inbox:ask:swap|office=0:State Representative|camp=seat/prim/in",
+        "act|campaign:ad|office=0:State Representative|camp=seat/prim/in",
         "act|nav:Stories|office=0:State Representative|camp=seat/gen/in",
         "act|story:choice|office=0:State Representative|camp=seat/gen/in",
-        "act|inbox:vote:n|office=0:State Representative|camp=seat/prim/in",
+        "act|nav:Office|office=0:State Representative|camp=seat/gen/in",
+        "act|inbox:floor:go|office=0:State Representative|camp=seat/gen/in",
+        "act|inbox:ask:yes|office=0:State Representative|camp=seat/gen/in",
+        "act|nav:Elections|office=0:State Representative|camp=seat/gen/in",
+        "act|inbox:ask:no|office=0:State Representative|camp=seat/gen/in",
+        "act|inbox:grp:pledge|office=0:State Representative|camp=seat/gen/in",
         "act|inbox:sto:ok|office=0:State Representative|camp=seat/prim/in",
+        "act|inbox:ecn:pledge|office=0:State Representative|camp=seat/prim/in",
+        "act|inbox:grp:hear|office=0:State Representative|camp=seat/prim/in",
+        "act|inbox:ask:no|office=0:State Representative|camp=seat/prim/in",
+        "act|inbox:con:pledge|office=0:State Representative|camp=seat/prim/in",
         "act|inbox:grp:ign|office=0:State Representative|camp=seat/prim/in",
-        "act|inbox:sto:inc|office=0:State Representative|camp=seat/prim/in",
-        "act|inbox:ask:no|office=0:State Representative|camp=seat/prim/in"
+        "act|inbox:vote:p|office=0:State Representative|camp=seat/prim/in",
+        "act|inbox:carry:c4|office=0:State Representative|camp=seat/prim/in"
       ],
       "eventCells": [
         "save|boundary=q4|result=exact",
         "event|election-win|seat|office=State Representative"
       ],
-      "meaningfulMoves": 30,
-      "distinctMeaningfulCategories": 18,
+      "meaningfulMoves": 39,
+      "distinctMeaningfulCategories": 29,
       "meaningfulCategoryCounts": {
+        "bill:analyze": 2,
+        "bill:review": 2,
+        "bill:file": 2,
+        "story:choice": 2,
+        "inbox:hear:go": 1,
         "inbox:ask:yes": 2,
-        "story:choice": 8,
-        "inbox:ask:swap": 1,
+        "inbox:hear:staff": 1,
         "inbox:grp:pledge": 3,
+        "campaign:field": 1,
+        "campaign:appear": 1,
         "inbox:vote:y": 1,
         "inbox:sto:go": 2,
-        "inbox:grp:hear": 1,
-        "inbox:con:pledge": 1,
+        "campaign:outreach": 1,
+        "campaign:debate": 1,
         "save:open": 2,
         "save:save": 1,
         "save:load": 1,
-        "inbox:sto:call": 1,
-        "inbox:camp:yes": 1,
         "inbox:vote:n": 1,
+        "inbox:ask:swap": 1,
+        "campaign:ad": 1,
+        "inbox:floor:go": 1,
+        "inbox:ask:no": 2,
         "inbox:sto:ok": 1,
+        "inbox:ecn:pledge": 1,
+        "inbox:grp:hear": 1,
+        "inbox:con:pledge": 1,
         "inbox:grp:ign": 1,
-        "inbox:sto:inc": 1,
-        "inbox:ask:no": 1
+        "inbox:vote:p": 1,
+        "inbox:carry:c4": 1
       },
-      "cellsPerBrowserMinute": 76.61,
-      "meaningfulActionsPerBrowserMinute": 67.6,
-      "browserMinutes": 0.444,
+      "cellsPerBrowserMinute": 83.57,
+      "meaningfulActionsPerBrowserMinute": 61.49,
+      "browserMinutes": 0.634,
       "saveLoad": [
         {
           "q": 4,
@@ -984,8 +1007,8 @@
           "advancedQ": 5,
           "loadedQ": 4,
           "sameText": true,
-          "beforeHash": "1dd2c7890afc829978fab59d2bd904854c0f5969840501c0135b9ee3ba81b169",
-          "afterHash": "1dd2c7890afc829978fab59d2bd904854c0f5969840501c0135b9ee3ba81b169",
+          "beforeHash": "d37f2429571b2d5d4b5e5cc82c2d3981905f216cf1cc4fe2f84ad6466dcd116d",
+          "afterHash": "d37f2429571b2d5d4b5e5cc82c2d3981905f216cf1cc4fe2f84ad6466dcd116d",
           "sameFields": true
         }
       ],
@@ -995,7 +1018,7 @@
           "k": "seat",
           "yr": 2028,
           "mine": true,
-          "myShare": 67.51062054337666,
+          "myShare": 64.46279842549905,
           "cons": "You are sworn in as State Representative. The campaign account is spent; your donors expect to be heard, and your opponents will be back.",
           "won": true
         }
@@ -1026,57 +1049,27 @@
         "standing": {
           "laws": 0,
           "ally": 0,
-          "par": 0,
-          "fame": 10.95,
+          "par": 0.75,
+          "fame": 12.2,
           "hi": 0,
           "yrs": 3
         },
-        "cells": 34,
-        "moves": 115
+        "cells": 53,
+        "moves": 104
       },
       "replayPrefix": {
-        "targetCell": "act|inbox:ask:yes|office=0:State Representative|camp=seat/prim/in",
-        "nMoves": 8,
+        "targetCell": "act|bill:analyze|office=0:State Representative|camp=none",
+        "nMoves": 2,
         "moves": [
           {
             "q": 0,
-            "kind": "nav:Office",
-            "sel": ".rail nav button:has-text(\"Office\")"
+            "kind": "nav:Drafting",
+            "sel": ".rail nav button:has-text(\"Drafting\")"
           },
           {
             "q": 0,
-            "kind": "nav:Office",
-            "sel": ".rail nav button:has-text(\"Office\")"
-          },
-          {
-            "q": 0,
-            "kind": "nav:Office",
-            "sel": ".rail nav button:has-text(\"Office\")"
-          },
-          {
-            "q": 0,
-            "kind": "nav:Office",
-            "sel": ".rail nav button:has-text(\"Office\")"
-          },
-          {
-            "q": 0,
-            "kind": "nav:Office",
-            "sel": ".rail nav button:has-text(\"Office\")"
-          },
-          {
-            "q": 0,
-            "kind": "advance",
-            "sel": "button[onclick=\"nq(1)\"]"
-          },
-          {
-            "q": 1,
-            "kind": "nav:Office",
-            "sel": ".rail nav button:has-text(\"Office\")"
-          },
-          {
-            "q": 1,
-            "kind": "inbox:ask:yes",
-            "sel": "button[onclick=\"inboxAct(1,'yes')\"]"
+            "kind": "bill:analyze",
+            "sel": "button:has-text(\"Analyze bill\")"
           }
         ]
       }
@@ -1167,9 +1160,9 @@
         "inbox:carry:c1562": 1,
         "network:call-round": 1
       },
-      "cellsPerBrowserMinute": 81.98,
-      "meaningfulActionsPerBrowserMinute": 87.44,
-      "browserMinutes": 0.549,
+      "cellsPerBrowserMinute": 70.31,
+      "meaningfulActionsPerBrowserMinute": 74.99,
+      "browserMinutes": 0.64,
       "saveLoad": [
         {
           "q": 4,
@@ -1177,8 +1170,8 @@
           "advancedQ": 5,
           "loadedQ": 4,
           "sameText": true,
-          "beforeHash": "461bc179410c77eda2e56f52688ebdc32acbfb155b93238c7a13129942a1e07e",
-          "afterHash": "461bc179410c77eda2e56f52688ebdc32acbfb155b93238c7a13129942a1e07e",
+          "beforeHash": "bbdb55481af5c432bea235d94c8d8b0186d6b3f98f82e95186e7a1146a5c432c",
+          "afterHash": "bbdb55481af5c432bea235d94c8d8b0186d6b3f98f82e95186e7a1146a5c432c",
           "sameFields": true
         }
       ],
@@ -1257,72 +1250,101 @@
       "state": "OH",
       "status": "completed",
       "quarters": 12,
-      "moves": 111,
-      "decisions": 37,
-      "cells": 32,
-      "uniqueCells": 32,
+      "moves": 103,
+      "decisions": 43,
+      "cells": 50,
+      "uniqueCells": 50,
       "stateCells": [
         "state|office=0:State Representative|camp=none|intent=aligned",
         "state|office=0:State Representative|camp=seat/prim/in|intent=aligned",
         "state|office=0:State Representative|camp=seat/gen/in|intent=aligned"
       ],
       "actionCells": [
-        "act|nav:Office|office=0:State Representative|camp=none",
+        "act|nav:Drafting|office=0:State Representative|camp=none",
+        "act|bill:analyze|office=0:State Representative|camp=none",
+        "act|bill:review|office=0:State Representative|camp=none",
+        "act|bill:file|office=0:State Representative|camp=none",
+        "act|nav:People|office=0:State Representative|camp=none",
         "act|advance|office=0:State Representative|camp=seat/prim/in",
-        "act|nav:Office|office=0:State Representative|camp=seat/prim/in",
-        "act|inbox:ask:yes|office=0:State Representative|camp=seat/prim/in",
         "act|nav:Stories|office=0:State Representative|camp=seat/prim/in",
         "act|story:choice|office=0:State Representative|camp=seat/prim/in",
-        "act|inbox:con:pledge|office=0:State Representative|camp=seat/prim/in",
+        "act|nav:Office|office=0:State Representative|camp=seat/prim/in",
+        "act|inbox:hear:go|office=0:State Representative|camp=seat/prim/in",
+        "act|inbox:ask:yes|office=0:State Representative|camp=seat/prim/in",
+        "act|nav:Drafting|office=0:State Representative|camp=seat/prim/in",
+        "act|bill:analyze|office=0:State Representative|camp=seat/prim/in",
+        "act|bill:review|office=0:State Representative|camp=seat/prim/in",
+        "act|bill:file|office=0:State Representative|camp=seat/prim/in",
+        "act|inbox:hear:staff|office=0:State Representative|camp=seat/prim/in",
+        "act|inbox:ask:no|office=0:State Representative|camp=seat/prim/in",
+        "act|nav:Elections|office=0:State Representative|camp=seat/prim/in",
+        "act|campaign:field|office=0:State Representative|camp=seat/prim/in",
+        "act|campaign:appear|office=0:State Representative|camp=seat/prim/in",
         "act|inbox:sto:go|office=0:State Representative|camp=seat/prim/in",
-        "act|inbox:grp:pledge|office=0:State Representative|camp=seat/prim/in",
-        "act|inbox:ask:swap|office=0:State Representative|camp=seat/prim/in",
+        "act|inbox:obj:go|office=0:State Representative|camp=seat/prim/in",
+        "act|campaign:outreach|office=0:State Representative|camp=seat/prim/in",
+        "act|campaign:debate|office=0:State Representative|camp=seat/prim/in",
         "act|save:open|office=0:State Representative|camp=seat/prim/in",
         "act|save:save|office=0:State Representative|camp=seat/prim/in",
         "act|advance|office=0:State Representative|camp=seat/gen/in",
         "act|save:open|office=0:State Representative|camp=seat/gen/in",
         "act|save:load|office=0:State Representative|camp=seat/prim/in",
+        "act|inbox:floor:go|office=0:State Representative|camp=seat/prim/in",
+        "act|inbox:con:pledge|office=0:State Representative|camp=seat/prim/in",
+        "act|campaign:ad|office=0:State Representative|camp=seat/prim/in",
         "act|nav:Office|office=0:State Representative|camp=seat/gen/in",
-        "act|inbox:grp:pledge|office=0:State Representative|camp=seat/gen/in",
-        "act|inbox:con:pledge|office=0:State Representative|camp=seat/gen/in",
-        "act|inbox:ask:yes|office=0:State Representative|camp=seat/gen/in",
-        "act|inbox:camp:ok|office=0:State Representative|camp=seat/gen/in",
-        "act|inbox:vote:y|office=0:State Representative|camp=seat/prim/in",
+        "act|inbox:vote:y|office=0:State Representative|camp=seat/gen/in",
+        "act|inbox:floor:go|office=0:State Representative|camp=seat/gen/in",
+        "act|nav:Elections|office=0:State Representative|camp=seat/gen/in",
+        "act|inbox:vote:n|office=0:State Representative|camp=seat/gen/in",
+        "act|inbox:sto:inc|office=0:State Representative|camp=seat/gen/in",
         "act|inbox:sto:ok|office=0:State Representative|camp=seat/prim/in",
-        "act|inbox:ask:no|office=0:State Representative|camp=seat/prim/in",
+        "act|inbox:ask:swap|office=0:State Representative|camp=seat/prim/in",
+        "act|inbox:vote:y|office=0:State Representative|camp=seat/prim/in",
+        "act|inbox:vote:n|office=0:State Representative|camp=seat/prim/in",
         "act|inbox:con:help|office=0:State Representative|camp=seat/prim/in",
-        "act|inbox:con:ign|office=0:State Representative|camp=seat/prim/in",
-        "act|inbox:grp:hear|office=0:State Representative|camp=seat/prim/in",
-        "act|inbox:vote:n|office=0:State Representative|camp=seat/prim/in"
+        "act|inbox:vote:p|office=0:State Representative|camp=seat/prim/in",
+        "act|inbox:carry:c1562|office=0:State Representative|camp=seat/prim/in"
       ],
       "eventCells": [
         "save|boundary=q4|result=exact",
         "event|election-win|seat|office=State Representative"
       ],
-      "meaningfulMoves": 28,
-      "distinctMeaningfulCategories": 17,
+      "meaningfulMoves": 38,
+      "distinctMeaningfulCategories": 28,
       "meaningfulCategoryCounts": {
+        "bill:analyze": 2,
+        "bill:review": 2,
+        "bill:file": 2,
+        "story:choice": 1,
+        "inbox:hear:go": 1,
         "inbox:ask:yes": 3,
-        "story:choice": 6,
-        "inbox:con:pledge": 2,
+        "inbox:hear:staff": 1,
+        "inbox:ask:no": 1,
+        "campaign:field": 1,
+        "campaign:appear": 1,
         "inbox:sto:go": 2,
-        "inbox:grp:pledge": 2,
-        "inbox:ask:swap": 1,
+        "inbox:obj:go": 1,
+        "campaign:outreach": 1,
+        "campaign:debate": 1,
         "save:open": 2,
         "save:save": 1,
         "save:load": 1,
-        "inbox:camp:ok": 1,
-        "inbox:vote:y": 1,
+        "inbox:floor:go": 2,
+        "inbox:con:pledge": 1,
+        "campaign:ad": 1,
+        "inbox:vote:y": 2,
+        "inbox:vote:n": 2,
+        "inbox:sto:inc": 1,
         "inbox:sto:ok": 1,
-        "inbox:ask:no": 1,
+        "inbox:ask:swap": 1,
         "inbox:con:help": 1,
-        "inbox:con:ign": 1,
-        "inbox:grp:hear": 1,
-        "inbox:vote:n": 1
+        "inbox:vote:p": 1,
+        "inbox:carry:c1562": 1
       },
-      "cellsPerBrowserMinute": 73.26,
-      "meaningfulActionsPerBrowserMinute": 64.11,
-      "browserMinutes": 0.437,
+      "cellsPerBrowserMinute": 87.34,
+      "meaningfulActionsPerBrowserMinute": 66.38,
+      "browserMinutes": 0.572,
       "saveLoad": [
         {
           "q": 4,
@@ -1330,8 +1352,8 @@
           "advancedQ": 5,
           "loadedQ": 4,
           "sameText": true,
-          "beforeHash": "59d78413a6412bcdaf36e0830727cccefaaae5679599e1237d4cc1a30cbb093c",
-          "afterHash": "59d78413a6412bcdaf36e0830727cccefaaae5679599e1237d4cc1a30cbb093c",
+          "beforeHash": "2dd60078b40778234a378b973fb399251862a45c963a418eb586419ec05501d0",
+          "afterHash": "2dd60078b40778234a378b973fb399251862a45c963a418eb586419ec05501d0",
           "sameFields": true
         }
       ],
@@ -1341,7 +1363,7 @@
           "k": "seat",
           "yr": 2028,
           "mine": true,
-          "myShare": 64.2647260932489,
+          "myShare": 67.4350414956885,
           "cons": "You are sworn in as State Representative. The campaign account is spent; your donors expect to be heard, and your opponents will be back.",
           "won": true
         }
@@ -1372,57 +1394,27 @@
         "standing": {
           "laws": 0,
           "ally": 0,
-          "par": -0.5,
-          "fame": 10.95,
+          "par": 0.25,
+          "fame": 11.2,
           "hi": 0,
           "yrs": 3
         },
-        "cells": 32,
-        "moves": 111
+        "cells": 50,
+        "moves": 103
       },
       "replayPrefix": {
-        "targetCell": "act|inbox:ask:yes|office=0:State Representative|camp=seat/prim/in",
-        "nMoves": 8,
+        "targetCell": "act|bill:analyze|office=0:State Representative|camp=none",
+        "nMoves": 2,
         "moves": [
           {
             "q": 0,
-            "kind": "nav:Office",
-            "sel": ".rail nav button:has-text(\"Office\")"
+            "kind": "nav:Drafting",
+            "sel": ".rail nav button:has-text(\"Drafting\")"
           },
           {
             "q": 0,
-            "kind": "nav:Office",
-            "sel": ".rail nav button:has-text(\"Office\")"
-          },
-          {
-            "q": 0,
-            "kind": "nav:Office",
-            "sel": ".rail nav button:has-text(\"Office\")"
-          },
-          {
-            "q": 0,
-            "kind": "nav:Office",
-            "sel": ".rail nav button:has-text(\"Office\")"
-          },
-          {
-            "q": 0,
-            "kind": "nav:Office",
-            "sel": ".rail nav button:has-text(\"Office\")"
-          },
-          {
-            "q": 0,
-            "kind": "advance",
-            "sel": "button[onclick=\"nq(1)\"]"
-          },
-          {
-            "q": 1,
-            "kind": "nav:Office",
-            "sel": ".rail nav button:has-text(\"Office\")"
-          },
-          {
-            "q": 1,
-            "kind": "inbox:ask:yes",
-            "sel": "button[onclick=\"inboxAct(1,'yes')\"]"
+            "kind": "bill:analyze",
+            "sel": "button:has-text(\"Analyze bill\")"
           }
         ]
       }
@@ -1434,7 +1426,7 @@
         "runs": 2,
         "uniqueCellsPooled": 50,
         "meanUniqueCells": 46.5,
-        "meanCellsPerBrowserMinute": 92.47,
+        "meanCellsPerBrowserMinute": 63.48,
         "meanDistinctMeaningfulCategories": 18,
         "meanMeaningfulMoves": 54,
         "unionMeaningfulCategories": [
@@ -1460,8 +1452,8 @@
           "save:save",
           "story:choice"
         ],
-        "meanMeaningfulPerBrowserMinute": 107.41,
-        "totalBrowserMinutes": 1.01,
+        "meanMeaningfulPerBrowserMinute": 73.71,
+        "totalBrowserMinutes": 1.46,
         "electionsWon": 2,
         "electionsLost": 0,
         "saveExact": 2,
@@ -1469,35 +1461,46 @@
       },
       "exploration": {
         "runs": 2,
-        "uniqueCellsPooled": 39,
-        "meanUniqueCells": 35.5,
-        "meanCellsPerBrowserMinute": 77.9,
-        "meanDistinctMeaningfulCategories": 18.5,
-        "meanMeaningfulMoves": 32,
+        "uniqueCellsPooled": 56,
+        "meanUniqueCells": 52.5,
+        "meanCellsPerBrowserMinute": 80.19,
+        "meanDistinctMeaningfulCategories": 28,
+        "meanMeaningfulMoves": 39,
         "unionMeaningfulCategories": [
+          "bill:analyze",
+          "bill:file",
+          "bill:review",
+          "campaign:ad",
+          "campaign:appear",
+          "campaign:debate",
+          "campaign:field",
+          "campaign:outreach",
           "inbox:ask:no",
           "inbox:ask:swap",
           "inbox:ask:yes",
-          "inbox:camp:ok",
-          "inbox:con:help",
-          "inbox:con:ign",
+          "inbox:carry:c1550",
+          "inbox:carry:c1552",
           "inbox:con:pledge",
           "inbox:ecn:pledge",
+          "inbox:floor:go",
           "inbox:grp:hear",
+          "inbox:grp:ign",
           "inbox:grp:pledge",
+          "inbox:hear:go",
+          "inbox:hear:staff",
           "inbox:sto:go",
           "inbox:sto:inc",
           "inbox:sto:ok",
+          "inbox:sto:talk",
           "inbox:vote:n",
-          "inbox:vote:p",
           "inbox:vote:y",
           "save:load",
           "save:open",
           "save:save",
           "story:choice"
         ],
-        "meanMeaningfulPerBrowserMinute": 70.15,
-        "totalBrowserMinutes": 0.91,
+        "meanMeaningfulPerBrowserMinute": 59.55,
+        "totalBrowserMinutes": 1.31,
         "electionsWon": 2,
         "electionsLost": 0,
         "saveExact": 2,
@@ -1509,7 +1512,7 @@
         "runs": 2,
         "uniqueCellsPooled": 52,
         "meanUniqueCells": 45.5,
-        "meanCellsPerBrowserMinute": 81.05,
+        "meanCellsPerBrowserMinute": 67.91,
         "meanDistinctMeaningfulCategories": 19,
         "meanMeaningfulMoves": 51.5,
         "unionMeaningfulCategories": [
@@ -1536,8 +1539,8 @@
           "save:save",
           "story:choice"
         ],
-        "meanMeaningfulPerBrowserMinute": 91.62,
-        "totalBrowserMinutes": 1.12,
+        "meanMeaningfulPerBrowserMinute": 76.66,
+        "totalBrowserMinutes": 1.34,
         "electionsWon": 2,
         "electionsLost": 0,
         "saveExact": 2,
@@ -1545,36 +1548,48 @@
       },
       "exploration": {
         "runs": 2,
-        "uniqueCellsPooled": 38,
-        "meanUniqueCells": 33,
-        "meanCellsPerBrowserMinute": 74.94,
-        "meanDistinctMeaningfulCategories": 17.5,
-        "meanMeaningfulMoves": 29,
+        "uniqueCellsPooled": 60,
+        "meanUniqueCells": 51.5,
+        "meanCellsPerBrowserMinute": 85.45,
+        "meanDistinctMeaningfulCategories": 28.5,
+        "meanMeaningfulMoves": 38.5,
         "unionMeaningfulCategories": [
+          "bill:analyze",
+          "bill:file",
+          "bill:review",
+          "campaign:ad",
+          "campaign:appear",
+          "campaign:debate",
+          "campaign:field",
+          "campaign:outreach",
           "inbox:ask:no",
           "inbox:ask:swap",
           "inbox:ask:yes",
-          "inbox:camp:ok",
-          "inbox:camp:yes",
+          "inbox:carry:c1562",
+          "inbox:carry:c4",
           "inbox:con:help",
-          "inbox:con:ign",
           "inbox:con:pledge",
+          "inbox:ecn:pledge",
+          "inbox:floor:go",
           "inbox:grp:hear",
           "inbox:grp:ign",
           "inbox:grp:pledge",
-          "inbox:sto:call",
+          "inbox:hear:go",
+          "inbox:hear:staff",
+          "inbox:obj:go",
           "inbox:sto:go",
           "inbox:sto:inc",
           "inbox:sto:ok",
           "inbox:vote:n",
+          "inbox:vote:p",
           "inbox:vote:y",
           "save:load",
           "save:open",
           "save:save",
           "story:choice"
         ],
-        "meanMeaningfulPerBrowserMinute": 65.85,
-        "totalBrowserMinutes": 0.88,
+        "meanMeaningfulPerBrowserMinute": 63.94,
+        "totalBrowserMinutes": 1.21,
         "electionsWon": 2,
         "electionsLost": 0,
         "saveExact": 2,
@@ -1583,18 +1598,18 @@
     },
     "ratioVsBaseline": {
       "discovery": {
-        "uniqueCellsPooled": 0.78,
-        "meanUniqueCells": 0.76,
-        "meanCellsPerBrowserMinute": 0.84,
-        "meanDistinctMeaningfulCategories": 1.03,
-        "meanMeaningfulPerBrowserMinute": 0.65
+        "uniqueCellsPooled": 1.12,
+        "meanUniqueCells": 1.13,
+        "meanCellsPerBrowserMinute": 1.26,
+        "meanDistinctMeaningfulCategories": 1.56,
+        "meanMeaningfulPerBrowserMinute": 0.81
       },
       "holdout": {
-        "uniqueCellsPooled": 0.73,
-        "meanUniqueCells": 0.73,
-        "meanCellsPerBrowserMinute": 0.92,
-        "meanDistinctMeaningfulCategories": 0.92,
-        "meanMeaningfulPerBrowserMinute": 0.72
+        "uniqueCellsPooled": 1.15,
+        "meanUniqueCells": 1.13,
+        "meanCellsPerBrowserMinute": 1.26,
+        "meanDistinctMeaningfulCategories": 1.5,
+        "meanMeaningfulPerBrowserMinute": 0.83
       }
     },
     "twoXTarget": {

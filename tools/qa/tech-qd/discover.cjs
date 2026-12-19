@@ -124,15 +124,17 @@ const STOP = opt.replayPrefix ? JSON.parse(fs.readFileSync(path.resolve(opt.repl
     await page.waitForTimeout(180);
   }
   const freshCell = (cat, st) => { const k = `act|${cat}|office=${st.off}:${st.office}|camp=${stageOf(st)}`; return report._seen ? !report._seen.has(k) : true; };
-  const freq = {}; for (const m of report.moves) freq[m.kind] = (freq[m.kind] || 0) + 1;
+  const freshPrefix = (prefix, st) => { if (!report._seen) return true; const p = `act|${prefix}`; const o = `|office=${st.off}:${st.office}|camp=${stageOf(st)}`; for (const k of report._seen) if (k.startsWith(p) && k.endsWith(o)) return false; return true; };
+  const meaningfulKind = k => /^(inbox|story|bill|campaign|network|election|office|save)/.test(k || "");
+  const freq = {}; for (const m of report.moves) if (meaningfulKind(m.kind)) freq[m.kind] = (freq[m.kind] || 0) + 1;
   const moveFreq = k => freq[k] || 0;
   function chooseCategory(cands, st) { if (CASE.arm !== "exploration") return cands[0]; const score = c => (freshCell(c.cat, st) ? 1000 : 0) - moveFreq(c.cat) * 10 + (c.prio || 0); return cands.slice().sort((a, b) => score(b) - score(a))[0]; }
 
   // ---- real action moves; each returns true when it consumed a schedule slot or meaningful decision
-  async function doInbox() {
+  async function doInbox(maxN) {
     let done = 0;
     await overlays(); await nav("Office");
-    for (let n = 0; n < BUDGET.inbox_decisions_per_quarter; n++) {
+    for (let n = 0; n < (maxN || BUDGET.inbox_decisions_per_quarter); n++) {
       await overlays();
       const st = await snap(); if (st.cap < 1) break; const items = st.inbox;
       if (!items.length) break;
@@ -330,7 +332,37 @@ const STOP = opt.replayPrefix ? JSON.parse(fs.readFileSync(path.resolve(opt.repl
     if (st.q >= BUDGET.quarters && !STOP) break;
     cq = st.q;
     stateCell(st);
-    // free decisions bounded per quarter
+    if (CASE.arm === "exploration") {
+      if (!saveDone && cq >= BUDGET.save_boundary_quarter && !STOP) { saveDone = true; await saveBoundary(); stateCell(await snap()); }
+      let slots = 0; const tried = new Set(); let inboxN = 0, storyN = 0;
+      while (slots < BUDGET.slots_per_quarter) {
+        if (STOP && report.moves.length >= STOP.replayPrefix.nMoves) break;
+        const s = await snap(); if (s.cap < 1) break;
+        const before = report.moves.length;
+        const freshInbox = s.inbox.some(it => it.opts.some(o => !o.lock && freshCell("inbox:" + it.k + ":" + o.id, s)));
+        const cands = [];
+        if (storyN < BUDGET.story_decisions_per_quarter && s.stories) cands.push({ key: "story", fresh: freshPrefix("story:", s), prio: 6, fn: doStory });
+        if (inboxN < BUDGET.inbox_decisions_per_quarter && s.inbox.length) cands.push({ key: "inbox", fresh: freshInbox, prio: 5, fn: () => doInbox(1) });
+        if (s.off >= 0 && s.liveBills.length < 2) cands.push({ key: "bill", fresh: freshPrefix("bill:", s), prio: 4, fn: doDraft });
+        for (const cp of ["campaign:field", "campaign:appear", "campaign:outreach", "campaign:debate", "campaign:ad", "campaign:endorse", "campaign:fund"]) cands.push({ key: cp, fresh: freshCell(cp, s), prio: 3, fn: () => doCampaign(cp) });
+        for (const np of ["network:visit", "network:call-round", "network:mentor-meet", "network:mentor-ask"]) cands.push({ key: np, fresh: freshCell(np, s), prio: 2, fn: () => doNetwork(np) });
+        cands.push({ key: "election", fresh: freshPrefix("election:", s), prio: 1, fn: doElection });
+        cands.push({ key: "office:fundraise", fresh: freshCell("office:fundraise", s), prio: 0, fn: doFund });
+        const score = c => ((c.fresh ? 1000 : 0) - (freq[c.key] || 0) * 10 + c.prio);
+        const order = cands.filter(c => !tried.has(c.key)).sort((a, b) => score(b) - score(a));
+        let progressed = false, used = null;
+        for (const c of order) {
+          const b4 = report.moves.length; await c.fn();
+          if (report.moves.length > b4) { progressed = true; used = c; break; }
+          tried.add(c.key);
+        }
+        if (!progressed) break;
+        if (used.key === "inbox") inboxN++; else if (used.key === "story") storyN++;
+        slots++;
+        for (const m of report.moves.slice(before)) if (meaningfulKind(m.kind)) freq[m.kind] = (freq[m.kind] || 0) + 1;
+      }
+    } else {
+      // free decisions bounded per quarter
     if (!report._qInbox?.includes(cq)) { report._qInbox = report._qInbox || []; report._qInbox.push(cq); await doInbox(); }
     stateCell(await snap());
     if (!report._qStory?.includes(cq)) { report._qStory = report._qStory || []; report._qStory.push(cq); await doStory(); }
@@ -350,22 +382,7 @@ const STOP = opt.replayPrefix ? JSON.parse(fs.readFileSync(path.resolve(opt.repl
         { cat: "election", fn: doElection, prio: 1 },
         { cat: "office:fundraise", fn: doFund, prio: 0 }
       ];
-      if (CASE.arm === "exploration") {
-        // prefer least-used/unseen real action among capable moves; execute first that yields a move
-        let order = cands.slice().sort((a, b) => ((freshCell(a.cat, s) ? 1000 : 0) - moveFreq(a.cat) * 10 + a.prio) - ((freshCell(b.cat, s) ? 1000 : 0) - moveFreq(b.cat) * 10 + b.prio));
-        let progressed = false;
-        for (const c of order) {
-          const b4 = report.moves.length; await c.fn();
-          if (report.moves.length > b4) { progressed = true; break; }
-        }
-        if (!progressed) {
-          // try campaign variants / network variants by cycling preferences
-          const cprefs = ["campaign:field", "campaign:appear", "campaign:outreach", "campaign:debate", "campaign:ad", "campaign:endorse", "campaign:fund"];
-          for (const cp of cprefs) { const b4 = report.moves.length; await doCampaign(cp); if (report.moves.length > b4) { progressed = true; break; } }
-          if (!progressed) { for (const np of ["network:visit", "network:call-round", "network:mentor-meet", "network:mentor-ask"]) { const b4 = report.moves.length; await doNetwork(np); if (report.moves.length > b4) { progressed = true; break; } } }
-        }
-        if (!progressed) break;
-      } else {
+      if (CASE.arm === "exploration") { break; } else {
         // fixed baseline order: attempt each policy type once per quarter, in frozen order, until the 4-slot budget is used
         const seq = [doDraft, () => doCampaign("campaign:fund"), () => doNetwork("network:call-round"), doElection, doFund];
         for (let si = 0; si < seq.length; si++) { if (tried.has(si)) continue; tried.add(si); const b4 = report.moves.length; await seq[si](); if (report.moves.length > b4) break; }
@@ -374,8 +391,8 @@ const STOP = opt.replayPrefix ? JSON.parse(fs.readFileSync(path.resolve(opt.repl
       slots++; for (const m of report.moves.slice(before)) freq[m.kind] = (freq[m.kind] || 0) + 1;
       if (STOP && report.moves.length >= STOP.replayPrefix.nMoves) break;
     }
-    for (const m of report.moves.slice().reverse()) { if (m.q === cq) { freq[m.kind] = freq[m.kind] || 0; break; } }
-    if (STOP && report.moves.length >= STOP.replayPrefix.nMoves) break;
+
+    }    if (STOP && report.moves.length >= STOP.replayPrefix.nMoves) break;
     const stNow = await snap();
     if (stNow.q >= BUDGET.quarters) break;
     const prevQ = cq; await advance();

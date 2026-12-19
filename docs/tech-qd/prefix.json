@@ -1,69 +1,32 @@
 {
   "replayPrefix": {
-    "targetCell": "act|inbox:ask:yes|office=0:State Representative|camp=seat/prim/in",
-    "nMoves": 8,
+    "targetCell": "act|bill:analyze|office=0:State Representative|camp=none",
+    "nMoves": 2,
     "moves": [
       {
         "q": 0,
-        "kind": "nav:Office",
-        "sel": ".rail nav button:has-text(\"Office\")"
+        "kind": "nav:Drafting",
+        "sel": ".rail nav button:has-text(\"Drafting\")"
       },
       {
         "q": 0,
-        "kind": "nav:Office",
-        "sel": ".rail nav button:has-text(\"Office\")"
-      },
-      {
-        "q": 0,
-        "kind": "nav:Office",
-        "sel": ".rail nav button:has-text(\"Office\")"
-      },
-      {
-        "q": 0,
-        "kind": "nav:Office",
-        "sel": ".rail nav button:has-text(\"Office\")"
-      },
-      {
-        "q": 0,
-        "kind": "nav:Office",
-        "sel": ".rail nav button:has-text(\"Office\")"
-      },
-      {
-        "q": 0,
-        "kind": "advance",
-        "sel": "button[onclick=\"nq(1)\"]"
-      },
-      {
-        "q": 1,
-        "kind": "nav:Office",
-        "sel": ".rail nav button:has-text(\"Office\")"
-      },
-      {
-        "q": 1,
-        "kind": "inbox:ask:yes",
-        "sel": "button[onclick=\"inboxAct(1,'yes')\"]"
+        "kind": "bill:analyze",
+        "sel": "button:has-text(\"Analyze bill\")"
       }
     ],
     "expect": {
       "state": {
-        "q": 1,
+        "q": 0,
         "off": 0,
         "office": "State Representative",
         "run": "seat",
-        "camp": {
-          "k": "seat",
-          "yr": 2028,
-          "ph": "prim",
-          "fl": 0,
-          "inRace": true,
-          "myInRace": true
-        },
+        "camp": null,
         "registered": false,
         "mismatch": false,
         "laws": 0,
         "cash": 0
       },
-      "cells": 9
+      "cells": 5
     }
   }
 }
