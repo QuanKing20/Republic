@@ -1,0 +1,2939 @@
+{
+  "schema": "republic-tech-qd-run/1",
+  "mission": "TECH-QD",
+  "dispatch": "TECH-1219-v1",
+  "case": {
+    "id": "oh-d-base-d1",
+    "panel": "discovery",
+    "arm": "baseline",
+    "seed": 7351,
+    "state": "OH",
+    "party": "D",
+    "start": "office",
+    "district": "safe",
+    "age": 40,
+    "background": "teacher",
+    "priorities": [
+      "edu",
+      "hlt"
+    ],
+    "quarter_budget": 12,
+    "route": [
+      "ss",
+      "gov",
+      "uss",
+      "pres"
+    ]
+  },
+  "arm": "baseline",
+  "frozenPanelSha256": "cff3cfd5caf72098962a021662febfe1c5239a6b9587ce783224e648c29f91dc",
+  "artifact": {
+    "path": "C:/Users/dquan/AppData/Local/Temp/ch81-art/run/Republic-CH76-Qualified-Combined-1219/Game/index.html",
+    "indexSha256": "d4ddbc53f37f11ef0afe5c4c3b976aeda0be20bf9c6292f65ece4d39433ccb69",
+    "pr": 368,
+    "fallbackLabeled": true
+  },
+  "setup": "actual character wizard clicks and typing only",
+  "startedAt": "2026-12-19T18:07:42.447Z",
+  "finishedAt": "2026-12-19T18:08:25.554Z",
+  "moves": [
+    {
+      "q": 0,
+      "kind": "nav:Office",
+      "sel": ".rail nav button:has-text(\"Office\")"
+    },
+    {
+      "q": 0,
+      "kind": "nav:Drafting",
+      "sel": ".rail nav button:has-text(\"Drafting\")"
+    },
+    {
+      "q": 0,
+      "kind": "bill:analyze",
+      "sel": "button:has-text(\"Analyze bill\")",
+      "title": "Roads and Bridges Act"
+    },
+    {
+      "q": 0,
+      "kind": "bill:review",
+      "sel": "button:has-text(\"Review for introduction\")",
+      "title": "Roads and Bridges Act"
+    },
+    {
+      "q": 0,
+      "kind": "bill:file",
+      "sel": "button:has-text(\"File this bill\")",
+      "title": "Roads and Bridges Act"
+    },
+    {
+      "q": 0,
+      "kind": "nav:People",
+      "sel": ".rail nav button:has-text(\"People\")"
+    },
+    {
+      "q": 0,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "q": 0,
+      "kind": "election:select-pres",
+      "sel": "button[onclick=\"cdSel('pres')\"]"
+    },
+    {
+      "q": 0,
+      "kind": "election:review-pres",
+      "sel": "button[onclick=\"cdAsk('pres')\"]"
+    },
+    {
+      "q": 0,
+      "kind": "election:file-pres",
+      "sel": "button[onclick=\"cdFile('pres')\"]",
+      "target": "pres"
+    },
+    {
+      "q": 0,
+      "kind": "nav:Office",
+      "sel": ".rail nav button:has-text(\"Office\")"
+    },
+    {
+      "q": 0,
+      "kind": "advance",
+      "sel": "button[onclick=\"nq(1)\"]"
+    },
+    {
+      "q": 1,
+      "kind": "nav:Office",
+      "sel": ".rail nav button:has-text(\"Office\")"
+    },
+    {
+      "q": 1,
+      "kind": "inbox:sto:talk",
+      "sel": "button[onclick=\"inboxAct(4,'talk')\"]",
+      "itemKind": "sto",
+      "title": "Frances Zimmer is whipping against “Roads and Bridges Act”",
+      "oid": "talk",
+      "label": "Talk to Marisol Patel"
+    }
+  ],
+  "decisions": [
+    {
+      "q": 0,
+      "kind": "bill",
+      "action": "file",
+      "title": "Roads and Bridges Act"
+    },
+    {
+      "q": 0,
+      "kind": "election",
+      "action": "file",
+      "k": "pres",
+      "registered": true,
+      "mismatch": false
+    },
+    {
+      "q": 1,
+      "kind": "advance"
+    },
+    {
+      "q": 1,
+      "kind": "sto",
+      "oid": "talk",
+      "title": "Frances Zimmer is whipping against “Roads and Bridges Act”",
+      "choice": "Talk to Marisol Patel"
+    }
+  ],
+  "prefixMoves": [
+    {
+      "n": 1,
+      "q": 0,
+      "kind": "nav:Office",
+      "sel": ".rail nav button:has-text(\"Office\")"
+    },
+    {
+      "n": 2,
+      "q": 0,
+      "kind": "nav:Drafting",
+      "sel": ".rail nav button:has-text(\"Drafting\")"
+    },
+    {
+      "n": 3,
+      "q": 0,
+      "kind": "bill:analyze",
+      "sel": "button:has-text(\"Analyze bill\")",
+      "title": "Roads and Bridges Act"
+    },
+    {
+      "n": 4,
+      "q": 0,
+      "kind": "bill:review",
+      "sel": "button:has-text(\"Review for introduction\")",
+      "title": "Roads and Bridges Act"
+    },
+    {
+      "n": 5,
+      "q": 0,
+      "kind": "bill:file",
+      "sel": "button:has-text(\"File this bill\")",
+      "title": "Roads and Bridges Act"
+    },
+    {
+      "n": 6,
+      "q": 0,
+      "kind": "nav:People",
+      "sel": ".rail nav button:has-text(\"People\")"
+    },
+    {
+      "n": 7,
+      "q": 0,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "n": 8,
+      "q": 0,
+      "kind": "election:select-pres",
+      "sel": "button[onclick=\"cdSel('pres')\"]"
+    },
+    {
+      "n": 9,
+      "q": 0,
+      "kind": "election:review-pres",
+      "sel": "button[onclick=\"cdAsk('pres')\"]"
+    },
+    {
+      "n": 10,
+      "q": 0,
+      "kind": "election:file-pres",
+      "sel": "button[onclick=\"cdFile('pres')\"]",
+      "target": "pres"
+    },
+    {
+      "n": 11,
+      "q": 0,
+      "kind": "nav:Office",
+      "sel": ".rail nav button:has-text(\"Office\")"
+    },
+    {
+      "n": 12,
+      "q": 0,
+      "kind": "advance",
+      "sel": "button[onclick=\"nq(1)\"]"
+    },
+    {
+      "n": 13,
+      "q": 1,
+      "kind": "nav:Office",
+      "sel": ".rail nav button:has-text(\"Office\")"
+    },
+    {
+      "n": 14,
+      "q": 1,
+      "kind": "inbox:sto:talk",
+      "sel": "button[onclick=\"inboxAct(4,'talk')\"]",
+      "itemKind": "sto",
+      "title": "Frances Zimmer is whipping against “Roads and Bridges Act”",
+      "oid": "talk",
+      "label": "Talk to Marisol Patel"
+    }
+  ],
+  "stateCells": [
+    "state|office=0:State Representative|camp=none|intent=aligned",
+    "state|office=0:State Representative|camp=pres/prim/in|intent=registered"
+  ],
+  "actionCells": [
+    "act|nav:Office|office=0:State Representative|camp=none",
+    "act|nav:Drafting|office=0:State Representative|camp=none",
+    "act|bill:analyze|office=0:State Representative|camp=none",
+    "act|bill:review|office=0:State Representative|camp=none",
+    "act|bill:file|office=0:State Representative|camp=none",
+    "act|nav:People|office=0:State Representative|camp=none",
+    "act|nav:Elections|office=0:State Representative|camp=none",
+    "act|election:select-pres|office=0:State Representative|camp=none",
+    "act|election:review-pres|office=0:State Representative|camp=none",
+    "act|election:file-pres|office=0:State Representative|camp=pres/prim/in",
+    "act|nav:Office|office=0:State Representative|camp=pres/prim/in",
+    "act|advance|office=0:State Representative|camp=pres/prim/in",
+    "act|inbox:sto:talk|office=0:State Representative|camp=pres/prim/in"
+  ],
+  "eventCells": [],
+  "cells": [
+    "state|office=0:State Representative|camp=none|intent=aligned",
+    "state|office=0:State Representative|camp=pres/prim/in|intent=registered",
+    "act|nav:Office|office=0:State Representative|camp=none",
+    "act|nav:Drafting|office=0:State Representative|camp=none",
+    "act|bill:analyze|office=0:State Representative|camp=none",
+    "act|bill:review|office=0:State Representative|camp=none",
+    "act|bill:file|office=0:State Representative|camp=none",
+    "act|nav:People|office=0:State Representative|camp=none",
+    "act|nav:Elections|office=0:State Representative|camp=none",
+    "act|election:select-pres|office=0:State Representative|camp=none",
+    "act|election:review-pres|office=0:State Representative|camp=none",
+    "act|election:file-pres|office=0:State Representative|camp=pres/prim/in",
+    "act|nav:Office|office=0:State Representative|camp=pres/prim/in",
+    "act|advance|office=0:State Representative|camp=pres/prim/in",
+    "act|inbox:sto:talk|office=0:State Representative|camp=pres/prim/in"
+  ],
+  "cellsPending": [
+    {
+      "key": "state|office=0:State Representative|camp=none|intent=aligned",
+      "move": 0
+    },
+    {
+      "key": "act|nav:Office|office=0:State Representative|camp=none",
+      "move": 1
+    },
+    {
+      "key": "act|nav:Drafting|office=0:State Representative|camp=none",
+      "move": 2
+    },
+    {
+      "key": "act|bill:analyze|office=0:State Representative|camp=none",
+      "move": 3
+    },
+    {
+      "key": "act|bill:review|office=0:State Representative|camp=none",
+      "move": 4
+    },
+    {
+      "key": "act|bill:file|office=0:State Representative|camp=none",
+      "move": 5
+    },
+    {
+      "key": "act|nav:People|office=0:State Representative|camp=none",
+      "move": 6
+    },
+    {
+      "key": "act|nav:Elections|office=0:State Representative|camp=none",
+      "move": 7
+    },
+    {
+      "key": "act|election:select-pres|office=0:State Representative|camp=none",
+      "move": 8
+    },
+    {
+      "key": "act|election:review-pres|office=0:State Representative|camp=none",
+      "move": 9
+    },
+    {
+      "key": "act|election:file-pres|office=0:State Representative|camp=pres/prim/in",
+      "move": 10
+    },
+    {
+      "key": "state|office=0:State Representative|camp=pres/prim/in|intent=registered",
+      "move": 10
+    },
+    {
+      "key": "act|nav:Office|office=0:State Representative|camp=pres/prim/in",
+      "move": 11
+    },
+    {
+      "key": "act|advance|office=0:State Representative|camp=pres/prim/in",
+      "move": 12
+    },
+    {
+      "key": "act|inbox:sto:talk|office=0:State Representative|camp=pres/prim/in",
+      "move": 14
+    }
+  ],
+  "saveLoad": [],
+  "failures": [
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    },
+    {
+      "q": null,
+      "label": "advance",
+      "why": "nq(1) absent"
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "elections": [],
+  "milestones": {
+    "wizardStart": {
+      "q": 0,
+      "seed": 7351
+    },
+    "firstFiledBill": {
+      "q": 0,
+      "title": "Roads and Bridges Act"
+    },
+    "firstFiling": {
+      "q": 0,
+      "k": "pres",
+      "intent": "pres",
+      "camp": {
+        "k": "pres",
+        "yr": 2028,
+        "ph": "prim",
+        "fl": 1,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": true,
+      "mismatch": false
+    }
+  },
+  "replayPrefix": {
+    "targetCell": "act|bill:analyze|office=0:State Representative|camp=none",
+    "nMoves": 3,
+    "moves": [
+      {
+        "q": 0,
+        "kind": "nav:Office",
+        "sel": ".rail nav button:has-text(\"Office\")"
+      },
+      {
+        "q": 0,
+        "kind": "nav:Drafting",
+        "sel": ".rail nav button:has-text(\"Drafting\")"
+      },
+      {
+        "q": 0,
+        "kind": "bill:analyze",
+        "sel": "button:has-text(\"Analyze bill\")"
+      }
+    ]
+  },
+  "status": "completed",
+  "final": {
+    "q": 1,
+    "off": 0,
+    "office": "State Representative",
+    "state": "OH",
+    "party": "D",
+    "cash": 0,
+    "laws": 0,
+    "lawTitles": [],
+    "camp": {
+      "k": "pres",
+      "yr": 2028,
+      "ph": "prim",
+      "fl": 1,
+      "inRace": true,
+      "myInRace": true
+    },
+    "run": "pres",
+    "registered": true,
+    "mismatch": false,
+    "standing": {
+      "laws": 0,
+      "ally": 0,
+      "par": 0,
+      "fame": 8.35,
+      "hi": 0,
+      "yrs": 0.25
+    },
+    "cells": 15,
+    "moves": 14
+  },
+  "browserMs": 43108,
+  "initial": {
+    "q": 0,
+    "state": "OH",
+    "party": "D",
+    "office": "State Representative",
+    "off": 0,
+    "seed": 7351
+  },
+  "_seen": {},
+  "_qInbox": [
+    0,
+    1
+  ],
+  "_qStory": [
+    0,
+    1
+  ],
+  "_shots": [
+    1
+  ]
+}

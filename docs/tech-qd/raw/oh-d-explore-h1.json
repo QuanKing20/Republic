@@ -1,0 +1,3259 @@
+{
+  "schema": "republic-tech-qd-run/2",
+  "policyVersion": 2,
+  "mission": "TECH-QD",
+  "dispatch": "TECH-1219-v1",
+  "case": {
+    "id": "oh-d-explore-h1",
+    "panel": "holdout",
+    "arm": "exploration",
+    "seed": 7355,
+    "state": "OH",
+    "party": "D",
+    "start": "office",
+    "district": "safe",
+    "age": 40,
+    "background": "teacher",
+    "priorities": [
+      "edu",
+      "hlt"
+    ],
+    "quarter_budget": 12,
+    "route": [
+      "ss",
+      "gov",
+      "uss",
+      "pres"
+    ]
+  },
+  "arm": "exploration",
+  "frozenPanelSha256": "48bbdeac9f3d8cf595e9056c468d17b974d6cb444618274f7564637941964ffa",
+  "artifact": {
+    "path": "C:/Users/dquan/AppData/Local/Temp/ch81-art/run/Republic-CH76-Qualified-Combined-1219/Game/index.html",
+    "indexSha256": "d4ddbc53f37f11ef0afe5c4c3b976aeda0be20bf9c6292f65ece4d39433ccb69",
+    "pr": 368,
+    "fallbackLabeled": true
+  },
+  "setup": "actual character wizard clicks and typing only",
+  "startedAt": "2026-12-19T19:02:56.133Z",
+  "finishedAt": "2026-12-19T19:03:33.038Z",
+  "moves": [
+    {
+      "q": 0,
+      "kind": "nav:Drafting",
+      "sel": ".rail nav button:has-text(\"Drafting\")"
+    },
+    {
+      "q": 0,
+      "kind": "tool:select",
+      "sel": "select[aria-label=\"Chamber for introduction\"]",
+      "value": "SH"
+    },
+    {
+      "q": 0,
+      "kind": "tool:fill",
+      "sel": "#ttl",
+      "value": "Permit Reform Act"
+    },
+    {
+      "q": 0,
+      "kind": "tool:fill",
+      "sel": "#tx",
+      "value": "Loosen business regulation by 1 point."
+    },
+    {
+      "q": 0,
+      "kind": "bill:analyze",
+      "sel": "button:has-text(\"Analyze bill\")",
+      "title": "Permit Reform Act"
+    },
+    {
+      "q": 0,
+      "kind": "bill:review",
+      "sel": "button:has-text(\"Review for introduction\")",
+      "title": "Permit Reform Act"
+    },
+    {
+      "q": 0,
+      "kind": "bill:file",
+      "sel": "button:has-text(\"File this bill\")",
+      "title": "Permit Reform Act"
+    },
+    {
+      "q": 0,
+      "kind": "nav:People",
+      "sel": ".rail nav button:has-text(\"People\")"
+    },
+    {
+      "q": 0,
+      "kind": "network:mentor-ask",
+      "sel": "button[onclick^=\"mtAsk(\"]",
+      "label": "ask mentor"
+    },
+    {
+      "q": 0,
+      "kind": "nav:Office",
+      "sel": ".rail nav button:has-text(\"Office\")"
+    },
+    {
+      "q": 0,
+      "kind": "nav:Drafting",
+      "sel": ".rail nav button:has-text(\"Drafting\")"
+    },
+    {
+      "q": 0,
+      "kind": "tool:select",
+      "sel": "select[aria-label=\"Chamber for introduction\"]",
+      "value": "SH"
+    },
+    {
+      "q": 0,
+      "kind": "tool:fill",
+      "sel": "#ttl",
+      "value": "Sales Tax Relief Act"
+    },
+    {
+      "q": 0,
+      "kind": "tool:fill",
+      "sel": "#tx",
+      "value": "Cut sales tax by 0.3 points."
+    },
+    {
+      "q": 0,
+      "kind": "bill:analyze",
+      "sel": "button:has-text(\"Analyze bill\")",
+      "title": "Sales Tax Relief Act"
+    },
+    {
+      "q": 0,
+      "kind": "bill:review",
+      "sel": "button:has-text(\"Review for introduction\")",
+      "title": "Sales Tax Relief Act"
+    },
+    {
+      "q": 0,
+      "kind": "bill:file",
+      "sel": "button:has-text(\"File this bill\")",
+      "title": "Sales Tax Relief Act"
+    },
+    {
+      "q": 0,
+      "kind": "nav:People",
+      "sel": ".rail nav button:has-text(\"People\")"
+    },
+    {
+      "q": 0,
+      "kind": "advance",
+      "sel": "button[onclick=\"nq(1)\"]"
+    },
+    {
+      "q": 1,
+      "kind": "nav:Office",
+      "sel": ".rail nav button:has-text(\"Office\")"
+    },
+    {
+      "q": 1,
+      "kind": "inbox:hear:go",
+      "sel": "button[onclick=\"inboxAct(1,'go')\"]",
+      "itemKind": "hear",
+      "title": "Hearing on your Permit Reform Act",
+      "oid": "go",
+      "label": "Choose witnesses"
+    },
+    {
+      "q": 1,
+      "kind": "nav:Stories",
+      "sel": ".rail nav button:has-text(\"Stories\")"
+    },
+    {
+      "q": 1,
+      "kind": "story:1:call",
+      "sel": "button[onclick=\"sxDo(1,'call')\"]",
+      "label": "Call Maya Shaw about the case1 SLOT"
+    },
+    {
+      "q": 1,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "q": 1,
+      "kind": "campaign:debate",
+      "sel": "#campaign button[onclick^=\"prepDebate(\"]",
+      "label": "debate prep"
+    },
+    {
+      "q": 1,
+      "kind": "campaign:outreach",
+      "sel": "#campaign button[onclick^=\"outreach(\"]",
+      "label": "town hall"
+    },
+    {
+      "q": 1,
+      "kind": "campaign:appear",
+      "sel": "#campaign button[onclick^=\"appear(\"]",
+      "label": "appearance"
+    },
+    {
+      "q": 1,
+      "kind": "advance",
+      "sel": "button[onclick=\"nq(1)\"]"
+    },
+    {
+      "q": 2,
+      "kind": "nav:Office",
+      "sel": ".rail nav button:has-text(\"Office\")"
+    },
+    {
+      "q": 2,
+      "kind": "inbox:ask:yes",
+      "sel": "button[onclick=\"inboxAct(3,'yes')\"]",
+      "itemKind": "ask",
+      "title": "Omar Dietrich asks you to back “Jobs Competitiveness Act”",
+      "oid": "yes",
+      "label": "Promise your vote"
+    },
+    {
+      "q": 2,
+      "kind": "inbox:grp:pledge",
+      "sel": "button[onclick=\"inboxAct(4,'pledge')\"]",
+      "itemKind": "grp",
+      "title": "The Chamber of Commerce’s position on “Permit Reform Act”",
+      "oid": "pledge",
+      "label": "Pledge to support it"
+    },
+    {
+      "q": 2,
+      "kind": "nav:Stories",
+      "sel": ".rail nav button:has-text(\"Stories\")"
+    },
+    {
+      "q": 2,
+      "kind": "story:3:meet",
+      "sel": "button[onclick=\"sxDo(3,'meet')\"]",
+      "label": "Talk to Dana Ulrich off the record1 SLOT"
+    },
+    {
+      "q": 2,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "q": 2,
+      "kind": "campaign:fund",
+      "sel": "#campaign button[onclick=\"fund()\"]",
+      "label": "raise money"
+    },
+    {
+      "q": 2,
+      "kind": "campaign:field",
+      "sel": "#campaign button[onclick^=\"fieldBuy(\"]",
+      "label": "field organization"
+    },
+    {
+      "q": 2,
+      "kind": "campaign:ad",
+      "sel": "#campaign button[onclick^=\"adBuy(\"]",
+      "label": "ad buy"
+    },
+    {
+      "q": 2,
+      "kind": "nav:People",
+      "sel": ".rail nav button:has-text(\"People\")"
+    },
+    {
+      "q": 2,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "q": 2,
+      "kind": "campaign:debate",
+      "sel": "#campaign button[onclick^=\"prepDebate(\"]",
+      "label": "debate prep"
+    },
+    {
+      "q": 2,
+      "kind": "advance",
+      "sel": "button[onclick=\"nq(1)\"]"
+    },
+    {
+      "q": 3,
+      "kind": "nav:Office",
+      "sel": ".rail nav button:has-text(\"Office\")"
+    },
+    {
+      "q": 3,
+      "kind": "inbox:vote:y",
+      "sel": "button[onclick=\"inboxAct(11,'y')\"]",
+      "itemKind": "vote",
+      "title": "Close vote next quarter: Jobs Competitiveness Act",
+      "oid": "y",
+      "label": "Vote Yea"
+    },
+    {
+      "q": 3,
+      "kind": "inbox:sto:go",
+      "sel": "button[onclick=\"inboxAct(15,'go')\"]",
+      "itemKind": "sto",
+      "title": "Your platform is slipping on education and healthcare",
+      "oid": "go",
+      "label": "Draft a bill"
+    },
+    {
+      "q": 3,
+      "kind": "nav:Stories",
+      "sel": ".rail nav button:has-text(\"Stories\")"
+    },
+    {
+      "q": 3,
+      "kind": "story:3:hear",
+      "sel": "button[onclick=\"sxDo(3,'hear')\"]",
+      "label": "Demand a hearing and subpoena the invoices1 SLOT"
+    },
+    {
+      "q": 3,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "q": 3,
+      "kind": "nav:People",
+      "sel": ".rail nav button:has-text(\"People\")"
+    },
+    {
+      "q": 3,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "q": 3,
+      "kind": "campaign:outreach",
+      "sel": "#campaign button[onclick^=\"outreach(\"]",
+      "label": "town hall"
+    },
+    {
+      "q": 3,
+      "kind": "campaign:appear",
+      "sel": "#campaign button[onclick^=\"appear(\"]",
+      "label": "appearance"
+    },
+    {
+      "q": 3,
+      "kind": "campaign:fund",
+      "sel": "#campaign button[onclick=\"fund()\"]",
+      "label": "raise money"
+    },
+    {
+      "q": 3,
+      "kind": "advance",
+      "sel": "button[onclick=\"nq(1)\"]"
+    },
+    {
+      "q": 4,
+      "kind": "nav:Office",
+      "sel": ".rail nav button:has-text(\"Office\")"
+    },
+    {
+      "q": 4,
+      "kind": "inbox:floor:go",
+      "sel": "button[onclick=\"inboxAct(18,'go')\"]",
+      "itemKind": "floor",
+      "title": "Floor vote next quarter: Sales Tax Relief Act",
+      "oid": "go",
+      "label": "Whip the vote"
+    },
+    {
+      "q": 4,
+      "kind": "nav:Stories",
+      "sel": ".rail nav button:has-text(\"Stories\")"
+    },
+    {
+      "q": 4,
+      "kind": "story:3:call",
+      "sel": "button[onclick=\"sxDo(3,'call')\"]",
+      "label": "Call for the official to step aside"
+    },
+    {
+      "q": 4,
+      "kind": "save:open",
+      "sel": "rail:Save and load"
+    },
+    {
+      "q": 4,
+      "kind": "save:save",
+      "sel": "save:slot2"
+    },
+    {
+      "q": 4,
+      "kind": "advance",
+      "sel": "button[onclick=\"nq(1)\"]"
+    },
+    {
+      "q": 4,
+      "kind": "save:open",
+      "sel": "rail:Save and load:load"
+    },
+    {
+      "q": 4,
+      "kind": "save:load",
+      "sel": "save:load-slot2"
+    },
+    {
+      "q": 4,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "q": 4,
+      "kind": "nav:People",
+      "sel": ".rail nav button:has-text(\"People\")"
+    },
+    {
+      "q": 4,
+      "kind": "network:call-round",
+      "sel": "button[onclick=\"wrRound()\"]",
+      "label": "call round"
+    },
+    {
+      "q": 4,
+      "kind": "network:mentor-ask",
+      "sel": "button[onclick^=\"mtAsk(\"]",
+      "label": "ask mentor"
+    },
+    {
+      "q": 4,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "q": 4,
+      "kind": "campaign:field",
+      "sel": "#campaign button[onclick^=\"fieldBuy(\"]",
+      "label": "field organization"
+    },
+    {
+      "q": 4,
+      "kind": "nav:People",
+      "sel": ".rail nav button:has-text(\"People\")"
+    },
+    {
+      "q": 4,
+      "kind": "network:mentor-meet",
+      "sel": "button[onclick=\"mtMeet()\"]",
+      "label": "meet mentor"
+    },
+    {
+      "q": 4,
+      "kind": "advance",
+      "sel": "button[onclick=\"nq(1)\"]"
+    },
+    {
+      "q": 5,
+      "kind": "nav:Office",
+      "sel": ".rail nav button:has-text(\"Office\")"
+    },
+    {
+      "q": 5,
+      "kind": "inbox:con:pledge",
+      "sel": "button[onclick=\"inboxAct(13,'pledge')\"]",
+      "itemKind": "con",
+      "title": "Letter from Marcus Nakamura of Pinefield",
+      "oid": "pledge",
+      "label": "Pledge to act on housing"
+    },
+    {
+      "q": 5,
+      "kind": "inbox:ask:swap",
+      "sel": "button[onclick=\"inboxAct(21,'swap')\"]",
+      "itemKind": "ask",
+      "title": "Morgan Nakamura asks you to back “Family Support Act”",
+      "oid": "swap",
+      "label": "Agree if they back your bill"
+    },
+    {
+      "q": 5,
+      "kind": "nav:Stories",
+      "sel": ".rail nav button:has-text(\"Stories\")"
+    },
+    {
+      "q": 5,
+      "kind": "story:4:meet",
+      "sel": "button[onclick=\"sxDo(4,'meet')\"]",
+      "label": "Meet the CEO1 SLOT"
+    },
+    {
+      "q": 5,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "q": 5,
+      "kind": "nav:People",
+      "sel": ".rail nav button:has-text(\"People\")"
+    },
+    {
+      "q": 5,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "q": 5,
+      "kind": "campaign:ad",
+      "sel": "#campaign button[onclick^=\"adBuy(\"]",
+      "label": "ad buy"
+    },
+    {
+      "q": 5,
+      "kind": "nav:People",
+      "sel": ".rail nav button:has-text(\"People\")"
+    },
+    {
+      "q": 5,
+      "kind": "network:call-round",
+      "sel": "button[onclick=\"wrRound()\"]",
+      "label": "call round"
+    },
+    {
+      "q": 5,
+      "kind": "network:mentor-meet",
+      "sel": "button[onclick=\"mtMeet()\"]",
+      "label": "meet mentor"
+    },
+    {
+      "q": 5,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "q": 5,
+      "kind": "campaign:debate",
+      "sel": "#campaign button[onclick^=\"prepDebate(\"]",
+      "label": "debate prep"
+    },
+    {
+      "q": 5,
+      "kind": "advance",
+      "sel": "button[onclick=\"nq(1)\"]"
+    },
+    {
+      "q": 6,
+      "kind": "nav:Office",
+      "sel": ".rail nav button:has-text(\"Office\")"
+    },
+    {
+      "q": 6,
+      "kind": "inbox:camp:ad",
+      "sel": "button[onclick=\"inboxAct(28,'ad')\"]",
+      "itemKind": "camp",
+      "title": "Attack ad: “Where is Jordan?”",
+      "oid": "ad",
+      "label": "Answer with an ad buy"
+    },
+    {
+      "q": 6,
+      "kind": "inbox:camp:ok",
+      "sel": "button[onclick=\"inboxAct(27,'ok')\"]",
+      "itemKind": "camp",
+      "title": "You won the debate",
+      "oid": "ok",
+      "label": "Noted"
+    },
+    {
+      "q": 6,
+      "kind": "nav:Stories",
+      "sel": ".rail nav button:has-text(\"Stories\")"
+    },
+    {
+      "q": 6,
+      "kind": "story:5:call",
+      "sel": "button[onclick=\"sxDo(5,'call')\"]",
+      "label": "Call the agency about the case1 SLOT"
+    },
+    {
+      "q": 6,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "q": 6,
+      "kind": "nav:People",
+      "sel": ".rail nav button:has-text(\"People\")"
+    },
+    {
+      "q": 6,
+      "kind": "network:visit",
+      "sel": "button[onclick^=\"wrReach(\"]",
+      "label": "visit"
+    },
+    {
+      "q": 6,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "q": 6,
+      "kind": "campaign:outreach",
+      "sel": "#campaign button[onclick^=\"outreach(\"]",
+      "label": "town hall"
+    },
+    {
+      "q": 6,
+      "kind": "campaign:appear",
+      "sel": "#campaign button[onclick^=\"appear(\"]",
+      "label": "appearance"
+    },
+    {
+      "q": 6,
+      "kind": "advance",
+      "sel": "button[onclick=\"nq(1)\"]"
+    },
+    {
+      "q": 7,
+      "kind": "nav:Office",
+      "sel": ".rail nav button:has-text(\"Office\")"
+    },
+    {
+      "q": 7,
+      "kind": "inbox:vote:n",
+      "sel": "button[onclick=\"inboxAct(29,'n')\"]",
+      "itemKind": "vote",
+      "title": "Close vote next quarter: Property Tax Relief Act",
+      "oid": "n",
+      "label": "Vote Nay"
+    },
+    {
+      "q": 7,
+      "kind": "inbox:sto:ok",
+      "sel": "button[onclick=\"inboxAct(31,'ok')\"]",
+      "itemKind": "sto",
+      "title": "Your platform is slipping on education and healthcare",
+      "oid": "ok",
+      "label": "Noted"
+    },
+    {
+      "q": 7,
+      "kind": "nav:Stories",
+      "sel": ".rail nav button:has-text(\"Stories\")"
+    },
+    {
+      "q": 7,
+      "kind": "story:5:staff",
+      "sel": "button[onclick=\"sxDo(5,'staff')\"]",
+      "label": "Put your own staff on the file$10K"
+    },
+    {
+      "q": 7,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "q": 7,
+      "kind": "nav:People",
+      "sel": ".rail nav button:has-text(\"People\")"
+    },
+    {
+      "q": 7,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "q": 7,
+      "kind": "campaign:fund",
+      "sel": "#campaign button[onclick=\"fund()\"]",
+      "label": "raise money"
+    },
+    {
+      "q": 7,
+      "kind": "nav:People",
+      "sel": ".rail nav button:has-text(\"People\")"
+    },
+    {
+      "q": 7,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "q": 7,
+      "kind": "campaign:field",
+      "sel": "#campaign button[onclick^=\"fieldBuy(\"]",
+      "label": "field organization"
+    },
+    {
+      "q": 7,
+      "kind": "campaign:ad",
+      "sel": "#campaign button[onclick^=\"adBuy(\"]",
+      "label": "ad buy"
+    },
+    {
+      "q": 7,
+      "kind": "nav:People",
+      "sel": ".rail nav button:has-text(\"People\")"
+    },
+    {
+      "q": 7,
+      "kind": "network:call-round",
+      "sel": "button[onclick=\"wrRound()\"]",
+      "label": "call round"
+    },
+    {
+      "q": 7,
+      "kind": "advance",
+      "sel": "button[onclick=\"nq(1)\"]"
+    },
+    {
+      "q": 8,
+      "kind": "nav:Office",
+      "sel": ".rail nav button:has-text(\"Office\")"
+    },
+    {
+      "q": 8,
+      "kind": "inbox:con:help",
+      "sel": "button[onclick=\"inboxAct(24,'help')\"]",
+      "itemKind": "con",
+      "title": "Letter from Dwight Sandoval of Fairville",
+      "oid": "help",
+      "label": "Have your office take their case"
+    },
+    {
+      "q": 8,
+      "kind": "inbox:ask:no",
+      "sel": "button[onclick=\"inboxAct(30,'no')\"]",
+      "itemKind": "ask",
+      "title": "Marisol Kowalski asks you to back “Minimum Wage Act”",
+      "oid": "no",
+      "label": "Decline"
+    },
+    {
+      "q": 8,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "q": 8,
+      "kind": "nav:People",
+      "sel": ".rail nav button:has-text(\"People\")"
+    },
+    {
+      "q": 8,
+      "kind": "network:mentor-meet",
+      "sel": "button[onclick=\"mtMeet()\"]",
+      "label": "meet mentor"
+    },
+    {
+      "q": 8,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "q": 8,
+      "kind": "campaign:debate",
+      "sel": "#campaign button[onclick^=\"prepDebate(\"]",
+      "label": "debate prep"
+    },
+    {
+      "q": 8,
+      "kind": "campaign:outreach",
+      "sel": "#campaign button[onclick^=\"outreach(\"]",
+      "label": "town hall"
+    },
+    {
+      "q": 8,
+      "kind": "campaign:appear",
+      "sel": "#campaign button[onclick^=\"appear(\"]",
+      "label": "appearance"
+    },
+    {
+      "q": 8,
+      "kind": "advance",
+      "sel": "button[onclick=\"nq(1)\"]"
+    },
+    {
+      "q": 9,
+      "kind": "nav:Office",
+      "sel": ".rail nav button:has-text(\"Office\")"
+    },
+    {
+      "q": 9,
+      "kind": "inbox:ask:swap",
+      "sel": "button[onclick=\"inboxAct(32,'swap')\"]",
+      "itemKind": "ask",
+      "title": "Mateo Lombardi asks you to back “Wage Uniformity Act”",
+      "oid": "swap",
+      "label": "Agree if they back your bill"
+    },
+    {
+      "q": 9,
+      "kind": "inbox:grp:hear",
+      "sel": "button[onclick=\"inboxAct(34,'hear')\"]",
+      "itemKind": "grp",
+      "title": "The Chamber of Commerce’s position on “Family Support Act”",
+      "oid": "hear",
+      "label": "Hear them out, no promise"
+    },
+    {
+      "q": 9,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "q": 9,
+      "kind": "nav:People",
+      "sel": ".rail nav button:has-text(\"People\")"
+    },
+    {
+      "q": 9,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "q": 9,
+      "kind": "campaign:fund",
+      "sel": "#campaign button[onclick=\"fund()\"]",
+      "label": "raise money"
+    },
+    {
+      "q": 9,
+      "kind": "nav:People",
+      "sel": ".rail nav button:has-text(\"People\")"
+    },
+    {
+      "q": 9,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "q": 9,
+      "kind": "campaign:field",
+      "sel": "#campaign button[onclick^=\"fieldBuy(\"]",
+      "label": "field organization"
+    },
+    {
+      "q": 9,
+      "kind": "campaign:ad",
+      "sel": "#campaign button[onclick^=\"adBuy(\"]",
+      "label": "ad buy"
+    },
+    {
+      "q": 9,
+      "kind": "nav:People",
+      "sel": ".rail nav button:has-text(\"People\")"
+    },
+    {
+      "q": 9,
+      "kind": "network:call-round",
+      "sel": "button[onclick=\"wrRound()\"]",
+      "label": "call round"
+    },
+    {
+      "q": 9,
+      "kind": "advance",
+      "sel": "button[onclick=\"nq(1)\"]"
+    },
+    {
+      "q": 10,
+      "kind": "nav:Office",
+      "sel": ".rail nav button:has-text(\"Office\")"
+    },
+    {
+      "q": 10,
+      "kind": "inbox:vote:p",
+      "sel": "button[onclick=\"inboxAct(36,'p')\"]",
+      "itemKind": "vote",
+      "title": "Close vote next quarter: Wage Uniformity Act",
+      "oid": "p",
+      "label": "Vote Present"
+    },
+    {
+      "q": 10,
+      "kind": "inbox:carry:c1542",
+      "sel": "button[onclick=\"inboxAct(37,'c1542')\"]",
+      "itemKind": "carry",
+      "title": "Your Permit Reform Act needs a carrier in the State Senate",
+      "oid": "c1542",
+      "label": "Sen. Imani Walker (committee)"
+    },
+    {
+      "q": 10,
+      "kind": "nav:Stories",
+      "sel": ".rail nav button:has-text(\"Stories\")"
+    },
+    {
+      "q": 10,
+      "kind": "story:8:call",
+      "sel": "button[onclick=\"sxDo(8,'call')\"]",
+      "label": "Call Andre Cole about the case1 SLOT"
+    },
+    {
+      "q": 10,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "q": 10,
+      "kind": "nav:People",
+      "sel": ".rail nav button:has-text(\"People\")"
+    },
+    {
+      "q": 10,
+      "kind": "network:visit",
+      "sel": "button[onclick^=\"wrReach(\"]",
+      "label": "visit"
+    },
+    {
+      "q": 10,
+      "kind": "network:visit",
+      "sel": "button[onclick^=\"wrReach(\"]",
+      "label": "visit"
+    },
+    {
+      "q": 10,
+      "kind": "network:mentor-meet",
+      "sel": "button[onclick=\"mtMeet()\"]",
+      "label": "meet mentor"
+    },
+    {
+      "q": 10,
+      "kind": "advance",
+      "sel": "button[onclick=\"nq(1)\"]"
+    },
+    {
+      "q": 11,
+      "kind": "nav:Office",
+      "sel": ".rail nav button:has-text(\"Office\")"
+    },
+    {
+      "q": 11,
+      "kind": "inbox:vote:auto",
+      "sel": "button[onclick=\"inboxAct(41,'auto')\"]",
+      "itemKind": "vote",
+      "title": "Close vote next quarter: Small Business Relief Act",
+      "oid": "auto",
+      "label": "Follow your instincts"
+    },
+    {
+      "q": 11,
+      "kind": "inbox:carry:c11",
+      "sel": "button[onclick=\"inboxAct(43,'c11')\"]",
+      "itemKind": "carry",
+      "title": "Your Sales Tax Relief Act needs a carrier in the State Senat",
+      "oid": "c11",
+      "label": "Sen. Boris Castillo (committee)"
+    },
+    {
+      "q": 11,
+      "kind": "nav:Stories",
+      "sel": ".rail nav button:has-text(\"Stories\")"
+    },
+    {
+      "q": 11,
+      "kind": "story:10:meet",
+      "sel": "button[onclick=\"sxDo(10,'meet')\"]",
+      "label": "Talk to Calvin Castillo off the record1 SLOT"
+    },
+    {
+      "q": 11,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "q": 11,
+      "kind": "nav:People",
+      "sel": ".rail nav button:has-text(\"People\")"
+    },
+    {
+      "q": 11,
+      "kind": "network:visit",
+      "sel": "button[onclick^=\"wrReach(\"]",
+      "label": "visit"
+    },
+    {
+      "q": 11,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "q": 11,
+      "kind": "campaign:debate",
+      "sel": "#campaign button[onclick^=\"prepDebate(\"]",
+      "label": "debate prep"
+    },
+    {
+      "q": 11,
+      "kind": "campaign:outreach",
+      "sel": "#campaign button[onclick^=\"outreach(\"]",
+      "label": "town hall"
+    },
+    {
+      "q": 11,
+      "kind": "advance",
+      "sel": "button[onclick=\"nq(1)\"]"
+    }
+  ],
+  "decisions": [
+    {
+      "q": 0,
+      "kind": "bill",
+      "action": "file",
+      "title": "Permit Reform Act"
+    },
+    {
+      "q": 0,
+      "kind": "network",
+      "action": "network:mentor-ask"
+    },
+    {
+      "q": 0,
+      "kind": "bill",
+      "action": "file",
+      "title": "Sales Tax Relief Act"
+    },
+    {
+      "q": 1,
+      "kind": "advance"
+    },
+    {
+      "q": 1,
+      "kind": "hear",
+      "oid": "go",
+      "title": "Hearing on your Permit Reform Act",
+      "choice": "Choose witnesses"
+    },
+    {
+      "q": 1,
+      "kind": "story",
+      "actionId": "1",
+      "choice": "Call Maya Shaw about the case1 SLOT"
+    },
+    {
+      "q": 1,
+      "kind": "campaign",
+      "action": "campaign:debate"
+    },
+    {
+      "q": 1,
+      "kind": "campaign",
+      "action": "campaign:outreach"
+    },
+    {
+      "q": 1,
+      "kind": "campaign",
+      "action": "campaign:appear"
+    },
+    {
+      "q": 2,
+      "kind": "advance"
+    },
+    {
+      "q": 2,
+      "kind": "ask",
+      "oid": "yes",
+      "title": "Omar Dietrich asks you to back “Jobs Competitiveness Act”",
+      "choice": "Promise your vote"
+    },
+    {
+      "q": 2,
+      "kind": "grp",
+      "oid": "pledge",
+      "title": "The Chamber of Commerce’s position on “Permit Reform Act”",
+      "choice": "Pledge to support it"
+    },
+    {
+      "q": 2,
+      "kind": "story",
+      "actionId": "3",
+      "choice": "Talk to Dana Ulrich off the record1 SLOT"
+    },
+    {
+      "q": 2,
+      "kind": "campaign",
+      "action": "campaign:fund"
+    },
+    {
+      "q": 2,
+      "kind": "campaign",
+      "action": "campaign:field"
+    },
+    {
+      "q": 2,
+      "kind": "campaign",
+      "action": "campaign:ad"
+    },
+    {
+      "q": 2,
+      "kind": "campaign",
+      "action": "campaign:debate"
+    },
+    {
+      "q": 3,
+      "kind": "advance"
+    },
+    {
+      "q": 3,
+      "kind": "vote",
+      "oid": "y",
+      "title": "Close vote next quarter: Jobs Competitiveness Act",
+      "choice": "Vote Yea"
+    },
+    {
+      "q": 3,
+      "kind": "sto",
+      "oid": "go",
+      "title": "Your platform is slipping on education and healthcare",
+      "choice": "Draft a bill"
+    },
+    {
+      "q": 3,
+      "kind": "story",
+      "actionId": "3",
+      "choice": "Demand a hearing and subpoena the invoices1 SLOT"
+    },
+    {
+      "q": 3,
+      "kind": "campaign",
+      "action": "campaign:outreach"
+    },
+    {
+      "q": 3,
+      "kind": "campaign",
+      "action": "campaign:appear"
+    },
+    {
+      "q": 3,
+      "kind": "campaign",
+      "action": "campaign:fund"
+    },
+    {
+      "q": 4,
+      "kind": "advance"
+    },
+    {
+      "q": 4,
+      "kind": "floor",
+      "oid": "go",
+      "title": "Floor vote next quarter: Sales Tax Relief Act",
+      "choice": "Whip the vote"
+    },
+    {
+      "q": 4,
+      "kind": "story",
+      "actionId": "3",
+      "choice": "Call for the official to step aside"
+    },
+    {
+      "q": 5,
+      "kind": "advance"
+    },
+    {
+      "q": 4,
+      "kind": "network",
+      "action": "network:call-round"
+    },
+    {
+      "q": 4,
+      "kind": "network",
+      "action": "network:mentor-ask"
+    },
+    {
+      "q": 4,
+      "kind": "campaign",
+      "action": "campaign:field"
+    },
+    {
+      "q": 4,
+      "kind": "network",
+      "action": "network:mentor-meet"
+    },
+    {
+      "q": 5,
+      "kind": "advance"
+    },
+    {
+      "q": 5,
+      "kind": "con",
+      "oid": "pledge",
+      "title": "Letter from Marcus Nakamura of Pinefield",
+      "choice": "Pledge to act on housing"
+    },
+    {
+      "q": 5,
+      "kind": "ask",
+      "oid": "swap",
+      "title": "Morgan Nakamura asks you to back “Family Support Act”",
+      "choice": "Agree if they back your bill"
+    },
+    {
+      "q": 5,
+      "kind": "story",
+      "actionId": "4",
+      "choice": "Meet the CEO1 SLOT"
+    },
+    {
+      "q": 5,
+      "kind": "campaign",
+      "action": "campaign:ad"
+    },
+    {
+      "q": 5,
+      "kind": "network",
+      "action": "network:call-round"
+    },
+    {
+      "q": 5,
+      "kind": "network",
+      "action": "network:mentor-meet"
+    },
+    {
+      "q": 5,
+      "kind": "campaign",
+      "action": "campaign:debate"
+    },
+    {
+      "q": 6,
+      "kind": "advance"
+    },
+    {
+      "q": 6,
+      "kind": "camp",
+      "oid": "ad",
+      "title": "Attack ad: “Where is Jordan?”",
+      "choice": "Answer with an ad buy"
+    },
+    {
+      "q": 6,
+      "kind": "camp",
+      "oid": "ok",
+      "title": "You won the debate",
+      "choice": "Noted"
+    },
+    {
+      "q": 6,
+      "kind": "story",
+      "actionId": "5",
+      "choice": "Call the agency about the case1 SLOT"
+    },
+    {
+      "q": 6,
+      "kind": "network",
+      "action": "network:visit"
+    },
+    {
+      "q": 6,
+      "kind": "campaign",
+      "action": "campaign:outreach"
+    },
+    {
+      "q": 6,
+      "kind": "campaign",
+      "action": "campaign:appear"
+    },
+    {
+      "q": 7,
+      "kind": "advance"
+    },
+    {
+      "q": 7,
+      "kind": "vote",
+      "oid": "n",
+      "title": "Close vote next quarter: Property Tax Relief Act",
+      "choice": "Vote Nay"
+    },
+    {
+      "q": 7,
+      "kind": "sto",
+      "oid": "ok",
+      "title": "Your platform is slipping on education and healthcare",
+      "choice": "Noted"
+    },
+    {
+      "q": 7,
+      "kind": "story",
+      "actionId": "5",
+      "choice": "Put your own staff on the file$10K"
+    },
+    {
+      "q": 7,
+      "kind": "campaign",
+      "action": "campaign:fund"
+    },
+    {
+      "q": 7,
+      "kind": "campaign",
+      "action": "campaign:field"
+    },
+    {
+      "q": 7,
+      "kind": "campaign",
+      "action": "campaign:ad"
+    },
+    {
+      "q": 7,
+      "kind": "network",
+      "action": "network:call-round"
+    },
+    {
+      "q": 8,
+      "kind": "advance"
+    },
+    {
+      "q": 8,
+      "kind": "con",
+      "oid": "help",
+      "title": "Letter from Dwight Sandoval of Fairville",
+      "choice": "Have your office take their case"
+    },
+    {
+      "q": 8,
+      "kind": "ask",
+      "oid": "no",
+      "title": "Marisol Kowalski asks you to back “Minimum Wage Act”",
+      "choice": "Decline"
+    },
+    {
+      "q": 8,
+      "kind": "network",
+      "action": "network:mentor-meet"
+    },
+    {
+      "q": 8,
+      "kind": "campaign",
+      "action": "campaign:debate"
+    },
+    {
+      "q": 8,
+      "kind": "campaign",
+      "action": "campaign:outreach"
+    },
+    {
+      "q": 8,
+      "kind": "campaign",
+      "action": "campaign:appear"
+    },
+    {
+      "q": 9,
+      "kind": "advance"
+    },
+    {
+      "q": 9,
+      "kind": "ask",
+      "oid": "swap",
+      "title": "Mateo Lombardi asks you to back “Wage Uniformity Act”",
+      "choice": "Agree if they back your bill"
+    },
+    {
+      "q": 9,
+      "kind": "grp",
+      "oid": "hear",
+      "title": "The Chamber of Commerce’s position on “Family Support Act”",
+      "choice": "Hear them out, no promise"
+    },
+    {
+      "q": 9,
+      "kind": "campaign",
+      "action": "campaign:fund"
+    },
+    {
+      "q": 9,
+      "kind": "campaign",
+      "action": "campaign:field"
+    },
+    {
+      "q": 9,
+      "kind": "campaign",
+      "action": "campaign:ad"
+    },
+    {
+      "q": 9,
+      "kind": "network",
+      "action": "network:call-round"
+    },
+    {
+      "q": 10,
+      "kind": "advance"
+    },
+    {
+      "q": 10,
+      "kind": "vote",
+      "oid": "p",
+      "title": "Close vote next quarter: Wage Uniformity Act",
+      "choice": "Vote Present"
+    },
+    {
+      "q": 10,
+      "kind": "carry",
+      "oid": "c1542",
+      "title": "Your Permit Reform Act needs a carrier in the State Senate",
+      "choice": "Sen. Imani Walker (committee)"
+    },
+    {
+      "q": 10,
+      "kind": "story",
+      "actionId": "8",
+      "choice": "Call Andre Cole about the case1 SLOT"
+    },
+    {
+      "q": 10,
+      "kind": "network",
+      "action": "network:visit"
+    },
+    {
+      "q": 10,
+      "kind": "network",
+      "action": "network:visit"
+    },
+    {
+      "q": 10,
+      "kind": "network",
+      "action": "network:mentor-meet"
+    },
+    {
+      "q": 11,
+      "kind": "advance"
+    },
+    {
+      "q": 11,
+      "kind": "vote",
+      "oid": "auto",
+      "title": "Close vote next quarter: Small Business Relief Act",
+      "choice": "Follow your instincts"
+    },
+    {
+      "q": 11,
+      "kind": "carry",
+      "oid": "c11",
+      "title": "Your Sales Tax Relief Act needs a carrier in the State Senate",
+      "choice": "Sen. Boris Castillo (committee)"
+    },
+    {
+      "q": 11,
+      "kind": "story",
+      "actionId": "10",
+      "choice": "Talk to Calvin Castillo off the record1 SLOT"
+    },
+    {
+      "q": 11,
+      "kind": "network",
+      "action": "network:visit"
+    },
+    {
+      "q": 11,
+      "kind": "campaign",
+      "action": "campaign:debate"
+    },
+    {
+      "q": 11,
+      "kind": "campaign",
+      "action": "campaign:outreach"
+    },
+    {
+      "q": 12,
+      "kind": "advance"
+    }
+  ],
+  "prefixMoves": [
+    {
+      "n": 1,
+      "q": 0,
+      "kind": "nav:Drafting",
+      "sel": ".rail nav button:has-text(\"Drafting\")"
+    },
+    {
+      "n": 2,
+      "q": 0,
+      "kind": "tool:select",
+      "sel": "select[aria-label=\"Chamber for introduction\"]",
+      "value": "SH"
+    },
+    {
+      "n": 3,
+      "q": 0,
+      "kind": "tool:fill",
+      "sel": "#ttl",
+      "value": "Permit Reform Act"
+    },
+    {
+      "n": 4,
+      "q": 0,
+      "kind": "tool:fill",
+      "sel": "#tx",
+      "value": "Loosen business regulation by 1 point."
+    },
+    {
+      "n": 5,
+      "q": 0,
+      "kind": "bill:analyze",
+      "sel": "button:has-text(\"Analyze bill\")",
+      "title": "Permit Reform Act"
+    },
+    {
+      "n": 6,
+      "q": 0,
+      "kind": "bill:review",
+      "sel": "button:has-text(\"Review for introduction\")",
+      "title": "Permit Reform Act"
+    },
+    {
+      "n": 7,
+      "q": 0,
+      "kind": "bill:file",
+      "sel": "button:has-text(\"File this bill\")",
+      "title": "Permit Reform Act"
+    },
+    {
+      "n": 8,
+      "q": 0,
+      "kind": "nav:People",
+      "sel": ".rail nav button:has-text(\"People\")"
+    },
+    {
+      "n": 9,
+      "q": 0,
+      "kind": "network:mentor-ask",
+      "sel": "button[onclick^=\"mtAsk(\"]",
+      "label": "ask mentor"
+    },
+    {
+      "n": 10,
+      "q": 0,
+      "kind": "nav:Office",
+      "sel": ".rail nav button:has-text(\"Office\")"
+    },
+    {
+      "n": 11,
+      "q": 0,
+      "kind": "nav:Drafting",
+      "sel": ".rail nav button:has-text(\"Drafting\")"
+    },
+    {
+      "n": 12,
+      "q": 0,
+      "kind": "tool:select",
+      "sel": "select[aria-label=\"Chamber for introduction\"]",
+      "value": "SH"
+    },
+    {
+      "n": 13,
+      "q": 0,
+      "kind": "tool:fill",
+      "sel": "#ttl",
+      "value": "Sales Tax Relief Act"
+    },
+    {
+      "n": 14,
+      "q": 0,
+      "kind": "tool:fill",
+      "sel": "#tx",
+      "value": "Cut sales tax by 0.3 points."
+    },
+    {
+      "n": 15,
+      "q": 0,
+      "kind": "bill:analyze",
+      "sel": "button:has-text(\"Analyze bill\")",
+      "title": "Sales Tax Relief Act"
+    },
+    {
+      "n": 16,
+      "q": 0,
+      "kind": "bill:review",
+      "sel": "button:has-text(\"Review for introduction\")",
+      "title": "Sales Tax Relief Act"
+    },
+    {
+      "n": 17,
+      "q": 0,
+      "kind": "bill:file",
+      "sel": "button:has-text(\"File this bill\")",
+      "title": "Sales Tax Relief Act"
+    },
+    {
+      "n": 18,
+      "q": 0,
+      "kind": "nav:People",
+      "sel": ".rail nav button:has-text(\"People\")"
+    },
+    {
+      "n": 19,
+      "q": 0,
+      "kind": "advance",
+      "sel": "button[onclick=\"nq(1)\"]"
+    },
+    {
+      "n": 20,
+      "q": 1,
+      "kind": "nav:Office",
+      "sel": ".rail nav button:has-text(\"Office\")"
+    },
+    {
+      "n": 21,
+      "q": 1,
+      "kind": "inbox:hear:go",
+      "sel": "button[onclick=\"inboxAct(1,'go')\"]",
+      "itemKind": "hear",
+      "title": "Hearing on your Permit Reform Act",
+      "oid": "go",
+      "label": "Choose witnesses"
+    },
+    {
+      "n": 22,
+      "q": 1,
+      "kind": "nav:Stories",
+      "sel": ".rail nav button:has-text(\"Stories\")"
+    },
+    {
+      "n": 23,
+      "q": 1,
+      "kind": "story:1:call",
+      "sel": "button[onclick=\"sxDo(1,'call')\"]",
+      "label": "Call Maya Shaw about the case1 SLOT"
+    },
+    {
+      "n": 24,
+      "q": 1,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "n": 25,
+      "q": 1,
+      "kind": "campaign:debate",
+      "sel": "#campaign button[onclick^=\"prepDebate(\"]",
+      "label": "debate prep"
+    },
+    {
+      "n": 26,
+      "q": 1,
+      "kind": "campaign:outreach",
+      "sel": "#campaign button[onclick^=\"outreach(\"]",
+      "label": "town hall"
+    },
+    {
+      "n": 27,
+      "q": 1,
+      "kind": "campaign:appear",
+      "sel": "#campaign button[onclick^=\"appear(\"]",
+      "label": "appearance"
+    },
+    {
+      "n": 28,
+      "q": 1,
+      "kind": "advance",
+      "sel": "button[onclick=\"nq(1)\"]"
+    },
+    {
+      "n": 29,
+      "q": 2,
+      "kind": "nav:Office",
+      "sel": ".rail nav button:has-text(\"Office\")"
+    },
+    {
+      "n": 30,
+      "q": 2,
+      "kind": "inbox:ask:yes",
+      "sel": "button[onclick=\"inboxAct(3,'yes')\"]",
+      "itemKind": "ask",
+      "title": "Omar Dietrich asks you to back “Jobs Competitiveness Act”",
+      "oid": "yes",
+      "label": "Promise your vote"
+    },
+    {
+      "n": 31,
+      "q": 2,
+      "kind": "inbox:grp:pledge",
+      "sel": "button[onclick=\"inboxAct(4,'pledge')\"]",
+      "itemKind": "grp",
+      "title": "The Chamber of Commerce’s position on “Permit Reform Act”",
+      "oid": "pledge",
+      "label": "Pledge to support it"
+    },
+    {
+      "n": 32,
+      "q": 2,
+      "kind": "nav:Stories",
+      "sel": ".rail nav button:has-text(\"Stories\")"
+    },
+    {
+      "n": 33,
+      "q": 2,
+      "kind": "story:3:meet",
+      "sel": "button[onclick=\"sxDo(3,'meet')\"]",
+      "label": "Talk to Dana Ulrich off the record1 SLOT"
+    },
+    {
+      "n": 34,
+      "q": 2,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "n": 35,
+      "q": 2,
+      "kind": "campaign:fund",
+      "sel": "#campaign button[onclick=\"fund()\"]",
+      "label": "raise money"
+    },
+    {
+      "n": 36,
+      "q": 2,
+      "kind": "campaign:field",
+      "sel": "#campaign button[onclick^=\"fieldBuy(\"]",
+      "label": "field organization"
+    },
+    {
+      "n": 37,
+      "q": 2,
+      "kind": "campaign:ad",
+      "sel": "#campaign button[onclick^=\"adBuy(\"]",
+      "label": "ad buy"
+    },
+    {
+      "n": 38,
+      "q": 2,
+      "kind": "nav:People",
+      "sel": ".rail nav button:has-text(\"People\")"
+    },
+    {
+      "n": 39,
+      "q": 2,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "n": 40,
+      "q": 2,
+      "kind": "campaign:debate",
+      "sel": "#campaign button[onclick^=\"prepDebate(\"]",
+      "label": "debate prep"
+    },
+    {
+      "n": 41,
+      "q": 2,
+      "kind": "advance",
+      "sel": "button[onclick=\"nq(1)\"]"
+    },
+    {
+      "n": 42,
+      "q": 3,
+      "kind": "nav:Office",
+      "sel": ".rail nav button:has-text(\"Office\")"
+    },
+    {
+      "n": 43,
+      "q": 3,
+      "kind": "inbox:vote:y",
+      "sel": "button[onclick=\"inboxAct(11,'y')\"]",
+      "itemKind": "vote",
+      "title": "Close vote next quarter: Jobs Competitiveness Act",
+      "oid": "y",
+      "label": "Vote Yea"
+    },
+    {
+      "n": 44,
+      "q": 3,
+      "kind": "inbox:sto:go",
+      "sel": "button[onclick=\"inboxAct(15,'go')\"]",
+      "itemKind": "sto",
+      "title": "Your platform is slipping on education and healthcare",
+      "oid": "go",
+      "label": "Draft a bill"
+    },
+    {
+      "n": 45,
+      "q": 3,
+      "kind": "nav:Stories",
+      "sel": ".rail nav button:has-text(\"Stories\")"
+    },
+    {
+      "n": 46,
+      "q": 3,
+      "kind": "story:3:hear",
+      "sel": "button[onclick=\"sxDo(3,'hear')\"]",
+      "label": "Demand a hearing and subpoena the invoices1 SLOT"
+    },
+    {
+      "n": 47,
+      "q": 3,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "n": 48,
+      "q": 3,
+      "kind": "nav:People",
+      "sel": ".rail nav button:has-text(\"People\")"
+    },
+    {
+      "n": 49,
+      "q": 3,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "n": 50,
+      "q": 3,
+      "kind": "campaign:outreach",
+      "sel": "#campaign button[onclick^=\"outreach(\"]",
+      "label": "town hall"
+    },
+    {
+      "n": 51,
+      "q": 3,
+      "kind": "campaign:appear",
+      "sel": "#campaign button[onclick^=\"appear(\"]",
+      "label": "appearance"
+    },
+    {
+      "n": 52,
+      "q": 3,
+      "kind": "campaign:fund",
+      "sel": "#campaign button[onclick=\"fund()\"]",
+      "label": "raise money"
+    },
+    {
+      "n": 53,
+      "q": 3,
+      "kind": "advance",
+      "sel": "button[onclick=\"nq(1)\"]"
+    },
+    {
+      "n": 54,
+      "q": 4,
+      "kind": "nav:Office",
+      "sel": ".rail nav button:has-text(\"Office\")"
+    },
+    {
+      "n": 55,
+      "q": 4,
+      "kind": "inbox:floor:go",
+      "sel": "button[onclick=\"inboxAct(18,'go')\"]",
+      "itemKind": "floor",
+      "title": "Floor vote next quarter: Sales Tax Relief Act",
+      "oid": "go",
+      "label": "Whip the vote"
+    },
+    {
+      "n": 56,
+      "q": 4,
+      "kind": "nav:Stories",
+      "sel": ".rail nav button:has-text(\"Stories\")"
+    },
+    {
+      "n": 57,
+      "q": 4,
+      "kind": "story:3:call",
+      "sel": "button[onclick=\"sxDo(3,'call')\"]",
+      "label": "Call for the official to step aside"
+    },
+    {
+      "n": 58,
+      "q": 4,
+      "kind": "save:open",
+      "sel": "rail:Save and load"
+    },
+    {
+      "n": 59,
+      "q": 4,
+      "kind": "save:save",
+      "sel": "save:slot2"
+    },
+    {
+      "n": 60,
+      "q": 4,
+      "kind": "advance",
+      "sel": "button[onclick=\"nq(1)\"]"
+    },
+    {
+      "n": 61,
+      "q": 4,
+      "kind": "save:open",
+      "sel": "rail:Save and load:load"
+    },
+    {
+      "n": 62,
+      "q": 4,
+      "kind": "save:load",
+      "sel": "save:load-slot2"
+    },
+    {
+      "n": 63,
+      "q": 4,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "n": 64,
+      "q": 4,
+      "kind": "nav:People",
+      "sel": ".rail nav button:has-text(\"People\")"
+    },
+    {
+      "n": 65,
+      "q": 4,
+      "kind": "network:call-round",
+      "sel": "button[onclick=\"wrRound()\"]",
+      "label": "call round"
+    },
+    {
+      "n": 66,
+      "q": 4,
+      "kind": "network:mentor-ask",
+      "sel": "button[onclick^=\"mtAsk(\"]",
+      "label": "ask mentor"
+    },
+    {
+      "n": 67,
+      "q": 4,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "n": 68,
+      "q": 4,
+      "kind": "campaign:field",
+      "sel": "#campaign button[onclick^=\"fieldBuy(\"]",
+      "label": "field organization"
+    },
+    {
+      "n": 69,
+      "q": 4,
+      "kind": "nav:People",
+      "sel": ".rail nav button:has-text(\"People\")"
+    },
+    {
+      "n": 70,
+      "q": 4,
+      "kind": "network:mentor-meet",
+      "sel": "button[onclick=\"mtMeet()\"]",
+      "label": "meet mentor"
+    },
+    {
+      "n": 71,
+      "q": 4,
+      "kind": "advance",
+      "sel": "button[onclick=\"nq(1)\"]"
+    },
+    {
+      "n": 72,
+      "q": 5,
+      "kind": "nav:Office",
+      "sel": ".rail nav button:has-text(\"Office\")"
+    },
+    {
+      "n": 73,
+      "q": 5,
+      "kind": "inbox:con:pledge",
+      "sel": "button[onclick=\"inboxAct(13,'pledge')\"]",
+      "itemKind": "con",
+      "title": "Letter from Marcus Nakamura of Pinefield",
+      "oid": "pledge",
+      "label": "Pledge to act on housing"
+    },
+    {
+      "n": 74,
+      "q": 5,
+      "kind": "inbox:ask:swap",
+      "sel": "button[onclick=\"inboxAct(21,'swap')\"]",
+      "itemKind": "ask",
+      "title": "Morgan Nakamura asks you to back “Family Support Act”",
+      "oid": "swap",
+      "label": "Agree if they back your bill"
+    },
+    {
+      "n": 75,
+      "q": 5,
+      "kind": "nav:Stories",
+      "sel": ".rail nav button:has-text(\"Stories\")"
+    },
+    {
+      "n": 76,
+      "q": 5,
+      "kind": "story:4:meet",
+      "sel": "button[onclick=\"sxDo(4,'meet')\"]",
+      "label": "Meet the CEO1 SLOT"
+    },
+    {
+      "n": 77,
+      "q": 5,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "n": 78,
+      "q": 5,
+      "kind": "nav:People",
+      "sel": ".rail nav button:has-text(\"People\")"
+    },
+    {
+      "n": 79,
+      "q": 5,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "n": 80,
+      "q": 5,
+      "kind": "campaign:ad",
+      "sel": "#campaign button[onclick^=\"adBuy(\"]",
+      "label": "ad buy"
+    },
+    {
+      "n": 81,
+      "q": 5,
+      "kind": "nav:People",
+      "sel": ".rail nav button:has-text(\"People\")"
+    },
+    {
+      "n": 82,
+      "q": 5,
+      "kind": "network:call-round",
+      "sel": "button[onclick=\"wrRound()\"]",
+      "label": "call round"
+    },
+    {
+      "n": 83,
+      "q": 5,
+      "kind": "network:mentor-meet",
+      "sel": "button[onclick=\"mtMeet()\"]",
+      "label": "meet mentor"
+    },
+    {
+      "n": 84,
+      "q": 5,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "n": 85,
+      "q": 5,
+      "kind": "campaign:debate",
+      "sel": "#campaign button[onclick^=\"prepDebate(\"]",
+      "label": "debate prep"
+    },
+    {
+      "n": 86,
+      "q": 5,
+      "kind": "advance",
+      "sel": "button[onclick=\"nq(1)\"]"
+    },
+    {
+      "n": 87,
+      "q": 6,
+      "kind": "nav:Office",
+      "sel": ".rail nav button:has-text(\"Office\")"
+    },
+    {
+      "n": 88,
+      "q": 6,
+      "kind": "inbox:camp:ad",
+      "sel": "button[onclick=\"inboxAct(28,'ad')\"]",
+      "itemKind": "camp",
+      "title": "Attack ad: “Where is Jordan?”",
+      "oid": "ad",
+      "label": "Answer with an ad buy"
+    },
+    {
+      "n": 89,
+      "q": 6,
+      "kind": "inbox:camp:ok",
+      "sel": "button[onclick=\"inboxAct(27,'ok')\"]",
+      "itemKind": "camp",
+      "title": "You won the debate",
+      "oid": "ok",
+      "label": "Noted"
+    },
+    {
+      "n": 90,
+      "q": 6,
+      "kind": "nav:Stories",
+      "sel": ".rail nav button:has-text(\"Stories\")"
+    },
+    {
+      "n": 91,
+      "q": 6,
+      "kind": "story:5:call",
+      "sel": "button[onclick=\"sxDo(5,'call')\"]",
+      "label": "Call the agency about the case1 SLOT"
+    },
+    {
+      "n": 92,
+      "q": 6,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "n": 93,
+      "q": 6,
+      "kind": "nav:People",
+      "sel": ".rail nav button:has-text(\"People\")"
+    },
+    {
+      "n": 94,
+      "q": 6,
+      "kind": "network:visit",
+      "sel": "button[onclick^=\"wrReach(\"]",
+      "label": "visit"
+    },
+    {
+      "n": 95,
+      "q": 6,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "n": 96,
+      "q": 6,
+      "kind": "campaign:outreach",
+      "sel": "#campaign button[onclick^=\"outreach(\"]",
+      "label": "town hall"
+    },
+    {
+      "n": 97,
+      "q": 6,
+      "kind": "campaign:appear",
+      "sel": "#campaign button[onclick^=\"appear(\"]",
+      "label": "appearance"
+    },
+    {
+      "n": 98,
+      "q": 6,
+      "kind": "advance",
+      "sel": "button[onclick=\"nq(1)\"]"
+    },
+    {
+      "n": 99,
+      "q": 7,
+      "kind": "nav:Office",
+      "sel": ".rail nav button:has-text(\"Office\")"
+    },
+    {
+      "n": 100,
+      "q": 7,
+      "kind": "inbox:vote:n",
+      "sel": "button[onclick=\"inboxAct(29,'n')\"]",
+      "itemKind": "vote",
+      "title": "Close vote next quarter: Property Tax Relief Act",
+      "oid": "n",
+      "label": "Vote Nay"
+    },
+    {
+      "n": 101,
+      "q": 7,
+      "kind": "inbox:sto:ok",
+      "sel": "button[onclick=\"inboxAct(31,'ok')\"]",
+      "itemKind": "sto",
+      "title": "Your platform is slipping on education and healthcare",
+      "oid": "ok",
+      "label": "Noted"
+    },
+    {
+      "n": 102,
+      "q": 7,
+      "kind": "nav:Stories",
+      "sel": ".rail nav button:has-text(\"Stories\")"
+    },
+    {
+      "n": 103,
+      "q": 7,
+      "kind": "story:5:staff",
+      "sel": "button[onclick=\"sxDo(5,'staff')\"]",
+      "label": "Put your own staff on the file$10K"
+    },
+    {
+      "n": 104,
+      "q": 7,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "n": 105,
+      "q": 7,
+      "kind": "nav:People",
+      "sel": ".rail nav button:has-text(\"People\")"
+    },
+    {
+      "n": 106,
+      "q": 7,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "n": 107,
+      "q": 7,
+      "kind": "campaign:fund",
+      "sel": "#campaign button[onclick=\"fund()\"]",
+      "label": "raise money"
+    },
+    {
+      "n": 108,
+      "q": 7,
+      "kind": "nav:People",
+      "sel": ".rail nav button:has-text(\"People\")"
+    },
+    {
+      "n": 109,
+      "q": 7,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "n": 110,
+      "q": 7,
+      "kind": "campaign:field",
+      "sel": "#campaign button[onclick^=\"fieldBuy(\"]",
+      "label": "field organization"
+    },
+    {
+      "n": 111,
+      "q": 7,
+      "kind": "campaign:ad",
+      "sel": "#campaign button[onclick^=\"adBuy(\"]",
+      "label": "ad buy"
+    },
+    {
+      "n": 112,
+      "q": 7,
+      "kind": "nav:People",
+      "sel": ".rail nav button:has-text(\"People\")"
+    },
+    {
+      "n": 113,
+      "q": 7,
+      "kind": "network:call-round",
+      "sel": "button[onclick=\"wrRound()\"]",
+      "label": "call round"
+    },
+    {
+      "n": 114,
+      "q": 7,
+      "kind": "advance",
+      "sel": "button[onclick=\"nq(1)\"]"
+    },
+    {
+      "n": 115,
+      "q": 8,
+      "kind": "nav:Office",
+      "sel": ".rail nav button:has-text(\"Office\")"
+    },
+    {
+      "n": 116,
+      "q": 8,
+      "kind": "inbox:con:help",
+      "sel": "button[onclick=\"inboxAct(24,'help')\"]",
+      "itemKind": "con",
+      "title": "Letter from Dwight Sandoval of Fairville",
+      "oid": "help",
+      "label": "Have your office take their case"
+    },
+    {
+      "n": 117,
+      "q": 8,
+      "kind": "inbox:ask:no",
+      "sel": "button[onclick=\"inboxAct(30,'no')\"]",
+      "itemKind": "ask",
+      "title": "Marisol Kowalski asks you to back “Minimum Wage Act”",
+      "oid": "no",
+      "label": "Decline"
+    },
+    {
+      "n": 118,
+      "q": 8,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "n": 119,
+      "q": 8,
+      "kind": "nav:People",
+      "sel": ".rail nav button:has-text(\"People\")"
+    },
+    {
+      "n": 120,
+      "q": 8,
+      "kind": "network:mentor-meet",
+      "sel": "button[onclick=\"mtMeet()\"]",
+      "label": "meet mentor"
+    },
+    {
+      "n": 121,
+      "q": 8,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "n": 122,
+      "q": 8,
+      "kind": "campaign:debate",
+      "sel": "#campaign button[onclick^=\"prepDebate(\"]",
+      "label": "debate prep"
+    },
+    {
+      "n": 123,
+      "q": 8,
+      "kind": "campaign:outreach",
+      "sel": "#campaign button[onclick^=\"outreach(\"]",
+      "label": "town hall"
+    },
+    {
+      "n": 124,
+      "q": 8,
+      "kind": "campaign:appear",
+      "sel": "#campaign button[onclick^=\"appear(\"]",
+      "label": "appearance"
+    },
+    {
+      "n": 125,
+      "q": 8,
+      "kind": "advance",
+      "sel": "button[onclick=\"nq(1)\"]"
+    },
+    {
+      "n": 126,
+      "q": 9,
+      "kind": "nav:Office",
+      "sel": ".rail nav button:has-text(\"Office\")"
+    },
+    {
+      "n": 127,
+      "q": 9,
+      "kind": "inbox:ask:swap",
+      "sel": "button[onclick=\"inboxAct(32,'swap')\"]",
+      "itemKind": "ask",
+      "title": "Mateo Lombardi asks you to back “Wage Uniformity Act”",
+      "oid": "swap",
+      "label": "Agree if they back your bill"
+    },
+    {
+      "n": 128,
+      "q": 9,
+      "kind": "inbox:grp:hear",
+      "sel": "button[onclick=\"inboxAct(34,'hear')\"]",
+      "itemKind": "grp",
+      "title": "The Chamber of Commerce’s position on “Family Support Act”",
+      "oid": "hear",
+      "label": "Hear them out, no promise"
+    },
+    {
+      "n": 129,
+      "q": 9,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "n": 130,
+      "q": 9,
+      "kind": "nav:People",
+      "sel": ".rail nav button:has-text(\"People\")"
+    },
+    {
+      "n": 131,
+      "q": 9,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "n": 132,
+      "q": 9,
+      "kind": "campaign:fund",
+      "sel": "#campaign button[onclick=\"fund()\"]",
+      "label": "raise money"
+    },
+    {
+      "n": 133,
+      "q": 9,
+      "kind": "nav:People",
+      "sel": ".rail nav button:has-text(\"People\")"
+    },
+    {
+      "n": 134,
+      "q": 9,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "n": 135,
+      "q": 9,
+      "kind": "campaign:field",
+      "sel": "#campaign button[onclick^=\"fieldBuy(\"]",
+      "label": "field organization"
+    },
+    {
+      "n": 136,
+      "q": 9,
+      "kind": "campaign:ad",
+      "sel": "#campaign button[onclick^=\"adBuy(\"]",
+      "label": "ad buy"
+    },
+    {
+      "n": 137,
+      "q": 9,
+      "kind": "nav:People",
+      "sel": ".rail nav button:has-text(\"People\")"
+    },
+    {
+      "n": 138,
+      "q": 9,
+      "kind": "network:call-round",
+      "sel": "button[onclick=\"wrRound()\"]",
+      "label": "call round"
+    },
+    {
+      "n": 139,
+      "q": 9,
+      "kind": "advance",
+      "sel": "button[onclick=\"nq(1)\"]"
+    },
+    {
+      "n": 140,
+      "q": 10,
+      "kind": "nav:Office",
+      "sel": ".rail nav button:has-text(\"Office\")"
+    },
+    {
+      "n": 141,
+      "q": 10,
+      "kind": "inbox:vote:p",
+      "sel": "button[onclick=\"inboxAct(36,'p')\"]",
+      "itemKind": "vote",
+      "title": "Close vote next quarter: Wage Uniformity Act",
+      "oid": "p",
+      "label": "Vote Present"
+    },
+    {
+      "n": 142,
+      "q": 10,
+      "kind": "inbox:carry:c1542",
+      "sel": "button[onclick=\"inboxAct(37,'c1542')\"]",
+      "itemKind": "carry",
+      "title": "Your Permit Reform Act needs a carrier in the State Senate",
+      "oid": "c1542",
+      "label": "Sen. Imani Walker (committee)"
+    },
+    {
+      "n": 143,
+      "q": 10,
+      "kind": "nav:Stories",
+      "sel": ".rail nav button:has-text(\"Stories\")"
+    },
+    {
+      "n": 144,
+      "q": 10,
+      "kind": "story:8:call",
+      "sel": "button[onclick=\"sxDo(8,'call')\"]",
+      "label": "Call Andre Cole about the case1 SLOT"
+    },
+    {
+      "n": 145,
+      "q": 10,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "n": 146,
+      "q": 10,
+      "kind": "nav:People",
+      "sel": ".rail nav button:has-text(\"People\")"
+    },
+    {
+      "n": 147,
+      "q": 10,
+      "kind": "network:visit",
+      "sel": "button[onclick^=\"wrReach(\"]",
+      "label": "visit"
+    },
+    {
+      "n": 148,
+      "q": 10,
+      "kind": "network:visit",
+      "sel": "button[onclick^=\"wrReach(\"]",
+      "label": "visit"
+    },
+    {
+      "n": 149,
+      "q": 10,
+      "kind": "network:mentor-meet",
+      "sel": "button[onclick=\"mtMeet()\"]",
+      "label": "meet mentor"
+    },
+    {
+      "n": 150,
+      "q": 10,
+      "kind": "advance",
+      "sel": "button[onclick=\"nq(1)\"]"
+    },
+    {
+      "n": 151,
+      "q": 11,
+      "kind": "nav:Office",
+      "sel": ".rail nav button:has-text(\"Office\")"
+    },
+    {
+      "n": 152,
+      "q": 11,
+      "kind": "inbox:vote:auto",
+      "sel": "button[onclick=\"inboxAct(41,'auto')\"]",
+      "itemKind": "vote",
+      "title": "Close vote next quarter: Small Business Relief Act",
+      "oid": "auto",
+      "label": "Follow your instincts"
+    },
+    {
+      "n": 153,
+      "q": 11,
+      "kind": "inbox:carry:c11",
+      "sel": "button[onclick=\"inboxAct(43,'c11')\"]",
+      "itemKind": "carry",
+      "title": "Your Sales Tax Relief Act needs a carrier in the State Senat",
+      "oid": "c11",
+      "label": "Sen. Boris Castillo (committee)"
+    },
+    {
+      "n": 154,
+      "q": 11,
+      "kind": "nav:Stories",
+      "sel": ".rail nav button:has-text(\"Stories\")"
+    },
+    {
+      "n": 155,
+      "q": 11,
+      "kind": "story:10:meet",
+      "sel": "button[onclick=\"sxDo(10,'meet')\"]",
+      "label": "Talk to Calvin Castillo off the record1 SLOT"
+    },
+    {
+      "n": 156,
+      "q": 11,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "n": 157,
+      "q": 11,
+      "kind": "nav:People",
+      "sel": ".rail nav button:has-text(\"People\")"
+    },
+    {
+      "n": 158,
+      "q": 11,
+      "kind": "network:visit",
+      "sel": "button[onclick^=\"wrReach(\"]",
+      "label": "visit"
+    },
+    {
+      "n": 159,
+      "q": 11,
+      "kind": "nav:Elections",
+      "sel": ".rail nav button:has-text(\"Elections\")"
+    },
+    {
+      "n": 160,
+      "q": 11,
+      "kind": "campaign:debate",
+      "sel": "#campaign button[onclick^=\"prepDebate(\"]",
+      "label": "debate prep"
+    },
+    {
+      "n": 161,
+      "q": 11,
+      "kind": "campaign:outreach",
+      "sel": "#campaign button[onclick^=\"outreach(\"]",
+      "label": "town hall"
+    },
+    {
+      "n": 162,
+      "q": 11,
+      "kind": "advance",
+      "sel": "button[onclick=\"nq(1)\"]"
+    }
+  ],
+  "stateCells": [
+    "state|office=0:State Representative|camp=none|intent=aligned",
+    "state|office=0:State Representative|camp=seat/prim/in|intent=aligned",
+    "state|office=0:State Representative|camp=seat/gen/in|intent=aligned"
+  ],
+  "actionCells": [
+    "act|bill:analyze|office=0:State Representative|camp=none",
+    "act|bill:review|office=0:State Representative|camp=none",
+    "act|bill:file|office=0:State Representative|camp=none",
+    "act|network:mentor-ask|office=0:State Representative|camp=none",
+    "act|inbox:hear:go|office=0:State Representative|camp=seat/prim/in",
+    "act|story:1:call|office=0:State Representative|camp=seat/prim/in",
+    "act|campaign:debate|office=0:State Representative|camp=seat/prim/in",
+    "act|campaign:outreach|office=0:State Representative|camp=seat/prim/in",
+    "act|campaign:appear|office=0:State Representative|camp=seat/prim/in",
+    "act|inbox:ask:yes|office=0:State Representative|camp=seat/prim/in",
+    "act|inbox:grp:pledge|office=0:State Representative|camp=seat/prim/in",
+    "act|story:3:meet|office=0:State Representative|camp=seat/prim/in",
+    "act|campaign:fund|office=0:State Representative|camp=seat/prim/in",
+    "act|campaign:field|office=0:State Representative|camp=seat/prim/in",
+    "act|campaign:ad|office=0:State Representative|camp=seat/prim/in",
+    "act|inbox:vote:y|office=0:State Representative|camp=seat/prim/in",
+    "act|inbox:sto:go|office=0:State Representative|camp=seat/prim/in",
+    "act|story:3:hear|office=0:State Representative|camp=seat/prim/in",
+    "act|inbox:floor:go|office=0:State Representative|camp=seat/prim/in",
+    "act|story:3:call|office=0:State Representative|camp=seat/prim/in",
+    "act|save:open|office=0:State Representative|camp=seat/prim/in",
+    "act|save:save|office=0:State Representative|camp=seat/prim/in",
+    "act|save:open|office=0:State Representative|camp=seat/gen/in",
+    "act|save:load|office=0:State Representative|camp=seat/prim/in",
+    "act|network:call-round|office=0:State Representative|camp=seat/prim/in",
+    "act|network:mentor-ask|office=0:State Representative|camp=seat/prim/in",
+    "act|network:mentor-meet|office=0:State Representative|camp=seat/prim/in",
+    "act|inbox:con:pledge|office=0:State Representative|camp=seat/gen/in",
+    "act|inbox:ask:swap|office=0:State Representative|camp=seat/gen/in",
+    "act|story:4:meet|office=0:State Representative|camp=seat/gen/in",
+    "act|campaign:ad|office=0:State Representative|camp=seat/gen/in",
+    "act|network:call-round|office=0:State Representative|camp=seat/gen/in",
+    "act|network:mentor-meet|office=0:State Representative|camp=seat/gen/in",
+    "act|campaign:debate|office=0:State Representative|camp=seat/gen/in",
+    "act|inbox:camp:ad|office=0:State Representative|camp=seat/gen/in",
+    "act|inbox:camp:ok|office=0:State Representative|camp=seat/gen/in",
+    "act|story:5:call|office=0:State Representative|camp=seat/gen/in",
+    "act|network:visit|office=0:State Representative|camp=seat/gen/in",
+    "act|campaign:outreach|office=0:State Representative|camp=seat/gen/in",
+    "act|campaign:appear|office=0:State Representative|camp=seat/gen/in",
+    "act|inbox:vote:n|office=0:State Representative|camp=seat/prim/in",
+    "act|inbox:sto:ok|office=0:State Representative|camp=seat/prim/in",
+    "act|story:5:staff|office=0:State Representative|camp=seat/prim/in",
+    "act|inbox:con:help|office=0:State Representative|camp=seat/prim/in",
+    "act|inbox:ask:no|office=0:State Representative|camp=seat/prim/in",
+    "act|inbox:ask:swap|office=0:State Representative|camp=seat/prim/in",
+    "act|inbox:grp:hear|office=0:State Representative|camp=seat/prim/in",
+    "act|inbox:vote:p|office=0:State Representative|camp=seat/prim/in",
+    "act|inbox:carry:c1542|office=0:State Representative|camp=seat/prim/in",
+    "act|story:8:call|office=0:State Representative|camp=seat/prim/in",
+    "act|network:visit|office=0:State Representative|camp=seat/prim/in",
+    "act|inbox:vote:auto|office=0:State Representative|camp=seat/prim/in",
+    "act|inbox:carry:c11|office=0:State Representative|camp=seat/prim/in",
+    "act|story:10:meet|office=0:State Representative|camp=seat/prim/in"
+  ],
+  "eventCells": [
+    "save|boundary=q4|result=exact",
+    "event|election-win|seat|office=State Representative"
+  ],
+  "cells": [
+    "state|office=0:State Representative|camp=none|intent=aligned",
+    "state|office=0:State Representative|camp=seat/prim/in|intent=aligned",
+    "state|office=0:State Representative|camp=seat/gen/in|intent=aligned",
+    "act|bill:analyze|office=0:State Representative|camp=none",
+    "act|bill:review|office=0:State Representative|camp=none",
+    "act|bill:file|office=0:State Representative|camp=none",
+    "act|network:mentor-ask|office=0:State Representative|camp=none",
+    "act|inbox:hear:go|office=0:State Representative|camp=seat/prim/in",
+    "act|story:1:call|office=0:State Representative|camp=seat/prim/in",
+    "act|campaign:debate|office=0:State Representative|camp=seat/prim/in",
+    "act|campaign:outreach|office=0:State Representative|camp=seat/prim/in",
+    "act|campaign:appear|office=0:State Representative|camp=seat/prim/in",
+    "act|inbox:ask:yes|office=0:State Representative|camp=seat/prim/in",
+    "act|inbox:grp:pledge|office=0:State Representative|camp=seat/prim/in",
+    "act|story:3:meet|office=0:State Representative|camp=seat/prim/in",
+    "act|campaign:fund|office=0:State Representative|camp=seat/prim/in",
+    "act|campaign:field|office=0:State Representative|camp=seat/prim/in",
+    "act|campaign:ad|office=0:State Representative|camp=seat/prim/in",
+    "act|inbox:vote:y|office=0:State Representative|camp=seat/prim/in",
+    "act|inbox:sto:go|office=0:State Representative|camp=seat/prim/in",
+    "act|story:3:hear|office=0:State Representative|camp=seat/prim/in",
+    "act|inbox:floor:go|office=0:State Representative|camp=seat/prim/in",
+    "act|story:3:call|office=0:State Representative|camp=seat/prim/in",
+    "act|save:open|office=0:State Representative|camp=seat/prim/in",
+    "act|save:save|office=0:State Representative|camp=seat/prim/in",
+    "act|save:open|office=0:State Representative|camp=seat/gen/in",
+    "act|save:load|office=0:State Representative|camp=seat/prim/in",
+    "act|network:call-round|office=0:State Representative|camp=seat/prim/in",
+    "act|network:mentor-ask|office=0:State Representative|camp=seat/prim/in",
+    "act|network:mentor-meet|office=0:State Representative|camp=seat/prim/in",
+    "act|inbox:con:pledge|office=0:State Representative|camp=seat/gen/in",
+    "act|inbox:ask:swap|office=0:State Representative|camp=seat/gen/in",
+    "act|story:4:meet|office=0:State Representative|camp=seat/gen/in",
+    "act|campaign:ad|office=0:State Representative|camp=seat/gen/in",
+    "act|network:call-round|office=0:State Representative|camp=seat/gen/in",
+    "act|network:mentor-meet|office=0:State Representative|camp=seat/gen/in",
+    "act|campaign:debate|office=0:State Representative|camp=seat/gen/in",
+    "act|inbox:camp:ad|office=0:State Representative|camp=seat/gen/in",
+    "act|inbox:camp:ok|office=0:State Representative|camp=seat/gen/in",
+    "act|story:5:call|office=0:State Representative|camp=seat/gen/in",
+    "act|network:visit|office=0:State Representative|camp=seat/gen/in",
+    "act|campaign:outreach|office=0:State Representative|camp=seat/gen/in",
+    "act|campaign:appear|office=0:State Representative|camp=seat/gen/in",
+    "act|inbox:vote:n|office=0:State Representative|camp=seat/prim/in",
+    "act|inbox:sto:ok|office=0:State Representative|camp=seat/prim/in",
+    "act|story:5:staff|office=0:State Representative|camp=seat/prim/in",
+    "act|inbox:con:help|office=0:State Representative|camp=seat/prim/in",
+    "act|inbox:ask:no|office=0:State Representative|camp=seat/prim/in",
+    "act|inbox:ask:swap|office=0:State Representative|camp=seat/prim/in",
+    "act|inbox:grp:hear|office=0:State Representative|camp=seat/prim/in",
+    "act|inbox:vote:p|office=0:State Representative|camp=seat/prim/in",
+    "act|inbox:carry:c1542|office=0:State Representative|camp=seat/prim/in",
+    "act|story:8:call|office=0:State Representative|camp=seat/prim/in",
+    "act|network:visit|office=0:State Representative|camp=seat/prim/in",
+    "act|inbox:vote:auto|office=0:State Representative|camp=seat/prim/in",
+    "act|inbox:carry:c11|office=0:State Representative|camp=seat/prim/in",
+    "act|story:10:meet|office=0:State Representative|camp=seat/prim/in",
+    "save|boundary=q4|result=exact",
+    "event|election-win|seat|office=State Representative"
+  ],
+  "cellsPending": [
+    {
+      "key": "state|office=0:State Representative|camp=none|intent=aligned",
+      "move": 0
+    },
+    {
+      "key": "act|bill:analyze|office=0:State Representative|camp=none",
+      "move": 5
+    },
+    {
+      "key": "act|bill:review|office=0:State Representative|camp=none",
+      "move": 6
+    },
+    {
+      "key": "act|bill:file|office=0:State Representative|camp=none",
+      "move": 7
+    },
+    {
+      "key": "act|network:mentor-ask|office=0:State Representative|camp=none",
+      "move": 9
+    },
+    {
+      "key": "state|office=0:State Representative|camp=seat/prim/in|intent=aligned",
+      "move": 19
+    },
+    {
+      "key": "act|inbox:hear:go|office=0:State Representative|camp=seat/prim/in",
+      "move": 21
+    },
+    {
+      "key": "act|story:1:call|office=0:State Representative|camp=seat/prim/in",
+      "move": 23
+    },
+    {
+      "key": "act|campaign:debate|office=0:State Representative|camp=seat/prim/in",
+      "move": 25
+    },
+    {
+      "key": "act|campaign:outreach|office=0:State Representative|camp=seat/prim/in",
+      "move": 26
+    },
+    {
+      "key": "act|campaign:appear|office=0:State Representative|camp=seat/prim/in",
+      "move": 27
+    },
+    {
+      "key": "act|inbox:ask:yes|office=0:State Representative|camp=seat/prim/in",
+      "move": 30
+    },
+    {
+      "key": "act|inbox:grp:pledge|office=0:State Representative|camp=seat/prim/in",
+      "move": 31
+    },
+    {
+      "key": "act|story:3:meet|office=0:State Representative|camp=seat/prim/in",
+      "move": 33
+    },
+    {
+      "key": "act|campaign:fund|office=0:State Representative|camp=seat/prim/in",
+      "move": 35
+    },
+    {
+      "key": "act|campaign:field|office=0:State Representative|camp=seat/prim/in",
+      "move": 36
+    },
+    {
+      "key": "act|campaign:ad|office=0:State Representative|camp=seat/prim/in",
+      "move": 37
+    },
+    {
+      "key": "act|inbox:vote:y|office=0:State Representative|camp=seat/prim/in",
+      "move": 43
+    },
+    {
+      "key": "act|inbox:sto:go|office=0:State Representative|camp=seat/prim/in",
+      "move": 44
+    },
+    {
+      "key": "act|story:3:hear|office=0:State Representative|camp=seat/prim/in",
+      "move": 46
+    },
+    {
+      "key": "act|inbox:floor:go|office=0:State Representative|camp=seat/prim/in",
+      "move": 55
+    },
+    {
+      "key": "act|story:3:call|office=0:State Representative|camp=seat/prim/in",
+      "move": 57
+    },
+    {
+      "key": "act|save:open|office=0:State Representative|camp=seat/prim/in",
+      "move": 58
+    },
+    {
+      "key": "act|save:save|office=0:State Representative|camp=seat/prim/in",
+      "move": 59
+    },
+    {
+      "key": "act|save:open|office=0:State Representative|camp=seat/gen/in",
+      "move": 61
+    },
+    {
+      "key": "state|office=0:State Representative|camp=seat/gen/in|intent=aligned",
+      "move": 61
+    },
+    {
+      "key": "act|save:load|office=0:State Representative|camp=seat/prim/in",
+      "move": 62
+    },
+    {
+      "key": "save|boundary=q4|result=exact",
+      "move": 62
+    },
+    {
+      "key": "act|network:call-round|office=0:State Representative|camp=seat/prim/in",
+      "move": 65
+    },
+    {
+      "key": "act|network:mentor-ask|office=0:State Representative|camp=seat/prim/in",
+      "move": 66
+    },
+    {
+      "key": "act|network:mentor-meet|office=0:State Representative|camp=seat/prim/in",
+      "move": 70
+    },
+    {
+      "key": "act|inbox:con:pledge|office=0:State Representative|camp=seat/gen/in",
+      "move": 73
+    },
+    {
+      "key": "act|inbox:ask:swap|office=0:State Representative|camp=seat/gen/in",
+      "move": 74
+    },
+    {
+      "key": "act|story:4:meet|office=0:State Representative|camp=seat/gen/in",
+      "move": 76
+    },
+    {
+      "key": "act|campaign:ad|office=0:State Representative|camp=seat/gen/in",
+      "move": 80
+    },
+    {
+      "key": "act|network:call-round|office=0:State Representative|camp=seat/gen/in",
+      "move": 82
+    },
+    {
+      "key": "act|network:mentor-meet|office=0:State Representative|camp=seat/gen/in",
+      "move": 83
+    },
+    {
+      "key": "act|campaign:debate|office=0:State Representative|camp=seat/gen/in",
+      "move": 85
+    },
+    {
+      "key": "act|inbox:camp:ad|office=0:State Representative|camp=seat/gen/in",
+      "move": 88
+    },
+    {
+      "key": "act|inbox:camp:ok|office=0:State Representative|camp=seat/gen/in",
+      "move": 89
+    },
+    {
+      "key": "act|story:5:call|office=0:State Representative|camp=seat/gen/in",
+      "move": 91
+    },
+    {
+      "key": "act|network:visit|office=0:State Representative|camp=seat/gen/in",
+      "move": 94
+    },
+    {
+      "key": "act|campaign:outreach|office=0:State Representative|camp=seat/gen/in",
+      "move": 96
+    },
+    {
+      "key": "act|campaign:appear|office=0:State Representative|camp=seat/gen/in",
+      "move": 97
+    },
+    {
+      "key": "event|election-win|seat|office=State Representative",
+      "move": 98
+    },
+    {
+      "key": "act|inbox:vote:n|office=0:State Representative|camp=seat/prim/in",
+      "move": 100
+    },
+    {
+      "key": "act|inbox:sto:ok|office=0:State Representative|camp=seat/prim/in",
+      "move": 101
+    },
+    {
+      "key": "act|story:5:staff|office=0:State Representative|camp=seat/prim/in",
+      "move": 103
+    },
+    {
+      "key": "act|inbox:con:help|office=0:State Representative|camp=seat/prim/in",
+      "move": 116
+    },
+    {
+      "key": "act|inbox:ask:no|office=0:State Representative|camp=seat/prim/in",
+      "move": 117
+    },
+    {
+      "key": "act|inbox:ask:swap|office=0:State Representative|camp=seat/prim/in",
+      "move": 127
+    },
+    {
+      "key": "act|inbox:grp:hear|office=0:State Representative|camp=seat/prim/in",
+      "move": 128
+    },
+    {
+      "key": "act|inbox:vote:p|office=0:State Representative|camp=seat/prim/in",
+      "move": 141
+    },
+    {
+      "key": "act|inbox:carry:c1542|office=0:State Representative|camp=seat/prim/in",
+      "move": 142
+    },
+    {
+      "key": "act|story:8:call|office=0:State Representative|camp=seat/prim/in",
+      "move": 144
+    },
+    {
+      "key": "act|network:visit|office=0:State Representative|camp=seat/prim/in",
+      "move": 147
+    },
+    {
+      "key": "act|inbox:vote:auto|office=0:State Representative|camp=seat/prim/in",
+      "move": 152
+    },
+    {
+      "key": "act|inbox:carry:c11|office=0:State Representative|camp=seat/prim/in",
+      "move": 153
+    },
+    {
+      "key": "act|story:10:meet|office=0:State Representative|camp=seat/prim/in",
+      "move": 155
+    }
+  ],
+  "saveLoad": [
+    {
+      "q": 4,
+      "slot": 2,
+      "advancedQ": 5,
+      "loadedQ": 4,
+      "sameText": true,
+      "beforeHash": "c837952b8cee9ddc59ac85159da810a877d1380a85cf16b00057c3be9f40ea5d",
+      "afterHash": "c837952b8cee9ddc59ac85159da810a877d1380a85cf16b00057c3be9f40ea5d",
+      "sameFields": true
+    }
+  ],
+  "failures": [],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "elections": [
+    {
+      "q": 6,
+      "k": "seat",
+      "yr": 2028,
+      "mine": true,
+      "myShare": 70.24319395125877,
+      "cons": "You are sworn in as State Representative. The campaign account is spent; your donors expect to be heard, and your opponents will be back.",
+      "won": true
+    }
+  ],
+  "milestones": {
+    "wizardStart": {
+      "q": 0,
+      "seed": 7355
+    },
+    "firstFiledBill": {
+      "q": 0,
+      "title": "Permit Reform Act"
+    },
+    "firstWin": {
+      "q": 6,
+      "k": "seat",
+      "yr": 2028
+    }
+  },
+  "replayPrefix": {
+    "targetCell": "act|inbox:hear:go|office=0:State Representative|camp=seat/prim/in",
+    "nMoves": 21,
+    "moves": [
+      {
+        "q": 0,
+        "kind": "nav:Drafting",
+        "sel": ".rail nav button:has-text(\"Drafting\")"
+      },
+      {
+        "q": 0,
+        "kind": "tool:select",
+        "sel": "select[aria-label=\"Chamber for introduction\"]",
+        "value": "SH"
+      },
+      {
+        "q": 0,
+        "kind": "tool:fill",
+        "sel": "#ttl",
+        "value": "Permit Reform Act"
+      },
+      {
+        "q": 0,
+        "kind": "tool:fill",
+        "sel": "#tx",
+        "value": "Loosen business regulation by 1 point."
+      },
+      {
+        "q": 0,
+        "kind": "bill:analyze",
+        "sel": "button:has-text(\"Analyze bill\")"
+      },
+      {
+        "q": 0,
+        "kind": "bill:review",
+        "sel": "button:has-text(\"Review for introduction\")"
+      },
+      {
+        "q": 0,
+        "kind": "bill:file",
+        "sel": "button:has-text(\"File this bill\")"
+      },
+      {
+        "q": 0,
+        "kind": "nav:People",
+        "sel": ".rail nav button:has-text(\"People\")"
+      },
+      {
+        "q": 0,
+        "kind": "network:mentor-ask",
+        "sel": "button[onclick^=\"mtAsk(\"]"
+      },
+      {
+        "q": 0,
+        "kind": "nav:Office",
+        "sel": ".rail nav button:has-text(\"Office\")"
+      },
+      {
+        "q": 0,
+        "kind": "nav:Drafting",
+        "sel": ".rail nav button:has-text(\"Drafting\")"
+      },
+      {
+        "q": 0,
+        "kind": "tool:select",
+        "sel": "select[aria-label=\"Chamber for introduction\"]",
+        "value": "SH"
+      },
+      {
+        "q": 0,
+        "kind": "tool:fill",
+        "sel": "#ttl",
+        "value": "Sales Tax Relief Act"
+      },
+      {
+        "q": 0,
+        "kind": "tool:fill",
+        "sel": "#tx",
+        "value": "Cut sales tax by 0.3 points."
+      },
+      {
+        "q": 0,
+        "kind": "bill:analyze",
+        "sel": "button:has-text(\"Analyze bill\")"
+      },
+      {
+        "q": 0,
+        "kind": "bill:review",
+        "sel": "button:has-text(\"Review for introduction\")"
+      },
+      {
+        "q": 0,
+        "kind": "bill:file",
+        "sel": "button:has-text(\"File this bill\")"
+      },
+      {
+        "q": 0,
+        "kind": "nav:People",
+        "sel": ".rail nav button:has-text(\"People\")"
+      },
+      {
+        "q": 0,
+        "kind": "advance",
+        "sel": "button[onclick=\"nq(1)\"]"
+      },
+      {
+        "q": 1,
+        "kind": "nav:Office",
+        "sel": ".rail nav button:has-text(\"Office\")"
+      },
+      {
+        "q": 1,
+        "kind": "inbox:hear:go",
+        "sel": "button[onclick=\"inboxAct(1,'go')\"]"
+      }
+    ]
+  },
+  "status": "completed",
+  "final": {
+    "q": 12,
+    "off": 0,
+    "office": "State Representative",
+    "state": "OH",
+    "party": "D",
+    "cash": 8,
+    "laws": 0,
+    "lawTitles": [],
+    "camp": {
+      "k": "seat",
+      "yr": 2030,
+      "ph": "prim",
+      "fl": 0,
+      "inRace": true,
+      "myInRace": true
+    },
+    "run": "seat",
+    "registered": false,
+    "mismatch": false,
+    "standing": {
+      "laws": 0,
+      "ally": 1,
+      "par": 3.25,
+      "fame": 10.95,
+      "hi": 0,
+      "yrs": 3
+    },
+    "cells": 59,
+    "moves": 162
+  },
+  "browserMs": 36906,
+  "initial": {
+    "q": 0,
+    "state": "OH",
+    "party": "D",
+    "office": "State Representative",
+    "off": 0,
+    "seed": 7355
+  },
+  "_seen": {},
+  "_prevOff": 0,
+  "_prevOffice": "State Representative",
+  "_qInbox": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "_qStory": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "_candUse": {
+    "bill:draft": 2,
+    "network:mentor-ask": 2,
+    "campaign:debate": 5,
+    "campaign:outreach": 5,
+    "campaign:appear": 4,
+    "campaign:fund": 4,
+    "campaign:field": 4,
+    "campaign:ad": 4,
+    "network:call-round": 4,
+    "network:mentor-meet": 4,
+    "network:visit": 4
+  },
+  "_unavail": {
+    "network:call-round|none|0|0": 0,
+    "network:visit|none|0|0": 0,
+    "network:mentor-meet|none|0|0": 0,
+    "office:fundraise|none|0|0": 0,
+    "network:mentor-ask|none|0|0": 0,
+    "campaign:endorse|seat/prim/in|0|2": 2,
+    "network:call-round|seat/prim/in|0|2": 2,
+    "network:visit|seat/prim/in|0|2": 2,
+    "network:mentor-meet|seat/prim/in|0|2": 2,
+    "network:mentor-ask|seat/prim/in|0|2": 2,
+    "campaign:endorse|seat/prim/in|0|3": 3,
+    "network:call-round|seat/prim/in|0|3": 3,
+    "network:visit|seat/prim/in|0|3": 3,
+    "network:mentor-meet|seat/prim/in|0|3": 3,
+    "network:mentor-ask|seat/prim/in|0|3": 3,
+    "campaign:endorse|seat/prim/in|1|4": 4,
+    "network:visit|seat/prim/in|1|4": 4,
+    "network:mentor-meet|seat/prim/in|1|4": 4,
+    "campaign:endorse|seat/prim/in|0|4": 4,
+    "network:visit|seat/prim/in|0|4": 4,
+    "campaign:endorse|seat/gen/in|0|5": 5,
+    "network:visit|seat/gen/in|0|5": 5,
+    "campaign:endorse|seat/gen/in|0|6": 6,
+    "campaign:endorse|seat/prim/in|0|7": 7,
+    "network:visit|seat/prim/in|0|7": 7,
+    "campaign:endorse|seat/prim/in|1|7": 7,
+    "network:visit|seat/prim/in|1|7": 7,
+    "campaign:endorse|seat/prim/in|0|8": 8,
+    "network:visit|seat/prim/in|0|8": 8,
+    "network:mentor-ask|seat/prim/in|0|8": 8,
+    "campaign:endorse|seat/prim/in|0|9": 9,
+    "network:visit|seat/prim/in|0|9": 9,
+    "network:mentor-ask|seat/prim/in|0|9": 9,
+    "campaign:endorse|seat/prim/in|1|9": 9,
+    "network:visit|seat/prim/in|1|9": 9,
+    "network:mentor-ask|seat/prim/in|1|9": 9,
+    "campaign:endorse|seat/prim/in|0|10": 10,
+    "network:mentor-ask|seat/prim/in|0|10": 10,
+    "network:visit|seat/prim/in|0|10": 10,
+    "campaign:endorse|seat/prim/in|0|11": 11,
+    "network:mentor-ask|seat/prim/in|0|11": 11
+  },
+  "_shots": [
+    1,
+    2,
+    11,
+    12
+  ],
+  "_optUsed": {
+    "hear:go": 1,
+    "ask:yes": 1,
+    "grp:pledge": 1,
+    "vote:y": 1,
+    "sto:go": 1,
+    "floor:go": 1,
+    "con:pledge": 1,
+    "ask:swap": 2,
+    "camp:ad": 1,
+    "camp:ok": 1,
+    "vote:n": 1,
+    "sto:ok": 1,
+    "con:help": 1,
+    "ask:no": 1,
+    "grp:hear": 1,
+    "vote:p": 1,
+    "carry:c1542": 1,
+    "vote:auto": 1,
+    "carry:c11": 1
+  },
+  "_storyUsed": {
+    "1:call": 1,
+    "3:meet": 1,
+    "3:hear": 1,
+    "3:call": 1,
+    "4:meet": 1,
+    "5:call": 1,
+    "5:staff": 1,
+    "8:call": 1,
+    "10:meet": 1
+  },
+  "_enKeys": [
+    "2028:seat:70.24319395125877"
+  ]
+}

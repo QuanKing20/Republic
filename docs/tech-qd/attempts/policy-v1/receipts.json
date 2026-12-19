@@ -1,0 +1,188 @@
+{
+  "schema": "republic-tech-qd-receipts/1",
+  "mission": "TECH-QD",
+  "dispatch": "TECH-1219-v1",
+  "branch": "freebuff/tech-qd-1219",
+  "owner": "fb2-tech-qd-1219",
+  "base": "ea0d60056811ea9ac4f2a88b359e5a74eb70ae2d",
+  "artifact": {
+    "selection": "CH91 comparison artifact #378 SHA-256 f00cde7906c24d0929bd3f50ddd6188b319dd38fd6274fabab4e94842f57a4be was not locally available in Temp, Downloads or project folders. Per dispatch label, use the qualified #368 package pinned in CH90 in disposable isolated browser contexts only. Revision/namespace difference is labeled; no CH91 fixes are claimed.",
+    "pr": 368,
+    "head": "8ab5ce3eaed8ce81fb5a3a187956b23f7c9f1d7c",
+    "index_sha256": "d4ddbc53f37f11ef0afe5c4c3b976aeda0be20bf9c6292f65ece4d39433ccb69",
+    "path": "C:/Users/dquan/AppData/Local/Temp/ch81-art/run/Republic-CH76-Qualified-Combined-1219/Game/index.html"
+  },
+  "panel": {
+    "path": "docs/tech-qd/panel.json",
+    "sha256": "cff3cfd5caf72098962a021662febfe1c5239a6b9587ce783224e648c29f91dc"
+  },
+  "summary": {
+    "json": {
+      "path": "docs/tech-qd/summary.json",
+      "sha256": "2344014ed05aed353766679cdce5e4b173551dbc2dfafbe9d24bd46c165874cb"
+    },
+    "csv": {
+      "path": "docs/tech-qd/summary.csv",
+      "sha256": "14af5cd19ca1ef5cee3bdf72e9c3a82310d164f64bb03769bc3e3852859fa013"
+    }
+  },
+  "raw": [
+    {
+      "case": "oh-d-base-d1",
+      "path": "docs/tech-qd/raw/oh-d-base-d1.json",
+      "sha256": "096846637f35eab2469f5f5f05095a07288c8d1c2082d786cd9f5f18bbf016dc"
+    },
+    {
+      "case": "oh-d-explore-d1",
+      "path": "docs/tech-qd/raw/oh-d-explore-d1.json",
+      "sha256": "4df34314ea114bd1092162af327d9ba6f6a64849646f691edb253059bbc337fc"
+    },
+    {
+      "case": "oh-d-base-d2",
+      "path": "docs/tech-qd/raw/oh-d-base-d2.json",
+      "sha256": "69eb0a821267229a02e276046fa8dcb3e949ec46cd0e291bb8b117ba9faae90a"
+    },
+    {
+      "case": "oh-d-explore-d2",
+      "path": "docs/tech-qd/raw/oh-d-explore-d2.json",
+      "sha256": "01b4ebcf0ddf8e2493df124ff3856a7937dcb63498873658ca4db9284190b235"
+    },
+    {
+      "case": "oh-d-base-h1",
+      "path": "docs/tech-qd/raw/oh-d-base-h1.json",
+      "sha256": "cf62378e70178712a64429880c0d115b5228d8447d7cfd169807003087fc1310"
+    },
+    {
+      "case": "oh-d-explore-h1",
+      "path": "docs/tech-qd/raw/oh-d-explore-h1.json",
+      "sha256": "2df8f54f403c6992a5610860719943af58a4c0dfe3f81555fac572407b60e501"
+    },
+    {
+      "case": "oh-d-base-h2",
+      "path": "docs/tech-qd/raw/oh-d-base-h2.json",
+      "sha256": "54c4ff03b3ae61829bbf435c87b6c26113bc8d86d390d54bfa259acfd43138d8"
+    },
+    {
+      "case": "oh-d-explore-h2",
+      "path": "docs/tech-qd/raw/oh-d-explore-h2.json",
+      "sha256": "ebebad723e626bfe96a766a927890cde1f603f52441f9bf10eb8b2b8b670e153"
+    }
+  ],
+  "isolationRaw": [
+    {
+      "path": "docs/tech-qd/raw/ch90-isolation-oh.json",
+      "sha256": "5a8413dd3de447c71b8f0ce9f1722899055dd5eb98075d90be7f71a2bb14f4b3"
+    }
+  ],
+  "oldAttempts": {
+    "baselineV0": [
+      {
+        "path": "docs/tech-qd/raw/attempts-baseline-v0/oh-d-base-d1.json",
+        "sha256": "16ca780e0f828bdf229bf623613c0a205f6d91108782a3422758b52d066ec23a"
+      },
+      {
+        "path": "docs/tech-qd/raw/attempts-baseline-v0/oh-d-base-d2.json",
+        "sha256": "61a873b5da722b2a5cc42584cab8c612aa913d54987310622a71d9745389b318"
+      },
+      {
+        "path": "docs/tech-qd/raw/attempts-baseline-v0/oh-d-base-h1.json",
+        "sha256": "b54be07bc5d5712e78b36a96ba6f451b73fa6af24a7d836b11e07dd24a6f9934"
+      },
+      {
+        "path": "docs/tech-qd/raw/attempts-baseline-v0/oh-d-base-h2.json",
+        "sha256": "73e6a1099c8f4fddf0aadebf878868eaea2dd1db377705bbcc35ffaf5deb7705"
+      },
+      {
+        "path": "docs/tech-qd/raw/attempts-baseline-v0/oh-d-explore-d1.json",
+        "sha256": "c1bffe23c39e2009effb3c16167a00436845d29a2b3468b2e3c03ba3cef40ea6"
+      },
+      {
+        "path": "docs/tech-qd/raw/attempts-baseline-v0/oh-d-explore-d2.json",
+        "sha256": "68c4c7176ccc3521f5fc13c856c4da97f1445460c7f74b93145b2d46f9e04645"
+      },
+      {
+        "path": "docs/tech-qd/raw/attempts-baseline-v0/oh-d-explore-h1.json",
+        "sha256": "0bf9e0336febdfb978fb163d6a30353ffab6b0bf181299491c5a7c19adc19773"
+      },
+      {
+        "path": "docs/tech-qd/raw/attempts-baseline-v0/oh-d-explore-h2.json",
+        "sha256": "45c0c738fdee445fde14116f2d783391eb1b24961811c63b85ed2a0bffce0415"
+      }
+    ],
+    "isolation": [
+      {
+        "path": "docs/tech-qd/raw/attempts-isolation/ch90-fl-isolation.json",
+        "sha256": "9e12d965ec8ef572cdbbb57171897361a93595221993e7a344dd0975278d7ae6"
+      },
+      {
+        "path": "docs/tech-qd/raw/attempts-isolation/ch90-isolation-mi.json",
+        "sha256": "f319e5930f30d8cf3e6e1cecb0cc53821578f342482ad713444b3095b8515ede"
+      },
+      {
+        "path": "docs/tech-qd/raw/attempts-isolation/ch90-isolation-pa.json",
+        "sha256": "772b3736bf7618fe24fcac3da67c5e3f8cc6cefc908e1192e7e43f8e2fe99e79"
+      },
+      {
+        "path": "docs/tech-qd/raw/attempts-isolation/ch90-isolation-tx.json",
+        "sha256": "787f328cfd598ee45f9b573be3a4c8dff392df8284204ff0f17119d05002d82d"
+      }
+    ]
+  },
+  "replay": {
+    "path": "docs/tech-qd/replay.json",
+    "sha256": "955098ddf2659b5dac6411805f05c25d63919fb9902e3077d001320c4ec270c2",
+    "pass": true
+  },
+  "screenshots": {
+    "path": "docs/tech-qd/screenshot-manifest.json",
+    "count": 81,
+    "sha256": "b7a89a573ab5565206eeb73ab0ea5a62626016e3df79bc9b25e18c5331674a29"
+  },
+  "tools": [
+    {
+      "path": "tools/qa/tech-qd/discover.cjs",
+      "sha256": "a4fe5cad0daa2decbcce4d802c08703b71cae26f2a9075a40480858ac4de7d06"
+    },
+    {
+      "path": "tools/qa/tech-qd/summarize.cjs",
+      "sha256": "9aafc145ba740fc6a335f6ff173147d45ef24949741b088021d69d8a00b1864f"
+    },
+    {
+      "path": "tools/qa/tech-qd/controls.cjs",
+      "sha256": "225476d7e27258b927b44736d0812f403b2e631f513317b4349f035710988887"
+    },
+    {
+      "path": "tools/qa/tech-qd/make-receipts.cjs",
+      "sha256": "c7b5735d694e59c69d60ddc127235706363ad49dce8919cf4eb11f42db414946"
+    },
+    {
+      "path": "tools/qa/tech-qd/isolate-filing-mismatch.cjs",
+      "sha256": "ba81f52fbffc7c25f87aecf7a161ebbecfe33a50a001afc946c0b14d83ec327b"
+    }
+  ],
+  "results": {
+    "runs": 8,
+    "missingRuns": [],
+    "discovery": {
+      "baseCellsPerMin": 92.47,
+      "exploreCellsPerMin": 77.9,
+      "ratio": 0.84
+    },
+    "holdout": {
+      "baseCellsPerMin": 81.05,
+      "exploreCellsPerMin": 74.94,
+      "ratio": 0.92
+    },
+    "controlsRealPass": true,
+    "syntheticDetected": true,
+    "isolationObserved": true,
+    "ch90Verification": {
+      "exactHeadVerified": true,
+      "localFocusedTests": "5/5 on LF-normalized checkout; fresh Windows worktree checkout exposes CRLF-sensitive hash test",
+      "hosted": "see PR #382 checks; windows pending at report time",
+      "flMismatchPrimaryTrace": "docs/ch90/raw/fl-r-uss-9105.json q23-28",
+      "flIsolation": "docs/tech-qd/raw/ch90-isolation-oh.json"
+    }
+  },
+  "hostedNote": "Hosted exact-head checks are tracked separately and not claimed green here."
+}

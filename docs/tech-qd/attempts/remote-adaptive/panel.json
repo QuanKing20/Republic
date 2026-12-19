@@ -1,0 +1,54 @@
+{
+  "schema": "republic-tech-qd-panel/1",
+  "mission": "TECH-QD",
+  "dispatch": "TECH-1219-v1",
+  "assignment_comment": 7871695849,
+  "owner": "fb2-tech-qd-1219",
+  "branch": "freebuff/tech-qd-1219",
+  "base": "ea0d60056811ea9ac4f2a88b359e5a74eb70ae2d",
+  "frozen_at": "2026-12-19T19:05:00Z",
+  "artifact": {
+    "selection": "CH91 comparison artifact #378 SHA-256 f00cde7906c24d0929bd3f50ddd6188b319dd38fd6274fabab4e94842f57a4be was not locally available in Temp, Downloads or project folders. Per dispatch label, use the qualified #368 package pinned in CH90 in disposable isolated browser contexts only. Revision/namespace difference is labeled; no CH91 fixes are claimed.",
+    "pr": 368,
+    "head": "8ab5ce3eaed8ce81fb5a3a187956b23f7c9f1d7c",
+    "index_sha256": "d4ddbc53f37f11ef0afe5c4c3b976aeda0be20bf9c6292f65ece4d39433ccb69",
+    "path": "C:/Users/dquan/AppData/Local/Temp/ch81-art/run/Republic-CH76-Qualified-Combined-1219/Game/index.html"
+  },
+  "budget": {
+    "quarters": 12,
+    "slots_per_quarter": 4,
+    "inbox_decisions_per_quarter": 2,
+    "story_decisions_per_quarter": 1,
+    "save_boundary_quarter": 4,
+    "same_budget_both_arms": true
+  },
+  "behavior_descriptors": [
+    "office",
+    "actual lawful campaign stage (campaign card kind/phase/registration vs G.run intent)",
+    "win/loss/left-office/re-entry outcome events",
+    "actual legal decision or authority category from clicked UI control",
+    "save boundary result",
+    "filing mismatch (G.run intent differs from active campaign registration)"
+  ],
+  "policy": {
+    "baseline": "Fixed order every quarter: 2 inbox decisions (first available option), 1 story decision (first visible), draft/file one bill if none live, one campaign action, one network action, one ballot-prep or filing action, one fundraise; bounded by 4 schedule slots.",
+    "exploration": "Coverage-guided same budget: before each move, choose among available real controls the move whose behavior cell (category + office + actual campaign stage) is unseen in this run, then least-used category; cycles inbox/story options to discover unseen legal decision/authority categories. Deterministic tie-break.",
+    "legal_only": true,
+    "no_state_writes": true,
+    "no_seed_shopping": true,
+    "no_forced_wins": true,
+    "no_simulation_edits": true,
+    "save_boundary": "At q4 run actual Save and Load UI slot 2 save, advance one real quarter, load slot 2, compare saveText hash and key fields; this is the save boundary cell.",
+    "prefix_replay": "Each run records exact ordered meaningful moves and first-N-move state expectation; replay runs the same frozen case from a fresh browser with the same controls and validates the observed outcome."
+  },
+  "cases": [
+    { "id": "oh-d-base-d1", "panel": "discovery", "arm": "baseline", "seed": 7351, "state": "OH", "party": "D", "start": "office", "district": "safe", "age": 40, "background": "teacher", "priorities": ["edu", "hlt"], "quarter_budget": 12, "route": ["ss", "gov", "uss", "pres"] },
+    { "id": "oh-d-explore-d1", "panel": "discovery", "arm": "exploration", "seed": 7351, "state": "OH", "party": "D", "start": "office", "district": "safe", "age": 40, "background": "teacher", "priorities": ["edu", "hlt"], "quarter_budget": 12, "route": ["ss", "gov", "uss", "pres"] },
+    { "id": "oh-d-base-d2", "panel": "discovery", "arm": "baseline", "seed": 7353, "state": "OH", "party": "D", "start": "office", "district": "safe", "age": 40, "background": "teacher", "priorities": ["edu", "hlt"], "quarter_budget": 12, "route": ["ss", "gov", "uss", "pres"] },
+    { "id": "oh-d-explore-d2", "panel": "discovery", "arm": "exploration", "seed": 7353, "state": "OH", "party": "D", "start": "office", "district": "safe", "age": 40, "background": "teacher", "priorities": ["edu", "hlt"], "quarter_budget": 12, "route": ["ss", "gov", "uss", "pres"] },
+    { "id": "oh-d-base-h1", "panel": "holdout", "arm": "baseline", "seed": 7355, "state": "OH", "party": "D", "start": "office", "district": "safe", "age": 40, "background": "teacher", "priorities": ["edu", "hlt"], "quarter_budget": 12, "route": ["ss", "gov", "uss", "pres"] },
+    { "id": "oh-d-explore-h1", "panel": "holdout", "arm": "exploration", "seed": 7355, "state": "OH", "party": "D", "start": "office", "district": "safe", "age": 40, "background": "teacher", "priorities": ["edu", "hlt"], "quarter_budget": 12, "route": ["ss", "gov", "uss", "pres"] },
+    { "id": "oh-d-base-h2", "panel": "holdout", "arm": "baseline", "seed": 7357, "state": "OH", "party": "D", "start": "office", "district": "safe", "age": 40, "background": "teacher", "priorities": ["edu", "hlt"], "quarter_budget": 12, "route": ["ss", "gov", "uss", "pres"] },
+    { "id": "oh-d-explore-h2", "panel": "holdout", "arm": "exploration", "seed": 7357, "state": "OH", "party": "D", "start": "office", "district": "safe", "age": 40, "background": "teacher", "priorities": ["edu", "hlt"], "quarter_budget": 12, "route": ["ss", "gov", "uss", "pres"] }
+  ]
+}

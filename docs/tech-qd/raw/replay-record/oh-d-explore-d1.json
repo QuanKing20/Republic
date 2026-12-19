@@ -1,0 +1,335 @@
+{
+  "schema": "republic-tech-qd-run/2",
+  "policyVersion": 2,
+  "mission": "TECH-QD",
+  "dispatch": "TECH-1219-v1",
+  "case": {
+    "id": "oh-d-explore-d1",
+    "panel": "discovery",
+    "arm": "exploration",
+    "seed": 7351,
+    "state": "OH",
+    "party": "D",
+    "start": "office",
+    "district": "safe",
+    "age": 40,
+    "background": "teacher",
+    "priorities": [
+      "edu",
+      "hlt"
+    ],
+    "quarter_budget": 12,
+    "route": [
+      "ss",
+      "gov",
+      "uss",
+      "pres"
+    ]
+  },
+  "arm": "exploration",
+  "frozenPanelSha256": "85628d9414e32083d5cf9f929422e94ee59f4639f25d5321664c9f00d44d8735",
+  "artifact": {
+    "path": "C:/Users/dquan/AppData/Local/Temp/ch81-art/run/Republic-CH76-Qualified-Combined-1219/Game/index.html",
+    "indexSha256": "d4ddbc53f37f11ef0afe5c4c3b976aeda0be20bf9c6292f65ece4d39433ccb69",
+    "pr": 368,
+    "fallbackLabeled": true
+  },
+  "setup": "actual character wizard clicks and typing only",
+  "startedAt": "2026-12-19T19:05:40.112Z",
+  "finishedAt": "2026-12-19T19:05:44.774Z",
+  "moves": [
+    {
+      "q": 0,
+      "kind": "nav:Drafting",
+      "sel": ".rail nav button:has-text(\"Drafting\")"
+    },
+    {
+      "q": 0,
+      "kind": "bill:analyze",
+      "sel": "button:has-text(\"Analyze bill\")"
+    },
+    {
+      "q": 0,
+      "kind": "bill:review",
+      "sel": "button:has-text(\"Review for introduction\")"
+    },
+    {
+      "q": 0,
+      "kind": "bill:file",
+      "sel": "button:has-text(\"File this bill\")"
+    },
+    {
+      "q": 0,
+      "kind": "nav:People",
+      "sel": ".rail nav button:has-text(\"People\")"
+    },
+    {
+      "q": 0,
+      "kind": "network:mentor-ask",
+      "sel": "button[onclick^=\"mtAsk(\"]"
+    },
+    {
+      "q": 0,
+      "kind": "network:mentor-meet",
+      "sel": "button[onclick=\"mtMeet()\"]"
+    },
+    {
+      "q": 0,
+      "kind": "nav:Office",
+      "sel": ".rail nav button:has-text(\"Office\")"
+    },
+    {
+      "q": 0,
+      "kind": "nav:Drafting",
+      "sel": ".rail nav button:has-text(\"Drafting\")"
+    },
+    {
+      "q": 0,
+      "kind": "bill:analyze",
+      "sel": "button:has-text(\"Analyze bill\")"
+    },
+    {
+      "q": 0,
+      "kind": "bill:review",
+      "sel": "button:has-text(\"Review for introduction\")"
+    },
+    {
+      "q": 0,
+      "kind": "bill:file",
+      "sel": "button:has-text(\"File this bill\")"
+    },
+    {
+      "q": 0,
+      "kind": "advance",
+      "sel": "button[onclick=\"nq(1)\"]"
+    },
+    {
+      "q": 0,
+      "kind": "nav:Office",
+      "sel": ".rail nav button:has-text(\"Office\")"
+    },
+    {
+      "q": 0,
+      "kind": "inbox:sto:talk",
+      "sel": "button[onclick=\"inboxAct(6,'talk')\"]"
+    }
+  ],
+  "decisions": [],
+  "prefixMoves": [
+    {
+      "n": 1,
+      "q": 0,
+      "kind": "nav:Drafting",
+      "sel": ".rail nav button:has-text(\"Drafting\")"
+    },
+    {
+      "n": 2,
+      "q": 0,
+      "kind": "bill:analyze",
+      "sel": "button:has-text(\"Analyze bill\")"
+    },
+    {
+      "n": 3,
+      "q": 0,
+      "kind": "bill:review",
+      "sel": "button:has-text(\"Review for introduction\")"
+    },
+    {
+      "n": 4,
+      "q": 0,
+      "kind": "bill:file",
+      "sel": "button:has-text(\"File this bill\")"
+    },
+    {
+      "n": 5,
+      "q": 0,
+      "kind": "nav:People",
+      "sel": ".rail nav button:has-text(\"People\")"
+    },
+    {
+      "n": 6,
+      "q": 0,
+      "kind": "network:mentor-ask",
+      "sel": "button[onclick^=\"mtAsk(\"]"
+    },
+    {
+      "n": 7,
+      "q": 0,
+      "kind": "network:mentor-meet",
+      "sel": "button[onclick=\"mtMeet()\"]"
+    },
+    {
+      "n": 8,
+      "q": 0,
+      "kind": "nav:Office",
+      "sel": ".rail nav button:has-text(\"Office\")"
+    },
+    {
+      "n": 9,
+      "q": 0,
+      "kind": "nav:Drafting",
+      "sel": ".rail nav button:has-text(\"Drafting\")"
+    },
+    {
+      "n": 10,
+      "q": 0,
+      "kind": "bill:analyze",
+      "sel": "button:has-text(\"Analyze bill\")"
+    },
+    {
+      "n": 11,
+      "q": 0,
+      "kind": "bill:review",
+      "sel": "button:has-text(\"Review for introduction\")"
+    },
+    {
+      "n": 12,
+      "q": 0,
+      "kind": "bill:file",
+      "sel": "button:has-text(\"File this bill\")"
+    },
+    {
+      "n": 13,
+      "q": 0,
+      "kind": "advance",
+      "sel": "button[onclick=\"nq(1)\"]"
+    },
+    {
+      "n": 14,
+      "q": 0,
+      "kind": "nav:Office",
+      "sel": ".rail nav button:has-text(\"Office\")"
+    },
+    {
+      "n": 15,
+      "q": 0,
+      "kind": "inbox:sto:talk",
+      "sel": "button[onclick=\"inboxAct(6,'talk')\"]"
+    }
+  ],
+  "stateCells": [
+    "state|office=0:State Representative|camp=none|intent=aligned",
+    "state|office=0:State Representative|camp=seat/prim/in|intent=aligned"
+  ],
+  "actionCells": [
+    "act|bill:analyze|office=0:State Representative|camp=none",
+    "act|bill:review|office=0:State Representative|camp=none",
+    "act|bill:file|office=0:State Representative|camp=none",
+    "act|network:mentor-ask|office=0:State Representative|camp=none",
+    "act|network:mentor-meet|office=0:State Representative|camp=none",
+    "act|inbox:sto:talk|office=0:State Representative|camp=seat/prim/in"
+  ],
+  "eventCells": [],
+  "cells": [
+    "state|office=0:State Representative|camp=none|intent=aligned",
+    "state|office=0:State Representative|camp=seat/prim/in|intent=aligned",
+    "act|bill:analyze|office=0:State Representative|camp=none",
+    "act|bill:review|office=0:State Representative|camp=none",
+    "act|bill:file|office=0:State Representative|camp=none",
+    "act|network:mentor-ask|office=0:State Representative|camp=none",
+    "act|network:mentor-meet|office=0:State Representative|camp=none",
+    "act|inbox:sto:talk|office=0:State Representative|camp=seat/prim/in"
+  ],
+  "cellsPending": [
+    {
+      "key": "state|office=0:State Representative|camp=none|intent=aligned",
+      "move": 0
+    },
+    {
+      "key": "act|bill:analyze|office=0:State Representative|camp=none",
+      "move": 2
+    },
+    {
+      "key": "act|bill:review|office=0:State Representative|camp=none",
+      "move": 3
+    },
+    {
+      "key": "act|bill:file|office=0:State Representative|camp=none",
+      "move": 4
+    },
+    {
+      "key": "act|network:mentor-ask|office=0:State Representative|camp=none",
+      "move": 6
+    },
+    {
+      "key": "act|network:mentor-meet|office=0:State Representative|camp=none",
+      "move": 7
+    },
+    {
+      "key": "act|inbox:sto:talk|office=0:State Representative|camp=seat/prim/in",
+      "move": 15
+    },
+    {
+      "key": "state|office=0:State Representative|camp=seat/prim/in|intent=aligned",
+      "move": 15
+    }
+  ],
+  "saveLoad": [],
+  "failures": [],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "elections": [],
+  "milestones": {
+    "wizardStart": {
+      "q": 0,
+      "seed": 7351
+    }
+  },
+  "replayPrefix": null,
+  "replay": {
+    "mode": "record-expectation",
+    "nMoves": 21,
+    "targetCell": "act|inbox:sto:talk|office=0:State Representative|camp=seat/prim/in",
+    "targetObserved": true,
+    "observedState": {
+      "q": 1,
+      "off": 0,
+      "office": "State Representative",
+      "run": "seat",
+      "camp": {
+        "k": "seat",
+        "yr": 2028,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "laws": 0,
+      "cash": 0
+    },
+    "observedCells": 8,
+    "movesPrefix": [
+      "nav:Drafting@0",
+      "bill:analyze@0",
+      "bill:review@0",
+      "bill:file@0",
+      "nav:People@0",
+      "network:mentor-ask@0",
+      "network:mentor-meet@0",
+      "nav:Office@0",
+      "nav:Drafting@0",
+      "bill:analyze@0",
+      "bill:review@0",
+      "bill:file@0",
+      "advance@0",
+      "nav:Office@0",
+      "inbox:sto:talk@0"
+    ]
+  },
+  "status": "replay-recorded",
+  "final": null,
+  "browserMs": 4663,
+  "initial": {
+    "q": 0,
+    "state": "OH",
+    "party": "D",
+    "office": "State Representative",
+    "off": 0,
+    "seed": 7351
+  },
+  "_seen": {},
+  "_prevOff": 0,
+  "_prevOffice": "State Representative"
+}

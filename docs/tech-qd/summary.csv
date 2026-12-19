@@ -1,0 +1,9 @@
+case,panel,arm,seed,status,quarters,moves,meaningfulMoves,decisions,uniqueCells,distinctMeaningfulCategories,cellsPerBrowserMinute,meaningfulPerBrowserMinute,browserMinutes,saveExact,electionWins,electionLosses,failures,pageErrors,consoleErrors
+oh-d-base-d1,discovery,baseline,7351,completed,12,130,53,58,40,26,66.21,87.73,0.604,true,1,0,0,0,0
+oh-d-explore-d1,discovery,exploration,7351,completed,12,160,79,84,56,40,79.21,111.74,0.707,true,1,0,0,0,0
+oh-d-base-d2,discovery,baseline,7353,completed,12,132,55,60,41,28,87.33,117.15,0.469,true,1,0,0,0,0
+oh-d-explore-d2,discovery,exploration,7353,completed,12,173,81,86,58,43,83.98,117.28,0.691,true,1,0,0,0,0
+oh-d-base-h1,holdout,baseline,7355,completed,12,132,55,60,40,28,81.71,112.35,0.49,true,1,0,0,0,0
+oh-d-explore-h1,holdout,exploration,7355,completed,12,162,79,84,59,44,95.92,128.43,0.615,true,1,0,0,0,0
+oh-d-base-h2,holdout,baseline,7357,completed,12,123,48,53,38,25,93.37,117.94,0.407,true,1,0,0,0,0
+oh-d-explore-h2,holdout,exploration,7357,completed,12,167,80,85,55,39,90.48,131.6,0.608,true,1,0,0,0,0

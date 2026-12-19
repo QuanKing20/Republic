@@ -1,0 +1,94 @@
+{
+  "schema": "republic-tech-qd-prefix/2",
+  "case": "oh-d-base-h1",
+  "replayPrefix": {
+    "targetCell": "act|inbox:hear:go|office=0:State Representative|camp=seat/prim/in",
+    "nMoves": 12,
+    "moves": [
+      {
+        "q": 0,
+        "kind": "nav:Drafting",
+        "sel": ".rail nav button:has-text(\"Drafting\")"
+      },
+      {
+        "q": 0,
+        "kind": "tool:select",
+        "sel": "select[aria-label=\"Chamber for introduction\"]",
+        "value": "SH"
+      },
+      {
+        "q": 0,
+        "kind": "tool:fill",
+        "sel": "#ttl",
+        "value": "Permit Reform Act"
+      },
+      {
+        "q": 0,
+        "kind": "tool:fill",
+        "sel": "#tx",
+        "value": "Loosen business regulation by 1 point."
+      },
+      {
+        "q": 0,
+        "kind": "bill:analyze",
+        "sel": "button:has-text(\"Analyze bill\")"
+      },
+      {
+        "q": 0,
+        "kind": "bill:review",
+        "sel": "button:has-text(\"Review for introduction\")"
+      },
+      {
+        "q": 0,
+        "kind": "bill:file",
+        "sel": "button:has-text(\"File this bill\")"
+      },
+      {
+        "q": 0,
+        "kind": "nav:People",
+        "sel": ".rail nav button:has-text(\"People\")"
+      },
+      {
+        "q": 0,
+        "kind": "nav:Office",
+        "sel": ".rail nav button:has-text(\"Office\")"
+      },
+      {
+        "q": 0,
+        "kind": "advance",
+        "sel": "button[onclick=\"nq(1)\"]"
+      },
+      {
+        "q": 1,
+        "kind": "nav:Office",
+        "sel": ".rail nav button:has-text(\"Office\")"
+      },
+      {
+        "q": 1,
+        "kind": "inbox:hear:go",
+        "sel": "button[onclick=\"inboxAct(1,'go')\"]"
+      }
+    ],
+    "expect": {
+      "state": {
+        "q": 1,
+        "off": 0,
+        "office": "State Representative",
+        "run": "seat",
+        "camp": {
+          "k": "seat",
+          "yr": 2028,
+          "ph": "prim",
+          "fl": 0,
+          "inRace": true,
+          "myInRace": true
+        },
+        "registered": false,
+        "mismatch": false,
+        "laws": 0,
+        "cash": 0
+      },
+      "cells": 6
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schema": "republic-tech-qd-replay/2",
+  "case": "oh-d-explore-d1",
+  "prefixFile": "docs/tech-qd/prefix.json",
+  "prefixSha256": "ceceeb2ba8a6d1f36713d43ea029175867d087c4a9d55478c9cdef5b8a169aa8",
+  "nMoves": 21,
+  "targetCell": "act|inbox:sto:talk|office=0:State Representative|camp=seat/prim/in",
+  "targetObserved": true,
+  "result": true,
+  "sameState": true,
+  "sameCells": true,
+  "expected": {
+    "state": {
+      "q": 1,
+      "off": 0,
+      "office": "State Representative",
+      "run": "seat",
+      "camp": {
+        "k": "seat",
+        "yr": 2028,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "laws": 0,
+      "cash": 0
+    },
+    "cells": 8
+  },
+  "observed": {
+    "state": {
+      "q": 1,
+      "off": 0,
+      "office": "State Representative",
+      "run": "seat",
+      "camp": {
+        "k": "seat",
+        "yr": 2028,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "laws": 0,
+      "cash": 0
+    },
+    "cells": 8
+  },
+  "movesPrefix": [
+    "nav:Drafting@0",
+    "bill:analyze@0",
+    "bill:review@0",
+    "bill:file@0",
+    "nav:People@0",
+    "network:mentor-ask@0",
+    "network:mentor-meet@0",
+    "nav:Office@0",
+    "nav:Drafting@0",
+    "bill:analyze@0",
+    "bill:review@0",
+    "bill:file@0",
+    "advance@0",
+    "nav:Office@0",
+    "inbox:sto:talk@0"
+  ],
+  "recordRaw": "docs/tech-qd/raw/replay-record/oh-d-explore-d1.json",
+  "validateRaw": "docs/tech-qd/raw/replay-validate/oh-d-explore-d1.json"
+}

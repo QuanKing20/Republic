@@ -1,0 +1,32 @@
+{
+  "replayPrefix": {
+    "targetCell": "act|bill:analyze|office=0:State Representative|camp=none",
+    "nMoves": 2,
+    "moves": [
+      {
+        "q": 0,
+        "kind": "nav:Drafting",
+        "sel": ".rail nav button:has-text(\"Drafting\")"
+      },
+      {
+        "q": 0,
+        "kind": "bill:analyze",
+        "sel": "button:has-text(\"Analyze bill\")"
+      }
+    ],
+    "expect": {
+      "state": {
+        "q": 0,
+        "off": 0,
+        "office": "State Representative",
+        "run": "seat",
+        "camp": null,
+        "registered": false,
+        "mismatch": false,
+        "laws": 0,
+        "cash": 0
+      },
+      "cells": 5
+    }
+  }
+}

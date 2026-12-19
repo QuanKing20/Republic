@@ -1,0 +1,837 @@
+{
+  "schema": "republic-tech-qd-ch90-isolation/1",
+  "mission": "TECH-QD",
+  "artifact": {
+    "path": "C:/Users/dquan/AppData/Local/Temp/ch81-art/run/Republic-CH76-Qualified-Combined-1219/Game/index.html",
+    "indexSha256": "d4ddbc53f37f11ef0afe5c4c3b976aeda0be20bf9c6292f65ece4d39433ccb69",
+    "selection": "qualified #368 package used by CH90; CH91 #378 not locally available"
+  },
+  "setup": "actual character wizard clicks and typing only",
+  "actions": [
+    "new career",
+    "wizard portrait",
+    "wizard continue",
+    "wizard continue",
+    "wizard pa=R",
+    "wizard continue",
+    "wizard bg=teacher",
+    "wizard continue",
+    "wizard start=office",
+    "wizard se=safe",
+    "wizard continue",
+    "wizard continue",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "election night skip",
+    "election night continue",
+    "navigate Elections",
+    "explore another office",
+    "select ss office card",
+    "collect petition signatures ss",
+    "collect petition signatures ss",
+    "collect petition signatures ss",
+    "collect petition signatures ss",
+    "advance quarter during ballot prep",
+    "collect petition signatures ss",
+    "collect petition signatures ss",
+    "collect petition signatures ss",
+    "collect petition signatures ss",
+    "advance quarter during ballot prep",
+    "collect petition signatures ss",
+    "collect petition signatures ss",
+    "collect petition signatures ss",
+    "collect petition signatures ss",
+    "advance quarter during ballot prep",
+    "collect petition signatures ss",
+    "collect petition signatures ss",
+    "collect petition signatures ss",
+    "collect petition signatures ss",
+    "advance quarter during ballot prep",
+    "collect petition signatures ss",
+    "collect petition signatures ss",
+    "collect petition signatures ss",
+    "collect petition signatures ss",
+    "advance quarter during ballot prep",
+    "collect petition signatures ss",
+    "collect petition signatures ss",
+    "collect petition signatures ss",
+    "collect petition signatures ss",
+    "advance quarter during ballot prep",
+    "advance quarter after file"
+  ],
+  "snapshots": [
+    {
+      "label": "q0-start",
+      "q": 0,
+      "year": 2027,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2028,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 0,
+        "why": "State Senate seats in Texas are not on the ballot in 2028; the next election is 2030."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 1000 valid petition signatures or a $1,250 filing fee and have 0 signatures (campaign funds: $0)",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "40",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Texas",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Texas."
+          },
+          {
+            "t": "Ballot access: petition or fee",
+            "have": "0 signatures, $0 in campaign funds",
+            "need": "1000 signatures or $1,250",
+            "ok": false,
+            "note": "A first-time candidate for this office in Texas qualifies with 1000 valid petition signatures or a $1,250 filing fee, on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": false,
+      "seatUpMe": true,
+      "camp": null,
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q0",
+      "q": 0,
+      "year": 2027,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2028,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 0,
+        "why": "State Senate seats in Texas are not on the ballot in 2028; the next election is 2030."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 1000 valid petition signatures or a $1,250 filing fee and have 0 signatures (campaign funds: $0)",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "40",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Texas",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Texas."
+          },
+          {
+            "t": "Ballot access: petition or fee",
+            "have": "0 signatures, $0 in campaign funds",
+            "need": "1000 signatures or $1,250",
+            "ok": false,
+            "note": "A first-time candidate for this office in Texas qualifies with 1000 valid petition signatures or a $1,250 filing fee, on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": false,
+      "seatUpMe": true,
+      "camp": null,
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q1",
+      "q": 1,
+      "year": 2027,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2028,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 0,
+        "why": "State Senate seats in Texas are not on the ballot in 2028; the next election is 2030."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 1000 valid petition signatures or a $1,250 filing fee and have 0 signatures (campaign funds: $0)",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "40",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Texas",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Texas."
+          },
+          {
+            "t": "Ballot access: petition or fee",
+            "have": "0 signatures, $0 in campaign funds",
+            "need": "1000 signatures or $1,250",
+            "ok": false,
+            "note": "A first-time candidate for this office in Texas qualifies with 1000 valid petition signatures or a $1,250 filing fee, on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": false,
+      "seatUpMe": true,
+      "camp": {
+        "k": "seat",
+        "yr": 2028,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q2",
+      "q": 2,
+      "year": 2027,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2028,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 0,
+        "why": "State Senate seats in Texas are not on the ballot in 2028; the next election is 2030."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 1000 valid petition signatures or a $1,250 filing fee and have 0 signatures (campaign funds: $0)",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "40",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Texas",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Texas."
+          },
+          {
+            "t": "Ballot access: petition or fee",
+            "have": "0 signatures, $0 in campaign funds",
+            "need": "1000 signatures or $1,250",
+            "ok": false,
+            "note": "A first-time candidate for this office in Texas qualifies with 1000 valid petition signatures or a $1,250 filing fee, on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": false,
+      "seatUpMe": true,
+      "camp": {
+        "k": "seat",
+        "yr": 2028,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q3",
+      "q": 3,
+      "year": 2027,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2028,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 0,
+        "why": "State Senate seats in Texas are not on the ballot in 2028; the next election is 2030."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 1000 valid petition signatures or a $1,250 filing fee and have 0 signatures (campaign funds: $0)",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "40",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Texas",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Texas."
+          },
+          {
+            "t": "Ballot access: petition or fee",
+            "have": "0 signatures, $0 in campaign funds",
+            "need": "1000 signatures or $1,250",
+            "ok": false,
+            "note": "A first-time candidate for this office in Texas qualifies with 1000 valid petition signatures or a $1,250 filing fee, on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": false,
+      "seatUpMe": true,
+      "camp": {
+        "k": "seat",
+        "yr": 2028,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q4",
+      "q": 4,
+      "year": 2028,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2028,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 0,
+        "why": "State Senate seats in Texas are not on the ballot in 2028; the next election is 2030."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 1000 valid petition signatures or a $1,250 filing fee and have 0 signatures (campaign funds: $0)",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "41",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Texas",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Texas."
+          },
+          {
+            "t": "Ballot access: petition or fee",
+            "have": "0 signatures, $0 in campaign funds",
+            "need": "1000 signatures or $1,250",
+            "ok": false,
+            "note": "A first-time candidate for this office in Texas qualifies with 1000 valid petition signatures or a $1,250 filing fee, on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": false,
+      "seatUpMe": true,
+      "camp": {
+        "k": "seat",
+        "yr": 2028,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q5",
+      "q": 5,
+      "year": 2028,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2028,
+      "filingOpen": false,
+      "availSS": {
+        "ok": 0,
+        "why": "State Senate seats in Texas are not on the ballot in 2028; the next election is 2030."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 1000 valid petition signatures or a $1,250 filing fee and have 0 signatures (campaign funds: $0)",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "41",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Texas",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Texas."
+          },
+          {
+            "t": "Ballot access: petition or fee",
+            "have": "0 signatures, $0 in campaign funds",
+            "need": "1000 signatures or $1,250",
+            "ok": false,
+            "note": "A first-time candidate for this office in Texas qualifies with 1000 valid petition signatures or a $1,250 filing fee, on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": false,
+      "seatUpMe": true,
+      "camp": {
+        "k": "seat",
+        "yr": 2028,
+        "ph": "gen",
+        "fl": 1,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q6",
+      "q": 6,
+      "year": 2028,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2028,
+      "filingOpen": false,
+      "availSS": {
+        "ok": 0,
+        "why": "State Senate seats in Texas are not on the ballot in 2028; the next election is 2030."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 1000 valid petition signatures or a $1,250 filing fee and have 0 signatures (campaign funds: $0)",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "41",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Texas",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Texas."
+          },
+          {
+            "t": "Ballot access: petition or fee",
+            "have": "0 signatures, $0 in campaign funds",
+            "need": "1000 signatures or $1,250",
+            "ok": false,
+            "note": "A first-time candidate for this office in Texas qualifies with 1000 valid petition signatures or a $1,250 filing fee, on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": false,
+      "seatUpMe": true,
+      "camp": {
+        "k": "seat",
+        "yr": 2028,
+        "ph": "gen",
+        "fl": 1,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q7",
+      "q": 7,
+      "year": 2028,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2030,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 1,
+        "why": "Seats are on the ballot this year."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 1000 valid petition signatures or a $1,250 filing fee and have 0 signatures (campaign funds: $0)",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "41",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Texas",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Texas."
+          },
+          {
+            "t": "Ballot access: petition or fee",
+            "have": "0 signatures, $0 in campaign funds",
+            "need": "1000 signatures or $1,250",
+            "ok": false,
+            "note": "A first-time candidate for this office in Texas qualifies with 1000 valid petition signatures or a $1,250 filing fee, on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": true,
+      "seatUpMe": false,
+      "camp": {
+        "k": "seat",
+        "yr": 2030,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    }
+  ],
+  "result": {
+    "status": "observed",
+    "q": 7,
+    "nextY": 2030,
+    "availSS": 1,
+    "seatUpDist": true,
+    "seatUpMe": false,
+    "beforeRun": "seat",
+    "afterRun": "seat",
+    "afterCampaign": {
+      "k": "seat",
+      "yr": 2030,
+      "ph": "gen",
+      "fl": 1,
+      "inRace": true,
+      "myInRace": true
+    },
+    "mismatch": false,
+    "registered": false,
+    "reason": "setRun('ss') sets G.run='ss', then ensureCamp() uses kindFor() with seatUpC(G.home,SS,NEXTY,G.me), which is false for the player's staggered district class while avail(ss,NEXTY) used calSeatM(ss,NEXTY), so the built campaign falls back to the player's seat. UI reports run=ss only; no State Senate campaign registration exists."
+  },
+  "pageErrors": [],
+  "consoleErrors": [],
+  "trigger": {
+    "q": 7,
+    "year": 2028,
+    "nextY": 2030,
+    "availSS": {
+      "ok": 1,
+      "why": "Seats are on the ballot this year."
+    },
+    "legalBefore": {
+      "ok": false,
+      "bar": "you need 1000 valid petition signatures or a $1,250 filing fee and have 0 signatures (campaign funds: $0)",
+      "items": [
+        {
+          "t": "Minimum age",
+          "have": "41",
+          "need": "25",
+          "ok": true
+        },
+        {
+          "t": "Resident of Texas",
+          "have": "met",
+          "need": "",
+          "ok": true,
+          "note": "Your character is a lifelong resident of Texas."
+        },
+        {
+          "t": "Ballot access: petition or fee",
+          "have": "0 signatures, $0 in campaign funds",
+          "need": "1000 signatures or $1,250",
+          "ok": false,
+          "note": "A first-time candidate for this office in Texas qualifies with 1000 valid petition signatures or a $1,250 filing fee, on their own. Names on a community petition do not count; only names on your own candidate petition do."
+        }
+      ],
+      "sig": 1
+    },
+    "seatUpDist": true,
+    "seatUpMe": false,
+    "before": {
+      "label": "target-quarter",
+      "q": 7,
+      "year": 2028,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2030,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 1,
+        "why": "Seats are on the ballot this year."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 1000 valid petition signatures or a $1,250 filing fee and have 0 signatures (campaign funds: $0)",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "41",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Texas",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Texas."
+          },
+          {
+            "t": "Ballot access: petition or fee",
+            "have": "0 signatures, $0 in campaign funds",
+            "need": "1000 signatures or $1,250",
+            "ok": false,
+            "note": "A first-time candidate for this office in Texas qualifies with 1000 valid petition signatures or a $1,250 filing fee, on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": true,
+      "seatUpMe": false,
+      "camp": {
+        "k": "seat",
+        "yr": 2030,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    }
+  },
+  "beforeFile": {
+    "label": "before-file",
+    "q": 13,
+    "year": 2030,
+    "run": "seat",
+    "off": 0,
+    "office": "State Representative",
+    "nextY": 2030,
+    "filingOpen": false,
+    "availSS": {
+      "ok": 1,
+      "why": "Seats are on the ballot this year."
+    },
+    "legalSS": {
+      "ok": false,
+      "bar": "you need 1000 valid petition signatures or a $1,250 filing fee and have 828 signatures (campaign funds: $0)",
+      "items": [
+        {
+          "t": "Minimum age",
+          "have": "43",
+          "need": "25",
+          "ok": true
+        },
+        {
+          "t": "Resident of Texas",
+          "have": "met",
+          "need": "",
+          "ok": true,
+          "note": "Your character is a lifelong resident of Texas."
+        },
+        {
+          "t": "Ballot access: petition or fee",
+          "have": "828 signatures, $0 in campaign funds",
+          "need": "1000 signatures or $1,250",
+          "ok": false,
+          "note": "A first-time candidate for this office in Texas qualifies with 1000 valid petition signatures or a $1,250 filing fee, on their own. Names on a community petition do not count; only names on your own candidate petition do."
+        }
+      ],
+      "sig": 1
+    },
+    "cap": 4,
+    "seatUpDist": true,
+    "seatUpMe": false,
+    "camp": {
+      "k": "seat",
+      "yr": 2030,
+      "ph": "gen",
+      "fl": 1,
+      "inRace": true,
+      "myInRace": true
+    },
+    "registered": false,
+    "mismatch": false,
+    "seatLegal": true
+  },
+  "review": {
+    "fileVisible": 0,
+    "fileEnabled": 0,
+    "fileText": ""
+  },
+  "afterFile": {
+    "label": "after-file",
+    "q": 13,
+    "year": 2030,
+    "run": "seat",
+    "off": 0,
+    "office": "State Representative",
+    "nextY": 2030,
+    "filingOpen": false,
+    "availSS": {
+      "ok": 1,
+      "why": "Seats are on the ballot this year."
+    },
+    "legalSS": {
+      "ok": false,
+      "bar": "you need 1000 valid petition signatures or a $1,250 filing fee and have 828 signatures (campaign funds: $0)",
+      "items": [
+        {
+          "t": "Minimum age",
+          "have": "43",
+          "need": "25",
+          "ok": true
+        },
+        {
+          "t": "Resident of Texas",
+          "have": "met",
+          "need": "",
+          "ok": true,
+          "note": "Your character is a lifelong resident of Texas."
+        },
+        {
+          "t": "Ballot access: petition or fee",
+          "have": "828 signatures, $0 in campaign funds",
+          "need": "1000 signatures or $1,250",
+          "ok": false,
+          "note": "A first-time candidate for this office in Texas qualifies with 1000 valid petition signatures or a $1,250 filing fee, on their own. Names on a community petition do not count; only names on your own candidate petition do."
+        }
+      ],
+      "sig": 1
+    },
+    "cap": 4,
+    "seatUpDist": true,
+    "seatUpMe": false,
+    "camp": {
+      "k": "seat",
+      "yr": 2030,
+      "ph": "gen",
+      "fl": 1,
+      "inRace": true,
+      "myInRace": true
+    },
+    "registered": false,
+    "mismatch": false,
+    "seatLegal": true
+  },
+  "nextQuarter": {
+    "label": "next-quarter",
+    "q": 14,
+    "year": 2030,
+    "run": "seat",
+    "off": 0,
+    "office": "State Representative",
+    "nextY": 2030,
+    "filingOpen": false,
+    "availSS": {
+      "ok": 1,
+      "why": "Seats are on the ballot this year."
+    },
+    "legalSS": {
+      "ok": false,
+      "bar": "you need 1000 valid petition signatures or a $1,250 filing fee and have 828 signatures (campaign funds: $0)",
+      "items": [
+        {
+          "t": "Minimum age",
+          "have": "43",
+          "need": "25",
+          "ok": true
+        },
+        {
+          "t": "Resident of Texas",
+          "have": "met",
+          "need": "",
+          "ok": true,
+          "note": "Your character is a lifelong resident of Texas."
+        },
+        {
+          "t": "Ballot access: petition or fee",
+          "have": "828 signatures, $0 in campaign funds",
+          "need": "1000 signatures or $1,250",
+          "ok": false,
+          "note": "A first-time candidate for this office in Texas qualifies with 1000 valid petition signatures or a $1,250 filing fee, on their own. Names on a community petition do not count; only names on your own candidate petition do."
+        }
+      ],
+      "sig": 1
+    },
+    "cap": 4,
+    "seatUpDist": true,
+    "seatUpMe": false,
+    "camp": {
+      "k": "seat",
+      "yr": 2030,
+      "ph": "gen",
+      "fl": 1,
+      "inRace": true,
+      "myInRace": true
+    },
+    "registered": false,
+    "mismatch": false,
+    "seatLegal": true
+  },
+  "finishedAt": "2026-12-19T17:55:27.354Z"
+}
