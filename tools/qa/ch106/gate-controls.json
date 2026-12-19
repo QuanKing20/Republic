@@ -1,0 +1,77 @@
+[
+  {
+    "name": "authentic",
+    "pass": true,
+    "error": ""
+  },
+  {
+    "name": "missing panel",
+    "pass": true,
+    "error": "panel length"
+  },
+  {
+    "name": "nonpoll drift",
+    "pass": true,
+    "error": "nonpoll gameplay changed"
+  },
+  {
+    "name": "bad sample total",
+    "pass": true,
+    "error": "invalid sample accounting"
+  },
+  {
+    "name": "fictional opponent",
+    "pass": true,
+    "error": "phantom share"
+  },
+  {
+    "name": "wrong candidate",
+    "pass": true,
+    "error": "candidate identity changed"
+  },
+  {
+    "name": "lost save",
+    "pass": true,
+    "error": "save poll compatibility"
+  },
+  {
+    "name": "mutated browser state",
+    "pass": true,
+    "error": "read-only browsing"
+  },
+  {
+    "name": "wrong screenshot",
+    "pass": true,
+    "error": "screenshot digest"
+  },
+  {
+    "name": "runtime error",
+    "pass": true,
+    "error": "runtime errors"
+  },
+  {
+    "name": "wrong allocation source",
+    "pass": true,
+    "error": "unit invariant receipts"
+  },
+  {
+    "name": "missing unit cases",
+    "pass": true,
+    "error": "unit invariant receipts"
+  },
+  {
+    "name": "missing edge case",
+    "pass": true,
+    "error": "edge UI receipts"
+  },
+  {
+    "name": "false edge rating",
+    "pass": true,
+    "error": "edge presentation mismatch"
+  },
+  {
+    "name": "bad rendered bar",
+    "pass": true,
+    "error": "bar width"
+  }
+]

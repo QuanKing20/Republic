@@ -1,0 +1,5 @@
+html[data-ch106="1"] .mp .c106-balance{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--rule);margin:12px 0 8px;background:var(--panel);font-size:14px}
+html[data-ch106="1"] .mp .c106-balance b{font-variant-numeric:tabular-nums;color:var(--signal)}
+html[data-ch106="1"] .mp .c106-balance.c106-legacy{border-left:3px solid var(--warm)}
+html[data-ch106="1"] .mp .c106-balance.c106-legacy b{color:var(--warm)}
+html[data-ch106="1"] .mp .c106-poll-flag{display:block;font-size:12px;color:var(--warm);margin-top:4px}
