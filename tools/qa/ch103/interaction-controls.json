@@ -1,0 +1,51 @@
+[
+  {
+    "name": "positive real receipt",
+    "pass": true
+  },
+  {
+    "name": "missing case",
+    "pass": true,
+    "rejection": "panel identity"
+  },
+  {
+    "name": "runtime error",
+    "pass": true,
+    "rejection": "runtime errors"
+  },
+  {
+    "name": "state hash drift",
+    "pass": true,
+    "rejection": "1280: G/R state changed"
+  },
+  {
+    "name": "focus regression",
+    "pass": true,
+    "rejection": "1280: focus result not reproduced"
+  },
+  {
+    "name": "wrong selector",
+    "pass": true,
+    "rejection": "1280: chosen out of sync"
+  },
+  {
+    "name": "false difference",
+    "pass": true,
+    "rejection": "1280: incorrect u delta"
+  },
+  {
+    "name": "missing metric",
+    "pass": true,
+    "rejection": "1280: metrics missing"
+  },
+  {
+    "name": "overflow",
+    "pass": true,
+    "rejection": "1280: overflow mouse"
+  },
+  {
+    "name": "screenshot swap",
+    "pass": true,
+    "rejection": "1280: screenshot digest mismatch"
+  }
+]
