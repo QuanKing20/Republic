@@ -1,0 +1,22 @@
+{
+  "node": "v24.24.0",
+  "platform": "linux",
+  "rows": [
+    {
+      "name": "tracked.sh",
+      "baselineCollision": true,
+      "candidateKeyChanges": true,
+      "realSpawnBefore": 0,
+      "realSpawnAfter": "EACCES",
+      "modeRestored": true
+    },
+    {
+      "name": "untracked.sh",
+      "baselineCollision": true,
+      "candidateKeyChanges": true,
+      "realSpawnBefore": 0,
+      "realSpawnAfter": "EACCES",
+      "modeRestored": true
+    }
+  ]
+}
