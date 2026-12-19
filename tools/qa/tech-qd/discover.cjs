@@ -1,8 +1,10 @@
 "use strict";
-// TECH-QD coverage-guided career discovery. Real wizard + real UI controls only; read-only page.evaluate.
+// TECH-QD adaptive coverage-guided career discovery (v2).
+// Real wizard + real UI controls only; page.evaluate is read-only; no forced wins, no state writes, no RNG changes.
 const fs = require("fs"), path = require("path"), crypto = require("crypto"), { pathToFileURL } = require("url");
 const { chromium } = require("playwright");
 const intel = require("../lab/intel");
+const policy = require("./policy.cjs");
 const ROOT = path.resolve(__dirname, "..", "..", "..");
 const PANEL = JSON.parse(fs.readFileSync(path.join(ROOT, "docs/tech-qd/panel.json"), "utf8"));
 const opt = Object.fromEntries(process.argv.slice(2).map(a => { const m = a.match(/^--([^=]+)=?(.*)$/); return m ? [m[1], m[2] === "" ? true : m[2]] : [a, true]; }));
@@ -12,25 +14,34 @@ const ART = path.resolve(opt.url || PANEL.artifact.path);
 const URLF = pathToFileURL(ART).href + "?ch42=off";
 const OUT = path.resolve(opt.out || path.join(ROOT, "docs/tech-qd/raw"));
 const SHOTS = path.resolve(opt.shots || path.join(ROOT, "docs/tech-qd/shots", CASE.id));
-fs.mkdirSync(OUT, { recursive: true }); fs.mkdirSync(SHOTS, { recursive: true });
+fs.mkdirSync(OUT, { recursive: true }); if (!opt.replayPrefix) fs.mkdirSync(SHOTS, { recursive: true });
 const t0 = Date.now();
 const sha = s => crypto.createHash("sha256").update(s).digest("hex");
+const shaText = f => sha(fs.readFileSync(f, "utf8").replace(/\r\n/g, "\n"));
 const clean = s => String(s == null ? "" : s).replace(/\s+/g, " ").trim();
 const BUDGET = PANEL.budget;
 const report = {
-  schema: "republic-tech-qd-run/1", mission: "TECH-QD", dispatch: PANEL.dispatch, case: CASE, arm: CASE.arm,
-  frozenPanelSha256: sha(fs.readFileSync(path.join(ROOT, "docs/tech-qd/panel.json"))),
-  artifact: { path: ART.replace(/\\/g, "/"), indexSha256: sha(fs.readFileSync(ART)), pr: 368, fallbackLabeled: true },
+  schema: "republic-tech-qd-run/2", policyVersion: policy.POLICY_VERSION, mission: "TECH-QD", dispatch: PANEL.dispatch, case: CASE, arm: CASE.arm,
+  frozenPanelSha256: shaText(path.join(ROOT, "docs/tech-qd/panel.json")),
+  artifact: { path: ART.replace(/\\/g, "/"), indexSha256: sha(fs.readFileSync(ART)), pr: PANEL.artifact.pr, fallbackLabeled: true },
   setup: "actual character wizard clicks and typing only", startedAt: new Date().toISOString(), finishedAt: null,
   moves: [], decisions: [], prefixMoves: [], stateCells: [], actionCells: [], eventCells: [], cells: [], cellsPending: [],
   saveLoad: [], failures: [], pageErrors: [], consoleErrors: [], elections: [], milestones: {},
   replayPrefix: null, replay: opt.replayPrefix ? null : undefined, status: "running", final: null, browserMs: 0
 };
 const milestone = (k, v) => { if (!(k in report.milestones)) report.milestones[k] = v; };
-const addCell = (set, key, extra) => { if (!report._seen) report._seen = new Set(); if (!report._seen.has(key)) { report._seen.add(key); report[set].push(key); report.cellsPending.push({ key, q: report.curQ, move: report.moves.length }); } };
+const addCell = (set, key, extra) => {
+  if (!report._seen) report._seen = new Set();
+  if (!report._seen.has(key)) {
+    report._seen.add(key); report[set].push(key);
+    report.cellsPending.push({ key, q: report.curQ, move: report.moves.length, ...(extra || {}) });
+  }
+};
+const addEventCell = key => addCell("eventCells", key);
 const fail = (label, why) => report.failures.push({ q: report.curQ ?? null, label, why: String(why || "").slice(0, 250) });
-const save = () => fs.writeFileSync(path.join(OUT, CASE.id + ".json"), JSON.stringify(report, null, 2) + "\n");
+const saveFile = () => fs.writeFileSync(path.join(OUT, CASE.id + ".json"), JSON.stringify(report, null, 2) + "\n");
 const STOP = opt.replayPrefix ? JSON.parse(fs.readFileSync(path.resolve(opt.replayPrefix), "utf8")) : null;
+const meaningfulCount = () => report.moves.reduce((n, m) => n + (policy.meaningfulKind(m.kind) ? 1 : 0), 0);
 
 (async () => {
   const browser = await chromium.launch({ headless: true });
@@ -63,20 +74,32 @@ const STOP = opt.replayPrefix ? JSON.parse(fs.readFileSync(path.resolve(opt.repl
   });
   const stageOf = st => !st.camp ? (st.intentOnly ? "intent-only" : "none") : `${st.camp.k}/${st.camp.ph}/${st.camp.inRace ? "in" : "out"}`;
   const intentOf = st => st.mismatch ? "filing-mismatch" : st.registered ? "registered" : (st.run && st.run !== "seat" && st.run !== "none") ? (st.intentOnly ? "intent-only" : "intent-diff") : "aligned";
+  const stageKey = st => ({ office: `${st.off}:${st.office}`, camp: stageOf(st) });
   const sigOf = async st => ({ q: st.q, off: st.off, office: st.office, run: st.run, camp: st.camp, registered: st.registered, mismatch: st.mismatch, laws: st.laws, cash: st.cash, cells: report.cells.length });
-  const stateCell = st => { const key = `state|office=${st.off}:${st.office}|camp=${stageOf(st)}|intent=${intentOf(st)}`; addCell("stateCells", key); };
-  async function click(loc, selForLog, category, extra) {
+  const seenSet = () => report._seen || (report._seen = new Set());
+  const trackOutcome = st => {
+    if (report._prevOff == null) { report._prevOff = st.off; report._prevOffice = st.office; return; }
+    const prev = report._prevOff, prevOffice = report._prevOffice || "";
+    if (prev >= 0 && st.off < 0) { report._left = true; addEventCell(`event|left-office|${prevOffice}`); milestone("leftOffice", { q: st.q, office: prevOffice }); }
+    if (prev < 0 && st.off >= 0 && report._left) { addEventCell(`event|reentry|${st.office}`); milestone("reentry", { q: st.q, office: st.office }); report._left = false; }
+    report._prevOff = st.off; report._prevOffice = st.office;
+  };
+  const stateCell = st => { trackOutcome(st); addCell("stateCells", `state|office=${st.off}:${st.office}|camp=${stageOf(st)}|intent=${intentOf(st)}`); };
+  const arena = { freq: {} };
+  async function click(locator, selForLog, category, extra, opts = {}) {
     try {
-      const el = loc.first();
+      const el = locator.first();
       if (!(await el.count()) || !(await el.isVisible()) || !(await el.isEnabled())) return false;
-      await el.click(); await page.waitForTimeout(55);
-      if (category) {
+      await el.click(); await page.waitForTimeout(opts.wait == null ? 20 : opts.wait);
+      if (category && category !== "overlay") {
         report.moves.push({ q: cq, kind: category, sel: selForLog, ...(extra || {}) });
-        if (report.moves.length <= (STOP ? STOP.replayPrefix.nMoves : Infinity)) report.prefixMoves.push({ n: report.moves.length, q: cq, kind: category, sel: selForLog, ...(extra || {}) });
-        if (category !== "overlay") {
+        const limit = STOP ? STOP.replayPrefix.nMoves : Infinity;
+        if (report.moves.length <= limit) report.prefixMoves.push({ n: report.moves.length, q: cq, kind: category, sel: selForLog, ...(extra || {}) });
+        if (policy.meaningfulKind(category)) {
           const st = await snap();
-          const key = `act|${category}|office=${st.off}:${st.office}|camp=${stageOf(st)}`;
+          const key = policy.actionCell(category, stageKey(st));
           addCell("actionCells", key);
+          arena.freq[category] = (arena.freq[category] || 0) + 1;
           stateCell(st);
         }
       }
@@ -85,6 +108,11 @@ const STOP = opt.replayPrefix ? JSON.parse(fs.readFileSync(path.resolve(opt.repl
   }
   const loc = sel => page.locator(sel);
   const bySel = (sel, category, extra) => click(loc(sel), sel, category, extra);
+  function toolStep(kind, sel, extra) {
+    report.moves.push({ q: cq, kind, sel, ...(extra || {}) });
+    const limit = STOP ? STOP.replayPrefix.nMoves : Infinity;
+    if (report.moves.length <= limit) report.prefixMoves.push({ n: report.moves.length, q: cq, kind, sel, ...(extra || {}) });
+  }
   async function overlays() {
     for (let i = 0; i < 18; i++) {
       if (await loc(".night").count()) {
@@ -118,35 +146,32 @@ const STOP = opt.replayPrefix ? JSON.parse(fs.readFileSync(path.resolve(opt.repl
     for (const p of CASE.priorities) { const b = loc(`[data-g="pri"][data-v="${p}"]`); if (await b.count() && !(await b.evaluate(el => el.classList.contains("on")))) await b.click(); }
     await loc("#wnext").click();
     await loc("#ng-st").selectOption(CASE.state); await loc(`[data-g="start"][data-v="${CASE.start}"]`).click(); await loc(`[data-g="se"][data-v="${CASE.district}"]`).click(); await loc("#wnext").click();
-    await loc("#ng-sd").fill(String(CASE.seed)); await page.screenshot({ path: path.join(SHOTS, "00-wizard.png"), animations: "disabled" });
+    await loc("#ng-sd").fill(String(CASE.seed)); if (!STOP) await page.screenshot({ path: path.join(SHOTS, "00-wizard.png"), animations: "disabled" });
     await loc("#wnext").click();
     await page.waitForFunction(() => typeof G !== "undefined" && G && !MN.on, null, { timeout: 12000 });
     await page.waitForTimeout(180);
   }
-  const freshCell = (cat, st) => { const k = `act|${cat}|office=${st.off}:${st.office}|camp=${stageOf(st)}`; return report._seen ? !report._seen.has(k) : true; };
-  const freshPrefix = (prefix, st) => { if (!report._seen) return true; const p = `act|${prefix}`; const o = `|office=${st.off}:${st.office}|camp=${stageOf(st)}`; for (const k of report._seen) if (k.startsWith(p) && k.endsWith(o)) return false; return true; };
-  const meaningfulKind = k => /^(inbox|story|bill|campaign|network|election|office|save)/.test(k || "");
-  const freq = {}; for (const m of report.moves) if (meaningfulKind(m.kind)) freq[m.kind] = (freq[m.kind] || 0) + 1;
-  const moveFreq = k => freq[k] || 0;
-  function chooseCategory(cands, st) { if (CASE.arm !== "exploration") return cands[0]; const score = c => (freshCell(c.cat, st) ? 1000 : 0) - moveFreq(c.cat) * 10 + (c.prio || 0); return cands.slice().sort((a, b) => score(b) - score(a))[0]; }
 
-  // ---- real action moves; each returns true when it consumed a schedule slot or meaningful decision
-  async function doInbox(maxN) {
+  async function doInbox() {
     let done = 0;
-    await overlays(); await nav("Office");
-    for (let n = 0; n < (maxN || BUDGET.inbox_decisions_per_quarter); n++) {
+    await overlays();
+    let st = await snap();
+    if (!st.inbox.length || st.cap < 1) return 0;
+    await nav("Office");
+    for (let n = 0; n < BUDGET.inbox_decisions_per_quarter; n++) {
       await overlays();
-      const st = await snap(); if (st.cap < 1) break; const items = st.inbox;
+      st = await snap(); if (st.cap < 1) break;
+      const items = st.inbox;
       if (!items.length) break;
-      const it = items[0]; const opts = it.opts.filter(o => !o.lock);
+      const it = items[0];
+      const opts = it.opts.filter(o => !o.lock);
       if (!opts.length) break;
-      let pick;
-      if (CASE.arm === "exploration") {
-        const pref = opts.find(o => freshCell(`inbox:${it.k}:${o.id}`, st)) || opts.find(o => !report._usedOpt?.has(it.id + ":" + o.id)) || opts[0];
-        pick = pref; report._usedOpt = report._usedOpt || new Set(); report._usedOpt.add(it.id + ":" + pick.id);
-      } else pick = opts[0];
+      const used = report._optUsed || (report._optUsed = {});
+      const pick = policy.chooseInboxOption(opts, it.k, { arm: CASE.arm, seen: seenSet(), used, stage: stageKey(st) });
+      if (!pick) break;
       const ok = await bySel(`button[onclick="inboxAct(${it.id},'${pick.id}')"]`, `inbox:${it.k}:${pick.id}`, { itemKind: it.k, title: it.t.slice(0, 60), oid: pick.id, label: pick.l.slice(0, 70) });
       if (!ok) break;
+      used[`${it.k}:${pick.id}`] = (used[`${it.k}:${pick.id}`] || 0) + 1;
       report.decisions.push({ q: cq, kind: it.k, oid: pick.id, title: it.t.slice(0, 70), choice: pick.l.slice(0, 80) });
       done++; await overlays();
     }
@@ -154,17 +179,30 @@ const STOP = opt.replayPrefix ? JSON.parse(fs.readFileSync(path.resolve(opt.repl
   }
   async function doStory() {
     await overlays();
-    const st = await snap(); if (!st.stories || st.cap < 1) return false;
+    let st = await snap(); if (!st.stories || st.cap < 1) return false;
     await nav("Stories");
     const btns = loc('.case .dec button[onclick^="sxDo("]');
     const count = await btns.count(); if (!count) return false;
-    let idx = 0; if (CASE.arm === "exploration") { report._storyIdx = ((report._storyIdx ?? -1) + 1) % count; idx = report._storyIdx; }
-    const b = btns.nth(idx);
-    const onclick = await b.getAttribute("onclick").catch(() => "");
-    const txt = clean(await b.innerText().catch(() => ""));
-    const m = /sxDo\(['"]([^'"]+)['"],\s*['"]([^'"]+)['"]\)/.exec(onclick || "");
-    const ok = await click(b, onclick || ("story:btn" + idx), m ? `story:${m[1]}:${m[2]}` : "story:choice", { label: txt.slice(0, 70) });
-    if (ok) report.decisions.push({ q: cq, kind: "story", actionId: m ? m[1] : "", choice: txt.slice(0, 70) });
+    const buttons = [];
+    for (let i = 0; i < count; i++) {
+      const b = btns.nth(i);
+      const onclick = await b.getAttribute("onclick").catch(() => "");
+      const txt = clean(await b.innerText().catch(() => ""));
+      const m = /sxDo\(\s*(\d+)\s*,\s*['"]([^'"]+)['"]\s*\)/.exec(onclick || "");
+      const actionId = m ? m[1] : "btn" + i, choice = m ? m[2] : "choice" + i;
+      const css = onclick ? `button[onclick="${onclick.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"]` : null;
+      buttons.push({ i, locator: b, onclick, txt, actionId, choice, css });
+    }
+    st = await snap();
+    const used = report._storyUsed || (report._storyUsed = {});
+    const chosen = policy.chooseStoryButton(buttons, { arm: CASE.arm, seen: seenSet(), used, stage: stageKey(st) });
+    if (!chosen) return false;
+    const cat = `story:${chosen.actionId}:${chosen.choice}`;
+    const ok = await click(chosen.locator, chosen.css || `story:btn${chosen.i}`, cat, { label: chosen.txt.slice(0, 70) });
+    if (ok) {
+      used[`${chosen.actionId}:${chosen.choice}`] = (used[`${chosen.actionId}:${chosen.choice}`] || 0) + 1;
+      report.decisions.push({ q: cq, kind: "story", actionId: chosen.actionId, choice: chosen.txt.slice(0, 70) });
+    }
     await overlays(); return ok;
   }
   async function doDraft() {
@@ -172,44 +210,50 @@ const STOP = opt.replayPrefix ? JSON.parse(fs.readFileSync(path.resolve(opt.repl
     let chosen = null;
     try { const scan = await page.evaluate(intel.SCAN()); const rank = intel.rank(scan, {}); chosen = rank.find(c => c.pass) || rank.find(c => c.feasible) || rank.find(c => c.chairOk) || null; } catch (e) { }
     if (!chosen) return false;
-    await nav("Drafting");
-    const chamber = page.getByLabel("Chamber for introduction"); if (chosen.ch && await chamber.count()) await chamber.selectOption(chosen.ch).catch(() => { });
-    if (await loc("#ttl").count()) await loc("#ttl").fill(chosen.nm);
-    if (await loc("#tx").count()) await loc("#tx").fill(chosen.text);
+    if (!(await loc("#ttl").count() && await loc("#ttl").first().isVisible().catch(() => false))) await nav("Drafting");
+    const chamberSel = 'select[aria-label="Chamber for introduction"]';
+    if (chosen.ch && await loc(chamberSel).count()) { await loc(chamberSel).selectOption(chosen.ch).catch(() => { }); toolStep("tool:select", chamberSel, { value: chosen.ch }); }
+    if (await loc("#ttl").count()) { await loc("#ttl").fill(chosen.nm); toolStep("tool:fill", "#ttl", { value: chosen.nm }); }
+    if (await loc("#tx").count()) { await loc("#tx").fill(chosen.text); toolStep("tool:fill", "#tx", { value: chosen.text }); }
     const a = await bySel('button:has-text("Analyze bill")', "bill:analyze", { title: chosen.nm });
     if (!a) return false;
+    await page.waitForTimeout(60);
     await bySel('button:has-text("Review for introduction")', "bill:review", { title: chosen.nm });
+    await page.waitForTimeout(60);
     const filed = await bySel('button:has-text("File this bill")', "bill:file", { title: chosen.nm });
     if (filed) { milestone("firstFiledBill", { q: cq, title: chosen.nm }); report.decisions.push({ q: cq, kind: "bill", action: "file", title: chosen.nm }); await overlays(); }
-    return filed;
+    return filed || a;
   }
   async function doCampaign(pref) {
     const st = await snap(); if (!st.camp || !st.camp.inRace) return false;
-    await nav("Elections");
-    const jump = loc('button[onclick^="jumpCamp"]').first();
-    if (await jump.count() && await jump.isVisible()) await click(jump, "campaign:open", "campaign:open");
-    const panel = loc("#campaign"); if (!(await panel.count())) return false;
+    const panel = loc("#campaign");
+    if (!(await panel.count() && await panel.first().isVisible().catch(() => false))) {
+      await nav("Elections");
+      const jump = loc('button[onclick^="jumpCamp"]').first();
+      if (await jump.count() && await jump.isVisible()) await click(jump, "tool:campaign-open", "tool:campaign-open");
+    }
+    if (!(await panel.count())) return false;
     const cands = [];
     const add = (sel, cat, label) => cands.push({ sel, cat, label });
     add('#campaign button[onclick="fund()"]', "campaign:fund", "raise money");
     add('#campaign button[onclick^="fieldBuy("]', "campaign:field", "field organization");
     add('#campaign button[onclick^="appear("]', "campaign:appear", "appearance");
-    add('#campaign button[onclick^="outreach()"]', "campaign:outreach", "town hall");
-    add('#campaign button[onclick^="prepDebate()"]', "campaign:debate", "debate prep");
+    add('#campaign button[onclick^="outreach("]', "campaign:outreach", "town hall");
+    add('#campaign button[onclick^="prepDebate("]', "campaign:debate", "debate prep");
     add('#campaign button[onclick^="adBuy("]', "campaign:ad", "ad buy");
     add('#campaign button[onclick^="askEnd("]', "campaign:endorse", "ask endorsement");
     const avail = [];
     for (const c of cands) { const l = loc(c.sel).first(); if (await l.count() && await l.isVisible() && await l.isEnabled()) avail.push(c); }
     if (!avail.length) return false;
-    const pick = pref ? (avail.find(a => a.cat === pref) || null) : chooseCategory(avail, st);
+    const pick = pref ? avail.find(a => a.cat === pref) : policy.rankAdaptive(avail.map(a => ({ ...a, cells: [a.cat] })), { seen: seenSet(), used: arena.freq, stage: stageKey(st) })[0];
     if (!pick) return false;
-    const ok = await click(loc(pick.sel), pick.sel, pick.cat, { label: pick.label });
+    const ok = await click(loc(pick.sel).first(), pick.sel, pick.cat, { label: pick.label });
     if (ok) report.decisions.push({ q: cq, kind: "campaign", action: pick.cat });
     await overlays(); return ok;
   }
   async function doNetwork(pref) {
     const st = await snap(); if (st.cap < 1 || st.off < 0) return false;
-    await nav("People");
+    if (!(await loc(".people-directory").count() && await loc(".people-directory").first().isVisible().catch(() => false))) await nav("People");
     const cands = [
       { sel: 'button[onclick^="mtAsk("]', cat: "network:mentor-ask", label: "ask mentor" },
       { sel: 'button[onclick="mtMeet()"]', cat: "network:mentor-meet", label: "meet mentor" },
@@ -219,32 +263,33 @@ const STOP = opt.replayPrefix ? JSON.parse(fs.readFileSync(path.resolve(opt.repl
     const avail = [];
     for (const c of cands) { const l = loc(c.sel).first(); if (await l.count() && await l.isVisible() && await l.isEnabled()) avail.push(c); }
     if (!avail.length) return false;
-    const pick = pref ? (avail.find(a => a.cat === pref) || null) : chooseCategory(avail, st);
+    const pick = pref ? avail.find(a => a.cat === pref) : policy.rankAdaptive(avail.map(a => ({ ...a, cells: [a.cat] })), { seen: seenSet(), used: arena.freq, stage: stageKey(st) })[0];
     if (!pick) return false;
-    const ok = await click(loc(pick.sel), pick.sel, pick.cat, { label: pick.label });
+    const ok = await click(loc(pick.sel).first(), pick.sel, pick.cat, { label: pick.label });
     if (ok) report.decisions.push({ q: cq, kind: "network", action: pick.cat });
     await overlays(); return ok;
   }
   async function doFund() {
     const st = await snap(); if (st.cap < 1 || st.off < 0) return false;
-    await nav("Office");
-    const f = loc('button[onclick="fund()"]').first();
+    let f = loc('button[onclick="fund()"]').first();
+    if (!(await f.count()) || !(await f.isVisible()) || !(await f.isEnabled())) { await nav("Office"); f = loc('button[onclick="fund()"]').first(); }
     if (!(await f.count()) || !(await f.isVisible()) || !(await f.isEnabled())) return false;
     const ok = await click(f, 'button[onclick="fund()"]', "office:fundraise", { label: "fundraise" });
     if (ok) report.decisions.push({ q: cq, kind: "office", action: "fundraise" });
     await overlays(); return ok;
   }
-  async function doElection() {
+  const currentOffFor = k => k === "ss" ? 3 : k === "gov" ? 1 : k === "uss" ? 5 : k === "pres" ? 2 : k === "ush" ? 4 : 99;
+  async function doElection(targetK) {
     const st = await snap(); if (!st.filingOpen) return false;
-    const k = CASE.route.find(r => { const x = st.rungs.find(y => y.k === r); return x && x.avail && x.ready && st.off !== (r === "ss" ? 3 : r === "gov" ? 1 : r === "uss" ? 5 : r === "pres" ? 2 : 99); });
+    const k = targetK || CASE.route.find(r => { const x = st.rungs.find(y => y.k === r); return x && x.avail && x.ready && st.off !== currentOffFor(r); });
     if (!k) return false;
     const r = st.rungs.find(x => x.k === k);
-    if (!r || !r.ready) return false;
+    if (!r || !r.avail || !r.ready || st.off === currentOffFor(k)) return false;
     await nav("Elections");
-    if (!(await loc(`button[onclick="cdSel('${k}')"]`).count())) { const ex = loc('button[onclick="cdOpen()"]').first(); if (await ex.count() && await ex.isVisible()) await click(ex, "elections:explore", "election:explore"); }
-    await bySel(`button[onclick="cdSel('${k}')"]`, "election:select-" + k);
+    if (!(await loc(`button[onclick="cdSel('${k}')"]`).count())) { const ex = loc('button[onclick^="cdOpen()"]').first(); if (await ex.count() && await ex.isVisible()) await click(ex, "tool:elections-explore", "tool:elections-explore"); }
+    await bySel(`button[onclick="cdSel('${k}')"]`, "tool:election-select-" + k);
     if (!r.legal && st.cap >= 1) {
-      const drive = loc(`button[onclick="balDrive('${k}')"]`).first();
+      const drive = loc(`button[onclick^="balDrive('${k}')"]`).first();
       if (await drive.count() && await drive.isVisible() && await drive.isEnabled()) { const ok = await click(drive, `balDrive:${k}`, "election:ballot-prep-" + k); await overlays(); return ok; }
       if (await bySel('button[onclick="fund()"]', "election:fundraise-" + k)) { await overlays(); return true; }
       return false;
@@ -261,7 +306,7 @@ const STOP = opt.replayPrefix ? JSON.parse(fs.readFileSync(path.resolve(opt.repl
       }
       return file;
     }
-    return true;
+    return false;
   }
   async function captureElection() {
     const en = await page.evaluate(() => G.en ? { k: G.en.k, yr: G.en.yr, mine: !!G.en.mine, myShare: G.en.myShare, cons: G.en.cons || "" } : null).catch(() => null);
@@ -270,7 +315,8 @@ const STOP = opt.replayPrefix ? JSON.parse(fs.readFileSync(path.resolve(opt.repl
     report._enKeys = report._enKeys || []; report._enKeys.push(key);
     const won = /sworn in/i.test(en.cons);
     report.elections.push({ q: cq, ...en, won });
-    report.eventCells.push(`event|election-${won ? "win" : "loss"}|${en.k}|office=${(await snap()).office}`);
+    const st = await snap();
+    addEventCell(`event|election-${won ? "win" : "loss"}|${en.k}|office=${st.office}`);
     milestone(won ? "firstWin" : "firstLoss", { q: cq, k: en.k, yr: en.yr });
   }
   async function advance() {
@@ -280,22 +326,21 @@ const STOP = opt.replayPrefix ? JSON.parse(fs.readFileSync(path.resolve(opt.repl
       const b = loc('button[onclick="nq(1)"]').first();
       if (!(await b.count()) || !(await b.isVisible()) || !(await b.isEnabled())) { fail("advance", "nq(1) absent"); break; }
       await click(b, 'button[onclick="nq(1)"]', "advance");
-      await page.waitForTimeout(90); await captureElection(); await overlays();
+      await page.waitForTimeout(50); await captureElection(); await overlays();
       const st = await snap();
       if (st.q > before) { report.decisions.push({ q: st.q, kind: "advance" }); return st; }
     }
     return await snap();
   }
   async function saveBoundary() {
-    const before = await snap(); const st = { ...before };
-    const beforeText = await page.evaluate(() => saveText());
+    const before = await snap(); const beforeText = await page.evaluate(() => saveText());
     await click(loc('.rail button[aria-label="Save and load"]'), 'rail:Save and load', "save:open");
     await page.waitForSelector(".drawer", { timeout: 6000 });
     await loc("#sl").selectOption("2");
     await click(loc(".drawer").getByRole("button", { name: "Save", exact: true }), "save:slot2", "save:save");
     await page.waitForFunction(() => typeof SB === "undefined" || !SB.pending, null, { timeout: 12000 }).catch(() => { });
     await page.waitForTimeout(200);
-    await page.screenshot({ path: path.join(SHOTS, "01-save-boundary.png"), animations: "disabled" });
+    if (!STOP) await page.screenshot({ path: path.join(SHOTS, "01-save-boundary.png"), animations: "disabled" });
     const x = loc(".drawer .x, .drawer [aria-label='Close']").first(); if (await x.count() && await x.isVisible()) await click(x, "drawer:x", "overlay"); else await page.keyboard.press("Escape");
     const afterAdvance = await advance();
     await click(loc('.rail button[aria-label="Save and load"]'), 'rail:Save and load:load', "save:open");
@@ -310,127 +355,157 @@ const STOP = opt.replayPrefix ? JSON.parse(fs.readFileSync(path.resolve(opt.repl
     const rec = { q: before.q, slot: 2, advancedQ: afterAdvance.q, loadedQ: after.q, sameText: beforeText === afterText, beforeHash: sha(beforeText), afterHash: sha(afterText),
       sameFields: JSON.stringify([before.q, before.off, before.camp, before.laws, before.cash, before.run]) === JSON.stringify([after.q, after.off, after.camp, after.laws, after.cash, after.run]) };
     report.saveLoad.push(rec);
-    report.eventCells.push(`save|boundary=q${before.q}|result=${rec.sameText && rec.sameFields ? "exact" : "mismatch"}`);
+    addEventCell(`save|boundary=q${before.q}|result=${rec.sameText && rec.sameFields ? "exact" : "mismatch"}`);
     if (!rec.sameText || !rec.sameFields) fail("save boundary parity", "saveText or fields differ after load");
     return rec;
+  }
+
+  function explorationCandidates(st) {
+    const cands = [];
+    if (st.off >= 0 && st.liveBills.length < 2) cands.push({ cat: "bill:draft", cells: ["bill:analyze", "bill:review", "bill:file"], prio: 4, fn: doDraft });
+    if (st.camp && st.camp.inRace) {
+      for (const cat of ["campaign:debate", "campaign:outreach", "campaign:appear", "campaign:fund", "campaign:field", "campaign:ad", "campaign:endorse"]) cands.push({ cat, cells: [cat], prio: 3, fn: () => doCampaign(cat) });
+    }
+    if (st.off >= 0) {
+      for (const cat of ["network:call-round", "network:mentor-ask", "network:visit", "network:mentor-meet"]) cands.push({ cat, cells: [cat], prio: 2, fn: () => doNetwork(cat) });
+    }
+    if (st.filingOpen) {
+      for (const k of CASE.route) {
+        const r = st.rungs.find(x => x.k === k);
+        if (!r || !r.avail || !r.ready || st.off === currentOffFor(k)) continue;
+        if (r.legal) cands.push({ cat: `election:file-${k}`, cells: [`election:review-${k}`, `election:file-${k}`], prio: 5, fn: () => doElection(k) });
+        else cands.push({ cat: `election:ballot-prep-${k}`, cells: [`election:ballot-prep-${k}`], prio: 5, fn: () => doElection(k) });
+      }
+    }
+    if (!st.camp) cands.push({ cat: "office:fundraise", cells: ["office:fundraise"], prio: 0, fn: doFund });
+    return cands;
+  }
+  async function replayPrefix() {
+    const moves = STOP.replayPrefix.moves || [];
+    for (let i = 0; i < moves.length; i++) {
+      const m = moves[i];
+      await overlays();
+      if (!m.sel) { fail("replay step", "missing selector for " + m.kind); continue; }
+            if (m.kind === "tool:fill") {
+        if (!(await loc(m.sel).count())) fail("replay fill", m.sel);
+        else await loc(m.sel).fill(m.value);
+      } else if (m.kind === "tool:select") {
+        if (!(await loc(m.sel).count())) fail("replay select", m.sel);
+        else await loc(m.sel).selectOption(m.value).catch(e => fail("replay select", String(e.message || e).split("\n")[0]));
+      } else if (m.kind === "advance") {
+        const ok = await click(loc(m.sel), m.sel, "advance");
+        if (!ok) fail("replay advance", m.sel);
+        await page.waitForTimeout(50); await captureElection(); await overlays();
+      } else {
+        const ok = await click(loc(m.sel), m.sel, m.kind, m.extra);
+        if (!ok) fail("replay step", m.kind + " " + m.sel);
+        await overlays();
+      }
+    }
   }
 
   // ---- run
   await wizard();
   cq = (await snap()).q;
-  await page.screenshot({ path: path.join(SHOTS, "00-start.png"), animations: "disabled" });
+  if (!STOP) await page.screenshot({ path: path.join(SHOTS, "00-start.png"), animations: "disabled" });
   {
     const st0 = await snap(); report.initial = { q: st0.q, state: st0.state, party: st0.party, office: st0.office, off: st0.off, seed: CASE.seed };
     if (!report.milestones.wizardStart) milestone("wizardStart", { q: st0.q, seed: CASE.seed });
     const key = `state|office=${st0.off}:${st0.office}|camp=${stageOf(st0)}|intent=${intentOf(st0)}`; addCell("stateCells", key);
   }
-  let saveDone = false;
-  if (!STOP) save();
-  for (let step = 0; step < 500; step++) {
-    const st = await snap();
-    if (STOP && report.moves.length >= STOP.replayPrefix.nMoves) break;
-    if (st.q >= BUDGET.quarters && !STOP) break;
-    cq = st.q;
-    stateCell(st);
-    if (CASE.arm === "exploration") {
-      if (!saveDone && cq >= BUDGET.save_boundary_quarter && !STOP) { saveDone = true; await saveBoundary(); stateCell(await snap()); }
-      let slots = 0; const tried = new Set(); let inboxN = 0, storyN = 0;
+  if (STOP) {
+    await replayPrefix();
+  } else {
+    let saveDone = false;
+    saveFile();
+    for (let step = 0; step < 500; step++) {
+      const st = await snap();
+      if (st.q >= BUDGET.quarters) break;
+      cq = st.q;
+      stateCell(st);
+      if (!report._qInbox?.includes(cq)) { report._qInbox = report._qInbox || []; report._qInbox.push(cq); await doInbox(); }
+      stateCell(await snap());
+      if (!report._qStory?.includes(cq)) { report._qStory = report._qStory || []; report._qStory.push(cq); await doStory(); }
+      stateCell(await snap());
+      if (!saveDone && cq >= BUDGET.save_boundary_quarter) { saveDone = true; await saveBoundary(); stateCell(await snap()); }
+      let slots = 0; const tried = new Set();
       while (slots < BUDGET.slots_per_quarter) {
-        if (STOP && report.moves.length >= STOP.replayPrefix.nMoves) break;
-        const s = await snap(); if (s.cap < 1) break;
-        const before = report.moves.length;
-        const freshInbox = s.inbox.some(it => it.opts.some(o => !o.lock && freshCell("inbox:" + it.k + ":" + o.id, s)));
-        const cands = [];
-        if (storyN < BUDGET.story_decisions_per_quarter && s.stories) cands.push({ key: "story", fresh: freshPrefix("story:", s), prio: 6, fn: doStory });
-        if (inboxN < BUDGET.inbox_decisions_per_quarter && s.inbox.length) cands.push({ key: "inbox", fresh: freshInbox, prio: 5, fn: () => doInbox(1) });
-        if (s.off >= 0 && s.liveBills.length < 2) cands.push({ key: "bill", fresh: freshPrefix("bill:", s), prio: 4, fn: doDraft });
-        for (const cp of ["campaign:field", "campaign:appear", "campaign:outreach", "campaign:debate", "campaign:ad", "campaign:endorse", "campaign:fund"]) cands.push({ key: cp, fresh: freshCell(cp, s), prio: 3, fn: () => doCampaign(cp) });
-        for (const np of ["network:visit", "network:call-round", "network:mentor-meet", "network:mentor-ask"]) cands.push({ key: np, fresh: freshCell(np, s), prio: 2, fn: () => doNetwork(np) });
-        cands.push({ key: "election", fresh: freshPrefix("election:", s), prio: 1, fn: doElection });
-        cands.push({ key: "office:fundraise", fresh: freshCell("office:fundraise", s), prio: 0, fn: doFund });
-        const score = c => ((c.fresh ? 1000 : 0) - (freq[c.key] || 0) * 10 + c.prio);
-        const order = cands.filter(c => !tried.has(c.key)).sort((a, b) => score(b) - score(a));
-        let progressed = false, used = null;
-        for (const c of order) {
-          const b4 = report.moves.length; await c.fn();
-          if (report.moves.length > b4) { progressed = true; used = c; break; }
-          tried.add(c.key);
+        const s = await snap(); if (s.cap < 1 || slots >= BUDGET.slots_per_quarter) break;
+        const mBefore = meaningfulCount();
+        if (CASE.arm === "exploration") {
+          report._candUse = report._candUse || {};
+          const keyState = `${stageOf(s)}|${Math.floor(s.cash / 10)}|${s.q}`;
+          report._unavail = report._unavail || {};
+          const ordered = policy.rankAdaptive(explorationCandidates(s), { seen: seenSet(), used: report._candUse, stage: stageKey(s) });
+          let progressed = false;
+          for (const c of ordered) {
+            const ukey = c.cat + "|" + keyState;
+            if (report._unavail[ukey] === s.q) continue;
+            const beforeM = meaningfulCount();
+            await c.fn();
+            if (meaningfulCount() > beforeM) { report._candUse[c.cat] = (report._candUse[c.cat] || 0) + 1; progressed = true; break; }
+            report._unavail[ukey] = s.q;
+          }
+          if (!progressed) break;
+        } else {
+          const seq = [
+            { cat: "bill:draft", fn: doDraft },
+            { cat: "campaign:fund", fn: () => doCampaign("campaign:fund") },
+            { cat: "network:call-round", fn: () => doNetwork("network:call-round") },
+            { cat: "election", fn: () => doElection(null) },
+            { cat: "office:fundraise", fn: doFund }
+          ];
+          let progressed = false;
+          for (let si = 0; si < seq.length; si++) {
+            if (tried.has(si)) continue;
+            tried.add(si);
+            const beforeM = meaningfulCount(); await seq[si].fn();
+            if (meaningfulCount() > beforeM) { progressed = true; break; }
+          }
+          if (!progressed) break;
         }
-        if (!progressed) break;
-        if (used.key === "inbox") inboxN++; else if (used.key === "story") storyN++;
+        if (meaningfulCount() === mBefore) break;
         slots++;
-        for (const m of report.moves.slice(before)) if (meaningfulKind(m.kind)) freq[m.kind] = (freq[m.kind] || 0) + 1;
       }
-    } else {
-      // free decisions bounded per quarter
-    if (!report._qInbox?.includes(cq)) { report._qInbox = report._qInbox || []; report._qInbox.push(cq); await doInbox(); }
-    stateCell(await snap());
-    if (!report._qStory?.includes(cq)) { report._qStory = report._qStory || []; report._qStory.push(cq); await doStory(); }
-    stateCell(await snap());
-    if (!saveDone && cq >= BUDGET.save_boundary_quarter && !STOP) { saveDone = true; await saveBoundary(); stateCell(await snap()); }
-    if (STOP && report.moves.length >= STOP.replayPrefix.nMoves) break;
-    // slot moves: same cap 4 per quarter; explore re-checks eligibility after every move
-    let slots = 0; const tried = new Set();
-    while (slots < BUDGET.slots_per_quarter) {
-      if (STOP && report.moves.length >= STOP.replayPrefix.nMoves) break;
-      const s = await snap(); if (s.cap < 1 || slots >= BUDGET.slots_per_quarter) break;
-      const before = report.moves.length;
-      const cands = [
-        { cat: "bill:draft", fn: doDraft, prio: 4 },
-        { cat: "campaign", fn: () => doCampaign(null), prio: 3 },
-        { cat: "network", fn: () => doNetwork(null), prio: 2 },
-        { cat: "election", fn: doElection, prio: 1 },
-        { cat: "office:fundraise", fn: doFund, prio: 0 }
-      ];
-      if (CASE.arm === "exploration") { break; } else {
-        // fixed baseline order: attempt each policy type once per quarter, in frozen order, until the 4-slot budget is used
-        const seq = [doDraft, () => doCampaign("campaign:fund"), () => doNetwork("network:call-round"), doElection, doFund];
-        for (let si = 0; si < seq.length; si++) { if (tried.has(si)) continue; tried.add(si); const b4 = report.moves.length; await seq[si](); if (report.moves.length > b4) break; }
-      }
-      if (report.moves.length === before) break;
-      slots++; for (const m of report.moves.slice(before)) freq[m.kind] = (freq[m.kind] || 0) + 1;
-      if (STOP && report.moves.length >= STOP.replayPrefix.nMoves) break;
+      const stNow = await snap();
+      if (stNow.q >= BUDGET.quarters) break;
+      const prevQ = cq; await advance();
+      cq = (await snap()).q;
+      if (cq <= prevQ) { fail("stalled", "quarter did not advance; stopping this run at q" + prevQ); break; }
+      if (!report._shots?.includes(cq) && (cq <= 2 || cq === BUDGET.quarters - 1 || cq === BUDGET.quarters)) { report._shots = report._shots || []; report._shots.push(cq); await overlays(); await page.screenshot({ path: path.join(SHOTS, `q${String(cq).padStart(2, "0")}.png`), animations: "disabled" }).catch(() => { }); }
+      if (report.moves.length % 30 === 0) saveFile();
     }
-
-    }    if (STOP && report.moves.length >= STOP.replayPrefix.nMoves) break;
-    const stNow = await snap();
-    if (stNow.q >= BUDGET.quarters) break;
-    const prevQ = cq; await advance();
-    cq = (await snap()).q;
-    if (cq <= prevQ && !STOP) { fail("stalled", "quarter did not advance; stopping this run at q" + prevQ); break; }
-    if (!report._shots?.includes(cq) && (cq <= 2 || cq === BUDGET.quarters - 1 || cq === BUDGET.quarters)) { report._shots = report._shots || []; report._shots.push(cq); await overlays(); await page.screenshot({ path: path.join(SHOTS, `q${String(cq).padStart(2, "0")}.png`), animations: "disabled" }).catch(() => { }); }
-    if (!STOP && report.moves.length % 30 === 0) save();
   }
   report.cells = [...report.stateCells, ...report.actionCells, ...report.eventCells];
   if (STOP) {
     const s = await snap(); const sig = await sigOf(s);
     const exp = STOP.replayPrefix.expect;
     const obsState = { q: sig.q, off: sig.off, office: sig.office, run: sig.run, camp: sig.camp, registered: sig.registered, mismatch: sig.mismatch, laws: sig.laws, cash: sig.cash };
+    const targetCell = STOP.replayPrefix.targetCell;
+    const targetObserved = !targetCell || report.cells.includes(targetCell);
     if (!exp) {
-      report.replay = { mode: "record-expectation", nMoves: STOP.replayPrefix.nMoves, observedState: obsState, observedCells: sig.cells, movesPrefix: report.moves.slice(0, STOP.replayPrefix.nMoves).map(m => m.kind + "@" + m.q) };
+      report.replay = { mode: "record-expectation", nMoves: STOP.replayPrefix.nMoves, targetCell, targetObserved, observedState: obsState, observedCells: sig.cells, movesPrefix: report.moves.slice(0, STOP.replayPrefix.nMoves).map(m => m.kind + "@" + m.q) };
       report.status = "replay-recorded";
     } else {
-      report.replay = { mode: "validate", nMoves: STOP.replayPrefix.nMoves, expected: exp, observed: { state: obsState, cells: sig.cells }, sameState: JSON.stringify(exp.state) === JSON.stringify(obsState), sameCells: exp.cells === sig.cells, movesPrefix: report.moves.slice(0, STOP.replayPrefix.nMoves).map(m => m.kind + "@" + m.q) };
-      report.replay.pass = report.replay.sameState && report.replay.sameCells;
+      report.replay = { mode: "validate", nMoves: STOP.replayPrefix.nMoves, targetCell, targetObserved, expected: exp, observed: { state: obsState, cells: sig.cells }, sameState: JSON.stringify(exp.state) === JSON.stringify(obsState), sameCells: exp.cells === sig.cells, movesPrefix: report.moves.slice(0, STOP.replayPrefix.nMoves).map(m => m.kind + "@" + m.q) };
+      report.replay.pass = report.replay.sameState && report.replay.sameCells && targetObserved && report.failures.length === 0;
       report.status = report.replay.pass ? "replay-pass" : "replay-fail";
-      if (!report.replay.pass) fail("prefix replay", "state or cell count differs from recorded prefix");
+      if (!report.replay.pass) fail("prefix replay", "state, cell count, target cell or replay step failed");
     }
   } else {
     const s = await snap();
     report.final = { q: s.q, off: s.off, office: s.office, state: s.state, party: s.party, cash: s.cash, laws: s.laws, lawTitles: s.lawTitles, camp: s.camp, run: s.run, registered: s.registered, mismatch: s.mismatch, standing: s.standing, cells: report.cells.length, moves: report.moves.length };
     report.status = "completed";
-    // choose exact prefix: earliest meaningful move that reached a new action cell; plus first filing if any
-    const replayTarget = report.cellsPending.find(c => /^act\|(inbox|election|bill|story)/.test(c.key)) || report.cellsPending[0];
+    const replayTarget = report.cellsPending.find(c => /^act\|(inbox|story)/.test(c.key)) || report.cellsPending.find(c => /^act\|(election)/.test(c.key)) || report.cellsPending.find(c => /^act\|/.test(c.key)) || report.cellsPending[0];
     if (replayTarget) {
       const nMoves = Math.max(1, replayTarget.move || 1);
       const prefixMoves = report.moves.slice(0, nMoves);
-      // reconstruct state expectation by re-running the same case with the frozen prefix; store target definition only
-      report.replayPrefix = { targetCell: replayTarget.key, targetQ: replayTarget.q, nMoves, moves: prefixMoves.map(m => ({ n: m.n, q: m.q, kind: m.kind, sel: m.sel })) };
+      report.replayPrefix = { targetCell: replayTarget.key, targetQ: replayTarget.q, nMoves, moves: prefixMoves.map(m => ({ n: m.n, q: m.q, kind: m.kind, sel: m.sel, ...(m.value !== undefined ? { value: m.value } : {}) })) };
     }
     await overlays(); await page.screenshot({ path: path.join(SHOTS, "99-final.png"), animations: "disabled" }).catch(() => { });
   }
   report.finishedAt = new Date().toISOString(); report.browserMs = Date.now() - t0;
-  save();
-  console.log(JSON.stringify({ case: CASE.id, arm: CASE.arm, status: report.status, q: report.final ? report.final.q : cq, moves: report.moves.length, decisions: report.decisions.length, cells: report.cells.length, stateCells: report.stateCells.length, actionCells: report.actionCells.length, eventCells: report.eventCells.length, saveLoad: report.saveLoad.map(s => ({ q: s.q, exact: s.sameText && s.sameFields })), elections: report.elections.map(e => `${e.k}:${e.yr}:${e.won ? "W" : "L"}`), failures: report.failures.length, pageErrors: report.pageErrors.length, consoleErrors: report.consoleErrors.length, browserMs: report.browserMs }, null, 2));
+  saveFile();
+  console.log(JSON.stringify({ case: CASE.id, arm: CASE.arm, status: report.status, q: report.final ? report.final.q : cq, moves: report.moves.length, meaningful: meaningfulCount(), decisions: report.decisions.length, cells: report.cells.length, stateCells: report.stateCells.length, actionCells: report.actionCells.length, eventCells: report.eventCells.length, saveLoad: report.saveLoad.map(s => ({ q: s.q, exact: s.sameText && s.sameFields })), elections: report.elections.map(e => `${e.k}:${e.yr}:${e.won ? "W" : "L"}`), failures: report.failures.length, pageErrors: report.pageErrors.length, consoleErrors: report.consoleErrors.length, browserMs: report.browserMs }, null, 2));
   await browser.close();
-})().catch(e => { report.status = "failed"; report.failures.push({ q: report.curQ ?? null, label: "fatal", why: String(e.message || e).slice(0, 300) }); report.finishedAt = new Date().toISOString(); report.browserMs = Date.now() - t0; try { save(); } catch (_) { } console.error("FATAL", e.message); process.exit(1); });
+})().catch(e => { report.status = "failed"; report.failures.push({ q: report.curQ ?? null, label: "fatal", why: String(e.message || e).slice(0, 300) }); report.finishedAt = new Date().toISOString(); report.browserMs = Date.now() - t0; try { saveFile(); } catch (_) { } console.error("FATAL", e.message); process.exit(1); });

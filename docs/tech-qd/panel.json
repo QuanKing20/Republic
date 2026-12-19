@@ -1,12 +1,17 @@
 {
-  "schema": "republic-tech-qd-panel/1",
+  "schema": "republic-tech-qd-panel/2",
   "mission": "TECH-QD",
   "dispatch": "TECH-1219-v1",
   "assignment_comment": 7871695849,
   "owner": "fb2-tech-qd-1219",
   "branch": "freebuff/tech-qd-1219",
   "base": "ea0d60056811ea9ac4f2a88b359e5a74eb70ae2d",
-  "frozen_at": "2026-12-19T19:05:00Z",
+  "policy_version": 2,
+  "frozen_at": "2026-12-19T18:59:22Z",
+  "supersedes": {
+    "path": "docs/tech-qd/attempts/policy-v1/panel.json",
+    "reason": "v1 exploration loop counted navigation clicks as progress and burned each 4-slot budget on repeated tab clicks without using schedule slots; raw runs and panel are retained under docs/tech-qd/raw/attempts-policy-v1 and docs/tech-qd/attempts/policy-v1. v2 uses the same frozen seeds, cases and budget before any v2 run."
+  },
   "artifact": {
     "selection": "CH91 comparison artifact #378 SHA-256 f00cde7906c24d0929bd3f50ddd6188b319dd38fd6274fabab4e94842f57a4be was not locally available in Temp, Downloads or project folders. Per dispatch label, use the qualified #368 package pinned in CH90 in disposable isolated browser contexts only. Revision/namespace difference is labeled; no CH91 fixes are claimed.",
     "pr": 368,
@@ -31,15 +36,16 @@
     "filing mismatch (G.run intent differs from active campaign registration)"
   ],
   "policy": {
-    "baseline": "Fixed order every quarter: 2 inbox decisions (first available option), 1 story decision (first visible), draft/file one bill if none live, one campaign action, one network action, one ballot-prep or filing action, one fundraise; bounded by 4 schedule slots.",
-    "exploration": "Coverage-guided same budget: before each move, choose among available real controls the move whose behavior cell (category + office + actual campaign stage) is unseen in this run, then least-used category; cycles inbox/story options to discover unseen legal decision/authority categories. Deterministic tie-break.",
+    "baseline": "Fixed order every quarter, each policy type tried once per quarter in frozen order: draft/file one bill if fewer than two live, campaign fundraise, network call round, ballot-prep or filing, office fundraise; bounded by 4 schedule slots. Navigation and quarter advance are tools, not progress or behavior cells.",
+    "exploration": "Coverage-guided same budget (v2): before each slot, rank actual legal UI candidate actions by unseen expected behavior cells at the current office and campaign stage (multi-cell bill analyze/review/file candidate counts each expected cell), then least-used candidate category, then fixed priority/order. Cycle inbox options and story buttons toward unseen legal decision/authority cells. Attempts that yield no meaningful action are cached unavailable for the current office/stage/cash bucket/quarter. Navigation, advance and overlay clicks are tools; they are not progress and never produce behavior cells.",
     "legal_only": true,
     "no_state_writes": true,
     "no_seed_shopping": true,
     "no_forced_wins": true,
     "no_simulation_edits": true,
+    "tools_excluded_from_behavior_cells": ["nav:*", "advance", "overlay", "tool:*"],
     "save_boundary": "At q4 run actual Save and Load UI slot 2 save, advance one real quarter, load slot 2, compare saveText hash and key fields; this is the save boundary cell.",
-    "prefix_replay": "Each run records exact ordered meaningful moves and first-N-move state expectation; replay runs the same frozen case from a fresh browser with the same controls and validates the observed outcome."
+    "prefix_replay": "Each run records exact ordered real-UI steps (selectors; form fill/select values for bill drafting) up to an observed meaningful target cell. Replay executes those stored steps in a fresh browser and validates state, unique cell count, target cell and zero replay failures."
   },
   "cases": [
     { "id": "oh-d-base-d1", "panel": "discovery", "arm": "baseline", "seed": 7351, "state": "OH", "party": "D", "start": "office", "district": "safe", "age": 40, "background": "teacher", "priorities": ["edu", "hlt"], "quarter_budget": 12, "route": ["ss", "gov", "uss", "pres"] },

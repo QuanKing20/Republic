@@ -1,5 +1,6 @@
 {
-  "schema": "republic-tech-qd-receipts/1",
+  "schema": "republic-tech-qd-receipts/2",
+  "policyVersion": 2,
   "mission": "TECH-QD",
   "dispatch": "TECH-1219-v1",
   "branch": "freebuff/tech-qd-1219",
@@ -14,58 +15,60 @@
   },
   "panel": {
     "path": "docs/tech-qd/panel.json",
-    "sha256": "cff3cfd5caf72098962a021662febfe1c5239a6b9587ce783224e648c29f91dc"
+    "sha256": "48bbdeac9f3d8cf595e9056c468d17b974d6cb444618274f7564637941964ffa",
+    "frozenAt": "2026-12-19T18:59:22Z",
+    "supersedes": "docs/tech-qd/attempts/policy-v1/panel.json"
   },
   "summary": {
     "json": {
       "path": "docs/tech-qd/summary.json",
-      "sha256": "96a64a5009dc3c7886181d0c25e7bdf62861ff2a2abaf5b2a2943a8fd14ea9f6"
+      "sha256": "e822025c183e85a4073639df83bb110cd106a44f1e5142f7aea047c29946a182"
     },
     "csv": {
       "path": "docs/tech-qd/summary.csv",
-      "sha256": "77e877fd20eafd081ac0bacc9e2172e2a9a319250e5381533d487ee4f8570cbb"
+      "sha256": "8feced4e08b2ff5aa182751582ad40bf3e0173385fb7cd3bec0dea984fc99a60"
     }
   },
   "raw": [
     {
       "case": "oh-d-base-d1",
       "path": "docs/tech-qd/raw/oh-d-base-d1.json",
-      "sha256": "e939aeddf0e625e845a99905332a7c16347731e312ef0e85d906bf3badcec0a6"
+      "sha256": "a5710afae2d80b3c990856ba396d80a50d413397bfcf4f6269ab7c1e04cb4076"
     },
     {
       "case": "oh-d-explore-d1",
       "path": "docs/tech-qd/raw/oh-d-explore-d1.json",
-      "sha256": "ff970e53267473c124fa7870dafed63fcec64666842938f4caf02a2da7868383"
+      "sha256": "ec36b842d4cd6d028d2e8dcfc3d38650674c156ac4df85461dd6e4c2d88244af"
     },
     {
       "case": "oh-d-base-d2",
       "path": "docs/tech-qd/raw/oh-d-base-d2.json",
-      "sha256": "64705f0f1e56e036c6f4250da013678eb2dd818db924356e6a0a2d91a8ab464d"
+      "sha256": "661e167c24551d68c40ae7c3380fc2c0ce377ed7ddd03b206eb210f6d222d34b"
     },
     {
       "case": "oh-d-explore-d2",
       "path": "docs/tech-qd/raw/oh-d-explore-d2.json",
-      "sha256": "ffc9284002f04deb45f831e98850a6c2259d10ba86a75b51a1986e179e1be5c8"
+      "sha256": "540e9cd242d8f63b70075a31e3518b5445f8d925d4d0fbb5186f4bef2a8bc510"
     },
     {
       "case": "oh-d-base-h1",
       "path": "docs/tech-qd/raw/oh-d-base-h1.json",
-      "sha256": "d06da053231ca8a7c025399ec4d09f51c3c344cdfaa6c865a7fa1c87afb3c07c"
+      "sha256": "3c0131b572412a6130cd217f9a909b0fd30ec035fe66f2857266f61d79208809"
     },
     {
       "case": "oh-d-explore-h1",
       "path": "docs/tech-qd/raw/oh-d-explore-h1.json",
-      "sha256": "cb704d7464c4e055eba25d06e514b47f321e4449f8795ed2645eb592313841bc"
+      "sha256": "c774dc1e34b2cc594dcaf46e0938bb589f3b42e2a24eb20e90f3610681720a2e"
     },
     {
       "case": "oh-d-base-h2",
       "path": "docs/tech-qd/raw/oh-d-base-h2.json",
-      "sha256": "b920e31b6037314bfd4f72e9df45bb57a98d91998c95a96aace316179eb4d2a4"
+      "sha256": "361c4c3b0b30d2802acb3651cd0cbe375d192939c8177eab6cb29c358c8a22ac"
     },
     {
       "case": "oh-d-explore-h2",
       "path": "docs/tech-qd/raw/oh-d-explore-h2.json",
-      "sha256": "d0c399f97fb79d7febc50073d0ca0675697945e421325ea85c8fbc4c1f879fc6"
+      "sha256": "56f6e8b976e1bc30afc5e0dd2b927cdd3a753d2d7b57a2a5e9f7dc51bf5eb66e"
     }
   ],
   "isolationRaw": [
@@ -75,6 +78,194 @@
     }
   ],
   "oldAttempts": {
+    "policyV1": [
+      {
+        "path": "docs/tech-qd/raw/attempts-policy-v1/oh-d-base-d1.json",
+        "sha256": "096846637f35eab2469f5f5f05095a07288c8d1c2082d786cd9f5f18bbf016dc"
+      },
+      {
+        "path": "docs/tech-qd/raw/attempts-policy-v1/oh-d-base-d2.json",
+        "sha256": "69eb0a821267229a02e276046fa8dcb3e949ec46cd0e291bb8b117ba9faae90a"
+      },
+      {
+        "path": "docs/tech-qd/raw/attempts-policy-v1/oh-d-base-h1.json",
+        "sha256": "cf62378e70178712a64429880c0d115b5228d8447d7cfd169807003087fc1310"
+      },
+      {
+        "path": "docs/tech-qd/raw/attempts-policy-v1/oh-d-base-h2.json",
+        "sha256": "54c4ff03b3ae61829bbf435c87b6c26113bc8d86d390d54bfa259acfd43138d8"
+      },
+      {
+        "path": "docs/tech-qd/raw/attempts-policy-v1/oh-d-explore-d1.json",
+        "sha256": "4df34314ea114bd1092162af327d9ba6f6a64849646f691edb253059bbc337fc"
+      },
+      {
+        "path": "docs/tech-qd/raw/attempts-policy-v1/oh-d-explore-d2.json",
+        "sha256": "01b4ebcf0ddf8e2493df124ff3856a7937dcb63498873658ca4db9284190b235"
+      },
+      {
+        "path": "docs/tech-qd/raw/attempts-policy-v1/oh-d-explore-h1.json",
+        "sha256": "2df8f54f403c6992a5610860719943af58a4c0dfe3f81555fac572407b60e501"
+      },
+      {
+        "path": "docs/tech-qd/raw/attempts-policy-v1/oh-d-explore-h2.json",
+        "sha256": "ebebad723e626bfe96a766a927890cde1f603f52441f9bf10eb8b2b8b670e153"
+      },
+      {
+        "path": "docs/tech-qd/raw/attempts-policy-v1/replay-record-oh-d-explore-d1.json",
+        "sha256": "44f80a295218d6ffb1d238786ff7fe2450fdbc359cbf9ae0431cefb2ece1d43f"
+      },
+      {
+        "path": "docs/tech-qd/raw/attempts-policy-v1/replay-validate-oh-d-explore-d1.json",
+        "sha256": "6b67fc33b318af6453eb25e419f07fe22156744d2622ffe82f94e2727aa220c8"
+      }
+    ],
+    "policyV1Meta": [
+      {
+        "path": "docs/tech-qd/attempts/policy-v1/panel.json",
+        "sha256": "cff3cfd5caf72098962a021662febfe1c5239a6b9587ce783224e648c29f91dc"
+      },
+      {
+        "path": "docs/tech-qd/attempts/policy-v1/prefix.json",
+        "sha256": "e75f66b89baeea3ef155d48fe9e632d2289f40343bfc650f2180086c6f21c680"
+      },
+      {
+        "path": "docs/tech-qd/attempts/policy-v1/receipts.json",
+        "sha256": "70940bcf0a42eeb970cc6537df3d03b9020281eff7610f16072fd94922b06cce"
+      },
+      {
+        "path": "docs/tech-qd/attempts/policy-v1/replay.json",
+        "sha256": "955098ddf2659b5dac6411805f05c25d63919fb9902e3077d001320c4ec270c2"
+      },
+      {
+        "path": "docs/tech-qd/attempts/policy-v1/summary.csv",
+        "sha256": "14af5cd19ca1ef5cee3bdf72e9c3a82310d164f64bb03769bc3e3852859fa013"
+      },
+      {
+        "path": "docs/tech-qd/attempts/policy-v1/summary.json",
+        "sha256": "2344014ed05aed353766679cdce5e4b173551dbc2dfafbe9d24bd46c165874cb"
+      }
+    ],
+    "remoteAdaptive": [
+      {
+        "path": "docs/tech-qd/attempts/remote-adaptive/README.md",
+        "sha256": "136a5a97d13ac1d54f94ca0f6c69046d55197b301d98191b2f43e1c4798d5f48"
+      },
+      {
+        "path": "docs/tech-qd/attempts/remote-adaptive/panel.json",
+        "sha256": "cff3cfd5caf72098962a021662febfe1c5239a6b9587ce783224e648c29f91dc"
+      },
+      {
+        "path": "docs/tech-qd/attempts/remote-adaptive/prefix.json",
+        "sha256": "f314a9bdcafd529e9ec08950c73d26da64ffc78ba2d8ae7be50df481b2cb7672"
+      },
+      {
+        "path": "docs/tech-qd/attempts/remote-adaptive/raw/oh-d-base-d1.json",
+        "sha256": "e939aeddf0e625e845a99905332a7c16347731e312ef0e85d906bf3badcec0a6"
+      },
+      {
+        "path": "docs/tech-qd/attempts/remote-adaptive/raw/oh-d-base-d2.json",
+        "sha256": "64705f0f1e56e036c6f4250da013678eb2dd818db924356e6a0a2d91a8ab464d"
+      },
+      {
+        "path": "docs/tech-qd/attempts/remote-adaptive/raw/oh-d-base-h1.json",
+        "sha256": "d06da053231ca8a7c025399ec4d09f51c3c344cdfaa6c865a7fa1c87afb3c07c"
+      },
+      {
+        "path": "docs/tech-qd/attempts/remote-adaptive/raw/oh-d-base-h2.json",
+        "sha256": "b920e31b6037314bfd4f72e9df45bb57a98d91998c95a96aace316179eb4d2a4"
+      },
+      {
+        "path": "docs/tech-qd/attempts/remote-adaptive/raw/oh-d-explore-d1.json",
+        "sha256": "ff970e53267473c124fa7870dafed63fcec64666842938f4caf02a2da7868383"
+      },
+      {
+        "path": "docs/tech-qd/attempts/remote-adaptive/raw/oh-d-explore-d2.json",
+        "sha256": "ffc9284002f04deb45f831e98850a6c2259d10ba86a75b51a1986e179e1be5c8"
+      },
+      {
+        "path": "docs/tech-qd/attempts/remote-adaptive/raw/oh-d-explore-h1.json",
+        "sha256": "cb704d7464c4e055eba25d06e514b47f321e4449f8795ed2645eb592313841bc"
+      },
+      {
+        "path": "docs/tech-qd/attempts/remote-adaptive/raw/oh-d-explore-h2.json",
+        "sha256": "d0c399f97fb79d7febc50073d0ca0675697945e421325ea85c8fbc4c1f879fc6"
+      },
+      {
+        "path": "docs/tech-qd/attempts/remote-adaptive/receipts.json",
+        "sha256": "d0e28399d44531af1761c97642e386a441c7db4a4606bdb632ec256a97ba2857"
+      },
+      {
+        "path": "docs/tech-qd/attempts/remote-adaptive/replay-record3/oh-d-explore-d1.json",
+        "sha256": "21f053ab9f019dfba75f590b8f3f77da3de4b1eabd02e135bdfae75ce6453850"
+      },
+      {
+        "path": "docs/tech-qd/attempts/remote-adaptive/replay-validate3/oh-d-explore-d1.json",
+        "sha256": "55580c0fd2ada21b664fa194dd4a96695fcd576b25890200acf4711affb9d1ac"
+      },
+      {
+        "path": "docs/tech-qd/attempts/remote-adaptive/replay.json",
+        "sha256": "81c130277fd7b08587dbcaf33d0d64bbee7f382ff9fc2d62fbb4035790d1c1a2"
+      },
+      {
+        "path": "docs/tech-qd/attempts/remote-adaptive/screenshot-manifest.json",
+        "sha256": "d1e4f162c2691c1c8304d446bd2e733aab85976e695587ea657777e5312d655c"
+      },
+      {
+        "path": "docs/tech-qd/attempts/remote-adaptive/summary.csv",
+        "sha256": "77e877fd20eafd081ac0bacc9e2172e2a9a319250e5381533d487ee4f8570cbb"
+      },
+      {
+        "path": "docs/tech-qd/attempts/remote-adaptive/summary.json",
+        "sha256": "96a64a5009dc3c7886181d0c25e7bdf62861ff2a2abaf5b2a2943a8fd14ea9f6"
+      }
+    ],
+    "negativeV1": [
+      {
+        "path": "docs/tech-qd/raw/attempts-negative-v1/oh-d-base-d1.json",
+        "sha256": "096846637f35eab2469f5f5f05095a07288c8d1c2082d786cd9f5f18bbf016dc"
+      },
+      {
+        "path": "docs/tech-qd/raw/attempts-negative-v1/oh-d-base-d2.json",
+        "sha256": "69eb0a821267229a02e276046fa8dcb3e949ec46cd0e291bb8b117ba9faae90a"
+      },
+      {
+        "path": "docs/tech-qd/raw/attempts-negative-v1/oh-d-base-h1.json",
+        "sha256": "cf62378e70178712a64429880c0d115b5228d8447d7cfd169807003087fc1310"
+      },
+      {
+        "path": "docs/tech-qd/raw/attempts-negative-v1/oh-d-base-h2.json",
+        "sha256": "54c4ff03b3ae61829bbf435c87b6c26113bc8d86d390d54bfa259acfd43138d8"
+      },
+      {
+        "path": "docs/tech-qd/raw/attempts-negative-v1/oh-d-explore-d1.json",
+        "sha256": "4df34314ea114bd1092162af327d9ba6f6a64849646f691edb253059bbc337fc"
+      },
+      {
+        "path": "docs/tech-qd/raw/attempts-negative-v1/oh-d-explore-d2.json",
+        "sha256": "01b4ebcf0ddf8e2493df124ff3856a7937dcb63498873658ca4db9284190b235"
+      },
+      {
+        "path": "docs/tech-qd/raw/attempts-negative-v1/oh-d-explore-h1.json",
+        "sha256": "2df8f54f403c6992a5610860719943af58a4c0dfe3f81555fac572407b60e501"
+      },
+      {
+        "path": "docs/tech-qd/raw/attempts-negative-v1/oh-d-explore-h2.json",
+        "sha256": "ebebad723e626bfe96a766a927890cde1f603f52441f9bf10eb8b2b8b670e153"
+      }
+    ],
+    "remoteReplayRecord3": [
+      {
+        "path": "docs/tech-qd/raw/replay-record3/oh-d-explore-d1.json",
+        "sha256": "21f053ab9f019dfba75f590b8f3f77da3de4b1eabd02e135bdfae75ce6453850"
+      }
+    ],
+    "remoteReplayValidate3": [
+      {
+        "path": "docs/tech-qd/raw/replay-validate3/oh-d-explore-d1.json",
+        "sha256": "55580c0fd2ada21b664fa194dd4a96695fcd576b25890200acf4711affb9d1ac"
+      }
+    ],
     "baselineV0": [
       {
         "path": "docs/tech-qd/raw/attempts-baseline-v0/oh-d-base-d1.json",
@@ -109,6 +300,40 @@
         "sha256": "45c0c738fdee445fde14116f2d783391eb1b24961811c63b85ed2a0bffce0415"
       }
     ],
+    "harnessV1": [
+      {
+        "path": "docs/tech-qd/raw/attempts-harness-v1/oh-d-base-d1.json",
+        "sha256": "3ca61b24b873b4faf69bd098af038a44bcedb6aaa03ee39da9da9f9ec48854c0"
+      },
+      {
+        "path": "docs/tech-qd/raw/attempts-harness-v1/oh-d-base-d2.json",
+        "sha256": "85c6243a1d384e6c2bfee0de9699ddf5f235d4fd6c36f521715c8ac13aede7f4"
+      },
+      {
+        "path": "docs/tech-qd/raw/attempts-harness-v1/oh-d-base-h1.json",
+        "sha256": "0c43ce36913c7cb14ad77488de096198631d6422dec5a42fdc5e6059ec800f9d"
+      },
+      {
+        "path": "docs/tech-qd/raw/attempts-harness-v1/oh-d-base-h2.json",
+        "sha256": "5e08e6e4fb3d5011245d4ecfc758d8a54fea098c99d06dc2fc7992855562491b"
+      },
+      {
+        "path": "docs/tech-qd/raw/attempts-harness-v1/oh-d-explore-d1.json",
+        "sha256": "4c4e7a6be785acc7ee1e5551a54b54a56f89db1e1673835b5b8cd52f464728b0"
+      },
+      {
+        "path": "docs/tech-qd/raw/attempts-harness-v1/oh-d-explore-d2.json",
+        "sha256": "12ae25b5edb5ce979e5b6b879f9993708110ec0726194dd44a806c0a61e9dde5"
+      },
+      {
+        "path": "docs/tech-qd/raw/attempts-harness-v1/oh-d-explore-h1.json",
+        "sha256": "2a9b3efcf0d4ec804d0b76c8d6ebf6e14e2b4f93bfa5613d4e1821f7ccdfe1fa"
+      },
+      {
+        "path": "docs/tech-qd/raw/attempts-harness-v1/oh-d-explore-h2.json",
+        "sha256": "fd6e4533843d51626d0442414d29fb0992427667ded5f28c9c1d8a31657a9d60"
+      }
+    ],
     "isolation": [
       {
         "path": "docs/tech-qd/raw/attempts-isolation/ch90-fl-isolation.json",
@@ -130,22 +355,59 @@
   },
   "replay": {
     "path": "docs/tech-qd/replay.json",
-    "sha256": "81c130277fd7b08587dbcaf33d0d64bbee7f382ff9fc2d62fbb4035790d1c1a2",
-    "pass": true
+    "sha256": "3eb3eff8b5c4a1e680f0672f571a8aeabe1e915f96b7f41e46dfcbca1efe35aa",
+    "pass": true,
+    "case": "oh-d-explore-d1",
+    "nMoves": 21,
+    "targetCell": "act|inbox:sto:talk|office=0:State Representative|camp=seat/prim/in",
+    "targetObserved": true,
+    "sameState": true,
+    "sameCells": true,
+    "prefix": {
+      "path": "docs/tech-qd/prefix.json",
+      "sha256": "ceceeb2ba8a6d1f36713d43ea029175867d087c4a9d55478c9cdef5b8a169aa8"
+    },
+    "recordRaw": "docs/tech-qd/raw/replay-record/oh-d-explore-d1.json",
+    "validateRaw": "docs/tech-qd/raw/replay-validate/oh-d-explore-d1.json"
+  },
+  "replayHoldout": {
+    "path": "docs/tech-qd/replay-holdout.json",
+    "sha256": "573943b3fa0803b3bab146de126473a95135016bca9657c49e436e8354094a1b",
+    "pass": true,
+    "case": "oh-d-base-h1",
+    "nMoves": 12,
+    "targetCell": "act|inbox:hear:go|office=0:State Representative|camp=seat/prim/in",
+    "targetObserved": true,
+    "sameState": true,
+    "sameCells": true,
+    "prefix": {
+      "path": "docs/tech-qd/prefix-holdout.json",
+      "sha256": "807c49650754a4f3377c52cc1d8df3e6e072fb77ca792a38c70be7c83eb50265"
+    },
+    "recordRaw": "docs/tech-qd/raw/replay-holdout-record/oh-d-base-h1.json",
+    "validateRaw": "docs/tech-qd/raw/replay-holdout-validate/oh-d-base-h1.json"
   },
   "screenshots": {
     "path": "docs/tech-qd/screenshot-manifest.json",
     "count": 81,
-    "sha256": "d1e4f162c2691c1c8304d446bd2e733aab85976e695587ea657777e5312d655c"
+    "sha256": "d09e215abc89a10e116281add361f2fdb556d18678699ba0add98e9f05ee8345"
   },
   "tools": [
     {
       "path": "tools/qa/tech-qd/discover.cjs",
-      "sha256": "99c0d3ffa66e0e2a814d29f6dbd03e9e1ea41a5ed6cbe2824854c6738ab72eb3"
+      "sha256": "b5b1802915ebe6ef4b793fd695339d6c8b4b284afdaa1fec2caf2f907a1199e6"
+    },
+    {
+      "path": "tools/qa/tech-qd/policy.cjs",
+      "sha256": "cf644c3e61efe82f669d0c50699c7aa0180382aacee7b059028d5140c0debc9a"
+    },
+    {
+      "path": "tools/qa/tech-qd/replay.cjs",
+      "sha256": "3e36b70fe46199c1bd1019e1053f030a916cbbaad78cb2b9e4d1bf7a704fb398"
     },
     {
       "path": "tools/qa/tech-qd/summarize.cjs",
-      "sha256": "9aafc145ba740fc6a335f6ff173147d45ef24949741b088021d69d8a00b1864f"
+      "sha256": "8c1bf1174708ba4a367ea2dcf7922d36757aa870da6e578ccadbb54e6fd02e4a"
     },
     {
       "path": "tools/qa/tech-qd/controls.cjs",
@@ -153,7 +415,7 @@
     },
     {
       "path": "tools/qa/tech-qd/make-receipts.cjs",
-      "sha256": "c7b5735d694e59c69d60ddc127235706363ad49dce8919cf4eb11f42db414946"
+      "sha256": "f26afccdb004c3904700f9cdeecba48f9d403000156492a5eb64050abed806b3"
     },
     {
       "path": "tools/qa/tech-qd/isolate-filing-mismatch.cjs",
@@ -164,25 +426,58 @@
     "runs": 8,
     "missingRuns": [],
     "discovery": {
-      "baseCellsPerMin": 63.48,
-      "exploreCellsPerMin": 80.19,
-      "ratio": 1.26
+      "baseCellsPerMin": 76.77,
+      "exploreCellsPerMin": 81.59,
+      "ratio": 1.06,
+      "meanUniqueCells": [
+        40.5,
+        57
+      ],
+      "meanUniqueRatio": 1.41,
+      "distinctMeaningfulCategoriesRatio": 1.54,
+      "additionalDistinctMeaningfulActionsExplorationOnly": 24
     },
     "holdout": {
-      "baseCellsPerMin": 67.91,
-      "exploreCellsPerMin": 85.45,
-      "ratio": 1.26
+      "baseCellsPerMin": 87.54,
+      "exploreCellsPerMin": 93.2,
+      "ratio": 1.06,
+      "meanUniqueCells": [
+        39,
+        57
+      ],
+      "meanUniqueRatio": 1.46,
+      "distinctMeaningfulCategoriesRatio": 1.57,
+      "additionalDistinctMeaningfulActionsExplorationOnly": 27
+    },
+    "twoXTarget": {
+      "target": 2,
+      "guaranteed": false,
+      "reached": {
+        "discoveryCellsPerMin": false,
+        "holdoutCellsPerMin": false,
+        "discoveryMeanDiscreteMeaningfulActionsPerMin": false,
+        "holdoutMeanDiscreteMeaningfulActionsPerMin": false
+      },
+      "note": "2x is a target, not guaranteed; report measured ratios honestly. v2 exploration improved unique cells per run and distinct meaningful categories, but did not reach 2x cells/browser-minute because each real UI action has similar browser overhead."
     },
     "controlsRealPass": true,
     "syntheticDetected": true,
+    "syntheticAllExpectedFail": true,
+    "missingOffices": [
+      "Governor",
+      "U.S. Senator",
+      "President"
+    ],
+    "observedOffices": [
+      "State Representative"
+    ],
     "isolationObserved": true,
     "ch90Verification": {
-      "exactHeadVerified": true,
-      "localFocusedTests": "5/5 on LF-normalized checkout; fresh Windows worktree checkout exposes CRLF-sensitive hash test",
-      "hosted": "see PR #382 checks; windows pending at report time",
-      "flMismatchPrimaryTrace": "docs/ch90/raw/fl-r-uss-9105.json q23-28",
-      "flIsolation": "docs/tech-qd/raw/ch90-isolation-oh.json"
+      "exactHead": "ea0d60056811ea9ac4f2a88b359e5a74eb70ae2d",
+      "committedBlobsMatchReceipts": true,
+      "localFocusedTests": "5/5 on LF-normalized checkout; fresh Windows worktree checkout exposes CRLF-sensitive hash test; CH90 untouched",
+      "hostedChecks": "green: PR #382 quick/test/regression/windows, windows run 50518191877 job 155877364667"
     }
   },
-  "hostedNote": "Hosted exact-head checks are tracked separately and not claimed green here."
+  "hostedNote": "CH90 PR #382 hosted checks are green including windows run 50518191877 job 155877364667. Hosted checks for this TECH-QD head are tracked separately on PR #386 and are not claimed green in this local evidence."
 }

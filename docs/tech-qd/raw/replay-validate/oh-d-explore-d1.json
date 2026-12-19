@@ -1,5 +1,6 @@
 {
-  "schema": "republic-tech-qd-run/1",
+  "schema": "republic-tech-qd-run/2",
+  "policyVersion": 2,
   "mission": "TECH-QD",
   "dispatch": "TECH-1219-v1",
   "case": {
@@ -26,7 +27,7 @@
     ]
   },
   "arm": "exploration",
-  "frozenPanelSha256": "cff3cfd5caf72098962a021662febfe1c5239a6b9587ce783224e648c29f91dc",
+  "frozenPanelSha256": "85628d9414e32083d5cf9f929422e94ee59f4639f25d5321664c9f00d44d8735",
   "artifact": {
     "path": "C:/Users/dquan/AppData/Local/Temp/ch81-art/run/Republic-CH76-Qualified-Combined-1219/Game/index.html",
     "indexSha256": "d4ddbc53f37f11ef0afe5c4c3b976aeda0be20bf9c6292f65ece4d39433ccb69",
@@ -34,13 +35,43 @@
     "fallbackLabeled": true
   },
   "setup": "actual character wizard clicks and typing only",
-  "startedAt": "2026-12-19T18:13:56.265Z",
-  "finishedAt": "2026-12-19T18:14:00.304Z",
+  "startedAt": "2026-12-19T19:05:45.032Z",
+  "finishedAt": "2026-12-19T19:05:49.858Z",
   "moves": [
     {
       "q": 0,
-      "kind": "nav:Office",
-      "sel": ".rail nav button:has-text(\"Office\")"
+      "kind": "nav:Drafting",
+      "sel": ".rail nav button:has-text(\"Drafting\")"
+    },
+    {
+      "q": 0,
+      "kind": "bill:analyze",
+      "sel": "button:has-text(\"Analyze bill\")"
+    },
+    {
+      "q": 0,
+      "kind": "bill:review",
+      "sel": "button:has-text(\"Review for introduction\")"
+    },
+    {
+      "q": 0,
+      "kind": "bill:file",
+      "sel": "button:has-text(\"File this bill\")"
+    },
+    {
+      "q": 0,
+      "kind": "nav:People",
+      "sel": ".rail nav button:has-text(\"People\")"
+    },
+    {
+      "q": 0,
+      "kind": "network:mentor-ask",
+      "sel": "button[onclick^=\"mtAsk(\"]"
+    },
+    {
+      "q": 0,
+      "kind": "network:mentor-meet",
+      "sel": "button[onclick=\"mtMeet()\"]"
     },
     {
       "q": 0,
@@ -49,18 +80,23 @@
     },
     {
       "q": 0,
-      "kind": "nav:Office",
-      "sel": ".rail nav button:has-text(\"Office\")"
+      "kind": "nav:Drafting",
+      "sel": ".rail nav button:has-text(\"Drafting\")"
     },
     {
       "q": 0,
-      "kind": "nav:Office",
-      "sel": ".rail nav button:has-text(\"Office\")"
+      "kind": "bill:analyze",
+      "sel": "button:has-text(\"Analyze bill\")"
     },
     {
       "q": 0,
-      "kind": "nav:Office",
-      "sel": ".rail nav button:has-text(\"Office\")"
+      "kind": "bill:review",
+      "sel": "button:has-text(\"Review for introduction\")"
+    },
+    {
+      "q": 0,
+      "kind": "bill:file",
+      "sel": "button:has-text(\"File this bill\")"
     },
     {
       "q": 0,
@@ -68,118 +104,107 @@
       "sel": "button[onclick=\"nq(1)\"]"
     },
     {
-      "q": 1,
+      "q": 0,
       "kind": "nav:Office",
       "sel": ".rail nav button:has-text(\"Office\")"
     },
     {
-      "q": 1,
-      "kind": "inbox:ask:yes",
-      "sel": "button[onclick=\"inboxAct(1,'yes')\"]",
-      "itemKind": "ask",
-      "title": "Dwight Ibarra asks you to back “Family Support Act”",
-      "oid": "yes",
-      "label": "Promise your vote"
-    },
-    {
-      "q": 1,
-      "kind": "inbox:grp:pledge",
-      "sel": "button[onclick=\"inboxAct(3,'pledge')\"]",
-      "itemKind": "grp",
-      "title": "The Taxpayers Association’s position on “Family Support Act”",
-      "oid": "pledge",
-      "label": "Pledge to oppose it"
-    },
-    {
-      "q": 1,
-      "kind": "nav:Stories",
-      "sel": ".rail nav button:has-text(\"Stories\")"
-    },
-    {
-      "q": 1,
-      "kind": "story:choice",
-      "sel": "sxDo(1,'meet')",
-      "label": "Talk to Avery Delgado off the record1 SLOT"
+      "q": 0,
+      "kind": "inbox:sto:talk",
+      "sel": "button[onclick=\"inboxAct(6,'talk')\"]"
     }
   ],
-  "decisions": [
-    {
-      "q": 1,
-      "kind": "advance"
-    },
-    {
-      "q": 1,
-      "kind": "ask",
-      "oid": "yes",
-      "title": "Dwight Ibarra asks you to back “Family Support Act”",
-      "choice": "Promise your vote"
-    },
-    {
-      "q": 1,
-      "kind": "grp",
-      "oid": "pledge",
-      "title": "The Taxpayers Association’s position on “Family Support Act”",
-      "choice": "Pledge to oppose it"
-    },
-    {
-      "q": 1,
-      "kind": "story",
-      "actionId": "",
-      "choice": "Talk to Avery Delgado off the record1 SLOT"
-    }
-  ],
+  "decisions": [],
   "prefixMoves": [
     {
       "n": 1,
       "q": 0,
-      "kind": "nav:Office",
-      "sel": ".rail nav button:has-text(\"Office\")"
+      "kind": "nav:Drafting",
+      "sel": ".rail nav button:has-text(\"Drafting\")"
     },
     {
       "n": 2,
       "q": 0,
-      "kind": "nav:Office",
-      "sel": ".rail nav button:has-text(\"Office\")"
+      "kind": "bill:analyze",
+      "sel": "button:has-text(\"Analyze bill\")"
     },
     {
       "n": 3,
       "q": 0,
-      "kind": "nav:Office",
-      "sel": ".rail nav button:has-text(\"Office\")"
+      "kind": "bill:review",
+      "sel": "button:has-text(\"Review for introduction\")"
     },
     {
       "n": 4,
       "q": 0,
-      "kind": "nav:Office",
-      "sel": ".rail nav button:has-text(\"Office\")"
+      "kind": "bill:file",
+      "sel": "button:has-text(\"File this bill\")"
     },
     {
       "n": 5,
+      "q": 0,
+      "kind": "nav:People",
+      "sel": ".rail nav button:has-text(\"People\")"
+    },
+    {
+      "n": 6,
+      "q": 0,
+      "kind": "network:mentor-ask",
+      "sel": "button[onclick^=\"mtAsk(\"]"
+    },
+    {
+      "n": 7,
+      "q": 0,
+      "kind": "network:mentor-meet",
+      "sel": "button[onclick=\"mtMeet()\"]"
+    },
+    {
+      "n": 8,
       "q": 0,
       "kind": "nav:Office",
       "sel": ".rail nav button:has-text(\"Office\")"
     },
     {
-      "n": 6,
+      "n": 9,
+      "q": 0,
+      "kind": "nav:Drafting",
+      "sel": ".rail nav button:has-text(\"Drafting\")"
+    },
+    {
+      "n": 10,
+      "q": 0,
+      "kind": "bill:analyze",
+      "sel": "button:has-text(\"Analyze bill\")"
+    },
+    {
+      "n": 11,
+      "q": 0,
+      "kind": "bill:review",
+      "sel": "button:has-text(\"Review for introduction\")"
+    },
+    {
+      "n": 12,
+      "q": 0,
+      "kind": "bill:file",
+      "sel": "button:has-text(\"File this bill\")"
+    },
+    {
+      "n": 13,
       "q": 0,
       "kind": "advance",
       "sel": "button[onclick=\"nq(1)\"]"
     },
     {
-      "n": 7,
-      "q": 1,
+      "n": 14,
+      "q": 0,
       "kind": "nav:Office",
       "sel": ".rail nav button:has-text(\"Office\")"
     },
     {
-      "n": 8,
-      "q": 1,
-      "kind": "inbox:ask:yes",
-      "sel": "button[onclick=\"inboxAct(1,'yes')\"]",
-      "itemKind": "ask",
-      "title": "Dwight Ibarra asks you to back “Family Support Act”",
-      "oid": "yes",
-      "label": "Promise your vote"
+      "n": 15,
+      "q": 0,
+      "kind": "inbox:sto:talk",
+      "sel": "button[onclick=\"inboxAct(6,'talk')\"]"
     }
   ],
   "stateCells": [
@@ -187,25 +212,23 @@
     "state|office=0:State Representative|camp=seat/prim/in|intent=aligned"
   ],
   "actionCells": [
-    "act|nav:Office|office=0:State Representative|camp=none",
-    "act|advance|office=0:State Representative|camp=seat/prim/in",
-    "act|nav:Office|office=0:State Representative|camp=seat/prim/in",
-    "act|inbox:ask:yes|office=0:State Representative|camp=seat/prim/in",
-    "act|inbox:grp:pledge|office=0:State Representative|camp=seat/prim/in",
-    "act|nav:Stories|office=0:State Representative|camp=seat/prim/in",
-    "act|story:choice|office=0:State Representative|camp=seat/prim/in"
+    "act|bill:analyze|office=0:State Representative|camp=none",
+    "act|bill:review|office=0:State Representative|camp=none",
+    "act|bill:file|office=0:State Representative|camp=none",
+    "act|network:mentor-ask|office=0:State Representative|camp=none",
+    "act|network:mentor-meet|office=0:State Representative|camp=none",
+    "act|inbox:sto:talk|office=0:State Representative|camp=seat/prim/in"
   ],
   "eventCells": [],
   "cells": [
     "state|office=0:State Representative|camp=none|intent=aligned",
     "state|office=0:State Representative|camp=seat/prim/in|intent=aligned",
-    "act|nav:Office|office=0:State Representative|camp=none",
-    "act|advance|office=0:State Representative|camp=seat/prim/in",
-    "act|nav:Office|office=0:State Representative|camp=seat/prim/in",
-    "act|inbox:ask:yes|office=0:State Representative|camp=seat/prim/in",
-    "act|inbox:grp:pledge|office=0:State Representative|camp=seat/prim/in",
-    "act|nav:Stories|office=0:State Representative|camp=seat/prim/in",
-    "act|story:choice|office=0:State Representative|camp=seat/prim/in"
+    "act|bill:analyze|office=0:State Representative|camp=none",
+    "act|bill:review|office=0:State Representative|camp=none",
+    "act|bill:file|office=0:State Representative|camp=none",
+    "act|network:mentor-ask|office=0:State Representative|camp=none",
+    "act|network:mentor-meet|office=0:State Representative|camp=none",
+    "act|inbox:sto:talk|office=0:State Representative|camp=seat/prim/in"
   ],
   "cellsPending": [
     {
@@ -213,46 +236,36 @@
       "move": 0
     },
     {
-      "key": "act|nav:Office|office=0:State Representative|camp=none",
-      "move": 1
+      "key": "act|bill:analyze|office=0:State Representative|camp=none",
+      "move": 2
     },
     {
-      "key": "act|advance|office=0:State Representative|camp=seat/prim/in",
+      "key": "act|bill:review|office=0:State Representative|camp=none",
+      "move": 3
+    },
+    {
+      "key": "act|bill:file|office=0:State Representative|camp=none",
+      "move": 4
+    },
+    {
+      "key": "act|network:mentor-ask|office=0:State Representative|camp=none",
       "move": 6
     },
     {
-      "key": "state|office=0:State Representative|camp=seat/prim/in|intent=aligned",
-      "move": 6
-    },
-    {
-      "key": "act|nav:Office|office=0:State Representative|camp=seat/prim/in",
+      "key": "act|network:mentor-meet|office=0:State Representative|camp=none",
       "move": 7
     },
     {
-      "key": "act|inbox:ask:yes|office=0:State Representative|camp=seat/prim/in",
-      "move": 8
+      "key": "act|inbox:sto:talk|office=0:State Representative|camp=seat/prim/in",
+      "move": 15
     },
     {
-      "key": "act|inbox:grp:pledge|office=0:State Representative|camp=seat/prim/in",
-      "move": 9
-    },
-    {
-      "key": "act|nav:Stories|office=0:State Representative|camp=seat/prim/in",
-      "move": 10
-    },
-    {
-      "key": "act|story:choice|office=0:State Representative|camp=seat/prim/in",
-      "move": 11
+      "key": "state|office=0:State Representative|camp=seat/prim/in|intent=aligned",
+      "move": 15
     }
   ],
   "saveLoad": [],
-  "failures": [
-    {
-      "q": null,
-      "label": "prefix replay",
-      "why": "state or cell count differs from recorded prefix"
-    }
-  ],
+  "failures": [],
   "pageErrors": [],
   "consoleErrors": [],
   "elections": [],
@@ -265,8 +278,30 @@
   "replayPrefix": null,
   "replay": {
     "mode": "validate",
-    "nMoves": 8,
-    "expected": {},
+    "nMoves": 21,
+    "targetCell": "act|inbox:sto:talk|office=0:State Representative|camp=seat/prim/in",
+    "targetObserved": true,
+    "expected": {
+      "state": {
+        "q": 1,
+        "off": 0,
+        "office": "State Representative",
+        "run": "seat",
+        "camp": {
+          "k": "seat",
+          "yr": 2028,
+          "ph": "prim",
+          "fl": 0,
+          "inRace": true,
+          "myInRace": true
+        },
+        "registered": false,
+        "mismatch": false,
+        "laws": 0,
+        "cash": 0
+      },
+      "cells": 8
+    },
     "observed": {
       "state": {
         "q": 1,
@@ -286,25 +321,32 @@
         "laws": 0,
         "cash": 0
       },
-      "cells": 9
+      "cells": 8
     },
-    "sameState": false,
-    "sameCells": false,
+    "sameState": true,
+    "sameCells": true,
     "movesPrefix": [
+      "nav:Drafting@0",
+      "bill:analyze@0",
+      "bill:review@0",
+      "bill:file@0",
+      "nav:People@0",
+      "network:mentor-ask@0",
+      "network:mentor-meet@0",
       "nav:Office@0",
-      "nav:Office@0",
-      "nav:Office@0",
-      "nav:Office@0",
-      "nav:Office@0",
+      "nav:Drafting@0",
+      "bill:analyze@0",
+      "bill:review@0",
+      "bill:file@0",
       "advance@0",
-      "nav:Office@1",
-      "inbox:ask:yes@1"
+      "nav:Office@0",
+      "inbox:sto:talk@0"
     ],
-    "pass": false
+    "pass": true
   },
-  "status": "replay-fail",
+  "status": "replay-pass",
   "final": null,
-  "browserMs": 4040,
+  "browserMs": 4826,
   "initial": {
     "q": 0,
     "state": "OH",
@@ -314,17 +356,6 @@
     "seed": 7351
   },
   "_seen": {},
-  "_qInbox": [
-    0,
-    1
-  ],
-  "_qStory": [
-    0,
-    1
-  ],
-  "_shots": [
-    1
-  ],
-  "_usedOpt": {},
-  "_storyIdx": 0
+  "_prevOff": 0,
+  "_prevOffice": "State Representative"
 }

@@ -1,0 +1,61 @@
+{
+  "schema": "republic-tech-qd-replay/1",
+  "case": "oh-d-explore-d1",
+  "prefixFile": "docs/tech-qd/prefix.json",
+  "nMoves": 8,
+  "result": true,
+  "sameState": true,
+  "sameCells": true,
+  "expected": {
+    "state": {
+      "q": 1,
+      "off": 0,
+      "office": "State Representative",
+      "run": "seat",
+      "camp": {
+        "k": "seat",
+        "yr": 2028,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "laws": 0,
+      "cash": 0
+    },
+    "cells": 9
+  },
+  "observed": {
+    "state": {
+      "q": 1,
+      "off": 0,
+      "office": "State Representative",
+      "run": "seat",
+      "camp": {
+        "k": "seat",
+        "yr": 2028,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "laws": 0,
+      "cash": 0
+    },
+    "cells": 9
+  },
+  "movesPrefix": [
+    "nav:Office@0",
+    "nav:Office@0",
+    "nav:Office@0",
+    "nav:Office@0",
+    "nav:Office@0",
+    "advance@0",
+    "nav:Office@1",
+    "inbox:ask:yes@1"
+  ]
+}

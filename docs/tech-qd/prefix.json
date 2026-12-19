@@ -1,7 +1,9 @@
 {
+  "schema": "republic-tech-qd-prefix/2",
+  "case": "oh-d-explore-d1",
   "replayPrefix": {
-    "targetCell": "act|bill:analyze|office=0:State Representative|camp=none",
-    "nMoves": 2,
+    "targetCell": "act|inbox:sto:talk|office=0:State Representative|camp=seat/prim/in",
+    "nMoves": 21,
     "moves": [
       {
         "q": 0,
@@ -10,23 +12,131 @@
       },
       {
         "q": 0,
+        "kind": "tool:select",
+        "sel": "select[aria-label=\"Chamber for introduction\"]",
+        "value": "SH"
+      },
+      {
+        "q": 0,
+        "kind": "tool:fill",
+        "sel": "#ttl",
+        "value": "Roads and Bridges Act"
+      },
+      {
+        "q": 0,
+        "kind": "tool:fill",
+        "sel": "#tx",
+        "value": "Spend $50 million on roads."
+      },
+      {
+        "q": 0,
         "kind": "bill:analyze",
         "sel": "button:has-text(\"Analyze bill\")"
+      },
+      {
+        "q": 0,
+        "kind": "bill:review",
+        "sel": "button:has-text(\"Review for introduction\")"
+      },
+      {
+        "q": 0,
+        "kind": "bill:file",
+        "sel": "button:has-text(\"File this bill\")"
+      },
+      {
+        "q": 0,
+        "kind": "nav:People",
+        "sel": ".rail nav button:has-text(\"People\")"
+      },
+      {
+        "q": 0,
+        "kind": "network:mentor-ask",
+        "sel": "button[onclick^=\"mtAsk(\"]"
+      },
+      {
+        "q": 0,
+        "kind": "network:mentor-meet",
+        "sel": "button[onclick=\"mtMeet()\"]"
+      },
+      {
+        "q": 0,
+        "kind": "nav:Office",
+        "sel": ".rail nav button:has-text(\"Office\")"
+      },
+      {
+        "q": 0,
+        "kind": "nav:Drafting",
+        "sel": ".rail nav button:has-text(\"Drafting\")"
+      },
+      {
+        "q": 0,
+        "kind": "tool:select",
+        "sel": "select[aria-label=\"Chamber for introduction\"]",
+        "value": "SH"
+      },
+      {
+        "q": 0,
+        "kind": "tool:fill",
+        "sel": "#ttl",
+        "value": "Transit Renewal Act"
+      },
+      {
+        "q": 0,
+        "kind": "tool:fill",
+        "sel": "#tx",
+        "value": "Spend $110 million on roads."
+      },
+      {
+        "q": 0,
+        "kind": "bill:analyze",
+        "sel": "button:has-text(\"Analyze bill\")"
+      },
+      {
+        "q": 0,
+        "kind": "bill:review",
+        "sel": "button:has-text(\"Review for introduction\")"
+      },
+      {
+        "q": 0,
+        "kind": "bill:file",
+        "sel": "button:has-text(\"File this bill\")"
+      },
+      {
+        "q": 0,
+        "kind": "advance",
+        "sel": "button[onclick=\"nq(1)\"]"
+      },
+      {
+        "q": 1,
+        "kind": "nav:Office",
+        "sel": ".rail nav button:has-text(\"Office\")"
+      },
+      {
+        "q": 1,
+        "kind": "inbox:sto:talk",
+        "sel": "button[onclick=\"inboxAct(6,'talk')\"]"
       }
     ],
     "expect": {
       "state": {
-        "q": 0,
+        "q": 1,
         "off": 0,
         "office": "State Representative",
         "run": "seat",
-        "camp": null,
+        "camp": {
+          "k": "seat",
+          "yr": 2028,
+          "ph": "prim",
+          "fl": 0,
+          "inRace": true,
+          "myInRace": true
+        },
         "registered": false,
         "mismatch": false,
         "laws": 0,
         "cash": 0
       },
-      "cells": 5
+      "cells": 8
     }
   }
 }
