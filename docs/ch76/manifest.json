@@ -1,0 +1,379 @@
+{
+  "schema": "republic-ch76-qualified-combined/1",
+  "name": "Republic CH76 Qualified Combined Candidate (internal)",
+  "label": "INTERNAL COMPARISON \u2014 NOT AN APPROVED RELEASE",
+  "branch": "freebuff/ch76-qualified-combined-1219",
+  "base": {
+    "commit": "0083e09ecdfc7b814cdbf8e7ca2107d84df38b62",
+    "pr": 363,
+    "role": "CH73 package gate and Chamber keyboard"
+  },
+  "pinned": {
+    "ch73": {
+      "commit": "0083e09ecdfc7b814cdbf8e7ca2107d84df38b62",
+      "pr": 363
+    },
+    "ch71": {
+      "commit": "8a1966860a54d6123f6b14f7053307e36a4493be",
+      "pr": 360
+    },
+    "ch70": {
+      "commit": "19a50c7c9c4f1849e65e666b36108f87f7e4c0a3",
+      "pr": 358
+    },
+    "ch68": {
+      "commit": "37e070bf14bc53ca61661eef3a16fde43b0700d5",
+      "pr": 357
+    },
+    "ch67": {
+      "commit": "54a32f6c80e8f57573a4ba5810e571878ca22ff5",
+      "pr": 354
+    }
+  },
+  "correctedRuntime": {
+    "delta": {
+      "from": "a0131f98988112475cf1d1e230192e51ea3d0f32",
+      "fromPr": 355,
+      "to": "030478197cabe01faf363b2053718758cb69acda",
+      "toPr": 361,
+      "note": "Full CH69 + CH74 simulation/QA delta imported: deterministic rPower, keyed RNG selection (4-draw advance), lawful career driver, non-pinned Ledger zoom override."
+    },
+    "note": "Every changed runtime source blob was overlaid from production src/ into Game/src/ after the frozen CH73 layer and verified byte-for-byte (LF-normalized SHA-256 and bytes) against both production and the CH69+CH74 donor delta.",
+    "files": {
+      "src/alliance.js": {
+        "sha256": "a4944fb791c63e7626deb06673bcf457d4b617f9e0375a029f06bc68e4e6c554",
+        "bytes": 25789,
+        "matchesProduction": true,
+        "matchesDelta": true
+      },
+      "src/art.js": {
+        "sha256": "6fd8f667bfd7cda12f0ef5541eb99e12dbdc5d43f074e39d2338c8fe6002a842",
+        "bytes": 15610,
+        "matchesProduction": true,
+        "matchesDelta": true
+      },
+      "src/courts.js": {
+        "sha256": "28410e8a9f55b3addbb78ecd4e19bde46f7c19d98cf4be232389750da593836e",
+        "bytes": 21805,
+        "matchesProduction": true,
+        "matchesDelta": true
+      },
+      "src/econ.js": {
+        "sha256": "bc992406e2949898b3d2192a532691c4bb2c15450262e130ad914c318e078f38",
+        "bytes": 13632,
+        "matchesProduction": true,
+        "matchesDelta": true
+      },
+      "src/economy.js": {
+        "sha256": "08c98ee7d649fca9cb5032fd5ba025e85a3a8509e6167135f805ad43e369a457",
+        "bytes": 8638,
+        "matchesProduction": true,
+        "matchesDelta": true
+      },
+      "src/energy.js": {
+        "sha256": "1b736bfee5e456753aaa3940b858f3440f1d164fbfaaae5b5c97a9068e61814d",
+        "bytes": 36964,
+        "matchesProduction": true,
+        "matchesDelta": true
+      },
+      "src/exec.js": {
+        "sha256": "c36da1fa51c5b8e98fa3cb349cc88e342ceb853f5ef48524f15fb05c6b16d7ed",
+        "bytes": 52854,
+        "matchesProduction": true,
+        "matchesDelta": true
+      },
+      "src/justice.js": {
+        "sha256": "d2c6f4d44a6e7a9f275382d8438a7f3e403d01f31770a185bae45a22caf6098a",
+        "bytes": 24691,
+        "matchesProduction": true,
+        "matchesDelta": true
+      },
+      "src/lg-floor.css": {
+        "sha256": "8aa3f7bb109e896096ac0418a01aff1133cbd749d1e6576ef797bd8fb9e53db3",
+        "bytes": 25858,
+        "matchesProduction": true,
+        "matchesDelta": true
+      },
+      "src/office.js": {
+        "sha256": "279744e213fbec04cc58bb30740f81ee29bb9d61041a884665536d20c7a6d418",
+        "bytes": 103802,
+        "matchesProduction": true,
+        "matchesDelta": true
+      },
+      "src/policy.js": {
+        "sha256": "7322cfb1e3fbe53a9c00876f7548f0006b4b29aad4035ae66e6399e1e8d449f5",
+        "bytes": 29304,
+        "matchesProduction": true,
+        "matchesDelta": true
+      },
+      "src/politics.js": {
+        "sha256": "44cd7a592d927e3c2edb8fc001a87fd8a46e1d55a0f6b41bbbde4d0231a1ef87",
+        "bytes": 9203,
+        "matchesProduction": true,
+        "matchesDelta": true
+      },
+      "src/sim.js": {
+        "sha256": "c046dd87ebbddbd621a957c682e8cd87063631ba7e86dc020b7103478694d4d7",
+        "bytes": 26876,
+        "matchesProduction": true,
+        "matchesDelta": true
+      },
+      "src/stories.js": {
+        "sha256": "394c2c94869be35cb7170cdd0706fd51bd8ed53af0b2784164a7ff292dc06e19",
+        "bytes": 91565,
+        "matchesProduction": true,
+        "matchesDelta": true
+      },
+      "src/story.js": {
+        "sha256": "7db88a0194fe56991b17375aa9646f914b69eb5e05723922b6576b248011aaa4",
+        "bytes": 22361,
+        "matchesProduction": true,
+        "matchesDelta": true
+      },
+      "src/util.js": {
+        "sha256": "c200f5bdc9ba74fccfe165401807f8d883ae9562abc8f379ab5b15692d59f576",
+        "bytes": 7391,
+        "matchesProduction": true,
+        "matchesDelta": true
+      }
+    }
+  },
+  "ch73Layer": {
+    "inherited": {
+      "schema": "republic-ch76-inherited-ch73/1",
+      "pin": "0083e09ecdfc7b814cdbf8e7ca2107d84df38b62",
+      "pr": 363,
+      "branch": "freebuff/ch73-package-gate-keyboard-1219",
+      "role": "CH73 package-only Chamber keyboard navigation and package gate, inherited unchanged",
+      "ch73ManifestSchema": "republic-ch73-package-gate-keyboard/1",
+      "modes": 26,
+      "inheritedManifestSha256": "c625eb59dbbd409d8b1315db27d1bdb2302e6b85b81e02ae29b5eaffc3f0cb19"
+    },
+    "loadOrder": "CH73 keyboard after CH70 CSS/JS, before CH61-R1/CH65-R1; unchanged",
+    "isolation": "dist/ChamberV849 (CH73); CH76 isolation dist/ChamberV850"
+  },
+  "modes": [
+    {
+      "id": "default",
+      "label": "Default \u00b7 all overlays off",
+      "query": "Game/index.html",
+      "note": "Exact V8.4.2 default presentation; no automatic winner."
+    },
+    {
+      "id": "ch58",
+      "label": "CH58 finish",
+      "query": "Game/index.html?ch58=on",
+      "note": "Cross-screen finish overlay."
+    },
+    {
+      "id": "people-a",
+      "label": "People A \u00b7 Directory cards",
+      "query": "Game/index.html?ch57=A",
+      "note": "CH57 People A with CH61-R1 header/compact fixes."
+    },
+    {
+      "id": "people-b",
+      "label": "People B \u00b7 Split directory",
+      "query": "Game/index.html?ch57=B",
+      "note": "CH57 People B with content-aware hero."
+    },
+    {
+      "id": "people-c",
+      "label": "People C \u00b7 Compact table",
+      "query": "Game/index.html?ch57=C",
+      "note": "CH57 People C with content-aware hero."
+    },
+    {
+      "id": "people-a-cat2",
+      "label": "People A + catalog v2",
+      "query": "Game/index.html?ch57=A&ch57cat=1",
+      "note": "New career only: 112 identities (12 appended CH57 identities)."
+    },
+    {
+      "id": "elections-a",
+      "label": "Elections A \u00b7 Race board",
+      "query": "Game/index.html?elx=1",
+      "note": "CH56 Elections A."
+    },
+    {
+      "id": "elections-b",
+      "label": "Elections B \u00b7 Ballot sheet",
+      "query": "Game/index.html?elx=2",
+      "note": "CH56 Elections B with CH61-R1 contrast fix."
+    },
+    {
+      "id": "elections-c",
+      "label": "Elections C \u00b7 Terrain desk",
+      "query": "Game/index.html?elx=3",
+      "note": "CH56 Elections C."
+    },
+    {
+      "id": "office-a",
+      "label": "Office A \u00b7 Triage desk",
+      "query": "Game/index.html?ofx=1",
+      "note": "CH56 Office A with CH61-R1 queue contrast fix."
+    },
+    {
+      "id": "office-b",
+      "label": "Office B \u00b7 Day sheet",
+      "query": "Game/index.html?ofx=2",
+      "note": "CH56 Office B with CH61-R1 power-card contrast fix."
+    },
+    {
+      "id": "office-c",
+      "label": "Office C \u00b7 Authority board",
+      "query": "Game/index.html?ofx=3",
+      "note": "CH56 Office C with CH61-R1 contrast fix."
+    },
+    {
+      "id": "ch59-a",
+      "label": "CH59 A \u00b7 Analytic layouts",
+      "query": "Game/index.html?ch59=on&ch59v=A",
+      "note": "Economy/Energy/History/Justice layouts."
+    },
+    {
+      "id": "ch59-b",
+      "label": "CH59 B \u00b7 Analytic layouts",
+      "query": "Game/index.html?ch59=on&ch59v=B",
+      "note": "Alternate compact analytic layouts."
+    },
+    {
+      "id": "ch52",
+      "label": "CH52 \u00b7 Institutional overlay",
+      "query": "Game/index.html?ch52=on",
+      "note": "Laws status index/filter, Courts docket first, Justice levers."
+    },
+    {
+      "id": "ch63-both",
+      "label": "CH63 \u00b7 CH52 + CH59 together",
+      "query": "Game/index.html?ch63=on",
+      "note": "Both switches on, with CH63 resolved precedence."
+    },
+    {
+      "id": "stories-a",
+      "label": "Stories A \u00b7 Case workbench",
+      "query": "Game/index.html?ch67s=A",
+      "note": "CH67 Stories workbench: file list left, selected decision and record right."
+    },
+    {
+      "id": "stories-b",
+      "label": "Stories B \u00b7 Agenda",
+      "query": "Game/index.html?ch67s=B",
+      "note": "CH67 Stories agenda: live decisions on cards with world chronology alongside."
+    },
+    {
+      "id": "laws-a",
+      "label": "Laws A \u00b7 Register",
+      "query": "Game/index.html?ch67l=A",
+      "note": "CH67 Lawbook register: status chips, dense table, provisions and history pane."
+    },
+    {
+      "id": "laws-b",
+      "label": "Laws B \u00b7 Statute book",
+      "query": "Game/index.html?ch67l=B",
+      "note": "CH67 Lawbook statute book: status rail, chapters by year, expandable laws."
+    },
+    {
+      "id": "provisional-combined",
+      "label": "Provisional \u00b7 Laws A + Stories B",
+      "query": "Game/index.html?ch67l=A&ch67s=B",
+      "note": "Reviewer's provisional preference; not selected automatically and not a release choice."
+    },
+    {
+      "id": "chamber-a",
+      "label": "Chamber A \u00b7 Floor board",
+      "query": "Game/index.html?ch70c=A",
+      "note": "CH70 Chamber A: seating plan and live desk beside each other."
+    },
+    {
+      "id": "chamber-b",
+      "label": "Chamber B \u00b7 Rail board",
+      "query": "Game/index.html?ch70c=B",
+      "note": "CH70 Chamber B: desk left, hemicycle centre, floor right."
+    },
+    {
+      "id": "history-a",
+      "label": "History A \u00b7 Ledger",
+      "query": "Game/index.html?ch70h=A",
+      "note": "CH70 History A: chronological career ledger with production record panels."
+    },
+    {
+      "id": "history-b",
+      "label": "History B \u00b7 Year board",
+      "query": "Game/index.html?ch70h=B",
+      "note": "CH70 History B: year columns with production record panels below."
+    },
+    {
+      "id": "provisional-full",
+      "label": "Provisional full play \u00b7 Chamber B + History A + Laws A + Stories B",
+      "query": "Game/index.html?ch70c=B&ch70h=A&ch67l=A&ch67s=B",
+      "note": "CH71 provisional full-play combination: Chamber B, History A, Laws A, Stories B. Not selected automatically; not a release choice."
+    }
+  ],
+  "launcher": {
+    "file": "LAUNCH.html",
+    "sha256": "253f9914bb87fd7377bd131658ac6c88fc355aa93908e0b618a5fa71c1794dc8",
+    "modes": 26
+  },
+  "files": {
+    "index.html": "d4ddbc53f37f11ef0afe5c4c3b976aeda0be20bf9c6292f65ece4d39433ccb69",
+    "LAUNCH.html": "253f9914bb87fd7377bd131658ac6c88fc355aa93908e0b618a5fa71c1794dc8",
+    "CH73-MANIFEST.json": "c625eb59dbbd409d8b1315db27d1bdb2302e6b85b81e02ae29b5eaffc3f0cb19",
+    "CH76-INHERITED.json": "03ff030bf924cd01c92e108ce8037dddc0311090133a217e1341598795544c39",
+    "src/chamber-ch73.css": "c06b635f3ccee4e5fb40b87f38004eab3247e0278d66a98fade80447bedf4eb6",
+    "src/chamber-ch73.js": "5b135431fc85a89ca872baef49e8a53dca7f381e42ecd258938c811730b6b661",
+    "src/chamber-ch70.css": "e841d2cd7538b4dfc8b38487b89d0cf3a04ae99649ab53ea3b9d18600efe2e66",
+    "src/chamber-ch70.js": "41d36b46c1783d5389d670cd5b6bf52e1378ac5b720578f468273c533994bc30"
+  },
+  "compatibility": [
+    {
+      "rule": "Default mode is all overlays off",
+      "result": "compatible"
+    },
+    {
+      "rule": "26 CH71/CH73 modes preserved",
+      "result": "compatible"
+    },
+    {
+      "rule": "CH73 layer inherited and unchanged",
+      "result": "compatible"
+    },
+    {
+      "rule": "CH73 keyboard overlay files present and pinned",
+      "result": "compatible"
+    },
+    {
+      "rule": "CH70 overlay present and unchanged",
+      "result": "compatible"
+    },
+    {
+      "rule": "CH73 keyboard loads after CH70 and before CH61-R1/CH65-R1",
+      "result": "compatible"
+    },
+    {
+      "rule": "CH73 keyboard CSS loads after CH70 CSS",
+      "result": "compatible"
+    },
+    {
+      "rule": "CH66 elect() mechanics present in candidate",
+      "result": "compatible"
+    },
+    {
+      "rule": "CH67 pinned overlay unchanged",
+      "result": "compatible"
+    },
+    {
+      "rule": "All 16 changed CH69/CH74 runtime blobs match production and donor hashes",
+      "result": "compatible"
+    },
+    {
+      "rule": "CH76 build is package-only and does not write production source",
+      "result": "compatible"
+    },
+    {
+      "rule": "no nested ZIP in candidate",
+      "result": "compatible"
+    }
+  ],
+  "provenanceMethod": "Starts from the verified rebuilt CH73 layer (dist/ChamberV849), verifies pinned CH73/CH71/CH70/CH67 sources against their commits, verifies all 16 CH69+CH74 runtime source blobs in the output against production and donor hashes, keeps all 26 modes/all-off default/keyboard overlay, writes CH76-MANIFEST.json and isolates output in dist/ChamberV850."
+}

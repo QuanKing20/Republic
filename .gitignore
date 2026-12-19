@@ -1,3 +1,11 @@
 dist/
 node_modules/
 qa-report/
+
+# Generated Python caches: never source or review artifacts.
+__pycache__/
+*.pyc
+*.pyo
+
+# development scheduler journal (tools/qa/lab/scheduler.js)
+.qa-cache/

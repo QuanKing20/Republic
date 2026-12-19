@@ -1,0 +1,3 @@
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict"),{load}=require("./harness");
+test("QA values are data, not code; binding is cleaned on success and failure",()=>{const g=load(),v={s:'");globalThis.executed=true;//',o:JSON.parse('{"__proto__":{"polluted":true}}')};assert.equal(g.run("__qaData.s",v),v.s);assert.equal(g.run("typeof executed"),"undefined");assert.equal(g.run("typeof __qaData"),"undefined");assert.equal(g.run("({}).polluted"),undefined);assert.throws(()=>g.run('throw Error("controlled failure")',v),/controlled failure/);assert.equal(g.run("typeof __qaData"),"undefined");});

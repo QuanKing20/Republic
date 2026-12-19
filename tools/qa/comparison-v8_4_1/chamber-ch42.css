@@ -1,0 +1,77 @@
+/* CH42 comparison-only creator overlay. Nothing applies unless <html data-ch42="A|B"> is set (default: off = exact V8.1).
+   Scope: the C Chamber character creator (.op-C .op-stage). Same steps, handlers, data and painted portraits; layout and preview only.
+   A "Casting desk": two columns kept, but the preview becomes a compact candidate file (checklist) and the aging strip moves into the form.
+   B "Studio strip": the preview collapses to a slim candidate bar above a full-width form; the gallery fills the width. */
+
+/* ---------- shared ---------- */
+html[data-ch42] .op-C .op-step-1 #stp{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,1fr);column-gap:var(--gap);align-content:start}
+html[data-ch42] .op-C .op-step-1 #stp>:not(.pfidentity):not(.ch42-years){grid-column:1/-1}
+html[data-ch42] .op-C .op-step-1 #stp .pfidentity{margin:12px 0;max-width:none;grid-column:1}
+html[data-ch42] .op-C .op-step-1 #stp .pfidentity .big-in{flex:1 1 260px;min-width:0}
+html[data-ch42] .ch42-years{grid-column:2;margin:12px 0;padding:18px 20px;border:1px solid var(--line);border-radius:3px;background:var(--panel)}
+html[data-ch42] .ch42-years h3{margin:0 0 12px;font:700 .76em/1.4 var(--sans);text-transform:uppercase;letter-spacing:.125em;color:var(--accent)!important}
+html[data-ch42] .ch42-yrs{display:flex;gap:14px;justify-content:space-between}
+html[data-ch42] .ch42-yrs>div{flex:1;text-align:center;min-width:0}
+html[data-ch42] .ch42-yrs img,html[data-ch42] .ch42-yrs svg{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:3px;margin:0 auto 6px}
+html[data-ch42] .ch42-years p{margin:12px 0 0}
+html[data-ch42] .op-C #pv .op-years{display:none}
+/* review: the dossier frame no longer clips or overlaps its own text */
+html[data-ch42] .op-C .op-step-5 #stp .dossier,html[data-ch42] .op-C .op-step-5 #stp .dossier>div{height:auto;min-height:0;position:static;overflow:visible}
+html[data-ch42] .op-C .op-step-5 #stp .dossier>div{columns:2;column-gap:2.2rem;column-rule:1px solid var(--line)}
+html[data-ch42] .op-C .op-step-5 #stp .dossier>div>:is(h3,.m){column-span:all}
+html[data-ch42] .op-C .op-step-5 #stp .dossier p{break-inside:avoid;margin:2px 0 10px}
+html[data-ch42] .op-C .op-step-5 #stp .dossier .kk{break-after:avoid}
+
+/* =====================  A · CASTING DESK  ===================== */
+html[data-ch42="A"] .op-C .op-stage{grid-template-columns:minmax(0,1fr) clamp(300px,25%,400px)}
+html[data-ch42="A"] .op-C #pv{padding:calc(var(--gap)*.6) clamp(16px,2vw,32px);text-align:left;display:flex;flex-direction:column;gap:14px}
+html[data-ch42="A"] .op-C #pv .op-person{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 16px;align-items:center}
+html[data-ch42="A"] .op-C #pv .op-person>img,html[data-ch42="A"] .op-C #pv .op-person>svg,html[data-ch42="A"] .op-C .op-unset{width:96px;grid-row:1/3;outline:1px solid #f4cd85aa;outline-offset:3px;margin:0}
+html[data-ch42="A"] .op-C .op-unset{gap:6px;font-size:11px;text-align:center;background:var(--paper);border:1px dashed #f4cd8588;padding:4px}
+html[data-ch42="A"] .op-C .op-unset svg{width:38px;height:auto}
+html[data-ch42="A"] .op-C #pv h2{margin:0;font-size:clamp(22px,calc(var(--u)*26),32px);align-self:end}
+html[data-ch42="A"] .op-C #pv .op-person>p{margin:0;align-self:start}
+html[data-ch42="A"] .op-C #pv dl,html[data-ch42="A"] .op-C #pv>p{display:none} /* facts moved into the candidate file below */
+html[data-ch42="A"] .ch42-file{border-top:1px solid var(--line);padding-top:14px}
+html[data-ch42="A"] .ch42-file h3{margin:0 0 8px;font:700 .76em/1.4 var(--sans);text-transform:uppercase;letter-spacing:.125em;color:var(--accent)!important}
+html[data-ch42="A"] .ch42-file ol{list-style:none;margin:0;padding:0}
+html[data-ch42="A"] .ch42-file li{display:grid;gap:2px;padding:9px 0 9px 22px;border-bottom:1px solid var(--line);position:relative;overflow-wrap:anywhere}
+html[data-ch42="A"] .ch42-file li::before{content:"";position:absolute;left:2px;top:14px;width:10px;height:10px;border-radius:50%;border:1.5px solid var(--soft)}
+html[data-ch42="A"] .ch42-file li.ok::before{background:var(--accent);border-color:var(--accent)}
+html[data-ch42="A"] .ch42-file li.cur::before{border-color:var(--accent);box-shadow:0 0 0 3px #f4cd8544}
+html[data-ch42="A"] .ch42-file li span{font-size:.78em;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+html[data-ch42="A"] .ch42-file li b{font-weight:600;color:var(--ink);font-size:.96em}
+html[data-ch42="A"] .ch42-file li:not(.ok) b{color:var(--soft);font-weight:500}
+/* portrait step: tighter header, gallery uses the freed width, pager sits right under it */
+html[data-ch42="A"] .op-C .op-step-0 #pfg{margin-top:4px}
+html[data-ch42="A"] .op-C .op-step-0 #pfg .pfgrid{gap:12px;max-width:calc(var(--high)*1.3)}
+html[data-ch42="A"] .op-C .op-step-0 #pfg .pfo{aspect-ratio:4/5}
+
+/* =====================  B · STUDIO STRIP  ===================== */
+html[data-ch42="B"] .op-C .op-stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr) auto;grid-template-areas:"head" "route" "bio" "form" "nav"}
+html[data-ch42="B"] .op-C #pv{display:flex;align-items:center;gap:18px 28px;flex-wrap:wrap;text-align:left;padding:12px var(--gap);border-left:0;border-bottom:1px solid var(--line);overflow:visible}
+html[data-ch42="B"] .op-C #pv .op-person{display:flex;align-items:center;gap:16px;min-width:0}
+html[data-ch42="B"] .op-C #pv .op-person>img,html[data-ch42="B"] .op-C #pv .op-person>svg,html[data-ch42="B"] .op-C .op-unset{width:60px;flex:none;outline:1px solid #f4cd85aa;outline-offset:2px;margin:0}
+html[data-ch42="B"] .op-C .op-unset{gap:0;font-size:0;background:var(--paper)}
+html[data-ch42="B"] .op-C .op-unset svg{width:30px;height:auto}
+html[data-ch42="B"] .op-C #pv h2{margin:0;font-size:clamp(20px,calc(var(--u)*24),30px)}
+html[data-ch42="B"] .op-C #pv .op-person>p{margin:2px 0 0}
+html[data-ch42="B"] .op-C #pv dl{display:flex;flex-wrap:wrap;gap:6px 26px;margin:0;border:0;flex:1 1 360px}
+html[data-ch42="B"] .op-C #pv dl div{display:grid;gap:0;padding:0;border:0;text-align:left}
+html[data-ch42="B"] .op-C #pv dt{font-size:.72em;letter-spacing:.08em;text-transform:uppercase}
+html[data-ch42="B"] .op-C #pv dd{text-align:left;font-size:.95em}
+html[data-ch42="B"] .op-C #pv>p{margin:0;max-width:none;text-align:left;font-size:.9em;color:var(--soft)}
+/* gallery fills the full-width form */
+html[data-ch42="B"] .op-C .op-step-0 #pfg .pfgrid{gap:14px;margin-top:4px;max-width:calc(var(--high)*1.08)}
+html[data-ch42="B"] .op-C .op-step-0 #stp{padding-top:calc(var(--gap)*.4)}
+html[data-ch42="B"] .op-C .op-step-0 #stp .lede{margin-bottom:6px}
+html[data-ch42="B"] .op-C .op-step-0 #pfg .pfo{aspect-ratio:4/5}
+html[data-ch42="B"] .op-C .op-step-1 #stp{grid-template-columns:minmax(0,1fr) minmax(320px,.8fr)}
+@media (max-height:800px){
+ html[data-ch42="B"] .op-C .op-step-0 #stp .lede{display:none}
+ html[data-ch42="B"] .op-C .op-step-0 #stp h2{font-size:clamp(24px,calc(var(--u)*32),40px);margin:2px 0}
+ html[data-ch42="B"] .op-C .op-step-0 #stp .op-jump{margin-top:-4px}
+ html[data-ch42="B"] .op-C #pv{padding-block:8px}
+ html[data-ch42="B"] .op-C .op-step-0 #pfg .pfpages{margin:4px 0}
+ html[data-ch42="A"] .op-C .op-step-0 #stp .lede{margin-bottom:6px}
+}

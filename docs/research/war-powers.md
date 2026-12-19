@@ -1,0 +1,27 @@
+# War powers and deployments (foreign-crisis stories, `src/foreign.js`)
+
+Owner: Claude 1 (claude-simulation). Status: implemented in the foreign-crisis story (`STY.frc`), verified against the sources below as noted.
+
+## Institutions (sources)
+- **War Powers Resolution, 50 U.S.C. 1541-1548** (<https://uscode.house.gov/view.xhtml?edition=prelim&path=%2Fprelim%40title50%2Fchapter33>; CRS R42699 <https://www.congress.gov/crs-product/R42699>; CRS R47603 <https://www.congress.gov/crs-product/R47603>) — **verified** (search excerpts of the statute and CRS):
+  - s.1543(a): within **48 hours** of introducing armed forces into hostilities, imminent hostilities, or a foreign nation equipped for combat, the President reports in writing to the Speaker and the President pro tempore of the Senate: circumstances, constitutional and legislative authority, scope and expected duration.
+  - s.1544(b): within **60 days** of the report (or when it was required) the President must terminate the use of forces unless Congress has declared war or enacted a specific authorization, extended the period by law, or cannot meet because of an armed attack on the United States. The President may certify "unavoidable military necessity" to extend by **30 days** to bring forces out.
+  - s.1544(c) concurrent-resolution removal is of doubtful force after *INS v. Chadha* (1983) (this caveat is my own addition, not read from the cited pages — **to verify**); expedited procedures for authorizing and directing-removal joint resolutions are in 50 U.S.C. 1546a.
+  - Practice: 168 reports from 1975 to March 2017 (CRS), but only one (Mayaguez, 1975) cited s.4(a)(1), the 60-day trigger. Every President since 1973 has called the Resolution an unconstitutional limit on the Commander in Chief. Presidents therefore continue operations on Article II authority and Congress answers with oversight, funding limits and further authorizations. — **verified** (CRS).
+- Congress also holds the power of the purse and declares war (Art. I s.8); the model's funding response is a bounded trim of the defense appropriation factor (`F.dfx`), not a defunding.
+
+## Model (one game quarter is about 90 days)
+1. **Deploy** (existing option): immediate cost and readiness wear as before; now it also files the 48-hour report and starts the 60-day clock (`d.wp = 1`), opens a new story stage, and costs a **quarterly upkeep** of 30% of the first cost, booked as federal one-off outlays through the ledger (`fxOneOff`).
+2. **One quarter later** the President (player) answers a real decision: *ask Congress to authorize* (1 schedule slot), *continue on Article II authority*, or *withdraw*. Ignoring it is the same as continuing.
+3. **Authorization is a vote** of the 435 House members and 100 senators, not a dice roll. Each member's score = 0.5 x defense belief + 0.2 x foreign-policy belief (from `beliefs.js`, -2..+2) + party term (+1.0 same party as the President, -0.8 other party, 0 independent) + 0.35 x (severity - 1) + (allied confidence - 60)/100 + a deterministic per-member personal term, and they vote Yea above 0.35. Both chambers need a majority (simple majority is used for joint resolutions under the expedited procedures; a Senate cloture fight is not modelled). Result is reported by chamber and party.
+4. **Authorized:** the clock stops, allies gain confidence, the press reports it, no oversight.
+   **Refused:** the President may withdraw or defy; defiance costs 1.8 x the ordinary oversight.
+   **Withdrawn:** upkeep ends; tension rebounds and allied confidence drops a little (more if Congress had refused, which is also the cheaper way to end the dispute).
+5. **Oversight** starts one quarter after the clock without authorization: a public-opinion penalty each quarter, and when the other party controls a chamber a funding trim of 1.2% of `F.dfx` per controlled-chamber-share per quarter (so zero under unified control; the political cost remains).
+6. **AI Presidents** act on the same rules: with an opposition-controlled chamber they seek authorization (and live with a refusal by continuing, so the dispute shows up in oversight); with both chambers friendly they continue on their own authority. All of it is deterministic hashing, never `rnd()`.
+
+## Documented simplifications (not modelled)
+Declarations of war; separate AUMFs for named groups; the Senate cloture threshold; emergency use of force within the 48-hour reporting window; casualties; partial or phased withdrawals; the 30-day extension (folded into the one-quarter clock); impeachment; covert action; allied burden-sharing; War Powers litigation (courts treat it as a political question); and any effect on elections beyond approval.
+
+## Measurements
+Idle ensemble, 24 careers x 120 quarters, no player decisions (so every President is an AI), same seeds, base vs this change: crises 13 vs 9 (the counts diverge because the random streams do), authorizations 0 vs 1, oversight episodes 0 vs 1, mean defense funding factor 1.044 vs 1.017, minimum 0.575 vs 0.641. The sample is small (single-digit crises), so these show **no collapse of defense funding and no runaway oversight**, not a calibrated rate. A first version had AI Presidents ask for every vote; with the default divided Congress they were refused 9 times out of 9, so AI Presidents now ask only when the count is there (the measurement above is of the corrected version). Tests: `tests/sim-lane-fiscal.test.js`, "war powers: ...", 8 tests.

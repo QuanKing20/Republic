@@ -1,0 +1,506 @@
+{
+ "schema": "republic.desktop-acceptance/1",
+ "revision": "b569785e8096b7ad1dc9b8a77d4eb2bfbdb75747",
+ "runs": [
+  {
+   "size": [
+    1920,
+    1080
+   ],
+   "checks": [
+    {
+     "name": "Office renders content",
+     "ok": true,
+     "detail": 3787
+    },
+    {
+     "name": "Office does not scroll sideways",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "name": "Office exposes player actions",
+     "ok": true,
+     "detail": 18
+    },
+    {
+     "name": "nav Office",
+     "ok": true,
+     "detail": {
+      "len": 3825,
+      "screen": "Office",
+      "overflow": 0
+     }
+    },
+    {
+     "name": "nav Office no sideways scroll",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "name": "nav Stories",
+     "ok": true,
+     "detail": {
+      "len": 706,
+      "screen": "Stories",
+      "overflow": 0
+     }
+    },
+    {
+     "name": "nav Stories no sideways scroll",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "name": "nav People",
+     "ok": true,
+     "detail": {
+      "len": 5165,
+      "screen": "People",
+      "overflow": 0
+     }
+    },
+    {
+     "name": "nav People no sideways scroll",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "name": "nav Elections",
+     "ok": true,
+     "detail": {
+      "len": 3303,
+      "screen": "Elections",
+      "overflow": 0
+     }
+    },
+    {
+     "name": "nav Elections no sideways scroll",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "name": "nav Chamber",
+     "ok": true,
+     "detail": {
+      "len": 1976,
+      "screen": "Legislature",
+      "overflow": 0
+     }
+    },
+    {
+     "name": "nav Chamber no sideways scroll",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "name": "nav Drafting",
+     "ok": true,
+     "detail": {
+      "len": 1387,
+      "screen": "Draft",
+      "overflow": 0
+     }
+    },
+    {
+     "name": "nav Drafting no sideways scroll",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "name": "nav Laws",
+     "ok": true,
+     "detail": {
+      "len": 312,
+      "screen": "Laws",
+      "overflow": 0
+     }
+    },
+    {
+     "name": "nav Laws no sideways scroll",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "name": "nav Executive",
+     "ok": true,
+     "detail": {
+      "len": 1783,
+      "screen": "Executive",
+      "overflow": 0
+     }
+    },
+    {
+     "name": "nav Executive no sideways scroll",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "name": "nav Courts",
+     "ok": true,
+     "detail": {
+      "len": 2386,
+      "screen": "Courts",
+      "overflow": 0
+     }
+    },
+    {
+     "name": "nav Courts no sideways scroll",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "name": "nav Justice",
+     "ok": true,
+     "detail": {
+      "len": 3840,
+      "screen": "Justice",
+      "overflow": 0
+     }
+    },
+    {
+     "name": "nav Justice no sideways scroll",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "name": "nav Nation",
+     "ok": true,
+     "detail": {
+      "len": 1865,
+      "screen": "State",
+      "overflow": 0
+     }
+    },
+    {
+     "name": "nav Nation no sideways scroll",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "name": "nav Economy",
+     "ok": true,
+     "detail": {
+      "len": 2095,
+      "screen": "Economy",
+      "overflow": 0
+     }
+    },
+    {
+     "name": "nav Economy no sideways scroll",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "name": "nav Energy",
+     "ok": true,
+     "detail": {
+      "len": 2667,
+      "screen": "Energy",
+      "overflow": 0
+     }
+    },
+    {
+     "name": "nav Energy no sideways scroll",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "name": "nav Press",
+     "ok": true,
+     "detail": {
+      "len": 790,
+      "screen": "News",
+      "overflow": 0
+     }
+    },
+    {
+     "name": "nav Press no sideways scroll",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "name": "nav History",
+     "ok": true,
+     "detail": {
+      "len": 872,
+      "screen": "History",
+      "overflow": 0
+     }
+    },
+    {
+     "name": "nav History no sideways scroll",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "name": "Drafting analyzes the typed bill",
+     "ok": true,
+     "detail": {
+      "status": "The analysis below matches this draft.",
+      "statusClass": "dfst ok",
+      "canFile": true,
+      "rows": [
+       "Without bill With bill Change",
+       "Unemployment 4.0% 3.9% −0.0",
+       "Average pay 69.1k 69.2k +0.0",
+       "Population 11.885M 11.887M +0.002",
+       "Poverty 9.0% 9.0% −0.0",
+       "Housing ratio 5.12 5.12 −0.00"
+      ],
+      "title": "Write the law"
+     }
+    },
+    {
+     "name": "Drafting shows what the bill does",
+     "ok": true,
+     "detail": 6
+    },
+    {
+     "name": "a campaign can be declared through the interface",
+     "ok": true,
+     "detail": {
+      "q": 0,
+      "office": 0,
+      "name": "Dana Whitfield",
+      "cash": 0,
+      "tab": "Elections",
+      "run": "seat",
+      "camp": true
+     }
+    },
+    {
+     "name": "hiring controls are present",
+     "ok": true,
+     "detail": 4
+    },
+    {
+     "name": "at least one hire is affordable with a fresh campaign treasury",
+     "ok": true,
+     "detail": [
+      "Hire — $12,000",
+      "Hire — $8,000",
+      "Hire — $10,000",
+      "Hire — $10,000"
+     ]
+    },
+    {
+     "name": "hiring charges exactly the quoted amount",
+     "ok": true,
+     "detail": {
+      "before": 27,
+      "after": 15,
+      "amount": 12
+     }
+    },
+    {
+     "name": "the hired role appears on staff",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "name": "the save panel offers a slot",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "name": "the save is written to browser storage",
+     "ok": true,
+     "detail": true
+    },
+    {
+     "name": "manual slot 1 restores the entire career",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "name": "the save reloads at the same quarter",
+     "ok": true,
+     "detail": {
+      "saved": 0,
+      "loaded": 0
+     }
+    },
+    {
+     "name": "the save reloads the same career",
+     "ok": true,
+     "detail": {
+      "saved": "Dana Whitfield",
+      "loaded": "Dana Whitfield"
+     }
+    },
+    {
+     "name": "Governor: Office names the office",
+     "ok": true,
+     "detail": "GOVERNOR’S MANSION · Q1 2027 Dana Whitfield Governor · Ohio D Democrat Every department ha"
+    },
+    {
+     "name": "Governor: Office has real actions",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "name": "Governor: a desk action runs and changes state",
+     "ok": true,
+     "detail": {
+      "acted": "Sign",
+      "before": {
+       "cap": 3,
+       "q": 0,
+       "ord": 0,
+       "tab": "Office"
+      },
+      "after": {
+       "cap": 2,
+       "q": 0,
+       "ord": 1,
+       "tab": "Office",
+       "msg": ""
+      }
+     }
+    },
+    {
+     "name": "U.S. Representative: Office names the office",
+     "ok": true,
+     "detail": "HOUSE OF REPRESENTATIVES · Q1 2027 Dana Whitfield U.S. Representative · Ohio D Democrat In"
+    },
+    {
+     "name": "U.S. Representative: Office has real actions",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "name": "U.S. Representative: a desk action runs and changes state",
+     "ok": true,
+     "detail": {
+      "acted": "Draft a bill",
+      "before": {
+       "cap": 2,
+       "q": 0,
+       "ord": 1,
+       "tab": "Office"
+      },
+      "after": {
+       "cap": 2,
+       "q": 0,
+       "ord": 1,
+       "tab": "Draft",
+       "msg": ""
+      }
+     }
+    },
+    {
+     "name": "President: Office names the office",
+     "ok": true,
+     "detail": "OVAL OFFICE · Q1 2027 Dana Whitfield President of the United States D Democrat Every depar"
+    },
+    {
+     "name": "President: Office has real actions",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "name": "President: a desk action runs and changes state",
+     "ok": true,
+     "detail": {
+      "acted": "Sign",
+      "before": {
+       "cap": 2,
+       "q": 0,
+       "ord": 1,
+       "tab": "Office"
+      },
+      "after": {
+       "cap": 1,
+       "q": 0,
+       "ord": 2,
+       "tab": "Office",
+       "msg": ""
+      }
+     }
+    },
+    {
+     "name": "the House chamber opens the federal roll",
+     "ok": true,
+     "detail": "CONGRESS U.S. House Click any seat to read that member’s dossier. State House St"
+    },
+    {
+     "name": "an executive order is signed through the Executive tab",
+     "ok": true,
+     "detail": {
+      "order": "Sign (1 slot)",
+      "before": 2,
+      "after": 3
+     }
+    },
+    {
+     "name": "signing an order spends the slot its button quotes",
+     "ok": true,
+     "detail": {
+      "before": 1,
+      "after": 0
+     }
+    },
+    {
+     "name": "the signed order is recorded as an order",
+     "ok": true,
+     "detail": [
+      "id",
+      "nm",
+      "l",
+      "by",
+      "q",
+      "au"
+     ]
+    },
+    {
+     "name": "the House opens from the chamber tabs",
+     "ok": true,
+     "detail": {
+      "chv": "USH"
+     }
+    },
+    {
+     "name": "the congressional workspace shows a chamber record or seating",
+     "ok": true,
+     "detail": "CONGRESS U.S. House Click any seat to read that member’s dossier. State House State Senate"
+    },
+    {
+     "name": "a member's dossier opens from the chamber list",
+     "ok": true,
+     "detail": {
+      "links": 1,
+      "member": "Marcus Shaw",
+      "drawer": {
+       "open": true,
+       "overlay": "scrim nw",
+       "panel": "drawer nw",
+       "chars": 1075
+      }
+     }
+    },
+    {
+     "name": "the dossier closes again without losing the workspace",
+     "ok": true,
+     "detail": {
+      "closed": true
+     }
+    },
+    {
+     "name": "the workspace is intact after the dossier closes",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "name": "no console or page errors",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "passed": 64,
+   "failed": 0
+  }
+ ],
+ "failures": [],
+ "notes": []
+}

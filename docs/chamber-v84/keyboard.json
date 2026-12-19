@@ -1,0 +1,716 @@
+{
+  "schema": "republic-ch47-keyboard/1",
+  "game": "D:\\Documents\\Republic\\Republic-worktrees\\chamber-v84-creator-integration\\dist\\ChamberV84\\Game",
+  "sizes": [
+    [
+      1280,
+      720,
+      1
+    ],
+    [
+      1440,
+      900,
+      1
+    ],
+    [
+      1920,
+      1080,
+      1
+    ],
+    [
+      2560,
+      1600,
+      1.25
+    ]
+  ],
+  "rows": [
+    {
+      "size": [
+        1280,
+        720,
+        1
+      ],
+      "creator": {
+        "A": {
+          "activated": {
+            "pressed": 1,
+            "next": true,
+            "ring": true
+          },
+          "tabs": {
+            "stops": 13,
+            "noRing": 0,
+            "offscreen": 0,
+            "order": "BUTTON#|Choose portrait 3 > BUTTON#|Choose portrait 4 > BUTTON#|Choose portrait 5 > BUTTON#|Choose portrait 6 > BUTTON#|Choose portrait 7 > BUTTON#|Choose portrait 8 > BUTTON#|Choose portrait 9 > BUTTON#|Choose portrait 10 > BUTTON#|Choose portrait 11 > BUTTON#|Choose portrait 12 > BUTTON#|Next → > BUTTON#|← Menu > BUTTON#wnext|Identity →"
+          },
+          "altShiftC": "B"
+        },
+        "B": {
+          "activated": {
+            "pressed": 1,
+            "next": true,
+            "ring": true
+          },
+          "tabs": {
+            "stops": 13,
+            "noRing": 0,
+            "offscreen": 0,
+            "order": "BUTTON#|Choose portrait 3 > BUTTON#|Choose portrait 4 > BUTTON#|Choose portrait 5 > BUTTON#|Choose portrait 6 > BUTTON#|Choose portrait 7 > BUTTON#|Choose portrait 8 > BUTTON#|Choose portrait 9 > BUTTON#|Choose portrait 10 > BUTTON#|Choose portrait 11 > BUTTON#|Choose portrait 12 > BUTTON#|Next → > BUTTON#|← Menu > BUTTON#wnext|Identity →"
+          },
+          "altShiftC": null
+        }
+      },
+      "info": {
+        "citizen-Office": {
+          "fold": true,
+          "foldToggle": {
+            "opened": {
+              "open": true,
+              "articlesVisible": 2
+            },
+            "closed": false
+          },
+          "platformDisclosureOpened": {
+            "ok": true
+          },
+          "chips": {
+            "open": true,
+            "focus": [
+              {
+                "active": true,
+                "ring": true,
+                "fv": true
+              },
+              {
+                "active": true,
+                "ring": true,
+                "fv": true
+              },
+              {
+                "active": true,
+                "ring": true,
+                "fv": true
+              },
+              {
+                "active": true,
+                "ring": true,
+                "fv": true
+              },
+              {
+                "active": true,
+                "ring": true,
+                "fv": true
+              }
+            ]
+          },
+          "tabs": {
+            "stops": 2,
+            "noRing": 0,
+            "offscreen": 0,
+            "order": "BUTTON#|Open press > SUMMARY#|Press echo · 2 headlin"
+          }
+        },
+        "citizen-People": {
+          "tabs": {
+            "stops": 43,
+            "noRing": 0,
+            "offscreen": 0,
+            "order": "BUTTON#|State House > BUTTON#|State Senate > BUTTON#|U.S. House > BUTTON#|U.S. Senate > BUTTON#|Former & candidates > INPUT#people-search|Search people > SELECT#people-party|Party > SELECT#people-trust|Relationship > SELECT#people-sort|Sort by > BUTTON#|Clear filters > BUTTON#|R Lee MorenoSpeakerfar > BUTTON#|R Robin ReyesChair, Ho > BUTTON#|R Calvin LarsenChair,  > BUTTON#|R S"
+          }
+        },
+        "citizen-Stories": {
+          "tabs": {
+            "stops": 15,
+            "noRing": 0,
+            "offscreen": 0,
+            "order": "BUTTON#|Knock doors in your di > BUTTON#|Host a house meeting o > BUTTON#|Hold a kitchen-table f > BUTTON#|Work the county party  > BUTTON#|Work a colleague’s har > BUTTON#|Join an advocacy coali > BUTTON#|Write for the local pa > BUTTON#|Start a free tutoring  > BUTTON#|Start a repair-and-wea > BUTTON#|Start a mobile clinic1 > BUTTON#|Start a benefits clini > BUTTON#|Start a s"
+          }
+        },
+        "office-Office": {
+          "fold": true,
+          "foldToggle": {
+            "opened": {
+              "open": true,
+              "articlesVisible": 2
+            },
+            "closed": false
+          },
+          "platformDisclosureOpened": {
+            "ok": true
+          },
+          "chips": {
+            "open": true,
+            "focus": [
+              {
+                "active": true,
+                "ring": true,
+                "fv": true
+              },
+              {
+                "active": true,
+                "ring": true,
+                "fv": true
+              },
+              {
+                "active": true,
+                "ring": true,
+                "fv": true
+              },
+              {
+                "active": true,
+                "ring": true,
+                "fv": true
+              },
+              {
+                "active": true,
+                "ring": true,
+                "fv": true
+              }
+            ]
+          },
+          "tabs": {
+            "stops": 4,
+            "noRing": 0,
+            "offscreen": 0,
+            "order": "SPAN#|? > BUTTON#|Hire a staffer (5k/qtr > BUTTON#|Open press > SUMMARY#|Press echo · 2 headlin"
+          }
+        },
+        "office-People": {
+          "tabs": {
+            "stops": 43,
+            "noRing": 0,
+            "offscreen": 0,
+            "order": "BUTTON#|State House > BUTTON#|State Senate > BUTTON#|U.S. House > BUTTON#|U.S. Senate > BUTTON#|Former & candidates > INPUT#people-search|Search people > SELECT#people-party|Party > SELECT#people-trust|Relationship > SELECT#people-sort|Sort by > BUTTON#|Clear filters > BUTTON#|R Lee MorenoSpeakerfar > BUTTON#|R Robin ReyesChair, Ho > BUTTON#|D Thea OkaforMinority  > BUTTON#|R S"
+          }
+        },
+        "office-Stories": {
+          "tabs": {
+            "stops": 7,
+            "noRing": 0,
+            "offscreen": 0,
+            "order": "BUTTON#|Open profile > BUTTON#|Offer a $18 million pa > BUTTON#|Go big: $34 million, w > BUTTON#|Publicly back an incen > BUTTON#|Call the subsidies cor > BUTTON#|Press for local hiring > SUMMARY#|The record"
+          }
+        }
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900,
+        1
+      ],
+      "creator": {
+        "A": {
+          "activated": {
+            "pressed": 1,
+            "next": true,
+            "ring": true
+          },
+          "tabs": {
+            "stops": 13,
+            "noRing": 0,
+            "offscreen": 0,
+            "order": "BUTTON#|Choose portrait 3 > BUTTON#|Choose portrait 4 > BUTTON#|Choose portrait 5 > BUTTON#|Choose portrait 6 > BUTTON#|Choose portrait 7 > BUTTON#|Choose portrait 8 > BUTTON#|Choose portrait 9 > BUTTON#|Choose portrait 10 > BUTTON#|Choose portrait 11 > BUTTON#|Choose portrait 12 > BUTTON#|Next → > BUTTON#|← Menu > BUTTON#wnext|Identity →"
+          },
+          "altShiftC": "B"
+        },
+        "B": {
+          "activated": {
+            "pressed": 1,
+            "next": true,
+            "ring": true
+          },
+          "tabs": {
+            "stops": 13,
+            "noRing": 0,
+            "offscreen": 0,
+            "order": "BUTTON#|Choose portrait 3 > BUTTON#|Choose portrait 4 > BUTTON#|Choose portrait 5 > BUTTON#|Choose portrait 6 > BUTTON#|Choose portrait 7 > BUTTON#|Choose portrait 8 > BUTTON#|Choose portrait 9 > BUTTON#|Choose portrait 10 > BUTTON#|Choose portrait 11 > BUTTON#|Choose portrait 12 > BUTTON#|Next → > BUTTON#|← Menu > BUTTON#wnext|Identity →"
+          },
+          "altShiftC": null
+        }
+      },
+      "info": {
+        "citizen-Office": {
+          "fold": true,
+          "foldToggle": {
+            "opened": {
+              "open": true,
+              "articlesVisible": 2
+            },
+            "closed": false
+          },
+          "platformDisclosureOpened": {
+            "ok": true
+          },
+          "chips": {
+            "open": true,
+            "focus": [
+              {
+                "active": true,
+                "ring": true,
+                "fv": true
+              },
+              {
+                "active": true,
+                "ring": true,
+                "fv": true
+              },
+              {
+                "active": true,
+                "ring": true,
+                "fv": true
+              },
+              {
+                "active": true,
+                "ring": true,
+                "fv": true
+              },
+              {
+                "active": true,
+                "ring": true,
+                "fv": true
+              }
+            ]
+          },
+          "tabs": {
+            "stops": 2,
+            "noRing": 0,
+            "offscreen": 0,
+            "order": "BUTTON#|Open press > SUMMARY#|Press echo · 2 headlin"
+          }
+        },
+        "citizen-People": {
+          "tabs": {
+            "stops": 43,
+            "noRing": 0,
+            "offscreen": 0,
+            "order": "BUTTON#|State House > BUTTON#|State Senate > BUTTON#|U.S. House > BUTTON#|U.S. Senate > BUTTON#|Former & candidates > INPUT#people-search|Search people > SELECT#people-party|Party > SELECT#people-trust|Relationship > SELECT#people-sort|Sort by > BUTTON#|Clear filters > BUTTON#|R Lee MorenoSpeakerfar > BUTTON#|R Robin ReyesChair, Ho > BUTTON#|R Calvin LarsenChair,  > BUTTON#|R S"
+          }
+        },
+        "citizen-Stories": {
+          "tabs": {
+            "stops": 15,
+            "noRing": 0,
+            "offscreen": 0,
+            "order": "BUTTON#|Knock doors in your di > BUTTON#|Host a house meeting o > BUTTON#|Hold a kitchen-table f > BUTTON#|Work the county party  > BUTTON#|Work a colleague’s har > BUTTON#|Join an advocacy coali > BUTTON#|Write for the local pa > BUTTON#|Start a free tutoring  > BUTTON#|Start a repair-and-wea > BUTTON#|Start a mobile clinic1 > BUTTON#|Start a benefits clini > BUTTON#|Start a s"
+          }
+        },
+        "office-Office": {
+          "fold": true,
+          "foldToggle": {
+            "opened": {
+              "open": true,
+              "articlesVisible": 2
+            },
+            "closed": false
+          },
+          "platformDisclosureOpened": {
+            "ok": true
+          },
+          "chips": {
+            "open": true,
+            "focus": [
+              {
+                "active": true,
+                "ring": true,
+                "fv": true
+              },
+              {
+                "active": true,
+                "ring": true,
+                "fv": true
+              },
+              {
+                "active": true,
+                "ring": true,
+                "fv": true
+              },
+              {
+                "active": true,
+                "ring": true,
+                "fv": true
+              },
+              {
+                "active": true,
+                "ring": true,
+                "fv": true
+              }
+            ]
+          },
+          "tabs": {
+            "stops": 4,
+            "noRing": 0,
+            "offscreen": 0,
+            "order": "SPAN#|? > BUTTON#|Hire a staffer (5k/qtr > BUTTON#|Open press > SUMMARY#|Press echo · 2 headlin"
+          }
+        },
+        "office-People": {
+          "tabs": {
+            "stops": 43,
+            "noRing": 0,
+            "offscreen": 0,
+            "order": "BUTTON#|State House > BUTTON#|State Senate > BUTTON#|U.S. House > BUTTON#|U.S. Senate > BUTTON#|Former & candidates > INPUT#people-search|Search people > SELECT#people-party|Party > SELECT#people-trust|Relationship > SELECT#people-sort|Sort by > BUTTON#|Clear filters > BUTTON#|R Lee MorenoSpeakerfar > BUTTON#|R Robin ReyesChair, Ho > BUTTON#|D Thea OkaforMinority  > BUTTON#|R S"
+          }
+        },
+        "office-Stories": {
+          "tabs": {
+            "stops": 7,
+            "noRing": 0,
+            "offscreen": 0,
+            "order": "BUTTON#|Open profile > BUTTON#|Offer a $18 million pa > BUTTON#|Go big: $34 million, w > BUTTON#|Publicly back an incen > BUTTON#|Call the subsidies cor > BUTTON#|Press for local hiring > SUMMARY#|The record"
+          }
+        }
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080,
+        1
+      ],
+      "creator": {
+        "A": {
+          "activated": {
+            "pressed": 1,
+            "next": true,
+            "ring": true
+          },
+          "tabs": {
+            "stops": 13,
+            "noRing": 0,
+            "offscreen": 0,
+            "order": "BUTTON#|Choose portrait 3 > BUTTON#|Choose portrait 4 > BUTTON#|Choose portrait 5 > BUTTON#|Choose portrait 6 > BUTTON#|Choose portrait 7 > BUTTON#|Choose portrait 8 > BUTTON#|Choose portrait 9 > BUTTON#|Choose portrait 10 > BUTTON#|Choose portrait 11 > BUTTON#|Choose portrait 12 > BUTTON#|Next → > BUTTON#|← Menu > BUTTON#wnext|Identity →"
+          },
+          "altShiftC": "B"
+        },
+        "B": {
+          "activated": {
+            "pressed": 1,
+            "next": true,
+            "ring": true
+          },
+          "tabs": {
+            "stops": 13,
+            "noRing": 0,
+            "offscreen": 0,
+            "order": "BUTTON#|Choose portrait 3 > BUTTON#|Choose portrait 4 > BUTTON#|Choose portrait 5 > BUTTON#|Choose portrait 6 > BUTTON#|Choose portrait 7 > BUTTON#|Choose portrait 8 > BUTTON#|Choose portrait 9 > BUTTON#|Choose portrait 10 > BUTTON#|Choose portrait 11 > BUTTON#|Choose portrait 12 > BUTTON#|Next → > BUTTON#|← Menu > BUTTON#wnext|Identity →"
+          },
+          "altShiftC": null
+        }
+      },
+      "info": {
+        "citizen-Office": {
+          "fold": true,
+          "foldToggle": {
+            "opened": {
+              "open": true,
+              "articlesVisible": 2
+            },
+            "closed": false
+          },
+          "platformDisclosureOpened": {
+            "ok": true
+          },
+          "chips": {
+            "open": true,
+            "focus": [
+              {
+                "active": true,
+                "ring": true,
+                "fv": true
+              },
+              {
+                "active": true,
+                "ring": true,
+                "fv": true
+              },
+              {
+                "active": true,
+                "ring": true,
+                "fv": true
+              },
+              {
+                "active": true,
+                "ring": true,
+                "fv": true
+              },
+              {
+                "active": true,
+                "ring": true,
+                "fv": true
+              }
+            ]
+          },
+          "tabs": {
+            "stops": 2,
+            "noRing": 0,
+            "offscreen": 0,
+            "order": "BUTTON#|Open press > SUMMARY#|Press echo · 2 headlin"
+          }
+        },
+        "citizen-People": {
+          "tabs": {
+            "stops": 43,
+            "noRing": 0,
+            "offscreen": 0,
+            "order": "BUTTON#|State House > BUTTON#|State Senate > BUTTON#|U.S. House > BUTTON#|U.S. Senate > BUTTON#|Former & candidates > INPUT#people-search|Search people > SELECT#people-party|Party > SELECT#people-trust|Relationship > SELECT#people-sort|Sort by > BUTTON#|Clear filters > BUTTON#|R Lee MorenoSpeakerfar > BUTTON#|R Robin ReyesChair, Ho > BUTTON#|R Calvin LarsenChair,  > BUTTON#|R S"
+          }
+        },
+        "citizen-Stories": {
+          "tabs": {
+            "stops": 15,
+            "noRing": 0,
+            "offscreen": 0,
+            "order": "BUTTON#|Knock doors in your di > BUTTON#|Host a house meeting o > BUTTON#|Hold a kitchen-table f > BUTTON#|Work the county party  > BUTTON#|Work a colleague’s har > BUTTON#|Join an advocacy coali > BUTTON#|Write for the local pa > BUTTON#|Start a free tutoring  > BUTTON#|Start a repair-and-wea > BUTTON#|Start a mobile clinic1 > BUTTON#|Start a benefits clini > BUTTON#|Start a s"
+          }
+        },
+        "office-Office": {
+          "fold": true,
+          "foldToggle": {
+            "opened": {
+              "open": true,
+              "articlesVisible": 2
+            },
+            "closed": false
+          },
+          "platformDisclosureOpened": {
+            "ok": true
+          },
+          "chips": {
+            "open": true,
+            "focus": [
+              {
+                "active": true,
+                "ring": true,
+                "fv": true
+              },
+              {
+                "active": true,
+                "ring": true,
+                "fv": true
+              },
+              {
+                "active": true,
+                "ring": true,
+                "fv": true
+              },
+              {
+                "active": true,
+                "ring": true,
+                "fv": true
+              },
+              {
+                "active": true,
+                "ring": true,
+                "fv": true
+              }
+            ]
+          },
+          "tabs": {
+            "stops": 4,
+            "noRing": 0,
+            "offscreen": 0,
+            "order": "SPAN#|? > BUTTON#|Hire a staffer (5k/qtr > BUTTON#|Open press > SUMMARY#|Press echo · 2 headlin"
+          }
+        },
+        "office-People": {
+          "tabs": {
+            "stops": 43,
+            "noRing": 0,
+            "offscreen": 0,
+            "order": "BUTTON#|State House > BUTTON#|State Senate > BUTTON#|U.S. House > BUTTON#|U.S. Senate > BUTTON#|Former & candidates > INPUT#people-search|Search people > SELECT#people-party|Party > SELECT#people-trust|Relationship > SELECT#people-sort|Sort by > BUTTON#|Clear filters > BUTTON#|R Lee MorenoSpeakerfar > BUTTON#|R Robin ReyesChair, Ho > BUTTON#|D Thea OkaforMinority  > BUTTON#|R S"
+          }
+        },
+        "office-Stories": {
+          "tabs": {
+            "stops": 7,
+            "noRing": 0,
+            "offscreen": 0,
+            "order": "BUTTON#|Open profile > BUTTON#|Offer a $18 million pa > BUTTON#|Go big: $34 million, w > BUTTON#|Publicly back an incen > BUTTON#|Call the subsidies cor > BUTTON#|Press for local hiring > SUMMARY#|The record"
+          }
+        }
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600,
+        1.25
+      ],
+      "creator": {
+        "A": {
+          "activated": {
+            "pressed": 1,
+            "next": true,
+            "ring": true
+          },
+          "tabs": {
+            "stops": 13,
+            "noRing": 0,
+            "offscreen": 0,
+            "order": "BUTTON#|Choose portrait 3 > BUTTON#|Choose portrait 4 > BUTTON#|Choose portrait 5 > BUTTON#|Choose portrait 6 > BUTTON#|Choose portrait 7 > BUTTON#|Choose portrait 8 > BUTTON#|Choose portrait 9 > BUTTON#|Choose portrait 10 > BUTTON#|Choose portrait 11 > BUTTON#|Choose portrait 12 > BUTTON#|Next → > BUTTON#|← Menu > BUTTON#wnext|Identity →"
+          },
+          "altShiftC": "B"
+        },
+        "B": {
+          "activated": {
+            "pressed": 1,
+            "next": true,
+            "ring": true
+          },
+          "tabs": {
+            "stops": 13,
+            "noRing": 0,
+            "offscreen": 0,
+            "order": "BUTTON#|Choose portrait 3 > BUTTON#|Choose portrait 4 > BUTTON#|Choose portrait 5 > BUTTON#|Choose portrait 6 > BUTTON#|Choose portrait 7 > BUTTON#|Choose portrait 8 > BUTTON#|Choose portrait 9 > BUTTON#|Choose portrait 10 > BUTTON#|Choose portrait 11 > BUTTON#|Choose portrait 12 > BUTTON#|Next → > BUTTON#|← Menu > BUTTON#wnext|Identity →"
+          },
+          "altShiftC": null
+        }
+      },
+      "info": {
+        "citizen-Office": {
+          "fold": true,
+          "foldToggle": {
+            "opened": {
+              "open": true,
+              "articlesVisible": 2
+            },
+            "closed": false
+          },
+          "platformDisclosureOpened": {
+            "ok": true
+          },
+          "chips": {
+            "open": true,
+            "focus": [
+              {
+                "active": true,
+                "ring": true,
+                "fv": true
+              },
+              {
+                "active": true,
+                "ring": true,
+                "fv": true
+              },
+              {
+                "active": true,
+                "ring": true,
+                "fv": true
+              },
+              {
+                "active": true,
+                "ring": true,
+                "fv": true
+              },
+              {
+                "active": true,
+                "ring": true,
+                "fv": true
+              }
+            ]
+          },
+          "tabs": {
+            "stops": 2,
+            "noRing": 0,
+            "offscreen": 0,
+            "order": "BUTTON#|Open press > SUMMARY#|Press echo · 2 headlin"
+          }
+        },
+        "citizen-People": {
+          "tabs": {
+            "stops": 43,
+            "noRing": 0,
+            "offscreen": 0,
+            "order": "BUTTON#|State House > BUTTON#|State Senate > BUTTON#|U.S. House > BUTTON#|U.S. Senate > BUTTON#|Former & candidates > INPUT#people-search|Search people > SELECT#people-party|Party > SELECT#people-trust|Relationship > SELECT#people-sort|Sort by > BUTTON#|Clear filters > BUTTON#|R Lee MorenoSpeakerfar > BUTTON#|R Robin ReyesChair, Ho > BUTTON#|R Calvin LarsenChair,  > BUTTON#|R S"
+          }
+        },
+        "citizen-Stories": {
+          "tabs": {
+            "stops": 15,
+            "noRing": 0,
+            "offscreen": 0,
+            "order": "BUTTON#|Knock doors in your di > BUTTON#|Host a house meeting o > BUTTON#|Hold a kitchen-table f > BUTTON#|Work the county party  > BUTTON#|Work a colleague’s har > BUTTON#|Join an advocacy coali > BUTTON#|Write for the local pa > BUTTON#|Start a free tutoring  > BUTTON#|Start a repair-and-wea > BUTTON#|Start a mobile clinic1 > BUTTON#|Start a benefits clini > BUTTON#|Start a s"
+          }
+        },
+        "office-Office": {
+          "fold": true,
+          "foldToggle": {
+            "opened": {
+              "open": true,
+              "articlesVisible": 2
+            },
+            "closed": false
+          },
+          "platformDisclosureOpened": {
+            "ok": true
+          },
+          "chips": {
+            "open": true,
+            "focus": [
+              {
+                "active": true,
+                "ring": true,
+                "fv": true
+              },
+              {
+                "active": true,
+                "ring": true,
+                "fv": true
+              },
+              {
+                "active": true,
+                "ring": true,
+                "fv": true
+              },
+              {
+                "active": true,
+                "ring": true,
+                "fv": true
+              },
+              {
+                "active": true,
+                "ring": true,
+                "fv": true
+              }
+            ]
+          },
+          "tabs": {
+            "stops": 4,
+            "noRing": 0,
+            "offscreen": 0,
+            "order": "SPAN#|? > BUTTON#|Hire a staffer (5k/qtr > BUTTON#|Open press > SUMMARY#|Press echo · 2 headlin"
+          }
+        },
+        "office-People": {
+          "tabs": {
+            "stops": 43,
+            "noRing": 0,
+            "offscreen": 0,
+            "order": "BUTTON#|State House > BUTTON#|State Senate > BUTTON#|U.S. House > BUTTON#|U.S. Senate > BUTTON#|Former & candidates > INPUT#people-search|Search people > SELECT#people-party|Party > SELECT#people-trust|Relationship > SELECT#people-sort|Sort by > BUTTON#|Clear filters > BUTTON#|R Lee MorenoSpeakerfar > BUTTON#|R Robin ReyesChair, Ho > BUTTON#|D Thea OkaforMinority  > BUTTON#|R S"
+          }
+        },
+        "office-Stories": {
+          "tabs": {
+            "stops": 7,
+            "noRing": 0,
+            "offscreen": 0,
+            "order": "BUTTON#|Open profile > BUTTON#|Offer a $18 million pa > BUTTON#|Go big: $34 million, w > BUTTON#|Publicly back an incen > BUTTON#|Call the subsidies cor > BUTTON#|Press for local hiring > SUMMARY#|The record"
+          }
+        }
+      },
+      "failures": []
+    }
+  ],
+  "failures": 0,
+  "screenshots": [
+    "docs/chamber-v84/keyboard/1440-office-press-fold-open.jpg",
+    "docs\\chamber-v84\\keyboard\\1440-creator-A-portrait-focus.jpg"
+  ],
+  "limitations": [
+    "Author-collected Playwright Chromium keyboard checks on one machine with fixture state; no screen-reader run."
+  ]
+}
