@@ -1,0 +1,1446 @@
+{
+  "schema": "republic-tech-art-queue/1",
+  "generated_utc": "2026-12-19T19:59:37Z",
+  "tool": "tools/portraits_ai/tech-art/queue_plan.py",
+  "offline_plan_only": true,
+  "no_generated_art_accepted": true,
+  "demand_source": {
+    "path": "docs/research/technology-portrait-capacity-1219.json",
+    "sha256": "b7fa777be0641e6401c666cac907061d864ef5e22e2e100c4ef2e0a7cf2f872c",
+    "schema_version": 1,
+    "cases": [
+      {
+        "state": "OH",
+        "seed": 7,
+        "rows": 98,
+        "painted_now": 75,
+        "best_preserving_prominent": 75,
+        "missing_even_at_best": 23,
+        "optimistic_player_only": 94,
+        "unmatched_profile_histogram": {
+          "presentation 2 / skin 5": 3,
+          "presentation 0 / skin 2": 5,
+          "presentation 0 / skin 1": 1,
+          "presentation 2 / skin 3": 8,
+          "presentation 0 / skin 5": 4,
+          "presentation 2 / skin 2": 2
+        }
+      },
+      {
+        "state": "OH",
+        "seed": 19,
+        "rows": 98,
+        "painted_now": 75,
+        "best_preserving_prominent": 75,
+        "missing_even_at_best": 23,
+        "optimistic_player_only": 95,
+        "unmatched_profile_histogram": {
+          "presentation 0 / skin 2": 7,
+          "presentation 2 / skin 2": 7,
+          "presentation 2 / skin 1": 1,
+          "presentation 2 / skin 3": 7,
+          "presentation 2 / skin 5": 1
+        }
+      },
+      {
+        "state": "OH",
+        "seed": 43,
+        "rows": 98,
+        "painted_now": 71,
+        "best_preserving_prominent": 74,
+        "missing_even_at_best": 24,
+        "optimistic_player_only": 97,
+        "unmatched_profile_histogram": {
+          "presentation 2 / skin 2": 5,
+          "presentation 0 / skin 2": 10,
+          "presentation 0 / skin 1": 1,
+          "presentation 2 / skin 3": 5,
+          "presentation 0 / skin 5": 2,
+          "presentation 0 / skin 3": 1
+        }
+      },
+      {
+        "state": "TX",
+        "seed": 7,
+        "rows": 149,
+        "painted_now": 75,
+        "best_preserving_prominent": 75,
+        "missing_even_at_best": 74,
+        "optimistic_player_only": 99,
+        "unmatched_profile_histogram": {
+          "presentation 0 / skin 5": 12,
+          "presentation 0 / skin 2": 21,
+          "presentation 2 / skin 5": 7,
+          "presentation 2 / skin 3": 20,
+          "presentation 2 / skin 1": 4,
+          "presentation 2 / skin 2": 4,
+          "presentation 0 / skin 1": 4,
+          "presentation 0 / skin 3": 2
+        }
+      },
+      {
+        "state": "CA",
+        "seed": 19,
+        "rows": 79,
+        "painted_now": 70,
+        "best_preserving_prominent": 70,
+        "missing_even_at_best": 9,
+        "optimistic_player_only": 79,
+        "unmatched_profile_histogram": {
+          "presentation 0 / skin 3": 4,
+          "presentation 2 / skin 3": 3,
+          "presentation 0 / skin 5": 2
+        }
+      },
+      {
+        "state": "NH",
+        "seed": 43,
+        "rows": 399,
+        "painted_now": 75,
+        "best_preserving_prominent": 75,
+        "missing_even_at_best": 324,
+        "optimistic_player_only": 99,
+        "unmatched_profile_histogram": {
+          "presentation 0 / skin 2": 52,
+          "presentation 2 / skin 1": 16,
+          "presentation 2 / skin 3": 38,
+          "presentation 2 / skin 2": 52,
+          "presentation 2 / skin 6": 5,
+          "presentation 0 / skin 3": 47,
+          "presentation 0 / skin 1": 23,
+          "presentation 2 / skin 5": 26,
+          "presentation 0 / skin 7": 8,
+          "presentation 0 / skin 5": 26,
+          "presentation 0 / skin 6": 5,
+          "presentation 0 / skin 4": 11,
+          "presentation 0 / skin 0": 8,
+          "presentation 2 / skin 4": 1,
+          "presentation 2 / skin 0": 5,
+          "presentation 2 / skin 7": 1
+        }
+      }
+    ],
+    "capacity_summary": {
+      "panel_cases": 6,
+      "observed_painted_total": 441,
+      "max_preserving_prominent_total": 444,
+      "missing_even_at_best_total": 477,
+      "optimistic_player_only_total": 563,
+      "world_roster_range": [
+        735,
+        1039
+      ],
+      "world_painted_total_values": [
+        99
+      ],
+      "world_gap_range": [
+        636,
+        940
+      ],
+      "current_library_identities": 100,
+      "approved_coverage_identities": 0,
+      "note": "TECH-PILOT #380 read-only diagnostic; observed 441 vs maximum 444 preserving prominent/player; world upper bound 99 painted NPCs out of 735-1039 roster rows. Unmatched profile histogram is one optimum, not a unique recipe."
+    },
+    "summed_unmatched_profile_histogram": {
+      "presentation 0 / skin 2": 95,
+      "presentation 2 / skin 3": 81,
+      "presentation 2 / skin 2": 70,
+      "presentation 0 / skin 3": 54,
+      "presentation 0 / skin 5": 46,
+      "presentation 2 / skin 5": 37,
+      "presentation 0 / skin 1": 29,
+      "presentation 2 / skin 1": 21,
+      "presentation 0 / skin 4": 11,
+      "presentation 0 / skin 0": 8,
+      "presentation 0 / skin 7": 8,
+      "presentation 0 / skin 6": 5,
+      "presentation 2 / skin 0": 5,
+      "presentation 2 / skin 6": 5,
+      "presentation 2 / skin 4": 1,
+      "presentation 2 / skin 7": 1
+    },
+    "capacity_note": "TECH-PILOT #380 read-only diagnostic; observed 441 vs maximum 444 preserving prominent/player; world upper bound 99 painted NPCs out of 735-1039 roster rows. Unmatched profile histogram is one optimum, not a unique recipe.",
+    "coverage_forecast": {
+      "current_provisional_identities": 100,
+      "new_plan_identities": 12,
+      "max_library_identities_if_all_accepted": 112,
+      "max_extra_distinct_npcs_per_career": 12,
+      "identity_increase_percent": 12.0,
+      "note": "Pilot only: at most +12 distinct NPC identities per career if every identity is accepted; cannot close 74 missing TX or 324 missing NH gap in the TECH-PILOT panel. Do not scale before human quality/style acceptance."
+    }
+  },
+  "coverage_forecast": {
+    "current_provisional_identities": 100,
+    "new_plan_identities": 12,
+    "max_library_identities_if_all_accepted": 112,
+    "max_extra_distinct_npcs_per_career": 12,
+    "identity_increase_percent": 12.0,
+    "note": "Pilot only: at most +12 distinct NPC identities per career if every identity is accepted; cannot close 74 missing TX or 324 missing NH gap in the TECH-PILOT panel. Do not scale before human quality/style acceptance."
+  },
+  "panel": {
+    "fixed": true,
+    "identity_count": 12,
+    "stages_per_identity": 5,
+    "jobs_per_arm": 60,
+    "ages": [
+      28,
+      42,
+      57,
+      72,
+      85
+    ],
+    "fresh_fictional_ids": true,
+    "does_not_replace_runtime_assets": true
+  },
+  "style_references": [
+    {
+      "path": "docs/tech-art/style-references/style-swatch.jpg",
+      "origin": "origin/art-review/local-gpu:review-v3/style-swatch.jpg",
+      "status": "candidate-only, not owner-approved; palette/texture swatch only",
+      "sha256": "f3b11f4f1beb4f742561756538e3b973faa70717aa8a136f7e9108ca6522c65a"
+    },
+    {
+      "path": "docs/tech-art/style-references/new-cast-1.jpg",
+      "origin": "origin/art-review/local-gpu:review-v4/new-cast-1.jpg",
+      "status": "candidate-only, not owner-approved; six-portrait painted cast sheet",
+      "sha256": "cd79cf8c5b14ea77e75b106aa315b51f314d739ca211543e9aff2b73186067c3"
+    }
+  ],
+  "arms": [
+    {
+      "name": "sd15_lcm_baseline",
+      "model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+      "adapter": "latent-consistency/lcm-lora-sdv1-5",
+      "license_evidence": "docs/research/portrait-ai.md: OpenRAIL-M + OpenRAIL++; legal review to verify; existing local HF cache weights present (unet 3.3G, LCM 129M symlinks verified); diffusers package not installed; ComfyUI endpoint unreachable in preflight.",
+      "availability": "blocked_without_installation_or_endpoint",
+      "measurements": null
+    },
+    {
+      "name": "flux2_klein_4b",
+      "model": "black-forest-labs/FLUX.2-klein-4B",
+      "license_evidence": "docs/research/technology-advancement-1219.md: Apache-2.0, ~13GB VRAM per model card; local ComfyUI diffusion_models/flux-2-klein-4b.safetensors and qwen_3_4b_fp4_flux2.safetensors present; not benchmarked because laptop GPU is 8GB and endpoint is unavailable.",
+      "availability": "incompatible_unverified_8gb_vram",
+      "measurements": null
+    },
+    {
+      "name": "z_image_turbo",
+      "model": "Tongyi-MAI/Z-Image-Turbo",
+      "license_evidence": "docs/research/technology-advancement-1219.md: Apache-2.0, 6B family; weights not present locally.",
+      "availability": "not_downloaded_not_attempted",
+      "measurements": null
+    }
+  ],
+  "acceptance_rule": "Generated art is unreviewed until named human review records identity continuity, style, crop/geometry, duplicates, resemblance and explicit acceptance. Zero generated assets are accepted by this plan or harness. Existing catalog approval coverage remains 0.",
+  "identities": [
+    {
+      "id": "taf001",
+      "fictional": true,
+      "not_in_existing_library": true,
+      "metadata": {
+        "i": "taf001",
+        "g": 0,
+        "sk": [
+          2,
+          3,
+          4
+        ],
+        "hc": 1,
+        "fh": 0,
+        "gl": 0,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "descriptor": {
+        "face": "woman, light olive skin, oval face, calm confident expression",
+        "hair": "shoulder-length dark brown hair",
+        "color": "brown",
+        "clothing": "charcoal blazer, cream blouse, small silver earrings",
+        "expression": "composed",
+        "glasses": false,
+        "facial_hair": false,
+        "anchor_age": 42
+      },
+      "demand_target": {
+        "profile": "presentation 0 / skin 2",
+        "demand_rank": 1,
+        "teched_unmatched_sum_across_6_cases": 95,
+        "skin_groups_covered_by_descriptor": [
+          2,
+          3,
+          4
+        ]
+      },
+      "stages": [
+        {
+          "letter": "a",
+          "target_age": 28,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.52,
+          "prompt": "head and shoulders portrait of woman, light olive skin, oval face, calm confident expression, 28 year old, with shoulder-length dark brown hair, wearing charcoal blazer, cream blouse, small silver earrings, youthful smooth skin, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 191028,
+          "target_filename": "taf001a.webp"
+        },
+        {
+          "letter": "b",
+          "target_age": 42,
+          "mode": "text2img_anchor",
+          "init_stage": null,
+          "strength": null,
+          "prompt": "head and shoulders portrait of woman, light olive skin, oval face, calm confident expression, 42 year old, with shoulder-length dark brown hair, wearing charcoal blazer, cream blouse, small silver earrings, composed expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 191042,
+          "target_filename": "taf001b.webp"
+        },
+        {
+          "letter": "c",
+          "target_age": 57,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.64,
+          "prompt": "head and shoulders portrait of woman, light olive skin, oval face, calm confident expression, 57 year old, with grey-streaked shoulder-length dark brown hair, wearing charcoal blazer, cream blouse, small silver earrings, faint lines around the eyes, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 191057,
+          "target_filename": "taf001c.webp"
+        },
+        {
+          "letter": "d",
+          "target_age": 72,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.72,
+          "prompt": "head and shoulders portrait of woman, light olive skin, oval face, calm confident expression, 72 year old, with white or silver shoulder-length dark brown hair, wearing charcoal blazer, cream blouse, small silver earrings, deeper age lines, greying hair, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 191072,
+          "target_filename": "taf001d.webp"
+        },
+        {
+          "letter": "e",
+          "target_age": 85,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.72,
+          "prompt": "head and shoulders portrait of woman, light olive skin, oval face, calm confident expression, 85 year old, with white or silver shoulder-length dark brown hair, wearing charcoal blazer, cream blouse, small silver earrings, deep wrinkles, aged skin, white hair, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 191085,
+          "target_filename": "taf001e.webp"
+        }
+      ]
+    },
+    {
+      "id": "taf002",
+      "fictional": true,
+      "not_in_existing_library": true,
+      "metadata": {
+        "i": "taf002",
+        "g": 2,
+        "sk": [
+          2,
+          3,
+          4
+        ],
+        "hc": 0,
+        "fh": 0,
+        "gl": 0,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "descriptor": {
+        "face": "man, olive skin, strong jaw, hooded eyes, clean shaven",
+        "hair": "short black hair, side part",
+        "color": "black",
+        "clothing": "navy suit, white shirt, slate tie",
+        "expression": "steady",
+        "glasses": false,
+        "facial_hair": false,
+        "anchor_age": 42
+      },
+      "demand_target": {
+        "profile": "presentation 2 / skin 3",
+        "demand_rank": 2,
+        "teched_unmatched_sum_across_6_cases": 81,
+        "skin_groups_covered_by_descriptor": [
+          2,
+          3,
+          4
+        ]
+      },
+      "stages": [
+        {
+          "letter": "a",
+          "target_age": 28,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.52,
+          "prompt": "head and shoulders portrait of man, olive skin, strong jaw, hooded eyes, clean shaven, 28 year old, with short black hair, side part, wearing navy suit, white shirt, slate tie, youthful smooth skin, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 192028,
+          "target_filename": "taf002a.webp"
+        },
+        {
+          "letter": "b",
+          "target_age": 42,
+          "mode": "text2img_anchor",
+          "init_stage": null,
+          "strength": null,
+          "prompt": "head and shoulders portrait of man, olive skin, strong jaw, hooded eyes, clean shaven, 42 year old, with short black hair, side part, wearing navy suit, white shirt, slate tie, steady expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 192042,
+          "target_filename": "taf002b.webp"
+        },
+        {
+          "letter": "c",
+          "target_age": 57,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.64,
+          "prompt": "head and shoulders portrait of man, olive skin, strong jaw, hooded eyes, clean shaven, 57 year old, with grey-streaked short black hair, side part, wearing navy suit, white shirt, slate tie, faint lines around the eyes, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 192057,
+          "target_filename": "taf002c.webp"
+        },
+        {
+          "letter": "d",
+          "target_age": 72,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.72,
+          "prompt": "head and shoulders portrait of man, olive skin, strong jaw, hooded eyes, clean shaven, 72 year old, with white or silver short black hair, side part, wearing navy suit, white shirt, slate tie, deeper age lines, greying hair, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 192072,
+          "target_filename": "taf002d.webp"
+        },
+        {
+          "letter": "e",
+          "target_age": 85,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.72,
+          "prompt": "head and shoulders portrait of man, olive skin, strong jaw, hooded eyes, clean shaven, 85 year old, with white or silver short black hair, side part, wearing navy suit, white shirt, slate tie, deep wrinkles, aged skin, white hair, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 192085,
+          "target_filename": "taf002e.webp"
+        }
+      ]
+    },
+    {
+      "id": "taf003",
+      "fictional": true,
+      "not_in_existing_library": true,
+      "metadata": {
+        "i": "taf003",
+        "g": 2,
+        "sk": [
+          2,
+          3,
+          4
+        ],
+        "hc": 1,
+        "fh": 0,
+        "gl": 1,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "descriptor": {
+        "face": "man, warm tan skin, broad face, straight nose, clean shaven",
+        "hair": "short dark brown hair, textured top",
+        "color": "brown",
+        "clothing": "charcoal suit, light blue shirt, dark tie",
+        "expression": "attentive",
+        "glasses": true,
+        "facial_hair": false,
+        "anchor_age": 42
+      },
+      "demand_target": {
+        "profile": "presentation 2 / skin 2",
+        "demand_rank": 3,
+        "teched_unmatched_sum_across_6_cases": 70,
+        "skin_groups_covered_by_descriptor": [
+          2,
+          3,
+          4
+        ]
+      },
+      "stages": [
+        {
+          "letter": "a",
+          "target_age": 28,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.52,
+          "prompt": "head and shoulders portrait of man, warm tan skin, broad face, straight nose, clean shaven, 28 year old, with short dark brown hair, textured top, wearing glasses, wearing charcoal suit, light blue shirt, dark tie, youthful smooth skin, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 193028,
+          "target_filename": "taf003a.webp"
+        },
+        {
+          "letter": "b",
+          "target_age": 42,
+          "mode": "text2img_anchor",
+          "init_stage": null,
+          "strength": null,
+          "prompt": "head and shoulders portrait of man, warm tan skin, broad face, straight nose, clean shaven, 42 year old, with short dark brown hair, textured top, wearing glasses, wearing charcoal suit, light blue shirt, dark tie, attentive expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 193042,
+          "target_filename": "taf003b.webp"
+        },
+        {
+          "letter": "c",
+          "target_age": 57,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.64,
+          "prompt": "head and shoulders portrait of man, warm tan skin, broad face, straight nose, clean shaven, 57 year old, with grey-streaked short dark brown hair, textured top, wearing glasses, wearing charcoal suit, light blue shirt, dark tie, faint lines around the eyes, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 193057,
+          "target_filename": "taf003c.webp"
+        },
+        {
+          "letter": "d",
+          "target_age": 72,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.72,
+          "prompt": "head and shoulders portrait of man, warm tan skin, broad face, straight nose, clean shaven, 72 year old, with white or silver short dark brown hair, textured top, wearing glasses, wearing charcoal suit, light blue shirt, dark tie, deeper age lines, greying hair, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 193072,
+          "target_filename": "taf003d.webp"
+        },
+        {
+          "letter": "e",
+          "target_age": 85,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.72,
+          "prompt": "head and shoulders portrait of man, warm tan skin, broad face, straight nose, clean shaven, 85 year old, with white or silver short dark brown hair, textured top, wearing glasses, wearing charcoal suit, light blue shirt, dark tie, deep wrinkles, aged skin, white hair, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 193085,
+          "target_filename": "taf003e.webp"
+        }
+      ]
+    },
+    {
+      "id": "taf004",
+      "fictional": true,
+      "not_in_existing_library": true,
+      "metadata": {
+        "i": "taf004",
+        "g": 0,
+        "sk": [
+          2,
+          3,
+          4
+        ],
+        "hc": 0,
+        "fh": 0,
+        "gl": 0,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "descriptor": {
+        "face": "woman, olive skin, heart-shaped face, defined brows",
+        "hair": "long dark hair tied back",
+        "color": "black",
+        "clothing": "deep green blazer, ivory blouse",
+        "expression": "warm",
+        "glasses": false,
+        "facial_hair": false,
+        "anchor_age": 42
+      },
+      "demand_target": {
+        "profile": "presentation 0 / skin 3",
+        "demand_rank": 4,
+        "teched_unmatched_sum_across_6_cases": 54,
+        "skin_groups_covered_by_descriptor": [
+          2,
+          3,
+          4
+        ]
+      },
+      "stages": [
+        {
+          "letter": "a",
+          "target_age": 28,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.52,
+          "prompt": "head and shoulders portrait of woman, olive skin, heart-shaped face, defined brows, 28 year old, with long dark hair tied back, wearing deep green blazer, ivory blouse, youthful smooth skin, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 194028,
+          "target_filename": "taf004a.webp"
+        },
+        {
+          "letter": "b",
+          "target_age": 42,
+          "mode": "text2img_anchor",
+          "init_stage": null,
+          "strength": null,
+          "prompt": "head and shoulders portrait of woman, olive skin, heart-shaped face, defined brows, 42 year old, with long dark hair tied back, wearing deep green blazer, ivory blouse, warm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 194042,
+          "target_filename": "taf004b.webp"
+        },
+        {
+          "letter": "c",
+          "target_age": 57,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.64,
+          "prompt": "head and shoulders portrait of woman, olive skin, heart-shaped face, defined brows, 57 year old, with grey-streaked long dark hair tied back, wearing deep green blazer, ivory blouse, faint lines around the eyes, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 194057,
+          "target_filename": "taf004c.webp"
+        },
+        {
+          "letter": "d",
+          "target_age": 72,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.72,
+          "prompt": "head and shoulders portrait of woman, olive skin, heart-shaped face, defined brows, 72 year old, with white or silver long dark hair tied back, wearing deep green blazer, ivory blouse, deeper age lines, greying hair, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 194072,
+          "target_filename": "taf004d.webp"
+        },
+        {
+          "letter": "e",
+          "target_age": 85,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.72,
+          "prompt": "head and shoulders portrait of woman, olive skin, heart-shaped face, defined brows, 85 year old, with white or silver long dark hair tied back, wearing deep green blazer, ivory blouse, deep wrinkles, aged skin, white hair, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 194085,
+          "target_filename": "taf004e.webp"
+        }
+      ]
+    },
+    {
+      "id": "taf005",
+      "fictional": true,
+      "not_in_existing_library": true,
+      "metadata": {
+        "i": "taf005",
+        "g": 0,
+        "sk": [
+          4,
+          5
+        ],
+        "hc": 0,
+        "fh": 0,
+        "gl": 1,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "descriptor": {
+        "face": "woman, warm brown skin, round face, high cheekbones",
+        "hair": "short natural coils",
+        "color": "black",
+        "clothing": "burgundy jacket, cream top, thin gold necklace",
+        "expression": "thoughtful",
+        "glasses": true,
+        "facial_hair": false,
+        "anchor_age": 42
+      },
+      "demand_target": {
+        "profile": "presentation 0 / skin 5",
+        "demand_rank": 5,
+        "teched_unmatched_sum_across_6_cases": 46,
+        "skin_groups_covered_by_descriptor": [
+          4,
+          5
+        ]
+      },
+      "stages": [
+        {
+          "letter": "a",
+          "target_age": 28,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.52,
+          "prompt": "head and shoulders portrait of woman, warm brown skin, round face, high cheekbones, 28 year old, with short natural coils, wearing glasses, wearing burgundy jacket, cream top, thin gold necklace, youthful smooth skin, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 195028,
+          "target_filename": "taf005a.webp"
+        },
+        {
+          "letter": "b",
+          "target_age": 42,
+          "mode": "text2img_anchor",
+          "init_stage": null,
+          "strength": null,
+          "prompt": "head and shoulders portrait of woman, warm brown skin, round face, high cheekbones, 42 year old, with short natural coils, wearing glasses, wearing burgundy jacket, cream top, thin gold necklace, thoughtful expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 195042,
+          "target_filename": "taf005b.webp"
+        },
+        {
+          "letter": "c",
+          "target_age": 57,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.64,
+          "prompt": "head and shoulders portrait of woman, warm brown skin, round face, high cheekbones, 57 year old, with grey-streaked short natural coils, wearing glasses, wearing burgundy jacket, cream top, thin gold necklace, faint lines around the eyes, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 195057,
+          "target_filename": "taf005c.webp"
+        },
+        {
+          "letter": "d",
+          "target_age": 72,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.72,
+          "prompt": "head and shoulders portrait of woman, warm brown skin, round face, high cheekbones, 72 year old, with white or silver short natural coils, wearing glasses, wearing burgundy jacket, cream top, thin gold necklace, deeper age lines, greying hair, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 195072,
+          "target_filename": "taf005d.webp"
+        },
+        {
+          "letter": "e",
+          "target_age": 85,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.72,
+          "prompt": "head and shoulders portrait of woman, warm brown skin, round face, high cheekbones, 85 year old, with white or silver short natural coils, wearing glasses, wearing burgundy jacket, cream top, thin gold necklace, deep wrinkles, aged skin, white hair, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 195085,
+          "target_filename": "taf005e.webp"
+        }
+      ]
+    },
+    {
+      "id": "taf006",
+      "fictional": true,
+      "not_in_existing_library": true,
+      "metadata": {
+        "i": "taf006",
+        "g": 2,
+        "sk": [
+          4,
+          5
+        ],
+        "hc": 0,
+        "fh": 1,
+        "gl": 0,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "descriptor": {
+        "face": "man, warm brown skin, square face, deep-set eyes, trimmed goatee",
+        "hair": "short black hair, close fade",
+        "color": "black",
+        "clothing": "slate suit, white shirt, burgundy tie",
+        "expression": "resolute",
+        "glasses": false,
+        "facial_hair": true,
+        "anchor_age": 42
+      },
+      "demand_target": {
+        "profile": "presentation 2 / skin 5",
+        "demand_rank": 6,
+        "teched_unmatched_sum_across_6_cases": 37,
+        "skin_groups_covered_by_descriptor": [
+          4,
+          5
+        ]
+      },
+      "stages": [
+        {
+          "letter": "a",
+          "target_age": 28,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.52,
+          "prompt": "head and shoulders portrait of man, warm brown skin, square face, deep-set eyes, trimmed goatee, 28 year old, with short black hair, close fade, with a short trimmed beard, wearing slate suit, white shirt, burgundy tie, youthful smooth skin, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 196028,
+          "target_filename": "taf006a.webp"
+        },
+        {
+          "letter": "b",
+          "target_age": 42,
+          "mode": "text2img_anchor",
+          "init_stage": null,
+          "strength": null,
+          "prompt": "head and shoulders portrait of man, warm brown skin, square face, deep-set eyes, trimmed goatee, 42 year old, with short black hair, close fade, with a short trimmed beard, wearing slate suit, white shirt, burgundy tie, resolute expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 196042,
+          "target_filename": "taf006b.webp"
+        },
+        {
+          "letter": "c",
+          "target_age": 57,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.64,
+          "prompt": "head and shoulders portrait of man, warm brown skin, square face, deep-set eyes, trimmed goatee, 57 year old, with grey-streaked short black hair, close fade, with a short trimmed grey-flecked beard, wearing slate suit, white shirt, burgundy tie, faint lines around the eyes, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 196057,
+          "target_filename": "taf006c.webp"
+        },
+        {
+          "letter": "d",
+          "target_age": 72,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.72,
+          "prompt": "head and shoulders portrait of man, warm brown skin, square face, deep-set eyes, trimmed goatee, 72 year old, with white or silver short black hair, close fade, with a short trimmed white beard, wearing slate suit, white shirt, burgundy tie, deeper age lines, greying hair, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 196072,
+          "target_filename": "taf006d.webp"
+        },
+        {
+          "letter": "e",
+          "target_age": 85,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.72,
+          "prompt": "head and shoulders portrait of man, warm brown skin, square face, deep-set eyes, trimmed goatee, 85 year old, with white or silver short black hair, close fade, with a short trimmed white beard, wearing slate suit, white shirt, burgundy tie, deep wrinkles, aged skin, white hair, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 196085,
+          "target_filename": "taf006e.webp"
+        }
+      ]
+    },
+    {
+      "id": "taf007",
+      "fictional": true,
+      "not_in_existing_library": true,
+      "metadata": {
+        "i": "taf007",
+        "g": 0,
+        "sk": [
+          1,
+          2
+        ],
+        "hc": 2,
+        "fh": 0,
+        "gl": 0,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "descriptor": {
+        "face": "woman, light skin, narrow oval face, freckles, gentle eyes",
+        "hair": "auburn hair in a low bob",
+        "color": "red",
+        "clothing": "navy blazer, white blouse, small pearl earrings",
+        "expression": "friendly",
+        "glasses": false,
+        "facial_hair": false,
+        "anchor_age": 42
+      },
+      "demand_target": {
+        "profile": "presentation 0 / skin 1",
+        "demand_rank": 7,
+        "teched_unmatched_sum_across_6_cases": 29,
+        "skin_groups_covered_by_descriptor": [
+          1,
+          2
+        ]
+      },
+      "stages": [
+        {
+          "letter": "a",
+          "target_age": 28,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.52,
+          "prompt": "head and shoulders portrait of woman, light skin, narrow oval face, freckles, gentle eyes, 28 year old, with auburn hair in a low bob, wearing navy blazer, white blouse, small pearl earrings, youthful smooth skin, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 197028,
+          "target_filename": "taf007a.webp"
+        },
+        {
+          "letter": "b",
+          "target_age": 42,
+          "mode": "text2img_anchor",
+          "init_stage": null,
+          "strength": null,
+          "prompt": "head and shoulders portrait of woman, light skin, narrow oval face, freckles, gentle eyes, 42 year old, with auburn hair in a low bob, wearing navy blazer, white blouse, small pearl earrings, friendly expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 197042,
+          "target_filename": "taf007b.webp"
+        },
+        {
+          "letter": "c",
+          "target_age": 57,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.64,
+          "prompt": "head and shoulders portrait of woman, light skin, narrow oval face, freckles, gentle eyes, 57 year old, with grey-streaked auburn hair in a low bob, wearing navy blazer, white blouse, small pearl earrings, faint lines around the eyes, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 197057,
+          "target_filename": "taf007c.webp"
+        },
+        {
+          "letter": "d",
+          "target_age": 72,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.72,
+          "prompt": "head and shoulders portrait of woman, light skin, narrow oval face, freckles, gentle eyes, 72 year old, with white or silver auburn hair in a low bob, wearing navy blazer, white blouse, small pearl earrings, deeper age lines, greying hair, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 197072,
+          "target_filename": "taf007d.webp"
+        },
+        {
+          "letter": "e",
+          "target_age": 85,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.72,
+          "prompt": "head and shoulders portrait of woman, light skin, narrow oval face, freckles, gentle eyes, 85 year old, with white or silver auburn hair in a low bob, wearing navy blazer, white blouse, small pearl earrings, deep wrinkles, aged skin, white hair, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 197085,
+          "target_filename": "taf007e.webp"
+        }
+      ]
+    },
+    {
+      "id": "taf008",
+      "fictional": true,
+      "not_in_existing_library": true,
+      "metadata": {
+        "i": "taf008",
+        "g": 2,
+        "sk": [
+          1,
+          2
+        ],
+        "hc": 1,
+        "fh": 0,
+        "gl": 0,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "descriptor": {
+        "face": "man, light skin, angular face, clean shaven, light eyes",
+        "hair": "short sandy brown hair",
+        "color": "brown",
+        "clothing": "charcoal suit, white shirt, olive tie",
+        "expression": "focused",
+        "glasses": false,
+        "facial_hair": false,
+        "anchor_age": 42
+      },
+      "demand_target": {
+        "profile": "presentation 2 / skin 1",
+        "demand_rank": 8,
+        "teched_unmatched_sum_across_6_cases": 21,
+        "skin_groups_covered_by_descriptor": [
+          1,
+          2
+        ]
+      },
+      "stages": [
+        {
+          "letter": "a",
+          "target_age": 28,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.52,
+          "prompt": "head and shoulders portrait of man, light skin, angular face, clean shaven, light eyes, 28 year old, with short sandy brown hair, wearing charcoal suit, white shirt, olive tie, youthful smooth skin, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 198028,
+          "target_filename": "taf008a.webp"
+        },
+        {
+          "letter": "b",
+          "target_age": 42,
+          "mode": "text2img_anchor",
+          "init_stage": null,
+          "strength": null,
+          "prompt": "head and shoulders portrait of man, light skin, angular face, clean shaven, light eyes, 42 year old, with short sandy brown hair, wearing charcoal suit, white shirt, olive tie, focused expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 198042,
+          "target_filename": "taf008b.webp"
+        },
+        {
+          "letter": "c",
+          "target_age": 57,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.64,
+          "prompt": "head and shoulders portrait of man, light skin, angular face, clean shaven, light eyes, 57 year old, with grey-streaked short sandy brown hair, wearing charcoal suit, white shirt, olive tie, faint lines around the eyes, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 198057,
+          "target_filename": "taf008c.webp"
+        },
+        {
+          "letter": "d",
+          "target_age": 72,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.72,
+          "prompt": "head and shoulders portrait of man, light skin, angular face, clean shaven, light eyes, 72 year old, with white or silver short sandy brown hair, wearing charcoal suit, white shirt, olive tie, deeper age lines, greying hair, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 198072,
+          "target_filename": "taf008d.webp"
+        },
+        {
+          "letter": "e",
+          "target_age": 85,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.72,
+          "prompt": "head and shoulders portrait of man, light skin, angular face, clean shaven, light eyes, 85 year old, with white or silver short sandy brown hair, wearing charcoal suit, white shirt, olive tie, deep wrinkles, aged skin, white hair, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 198085,
+          "target_filename": "taf008e.webp"
+        }
+      ]
+    },
+    {
+      "id": "taf009",
+      "fictional": true,
+      "not_in_existing_library": true,
+      "metadata": {
+        "i": "taf009",
+        "g": 0,
+        "sk": [
+          2,
+          3,
+          4
+        ],
+        "hc": 0,
+        "fh": 0,
+        "gl": 1,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "descriptor": {
+        "face": "woman, medium skin, oval face, full lips, arched brows",
+        "hair": "dark wavy hair at shoulder length",
+        "color": "black",
+        "clothing": "plum blazer, light grey blouse",
+        "expression": "calm",
+        "glasses": true,
+        "facial_hair": false,
+        "anchor_age": 42
+      },
+      "demand_target": {
+        "profile": "presentation 0 / skin 4",
+        "demand_rank": 9,
+        "teched_unmatched_sum_across_6_cases": 11,
+        "skin_groups_covered_by_descriptor": [
+          2,
+          3,
+          4
+        ]
+      },
+      "stages": [
+        {
+          "letter": "a",
+          "target_age": 28,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.52,
+          "prompt": "head and shoulders portrait of woman, medium skin, oval face, full lips, arched brows, 28 year old, with dark wavy hair at shoulder length, wearing glasses, wearing plum blazer, light grey blouse, youthful smooth skin, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 199028,
+          "target_filename": "taf009a.webp"
+        },
+        {
+          "letter": "b",
+          "target_age": 42,
+          "mode": "text2img_anchor",
+          "init_stage": null,
+          "strength": null,
+          "prompt": "head and shoulders portrait of woman, medium skin, oval face, full lips, arched brows, 42 year old, with dark wavy hair at shoulder length, wearing glasses, wearing plum blazer, light grey blouse, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 199042,
+          "target_filename": "taf009b.webp"
+        },
+        {
+          "letter": "c",
+          "target_age": 57,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.64,
+          "prompt": "head and shoulders portrait of woman, medium skin, oval face, full lips, arched brows, 57 year old, with grey-streaked dark wavy hair at shoulder length, wearing glasses, wearing plum blazer, light grey blouse, faint lines around the eyes, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 199057,
+          "target_filename": "taf009c.webp"
+        },
+        {
+          "letter": "d",
+          "target_age": 72,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.72,
+          "prompt": "head and shoulders portrait of woman, medium skin, oval face, full lips, arched brows, 72 year old, with white or silver dark wavy hair at shoulder length, wearing glasses, wearing plum blazer, light grey blouse, deeper age lines, greying hair, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 199072,
+          "target_filename": "taf009d.webp"
+        },
+        {
+          "letter": "e",
+          "target_age": 85,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.72,
+          "prompt": "head and shoulders portrait of woman, medium skin, oval face, full lips, arched brows, 85 year old, with white or silver dark wavy hair at shoulder length, wearing glasses, wearing plum blazer, light grey blouse, deep wrinkles, aged skin, white hair, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 199085,
+          "target_filename": "taf009e.webp"
+        }
+      ]
+    },
+    {
+      "id": "taf010",
+      "fictional": true,
+      "not_in_existing_library": true,
+      "metadata": {
+        "i": "taf010",
+        "g": 0,
+        "sk": [
+          6,
+          7
+        ],
+        "hc": 0,
+        "fh": 0,
+        "gl": 0,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "descriptor": {
+        "face": "woman, deep brown skin, angular cheekbones, short cropped hair",
+        "hair": "short natural hair, tapered sides",
+        "color": "black",
+        "clothing": "mustard blazer, cream blouse, small hoop earrings",
+        "expression": "direct",
+        "glasses": false,
+        "facial_hair": false,
+        "anchor_age": 42
+      },
+      "demand_target": {
+        "profile": "presentation 0 / skin 7",
+        "demand_rank": 11,
+        "teched_unmatched_sum_across_6_cases": 8,
+        "skin_groups_covered_by_descriptor": [
+          6,
+          7
+        ]
+      },
+      "stages": [
+        {
+          "letter": "a",
+          "target_age": 28,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.52,
+          "prompt": "head and shoulders portrait of woman, deep brown skin, angular cheekbones, short cropped hair, 28 year old, with short natural hair, tapered sides, wearing mustard blazer, cream blouse, small hoop earrings, youthful smooth skin, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 200028,
+          "target_filename": "taf010a.webp"
+        },
+        {
+          "letter": "b",
+          "target_age": 42,
+          "mode": "text2img_anchor",
+          "init_stage": null,
+          "strength": null,
+          "prompt": "head and shoulders portrait of woman, deep brown skin, angular cheekbones, short cropped hair, 42 year old, with short natural hair, tapered sides, wearing mustard blazer, cream blouse, small hoop earrings, direct expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 200042,
+          "target_filename": "taf010b.webp"
+        },
+        {
+          "letter": "c",
+          "target_age": 57,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.64,
+          "prompt": "head and shoulders portrait of woman, deep brown skin, angular cheekbones, short cropped hair, 57 year old, with grey-streaked short natural hair, tapered sides, wearing mustard blazer, cream blouse, small hoop earrings, faint lines around the eyes, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 200057,
+          "target_filename": "taf010c.webp"
+        },
+        {
+          "letter": "d",
+          "target_age": 72,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.72,
+          "prompt": "head and shoulders portrait of woman, deep brown skin, angular cheekbones, short cropped hair, 72 year old, with white or silver short natural hair, tapered sides, wearing mustard blazer, cream blouse, small hoop earrings, deeper age lines, greying hair, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 200072,
+          "target_filename": "taf010d.webp"
+        },
+        {
+          "letter": "e",
+          "target_age": 85,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.72,
+          "prompt": "head and shoulders portrait of woman, deep brown skin, angular cheekbones, short cropped hair, 85 year old, with white or silver short natural hair, tapered sides, wearing mustard blazer, cream blouse, small hoop earrings, deep wrinkles, aged skin, white hair, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 200085,
+          "target_filename": "taf010e.webp"
+        }
+      ]
+    },
+    {
+      "id": "taf011",
+      "fictional": true,
+      "not_in_existing_library": true,
+      "metadata": {
+        "i": "taf011",
+        "g": 0,
+        "sk": [
+          0,
+          1
+        ],
+        "hc": 3,
+        "fh": 0,
+        "gl": 1,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "descriptor": {
+        "face": "woman, fair skin, soft round face, rosy cheeks, light freckles",
+        "hair": "silver-blond hair in a neat chignon",
+        "color": "blond",
+        "clothing": "blue-grey jacket, white blouse, pearl studs",
+        "expression": "kind",
+        "glasses": true,
+        "facial_hair": false,
+        "anchor_age": 42
+      },
+      "demand_target": {
+        "profile": "presentation 0 / skin 0",
+        "demand_rank": 10,
+        "teched_unmatched_sum_across_6_cases": 8,
+        "skin_groups_covered_by_descriptor": [
+          0,
+          1
+        ]
+      },
+      "stages": [
+        {
+          "letter": "a",
+          "target_age": 28,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.52,
+          "prompt": "head and shoulders portrait of woman, fair skin, soft round face, rosy cheeks, light freckles, 28 year old, with silver-blond hair in a neat chignon, wearing glasses, wearing blue-grey jacket, white blouse, pearl studs, youthful smooth skin, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 201028,
+          "target_filename": "taf011a.webp"
+        },
+        {
+          "letter": "b",
+          "target_age": 42,
+          "mode": "text2img_anchor",
+          "init_stage": null,
+          "strength": null,
+          "prompt": "head and shoulders portrait of woman, fair skin, soft round face, rosy cheeks, light freckles, 42 year old, with silver-blond hair in a neat chignon, wearing glasses, wearing blue-grey jacket, white blouse, pearl studs, kind expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 201042,
+          "target_filename": "taf011b.webp"
+        },
+        {
+          "letter": "c",
+          "target_age": 57,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.64,
+          "prompt": "head and shoulders portrait of woman, fair skin, soft round face, rosy cheeks, light freckles, 57 year old, with grey-streaked silver-blond hair in a neat chignon, wearing glasses, wearing blue-grey jacket, white blouse, pearl studs, faint lines around the eyes, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 201057,
+          "target_filename": "taf011c.webp"
+        },
+        {
+          "letter": "d",
+          "target_age": 72,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.72,
+          "prompt": "head and shoulders portrait of woman, fair skin, soft round face, rosy cheeks, light freckles, 72 year old, with white or silver silver-blond hair in a neat chignon, wearing glasses, wearing blue-grey jacket, white blouse, pearl studs, deeper age lines, greying hair, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 201072,
+          "target_filename": "taf011d.webp"
+        },
+        {
+          "letter": "e",
+          "target_age": 85,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.72,
+          "prompt": "head and shoulders portrait of woman, fair skin, soft round face, rosy cheeks, light freckles, 85 year old, with white or silver silver-blond hair in a neat chignon, wearing glasses, wearing blue-grey jacket, white blouse, pearl studs, deep wrinkles, aged skin, white hair, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 201085,
+          "target_filename": "taf011e.webp"
+        }
+      ]
+    },
+    {
+      "id": "taf012",
+      "fictional": true,
+      "not_in_existing_library": true,
+      "metadata": {
+        "i": "taf012",
+        "g": 2,
+        "sk": [
+          6,
+          7
+        ],
+        "hc": 0,
+        "fh": 0,
+        "gl": 0,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "descriptor": {
+        "face": "man, deep brown skin, long face, strong brow, clean shaven, graying at temples",
+        "hair": "short black hair, neat taper",
+        "color": "black",
+        "clothing": "dark grey suit, pale blue shirt, navy tie",
+        "expression": "measured",
+        "glasses": false,
+        "facial_hair": false,
+        "anchor_age": 42
+      },
+      "demand_target": {
+        "profile": "presentation 2 / skin 6",
+        "demand_rank": 14,
+        "teched_unmatched_sum_across_6_cases": 5,
+        "skin_groups_covered_by_descriptor": [
+          6,
+          7
+        ]
+      },
+      "stages": [
+        {
+          "letter": "a",
+          "target_age": 28,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.52,
+          "prompt": "head and shoulders portrait of man, deep brown skin, long face, strong brow, clean shaven, graying at temples, 28 year old, with short black hair, neat taper, wearing dark grey suit, pale blue shirt, navy tie, youthful smooth skin, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 202028,
+          "target_filename": "taf012a.webp"
+        },
+        {
+          "letter": "b",
+          "target_age": 42,
+          "mode": "text2img_anchor",
+          "init_stage": null,
+          "strength": null,
+          "prompt": "head and shoulders portrait of man, deep brown skin, long face, strong brow, clean shaven, graying at temples, 42 year old, with short black hair, neat taper, wearing dark grey suit, pale blue shirt, navy tie, measured expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 202042,
+          "target_filename": "taf012b.webp"
+        },
+        {
+          "letter": "c",
+          "target_age": 57,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.64,
+          "prompt": "head and shoulders portrait of man, deep brown skin, long face, strong brow, clean shaven, graying at temples, 57 year old, with grey-streaked short black hair, neat taper, wearing dark grey suit, pale blue shirt, navy tie, faint lines around the eyes, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 202057,
+          "target_filename": "taf012c.webp"
+        },
+        {
+          "letter": "d",
+          "target_age": 72,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.72,
+          "prompt": "head and shoulders portrait of man, deep brown skin, long face, strong brow, clean shaven, graying at temples, 72 year old, with white or silver short black hair, neat taper, wearing dark grey suit, pale blue shirt, navy tie, deeper age lines, greying hair, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 202072,
+          "target_filename": "taf012d.webp"
+        },
+        {
+          "letter": "e",
+          "target_age": 85,
+          "mode": "img2img_from_anchor",
+          "init_stage": "42",
+          "strength": 0.72,
+          "prompt": "head and shoulders portrait of man, deep brown skin, long face, strong brow, clean shaven, graying at temples, 85 year old, with white or silver short black hair, neat taper, wearing dark grey suit, pale blue shirt, navy tie, deep wrinkles, aged skin, white hair, calm expression, looking at camera, formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, head and shoulders framing with the head centered and space above it, facing the camera straight on, plain solid dark navy blue studio backdrop, soft even frontal lighting",
+          "negative_prompt": "green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth",
+          "seed": 202085,
+          "target_filename": "taf012e.webp"
+        }
+      ]
+    }
+  ]
+}

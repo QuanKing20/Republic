@@ -1,0 +1,86 @@
+{
+  "schema": "republic-tech-art-style-review/1",
+  "generated_utc": "2026-12-19T19:59:46Z",
+  "tool": "tools/portraits_ai/tech-art/style_review.py",
+  "review_status": "agent visual observation only; no owner or named human approval",
+  "owner_approved_style_reference_present": false,
+  "conclusion": "No owner-approved style reference was found. The palette-only swatch is insufficient alone; review-v4 new-cast-1 is the best available candidate painted portrait reference, supported by batch-01 context and contrasted by batch-09. Freeze a named owner-approved reference set before scaling generation. Zero generated or existing candidate art is marked accepted.",
+  "references": [
+    {
+      "file": "docs/tech-art/style-references/style-swatch.jpg",
+      "present": true,
+      "sha256": "f3b11f4f1beb4f742561756538e3b973faa70717aa8a136f7e9108ca6522c65a",
+      "bytes": 12736,
+      "format": "JPEG",
+      "width": 384,
+      "height": 384,
+      "mode": "RGB",
+      "mean_rgb": [
+        0.308,
+        0.255,
+        0.199
+      ],
+      "mean_saturation": 0.339,
+      "origin": "origin/art-review/local-gpu:review-v3/style-swatch.jpg",
+      "role": "palette/texture swatch (candidate only)",
+      "suitability": "unsuitable as the sole style reference: it contains colour/texture swatches only, with no face, pose, lighting or framing to guide a portrait model."
+    },
+    {
+      "file": "docs/tech-art/style-references/new-cast-1.jpg",
+      "present": true,
+      "sha256": "cd79cf8c5b14ea77e75b106aa315b51f314d739ca211543e9aff2b73186067c3",
+      "bytes": 108620,
+      "format": "JPEG",
+      "width": 1000,
+      "height": 760,
+      "mode": "RGB",
+      "mean_rgb": [
+        0.28,
+        0.236,
+        0.194
+      ],
+      "mean_saturation": 0.29,
+      "origin": "origin/art-review/local-gpu:review-v4/new-cast-1.jpg",
+      "role": "six-portrait painted cast sheet (candidate only)",
+      "suitability": "useful candidate direction: painted brushwork, warm textured backgrounds, varied ages/wardrobe/poses, clear faces; still unreviewed and not owner-approved."
+    },
+    {
+      "file": "docs/tech-art/style-references/batch-01-cast-01.jpg",
+      "present": true,
+      "sha256": "dbc1569599da83720be284d20011b65824f3fbd1e658d77e64d681b5ba21ba6b",
+      "bytes": 234705,
+      "format": "JPEG",
+      "width": 1250,
+      "height": 1050,
+      "mode": "RGB",
+      "mean_rgb": [
+        0.327,
+        0.276,
+        0.225
+      ],
+      "mean_saturation": 0.303,
+      "origin": "local source D:/Documents/Republic/Portrait-Lab-Factory/batch-01/sheets/cast-01.jpg",
+      "role": "existing factory contact sheet, 3 identities x 5 stages (review context)",
+      "suitability": "closer to the review-v4 warm painterly candidate than batch-09: muted warm backdrop, visible age progression and identity continuity; some stages carry REVIEW flags and are not accepted."
+    },
+    {
+      "file": "docs/tech-art/style-references/batch-09-cast-01.jpg",
+      "present": true,
+      "sha256": "a4ec6229a39f6a61b09f363d61d013ce4fe5839f7e3e76d5b47508a83a9f2431",
+      "bytes": 210163,
+      "format": "JPEG",
+      "width": 1250,
+      "height": 1050,
+      "mode": "RGB",
+      "mean_rgb": [
+        0.329,
+        0.285,
+        0.256
+      ],
+      "mean_saturation": 0.235,
+      "origin": "local source D:/Documents/Republic/Portrait-Lab-Factory-V6/batch-09/sheets/cast-01.jpg",
+      "role": "existing factory V6 contact sheet, 3 identities x 5 stages (review context)",
+      "suitability": "less close to the warm review-v4 candidate: neutral flat grey studio-backdrop look and smoother rendering; useful as a contrast sample, not a style reference to freeze."
+    }
+  ]
+}

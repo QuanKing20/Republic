@@ -1,0 +1,165 @@
+{
+  "schema": "republic-tech-art-validation-harness/1",
+  "generated_utc": "2026-12-19T19:59:46Z",
+  "tool": "tools/portraits_ai/tech-art/validate_panel.py",
+  "offline": true,
+  "input_inventory": "docs/tech-art/inventory.json",
+  "input_inventory_sha256": "80751e9bfdd06b8de17378b913f8d2a44e4fec1a107da3fdd0bb19f33e489b0e",
+  "positive_existing_sample": {
+    "note": "First 12 automated-preview-eligible source identities; existing source samples, not human-approved.",
+    "ids": [
+      "unique05",
+      "new22",
+      "new09",
+      "new23",
+      "cast025",
+      "cast028",
+      "cast031",
+      "cast032",
+      "cast041",
+      "cast046",
+      "cast047",
+      "cast049"
+    ],
+    "result": {
+      "ok": true,
+      "identity_count": 12,
+      "stage_count_expected": 60,
+      "decoded_images": 60,
+      "valid_crop_records": 10,
+      "failures": [],
+      "review_flags": [],
+      "checks": {
+        "decode_format_dimensions_aspect": true,
+        "duplicate_payloads": true,
+        "flags_and_crop": true,
+        "metadata_and_stage_set": true,
+        "continuity": "advisory_heuristic_only"
+      }
+    }
+  },
+  "negative_controls": [
+    {
+      "name": "missing_stage",
+      "mutation": "removed one copied stage file (identity unique05 age 72)",
+      "expected_codes": [
+        "missing_stage_file"
+      ],
+      "detected": true,
+      "failures": [
+        {
+          "code": "missing_stage_file",
+          "identity": "unique05",
+          "age": 72,
+          "path": "C:\\Users\\dquan\\AppData\\Local\\Temp\\tech-art-validation-_vdm5au_\\missing\\unique05-72.webp"
+        }
+      ],
+      "review_flags": []
+    },
+    {
+      "name": "duplicate_payload",
+      "mutation": "copied stage age 57 bytes over age 28 for identity unique05",
+      "expected_codes": [
+        "duplicate_payload"
+      ],
+      "detected": true,
+      "failures": [
+        {
+          "code": "duplicate_payload",
+          "identity": "unique05",
+          "age": 57,
+          "first_identity": "unique05",
+          "first_age": 28,
+          "sha256": "75cdbe950d03f4a394330e09cefde9f5a6ff2b1a7118bd49118fe4e8fa2f5e3f"
+        }
+      ],
+      "review_flags": []
+    },
+    {
+      "name": "wrong_aspect_dimension",
+      "mutation": "resized stage age 42 for identity unique05 to 512x512 square",
+      "expected_codes": [
+        "aspect_ratio"
+      ],
+      "detected": true,
+      "failures": [
+        {
+          "code": "aspect_ratio",
+          "identity": "unique05",
+          "age": 42,
+          "width": 512,
+          "height": 512,
+          "aspect_ratio": 1.0,
+          "expected": 0.8
+        }
+      ],
+      "review_flags": []
+    },
+    {
+      "name": "flagged_or_invalid_crop_asset",
+      "mutation": "injected manifest flag on age 28 and malformed crop record on age 42 for identity unique05",
+      "expected_codes": [
+        "flagged_asset",
+        "invalid_crop_record"
+      ],
+      "detected": true,
+      "failures": [
+        {
+          "code": "flagged_asset",
+          "identity": "unique05",
+          "age": 28,
+          "flags": [
+            "tight face or insufficient headroom; review"
+          ]
+        },
+        {
+          "code": "invalid_crop_record",
+          "identity": "unique05",
+          "age": 42,
+          "crop": [
+            -5,
+            10,
+            600,
+            750
+          ]
+        }
+      ],
+      "review_flags": []
+    },
+    {
+      "name": "identity_swap",
+      "mutation": "replaced identity unique05 age 85 with identity new22 age 85 bytes",
+      "expected_codes": [
+        "duplicate_payload",
+        "continuity_low_similarity"
+      ],
+      "detected": true,
+      "failures": [
+        {
+          "code": "duplicate_payload",
+          "identity": "new22",
+          "age": 85,
+          "first_identity": "unique05",
+          "first_age": 85,
+          "sha256": "91394697f93c64faf9ace7ceda1cf5b4a5c624e879e0e4eea0d3e18756e653bc"
+        }
+      ],
+      "review_flags": [
+        {
+          "code": "continuity_low_similarity",
+          "identity": "unique05",
+          "min_pair_cosine": 0.2347,
+          "mean_cosine": 0.6365,
+          "calibrated_thresholds": {
+            "min_pair": 0.55,
+            "mean": 0.65
+          },
+          "note": "Advisory heuristic, not identity verification or approval; human review required."
+        }
+      ]
+    }
+  ],
+  "all_negative_controls_detected": true,
+  "human_approval": false,
+  "not_art_acceptance": "Passing this harness only checks mechanical/offline validation and an advisory continuity flag; it is not identity verification, style approval or owner acceptance."
+}
