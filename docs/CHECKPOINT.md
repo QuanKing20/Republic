@@ -4,6 +4,7 @@ Written by `node tools/checkpoint.js --owner=lane-session --note="…"`. A check
 
 | When (UTC) | Branch | HEAD | Writer | Note | Worktree |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-19T14:27:04.821Z | freebuff/ch74-regression-closure-1219 | 92ea421498fa21d96cb6264655e58006f0e922b1 | fb2-ch74-regression-closure-1219 | CH74: reports&#44; receipts&#44; logs&#59; hosted regression 4/4 green on code head&#59; shell zoom fix committed | clean |
 | 2026-12-19T14:07:16.079Z | freebuff/ch74-regression-closure-1219 | 6487af56422adb0d2366e4a0aa5e7ac16e82bc77 | fb2-ch74-regression-closure-1219 | CH74: 4-draw deterministic stream fixes productivity&#59; career driver files lawfully and all 6 local interface cases reach legislative slice | clean |
 | 2026-12-18T23:13:13.447Z | freebuff/ch69-regression-gates-1218 | 6f077cd9406cb8b5da4b3f3d549cd41c17ef8ff6 | fb2-ch69-regression-gates-1218 | CH69: final keyed selection with fixed stream advance&#59; local holdout 3/5 both runtimes&#44; M14b/courts/coverage/pins/focused pass&#59; evidence and raw logs published | clean |
 | 2026-12-18T22:44:39.554Z | freebuff/ch69-regression-gates-1218 | 0fde898b7f5f0d2a099b257eeb2cbf8e1d050f41 | fb2-ch69-regression-gates-1218 | CH69: restore pinned natview&#44; keep portable power and Node22 small-array sort parity&#59; local holdout 2/5 both runtimes&#44; M14b and courts pass | 10 file&#40;s&#41; |
