@@ -10,40 +10,62 @@ const alive = pid => { try { process.kill(pid, 0); return true } catch (e) { ret
 const lockPath = label => path.join(DIRS.locks, String(label).replace(/[^\w.-]+/g, "_") + ".lock");
 const readRaw = label => { try { return fs.readFileSync(lockPath(label), "utf8") } catch (e) { return null } };
 function readLock(label) { const raw = readRaw(label); if (raw == null) return null; try { return JSON.parse(raw) } catch (e) { return { malformed: true, raw } } }
-const sleep = ms => cp.spawnSync(process.platform === "win32" ? "powershell.exe" : "sleep", process.platform === "win32" ? ["-NoProfile", "-Command", `Start-Sleep -Milliseconds ${Math.max(50, ms)}`] : [String(Math.max(1, ms / 1000))], { windowsHide: true });
+// Use a bounded in-process wait instead of starting a PowerShell or sleep
+// command per poll (which rounded Linux subsecond delays up to one second).
+const sleepWord = new Int32Array(new SharedArrayBuffer(4));
+const sleep = ms => Atomics.wait(sleepWord, 0, 0, Math.max(0, ms));
+const mono = () => require("perf_hooks").performance.now();
+const goodPid = pid => Number.isSafeInteger(pid) && pid > 0;
 
-// Exclusive creation is the only atomic step available on every platform, so a lock is claimed by creating the file and
-// nothing else. Every path below is bounded by the caller's deadline: a malformed or half-written lock can never spin.
+// Serialize stale-lock recovery. Without the recovery mutex, two contenders
+// may read a dead lock, then the second may rename the first's newly created
+// live lock. An orphaned recovery mutex fails closed rather than stealing.
+function reclaim(label, raw, held) {
+  const mutex = lockPath(label) + ".reclaiming";
+  try { fs.writeFileSync(mutex, String(process.pid), {flag:"wx"}); }
+  catch(e) { return e.code === "EEXIST" ? "reclaim-busy" : "reclaim-io"; }
+  try {
+    if (readRaw(label) !== raw || alive(held.pid)) return "reclaim-raced";
+    const tomb = lockPath(label) + ".reclaim." + process.pid + "." + crypto.randomBytes(8).toString("hex");
+    fs.renameSync(lockPath(label), tomb);
+    try { fs.unlinkSync(tomb) } catch(e) {}
+    return "reclaimed";
+  } catch(e) { return "reclaim-failed"; }
+  finally { try { fs.unlinkSync(mutex) } catch(e) {} }
+}
+
 function acquire(label, o = {}) {
   ensure();
-  const waitMs = Number.isFinite(o.waitMs) ? o.waitMs : 0, poll = o.pollMs || 1000, ttlMs = o.ttlMs || 4 * 3600e3;
-  const deadline = Date.now() + waitMs;
-  let lastReason = "unknown";
-  for (; ;) {
+  const waitMs = Number.isFinite(o.waitMs) ? Math.max(0, o.waitMs) : 0;
+  const poll = Number.isFinite(o.pollMs) && o.pollMs > 0 ? o.pollMs : 1000;
+  const ttlMs = Number.isFinite(o.ttlMs) && o.ttlMs > 0 ? o.ttlMs : 4*3600e3;
+  const deadline = mono() + waitMs;
+  const claim = () => {
+    const lock = { label, pid: process.pid, started: new Date().toISOString(), cmd: o.cmd || "", expires: Date.now() + ttlMs };
+    try { fs.writeFileSync(lockPath(label), JSON.stringify(lock), {flag:"wx"}); return {ok:true,lock}; }
+    catch(e) { return e.code === "EEXIST" ? {ok:false,reason:"raced"} : {ok:false,reason:"io",error:String(e.message)}; }
+  };
+  let last = {ok:false,reason:"unknown"};
+  for (;;) {
     const raw = readRaw(label);
     if (raw == null) {
-      const lock = { label, pid: process.pid, started: new Date().toISOString(), cmd: o.cmd || "", expires: Date.now() + ttlMs };
-      try { fs.writeFileSync(lockPath(label), JSON.stringify(lock), { flag: "wx" }); return { ok: true, lock } } catch (e) {
-        if (e.code !== "EEXIST") return { ok: false, reason: "io", error: String(e.message) }; // fail closed
-      }
-      lastReason = "raced"; // another process created it between the read and the write
+      last = claim();
+      if (last.ok || last.reason === "io") return last;
     } else {
-      let held = null; try { held = JSON.parse(raw) } catch (e) { held = null }
-      if (!held || !Number.isFinite(held.pid)) { lastReason = "malformed"; }
-      else if (held.pid === process.pid) return { ok: true, lock: held };
+      let held = null; try { held=JSON.parse(raw) } catch(e) {}
+      if (!held || !goodPid(held.pid)) last={ok:false,reason:"malformed"};
+      else if (held.pid === process.pid) return {ok:true,lock:held};
       else if (!alive(held.pid)) {
-        // Renaming the dead lock is atomic: one contender wins the move, everyone else sees it gone and retries the
-        // exclusive create. The moved file is deleted by its winner, so a fresh lock is never touched.
-        const tomb = lockPath(label) + ".reclaim." + process.pid + "." + Math.random().toString(36).slice(2, 8);
-        try { fs.renameSync(lockPath(label), tomb); try { fs.unlinkSync(tomb) } catch (e) { } lastReason = "reclaimed"; }
-        catch (e) { lastReason = "reclaim-failed"; }
-      } else if (held.expires && Date.now() > held.expires) {
-        // A live owner past its expiry is still working: report it instead of stealing the lock.
-        return { ok: false, reason: "expired-live", held };
-      } else return { ok: false, reason: "held", held };
+        const reason = reclaim(label,raw,held);
+        if (reason === "reclaimed") {
+          // A zero-wait caller still gets one immediate exclusive attempt.
+          last=claim();if(last.ok||last.reason==="io")return last;
+        } else last={ok:false,reason};
+      } else last={ok:false,reason:held.expires&&Date.now()>held.expires?"expired-live":"held",held};
     }
-    if (Date.now() + poll > deadline) return { ok: false, reason: lastReason };
-    sleep(Math.min(poll, Math.max(50, deadline - Date.now())));
+    const remaining=deadline-mono();
+    if (remaining <= 0) return last;
+    sleep(Math.min(poll,remaining));
   }
 }
 function release(label) {
@@ -59,43 +81,159 @@ function withLock(label, o, fn) {
   try { return fn(); } finally { release(label); }
 }
 
-// Fingerprint: the exact tree state and command. Status alone is not enough - two different edits to the same
-// already-modified file have the same status - so the hash covers the tracked diff against HEAD (staged and unstaged)
-// and the contents of untracked, non-ignored files. If git is unavailable nothing is cacheable.
+// Local cache evidence v2. This is a convenience, not a release result. Bound the Git
+// snapshot to its actual checkout, runtime and inherited environment. Ignored files can
+// be inputs (e.g. node_modules), so hash a bounded inventory or decline reuse.
+const CACHE_SCHEMA = 2;
+const MAX_EXTRA_FILES = 4096, MAX_EXTRA_BYTES = 64 * 2 ** 20;
+const MAX_EXTRA_FILE_BYTES = 8 * 2 ** 20;
+const MAX_TRACKED_FILES = 20000, MAX_TRACKED_BYTES = 1536 * 2 ** 20, MAX_TRACKED_FILE_BYTES = 16 * 2 ** 20;
 function git(args, opts = {}) {
   const cwd = opts.root || ROOT;
-  try { const r = cp.spawnSync("git", args, { cwd, encoding: opts.buffer ? "buffer" : "utf8", windowsHide: true, maxBuffer: 1 << 28 }); return r.status === 0 ? r.stdout : null } catch (e) { return null }
+  try {
+    const r = cp.spawnSync("git", args, {
+      cwd, encoding: opts.buffer ? "buffer" : "utf8", windowsHide: true,
+      timeout: 30000, maxBuffer: 1 << 28
+    });
+    return r.status === 0 ? r.stdout : null;
+  } catch (e) { return null; }
 }
 function gitOk(root = ROOT) { return git(["rev-parse", "--git-dir"], { root }) != null }
+function decodeNul(raw) {
+  if (!Buffer.isBuffer(raw)) return null;
+  const text = raw.toString("utf8");
+  // Replacing an undecodable path with U+FFFD can alias another file.
+  if (!Buffer.from(text, "utf8").equals(raw) || (text && !text.endsWith("\0"))) return null;
+  return text.split("\0").filter(Boolean);
+}
 function fingerprint(argv, root = ROOT) {
-  const head = git(["rev-parse", "HEAD"], { root });
-  if (head == null) return null; // not a repository (or git missing): callers must not cache
-  const diff = git(["diff", "HEAD", "--binary", "--no-color", "--no-ext-diff"], { buffer: true, root });
-  const uRaw = git(["ls-files", "-z", "--others", "--exclude-standard"], { buffer: true, root });
-  if (diff == null || uRaw == null) return null; // a failed command would otherwise look like an unchanged tree
-  const untracked = String(uRaw).split("\0").filter(Boolean).sort();
-  const h = crypto.createHash("sha1").update(head).update(diff);
-  for (const f of untracked) {
-    h.update("\0" + f);
-    try {
-      const st = fs.statSync(path.join(root, f));
-      if (st.size > 8 * 2 ** 20) return null; // size and mtime are not content: refuse to cache rather than guess
-      h.update(":" + st.size + ":");
-      h.update(fs.readFileSync(path.join(root, f)));
-    } catch (e) { h.update("missing"); }
-  }
-  h.update("\0" + JSON.stringify(argv));
-  return h.digest("hex").slice(0, 16);
+  try {
+    root = fs.realpathSync(root);
+    const gitRoot = git(["rev-parse", "--show-toplevel"], { root });
+    if (gitRoot == null || fs.realpathSync(gitRoot.trim()) !== root) return null;
+    const head = git(["rev-parse", "HEAD"], { root });
+    if (head == null || !/^[0-9a-f]{40}(?:[0-9a-f]{24})?$/.test(head.trim())) return null;
+    const g = args => git(args, { buffer: true, root });
+    const flags = decodeNul(g(["ls-files", "-v", "-z"]));
+    const index = decodeNul(g(["ls-files", "--stage", "-z"]));
+    // Git may omit assume-unchanged/skip-worktree bytes. Gitlinks, symlinks and
+    // unmerged rows are not a complete, ordinary-file inventory either.
+    if (!flags || !index || flags.length !== index.length ||
+        flags.some(s => !s.startsWith("H ")) ||
+        index.some(s => !/^100(?:644|755) [0-9a-f]+ 0\t/.test(s))) return null;
+    const diffArgs = ["diff", "--no-renames", "--no-textconv", "--no-ext-diff", "--ignore-submodules=none"];
+    const diff = g([...diffArgs, "--binary", "--no-color", "HEAD", "--"]);
+    const changed = decodeNul(g([...diffArgs, "--name-only", "-z", "HEAD", "--"]));
+    const untracked = decodeNul(g(["ls-files", "-z", "--others", "--exclude-standard"]));
+    const ignored = decodeNul(g(["ls-files", "-z", "--others", "--ignored", "--exclude-standard"]));
+    if (!diff || !changed || !untracked || !ignored) return null;
+    const resolve = f => {
+      const p = path.resolve(root, f);
+      if (!p.startsWith(root + path.sep)) throw Error("path outside checkout");
+      return p;
+    };
+    for (const f of changed) {
+      // A tracked regular path replaced by a symlink has a Git diff, but its
+      // target bytes may change without changing that diff.
+      try { if (!fs.lstatSync(resolve(f)).isFile()) return null; }
+      catch (e) { if (e.code !== "ENOENT") return null; }
+    }
+    const tracked = index.map(row => row.slice(row.indexOf("\t") + 1));
+    if (tracked.length > MAX_TRACKED_FILES || new Set(tracked).size !== tracked.length) return null;
+    // Only exclude this runner's own untracked metadata, not arbitrary
+    // generated reports, resources or test fixtures. If a metadata path is
+    // tracked it still participates in the exact tracked-byte inventory.
+    const ownOutput = f => {
+      const p = resolve(f);
+      const fixed = [lockPath("tests"), path.join(DIRS.cache,"runs.json"), path.join(DIRS.logs,"jobs.jsonl")].map(x => path.resolve(x));
+      const sampler = path.dirname(p) === path.resolve(DIRS.logs) && /^job-\d+\.jsonl$/.test(path.basename(p));
+      if (!fixed.includes(p) && !sampler) return false;
+      if (!fs.lstatSync(p).isFile()) throw Error("runner metadata is not a regular file");
+      return true;
+    };
+    const untrackedInputs = untracked.filter(f => !ownOutput(f)).sort();
+    const ignoredInputs = ignored.filter(f => !ownOutput(f)).sort();
+    const extra = [...new Set([...untrackedInputs, ...ignoredInputs])].sort();
+    if (extra.length > MAX_EXTRA_FILES) return null;
+    const h = crypto.createHash("sha256");
+    const add = value => {
+      const bytes = Buffer.isBuffer(value) ? value : Buffer.from(JSON.stringify(value));
+      h.update(String(bytes.length)).update(":").update(bytes);
+    };
+    // Persist only the final digest, never environment names or values.
+    add({ schema: CACHE_SCHEMA, root, execPath: process.execPath,
+      versions: process.versions, execArgv: process.execArgv,
+      platform: process.platform, arch: process.arch, osRelease: require("os").release(),
+      env: Object.entries(process.env).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0) });
+    add(head.trim()); add(index); add(diff); add(untrackedInputs); add(ignoredInputs);
+    // Git diff is not a raw-byte inventory: line-ending conversions/filters
+    // can hide differences from tests that inspect bytes. Hash tracked files,
+    // including unchanged files, within a separate bounded work budget.
+    const changedSet = new Set(changed);
+    function scan(files, maxBytes, maxFileBytes, allowDeleted) {
+      let total = 0;
+      for (const f of files) {
+        const p = resolve(f);
+        let before;
+        try { before = fs.lstatSync(p); }
+        catch (e) {
+          if (allowDeleted && e.code === "ENOENT" && changedSet.has(f)) { add(f); add({deleted:true}); continue; }
+          throw e;
+        }
+        if (!before.isFile() || before.size > maxFileBytes || total + before.size > maxBytes ||
+            !fs.realpathSync(p).startsWith(root + path.sep)) return false;
+        const bytes = fs.readFileSync(p), after = fs.lstatSync(p);
+        if (!after.isFile() || bytes.length !== before.size || after.size !== before.size ||
+            after.mtimeMs !== before.mtimeMs || after.ctimeMs !== before.ctimeMs ||
+            after.ino !== before.ino || after.dev !== before.dev) return false;
+        total += bytes.length;
+        add(f); add(bytes);
+      }
+      return true;
+    }
+    add("tracked");
+    if (!scan(tracked,MAX_TRACKED_BYTES,MAX_TRACKED_FILE_BYTES,true)) return null;
+    add("extra");
+    if (!scan(extra,MAX_EXTRA_BYTES,MAX_EXTRA_FILE_BYTES,false)) return null;
+    add(argv);
+    return "v2-" + h.digest("hex");
+  } catch (e) { return null; } // partial inventory is not evidence
 }
 
 const cacheFile = () => path.join(DIRS.cache, "runs.json");
-function cache() { try { return JSON.parse(fs.readFileSync(cacheFile(), "utf8")) } catch (e) { return {} } }
-function cacheGet(fp, maxAgeMs = 45 * 60e3) { if (!fp) return null; const c = cache()[fp]; return c && Date.now() - c.at < maxAgeMs ? c : null; }
+const validKey = fp => typeof fp === "string" && /^v2-[a-f0-9]{64}$/.test(fp);
+function cache() {
+  try {
+    const c = JSON.parse(fs.readFileSync(cacheFile(), "utf8"));
+    return c && typeof c === "object" && !Array.isArray(c) ? c : {};
+  } catch (e) { return {}; }
+}
+function validRecord(c, now, maxAgeMs) {
+  return !!c && c.schema === CACHE_SCHEMA && c.exit === 0 &&
+    Number.isSafeInteger(c.at) && c.at > 0 && c.at <= now && now - c.at < maxAgeMs &&
+    Number.isSafeInteger(c.workers) && c.workers > 0 &&
+    Number.isFinite(c.wallMs) && c.wallMs >= 0;
+}
+function cacheGet(fp, maxAgeMs = 45 * 60e3) {
+  if (!validKey(fp)) return null;
+  const c = cache()[fp];
+  return validRecord(c, Date.now(), maxAgeMs) ? c : null;
+}
 function cacheSet(fp, rec) {
-  if (!fp) return;
-  ensure(); const c = cache(); c[fp] = { ...rec, at: Date.now() };
-  const keep = Object.entries(c).sort((a, b) => b[1].at - a[1].at).slice(0, 60);
-  try { fs.writeFileSync(cacheFile(), JSON.stringify(Object.fromEntries(keep), null, 1)) } catch (e) { }
+  if (!validKey(fp) || !rec || rec.exit !== 0) return;
+  const now = Date.now(), next = {...rec, schema: CACHE_SCHEMA, at: now};
+  if (!validRecord(next, now, Infinity)) return;
+  let temp;
+  try {
+    ensure();
+    const c = cache(); c[fp] = next;
+    const keep = Object.entries(c).filter(([k,v]) => validKey(k) && validRecord(v, now, 45*60e3))
+      .sort((a,b) => b[1].at-a[1].at).slice(0,60);
+    temp = cacheFile() + "." + process.pid + "." + crypto.randomBytes(8).toString("hex") + ".tmp";
+    fs.writeFileSync(temp, JSON.stringify(Object.fromEntries(keep), null, 1), {flag:"wx"});
+    fs.renameSync(temp, cacheFile()); // an interrupted write cannot leave half a receipt
+  } catch (e) { /* local cache persistence is optional */ }
+  finally { if (temp) { try { fs.unlinkSync(temp) } catch (e) {} } }
 }
 
 // Runs nobody started through this tooling (a leftover terminal) are reported, never killed.
