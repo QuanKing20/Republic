@@ -16,7 +16,7 @@ def read_json(path):
  return json.loads(Path(path).read_text(),object_pairs_hook=unique_pairs,parse_constant=bad)
 def canonical_digest(p):return sha(json.dumps(p,sort_keys=True,separators=(',',':'),allow_nan=False).encode())
 # New evidence panels require a reviewed code change/register before any results are collected.
-APPROVED_PANELS={"c7a26beb26895fa032c8447f03780b45f38b67a371648106d5fd6aab6eae3cfb","7e8639cbcc2d7e8eb826f3a0545eed44a6049316ca8b0d996a6531ceae3c75b1","1e2abe9e00a111e3f08f51d924841e8c97347f06774f25966d99b48e048e2cf5"}
+APPROVED_PANELS={"5aa0d2857de367949d4db7a4edee89c4544575517e58058e3cf47f89dcd9cc58","c7a26beb26895fa032c8447f03780b45f38b67a371648106d5fd6aab6eae3cfb","7e8639cbcc2d7e8eb826f3a0545eed44a6049316ca8b0d996a6531ceae3c75b1","1e2abe9e00a111e3f08f51d924841e8c97347f06774f25966d99b48e048e2cf5"}
 def verify(r,p,shots,archive=None):
  errors=[];findings=[]
  try:
