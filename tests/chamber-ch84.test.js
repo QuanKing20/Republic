@@ -29,6 +29,8 @@ test("CH84 gate uses an isolated worktree and never rewrites the active checkout
   assert.match(isoJs, /"-c", "core\.autocrlf=false", "-c", "core\.eol=lf", "worktree", "add", "--detach"/);
   assert.match(isoJs, /pidAlive\(marker\.pid\)/);
   assert.match(isoJs, /base-tree blob fetch attempt/);
+  assert.match(isoJs, /const fetchEnv = \{ \.\.\.process\.env/);
+  assert.match(isoJs, /delete fetchEnv\.GIT_NO_LAZY_FETCH/);
   assert.match(isoJs, /removeScratch/);
   assert.match(isoJs, /worktree", "prune"/);
   assert.match(isoJs, /HISTORICAL_RAW_FILES/);

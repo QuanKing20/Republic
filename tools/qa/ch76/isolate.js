@@ -17,6 +17,8 @@ const HISTORICAL_RAW_FILES = [
   "tools/qa/comparison-v8_4_5/chamber-ch67.css", "tools/qa/comparison-v8_4_5/chamber-ch67.js"
 ];
 const baseEnv = { ...process.env, GIT_NO_LAZY_FETCH: "1", GIT_TERMINAL_PROMPT: "0", GIT_ASKPASS: "echo" };
+const fetchEnv = { ...process.env, GIT_TERMINAL_PROMPT: "0", GIT_ASKPASS: "echo" };
+delete fetchEnv.GIT_NO_LAZY_FETCH;
 const sleep = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 
 function git(args, cwd, env) {
