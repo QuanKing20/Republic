@@ -311,4 +311,4 @@ function validateProvenance(raw, opts = {}) {
   return res;
 }
 
-module.exports = { GATE_SCHEMA, PAID_KINDS, SCHEDULED_KINDS, KNOWN_KINDS, TREE_ALGORITHM, validateBudget, validateProvenance, shaFileLf, lfBuf, sha };
+module.exports = { GATE_SCHEMA, PAID_KINDS, SCHEDULED_KINDS, KNOWN_KINDS, TREE_ALGORITHM, validateBudget, validateProvenance, ensurePinnedCommit, shaFileLf, lfBuf, sha };

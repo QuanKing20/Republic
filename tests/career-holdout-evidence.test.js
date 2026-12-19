@@ -12,7 +12,7 @@ const summary = JSON.parse(fs.readFileSync(path.join(DIR, "summary.json"), "utf8
 const validation = JSON.parse(fs.readFileSync(path.join(DIR, "validation-results.json"), "utf8"));
 const receipts = JSON.parse(fs.readFileSync(path.join(DIR, "receipts.json"), "utf8"));
 const replay = JSON.parse(fs.readFileSync(path.join(DIR, "replay", "replay.json"), "utf8"));
-const { validateBudget, validateProvenance, shaFileLf } = require("../tools/qa/career-holdout/strict-gate.cjs");
+const { validateBudget, validateProvenance, ensurePinnedCommit, shaFileLf } = require("../tools/qa/career-holdout/strict-gate.cjs");
 const rawById = id => JSON.parse(fs.readFileSync(path.join(DIR, "raw", id + ".json"), "utf8"));
 const git = args => spawnSync("git", args, { cwd: ROOT, encoding: "utf8" });
 const TARGET_OFFICE = { seat: "State Representative", ss: "State Senator", ush: "U.S. Representative", uss: "U.S. Senator", gov: "Governor" };
@@ -83,6 +83,7 @@ test("strict gate validation results retain 8/8 legacy originals, 23/23 malforme
 });
 
 test("legacy CAREER-PATH-1219 archive and production source remain byte-untouched", () => {
+  assert.equal(ensurePinnedCommit(ROOT, PANEL.base), true, "pinned base is present or materialized from origin");
   const diff = git(["diff", PANEL.base, "--", "index.html", "src", "docs/career-path", "tools/qa/career-path", "tests/career-path-harness.test.js"]);
   assert.equal(diff.status, 0);
   assert.equal(diff.stdout.trim(), "", "no production or legacy archive edits");

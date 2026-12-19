@@ -7,7 +7,7 @@
   "source_base": "0cddf1f3668faed4cb400635870d2a4b8f502d06",
   "frozen_panel_frozen_at": "2026-12-19T21:58:29Z",
   "frozen_panel_before_first_holdout_run": true,
-  "generated_at": "2026-12-19T22:23:39.033Z",
+  "generated_at": "2026-12-19T22:26:05.679Z",
   "scope": [
     "tools/qa/career-holdout/**",
     "docs/career-holdout/**",
@@ -82,17 +82,17 @@
       },
       "screenshots_json": {
         "path": "docs/career-holdout/screenshots.json",
-        "sha256": "a5fee0cdb8b2b6df8994b2943fd60914de739753103d246db23a1fafed83d862",
+        "sha256": "10c5d28f752e72ae2508d249bcc843c46741cbfb6dc86d8cb226ee8915044aa0",
         "bytes": 40660
       },
       "validation_results_json": {
         "path": "docs/career-holdout/validation-results.json",
-        "sha256": "c08812431107abe2e66726c86c9f52c02b7a187c27ae5693e5ed721f43ec3d3c",
+        "sha256": "084581712e0d9eeb035ca30659b8f1a14fc9a3b9f589a28c643a438b51436145",
         "bytes": 28399
       },
       "strict_gate_module": {
         "path": "tools/qa/career-holdout/strict-gate.cjs",
-        "sha256": "eeeecaacff97db96a8b24766a686f91e3c8fd517c2031877537d9628f53c6491"
+        "sha256": "008b93f9f0da03709efbdf1657f901f847245e86d2b15c4ac54328be10267a9a"
       },
       "validation_runner": {
         "path": "tools/qa/career-holdout/run-validation.cjs",
@@ -120,14 +120,14 @@
       },
       "test_holdout": {
         "path": "tests/career-holdout-evidence.test.js",
-        "sha256": "9dcbb531ea33d1537862867112a2542c3e657c521350bcbc8ba5c6f858257515"
+        "sha256": "43823a199cb4b3bfd014106cc4f1b7309ba7d271efc92fb38f97567966fcba78"
       }
     }
   },
   "strict_gate": {
     "module": {
       "path": "tools/qa/career-holdout/strict-gate.cjs",
-      "sha256": "eeeecaacff97db96a8b24766a686f91e3c8fd517c2031877537d9628f53c6491"
+      "sha256": "008b93f9f0da03709efbdf1657f901f847245e86d2b15c4ac54328be10267a9a"
     },
     "schema": "republic-career-holdout-validation-results/1",
     "legacy_original_runs_validated": 8,
@@ -144,7 +144,7 @@
     "holdout_zero_action_rows_total": 0,
     "validation_results": {
       "path": "docs/career-holdout/validation-results.json",
-      "sha256": "c08812431107abe2e66726c86c9f52c02b7a187c27ae5693e5ed721f43ec3d3c",
+      "sha256": "084581712e0d9eeb035ca30659b8f1a14fc9a3b9f589a28c643a438b51436145",
       "bytes": 28399
     }
   },
@@ -1641,7 +1641,7 @@
   },
   "screenshots": {
     "path": "docs/career-holdout/screenshots.json",
-    "sha256": "a5fee0cdb8b2b6df8994b2943fd60914de739753103d246db23a1fafed83d862",
+    "sha256": "10c5d28f752e72ae2508d249bcc843c46741cbfb6dc86d8cb226ee8915044aa0",
     "total_primary": 64,
     "total_replay": 17,
     "total": 81,
@@ -2107,17 +2107,17 @@
     },
     "screenshots_json": {
       "path": "docs/career-holdout/screenshots.json",
-      "sha256": "a5fee0cdb8b2b6df8994b2943fd60914de739753103d246db23a1fafed83d862",
+      "sha256": "10c5d28f752e72ae2508d249bcc843c46741cbfb6dc86d8cb226ee8915044aa0",
       "bytes": 40660
     },
     "validation_results_json": {
       "path": "docs/career-holdout/validation-results.json",
-      "sha256": "c08812431107abe2e66726c86c9f52c02b7a187c27ae5693e5ed721f43ec3d3c",
+      "sha256": "084581712e0d9eeb035ca30659b8f1a14fc9a3b9f589a28c643a438b51436145",
       "bytes": 28399
     },
     "strict_gate_module": {
       "path": "tools/qa/career-holdout/strict-gate.cjs",
-      "sha256": "eeeecaacff97db96a8b24766a686f91e3c8fd517c2031877537d9628f53c6491"
+      "sha256": "008b93f9f0da03709efbdf1657f901f847245e86d2b15c4ac54328be10267a9a"
     },
     "validation_runner": {
       "path": "tools/qa/career-holdout/run-validation.cjs",
@@ -2145,7 +2145,7 @@
     },
     "test_holdout": {
       "path": "tests/career-holdout-evidence.test.js",
-      "sha256": "9dcbb531ea33d1537862867112a2542c3e657c521350bcbc8ba5c6f858257515"
+      "sha256": "43823a199cb4b3bfd014106cc4f1b7309ba7d271efc92fb38f97567966fcba78"
     }
   },
   "notes": [
