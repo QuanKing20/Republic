@@ -19,11 +19,11 @@ const CORE = [
   "index.html", "package.json", "tests/harness.js",
   "src/util.js", "src/data.js", "src/sim.js", "src/pack.js", "src/save-store.js", "src/save-browser.js",
 ];
-const NO_TEST = /^(docs\/|qa\/|reports\/|QA\/)|\.(md|txt)$/i;
+const NO_TEST = /^(?:[^/]+\.md|docs\/[^]+\.md|README(?:\.txt)?)$/i; // machine-readable evidence may be consumed by tests
 const norm = p => String(p).replace(/\\/g, "/").replace(/^\.\//, "");
 const isTest = p => /^tests\/[^/]+\.test\.js$/.test(p);
 const stem = f => path.posix.basename(f).replace(/\.js$/, "");
-const known = f => isTest(f) || f.startsWith("src/") || f.startsWith("tools/") || f.startsWith("scripts/") || NO_TEST.test(f) || /^README/i.test(f);
+const known = f => isTest(f) || f.startsWith("src/") || f.startsWith("tools/") || f.startsWith("scripts/") || NO_TEST.test(f);
 
 /** Commit history -> Map(changed path -> Map(test file -> number of commits that changed both)). */
 function cochange(commits) {
@@ -54,8 +54,8 @@ function select(changed, { testFiles = [], edges = new Map(), toolRefs = new Map
 
   const pick = new Set();
   for (const f of files) {
-    if (isTest(f)) { if (testFiles.includes(f)) { pick.add(f); reasons.push(`${f}: the test itself changed`); } continue; }
-    if (NO_TEST.test(f) || /^README/i.test(f)) { reasons.push(`${f}: documentation or QA artifact, covered by review rather than a unit test`); continue; }
+    if (isTest(f)) { if (!testFiles.includes(f)) return { full: true, files: every, reasons: [...reasons, `${f}: deleted or renamed test, run everything`] }; pick.add(f); reasons.push(`${f}: the test itself changed`); continue; }
+    if (NO_TEST.test(f)) { reasons.push(`${f}: documentation or QA artifact, covered by review rather than a unit test`); continue; }
     if (!known(f)) return { full: true, files: every, reasons: [...reasons, `${f}: unclassified path, so nothing can be safely skipped`] };
     let mapped = 0;
     const named = `tests/${stem(f)}.test.js`;
@@ -79,8 +79,10 @@ function git(args, root = ROOT) {
   try { const r = cp.spawnSync("git", args, { cwd: root, encoding: "utf8", windowsHide: true, maxBuffer: 1 << 28 }); return r.status === 0 ? r.stdout : null; } catch (e) { return null; }
 }
 function changedFiles(root = ROOT) {
-  const tracked = (git(["diff", "--name-only", "HEAD"], root) || "").split(/\r?\n/);
-  const untracked = (git(["ls-files", "-z", "--others", "--exclude-standard"], root) || "").split("\0");
+  const a = git(["diff", "--name-only", "--no-renames", "-z", "HEAD", "--"], root);
+  const b = git(["ls-files", "-z", "--others", "--exclude-standard"], root);
+  if (a === null || b === null) throw new Error("Git changed-file inventory unavailable");
+  const tracked = a.split("\0"), untracked = b.split("\0");
   return [...new Set([...tracked, ...untracked].map(norm).filter(Boolean))].sort();
 }
 function history(root = ROOT, limit = 250) {
@@ -104,7 +106,9 @@ function toolReferences(root, tests, changed) {
 }
 function decide(root = ROOT) {
   const testFiles = fs.readdirSync(path.join(root, "tests")).filter(f => /\.test\.js$/.test(f)).map(f => "tests/" + f).sort();
-  const changed = changedFiles(root), commits = history(root);
+  let changed;
+  try { changed = changedFiles(root); } catch (e) { return { changed: [], decision: { full: true, files: testFiles, reasons: [`${e.message}; run everything`] } }; }
+  const commits = history(root);
   return { changed, decision: select(changed, { testFiles, edges: cochange(commits), toolRefs: toolReferences(root, testFiles, changed) }) };
 }
 
