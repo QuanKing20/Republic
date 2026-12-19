@@ -1,0 +1,69 @@
+{
+  "schema": "republic.windows-tech-career.blocker/1",
+  "mission": "WINDOWS-TECH-CAREER-1219",
+  "recorded_at_utc": "2026-12-19T23:32:00Z",
+  "branch": "freebuff/windows-tech-career-1219",
+  "base_pr": 415,
+  "base_commit": "0681cdfdc72d4f2acd4375cc8bf0eb7cad0adde1",
+  "status": "BLOCKED_EXACT_ARTIFACT_AND_SOURCE_ARCHIVES_UNAVAILABLE",
+  "delivered_artifact": {
+    "name": "Republic-Integrated-Technology-Lab.zip",
+    "bytes": 19620413,
+    "sha256": "c8332613c3495dcacb325e7a888f830f3d540ec46aa8c0fc8d00a7f3ee79b46e",
+    "library_id": "libfile_b8b1847f5f948191900fcd80f1fe3449",
+    "found_locally": false
+  },
+  "required_builder_inputs": [
+    {
+      "name": "CH108 archive (#414, bundled base of #415 builder)",
+      "sha256": "133a4073e587193b0e0c8afd416ab1400671ce70792f4be029e8b04de3e115a5",
+      "library_id": "libfile_4a61c18558148191ad6645ab0e147743",
+      "found_locally": false
+    },
+    {
+      "name": "CH106 archive (#404, source archive of #415 builder)",
+      "sha256": "ca05065c58cec1db0526449dab59cc6a15c1e45f7320e89418479c1080661af3",
+      "library_id": "libfile_459884ed263c8191b13e6538ed3e8d1b",
+      "found_locally": false
+    }
+  ],
+  "local_search": {
+    "roots_searched": [
+      "C:/Users/dquan",
+      "D:/Documents",
+      "D:/Downloads",
+      "D:/tmp",
+      "C:/Users/dquan/Projects",
+      "C:/Users/dquan/OneDrive",
+      "C:/Users/dquan/AppData/Local/Temp",
+      "C:/Users/dquan/Downloads",
+      "C:/Users/dquan/.codex",
+      "C:/Users/dquan/.freebuff"
+    ],
+    "exact_size_19620413_under_C_Users_dquan": "no match",
+    "local_zips_10_to_35MB_hashed": 122,
+    "matched_delivered_or_input_hashes": 0,
+    "workflow_artifacts_for_6483e23_e13d7e_0681cdf": "only desktop-package reports and Republic-desktop-<sha> artifacts (14,624,602-byte outer artifact, Republic.zip 14,677,020 bytes); neither is CH106/CH108/Republic-Integrated-Technology-Lab.zip"
+  },
+  "documented_builder_attempt": {
+    "builder": "tools/qa/tech-integrated/build.py at 0681cdfdc72d4f2acd4375cc8bf0eb7cad0adde1",
+    "available_local_prerequisite": "exact CH73 hosted archive 02f51942d46f196ccc5335596faf6e5bffaf28e4b28fe770bd1c1e183cd0d382 and exact CH76 archive 5acdad87d2bb5f076a004947677ee7809102274fdd145532ceabbf38ed6d2408",
+    "chain_requirement": "CH106 -> CH107 -> CH108 -> integrated #415; intermediate builders pin exact archive SHA256 values and have no supported alternate input path",
+    "probe": "Rebuilt CH76-ECO from exact CH73 with the pinned builder at f4a1dff4 and LF-safe zip member paths. All 735 member bytes match docs/ch76-eco/package-manifest.json, but ZIP archive hash is 74e01aa8733a2736534f392e5da643f941b89ab6f32335a240583cc2dc96de11 (Python 3.12.10/zlib 1.3.1) or ef47246cbcda4507088f5becb0d52b7052abf495d3295fbff1600ee2ab36a5bb (Python 3.15.2/zlib-ng 1.3.1), not pinned 83bc32b1c83e1456d02743eb6b0dc500e88e52e03df6294e8d79f9aa0696e607. Strict CH79/CH83 pins therefore reject this local rebuild, so continuing would require inventing or weakening pins.",
+    "completed": false
+  },
+  "not_done_because_blocked": [
+    "No Windows .cmd launch or fixed-origin 47721 browser/server restart tried",
+    "No panel frozen, no smoke or paired OH 9601 / NC 9603 runs, no raw traces, no screenshots, no replay, no performance or memory samples",
+    "No defect reproduction or correction claimed"
+  ],
+  "safety": {
+    "production_modified": false,
+    "existing_saves_or_profiles_touched": false,
+    "assets_modified": false,
+    "other_agents_or_branches_modified": false,
+    "spending": 0,
+    "timebox_used_approximately_minutes": 35
+  },
+  "reproduce": "node tools/qa/windows-tech-career/verify-artifact.cjs <path-to-Republic-Integrated-Technology-Lab.zip>"
+}
