@@ -4,7 +4,7 @@
   "assignment_comment": 7875124057,
   "gate": {
     "path": "tools/qa/career-holdout/strict-gate.cjs",
-    "sha256_lf": "b3f0c5475533a13a04b254ed10c41b840186d6c1fa8a5ff52dd19cdb414995f7",
+    "sha256_lf": "eeeecaacff97db96a8b24766a686f91e3c8fd517c2031877537d9628f53c6491",
     "schema": "republic-career-holdout-strict-gate/1",
     "tree_algorithm": "Sorted top-level src/*.js basenames (JavaScript default .sort()); each line is '<basename>:<sha256 hex of LF-normalized UTF-8 bytes>'; lines are joined with a single '\\n' (no trailing newline); the UTF-8 result is hashed with SHA-256. The entry hash is SHA-256 of LF-normalized index.html bytes."
   },

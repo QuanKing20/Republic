@@ -192,6 +192,31 @@ function git(root, args) {
   gitCache.set(key, out);
   return out;
 }
+// Shallow CI checkouts may contain only the PR head commit. Materialize the pinned base commit
+// (depth 1, no tags) before reading its bytes; if it still cannot be read, provenance fails closed.
+const fetchTried = new Set();
+function hasCommit(root, sha) {
+  try { execFileSync("git", ["-C", root, "cat-file", "-e", sha + "^{commit}"], { stdio: "ignore" }); return true; }
+  catch (e) { return false; }
+}
+function ensurePinnedCommit(root, sha) {
+  if (hasCommit(root, sha)) return true;
+  const key = root + "\0" + sha;
+  if (fetchTried.has(key)) return false;
+  fetchTried.add(key);
+  const known = {
+    "0cddf1f3668faed4cb400635870d2a4b8f502d06": ["refs/pull/392/head", "refs/heads/freebuff/career-filing-fix-1219"],
+    "829f83b3be253708d89f4522ff82581506f85eea": ["refs/pull/403/head", "refs/heads/freebuff/career-path-lab-1219"]
+  };
+  const refs = [...(known[sha] || []), sha];
+  for (const ref of refs) {
+    try {
+      execFileSync("git", ["-C", root, "fetch", "--quiet", "--depth=1", "--no-tags", "origin", ref], { stdio: "ignore", timeout: 120000 });
+    } catch (e) { }
+    if (hasCommit(root, sha)) return true;
+  }
+  return false;
+}
 
 // Bind entry, source tree and harness hashes to actual bytes at the pinned base commit.
 // The tree hash algorithm is the exact algorithm used by the browser harness and documented in TREE_ALGORITHM.
@@ -205,6 +230,7 @@ function validateProvenance(raw, opts = {}) {
   const expectedBase = opts.expectedBase || art.baseCommit;
   if (!isNonEmptyString(expectedBase)) { fail(res, "missing_pinned_base", "no pinned base commit is available"); return res; }
   if (art.baseCommit !== expectedBase) fail(res, "base_mismatch", "artifact baseCommit does not match pinned base", { got: art.baseCommit, expected: expectedBase });
+  if (!ensurePinnedCommit(root, expectedBase)) { fail(res, "pinned_base_unavailable", "cannot materialize pinned base commit " + expectedBase); return res; }
   // Entry bytes at pinned base.
   let entryBuf;
   try { entryBuf = git(root, ["show", expectedBase + ":index.html"]); }

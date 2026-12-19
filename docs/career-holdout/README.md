@@ -11,7 +11,7 @@ Mission: `CAREER-HOLDOUT-1219` (issue #65, comment `7875124057`). Branch `freebu
 - Entry hash: SHA-256 of LF-normalized `index.html` bytes (`3eeb5f701e14a953585da1529de67c0a4c7a23f4fc21cfb3533836cc1306235b`).
 - Source-tree algorithm: sorted top-level `src/*.js` basenames (JavaScript default `.sort()`); each line is `<basename>:<sha256 hex of LF-normalized UTF-8 bytes>`; lines are joined with a single `\n` with no trailing newline; the UTF-8 result is hashed with SHA-256 (`f38dfa132237000e75774963ac0be7b3d9d7a24f5e99cebeda84b6d7d00ab793`, 63 files).
 - LF-normalized hashes are the cross-platform identity bound to pinned git bytes. Raw non-normalized hashes are recorded as informational only because CRLF checkouts differ from git blobs.
-- `strict-gate.cjs` verifies actual worktree bytes against `git show <pinned base>:index.html` and `git show <pinned base>:src/*.js`, and checks every raw run's harness and intel hashes against the actual files.
+- `strict-gate.cjs` verifies actual worktree bytes against `git show <pinned base>:index.html` and `git show <pinned base>:src/*.js`, and checks every raw run's harness and intel hashes against the actual files. On a shallow CI checkout that contains only the PR head commit, it first fetches the pinned base commit at depth 1 from `origin` (`refs/pull/392/head`, `refs/pull/403/head` or the pinned SHA); if the pinned commit still cannot be read, provenance fails closed.
 
 ## 2. Hardened strict gate
 

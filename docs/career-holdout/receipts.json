@@ -7,7 +7,7 @@
   "source_base": "0cddf1f3668faed4cb400635870d2a4b8f502d06",
   "frozen_panel_frozen_at": "2026-12-19T21:58:29Z",
   "frozen_panel_before_first_holdout_run": true,
-  "generated_at": "2026-12-19T22:13:22.144Z",
+  "generated_at": "2026-12-19T22:23:39.033Z",
   "scope": [
     "tools/qa/career-holdout/**",
     "docs/career-holdout/**",
@@ -57,8 +57,8 @@
     "files": {
       "readme": {
         "path": "docs/career-holdout/README.md",
-        "sha256": "50b3b55963e1ef06dc6039fd9922cf07995cb114200ff1d4f75e0e8dc978ba10",
-        "bytes": 12480
+        "sha256": "420faf71eca761ca58b59c65097642f222104eceb3cf58dee6f371d2a31f2b21",
+        "bytes": 12741
       },
       "panel": {
         "path": "docs/career-holdout/panel.json",
@@ -82,17 +82,17 @@
       },
       "screenshots_json": {
         "path": "docs/career-holdout/screenshots.json",
-        "sha256": "591d085776ddbc99e67b80275fd49fab83271ddad39b0e96e4840500a754fe13",
+        "sha256": "a5fee0cdb8b2b6df8994b2943fd60914de739753103d246db23a1fafed83d862",
         "bytes": 40660
       },
       "validation_results_json": {
         "path": "docs/career-holdout/validation-results.json",
-        "sha256": "76cf98b21fcc89f2bde84f08a78dd8b194155b2a25967add42b310914cef6577",
+        "sha256": "c08812431107abe2e66726c86c9f52c02b7a187c27ae5693e5ed721f43ec3d3c",
         "bytes": 28399
       },
       "strict_gate_module": {
         "path": "tools/qa/career-holdout/strict-gate.cjs",
-        "sha256": "b3f0c5475533a13a04b254ed10c41b840186d6c1fa8a5ff52dd19cdb414995f7"
+        "sha256": "eeeecaacff97db96a8b24766a686f91e3c8fd517c2031877537d9628f53c6491"
       },
       "validation_runner": {
         "path": "tools/qa/career-holdout/run-validation.cjs",
@@ -127,7 +127,7 @@
   "strict_gate": {
     "module": {
       "path": "tools/qa/career-holdout/strict-gate.cjs",
-      "sha256": "b3f0c5475533a13a04b254ed10c41b840186d6c1fa8a5ff52dd19cdb414995f7"
+      "sha256": "eeeecaacff97db96a8b24766a686f91e3c8fd517c2031877537d9628f53c6491"
     },
     "schema": "republic-career-holdout-validation-results/1",
     "legacy_original_runs_validated": 8,
@@ -144,7 +144,7 @@
     "holdout_zero_action_rows_total": 0,
     "validation_results": {
       "path": "docs/career-holdout/validation-results.json",
-      "sha256": "76cf98b21fcc89f2bde84f08a78dd8b194155b2a25967add42b310914cef6577",
+      "sha256": "c08812431107abe2e66726c86c9f52c02b7a187c27ae5693e5ed721f43ec3d3c",
       "bytes": 28399
     }
   },
@@ -1641,7 +1641,7 @@
   },
   "screenshots": {
     "path": "docs/career-holdout/screenshots.json",
-    "sha256": "591d085776ddbc99e67b80275fd49fab83271ddad39b0e96e4840500a754fe13",
+    "sha256": "a5fee0cdb8b2b6df8994b2943fd60914de739753103d246db23a1fafed83d862",
     "total_primary": 64,
     "total_replay": 17,
     "total": 81,
@@ -2082,8 +2082,8 @@
   "evidence_files": {
     "readme": {
       "path": "docs/career-holdout/README.md",
-      "sha256": "50b3b55963e1ef06dc6039fd9922cf07995cb114200ff1d4f75e0e8dc978ba10",
-      "bytes": 12480
+      "sha256": "420faf71eca761ca58b59c65097642f222104eceb3cf58dee6f371d2a31f2b21",
+      "bytes": 12741
     },
     "panel": {
       "path": "docs/career-holdout/panel.json",
@@ -2107,17 +2107,17 @@
     },
     "screenshots_json": {
       "path": "docs/career-holdout/screenshots.json",
-      "sha256": "591d085776ddbc99e67b80275fd49fab83271ddad39b0e96e4840500a754fe13",
+      "sha256": "a5fee0cdb8b2b6df8994b2943fd60914de739753103d246db23a1fafed83d862",
       "bytes": 40660
     },
     "validation_results_json": {
       "path": "docs/career-holdout/validation-results.json",
-      "sha256": "76cf98b21fcc89f2bde84f08a78dd8b194155b2a25967add42b310914cef6577",
+      "sha256": "c08812431107abe2e66726c86c9f52c02b7a187c27ae5693e5ed721f43ec3d3c",
       "bytes": 28399
     },
     "strict_gate_module": {
       "path": "tools/qa/career-holdout/strict-gate.cjs",
-      "sha256": "b3f0c5475533a13a04b254ed10c41b840186d6c1fa8a5ff52dd19cdb414995f7"
+      "sha256": "eeeecaacff97db96a8b24766a686f91e3c8fd517c2031877537d9628f53c6491"
     },
     "validation_runner": {
       "path": "tools/qa/career-holdout/run-validation.cjs",
