@@ -2,7 +2,7 @@
   "schema": "republic-career-fix-1219-correction-receipts/1",
   "mission": "CAREER-FIX-1219",
   "dispatch": "CAREER-FIX correction comment 7873186055",
-  "generatedAt": "2026-12-19T19:49:44.840Z",
+  "generatedAt": "2026-12-19T19:54:04.227Z",
   "owner": "fb2-career-fix-1219",
   "branch": "freebuff/career-filing-fix-1219",
   "baseCommit": "c42c7868c9008968498d17ef0e697bd3565adfd9",
@@ -56,32 +56,32 @@
     },
     "tests": {
       "path": "tests/career-fix-1219.test.js",
-      "bytes": 14773,
-      "sha256": "cf78404f190c82b958879b2171c0ed43fd49db38ac40894ab69d39a676ca9b1f",
+      "bytes": 14979,
+      "sha256": "566e806e530a66cba8164203715ebae10c6dbe1c80230095ee858586baa134f0",
       "lfSha256": "cf78404f190c82b958879b2171c0ed43fd49db38ac40894ab69d39a676ca9b1f"
     },
     "evidenceTests": {
       "path": "tests/career-fix-1219-evidence.test.js",
-      "bytes": 16245,
-      "sha256": "e37491a2009a0bd465ba05feb7c365dae088f9584141c6eb8be86e126dbd2081",
-      "lfSha256": "e37491a2009a0bd465ba05feb7c365dae088f9584141c6eb8be86e126dbd2081"
+      "bytes": 16550,
+      "sha256": "447fcb7313f73439fdea57ee51d4109522bfb3a28a6c7a90e4e01bb5dd09f92d",
+      "lfSha256": "566c65d6a81848738069668b6cd6feb9e1c6f629fb624ff2a19c24a5222d9a5e"
     },
     "harness": {
       "path": "tools/qa/career-fix/career-fix.cjs",
-      "bytes": 28921,
-      "sha256": "95a596b47b07d77de68d14bcd99cdf9fadb5380546024ea2a22308eab0c34399",
+      "bytes": 29248,
+      "sha256": "868267654fee20977b7ad2aae31bd001dd606a3cc2d268ff4ff42b6543192782",
       "lfSha256": "95a596b47b07d77de68d14bcd99cdf9fadb5380546024ea2a22308eab0c34399"
     },
     "summarize": {
       "path": "tools/qa/career-fix/summarize.cjs",
-      "bytes": 11765,
-      "sha256": "e1157ace3dbd6aaedd8dfa1ad69588c5492555dab0b60aabf00c099a0fb8aa25",
+      "bytes": 11843,
+      "sha256": "73f0bea98e261e50374ee83387f2315fddd1fa3d9c8bb911711b9943479bfc04",
       "lfSha256": "e1157ace3dbd6aaedd8dfa1ad69588c5492555dab0b60aabf00c099a0fb8aa25"
     },
     "receiptsTool": {
       "path": "tools/qa/career-fix/receipts.cjs",
-      "bytes": 4989,
-      "sha256": "dacb1fb857b159c739a7398482be66d134c199d4344ee7edf281153dd15fc3c5",
+      "bytes": 5020,
+      "sha256": "2ba765c98318bd1307c0362c99769722524ffc2c01990855c47e9d595f0fc853",
       "lfSha256": "dacb1fb857b159c739a7398482be66d134c199d4344ee7edf281153dd15fc3c5"
     }
   },
@@ -121,70 +121,70 @@
     },
     "provenance": {
       "path": "docs/career-fix-1219/correction/provenance.json",
-      "bytes": 46781,
-      "sha256": "b95fb9436a6c291dc0e55e6e48ff865bfba8ede8728bf0fd97c4f0061a922771",
+      "bytes": 47754,
+      "sha256": "86ba633642cb48bcbfee55800f6123011fd04e916f8e5c87a7bd5ffa5ce93457",
       "lfSha256": "b95fb9436a6c291dc0e55e6e48ff865bfba8ede8728bf0fd97c4f0061a922771"
     },
     "summaryJson": {
       "path": "docs/career-fix-1219/correction/summary.json",
-      "bytes": 51258,
-      "sha256": "133f37180bf97476690763386c513f541bb4804ce8fc5238d92012c7da780f27",
+      "bytes": 52412,
+      "sha256": "6de19457c69985c9f80def32ae3e12349e84abac9c68527808dc5032da98fd77",
       "lfSha256": "133f37180bf97476690763386c513f541bb4804ce8fc5238d92012c7da780f27"
     },
     "summaryCsv": {
       "path": "docs/career-fix-1219/correction/summary.csv",
-      "bytes": 696,
-      "sha256": "30b9eeaa6b15e27ff96ecfdc4798be52f2815cbcc8e12f9378ba847978a90868",
+      "bytes": 703,
+      "sha256": "cf6aa166c31e6ddb159577ffed0b82f2d526cad0b27e5c975271079eb6cd9006",
       "lfSha256": "30b9eeaa6b15e27ff96ecfdc4798be52f2815cbcc8e12f9378ba847978a90868"
     },
     "screenshotManifest": {
       "path": "docs/career-fix-1219/correction/screenshot-manifest.json",
       "bytes": 11556,
-      "sha256": "34027a39e72b3bfe2ed4e638ad64e7df502dedd47744e5620040dace52157a0c",
-      "lfSha256": "34027a39e72b3bfe2ed4e638ad64e7df502dedd47744e5620040dace52157a0c"
+      "sha256": "8b1991c2dc7268d587b027744baedc6b38fceb5674434fe6c0fae8e98cc7d6b7",
+      "lfSha256": "8b1991c2dc7268d587b027744baedc6b38fceb5674434fe6c0fae8e98cc7d6b7"
     },
     "readme": {
       "path": "docs/career-fix-1219/correction/README.md",
-      "bytes": 7209,
-      "sha256": "f2e3c124ceefa15f28aa0fc7a3798f67a21d80591e2602a78bfa9125cfc1575f",
+      "bytes": 7276,
+      "sha256": "e742387247c4564aa2631bacea651536b5fed15f2a45b4ef41320102fae54379",
       "lfSha256": "f2e3c124ceefa15f28aa0fc7a3798f67a21d80591e2602a78bfa9125cfc1575f"
     }
   },
   "rawFinal": [
     {
       "path": "docs/career-fix-1219/correction/raw/fl-r-9103.json",
-      "bytes": 14638,
-      "sha256": "c0ef6953c246ef5e6e1a6412469f3438cd92c5a4f81cd1c0adfc09bf835dccf4",
+      "bytes": 15141,
+      "sha256": "9e611a2ac14ebf0e04e57af726cd896f648002686cce28aa0553826b0da58d71",
       "lfSha256": "c0ef6953c246ef5e6e1a6412469f3438cd92c5a4f81cd1c0adfc09bf835dccf4"
     },
     {
       "path": "docs/career-fix-1219/correction/raw/mn-d-9105.json",
-      "bytes": 14699,
-      "sha256": "1f02ec494fdce6ebfa14a1ca0cde37856973ef867b50491f268b25d28c6bac61",
+      "bytes": 15202,
+      "sha256": "4abee2f6ae20647a1e30e7593dc503f4644baec6a45aa4fb88ca36fbb38b7d39",
       "lfSha256": "1f02ec494fdce6ebfa14a1ca0cde37856973ef867b50491f268b25d28c6bac61"
     },
     {
       "path": "docs/career-fix-1219/correction/raw/ne-d-9105.json",
-      "bytes": 8651,
-      "sha256": "15ed0cdce18f6a64adbf6d86579fb542b892a13604089dcdcd014a0824ec2c0d",
+      "bytes": 8815,
+      "sha256": "4a2e7cae2aa9dd807c27a16683fde288913161774512ed93a7fc11c727654f09",
       "lfSha256": "15ed0cdce18f6a64adbf6d86579fb542b892a13604089dcdcd014a0824ec2c0d"
     },
     {
       "path": "docs/career-fix-1219/correction/raw/nv-d-9105.json",
-      "bytes": 14644,
-      "sha256": "55bb2dd78ec3402deac485341c312d6119344b78f6d4282c6f8632c5fb494153",
+      "bytes": 15147,
+      "sha256": "59a19b1c3f702b9fd7d158e807c2005a02e6a83d658caeda9091bfe97d24e6bd",
       "lfSha256": "55bb2dd78ec3402deac485341c312d6119344b78f6d4282c6f8632c5fb494153"
     },
     {
       "path": "docs/career-fix-1219/correction/raw/oh-r-9105.json",
-      "bytes": 14481,
-      "sha256": "57188e5c0c4932e15dac289742f505c9cc4a1cdf3a75cffc9ad94bcebf851ada",
+      "bytes": 14984,
+      "sha256": "1de82f41562a5b21f7850dfa7fba2404349cf9d8c9c225100a1a9eca5a890b75",
       "lfSha256": "57188e5c0c4932e15dac289742f505c9cc4a1cdf3a75cffc9ad94bcebf851ada"
     },
     {
       "path": "docs/career-fix-1219/correction/raw/tx-d-9105.json",
-      "bytes": 9407,
-      "sha256": "ccb92eda5e4c59b71208fe9b89cecdba27bb130160dc35941ce36d266fd4e962",
+      "bytes": 9743,
+      "sha256": "1350aaeeb42efed7a455949477a7707787e1a6b8001bbb5b6f20804d7019aeb0",
       "lfSha256": "ccb92eda5e4c59b71208fe9b89cecdba27bb130160dc35941ce36d266fd4e962"
     }
   ],

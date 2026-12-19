@@ -73,8 +73,8 @@ test("CAREER-FIX-1219 frozen panel and historical evidence are retained with the
   }
   assert.equal(pv.historicalEvidence.preservedNotReplaced, true);
   assert.equal(pv.historicalEvidence.originalPanelSha256, PANEL_SHA);
-  assert.equal(pv.historicalEvidence.originalSummary.sha256, digest(readBuf("docs/career-fix-1219/summary.json")));
-  assert.equal(pv.historicalEvidence.originalReceipts.sha256, digest(readBuf("docs/career-fix-1219/receipts.json")));
+  assert.equal(pv.historicalEvidence.originalSummary.lfSha256, digest(lf(readBuf("docs/career-fix-1219/summary.json"))));
+  assert.equal(pv.historicalEvidence.originalReceipts.lfSha256, digest(lf(readBuf("docs/career-fix-1219/receipts.json"))));
 });
 
 test("CAREER-FIX-1219 correction uses LF-normalized source identity and preserves distinct base pins", () => {
@@ -107,11 +107,11 @@ test("CAREER-FIX-1219 correction uses LF-normalized source identity and preserve
   assert.deepEqual(r.repairDiff.files, ["src/career.js", "src/sim.js"]);
   assert.equal(r.sourcePackage.careerJs.lfSha256, st.files.find(f => f.name === "career.js").lf);
   assert.equal(r.sourcePackage.simJs.lfSha256, st.files.find(f => f.name === "sim.js").lf);
-  assert.equal(r.sourcePackage.tests.sha256, digest(readBuf("tests/career-fix-1219.test.js")));
-  assert.equal(r.sourcePackage.evidenceTests.sha256, digest(readBuf("tests/career-fix-1219-evidence.test.js")));
-  assert.equal(r.evidence.provenance.sha256, digest(readBuf(CORR + "/provenance.json")));
-  assert.equal(r.evidence.summaryJson.sha256, digest(readBuf(CORR + "/summary.json")));
-  assert.equal(r.evidence.readme.sha256, digest(readBuf(CORR + "/README.md")));
+  assert.equal(r.sourcePackage.tests.lfSha256, digest(lf(readBuf("tests/career-fix-1219.test.js"))));
+  assert.equal(r.sourcePackage.evidenceTests.lfSha256, digest(lf(readBuf("tests/career-fix-1219-evidence.test.js"))));
+  assert.equal(r.evidence.provenance.lfSha256, digest(lf(readBuf(CORR + "/provenance.json"))));
+  assert.equal(r.evidence.summaryJson.lfSha256, digest(lf(readBuf(CORR + "/summary.json"))));
+  assert.equal(r.evidence.readme.lfSha256, digest(lf(readBuf(CORR + "/README.md"))));
   assert.equal(r.rawFinal.length, 6);
   assert.equal(r.constraints.forcedWins, false);
   assert.equal(r.constraints.electionRulesChanged, false);
