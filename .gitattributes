@@ -80,6 +80,11 @@ tools/qa/ch51/*.cjs -text
 tools/qa/ch51/*.js -text
 # CH65 comparison tooling, receipts and workflow: preserve LF on every checkout (deterministic hashes/ZIP)
 tools/qa/ch65/* -text
+# CH84: historical CH58/CH59/CH63/CH67 overlay builders hash raw file bytes; keep LF on every checkout
+tools/qa/comparison-v8_4_2/* -text
+tools/qa/comparison-v8_4_3/* -text
+tools/qa/comparison-v8_4_4/* -text
+tools/qa/comparison-v8_4_5/* -text
 docs/ch65/*.json -text
 docs/ch65/*.md -text
 tests/chamber-ch65-consolidated.test.js -text
