@@ -4,7 +4,7 @@ const test = require("node:test"), assert = require("node:assert/strict"), fs = 
 const ROOT = path.join(__dirname, "..");
 const read = p => fs.readFileSync(path.join(ROOT, p), "utf8").replace(/\r\n/g, "\n");
 const sha = b => crypto.createHash("sha256").update(b).digest("hex");
-const { requirePin, verifyPackage } = require("../tools/qa/ch73/gate-lib");
+const { requirePin, verifyPackage, ensureAncestry } = require("../tools/qa/ch73/gate-lib");
 const BASE = "8a1966860a54d6123f6b14f7053307e36a4493be";
 
 test("CH73 pins CH71 base, preserves CH71/CH70/CH67 pins and leaves production source untouched", () => {
@@ -57,7 +57,7 @@ test("general regression package gate: explicit exact-pin acquisition, genuine p
   assert.match(w, /if printf '%s\\n' "\$\{FILES\[@\]\}" \| grep -qE '\^tests\/chamber-\(ch71-combined\|ch73\)\\\.test\\\.js\$'; then/);
   assert.match(w, /node tools\/qa\/ch73\/ci-package-gate\.js --prepare/);
   assert.match(w, /Package gate: no package test in this shard; skipping package build/);
-  assert.match(gate, /pin-preflight\.js", "--fetch"/); assert.match(gate, /tools\/qa\/ch73\/build\.js", "--force"/);
+  assert.match(gate, /ensureAncestry\(ROOT\)/); assert.match(gate, /pin-preflight\.js", "--fetch"/); assert.match(gate, /tools\/qa\/ch73\/build\.js", "--force"/);
   assert.match(gate, /tools\/qa\/ch71\/package\.py/); assert.match(gate, /tools\/qa\/ch73\/package\.py/);
   assert.match(gate, /verifyPackage\(ROOT, rec\.zip, rec\.sha256, rec\.bytes\)/);
   assert.match(gate, /PACKAGE-GATE OK/); assert.match(gate, /PACKAGE-GATE PREPARED/);
@@ -86,6 +86,10 @@ test("negative gate tests: missing/corrupt pin and missing/corrupt package fail 
     fs.writeFileSync(path.join(src, "b.txt"), "second\n"); git(src, ["add", "b.txt"]); git(src, ["commit", "-q", "-m", "second"]);
     cp.execFileSync("git", ["clone", "-q", "--depth=1", "file://" + src.replace(/\\/g, "/"), clone], { stdio: "ignore" });
     assert.throws(() => requirePin(clone, first, { fetch: false }), /PIN-PREFLIGHT SOURCE: missing pinned commit/);
+    assert.throws(() => ensureAncestry(clone, { fetch: false }), /shallow checkout needs full ancestry/);
+    assert.equal(ensureAncestry(clone).unshallowed, true);
+    assert.equal(cp.execFileSync("git", ["rev-parse", "--is-shallow-repository"], { cwd: clone }).toString().trim(), "false");
+    cp.execFileSync("git", ["merge-base", "--is-ancestor", first, "HEAD"], { cwd: clone, stdio: "ignore" });
     assert.equal(requirePin(clone, first, { fetch: true }).ok, true);
     assert.throws(() => requirePin(clone, "f".repeat(40), { fetch: true }), /PIN-PREFLIGHT INFRA/);
     // Missing and corrupt package ZIP.

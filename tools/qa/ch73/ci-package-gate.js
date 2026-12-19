@@ -7,7 +7,7 @@
 //            chain and produces the CH71 and CH73 ZIP packages (skipping an already-verified matching ZIP).
 // --check:   fails closed unless the recorded package receipts match real package ZIP files.
 const fs = require("fs"), path = require("path"), cp = require("child_process");
-const { verifyPackage } = require("./gate-lib");
+const { verifyPackage, ensureAncestry } = require("./gate-lib");
 const ROOT = path.resolve(__dirname, "..", "..", "..");
 const mode = process.argv.includes("--prepare") ? "prepare" : process.argv.includes("--check") ? "check" : null;
 if (!mode) { console.error("usage: node tools/qa/ch73/ci-package-gate.js --prepare|--check"); process.exit(2); }
@@ -37,6 +37,7 @@ if (mode === "check") {
   console.log("PACKAGE-GATE OK: CH71 " + a.bytes + " bytes " + a.sha256.slice(0, 12) + "; CH73 " + b.bytes + " bytes " + b.sha256.slice(0, 12));
   process.exit(0);
 }
+try { ensureAncestry(ROOT); } catch (e) { fail(e.message); }
 run(process.execPath, ["tools/qa/ch73/pin-preflight.js", "--fetch"]);
 run(process.execPath, ["tools/package.js"]);
 for (const b of ["comparison-v8_4", "comparison-v8_4_1", "comparison-v8_4_2"]) run(py, ["tools/qa/" + b + "/build.py"]);

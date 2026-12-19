@@ -33,4 +33,23 @@ function verifyPackage(repo, zipRel, expectedSha, expectedBytes) {
   return { ok: true, zip: zipRel, bytes: b.length, sha256: got };
 }
 
-module.exports = { sha256, requirePin, verifyPackage };
+// Shallow checkouts give fetched pins objects but no ancestry path, which breaks merge-base --is-ancestor in the
+// build chain. Unshallow explicitly and fail closed with bounded retries; a complete clone is a no-op.
+function ensureAncestry(repo, opt = {}) {
+  let shallow = false;
+  try { shallow = cp.execFileSync("git", ["rev-parse", "--is-shallow-repository"], { cwd: repo, env: gitEnv, encoding: "utf8", timeout: 30000 }).trim() === "true"; } catch (e) { throw new Error("PIN-PREFLIGHT SOURCE: cannot inspect repository history: " + e.message); }
+  if (!shallow) return { ok: true, shallow: false, unshallowed: false };
+  if (opt.fetch === false) throw new Error("PIN-PREFLIGHT SOURCE: shallow checkout needs full ancestry (run explicit fetch)");
+  let last = "";
+  for (let i = 1; i <= 2; i++) {
+    try {
+      cp.execFileSync("git", ["fetch", "--no-tags", "--unshallow", "origin"], { cwd: repo, env: fetchEnv, stdio: ["ignore", "pipe", "pipe"], timeout: opt.timeout || 180000, maxBuffer: 16 * 1024 * 1024 });
+      const now = cp.execFileSync("git", ["rev-parse", "--is-shallow-repository"], { cwd: repo, env: gitEnv, encoding: "utf8", timeout: 30000 }).trim();
+      if (now === "false") return { ok: true, shallow: false, unshallowed: true };
+      last = "repository is still shallow after fetch";
+    } catch (e) { last = String((e.stderr && e.stderr.toString()) || e.message || e).split(/\r?\n/).filter(Boolean).slice(-2).join(" | "); }
+  }
+  throw new Error("PIN-PREFLIGHT INFRA: could not fetch full ancestry from origin: " + last);
+}
+
+module.exports = { sha256, requirePin, verifyPackage, ensureAncestry };
