@@ -1,0 +1,227 @@
+{
+  "schema": "republic-tech-art-preflight/1",
+  "generated_utc": "2026-12-19T19:55:11Z",
+  "tool": "tools/portraits_ai/tech-art/preflight.py",
+  "read_only": true,
+  "platform": {
+    "python": "3.15.2",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64"
+  },
+  "comfy_endpoint": {
+    "base_url": "http://127.0.0.1:8188",
+    "http": {
+      "/system_stats": {
+        "url": "http://127.0.0.1:8188/system_stats",
+        "reachable": false,
+        "status": null,
+        "body_prefix": null,
+        "error": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+        "elapsed_seconds": 2.052
+      },
+      "/queue": {
+        "url": "http://127.0.0.1:8188/queue",
+        "reachable": false,
+        "status": null,
+        "body_prefix": null,
+        "error": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+        "elapsed_seconds": 2.058
+      },
+      "/object_info": {
+        "url": "http://127.0.0.1:8188/object_info",
+        "reachable": false,
+        "status": null,
+        "body_prefix": null,
+        "error": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+        "elapsed_seconds": 2.054
+      }
+    },
+    "tcp_ports": {
+      "8188": false,
+      "8189": false
+    },
+    "reachable": false
+  },
+  "python_packages": {
+    "torch": false,
+    "diffusers": false,
+    "PIL": false,
+    "transformers": false,
+    "cv2": false,
+    "numpy": false,
+    "requests": false,
+    "comfy": false
+  },
+  "embedded_comfy_python": {
+    "path": "D:/Documents/Republic/ComfyUI_windows_portable_nvidia/ComfyUI_windows_portable/python_embeded/python.exe",
+    "present": true,
+    "returncode": 0,
+    "stderr": "",
+    "python": "3.13.14",
+    "packages": {
+      "torch": true,
+      "diffusers": false,
+      "PIL": true,
+      "transformers": true,
+      "cv2": true,
+      "numpy": true,
+      "requests": true,
+      "comfy": true
+    },
+    "torch_version": "2.14.1+cu130",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU"
+  },
+  "gpu": {
+    "nvidia_smi": {
+      "cmd": [
+        "nvidia-smi",
+        "--query-gpu=index,name,memory.total,memory.free,memory.used,driver_version,temperature.gpu,utilization.gpu",
+        "--format=csv,noheader"
+      ],
+      "returncode": 0,
+      "stdout": "0, NVIDIA GeForce RTX 5070 Laptop GPU, 8151 MiB, 5822 MiB, 2070 MiB, 617.42, 63, 5 %",
+      "stderr": ""
+    },
+    "compute_apps": {
+      "cmd": [
+        "nvidia-smi",
+        "--query-compute-apps=pid,process_name,used_memory",
+        "--format=csv,noheader"
+      ],
+      "returncode": 0,
+      "stdout": "23492, C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\TextInputHost.exe, [N/A]\n14680, C:\\Windows\\explorer.exe, [N/A]\n14268, C:\\Program Files\\WindowsApps\\Microsoft.WindowsTerminal_1.25.3131.0_x64__8wekyb3d8bbwe\\WindowsTerminal.exe, [N/A]\n19352, C:\\Windows\\SystemApps\\ShellExperienceHost_cw5n1h2txyewy\\ShellExperienceHost.exe, [N/A]\n30160, C:\\Windows\\System32\\dwm.exe, [N/A]\n17440, C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\SearchHost.exe, [N/A]\n28688, C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\msedgewebview2.exe, [N/A]\n37412, C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\CEF\\NVIDIA Overlay.exe, [N/A]\n34356, C:\\Windows\\System32\\ShellHost.exe, [N/A]\n6572, C:\\Program Files\\WindowsApps\\SpotifyAB.SpotifyMusic_1.313.2972.0_x64__zpdnekdrzrea0\\SpotifyXboxGamebarWebView.exe, [N/A]\n37784, C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\msedgewebview2.exe, [N/A]\n17452, C:\\Windows\\SystemApps\\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\\StartMenuExperienceHost.exe, [N/A]\n31380, C:\\Windows\\explorer.exe, [N/A]\n14328, C:\\Windows\\explorer.exe, [N/A]\n11272, C:\\Program Files\\Softdeluxe\\Free Download Manager\\fdm.exe, [N/A]\n36532, C:\\Users\\dquan\\AppData\\Local\\Programs\\CurseForge Windows\\CurseForge.exe, [N/A]\n14004, C:\\Users\\dquan\\AppData\\Local\\Programs\\@codebufffreebuff-desktop\\Freebuff.exe, [N/A]\n46412, C:\\Program Files (x86)\\Steam\\bin\\cef\\cef.win64\\steamwebhelper.exe, [N/A]\n11780, C:\\Program Files (x86)\\Steam\\steam.exe, [N/A]\n7716, C:\\Windows\\SystemApps\\Microsoft.LockApp_cw5n1h2txyewy\\LockApp.exe, [N/A]\n52764, C:\\Program Files\\WindowsApps\\Claude_19.39161.4.0_x64__pzs8sxrjxfjjc\\app\\claude.exe, [N/A]\n31532, C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe, [N/A]\n14724, C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe, [N/A]\n57536, C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe, [N/A]",
+      "stderr": ""
+    }
+  },
+  "processes": {
+    "python_procs": [
+      {
+        "ProcessId": 31024,
+        "WorkingSetSize": 2039808,
+        "CommandLine": ".\\python_embeded\\python.exe  -s ComfyUI\\main.py --windows-standalone-build"
+      },
+      {
+        "ProcessId": 4640,
+        "WorkingSetSize": 638976,
+        "CommandLine": "C:\\Users\\dquan\\Projects\\Republic\\.venv\\Scripts\\python.exe -m http.server 8137 --bind 127.0.0.1"
+      },
+      {
+        "ProcessId": 24612,
+        "WorkingSetSize": 2109440,
+        "CommandLine": "\"C:\\Users\\dquan\\AppData\\Local\\Programs\\Python\\Python312\\python.exe\" -m http.server 8137 --bind 127.0.0.1"
+      },
+      {
+        "ProcessId": 61444,
+        "WorkingSetSize": 29122560,
+        "CommandLine": "C:\\Python315\\python.exe tools/portraits_ai/tech-art/preflight.py --out docs/tech-art/environment-preflight.json"
+      }
+    ]
+  },
+  "system_memory": {
+    "total_bytes": 16573059072,
+    "available_bytes": 4904509440,
+    "total_gib": 15.43,
+    "available_gib": 4.57
+  },
+  "disk": {
+    "workspace": {
+      "total_gib": 1863.0,
+      "free_gib": 914.0
+    },
+    "comfy_root": {
+      "total_gib": 1863.0,
+      "free_gib": 914.0
+    },
+    "home": {
+      "total_gib": 924.1,
+      "free_gib": 344.9
+    }
+  },
+  "models": {
+    "comfy_models": {
+      "checkpoints": [
+        {
+          "path": "D:/Documents/Republic/ComfyUI_windows_portable_nvidia/ComfyUI_windows_portable/ComfyUI/models/checkpoints/sd_xl_base_1.0.safetensors",
+          "bytes": 6938078334
+        }
+      ],
+      "diffusion_models": [
+        {
+          "path": "D:/Documents/Republic/ComfyUI_windows_portable_nvidia/ComfyUI_windows_portable/ComfyUI/models/diffusion_models/flux-2-klein-4b.safetensors",
+          "bytes": 7751105712
+        },
+        {
+          "path": "D:/Documents/Republic/ComfyUI_windows_portable_nvidia/ComfyUI_windows_portable/ComfyUI/models/diffusion_models/flux-2-klein-base-4b.safetensors",
+          "bytes": 7751105712
+        }
+      ],
+      "text_encoders": [
+        {
+          "path": "D:/Documents/Republic/ComfyUI_windows_portable_nvidia/ComfyUI_windows_portable/ComfyUI/models/text_encoders/qwen_3_4b.safetensors",
+          "bytes": 8044982048
+        },
+        {
+          "path": "D:/Documents/Republic/ComfyUI_windows_portable_nvidia/ComfyUI_windows_portable/ComfyUI/models/text_encoders/qwen_3_4b_fp4_flux2.safetensors",
+          "bytes": 3848213998
+        }
+      ],
+      "vae": [
+        {
+          "path": "D:/Documents/Republic/ComfyUI_windows_portable_nvidia/ComfyUI_windows_portable/ComfyUI/models/vae/flux2-vae.safetensors",
+          "bytes": 336211292
+        }
+      ],
+      "ipadapter": [
+        {
+          "path": "D:/Documents/Republic/ComfyUI_windows_portable_nvidia/ComfyUI_windows_portable/ComfyUI/models/ipadapter/ip-adapter_sdxl_vit-h.safetensors",
+          "bytes": 847517512
+        }
+      ]
+    },
+    "hf_sd15_unet": [
+      {
+        "path": "C:/Users/dquan/.cache/huggingface/hub/models--stable-diffusion-v1-5--stable-diffusion-v1-5/snapshots/451f4fe16113bff5a5d2269ed5ad43b0592e9a14/unet/diffusion_pytorch_model.safetensors",
+        "resolved_exists": true,
+        "bytes": 3438167540
+      }
+    ],
+    "hf_lcm_lora": [
+      {
+        "path": "C:/Users/dquan/.cache/huggingface/hub/models--latent-consistency--lcm-lora-sdv1-5/snapshots/cf2fced511dbe7e26c8d1d397e728fbab875db4b/pytorch_lora_weights.safetensors",
+        "resolved_exists": true,
+        "bytes": 134621556
+      }
+    ],
+    "notes": [
+      "Existing local files were listed read-only; no weights downloaded, installed or loaded.",
+      "License/provenance is recorded from docs/research/portrait-ai.md and technology-advancement-1219.md; model card licenses must be verified before release.",
+      "No cloud endpoint, paid API or billing was used."
+    ]
+  },
+  "inference_possible_now": false,
+  "benchmark_measurements": null,
+  "blockers": [
+    {
+      "code": "comfy_endpoint_unreachable",
+      "detail": "No local ComfyUI HTTP endpoint answered /system_stats, /queue or /object_info; port 8188 refused TCP connections. Existing stale PID 31024 command line is ComfyUI main.py --windows-standalone-build (started 2026-12-13, tiny working set); process was not killed or restarted by this read-only preflight."
+    },
+    {
+      "code": "baseline_runtime_unavailable",
+      "detail": "SD1.5 UNET (3.3G) and LCM-LoRA (129M) weights exist in the HF cache, but diffusers is not installed in system Python or the embedded ComfyUI Python; no installation/download is allowed. The dead local ComfyUI endpoint cannot serve the baseline either."
+    },
+    {
+      "code": "flux2_klein_4b_vram_incompatible_unverified",
+      "detail": "FLUX.2 klein 4B weights (7.3G), base weights (7.3G), text encoders (3.6G/7.5G) and VAE exist, but existing research records ~13GB VRAM requirement while this laptop has 8.15GB total VRAM (only ~5.8GB free); system RAM is ~15.4GB total. No inference was attempted to avoid OOM/lockup; compatibility/quantized offload is unverified and no new model/download/install is allowed."
+    },
+    {
+      "code": "z_image_turbo_not_present",
+      "detail": "Z-Image-Turbo weights are not present locally; not downloaded, not benchmarked."
+    }
+  ],
+  "next_steps": [
+    "Run queue_plan.py and validate_panel.py offline against existing clean source samples (already done in this evidence set).",
+    "If the owner wants an actual benchmark, restore/start a local ComfyUI endpoint and confirm a free/adequate model baseline or approve a compatible local setup; no download/install/spend was performed here.",
+    "Do not mark any generated or existing candidate art accepted without named human review."
+  ]
+}

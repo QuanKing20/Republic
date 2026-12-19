@@ -1,0 +1,179 @@
+{
+  "schema": "republic-tech-art-receipts/1",
+  "generated_utc": "2026-12-19T19:57:01Z",
+  "assignment": {
+    "issue": 65,
+    "comment": 7871695659,
+    "branch": "freebuff/tech-art-factory-1219",
+    "base_head": "2f91efb16024f9f498b66dee074de2499410af63",
+    "base_pr": 380,
+    "recovery_note": "No prior freebuff/tech-art-factory-1219 branch, docs/tech-art/** or tools/portraits_ai/tech-art/** work was found locally or on GitHub when recovered. CH84 #379 was already green at d27f69a67a3326e8f6946fa597ed15c4b2eb8db1; assignment was started from the exact #380 head."
+  },
+  "summary": {
+    "inventory": {
+      "identities": 300,
+      "stage_files": 1500,
+      "decoded_ok": 1500,
+      "decode_failures": 0,
+      "duplicate_payload_groups": 0,
+      "flagged_stages": 548,
+      "crop_records": 104,
+      "provisional_library_entries": 100,
+      "provisional_library_images": 500,
+      "approved_identities": 0,
+      "approved_images": 0,
+      "extra_local_batches": 1
+    },
+    "preflight": {
+      "endpoint_reachable": false,
+      "inference_possible_now": false,
+      "gpu": "0, NVIDIA GeForce RTX 5070 Laptop GPU, 8151 MiB, 5822 MiB, 2070 MiB, 617.42, 63, 5 %",
+      "memory_gib": [
+        15.43,
+        4.57
+      ],
+      "blocker_codes": [
+        "comfy_endpoint_unreachable",
+        "baseline_runtime_unavailable",
+        "flux2_klein_4b_vram_incompatible_unverified",
+        "z_image_turbo_not_present"
+      ]
+    },
+    "queue": {
+      "identities": 12,
+      "stages_per_identity": 5,
+      "jobs_per_arm": 60,
+      "arms": [
+        {
+          "name": "sd15_lcm_baseline",
+          "availability": "blocked_without_installation_or_endpoint"
+        },
+        {
+          "name": "flux2_klein_4b",
+          "availability": "incompatible_unverified_8gb_vram"
+        },
+        {
+          "name": "z_image_turbo",
+          "availability": "not_downloaded_not_attempted"
+        }
+      ],
+      "coverage_forecast": {
+        "current_provisional_identities": 100,
+        "new_plan_identities": 12,
+        "max_library_identities_if_all_accepted": 112,
+        "max_extra_distinct_npcs_per_career": 12,
+        "identity_increase_percent": 12.0,
+        "note": "Pilot only: at most +12 distinct NPC identities per career if every identity is accepted; cannot close 74 missing TX or 324 missing NH gap in the TECH-PILOT panel. Do not scale before human quality/style acceptance."
+      }
+    },
+    "validation_harness": {
+      "positive_ok": true,
+      "positive_identities": 12,
+      "positive_decoded_images": 60,
+      "negative_controls_detected": true,
+      "negative_control_names": [
+        "missing_stage",
+        "duplicate_payload",
+        "wrong_aspect_dimension",
+        "flagged_or_invalid_crop_asset",
+        "identity_swap"
+      ]
+    },
+    "style_review": {
+      "owner_approved_style_reference_present": false,
+      "review_status": "agent visual observation only; no owner or named human approval"
+    },
+    "human_approval": false,
+    "not_runtime_assets": true,
+    "no_production_merge": true,
+    "no_spending": true
+  },
+  "artifacts": [
+    {
+      "path": "tools/portraits_ai/tech-art/inventory_sources.py",
+      "bytes": 23325,
+      "sha256": "8f3e159ec44510029def01af28fcf90900ed34318e9ac23c03960b021c1e895b"
+    },
+    {
+      "path": "tools/portraits_ai/tech-art/make_receipts.py",
+      "bytes": 5671,
+      "sha256": "b068be129aa199aefef6abffce467776ffb1ebe32bc2d50878e9e88b76caca77"
+    },
+    {
+      "path": "tools/portraits_ai/tech-art/preflight.py",
+      "bytes": 12969,
+      "sha256": "85d9751c1781a69bb5b1ee990023c0191031cfb576ce25c71b9fdbf1bc8d1123"
+    },
+    {
+      "path": "tools/portraits_ai/tech-art/queue_plan.py",
+      "bytes": 14887,
+      "sha256": "67b04e5ae78520d2b0ebf6b96f17bd9dff501517dbe118d0100f130646ac4207"
+    },
+    {
+      "path": "tools/portraits_ai/tech-art/README.md",
+      "bytes": 2906,
+      "sha256": "a37c7afffe5d4eef83296f0f0f32ecc68060e74b81b3fa21b62b7e0ffcb4f74c"
+    },
+    {
+      "path": "tools/portraits_ai/tech-art/style_review.py",
+      "bytes": 4387,
+      "sha256": "ccbe7e25167877726a97e44adfdb45978be5e54b6924d969975e19f31fed609a"
+    },
+    {
+      "path": "tools/portraits_ai/tech-art/validate_panel.py",
+      "bytes": 14895,
+      "sha256": "610c08067e22d5504e702c8a9eeb4b3b488680631969bed3e29a9a4f47cad432"
+    },
+    {
+      "path": "docs/tech-art/environment-preflight.json",
+      "bytes": 10812,
+      "sha256": "c3ad7aeeb097ece740ae9cf4276c8dee427d8c468a404c0ef8aaa372e7cc69fa"
+    },
+    {
+      "path": "docs/tech-art/inventory.json",
+      "bytes": 1710800,
+      "sha256": "08bba62350787982791aece3139a51c66c98f7a2871c502ddd893ba453064f34"
+    },
+    {
+      "path": "docs/tech-art/queue-plan.json",
+      "bytes": 89938,
+      "sha256": "95ae93f06addc69659cd3d40d3873708bc7be37f9563204ddaa39e55f649a4d2"
+    },
+    {
+      "path": "docs/tech-art/README.md",
+      "bytes": 11868,
+      "sha256": "0169db8be45ece5c4949a610bb139966361648e42ecc92fd13fefc82007cfadc"
+    },
+    {
+      "path": "docs/tech-art/style-reference-review.json",
+      "bytes": 3796,
+      "sha256": "16502eb14c198890c0cf2661e11988942eadb85e83996e0671a64f396157692b"
+    },
+    {
+      "path": "docs/tech-art/style-references/batch-01-cast-01.jpg",
+      "bytes": 234705,
+      "sha256": "dbc1569599da83720be284d20011b65824f3fbd1e658d77e64d681b5ba21ba6b"
+    },
+    {
+      "path": "docs/tech-art/style-references/batch-09-cast-01.jpg",
+      "bytes": 210163,
+      "sha256": "a4ec6229a39f6a61b09f363d61d013ce4fe5839f7e3e76d5b47508a83a9f2431"
+    },
+    {
+      "path": "docs/tech-art/style-references/new-cast-1.jpg",
+      "bytes": 108620,
+      "sha256": "cd79cf8c5b14ea77e75b106aa315b51f314d739ca211543e9aff2b73186067c3"
+    },
+    {
+      "path": "docs/tech-art/style-references/style-swatch.jpg",
+      "bytes": 12736,
+      "sha256": "f3b11f4f1beb4f742561756538e3b973faa70717aa8a136f7e9108ca6522c65a"
+    },
+    {
+      "path": "docs/tech-art/validation-harness.json",
+      "bytes": 4827,
+      "sha256": "54b6d99fdc5dbab2d455e00c3f01738ff877ebd6e225cc78fd54a4f124bd6234"
+    }
+  ],
+  "self_excluded": "docs/tech-art/receipts.json"
+}
