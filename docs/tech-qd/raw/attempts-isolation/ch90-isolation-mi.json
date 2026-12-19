@@ -1,0 +1,3821 @@
+{
+  "schema": "republic-tech-qd-ch90-isolation/1",
+  "mission": "TECH-QD",
+  "artifact": {
+    "path": "C:/Users/dquan/AppData/Local/Temp/ch81-art/run/Republic-CH76-Qualified-Combined-1219/Game/index.html",
+    "indexSha256": "d4ddbc53f37f11ef0afe5c4c3b976aeda0be20bf9c6292f65ece4d39433ccb69",
+    "selection": "qualified #368 package used by CH90; CH91 #378 not locally available"
+  },
+  "setup": "actual character wizard clicks and typing only",
+  "actions": [
+    "new career",
+    "wizard portrait",
+    "wizard continue",
+    "wizard continue",
+    "wizard pa=R",
+    "wizard continue",
+    "wizard bg=teacher",
+    "wizard continue",
+    "wizard start=office",
+    "wizard se=safe",
+    "wizard continue",
+    "wizard continue",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "election night skip",
+    "election night continue",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "election night skip",
+    "election night continue",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "election night skip",
+    "election night continue",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "election night skip",
+    "election night continue",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "election night skip",
+    "election night continue",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "election night skip",
+    "election night continue",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "election night skip",
+    "election night continue",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "advance quarter",
+    "election night skip",
+    "election night continue",
+    "advance quarter"
+  ],
+  "snapshots": [
+    {
+      "label": "q0-start",
+      "q": 0,
+      "year": 2027,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2028,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 0,
+        "why": "State Senate seats in Michigan are not on the ballot in 2028; the next election is 2030."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "40",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": false,
+      "seatUpMe": false,
+      "camp": null,
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q0",
+      "q": 0,
+      "year": 2027,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2028,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 0,
+        "why": "State Senate seats in Michigan are not on the ballot in 2028; the next election is 2030."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "40",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": false,
+      "seatUpMe": false,
+      "camp": null,
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q1",
+      "q": 1,
+      "year": 2027,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2028,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 0,
+        "why": "State Senate seats in Michigan are not on the ballot in 2028; the next election is 2030."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "40",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": false,
+      "seatUpMe": false,
+      "camp": {
+        "k": "seat",
+        "yr": 2028,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q2",
+      "q": 2,
+      "year": 2027,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2028,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 0,
+        "why": "State Senate seats in Michigan are not on the ballot in 2028; the next election is 2030."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "40",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": false,
+      "seatUpMe": false,
+      "camp": {
+        "k": "seat",
+        "yr": 2028,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q3",
+      "q": 3,
+      "year": 2027,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2028,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 0,
+        "why": "State Senate seats in Michigan are not on the ballot in 2028; the next election is 2030."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "40",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": false,
+      "seatUpMe": false,
+      "camp": {
+        "k": "seat",
+        "yr": 2028,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q4",
+      "q": 4,
+      "year": 2028,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2028,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 0,
+        "why": "State Senate seats in Michigan are not on the ballot in 2028; the next election is 2030."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "41",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": false,
+      "seatUpMe": false,
+      "camp": {
+        "k": "seat",
+        "yr": 2028,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q5",
+      "q": 5,
+      "year": 2028,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2028,
+      "filingOpen": false,
+      "availSS": {
+        "ok": 0,
+        "why": "State Senate seats in Michigan are not on the ballot in 2028; the next election is 2030."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "41",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": false,
+      "seatUpMe": false,
+      "camp": {
+        "k": "seat",
+        "yr": 2028,
+        "ph": "gen",
+        "fl": 1,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q6",
+      "q": 6,
+      "year": 2028,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2028,
+      "filingOpen": false,
+      "availSS": {
+        "ok": 0,
+        "why": "State Senate seats in Michigan are not on the ballot in 2028; the next election is 2030."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "41",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": false,
+      "seatUpMe": false,
+      "camp": {
+        "k": "seat",
+        "yr": 2028,
+        "ph": "gen",
+        "fl": 1,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q7",
+      "q": 7,
+      "year": 2028,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2030,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 1,
+        "why": "Seats are on the ballot this year."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "41",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": true,
+      "seatUpMe": true,
+      "camp": {
+        "k": "seat",
+        "yr": 2030,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q8",
+      "q": 8,
+      "year": 2029,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2030,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 1,
+        "why": "Seats are on the ballot this year."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "42",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": true,
+      "seatUpMe": true,
+      "camp": {
+        "k": "seat",
+        "yr": 2030,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q9",
+      "q": 9,
+      "year": 2029,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2030,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 1,
+        "why": "Seats are on the ballot this year."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "42",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": true,
+      "seatUpMe": true,
+      "camp": {
+        "k": "seat",
+        "yr": 2030,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q10",
+      "q": 10,
+      "year": 2029,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2030,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 1,
+        "why": "Seats are on the ballot this year."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "42",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": true,
+      "seatUpMe": true,
+      "camp": {
+        "k": "seat",
+        "yr": 2030,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q11",
+      "q": 11,
+      "year": 2029,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2030,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 1,
+        "why": "Seats are on the ballot this year."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "42",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": true,
+      "seatUpMe": true,
+      "camp": {
+        "k": "seat",
+        "yr": 2030,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q12",
+      "q": 12,
+      "year": 2030,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2030,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 1,
+        "why": "Seats are on the ballot this year."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "43",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": true,
+      "seatUpMe": true,
+      "camp": {
+        "k": "seat",
+        "yr": 2030,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q13",
+      "q": 13,
+      "year": 2030,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2030,
+      "filingOpen": false,
+      "availSS": {
+        "ok": 1,
+        "why": "Seats are on the ballot this year."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "43",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": true,
+      "seatUpMe": true,
+      "camp": {
+        "k": "seat",
+        "yr": 2030,
+        "ph": "gen",
+        "fl": 1,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q14",
+      "q": 14,
+      "year": 2030,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2030,
+      "filingOpen": false,
+      "availSS": {
+        "ok": 1,
+        "why": "Seats are on the ballot this year."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "43",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": true,
+      "seatUpMe": true,
+      "camp": {
+        "k": "seat",
+        "yr": 2030,
+        "ph": "gen",
+        "fl": 1,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q15",
+      "q": 15,
+      "year": 2030,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2032,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 0,
+        "why": "State Senate seats in Michigan are not on the ballot in 2032; the next election is 2034."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "43",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": false,
+      "seatUpMe": false,
+      "camp": {
+        "k": "seat",
+        "yr": 2032,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q16",
+      "q": 16,
+      "year": 2031,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2032,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 0,
+        "why": "State Senate seats in Michigan are not on the ballot in 2032; the next election is 2034."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "44",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": false,
+      "seatUpMe": false,
+      "camp": {
+        "k": "seat",
+        "yr": 2032,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q17",
+      "q": 17,
+      "year": 2031,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2032,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 0,
+        "why": "State Senate seats in Michigan are not on the ballot in 2032; the next election is 2034."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "44",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": false,
+      "seatUpMe": false,
+      "camp": {
+        "k": "seat",
+        "yr": 2032,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q18",
+      "q": 18,
+      "year": 2031,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2032,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 0,
+        "why": "State Senate seats in Michigan are not on the ballot in 2032; the next election is 2034."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "44",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": false,
+      "seatUpMe": false,
+      "camp": {
+        "k": "seat",
+        "yr": 2032,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q19",
+      "q": 19,
+      "year": 2031,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2032,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 0,
+        "why": "State Senate seats in Michigan are not on the ballot in 2032; the next election is 2034."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "44",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": false,
+      "seatUpMe": false,
+      "camp": {
+        "k": "seat",
+        "yr": 2032,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q20",
+      "q": 20,
+      "year": 2032,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2032,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 0,
+        "why": "State Senate seats in Michigan are not on the ballot in 2032; the next election is 2034."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "45",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": false,
+      "seatUpMe": false,
+      "camp": {
+        "k": "seat",
+        "yr": 2032,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q21",
+      "q": 21,
+      "year": 2032,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2032,
+      "filingOpen": false,
+      "availSS": {
+        "ok": 0,
+        "why": "State Senate seats in Michigan are not on the ballot in 2032; the next election is 2034."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "45",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": false,
+      "seatUpMe": false,
+      "camp": {
+        "k": "seat",
+        "yr": 2032,
+        "ph": "gen",
+        "fl": 1,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q22",
+      "q": 22,
+      "year": 2032,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2032,
+      "filingOpen": false,
+      "availSS": {
+        "ok": 0,
+        "why": "State Senate seats in Michigan are not on the ballot in 2032; the next election is 2034."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "45",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": false,
+      "seatUpMe": false,
+      "camp": {
+        "k": "seat",
+        "yr": 2032,
+        "ph": "gen",
+        "fl": 1,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q23",
+      "q": 23,
+      "year": 2032,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2034,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 1,
+        "why": "Seats are on the ballot this year."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "45",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": true,
+      "seatUpMe": true,
+      "camp": {
+        "k": "seat",
+        "yr": 2034,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q24",
+      "q": 24,
+      "year": 2033,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2034,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 1,
+        "why": "Seats are on the ballot this year."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "46",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": true,
+      "seatUpMe": true,
+      "camp": {
+        "k": "seat",
+        "yr": 2034,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q25",
+      "q": 25,
+      "year": 2033,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2034,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 1,
+        "why": "Seats are on the ballot this year."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "46",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": true,
+      "seatUpMe": true,
+      "camp": {
+        "k": "seat",
+        "yr": 2034,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q26",
+      "q": 26,
+      "year": 2033,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2034,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 1,
+        "why": "Seats are on the ballot this year."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "46",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": true,
+      "seatUpMe": true,
+      "camp": {
+        "k": "seat",
+        "yr": 2034,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q27",
+      "q": 27,
+      "year": 2033,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2034,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 1,
+        "why": "Seats are on the ballot this year."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "46",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": true,
+      "seatUpMe": true,
+      "camp": {
+        "k": "seat",
+        "yr": 2034,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q28",
+      "q": 28,
+      "year": 2034,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2034,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 1,
+        "why": "Seats are on the ballot this year."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "47",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": true,
+      "seatUpMe": true,
+      "camp": {
+        "k": "seat",
+        "yr": 2034,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q29",
+      "q": 29,
+      "year": 2034,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2034,
+      "filingOpen": false,
+      "availSS": {
+        "ok": 1,
+        "why": "Seats are on the ballot this year."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "47",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": true,
+      "seatUpMe": true,
+      "camp": {
+        "k": "seat",
+        "yr": 2034,
+        "ph": "gen",
+        "fl": 1,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q30",
+      "q": 30,
+      "year": 2034,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2034,
+      "filingOpen": false,
+      "availSS": {
+        "ok": 1,
+        "why": "Seats are on the ballot this year."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "47",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": true,
+      "seatUpMe": true,
+      "camp": {
+        "k": "seat",
+        "yr": 2034,
+        "ph": "gen",
+        "fl": 1,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q31",
+      "q": 31,
+      "year": 2034,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2036,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 0,
+        "why": "State Senate seats in Michigan are not on the ballot in 2036; the next election is 2038."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "47",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": false,
+      "seatUpMe": false,
+      "camp": {
+        "k": "seat",
+        "yr": 2036,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q32",
+      "q": 32,
+      "year": 2035,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2036,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 0,
+        "why": "State Senate seats in Michigan are not on the ballot in 2036; the next election is 2038."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "48",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": false,
+      "seatUpMe": false,
+      "camp": {
+        "k": "seat",
+        "yr": 2036,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q33",
+      "q": 33,
+      "year": 2035,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2036,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 0,
+        "why": "State Senate seats in Michigan are not on the ballot in 2036; the next election is 2038."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "48",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": false,
+      "seatUpMe": false,
+      "camp": {
+        "k": "seat",
+        "yr": 2036,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q34",
+      "q": 34,
+      "year": 2035,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2036,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 0,
+        "why": "State Senate seats in Michigan are not on the ballot in 2036; the next election is 2038."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "48",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": false,
+      "seatUpMe": false,
+      "camp": {
+        "k": "seat",
+        "yr": 2036,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q35",
+      "q": 35,
+      "year": 2035,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2036,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 0,
+        "why": "State Senate seats in Michigan are not on the ballot in 2036; the next election is 2038."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "48",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": false,
+      "seatUpMe": false,
+      "camp": {
+        "k": "seat",
+        "yr": 2036,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q36",
+      "q": 36,
+      "year": 2036,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2036,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 0,
+        "why": "State Senate seats in Michigan are not on the ballot in 2036; the next election is 2038."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "49",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": false,
+      "seatUpMe": false,
+      "camp": {
+        "k": "seat",
+        "yr": 2036,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q37",
+      "q": 37,
+      "year": 2036,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2036,
+      "filingOpen": false,
+      "availSS": {
+        "ok": 0,
+        "why": "State Senate seats in Michigan are not on the ballot in 2036; the next election is 2038."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "49",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": false,
+      "seatUpMe": false,
+      "camp": {
+        "k": "seat",
+        "yr": 2036,
+        "ph": "gen",
+        "fl": 1,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q38",
+      "q": 38,
+      "year": 2036,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2036,
+      "filingOpen": false,
+      "availSS": {
+        "ok": 0,
+        "why": "State Senate seats in Michigan are not on the ballot in 2036; the next election is 2038."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "49",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": false,
+      "seatUpMe": false,
+      "camp": {
+        "k": "seat",
+        "yr": 2036,
+        "ph": "gen",
+        "fl": 1,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q39",
+      "q": 39,
+      "year": 2036,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2038,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 1,
+        "why": "Seats are on the ballot this year."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "49",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": true,
+      "seatUpMe": true,
+      "camp": {
+        "k": "seat",
+        "yr": 2038,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q40",
+      "q": 40,
+      "year": 2037,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2038,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 1,
+        "why": "Seats are on the ballot this year."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "50",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": true,
+      "seatUpMe": true,
+      "camp": {
+        "k": "seat",
+        "yr": 2038,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q41",
+      "q": 41,
+      "year": 2037,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2038,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 1,
+        "why": "Seats are on the ballot this year."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "50",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": true,
+      "seatUpMe": true,
+      "camp": {
+        "k": "seat",
+        "yr": 2038,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q42",
+      "q": 42,
+      "year": 2037,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2038,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 1,
+        "why": "Seats are on the ballot this year."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "50",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": true,
+      "seatUpMe": true,
+      "camp": {
+        "k": "seat",
+        "yr": 2038,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q43",
+      "q": 43,
+      "year": 2037,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2038,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 1,
+        "why": "Seats are on the ballot this year."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "50",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": true,
+      "seatUpMe": true,
+      "camp": {
+        "k": "seat",
+        "yr": 2038,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q44",
+      "q": 44,
+      "year": 2038,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2038,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 1,
+        "why": "Seats are on the ballot this year."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "51",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": true,
+      "seatUpMe": true,
+      "camp": {
+        "k": "seat",
+        "yr": 2038,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q45",
+      "q": 45,
+      "year": 2038,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2038,
+      "filingOpen": false,
+      "availSS": {
+        "ok": 1,
+        "why": "Seats are on the ballot this year."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "51",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": true,
+      "seatUpMe": true,
+      "camp": {
+        "k": "seat",
+        "yr": 2038,
+        "ph": "gen",
+        "fl": 1,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q46",
+      "q": 46,
+      "year": 2038,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2038,
+      "filingOpen": false,
+      "availSS": {
+        "ok": 1,
+        "why": "Seats are on the ballot this year."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "51",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": true,
+      "seatUpMe": true,
+      "camp": {
+        "k": "seat",
+        "yr": 2038,
+        "ph": "gen",
+        "fl": 1,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q47",
+      "q": 47,
+      "year": 2038,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2040,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 0,
+        "why": "State Senate seats in Michigan are not on the ballot in 2040; the next election is 2042."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "51",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": false,
+      "seatUpMe": false,
+      "camp": {
+        "k": "seat",
+        "yr": 2040,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q48",
+      "q": 48,
+      "year": 2039,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2040,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 0,
+        "why": "State Senate seats in Michigan are not on the ballot in 2040; the next election is 2042."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "52",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": false,
+      "seatUpMe": false,
+      "camp": {
+        "k": "seat",
+        "yr": 2040,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q49",
+      "q": 49,
+      "year": 2039,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2040,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 0,
+        "why": "State Senate seats in Michigan are not on the ballot in 2040; the next election is 2042."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "52",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": false,
+      "seatUpMe": false,
+      "camp": {
+        "k": "seat",
+        "yr": 2040,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q50",
+      "q": 50,
+      "year": 2039,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2040,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 0,
+        "why": "State Senate seats in Michigan are not on the ballot in 2040; the next election is 2042."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "52",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": false,
+      "seatUpMe": false,
+      "camp": {
+        "k": "seat",
+        "yr": 2040,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q51",
+      "q": 51,
+      "year": 2039,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2040,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 0,
+        "why": "State Senate seats in Michigan are not on the ballot in 2040; the next election is 2042."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "52",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": false,
+      "seatUpMe": false,
+      "camp": {
+        "k": "seat",
+        "yr": 2040,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q52",
+      "q": 52,
+      "year": 2040,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2040,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 0,
+        "why": "State Senate seats in Michigan are not on the ballot in 2040; the next election is 2042."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "53",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": false,
+      "seatUpMe": false,
+      "camp": {
+        "k": "seat",
+        "yr": 2040,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q53",
+      "q": 53,
+      "year": 2040,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2040,
+      "filingOpen": false,
+      "availSS": {
+        "ok": 0,
+        "why": "State Senate seats in Michigan are not on the ballot in 2040; the next election is 2042."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "53",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": false,
+      "seatUpMe": false,
+      "camp": {
+        "k": "seat",
+        "yr": 2040,
+        "ph": "gen",
+        "fl": 1,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q54",
+      "q": 54,
+      "year": 2040,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2040,
+      "filingOpen": false,
+      "availSS": {
+        "ok": 0,
+        "why": "State Senate seats in Michigan are not on the ballot in 2040; the next election is 2042."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "53",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": false,
+      "seatUpMe": false,
+      "camp": {
+        "k": "seat",
+        "yr": 2040,
+        "ph": "gen",
+        "fl": 1,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q55",
+      "q": 55,
+      "year": 2040,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2042,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 1,
+        "why": "Seats are on the ballot this year."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "53",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": true,
+      "seatUpMe": true,
+      "camp": {
+        "k": "seat",
+        "yr": 2042,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q56",
+      "q": 56,
+      "year": 2041,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2042,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 1,
+        "why": "Seats are on the ballot this year."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "54",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": true,
+      "seatUpMe": true,
+      "camp": {
+        "k": "seat",
+        "yr": 2042,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q57",
+      "q": 57,
+      "year": 2041,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2042,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 1,
+        "why": "Seats are on the ballot this year."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "54",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": true,
+      "seatUpMe": true,
+      "camp": {
+        "k": "seat",
+        "yr": 2042,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q58",
+      "q": 58,
+      "year": 2041,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2042,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 1,
+        "why": "Seats are on the ballot this year."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "54",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": true,
+      "seatUpMe": true,
+      "camp": {
+        "k": "seat",
+        "yr": 2042,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q59",
+      "q": 59,
+      "year": 2041,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2042,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 1,
+        "why": "Seats are on the ballot this year."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "54",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": true,
+      "seatUpMe": true,
+      "camp": {
+        "k": "seat",
+        "yr": 2042,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q60",
+      "q": 60,
+      "year": 2042,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2042,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 1,
+        "why": "Seats are on the ballot this year."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "55",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": true,
+      "seatUpMe": true,
+      "camp": {
+        "k": "seat",
+        "yr": 2042,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q61",
+      "q": 61,
+      "year": 2042,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2042,
+      "filingOpen": false,
+      "availSS": {
+        "ok": 1,
+        "why": "Seats are on the ballot this year."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "55",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": true,
+      "seatUpMe": true,
+      "camp": {
+        "k": "seat",
+        "yr": 2042,
+        "ph": "gen",
+        "fl": 1,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q62",
+      "q": 62,
+      "year": 2042,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2042,
+      "filingOpen": false,
+      "availSS": {
+        "ok": 1,
+        "why": "Seats are on the ballot this year."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "55",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": true,
+      "seatUpMe": true,
+      "camp": {
+        "k": "seat",
+        "yr": 2042,
+        "ph": "gen",
+        "fl": 1,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    },
+    {
+      "label": "scan-q63",
+      "q": 63,
+      "year": 2042,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2044,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 0,
+        "why": "State Senate seats in Michigan are not on the ballot in 2044; the next election is 2046."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "55",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": false,
+      "seatUpMe": false,
+      "camp": {
+        "k": "seat",
+        "yr": 2044,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    }
+  ],
+  "result": {
+    "status": "no-trigger-quarter",
+    "snapshot": {
+      "label": "target-quarter",
+      "q": 64,
+      "year": 2043,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2044,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 0,
+        "why": "State Senate seats in Michigan are not on the ballot in 2044; the next election is 2046."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "56",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": false,
+      "seatUpMe": false,
+      "camp": {
+        "k": "seat",
+        "yr": 2044,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": [],
+  "trigger": {
+    "q": 64,
+    "year": 2043,
+    "nextY": 2044,
+    "availSS": {
+      "ok": 0,
+      "why": "State Senate seats in Michigan are not on the ballot in 2044; the next election is 2046."
+    },
+    "legalBefore": {
+      "ok": false,
+      "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+      "items": [
+        {
+          "t": "Minimum age",
+          "have": "56",
+          "need": "25",
+          "ok": true
+        },
+        {
+          "t": "Resident of Michigan",
+          "have": "met",
+          "need": "",
+          "ok": true,
+          "note": "Your character is a lifelong resident of Michigan."
+        },
+        {
+          "t": "Candidate petition signatures",
+          "have": "0 signatures",
+          "need": "150 signatures",
+          "ok": false,
+          "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+        }
+      ],
+      "sig": 1
+    },
+    "seatUpDist": false,
+    "seatUpMe": false,
+    "before": {
+      "label": "target-quarter",
+      "q": 64,
+      "year": 2043,
+      "run": "seat",
+      "off": 0,
+      "office": "State Representative",
+      "nextY": 2044,
+      "filingOpen": true,
+      "availSS": {
+        "ok": 0,
+        "why": "State Senate seats in Michigan are not on the ballot in 2044; the next election is 2046."
+      },
+      "legalSS": {
+        "ok": false,
+        "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "56",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Michigan",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Michigan."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "0 signatures",
+            "need": "150 signatures",
+            "ok": false,
+            "note": "A first-time candidate for this office in Michigan qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+          }
+        ],
+        "sig": 1
+      },
+      "cap": 4,
+      "seatUpDist": false,
+      "seatUpMe": false,
+      "camp": {
+        "k": "seat",
+        "yr": 2044,
+        "ph": "prim",
+        "fl": 0,
+        "inRace": true,
+        "myInRace": true
+      },
+      "registered": false,
+      "mismatch": false,
+      "seatLegal": true
+    }
+  },
+  "finishedAt": "2026-12-19T17:56:45.268Z"
+}

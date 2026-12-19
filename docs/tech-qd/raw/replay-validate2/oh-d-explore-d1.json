@@ -1,0 +1,344 @@
+{
+  "schema": "republic-tech-qd-run/1",
+  "mission": "TECH-QD",
+  "dispatch": "TECH-1219-v1",
+  "case": {
+    "id": "oh-d-explore-d1",
+    "panel": "discovery",
+    "arm": "exploration",
+    "seed": 7351,
+    "state": "OH",
+    "party": "D",
+    "start": "office",
+    "district": "safe",
+    "age": 40,
+    "background": "teacher",
+    "priorities": [
+      "edu",
+      "hlt"
+    ],
+    "quarter_budget": 12,
+    "route": [
+      "ss",
+      "gov",
+      "uss",
+      "pres"
+    ]
+  },
+  "arm": "exploration",
+  "frozenPanelSha256": "cff3cfd5caf72098962a021662febfe1c5239a6b9587ce783224e648c29f91dc",
+  "artifact": {
+    "path": "C:/Users/dquan/AppData/Local/Temp/ch81-art/run/Republic-CH76-Qualified-Combined-1219/Game/index.html",
+    "indexSha256": "d4ddbc53f37f11ef0afe5c4c3b976aeda0be20bf9c6292f65ece4d39433ccb69",
+    "pr": 368,
+    "fallbackLabeled": true
+  },
+  "setup": "actual character wizard clicks and typing only",
+  "startedAt": "2026-12-19T18:14:19.586Z",
+  "finishedAt": "2026-12-19T18:14:23.665Z",
+  "moves": [
+    {
+      "q": 0,
+      "kind": "nav:Office",
+      "sel": ".rail nav button:has-text(\"Office\")"
+    },
+    {
+      "q": 0,
+      "kind": "nav:Office",
+      "sel": ".rail nav button:has-text(\"Office\")"
+    },
+    {
+      "q": 0,
+      "kind": "nav:Office",
+      "sel": ".rail nav button:has-text(\"Office\")"
+    },
+    {
+      "q": 0,
+      "kind": "nav:Office",
+      "sel": ".rail nav button:has-text(\"Office\")"
+    },
+    {
+      "q": 0,
+      "kind": "nav:Office",
+      "sel": ".rail nav button:has-text(\"Office\")"
+    },
+    {
+      "q": 0,
+      "kind": "advance",
+      "sel": "button[onclick=\"nq(1)\"]"
+    },
+    {
+      "q": 1,
+      "kind": "nav:Office",
+      "sel": ".rail nav button:has-text(\"Office\")"
+    },
+    {
+      "q": 1,
+      "kind": "inbox:ask:yes",
+      "sel": "button[onclick=\"inboxAct(1,'yes')\"]",
+      "itemKind": "ask",
+      "title": "Dwight Ibarra asks you to back “Family Support Act”",
+      "oid": "yes",
+      "label": "Promise your vote"
+    },
+    {
+      "q": 1,
+      "kind": "inbox:grp:pledge",
+      "sel": "button[onclick=\"inboxAct(3,'pledge')\"]",
+      "itemKind": "grp",
+      "title": "The Taxpayers Association’s position on “Family Support Act”",
+      "oid": "pledge",
+      "label": "Pledge to oppose it"
+    },
+    {
+      "q": 1,
+      "kind": "nav:Stories",
+      "sel": ".rail nav button:has-text(\"Stories\")"
+    },
+    {
+      "q": 1,
+      "kind": "story:choice",
+      "sel": "sxDo(1,'meet')",
+      "label": "Talk to Avery Delgado off the record1 SLOT"
+    }
+  ],
+  "decisions": [
+    {
+      "q": 1,
+      "kind": "advance"
+    },
+    {
+      "q": 1,
+      "kind": "ask",
+      "oid": "yes",
+      "title": "Dwight Ibarra asks you to back “Family Support Act”",
+      "choice": "Promise your vote"
+    },
+    {
+      "q": 1,
+      "kind": "grp",
+      "oid": "pledge",
+      "title": "The Taxpayers Association’s position on “Family Support Act”",
+      "choice": "Pledge to oppose it"
+    },
+    {
+      "q": 1,
+      "kind": "story",
+      "actionId": "",
+      "choice": "Talk to Avery Delgado off the record1 SLOT"
+    }
+  ],
+  "prefixMoves": [
+    {
+      "n": 1,
+      "q": 0,
+      "kind": "nav:Office",
+      "sel": ".rail nav button:has-text(\"Office\")"
+    },
+    {
+      "n": 2,
+      "q": 0,
+      "kind": "nav:Office",
+      "sel": ".rail nav button:has-text(\"Office\")"
+    },
+    {
+      "n": 3,
+      "q": 0,
+      "kind": "nav:Office",
+      "sel": ".rail nav button:has-text(\"Office\")"
+    },
+    {
+      "n": 4,
+      "q": 0,
+      "kind": "nav:Office",
+      "sel": ".rail nav button:has-text(\"Office\")"
+    },
+    {
+      "n": 5,
+      "q": 0,
+      "kind": "nav:Office",
+      "sel": ".rail nav button:has-text(\"Office\")"
+    },
+    {
+      "n": 6,
+      "q": 0,
+      "kind": "advance",
+      "sel": "button[onclick=\"nq(1)\"]"
+    },
+    {
+      "n": 7,
+      "q": 1,
+      "kind": "nav:Office",
+      "sel": ".rail nav button:has-text(\"Office\")"
+    },
+    {
+      "n": 8,
+      "q": 1,
+      "kind": "inbox:ask:yes",
+      "sel": "button[onclick=\"inboxAct(1,'yes')\"]",
+      "itemKind": "ask",
+      "title": "Dwight Ibarra asks you to back “Family Support Act”",
+      "oid": "yes",
+      "label": "Promise your vote"
+    }
+  ],
+  "stateCells": [
+    "state|office=0:State Representative|camp=none|intent=aligned",
+    "state|office=0:State Representative|camp=seat/prim/in|intent=aligned"
+  ],
+  "actionCells": [
+    "act|nav:Office|office=0:State Representative|camp=none",
+    "act|advance|office=0:State Representative|camp=seat/prim/in",
+    "act|nav:Office|office=0:State Representative|camp=seat/prim/in",
+    "act|inbox:ask:yes|office=0:State Representative|camp=seat/prim/in",
+    "act|inbox:grp:pledge|office=0:State Representative|camp=seat/prim/in",
+    "act|nav:Stories|office=0:State Representative|camp=seat/prim/in",
+    "act|story:choice|office=0:State Representative|camp=seat/prim/in"
+  ],
+  "eventCells": [],
+  "cells": [
+    "state|office=0:State Representative|camp=none|intent=aligned",
+    "state|office=0:State Representative|camp=seat/prim/in|intent=aligned",
+    "act|nav:Office|office=0:State Representative|camp=none",
+    "act|advance|office=0:State Representative|camp=seat/prim/in",
+    "act|nav:Office|office=0:State Representative|camp=seat/prim/in",
+    "act|inbox:ask:yes|office=0:State Representative|camp=seat/prim/in",
+    "act|inbox:grp:pledge|office=0:State Representative|camp=seat/prim/in",
+    "act|nav:Stories|office=0:State Representative|camp=seat/prim/in",
+    "act|story:choice|office=0:State Representative|camp=seat/prim/in"
+  ],
+  "cellsPending": [
+    {
+      "key": "state|office=0:State Representative|camp=none|intent=aligned",
+      "move": 0
+    },
+    {
+      "key": "act|nav:Office|office=0:State Representative|camp=none",
+      "move": 1
+    },
+    {
+      "key": "act|advance|office=0:State Representative|camp=seat/prim/in",
+      "move": 6
+    },
+    {
+      "key": "state|office=0:State Representative|camp=seat/prim/in|intent=aligned",
+      "move": 6
+    },
+    {
+      "key": "act|nav:Office|office=0:State Representative|camp=seat/prim/in",
+      "move": 7
+    },
+    {
+      "key": "act|inbox:ask:yes|office=0:State Representative|camp=seat/prim/in",
+      "move": 8
+    },
+    {
+      "key": "act|inbox:grp:pledge|office=0:State Representative|camp=seat/prim/in",
+      "move": 9
+    },
+    {
+      "key": "act|nav:Stories|office=0:State Representative|camp=seat/prim/in",
+      "move": 10
+    },
+    {
+      "key": "act|story:choice|office=0:State Representative|camp=seat/prim/in",
+      "move": 11
+    }
+  ],
+  "saveLoad": [],
+  "failures": [],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "elections": [],
+  "milestones": {
+    "wizardStart": {
+      "q": 0,
+      "seed": 7351
+    }
+  },
+  "replayPrefix": null,
+  "replay": {
+    "mode": "validate",
+    "nMoves": 8,
+    "expected": {
+      "state": {
+        "q": 1,
+        "off": 0,
+        "office": "State Representative",
+        "run": "seat",
+        "camp": {
+          "k": "seat",
+          "yr": 2028,
+          "ph": "prim",
+          "fl": 0,
+          "inRace": true,
+          "myInRace": true
+        },
+        "registered": false,
+        "mismatch": false,
+        "laws": 0,
+        "cash": 0
+      },
+      "cells": 9
+    },
+    "observed": {
+      "state": {
+        "q": 1,
+        "off": 0,
+        "office": "State Representative",
+        "run": "seat",
+        "camp": {
+          "k": "seat",
+          "yr": 2028,
+          "ph": "prim",
+          "fl": 0,
+          "inRace": true,
+          "myInRace": true
+        },
+        "registered": false,
+        "mismatch": false,
+        "laws": 0,
+        "cash": 0
+      },
+      "cells": 9
+    },
+    "sameState": true,
+    "sameCells": true,
+    "movesPrefix": [
+      "nav:Office@0",
+      "nav:Office@0",
+      "nav:Office@0",
+      "nav:Office@0",
+      "nav:Office@0",
+      "advance@0",
+      "nav:Office@1",
+      "inbox:ask:yes@1"
+    ],
+    "pass": true
+  },
+  "status": "replay-pass",
+  "final": null,
+  "browserMs": 4080,
+  "initial": {
+    "q": 0,
+    "state": "OH",
+    "party": "D",
+    "office": "State Representative",
+    "off": 0,
+    "seed": 7351
+  },
+  "_seen": {},
+  "_qInbox": [
+    0,
+    1
+  ],
+  "_qStory": [
+    0,
+    1
+  ],
+  "_shots": [
+    1
+  ],
+  "_usedOpt": {},
+  "_storyIdx": 0
+}
