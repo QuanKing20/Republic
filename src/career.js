@@ -42,7 +42,12 @@ const hqMoney=k=>"$"+Math.round(k*1000).toLocaleString("en-US");
 function hqPay(C){let sal=hqPayroll(C),dismissed=[];while(sal>G.cash+1e-9){const r=Object.keys(HQN).find(r=>HQ()[r]);if(!r)break;HQ()[r]=0;dismissed.push(HQN[r][0]);sal=hqPayroll(C)}G.cash=Math.max(0,G.cash-sal);if(dismissed.length){const t=`Campaign payroll: ${dismissed.join(", ")} ${dismissed.length==1?"left":"left"} because campaign funds could not cover salaries.`;C.log.unshift({q:G.n.q,t});msg=t}return sal}
 function campTick(){const me=G.me,yr=Y0(),q=G.n.q;me.nid=cl((me.nid||fame())+(fame()-(me.nid||fame()))*.12,3,98);if(G.off>=0)me.hi=Math.max(me.hi||0,{0:0,3:1,4:1,5:2,1:2,2:3}[G.off]||0);
  if(G.cash<0)G.cash=0;ensureCamp();const C=G.camp;if(!C)return;
- const ey=C.yr==yr,qy=q%4;if(ey&&qy>=1&&C.fl===0&&!C.dead)balDeadline(C);C.mv=moved(C);C.snap=snapTerms(C);C.hist.push([G.n.q,pollOf(C,C.k=="pres"?{st:G.home,dl:G.S[G.home].lean}:{}).sh]);if(C.hist.length>14)C.hist.shift();
+ const ey=C.yr==yr,qy=q%4;if(ey&&qy>=1&&C.fl===0&&!C.dead){
+  balDeadline(C);
+  // Failed filing ends this campaign before polling, primaries or payroll.
+  if(C.dead||G.camp!==C)return;
+ }
+ C.mv=moved(C);C.snap=snapTerms(C);C.hist.push([G.n.q,pollOf(C,C.k=="pres"?{st:G.home,dl:G.S[G.home].lean}:{}).sh]);if(C.hist.length>14)C.hist.shift();
  if(C.ph=="prim"&&ey&&qy==1)primResolve(C);
  if(C.ph=="gen"&&ey&&qy==2)debateRun(C);
  aiAct(C,ey?[.12,.2,.28,.4][qy]:.05);campEvents(C);
