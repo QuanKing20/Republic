@@ -1,0 +1,26 @@
+"use strict";
+const fs=require("fs"),path=require("path"),crypto=require("crypto"),{pathToFileURL}=require("url"),{chromium}=require("playwright");
+const [base,entry,data,out]=process.argv.slice(2),sha=b=>crypto.createHash("sha256").update(b).digest("hex"),req=(x,s)=>{if(!x)throw Error(s)},root=path.resolve(entry,"../.."),m=JSON.parse(fs.readFileSync(path.join(root,"TECH-CAL-MANIFEST.json"))),BLS=JSON.parse(fs.readFileSync(data)),rates=new Map(BLS.rows.map(x=>[x.state,x.rateDec2025]));
+req(m.base_archive_sha256==="f00cde7906c24d0929bd3f50ddd6188b319dd38fd6274fabab4e94842f57a4be"&&sha(fs.readFileSync(data))===m.dataset_sha256,"wrong pin");
+const br=path.resolve(base,"../.."),bm=JSON.parse(fs.readFileSync(path.join(br,"CH91-MANIFEST.json")));
+for(const [f,h] of Object.entries(m.files)){req(sha(fs.readFileSync(path.join(root,f)))===h,"wrong candidate "+f);if(f!=="Game/src/economy.js")req(sha(fs.readFileSync(path.join(br,f)))===h,"unexpected payload change "+f)}
+req(m.changed.length===1&&m.changed[0]==="Game/src/economy.js"&&sha(fs.readFileSync(path.join(br,m.changed[0])))===bm.files[m.changed[0]],"wrong base economy");
+const full="?pid75=1&ch80=1&ch79=on&ch76=on&ch70c=B&ch70h=A&ch67l=A&ch67s=B&ch59=on&ch59v=A&elx=1&ofx=1&ch89=1";
+const panel=[["OH",7],["TX",19]],results=[],errors=[];
+async function boot(b,file,on,st,seed){const ctx=await b.newContext({offline:true,viewport:{width:1440,height:900}});const p=await ctx.newPage();p.on("pageerror",e=>errors.push(String(e)));p.on("requestfailed",r=>errors.push(r.url()+": "+r.failure()?.errorText));await p.goto(pathToFileURL(path.resolve(file)).href+full+(on?"&techcal=1":""));await p.evaluate(({st,seed})=>{newGame({st,pt:"D",sd:seed,ix:-40,se:"comp",nm:"Calibration Pilot",start:"office",pri:["edu","hlt"]});G.intro=0;MN.on=0;PRO=null;tab="Office";render()},{st,seed});return {ctx,p}}
+const snapshot=p=>p.evaluate(()=>JSON.stringify([G,R]));
+async function inspect(p){return p.evaluate(()=>({q:G.n.q,national:G.n.u,states:Object.entries(G.S).map(([id,s])=>({id,name:sn(id),u:s.u,u0:s.ec.u0,pop:s.pop,rev:rev(s),spend:Object.values(s.sp).reduce((a,b)=>a+b,0),baseSpend:Object.values(s.b).reduce((a,b)=>a+b,0),reserve:s.res})),rng:R}))}
+async function quarter(p){const q=await p.evaluate(()=>G.n.q);await p.getByRole("button",{name:/Advance a quarter/}).click();await p.waitForFunction(q=>G.n.q===q+1,q)}
+(async()=>{const b=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_EXECUTABLE||"/tmp/chromium",args:["--no-sandbox"]});try{for(const [st,seed] of panel){const a=await boot(b,base,false,st,seed),d=await boot(b,entry,false,st,seed),c=await boot(b,entry,true,st,seed),r=await boot(b,entry,true,st,seed);try{
+ const p=[a.p,d.p,c.p,r.p],init=await Promise.all(p.map(inspect)),states=init[2].states;
+ req(states.length===50&&states.every(s=>s.u===rates.get(s.name)&&s.u0===s.u&&Number.isFinite(s.rev)&&s.rev>0&&s.spend===s.baseSpend&&s.reserve>=0),"initial reference or derived accounting mismatch");
+ const weighted=states.reduce((a,s)=>a+s.pop*s.u,0)/states.reduce((a,s)=>a+s.pop,0);req(Math.abs(weighted-init[2].national)<1e-10,"national aggregation mismatch");
+ const trace=[];for(let t=0;t<=4;t++){const ss=await Promise.all(p.map(snapshot)),v=await Promise.all(p.map(inspect));const valid=v.every(x=>x.states.length===50&&x.states.every(s=>Number.isFinite(s.u)&&s.u>=0&&s.u<=100&&Number.isFinite(s.rev)&&Number.isFinite(s.reserve)));trace.push({q:t,offEqual:ss[0]===ss[1],onReplayEqual:ss[2]===ss[3],sameRngAtStart:t===0?v[0].rng===v[2].rng:null,valid,offRange:[Math.min(...v[1].states.map(s=>s.u)),Math.max(...v[1].states.map(s=>s.u))],onRange:[Math.min(...v[2].states.map(s=>s.u)),Math.max(...v[2].states.map(s=>s.u))],nationalOff:v[1].national,nationalOn:v[2].national,hashes:ss.map(sha)});if(t<4)for(const page of p)await quarter(page)}
+ const [offSave,onSave]=await Promise.all([d.p,c.p].map(p=>p.evaluate(()=>saveText()))),offSnapshot=await snapshot(d.p),onSnapshot=await snapshot(c.p);
+ const crossOffIntoOn=await c.p.evaluate(t=>loadText(t),offSave)&&await snapshot(c.p)===offSnapshot;
+ const crossOnIntoOff=await d.p.evaluate(t=>loadText(t),onSave)&&await snapshot(d.p)===onSnapshot;
+ const pass=trace.every(x=>x.offEqual&&x.onReplayEqual&&x.valid)&&trace[0].sameRngAtStart&&crossOffIntoOn&&crossOnIntoOff;
+ results.push({st,seed,initialRatesMatched:50,weightedNational:weighted,initialStateExample:states.find(x=>x.id===st),trace,crossOffIntoOn,crossOnIntoOff,pass});console.log(st,seed,pass,JSON.stringify(trace.map(x=>[x.q,x.offRange,x.onRange])));
+ }finally{await Promise.all([a,d,c,r].map(x=>x.ctx.close()))}}}finally{await b.close()}
+ const result={schema:"republic.tech.calibration-pilot/1",base:m.base_archive_sha256,dataset:m.dataset_sha256,overlay:m.after_economy_sha256,panel,results,errors,pass:results.every(x=>x.pass)&&!errors.length,limits:"Fresh seed fixture and actual advance controls; only initial unemployment adjusted from historical data, not real 2027 projection. Cross-load uses actual loadText in disposable tabs, not archive UI test. No overall model calibration or performance claim."};fs.writeFileSync(out,JSON.stringify(result,null,2));console.log(result.pass,errors);if(!result.pass)process.exitCode=1;
+})().catch(e=>{console.error(e);process.exit(1)});
