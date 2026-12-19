@@ -27,13 +27,13 @@ const py = (() => {
 })();
 function checkOne(dir) {
   const recPath = path.join(ROOT, "docs", dir, "package.json");
-  if (!fs.existsSync(recPath)) fail("missing package receipt docs/" + dir + "/package.json");
+  if (!fs.existsSync(recPath)) throw new Error("missing package receipt docs/" + dir + "/package.json");
   const rec = JSON.parse(fs.readFileSync(recPath, "utf8"));
-  try { return verifyPackage(ROOT, rec.zip, rec.sha256, rec.bytes); }
-  catch (e) { fail(e.message); }
+  return verifyPackage(ROOT, rec.zip, rec.sha256, rec.bytes);
 }
 if (mode === "check") {
-  const a = checkOne("ch71"), b = checkOne("ch73");
+  let a, b;
+  try { a = checkOne("ch71"); b = checkOne("ch73"); } catch (e) { fail(e.message); }
   console.log("PACKAGE-GATE OK: CH71 " + a.bytes + " bytes " + a.sha256.slice(0, 12) + "; CH73 " + b.bytes + " bytes " + b.sha256.slice(0, 12));
   process.exit(0);
 }
@@ -49,5 +49,6 @@ run(process.execPath, ["tools/qa/ch73/build.js", "--force"]);
 let ch71ok = false; try { checkOne("ch71"); ch71ok = true; } catch (e) { ch71ok = false; }
 if (!ch71ok) run(py, ["tools/qa/ch71/package.py"]);
 run(py, ["tools/qa/ch73/package.py"]);
-const a = checkOne("ch71"), b = checkOne("ch73");
+let a, b;
+try { a = checkOne("ch71"); b = checkOne("ch73"); } catch (e) { fail(e.message); }
 console.log("PACKAGE-GATE PREPARED: CH71 " + a.bytes + " bytes " + a.sha256.slice(0, 12) + "; CH73 " + b.bytes + " bytes " + b.sha256.slice(0, 12));

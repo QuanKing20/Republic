@@ -60,6 +60,7 @@ test("general regression package gate: explicit exact-pin acquisition, genuine p
   assert.match(gate, /ensureAncestry\(ROOT\)/); assert.match(gate, /pin-preflight\.js", "--fetch"/); assert.match(gate, /tools\/qa\/ch73\/build\.js", "--force"/);
   assert.match(gate, /tools\/qa\/ch71\/package\.py/); assert.match(gate, /tools\/qa\/ch73\/package\.py/);
   assert.match(gate, /verifyPackage\(ROOT, rec\.zip, rec\.sha256, rec\.bytes\)/);
+  assert.doesNotMatch(gate, /try \{ checkOne\("ch71"\); ch71ok = true; \} catch \(e\) \{ ch71ok = false; \}[\s\S]{0,80}function checkOne[\s\S]{0,200}process\.exit/, "missing CH71 ZIP must be built, not exit before package.py");
   assert.match(gate, /PACKAGE-GATE OK/); assert.match(gate, /PACKAGE-GATE PREPARED/);
   assert.match(pre, /ch73baseCh71: "8a1966860a54d6123f6b14f7053307e36a4493be"/);
   assert.match(pre, /pins-blobs\.json/); assert.match(pre, /FETCH_TIMEOUT_MS = 90000/); assert.match(pre, /RETRIES = 2/);
