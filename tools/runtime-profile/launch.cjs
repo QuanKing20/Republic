@@ -75,7 +75,15 @@ function start(root,{baseLine=false,ui=true,worker=true,power="off",profileDir=_
    if(!p.startsWith("/")||p.includes("\\")||p.includes("\0")||p.split("/").some(x=>x==="."||x===".."||x.startsWith(".")))throw Error("Forbidden path");
    // A bookmark to the bare index must not silently disable the configured default.
    // Explicit qualified/rollback URLs remain supported for intentional QA.
-   if(p==="/"||(!baseLine&&p==="/index.html"&&!req.url.split("?")[1])){res.writeHead(302,{...security,Location:url});res.end();return}
+   if(p==="/"||p==="/index.html"){
+    const params=new URLSearchParams(req.url.includes("?")?req.url.slice(req.url.indexOf("?")+1):"");
+    if(p==="/"||(!baseLine&&!params.has("storage"))){
+     // Carry only the game's validated national view through the launch redirect.
+     const target=new URL(url),nat=params.get("nat");
+     if(nat!==null&&/^[012]$/.test(nat))target.searchParams.set("nat",nat);
+     res.writeHead(302,{...security,Location:target.href});res.end();return
+    }
+   }
    const file=snap.files.get(p);if(!file)throw Error("Unlisted path");
    res.writeHead(200,{...security,"Content-Type":file.type,"Content-Length":file.bytes.length});res.end(req.method==="HEAD"?undefined:file.bytes)
   }catch(e){res.writeHead(404,security);res.end()}
