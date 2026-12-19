@@ -1,0 +1,109 @@
+{
+  "schema": "republic-ch90-receipts/1",
+  "mission": "CH90",
+  "dispatch": "CH82-1219-v3",
+  "branch": "freebuff/ch90-higher-office-coverage-1219",
+  "owner": "fb2-ch90-higher-office-coverage-1219",
+  "base": "2a368bfd337c9ccfda7200bc7e44286a367b02a6",
+  "artifact": {
+    "selection": "CH88 comparison artifact SHA256 309c39e65b02321f5383ff42fe96ac4414dd80380baa66b28335d57b50234587 (#375) was not locally available in the searched worktrees, Downloads or Temp folders. Per dispatch fallback, use the qualified #368 artifact pinned in CH81 in disposable isolated browser profiles only. Revision and namespace difference is labeled; this lane does not claim CH88/CH91 fixes.",
+    "pr": 368,
+    "head": "8ab5ce3eaed8ce81fb5a3a187956b23f7c9f1d7c",
+    "workflow_run": 50509001366,
+    "workflow_conclusion": "success",
+    "artifact_id": 17318191966,
+    "artifact_name": "republic-ch76-qualified-combined-1219",
+    "artifact_archive_sha256": "5935e3aeffedb8d34557c85248b030abebbfd788b0462a82a5d65fcb8df554dd",
+    "inner_zip": "Republic-CH76-Qualified-Combined-1219.zip",
+    "inner_zip_bytes": 18876051,
+    "inner_zip_sha256": "5acdad87d2bb5f076a004947677ee7809102274fdd145532ceabbf38ed6d2408",
+    "index_sha256": "d4ddbc53f37f11ef0afe5c4c3b976aeda0be20bf9c6292f65ece4d39433ccb69",
+    "entries": 735,
+    "verified_files": 732,
+    "local_missing_ch88": {
+      "expected_sha256": "309c39e65b02321f5383ff42fe96ac4414dd80380baa66b28335d57b50234587",
+      "pr": 375,
+      "note": "Searched local project folders, Downloads and Temp for matching ZIP and worktree; not found. No substitution of an unverified file."
+    }
+  },
+  "panel": {
+    "path": "docs/ch90/panel.json",
+    "sha256": "b7bdc79cb69c7a536658133d57ba2a3d78d9701884cb5745435694e1b7441525"
+  },
+  "summary": {
+    "json": {
+      "path": "docs/ch90/summary.json",
+      "sha256": "b1a5132131e4c10af3284eb582da554fc68bf027b5cdd63763f2bb12256e20fd"
+    },
+    "csv": {
+      "path": "docs/ch90/summary.csv",
+      "sha256": "7bf00ff5aa99345b10498d72ac761647b7691fe35ad78d0eb935630cfd4956d4"
+    }
+  },
+  "raw": [
+    {
+      "case": "ca-d-ss-9101",
+      "path": "docs/ch90/raw/ca-d-ss-9101.json",
+      "sha256": "30673a87b997e1474088f07774dcc33eb3da776b014af8502c052f3981f942d0"
+    },
+    {
+      "case": "tx-r-ss-9102",
+      "path": "docs/ch90/raw/tx-r-ss-9102.json",
+      "sha256": "44561c0441fab0c6f8355775e581694b98cc16421df660897a1524a2e29faf2f"
+    },
+    {
+      "case": "ma-d-gov-9103",
+      "path": "docs/ch90/raw/ma-d-gov-9103.json",
+      "sha256": "d365025354edc0a55e76c0c40f73c1a3ac145c0475709e1e4c7dc321654ed3c9"
+    },
+    {
+      "case": "nc-r-gov-9104",
+      "path": "docs/ch90/raw/nc-r-gov-9104.json",
+      "sha256": "4a0a2f71db3b74695b43e40ea536d16598bd4e1d309e96b09e0507e9ba16b8c0"
+    },
+    {
+      "case": "fl-r-uss-9105",
+      "path": "docs/ch90/raw/fl-r-uss-9105.json",
+      "sha256": "c97209e40b791e59583b6013a3db9ecf5c9401294dadcc2a3a9c610a4df2d297"
+    },
+    {
+      "case": "vt-d-pres-9106",
+      "path": "docs/ch90/raw/vt-d-pres-9106.json",
+      "sha256": "07e7e501fe09a1ba3022a0372f4f79402457f17d10a8ea575c4e9655aaae09ce"
+    }
+  ],
+  "attempts": [],
+  "screenshots": {
+    "path": "docs/ch90/screenshot-manifest.json",
+    "count": 77,
+    "sha256": "bdecc873462ba5d16821a2de3c5982a64bdfdbfc3d72d64889264c7c457472e5"
+  },
+  "harness": {
+    "path": "tools/qa/ch90/higher-office.cjs",
+    "sha256": "659308e55150f197eddbdf7e1f9ba76342c97adbca0af6b60ce2713b87381a5c"
+  },
+  "summarizer": {
+    "path": "tools/qa/ch90/summarize.cjs",
+    "sha256": "764799df96604aba4fa718e32d2515287b8fe0de2d40855708cda40285fcefd6"
+  },
+  "results": {
+    "completedCases": 6,
+    "ssFilings": 20,
+    "ssWins": 5,
+    "govFilings": 7,
+    "govWins": 0,
+    "ussFilings": 0,
+    "ussWins": 0,
+    "presFilings": 0,
+    "presWins": 0,
+    "lawsTotal": 23,
+    "executiveActions": 0,
+    "saveMidExact": 6,
+    "saveOfficeExact": 9,
+    "pageErrors": 0,
+    "consoleErrors": 0,
+    "labelMismatches": 0,
+    "hardDefects": 0
+  },
+  "hostedNote": "Hosted exact-head checks are tracked on the CH90 draft PR; no hosted CH90 green claim is made here."
+}

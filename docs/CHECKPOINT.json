@@ -482,6 +482,47 @@
       "remote": "922f45cf7f51a0a83e84abe63d9bbe1ef3fc86d0",
       "note": "CH81 real-browser career panel complete; 4/4 save/load parity; evidence published",
       "dirty": []
+    },
+    {
+      "at": "2026-12-19T17:26:27.836Z",
+      "branch": "freebuff/ch90-higher-office-coverage-1219",
+      "head": "b35b84cbc6e0139ef21317b10e5a5ac8354b84c6",
+      "owner": "fb2-ch90-higher-office-coverage-1219",
+      "remote": "6971d7b8044701a19bf6f42da3b301bdc06edf86",
+      "note": "CH90 work in progress: harness and first frozen runs; summarizing next",
+      "dirty": [
+        "?? docs/ch90/raw/",
+        "?? docs/ch90/shots/",
+        "?? tools/qa/ch90/"
+      ]
+    },
+    {
+      "at": "2026-12-19T17:34:37.870Z",
+      "branch": "freebuff/ch90-higher-office-coverage-1219",
+      "head": "cd69095b11074fb2d600a5bc86c116c35d12d7bb",
+      "owner": "fb2-ch90-higher-office-coverage-1219",
+      "remote": "cd69095b11074fb2d600a5bc86c116c35d12d7bb",
+      "note": "CH90 complete: frozen six-case higher-office real-browser coverage, summary, receipts, focused tests",
+      "dirty": [
+        "?? docs/ch90/README.md",
+        "?? docs/ch90/raw/",
+        "?? docs/ch90/receipts.json",
+        "?? docs/ch90/screenshot-manifest.json",
+        "?? docs/ch90/shots/",
+        "?? docs/ch90/summary.csv",
+        "?? docs/ch90/summary.json",
+        "?? tests/ch90-harness.test.js",
+        "?? tools/qa/ch90/"
+      ]
+    },
+    {
+      "at": "2026-12-19T17:35:14.732Z",
+      "branch": "freebuff/ch90-higher-office-coverage-1219",
+      "head": "390f452aaf5c8b6a5f3b48378cde7bc5bb331794",
+      "owner": "fb2-ch90-higher-office-coverage-1219",
+      "remote": "bd35eac4eb2a5b99783d5406387623e2703e9850",
+      "note": "CH90 evidence committed: six frozen runs, summary, receipts, tests",
+      "dirty": []
     }
   ]
 }
