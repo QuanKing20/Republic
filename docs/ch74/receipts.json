@@ -1,0 +1,156 @@
+{
+  "schema": "republic-ch74-regression-closure/1",
+  "mission": "CH74",
+  "assignment": "https://github.com/QuanKing20/Republic/issues/65#issuecomment-7868164774",
+  "intake": "https://github.com/QuanKing20/Republic/issues/63#issuecomment-7868164628",
+  "branch": "freebuff/ch74-regression-closure-1219",
+  "owner": "fb2-ch74-regression-closure-1219",
+  "base": {
+    "sha": "a12db965674d5192788520e3b895c4451d33cee9",
+    "pullRequest": 356
+  },
+  "pullRequest": {
+    "number": 361,
+    "url": "https://github.com/QuanKing20/Republic/pull/361",
+    "baseRefName": "freebuff/ch69-regression-gates-1218",
+    "draft": true
+  },
+  "commits": {
+    "claim": "6487af56422adb0d2366e4a0aa5e7ac16e82bc77",
+    "sourceRepair": "48788c88ccba63b929caebf6656072589c2f5896",
+    "checkpoint": "6621de17f3114244534e206c78368585f41cd0ee",
+    "govEvidence": "24c1c593fd1cb38302fb097744733c865395743d",
+    "shellFix": "2eba89c983d6e0beeab75dbaef4060a38e269648",
+    "nomineeEvidence": "79f996dc86afd3123c7f91de4b72b0a1eb80fcc5"
+  },
+  "hostedFailuresReproduced": {
+    "productivity": {
+      "workflowRunId": 50408416057,
+      "jobId": 155528405120,
+      "headSha": "a12db965674d5192788520e3b895c4451d33cee9",
+      "test": "tests/productivity-ceiling.test.js:26",
+      "summary": "shard 2: 410 pass / 1 fail / 1 skip",
+      "error": "fixture: productivity is well past the old ceiling 3.838060003649279",
+      "rawLog": "logs/hosted-ch69-shard2-productivity-failure.log"
+    },
+    "careerInterface": {
+      "workflowRunId": 50408416097,
+      "jobId": 155528404849,
+      "headSha": "a12db965674d5192788520e3b895c4451d33cee9",
+      "result": "six cases coverage-gap, zero agreements",
+      "rawLog": "logs/hosted-ch69-career-interface-failure.log"
+    }
+  },
+  "productivityTrace": {
+    "summary": "productivity-trace-summary.json",
+    "scenario": "OH D seed 601, 450 quarters",
+    "firstDifferenceFromB355": {
+      "node26": { "q": 15, "keys": ["sxr"], "firstGameplayDifference": "q16", "clearPathSeparation": "q27" }
+    },
+    "crossRuntimeFirstDifference": {
+      "b355Node26VsNode22": { "q": 4, "keys": ["u"] },
+      "ch69K3Node26VsNode22": null,
+      "ch74K4Node26VsNode22": null
+    },
+    "q450": {
+      "baselineB355Node26": { "prod": 4.403341874510567, "consR": 0.6935146366528979, "u": 5.176681974128269, "annualGrowthPct": 1.3266049926425882 },
+      "baselineB355Node22": { "prod": 4.461966771482392, "consR": 0.735852196444123, "u": 4.490039113903434, "annualGrowthPct": 1.3385445241574923 },
+      "ch69K3BothRuntimes": { "prod": 3.838060003649279, "consR": 0.7096227579344397, "u": 5.430795653354788, "annualGrowthPct": 1.2026546311697972 },
+      "ch74K4BothRuntimes": { "prod": 4.6095613471007955, "consR": 0.7586696210807667, "u": 5.157186377348242, "annualGrowthPct": 1.3679284308239836 }
+    },
+    "threshold": "prod > 4 retained unchanged; seed 601 retained; model equations and GDP unchanged"
+  },
+  "careerInterface": {
+    "cause": "driver spent all schedule slots on Stories before ballot access; candidate reached 100 signatures/legal:true at q5 after filing window closed (q5-6); signatures reset at q7",
+    "localAllSix": {
+      "exitCode": 0,
+      "accepted": true,
+      "revision": "48788c88ccba63b929caebf6656072589c2f5896",
+      "browser": "159.0.8154.6",
+      "cases": [
+        { "state": "CA", "seed": 12, "mode": 0, "status": "legislative-slice-reached", "agreements": 4 },
+        { "state": "CA", "seed": 12, "mode": 1, "status": "legislative-slice-reached", "agreements": 4 },
+        { "state": "CA", "seed": 12, "mode": 2, "status": "legislative-slice-reached", "agreements": 4 },
+        { "state": "OH", "seed": 8, "mode": 0, "status": "legislative-slice-reached", "agreements": 1 },
+        { "state": "OH", "seed": 8, "mode": 1, "status": "legislative-slice-reached", "agreements": 1 },
+        { "state": "OH", "seed": 8, "mode": 2, "status": "legislative-slice-reached", "agreements": 1 }
+      ],
+      "rawLog": "logs/career-local-all6.log",
+      "matrix": "logs/career-local/matrix.json",
+      "reportsDirectory": "logs/career-local"
+    },
+    "hostedOn6621de17": {
+      "workflowRunId": 50496865151,
+      "jobId": 155811378914,
+      "gameCases": "all six legislative-slice-reached, accepted:true; CA 4 agreements each, OH 1 each",
+      "laterStepFailure": "tests/shell-1216.test.js:147 variant 1 720x450 content 265.828125px needs 270px",
+      "rawLog": "logs/hosted-career-job-6621de17.log"
+    }
+  },
+  "shellFix": {
+    "commit": "2eba89c983d6e0beeab75dbaef4060a38e269648",
+    "file": "src/lg-paper.css",
+    "scope": "max-width 760px and max-height 500px; Ledger ribbon padding-block 2px, command bar padding-block 1px",
+    "local720x450": { "ribbonPx": 94.984375, "barPx": 43, "contentPx": 312.015625, "requiredPx": 270, "targetedTest": "logs/shell-zoom-local.log" }
+  },
+  "hostedRegression": {
+    "workflowRunId": 50496865111,
+    "headSha": "6621de17f3114244534e206c78368585f41cd0ee",
+    "conclusion": "success",
+    "shards": {
+      "1": { "jobId": 155811379097, "conclusion": "success" },
+      "2": { "jobId": 155811378856, "conclusion": "success" },
+      "3": { "jobId": 155811379159, "conclusion": "success" },
+      "4": { "jobId": 155811379147, "conclusion": "success" }
+    },
+    "aggregateTestJob": { "jobId": 155814021062, "conclusion": "success" },
+    "url": "https://github.com/QuanKing20/Republic/actions/runs/50496865111"
+  },
+  "localGates": {
+    "node26Combined": { "tests": 173, "pass": 173, "fail": 0, "rawLog": "logs/focused-node26.log" },
+    "node22Mixed": { "tests": 46, "pass": 46, "fail": 0, "rawLog": "logs/mixed-node22.log" },
+    "holdout": {
+      "threshold": ">=2 of 5 hold",
+      "heldNode22": 2,
+      "heldNode26": 2,
+      "wins": 14,
+      "losses": 10,
+      "exactSnapshotsNode22VsNode26": true,
+      "files": ["holdout-node22.json", "holdout-node26.json"]
+    },
+    "m14b": "Node 22 and Node 26 pass",
+    "careerCoverage": "Node 22 and Node 26 pass",
+    "ch66Lifecycle": "pass in combined 173",
+    "saveGov": "pass in combined 173"
+  },
+  "saveIntegrity": {
+    "gov": {
+      "runner": "tools/qa/save/gov-integrity.js",
+      "head": "6621de17f3114244534e206c78368585f41cd0ee",
+      "cases": 39,
+      "maxDiff": 0,
+      "rejects": [],
+      "cyclesRun": 90,
+      "browserOk": true,
+      "browserErrors": [],
+      "rawLog": "logs/gov-integrity-runner.log"
+    },
+    "nomineeBrowser": {
+      "runner": "tools/qa/save/nominee-browser.js",
+      "revision": "24c1c593fd1cb38302fb097744733c865395743d",
+      "ok": true,
+      "cycles": 5,
+      "nomineeIds": { "executive": 1608, "judicial": 1611 },
+      "dirty": false,
+      "errors": [],
+      "rawLog": "logs/nominee-browser-runner.log"
+    }
+  },
+  "incompleteGates": [
+    "Final hosted run on the final docs/evidence head is linked in PR #361 and the final #63/#65 receipt; hosted regression 50496865111 is green on code head 6621de17 and hosted career game cases passed there.",
+    "CH69 3/5 holdout is now 2/5 under the 4-draw deterministic stream; the unchanged >=2 threshold passes and exact Node22/26 Q64 parity holds.",
+    "Full local four-shard rerun was not used as final evidence; hosted four-shard Node 22 run is the full-suite gate.",
+    "Other host transcendentals (Math.exp, Math.log) remain in gameplay.",
+    "No production merge, release acceptance, security clearance or spending."
+  ]
+}
