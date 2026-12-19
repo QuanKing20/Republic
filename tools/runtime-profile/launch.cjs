@@ -73,7 +73,9 @@ function start(root,{baseLine=false,ui=true,worker=true,power="off",profileDir=_
    // Match only allowlisted path; do not resolve anything from the live filesystem.
    const rawPath=req.url.split("?")[0],p=decodeURIComponent(rawPath);
    if(!p.startsWith("/")||p.includes("\\")||p.includes("\0")||p.split("/").some(x=>x==="."||x===".."||x.startsWith(".")))throw Error("Forbidden path");
-   if(p==="/"){res.writeHead(302,{...security,Location:url});res.end();return}
+   // A bookmark to the bare index must not silently disable the configured default.
+   // Explicit qualified/rollback URLs remain supported for intentional QA.
+   if(p==="/"||(!baseLine&&p==="/index.html"&&!req.url.split("?")[1])){res.writeHead(302,{...security,Location:url});res.end();return}
    const file=snap.files.get(p);if(!file)throw Error("Unlisted path");
    res.writeHead(200,{...security,"Content-Type":file.type,"Content-Length":file.bytes.length});res.end(req.method==="HEAD"?undefined:file.bytes)
   }catch(e){res.writeHead(404,security);res.end()}
