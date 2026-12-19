@@ -1,0 +1,487 @@
+{
+  "schema": "republic-career-fix-1219-run/1",
+  "mission": "CAREER-FIX-1219",
+  "case": {
+    "id": "mn-d-9105",
+    "state": "MN",
+    "party": "D",
+    "seed": 9105,
+    "name": "Jordan Ellis",
+    "age": 40,
+    "background": "teacher",
+    "priorities": [
+      "edu",
+      "hlt"
+    ],
+    "start": "office",
+    "district": "safe",
+    "kind": "trigger",
+    "expect_avail_ss": true,
+    "expect_seat_up_me_old": false
+  },
+  "panelBase": "c42c7868c9008968498d17ef0e697bd3565adfd9",
+  "panelSha256": "510ebb023147ce6c25cbbf2610f14b565dc5b6d8ad213e8258f4fe7c6ad114bf",
+  "artifact": {
+    "kind": "exact repository source package",
+    "entry": "C:/Users/dquan/Projects/Republic-career-fix/index.html",
+    "entrySha256": "3eeb5f701e14a953585da1529de67c0a4c7a23f4fc21cfb3533836cc1306235b",
+    "srcTreeSha256": "930b348134589a4c61d47d80fd2b6a49ec97ea34ac4c8fea604a735007ee403a",
+    "careerJsSha256": "cc0d4b4e812b86f1684d1ef750d868f98af3d59dccd29dee1a93a194994b8aea",
+    "candidacyJsSha256": "cbf4d88eb355a45f5c9b97e42a0e5e6c23a5327ad5078f78a0d117a8100c3dc2",
+    "contestJsSha256": "ff246c6b17720656e04fed59909761f75f5c3aefcf6dbcd062c2b728ebb27d41",
+    "congressJsSha256": "3f1e45827535046751c01f8f98fc6ceba696a6f41ea6c7f24509b83152af7173"
+  },
+  "setup": "actual character wizard clicks and typing only",
+  "startedAt": "2026-12-19T19:00:09.429Z",
+  "finishedAt": "2026-12-19T19:00:43.393Z",
+  "actions": [
+    "new career",
+    "wizard portrait",
+    "wizard continue",
+    "wizard continue",
+    "wizard party D",
+    "wizard continue",
+    "wizard background teacher",
+    "wizard continue",
+    "wizard start office",
+    "wizard district safe",
+    "wizard continue",
+    "wizard start career",
+    "advance nq(1)",
+    "advance nq(1)",
+    "advance nq(1)",
+    "advance nq(1)",
+    "advance nq(1)",
+    "advance nq(1)",
+    "advance nq(1)",
+    "night skip",
+    "night continue",
+    "advance nq(1)",
+    "advance nq(1)",
+    "advance nq(1)",
+    "advance nq(1)",
+    "advance nq(1)",
+    "advance nq(1)",
+    "advance nq(1)",
+    "advance nq(1)",
+    "night skip",
+    "night continue",
+    "advance nq(1)",
+    "advance nq(1)",
+    "advance nq(1)",
+    "advance nq(1)",
+    "advance nq(1)",
+    "advance nq(1)",
+    "advance nq(1)",
+    "advance nq(1)",
+    "night skip",
+    "night continue",
+    "nav Elections",
+    "nav Elections",
+    "explore another office",
+    "select ss card",
+    "collect ss petition signatures",
+    "collect ss petition signatures",
+    "collect ss petition signatures",
+    "collect ss petition signatures",
+    "advance nq(1)",
+    "nav Elections",
+    "select ss card",
+    "collect ss petition signatures",
+    "nav Elections",
+    "select ss card",
+    "declare candidacy ss",
+    "file as a candidate ss",
+    "open save drawer post-registration",
+    "save slot 2",
+    "close save drawer",
+    "advance nq(1)",
+    "open load drawer post-registration",
+    "load slot 2",
+    "close load drawer",
+    "nav Elections",
+    "open campaign",
+    "campaign fund",
+    "nav Office",
+    "advance nq(1)",
+    "nav Elections",
+    "open campaign",
+    "campaign fund",
+    "nav Office",
+    "advance nq(1)",
+    "nav Elections",
+    "open campaign",
+    "campaign fund",
+    "nav Office",
+    "advance nq(1)",
+    "nav Elections",
+    "open campaign",
+    "campaign fund",
+    "nav Office",
+    "advance nq(1)",
+    "nav Elections",
+    "open campaign",
+    "campaign fund",
+    "nav Office",
+    "advance nq(1)",
+    "advance nq(1)",
+    "advance nq(1)",
+    "night skip",
+    "night continue",
+    "open save drawer post-outcome",
+    "save slot 2",
+    "close save drawer",
+    "advance nq(1)",
+    "open load drawer post-outcome",
+    "load slot 2",
+    "close load drawer"
+  ],
+  "failures": [],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "targetQuarter": {
+    "q": 23,
+    "nextY": 2034,
+    "office": "State Representative",
+    "off": 0,
+    "availSS": {
+      "ok": 1,
+      "why": "Seats are on the ballot this year."
+    },
+    "legalSS": {
+      "ok": false,
+      "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+      "items": [
+        {
+          "t": "Minimum age",
+          "have": "45",
+          "need": "25",
+          "ok": true
+        },
+        {
+          "t": "Resident of Minnesota",
+          "have": "met",
+          "need": "",
+          "ok": true,
+          "note": "Your character is a lifelong resident of Minnesota."
+        },
+        {
+          "t": "Candidate petition signatures",
+          "have": "0 signatures",
+          "need": "150 signatures",
+          "ok": false,
+          "note": "A first-time candidate for this office in Minnesota qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+        }
+      ],
+      "sig": 1
+    },
+    "targetId": 1561,
+    "targetName": "Marcus Murphy",
+    "targetCls": 1,
+    "seatUpTarget": true,
+    "seatUpMe": false,
+    "senCount": 67,
+    "cash": 0,
+    "run": "seat",
+    "camp": {
+      "id": 11,
+      "k": "seat",
+      "yr": 2034,
+      "ch": "SH",
+      "seat": 0,
+      "seatName": "Jordan Ellis",
+      "seatCls": 0,
+      "fl": 0,
+      "ph": "prim",
+      "out": null,
+      "inRace": true,
+      "myInRace": true,
+      "nomMe": false,
+      "runs": true
+    }
+  },
+  "registration": {
+    "accepted": true,
+    "q": 24,
+    "before": {
+      "q": 24,
+      "cash": 0,
+      "run": "seat",
+      "camp": {
+        "id": 11,
+        "k": "seat",
+        "yr": 2034,
+        "ch": "SH",
+        "seat": 0,
+        "seatName": "Jordan Ellis",
+        "seatCls": 0,
+        "fl": 0,
+        "ph": "prim",
+        "out": null,
+        "inRace": true,
+        "myInRace": true,
+        "nomMe": false,
+        "runs": true
+      },
+      "fld": {}
+    },
+    "after": {
+      "q": 24,
+      "cash": 0,
+      "run": "ss",
+      "camp": {
+        "id": 12,
+        "k": "ss",
+        "yr": 2034,
+        "ch": "SS",
+        "seat": 1561,
+        "seatName": "Marcus Murphy",
+        "seatCls": 1,
+        "fl": 1,
+        "ph": "prim",
+        "out": null,
+        "inRace": true,
+        "myInRace": true,
+        "nomMe": false,
+        "runs": true
+      },
+      "fld": {
+        "ss": 1
+      },
+      "registered": true,
+      "mismatch": false,
+      "kindForSS": "ss",
+      "availSS": {
+        "ok": 1,
+        "why": "Seats are on the ballot this year."
+      },
+      "legalSS": {
+        "ok": true,
+        "bar": "",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "46",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Minnesota",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Minnesota."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "175 signatures",
+            "need": "150 signatures",
+            "ok": true,
+            "note": "Your signatures qualify you for the ballot."
+          }
+        ]
+      }
+    },
+    "checks": {
+      "runIsSS": true,
+      "campIsSS": true,
+      "campChSS": true,
+      "campYr": 2034,
+      "targetId": 1561,
+      "targetMatchesCampSeat": true,
+      "targetCls": 1,
+      "seatUpTarget": true,
+      "seatUpMeOld": false,
+      "fl": 1,
+      "registered": true,
+      "mismatch": false,
+      "kindForIsSS": true,
+      "phase": "prim",
+      "feePaid": 0,
+      "id": 12,
+      "cid": 12
+    }
+  },
+  "saveLoad": [
+    {
+      "label": "post-registration",
+      "q": 24,
+      "slot": 2,
+      "advancedQ": 25,
+      "loadedQ": 24,
+      "sameText": true,
+      "beforeHash": "aa4f9c874e3e3d16643eecb823b84ba29af49ecbddc7408e2db4adc0474d0e90",
+      "afterHash": "aa4f9c874e3e3d16643eecb823b84ba29af49ecbddc7408e2db4adc0474d0e90",
+      "sameFields": true,
+      "sameRegistration": true
+    },
+    {
+      "label": "post-outcome",
+      "q": 31,
+      "slot": 2,
+      "advancedQ": 32,
+      "loadedQ": 31,
+      "sameText": true,
+      "beforeHash": "eb80d1d5eb6d6cc6f6e49bbb01b7f932fd2ce4a6fb18472f1878f55b6e19db98",
+      "afterHash": "eb80d1d5eb6d6cc6f6e49bbb01b7f932fd2ce4a6fb18472f1878f55b6e19db98",
+      "sameFields": true,
+      "sameRegistration": true
+    }
+  ],
+  "elections": [
+    {
+      "q": 30,
+      "yr": 2034,
+      "k": "ss",
+      "pl": true,
+      "mine": true,
+      "w": "Marcus Murphy",
+      "wp": "D",
+      "cons": "You were eliminated before November. You keep your current office. Marcus Murphy is the new face to watch.",
+      "title": "2034 State Senate election",
+      "seen": 0,
+      "myShare": null,
+      "playerWon": false,
+      "officeAfter": "Former official",
+      "offAfter": -1
+    }
+  ],
+  "primary": {
+    "q": 29,
+    "out": "primary",
+    "nomParty": false,
+    "campId": 12
+  },
+  "outcome": {
+    "q": 31,
+    "offBefore": 0,
+    "offAfter": -1,
+    "officeAfter": "Former official",
+    "runAfter": "none",
+    "campAfter": null,
+    "primary": {
+      "q": 29,
+      "out": "primary",
+      "nomParty": false,
+      "campId": 12
+    },
+    "primaryNomineePlayer": false,
+    "elections": [
+      {
+        "q": 30,
+        "yr": 2034,
+        "k": "ss",
+        "pl": true,
+        "mine": true,
+        "w": "Marcus Murphy",
+        "wp": "D",
+        "cons": "You were eliminated before November. You keep your current office. Marcus Murphy is the new face to watch.",
+        "title": "2034 State Senate election",
+        "seen": 0,
+        "myShare": null,
+        "playerWon": false,
+        "officeAfter": "Former official",
+        "offAfter": -1
+      }
+    ],
+    "higherOfficeWin": false,
+    "naturalLoss": true,
+    "registeredAtFiling": true,
+    "electionCount": 1,
+    "wonCount": 0,
+    "lostCount": 1,
+    "outcomeDomain": "left-office-loss"
+  },
+  "status": "completed",
+  "browserMs": 33979,
+  "_q": 32,
+  "start": {
+    "q": 0,
+    "state": "MN",
+    "party": "D",
+    "office": "State Representative",
+    "off": 0,
+    "seed": 9105
+  },
+  "petition": {
+    "q": 24,
+    "legalSS": {
+      "ok": true,
+      "bar": "",
+      "items": [
+        {
+          "t": "Minimum age",
+          "have": "46",
+          "need": "25",
+          "ok": true
+        },
+        {
+          "t": "Resident of Minnesota",
+          "have": "met",
+          "need": "",
+          "ok": true,
+          "note": "Your character is a lifelong resident of Minnesota."
+        },
+        {
+          "t": "Candidate petition signatures",
+          "have": "175 signatures",
+          "need": "150 signatures",
+          "ok": true,
+          "note": "Your signatures qualify you for the ballot."
+        }
+      ]
+    },
+    "petSS": 175,
+    "filingOpen": true,
+    "availSS": {
+      "ok": 1,
+      "why": "Seats are on the ballot this year."
+    },
+    "cap": 3,
+    "cash": 0,
+    "run": "seat",
+    "camp": {
+      "id": 11,
+      "k": "seat",
+      "yr": 2034,
+      "ch": "SH",
+      "seat": 0,
+      "seatName": "Jordan Ellis",
+      "seatCls": 0,
+      "fl": 0,
+      "ph": "prim",
+      "out": null,
+      "inRace": true,
+      "myInRace": true,
+      "nomMe": false,
+      "runs": true
+    }
+  },
+  "saveLoadPostRegistration": {
+    "label": "post-registration",
+    "q": 24,
+    "slot": 2,
+    "advancedQ": 25,
+    "loadedQ": 24,
+    "sameText": true,
+    "beforeHash": "aa4f9c874e3e3d16643eecb823b84ba29af49ecbddc7408e2db4adc0474d0e90",
+    "afterHash": "aa4f9c874e3e3d16643eecb823b84ba29af49ecbddc7408e2db4adc0474d0e90",
+    "sameFields": true,
+    "sameRegistration": true
+  },
+  "_enKeys": [
+    "2034:ss:Marcus Murphy"
+  ],
+  "saveLoadPostOutcome": {
+    "label": "post-outcome",
+    "q": 31,
+    "slot": 2,
+    "advancedQ": 32,
+    "loadedQ": 31,
+    "sameText": true,
+    "beforeHash": "eb80d1d5eb6d6cc6f6e49bbb01b7f932fd2ce4a6fb18472f1878f55b6e19db98",
+    "afterHash": "eb80d1d5eb6d6cc6f6e49bbb01b7f932fd2ce4a6fb18472f1878f55b6e19db98",
+    "sameFields": true,
+    "sameRegistration": true
+  }
+}
