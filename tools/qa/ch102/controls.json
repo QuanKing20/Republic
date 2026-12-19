@@ -1,0 +1,185 @@
+[
+  {
+    "name": "actual complete receipt",
+    "expectedComplete": true,
+    "actualComplete": true,
+    "pass": true,
+    "errors": []
+  },
+  {
+    "name": "missing AX evidence",
+    "expectedComplete": false,
+    "actualComplete": false,
+    "pass": true,
+    "errors": [
+      "missing computed AX evidence"
+    ]
+  },
+  {
+    "name": "wrong browser version",
+    "expectedComplete": false,
+    "actualComplete": false,
+    "pass": true,
+    "errors": [
+      "wrong Chromium AX version"
+    ]
+  },
+  {
+    "name": "wrong name algorithm",
+    "expectedComplete": false,
+    "actualComplete": false,
+    "pass": true,
+    "errors": [
+      "missing computed AX evidence"
+    ]
+  },
+  {
+    "name": "missing individual AX record",
+    "expectedComplete": false,
+    "actualComplete": false,
+    "pass": true,
+    "errors": [
+      "incomplete AX records"
+    ]
+  },
+  {
+    "name": "duplicate candidate index",
+    "expectedComplete": false,
+    "actualComplete": false,
+    "pass": true,
+    "errors": [
+      "duplicate/invalid AX candidate index"
+    ]
+  },
+  {
+    "name": "zero visible despite buttons",
+    "expectedComplete": false,
+    "actualComplete": false,
+    "pass": true,
+    "errors": [
+      "inconsistent AX geometry counts"
+    ]
+  },
+  {
+    "name": "wrong aggregate unnamed",
+    "expectedComplete": false,
+    "actualComplete": false,
+    "pass": true,
+    "errors": [
+      "AX record counts mismatch"
+    ]
+  },
+  {
+    "name": "false named empty name",
+    "expectedComplete": false,
+    "actualComplete": false,
+    "pass": true,
+    "errors": [
+      "AX name contradicts status"
+    ]
+  },
+  {
+    "name": "false unnamed with name",
+    "expectedComplete": false,
+    "actualComplete": false,
+    "pass": true,
+    "errors": [
+      "AX name contradicts status"
+    ]
+  },
+  {
+    "name": "false legacy count",
+    "expectedComplete": false,
+    "actualComplete": false,
+    "pass": true,
+    "errors": [
+      "inconsistent legacy geometry count"
+    ]
+  },
+  {
+    "name": "invalid negative missing count",
+    "expectedComplete": false,
+    "actualComplete": false,
+    "pass": true,
+    "errors": [
+      "invalid AX metric missing"
+    ]
+  },
+  {
+    "name": "findings inventory forged",
+    "expectedComplete": false,
+    "actualComplete": false,
+    "pass": true,
+    "errors": [
+      "AX findings mismatch"
+    ]
+  },
+  {
+    "name": "fake metric",
+    "expectedComplete": false,
+    "actualComplete": false,
+    "pass": true,
+    "errors": [
+      "example count inconsistent with metric unnamed"
+    ]
+  },
+  {
+    "name": "invalid candidate index",
+    "expectedComplete": false,
+    "actualComplete": false,
+    "pass": true,
+    "errors": [
+      "duplicate/invalid AX candidate index"
+    ]
+  },
+  {
+    "name": "closed details count mismatch",
+    "expectedComplete": false,
+    "actualComplete": false,
+    "pass": true,
+    "errors": [
+      "inconsistent AX geometry counts"
+    ]
+  },
+  {
+    "name": "geometric visible mismatch",
+    "expectedComplete": false,
+    "actualComplete": false,
+    "pass": true,
+    "errors": [
+      "inconsistent AX geometry counts"
+    ]
+  },
+  {
+    "name": "partial query count mismatch",
+    "expectedComplete": false,
+    "actualComplete": false,
+    "pass": true,
+    "errors": [
+      "invalid AX partial query count"
+    ]
+  },
+  {
+    "name": "missing query provenance",
+    "expectedComplete": false,
+    "actualComplete": false,
+    "pass": true,
+    "errors": [
+      "missing AX query provenance"
+    ]
+  },
+  {
+    "name": "boolean count treated as int",
+    "expectedComplete": false,
+    "actualComplete": false,
+    "pass": true,
+    "errors": [
+      "invalid AX metric visible"
+    ]
+  },
+  {
+    "name": "ignored visible control blocks gate (synthetic control only)",
+    "pass": true,
+    "errors": []
+  }
+]
