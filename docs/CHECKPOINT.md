@@ -4,6 +4,7 @@ Written by `node tools/checkpoint.js --owner=lane-session --note="…"`. A check
 
 | When (UTC) | Branch | HEAD | Writer | Note | Worktree |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-19T17:34:37.870Z | freebuff/ch90-higher-office-coverage-1219 | cd69095b11074fb2d600a5bc86c116c35d12d7bb | fb2-ch90-higher-office-coverage-1219 | CH90 complete: frozen six-case higher-office real-browser coverage&#44; summary&#44; receipts&#44; focused tests | 9 file&#40;s&#41; |
 | 2026-12-19T17:26:27.836Z | freebuff/ch90-higher-office-coverage-1219 | b35b84cbc6e0139ef21317b10e5a5ac8354b84c6 | fb2-ch90-higher-office-coverage-1219 | CH90 work in progress: harness and first frozen runs&#59; summarizing next | 3 file&#40;s&#41; |
 | 2026-12-19T16:49:16.109Z | freebuff/ch81-real-career-coverage-1219 | 95000e9f91c2099e751d7cd9d97bf5c70c40d07c | fb2-ch81-real-career-coverage-1219 | CH81 real-browser career panel complete&#59; 4/4 save/load parity&#59; evidence published | clean |
 | 2026-12-19T15:41:16.165Z | freebuff/ch78-seed-robustness-1219 | 989f519a577a703ab61a9ce4804c71fcb2a0596f | fb2-ch78-seed-robustness-1219 | CH78 panel completed all 234 runs&#59; raw JSON/CSV&#44; summary&#44; drift probe&#44; gates 34/34 and report published | clean |
