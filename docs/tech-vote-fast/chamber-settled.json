@@ -1,0 +1,540 @@
+{
+  "scope": "Exact #417 packaged raw-power simulation; only art.js intercepted. Controlled starts, actual live Chamber dropdown and seat keyboard/click. No player data.",
+  "base": "6fd8f667bfd7cda12f0ef5541eb99e12dbdc5d43f074e39d2338c8fe6002a842",
+  "candidate": "0db03583dcc6eefdfc68757970e6b3b8b0e8fad8c03273009543c9c16902cc30",
+  "platform": "linux",
+  "node": "v24.24.0",
+  "cases": [
+    {
+      "st": "OH",
+      "seed": 31,
+      "warm": 12,
+      "pt": "D",
+      "direct": [],
+      "actual": [
+        {
+          "ch": "SH",
+          "mode": "party",
+          "seats": 99,
+          "svgHash": "2a1f99aaf9519760003a8d315a374c940daa2fdb9c2b879456772bf9c15780e2",
+          "stateHash": "deb3a8838d3ea77f9ef5b5483a3e407cba07a930caec972aaae7c889a2625c8d",
+          "png": {
+            "base": "a13b4f0da4a967a4360dd52293a1ce36dfc6e3cbea4cd9670f1aa574a01432a8",
+            "next": "a13b4f0da4a967a4360dd52293a1ce36dfc6e3cbea4cd9670f1aa574a01432a8"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true,
+          "fullAppDiff": null
+        },
+        {
+          "ch": "SH",
+          "mode": "b41",
+          "seats": 99,
+          "svgHash": "d1336e78f91b2dec036fd3371438d13b647fd08c47259491132542bf1ccd7af2",
+          "stateHash": "deb3a8838d3ea77f9ef5b5483a3e407cba07a930caec972aaae7c889a2625c8d",
+          "png": {
+            "base": "d43f736f66f8fc7faf8e34393470db2a7a770f1b6dfe331ec12489f7e669b651",
+            "next": "d43f736f66f8fc7faf8e34393470db2a7a770f1b6dfe331ec12489f7e669b651"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true,
+          "fullAppDiff": null
+        },
+        {
+          "ch": "SH",
+          "mode": "trust",
+          "seats": 99,
+          "svgHash": "511cdc9460f7e072a9dad208d33c27febbf1c97318329cca052f5d8911da0670",
+          "stateHash": "deb3a8838d3ea77f9ef5b5483a3e407cba07a930caec972aaae7c889a2625c8d",
+          "png": {
+            "base": "c1740d74edb9c626ed9cb1041d3565ae04ccd774d6ba25e80219184819d97ac6",
+            "next": "c1740d74edb9c626ed9cb1041d3565ae04ccd774d6ba25e80219184819d97ac6"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true,
+          "fullAppDiff": null
+        },
+        {
+          "ch": "SH",
+          "mode": "b41",
+          "seats": 99,
+          "svgHash": "d1336e78f91b2dec036fd3371438d13b647fd08c47259491132542bf1ccd7af2",
+          "stateHash": "deb3a8838d3ea77f9ef5b5483a3e407cba07a930caec972aaae7c889a2625c8d",
+          "png": {
+            "base": "d43f736f66f8fc7faf8e34393470db2a7a770f1b6dfe331ec12489f7e669b651",
+            "next": "d43f736f66f8fc7faf8e34393470db2a7a770f1b6dfe331ec12489f7e669b651"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true,
+          "fullAppDiff": null
+        },
+        {
+          "ch": "SH",
+          "keyboard": true,
+          "pro": 63
+        },
+        {
+          "ch": "USH",
+          "mode": "party",
+          "seats": 435,
+          "svgHash": "d84f732fe7d4a63669d96d3092d0347f400d82ad83cced87076e86369f3d082b",
+          "stateHash": "deb3a8838d3ea77f9ef5b5483a3e407cba07a930caec972aaae7c889a2625c8d",
+          "png": {
+            "base": "dfdd48e0c013ff0854daa81aeefbfb70407a928bcb9562e41d14750982c269cc",
+            "next": "dfdd48e0c013ff0854daa81aeefbfb70407a928bcb9562e41d14750982c269cc"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true,
+          "fullAppDiff": null
+        },
+        {
+          "ch": "USH",
+          "mode": "b11",
+          "seats": 435,
+          "svgHash": "3c9a0d88e8acf291f42e6118bbd46a738f2e6a58ca814436d64e297c0a0168ef",
+          "stateHash": "deb3a8838d3ea77f9ef5b5483a3e407cba07a930caec972aaae7c889a2625c8d",
+          "png": {
+            "base": "b061fcb770e54b3315e112258852771e065044d30c334b702389e5a2b340e8f3",
+            "next": "b061fcb770e54b3315e112258852771e065044d30c334b702389e5a2b340e8f3"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true,
+          "fullAppDiff": null
+        },
+        {
+          "ch": "USH",
+          "mode": "trust",
+          "seats": 435,
+          "svgHash": "35747b7bf8f706e8b8c1bf67eff4eacc9849c97bd78091844f000e0b2ae15b25",
+          "stateHash": "deb3a8838d3ea77f9ef5b5483a3e407cba07a930caec972aaae7c889a2625c8d",
+          "png": {
+            "base": "925db0425726995aeef23bcbd62441d9b71926a331a76bffc5a78f733603bacf",
+            "next": "925db0425726995aeef23bcbd62441d9b71926a331a76bffc5a78f733603bacf"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true,
+          "fullAppDiff": null
+        },
+        {
+          "ch": "USH",
+          "mode": "b11",
+          "seats": 435,
+          "svgHash": "3c9a0d88e8acf291f42e6118bbd46a738f2e6a58ca814436d64e297c0a0168ef",
+          "stateHash": "deb3a8838d3ea77f9ef5b5483a3e407cba07a930caec972aaae7c889a2625c8d",
+          "png": {
+            "base": "b061fcb770e54b3315e112258852771e065044d30c334b702389e5a2b340e8f3",
+            "next": "b061fcb770e54b3315e112258852771e065044d30c334b702389e5a2b340e8f3"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true,
+          "fullAppDiff": null
+        },
+        {
+          "ch": "USH",
+          "keyboard": true,
+          "pro": 1071
+        }
+      ]
+    },
+    {
+      "st": "TX",
+      "seed": 19,
+      "warm": 40,
+      "pt": "R",
+      "direct": [],
+      "actual": [
+        {
+          "ch": "SH",
+          "mode": "party",
+          "seats": 150,
+          "svgHash": "1114fa8cce0888b0754c08fe0a2e0c7bead9a2f35c9248062d65c4e2e5fae1e5",
+          "stateHash": "c4c9856681c09cad09a22fe55d517ce8f813ae89fe99f1ed6a81346a6260e713",
+          "png": {
+            "base": "6305e46de5820b6154ca5c0afde965cdd01b7ff0aed32a0027e542438938f315",
+            "next": "6305e46de5820b6154ca5c0afde965cdd01b7ff0aed32a0027e542438938f315"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true,
+          "fullAppDiff": null
+        },
+        {
+          "ch": "SH",
+          "mode": "b228",
+          "seats": 150,
+          "svgHash": "7cdc639271b1b3e461ed0a6b5ee3ed8f3082bbf26c5cee80f737f5059e19da7f",
+          "stateHash": "c4c9856681c09cad09a22fe55d517ce8f813ae89fe99f1ed6a81346a6260e713",
+          "png": {
+            "base": "27a6ecb1f237e7198f1142f1fed9823401587efed05812a523cbf353342db352",
+            "next": "27a6ecb1f237e7198f1142f1fed9823401587efed05812a523cbf353342db352"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true,
+          "fullAppDiff": null
+        },
+        {
+          "ch": "SH",
+          "mode": "trust",
+          "seats": 150,
+          "svgHash": "e41a104966a3936615ffeaa42ed451f0a96e57612c24a005458bcce99aedb162",
+          "stateHash": "c4c9856681c09cad09a22fe55d517ce8f813ae89fe99f1ed6a81346a6260e713",
+          "png": {
+            "base": "d05c73e3e16078e036688856d5400e83a20b6e55599f381d8845a973599f5374",
+            "next": "d05c73e3e16078e036688856d5400e83a20b6e55599f381d8845a973599f5374"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true,
+          "fullAppDiff": null
+        },
+        {
+          "ch": "SH",
+          "mode": "b228",
+          "seats": 150,
+          "svgHash": "7cdc639271b1b3e461ed0a6b5ee3ed8f3082bbf26c5cee80f737f5059e19da7f",
+          "stateHash": "c4c9856681c09cad09a22fe55d517ce8f813ae89fe99f1ed6a81346a6260e713",
+          "png": {
+            "base": "27a6ecb1f237e7198f1142f1fed9823401587efed05812a523cbf353342db352",
+            "next": "27a6ecb1f237e7198f1142f1fed9823401587efed05812a523cbf353342db352"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true,
+          "fullAppDiff": null
+        },
+        {
+          "ch": "SH",
+          "keyboard": true,
+          "pro": 4166
+        },
+        {
+          "ch": "USH",
+          "mode": "party",
+          "seats": 435,
+          "svgHash": "1305b6386cb677a0e11eeba831cf71677ab891a4238c5e3c626a2ec43561f533",
+          "stateHash": "c4c9856681c09cad09a22fe55d517ce8f813ae89fe99f1ed6a81346a6260e713",
+          "png": {
+            "base": "6c5de65eb1d1f90860e85cff7008f06a07c83a72a5743ad9250eb892cdd3f99a",
+            "next": "6c5de65eb1d1f90860e85cff7008f06a07c83a72a5743ad9250eb892cdd3f99a"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true,
+          "fullAppDiff": null
+        },
+        {
+          "ch": "USH",
+          "mode": "b234",
+          "seats": 435,
+          "svgHash": "50fc96107182605a57e3532f815e9a0885fe893b416fb066262176ea47fdc2a9",
+          "stateHash": "c4c9856681c09cad09a22fe55d517ce8f813ae89fe99f1ed6a81346a6260e713",
+          "png": {
+            "base": "8e166a15b208912f3d178b41417cae941be0b1db038efa163e412adb7b5fbeaf",
+            "next": "8e166a15b208912f3d178b41417cae941be0b1db038efa163e412adb7b5fbeaf"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true,
+          "fullAppDiff": null
+        },
+        {
+          "ch": "USH",
+          "mode": "trust",
+          "seats": 435,
+          "svgHash": "eda34bbeb1d80b69e4c65f5944cf0abca3b1b72562d2d16c76ddf589959b72b1",
+          "stateHash": "c4c9856681c09cad09a22fe55d517ce8f813ae89fe99f1ed6a81346a6260e713",
+          "png": {
+            "base": "925db0425726995aeef23bcbd62441d9b71926a331a76bffc5a78f733603bacf",
+            "next": "925db0425726995aeef23bcbd62441d9b71926a331a76bffc5a78f733603bacf"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true,
+          "fullAppDiff": null
+        },
+        {
+          "ch": "USH",
+          "mode": "b234",
+          "seats": 435,
+          "svgHash": "50fc96107182605a57e3532f815e9a0885fe893b416fb066262176ea47fdc2a9",
+          "stateHash": "c4c9856681c09cad09a22fe55d517ce8f813ae89fe99f1ed6a81346a6260e713",
+          "png": {
+            "base": "8e166a15b208912f3d178b41417cae941be0b1db038efa163e412adb7b5fbeaf",
+            "next": "8e166a15b208912f3d178b41417cae941be0b1db038efa163e412adb7b5fbeaf"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true,
+          "fullAppDiff": null
+        },
+        {
+          "ch": "USH",
+          "keyboard": true,
+          "pro": 1130
+        }
+      ]
+    },
+    {
+      "st": "NY",
+      "seed": 91,
+      "warm": 100,
+      "pt": "D",
+      "direct": [],
+      "actual": [
+        {
+          "ch": "SH",
+          "mode": "party",
+          "seats": 150,
+          "svgHash": "c6b0ffda0c00cc41d77107b417f66fc6be45f1367f3a3936733b8186ca47ce40",
+          "stateHash": "70eb2332d5f506378672ff166d31c7366a5c3504597af4df411906e28ea732c3",
+          "png": {
+            "base": "23990b8343f3c1d9eb1974242da6e4e123b80fe0ae4d0cb00f2add3b3b7cc7eb",
+            "next": "23990b8343f3c1d9eb1974242da6e4e123b80fe0ae4d0cb00f2add3b3b7cc7eb"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true,
+          "fullAppDiff": null
+        },
+        {
+          "ch": "SH",
+          "mode": "b467",
+          "seats": 150,
+          "svgHash": "d7e35e81f922802c3dbe2b9b85248d3698f4e281f2d58f8cef0ad7a7148a5b8a",
+          "stateHash": "70eb2332d5f506378672ff166d31c7366a5c3504597af4df411906e28ea732c3",
+          "png": {
+            "base": "87f65c64eef0ab87de63e6ed1656e9ca818d4a3ddff1f0e458244bdac255a38f",
+            "next": "87f65c64eef0ab87de63e6ed1656e9ca818d4a3ddff1f0e458244bdac255a38f"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true,
+          "fullAppDiff": null
+        },
+        {
+          "ch": "SH",
+          "mode": "trust",
+          "seats": 150,
+          "svgHash": "598021dcaa347db30cba605a9dba3701125a9805f3af64f9ce7f2ba98949545a",
+          "stateHash": "70eb2332d5f506378672ff166d31c7366a5c3504597af4df411906e28ea732c3",
+          "png": {
+            "base": "d05c73e3e16078e036688856d5400e83a20b6e55599f381d8845a973599f5374",
+            "next": "d05c73e3e16078e036688856d5400e83a20b6e55599f381d8845a973599f5374"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true,
+          "fullAppDiff": null
+        },
+        {
+          "ch": "SH",
+          "mode": "b467",
+          "seats": 150,
+          "svgHash": "d7e35e81f922802c3dbe2b9b85248d3698f4e281f2d58f8cef0ad7a7148a5b8a",
+          "stateHash": "70eb2332d5f506378672ff166d31c7366a5c3504597af4df411906e28ea732c3",
+          "png": {
+            "base": "87f65c64eef0ab87de63e6ed1656e9ca818d4a3ddff1f0e458244bdac255a38f",
+            "next": "87f65c64eef0ab87de63e6ed1656e9ca818d4a3ddff1f0e458244bdac255a38f"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true,
+          "fullAppDiff": null
+        },
+        {
+          "ch": "SH",
+          "keyboard": true,
+          "pro": 126
+        },
+        {
+          "ch": "USH",
+          "mode": "party",
+          "seats": 435,
+          "svgHash": "f9889ad190d17efb5919c215c56410db1e1fbb51f54ee5988d84da6c27c46a2f",
+          "stateHash": "70eb2332d5f506378672ff166d31c7366a5c3504597af4df411906e28ea732c3",
+          "png": {
+            "base": "3fc6c20cc65d478ad549486557e00f4c1cb4d258659eef3c4cef0613f31beb20",
+            "next": "3fc6c20cc65d478ad549486557e00f4c1cb4d258659eef3c4cef0613f31beb20"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true,
+          "fullAppDiff": null
+        },
+        {
+          "ch": "USH",
+          "mode": "b469",
+          "seats": 435,
+          "svgHash": "23c42b4b961f405856d2effadfec2c3ece1e53e21972a6decbc276554201ecf0",
+          "stateHash": "70eb2332d5f506378672ff166d31c7366a5c3504597af4df411906e28ea732c3",
+          "png": {
+            "base": "dbd8228aca8a323b402ef2c91bf02ae97cc5d75bf43d1325c9a986a44896819a",
+            "next": "dbd8228aca8a323b402ef2c91bf02ae97cc5d75bf43d1325c9a986a44896819a"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true,
+          "fullAppDiff": null
+        },
+        {
+          "ch": "USH",
+          "mode": "trust",
+          "seats": 435,
+          "svgHash": "c09b0de33217dd9403ca5d41e255f70a9695c19b745c232175bae91c9a4cd893",
+          "stateHash": "70eb2332d5f506378672ff166d31c7366a5c3504597af4df411906e28ea732c3",
+          "png": {
+            "base": "925db0425726995aeef23bcbd62441d9b71926a331a76bffc5a78f733603bacf",
+            "next": "925db0425726995aeef23bcbd62441d9b71926a331a76bffc5a78f733603bacf"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true,
+          "fullAppDiff": null
+        },
+        {
+          "ch": "USH",
+          "mode": "b469",
+          "seats": 435,
+          "svgHash": "23c42b4b961f405856d2effadfec2c3ece1e53e21972a6decbc276554201ecf0",
+          "stateHash": "70eb2332d5f506378672ff166d31c7366a5c3504597af4df411906e28ea732c3",
+          "png": {
+            "base": "dbd8228aca8a323b402ef2c91bf02ae97cc5d75bf43d1325c9a986a44896819a",
+            "next": "dbd8228aca8a323b402ef2c91bf02ae97cc5d75bf43d1325c9a986a44896819a"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true,
+          "fullAppDiff": null
+        },
+        {
+          "ch": "USH",
+          "keyboard": true,
+          "pro": 3351
+        }
+      ]
+    },
+    {
+      "st": "CA",
+      "seed": 81,
+      "warm": 12,
+      "pt": "R",
+      "direct": [],
+      "actual": [
+        {
+          "ch": "SH",
+          "mode": "party",
+          "seats": 80,
+          "svgHash": "1393cc8aae7e0fefce31ea13da8f2d2c6b25f1635b3626fa2323d880cc3139f0",
+          "stateHash": "c27dcd48673315d1336f4fa8cdf5833f1694c256a92554ed3d4a0fbead22057c",
+          "png": {
+            "base": "c6fd0ba9ab4d88515d8c5635389c27749b0cba686d0d8d23b2ac8e28b337acd5",
+            "next": "c6fd0ba9ab4d88515d8c5635389c27749b0cba686d0d8d23b2ac8e28b337acd5"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true,
+          "fullAppDiff": null
+        },
+        {
+          "ch": "SH",
+          "mode": "b36",
+          "seats": 80,
+          "svgHash": "4169f3461441bef096eb2f8e6cbd25e28129989e07047c14e2326e697d0de77f",
+          "stateHash": "c27dcd48673315d1336f4fa8cdf5833f1694c256a92554ed3d4a0fbead22057c",
+          "png": {
+            "base": "7bae277ee055b80e8c11ca676264221d9d85a279904a2488110d5a7c32c07b64",
+            "next": "7bae277ee055b80e8c11ca676264221d9d85a279904a2488110d5a7c32c07b64"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true,
+          "fullAppDiff": null
+        },
+        {
+          "ch": "SH",
+          "mode": "trust",
+          "seats": 80,
+          "svgHash": "67e6bb7cf4b474fe473858d07ec03c2b6fbf753fb7b1614fa80fb0144d73ff6e",
+          "stateHash": "c27dcd48673315d1336f4fa8cdf5833f1694c256a92554ed3d4a0fbead22057c",
+          "png": {
+            "base": "ef9055cb03f53fd3f27db9215220d140cdc066d80181c0c65d86adae980b8ec6",
+            "next": "ef9055cb03f53fd3f27db9215220d140cdc066d80181c0c65d86adae980b8ec6"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true,
+          "fullAppDiff": null
+        },
+        {
+          "ch": "SH",
+          "mode": "b36",
+          "seats": 80,
+          "svgHash": "4169f3461441bef096eb2f8e6cbd25e28129989e07047c14e2326e697d0de77f",
+          "stateHash": "c27dcd48673315d1336f4fa8cdf5833f1694c256a92554ed3d4a0fbead22057c",
+          "png": {
+            "base": "7bae277ee055b80e8c11ca676264221d9d85a279904a2488110d5a7c32c07b64",
+            "next": "7bae277ee055b80e8c11ca676264221d9d85a279904a2488110d5a7c32c07b64"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true,
+          "fullAppDiff": null
+        },
+        {
+          "ch": "SH",
+          "keyboard": true,
+          "pro": 74
+        },
+        {
+          "ch": "USH",
+          "mode": "party",
+          "seats": 435,
+          "svgHash": "202a23ae571002d72821d69ca4eef36ae70e01a3e55cb9664ca047b7e9e367cc",
+          "stateHash": "c27dcd48673315d1336f4fa8cdf5833f1694c256a92554ed3d4a0fbead22057c",
+          "png": {
+            "base": "e2e1774b6867167f938224271eddfccb3500279dccf4bebb46982041ea2f79a3",
+            "next": "e2e1774b6867167f938224271eddfccb3500279dccf4bebb46982041ea2f79a3"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true,
+          "fullAppDiff": null
+        },
+        {
+          "ch": "USH",
+          "mode": "b61",
+          "seats": 435,
+          "svgHash": "eb88eb245cb1a18a3be8774a7d9af61f0c3b9a20daa9822cef405fbdaca198b1",
+          "stateHash": "c27dcd48673315d1336f4fa8cdf5833f1694c256a92554ed3d4a0fbead22057c",
+          "png": {
+            "base": "deff1d753f4216ea31384b3d5bd7cc06c9940f73fd856d3a0309093d4b80c529",
+            "next": "deff1d753f4216ea31384b3d5bd7cc06c9940f73fd856d3a0309093d4b80c529"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true,
+          "fullAppDiff": null
+        },
+        {
+          "ch": "USH",
+          "mode": "trust",
+          "seats": 435,
+          "svgHash": "7fd18a5ebae61ac772ac1d12a9ffba5904635ca699648d6a7f4d0d0a3838cf76",
+          "stateHash": "c27dcd48673315d1336f4fa8cdf5833f1694c256a92554ed3d4a0fbead22057c",
+          "png": {
+            "base": "925db0425726995aeef23bcbd62441d9b71926a331a76bffc5a78f733603bacf",
+            "next": "925db0425726995aeef23bcbd62441d9b71926a331a76bffc5a78f733603bacf"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true,
+          "fullAppDiff": null
+        },
+        {
+          "ch": "USH",
+          "mode": "b61",
+          "seats": 435,
+          "svgHash": "eb88eb245cb1a18a3be8774a7d9af61f0c3b9a20daa9822cef405fbdaca198b1",
+          "stateHash": "c27dcd48673315d1336f4fa8cdf5833f1694c256a92554ed3d4a0fbead22057c",
+          "png": {
+            "base": "deff1d753f4216ea31384b3d5bd7cc06c9940f73fd856d3a0309093d4b80c529",
+            "next": "deff1d753f4216ea31384b3d5bd7cc06c9940f73fd856d3a0309093d4b80c529"
+          },
+          "pngEqual": true,
+          "fullAppEqual": true,
+          "fullAppDiff": null
+        },
+        {
+          "ch": "USH",
+          "keyboard": true,
+          "pro": 1036
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "browser": "158.0.8127.0",
+  "accept": {
+    "direct": false,
+    "actual": true,
+    "nonBillUnchanged": true
+  }
+}

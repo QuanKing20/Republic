@@ -1,0 +1,46 @@
+[
+  {
+    "attempt": 1,
+    "failure": "locator.click: Timeout 30000ms exceeded.",
+    "cases": [
+      {
+        "state": "OH",
+        "direct": 16,
+        "actual": 0
+      }
+    ]
+  },
+  {
+    "attempt": 2,
+    "failure": "AssertionError [ERR_ASSERTION]: OH SH no real bill",
+    "cases": [
+      {
+        "state": "OH",
+        "direct": 16,
+        "actual": 0
+      }
+    ]
+  },
+  {
+    "attempt": 3,
+    "failure": "Error: no selectable bill OH SH",
+    "cases": [
+      {
+        "state": "OH",
+        "direct": 16,
+        "actual": 0
+      }
+    ]
+  },
+  {
+    "attempt": 4,
+    "failure": "locator.click: Timeout 5000ms exceeded.",
+    "cases": [
+      {
+        "state": "OH",
+        "direct": 16,
+        "actual": 5
+      }
+    ]
+  }
+]
