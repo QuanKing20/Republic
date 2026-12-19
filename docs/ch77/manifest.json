@@ -1,0 +1,240 @@
+{
+  "schema": "republic-ch75-portrait/1",
+  "base": "CH73 package dist/ChamberV849/Game (republic-ch73-package-gate-keyboard/1, 26 modes)",
+  "sourceHead": "0083e09ecdfc7b814cdbf8e7ca2107d84df38b62",
+  "baseManifest": {
+    "file": "CH73-MANIFEST.json",
+    "schema": "republic-ch73-package-gate-keyboard/1",
+    "pin": "8a1966860a54d6123f6b14f7053307e36a4493be",
+    "modes": 26
+  },
+  "ignoredHistoricalManifests": [
+    "CH65-MANIFEST.json",
+    "CH68-MANIFEST.json",
+    "CH71-MANIFEST.json"
+  ],
+  "pinPreflight": "SKIPPED by --no-preflight",
+  "changedSources": {
+    "index.html": {
+      "before": "d4ddbc53f37f11ef0afe5c4c3b976aeda0be20bf9c6292f65ece4d39433ccb69",
+      "after": "134471da1a155a4ca9a4b4da44cf913fbf2dbd52e707a475c54f428f4af6aa23",
+      "why": "adds src/pid75.css (head) and src/pid75.js (after main.js and every earlier layer)"
+    },
+    "src/screens.js": {
+      "before": "c89215dd86cd4c43880884f9f4c1d68ebdcfe6fd40daf14ab6f21c0fac21f26a",
+      "after": "112287c69c1928a219f9f2356b84ffb801c1b32b443fdc7821b2bfa7353b7b6f",
+      "why": "leaders panel synthetic id name.length*7+3 -> negative id when the overlay is on (identical behaviour with the switch off)"
+    }
+  },
+  "modes": [
+    {
+      "id": "default",
+      "label": "Default \u00b7 all overlays off",
+      "query": "Game/index.html",
+      "note": "Exact V8.4.2 default presentation; no automatic winner."
+    },
+    {
+      "id": "ch58",
+      "label": "CH58 finish",
+      "query": "Game/index.html?ch58=on",
+      "note": "Cross-screen finish overlay."
+    },
+    {
+      "id": "people-a",
+      "label": "People A \u00b7 Directory cards",
+      "query": "Game/index.html?ch57=A",
+      "note": "CH57 People A with CH61-R1 header/compact fixes."
+    },
+    {
+      "id": "people-b",
+      "label": "People B \u00b7 Split directory",
+      "query": "Game/index.html?ch57=B",
+      "note": "CH57 People B with content-aware hero."
+    },
+    {
+      "id": "people-c",
+      "label": "People C \u00b7 Compact table",
+      "query": "Game/index.html?ch57=C",
+      "note": "CH57 People C with content-aware hero."
+    },
+    {
+      "id": "people-a-cat2",
+      "label": "People A + catalog v2",
+      "query": "Game/index.html?ch57=A&ch57cat=1",
+      "note": "New career only: 112 identities (12 appended CH57 identities)."
+    },
+    {
+      "id": "elections-a",
+      "label": "Elections A \u00b7 Race board",
+      "query": "Game/index.html?elx=1",
+      "note": "CH56 Elections A."
+    },
+    {
+      "id": "elections-b",
+      "label": "Elections B \u00b7 Ballot sheet",
+      "query": "Game/index.html?elx=2",
+      "note": "CH56 Elections B with CH61-R1 contrast fix."
+    },
+    {
+      "id": "elections-c",
+      "label": "Elections C \u00b7 Terrain desk",
+      "query": "Game/index.html?elx=3",
+      "note": "CH56 Elections C."
+    },
+    {
+      "id": "office-a",
+      "label": "Office A \u00b7 Triage desk",
+      "query": "Game/index.html?ofx=1",
+      "note": "CH56 Office A with CH61-R1 queue contrast fix."
+    },
+    {
+      "id": "office-b",
+      "label": "Office B \u00b7 Day sheet",
+      "query": "Game/index.html?ofx=2",
+      "note": "CH56 Office B with CH61-R1 power-card contrast fix."
+    },
+    {
+      "id": "office-c",
+      "label": "Office C \u00b7 Authority board",
+      "query": "Game/index.html?ofx=3",
+      "note": "CH56 Office C with CH61-R1 contrast fix."
+    },
+    {
+      "id": "ch59-a",
+      "label": "CH59 A \u00b7 Analytic layouts",
+      "query": "Game/index.html?ch59=on&ch59v=A",
+      "note": "Economy/Energy/History/Justice layouts."
+    },
+    {
+      "id": "ch59-b",
+      "label": "CH59 B \u00b7 Analytic layouts",
+      "query": "Game/index.html?ch59=on&ch59v=B",
+      "note": "Alternate compact analytic layouts."
+    },
+    {
+      "id": "ch52",
+      "label": "CH52 \u00b7 Institutional overlay",
+      "query": "Game/index.html?ch52=on",
+      "note": "Laws status index/filter, Courts docket first, Justice levers."
+    },
+    {
+      "id": "ch63-both",
+      "label": "CH63 \u00b7 CH52 + CH59 together",
+      "query": "Game/index.html?ch63=on",
+      "note": "Both switches on, with CH63 resolved precedence."
+    },
+    {
+      "id": "stories-a",
+      "label": "Stories A \u00b7 Case workbench",
+      "query": "Game/index.html?ch67s=A",
+      "note": "CH67 Stories workbench: file list left, selected decision and record right."
+    },
+    {
+      "id": "stories-b",
+      "label": "Stories B \u00b7 Agenda",
+      "query": "Game/index.html?ch67s=B",
+      "note": "CH67 Stories agenda: live decisions on cards with world chronology alongside."
+    },
+    {
+      "id": "laws-a",
+      "label": "Laws A \u00b7 Register",
+      "query": "Game/index.html?ch67l=A",
+      "note": "CH67 Lawbook register: status chips, dense table, provisions and history pane."
+    },
+    {
+      "id": "laws-b",
+      "label": "Laws B \u00b7 Statute book",
+      "query": "Game/index.html?ch67l=B",
+      "note": "CH67 Lawbook statute book: status rail, chapters by year, expandable laws."
+    },
+    {
+      "id": "provisional-combined",
+      "label": "Provisional \u00b7 Laws A + Stories B",
+      "query": "Game/index.html?ch67l=A&ch67s=B",
+      "note": "Reviewer's provisional preference; not selected automatically and not a release choice."
+    },
+    {
+      "id": "chamber-a",
+      "label": "Chamber A \u00b7 Floor board",
+      "query": "Game/index.html?ch70c=A",
+      "note": "CH70 Chamber A: seating plan and live desk beside each other."
+    },
+    {
+      "id": "chamber-b",
+      "label": "Chamber B \u00b7 Rail board",
+      "query": "Game/index.html?ch70c=B",
+      "note": "CH70 Chamber B: desk left, hemicycle centre, floor right."
+    },
+    {
+      "id": "history-a",
+      "label": "History A \u00b7 Ledger",
+      "query": "Game/index.html?ch70h=A",
+      "note": "CH70 History A: chronological career ledger with production record panels."
+    },
+    {
+      "id": "history-b",
+      "label": "History B \u00b7 Year board",
+      "query": "Game/index.html?ch70h=B",
+      "note": "CH70 History B: year columns with production record panels below."
+    },
+    {
+      "id": "provisional-full",
+      "label": "Provisional full play \u00b7 Chamber B + History A + Laws A + Stories B",
+      "query": "Game/index.html?ch70c=B&ch70h=A&ch67l=A&ch67s=B",
+      "note": "CH71 provisional full-play combination: Chamber B, History A, Laws A, Stories B. Not selected automatically; not a release choice."
+    },
+    {
+      "id": "portrait-ids",
+      "label": "Portrait identity \u00b7 allocation only",
+      "query": "Game/index.html?pid75=1",
+      "note": "CH75: one permanent painted face per person, allocated at new game, quarter end and load; never at render. Gaps are drawn and dashed."
+    },
+    {
+      "id": "portrait-full",
+      "label": "Portrait identity + compact People",
+      "query": "Game/index.html?pid75=full&ch70c=B&ch70h=A&ch67l=A&ch67s=B",
+      "note": "CH75 candidate full mode: allocation plus compact People header and filters (more complete cards on the first screen)."
+    }
+  ],
+  "files": {
+    "src/pid75.js": {
+      "sha256": "c967ec3ad5adfdd27ff4cd0c502603db966f8f3c5e0bb9add29cdaac62455249",
+      "bytes": 10246
+    },
+    "src/pid75.css": {
+      "sha256": "a459be36108617e7a0891a63d2857af29eb99e12891521c9f2df4a06d128081e",
+      "bytes": 3204
+    }
+  },
+  "rules": [
+    {
+      "rule": "overlay loads after main.js",
+      "result": "ok"
+    },
+    {
+      "rule": "no query = no overlay effect (code is guarded by p75On)",
+      "result": "ok"
+    },
+    {
+      "rule": "leaders patch present",
+      "result": "ok"
+    },
+    {
+      "rule": "no nested ZIP",
+      "result": "ok"
+    },
+    {
+      "rule": "28 modes: the 26 CH73 mode ids first, in order, then the two portrait modes",
+      "result": "ok"
+    },
+    {
+      "rule": "every file of the base other than the two recorded changes and the two overlay files is byte-identical",
+      "result": "ok"
+    },
+    {
+      "rule": "portrait catalog untouched",
+      "result": "ok"
+    }
+  ],
+  "note": "Built on the CH73 package (dist/ChamberV849) rebuilt from the pinned chain. The base manifest is selected by exact name, schema, pin and file hashes; other CH*-MANIFEST.json files are never read for modes."
+}

@@ -1,0 +1,30 @@
+{
+  "schema": "republic-ch77-portrait-preview/1",
+  "label": "INTERNAL COMPARISON \u2014 NOT AN APPROVED RELEASE",
+  "branch": "claude/ch77-portrait-layer-1219",
+  "base": "0083e09ecdfc7b814cdbf8e7ca2107d84df38b62",
+  "pinnedCh71": "8a1966860a54d6123f6b14f7053307e36a4493be",
+  "pinnedCh70": "19a50c7c9c4f1849e65e666b36108f87f7e4c0a3",
+  "files": 716,
+  "indexSha256": "134471da1a155a4ca9a4b4da44cf913fbf2dbd52e707a475c54f428f4af6aa23",
+  "launcherSha256": "429e6af10863f5665d6d2e8bb8d706d4efaa34ddc388f01d39a48f6244e02890",
+  "modes": 28,
+  "zip": "dist/Republic-CH77-Portrait-Preview-1219.zip",
+  "bytes": 18624434,
+  "sha256": "473bf6e61243158c5f88c1740be07eaf35a2aab4f6ab701559a79ef87ea6d9db",
+  "entries": 719,
+  "verifiedExtractionFiles": 716,
+  "badFiles": 0,
+  "nestedZips": 0,
+  "contains": [
+    "Game/ (CH73 package: CH71 candidate + CH73 keyboard overlay + CH70 + CH66/67/68 layers, plus the CH75 portrait overlay and one recorded screens.js patch)",
+    "LAUNCH.html (28 modes: the 26 CH73 modes in order, default all-off, then two portrait modes)",
+    "CH75-MANIFEST.json",
+    "CH73-INHERITED.json",
+    "CH71-INHERITED.json",
+    "START HERE.html",
+    "INTERNAL-COMPARISON-NOT-FOR-RELEASE.txt",
+    "PACKAGE-README.txt",
+    "PACKAGE-SHA256SUMS.txt"
+  ]
+}

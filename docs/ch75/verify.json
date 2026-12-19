@@ -1,0 +1,362 @@
+{
+  "schema": "republic-ch75-verify/1",
+  "sizes": [
+    "1280x720",
+    "1440x900",
+    "1920x1080",
+    "2560x1600"
+  ],
+  "modes": {
+    "off": {
+      "1280x720": {
+        "controls": {
+          "total": 54,
+          "visible": 54,
+          "tabsFiltersSearch": true
+        },
+        "total": 36,
+        "complete": 0,
+        "painted": 36,
+        "proceduralOrGap": 0,
+        "gapMarked": 0,
+        "duplicatePaintedInView": 9,
+        "firstCardTop": 592,
+        "vh": 720,
+        "tabsToFirstCard": 37,
+        "roster": {
+          "people": 148,
+          "painted": 148,
+          "distinct": 67,
+          "sharedGroups": 46,
+          "sharedPeople": 127,
+          "coverage": 100
+        },
+        "errs": 0,
+        "failed": 0
+      },
+      "1440x900": {
+        "controls": {
+          "total": 54,
+          "visible": 54,
+          "tabsFiltersSearch": true
+        },
+        "total": 36,
+        "complete": 2,
+        "painted": 36,
+        "proceduralOrGap": 0,
+        "gapMarked": 0,
+        "duplicatePaintedInView": 9,
+        "firstCardTop": 582,
+        "vh": 900,
+        "tabsToFirstCard": 37,
+        "roster": {
+          "people": 148,
+          "painted": 148,
+          "distinct": 67,
+          "sharedGroups": 46,
+          "sharedPeople": 127,
+          "coverage": 100
+        },
+        "errs": 0,
+        "failed": 0
+      },
+      "1920x1080": {
+        "controls": {
+          "total": 54,
+          "visible": 54,
+          "tabsFiltersSearch": true
+        },
+        "total": 36,
+        "complete": 6,
+        "painted": 36,
+        "proceduralOrGap": 0,
+        "gapMarked": 0,
+        "duplicatePaintedInView": 9,
+        "firstCardTop": 586,
+        "vh": 1080,
+        "tabsToFirstCard": 37,
+        "roster": {
+          "people": 148,
+          "painted": 148,
+          "distinct": 67,
+          "sharedGroups": 46,
+          "sharedPeople": 127,
+          "coverage": 100
+        },
+        "errs": 0,
+        "failed": 0
+      },
+      "2560x1600": {
+        "controls": {
+          "total": 54,
+          "visible": 54,
+          "tabsFiltersSearch": true
+        },
+        "total": 36,
+        "complete": 9,
+        "painted": 36,
+        "proceduralOrGap": 0,
+        "gapMarked": 0,
+        "duplicatePaintedInView": 9,
+        "firstCardTop": 794,
+        "vh": 1600,
+        "tabsToFirstCard": 37,
+        "roster": {
+          "people": 148,
+          "painted": 148,
+          "distinct": 67,
+          "sharedGroups": 46,
+          "sharedPeople": 127,
+          "coverage": 100
+        },
+        "errs": 0,
+        "failed": 0
+      }
+    },
+    "ids": {
+      "1280x720": {
+        "controls": {
+          "total": 54,
+          "visible": 54,
+          "tabsFiltersSearch": true
+        },
+        "total": 36,
+        "complete": 0,
+        "painted": 26,
+        "proceduralOrGap": 10,
+        "gapMarked": 10,
+        "duplicatePaintedInView": 0,
+        "firstCardTop": 592,
+        "vh": 720,
+        "tabsToFirstCard": 37,
+        "roster": {
+          "people": 148,
+          "painted": 72,
+          "distinct": 72,
+          "sharedGroups": 0,
+          "sharedPeople": 0,
+          "coverage": 48.65
+        },
+        "errs": 0,
+        "failed": 0
+      },
+      "1440x900": {
+        "controls": {
+          "total": 54,
+          "visible": 54,
+          "tabsFiltersSearch": true
+        },
+        "total": 36,
+        "complete": 2,
+        "painted": 26,
+        "proceduralOrGap": 10,
+        "gapMarked": 10,
+        "duplicatePaintedInView": 0,
+        "firstCardTop": 582,
+        "vh": 900,
+        "tabsToFirstCard": 37,
+        "roster": {
+          "people": 148,
+          "painted": 72,
+          "distinct": 72,
+          "sharedGroups": 0,
+          "sharedPeople": 0,
+          "coverage": 48.65
+        },
+        "errs": 0,
+        "failed": 0,
+        "stats": {
+          "roster": 898,
+          "painted": 99,
+          "gaps": 799,
+          "distinct": 99,
+          "sharedPeople": 0,
+          "sharedGroups": 0,
+          "library": 100,
+          "migrated": 0
+        }
+      },
+      "1920x1080": {
+        "controls": {
+          "total": 54,
+          "visible": 54,
+          "tabsFiltersSearch": true
+        },
+        "total": 36,
+        "complete": 6,
+        "painted": 26,
+        "proceduralOrGap": 10,
+        "gapMarked": 10,
+        "duplicatePaintedInView": 0,
+        "firstCardTop": 586,
+        "vh": 1080,
+        "tabsToFirstCard": 37,
+        "roster": {
+          "people": 148,
+          "painted": 72,
+          "distinct": 72,
+          "sharedGroups": 0,
+          "sharedPeople": 0,
+          "coverage": 48.65
+        },
+        "errs": 0,
+        "failed": 0
+      },
+      "2560x1600": {
+        "controls": {
+          "total": 54,
+          "visible": 54,
+          "tabsFiltersSearch": true
+        },
+        "total": 36,
+        "complete": 9,
+        "painted": 26,
+        "proceduralOrGap": 10,
+        "gapMarked": 10,
+        "duplicatePaintedInView": 0,
+        "firstCardTop": 794,
+        "vh": 1600,
+        "tabsToFirstCard": 37,
+        "roster": {
+          "people": 148,
+          "painted": 72,
+          "distinct": 72,
+          "sharedGroups": 0,
+          "sharedPeople": 0,
+          "coverage": 48.65
+        },
+        "errs": 0,
+        "failed": 0
+      }
+    },
+    "full": {
+      "1280x720": {
+        "controls": {
+          "total": 54,
+          "visible": 54,
+          "tabsFiltersSearch": true
+        },
+        "total": 36,
+        "complete": 4,
+        "painted": 26,
+        "proceduralOrGap": 10,
+        "gapMarked": 10,
+        "duplicatePaintedInView": 0,
+        "firstCardTop": 421,
+        "vh": 720,
+        "tabsToFirstCard": 37,
+        "roster": {
+          "people": 148,
+          "painted": 72,
+          "distinct": 72,
+          "sharedGroups": 0,
+          "sharedPeople": 0,
+          "coverage": 48.65
+        },
+        "errs": 0,
+        "failed": 0
+      },
+      "1440x900": {
+        "controls": {
+          "total": 54,
+          "visible": 54,
+          "tabsFiltersSearch": true
+        },
+        "total": 36,
+        "complete": 6,
+        "painted": 26,
+        "proceduralOrGap": 10,
+        "gapMarked": 10,
+        "duplicatePaintedInView": 0,
+        "firstCardTop": 411,
+        "vh": 900,
+        "tabsToFirstCard": 37,
+        "roster": {
+          "people": 148,
+          "painted": 72,
+          "distinct": 72,
+          "sharedGroups": 0,
+          "sharedPeople": 0,
+          "coverage": 48.65
+        },
+        "errs": 0,
+        "failed": 0,
+        "stats": {
+          "roster": 898,
+          "painted": 99,
+          "gaps": 799,
+          "distinct": 99,
+          "sharedPeople": 0,
+          "sharedGroups": 0,
+          "library": 100,
+          "migrated": 0
+        }
+      },
+      "1920x1080": {
+        "controls": {
+          "total": 54,
+          "visible": 54,
+          "tabsFiltersSearch": true
+        },
+        "total": 36,
+        "complete": 15,
+        "painted": 26,
+        "proceduralOrGap": 10,
+        "gapMarked": 10,
+        "duplicatePaintedInView": 0,
+        "firstCardTop": 415,
+        "vh": 1080,
+        "tabsToFirstCard": 37,
+        "roster": {
+          "people": 148,
+          "painted": 72,
+          "distinct": 72,
+          "sharedGroups": 0,
+          "sharedPeople": 0,
+          "coverage": 48.65
+        },
+        "errs": 0,
+        "failed": 0
+      },
+      "2560x1600": {
+        "controls": {
+          "total": 54,
+          "visible": 54,
+          "tabsFiltersSearch": true
+        },
+        "total": 36,
+        "complete": 18,
+        "painted": 26,
+        "proceduralOrGap": 10,
+        "gapMarked": 10,
+        "duplicatePaintedInView": 0,
+        "firstCardTop": 566,
+        "vh": 1600,
+        "tabsToFirstCard": 37,
+        "roster": {
+          "people": 148,
+          "painted": 72,
+          "distinct": 72,
+          "sharedGroups": 0,
+          "sharedPeople": 0,
+          "coverage": 48.65
+        },
+        "errs": 0,
+        "failed": 0
+      }
+    }
+  },
+  "order": {
+    "a": {
+      "pf75": "10487 bytes",
+      "faces": 26
+    },
+    "b": {
+      "pf75": "10487 bytes",
+      "faces": 26
+    },
+    "identical": true
+  },
+  "errors": [],
+  "renderPure": true
+}
