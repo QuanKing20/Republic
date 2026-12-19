@@ -1,0 +1,14 @@
+/* TECH-UI pilot 1: Executive header. Contract: a banner's height follows its content (tu.base banner rule),
+   so a long subtitle can never be cut off by a fixed pixel height.
+   Written in @layer tu.pilot. Layered !important declarations outrank unlayered !important ones, so this overrides
+   a legacy fixed-height overlay without raising selector weight or adding another !important arms race.
+   Scope is exactly the Executive screen header; nothing else is selected. Not installed in the game. */
+@layer tu.pilot {
+  .shell .view[data-screen="Executive"] > header.scene {
+    height: auto !important; min-height: 84px !important; overflow: visible !important;
+  }
+  .shell .view[data-screen="Executive"] > header.scene .cap {
+    position: relative !important; inset: auto !important; height: auto !important; min-height: 84px !important;
+    box-sizing: border-box !important;
+  }
+}

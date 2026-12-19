@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Republic TECH-UI — Chamber component gallery</title>
+<link rel="stylesheet" href="tu.css">
+<style>@layer tu.pilot { /* pilots are loaded by pilot.css; the gallery itself adds no rules */ }</style>
+</head>
+<body style="margin:0;background:#0b1017">
+<div class="tu" data-state="normal" id="tu-root">
+<a class="tu-skip" href="#tu-main">Skip to the components</a>
+<header class="tu-banner" id="tu-banner">
+  <p class="tu-kicker">Technical design foundation · local, not part of the game</p>
+  <h1>Chamber component gallery</h1>
+  <p class="tu-note">Every text, name and figure below is labelled sample text. None of it is game data, and no portrait art is shown as if it belonged to a person.</p>
+</header>
+
+<main id="tu-main" style="display:grid;gap:var(--tu-s5)">
+<section class="tu-panel" aria-labelledby="h-state">
+  <header><h2 id="h-state">Content state</h2><span class="tu-note">Switches every component below</span></header>
+  <div class="tu-row" role="group" aria-label="Content state" id="state-switch">
+    <button class="tu-btn" type="button" data-state-btn="normal" aria-pressed="true">Normal</button>
+    <button class="tu-btn" type="button" data-state-btn="long" aria-pressed="false">Long content</button>
+    <button class="tu-btn" type="button" data-state-btn="empty" aria-pressed="false">Empty</button>
+    <button class="tu-btn" type="button" data-state-btn="loading" aria-pressed="false">Loading</button>
+    <button class="tu-btn" type="button" data-state-btn="error" aria-pressed="false">Error</button>
+    <button class="tu-btn" type="button" data-state-btn="failure" aria-pressed="false">Portrait gap (failure demo)</button>
+  </div>
+  <p class="tu-note" id="state-live" role="status">State: normal</p>
+</section>
+
+<section class="tu-panel" aria-labelledby="h-tok" data-component="tokens">
+  <header><h2 id="h-tok">Tokens</h2><span class="tu-note">Warm Chamber palette, contrast measured live</span></header>
+  <div class="tu-grid" id="swatches" data-contrast-table></div>
+  <div class="tu-grid">
+    <div class="tu-scale" data-component="type-scale" aria-label="Type scale">
+      <span style="font:400 12px var(--tu-sans)">12 px · floor for any visible text</span>
+      <span style="font:400 13px var(--tu-sans)">13 px · secondary</span>
+      <span style="font:400 15px var(--tu-sans)">15 px · body</span>
+      <span style="font:400 18px var(--tu-serif)">18 px · panel head</span>
+      <span style="font:400 22px var(--tu-serif)">22 px · section</span>
+      <span style="font:400 28px var(--tu-serif)">28 px · screen title</span>
+    </div>
+    <div class="tu-scale" data-component="spacing" aria-label="Spacing scale">
+      <span class="tu-space"><i style="width:4px"></i>4</span><span class="tu-space"><i style="width:8px"></i>8</span><span class="tu-space"><i style="width:12px"></i>12</span>
+      <span class="tu-space"><i style="width:16px"></i>16</span><span class="tu-space"><i style="width:24px"></i>24</span><span class="tu-space"><i style="width:32px"></i>32</span><span class="tu-space"><i style="width:48px"></i>48</span>
+    </div>
+  </div>
+</section>
+
+<section class="tu-panel" aria-labelledby="h-ctl" data-component="controls">
+  <header><h2 id="h-ctl">Controls</h2><span class="tu-note">Minimum target 32 px</span></header>
+  <div class="tu-row">
+    <button class="tu-btn tu-primary" type="button">Primary action</button>
+    <button class="tu-btn" type="button">Secondary</button>
+    <button class="tu-btn" type="button" disabled>Unavailable</button>
+    <span class="tu-chip">Neutral</span><span class="tu-chip tu-ok">Settled</span><span class="tu-chip tu-bad">Blocked</span>
+  </div>
+  <div class="tu-tabs" role="tablist" aria-label="Sample tabs" id="tabs">
+    <button class="tu-btn" role="tab" id="t1" aria-selected="true" aria-controls="p1" tabindex="0" type="button">Sample one</button>
+    <button class="tu-btn" role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1" type="button">Sample two</button>
+    <button class="tu-btn" role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1" type="button">Sample three</button>
+  </div>
+  <div role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0"><p>Panel one. Arrow keys move between tabs; Home and End jump.</p></div>
+  <div role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0" hidden><p>Panel two.</p></div>
+  <div role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0" hidden><p>Panel three.</p></div>
+</section>
+
+<section class="tu-panel" aria-labelledby="h-fig" data-component="figures">
+  <header><h2 id="h-fig">Figures</h2><span class="tu-note">Sample numbers, not simulation output</span></header>
+  <div class="tu-v" data-for="normal"><dl class="tu-figures"><div><dt>Sample count</dt><dd><b>1,234</b><small>units, sample</small></dd></div><div><dt>Sample share</dt><dd><b>56.7%</b><small>of sample total</small></dd></div><div><dt>Sample change</dt><dd><b>+2.4 pts</b><small>vs sample prior</small></dd></div><div><dt>Sample ratio</dt><dd><b>0.83</b><small>unitless</small></dd></div></dl></div>
+  <div class="tu-v" data-for="long"><dl class="tu-figures"><div><dt>Sample count with a deliberately long caption that must wrap rather than clip or overflow its column</dt><dd><b>1,234,567,890,123</b><small>units, sample, with a long note that also wraps inside the same cell</small></dd></div><div><dt>Averyveryveryveryveryverylongunbrokenlabelthatmustwrap</dt><dd><b>56.789%</b><small>of sample total</small></dd></div></dl></div>
+  <div class="tu-v" data-for="empty"><div class="tu-empty"><b>No figures to show yet</b><span>Say what is missing and when it will exist; never show a default number.</span></div></div>
+  <div class="tu-v" data-for="loading"><div class="tu-loading" role="status" aria-label="Loading figures"><b>Loading figures</b><div class="tu-bar"></div><div class="tu-bar" style="width:70%"></div></div></div>
+  <div class="tu-v" data-for="error"><div class="tu-error" role="alert"><b>Figures could not be read</b><span>Name the cause and the one next step.</span><span><button class="tu-btn" type="button">Try again</button></span></div></div>
+  <div class="tu-v" data-for="failure"><dl class="tu-figures"><div><dt>Sample count</dt><dd><b>1,234</b><small>units, sample</small></dd></div></dl></div>
+</section>
+
+<div class="tu-grid">
+<section class="tu-panel" aria-labelledby="h-tbl" data-component="table">
+  <header><h2 id="h-tbl">Data table</h2><span class="tu-note">Scrolls in its own region</span></header>
+  <div class="tu-v" data-for="normal failure">
+    <div class="tu-tablewrap" role="region" aria-labelledby="h-tbl" tabindex="0"><table><caption>Sample rows, not game data</caption><thead><tr><th scope="col">Label</th><th scope="col" class="tu-num">Value</th><th scope="col" class="tu-num">Change</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">Sample A</th><td class="tu-num">12.4</td><td class="tu-num">+0.6</td><td>Settled</td></tr><tr><th scope="row">Sample B</th><td class="tu-num">9.1</td><td class="tu-num">−1.2</td><td>Pending</td></tr></tbody></table></div>
+  </div>
+  <div class="tu-v" data-for="long"><div class="tu-tablewrap" role="region" aria-labelledby="h-tbl" tabindex="0"><table><caption>Sample rows with long content</caption><thead><tr><th scope="col">Label</th><th scope="col" class="tu-num">Value</th><th scope="col">Status and notes</th><th scope="col">Another column that forces the table wider than a narrow panel</th></tr></thead><tbody><tr><th scope="row">A sample label long enough to wrap onto several lines inside its cell</th><td class="tu-num">1,234,567.89</td><td>Pending a long explanatory note that must wrap rather than clip or push the page sideways</td><td>Overflowing_identifier_without_any_break_opportunity_at_all</td></tr></tbody></table></div></div>
+  <div class="tu-v" data-for="empty"><div class="tu-empty"><b>No rows</b><span>State the reason the table is empty and what would fill it.</span></div></div>
+  <div class="tu-v" data-for="loading"><div class="tu-loading" role="status" aria-label="Loading table"><b>Loading rows</b><div class="tu-bar"></div><div class="tu-bar"></div><div class="tu-bar" style="width:60%"></div></div></div>
+  <div class="tu-v" data-for="error"><div class="tu-error" role="alert"><b>Rows could not be read</b><span>Name the cause and the one next step.</span></div></div>
+</section>
+
+<section class="tu-panel" aria-labelledby="h-ros" data-component="roster">
+  <header><h2 id="h-ros">Roster row and portrait frames</h2><span class="tu-note">Frames only; no art asserted</span></header>
+  <div class="tu-v" data-for="normal"><ul class="tu-roster">
+    <li class="tu-person"><div class="tu-pt" data-size="sm" data-portrait="frame" role="img" aria-label="Portrait frame, 52 by 62, sample"><svg viewBox="0 0 52 62" aria-hidden="true"><rect width="52" height="62" fill="#262e37"/><circle cx="26" cy="24" r="10" fill="#59554e"/><path d="M6 62c2-18 12-22 20-22s18 4 20 22z" fill="#59554e"/></svg></div><div><b>Sample Person One</b><span class="tu-facts"><span>Sample role</span><span>Sample place</span></span></div></li>
+    <li class="tu-person"><div class="tu-pt" data-size="sm" data-portrait="frame" role="img" aria-label="Portrait frame, 52 by 62, sample"><svg viewBox="0 0 52 62" aria-hidden="true"><rect width="52" height="62" fill="#262e37"/><circle cx="26" cy="24" r="10" fill="#59554e"/><path d="M6 62c2-18 12-22 20-22s18 4 20 22z" fill="#59554e"/></svg></div><div><b>Sample Person Two</b><span class="tu-facts"><span>Sample role</span><span>Sample place</span></span></div></li>
+  </ul>
+  <div class="tu-row" aria-label="Portrait frame sizes">
+    <div class="tu-pt" data-size="xs" data-portrait="frame" role="img" aria-label="Frame xs"></div><div class="tu-pt" data-size="sm" data-portrait="frame" role="img" aria-label="Frame sm"></div><div class="tu-pt" data-size="md" data-portrait="frame" role="img" aria-label="Frame md"></div><div class="tu-pt" data-size="lg" data-portrait="frame" role="img" aria-label="Frame lg"></div>
+  </div></div>
+  <div class="tu-v" data-for="long"><ul class="tu-roster"><li class="tu-person"><div class="tu-pt" data-size="sm" data-portrait="frame" role="img" aria-label="Portrait frame, sample"></div><div><b>A Sample Person With A Very Long Name That Must Wrap Gracefully Without Clipping Anything Else</b><span class="tu-facts"><span>A long sample role title that also needs to wrap inside its column</span><span>Averyveryverylongunbrokenplacenamethatmustwrap</span></span></div></li></ul></div>
+  <div class="tu-v" data-for="empty"><div class="tu-empty"><b>Nobody to list</b><span>Name the filter or condition that produced an empty list.</span></div></div>
+  <div class="tu-v" data-for="loading"><div class="tu-loading" role="status" aria-label="Loading roster"><b>Loading roster</b><div class="tu-bar"></div><div class="tu-bar" style="width:80%"></div></div></div>
+  <div class="tu-v" data-for="error"><div class="tu-error" role="alert"><b>Roster could not be read</b><span>Name the cause and the one next step.</span></div></div>
+  <div class="tu-v" data-for="failure"><ul class="tu-roster"><li class="tu-person"><div class="tu-pt" data-size="sm" data-portrait="missing" role="img" aria-label="Portrait missing">Portrait missing</div><div><b>Sample Person Three</b><span class="tu-facts"><span>This frame stands for a person with no painted portrait. It is a failure, never an acceptable fallback.</span></span></div></li></ul></div>
+</section>
+</div>
+
+<div class="tu-grid">
+<section class="tu-panel" aria-labelledby="h-dec" data-component="decision">
+  <header><h2 id="h-dec">Decision card</h2></header>
+  <div class="tu-v" data-for="normal failure"><div class="tu-decision"><b>Sample decision title</b><p>One line of consequence, stated before the button.</p><div class="tu-row"><button class="tu-btn tu-primary" type="button">Approve the sample</button><button class="tu-btn" type="button">Defer</button></div></div></div>
+  <div class="tu-v" data-for="long"><div class="tu-decision"><b>A sample decision title that is deliberately long enough to wrap onto more than one line</b><p>A deliberately long consequence sentence that must wrap onto several lines while the action buttons below remain fully visible and reachable without scrolling the card itself.</p><div class="tu-row"><button class="tu-btn tu-primary" type="button">Approve the sample with a long label</button><button class="tu-btn" type="button">Defer</button></div></div></div>
+  <div class="tu-v" data-for="empty"><div class="tu-empty"><b>Nothing awaits a decision</b><span>Say what usually appears here.</span></div></div>
+  <div class="tu-v" data-for="loading"><div class="tu-loading" role="status" aria-label="Loading decisions"><b>Loading decisions</b><div class="tu-bar"></div></div></div>
+  <div class="tu-v" data-for="error"><div class="tu-error" role="alert"><b>Decisions could not be read</b><span>Name the cause and the one next step.</span></div></div>
+</section>
+
+<section class="tu-panel" aria-labelledby="h-cht" data-component="chart">
+  <header><h2 id="h-cht">Chart labels</h2><span class="tu-note">Real points only; gaps stay gaps</span></header>
+  <div class="tu-v" data-for="normal long failure"><svg class="tu-chart" viewBox="0 0 360 160" role="img" aria-label="Sample line with three observed points; not game data"><line class="ax" x1="40" y1="130" x2="340" y2="130"/><line class="ax" x1="40" y1="10" x2="40" y2="130"/><polyline class="ln" points="70,100 190,60 310,80"/><circle class="pt" cx="70" cy="100" r="4"/><circle class="pt" cx="190" cy="60" r="4"/><circle class="pt" cx="310" cy="80" r="4"/><text x="70" y="150" text-anchor="middle">Sample Q1</text><text x="190" y="150" text-anchor="middle">Sample Q2</text><text x="310" y="150" text-anchor="middle">Sample Q3</text><text x="36" y="14" text-anchor="end">hi</text><text x="36" y="132" text-anchor="end">lo</text></svg></div>
+  <div class="tu-v" data-for="empty"><div class="tu-empty"><b>No history yet</b><span>Show the one observed point if there is one; never draw an invented trend.</span></div></div>
+  <div class="tu-v" data-for="loading"><div class="tu-loading" role="status" aria-label="Loading chart"><b>Loading chart</b><div class="tu-bar" style="height:60px"></div></div></div>
+  <div class="tu-v" data-for="error"><div class="tu-error" role="alert"><b>Chart could not be drawn</b><span>Name the cause and the one next step.</span></div></div>
+</section>
+</div>
+
+<section class="tu-panel" aria-labelledby="h-cq" data-component="container-query">
+  <header><h2 id="h-cq">Container-query panels</h2><span class="tu-note">Same component, three panel widths</span></header>
+  <div class="tu-row" style="align-items:start">
+    <div style="width:min(100%,300px)"><div class="tu-panel"><div class="tu-person"><div class="tu-pt" data-size="sm" data-portrait="frame" role="img" aria-label="Frame"></div><div><b>Narrow panel</b><span class="tu-facts"><span>stacks</span></span></div></div></div></div>
+    <div style="width:min(100%,640px)"><div class="tu-panel"><div class="tu-person"><div class="tu-pt" data-size="sm" data-portrait="frame" role="img" aria-label="Frame"></div><div><b>Wide panel</b><span class="tu-facts"><span>gains a facts column</span></span></div><span class="tu-facts"><span>extra column</span></span></div></div></div>
+  </div>
+</section>
+</main>
+</div>
+
+<script>
+(function(){
+  var root=document.getElementById('tu-root'),live=document.getElementById('state-live');
+  function setState(s){root.dataset.state=s;document.querySelectorAll('[data-state-btn]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.stateBtn===s))});live.textContent='State: '+s;}
+  document.getElementById('state-switch').addEventListener('click',function(e){var b=e.target.closest('[data-state-btn]');if(b)setState(b.dataset.stateBtn)});
+  var tabs=[].slice.call(document.querySelectorAll('#tabs [role=tab]'));
+  function sel(i){tabs.forEach(function(t,j){var on=i===j;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on});tabs[i].focus();}
+  document.getElementById('tabs').addEventListener('click',function(e){var i=tabs.indexOf(e.target.closest('[role=tab]'));if(i>=0)sel(i)});
+  document.getElementById('tabs').addEventListener('keydown',function(e){var i=tabs.indexOf(document.activeElement),n=tabs.length;if(i<0)return;var k=e.key,j=k==='ArrowRight'?(i+1)%n:k==='ArrowLeft'?(i+n-1)%n:k==='Home'?0:k==='End'?n-1:-1;if(j>=0){e.preventDefault();sel(j)}});
+  var q=new URLSearchParams(location.search).get('state');if(q)setState(q);
+  // live swatches: measured contrast of each ink on each surface it is allowed on
+  var cs=getComputedStyle(root),g=function(n){return cs.getPropertyValue(n).trim()};
+  function lum(h){var c=[1,3,5].map(function(i){var v=parseInt(h.substr(i,2),16)/255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+  function cr(a,b){var x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+  var pairs=[['--tu-ink','--tu-panel'],['--tu-ink','--tu-panel-2'],['--tu-ink','--tu-ground'],['--tu-soft','--tu-panel'],['--tu-soft','--tu-panel-2'],['--tu-soft','--tu-panel-3'],['--tu-accent','--tu-panel'],['--tu-accent-ink','--tu-accent'],['--tu-ok','--tu-panel'],['--tu-danger','--tu-panel'],['--tu-danger','--tu-panel-3'],['--tu-accent','--tu-ground']];
+  var out=document.getElementById('swatches');
+  pairs.forEach(function(p){var f=g(p[0]),b=g(p[1]),r=cr(f,b);var d=document.createElement('div');d.className='tu-sw';d.dataset.pair=p[0]+'/'+p[1];d.dataset.ratio=r.toFixed(2);var i=document.createElement('i');i.style.background=b;i.style.color=f;i.textContent='Aa';i.style.display='grid';i.style.placeItems='center';i.style.font='600 14px var(--tu-sans)';var t=document.createElement('span');t.textContent=p[0].replace('--tu-','')+' on '+p[1].replace('--tu-','')+' · '+r.toFixed(2)+':1';d.append(i,t);out.append(d)});
+})();
+</script>
+</body>
+</html>
