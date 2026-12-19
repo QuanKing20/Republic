@@ -570,6 +570,15 @@
       "dirty": [
         "M docs/career-fix-1219/correction/screenshot-manifest.json"
       ]
+    },
+    {
+      "at": "2026-12-19T19:54:50.953Z",
+      "branch": "freebuff/career-filing-fix-1219",
+      "head": "2c3833125d70a84fce8dc4e0e1e56d46e113c9c1",
+      "owner": "fb2-career-fix-1219",
+      "remote": "b5a9fc5955987db7434543ce22dc3e36358d6b1e",
+      "note": "CAREER-FIX-1219 correction final: screenshot manifest matches receipts; receipt text hashes LF-normalized; tests 12/12",
+      "dirty": []
     }
   ]
 }
