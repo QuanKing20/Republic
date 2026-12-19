@@ -15,7 +15,7 @@
 // --check:   fails closed unless the recorded package receipts match real package ZIP files.
 const fs = require("fs"), path = require("path"), cp = require("child_process");
 const { verifyPackage, ensureAncestry } = require("./gate-lib");
-const { cleanupStale, createScratch } = require("./isolate");
+const { cleanupStale, createScratch, ensureBaseTreeBlobs } = require("./isolate");
 const ROOT = path.resolve(__dirname, "..", "..", "..");
 const mode = process.argv.includes("--prepare") ? "prepare" : process.argv.includes("--check") ? "check" : null;
 if (!mode) { console.error("usage: node tools/qa/ch76/ci-package-gate.js --prepare|--check"); process.exit(2); }
@@ -78,6 +78,8 @@ function publishDist(scratch) {
 function prepare() {
   ensureAncestry(ROOT);
   run(process.execPath, ["tools/qa/ch76/pin-preflight.js", "--fetch"]);
+  const baseBlobs = ensureBaseTreeBlobs(ROOT, BASE_CH73);
+  if (baseBlobs.fetched) console.log("PACKAGE-GATE BASE BLOBS: acquired " + baseBlobs.fetched + " base CH73 tree blob(s) for scratch checkout");
   const stale = cleanupStale(ROOT);
   if (stale.removed.length) console.log("PACKAGE-GATE CLEANUP: removed " + stale.removed.length + " stale scratch worktree(s)");
   const scratch = createScratch(ROOT, { baseCommit: BASE_CH73 });

@@ -8,7 +8,7 @@ The CH76 package gate (`tools/qa/ch76/ci-package-gate.js`) temporarily replaced 
 
 ## Implementation
 
-- `tools/qa/ch76/isolate.js`: creates a disposable detached `git worktree` under the OS temp directory with a PID marker (`republic-ch76-hist-*`), forces a canonical LF checkout (`-c core.autocrlf=false -c core.eol=lf`), and fails closed if any historically raw-hashed input contains CRLF. `cleanupStale()` removes only dead-owner scratch worktrees for this repository (live runs are skipped), prunes worktree metadata and deletes the scratch directory; `createScratch()` always cleans up on setup failure and exposes idempotent `cleanup()`.
+- `tools/qa/ch76/isolate.js`: creates a disposable detached `git worktree` under the OS temp directory with a PID marker (`republic-ch76-hist-*`), forces a canonical LF checkout (`-c core.autocrlf=false -c core.eol=lf`), and fails closed if any historically raw-hashed input contains CRLF. `cleanupStale()` removes only dead-owner scratch worktrees for this repository (live runs are skipped), prunes worktree metadata and deletes the scratch directory; `createScratch()` always cleans up on setup failure and exposes idempotent `cleanup()`. On `blob:none` partial clones, `ensureBaseTreeBlobs()` explicitly fetches the base-CH73 blobs of paths changed since CH73 (bounded, fail-closed) so the full base worktree checkout needs no lazy fetch; the 140 recorded pinned blobs stay unchanged.
 - `tools/qa/ch76/ci-package-gate.js --prepare` now:
   1. unshallows/checks ancestry and runs the fail-closed pin preflight in `ROOT`;
   2. removes stale scratch worktrees left by an interrupted run;
@@ -41,9 +41,9 @@ The CH76 package gate (`tools/qa/ch76/ci-package-gate.js`) temporarily replaced 
 
 Command: `HOSTED_DIR=<extracted hosted artifact dist> node tools/qa/ch84/proof.js`.
 
-- **Deliberate failure** at `scratch-created`: exit 1, failpoint reported, scratch dirs `[]`, scratch worktrees `[]`, tracked files unchanged. 14.0 s.
-- **Forced SIGKILL** at `historical-built` (53.6 s into prepare, after historical chain/package verification, before CH76 overlay): scratch `src/util.js` LF SHA-256 `34fd1d12…` equals base CH73 blob while live `src/util.js` stays corrected `c200f5bd…`; live tracked hashes unchanged while paused and after kill; scratch worktree remains listed and isolated. Signal `SIGKILL`, total 55.1 s.
-- **Recovery**: next `ci-package-gate.js --prepare` logs `PACKAGE-GATE CLEANUP: removed 1 stale scratch worktree(s)`, exits 0 in 78.9 s; scratch dirs/worktrees `[]`; tracked digest and `git status` unchanged; `--check` exit 0 in 0.19 s.
+- **Deliberate failure** at `scratch-created`: exit 1, failpoint reported, scratch dirs `[]`, scratch worktrees `[]`, tracked files unchanged. Exact local timings are in `docs/ch84/evidence.json` (about 14 s per gate invocation with pin preflight).
+- **Forced SIGKILL** at `historical-built` (after historical chain/package verification, before CH76 overlay): scratch `src/util.js` LF SHA-256 `34fd1d12…` equals base CH73 blob while live `src/util.js` stays corrected `c200f5bd…`; live tracked hashes unchanged while paused and after kill; scratch worktree remains listed and isolated.
+- **Recovery**: next `ci-package-gate.js --prepare` logs `PACKAGE-GATE CLEANUP: removed 1 stale scratch worktree(s)`, exits 0; scratch dirs/worktrees `[]`; tracked digest and `git status` unchanged; `--check` exit 0.
 - Tracked-file digest over 4,641 indexed files is identical before/after all checks (baseline `6520597b…`), including all 16 runtime sources.
 - Package inventory/hash comparison against the extracted hosted artifact: CH71/CH73/CH76 `byteEqual true`, `entriesEqual true`, identical inventory digests above.
 - Timings include pin preflight on each gate invocation (about 14 s local); the scratch worktree add/remove overhead is small compared with the historical build. Hosted timings are recorded in the PR/receipts after the exact-head workflow run.

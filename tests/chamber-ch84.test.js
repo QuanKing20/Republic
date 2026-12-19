@@ -11,9 +11,11 @@ test("CH84 gate uses an isolated worktree and never rewrites the active checkout
   assert.doesNotMatch(g, /withBaseSources/);
   assert.doesNotMatch(g, /writeFileSync\(path\.join\(ROOT, "src"/);
   assert.doesNotMatch(g, /writeFileSync\(path\.join\(ROOT, rel/);
-  assert.match(g, /const \{ cleanupStale, createScratch \} = require\("\.\/isolate"\)/);
+  assert.match(g, /const \{ cleanupStale, createScratch, ensureBaseTreeBlobs \} = require\("\.\/isolate"\)/);
   assert.match(g, /cleanupStale\(ROOT\)/);
   assert.match(g, /createScratch\(ROOT, \{ baseCommit: BASE_CH73 \}\)/);
+  assert.match(g, /ensureBaseTreeBlobs\(ROOT, BASE_CH73\)/);
+  assert.match(isoJs, /function ensureBaseTreeBlobs/);
   assert.match(g, /PACKAGE-GATE CLEANUP/);
   assert.match(g, /posix_package_runner\.py/);
   assert.match(g, /verifyPackage\(wt, r71\.zip, r71\.sha256, r71\.bytes\)/);
@@ -26,6 +28,7 @@ test("CH84 gate uses an isolated worktree and never rewrites the active checkout
   assert.match(isoJs, /mkdtempSync\(path\.join\(os\.tmpdir\(\), SCRATCH_PREFIX\)\)/);
   assert.match(isoJs, /"-c", "core\.autocrlf=false", "-c", "core\.eol=lf", "worktree", "add", "--detach"/);
   assert.match(isoJs, /pidAlive\(marker\.pid\)/);
+  assert.match(isoJs, /base-tree blob fetch attempt/);
   assert.match(isoJs, /removeScratch/);
   assert.match(isoJs, /worktree", "prune"/);
   assert.match(isoJs, /HISTORICAL_RAW_FILES/);

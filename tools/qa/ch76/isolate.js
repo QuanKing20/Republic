@@ -87,6 +87,38 @@ function cleanupStale(root, opt = {}) {
   try { git(["worktree", "prune"], root, baseEnv); } catch (e) {}
   return { removed, skipped, failed };
 }
+function hasObject(root, oid) {
+  try { git(["cat-file", "-e", oid], root, baseEnv); return true; } catch (e) { return false; }
+}
+/**
+ * Acquire the base-commit blobs that differ from HEAD so a full worktree checkout of the base tree can run with
+ * lazy fetching disabled on a blob:none partial clone. Explicit bounded object fetches only; never weakens pins.
+ */
+function ensureBaseTreeBlobs(root, baseCommit) {
+  const diff = cp.execFileSync("git", ["diff", "--name-only", baseCommit, "HEAD"], { cwd: root, env: baseEnv, encoding: "utf8", timeout: 60000, maxBuffer: 16 * 1024 * 1024 });
+  const paths = diff.split(/\r?\n/).filter(Boolean), oids = [];
+  for (const p of paths) {
+    let oid = null;
+    try { oid = cp.execFileSync("git", ["rev-parse", "--verify", baseCommit + ":" + p], { cwd: root, env: baseEnv, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], timeout: 30000 }).trim(); } catch (e) {}
+    if (oid && /^[0-9a-f]{40}$/.test(oid) && !oids.includes(oid) && !hasObject(root, oid)) oids.push(oid);
+  }
+  let last = "";
+  for (let i = 0; i < oids.length; i += 32) {
+    const chunk = oids.slice(i, i + 32);
+    for (let a = 1; a <= 2; a++) {
+      try {
+        cp.execFileSync("git", ["fetch", "--no-tags", "--no-write-fetch-head", "--no-filter", "origin", ...chunk], { cwd: root, env: fetchEnv, stdio: ["ignore", "pipe", "pipe"], timeout: 90000, maxBuffer: 32 * 1024 * 1024 });
+        break;
+      } catch (e) {
+        const msg = String((e.stderr && e.stderr.toString()) || e.message || e).split(/\r?\n/).filter(Boolean).slice(-2).join(" | ");
+        last = "base-tree blob fetch attempt " + a + "/2 failed after " + (e.status === null ? "timeout/90000ms" : "exit " + e.status) + ": " + msg;
+      }
+    }
+  }
+  const still = oids.filter(oid => !hasObject(root, oid));
+  if (still.length) throw new Error("could not acquire base-tree checkout blobs (" + still.length + "): " + (last || still.map(x => x.slice(0, 12)).join(", ")));
+  return { changedPaths: paths.length, fetched: oids.length };
+}
 function verifyLfFiles(root, files) {
   const bad = [];
   for (const rel of files || HISTORICAL_RAW_FILES) {
@@ -127,4 +159,4 @@ function createScratch(root, opts = {}) {
     throw new Error("scratch worktree setup failed: " + String((e.stderr && e.stderr.toString()) || e.message || e).trim());
   }
 }
-module.exports = { SCRATCH_PREFIX, MARKER, WT_SUBDIR, HISTORICAL_RAW_FILES, cleanupStale, createScratch, verifyLfFiles, listWorktrees, pidAlive };
+module.exports = { SCRATCH_PREFIX, MARKER, WT_SUBDIR, HISTORICAL_RAW_FILES, cleanupStale, createScratch, verifyLfFiles, listWorktrees, pidAlive, ensureBaseTreeBlobs };
