@@ -1,0 +1,2233 @@
+{
+  "schema": "republic-career-path-screenshots/1",
+  "mission": "CAREER-PATH-1219",
+  "generated_at": "2026-12-19T21:04:25.041Z",
+  "root": "docs/career-path",
+  "total_images": 167,
+  "hash_note": "PNG hashes are raw bytes; JSON/text evidence hashes in receipts.json are LF-normalized.",
+  "by_case": {
+    "ca-d-9401-ordinary": {
+      "count": 18,
+      "shots": [
+        {
+          "name": "00-wizard-summary",
+          "sha256": "ce03bad72718e067bb3797a3a6de6fb70af286434241d599772ee12aef70cb88",
+          "bytes": 530965
+        },
+        {
+          "name": "01-start",
+          "sha256": "acb4c4c68d3062a8b1f25f92975e1b471046357d7c323b47e0f722d15e7848bd",
+          "bytes": 613136
+        },
+        {
+          "name": "02-reentry-seat",
+          "sha256": "a152c533b3d53a0c3386a2a7edbb7af65bb6467f732d058457caff868aee92a2",
+          "bytes": 211926
+        },
+        {
+          "name": "02-target-filing-ss",
+          "sha256": "aab0f921ced8fcc847ff6b9220db82fd9643c03982b09d5c12fc48d4eb373e50",
+          "bytes": 222706
+        },
+        {
+          "name": "03-filed-bill",
+          "sha256": "a03298cdb513d10bc03646dca1191ff18ded97630fe60582122f78c3b81bfc5b",
+          "bytes": 362780
+        },
+        {
+          "name": "03-first-law",
+          "sha256": "e1797169e4337fa7c9edab2123623647c98ae29a4070d1ed390b6af4fed5be5b",
+          "bytes": 422981
+        },
+        {
+          "name": "04-election-night",
+          "sha256": "9b6482e3fb6472e81c112506be387e0e21f6d054aa05c578aa29caab9e2583b0",
+          "bytes": 532173
+        },
+        {
+          "name": "05-player-election-night",
+          "sha256": "0afe42584807496e4e3d377567bf6ea422d0176e0b1b974f97df7dd5bbdfd08f",
+          "bytes": 575136
+        },
+        {
+          "name": "06-save-midrun",
+          "sha256": "3701a5948344a85d4c5ff74968ef21f1c2f602997ebd13c77d8dbea314b41a2e",
+          "bytes": 333394
+        },
+        {
+          "name": "07-after-load-final",
+          "sha256": "8c2fa475eb30ca56c7562b2c3c5b993c5d0daed2b145eb1d9ab828360bc6f78c",
+          "bytes": 431134
+        },
+        {
+          "name": "07-after-load-mid-run",
+          "sha256": "ac6803423c4005d99f9840ae8d36e2d00c941bdb524b6340a76e40a2d563b07d",
+          "bytes": 430085
+        },
+        {
+          "name": "07-after-load-post-outcome",
+          "sha256": "fc88fffbadbd283ead99c44b619f715b635ea3103c725069457773cdd85e3f94",
+          "bytes": 430118
+        },
+        {
+          "name": "08-authority-former-official",
+          "sha256": "f6981c93925ebe301f803efa2addce5fd4a847d3df5218cd43ecb123aab77de8",
+          "bytes": 392099
+        },
+        {
+          "name": "08-authority-state-representative",
+          "sha256": "936a0854cd60788c649ae7eed344f6064985e0e0512a38109c0bbc7001ff0a14",
+          "bytes": 381836
+        },
+        {
+          "name": "08-authority-state-senator",
+          "sha256": "cfd6aab73a307e8df22812a5261cfe854cb28810130a54439493855815e16cc8",
+          "bytes": 357291
+        },
+        {
+          "name": "08-higher-office",
+          "sha256": "1a4baae5fcabd8b32fe01cc02afb64e7c1d974cdbd877072ede25b41109cd71e",
+          "bytes": 453772
+        },
+        {
+          "name": "09-final-office",
+          "sha256": "2f20c64b02efd8b0620a4474f5f882e34d16efd3036701eae8d09d0b27100f17",
+          "bytes": 535979
+        },
+        {
+          "name": "10-final-history",
+          "sha256": "5d10864d6650f1dea568fbd54119834b19046f4c368c7d5f0e447924bfd513b8",
+          "bytes": 332080
+        }
+      ]
+    },
+    "ca-d-9401-reasonable": {
+      "count": 18,
+      "shots": [
+        {
+          "name": "00-wizard-summary",
+          "sha256": "ce03bad72718e067bb3797a3a6de6fb70af286434241d599772ee12aef70cb88",
+          "bytes": 530965
+        },
+        {
+          "name": "01-start",
+          "sha256": "acb4c4c68d3062a8b1f25f92975e1b471046357d7c323b47e0f722d15e7848bd",
+          "bytes": 613136
+        },
+        {
+          "name": "02-reentry-seat",
+          "sha256": "2c34d4424fd9664386cf6336bfc2a0e961c7448fc45d368c44df216db609dfb8",
+          "bytes": 206832
+        },
+        {
+          "name": "02-target-filing-ss",
+          "sha256": "04b269912a6ff1c73c12a7847d0cd18bee351b03ef6c414d9e655a757f83233e",
+          "bytes": 222042
+        },
+        {
+          "name": "03-filed-bill",
+          "sha256": "440da005838954c0504c321e2f0d146c282451e3227887553d637d38afadf2e4",
+          "bytes": 364106
+        },
+        {
+          "name": "03-first-law",
+          "sha256": "2fa78a292338a720e1f1a1be4e54dfd21c8217206759fc0809705a4cf17450cf",
+          "bytes": 423097
+        },
+        {
+          "name": "04-election-night",
+          "sha256": "9b6482e3fb6472e81c112506be387e0e21f6d054aa05c578aa29caab9e2583b0",
+          "bytes": 532173
+        },
+        {
+          "name": "05-player-election-night",
+          "sha256": "9b722321ace8f1880f20d31237df28ee878a7339fc98a16bd4d12767b9eca305",
+          "bytes": 574399
+        },
+        {
+          "name": "06-save-midrun",
+          "sha256": "3701a5948344a85d4c5ff74968ef21f1c2f602997ebd13c77d8dbea314b41a2e",
+          "bytes": 333394
+        },
+        {
+          "name": "07-after-load-final",
+          "sha256": "beedf77e73a9747a9a4b57cf29b33d563165ec38bf8f7fa32733cf32fb8b0dd4",
+          "bytes": 553324
+        },
+        {
+          "name": "07-after-load-mid-run",
+          "sha256": "458383c14ed307b48a0017ccd400a8b3c3259c7eee27ff7f1b2c214f40a10024",
+          "bytes": 430586
+        },
+        {
+          "name": "07-after-load-post-outcome",
+          "sha256": "6158116c8e4678cc6596c5966fc8aa235a67f7c6f0febbe146333a8809925897",
+          "bytes": 431033
+        },
+        {
+          "name": "08-authority-former-official",
+          "sha256": "75f78a0ae84fb1b36f3d48238595a7618205a72695a551033888e763c38fb6ea",
+          "bytes": 392251
+        },
+        {
+          "name": "08-authority-state-representative",
+          "sha256": "d3d6b007c2d4da2dde60bffb07bb757b0120617d957bcc005648ec11ae7bd801",
+          "bytes": 381963
+        },
+        {
+          "name": "08-authority-state-senator",
+          "sha256": "92fe894bb5020c9bf46854f4f968e01612c1ad5e3469c84c0952bc47860b31e1",
+          "bytes": 358031
+        },
+        {
+          "name": "08-higher-office",
+          "sha256": "b4f7551ae355756322a5255e3d1f695dfc418c8d4f38c4d21551de792565529b",
+          "bytes": 455871
+        },
+        {
+          "name": "09-final-office",
+          "sha256": "516f212334fae9a1fd39aa25e6e24da98abfa362d794f14778e52ab4a2013a85",
+          "bytes": 531373
+        },
+        {
+          "name": "10-final-history",
+          "sha256": "d596f851d4dfcaf1a1a93fe24b65ea3b4a3457ba24200e8c73d2d8394a0ba412",
+          "bytes": 331550
+        }
+      ]
+    },
+    "nc-d-9404-ordinary": {
+      "count": 17,
+      "shots": [
+        {
+          "name": "00-wizard-summary",
+          "sha256": "ba7e089a4d1d402ff326dfc879b74ebaef14875b2c9807a99581b06cc909e44f",
+          "bytes": 531160
+        },
+        {
+          "name": "01-start",
+          "sha256": "0baadcdc7e8a3f656cb6b761e7eb4ef2ef78e3c943a91121cb534d90475dd610",
+          "bytes": 616914
+        },
+        {
+          "name": "02-reentry-seat",
+          "sha256": "dbd190d4f3ad459c9f9d9a98a7597595faec4081e936b066a5a36f2c23f0442d",
+          "bytes": 157917
+        },
+        {
+          "name": "02-reentry-ss",
+          "sha256": "0de055770826881155b30e1c98f7d6f51e11ebad6a87dcc6259cfd5421f63030",
+          "bytes": 205913
+        },
+        {
+          "name": "02-target-filing-ss",
+          "sha256": "23a546dc61bd2337d2af609287b7be9c7e062025110e4178c4532ac85af30bde",
+          "bytes": 190067
+        },
+        {
+          "name": "03-filed-bill",
+          "sha256": "e2eb618c4982473558168305c845f80c70a7afb3e9ac13054294f697f00495a8",
+          "bytes": 388108
+        },
+        {
+          "name": "03-first-law",
+          "sha256": "580f1043730a6c0a6381adb4a9603c690dd79875052c02569471ec6804b7ab34",
+          "bytes": 431049
+        },
+        {
+          "name": "04-election-night",
+          "sha256": "b340b25280563d8889694d812d82b348ed143e04de58b23cf93cef3e2fd63bea",
+          "bytes": 532207
+        },
+        {
+          "name": "05-player-election-night",
+          "sha256": "eb25b5861d7e25617089625d759cece97a04bf43ffd2cd67332fdcc10cb63b82",
+          "bytes": 581123
+        },
+        {
+          "name": "06-save-midrun",
+          "sha256": "27b6c29bdb89240e900f2f0ec69b023c15295c0da9c6c9f1bbe6e49e186f60cf",
+          "bytes": 326448
+        },
+        {
+          "name": "07-after-load-final",
+          "sha256": "6291fbb9d34195f10eb263d4119053942250ae789b7d4371081a262276228a3d",
+          "bytes": 532760
+        },
+        {
+          "name": "07-after-load-mid-run",
+          "sha256": "874c3472c9a469f258f3079d294492cc1bbc67305803e887add82eac4ef45788",
+          "bytes": 421344
+        },
+        {
+          "name": "07-after-load-post-outcome",
+          "sha256": "6515b7e20546787979880c7bb6cf299f6995638a7d9fd5f61c843b673715b614",
+          "bytes": 437478
+        },
+        {
+          "name": "08-authority-former-official",
+          "sha256": "d1d866d28790fc4b3bab727d009a5c6aea20920728d7c28c93c8d398d44ed91d",
+          "bytes": 397005
+        },
+        {
+          "name": "08-authority-state-representative",
+          "sha256": "1634a92223ba2e15e52fdc1ff02e7e079a536dbfbb157d600c3a3132cdda3dbd",
+          "bytes": 384550
+        },
+        {
+          "name": "09-final-office",
+          "sha256": "26714b843b09ed00988504a67bdf9bf9c96d8165f7aeddf435dfe09ba7876051",
+          "bytes": 470268
+        },
+        {
+          "name": "10-final-history",
+          "sha256": "1c245668edef927e16b6db81a0c25a524c7fb97ac3fc15e5d47e7c131a418dce",
+          "bytes": 332302
+        }
+      ]
+    },
+    "nc-d-9404-reasonable": {
+      "count": 15,
+      "shots": [
+        {
+          "name": "00-wizard-summary",
+          "sha256": "ba7e089a4d1d402ff326dfc879b74ebaef14875b2c9807a99581b06cc909e44f",
+          "bytes": 531160
+        },
+        {
+          "name": "01-start",
+          "sha256": "0baadcdc7e8a3f656cb6b761e7eb4ef2ef78e3c943a91121cb534d90475dd610",
+          "bytes": 616914
+        },
+        {
+          "name": "02-target-filing-ss",
+          "sha256": "1ee8800f789a5912362bc029d83067849dd08d22fc2fa506bdf7657e31b4467e",
+          "bytes": 197226
+        },
+        {
+          "name": "03-filed-bill",
+          "sha256": "7ec3fea5a73416cbc85027b8226dfa04059e5d26f418a127bc82bf61372a192b",
+          "bytes": 372860
+        },
+        {
+          "name": "03-first-law",
+          "sha256": "78931c4504e62466b9bad51a5d153e98fbeedb4611da30159721105af2f447c6",
+          "bytes": 430681
+        },
+        {
+          "name": "04-election-night",
+          "sha256": "b340b25280563d8889694d812d82b348ed143e04de58b23cf93cef3e2fd63bea",
+          "bytes": 532207
+        },
+        {
+          "name": "05-player-election-night",
+          "sha256": "5cd946a69ceaf55587815201eec9215332467600acf8a972979cfd078e646787",
+          "bytes": 581038
+        },
+        {
+          "name": "06-save-midrun",
+          "sha256": "49465077a7046d8db9671590d8de463e45d8a349d65ec0b4ae945ae27bec5e98",
+          "bytes": 326578
+        },
+        {
+          "name": "07-after-load-final",
+          "sha256": "b3418177c6a78f7b5ad6caa1634b7a30476b1deb44f4ce8a17a9b155c2ddffa6",
+          "bytes": 411104
+        },
+        {
+          "name": "07-after-load-mid-run",
+          "sha256": "e7cec056c40ba301b5a7929461b7dd11d583e7e6878efd8caaa15ec12d09c1c0",
+          "bytes": 421102
+        },
+        {
+          "name": "07-after-load-post-outcome",
+          "sha256": "dc8c603d0aa17df40953a101f6f8f94a2074efba1dcf74f0616f3225bc11bb64",
+          "bytes": 427740
+        },
+        {
+          "name": "08-authority-state-senator",
+          "sha256": "c3a73f595836a826b32fa9e27d4194128e89fdc6e29b6df853dc73074ef4742b",
+          "bytes": 366978
+        },
+        {
+          "name": "08-higher-office",
+          "sha256": "f13d663aec5fcfeeef336e7e043d79ca8dac466f62c03c00180b234e85a201b0",
+          "bytes": 451547
+        },
+        {
+          "name": "09-final-office",
+          "sha256": "aedbd92de492b4f0cb17a84ef700c46df80fdc58ba93314530a3f2dda0aa9277",
+          "bytes": 541674
+        },
+        {
+          "name": "10-final-history",
+          "sha256": "71c816ea3603706559844ff6850d26029f7a4b20bc2d8df40c560154f6c3bf44",
+          "bytes": 331918
+        }
+      ]
+    },
+    "oh-r-9403-ordinary": {
+      "count": 18,
+      "shots": [
+        {
+          "name": "00-wizard-summary",
+          "sha256": "ae35ca9d70a08881b084ae853a0933d6fb6633e3aff3c47e27aad4b7e45a7598",
+          "bytes": 533501
+        },
+        {
+          "name": "01-start",
+          "sha256": "36aec41814bad6b980af1828f2c24e1a411749bb337accef0113a13780dd8756",
+          "bytes": 618144
+        },
+        {
+          "name": "02-reentry-seat",
+          "sha256": "7cce82728c34ba0fb6852f23d61b6b2e0236d46924074d8e0fa66291e69c8462",
+          "bytes": 211720
+        },
+        {
+          "name": "02-target-filing-ss",
+          "sha256": "d0f6195bff6df9b0889f5bb80bda60237416237749bd15cc1b19d64ba5ff4dc2",
+          "bytes": 226560
+        },
+        {
+          "name": "03-filed-bill",
+          "sha256": "c8d9269c16144d1824afaffa5dd749fa8f410d4837af1630a2bac3a48fb9bb27",
+          "bytes": 357771
+        },
+        {
+          "name": "03-first-law",
+          "sha256": "a931a56a42b0dab31b52cf6fb5e8a6d0182ea3b1d91891345fca21f8737522a3",
+          "bytes": 426393
+        },
+        {
+          "name": "04-election-night",
+          "sha256": "e894186ebc98df35f65735b6e9ad27ff5da71a7ba7d4c0c411fcf9f368ce87b3",
+          "bytes": 532429
+        },
+        {
+          "name": "05-player-election-night",
+          "sha256": "d79ba821c1a8fe1091d9da7460e61cbeaf1e21ab67ffd1c767a748f791cfd58b",
+          "bytes": 577272
+        },
+        {
+          "name": "06-save-midrun",
+          "sha256": "340c900d2589c4c6914475a6640a7d581e3b66bb6fb8b06158158f1809b1fc19",
+          "bytes": 321106
+        },
+        {
+          "name": "07-after-load-final",
+          "sha256": "0dca755707af06ca88fb6de4b95aafd1f1468f8aa6089d10bbf3df1239c74db3",
+          "bytes": 439606
+        },
+        {
+          "name": "07-after-load-mid-run",
+          "sha256": "ee0802cc0c746360c7277de279c233b1a96926a850e382ec1eb6527aeb90f2a0",
+          "bytes": 467936
+        },
+        {
+          "name": "07-after-load-post-outcome",
+          "sha256": "5f4196ab2f7e0955099a8a8ce62e9b537781ca2d4b39e0228b626a9481be33b8",
+          "bytes": 357815
+        },
+        {
+          "name": "08-authority-former-official",
+          "sha256": "e6c99d1f706636fcb069b598adec1cc2cfa830432abe1886297e7512dd838396",
+          "bytes": 397607
+        },
+        {
+          "name": "08-authority-state-representative",
+          "sha256": "74de48c51b4acb41bc7772f13adeb0616bddf448b3a8a0d40bffb99dd7b01af2",
+          "bytes": 386985
+        },
+        {
+          "name": "08-authority-state-senator",
+          "sha256": "3537cd5b32e4e5bc85b98f9b60d9685454bff711293d0c095633b40fec9850ec",
+          "bytes": 354359
+        },
+        {
+          "name": "08-higher-office",
+          "sha256": "ac1dc0b46bca0b9b605a66e1581978414240c6a37fcd49f336f6f81ac39ba2ca",
+          "bytes": 454800
+        },
+        {
+          "name": "09-final-office",
+          "sha256": "a177dc1c23c1e140edcca7a4bc21fde2a3f6ae4c0a5c15753b73b5438b0ef179",
+          "bytes": 547544
+        },
+        {
+          "name": "10-final-history",
+          "sha256": "978b93b553be6ab53665316bb5bd898eb36ec5a519f72f31b4225760dcc400d8",
+          "bytes": 326284
+        }
+      ]
+    },
+    "oh-r-9403-reasonable": {
+      "count": 15,
+      "shots": [
+        {
+          "name": "00-wizard-summary",
+          "sha256": "ae35ca9d70a08881b084ae853a0933d6fb6633e3aff3c47e27aad4b7e45a7598",
+          "bytes": 533501
+        },
+        {
+          "name": "01-start",
+          "sha256": "36aec41814bad6b980af1828f2c24e1a411749bb337accef0113a13780dd8756",
+          "bytes": 618144
+        },
+        {
+          "name": "02-target-filing-ss",
+          "sha256": "22275c239369f4de0919dba29c6ec8a730470e0cabc6e238689f57cc0ac5e9a3",
+          "bytes": 231729
+        },
+        {
+          "name": "03-filed-bill",
+          "sha256": "727150891c4d6a52869c9af6e71feb7fddc4f433d2580de09e88dd5ac4b60ebe",
+          "bytes": 358959
+        },
+        {
+          "name": "03-first-law",
+          "sha256": "2f8a8f01342e16bace089947f095becb3ba436f01e023381c341204edd946592",
+          "bytes": 425117
+        },
+        {
+          "name": "04-election-night",
+          "sha256": "e894186ebc98df35f65735b6e9ad27ff5da71a7ba7d4c0c411fcf9f368ce87b3",
+          "bytes": 532429
+        },
+        {
+          "name": "05-player-election-night",
+          "sha256": "5ba1a9e35af16c245db86ec5cbbdd4045fdc0edcc7c8159e60b0b69d3cdd9631",
+          "bytes": 577416
+        },
+        {
+          "name": "06-save-midrun",
+          "sha256": "340c900d2589c4c6914475a6640a7d581e3b66bb6fb8b06158158f1809b1fc19",
+          "bytes": 321106
+        },
+        {
+          "name": "07-after-load-final",
+          "sha256": "a4dd26a536756ea162c5694681e9304f102a736523736a2fc78f9c2687c4fffe",
+          "bytes": 423035
+        },
+        {
+          "name": "07-after-load-mid-run",
+          "sha256": "755a314d257084326659f04bb41d0348e76d1ab9c02e6e8fbadf1b2e7c292096",
+          "bytes": 467582
+        },
+        {
+          "name": "07-after-load-post-outcome",
+          "sha256": "9d4d7079dc3e987a9215b8c9ba84f01c9375d8407827b794bbb396b36135e98e",
+          "bytes": 432979
+        },
+        {
+          "name": "08-authority-state-senator",
+          "sha256": "dc9fd7f413bdde91170a8196ce5b68d349e5c56460cfe97e7e8cab29b965dcd1",
+          "bytes": 355591
+        },
+        {
+          "name": "08-higher-office",
+          "sha256": "f1c74d99a4c8ab1207a2ef24b4ee757d1621d172886ec9cad4d69c77f186c58d",
+          "bytes": 458208
+        },
+        {
+          "name": "09-final-office",
+          "sha256": "ec4d1805e54bd27ef3f80348038ab49d1c658ae3fba4b5d5561587ddec52c9c6",
+          "bytes": 546121
+        },
+        {
+          "name": "10-final-history",
+          "sha256": "996062cb1acddc099f425784e94ad25e20f13a937a293eea5b5e6ce63d9f04c8",
+          "bytes": 336308
+        }
+      ]
+    },
+    "tx-r-9402-ordinary": {
+      "count": 15,
+      "shots": [
+        {
+          "name": "00-wizard-summary",
+          "sha256": "9b99e49c5ccdca373fd11b4421d332a2d9c6f1ac5d876bbbb327999b04dbab43",
+          "bytes": 531724
+        },
+        {
+          "name": "01-start",
+          "sha256": "0c707adc7dfcd3b7eb64d62e6f095d6ab1520d4f24dbc031c60499cfd251d976",
+          "bytes": 614092
+        },
+        {
+          "name": "02-target-filing-ss",
+          "sha256": "bee5944849a096336595bb3259653be86906ef78b2c518c51b30b0cbaf6a0d0f",
+          "bytes": 211549
+        },
+        {
+          "name": "03-filed-bill",
+          "sha256": "4532b6d15cce5dbe8872b6437dc51c6d8886af71bec4b17f47519e4d14c8e214",
+          "bytes": 357589
+        },
+        {
+          "name": "03-first-law",
+          "sha256": "d1ad59a68fdee1cb657104dc809d32d17986f6e4aa9289b3182375e4c146d468",
+          "bytes": 427338
+        },
+        {
+          "name": "04-election-night",
+          "sha256": "b7d51517e020a42d8c9d28a51b7a598e23429cbfe844f7f4a987b1031c7957ed",
+          "bytes": 532035
+        },
+        {
+          "name": "05-player-election-night",
+          "sha256": "756ba3f16195f23920eb2c8b22758851540e7210cd280c6e60d95e3dca18988e",
+          "bytes": 575458
+        },
+        {
+          "name": "06-save-midrun",
+          "sha256": "aa9090300b9919b42c74d59ea0d02ca0604e67791ac67aec85b1369779e9d7cb",
+          "bytes": 322246
+        },
+        {
+          "name": "07-after-load-final",
+          "sha256": "9b18f8185a00b800bfb35f18053e40e2071749bde290ecea406a3ebc91bbb356",
+          "bytes": 561868
+        },
+        {
+          "name": "07-after-load-mid-run",
+          "sha256": "33003ac6b3417f8375e413f0f7f9e99c23ecce9b8f7e2389ec1d3f217be90dd7",
+          "bytes": 410708
+        },
+        {
+          "name": "07-after-load-post-outcome",
+          "sha256": "ab493dd2452050f3f3e6dcf211cb53f694808c5553562f1a2d00e0f5b55858d4",
+          "bytes": 434802
+        },
+        {
+          "name": "08-authority-state-senator",
+          "sha256": "47316f325336e04dc7b518a6de7b80532e75631d11ff405ee086428b67629068",
+          "bytes": 352675
+        },
+        {
+          "name": "08-higher-office",
+          "sha256": "99d6dc75a0fbc11de06897f4df7053f93267fb762d20b4d46c2a62b35e257e67",
+          "bytes": 455985
+        },
+        {
+          "name": "09-final-office",
+          "sha256": "9644ec16487bde3db99b8d88e365ede6ad2972908cb72ba6ec46c86b3495b27d",
+          "bytes": 545239
+        },
+        {
+          "name": "10-final-history",
+          "sha256": "1f402cba98d2913f29525225f2e5347c5399fb4676f9c121549784a0d791bf38",
+          "bytes": 334445
+        }
+      ]
+    },
+    "tx-r-9402-reasonable": {
+      "count": 15,
+      "shots": [
+        {
+          "name": "00-wizard-summary",
+          "sha256": "9b99e49c5ccdca373fd11b4421d332a2d9c6f1ac5d876bbbb327999b04dbab43",
+          "bytes": 531724
+        },
+        {
+          "name": "01-start",
+          "sha256": "0c707adc7dfcd3b7eb64d62e6f095d6ab1520d4f24dbc031c60499cfd251d976",
+          "bytes": 614092
+        },
+        {
+          "name": "02-target-filing-ss",
+          "sha256": "40e39bf76919793684b8010ddd111ac18c118cdabfa5ec97ad53b4dc004b62e3",
+          "bytes": 212479
+        },
+        {
+          "name": "03-filed-bill",
+          "sha256": "bdd0c4dfac327a5550b1873f923cbd8ec5d57290c82f47c84ada6b5d392a9d41",
+          "bytes": 356240
+        },
+        {
+          "name": "03-first-law",
+          "sha256": "b5eb0ded23e6de7f693402081d28a6a59cf3444bbdfe5d845e31e98563d4710c",
+          "bytes": 425213
+        },
+        {
+          "name": "04-election-night",
+          "sha256": "b7d51517e020a42d8c9d28a51b7a598e23429cbfe844f7f4a987b1031c7957ed",
+          "bytes": 532035
+        },
+        {
+          "name": "05-player-election-night",
+          "sha256": "a536bdc68e8ce7213431481bdde46b65802bcd3a072a9217caf9c50a4d5bd552",
+          "bytes": 575292
+        },
+        {
+          "name": "06-save-midrun",
+          "sha256": "f07e7f8d29bf94eb29c951b01bc01c0c7b6e2d9d4fd7d84b094b0156a26244b7",
+          "bytes": 355205
+        },
+        {
+          "name": "07-after-load-final",
+          "sha256": "67a6692794b3d08c46bc5881cf9932783058209f4040b424b085beeb002c3393",
+          "bytes": 420755
+        },
+        {
+          "name": "07-after-load-mid-run",
+          "sha256": "f33157dabda7e76d45802bd86f41c12e4d1e007054bd903dfe29c5869f151ae4",
+          "bytes": 419388
+        },
+        {
+          "name": "07-after-load-post-outcome",
+          "sha256": "666fd15ae64dc0e5962c567a92c46d37550429c966791c74f7b7f99e06c8f673",
+          "bytes": 434862
+        },
+        {
+          "name": "08-authority-state-senator",
+          "sha256": "95b2cc6ddc3f4127be124777377595bc8c58746e8c3a65739370c300085b78d8",
+          "bytes": 353486
+        },
+        {
+          "name": "08-higher-office",
+          "sha256": "0297c051e48426096bcf038429398601a30e479bd8c993157e066d7eec5e3595",
+          "bytes": 456026
+        },
+        {
+          "name": "09-final-office",
+          "sha256": "915048e72c8c718ff7c405e92922595f44a71fce875ec7261955fb4a1e9cc22a",
+          "bytes": 542234
+        },
+        {
+          "name": "10-final-history",
+          "sha256": "164050930a8013e1ef6b05205db3e4ef66bb8658ce7bfb7c560406fa0f8ba3c3",
+          "bytes": 334731
+        }
+      ]
+    },
+    "replay/ca-d-9401-ordinary": {
+      "count": 18,
+      "shots": [
+        {
+          "name": "00-wizard-summary",
+          "sha256": "ce03bad72718e067bb3797a3a6de6fb70af286434241d599772ee12aef70cb88",
+          "bytes": 530965
+        },
+        {
+          "name": "01-start",
+          "sha256": "acb4c4c68d3062a8b1f25f92975e1b471046357d7c323b47e0f722d15e7848bd",
+          "bytes": 613136
+        },
+        {
+          "name": "02-reentry-seat",
+          "sha256": "a152c533b3d53a0c3386a2a7edbb7af65bb6467f732d058457caff868aee92a2",
+          "bytes": 211926
+        },
+        {
+          "name": "02-target-filing-ss",
+          "sha256": "aab0f921ced8fcc847ff6b9220db82fd9643c03982b09d5c12fc48d4eb373e50",
+          "bytes": 222706
+        },
+        {
+          "name": "03-filed-bill",
+          "sha256": "a03298cdb513d10bc03646dca1191ff18ded97630fe60582122f78c3b81bfc5b",
+          "bytes": 362780
+        },
+        {
+          "name": "03-first-law",
+          "sha256": "e1797169e4337fa7c9edab2123623647c98ae29a4070d1ed390b6af4fed5be5b",
+          "bytes": 422981
+        },
+        {
+          "name": "04-election-night",
+          "sha256": "9b6482e3fb6472e81c112506be387e0e21f6d054aa05c578aa29caab9e2583b0",
+          "bytes": 532173
+        },
+        {
+          "name": "05-player-election-night",
+          "sha256": "0afe42584807496e4e3d377567bf6ea422d0176e0b1b974f97df7dd5bbdfd08f",
+          "bytes": 575136
+        },
+        {
+          "name": "06-save-midrun",
+          "sha256": "3701a5948344a85d4c5ff74968ef21f1c2f602997ebd13c77d8dbea314b41a2e",
+          "bytes": 333394
+        },
+        {
+          "name": "07-after-load-final",
+          "sha256": "8c2fa475eb30ca56c7562b2c3c5b993c5d0daed2b145eb1d9ab828360bc6f78c",
+          "bytes": 431134
+        },
+        {
+          "name": "07-after-load-mid-run",
+          "sha256": "ac6803423c4005d99f9840ae8d36e2d00c941bdb524b6340a76e40a2d563b07d",
+          "bytes": 430085
+        },
+        {
+          "name": "07-after-load-post-outcome",
+          "sha256": "fc88fffbadbd283ead99c44b619f715b635ea3103c725069457773cdd85e3f94",
+          "bytes": 430118
+        },
+        {
+          "name": "08-authority-former-official",
+          "sha256": "f6981c93925ebe301f803efa2addce5fd4a847d3df5218cd43ecb123aab77de8",
+          "bytes": 392099
+        },
+        {
+          "name": "08-authority-state-representative",
+          "sha256": "936a0854cd60788c649ae7eed344f6064985e0e0512a38109c0bbc7001ff0a14",
+          "bytes": 381836
+        },
+        {
+          "name": "08-authority-state-senator",
+          "sha256": "cfd6aab73a307e8df22812a5261cfe854cb28810130a54439493855815e16cc8",
+          "bytes": 357291
+        },
+        {
+          "name": "08-higher-office",
+          "sha256": "1a4baae5fcabd8b32fe01cc02afb64e7c1d974cdbd877072ede25b41109cd71e",
+          "bytes": 453772
+        },
+        {
+          "name": "09-final-office",
+          "sha256": "2f20c64b02efd8b0620a4474f5f882e34d16efd3036701eae8d09d0b27100f17",
+          "bytes": 535979
+        },
+        {
+          "name": "10-final-history",
+          "sha256": "5d10864d6650f1dea568fbd54119834b19046f4c368c7d5f0e447924bfd513b8",
+          "bytes": 332080
+        }
+      ]
+    },
+    "replay/ca-d-9401-reasonable": {
+      "count": 18,
+      "shots": [
+        {
+          "name": "00-wizard-summary",
+          "sha256": "ce03bad72718e067bb3797a3a6de6fb70af286434241d599772ee12aef70cb88",
+          "bytes": 530965
+        },
+        {
+          "name": "01-start",
+          "sha256": "acb4c4c68d3062a8b1f25f92975e1b471046357d7c323b47e0f722d15e7848bd",
+          "bytes": 613136
+        },
+        {
+          "name": "02-reentry-seat",
+          "sha256": "2c34d4424fd9664386cf6336bfc2a0e961c7448fc45d368c44df216db609dfb8",
+          "bytes": 206832
+        },
+        {
+          "name": "02-target-filing-ss",
+          "sha256": "04b269912a6ff1c73c12a7847d0cd18bee351b03ef6c414d9e655a757f83233e",
+          "bytes": 222042
+        },
+        {
+          "name": "03-filed-bill",
+          "sha256": "440da005838954c0504c321e2f0d146c282451e3227887553d637d38afadf2e4",
+          "bytes": 364106
+        },
+        {
+          "name": "03-first-law",
+          "sha256": "2fa78a292338a720e1f1a1be4e54dfd21c8217206759fc0809705a4cf17450cf",
+          "bytes": 423097
+        },
+        {
+          "name": "04-election-night",
+          "sha256": "9b6482e3fb6472e81c112506be387e0e21f6d054aa05c578aa29caab9e2583b0",
+          "bytes": 532173
+        },
+        {
+          "name": "05-player-election-night",
+          "sha256": "9b722321ace8f1880f20d31237df28ee878a7339fc98a16bd4d12767b9eca305",
+          "bytes": 574399
+        },
+        {
+          "name": "06-save-midrun",
+          "sha256": "3701a5948344a85d4c5ff74968ef21f1c2f602997ebd13c77d8dbea314b41a2e",
+          "bytes": 333394
+        },
+        {
+          "name": "07-after-load-final",
+          "sha256": "beedf77e73a9747a9a4b57cf29b33d563165ec38bf8f7fa32733cf32fb8b0dd4",
+          "bytes": 553324
+        },
+        {
+          "name": "07-after-load-mid-run",
+          "sha256": "458383c14ed307b48a0017ccd400a8b3c3259c7eee27ff7f1b2c214f40a10024",
+          "bytes": 430586
+        },
+        {
+          "name": "07-after-load-post-outcome",
+          "sha256": "6158116c8e4678cc6596c5966fc8aa235a67f7c6f0febbe146333a8809925897",
+          "bytes": 431033
+        },
+        {
+          "name": "08-authority-former-official",
+          "sha256": "75f78a0ae84fb1b36f3d48238595a7618205a72695a551033888e763c38fb6ea",
+          "bytes": 392251
+        },
+        {
+          "name": "08-authority-state-representative",
+          "sha256": "d3d6b007c2d4da2dde60bffb07bb757b0120617d957bcc005648ec11ae7bd801",
+          "bytes": 381963
+        },
+        {
+          "name": "08-authority-state-senator",
+          "sha256": "92fe894bb5020c9bf46854f4f968e01612c1ad5e3469c84c0952bc47860b31e1",
+          "bytes": 358031
+        },
+        {
+          "name": "08-higher-office",
+          "sha256": "b4f7551ae355756322a5255e3d1f695dfc418c8d4f38c4d21551de792565529b",
+          "bytes": 455871
+        },
+        {
+          "name": "09-final-office",
+          "sha256": "516f212334fae9a1fd39aa25e6e24da98abfa362d794f14778e52ab4a2013a85",
+          "bytes": 531373
+        },
+        {
+          "name": "10-final-history",
+          "sha256": "d596f851d4dfcaf1a1a93fe24b65ea3b4a3457ba24200e8c73d2d8394a0ba412",
+          "bytes": 331550
+        }
+      ]
+    }
+  },
+  "images": [
+    {
+      "scope": "primary",
+      "case": "ca-d-9401-ordinary",
+      "name": "00-wizard-summary",
+      "path": "docs/career-path/shots/ca-d-9401-ordinary/00-wizard-summary.png",
+      "bytes": 530965,
+      "sha256": "ce03bad72718e067bb3797a3a6de6fb70af286434241d599772ee12aef70cb88"
+    },
+    {
+      "scope": "primary",
+      "case": "ca-d-9401-ordinary",
+      "name": "01-start",
+      "path": "docs/career-path/shots/ca-d-9401-ordinary/01-start.png",
+      "bytes": 613136,
+      "sha256": "acb4c4c68d3062a8b1f25f92975e1b471046357d7c323b47e0f722d15e7848bd"
+    },
+    {
+      "scope": "primary",
+      "case": "ca-d-9401-ordinary",
+      "name": "02-reentry-seat",
+      "path": "docs/career-path/shots/ca-d-9401-ordinary/02-reentry-seat.png",
+      "bytes": 211926,
+      "sha256": "a152c533b3d53a0c3386a2a7edbb7af65bb6467f732d058457caff868aee92a2"
+    },
+    {
+      "scope": "primary",
+      "case": "ca-d-9401-ordinary",
+      "name": "02-target-filing-ss",
+      "path": "docs/career-path/shots/ca-d-9401-ordinary/02-target-filing-ss.png",
+      "bytes": 222706,
+      "sha256": "aab0f921ced8fcc847ff6b9220db82fd9643c03982b09d5c12fc48d4eb373e50"
+    },
+    {
+      "scope": "primary",
+      "case": "ca-d-9401-ordinary",
+      "name": "03-filed-bill",
+      "path": "docs/career-path/shots/ca-d-9401-ordinary/03-filed-bill.png",
+      "bytes": 362780,
+      "sha256": "a03298cdb513d10bc03646dca1191ff18ded97630fe60582122f78c3b81bfc5b"
+    },
+    {
+      "scope": "primary",
+      "case": "ca-d-9401-ordinary",
+      "name": "03-first-law",
+      "path": "docs/career-path/shots/ca-d-9401-ordinary/03-first-law.png",
+      "bytes": 422981,
+      "sha256": "e1797169e4337fa7c9edab2123623647c98ae29a4070d1ed390b6af4fed5be5b"
+    },
+    {
+      "scope": "primary",
+      "case": "ca-d-9401-ordinary",
+      "name": "04-election-night",
+      "path": "docs/career-path/shots/ca-d-9401-ordinary/04-election-night.png",
+      "bytes": 532173,
+      "sha256": "9b6482e3fb6472e81c112506be387e0e21f6d054aa05c578aa29caab9e2583b0"
+    },
+    {
+      "scope": "primary",
+      "case": "ca-d-9401-ordinary",
+      "name": "05-player-election-night",
+      "path": "docs/career-path/shots/ca-d-9401-ordinary/05-player-election-night.png",
+      "bytes": 575136,
+      "sha256": "0afe42584807496e4e3d377567bf6ea422d0176e0b1b974f97df7dd5bbdfd08f"
+    },
+    {
+      "scope": "primary",
+      "case": "ca-d-9401-ordinary",
+      "name": "06-save-midrun",
+      "path": "docs/career-path/shots/ca-d-9401-ordinary/06-save-midrun.png",
+      "bytes": 333394,
+      "sha256": "3701a5948344a85d4c5ff74968ef21f1c2f602997ebd13c77d8dbea314b41a2e"
+    },
+    {
+      "scope": "primary",
+      "case": "ca-d-9401-ordinary",
+      "name": "07-after-load-final",
+      "path": "docs/career-path/shots/ca-d-9401-ordinary/07-after-load-final.png",
+      "bytes": 431134,
+      "sha256": "8c2fa475eb30ca56c7562b2c3c5b993c5d0daed2b145eb1d9ab828360bc6f78c"
+    },
+    {
+      "scope": "primary",
+      "case": "ca-d-9401-ordinary",
+      "name": "07-after-load-mid-run",
+      "path": "docs/career-path/shots/ca-d-9401-ordinary/07-after-load-mid-run.png",
+      "bytes": 430085,
+      "sha256": "ac6803423c4005d99f9840ae8d36e2d00c941bdb524b6340a76e40a2d563b07d"
+    },
+    {
+      "scope": "primary",
+      "case": "ca-d-9401-ordinary",
+      "name": "07-after-load-post-outcome",
+      "path": "docs/career-path/shots/ca-d-9401-ordinary/07-after-load-post-outcome.png",
+      "bytes": 430118,
+      "sha256": "fc88fffbadbd283ead99c44b619f715b635ea3103c725069457773cdd85e3f94"
+    },
+    {
+      "scope": "primary",
+      "case": "ca-d-9401-ordinary",
+      "name": "08-authority-former-official",
+      "path": "docs/career-path/shots/ca-d-9401-ordinary/08-authority-former-official.png",
+      "bytes": 392099,
+      "sha256": "f6981c93925ebe301f803efa2addce5fd4a847d3df5218cd43ecb123aab77de8"
+    },
+    {
+      "scope": "primary",
+      "case": "ca-d-9401-ordinary",
+      "name": "08-authority-state-representative",
+      "path": "docs/career-path/shots/ca-d-9401-ordinary/08-authority-state-representative.png",
+      "bytes": 381836,
+      "sha256": "936a0854cd60788c649ae7eed344f6064985e0e0512a38109c0bbc7001ff0a14"
+    },
+    {
+      "scope": "primary",
+      "case": "ca-d-9401-ordinary",
+      "name": "08-authority-state-senator",
+      "path": "docs/career-path/shots/ca-d-9401-ordinary/08-authority-state-senator.png",
+      "bytes": 357291,
+      "sha256": "cfd6aab73a307e8df22812a5261cfe854cb28810130a54439493855815e16cc8"
+    },
+    {
+      "scope": "primary",
+      "case": "ca-d-9401-ordinary",
+      "name": "08-higher-office",
+      "path": "docs/career-path/shots/ca-d-9401-ordinary/08-higher-office.png",
+      "bytes": 453772,
+      "sha256": "1a4baae5fcabd8b32fe01cc02afb64e7c1d974cdbd877072ede25b41109cd71e"
+    },
+    {
+      "scope": "primary",
+      "case": "ca-d-9401-ordinary",
+      "name": "09-final-office",
+      "path": "docs/career-path/shots/ca-d-9401-ordinary/09-final-office.png",
+      "bytes": 535979,
+      "sha256": "2f20c64b02efd8b0620a4474f5f882e34d16efd3036701eae8d09d0b27100f17"
+    },
+    {
+      "scope": "primary",
+      "case": "ca-d-9401-ordinary",
+      "name": "10-final-history",
+      "path": "docs/career-path/shots/ca-d-9401-ordinary/10-final-history.png",
+      "bytes": 332080,
+      "sha256": "5d10864d6650f1dea568fbd54119834b19046f4c368c7d5f0e447924bfd513b8"
+    },
+    {
+      "scope": "primary",
+      "case": "ca-d-9401-reasonable",
+      "name": "00-wizard-summary",
+      "path": "docs/career-path/shots/ca-d-9401-reasonable/00-wizard-summary.png",
+      "bytes": 530965,
+      "sha256": "ce03bad72718e067bb3797a3a6de6fb70af286434241d599772ee12aef70cb88"
+    },
+    {
+      "scope": "primary",
+      "case": "ca-d-9401-reasonable",
+      "name": "01-start",
+      "path": "docs/career-path/shots/ca-d-9401-reasonable/01-start.png",
+      "bytes": 613136,
+      "sha256": "acb4c4c68d3062a8b1f25f92975e1b471046357d7c323b47e0f722d15e7848bd"
+    },
+    {
+      "scope": "primary",
+      "case": "ca-d-9401-reasonable",
+      "name": "02-reentry-seat",
+      "path": "docs/career-path/shots/ca-d-9401-reasonable/02-reentry-seat.png",
+      "bytes": 206832,
+      "sha256": "2c34d4424fd9664386cf6336bfc2a0e961c7448fc45d368c44df216db609dfb8"
+    },
+    {
+      "scope": "primary",
+      "case": "ca-d-9401-reasonable",
+      "name": "02-target-filing-ss",
+      "path": "docs/career-path/shots/ca-d-9401-reasonable/02-target-filing-ss.png",
+      "bytes": 222042,
+      "sha256": "04b269912a6ff1c73c12a7847d0cd18bee351b03ef6c414d9e655a757f83233e"
+    },
+    {
+      "scope": "primary",
+      "case": "ca-d-9401-reasonable",
+      "name": "03-filed-bill",
+      "path": "docs/career-path/shots/ca-d-9401-reasonable/03-filed-bill.png",
+      "bytes": 364106,
+      "sha256": "440da005838954c0504c321e2f0d146c282451e3227887553d637d38afadf2e4"
+    },
+    {
+      "scope": "primary",
+      "case": "ca-d-9401-reasonable",
+      "name": "03-first-law",
+      "path": "docs/career-path/shots/ca-d-9401-reasonable/03-first-law.png",
+      "bytes": 423097,
+      "sha256": "2fa78a292338a720e1f1a1be4e54dfd21c8217206759fc0809705a4cf17450cf"
+    },
+    {
+      "scope": "primary",
+      "case": "ca-d-9401-reasonable",
+      "name": "04-election-night",
+      "path": "docs/career-path/shots/ca-d-9401-reasonable/04-election-night.png",
+      "bytes": 532173,
+      "sha256": "9b6482e3fb6472e81c112506be387e0e21f6d054aa05c578aa29caab9e2583b0"
+    },
+    {
+      "scope": "primary",
+      "case": "ca-d-9401-reasonable",
+      "name": "05-player-election-night",
+      "path": "docs/career-path/shots/ca-d-9401-reasonable/05-player-election-night.png",
+      "bytes": 574399,
+      "sha256": "9b722321ace8f1880f20d31237df28ee878a7339fc98a16bd4d12767b9eca305"
+    },
+    {
+      "scope": "primary",
+      "case": "ca-d-9401-reasonable",
+      "name": "06-save-midrun",
+      "path": "docs/career-path/shots/ca-d-9401-reasonable/06-save-midrun.png",
+      "bytes": 333394,
+      "sha256": "3701a5948344a85d4c5ff74968ef21f1c2f602997ebd13c77d8dbea314b41a2e"
+    },
+    {
+      "scope": "primary",
+      "case": "ca-d-9401-reasonable",
+      "name": "07-after-load-final",
+      "path": "docs/career-path/shots/ca-d-9401-reasonable/07-after-load-final.png",
+      "bytes": 553324,
+      "sha256": "beedf77e73a9747a9a4b57cf29b33d563165ec38bf8f7fa32733cf32fb8b0dd4"
+    },
+    {
+      "scope": "primary",
+      "case": "ca-d-9401-reasonable",
+      "name": "07-after-load-mid-run",
+      "path": "docs/career-path/shots/ca-d-9401-reasonable/07-after-load-mid-run.png",
+      "bytes": 430586,
+      "sha256": "458383c14ed307b48a0017ccd400a8b3c3259c7eee27ff7f1b2c214f40a10024"
+    },
+    {
+      "scope": "primary",
+      "case": "ca-d-9401-reasonable",
+      "name": "07-after-load-post-outcome",
+      "path": "docs/career-path/shots/ca-d-9401-reasonable/07-after-load-post-outcome.png",
+      "bytes": 431033,
+      "sha256": "6158116c8e4678cc6596c5966fc8aa235a67f7c6f0febbe146333a8809925897"
+    },
+    {
+      "scope": "primary",
+      "case": "ca-d-9401-reasonable",
+      "name": "08-authority-former-official",
+      "path": "docs/career-path/shots/ca-d-9401-reasonable/08-authority-former-official.png",
+      "bytes": 392251,
+      "sha256": "75f78a0ae84fb1b36f3d48238595a7618205a72695a551033888e763c38fb6ea"
+    },
+    {
+      "scope": "primary",
+      "case": "ca-d-9401-reasonable",
+      "name": "08-authority-state-representative",
+      "path": "docs/career-path/shots/ca-d-9401-reasonable/08-authority-state-representative.png",
+      "bytes": 381963,
+      "sha256": "d3d6b007c2d4da2dde60bffb07bb757b0120617d957bcc005648ec11ae7bd801"
+    },
+    {
+      "scope": "primary",
+      "case": "ca-d-9401-reasonable",
+      "name": "08-authority-state-senator",
+      "path": "docs/career-path/shots/ca-d-9401-reasonable/08-authority-state-senator.png",
+      "bytes": 358031,
+      "sha256": "92fe894bb5020c9bf46854f4f968e01612c1ad5e3469c84c0952bc47860b31e1"
+    },
+    {
+      "scope": "primary",
+      "case": "ca-d-9401-reasonable",
+      "name": "08-higher-office",
+      "path": "docs/career-path/shots/ca-d-9401-reasonable/08-higher-office.png",
+      "bytes": 455871,
+      "sha256": "b4f7551ae355756322a5255e3d1f695dfc418c8d4f38c4d21551de792565529b"
+    },
+    {
+      "scope": "primary",
+      "case": "ca-d-9401-reasonable",
+      "name": "09-final-office",
+      "path": "docs/career-path/shots/ca-d-9401-reasonable/09-final-office.png",
+      "bytes": 531373,
+      "sha256": "516f212334fae9a1fd39aa25e6e24da98abfa362d794f14778e52ab4a2013a85"
+    },
+    {
+      "scope": "primary",
+      "case": "ca-d-9401-reasonable",
+      "name": "10-final-history",
+      "path": "docs/career-path/shots/ca-d-9401-reasonable/10-final-history.png",
+      "bytes": 331550,
+      "sha256": "d596f851d4dfcaf1a1a93fe24b65ea3b4a3457ba24200e8c73d2d8394a0ba412"
+    },
+    {
+      "scope": "primary",
+      "case": "nc-d-9404-ordinary",
+      "name": "00-wizard-summary",
+      "path": "docs/career-path/shots/nc-d-9404-ordinary/00-wizard-summary.png",
+      "bytes": 531160,
+      "sha256": "ba7e089a4d1d402ff326dfc879b74ebaef14875b2c9807a99581b06cc909e44f"
+    },
+    {
+      "scope": "primary",
+      "case": "nc-d-9404-ordinary",
+      "name": "01-start",
+      "path": "docs/career-path/shots/nc-d-9404-ordinary/01-start.png",
+      "bytes": 616914,
+      "sha256": "0baadcdc7e8a3f656cb6b761e7eb4ef2ef78e3c943a91121cb534d90475dd610"
+    },
+    {
+      "scope": "primary",
+      "case": "nc-d-9404-ordinary",
+      "name": "02-reentry-seat",
+      "path": "docs/career-path/shots/nc-d-9404-ordinary/02-reentry-seat.png",
+      "bytes": 157917,
+      "sha256": "dbd190d4f3ad459c9f9d9a98a7597595faec4081e936b066a5a36f2c23f0442d"
+    },
+    {
+      "scope": "primary",
+      "case": "nc-d-9404-ordinary",
+      "name": "02-reentry-ss",
+      "path": "docs/career-path/shots/nc-d-9404-ordinary/02-reentry-ss.png",
+      "bytes": 205913,
+      "sha256": "0de055770826881155b30e1c98f7d6f51e11ebad6a87dcc6259cfd5421f63030"
+    },
+    {
+      "scope": "primary",
+      "case": "nc-d-9404-ordinary",
+      "name": "02-target-filing-ss",
+      "path": "docs/career-path/shots/nc-d-9404-ordinary/02-target-filing-ss.png",
+      "bytes": 190067,
+      "sha256": "23a546dc61bd2337d2af609287b7be9c7e062025110e4178c4532ac85af30bde"
+    },
+    {
+      "scope": "primary",
+      "case": "nc-d-9404-ordinary",
+      "name": "03-filed-bill",
+      "path": "docs/career-path/shots/nc-d-9404-ordinary/03-filed-bill.png",
+      "bytes": 388108,
+      "sha256": "e2eb618c4982473558168305c845f80c70a7afb3e9ac13054294f697f00495a8"
+    },
+    {
+      "scope": "primary",
+      "case": "nc-d-9404-ordinary",
+      "name": "03-first-law",
+      "path": "docs/career-path/shots/nc-d-9404-ordinary/03-first-law.png",
+      "bytes": 431049,
+      "sha256": "580f1043730a6c0a6381adb4a9603c690dd79875052c02569471ec6804b7ab34"
+    },
+    {
+      "scope": "primary",
+      "case": "nc-d-9404-ordinary",
+      "name": "04-election-night",
+      "path": "docs/career-path/shots/nc-d-9404-ordinary/04-election-night.png",
+      "bytes": 532207,
+      "sha256": "b340b25280563d8889694d812d82b348ed143e04de58b23cf93cef3e2fd63bea"
+    },
+    {
+      "scope": "primary",
+      "case": "nc-d-9404-ordinary",
+      "name": "05-player-election-night",
+      "path": "docs/career-path/shots/nc-d-9404-ordinary/05-player-election-night.png",
+      "bytes": 581123,
+      "sha256": "eb25b5861d7e25617089625d759cece97a04bf43ffd2cd67332fdcc10cb63b82"
+    },
+    {
+      "scope": "primary",
+      "case": "nc-d-9404-ordinary",
+      "name": "06-save-midrun",
+      "path": "docs/career-path/shots/nc-d-9404-ordinary/06-save-midrun.png",
+      "bytes": 326448,
+      "sha256": "27b6c29bdb89240e900f2f0ec69b023c15295c0da9c6c9f1bbe6e49e186f60cf"
+    },
+    {
+      "scope": "primary",
+      "case": "nc-d-9404-ordinary",
+      "name": "07-after-load-final",
+      "path": "docs/career-path/shots/nc-d-9404-ordinary/07-after-load-final.png",
+      "bytes": 532760,
+      "sha256": "6291fbb9d34195f10eb263d4119053942250ae789b7d4371081a262276228a3d"
+    },
+    {
+      "scope": "primary",
+      "case": "nc-d-9404-ordinary",
+      "name": "07-after-load-mid-run",
+      "path": "docs/career-path/shots/nc-d-9404-ordinary/07-after-load-mid-run.png",
+      "bytes": 421344,
+      "sha256": "874c3472c9a469f258f3079d294492cc1bbc67305803e887add82eac4ef45788"
+    },
+    {
+      "scope": "primary",
+      "case": "nc-d-9404-ordinary",
+      "name": "07-after-load-post-outcome",
+      "path": "docs/career-path/shots/nc-d-9404-ordinary/07-after-load-post-outcome.png",
+      "bytes": 437478,
+      "sha256": "6515b7e20546787979880c7bb6cf299f6995638a7d9fd5f61c843b673715b614"
+    },
+    {
+      "scope": "primary",
+      "case": "nc-d-9404-ordinary",
+      "name": "08-authority-former-official",
+      "path": "docs/career-path/shots/nc-d-9404-ordinary/08-authority-former-official.png",
+      "bytes": 397005,
+      "sha256": "d1d866d28790fc4b3bab727d009a5c6aea20920728d7c28c93c8d398d44ed91d"
+    },
+    {
+      "scope": "primary",
+      "case": "nc-d-9404-ordinary",
+      "name": "08-authority-state-representative",
+      "path": "docs/career-path/shots/nc-d-9404-ordinary/08-authority-state-representative.png",
+      "bytes": 384550,
+      "sha256": "1634a92223ba2e15e52fdc1ff02e7e079a536dbfbb157d600c3a3132cdda3dbd"
+    },
+    {
+      "scope": "primary",
+      "case": "nc-d-9404-ordinary",
+      "name": "09-final-office",
+      "path": "docs/career-path/shots/nc-d-9404-ordinary/09-final-office.png",
+      "bytes": 470268,
+      "sha256": "26714b843b09ed00988504a67bdf9bf9c96d8165f7aeddf435dfe09ba7876051"
+    },
+    {
+      "scope": "primary",
+      "case": "nc-d-9404-ordinary",
+      "name": "10-final-history",
+      "path": "docs/career-path/shots/nc-d-9404-ordinary/10-final-history.png",
+      "bytes": 332302,
+      "sha256": "1c245668edef927e16b6db81a0c25a524c7fb97ac3fc15e5d47e7c131a418dce"
+    },
+    {
+      "scope": "primary",
+      "case": "nc-d-9404-reasonable",
+      "name": "00-wizard-summary",
+      "path": "docs/career-path/shots/nc-d-9404-reasonable/00-wizard-summary.png",
+      "bytes": 531160,
+      "sha256": "ba7e089a4d1d402ff326dfc879b74ebaef14875b2c9807a99581b06cc909e44f"
+    },
+    {
+      "scope": "primary",
+      "case": "nc-d-9404-reasonable",
+      "name": "01-start",
+      "path": "docs/career-path/shots/nc-d-9404-reasonable/01-start.png",
+      "bytes": 616914,
+      "sha256": "0baadcdc7e8a3f656cb6b761e7eb4ef2ef78e3c943a91121cb534d90475dd610"
+    },
+    {
+      "scope": "primary",
+      "case": "nc-d-9404-reasonable",
+      "name": "02-target-filing-ss",
+      "path": "docs/career-path/shots/nc-d-9404-reasonable/02-target-filing-ss.png",
+      "bytes": 197226,
+      "sha256": "1ee8800f789a5912362bc029d83067849dd08d22fc2fa506bdf7657e31b4467e"
+    },
+    {
+      "scope": "primary",
+      "case": "nc-d-9404-reasonable",
+      "name": "03-filed-bill",
+      "path": "docs/career-path/shots/nc-d-9404-reasonable/03-filed-bill.png",
+      "bytes": 372860,
+      "sha256": "7ec3fea5a73416cbc85027b8226dfa04059e5d26f418a127bc82bf61372a192b"
+    },
+    {
+      "scope": "primary",
+      "case": "nc-d-9404-reasonable",
+      "name": "03-first-law",
+      "path": "docs/career-path/shots/nc-d-9404-reasonable/03-first-law.png",
+      "bytes": 430681,
+      "sha256": "78931c4504e62466b9bad51a5d153e98fbeedb4611da30159721105af2f447c6"
+    },
+    {
+      "scope": "primary",
+      "case": "nc-d-9404-reasonable",
+      "name": "04-election-night",
+      "path": "docs/career-path/shots/nc-d-9404-reasonable/04-election-night.png",
+      "bytes": 532207,
+      "sha256": "b340b25280563d8889694d812d82b348ed143e04de58b23cf93cef3e2fd63bea"
+    },
+    {
+      "scope": "primary",
+      "case": "nc-d-9404-reasonable",
+      "name": "05-player-election-night",
+      "path": "docs/career-path/shots/nc-d-9404-reasonable/05-player-election-night.png",
+      "bytes": 581038,
+      "sha256": "5cd946a69ceaf55587815201eec9215332467600acf8a972979cfd078e646787"
+    },
+    {
+      "scope": "primary",
+      "case": "nc-d-9404-reasonable",
+      "name": "06-save-midrun",
+      "path": "docs/career-path/shots/nc-d-9404-reasonable/06-save-midrun.png",
+      "bytes": 326578,
+      "sha256": "49465077a7046d8db9671590d8de463e45d8a349d65ec0b4ae945ae27bec5e98"
+    },
+    {
+      "scope": "primary",
+      "case": "nc-d-9404-reasonable",
+      "name": "07-after-load-final",
+      "path": "docs/career-path/shots/nc-d-9404-reasonable/07-after-load-final.png",
+      "bytes": 411104,
+      "sha256": "b3418177c6a78f7b5ad6caa1634b7a30476b1deb44f4ce8a17a9b155c2ddffa6"
+    },
+    {
+      "scope": "primary",
+      "case": "nc-d-9404-reasonable",
+      "name": "07-after-load-mid-run",
+      "path": "docs/career-path/shots/nc-d-9404-reasonable/07-after-load-mid-run.png",
+      "bytes": 421102,
+      "sha256": "e7cec056c40ba301b5a7929461b7dd11d583e7e6878efd8caaa15ec12d09c1c0"
+    },
+    {
+      "scope": "primary",
+      "case": "nc-d-9404-reasonable",
+      "name": "07-after-load-post-outcome",
+      "path": "docs/career-path/shots/nc-d-9404-reasonable/07-after-load-post-outcome.png",
+      "bytes": 427740,
+      "sha256": "dc8c603d0aa17df40953a101f6f8f94a2074efba1dcf74f0616f3225bc11bb64"
+    },
+    {
+      "scope": "primary",
+      "case": "nc-d-9404-reasonable",
+      "name": "08-authority-state-senator",
+      "path": "docs/career-path/shots/nc-d-9404-reasonable/08-authority-state-senator.png",
+      "bytes": 366978,
+      "sha256": "c3a73f595836a826b32fa9e27d4194128e89fdc6e29b6df853dc73074ef4742b"
+    },
+    {
+      "scope": "primary",
+      "case": "nc-d-9404-reasonable",
+      "name": "08-higher-office",
+      "path": "docs/career-path/shots/nc-d-9404-reasonable/08-higher-office.png",
+      "bytes": 451547,
+      "sha256": "f13d663aec5fcfeeef336e7e043d79ca8dac466f62c03c00180b234e85a201b0"
+    },
+    {
+      "scope": "primary",
+      "case": "nc-d-9404-reasonable",
+      "name": "09-final-office",
+      "path": "docs/career-path/shots/nc-d-9404-reasonable/09-final-office.png",
+      "bytes": 541674,
+      "sha256": "aedbd92de492b4f0cb17a84ef700c46df80fdc58ba93314530a3f2dda0aa9277"
+    },
+    {
+      "scope": "primary",
+      "case": "nc-d-9404-reasonable",
+      "name": "10-final-history",
+      "path": "docs/career-path/shots/nc-d-9404-reasonable/10-final-history.png",
+      "bytes": 331918,
+      "sha256": "71c816ea3603706559844ff6850d26029f7a4b20bc2d8df40c560154f6c3bf44"
+    },
+    {
+      "scope": "primary",
+      "case": "oh-r-9403-ordinary",
+      "name": "00-wizard-summary",
+      "path": "docs/career-path/shots/oh-r-9403-ordinary/00-wizard-summary.png",
+      "bytes": 533501,
+      "sha256": "ae35ca9d70a08881b084ae853a0933d6fb6633e3aff3c47e27aad4b7e45a7598"
+    },
+    {
+      "scope": "primary",
+      "case": "oh-r-9403-ordinary",
+      "name": "01-start",
+      "path": "docs/career-path/shots/oh-r-9403-ordinary/01-start.png",
+      "bytes": 618144,
+      "sha256": "36aec41814bad6b980af1828f2c24e1a411749bb337accef0113a13780dd8756"
+    },
+    {
+      "scope": "primary",
+      "case": "oh-r-9403-ordinary",
+      "name": "02-reentry-seat",
+      "path": "docs/career-path/shots/oh-r-9403-ordinary/02-reentry-seat.png",
+      "bytes": 211720,
+      "sha256": "7cce82728c34ba0fb6852f23d61b6b2e0236d46924074d8e0fa66291e69c8462"
+    },
+    {
+      "scope": "primary",
+      "case": "oh-r-9403-ordinary",
+      "name": "02-target-filing-ss",
+      "path": "docs/career-path/shots/oh-r-9403-ordinary/02-target-filing-ss.png",
+      "bytes": 226560,
+      "sha256": "d0f6195bff6df9b0889f5bb80bda60237416237749bd15cc1b19d64ba5ff4dc2"
+    },
+    {
+      "scope": "primary",
+      "case": "oh-r-9403-ordinary",
+      "name": "03-filed-bill",
+      "path": "docs/career-path/shots/oh-r-9403-ordinary/03-filed-bill.png",
+      "bytes": 357771,
+      "sha256": "c8d9269c16144d1824afaffa5dd749fa8f410d4837af1630a2bac3a48fb9bb27"
+    },
+    {
+      "scope": "primary",
+      "case": "oh-r-9403-ordinary",
+      "name": "03-first-law",
+      "path": "docs/career-path/shots/oh-r-9403-ordinary/03-first-law.png",
+      "bytes": 426393,
+      "sha256": "a931a56a42b0dab31b52cf6fb5e8a6d0182ea3b1d91891345fca21f8737522a3"
+    },
+    {
+      "scope": "primary",
+      "case": "oh-r-9403-ordinary",
+      "name": "04-election-night",
+      "path": "docs/career-path/shots/oh-r-9403-ordinary/04-election-night.png",
+      "bytes": 532429,
+      "sha256": "e894186ebc98df35f65735b6e9ad27ff5da71a7ba7d4c0c411fcf9f368ce87b3"
+    },
+    {
+      "scope": "primary",
+      "case": "oh-r-9403-ordinary",
+      "name": "05-player-election-night",
+      "path": "docs/career-path/shots/oh-r-9403-ordinary/05-player-election-night.png",
+      "bytes": 577272,
+      "sha256": "d79ba821c1a8fe1091d9da7460e61cbeaf1e21ab67ffd1c767a748f791cfd58b"
+    },
+    {
+      "scope": "primary",
+      "case": "oh-r-9403-ordinary",
+      "name": "06-save-midrun",
+      "path": "docs/career-path/shots/oh-r-9403-ordinary/06-save-midrun.png",
+      "bytes": 321106,
+      "sha256": "340c900d2589c4c6914475a6640a7d581e3b66bb6fb8b06158158f1809b1fc19"
+    },
+    {
+      "scope": "primary",
+      "case": "oh-r-9403-ordinary",
+      "name": "07-after-load-final",
+      "path": "docs/career-path/shots/oh-r-9403-ordinary/07-after-load-final.png",
+      "bytes": 439606,
+      "sha256": "0dca755707af06ca88fb6de4b95aafd1f1468f8aa6089d10bbf3df1239c74db3"
+    },
+    {
+      "scope": "primary",
+      "case": "oh-r-9403-ordinary",
+      "name": "07-after-load-mid-run",
+      "path": "docs/career-path/shots/oh-r-9403-ordinary/07-after-load-mid-run.png",
+      "bytes": 467936,
+      "sha256": "ee0802cc0c746360c7277de279c233b1a96926a850e382ec1eb6527aeb90f2a0"
+    },
+    {
+      "scope": "primary",
+      "case": "oh-r-9403-ordinary",
+      "name": "07-after-load-post-outcome",
+      "path": "docs/career-path/shots/oh-r-9403-ordinary/07-after-load-post-outcome.png",
+      "bytes": 357815,
+      "sha256": "5f4196ab2f7e0955099a8a8ce62e9b537781ca2d4b39e0228b626a9481be33b8"
+    },
+    {
+      "scope": "primary",
+      "case": "oh-r-9403-ordinary",
+      "name": "08-authority-former-official",
+      "path": "docs/career-path/shots/oh-r-9403-ordinary/08-authority-former-official.png",
+      "bytes": 397607,
+      "sha256": "e6c99d1f706636fcb069b598adec1cc2cfa830432abe1886297e7512dd838396"
+    },
+    {
+      "scope": "primary",
+      "case": "oh-r-9403-ordinary",
+      "name": "08-authority-state-representative",
+      "path": "docs/career-path/shots/oh-r-9403-ordinary/08-authority-state-representative.png",
+      "bytes": 386985,
+      "sha256": "74de48c51b4acb41bc7772f13adeb0616bddf448b3a8a0d40bffb99dd7b01af2"
+    },
+    {
+      "scope": "primary",
+      "case": "oh-r-9403-ordinary",
+      "name": "08-authority-state-senator",
+      "path": "docs/career-path/shots/oh-r-9403-ordinary/08-authority-state-senator.png",
+      "bytes": 354359,
+      "sha256": "3537cd5b32e4e5bc85b98f9b60d9685454bff711293d0c095633b40fec9850ec"
+    },
+    {
+      "scope": "primary",
+      "case": "oh-r-9403-ordinary",
+      "name": "08-higher-office",
+      "path": "docs/career-path/shots/oh-r-9403-ordinary/08-higher-office.png",
+      "bytes": 454800,
+      "sha256": "ac1dc0b46bca0b9b605a66e1581978414240c6a37fcd49f336f6f81ac39ba2ca"
+    },
+    {
+      "scope": "primary",
+      "case": "oh-r-9403-ordinary",
+      "name": "09-final-office",
+      "path": "docs/career-path/shots/oh-r-9403-ordinary/09-final-office.png",
+      "bytes": 547544,
+      "sha256": "a177dc1c23c1e140edcca7a4bc21fde2a3f6ae4c0a5c15753b73b5438b0ef179"
+    },
+    {
+      "scope": "primary",
+      "case": "oh-r-9403-ordinary",
+      "name": "10-final-history",
+      "path": "docs/career-path/shots/oh-r-9403-ordinary/10-final-history.png",
+      "bytes": 326284,
+      "sha256": "978b93b553be6ab53665316bb5bd898eb36ec5a519f72f31b4225760dcc400d8"
+    },
+    {
+      "scope": "primary",
+      "case": "oh-r-9403-reasonable",
+      "name": "00-wizard-summary",
+      "path": "docs/career-path/shots/oh-r-9403-reasonable/00-wizard-summary.png",
+      "bytes": 533501,
+      "sha256": "ae35ca9d70a08881b084ae853a0933d6fb6633e3aff3c47e27aad4b7e45a7598"
+    },
+    {
+      "scope": "primary",
+      "case": "oh-r-9403-reasonable",
+      "name": "01-start",
+      "path": "docs/career-path/shots/oh-r-9403-reasonable/01-start.png",
+      "bytes": 618144,
+      "sha256": "36aec41814bad6b980af1828f2c24e1a411749bb337accef0113a13780dd8756"
+    },
+    {
+      "scope": "primary",
+      "case": "oh-r-9403-reasonable",
+      "name": "02-target-filing-ss",
+      "path": "docs/career-path/shots/oh-r-9403-reasonable/02-target-filing-ss.png",
+      "bytes": 231729,
+      "sha256": "22275c239369f4de0919dba29c6ec8a730470e0cabc6e238689f57cc0ac5e9a3"
+    },
+    {
+      "scope": "primary",
+      "case": "oh-r-9403-reasonable",
+      "name": "03-filed-bill",
+      "path": "docs/career-path/shots/oh-r-9403-reasonable/03-filed-bill.png",
+      "bytes": 358959,
+      "sha256": "727150891c4d6a52869c9af6e71feb7fddc4f433d2580de09e88dd5ac4b60ebe"
+    },
+    {
+      "scope": "primary",
+      "case": "oh-r-9403-reasonable",
+      "name": "03-first-law",
+      "path": "docs/career-path/shots/oh-r-9403-reasonable/03-first-law.png",
+      "bytes": 425117,
+      "sha256": "2f8a8f01342e16bace089947f095becb3ba436f01e023381c341204edd946592"
+    },
+    {
+      "scope": "primary",
+      "case": "oh-r-9403-reasonable",
+      "name": "04-election-night",
+      "path": "docs/career-path/shots/oh-r-9403-reasonable/04-election-night.png",
+      "bytes": 532429,
+      "sha256": "e894186ebc98df35f65735b6e9ad27ff5da71a7ba7d4c0c411fcf9f368ce87b3"
+    },
+    {
+      "scope": "primary",
+      "case": "oh-r-9403-reasonable",
+      "name": "05-player-election-night",
+      "path": "docs/career-path/shots/oh-r-9403-reasonable/05-player-election-night.png",
+      "bytes": 577416,
+      "sha256": "5ba1a9e35af16c245db86ec5cbbdd4045fdc0edcc7c8159e60b0b69d3cdd9631"
+    },
+    {
+      "scope": "primary",
+      "case": "oh-r-9403-reasonable",
+      "name": "06-save-midrun",
+      "path": "docs/career-path/shots/oh-r-9403-reasonable/06-save-midrun.png",
+      "bytes": 321106,
+      "sha256": "340c900d2589c4c6914475a6640a7d581e3b66bb6fb8b06158158f1809b1fc19"
+    },
+    {
+      "scope": "primary",
+      "case": "oh-r-9403-reasonable",
+      "name": "07-after-load-final",
+      "path": "docs/career-path/shots/oh-r-9403-reasonable/07-after-load-final.png",
+      "bytes": 423035,
+      "sha256": "a4dd26a536756ea162c5694681e9304f102a736523736a2fc78f9c2687c4fffe"
+    },
+    {
+      "scope": "primary",
+      "case": "oh-r-9403-reasonable",
+      "name": "07-after-load-mid-run",
+      "path": "docs/career-path/shots/oh-r-9403-reasonable/07-after-load-mid-run.png",
+      "bytes": 467582,
+      "sha256": "755a314d257084326659f04bb41d0348e76d1ab9c02e6e8fbadf1b2e7c292096"
+    },
+    {
+      "scope": "primary",
+      "case": "oh-r-9403-reasonable",
+      "name": "07-after-load-post-outcome",
+      "path": "docs/career-path/shots/oh-r-9403-reasonable/07-after-load-post-outcome.png",
+      "bytes": 432979,
+      "sha256": "9d4d7079dc3e987a9215b8c9ba84f01c9375d8407827b794bbb396b36135e98e"
+    },
+    {
+      "scope": "primary",
+      "case": "oh-r-9403-reasonable",
+      "name": "08-authority-state-senator",
+      "path": "docs/career-path/shots/oh-r-9403-reasonable/08-authority-state-senator.png",
+      "bytes": 355591,
+      "sha256": "dc9fd7f413bdde91170a8196ce5b68d349e5c56460cfe97e7e8cab29b965dcd1"
+    },
+    {
+      "scope": "primary",
+      "case": "oh-r-9403-reasonable",
+      "name": "08-higher-office",
+      "path": "docs/career-path/shots/oh-r-9403-reasonable/08-higher-office.png",
+      "bytes": 458208,
+      "sha256": "f1c74d99a4c8ab1207a2ef24b4ee757d1621d172886ec9cad4d69c77f186c58d"
+    },
+    {
+      "scope": "primary",
+      "case": "oh-r-9403-reasonable",
+      "name": "09-final-office",
+      "path": "docs/career-path/shots/oh-r-9403-reasonable/09-final-office.png",
+      "bytes": 546121,
+      "sha256": "ec4d1805e54bd27ef3f80348038ab49d1c658ae3fba4b5d5561587ddec52c9c6"
+    },
+    {
+      "scope": "primary",
+      "case": "oh-r-9403-reasonable",
+      "name": "10-final-history",
+      "path": "docs/career-path/shots/oh-r-9403-reasonable/10-final-history.png",
+      "bytes": 336308,
+      "sha256": "996062cb1acddc099f425784e94ad25e20f13a937a293eea5b5e6ce63d9f04c8"
+    },
+    {
+      "scope": "primary",
+      "case": "tx-r-9402-ordinary",
+      "name": "00-wizard-summary",
+      "path": "docs/career-path/shots/tx-r-9402-ordinary/00-wizard-summary.png",
+      "bytes": 531724,
+      "sha256": "9b99e49c5ccdca373fd11b4421d332a2d9c6f1ac5d876bbbb327999b04dbab43"
+    },
+    {
+      "scope": "primary",
+      "case": "tx-r-9402-ordinary",
+      "name": "01-start",
+      "path": "docs/career-path/shots/tx-r-9402-ordinary/01-start.png",
+      "bytes": 614092,
+      "sha256": "0c707adc7dfcd3b7eb64d62e6f095d6ab1520d4f24dbc031c60499cfd251d976"
+    },
+    {
+      "scope": "primary",
+      "case": "tx-r-9402-ordinary",
+      "name": "02-target-filing-ss",
+      "path": "docs/career-path/shots/tx-r-9402-ordinary/02-target-filing-ss.png",
+      "bytes": 211549,
+      "sha256": "bee5944849a096336595bb3259653be86906ef78b2c518c51b30b0cbaf6a0d0f"
+    },
+    {
+      "scope": "primary",
+      "case": "tx-r-9402-ordinary",
+      "name": "03-filed-bill",
+      "path": "docs/career-path/shots/tx-r-9402-ordinary/03-filed-bill.png",
+      "bytes": 357589,
+      "sha256": "4532b6d15cce5dbe8872b6437dc51c6d8886af71bec4b17f47519e4d14c8e214"
+    },
+    {
+      "scope": "primary",
+      "case": "tx-r-9402-ordinary",
+      "name": "03-first-law",
+      "path": "docs/career-path/shots/tx-r-9402-ordinary/03-first-law.png",
+      "bytes": 427338,
+      "sha256": "d1ad59a68fdee1cb657104dc809d32d17986f6e4aa9289b3182375e4c146d468"
+    },
+    {
+      "scope": "primary",
+      "case": "tx-r-9402-ordinary",
+      "name": "04-election-night",
+      "path": "docs/career-path/shots/tx-r-9402-ordinary/04-election-night.png",
+      "bytes": 532035,
+      "sha256": "b7d51517e020a42d8c9d28a51b7a598e23429cbfe844f7f4a987b1031c7957ed"
+    },
+    {
+      "scope": "primary",
+      "case": "tx-r-9402-ordinary",
+      "name": "05-player-election-night",
+      "path": "docs/career-path/shots/tx-r-9402-ordinary/05-player-election-night.png",
+      "bytes": 575458,
+      "sha256": "756ba3f16195f23920eb2c8b22758851540e7210cd280c6e60d95e3dca18988e"
+    },
+    {
+      "scope": "primary",
+      "case": "tx-r-9402-ordinary",
+      "name": "06-save-midrun",
+      "path": "docs/career-path/shots/tx-r-9402-ordinary/06-save-midrun.png",
+      "bytes": 322246,
+      "sha256": "aa9090300b9919b42c74d59ea0d02ca0604e67791ac67aec85b1369779e9d7cb"
+    },
+    {
+      "scope": "primary",
+      "case": "tx-r-9402-ordinary",
+      "name": "07-after-load-final",
+      "path": "docs/career-path/shots/tx-r-9402-ordinary/07-after-load-final.png",
+      "bytes": 561868,
+      "sha256": "9b18f8185a00b800bfb35f18053e40e2071749bde290ecea406a3ebc91bbb356"
+    },
+    {
+      "scope": "primary",
+      "case": "tx-r-9402-ordinary",
+      "name": "07-after-load-mid-run",
+      "path": "docs/career-path/shots/tx-r-9402-ordinary/07-after-load-mid-run.png",
+      "bytes": 410708,
+      "sha256": "33003ac6b3417f8375e413f0f7f9e99c23ecce9b8f7e2389ec1d3f217be90dd7"
+    },
+    {
+      "scope": "primary",
+      "case": "tx-r-9402-ordinary",
+      "name": "07-after-load-post-outcome",
+      "path": "docs/career-path/shots/tx-r-9402-ordinary/07-after-load-post-outcome.png",
+      "bytes": 434802,
+      "sha256": "ab493dd2452050f3f3e6dcf211cb53f694808c5553562f1a2d00e0f5b55858d4"
+    },
+    {
+      "scope": "primary",
+      "case": "tx-r-9402-ordinary",
+      "name": "08-authority-state-senator",
+      "path": "docs/career-path/shots/tx-r-9402-ordinary/08-authority-state-senator.png",
+      "bytes": 352675,
+      "sha256": "47316f325336e04dc7b518a6de7b80532e75631d11ff405ee086428b67629068"
+    },
+    {
+      "scope": "primary",
+      "case": "tx-r-9402-ordinary",
+      "name": "08-higher-office",
+      "path": "docs/career-path/shots/tx-r-9402-ordinary/08-higher-office.png",
+      "bytes": 455985,
+      "sha256": "99d6dc75a0fbc11de06897f4df7053f93267fb762d20b4d46c2a62b35e257e67"
+    },
+    {
+      "scope": "primary",
+      "case": "tx-r-9402-ordinary",
+      "name": "09-final-office",
+      "path": "docs/career-path/shots/tx-r-9402-ordinary/09-final-office.png",
+      "bytes": 545239,
+      "sha256": "9644ec16487bde3db99b8d88e365ede6ad2972908cb72ba6ec46c86b3495b27d"
+    },
+    {
+      "scope": "primary",
+      "case": "tx-r-9402-ordinary",
+      "name": "10-final-history",
+      "path": "docs/career-path/shots/tx-r-9402-ordinary/10-final-history.png",
+      "bytes": 334445,
+      "sha256": "1f402cba98d2913f29525225f2e5347c5399fb4676f9c121549784a0d791bf38"
+    },
+    {
+      "scope": "primary",
+      "case": "tx-r-9402-reasonable",
+      "name": "00-wizard-summary",
+      "path": "docs/career-path/shots/tx-r-9402-reasonable/00-wizard-summary.png",
+      "bytes": 531724,
+      "sha256": "9b99e49c5ccdca373fd11b4421d332a2d9c6f1ac5d876bbbb327999b04dbab43"
+    },
+    {
+      "scope": "primary",
+      "case": "tx-r-9402-reasonable",
+      "name": "01-start",
+      "path": "docs/career-path/shots/tx-r-9402-reasonable/01-start.png",
+      "bytes": 614092,
+      "sha256": "0c707adc7dfcd3b7eb64d62e6f095d6ab1520d4f24dbc031c60499cfd251d976"
+    },
+    {
+      "scope": "primary",
+      "case": "tx-r-9402-reasonable",
+      "name": "02-target-filing-ss",
+      "path": "docs/career-path/shots/tx-r-9402-reasonable/02-target-filing-ss.png",
+      "bytes": 212479,
+      "sha256": "40e39bf76919793684b8010ddd111ac18c118cdabfa5ec97ad53b4dc004b62e3"
+    },
+    {
+      "scope": "primary",
+      "case": "tx-r-9402-reasonable",
+      "name": "03-filed-bill",
+      "path": "docs/career-path/shots/tx-r-9402-reasonable/03-filed-bill.png",
+      "bytes": 356240,
+      "sha256": "bdd0c4dfac327a5550b1873f923cbd8ec5d57290c82f47c84ada6b5d392a9d41"
+    },
+    {
+      "scope": "primary",
+      "case": "tx-r-9402-reasonable",
+      "name": "03-first-law",
+      "path": "docs/career-path/shots/tx-r-9402-reasonable/03-first-law.png",
+      "bytes": 425213,
+      "sha256": "b5eb0ded23e6de7f693402081d28a6a59cf3444bbdfe5d845e31e98563d4710c"
+    },
+    {
+      "scope": "primary",
+      "case": "tx-r-9402-reasonable",
+      "name": "04-election-night",
+      "path": "docs/career-path/shots/tx-r-9402-reasonable/04-election-night.png",
+      "bytes": 532035,
+      "sha256": "b7d51517e020a42d8c9d28a51b7a598e23429cbfe844f7f4a987b1031c7957ed"
+    },
+    {
+      "scope": "primary",
+      "case": "tx-r-9402-reasonable",
+      "name": "05-player-election-night",
+      "path": "docs/career-path/shots/tx-r-9402-reasonable/05-player-election-night.png",
+      "bytes": 575292,
+      "sha256": "a536bdc68e8ce7213431481bdde46b65802bcd3a072a9217caf9c50a4d5bd552"
+    },
+    {
+      "scope": "primary",
+      "case": "tx-r-9402-reasonable",
+      "name": "06-save-midrun",
+      "path": "docs/career-path/shots/tx-r-9402-reasonable/06-save-midrun.png",
+      "bytes": 355205,
+      "sha256": "f07e7f8d29bf94eb29c951b01bc01c0c7b6e2d9d4fd7d84b094b0156a26244b7"
+    },
+    {
+      "scope": "primary",
+      "case": "tx-r-9402-reasonable",
+      "name": "07-after-load-final",
+      "path": "docs/career-path/shots/tx-r-9402-reasonable/07-after-load-final.png",
+      "bytes": 420755,
+      "sha256": "67a6692794b3d08c46bc5881cf9932783058209f4040b424b085beeb002c3393"
+    },
+    {
+      "scope": "primary",
+      "case": "tx-r-9402-reasonable",
+      "name": "07-after-load-mid-run",
+      "path": "docs/career-path/shots/tx-r-9402-reasonable/07-after-load-mid-run.png",
+      "bytes": 419388,
+      "sha256": "f33157dabda7e76d45802bd86f41c12e4d1e007054bd903dfe29c5869f151ae4"
+    },
+    {
+      "scope": "primary",
+      "case": "tx-r-9402-reasonable",
+      "name": "07-after-load-post-outcome",
+      "path": "docs/career-path/shots/tx-r-9402-reasonable/07-after-load-post-outcome.png",
+      "bytes": 434862,
+      "sha256": "666fd15ae64dc0e5962c567a92c46d37550429c966791c74f7b7f99e06c8f673"
+    },
+    {
+      "scope": "primary",
+      "case": "tx-r-9402-reasonable",
+      "name": "08-authority-state-senator",
+      "path": "docs/career-path/shots/tx-r-9402-reasonable/08-authority-state-senator.png",
+      "bytes": 353486,
+      "sha256": "95b2cc6ddc3f4127be124777377595bc8c58746e8c3a65739370c300085b78d8"
+    },
+    {
+      "scope": "primary",
+      "case": "tx-r-9402-reasonable",
+      "name": "08-higher-office",
+      "path": "docs/career-path/shots/tx-r-9402-reasonable/08-higher-office.png",
+      "bytes": 456026,
+      "sha256": "0297c051e48426096bcf038429398601a30e479bd8c993157e066d7eec5e3595"
+    },
+    {
+      "scope": "primary",
+      "case": "tx-r-9402-reasonable",
+      "name": "09-final-office",
+      "path": "docs/career-path/shots/tx-r-9402-reasonable/09-final-office.png",
+      "bytes": 542234,
+      "sha256": "915048e72c8c718ff7c405e92922595f44a71fce875ec7261955fb4a1e9cc22a"
+    },
+    {
+      "scope": "primary",
+      "case": "tx-r-9402-reasonable",
+      "name": "10-final-history",
+      "path": "docs/career-path/shots/tx-r-9402-reasonable/10-final-history.png",
+      "bytes": 334731,
+      "sha256": "164050930a8013e1ef6b05205db3e4ef66bb8658ce7bfb7c560406fa0f8ba3c3"
+    },
+    {
+      "scope": "replay",
+      "case": "ca-d-9401-ordinary",
+      "name": "00-wizard-summary",
+      "path": "docs/career-path/replay/shots/ca-d-9401-ordinary/00-wizard-summary.png",
+      "bytes": 530965,
+      "sha256": "ce03bad72718e067bb3797a3a6de6fb70af286434241d599772ee12aef70cb88"
+    },
+    {
+      "scope": "replay",
+      "case": "ca-d-9401-ordinary",
+      "name": "01-start",
+      "path": "docs/career-path/replay/shots/ca-d-9401-ordinary/01-start.png",
+      "bytes": 613136,
+      "sha256": "acb4c4c68d3062a8b1f25f92975e1b471046357d7c323b47e0f722d15e7848bd"
+    },
+    {
+      "scope": "replay",
+      "case": "ca-d-9401-ordinary",
+      "name": "02-reentry-seat",
+      "path": "docs/career-path/replay/shots/ca-d-9401-ordinary/02-reentry-seat.png",
+      "bytes": 211926,
+      "sha256": "a152c533b3d53a0c3386a2a7edbb7af65bb6467f732d058457caff868aee92a2"
+    },
+    {
+      "scope": "replay",
+      "case": "ca-d-9401-ordinary",
+      "name": "02-target-filing-ss",
+      "path": "docs/career-path/replay/shots/ca-d-9401-ordinary/02-target-filing-ss.png",
+      "bytes": 222706,
+      "sha256": "aab0f921ced8fcc847ff6b9220db82fd9643c03982b09d5c12fc48d4eb373e50"
+    },
+    {
+      "scope": "replay",
+      "case": "ca-d-9401-ordinary",
+      "name": "03-filed-bill",
+      "path": "docs/career-path/replay/shots/ca-d-9401-ordinary/03-filed-bill.png",
+      "bytes": 362780,
+      "sha256": "a03298cdb513d10bc03646dca1191ff18ded97630fe60582122f78c3b81bfc5b"
+    },
+    {
+      "scope": "replay",
+      "case": "ca-d-9401-ordinary",
+      "name": "03-first-law",
+      "path": "docs/career-path/replay/shots/ca-d-9401-ordinary/03-first-law.png",
+      "bytes": 422981,
+      "sha256": "e1797169e4337fa7c9edab2123623647c98ae29a4070d1ed390b6af4fed5be5b"
+    },
+    {
+      "scope": "replay",
+      "case": "ca-d-9401-ordinary",
+      "name": "04-election-night",
+      "path": "docs/career-path/replay/shots/ca-d-9401-ordinary/04-election-night.png",
+      "bytes": 532173,
+      "sha256": "9b6482e3fb6472e81c112506be387e0e21f6d054aa05c578aa29caab9e2583b0"
+    },
+    {
+      "scope": "replay",
+      "case": "ca-d-9401-ordinary",
+      "name": "05-player-election-night",
+      "path": "docs/career-path/replay/shots/ca-d-9401-ordinary/05-player-election-night.png",
+      "bytes": 575136,
+      "sha256": "0afe42584807496e4e3d377567bf6ea422d0176e0b1b974f97df7dd5bbdfd08f"
+    },
+    {
+      "scope": "replay",
+      "case": "ca-d-9401-ordinary",
+      "name": "06-save-midrun",
+      "path": "docs/career-path/replay/shots/ca-d-9401-ordinary/06-save-midrun.png",
+      "bytes": 333394,
+      "sha256": "3701a5948344a85d4c5ff74968ef21f1c2f602997ebd13c77d8dbea314b41a2e"
+    },
+    {
+      "scope": "replay",
+      "case": "ca-d-9401-ordinary",
+      "name": "07-after-load-final",
+      "path": "docs/career-path/replay/shots/ca-d-9401-ordinary/07-after-load-final.png",
+      "bytes": 431134,
+      "sha256": "8c2fa475eb30ca56c7562b2c3c5b993c5d0daed2b145eb1d9ab828360bc6f78c"
+    },
+    {
+      "scope": "replay",
+      "case": "ca-d-9401-ordinary",
+      "name": "07-after-load-mid-run",
+      "path": "docs/career-path/replay/shots/ca-d-9401-ordinary/07-after-load-mid-run.png",
+      "bytes": 430085,
+      "sha256": "ac6803423c4005d99f9840ae8d36e2d00c941bdb524b6340a76e40a2d563b07d"
+    },
+    {
+      "scope": "replay",
+      "case": "ca-d-9401-ordinary",
+      "name": "07-after-load-post-outcome",
+      "path": "docs/career-path/replay/shots/ca-d-9401-ordinary/07-after-load-post-outcome.png",
+      "bytes": 430118,
+      "sha256": "fc88fffbadbd283ead99c44b619f715b635ea3103c725069457773cdd85e3f94"
+    },
+    {
+      "scope": "replay",
+      "case": "ca-d-9401-ordinary",
+      "name": "08-authority-former-official",
+      "path": "docs/career-path/replay/shots/ca-d-9401-ordinary/08-authority-former-official.png",
+      "bytes": 392099,
+      "sha256": "f6981c93925ebe301f803efa2addce5fd4a847d3df5218cd43ecb123aab77de8"
+    },
+    {
+      "scope": "replay",
+      "case": "ca-d-9401-ordinary",
+      "name": "08-authority-state-representative",
+      "path": "docs/career-path/replay/shots/ca-d-9401-ordinary/08-authority-state-representative.png",
+      "bytes": 381836,
+      "sha256": "936a0854cd60788c649ae7eed344f6064985e0e0512a38109c0bbc7001ff0a14"
+    },
+    {
+      "scope": "replay",
+      "case": "ca-d-9401-ordinary",
+      "name": "08-authority-state-senator",
+      "path": "docs/career-path/replay/shots/ca-d-9401-ordinary/08-authority-state-senator.png",
+      "bytes": 357291,
+      "sha256": "cfd6aab73a307e8df22812a5261cfe854cb28810130a54439493855815e16cc8"
+    },
+    {
+      "scope": "replay",
+      "case": "ca-d-9401-ordinary",
+      "name": "08-higher-office",
+      "path": "docs/career-path/replay/shots/ca-d-9401-ordinary/08-higher-office.png",
+      "bytes": 453772,
+      "sha256": "1a4baae5fcabd8b32fe01cc02afb64e7c1d974cdbd877072ede25b41109cd71e"
+    },
+    {
+      "scope": "replay",
+      "case": "ca-d-9401-ordinary",
+      "name": "09-final-office",
+      "path": "docs/career-path/replay/shots/ca-d-9401-ordinary/09-final-office.png",
+      "bytes": 535979,
+      "sha256": "2f20c64b02efd8b0620a4474f5f882e34d16efd3036701eae8d09d0b27100f17"
+    },
+    {
+      "scope": "replay",
+      "case": "ca-d-9401-ordinary",
+      "name": "10-final-history",
+      "path": "docs/career-path/replay/shots/ca-d-9401-ordinary/10-final-history.png",
+      "bytes": 332080,
+      "sha256": "5d10864d6650f1dea568fbd54119834b19046f4c368c7d5f0e447924bfd513b8"
+    },
+    {
+      "scope": "replay",
+      "case": "ca-d-9401-reasonable",
+      "name": "00-wizard-summary",
+      "path": "docs/career-path/replay/shots/ca-d-9401-reasonable/00-wizard-summary.png",
+      "bytes": 530965,
+      "sha256": "ce03bad72718e067bb3797a3a6de6fb70af286434241d599772ee12aef70cb88"
+    },
+    {
+      "scope": "replay",
+      "case": "ca-d-9401-reasonable",
+      "name": "01-start",
+      "path": "docs/career-path/replay/shots/ca-d-9401-reasonable/01-start.png",
+      "bytes": 613136,
+      "sha256": "acb4c4c68d3062a8b1f25f92975e1b471046357d7c323b47e0f722d15e7848bd"
+    },
+    {
+      "scope": "replay",
+      "case": "ca-d-9401-reasonable",
+      "name": "02-reentry-seat",
+      "path": "docs/career-path/replay/shots/ca-d-9401-reasonable/02-reentry-seat.png",
+      "bytes": 206832,
+      "sha256": "2c34d4424fd9664386cf6336bfc2a0e961c7448fc45d368c44df216db609dfb8"
+    },
+    {
+      "scope": "replay",
+      "case": "ca-d-9401-reasonable",
+      "name": "02-target-filing-ss",
+      "path": "docs/career-path/replay/shots/ca-d-9401-reasonable/02-target-filing-ss.png",
+      "bytes": 222042,
+      "sha256": "04b269912a6ff1c73c12a7847d0cd18bee351b03ef6c414d9e655a757f83233e"
+    },
+    {
+      "scope": "replay",
+      "case": "ca-d-9401-reasonable",
+      "name": "03-filed-bill",
+      "path": "docs/career-path/replay/shots/ca-d-9401-reasonable/03-filed-bill.png",
+      "bytes": 364106,
+      "sha256": "440da005838954c0504c321e2f0d146c282451e3227887553d637d38afadf2e4"
+    },
+    {
+      "scope": "replay",
+      "case": "ca-d-9401-reasonable",
+      "name": "03-first-law",
+      "path": "docs/career-path/replay/shots/ca-d-9401-reasonable/03-first-law.png",
+      "bytes": 423097,
+      "sha256": "2fa78a292338a720e1f1a1be4e54dfd21c8217206759fc0809705a4cf17450cf"
+    },
+    {
+      "scope": "replay",
+      "case": "ca-d-9401-reasonable",
+      "name": "04-election-night",
+      "path": "docs/career-path/replay/shots/ca-d-9401-reasonable/04-election-night.png",
+      "bytes": 532173,
+      "sha256": "9b6482e3fb6472e81c112506be387e0e21f6d054aa05c578aa29caab9e2583b0"
+    },
+    {
+      "scope": "replay",
+      "case": "ca-d-9401-reasonable",
+      "name": "05-player-election-night",
+      "path": "docs/career-path/replay/shots/ca-d-9401-reasonable/05-player-election-night.png",
+      "bytes": 574399,
+      "sha256": "9b722321ace8f1880f20d31237df28ee878a7339fc98a16bd4d12767b9eca305"
+    },
+    {
+      "scope": "replay",
+      "case": "ca-d-9401-reasonable",
+      "name": "06-save-midrun",
+      "path": "docs/career-path/replay/shots/ca-d-9401-reasonable/06-save-midrun.png",
+      "bytes": 333394,
+      "sha256": "3701a5948344a85d4c5ff74968ef21f1c2f602997ebd13c77d8dbea314b41a2e"
+    },
+    {
+      "scope": "replay",
+      "case": "ca-d-9401-reasonable",
+      "name": "07-after-load-final",
+      "path": "docs/career-path/replay/shots/ca-d-9401-reasonable/07-after-load-final.png",
+      "bytes": 553324,
+      "sha256": "beedf77e73a9747a9a4b57cf29b33d563165ec38bf8f7fa32733cf32fb8b0dd4"
+    },
+    {
+      "scope": "replay",
+      "case": "ca-d-9401-reasonable",
+      "name": "07-after-load-mid-run",
+      "path": "docs/career-path/replay/shots/ca-d-9401-reasonable/07-after-load-mid-run.png",
+      "bytes": 430586,
+      "sha256": "458383c14ed307b48a0017ccd400a8b3c3259c7eee27ff7f1b2c214f40a10024"
+    },
+    {
+      "scope": "replay",
+      "case": "ca-d-9401-reasonable",
+      "name": "07-after-load-post-outcome",
+      "path": "docs/career-path/replay/shots/ca-d-9401-reasonable/07-after-load-post-outcome.png",
+      "bytes": 431033,
+      "sha256": "6158116c8e4678cc6596c5966fc8aa235a67f7c6f0febbe146333a8809925897"
+    },
+    {
+      "scope": "replay",
+      "case": "ca-d-9401-reasonable",
+      "name": "08-authority-former-official",
+      "path": "docs/career-path/replay/shots/ca-d-9401-reasonable/08-authority-former-official.png",
+      "bytes": 392251,
+      "sha256": "75f78a0ae84fb1b36f3d48238595a7618205a72695a551033888e763c38fb6ea"
+    },
+    {
+      "scope": "replay",
+      "case": "ca-d-9401-reasonable",
+      "name": "08-authority-state-representative",
+      "path": "docs/career-path/replay/shots/ca-d-9401-reasonable/08-authority-state-representative.png",
+      "bytes": 381963,
+      "sha256": "d3d6b007c2d4da2dde60bffb07bb757b0120617d957bcc005648ec11ae7bd801"
+    },
+    {
+      "scope": "replay",
+      "case": "ca-d-9401-reasonable",
+      "name": "08-authority-state-senator",
+      "path": "docs/career-path/replay/shots/ca-d-9401-reasonable/08-authority-state-senator.png",
+      "bytes": 358031,
+      "sha256": "92fe894bb5020c9bf46854f4f968e01612c1ad5e3469c84c0952bc47860b31e1"
+    },
+    {
+      "scope": "replay",
+      "case": "ca-d-9401-reasonable",
+      "name": "08-higher-office",
+      "path": "docs/career-path/replay/shots/ca-d-9401-reasonable/08-higher-office.png",
+      "bytes": 455871,
+      "sha256": "b4f7551ae355756322a5255e3d1f695dfc418c8d4f38c4d21551de792565529b"
+    },
+    {
+      "scope": "replay",
+      "case": "ca-d-9401-reasonable",
+      "name": "09-final-office",
+      "path": "docs/career-path/replay/shots/ca-d-9401-reasonable/09-final-office.png",
+      "bytes": 531373,
+      "sha256": "516f212334fae9a1fd39aa25e6e24da98abfa362d794f14778e52ab4a2013a85"
+    },
+    {
+      "scope": "replay",
+      "case": "ca-d-9401-reasonable",
+      "name": "10-final-history",
+      "path": "docs/career-path/replay/shots/ca-d-9401-reasonable/10-final-history.png",
+      "bytes": 331550,
+      "sha256": "d596f851d4dfcaf1a1a93fe24b65ea3b4a3457ba24200e8c73d2d8394a0ba412"
+    }
+  ]
+}

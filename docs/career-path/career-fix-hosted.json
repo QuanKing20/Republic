@@ -1,0 +1,56 @@
+{
+  "schema": "republic-career-fix-hosted-verification/1",
+  "mission": "CAREER-PATH-1219",
+  "assignment_comment": 7873751269,
+  "recorded_at": "2026-12-19T20:34:00Z",
+  "repository": "QuanKing20/Republic",
+  "pull_request": {
+    "number": 392,
+    "url": "https://github.com/QuanKing20/Republic/pull/392",
+    "title": "CAREER-FIX-1219: repair State Senate target-seat filing, refusal atomicity, and election-night consequence",
+    "branch": "freebuff/career-filing-fix-1219",
+    "base_branch": "freebuff/tech-qd-1219",
+    "base_oid": "c42c7868c9008968498d17ef0e697bd3565adfd9",
+    "head_oid": "0cddf1f3668faed4cb400635870d2a4b8f502d06",
+    "previous_head_oid": "85a7c1c769532e268ea5fb1a0d448e1c54dba8bf",
+    "state": "OPEN",
+    "is_draft": true,
+    "merge_state_status": "CLEAN",
+    "production_merge_performed": false
+  },
+  "correction": {
+    "failed_previous_head": "85a7c1c769532e268ea5fb1a0d448e1c54dba8bf",
+    "failed_run_id": 50532538796,
+    "failed_workflow": "tests",
+    "failing_test": "tests/save-gov-integrity.test.js",
+    "failure": "stored QA/screenshots/save-integrity/gov.json was pinned to old src/sim.js blob 5a4b6b5120e18764b0dc39128f96d7d2d00ec98f; corrected source blob is 98a01c0f9a1fcc58b129bf90a2d8288e0adacbcd",
+    "repair": "Regenerated governor save evidence with the existing tools/qa/save/gov-integrity.js against corrected core; 0 rejects, 0 max diff, 39 cases and real-page pass. Did not weaken the gate or edit source to make the gate pass.",
+    "repair_commit": "0cddf1f3668faed4cb400635870d2a4b8f502d06",
+    "local_check_before_push": {
+      "command": "node --test tests/save-gov-integrity.test.js",
+      "result": "10/10 pass"
+    }
+  },
+  "hosted_checks": {
+    "commit": "0cddf1f3668faed4cb400635870d2a4b8f502d06",
+    "query": "gh run list --commit 0cddf1f3668faed4cb400635870d2a4b8f502d06 --limit 20 --json databaseId,workflowName,status,conclusion,headSha,event,url",
+    "all_completed": true,
+    "required_and_observed_success": [
+      { "workflow": "tests", "run_id": 50534088151, "status": "completed", "conclusion": "success", "url": "https://github.com/QuanKing20/Republic/actions/runs/50534088151" },
+      { "workflow": "qa", "run_id": 50534088046, "status": "completed", "conclusion": "success", "url": "https://github.com/QuanKing20/Republic/actions/runs/50534088046" },
+      { "workflow": "career-interface", "run_id": 50534088142, "status": "completed", "conclusion": "success", "url": "https://github.com/QuanKing20/Republic/actions/runs/50534088142" },
+      { "workflow": "windows-compatibility", "run_id": 50534088016, "status": "completed", "conclusion": "success", "url": "https://github.com/QuanKing20/Republic/actions/runs/50534088016", "jobs": ["desktop-package", "windows"], "jobs_conclusion": "success" },
+      { "workflow": "repository-audit", "run_id": 50534087972, "status": "completed", "conclusion": "success", "url": "https://github.com/QuanKing20/Republic/actions/runs/50534087972" },
+      { "workflow": "visual-studio", "run_id": 50534088063, "status": "completed", "conclusion": "success", "url": "https://github.com/QuanKing20/Republic/actions/runs/50534088063" }
+    ],
+    "skipped_workflows": [
+      { "workflow": "legislative-comparison", "run_id": 50534088056, "conclusion": "skipped" },
+      { "workflow": "deep-graphics", "run_id": 50534088005, "conclusion": "skipped" },
+      { "workflow": "alpha-endurance", "run_id": 50534088183, "conclusion": "skipped" },
+      { "workflow": "exhaustive-system-audit", "run_id": 50534088068, "conclusion": "skipped" },
+      { "workflow": "installed-stack-verification", "run_id": 50534088093, "conclusion": "skipped" }
+    ],
+    "failed_workflows": []
+  },
+  "conclusion": "CAREER-FIX hosted verification is complete on the corrected #392 head 0cddf1f3: every applicable workflow succeeded, including windows-compatibility (desktop-package and windows jobs). The separate CH101 comparison SHA c0db3b221d2ae8f4ca5bcbf9212dae0289f29099ddb1735aefa274edd9ae7a39 is unavailable (GitHub API 422; not a local git object), so the career-path lab uses this exact corrected #392 source and labels it distinct from CH101. No production merge or spending was performed."
+}
