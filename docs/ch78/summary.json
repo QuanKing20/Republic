@@ -1,0 +1,10153 @@
+{
+ "schema": "republic-ch78-summary/1",
+ "method": "Read-only median/range/paired distributions across frozen panel; no pass/fail threshold invented.",
+ "stages": {
+  "q64": {
+   "panelSha256": "e356c94fb1c2972c5d22260c7ece0998da62ab95258d3a57e74a62b49cba1f08",
+   "revisions": {
+    "b355": "a0131f98988112475cf1d1e230192e51ea3d0f32",
+    "ch69": "a12db965674d5192788520e3b895c4451d33cee9",
+    "ch74": "030478197cabe01faf363b2053718758cb69acda"
+   },
+   "runtimes": {
+    "node22": {
+     "bin": "C:/Users/dquan/AppData/Local/npm-cache/_npx/21784b25f44bd496/node_modules/node/bin/node.exe",
+     "version": "v22.24.0"
+    },
+    "node26": {
+     "bin": "C:\\Program Files\\nodejs\\node.exe",
+     "version": "v26.14.0"
+    }
+   },
+   "totalRows": 180,
+   "freshRows": 144,
+   "controlRows": 36,
+   "groups": {
+    "b355/node22/fresh": {
+     "n": 24,
+     "crashed": 0,
+     "errors": 0,
+     "nonfinite": 0,
+     "invalidBounds": 0,
+     "heldFinalCount": 91.7,
+     "heldAnyCount": 24,
+     "heldMax": {
+      "min": 1,
+      "median": 1,
+      "max": 1,
+      "n": 24
+     },
+     "winTotal": 157,
+     "lossTotal": 9,
+     "electionTotal": 166,
+     "filedAny": 11,
+     "declaredTotal": 11,
+     "funnelDeclaredTotal": 11,
+     "reentryAny": 4,
+     "campNonSeatAny": 0,
+     "ladderLegalTotal": 4155,
+     "ladderOpenTotal": 6469,
+     "readyAny": 24,
+     "billsFiled": {
+      "min": 2,
+      "median": 9.5,
+      "max": 16,
+      "n": 24
+     },
+     "billsEnacted": {
+      "min": 0,
+      "median": 7,
+      "max": 14,
+      "n": 24
+     },
+     "billsFiledTotal": 238,
+     "billsEnactedTotal": 176,
+     "prod": {
+      "min": 1.1982,
+      "median": 1.2203,
+      "max": 1.2607,
+      "n": 24
+     },
+     "consR": {
+      "min": 0.8069,
+      "median": 0.8601,
+      "max": 0.9384,
+      "n": 24
+     },
+     "u": {
+      "min": 2.6533,
+      "median": 4.834,
+      "max": 6.7393,
+      "n": 24
+     },
+     "inf": {
+      "min": 0.2109,
+      "median": 1.6739,
+      "max": 3.4343,
+      "n": 24
+     },
+     "debt": {
+      "min": 122.5741,
+      "median": 144.6009,
+      "max": 187.4586,
+      "n": 24
+     },
+     "def": {
+      "min": 2.4031,
+      "median": 4.4792,
+      "max": 7.9033,
+      "n": 24
+     },
+     "gdp": {
+      "min": 1445.5121,
+      "median": 3600.7322,
+      "max": 6522.0014,
+      "n": 24
+     },
+     "uTailMean": {
+      "min": 3.9947,
+      "median": 4.9242,
+      "max": 5.8916,
+      "n": 24
+     },
+     "infTailMean": {
+      "min": 1.3919,
+      "median": 2.0925,
+      "max": 2.6188,
+      "n": 24
+     },
+     "repeatRatio": {
+      "min": 0.372,
+      "median": 0.437,
+      "max": 0.473,
+      "n": 24
+     },
+     "storyKinds": {
+      "min": 7,
+      "median": 9,
+      "max": 13,
+      "n": 24
+     },
+     "storyActed": {
+      "min": 9,
+      "median": 11.5,
+      "max": 21,
+      "n": 24
+     },
+     "newsUnique": {
+      "min": 70,
+      "median": 70,
+      "max": 70,
+      "n": 24
+     },
+     "ms": {
+      "min": 8057,
+      "median": 9818,
+      "max": 14017,
+      "n": 24
+     },
+     "rssKb": {
+      "min": 171196,
+      "median": 186886,
+      "max": 196088,
+      "n": 24
+     },
+     "heapUsedKb": {
+      "min": 81181,
+      "median": 89063.5,
+      "max": 96425,
+      "n": 24
+     },
+     "saveKb": {
+      "min": 3977,
+      "median": 4239,
+      "max": 4347,
+      "n": 24
+     },
+     "roundTripOk": 24,
+     "roundTripSame": 24
+    },
+    "b355/node22/controls": {
+     "n": 6,
+     "crashed": 0,
+     "errors": 0,
+     "nonfinite": 0,
+     "invalidBounds": 0,
+     "heldFinalCount": 33.3,
+     "heldAnyCount": 5,
+     "heldMax": {
+      "min": 1,
+      "median": 1,
+      "max": 1,
+      "n": 6
+     },
+     "winTotal": 13,
+     "lossTotal": 12,
+     "electionTotal": 25,
+     "filedAny": 2,
+     "declaredTotal": 2,
+     "funnelDeclaredTotal": 2,
+     "reentryAny": 3,
+     "campNonSeatAny": 2,
+     "ladderLegalTotal": 594,
+     "ladderOpenTotal": 1282,
+     "readyAny": 5,
+     "billsFiled": {
+      "min": 0,
+      "median": 8,
+      "max": 9,
+      "n": 5
+     },
+     "billsEnacted": {
+      "min": 0,
+      "median": 1,
+      "max": 1,
+      "n": 5
+     },
+     "billsFiledTotal": 32,
+     "billsEnactedTotal": 3,
+     "prod": {
+      "min": 1.1942,
+      "median": 1.2055,
+      "max": 1.2119,
+      "n": 6
+     },
+     "consR": {
+      "min": 0.7846,
+      "median": 0.8376,
+      "max": 0.8704,
+      "n": 6
+     },
+     "u": {
+      "min": 4.1134,
+      "median": 6.527,
+      "max": 8.1281,
+      "n": 6
+     },
+     "inf": {
+      "min": 0.4761,
+      "median": 1.405,
+      "max": 2.5173,
+      "n": 6
+     },
+     "debt": {
+      "min": 121.6853,
+      "median": 148.6161,
+      "max": 163.2733,
+      "n": 6
+     },
+     "def": {
+      "min": 2.5277,
+      "median": 4.2588,
+      "max": 4.5141,
+      "n": 6
+     },
+     "gdp": {
+      "min": 95.584,
+      "median": 934.3814,
+      "max": 4005.8206,
+      "n": 6
+     },
+     "uTailMean": {
+      "min": 4.6814,
+      "median": 4.9261,
+      "max": 6.288,
+      "n": 6
+     },
+     "infTailMean": {
+      "min": 1.8253,
+      "median": 1.9247,
+      "max": 2.7911,
+      "n": 6
+     },
+     "repeatRatio": {
+      "min": 0,
+      "median": 0.4945,
+      "max": 0.504,
+      "n": 6
+     },
+     "storyKinds": {
+      "min": 0,
+      "median": 8,
+      "max": 12,
+      "n": 6
+     },
+     "storyActed": {
+      "min": 0,
+      "median": 9,
+      "max": 18,
+      "n": 6
+     },
+     "newsUnique": {
+      "min": 0,
+      "median": 70,
+      "max": 70,
+      "n": 6
+     },
+     "ms": {
+      "min": 8564,
+      "median": 9566,
+      "max": 12969,
+      "n": 6
+     },
+     "rssKb": {
+      "min": 162460,
+      "median": 175686,
+      "max": 187628,
+      "n": 6
+     },
+     "heapUsedKb": {
+      "min": 79433,
+      "median": 84783.5,
+      "max": 102193,
+      "n": 6
+     },
+     "saveKb": {
+      "min": 3794,
+      "median": 3972,
+      "max": 4071,
+      "n": 6
+     },
+     "roundTripOk": 6,
+     "roundTripSame": 6
+    },
+    "b355/node26/fresh": {
+     "n": 24,
+     "crashed": 0,
+     "errors": 0,
+     "nonfinite": 0,
+     "invalidBounds": 0,
+     "heldFinalCount": 95.8,
+     "heldAnyCount": 24,
+     "heldMax": {
+      "min": 1,
+      "median": 1,
+      "max": 1,
+      "n": 24
+     },
+     "winTotal": 159,
+     "lossTotal": 9,
+     "electionTotal": 168,
+     "filedAny": 11,
+     "declaredTotal": 11,
+     "funnelDeclaredTotal": 11,
+     "reentryAny": 4,
+     "campNonSeatAny": 0,
+     "ladderLegalTotal": 4144,
+     "ladderOpenTotal": 6439,
+     "readyAny": 24,
+     "billsFiled": {
+      "min": 5,
+      "median": 10,
+      "max": 16,
+      "n": 24
+     },
+     "billsEnacted": {
+      "min": 1,
+      "median": 6.5,
+      "max": 14,
+      "n": 24
+     },
+     "billsFiledTotal": 240,
+     "billsEnactedTotal": 178,
+     "prod": {
+      "min": 1.1976,
+      "median": 1.2183,
+      "max": 1.2605,
+      "n": 24
+     },
+     "consR": {
+      "min": 0.779,
+      "median": 0.8638,
+      "max": 0.9514,
+      "n": 24
+     },
+     "u": {
+      "min": 2.4268,
+      "median": 4.721,
+      "max": 7.4447,
+      "n": 24
+     },
+     "inf": {
+      "min": 0.6599,
+      "median": 1.6517,
+      "max": 3.4072,
+      "n": 24
+     },
+     "debt": {
+      "min": 111.3008,
+      "median": 145.4831,
+      "max": 175.3116,
+      "n": 24
+     },
+     "def": {
+      "min": 2.8941,
+      "median": 4.3403,
+      "max": 10.5883,
+      "n": 24
+     },
+     "gdp": {
+      "min": 1491.7248,
+      "median": 3725.0853,
+      "max": 6363.7231,
+      "n": 24
+     },
+     "uTailMean": {
+      "min": 3.6697,
+      "median": 4.7002,
+      "max": 6.0115,
+      "n": 24
+     },
+     "infTailMean": {
+      "min": 1.8052,
+      "median": 2.2783,
+      "max": 2.8085,
+      "n": 24
+     },
+     "repeatRatio": {
+      "min": 0.363,
+      "median": 0.431,
+      "max": 0.474,
+      "n": 24
+     },
+     "storyKinds": {
+      "min": 6,
+      "median": 8.5,
+      "max": 14,
+      "n": 24
+     },
+     "storyActed": {
+      "min": 6,
+      "median": 12,
+      "max": 19,
+      "n": 24
+     },
+     "newsUnique": {
+      "min": 70,
+      "median": 70,
+      "max": 70,
+      "n": 24
+     },
+     "ms": {
+      "min": 5589,
+      "median": 7644.5,
+      "max": 9957,
+      "n": 24
+     },
+     "rssKb": {
+      "min": 200160,
+      "median": 225490,
+      "max": 245196,
+      "n": 24
+     },
+     "heapUsedKb": {
+      "min": 78173,
+      "median": 88204.5,
+      "max": 113113,
+      "n": 24
+     },
+     "saveKb": {
+      "min": 4003,
+      "median": 4196,
+      "max": 4372,
+      "n": 24
+     },
+     "roundTripOk": 24,
+     "roundTripSame": 24
+    },
+    "b355/node26/controls": {
+     "n": 6,
+     "crashed": 0,
+     "errors": 0,
+     "nonfinite": 0,
+     "invalidBounds": 0,
+     "heldFinalCount": 50,
+     "heldAnyCount": 5,
+     "heldMax": {
+      "min": 1,
+      "median": 1,
+      "max": 1,
+      "n": 6
+     },
+     "winTotal": 18,
+     "lossTotal": 9,
+     "electionTotal": 27,
+     "filedAny": 2,
+     "declaredTotal": 3,
+     "funnelDeclaredTotal": 3,
+     "reentryAny": 2,
+     "campNonSeatAny": 2,
+     "ladderLegalTotal": 638,
+     "ladderOpenTotal": 1262,
+     "readyAny": 5,
+     "billsFiled": {
+      "min": 0,
+      "median": 9,
+      "max": 14,
+      "n": 5
+     },
+     "billsEnacted": {
+      "min": 0,
+      "median": 1,
+      "max": 2,
+      "n": 5
+     },
+     "billsFiledTotal": 37,
+     "billsEnactedTotal": 4,
+     "prod": {
+      "min": 1.1994,
+      "median": 1.2039,
+      "max": 1.2176,
+      "n": 6
+     },
+     "consR": {
+      "min": 0.7714,
+      "median": 0.8484,
+      "max": 0.8936,
+      "n": 6
+     },
+     "u": {
+      "min": 3.9605,
+      "median": 5.0162,
+      "max": 7.3083,
+      "n": 6
+     },
+     "inf": {
+      "min": 0.2,
+      "median": 1.6457,
+      "max": 2.4626,
+      "n": 6
+     },
+     "debt": {
+      "min": 120.4115,
+      "median": 141.6568,
+      "max": 165.6599,
+      "n": 6
+     },
+     "def": {
+      "min": 2.7212,
+      "median": 3.9322,
+      "max": 4.8624,
+      "n": 6
+     },
+     "gdp": {
+      "min": 95.1656,
+      "median": 946.4846,
+      "max": 3962.8572,
+      "n": 6
+     },
+     "uTailMean": {
+      "min": 4.0418,
+      "median": 4.9415,
+      "max": 6.0474,
+      "n": 6
+     },
+     "infTailMean": {
+      "min": 1.6633,
+      "median": 2.1295,
+      "max": 3.0961,
+      "n": 6
+     },
+     "repeatRatio": {
+      "min": 0,
+      "median": 0.482,
+      "max": 0.499,
+      "n": 6
+     },
+     "storyKinds": {
+      "min": 0,
+      "median": 8.5,
+      "max": 11,
+      "n": 6
+     },
+     "storyActed": {
+      "min": 0,
+      "median": 9.5,
+      "max": 20,
+      "n": 6
+     },
+     "newsUnique": {
+      "min": 0,
+      "median": 70,
+      "max": 70,
+      "n": 6
+     },
+     "ms": {
+      "min": 6084,
+      "median": 6832,
+      "max": 9683,
+      "n": 6
+     },
+     "rssKb": {
+      "min": 208536,
+      "median": 215880,
+      "max": 223600,
+      "n": 6
+     },
+     "heapUsedKb": {
+      "min": 80743,
+      "median": 96279.5,
+      "max": 104617,
+      "n": 6
+     },
+     "saveKb": {
+      "min": 3740,
+      "median": 3953.5,
+      "max": 4074,
+      "n": 6
+     },
+     "roundTripOk": 6,
+     "roundTripSame": 6
+    },
+    "ch69/node22/fresh": {
+     "n": 24,
+     "crashed": 0,
+     "errors": 0,
+     "nonfinite": 0,
+     "invalidBounds": 0,
+     "heldFinalCount": 91.7,
+     "heldAnyCount": 24,
+     "heldMax": {
+      "min": 1,
+      "median": 1,
+      "max": 1,
+      "n": 24
+     },
+     "winTotal": 153,
+     "lossTotal": 14,
+     "electionTotal": 167,
+     "filedAny": 12,
+     "declaredTotal": 12,
+     "funnelDeclaredTotal": 12,
+     "reentryAny": 7,
+     "campNonSeatAny": 0,
+     "ladderLegalTotal": 4218,
+     "ladderOpenTotal": 6455,
+     "readyAny": 24,
+     "billsFiled": {
+      "min": 2,
+      "median": 10,
+      "max": 15,
+      "n": 24
+     },
+     "billsEnacted": {
+      "min": 0,
+      "median": 6,
+      "max": 12,
+      "n": 24
+     },
+     "billsFiledTotal": 237,
+     "billsEnactedTotal": 166,
+     "prod": {
+      "min": 1.2028,
+      "median": 1.223,
+      "max": 1.2598,
+      "n": 24
+     },
+     "consR": {
+      "min": 0.775,
+      "median": 0.8542,
+      "max": 0.9371,
+      "n": 24
+     },
+     "u": {
+      "min": 3.685,
+      "median": 5.0457,
+      "max": 7.5637,
+      "n": 24
+     },
+     "inf": {
+      "min": 0.6576,
+      "median": 1.6909,
+      "max": 4.4157,
+      "n": 24
+     },
+     "debt": {
+      "min": 120.8276,
+      "median": 141.3907,
+      "max": 170.1496,
+      "n": 24
+     },
+     "def": {
+      "min": 2.8569,
+      "median": 4.7593,
+      "max": 6.7197,
+      "n": 24
+     },
+     "gdp": {
+      "min": 1467.4978,
+      "median": 3733.8008,
+      "max": 6109.4116,
+      "n": 24
+     },
+     "uTailMean": {
+      "min": 3.781,
+      "median": 4.7201,
+      "max": 5.9309,
+      "n": 24
+     },
+     "infTailMean": {
+      "min": 1.7924,
+      "median": 2.2481,
+      "max": 2.7801,
+      "n": 24
+     },
+     "repeatRatio": {
+      "min": 0.377,
+      "median": 0.432,
+      "max": 0.477,
+      "n": 24
+     },
+     "storyKinds": {
+      "min": 7,
+      "median": 9,
+      "max": 12,
+      "n": 24
+     },
+     "storyActed": {
+      "min": 8,
+      "median": 12,
+      "max": 21,
+      "n": 24
+     },
+     "newsUnique": {
+      "min": 70,
+      "median": 70,
+      "max": 70,
+      "n": 24
+     },
+     "ms": {
+      "min": 11821,
+      "median": 17528.5,
+      "max": 21357,
+      "n": 24
+     },
+     "rssKb": {
+      "min": 178412,
+      "median": 185806,
+      "max": 195800,
+      "n": 24
+     },
+     "heapUsedKb": {
+      "min": 66910,
+      "median": 89801,
+      "max": 99825,
+      "n": 24
+     },
+     "saveKb": {
+      "min": 3606,
+      "median": 4207.5,
+      "max": 4446,
+      "n": 24
+     },
+     "roundTripOk": 24,
+     "roundTripSame": 24
+    },
+    "ch69/node22/controls": {
+     "n": 6,
+     "crashed": 0,
+     "errors": 0,
+     "nonfinite": 0,
+     "invalidBounds": 0,
+     "heldFinalCount": 50,
+     "heldAnyCount": 5,
+     "heldMax": {
+      "min": 1,
+      "median": 1,
+      "max": 1,
+      "n": 6
+     },
+     "winTotal": 15,
+     "lossTotal": 7,
+     "electionTotal": 22,
+     "filedAny": 2,
+     "declaredTotal": 2,
+     "funnelDeclaredTotal": 2,
+     "reentryAny": 2,
+     "campNonSeatAny": 2,
+     "ladderLegalTotal": 607,
+     "ladderOpenTotal": 1294,
+     "readyAny": 5,
+     "billsFiled": {
+      "min": 0,
+      "median": 7,
+      "max": 12,
+      "n": 5
+     },
+     "billsEnacted": {
+      "min": 0,
+      "median": 1,
+      "max": 2,
+      "n": 5
+     },
+     "billsFiledTotal": 34,
+     "billsEnactedTotal": 6,
+     "prod": {
+      "min": 1.1925,
+      "median": 1.2055,
+      "max": 1.2156,
+      "n": 6
+     },
+     "consR": {
+      "min": 0.7707,
+      "median": 0.851,
+      "max": 0.927,
+      "n": 6
+     },
+     "u": {
+      "min": 2.9469,
+      "median": 4.9786,
+      "max": 6.4522,
+      "n": 6
+     },
+     "inf": {
+      "min": 1.1508,
+      "median": 1.7547,
+      "max": 2.34,
+      "n": 6
+     },
+     "debt": {
+      "min": 126.3575,
+      "median": 153.9755,
+      "max": 176.2828,
+      "n": 6
+     },
+     "def": {
+      "min": 3.837,
+      "median": 5.2967,
+      "max": 7.8409,
+      "n": 6
+     },
+     "gdp": {
+      "min": 103.2231,
+      "median": 1012.9523,
+      "max": 4370.1102,
+      "n": 6
+     },
+     "uTailMean": {
+      "min": 4.2478,
+      "median": 4.5341,
+      "max": 6.0024,
+      "n": 6
+     },
+     "infTailMean": {
+      "min": 1.836,
+      "median": 2.3516,
+      "max": 2.9849,
+      "n": 6
+     },
+     "repeatRatio": {
+      "min": 0,
+      "median": 0.4855,
+      "max": 0.494,
+      "n": 6
+     },
+     "storyKinds": {
+      "min": 0,
+      "median": 9.5,
+      "max": 12,
+      "n": 6
+     },
+     "storyActed": {
+      "min": 0,
+      "median": 9.5,
+      "max": 25,
+      "n": 6
+     },
+     "newsUnique": {
+      "min": 0,
+      "median": 70,
+      "max": 70,
+      "n": 6
+     },
+     "ms": {
+      "min": 10009,
+      "median": 13439.5,
+      "max": 18619,
+      "n": 6
+     },
+     "rssKb": {
+      "min": 178224,
+      "median": 183346,
+      "max": 188212,
+      "n": 6
+     },
+     "heapUsedKb": {
+      "min": 83937,
+      "median": 84842.5,
+      "max": 94418,
+      "n": 6
+     },
+     "saveKb": {
+      "min": 3804,
+      "median": 3950,
+      "max": 4154,
+      "n": 6
+     },
+     "roundTripOk": 6,
+     "roundTripSame": 6
+    },
+    "ch69/node26/fresh": {
+     "n": 24,
+     "crashed": 0,
+     "errors": 0,
+     "nonfinite": 0,
+     "invalidBounds": 0,
+     "heldFinalCount": 91.7,
+     "heldAnyCount": 24,
+     "heldMax": {
+      "min": 1,
+      "median": 1,
+      "max": 1,
+      "n": 24
+     },
+     "winTotal": 153,
+     "lossTotal": 14,
+     "electionTotal": 167,
+     "filedAny": 12,
+     "declaredTotal": 12,
+     "funnelDeclaredTotal": 12,
+     "reentryAny": 7,
+     "campNonSeatAny": 0,
+     "ladderLegalTotal": 4218,
+     "ladderOpenTotal": 6455,
+     "readyAny": 24,
+     "billsFiled": {
+      "min": 2,
+      "median": 10,
+      "max": 15,
+      "n": 24
+     },
+     "billsEnacted": {
+      "min": 0,
+      "median": 6,
+      "max": 12,
+      "n": 24
+     },
+     "billsFiledTotal": 237,
+     "billsEnactedTotal": 166,
+     "prod": {
+      "min": 1.2028,
+      "median": 1.223,
+      "max": 1.2598,
+      "n": 24
+     },
+     "consR": {
+      "min": 0.775,
+      "median": 0.8542,
+      "max": 0.9371,
+      "n": 24
+     },
+     "u": {
+      "min": 3.685,
+      "median": 5.0457,
+      "max": 7.5637,
+      "n": 24
+     },
+     "inf": {
+      "min": 0.6576,
+      "median": 1.6909,
+      "max": 4.4157,
+      "n": 24
+     },
+     "debt": {
+      "min": 120.8276,
+      "median": 141.3907,
+      "max": 170.1496,
+      "n": 24
+     },
+     "def": {
+      "min": 2.8569,
+      "median": 4.7593,
+      "max": 6.7197,
+      "n": 24
+     },
+     "gdp": {
+      "min": 1467.4978,
+      "median": 3733.8008,
+      "max": 6109.4116,
+      "n": 24
+     },
+     "uTailMean": {
+      "min": 3.781,
+      "median": 4.7201,
+      "max": 5.9309,
+      "n": 24
+     },
+     "infTailMean": {
+      "min": 1.7924,
+      "median": 2.2481,
+      "max": 2.7801,
+      "n": 24
+     },
+     "repeatRatio": {
+      "min": 0.377,
+      "median": 0.432,
+      "max": 0.477,
+      "n": 24
+     },
+     "storyKinds": {
+      "min": 7,
+      "median": 9,
+      "max": 12,
+      "n": 24
+     },
+     "storyActed": {
+      "min": 8,
+      "median": 12,
+      "max": 21,
+      "n": 24
+     },
+     "newsUnique": {
+      "min": 70,
+      "median": 70,
+      "max": 70,
+      "n": 24
+     },
+     "ms": {
+      "min": 8822,
+      "median": 12235.5,
+      "max": 14903,
+      "n": 24
+     },
+     "rssKb": {
+      "min": 215892,
+      "median": 237332,
+      "max": 245712,
+      "n": 24
+     },
+     "heapUsedKb": {
+      "min": 71434,
+      "median": 94678.5,
+      "max": 111532,
+      "n": 24
+     },
+     "saveKb": {
+      "min": 3606,
+      "median": 4207.5,
+      "max": 4446,
+      "n": 24
+     },
+     "roundTripOk": 24,
+     "roundTripSame": 24
+    },
+    "ch69/node26/controls": {
+     "n": 6,
+     "crashed": 0,
+     "errors": 0,
+     "nonfinite": 0,
+     "invalidBounds": 0,
+     "heldFinalCount": 50,
+     "heldAnyCount": 5,
+     "heldMax": {
+      "min": 1,
+      "median": 1,
+      "max": 1,
+      "n": 6
+     },
+     "winTotal": 15,
+     "lossTotal": 7,
+     "electionTotal": 22,
+     "filedAny": 2,
+     "declaredTotal": 2,
+     "funnelDeclaredTotal": 2,
+     "reentryAny": 2,
+     "campNonSeatAny": 2,
+     "ladderLegalTotal": 607,
+     "ladderOpenTotal": 1294,
+     "readyAny": 5,
+     "billsFiled": {
+      "min": 0,
+      "median": 7,
+      "max": 12,
+      "n": 5
+     },
+     "billsEnacted": {
+      "min": 0,
+      "median": 1,
+      "max": 2,
+      "n": 5
+     },
+     "billsFiledTotal": 34,
+     "billsEnactedTotal": 6,
+     "prod": {
+      "min": 1.1925,
+      "median": 1.2055,
+      "max": 1.2156,
+      "n": 6
+     },
+     "consR": {
+      "min": 0.7707,
+      "median": 0.851,
+      "max": 0.927,
+      "n": 6
+     },
+     "u": {
+      "min": 2.9469,
+      "median": 4.9786,
+      "max": 6.4522,
+      "n": 6
+     },
+     "inf": {
+      "min": 1.1508,
+      "median": 1.7547,
+      "max": 2.34,
+      "n": 6
+     },
+     "debt": {
+      "min": 126.3575,
+      "median": 153.9755,
+      "max": 176.2828,
+      "n": 6
+     },
+     "def": {
+      "min": 3.837,
+      "median": 5.2967,
+      "max": 7.8409,
+      "n": 6
+     },
+     "gdp": {
+      "min": 103.2231,
+      "median": 1012.9523,
+      "max": 4370.1102,
+      "n": 6
+     },
+     "uTailMean": {
+      "min": 4.2478,
+      "median": 4.5341,
+      "max": 6.0024,
+      "n": 6
+     },
+     "infTailMean": {
+      "min": 1.836,
+      "median": 2.3516,
+      "max": 2.9849,
+      "n": 6
+     },
+     "repeatRatio": {
+      "min": 0,
+      "median": 0.4855,
+      "max": 0.494,
+      "n": 6
+     },
+     "storyKinds": {
+      "min": 0,
+      "median": 9.5,
+      "max": 12,
+      "n": 6
+     },
+     "storyActed": {
+      "min": 0,
+      "median": 9.5,
+      "max": 25,
+      "n": 6
+     },
+     "newsUnique": {
+      "min": 0,
+      "median": 70,
+      "max": 70,
+      "n": 6
+     },
+     "ms": {
+      "min": 7657,
+      "median": 9219,
+      "max": 13006,
+      "n": 6
+     },
+     "rssKb": {
+      "min": 220352,
+      "median": 230446,
+      "max": 236452,
+      "n": 6
+     },
+     "heapUsedKb": {
+      "min": 64566,
+      "median": 86949,
+      "max": 94681,
+      "n": 6
+     },
+     "saveKb": {
+      "min": 3804,
+      "median": 3950,
+      "max": 4154,
+      "n": 6
+     },
+     "roundTripOk": 6,
+     "roundTripSame": 6
+    },
+    "ch74/node22/fresh": {
+     "n": 24,
+     "crashed": 0,
+     "errors": 0,
+     "nonfinite": 0,
+     "invalidBounds": 0,
+     "heldFinalCount": 100,
+     "heldAnyCount": 24,
+     "heldMax": {
+      "min": 1,
+      "median": 1,
+      "max": 1,
+      "n": 24
+     },
+     "winTotal": 154,
+     "lossTotal": 9,
+     "electionTotal": 163,
+     "filedAny": 10,
+     "declaredTotal": 10,
+     "funnelDeclaredTotal": 10,
+     "reentryAny": 4,
+     "campNonSeatAny": 0,
+     "ladderLegalTotal": 4242,
+     "ladderOpenTotal": 6497,
+     "readyAny": 24,
+     "billsFiled": {
+      "min": 2,
+      "median": 10,
+      "max": 16,
+      "n": 24
+     },
+     "billsEnacted": {
+      "min": 0,
+      "median": 6.5,
+      "max": 14,
+      "n": 24
+     },
+     "billsFiledTotal": 235,
+     "billsEnactedTotal": 174,
+     "prod": {
+      "min": 1.1971,
+      "median": 1.2235,
+      "max": 1.2576,
+      "n": 24
+     },
+     "consR": {
+      "min": 0.764,
+      "median": 0.8549,
+      "max": 0.9235,
+      "n": 24
+     },
+     "u": {
+      "min": 2.7257,
+      "median": 5.3248,
+      "max": 8.0038,
+      "n": 24
+     },
+     "inf": {
+      "min": 0.5052,
+      "median": 1.6006,
+      "max": 3.4361,
+      "n": 24
+     },
+     "debt": {
+      "min": 119.8531,
+      "median": 141.9707,
+      "max": 186.6971,
+      "n": 24
+     },
+     "def": {
+      "min": 2.5872,
+      "median": 4.9049,
+      "max": 6.7767,
+      "n": 24
+     },
+     "gdp": {
+      "min": 1484.6131,
+      "median": 3640.8167,
+      "max": 6303.3638,
+      "n": 24
+     },
+     "uTailMean": {
+      "min": 3.8603,
+      "median": 4.9064,
+      "max": 6.1459,
+      "n": 24
+     },
+     "infTailMean": {
+      "min": 1.7751,
+      "median": 2.1983,
+      "max": 2.871,
+      "n": 24
+     },
+     "repeatRatio": {
+      "min": 0.355,
+      "median": 0.4265,
+      "max": 0.492,
+      "n": 24
+     },
+     "storyKinds": {
+      "min": 5,
+      "median": 10,
+      "max": 15,
+      "n": 24
+     },
+     "storyActed": {
+      "min": 7,
+      "median": 11,
+      "max": 19,
+      "n": 24
+     },
+     "newsUnique": {
+      "min": 70,
+      "median": 70,
+      "max": 70,
+      "n": 24
+     },
+     "ms": {
+      "min": 12222,
+      "median": 17625.5,
+      "max": 23795,
+      "n": 24
+     },
+     "rssKb": {
+      "min": 178820,
+      "median": 186348,
+      "max": 198692,
+      "n": 24
+     },
+     "heapUsedKb": {
+      "min": 64946,
+      "median": 93468.5,
+      "max": 102850,
+      "n": 24
+     },
+     "saveKb": {
+      "min": 4022,
+      "median": 4182.5,
+      "max": 4403,
+      "n": 24
+     },
+     "roundTripOk": 24,
+     "roundTripSame": 24
+    },
+    "ch74/node22/controls": {
+     "n": 6,
+     "crashed": 0,
+     "errors": 0,
+     "nonfinite": 0,
+     "invalidBounds": 0,
+     "heldFinalCount": 33.3,
+     "heldAnyCount": 5,
+     "heldMax": {
+      "min": 1,
+      "median": 1,
+      "max": 1,
+      "n": 6
+     },
+     "winTotal": 14,
+     "lossTotal": 11,
+     "electionTotal": 25,
+     "filedAny": 2,
+     "declaredTotal": 2,
+     "funnelDeclaredTotal": 2,
+     "reentryAny": 1,
+     "campNonSeatAny": 2,
+     "ladderLegalTotal": 609,
+     "ladderOpenTotal": 1283,
+     "readyAny": 5,
+     "billsFiled": {
+      "min": 0,
+      "median": 7,
+      "max": 14,
+      "n": 5
+     },
+     "billsEnacted": {
+      "min": 0,
+      "median": 1,
+      "max": 5,
+      "n": 5
+     },
+     "billsFiledTotal": 34,
+     "billsEnactedTotal": 7,
+     "prod": {
+      "min": 1.1957,
+      "median": 1.2068,
+      "max": 1.2156,
+      "n": 6
+     },
+     "consR": {
+      "min": 0.7263,
+      "median": 0.8179,
+      "max": 0.9001,
+      "n": 6
+     },
+     "u": {
+      "min": 3.6949,
+      "median": 5.6979,
+      "max": 9.1355,
+      "n": 6
+     },
+     "inf": {
+      "min": 0.7141,
+      "median": 2.5323,
+      "max": 3.0886,
+      "n": 6
+     },
+     "debt": {
+      "min": 120.8887,
+      "median": 147.8833,
+      "max": 181.51,
+      "n": 6
+     },
+     "def": {
+      "min": 2.988,
+      "median": 4.3705,
+      "max": 10.9647,
+      "n": 6
+     },
+     "gdp": {
+      "min": 98.1737,
+      "median": 1023.5973,
+      "max": 4276.694,
+      "n": 6
+     },
+     "uTailMean": {
+      "min": 4.3535,
+      "median": 4.799,
+      "max": 5.9846,
+      "n": 6
+     },
+     "infTailMean": {
+      "min": 1.9122,
+      "median": 2.2376,
+      "max": 2.7436,
+      "n": 6
+     },
+     "repeatRatio": {
+      "min": 0,
+      "median": 0.476,
+      "max": 0.51,
+      "n": 6
+     },
+     "storyKinds": {
+      "min": 0,
+      "median": 8,
+      "max": 10,
+      "n": 6
+     },
+     "storyActed": {
+      "min": 0,
+      "median": 11,
+      "max": 22,
+      "n": 6
+     },
+     "newsUnique": {
+      "min": 0,
+      "median": 70,
+      "max": 70,
+      "n": 6
+     },
+     "ms": {
+      "min": 10042,
+      "median": 12946,
+      "max": 20703,
+      "n": 6
+     },
+     "rssKb": {
+      "min": 177608,
+      "median": 186432,
+      "max": 190372,
+      "n": 6
+     },
+     "heapUsedKb": {
+      "min": 82256,
+      "median": 85965.5,
+      "max": 90029,
+      "n": 6
+     },
+     "saveKb": {
+      "min": 3697,
+      "median": 3914.5,
+      "max": 4236,
+      "n": 6
+     },
+     "roundTripOk": 6,
+     "roundTripSame": 6
+    },
+    "ch74/node26/fresh": {
+     "n": 24,
+     "crashed": 0,
+     "errors": 0,
+     "nonfinite": 0,
+     "invalidBounds": 0,
+     "heldFinalCount": 100,
+     "heldAnyCount": 24,
+     "heldMax": {
+      "min": 1,
+      "median": 1,
+      "max": 1,
+      "n": 24
+     },
+     "winTotal": 154,
+     "lossTotal": 9,
+     "electionTotal": 163,
+     "filedAny": 10,
+     "declaredTotal": 10,
+     "funnelDeclaredTotal": 10,
+     "reentryAny": 4,
+     "campNonSeatAny": 0,
+     "ladderLegalTotal": 4242,
+     "ladderOpenTotal": 6497,
+     "readyAny": 24,
+     "billsFiled": {
+      "min": 2,
+      "median": 10,
+      "max": 16,
+      "n": 24
+     },
+     "billsEnacted": {
+      "min": 0,
+      "median": 6.5,
+      "max": 14,
+      "n": 24
+     },
+     "billsFiledTotal": 235,
+     "billsEnactedTotal": 174,
+     "prod": {
+      "min": 1.1971,
+      "median": 1.2235,
+      "max": 1.2576,
+      "n": 24
+     },
+     "consR": {
+      "min": 0.764,
+      "median": 0.8549,
+      "max": 0.9235,
+      "n": 24
+     },
+     "u": {
+      "min": 2.7257,
+      "median": 5.3248,
+      "max": 8.0038,
+      "n": 24
+     },
+     "inf": {
+      "min": 0.5052,
+      "median": 1.6006,
+      "max": 3.4361,
+      "n": 24
+     },
+     "debt": {
+      "min": 119.8531,
+      "median": 141.9707,
+      "max": 186.6971,
+      "n": 24
+     },
+     "def": {
+      "min": 2.5872,
+      "median": 4.9049,
+      "max": 6.7767,
+      "n": 24
+     },
+     "gdp": {
+      "min": 1484.6131,
+      "median": 3640.8167,
+      "max": 6303.3638,
+      "n": 24
+     },
+     "uTailMean": {
+      "min": 3.8603,
+      "median": 4.9064,
+      "max": 6.1459,
+      "n": 24
+     },
+     "infTailMean": {
+      "min": 1.7751,
+      "median": 2.1983,
+      "max": 2.871,
+      "n": 24
+     },
+     "repeatRatio": {
+      "min": 0.355,
+      "median": 0.4265,
+      "max": 0.492,
+      "n": 24
+     },
+     "storyKinds": {
+      "min": 5,
+      "median": 10,
+      "max": 15,
+      "n": 24
+     },
+     "storyActed": {
+      "min": 7,
+      "median": 11,
+      "max": 19,
+      "n": 24
+     },
+     "newsUnique": {
+      "min": 70,
+      "median": 70,
+      "max": 70,
+      "n": 24
+     },
+     "ms": {
+      "min": 8470,
+      "median": 12300.5,
+      "max": 14594,
+      "n": 24
+     },
+     "rssKb": {
+      "min": 219200,
+      "median": 231446,
+      "max": 241760,
+      "n": 24
+     },
+     "heapUsedKb": {
+      "min": 59997,
+      "median": 87805,
+      "max": 113559,
+      "n": 24
+     },
+     "saveKb": {
+      "min": 4022,
+      "median": 4182.5,
+      "max": 4403,
+      "n": 24
+     },
+     "roundTripOk": 24,
+     "roundTripSame": 24
+    },
+    "ch74/node26/controls": {
+     "n": 6,
+     "crashed": 0,
+     "errors": 0,
+     "nonfinite": 0,
+     "invalidBounds": 0,
+     "heldFinalCount": 33.3,
+     "heldAnyCount": 5,
+     "heldMax": {
+      "min": 1,
+      "median": 1,
+      "max": 1,
+      "n": 6
+     },
+     "winTotal": 14,
+     "lossTotal": 11,
+     "electionTotal": 25,
+     "filedAny": 2,
+     "declaredTotal": 2,
+     "funnelDeclaredTotal": 2,
+     "reentryAny": 1,
+     "campNonSeatAny": 2,
+     "ladderLegalTotal": 609,
+     "ladderOpenTotal": 1283,
+     "readyAny": 5,
+     "billsFiled": {
+      "min": 0,
+      "median": 7,
+      "max": 14,
+      "n": 5
+     },
+     "billsEnacted": {
+      "min": 0,
+      "median": 1,
+      "max": 5,
+      "n": 5
+     },
+     "billsFiledTotal": 34,
+     "billsEnactedTotal": 7,
+     "prod": {
+      "min": 1.1957,
+      "median": 1.2068,
+      "max": 1.2156,
+      "n": 6
+     },
+     "consR": {
+      "min": 0.7263,
+      "median": 0.8179,
+      "max": 0.9001,
+      "n": 6
+     },
+     "u": {
+      "min": 3.6949,
+      "median": 5.6979,
+      "max": 9.1355,
+      "n": 6
+     },
+     "inf": {
+      "min": 0.7141,
+      "median": 2.5323,
+      "max": 3.0886,
+      "n": 6
+     },
+     "debt": {
+      "min": 120.8887,
+      "median": 147.8833,
+      "max": 181.51,
+      "n": 6
+     },
+     "def": {
+      "min": 2.988,
+      "median": 4.3705,
+      "max": 10.9647,
+      "n": 6
+     },
+     "gdp": {
+      "min": 98.1737,
+      "median": 1023.5973,
+      "max": 4276.694,
+      "n": 6
+     },
+     "uTailMean": {
+      "min": 4.3535,
+      "median": 4.799,
+      "max": 5.9846,
+      "n": 6
+     },
+     "infTailMean": {
+      "min": 1.9122,
+      "median": 2.2376,
+      "max": 2.7436,
+      "n": 6
+     },
+     "repeatRatio": {
+      "min": 0,
+      "median": 0.476,
+      "max": 0.51,
+      "n": 6
+     },
+     "storyKinds": {
+      "min": 0,
+      "median": 8,
+      "max": 10,
+      "n": 6
+     },
+     "storyActed": {
+      "min": 0,
+      "median": 11,
+      "max": 22,
+      "n": 6
+     },
+     "newsUnique": {
+      "min": 0,
+      "median": 70,
+      "max": 70,
+      "n": 6
+     },
+     "ms": {
+      "min": 7906,
+      "median": 8753,
+      "max": 16680,
+      "n": 6
+     },
+     "rssKb": {
+      "min": 212164,
+      "median": 227186,
+      "max": 236664,
+      "n": 6
+     },
+     "heapUsedKb": {
+      "min": 77264,
+      "median": 86893.5,
+      "max": 93949,
+      "n": 6
+     },
+     "saveKb": {
+      "min": 3697,
+      "median": 3914.5,
+      "max": 4236,
+      "n": 6
+     },
+     "roundTripOk": 6,
+     "roundTripSame": 6
+    }
+   },
+   "pairedDeltas": {
+    "b355->ch69/node22": {
+     "prod": {
+      "median": 0.0028,
+      "min": -0.0179,
+      "max": 0.0125,
+      "nonzero": 24,
+      "n": 24
+     },
+     "u": {
+      "median": 0.2475,
+      "min": -1.7733,
+      "max": 2.4546,
+      "nonzero": 24,
+      "n": 24
+     },
+     "debt": {
+      "median": -3.2837,
+      "min": -32.2341,
+      "max": 21.045,
+      "nonzero": 24,
+      "n": 24
+     },
+     "won": {
+      "median": 0,
+      "min": -4,
+      "max": 5,
+      "nonzero": 8,
+      "n": 24
+     },
+     "lost": {
+      "median": 0,
+      "min": -1,
+      "max": 1,
+      "nonzero": 7,
+      "n": 24
+     },
+     "declared": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "nonzero": 0,
+      "n": 24
+     },
+     "enacted": {
+      "median": -1,
+      "min": -4,
+      "max": 6,
+      "nonzero": 21,
+      "n": 24
+     },
+     "held": {
+      "median": 0,
+      "min": -1,
+      "max": 1,
+      "nonzero": 2,
+      "n": 24
+     }
+    },
+    "b355->ch69/node26": {
+     "prod": {
+      "median": 0.0016,
+      "min": -0.0158,
+      "max": 0.0155,
+      "nonzero": 24,
+      "n": 24
+     },
+     "u": {
+      "median": 0.5421,
+      "min": -3.7448,
+      "max": 3.5038,
+      "nonzero": 24,
+      "n": 24
+     },
+     "debt": {
+      "median": -1.8796,
+      "min": -35.5732,
+      "max": 24.7616,
+      "nonzero": 24,
+      "n": 24
+     },
+     "won": {
+      "median": 0,
+      "min": -4,
+      "max": 3,
+      "nonzero": 6,
+      "n": 24
+     },
+     "lost": {
+      "median": 0,
+      "min": 0,
+      "max": 1,
+      "nonzero": 5,
+      "n": 24
+     },
+     "declared": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "nonzero": 0,
+      "n": 24
+     },
+     "enacted": {
+      "median": -0.5,
+      "min": -4,
+      "max": 5,
+      "nonzero": 16,
+      "n": 24
+     },
+     "held": {
+      "median": 0,
+      "min": -1,
+      "max": 0,
+      "nonzero": 1,
+      "n": 24
+     }
+    },
+    "b355->ch74/node22": {
+     "prod": {
+      "median": 0.0012,
+      "min": -0.0124,
+      "max": 0.0136,
+      "nonzero": 24,
+      "n": 24
+     },
+     "u": {
+      "median": 0.7118,
+      "min": -2.5873,
+      "max": 3.6751,
+      "nonzero": 24,
+      "n": 24
+     },
+     "debt": {
+      "median": -1.6495,
+      "min": -31.0991,
+      "max": 31.5582,
+      "nonzero": 24,
+      "n": 24
+     },
+     "won": {
+      "median": 0,
+      "min": -3,
+      "max": 5,
+      "nonzero": 8,
+      "n": 24
+     },
+     "lost": {
+      "median": 0,
+      "min": -1,
+      "max": 1,
+      "nonzero": 4,
+      "n": 24
+     },
+     "declared": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "nonzero": 0,
+      "n": 24
+     },
+     "enacted": {
+      "median": 0,
+      "min": -4,
+      "max": 6,
+      "nonzero": 17,
+      "n": 24
+     },
+     "held": {
+      "median": 0,
+      "min": 0,
+      "max": 1,
+      "nonzero": 2,
+      "n": 24
+     }
+    },
+    "b355->ch74/node26": {
+     "prod": {
+      "median": 0.0007,
+      "min": -0.0109,
+      "max": 0.0139,
+      "nonzero": 24,
+      "n": 24
+     },
+     "u": {
+      "median": 0.6871,
+      "min": -2.616,
+      "max": 3.8475,
+      "nonzero": 24,
+      "n": 24
+     },
+     "debt": {
+      "median": -3.0855,
+      "min": -18.8448,
+      "max": 31.5976,
+      "nonzero": 24,
+      "n": 24
+     },
+     "won": {
+      "median": 0,
+      "min": -3,
+      "max": 3,
+      "nonzero": 5,
+      "n": 24
+     },
+     "lost": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "nonzero": 0,
+      "n": 24
+     },
+     "declared": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "nonzero": 0,
+      "n": 24
+     },
+     "enacted": {
+      "median": 0,
+      "min": -4,
+      "max": 5,
+      "nonzero": 15,
+      "n": 24
+     },
+     "held": {
+      "median": 0,
+      "min": 0,
+      "max": 1,
+      "nonzero": 1,
+      "n": 24
+     }
+    },
+    "ch69->ch74/node22": {
+     "prod": {
+      "median": -0.001,
+      "min": -0.0133,
+      "max": 0.0109,
+      "nonzero": 24,
+      "n": 24
+     },
+     "u": {
+      "median": 0.1746,
+      "min": -4.838,
+      "max": 3.8855,
+      "nonzero": 24,
+      "n": 24
+     },
+     "debt": {
+      "median": 0.886,
+      "min": -16.8988,
+      "max": 25.8584,
+      "nonzero": 24,
+      "n": 24
+     },
+     "won": {
+      "median": 0,
+      "min": -2,
+      "max": 1,
+      "nonzero": 6,
+      "n": 24
+     },
+     "lost": {
+      "median": 0,
+      "min": -1,
+      "max": 0,
+      "nonzero": 5,
+      "n": 24
+     },
+     "declared": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "nonzero": 0,
+      "n": 24
+     },
+     "enacted": {
+      "median": 0,
+      "min": -2,
+      "max": 3,
+      "nonzero": 14,
+      "n": 24
+     },
+     "held": {
+      "median": 0,
+      "min": 0,
+      "max": 1,
+      "nonzero": 2,
+      "n": 24
+     }
+    },
+    "ch69->ch74/node26": {
+     "prod": {
+      "median": -0.001,
+      "min": -0.0133,
+      "max": 0.0109,
+      "nonzero": 24,
+      "n": 24
+     },
+     "u": {
+      "median": 0.1746,
+      "min": -4.838,
+      "max": 3.8855,
+      "nonzero": 24,
+      "n": 24
+     },
+     "debt": {
+      "median": 0.886,
+      "min": -16.8988,
+      "max": 25.8584,
+      "nonzero": 24,
+      "n": 24
+     },
+     "won": {
+      "median": 0,
+      "min": -2,
+      "max": 1,
+      "nonzero": 6,
+      "n": 24
+     },
+     "lost": {
+      "median": 0,
+      "min": -1,
+      "max": 0,
+      "nonzero": 5,
+      "n": 24
+     },
+     "declared": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "nonzero": 0,
+      "n": 24
+     },
+     "enacted": {
+      "median": 0,
+      "min": -2,
+      "max": 3,
+      "nonzero": 14,
+      "n": 24
+     },
+     "held": {
+      "median": 0,
+      "min": 0,
+      "max": 1,
+      "nonzero": 2,
+      "n": 24
+     }
+    }
+   },
+   "parity": {
+    "b355/node22-vs-node26": {
+     "jobs": 30,
+     "differingJobs": 30,
+     "diffs": [
+      {
+       "id": "f01",
+       "kind": "fresh",
+       "q": 14,
+       "keys": [
+        "u"
+       ],
+       "left": {
+        "u": 3.393012919590107
+       },
+       "right": {
+        "u": 3.3930129195901078
+       }
+      },
+      {
+       "id": "f02",
+       "kind": "fresh",
+       "q": 15,
+       "keys": [
+        "sxr"
+       ],
+       "left": {
+        "sxr": -1665379965
+       },
+       "right": {
+        "sxr": -401708625
+       }
+      },
+      {
+       "id": "f03",
+       "kind": "fresh",
+       "q": 16,
+       "keys": [
+        "debt",
+        "def"
+       ],
+       "left": {
+        "debt": 113.52833218968077,
+        "def": 9.423841956317368
+       },
+       "right": {
+        "debt": 113.5283321896808,
+        "def": 9.42384195631737
+       }
+      },
+      {
+       "id": "f04",
+       "kind": "fresh",
+       "q": 18,
+       "keys": [
+        "def",
+        "outF"
+       ],
+       "left": {
+        "def": 6.7294919879757495,
+        "outF": 7457.112752893898
+       },
+       "right": {
+        "def": 6.729491987975747,
+        "outF": 7457.112752893897
+       }
+      },
+      {
+       "id": "f05",
+       "kind": "fresh",
+       "q": 15,
+       "keys": [
+        "sxr"
+       ],
+       "left": {
+        "sxr": 607888355
+       },
+       "right": {
+        "sxr": -1791571931
+       }
+      },
+      {
+       "id": "f06",
+       "kind": "fresh",
+       "q": 6,
+       "keys": [
+        "u"
+       ],
+       "left": {
+        "u": 3.8440539429647065
+       },
+       "right": {
+        "u": 3.844053942964707
+       }
+      },
+      {
+       "id": "f07",
+       "kind": "fresh",
+       "q": 14,
+       "keys": [
+        "u"
+       ],
+       "left": {
+        "u": 4.557066431746847
+       },
+       "right": {
+        "u": 4.557066431746848
+       }
+      },
+      {
+       "id": "f08",
+       "kind": "fresh",
+       "q": 7,
+       "keys": [
+        "consR",
+        "cons",
+        "gdp",
+        "def",
+        "revF"
+       ],
+       "left": {
+        "consR": 0.9511944402675994,
+        "cons": 0.9717619770332798,
+        "gdp": 3379.0254285817787,
+        "def": 7.296134432778081,
+        "revF": 4389.796021035445
+       },
+       "right": {
+        "consR": 0.9511944402675997,
+        "cons": 0.9717619770332802,
+        "gdp": 3379.0254285817796,
+        "def": 7.296134432778079,
+        "revF": 4389.796021035446
+       }
+      },
+      {
+       "id": "f09",
+       "kind": "fresh",
+       "q": 7,
+       "keys": [
+        "u"
+       ],
+       "left": {
+        "u": 4.279350303498245
+       },
+       "right": {
+        "u": 4.279350303498244
+       }
+      },
+      {
+       "id": "f10",
+       "kind": "fresh",
+       "q": 10,
+       "keys": [
+        "u"
+       ],
+       "left": {
+        "u": 3.2778129348448277
+       },
+       "right": {
+        "u": 3.2778129348448273
+       }
+      },
+      {
+       "id": "f11",
+       "kind": "fresh",
+       "q": 15,
+       "keys": [
+        "sxr",
+        "sxH"
+       ],
+       "left": {
+        "sxr": -2097112872,
+        "sxH": 2573542414
+       },
+       "right": {
+        "sxr": -1465277202,
+        "sxH": 2143573710
+       }
+      },
+      {
+       "id": "f12",
+       "kind": "fresh",
+       "q": 18,
+       "keys": [
+        "u",
+        "debt",
+        "def",
+        "revF",
+        "outF"
+       ],
+       "left": {
+        "u": 5.762150658086277,
+        "debt": 117.78687173057911,
+        "def": 8.858013903560288,
+        "revF": 4665.926834275446,
+        "outF": 7190.150481117578
+       },
+       "right": {
+        "u": 5.762147046808522,
+        "debt": 117.78687592395775,
+        "def": 8.85801504841515,
+        "revF": 4665.926293829208,
+        "outF": 7190.150181578217
+       }
+      },
+      {
+       "id": "f13",
+       "kind": "fresh",
+       "q": 10,
+       "keys": [
+        "u"
+       ],
+       "left": {
+        "u": 3.521624343411111
+       },
+       "right": {
+        "u": 3.521624343411112
+       }
+      },
+      {
+       "id": "f14",
+       "kind": "fresh",
+       "q": 3,
+       "keys": [
+        "def",
+        "revF"
+       ],
+       "left": {
+        "def": 6.467764583273857,
+        "revF": 4337.622671070543
+       },
+       "right": {
+        "def": 6.467764583273854,
+        "revF": 4337.622671070544
+       }
+      },
+      {
+       "id": "f15",
+       "kind": "fresh",
+       "q": 6,
+       "keys": [
+        "u"
+       ],
+       "left": {
+        "u": 5.7351929916086934
+       },
+       "right": {
+        "u": 5.735192991608694
+       }
+      },
+      {
+       "id": "f16",
+       "kind": "fresh",
+       "q": 10,
+       "keys": [
+        "u"
+       ],
+       "left": {
+        "u": 5.6218672902516165
+       },
+       "right": {
+        "u": 5.621867290251616
+       }
+      },
+      {
+       "id": "f17",
+       "kind": "fresh",
+       "q": 27,
+       "keys": [
+        "sxH"
+       ],
+       "left": {
+        "sxH": 948001969
+       },
+       "right": {
+        "sxH": 892168160
+       }
+      },
+      {
+       "id": "f18",
+       "kind": "fresh",
+       "q": 15,
+       "keys": [
+        "sxr",
+        "sxH"
+       ],
+       "left": {
+        "sxr": -1022766855,
+        "sxH": 743252919
+       },
+       "right": {
+        "sxr": 240904485,
+        "sxH": 2643211699
+       }
+      },
+      {
+       "id": "f19",
+       "kind": "fresh",
+       "q": 15,
+       "keys": [
+        "sxr",
+        "sxH"
+       ],
+       "left": {
+        "sxr": 1466562845,
+        "sxH": 749164779
+       },
+       "right": {
+        "sxr": -932897441,
+        "sxH": 1465073265
+       }
+      },
+      {
+       "id": "f20",
+       "kind": "fresh",
+       "q": 19,
+       "keys": [
+        "u"
+       ],
+       "left": {
+        "u": 2.97083998784169
+       },
+       "right": {
+        "u": 2.9708399878416896
+       }
+      },
+      {
+       "id": "f21",
+       "kind": "fresh",
+       "q": 10,
+       "keys": [
+        "u"
+       ],
+       "left": {
+        "u": 3.826845867239508
+       },
+       "right": {
+        "u": 3.8268458672395087
+       }
+      },
+      {
+       "id": "f22",
+       "kind": "fresh",
+       "q": 10,
+       "keys": [
+        "u"
+       ],
+       "left": {
+        "u": 4.6323387300861105
+       },
+       "right": {
+        "u": 4.632338730086112
+       }
+      },
+      {
+       "id": "f23",
+       "kind": "fresh",
+       "q": 10,
+       "keys": [
+        "u"
+       ],
+       "left": {
+        "u": 3.6117025597555634
+       },
+       "right": {
+        "u": 3.6117025597555625
+       }
+      },
+      {
+       "id": "f24",
+       "kind": "fresh",
+       "q": 7,
+       "keys": [
+        "u"
+       ],
+       "left": {
+        "u": 4.999891953664987
+       },
+       "right": {
+        "u": 4.999891953664988
+       }
+      },
+      {
+       "id": "c601",
+       "kind": "control",
+       "q": 4,
+       "keys": [
+        "u"
+       ],
+       "left": {
+        "u": 4.113136617705554
+       },
+       "right": {
+        "u": 4.113136617705553
+       }
+      },
+      {
+       "id": "h301",
+       "kind": "control",
+       "q": 9,
+       "keys": [
+        "u"
+       ],
+       "left": {
+        "u": 3.667230732409123
+       },
+       "right": {
+        "u": 3.667230732409122
+       }
+      },
+      {
+       "id": "h302",
+       "kind": "control",
+       "q": 3,
+       "keys": [
+        "u"
+       ],
+       "left": {
+        "u": 3.840029787403285
+       },
+       "right": {
+        "u": 3.840029787403284
+       }
+      },
+      {
+       "id": "h303",
+       "kind": "control",
+       "q": 8,
+       "keys": [
+        "u",
+        "def",
+        "outF"
+       ],
+       "left": {
+        "u": 4.13660815660121,
+        "def": 7.412373528596408,
+        "outF": 6553.804879362935
+       },
+       "right": {
+        "u": 4.136608156601209,
+        "def": 7.412373528596401,
+        "outF": 6553.804879362933
+       }
+      },
+      {
+       "id": "h304",
+       "kind": "control",
+       "q": 9,
+       "keys": [
+        "u"
+       ],
+       "left": {
+        "u": 3.8383704610805847
+       },
+       "right": {
+        "u": 3.8383704610805838
+       }
+      },
+      {
+       "id": "h305",
+       "kind": "control",
+       "q": 15,
+       "keys": [
+        "sxr",
+        "u",
+        "sxH"
+       ],
+       "left": {
+        "sxr": -1928328878,
+        "u": 3.946185951065146,
+        "sxH": 2591280877
+       },
+       "right": {
+        "sxr": -664657538,
+        "u": 3.946185951065147,
+        "sxH": 4034009800
+       }
+      }
+     ]
+    },
+    "ch69/node22-vs-node26": {
+     "jobs": 30,
+     "differingJobs": 0,
+     "diffs": []
+    },
+    "ch74/node22-vs-node26": {
+     "jobs": 30,
+     "differingJobs": 1,
+     "diffs": [
+      {
+       "id": "f09",
+       "kind": "fresh",
+       "q": 39,
+       "keys": [
+        "newsH"
+       ],
+       "left": {
+        "newsH": 3050961616
+       },
+       "right": {
+        "newsH": 1503678509
+       }
+      }
+     ]
+    }
+   }
+  },
+  "q160": {
+   "panelSha256": "e356c94fb1c2972c5d22260c7ece0998da62ab95258d3a57e74a62b49cba1f08",
+   "revisions": {
+    "b355": "a0131f98988112475cf1d1e230192e51ea3d0f32",
+    "ch69": "a12db965674d5192788520e3b895c4451d33cee9",
+    "ch74": "030478197cabe01faf363b2053718758cb69acda"
+   },
+   "runtimes": {
+    "node22": {
+     "bin": "C:/Users/dquan/AppData/Local/npm-cache/_npx/21784b25f44bd496/node_modules/node/bin/node.exe",
+     "version": "v22.24.0"
+    },
+    "node26": {
+     "bin": "C:\\Program Files\\nodejs\\node.exe",
+     "version": "v26.14.0"
+    }
+   },
+   "totalRows": 30,
+   "freshRows": 24,
+   "controlRows": 6,
+   "groups": {
+    "b355/node22/fresh": {
+     "n": 4,
+     "crashed": 0,
+     "errors": 0,
+     "nonfinite": 0,
+     "invalidBounds": 0,
+     "heldFinalCount": 75,
+     "heldAnyCount": 4,
+     "heldMax": {
+      "min": 1,
+      "median": 1,
+      "max": 1,
+      "n": 4
+     },
+     "winTotal": 65,
+     "lossTotal": 3,
+     "electionTotal": 68,
+     "filedAny": 1,
+     "declaredTotal": 1,
+     "funnelDeclaredTotal": 1,
+     "reentryAny": 1,
+     "campNonSeatAny": 0,
+     "ladderLegalTotal": 1816,
+     "ladderOpenTotal": 2699,
+     "readyAny": 4,
+     "billsFiled": {
+      "min": 12,
+      "median": 29,
+      "max": 37,
+      "n": 4
+     },
+     "billsEnacted": {
+      "min": 8,
+      "median": 25,
+      "max": 35,
+      "n": 4
+     },
+     "billsFiledTotal": 107,
+     "billsEnactedTotal": 93,
+     "prod": {
+      "min": 1.6677,
+      "median": 1.7193,
+      "max": 1.7286,
+      "n": 4
+     },
+     "consR": {
+      "min": 0.7735,
+      "median": 0.7881,
+      "max": 0.868,
+      "n": 4
+     },
+     "u": {
+      "min": 3.9533,
+      "median": 4.9231,
+      "max": 6.3453,
+      "n": 4
+     },
+     "inf": {
+      "min": 1.4535,
+      "median": 1.7211,
+      "max": 2.5699,
+      "n": 4
+     },
+     "debt": {
+      "min": 131.172,
+      "median": 137.9687,
+      "max": 145.8188,
+      "n": 4
+     },
+     "def": {
+      "min": 3.5,
+      "median": 5.2852,
+      "max": 6.4008,
+      "n": 4
+     },
+     "gdp": {
+      "min": 4300.1492,
+      "median": 11013.8664,
+      "max": 14650.7048,
+      "n": 4
+     },
+     "uTailMean": {
+      "min": 4.1213,
+      "median": 4.4616,
+      "max": 5.3081,
+      "n": 4
+     },
+     "infTailMean": {
+      "min": 1.9761,
+      "median": 2.0917,
+      "max": 2.2574,
+      "n": 4
+     },
+     "repeatRatio": {
+      "min": 0.261,
+      "median": 0.2795,
+      "max": 0.318,
+      "n": 4
+     },
+     "storyKinds": {
+      "min": 4,
+      "median": 7.5,
+      "max": 10,
+      "n": 4
+     },
+     "storyActed": {
+      "min": 4,
+      "median": 7.5,
+      "max": 15,
+      "n": 4
+     },
+     "newsUnique": {
+      "min": 70,
+      "median": 70,
+      "max": 70,
+      "n": 4
+     },
+     "ms": {
+      "min": 18657,
+      "median": 19447.5,
+      "max": 24327,
+      "n": 4
+     },
+     "rssKb": {
+      "min": 207712,
+      "median": 224366,
+      "max": 228560,
+      "n": 4
+     },
+     "heapUsedKb": {
+      "min": 105721,
+      "median": 116956,
+      "max": 126567,
+      "n": 4
+     },
+     "saveKb": {
+      "min": 5589,
+      "median": 5823.5,
+      "max": 6422,
+      "n": 4
+     },
+     "roundTripOk": 4,
+     "roundTripSame": 4
+    },
+    "b355/node22/controls": {
+     "n": 1,
+     "crashed": 0,
+     "errors": 0,
+     "nonfinite": 0,
+     "invalidBounds": 0,
+     "heldFinalCount": 0,
+     "heldAnyCount": 0,
+     "heldMax": {
+      "min": 1,
+      "median": 1,
+      "max": 1,
+      "n": 1
+     },
+     "winTotal": 0,
+     "lossTotal": 1,
+     "electionTotal": 1,
+     "filedAny": 0,
+     "declaredTotal": 0,
+     "funnelDeclaredTotal": 0,
+     "reentryAny": 0,
+     "campNonSeatAny": 0,
+     "ladderLegalTotal": 0,
+     "ladderOpenTotal": 0,
+     "readyAny": 0,
+     "billsFiled": null,
+     "billsEnacted": null,
+     "billsFiledTotal": 0,
+     "billsEnactedTotal": 0,
+     "prod": {
+      "min": 1.6674,
+      "median": 1.6674,
+      "max": 1.6674,
+      "n": 1
+     },
+     "consR": {
+      "min": 0.8574,
+      "median": 0.8574,
+      "max": 0.8574,
+      "n": 1
+     },
+     "u": {
+      "min": 3.862,
+      "median": 3.862,
+      "max": 3.862,
+      "n": 1
+     },
+     "inf": {
+      "min": 1.8115,
+      "median": 1.8115,
+      "max": 1.8115,
+      "n": 1
+     },
+     "debt": {
+      "min": 121.5534,
+      "median": 121.5534,
+      "max": 121.5534,
+      "n": 1
+     },
+     "def": {
+      "min": 3.7634,
+      "median": 3.7634,
+      "max": 3.7634,
+      "n": 1
+     },
+     "gdp": {
+      "min": 4217.9466,
+      "median": 4217.9466,
+      "max": 4217.9466,
+      "n": 1
+     },
+     "uTailMean": {
+      "min": 4.4451,
+      "median": 4.4451,
+      "max": 4.4451,
+      "n": 1
+     },
+     "infTailMean": {
+      "min": 2.5188,
+      "median": 2.5188,
+      "max": 2.5188,
+      "n": 1
+     },
+     "repeatRatio": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "storyKinds": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "storyActed": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "newsUnique": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "ms": {
+      "min": 18305,
+      "median": 18305,
+      "max": 18305,
+      "n": 1
+     },
+     "rssKb": {
+      "min": 205932,
+      "median": 205932,
+      "max": 205932,
+      "n": 1
+     },
+     "heapUsedKb": {
+      "min": 105908,
+      "median": 105908,
+      "max": 105908,
+      "n": 1
+     },
+     "saveKb": {
+      "min": 5219,
+      "median": 5219,
+      "max": 5219,
+      "n": 1
+     },
+     "roundTripOk": 1,
+     "roundTripSame": 1
+    },
+    "b355/node26/fresh": {
+     "n": 4,
+     "crashed": 0,
+     "errors": 0,
+     "nonfinite": 0,
+     "invalidBounds": 0,
+     "heldFinalCount": 75,
+     "heldAnyCount": 4,
+     "heldMax": {
+      "min": 1,
+      "median": 1,
+      "max": 1,
+      "n": 4
+     },
+     "winTotal": 63,
+     "lossTotal": 1,
+     "electionTotal": 64,
+     "filedAny": 1,
+     "declaredTotal": 1,
+     "funnelDeclaredTotal": 1,
+     "reentryAny": 0,
+     "campNonSeatAny": 0,
+     "ladderLegalTotal": 1809,
+     "ladderOpenTotal": 2705,
+     "readyAny": 4,
+     "billsFiled": {
+      "min": 7,
+      "median": 31.5,
+      "max": 35,
+      "n": 4
+     },
+     "billsEnacted": {
+      "min": 6,
+      "median": 27.5,
+      "max": 33,
+      "n": 4
+     },
+     "billsFiledTotal": 105,
+     "billsEnactedTotal": 94,
+     "prod": {
+      "min": 1.6904,
+      "median": 1.7137,
+      "max": 1.7913,
+      "n": 4
+     },
+     "consR": {
+      "min": 0.7652,
+      "median": 0.8115,
+      "max": 0.8288,
+      "n": 4
+     },
+     "u": {
+      "min": 4.0739,
+      "median": 5.0292,
+      "max": 5.6116,
+      "n": 4
+     },
+     "inf": {
+      "min": 1.2318,
+      "median": 1.948,
+      "max": 2.2269,
+      "n": 4
+     },
+     "debt": {
+      "min": 125.8921,
+      "median": 133.971,
+      "max": 145.3607,
+      "n": 4
+     },
+     "def": {
+      "min": 4.7051,
+      "median": 5.2883,
+      "max": 5.7284,
+      "n": 4
+     },
+     "gdp": {
+      "min": 3959.0119,
+      "median": 12070.9084,
+      "max": 16386.5712,
+      "n": 4
+     },
+     "uTailMean": {
+      "min": 4.1988,
+      "median": 4.4636,
+      "max": 6.0668,
+      "n": 4
+     },
+     "infTailMean": {
+      "min": 2.0181,
+      "median": 2.2584,
+      "max": 2.5031,
+      "n": 4
+     },
+     "repeatRatio": {
+      "min": 0.258,
+      "median": 0.283,
+      "max": 0.31,
+      "n": 4
+     },
+     "storyKinds": {
+      "min": 4,
+      "median": 8,
+      "max": 8,
+      "n": 4
+     },
+     "storyActed": {
+      "min": 3,
+      "median": 9.5,
+      "max": 21,
+      "n": 4
+     },
+     "newsUnique": {
+      "min": 70,
+      "median": 70,
+      "max": 70,
+      "n": 4
+     },
+     "ms": {
+      "min": 14055,
+      "median": 14963,
+      "max": 19070,
+      "n": 4
+     },
+     "rssKb": {
+      "min": 229708,
+      "median": 245654,
+      "max": 256772,
+      "n": 4
+     },
+     "heapUsedKb": {
+      "min": 107295,
+      "median": 123562.5,
+      "max": 153219,
+      "n": 4
+     },
+     "saveKb": {
+      "min": 5564,
+      "median": 5954,
+      "max": 6246,
+      "n": 4
+     },
+     "roundTripOk": 4,
+     "roundTripSame": 4
+    },
+    "b355/node26/controls": {
+     "n": 1,
+     "crashed": 0,
+     "errors": 0,
+     "nonfinite": 0,
+     "invalidBounds": 0,
+     "heldFinalCount": 0,
+     "heldAnyCount": 0,
+     "heldMax": {
+      "min": 1,
+      "median": 1,
+      "max": 1,
+      "n": 1
+     },
+     "winTotal": 0,
+     "lossTotal": 1,
+     "electionTotal": 1,
+     "filedAny": 0,
+     "declaredTotal": 0,
+     "funnelDeclaredTotal": 0,
+     "reentryAny": 0,
+     "campNonSeatAny": 0,
+     "ladderLegalTotal": 0,
+     "ladderOpenTotal": 0,
+     "readyAny": 0,
+     "billsFiled": null,
+     "billsEnacted": null,
+     "billsFiledTotal": 0,
+     "billsEnactedTotal": 0,
+     "prod": {
+      "min": 1.6535,
+      "median": 1.6535,
+      "max": 1.6535,
+      "n": 1
+     },
+     "consR": {
+      "min": 0.7887,
+      "median": 0.7887,
+      "max": 0.7887,
+      "n": 1
+     },
+     "u": {
+      "min": 4.8531,
+      "median": 4.8531,
+      "max": 4.8531,
+      "n": 1
+     },
+     "inf": {
+      "min": 2.5862,
+      "median": 2.5862,
+      "max": 2.5862,
+      "n": 1
+     },
+     "debt": {
+      "min": 116.6966,
+      "median": 116.6966,
+      "max": 116.6966,
+      "n": 1
+     },
+     "def": {
+      "min": 5.3177,
+      "median": 5.3177,
+      "max": 5.3177,
+      "n": 1
+     },
+     "gdp": {
+      "min": 3945.0244,
+      "median": 3945.0244,
+      "max": 3945.0244,
+      "n": 1
+     },
+     "uTailMean": {
+      "min": 3.8153,
+      "median": 3.8153,
+      "max": 3.8153,
+      "n": 1
+     },
+     "infTailMean": {
+      "min": 2.3537,
+      "median": 2.3537,
+      "max": 2.3537,
+      "n": 1
+     },
+     "repeatRatio": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "storyKinds": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "storyActed": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "newsUnique": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "ms": {
+      "min": 13194,
+      "median": 13194,
+      "max": 13194,
+      "n": 1
+     },
+     "rssKb": {
+      "min": 256692,
+      "median": 256692,
+      "max": 256692,
+      "n": 1
+     },
+     "heapUsedKb": {
+      "min": 133294,
+      "median": 133294,
+      "max": 133294,
+      "n": 1
+     },
+     "saveKb": {
+      "min": 5232,
+      "median": 5232,
+      "max": 5232,
+      "n": 1
+     },
+     "roundTripOk": 1,
+     "roundTripSame": 1
+    },
+    "ch69/node22/fresh": {
+     "n": 4,
+     "crashed": 0,
+     "errors": 0,
+     "nonfinite": 0,
+     "invalidBounds": 0,
+     "heldFinalCount": 75,
+     "heldAnyCount": 4,
+     "heldMax": {
+      "min": 1,
+      "median": 1,
+      "max": 1,
+      "n": 4
+     },
+     "winTotal": 60,
+     "lossTotal": 3,
+     "electionTotal": 63,
+     "filedAny": 2,
+     "declaredTotal": 2,
+     "funnelDeclaredTotal": 2,
+     "reentryAny": 1,
+     "campNonSeatAny": 0,
+     "ladderLegalTotal": 1837,
+     "ladderOpenTotal": 2702,
+     "readyAny": 4,
+     "billsFiled": {
+      "min": 4,
+      "median": 29,
+      "max": 31,
+      "n": 4
+     },
+     "billsEnacted": {
+      "min": 2,
+      "median": 26,
+      "max": 28,
+      "n": 4
+     },
+     "billsFiledTotal": 93,
+     "billsEnactedTotal": 82,
+     "prod": {
+      "min": 1.701,
+      "median": 1.7307,
+      "max": 1.7706,
+      "n": 4
+     },
+     "consR": {
+      "min": 0.8156,
+      "median": 0.8387,
+      "max": 0.874,
+      "n": 4
+     },
+     "u": {
+      "min": 2.8625,
+      "median": 3.9204,
+      "max": 5.0339,
+      "n": 4
+     },
+     "inf": {
+      "min": 1.246,
+      "median": 2.007,
+      "max": 2.3271,
+      "n": 4
+     },
+     "debt": {
+      "min": 108.1691,
+      "median": 117.3292,
+      "max": 144.2249,
+      "n": 4
+     },
+     "def": {
+      "min": 1.9453,
+      "median": 3.5759,
+      "max": 5.1211,
+      "n": 4
+     },
+     "gdp": {
+      "min": 4505.1439,
+      "median": 11172.5739,
+      "max": 15963.7113,
+      "n": 4
+     },
+     "uTailMean": {
+      "min": 3.943,
+      "median": 4.6127,
+      "max": 5.0107,
+      "n": 4
+     },
+     "infTailMean": {
+      "min": 1.7774,
+      "median": 1.9547,
+      "max": 2.0484,
+      "n": 4
+     },
+     "repeatRatio": {
+      "min": 0.275,
+      "median": 0.284,
+      "max": 0.305,
+      "n": 4
+     },
+     "storyKinds": {
+      "min": 8,
+      "median": 8.5,
+      "max": 9,
+      "n": 4
+     },
+     "storyActed": {
+      "min": 9,
+      "median": 10.5,
+      "max": 25,
+      "n": 4
+     },
+     "newsUnique": {
+      "min": 70,
+      "median": 70,
+      "max": 70,
+      "n": 4
+     },
+     "ms": {
+      "min": 29957,
+      "median": 42362.5,
+      "max": 45328,
+      "n": 4
+     },
+     "rssKb": {
+      "min": 208724,
+      "median": 223778,
+      "max": 238516,
+      "n": 4
+     },
+     "heapUsedKb": {
+      "min": 113831,
+      "median": 118313,
+      "max": 146831,
+      "n": 4
+     },
+     "saveKb": {
+      "min": 5699,
+      "median": 6069.5,
+      "max": 6305,
+      "n": 4
+     },
+     "roundTripOk": 4,
+     "roundTripSame": 4
+    },
+    "ch69/node22/controls": {
+     "n": 1,
+     "crashed": 0,
+     "errors": 0,
+     "nonfinite": 0,
+     "invalidBounds": 0,
+     "heldFinalCount": 0,
+     "heldAnyCount": 0,
+     "heldMax": {
+      "min": 1,
+      "median": 1,
+      "max": 1,
+      "n": 1
+     },
+     "winTotal": 0,
+     "lossTotal": 1,
+     "electionTotal": 1,
+     "filedAny": 0,
+     "declaredTotal": 0,
+     "funnelDeclaredTotal": 0,
+     "reentryAny": 0,
+     "campNonSeatAny": 0,
+     "ladderLegalTotal": 0,
+     "ladderOpenTotal": 0,
+     "readyAny": 0,
+     "billsFiled": null,
+     "billsEnacted": null,
+     "billsFiledTotal": 0,
+     "billsEnactedTotal": 0,
+     "prod": {
+      "min": 1.5573,
+      "median": 1.5573,
+      "max": 1.5573,
+      "n": 1
+     },
+     "consR": {
+      "min": 0.7186,
+      "median": 0.7186,
+      "max": 0.7186,
+      "n": 1
+     },
+     "u": {
+      "min": 7.1236,
+      "median": 7.1236,
+      "max": 7.1236,
+      "n": 1
+     },
+     "inf": {
+      "min": 1.7187,
+      "median": 1.7187,
+      "max": 1.7187,
+      "n": 1
+     },
+     "debt": {
+      "min": 143.354,
+      "median": 143.354,
+      "max": 143.354,
+      "n": 1
+     },
+     "def": {
+      "min": 3.3361,
+      "median": 3.3361,
+      "max": 3.3361,
+      "n": 1
+     },
+     "gdp": {
+      "min": 3390.6023,
+      "median": 3390.6023,
+      "max": 3390.6023,
+      "n": 1
+     },
+     "uTailMean": {
+      "min": 5.827,
+      "median": 5.827,
+      "max": 5.827,
+      "n": 1
+     },
+     "infTailMean": {
+      "min": 1.8727,
+      "median": 1.8727,
+      "max": 1.8727,
+      "n": 1
+     },
+     "repeatRatio": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "storyKinds": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "storyActed": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "newsUnique": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "ms": {
+      "min": 25848,
+      "median": 25848,
+      "max": 25848,
+      "n": 1
+     },
+     "rssKb": {
+      "min": 199704,
+      "median": 199704,
+      "max": 199704,
+      "n": 1
+     },
+     "heapUsedKb": {
+      "min": 105450,
+      "median": 105450,
+      "max": 105450,
+      "n": 1
+     },
+     "saveKb": {
+      "min": 5520,
+      "median": 5520,
+      "max": 5520,
+      "n": 1
+     },
+     "roundTripOk": 1,
+     "roundTripSame": 1
+    },
+    "ch69/node26/fresh": {
+     "n": 4,
+     "crashed": 0,
+     "errors": 0,
+     "nonfinite": 0,
+     "invalidBounds": 0,
+     "heldFinalCount": 75,
+     "heldAnyCount": 4,
+     "heldMax": {
+      "min": 1,
+      "median": 1,
+      "max": 1,
+      "n": 4
+     },
+     "winTotal": 60,
+     "lossTotal": 3,
+     "electionTotal": 63,
+     "filedAny": 2,
+     "declaredTotal": 2,
+     "funnelDeclaredTotal": 2,
+     "reentryAny": 1,
+     "campNonSeatAny": 0,
+     "ladderLegalTotal": 1837,
+     "ladderOpenTotal": 2702,
+     "readyAny": 4,
+     "billsFiled": {
+      "min": 4,
+      "median": 29,
+      "max": 31,
+      "n": 4
+     },
+     "billsEnacted": {
+      "min": 2,
+      "median": 26,
+      "max": 28,
+      "n": 4
+     },
+     "billsFiledTotal": 93,
+     "billsEnactedTotal": 82,
+     "prod": {
+      "min": 1.701,
+      "median": 1.7307,
+      "max": 1.7706,
+      "n": 4
+     },
+     "consR": {
+      "min": 0.8156,
+      "median": 0.8387,
+      "max": 0.874,
+      "n": 4
+     },
+     "u": {
+      "min": 2.8625,
+      "median": 3.9204,
+      "max": 5.0339,
+      "n": 4
+     },
+     "inf": {
+      "min": 1.246,
+      "median": 2.007,
+      "max": 2.3271,
+      "n": 4
+     },
+     "debt": {
+      "min": 108.1691,
+      "median": 117.3292,
+      "max": 144.2249,
+      "n": 4
+     },
+     "def": {
+      "min": 1.9453,
+      "median": 3.5759,
+      "max": 5.1211,
+      "n": 4
+     },
+     "gdp": {
+      "min": 4505.1439,
+      "median": 11172.5739,
+      "max": 15963.7113,
+      "n": 4
+     },
+     "uTailMean": {
+      "min": 3.943,
+      "median": 4.6127,
+      "max": 5.0107,
+      "n": 4
+     },
+     "infTailMean": {
+      "min": 1.7774,
+      "median": 1.9547,
+      "max": 2.0484,
+      "n": 4
+     },
+     "repeatRatio": {
+      "min": 0.275,
+      "median": 0.284,
+      "max": 0.305,
+      "n": 4
+     },
+     "storyKinds": {
+      "min": 8,
+      "median": 8.5,
+      "max": 9,
+      "n": 4
+     },
+     "storyActed": {
+      "min": 9,
+      "median": 10.5,
+      "max": 25,
+      "n": 4
+     },
+     "newsUnique": {
+      "min": 70,
+      "median": 70,
+      "max": 70,
+      "n": 4
+     },
+     "ms": {
+      "min": 22337,
+      "median": 30434,
+      "max": 35577,
+      "n": 4
+     },
+     "rssKb": {
+      "min": 248548,
+      "median": 258580,
+      "max": 299980,
+      "n": 4
+     },
+     "heapUsedKb": {
+      "min": 110300,
+      "median": 116839.5,
+      "max": 189884,
+      "n": 4
+     },
+     "saveKb": {
+      "min": 5699,
+      "median": 6069.5,
+      "max": 6305,
+      "n": 4
+     },
+     "roundTripOk": 4,
+     "roundTripSame": 4
+    },
+    "ch69/node26/controls": {
+     "n": 1,
+     "crashed": 0,
+     "errors": 0,
+     "nonfinite": 0,
+     "invalidBounds": 0,
+     "heldFinalCount": 0,
+     "heldAnyCount": 0,
+     "heldMax": {
+      "min": 1,
+      "median": 1,
+      "max": 1,
+      "n": 1
+     },
+     "winTotal": 0,
+     "lossTotal": 1,
+     "electionTotal": 1,
+     "filedAny": 0,
+     "declaredTotal": 0,
+     "funnelDeclaredTotal": 0,
+     "reentryAny": 0,
+     "campNonSeatAny": 0,
+     "ladderLegalTotal": 0,
+     "ladderOpenTotal": 0,
+     "readyAny": 0,
+     "billsFiled": null,
+     "billsEnacted": null,
+     "billsFiledTotal": 0,
+     "billsEnactedTotal": 0,
+     "prod": {
+      "min": 1.5573,
+      "median": 1.5573,
+      "max": 1.5573,
+      "n": 1
+     },
+     "consR": {
+      "min": 0.7186,
+      "median": 0.7186,
+      "max": 0.7186,
+      "n": 1
+     },
+     "u": {
+      "min": 7.1236,
+      "median": 7.1236,
+      "max": 7.1236,
+      "n": 1
+     },
+     "inf": {
+      "min": 1.7187,
+      "median": 1.7187,
+      "max": 1.7187,
+      "n": 1
+     },
+     "debt": {
+      "min": 143.354,
+      "median": 143.354,
+      "max": 143.354,
+      "n": 1
+     },
+     "def": {
+      "min": 3.3361,
+      "median": 3.3361,
+      "max": 3.3361,
+      "n": 1
+     },
+     "gdp": {
+      "min": 3390.6023,
+      "median": 3390.6023,
+      "max": 3390.6023,
+      "n": 1
+     },
+     "uTailMean": {
+      "min": 5.827,
+      "median": 5.827,
+      "max": 5.827,
+      "n": 1
+     },
+     "infTailMean": {
+      "min": 1.8727,
+      "median": 1.8727,
+      "max": 1.8727,
+      "n": 1
+     },
+     "repeatRatio": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "storyKinds": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "storyActed": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "newsUnique": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "ms": {
+      "min": 17167,
+      "median": 17167,
+      "max": 17167,
+      "n": 1
+     },
+     "rssKb": {
+      "min": 252900,
+      "median": 252900,
+      "max": 252900,
+      "n": 1
+     },
+     "heapUsedKb": {
+      "min": 151711,
+      "median": 151711,
+      "max": 151711,
+      "n": 1
+     },
+     "saveKb": {
+      "min": 5520,
+      "median": 5520,
+      "max": 5520,
+      "n": 1
+     },
+     "roundTripOk": 1,
+     "roundTripSame": 1
+    },
+    "ch74/node22/fresh": {
+     "n": 4,
+     "crashed": 0,
+     "errors": 0,
+     "nonfinite": 0,
+     "invalidBounds": 0,
+     "heldFinalCount": 100,
+     "heldAnyCount": 4,
+     "heldMax": {
+      "min": 1,
+      "median": 1,
+      "max": 1,
+      "n": 4
+     },
+     "winTotal": 69,
+     "lossTotal": 3,
+     "electionTotal": 72,
+     "filedAny": 1,
+     "declaredTotal": 1,
+     "funnelDeclaredTotal": 1,
+     "reentryAny": 1,
+     "campNonSeatAny": 0,
+     "ladderLegalTotal": 1784,
+     "ladderOpenTotal": 2698,
+     "readyAny": 4,
+     "billsFiled": {
+      "min": 15,
+      "median": 29.5,
+      "max": 35,
+      "n": 4
+     },
+     "billsEnacted": {
+      "min": 10,
+      "median": 26,
+      "max": 33,
+      "n": 4
+     },
+     "billsFiledTotal": 109,
+     "billsEnactedTotal": 95,
+     "prod": {
+      "min": 1.6887,
+      "median": 1.7242,
+      "max": 1.7817,
+      "n": 4
+     },
+     "consR": {
+      "min": 0.7814,
+      "median": 0.8457,
+      "max": 0.8777,
+      "n": 4
+     },
+     "u": {
+      "min": 3.4773,
+      "median": 3.8494,
+      "max": 5.5462,
+      "n": 4
+     },
+     "inf": {
+      "min": 1.6291,
+      "median": 1.9319,
+      "max": 2.6913,
+      "n": 4
+     },
+     "debt": {
+      "min": 111.5281,
+      "median": 116.5187,
+      "max": 121.5032,
+      "n": 4
+     },
+     "def": {
+      "min": 2.7954,
+      "median": 3.3881,
+      "max": 4.5102,
+      "n": 4
+     },
+     "gdp": {
+      "min": 4023.4858,
+      "median": 11579.8113,
+      "max": 15534.4307,
+      "n": 4
+     },
+     "uTailMean": {
+      "min": 4.066,
+      "median": 4.5571,
+      "max": 5.4772,
+      "n": 4
+     },
+     "infTailMean": {
+      "min": 1.7867,
+      "median": 1.8676,
+      "max": 2.2427,
+      "n": 4
+     },
+     "repeatRatio": {
+      "min": 0.259,
+      "median": 0.282,
+      "max": 0.312,
+      "n": 4
+     },
+     "storyKinds": {
+      "min": 6,
+      "median": 7.5,
+      "max": 12,
+      "n": 4
+     },
+     "storyActed": {
+      "min": 5,
+      "median": 7.5,
+      "max": 13,
+      "n": 4
+     },
+     "newsUnique": {
+      "min": 70,
+      "median": 70,
+      "max": 70,
+      "n": 4
+     },
+     "ms": {
+      "min": 35160,
+      "median": 41621,
+      "max": 42242,
+      "n": 4
+     },
+     "rssKb": {
+      "min": 206028,
+      "median": 218742,
+      "max": 250484,
+      "n": 4
+     },
+     "heapUsedKb": {
+      "min": 94192,
+      "median": 113338.5,
+      "max": 132852,
+      "n": 4
+     },
+     "saveKb": {
+      "min": 5812,
+      "median": 5902,
+      "max": 6439,
+      "n": 4
+     },
+     "roundTripOk": 4,
+     "roundTripSame": 4
+    },
+    "ch74/node22/controls": {
+     "n": 1,
+     "crashed": 0,
+     "errors": 0,
+     "nonfinite": 0,
+     "invalidBounds": 0,
+     "heldFinalCount": 0,
+     "heldAnyCount": 0,
+     "heldMax": {
+      "min": 1,
+      "median": 1,
+      "max": 1,
+      "n": 1
+     },
+     "winTotal": 0,
+     "lossTotal": 1,
+     "electionTotal": 1,
+     "filedAny": 0,
+     "declaredTotal": 0,
+     "funnelDeclaredTotal": 0,
+     "reentryAny": 0,
+     "campNonSeatAny": 0,
+     "ladderLegalTotal": 0,
+     "ladderOpenTotal": 0,
+     "readyAny": 0,
+     "billsFiled": null,
+     "billsEnacted": null,
+     "billsFiledTotal": 0,
+     "billsEnactedTotal": 0,
+     "prod": {
+      "min": 1.6046,
+      "median": 1.6046,
+      "max": 1.6046,
+      "n": 1
+     },
+     "consR": {
+      "min": 0.707,
+      "median": 0.707,
+      "max": 0.707,
+      "n": 1
+     },
+     "u": {
+      "min": 6.4446,
+      "median": 6.4446,
+      "max": 6.4446,
+      "n": 1
+     },
+     "inf": {
+      "min": 1.7765,
+      "median": 1.7765,
+      "max": 1.7765,
+      "n": 1
+     },
+     "debt": {
+      "min": 127.3108,
+      "median": 127.3108,
+      "max": 127.3108,
+      "n": 1
+     },
+     "def": {
+      "min": 2.2102,
+      "median": 2.2102,
+      "max": 2.2102,
+      "n": 1
+     },
+     "gdp": {
+      "min": 3899.1573,
+      "median": 3899.1573,
+      "max": 3899.1573,
+      "n": 1
+     },
+     "uTailMean": {
+      "min": 6.2352,
+      "median": 6.2352,
+      "max": 6.2352,
+      "n": 1
+     },
+     "infTailMean": {
+      "min": 2.2962,
+      "median": 2.2962,
+      "max": 2.2962,
+      "n": 1
+     },
+     "repeatRatio": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "storyKinds": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "storyActed": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "newsUnique": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "ms": {
+      "min": 23476,
+      "median": 23476,
+      "max": 23476,
+      "n": 1
+     },
+     "rssKb": {
+      "min": 237400,
+      "median": 237400,
+      "max": 237400,
+      "n": 1
+     },
+     "heapUsedKb": {
+      "min": 108006,
+      "median": 108006,
+      "max": 108006,
+      "n": 1
+     },
+     "saveKb": {
+      "min": 5335,
+      "median": 5335,
+      "max": 5335,
+      "n": 1
+     },
+     "roundTripOk": 1,
+     "roundTripSame": 1
+    },
+    "ch74/node26/fresh": {
+     "n": 4,
+     "crashed": 0,
+     "errors": 0,
+     "nonfinite": 0,
+     "invalidBounds": 0,
+     "heldFinalCount": 100,
+     "heldAnyCount": 4,
+     "heldMax": {
+      "min": 1,
+      "median": 1,
+      "max": 1,
+      "n": 4
+     },
+     "winTotal": 69,
+     "lossTotal": 3,
+     "electionTotal": 72,
+     "filedAny": 1,
+     "declaredTotal": 1,
+     "funnelDeclaredTotal": 1,
+     "reentryAny": 1,
+     "campNonSeatAny": 0,
+     "ladderLegalTotal": 1784,
+     "ladderOpenTotal": 2698,
+     "readyAny": 4,
+     "billsFiled": {
+      "min": 15,
+      "median": 29.5,
+      "max": 35,
+      "n": 4
+     },
+     "billsEnacted": {
+      "min": 10,
+      "median": 26,
+      "max": 33,
+      "n": 4
+     },
+     "billsFiledTotal": 109,
+     "billsEnactedTotal": 95,
+     "prod": {
+      "min": 1.6887,
+      "median": 1.7242,
+      "max": 1.7817,
+      "n": 4
+     },
+     "consR": {
+      "min": 0.7814,
+      "median": 0.8457,
+      "max": 0.8777,
+      "n": 4
+     },
+     "u": {
+      "min": 3.4773,
+      "median": 3.8494,
+      "max": 5.5462,
+      "n": 4
+     },
+     "inf": {
+      "min": 1.6291,
+      "median": 1.9319,
+      "max": 2.6913,
+      "n": 4
+     },
+     "debt": {
+      "min": 111.5281,
+      "median": 116.5187,
+      "max": 121.5032,
+      "n": 4
+     },
+     "def": {
+      "min": 2.7954,
+      "median": 3.3881,
+      "max": 4.5102,
+      "n": 4
+     },
+     "gdp": {
+      "min": 4023.4858,
+      "median": 11579.8113,
+      "max": 15534.4307,
+      "n": 4
+     },
+     "uTailMean": {
+      "min": 4.066,
+      "median": 4.5571,
+      "max": 5.4772,
+      "n": 4
+     },
+     "infTailMean": {
+      "min": 1.7867,
+      "median": 1.8676,
+      "max": 2.2427,
+      "n": 4
+     },
+     "repeatRatio": {
+      "min": 0.259,
+      "median": 0.282,
+      "max": 0.312,
+      "n": 4
+     },
+     "storyKinds": {
+      "min": 6,
+      "median": 7.5,
+      "max": 12,
+      "n": 4
+     },
+     "storyActed": {
+      "min": 5,
+      "median": 7.5,
+      "max": 13,
+      "n": 4
+     },
+     "newsUnique": {
+      "min": 70,
+      "median": 70,
+      "max": 70,
+      "n": 4
+     },
+     "ms": {
+      "min": 25214,
+      "median": 29296.5,
+      "max": 31623,
+      "n": 4
+     },
+     "rssKb": {
+      "min": 258776,
+      "median": 270726,
+      "max": 300184,
+      "n": 4
+     },
+     "heapUsedKb": {
+      "min": 110435,
+      "median": 138346.5,
+      "max": 208254,
+      "n": 4
+     },
+     "saveKb": {
+      "min": 5812,
+      "median": 5902,
+      "max": 6439,
+      "n": 4
+     },
+     "roundTripOk": 4,
+     "roundTripSame": 4
+    },
+    "ch74/node26/controls": {
+     "n": 1,
+     "crashed": 0,
+     "errors": 0,
+     "nonfinite": 0,
+     "invalidBounds": 0,
+     "heldFinalCount": 0,
+     "heldAnyCount": 0,
+     "heldMax": {
+      "min": 1,
+      "median": 1,
+      "max": 1,
+      "n": 1
+     },
+     "winTotal": 0,
+     "lossTotal": 1,
+     "electionTotal": 1,
+     "filedAny": 0,
+     "declaredTotal": 0,
+     "funnelDeclaredTotal": 0,
+     "reentryAny": 0,
+     "campNonSeatAny": 0,
+     "ladderLegalTotal": 0,
+     "ladderOpenTotal": 0,
+     "readyAny": 0,
+     "billsFiled": null,
+     "billsEnacted": null,
+     "billsFiledTotal": 0,
+     "billsEnactedTotal": 0,
+     "prod": {
+      "min": 1.6046,
+      "median": 1.6046,
+      "max": 1.6046,
+      "n": 1
+     },
+     "consR": {
+      "min": 0.707,
+      "median": 0.707,
+      "max": 0.707,
+      "n": 1
+     },
+     "u": {
+      "min": 6.4446,
+      "median": 6.4446,
+      "max": 6.4446,
+      "n": 1
+     },
+     "inf": {
+      "min": 1.7765,
+      "median": 1.7765,
+      "max": 1.7765,
+      "n": 1
+     },
+     "debt": {
+      "min": 127.3108,
+      "median": 127.3108,
+      "max": 127.3108,
+      "n": 1
+     },
+     "def": {
+      "min": 2.2102,
+      "median": 2.2102,
+      "max": 2.2102,
+      "n": 1
+     },
+     "gdp": {
+      "min": 3899.1573,
+      "median": 3899.1573,
+      "max": 3899.1573,
+      "n": 1
+     },
+     "uTailMean": {
+      "min": 6.2352,
+      "median": 6.2352,
+      "max": 6.2352,
+      "n": 1
+     },
+     "infTailMean": {
+      "min": 2.2962,
+      "median": 2.2962,
+      "max": 2.2962,
+      "n": 1
+     },
+     "repeatRatio": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "storyKinds": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "storyActed": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "newsUnique": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "ms": {
+      "min": 17672,
+      "median": 17672,
+      "max": 17672,
+      "n": 1
+     },
+     "rssKb": {
+      "min": 246796,
+      "median": 246796,
+      "max": 246796,
+      "n": 1
+     },
+     "heapUsedKb": {
+      "min": 133520,
+      "median": 133520,
+      "max": 133520,
+      "n": 1
+     },
+     "saveKb": {
+      "min": 5335,
+      "median": 5335,
+      "max": 5335,
+      "n": 1
+     },
+     "roundTripOk": 1,
+     "roundTripSame": 1
+    }
+   },
+   "pairedDeltas": {
+    "b355->ch69/node22": {
+     "prod": {
+      "median": 0.021,
+      "min": 0.0068,
+      "max": 0.0494,
+      "nonzero": 4,
+      "n": 4
+     },
+     "u": {
+      "median": -0.3888,
+      "min": -3.4828,
+      "max": -0.1472,
+      "nonzero": 4,
+      "n": 4
+     },
+     "debt": {
+      "median": -19.5445,
+      "min": -25.1927,
+      "max": -1.5939,
+      "nonzero": 4,
+      "n": 4
+     },
+     "won": {
+      "median": -0.5,
+      "min": -4,
+      "max": 0,
+      "nonzero": 2,
+      "n": 4
+     },
+     "lost": {
+      "median": 0,
+      "min": -1,
+      "max": 1,
+      "nonzero": 2,
+      "n": 4
+     },
+     "declared": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "nonzero": 0,
+      "n": 4
+     },
+     "enacted": {
+      "median": -3.5,
+      "min": -7,
+      "max": 3,
+      "nonzero": 4,
+      "n": 4
+     },
+     "held": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "nonzero": 0,
+      "n": 4
+     }
+    },
+    "b355->ch69/node26": {
+     "prod": {
+      "median": 0.0181,
+      "min": -0.0541,
+      "max": 0.0417,
+      "nonzero": 4,
+      "n": 4
+     },
+     "u": {
+      "median": -0.516,
+      "min": -2.6352,
+      "max": -0.3393,
+      "nonzero": 4,
+      "n": 4
+     },
+     "debt": {
+      "median": -12.8552,
+      "min": -37.1916,
+      "max": 10.7597,
+      "nonzero": 4,
+      "n": 4
+     },
+     "won": {
+      "median": -0.5,
+      "min": -2,
+      "max": 0,
+      "nonzero": 2,
+      "n": 4
+     },
+     "lost": {
+      "median": 0.5,
+      "min": 0,
+      "max": 1,
+      "nonzero": 2,
+      "n": 4
+     },
+     "declared": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "nonzero": 0,
+      "n": 4
+     },
+     "enacted": {
+      "median": -3,
+      "min": -5,
+      "max": -1,
+      "nonzero": 4,
+      "n": 4
+     },
+     "held": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "nonzero": 0,
+      "n": 4
+     }
+    },
+    "b355->ch74/node22": {
+     "prod": {
+      "median": 0.0159,
+      "min": -0.0011,
+      "max": 0.0531,
+      "nonzero": 4,
+      "n": 4
+     },
+     "u": {
+      "median": -0.6115,
+      "min": -2.1154,
+      "max": -0.0839,
+      "nonzero": 4,
+      "n": 4
+     },
+     "debt": {
+      "median": -21.9798,
+      "min": -29.474,
+      "max": -13.4259,
+      "nonzero": 4,
+      "n": 4
+     },
+     "won": {
+      "median": 0,
+      "min": 0,
+      "max": 4,
+      "nonzero": 1,
+      "n": 4
+     },
+     "lost": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "nonzero": 0,
+      "n": 4
+     },
+     "declared": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "nonzero": 0,
+      "n": 4
+     },
+     "enacted": {
+      "median": 1,
+      "min": -2,
+      "max": 2,
+      "nonzero": 4,
+      "n": 4
+     },
+     "held": {
+      "median": 0,
+      "min": 0,
+      "max": 1,
+      "nonzero": 1,
+      "n": 4
+     }
+    },
+    "b355->ch74/node26": {
+     "prod": {
+      "median": -0.0053,
+      "min": -0.0097,
+      "max": 0.0297,
+      "nonzero": 4,
+      "n": 4
+     },
+     "u": {
+      "median": -0.4678,
+      "min": -2.1343,
+      "max": 0.0485,
+      "nonzero": 4,
+      "n": 4
+     },
+     "debt": {
+      "median": -17.8697,
+      "min": -25.4247,
+      "max": -11.9619,
+      "nonzero": 4,
+      "n": 4
+     },
+     "won": {
+      "median": 0,
+      "min": 0,
+      "max": 6,
+      "nonzero": 1,
+      "n": 4
+     },
+     "lost": {
+      "median": 0,
+      "min": 0,
+      "max": 2,
+      "nonzero": 1,
+      "n": 4
+     },
+     "declared": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "nonzero": 0,
+      "n": 4
+     },
+     "enacted": {
+      "median": 0,
+      "min": -3,
+      "max": 4,
+      "nonzero": 2,
+      "n": 4
+     },
+     "held": {
+      "median": 0,
+      "min": 0,
+      "max": 1,
+      "nonzero": 1,
+      "n": 4
+     }
+    },
+    "ch69->ch74/node22": {
+     "prod": {
+      "median": -0.0041,
+      "min": -0.0505,
+      "max": 0.0444,
+      "nonzero": 4,
+      "n": 4
+     },
+     "u": {
+      "median": -0.071,
+      "min": -1.5565,
+      "max": 2.6837,
+      "nonzero": 4,
+      "n": 4
+     },
+     "debt": {
+      "median": -5.0145,
+      "min": -22.7217,
+      "max": 11.7669,
+      "nonzero": 4,
+      "n": 4
+     },
+     "won": {
+      "median": 0.5,
+      "min": 0,
+      "max": 8,
+      "nonzero": 2,
+      "n": 4
+     },
+     "lost": {
+      "median": 0,
+      "min": -1,
+      "max": 1,
+      "nonzero": 2,
+      "n": 4
+     },
+     "declared": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "nonzero": 0,
+      "n": 4
+     },
+     "enacted": {
+      "median": 3.5,
+      "min": -2,
+      "max": 8,
+      "nonzero": 4,
+      "n": 4
+     },
+     "held": {
+      "median": 0,
+      "min": 0,
+      "max": 1,
+      "nonzero": 1,
+      "n": 4
+     }
+    },
+    "ch69->ch74/node26": {
+     "prod": {
+      "median": -0.0041,
+      "min": -0.0505,
+      "max": 0.0444,
+      "nonzero": 4,
+      "n": 4
+     },
+     "u": {
+      "median": -0.071,
+      "min": -1.5565,
+      "max": 2.6837,
+      "nonzero": 4,
+      "n": 4
+     },
+     "debt": {
+      "median": -5.0145,
+      "min": -22.7217,
+      "max": 11.7669,
+      "nonzero": 4,
+      "n": 4
+     },
+     "won": {
+      "median": 0.5,
+      "min": 0,
+      "max": 8,
+      "nonzero": 2,
+      "n": 4
+     },
+     "lost": {
+      "median": 0,
+      "min": -1,
+      "max": 1,
+      "nonzero": 2,
+      "n": 4
+     },
+     "declared": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "nonzero": 0,
+      "n": 4
+     },
+     "enacted": {
+      "median": 3.5,
+      "min": -2,
+      "max": 8,
+      "nonzero": 4,
+      "n": 4
+     },
+     "held": {
+      "median": 0,
+      "min": 0,
+      "max": 1,
+      "nonzero": 1,
+      "n": 4
+     }
+    }
+   },
+   "parity": {
+    "b355/node22-vs-node26": {
+     "jobs": 5,
+     "differingJobs": 5,
+     "diffs": [
+      {
+       "id": "f01",
+       "kind": "fresh",
+       "q": 14,
+       "keys": [
+        "u"
+       ],
+       "left": {
+        "u": 3.393012919590107
+       },
+       "right": {
+        "u": 3.3930129195901078
+       }
+      },
+      {
+       "id": "f06",
+       "kind": "fresh",
+       "q": 6,
+       "keys": [
+        "u"
+       ],
+       "left": {
+        "u": 3.8440539429647065
+       },
+       "right": {
+        "u": 3.844053942964707
+       }
+      },
+      {
+       "id": "f08",
+       "kind": "fresh",
+       "q": 7,
+       "keys": [
+        "consR",
+        "cons",
+        "gdp",
+        "def",
+        "revF"
+       ],
+       "left": {
+        "consR": 0.9511944402675994,
+        "cons": 0.9717619770332798,
+        "gdp": 3379.0254285817787,
+        "def": 7.296134432778081,
+        "revF": 4389.796021035445
+       },
+       "right": {
+        "consR": 0.9511944402675997,
+        "cons": 0.9717619770332802,
+        "gdp": 3379.0254285817796,
+        "def": 7.296134432778079,
+        "revF": 4389.796021035446
+       }
+      },
+      {
+       "id": "f11",
+       "kind": "fresh",
+       "q": 15,
+       "keys": [
+        "sxr",
+        "sxH"
+       ],
+       "left": {
+        "sxr": -2097112872,
+        "sxH": 2573542414
+       },
+       "right": {
+        "sxr": -1465277202,
+        "sxH": 2143573710
+       }
+      },
+      {
+       "id": "c601",
+       "kind": "control",
+       "q": 4,
+       "keys": [
+        "u"
+       ],
+       "left": {
+        "u": 4.113136617705554
+       },
+       "right": {
+        "u": 4.113136617705553
+       }
+      }
+     ]
+    },
+    "ch69/node22-vs-node26": {
+     "jobs": 5,
+     "differingJobs": 0,
+     "diffs": []
+    },
+    "ch74/node22-vs-node26": {
+     "jobs": 5,
+     "differingJobs": 0,
+     "diffs": []
+    }
+   }
+  },
+  "q450": {
+   "panelSha256": "e356c94fb1c2972c5d22260c7ece0998da62ab95258d3a57e74a62b49cba1f08",
+   "revisions": {
+    "b355": "a0131f98988112475cf1d1e230192e51ea3d0f32",
+    "ch69": "a12db965674d5192788520e3b895c4451d33cee9",
+    "ch74": "030478197cabe01faf363b2053718758cb69acda"
+   },
+   "runtimes": {
+    "node22": {
+     "bin": "C:/Users/dquan/AppData/Local/npm-cache/_npx/21784b25f44bd496/node_modules/node/bin/node.exe",
+     "version": "v22.24.0"
+    },
+    "node26": {
+     "bin": "C:\\Program Files\\nodejs\\node.exe",
+     "version": "v26.14.0"
+    }
+   },
+   "totalRows": 24,
+   "freshRows": 18,
+   "controlRows": 6,
+   "groups": {
+    "b355/node22/fresh": {
+     "n": 3,
+     "crashed": 0,
+     "errors": 0,
+     "nonfinite": 0,
+     "invalidBounds": 0,
+     "heldFinalCount": 66.7,
+     "heldAnyCount": 3,
+     "heldMax": {
+      "min": 1,
+      "median": 1,
+      "max": 1,
+      "n": 3
+     },
+     "winTotal": 117,
+     "lossTotal": 4,
+     "electionTotal": 121,
+     "filedAny": 1,
+     "declaredTotal": 1,
+     "funnelDeclaredTotal": 1,
+     "reentryAny": 2,
+     "campNonSeatAny": 0,
+     "ladderLegalTotal": 4408,
+     "ladderOpenTotal": 5686,
+     "readyAny": 3,
+     "billsFiled": {
+      "min": 12,
+      "median": 86,
+      "max": 106,
+      "n": 3
+     },
+     "billsEnacted": {
+      "min": 8,
+      "median": 79,
+      "max": 100,
+      "n": 3
+     },
+     "billsFiledTotal": 204,
+     "billsEnactedTotal": 187,
+     "prod": {
+      "min": 4.7377,
+      "median": 4.919,
+      "max": 5.3021,
+      "n": 3
+     },
+     "consR": {
+      "min": 0.6506,
+      "median": 0.7361,
+      "max": 0.7813,
+      "n": 3
+     },
+     "u": {
+      "min": 4.6721,
+      "median": 5.0269,
+      "max": 8.934,
+      "n": 3
+     },
+     "inf": {
+      "min": 0.2966,
+      "median": 2.6287,
+      "max": 2.6879,
+      "n": 3
+     },
+     "debt": {
+      "min": 114.1054,
+      "median": 162.9567,
+      "max": 199.9493,
+      "n": 3
+     },
+     "def": {
+      "min": 4.0267,
+      "median": 6.4176,
+      "max": 6.9587,
+      "n": 3
+     },
+     "gdp": {
+      "min": 98357.8098,
+      "median": 197751.2865,
+      "max": 307599.0134,
+      "n": 3
+     },
+     "uTailMean": {
+      "min": 5.5919,
+      "median": 5.8753,
+      "max": 7.4443,
+      "n": 3
+     },
+     "infTailMean": {
+      "min": 2.0934,
+      "median": 2.4393,
+      "max": 2.8708,
+      "n": 3
+     },
+     "repeatRatio": {
+      "min": 0.158,
+      "median": 0.17,
+      "max": 0.176,
+      "n": 3
+     },
+     "storyKinds": {
+      "min": 7,
+      "median": 7,
+      "max": 8,
+      "n": 3
+     },
+     "storyActed": {
+      "min": 5,
+      "median": 7,
+      "max": 22,
+      "n": 3
+     },
+     "newsUnique": {
+      "min": 70,
+      "median": 70,
+      "max": 70,
+      "n": 3
+     },
+     "ms": {
+      "min": 58185,
+      "median": 70367,
+      "max": 74542,
+      "n": 3
+     },
+     "rssKb": {
+      "min": 220396,
+      "median": 271920,
+      "max": 289320,
+      "n": 3
+     },
+     "heapUsedKb": {
+      "min": 136781,
+      "median": 183568,
+      "max": 201845,
+      "n": 3
+     },
+     "saveKb": {
+      "min": 8695,
+      "median": 10666,
+      "max": 11987,
+      "n": 3
+     },
+     "roundTripOk": 3,
+     "roundTripSame": 3
+    },
+    "b355/node22/controls": {
+     "n": 1,
+     "crashed": 0,
+     "errors": 0,
+     "nonfinite": 0,
+     "invalidBounds": 0,
+     "heldFinalCount": 0,
+     "heldAnyCount": 0,
+     "heldMax": {
+      "min": 1,
+      "median": 1,
+      "max": 1,
+      "n": 1
+     },
+     "winTotal": 0,
+     "lossTotal": 1,
+     "electionTotal": 1,
+     "filedAny": 0,
+     "declaredTotal": 0,
+     "funnelDeclaredTotal": 0,
+     "reentryAny": 0,
+     "campNonSeatAny": 0,
+     "ladderLegalTotal": 0,
+     "ladderOpenTotal": 0,
+     "readyAny": 0,
+     "billsFiled": null,
+     "billsEnacted": null,
+     "billsFiledTotal": 0,
+     "billsEnactedTotal": 0,
+     "prod": {
+      "min": 4.462,
+      "median": 4.462,
+      "max": 4.462,
+      "n": 1
+     },
+     "consR": {
+      "min": 0.7359,
+      "median": 0.7359,
+      "max": 0.7359,
+      "n": 1
+     },
+     "u": {
+      "min": 4.49,
+      "median": 4.49,
+      "max": 4.49,
+      "n": 1
+     },
+     "inf": {
+      "min": 1.6738,
+      "median": 1.6738,
+      "max": 1.6738,
+      "n": 1
+     },
+     "debt": {
+      "min": 171.4395,
+      "median": 171.4395,
+      "max": 171.4395,
+      "n": 1
+     },
+     "def": {
+      "min": 4.5345,
+      "median": 4.5345,
+      "max": 4.5345,
+      "n": 1
+     },
+     "gdp": {
+      "min": 86606.9079,
+      "median": 86606.9079,
+      "max": 86606.9079,
+      "n": 1
+     },
+     "uTailMean": {
+      "min": 5.4218,
+      "median": 5.4218,
+      "max": 5.4218,
+      "n": 1
+     },
+     "infTailMean": {
+      "min": 2.2308,
+      "median": 2.2308,
+      "max": 2.2308,
+      "n": 1
+     },
+     "repeatRatio": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "storyKinds": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "storyActed": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "newsUnique": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "ms": {
+      "min": 43959,
+      "median": 43959,
+      "max": 43959,
+      "n": 1
+     },
+     "rssKb": {
+      "min": 255812,
+      "median": 255812,
+      "max": 255812,
+      "n": 1
+     },
+     "heapUsedKb": {
+      "min": 154601,
+      "median": 154601,
+      "max": 154601,
+      "n": 1
+     },
+     "saveKb": {
+      "min": 8551,
+      "median": 8551,
+      "max": 8551,
+      "n": 1
+     },
+     "roundTripOk": 1,
+     "roundTripSame": 1
+    },
+    "b355/node26/fresh": {
+     "n": 3,
+     "crashed": 0,
+     "errors": 0,
+     "nonfinite": 0,
+     "invalidBounds": 0,
+     "heldFinalCount": 66.7,
+     "heldAnyCount": 3,
+     "heldMax": {
+      "min": 1,
+      "median": 1,
+      "max": 1,
+      "n": 3
+     },
+     "winTotal": 115,
+     "lossTotal": 2,
+     "electionTotal": 117,
+     "filedAny": 1,
+     "declaredTotal": 1,
+     "funnelDeclaredTotal": 1,
+     "reentryAny": 1,
+     "campNonSeatAny": 0,
+     "ladderLegalTotal": 4410,
+     "ladderOpenTotal": 5674,
+     "readyAny": 3,
+     "billsFiled": {
+      "min": 7,
+      "median": 94,
+      "max": 97,
+      "n": 3
+     },
+     "billsEnacted": {
+      "min": 6,
+      "median": 87,
+      "max": 89,
+      "n": 3
+     },
+     "billsFiledTotal": 198,
+     "billsEnactedTotal": 182,
+     "prod": {
+      "min": 4.7311,
+      "median": 4.7598,
+      "max": 4.7985,
+      "n": 3
+     },
+     "consR": {
+      "min": 0.6219,
+      "median": 0.6736,
+      "max": 0.7854,
+      "n": 3
+     },
+     "u": {
+      "min": 4.7037,
+      "median": 7.4685,
+      "max": 7.9892,
+      "n": 3
+     },
+     "inf": {
+      "min": 2.1283,
+      "median": 2.1415,
+      "max": 2.4539,
+      "n": 3
+     },
+     "debt": {
+      "min": 135.3064,
+      "median": 167.1107,
+      "max": 192.4352,
+      "n": 3
+     },
+     "def": {
+      "min": 6.0092,
+      "median": 6.3076,
+      "max": 10.2225,
+      "n": 3
+     },
+     "gdp": {
+      "min": 64686.7109,
+      "median": 173229.3683,
+      "max": 340173.0358,
+      "n": 3
+     },
+     "uTailMean": {
+      "min": 5.2981,
+      "median": 5.5621,
+      "max": 6.1901,
+      "n": 3
+     },
+     "infTailMean": {
+      "min": 2.2781,
+      "median": 2.4858,
+      "max": 2.5566,
+      "n": 3
+     },
+     "repeatRatio": {
+      "min": 0.163,
+      "median": 0.163,
+      "max": 0.172,
+      "n": 3
+     },
+     "storyKinds": {
+      "min": 5,
+      "median": 6,
+      "max": 7,
+      "n": 3
+     },
+     "storyActed": {
+      "min": 5,
+      "median": 11,
+      "max": 25,
+      "n": 3
+     },
+     "newsUnique": {
+      "min": 70,
+      "median": 70,
+      "max": 70,
+      "n": 3
+     },
+     "ms": {
+      "min": 47004,
+      "median": 56968,
+      "max": 60777,
+      "n": 3
+     },
+     "rssKb": {
+      "min": 310448,
+      "median": 314792,
+      "max": 327292,
+      "n": 3
+     },
+     "heapUsedKb": {
+      "min": 147071,
+      "median": 179618,
+      "max": 182148,
+      "n": 3
+     },
+     "saveKb": {
+      "min": 8918,
+      "median": 11177,
+      "max": 11543,
+      "n": 3
+     },
+     "roundTripOk": 3,
+     "roundTripSame": 3
+    },
+    "b355/node26/controls": {
+     "n": 1,
+     "crashed": 0,
+     "errors": 0,
+     "nonfinite": 0,
+     "invalidBounds": 0,
+     "heldFinalCount": 0,
+     "heldAnyCount": 0,
+     "heldMax": {
+      "min": 1,
+      "median": 1,
+      "max": 1,
+      "n": 1
+     },
+     "winTotal": 0,
+     "lossTotal": 1,
+     "electionTotal": 1,
+     "filedAny": 0,
+     "declaredTotal": 0,
+     "funnelDeclaredTotal": 0,
+     "reentryAny": 0,
+     "campNonSeatAny": 0,
+     "ladderLegalTotal": 0,
+     "ladderOpenTotal": 0,
+     "readyAny": 0,
+     "billsFiled": null,
+     "billsEnacted": null,
+     "billsFiledTotal": 0,
+     "billsEnactedTotal": 0,
+     "prod": {
+      "min": 4.4033,
+      "median": 4.4033,
+      "max": 4.4033,
+      "n": 1
+     },
+     "consR": {
+      "min": 0.6935,
+      "median": 0.6935,
+      "max": 0.6935,
+      "n": 1
+     },
+     "u": {
+      "min": 5.1767,
+      "median": 5.1767,
+      "max": 5.1767,
+      "n": 1
+     },
+     "inf": {
+      "min": 2.7544,
+      "median": 2.7544,
+      "max": 2.7544,
+      "n": 1
+     },
+     "debt": {
+      "min": 148.0348,
+      "median": 148.0348,
+      "max": 148.0348,
+      "n": 1
+     },
+     "def": {
+      "min": 9.5137,
+      "median": 9.5137,
+      "max": 9.5137,
+      "n": 1
+     },
+     "gdp": {
+      "min": 57914.7105,
+      "median": 57914.7105,
+      "max": 57914.7105,
+      "n": 1
+     },
+     "uTailMean": {
+      "min": 4.6365,
+      "median": 4.6365,
+      "max": 4.6365,
+      "n": 1
+     },
+     "infTailMean": {
+      "min": 2.2851,
+      "median": 2.2851,
+      "max": 2.2851,
+      "n": 1
+     },
+     "repeatRatio": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "storyKinds": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "storyActed": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "newsUnique": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "ms": {
+      "min": 31514,
+      "median": 31514,
+      "max": 31514,
+      "n": 1
+     },
+     "rssKb": {
+      "min": 310976,
+      "median": 310976,
+      "max": 310976,
+      "n": 1
+     },
+     "heapUsedKb": {
+      "min": 90185,
+      "median": 90185,
+      "max": 90185,
+      "n": 1
+     },
+     "saveKb": {
+      "min": 8587,
+      "median": 8587,
+      "max": 8587,
+      "n": 1
+     },
+     "roundTripOk": 1,
+     "roundTripSame": 1
+    },
+    "ch69/node22/fresh": {
+     "n": 3,
+     "crashed": 0,
+     "errors": 0,
+     "nonfinite": 0,
+     "invalidBounds": 0,
+     "heldFinalCount": 66.7,
+     "heldAnyCount": 3,
+     "heldMax": {
+      "min": 1,
+      "median": 1,
+      "max": 1,
+      "n": 3
+     },
+     "winTotal": 113,
+     "lossTotal": 3,
+     "electionTotal": 116,
+     "filedAny": 1,
+     "declaredTotal": 1,
+     "funnelDeclaredTotal": 1,
+     "reentryAny": 1,
+     "campNonSeatAny": 0,
+     "ladderLegalTotal": 4414,
+     "ladderOpenTotal": 5673,
+     "readyAny": 3,
+     "billsFiled": {
+      "min": 4,
+      "median": 88,
+      "max": 97,
+      "n": 3
+     },
+     "billsEnacted": {
+      "min": 2,
+      "median": 79,
+      "max": 91,
+      "n": 3
+     },
+     "billsFiledTotal": 189,
+     "billsEnactedTotal": 172,
+     "prod": {
+      "min": 4.9195,
+      "median": 5.0384,
+      "max": 5.1266,
+      "n": 3
+     },
+     "consR": {
+      "min": 0.6744,
+      "median": 0.7001,
+      "max": 0.7069,
+      "n": 3
+     },
+     "u": {
+      "min": 4.4776,
+      "median": 5.813,
+      "max": 6.1391,
+      "n": 3
+     },
+     "inf": {
+      "min": 1.774,
+      "median": 2.0439,
+      "max": 2.582,
+      "n": 3
+     },
+     "debt": {
+      "min": 155.1153,
+      "median": 173.0412,
+      "max": 181.8777,
+      "n": 3
+     },
+     "def": {
+      "min": 3.4867,
+      "median": 5.3372,
+      "max": 5.7656,
+      "n": 3
+     },
+     "gdp": {
+      "min": 96282.611,
+      "median": 139339.0282,
+      "max": 300908.4981,
+      "n": 3
+     },
+     "uTailMean": {
+      "min": 5.9756,
+      "median": 6.4328,
+      "max": 6.5888,
+      "n": 3
+     },
+     "infTailMean": {
+      "min": 1.8217,
+      "median": 2.0055,
+      "max": 2.0937,
+      "n": 3
+     },
+     "repeatRatio": {
+      "min": 0.158,
+      "median": 0.166,
+      "max": 0.175,
+      "n": 3
+     },
+     "storyKinds": {
+      "min": 7,
+      "median": 8,
+      "max": 9,
+      "n": 3
+     },
+     "storyActed": {
+      "min": 6,
+      "median": 11,
+      "max": 22,
+      "n": 3
+     },
+     "newsUnique": {
+      "min": 69,
+      "median": 70,
+      "max": 70,
+      "n": 3
+     },
+     "ms": {
+      "min": 103519,
+      "median": 129211,
+      "max": 156570,
+      "n": 3
+     },
+     "rssKb": {
+      "min": 273588,
+      "median": 329972,
+      "max": 341756,
+      "n": 3
+     },
+     "heapUsedKb": {
+      "min": 174498,
+      "median": 189407,
+      "max": 208134,
+      "n": 3
+     },
+     "saveKb": {
+      "min": 9267,
+      "median": 10961,
+      "max": 12011,
+      "n": 3
+     },
+     "roundTripOk": 3,
+     "roundTripSame": 3
+    },
+    "ch69/node22/controls": {
+     "n": 1,
+     "crashed": 0,
+     "errors": 0,
+     "nonfinite": 0,
+     "invalidBounds": 0,
+     "heldFinalCount": 0,
+     "heldAnyCount": 0,
+     "heldMax": {
+      "min": 1,
+      "median": 1,
+      "max": 1,
+      "n": 1
+     },
+     "winTotal": 0,
+     "lossTotal": 1,
+     "electionTotal": 1,
+     "filedAny": 0,
+     "declaredTotal": 0,
+     "funnelDeclaredTotal": 0,
+     "reentryAny": 0,
+     "campNonSeatAny": 0,
+     "ladderLegalTotal": 0,
+     "ladderOpenTotal": 0,
+     "readyAny": 0,
+     "billsFiled": null,
+     "billsEnacted": null,
+     "billsFiledTotal": 0,
+     "billsEnactedTotal": 0,
+     "prod": {
+      "min": 3.8381,
+      "median": 3.8381,
+      "max": 3.8381,
+      "n": 1
+     },
+     "consR": {
+      "min": 0.7096,
+      "median": 0.7096,
+      "max": 0.7096,
+      "n": 1
+     },
+     "u": {
+      "min": 5.4308,
+      "median": 5.4308,
+      "max": 5.4308,
+      "n": 1
+     },
+     "inf": {
+      "min": 2.5261,
+      "median": 2.5261,
+      "max": 2.5261,
+      "n": 1
+     },
+     "debt": {
+      "min": 101.2817,
+      "median": 101.2817,
+      "max": 101.2817,
+      "n": 1
+     },
+     "def": {
+      "min": 7.8174,
+      "median": 7.8174,
+      "max": 7.8174,
+      "n": 1
+     },
+     "gdp": {
+      "min": 68879.2215,
+      "median": 68879.2215,
+      "max": 68879.2215,
+      "n": 1
+     },
+     "uTailMean": {
+      "min": 5.9106,
+      "median": 5.9106,
+      "max": 5.9106,
+      "n": 1
+     },
+     "infTailMean": {
+      "min": 2.8572,
+      "median": 2.8572,
+      "max": 2.8572,
+      "n": 1
+     },
+     "repeatRatio": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "storyKinds": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "storyActed": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "newsUnique": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "ms": {
+      "min": 59026,
+      "median": 59026,
+      "max": 59026,
+      "n": 1
+     },
+     "rssKb": {
+      "min": 340716,
+      "median": 340716,
+      "max": 340716,
+      "n": 1
+     },
+     "heapUsedKb": {
+      "min": 203897,
+      "median": 203897,
+      "max": 203897,
+      "n": 1
+     },
+     "saveKb": {
+      "min": 9152,
+      "median": 9152,
+      "max": 9152,
+      "n": 1
+     },
+     "roundTripOk": 1,
+     "roundTripSame": 1
+    },
+    "ch69/node26/fresh": {
+     "n": 3,
+     "crashed": 0,
+     "errors": 0,
+     "nonfinite": 0,
+     "invalidBounds": 0,
+     "heldFinalCount": 66.7,
+     "heldAnyCount": 3,
+     "heldMax": {
+      "min": 1,
+      "median": 1,
+      "max": 1,
+      "n": 3
+     },
+     "winTotal": 113,
+     "lossTotal": 3,
+     "electionTotal": 116,
+     "filedAny": 1,
+     "declaredTotal": 1,
+     "funnelDeclaredTotal": 1,
+     "reentryAny": 1,
+     "campNonSeatAny": 0,
+     "ladderLegalTotal": 4414,
+     "ladderOpenTotal": 5673,
+     "readyAny": 3,
+     "billsFiled": {
+      "min": 4,
+      "median": 88,
+      "max": 97,
+      "n": 3
+     },
+     "billsEnacted": {
+      "min": 2,
+      "median": 79,
+      "max": 91,
+      "n": 3
+     },
+     "billsFiledTotal": 189,
+     "billsEnactedTotal": 172,
+     "prod": {
+      "min": 4.9195,
+      "median": 5.0384,
+      "max": 5.1266,
+      "n": 3
+     },
+     "consR": {
+      "min": 0.6744,
+      "median": 0.7001,
+      "max": 0.7069,
+      "n": 3
+     },
+     "u": {
+      "min": 4.4776,
+      "median": 5.813,
+      "max": 6.1391,
+      "n": 3
+     },
+     "inf": {
+      "min": 1.774,
+      "median": 2.0439,
+      "max": 2.582,
+      "n": 3
+     },
+     "debt": {
+      "min": 155.1153,
+      "median": 173.0412,
+      "max": 181.8777,
+      "n": 3
+     },
+     "def": {
+      "min": 3.4867,
+      "median": 5.3372,
+      "max": 5.7656,
+      "n": 3
+     },
+     "gdp": {
+      "min": 96282.611,
+      "median": 139339.0282,
+      "max": 300908.4981,
+      "n": 3
+     },
+     "uTailMean": {
+      "min": 5.9756,
+      "median": 6.4328,
+      "max": 6.5888,
+      "n": 3
+     },
+     "infTailMean": {
+      "min": 1.8217,
+      "median": 2.0055,
+      "max": 2.0937,
+      "n": 3
+     },
+     "repeatRatio": {
+      "min": 0.158,
+      "median": 0.166,
+      "max": 0.175,
+      "n": 3
+     },
+     "storyKinds": {
+      "min": 7,
+      "median": 8,
+      "max": 9,
+      "n": 3
+     },
+     "storyActed": {
+      "min": 6,
+      "median": 11,
+      "max": 22,
+      "n": 3
+     },
+     "newsUnique": {
+      "min": 69,
+      "median": 70,
+      "max": 70,
+      "n": 3
+     },
+     "ms": {
+      "min": 77364,
+      "median": 97903,
+      "max": 124590,
+      "n": 3
+     },
+     "rssKb": {
+      "min": 299328,
+      "median": 410452,
+      "max": 413908,
+      "n": 3
+     },
+     "heapUsedKb": {
+      "min": 151619,
+      "median": 197678,
+      "max": 232704,
+      "n": 3
+     },
+     "saveKb": {
+      "min": 9267,
+      "median": 10961,
+      "max": 12011,
+      "n": 3
+     },
+     "roundTripOk": 3,
+     "roundTripSame": 3
+    },
+    "ch69/node26/controls": {
+     "n": 1,
+     "crashed": 0,
+     "errors": 0,
+     "nonfinite": 0,
+     "invalidBounds": 0,
+     "heldFinalCount": 0,
+     "heldAnyCount": 0,
+     "heldMax": {
+      "min": 1,
+      "median": 1,
+      "max": 1,
+      "n": 1
+     },
+     "winTotal": 0,
+     "lossTotal": 1,
+     "electionTotal": 1,
+     "filedAny": 0,
+     "declaredTotal": 0,
+     "funnelDeclaredTotal": 0,
+     "reentryAny": 0,
+     "campNonSeatAny": 0,
+     "ladderLegalTotal": 0,
+     "ladderOpenTotal": 0,
+     "readyAny": 0,
+     "billsFiled": null,
+     "billsEnacted": null,
+     "billsFiledTotal": 0,
+     "billsEnactedTotal": 0,
+     "prod": {
+      "min": 3.8381,
+      "median": 3.8381,
+      "max": 3.8381,
+      "n": 1
+     },
+     "consR": {
+      "min": 0.7096,
+      "median": 0.7096,
+      "max": 0.7096,
+      "n": 1
+     },
+     "u": {
+      "min": 5.4308,
+      "median": 5.4308,
+      "max": 5.4308,
+      "n": 1
+     },
+     "inf": {
+      "min": 2.5261,
+      "median": 2.5261,
+      "max": 2.5261,
+      "n": 1
+     },
+     "debt": {
+      "min": 101.2817,
+      "median": 101.2817,
+      "max": 101.2817,
+      "n": 1
+     },
+     "def": {
+      "min": 7.8174,
+      "median": 7.8174,
+      "max": 7.8174,
+      "n": 1
+     },
+     "gdp": {
+      "min": 68879.2215,
+      "median": 68879.2215,
+      "max": 68879.2215,
+      "n": 1
+     },
+     "uTailMean": {
+      "min": 5.9106,
+      "median": 5.9106,
+      "max": 5.9106,
+      "n": 1
+     },
+     "infTailMean": {
+      "min": 2.8572,
+      "median": 2.8572,
+      "max": 2.8572,
+      "n": 1
+     },
+     "repeatRatio": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "storyKinds": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "storyActed": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "newsUnique": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "ms": {
+      "min": 43852,
+      "median": 43852,
+      "max": 43852,
+      "n": 1
+     },
+     "rssKb": {
+      "min": 326352,
+      "median": 326352,
+      "max": 326352,
+      "n": 1
+     },
+     "heapUsedKb": {
+      "min": 178131,
+      "median": 178131,
+      "max": 178131,
+      "n": 1
+     },
+     "saveKb": {
+      "min": 9152,
+      "median": 9152,
+      "max": 9152,
+      "n": 1
+     },
+     "roundTripOk": 1,
+     "roundTripSame": 1
+    },
+    "ch74/node22/fresh": {
+     "n": 3,
+     "crashed": 0,
+     "errors": 0,
+     "nonfinite": 0,
+     "invalidBounds": 0,
+     "heldFinalCount": 66.7,
+     "heldAnyCount": 3,
+     "heldMax": {
+      "min": 1,
+      "median": 1,
+      "max": 1,
+      "n": 3
+     },
+     "winTotal": 122,
+     "lossTotal": 5,
+     "electionTotal": 127,
+     "filedAny": 1,
+     "declaredTotal": 1,
+     "funnelDeclaredTotal": 1,
+     "reentryAny": 2,
+     "campNonSeatAny": 0,
+     "ladderLegalTotal": 4372,
+     "ladderOpenTotal": 5669,
+     "readyAny": 3,
+     "billsFiled": {
+      "min": 17,
+      "median": 88,
+      "max": 94,
+      "n": 3
+     },
+     "billsEnacted": {
+      "min": 12,
+      "median": 83,
+      "max": 90,
+      "n": 3
+     },
+     "billsFiledTotal": 199,
+     "billsEnactedTotal": 185,
+     "prod": {
+      "min": 4.8645,
+      "median": 4.9538,
+      "max": 5.4699,
+      "n": 3
+     },
+     "consR": {
+      "min": 0.6192,
+      "median": 0.7432,
+      "max": 0.7539,
+      "n": 3
+     },
+     "u": {
+      "min": 4.4128,
+      "median": 6.3711,
+      "max": 7.2761,
+      "n": 3
+     },
+     "inf": {
+      "min": 1.9715,
+      "median": 2.3522,
+      "max": 2.5205,
+      "n": 3
+     },
+     "debt": {
+      "min": 150.7904,
+      "median": 167.7102,
+      "max": 184.0554,
+      "n": 3
+     },
+     "def": {
+      "min": 6.8423,
+      "median": 8.1269,
+      "max": 9.1472,
+      "n": 3
+     },
+     "gdp": {
+      "min": 74687.4935,
+      "median": 231274.6675,
+      "max": 312022.28,
+      "n": 3
+     },
+     "uTailMean": {
+      "min": 4.893,
+      "median": 5.7366,
+      "max": 6.3718,
+      "n": 3
+     },
+     "infTailMean": {
+      "min": 2.3331,
+      "median": 2.4952,
+      "max": 2.8354,
+      "n": 3
+     },
+     "repeatRatio": {
+      "min": 0.162,
+      "median": 0.174,
+      "max": 0.188,
+      "n": 3
+     },
+     "storyKinds": {
+      "min": 5,
+      "median": 7,
+      "max": 8,
+      "n": 3
+     },
+     "storyActed": {
+      "min": 5,
+      "median": 7,
+      "max": 21,
+      "n": 3
+     },
+     "newsUnique": {
+      "min": 66,
+      "median": 70,
+      "max": 70,
+      "n": 3
+     },
+     "ms": {
+      "min": 112208,
+      "median": 115630,
+      "max": 158497,
+      "n": 3
+     },
+     "rssKb": {
+      "min": 252772,
+      "median": 310716,
+      "max": 344968,
+      "n": 3
+     },
+     "heapUsedKb": {
+      "min": 173380,
+      "median": 186256,
+      "max": 215615,
+      "n": 3
+     },
+     "saveKb": {
+      "min": 9019,
+      "median": 10716,
+      "max": 11548,
+      "n": 3
+     },
+     "roundTripOk": 3,
+     "roundTripSame": 3
+    },
+    "ch74/node22/controls": {
+     "n": 1,
+     "crashed": 0,
+     "errors": 0,
+     "nonfinite": 0,
+     "invalidBounds": 0,
+     "heldFinalCount": 0,
+     "heldAnyCount": 0,
+     "heldMax": {
+      "min": 1,
+      "median": 1,
+      "max": 1,
+      "n": 1
+     },
+     "winTotal": 0,
+     "lossTotal": 1,
+     "electionTotal": 1,
+     "filedAny": 0,
+     "declaredTotal": 0,
+     "funnelDeclaredTotal": 0,
+     "reentryAny": 0,
+     "campNonSeatAny": 0,
+     "ladderLegalTotal": 0,
+     "ladderOpenTotal": 0,
+     "readyAny": 0,
+     "billsFiled": null,
+     "billsEnacted": null,
+     "billsFiledTotal": 0,
+     "billsEnactedTotal": 0,
+     "prod": {
+      "min": 4.6096,
+      "median": 4.6096,
+      "max": 4.6096,
+      "n": 1
+     },
+     "consR": {
+      "min": 0.7587,
+      "median": 0.7587,
+      "max": 0.7587,
+      "n": 1
+     },
+     "u": {
+      "min": 5.1572,
+      "median": 5.1572,
+      "max": 5.1572,
+      "n": 1
+     },
+     "inf": {
+      "min": 2.057,
+      "median": 2.057,
+      "max": 2.057,
+      "n": 1
+     },
+     "debt": {
+      "min": 103.2821,
+      "median": 103.2821,
+      "max": 103.2821,
+      "n": 1
+     },
+     "def": {
+      "min": 7.9992,
+      "median": 7.9992,
+      "max": 7.9992,
+      "n": 1
+     },
+     "gdp": {
+      "min": 84893.3725,
+      "median": 84893.3725,
+      "max": 84893.3725,
+      "n": 1
+     },
+     "uTailMean": {
+      "min": 5.5503,
+      "median": 5.5503,
+      "max": 5.5503,
+      "n": 1
+     },
+     "infTailMean": {
+      "min": 2.5735,
+      "median": 2.5735,
+      "max": 2.5735,
+      "n": 1
+     },
+     "repeatRatio": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "storyKinds": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "storyActed": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "newsUnique": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "ms": {
+      "min": 53839,
+      "median": 53839,
+      "max": 53839,
+      "n": 1
+     },
+     "rssKb": {
+      "min": 276044,
+      "median": 276044,
+      "max": 276044,
+      "n": 1
+     },
+     "heapUsedKb": {
+      "min": 171838,
+      "median": 171838,
+      "max": 171838,
+      "n": 1
+     },
+     "saveKb": {
+      "min": 8783,
+      "median": 8783,
+      "max": 8783,
+      "n": 1
+     },
+     "roundTripOk": 1,
+     "roundTripSame": 1
+    },
+    "ch74/node26/fresh": {
+     "n": 3,
+     "crashed": 0,
+     "errors": 0,
+     "nonfinite": 0,
+     "invalidBounds": 0,
+     "heldFinalCount": 66.7,
+     "heldAnyCount": 3,
+     "heldMax": {
+      "min": 1,
+      "median": 1,
+      "max": 1,
+      "n": 3
+     },
+     "winTotal": 122,
+     "lossTotal": 5,
+     "electionTotal": 127,
+     "filedAny": 1,
+     "declaredTotal": 1,
+     "funnelDeclaredTotal": 1,
+     "reentryAny": 2,
+     "campNonSeatAny": 0,
+     "ladderLegalTotal": 4372,
+     "ladderOpenTotal": 5669,
+     "readyAny": 3,
+     "billsFiled": {
+      "min": 17,
+      "median": 88,
+      "max": 94,
+      "n": 3
+     },
+     "billsEnacted": {
+      "min": 12,
+      "median": 83,
+      "max": 90,
+      "n": 3
+     },
+     "billsFiledTotal": 199,
+     "billsEnactedTotal": 185,
+     "prod": {
+      "min": 4.8645,
+      "median": 4.9538,
+      "max": 5.4699,
+      "n": 3
+     },
+     "consR": {
+      "min": 0.6192,
+      "median": 0.7432,
+      "max": 0.7539,
+      "n": 3
+     },
+     "u": {
+      "min": 4.4128,
+      "median": 6.3711,
+      "max": 7.2761,
+      "n": 3
+     },
+     "inf": {
+      "min": 1.9715,
+      "median": 2.3522,
+      "max": 2.5205,
+      "n": 3
+     },
+     "debt": {
+      "min": 150.7904,
+      "median": 167.7102,
+      "max": 184.0554,
+      "n": 3
+     },
+     "def": {
+      "min": 6.8423,
+      "median": 8.1269,
+      "max": 9.1472,
+      "n": 3
+     },
+     "gdp": {
+      "min": 74687.4935,
+      "median": 231274.6675,
+      "max": 312022.28,
+      "n": 3
+     },
+     "uTailMean": {
+      "min": 4.893,
+      "median": 5.7366,
+      "max": 6.3718,
+      "n": 3
+     },
+     "infTailMean": {
+      "min": 2.3331,
+      "median": 2.4952,
+      "max": 2.8354,
+      "n": 3
+     },
+     "repeatRatio": {
+      "min": 0.162,
+      "median": 0.174,
+      "max": 0.188,
+      "n": 3
+     },
+     "storyKinds": {
+      "min": 5,
+      "median": 7,
+      "max": 8,
+      "n": 3
+     },
+     "storyActed": {
+      "min": 5,
+      "median": 7,
+      "max": 21,
+      "n": 3
+     },
+     "newsUnique": {
+      "min": 66,
+      "median": 70,
+      "max": 70,
+      "n": 3
+     },
+     "ms": {
+      "min": 82078,
+      "median": 91555,
+      "max": 123123,
+      "n": 3
+     },
+     "rssKb": {
+      "min": 327116,
+      "median": 344312,
+      "max": 349648,
+      "n": 3
+     },
+     "heapUsedKb": {
+      "min": 172616,
+      "median": 184231,
+      "max": 209618,
+      "n": 3
+     },
+     "saveKb": {
+      "min": 9019,
+      "median": 10716,
+      "max": 11548,
+      "n": 3
+     },
+     "roundTripOk": 3,
+     "roundTripSame": 3
+    },
+    "ch74/node26/controls": {
+     "n": 1,
+     "crashed": 0,
+     "errors": 0,
+     "nonfinite": 0,
+     "invalidBounds": 0,
+     "heldFinalCount": 0,
+     "heldAnyCount": 0,
+     "heldMax": {
+      "min": 1,
+      "median": 1,
+      "max": 1,
+      "n": 1
+     },
+     "winTotal": 0,
+     "lossTotal": 1,
+     "electionTotal": 1,
+     "filedAny": 0,
+     "declaredTotal": 0,
+     "funnelDeclaredTotal": 0,
+     "reentryAny": 0,
+     "campNonSeatAny": 0,
+     "ladderLegalTotal": 0,
+     "ladderOpenTotal": 0,
+     "readyAny": 0,
+     "billsFiled": null,
+     "billsEnacted": null,
+     "billsFiledTotal": 0,
+     "billsEnactedTotal": 0,
+     "prod": {
+      "min": 4.6096,
+      "median": 4.6096,
+      "max": 4.6096,
+      "n": 1
+     },
+     "consR": {
+      "min": 0.7587,
+      "median": 0.7587,
+      "max": 0.7587,
+      "n": 1
+     },
+     "u": {
+      "min": 5.1572,
+      "median": 5.1572,
+      "max": 5.1572,
+      "n": 1
+     },
+     "inf": {
+      "min": 2.057,
+      "median": 2.057,
+      "max": 2.057,
+      "n": 1
+     },
+     "debt": {
+      "min": 103.2821,
+      "median": 103.2821,
+      "max": 103.2821,
+      "n": 1
+     },
+     "def": {
+      "min": 7.9992,
+      "median": 7.9992,
+      "max": 7.9992,
+      "n": 1
+     },
+     "gdp": {
+      "min": 84893.3725,
+      "median": 84893.3725,
+      "max": 84893.3725,
+      "n": 1
+     },
+     "uTailMean": {
+      "min": 5.5503,
+      "median": 5.5503,
+      "max": 5.5503,
+      "n": 1
+     },
+     "infTailMean": {
+      "min": 2.5735,
+      "median": 2.5735,
+      "max": 2.5735,
+      "n": 1
+     },
+     "repeatRatio": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "storyKinds": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "storyActed": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "newsUnique": {
+      "min": 0,
+      "median": 0,
+      "max": 0,
+      "n": 1
+     },
+     "ms": {
+      "min": 38032,
+      "median": 38032,
+      "max": 38032,
+      "n": 1
+     },
+     "rssKb": {
+      "min": 329608,
+      "median": 329608,
+      "max": 329608,
+      "n": 1
+     },
+     "heapUsedKb": {
+      "min": 179097,
+      "median": 179097,
+      "max": 179097,
+      "n": 1
+     },
+     "saveKb": {
+      "min": 8783,
+      "median": 8783,
+      "max": 8783,
+      "n": 1
+     },
+     "roundTripOk": 1,
+     "roundTripSame": 1
+    }
+   },
+   "pairedDeltas": {
+    "b355->ch69/node22": {
+     "prod": {
+      "median": 0.0005,
+      "min": -0.2637,
+      "max": 0.3889,
+      "nonzero": 3,
+      "n": 3
+     },
+     "u": {
+      "median": -0.1945,
+      "min": -3.1209,
+      "max": 1.1122,
+      "nonzero": 3,
+      "n": 3
+     },
+     "debt": {
+      "median": 10.0845,
+      "min": -44.8341,
+      "max": 67.7722,
+      "nonzero": 3,
+      "n": 3
+     },
+     "won": {
+      "median": 0,
+      "min": -4,
+      "max": 0,
+      "nonzero": 1,
+      "n": 3
+     },
+     "lost": {
+      "median": 0,
+      "min": -1,
+      "max": 0,
+      "nonzero": 1,
+      "n": 3
+     },
+     "declared": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "nonzero": 0,
+      "n": 3
+     },
+     "enacted": {
+      "median": -6,
+      "min": -9,
+      "max": 0,
+      "nonzero": 2,
+      "n": 3
+     },
+     "held": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "nonzero": 0,
+      "n": 3
+     }
+    },
+    "b355->ch69/node26": {
+     "prod": {
+      "median": 0.3073,
+      "min": 0.1209,
+      "max": 0.3668,
+      "nonzero": 3,
+      "n": 3
+     },
+     "u": {
+      "median": -2.1762,
+      "min": -2.9909,
+      "max": 1.4354,
+      "nonzero": 3,
+      "n": 3
+     },
+     "debt": {
+      "median": 5.9304,
+      "min": -37.32,
+      "max": 46.5712,
+      "nonzero": 3,
+      "n": 3
+     },
+     "won": {
+      "median": 0,
+      "min": -2,
+      "max": 0,
+      "nonzero": 1,
+      "n": 3
+     },
+     "lost": {
+      "median": 0,
+      "min": 0,
+      "max": 1,
+      "nonzero": 1,
+      "n": 3
+     },
+     "declared": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "nonzero": 0,
+      "n": 3
+     },
+     "enacted": {
+      "median": -4,
+      "min": -10,
+      "max": 4,
+      "nonzero": 3,
+      "n": 3
+     },
+     "held": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "nonzero": 0,
+      "n": 3
+     }
+    },
+    "b355->ch74/node22": {
+     "prod": {
+      "median": 0.2161,
+      "min": -0.4376,
+      "max": 0.5509,
+      "nonzero": 3,
+      "n": 3
+     },
+     "u": {
+      "median": -0.2593,
+      "min": -1.6579,
+      "max": 1.3442,
+      "nonzero": 3,
+      "n": 3
+     },
+     "debt": {
+      "median": 4.7534,
+      "min": -15.8939,
+      "max": 36.685,
+      "nonzero": 3,
+      "n": 3
+     },
+     "won": {
+      "median": 0,
+      "min": 0,
+      "max": 5,
+      "nonzero": 1,
+      "n": 3
+     },
+     "lost": {
+      "median": 0,
+      "min": 0,
+      "max": 1,
+      "nonzero": 1,
+      "n": 3
+     },
+     "declared": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "nonzero": 0,
+      "n": 3
+     },
+     "enacted": {
+      "median": 4,
+      "min": -10,
+      "max": 4,
+      "nonzero": 3,
+      "n": 3
+     },
+     "held": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "nonzero": 0,
+      "n": 3
+     }
+    },
+    "b355->ch74/node26": {
+     "prod": {
+      "median": 0.194,
+      "min": 0.1334,
+      "max": 0.6714,
+      "nonzero": 3,
+      "n": 3
+     },
+     "u": {
+      "median": -0.7132,
+      "min": -3.0557,
+      "max": 1.6675,
+      "nonzero": 3,
+      "n": 3
+     },
+     "debt": {
+      "median": 0.5994,
+      "min": -8.3798,
+      "max": 15.484,
+      "nonzero": 3,
+      "n": 3
+     },
+     "won": {
+      "median": 0,
+      "min": 0,
+      "max": 7,
+      "nonzero": 1,
+      "n": 3
+     },
+     "lost": {
+      "median": 0,
+      "min": 0,
+      "max": 3,
+      "nonzero": 1,
+      "n": 3
+     },
+     "declared": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "nonzero": 0,
+      "n": 3
+     },
+     "enacted": {
+      "median": 3,
+      "min": -6,
+      "max": 6,
+      "nonzero": 3,
+      "n": 3
+     },
+     "held": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "nonzero": 0,
+      "n": 3
+     }
+    },
+    "ch69->ch74/node22": {
+     "prod": {
+      "median": -0.1728,
+      "min": -0.1739,
+      "max": 0.5505,
+      "nonzero": 3,
+      "n": 3
+     },
+     "u": {
+      "median": 0.232,
+      "min": -0.0648,
+      "max": 1.463,
+      "nonzero": 3,
+      "n": 3
+     },
+     "debt": {
+      "median": -5.331,
+      "min": -31.0872,
+      "max": 28.9401,
+      "nonzero": 3,
+      "n": 3
+     },
+     "won": {
+      "median": 0,
+      "min": 0,
+      "max": 9,
+      "nonzero": 1,
+      "n": 3
+     },
+     "lost": {
+      "median": 0,
+      "min": 0,
+      "max": 2,
+      "nonzero": 1,
+      "n": 3
+     },
+     "declared": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "nonzero": 0,
+      "n": 3
+     },
+     "enacted": {
+      "median": 4,
+      "min": -1,
+      "max": 10,
+      "nonzero": 3,
+      "n": 3
+     },
+     "held": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "nonzero": 0,
+      "n": 3
+     }
+    },
+    "ch69->ch74/node26": {
+     "prod": {
+      "median": -0.1728,
+      "min": -0.1739,
+      "max": 0.5505,
+      "nonzero": 3,
+      "n": 3
+     },
+     "u": {
+      "median": 0.232,
+      "min": -0.0648,
+      "max": 1.463,
+      "nonzero": 3,
+      "n": 3
+     },
+     "debt": {
+      "median": -5.331,
+      "min": -31.0872,
+      "max": 28.9401,
+      "nonzero": 3,
+      "n": 3
+     },
+     "won": {
+      "median": 0,
+      "min": 0,
+      "max": 9,
+      "nonzero": 1,
+      "n": 3
+     },
+     "lost": {
+      "median": 0,
+      "min": 0,
+      "max": 2,
+      "nonzero": 1,
+      "n": 3
+     },
+     "declared": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "nonzero": 0,
+      "n": 3
+     },
+     "enacted": {
+      "median": 4,
+      "min": -1,
+      "max": 10,
+      "nonzero": 3,
+      "n": 3
+     },
+     "held": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "nonzero": 0,
+      "n": 3
+     }
+    }
+   },
+   "parity": {
+    "b355/node22-vs-node26": {
+     "jobs": 4,
+     "differingJobs": 4,
+     "diffs": [
+      {
+       "id": "f01",
+       "kind": "fresh",
+       "q": 14,
+       "keys": [
+        "u"
+       ],
+       "left": {
+        "u": 3.393012919590107
+       },
+       "right": {
+        "u": 3.3930129195901078
+       }
+      },
+      {
+       "id": "f08",
+       "kind": "fresh",
+       "q": 7,
+       "keys": [
+        "consR",
+        "cons",
+        "gdp",
+        "def",
+        "revF"
+       ],
+       "left": {
+        "consR": 0.9511944402675994,
+        "cons": 0.9717619770332798,
+        "gdp": 3379.0254285817787,
+        "def": 7.296134432778081,
+        "revF": 4389.796021035445
+       },
+       "right": {
+        "consR": 0.9511944402675997,
+        "cons": 0.9717619770332802,
+        "gdp": 3379.0254285817796,
+        "def": 7.296134432778079,
+        "revF": 4389.796021035446
+       }
+      },
+      {
+       "id": "f09",
+       "kind": "fresh",
+       "q": 7,
+       "keys": [
+        "u"
+       ],
+       "left": {
+        "u": 4.279350303498245
+       },
+       "right": {
+        "u": 4.279350303498244
+       }
+      },
+      {
+       "id": "c601",
+       "kind": "control",
+       "q": 4,
+       "keys": [
+        "u"
+       ],
+       "left": {
+        "u": 4.113136617705554
+       },
+       "right": {
+        "u": 4.113136617705553
+       }
+      }
+     ]
+    },
+    "ch69/node22-vs-node26": {
+     "jobs": 4,
+     "differingJobs": 0,
+     "diffs": []
+    },
+    "ch74/node22-vs-node26": {
+     "jobs": 4,
+     "differingJobs": 1,
+     "diffs": [
+      {
+       "id": "f09",
+       "kind": "fresh",
+       "q": 39,
+       "keys": [
+        "newsH"
+       ],
+       "left": {
+        "newsH": 3050961616
+       },
+       "right": {
+        "newsH": 1503678509
+       }
+      }
+     ]
+    }
+   }
+  }
+ },
+ "parity": {
+  "sameRevisionRuntime": [
+   {
+    "stage": "q64",
+    "rev": "b355",
+    "jobs": 30,
+    "differingJobs": 30,
+    "diffs": [
+     {
+      "id": "f01",
+      "kind": "fresh",
+      "q": 14,
+      "keys": [
+       "u"
+      ],
+      "left": {
+       "u": 3.393012919590107
+      },
+      "right": {
+       "u": 3.3930129195901078
+      }
+     },
+     {
+      "id": "f02",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr"
+      ],
+      "left": {
+       "sxr": -1665379965
+      },
+      "right": {
+       "sxr": -401708625
+      }
+     },
+     {
+      "id": "f03",
+      "kind": "fresh",
+      "q": 16,
+      "keys": [
+       "debt",
+       "def"
+      ],
+      "left": {
+       "debt": 113.52833218968077,
+       "def": 9.423841956317368
+      },
+      "right": {
+       "debt": 113.5283321896808,
+       "def": 9.42384195631737
+      }
+     },
+     {
+      "id": "f04",
+      "kind": "fresh",
+      "q": 18,
+      "keys": [
+       "def",
+       "outF"
+      ],
+      "left": {
+       "def": 6.7294919879757495,
+       "outF": 7457.112752893898
+      },
+      "right": {
+       "def": 6.729491987975747,
+       "outF": 7457.112752893897
+      }
+     },
+     {
+      "id": "f05",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr"
+      ],
+      "left": {
+       "sxr": 607888355
+      },
+      "right": {
+       "sxr": -1791571931
+      }
+     },
+     {
+      "id": "f06",
+      "kind": "fresh",
+      "q": 6,
+      "keys": [
+       "u"
+      ],
+      "left": {
+       "u": 3.8440539429647065
+      },
+      "right": {
+       "u": 3.844053942964707
+      }
+     },
+     {
+      "id": "f07",
+      "kind": "fresh",
+      "q": 14,
+      "keys": [
+       "u"
+      ],
+      "left": {
+       "u": 4.557066431746847
+      },
+      "right": {
+       "u": 4.557066431746848
+      }
+     },
+     {
+      "id": "f08",
+      "kind": "fresh",
+      "q": 7,
+      "keys": [
+       "consR",
+       "cons",
+       "gdp",
+       "def",
+       "revF"
+      ],
+      "left": {
+       "consR": 0.9511944402675994,
+       "cons": 0.9717619770332798,
+       "gdp": 3379.0254285817787,
+       "def": 7.296134432778081,
+       "revF": 4389.796021035445
+      },
+      "right": {
+       "consR": 0.9511944402675997,
+       "cons": 0.9717619770332802,
+       "gdp": 3379.0254285817796,
+       "def": 7.296134432778079,
+       "revF": 4389.796021035446
+      }
+     },
+     {
+      "id": "f09",
+      "kind": "fresh",
+      "q": 7,
+      "keys": [
+       "u"
+      ],
+      "left": {
+       "u": 4.279350303498245
+      },
+      "right": {
+       "u": 4.279350303498244
+      }
+     },
+     {
+      "id": "f10",
+      "kind": "fresh",
+      "q": 10,
+      "keys": [
+       "u"
+      ],
+      "left": {
+       "u": 3.2778129348448277
+      },
+      "right": {
+       "u": 3.2778129348448273
+      }
+     },
+     {
+      "id": "f11",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ],
+      "left": {
+       "sxr": -2097112872,
+       "sxH": 2573542414
+      },
+      "right": {
+       "sxr": -1465277202,
+       "sxH": 2143573710
+      }
+     },
+     {
+      "id": "f12",
+      "kind": "fresh",
+      "q": 18,
+      "keys": [
+       "u",
+       "debt",
+       "def",
+       "revF",
+       "outF"
+      ],
+      "left": {
+       "u": 5.762150658086277,
+       "debt": 117.78687173057911,
+       "def": 8.858013903560288,
+       "revF": 4665.926834275446,
+       "outF": 7190.150481117578
+      },
+      "right": {
+       "u": 5.762147046808522,
+       "debt": 117.78687592395775,
+       "def": 8.85801504841515,
+       "revF": 4665.926293829208,
+       "outF": 7190.150181578217
+      }
+     },
+     {
+      "id": "f13",
+      "kind": "fresh",
+      "q": 10,
+      "keys": [
+       "u"
+      ],
+      "left": {
+       "u": 3.521624343411111
+      },
+      "right": {
+       "u": 3.521624343411112
+      }
+     },
+     {
+      "id": "f14",
+      "kind": "fresh",
+      "q": 3,
+      "keys": [
+       "def",
+       "revF"
+      ],
+      "left": {
+       "def": 6.467764583273857,
+       "revF": 4337.622671070543
+      },
+      "right": {
+       "def": 6.467764583273854,
+       "revF": 4337.622671070544
+      }
+     },
+     {
+      "id": "f15",
+      "kind": "fresh",
+      "q": 6,
+      "keys": [
+       "u"
+      ],
+      "left": {
+       "u": 5.7351929916086934
+      },
+      "right": {
+       "u": 5.735192991608694
+      }
+     },
+     {
+      "id": "f16",
+      "kind": "fresh",
+      "q": 10,
+      "keys": [
+       "u"
+      ],
+      "left": {
+       "u": 5.6218672902516165
+      },
+      "right": {
+       "u": 5.621867290251616
+      }
+     },
+     {
+      "id": "f17",
+      "kind": "fresh",
+      "q": 27,
+      "keys": [
+       "sxH"
+      ],
+      "left": {
+       "sxH": 948001969
+      },
+      "right": {
+       "sxH": 892168160
+      }
+     },
+     {
+      "id": "f18",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ],
+      "left": {
+       "sxr": -1022766855,
+       "sxH": 743252919
+      },
+      "right": {
+       "sxr": 240904485,
+       "sxH": 2643211699
+      }
+     },
+     {
+      "id": "f19",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ],
+      "left": {
+       "sxr": 1466562845,
+       "sxH": 749164779
+      },
+      "right": {
+       "sxr": -932897441,
+       "sxH": 1465073265
+      }
+     },
+     {
+      "id": "f20",
+      "kind": "fresh",
+      "q": 19,
+      "keys": [
+       "u"
+      ],
+      "left": {
+       "u": 2.97083998784169
+      },
+      "right": {
+       "u": 2.9708399878416896
+      }
+     },
+     {
+      "id": "f21",
+      "kind": "fresh",
+      "q": 10,
+      "keys": [
+       "u"
+      ],
+      "left": {
+       "u": 3.826845867239508
+      },
+      "right": {
+       "u": 3.8268458672395087
+      }
+     },
+     {
+      "id": "f22",
+      "kind": "fresh",
+      "q": 10,
+      "keys": [
+       "u"
+      ],
+      "left": {
+       "u": 4.6323387300861105
+      },
+      "right": {
+       "u": 4.632338730086112
+      }
+     },
+     {
+      "id": "f23",
+      "kind": "fresh",
+      "q": 10,
+      "keys": [
+       "u"
+      ],
+      "left": {
+       "u": 3.6117025597555634
+      },
+      "right": {
+       "u": 3.6117025597555625
+      }
+     },
+     {
+      "id": "f24",
+      "kind": "fresh",
+      "q": 7,
+      "keys": [
+       "u"
+      ],
+      "left": {
+       "u": 4.999891953664987
+      },
+      "right": {
+       "u": 4.999891953664988
+      }
+     },
+     {
+      "id": "c601",
+      "kind": "control",
+      "q": 4,
+      "keys": [
+       "u"
+      ],
+      "left": {
+       "u": 4.113136617705554
+      },
+      "right": {
+       "u": 4.113136617705553
+      }
+     },
+     {
+      "id": "h301",
+      "kind": "control",
+      "q": 9,
+      "keys": [
+       "u"
+      ],
+      "left": {
+       "u": 3.667230732409123
+      },
+      "right": {
+       "u": 3.667230732409122
+      }
+     },
+     {
+      "id": "h302",
+      "kind": "control",
+      "q": 3,
+      "keys": [
+       "u"
+      ],
+      "left": {
+       "u": 3.840029787403285
+      },
+      "right": {
+       "u": 3.840029787403284
+      }
+     },
+     {
+      "id": "h303",
+      "kind": "control",
+      "q": 8,
+      "keys": [
+       "u",
+       "def",
+       "outF"
+      ],
+      "left": {
+       "u": 4.13660815660121,
+       "def": 7.412373528596408,
+       "outF": 6553.804879362935
+      },
+      "right": {
+       "u": 4.136608156601209,
+       "def": 7.412373528596401,
+       "outF": 6553.804879362933
+      }
+     },
+     {
+      "id": "h304",
+      "kind": "control",
+      "q": 9,
+      "keys": [
+       "u"
+      ],
+      "left": {
+       "u": 3.8383704610805847
+      },
+      "right": {
+       "u": 3.8383704610805838
+      }
+     },
+     {
+      "id": "h305",
+      "kind": "control",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "u",
+       "sxH"
+      ],
+      "left": {
+       "sxr": -1928328878,
+       "u": 3.946185951065146,
+       "sxH": 2591280877
+      },
+      "right": {
+       "sxr": -664657538,
+       "u": 3.946185951065147,
+       "sxH": 4034009800
+      }
+     }
+    ]
+   },
+   {
+    "stage": "q64",
+    "rev": "ch69",
+    "jobs": 30,
+    "differingJobs": 0,
+    "diffs": []
+   },
+   {
+    "stage": "q64",
+    "rev": "ch74",
+    "jobs": 30,
+    "differingJobs": 1,
+    "diffs": [
+     {
+      "id": "f09",
+      "kind": "fresh",
+      "q": 39,
+      "keys": [
+       "newsH"
+      ],
+      "left": {
+       "newsH": 3050961616
+      },
+      "right": {
+       "newsH": 1503678509
+      }
+     }
+    ]
+   },
+   {
+    "stage": "q160",
+    "rev": "b355",
+    "jobs": 5,
+    "differingJobs": 5,
+    "diffs": [
+     {
+      "id": "f01",
+      "kind": "fresh",
+      "q": 14,
+      "keys": [
+       "u"
+      ],
+      "left": {
+       "u": 3.393012919590107
+      },
+      "right": {
+       "u": 3.3930129195901078
+      }
+     },
+     {
+      "id": "f06",
+      "kind": "fresh",
+      "q": 6,
+      "keys": [
+       "u"
+      ],
+      "left": {
+       "u": 3.8440539429647065
+      },
+      "right": {
+       "u": 3.844053942964707
+      }
+     },
+     {
+      "id": "f08",
+      "kind": "fresh",
+      "q": 7,
+      "keys": [
+       "consR",
+       "cons",
+       "gdp",
+       "def",
+       "revF"
+      ],
+      "left": {
+       "consR": 0.9511944402675994,
+       "cons": 0.9717619770332798,
+       "gdp": 3379.0254285817787,
+       "def": 7.296134432778081,
+       "revF": 4389.796021035445
+      },
+      "right": {
+       "consR": 0.9511944402675997,
+       "cons": 0.9717619770332802,
+       "gdp": 3379.0254285817796,
+       "def": 7.296134432778079,
+       "revF": 4389.796021035446
+      }
+     },
+     {
+      "id": "f11",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ],
+      "left": {
+       "sxr": -2097112872,
+       "sxH": 2573542414
+      },
+      "right": {
+       "sxr": -1465277202,
+       "sxH": 2143573710
+      }
+     },
+     {
+      "id": "c601",
+      "kind": "control",
+      "q": 4,
+      "keys": [
+       "u"
+      ],
+      "left": {
+       "u": 4.113136617705554
+      },
+      "right": {
+       "u": 4.113136617705553
+      }
+     }
+    ]
+   },
+   {
+    "stage": "q160",
+    "rev": "ch69",
+    "jobs": 5,
+    "differingJobs": 0,
+    "diffs": []
+   },
+   {
+    "stage": "q160",
+    "rev": "ch74",
+    "jobs": 5,
+    "differingJobs": 0,
+    "diffs": []
+   },
+   {
+    "stage": "q450",
+    "rev": "b355",
+    "jobs": 4,
+    "differingJobs": 4,
+    "diffs": [
+     {
+      "id": "f01",
+      "kind": "fresh",
+      "q": 14,
+      "keys": [
+       "u"
+      ],
+      "left": {
+       "u": 3.393012919590107
+      },
+      "right": {
+       "u": 3.3930129195901078
+      }
+     },
+     {
+      "id": "f08",
+      "kind": "fresh",
+      "q": 7,
+      "keys": [
+       "consR",
+       "cons",
+       "gdp",
+       "def",
+       "revF"
+      ],
+      "left": {
+       "consR": 0.9511944402675994,
+       "cons": 0.9717619770332798,
+       "gdp": 3379.0254285817787,
+       "def": 7.296134432778081,
+       "revF": 4389.796021035445
+      },
+      "right": {
+       "consR": 0.9511944402675997,
+       "cons": 0.9717619770332802,
+       "gdp": 3379.0254285817796,
+       "def": 7.296134432778079,
+       "revF": 4389.796021035446
+      }
+     },
+     {
+      "id": "f09",
+      "kind": "fresh",
+      "q": 7,
+      "keys": [
+       "u"
+      ],
+      "left": {
+       "u": 4.279350303498245
+      },
+      "right": {
+       "u": 4.279350303498244
+      }
+     },
+     {
+      "id": "c601",
+      "kind": "control",
+      "q": 4,
+      "keys": [
+       "u"
+      ],
+      "left": {
+       "u": 4.113136617705554
+      },
+      "right": {
+       "u": 4.113136617705553
+      }
+     }
+    ]
+   },
+   {
+    "stage": "q450",
+    "rev": "ch69",
+    "jobs": 4,
+    "differingJobs": 0,
+    "diffs": []
+   },
+   {
+    "stage": "q450",
+    "rev": "ch74",
+    "jobs": 4,
+    "differingJobs": 1,
+    "diffs": [
+     {
+      "id": "f09",
+      "kind": "fresh",
+      "q": 39,
+      "keys": [
+       "newsH"
+      ],
+      "left": {
+       "newsH": 3050961616
+      },
+      "right": {
+       "newsH": 1503678509
+      }
+     }
+    ]
+   }
+  ],
+  "crossRevisionSameRuntime": [
+   {
+    "stage": "q64",
+    "runtime": "node22",
+    "pair": "b355->ch69",
+    "compared": 30,
+    "identical": 0,
+    "differingJobs": 30,
+    "firstDiffs": [
+     {
+      "id": "f01",
+      "kind": "fresh",
+      "q": 14,
+      "keys": [
+       "u"
+      ]
+     },
+     {
+      "id": "f02",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "f03",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "f04",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "f05",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "f06",
+      "kind": "fresh",
+      "q": 6,
+      "keys": [
+       "u"
+      ]
+     },
+     {
+      "id": "f07",
+      "kind": "fresh",
+      "q": 14,
+      "keys": [
+       "u"
+      ]
+     },
+     {
+      "id": "f08",
+      "kind": "fresh",
+      "q": 7,
+      "keys": [
+       "consR",
+       "cons",
+       "gdp",
+       "def",
+       "revF"
+      ]
+     }
+    ]
+   },
+   {
+    "stage": "q64",
+    "runtime": "node22",
+    "pair": "b355->ch74",
+    "compared": 30,
+    "identical": 0,
+    "differingJobs": 30,
+    "firstDiffs": [
+     {
+      "id": "f01",
+      "kind": "fresh",
+      "q": 14,
+      "keys": [
+       "u"
+      ]
+     },
+     {
+      "id": "f02",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "f03",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "f04",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "f05",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "f06",
+      "kind": "fresh",
+      "q": 6,
+      "keys": [
+       "u"
+      ]
+     },
+     {
+      "id": "f07",
+      "kind": "fresh",
+      "q": 14,
+      "keys": [
+       "u"
+      ]
+     },
+     {
+      "id": "f08",
+      "kind": "fresh",
+      "q": 7,
+      "keys": [
+       "consR",
+       "cons",
+       "gdp",
+       "def",
+       "revF"
+      ]
+     }
+    ]
+   },
+   {
+    "stage": "q64",
+    "runtime": "node22",
+    "pair": "ch69->ch74",
+    "compared": 30,
+    "identical": 0,
+    "differingJobs": 30,
+    "firstDiffs": [
+     {
+      "id": "f01",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr"
+      ]
+     },
+     {
+      "id": "f02",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "f03",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "f04",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "f05",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "f06",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "f07",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "f08",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr"
+      ]
+     }
+    ]
+   },
+   {
+    "stage": "q64",
+    "runtime": "node26",
+    "pair": "b355->ch69",
+    "compared": 30,
+    "identical": 0,
+    "differingJobs": 30,
+    "firstDiffs": [
+     {
+      "id": "f01",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "f02",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "f03",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "f04",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "f05",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "f06",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "f07",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "f08",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     }
+    ]
+   },
+   {
+    "stage": "q64",
+    "runtime": "node26",
+    "pair": "b355->ch74",
+    "compared": 30,
+    "identical": 0,
+    "differingJobs": 30,
+    "firstDiffs": [
+     {
+      "id": "f01",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "f02",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "f03",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "f04",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "f05",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "f06",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "f07",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "f08",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     }
+    ]
+   },
+   {
+    "stage": "q64",
+    "runtime": "node26",
+    "pair": "ch69->ch74",
+    "compared": 30,
+    "identical": 0,
+    "differingJobs": 30,
+    "firstDiffs": [
+     {
+      "id": "f01",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr"
+      ]
+     },
+     {
+      "id": "f02",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "f03",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "f04",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "f05",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "f06",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "f07",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "f08",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr"
+      ]
+     }
+    ]
+   },
+   {
+    "stage": "q160",
+    "runtime": "node22",
+    "pair": "b355->ch69",
+    "compared": 5,
+    "identical": 0,
+    "differingJobs": 5,
+    "firstDiffs": [
+     {
+      "id": "f01",
+      "kind": "fresh",
+      "q": 14,
+      "keys": [
+       "u"
+      ]
+     },
+     {
+      "id": "f06",
+      "kind": "fresh",
+      "q": 6,
+      "keys": [
+       "u"
+      ]
+     },
+     {
+      "id": "f08",
+      "kind": "fresh",
+      "q": 7,
+      "keys": [
+       "consR",
+       "cons",
+       "gdp",
+       "def",
+       "revF"
+      ]
+     },
+     {
+      "id": "f11",
+      "kind": "fresh",
+      "q": 14,
+      "keys": [
+       "u"
+      ]
+     },
+     {
+      "id": "c601",
+      "kind": "control",
+      "q": 4,
+      "keys": [
+       "u"
+      ]
+     }
+    ]
+   },
+   {
+    "stage": "q160",
+    "runtime": "node22",
+    "pair": "b355->ch74",
+    "compared": 5,
+    "identical": 0,
+    "differingJobs": 5,
+    "firstDiffs": [
+     {
+      "id": "f01",
+      "kind": "fresh",
+      "q": 14,
+      "keys": [
+       "u"
+      ]
+     },
+     {
+      "id": "f06",
+      "kind": "fresh",
+      "q": 6,
+      "keys": [
+       "u"
+      ]
+     },
+     {
+      "id": "f08",
+      "kind": "fresh",
+      "q": 7,
+      "keys": [
+       "consR",
+       "cons",
+       "gdp",
+       "def",
+       "revF"
+      ]
+     },
+     {
+      "id": "f11",
+      "kind": "fresh",
+      "q": 14,
+      "keys": [
+       "u"
+      ]
+     },
+     {
+      "id": "c601",
+      "kind": "control",
+      "q": 4,
+      "keys": [
+       "u"
+      ]
+     }
+    ]
+   },
+   {
+    "stage": "q160",
+    "runtime": "node22",
+    "pair": "ch69->ch74",
+    "compared": 5,
+    "identical": 0,
+    "differingJobs": 5,
+    "firstDiffs": [
+     {
+      "id": "f01",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr"
+      ]
+     },
+     {
+      "id": "f06",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "f08",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr"
+      ]
+     },
+     {
+      "id": "f11",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "c601",
+      "kind": "control",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     }
+    ]
+   },
+   {
+    "stage": "q160",
+    "runtime": "node26",
+    "pair": "b355->ch69",
+    "compared": 5,
+    "identical": 0,
+    "differingJobs": 5,
+    "firstDiffs": [
+     {
+      "id": "f01",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "f06",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "f08",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "f11",
+      "kind": "fresh",
+      "q": 14,
+      "keys": [
+       "u"
+      ]
+     },
+     {
+      "id": "c601",
+      "kind": "control",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     }
+    ]
+   },
+   {
+    "stage": "q160",
+    "runtime": "node26",
+    "pair": "b355->ch74",
+    "compared": 5,
+    "identical": 0,
+    "differingJobs": 5,
+    "firstDiffs": [
+     {
+      "id": "f01",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "f06",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "f08",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "f11",
+      "kind": "fresh",
+      "q": 14,
+      "keys": [
+       "u"
+      ]
+     },
+     {
+      "id": "c601",
+      "kind": "control",
+      "q": 15,
+      "keys": [
+       "sxr"
+      ]
+     }
+    ]
+   },
+   {
+    "stage": "q160",
+    "runtime": "node26",
+    "pair": "ch69->ch74",
+    "compared": 5,
+    "identical": 0,
+    "differingJobs": 5,
+    "firstDiffs": [
+     {
+      "id": "f01",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr"
+      ]
+     },
+     {
+      "id": "f06",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "f08",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr"
+      ]
+     },
+     {
+      "id": "f11",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "c601",
+      "kind": "control",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     }
+    ]
+   },
+   {
+    "stage": "q450",
+    "runtime": "node22",
+    "pair": "b355->ch69",
+    "compared": 4,
+    "identical": 0,
+    "differingJobs": 4,
+    "firstDiffs": [
+     {
+      "id": "f01",
+      "kind": "fresh",
+      "q": 14,
+      "keys": [
+       "u"
+      ]
+     },
+     {
+      "id": "f08",
+      "kind": "fresh",
+      "q": 7,
+      "keys": [
+       "consR",
+       "cons",
+       "gdp",
+       "def",
+       "revF"
+      ]
+     },
+     {
+      "id": "f09",
+      "kind": "fresh",
+      "q": 7,
+      "keys": [
+       "u"
+      ]
+     },
+     {
+      "id": "c601",
+      "kind": "control",
+      "q": 4,
+      "keys": [
+       "u"
+      ]
+     }
+    ]
+   },
+   {
+    "stage": "q450",
+    "runtime": "node22",
+    "pair": "b355->ch74",
+    "compared": 4,
+    "identical": 0,
+    "differingJobs": 4,
+    "firstDiffs": [
+     {
+      "id": "f01",
+      "kind": "fresh",
+      "q": 14,
+      "keys": [
+       "u"
+      ]
+     },
+     {
+      "id": "f08",
+      "kind": "fresh",
+      "q": 7,
+      "keys": [
+       "consR",
+       "cons",
+       "gdp",
+       "def",
+       "revF"
+      ]
+     },
+     {
+      "id": "f09",
+      "kind": "fresh",
+      "q": 7,
+      "keys": [
+       "u"
+      ]
+     },
+     {
+      "id": "c601",
+      "kind": "control",
+      "q": 4,
+      "keys": [
+       "u"
+      ]
+     }
+    ]
+   },
+   {
+    "stage": "q450",
+    "runtime": "node22",
+    "pair": "ch69->ch74",
+    "compared": 4,
+    "identical": 0,
+    "differingJobs": 4,
+    "firstDiffs": [
+     {
+      "id": "f01",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr"
+      ]
+     },
+     {
+      "id": "f08",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr"
+      ]
+     },
+     {
+      "id": "f09",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "c601",
+      "kind": "control",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     }
+    ]
+   },
+   {
+    "stage": "q450",
+    "runtime": "node26",
+    "pair": "b355->ch69",
+    "compared": 4,
+    "identical": 0,
+    "differingJobs": 4,
+    "firstDiffs": [
+     {
+      "id": "f01",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "f08",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "f09",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr"
+      ]
+     },
+     {
+      "id": "c601",
+      "kind": "control",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     }
+    ]
+   },
+   {
+    "stage": "q450",
+    "runtime": "node26",
+    "pair": "b355->ch74",
+    "compared": 4,
+    "identical": 0,
+    "differingJobs": 4,
+    "firstDiffs": [
+     {
+      "id": "f01",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "f08",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "f09",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "c601",
+      "kind": "control",
+      "q": 15,
+      "keys": [
+       "sxr"
+      ]
+     }
+    ]
+   },
+   {
+    "stage": "q450",
+    "runtime": "node26",
+    "pair": "ch69->ch74",
+    "compared": 4,
+    "identical": 0,
+    "differingJobs": 4,
+    "firstDiffs": [
+     {
+      "id": "f01",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr"
+      ]
+     },
+     {
+      "id": "f08",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr"
+      ]
+     },
+     {
+      "id": "f09",
+      "kind": "fresh",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     },
+     {
+      "id": "c601",
+      "kind": "control",
+      "q": 15,
+      "keys": [
+       "sxr",
+       "sxH"
+      ]
+     }
+    ]
+   }
+  ],
+  "crossRevision601": [
+   {
+    "stage": "q64",
+    "runtime": "node22",
+    "pair": "b355->ch69",
+    "id": "c601",
+    "kind": "control",
+    "q": 4,
+    "keys": [
+     "u"
+    ]
+   },
+   {
+    "stage": "q64",
+    "runtime": "node22",
+    "pair": "b355->ch74",
+    "id": "c601",
+    "kind": "control",
+    "q": 4,
+    "keys": [
+     "u"
+    ]
+   },
+   {
+    "stage": "q64",
+    "runtime": "node22",
+    "pair": "ch69->ch74",
+    "id": "c601",
+    "kind": "control",
+    "q": 15,
+    "keys": [
+     "sxr",
+     "sxH"
+    ]
+   },
+   {
+    "stage": "q64",
+    "runtime": "node26",
+    "pair": "b355->ch69",
+    "id": "c601",
+    "kind": "control",
+    "q": 15,
+    "keys": [
+     "sxr",
+     "sxH"
+    ]
+   },
+   {
+    "stage": "q64",
+    "runtime": "node26",
+    "pair": "b355->ch74",
+    "id": "c601",
+    "kind": "control",
+    "q": 15,
+    "keys": [
+     "sxr"
+    ]
+   },
+   {
+    "stage": "q64",
+    "runtime": "node26",
+    "pair": "ch69->ch74",
+    "id": "c601",
+    "kind": "control",
+    "q": 15,
+    "keys": [
+     "sxr",
+     "sxH"
+    ]
+   },
+   {
+    "stage": "q450",
+    "runtime": "node22",
+    "pair": "b355->ch69",
+    "id": "c601",
+    "kind": "control",
+    "q": 4,
+    "keys": [
+     "u"
+    ]
+   },
+   {
+    "stage": "q450",
+    "runtime": "node22",
+    "pair": "b355->ch74",
+    "id": "c601",
+    "kind": "control",
+    "q": 4,
+    "keys": [
+     "u"
+    ]
+   },
+   {
+    "stage": "q450",
+    "runtime": "node22",
+    "pair": "ch69->ch74",
+    "id": "c601",
+    "kind": "control",
+    "q": 15,
+    "keys": [
+     "sxr",
+     "sxH"
+    ]
+   },
+   {
+    "stage": "q450",
+    "runtime": "node26",
+    "pair": "b355->ch69",
+    "id": "c601",
+    "kind": "control",
+    "q": 15,
+    "keys": [
+     "sxr",
+     "sxH"
+    ]
+   },
+   {
+    "stage": "q450",
+    "runtime": "node26",
+    "pair": "b355->ch74",
+    "id": "c601",
+    "kind": "control",
+    "q": 15,
+    "keys": [
+     "sxr"
+    ]
+   },
+   {
+    "stage": "q450",
+    "runtime": "node26",
+    "pair": "ch69->ch74",
+    "id": "c601",
+    "kind": "control",
+    "q": 15,
+    "keys": [
+     "sxr",
+     "sxH"
+    ]
+   }
+  ]
+ },
+ "revisions": {
+  "b355": {
+   "q64": {
+    "n": 24,
+    "crashed": 0,
+    "errors": 0,
+    "nonfinite": 0,
+    "invalidBounds": 0,
+    "heldFinalCount": 95.8,
+    "heldAnyCount": 24,
+    "heldMax": {
+     "min": 1,
+     "median": 1,
+     "max": 1,
+     "n": 24
+    },
+    "winTotal": 159,
+    "lossTotal": 9,
+    "electionTotal": 168,
+    "filedAny": 11,
+    "declaredTotal": 11,
+    "funnelDeclaredTotal": 11,
+    "reentryAny": 4,
+    "campNonSeatAny": 0,
+    "ladderLegalTotal": 4144,
+    "ladderOpenTotal": 6439,
+    "readyAny": 24,
+    "billsFiled": {
+     "min": 5,
+     "median": 10,
+     "max": 16,
+     "n": 24
+    },
+    "billsEnacted": {
+     "min": 1,
+     "median": 6.5,
+     "max": 14,
+     "n": 24
+    },
+    "billsFiledTotal": 240,
+    "billsEnactedTotal": 178,
+    "prod": {
+     "min": 1.1976,
+     "median": 1.2183,
+     "max": 1.2605,
+     "n": 24
+    },
+    "consR": {
+     "min": 0.779,
+     "median": 0.8638,
+     "max": 0.9514,
+     "n": 24
+    },
+    "u": {
+     "min": 2.4268,
+     "median": 4.721,
+     "max": 7.4447,
+     "n": 24
+    },
+    "inf": {
+     "min": 0.6599,
+     "median": 1.6517,
+     "max": 3.4072,
+     "n": 24
+    },
+    "debt": {
+     "min": 111.3008,
+     "median": 145.4831,
+     "max": 175.3116,
+     "n": 24
+    },
+    "def": {
+     "min": 2.8941,
+     "median": 4.3403,
+     "max": 10.5883,
+     "n": 24
+    },
+    "gdp": {
+     "min": 1491.7248,
+     "median": 3725.0853,
+     "max": 6363.7231,
+     "n": 24
+    },
+    "uTailMean": {
+     "min": 3.6697,
+     "median": 4.7002,
+     "max": 6.0115,
+     "n": 24
+    },
+    "infTailMean": {
+     "min": 1.8052,
+     "median": 2.2783,
+     "max": 2.8085,
+     "n": 24
+    },
+    "repeatRatio": {
+     "min": 0.363,
+     "median": 0.431,
+     "max": 0.474,
+     "n": 24
+    },
+    "storyKinds": {
+     "min": 6,
+     "median": 8.5,
+     "max": 14,
+     "n": 24
+    },
+    "storyActed": {
+     "min": 6,
+     "median": 12,
+     "max": 19,
+     "n": 24
+    },
+    "newsUnique": {
+     "min": 70,
+     "median": 70,
+     "max": 70,
+     "n": 24
+    },
+    "ms": {
+     "min": 5589,
+     "median": 7644.5,
+     "max": 9957,
+     "n": 24
+    },
+    "rssKb": {
+     "min": 200160,
+     "median": 225490,
+     "max": 245196,
+     "n": 24
+    },
+    "heapUsedKb": {
+     "min": 78173,
+     "median": 88204.5,
+     "max": 113113,
+     "n": 24
+    },
+    "saveKb": {
+     "min": 4003,
+     "median": 4196,
+     "max": 4372,
+     "n": 24
+    },
+    "roundTripOk": 24,
+    "roundTripSame": 24
+   },
+   "q160": {
+    "n": 4,
+    "crashed": 0,
+    "errors": 0,
+    "nonfinite": 0,
+    "invalidBounds": 0,
+    "heldFinalCount": 75,
+    "heldAnyCount": 4,
+    "heldMax": {
+     "min": 1,
+     "median": 1,
+     "max": 1,
+     "n": 4
+    },
+    "winTotal": 63,
+    "lossTotal": 1,
+    "electionTotal": 64,
+    "filedAny": 1,
+    "declaredTotal": 1,
+    "funnelDeclaredTotal": 1,
+    "reentryAny": 0,
+    "campNonSeatAny": 0,
+    "ladderLegalTotal": 1809,
+    "ladderOpenTotal": 2705,
+    "readyAny": 4,
+    "billsFiled": {
+     "min": 7,
+     "median": 31.5,
+     "max": 35,
+     "n": 4
+    },
+    "billsEnacted": {
+     "min": 6,
+     "median": 27.5,
+     "max": 33,
+     "n": 4
+    },
+    "billsFiledTotal": 105,
+    "billsEnactedTotal": 94,
+    "prod": {
+     "min": 1.6904,
+     "median": 1.7137,
+     "max": 1.7913,
+     "n": 4
+    },
+    "consR": {
+     "min": 0.7652,
+     "median": 0.8115,
+     "max": 0.8288,
+     "n": 4
+    },
+    "u": {
+     "min": 4.0739,
+     "median": 5.0292,
+     "max": 5.6116,
+     "n": 4
+    },
+    "inf": {
+     "min": 1.2318,
+     "median": 1.948,
+     "max": 2.2269,
+     "n": 4
+    },
+    "debt": {
+     "min": 125.8921,
+     "median": 133.971,
+     "max": 145.3607,
+     "n": 4
+    },
+    "def": {
+     "min": 4.7051,
+     "median": 5.2883,
+     "max": 5.7284,
+     "n": 4
+    },
+    "gdp": {
+     "min": 3959.0119,
+     "median": 12070.9084,
+     "max": 16386.5712,
+     "n": 4
+    },
+    "uTailMean": {
+     "min": 4.1988,
+     "median": 4.4636,
+     "max": 6.0668,
+     "n": 4
+    },
+    "infTailMean": {
+     "min": 2.0181,
+     "median": 2.2584,
+     "max": 2.5031,
+     "n": 4
+    },
+    "repeatRatio": {
+     "min": 0.258,
+     "median": 0.283,
+     "max": 0.31,
+     "n": 4
+    },
+    "storyKinds": {
+     "min": 4,
+     "median": 8,
+     "max": 8,
+     "n": 4
+    },
+    "storyActed": {
+     "min": 3,
+     "median": 9.5,
+     "max": 21,
+     "n": 4
+    },
+    "newsUnique": {
+     "min": 70,
+     "median": 70,
+     "max": 70,
+     "n": 4
+    },
+    "ms": {
+     "min": 14055,
+     "median": 14963,
+     "max": 19070,
+     "n": 4
+    },
+    "rssKb": {
+     "min": 229708,
+     "median": 245654,
+     "max": 256772,
+     "n": 4
+    },
+    "heapUsedKb": {
+     "min": 107295,
+     "median": 123562.5,
+     "max": 153219,
+     "n": 4
+    },
+    "saveKb": {
+     "min": 5564,
+     "median": 5954,
+     "max": 6246,
+     "n": 4
+    },
+    "roundTripOk": 4,
+    "roundTripSame": 4
+   },
+   "q450": {
+    "n": 3,
+    "crashed": 0,
+    "errors": 0,
+    "nonfinite": 0,
+    "invalidBounds": 0,
+    "heldFinalCount": 66.7,
+    "heldAnyCount": 3,
+    "heldMax": {
+     "min": 1,
+     "median": 1,
+     "max": 1,
+     "n": 3
+    },
+    "winTotal": 115,
+    "lossTotal": 2,
+    "electionTotal": 117,
+    "filedAny": 1,
+    "declaredTotal": 1,
+    "funnelDeclaredTotal": 1,
+    "reentryAny": 1,
+    "campNonSeatAny": 0,
+    "ladderLegalTotal": 4410,
+    "ladderOpenTotal": 5674,
+    "readyAny": 3,
+    "billsFiled": {
+     "min": 7,
+     "median": 94,
+     "max": 97,
+     "n": 3
+    },
+    "billsEnacted": {
+     "min": 6,
+     "median": 87,
+     "max": 89,
+     "n": 3
+    },
+    "billsFiledTotal": 198,
+    "billsEnactedTotal": 182,
+    "prod": {
+     "min": 4.7311,
+     "median": 4.7598,
+     "max": 4.7985,
+     "n": 3
+    },
+    "consR": {
+     "min": 0.6219,
+     "median": 0.6736,
+     "max": 0.7854,
+     "n": 3
+    },
+    "u": {
+     "min": 4.7037,
+     "median": 7.4685,
+     "max": 7.9892,
+     "n": 3
+    },
+    "inf": {
+     "min": 2.1283,
+     "median": 2.1415,
+     "max": 2.4539,
+     "n": 3
+    },
+    "debt": {
+     "min": 135.3064,
+     "median": 167.1107,
+     "max": 192.4352,
+     "n": 3
+    },
+    "def": {
+     "min": 6.0092,
+     "median": 6.3076,
+     "max": 10.2225,
+     "n": 3
+    },
+    "gdp": {
+     "min": 64686.7109,
+     "median": 173229.3683,
+     "max": 340173.0358,
+     "n": 3
+    },
+    "uTailMean": {
+     "min": 5.2981,
+     "median": 5.5621,
+     "max": 6.1901,
+     "n": 3
+    },
+    "infTailMean": {
+     "min": 2.2781,
+     "median": 2.4858,
+     "max": 2.5566,
+     "n": 3
+    },
+    "repeatRatio": {
+     "min": 0.163,
+     "median": 0.163,
+     "max": 0.172,
+     "n": 3
+    },
+    "storyKinds": {
+     "min": 5,
+     "median": 6,
+     "max": 7,
+     "n": 3
+    },
+    "storyActed": {
+     "min": 5,
+     "median": 11,
+     "max": 25,
+     "n": 3
+    },
+    "newsUnique": {
+     "min": 70,
+     "median": 70,
+     "max": 70,
+     "n": 3
+    },
+    "ms": {
+     "min": 47004,
+     "median": 56968,
+     "max": 60777,
+     "n": 3
+    },
+    "rssKb": {
+     "min": 310448,
+     "median": 314792,
+     "max": 327292,
+     "n": 3
+    },
+    "heapUsedKb": {
+     "min": 147071,
+     "median": 179618,
+     "max": 182148,
+     "n": 3
+    },
+    "saveKb": {
+     "min": 8918,
+     "median": 11177,
+     "max": 11543,
+     "n": 3
+    },
+    "roundTripOk": 3,
+    "roundTripSame": 3
+   }
+  },
+  "ch69": {
+   "q64": {
+    "n": 24,
+    "crashed": 0,
+    "errors": 0,
+    "nonfinite": 0,
+    "invalidBounds": 0,
+    "heldFinalCount": 91.7,
+    "heldAnyCount": 24,
+    "heldMax": {
+     "min": 1,
+     "median": 1,
+     "max": 1,
+     "n": 24
+    },
+    "winTotal": 153,
+    "lossTotal": 14,
+    "electionTotal": 167,
+    "filedAny": 12,
+    "declaredTotal": 12,
+    "funnelDeclaredTotal": 12,
+    "reentryAny": 7,
+    "campNonSeatAny": 0,
+    "ladderLegalTotal": 4218,
+    "ladderOpenTotal": 6455,
+    "readyAny": 24,
+    "billsFiled": {
+     "min": 2,
+     "median": 10,
+     "max": 15,
+     "n": 24
+    },
+    "billsEnacted": {
+     "min": 0,
+     "median": 6,
+     "max": 12,
+     "n": 24
+    },
+    "billsFiledTotal": 237,
+    "billsEnactedTotal": 166,
+    "prod": {
+     "min": 1.2028,
+     "median": 1.223,
+     "max": 1.2598,
+     "n": 24
+    },
+    "consR": {
+     "min": 0.775,
+     "median": 0.8542,
+     "max": 0.9371,
+     "n": 24
+    },
+    "u": {
+     "min": 3.685,
+     "median": 5.0457,
+     "max": 7.5637,
+     "n": 24
+    },
+    "inf": {
+     "min": 0.6576,
+     "median": 1.6909,
+     "max": 4.4157,
+     "n": 24
+    },
+    "debt": {
+     "min": 120.8276,
+     "median": 141.3907,
+     "max": 170.1496,
+     "n": 24
+    },
+    "def": {
+     "min": 2.8569,
+     "median": 4.7593,
+     "max": 6.7197,
+     "n": 24
+    },
+    "gdp": {
+     "min": 1467.4978,
+     "median": 3733.8008,
+     "max": 6109.4116,
+     "n": 24
+    },
+    "uTailMean": {
+     "min": 3.781,
+     "median": 4.7201,
+     "max": 5.9309,
+     "n": 24
+    },
+    "infTailMean": {
+     "min": 1.7924,
+     "median": 2.2481,
+     "max": 2.7801,
+     "n": 24
+    },
+    "repeatRatio": {
+     "min": 0.377,
+     "median": 0.432,
+     "max": 0.477,
+     "n": 24
+    },
+    "storyKinds": {
+     "min": 7,
+     "median": 9,
+     "max": 12,
+     "n": 24
+    },
+    "storyActed": {
+     "min": 8,
+     "median": 12,
+     "max": 21,
+     "n": 24
+    },
+    "newsUnique": {
+     "min": 70,
+     "median": 70,
+     "max": 70,
+     "n": 24
+    },
+    "ms": {
+     "min": 8822,
+     "median": 12235.5,
+     "max": 14903,
+     "n": 24
+    },
+    "rssKb": {
+     "min": 215892,
+     "median": 237332,
+     "max": 245712,
+     "n": 24
+    },
+    "heapUsedKb": {
+     "min": 71434,
+     "median": 94678.5,
+     "max": 111532,
+     "n": 24
+    },
+    "saveKb": {
+     "min": 3606,
+     "median": 4207.5,
+     "max": 4446,
+     "n": 24
+    },
+    "roundTripOk": 24,
+    "roundTripSame": 24
+   },
+   "q160": {
+    "n": 4,
+    "crashed": 0,
+    "errors": 0,
+    "nonfinite": 0,
+    "invalidBounds": 0,
+    "heldFinalCount": 75,
+    "heldAnyCount": 4,
+    "heldMax": {
+     "min": 1,
+     "median": 1,
+     "max": 1,
+     "n": 4
+    },
+    "winTotal": 60,
+    "lossTotal": 3,
+    "electionTotal": 63,
+    "filedAny": 2,
+    "declaredTotal": 2,
+    "funnelDeclaredTotal": 2,
+    "reentryAny": 1,
+    "campNonSeatAny": 0,
+    "ladderLegalTotal": 1837,
+    "ladderOpenTotal": 2702,
+    "readyAny": 4,
+    "billsFiled": {
+     "min": 4,
+     "median": 29,
+     "max": 31,
+     "n": 4
+    },
+    "billsEnacted": {
+     "min": 2,
+     "median": 26,
+     "max": 28,
+     "n": 4
+    },
+    "billsFiledTotal": 93,
+    "billsEnactedTotal": 82,
+    "prod": {
+     "min": 1.701,
+     "median": 1.7307,
+     "max": 1.7706,
+     "n": 4
+    },
+    "consR": {
+     "min": 0.8156,
+     "median": 0.8387,
+     "max": 0.874,
+     "n": 4
+    },
+    "u": {
+     "min": 2.8625,
+     "median": 3.9204,
+     "max": 5.0339,
+     "n": 4
+    },
+    "inf": {
+     "min": 1.246,
+     "median": 2.007,
+     "max": 2.3271,
+     "n": 4
+    },
+    "debt": {
+     "min": 108.1691,
+     "median": 117.3292,
+     "max": 144.2249,
+     "n": 4
+    },
+    "def": {
+     "min": 1.9453,
+     "median": 3.5759,
+     "max": 5.1211,
+     "n": 4
+    },
+    "gdp": {
+     "min": 4505.1439,
+     "median": 11172.5739,
+     "max": 15963.7113,
+     "n": 4
+    },
+    "uTailMean": {
+     "min": 3.943,
+     "median": 4.6127,
+     "max": 5.0107,
+     "n": 4
+    },
+    "infTailMean": {
+     "min": 1.7774,
+     "median": 1.9547,
+     "max": 2.0484,
+     "n": 4
+    },
+    "repeatRatio": {
+     "min": 0.275,
+     "median": 0.284,
+     "max": 0.305,
+     "n": 4
+    },
+    "storyKinds": {
+     "min": 8,
+     "median": 8.5,
+     "max": 9,
+     "n": 4
+    },
+    "storyActed": {
+     "min": 9,
+     "median": 10.5,
+     "max": 25,
+     "n": 4
+    },
+    "newsUnique": {
+     "min": 70,
+     "median": 70,
+     "max": 70,
+     "n": 4
+    },
+    "ms": {
+     "min": 22337,
+     "median": 30434,
+     "max": 35577,
+     "n": 4
+    },
+    "rssKb": {
+     "min": 248548,
+     "median": 258580,
+     "max": 299980,
+     "n": 4
+    },
+    "heapUsedKb": {
+     "min": 110300,
+     "median": 116839.5,
+     "max": 189884,
+     "n": 4
+    },
+    "saveKb": {
+     "min": 5699,
+     "median": 6069.5,
+     "max": 6305,
+     "n": 4
+    },
+    "roundTripOk": 4,
+    "roundTripSame": 4
+   },
+   "q450": {
+    "n": 3,
+    "crashed": 0,
+    "errors": 0,
+    "nonfinite": 0,
+    "invalidBounds": 0,
+    "heldFinalCount": 66.7,
+    "heldAnyCount": 3,
+    "heldMax": {
+     "min": 1,
+     "median": 1,
+     "max": 1,
+     "n": 3
+    },
+    "winTotal": 113,
+    "lossTotal": 3,
+    "electionTotal": 116,
+    "filedAny": 1,
+    "declaredTotal": 1,
+    "funnelDeclaredTotal": 1,
+    "reentryAny": 1,
+    "campNonSeatAny": 0,
+    "ladderLegalTotal": 4414,
+    "ladderOpenTotal": 5673,
+    "readyAny": 3,
+    "billsFiled": {
+     "min": 4,
+     "median": 88,
+     "max": 97,
+     "n": 3
+    },
+    "billsEnacted": {
+     "min": 2,
+     "median": 79,
+     "max": 91,
+     "n": 3
+    },
+    "billsFiledTotal": 189,
+    "billsEnactedTotal": 172,
+    "prod": {
+     "min": 4.9195,
+     "median": 5.0384,
+     "max": 5.1266,
+     "n": 3
+    },
+    "consR": {
+     "min": 0.6744,
+     "median": 0.7001,
+     "max": 0.7069,
+     "n": 3
+    },
+    "u": {
+     "min": 4.4776,
+     "median": 5.813,
+     "max": 6.1391,
+     "n": 3
+    },
+    "inf": {
+     "min": 1.774,
+     "median": 2.0439,
+     "max": 2.582,
+     "n": 3
+    },
+    "debt": {
+     "min": 155.1153,
+     "median": 173.0412,
+     "max": 181.8777,
+     "n": 3
+    },
+    "def": {
+     "min": 3.4867,
+     "median": 5.3372,
+     "max": 5.7656,
+     "n": 3
+    },
+    "gdp": {
+     "min": 96282.611,
+     "median": 139339.0282,
+     "max": 300908.4981,
+     "n": 3
+    },
+    "uTailMean": {
+     "min": 5.9756,
+     "median": 6.4328,
+     "max": 6.5888,
+     "n": 3
+    },
+    "infTailMean": {
+     "min": 1.8217,
+     "median": 2.0055,
+     "max": 2.0937,
+     "n": 3
+    },
+    "repeatRatio": {
+     "min": 0.158,
+     "median": 0.166,
+     "max": 0.175,
+     "n": 3
+    },
+    "storyKinds": {
+     "min": 7,
+     "median": 8,
+     "max": 9,
+     "n": 3
+    },
+    "storyActed": {
+     "min": 6,
+     "median": 11,
+     "max": 22,
+     "n": 3
+    },
+    "newsUnique": {
+     "min": 69,
+     "median": 70,
+     "max": 70,
+     "n": 3
+    },
+    "ms": {
+     "min": 77364,
+     "median": 97903,
+     "max": 124590,
+     "n": 3
+    },
+    "rssKb": {
+     "min": 299328,
+     "median": 410452,
+     "max": 413908,
+     "n": 3
+    },
+    "heapUsedKb": {
+     "min": 151619,
+     "median": 197678,
+     "max": 232704,
+     "n": 3
+    },
+    "saveKb": {
+     "min": 9267,
+     "median": 10961,
+     "max": 12011,
+     "n": 3
+    },
+    "roundTripOk": 3,
+    "roundTripSame": 3
+   }
+  },
+  "ch74": {
+   "q64": {
+    "n": 24,
+    "crashed": 0,
+    "errors": 0,
+    "nonfinite": 0,
+    "invalidBounds": 0,
+    "heldFinalCount": 100,
+    "heldAnyCount": 24,
+    "heldMax": {
+     "min": 1,
+     "median": 1,
+     "max": 1,
+     "n": 24
+    },
+    "winTotal": 154,
+    "lossTotal": 9,
+    "electionTotal": 163,
+    "filedAny": 10,
+    "declaredTotal": 10,
+    "funnelDeclaredTotal": 10,
+    "reentryAny": 4,
+    "campNonSeatAny": 0,
+    "ladderLegalTotal": 4242,
+    "ladderOpenTotal": 6497,
+    "readyAny": 24,
+    "billsFiled": {
+     "min": 2,
+     "median": 10,
+     "max": 16,
+     "n": 24
+    },
+    "billsEnacted": {
+     "min": 0,
+     "median": 6.5,
+     "max": 14,
+     "n": 24
+    },
+    "billsFiledTotal": 235,
+    "billsEnactedTotal": 174,
+    "prod": {
+     "min": 1.1971,
+     "median": 1.2235,
+     "max": 1.2576,
+     "n": 24
+    },
+    "consR": {
+     "min": 0.764,
+     "median": 0.8549,
+     "max": 0.9235,
+     "n": 24
+    },
+    "u": {
+     "min": 2.7257,
+     "median": 5.3248,
+     "max": 8.0038,
+     "n": 24
+    },
+    "inf": {
+     "min": 0.5052,
+     "median": 1.6006,
+     "max": 3.4361,
+     "n": 24
+    },
+    "debt": {
+     "min": 119.8531,
+     "median": 141.9707,
+     "max": 186.6971,
+     "n": 24
+    },
+    "def": {
+     "min": 2.5872,
+     "median": 4.9049,
+     "max": 6.7767,
+     "n": 24
+    },
+    "gdp": {
+     "min": 1484.6131,
+     "median": 3640.8167,
+     "max": 6303.3638,
+     "n": 24
+    },
+    "uTailMean": {
+     "min": 3.8603,
+     "median": 4.9064,
+     "max": 6.1459,
+     "n": 24
+    },
+    "infTailMean": {
+     "min": 1.7751,
+     "median": 2.1983,
+     "max": 2.871,
+     "n": 24
+    },
+    "repeatRatio": {
+     "min": 0.355,
+     "median": 0.4265,
+     "max": 0.492,
+     "n": 24
+    },
+    "storyKinds": {
+     "min": 5,
+     "median": 10,
+     "max": 15,
+     "n": 24
+    },
+    "storyActed": {
+     "min": 7,
+     "median": 11,
+     "max": 19,
+     "n": 24
+    },
+    "newsUnique": {
+     "min": 70,
+     "median": 70,
+     "max": 70,
+     "n": 24
+    },
+    "ms": {
+     "min": 8470,
+     "median": 12300.5,
+     "max": 14594,
+     "n": 24
+    },
+    "rssKb": {
+     "min": 219200,
+     "median": 231446,
+     "max": 241760,
+     "n": 24
+    },
+    "heapUsedKb": {
+     "min": 59997,
+     "median": 87805,
+     "max": 113559,
+     "n": 24
+    },
+    "saveKb": {
+     "min": 4022,
+     "median": 4182.5,
+     "max": 4403,
+     "n": 24
+    },
+    "roundTripOk": 24,
+    "roundTripSame": 24
+   },
+   "q160": {
+    "n": 4,
+    "crashed": 0,
+    "errors": 0,
+    "nonfinite": 0,
+    "invalidBounds": 0,
+    "heldFinalCount": 100,
+    "heldAnyCount": 4,
+    "heldMax": {
+     "min": 1,
+     "median": 1,
+     "max": 1,
+     "n": 4
+    },
+    "winTotal": 69,
+    "lossTotal": 3,
+    "electionTotal": 72,
+    "filedAny": 1,
+    "declaredTotal": 1,
+    "funnelDeclaredTotal": 1,
+    "reentryAny": 1,
+    "campNonSeatAny": 0,
+    "ladderLegalTotal": 1784,
+    "ladderOpenTotal": 2698,
+    "readyAny": 4,
+    "billsFiled": {
+     "min": 15,
+     "median": 29.5,
+     "max": 35,
+     "n": 4
+    },
+    "billsEnacted": {
+     "min": 10,
+     "median": 26,
+     "max": 33,
+     "n": 4
+    },
+    "billsFiledTotal": 109,
+    "billsEnactedTotal": 95,
+    "prod": {
+     "min": 1.6887,
+     "median": 1.7242,
+     "max": 1.7817,
+     "n": 4
+    },
+    "consR": {
+     "min": 0.7814,
+     "median": 0.8457,
+     "max": 0.8777,
+     "n": 4
+    },
+    "u": {
+     "min": 3.4773,
+     "median": 3.8494,
+     "max": 5.5462,
+     "n": 4
+    },
+    "inf": {
+     "min": 1.6291,
+     "median": 1.9319,
+     "max": 2.6913,
+     "n": 4
+    },
+    "debt": {
+     "min": 111.5281,
+     "median": 116.5187,
+     "max": 121.5032,
+     "n": 4
+    },
+    "def": {
+     "min": 2.7954,
+     "median": 3.3881,
+     "max": 4.5102,
+     "n": 4
+    },
+    "gdp": {
+     "min": 4023.4858,
+     "median": 11579.8113,
+     "max": 15534.4307,
+     "n": 4
+    },
+    "uTailMean": {
+     "min": 4.066,
+     "median": 4.5571,
+     "max": 5.4772,
+     "n": 4
+    },
+    "infTailMean": {
+     "min": 1.7867,
+     "median": 1.8676,
+     "max": 2.2427,
+     "n": 4
+    },
+    "repeatRatio": {
+     "min": 0.259,
+     "median": 0.282,
+     "max": 0.312,
+     "n": 4
+    },
+    "storyKinds": {
+     "min": 6,
+     "median": 7.5,
+     "max": 12,
+     "n": 4
+    },
+    "storyActed": {
+     "min": 5,
+     "median": 7.5,
+     "max": 13,
+     "n": 4
+    },
+    "newsUnique": {
+     "min": 70,
+     "median": 70,
+     "max": 70,
+     "n": 4
+    },
+    "ms": {
+     "min": 25214,
+     "median": 29296.5,
+     "max": 31623,
+     "n": 4
+    },
+    "rssKb": {
+     "min": 258776,
+     "median": 270726,
+     "max": 300184,
+     "n": 4
+    },
+    "heapUsedKb": {
+     "min": 110435,
+     "median": 138346.5,
+     "max": 208254,
+     "n": 4
+    },
+    "saveKb": {
+     "min": 5812,
+     "median": 5902,
+     "max": 6439,
+     "n": 4
+    },
+    "roundTripOk": 4,
+    "roundTripSame": 4
+   },
+   "q450": {
+    "n": 3,
+    "crashed": 0,
+    "errors": 0,
+    "nonfinite": 0,
+    "invalidBounds": 0,
+    "heldFinalCount": 66.7,
+    "heldAnyCount": 3,
+    "heldMax": {
+     "min": 1,
+     "median": 1,
+     "max": 1,
+     "n": 3
+    },
+    "winTotal": 122,
+    "lossTotal": 5,
+    "electionTotal": 127,
+    "filedAny": 1,
+    "declaredTotal": 1,
+    "funnelDeclaredTotal": 1,
+    "reentryAny": 2,
+    "campNonSeatAny": 0,
+    "ladderLegalTotal": 4372,
+    "ladderOpenTotal": 5669,
+    "readyAny": 3,
+    "billsFiled": {
+     "min": 17,
+     "median": 88,
+     "max": 94,
+     "n": 3
+    },
+    "billsEnacted": {
+     "min": 12,
+     "median": 83,
+     "max": 90,
+     "n": 3
+    },
+    "billsFiledTotal": 199,
+    "billsEnactedTotal": 185,
+    "prod": {
+     "min": 4.8645,
+     "median": 4.9538,
+     "max": 5.4699,
+     "n": 3
+    },
+    "consR": {
+     "min": 0.6192,
+     "median": 0.7432,
+     "max": 0.7539,
+     "n": 3
+    },
+    "u": {
+     "min": 4.4128,
+     "median": 6.3711,
+     "max": 7.2761,
+     "n": 3
+    },
+    "inf": {
+     "min": 1.9715,
+     "median": 2.3522,
+     "max": 2.5205,
+     "n": 3
+    },
+    "debt": {
+     "min": 150.7904,
+     "median": 167.7102,
+     "max": 184.0554,
+     "n": 3
+    },
+    "def": {
+     "min": 6.8423,
+     "median": 8.1269,
+     "max": 9.1472,
+     "n": 3
+    },
+    "gdp": {
+     "min": 74687.4935,
+     "median": 231274.6675,
+     "max": 312022.28,
+     "n": 3
+    },
+    "uTailMean": {
+     "min": 4.893,
+     "median": 5.7366,
+     "max": 6.3718,
+     "n": 3
+    },
+    "infTailMean": {
+     "min": 2.3331,
+     "median": 2.4952,
+     "max": 2.8354,
+     "n": 3
+    },
+    "repeatRatio": {
+     "min": 0.162,
+     "median": 0.174,
+     "max": 0.188,
+     "n": 3
+    },
+    "storyKinds": {
+     "min": 5,
+     "median": 7,
+     "max": 8,
+     "n": 3
+    },
+    "storyActed": {
+     "min": 5,
+     "median": 7,
+     "max": 21,
+     "n": 3
+    },
+    "newsUnique": {
+     "min": 66,
+     "median": 70,
+     "max": 70,
+     "n": 3
+    },
+    "ms": {
+     "min": 82078,
+     "median": 91555,
+     "max": 123123,
+     "n": 3
+    },
+    "rssKb": {
+     "min": 327116,
+     "median": 344312,
+     "max": 349648,
+     "n": 3
+    },
+    "heapUsedKb": {
+     "min": 172616,
+     "median": 184231,
+     "max": 209618,
+     "n": 3
+    },
+    "saveKb": {
+     "min": 9019,
+     "median": 10716,
+     "max": 11548,
+     "n": 3
+    },
+    "roundTripOk": 3,
+    "roundTripSame": 3
+   }
+  }
+ },
+ "drift": {}
+}

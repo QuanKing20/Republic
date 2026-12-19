@@ -62,7 +62,7 @@ function validate(panel) {
   return {
     fresh: fresh.length, seeds: fresh.length, states: [...new Set(fresh.map(r => r.st))].sort(),
     parties: [...new Set(fresh.map(r => r.pt))].sort(), routes: [...new Set(fresh.map(r => r.route))].sort(),
-    controls: controls.length, stages: Object.keys(panel.stages),
+    controls: controls(panel).length, stages: Object.keys(panel.stages),
   };
 }
 

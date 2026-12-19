@@ -1,0 +1,16 @@
+✔ CH78 frozen seed panel is complete, balanced, pre-registered and unchanged (2.1929ms)
+✔ CH78 staged matrix is fixed before execution with separate controls (0.5861ms)
+✔ CH78 panel validation rejects seed shopping, overlap and imbalance (1.5059ms)
+✔ CH78 snapshot diff finds first differing quarter and exact variables (0.2354ms)
+✔ CH78 summary distributions keep full denominators and medians/ranges (0.8587ms)
+✔ CH78 raw q64 receipts cover the full frozen matrix with exact panel SHA (29.1964ms)
+✔ CH78 raw q160 receipts cover the full frozen matrix with exact panel SHA (9.0569ms)
+✔ CH78 raw q450 receipts cover the full frozen matrix with exact panel SHA (26.6696ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 147.829
