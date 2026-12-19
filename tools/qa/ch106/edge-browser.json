@@ -1,0 +1,181 @@
+{
+  "synthetic": true,
+  "rows": [
+    {
+      "fixture": {
+        "name": "empty",
+        "f": [],
+        "you": 0,
+        "opp": 0,
+        "und": 100,
+        "accounting": 1
+      },
+      "snap": {
+        "field": [
+          "Undecided"
+        ],
+        "values": [
+          "100%"
+        ],
+        "balance": "Recorded sample total\n100%",
+        "rating": false,
+        "text": "PUBLISHED POLL · FOX RUN\nLegislative seat · 2028 · Hypothetical matchup\nUndecided\n100%\n\nMidlands Institute · Q1 2027 · n=400 · ±4.9 pts\n\nRecorded sample total\n100%\n\nYou are not listed in this field.",
+        "chart": "Your ballot share\n\nTwo published readings are needed for a trend. Only polls of this matchup count.",
+        "r": null
+      },
+      "pass": true
+    },
+    {
+      "fixture": {
+        "name": "no player",
+        "f": [
+          [
+            "A",
+            "D",
+            39
+          ],
+          [
+            "B",
+            "R",
+            41
+          ]
+        ],
+        "you": 0,
+        "opp": 41,
+        "und": 20,
+        "accounting": 1
+      },
+      "snap": {
+        "field": [
+          "AD",
+          "BR",
+          "Undecided"
+        ],
+        "values": [
+          "39%",
+          "41%",
+          "20%"
+        ],
+        "balance": "Recorded sample total\n100%",
+        "rating": false,
+        "text": "PUBLISHED POLL · FOX RUN\nLegislative seat · 2028 · Hypothetical matchup\nAD\n39%\nBR\n41%\nUndecided\n20%\n\nMidlands Institute · Q1 2027 · n=400 · ±4.9 pts\n\nRecorded sample total\n100%\n\nYou are not listed in this field.",
+        "chart": "Your ballot share\n\nTwo published readings are needed for a trend. Only polls of this matchup count.",
+        "r": null
+      },
+      "pass": true
+    },
+    {
+      "fixture": {
+        "name": "sole player",
+        "f": [
+          [
+            "Dana Whitfield",
+            "D",
+            68,
+            1
+          ]
+        ],
+        "you": 68,
+        "opp": 0,
+        "und": 32,
+        "accounting": 1
+      },
+      "snap": {
+        "field": [
+          "Dana WhitfieldD · You",
+          "Undecided"
+        ],
+        "values": [
+          "68%",
+          "32%"
+        ],
+        "balance": "Recorded sample total\n100%",
+        "rating": false,
+        "text": "PUBLISHED POLL · FOX RUN\nLegislative seat · 2028 · Hypothetical matchup\nDana WhitfieldD · You\n68%\nUndecided\n32%\n\nMidlands Institute · Q1 2027 · n=400 · ±4.9 pts\n\nRecorded sample total\n100%\n\nOnly one candidate is listed in this field.",
+        "chart": "Your ballot share\n\nQ1 2027 · 68%. Two published readings are needed for a trend. Only polls of this matchup count.",
+        "r": null
+      },
+      "pass": true
+    },
+    {
+      "fixture": {
+        "name": "legacy sole incomplete",
+        "f": [
+          [
+            "Dana Whitfield",
+            "D",
+            66,
+            1
+          ]
+        ],
+        "you": 66,
+        "opp": 1,
+        "und": 33
+      },
+      "snap": {
+        "field": [
+          "Dana WhitfieldD · You",
+          "Undecided"
+        ],
+        "values": [
+          "66%",
+          "33%"
+        ],
+        "balance": "Legacy record · original values retained\n99%",
+        "rating": false,
+        "text": "PUBLISHED POLL · FOX RUN\nLegislative seat · 2028 · Hypothetical matchup\nDana WhitfieldD · You\n66%\nUndecided\n33%\n\nMidlands Institute · Q1 2027 · n=400 · ±4.9 pts\n\nLegacy record · original values retained\n99%\n\nOnly one candidate is listed in this field.",
+        "chart": "Your ballot share\n\nTwo published readings are needed for a trend. Only polls of this matchup count.",
+        "r": null
+      },
+      "pass": true
+    },
+    {
+      "fixture": {
+        "name": "two candidates",
+        "f": [
+          [
+            "Dana Whitfield",
+            "D",
+            51,
+            1
+          ],
+          [
+            "B",
+            "R",
+            30
+          ]
+        ],
+        "you": 51,
+        "opp": 30,
+        "und": 19,
+        "accounting": 1
+      },
+      "snap": {
+        "field": [
+          "Dana WhitfieldD · You",
+          "BR",
+          "Undecided"
+        ],
+        "values": [
+          "51%",
+          "30%",
+          "19%"
+        ],
+        "balance": "Recorded sample total\n100%",
+        "rating": true,
+        "text": "PUBLISHED POLL · FOX RUN\nLegislative seat · 2028 · Hypothetical matchup\nDana WhitfieldD · You\n51%\nBR\n30%\nUndecided\n19%\n\nMidlands Institute · Q1 2027 · n=400 · ±4.9 pts\n\nRecorded sample total\n100%\nSafe you\nLast 1 · 51.0% vs 30.0%",
+        "chart": "Your ballot share\n\nQ1 2027 · 51%. Two published readings are needed for a trend. Only polls of this matchup count.",
+        "r": {
+          "m": 25.925925925925924,
+          "a": 25.925925925925924,
+          "lab": "Safe you",
+          "w": "Safe",
+          "who": "you"
+        }
+      },
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "pass": true
+}
