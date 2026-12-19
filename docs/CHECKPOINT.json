@@ -437,6 +437,15 @@
       "remote": "6621de17f3114244534e206c78368585f41cd0ee",
       "note": "CH74: reports, receipts, logs; hosted regression 4/4 green on code head; shell zoom fix committed",
       "dirty": []
+    },
+    {
+      "at": "2026-12-19T14:40:38.161Z",
+      "branch": "freebuff/ch74-regression-closure-1219",
+      "head": "d2eb6383a99f138bfa300b7ca7746b923217b529",
+      "owner": "fb2-ch74-regression-closure-1219",
+      "remote": "8ba6d61d7b0e20d97ca915e1baef142dc5306e30",
+      "note": "CH74: pinned lg-paper.css restored; zoom override in lg-floor.css; pin 24/24 + zoom 4/4 local; docs updated",
+      "dirty": []
     }
   ]
 }
