@@ -11,7 +11,7 @@ const snapExpr = `(()=>{const st=G.S[G.home],ec=st.ec||{};
 const hh=(arr,f)=>{let h=2166136261;for(const x of arr||[]){const s=String(typeof f==="function"?f(x):x);for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}}return h>>>0};
 const held=["SH","SS","USH","USS"].filter(ch=>members(ch).some(m=>m.P)).length+(G.gov&&G.gov.P?1:0)+(G.prs&&G.prs.P?1:0);
 return [G.n.q, R, G.sx&&G.sx.r!=null?G.sx.r:null, ec.prod, ec.consR, ec.cons, ec.cpi, G.n.u, G.n.inf,
- ec.gdp!=null?ec.gdp:G.F.gdp, G.F.dpt, G.F.def, G.F.rev, G.F.out, G.n.gap, G.n.r, G.n.pr,
+ ec.gdp!=null?ec.gdp:G.F.gdp, G.F.dpt, G.F.def, G.F.rev&&G.F.rev.tot!=null?G.F.rev.tot:0, G.F.out&&G.F.out.tot!=null?G.F.out.tot:0, G.n.gap, G.n.r, G.n.pr,
  G.off, held, G.cash, G.bills.length, G.done.length, (G.news||[]).length, hh(G.news,x=>x.h+"|"+x.b),
  (G.sx&&G.sx.st||[]).length, hh(G.sx&&G.sx.st||[],x=>x.k+"|"+(x.t||"")+"|"+(x.acted||0)),
  (G.me&&G.me.won||0), (G.me&&G.me.lost||0), (G.en&&G.en.yr?1:0), G.camp&&!G.camp.dead?G.camp.k:null];})()`;

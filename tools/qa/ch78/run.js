@@ -25,9 +25,11 @@ function ensureRev(key, sha) {
   const dir = path.join(cacheDir, key);
   if (fs.existsSync(path.join(dir, "tests", "harness.js"))) return dir;
   fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
-  const tar = path.join(cacheDir, key + ".tar");
-  cp.execFileSync("git", ["-C", ROOT, "archive", "--format=tar", "--output=" + tar, sha, "src", "tools", "tests/harness.js"], { timeout: 120000 });
-  cp.execFileSync("tar", ["-xf", tar, "-C", dir], { timeout: 120000 });
+  const tar = path.join(cacheDir, key + ".tar"), posix = p => p.replace(/\\/g, "/");
+  cp.execFileSync("git", ["-C", ROOT, "archive", "--format=tar", "--output=" + posix(tar), sha, "src", "tools", "tests/harness.js"], { timeout: 120000 });
+  const tarCandidates = [process.env.CH78_TAR, "C:/Users/dquan/AppData/Local/Programs/@codebufffreebuff-desktop/resources/git/usr/bin/tar.exe", "C:/Program Files/Git/usr/bin/tar.exe"].filter(Boolean);
+  const tarBin = (process.platform === "win32" ? tarCandidates.find(p => fs.existsSync(p)) : null) || "tar";
+  cp.execFileSync(tarBin, ["--force-local", "-xf", posix(tar), "-C", posix(dir)], { timeout: 120000 });
   fs.rmSync(tar, { force: true });
   if (!fs.existsSync(path.join(dir, "tests", "harness.js"))) throw Error("revision extraction failed: " + key);
   return dir;
@@ -67,12 +69,20 @@ function runOne(task) {
   for (const stage of stages) {
     const jobs = jobsFor(panel, stage), tasks = [];
     for (const job of jobs) for (const rev of Object.keys(panel.revisions)) for (const runtime of Object.keys(runtimes)) tasks.push({ stage, job, rev, runtime });
+    const keyOf = t => `${t.rev}|${t.runtime}|${t.job.id}`;
     const filtered = arg.filter ? tasks.filter(t => t.job.id === arg.filter || t.rev === arg.filter || t.runtime === arg.filter) : tasks;
-    const W = Math.max(1, +(arg.workers || 4)), rows = new Array(filtered.length); let next = 0, done = 0;
+    const W = Math.max(1, +(arg.workers || 4)), rows = new Array(filtered.length);
     const partial = path.join(outDir, stage + "-runs.partial.json");
+    const cached = new Map();
+    if (!arg.fresh && fs.existsSync(partial)) { try { const d = JSON.parse(fs.readFileSync(partial, "utf8")); if (d.panelSha256 === panelSha && d.stage === stage) for (const r of d.rows || []) if (r && r.job) cached.set(keyOf(r), r); } catch (e) {} }
+    const queue = []; let done = 0;
+    for (let i = 0; i < filtered.length; i++) { const k = keyOf(filtered[i]); if (cached.has(k)) { rows[i] = cached.get(k); done++; } else queue.push(i); }
+    if (cached.size) console.log(`resume ${stage}: ${done} cached, ${queue.length} to run`);
     const writePartial = () => { fs.writeFileSync(partial, JSON.stringify({ schema: "republic-ch78-stage/1", stage, panelSha256: panelSha, panelSummary: summary, revisions: panel.revisions, runtimes, jobs, partial: true, completed: rows.filter(Boolean).length, total: filtered.length, rows: rows.filter(Boolean) }, null, 0)); };
-    const worker = async () => { while (true) { const i = next++; if (i >= filtered.length) return; rows[i] = await runOne(filtered[i]); done++; writePartial(); process.stderr.write(`\r${stage} ${done}/${filtered.length} `); } };
-    await Promise.all(Array.from({ length: Math.min(W, filtered.length) }, worker));
+    let next = 0;
+    const worker = async () => { while (true) { const qi = next++; if (qi >= queue.length) return; const i = queue[qi]; rows[i] = await runOne(filtered[i]); done++; writePartial(); process.stderr.write(`\r${stage} ${done}/${filtered.length} `); } };
+    await Promise.all(Array.from({ length: Math.min(W, queue.length) }, worker));
+    if (!queue.length) console.log(`resume ${stage}: all ${done} cached`);
     process.stderr.write("\n");
     const full = { schema: "republic-ch78-stage/1", stage, panelSha256: panelSha, panelSummary: summary, generatedAt: new Date().toISOString(), revisions: panel.revisions, runtimes, jobs, rows };
     fs.writeFileSync(path.join(outDir, stage + "-runs.json"), JSON.stringify(full, null, 1));
