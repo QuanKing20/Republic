@@ -1,0 +1,188 @@
+[
+  {
+    "name": "actual panel: complete but blocking candidates",
+    "pass": true,
+    "result": true,
+    "clear": false,
+    "errors": []
+  },
+  {
+    "name": "synthetic clear predicate control ONLY",
+    "pass": true,
+    "result": true,
+    "clear": true,
+    "errors": []
+  },
+  {
+    "name": "empty panel",
+    "pass": true,
+    "result": false,
+    "clear": false,
+    "errors": [
+      "incomplete route panel"
+    ]
+  },
+  {
+    "name": "missing route",
+    "pass": true,
+    "result": false,
+    "clear": false,
+    "errors": [
+      "incomplete route panel"
+    ]
+  },
+  {
+    "name": "duplicate route",
+    "pass": true,
+    "result": false,
+    "clear": false,
+    "errors": [
+      "duplicate/unknown route"
+    ]
+  },
+  {
+    "name": "wrong route",
+    "pass": true,
+    "result": false,
+    "clear": false,
+    "errors": [
+      "wrong rendered route/quarter"
+    ]
+  },
+  {
+    "name": "wrong quarter",
+    "pass": true,
+    "result": false,
+    "clear": false,
+    "errors": [
+      "wrong rendered route/quarter"
+    ]
+  },
+  {
+    "name": "wrong screenshot hash",
+    "pass": true,
+    "result": false,
+    "clear": false,
+    "errors": [
+      "screenshot hash mismatch"
+    ]
+  },
+  {
+    "name": "wrong screenshot path",
+    "pass": true,
+    "result": false,
+    "clear": false,
+    "errors": [
+      "wrong screenshot path"
+    ]
+  },
+  {
+    "name": "wrong entry",
+    "pass": true,
+    "result": false,
+    "clear": false,
+    "errors": [
+      "entry hash mismatch"
+    ]
+  },
+  {
+    "name": "missing action",
+    "pass": true,
+    "result": false,
+    "clear": false,
+    "errors": [
+      "missing quarter action proof"
+    ]
+  },
+  {
+    "name": "runtime error",
+    "pass": true,
+    "result": false,
+    "clear": false,
+    "errors": [
+      "missing/nonempty runtime error list"
+    ]
+  },
+  {
+    "name": "missing metric",
+    "pass": true,
+    "result": false,
+    "clear": false,
+    "errors": [
+      "invalid metric tiny"
+    ]
+  },
+  {
+    "name": "missing record",
+    "pass": true,
+    "result": false,
+    "clear": false,
+    "errors": [
+      "missing findings inventory"
+    ]
+  },
+  {
+    "name": "zero roster",
+    "pass": true,
+    "result": false,
+    "clear": false,
+    "errors": [
+      "wrong fixture roster count"
+    ]
+  },
+  {
+    "name": "painted exceeds roster",
+    "pass": true,
+    "result": false,
+    "clear": false,
+    "errors": [
+      "painted count exceeds roster"
+    ]
+  },
+  {
+    "name": "NaN overflow",
+    "pass": true,
+    "result": false,
+    "clear": false,
+    "errors": [
+      "invalid metric mainOverflow"
+    ]
+  },
+  {
+    "name": "negative overflow",
+    "pass": true,
+    "result": false,
+    "clear": false,
+    "errors": [
+      "invalid metric docOverflow"
+    ]
+  },
+  {
+    "name": "excessive SR examples",
+    "pass": true,
+    "result": false,
+    "clear": false,
+    "errors": [
+      "example count exceeds metric clipped"
+    ]
+  },
+  {
+    "name": "fabricated empty panel plus matching receipt",
+    "pass": true,
+    "errors": [
+      "panel digest not approved"
+    ]
+  },
+  {
+    "name": "reject JSON {\"x\":1,\"x\":2}",
+    "pass": true
+  },
+  {
+    "name": "reject JSON {\"x\":NaN}",
+    "pass": true
+  },
+  {
+    "name": "reject JSON {\"x\":Infinity}",
+    "pass": true
+  }
+]
