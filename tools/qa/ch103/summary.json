@@ -1,0 +1,97 @@
+{
+  "archive": {
+    "base_archive_sha256": "07b510b3917944d7958f41faba60e0e1b19d5384abae9e5e0d454bb6aa60fe5d",
+    "changed": [
+      "Game/index.html",
+      "Game/src/menu.js",
+      "Game/src/scenes.js",
+      "Game/src/ui.js",
+      "LAUNCH.html"
+    ],
+    "preserved": 879,
+    "added": [
+      "Game/src/ch103-nation.css"
+    ],
+    "modes": 45,
+    "historical_manifests": "preserved; CH103 supersedes changed checksums",
+    "sha256": "d7d56463e2fdfcdee4490d23739e0bf54eebcc690634b5d22d090211957c5adf",
+    "size": 19290469
+  },
+  "atlas": {
+    "cases": 120,
+    "errors": 0,
+    "painted": 784,
+    "roster": 784,
+    "named": 2422,
+    "visible": 2422,
+    "gate": {
+      "complete_machine_evidence": true,
+      "machine_visual_clear": true,
+      "human_review_required": true,
+      "release_accepted": false,
+      "errors": [],
+      "findings": []
+    },
+    "differing_other_screens": [
+      {
+        "shot": "1920-q0-Office.png",
+        "pixels": 17
+      },
+      {
+        "shot": "2560-q0-Office.png",
+        "pixels": 40
+      }
+    ],
+    "identical_non_state_cases": 110
+  },
+  "interaction": {
+    "pass": true,
+    "cases": [
+      {
+        "width": 1280,
+        "state_parity": true,
+        "disabled_parity": true,
+        "keyboard_focus_fixed": true,
+        "state_sync": true,
+        "all_7_metrics": true,
+        "18_delta_values_correct": true,
+        "overflow": 0
+      },
+      {
+        "width": 1440,
+        "state_parity": true,
+        "disabled_parity": true,
+        "keyboard_focus_fixed": true,
+        "state_sync": true,
+        "all_7_metrics": true,
+        "18_delta_values_correct": true,
+        "overflow": 0
+      },
+      {
+        "width": 1920,
+        "state_parity": true,
+        "disabled_parity": true,
+        "keyboard_focus_fixed": true,
+        "state_sync": true,
+        "all_7_metrics": true,
+        "18_delta_values_correct": true,
+        "overflow": 0
+      },
+      {
+        "width": 2560,
+        "state_parity": true,
+        "disabled_parity": true,
+        "keyboard_focus_fixed": true,
+        "state_sync": true,
+        "all_7_metrics": true,
+        "18_delta_values_correct": true,
+        "overflow": 0
+      }
+    ],
+    "screenshots": 24,
+    "delta_checks": 72,
+    "metric_checks": 28
+  },
+  "gate_tests": 21,
+  "interaction_tests": 10
+}
