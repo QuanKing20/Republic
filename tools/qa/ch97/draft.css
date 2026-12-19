@@ -1,0 +1,53 @@
+/* CH97 opt-in: keep existing bill action controls visible at the start of the editor. */
+html[data-ch97] main.view[data-screen="Draft"] .draft-editor {
+  padding-top: 16px;
+}
+html[data-ch97] main.view[data-screen="Draft"] .draft-actions {
+  display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px;
+  padding:10px 12px; margin:8px 0 0;
+  background:#182630; border:1px solid #526674; border-radius:5px;
+}
+html[data-ch97] main.view[data-screen="Draft"] .draft-actions > button {
+  min-height:36px; font-size:13px; margin:0;
+}
+html[data-ch97] main.view[data-screen="Draft"] .draft-actions > button[onclick="an()"] {
+  background:#8ad6bb; color:#10291f; border-color:#8ad6bb; font-weight:700;
+}
+html[data-ch97] main.view[data-screen="Draft"] .draft-actions > select {
+  min-height:36px; max-width:100%;
+}
+html[data-ch97] main.view[data-screen="Draft"] .draft-editor > #dst {
+  margin:8px 0 14px; font-size:13px;
+}
+@media (max-height: 950px) and (min-width: 1100px) {
+  html[data-ch97] main.view[data-screen="Draft"] > header.scene {
+    min-height:92px; padding:14px 20px; margin-bottom:12px;
+  }
+  html[data-ch97] main.view[data-screen="Draft"] .draft-editor #tx {
+    height:clamp(150px,25vh,240px); min-height:150px;
+  }
+  html[data-ch97] main.view[data-screen="Draft"] .draft-editor .dfl {
+    margin-top:12px;
+  }
+}
+/* The first implementation exposed controls but wasted editing space on narrow-height desktops. */
+@media (max-height: 950px) and (min-width: 1100px) {
+  html[data-ch97] main.view[data-screen="Draft"] > header.scene {
+    min-height:92px!important; padding:0!important; margin-bottom:12px!important;
+  }
+  html[data-ch97] main.view[data-screen="Draft"] > header.scene .scene-heading {
+    padding:10px 20px!important; min-height:0!important; max-width:75%;
+  }
+  html[data-ch97] main.view[data-screen="Draft"] > header.scene .scene-heading h2 {
+    font-size:26px!important; line-height:1.12!important; margin:2px 0 4px!important;
+  }
+  html[data-ch97] main.view[data-screen="Draft"] > header.scene .scene-heading p {
+    font-size:13px; line-height:1.35; margin:0!important; max-width:680px;
+  }
+  html[data-ch97] main.view[data-screen="Draft"] .draft-editor .dft {
+    font-size:24px!important; padding:6px 0!important;
+  }
+  html[data-ch97] main.view[data-screen="Draft"] .draft-editor > .ch {
+    margin-top:0;
+  }
+}
