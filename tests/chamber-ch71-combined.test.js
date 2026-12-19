@@ -4,6 +4,7 @@ const test = require("node:test"), assert = require("node:assert/strict"), fs = 
 const ROOT = path.join(__dirname, "..");
 const read = p => fs.readFileSync(path.join(ROOT, p), "utf8").replace(/\r\n/g, "\n");
 const sha = b => crypto.createHash("sha256").update(b).digest("hex");
+const { requirePin } = require("../tools/qa/ch73/gate-lib");
 const hasObj = ref => { try { cp.execFileSync("git", ["cat-file", "-e", ref], { cwd: ROOT, stdio: "ignore" }); return true; } catch (e) { return false; } };
 
 test("CH71 pins base CH68 and CH70, keeps earlier pins, and does not modify production layer sources", () => {
@@ -12,6 +13,8 @@ test("CH71 pins base CH68 and CH70, keeps earlier pins, and does not modify prod
   assert.match(b, /differs from pin/); assert.match(b, /Move the previous dist\/ChamberV848/); assert.match(b, /no nested ZIP in candidate/);
   assert.doesNotMatch(b, /writeFileSync\(path\.join\(ROOT, "src"/);
   assert.match(b, /Path\(__dirname\)\.join|const SRC = __dirname/);
+  // Explicit, fail-closed pin acquisition: shallow checkouts fetch the exact CH68 base instead of crashing on a raw diff.
+  requirePin(ROOT, "37e070bf14bc53ca61661eef3a16fde43b0700d5", { fetch: true });
   const changed = cp.execFileSync("git", ["diff", "--name-only", "37e070bf14bc53ca61661eef3a16fde43b0700d5", "--", "src", "index.html", "assets"], { cwd: ROOT }).toString().trim();
   assert.equal(changed, "", "production source changed in CH71");
 });

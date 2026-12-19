@@ -32,6 +32,12 @@ jobs:
           node tools/ci/shard.js plan --of=4 | sed -n 1,8p
           mapfile -t FILES < <(node tools/ci/shard.js files --shard=${{ matrix.shard }} --of=4)
           echo "shard ${{ matrix.shard }}/4 runs ${#FILES[@]} files"
+          if printf '%s\n' "${FILES[@]}" | grep -qE '^tests/chamber-(ch71-combined|ch73)\.test\.js$'; then
+            echo 'Package gate: this shard runs a package test; preparing exact pins and genuine ZIP artifacts'
+            node tools/qa/ch73/ci-package-gate.js --prepare
+          else
+            echo 'Package gate: no package test in this shard; skipping package build'
+          fi
           node --test "${FILES[@]}" | tee regression-timing.log
       - name: Verify development toolkit evidence (record and commit API, no repository download)
         if: matrix.shard == 1
