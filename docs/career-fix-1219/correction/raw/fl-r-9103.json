@@ -1,0 +1,503 @@
+{
+  "schema": "republic-career-fix-1219-run/2",
+  "mission": "CAREER-FIX-1219",
+  "case": {
+    "id": "fl-r-9103",
+    "state": "FL",
+    "party": "R",
+    "seed": 9103,
+    "name": "Jordan Ellis",
+    "age": 40,
+    "background": "teacher",
+    "priorities": [
+      "edu",
+      "hlt"
+    ],
+    "start": "office",
+    "district": "safe",
+    "kind": "trigger",
+    "expect_avail_ss": true,
+    "expect_seat_up_me_old": false
+  },
+  "panelBase": "c42c7868c9008968498d17ef0e697bd3565adfd9",
+  "panelSha256": "510ebb023147ce6c25cbbf2610f14b565dc5b6d8ad213e8258f4fe7c6ad114bf",
+  "artifact": {
+    "kind": "exact repository source package",
+    "entry": "C:/Users/dquan/Projects/Republic-career-fix/index.html",
+    "entrySha256": "3eeb5f701e14a953585da1529de67c0a4c7a23f4fc21cfb3533836cc1306235b",
+    "entryRawSha256": "3eeb5f701e14a953585da1529de67c0a4c7a23f4fc21cfb3533836cc1306235b",
+    "srcTreeSha256": "f38dfa132237000e75774963ac0be7b3d9d7a24f5e99cebeda84b6d7d00ab793",
+    "srcTreeRawSha256": "f7f149bd8dac29c132f46135a73a892f4cdf9b3792e0171f044a772f2837cfd5",
+    "srcTreeNormalization": "LF (CRLF normalized for cross-platform identity)",
+    "srcJsFiles": 63,
+    "careerJsSha256": "3caaea24ca29fe4f3b64e45751446acf874e2819967e54cb42c046d49859570a",
+    "careerJsRawSha256": "fa1eca370d9ce1ea19e0f1b6f9179b94fda8c5aeaf861490f959c710cd7cee94",
+    "candidacyJsSha256": "55fcd283532f19fde9cf24693dd45c79b6c3aa60d422582389abd47918b5f60d",
+    "contestJsSha256": "03a7b3d4c7ef3ba2b27efa0f6e7c083e5b634fb04ecf4f8af2377d798a963d19",
+    "congressJsSha256": "5e818afa26f6619dddb3993d5e9012e29a105db09f91c9e4aad82265fcfa415a"
+  },
+  "setup": "actual character wizard clicks and typing only",
+  "startedAt": "2026-12-19T19:44:52.547Z",
+  "finishedAt": "2026-12-19T19:45:17.704Z",
+  "actions": [
+    "new career",
+    "wizard portrait",
+    "wizard continue",
+    "wizard continue",
+    "wizard party R",
+    "wizard continue",
+    "wizard background teacher",
+    "wizard continue",
+    "wizard start office",
+    "wizard district safe",
+    "wizard continue",
+    "wizard start career",
+    "advance nq(1)",
+    "advance nq(1)",
+    "advance nq(1)",
+    "advance nq(1)",
+    "advance nq(1)",
+    "advance nq(1)",
+    "advance nq(1)",
+    "night skip",
+    "night continue",
+    "advance nq(1)",
+    "advance nq(1)",
+    "advance nq(1)",
+    "advance nq(1)",
+    "advance nq(1)",
+    "advance nq(1)",
+    "advance nq(1)",
+    "advance nq(1)",
+    "night skip",
+    "night continue",
+    "advance nq(1)",
+    "advance nq(1)",
+    "advance nq(1)",
+    "advance nq(1)",
+    "advance nq(1)",
+    "advance nq(1)",
+    "advance nq(1)",
+    "advance nq(1)",
+    "night skip",
+    "night continue",
+    "nav Elections",
+    "nav Elections",
+    "explore another office",
+    "select ss card",
+    "collect ss petition signatures",
+    "collect ss petition signatures",
+    "collect ss petition signatures",
+    "collect ss petition signatures",
+    "advance nq(1)",
+    "nav Elections",
+    "select ss card",
+    "collect ss petition signatures",
+    "nav Elections",
+    "select ss card",
+    "declare candidacy ss",
+    "file as a candidate ss",
+    "open save drawer post-registration",
+    "save slot 2",
+    "close save drawer",
+    "advance nq(1)",
+    "open load drawer post-registration",
+    "load slot 2",
+    "close load drawer",
+    "nav Elections",
+    "open campaign",
+    "campaign fund",
+    "nav Office",
+    "advance nq(1)",
+    "nav Elections",
+    "open campaign",
+    "campaign fund",
+    "nav Office",
+    "advance nq(1)",
+    "nav Elections",
+    "open campaign",
+    "campaign fund",
+    "nav Office",
+    "advance nq(1)",
+    "nav Elections",
+    "open campaign",
+    "campaign fund",
+    "nav Office",
+    "advance nq(1)",
+    "nav Elections",
+    "open campaign",
+    "campaign fund",
+    "nav Office",
+    "advance nq(1)",
+    "advance nq(1)",
+    "advance nq(1)",
+    "night skip",
+    "night continue",
+    "open save drawer post-outcome",
+    "save slot 2",
+    "close save drawer",
+    "advance nq(1)",
+    "open load drawer post-outcome",
+    "load slot 2",
+    "close load drawer"
+  ],
+  "failures": [],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "targetQuarter": {
+    "q": 23,
+    "nextY": 2034,
+    "office": "State Representative",
+    "off": 0,
+    "availSS": {
+      "ok": 1,
+      "why": "Seats are on the ballot this year."
+    },
+    "legalSS": {
+      "ok": false,
+      "bar": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures",
+      "items": [
+        {
+          "t": "Minimum age",
+          "have": "45",
+          "need": "25",
+          "ok": true
+        },
+        {
+          "t": "Resident of Florida",
+          "have": "met",
+          "need": "",
+          "ok": true,
+          "note": "Your character is a lifelong resident of Florida."
+        },
+        {
+          "t": "Candidate petition signatures",
+          "have": "0 signatures",
+          "need": "150 signatures",
+          "ok": false,
+          "note": "A first-time candidate for this office in Florida qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do."
+        }
+      ],
+      "sig": 1
+    },
+    "targetId": 1551,
+    "targetName": "Kofi Xiong",
+    "targetCls": 1,
+    "seatUpTarget": true,
+    "seatUpMe": false,
+    "senCount": 40,
+    "cash": 0,
+    "run": "seat",
+    "camp": {
+      "id": 11,
+      "k": "seat",
+      "yr": 2034,
+      "ch": "SH",
+      "seat": 0,
+      "seatName": "Jordan Ellis",
+      "seatCls": 0,
+      "fl": 0,
+      "ph": "prim",
+      "out": null,
+      "inRace": true,
+      "myInRace": true,
+      "nomMe": false,
+      "runs": true
+    }
+  },
+  "registration": {
+    "accepted": true,
+    "q": 24,
+    "before": {
+      "q": 24,
+      "cash": 0,
+      "run": "seat",
+      "camp": {
+        "id": 11,
+        "k": "seat",
+        "yr": 2034,
+        "ch": "SH",
+        "seat": 0,
+        "seatName": "Jordan Ellis",
+        "seatCls": 0,
+        "fl": 0,
+        "ph": "prim",
+        "out": null,
+        "inRace": true,
+        "myInRace": true,
+        "nomMe": false,
+        "runs": true
+      },
+      "fld": {}
+    },
+    "after": {
+      "q": 24,
+      "cash": 0,
+      "run": "ss",
+      "camp": {
+        "id": 12,
+        "k": "ss",
+        "yr": 2034,
+        "ch": "SS",
+        "seat": 1551,
+        "seatName": "Kofi Xiong",
+        "seatCls": 1,
+        "fl": 1,
+        "ph": "prim",
+        "out": null,
+        "inRace": true,
+        "myInRace": true,
+        "nomMe": false,
+        "runs": true
+      },
+      "fld": {
+        "ss": 1
+      },
+      "registered": true,
+      "mismatch": false,
+      "kindForSS": "ss",
+      "availSS": {
+        "ok": 1,
+        "why": "Seats are on the ballot this year."
+      },
+      "legalSS": {
+        "ok": true,
+        "bar": "",
+        "items": [
+          {
+            "t": "Minimum age",
+            "have": "46",
+            "need": "25",
+            "ok": true
+          },
+          {
+            "t": "Resident of Florida",
+            "have": "met",
+            "need": "",
+            "ok": true,
+            "note": "Your character is a lifelong resident of Florida."
+          },
+          {
+            "t": "Candidate petition signatures",
+            "have": "175 signatures",
+            "need": "150 signatures",
+            "ok": true,
+            "note": "Your signatures qualify you for the ballot."
+          }
+        ]
+      }
+    },
+    "checks": {
+      "runIsSS": true,
+      "campIsSS": true,
+      "campChSS": true,
+      "campYr": 2034,
+      "targetId": 1551,
+      "targetMatchesCampSeat": true,
+      "targetCls": 1,
+      "seatUpTarget": true,
+      "seatUpMeOld": false,
+      "fl": 1,
+      "registered": true,
+      "mismatch": false,
+      "kindForIsSS": true,
+      "phase": "prim",
+      "feePaid": 0,
+      "id": 12,
+      "cid": 12
+    }
+  },
+  "saveLoad": [
+    {
+      "label": "post-registration",
+      "q": 24,
+      "slot": 2,
+      "advancedQ": 25,
+      "loadedQ": 24,
+      "sameText": true,
+      "beforeHash": "540bf7499763847ce03ceb4a1522f19a0fadec2aa7ff5a4797395de13f7e8586",
+      "afterHash": "540bf7499763847ce03ceb4a1522f19a0fadec2aa7ff5a4797395de13f7e8586",
+      "sameFields": true,
+      "sameRegistration": true
+    },
+    {
+      "label": "post-outcome",
+      "q": 31,
+      "slot": 2,
+      "advancedQ": 32,
+      "loadedQ": 31,
+      "sameText": true,
+      "beforeHash": "a98ad015c12ee6beb5d41f3ad2a3e79d3214c713961fb8cb15970a5b5eb07d89",
+      "afterHash": "a98ad015c12ee6beb5d41f3ad2a3e79d3214c713961fb8cb15970a5b5eb07d89",
+      "sameFields": true,
+      "sameRegistration": true
+    }
+  ],
+  "elections": [
+    {
+      "q": 30,
+      "yr": 2034,
+      "k": "ss",
+      "pl": true,
+      "mine": true,
+      "w": "Kofi Xiong",
+      "wp": "R",
+      "cons": "You were eliminated before November. Your current office was also on the ballot in this election, so your term ends and you leave office. Your record, relationships and name recognition carry into your next campaign. The next election is 2036: rebuild, raise money, and run again.",
+      "title": "2034 State Senate election",
+      "seen": 0,
+      "myShare": null,
+      "playerWon": false,
+      "officeAfter": "Former official",
+      "offAfter": -1,
+      "uiText": "FINAL REPUBLIC ELECTION DESK 2034 · Election coverage 2034 State Senate election Race called 100% All precincts reporting. Tamika Okafor (D) 27.8% Kofi Xiong (R) 72.2% OFFICIAL RESULT · REPUBLICAN Kofi Xiong wins You were eliminated before November. Your current office was also on the ballot in this election, so your term ends and you leave office. Your record, relationships and name recognition carry into your next campaign. The next election is 2036: rebuild, raise money, and run again. Hannah Zielinski (R) wins the governorship You are not on the November ballot Opal Jablonski calls it a career after 13 years Casey Underhill calls it a career after 9 years Jamie Sutter retires Continue",
+      "uiTextHash": "1f2c6605b6f714b12afbd478af5f634e19823b750bd25f69919d9f6331513d17"
+    }
+  ],
+  "primary": {
+    "q": 29,
+    "out": "primary",
+    "nomParty": false,
+    "campId": 12
+  },
+  "outcome": {
+    "q": 31,
+    "offBefore": 0,
+    "offAfter": -1,
+    "officeAfter": "Former official",
+    "runAfter": "none",
+    "campAfter": null,
+    "primary": {
+      "q": 29,
+      "out": "primary",
+      "nomParty": false,
+      "campId": 12
+    },
+    "primaryNomineePlayer": false,
+    "elections": [
+      {
+        "q": 30,
+        "yr": 2034,
+        "k": "ss",
+        "pl": true,
+        "mine": true,
+        "w": "Kofi Xiong",
+        "wp": "R",
+        "cons": "You were eliminated before November. Your current office was also on the ballot in this election, so your term ends and you leave office. Your record, relationships and name recognition carry into your next campaign. The next election is 2036: rebuild, raise money, and run again.",
+        "title": "2034 State Senate election",
+        "seen": 0,
+        "myShare": null,
+        "playerWon": false,
+        "officeAfter": "Former official",
+        "offAfter": -1,
+        "uiText": "FINAL REPUBLIC ELECTION DESK 2034 · Election coverage 2034 State Senate election Race called 100% All precincts reporting. Tamika Okafor (D) 27.8% Kofi Xiong (R) 72.2% OFFICIAL RESULT · REPUBLICAN Kofi Xiong wins You were eliminated before November. Your current office was also on the ballot in this election, so your term ends and you leave office. Your record, relationships and name recognition carry into your next campaign. The next election is 2036: rebuild, raise money, and run again. Hannah Zielinski (R) wins the governorship You are not on the November ballot Opal Jablonski calls it a career after 13 years Casey Underhill calls it a career after 9 years Jamie Sutter retires Continue",
+        "uiTextHash": "1f2c6605b6f714b12afbd478af5f634e19823b750bd25f69919d9f6331513d17"
+      }
+    ],
+    "higherOfficeWin": false,
+    "naturalLoss": true,
+    "registeredAtFiling": true,
+    "electionCount": 1,
+    "wonCount": 0,
+    "lostCount": 1,
+    "outcomeDomain": "left-office-loss",
+    "consequence": {
+      "playerElections": 1,
+      "termEndedExplicit": 1,
+      "uiTextObserved": 1,
+      "uiTermEndedExplicit": 1,
+      "contradictions": 0
+    }
+  },
+  "status": "completed",
+  "browserMs": 25170,
+  "_q": 32,
+  "start": {
+    "q": 0,
+    "state": "FL",
+    "party": "R",
+    "office": "State Representative",
+    "off": 0,
+    "seed": 9103
+  },
+  "petition": {
+    "q": 24,
+    "legalSS": {
+      "ok": true,
+      "bar": "",
+      "items": [
+        {
+          "t": "Minimum age",
+          "have": "46",
+          "need": "25",
+          "ok": true
+        },
+        {
+          "t": "Resident of Florida",
+          "have": "met",
+          "need": "",
+          "ok": true,
+          "note": "Your character is a lifelong resident of Florida."
+        },
+        {
+          "t": "Candidate petition signatures",
+          "have": "175 signatures",
+          "need": "150 signatures",
+          "ok": true,
+          "note": "Your signatures qualify you for the ballot."
+        }
+      ]
+    },
+    "petSS": 175,
+    "filingOpen": true,
+    "availSS": {
+      "ok": 1,
+      "why": "Seats are on the ballot this year."
+    },
+    "cap": 3,
+    "cash": 0,
+    "run": "seat",
+    "camp": {
+      "id": 11,
+      "k": "seat",
+      "yr": 2034,
+      "ch": "SH",
+      "seat": 0,
+      "seatName": "Jordan Ellis",
+      "seatCls": 0,
+      "fl": 0,
+      "ph": "prim",
+      "out": null,
+      "inRace": true,
+      "myInRace": true,
+      "nomMe": false,
+      "runs": true
+    }
+  },
+  "saveLoadPostRegistration": {
+    "label": "post-registration",
+    "q": 24,
+    "slot": 2,
+    "advancedQ": 25,
+    "loadedQ": 24,
+    "sameText": true,
+    "beforeHash": "540bf7499763847ce03ceb4a1522f19a0fadec2aa7ff5a4797395de13f7e8586",
+    "afterHash": "540bf7499763847ce03ceb4a1522f19a0fadec2aa7ff5a4797395de13f7e8586",
+    "sameFields": true,
+    "sameRegistration": true
+  },
+  "_enKeys": [
+    "2034:ss:Kofi Xiong"
+  ],
+  "saveLoadPostOutcome": {
+    "label": "post-outcome",
+    "q": 31,
+    "slot": 2,
+    "advancedQ": 32,
+    "loadedQ": 31,
+    "sameText": true,
+    "beforeHash": "a98ad015c12ee6beb5d41f3ad2a3e79d3214c713961fb8cb15970a5b5eb07d89",
+    "afterHash": "a98ad015c12ee6beb5d41f3ad2a3e79d3214c713961fb8cb15970a5b5eb07d89",
+    "sameFields": true,
+    "sameRegistration": true
+  }
+}

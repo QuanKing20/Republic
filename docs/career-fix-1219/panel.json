@@ -1,0 +1,149 @@
+{
+  "schema": "republic-career-fix-1219-panel/1",
+  "mission": "CAREER-FIX-1219",
+  "dispatch": "NEXT-1219-v2",
+  "assignment_comments": [
+    7872548495,
+    7872655382
+  ],
+  "owner": "fb2-career-fix-1219",
+  "branch": "freebuff/career-filing-fix-1219",
+  "base": "c42c7868c9008968498d17ef0e697bd3565adfd9",
+  "frozen_at": "2026-12-19T21:45:00Z",
+  "artifact": {
+    "kind": "exact repository source package",
+    "entry": "index.html",
+    "note": "Playwright opens this worktree's index.html directly. It loads src/*.js from the exact repaired source. The older #368 artifact is NOT used."
+  },
+  "selection": "Corrected panel v2 (archived first attempt: FL 9105 did not meet the old trigger at q23 in the repaired source, and the wizard age slider was off). Fixed profile is the same in every case (age 40, teacher, education+health, safe district, State House start). Trigger cases were selected only because real q23 reads have avail(ss)=true and seatUpC(G.me)=false there under the untouched repaired source: FL/R/9103 (fixed seed chosen to reproduce the old FL mismatch), OH/R/9105, TX/D/9105, MN/D/9105, NV/D/9105. NE/D/9105 is a no-seat control (no separate state Senate). Selection used no election outcomes. Panel frozen after the repair and before final real-UI runs; the failed FL/9105 attempt is retained.",
+  "budget": {
+    "wizard_start": "real character wizard only",
+    "target_quarter": 23,
+    "election_year": 2034,
+    "max_quarters": 36,
+    "signature_policy": "real UI balDrive('ss') while legal('ss') is false and filing is open, bounded by the real 4-slot schedule; advance real quarters only when the schedule is full",
+    "campaign_policy": "after filing, while in the race: real UI campaign fund button in #campaign and Office fundraise when a schedule slot remains; then advance one real quarter. Same fixed policy for every trigger case; no forced results.",
+    "save_boundary": "after filing, real Save and Load UI slot 2 save, advance one real quarter, load slot 2, compare saveText hash and key fields; repeat after the election outcome for every trigger case"
+  },
+  "policy": {
+    "real_ui_only": true,
+    "read_only_evaluate": true,
+    "no_state_writes": true,
+    "no_forced_wins": true,
+    "no_seed_shopping": true,
+    "no_threshold_rng_edits": true,
+    "no_simulation_edits": true,
+    "no_production_merge": true,
+    "no_spending": true
+  },
+  "cases": [
+    {
+      "id": "fl-r-9103",
+      "state": "FL",
+      "party": "R",
+      "seed": 9103,
+      "name": "Jordan Ellis",
+      "age": 40,
+      "background": "teacher",
+      "priorities": [
+        "edu",
+        "hlt"
+      ],
+      "start": "office",
+      "district": "safe",
+      "kind": "trigger",
+      "expect_avail_ss": true,
+      "expect_seat_up_me_old": false
+    },
+    {
+      "id": "oh-r-9105",
+      "state": "OH",
+      "party": "R",
+      "seed": 9105,
+      "name": "Jordan Ellis",
+      "age": 40,
+      "background": "teacher",
+      "priorities": [
+        "edu",
+        "hlt"
+      ],
+      "start": "office",
+      "district": "safe",
+      "kind": "trigger",
+      "expect_avail_ss": true,
+      "expect_seat_up_me_old": false
+    },
+    {
+      "id": "tx-d-9105",
+      "state": "TX",
+      "party": "D",
+      "seed": 9105,
+      "name": "Jordan Ellis",
+      "age": 40,
+      "background": "teacher",
+      "priorities": [
+        "edu",
+        "hlt"
+      ],
+      "start": "office",
+      "district": "safe",
+      "kind": "trigger",
+      "expect_avail_ss": true,
+      "expect_seat_up_me_old": false
+    },
+    {
+      "id": "mn-d-9105",
+      "state": "MN",
+      "party": "D",
+      "seed": 9105,
+      "name": "Jordan Ellis",
+      "age": 40,
+      "background": "teacher",
+      "priorities": [
+        "edu",
+        "hlt"
+      ],
+      "start": "office",
+      "district": "safe",
+      "kind": "trigger",
+      "expect_avail_ss": true,
+      "expect_seat_up_me_old": false
+    },
+    {
+      "id": "nv-d-9105",
+      "state": "NV",
+      "party": "D",
+      "seed": 9105,
+      "name": "Jordan Ellis",
+      "age": 40,
+      "background": "teacher",
+      "priorities": [
+        "edu",
+        "hlt"
+      ],
+      "start": "office",
+      "district": "safe",
+      "kind": "trigger",
+      "expect_avail_ss": true,
+      "expect_seat_up_me_old": false
+    },
+    {
+      "id": "ne-d-9105",
+      "state": "NE",
+      "party": "D",
+      "seed": 9105,
+      "name": "Jordan Ellis",
+      "age": 40,
+      "background": "teacher",
+      "priorities": [
+        "edu",
+        "hlt"
+      ],
+      "start": "office",
+      "district": "safe",
+      "kind": "no_seat_control",
+      "expect_avail_ss": false,
+      "expect_seat_up_me_old": false
+    }
+  ]
+}

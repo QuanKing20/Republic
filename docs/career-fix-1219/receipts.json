@@ -1,0 +1,405 @@
+{
+  "schema": "republic-career-fix-1219-receipts/1",
+  "mission": "CAREER-FIX-1219",
+  "dispatch": "NEXT-1219-v2",
+  "generatedAt": "2026-12-19T19:05:02.486Z",
+  "owner": "fb2-career-fix-1219",
+  "branch": "freebuff/career-filing-fix-1219",
+  "baseCommit": "c42c7868c9008968498d17ef0e697bd3565adfd9",
+  "assignmentComments": [
+    7872548495,
+    7872655382
+  ],
+  "sourcePackage": {
+    "entry": {
+      "path": "index.html",
+      "bytes": 3285,
+      "sha256": "3eeb5f701e14a953585da1529de67c0a4c7a23f4fc21cfb3533836cc1306235b"
+    },
+    "careerJs": {
+      "path": "src/career.js",
+      "bytes": 34429,
+      "sha256": "cc0d4b4e812b86f1684d1ef750d868f98af3d59dccd29dee1a93a194994b8aea"
+    },
+    "candidacyJs": {
+      "path": "src/candidacy.js",
+      "bytes": 34501,
+      "sha256": "cbf4d88eb355a45f5c9b97e42a0e5e6c23a5327ad5078f78a0d117a8100c3dc2"
+    },
+    "contestJs": {
+      "path": "src/contest.js",
+      "bytes": 23127,
+      "sha256": "ff246c6b17720656e04fed59909761f75f5c3aefcf6dbcd062c2b728ebb27d41"
+    },
+    "congressJs": {
+      "path": "src/congress.js",
+      "bytes": 56483,
+      "sha256": "3f1e45827535046751c01f8f98fc6ceba696a6f41ea6c7f24509b83152af7173"
+    },
+    "tests": {
+      "path": "tests/career-fix-1219.test.js",
+      "bytes": 10609,
+      "sha256": "1dd283ecba449109df44a2d98e3c0022eceb1abd3f4f3043bca56ab2002ffc6a"
+    },
+    "evidenceTests": {
+      "path": "tests/career-fix-1219-evidence.test.js",
+      "bytes": 7986,
+      "sha256": "81109a4afd5f37d4fe346c640f0b8e09ed4043d2d32b937b4c22d69dc39e1926"
+    },
+    "harness": {
+      "path": "tools/qa/career-fix/career-fix.cjs",
+      "bytes": 26382,
+      "sha256": "167117d6e6ac1a34761b47bc0806250eeac587d7d709e5de99ed7a5297c1a253"
+    },
+    "summarize": {
+      "path": "tools/qa/career-fix/summarize.cjs",
+      "bytes": 8751,
+      "sha256": "ff6fc5a79c4c0404b526b7c8aeff844811570fd604708c7be1894eae1c88a9cc"
+    },
+    "receiptsTool": {
+      "path": "tools/qa/career-fix/receipts.cjs",
+      "bytes": 3878,
+      "sha256": "06c6b4aeb0c89af9e080cf1bb8d4dc8036328c6a875189b0930ea128527e55b4"
+    }
+  },
+  "repairDiff": {
+    "base": "c42c7868c9008968498d17ef0e697bd3565adfd9",
+    "baseCareerJsSha256": "fa73f03b9733bf22c9c1cfeddb30083c9d2deff50113cf8e43d20443cb7f4a3d",
+    "currentCareerJsSha256": "cc0d4b4e812b86f1684d1ef750d868f98af3d59dccd29dee1a93a194994b8aea",
+    "diffSha256": "60242b28068d08f55c1ff51d8524c904606793fd3cf47f936d93379dcc49095f",
+    "files": [
+      "src/career.js"
+    ]
+  },
+  "evidence": {
+    "panel": {
+      "path": "docs/career-fix-1219/panel.json",
+      "bytes": 4710,
+      "sha256": "510ebb023147ce6c25cbbf2610f14b565dc5b6d8ad213e8258f4fe7c6ad114bf"
+    },
+    "summaryJson": {
+      "path": "docs/career-fix-1219/summary.json",
+      "bytes": 41641,
+      "sha256": "838c69e91c2be3cf2953c7a7afb9b1406c97903e79a4545103488d65e08ade6d"
+    },
+    "summaryCsv": {
+      "path": "docs/career-fix-1219/summary.csv",
+      "bytes": 696,
+      "sha256": "3a91eb1010be648f01ab20b48500a7c9da27b2f341ce2c86688d37b9566c0871"
+    },
+    "screenshotManifest": {
+      "path": "docs/career-fix-1219/screenshot-manifest.json",
+      "bytes": 8935,
+      "sha256": "d5e2481408ad38b29bb07d5604712ebf22b3182d5fe635d91225559de980cf04"
+    },
+    "readme": {
+      "path": "docs/career-fix-1219/README.md",
+      "bytes": 8452,
+      "sha256": "15c96bc49278e66d0354b798d8fde3f143efeb28802cb2b2407b8209963b4dfb"
+    }
+  },
+  "rawFinal": [
+    {
+      "path": "docs/career-fix-1219/raw/fl-r-9103.json",
+      "bytes": 12118,
+      "sha256": "3797325b49ab2177187b68c01cfa17fe5c98e2560cb9ede5c358e4539f2858b3"
+    },
+    {
+      "path": "docs/career-fix-1219/raw/mn-d-9105.json",
+      "bytes": 12153,
+      "sha256": "ae2ec43acf195484a4a8bf66c6fc4e0f3d58a49503bc7bc3dee32e1475491643"
+    },
+    {
+      "path": "docs/career-fix-1219/raw/ne-d-9105.json",
+      "bytes": 8274,
+      "sha256": "c26a56ef7acc435376005c2247a3d3386231a4ecc139b5535d36d59e2d5b5507"
+    },
+    {
+      "path": "docs/career-fix-1219/raw/nv-d-9105.json",
+      "bytes": 12104,
+      "sha256": "d31dbf7adcf6ca4852af1c9c27107fd4080d5e23c19eaa2e4d8a46efee045d91"
+    },
+    {
+      "path": "docs/career-fix-1219/raw/oh-r-9105.json",
+      "bytes": 12091,
+      "sha256": "aa7ef09cae42d72df9e893f9e4f0f76cffebda2e68d92519e15607d933f1aae2"
+    },
+    {
+      "path": "docs/career-fix-1219/raw/tx-d-9105.json",
+      "bytes": 9030,
+      "sha256": "fb43490a00b53c5ba7ea2a0f2967b698d55c34198b9f6f6bd2c15df9498afa45"
+    }
+  ],
+  "rawAttempts": [
+    {
+      "path": "docs/career-fix-1219/raw/attempts-panel-v1/fl-r-9105.json",
+      "bytes": 6379,
+      "sha256": "0dc8c41a092a812d574d35409338161edfeedd0d6acf3c3643b4e9a3a91bf6ef"
+    },
+    {
+      "path": "docs/career-fix-1219/raw/attempts-panel-v2/ne-d-9105.json",
+      "bytes": 8384,
+      "sha256": "56c88e87607a0429e31fb4c85b65d85ae1d53534260012bec68ff6d49d579a66"
+    },
+    {
+      "path": "docs/career-fix-1219/raw/attempts-panel-v2/tx-d-9105.json",
+      "bytes": 7571,
+      "sha256": "94bbeeac1b86921bc70ec82aed928972b47b9d57c34eb8f8c5eedc221b5a549f"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "docs/career-fix-1219/shots/attempts-panel-v1/fl-r-9105/00-start.png",
+      "bytes": 613133,
+      "sha256": "c2c92e13f1b89cb13ed98a0be45f92af42bda1c831627916e1e9f4c69df16d02",
+      "group": "attempt"
+    },
+    {
+      "path": "docs/career-fix-1219/shots/attempts-panel-v1/fl-r-9105/00-wizard.png",
+      "bytes": 529554,
+      "sha256": "d3795f6d29878ae3fb2276b5aafcab63d371a1faa0155cbebba0db178395d26a",
+      "group": "attempt"
+    },
+    {
+      "path": "docs/career-fix-1219/shots/attempts-panel-v1/fl-r-9105/01-target-quarter.png",
+      "bytes": 417416,
+      "sha256": "f481006b210d112cb1d66d84fddb7848851115826f2073caaa0ae276629895c1",
+      "group": "attempt"
+    },
+    {
+      "path": "docs/career-fix-1219/shots/attempts-panel-v1/fl-r-9105/02-qualified.png",
+      "bytes": 442937,
+      "sha256": "cf6fea2120c1928158970ac99bcecebd01499a56ef7b4d8d0912921566be4278",
+      "group": "attempt"
+    },
+    {
+      "path": "docs/career-fix-1219/shots/fl-r-9103/00-start.png",
+      "bytes": 612743,
+      "sha256": "0f385e810e8b8e4a5e22fae7a38c3a598105f05e741a797582f616160a2f1148",
+      "group": "final"
+    },
+    {
+      "path": "docs/career-fix-1219/shots/fl-r-9103/00-wizard.png",
+      "bytes": 529573,
+      "sha256": "53e8105dda6a813191aabc8c7cb83f14adf194cfe7ad50a3d9d982e91baa691b",
+      "group": "final"
+    },
+    {
+      "path": "docs/career-fix-1219/shots/fl-r-9103/01-target-quarter.png",
+      "bytes": 417845,
+      "sha256": "ca4bc3635899af1b97b540c1c3ac78a5a84e71d8408bdf1b8e87a2a5d59647b4",
+      "group": "final"
+    },
+    {
+      "path": "docs/career-fix-1219/shots/fl-r-9103/02-qualified.png",
+      "bytes": 197544,
+      "sha256": "ca575b3c318107362005bf9fd2c9c9eb8f7e0de8ee94e4c22d56c306588d18d1",
+      "group": "final"
+    },
+    {
+      "path": "docs/career-fix-1219/shots/fl-r-9103/03-review-candidacy.png",
+      "bytes": 209560,
+      "sha256": "23b6c5aba5349699efa523e9cb1dd71a76f1ea6bae35affc7cab07534d669d03",
+      "group": "final"
+    },
+    {
+      "path": "docs/career-fix-1219/shots/fl-r-9103/04-registered.png",
+      "bytes": 210715,
+      "sha256": "63f2bd95cc9b285dc690975c9f48f5f3eb49c80704215283cdbb691bbfe5a433",
+      "group": "final"
+    },
+    {
+      "path": "docs/career-fix-1219/shots/fl-r-9103/05-outcome.png",
+      "bytes": 425943,
+      "sha256": "4ac048cb0095c2a7b9a8c2111b1b2af397eeae44d41f27c82d8db00f3e857c53",
+      "group": "final"
+    },
+    {
+      "path": "docs/career-fix-1219/shots/mn-d-9105/00-start.png",
+      "bytes": 613236,
+      "sha256": "c209129f06e60ae02f077fe9da1f047d8252208b08156f0d5d080c6606d3dece",
+      "group": "final"
+    },
+    {
+      "path": "docs/career-fix-1219/shots/mn-d-9105/00-wizard.png",
+      "bytes": 531416,
+      "sha256": "0bca16f2792a0f1522f59f5fa506be3b8d45dfce8e2bfffdc954df1b1252c752",
+      "group": "final"
+    },
+    {
+      "path": "docs/career-fix-1219/shots/mn-d-9105/01-target-quarter.png",
+      "bytes": 419280,
+      "sha256": "ff17fb8764dd667bbaf577fc27f184f7ee9c1bc4b0488cf1e4544de5fdeceb12",
+      "group": "final"
+    },
+    {
+      "path": "docs/career-fix-1219/shots/mn-d-9105/02-qualified.png",
+      "bytes": 192645,
+      "sha256": "5180cfbee42d11e44a82c125a59769b741b52bcb1e8eb8500eb89d7cf2da6b83",
+      "group": "final"
+    },
+    {
+      "path": "docs/career-fix-1219/shots/mn-d-9105/03-review-candidacy.png",
+      "bytes": 203409,
+      "sha256": "d7219ffc7b11668efb46cc6f7dcbc70af8ef8201a51aaecebb4a91fc5340f287",
+      "group": "final"
+    },
+    {
+      "path": "docs/career-fix-1219/shots/mn-d-9105/04-registered.png",
+      "bytes": 203330,
+      "sha256": "be3ef5fd59cba59a1de8da76a717ea0d4fc1d1b18b69e674035e636ddb8d8074",
+      "group": "final"
+    },
+    {
+      "path": "docs/career-fix-1219/shots/mn-d-9105/05-outcome.png",
+      "bytes": 428839,
+      "sha256": "efdca59e57f8d594261458439fda71bb05fb884c852f2075a00e953dc18a8045",
+      "group": "final"
+    },
+    {
+      "path": "docs/career-fix-1219/shots/ne-d-9105/00-start.png",
+      "bytes": 615276,
+      "sha256": "4f9675f3b3da88d17e6f7589941be4e133d96b4b6714f36288db44f810fd5d8a",
+      "group": "final"
+    },
+    {
+      "path": "docs/career-fix-1219/shots/ne-d-9105/00-wizard.png",
+      "bytes": 530766,
+      "sha256": "47791ce20db009743537a98a4e0d5bc0c574f2244caebbc0ceb769efcbe9b796",
+      "group": "final"
+    },
+    {
+      "path": "docs/career-fix-1219/shots/ne-d-9105/01-target-quarter.png",
+      "bytes": 419138,
+      "sha256": "b98d888053735f21466bd9562cf3d0fdc8d804681a0a1b383093d78cba534759",
+      "group": "final"
+    },
+    {
+      "path": "docs/career-fix-1219/shots/ne-d-9105/02-no-seat-control.png",
+      "bytes": 450876,
+      "sha256": "4d06928ac394e1b1999883ca9353fd1bcf999ee652ccd0d702a0154f1a95c65d",
+      "group": "final"
+    },
+    {
+      "path": "docs/career-fix-1219/shots/nv-d-9105/00-start.png",
+      "bytes": 612744,
+      "sha256": "83f42ea87bbc8d1882abe77a0937a0bee9e70138fc0503dc9e067dd4d217f031",
+      "group": "final"
+    },
+    {
+      "path": "docs/career-fix-1219/shots/nv-d-9105/00-wizard.png",
+      "bytes": 530947,
+      "sha256": "37c14f5c717df19d5f94a25109e354abfa2ff531957682d5423a8b3fea8d1096",
+      "group": "final"
+    },
+    {
+      "path": "docs/career-fix-1219/shots/nv-d-9105/01-target-quarter.png",
+      "bytes": 415620,
+      "sha256": "80d4729e6141f792b645733c1c6f5c88d4243aff2c9022dca08fc98d50e72161",
+      "group": "final"
+    },
+    {
+      "path": "docs/career-fix-1219/shots/nv-d-9105/02-qualified.png",
+      "bytes": 192675,
+      "sha256": "553a512263687830af520f60b333386616b33ba0d7b24aa712f41fbb9e7668bd",
+      "group": "final"
+    },
+    {
+      "path": "docs/career-fix-1219/shots/nv-d-9105/03-review-candidacy.png",
+      "bytes": 202799,
+      "sha256": "222283fe8186636c5784ff27a0db35858b66c5c0266f815f79e262b72f25c21a",
+      "group": "final"
+    },
+    {
+      "path": "docs/career-fix-1219/shots/nv-d-9105/04-registered.png",
+      "bytes": 202585,
+      "sha256": "a788b163d3ad84234fdc1ce6cba99c202af76875622884b87c753e41914b8882",
+      "group": "final"
+    },
+    {
+      "path": "docs/career-fix-1219/shots/nv-d-9105/05-outcome.png",
+      "bytes": 426701,
+      "sha256": "ae389598cd719f1f5207f502f8cfc109aed09f8be94bd3ce3c761260e53fbf30",
+      "group": "final"
+    },
+    {
+      "path": "docs/career-fix-1219/shots/oh-r-9105/00-start.png",
+      "bytes": 614028,
+      "sha256": "077a416867b3c66a6904c6e66c5ca0a3a859697c659e8b64834583d06c20062f",
+      "group": "final"
+    },
+    {
+      "path": "docs/career-fix-1219/shots/oh-r-9105/00-wizard.png",
+      "bytes": 529482,
+      "sha256": "ff34bafe5738322661946ed776802b6bbe34af4c71c5f5ce5578f96a9eb6cec8",
+      "group": "final"
+    },
+    {
+      "path": "docs/career-fix-1219/shots/oh-r-9105/01-target-quarter.png",
+      "bytes": 416324,
+      "sha256": "c60311784233ce60b4a923b0b7773435e35c7d671a4a0a26cd8f9df7ad8401d9",
+      "group": "final"
+    },
+    {
+      "path": "docs/career-fix-1219/shots/oh-r-9105/02-qualified.png",
+      "bytes": 192397,
+      "sha256": "43f6f228309c35758ba0b962a5699beca8df636d8f165bf3e132654ee3f0c46e",
+      "group": "final"
+    },
+    {
+      "path": "docs/career-fix-1219/shots/oh-r-9105/03-review-candidacy.png",
+      "bytes": 199796,
+      "sha256": "7fb3de6e2426902680eba65fdb03b1e548a855dc29c7a27b80760629e4b2ac84",
+      "group": "final"
+    },
+    {
+      "path": "docs/career-fix-1219/shots/oh-r-9105/04-registered.png",
+      "bytes": 199590,
+      "sha256": "af639be47abe9560676223bb9f31974e236a91b7b4a36f8b04c5232ac8025f13",
+      "group": "final"
+    },
+    {
+      "path": "docs/career-fix-1219/shots/oh-r-9105/05-outcome.png",
+      "bytes": 425254,
+      "sha256": "514c6059f18460b53846a084743926d2745b0ee4a9742536b1c248dedb79a0c5",
+      "group": "final"
+    },
+    {
+      "path": "docs/career-fix-1219/shots/tx-d-9105/00-start.png",
+      "bytes": 614840,
+      "sha256": "18bb41e69643239b17e688ebf973364debcd9f511b7ff4db0a5fb1026761f3e2",
+      "group": "final"
+    },
+    {
+      "path": "docs/career-fix-1219/shots/tx-d-9105/00-wizard.png",
+      "bytes": 530738,
+      "sha256": "a56b7629dcb1c0cc29f69b074d45ac3a6398ed667c481607f48878a749f2872d",
+      "group": "final"
+    },
+    {
+      "path": "docs/career-fix-1219/shots/tx-d-9105/01-target-quarter.png",
+      "bytes": 416771,
+      "sha256": "f465e619767dc98b4ac63ca4f19d6003566f76a904af920d8cd10b99238d4a69",
+      "group": "final"
+    },
+    {
+      "path": "docs/career-fix-1219/shots/tx-d-9105/02-qualified.png",
+      "bytes": 336363,
+      "sha256": "fb2574c2ff67f5d3c1c9788f68e09b54217ed3a019a5c705ae95b5c6a56e3272",
+      "group": "final"
+    }
+  ],
+  "artifactsUsed": {
+    "kind": "exact repository source package",
+    "note": "Playwright opened exact worktree index.html; #368 artifact was not used.",
+    "entrySha256": "3eeb5f701e14a953585da1529de67c0a4c7a23f4fc21cfb3533836cc1306235b"
+  },
+  "constraints": {
+    "productionMerge": false,
+    "spending": false,
+    "productionDataWrites": false,
+    "forcedWins": false,
+    "seedShoppingForOutcomes": false,
+    "thresholdRngSimulationEdits": false
+  }
+}

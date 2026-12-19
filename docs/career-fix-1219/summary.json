@@ -1,0 +1,1062 @@
+{
+  "schema": "republic-career-fix-1219-summary/1",
+  "mission": "CAREER-FIX-1219",
+  "dispatch": "NEXT-1219-v2",
+  "assignmentComments": [
+    7872548495,
+    7872655382
+  ],
+  "generatedAt": "2026-12-19T19:05:02.302Z",
+  "owner": "fb2-career-fix-1219",
+  "branch": "freebuff/career-filing-fix-1219",
+  "base": "c42c7868c9008968498d17ef0e697bd3565adfd9",
+  "frozenPanel": {
+    "path": "docs/career-fix-1219/panel.json",
+    "sha256": "510ebb023147ce6c25cbbf2610f14b565dc5b6d8ad213e8258f4fe7c6ad114bf"
+  },
+  "exactSource": {
+    "entry": "index.html",
+    "entrySha256": "3eeb5f701e14a953585da1529de67c0a4c7a23f4fc21cfb3533836cc1306235b",
+    "srcTreeSha256": "930b348134589a4c61d47d80fd2b6a49ec97ea34ac4c8fea604a735007ee403a",
+    "careerJsSha256": "cc0d4b4e812b86f1684d1ef750d868f98af3d59dccd29dee1a93a194994b8aea",
+    "candidacyJsSha256": "cbf4d88eb355a45f5c9b97e42a0e5e6c23a5327ad5078f78a0d117a8100c3dc2",
+    "contestJsSha256": "ff246c6b17720656e04fed59909761f75f5c3aefcf6dbcd062c2b728ebb27d41",
+    "congressJsSha256": "3f1e45827535046751c01f8f98fc6ceba696a6f41ea6c7f24509b83152af7173",
+    "note": "Real UI opened this worktree index.html and loaded src/*.js directly. Older #368 artifact was not used."
+  },
+  "repair": {
+    "files": [
+      "src/career.js"
+    ],
+    "kindForBefore": "if(k==\"ss\"&&!seatUpC(G.home,\"SS\",yr,G.me))k=\"seat\";",
+    "kindForAfter": "if(k==\"ss\"&&(!G.sen.length||!seatUpC(G.home,\"SS\",yr,calSeatM(\"ss\",yr))))k=\"seat\";",
+    "setRun": "Refusals now validate OFC/availability/deadline/legality and held-nomination lock before writing G.me.nr, G.run, G.cst or G.camp. A same-race repeat remains a no-op; other blocked switches do not mutate the sit-out marker.",
+    "preserved": "Target seat selection remains raceSeat('ss', yr) / calSeatM('ss', yr) and buildContest target; no RNG, threshold, calendar or simulation changes."
+  },
+  "denominators": {
+    "panel_cases_frozen": 6,
+    "wizard_started": 6,
+    "target_q23_reached": 6,
+    "trigger_cases": 5,
+    "old_trigger_observed": 5,
+    "registrations_accepted": 4,
+    "registrations_natural_blocked": 1,
+    "no_seat_controls": 1,
+    "accepted_registration_checks_all_true": 4,
+    "filers_with_target_seat_match": 4,
+    "mismatch_observed_in_final_runs": 0,
+    "save_load_pairs": 10,
+    "save_load_exact_all": 10,
+    "save_load_post_registration_exact": 4,
+    "save_load_post_outcome_exact": 4,
+    "registered_elections_attempted": 4,
+    "election_nights_observed": 4,
+    "primary_losses": 4,
+    "higher_office_wins": 0,
+    "election_losses": 4,
+    "left_office_after_loss": 4,
+    "natural_blocked_filings": 1,
+    "no_seat_refusals_observed": 1,
+    "final_failures": 0,
+    "final_pageErrors": 0,
+    "final_consoleErrors": 0
+  },
+  "runs": [
+    {
+      "id": "fl-r-9103",
+      "state": "FL",
+      "party": "R",
+      "seed": 9103,
+      "kind": "trigger",
+      "status": "completed",
+      "q": 31,
+      "target": {
+        "q": 23,
+        "nextY": 2034,
+        "availSS": true,
+        "legalSS": false,
+        "targetId": 1551,
+        "targetCls": 1,
+        "seatUpTarget": true,
+        "seatUpMeOld": false
+      },
+      "registration": {
+        "accepted": true,
+        "q": 24,
+        "before": {
+          "q": 24,
+          "cash": 0,
+          "run": "seat",
+          "camp": {
+            "id": 11,
+            "k": "seat",
+            "yr": 2034,
+            "ch": "SH",
+            "seat": 0,
+            "seatName": "Jordan Ellis",
+            "seatCls": 0,
+            "fl": 0,
+            "ph": "prim",
+            "out": null,
+            "inRace": true,
+            "myInRace": true,
+            "nomMe": false,
+            "runs": true
+          },
+          "fld": {}
+        },
+        "after": {
+          "q": 24,
+          "cash": 0,
+          "run": "ss",
+          "camp": {
+            "id": 12,
+            "k": "ss",
+            "yr": 2034,
+            "ch": "SS",
+            "seat": 1551,
+            "seatName": "Kofi Xiong",
+            "seatCls": 1,
+            "fl": 1,
+            "ph": "prim",
+            "out": null,
+            "inRace": true,
+            "myInRace": true,
+            "nomMe": false,
+            "runs": true
+          },
+          "fld": {
+            "ss": 1
+          },
+          "registered": true,
+          "mismatch": false,
+          "kindForSS": "ss",
+          "availSS": {
+            "ok": 1,
+            "why": "Seats are on the ballot this year."
+          },
+          "legalSS": {
+            "ok": true,
+            "bar": "",
+            "items": [
+              {
+                "t": "Minimum age",
+                "have": "46",
+                "need": "25",
+                "ok": true
+              },
+              {
+                "t": "Resident of Florida",
+                "have": "met",
+                "need": "",
+                "ok": true,
+                "note": "Your character is a lifelong resident of Florida."
+              },
+              {
+                "t": "Candidate petition signatures",
+                "have": "175 signatures",
+                "need": "150 signatures",
+                "ok": true,
+                "note": "Your signatures qualify you for the ballot."
+              }
+            ]
+          }
+        },
+        "checks": {
+          "runIsSS": true,
+          "campIsSS": true,
+          "campChSS": true,
+          "campYr": 2034,
+          "targetId": 1551,
+          "targetMatchesCampSeat": true,
+          "targetCls": 1,
+          "seatUpTarget": true,
+          "seatUpMeOld": false,
+          "fl": 1,
+          "registered": true,
+          "mismatch": false,
+          "kindForIsSS": true,
+          "phase": "prim",
+          "feePaid": 0,
+          "id": 12,
+          "cid": 12
+        }
+      },
+      "outcome": {
+        "q": 31,
+        "offBefore": 0,
+        "offAfter": -1,
+        "officeAfter": "Former official",
+        "runAfter": "none",
+        "campAfter": null,
+        "primary": {
+          "q": 29,
+          "out": "primary",
+          "nomParty": false,
+          "campId": 12
+        },
+        "primaryNomineePlayer": false,
+        "elections": [
+          {
+            "q": 30,
+            "yr": 2034,
+            "k": "ss",
+            "pl": true,
+            "mine": true,
+            "w": "Kofi Xiong",
+            "wp": "R",
+            "cons": "You were eliminated before November. You keep your current office. Kofi Xiong is the new face to watch.",
+            "title": "2034 State Senate election",
+            "seen": 0,
+            "myShare": null,
+            "playerWon": false,
+            "officeAfter": "Former official",
+            "offAfter": -1
+          }
+        ],
+        "higherOfficeWin": false,
+        "naturalLoss": true,
+        "registeredAtFiling": true,
+        "electionCount": 1,
+        "wonCount": 0,
+        "lostCount": 1,
+        "outcomeDomain": "left-office-loss"
+      },
+      "primary": {
+        "q": 29,
+        "out": "primary",
+        "nomParty": false,
+        "campId": 12
+      },
+      "noSeatControl": null,
+      "saveLoad": [
+        {
+          "label": "post-registration",
+          "q": 24,
+          "advancedQ": 25,
+          "loadedQ": 24,
+          "sameText": true,
+          "sameFields": true,
+          "sameRegistration": true,
+          "beforeHash": "6b4d1607be4d7a49ad3f96b0bc33f704cb31ac93cdd1f2a18d330aae3c33c48e",
+          "afterHash": "6b4d1607be4d7a49ad3f96b0bc33f704cb31ac93cdd1f2a18d330aae3c33c48e"
+        },
+        {
+          "label": "post-outcome",
+          "q": 31,
+          "advancedQ": 32,
+          "loadedQ": 31,
+          "sameText": true,
+          "sameFields": true,
+          "sameRegistration": true,
+          "beforeHash": "89d204240c82c23a50a1dc3637561b5fc769397f7d75b784f4076a1269818469",
+          "afterHash": "89d204240c82c23a50a1dc3637561b5fc769397f7d75b784f4076a1269818469"
+        }
+      ],
+      "failures": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "actions": 100,
+      "browserMs": 29387,
+      "panelSha256": "510ebb023147ce6c25cbbf2610f14b565dc5b6d8ad213e8258f4fe7c6ad114bf",
+      "artifact": {
+        "kind": "exact repository source package",
+        "entry": "C:/Users/dquan/Projects/Republic-career-fix/index.html",
+        "entrySha256": "3eeb5f701e14a953585da1529de67c0a4c7a23f4fc21cfb3533836cc1306235b",
+        "srcTreeSha256": "930b348134589a4c61d47d80fd2b6a49ec97ea34ac4c8fea604a735007ee403a",
+        "careerJsSha256": "cc0d4b4e812b86f1684d1ef750d868f98af3d59dccd29dee1a93a194994b8aea",
+        "candidacyJsSha256": "cbf4d88eb355a45f5c9b97e42a0e5e6c23a5327ad5078f78a0d117a8100c3dc2",
+        "contestJsSha256": "ff246c6b17720656e04fed59909761f75f5c3aefcf6dbcd062c2b728ebb27d41",
+        "congressJsSha256": "3f1e45827535046751c01f8f98fc6ceba696a6f41ea6c7f24509b83152af7173"
+      }
+    },
+    {
+      "id": "oh-r-9105",
+      "state": "OH",
+      "party": "R",
+      "seed": 9105,
+      "kind": "trigger",
+      "status": "completed",
+      "q": 31,
+      "target": {
+        "q": 23,
+        "nextY": 2034,
+        "availSS": true,
+        "legalSS": false,
+        "targetId": 41,
+        "targetCls": 1,
+        "seatUpTarget": true,
+        "seatUpMeOld": false
+      },
+      "registration": {
+        "accepted": true,
+        "q": 24,
+        "before": {
+          "q": 24,
+          "cash": 0,
+          "run": "seat",
+          "camp": {
+            "id": 11,
+            "k": "seat",
+            "yr": 2034,
+            "ch": "SH",
+            "seat": 0,
+            "seatName": "Jordan Ellis",
+            "seatCls": 0,
+            "fl": 0,
+            "ph": "prim",
+            "out": null,
+            "inRace": true,
+            "myInRace": true,
+            "nomMe": false,
+            "runs": true
+          },
+          "fld": {}
+        },
+        "after": {
+          "q": 24,
+          "cash": 0,
+          "run": "ss",
+          "camp": {
+            "id": 12,
+            "k": "ss",
+            "yr": 2034,
+            "ch": "SS",
+            "seat": 41,
+            "seatName": "Riley Shaw",
+            "seatCls": 1,
+            "fl": 1,
+            "ph": "prim",
+            "out": null,
+            "inRace": true,
+            "myInRace": true,
+            "nomMe": false,
+            "runs": true
+          },
+          "fld": {
+            "ss": 1
+          },
+          "registered": true,
+          "mismatch": false,
+          "kindForSS": "ss",
+          "availSS": {
+            "ok": 1,
+            "why": "Seats are on the ballot this year."
+          },
+          "legalSS": {
+            "ok": true,
+            "bar": "",
+            "items": [
+              {
+                "t": "Minimum age",
+                "have": "46",
+                "need": "25",
+                "ok": true
+              },
+              {
+                "t": "Resident of Ohio",
+                "have": "met",
+                "need": "",
+                "ok": true,
+                "note": "Your character is a lifelong resident of Ohio."
+              },
+              {
+                "t": "Candidate petition signatures",
+                "have": "175 signatures",
+                "need": "150 signatures",
+                "ok": true,
+                "note": "Your signatures qualify you for the ballot."
+              }
+            ]
+          }
+        },
+        "checks": {
+          "runIsSS": true,
+          "campIsSS": true,
+          "campChSS": true,
+          "campYr": 2034,
+          "targetId": 41,
+          "targetMatchesCampSeat": true,
+          "targetCls": 1,
+          "seatUpTarget": true,
+          "seatUpMeOld": false,
+          "fl": 1,
+          "registered": true,
+          "mismatch": false,
+          "kindForIsSS": true,
+          "phase": "prim",
+          "feePaid": 0,
+          "id": 12,
+          "cid": 12
+        }
+      },
+      "outcome": {
+        "q": 31,
+        "offBefore": 0,
+        "offAfter": -1,
+        "officeAfter": "Former official",
+        "runAfter": "none",
+        "campAfter": null,
+        "primary": {
+          "q": 29,
+          "out": "primary",
+          "nomParty": false,
+          "campId": 12
+        },
+        "primaryNomineePlayer": false,
+        "elections": [
+          {
+            "q": 30,
+            "yr": 2034,
+            "k": "ss",
+            "pl": true,
+            "mine": true,
+            "w": "Riley Shaw",
+            "wp": "R",
+            "cons": "You were eliminated before November. You keep your current office. Riley Shaw is the new face to watch.",
+            "title": "2034 State Senate election",
+            "seen": 0,
+            "myShare": null,
+            "playerWon": false,
+            "officeAfter": "Former official",
+            "offAfter": -1
+          }
+        ],
+        "higherOfficeWin": false,
+        "naturalLoss": true,
+        "registeredAtFiling": true,
+        "electionCount": 1,
+        "wonCount": 0,
+        "lostCount": 1,
+        "outcomeDomain": "left-office-loss"
+      },
+      "primary": {
+        "q": 29,
+        "out": "primary",
+        "nomParty": false,
+        "campId": 12
+      },
+      "noSeatControl": null,
+      "saveLoad": [
+        {
+          "label": "post-registration",
+          "q": 24,
+          "advancedQ": 25,
+          "loadedQ": 24,
+          "sameText": true,
+          "sameFields": true,
+          "sameRegistration": true,
+          "beforeHash": "dddf1a2fbc91cee460c78ab2dab78d298de536e46591edb8a89ee9c74168f525",
+          "afterHash": "dddf1a2fbc91cee460c78ab2dab78d298de536e46591edb8a89ee9c74168f525"
+        },
+        {
+          "label": "post-outcome",
+          "q": 31,
+          "advancedQ": 32,
+          "loadedQ": 31,
+          "sameText": true,
+          "sameFields": true,
+          "sameRegistration": true,
+          "beforeHash": "c5eec8273237b95d589166e9d1ea3869c763e2d01866af2f5ede44263a42404c",
+          "afterHash": "c5eec8273237b95d589166e9d1ea3869c763e2d01866af2f5ede44263a42404c"
+        }
+      ],
+      "failures": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "actions": 100,
+      "browserMs": 33832,
+      "panelSha256": "510ebb023147ce6c25cbbf2610f14b565dc5b6d8ad213e8258f4fe7c6ad114bf",
+      "artifact": {
+        "kind": "exact repository source package",
+        "entry": "C:/Users/dquan/Projects/Republic-career-fix/index.html",
+        "entrySha256": "3eeb5f701e14a953585da1529de67c0a4c7a23f4fc21cfb3533836cc1306235b",
+        "srcTreeSha256": "930b348134589a4c61d47d80fd2b6a49ec97ea34ac4c8fea604a735007ee403a",
+        "careerJsSha256": "cc0d4b4e812b86f1684d1ef750d868f98af3d59dccd29dee1a93a194994b8aea",
+        "candidacyJsSha256": "cbf4d88eb355a45f5c9b97e42a0e5e6c23a5327ad5078f78a0d117a8100c3dc2",
+        "contestJsSha256": "ff246c6b17720656e04fed59909761f75f5c3aefcf6dbcd062c2b728ebb27d41",
+        "congressJsSha256": "3f1e45827535046751c01f8f98fc6ceba696a6f41ea6c7f24509b83152af7173"
+      }
+    },
+    {
+      "id": "tx-d-9105",
+      "state": "TX",
+      "party": "D",
+      "seed": 9105,
+      "kind": "trigger",
+      "status": "completed",
+      "q": 29,
+      "target": {
+        "q": 23,
+        "nextY": 2034,
+        "availSS": true,
+        "legalSS": false,
+        "targetId": 1561,
+        "targetCls": 1,
+        "seatUpTarget": true,
+        "seatUpMeOld": false
+      },
+      "registration": {
+        "accepted": false,
+        "naturalBlocked": true,
+        "reason": "you need 1000 valid petition signatures or a $1,250 filing fee and have 852 signatures (campaign funds: $0)",
+        "q": 29,
+        "petSS": 852,
+        "filingOpen": false,
+        "availSS": {
+          "ok": 1,
+          "why": "Seats are on the ballot this year."
+        }
+      },
+      "outcome": {
+        "q": 29,
+        "offBefore": 0,
+        "offAfter": 0,
+        "officeAfter": "State Representative",
+        "runAfter": "seat",
+        "campAfter": {
+          "id": 11,
+          "k": "seat",
+          "yr": 2034,
+          "ch": "SH",
+          "seat": 0,
+          "seatName": "Jordan Ellis",
+          "seatCls": 0,
+          "fl": 1,
+          "ph": "gen",
+          "out": null,
+          "inRace": true,
+          "myInRace": true,
+          "nomMe": true,
+          "runs": true
+        },
+        "registeredAtFiling": false,
+        "electionCount": 0,
+        "wonCount": 0,
+        "lostCount": 0,
+        "outcomeDomain": "not-filed-natural-blocked"
+      },
+      "primary": null,
+      "noSeatControl": null,
+      "saveLoad": [
+        {
+          "label": "post-natural-block",
+          "q": 29,
+          "advancedQ": 30,
+          "loadedQ": 29,
+          "sameText": true,
+          "sameFields": true,
+          "sameRegistration": true,
+          "beforeHash": "007a44ffb1de970fedcdd6ea66f6235ea30e3b83b667cfcefb9cd277d88cb2ec",
+          "afterHash": "007a44ffb1de970fedcdd6ea66f6235ea30e3b83b667cfcefb9cd277d88cb2ec"
+        }
+      ],
+      "failures": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "actions": 94,
+      "browserMs": 24698,
+      "panelSha256": "510ebb023147ce6c25cbbf2610f14b565dc5b6d8ad213e8258f4fe7c6ad114bf",
+      "artifact": {
+        "kind": "exact repository source package",
+        "entry": "C:/Users/dquan/Projects/Republic-career-fix/index.html",
+        "entrySha256": "3eeb5f701e14a953585da1529de67c0a4c7a23f4fc21cfb3533836cc1306235b",
+        "srcTreeSha256": "930b348134589a4c61d47d80fd2b6a49ec97ea34ac4c8fea604a735007ee403a",
+        "careerJsSha256": "cc0d4b4e812b86f1684d1ef750d868f98af3d59dccd29dee1a93a194994b8aea",
+        "candidacyJsSha256": "cbf4d88eb355a45f5c9b97e42a0e5e6c23a5327ad5078f78a0d117a8100c3dc2",
+        "contestJsSha256": "ff246c6b17720656e04fed59909761f75f5c3aefcf6dbcd062c2b728ebb27d41",
+        "congressJsSha256": "3f1e45827535046751c01f8f98fc6ceba696a6f41ea6c7f24509b83152af7173"
+      }
+    },
+    {
+      "id": "mn-d-9105",
+      "state": "MN",
+      "party": "D",
+      "seed": 9105,
+      "kind": "trigger",
+      "status": "completed",
+      "q": 31,
+      "target": {
+        "q": 23,
+        "nextY": 2034,
+        "availSS": true,
+        "legalSS": false,
+        "targetId": 1561,
+        "targetCls": 1,
+        "seatUpTarget": true,
+        "seatUpMeOld": false
+      },
+      "registration": {
+        "accepted": true,
+        "q": 24,
+        "before": {
+          "q": 24,
+          "cash": 0,
+          "run": "seat",
+          "camp": {
+            "id": 11,
+            "k": "seat",
+            "yr": 2034,
+            "ch": "SH",
+            "seat": 0,
+            "seatName": "Jordan Ellis",
+            "seatCls": 0,
+            "fl": 0,
+            "ph": "prim",
+            "out": null,
+            "inRace": true,
+            "myInRace": true,
+            "nomMe": false,
+            "runs": true
+          },
+          "fld": {}
+        },
+        "after": {
+          "q": 24,
+          "cash": 0,
+          "run": "ss",
+          "camp": {
+            "id": 12,
+            "k": "ss",
+            "yr": 2034,
+            "ch": "SS",
+            "seat": 1561,
+            "seatName": "Marcus Murphy",
+            "seatCls": 1,
+            "fl": 1,
+            "ph": "prim",
+            "out": null,
+            "inRace": true,
+            "myInRace": true,
+            "nomMe": false,
+            "runs": true
+          },
+          "fld": {
+            "ss": 1
+          },
+          "registered": true,
+          "mismatch": false,
+          "kindForSS": "ss",
+          "availSS": {
+            "ok": 1,
+            "why": "Seats are on the ballot this year."
+          },
+          "legalSS": {
+            "ok": true,
+            "bar": "",
+            "items": [
+              {
+                "t": "Minimum age",
+                "have": "46",
+                "need": "25",
+                "ok": true
+              },
+              {
+                "t": "Resident of Minnesota",
+                "have": "met",
+                "need": "",
+                "ok": true,
+                "note": "Your character is a lifelong resident of Minnesota."
+              },
+              {
+                "t": "Candidate petition signatures",
+                "have": "175 signatures",
+                "need": "150 signatures",
+                "ok": true,
+                "note": "Your signatures qualify you for the ballot."
+              }
+            ]
+          }
+        },
+        "checks": {
+          "runIsSS": true,
+          "campIsSS": true,
+          "campChSS": true,
+          "campYr": 2034,
+          "targetId": 1561,
+          "targetMatchesCampSeat": true,
+          "targetCls": 1,
+          "seatUpTarget": true,
+          "seatUpMeOld": false,
+          "fl": 1,
+          "registered": true,
+          "mismatch": false,
+          "kindForIsSS": true,
+          "phase": "prim",
+          "feePaid": 0,
+          "id": 12,
+          "cid": 12
+        }
+      },
+      "outcome": {
+        "q": 31,
+        "offBefore": 0,
+        "offAfter": -1,
+        "officeAfter": "Former official",
+        "runAfter": "none",
+        "campAfter": null,
+        "primary": {
+          "q": 29,
+          "out": "primary",
+          "nomParty": false,
+          "campId": 12
+        },
+        "primaryNomineePlayer": false,
+        "elections": [
+          {
+            "q": 30,
+            "yr": 2034,
+            "k": "ss",
+            "pl": true,
+            "mine": true,
+            "w": "Marcus Murphy",
+            "wp": "D",
+            "cons": "You were eliminated before November. You keep your current office. Marcus Murphy is the new face to watch.",
+            "title": "2034 State Senate election",
+            "seen": 0,
+            "myShare": null,
+            "playerWon": false,
+            "officeAfter": "Former official",
+            "offAfter": -1
+          }
+        ],
+        "higherOfficeWin": false,
+        "naturalLoss": true,
+        "registeredAtFiling": true,
+        "electionCount": 1,
+        "wonCount": 0,
+        "lostCount": 1,
+        "outcomeDomain": "left-office-loss"
+      },
+      "primary": {
+        "q": 29,
+        "out": "primary",
+        "nomParty": false,
+        "campId": 12
+      },
+      "noSeatControl": null,
+      "saveLoad": [
+        {
+          "label": "post-registration",
+          "q": 24,
+          "advancedQ": 25,
+          "loadedQ": 24,
+          "sameText": true,
+          "sameFields": true,
+          "sameRegistration": true,
+          "beforeHash": "aa4f9c874e3e3d16643eecb823b84ba29af49ecbddc7408e2db4adc0474d0e90",
+          "afterHash": "aa4f9c874e3e3d16643eecb823b84ba29af49ecbddc7408e2db4adc0474d0e90"
+        },
+        {
+          "label": "post-outcome",
+          "q": 31,
+          "advancedQ": 32,
+          "loadedQ": 31,
+          "sameText": true,
+          "sameFields": true,
+          "sameRegistration": true,
+          "beforeHash": "eb80d1d5eb6d6cc6f6e49bbb01b7f932fd2ce4a6fb18472f1878f55b6e19db98",
+          "afterHash": "eb80d1d5eb6d6cc6f6e49bbb01b7f932fd2ce4a6fb18472f1878f55b6e19db98"
+        }
+      ],
+      "failures": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "actions": 100,
+      "browserMs": 33979,
+      "panelSha256": "510ebb023147ce6c25cbbf2610f14b565dc5b6d8ad213e8258f4fe7c6ad114bf",
+      "artifact": {
+        "kind": "exact repository source package",
+        "entry": "C:/Users/dquan/Projects/Republic-career-fix/index.html",
+        "entrySha256": "3eeb5f701e14a953585da1529de67c0a4c7a23f4fc21cfb3533836cc1306235b",
+        "srcTreeSha256": "930b348134589a4c61d47d80fd2b6a49ec97ea34ac4c8fea604a735007ee403a",
+        "careerJsSha256": "cc0d4b4e812b86f1684d1ef750d868f98af3d59dccd29dee1a93a194994b8aea",
+        "candidacyJsSha256": "cbf4d88eb355a45f5c9b97e42a0e5e6c23a5327ad5078f78a0d117a8100c3dc2",
+        "contestJsSha256": "ff246c6b17720656e04fed59909761f75f5c3aefcf6dbcd062c2b728ebb27d41",
+        "congressJsSha256": "3f1e45827535046751c01f8f98fc6ceba696a6f41ea6c7f24509b83152af7173"
+      }
+    },
+    {
+      "id": "nv-d-9105",
+      "state": "NV",
+      "party": "D",
+      "seed": 9105,
+      "kind": "trigger",
+      "status": "completed",
+      "q": 31,
+      "target": {
+        "q": 23,
+        "nextY": 2034,
+        "availSS": true,
+        "legalSS": false,
+        "targetId": 1551,
+        "targetCls": 1,
+        "seatUpTarget": true,
+        "seatUpMeOld": false
+      },
+      "registration": {
+        "accepted": true,
+        "q": 24,
+        "before": {
+          "q": 24,
+          "cash": 0,
+          "run": "seat",
+          "camp": {
+            "id": 11,
+            "k": "seat",
+            "yr": 2034,
+            "ch": "SH",
+            "seat": 0,
+            "seatName": "Jordan Ellis",
+            "seatCls": 0,
+            "fl": 0,
+            "ph": "prim",
+            "out": null,
+            "inRace": true,
+            "myInRace": true,
+            "nomMe": false,
+            "runs": true
+          },
+          "fld": {}
+        },
+        "after": {
+          "q": 24,
+          "cash": 0,
+          "run": "ss",
+          "camp": {
+            "id": 12,
+            "k": "ss",
+            "yr": 2034,
+            "ch": "SS",
+            "seat": 1551,
+            "seatName": "Lee Hayes",
+            "seatCls": 1,
+            "fl": 1,
+            "ph": "prim",
+            "out": null,
+            "inRace": true,
+            "myInRace": true,
+            "nomMe": false,
+            "runs": true
+          },
+          "fld": {
+            "ss": 1
+          },
+          "registered": true,
+          "mismatch": false,
+          "kindForSS": "ss",
+          "availSS": {
+            "ok": 1,
+            "why": "Seats are on the ballot this year."
+          },
+          "legalSS": {
+            "ok": true,
+            "bar": "",
+            "items": [
+              {
+                "t": "Minimum age",
+                "have": "46",
+                "need": "25",
+                "ok": true
+              },
+              {
+                "t": "Resident of Nevada",
+                "have": "met",
+                "need": "",
+                "ok": true,
+                "note": "Your character is a lifelong resident of Nevada."
+              },
+              {
+                "t": "Candidate petition signatures",
+                "have": "175 signatures",
+                "need": "150 signatures",
+                "ok": true,
+                "note": "Your signatures qualify you for the ballot."
+              }
+            ]
+          }
+        },
+        "checks": {
+          "runIsSS": true,
+          "campIsSS": true,
+          "campChSS": true,
+          "campYr": 2034,
+          "targetId": 1551,
+          "targetMatchesCampSeat": true,
+          "targetCls": 1,
+          "seatUpTarget": true,
+          "seatUpMeOld": false,
+          "fl": 1,
+          "registered": true,
+          "mismatch": false,
+          "kindForIsSS": true,
+          "phase": "prim",
+          "feePaid": 0,
+          "id": 12,
+          "cid": 12
+        }
+      },
+      "outcome": {
+        "q": 31,
+        "offBefore": 0,
+        "offAfter": -1,
+        "officeAfter": "Former official",
+        "runAfter": "none",
+        "campAfter": null,
+        "primary": {
+          "q": 29,
+          "out": "primary",
+          "nomParty": false,
+          "campId": 12
+        },
+        "primaryNomineePlayer": false,
+        "elections": [
+          {
+            "q": 30,
+            "yr": 2034,
+            "k": "ss",
+            "pl": true,
+            "mine": true,
+            "w": "Lee Hayes",
+            "wp": "D",
+            "cons": "You were eliminated before November. You keep your current office. Lee Hayes is the new face to watch.",
+            "title": "2034 State Senate election",
+            "seen": 0,
+            "myShare": null,
+            "playerWon": false,
+            "officeAfter": "Former official",
+            "offAfter": -1
+          }
+        ],
+        "higherOfficeWin": false,
+        "naturalLoss": true,
+        "registeredAtFiling": true,
+        "electionCount": 1,
+        "wonCount": 0,
+        "lostCount": 1,
+        "outcomeDomain": "left-office-loss"
+      },
+      "primary": {
+        "q": 29,
+        "out": "primary",
+        "nomParty": false,
+        "campId": 12
+      },
+      "noSeatControl": null,
+      "saveLoad": [
+        {
+          "label": "post-registration",
+          "q": 24,
+          "advancedQ": 25,
+          "loadedQ": 24,
+          "sameText": true,
+          "sameFields": true,
+          "sameRegistration": true,
+          "beforeHash": "4589b5ae4ab0f7d0427c70fe78b222b67496988afcc22feca2ab5e8c346cbba8",
+          "afterHash": "4589b5ae4ab0f7d0427c70fe78b222b67496988afcc22feca2ab5e8c346cbba8"
+        },
+        {
+          "label": "post-outcome",
+          "q": 31,
+          "advancedQ": 32,
+          "loadedQ": 31,
+          "sameText": true,
+          "sameFields": true,
+          "sameRegistration": true,
+          "beforeHash": "483a0f833a47cb8950c4ee82281dd8505245a37e3caf29b83fd6fdde4c8d7f11",
+          "afterHash": "483a0f833a47cb8950c4ee82281dd8505245a37e3caf29b83fd6fdde4c8d7f11"
+        }
+      ],
+      "failures": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "actions": 100,
+      "browserMs": 34266,
+      "panelSha256": "510ebb023147ce6c25cbbf2610f14b565dc5b6d8ad213e8258f4fe7c6ad114bf",
+      "artifact": {
+        "kind": "exact repository source package",
+        "entry": "C:/Users/dquan/Projects/Republic-career-fix/index.html",
+        "entrySha256": "3eeb5f701e14a953585da1529de67c0a4c7a23f4fc21cfb3533836cc1306235b",
+        "srcTreeSha256": "930b348134589a4c61d47d80fd2b6a49ec97ea34ac4c8fea604a735007ee403a",
+        "careerJsSha256": "cc0d4b4e812b86f1684d1ef750d868f98af3d59dccd29dee1a93a194994b8aea",
+        "candidacyJsSha256": "cbf4d88eb355a45f5c9b97e42a0e5e6c23a5327ad5078f78a0d117a8100c3dc2",
+        "contestJsSha256": "ff246c6b17720656e04fed59909761f75f5c3aefcf6dbcd062c2b728ebb27d41",
+        "congressJsSha256": "3f1e45827535046751c01f8f98fc6ceba696a6f41ea6c7f24509b83152af7173"
+      }
+    },
+    {
+      "id": "ne-d-9105",
+      "state": "NE",
+      "party": "D",
+      "seed": 9105,
+      "kind": "no_seat_control",
+      "status": "completed",
+      "q": 23,
+      "target": null,
+      "registration": null,
+      "outcome": null,
+      "primary": null,
+      "noSeatControl": {
+        "q": 23,
+        "availSS": {
+          "ok": 0,
+          "why": "Your state has no separate Senate seat to seek."
+        },
+        "kindForSS": "seat",
+        "senCount": 0,
+        "ssVisible": true,
+        "declarePresent": false,
+        "detail": {
+          "availSS": {
+            "ok": 0,
+            "why": "Your state has no separate Senate seat to seek."
+          },
+          "kind": "seat",
+          "senCount": 0,
+          "hasDeclare": false
+        },
+        "sameText": true,
+        "sameFields": true,
+        "stateText": "CAMPAIGN HEADQUARTERS Jordan Ellis for Nebraska Races, polls and the machine that wins them. ELECTION CYCLE 2034 Filing open THE 2034 ELECTION Choose a path. You may explore offices freely. Eligibility, election timing and filing deadlines govern declaration; how far you get depends on the campaign you build. Nebraska: lower house 2-year terms, elected every even-numbered year; senate 4-year terms, elected in staggered halves, one class each even-numbered year; governor 4-year terms, elected in midterm years (2030, 2034, …). Nebraska Legislature RUNNING Two-year term · One legislative district State Senate NOT ON THE BALLOT Four-year term · One Senate district, larger than a House district Your state has no separate Senate seat to seek. U.S. House FILING FEE NEEDED Two-year term · One congressional district you need a $1,740 filing fee (a typical figure; the statute has not yet been checked) (campaign funds: $0) U.S. Senate FILING FEE NEEDED Six-year term · The whole state you need a $1,740 filing fee (a typical figure; the statute has not yet been checked) (campaign funds: $0) Governor FILING FEE NEEDED Four-year term · The whole state you need a $3,500 filing fee (a typical figure; the statute has not yet been checked) (campaign funds: $0) President NOT ON THE BALLOT Four-year term · The nation, through the Electoral College (270 of 538 to win) Presidents are elected in years divisible by four. Not seeking re-election WITHDRAW Setting aside your filed campaign for the legislative seat. Back to the campaign Your filed campaign is still running. STATE SENATE Four-year term Your state has no separate Senate seat to seek. WHAT THE OFFICE DOES • Vote on state law, the budget and gubernatorial appointments. • Longer terms and a smaller chamber give each member more influence. • Often the step before Congress or a statewide race. LEGAL ELIGIBILITY (NOT A MEASURE OF ABILITY) ✓ Minimum age 45 / 25 ✓ Resident of Nebraska met — Your character is a lifelong resident of Nebraska. ✗ Candidate petition signatures 0 signatures / 150 signatures — A first-time candidate for this office in Nebraska qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do. State constitution: minimum age 25; resident of the state and district. POLITICAL VIABILITY: LONG SHOT ✓ Years in public office 5.8 / 1 ○ Laws you got enacted 0 / 1 ○ Party colleagues who back you 0 / 3 Nothing here is required. Experience, recognition, money and endorsements decide how voters see you, and a thin record makes the race uphill. THE RACE Constituency: A district in Nebraska Incumbent: No sitting incumbent; an open race. Rivals: No named challengers are known yet. CALENDAR Next election for this office: November 7, 2034 Your state has no separate Senate seat to seek. Nothing to declare for this office this cycle. Campaign now Primary Q2 2034 Debate Q3 2034 Election Q4 2034 CAMPAIGN STRATEGY · Q4 2032 Win the nomination 6 quarters to the primary. These are suggestions, not guarantees. 4 schedule slots $0 campaign funds Fundraising Reserve enough money for field work and staff payroll. Raise campaign funds Field organization Paid organizers improve turnout and party standing; field support decays over time. Strengthen field organization Voter outreach Next town hall: housing. No record on it yet; you listen and take notes (+1 campaign favorability; your opponent gains 1.2). Meet voters Campaign overview Compare activities, staff costs, endorsements and the current race. Review your campaign THE PRIMARY — Democratic nomination, 2034 Your standing among Democratic primary voters. The nomination is decided in one round; this standing, not the general-election poll, is what you have to move. D Jordan Ellis you 100.0% You lead the field. Front-runners lose primaries when they stop working the party. THE RACE If you win the nomination: polli"
+      },
+      "saveLoad": [
+        {
+          "label": "no-seat-control",
+          "q": 23,
+          "advancedQ": 24,
+          "loadedQ": 23,
+          "sameText": true,
+          "sameFields": true,
+          "sameRegistration": true,
+          "beforeHash": "3b47a9f7334e22dcf64df396e468f0e986595828a84bb62e62249d3f70f05dfc",
+          "afterHash": "3b47a9f7334e22dcf64df396e468f0e986595828a84bb62e62249d3f70f05dfc"
+        }
+      ],
+      "failures": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "actions": 51,
+      "browserMs": 16096,
+      "panelSha256": "510ebb023147ce6c25cbbf2610f14b565dc5b6d8ad213e8258f4fe7c6ad114bf",
+      "artifact": {
+        "kind": "exact repository source package",
+        "entry": "C:/Users/dquan/Projects/Republic-career-fix/index.html",
+        "entrySha256": "3eeb5f701e14a953585da1529de67c0a4c7a23f4fc21cfb3533836cc1306235b",
+        "srcTreeSha256": "930b348134589a4c61d47d80fd2b6a49ec97ea34ac4c8fea604a735007ee403a",
+        "careerJsSha256": "cc0d4b4e812b86f1684d1ef750d868f98af3d59dccd29dee1a93a194994b8aea",
+        "candidacyJsSha256": "cbf4d88eb355a45f5c9b97e42a0e5e6c23a5327ad5078f78a0d117a8100c3dc2",
+        "contestJsSha256": "ff246c6b17720656e04fed59909761f75f5c3aefcf6dbcd062c2b728ebb27d41",
+        "congressJsSha256": "3f1e45827535046751c01f8f98fc6ceba696a6f41ea6c7f24509b83152af7173"
+      },
+      "sourceText": "CAMPAIGN HEADQUARTERS Jordan Ellis for Nebraska Races, polls and the machine that wins them. ELECTION CYCLE 2034 Filing open THE 2034 ELECTION Choose a path. You may explore offices freely. Eligibility, election timing and filing deadlines govern declaration; how far you get depends on the campaign you build. Nebraska: lower house 2-year terms, elected every even-numbered year; senate 4-year terms, elected in staggered halves, one class each even-numbered year; governor 4-year terms, elected in midterm years (2030, 2034, …). Nebraska Legislature RUNNING Two-year term · One legislative district State Senate NOT ON THE BALLOT Four-year term · One Senate district, larger than a House district Your state has no separate Senate seat to seek. U.S. House FILING FEE NEEDED Two-year term · One congressional district you need a $1,740 filing fee (a typical figure; the statute has not yet been checked) (campaign funds: $0) U.S. Senate FILING FEE NEEDED Six-year term · The whole state you need a $1,740 filing fee (a typical figure; the statute has not yet been checked) (campaign funds: $0) Governor FILING FEE NEEDED Four-year term · The whole state you need a $3,500 filing fee (a typical figure; the statute has not yet been checked) (campaign funds: $0) President NOT ON THE BALLOT Four-year term · The nation, through the Electoral College (270 of 538 to win) Presidents are elected in years divisible by four. Not seeking re-election WITHDRAW Setting aside your filed campaign for the legislative seat. Back to the campaign Your filed campaign is still running. STATE SENATE Four-year term Your state has no separate Senate seat to seek. WHAT THE OFFICE DOES • Vote on state law, the budget and gubernatorial appointments. • Longer terms and a smaller chamber give each member more influence. • Often the step before Congress or a statewide race. LEGAL ELIGIBILITY (NOT A MEASURE OF ABILITY) ✓ Minimum age 45 / 25 ✓ Resident of Nebraska met — Your character is a lifelong resident of Nebraska. ✗ Candidate petition signatures 0 signatures / 150 signatures — A first-time candidate for this office in Nebraska qualifies with 150 valid petition signatures (a typical figure; the statute has not yet been checked), on their own. Names on a community petition do not count; only names on your own candidate petition do. State constitution: minimum age 25; resident of the state and district. POLITICAL VIABILITY: LONG SHOT ✓ Years in public office 5.8 / 1 ○ Laws you got enacted 0 / 1 ○ Party colleagues who back you 0 / 3 Nothing here is required. Experience, recognition, money and endorsements decide how voters see you, and a thin record makes the race uphill. THE RACE Constituency: A district in Nebraska Incumbent: No sitting incumbent; an open race. Rivals: No named challengers are known yet. CALENDAR Next election for this office: November 7, 2034 Your state has no separate Senate seat to seek. Nothing to declare for this office this cycle. Campaign now Primary Q2 2034 Debate Q3 2034 Election Q4 2034 CAMPAIGN STRATEGY · Q4 2032 Win the nomination 6 quarters to the primary. These are suggestions, not guarantees. 4 schedule slots $0 campaign funds Fundraising Reserve enough money for field work and staff payroll. Raise campaign funds Field organization Paid organizers improve turnout and party standing; field support decays over time. Strengthen field organization Voter outreach Next town hall: housing. No record on it yet; you listen and take notes (+1 campaign favorability; your opponent gains 1.2). Meet voters Campaign overview Compare activities, staff costs, endorsements and the current race. Review your campaign THE PRIMARY — Democratic nomination, 2034 Your standing among Democratic primary voters. The nomination is decided in one round; this standing, not the general-election poll, is what you have to move. D Jordan Ellis you 100.0% You lead the field. Front-runners lose primaries when they stop working the party. THE RACE If you win the nomination: polli"
+    }
+  ],
+  "limits": [
+    "Trigger cases were selected because the old code had avail(ss)=true and seatUpC(G.me)=false at q23 in the repaired source; selection used no outcomes. FL uses fixed seed 9103 because FL 9105 no longer reaches that trigger at q23; the failed FL 9105 attempt is retained under raw/attempts-panel-v1/.",
+    "All four filers lost the 2034 primary under the fixed campaign policy (fundraise only) and left their House seat because it was on the same ballot. No natural higher-office win was observed in the real-UI panel; the State Senator transition is verified by the focused unit fixture using the real election resolver, not by a forced RNG result.",
+    "TX D reached 852 of 1,000 required signatures before the real filing deadline with the frozen 4-slot budget; it is reported as a natural blocked filing, not a failure.",
+    "NE has no separate state Senate (G.sen=0); no Declare candidacy control appears and state is unchanged.",
+    "Refusal atomicity for deadline, unqualified/no-funds and held-nomination switches is verified in tests/career-fix-1219.test.js; real UI witnesses no-seat refusal, natural blocked filing, legitimate registrations, save parity and natural outcomes.",
+    "#368 artifact was not used. Entry is this worktree's exact index.html + src/*.js; hashes are in each raw run and summary.exactSource."
+  ]
+}
