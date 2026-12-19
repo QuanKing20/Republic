@@ -1,0 +1,123 @@
+{
+  "schema": "republic-ch81-panel/1",
+  "mission": "CH81",
+  "dispatch": "CH82-1219-v1",
+  "owner": "fb2-ch81-real-career-coverage-1219",
+  "branch": "freebuff/ch81-real-career-coverage-1219",
+  "base": "d32c1212b6e6a766fe9536e458bf75f8942634b4",
+  "frozen_at": "2026-12-19T16:35:00Z",
+  "artifact": {
+    "pr": 368,
+    "head": "8ab5ce3eaed8ce81fb5a3a187956b23f7c9f1d7c",
+    "workflow_run": 50509001366,
+    "workflow_conclusion": "success",
+    "artifact_id": 17318191966,
+    "artifact_name": "republic-ch76-qualified-combined-1219",
+    "artifact_archive_sha256": "5935e3aeffedb8d34557c85248b030abebbfd788b0462a82a5d65fcb8df554dd",
+    "inner_zip": "Republic-CH76-Qualified-Combined-1219.zip",
+    "inner_zip_bytes": 18876051,
+    "inner_zip_sha256": "5acdad87d2bb5f076a004947677ee7809102274fdd145532ceabbf38ed6d2408",
+    "index_sha256": "d4ddbc53f37f11ef0afe5c4c3b976aeda0be20bf9c6292f65ece4d39433ccb69",
+    "entries": 735,
+    "verified_files": 732,
+    "prior_pin": {
+      "run": 50507769252,
+      "head": "d929af74b59e8ca070395dffeb36aef7d6185e67",
+      "artifact_id": 17317302677,
+      "artifact_archive_sha256": "380fa475af8c268169723630de0869fafabd1082930980e30dc2091ee3e734e2",
+      "note": "Earlier qualified artifact; final head advanced by docs-only release marker. Latest qualified run used for primary evidence; both pins recorded."
+    }
+  },
+  "runtime": {
+    "browser": "existing local Playwright Chromium, headless, 1440x900",
+    "playwright_version": "1.65.2",
+    "node": "local system node (same engine for all cases)",
+    "setup": "actual character wizard clicks and typing only",
+    "state_reads": "page.evaluate reads only; no G or R writes and no fixture setup",
+    "output": "isolated under docs/ch81/raw and docs/ch81/shots"
+  },
+  "policy": {
+    "name": "lawful-ladder-pre-registered-v1",
+    "same_for_all_cases": true,
+    "quarter_order": [
+      "clear natural overlays through visible buttons",
+      "answer up to two inbox decisions with affirmative real buttons",
+      "answer story decisions with real buttons: up to three out of office, one in office; fixed preference list",
+      "out of office: recruit program leaders and fundraise through real buttons; collect ballot-access signatures and file through Review/File candidacy when filing is open and legal",
+      "in office: maintain working relationships (mentor/call round/visit), draft and file a bill through Drafting using lab intel ranking, run the bill campaign through Chamber buttons, and fundraise",
+      "when filing is open: read all higher rungs (pres, gov, uss, ush, ss) with the game's avail/legal/ready/viab; record every blocker; prepare ballot access through real signature/fund controls when needed; declare and file the highest rung that is avail && legal && ready && viab >= 0.40 via real Review/File buttons",
+      "while in a live campaign: use real campaign controls (Raise money, field organization, appearance, record ad near election, town halls, debate prep, ask endorsement), with a fixed bounded action budget per quarter",
+      "advance one quarter with the visible advance button, clear overlays, record read-only state"
+    ],
+    "save_load": "once per case while a campaign is active: open Save and Load, select slot 2, click Save; hash saveText(); advance one quarter; open Save and Load, select slot 2, click Load; compare exact saveText() hash and key fields",
+    "no_seed_shopping": true,
+    "no_forced_wins_or_eligibility": true,
+    "no_threshold_changes": true,
+    "timebox_minutes": 45
+  },
+  "cases": [
+    {
+      "id": "oh-d-citizen-8111",
+      "target_runtime": "ch76-package",
+      "state": "OH",
+      "party": "D",
+      "start": "citizen",
+      "seed": 8111,
+      "district": "comp",
+      "age": 34,
+      "background": "teacher",
+      "priorities": ["edu", "hlt"],
+      "max_quarters": 56,
+      "goal": "actual citizen-to-legislator run, then seek the highest lawful/ready higher office"
+    },
+    {
+      "id": "ca-r-office-8112",
+      "target_runtime": "ch76-package",
+      "state": "CA",
+      "party": "R",
+      "start": "office",
+      "seed": 8112,
+      "district": "safe",
+      "age": 42,
+      "background": "teacher",
+      "priorities": ["edu", "hlt"],
+      "max_quarters": 56,
+      "goal": "sitting legislator: pass a law, build allies, seek State Senate or U.S. House"
+    },
+    {
+      "id": "tx-d-office-8113",
+      "target_runtime": "ch76-package",
+      "state": "TX",
+      "party": "D",
+      "start": "office",
+      "seed": 8113,
+      "district": "safe",
+      "age": 38,
+      "background": "teacher",
+      "priorities": ["edu", "hlt"],
+      "max_quarters": 56,
+      "goal": "sitting legislator: pass a law, build allies, seek the highest lawful/ready higher office"
+    },
+    {
+      "id": "ch74-ca-r-office-8112",
+      "target_runtime": "ch74-isolated",
+      "state": "CA",
+      "party": "R",
+      "start": "office",
+      "seed": 8112,
+      "district": "safe",
+      "age": 42,
+      "background": "teacher",
+      "priorities": ["edu", "hlt"],
+      "max_quarters": 56,
+      "goal": "same policy and case as ca-r-office-8112 on the CH74 isolated runtime for bounded comparison"
+    }
+  ],
+  "denominators_to_report": [
+    "attempts vs achieved for each stage: wizard start, first office, first filed bill, first enacted law, first higher-office filing, higher-office election result, office transition or loss, lawful re-entry, mid-campaign save/load exact parity",
+    "blockers by rung and quarter with exact missing readiness items or availability/legality reasons",
+    "candidate card label/status checks against live state",
+    "natural losses retained as outcomes, not defects; reproducible defects isolated separately"
+  ],
+  "expected_outcomes": "No forced result is expected. The panel tests legal access, preparation and real consequence recording; zero or limited higher-office wins are valid findings if blockers are explained. Any hard defect is preserved and isolated without production edits."
+}

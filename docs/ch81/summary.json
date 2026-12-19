@@ -1,0 +1,1516 @@
+{
+  "schema": "republic-ch81-summary/1",
+  "mission": "CH81",
+  "dispatch": "CH82-1219-v1",
+  "generatedAt": "2026-12-19T16:47:34.541Z",
+  "branch": "freebuff/ch81-real-career-coverage-1219",
+  "base": "d32c1212b6e6a766fe9536e458bf75f8942634b4",
+  "frozenPanel": {
+    "path": "docs/ch81/panel.json",
+    "sha256": "e604844b64802ceb6343de06f1c3e745a57e4874a7808319ac36121eecca495c"
+  },
+  "artifact": {
+    "pr": 368,
+    "head": "8ab5ce3eaed8ce81fb5a3a187956b23f7c9f1d7c",
+    "workflow_run": 50509001366,
+    "workflow_conclusion": "success",
+    "artifact_id": 17318191966,
+    "artifact_name": "republic-ch76-qualified-combined-1219",
+    "artifact_archive_sha256": "5935e3aeffedb8d34557c85248b030abebbfd788b0462a82a5d65fcb8df554dd",
+    "inner_zip": "Republic-CH76-Qualified-Combined-1219.zip",
+    "inner_zip_bytes": 18876051,
+    "inner_zip_sha256": "5acdad87d2bb5f076a004947677ee7809102274fdd145532ceabbf38ed6d2408",
+    "index_sha256": "d4ddbc53f37f11ef0afe5c4c3b976aeda0be20bf9c6292f65ece4d39433ccb69",
+    "entries": 735,
+    "verified_files": 732,
+    "prior_pin": {
+      "run": 50507769252,
+      "head": "d929af74b59e8ca070395dffeb36aef7d6185e67",
+      "artifact_id": 17317302677,
+      "artifact_archive_sha256": "380fa475af8c268169723630de0869fafabd1082930980e30dc2091ee3e734e2",
+      "note": "Earlier qualified artifact; final head advanced by docs-only release marker. Latest qualified run used for primary evidence; both pins recorded."
+    }
+  },
+  "runs": [
+    {
+      "id": "oh-d-citizen-8111",
+      "target_runtime": "ch76-package",
+      "status": "completed",
+      "entry": "C:/Users/dquan/AppData/Local/Temp/ch81-art/run/Republic-CH76-Qualified-Combined-1219/Game/index.html",
+      "frozenPanelSha256": "e604844b64802ceb6343de06f1c3e745a57e4874a7808319ac36121eecca495c",
+      "startedAt": "2026-12-19T16:34:43.952Z",
+      "finishedAt": "2026-12-19T16:37:02.520Z",
+      "initial": {
+        "q": 0,
+        "state": "OH",
+        "party": "D",
+        "office": "Private citizen",
+        "off": -1
+      },
+      "final": {
+        "q": 56,
+        "state": "OH",
+        "party": "D",
+        "office": "U.S. Representative",
+        "off": 4,
+        "laws": 1,
+        "lawTitles": [
+          "Permit Reform Act"
+        ],
+        "cash": 0,
+        "campaign": {
+          "k": "seat",
+          "yr": 2042,
+          "inRace": true
+        }
+      },
+      "counts": {
+        "quarters": 57,
+        "actions": 771,
+        "decisions": 107,
+        "campaignActions": 50,
+        "filings": 4,
+        "higherFilings": 1,
+        "ushContests": 1,
+        "ushWins": 1,
+        "ushLosses": 0,
+        "electionsAll": 7,
+        "electionsMine": 7,
+        "transitions": 2,
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "naturalBlockers": 10,
+        "labelMismatches": 0,
+        "saveLoadRuns": 1
+      },
+      "milestones": [
+        "wizardStart",
+        "firstFiling",
+        "saveLoadMidCampaign",
+        "firstCampaign",
+        "firstElectionResult",
+        "electionNightShown",
+        "firstOffice",
+        "firstFiledBill",
+        "firstLaw",
+        "firstHigherFiling",
+        "firstOfficeTransition"
+      ],
+      "filings": [
+        {
+          "q": 3,
+          "k": "seat",
+          "kind": "citizen",
+          "route": "petition",
+          "yr": 2028
+        },
+        {
+          "q": 8,
+          "k": "seat",
+          "kind": "citizen",
+          "route": "petition",
+          "yr": 2030
+        },
+        {
+          "q": 16,
+          "k": "seat",
+          "kind": "citizen",
+          "route": "petition",
+          "yr": 2032
+        },
+        {
+          "q": 44,
+          "k": "ush",
+          "kind": "legislator-higher",
+          "route": "fee",
+          "via": 1,
+          "yr": 2038,
+          "readyMissing": []
+        }
+      ],
+      "higherOfficeElections": [
+        {
+          "q": 46,
+          "k": "ush",
+          "yr": 2038,
+          "sharePct": 55.896856757385194,
+          "won": true,
+          "cons": "You are sworn in as U.S. Representative. The campaign account is spent; your donors expect to be heard, and your opponents will be back."
+        }
+      ],
+      "stateElections": [
+        {
+          "q": 6,
+          "yr": 2028,
+          "sharePct": null,
+          "won": false,
+          "cons": "You were eliminated before November. Your record, relationships and name recognition carry into your next campaign. The next election is 2030: rebuild, raise money, and run again."
+        },
+        {
+          "q": 14,
+          "yr": 2030,
+          "sharePct": 31.20646209108868,
+          "won": false,
+          "cons": "You lost. Your record, relationships and name recognition carry into your next campaign. The next election is 2032: rebuild, raise money, and run again."
+        },
+        {
+          "q": 22,
+          "yr": 2032,
+          "sharePct": 63.84183434296794,
+          "won": true,
+          "cons": "You are sworn in as State Representative. The campaign account is spent; your donors expect to be heard, and your opponents will be back."
+        },
+        {
+          "q": 30,
+          "yr": 2034,
+          "sharePct": 50.757686385310166,
+          "won": true,
+          "cons": "You are sworn in as State Representative. The campaign account is spent; your donors expect to be heard, and your opponents will be back."
+        },
+        {
+          "q": 38,
+          "yr": 2036,
+          "sharePct": 54.48147102642551,
+          "won": true,
+          "cons": "You are sworn in as State Representative. The campaign account is spent; your donors expect to be heard, and your opponents will be back."
+        },
+        {
+          "q": 54,
+          "yr": 2040,
+          "sharePct": 56.2271966041806,
+          "won": true,
+          "cons": "You are sworn in as U.S. Representative. The campaign account is spent; your donors expect to be heard, and your opponents will be back."
+        }
+      ],
+      "transitions": [
+        {
+          "q": 23,
+          "kind": "won-office",
+          "to": "State Representative",
+          "offBefore": -1,
+          "offAfter": 0,
+          "car": [
+            "Elected county party chair",
+            "Led an unfinished project in Highland Green",
+            "Lost the 2030 race for legislative seat",
+            "Led an unfinished project in Highland Green",
+            "Elected: legislative seat, 2032",
+            "Sworn in for the first time"
+          ]
+        },
+        {
+          "q": 47,
+          "kind": "office-transition",
+          "from": "State Representative",
+          "to": "U.S. Representative",
+          "offBefore": 0,
+          "offAfter": 4,
+          "car": [
+            "Led an unfinished project in Highland Green",
+            "Elected: legislative seat, 2032",
+            "Sworn in for the first time",
+            "Elected: legislative seat, 2034",
+            "Elected: legislative seat, 2036",
+            "Elected: U.S. House, 2038"
+          ]
+        }
+      ],
+      "saveLoad": [
+        {
+          "q": 3,
+          "advancedQ": 4,
+          "loadedQ": 3,
+          "campaign": "seat",
+          "sameText": true,
+          "sameFields": true,
+          "beforeHash": "c9be7c4165cf498e21a3e34b72069b292fba4f454b654af759869e2c187ea7ef",
+          "afterHash": "c9be7c4165cf498e21a3e34b72069b292fba4f454b654af759869e2c187ea7ef"
+        }
+      ],
+      "naturalBlockers": [
+        {
+          "q": 0,
+          "label": "citizen ballot access",
+          "why": "{\"ok\":false,\"route\":null,\"sig\":100,\"have\":25,\"fee\":0}"
+        },
+        {
+          "q": 1,
+          "label": "citizen ballot access",
+          "why": "{\"ok\":false,\"route\":null,\"sig\":100,\"have\":53,\"fee\":0}"
+        },
+        {
+          "q": 2,
+          "label": "citizen ballot access",
+          "why": "{\"ok\":false,\"route\":null,\"sig\":100,\"have\":82,\"fee\":0}"
+        },
+        {
+          "q": 7,
+          "label": "citizen ballot access",
+          "why": "{\"ok\":false,\"route\":null,\"sig\":100,\"have\":43,\"fee\":0}"
+        },
+        {
+          "q": 15,
+          "label": "citizen ballot access",
+          "why": "{\"ok\":false,\"route\":null,\"sig\":100,\"have\":78,\"fee\":0}"
+        },
+        {
+          "q": 39,
+          "label": "higher-office filing ush",
+          "why": "you need a $1,740 filing fee (a typical figure; the statute has not yet been checked) (campaign funds: $0)"
+        },
+        {
+          "q": 40,
+          "label": "higher-office filing ush",
+          "why": "you need a $1,740 filing fee (a typical figure; the statute has not yet been checked) (campaign funds: $0)"
+        },
+        {
+          "q": 41,
+          "label": "higher-office filing ush",
+          "why": "you need a $1,740 filing fee (a typical figure; the statute has not yet been checked) (campaign funds: $0)"
+        },
+        {
+          "q": 42,
+          "label": "higher-office filing ush",
+          "why": "you need a $1,740 filing fee (a typical figure; the statute has not yet been checked) (campaign funds: $0)"
+        },
+        {
+          "q": 43,
+          "label": "higher-office filing ush",
+          "why": "you need a $1,740 filing fee (a typical figure; the statute has not yet been checked) (campaign funds: $0)"
+        }
+      ],
+      "blockerLabels": [
+        "citizen ballot access",
+        "higher-office filing ush"
+      ],
+      "blockerSummary": [
+        {
+          "k": "pres",
+          "checks": 25,
+          "available": 12,
+          "ready": 0,
+          "notReady": 12,
+          "legalFail": 0,
+          "missing": {
+            "Years in public office": 12,
+            "Laws you got enacted": 12,
+            "Party colleagues who back you": 12,
+            "Standing with your party’s leaders": 12,
+            "Governor or U.S. senator, or a national profile": 12,
+            "National name recognition": 9
+          }
+        },
+        {
+          "k": "gov",
+          "checks": 25,
+          "available": 13,
+          "ready": 0,
+          "notReady": 13,
+          "legalFail": 0,
+          "missing": {
+            "Years in public office": 10,
+            "Laws you got enacted": 13,
+            "Party colleagues who back you": 12,
+            "Standing with your party’s leaders": 13,
+            "Held higher office, or a statewide profile (4 laws, 40 recognition)": 12
+          }
+        },
+        {
+          "k": "uss",
+          "checks": 25,
+          "available": 13,
+          "ready": 0,
+          "notReady": 13,
+          "legalFail": 0,
+          "missing": {
+            "Years in public office": 10,
+            "Laws you got enacted": 13,
+            "Party colleagues who back you": 12,
+            "Standing with your party’s leaders": 9,
+            "Held higher office, or a statewide profile (4 laws, 40 recognition)": 12
+          }
+        },
+        {
+          "k": "ush",
+          "checks": 25,
+          "available": 18,
+          "ready": 6,
+          "notReady": 12,
+          "legalFail": 6,
+          "missing": {
+            "Years in public office": 6,
+            "Laws you got enacted": 12,
+            "Party colleagues who back you": 5
+          }
+        },
+        {
+          "k": "ss",
+          "checks": 25,
+          "available": 6,
+          "ready": 0,
+          "notReady": 6,
+          "legalFail": 0,
+          "missing": {
+            "Laws you got enacted": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "ca-r-office-8112",
+      "target_runtime": "ch76-package",
+      "status": "completed",
+      "entry": "C:/Users/dquan/AppData/Local/Temp/ch81-art/run/Republic-CH76-Qualified-Combined-1219/Game/index.html",
+      "frozenPanelSha256": "e604844b64802ceb6343de06f1c3e745a57e4874a7808319ac36121eecca495c",
+      "startedAt": "2026-12-19T16:37:31.271Z",
+      "finishedAt": "2026-12-19T16:39:48.259Z",
+      "initial": {
+        "q": 0,
+        "state": "CA",
+        "party": "R",
+        "office": "State Representative",
+        "off": 0
+      },
+      "final": {
+        "q": 56,
+        "state": "CA",
+        "party": "R",
+        "office": "U.S. Representative",
+        "off": 4,
+        "laws": 1,
+        "lawTitles": [
+          "Classroom Funding Act"
+        ],
+        "cash": 10,
+        "campaign": {
+          "k": "seat",
+          "yr": 2042,
+          "inRace": true
+        }
+      },
+      "counts": {
+        "quarters": 57,
+        "actions": 776,
+        "decisions": 99,
+        "campaignActions": 53,
+        "filings": 5,
+        "higherFilings": 2,
+        "ushContests": 2,
+        "ushWins": 1,
+        "ushLosses": 1,
+        "electionsAll": 7,
+        "electionsMine": 7,
+        "transitions": 3,
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "naturalBlockers": 1,
+        "labelMismatches": 0,
+        "saveLoadRuns": 1
+      },
+      "milestones": [
+        "wizardStart",
+        "firstOffice",
+        "firstFiledBill",
+        "firstCampaign",
+        "saveLoadMidCampaign",
+        "firstElectionResult",
+        "electionNightShown",
+        "firstLaw",
+        "firstHigherFiling",
+        "firstLossOrExit",
+        "firstFiling",
+        "firstOfficeTransition"
+      ],
+      "filings": [
+        {
+          "q": 20,
+          "k": "ush",
+          "kind": "legislator-higher",
+          "route": "fee",
+          "via": 1,
+          "yr": 2032,
+          "readyMissing": []
+        },
+        {
+          "q": 23,
+          "k": "seat",
+          "kind": "citizen",
+          "route": "petition",
+          "yr": 2034
+        },
+        {
+          "q": 32,
+          "k": "seat",
+          "kind": "citizen",
+          "route": "petition",
+          "yr": 2036
+        },
+        {
+          "q": 39,
+          "k": "seat",
+          "kind": "citizen",
+          "route": "petition",
+          "yr": 2038
+        },
+        {
+          "q": 52,
+          "k": "ush",
+          "kind": "legislator-higher",
+          "route": "fee",
+          "via": 1,
+          "yr": 2040,
+          "readyMissing": []
+        }
+      ],
+      "higherOfficeElections": [
+        {
+          "q": 22,
+          "k": "ush",
+          "yr": 2032,
+          "sharePct": null,
+          "won": false,
+          "cons": "You were eliminated before November. You keep your current office. Priya Lombardi is the new face to watch."
+        },
+        {
+          "q": 54,
+          "k": "ush",
+          "yr": 2040,
+          "sharePct": 56.53072792042166,
+          "won": true,
+          "cons": "You are sworn in as U.S. Representative. The campaign account is spent; your donors expect to be heard, and your opponents will be back."
+        }
+      ],
+      "stateElections": [
+        {
+          "q": 6,
+          "yr": 2028,
+          "sharePct": 63.40050231516401,
+          "won": true,
+          "cons": "You are sworn in as State Representative. The campaign account is spent; your donors expect to be heard, and your opponents will be back."
+        },
+        {
+          "q": 14,
+          "yr": 2030,
+          "sharePct": 71.13220404151154,
+          "won": true,
+          "cons": "You are sworn in as State Representative. The campaign account is spent; your donors expect to be heard, and your opponents will be back."
+        },
+        {
+          "q": 30,
+          "yr": 2034,
+          "sharePct": 39.23908843034521,
+          "won": false,
+          "cons": "You lost. Your record, relationships and name recognition carry into your next campaign. The next election is 2036: rebuild, raise money, and run again."
+        },
+        {
+          "q": 38,
+          "yr": 2036,
+          "sharePct": 34.24913100454964,
+          "won": false,
+          "cons": "You lost. Your record, relationships and name recognition carry into your next campaign. The next election is 2038: rebuild, raise money, and run again."
+        },
+        {
+          "q": 46,
+          "yr": 2038,
+          "sharePct": 65.17455879194652,
+          "won": true,
+          "cons": "You are sworn in as State Representative. The campaign account is spent; your donors expect to be heard, and your opponents will be back."
+        }
+      ],
+      "transitions": [
+        {
+          "q": 23,
+          "kind": "left-office",
+          "from": "State Representative",
+          "offBefore": 0,
+          "offAfter": -1,
+          "car": [
+            "Elected: legislative seat, 2028",
+            "Elected: legislative seat, 2030",
+            "Lost the 2032 race for U.S. House"
+          ]
+        },
+        {
+          "q": 47,
+          "kind": "won-office",
+          "to": "State Representative",
+          "offBefore": -1,
+          "offAfter": 0,
+          "car": [
+            "Lost the 2034 race for legislative seat",
+            "Opened a free tutoring program in Fox Run",
+            "Lost the 2036 race for legislative seat",
+            "Opened a free tutoring program in Fox Run",
+            "Led an unfinished project in Fox Run",
+            "Elected: legislative seat, 2038"
+          ]
+        },
+        {
+          "q": 55,
+          "kind": "office-transition",
+          "from": "State Representative",
+          "to": "U.S. Representative",
+          "offBefore": 0,
+          "offAfter": 4,
+          "car": [
+            "Opened a free tutoring program in Fox Run",
+            "Lost the 2036 race for legislative seat",
+            "Opened a free tutoring program in Fox Run",
+            "Led an unfinished project in Fox Run",
+            "Elected: legislative seat, 2038",
+            "Elected: U.S. House, 2040"
+          ]
+        }
+      ],
+      "saveLoad": [
+        {
+          "q": 1,
+          "advancedQ": 2,
+          "loadedQ": 1,
+          "campaign": "seat",
+          "sameText": true,
+          "sameFields": true,
+          "beforeHash": "16e973a7976d14df74541a58688335312e82a0700e4d300c73cb4b0c05de9797",
+          "afterHash": "16e973a7976d14df74541a58688335312e82a0700e4d300c73cb4b0c05de9797"
+        }
+      ],
+      "naturalBlockers": [
+        {
+          "q": 31,
+          "label": "citizen ballot access",
+          "why": "{\"ok\":false,\"route\":null,\"sig\":100,\"have\":57,\"fee\":0}"
+        }
+      ],
+      "blockerLabels": [
+        "citizen ballot access"
+      ],
+      "blockerSummary": [
+        {
+          "k": "pres",
+          "checks": 25,
+          "available": 18,
+          "ready": 0,
+          "notReady": 18,
+          "legalFail": 0,
+          "missing": {
+            "Years in public office": 18,
+            "Laws you got enacted": 18,
+            "Party colleagues who back you": 18,
+            "Standing with your party’s leaders": 18,
+            "Governor or U.S. senator, or a national profile": 18,
+            "National name recognition": 18
+          }
+        },
+        {
+          "k": "gov",
+          "checks": 25,
+          "available": 7,
+          "ready": 0,
+          "notReady": 7,
+          "legalFail": 0,
+          "missing": {
+            "Years in public office": 6,
+            "Laws you got enacted": 7,
+            "Party colleagues who back you": 7,
+            "Standing with your party’s leaders": 6,
+            "Held higher office, or a statewide profile (4 laws, 40 recognition)": 6
+          }
+        },
+        {
+          "k": "uss",
+          "checks": 25,
+          "available": 13,
+          "ready": 0,
+          "notReady": 13,
+          "legalFail": 0,
+          "missing": {
+            "Years in public office": 11,
+            "Laws you got enacted": 13,
+            "Party colleagues who back you": 13,
+            "Standing with your party’s leaders": 6,
+            "Held higher office, or a statewide profile (4 laws, 40 recognition)": 12
+          }
+        },
+        {
+          "k": "ush",
+          "checks": 25,
+          "available": 24,
+          "ready": 2,
+          "notReady": 22,
+          "legalFail": 0,
+          "missing": {
+            "Years in public office": 6,
+            "Laws you got enacted": 12,
+            "Party colleagues who back you": 22
+          }
+        },
+        {
+          "k": "ss",
+          "checks": 25,
+          "available": 12,
+          "ready": 0,
+          "notReady": 12,
+          "legalFail": 0,
+          "missing": {
+            "Years in public office": 5,
+            "Laws you got enacted": 12,
+            "Party colleagues who back you": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "tx-d-office-8113",
+      "target_runtime": "ch76-package",
+      "status": "completed",
+      "entry": "C:/Users/dquan/AppData/Local/Temp/ch81-art/run/Republic-CH76-Qualified-Combined-1219/Game/index.html",
+      "frozenPanelSha256": "e604844b64802ceb6343de06f1c3e745a57e4874a7808319ac36121eecca495c",
+      "startedAt": "2026-12-19T16:40:00.022Z",
+      "finishedAt": "2026-12-19T16:42:17.168Z",
+      "initial": {
+        "q": 0,
+        "state": "TX",
+        "party": "D",
+        "office": "State Representative",
+        "off": 0
+      },
+      "final": {
+        "q": 56,
+        "state": "TX",
+        "party": "D",
+        "office": "State Representative",
+        "off": 0,
+        "laws": 1,
+        "lawTitles": [
+          "Permit Reform Act"
+        ],
+        "cash": 0,
+        "campaign": {
+          "k": "seat",
+          "yr": 2042,
+          "inRace": true
+        }
+      },
+      "counts": {
+        "quarters": 57,
+        "actions": 766,
+        "decisions": 113,
+        "campaignActions": 43,
+        "filings": 3,
+        "higherFilings": 2,
+        "ushContests": 2,
+        "ushWins": 0,
+        "ushLosses": 2,
+        "electionsAll": 7,
+        "electionsMine": 6,
+        "transitions": 4,
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "naturalBlockers": 13,
+        "labelMismatches": 0,
+        "saveLoadRuns": 1
+      },
+      "milestones": [
+        "wizardStart",
+        "firstOffice",
+        "firstFiledBill",
+        "firstCampaign",
+        "saveLoadMidCampaign",
+        "firstElectionResult",
+        "electionNightShown",
+        "firstLaw",
+        "firstHigherFiling",
+        "firstLossOrExit",
+        "firstFiling"
+      ],
+      "filings": [
+        {
+          "q": 18,
+          "k": "ush",
+          "kind": "legislator-higher",
+          "route": "fee",
+          "via": 1,
+          "yr": 2032,
+          "readyMissing": []
+        },
+        {
+          "q": 31,
+          "k": "seat",
+          "kind": "citizen",
+          "route": "fee",
+          "yr": 2036
+        },
+        {
+          "q": 41,
+          "k": "ush",
+          "kind": "legislator-higher",
+          "route": "fee",
+          "via": 1,
+          "yr": 2038,
+          "readyMissing": []
+        }
+      ],
+      "higherOfficeElections": [
+        {
+          "q": 22,
+          "k": "ush",
+          "yr": 2032,
+          "sharePct": null,
+          "won": false,
+          "cons": "You were eliminated before November. You keep your current office. Hugo Gomez is the new face to watch."
+        },
+        {
+          "q": 46,
+          "k": "ush",
+          "yr": 2038,
+          "sharePct": null,
+          "won": false,
+          "cons": "You were eliminated before November. You keep your current office. Hugo Gomez is the new face to watch."
+        }
+      ],
+      "stateElections": [
+        {
+          "q": 6,
+          "yr": 2028,
+          "sharePct": 65.73123783739081,
+          "won": true,
+          "cons": "You are sworn in as State Representative. The campaign account is spent; your donors expect to be heard, and your opponents will be back."
+        },
+        {
+          "q": 14,
+          "yr": 2030,
+          "sharePct": 74.23819018731389,
+          "won": true,
+          "cons": "You are sworn in as State Representative. The campaign account is spent; your donors expect to be heard, and your opponents will be back."
+        },
+        {
+          "q": 38,
+          "yr": 2036,
+          "sharePct": 69.53558337991919,
+          "won": true,
+          "cons": "You are sworn in as State Representative. The campaign account is spent; your donors expect to be heard, and your opponents will be back."
+        },
+        {
+          "q": 54,
+          "yr": 2040,
+          "sharePct": 69.09778041391282,
+          "won": true,
+          "cons": "You are sworn in as State Representative. The campaign account is spent; your donors expect to be heard, and your opponents will be back."
+        }
+      ],
+      "transitions": [
+        {
+          "q": 23,
+          "kind": "left-office",
+          "from": "State Representative",
+          "offBefore": 0,
+          "offAfter": -1,
+          "car": [
+            "Elected: legislative seat, 2028",
+            "Elected: legislative seat, 2030",
+            "Lost the 2032 race for U.S. House"
+          ]
+        },
+        {
+          "q": 39,
+          "kind": "won-office",
+          "to": "State Representative",
+          "offBefore": -1,
+          "offAfter": 0,
+          "car": [
+            "Lost the 2032 race for U.S. House",
+            "Left office after 6 years in public life",
+            "Lost the special election for Morgan Mahoney’s seat",
+            "Opened a free tutoring program in Maple Heights",
+            "Opened a free tutoring program in Maple Heights",
+            "Elected: legislative seat, 2036"
+          ]
+        },
+        {
+          "q": 47,
+          "kind": "left-office",
+          "from": "State Representative",
+          "offBefore": 0,
+          "offAfter": -1,
+          "car": [
+            "Left office after 6 years in public life",
+            "Lost the special election for Morgan Mahoney’s seat",
+            "Opened a free tutoring program in Maple Heights",
+            "Opened a free tutoring program in Maple Heights",
+            "Elected: legislative seat, 2036",
+            "Lost the 2038 race for U.S. House"
+          ]
+        },
+        {
+          "q": 55,
+          "kind": "won-office",
+          "to": "State Representative",
+          "offBefore": -1,
+          "offAfter": 0,
+          "car": [
+            "Opened a free tutoring program in Maple Heights",
+            "Elected: legislative seat, 2036",
+            "Lost the 2038 race for U.S. House",
+            "Left office after 8 years in public life",
+            "Led an unfinished project in Maple Heights",
+            "Elected: legislative seat, 2040"
+          ]
+        }
+      ],
+      "saveLoad": [
+        {
+          "q": 1,
+          "advancedQ": 2,
+          "loadedQ": 1,
+          "campaign": "seat",
+          "sameText": true,
+          "sameFields": true,
+          "beforeHash": "143e07c2cf6bd4f6d95d0d4294e7a4c79ffb21eea933c6d25858bce125fed686",
+          "afterHash": "143e07c2cf6bd4f6d95d0d4294e7a4c79ffb21eea933c6d25858bce125fed686"
+        }
+      ],
+      "naturalBlockers": [
+        {
+          "q": 15,
+          "label": "higher-office filing ush",
+          "why": "you need a $1,740 filing fee (a typical figure; the statute has not yet been checked) (campaign funds: $0)"
+        },
+        {
+          "q": 16,
+          "label": "higher-office filing ush",
+          "why": "you need a $1,740 filing fee (a typical figure; the statute has not yet been checked) (campaign funds: $0)"
+        },
+        {
+          "q": 17,
+          "label": "higher-office filing ush",
+          "why": "you need a $1,740 filing fee (a typical figure; the statute has not yet been checked) (campaign funds: $0)"
+        },
+        {
+          "q": 23,
+          "label": "citizen ballot access",
+          "why": "{\"ok\":false,\"route\":null,\"sig\":500,\"have\":168,\"fee\":0.75}"
+        },
+        {
+          "q": 24,
+          "label": "citizen ballot access",
+          "why": "{\"ok\":false,\"route\":null,\"sig\":500,\"have\":294,\"fee\":0.75}"
+        },
+        {
+          "q": 25,
+          "label": "citizen ballot access",
+          "why": "{\"ok\":false,\"route\":null,\"sig\":500,\"have\":337,\"fee\":0.75}"
+        },
+        {
+          "q": 26,
+          "label": "citizen ballot access",
+          "why": "{\"ok\":false,\"route\":null,\"sig\":500,\"have\":381,\"fee\":0.75}"
+        },
+        {
+          "q": 27,
+          "label": "citizen ballot access",
+          "why": "{\"ok\":false,\"route\":null,\"sig\":500,\"have\":425,\"fee\":0.75}"
+        },
+        {
+          "q": 28,
+          "label": "citizen ballot access",
+          "why": "{\"ok\":false,\"route\":null,\"sig\":500,\"have\":490,\"fee\":0.75}"
+        },
+        {
+          "q": 39,
+          "label": "higher-office filing ush",
+          "why": "you need a $1,740 filing fee (a typical figure; the statute has not yet been checked) (campaign funds: $0)"
+        },
+        {
+          "q": 40,
+          "label": "higher-office filing ush",
+          "why": "you need a $1,740 filing fee (a typical figure; the statute has not yet been checked) (campaign funds: $0)"
+        },
+        {
+          "q": 47,
+          "label": "citizen ballot access",
+          "why": "{\"ok\":false,\"route\":null,\"sig\":500,\"have\":220,\"fee\":0.75}"
+        },
+        {
+          "q": 55,
+          "label": "higher-office filing ush",
+          "why": "you need a $1,740 filing fee (a typical figure; the statute has not yet been checked) (campaign funds: $0)"
+        }
+      ],
+      "blockerLabels": [
+        "higher-office filing ush",
+        "citizen ballot access"
+      ],
+      "blockerSummary": [
+        {
+          "k": "pres",
+          "checks": 20,
+          "available": 10,
+          "ready": 0,
+          "notReady": 10,
+          "legalFail": 0,
+          "missing": {
+            "Years in public office": 10,
+            "Laws you got enacted": 10,
+            "Party colleagues who back you": 10,
+            "Standing with your party’s leaders": 10,
+            "Governor or U.S. senator, or a national profile": 10,
+            "National name recognition": 10
+          }
+        },
+        {
+          "k": "gov",
+          "checks": 20,
+          "available": 10,
+          "ready": 0,
+          "notReady": 10,
+          "legalFail": 0,
+          "missing": {
+            "Years in public office": 6,
+            "Laws you got enacted": 10,
+            "Party colleagues who back you": 10,
+            "Standing with your party’s leaders": 10,
+            "Held higher office, or a statewide profile (4 laws, 40 recognition)": 10
+          }
+        },
+        {
+          "k": "uss",
+          "checks": 20,
+          "available": 13,
+          "ready": 0,
+          "notReady": 13,
+          "legalFail": 0,
+          "missing": {
+            "Years in public office": 12,
+            "Laws you got enacted": 13,
+            "Party colleagues who back you": 13,
+            "Standing with your party’s leaders": 13,
+            "Held higher office, or a statewide profile (4 laws, 40 recognition)": 13
+          }
+        },
+        {
+          "k": "ush",
+          "checks": 20,
+          "available": 20,
+          "ready": 8,
+          "notReady": 12,
+          "legalFail": 8,
+          "missing": {
+            "Years in public office": 6,
+            "Laws you got enacted": 12,
+            "Party colleagues who back you": 8
+          }
+        },
+        {
+          "k": "ss",
+          "checks": 20,
+          "available": 6,
+          "ready": 0,
+          "notReady": 6,
+          "legalFail": 0,
+          "missing": {
+            "Laws you got enacted": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch74-ca-r-office-8112",
+      "target_runtime": "ch74-isolated",
+      "status": "completed",
+      "entry": "C:/Users/dquan/Projects/Republic-ch74/index.html",
+      "frozenPanelSha256": "e604844b64802ceb6343de06f1c3e745a57e4874a7808319ac36121eecca495c",
+      "startedAt": "2026-12-19T16:42:35.002Z",
+      "finishedAt": "2026-12-19T16:45:00.444Z",
+      "initial": {
+        "q": 0,
+        "state": "CA",
+        "party": "R",
+        "office": "State Representative",
+        "off": 0
+      },
+      "final": {
+        "q": 56,
+        "state": "CA",
+        "party": "R",
+        "office": "U.S. Representative",
+        "off": 4,
+        "laws": 3,
+        "lawTitles": [
+          "Classroom Funding Act",
+          "Classroom Funding Act",
+          "Roads and Bridges Act"
+        ],
+        "cash": 25,
+        "campaign": {
+          "k": "seat",
+          "yr": 2042,
+          "inRace": true
+        }
+      },
+      "counts": {
+        "quarters": 57,
+        "actions": 980,
+        "decisions": 82,
+        "campaignActions": 106,
+        "filings": 4,
+        "higherFilings": 2,
+        "ushContests": 2,
+        "ushWins": 1,
+        "ushLosses": 1,
+        "electionsAll": 7,
+        "electionsMine": 7,
+        "transitions": 3,
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "naturalBlockers": 6,
+        "labelMismatches": 0,
+        "saveLoadRuns": 1
+      },
+      "milestones": [
+        "wizardStart",
+        "firstOffice",
+        "firstFiledBill",
+        "firstCampaign",
+        "saveLoadMidCampaign",
+        "firstElectionResult",
+        "electionNightShown",
+        "firstLaw",
+        "firstHigherFiling",
+        "firstLossOrExit",
+        "firstFiling",
+        "firstOfficeTransition"
+      ],
+      "filings": [
+        {
+          "q": 16,
+          "k": "ush",
+          "kind": "legislator-higher",
+          "route": "fee",
+          "via": 1,
+          "yr": 2032,
+          "readyMissing": []
+        },
+        {
+          "q": 23,
+          "k": "seat",
+          "kind": "citizen",
+          "route": "petition",
+          "yr": 2034
+        },
+        {
+          "q": 32,
+          "k": "seat",
+          "kind": "citizen",
+          "route": "petition",
+          "yr": 2036
+        },
+        {
+          "q": 49,
+          "k": "ush",
+          "kind": "legislator-higher",
+          "route": "fee",
+          "via": 1,
+          "yr": 2040,
+          "readyMissing": []
+        }
+      ],
+      "higherOfficeElections": [
+        {
+          "q": 22,
+          "k": "ush",
+          "yr": 2032,
+          "sharePct": null,
+          "won": false,
+          "cons": "You were eliminated before November. You keep your current office. Priya Lombardi is the new face to watch."
+        },
+        {
+          "q": 54,
+          "k": "ush",
+          "yr": 2040,
+          "sharePct": 66.61883043935512,
+          "won": true,
+          "cons": "You are sworn in as U.S. Representative. The campaign account is spent; your donors expect to be heard, and your opponents will be back."
+        }
+      ],
+      "stateElections": [
+        {
+          "q": 6,
+          "yr": 2028,
+          "sharePct": 62.83921408016596,
+          "won": true,
+          "cons": "You are sworn in as State Representative. The campaign account is spent; your donors expect to be heard, and your opponents will be back."
+        },
+        {
+          "q": 14,
+          "yr": 2030,
+          "sharePct": 74.58012520664494,
+          "won": true,
+          "cons": "You are sworn in as State Representative. The campaign account is spent; your donors expect to be heard, and your opponents will be back."
+        },
+        {
+          "q": 30,
+          "yr": 2034,
+          "sharePct": 35.89926734360702,
+          "won": false,
+          "cons": "You lost. Your record, relationships and name recognition carry into your next campaign. The next election is 2036: rebuild, raise money, and run again."
+        },
+        {
+          "q": 38,
+          "yr": 2036,
+          "sharePct": 65.87543964379472,
+          "won": true,
+          "cons": "You are sworn in as State Representative. The campaign account is spent; your donors expect to be heard, and your opponents will be back."
+        },
+        {
+          "q": 46,
+          "yr": 2038,
+          "sharePct": 67.72907543579062,
+          "won": true,
+          "cons": "You are sworn in as State Representative. The campaign account is spent; your donors expect to be heard, and your opponents will be back."
+        }
+      ],
+      "transitions": [
+        {
+          "q": 23,
+          "kind": "left-office",
+          "from": "State Representative",
+          "offBefore": 0,
+          "offAfter": -1,
+          "car": [
+            "Elected: legislative seat, 2028",
+            "Elected: legislative seat, 2030",
+            "Lost the 2032 race for U.S. House"
+          ]
+        },
+        {
+          "q": 39,
+          "kind": "won-office",
+          "to": "State Representative",
+          "offBefore": -1,
+          "offAfter": 0,
+          "car": [
+            "Lost the special election for Casey Brooks’s seat",
+            "Elected county party chair",
+            "Opened a free tutoring program in Fox Run",
+            "Lost the 2034 race for legislative seat",
+            "Opened a free tutoring program in Fox Run",
+            "Elected: legislative seat, 2036"
+          ]
+        },
+        {
+          "q": 55,
+          "kind": "office-transition",
+          "from": "State Representative",
+          "to": "U.S. Representative",
+          "offBefore": 0,
+          "offAfter": 4,
+          "car": [
+            "Opened a free tutoring program in Fox Run",
+            "Lost the 2034 race for legislative seat",
+            "Opened a free tutoring program in Fox Run",
+            "Elected: legislative seat, 2036",
+            "Elected: legislative seat, 2038",
+            "Elected: U.S. House, 2040"
+          ]
+        }
+      ],
+      "saveLoad": [
+        {
+          "q": 1,
+          "advancedQ": 2,
+          "loadedQ": 1,
+          "campaign": "seat",
+          "sameText": true,
+          "sameFields": true,
+          "beforeHash": "d7db007b881c6d08263560e9a12ca30ed8eb9d629f29021cc2619d0b3366e2ba",
+          "afterHash": "d7db007b881c6d08263560e9a12ca30ed8eb9d629f29021cc2619d0b3366e2ba"
+        }
+      ],
+      "naturalBlockers": [
+        {
+          "q": 31,
+          "label": "citizen ballot access",
+          "why": "{\"ok\":false,\"route\":null,\"sig\":100,\"have\":55,\"fee\":0}"
+        },
+        {
+          "q": 39,
+          "label": "higher-office filing ss",
+          "why": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures"
+        },
+        {
+          "q": 41,
+          "label": "higher-office filing ss",
+          "why": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 0 signatures"
+        },
+        {
+          "q": 42,
+          "label": "higher-office filing ss",
+          "why": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 114 signatures"
+        },
+        {
+          "q": 43,
+          "label": "higher-office filing ss",
+          "why": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 114 signatures"
+        },
+        {
+          "q": 44,
+          "label": "higher-office filing ss",
+          "why": "you need 150 valid petition signatures (a typical figure; the statute has not yet been checked) and have 114 signatures"
+        }
+      ],
+      "blockerLabels": [
+        "citizen ballot access",
+        "higher-office filing ss"
+      ],
+      "blockerSummary": [
+        {
+          "k": "pres",
+          "checks": 24,
+          "available": 11,
+          "ready": 0,
+          "notReady": 11,
+          "legalFail": 0,
+          "missing": {
+            "Years in public office": 11,
+            "Laws you got enacted": 11,
+            "Party colleagues who back you": 11,
+            "Standing with your party’s leaders": 11,
+            "Governor or U.S. senator, or a national profile": 11,
+            "National name recognition": 11
+          }
+        },
+        {
+          "k": "gov",
+          "checks": 24,
+          "available": 13,
+          "ready": 0,
+          "notReady": 13,
+          "legalFail": 0,
+          "missing": {
+            "Years in public office": 6,
+            "Laws you got enacted": 6,
+            "Party colleagues who back you": 13,
+            "Standing with your party’s leaders": 1,
+            "Held higher office, or a statewide profile (4 laws, 40 recognition)": 12
+          }
+        },
+        {
+          "k": "uss",
+          "checks": 24,
+          "available": 15,
+          "ready": 0,
+          "notReady": 15,
+          "legalFail": 0,
+          "missing": {
+            "Years in public office": 8,
+            "Laws you got enacted": 8,
+            "Party colleagues who back you": 15,
+            "Standing with your party’s leaders": 1,
+            "Held higher office, or a statewide profile (4 laws, 40 recognition)": 14
+          }
+        },
+        {
+          "k": "ush",
+          "checks": 24,
+          "available": 23,
+          "ready": 2,
+          "notReady": 21,
+          "legalFail": 0,
+          "missing": {
+            "Years in public office": 6,
+            "Laws you got enacted": 8,
+            "Party colleagues who back you": 21
+          }
+        },
+        {
+          "k": "ss",
+          "checks": 24,
+          "available": 18,
+          "ready": 5,
+          "notReady": 13,
+          "legalFail": 5,
+          "missing": {
+            "Years in public office": 5,
+            "Laws you got enacted": 8,
+            "Party colleagues who back you": 13
+          }
+        }
+      ]
+    }
+  ],
+  "denominators": {
+    "wizard_start": {
+      "attempted": 4,
+      "achieved": 4
+    },
+    "sitting_legislator_start": {
+      "attempted": 3,
+      "achieved": 3
+    },
+    "citizen_start_to_office": {
+      "attempted": 1,
+      "achieved": 1
+    },
+    "first_bill_filed": {
+      "attempted": 4,
+      "achieved": 4
+    },
+    "first_law_enacted": {
+      "attempted": 4,
+      "achieved": 4
+    },
+    "higher_office_filing_any": {
+      "attempted": 4,
+      "achieved": 4
+    },
+    "us_house_filing": {
+      "attempted": 4,
+      "achieved": 4
+    },
+    "state_senate_filing": {
+      "attemptedCases": 1,
+      "achievedCases": 0,
+      "note": "One legislator policy attempted lawful State Senate ballot preparation; no filing succeeded."
+    },
+    "governor_filing": {
+      "attempted": 0,
+      "achieved": 0,
+      "note": "0 attempts and 0 successes in this frozen panel; readiness blockers recorded."
+    },
+    "us_senate_filing": {
+      "attempted": 0,
+      "achieved": 0,
+      "note": "0 attempts and 0 successes in this frozen panel; readiness/availability blockers recorded."
+    },
+    "president_filing": {
+      "attempted": 0,
+      "achieved": 0,
+      "note": "0 attempts and 0 successes in this frozen panel; readiness blockers recorded."
+    },
+    "higher_office_win_any": {
+      "attemptedCases": 4,
+      "achievedCases": 3
+    },
+    "us_house_contests": {
+      "contests": 7,
+      "wins": 3,
+      "losses": 4
+    },
+    "natural_election_losses_any": {
+      "attemptedCases": 4,
+      "achievedCases": 4
+    },
+    "post_office_loss_or_exit": {
+      "attemptedCases": 4,
+      "achievedCases": 3
+    },
+    "lawful_reentry_filing_after_loss": {
+      "attemptedCases": 4,
+      "achievedCases": 4
+    },
+    "save_load_midcampaign_exact": {
+      "attemptedCases": 4,
+      "achievedCases": 4
+    },
+    "hard_reproducible_defects": {
+      "attemptedCases": 4,
+      "confirmed": 0,
+      "note": "No hard defect reproduced in completed runs. Recorded failures are natural ballot-access/filing-fee blockers, not defects. One pre-gameplay harness bug is retained in docs/ch81/raw/attempts/."
+    }
+  },
+  "ch74Comparison": {
+    "pair": [
+      "ca-r-office-8112",
+      "ch74-ca-r-office-8112"
+    ],
+    "sameWizardInputs": true,
+    "firstObservedDifference": {
+      "index": 6,
+      "q": 6,
+      "diff": [
+        "cash",
+        "campaign"
+      ],
+      "ch76": {
+        "cash": 19,
+        "laws": 0,
+        "campaign": "seat",
+        "bills": [
+          "Classroom Funding Act:calendar"
+        ]
+      },
+      "ch74": {
+        "cash": 11,
+        "laws": 0,
+        "campaign": "seat",
+        "bills": [
+          "Classroom Funding Act:calendar"
+        ]
+      }
+    },
+    "final": {
+      "ch76": {
+        "office": "U.S. Representative",
+        "laws": [
+          "Classroom Funding Act"
+        ],
+        "higherFilings": [
+          {
+            "q": 20,
+            "k": "ush",
+            "kind": "legislator-higher",
+            "route": "fee",
+            "via": 1,
+            "yr": 2032,
+            "readyMissing": []
+          },
+          {
+            "q": 52,
+            "k": "ush",
+            "kind": "legislator-higher",
+            "route": "fee",
+            "via": 1,
+            "yr": 2040,
+            "readyMissing": []
+          }
+        ]
+      },
+      "ch74": {
+        "office": "U.S. Representative",
+        "laws": [
+          "Classroom Funding Act",
+          "Classroom Funding Act",
+          "Roads and Bridges Act"
+        ],
+        "higherFilings": [
+          {
+            "q": 16,
+            "k": "ush",
+            "kind": "legislator-higher",
+            "route": "fee",
+            "via": 1,
+            "yr": 2032,
+            "readyMissing": []
+          },
+          {
+            "q": 49,
+            "k": "ush",
+            "kind": "legislator-higher",
+            "route": "fee",
+            "via": 1,
+            "yr": 2040,
+            "readyMissing": []
+          }
+        ]
+      }
+    }
+  },
+  "limits": [
+    "Fixture-only real Chromium browser runs; not mobile, Firefox, Safari or a human screen-reader review.",
+    "One 56-quarter panel with four fixed cases; no seed shopping, no forced wins, no threshold changes.",
+    "No production source, simulation, RNG or CH76 runtime edits were made by CH81.",
+    "CH74 isolated comparison uses the CH74 branch root index; the CH76 package contains additional layers and historical base revisions, so any divergence is reported, not hidden.",
+    "Governor, President and U.S. Senate filing had 0 attempts and 0 successes; blockers are recorded.",
+    "Optional hosted exact-head checks are not complete at evidence publication time unless listed separately."
+  ]
+}

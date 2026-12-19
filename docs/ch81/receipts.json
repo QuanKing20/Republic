@@ -1,0 +1,100 @@
+{
+  "schema": "republic-ch81-receipts/1",
+  "mission": "CH81",
+  "dispatch": "CH82-1219-v1",
+  "branch": "freebuff/ch81-real-career-coverage-1219",
+  "owner": "fb2-ch81-real-career-coverage-1219",
+  "base": "d32c1212b6e6a766fe9536e458bf75f8942634b4",
+  "artifact": {
+    "pr": 368,
+    "head": "8ab5ce3eaed8ce81fb5a3a187956b23f7c9f1d7c",
+    "workflow_run": 50509001366,
+    "workflow_conclusion": "success",
+    "artifact_id": 17318191966,
+    "artifact_name": "republic-ch76-qualified-combined-1219",
+    "artifact_archive_sha256": "5935e3aeffedb8d34557c85248b030abebbfd788b0462a82a5d65fcb8df554dd",
+    "inner_zip": "Republic-CH76-Qualified-Combined-1219.zip",
+    "inner_zip_bytes": 18876051,
+    "inner_zip_sha256": "5acdad87d2bb5f076a004947677ee7809102274fdd145532ceabbf38ed6d2408",
+    "index_sha256": "d4ddbc53f37f11ef0afe5c4c3b976aeda0be20bf9c6292f65ece4d39433ccb69",
+    "entries": 735,
+    "verified_files": 732,
+    "prior_pin": {
+      "run": 50507769252,
+      "head": "d929af74b59e8ca070395dffeb36aef7d6185e67",
+      "artifact_id": 17317302677,
+      "artifact_archive_sha256": "380fa475af8c268169723630de0869fafabd1082930980e30dc2091ee3e734e2",
+      "note": "Earlier qualified artifact; final head advanced by docs-only release marker. Latest qualified run used for primary evidence; both pins recorded."
+    }
+  },
+  "panel": {
+    "path": "docs/ch81/panel.json",
+    "sha256": "e604844b64802ceb6343de06f1c3e745a57e4874a7808319ac36121eecca495c"
+  },
+  "summary": {
+    "json": {
+      "path": "docs/ch81/summary.json",
+      "sha256": "2681e3988801086b8e28e2e1b658a31efe1cc5b3af36b2796bdf74c79c4c0a2e"
+    },
+    "csv": {
+      "path": "docs/ch81/summary.csv",
+      "sha256": "e7581fea6bce65a083effc4f29b77338c80c3c3013ce3b160f303ac5a2352843"
+    }
+  },
+  "raw": [
+    {
+      "case": "oh-d-citizen-8111",
+      "path": "docs/ch81/raw/oh-d-citizen-8111.json",
+      "sha256": "e3f578238f1cade5a6cdd001c2e16d65dcdd69016628348112d3c663fa682b31"
+    },
+    {
+      "case": "ca-r-office-8112",
+      "path": "docs/ch81/raw/ca-r-office-8112.json",
+      "sha256": "808d322c67e4a80a842cb923fce5fa66d8ae9de689fb83a441aa08a1df9c50ec"
+    },
+    {
+      "case": "tx-d-office-8113",
+      "path": "docs/ch81/raw/tx-d-office-8113.json",
+      "sha256": "7b3195e7333d46d949bf10124a3b156b50e61b7acd08b32930e7b2c710aeee82"
+    },
+    {
+      "case": "ch74-ca-r-office-8112",
+      "path": "docs/ch81/raw/ch74-ca-r-office-8112.json",
+      "sha256": "f4776be2e885c74248d9247dd0910f65251e2f9676e816033e2dc083a51adc73"
+    }
+  ],
+  "attempts": [
+    {
+      "path": "docs/ch81/raw/attempts/oh-d-citizen-8111-attempt1-wizard.json",
+      "sha256": "4ada1105bddcad3fd4d77549012d542b786c489156afc98db6c6a8ad59ce6af7",
+      "status": "failed",
+      "phase": "wizard locator before gameplay"
+    }
+  ],
+  "screenshots": {
+    "path": "docs/ch81/screenshot-manifest.json",
+    "count": 47,
+    "sha256": "a6680eaa637a11e54e4b416c9ab2c5bbec964cd55a868e3719e09bbdc2980613"
+  },
+  "harness": {
+    "path": "tools/qa/ch81/career-coverage.cjs",
+    "sha256": "d11ddc61fccde8341a8dc3937d50c48b553fe649756cfec08e75c60a19d6c68f"
+  },
+  "summarizer": {
+    "path": "tools/qa/ch81/summarize.cjs",
+    "sha256": "83bf1b92ecf614440fe893ad206f2adf9ada6556761eaa704c9bddef45c92661"
+  },
+  "results": {
+    "completedCases": 4,
+    "quartersPerCase": 56,
+    "midCampaignSaveLoadExact": 4,
+    "pageErrors": 0,
+    "consoleErrors": 0,
+    "higherOfficeFilingCases": 4,
+    "higherOfficeWinCases": 3,
+    "ushContests": 7,
+    "ushWins": 3,
+    "hardDefectsConfirmed": 0
+  },
+  "hostedNote": "Hosted exact-head checks are tracked on PR #368 and the CH81 draft PR; no hosted CH81 green claim is made here."
+}

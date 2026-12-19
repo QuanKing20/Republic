@@ -473,6 +473,15 @@
       "remote": "f9d58cac7583833e2ac4a7ae516a390812010829",
       "note": "CH78 panel completed all 234 runs; raw JSON/CSV, summary, drift probe, gates 34/34 and report published",
       "dirty": []
+    },
+    {
+      "at": "2026-12-19T16:49:16.109Z",
+      "branch": "freebuff/ch81-real-career-coverage-1219",
+      "head": "95000e9f91c2099e751d7cd9d97bf5c70c40d07c",
+      "owner": "fb2-ch81-real-career-coverage-1219",
+      "remote": "922f45cf7f51a0a83e84abe63d9bbe1ef3fc86d0",
+      "note": "CH81 real-browser career panel complete; 4/4 save/load parity; evidence published",
+      "dirty": []
     }
   ]
 }

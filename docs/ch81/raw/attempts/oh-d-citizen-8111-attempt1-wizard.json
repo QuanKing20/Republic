@@ -1,0 +1,72 @@
+{
+  "schema": "republic-ch81-run/1",
+  "mission": "CH81",
+  "dispatch": "CH82-1219-v1",
+  "case": {
+    "id": "oh-d-citizen-8111",
+    "target_runtime": "ch76-package",
+    "state": "OH",
+    "party": "D",
+    "start": "citizen",
+    "seed": 8111,
+    "district": "comp",
+    "age": 34,
+    "background": "teacher",
+    "priorities": [
+      "edu",
+      "hlt"
+    ],
+    "max_quarters": 56,
+    "goal": "actual citizen-to-legislator run, then seek the highest lawful/ready higher office"
+  },
+  "panelBase": "d32c1212b6e6a766fe9536e458bf75f8942634b4",
+  "panelFrozenAt": "2026-12-19T16:35:00Z",
+  "frozenPanelSha256": "e604844b64802ceb6343de06f1c3e745a57e4874a7808319ac36121eecca495c",
+  "entry": "C:/Users/dquan/AppData/Local/Temp/ch81-art/run/Republic-CH76-Qualified-Combined-1219/Game/index.html",
+  "setup": "actual character wizard clicks and typing only",
+  "startedAt": "2026-12-19T16:33:47.704Z",
+  "finishedAt": "2026-12-19T16:33:56.707Z",
+  "policy": {
+    "name": "lawful-ladder-pre-registered-v1",
+    "same_for_all_cases": true,
+    "quarter_order": [
+      "clear natural overlays through visible buttons",
+      "answer up to two inbox decisions with affirmative real buttons",
+      "answer story decisions with real buttons: up to three out of office, one in office; fixed preference list",
+      "out of office: recruit program leaders and fundraise through real buttons; collect ballot-access signatures and file through Review/File candidacy when filing is open and legal",
+      "in office: maintain working relationships (mentor/call round/visit), draft and file a bill through Drafting using lab intel ranking, run the bill campaign through Chamber buttons, and fundraise",
+      "when filing is open: read all higher rungs (pres, gov, uss, ush, ss) with the game's avail/legal/ready/viab; record every blocker; prepare ballot access through real signature/fund controls when needed; declare and file the highest rung that is avail && legal && ready && viab >= 0.40 via real Review/File buttons",
+      "while in a live campaign: use real campaign controls (Raise money, field organization, appearance, record ad near election, town halls, debate prep, ask endorsement), with a fixed bounded action budget per quarter",
+      "advance one quarter with the visible advance button, clear overlays, record read-only state"
+    ],
+    "save_load": "once per case while a campaign is active: open Save and Load, select slot 2, click Save; hash saveText(); advance one quarter; open Save and Load, select slot 2, click Load; compare exact saveText() hash and key fields",
+    "no_seed_shopping": true,
+    "no_forced_wins_or_eligibility": true,
+    "no_threshold_changes": true,
+    "timebox_minutes": 45
+  },
+  "actions": [
+    "open new career"
+  ],
+  "decisions": [],
+  "campaignActions": [],
+  "quarters": [],
+  "ladderChecks": [],
+  "filings": [],
+  "electionResults": [],
+  "transitions": [],
+  "saveLoad": [],
+  "failures": [],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "milestones": {},
+  "initial": null,
+  "final": null,
+  "saveLoadDone": false,
+  "status": "failed",
+  "fatal": "page.waitForSelector: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#ng-nm') to be visible\u001b[22m\n\n    at wizard (C:\\Users\\dquan\\Projects\\Republic-ch81\\tools\\qa\\ch81\\career-coverage.cjs:104:16)\n    at async C:\\Users\\dquan\\Projects\\Republic-ch81\\tools\\qa\\ch81\\career-coverage.cjs:588:5",
+  "errors": {
+    "pageErrors": [],
+    "consoleErrors": []
+  }
+}
