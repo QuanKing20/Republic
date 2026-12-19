@@ -1,0 +1,41 @@
+{
+  "pass": true,
+  "results": [
+    {
+      "case": "baseline actual overlap",
+      "pass": true,
+      "events": [
+        "start 1797718355122",
+        "start 1797718355474",
+        "end 1797718356024",
+        "end 1797718356375"
+      ]
+    },
+    {
+      "case": "regular owns, impact/collect refused, plan usable, queued run serialized",
+      "pass": true,
+      "events": [
+        "start 1797718356611",
+        "end 1797718357512",
+        "start 1797718358060",
+        "end 1797718358961"
+      ]
+    },
+    {
+      "case": "impact owns, regular refused",
+      "pass": true
+    },
+    {
+      "case": "queued dependency collection executes after regular suite",
+      "pass": true
+    },
+    {
+      "case": "four invalid waits rejected",
+      "pass": true
+    },
+    {
+      "case": "shared lock released after all jobs",
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,732 @@
+{
+  "pass": true,
+  "browser": "158.0.8127.0",
+  "results": [
+    {
+      "cfg": {
+        "st": "OH",
+        "pt": "D",
+        "sd": 7,
+        "start": "office",
+        "w": 1280,
+        "h": 720
+      },
+      "rows": [
+        {
+          "legacy": {
+            "hash": "c95437f7a0b7801250b653074ecb33dd3e63f9483873862a05928812f8f241a2",
+            "q": 1,
+            "handlerMs": 228.80000000074506,
+            "clickAndIdleMs": 433
+          },
+          "sync": {
+            "hash": "c95437f7a0b7801250b653074ecb33dd3e63f9483873862a05928812f8f241a2",
+            "q": 1,
+            "handlerMs": 108.5,
+            "clickAndIdleMs": 283
+          },
+          "worker": {
+            "hash": "c95437f7a0b7801250b653074ecb33dd3e63f9483873862a05928812f8f241a2",
+            "q": 1,
+            "handlerMs": 117.5,
+            "clickAndIdleMs": 308
+          }
+        },
+        {
+          "worker": {
+            "hash": "cc3ca2d7c288a0d962a172d4c7bc5cc1fcffed67096cbffb395592c8baae8ad3",
+            "q": 2,
+            "handlerMs": 119.39999999850988,
+            "clickAndIdleMs": 347
+          },
+          "legacy": {
+            "hash": "cc3ca2d7c288a0d962a172d4c7bc5cc1fcffed67096cbffb395592c8baae8ad3",
+            "q": 2,
+            "handlerMs": 99.69999999925494,
+            "clickAndIdleMs": 177
+          },
+          "sync": {
+            "hash": "cc3ca2d7c288a0d962a172d4c7bc5cc1fcffed67096cbffb395592c8baae8ad3",
+            "q": 2,
+            "handlerMs": 76.19999999925494,
+            "clickAndIdleMs": 200
+          }
+        },
+        {
+          "sync": {
+            "hash": "8c0d1965affe75924b1981a7fe0dddd19b9b82efb66c7947d9269f9a7a9a7c25",
+            "q": 3,
+            "handlerMs": 95.5,
+            "clickAndIdleMs": 233
+          },
+          "worker": {
+            "hash": "8c0d1965affe75924b1981a7fe0dddd19b9b82efb66c7947d9269f9a7a9a7c25",
+            "q": 3,
+            "handlerMs": 92.80000000074506,
+            "clickAndIdleMs": 210
+          },
+          "legacy": {
+            "hash": "8c0d1965affe75924b1981a7fe0dddd19b9b82efb66c7947d9269f9a7a9a7c25",
+            "q": 3,
+            "handlerMs": 141,
+            "clickAndIdleMs": 215
+          }
+        },
+        {
+          "legacy": {
+            "hash": "777e1aaa5652453fed67aa105c74b67ebc73635a4dd2ff33899878a3ab005afd",
+            "q": 4,
+            "handlerMs": 135.80000000074506,
+            "clickAndIdleMs": 241
+          },
+          "worker": {
+            "hash": "777e1aaa5652453fed67aa105c74b67ebc73635a4dd2ff33899878a3ab005afd",
+            "q": 4,
+            "handlerMs": 105.30000000074506,
+            "clickAndIdleMs": 228
+          },
+          "sync": {
+            "hash": "777e1aaa5652453fed67aa105c74b67ebc73635a4dd2ff33899878a3ab005afd",
+            "q": 4,
+            "handlerMs": 87.10000000149012,
+            "clickAndIdleMs": 202
+          }
+        },
+        {
+          "sync": {
+            "hash": "55dc342f4885aa4eaacc70c7e0d1be318a4c6e4fb60591eb983cb7636f63a71e",
+            "q": 5,
+            "handlerMs": 82.5,
+            "clickAndIdleMs": 171
+          },
+          "legacy": {
+            "hash": "55dc342f4885aa4eaacc70c7e0d1be318a4c6e4fb60591eb983cb7636f63a71e",
+            "q": 5,
+            "handlerMs": 103,
+            "clickAndIdleMs": 193
+          },
+          "worker": {
+            "hash": "55dc342f4885aa4eaacc70c7e0d1be318a4c6e4fb60591eb983cb7636f63a71e",
+            "q": 5,
+            "handlerMs": 103.40000000223517,
+            "clickAndIdleMs": 224
+          }
+        },
+        {
+          "worker": {
+            "hash": "1d1f2bc12bb5ec8cdc3fd1f9c0cf299e54b4489452af70cc37039feceae7171c",
+            "q": 6,
+            "handlerMs": 85.80000000074506,
+            "clickAndIdleMs": 210
+          },
+          "sync": {
+            "hash": "1d1f2bc12bb5ec8cdc3fd1f9c0cf299e54b4489452af70cc37039feceae7171c",
+            "q": 6,
+            "handlerMs": 99.80000000074506,
+            "clickAndIdleMs": 207
+          },
+          "legacy": {
+            "hash": "1d1f2bc12bb5ec8cdc3fd1f9c0cf299e54b4489452af70cc37039feceae7171c",
+            "q": 6,
+            "handlerMs": 108.19999999925494,
+            "clickAndIdleMs": 153
+          }
+        }
+      ],
+      "interactions": {
+        "legacy": {
+          "q": 6,
+          "options": 50,
+          "selected": "TX",
+          "focus": "price",
+          "rows": 6,
+          "overflow": 0,
+          "browsingExact": true,
+          "continueExact": true,
+          "shot": "4e6fa5f26bc1a823d33b9a7b5313ba77e2e1fea176a5475f15dae5c1301e117d"
+        },
+        "sync": {
+          "q": 6,
+          "options": 50,
+          "selected": "TX",
+          "focus": "price",
+          "rows": 6,
+          "overflow": 0,
+          "browsingExact": true,
+          "continueExact": true,
+          "shot": "4e6fa5f26bc1a823d33b9a7b5313ba77e2e1fea176a5475f15dae5c1301e117d"
+        },
+        "worker": {
+          "q": 6,
+          "options": 50,
+          "selected": "TX",
+          "focus": "price",
+          "rows": 6,
+          "overflow": 0,
+          "browsingExact": true,
+          "continueExact": true,
+          "shot": "4e6fa5f26bc1a823d33b9a7b5313ba77e2e1fea176a5475f15dae5c1301e117d"
+        }
+      },
+      "medians": {
+        "legacy": {
+          "handlerMs": 122,
+          "clickAndIdleMs": 204
+        },
+        "sync": {
+          "handlerMs": 91.30000000074506,
+          "clickAndIdleMs": 204.5
+        },
+        "worker": {
+          "handlerMs": 104.35000000149012,
+          "clickAndIdleMs": 226
+        }
+      }
+    },
+    {
+      "cfg": {
+        "st": "TX",
+        "pt": "R",
+        "sd": 19,
+        "start": "office",
+        "w": 1440,
+        "h": 900
+      },
+      "rows": [
+        {
+          "legacy": {
+            "hash": "c5ed559debd7a3e2b3784eabf6a3a860d28bb01e9a479683d4a9f203ec343f3d",
+            "q": 1,
+            "handlerMs": 112.29999999701977,
+            "clickAndIdleMs": 206
+          },
+          "sync": {
+            "hash": "c5ed559debd7a3e2b3784eabf6a3a860d28bb01e9a479683d4a9f203ec343f3d",
+            "q": 1,
+            "handlerMs": 115.79999999701977,
+            "clickAndIdleMs": 247
+          },
+          "worker": {
+            "hash": "c5ed559debd7a3e2b3784eabf6a3a860d28bb01e9a479683d4a9f203ec343f3d",
+            "q": 1,
+            "handlerMs": 101.80000000074506,
+            "clickAndIdleMs": 301
+          }
+        },
+        {
+          "worker": {
+            "hash": "a019eebb6918898940e12ee1883db946a71dbb252374daf7d7affb9f40c499fa",
+            "q": 2,
+            "handlerMs": 279.8999999985099,
+            "clickAndIdleMs": 642
+          },
+          "legacy": {
+            "hash": "a019eebb6918898940e12ee1883db946a71dbb252374daf7d7affb9f40c499fa",
+            "q": 2,
+            "handlerMs": 98.30000000074506,
+            "clickAndIdleMs": 155
+          },
+          "sync": {
+            "hash": "a019eebb6918898940e12ee1883db946a71dbb252374daf7d7affb9f40c499fa",
+            "q": 2,
+            "handlerMs": 108.39999999850988,
+            "clickAndIdleMs": 245
+          }
+        },
+        {
+          "sync": {
+            "hash": "6d7fd026f89e8e8d16dc4a0876c242f1038e1a13017d26f1de71f9fd8519101b",
+            "q": 3,
+            "handlerMs": 78.09999999776483,
+            "clickAndIdleMs": 201
+          },
+          "worker": {
+            "hash": "6d7fd026f89e8e8d16dc4a0876c242f1038e1a13017d26f1de71f9fd8519101b",
+            "q": 3,
+            "handlerMs": 71.09999999776483,
+            "clickAndIdleMs": 175
+          },
+          "legacy": {
+            "hash": "6d7fd026f89e8e8d16dc4a0876c242f1038e1a13017d26f1de71f9fd8519101b",
+            "q": 3,
+            "handlerMs": 112,
+            "clickAndIdleMs": 169
+          }
+        },
+        {
+          "legacy": {
+            "hash": "79f0815e730f22595ff322024cb239807d76a8a1e941ecac514e3a9c6c2baa93",
+            "q": 4,
+            "handlerMs": 109.09999999776483,
+            "clickAndIdleMs": 200
+          },
+          "worker": {
+            "hash": "79f0815e730f22595ff322024cb239807d76a8a1e941ecac514e3a9c6c2baa93",
+            "q": 4,
+            "handlerMs": 375,
+            "clickAndIdleMs": 474
+          },
+          "sync": {
+            "hash": "79f0815e730f22595ff322024cb239807d76a8a1e941ecac514e3a9c6c2baa93",
+            "q": 4,
+            "handlerMs": 131.69999999925494,
+            "clickAndIdleMs": 244
+          }
+        },
+        {
+          "sync": {
+            "hash": "a2e90f3bbe5c56aed62015b179b1b8aeea86b7af76b2c13a8fd6c02a68c6e0ec",
+            "q": 5,
+            "handlerMs": 93.89999999850988,
+            "clickAndIdleMs": 216
+          },
+          "legacy": {
+            "hash": "a2e90f3bbe5c56aed62015b179b1b8aeea86b7af76b2c13a8fd6c02a68c6e0ec",
+            "q": 5,
+            "handlerMs": 136.69999999925494,
+            "clickAndIdleMs": 195
+          },
+          "worker": {
+            "hash": "a2e90f3bbe5c56aed62015b179b1b8aeea86b7af76b2c13a8fd6c02a68c6e0ec",
+            "q": 5,
+            "handlerMs": 96,
+            "clickAndIdleMs": 198
+          }
+        },
+        {
+          "worker": {
+            "hash": "fb3bcdcfa4939fc2bc637727d601475ce477f287d33296a49e120f949ae5ae09",
+            "q": 6,
+            "handlerMs": 78.89999999850988,
+            "clickAndIdleMs": 202
+          },
+          "sync": {
+            "hash": "fb3bcdcfa4939fc2bc637727d601475ce477f287d33296a49e120f949ae5ae09",
+            "q": 6,
+            "handlerMs": 118.89999999850988,
+            "clickAndIdleMs": 335
+          },
+          "legacy": {
+            "hash": "fb3bcdcfa4939fc2bc637727d601475ce477f287d33296a49e120f949ae5ae09",
+            "q": 6,
+            "handlerMs": 120.39999999850988,
+            "clickAndIdleMs": 188
+          }
+        }
+      ],
+      "interactions": {
+        "legacy": {
+          "q": 6,
+          "options": 50,
+          "selected": "OH",
+          "focus": "price",
+          "rows": 6,
+          "overflow": 0,
+          "browsingExact": true,
+          "continueExact": true,
+          "shot": "5e9e34740679e4bdcbb69f3ab5afee1ddc9356e0f0786c8c4122186b41dba22e"
+        },
+        "sync": {
+          "q": 6,
+          "options": 50,
+          "selected": "OH",
+          "focus": "price",
+          "rows": 6,
+          "overflow": 0,
+          "browsingExact": true,
+          "continueExact": true,
+          "shot": "5e9e34740679e4bdcbb69f3ab5afee1ddc9356e0f0786c8c4122186b41dba22e"
+        },
+        "worker": {
+          "q": 6,
+          "options": 50,
+          "selected": "OH",
+          "focus": "price",
+          "rows": 6,
+          "overflow": 0,
+          "browsingExact": true,
+          "continueExact": true,
+          "shot": "5e9e34740679e4bdcbb69f3ab5afee1ddc9356e0f0786c8c4122186b41dba22e"
+        }
+      },
+      "medians": {
+        "legacy": {
+          "handlerMs": 112.14999999850988,
+          "clickAndIdleMs": 191.5
+        },
+        "sync": {
+          "handlerMs": 112.09999999776483,
+          "clickAndIdleMs": 244.5
+        },
+        "worker": {
+          "handlerMs": 98.90000000037253,
+          "clickAndIdleMs": 251.5
+        }
+      }
+    },
+    {
+      "cfg": {
+        "st": "NE",
+        "pt": "R",
+        "sd": 43,
+        "start": "citizen",
+        "w": 1920,
+        "h": 1080
+      },
+      "rows": [
+        {
+          "legacy": {
+            "hash": "ba8c08df3c96daffdbf905fdb3a7eaa82c6f1c3449f7b3f200f5010ed672b7a7",
+            "q": 1,
+            "handlerMs": 113.10000000149012,
+            "clickAndIdleMs": 237
+          },
+          "sync": {
+            "hash": "ba8c08df3c96daffdbf905fdb3a7eaa82c6f1c3449f7b3f200f5010ed672b7a7",
+            "q": 1,
+            "handlerMs": 105.5,
+            "clickAndIdleMs": 299
+          },
+          "worker": {
+            "hash": "ba8c08df3c96daffdbf905fdb3a7eaa82c6f1c3449f7b3f200f5010ed672b7a7",
+            "q": 1,
+            "handlerMs": 91.60000000149012,
+            "clickAndIdleMs": 355
+          }
+        },
+        {
+          "worker": {
+            "hash": "d008099f40cd7ab3ed3ea93181206bee3f2613c2fc1505a77db3748cafd2f16e",
+            "q": 2,
+            "handlerMs": 62.69999999925494,
+            "clickAndIdleMs": 176
+          },
+          "legacy": {
+            "hash": "d008099f40cd7ab3ed3ea93181206bee3f2613c2fc1505a77db3748cafd2f16e",
+            "q": 2,
+            "handlerMs": 69.89999999850988,
+            "clickAndIdleMs": 142
+          },
+          "sync": {
+            "hash": "d008099f40cd7ab3ed3ea93181206bee3f2613c2fc1505a77db3748cafd2f16e",
+            "q": 2,
+            "handlerMs": 80.30000000074506,
+            "clickAndIdleMs": 230
+          }
+        },
+        {
+          "sync": {
+            "hash": "e3ad2b11c64f558e71d7a44c8a44713792c79a40a4528e016c216a0c65b81105",
+            "q": 3,
+            "handlerMs": 98.30000000074506,
+            "clickAndIdleMs": 214
+          },
+          "worker": {
+            "hash": "e3ad2b11c64f558e71d7a44c8a44713792c79a40a4528e016c216a0c65b81105",
+            "q": 3,
+            "handlerMs": 116.69999999925494,
+            "clickAndIdleMs": 220
+          },
+          "legacy": {
+            "hash": "e3ad2b11c64f558e71d7a44c8a44713792c79a40a4528e016c216a0c65b81105",
+            "q": 3,
+            "handlerMs": 131.19999999925494,
+            "clickAndIdleMs": 207
+          }
+        },
+        {
+          "legacy": {
+            "hash": "24623343f3ccbd115a6fec843793d2b5c65af4ac397f5f0816764c8ca7991444",
+            "q": 4,
+            "handlerMs": 71.30000000074506,
+            "clickAndIdleMs": 148
+          },
+          "worker": {
+            "hash": "24623343f3ccbd115a6fec843793d2b5c65af4ac397f5f0816764c8ca7991444",
+            "q": 4,
+            "handlerMs": 71.40000000223517,
+            "clickAndIdleMs": 160
+          },
+          "sync": {
+            "hash": "24623343f3ccbd115a6fec843793d2b5c65af4ac397f5f0816764c8ca7991444",
+            "q": 4,
+            "handlerMs": 101.5,
+            "clickAndIdleMs": 248
+          }
+        },
+        {
+          "sync": {
+            "hash": "6abba99d0baf71b7f636185f82a1006c3d0ea98fdfb143823520a55be9d60bd4",
+            "q": 5,
+            "handlerMs": 79.69999999925494,
+            "clickAndIdleMs": 195
+          },
+          "legacy": {
+            "hash": "6abba99d0baf71b7f636185f82a1006c3d0ea98fdfb143823520a55be9d60bd4",
+            "q": 5,
+            "handlerMs": 73.39999999850988,
+            "clickAndIdleMs": 157
+          },
+          "worker": {
+            "hash": "6abba99d0baf71b7f636185f82a1006c3d0ea98fdfb143823520a55be9d60bd4",
+            "q": 5,
+            "handlerMs": 60.69999999925494,
+            "clickAndIdleMs": 135
+          }
+        },
+        {
+          "worker": {
+            "hash": "0760ecad52fcecf90e01a49bc21fd86ae2c1ad9f6f21d1b4f76a8fd896c970ca",
+            "q": 6,
+            "handlerMs": 56,
+            "clickAndIdleMs": 154
+          },
+          "sync": {
+            "hash": "0760ecad52fcecf90e01a49bc21fd86ae2c1ad9f6f21d1b4f76a8fd896c970ca",
+            "q": 6,
+            "handlerMs": 70.10000000149012,
+            "clickAndIdleMs": 194
+          },
+          "legacy": {
+            "hash": "0760ecad52fcecf90e01a49bc21fd86ae2c1ad9f6f21d1b4f76a8fd896c970ca",
+            "q": 6,
+            "handlerMs": 106.89999999850988,
+            "clickAndIdleMs": 313
+          }
+        }
+      ],
+      "interactions": {
+        "legacy": {
+          "q": 6,
+          "options": 50,
+          "selected": "TX",
+          "focus": "price",
+          "rows": 6,
+          "overflow": 0,
+          "browsingExact": true,
+          "continueExact": true,
+          "shot": "e26c316e6f7be1935d5bad44e914c303f9dd51ac709b87f164d58a01367ea219"
+        },
+        "sync": {
+          "q": 6,
+          "options": 50,
+          "selected": "TX",
+          "focus": "price",
+          "rows": 6,
+          "overflow": 0,
+          "browsingExact": true,
+          "continueExact": true,
+          "shot": "e26c316e6f7be1935d5bad44e914c303f9dd51ac709b87f164d58a01367ea219"
+        },
+        "worker": {
+          "q": 6,
+          "options": 50,
+          "selected": "TX",
+          "focus": "price",
+          "rows": 6,
+          "overflow": 0,
+          "browsingExact": true,
+          "continueExact": true,
+          "shot": "e26c316e6f7be1935d5bad44e914c303f9dd51ac709b87f164d58a01367ea219"
+        }
+      },
+      "medians": {
+        "legacy": {
+          "handlerMs": 90.14999999850988,
+          "clickAndIdleMs": 182
+        },
+        "sync": {
+          "handlerMs": 89.30000000074506,
+          "clickAndIdleMs": 222
+        },
+        "worker": {
+          "handlerMs": 67.05000000074506,
+          "clickAndIdleMs": 168
+        }
+      }
+    },
+    {
+      "cfg": {
+        "st": "CA",
+        "pt": "D",
+        "sd": 17,
+        "start": "organizer",
+        "aff": "I",
+        "w": 2560,
+        "h": 1600
+      },
+      "rows": [
+        {
+          "legacy": {
+            "hash": "73339c0146492ce85399f61f46e665bf7c7a386615fe0a7d194103eb787bcf44",
+            "q": 1,
+            "handlerMs": 182.5,
+            "clickAndIdleMs": 366
+          },
+          "sync": {
+            "hash": "73339c0146492ce85399f61f46e665bf7c7a386615fe0a7d194103eb787bcf44",
+            "q": 1,
+            "handlerMs": 110.30000000074506,
+            "clickAndIdleMs": 321
+          },
+          "worker": {
+            "hash": "73339c0146492ce85399f61f46e665bf7c7a386615fe0a7d194103eb787bcf44",
+            "q": 1,
+            "handlerMs": 113.10000000149012,
+            "clickAndIdleMs": 312
+          }
+        },
+        {
+          "worker": {
+            "hash": "1b0cd5f019f62a89320baa974f2f9c28ddb8759b9747283ac0b6fa5b0526e1f4",
+            "q": 2,
+            "handlerMs": 104.60000000149012,
+            "clickAndIdleMs": 252
+          },
+          "legacy": {
+            "hash": "1b0cd5f019f62a89320baa974f2f9c28ddb8759b9747283ac0b6fa5b0526e1f4",
+            "q": 2,
+            "handlerMs": 154.69999999925494,
+            "clickAndIdleMs": 226
+          },
+          "sync": {
+            "hash": "1b0cd5f019f62a89320baa974f2f9c28ddb8759b9747283ac0b6fa5b0526e1f4",
+            "q": 2,
+            "handlerMs": 96.10000000149012,
+            "clickAndIdleMs": 237
+          }
+        },
+        {
+          "sync": {
+            "hash": "93d83264170c1321bef9634b82a6eaff3b21ca81bb203609e756cee70e8a97b2",
+            "q": 3,
+            "handlerMs": 97.10000000149012,
+            "clickAndIdleMs": 244
+          },
+          "worker": {
+            "hash": "93d83264170c1321bef9634b82a6eaff3b21ca81bb203609e756cee70e8a97b2",
+            "q": 3,
+            "handlerMs": 92.69999999925494,
+            "clickAndIdleMs": 272
+          },
+          "legacy": {
+            "hash": "93d83264170c1321bef9634b82a6eaff3b21ca81bb203609e756cee70e8a97b2",
+            "q": 3,
+            "handlerMs": 119.5,
+            "clickAndIdleMs": 201
+          }
+        },
+        {
+          "legacy": {
+            "hash": "994363205449b214881c8ee73835b8df8e550fd6c24b9d79a90aa94d5726e906",
+            "q": 4,
+            "handlerMs": 113.09999999776483,
+            "clickAndIdleMs": 207
+          },
+          "worker": {
+            "hash": "994363205449b214881c8ee73835b8df8e550fd6c24b9d79a90aa94d5726e906",
+            "q": 4,
+            "handlerMs": 109.09999999776483,
+            "clickAndIdleMs": 246
+          },
+          "sync": {
+            "hash": "994363205449b214881c8ee73835b8df8e550fd6c24b9d79a90aa94d5726e906",
+            "q": 4,
+            "handlerMs": 123.5,
+            "clickAndIdleMs": 233
+          }
+        },
+        {
+          "sync": {
+            "hash": "dd534aa0e8ef79801f3ecf101991a4087536346b02a17a0e224a58b833163cae",
+            "q": 5,
+            "handlerMs": 100.30000000074506,
+            "clickAndIdleMs": 519
+          },
+          "legacy": {
+            "hash": "dd534aa0e8ef79801f3ecf101991a4087536346b02a17a0e224a58b833163cae",
+            "q": 5,
+            "handlerMs": 117.30000000074506,
+            "clickAndIdleMs": 221
+          },
+          "worker": {
+            "hash": "dd534aa0e8ef79801f3ecf101991a4087536346b02a17a0e224a58b833163cae",
+            "q": 5,
+            "handlerMs": 117.79999999701977,
+            "clickAndIdleMs": 329
+          }
+        },
+        {
+          "worker": {
+            "hash": "1e88042e1506762117b6c8848f1770a0e704fd5bbb1466ecdc5464a51a65516c",
+            "q": 6,
+            "handlerMs": 109.40000000223517,
+            "clickAndIdleMs": 246
+          },
+          "sync": {
+            "hash": "1e88042e1506762117b6c8848f1770a0e704fd5bbb1466ecdc5464a51a65516c",
+            "q": 6,
+            "handlerMs": 105.60000000149012,
+            "clickAndIdleMs": 237
+          },
+          "legacy": {
+            "hash": "1e88042e1506762117b6c8848f1770a0e704fd5bbb1466ecdc5464a51a65516c",
+            "q": 6,
+            "handlerMs": 138.60000000149012,
+            "clickAndIdleMs": 203
+          }
+        }
+      ],
+      "interactions": {
+        "legacy": {
+          "q": 6,
+          "options": 50,
+          "selected": "TX",
+          "focus": "price",
+          "rows": 6,
+          "overflow": 0,
+          "browsingExact": true,
+          "continueExact": true,
+          "shot": "20eac099e78a2febbc79469b2dcedfcafe179817e0f15d521d19100d0b7dfff6"
+        },
+        "sync": {
+          "q": 6,
+          "options": 50,
+          "selected": "TX",
+          "focus": "price",
+          "rows": 6,
+          "overflow": 0,
+          "browsingExact": true,
+          "continueExact": true,
+          "shot": "20eac099e78a2febbc79469b2dcedfcafe179817e0f15d521d19100d0b7dfff6"
+        },
+        "worker": {
+          "q": 6,
+          "options": 50,
+          "selected": "TX",
+          "focus": "price",
+          "rows": 6,
+          "overflow": 0,
+          "browsingExact": true,
+          "continueExact": true,
+          "shot": "20eac099e78a2febbc79469b2dcedfcafe179817e0f15d521d19100d0b7dfff6"
+        }
+      },
+      "medians": {
+        "legacy": {
+          "handlerMs": 129.05000000074506,
+          "clickAndIdleMs": 214
+        },
+        "sync": {
+          "handlerMs": 102.95000000111759,
+          "clickAndIdleMs": 240.5
+        },
+        "worker": {
+          "handlerMs": 109.25,
+          "clickAndIdleMs": 262
+        }
+      }
+    }
+  ],
+  "errors": []
+}

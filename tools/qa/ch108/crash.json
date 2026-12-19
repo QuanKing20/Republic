@@ -1,0 +1,14 @@
+{
+  "pass": true,
+  "actualProcessSIGKILL": true,
+  "heldPrecommitWorkerReply": true,
+  "priorAcknowledgedHash": "56a277959e2e68b79f5cb4867ae142308b208105d3745128a770322d8550936b",
+  "pendingHash": "ee15ec901c0016e042d6ac4374c09022d8bc05bc61c22c3958a8da391ee0ab35",
+  "restartHash": "56a277959e2e68b79f5cb4867ae142308b208105d3745128a770322d8550936b",
+  "retryHash": "ee15ec901c0016e042d6ac4374c09022d8bc05bc61c22c3958a8da391ee0ab35",
+  "priorQuarter": 1,
+  "pendingQuarter": 2,
+  "priorCommitPreserved": true,
+  "retryExact": true,
+  "scope": "Linux disposable Chromium profile; kill before transaction, not mid-transaction, power loss or Windows"
+}

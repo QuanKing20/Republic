@@ -1,0 +1,39 @@
+{
+  "pass": true,
+  "release_accepted": false,
+  "negative_controls": [
+    {
+      "name": "missing career",
+      "rejected": true
+    },
+    {
+      "name": "changed state",
+      "rejected": true
+    },
+    {
+      "name": "false Continue",
+      "rejected": true
+    },
+    {
+      "name": "missing photo",
+      "rejected": true
+    },
+    {
+      "name": "missing safety",
+      "rejected": true
+    },
+    {
+      "name": "crash mismatch",
+      "rejected": true
+    },
+    {
+      "name": "external host allowed",
+      "rejected": true
+    },
+    {
+      "name": "atlas failure",
+      "rejected": true
+    }
+  ],
+  "verified_archive": "133a4073e587193b0e0c8afd416ab1400671ce70792f4be029e8b04de3e115a5"
+}
