@@ -1,0 +1,33 @@
+✔ manifest and both prompts, no action execution (2.58357ms)
+✔ reject duplicate ID (0.411782ms)
+✔ reject branch collision (0.272455ms)
+✔ reject scope collision (0.211725ms)
+✔ reject short base (0.204234ms)
+✔ reject missing required gate (0.202941ms)
+✔ reject wrong rubric (0.150684ms)
+✔ reject wrong owner (0.257433ms)
+✔ reject bad dispatch (0.30235ms)
+✔ valid reported result remains REVIEW_REQUIRED (0.800931ms)
+✔ reject receipt stale head (0.23536ms)
+✔ reject receipt wrong base (0.154018ms)
+✔ reject receipt missing acknowledgment (0.12104ms)
+✔ reject receipt wrong snapshot (0.160839ms)
+✔ reject receipt duplicate result (0.312744ms)
+✔ reject receipt stale result (0.182301ms)
+✔ reject receipt self independent approval (0.184524ms)
+✔ reject receipt fake hosted evidence (0.203863ms)
+✔ reject receipt no package hash (0.159897ms)
+✔ reject receipt escape path (0.160318ms)
+✔ missing, failed, pending and skipped required gates hold (1.694899ms)
+✔ unknown coverage is null, interval 0–100 (1.338149ms)
+✔ partial and author-only not a full score (0.134399ms)
+✔ reject changed weight, omitted criterion, stale or self-reviewed grade (0.374517ms)
+✔ weights total exactly 100; all independent grade 3 returns 75 (0.245595ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 146.72418
