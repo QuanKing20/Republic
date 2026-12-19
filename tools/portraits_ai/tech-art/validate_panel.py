@@ -35,11 +35,19 @@ CONTINUITY_MIN_MEAN = 0.65
 
 
 def sha256_file(p):
+    """Raw bytes for image files (used for duplicate detection)."""
     h = hashlib.sha256()
     with open(p, "rb") as f:
         for chunk in iter(lambda: f.read(1 << 20), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+def canonical_sha256(p):
+    data = Path(p).read_bytes()
+    if Path(p).suffix.lower() in (".js", ".json", ".md", ".py", ".txt", ".css", ".html"):
+        data = data.replace(b"\r\n", b"\n")
+    return hashlib.sha256(data).hexdigest()
 
 
 def thumb_vector(path):
@@ -304,7 +312,7 @@ def main():
         "tool": "tools/portraits_ai/tech-art/validate_panel.py",
         "offline": True,
         "input_inventory": str(args.inventory).replace("\\", "/"),
-        "input_inventory_sha256": hashlib.sha256(args.inventory.read_bytes()).hexdigest(),
+        "input_inventory_sha256": canonical_sha256(args.inventory),
         "positive_existing_sample": {
             "note": "First 12 automated-preview-eligible source identities; existing source samples, not human-approved.",
             "ids": ids,
@@ -316,7 +324,8 @@ def main():
         "not_art_acceptance": "Passing this harness only checks mechanical/offline validation and an advisory continuity flag; it is not identity verification, style approval or owner acceptance.",
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    with open(args.out, "w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
     print(json.dumps({
         "ok": positive["ok"] and all(c["detected"] for c in controls),
         "positive": {k: positive[k] for k in ("ok", "identity_count", "stage_count_expected",
@@ -324,7 +333,7 @@ def main():
         "controls": [{"name": c["name"], "detected": c["detected"],
                       "codes": [f["code"] for f in c["failures"]] +
                                [f["code"] for f in c["review_flags"]]} for c in controls],
-        "sha256": hashlib.sha256(args.out.read_bytes()).hexdigest(),
+        "sha256": canonical_sha256(args.out),
     }, indent=2))
     return 0 if positive["ok"] and all(c["detected"] for c in controls) else 1
 

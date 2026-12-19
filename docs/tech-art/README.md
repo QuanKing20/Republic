@@ -21,7 +21,7 @@ library asset set are preserved.
 ## 1. Existing local 300-identity / five-stage inventory
 
 Receipt: `docs/tech-art/inventory.json` (SHA-256
-`08bba62350787982791aece3139a51c66c98f7a2871c502ddd893ba453064f34`).
+`80751e9bfdd06b8de17378b913f8d2a44e4fec1a107da3fdd0bb19f33e489b0e`).
 Tool: `tools/portraits_ai/tech-art/inventory_sources.py`.
 
 **Availability vs approved coverage (distinct):**
@@ -70,7 +70,7 @@ Tool: `tools/portraits_ai/tech-art/inventory_sources.py`.
 ## 2. Local ComfyUI endpoint and GPU preflight (benchmark blocker)
 
 Receipt: `docs/tech-art/environment-preflight.json` (SHA-256
-`c3ad7aeeb097ece740ae9cf4276c8dee427d8c468a404c0ef8aaa372e7cc69fa`).
+`9603abb475ed6858191d7ca95c1301ae66936a87c0f46e09fd10ba3eeeeab107`).
 Tool: `tools/portraits_ai/tech-art/preflight.py` (read-only).
 
 - Endpoint `http://127.0.0.1:8188`: `/system_stats`, `/queue` and `/object_info`
@@ -106,7 +106,7 @@ Tool: `tools/portraits_ai/tech-art/preflight.py` (read-only).
 ## 3. Fixed 12 fictional identities x 5 aging stages (offline queue)
 
 Receipt: `docs/tech-art/queue-plan.json` (SHA-256
-`95ae93f06addc69659cd3d40d3873708bc7be37f9563204ddaa39e55f649a4d2`).
+`951d86cf6d3af04fdc417d06c69d4121677c7119420e9a68ea45af672f7163c6`).
 Tool: `tools/portraits_ai/tech-art/queue_plan.py`.
 
 - Fixed panel: **12 new fictional IDs** `taf001`..`taf012` (not in existing
@@ -117,7 +117,7 @@ Tool: `tools/portraits_ai/tech-art/queue_plan.py`.
   `190000 + index*1000 + age`.
 - Demand crosswalk from TECH-PILOT #380
   (`docs/research/technology-portrait-capacity-1219.json`, SHA-256
-  `77c0b29b61dcc47c3d76c814f99f0e134a148986b37096ce0eeb79d9a475dcc4`): six fresh fixture cases, 441
+  `b7fa777be0641e6401c666cac907061d864ef5e22e2e100c4ef2e0a7cf2f872c`): six fresh fixture cases, 441
   painted now vs **444** maximum preserving prominent/player, 477 missing even
   at best, 563 optimistic player-only; world rosters 735-1,039 with at most 99
   painted NPCs and 636-940 gaps. The 12 profiles target the highest summed
@@ -137,7 +137,7 @@ Tool: `tools/portraits_ai/tech-art/queue_plan.py`.
 ## 4. Offline validation harness
 
 Receipt: `docs/tech-art/validation-harness.json` (SHA-256
-`54b6d99fdc5dbab2d455e00c3f01738ff877ebd6e225cc78fd54a4f124bd6234`).
+`a15f86f61671b3a47e293ef9af47b60c5998f2e77be0b4d70beea4a900443547`).
 Tool: `tools/portraits_ai/tech-art/validate_panel.py`.
 
 - Positive case: first 12 automated-preview-eligible existing source samples
@@ -160,7 +160,7 @@ Tool: `tools/portraits_ai/tech-art/validate_panel.py`.
 ## 5. Actual style-reference suitability
 
 Receipt: `docs/tech-art/style-reference-review.json` (SHA-256
-`16502eb14c198890c0cf2661e11988942eadb85e83996e0671a64f396157692b`).
+`89d45290a414d621ccb60915bb1906259ccff42359f19783389b72ebf0f08c04`).
 Candidate copies (review-only, not runtime assets) are in
 `docs/tech-art/style-references/`:
 

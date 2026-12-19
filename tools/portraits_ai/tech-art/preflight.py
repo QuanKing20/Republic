@@ -231,7 +231,8 @@ def main():
         ],
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    with open(args.out, "w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
     print(json.dumps({
         "ok": True, "out": str(args.out).replace("\\", "/"),
         "endpoint_reachable": endpoint_ok,

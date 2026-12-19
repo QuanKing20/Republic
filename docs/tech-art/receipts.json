@@ -1,6 +1,6 @@
 {
   "schema": "republic-tech-art-receipts/1",
-  "generated_utc": "2026-12-19T19:57:01Z",
+  "generated_utc": "2026-12-19T20:00:06Z",
   "assignment": {
     "issue": 65,
     "comment": 7871695659,
@@ -84,6 +84,7 @@
       "review_status": "agent visual observation only; no owner or named human approval"
     },
     "human_approval": false,
+    "hash_mode": "sha256; text artifacts canonical LF (matches Git blobs), images raw bytes",
     "not_runtime_assets": true,
     "no_production_merge": true,
     "no_spending": true
@@ -91,23 +92,23 @@
   "artifacts": [
     {
       "path": "tools/portraits_ai/tech-art/inventory_sources.py",
-      "bytes": 23325,
-      "sha256": "8f3e159ec44510029def01af28fcf90900ed34318e9ac23c03960b021c1e895b"
+      "bytes": 23495,
+      "sha256": "73ce7a868ad773d57041e710d4eb66c99bc3409ba928db9c83b6b3580c4c796c"
     },
     {
       "path": "tools/portraits_ai/tech-art/make_receipts.py",
-      "bytes": 5671,
-      "sha256": "b068be129aa199aefef6abffce467776ffb1ebe32bc2d50878e9e88b76caca77"
+      "bytes": 5929,
+      "sha256": "e0ea2090b75f30584bd15ab7172da90b4233fd3e21c5c13bd57877a347dcfa21"
     },
     {
       "path": "tools/portraits_ai/tech-art/preflight.py",
-      "bytes": 12969,
-      "sha256": "85d9751c1781a69bb5b1ee990023c0191031cfb576ce25c71b9fdbf1bc8d1123"
+      "bytes": 13010,
+      "sha256": "01eb2d4c30e08b7468526779a998782a091191124ad5056a5b910dc9088b2e30"
     },
     {
       "path": "tools/portraits_ai/tech-art/queue_plan.py",
-      "bytes": 14887,
-      "sha256": "67b04e5ae78520d2b0ebf6b96f17bd9dff501517dbe118d0100f130646ac4207"
+      "bytes": 15151,
+      "sha256": "f43e5b938803ee466d2dbee3eea04c63bd9b1b21d795cf8441f5a9cdd53d8fa0"
     },
     {
       "path": "tools/portraits_ai/tech-art/README.md",
@@ -116,38 +117,38 @@
     },
     {
       "path": "tools/portraits_ai/tech-art/style_review.py",
-      "bytes": 4387,
-      "sha256": "ccbe7e25167877726a97e44adfdb45978be5e54b6924d969975e19f31fed609a"
+      "bytes": 4428,
+      "sha256": "b8688b43acd71d6132eed9a83da1ded26358946a76dab560f5a594b79a1d5df7"
     },
     {
       "path": "tools/portraits_ai/tech-art/validate_panel.py",
-      "bytes": 14895,
-      "sha256": "610c08067e22d5504e702c8a9eeb4b3b488680631969bed3e29a9a4f47cad432"
+      "bytes": 15195,
+      "sha256": "ffc91b5aa83bc036ead79f9b95eb212495ab999d1a6a81aea70cbac2520d6099"
     },
     {
       "path": "docs/tech-art/environment-preflight.json",
-      "bytes": 10812,
-      "sha256": "c3ad7aeeb097ece740ae9cf4276c8dee427d8c468a404c0ef8aaa372e7cc69fa"
+      "bytes": 10585,
+      "sha256": "9603abb475ed6858191d7ca95c1301ae66936a87c0f46e09fd10ba3eeeeab107"
     },
     {
       "path": "docs/tech-art/inventory.json",
-      "bytes": 1710800,
-      "sha256": "08bba62350787982791aece3139a51c66c98f7a2871c502ddd893ba453064f34"
+      "bytes": 1656709,
+      "sha256": "80751e9bfdd06b8de17378b913f8d2a44e4fec1a107da3fdd0bb19f33e489b0e"
     },
     {
       "path": "docs/tech-art/queue-plan.json",
-      "bytes": 89938,
-      "sha256": "95ae93f06addc69659cd3d40d3873708bc7be37f9563204ddaa39e55f649a4d2"
+      "bytes": 88492,
+      "sha256": "951d86cf6d3af04fdc417d06c69d4121677c7119420e9a68ea45af672f7163c6"
     },
     {
       "path": "docs/tech-art/README.md",
       "bytes": 11868,
-      "sha256": "0169db8be45ece5c4949a610bb139966361648e42ecc92fd13fefc82007cfadc"
+      "sha256": "33930a93ffe4fab2198ff2408a7b7333a86c82eb868f2d5d6f9a8cfe94052046"
     },
     {
       "path": "docs/tech-art/style-reference-review.json",
-      "bytes": 3796,
-      "sha256": "16502eb14c198890c0cf2661e11988942eadb85e83996e0671a64f396157692b"
+      "bytes": 3710,
+      "sha256": "89d45290a414d621ccb60915bb1906259ccff42359f19783389b72ebf0f08c04"
     },
     {
       "path": "docs/tech-art/style-references/batch-01-cast-01.jpg",
@@ -171,8 +172,8 @@
     },
     {
       "path": "docs/tech-art/validation-harness.json",
-      "bytes": 4827,
-      "sha256": "54b6d99fdc5dbab2d455e00c3f01738ff877ebd6e225cc78fd54a4f124bd6234"
+      "bytes": 4662,
+      "sha256": "a15f86f61671b3a47e293ef9af47b60c5998f2e77be0b4d70beea4a900443547"
     }
   ],
   "self_excluded": "docs/tech-art/receipts.json"

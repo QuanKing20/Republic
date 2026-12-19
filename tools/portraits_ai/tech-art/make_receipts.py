@@ -13,11 +13,12 @@ from pathlib import Path
 
 
 def sha256_file(p):
-    h = hashlib.sha256()
+    """Hash text artifacts as canonical LF (match Git blobs); images as raw bytes."""
     with open(p, "rb") as f:
-        for chunk in iter(lambda: f.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
+        data = f.read()
+    if p.suffix.lower() in (".js", ".json", ".md", ".py", ".txt", ".css", ".html"):
+        data = data.replace(b"\r\n", b"\n")
+    return hashlib.sha256(data).hexdigest()
 
 
 def main():
@@ -83,6 +84,7 @@ def main():
             "review_status": style["review_status"],
         },
         "human_approval": False,
+        "hash_mode": "sha256; text artifacts canonical LF (matches Git blobs), images raw bytes",
         "not_runtime_assets": True,
         "no_production_merge": True,
         "no_spending": True,
@@ -103,11 +105,12 @@ def main():
         "self_excluded": "docs/tech-art/receipts.json",
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    with open(args.out, "w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
     print(json.dumps({
         "ok": True, "out": str(args.out).replace("\\", "/"),
         "artifacts": len(artifacts),
-        "sha256": hashlib.sha256(args.out.read_bytes()).hexdigest(),
+        "sha256": sha256_file(args.out),
         "summary": summary,
     }, indent=2))
 

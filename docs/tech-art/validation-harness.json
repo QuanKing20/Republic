@@ -1,10 +1,10 @@
 {
   "schema": "republic-tech-art-validation-harness/1",
-  "generated_utc": "2026-12-19T19:52:47Z",
+  "generated_utc": "2026-12-19T19:59:46Z",
   "tool": "tools/portraits_ai/tech-art/validate_panel.py",
   "offline": true,
   "input_inventory": "docs/tech-art/inventory.json",
-  "input_inventory_sha256": "08bba62350787982791aece3139a51c66c98f7a2871c502ddd893ba453064f34",
+  "input_inventory_sha256": "80751e9bfdd06b8de17378b913f8d2a44e4fec1a107da3fdd0bb19f33e489b0e",
   "positive_existing_sample": {
     "note": "First 12 automated-preview-eligible source identities; existing source samples, not human-approved.",
     "ids": [
@@ -51,7 +51,7 @@
           "code": "missing_stage_file",
           "identity": "unique05",
           "age": 72,
-          "path": "C:\\Users\\dquan\\AppData\\Local\\Temp\\tech-art-validation-28s_cxcx\\missing\\unique05-72.webp"
+          "path": "C:\\Users\\dquan\\AppData\\Local\\Temp\\tech-art-validation-_vdm5au_\\missing\\unique05-72.webp"
         }
       ],
       "review_flags": []

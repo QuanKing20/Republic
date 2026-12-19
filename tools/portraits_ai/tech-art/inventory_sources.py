@@ -42,11 +42,11 @@ def sha256_bytes(blob):
 
 
 def sha256_file(path):
-    h = hashlib.sha256()
-    with open(path, "rb") as f:
-        for chunk in iter(lambda: f.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    """Canonical LF hash for repository text, raw bytes for images/binaries."""
+    data = Path(path).read_bytes()
+    if Path(path).suffix.lower() in (".js", ".json", ".md", ".py", ".txt", ".css", ".html"):
+        data = data.replace(b"\r\n", b"\n")
+    return hashlib.sha256(data).hexdigest()
 
 
 def metadata(row):
@@ -488,7 +488,8 @@ def main():
         "inventory": inventory,
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    with open(args.out, "w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
     summary = {k: report[k] for k in ("catalog", "decode", "hashes", "flags_and_crops", "metadata",
                                       "human_acceptance")}
     summary["provisional_library"] = {k: v for k, v in provisional.items() if k != "images"}

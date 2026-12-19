@@ -74,6 +74,13 @@ def load_demand(path):
     return j, total, per_case
 
 
+def canonical_sha256(path):
+    data = Path(path).read_bytes()
+    if Path(path).suffix.lower() in (".js", ".json", ".md", ".py", ".txt", ".css", ".html"):
+        data = data.replace(b"\r\n", b"\n")
+    return hashlib.sha256(data).hexdigest()
+
+
 def profile_key(g, skin):
     return "presentation %d / skin %d" % (g, skin)
 
@@ -213,7 +220,7 @@ def main():
         "no_generated_art_accepted": True,
         "demand_source": {
             "path": str(args.capacity).replace("\\", "/"),
-            "sha256": hashlib.sha256(args.capacity.read_bytes()).hexdigest(),
+            "sha256": canonical_sha256(args.capacity),
             "schema_version": capacity.get("version"),
             "cases": per_case,
             "capacity_summary": capacity_summary,
@@ -261,7 +268,8 @@ def main():
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(report, indent=2, ensure_ascii=False) + "\n"
-    args.out.write_text(text, encoding="utf-8")
+    with open(args.out, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
     print(json.dumps({
         "ok": True, "out": str(args.out).replace("\\", "/"),
         "identities": len(identities), "jobs_per_arm": sum(len(i["stages"]) for i in identities),

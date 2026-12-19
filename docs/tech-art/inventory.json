@@ -1,6 +1,6 @@
 {
   "schema": "republic-tech-art-inventory/1",
-  "generated_utc": "2026-12-19T19:51:54Z",
+  "generated_utc": "2026-12-19T19:59:37Z",
   "tool": "tools/portraits_ai/tech-art/inventory_sources.py",
   "read_only": true,
   "source_roots": [
@@ -177,13 +177,13 @@
     "evidence": [
       {
         "path": "docs/research/portrait-identity.md",
-        "sha256": "140aee8075b18ad575087758b571afeb9256556d661e52e5669e267fcc9f07ea",
+        "sha256": "1db2941d20e2ddab84ebb0a8cf223dd4409289fb4aee5b03a038480528421705",
         "quote_present": true,
         "quote": "review material and unapproved as shipping assets"
       },
       {
         "path": "docs/ch61/README.md",
-        "sha256": "0255ea64350955fd8005a7c933c6f2850d1671677566adaf29efdc5186511349",
+        "sha256": "6020f84ee925dbfbc138a4d7b259ade83393a8fb80f136f5e4fe70e739724300",
         "quote_present": true,
         "quote": "Independent art review and owner catalog acceptance remain open"
       }
@@ -193,7 +193,7 @@
   "provisional_library": {
     "present": true,
     "index_path": "assets/portraits/index.js",
-    "index_sha256": "845beb2399ca42eee0d10f0328d21b75a615e47661ce73e1c447e2e4c81a597a",
+    "index_sha256": "c723279d0314da7d3743e4a611382a5bc788c2844d160b34a317020074d33d72",
     "header": "// Provisional catalog from pinned factory candidates; metadata reflects prompt descriptors, not visual verification.",
     "entry_count": 100,
     "image_count": 500,
