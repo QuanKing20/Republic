@@ -1,0 +1,25 @@
+# CH76-ECO — independently tested desktop analytical workspaces
+
+This is the coordinator's Economy/Energy **comparison**, not Freebuff 1's separate CH76 qualified-integration assignment. Independent package-only build on exact CH73 #363 head 0083e09ecdfc7b814cdbf8e7ca2107d84df38b62, hosted Actions run 50498824214 artifact 17314205733. No merge, production/default change, spending, historical-pin edits, or CH74/CH75/CH77 scope overlap.
+
+## Findings and changes
+- Existing national overview separates high-value trends across vertically arranged reports. On a 1280×720 desktop, opening Energy's inherited disclaimer occupied the space required for the analytical surface. New compact mast and read-only panels preserve the existing KPIs, cards, details and actions. In Energy, the native opening disclaimer remains below the new panel and its explicit inherited label.
+- National: four 12-observation small multiples (growth, inflation, unemployment, Fed policy rate); exact observed quarter-over-quarter deltas, range, dates, accessible full observed values. Opening national baseline is one model sample (no line); gaps never joined. State: ranked industry employment and hardship by income fifth, consistent 0–100% scale. Federal budget: revenue/outlay/net gap same dollar scale, deficit/debt time series. Energy: actual modeled mix and price/reserve/emissions; opening shares from original rendered plant table, no history until first completed quarter. No fake trends or policy causality.
+- Native Energy national comparison and Policy remain unchanged. Other screens unmodified. All detailed original charts remain available below the quick-read panels; some redundant information and native card density remain. This is not a full UX redesign. Historical pin manifest is unchanged and intentionally historical; use CH76-MANIFEST for updated package hashes.
+
+## Reproduction
+Download the CH73 dedicated artifact (run https://github.com/QuanKing20/Republic/actions/runs/50498824214), extract its single hosted CH73 game ZIP from artifact wrapper. The exact CH73 game ZIP SHA256 is 02f51942d46f196ccc5335596faf6e5bffaf28e4b28fe770bd1c1e183cd0d382. From repo root:
+```
+python tools/qa/ch76/build.py /path/to/CH73-game.zip ./ch76-candidate
+```
+Extract resulting ch76-candidate.zip once, double-click LAUNCH.html and choose CH76 Economic workspaces, or open Game/index.html?ch76=on. Default original (26 inherited modes retained + opt-in mode); no server. Build refuses a different base hash and existing output directory. No nested ZIP. Candidate SHA256 83bc32b1c83e1456d02743eb6b0dc500e88e52e03df6294e8d79f9aa0696e607. 731 original regular files byte-exact, only LAUNCH.html and Game/index.html altered; two overlay files plus new manifest. Original CH73 historical asset checksums and pins untouched.
+
+## Independent evidence
+Offline Chromium 158.0.8127.0; matched deterministic Ohio D seed7 fixture, 1440×900 and 1280×720, opening and after four real quarter advances; six subviews × two quarters × two sizes × original/off/on = 72 route observations. 90/90 assertions, 0 errors; 24/24 exact off text/state parity, 24/24 on exact state/RNG and engine action attribute parity, 24/24 correct presence/width/fold assertions, 12/12 honest history checks, 6/6 native Energy policy Draft clicks. 16/16 workspace panels fully above bottom bar. Opening Energy panel at 1280×720 improved from failed first iteration bottom y=785 to final 623 (162px; now above turn bar). Each of 4 new workspaces has distinct information layout; no numerical graphics grade inflated.
+Separate actual new career wizard on candidate, real clicks only: 15/15 tabs, Q1→Q2, 0 page errors/failed requests. Separate real bill analysis was state/RNG-pure; filing increased 5→6, exact title found; save then reload + Continue reproduced entire G/R JSON exactly. Raw receipts and inspected screenshots adjacent. Actual executable artifact was generated and launched locally, not hosted CH76-ECO CI.
+```
+CHROMIUM_EXECUTABLE=/path/to/chromium node tools/qa/ch76/test.cjs /path/to/original/Game/index.html /path/to/candidate/Game/index.html ./qa-ch76
+REPUBLIC_SOURCE_SHA=0083e09ecdfc7b814cdbf8e7ca2107d84df38b62 REPUBLIC_QUERY='?ch76=on' CHROMIUM_EXECUTABLE=/path/to/chromium node tools/qa/ch76/real-launch.cjs /path/to/candidate/Game/index.html ./qa-ch76-launch
+REPUBLIC_SOURCE_SHA=0083e09ecdfc7b814cdbf8e7ca2107d84df38b62 REPUBLIC_QUERY='?ch76=on' CHROMIUM_EXECUTABLE=/path/to/chromium node tools/qa/ch76/real-save.cjs /path/to/candidate/Game/index.html ./qa-ch76-save
+```
+Smoke receipts report base source commit plus modified entry SHA; do not misread base commit as the final overlay commit. Native action list compares onclick strings, not exhaustive real actions. No axe, performance, screen reader, CH59 combination, full regression, independent external review or new integration acceptance yet. Existing CH73 general regression/career failures were not waived; CH74 exact head is green independently but not included. Integrate only on verified combined successor; rerun all applicable gates and actual visuals with owner review. Preserve CH73/75 pins, saves and existing assets.

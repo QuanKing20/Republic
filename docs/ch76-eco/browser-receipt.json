@@ -1,0 +1,2751 @@
+{
+  "cases": [
+    {
+      "q": 0,
+      "screen": "Economy",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 1,
+      "stateHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "65b8e0f48b93fb379bf8e32b8f9f70a4f8e7f824581a39cf0c2bbaadc6953ebc",
+      "mode": "original",
+      "view": "1440x900",
+      "qcase": 0,
+      "nav": "Economy",
+      "sub": "The nation"
+    },
+    {
+      "q": 0,
+      "screen": "Economy",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 1,
+      "stateHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "830f570b852a7c151a87d83116e7b75c868fe62f11d3d160ee5f2d222a94a592",
+      "mode": "original",
+      "view": "1440x900",
+      "qcase": 0,
+      "nav": "Economy",
+      "sub": "Your state"
+    },
+    {
+      "q": 0,
+      "screen": "Economy",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 1,
+      "stateHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "84add65ae6058b4a8461a8206acc72cef5c8162a2cf00aea0e14b4b36a719d0c",
+      "mode": "original",
+      "view": "1440x900",
+      "qcase": 0,
+      "nav": "Economy",
+      "sub": "Federal budget"
+    },
+    {
+      "q": 0,
+      "screen": "Energy",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 1,
+      "stateHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "daa20eb3bfc28d38cef728e836ff9f0f7a7aea544f72c8910ad861be764853d9",
+      "mode": "original",
+      "view": "1440x900",
+      "qcase": 0,
+      "nav": "Energy",
+      "sub": "Your grid"
+    },
+    {
+      "q": 0,
+      "screen": "Energy",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 1,
+      "stateHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "ac8ccfd312b63442b25bff905e0adf93adc69a11b2640c9022df470d7ab45de8",
+      "mode": "original",
+      "view": "1440x900",
+      "qcase": 0,
+      "nav": "Energy",
+      "sub": "The nation"
+    },
+    {
+      "q": 0,
+      "screen": "Energy",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()",
+        "eDraft(0)",
+        "eDraft(1)",
+        "eDraft(2)",
+        "eDraft(3)",
+        "eDraft(4)",
+        "eDraft(5)",
+        "eDraft(6)",
+        "eDraft(7)"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 1,
+      "stateHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "ae5e69761b34168e1f8a39ae938473e5f4185765d5968d7545b24439759f2b41",
+      "mode": "original",
+      "view": "1440x900",
+      "qcase": 0,
+      "nav": "Energy",
+      "sub": "Policy"
+    },
+    {
+      "q": 0,
+      "screen": "Economy",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 1,
+      "stateHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "65b8e0f48b93fb379bf8e32b8f9f70a4f8e7f824581a39cf0c2bbaadc6953ebc",
+      "mode": "off",
+      "view": "1440x900",
+      "qcase": 0,
+      "nav": "Economy",
+      "sub": "The nation"
+    },
+    {
+      "q": 0,
+      "screen": "Economy",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 1,
+      "stateHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "830f570b852a7c151a87d83116e7b75c868fe62f11d3d160ee5f2d222a94a592",
+      "mode": "off",
+      "view": "1440x900",
+      "qcase": 0,
+      "nav": "Economy",
+      "sub": "Your state"
+    },
+    {
+      "q": 0,
+      "screen": "Economy",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 1,
+      "stateHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "84add65ae6058b4a8461a8206acc72cef5c8162a2cf00aea0e14b4b36a719d0c",
+      "mode": "off",
+      "view": "1440x900",
+      "qcase": 0,
+      "nav": "Economy",
+      "sub": "Federal budget"
+    },
+    {
+      "q": 0,
+      "screen": "Energy",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 1,
+      "stateHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "daa20eb3bfc28d38cef728e836ff9f0f7a7aea544f72c8910ad861be764853d9",
+      "mode": "off",
+      "view": "1440x900",
+      "qcase": 0,
+      "nav": "Energy",
+      "sub": "Your grid"
+    },
+    {
+      "q": 0,
+      "screen": "Energy",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 1,
+      "stateHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "ac8ccfd312b63442b25bff905e0adf93adc69a11b2640c9022df470d7ab45de8",
+      "mode": "off",
+      "view": "1440x900",
+      "qcase": 0,
+      "nav": "Energy",
+      "sub": "The nation"
+    },
+    {
+      "q": 0,
+      "screen": "Energy",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()",
+        "eDraft(0)",
+        "eDraft(1)",
+        "eDraft(2)",
+        "eDraft(3)",
+        "eDraft(4)",
+        "eDraft(5)",
+        "eDraft(6)",
+        "eDraft(7)"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 1,
+      "stateHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "ae5e69761b34168e1f8a39ae938473e5f4185765d5968d7545b24439759f2b41",
+      "mode": "off",
+      "view": "1440x900",
+      "qcase": 0,
+      "nav": "Energy",
+      "sub": "Policy"
+    },
+    {
+      "q": 0,
+      "screen": "Economy",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "counts": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "panelBounds": [
+        347.953125,
+        581.46875,
+        1192
+      ],
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "heading": "Economic trajectory",
+      "history": 1,
+      "stateHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "564562d5d1744c8c190b9149e72bf68f3473e2807335a0b6b4c3b5e6a536aaaf",
+      "mode": "on",
+      "view": "1440x900",
+      "qcase": 0,
+      "nav": "Economy",
+      "sub": "The nation"
+    },
+    {
+      "q": 0,
+      "screen": "Economy",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "counts": [],
+      "panelBounds": [
+        347.953125,
+        658.921875,
+        1192
+      ],
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "heading": "Jobs and household exposure",
+      "history": 1,
+      "stateHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "4648fc4592d4089cda0da0d727ab8cb5ed1205880015947e8f0177bd80a07fe5",
+      "mode": "on",
+      "view": "1440x900",
+      "qcase": 0,
+      "nav": "Economy",
+      "sub": "Your state"
+    },
+    {
+      "q": 0,
+      "screen": "Economy",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "counts": [
+        1,
+        1
+      ],
+      "panelBounds": [
+        347.953125,
+        581.46875,
+        1192
+      ],
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "heading": "Federal fiscal position",
+      "history": 1,
+      "stateHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "75f352c3d56bbc24d3c9aede1554eff9a3247a7c72ee6a21c1bfc207b9a9447a",
+      "mode": "on",
+      "view": "1440x900",
+      "qcase": 0,
+      "nav": "Economy",
+      "sub": "Federal budget"
+    },
+    {
+      "q": 0,
+      "screen": "Energy",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()"
+      ],
+      "panel": true,
+      "counts": [
+        0,
+        0,
+        0
+      ],
+      "panelBounds": [
+        368.953125,
+        637.953125,
+        1192
+      ],
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "heading": "Grid performance",
+      "history": 1,
+      "stateHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "29c4cb874b334fca95c8814ba8f3c778f1a4d869c19352402b30d6f218ffac03",
+      "mode": "on",
+      "view": "1440x900",
+      "qcase": 0,
+      "nav": "Energy",
+      "sub": "Your grid"
+    },
+    {
+      "q": 0,
+      "screen": "Energy",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 1,
+      "stateHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "ac8ccfd312b63442b25bff905e0adf93adc69a11b2640c9022df470d7ab45de8",
+      "mode": "on",
+      "view": "1440x900",
+      "qcase": 0,
+      "nav": "Energy",
+      "sub": "The nation"
+    },
+    {
+      "q": 0,
+      "screen": "Energy",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()",
+        "eDraft(0)",
+        "eDraft(1)",
+        "eDraft(2)",
+        "eDraft(3)",
+        "eDraft(4)",
+        "eDraft(5)",
+        "eDraft(6)",
+        "eDraft(7)"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 1,
+      "stateHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "ae5e69761b34168e1f8a39ae938473e5f4185765d5968d7545b24439759f2b41",
+      "mode": "on",
+      "view": "1440x900",
+      "qcase": 0,
+      "nav": "Energy",
+      "sub": "Policy"
+    },
+    {
+      "q": 4,
+      "screen": "Economy",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 5,
+      "stateHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977",
+      "textHash": "631f1f91919df676248e54f878c7ddcedeef6b1c1ad189bc0f0a3c8f32647f5c",
+      "mode": "original",
+      "view": "1440x900",
+      "qcase": 4,
+      "nav": "Economy",
+      "sub": "The nation"
+    },
+    {
+      "q": 4,
+      "screen": "Economy",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 5,
+      "stateHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977",
+      "textHash": "866e1a2f72863d99c35854cf6f0e0fa2632f77e3da51669e08786c04938af432",
+      "mode": "original",
+      "view": "1440x900",
+      "qcase": 4,
+      "nav": "Economy",
+      "sub": "Your state"
+    },
+    {
+      "q": 4,
+      "screen": "Economy",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 5,
+      "stateHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977",
+      "textHash": "87b18107fbd918b08f6eee6c1a1fa61a280e33e81d18435855ede52fc5bd333c",
+      "mode": "original",
+      "view": "1440x900",
+      "qcase": 4,
+      "nav": "Economy",
+      "sub": "Federal budget"
+    },
+    {
+      "q": 4,
+      "screen": "Energy",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 5,
+      "stateHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977",
+      "textHash": "9f0045216e3fc2f509c45fd8cead62ce48d2a63cd6da40c88538d069a7172408",
+      "mode": "original",
+      "view": "1440x900",
+      "qcase": 4,
+      "nav": "Energy",
+      "sub": "Your grid"
+    },
+    {
+      "q": 4,
+      "screen": "Energy",
+      "actions": [
+        "ENMET='clean';render()",
+        "ENMET='co2';render()",
+        "ENMET='coal';render()",
+        "ENMET='price';render()",
+        "ENMET='rm';render()",
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()",
+        "enPick('AK')",
+        "enPick('AL')",
+        "enPick('AR')",
+        "enPick('AZ')",
+        "enPick('CA')",
+        "enPick('CO')",
+        "enPick('CT')",
+        "enPick('DC')",
+        "enPick('DE')",
+        "enPick('FL')",
+        "enPick('GA')",
+        "enPick('HI')",
+        "enPick('IA')",
+        "enPick('ID')",
+        "enPick('IL')",
+        "enPick('IN')",
+        "enPick('KS')",
+        "enPick('KY')",
+        "enPick('LA')",
+        "enPick('MA')",
+        "enPick('MD')",
+        "enPick('ME')",
+        "enPick('MI')",
+        "enPick('MN')",
+        "enPick('MO')",
+        "enPick('MS')",
+        "enPick('MT')",
+        "enPick('NC')",
+        "enPick('ND')",
+        "enPick('NE')",
+        "enPick('NH')",
+        "enPick('NJ')",
+        "enPick('NM')",
+        "enPick('NV')",
+        "enPick('NY')",
+        "enPick('OH')",
+        "enPick('OK')",
+        "enPick('OR')",
+        "enPick('PA')",
+        "enPick('RI')",
+        "enPick('SC')",
+        "enPick('SD')",
+        "enPick('TN')",
+        "enPick('TX')",
+        "enPick('UT')",
+        "enPick('VA')",
+        "enPick('VT')",
+        "enPick('WA')",
+        "enPick('WI')",
+        "enPick('WV')",
+        "enPick('WY')"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 5,
+      "stateHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977",
+      "textHash": "006602f1ed051fb73a72f17e1b6f83ff5ad895686fdb79c52e21fa1c7ea0b88d",
+      "mode": "original",
+      "view": "1440x900",
+      "qcase": 4,
+      "nav": "Energy",
+      "sub": "The nation"
+    },
+    {
+      "q": 4,
+      "screen": "Energy",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()",
+        "eDraft(0)",
+        "eDraft(1)",
+        "eDraft(2)",
+        "eDraft(3)",
+        "eDraft(4)",
+        "eDraft(5)",
+        "eDraft(6)",
+        "eDraft(7)"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 5,
+      "stateHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977",
+      "textHash": "ec9ce9c283273a5bace7b370fbede26c5af9f911d71c1bc335fa315d8edb8fcb",
+      "mode": "original",
+      "view": "1440x900",
+      "qcase": 4,
+      "nav": "Energy",
+      "sub": "Policy"
+    },
+    {
+      "q": 4,
+      "screen": "Economy",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 5,
+      "stateHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977",
+      "textHash": "631f1f91919df676248e54f878c7ddcedeef6b1c1ad189bc0f0a3c8f32647f5c",
+      "mode": "off",
+      "view": "1440x900",
+      "qcase": 4,
+      "nav": "Economy",
+      "sub": "The nation"
+    },
+    {
+      "q": 4,
+      "screen": "Economy",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 5,
+      "stateHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977",
+      "textHash": "866e1a2f72863d99c35854cf6f0e0fa2632f77e3da51669e08786c04938af432",
+      "mode": "off",
+      "view": "1440x900",
+      "qcase": 4,
+      "nav": "Economy",
+      "sub": "Your state"
+    },
+    {
+      "q": 4,
+      "screen": "Economy",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 5,
+      "stateHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977",
+      "textHash": "87b18107fbd918b08f6eee6c1a1fa61a280e33e81d18435855ede52fc5bd333c",
+      "mode": "off",
+      "view": "1440x900",
+      "qcase": 4,
+      "nav": "Economy",
+      "sub": "Federal budget"
+    },
+    {
+      "q": 4,
+      "screen": "Energy",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 5,
+      "stateHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977",
+      "textHash": "9f0045216e3fc2f509c45fd8cead62ce48d2a63cd6da40c88538d069a7172408",
+      "mode": "off",
+      "view": "1440x900",
+      "qcase": 4,
+      "nav": "Energy",
+      "sub": "Your grid"
+    },
+    {
+      "q": 4,
+      "screen": "Energy",
+      "actions": [
+        "ENMET='clean';render()",
+        "ENMET='co2';render()",
+        "ENMET='coal';render()",
+        "ENMET='price';render()",
+        "ENMET='rm';render()",
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()",
+        "enPick('AK')",
+        "enPick('AL')",
+        "enPick('AR')",
+        "enPick('AZ')",
+        "enPick('CA')",
+        "enPick('CO')",
+        "enPick('CT')",
+        "enPick('DC')",
+        "enPick('DE')",
+        "enPick('FL')",
+        "enPick('GA')",
+        "enPick('HI')",
+        "enPick('IA')",
+        "enPick('ID')",
+        "enPick('IL')",
+        "enPick('IN')",
+        "enPick('KS')",
+        "enPick('KY')",
+        "enPick('LA')",
+        "enPick('MA')",
+        "enPick('MD')",
+        "enPick('ME')",
+        "enPick('MI')",
+        "enPick('MN')",
+        "enPick('MO')",
+        "enPick('MS')",
+        "enPick('MT')",
+        "enPick('NC')",
+        "enPick('ND')",
+        "enPick('NE')",
+        "enPick('NH')",
+        "enPick('NJ')",
+        "enPick('NM')",
+        "enPick('NV')",
+        "enPick('NY')",
+        "enPick('OH')",
+        "enPick('OK')",
+        "enPick('OR')",
+        "enPick('PA')",
+        "enPick('RI')",
+        "enPick('SC')",
+        "enPick('SD')",
+        "enPick('TN')",
+        "enPick('TX')",
+        "enPick('UT')",
+        "enPick('VA')",
+        "enPick('VT')",
+        "enPick('WA')",
+        "enPick('WI')",
+        "enPick('WV')",
+        "enPick('WY')"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 5,
+      "stateHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977",
+      "textHash": "006602f1ed051fb73a72f17e1b6f83ff5ad895686fdb79c52e21fa1c7ea0b88d",
+      "mode": "off",
+      "view": "1440x900",
+      "qcase": 4,
+      "nav": "Energy",
+      "sub": "The nation"
+    },
+    {
+      "q": 4,
+      "screen": "Energy",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()",
+        "eDraft(0)",
+        "eDraft(1)",
+        "eDraft(2)",
+        "eDraft(3)",
+        "eDraft(4)",
+        "eDraft(5)",
+        "eDraft(6)",
+        "eDraft(7)"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 5,
+      "stateHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977",
+      "textHash": "ec9ce9c283273a5bace7b370fbede26c5af9f911d71c1bc335fa315d8edb8fcb",
+      "mode": "off",
+      "view": "1440x900",
+      "qcase": 4,
+      "nav": "Energy",
+      "sub": "Policy"
+    },
+    {
+      "q": 4,
+      "screen": "Economy",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "counts": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "panelBounds": [
+        347.953125,
+        599.3125,
+        1192
+      ],
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "heading": "Economic trajectory",
+      "history": 5,
+      "stateHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977",
+      "textHash": "0884c2941051e8ab1208b848540dc551fd4da391136923ff849c6a1e67ca7796",
+      "mode": "on",
+      "view": "1440x900",
+      "qcase": 4,
+      "nav": "Economy",
+      "sub": "The nation"
+    },
+    {
+      "q": 4,
+      "screen": "Economy",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "counts": [],
+      "panelBounds": [
+        347.953125,
+        658.921875,
+        1192
+      ],
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "heading": "Jobs and household exposure",
+      "history": 5,
+      "stateHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977",
+      "textHash": "3248985049f6ec85e90eadff5f35eb87799640efa0a3a8df954f9e79d19cd390",
+      "mode": "on",
+      "view": "1440x900",
+      "qcase": 4,
+      "nav": "Economy",
+      "sub": "Your state"
+    },
+    {
+      "q": 4,
+      "screen": "Economy",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "counts": [
+        5,
+        5
+      ],
+      "panelBounds": [
+        347.953125,
+        599.3125,
+        1192
+      ],
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "heading": "Federal fiscal position",
+      "history": 5,
+      "stateHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977",
+      "textHash": "6e1f71aa763e89c0776de1b88d8440eb720387a08d9a929615a35272e5468783",
+      "mode": "on",
+      "view": "1440x900",
+      "qcase": 4,
+      "nav": "Economy",
+      "sub": "Federal budget"
+    },
+    {
+      "q": 4,
+      "screen": "Energy",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()"
+      ],
+      "panel": true,
+      "counts": [
+        4,
+        4,
+        4
+      ],
+      "panelBounds": [
+        368.953125,
+        637.953125,
+        1192
+      ],
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "heading": "Grid performance",
+      "history": 5,
+      "stateHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977",
+      "textHash": "cf5b48fa0d807a72817d3f64f3cc0317f314a2878ba6f5a87a534467114b44b8",
+      "mode": "on",
+      "view": "1440x900",
+      "qcase": 4,
+      "nav": "Energy",
+      "sub": "Your grid"
+    },
+    {
+      "q": 4,
+      "screen": "Energy",
+      "actions": [
+        "ENMET='clean';render()",
+        "ENMET='co2';render()",
+        "ENMET='coal';render()",
+        "ENMET='price';render()",
+        "ENMET='rm';render()",
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()",
+        "enPick('AK')",
+        "enPick('AL')",
+        "enPick('AR')",
+        "enPick('AZ')",
+        "enPick('CA')",
+        "enPick('CO')",
+        "enPick('CT')",
+        "enPick('DC')",
+        "enPick('DE')",
+        "enPick('FL')",
+        "enPick('GA')",
+        "enPick('HI')",
+        "enPick('IA')",
+        "enPick('ID')",
+        "enPick('IL')",
+        "enPick('IN')",
+        "enPick('KS')",
+        "enPick('KY')",
+        "enPick('LA')",
+        "enPick('MA')",
+        "enPick('MD')",
+        "enPick('ME')",
+        "enPick('MI')",
+        "enPick('MN')",
+        "enPick('MO')",
+        "enPick('MS')",
+        "enPick('MT')",
+        "enPick('NC')",
+        "enPick('ND')",
+        "enPick('NE')",
+        "enPick('NH')",
+        "enPick('NJ')",
+        "enPick('NM')",
+        "enPick('NV')",
+        "enPick('NY')",
+        "enPick('OH')",
+        "enPick('OK')",
+        "enPick('OR')",
+        "enPick('PA')",
+        "enPick('RI')",
+        "enPick('SC')",
+        "enPick('SD')",
+        "enPick('TN')",
+        "enPick('TX')",
+        "enPick('UT')",
+        "enPick('VA')",
+        "enPick('VT')",
+        "enPick('WA')",
+        "enPick('WI')",
+        "enPick('WV')",
+        "enPick('WY')"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 5,
+      "stateHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977",
+      "textHash": "006602f1ed051fb73a72f17e1b6f83ff5ad895686fdb79c52e21fa1c7ea0b88d",
+      "mode": "on",
+      "view": "1440x900",
+      "qcase": 4,
+      "nav": "Energy",
+      "sub": "The nation"
+    },
+    {
+      "q": 4,
+      "screen": "Energy",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()",
+        "eDraft(0)",
+        "eDraft(1)",
+        "eDraft(2)",
+        "eDraft(3)",
+        "eDraft(4)",
+        "eDraft(5)",
+        "eDraft(6)",
+        "eDraft(7)"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 5,
+      "stateHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977",
+      "textHash": "ec9ce9c283273a5bace7b370fbede26c5af9f911d71c1bc335fa315d8edb8fcb",
+      "mode": "on",
+      "view": "1440x900",
+      "qcase": 4,
+      "nav": "Energy",
+      "sub": "Policy"
+    },
+    {
+      "q": 0,
+      "screen": "Economy",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 1,
+      "stateHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "65b8e0f48b93fb379bf8e32b8f9f70a4f8e7f824581a39cf0c2bbaadc6953ebc",
+      "mode": "original",
+      "view": "1280x720",
+      "qcase": 0,
+      "nav": "Economy",
+      "sub": "The nation"
+    },
+    {
+      "q": 0,
+      "screen": "Economy",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 1,
+      "stateHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "830f570b852a7c151a87d83116e7b75c868fe62f11d3d160ee5f2d222a94a592",
+      "mode": "original",
+      "view": "1280x720",
+      "qcase": 0,
+      "nav": "Economy",
+      "sub": "Your state"
+    },
+    {
+      "q": 0,
+      "screen": "Economy",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 1,
+      "stateHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "84add65ae6058b4a8461a8206acc72cef5c8162a2cf00aea0e14b4b36a719d0c",
+      "mode": "original",
+      "view": "1280x720",
+      "qcase": 0,
+      "nav": "Economy",
+      "sub": "Federal budget"
+    },
+    {
+      "q": 0,
+      "screen": "Energy",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 1,
+      "stateHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "daa20eb3bfc28d38cef728e836ff9f0f7a7aea544f72c8910ad861be764853d9",
+      "mode": "original",
+      "view": "1280x720",
+      "qcase": 0,
+      "nav": "Energy",
+      "sub": "Your grid"
+    },
+    {
+      "q": 0,
+      "screen": "Energy",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 1,
+      "stateHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "ac8ccfd312b63442b25bff905e0adf93adc69a11b2640c9022df470d7ab45de8",
+      "mode": "original",
+      "view": "1280x720",
+      "qcase": 0,
+      "nav": "Energy",
+      "sub": "The nation"
+    },
+    {
+      "q": 0,
+      "screen": "Energy",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()",
+        "eDraft(0)",
+        "eDraft(1)",
+        "eDraft(2)",
+        "eDraft(3)",
+        "eDraft(4)",
+        "eDraft(5)",
+        "eDraft(6)",
+        "eDraft(7)"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 1,
+      "stateHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "ae5e69761b34168e1f8a39ae938473e5f4185765d5968d7545b24439759f2b41",
+      "mode": "original",
+      "view": "1280x720",
+      "qcase": 0,
+      "nav": "Energy",
+      "sub": "Policy"
+    },
+    {
+      "q": 0,
+      "screen": "Economy",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 1,
+      "stateHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "65b8e0f48b93fb379bf8e32b8f9f70a4f8e7f824581a39cf0c2bbaadc6953ebc",
+      "mode": "off",
+      "view": "1280x720",
+      "qcase": 0,
+      "nav": "Economy",
+      "sub": "The nation"
+    },
+    {
+      "q": 0,
+      "screen": "Economy",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 1,
+      "stateHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "830f570b852a7c151a87d83116e7b75c868fe62f11d3d160ee5f2d222a94a592",
+      "mode": "off",
+      "view": "1280x720",
+      "qcase": 0,
+      "nav": "Economy",
+      "sub": "Your state"
+    },
+    {
+      "q": 0,
+      "screen": "Economy",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 1,
+      "stateHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "84add65ae6058b4a8461a8206acc72cef5c8162a2cf00aea0e14b4b36a719d0c",
+      "mode": "off",
+      "view": "1280x720",
+      "qcase": 0,
+      "nav": "Economy",
+      "sub": "Federal budget"
+    },
+    {
+      "q": 0,
+      "screen": "Energy",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 1,
+      "stateHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "daa20eb3bfc28d38cef728e836ff9f0f7a7aea544f72c8910ad861be764853d9",
+      "mode": "off",
+      "view": "1280x720",
+      "qcase": 0,
+      "nav": "Energy",
+      "sub": "Your grid"
+    },
+    {
+      "q": 0,
+      "screen": "Energy",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 1,
+      "stateHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "ac8ccfd312b63442b25bff905e0adf93adc69a11b2640c9022df470d7ab45de8",
+      "mode": "off",
+      "view": "1280x720",
+      "qcase": 0,
+      "nav": "Energy",
+      "sub": "The nation"
+    },
+    {
+      "q": 0,
+      "screen": "Energy",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()",
+        "eDraft(0)",
+        "eDraft(1)",
+        "eDraft(2)",
+        "eDraft(3)",
+        "eDraft(4)",
+        "eDraft(5)",
+        "eDraft(6)",
+        "eDraft(7)"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 1,
+      "stateHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "ae5e69761b34168e1f8a39ae938473e5f4185765d5968d7545b24439759f2b41",
+      "mode": "off",
+      "view": "1280x720",
+      "qcase": 0,
+      "nav": "Energy",
+      "sub": "Policy"
+    },
+    {
+      "q": 0,
+      "screen": "Economy",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "counts": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "panelBounds": [
+        330.875,
+        539.390625,
+        1048
+      ],
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "heading": "Economic trajectory",
+      "history": 1,
+      "stateHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "564562d5d1744c8c190b9149e72bf68f3473e2807335a0b6b4c3b5e6a536aaaf",
+      "mode": "on",
+      "view": "1280x720",
+      "qcase": 0,
+      "nav": "Economy",
+      "sub": "The nation"
+    },
+    {
+      "q": 0,
+      "screen": "Economy",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "counts": [],
+      "panelBounds": [
+        330.875,
+        619.84375,
+        1048
+      ],
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "heading": "Jobs and household exposure",
+      "history": 1,
+      "stateHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "4648fc4592d4089cda0da0d727ab8cb5ed1205880015947e8f0177bd80a07fe5",
+      "mode": "on",
+      "view": "1280x720",
+      "qcase": 0,
+      "nav": "Economy",
+      "sub": "Your state"
+    },
+    {
+      "q": 0,
+      "screen": "Economy",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "counts": [
+        1,
+        1
+      ],
+      "panelBounds": [
+        330.875,
+        539.390625,
+        1048
+      ],
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "heading": "Federal fiscal position",
+      "history": 1,
+      "stateHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "75f352c3d56bbc24d3c9aede1554eff9a3247a7c72ee6a21c1bfc207b9a9447a",
+      "mode": "on",
+      "view": "1280x720",
+      "qcase": 0,
+      "nav": "Economy",
+      "sub": "Federal budget"
+    },
+    {
+      "q": 0,
+      "screen": "Energy",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()"
+      ],
+      "panel": true,
+      "counts": [
+        0,
+        0,
+        0
+      ],
+      "panelBounds": [
+        372.875,
+        622.875,
+        1048
+      ],
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "heading": "Grid performance",
+      "history": 1,
+      "stateHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "29c4cb874b334fca95c8814ba8f3c778f1a4d869c19352402b30d6f218ffac03",
+      "mode": "on",
+      "view": "1280x720",
+      "qcase": 0,
+      "nav": "Energy",
+      "sub": "Your grid"
+    },
+    {
+      "q": 0,
+      "screen": "Energy",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 1,
+      "stateHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "ac8ccfd312b63442b25bff905e0adf93adc69a11b2640c9022df470d7ab45de8",
+      "mode": "on",
+      "view": "1280x720",
+      "qcase": 0,
+      "nav": "Energy",
+      "sub": "The nation"
+    },
+    {
+      "q": 0,
+      "screen": "Energy",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()",
+        "eDraft(0)",
+        "eDraft(1)",
+        "eDraft(2)",
+        "eDraft(3)",
+        "eDraft(4)",
+        "eDraft(5)",
+        "eDraft(6)",
+        "eDraft(7)"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 1,
+      "stateHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "ae5e69761b34168e1f8a39ae938473e5f4185765d5968d7545b24439759f2b41",
+      "mode": "on",
+      "view": "1280x720",
+      "qcase": 0,
+      "nav": "Energy",
+      "sub": "Policy"
+    },
+    {
+      "q": 4,
+      "screen": "Economy",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 5,
+      "stateHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977",
+      "textHash": "631f1f91919df676248e54f878c7ddcedeef6b1c1ad189bc0f0a3c8f32647f5c",
+      "mode": "original",
+      "view": "1280x720",
+      "qcase": 4,
+      "nav": "Economy",
+      "sub": "The nation"
+    },
+    {
+      "q": 4,
+      "screen": "Economy",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 5,
+      "stateHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977",
+      "textHash": "866e1a2f72863d99c35854cf6f0e0fa2632f77e3da51669e08786c04938af432",
+      "mode": "original",
+      "view": "1280x720",
+      "qcase": 4,
+      "nav": "Economy",
+      "sub": "Your state"
+    },
+    {
+      "q": 4,
+      "screen": "Economy",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 5,
+      "stateHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977",
+      "textHash": "87b18107fbd918b08f6eee6c1a1fa61a280e33e81d18435855ede52fc5bd333c",
+      "mode": "original",
+      "view": "1280x720",
+      "qcase": 4,
+      "nav": "Economy",
+      "sub": "Federal budget"
+    },
+    {
+      "q": 4,
+      "screen": "Energy",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 5,
+      "stateHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977",
+      "textHash": "9f0045216e3fc2f509c45fd8cead62ce48d2a63cd6da40c88538d069a7172408",
+      "mode": "original",
+      "view": "1280x720",
+      "qcase": 4,
+      "nav": "Energy",
+      "sub": "Your grid"
+    },
+    {
+      "q": 4,
+      "screen": "Energy",
+      "actions": [
+        "ENMET='clean';render()",
+        "ENMET='co2';render()",
+        "ENMET='coal';render()",
+        "ENMET='price';render()",
+        "ENMET='rm';render()",
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()",
+        "enPick('AK')",
+        "enPick('AL')",
+        "enPick('AR')",
+        "enPick('AZ')",
+        "enPick('CA')",
+        "enPick('CO')",
+        "enPick('CT')",
+        "enPick('DC')",
+        "enPick('DE')",
+        "enPick('FL')",
+        "enPick('GA')",
+        "enPick('HI')",
+        "enPick('IA')",
+        "enPick('ID')",
+        "enPick('IL')",
+        "enPick('IN')",
+        "enPick('KS')",
+        "enPick('KY')",
+        "enPick('LA')",
+        "enPick('MA')",
+        "enPick('MD')",
+        "enPick('ME')",
+        "enPick('MI')",
+        "enPick('MN')",
+        "enPick('MO')",
+        "enPick('MS')",
+        "enPick('MT')",
+        "enPick('NC')",
+        "enPick('ND')",
+        "enPick('NE')",
+        "enPick('NH')",
+        "enPick('NJ')",
+        "enPick('NM')",
+        "enPick('NV')",
+        "enPick('NY')",
+        "enPick('OH')",
+        "enPick('OK')",
+        "enPick('OR')",
+        "enPick('PA')",
+        "enPick('RI')",
+        "enPick('SC')",
+        "enPick('SD')",
+        "enPick('TN')",
+        "enPick('TX')",
+        "enPick('UT')",
+        "enPick('VA')",
+        "enPick('VT')",
+        "enPick('WA')",
+        "enPick('WI')",
+        "enPick('WV')",
+        "enPick('WY')"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 5,
+      "stateHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977",
+      "textHash": "006602f1ed051fb73a72f17e1b6f83ff5ad895686fdb79c52e21fa1c7ea0b88d",
+      "mode": "original",
+      "view": "1280x720",
+      "qcase": 4,
+      "nav": "Energy",
+      "sub": "The nation"
+    },
+    {
+      "q": 4,
+      "screen": "Energy",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()",
+        "eDraft(0)",
+        "eDraft(1)",
+        "eDraft(2)",
+        "eDraft(3)",
+        "eDraft(4)",
+        "eDraft(5)",
+        "eDraft(6)",
+        "eDraft(7)"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 5,
+      "stateHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977",
+      "textHash": "ec9ce9c283273a5bace7b370fbede26c5af9f911d71c1bc335fa315d8edb8fcb",
+      "mode": "original",
+      "view": "1280x720",
+      "qcase": 4,
+      "nav": "Energy",
+      "sub": "Policy"
+    },
+    {
+      "q": 4,
+      "screen": "Economy",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 5,
+      "stateHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977",
+      "textHash": "631f1f91919df676248e54f878c7ddcedeef6b1c1ad189bc0f0a3c8f32647f5c",
+      "mode": "off",
+      "view": "1280x720",
+      "qcase": 4,
+      "nav": "Economy",
+      "sub": "The nation"
+    },
+    {
+      "q": 4,
+      "screen": "Economy",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 5,
+      "stateHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977",
+      "textHash": "866e1a2f72863d99c35854cf6f0e0fa2632f77e3da51669e08786c04938af432",
+      "mode": "off",
+      "view": "1280x720",
+      "qcase": 4,
+      "nav": "Economy",
+      "sub": "Your state"
+    },
+    {
+      "q": 4,
+      "screen": "Economy",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 5,
+      "stateHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977",
+      "textHash": "87b18107fbd918b08f6eee6c1a1fa61a280e33e81d18435855ede52fc5bd333c",
+      "mode": "off",
+      "view": "1280x720",
+      "qcase": 4,
+      "nav": "Economy",
+      "sub": "Federal budget"
+    },
+    {
+      "q": 4,
+      "screen": "Energy",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 5,
+      "stateHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977",
+      "textHash": "9f0045216e3fc2f509c45fd8cead62ce48d2a63cd6da40c88538d069a7172408",
+      "mode": "off",
+      "view": "1280x720",
+      "qcase": 4,
+      "nav": "Energy",
+      "sub": "Your grid"
+    },
+    {
+      "q": 4,
+      "screen": "Energy",
+      "actions": [
+        "ENMET='clean';render()",
+        "ENMET='co2';render()",
+        "ENMET='coal';render()",
+        "ENMET='price';render()",
+        "ENMET='rm';render()",
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()",
+        "enPick('AK')",
+        "enPick('AL')",
+        "enPick('AR')",
+        "enPick('AZ')",
+        "enPick('CA')",
+        "enPick('CO')",
+        "enPick('CT')",
+        "enPick('DC')",
+        "enPick('DE')",
+        "enPick('FL')",
+        "enPick('GA')",
+        "enPick('HI')",
+        "enPick('IA')",
+        "enPick('ID')",
+        "enPick('IL')",
+        "enPick('IN')",
+        "enPick('KS')",
+        "enPick('KY')",
+        "enPick('LA')",
+        "enPick('MA')",
+        "enPick('MD')",
+        "enPick('ME')",
+        "enPick('MI')",
+        "enPick('MN')",
+        "enPick('MO')",
+        "enPick('MS')",
+        "enPick('MT')",
+        "enPick('NC')",
+        "enPick('ND')",
+        "enPick('NE')",
+        "enPick('NH')",
+        "enPick('NJ')",
+        "enPick('NM')",
+        "enPick('NV')",
+        "enPick('NY')",
+        "enPick('OH')",
+        "enPick('OK')",
+        "enPick('OR')",
+        "enPick('PA')",
+        "enPick('RI')",
+        "enPick('SC')",
+        "enPick('SD')",
+        "enPick('TN')",
+        "enPick('TX')",
+        "enPick('UT')",
+        "enPick('VA')",
+        "enPick('VT')",
+        "enPick('WA')",
+        "enPick('WI')",
+        "enPick('WV')",
+        "enPick('WY')"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 5,
+      "stateHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977",
+      "textHash": "006602f1ed051fb73a72f17e1b6f83ff5ad895686fdb79c52e21fa1c7ea0b88d",
+      "mode": "off",
+      "view": "1280x720",
+      "qcase": 4,
+      "nav": "Energy",
+      "sub": "The nation"
+    },
+    {
+      "q": 4,
+      "screen": "Energy",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()",
+        "eDraft(0)",
+        "eDraft(1)",
+        "eDraft(2)",
+        "eDraft(3)",
+        "eDraft(4)",
+        "eDraft(5)",
+        "eDraft(6)",
+        "eDraft(7)"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 5,
+      "stateHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977",
+      "textHash": "ec9ce9c283273a5bace7b370fbede26c5af9f911d71c1bc335fa315d8edb8fcb",
+      "mode": "off",
+      "view": "1280x720",
+      "qcase": 4,
+      "nav": "Energy",
+      "sub": "Policy"
+    },
+    {
+      "q": 4,
+      "screen": "Economy",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "counts": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "panelBounds": [
+        330.875,
+        557.234375,
+        1048
+      ],
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "heading": "Economic trajectory",
+      "history": 5,
+      "stateHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977",
+      "textHash": "0884c2941051e8ab1208b848540dc551fd4da391136923ff849c6a1e67ca7796",
+      "mode": "on",
+      "view": "1280x720",
+      "qcase": 4,
+      "nav": "Economy",
+      "sub": "The nation"
+    },
+    {
+      "q": 4,
+      "screen": "Economy",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "counts": [],
+      "panelBounds": [
+        330.875,
+        619.84375,
+        1048
+      ],
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "heading": "Jobs and household exposure",
+      "history": 5,
+      "stateHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977",
+      "textHash": "3248985049f6ec85e90eadff5f35eb87799640efa0a3a8df954f9e79d19cd390",
+      "mode": "on",
+      "view": "1280x720",
+      "qcase": 4,
+      "nav": "Economy",
+      "sub": "Your state"
+    },
+    {
+      "q": 4,
+      "screen": "Economy",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "counts": [
+        5,
+        5
+      ],
+      "panelBounds": [
+        330.875,
+        557.234375,
+        1048
+      ],
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "heading": "Federal fiscal position",
+      "history": 5,
+      "stateHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977",
+      "textHash": "6e1f71aa763e89c0776de1b88d8440eb720387a08d9a929615a35272e5468783",
+      "mode": "on",
+      "view": "1280x720",
+      "qcase": 4,
+      "nav": "Economy",
+      "sub": "Federal budget"
+    },
+    {
+      "q": 4,
+      "screen": "Energy",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()"
+      ],
+      "panel": true,
+      "counts": [
+        4,
+        4,
+        4
+      ],
+      "panelBounds": [
+        372.875,
+        622.875,
+        1048
+      ],
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "heading": "Grid performance",
+      "history": 5,
+      "stateHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977",
+      "textHash": "cf5b48fa0d807a72817d3f64f3cc0317f314a2878ba6f5a87a534467114b44b8",
+      "mode": "on",
+      "view": "1280x720",
+      "qcase": 4,
+      "nav": "Energy",
+      "sub": "Your grid"
+    },
+    {
+      "q": 4,
+      "screen": "Energy",
+      "actions": [
+        "ENMET='clean';render()",
+        "ENMET='co2';render()",
+        "ENMET='coal';render()",
+        "ENMET='price';render()",
+        "ENMET='rm';render()",
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()",
+        "enPick('AK')",
+        "enPick('AL')",
+        "enPick('AR')",
+        "enPick('AZ')",
+        "enPick('CA')",
+        "enPick('CO')",
+        "enPick('CT')",
+        "enPick('DC')",
+        "enPick('DE')",
+        "enPick('FL')",
+        "enPick('GA')",
+        "enPick('HI')",
+        "enPick('IA')",
+        "enPick('ID')",
+        "enPick('IL')",
+        "enPick('IN')",
+        "enPick('KS')",
+        "enPick('KY')",
+        "enPick('LA')",
+        "enPick('MA')",
+        "enPick('MD')",
+        "enPick('ME')",
+        "enPick('MI')",
+        "enPick('MN')",
+        "enPick('MO')",
+        "enPick('MS')",
+        "enPick('MT')",
+        "enPick('NC')",
+        "enPick('ND')",
+        "enPick('NE')",
+        "enPick('NH')",
+        "enPick('NJ')",
+        "enPick('NM')",
+        "enPick('NV')",
+        "enPick('NY')",
+        "enPick('OH')",
+        "enPick('OK')",
+        "enPick('OR')",
+        "enPick('PA')",
+        "enPick('RI')",
+        "enPick('SC')",
+        "enPick('SD')",
+        "enPick('TN')",
+        "enPick('TX')",
+        "enPick('UT')",
+        "enPick('VA')",
+        "enPick('VT')",
+        "enPick('WA')",
+        "enPick('WI')",
+        "enPick('WV')",
+        "enPick('WY')"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 5,
+      "stateHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977",
+      "textHash": "006602f1ed051fb73a72f17e1b6f83ff5ad895686fdb79c52e21fa1c7ea0b88d",
+      "mode": "on",
+      "view": "1280x720",
+      "qcase": 4,
+      "nav": "Energy",
+      "sub": "The nation"
+    },
+    {
+      "q": 4,
+      "screen": "Energy",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()",
+        "eDraft(0)",
+        "eDraft(1)",
+        "eDraft(2)",
+        "eDraft(3)",
+        "eDraft(4)",
+        "eDraft(5)",
+        "eDraft(6)",
+        "eDraft(7)"
+      ],
+      "panel": false,
+      "counts": [],
+      "panelBounds": null,
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "history": 5,
+      "stateHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977",
+      "textHash": "ec9ce9c283273a5bace7b370fbede26c5af9f911d71c1bc335fa315d8edb8fcb",
+      "mode": "on",
+      "view": "1280x720",
+      "qcase": 4,
+      "nav": "Energy",
+      "sub": "Policy"
+    }
+  ],
+  "errors": [],
+  "checks": [
+    {
+      "name": "off parity 1440x900 q0 Economy The nation",
+      "ok": true
+    },
+    {
+      "name": "state/actions 1440x900 q0 Economy The nation",
+      "ok": true
+    },
+    {
+      "name": "panel + width 1440x900 q0 Economy The nation",
+      "ok": true,
+      "detail": {
+        "overflow": 0,
+        "bounds": [
+          347.953125,
+          581.46875,
+          1192
+        ]
+      }
+    },
+    {
+      "name": "history 1440x900 q0 Economy The nation",
+      "ok": true,
+      "detail": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "off parity 1440x900 q0 Economy Your state",
+      "ok": true
+    },
+    {
+      "name": "state/actions 1440x900 q0 Economy Your state",
+      "ok": true
+    },
+    {
+      "name": "panel + width 1440x900 q0 Economy Your state",
+      "ok": true,
+      "detail": {
+        "overflow": 0,
+        "bounds": [
+          347.953125,
+          658.921875,
+          1192
+        ]
+      }
+    },
+    {
+      "name": "off parity 1440x900 q0 Economy Federal budget",
+      "ok": true
+    },
+    {
+      "name": "state/actions 1440x900 q0 Economy Federal budget",
+      "ok": true
+    },
+    {
+      "name": "panel + width 1440x900 q0 Economy Federal budget",
+      "ok": true,
+      "detail": {
+        "overflow": 0,
+        "bounds": [
+          347.953125,
+          581.46875,
+          1192
+        ]
+      }
+    },
+    {
+      "name": "history 1440x900 q0 Economy Federal budget",
+      "ok": true,
+      "detail": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "off parity 1440x900 q0 Energy Your grid",
+      "ok": true
+    },
+    {
+      "name": "state/actions 1440x900 q0 Energy Your grid",
+      "ok": true
+    },
+    {
+      "name": "panel + width 1440x900 q0 Energy Your grid",
+      "ok": true,
+      "detail": {
+        "overflow": 0,
+        "bounds": [
+          368.953125,
+          637.953125,
+          1192
+        ]
+      }
+    },
+    {
+      "name": "history 1440x900 q0 Energy Your grid",
+      "ok": true,
+      "detail": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off parity 1440x900 q0 Energy The nation",
+      "ok": true
+    },
+    {
+      "name": "state/actions 1440x900 q0 Energy The nation",
+      "ok": true
+    },
+    {
+      "name": "panel + width 1440x900 q0 Energy The nation",
+      "ok": true,
+      "detail": {
+        "overflow": 0,
+        "bounds": null
+      }
+    },
+    {
+      "name": "off parity 1440x900 q0 Energy Policy",
+      "ok": true
+    },
+    {
+      "name": "state/actions 1440x900 q0 Energy Policy",
+      "ok": true
+    },
+    {
+      "name": "panel + width 1440x900 q0 Energy Policy",
+      "ok": true,
+      "detail": {
+        "overflow": 0,
+        "bounds": null
+      }
+    },
+    {
+      "name": "off parity 1440x900 q4 Economy The nation",
+      "ok": true
+    },
+    {
+      "name": "state/actions 1440x900 q4 Economy The nation",
+      "ok": true
+    },
+    {
+      "name": "panel + width 1440x900 q4 Economy The nation",
+      "ok": true,
+      "detail": {
+        "overflow": 0,
+        "bounds": [
+          347.953125,
+          599.3125,
+          1192
+        ]
+      }
+    },
+    {
+      "name": "history 1440x900 q4 Economy The nation",
+      "ok": true,
+      "detail": [
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "name": "off parity 1440x900 q4 Economy Your state",
+      "ok": true
+    },
+    {
+      "name": "state/actions 1440x900 q4 Economy Your state",
+      "ok": true
+    },
+    {
+      "name": "panel + width 1440x900 q4 Economy Your state",
+      "ok": true,
+      "detail": {
+        "overflow": 0,
+        "bounds": [
+          347.953125,
+          658.921875,
+          1192
+        ]
+      }
+    },
+    {
+      "name": "off parity 1440x900 q4 Economy Federal budget",
+      "ok": true
+    },
+    {
+      "name": "state/actions 1440x900 q4 Economy Federal budget",
+      "ok": true
+    },
+    {
+      "name": "panel + width 1440x900 q4 Economy Federal budget",
+      "ok": true,
+      "detail": {
+        "overflow": 0,
+        "bounds": [
+          347.953125,
+          599.3125,
+          1192
+        ]
+      }
+    },
+    {
+      "name": "history 1440x900 q4 Economy Federal budget",
+      "ok": true,
+      "detail": [
+        5,
+        5
+      ]
+    },
+    {
+      "name": "off parity 1440x900 q4 Energy Your grid",
+      "ok": true
+    },
+    {
+      "name": "state/actions 1440x900 q4 Energy Your grid",
+      "ok": true
+    },
+    {
+      "name": "panel + width 1440x900 q4 Energy Your grid",
+      "ok": true,
+      "detail": {
+        "overflow": 0,
+        "bounds": [
+          368.953125,
+          637.953125,
+          1192
+        ]
+      }
+    },
+    {
+      "name": "history 1440x900 q4 Energy Your grid",
+      "ok": true,
+      "detail": [
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "name": "off parity 1440x900 q4 Energy The nation",
+      "ok": true
+    },
+    {
+      "name": "state/actions 1440x900 q4 Energy The nation",
+      "ok": true
+    },
+    {
+      "name": "panel + width 1440x900 q4 Energy The nation",
+      "ok": true,
+      "detail": {
+        "overflow": 0,
+        "bounds": null
+      }
+    },
+    {
+      "name": "off parity 1440x900 q4 Energy Policy",
+      "ok": true
+    },
+    {
+      "name": "state/actions 1440x900 q4 Energy Policy",
+      "ok": true
+    },
+    {
+      "name": "panel + width 1440x900 q4 Energy Policy",
+      "ok": true,
+      "detail": {
+        "overflow": 0,
+        "bounds": null
+      }
+    },
+    {
+      "name": "energy draft 1440x900 base",
+      "ok": true,
+      "detail": {
+        "count": 8
+      }
+    },
+    {
+      "name": "energy draft 1440x900 off",
+      "ok": true,
+      "detail": {
+        "count": 8
+      }
+    },
+    {
+      "name": "energy draft 1440x900 on",
+      "ok": true,
+      "detail": {
+        "count": 8
+      }
+    },
+    {
+      "name": "off parity 1280x720 q0 Economy The nation",
+      "ok": true
+    },
+    {
+      "name": "state/actions 1280x720 q0 Economy The nation",
+      "ok": true
+    },
+    {
+      "name": "panel + width 1280x720 q0 Economy The nation",
+      "ok": true,
+      "detail": {
+        "overflow": 0,
+        "bounds": [
+          330.875,
+          539.390625,
+          1048
+        ]
+      }
+    },
+    {
+      "name": "history 1280x720 q0 Economy The nation",
+      "ok": true,
+      "detail": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "off parity 1280x720 q0 Economy Your state",
+      "ok": true
+    },
+    {
+      "name": "state/actions 1280x720 q0 Economy Your state",
+      "ok": true
+    },
+    {
+      "name": "panel + width 1280x720 q0 Economy Your state",
+      "ok": true,
+      "detail": {
+        "overflow": 0,
+        "bounds": [
+          330.875,
+          619.84375,
+          1048
+        ]
+      }
+    },
+    {
+      "name": "off parity 1280x720 q0 Economy Federal budget",
+      "ok": true
+    },
+    {
+      "name": "state/actions 1280x720 q0 Economy Federal budget",
+      "ok": true
+    },
+    {
+      "name": "panel + width 1280x720 q0 Economy Federal budget",
+      "ok": true,
+      "detail": {
+        "overflow": 0,
+        "bounds": [
+          330.875,
+          539.390625,
+          1048
+        ]
+      }
+    },
+    {
+      "name": "history 1280x720 q0 Economy Federal budget",
+      "ok": true,
+      "detail": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "off parity 1280x720 q0 Energy Your grid",
+      "ok": true
+    },
+    {
+      "name": "state/actions 1280x720 q0 Energy Your grid",
+      "ok": true
+    },
+    {
+      "name": "panel + width 1280x720 q0 Energy Your grid",
+      "ok": true,
+      "detail": {
+        "overflow": 0,
+        "bounds": [
+          372.875,
+          622.875,
+          1048
+        ]
+      }
+    },
+    {
+      "name": "history 1280x720 q0 Energy Your grid",
+      "ok": true,
+      "detail": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off parity 1280x720 q0 Energy The nation",
+      "ok": true
+    },
+    {
+      "name": "state/actions 1280x720 q0 Energy The nation",
+      "ok": true
+    },
+    {
+      "name": "panel + width 1280x720 q0 Energy The nation",
+      "ok": true,
+      "detail": {
+        "overflow": 0,
+        "bounds": null
+      }
+    },
+    {
+      "name": "off parity 1280x720 q0 Energy Policy",
+      "ok": true
+    },
+    {
+      "name": "state/actions 1280x720 q0 Energy Policy",
+      "ok": true
+    },
+    {
+      "name": "panel + width 1280x720 q0 Energy Policy",
+      "ok": true,
+      "detail": {
+        "overflow": 0,
+        "bounds": null
+      }
+    },
+    {
+      "name": "off parity 1280x720 q4 Economy The nation",
+      "ok": true
+    },
+    {
+      "name": "state/actions 1280x720 q4 Economy The nation",
+      "ok": true
+    },
+    {
+      "name": "panel + width 1280x720 q4 Economy The nation",
+      "ok": true,
+      "detail": {
+        "overflow": 0,
+        "bounds": [
+          330.875,
+          557.234375,
+          1048
+        ]
+      }
+    },
+    {
+      "name": "history 1280x720 q4 Economy The nation",
+      "ok": true,
+      "detail": [
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "name": "off parity 1280x720 q4 Economy Your state",
+      "ok": true
+    },
+    {
+      "name": "state/actions 1280x720 q4 Economy Your state",
+      "ok": true
+    },
+    {
+      "name": "panel + width 1280x720 q4 Economy Your state",
+      "ok": true,
+      "detail": {
+        "overflow": 0,
+        "bounds": [
+          330.875,
+          619.84375,
+          1048
+        ]
+      }
+    },
+    {
+      "name": "off parity 1280x720 q4 Economy Federal budget",
+      "ok": true
+    },
+    {
+      "name": "state/actions 1280x720 q4 Economy Federal budget",
+      "ok": true
+    },
+    {
+      "name": "panel + width 1280x720 q4 Economy Federal budget",
+      "ok": true,
+      "detail": {
+        "overflow": 0,
+        "bounds": [
+          330.875,
+          557.234375,
+          1048
+        ]
+      }
+    },
+    {
+      "name": "history 1280x720 q4 Economy Federal budget",
+      "ok": true,
+      "detail": [
+        5,
+        5
+      ]
+    },
+    {
+      "name": "off parity 1280x720 q4 Energy Your grid",
+      "ok": true
+    },
+    {
+      "name": "state/actions 1280x720 q4 Energy Your grid",
+      "ok": true
+    },
+    {
+      "name": "panel + width 1280x720 q4 Energy Your grid",
+      "ok": true,
+      "detail": {
+        "overflow": 0,
+        "bounds": [
+          372.875,
+          622.875,
+          1048
+        ]
+      }
+    },
+    {
+      "name": "history 1280x720 q4 Energy Your grid",
+      "ok": true,
+      "detail": [
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "name": "off parity 1280x720 q4 Energy The nation",
+      "ok": true
+    },
+    {
+      "name": "state/actions 1280x720 q4 Energy The nation",
+      "ok": true
+    },
+    {
+      "name": "panel + width 1280x720 q4 Energy The nation",
+      "ok": true,
+      "detail": {
+        "overflow": 0,
+        "bounds": null
+      }
+    },
+    {
+      "name": "off parity 1280x720 q4 Energy Policy",
+      "ok": true
+    },
+    {
+      "name": "state/actions 1280x720 q4 Energy Policy",
+      "ok": true
+    },
+    {
+      "name": "panel + width 1280x720 q4 Energy Policy",
+      "ok": true,
+      "detail": {
+        "overflow": 0,
+        "bounds": null
+      }
+    },
+    {
+      "name": "energy draft 1280x720 base",
+      "ok": true,
+      "detail": {
+        "count": 8
+      }
+    },
+    {
+      "name": "energy draft 1280x720 off",
+      "ok": true,
+      "detail": {
+        "count": 8
+      }
+    },
+    {
+      "name": "energy draft 1280x720 on",
+      "ok": true,
+      "detail": {
+        "count": 8
+      }
+    }
+  ],
+  "browser": "158.0.8127.0",
+  "pass": true
+}

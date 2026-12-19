@@ -1,0 +1,131 @@
+{
+  "pass": true,
+  "results": [
+    {
+      "mode": "ordinary",
+      "case": "wrong-base",
+      "pass": true,
+      "exit": 1,
+      "detail": "ValueError: Wrong CH73 package"
+    },
+    {
+      "mode": "ordinary",
+      "case": "manifest-digest",
+      "pass": true,
+      "exit": 1,
+      "detail": "ValueError: Bad manifest hash: index.html"
+    },
+    {
+      "mode": "ordinary",
+      "case": "duplicate-member",
+      "pass": true,
+      "exit": 1,
+      "detail": "ValueError: Duplicate archive member"
+    },
+    {
+      "mode": "ordinary",
+      "case": "missing-anchor",
+      "pass": true,
+      "exit": 1,
+      "detail": "ValueError: Missing or duplicate anchor: </head>"
+    },
+    {
+      "mode": "ordinary",
+      "case": "duplicate-anchor",
+      "pass": true,
+      "exit": 1,
+      "detail": "ValueError: Missing or duplicate anchor: </head>"
+    },
+    {
+      "mode": "ordinary",
+      "case": "overlay-collision",
+      "pass": true,
+      "exit": 1,
+      "detail": "ValueError: Overlay already exists"
+    },
+    {
+      "mode": "ordinary",
+      "case": "unsafe",
+      "pass": true,
+      "exit": 1,
+      "detail": "ValueError: Unsafe archive member"
+    },
+    {
+      "mode": "ordinary",
+      "case": "case-collision",
+      "pass": true,
+      "exit": 1,
+      "detail": "ValueError: Case-insensitive archive collision"
+    },
+    {
+      "mode": "ordinary",
+      "case": "valid",
+      "pass": true,
+      "exit": 0,
+      "detail": "{\"package\": \"/tmp/tmpxobfcvue/valid-ordinary.zip\", \"sha256\": \"3058c43b78372adf715323649129d4e9e770a01ca26796cafed0f1c30af22fde\", \"preserved\": 1, \"changed\": [\"LAUNCH.html\", \"Game/index.html\"], \"added\": [\"Game/src/ch76-workspace.css\", \"Game/src/ch76-workspace.js\"]}"
+    },
+    {
+      "mode": "optimized",
+      "case": "wrong-base",
+      "pass": true,
+      "exit": 1,
+      "detail": "ValueError: Wrong CH73 package"
+    },
+    {
+      "mode": "optimized",
+      "case": "manifest-digest",
+      "pass": true,
+      "exit": 1,
+      "detail": "ValueError: Bad manifest hash: index.html"
+    },
+    {
+      "mode": "optimized",
+      "case": "duplicate-member",
+      "pass": true,
+      "exit": 1,
+      "detail": "ValueError: Duplicate archive member"
+    },
+    {
+      "mode": "optimized",
+      "case": "missing-anchor",
+      "pass": true,
+      "exit": 1,
+      "detail": "ValueError: Missing or duplicate anchor: </head>"
+    },
+    {
+      "mode": "optimized",
+      "case": "duplicate-anchor",
+      "pass": true,
+      "exit": 1,
+      "detail": "ValueError: Missing or duplicate anchor: </head>"
+    },
+    {
+      "mode": "optimized",
+      "case": "overlay-collision",
+      "pass": true,
+      "exit": 1,
+      "detail": "ValueError: Overlay already exists"
+    },
+    {
+      "mode": "optimized",
+      "case": "unsafe",
+      "pass": true,
+      "exit": 1,
+      "detail": "ValueError: Unsafe archive member"
+    },
+    {
+      "mode": "optimized",
+      "case": "case-collision",
+      "pass": true,
+      "exit": 1,
+      "detail": "ValueError: Case-insensitive archive collision"
+    },
+    {
+      "mode": "optimized",
+      "case": "valid",
+      "pass": true,
+      "exit": 0,
+      "detail": "{\"package\": \"/tmp/tmpxobfcvue/valid-O.zip\", \"sha256\": \"8d9556b14155591e4c807af065fc9b2920c51b2a9995d3d70455eff9e27d8514\", \"preserved\": 1, \"changed\": [\"LAUNCH.html\", \"Game/index.html\"], \"added\": [\"Game/src/ch76-workspace.css\", \"Game/src/ch76-workspace.js\"]}"
+    }
+  ]
+}
