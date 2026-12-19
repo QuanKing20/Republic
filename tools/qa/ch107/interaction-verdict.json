@@ -1,0 +1,52 @@
+{
+  "counts": {
+    "contexts": 12,
+    "quarter_pairs": 48,
+    "calculations": 864,
+    "keyboard": 4,
+    "selector": 20,
+    "mouse": 4,
+    "metric_focus": 20,
+    "projects": 8,
+    "screenshots": 40,
+    "off_identical": 12
+  },
+  "negative_controls": [
+    {
+      "name": "missing context",
+      "rejected": true
+    },
+    {
+      "name": "state mutation",
+      "rejected": true
+    },
+    {
+      "name": "false delta",
+      "rejected": true
+    },
+    {
+      "name": "lost focus",
+      "rejected": true
+    },
+    {
+      "name": "overflow",
+      "rejected": true
+    },
+    {
+      "name": "missing state",
+      "rejected": true
+    },
+    {
+      "name": "wrong shot",
+      "rejected": true
+    },
+    {
+      "name": "wrong duration",
+      "rejected": true
+    },
+    {
+      "name": "browser error",
+      "rejected": true
+    }
+  ]
+}
