@@ -1,0 +1,113 @@
+{
+  "pass": true,
+  "rows": [
+    {
+      "cfg": {
+        "st": "OH",
+        "pt": "D",
+        "sd": 7
+      },
+      "mode": "default",
+      "draft": "Increase court funding by $123 million.",
+      "analysis": {
+        "bad": 0,
+        "provisions": [
+          {
+            "t": "jus",
+            "k": "courts",
+            "d": 10.425,
+            "dl": 0,
+            "sup": "full"
+          }
+        ]
+      },
+      "filed": {
+        "count": 11,
+        "title": "Speedy Justice Act",
+        "exact": true
+      },
+      "final": "009db45f34a791549d7a36fe8a9248267017c6d61ff7544340cd9c47636c594c"
+    },
+    {
+      "cfg": {
+        "st": "OH",
+        "pt": "D",
+        "sd": 7
+      },
+      "mode": "rollback",
+      "draft": "Increase court funding by $123 million.",
+      "analysis": {
+        "bad": 0,
+        "provisions": [
+          {
+            "t": "jus",
+            "k": "courts",
+            "d": 10.425,
+            "dl": 0,
+            "sup": "full"
+          }
+        ]
+      },
+      "filed": {
+        "count": 11,
+        "title": "Speedy Justice Act",
+        "exact": true
+      },
+      "final": "009db45f34a791549d7a36fe8a9248267017c6d61ff7544340cd9c47636c594c"
+    },
+    {
+      "cfg": {
+        "st": "TX",
+        "pt": "R",
+        "sd": 19
+      },
+      "mode": "default",
+      "draft": "Increase court funding by $292 million.",
+      "analysis": {
+        "bad": 0,
+        "provisions": [
+          {
+            "t": "jus",
+            "k": "courts",
+            "d": 9.901,
+            "dl": 0,
+            "sup": "full"
+          }
+        ]
+      },
+      "filed": {
+        "count": 11,
+        "title": "Speedy Justice Act",
+        "exact": true
+      },
+      "final": "83bd7200cfccac338068964084ff1cf4fa6a1eee8f55674401b88ad24c28f9a7"
+    },
+    {
+      "cfg": {
+        "st": "TX",
+        "pt": "R",
+        "sd": 19
+      },
+      "mode": "rollback",
+      "draft": "Increase court funding by $292 million.",
+      "analysis": {
+        "bad": 0,
+        "provisions": [
+          {
+            "t": "jus",
+            "k": "courts",
+            "d": 9.901,
+            "dl": 0,
+            "sup": "full"
+          }
+        ]
+      },
+      "filed": {
+        "count": 11,
+        "title": "Speedy Justice Act",
+        "exact": true
+      },
+      "final": "83bd7200cfccac338068964084ff1cf4fa6a1eee8f55674401b88ad24c28f9a7"
+    }
+  ]
+}
