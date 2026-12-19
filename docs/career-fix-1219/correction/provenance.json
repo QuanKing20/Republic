@@ -1,0 +1,973 @@
+{
+  "schema": "republic-career-fix-1219-source-provenance/1",
+  "mission": "CAREER-FIX-1219",
+  "correctionAssignmentComment": 7873186055,
+  "reviewComment": 7873124049,
+  "generatedAt": "2026-12-19T19:43:55.579Z",
+  "cause": {
+    "finding": "CI shard 4 failure was a line-ending measurement mismatch, not a different src tree between the branch head and the CI merge.",
+    "capturedByHistoricalHarness": "sha256 of raw Windows worktree bytes for sorted src/*.js; core.autocrlf=true produced CRLF on 59 files and mixed EOL in src/career.js.",
+    "ciCheckedOut": "Linux checkout normalizes tracked text to LF before hashing.",
+    "historicalRawWindowsSrcTreeSha256": "930b348134589a4c61d47d80fd2b6a49ec97ea34ac4c8fea604a735007ee403a",
+    "historicalLfNormalizedSrcTreeSha256": "4324f67762e7b853e791ea190963284679664b488d6fdcbb9a4e955fc54ca560",
+    "ciFailureObservedSrcTreeSha256": "4324f67762e7b853e791ea190963284679664b488d6fdcbb9a4e955fc54ca560",
+    "ciMergeCommit": "9c6404306842621e84a1f71db50d01b0eccb2b2a",
+    "ciMergeParents": [
+      "c42c7868c9008968498d17ef0e697bd3565adfd9",
+      "6eb923d95767e19cb0cb2c3b489c706ae08683e0"
+    ],
+    "ciMergeSrcEqualsBranchHead": true,
+    "ciMergeSrcDiffFiles": [],
+    "all63HistoricalJsLfHashesEqualGitBlobs": true,
+    "conclusion": "Pinning raw worktree bytes was not portable across Windows/Linux checkouts. The integrity gate is kept and strengthened by using an explicit LF-normalized per-file tree identity and recording both raw and LF hashes."
+  },
+  "normalization": {
+    "definition": "srcTree = sha256(join(\"\n\", sorted src/*.js names each as name + \":\" + sha256(LF-normalized file bytes)))",
+    "srcJsFiles": 63,
+    "cssFilesExcluded": 10
+  },
+  "inventory": {
+    "historicalEvidenceCommit": "a49224438ee1552fb5230958d88790b9daa6e804",
+    "historicalBranchHead": "6eb923d95767e19cb0cb2c3b489c706ae08683e0",
+    "trackedFilesTotalAtInspection": 4139,
+    "srcTrackedEntries": 73,
+    "srcJsFiles": 63,
+    "srcCssFiles": 10,
+    "untrackedFilesAtInspection": [],
+    "worktreeVsGitBlob": "63/63 src/*.js normalized LF hashes equal Git blob contents at 6eb923d9; 10 CSS files are outside the JS integrity gate."
+  },
+  "historicalEvidence": {
+    "preservedNotReplaced": true,
+    "originalPanelSha256": "510ebb023147ce6c25cbbf2610f14b565dc5b6d8ad213e8258f4fe7c6ad114bf",
+    "originalSummary": {
+      "path": "docs/career-fix-1219/summary.json",
+      "bytes": 41641,
+      "sha256": "838c69e91c2be3cf2953c7a7afb9b1406c97903e79a4545103488d65e08ade6d",
+      "lfSha256": "838c69e91c2be3cf2953c7a7afb9b1406c97903e79a4545103488d65e08ade6d"
+    },
+    "originalReceipts": {
+      "path": "docs/career-fix-1219/receipts.json",
+      "bytes": 14252,
+      "sha256": "6a785e1bd31a65680eed871d9b3ead198958f4d199e711d6ef0f1ea9519a8f5f",
+      "lfSha256": "6a785e1bd31a65680eed871d9b3ead198958f4d199e711d6ef0f1ea9519a8f5f"
+    },
+    "originalRawRunsRecordedSrcTreeSha256": "930b348134589a4c61d47d80fd2b6a49ec97ea34ac4c8fea604a735007ee403a",
+    "note": "Original raw runs and receipts are retained unchanged as historical provenance from commit 6eb923d9. They are not presented as current-candidate evidence."
+  },
+  "historical": {
+    "commit": "6eb923d95767e19cb0cb2c3b489c706ae08683e0",
+    "generatedFrom": "original Windows worktree before corrective edits",
+    "srcJsFiles": 63,
+    "srcCssFiles": 10,
+    "rawTreeSha256": "930b348134589a4c61d47d80fd2b6a49ec97ea34ac4c8fea604a735007ee403a",
+    "lfTreeSha256": "4324f67762e7b853e791ea190963284679664b488d6fdcbb9a4e955fc54ca560",
+    "allLfMatchGitBlob": true,
+    "crlfFiles": 59,
+    "mixedEolFiles": [
+      "src/career.js"
+    ],
+    "files": [
+      {
+        "path": "src/alliance.js",
+        "gitBlobSha1": "920d62da279ccf7bf55d1dae80fd8ef34bf6c8a3",
+        "rawSha256": "ec49cfccf9a225343086948bb5a9290e9675643b960293e054089738ae520931",
+        "lfSha256": "a4944fb791c63e7626deb06673bcf457d4b617f9e0375a029f06bc68e4e6c554",
+        "gitBlobSha256": "a4944fb791c63e7626deb06673bcf457d4b617f9e0375a029f06bc68e4e6c554",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/almanac.js",
+        "gitBlobSha1": "18c68f4ab58c15e7b17a0eb54792135a0aa2d52e",
+        "rawSha256": "7830af79e00076846033fb5093cfd67d153a00f3689752423b2065774de2a490",
+        "lfSha256": "41b8165933e327f07aa7f35f77a3f530daee17da579864745710fa63278c250b",
+        "gitBlobSha256": "41b8165933e327f07aa7f35f77a3f530daee17da579864745710fa63278c250b",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/art.js",
+        "gitBlobSha1": "8333623e4f8d362f7d5f189e795a02f38ad41d12",
+        "rawSha256": "3e5a36d99ed5b55445bf3d6fe65997916c814bce703aa42d2413b503bb48920a",
+        "lfSha256": "6fd8f667bfd7cda12f0ef5541eb99e12dbdc5d43f074e39d2338c8fe6002a842",
+        "gitBlobSha256": "6fd8f667bfd7cda12f0ef5541eb99e12dbdc5d43f074e39d2338c8fe6002a842",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/beliefs.js",
+        "gitBlobSha1": "b3d3dc7213a7058d5fd11ac3ceec0e29a69ab691",
+        "rawSha256": "c7561f87a3a7bb55998d8e8f557dd750ef9a2675700a5e0fd99843ee2417c644",
+        "lfSha256": "9ed22a874bfabb6aac77a2a26c50a5c7b0ebe5797ca892de1463af92214bdee0",
+        "gitBlobSha256": "9ed22a874bfabb6aac77a2a26c50a5c7b0ebe5797ca892de1463af92214bdee0",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/calendar.js",
+        "gitBlobSha1": "462e00f968935c0200fb52a882498be0bb0bfa89",
+        "rawSha256": "d241a22ac15df95043a58c904609bacbfe0c2ca939f9dddf9acb257fad6b5af0",
+        "lfSha256": "34ef3de1dbf21202119aa8b73e9f15cbbb43dbeea706f5ebb3fa15c4939a5d7a",
+        "gitBlobSha256": "34ef3de1dbf21202119aa8b73e9f15cbbb43dbeea706f5ebb3fa15c4939a5d7a",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/campaign.js",
+        "gitBlobSha1": "3e717c91fbe1b42b921bcbd95f0d3e0f6f05eaf6",
+        "rawSha256": "f33f609285b7555837c56801f20ae70d40eb19ef7a111e084e83b72e6d81162d",
+        "lfSha256": "ad26fca42e3d0469e5ea98689c842eb173dd20f5904a5f9eee4660e1724c3458",
+        "gitBlobSha256": "ad26fca42e3d0469e5ea98689c842eb173dd20f5904a5f9eee4660e1724c3458",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/candidacy.js",
+        "gitBlobSha1": "9ac7565f5442af8c1483b557f6ac148bbda2ec54",
+        "rawSha256": "cbf4d88eb355a45f5c9b97e42a0e5e6c23a5327ad5078f78a0d117a8100c3dc2",
+        "lfSha256": "55fcd283532f19fde9cf24693dd45c79b6c3aa60d422582389abd47918b5f60d",
+        "gitBlobSha256": "55fcd283532f19fde9cf24693dd45c79b6c3aa60d422582389abd47918b5f60d",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/career.js",
+        "gitBlobSha1": "864dfb5f837127d900977ac54b9bf08cba314980",
+        "rawSha256": "cc0d4b4e812b86f1684d1ef750d868f98af3d59dccd29dee1a93a194994b8aea",
+        "lfSha256": "83c687514e248f9678efa4ec9c91969cf0b773a328707b44eee519e5a07c9c14",
+        "gitBlobSha256": "83c687514e248f9678efa4ec9c91969cf0b773a328707b44eee519e5a07c9c14",
+        "hasCRLF": true,
+        "hasBareLF": true
+      },
+      {
+        "path": "src/congress.js",
+        "gitBlobSha1": "87a56c20bbe174a0e83773d2e780e51c332d7962",
+        "rawSha256": "3f1e45827535046751c01f8f98fc6ceba696a6f41ea6c7f24509b83152af7173",
+        "lfSha256": "5e818afa26f6619dddb3993d5e9012e29a105db09f91c9e4aad82265fcfa415a",
+        "gitBlobSha256": "5e818afa26f6619dddb3993d5e9012e29a105db09f91c9e4aad82265fcfa415a",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/contest.js",
+        "gitBlobSha1": "9771064ece6fc48f8e58c18962242012d3688273",
+        "rawSha256": "ff246c6b17720656e04fed59909761f75f5c3aefcf6dbcd062c2b728ebb27d41",
+        "lfSha256": "03a7b3d4c7ef3ba2b27efa0f6e7c083e5b634fb04ecf4f8af2377d798a963d19",
+        "gitBlobSha256": "03a7b3d4c7ef3ba2b27efa0f6e7c083e5b634fb04ecf4f8af2377d798a963d19",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/courts.js",
+        "gitBlobSha1": "559d19e82c3864a91f5dc4eb75e7bdf3b37ef959",
+        "rawSha256": "c2f90f1d1f3d75d8e89937db7d34a3dcabee07a4b32e160c1e53d261f87d58ba",
+        "lfSha256": "28410e8a9f55b3addbb78ecd4e19bde46f7c19d98cf4be232389750da593836e",
+        "gitBlobSha256": "28410e8a9f55b3addbb78ecd4e19bde46f7c19d98cf4be232389750da593836e",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/crew.js",
+        "gitBlobSha1": "eca9d4f46735f83c919de9d8cc9dfe82f9cff3c6",
+        "rawSha256": "dd8e3d448769d042af7c250e67d034047c05f71b157cf390cf8cd28cd1b3058e",
+        "lfSha256": "5acad3c279076c4bec5db68b80c3f2f45cdff30f0f733e8d7041acfcde2f5e6a",
+        "gitBlobSha256": "5acad3c279076c4bec5db68b80c3f2f45cdff30f0f733e8d7041acfcde2f5e6a",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/data.js",
+        "gitBlobSha1": "db4c28b56981e7a92fb4ab91a41254f5410c72d1",
+        "rawSha256": "eae5f6df151b4802810c61f569a254ff64d0afee6318f01684f6af384642013f",
+        "lfSha256": "9e51810c2b6699c886ce60a37539477b13d62d2b5f10e990f1937b829cef2900",
+        "gitBlobSha256": "9e51810c2b6699c886ce60a37539477b13d62d2b5f10e990f1937b829cef2900",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/drafting.js",
+        "gitBlobSha1": "756bd28058de3fcc5f7ba7bdfdd7f8ac2575afe1",
+        "rawSha256": "2d591b92cd56bca286ab1abcfba958c756f477286714a15229469b7d8a85caa6",
+        "lfSha256": "b73e0d57b0a377a992b5577c1fbbdac169c3e63b91d52a9dbffa9d7a10848123",
+        "gitBlobSha256": "b73e0d57b0a377a992b5577c1fbbdac169c3e63b91d52a9dbffa9d7a10848123",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/econ.js",
+        "gitBlobSha1": "8c1695bc871bb9ad69d159d6b2af74d226c831b7",
+        "rawSha256": "a1504f2609ec9856e7ba41559ca41684866716509a3cb4f579cb95fd7bb696ad",
+        "lfSha256": "bc992406e2949898b3d2192a532691c4bb2c15450262e130ad914c318e078f38",
+        "gitBlobSha256": "bc992406e2949898b3d2192a532691c4bb2c15450262e130ad914c318e078f38",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/economy.js",
+        "gitBlobSha1": "507a71bcc34eaad0ce6e6b69d672e563aecd9998",
+        "rawSha256": "a2ca6ab5e3fa82fa7f82b5a91ed652023bdbc7b402c1fda10e6c55e5f5536f6c",
+        "lfSha256": "08c98ee7d649fca9cb5032fd5ba025e85a3a8509e6167135f805ad43e369a457",
+        "gitBlobSha256": "08c98ee7d649fca9cb5032fd5ba025e85a3a8509e6167135f805ad43e369a457",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/econui.js",
+        "gitBlobSha1": "478f223c0f1f0ddfbdea153eb8511d5637602dae",
+        "rawSha256": "530aaf523c532e65fe8826e1337d51dffc38f97594d193312829d23812aab90d",
+        "lfSha256": "24e1e95f2908714d8e3e01664707b5b82ad85ce962f93369f53740705537c3fb",
+        "gitBlobSha256": "24e1e95f2908714d8e3e01664707b5b82ad85ce962f93369f53740705537c3fb",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/encyc.js",
+        "gitBlobSha1": "acc41202c9b0e1d660dfd528127f49caa0597af6",
+        "rawSha256": "351c179884c945e79b4e5e6bd1bd29cefcdec0d84cd548393f6cffef5afff276",
+        "lfSha256": "d157bf853ef5eb0112b4438c2e7fd5a94ae8d46e4ed5246b94fb10d68696b099",
+        "gitBlobSha256": "d157bf853ef5eb0112b4438c2e7fd5a94ae8d46e4ed5246b94fb10d68696b099",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/energy.js",
+        "gitBlobSha1": "1db4d7e8d92174fb2ab32450f95492238f98422b",
+        "rawSha256": "45f6fb47d24eefa9941eaab59eae876792fb76f31b9a69c34b3a66393dffac1e",
+        "lfSha256": "1b736bfee5e456753aaa3940b858f3440f1d164fbfaaae5b5c97a9068e61814d",
+        "gitBlobSha256": "1b736bfee5e456753aaa3940b858f3440f1d164fbfaaae5b5c97a9068e61814d",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/energyui.js",
+        "gitBlobSha1": "62e6dbd78173090ff232a37643b485ab5528b90f",
+        "rawSha256": "fdb2b475dbfea3cbb496bd609a6c01a4c37262bcae66f4adc8df15d295131c55",
+        "lfSha256": "2ce28bb80ca3ef96e6e1f5abecfca2e78b59908d7f4ad18b9a3fe6250c3b925c",
+        "gitBlobSha256": "2ce28bb80ca3ef96e6e1f5abecfca2e78b59908d7f4ad18b9a3fe6250c3b925c",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/exdesk.js",
+        "gitBlobSha1": "34a9aac421c00a0912b8416484ead78800a81a49",
+        "rawSha256": "4f26b9f111d2a66e629719ef8d83f528b2f306050001ff613094724f0d96d98f",
+        "lfSha256": "89b53caf9bdf88f281110b401fb87fa4a506e264a67843807edcac816de45e08",
+        "gitBlobSha256": "89b53caf9bdf88f281110b401fb87fa4a506e264a67843807edcac816de45e08",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/exec.js",
+        "gitBlobSha1": "7e5a7d5ca3d7f9a290f26e31c1fb4ade9499a05e",
+        "rawSha256": "fcdc75a8ccea796f289b27b0396764f688127c7548b995825962006f33099ae9",
+        "lfSha256": "c36da1fa51c5b8e98fa3cb349cc88e342ceb853f5ef48524f15fb05c6b16d7ed",
+        "gitBlobSha256": "c36da1fa51c5b8e98fa3cb349cc88e342ceb853f5ef48524f15fb05c6b16d7ed",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/exview.js",
+        "gitBlobSha1": "e491e605ce394f0505127045d70ff58a1cef2561",
+        "rawSha256": "bf12d39cb5d73388efc076b4ff098a3b3fcfdf544d3b62e0afb822539938052e",
+        "lfSha256": "cca1ceca210c0a23adf0aa118a4c358b9dc0561e916cd49e7b5743458f913efb",
+        "gitBlobSha256": "cca1ceca210c0a23adf0aa118a4c358b9dc0561e916cd49e7b5743458f913efb",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/fiscal.js",
+        "gitBlobSha1": "890a3d4506dbf695de9e83035cbcfcad138e1f35",
+        "rawSha256": "1a62f3a72292bd6a77df28fa38ec1b0e520ceec9dfb319cd818f6ee48e6ddbe1",
+        "lfSha256": "9582f3b69b7443ec25cd666b0205b3ba1fe99cb49cfd7779a569b617c4aab7f8",
+        "gitBlobSha256": "9582f3b69b7443ec25cd666b0205b3ba1fe99cb49cfd7779a569b617c4aab7f8",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/foreign.js",
+        "gitBlobSha1": "897d21c6583ce3abd409ecea245a46b7f37bdc65",
+        "rawSha256": "b04e40f76568823772e3150e0a1558f79ab43f8ab1a8bc2a77447a9df2ad4ddb",
+        "lfSha256": "a2cfbaab4586b6c1e933829854f63c663d73c9cfed966774e7f873882598a91c",
+        "gitBlobSha256": "a2cfbaab4586b6c1e933829854f63c663d73c9cfed966774e7f873882598a91c",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/govui.js",
+        "gitBlobSha1": "d70bf96636a3e4bc2be882b2254c33ce9ec56fc4",
+        "rawSha256": "c09cd6b29c2b27a068bbe0746234666573e0251007f63da0d93ece5e139f2249",
+        "lfSha256": "071610924f1d7044661a0688b87783c17249183b09ef7cad6711cbc8db250cbf",
+        "gitBlobSha256": "071610924f1d7044661a0688b87783c17249183b09ef7cad6711cbc8db250cbf",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/grassroots.js",
+        "gitBlobSha1": "d82b6a9f2c19fef16f26ae0e5b4fece29f4d0ab8",
+        "rawSha256": "3558229f3ebcedc5f279b2485c23c1b82d7e1baf9d67dba0f652b288ffd89bf5",
+        "lfSha256": "4d5d65292f06d4a1115436191c92981c3cd07ec6e42c177c4b654c5d4bac3586",
+        "gitBlobSha256": "4d5d65292f06d4a1115436191c92981c3cd07ec6e42c177c4b654c5d4bac3586",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/help.js",
+        "gitBlobSha1": "0c86a398edac10c557481dfcf338941b3a0bfb8a",
+        "rawSha256": "f84246644aaa83ee9e6be8161db5f042378c8939ce6529f7cd817bdf114dee6b",
+        "lfSha256": "6014e97f2d9b0804c06dc283d28dbab49ea37af5d2096e376bb7da9f922ca014",
+        "gitBlobSha256": "6014e97f2d9b0804c06dc283d28dbab49ea37af5d2096e376bb7da9f922ca014",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/helpers.js",
+        "gitBlobSha1": "97f92f8facc2e8d165f87e686f20e1eaf5f5d63f",
+        "rawSha256": "5134097d17082abf212b0d57499367947f7cd174eeb102961def368775f5022f",
+        "lfSha256": "7fd5b2e363cc255a292fb4491bda9eb598e12cf5bc29231958813f60fd1b6437",
+        "gitBlobSha256": "7fd5b2e363cc255a292fb4491bda9eb598e12cf5bc29231958813f60fd1b6437",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/hq.js",
+        "gitBlobSha1": "b35bd1d5131b55f7ed6cee5427e98ec77572b561",
+        "rawSha256": "a100dec17ba94c40246bd32684a8c4afb7c9c0fc392abc64396161df3e325be4",
+        "lfSha256": "9b3fbf87004dc33dff89a5651da6b4171fbb5e4960211eb2691e377c3095e96f",
+        "gitBlobSha256": "9b3fbf87004dc33dff89a5651da6b4171fbb5e4960211eb2691e377c3095e96f",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/justice.js",
+        "gitBlobSha1": "e9035f16c5ce2cb30ff9e735fc69d1b569fc1615",
+        "rawSha256": "04342005f11130b3e4c960544ab74a75d2224b316286c6cd99c915bc7e9f79ec",
+        "lfSha256": "d2c6f4d44a6e7a9f275382d8438a7f3e403d01f31770a185bae45a22caf6098a",
+        "gitBlobSha256": "d2c6f4d44a6e7a9f275382d8438a7f3e403d01f31770a185bae45a22caf6098a",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/justui.js",
+        "gitBlobSha1": "77586af3d6bc8ba7e5b04b3b2348edd4968ad01b",
+        "rawSha256": "c15f1d74b4cbb7e1a4a000dec39640d23686904d9e0ab536a9f97abc4852304b",
+        "lfSha256": "21036877ee68d07eacf88aab7cdd887c10f93fb14cc8d2d510c838e0a0568e3e",
+        "gitBlobSha256": "21036877ee68d07eacf88aab7cdd887c10f93fb14cc8d2d510c838e0a0568e3e",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/legview.js",
+        "gitBlobSha1": "d5ad7328eff3dcb4a0550bfcb36f8cf95cbc97d5",
+        "rawSha256": "aa45fb7b3c524f1018cf120e3905c9881afc2976d6c42517034e2a6997bf14a7",
+        "lfSha256": "b8aba9a03d26e684f12065bd4e622ac3903849230bc3b7d7cc127278ee13d3ac",
+        "gitBlobSha256": "b8aba9a03d26e684f12065bd4e622ac3903849230bc3b7d7cc127278ee13d3ac",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/look.js",
+        "gitBlobSha1": "bc5842bff9f895a316e81a799e75aae7770cd9d6",
+        "rawSha256": "3f8988c965cb7ae93d34f0f3d170d877c0666a45b429621881b132b473aad235",
+        "lfSha256": "11f290ce0e2e4c1e93081f92c98928e88f70f708d09d53bc955031156a2e6f34",
+        "gitBlobSha256": "11f290ce0e2e4c1e93081f92c98928e88f70f708d09d53bc955031156a2e6f34",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/macro.js",
+        "gitBlobSha1": "fa3b5778045018457eaab954005507e88a449be2",
+        "rawSha256": "844443669c3e0a682fac690fa4cfdc24972c4dcba6e8b850059f507d464f0740",
+        "lfSha256": "8fc4d040b67596076d496de415842fba50fc9cff731470f9c7e2faec90d60905",
+        "gitBlobSha256": "8fc4d040b67596076d496de415842fba50fc9cff731470f9c7e2faec90d60905",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/main.js",
+        "gitBlobSha1": "9ea78c0bfae1a6a6c13239b32dc66b7b5ad6542d",
+        "rawSha256": "d48dd591a55b8d533c40c7ccb86ea4b3cf65738741fb3ec1e4eb758e7e445557",
+        "lfSha256": "ae9ea9e38f91e72e02ec85ec3cdf15fecf5e84874a79111aaa28d4897d5aeabb",
+        "gitBlobSha256": "ae9ea9e38f91e72e02ec85ec3cdf15fecf5e84874a79111aaa28d4897d5aeabb",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/mapdata.js",
+        "gitBlobSha1": "b08900100b0cc5f09927e82935dc55605bf498a3",
+        "rawSha256": "b59dff1c3b70c63aded779f4f5b129485f4869e435434370d2db018174859065",
+        "lfSha256": "5330c4a2582d56b149215c1658951789cfadfa86374902200c25b42672ae69a2",
+        "gitBlobSha256": "5330c4a2582d56b149215c1658951789cfadfa86374902200c25b42672ae69a2",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/menu.js",
+        "gitBlobSha1": "c2f7475b81081a624fa9f2bc90b1ecff3d21db62",
+        "rawSha256": "9cf79804aa7af5173a4507b3b1f5c264ab4101afaa6c02c04e748246a00706b7",
+        "lfSha256": "9cf79804aa7af5173a4507b3b1f5c264ab4101afaa6c02c04e748246a00706b7",
+        "gitBlobSha256": "9cf79804aa7af5173a4507b3b1f5c264ab4101afaa6c02c04e748246a00706b7",
+        "hasCRLF": false,
+        "hasBareLF": true
+      },
+      {
+        "path": "src/mind.js",
+        "gitBlobSha1": "79761deb2b2552e01ce8fa836bf937cd48b687eb",
+        "rawSha256": "ca7bf6ec1dde3543a94fcebb04346135ced4d55f224d60b55694212264e68882",
+        "lfSha256": "be9588c42bb06056809737e040122031f766bf6bcbf92554b2ce04a2d4d2d401",
+        "gitBlobSha256": "be9588c42bb06056809737e040122031f766bf6bcbf92554b2ce04a2d4d2d401",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/natview.js",
+        "gitBlobSha1": "e66bb054bc37f9dc7b2687214220dbc14131c033",
+        "rawSha256": "3adbc395d2e1bfdd83367965a157e687bbc6de088a0c32400515f0743ef9929e",
+        "lfSha256": "3adbc395d2e1bfdd83367965a157e687bbc6de088a0c32400515f0743ef9929e",
+        "gitBlobSha256": "3adbc395d2e1bfdd83367965a157e687bbc6de088a0c32400515f0743ef9929e",
+        "hasCRLF": false,
+        "hasBareLF": true
+      },
+      {
+        "path": "src/nightview.js",
+        "gitBlobSha1": "8bafa7a90aa3e2353a7e43b9c988cd59c3a120ad",
+        "rawSha256": "6af0d1604cad8e503ef20e25e5bf28655913a72da85dd069844388968ed66c3a",
+        "lfSha256": "7b7a76b6280f31e92603a1b41196c6f7b51c8af3833e952134e7af4331eeb734",
+        "gitBlobSha256": "7b7a76b6280f31e92603a1b41196c6f7b51c8af3833e952134e7af4331eeb734",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/office.js",
+        "gitBlobSha1": "a51d4d2d8133179483fbae3c7a1fccccc3b83eb6",
+        "rawSha256": "169e98847c3eb730744eab2e167742280068dd6fd5f65c59b613ef50cc619bd2",
+        "lfSha256": "279744e213fbec04cc58bb30740f81ee29bb9d61041a884665536d20c7a6d418",
+        "gitBlobSha256": "279744e213fbec04cc58bb30740f81ee29bb9d61041a884665536d20c7a6d418",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/pack.js",
+        "gitBlobSha1": "9cee72f09c96c56036d06ebb91fa142cffd1cfde",
+        "rawSha256": "b0e36afc3b1c411ad61fb1ba665086c0691f7e8cb9e48d265573b6c9405a4f67",
+        "lfSha256": "7ff6203198ec325e922b591447c5447511ccdb32bd6d2044dec6d4405d8e778c",
+        "gitBlobSha256": "7ff6203198ec325e922b591447c5447511ccdb32bd6d2044dec6d4405d8e778c",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/paint.js",
+        "gitBlobSha1": "51dcd4b9e908a251837d4e925ab2c212b2e0c8d3",
+        "rawSha256": "55a7705902d5cd960f8ba1a7302894aae0872731a4dc50207022b0b4c859227f",
+        "lfSha256": "9303089458cf6b1734847ff4191b66ee7597eaae59f2fc9d5b1c804e4404bd54",
+        "gitBlobSha256": "9303089458cf6b1734847ff4191b66ee7597eaae59f2fc9d5b1c804e4404bd54",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/parser.js",
+        "gitBlobSha1": "7960b9f8c33d983ff23dd5c785fce6e88ca8b105",
+        "rawSha256": "b884118295491d70fd9b38279a833638139e35c4ae195bea7adfa41691f65f51",
+        "lfSha256": "0da33ab4ab6644997a96ecfeac03b3e0d9ba463603e856a990e0193d53f9b059",
+        "gitBlobSha256": "0da33ab4ab6644997a96ecfeac03b3e0d9ba463603e856a990e0193d53f9b059",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/pface.js",
+        "gitBlobSha1": "dc4101913f2903814d87f24d86245e7ffb42960d",
+        "rawSha256": "ddbc52fc1a69d7fe4c71504543f126447175be93600817f94ceb04090680501d",
+        "lfSha256": "2403c2c3e40ed444fe9c197f107e4930c4919c18adf33a06928d91ed7c21af00",
+        "gitBlobSha256": "2403c2c3e40ed444fe9c197f107e4930c4919c18adf33a06928d91ed7c21af00",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/policy.js",
+        "gitBlobSha1": "cd2acf5c1abb9f57797c64ef334f5ef311375f9b",
+        "rawSha256": "d9e2863710fd1074e41c9628e389eba7e160709c2eaaa0025c0b9fa8ab4ea8f9",
+        "lfSha256": "7322cfb1e3fbe53a9c00876f7548f0006b4b29aad4035ae66e6399e1e8d449f5",
+        "gitBlobSha256": "7322cfb1e3fbe53a9c00876f7548f0006b4b29aad4035ae66e6399e1e8d449f5",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/politics.js",
+        "gitBlobSha1": "98cecfd2a8a72108df2e71c02732f151ce03d6ec",
+        "rawSha256": "b392981e949fa856bbdcffe6a0705d679f798c75d662e088157d3d1fda0f3ee1",
+        "lfSha256": "44cd7a592d927e3c2edb8fc001a87fd8a46e1d55a0f6b41bbbde4d0231a1ef87",
+        "gitBlobSha256": "44cd7a592d927e3c2edb8fc001a87fd8a46e1d55a0f6b41bbbde4d0231a1ef87",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/polling.js",
+        "gitBlobSha1": "2a14fdffcc67e0a3c1b9ab0b1c1fcfee78d13abb",
+        "rawSha256": "f4e833b4328c1c0063f93b3ce53b5baa692903ea78569d43527e5649e0067415",
+        "lfSha256": "3c45df782e4efbd744bbe723d92c611743af3f7eb2ead8434fdef958809adc72",
+        "gitBlobSha256": "3c45df782e4efbd744bbe723d92c611743af3f7eb2ead8434fdef958809adc72",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/pollwatch.js",
+        "gitBlobSha1": "7a02c2933b5ac32e6d35753dd24e071763bc2740",
+        "rawSha256": "14fbe0c9362ccd289a168984f2b38c1cd7e399fa92ab80cba82d4f0cff899560",
+        "lfSha256": "a84d8331265ba93981107b2986253ba7bf11df239a7b63adb46d4496168bf2ca",
+        "gitBlobSha256": "a84d8331265ba93981107b2986253ba7bf11df239a7b63adb46d4496168bf2ca",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/projects.js",
+        "gitBlobSha1": "f51d5a0a742a8dd54f431eba366e6abaf733468c",
+        "rawSha256": "8ce08c3c3de765651d08fd6e71ad87a07c8593dcd115c77c77f3be6c9d064d2b",
+        "lfSha256": "8a14ddee7a9ad4db44e452bb0299f9185c3da2f6f4e8ff71af433d66d476f558",
+        "gitBlobSha256": "8a14ddee7a9ad4db44e452bb0299f9185c3da2f6f4e8ff71af433d66d476f558",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/save-browser.js",
+        "gitBlobSha1": "5fe6643e4d9e4c18c823b8da0b060b42fb7467df",
+        "rawSha256": "3613cacf93260363cbef220562a0e197807d60e43b5ff6bd56931f2c3c77ec7a",
+        "lfSha256": "f23e1036f9e845bfe6a7f534186fffc19e6b2e62fa566dee6082d49165a1ff68",
+        "gitBlobSha256": "f23e1036f9e845bfe6a7f534186fffc19e6b2e62fa566dee6082d49165a1ff68",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/save-store.js",
+        "gitBlobSha1": "ff3e23bb491b5fa65e717984e349c8a7f3b848cd",
+        "rawSha256": "07ecfb1742ac9491e953d66fac04beead47e3009ad5b83265152dbea6187e3e9",
+        "lfSha256": "bdcfe747eabfdb47e9ad331fd13f7883d5889b547e60417ee40bf92066fb1333",
+        "gitBlobSha256": "bdcfe747eabfdb47e9ad331fd13f7883d5889b547e60417ee40bf92066fb1333",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/save-worker.js",
+        "gitBlobSha1": "4e6845d64f09a79d2a66cd4cefa84ad7dea89b05",
+        "rawSha256": "d256d07c3ba2b9b08ca68354c020c7c76c325771754aebf6bc77b71b04908d10",
+        "lfSha256": "173838c4a8d05604b6f8f497cac5efbcf7ece040add598df20fa0ffa547dac18",
+        "gitBlobSha256": "173838c4a8d05604b6f8f497cac5efbcf7ece040add598df20fa0ffa547dac18",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/scenes.js",
+        "gitBlobSha1": "9f8c3397cd91d2e5e653b46e744b0908b93935d7",
+        "rawSha256": "886a517f492c74ebab097da6d311e775c771950fe0e72729c326bb10dab5dc80",
+        "lfSha256": "2d7044f2d846649c9d112614d123208694e0881005e3d5c0f25f419d502ec4bd",
+        "gitBlobSha256": "2d7044f2d846649c9d112614d123208694e0881005e3d5c0f25f419d502ec4bd",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/screens.js",
+        "gitBlobSha1": "d589777379c81e39f206f773bd8db9aa3818bc75",
+        "rawSha256": "c89215dd86cd4c43880884f9f4c1d68ebdcfe6fd40daf14ab6f21c0fac21f26a",
+        "lfSha256": "c89215dd86cd4c43880884f9f4c1d68ebdcfe6fd40daf14ab6f21c0fac21f26a",
+        "gitBlobSha256": "c89215dd86cd4c43880884f9f4c1d68ebdcfe6fd40daf14ab6f21c0fac21f26a",
+        "hasCRLF": false,
+        "hasBareLF": true
+      },
+      {
+        "path": "src/sim.js",
+        "gitBlobSha1": "5a4b6b5120e18764b0dc39128f96d7d2d00ec98f",
+        "rawSha256": "11596035304dfd0ee634e8abed3624f1b41b45a5aed9a51c30d2d990b8bbb59b",
+        "lfSha256": "c046dd87ebbddbd621a957c682e8cd87063631ba7e86dc020b7103478694d4d7",
+        "gitBlobSha256": "c046dd87ebbddbd621a957c682e8cd87063631ba7e86dc020b7103478694d4d7",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/stories.js",
+        "gitBlobSha1": "d0dfead1ed2e99897360e1f009aa9b3d0e4aeca9",
+        "rawSha256": "c0923166fad6405772185595c60f547c8a65a566e445b02833b1e55226298baf",
+        "lfSha256": "394c2c94869be35cb7170cdd0706fd51bd8ed53af0b2784164a7ff292dc06e19",
+        "gitBlobSha256": "394c2c94869be35cb7170cdd0706fd51bd8ed53af0b2784164a7ff292dc06e19",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/story.js",
+        "gitBlobSha1": "2e0b64e6f4519806ee18605d5cadded91e206bcb",
+        "rawSha256": "2d1d166d89785ccc7f01191af2022693840566077ac7203fb2768d6a262bef2f",
+        "lfSha256": "7db88a0194fe56991b17375aa9646f914b69eb5e05723922b6576b248011aaa4",
+        "gitBlobSha256": "7db88a0194fe56991b17375aa9646f914b69eb5e05723922b6576b248011aaa4",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/storyui.js",
+        "gitBlobSha1": "9475285227cca26b94abeb35c17e08bbee0c5bfb",
+        "rawSha256": "6ce98f737ddf0624198a49059c2eef1e71fd14e860a365fde2e76585a3c48fcd",
+        "lfSha256": "bf32229a98249c591193c27b8f8875a353cc3e54a708e38ff4272b5f35f56364",
+        "gitBlobSha256": "bf32229a98249c591193c27b8f8875a353cc3e54a708e38ff4272b5f35f56364",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/ui.js",
+        "gitBlobSha1": "17c95b1bacec7ca0dd156cc3f4a5d55d9160816d",
+        "rawSha256": "136bbc2ebf17fb3487bbe59a61f018214993f77a1a7b94ee643a2cca38f3e6be",
+        "lfSha256": "136bbc2ebf17fb3487bbe59a61f018214993f77a1a7b94ee643a2cca38f3e6be",
+        "gitBlobSha256": "136bbc2ebf17fb3487bbe59a61f018214993f77a1a7b94ee643a2cca38f3e6be",
+        "hasCRLF": false,
+        "hasBareLF": true
+      },
+      {
+        "path": "src/util.js",
+        "gitBlobSha1": "7c941056bca1f26ef8dc5d09ed8eed77d221fde0",
+        "rawSha256": "bcace587e939a5f4e5b74250bc0aeda822bf397fe142e4c77cfa85f8b83e5822",
+        "lfSha256": "c200f5bdc9ba74fccfe165401807f8d883ae9562abc8f379ab5b15692d59f576",
+        "gitBlobSha256": "c200f5bdc9ba74fccfe165401807f8d883ae9562abc8f379ab5b15692d59f576",
+        "hasCRLF": true,
+        "hasBareLF": false
+      },
+      {
+        "path": "src/world.js",
+        "gitBlobSha1": "c4c23831a5c09e09c272b55ff44fc35db2276eda",
+        "rawSha256": "9e01504e68908e43cd680122d78868b4bac9544305d738f6205d4db17861c129",
+        "lfSha256": "397377516fb2b142d447113a07aabc1f3981451151685e32c71dc4b3ac604701",
+        "gitBlobSha256": "397377516fb2b142d447113a07aabc1f3981451151685e32c71dc4b3ac604701",
+        "hasCRLF": true,
+        "hasBareLF": false
+      }
+    ]
+  },
+  "current": {
+    "description": "Corrected candidate after the election-night consequence recomputation in src/career.js and src/sim.js; no election result, RNG, threshold, seat rule or save schema changes.",
+    "sourceCommitAtGeneration": "working tree on freebuff/career-filing-fix-1219 based on 6eb923d9 (correction commit follows)",
+    "srcTreeSha256": "f38dfa132237000e75774963ac0be7b3d9d7a24f5e99cebeda84b6d7d00ab793",
+    "srcTreeRawSha256": "f7f149bd8dac29c132f46135a73a892f4cdf9b3792e0171f044a772f2837cfd5",
+    "srcTreeNormalization": "LF",
+    "careerJsLfSha256": "3caaea24ca29fe4f3b64e45751446acf874e2819967e54cb42c046d49859570a",
+    "simJsLfSha256": "51cc0a0b3d20f03b8e08f244a2da0b1646812f206d810500845aa47b137e5023",
+    "files": [
+      {
+        "path": "src/alliance.js",
+        "rawSha256": "ec49cfccf9a225343086948bb5a9290e9675643b960293e054089738ae520931",
+        "lfSha256": "a4944fb791c63e7626deb06673bcf457d4b617f9e0375a029f06bc68e4e6c554"
+      },
+      {
+        "path": "src/almanac.js",
+        "rawSha256": "7830af79e00076846033fb5093cfd67d153a00f3689752423b2065774de2a490",
+        "lfSha256": "41b8165933e327f07aa7f35f77a3f530daee17da579864745710fa63278c250b"
+      },
+      {
+        "path": "src/art.js",
+        "rawSha256": "3e5a36d99ed5b55445bf3d6fe65997916c814bce703aa42d2413b503bb48920a",
+        "lfSha256": "6fd8f667bfd7cda12f0ef5541eb99e12dbdc5d43f074e39d2338c8fe6002a842"
+      },
+      {
+        "path": "src/beliefs.js",
+        "rawSha256": "c7561f87a3a7bb55998d8e8f557dd750ef9a2675700a5e0fd99843ee2417c644",
+        "lfSha256": "9ed22a874bfabb6aac77a2a26c50a5c7b0ebe5797ca892de1463af92214bdee0"
+      },
+      {
+        "path": "src/calendar.js",
+        "rawSha256": "d241a22ac15df95043a58c904609bacbfe0c2ca939f9dddf9acb257fad6b5af0",
+        "lfSha256": "34ef3de1dbf21202119aa8b73e9f15cbbb43dbeea706f5ebb3fa15c4939a5d7a"
+      },
+      {
+        "path": "src/campaign.js",
+        "rawSha256": "f33f609285b7555837c56801f20ae70d40eb19ef7a111e084e83b72e6d81162d",
+        "lfSha256": "ad26fca42e3d0469e5ea98689c842eb173dd20f5904a5f9eee4660e1724c3458"
+      },
+      {
+        "path": "src/candidacy.js",
+        "rawSha256": "cbf4d88eb355a45f5c9b97e42a0e5e6c23a5327ad5078f78a0d117a8100c3dc2",
+        "lfSha256": "55fcd283532f19fde9cf24693dd45c79b6c3aa60d422582389abd47918b5f60d"
+      },
+      {
+        "path": "src/career.js",
+        "rawSha256": "fa1eca370d9ce1ea19e0f1b6f9179b94fda8c5aeaf861490f959c710cd7cee94",
+        "lfSha256": "3caaea24ca29fe4f3b64e45751446acf874e2819967e54cb42c046d49859570a"
+      },
+      {
+        "path": "src/congress.js",
+        "rawSha256": "3f1e45827535046751c01f8f98fc6ceba696a6f41ea6c7f24509b83152af7173",
+        "lfSha256": "5e818afa26f6619dddb3993d5e9012e29a105db09f91c9e4aad82265fcfa415a"
+      },
+      {
+        "path": "src/contest.js",
+        "rawSha256": "ff246c6b17720656e04fed59909761f75f5c3aefcf6dbcd062c2b728ebb27d41",
+        "lfSha256": "03a7b3d4c7ef3ba2b27efa0f6e7c083e5b634fb04ecf4f8af2377d798a963d19"
+      },
+      {
+        "path": "src/courts.js",
+        "rawSha256": "c2f90f1d1f3d75d8e89937db7d34a3dcabee07a4b32e160c1e53d261f87d58ba",
+        "lfSha256": "28410e8a9f55b3addbb78ecd4e19bde46f7c19d98cf4be232389750da593836e"
+      },
+      {
+        "path": "src/crew.js",
+        "rawSha256": "dd8e3d448769d042af7c250e67d034047c05f71b157cf390cf8cd28cd1b3058e",
+        "lfSha256": "5acad3c279076c4bec5db68b80c3f2f45cdff30f0f733e8d7041acfcde2f5e6a"
+      },
+      {
+        "path": "src/data.js",
+        "rawSha256": "eae5f6df151b4802810c61f569a254ff64d0afee6318f01684f6af384642013f",
+        "lfSha256": "9e51810c2b6699c886ce60a37539477b13d62d2b5f10e990f1937b829cef2900"
+      },
+      {
+        "path": "src/drafting.js",
+        "rawSha256": "2d591b92cd56bca286ab1abcfba958c756f477286714a15229469b7d8a85caa6",
+        "lfSha256": "b73e0d57b0a377a992b5577c1fbbdac169c3e63b91d52a9dbffa9d7a10848123"
+      },
+      {
+        "path": "src/econ.js",
+        "rawSha256": "a1504f2609ec9856e7ba41559ca41684866716509a3cb4f579cb95fd7bb696ad",
+        "lfSha256": "bc992406e2949898b3d2192a532691c4bb2c15450262e130ad914c318e078f38"
+      },
+      {
+        "path": "src/economy.js",
+        "rawSha256": "a2ca6ab5e3fa82fa7f82b5a91ed652023bdbc7b402c1fda10e6c55e5f5536f6c",
+        "lfSha256": "08c98ee7d649fca9cb5032fd5ba025e85a3a8509e6167135f805ad43e369a457"
+      },
+      {
+        "path": "src/econui.js",
+        "rawSha256": "530aaf523c532e65fe8826e1337d51dffc38f97594d193312829d23812aab90d",
+        "lfSha256": "24e1e95f2908714d8e3e01664707b5b82ad85ce962f93369f53740705537c3fb"
+      },
+      {
+        "path": "src/encyc.js",
+        "rawSha256": "351c179884c945e79b4e5e6bd1bd29cefcdec0d84cd548393f6cffef5afff276",
+        "lfSha256": "d157bf853ef5eb0112b4438c2e7fd5a94ae8d46e4ed5246b94fb10d68696b099"
+      },
+      {
+        "path": "src/energy.js",
+        "rawSha256": "45f6fb47d24eefa9941eaab59eae876792fb76f31b9a69c34b3a66393dffac1e",
+        "lfSha256": "1b736bfee5e456753aaa3940b858f3440f1d164fbfaaae5b5c97a9068e61814d"
+      },
+      {
+        "path": "src/energyui.js",
+        "rawSha256": "fdb2b475dbfea3cbb496bd609a6c01a4c37262bcae66f4adc8df15d295131c55",
+        "lfSha256": "2ce28bb80ca3ef96e6e1f5abecfca2e78b59908d7f4ad18b9a3fe6250c3b925c"
+      },
+      {
+        "path": "src/exdesk.js",
+        "rawSha256": "4f26b9f111d2a66e629719ef8d83f528b2f306050001ff613094724f0d96d98f",
+        "lfSha256": "89b53caf9bdf88f281110b401fb87fa4a506e264a67843807edcac816de45e08"
+      },
+      {
+        "path": "src/exec.js",
+        "rawSha256": "fcdc75a8ccea796f289b27b0396764f688127c7548b995825962006f33099ae9",
+        "lfSha256": "c36da1fa51c5b8e98fa3cb349cc88e342ceb853f5ef48524f15fb05c6b16d7ed"
+      },
+      {
+        "path": "src/exview.js",
+        "rawSha256": "bf12d39cb5d73388efc076b4ff098a3b3fcfdf544d3b62e0afb822539938052e",
+        "lfSha256": "cca1ceca210c0a23adf0aa118a4c358b9dc0561e916cd49e7b5743458f913efb"
+      },
+      {
+        "path": "src/fiscal.js",
+        "rawSha256": "1a62f3a72292bd6a77df28fa38ec1b0e520ceec9dfb319cd818f6ee48e6ddbe1",
+        "lfSha256": "9582f3b69b7443ec25cd666b0205b3ba1fe99cb49cfd7779a569b617c4aab7f8"
+      },
+      {
+        "path": "src/foreign.js",
+        "rawSha256": "b04e40f76568823772e3150e0a1558f79ab43f8ab1a8bc2a77447a9df2ad4ddb",
+        "lfSha256": "a2cfbaab4586b6c1e933829854f63c663d73c9cfed966774e7f873882598a91c"
+      },
+      {
+        "path": "src/govui.js",
+        "rawSha256": "c09cd6b29c2b27a068bbe0746234666573e0251007f63da0d93ece5e139f2249",
+        "lfSha256": "071610924f1d7044661a0688b87783c17249183b09ef7cad6711cbc8db250cbf"
+      },
+      {
+        "path": "src/grassroots.js",
+        "rawSha256": "3558229f3ebcedc5f279b2485c23c1b82d7e1baf9d67dba0f652b288ffd89bf5",
+        "lfSha256": "4d5d65292f06d4a1115436191c92981c3cd07ec6e42c177c4b654c5d4bac3586"
+      },
+      {
+        "path": "src/help.js",
+        "rawSha256": "f84246644aaa83ee9e6be8161db5f042378c8939ce6529f7cd817bdf114dee6b",
+        "lfSha256": "6014e97f2d9b0804c06dc283d28dbab49ea37af5d2096e376bb7da9f922ca014"
+      },
+      {
+        "path": "src/helpers.js",
+        "rawSha256": "5134097d17082abf212b0d57499367947f7cd174eeb102961def368775f5022f",
+        "lfSha256": "7fd5b2e363cc255a292fb4491bda9eb598e12cf5bc29231958813f60fd1b6437"
+      },
+      {
+        "path": "src/hq.js",
+        "rawSha256": "a100dec17ba94c40246bd32684a8c4afb7c9c0fc392abc64396161df3e325be4",
+        "lfSha256": "9b3fbf87004dc33dff89a5651da6b4171fbb5e4960211eb2691e377c3095e96f"
+      },
+      {
+        "path": "src/justice.js",
+        "rawSha256": "04342005f11130b3e4c960544ab74a75d2224b316286c6cd99c915bc7e9f79ec",
+        "lfSha256": "d2c6f4d44a6e7a9f275382d8438a7f3e403d01f31770a185bae45a22caf6098a"
+      },
+      {
+        "path": "src/justui.js",
+        "rawSha256": "c15f1d74b4cbb7e1a4a000dec39640d23686904d9e0ab536a9f97abc4852304b",
+        "lfSha256": "21036877ee68d07eacf88aab7cdd887c10f93fb14cc8d2d510c838e0a0568e3e"
+      },
+      {
+        "path": "src/legview.js",
+        "rawSha256": "aa45fb7b3c524f1018cf120e3905c9881afc2976d6c42517034e2a6997bf14a7",
+        "lfSha256": "b8aba9a03d26e684f12065bd4e622ac3903849230bc3b7d7cc127278ee13d3ac"
+      },
+      {
+        "path": "src/look.js",
+        "rawSha256": "3f8988c965cb7ae93d34f0f3d170d877c0666a45b429621881b132b473aad235",
+        "lfSha256": "11f290ce0e2e4c1e93081f92c98928e88f70f708d09d53bc955031156a2e6f34"
+      },
+      {
+        "path": "src/macro.js",
+        "rawSha256": "844443669c3e0a682fac690fa4cfdc24972c4dcba6e8b850059f507d464f0740",
+        "lfSha256": "8fc4d040b67596076d496de415842fba50fc9cff731470f9c7e2faec90d60905"
+      },
+      {
+        "path": "src/main.js",
+        "rawSha256": "d48dd591a55b8d533c40c7ccb86ea4b3cf65738741fb3ec1e4eb758e7e445557",
+        "lfSha256": "ae9ea9e38f91e72e02ec85ec3cdf15fecf5e84874a79111aaa28d4897d5aeabb"
+      },
+      {
+        "path": "src/mapdata.js",
+        "rawSha256": "b59dff1c3b70c63aded779f4f5b129485f4869e435434370d2db018174859065",
+        "lfSha256": "5330c4a2582d56b149215c1658951789cfadfa86374902200c25b42672ae69a2"
+      },
+      {
+        "path": "src/menu.js",
+        "rawSha256": "9cf79804aa7af5173a4507b3b1f5c264ab4101afaa6c02c04e748246a00706b7",
+        "lfSha256": "9cf79804aa7af5173a4507b3b1f5c264ab4101afaa6c02c04e748246a00706b7"
+      },
+      {
+        "path": "src/mind.js",
+        "rawSha256": "ca7bf6ec1dde3543a94fcebb04346135ced4d55f224d60b55694212264e68882",
+        "lfSha256": "be9588c42bb06056809737e040122031f766bf6bcbf92554b2ce04a2d4d2d401"
+      },
+      {
+        "path": "src/natview.js",
+        "rawSha256": "3adbc395d2e1bfdd83367965a157e687bbc6de088a0c32400515f0743ef9929e",
+        "lfSha256": "3adbc395d2e1bfdd83367965a157e687bbc6de088a0c32400515f0743ef9929e"
+      },
+      {
+        "path": "src/nightview.js",
+        "rawSha256": "6af0d1604cad8e503ef20e25e5bf28655913a72da85dd069844388968ed66c3a",
+        "lfSha256": "7b7a76b6280f31e92603a1b41196c6f7b51c8af3833e952134e7af4331eeb734"
+      },
+      {
+        "path": "src/office.js",
+        "rawSha256": "169e98847c3eb730744eab2e167742280068dd6fd5f65c59b613ef50cc619bd2",
+        "lfSha256": "279744e213fbec04cc58bb30740f81ee29bb9d61041a884665536d20c7a6d418"
+      },
+      {
+        "path": "src/pack.js",
+        "rawSha256": "b0e36afc3b1c411ad61fb1ba665086c0691f7e8cb9e48d265573b6c9405a4f67",
+        "lfSha256": "7ff6203198ec325e922b591447c5447511ccdb32bd6d2044dec6d4405d8e778c"
+      },
+      {
+        "path": "src/paint.js",
+        "rawSha256": "55a7705902d5cd960f8ba1a7302894aae0872731a4dc50207022b0b4c859227f",
+        "lfSha256": "9303089458cf6b1734847ff4191b66ee7597eaae59f2fc9d5b1c804e4404bd54"
+      },
+      {
+        "path": "src/parser.js",
+        "rawSha256": "b884118295491d70fd9b38279a833638139e35c4ae195bea7adfa41691f65f51",
+        "lfSha256": "0da33ab4ab6644997a96ecfeac03b3e0d9ba463603e856a990e0193d53f9b059"
+      },
+      {
+        "path": "src/pface.js",
+        "rawSha256": "ddbc52fc1a69d7fe4c71504543f126447175be93600817f94ceb04090680501d",
+        "lfSha256": "2403c2c3e40ed444fe9c197f107e4930c4919c18adf33a06928d91ed7c21af00"
+      },
+      {
+        "path": "src/policy.js",
+        "rawSha256": "d9e2863710fd1074e41c9628e389eba7e160709c2eaaa0025c0b9fa8ab4ea8f9",
+        "lfSha256": "7322cfb1e3fbe53a9c00876f7548f0006b4b29aad4035ae66e6399e1e8d449f5"
+      },
+      {
+        "path": "src/politics.js",
+        "rawSha256": "b392981e949fa856bbdcffe6a0705d679f798c75d662e088157d3d1fda0f3ee1",
+        "lfSha256": "44cd7a592d927e3c2edb8fc001a87fd8a46e1d55a0f6b41bbbde4d0231a1ef87"
+      },
+      {
+        "path": "src/polling.js",
+        "rawSha256": "f4e833b4328c1c0063f93b3ce53b5baa692903ea78569d43527e5649e0067415",
+        "lfSha256": "3c45df782e4efbd744bbe723d92c611743af3f7eb2ead8434fdef958809adc72"
+      },
+      {
+        "path": "src/pollwatch.js",
+        "rawSha256": "14fbe0c9362ccd289a168984f2b38c1cd7e399fa92ab80cba82d4f0cff899560",
+        "lfSha256": "a84d8331265ba93981107b2986253ba7bf11df239a7b63adb46d4496168bf2ca"
+      },
+      {
+        "path": "src/projects.js",
+        "rawSha256": "8ce08c3c3de765651d08fd6e71ad87a07c8593dcd115c77c77f3be6c9d064d2b",
+        "lfSha256": "8a14ddee7a9ad4db44e452bb0299f9185c3da2f6f4e8ff71af433d66d476f558"
+      },
+      {
+        "path": "src/save-browser.js",
+        "rawSha256": "3613cacf93260363cbef220562a0e197807d60e43b5ff6bd56931f2c3c77ec7a",
+        "lfSha256": "f23e1036f9e845bfe6a7f534186fffc19e6b2e62fa566dee6082d49165a1ff68"
+      },
+      {
+        "path": "src/save-store.js",
+        "rawSha256": "07ecfb1742ac9491e953d66fac04beead47e3009ad5b83265152dbea6187e3e9",
+        "lfSha256": "bdcfe747eabfdb47e9ad331fd13f7883d5889b547e60417ee40bf92066fb1333"
+      },
+      {
+        "path": "src/save-worker.js",
+        "rawSha256": "d256d07c3ba2b9b08ca68354c020c7c76c325771754aebf6bc77b71b04908d10",
+        "lfSha256": "173838c4a8d05604b6f8f497cac5efbcf7ece040add598df20fa0ffa547dac18"
+      },
+      {
+        "path": "src/scenes.js",
+        "rawSha256": "886a517f492c74ebab097da6d311e775c771950fe0e72729c326bb10dab5dc80",
+        "lfSha256": "2d7044f2d846649c9d112614d123208694e0881005e3d5c0f25f419d502ec4bd"
+      },
+      {
+        "path": "src/screens.js",
+        "rawSha256": "c89215dd86cd4c43880884f9f4c1d68ebdcfe6fd40daf14ab6f21c0fac21f26a",
+        "lfSha256": "c89215dd86cd4c43880884f9f4c1d68ebdcfe6fd40daf14ab6f21c0fac21f26a"
+      },
+      {
+        "path": "src/sim.js",
+        "rawSha256": "87727250ebd90e1e2d2bd22b8b89610c199127ed656c0fc92857b3f806924874",
+        "lfSha256": "51cc0a0b3d20f03b8e08f244a2da0b1646812f206d810500845aa47b137e5023"
+      },
+      {
+        "path": "src/stories.js",
+        "rawSha256": "c0923166fad6405772185595c60f547c8a65a566e445b02833b1e55226298baf",
+        "lfSha256": "394c2c94869be35cb7170cdd0706fd51bd8ed53af0b2784164a7ff292dc06e19"
+      },
+      {
+        "path": "src/story.js",
+        "rawSha256": "2d1d166d89785ccc7f01191af2022693840566077ac7203fb2768d6a262bef2f",
+        "lfSha256": "7db88a0194fe56991b17375aa9646f914b69eb5e05723922b6576b248011aaa4"
+      },
+      {
+        "path": "src/storyui.js",
+        "rawSha256": "6ce98f737ddf0624198a49059c2eef1e71fd14e860a365fde2e76585a3c48fcd",
+        "lfSha256": "bf32229a98249c591193c27b8f8875a353cc3e54a708e38ff4272b5f35f56364"
+      },
+      {
+        "path": "src/ui.js",
+        "rawSha256": "136bbc2ebf17fb3487bbe59a61f018214993f77a1a7b94ee643a2cca38f3e6be",
+        "lfSha256": "136bbc2ebf17fb3487bbe59a61f018214993f77a1a7b94ee643a2cca38f3e6be"
+      },
+      {
+        "path": "src/util.js",
+        "rawSha256": "bcace587e939a5f4e5b74250bc0aeda822bf397fe142e4c77cfa85f8b83e5822",
+        "lfSha256": "c200f5bdc9ba74fccfe165401807f8d883ae9562abc8f379ab5b15692d59f576"
+      },
+      {
+        "path": "src/world.js",
+        "rawSha256": "9e01504e68908e43cd680122d78868b4bac9544305d738f6205d4db17861c129",
+        "lfSha256": "397377516fb2b142d447113a07aabc1f3981451151685e32c71dc4b3ac604701"
+      }
+    ]
+  },
+  "parentAdvance": {
+    "from": "c42c7868c9008968498d17ef0e697bd3565adfd9",
+    "to": "8e74eee5bbdb0724d6b9d1da9e50d03e669fe145",
+    "compareInspected": true,
+    "srcChanged": false,
+    "filesChangedScope": "docs/tech-qd, tools/qa/tech-qd, tests/tech-qd-harness.test.js only (88 files); no src/ or index.html changes",
+    "integration": "not integrated or rebased; panel base pin c42c7868 preserved"
+  }
+}

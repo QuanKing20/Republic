@@ -142,12 +142,15 @@ test("natural Senate win advances office to State Senator and a natural loss end
   const run = (st, pt) => {
     const g = make(st, pt); at(g);
     g.run("G.me.pet={ss:2000};G.me.fld={};G.cash=14;G.me.nid=3;G.me.fav=-50");
-    return JSON.parse(g.run("JSON.stringify((()=>{const nx=NEXTY();setRun('ss');const C=G.camp;const s=cs(C,G.me);s.nid=3;s.fav=-50;s.ad=0;s.gnd=0;s.end=0;G.n.q=31;elect(nx);return {off:G.off,office:OFFN(),enWon:G.en&&G.en.w,me:G.me.nm,run:G.run,camp:!!G.camp,heldSS:members('SS').some(m=>m.P),yr:nx}})())"));
+    return JSON.parse(g.run("JSON.stringify((()=>{const nx=NEXTY();setRun('ss');const C=G.camp;const s=cs(C,G.me);s.nid=3;s.fav=-50;s.ad=0;s.gnd=0;s.end=0;G.n.q=31;elect(nx);return {off:G.off,office:OFFN(),enWon:G.en&&G.en.w,cons:G.en&&G.en.cons,me:G.me.nm,run:G.run,camp:!!G.camp,heldSS:members('SS').some(m=>m.P),yr:nx}})())"));
   };
   const win = run("FL", "R");
   assert.equal(win.enWon, win.me, "fixture outcome is a natural win for the player");
   assert.equal(win.off, 3, "winner is seated in the State Senate");
   assert.equal(win.office, "State Senator");
+  assert.match(win.cons, /You are sworn in as State Senator\./);
+  assert.doesNotMatch(win.cons, /You keep your current office\./);
+  assert.doesNotMatch(win.cons, /term ends and you leave office/);
   assert.equal(win.run, "seat", "after seating, default re-election run is the held seat");
   assert.equal(win.camp, false, "campaign closes after election");
   assert.equal(win.heldSS, true, "player occupies the Senate seat");
@@ -155,7 +158,49 @@ test("natural Senate win advances office to State Senator and a natural loss end
   assert.notEqual(lose.enWon, lose.me, "fixture outcome is a natural loss for the player");
   assert.equal(lose.off, -1, "a loser whose House seat was on the same ballot leaves office");
   assert.equal(lose.office, "Former official");
+  assert.match(lose.cons, /You were eliminated before November\./);
+  assert.match(lose.cons, /Your current office was also on the ballot in this election, so your term ends and you leave office\./);
+  assert.doesNotMatch(lose.cons, /You keep your current office\./);
   assert.equal(lose.run, "none");
   assert.equal(lose.camp, false);
   assert.equal(lose.heldSS, false);
+});
+
+test("real elect() consequence matches final office for expiring/unexpired primary and general loss, win, and no contest", () => {
+  const setup = (st, pt, sd) => {
+    const g = make(st, pt, sd); at(g);
+    g.run("G.me.pet={ss:2000};G.me.fld={};G.cash=14");
+    assert.equal(g.run("setRun('ss')||''"), "", st + "/" + pt + " filed");
+    return g;
+  };
+  const primaryLoss = (st, pt, sd) => {
+    const g = setup(st, pt, sd);
+    return JSON.parse(g.run("JSON.stringify((()=>{const nx=NEXTY();const s=cs(G.camp,G.me);s.nid=3;s.fav=-50;s.ad=0;s.gnd=0;s.end=0;G.n.q=31;elect(nx);const en=G.en||{};return {houseUp:seatUpC(G.home,'SH',nx,G.me),off:G.off,office:OFFN(),mine:en.mine,won:en.w===G.me.nm,cons:en.cons||''}})())"));
+  };
+  const generalLoss = (st, pt, sd) => {
+    const g = setup(st, pt, sd);
+    return JSON.parse(g.run("JSON.stringify((()=>{const nx=NEXTY(),C=G.camp,me=G.me,s=cs(C,me);C.ph='gen';C.nom[me.p]=me;const op=me.p==='D'?'R':'D';if(!C.nom[op]){const o=freshFor('SS',C.dl,op);C.nom[op]=o;regCand(C,o)}const o2=cs(C,C.nom[op]);s.nid=3;s.fav=-50;s.ad=0;s.gnd=0;s.end=0;o2.nid=90;o2.fav=50;o2.ad=30;o2.gnd=80;o2.end=3;G.n.q=31;elect(nx);const en=G.en||{};return {houseUp:seatUpC(G.home,'SH',nx,me),off:G.off,office:OFFN(),mine:en.mine,won:en.w===me.nm,cons:en.cons||''}})())"));
+  };
+  const EXP = /Your current office was also on the ballot in this election, so your term ends and you leave office\./;
+  const KEEP = /You keep your current office\./;
+  const ep = primaryLoss("OH", "R", 9105);
+  assert.equal(ep.houseUp, true); assert.equal(ep.off, -1); assert.equal(ep.office, "Former official"); assert.equal(ep.mine, true); assert.equal(ep.won, false);
+  assert.match(ep.cons, /You were eliminated before November\./); assert.match(ep.cons, EXP); assert.doesNotMatch(ep.cons, KEEP);
+  const up = primaryLoss("ND", "D", 42);
+  assert.equal(up.houseUp, false); assert.equal(up.off, 0); assert.equal(up.office, "State Representative"); assert.equal(up.mine, true); assert.equal(up.won, false);
+  assert.match(up.cons, /You were eliminated before November\./); assert.match(up.cons, KEEP); assert.doesNotMatch(up.cons, EXP);
+  const eg = generalLoss("OH", "R", 9105);
+  assert.equal(eg.houseUp, true); assert.equal(eg.off, -1); assert.equal(eg.office, "Former official"); assert.equal(eg.mine, true); assert.equal(eg.won, false);
+  assert.match(eg.cons, /^You lost\./); assert.match(eg.cons, EXP); assert.doesNotMatch(eg.cons, KEEP);
+  const ug = generalLoss("ND", "R", 9105);
+  assert.equal(ug.houseUp, false); assert.equal(ug.off, 0); assert.equal(ug.office, "State Representative"); assert.equal(ug.mine, true); assert.equal(ug.won, false);
+  assert.match(ug.cons, /^You lost\./); assert.match(ug.cons, KEEP); assert.doesNotMatch(ug.cons, EXP);
+  const win = primaryLoss("FL", "R", 9105);
+  assert.equal(win.won, true); assert.equal(win.off, 3); assert.equal(win.office, "State Senator");
+  assert.match(win.cons, /You are sworn in as State Senator\./); assert.doesNotMatch(win.cons, KEEP); assert.doesNotMatch(win.cons, EXP);
+  // Withdrawal/no player contest: player sits out, so election night has no player campaign and no false keep-office text.
+  const g = make("FL", "R", 9105); at(g); g.run("G.me.pet={ss:2000};G.me.fld={};G.cash=14");
+  assert.equal(g.run("setRun('none')||''"), "");
+  const nc = JSON.parse(g.run("JSON.stringify((()=>{const nx=NEXTY();G.n.q=31;elect(nx);const en=G.en||{};return {off:G.off,office:OFFN(),mine:en.mine===true,cons:en.cons||'',camp:!!G.camp}})())"));
+  assert.equal(nc.mine, false); assert.equal(nc.off, -1); assert.equal(nc.office, "Former official"); assert.equal(nc.cons, ""); assert.equal(nc.camp, false);
 });

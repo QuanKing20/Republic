@@ -10,17 +10,21 @@ const CASE = PANEL.cases.find(c => c.id === opt.case);
 if (!CASE) { console.error("Unknown --case: " + opt.case); process.exit(2); }
 const ENTRY = path.resolve(opt.url || path.join(ROOT, PANEL.artifact.entry));
 const URLF = pathToFileURL(ENTRY).href + "?ch42=off";
-const OUT = path.resolve(opt.out || path.join(ROOT, "docs", "career-fix-1219", "raw"));
-const SHOTS = path.resolve(opt.shots || path.join(ROOT, "docs", "career-fix-1219", "shots", CASE.id));
+const CORR = path.join(ROOT, "docs", "career-fix-1219", "correction");
+const OUT = path.resolve(opt.out || path.join(CORR, "raw"));
+const SHOTS = path.resolve(opt.shots || path.join(CORR, "shots", CASE.id));
 fs.mkdirSync(OUT, { recursive: true }); fs.mkdirSync(SHOTS, { recursive: true });
 const t0 = Date.now();
 const sha = s => crypto.createHash("sha256").update(s).digest("hex");
 const clean = s => String(s == null ? "" : s).replace(/\s+/g, " ").trim();
+const lfBuf = b => Buffer.from(b.toString("utf8").replace(/\r\n/g, "\n"));
 const srcDir = path.join(ROOT, "src");
-const srcFiles = fs.readdirSync(srcDir).filter(f => f.endsWith(".js")).sort().map(f => f + ":" + sha(fs.readFileSync(path.join(srcDir, f))));
+const srcFiles = fs.readdirSync(srcDir).filter(f => f.endsWith(".js")).sort().map(f => { const b = fs.readFileSync(path.join(srcDir, f)); return { f, raw: sha(b), lf: sha(lfBuf(b)) }; });
+const srcTree = key => sha(srcFiles.map(x => x.f + ":" + x[key]).join("\n"));
+const entryBuf = fs.readFileSync(ENTRY);
 const report = {
-  schema: "republic-career-fix-1219-run/1", mission: "CAREER-FIX-1219", case: CASE, panelBase: PANEL.base,
-  panelSha256: sha(fs.readFileSync(PANEL_PATH)), artifact: { kind: PANEL.artifact.kind, entry: ENTRY.replace(/\\/g, "/"), entrySha256: sha(fs.readFileSync(ENTRY)), srcTreeSha256: sha(srcFiles.join("\n")), careerJsSha256: sha(fs.readFileSync(path.join(srcDir, "career.js"))), candidacyJsSha256: sha(fs.readFileSync(path.join(srcDir, "candidacy.js"))), contestJsSha256: sha(fs.readFileSync(path.join(srcDir, "contest.js"))), congressJsSha256: sha(fs.readFileSync(path.join(srcDir, "congress.js"))) },
+  schema: "republic-career-fix-1219-run/2", mission: "CAREER-FIX-1219", case: CASE, panelBase: PANEL.base,
+  panelSha256: sha(fs.readFileSync(PANEL_PATH)), artifact: { kind: PANEL.artifact.kind, entry: ENTRY.replace(/\\/g, "/"), entrySha256: sha(lfBuf(entryBuf)), entryRawSha256: sha(entryBuf), srcTreeSha256: srcTree("lf"), srcTreeRawSha256: srcTree("raw"), srcTreeNormalization: "LF (CRLF normalized for cross-platform identity)", srcJsFiles: srcFiles.length, careerJsSha256: sha(lfBuf(fs.readFileSync(path.join(srcDir, "career.js")))), careerJsRawSha256: sha(fs.readFileSync(path.join(srcDir, "career.js"))), candidacyJsSha256: sha(lfBuf(fs.readFileSync(path.join(srcDir, "candidacy.js")))), contestJsSha256: sha(lfBuf(fs.readFileSync(path.join(srcDir, "contest.js")))), congressJsSha256: sha(lfBuf(fs.readFileSync(path.join(srcDir, "congress.js")))) },
   setup: "actual character wizard clicks and typing only", startedAt: new Date().toISOString(), finishedAt: null,
   actions: [], failures: [], pageErrors: [], consoleErrors: [], targetQuarter: null, registration: null, saveLoad: [], elections: [], primary: null, outcome: null,
   status: "running", browserMs: 0
@@ -74,7 +78,7 @@ const save = () => fs.writeFileSync(path.join(OUT, CASE.id + ".json"), JSON.stri
         const skip = loc(".night").getByRole("button", { name: "Skip to results" });
         if (await skip.count() && await skip.first().isVisible()) await click(skip, "night skip", true);
         const cont = loc(".night").getByRole("button", { name: "Continue", exact: true });
-        if (await cont.count() && await cont.first().isVisible()) await click(cont, "night continue", true);
+        if (await cont.count() && await cont.first().isVisible()) { await captureNightResultText(); await click(cont, "night continue", true); }
         await page.waitForTimeout(60); continue;
       }
       if (await loc(".mm").count()) { const b = loc(".mm button").first(); if (await b.count() && await b.isVisible()) await click(b, "milestone continue", true); else await page.keyboard.press("Escape"); continue; }
@@ -84,6 +88,15 @@ const save = () => fs.writeFileSync(path.join(OUT, CASE.id + ".json"), JSON.stri
       if (await loc(".mn, .pro, .dlg, .modal").count()) { await page.keyboard.press("Escape"); await page.waitForTimeout(45); continue; }
       return;
     }
+  }
+  async function captureNightResultText() {
+    const last = [...report.elections].reverse().find(e => e.yr >= 2034 && !e.uiText);
+    if (!last) return;
+    const night = loc(".night").first();
+    if (!(await night.count())) return;
+    const txt = clean(await night.innerText().catch(() => ""));
+    if (!txt) return;
+    last.uiText = txt; last.uiTextHash = sha(txt);
   }
   async function captureElection() {
     const en = await page.evaluate(() => G.en ? { yr: G.en.yr, k: G.en.k, pl: G.en.pl, mine: G.en.mine, w: G.en.w && (G.en.w.nm || G.en.w), wp: G.en.wp || null, cons: G.en.cons || "", title: G.en.title || "", seen: G.en.seen || 0, myShare: G.en.myShare == null ? null : G.en.myShare } : null).catch(() => null);
@@ -271,16 +284,34 @@ const save = () => fs.writeFileSync(path.join(OUT, CASE.id + ".json"), JSON.stri
         const final = await snap(); cq = final.q; report._q = cq;
         await page.screenshot({ path: path.join(SHOTS, "05-outcome.png"), animations: "disabled" });
         const en2034 = report.elections.filter(e => e.yr === 2034);
+        const playerElections = en2034.filter(e => e.mine);
         const primaryWon = final.camp ? final.camp.nomMe : (report.primary ? false : null);
+        const termEndedText = /Your current office was also on the ballot in this election, so your term ends and you leave office\./;
+        const keepOfficeText = /You keep your current office\./;
+        const contradictions = playerElections.filter(e => (final.off < 0 && keepOfficeText.test(e.cons || "")) || (e.uiText && final.off < 0 && keepOfficeText.test(e.uiText))).length;
         report.outcome = {
           q: final.q, offBefore: beforeFile.off, offAfter: final.off, officeAfter: final.office, runAfter: final.run, campAfter: final.camp,
           primary: report.primary, primaryNomineePlayer: primaryWon, elections: en2034,
           higherOfficeWin: final.off === 3, naturalLoss: final.off !== 3, registeredAtFiling: report.registration.checks.registered,
           electionCount: en2034.length, wonCount: en2034.filter(e => e.playerWon).length, lostCount: en2034.filter(e => !e.playerWon).length,
-          outcomeDomain: final.off === 3 ? "higher-office-win" : (final.off === -1 ? "left-office-loss" : "other:" + final.off)
+          outcomeDomain: final.off === 3 ? "higher-office-win" : (final.off === -1 ? "left-office-loss" : "other:" + final.off),
+          consequence: {
+            playerElections: playerElections.length,
+            termEndedExplicit: playerElections.filter(e => termEndedText.test(e.cons || "")).length,
+            uiTextObserved: playerElections.filter(e => !!e.uiText).length,
+            uiTermEndedExplicit: playerElections.filter(e => termEndedText.test(e.uiText || "")).length,
+            contradictions
+          }
         };
         if (en2034.length === 0) fail("outcome", "no 2034 election night captured");
         if (final.off !== 3 && final.off !== -1) fail("outcome", "unexpected office after 2034 election: " + final.off);
+        for (const e of playerElections) {
+          if (!e.uiText) fail("outcome consequence", "missing rendered election-night result text");
+          if (final.off < 0 && keepOfficeText.test(e.cons || "")) fail("outcome consequence", "state text says keep office but off=" + final.off);
+          if (final.off < 0 && e.uiText && keepOfficeText.test(e.uiText)) fail("outcome consequence", "rendered UI says keep office but off=" + final.off);
+          if (final.off < 0 && !termEndedText.test(e.cons || "")) fail("outcome consequence", "state text lacks simultaneous term-expiration statement");
+          if (final.off < 0 && e.uiText && !termEndedText.test(e.uiText)) fail("outcome consequence", "rendered UI lacks simultaneous term-expiration statement");
+        }
         report.saveLoadPostOutcome = await saveLoad("post-outcome");
         report.status = report.failures.length ? "completed-with-failures" : "completed";
       }
