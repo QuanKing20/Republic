@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "snapshot": "CH82-1219-v1",
+  "rubric": "311-v1.0",
+  "authority": "https://github.com/QuanKing20/Republic/issues/65",
+  "missions": [
+    {
+      "id": "CH80",
+      "owner": "claude",
+      "state": "queued",
+      "branch": "claude/ch80-people-dossier-1219",
+      "base": "693a036da6658b4328f5c8f91ee4c787bdf294be",
+      "dispatch": "https://github.com/QuanKing20/Republic/issues/65#issuecomment-7870168389",
+      "scope": ["people-presentation", "dossier-presentation", "portrait-presentation-compatibility"],
+      "required": ["baseline", "focused", "browser", "visual", "save", "off-parity", "package", "hosted-regression", "independent-review"],
+      "brief": "Read the exact CH80 paragraph, then CH82 protocol. Reuse existing People/dossier treatments and CH77 allocation; compare actual before/after at four desktop sizes. Do not generate fake portraits or modify political mechanics. Keep CH79 typography compatibility, real relationship/filter/action semantics, all-off state and identity. Implement a distinct dense political roster, not palette/card churn. Count above-fold actionable information and prove real dossier opening, keyboard/reach, save/reload, official language and no increased layout defects. Do not claim quality from CI."
+    },
+    {
+      "id": "CH81",
+      "owner": "freebuff2",
+      "state": "queued",
+      "branch": "freebuff/ch81-real-career-coverage-1219",
+      "base": "d32c1212b6e6a766fe9536e458bf75f8942634b4",
+      "dispatch": "https://github.com/QuanKing20/Republic/issues/65#issuecomment-7870168389",
+      "scope": ["career-browser-qa", "consequential-action-qa"],
+      "required": ["baseline", "focused", "browser", "save", "hosted-regression", "independent-review"],
+      "brief": "Read the exact CH81 paragraph, then CH82 protocol. Verify latest exact #368 artifact and head; original d929af74 is older than 8ab5ce3e documentation-only successor whose applicable gates were running at intake. Do not silently substitute an unqualified artifact. Pre-register natural real-click citizen/office career goals and higher-office campaigns; capture refusal, eligibility, funding, filing, election and reentry, consequences, save/reload. No G/R mutation or production source edits; isolate minimal failing cause/test for coordinator. Retain all runs and distinguish loss from defect."
+    }
+  ]
+}
