@@ -1,0 +1,13 @@
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),{pathToFileURL}=require('url'),crypto=require('crypto'),panel=require('../ch103/panel.json');
+const [entry,out]=process.argv.slice(2),H=x=>crypto.createHash('sha256').update(x).digest('hex');
+(async()=>{let b=await chromium.launch({executablePath:'/tmp/chromium',args:['--no-sandbox']});let p=await b.newPage({viewport:{width:1440,height:900},offline:true});let errors=[],actions=[];p.on('pageerror',e=>errors.push(String(e)));p.on('requestfailed',r=>errors.push(r.url()));await p.goto(pathToFileURL(path.resolve(entry)).href+panel.query+'&ch104=1&ch105=1');await p.evaluate(()=>{newGame({st:'OH',pt:'D',sd:7,ix:-40,se:'comp',nm:'Dana Whitfield',start:'office',pri:['edu','hlt']});G.intro=0;MN.on=0;PRO=null;tab='Office';render()});
+ for(let n=0;n<24;n++){
+  const btn=p.getByRole('button',{name:/Advance a quarter/});await btn.click();await p.waitForTimeout(80);
+  const d=p.locator('.night[role=dialog]');if(await d.count()){const skip=d.getByRole('button',{name:'Skip to results'});if(await skip.count())await skip.click();await d.getByRole('button',{name:'Continue',exact:true}).click();actions.push('Election report continued')}
+  const obs=await p.evaluate(()=>({q:G.n.q,events:G.al.ev.length,arc:G.al.arc.length}));actions.push(obs);console.log(obs);if(n===14)break;
+ }
+ const start=H(await p.evaluate(()=>JSON.stringify([G,R])));await p.locator('nav button.nv').filter({hasText:'Press'}).first().click();await p.getByRole('button',{name:'Search archive'}).click();
+ const raw=await p.evaluate(()=>G.news),expected=[];const keys=new Set();for(const r of raw){const key=JSON.stringify([r.q,r.h,r.b]);if(!keys.has(key)){keys.add(key);expected.push([r.h,r.q])}}
+ const rounds=[];let seen=[];while(true){const records=await p.locator('[data-mp=story]').evaluateAll(es=>es.map(e=>[e.querySelector('strong').textContent,e.querySelector('time').textContent]));rounds.push(records.length);seen=records;const more=p.getByRole('button',{name:'Show more'});if(!await more.count())break;await more.click();if(rounds.length>20)throw Error('show more loop')}
+ const end=H(await p.evaluate(()=>JSON.stringify([G,R]))),result={actions,raw,expected,seen,rounds,start,end,errors,pass:raw.length===70&&JSON.stringify(expected)===JSON.stringify(seen)&&start===end&&!errors.length};
+ await p.evaluate(()=>document.querySelector('main.view').scrollTop=0);await p.screenshot({path:out.replace('.json','.png')});fs.writeFileSync(out,JSON.stringify(result,null,2));console.log('END',result.pass,expected.length,seen.length,rounds.length,errors);await b.close();if(!result.pass)process.exitCode=1})().catch(e=>{console.error(e);process.exit(1)});

@@ -1,0 +1,125 @@
+{
+  "archive": {
+    "base_archive_sha256": "0bccfebc0446da955b9eb68b2abc6330f41125155dda65cc4f8a95d4054996a9",
+    "changed": [
+      "Game/index.html",
+      "Game/src/media.js",
+      "Game/src/world.js",
+      "LAUNCH.html"
+    ],
+    "preserved": 884,
+    "added": [
+      "Game/src/ch105-press.css"
+    ],
+    "modes": 47,
+    "historical_manifests": "preserved; CH105 supersedes changed checksums",
+    "sha256": "6477e7018f6c4fca005af24866d2619361617727c1fa7faf5f9217d63c4b70c7",
+    "size": 19377150
+  },
+  "interaction": {
+    "pass": true,
+    "cases": [
+      {
+        "width": 1280,
+        "distinct": 43,
+        "law_reports": 20,
+        "old_law_reports": 0,
+        "filter_checks": 8,
+        "outlet_checks": 5,
+        "state_parity": true,
+        "legacy_parity": true,
+        "poll_navigation": true
+      },
+      {
+        "width": 1440,
+        "distinct": 43,
+        "law_reports": 20,
+        "old_law_reports": 0,
+        "filter_checks": 8,
+        "outlet_checks": 5,
+        "state_parity": true,
+        "legacy_parity": true,
+        "poll_navigation": true
+      },
+      {
+        "width": 1920,
+        "distinct": 43,
+        "law_reports": 20,
+        "old_law_reports": 0,
+        "filter_checks": 8,
+        "outlet_checks": 5,
+        "state_parity": true,
+        "legacy_parity": true,
+        "poll_navigation": true
+      },
+      {
+        "width": 2560,
+        "distinct": 43,
+        "law_reports": 20,
+        "old_law_reports": 0,
+        "filter_checks": 8,
+        "outlet_checks": 5,
+        "state_parity": true,
+        "legacy_parity": true,
+        "poll_navigation": true
+      }
+    ],
+    "verified_screenshots": 24,
+    "filter_checks": 32,
+    "same_report_checks": 20
+  },
+  "atlas": {
+    "cases": 120,
+    "errors": 0,
+    "painted": 784,
+    "roster": 784,
+    "named": 2465,
+    "visible": 2465,
+    "different_screens": [
+      "1280-q0-News.png",
+      "1280-q1-News.png",
+      "1440-q0-News.png",
+      "1440-q1-News.png",
+      "1920-q0-News.png",
+      "1920-q1-People.png",
+      "1920-q1-News.png",
+      "2560-q0-News.png",
+      "2560-q1-News.png"
+    ],
+    "identical_screens": 111,
+    "gate": {
+      "complete_machine_evidence": true,
+      "machine_visual_clear": true,
+      "human_review_required": true,
+      "release_accepted": false,
+      "errors": [],
+      "findings": []
+    },
+    "non_press_difference": {
+      "file": "1920-q1-People.png",
+      "rgb_pixels": 3,
+      "bbox": [
+        490,
+        321,
+        491,
+        324
+      ],
+      "cause": "unproven"
+    }
+  },
+  "gate_controls": 12,
+  "ax_controls": 21,
+  "long": {
+    "pass": true,
+    "rounds": [
+      7,
+      17,
+      27,
+      37,
+      47,
+      57,
+      67,
+      70
+    ]
+  }
+}
