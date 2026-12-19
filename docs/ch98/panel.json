@@ -1,0 +1,107 @@
+{
+  "version": "CH98-1219-v2",
+  "base": {
+    "head": "26687475bc1ba6837e4eb2e67a4a725663c6a303",
+    "archiveSha256": "9e8c9fae6591e734fc77346dfe12ba22b5fd22df1ad73349ddfc9f3fc56bc204"
+  },
+  "query": "?pid75=1&ch80=1&ch79=on&ch76=on&ch70c=B&ch70h=A&ch67l=A&ch67s=B&ch59=on&ch59v=A&elx=1&ofx=1&ch89=1&ch57cat=1&ch92=1&ch94=1&ch95=1&ch96=1&ch97=1&ch98=1",
+  "state": "seeded OH D state legislator seed 7; current Q0 then actual Advance a quarter to Q1",
+  "viewports": [
+    [
+      1280,
+      720
+    ],
+    [
+      1440,
+      900
+    ],
+    [
+      1920,
+      1080
+    ],
+    [
+      2560,
+      1600
+    ]
+  ],
+  "routes": [
+    [
+      "Office",
+      "Office"
+    ],
+    [
+      "Stories",
+      "Stories"
+    ],
+    [
+      "People",
+      "People"
+    ],
+    [
+      "Elections",
+      "Elections"
+    ],
+    [
+      "Legislature",
+      "Chamber"
+    ],
+    [
+      "Draft",
+      "Drafting"
+    ],
+    [
+      "Laws",
+      "Laws"
+    ],
+    [
+      "Executive",
+      "Executive"
+    ],
+    [
+      "Courts",
+      "Courts"
+    ],
+    [
+      "Justice",
+      "Justice"
+    ],
+    [
+      "State",
+      "Nation"
+    ],
+    [
+      "Economy",
+      "Economy"
+    ],
+    [
+      "Energy",
+      "Energy"
+    ],
+    [
+      "News",
+      "Press"
+    ],
+    [
+      "History",
+      "History"
+    ]
+  ],
+  "quarters": [
+    0,
+    1
+  ],
+  "dpr": 1,
+  "expectedPortraitPanel": {
+    "seeds": [
+      7,
+      19,
+      43
+    ],
+    "catalog2": [
+      false,
+      true
+    ],
+    "rows": 98
+  },
+  "limitations": "Seeded route diagnostics, not normal wizard play or full role/zoom/late-career/interaction coverage; screenshots and actual route clicks; no visual score assigned. Screen text candidates are triage not automatically proven defects. Head identifies parent engineering checkpoint, not candidate commit."
+}
