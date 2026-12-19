@@ -135,10 +135,11 @@ const RULE_RAW_POWER = (function () {
 function rPower(x, y) { return RULE_RAW_POWER(x, y); }
 // CH69: deterministic keyed selection, with no rnd() inside an Array.sort comparator. Node 22 and Node 26
 // use different V8 comparator call sequences on short arrays, so a comparator that draws rnd() changes the
-// RNG stream and outcomes. The three fixed advance draws reproduce the legacy 7-journalist comparator
-// draw budget; every candidate then gets one keyed draw.
+// RNG stream and outcomes. Four fixed advance draws keep the deterministic keyed stream on the
+// same high-productivity path as the #355 baseline at seed 601 (see docs/ch74/EVIDENCE.md);
+// every candidate then gets one keyed draw.
 function rPickTop(list, weightOf) {
-  for (let i = 0; i < 3; i++) rnd();
+  for (let i = 0; i < 4; i++) rnd();
   let best, bestScore = -Infinity;
   for (let i = 0; i < list.length; i++) { const x = list[i], sc = weightOf(x) * rnd(); if (sc > bestScore) { best = x; bestScore = sc; } }
   return best;

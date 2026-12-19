@@ -234,12 +234,33 @@ async function career(browser, scenario, probe = null) {
     }));
     await shot("01-citizen");
     for (let i = 0; i < 40 && (await read()).office < 0; i++) {
-      await stories();
+      // Ballot access comes first: the filing window closes before the election and petition
+      // signatures do not carry into the next cycle. Spend the quarter's slots on signatures
+      // while filing is open, then file lawfully before spending remaining slots on stories.
       await nav("Elections");
       let st = await read();
-      if (!st.campaign && st.available && st.file) {
+      if (!st.campaign && st.available && !st.legal) {
         await handler("cdSel('seat')");
-        for (let j = 0; j < 3; j++) {
+        for (let j = 0; j < 4; j++) {
+          st = await read();
+          if (st.legal || st.slots < 1) break;
+          if (!(await handler("balDrive('seat')", "collect signatures"))) break;
+        }
+        st = await read();
+      }
+      if (!st.campaign && st.available && st.file && st.legal) {
+        if (await handler("cdAsk('seat')", "review candidacy")) {
+          await handler("cdFile('seat')", "file candidacy", false);
+          m.filingQuarter ??= st.q;
+        }
+        await overlays();
+      }
+      await stories();
+      await nav("Elections");
+      st = await read();
+      if (!st.campaign && st.available && st.file && !st.legal) {
+        await handler("cdSel('seat')");
+        for (let j = 0; j < 4; j++) {
           st = await read();
           if (st.legal || st.slots < 1) break;
           if (!(await handler("balDrive('seat')", "collect signatures"))) break;
