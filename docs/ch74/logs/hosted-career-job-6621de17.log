@@ -1,0 +1,715 @@
+﻿2026-12-19T14:07:32.6100143Z Current runner version: '2.338.2'
+2026-12-19T14:07:32.6130578Z ##[group]Runner Image Provisioner
+2026-12-19T14:07:32.6132027Z Hosted Compute Agent
+2026-12-19T14:07:32.6132805Z Version: 20261207.648
+2026-12-19T14:07:32.6133660Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-19T14:07:32.6134598Z Build Date: 2026-12-07T12:11:09Z
+2026-12-19T14:07:32.6135552Z Worker ID: {fba738f8-e793-41d4-afd4-f8adeb5cc3d4}
+2026-12-19T14:07:32.6136532Z Region: eastus
+2026-12-19T14:07:32.6137240Z Cloud: Azure
+2026-12-19T14:07:32.6137954Z ##[endgroup]
+2026-12-19T14:07:32.6140086Z ##[group]Operating System
+2026-12-19T14:07:32.6140872Z Ubuntu
+2026-12-19T14:07:32.6141627Z 26.04.1
+2026-12-19T14:07:32.6142430Z LTS
+2026-12-19T14:07:32.6143110Z ##[endgroup]
+2026-12-19T14:07:32.6143848Z ##[group]Runner Image
+2026-12-19T14:07:32.6144665Z Image: ubuntu-26.04
+2026-12-19T14:07:32.6145474Z Version: 20261214.36.1
+2026-12-19T14:07:32.6147042Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-19T14:07:32.6149039Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-19T14:07:32.6150287Z ##[endgroup]
+2026-12-19T14:07:32.6151896Z ##[group]GITHUB_TOKEN Permissions
+2026-12-19T14:07:32.6154815Z Contents: read
+2026-12-19T14:07:32.6156106Z Metadata: read
+2026-12-19T14:07:32.6156858Z ##[endgroup]
+2026-12-19T14:07:32.6159498Z Secret source: Actions
+2026-12-19T14:07:32.6160698Z Cache mode: write
+2026-12-19T14:07:32.6162175Z Prepare workflow directory
+2026-12-19T14:07:32.6491502Z Prepare all required actions
+2026-12-19T14:07:32.6540505Z Getting action download info
+2026-12-19T14:07:32.9116498Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-19T14:07:33.0205582Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-19T14:07:33.1024332Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-19T14:07:33.2998651Z Complete job name: real-interface
+2026-12-19T14:07:33.3807713Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-19T14:07:33.3808660Z with:
+2026-12-19T14:07:33.3809209Z   persist-credentials: false
+2026-12-19T14:07:33.3809828Z   ref: 6621de17f3114244534e206c78368585f41cd0ee
+2026-12-19T14:07:33.3810514Z   repository: QuanKing20/Republic
+2026-12-19T14:07:33.3814437Z   token: ***
+2026-12-19T14:07:33.3814950Z   ssh-strict: true
+2026-12-19T14:07:33.3815467Z   ssh-user: git
+2026-12-19T14:07:33.3815973Z   clean: true
+2026-12-19T14:07:33.3816515Z   sparse-checkout-cone-mode: true
+2026-12-19T14:07:33.3817122Z   fetch-depth: 1
+2026-12-19T14:07:33.3817621Z   fetch-tags: false
+2026-12-19T14:07:33.3818170Z   show-progress: true
+2026-12-19T14:07:33.3818715Z   lfs: false
+2026-12-19T14:07:33.3819196Z   submodules: false
+2026-12-19T14:07:33.3819756Z   set-safe-directory: true
+2026-12-19T14:07:33.3820328Z   allow-unsafe-pr-checkout: false
+2026-12-19T14:07:33.3821142Z ##[endgroup]
+2026-12-19T14:07:33.4864298Z Syncing repository: QuanKing20/Republic
+2026-12-19T14:07:33.4867213Z ##[group]Getting Git version info
+2026-12-19T14:07:33.4868312Z Working directory is '/home/runner/work/Republic/Republic'
+2026-12-19T14:07:33.4869966Z [command]/usr/bin/git version
+2026-12-19T14:07:33.4870800Z git version 2.56.1
+2026-12-19T14:07:33.4873643Z ##[endgroup]
+2026-12-19T14:07:33.4882563Z Temporarily overriding HOME='/home/runner/work/_temp/10bc5e2e-acab-4f85-9ed2-3ad2a10d0fb9' before making global git config changes
+2026-12-19T14:07:33.4885448Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-19T14:07:33.4887178Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Republic/Republic
+2026-12-19T14:07:33.4953623Z Deleting the contents of '/home/runner/work/Republic/Republic'
+2026-12-19T14:07:33.4956285Z ##[group]Initializing the repository
+2026-12-19T14:07:33.4961538Z [command]/usr/bin/git init /home/runner/work/Republic/Republic
+2026-12-19T14:07:33.5168679Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-19T14:07:33.5170065Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-19T14:07:33.5171029Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-19T14:07:33.5172515Z hint: call:
+2026-12-19T14:07:33.5173124Z hint:
+2026-12-19T14:07:33.5173723Z hint: 	git config --global init.defaultBranch <name>
+2026-12-19T14:07:33.5174392Z hint:
+2026-12-19T14:07:33.5175238Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-19T14:07:33.5176266Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-19T14:07:33.5177406Z hint:
+2026-12-19T14:07:33.5178141Z hint: 	git branch -m <name>
+2026-12-19T14:07:33.5178903Z hint:
+2026-12-19T14:07:33.5179908Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-19T14:07:33.5182289Z Initialized empty Git repository in /home/runner/work/Republic/Republic/.git/
+2026-12-19T14:07:33.5192384Z [command]/usr/bin/git remote add origin https://github.com/QuanKing20/Republic
+2026-12-19T14:07:33.5259867Z ##[endgroup]
+2026-12-19T14:07:33.5261873Z ##[group]Disabling automatic garbage collection
+2026-12-19T14:07:33.5264574Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-19T14:07:33.5298610Z ##[endgroup]
+2026-12-19T14:07:33.5299927Z ##[group]Setting up auth
+2026-12-19T14:07:33.5306988Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-19T14:07:33.5343468Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-19T14:07:33.5793357Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-19T14:07:33.5827089Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-19T14:07:33.6064447Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T14:07:33.6100249Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-19T14:07:33.6341571Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-19T14:07:33.6390655Z ##[endgroup]
+2026-12-19T14:07:33.6392333Z ##[group]Fetching the repository
+2026-12-19T14:07:33.6403631Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 6621de17f3114244534e206c78368585f41cd0ee
+2026-12-19T14:07:47.6353935Z From https://github.com/QuanKing20/Republic
+2026-12-19T14:07:47.6356646Z  * branch            6621de17f3114244534e206c78368585f41cd0ee -> FETCH_HEAD
+2026-12-19T14:07:47.6362575Z ##[endgroup]
+2026-12-19T14:07:47.6364721Z ##[group]Determining the checkout info
+2026-12-19T14:07:47.6367065Z ##[endgroup]
+2026-12-19T14:07:47.6368486Z [command]/usr/bin/git sparse-checkout disable
+2026-12-19T14:07:47.6425485Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-19T14:07:47.6455090Z ##[group]Checking out the ref
+2026-12-19T14:07:47.6457541Z [command]/usr/bin/git checkout --progress --force 6621de17f3114244534e206c78368585f41cd0ee
+2026-12-19T14:07:48.6815264Z Updating files:  40% (1514/3736)
+2026-12-19T14:07:48.7117466Z Updating files:  41% (1532/3736)
+2026-12-19T14:07:48.7431323Z Updating files:  42% (1570/3736)
+2026-12-19T14:07:48.7812009Z Updating files:  43% (1607/3736)
+2026-12-19T14:07:48.8360941Z Updating files:  44% (1644/3736)
+2026-12-19T14:07:48.9333338Z Updating files:  45% (1682/3736)
+2026-12-19T14:07:48.9615764Z Updating files:  46% (1719/3736)
+2026-12-19T14:07:49.0041528Z Updating files:  47% (1756/3736)
+2026-12-19T14:07:49.0057465Z Updating files:  48% (1794/3736)
+2026-12-19T14:07:49.0079482Z Updating files:  49% (1831/3736)
+2026-12-19T14:07:49.0096951Z Updating files:  50% (1868/3736)
+2026-12-19T14:07:49.0136708Z Updating files:  51% (1906/3736)
+2026-12-19T14:07:49.0379932Z Updating files:  52% (1943/3736)
+2026-12-19T14:07:49.1282605Z Updating files:  53% (1981/3736)
+2026-12-19T14:07:49.2281205Z Updating files:  54% (2018/3736)
+2026-12-19T14:07:49.3336647Z Updating files:  55% (2055/3736)
+2026-12-19T14:07:49.4626492Z Updating files:  56% (2093/3736)
+2026-12-19T14:07:49.5808885Z Updating files:  57% (2130/3736)
+2026-12-19T14:07:49.6552036Z Updating files:  58% (2167/3736)
+2026-12-19T14:07:49.7051524Z Updating files:  58% (2189/3736)
+2026-12-19T14:07:49.8207733Z Updating files:  59% (2205/3736)
+2026-12-19T14:07:49.9135734Z Updating files:  60% (2242/3736)
+2026-12-19T14:07:50.0239023Z Updating files:  61% (2279/3736)
+2026-12-19T14:07:50.1180551Z Updating files:  62% (2317/3736)
+2026-12-19T14:07:50.1669369Z Updating files:  63% (2354/3736)
+2026-12-19T14:07:50.2852737Z Updating files:  64% (2392/3736)
+2026-12-19T14:07:50.4252024Z Updating files:  65% (2429/3736)
+2026-12-19T14:07:50.5420614Z Updating files:  66% (2466/3736)
+2026-12-19T14:07:50.6527367Z Updating files:  67% (2504/3736)
+2026-12-19T14:07:50.6626679Z Updating files:  67% (2536/3736)
+2026-12-19T14:07:50.7669485Z Updating files:  68% (2541/3736)
+2026-12-19T14:07:50.8787467Z Updating files:  69% (2578/3736)
+2026-12-19T14:07:51.0156972Z Updating files:  70% (2616/3736)
+2026-12-19T14:07:51.0735427Z Updating files:  71% (2653/3736)
+2026-12-19T14:07:51.0794779Z Updating files:  72% (2690/3736)
+2026-12-19T14:07:51.0849884Z Updating files:  73% (2728/3736)
+2026-12-19T14:07:51.0868442Z Updating files:  74% (2765/3736)
+2026-12-19T14:07:51.0887246Z Updating files:  75% (2802/3736)
+2026-12-19T14:07:51.0910662Z Updating files:  76% (2840/3736)
+2026-12-19T14:07:51.0939059Z Updating files:  77% (2877/3736)
+2026-12-19T14:07:51.0957416Z Updating files:  78% (2915/3736)
+2026-12-19T14:07:51.0980941Z Updating files:  79% (2952/3736)
+2026-12-19T14:07:51.1002234Z Updating files:  80% (2989/3736)
+2026-12-19T14:07:51.1022240Z Updating files:  81% (3027/3736)
+2026-12-19T14:07:51.1041244Z Updating files:  82% (3064/3736)
+2026-12-19T14:07:51.1063362Z Updating files:  83% (3101/3736)
+2026-12-19T14:07:51.1102841Z Updating files:  84% (3139/3736)
+2026-12-19T14:07:51.1123157Z Updating files:  85% (3176/3736)
+2026-12-19T14:07:51.1139416Z Updating files:  86% (3213/3736)
+2026-12-19T14:07:51.1165112Z Updating files:  87% (3251/3736)
+2026-12-19T14:07:51.1195067Z Updating files:  88% (3288/3736)
+2026-12-19T14:07:51.1215843Z Updating files:  89% (3326/3736)
+2026-12-19T14:07:51.1239333Z Updating files:  90% (3363/3736)
+2026-12-19T14:07:51.1259965Z Updating files:  91% (3400/3736)
+2026-12-19T14:07:51.1281422Z Updating files:  92% (3438/3736)
+2026-12-19T14:07:51.1299357Z Updating files:  93% (3475/3736)
+2026-12-19T14:07:51.1314689Z Updating files:  94% (3512/3736)
+2026-12-19T14:07:51.1341751Z Updating files:  95% (3550/3736)
+2026-12-19T14:07:51.1363444Z Updating files:  96% (3587/3736)
+2026-12-19T14:07:51.1391819Z Updating files:  97% (3624/3736)
+2026-12-19T14:07:51.1413469Z Updating files:  98% (3662/3736)
+2026-12-19T14:07:51.1435962Z Updating files:  99% (3699/3736)
+2026-12-19T14:07:51.1436567Z Updating files: 100% (3736/3736)
+2026-12-19T14:07:51.1437032Z Updating files: 100% (3736/3736), done.
+2026-12-19T14:07:51.1470795Z Note: switching to '6621de17f3114244534e206c78368585f41cd0ee'.
+2026-12-19T14:07:51.1471175Z 
+2026-12-19T14:07:51.1471442Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-19T14:07:51.1472373Z changes and commit them, and you can discard any commits you make in this
+2026-12-19T14:07:51.1473261Z state without impacting any branches by switching back to a branch.
+2026-12-19T14:07:51.1473547Z 
+2026-12-19T14:07:51.1473786Z If you want to create a new branch to retain commits you create, you may
+2026-12-19T14:07:51.1474672Z do so (now or later) by using -c with the switch command. Example:
+2026-12-19T14:07:51.1474981Z 
+2026-12-19T14:07:51.1475148Z   git switch -c <new-branch-name>
+2026-12-19T14:07:51.1475398Z 
+2026-12-19T14:07:51.1475556Z Or undo this operation with:
+2026-12-19T14:07:51.1475795Z 
+2026-12-19T14:07:51.1475915Z   git switch -
+2026-12-19T14:07:51.1476403Z 
+2026-12-19T14:07:51.1476669Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-19T14:07:51.1477008Z 
+2026-12-19T14:07:51.1477574Z HEAD is now at 6621de1 checkpoint: CH74: 4-draw deterministic stream fixes productivity; career driver files lawfully and all 6 local interface cases reach legislative slice
+2026-12-19T14:07:51.1538348Z ##[endgroup]
+2026-12-19T14:07:51.1588140Z [command]/usr/bin/git log -1 --format=%H
+2026-12-19T14:07:51.1612031Z 6621de17f3114244534e206c78368585f41cd0ee
+2026-12-19T14:07:51.1621469Z ##[group]Removing auth
+2026-12-19T14:07:51.1625196Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-19T14:07:51.1652002Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-19T14:07:51.1878759Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-19T14:07:51.1898465Z http.https://github.com/.extraheader
+2026-12-19T14:07:51.1903734Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-19T14:07:51.1936606Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-19T14:07:51.2163754Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T14:07:51.2188258Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-19T14:07:51.2402337Z ##[endgroup]
+2026-12-19T14:07:51.2669246Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+2026-12-19T14:07:51.2669727Z with:
+2026-12-19T14:07:51.2670033Z   node-version: 22
+2026-12-19T14:07:51.2670398Z   always-auth: false
+2026-12-19T14:07:51.2670715Z   check-latest: false
+2026-12-19T14:07:51.2673246Z   token: ***
+2026-12-19T14:07:51.2673555Z ##[endgroup]
+2026-12-19T14:07:51.4113171Z Found in cache @ /opt/hostedtoolcache/node/22.24.0/x64
+2026-12-19T14:07:51.4116756Z (node:2412) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-19T14:07:51.4118228Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-19T14:07:51.4119684Z ##[group]Environment details
+2026-12-19T14:07:51.8382553Z node: v22.24.0
+2026-12-19T14:07:51.8383017Z npm: 10.9.9
+2026-12-19T14:07:51.8383574Z yarn: 1.22.22
+2026-12-19T14:07:51.8384950Z ##[endgroup]
+2026-12-19T14:07:51.8534340Z ##[group]Run npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
+2026-12-19T14:07:51.8535256Z npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
+2026-12-19T14:07:51.8573551Z shell: /usr/bin/bash -e {0}
+2026-12-19T14:07:51.8573993Z ##[endgroup]
+2026-12-19T14:07:53.3805265Z 
+2026-12-19T14:07:53.3815966Z added 2 packages in 1s
+2026-12-19T14:07:54.0638022Z Installing dependencies...
+2026-12-19T14:07:54.0724327Z Switching to root user to install dependencies...
+2026-12-19T14:07:54.1653761Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-19T14:07:54.2154035Z Hit:2 http://azure.archive.ubuntu.com/ubuntu resolute InRelease
+2026-12-19T14:07:54.2155573Z Get:6 https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease [3964 B]
+2026-12-19T14:07:54.2260386Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+2026-12-19T14:07:54.2326109Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+2026-12-19T14:07:54.2368006Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+2026-12-19T14:07:54.2537432Z Get:7 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main arm64 Packages [220 kB]
+2026-12-19T14:07:54.2840372Z Get:15 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main amd64 Packages [234 kB]
+2026-12-19T14:07:54.2842574Z Get:8 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 Packages [1021 kB]
+2026-12-19T14:07:54.2916455Z Get:9 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [228 kB]
+2026-12-19T14:07:54.2943332Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe amd64v3 Packages [822 kB]
+2026-12-19T14:07:54.2992815Z Get:11 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [186 kB]
+2026-12-19T14:07:54.3027936Z Get:12 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [147 kB]
+2026-12-19T14:07:54.3049534Z Get:13 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64v3 Packages [34.5 kB]
+2026-12-19T14:07:54.3063914Z Get:14 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse Translation-en [6780 B]
+2026-12-19T14:07:54.3073311Z Get:16 http://azure.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 Packages [864 kB]
+2026-12-19T14:07:54.3136357Z Get:17 http://azure.archive.ubuntu.com/ubuntu resolute-security/main Translation-en [189 kB]
+2026-12-19T14:07:54.3153514Z Get:18 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe amd64v3 Packages [628 kB]
+2026-12-19T14:07:54.3603730Z Get:19 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe Translation-en [127 kB]
+2026-12-19T14:07:54.3626603Z Get:20 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted Translation-en [144 kB]
+2026-12-19T14:07:54.3636574Z Get:21 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse amd64v3 Packages [44.6 kB]
+2026-12-19T14:07:54.3653361Z Get:22 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse Translation-en [8320 B]
+2026-12-19T14:07:57.2057640Z Fetched 5320 kB in 1s (10.3 MB/s)
+2026-12-19T14:07:57.9554144Z Reading package lists...
+2026-12-19T14:07:57.9822936Z Reading package lists...
+2026-12-19T14:07:58.1529537Z Building dependency tree...
+2026-12-19T14:07:58.1536841Z Reading state information...
+2026-12-19T14:07:58.1918313Z libasound2t64 is already the newest version (1.2.15.3-1ubuntu1.3).
+2026-12-19T14:07:58.1919495Z libasound2t64 set to manually installed.
+2026-12-19T14:07:58.1920329Z libatk-bridge2.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2026-12-19T14:07:58.1921261Z libatk-bridge2.0-0t64 set to manually installed.
+2026-12-19T14:07:58.1922377Z libatk1.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2026-12-19T14:07:58.1923130Z libatk1.0-0t64 set to manually installed.
+2026-12-19T14:07:58.1924666Z libatspi2.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2026-12-19T14:07:58.1925505Z libatspi2.0-0t64 set to manually installed.
+2026-12-19T14:07:58.1926229Z libcairo2 is already the newest version (1.18.4-3).
+2026-12-19T14:07:58.1926900Z libcairo2 set to manually installed.
+2026-12-19T14:07:58.1927548Z libcups2t64 is already the newest version (2.4.16-1ubuntu1.6).
+2026-12-19T14:07:58.1928273Z libcups2t64 set to manually installed.
+2026-12-19T14:07:58.1929100Z libdbus-1-3 is already the newest version (1.16.2-2ubuntu4.1).
+2026-12-19T14:07:58.1929851Z libdbus-1-3 set to manually installed.
+2026-12-19T14:07:58.1930646Z libdrm2 is already the newest version (2.4.134-3~ubuntu0.26.04.1).
+2026-12-19T14:07:58.1931378Z libdrm2 set to manually installed.
+2026-12-19T14:07:58.1932314Z libgbm1 is already the newest version (26.2.4-1ubuntu1~26.04.1).
+2026-12-19T14:07:58.1932946Z libgbm1 set to manually installed.
+2026-12-19T14:07:58.1933600Z libglib2.0-0t64 is already the newest version (2.88.0-1ubuntu0.1).
+2026-12-19T14:07:58.1934573Z libglib2.0-0t64 set to manually installed.
+2026-12-19T14:07:58.1935324Z libnspr4 is already the newest version (2:4.38.2-1ubuntu1).
+2026-12-19T14:07:58.1936044Z libnspr4 set to manually installed.
+2026-12-19T14:07:58.1936807Z libnss3 is already the newest version (2:3.120-1ubuntu2.2).
+2026-12-19T14:07:58.1937506Z libnss3 set to manually installed.
+2026-12-19T14:07:58.1938260Z libx11-6 is already the newest version (2:1.8.13-1ubuntu0.1).
+2026-12-19T14:07:58.1938970Z libx11-6 set to manually installed.
+2026-12-19T14:07:58.1939893Z libxcb1 is already the newest version (1.17.0-2ubuntu1).
+2026-12-19T14:07:58.1940586Z libxcb1 set to manually installed.
+2026-12-19T14:07:58.1941398Z libxcomposite1 is already the newest version (1:0.4.6-1build1).
+2026-12-19T14:07:58.1942465Z libxcomposite1 set to manually installed.
+2026-12-19T14:07:58.1943171Z libxdamage1 is already the newest version (1:1.1.7-1).
+2026-12-19T14:07:58.1943924Z libxdamage1 set to manually installed.
+2026-12-19T14:07:58.1944674Z libxext6 is already the newest version (2:1.3.4-1build3).
+2026-12-19T14:07:58.1945437Z libxext6 set to manually installed.
+2026-12-19T14:07:58.1946245Z libxfixes3 is already the newest version (1:6.0.0-2build2).
+2026-12-19T14:07:58.1947004Z libxfixes3 set to manually installed.
+2026-12-19T14:07:58.1947728Z libxkbcommon0 is already the newest version (1.13.1-1).
+2026-12-19T14:07:58.1948429Z libxkbcommon0 set to manually installed.
+2026-12-19T14:07:58.1949133Z libxrandr2 is already the newest version (2:1.5.4-1build1).
+2026-12-19T14:07:58.1949923Z libxrandr2 set to manually installed.
+2026-12-19T14:07:58.1950676Z xvfb is already the newest version (2:21.1.22-1ubuntu1.3).
+2026-12-19T14:07:58.1951838Z fonts-noto-color-emoji is already the newest version (2.051-1build1).
+2026-12-19T14:07:58.1952960Z libfontconfig1 is already the newest version (2.17.1-3ubuntu1).
+2026-12-19T14:07:58.1953729Z libfontconfig1 set to manually installed.
+2026-12-19T14:07:58.1954648Z libfreetype6 is already the newest version (2.14.2+dfsg-1ubuntu0.2).
+2026-12-19T14:07:58.1955508Z libfreetype6 set to manually installed.
+2026-12-19T14:07:58.1956310Z fonts-liberation is already the newest version (1:2.1.5-3build1).
+2026-12-19T14:07:58.1957089Z fonts-liberation set to manually installed.
+2026-12-19T14:07:58.2453283Z Solving dependencies...
+2026-12-19T14:07:58.3423949Z The following additional packages will be installed:
+2026-12-19T14:07:58.3431293Z   libpangocairo-1.0-0 libpangoft2-1.0-0 xfonts-encodings xfonts-utils
+2026-12-19T14:07:58.3440038Z Recommended packages:
+2026-12-19T14:07:58.3440714Z   fonts-ipafont-mincho fonts-tlwg-loma
+2026-12-19T14:07:58.3646952Z The following NEW packages will be installed:
+2026-12-19T14:07:58.3648160Z   fonts-freefont-ttf fonts-ipafont-gothic fonts-tlwg-loma-otf fonts-unifont
+2026-12-19T14:07:58.3654768Z   fonts-wqy-zenhei xfonts-cyrillic xfonts-encodings xfonts-scalable
+2026-12-19T14:07:58.3655508Z   xfonts-utils
+2026-12-19T14:07:58.3660944Z The following packages will be upgraded:
+2026-12-19T14:07:58.3666573Z   libpango-1.0-0 libpangocairo-1.0-0 libpangoft2-1.0-0
+2026-12-19T14:07:58.3850074Z 3 upgraded, 9 newly installed, 0 to remove and 48 not upgraded.
+2026-12-19T14:07:58.3850820Z Need to get 22.2 MB of archives.
+2026-12-19T14:07:58.3851536Z After this operation, 80.2 MB of additional disk space will be used.
+2026-12-19T14:07:58.3852543Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-19T14:07:58.4388286Z Get:2 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-ipafont-gothic all 00303-23ubuntu1 [3703 kB]
+2026-12-19T14:07:58.4669496Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 fonts-freefont-ttf all 20211204+svn4273-4build1 [5656 kB]
+2026-12-19T14:07:58.5012905Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-tlwg-loma-otf all 1:0.7.3-1build1 [106 kB]
+2026-12-19T14:07:58.5033388Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-unifont all 1:16.0.04-1build1 [3169 kB]
+2026-12-19T14:07:58.5243093Z Get:6 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-wqy-zenhei all 0.9.45-8build1 [7863 kB]
+2026-12-19T14:07:58.5726752Z Get:7 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libpangocairo-1.0-0 amd64 1.57.0-1ubuntu0.1 [29.3 kB]
+2026-12-19T14:07:58.5742516Z Get:8 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libpangoft2-1.0-0 amd64 1.57.0-1ubuntu0.1 [52.9 kB]
+2026-12-19T14:07:58.5757863Z Get:9 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libpango-1.0-0 amd64 1.57.0-1ubuntu0.1 [236 kB]
+2026-12-19T14:07:58.5784063Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 xfonts-encodings all 1:1.0.5-0ubuntu3 [576 kB]
+2026-12-19T14:07:58.5826141Z Get:11 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 xfonts-utils amd64 1:7.7+7build1 [97.3 kB]
+2026-12-19T14:07:58.5843706Z Get:12 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 xfonts-cyrillic all 1:1.0.5+nmu1build1 [384 kB]
+2026-12-19T14:07:58.5875858Z Get:13 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 xfonts-scalable all 1:1.0.3-1.3build1 [304 kB]
+2026-12-19T14:07:58.9200661Z Fetched 22.2 MB in 0s (103 MB/s)
+2026-12-19T14:07:58.9444063Z Selecting previously unselected package fonts-ipafont-gothic.
+2026-12-19T14:07:58.9666332Z (Reading database ... 
+2026-12-19T14:07:58.9666903Z (Reading database ... 5%
+2026-12-19T14:07:58.9667494Z (Reading database ... 10%
+2026-12-19T14:07:58.9667878Z (Reading database ... 15%
+2026-12-19T14:07:58.9668245Z (Reading database ... 20%
+2026-12-19T14:07:58.9668574Z (Reading database ... 25%
+2026-12-19T14:07:58.9668907Z (Reading database ... 30%
+2026-12-19T14:07:58.9669230Z (Reading database ... 35%
+2026-12-19T14:07:58.9669624Z (Reading database ... 40%
+2026-12-19T14:07:58.9669943Z (Reading database ... 45%
+2026-12-19T14:07:58.9670369Z (Reading database ... 50%
+2026-12-19T14:07:58.9924684Z (Reading database ... 55%
+2026-12-19T14:07:59.0517944Z (Reading database ... 60%
+2026-12-19T14:07:59.1021407Z (Reading database ... 65%
+2026-12-19T14:07:59.1385808Z (Reading database ... 70%
+2026-12-19T14:07:59.1762101Z (Reading database ... 75%
+2026-12-19T14:07:59.2447613Z (Reading database ... 80%
+2026-12-19T14:07:59.3836151Z (Reading database ... 85%
+2026-12-19T14:07:59.5237898Z (Reading database ... 90%
+2026-12-19T14:07:59.6588264Z (Reading database ... 95%
+2026-12-19T14:07:59.6588849Z (Reading database ... 100%
+2026-12-19T14:07:59.6589838Z (Reading database ... 214874 files and directories currently installed.)
+2026-12-19T14:07:59.6636212Z Preparing to unpack .../00-fonts-ipafont-gothic_00303-23ubuntu1_all.deb ...
+2026-12-19T14:07:59.6723666Z Unpacking fonts-ipafont-gothic (00303-23ubuntu1) ...
+2026-12-19T14:07:59.7817094Z Selecting previously unselected package fonts-freefont-ttf.
+2026-12-19T14:07:59.7948692Z Preparing to unpack .../01-fonts-freefont-ttf_20211204+svn4273-4build1_all.deb ...
+2026-12-19T14:07:59.7963876Z Unpacking fonts-freefont-ttf (20211204+svn4273-4build1) ...
+2026-12-19T14:07:59.8922900Z Selecting previously unselected package fonts-tlwg-loma-otf.
+2026-12-19T14:07:59.9051202Z Preparing to unpack .../02-fonts-tlwg-loma-otf_1%3a0.7.3-1build1_all.deb ...
+2026-12-19T14:07:59.9061293Z Unpacking fonts-tlwg-loma-otf (1:0.7.3-1build1) ...
+2026-12-19T14:07:59.9247812Z Selecting previously unselected package fonts-unifont.
+2026-12-19T14:07:59.9376469Z Preparing to unpack .../03-fonts-unifont_1%3a16.0.04-1build1_all.deb ...
+2026-12-19T14:07:59.9388518Z Unpacking fonts-unifont (1:16.0.04-1build1) ...
+2026-12-19T14:08:00.1453678Z Selecting previously unselected package fonts-wqy-zenhei.
+2026-12-19T14:08:00.1586854Z Preparing to unpack .../04-fonts-wqy-zenhei_0.9.45-8build1_all.deb ...
+2026-12-19T14:08:00.1715814Z Unpacking fonts-wqy-zenhei (0.9.45-8build1) ...
+2026-12-19T14:08:00.3500328Z Preparing to unpack .../05-libpangocairo-1.0-0_1.57.0-1ubuntu0.1_amd64v3.deb ...
+2026-12-19T14:08:00.3550255Z Unpacking libpangocairo-1.0-0:amd64 (1.57.0-1ubuntu0.1) over (1.57.0-1) ...
+2026-12-19T14:08:00.3943156Z Preparing to unpack .../06-libpangoft2-1.0-0_1.57.0-1ubuntu0.1_amd64v3.deb ...
+2026-12-19T14:08:00.3978462Z Unpacking libpangoft2-1.0-0:amd64 (1.57.0-1ubuntu0.1) over (1.57.0-1) ...
+2026-12-19T14:08:00.4337304Z Preparing to unpack .../07-libpango-1.0-0_1.57.0-1ubuntu0.1_amd64v3.deb ...
+2026-12-19T14:08:00.4371462Z Unpacking libpango-1.0-0:amd64 (1.57.0-1ubuntu0.1) over (1.57.0-1) ...
+2026-12-19T14:08:00.4601998Z Selecting previously unselected package xfonts-encodings.
+2026-12-19T14:08:00.4732789Z Preparing to unpack .../08-xfonts-encodings_1%3a1.0.5-0ubuntu3_all.deb ...
+2026-12-19T14:08:00.4744769Z Unpacking xfonts-encodings (1:1.0.5-0ubuntu3) ...
+2026-12-19T14:08:00.4974301Z Selecting previously unselected package xfonts-utils.
+2026-12-19T14:08:00.5104968Z Preparing to unpack .../09-xfonts-utils_1%3a7.7+7build1_amd64v3.deb ...
+2026-12-19T14:08:00.5114935Z Unpacking xfonts-utils (1:7.7+7build1) ...
+2026-12-19T14:08:00.5447348Z Selecting previously unselected package xfonts-cyrillic.
+2026-12-19T14:08:00.5576284Z Preparing to unpack .../10-xfonts-cyrillic_1%3a1.0.5+nmu1build1_all.deb ...
+2026-12-19T14:08:00.5587081Z Unpacking xfonts-cyrillic (1:1.0.5+nmu1build1) ...
+2026-12-19T14:08:00.5825848Z Selecting previously unselected package xfonts-scalable.
+2026-12-19T14:08:00.5955401Z Preparing to unpack .../11-xfonts-scalable_1%3a1.0.3-1.3build1_all.deb ...
+2026-12-19T14:08:00.5966575Z Unpacking xfonts-scalable (1:1.0.3-1.3build1) ...
+2026-12-19T14:08:00.6402868Z Setting up libpango-1.0-0:amd64 (1.57.0-1ubuntu0.1) ...
+2026-12-19T14:08:00.6434517Z Setting up fonts-wqy-zenhei (0.9.45-8build1) ...
+2026-12-19T14:08:00.6630328Z Setting up fonts-freefont-ttf (20211204+svn4273-4build1) ...
+2026-12-19T14:08:00.6657602Z Setting up fonts-tlwg-loma-otf (1:0.7.3-1build1) ...
+2026-12-19T14:08:00.6682086Z Setting up xfonts-encodings (1:1.0.5-0ubuntu3) ...
+2026-12-19T14:08:00.6707754Z Setting up fonts-ipafont-gothic (00303-23ubuntu1) ...
+2026-12-19T14:08:00.6767869Z update-alternatives: using /usr/share/fonts/opentype/ipafont-gothic/ipag.ttf to provide /usr/share/fonts/truetype/fonts-japanese-gothic.ttf (fonts-japanese-gothic.ttf) in auto mode
+2026-12-19T14:08:00.6788165Z Setting up libpangoft2-1.0-0:amd64 (1.57.0-1ubuntu0.1) ...
+2026-12-19T14:08:00.6813574Z Setting up libpangocairo-1.0-0:amd64 (1.57.0-1ubuntu0.1) ...
+2026-12-19T14:08:00.6836938Z Setting up fonts-unifont (1:16.0.04-1build1) ...
+2026-12-19T14:08:00.6861249Z Setting up xfonts-utils (1:7.7+7build1) ...
+2026-12-19T14:08:00.6920310Z Setting up xfonts-cyrillic (1:1.0.5+nmu1build1) ...
+2026-12-19T14:08:00.7329675Z Setting up xfonts-scalable (1:1.0.3-1.3build1) ...
+2026-12-19T14:08:00.7672795Z Processing triggers for libc-bin (2.43-2ubuntu2.8) ...
+2026-12-19T14:08:00.7947551Z Processing triggers for man-db (2.13.1-1build1) ...
+2026-12-19T14:08:00.7972177Z Not building database; man-db/auto-update is not 'true'.
+2026-12-19T14:08:00.7988914Z Processing triggers for fontconfig (2.17.1-3ubuntu1) ...
+2026-12-19T14:08:01.4608890Z 
+2026-12-19T14:08:01.4610070Z Running kernel seems to be up-to-date.
+2026-12-19T14:08:01.4610878Z 
+2026-12-19T14:08:01.4611246Z Restarting services...
+2026-12-19T14:08:01.4686358Z 
+2026-12-19T14:08:01.4687386Z Service restarts being deferred:
+2026-12-19T14:08:01.4692456Z  systemctl restart hosted-compute-agent.service
+2026-12-19T14:08:01.4693276Z 
+2026-12-19T14:08:01.4693770Z No containers need to be restarted.
+2026-12-19T14:08:01.4694235Z 
+2026-12-19T14:08:01.4694732Z No user sessions are running outdated binaries.
+2026-12-19T14:08:01.4695280Z 
+2026-12-19T14:08:01.4696398Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-19T14:08:02.3530994Z Downloading Chrome for Testing 161.0.8219.4 (playwright chromium v1260) from https://cdn.playwright.dev/builds/cft/161.0.8219.4/linux64/chrome-linux64.zip
+2026-12-19T14:08:02.7229959Z |                                                                                |   0% of 207.9 MiB
+2026-12-19T14:08:02.8843180Z |■■■■■■■■                                                                        |  10% of 207.9 MiB
+2026-12-19T14:08:02.9888083Z |■■■■■■■■■■■■■■■■                                                                |  20% of 207.9 MiB
+2026-12-19T14:08:03.0679744Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 207.9 MiB
+2026-12-19T14:08:03.1372737Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 207.9 MiB
+2026-12-19T14:08:03.1923771Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 207.9 MiB
+2026-12-19T14:08:03.2457046Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 207.9 MiB
+2026-12-19T14:08:03.3018895Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 207.9 MiB
+2026-12-19T14:08:03.3613944Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 207.9 MiB
+2026-12-19T14:08:03.4190867Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 207.9 MiB
+2026-12-19T14:08:03.4683579Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 207.9 MiB
+2026-12-19T14:08:06.3751747Z Chrome for Testing 161.0.8219.4 (playwright chromium v1260) downloaded to /home/runner/.cache/ms-playwright/chromium-1260
+2026-12-19T14:08:06.3754925Z Downloading FFmpeg (playwright ffmpeg v1013) from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1013/ffmpeg-linux.zip
+2026-12-19T14:08:06.7287619Z |                                                                                |   0% of 2.2 MiB
+2026-12-19T14:08:06.7373675Z |■■■■■■■■                                                                        |  10% of 2.2 MiB
+2026-12-19T14:08:06.7387328Z |■■■■■■■■■■■■■■■■                                                                |  20% of 2.2 MiB
+2026-12-19T14:08:06.7433044Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.2 MiB
+2026-12-19T14:08:06.7434549Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.2 MiB
+2026-12-19T14:08:06.7473008Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.2 MiB
+2026-12-19T14:08:06.7474201Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.2 MiB
+2026-12-19T14:08:06.7503171Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.2 MiB
+2026-12-19T14:08:06.7504958Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.2 MiB
+2026-12-19T14:08:06.7534877Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.2 MiB
+2026-12-19T14:08:06.7584350Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.2 MiB
+2026-12-19T14:08:06.8298553Z FFmpeg (playwright ffmpeg v1013) downloaded to /home/runner/.cache/ms-playwright/ffmpeg-1013
+2026-12-19T14:08:06.8302097Z Downloading Chrome Headless Shell 161.0.8219.4 (playwright chromium-headless-shell v1260) from https://cdn.playwright.dev/builds/cft/161.0.8219.4/linux64/chrome-headless-shell-linux64.zip
+2026-12-19T14:08:07.1873734Z |                                                                                |   0% of 131.6 MiB
+2026-12-19T14:08:07.3426367Z |■■■■■■■■                                                                        |  10% of 131.6 MiB
+2026-12-19T14:08:07.4196613Z |■■■■■■■■■■■■■■■■                                                                |  20% of 131.6 MiB
+2026-12-19T14:08:07.4863930Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 131.6 MiB
+2026-12-19T14:08:07.5620044Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 131.6 MiB
+2026-12-19T14:08:07.6415776Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 131.6 MiB
+2026-12-19T14:08:07.7205162Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 131.6 MiB
+2026-12-19T14:08:07.7965385Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 131.6 MiB
+2026-12-19T14:08:07.8759114Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 131.6 MiB
+2026-12-19T14:08:07.9426501Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 131.6 MiB
+2026-12-19T14:08:08.0110680Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 131.6 MiB
+2026-12-19T14:08:10.2168747Z Chrome Headless Shell 161.0.8219.4 (playwright chromium-headless-shell v1260) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1260
+2026-12-19T14:08:10.2717762Z ##[group]Run node tools/qa/gui/career-interface.js
+2026-12-19T14:08:10.2718254Z node tools/qa/gui/career-interface.js
+2026-12-19T14:08:10.2744808Z shell: /usr/bin/bash -e {0}
+2026-12-19T14:08:10.2745250Z ##[endgroup]
+2026-12-19T14:09:20.2534301Z { state: 'CA', seed: 12, mode: 0 } legislative-slice-reached Became law. 4 undefined 69012
+2026-12-19T14:09:21.8304257Z { state: 'CA', seed: 12, mode: 1 } legislative-slice-reached Became law. 4 undefined 70753
+2026-12-19T14:10:33.1443441Z { state: 'OH', seed: 8, mode: 0 } legislative-slice-reached Became law. 1 undefined 70820
+2026-12-19T14:10:33.3214907Z { state: 'CA', seed: 12, mode: 2 } legislative-slice-reached Became law. 4 undefined 71092
+2026-12-19T14:11:45.9073043Z { state: 'OH', seed: 8, mode: 1 } legislative-slice-reached Became law. 1 undefined 72062
+2026-12-19T14:11:47.3064816Z { state: 'OH', seed: 8, mode: 2 } legislative-slice-reached Became law. 1 undefined 73592
+2026-12-19T14:11:47.3735793Z {"revision":"6621de17f3114244534e206c78368585f41cd0ee","browser":"161.0.8219.4","accepted":true,"cases":[{"state":"CA","seed":12,"mode":0,"status":"legislative-slice-reached","ms":69012,"agreements":4},{"state":"CA","seed":12,"mode":1,"status":"legislative-slice-reached","ms":70753,"agreements":4},{"state":"CA","seed":12,"mode":2,"status":"legislative-slice-reached","ms":71092,"agreements":4},{"state":"OH","seed":8,"mode":0,"status":"legislative-slice-reached","ms":70820,"agreements":1},{"state":"OH","seed":8,"mode":1,"status":"legislative-slice-reached","ms":72062,"agreements":1},{"state":"OH","seed":8,"mode":2,"status":"legislative-slice-reached","ms":73592,"agreements":1}]}
+2026-12-19T14:11:47.3989477Z ##[group]Run node --test tests/nominee-browser.test.js
+2026-12-19T14:11:47.3990383Z node --test tests/nominee-browser.test.js
+2026-12-19T14:11:47.4015331Z shell: /usr/bin/bash -e {0}
+2026-12-19T14:11:47.4015776Z ##[endgroup]
+2026-12-19T14:11:47.4452304Z TAP version 13
+2026-12-19T14:11:47.7522431Z # Subtest: the committed browser evidence is a passing five-cycle run
+2026-12-19T14:11:47.7528393Z ok 1 - the committed browser evidence is a passing five-cycle run
+2026-12-19T14:11:47.7529407Z   ---
+2026-12-19T14:11:47.7529905Z   duration_ms: 1.516643
+2026-12-19T14:11:47.7530418Z   type: 'test'
+2026-12-19T14:11:47.7530928Z   ...
+2026-12-19T14:11:52.0725590Z # Subtest: five save and load cycles through the Save & load panel keep one record per person
+2026-12-19T14:11:52.0727413Z ok 2 - five save and load cycles through the Save & load panel keep one record per person
+2026-12-19T14:11:52.0728383Z   ---
+2026-12-19T14:11:52.0729591Z   duration_ms: 4331.203024
+2026-12-19T14:11:52.0730431Z   type: 'test'
+2026-12-19T14:11:52.0730942Z   ...
+2026-12-19T14:11:52.0917996Z 1..2
+2026-12-19T14:11:52.0918504Z # tests 2
+2026-12-19T14:11:52.0919004Z # suites 0
+2026-12-19T14:11:52.0919384Z # pass 2
+2026-12-19T14:11:52.0919847Z # fail 0
+2026-12-19T14:11:52.0920230Z # cancelled 0
+2026-12-19T14:11:52.0920659Z # skipped 0
+2026-12-19T14:11:52.0921090Z # todo 0
+2026-12-19T14:11:52.0921516Z # duration_ms 4657.201121
+2026-12-19T14:11:52.1004841Z ##[group]Run node --test tests/shell-1216.test.js
+2026-12-19T14:11:52.1005342Z node --test tests/shell-1216.test.js
+2026-12-19T14:11:52.1030737Z shell: /usr/bin/bash -e {0}
+2026-12-19T14:11:52.1031113Z ##[endgroup]
+2026-12-19T14:11:52.1484675Z TAP version 13
+2026-12-19T14:11:53.8431451Z # Subtest: default shell is untouched: no variant attribute, no decision chip, original button text
+2026-12-19T14:11:53.8458276Z ok 1 - default shell is untouched: no variant attribute, no decision chip, original button text
+2026-12-19T14:11:53.8459670Z   ---
+2026-12-19T14:11:53.8460515Z   duration_ms: 1396.627259
+2026-12-19T14:11:53.8461809Z   type: 'test'
+2026-12-19T14:11:53.8463105Z   ...
+2026-12-19T14:11:55.5094175Z # Subtest: variant 1: every tab renders, state and random stream are untouched by rendering
+2026-12-19T14:11:55.5103801Z ok 2 - variant 1: every tab renders, state and random stream are untouched by rendering
+2026-12-19T14:11:55.5105090Z   ---
+2026-12-19T14:11:55.5106050Z   duration_ms: 1666.47139
+2026-12-19T14:11:55.5106673Z   type: 'test'
+2026-12-19T14:11:55.5107186Z   ...
+2026-12-19T14:11:57.1013134Z # Subtest: variant 2: every tab renders, state and random stream are untouched by rendering
+2026-12-19T14:11:57.1033896Z ok 3 - variant 2: every tab renders, state and random stream are untouched by rendering
+2026-12-19T14:11:57.1034811Z   ---
+2026-12-19T14:11:57.1035395Z   duration_ms: 1591.825259
+2026-12-19T14:11:57.1044954Z   type: 'test'
+2026-12-19T14:11:57.1062204Z   ...
+2026-12-19T14:11:58.7748359Z # Subtest: variant 1: keyboard shortcuts, tab order, advance and decision button work
+2026-12-19T14:11:58.7749532Z ok 4 - variant 1: keyboard shortcuts, tab order, advance and decision button work
+2026-12-19T14:11:58.7750380Z   ---
+2026-12-19T14:11:58.7750891Z   duration_ms: 1673.202937
+2026-12-19T14:11:58.7764844Z   type: 'test'
+2026-12-19T14:11:58.7765537Z   ...
+2026-12-19T14:12:00.4238589Z # Subtest: variant 2: keyboard shortcuts, tab order, advance and decision button work
+2026-12-19T14:12:00.4239763Z ok 5 - variant 2: keyboard shortcuts, tab order, advance and decision button work
+2026-12-19T14:12:00.4242351Z   ---
+2026-12-19T14:12:00.4242923Z   duration_ms: 1648.936798
+2026-12-19T14:12:00.4244055Z   type: 'test'
+2026-12-19T14:12:00.4244589Z   ...
+2026-12-19T14:12:17.2282037Z # Subtest: variant 1: rail, strip and time controls fit at four desktop sizes and three roles
+2026-12-19T14:12:17.2285723Z ok 6 - variant 1: rail, strip and time controls fit at four desktop sizes and three roles
+2026-12-19T14:12:17.2292940Z   ---
+2026-12-19T14:12:17.2293922Z   duration_ms: 16804.261772
+2026-12-19T14:12:17.2294612Z   type: 'test'
+2026-12-19T14:12:17.2295126Z   ...
+2026-12-19T14:12:33.9997559Z # Subtest: variant 2: rail, strip and time controls fit at four desktop sizes and three roles
+2026-12-19T14:12:34.0006328Z ok 7 - variant 2: rail, strip and time controls fit at four desktop sizes and three roles
+2026-12-19T14:12:34.0009212Z   ---
+2026-12-19T14:12:34.0010459Z   duration_ms: 16771.265945
+2026-12-19T14:12:34.0011063Z   type: 'test'
+2026-12-19T14:12:34.0011808Z   ...
+2026-12-19T14:12:37.4977771Z # Subtest: variant 1: interface scale 125 percent and 150 percent keep every control reachable
+2026-12-19T14:12:37.4983325Z ok 8 - variant 1: interface scale 125 percent and 150 percent keep every control reachable
+2026-12-19T14:12:37.4984366Z   ---
+2026-12-19T14:12:37.4984908Z   duration_ms: 3498.352436
+2026-12-19T14:12:37.4985692Z   type: 'test'
+2026-12-19T14:12:37.4986232Z   ...
+2026-12-19T14:12:41.0257784Z # Subtest: variant 2: interface scale 125 percent and 150 percent keep every control reachable
+2026-12-19T14:12:41.0274855Z ok 9 - variant 2: interface scale 125 percent and 150 percent keep every control reachable
+2026-12-19T14:12:41.0275802Z   ---
+2026-12-19T14:12:41.0276339Z   duration_ms: 3526.729433
+2026-12-19T14:12:41.0277023Z   type: 'test'
+2026-12-19T14:12:41.0283456Z   ...
+2026-12-19T14:12:42.5144147Z # Subtest: shell choice persists in settings and switching back restores the original shell
+2026-12-19T14:12:42.5145628Z ok 10 - shell choice persists in settings and switching back restores the original shell
+2026-12-19T14:12:42.5146522Z   ---
+2026-12-19T14:12:42.5147108Z   duration_ms: 1489.414056
+2026-12-19T14:12:42.5147695Z   type: 'test'
+2026-12-19T14:12:42.5148267Z   ...
+2026-12-19T14:13:09.4416224Z # Subtest: variant 0: Office blocks never overlap and desk controls are hit-testable (4 sizes, 5 roles)
+2026-12-19T14:13:09.4417581Z ok 11 - variant 0: Office blocks never overlap and desk controls are hit-testable (4 sizes, 5 roles)
+2026-12-19T14:13:09.4418345Z   ---
+2026-12-19T14:13:09.4418793Z   duration_ms: 26927.472953
+2026-12-19T14:13:09.4419251Z   type: 'test'
+2026-12-19T14:13:09.4419716Z   ...
+2026-12-19T14:13:36.3170491Z # Subtest: variant 1: Office blocks never overlap and desk controls are hit-testable (4 sizes, 5 roles)
+2026-12-19T14:13:36.3172445Z ok 12 - variant 1: Office blocks never overlap and desk controls are hit-testable (4 sizes, 5 roles)
+2026-12-19T14:13:36.3174312Z   ---
+2026-12-19T14:13:36.3175042Z   duration_ms: 26875.064358
+2026-12-19T14:13:36.3175775Z   type: 'test'
+2026-12-19T14:13:36.3176315Z   ...
+2026-12-19T14:14:03.2550811Z # Subtest: variant 2: Office blocks never overlap and desk controls are hit-testable (4 sizes, 5 roles)
+2026-12-19T14:14:03.2584424Z ok 13 - variant 2: Office blocks never overlap and desk controls are hit-testable (4 sizes, 5 roles)
+2026-12-19T14:14:03.2643830Z   ---
+2026-12-19T14:14:03.2644806Z   duration_ms: 26938.183215
+2026-12-19T14:14:03.2673379Z   type: 'test'
+2026-12-19T14:14:03.2674335Z   ...
+2026-12-19T14:14:04.8359574Z # Subtest: negative control: the pre-fix layout (every desk section pinned to the same grid area) is caught by the same check
+2026-12-19T14:14:04.8361028Z ok 14 - negative control: the pre-fix layout (every desk section pinned to the same grid area) is caught by the same check
+2026-12-19T14:14:04.8362227Z   ---
+2026-12-19T14:14:04.8362651Z   duration_ms: 1580.504862
+2026-12-19T14:14:04.8363126Z   type: 'test'
+2026-12-19T14:14:04.8363625Z   ...
+2026-12-19T14:14:06.2337565Z # Subtest: the Office desk keeps every section in one wrapper in the two-column layout (governor, Dispatch, 1440x900)
+2026-12-19T14:14:06.2339792Z ok 15 - the Office desk keeps every section in one wrapper in the two-column layout (governor, Dispatch, 1440x900)
+2026-12-19T14:14:06.2340796Z   ---
+2026-12-19T14:14:06.2341206Z   duration_ms: 1397.507895
+2026-12-19T14:14:06.2341609Z   type: 'test'
+2026-12-19T14:14:06.2342241Z   ...
+2026-12-19T14:14:09.0279578Z # Subtest: variant 1: at 200 percent zoom the shell applies, every time control and every destination is reachable
+2026-12-19T14:14:09.0284898Z not ok 16 - variant 1: at 200 percent zoom the shell applies, every time control and every destination is reachable
+2026-12-19T14:14:09.0290634Z   ---
+2026-12-19T14:14:09.0292705Z   duration_ms: 2792.855125
+2026-12-19T14:14:09.0293305Z   type: 'test'
+2026-12-19T14:14:09.0294133Z   location: '/home/runner/work/Republic/Republic/tests/shell-1216.test.js:9:28'
+2026-12-19T14:14:09.0295014Z   failureType: 'testCodeFailure'
+2026-12-19T14:14:09.0295876Z   error: '720x450: only 265.828125px left for the work (needs 60 percent of the height)'
+2026-12-19T14:14:09.0296800Z   code: 'ERR_ASSERTION'
+2026-12-19T14:14:09.0297366Z   name: 'AssertionError'
+2026-12-19T14:14:09.0297943Z   expected: true
+2026-12-19T14:14:09.0298440Z   actual: false
+2026-12-19T14:14:09.0298950Z   operator: '=='
+2026-12-19T14:14:09.0299519Z   stack: |-
+2026-12-19T14:14:09.0300505Z     TestContext.<anonymous> (/home/runner/work/Republic/Republic/tests/shell-1216.test.js:147:65)
+2026-12-19T14:14:09.0301998Z     async Test.run (node:internal/test_runner/test:1054:7)
+2026-12-19T14:14:09.0303110Z     async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+2026-12-19T14:14:09.0303791Z   ...
+2026-12-19T14:14:13.2109163Z # Subtest: variant 2: at 200 percent zoom the shell applies, every time control and every destination is reachable
+2026-12-19T14:14:13.2117342Z ok 17 - variant 2: at 200 percent zoom the shell applies, every time control and every destination is reachable
+2026-12-19T14:14:13.2129982Z   ---
+2026-12-19T14:14:13.2130870Z   duration_ms: 4184.210579
+2026-12-19T14:14:13.2131572Z   type: 'test'
+2026-12-19T14:14:13.2132539Z   ...
+2026-12-19T14:14:20.8789705Z # Subtest: variant 1: at 200 percent zoom the Office has no overlaps and the desk stays hit-testable
+2026-12-19T14:14:20.8804245Z ok 18 - variant 1: at 200 percent zoom the Office has no overlaps and the desk stays hit-testable
+2026-12-19T14:14:20.8805044Z   ---
+2026-12-19T14:14:20.8805557Z   duration_ms: 7668.387884
+2026-12-19T14:14:20.8805914Z   type: 'test'
+2026-12-19T14:14:20.8806251Z   ...
+2026-12-19T14:14:28.6103797Z # Subtest: variant 2: at 200 percent zoom the Office has no overlaps and the desk stays hit-testable
+2026-12-19T14:14:28.6105256Z ok 19 - variant 2: at 200 percent zoom the Office has no overlaps and the desk stays hit-testable
+2026-12-19T14:14:28.6106093Z   ---
+2026-12-19T14:14:28.6106572Z   duration_ms: 7731.104929
+2026-12-19T14:14:28.6107190Z   type: 'test'
+2026-12-19T14:14:28.6107649Z   ...
+2026-12-19T14:14:31.2416632Z # Subtest: Dispatch: the menu can be kept open, names become visible, content makes room, and the choice is remembered
+2026-12-19T14:14:31.2417938Z ok 20 - Dispatch: the menu can be kept open, names become visible, content makes room, and the choice is remembered
+2026-12-19T14:14:31.2418680Z   ---
+2026-12-19T14:14:31.2419082Z   duration_ms: 2631.086373
+2026-12-19T14:14:31.2419529Z   type: 'test'
+2026-12-19T14:14:31.2419866Z   ...
+2026-12-19T14:14:33.1615415Z # Subtest: Dispatch: wide windows open the menu by default and a collapse is honoured
+2026-12-19T14:14:33.1616563Z ok 21 - Dispatch: wide windows open the menu by default and a collapse is honoured
+2026-12-19T14:14:33.1617136Z   ---
+2026-12-19T14:14:33.1617492Z   duration_ms: 1919.162827
+2026-12-19T14:14:33.1617930Z   type: 'test'
+2026-12-19T14:14:33.1618320Z   ...
+2026-12-19T14:14:37.3283499Z # Subtest: variant 1: the active destination and the primary button wear the role accent (governor and president differ)
+2026-12-19T14:14:37.3289821Z ok 22 - variant 1: the active destination and the primary button wear the role accent (governor and president differ)
+2026-12-19T14:14:37.3291406Z   ---
+2026-12-19T14:14:37.3292135Z   duration_ms: 4167.289352
+2026-12-19T14:14:37.3292734Z   type: 'test'
+2026-12-19T14:14:37.3293362Z   ...
+2026-12-19T14:14:41.5443013Z # Subtest: variant 2: the active destination and the primary button wear the role accent (governor and president differ)
+2026-12-19T14:14:41.5452638Z ok 23 - variant 2: the active destination and the primary button wear the role accent (governor and president differ)
+2026-12-19T14:14:41.5458248Z   ---
+2026-12-19T14:14:41.5459220Z   duration_ms: 4216.212
+2026-12-19T14:14:41.5459849Z   type: 'test'
+2026-12-19T14:14:41.5460462Z   ...
+2026-12-19T14:14:42.7480585Z # Subtest: variant 1: the decision chip shows an icon and the real count and takes the accent only when work waits
+2026-12-19T14:14:42.7482859Z ok 24 - variant 1: the decision chip shows an icon and the real count and takes the accent only when work waits
+2026-12-19T14:14:42.7483910Z   ---
+2026-12-19T14:14:42.7484430Z   duration_ms: 1203.65806
+2026-12-19T14:14:42.7484864Z   type: 'test'
+2026-12-19T14:14:42.7485229Z   ...
+2026-12-19T14:14:43.9885948Z # Subtest: variant 2: the decision chip shows an icon and the real count and takes the accent only when work waits
+2026-12-19T14:14:43.9887739Z ok 25 - variant 2: the decision chip shows an icon and the real count and takes the accent only when work waits
+2026-12-19T14:14:43.9888682Z   ---
+2026-12-19T14:14:43.9889076Z   duration_ms: 1240.208749
+2026-12-19T14:14:43.9889648Z   type: 'test'
+2026-12-19T14:14:43.9890050Z   ...
+2026-12-19T14:15:18.3764935Z # Subtest: variant 1: with a wider system font no status label is cut and the work keeps its height
+2026-12-19T14:15:18.3773032Z ok 26 - variant 1: with a wider system font no status label is cut and the work keeps its height
+2026-12-19T14:15:18.3776245Z   ---
+2026-12-19T14:15:18.3777247Z   duration_ms: 34388.355846
+2026-12-19T14:15:18.3777781Z   type: 'test'
+2026-12-19T14:15:18.3778246Z   ...
+2026-12-19T14:15:52.9089346Z # Subtest: variant 2: with a wider system font no status label is cut and the work keeps its height
+2026-12-19T14:15:52.9092506Z ok 27 - variant 2: with a wider system font no status label is cut and the work keeps its height
+2026-12-19T14:15:52.9096761Z   ---
+2026-12-19T14:15:52.9097252Z   duration_ms: 34531.852223
+2026-12-19T14:15:52.9097877Z   type: 'test'
+2026-12-19T14:15:52.9098254Z   ...
+2026-12-19T14:15:52.9538033Z 1..27
+2026-12-19T14:15:52.9538403Z # tests 27
+2026-12-19T14:15:52.9538826Z # suites 0
+2026-12-19T14:15:52.9539171Z # pass 26
+2026-12-19T14:15:52.9542707Z # fail 1
+2026-12-19T14:15:52.9552678Z # cancelled 0
+2026-12-19T14:15:52.9553170Z # skipped 0
+2026-12-19T14:15:52.9553554Z # todo 0
+2026-12-19T14:15:52.9553964Z # duration_ms 240816.096861
+2026-12-19T14:15:52.9597657Z ##[error]Process completed with exit code 1.
+2026-12-19T14:15:52.9700881Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-19T14:15:52.9701374Z with:
+2026-12-19T14:15:52.9702022Z   name: fictional-career-interface-evidence
+2026-12-19T14:15:52.9702452Z   path: qa-report/career-interface/
+2026-12-19T14:15:52.9702819Z   retention-days: 7
+2026-12-19T14:15:52.9703180Z   if-no-files-found: warn
+2026-12-19T14:15:52.9703511Z   compression-level: 6
+2026-12-19T14:15:52.9703844Z   overwrite: false
+2026-12-19T14:15:52.9704158Z   include-hidden-files: false
+2026-12-19T14:15:52.9704487Z ##[endgroup]
+2026-12-19T14:15:53.1399663Z (node:5945) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-19T14:15:53.1400559Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-19T14:15:53.1569639Z With the provided path, there will be 73 files uploaded
+2026-12-19T14:15:53.1571024Z Artifact name is valid!
+2026-12-19T14:15:53.1572096Z Root directory input is valid!
+2026-12-19T14:15:53.3905162Z Beginning upload of artifact content to blob storage
+2026-12-19T14:15:53.7066668Z (node:5945) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-19T14:15:53.8764443Z Uploaded bytes 8388608
+2026-12-19T14:15:54.1293594Z Uploaded bytes 16777216
+2026-12-19T14:15:54.4474607Z Uploaded bytes 25165824
+2026-12-19T14:15:54.5651243Z Uploaded bytes 29825675
+2026-12-19T14:15:54.5849567Z Finished uploading artifact content to blob storage!
+2026-12-19T14:15:54.5850727Z SHA256 digest of uploaded artifact zip is d559fad13512af8cce7a44137deec375d55426a47ed1862554615feaa250cd49
+2026-12-19T14:15:54.5852034Z Finalizing artifact upload
+2026-12-19T14:15:54.8839674Z Artifact fictional-career-interface-evidence.zip successfully finalized. Artifact ID 17312649735
+2026-12-19T14:15:54.8841231Z Artifact fictional-career-interface-evidence has been successfully uploaded! Final size is 29825675 bytes. Artifact ID is 17312649735
+2026-12-19T14:15:54.8846358Z Artifact download URL: https://github.com/QuanKing20/Republic/actions/runs/50496865151/artifacts/17312649735
+2026-12-19T14:15:54.9182173Z Post job cleanup.
+2026-12-19T14:15:55.0033654Z [command]/usr/bin/git version
+2026-12-19T14:15:55.0074362Z git version 2.56.1
+2026-12-19T14:15:55.0108281Z Temporarily overriding HOME='/home/runner/work/_temp/ce220788-8eca-46da-b619-75ee710b92e2' before making global git config changes
+2026-12-19T14:15:55.0110021Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-19T14:15:55.0113399Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Republic/Republic
+2026-12-19T14:15:55.0155002Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-19T14:15:55.0189545Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-19T14:15:55.0488445Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-19T14:15:55.0523702Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-19T14:15:55.0792941Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T14:15:55.0833389Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-19T14:15:55.1283376Z Cleaning up orphan processes
+2026-12-19T14:15:55.1590312Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

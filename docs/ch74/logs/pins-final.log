@@ -1,0 +1,32 @@
+✔ V7/V8 integrates the exact qualified shell, career-navigation and CH19 national-screen sources without touching V6/V5 tooling (6.9331ms)
+✔ Foundation button overrides exclude the Executive .xg workspace so selection hierarchy survives (0.5348ms)
+✔ V7 Designs Navigation and Settings share ST.shell while legacy proto shells stay explicit (0.5817ms)
+✔ V7 review fixes cover Dispatch focus overlay, collapsed labels and rail-pin accessible name (0.8649ms)
+✔ V8 source integrity validates LF and complete CRLF checkouts of every pinned V7/V8 source (16.0643ms)
+✔ V8 source-integrity manifest records the exact upstream pins and the three minimal CH19 hook deltas (1.1588ms)
+✔ V8 CH19 changes only the recorded hooks relative to the pinned V7 base in ui.js, menu.js and index.html (3.2566ms)
+✔ V8 pinned source files carry -text attributes so fresh Windows and Linux checkouts preserve the LF blob (0.4292ms)
+✔ V8 source integrity rejects changed content, mixed endings, lone CR, invalid UTF-8 and wrong Git blobs (9.3639ms)
+✔ CH37 CH34 overlay is wired only into the V8.2 comparison build (0.5952ms)
+✔ CH37 CH34 overlay inventory is scoped to the foundation theme and approved plates (1.5619ms)
+✔ CH37 preserves the unique visible Legislature guidance from V8.1 (0.1082ms)
+✔ CH37 keeps every preset and the default national choice unchanged (0.649ms)
+✔ CH37 pins the independent Energy band correction at 2560 auto-zoom (0.1806ms)
+✔ CH51 V8.4.1 is a separate package that preserves V8.4 tooling and pins (1.988ms)
+✔ CH51 copies the V8.4 overlays byte-exact and adds only the a11y overlay (2.1064ms)
+✔ CH51 overlay is default-off, scoped, read-only, and adds tabindex only while a region scrolls (0.3277ms)
+✔ CH51 package metadata, README and START HERE describe V8.4.1 and preserve V8.4 (0.4058ms)
+✔ CH51 leaves production source and approved national files untouched (0.7048ms)
+✔ the desk sections are rendered inside one wrapper, so a two-column layout places them once (121.6467ms)
+✔ the Office view uses the wrapper for officeholders and for citizens (1.0019ms)
+✔ the stylesheet pins the wrapper, never an individual desk section, to the shared grid area (0.4577ms)
+✔ optional orders are not counted as waiting decisions, so the chip, the badge and the desk agree (60.3704ms)
+✔ shell chrome: the zoom gate, the pin button and the accent overrides exist (0.689ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 292.5181

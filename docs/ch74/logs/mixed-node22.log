@@ -1,0 +1,286 @@
+TAP version 13
+# Subtest: after a defeat no campaign opens by itself, and declining 'Supporters urge you to run again' leaves the player out
+ok 1 - after a defeat no campaign opens by itself, and declining 'Supporters urge you to run again' leaves the player out
+  ---
+  duration_ms: 2254.6733
+  type: 'test'
+  ...
+# Subtest: accepting the same prompt still announces the comeback once the challenger qualifies for the ballot
+ok 2 - accepting the same prompt still announces the comeback once the challenger qualifies for the ballot
+  ---
+  duration_ms: 1364.5539
+  type: 'test'
+  ...
+# Subtest: the ladder strategies take the State Senate rung and go on to Congress or the presidency (the other bots rarely or never do)
+ok 3 - the ladder strategies take the State Senate rung and go on to Congress or the presidency (the other bots rarely or never do)
+  ---
+  duration_ms: 20998.4212
+  type: 'test'
+  ...
+# Subtest: the control bot that never campaigns spends no campaign funds
+ok 4 - the control bot that never campaigns spends no campaign funds
+  ---
+  duration_ms: 4502.7004
+  type: 'test'
+  ...
+# Subtest: the one-office invariant reads real state (the holdout's key check is live)
+ok 5 - the one-office invariant reads real state (the holdout's key check is live)
+  ---
+  duration_ms: 211.0538
+  type: 'test'
+  ...
+# Subtest: held-back careers keep the world consistent and still move
+ok 6 - held-back careers keep the world consistent and still move
+  ---
+  duration_ms: 52399.2665
+  type: 'test'
+  ...
+# Subtest: the federal play actually files federal bills (the draft desk rejected a 'Federal.' prefix)
+ok 7 - the federal play actually files federal bills (the draft desk rejected a 'Federal.' prefix)
+  ---
+  duration_ms: 1353.7908
+  type: 'test'
+  ...
+# Subtest: a held-back career replays exactly on the same seed
+ok 8 - a held-back career replays exactly on the same seed
+  ---
+  duration_ms: 13008.1868
+  type: 'test'
+  ...
+# Subtest: frozen overlay copies match their exact source pins
+ok 9 - frozen overlay copies match their exact source pins
+  ---
+  duration_ms: 164.0794
+  type: 'test'
+  ...
+# Subtest: production source, index, gates and approved assets remain untouched on this branch
+ok 10 - production source, index, gates and approved assets remain untouched on this branch
+  ---
+  duration_ms: 1.6461
+  type: 'test'
+  ...
+# Subtest: base portrait catalog v1 stays frozen and catalog v2 is append-only 12 x 5 stages
+ok 11 - base portrait catalog v1 stays frozen and catalog v2 is append-only 12 x 5 stages
+  ---
+  duration_ms: 28.4943
+  type: 'test'
+  ...
+# Subtest: CH57 People overlay is default-off, read-only and keeps saves and legacy v1 frozen
+ok 12 - CH57 People overlay is default-off, read-only and keeps saves and legacy v1 frozen
+  ---
+  duration_ms: 1.4394
+  type: 'test'
+  ...
+# Subtest: CH56 Elections/Office overlays are default-off and keep the real handlers
+ok 13 - CH56 Elections/Office overlays are default-off and keep the real handlers
+  ---
+  duration_ms: 2.4091
+  type: 'test'
+  ...
+# Subtest: CH58 overlay remains default-off and scoped to its own attribute
+ok 14 - CH58 overlay remains default-off and scoped to its own attribute
+  ---
+  duration_ms: 1.0411
+  type: 'test'
+  ...
+# Subtest: build script freezes production and rejects conflicts, missing anchors and overwrites
+ok 15 - build script freezes production and rejects conflicts, missing anchors and overwrites
+  ---
+  duration_ms: 0.8588
+  type: 'test'
+  ...
+# Subtest: committed CH61 evidence manifests are present, labeled internal and match frozen overlay hashes
+ok 16 - committed CH61 evidence manifests are present, labeled internal and match frozen overlay hashes
+  ---
+  duration_ms: 11.7392
+  type: 'test'
+  ...
+# Subtest: CH61 package metadata records one extraction ZIP, checksum and internal-only label
+ok 17 - CH61 package metadata records one extraction ZIP, checksum and internal-only label
+  ---
+  duration_ms: 20.8146
+  type: 'test'
+  ...
+# Subtest: CH61 audit evidence records all tabs, four sizes, sparse/dense/citizen, journeys, parity and axe
+ok 18 - CH61 audit evidence records all tabs, four sizes, sparse/dense/citizen, journeys, parity and axe
+  ---
+  duration_ms: 32.6946
+  type: 'test'
+  ...
+# Subtest: V8 source integrity validates LF and complete CRLF checkouts of every pinned V7/V8 source
+ok 19 - V8 source integrity validates LF and complete CRLF checkouts of every pinned V7/V8 source
+  ---
+  duration_ms: 25.4951
+  type: 'test'
+  ...
+# Subtest: V8 source-integrity manifest records the exact upstream pins and the three minimal CH19 hook deltas
+ok 20 - V8 source-integrity manifest records the exact upstream pins and the three minimal CH19 hook deltas
+  ---
+  duration_ms: 2.2842
+  type: 'test'
+  ...
+# Subtest: V8 CH19 changes only the recorded hooks relative to the pinned V7 base in ui.js, menu.js and index.html
+ok 21 - V8 CH19 changes only the recorded hooks relative to the pinned V7 base in ui.js, menu.js and index.html
+  ---
+  duration_ms: 7.046
+  type: 'test'
+  ...
+# Subtest: V8 pinned source files carry -text attributes so fresh Windows and Linux checkouts preserve the LF blob
+ok 22 - V8 pinned source files carry -text attributes so fresh Windows and Linux checkouts preserve the LF blob
+  ---
+  duration_ms: 0.4299
+  type: 'test'
+  ...
+# Subtest: V8 source integrity rejects changed content, mixed endings, lone CR, invalid UTF-8 and wrong Git blobs
+ok 23 - V8 source integrity rejects changed content, mixed endings, lone CR, invalid UTF-8 and wrong Git blobs
+  ---
+  duration_ms: 16.285
+  type: 'test'
+  ...
+# Subtest: CH43 V8.3 is a separate package that preserves V8.2 and wires its overlay last
+ok 24 - CH43 V8.3 is a separate package that preserves V8.2 and wires its overlay last
+  ---
+  duration_ms: 5.5965
+  type: 'test'
+  ...
+# Subtest: CH43 overlay CSS corrects the foundation Office decision contrast cause without hiding content
+ok 25 - CH43 overlay CSS corrects the foundation Office decision contrast cause without hiding content
+  ---
+  duration_ms: 0.7796
+  type: 'test'
+  ...
+# Subtest: CH43 overlay JS is pure post-render DOM/attribute correction for demonstrated defects
+ok 26 - CH43 overlay JS is pure post-render DOM/attribute correction for demonstrated defects
+  ---
+  duration_ms: 0.3804
+  type: 'test'
+  ...
+# Subtest: CH43 preserves the original national default, unique guidance and approved assets
+ok 27 - CH43 preserves the original national default, unique guidance and approved assets
+  ---
+  duration_ms: 0.4812
+  type: 'test'
+  ...
+# Subtest: CH43 leaves national chart data, units and numeric tables intact
+ok 28 - CH43 leaves national chart data, units and numeric tables intact
+  ---
+  duration_ms: 1031.9211
+  type: 'test'
+  ...
+# Subtest: CH43 V8.3 build and verification pin the snapshot source identity and new evidence
+ok 29 - CH43 V8.3 build and verification pin the snapshot source identity and new evidence
+  ---
+  duration_ms: 0.5578
+  type: 'test'
+  ...
+# Subtest: CH47 V8.4 is a separate package that preserves V8.3 and wires CH40/CH42 overlays last, default off
+ok 30 - CH47 V8.4 is a separate package that preserves V8.3 and wires CH40/CH42 overlays last, default off
+  ---
+  duration_ms: 2.7098
+  type: 'test'
+  ...
+# Subtest: CH47 transfers the exact \#326 overlays and \#321 CH40 dependency
+ok 31 - CH47 transfers the exact \#326 overlays and \#321 CH40 dependency
+  ---
+  duration_ms: 3.0625
+  type: 'test'
+  ...
+# Subtest: CH47 overlays are default-off, scoped, read-only and use approved existing art only
+ok 32 - CH47 overlays are default-off, scoped, read-only and use approved existing art only
+  ---
+  duration_ms: 1.0354
+  type: 'test'
+  ...
+# Subtest: CH47 preserves V8.3 corrections, presets, national default and unique legislative guidance
+ok 33 - CH47 preserves V8.3 corrections, presets, national default and unique legislative guidance
+  ---
+  duration_ms: 1.0209
+  type: 'test'
+  ...
+# Subtest: CH47 extracted verification covers creator A/B, R info, default off, independent switches and CH43
+ok 34 - CH47 extracted verification covers creator A/B, R info, default off, independent switches and CH43
+  ---
+  duration_ms: 0.302
+  type: 'test'
+  ...
+# Subtest: CH51 V8.4.1 is a separate package that preserves V8.4 tooling and pins
+ok 35 - CH51 V8.4.1 is a separate package that preserves V8.4 tooling and pins
+  ---
+  duration_ms: 3.7215
+  type: 'test'
+  ...
+# Subtest: CH51 copies the V8.4 overlays byte-exact and adds only the a11y overlay
+ok 36 - CH51 copies the V8.4 overlays byte-exact and adds only the a11y overlay
+  ---
+  duration_ms: 4.311
+  type: 'test'
+  ...
+# Subtest: CH51 overlay is default-off, scoped, read-only, and adds tabindex only while a region scrolls
+ok 37 - CH51 overlay is default-off, scoped, read-only, and adds tabindex only while a region scrolls
+  ---
+  duration_ms: 0.8069
+  type: 'test'
+  ...
+# Subtest: CH51 package metadata, README and START HERE describe V8.4.1 and preserve V8.4
+ok 38 - CH51 package metadata, README and START HERE describe V8.4.1 and preserve V8.4
+  ---
+  duration_ms: 0.9808
+  type: 'test'
+  ...
+# Subtest: CH51 leaves production source and approved national files untouched
+ok 39 - CH51 leaves production source and approved national files untouched
+  ---
+  duration_ms: 1.4805
+  type: 'test'
+  ...
+# Subtest: a player who leaves office with a nomination unanswered does not strand the federal bench
+ok 40 - a player who leaves office with a nomination unanswered does not strand the federal bench
+  ---
+  duration_ms: 23863.1849
+  type: 'test'
+  ...
+# Subtest: answered nominations fill the bench after any final-quarter departure
+ok 41 - answered nominations fill the bench after any final-quarter departure
+  ---
+  duration_ms: 25043.345
+  type: 'test'
+  ...
+# Subtest: a stale, missing, orphaned or unfilled vacancy cannot pass as a departure
+ok 42 - a stale, missing, orphaned or unfilled vacancy cannot pass as a departure
+  ---
+  duration_ms: 2.9515
+  type: 'test'
+  ...
+# Subtest: M14b rate caps starve the utility: approvals fall, credit weakens, building slows
+ok 43 - M14b rate caps starve the utility: approvals fall, credit weakens, building slows
+  ---
+  duration_ms: 76713.5383
+  type: 'test'
+  ...
+# Subtest: productivity grows past 3x instead of stopping there
+ok 44 - productivity grows past 3x instead of stopping there
+  ---
+  duration_ms: 1502.6812
+  type: 'test'
+  ...
+# Subtest: a world at quarter 600 is not in a debt spiral and keeps 2%-ish inflation
+ok 45 - a world at quarter 600 is not in a debt spiral and keeps 2%-ish inflation
+  ---
+  duration_ms: 57336.426
+  type: 'test'
+  ...
+# Subtest: consumer demand is measured against productivity, so a high-productivity economy is not read as a demand collapse
+ok 46 - consumer demand is measured against productivity, so a high-productivity economy is not read as a demand collapse
+  ---
+  duration_ms: 38012.2508
+  type: 'test'
+  ...
+1..46
+# tests 46
+# suites 0
+# pass 46
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 97107.0153
