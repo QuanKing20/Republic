@@ -44,7 +44,7 @@ function cochange(commits) {
 
 /**
  * Pure decision. changed: paths; testFiles: every tests/*.test.js; edges: from cochange();
- * toolRefs: Map(tool path -> test files that load it).
+ * toolRefs: Map(tool or prose path -> tests referencing it).
  */
 function select(changed, { testFiles = [], edges = new Map(), toolRefs = new Map() } = {}) {
   const files = [...new Set(changed.map(norm))].filter(Boolean);
@@ -55,7 +55,14 @@ function select(changed, { testFiles = [], edges = new Map(), toolRefs = new Map
   const pick = new Set();
   for (const f of files) {
     if (isTest(f)) { if (!testFiles.includes(f)) return { full: true, files: every, reasons: [...reasons, `${f}: deleted or renamed test, run everything`] }; pick.add(f); reasons.push(`${f}: the test itself changed`); continue; }
-    if (NO_TEST.test(f)) { reasons.push(`${f}: documentation or QA artifact, covered by review rather than a unit test`); continue; }
+    if (NO_TEST.test(f)) {
+      const refs = (toolRefs.get(f) || []).filter(t => testFiles.includes(t));
+      if (refs.length) {
+        for (const t of refs) pick.add(t);
+        reasons.push(`${f}: ${refs.length} test(s) reference this document`);
+      } else reasons.push(`${f}: unreferenced prose, covered by review rather than a unit test`);
+      continue;
+    }
     if (!known(f)) return { full: true, files: every, reasons: [...reasons, `${f}: unclassified path, so nothing can be safely skipped`] };
     let mapped = 0;
     const named = `tests/${stem(f)}.test.js`;
@@ -92,11 +99,11 @@ function history(root = ROOT, limit = 250) {
 }
 function toolReferences(root, tests, changed) {
   const map = new Map();
-  const tools = changed.filter(f => f.startsWith("tools/") || f.startsWith("scripts/"));
+  const tools = changed.filter(f => f.startsWith("tools/") || f.startsWith("scripts/") || NO_TEST.test(f));
   if (!tools.length) return map;
   for (const t of tests) {
     let text = "";
-    try { text = fs.readFileSync(path.join(root, t), "utf8") } catch (e) { continue }
+    try { text = fs.readFileSync(path.join(root, t), "utf8") } catch (e) { throw new Error("Cannot inspect test references: " + t) }
     for (const f of tools) {
       const noExt = f.replace(/\.js$/, "");
       if (text.includes(f) || text.includes(noExt)) { if (!map.has(f)) map.set(f, []); map.get(f).push(t); }
@@ -109,7 +116,9 @@ function decide(root = ROOT) {
   let changed;
   try { changed = changedFiles(root); } catch (e) { return { changed: [], decision: { full: true, files: testFiles, reasons: [`${e.message}; run everything`] } }; }
   const commits = history(root);
-  return { changed, decision: select(changed, { testFiles, edges: cochange(commits), toolRefs: toolReferences(root, testFiles, changed) }) };
+  let refs;
+  try { refs = toolReferences(root, testFiles, changed); } catch (e) { return { changed, decision: { full: true, files: testFiles, reasons: [`${e.message}; run everything`] } }; }
+  return { changed, decision: select(changed, { testFiles, edges: cochange(commits), toolRefs: refs }) };
 }
 
 /** Leave-one-out: for every historical commit that changed tests, would the rules have selected them? */

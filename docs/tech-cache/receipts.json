@@ -1,0 +1,782 @@
+{
+  "schema": "republic.tech-cache/1",
+  "base_commit": "188b7c82dee91d35205f192871d8835a9b1c04dd",
+  "base_tree": "20de914511dc146eddcaa33e2f2d201264f5944e",
+  "base_pr": 406,
+  "base_failed_run": 50542219998,
+  "base_failed_job": 155952404169,
+  "base_failure": "existing devselect.test.js expected QA screenshot to skip; hosted shard fail=1",
+  "environment": {
+    "node": "v24.24.0",
+    "git": "git version 2.56.1",
+    "platform": "linux",
+    "partial_checkout": true,
+    "full_clone": "blocked by TLS certificate validation; exact retrieved blob contents used"
+  },
+  "fixture_source": "same new 23 fixture controls on both arms, base old devselect test; candidate adds QA screenshot assertion",
+  "baseline": {
+    "tests": 66,
+    "pass": 44,
+    "fail": 22,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "duration_ms": 6443.127422,
+    "cases": [
+      {
+        "name": "stable exact ordinary Git fixture produces a reusable key",
+        "pass": true,
+        "ms": 55.809421
+      },
+      {
+        "name": "environment changes invalidate a fingerprint without exposing values",
+        "pass": false,
+        "ms": 31.264516
+      },
+      {
+        "name": "two same-HEAD working directories do not share a key",
+        "pass": false,
+        "ms": 55.453743
+      },
+      {
+        "name": "ignored dependency bytes invalidate the key",
+        "pass": false,
+        "ms": 27.034955
+      },
+      {
+        "name": "Git assume-unchanged and skip-worktree make evidence uncacheable",
+        "pass": false,
+        "ms": 24.743684
+      },
+      {
+        "name": "an external untracked symlink cannot be treated as exact input",
+        "pass": false,
+        "ms": 27.554997
+      },
+      {
+        "name": "ignored input budget fails closed instead of hashing an unbounded tree",
+        "pass": false,
+        "ms": 22.961524
+      },
+      {
+        "name": "real run cache hits unchanged input but reruns when environment changes",
+        "pass": false,
+        "ms": 524.084474
+      },
+      {
+        "name": "real pass cannot be stored for inputs modified during execution",
+        "pass": false,
+        "ms": 421.523305
+      },
+      {
+        "name": "real run does not reuse a pass made in a different checkout",
+        "pass": false,
+        "ms": 375.213343
+      },
+      {
+        "name": "real cache hit does not accept a future-dated success record",
+        "pass": false,
+        "ms": 483.496409
+      },
+      {
+        "name": "raw tracked bytes invalidate even with Git newline normalization",
+        "pass": false,
+        "ms": 33.748749
+      },
+      {
+        "name": "different actual worker configurations require a separate run",
+        "pass": false,
+        "ms": 386.01646
+      },
+      {
+        "name": "nested runner marker cannot turn a failing test into an empty success",
+        "pass": false,
+        "ms": 203.621797
+      },
+      {
+        "name": "real ignored dependency failure cannot reuse a success",
+        "pass": false,
+        "ms": 500.73279
+      },
+      {
+        "name": "project-local runner metadata does not invalidate an otherwise unchanged pass",
+        "pass": false,
+        "ms": 564.546995
+      },
+      {
+        "name": "waiter actually waits for live test owner instead of immediately refusing",
+        "pass": false,
+        "ms": 156.963863
+      },
+      {
+        "name": "bounded wait times out without removing live ownership",
+        "pass": false,
+        "ms": 202.214689
+      },
+      {
+        "name": "concurrent recovery of a stale lock leaves exactly one live owner",
+        "pass": true,
+        "ms": 1104.538738
+      },
+      {
+        "name": "overlapping identical real runners queue, then reuse one exact result",
+        "pass": false,
+        "ms": 827.960989
+      },
+      {
+        "name": "a signaled generic command cannot be reported as success",
+        "pass": false,
+        "ms": 194.194662
+      },
+      {
+        "name": "real referenced prose is not silently skipped by changed-file selection",
+        "pass": false,
+        "ms": 39.085125
+      },
+      {
+        "name": "unreadable reference inventory cannot authorize a prose-only skip",
+        "pass": false,
+        "ms": 58.452172
+      },
+      {
+        "name": "explicit changed test still selects only that test",
+        "pass": true,
+        "ms": 2.038375
+      },
+      {
+        "name": "delete test is not a successful no-op",
+        "pass": true,
+        "ms": 0.284051
+      },
+      {
+        "name": "machine-readable docs evidence and text source fail closed",
+        "pass": true,
+        "ms": 0.960265
+      },
+      {
+        "name": "prose docs change still bypasses unit suite",
+        "pass": true,
+        "ms": 0.415196
+      },
+      {
+        "name": "non-git working directory forces full suite",
+        "pass": true,
+        "ms": 15.425083
+      },
+      {
+        "name": "unborn git HEAD forces full suite",
+        "pass": true,
+        "ms": 11.02277
+      },
+      {
+        "name": "real tracked deletion forces remaining full suite",
+        "pass": true,
+        "ms": 29.684498
+      },
+      {
+        "name": "real staged rename preserves old and new paths",
+        "pass": true,
+        "ms": 22.978238
+      },
+      {
+        "name": "real clean git tree can still skip",
+        "pass": true,
+        "ms": 35.563388
+      },
+      {
+        "name": "tracked file with non-ASCII name stays intact",
+        "pass": true,
+        "ms": 44.917625
+      },
+      {
+        "name": "selector: a documentation-only change runs no unit tests and says the merge gate still applies",
+        "pass": false,
+        "ms": 2.963449
+      },
+      {
+        "name": "selector: shared harness files always run the whole suite",
+        "pass": true,
+        "ms": 1.270937
+      },
+      {
+        "name": "selector: a source file with a direct test runs that test, not everything",
+        "pass": true,
+        "ms": 0.271663
+      },
+      {
+        "name": "selector: a source file with no mapping and no history falls back to the full suite",
+        "pass": true,
+        "ms": 0.652329
+      },
+      {
+        "name": "selector: a path outside source, tools, tests and docs is not guessed at",
+        "pass": true,
+        "ms": 0.193637
+      },
+      {
+        "name": "selector: history must show a source and a test changing together at least twice",
+        "pass": true,
+        "ms": 0.643715
+      },
+      {
+        "name": "selector: a changed test runs itself, and a tool runs the tests that load it",
+        "pass": true,
+        "ms": 0.367055
+      },
+      {
+        "name": "triage: each failure kind is named from evidence, not from the test name",
+        "pass": true,
+        "ms": 0.628723
+      },
+      {
+        "name": "triage: a TAP log produces grouped kinds, a likely source and a one-file reproduction",
+        "pass": true,
+        "ms": 1.316564
+      },
+      {
+        "name": "triage: a passing log says so instead of inventing a failure",
+        "pass": true,
+        "ms": 0.380585
+      },
+      {
+        "name": "a quiet machine with plenty of memory uses up to threads-1 workers, never more",
+        "pass": true,
+        "ms": 1.404094
+      },
+      {
+        "name": "memory is the first limit: free memory minus the reserve, divided by the per-worker figure",
+        "pass": true,
+        "ms": 0.279004
+      },
+      {
+        "name": "artwork generation caps the suite at 8 workers even with 20 GB free",
+        "pass": true,
+        "ms": 0.245835
+      },
+      {
+        "name": "the art cap is not applied to a machine that can only afford fewer anyway",
+        "pass": true,
+        "ms": 0.173287
+      },
+      {
+        "name": "92% memory use caps at 2, 96% forces a serial run, and the floor is 1",
+        "pass": true,
+        "ms": 0.178945
+      },
+      {
+        "name": "a missing measurement falls back to an estimate instead of guessing 15 workers",
+        "pass": true,
+        "ms": 0.519792
+      },
+      {
+        "name": "fingerprint changes when a dirty file is edited again, even though git status does not",
+        "pass": true,
+        "ms": 49.928072
+      },
+      {
+        "name": "fingerprint covers untracked files and the command, and is null outside a repository",
+        "pass": true,
+        "ms": 62.346673
+      },
+      {
+        "name": "a malformed lock fails closed within the deadline instead of spinning",
+        "pass": true,
+        "ms": 1004.246454
+      },
+      {
+        "name": "a live owner past its expiry keeps the lock; a dead owner's lock is reclaimed",
+        "pass": true,
+        "ms": 1004.262517
+      },
+      {
+        "name": "a lease owned by someone else cannot be released by us",
+        "pass": true,
+        "ms": 0.259285
+      },
+      {
+        "name": "two processes starting at once: exactly one gets the lock",
+        "pass": true,
+        "ms": 1277.427329
+      },
+      {
+        "name": "GPU busy is decided from evidence, and an idle ComfyUI is free",
+        "pass": true,
+        "ms": 0.466182
+      },
+      {
+        "name": "the lease is exclusive, owned by a pid, and only its owner can release it",
+        "pass": true,
+        "ms": 0.911994
+      },
+      {
+        "name": "a busy card is refused, and a stale lease from a dead pid is replaced",
+        "pass": true,
+        "ms": 0.375317
+      },
+      {
+        "name": "only models loaded during our lease are unloaded on release",
+        "pass": true,
+        "ms": 1.019774
+      },
+      {
+        "name": "a one-shot acquire without a live owner pid is refused instead of leaving a dead lease",
+        "pass": true,
+        "ms": 69.826819
+      },
+      {
+        "name": "numeric arguments are validated rather than coerced into true",
+        "pass": true,
+        "ms": 65.768336
+      },
+      {
+        "name": "paths.redact removes the project path, the home path and absolute drive paths",
+        "pass": true,
+        "ms": 0.567903
+      },
+      {
+        "name": "paths.redact leaves ordinary prose and file names alone",
+        "pass": true,
+        "ms": 0.132957
+      },
+      {
+        "name": "the existing launcher carries the development tasks, and the scripts it reads stay ASCII",
+        "pass": true,
+        "ms": 0.650465
+      },
+      {
+        "name": "an unreadable Ollama list is not an empty one, and a releasing lease blocks a new job",
+        "pass": true,
+        "ms": 0.435456
+      },
+      {
+        "name": "two processes acquiring at once: one lease, and the loser is told who holds it",
+        "pass": true,
+        "ms": 1287.425343
+      }
+    ]
+  },
+  "candidate": {
+    "tests": 67,
+    "pass": 67,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "duration_ms": 7813.664098,
+    "cases": [
+      {
+        "name": "stable exact ordinary Git fixture produces a reusable key",
+        "pass": true,
+        "ms": 101.786152
+      },
+      {
+        "name": "environment changes invalidate a fingerprint without exposing values",
+        "pass": true,
+        "ms": 49.998115
+      },
+      {
+        "name": "two same-HEAD working directories do not share a key",
+        "pass": true,
+        "ms": 68.385832
+      },
+      {
+        "name": "ignored dependency bytes invalidate the key",
+        "pass": true,
+        "ms": 52.519668
+      },
+      {
+        "name": "Git assume-unchanged and skip-worktree make evidence uncacheable",
+        "pass": true,
+        "ms": 30.697102
+      },
+      {
+        "name": "an external untracked symlink cannot be treated as exact input",
+        "pass": true,
+        "ms": 29.970168
+      },
+      {
+        "name": "ignored input budget fails closed instead of hashing an unbounded tree",
+        "pass": true,
+        "ms": 27.57654
+      },
+      {
+        "name": "real run cache hits unchanged input but reruns when environment changes",
+        "pass": true,
+        "ms": 920.489937
+      },
+      {
+        "name": "real pass cannot be stored for inputs modified during execution",
+        "pass": true,
+        "ms": 686.764837
+      },
+      {
+        "name": "real run does not reuse a pass made in a different checkout",
+        "pass": true,
+        "ms": 590.033738
+      },
+      {
+        "name": "real cache hit does not accept a future-dated success record",
+        "pass": true,
+        "ms": 569.665165
+      },
+      {
+        "name": "raw tracked bytes invalidate even with Git newline normalization",
+        "pass": true,
+        "ms": 46.431616
+      },
+      {
+        "name": "different actual worker configurations require a separate run",
+        "pass": true,
+        "ms": 567.91302
+      },
+      {
+        "name": "nested runner marker cannot turn a failing test into an empty success",
+        "pass": true,
+        "ms": 265.7719
+      },
+      {
+        "name": "real ignored dependency failure cannot reuse a success",
+        "pass": true,
+        "ms": 553.494197
+      },
+      {
+        "name": "project-local runner metadata does not invalidate an otherwise unchanged pass",
+        "pass": true,
+        "ms": 402.854227
+      },
+      {
+        "name": "waiter actually waits for live test owner instead of immediately refusing",
+        "pass": true,
+        "ms": 355.813244
+      },
+      {
+        "name": "bounded wait times out without removing live ownership",
+        "pass": true,
+        "ms": 389.138005
+      },
+      {
+        "name": "concurrent recovery of a stale lock leaves exactly one live owner",
+        "pass": true,
+        "ms": 403.249803
+      },
+      {
+        "name": "overlapping identical real runners queue, then reuse one exact result",
+        "pass": true,
+        "ms": 1352.613481
+      },
+      {
+        "name": "a signaled generic command cannot be reported as success",
+        "pass": true,
+        "ms": 142.610609
+      },
+      {
+        "name": "real referenced prose is not silently skipped by changed-file selection",
+        "pass": true,
+        "ms": 30.681993
+      },
+      {
+        "name": "unreadable reference inventory cannot authorize a prose-only skip",
+        "pass": true,
+        "ms": 27.794812
+      },
+      {
+        "name": "explicit changed test still selects only that test",
+        "pass": true,
+        "ms": 1.819381
+      },
+      {
+        "name": "delete test is not a successful no-op",
+        "pass": true,
+        "ms": 0.291573
+      },
+      {
+        "name": "machine-readable docs evidence and text source fail closed",
+        "pass": true,
+        "ms": 0.827849
+      },
+      {
+        "name": "prose docs change still bypasses unit suite",
+        "pass": true,
+        "ms": 0.193647
+      },
+      {
+        "name": "non-git working directory forces full suite",
+        "pass": true,
+        "ms": 17.971133
+      },
+      {
+        "name": "unborn git HEAD forces full suite",
+        "pass": true,
+        "ms": 12.359455
+      },
+      {
+        "name": "real tracked deletion forces remaining full suite",
+        "pass": true,
+        "ms": 29.626243
+      },
+      {
+        "name": "real staged rename preserves old and new paths",
+        "pass": true,
+        "ms": 23.692285
+      },
+      {
+        "name": "real clean git tree can still skip",
+        "pass": true,
+        "ms": 19.70973
+      },
+      {
+        "name": "tracked file with non-ASCII name stays intact",
+        "pass": true,
+        "ms": 35.409988
+      },
+      {
+        "name": "selector: a documentation-only change runs no unit tests and says the merge gate still applies",
+        "pass": true,
+        "ms": 2.429606
+      },
+      {
+        "name": "selector: unclassified QA screenshots are evidence, not a prose-only exemption",
+        "pass": true,
+        "ms": 0.387585
+      },
+      {
+        "name": "selector: shared harness files always run the whole suite",
+        "pass": true,
+        "ms": 0.408637
+      },
+      {
+        "name": "selector: a source file with a direct test runs that test, not everything",
+        "pass": true,
+        "ms": 0.359374
+      },
+      {
+        "name": "selector: a source file with no mapping and no history falls back to the full suite",
+        "pass": true,
+        "ms": 0.456468
+      },
+      {
+        "name": "selector: a path outside source, tools, tests and docs is not guessed at",
+        "pass": true,
+        "ms": 0.228179
+      },
+      {
+        "name": "selector: history must show a source and a test changing together at least twice",
+        "pass": true,
+        "ms": 0.428827
+      },
+      {
+        "name": "selector: a changed test runs itself, and a tool runs the tests that load it",
+        "pass": true,
+        "ms": 0.312624
+      },
+      {
+        "name": "triage: each failure kind is named from evidence, not from the test name",
+        "pass": true,
+        "ms": 0.88953
+      },
+      {
+        "name": "triage: a TAP log produces grouped kinds, a likely source and a one-file reproduction",
+        "pass": true,
+        "ms": 1.829425
+      },
+      {
+        "name": "triage: a passing log says so instead of inventing a failure",
+        "pass": true,
+        "ms": 0.279795
+      },
+      {
+        "name": "a quiet machine with plenty of memory uses up to threads-1 workers, never more",
+        "pass": true,
+        "ms": 1.525094
+      },
+      {
+        "name": "memory is the first limit: free memory minus the reserve, divided by the per-worker figure",
+        "pass": true,
+        "ms": 0.30304
+      },
+      {
+        "name": "artwork generation caps the suite at 8 workers even with 20 GB free",
+        "pass": true,
+        "ms": 0.255359
+      },
+      {
+        "name": "the art cap is not applied to a machine that can only afford fewer anyway",
+        "pass": true,
+        "ms": 0.25574
+      },
+      {
+        "name": "92% memory use caps at 2, 96% forces a serial run, and the floor is 1",
+        "pass": true,
+        "ms": 0.21529
+      },
+      {
+        "name": "a missing measurement falls back to an estimate instead of guessing 15 workers",
+        "pass": true,
+        "ms": 0.321387
+      },
+      {
+        "name": "fingerprint changes when a dirty file is edited again, even though git status does not",
+        "pass": true,
+        "ms": 105.406174
+      },
+      {
+        "name": "fingerprint covers untracked files and the command, and is null outside a repository",
+        "pass": true,
+        "ms": 111.152303
+      },
+      {
+        "name": "a malformed lock fails closed within the deadline instead of spinning",
+        "pass": true,
+        "ms": 303.619672
+      },
+      {
+        "name": "a live owner past its expiry keeps the lock; a dead owner's lock is reclaimed",
+        "pass": true,
+        "ms": 102.27351
+      },
+      {
+        "name": "a lease owned by someone else cannot be released by us",
+        "pass": true,
+        "ms": 0.40425
+      },
+      {
+        "name": "two processes starting at once: exactly one gets the lock",
+        "pass": true,
+        "ms": 1310.500901
+      },
+      {
+        "name": "GPU busy is decided from evidence, and an idle ComfyUI is free",
+        "pass": true,
+        "ms": 0.479692
+      },
+      {
+        "name": "the lease is exclusive, owned by a pid, and only its owner can release it",
+        "pass": true,
+        "ms": 1.507352
+      },
+      {
+        "name": "a busy card is refused, and a stale lease from a dead pid is replaced",
+        "pass": true,
+        "ms": 0.394816
+      },
+      {
+        "name": "only models loaded during our lease are unloaded on release",
+        "pass": true,
+        "ms": 0.875569
+      },
+      {
+        "name": "a one-shot acquire without a live owner pid is refused instead of leaving a dead lease",
+        "pass": true,
+        "ms": 72.681808
+      },
+      {
+        "name": "numeric arguments are validated rather than coerced into true",
+        "pass": true,
+        "ms": 65.524435
+      },
+      {
+        "name": "paths.redact removes the project path, the home path and absolute drive paths",
+        "pass": true,
+        "ms": 0.630887
+      },
+      {
+        "name": "paths.redact leaves ordinary prose and file names alone",
+        "pass": true,
+        "ms": 0.123904
+      },
+      {
+        "name": "the existing launcher carries the development tasks, and the scripts it reads stay ASCII",
+        "pass": true,
+        "ms": 0.353765
+      },
+      {
+        "name": "an unreadable Ollama list is not an empty one, and a releasing lease blocks a new job",
+        "pass": true,
+        "ms": 0.468295
+      },
+      {
+        "name": "two processes acquiring at once: one lease, and the loser is told who holds it",
+        "pass": true,
+        "ms": 1275.472691
+      }
+    ]
+  },
+  "benchmark": {
+    "schema": 1,
+    "node": "v24.24.0",
+    "platform": "linux",
+    "fixture": {
+      "files": 5000,
+      "logicalBytes": 819200000,
+      "sparse": true,
+      "rounds": 3
+    },
+    "runs_ms": {
+      "baseline": [
+        17,
+        16,
+        15
+      ],
+      "candidate": [
+        837,
+        869,
+        882
+      ]
+    },
+    "median_ms": {
+      "baseline": 16,
+      "candidate": 869
+    },
+    "scope": "Synthetic warmed file fingerprint only; not full real-project or Windows wall time. Candidate hashes raw bytes, baseline does not. Valid cache still saves rerunning the suite."
+  },
+  "actual_base_tree_inventory": {
+    "blobs": 5023,
+    "logical_bytes": 817808880,
+    "largest_bytes": 2107317,
+    "recursive_tree_truncated": false
+  },
+  "files": {
+    "tools/dev/guard.js": {
+      "base_git_blob": "bdebeb0c80f0719fd05adc72f683dc32a329947b",
+      "candidate_git_blob": "0edcd59e3dee03b0ace2d2592a69ae7ae78fffb4",
+      "candidate_sha256": "e0662d0fd294a7d31323ddf947adfc7677b138dc63bba0e44256c446c07b6e56"
+    },
+    "tools/dev/run.js": {
+      "base_git_blob": "832bc7329b3a096571546e9db4d9efed0c1ba3c0",
+      "candidate_git_blob": "183c75c580a766fa08dae0237b9ff6d1c121f58e",
+      "candidate_sha256": "858b16155670c7d42be04c75d2693a86a09092187fbbcdad848ba2d65b0ffb01"
+    },
+    "tools/dev/select.js": {
+      "base_git_blob": "ec36299a31a953075efc5e31c33e55b27939d39b",
+      "candidate_git_blob": "8bb0819a54dcc0ef66671d7afcc9f57f604fe50e",
+      "candidate_sha256": "5367ac88359b1168994e36f66d163a146ea31cbc1a6fd627ea853c284564f32f"
+    },
+    "tests/devselect.test.js": {
+      "base_git_blob": "847502f721a74687a733d4562dd57de3c853bc75",
+      "candidate_git_blob": "c71c2360aa933825c0ec15411b3beb7fe9ba2e4d",
+      "candidate_sha256": "39dc589810eed4197b92eed83cb7e15a267371b25d0dbae06ea7cdf182c7009d"
+    },
+    "tests/dev-cache-integrity.test.js": {
+      "base_git_blob": null,
+      "candidate_git_blob": "f9fd33057b87c94693b91c73e380e84880e796fc",
+      "candidate_sha256": "62394f70160f9db66198287d051f390673353b20b91833f665f8a3a2f62ccaf3"
+    },
+    "tools/dev/cache-benchmark.cjs": {
+      "base_git_blob": null,
+      "candidate_git_blob": "b11676daa84bd821c32033b6a9a2e916086b5a94",
+      "candidate_sha256": "482ba4ccedda44ad12c4baed905561f2433289876bf6866d3de48a0b24555bbd"
+    },
+    "docs/RESOURCES.md": {
+      "base_git_blob": "47570bacf47f65d7319373fd2832aba6fc3407c4",
+      "candidate_git_blob": "c65670a0851c1c1d6d1872c75645c81c0ad12811",
+      "candidate_sha256": "7ceea3bfbcb638011eef2a027bdaf3689a52c5412a1017c9e3034250f33af929"
+    },
+    "docs/tech-cache/README.md": {
+      "base_git_blob": null,
+      "candidate_git_blob": "3db3f6fa391692e6890d7163d761496dffbddcdb",
+      "candidate_sha256": "9f2569308bdceabf3d3150a5fdd53b84d7c12c8c002e57468c656b2442228bf3"
+    }
+  },
+  "production_merge": false,
+  "full_hosted_qualification": false
+}
