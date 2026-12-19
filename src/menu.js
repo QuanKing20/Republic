@@ -194,15 +194,22 @@ function newChoiceH(){const o=lastCfg();return`<div class="mn"><button class="s 
  <button class="opt" onclick="startReuse()" style="align-items:center;text-align:center;padding:26px 18px">${o?metaPort({app:o.app,age:o.age,nm:o.nm,p:o.cp||o.pa},76):""}<b style="font-size:20px">Reuse ${esc(o&&o.nm||"last character")}</b><small>Everything from your last setup, ready to change.</small></button></div></div></div>`}
 // confirmation screens for anything that would replace the career in progress
 function proceed(){MN.saveError="";const a=MN.ask;if(a=="replace")wzBegin(1);else if(a=="load")mnLoad(MN.arg,1);else if(a=="imp")impDo()}
-function askSave(){const k=(["1","2","3"].find(x=>!slotMeta(x))||"3");if(typeof SB!=="undefined"&&SB.enabled)return saveBrowserThenProceed(k);if(sv(k,1))proceed();else{MN.saveError=msg="Save failed. Your current career has been kept. Cancel and export a file before continuing.";render()}}
+// CH88: the prompt may remain open while another tab saves. Re-check the exact displayed
+// slot; never choose a replacement destination silently. An orphan metadata record is occupied.
+function askSlotEmpty(k){if(!["1","2","3"].includes(k)||(MN.ask==="load"&&String(MN.arg)===k))return false;
+ try{if(typeof SB!=="undefined"&&SB.enabled&&(!SB.ready||SB.metas[k]!==null))return false;
+ return localStorage.getItem("rps"+k)===null&&localStorage.getItem("rpm"+k)===null}catch(e){return false}}
+function askSave(k){if(!G||MN.v!=="ask"||!askSlotEmpty(k)){MN.saveError=msg="That slot is no longer available. Nothing was overwritten. Review the updated choices, export your career, or cancel.";render();return}
+ if(typeof SB!=="undefined"&&SB.enabled)return saveBrowserThenProceed(k);
+ if(sv(k,1))proceed();else{MN.saveError=msg="Save failed. Your current career has been kept. Cancel and export a file before continuing.";render()}}
 function askCancel(){MN.saveError="";MN.v=MN.ask=="replace"?"new":MN.ask=="load"||MN.ask=="imp"?"load":"main";MN.ask=null;MN.txt=null;render()}
-function askH(){if(!G)return mainH();const m=G.me,k=(["1","2","3"].find(x=>!slotMeta(x))||"3"),over=slotMeta(k),what=MN.ask=="replace"?"Begin a new career":MN.ask=="imp"?"Import this file":"Load that save";
+function askH(){if(!G)return mainH();const m=G.me,k=["1","2","3"].find(askSlotEmpty),what=MN.ask=="replace"?"Begin a new career":MN.ask=="imp"?"Import this file":"Load that save";
  return`<div class="mn"><div class="pane" style="width:min(640px,94vw)"><h2>Replace your current career?</h2><div class="slotc" style="margin-top:14px">${portrait(m,46)}<div class="t"><b>${esc(m.nm)}</b><small class="m">${esc(OFF())} · ${sn(G.home)} · ${dt()}</small></div></div>
  ${MN.saveError?`<p role="alert">${esc(MN.saveError)}</p>`:""}
  <p style="margin-top:14px">${what} and this career goes away. Autosave slot A is overwritten the next time a quarter passes, so anything since then is lost unless you save it now.</p>
- <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px"><button onclick="askSave()">Save this career to Slot ${k}${over?" (replaces "+esc(over.nm||"an older save")+")":""}, then continue</button><button class="s" onclick="proceed()">${what} without saving</button><button class="s" onclick="askCancel()">Cancel: keep my career</button></div></div></div>`}
+ <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">${k?`<button onclick="askSave('${k}')">Save this career to Slot ${k}, then continue</button>`:`<p role="status">No empty manual save slot is available. Existing archives will not be overwritten from this prompt. Export a file copy, cancel to manage the archive, or continue without saving.</p>`}<button class="s" onclick="exportSave()">Export this career to file</button><button class="s" onclick="proceed()">${what} without saving</button><button class="s" onclick="askCancel()">Cancel: keep my career</button></div></div></div>`}
 function impPick(inp){importSave(inp)}
-function impDo(){MN.importError="";if(loadText(MN.txt)){MN.on=0;tab="Office";PRO=null;msg="Imported "+MN.fname+"."}else{MN.on=1;MN.v="load";MN.importError=msg||"That save could not be read; your current game is untouched."}MN.txt=null;MN.ask=null;MN.fname=null;render()}
+function impDo(){const fresh=typeof SB!=="undefined"&&!G&&saveBrowserFreshArchive();MN.importError="";const imported=loadText(MN.txt);if(imported){MN.on=0;tab="Office";PRO=null;msg="Imported "+MN.fname+"."}else{MN.on=1;MN.v="load";MN.importError=msg||"That save could not be read; your current game is untouched."}MN.txt=null;MN.ask=null;MN.fname=null;render();if(imported&&fresh)saveBrowserImportedCareer()}
 function wzH(){return`<div class="wz"><aside class="steps"><div class="brand" style="border:0">${sealSvg()}<div><h1>Republic</h1><small>New career</small></div></div>${(pfOn()?["Portrait","Identity","Beliefs","Background","Constituency","Summary"]:WST).map((t,i)=>`<button class="stp-i${i==MN.step?" on":""}${i<MN.step?" ok":""}" onclick="wzSet(${i})"><i>${i<MN.step?"✓":i+1}</i><span>${t}</span></button>`).join("")}</aside>
  <div class="main" id="stp">${stepH()}</div><aside class="pv" id="pv">${pvH()}</aside><div class="nav" id="wnav">${navH()}</div></div>`}
 // ---- main menu, load, settings

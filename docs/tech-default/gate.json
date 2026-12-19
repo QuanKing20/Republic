@@ -1,0 +1,30 @@
+[
+  {
+    "case": "pixel mismatch",
+    "blocked": true
+  },
+  {
+    "case": "unequal hashes",
+    "blocked": true
+  },
+  {
+    "case": "duplicate route",
+    "blocked": true
+  },
+  {
+    "case": "summary timing drift",
+    "blocked": true
+  },
+  {
+    "case": "missing quarter",
+    "blocked": true
+  },
+  {
+    "case": "false arithmetic pass",
+    "blocked": true
+  },
+  {
+    "case": "migration failure",
+    "blocked": true
+  }
+]

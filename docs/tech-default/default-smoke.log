@@ -1,0 +1,11 @@
+{
+  manifestFiles: 905,
+  flags: { ui: true, worker: true, power: 'off', idb: true },
+  rollback: { ui: false, worker: false, power: 'off', idb: true },
+  actions: 10,
+  quarter: 1,
+  hash: '7b1829ea9ce65480897d0c79e33015a0e2f7fdced88bfef43b609e9e950e2917',
+  continueExact: true,
+  rollbackExact: true,
+  errors: []
+}
