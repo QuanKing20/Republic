@@ -1,0 +1,37 @@
+Running 1 test files: tests/dev-selector-failclosed.test.js
+✔ explicit changed test still selects only that test (1.91272ms)
+✔ delete test is not a successful no-op (0.39036ms)
+✔ machine-readable docs evidence and text source fail closed (1.141505ms)
+✔ prose docs change still bypasses unit suite (1.621307ms)
+✔ non-git working directory forces full suite (16.417226ms)
+✔ unborn git HEAD forces full suite (8.140685ms)
+✔ real tracked deletion forces remaining full suite (19.880473ms)
+✔ real staged rename preserves old and new paths (22.565238ms)
+✔ real clean git tree can still skip (20.795ms)
+✔ tracked file with non-ASCII name stays intact (48.916125ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 296.052839
+Running 2 test files: tests/tech-handoff.test.js, tests/tech-impact.test.js
+✔ topic packet includes only relevant lesson, policy and actual status (2.447953ms)
+✔ scope overlap catches parent and child; no false prefix match (0.405642ms)
+✔ duplicate ids, invalid head and traversal rejected (11.063143ms)
+✔ local receipt must still match actual content (1.86633ms)
+✔ actual module and fixture dependency observation, prioritized not omitted (587.517329ms)
+✔ unmapped or stale graph falls back to all (243.451566ms)
+✔ missing, duplicate or fabricated dependency inventory falls back (214.972682ms)
+✔ collect refuses dirty or failed baseline (176.20283ms)
+✔ actual runner executes impacted first, then all remaining on pass; fails fast on a real regression (1227.591362ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2714.026669
