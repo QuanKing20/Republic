@@ -541,6 +541,15 @@
       "remote": "7e2e09aee054cdcaa3a47554cd40ce5bea59b3fb",
       "note": "TECH-QD adaptive discovery: fixed cell-key matching and budget allocation; 8 clean final runs; exploration 1.26x cells/min discovery+holdout, 1.56x/1.50x categories, 2x not reached; replay pass; tests 6/6",
       "dirty": []
+    },
+    {
+      "at": "2026-12-19T19:05:29.403Z",
+      "branch": "freebuff/career-filing-fix-1219",
+      "head": "a49224438ee1552fb5230958d88790b9daa6e804",
+      "owner": "fb2-career-fix-1219",
+      "remote": "c9f0750f32ed87bb5d0fe03708512374e6114f08",
+      "note": "CAREER-FIX-1219 repair + tests 11/11, 6 clean real-UI cases, 4 registrations, TX natural block, NE control, 10/10 save parity; no wins in panel, unit win transition; draft PR next",
+      "dirty": []
     }
   ]
 }
