@@ -1,0 +1,4 @@
+from pathlib import Path
+p=next(Path('exact').glob('*/Game/src/pack.js'));t=p.read_text();old='const h3 = p => (((src[p] << 8) ^ (src[p + 1] << 4) ^ src[p + 2]) & (PK_HASH - 1));';assert t.count(old)==1
+for label, repl, chain in [('hash3','const h3 = p => (Math.imul((src[p]<<16)|(src[p+1]<<8)|src[p+2],0x9e3779b1)>>>16);',12),('hash4','const h3 = p => (Math.imul((src[p]<<24)|(src[p+1]<<16)|(src[p+2]<<8)|(src[p+3]||0),0x9e3779b1)>>>16);',12),('hash4chain6','const h3 = p => (Math.imul((src[p]<<24)|(src[p+1]<<16)|(src[p+2]<<8)|(src[p+3]||0),0x9e3779b1)>>>16);',6),('hash4fast4','const h3 = p => (Math.imul((src[p]<<24)|(src[p+1]<<16)|(src[p+2]<<8)|(src[p+3]||0),0x9e3779b1)>>>16);',4),('hash3chain6','const h3 = p => (Math.imul((src[p]<<16)|(src[p+1]<<8)|src[p+2],0x9e3779b1)>>>16);',6)]:
+ Path(label+'.js').write_text(t.replace(old,repl).replace('PK_CHAIN = 12','PK_CHAIN = '+str(chain)))

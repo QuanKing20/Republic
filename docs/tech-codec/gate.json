@@ -1,0 +1,42 @@
+{
+  "gains": [
+    {
+      "state": "FL",
+      "pack": 0.21186440678300533,
+      "unpack": 0.4229074889495522,
+      "smaller": 0.02556311321056748,
+      "nq": -0.3659480376093176
+    },
+    {
+      "state": "CA",
+      "pack": 0.16470588235294115,
+      "unpack": 0.37844611527535055,
+      "smaller": 0.027156531019135177,
+      "nq": -0.28195308759408744
+    },
+    {
+      "state": "NY",
+      "pack": 0.15890183028074756,
+      "unpack": 0.30743801652276814,
+      "smaller": 0.02206400567363309,
+      "nq": -0.11131189012923026
+    },
+    {
+      "state": "NH",
+      "pack": 0.15599999999627467,
+      "unpack": 0.4288321168164807,
+      "smaller": 0.02124694066728461,
+      "nq": -0.25448785638332705
+    }
+  ],
+  "pack": 0.16180385631684435,
+  "unpack": 0.4006768021124514,
+  "smaller": 0.023813559442100285,
+  "performanceTarget": false,
+  "scope": "component medians, midpoint median of four; no end-to-end speed guarantee",
+  "negativeControls": 12,
+  "receiptHashes": {
+    "browser": "add40326b78d218a678f658f7ac72f1bf16fe87122388a0e87c5616eab8a8993",
+    "compat": "a2213b7f71964dadfe7d13685bbba48de736e7334597309177403c76658bac3b"
+  }
+}
