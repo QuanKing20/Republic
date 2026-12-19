@@ -1,0 +1,69 @@
+/* CH87 judicial workspaces: every rule is scoped to .c87 (present only when the opt-in is active). */
+.c87{display:block}
+.c87 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.c87-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--ln)}
+.c87-head h2{font-size:24px;line-height:1.15;margin-top:2px}
+.c87-head .subnav{margin:0}
+.c87-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;border:1px solid var(--ln);border-radius:8px;background:var(--pan);margin-bottom:8px}
+.c87-stat{padding:7px 12px;border-right:1px solid var(--ln);min-width:0}.c87-stat:last-child{border-right:0}
+.c87-stat small{display:block;font:600 10.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.c87-stat b{font:600 22px/1.15 var(--serif);color:var(--br2);font-variant-numeric:tabular-nums}
+.c87-stat span{display:block;font-size:11.5px;color:var(--mut)}
+.c87-note{margin:0 0 10px;font-size:12.5px}
+.c87-cols{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:12px;align-items:start}
+.c87 .c{margin:0 0 10px;padding:10px 14px}
+.c87-main,.c87-side{min-width:0}
+.c87-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.c87 h3{font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 4px}
+.c87-h h3{margin:0}
+.c87-tb{font-size:13px}.c87-tb th,.c87-tb td{vertical-align:top;padding:6px 8px}
+.c87-tb tbody th{font:500 13px var(--sans);text-transform:none;letter-spacing:0;color:var(--tx);text-align:left;background:none;position:static}
+.c87-tb tbody th .lnk{font-size:13.5px}
+.c87-tb td.stat small{display:block}
+.c87-tb small{display:block;font-size:11.5px}
+.c87-tb td.num{font:600 16px var(--serif);white-space:nowrap}
+.c87-tb tr.bad td.num b{color:var(--no)}
+.c87-tb tr.open>th,.c87-tb tr.open>td{background:rgba(201,162,78,.08)}
+.c87 .lnk{background:none;border:0;padding:0;color:var(--br2);text-decoration:underline;cursor:pointer;font:inherit;font-weight:600;text-align:left}
+.c87 .lnk:focus-visible,.c87 button:focus-visible{outline:2px solid #e6c878;outline-offset:2px}
+.c87-pips{display:inline-flex;gap:3px;vertical-align:middle;margin-right:4px}
+.c87-pips i{width:12px;height:5px;border-radius:2px;background:#2d3a4c}.c87-pips i.dn{background:#6a5e46}.c87-pips i.on{background:var(--br2)}
+.c87-detail{padding:4px 2px 8px}.c87-prov{margin:0 0 6px;padding-left:18px}.c87-hist{margin:6px 0;padding-top:6px;border-top:1px solid var(--ln);font-size:12.5px}
+.c87-open td{padding:0 8px}
+.c87-bench{list-style:none;margin:0;padding:0}
+.c87-j{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;align-items:center;padding:2px 0;border-top:1px solid rgba(138,150,168,.18)}
+.c87-j:first-child{border-top:0}
+.c87-j small{font-size:11.5px;line-height:1.3}
+.c87-pf{flex:none;width:26px;height:26px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#1c2634}
+.c87-pf svg,.c87-pf img{width:26px;height:26px}
+.c87-j.vac{opacity:.9}.c87-j.vac .c87-pf{border:1px dashed var(--mut);color:var(--mut)}
+.c87-j[data-philosophy=lib] .c87-pf{box-shadow:0 0 0 2px #5d8fd4}.c87-j[data-philosophy=con] .c87-pf{box-shadow:0 0 0 2px #d0605a}.c87-j[data-philosophy=mid] .c87-pf{box-shadow:0 0 0 2px #8a96a8}
+.c87-align{margin:0 0 6px;font-size:12.5px}
+.c87 .nom-cand{display:flex;gap:10px;align-items:center;margin:6px 0}.c87 .nom-cand>div{flex:1;min-width:0}
+.c87-prec{margin:6px 0;display:flex;flex-wrap:wrap;gap:3px 8px;align-items:baseline}.c87-prec small{flex-basis:100%}.c87-prec .pill{display:inline-block;width:auto}.c87-route{margin:0 0 10px}
+.c87-brief{margin:0 0 10px;padding:8px 14px;border:1px solid var(--ln);border-left:3px solid var(--br);border-radius:8px;background:var(--pan)}
+.c87-brief p{margin:3px 0;max-width:100ch}
+.c87-cov{margin:0 0 8px;font-size:13px}
+.c87-ch{margin:10px 0 2px;font:600 13px var(--sans);color:var(--tx)}
+.c87-chart{margin:0}.c87-chart svg{width:100%;height:auto;max-height:190px;display:block}.c87-chart figcaption{font-size:12px}
+.c87-empty{padding:8px 0}
+.c87-stand{margin:0 0 10px}.c87-stand figcaption{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;margin-bottom:4px}
+.c87-track{position:relative;height:14px;background:#111b24;border-radius:7px;border:1px solid var(--ln)}
+.c87-track i{position:absolute;top:3px;width:3px;height:6px;margin-left:-1px;background:#6c7a8e;border-radius:1px}
+.c87-track i.me{top:-2px;height:16px;width:5px;background:var(--br2);box-shadow:0 0 0 1px #0d121a}
+.c87-solo{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin:4px 0}.c87-solo span{font:600 16px var(--serif)}
+.c87-drafts{list-style:none;margin:0;padding:0}
+.c87-drafts li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 0;border-top:1px solid rgba(138,150,168,.18)}
+.c87-drafts li:first-child{border-top:0}.c87-drafts li>span{display:flex;flex-direction:column;min-width:0}.c87-drafts small{font-size:11.5px;line-height:1.35}
+@media(max-width:1180px){.c87-cols{grid-template-columns:minmax(0,1fr)}.c87-strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:2200px){.c87-cols{grid-template-columns:minmax(0,1.7fr) minmax(380px,1fr)}.c87-head h2{font-size:28px}}
+.c87-just .c87-tb th,.c87-just .c87-tb td{padding:4px 8px;white-space:nowrap}
+.c87-just .c87-tb td:nth-child(3){white-space:normal;font-size:12.5px;color:var(--mut);line-height:1.3}
+.c87-just .c87-tb td.num{min-width:62px}
+.c87-just .c87-brief p.m{font-size:12.5px}
+.c87-just .c87-brief{padding:6px 14px}
+.c87-just .c87-brief p{line-height:1.4}
+.c87-tb tbody th small{text-transform:none;letter-spacing:0;font-weight:400;color:var(--mut)}
+.c87-chart svg{max-height:150px}
+.c87-j .lnk{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}.c87-j small{white-space:nowrap}
+@media(max-width:1399px){.c87-j{grid-template-columns:26px minmax(0,1fr);grid-template-rows:auto auto;padding:3px 0}.c87-j .c87-pf{grid-row:1/3}.c87-j .lnk{white-space:normal}.c87-j small{white-space:normal;line-height:1.25}}
