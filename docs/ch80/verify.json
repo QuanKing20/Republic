@@ -1,0 +1,785 @@
+{
+  "schema": "republic-ch80-verify/1",
+  "failures": [],
+  "launcher": {
+    "links": 31,
+    "ids": [
+      "default",
+      "ch58",
+      "people-a",
+      "people-b",
+      "people-c",
+      "people-a-cat2",
+      "elections-a",
+      "elections-b",
+      "elections-c",
+      "office-a",
+      "office-b",
+      "office-c",
+      "ch59-a",
+      "ch59-b",
+      "ch52",
+      "ch63-both",
+      "stories-a",
+      "stories-b",
+      "laws-a",
+      "laws-b",
+      "provisional-combined",
+      "chamber-a",
+      "chamber-b",
+      "history-a",
+      "history-b",
+      "provisional-full",
+      "portrait-ids",
+      "portrait-full",
+      "people-desk",
+      "people-desk-cat2",
+      "people-desk-chamber-b"
+    ]
+  },
+  "parity": {
+    "gSame": true,
+    "tabs": {
+      "Office": true,
+      "Legislature": true,
+      "People": true,
+      "Elections": true,
+      "Laws": true,
+      "News": true,
+      "Economy": true
+    },
+    "trace": {
+      "attr": false,
+      "nodes": 0,
+      "fn": "undefined"
+    }
+  },
+  "modes": {
+    "default": {
+      "errs": 0,
+      "failedRequests": 0,
+      "rows": 0
+    },
+    "pid75=1&ch80=1": {
+      "errs": 0,
+      "failedRequests": 0,
+      "rows": 98
+    },
+    "pid75=1&ch80=1&ch57cat=1": {
+      "errs": 0,
+      "failedRequests": 0,
+      "rows": 98
+    },
+    "pid75=1&ch80=1&ch70c=B&ch70h=A&ch67l=A&ch67s=B": {
+      "errs": 0,
+      "failedRequests": 0,
+      "rows": 98
+    }
+  },
+  "density": [],
+  "scenes": [
+    {
+      "scene": "before-default",
+      "size": "1280x720",
+      "density": {},
+      "page": false,
+      "offscreen": 0,
+      "errs": 0,
+      "failedRequests": 0
+    },
+    {
+      "scene": "before-default",
+      "size": "1440x900",
+      "density": {},
+      "page": false,
+      "offscreen": 0,
+      "errs": 0,
+      "failedRequests": 0
+    },
+    {
+      "scene": "before-default",
+      "size": "1920x1080",
+      "density": {
+        ".person-card": 7
+      },
+      "page": false,
+      "offscreen": 0,
+      "errs": 0,
+      "failedRequests": 0
+    },
+    {
+      "scene": "before-default",
+      "size": "2560x1600",
+      "density": {
+        ".person-card": 7
+      },
+      "page": false,
+      "offscreen": 0,
+      "errs": 0,
+      "failedRequests": 0
+    },
+    {
+      "scene": "before-ch57A",
+      "size": "1280x720",
+      "density": {
+        ".ch57-card": 2
+      },
+      "page": false,
+      "offscreen": 0,
+      "errs": 0,
+      "failedRequests": 0
+    },
+    {
+      "scene": "before-ch57A",
+      "size": "1440x900",
+      "density": {
+        ".ch57-card": 4
+      },
+      "page": false,
+      "offscreen": 0,
+      "errs": 0,
+      "failedRequests": 0
+    },
+    {
+      "scene": "before-ch57A",
+      "size": "1920x1080",
+      "density": {
+        ".ch57-card": 12
+      },
+      "page": false,
+      "offscreen": 0,
+      "errs": 0,
+      "failedRequests": 0
+    },
+    {
+      "scene": "before-ch57A",
+      "size": "2560x1600",
+      "density": {
+        ".ch57-card": 15
+      },
+      "page": false,
+      "offscreen": 0,
+      "errs": 0,
+      "failedRequests": 0
+    },
+    {
+      "scene": "before-ch57B",
+      "size": "1280x720",
+      "density": {
+        ".ch57-mrow": 2
+      },
+      "page": false,
+      "offscreen": 0,
+      "errs": 0,
+      "failedRequests": 0
+    },
+    {
+      "scene": "before-ch57B",
+      "size": "1440x900",
+      "density": {
+        ".ch57-mrow": 4
+      },
+      "page": false,
+      "offscreen": 0,
+      "errs": 0,
+      "failedRequests": 0
+    },
+    {
+      "scene": "before-ch57B",
+      "size": "1920x1080",
+      "density": {
+        ".ch57-mrow": 6
+      },
+      "page": false,
+      "offscreen": 0,
+      "errs": 0,
+      "failedRequests": 0
+    },
+    {
+      "scene": "before-ch57B",
+      "size": "2560x1600",
+      "density": {
+        ".ch57-mrow": 8
+      },
+      "page": false,
+      "offscreen": 0,
+      "errs": 0,
+      "failedRequests": 0
+    },
+    {
+      "scene": "before-ch57C",
+      "size": "1280x720",
+      "density": {
+        ".ch57-tr": 3
+      },
+      "page": false,
+      "offscreen": 0,
+      "errs": 0,
+      "failedRequests": 0
+    },
+    {
+      "scene": "before-ch57C",
+      "size": "1440x900",
+      "density": {
+        ".ch57-tr": 5
+      },
+      "page": false,
+      "offscreen": 0,
+      "errs": 0,
+      "failedRequests": 0
+    },
+    {
+      "scene": "before-ch57C",
+      "size": "1920x1080",
+      "density": {
+        ".ch57-tr": 8
+      },
+      "page": false,
+      "offscreen": 0,
+      "errs": 0,
+      "failedRequests": 0
+    },
+    {
+      "scene": "before-ch57C",
+      "size": "2560x1600",
+      "density": {
+        ".ch57-tr": 10
+      },
+      "page": false,
+      "offscreen": 0,
+      "errs": 0,
+      "failedRequests": 0
+    },
+    {
+      "scene": "before-compact",
+      "size": "1280x720",
+      "density": {},
+      "page": false,
+      "offscreen": 0,
+      "errs": 0,
+      "failedRequests": 0
+    },
+    {
+      "scene": "before-compact",
+      "size": "1440x900",
+      "density": {
+        ".person-card": 4
+      },
+      "page": false,
+      "offscreen": 0,
+      "errs": 0,
+      "failedRequests": 0
+    },
+    {
+      "scene": "before-compact",
+      "size": "1920x1080",
+      "density": {
+        ".person-card": 7
+      },
+      "page": false,
+      "offscreen": 0,
+      "errs": 0,
+      "failedRequests": 0
+    },
+    {
+      "scene": "before-compact",
+      "size": "2560x1600",
+      "density": {
+        ".person-card": 14
+      },
+      "page": false,
+      "offscreen": 0,
+      "errs": 0,
+      "failedRequests": 0
+    },
+    {
+      "scene": "after-desk",
+      "size": "1280x720",
+      "density": {
+        ".r80-row": 5
+      },
+      "page": false,
+      "offscreen": 0,
+      "errs": 0,
+      "failedRequests": 0,
+      "rows": 98,
+      "rowClipped": 0,
+      "rowHeight": 55
+    },
+    {
+      "scene": "after-desk",
+      "size": "1440x900",
+      "density": {
+        ".r80-row": 9
+      },
+      "page": false,
+      "offscreen": 0,
+      "errs": 0,
+      "failedRequests": 0,
+      "rows": 98,
+      "rowClipped": 0,
+      "rowHeight": 55
+    },
+    {
+      "scene": "after-desk",
+      "size": "1920x1080",
+      "density": {
+        ".r80-row": 12
+      },
+      "page": false,
+      "offscreen": 0,
+      "errs": 0,
+      "failedRequests": 0,
+      "rows": 98,
+      "rowClipped": 0,
+      "rowHeight": 55
+    },
+    {
+      "scene": "after-desk",
+      "size": "2560x1600",
+      "density": {
+        ".r80-row": 14
+      },
+      "page": false,
+      "offscreen": 0,
+      "errs": 0,
+      "failedRequests": 0,
+      "rows": 98,
+      "rowClipped": 0,
+      "rowHeight": 73
+    },
+    {
+      "scene": "after-desk-cat2",
+      "size": "1280x720",
+      "density": {
+        ".r80-row": 5
+      },
+      "page": false,
+      "offscreen": 0,
+      "errs": 0,
+      "failedRequests": 0,
+      "rows": 98,
+      "rowClipped": 0,
+      "rowHeight": 55
+    },
+    {
+      "scene": "after-desk-cat2",
+      "size": "1440x900",
+      "density": {
+        ".r80-row": 8
+      },
+      "page": false,
+      "offscreen": 0,
+      "errs": 0,
+      "failedRequests": 0,
+      "rows": 98,
+      "rowClipped": 0,
+      "rowHeight": 55
+    },
+    {
+      "scene": "after-desk-cat2",
+      "size": "1920x1080",
+      "density": {
+        ".r80-row": 12
+      },
+      "page": false,
+      "offscreen": 0,
+      "errs": 0,
+      "failedRequests": 0,
+      "rows": 98,
+      "rowClipped": 0,
+      "rowHeight": 55
+    },
+    {
+      "scene": "after-desk-cat2",
+      "size": "2560x1600",
+      "density": {
+        ".r80-row": 14
+      },
+      "page": false,
+      "offscreen": 0,
+      "errs": 0,
+      "failedRequests": 0,
+      "rows": 98,
+      "rowClipped": 0,
+      "rowHeight": 73
+    },
+    {
+      "scene": "after-desk-chamberB",
+      "size": "1280x720",
+      "density": {
+        ".r80-row": 5
+      },
+      "page": false,
+      "offscreen": 0,
+      "errs": 0,
+      "failedRequests": 0,
+      "rows": 98,
+      "rowClipped": 0,
+      "rowHeight": 55
+    },
+    {
+      "scene": "after-desk-chamberB",
+      "size": "1440x900",
+      "density": {
+        ".r80-row": 9
+      },
+      "page": false,
+      "offscreen": 0,
+      "errs": 0,
+      "failedRequests": 0,
+      "rows": 98,
+      "rowClipped": 0,
+      "rowHeight": 55
+    },
+    {
+      "scene": "after-desk-chamberB",
+      "size": "1920x1080",
+      "density": {
+        ".r80-row": 12
+      },
+      "page": false,
+      "offscreen": 0,
+      "errs": 0,
+      "failedRequests": 0,
+      "rows": 98,
+      "rowClipped": 0,
+      "rowHeight": 55
+    },
+    {
+      "scene": "after-desk-chamberB",
+      "size": "2560x1600",
+      "density": {
+        ".r80-row": 14
+      },
+      "page": false,
+      "offscreen": 0,
+      "errs": 0,
+      "failedRequests": 0,
+      "rows": 98,
+      "rowClipped": 0,
+      "rowHeight": 73
+    }
+  ],
+  "interaction": {
+    "click": {
+      "name": "Harold Voss",
+      "pro": 45,
+      "glanceMatches": true,
+      "inert": false,
+      "gStable": true
+    },
+    "keyboard": {
+      "focused": "45",
+      "pro": 45,
+      "sameAsClick": true,
+      "name": "Harold Voss",
+      "focusKept": true,
+      "btns": 2
+    },
+    "actionParity": {
+      "desk": [
+        "×",
+        "View"
+      ],
+      "same": true,
+      "production": [
+        "×",
+        "View"
+      ],
+      "equal": true
+    },
+    "histRecord": {
+      "s": {
+        "shown": 0,
+        "all": 98,
+        "grp": {
+          "k": "all",
+          "id": null
+        },
+        "hist": "rec",
+        "sort": "role"
+      },
+      "rows": 0,
+      "empty": "norecord",
+      "status": "0 of 98 colleagues match · State House"
+    },
+    "histRival": {
+      "s": {
+        "shown": 0,
+        "all": 98,
+        "grp": {
+          "k": "all",
+          "id": null
+        },
+        "hist": "rival",
+        "sort": "role"
+      },
+      "rows": 0,
+      "empty": "rival",
+      "status": "0 of 98 colleagues match · State House"
+    },
+    "histNone": {
+      "s": {
+        "shown": 98,
+        "all": 98,
+        "grp": {
+          "k": "all",
+          "id": null
+        },
+        "hist": "none",
+        "sort": "role"
+      },
+      "rows": 98,
+      "empty": null,
+      "status": "98 of 98 colleagues match · State House"
+    },
+    "search": {
+      "s": {
+        "shown": 0,
+        "all": 98,
+        "grp": {
+          "k": "all",
+          "id": null
+        },
+        "hist": "all",
+        "sort": "role"
+      },
+      "rows": 0,
+      "empty": "filters",
+      "status": "0 of 98 colleagues match · State House"
+    },
+    "cleared": {
+      "s": {
+        "shown": 98,
+        "all": 98,
+        "grp": {
+          "k": "all",
+          "id": null
+        },
+        "hist": "all",
+        "sort": "role"
+      },
+      "rows": 98,
+      "empty": null,
+      "status": "98 of 98 colleagues · State House"
+    },
+    "committee": {
+      "expect": 33,
+      "s": {
+        "shown": 33,
+        "all": 98,
+        "grp": {
+          "k": "cm",
+          "id": "fin"
+        },
+        "hist": "all",
+        "sort": "role"
+      },
+      "rows": 33,
+      "empty": null,
+      "status": "33 of 98 colleagues match · State House"
+    },
+    "committeeOff": {
+      "s": {
+        "shown": 98,
+        "all": 98,
+        "grp": {
+          "k": "all",
+          "id": null
+        },
+        "hist": "all",
+        "sort": "role"
+      },
+      "rows": 98,
+      "empty": null,
+      "status": "98 of 98 colleagues · State House"
+    },
+    "leaders": {
+      "s": {
+        "shown": 7,
+        "all": 98,
+        "grp": {
+          "k": "lead",
+          "id": null
+        },
+        "hist": "all",
+        "sort": "role"
+      },
+      "rows": 7,
+      "empty": null,
+      "status": "7 of 98 colleagues match · State House"
+    },
+    "wing": {
+      "s": {
+        "shown": 26,
+        "all": 98,
+        "grp": {
+          "k": "fac",
+          "id": "mnr"
+        },
+        "hist": "all",
+        "sort": "role"
+      },
+      "rows": 26,
+      "empty": null,
+      "status": "26 of 98 colleagues match · State House"
+    },
+    "sortCool": {
+      "s": {
+        "shown": 98,
+        "all": 98,
+        "grp": {
+          "k": "all",
+          "id": null
+        },
+        "hist": "all",
+        "sort": "cool"
+      },
+      "rows": 98,
+      "empty": null,
+      "status": "98 of 98 colleagues · State House"
+    },
+    "sortName": [
+      "Ada Abbott",
+      "Ada Thatcher",
+      "Ada Yamada",
+      "Alex Bennett",
+      "Alex Cole"
+    ],
+    "party": {
+      "s": {
+        "shown": 31,
+        "all": 98,
+        "grp": {
+          "k": "all",
+          "id": null
+        },
+        "hist": "all",
+        "sort": "name"
+      },
+      "rows": 31,
+      "empty": null,
+      "status": "31 of 98 colleagues match · State House"
+    },
+    "relationship": [
+      {
+        "trust": "friendly",
+        "text": "Friendly +40 · 1 on record"
+      },
+      {
+        "trust": "rival",
+        "text": "Rival -35 · 1 on record"
+      }
+    ],
+    "histRecordAfter": {
+      "s": {
+        "shown": 2,
+        "all": 98,
+        "grp": {
+          "k": "all",
+          "id": null
+        },
+        "hist": "rec",
+        "sort": "role"
+      },
+      "rows": 2,
+      "empty": null,
+      "status": "2 of 98 colleagues match · State House"
+    },
+    "rivalAfter": {
+      "s": {
+        "shown": 1,
+        "all": 98,
+        "grp": {
+          "k": "all",
+          "id": null
+        },
+        "hist": "rival",
+        "sort": "role"
+      },
+      "rows": 1,
+      "empty": null,
+      "status": "1 of 98 colleagues match · State House"
+    }
+  },
+  "keyboard": {
+    "focused": "45",
+    "pro": 45,
+    "sameAsClick": true,
+    "name": "Harold Voss",
+    "focusKept": true,
+    "btns": 2
+  },
+  "saveLoad": {
+    "people": 792,
+    "ok": true,
+    "same": true,
+    "err": null,
+    "rowsAfter": 98
+  },
+  "starts": {
+    "sparse": {
+      "rows": 98,
+      "empty": null,
+      "status": "98 of 98 colleagues · State House",
+      "caucuses": 0,
+      "rail": true,
+      "errs": 0,
+      "density": {
+        ".r80-row": 9
+      }
+    },
+    "full": {
+      "rows": 98,
+      "empty": null,
+      "status": "98 of 98 colleagues · State House",
+      "caucuses": 1,
+      "rail": true,
+      "errs": 0,
+      "density": {
+        ".r80-row": 9
+      }
+    },
+    "citizen": {
+      "rows": 99,
+      "empty": null,
+      "status": "99 of 99 colleagues · State House",
+      "caucuses": 0,
+      "rail": true,
+      "errs": 0,
+      "density": {
+        ".r80-row": 9
+      }
+    }
+  },
+  "coexist": {
+    "ch57A_off_parity": true,
+    "ch57A_with_ch80": {
+      "yield": "ch57",
+      "desk": 0,
+      "ch57": 1
+    },
+    "ch57B_off_parity": true,
+    "ch57B_with_ch80": {
+      "yield": "ch57",
+      "desk": 0,
+      "ch57": 1
+    },
+    "catalog2": {
+      "catV": 2,
+      "stats": {
+        "roster": 747,
+        "painted": 111,
+        "gaps": 636,
+        "distinct": 111,
+        "sharedPeople": 0,
+        "sharedGroups": 0,
+        "library": 112,
+        "migrated": 0
+      },
+      "drawn": 12,
+      "painted": 88
+    }
+  }
+}
