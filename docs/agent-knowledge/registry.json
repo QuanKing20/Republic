@@ -591,6 +591,47 @@
           "sha256": "b81418035deef8bbd5c0df5afd688a074d3f147ac3bf6577b884d744e20ed632"
         }
       ]
+    },
+    {
+      "id": "IMMUTABLE-RUNTIME-PROFILE",
+      "status": "local-qualified",
+      "tags": [
+        "runtime",
+        "development",
+        "qa",
+        "integration",
+        "save",
+        "renderer"
+      ],
+      "scope": [
+        "tools/runtime-profile",
+        "tests/tech-runtime-profile.test.js"
+      ],
+      "lesson": "#417 direct changes invalidated immutable CH18 and executive source/evidence gates despite correct gameplay. Restore exact root bytes and serve pinned alternative source under separate fixed local origin from committed snapshot: 9 historical CH18 + 5 executive pins pass locally; 28 actual route screenshot/DOM pairs, 32 state samples, 2 exact Continue and rollback, 74 exact code + all 100 requested art blobs verified. Quiet idle status retained only for menus/pending/errors. Use npm run game:tech for root repository profile; independent hosted/Windows acceptance still required.",
+      "avoid": "Do not rewrite old source-integrity or evidence pins, or infer production merge from package or local fixture evidence. Snapshot is a separate opt-in launcher and does not modify checkout or old archive; default raw arithmetic.",
+      "next": "Run full hosted successor and independent Windows real profile. Future runtime optimizations should be packaged as auditable overlay profiles or explicitly refreshed qualified successor evidence; no production switch before gates.",
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "docs/tech-profile/historical-pins.json",
+          "sha256": "2f41c6e3ca2181e225348cf1ba8674a4a72f7f38aa43404923324f11129eb18a"
+        },
+        {
+          "kind": "file",
+          "path": "docs/tech-profile/play.json",
+          "sha256": "a574097a3e615f9e17eedaf79567335039ba7c00d67587f8118f97aa4bea969c"
+        },
+        {
+          "kind": "file",
+          "path": "docs/tech-profile/assets-exact.json",
+          "sha256": "9eac16a857ac6dfdfc6d432270fa47d34ef92a73d3343c41d8511e373d08068c"
+        },
+        {
+          "kind": "file",
+          "path": "docs/tech-profile/profile-tests.log",
+          "sha256": "5bbd0bb0db9161ab23043085e5924e2ef504de082efad10cd45418068f1b810c"
+        }
+      ]
     }
   ]
 }

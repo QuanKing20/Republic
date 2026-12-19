@@ -1,0 +1,16 @@
+✔ worker defaults only on explicit hosted IndexedDB; rollback and file mode stay synchronous (6.349465ms)
+✔ ordered immutable snapshots, three-request bound, quarter rejects before mutation (1.990614ms)
+✔ fresh import saves once, preserves legacy/orphan slots, refuses occupied or unknown archive (0.953896ms)
+✔ IDB conflict refresh does not acknowledge or retry and failed imported career stays live (0.853276ms)
+✔ replacement confirmation never falls back to an occupied slot, including an orphan legacy label (1.984676ms)
+✔ actual source numeric modes preserve SameValue against original raw, including special numbers (3123.491334ms)
+✔ disabled renderer writes original markup directly, does not allocate retained bar snapshots (1.288702ms)
+✔ headless simulation harness with a location stub has no new URL API dependency (1.926199ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3242.8671
