@@ -20,7 +20,8 @@
     "sourceRepair": "48788c88ccba63b929caebf6656072589c2f5896",
     "checkpoint": "6621de17f3114244534e206c78368585f41cd0ee",
     "govEvidence": "24c1c593fd1cb38302fb097744733c865395743d",
-    "shellFix": "2eba89c983d6e0beeab75dbaef4060a38e269648",
+    "shellFix": "a3b8fbdf4f3060c45e01172b722f7aefe05864c4",
+    "supersededShellAttempt": "2eba89c983d6e0beeab75dbaef4060a38e269648",
     "nomineeEvidence": "79f996dc86afd3123c7f91de4b72b0a1eb80fcc5"
   },
   "hostedFailuresReproduced": {
@@ -88,10 +89,25 @@
     }
   },
   "shellFix": {
-    "commit": "2eba89c983d6e0beeab75dbaef4060a38e269648",
-    "file": "src/lg-paper.css",
-    "scope": "max-width 760px and max-height 500px; Ledger ribbon padding-block 2px, command bar padding-block 1px",
-    "local720x450": { "ribbonPx": 94.984375, "barPx": 43, "contentPx": 312.015625, "requiredPx": 270, "targetedTest": "logs/shell-zoom-local.log" }
+    "commit": "a3b8fbdf4f3060c45e01172b722f7aefe05864c4",
+    "file": "src/lg-floor.css",
+    "pinnedFileRestored": "src/lg-paper.css (hash-pinned by V7/V8 source integrity; superseded edit 2eba89c9 rejected by hosted run 50498853056 shards 3/4 jobs 155817465018/155817465156)",
+    "scope": "max-width 760px and max-height 500px; Ledger ribbon padding-block 2px !important, command bar padding-block 1px !important; !important overrides later-loaded pinned lg-paper.css without editing it",
+    "local720x450": { "ribbonPx": 94.984375, "barPx": 43, "contentPx": 312.015625, "requiredPx": 270, "targetedTest": "logs/shell-zoom-override.log", "pinnedAndUnitTests": "logs/pins-final.log (24/24 pass)" }
+  },
+  "hostedCareerOn8ba6d61d": {
+    "workflowRunId": 50498853084,
+    "headSha": "8ba6d61d7b0e20d97ca915e1baef142dc5306e30",
+    "conclusion": "success",
+    "jobs": { "real-interface": { "jobId": 155817465111, "conclusion": "success" }, "visual-atlas": { "jobId": 155817464805, "conclusion": "success" } },
+    "note": "includes shell-1216 zoom step; supersedes career workflow failure on 6621de17"
+  },
+  "pinnedIntegrityFailureOnSupersededEdit": {
+    "workflowRunId": 50498853056,
+    "headSha": "8ba6d61d7b0e20d97ca915e1baef142dc5306e30",
+    "shard3Job": 155817465018,
+    "shard4Job": 155817465156,
+    "error": "src/lg-paper.css canonical LF SHA-256 / Git blob mismatch; fixed by a3b8fbdf restoring pinned blob and using non-pinned lg-floor.css"
   },
   "hostedRegression": {
     "workflowRunId": 50496865111,
@@ -147,7 +163,7 @@
     }
   },
   "incompleteGates": [
-    "Final hosted run on the final docs/evidence head is linked in PR #361 and the final #63/#65 receipt; hosted regression 50496865111 is green on code head 6621de17 and hosted career game cases passed there.",
+    "Final hosted run on the final docs/evidence head is linked in PR #361 and the final #63/#65 receipt; hosted regression 50496865111 is green on code head 6621de17, hosted career-interface 50498853084 is green on 8ba6d61d, and a3b8fbdf restores the pinned file and awaits final hosted regression.",
     "CH69 3/5 holdout is now 2/5 under the 4-draw deterministic stream; the unchanged >=2 threshold passes and exact Node22/26 Q64 parity holds.",
     "Full local four-shard rerun was not used as final evidence; hosted four-shard Node 22 run is the full-suite gate.",
     "Other host transcendentals (Math.exp, Math.log) remain in gameplay.",

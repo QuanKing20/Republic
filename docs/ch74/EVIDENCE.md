@@ -26,9 +26,10 @@ Trace script ran the exact test scenario (`newGame("OH","D",601)`, 450 ticks, in
 
 ## 4. Shell-1216 zoom fix
 
-- `src/lg-paper.css` adds, inside the existing shell media block:
-  - `@media (max-width: 760px) and (max-height: 500px)` → `body[data-shell="a"] .shell .dossier-ribbon { padding-block: 2px; }` and `body[data-shell="a"] #bar.cmd { padding-block: 1px; }`.
-- Local 720x450 measurement after fix: ribbon 94.98px, bar 43px, work content 312.02px vs 270px required; targeted test passes (`logs/shell-zoom-local.log`). Original tests/thresholds untouched.
+- A first attempt edited `src/lg-paper.css` (`2eba89c9`). Hosted regression run `50498853056` on `8ba6d61d` failed only `tests/chamber-v7.test.js:8` (shard 3 job `155817465018`, 391 pass / 1 fail) and `tests/chamber-v8.test.js:10` (shard 4 job `155817465156`, 750 pass / 1 fail) with the pinned LF SHA-256 / Git-blob mismatch for `src/lg-paper.css`. That edit was superseded.
+- Commit `a3b8fbdf` restores `src/lg-paper.css` to its exact pinned blob and adds to non-pinned `src/lg-floor.css` (which loads before `lg-paper.css`) the same compact override with `!important`:
+  - `@media (max-width: 760px) and (max-height: 500px)` → `body[data-shell="a"] .shell .dossier-ribbon { padding-block: 2px !important; }` and `body[data-shell="a"] #bar.cmd { padding-block: 1px !important; }`.
+- Local 720x450 measurement after the override: content remains 312px vs 270px required; targeted 200% zoom tests 4/4 pass (`logs/shell-zoom-override.log`). Pinned-source and adjacent integrity tests 24/24 pass on `a3b8fbdf` (`logs/pins-final.log`). Hosted career-interface run `50498853084` on `8ba6d61d` succeeded including the zoom step. Original tests/thresholds untouched.
 
 ## 5. Regression and save evidence
 
@@ -49,6 +50,6 @@ Trace script ran the exact test scenario (`newGame("OH","D",601)`, 450 ticks, in
 
 ## Limits
 
-- Final hosted regression and career-interface result on the final docs/evidence commit will be recorded in PR #361 and the final #63/#65 receipt; the code head `6621de17` has green hosted regression `50496865111`, green hosted career cases in `50496865151`, and the shell CSS fix `2eba89c9` is verified locally and awaits the final hosted workflow run.
+- Final hosted regression and career-interface result on the final docs/evidence commit will be recorded in PR #361 and the final #63/#65 receipt; the code head `6621de17` has green hosted regression `50496865111`, hosted career cases passed in `50496865151`, hosted career-interface passed on `8ba6d61d` (`50498853084`), and `a3b8fbdf` restores the pinned file and awaits the final hosted workflow run.
 - Other host transcendentals (`Math.exp`, `Math.log`) remain in gameplay; this fix does not claim full browser-vs-Node determinism.
 - No production merge, release acceptance, security clearance or spending.
