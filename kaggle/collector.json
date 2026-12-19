@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "kind": "republic-kaggle-collector",
-  "observedAt": "2026-12-19T14:39:21.340067+00:00",
+  "observedAt": "2026-12-19T14:49:21.366234+00:00",
   "source": "local",
   "jobs": {
     "office-art-v1": {
@@ -19,16 +19,9 @@
   },
   "quota": {},
   "discovery": {
-    "kernels": "available",
-    "tasks": "available"
+    "kernels": "unavailable",
+    "tasks": "unavailable"
   },
-  "discoveredKernels": {
-    "republic-office-art-pilot": {
-      "status": "unavailable"
-    },
-    "republic-sdxl-pilot": {
-      "status": "unavailable"
-    }
-  },
+  "discoveredKernels": {},
   "discoveredTasks": {}
 }
