@@ -109,18 +109,46 @@ function shellDecH(ni){if(!(+ST.shell))return"";const w=ni?ni+(ni==1?" decision 
 function railOpenNow(){return ST.rail===1||(ST.rail!==0&&innerWidth>=1700)}
 function shellPinH(){if(+ST.shell!==2)return"";const o=railOpenNow();return`<button class="nv rail-pin" aria-pressed="${o}" aria-label="${o?"Collapse the menu to icons":"Keep the menu open with names"}" data-t="${o?"Collapse the menu to icons":"Keep the menu open with names"}" onclick="stSet('rail',railOpenNow()?0:1)">${ic("pin",19)}<span>${o?"Collapse menu":"Keep menu open"}</span></button>`}
 function render(){const s=snap();render0();restore(s);hdrPad()}
+// Fallback on unexpected shell structure, menu/transition or disabled flag.
+const TF_UI_ON=typeof location!=="undefined"&&typeof URLSearchParams==="function"&&new URLSearchParams(location.search).get("tfui")==="1";
+let TF_UI_PREV=null,TF_UI_BAR=null;
+const TF_UI_STATS={full:0,patch:0,railKept:0,headerKept:0,barKept:0};
+function tfShellReset(){TF_UI_PREV=TF_UI_BAR=null}
+function tfShell(a,rail,head,view,overlay){
+ const prefix='<a class="skip-link" href="#main-content" onclick="return skipToMain()">Skip to main content</a><div class="shell">';
+ const full=()=>{a.innerHTML=prefix+rail+'\n <div class="main">'+head+'\n '+view+'</div></div>'+overlay;TF_UI_STATS.full++};
+ if(!TF_UI_ON){full();return}
+ const shell=a.querySelector(":scope > .shell"),oldRail=shell?.querySelector(":scope > aside.rail"),main=shell?.querySelector(":scope > .main"),oldHead=main?.querySelector(":scope > header.top"),oldView=main?.querySelector(":scope > main.view");
+ // Reuse only original connected elements, with exact structural counts. Never reuse the interactive view or modal.
+ if(!TF_UI_PREV||TF_UI_PREV.shell!==shell||!oldRail||!oldHead||!oldView||shell.children.length!==2||main.children.length!==2){full()}
+ else{
+   if(TF_UI_PREV.rail===rail&&TF_UI_PREV.railNode===oldRail&&TF_UI_PREV.railSnapshot===oldRail.outerHTML)TF_UI_STATS.railKept++;else oldRail.outerHTML=rail;
+   if(TF_UI_PREV.head===head&&TF_UI_PREV.headNode===oldHead&&TF_UI_PREV.headSnapshot===oldHead.outerHTML)TF_UI_STATS.headerKept++;else oldHead.outerHTML=head;
+   oldView.outerHTML=view;
+   while(shell.nextSibling)shell.nextSibling.remove();
+   if(overlay)shell.insertAdjacentHTML("afterend",overlay);
+   TF_UI_STATS.patch++;
+ }
+ const next=a.querySelector(":scope > .shell");
+ TF_UI_PREV={shell:next,rail,head,railNode:next?.querySelector(":scope > aside.rail"),headNode:next?.querySelector(":scope > .main > header.top")};
+ // Snapshot after the synchronous theme/accessibility decorators have run. Unknown DOM edits force replacement.
+ const mark=TF_UI_PREV,capture=()=>{if(TF_UI_PREV===mark){mark.railSnapshot=mark.railNode?.outerHTML;mark.headSnapshot=mark.headNode?.outerHTML}};queueMicrotask(capture);requestAnimationFrame(()=>requestAnimationFrame(capture));
+}
+function tfBar(b,html){
+ if(!TF_UI_ON){b.innerHTML=html;return}
+ if(TF_UI_BAR?.el===b&&TF_UI_BAR.html===html&&b.firstElementChild===TF_UI_BAR.first&&b.innerHTML===TF_UI_BAR.snapshot){TF_UI_STATS.barKept++;return}
+ b.innerHTML=html;TF_UI_BAR={el:b,html,first:b.firstElementChild};const mark=TF_UI_BAR,capture=()=>{if(TF_UI_BAR===mark)mark.snapshot=b.innerHTML};queueMicrotask(capture);requestAnimationFrame(()=>requestAnimationFrame(capture));
+}
 function render0(){const a=$("app"),b=$("bar");
- if(typeof SB!=="undefined"&&SB.enabled&&SB.busy){a.innerHTML=saveBrowserBusyH();b.style.display="none";LT=null;return}
- if(!G||MN.on){a.innerHTML=menuScreen()+(typeof SB!=="undefined"&&SB.enabled?saveBrowserStatusH():"");msg="";b.style.display="none";LT=null;return}
+ if(typeof SB!=="undefined"&&SB.enabled&&SB.busy){tfShellReset();a.innerHTML=saveBrowserBusyH();b.style.display="none";LT=null;return}
+ if(!G||MN.on){tfShellReset();a.innerHTML=menuScreen()+(typeof SB!=="undefined"&&SB.enabled?saveBrowserStatusH():"");msg="";b.style.display="none";LT=null;return}
  const ni=officeWork().total,ap=pwJob()?appr():0,nxt=calendar()[0];b.style.display="flex";if(!TABS.some(t=>t[0]==tab))tab="Office";
  const nv_=(t,f)=>typeof nvPick==="function"?nvPick(t,f):f,V={Office:vOf,Stories:vSt,State:nv_("State",vO),Economy:nv_("Economy",vEc),Justice:nv_("Justice",vJust),Energy:nv_("Energy",vEnergy),Legislature:vL,People:vP,Draft:vD,Laws:vLaws,Elections:vE,News:vN,Executive:vX,Courts:vCt,History:nv_("History",vHist)};
- a.innerHTML=`<a class="skip-link" href="#main-content" onclick="return skipToMain()">Skip to main content</a><div class="shell"><aside class="rail"><div class="brand">${sealSvg()}<div><h1>Republic</h1><small>Political sandbox</small></div></div><nav>${TABS.map(t=>`${NAVG[t[0]]?`<div class="ng">${NAVG[t[0]]}</div>`:""}<button class="nv ${t[0]==tab?"on":""}" data-key="${TABS.indexOf(t)<10?"1234567890"[TABS.indexOf(t)]:""}" onclick="tab='${t[0]}';PRO=null;render()" title="${t[2]}" aria-label="${t[2]}" ${t[0]=="Office"&&ni?`aria-description="${ni} open items"`:""} ${t[0]==tab?'aria-current="page"':""}>${ic(t[1],19)}<span>${t[2]}</span>${t[0]=="Office"&&ni?`<span class="nb" aria-hidden="true">${ni}</span>`:""}</button>`).join("")}</nav><div class="foot">${shellPinH()}<button class="nv" aria-label="How to play" onclick="openGuide('welcome',0)" title="Republic Handbook: the full guide (the H key opens help for the current screen)">${ic("help",19)}<span>How to Play</span></button><button class="nv" onclick="MNU=1;PRO=null;HLP=0;render()" aria-label="Save and load" title="Save and load">${ic("save",19)}<span>Save and Load</span></button><button class="nv" onclick="mnGo('set')" aria-label="Settings" title="Settings">${ic("gear",19)}<span>Settings</span></button><button class="nv" onclick="mnGo('main')" aria-label="Main menu" title="Main menu">${ic("home",19)}<span>Main Menu</span></button></div></aside>
- <div class="main">${dossierRibbonH(ap)}
- <main class="view${tab!=LT?" fx":""}" id="main-content" tabindex="-1" data-screen="${tab}">${typeof SB!=="undefined"&&SB.enabled?saveBrowserStatusH():""}${SVFAIL?`<div class="c" role="alert" style="border-color:var(--warn)"><b>Autosave unsuccessful</b><p>${esc(SVFAIL)} Your previously stored save may be older than your current career.</p><button class="s" onclick="exportSave()">Export current career</button> <button class="s" onclick="sv('A')">Retry autosave</button></div>`:""}${tab==="Legislature"&&typeof legView==="function"?legView(ni):banner(ni)+V[tab]()}</main></div></div>${drawerH()}${(()=>nightH()||momentH())()}<div class="toasts">${msg&&ST.toast?`<div class="toast">${esc(msg).slice(0,420)}</div>`:""}</div>`;msg="";LT=tab;LD=dKey();
+ const tfRail=`<aside class="rail"><div class="brand">${sealSvg()}<div><h1>Republic</h1><small>Political sandbox</small></div></div><nav>${TABS.map(t=>`${NAVG[t[0]]?`<div class="ng">${NAVG[t[0]]}</div>`:""}<button class="nv ${t[0]==tab?"on":""}" data-key="${TABS.indexOf(t)<10?"1234567890"[TABS.indexOf(t)]:""}" onclick="tab='${t[0]}';PRO=null;render()" title="${t[2]}" aria-label="${t[2]}" ${t[0]=="Office"&&ni?`aria-description="${ni} open items"`:""} ${t[0]==tab?'aria-current="page"':""}>${ic(t[1],19)}<span>${t[2]}</span>${t[0]=="Office"&&ni?`<span class="nb" aria-hidden="true">${ni}</span>`:""}</button>`).join("")}</nav><div class="foot">${shellPinH()}<button class="nv" aria-label="How to play" onclick="openGuide('welcome',0)" title="Republic Handbook: the full guide (the H key opens help for the current screen)">${ic("help",19)}<span>How to Play</span></button><button class="nv" onclick="MNU=1;PRO=null;HLP=0;render()" aria-label="Save and load" title="Save and load">${ic("save",19)}<span>Save and Load</span></button><button class="nv" onclick="mnGo('set')" aria-label="Settings" title="Settings">${ic("gear",19)}<span>Settings</span></button><button class="nv" onclick="mnGo('main')" aria-label="Main menu" title="Main menu">${ic("home",19)}<span>Main Menu</span></button></div></aside>`,tfHead=dossierRibbonH(ap),tfView=`<main class="view${tab!=LT?" fx":""}" id="main-content" tabindex="-1" data-screen="${tab}">${typeof SB!=="undefined"&&SB.enabled?saveBrowserStatusH():""}${SVFAIL?`<div class="c" role="alert" style="border-color:var(--warn)"><b>Autosave unsuccessful</b><p>${esc(SVFAIL)} Your previously stored save may be older than your current career.</p><button class="s" onclick="exportSave()">Export current career</button> <button class="s" onclick="sv('A')">Retry autosave</button></div>`:""}${tab==="Legislature"&&typeof legView==="function"?legView(ni):banner(ni)+V[tab]()}</main>`,tfOverlay=`${drawerH()}${(()=>nightH()||momentH())()}<div class="toasts">${msg&&ST.toast?`<div class="toast">${esc(msg).slice(0,420)}</div>`:""}</div>`;tfShell(a,tfRail,tfHead,tfView,tfOverlay);msg="";LT=tab;LD=dKey();
  // The bar has room for one short line: the quarter already carries the year, so the date is not repeated in the
  // visible label (it was ellipsized under the primary key at 200 % zoom) and the full wording stays on the tooltip.
  const nxtT=nxt?String(nxt.t).split(",")[0]:null, nxtFull=nxt?`Next: ${nxt.t} · ${nxt.lab}`:"Nothing scheduled";
- shellAttrs(ni);b.className="cmd";b.innerHTML=`<span class="when">${dt()}</span>${shellDecH(ni)}<span class="nx" data-t="${esc(nxtFull)}" title="${esc(nxtFull)}">${nxt?`Next: ${esc(nxtT)} · ${esc(nxt.lab)}`:"Nothing scheduled"}</span><button onclick="nq(1)" class="big">${ic("clock",16)} Advance a quarter</button><button class="s" onclick="nq(4)"${+ST.shell==2?` aria-label="Advance a year" data-t="Advance a year (Y)"`:""}>${+ST.shell==2?"+1 year":"Advance a year"}</button>`}
+ shellAttrs(ni);b.className="cmd";tfBar(b,`<span class="when">${dt()}</span>${shellDecH(ni)}<span class="nx" data-t="${esc(nxtFull)}" title="${esc(nxtFull)}">${nxt?`Next: ${esc(nxtT)} · ${esc(nxt.lab)}`:"Nothing scheduled"}</span><button onclick="nq(1)" class="big">${ic("clock",16)} Advance a quarter</button><button class="s" onclick="nq(4)"${+ST.shell==2?` aria-label="Advance a year" data-t="Advance a year (Y)"`:""}>${+ST.shell==2?"+1 year":"Advance a year"}</button>`)}
 /* Settings row for the shell choice: wraps setH() (defined later in menu.js) at first use, so menu.js stays untouched. */
 let shellRowDone=0;
 (function () {

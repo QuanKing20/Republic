@@ -492,6 +492,105 @@
           "head": "bf3d2fd503f7f3c29982023fd9bbf250e70844dc"
         }
       ]
+    },
+    {
+      "id": "DEFAULT-UI-ATLAS",
+      "status": "local-qualified",
+      "tags": [
+        "performance",
+        "renderer",
+        "qa"
+      ],
+      "scope": [
+        "Game/src/ui.js",
+        "src/ui.js",
+        "tools/qa/tech-default"
+      ],
+      "lesson": "96 paired real route screenshots across two natural careers and three desktop viewports exactly match full state/DOM/pixels; navigation median 46\u219240ms, p95 unchanged. Renderer default only in isolated qualification ZIP.",
+      "avoid": "Do not infer production source renderer qualification from package-only atlas; no mobile or actual Windows evidence.",
+      "next": "Independent actual repository and Windows visual/keyboard validation before changing production flag.",
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "docs/tech-default/atlas.json",
+          "sha256": "f455d3aa31c832e266b19c4ecfd53618c66c8c67ed4b4a120255d702e1b7d898"
+        },
+        {
+          "kind": "file",
+          "path": "docs/tech-default/default-smoke.json",
+          "sha256": "b81418035deef8bbd5c0df5afd688a074d3f147ac3bf6577b884d744e20ed632"
+        },
+        {
+          "kind": "file",
+          "path": "docs/tech-default/gate.json",
+          "sha256": "e590462722b560f6060b940018d6523805af0db401fdf4ae1eae6c6214ce0df8"
+        }
+      ]
+    },
+    {
+      "id": "DEFAULT-POWER-HOLD",
+      "status": "local-qualified",
+      "tags": [
+        "performance",
+        "determinism",
+        "simulation"
+      ],
+      "scope": [
+        "Game/src/util.js",
+        "src/util.js"
+      ],
+      "lesson": "Hybrid exact DD scalar + partitioned bounded cache: 92,392 SameValue vector checks, 96 four-way exact quarter state samples, but all arithmetic modes fail predeclared career-wide speed thresholds. Original arithmetic remains default.",
+      "avoid": "Do not cherry-pick winning states or microbenchmarks as a production speed claim.",
+      "next": "Profile Ohio early-career bottleneck; retain bit-exact mode opt-in, rerun balanced benchmarks before promotion.",
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "docs/tech-default/perf.json",
+          "sha256": "c30af13f53a203c253ee679deeb110e36dbb6500233fffa1e29e08fcee3e1063"
+        },
+        {
+          "kind": "file",
+          "path": "docs/tech-default/perf-build.json",
+          "sha256": "d592733efa627aeb5714d87321ae0b470cbb6f053d7f970e653c9c9b6fdbf52f"
+        }
+      ]
+    },
+    {
+      "id": "DEFAULT-SAVE-IMPORT",
+      "status": "local-qualified",
+      "tags": [
+        "save",
+        "runtime",
+        "migration",
+        "qa"
+      ],
+      "scope": [
+        "src/save-browser.js",
+        "src/menu.js",
+        "src/sim.js",
+        "Game/src/save-browser.js",
+        "Game/src/menu.js"
+      ],
+      "lesson": "User-selected file:// exported career imported into empty isolated IDB archive, committed rev1, Continue exact byte hash; duplicate-tab CAS, malformed/cancel and synthetic quota controls protect data. Bounded saves and confirmation safeguard ported to actual source, worker default only on hosted explicit IDB preview.",
+      "avoid": "No automatic legacy migration, no real quota/power-loss guarantee or default IDB across all installs.",
+      "next": "Verify actual repo hosted and Windows standalone migration; use original export as rollback. Review explicit IDB opt-in separately from production default.",
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "docs/tech-default/migration.json",
+          "sha256": "2dc40603b9c20b34cf9a305a9695397fc130baca3129427a1660824d56b24093"
+        },
+        {
+          "kind": "file",
+          "path": "docs/tech-default/source-tests.log",
+          "sha256": "d70500f5247d9c1b0049ba8c64cc2e622f71932adfe9fff9d47df0bbb2cf1012"
+        },
+        {
+          "kind": "file",
+          "path": "docs/tech-default/default-smoke.json",
+          "sha256": "b81418035deef8bbd5c0df5afd688a074d3f147ac3bf6577b884d744e20ed632"
+        }
+      ]
     }
   ]
 }

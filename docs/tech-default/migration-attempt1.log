@@ -1,0 +1,18 @@
+legacy export {
+  q: 2,
+  bytes: 1042649,
+  hash: 'e0fb1eaf27ab607e98b73ed172cec3eeb2fa433ab6773609a633433cde6629d3',
+  storageKeys: [
+    'republic.compare12.rpm1',
+    'republic.compare12.rpmA',
+    'republic.compare12.rps1',
+    'republic.compare12.rpsA',
+    'republic.compare12.rpsLast',
+    'republic.compare12.rpsSet'
+  ]
+}
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /untouched|damaged|could not be read/. Input:
+
+'Isolated transaction lab · IndexedDB · Export/import files only · No pending writes'
+
+    at /workspace/scratch/c23cedd102b6/tech-default/stage/tools/qa/tech-default/migration.cjs:15:346

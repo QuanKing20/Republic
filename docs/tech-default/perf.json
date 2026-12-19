@@ -1,0 +1,1162 @@
+{
+  "cases": [
+    {
+      "st": "OH",
+      "seed": 31,
+      "warm": 0,
+      "pt": "D",
+      "samples": [
+        {
+          "q": 1,
+          "hash": "459422c26925ca20a8ea8a08eefd124246756f1de0b455ba4b33f91b57c0a28b",
+          "times": {
+            "off": 62,
+            "partition": 59,
+            "scalar": 65,
+            "hybrid": 67
+          }
+        },
+        {
+          "q": 2,
+          "hash": "0758098973721f400c24bda803aa0487730bb80d64d510619bb44bd899e83622",
+          "times": {
+            "partition": 26,
+            "scalar": 27,
+            "hybrid": 29,
+            "off": 28
+          }
+        },
+        {
+          "q": 3,
+          "hash": "6dda7f2c47132a4bb000ded937f9692b65000a52e6d18c8ef1db5c5e6a4baa30",
+          "times": {
+            "scalar": 35,
+            "hybrid": 34,
+            "off": 39,
+            "partition": 60
+          }
+        },
+        {
+          "q": 4,
+          "hash": "b3a4be19c9c077554c7b4fb7c8f0824c9f030abd03982a0f9d79253be45842e9",
+          "times": {
+            "hybrid": 58,
+            "off": 53,
+            "partition": 58,
+            "scalar": 61
+          }
+        },
+        {
+          "q": 5,
+          "hash": "812a4a909b89bf0fd589b638b8d5ba76b77a0e66a20da7108d36020d7ceb898d",
+          "times": {
+            "hybrid": 50,
+            "scalar": 63,
+            "partition": 51,
+            "off": 49
+          }
+        },
+        {
+          "q": 6,
+          "hash": "a00ae0e9a0a7ca0f97a5c998c7eb9766a03101c499ce926e8c0beaf3e0f38315",
+          "times": {
+            "off": 53,
+            "hybrid": 49,
+            "scalar": 55,
+            "partition": 51
+          }
+        },
+        {
+          "q": 7,
+          "hash": "a2295f6bc62afb8134e566bdcea8ada7902fe6da2fdffb8b7c4c0e15eddbd8c9",
+          "times": {
+            "partition": 97,
+            "off": 95,
+            "hybrid": 81,
+            "scalar": 74
+          }
+        },
+        {
+          "q": 8,
+          "hash": "1a43d226bda1bc989540a333eb01f4a6eb24d48e5063747413b720842f5bda78",
+          "times": {
+            "scalar": 51,
+            "partition": 56,
+            "off": 65,
+            "hybrid": 53
+          }
+        },
+        {
+          "q": 9,
+          "hash": "d093efbb95d1fa4e969891d6a372ba2a41181a699e2c6d1c277f33e06806f2f7",
+          "times": {
+            "off": 53,
+            "partition": 51,
+            "scalar": 48,
+            "hybrid": 51
+          }
+        },
+        {
+          "q": 10,
+          "hash": "c9d5af299caf7d18a689893d2de067c7d0162e3a5a6c5a25665e619766cd0d5a",
+          "times": {
+            "partition": 44,
+            "scalar": 37,
+            "hybrid": 41,
+            "off": 42
+          }
+        },
+        {
+          "q": 11,
+          "hash": "0c57e9f3acb8f9d9883aa90585dde7b784b46d74ed88116de787d031036845c8",
+          "times": {
+            "scalar": 53,
+            "hybrid": 51,
+            "off": 54,
+            "partition": 49
+          }
+        },
+        {
+          "q": 12,
+          "hash": "0411a36c29832557573e2437ea86c98ad203cf176a9c91b38a97b72fc51b0dd3",
+          "times": {
+            "hybrid": 38,
+            "off": 44,
+            "partition": 36,
+            "scalar": 38
+          }
+        },
+        {
+          "q": 13,
+          "hash": "9d3f5dd8043b816e050b138a22c0612471a17fbb57801019e00f860bac645fe1",
+          "times": {
+            "hybrid": 45,
+            "scalar": 53,
+            "partition": 45,
+            "off": 45
+          }
+        },
+        {
+          "q": 14,
+          "hash": "fa41050d2c7d51659c9eaae0ce2da8c62d058e7e7e0e00182d7ab31b2a5322e3",
+          "times": {
+            "off": 32,
+            "hybrid": 39,
+            "scalar": 32,
+            "partition": 35
+          }
+        },
+        {
+          "q": 15,
+          "hash": "104e82b3ad2b0df647bebb748ac42b6c1007d01147b368c7f6397084cdfe4527",
+          "times": {
+            "partition": 67,
+            "off": 57,
+            "hybrid": 55,
+            "scalar": 59
+          }
+        },
+        {
+          "q": 16,
+          "hash": "918e9975a51575b9d20acadc426c793e3835fd6fdd8e235baac3b49a65423a68",
+          "times": {
+            "scalar": 43,
+            "partition": 57,
+            "off": 40,
+            "hybrid": 43
+          }
+        },
+        {
+          "q": 17,
+          "hash": "0eea7fcac35adc968802c0d91061fcbcd2556e3c29060950c49dccba4b3ea1a5",
+          "times": {
+            "off": 44,
+            "partition": 47,
+            "scalar": 46,
+            "hybrid": 44
+          }
+        },
+        {
+          "q": 18,
+          "hash": "cad506ae0846d61d790b32105f44b92dc884d0e7840ed62c80cd2841ae16ab36",
+          "times": {
+            "partition": 52,
+            "scalar": 53,
+            "hybrid": 55,
+            "off": 47
+          }
+        },
+        {
+          "q": 19,
+          "hash": "2fa1273a6507b3e54a3e1c2af47987d39c6671d1edbf1ec4d5fb6bbdcf0d8eaa",
+          "times": {
+            "scalar": 48,
+            "hybrid": 43,
+            "off": 46,
+            "partition": 105
+          }
+        },
+        {
+          "q": 20,
+          "hash": "9308ba64ecc836e4f4cc9425958a98c0291b672093ca77583e17e69ae59f0ac9",
+          "times": {
+            "hybrid": 36,
+            "off": 37,
+            "partition": 39,
+            "scalar": 47
+          }
+        },
+        {
+          "q": 21,
+          "hash": "77015577983c9b1ac0ffbb75a6bb2b5f91d7fba2826ab19407ae0cb803ef16bc",
+          "times": {
+            "hybrid": 33,
+            "scalar": 33,
+            "partition": 34,
+            "off": 36
+          }
+        },
+        {
+          "q": 22,
+          "hash": "7cba6e02390bb6903f5c2914632292d1a07ec845be7a0d0ac5ea1e8c362096a5",
+          "times": {
+            "off": 35,
+            "hybrid": 35,
+            "scalar": 32,
+            "partition": 36
+          }
+        },
+        {
+          "q": 23,
+          "hash": "f7016b4ffb260b1961d91cd0516b7ad0ea2955145eaa403088b496ebfc46206c",
+          "times": {
+            "partition": 74,
+            "off": 77,
+            "hybrid": 61,
+            "scalar": 74
+          }
+        },
+        {
+          "q": 24,
+          "hash": "9f83bc1f4b5e21afe8a426451fe5bebaa2fd6a92834a9cefa967da385a12f3c1",
+          "times": {
+            "scalar": 50,
+            "partition": 54,
+            "off": 56,
+            "hybrid": 52
+          }
+        }
+      ],
+      "timing": {
+        "off": {
+          "n": 24,
+          "median": 46.5,
+          "p95": 77,
+          "mean": 49.541666666666664
+        },
+        "partition": {
+          "n": 24,
+          "median": 51,
+          "p95": 97,
+          "mean": 53.458333333333336
+        },
+        "scalar": {
+          "n": 24,
+          "median": 49,
+          "p95": 74,
+          "mean": 49.041666666666664
+        },
+        "hybrid": {
+          "n": 24,
+          "median": 47,
+          "p95": 67,
+          "mean": 47.625
+        }
+      },
+      "heap": {
+        "off": 11751780,
+        "partition": 12134472,
+        "scalar": 11961276,
+        "hybrid": 12134648
+      },
+      "start": {
+        "q": 0,
+        "hash": "3d27a4c5815aef9c8f0d2dbae4fdf95759e020ff3e9480d3a204e5ea2116a09c"
+      }
+    },
+    {
+      "st": "TX",
+      "seed": 19,
+      "warm": 40,
+      "pt": "R",
+      "samples": [
+        {
+          "q": 41,
+          "hash": "a1801b6a0c489873d1701e35ca7ffe2f5f13739d031a7fab65a2c57c56741178",
+          "times": {
+            "off": 78,
+            "partition": 67,
+            "scalar": 56,
+            "hybrid": 50
+          }
+        },
+        {
+          "q": 42,
+          "hash": "c6e65fbfdcd805718c40631c9b6d44380f25e63b943ec82fd7ff10b1de2f5c32",
+          "times": {
+            "partition": 38,
+            "scalar": 38,
+            "hybrid": 60,
+            "off": 40
+          }
+        },
+        {
+          "q": 43,
+          "hash": "ce0db79d004e3bc9e2258a9314942378f565b2650ea1bdc97f25a01b6d636c65",
+          "times": {
+            "scalar": 36,
+            "hybrid": 36,
+            "off": 38,
+            "partition": 39
+          }
+        },
+        {
+          "q": 44,
+          "hash": "37de1305241e90e3be3bbcb63c80f23be43d40628541e16e05e7c760072cb1c1",
+          "times": {
+            "hybrid": 38,
+            "off": 39,
+            "partition": 34,
+            "scalar": 41
+          }
+        },
+        {
+          "q": 45,
+          "hash": "7df1e366f40ffb56317445947f41ad94ef8dd40cbd0b42dfc2bd0b8fb5351bf3",
+          "times": {
+            "hybrid": 35,
+            "scalar": 41,
+            "partition": 43,
+            "off": 35
+          }
+        },
+        {
+          "q": 46,
+          "hash": "c917073925367ac5d2fe395e462fa77cece0027070f698ad60249aaad1d35f6c",
+          "times": {
+            "off": 31,
+            "hybrid": 31,
+            "scalar": 30,
+            "partition": 28
+          }
+        },
+        {
+          "q": 47,
+          "hash": "bcd1274f7ce9dca044e6cdb3b182933f66a353b904e555b2f958cb3ba47b344a",
+          "times": {
+            "partition": 64,
+            "off": 57,
+            "hybrid": 64,
+            "scalar": 54
+          }
+        },
+        {
+          "q": 48,
+          "hash": "44066a3cc7946abc0ac88bbffe689009bfc7338e5517cfaa818cfd756ce3d531",
+          "times": {
+            "scalar": 36,
+            "partition": 39,
+            "off": 35,
+            "hybrid": 36
+          }
+        },
+        {
+          "q": 49,
+          "hash": "2b7d5dd862fb4e9d94abddcf68a2f3e4edffee16b8544ba79cabac39a26b28a7",
+          "times": {
+            "off": 28,
+            "partition": 34,
+            "scalar": 27,
+            "hybrid": 35
+          }
+        },
+        {
+          "q": 50,
+          "hash": "47e4b53f797bc1f837c574b6e72b79386e65dd89dac7f5f059fb325316a21e07",
+          "times": {
+            "partition": 39,
+            "scalar": 36,
+            "hybrid": 41,
+            "off": 41
+          }
+        },
+        {
+          "q": 51,
+          "hash": "bf09e2b1db1565ff7ce3f1ae36dfc9a5ee89260599ccb74f508cd3b63be51ffc",
+          "times": {
+            "scalar": 36,
+            "hybrid": 34,
+            "off": 40,
+            "partition": 62
+          }
+        },
+        {
+          "q": 52,
+          "hash": "c1818e9c716a34470d1be8d72634b56caaf2ef5eca15ab55e4d676a8cd58527b",
+          "times": {
+            "hybrid": 37,
+            "off": 34,
+            "partition": 39,
+            "scalar": 33
+          }
+        },
+        {
+          "q": 53,
+          "hash": "b4078fd025bdfb4c44b33310e2a77bcf0f8544e6a20fdb3dd568ea4d6911b580",
+          "times": {
+            "hybrid": 38,
+            "scalar": 34,
+            "partition": 36,
+            "off": 39
+          }
+        },
+        {
+          "q": 54,
+          "hash": "4f597a502a3500ac17eb1f1bb65600d55bc977b0855af26721a129ab00a3c0e7",
+          "times": {
+            "off": 36,
+            "hybrid": 37,
+            "scalar": 34,
+            "partition": 34
+          }
+        },
+        {
+          "q": 55,
+          "hash": "792f056b8e94160557f57c4f6893fc42e8c4a30feaca90c67ce02aa252c91291",
+          "times": {
+            "partition": 91,
+            "off": 86,
+            "hybrid": 73,
+            "scalar": 87
+          }
+        },
+        {
+          "q": 56,
+          "hash": "99a25ef20a1384340f6af0bdddb75cf9c67df1526277c502136f4d9e138a1472",
+          "times": {
+            "scalar": 44,
+            "partition": 55,
+            "off": 39,
+            "hybrid": 49
+          }
+        },
+        {
+          "q": 57,
+          "hash": "21ced497062d013909ef024c9bed556a9c6338b3f1967534a409ca9dd54a1a40",
+          "times": {
+            "off": 37,
+            "partition": 40,
+            "scalar": 33,
+            "hybrid": 32
+          }
+        },
+        {
+          "q": 58,
+          "hash": "e68cde51e2f781f481b38434c71e5ca44ddf7e8b80587687ad1077cbb8507437",
+          "times": {
+            "partition": 47,
+            "scalar": 32,
+            "hybrid": 32,
+            "off": 29
+          }
+        },
+        {
+          "q": 59,
+          "hash": "2b78ac0f383efb9d764ebf6a9116ce98439067e2f292827cb17c5819e12ca512",
+          "times": {
+            "scalar": 43,
+            "hybrid": 33,
+            "off": 46,
+            "partition": 39
+          }
+        },
+        {
+          "q": 60,
+          "hash": "b2dec643b099a0a641b89358a044d28c6120c1e519270ebb442f2d941d61567e",
+          "times": {
+            "hybrid": 30,
+            "off": 47,
+            "partition": 30,
+            "scalar": 30
+          }
+        },
+        {
+          "q": 61,
+          "hash": "ce2a393948021096aac8b398f5bef2e73ebc233ba8131472a10a9530d095118c",
+          "times": {
+            "hybrid": 55,
+            "scalar": 38,
+            "partition": 38,
+            "off": 44
+          }
+        },
+        {
+          "q": 62,
+          "hash": "78bcb40bf2ac0a64d9f72b68c3effcb229fc3c357fd12c1c597b5353399273a5",
+          "times": {
+            "off": 34,
+            "hybrid": 49,
+            "scalar": 40,
+            "partition": 43
+          }
+        },
+        {
+          "q": 63,
+          "hash": "a0c8c6a0326d43723957317fd99d01970a96a07072a73782fcae81c906297970",
+          "times": {
+            "partition": 72,
+            "off": 74,
+            "hybrid": 75,
+            "scalar": 77
+          }
+        },
+        {
+          "q": 64,
+          "hash": "a6c908a667964f8eedc71c5ca8bded27db3ac38efbe9af476fbe5b036efa8079",
+          "times": {
+            "scalar": 22,
+            "partition": 29,
+            "off": 26,
+            "hybrid": 27
+          }
+        }
+      ],
+      "timing": {
+        "off": {
+          "n": 24,
+          "median": 39,
+          "p95": 78,
+          "mean": 43.041666666666664
+        },
+        "partition": {
+          "n": 24,
+          "median": 39,
+          "p95": 72,
+          "mean": 45
+        },
+        "scalar": {
+          "n": 24,
+          "median": 36,
+          "p95": 77,
+          "mean": 40.75
+        },
+        "hybrid": {
+          "n": 24,
+          "median": 37,
+          "p95": 73,
+          "mean": 42.791666666666664
+        }
+      },
+      "heap": {
+        "off": 16485404,
+        "partition": 16780872,
+        "scalar": 16289596,
+        "hybrid": 16550872
+      },
+      "start": {
+        "q": 40,
+        "hash": "fea9d0ab5834dc0914ef4d1c89cbc979c768f530ace79a527774d9e9c7cbd0f5"
+      }
+    },
+    {
+      "st": "NY",
+      "seed": 91,
+      "warm": 100,
+      "pt": "D",
+      "samples": [
+        {
+          "q": 101,
+          "hash": "d0e61a242153a40b64738d0052e519e483b9c87208f6783d2f2029abb04b0141",
+          "times": {
+            "off": 60,
+            "partition": 42,
+            "scalar": 37,
+            "hybrid": 42
+          }
+        },
+        {
+          "q": 102,
+          "hash": "788a857a50c5fe3a8becea27dd3e3a87e073006930d171448dc07d51777f75d6",
+          "times": {
+            "partition": 64,
+            "scalar": 40,
+            "hybrid": 50,
+            "off": 48
+          }
+        },
+        {
+          "q": 103,
+          "hash": "00d29de7e6a02d1ca06e1f343848de2ea6bc49cbc7a2a895e3238bc595ca553c",
+          "times": {
+            "scalar": 110,
+            "hybrid": 107,
+            "off": 113,
+            "partition": 86
+          }
+        },
+        {
+          "q": 104,
+          "hash": "395918546f8a4c232e2083e8da88b87756fe815dbd82b5070850d500122dc235",
+          "times": {
+            "hybrid": 47,
+            "off": 45,
+            "partition": 52,
+            "scalar": 40
+          }
+        },
+        {
+          "q": 105,
+          "hash": "1410c82f468f511df323ef6dbaeda46233c3d6a59aae869ec648557d97938159",
+          "times": {
+            "hybrid": 35,
+            "scalar": 51,
+            "partition": 54,
+            "off": 47
+          }
+        },
+        {
+          "q": 106,
+          "hash": "536bf1163e3f0d42d3f6e8315a886967418fea030d28d863617dee5d0590bb2c",
+          "times": {
+            "off": 60,
+            "hybrid": 46,
+            "scalar": 44,
+            "partition": 50
+          }
+        },
+        {
+          "q": 107,
+          "hash": "6b310de0d0faddd96975432e6c5cf2b3661a0da8def3f60fd94e9dcd34c901b4",
+          "times": {
+            "partition": 40,
+            "off": 54,
+            "hybrid": 33,
+            "scalar": 27
+          }
+        },
+        {
+          "q": 108,
+          "hash": "1dd70170e98a46525f47b5d0ef143a2b539d01f2354f02f612d1e1ce0f6e2a27",
+          "times": {
+            "scalar": 31,
+            "partition": 48,
+            "off": 39,
+            "hybrid": 30
+          }
+        },
+        {
+          "q": 109,
+          "hash": "e0478bb1db9af42414d26d4b1e700ebece86c5ba3b898cd706d13360191bd564",
+          "times": {
+            "off": 43,
+            "partition": 51,
+            "scalar": 34,
+            "hybrid": 59
+          }
+        },
+        {
+          "q": 110,
+          "hash": "b290ca190521c06a267ffa114b20a4ff842d3185b01cde2dcaaf493a18e9de36",
+          "times": {
+            "partition": 43,
+            "scalar": 28,
+            "hybrid": 38,
+            "off": 31
+          }
+        },
+        {
+          "q": 111,
+          "hash": "193be6ed9b4441203ece856a9ef33dd7fc4034e3bf6bde7face35cb68e979f6b",
+          "times": {
+            "scalar": 62,
+            "hybrid": 69,
+            "off": 72,
+            "partition": 77
+          }
+        },
+        {
+          "q": 112,
+          "hash": "df2da684be22d483d33bb3a52f0ec4918d520935f2cf1366b127d4a6329305fc",
+          "times": {
+            "hybrid": 53,
+            "off": 47,
+            "partition": 57,
+            "scalar": 49
+          }
+        },
+        {
+          "q": 113,
+          "hash": "581ae850acd954fc0b7e85fc264da3c0e79aa570e577dfa5f17a777213f6d26c",
+          "times": {
+            "hybrid": 41,
+            "scalar": 40,
+            "partition": 56,
+            "off": 62
+          }
+        },
+        {
+          "q": 114,
+          "hash": "e0fd92d83cf1df5b59aae84d4ad3062144d6cec32ec4fba777f9e2008a5cce67",
+          "times": {
+            "off": 43,
+            "hybrid": 32,
+            "scalar": 37,
+            "partition": 34
+          }
+        },
+        {
+          "q": 115,
+          "hash": "d8dfa99037403e19f7731e086109358fc4109a418e8dfdf215ecd880b669f499",
+          "times": {
+            "partition": 38,
+            "off": 41,
+            "hybrid": 44,
+            "scalar": 49
+          }
+        },
+        {
+          "q": 116,
+          "hash": "a1f6cf39f104530b516f4d75bb858900770419cff3686dd8d3a518f243d210c8",
+          "times": {
+            "scalar": 43,
+            "partition": 39,
+            "off": 45,
+            "hybrid": 40
+          }
+        },
+        {
+          "q": 117,
+          "hash": "7e201cd9160e43499005dd64f1fb61af8dc3684c4e5b4453695b291a5be359ef",
+          "times": {
+            "off": 45,
+            "partition": 44,
+            "scalar": 35,
+            "hybrid": 46
+          }
+        },
+        {
+          "q": 118,
+          "hash": "cdf2967160db5cf7bfa92d4239b6a0e3ba591fbfcb1294cad2820f7750314e9e",
+          "times": {
+            "partition": 31,
+            "scalar": 47,
+            "hybrid": 35,
+            "off": 30
+          }
+        },
+        {
+          "q": 119,
+          "hash": "b8c6f17b7e258964a98893fdd2e157f9836c47e73d8a933f6bb2b774b8830a40",
+          "times": {
+            "scalar": 83,
+            "hybrid": 91,
+            "off": 91,
+            "partition": 96
+          }
+        },
+        {
+          "q": 120,
+          "hash": "1ad0a4d21801dd73d57e40512402d195e3be9a10ca06ce70fd22d15e6e57ec8a",
+          "times": {
+            "hybrid": 32,
+            "off": 34,
+            "partition": 33,
+            "scalar": 33
+          }
+        },
+        {
+          "q": 121,
+          "hash": "81bbdd8a1192196d721e22844aaede2fcbb2742f602c7980dcd9736a537675c3",
+          "times": {
+            "hybrid": 29,
+            "scalar": 30,
+            "partition": 29,
+            "off": 26
+          }
+        },
+        {
+          "q": 122,
+          "hash": "6894b6158e2076d43cd32bd076453329f0d1ce8c229baad9f6157c82cfcf0d3f",
+          "times": {
+            "off": 26,
+            "hybrid": 29,
+            "scalar": 29,
+            "partition": 29
+          }
+        },
+        {
+          "q": 123,
+          "hash": "5a8819d11e0efb14c5eb9c65ded7df536e8c71024d1e8fe458a3d3dee6af531b",
+          "times": {
+            "partition": 30,
+            "off": 31,
+            "hybrid": 31,
+            "scalar": 42
+          }
+        },
+        {
+          "q": 124,
+          "hash": "16c563ebd69af87c186ebdbdc4d8e27eac4901a6e5804caa6d70cbd2e8aa3426",
+          "times": {
+            "scalar": 23,
+            "partition": 23,
+            "off": 21,
+            "hybrid": 23
+          }
+        }
+      ],
+      "timing": {
+        "off": {
+          "n": 24,
+          "median": 45,
+          "p95": 91,
+          "mean": 48.083333333333336
+        },
+        "partition": {
+          "n": 24,
+          "median": 43.5,
+          "p95": 86,
+          "mean": 47.75
+        },
+        "scalar": {
+          "n": 24,
+          "median": 40,
+          "p95": 83,
+          "mean": 43.5
+        },
+        "hybrid": {
+          "n": 24,
+          "median": 40.5,
+          "p95": 91,
+          "mean": 45.083333333333336
+        }
+      },
+      "heap": {
+        "off": 20328232,
+        "partition": 20704208,
+        "scalar": 20250036,
+        "hybrid": 20576696
+      },
+      "start": {
+        "q": 100,
+        "hash": "20304b2fe2ffe4329378256c028004f077e884206e786479f89470c1087e7343"
+      }
+    },
+    {
+      "st": "CA",
+      "seed": 81,
+      "warm": 12,
+      "pt": "R",
+      "samples": [
+        {
+          "q": 13,
+          "hash": "2798e45b437c52aa51917d03bc009ecc2ca7ab8ed305239c99c48b453ba7d7e4",
+          "times": {
+            "off": 51,
+            "partition": 40,
+            "scalar": 44,
+            "hybrid": 34
+          }
+        },
+        {
+          "q": 14,
+          "hash": "9667593015eab020c1655e393e638202b50bab16ab45ebb960051c5500ec29c0",
+          "times": {
+            "partition": 59,
+            "scalar": 55,
+            "hybrid": 51,
+            "off": 56
+          }
+        },
+        {
+          "q": 15,
+          "hash": "bf274492a3d84c37f917f51f379976165fc9b0c36a3ac5f60282ade88ae63e56",
+          "times": {
+            "scalar": 66,
+            "hybrid": 75,
+            "off": 62,
+            "partition": 51
+          }
+        },
+        {
+          "q": 16,
+          "hash": "809e5dda7469ef1e888f07231aa0433144a2d8bab7cdc7fd59f12143feea8729",
+          "times": {
+            "hybrid": 35,
+            "off": 44,
+            "partition": 38,
+            "scalar": 40
+          }
+        },
+        {
+          "q": 17,
+          "hash": "e7bec8611e92796402af0634d910b687470f735912491da4349095d00b7300ec",
+          "times": {
+            "hybrid": 48,
+            "scalar": 38,
+            "partition": 44,
+            "off": 44
+          }
+        },
+        {
+          "q": 18,
+          "hash": "4ec7899771e95482afdebe67c926aeb14d1d4e26fc60871d1102cb53ac3d5c66",
+          "times": {
+            "off": 37,
+            "hybrid": 34,
+            "scalar": 32,
+            "partition": 35
+          }
+        },
+        {
+          "q": 19,
+          "hash": "b76473132d5d1eae18546d0cdd532c26451419f88516aecee76381874f5ea8ab",
+          "times": {
+            "partition": 39,
+            "off": 46,
+            "hybrid": 43,
+            "scalar": 44
+          }
+        },
+        {
+          "q": 20,
+          "hash": "1908114210f9ecfe88a86c6c3213b0173c6903cd3e62966616504202f7da393b",
+          "times": {
+            "scalar": 33,
+            "partition": 33,
+            "off": 40,
+            "hybrid": 44
+          }
+        },
+        {
+          "q": 21,
+          "hash": "139418c02d90c847a6ebc08a6365d1bcdeb0f1c1f70f4c2d16d3de7c64b531a2",
+          "times": {
+            "off": 42,
+            "partition": 51,
+            "scalar": 46,
+            "hybrid": 41
+          }
+        },
+        {
+          "q": 22,
+          "hash": "06597777cbb9f4ca753fa4187db9cc2803b2554e4be7ea9ef64ac710316b955a",
+          "times": {
+            "partition": 41,
+            "scalar": 48,
+            "hybrid": 44,
+            "off": 51
+          }
+        },
+        {
+          "q": 23,
+          "hash": "0afaf1cfe3bc457096ef71b15462cbc17a6de4f7fa3619335fc8bd06e6e079a5",
+          "times": {
+            "scalar": 90,
+            "hybrid": 67,
+            "off": 71,
+            "partition": 67
+          }
+        },
+        {
+          "q": 24,
+          "hash": "e18455b612af2b8ba5bba38d0d808628694884bafd0d2145ef1ecbe20332b5a2",
+          "times": {
+            "hybrid": 46,
+            "off": 48,
+            "partition": 49,
+            "scalar": 47
+          }
+        },
+        {
+          "q": 25,
+          "hash": "faa8e9b8a6986564e9d9b99379bd68acd109a84da8becb1e4b63883aef9b7f86",
+          "times": {
+            "hybrid": 34,
+            "scalar": 33,
+            "partition": 76,
+            "off": 41
+          }
+        },
+        {
+          "q": 26,
+          "hash": "6606042c52d5eb0a44268609222f8e6096a339536facb3e893f1e3adaf4de112",
+          "times": {
+            "off": 39,
+            "hybrid": 38,
+            "scalar": 43,
+            "partition": 42
+          }
+        },
+        {
+          "q": 27,
+          "hash": "8fd50a78fb7f83b3be646e13aa8980d477653caec365a453d3d9e786a1dd6569",
+          "times": {
+            "partition": 34,
+            "off": 37,
+            "hybrid": 37,
+            "scalar": 35
+          }
+        },
+        {
+          "q": 28,
+          "hash": "8ea31d5ad374701eb971e0268335cc7d29c9115158bdbb180f13dab3187e0c4a",
+          "times": {
+            "scalar": 37,
+            "partition": 51,
+            "off": 40,
+            "hybrid": 43
+          }
+        },
+        {
+          "q": 29,
+          "hash": "9412fe7941252e215bdd89a3537cc7a87cac1fb10c1046d6df61f45f21e26c8c",
+          "times": {
+            "off": 37,
+            "partition": 33,
+            "scalar": 30,
+            "hybrid": 32
+          }
+        },
+        {
+          "q": 30,
+          "hash": "542bf4be43730fff40cd64b4ddde3a57ee6f99a4f89ced96eb997ff0e34a8ef3",
+          "times": {
+            "partition": 42,
+            "scalar": 35,
+            "hybrid": 43,
+            "off": 45
+          }
+        },
+        {
+          "q": 31,
+          "hash": "6bd6a2aaeb554152f6cf0a44ff8a03efa0fe9bce8f2a9d4d94d62030630d2d79",
+          "times": {
+            "scalar": 70,
+            "hybrid": 64,
+            "off": 82,
+            "partition": 74
+          }
+        },
+        {
+          "q": 32,
+          "hash": "e0de43193f8c7e3031a833099b125b9aab05d75f3b77615f1df4092b5a218737",
+          "times": {
+            "hybrid": 47,
+            "off": 47,
+            "partition": 49,
+            "scalar": 42
+          }
+        },
+        {
+          "q": 33,
+          "hash": "523739e1c0c1160b1fcda22bd3dd8ae999271ae63217308118e89cb01e4a2e2f",
+          "times": {
+            "hybrid": 42,
+            "scalar": 33,
+            "partition": 74,
+            "off": 42
+          }
+        },
+        {
+          "q": 34,
+          "hash": "471e152f2b883adc6f964a34fc123698fa5d87fe5a5ee798abcc30c7709c4132",
+          "times": {
+            "off": 37,
+            "hybrid": 36,
+            "scalar": 40,
+            "partition": 40
+          }
+        },
+        {
+          "q": 35,
+          "hash": "e89026e2d57a89fb87385894ee9c8684f7233723a44ad57c3849ba42c037661a",
+          "times": {
+            "partition": 36,
+            "off": 45,
+            "hybrid": 34,
+            "scalar": 35
+          }
+        },
+        {
+          "q": 36,
+          "hash": "a01552f6fe5e371f767489d871001f0fb38710454458428a06363f934f65d4f9",
+          "times": {
+            "scalar": 27,
+            "partition": 44,
+            "off": 32,
+            "hybrid": 37
+          }
+        }
+      ],
+      "timing": {
+        "off": {
+          "n": 24,
+          "median": 44,
+          "p95": 71,
+          "mean": 46.5
+        },
+        "partition": {
+          "n": 24,
+          "median": 43,
+          "p95": 74,
+          "mean": 47.583333333333336
+        },
+        "scalar": {
+          "n": 24,
+          "median": 40,
+          "p95": 70,
+          "mean": 43.458333333333336
+        },
+        "hybrid": {
+          "n": 24,
+          "median": 42.5,
+          "p95": 67,
+          "mean": 43.708333333333336
+        }
+      },
+      "heap": {
+        "off": 13880244,
+        "partition": 14273100,
+        "scalar": 13722628,
+        "hybrid": 14237100
+      },
+      "start": {
+        "q": 12,
+        "hash": "5c202e91b849df394e54b2fd2e7876c65565c34dded40aa0dce5c52652df53b4"
+      }
+    }
+  ],
+  "errors": [],
+  "scope": "controlled real newGame/tick simulation, no storage instrumentation; separate UI/storage qualification",
+  "vectors": {
+    "n": 92392,
+    "stats": {
+      "hit": 34000,
+      "miss": 34000,
+      "entries": 8192,
+      "clears": 0,
+      "fast": 0,
+      "evictions": 25808
+    },
+    "cap": 8192
+  },
+  "defaultDecision": {
+    "rule": "Each representative career must improve median >=3% and p95 must not regress >5%; no material heap inflation >10%; same state every quarter.",
+    "modes": {
+      "partition": false,
+      "scalar": false,
+      "hybrid": false
+    }
+  }
+}
