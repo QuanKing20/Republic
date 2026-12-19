@@ -1,0 +1,3368 @@
+{
+  "pass": true,
+  "cases": [
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "off",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "The nation",
+      "mode": "base",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        208,
+        330.875,
+        1048,
+        539.390625
+      ],
+      "secWidth": 1048,
+      "fold": 671,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "off",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "The nation",
+      "mode": "candidate",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        208,
+        327.453125,
+        1048,
+        536.484375
+      ],
+      "secWidth": 1048,
+      "fold": 671,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "off",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "Your state",
+      "mode": "base",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        208,
+        330.875,
+        1048,
+        619.84375
+      ],
+      "secWidth": 1048,
+      "fold": 671,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "off",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "Your state",
+      "mode": "candidate",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        208,
+        327.453125,
+        1048,
+        616.421875
+      ],
+      "secWidth": 1048,
+      "fold": 671,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "off",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "Federal budget",
+      "mode": "base",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        208,
+        330.875,
+        1048,
+        539.390625
+      ],
+      "secWidth": 1048,
+      "fold": 671,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "off",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "Federal budget",
+      "mode": "candidate",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        208,
+        327.453125,
+        1048,
+        536.484375
+      ],
+      "secWidth": 1048,
+      "fold": 671,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "off",
+      "q": 0,
+      "nav": "Energy",
+      "sub": "Your grid",
+      "mode": "base",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        208,
+        372.875,
+        1048,
+        622.875
+      ],
+      "secWidth": 1048,
+      "fold": 671,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "off",
+      "q": 0,
+      "nav": "Energy",
+      "sub": "Your grid",
+      "mode": "candidate",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        208,
+        369.453125,
+        1048,
+        619.453125
+      ],
+      "secWidth": 1048,
+      "fold": 671,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "off",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "The nation",
+      "mode": "base",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        208,
+        330.875,
+        1048,
+        557.234375
+      ],
+      "secWidth": 1048,
+      "fold": 671,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "off",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "The nation",
+      "mode": "candidate",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        208,
+        327.453125,
+        1048,
+        554.84375
+      ],
+      "secWidth": 1048,
+      "fold": 671,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "off",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "Your state",
+      "mode": "base",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        208,
+        330.875,
+        1048,
+        619.84375
+      ],
+      "secWidth": 1048,
+      "fold": 671,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "off",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "Your state",
+      "mode": "candidate",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        208,
+        327.453125,
+        1048,
+        616.421875
+      ],
+      "secWidth": 1048,
+      "fold": 671,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "off",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "Federal budget",
+      "mode": "base",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        208,
+        330.875,
+        1048,
+        557.234375
+      ],
+      "secWidth": 1048,
+      "fold": 671,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "off",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "Federal budget",
+      "mode": "candidate",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        208,
+        327.453125,
+        1048,
+        554.84375
+      ],
+      "secWidth": 1048,
+      "fold": 671,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "off",
+      "q": 4,
+      "nav": "Energy",
+      "sub": "Your grid",
+      "mode": "base",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        208,
+        372.875,
+        1048,
+        622.875
+      ],
+      "secWidth": 1048,
+      "fold": 671,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "off",
+      "q": 4,
+      "nav": "Energy",
+      "sub": "Your grid",
+      "mode": "candidate",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        208,
+        369.453125,
+        1048,
+        619.453125
+      ],
+      "secWidth": 1048,
+      "fold": 671,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "A",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "The nation",
+      "mode": "base",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 2,
+      "panelBounds": [
+        208,
+        -391.8125,
+        1048,
+        -254.09375
+      ],
+      "secWidth": 1048,
+      "fold": 671,
+      "overflow": 0,
+      "kpiVisible": false,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "A",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "The nation",
+      "mode": "candidate",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        208,
+        282.484375,
+        1048,
+        491.515625
+      ],
+      "secWidth": 1048,
+      "fold": 671,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "A",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "Your state",
+      "mode": "base",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        208,
+        273.265625,
+        659,
+        562.234375
+      ],
+      "secWidth": 1332,
+      "fold": 671,
+      "overflow": 22,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "A",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "Your state",
+      "mode": "candidate",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        208,
+        282.484375,
+        1048,
+        571.453125
+      ],
+      "secWidth": 1048,
+      "fold": 671,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "A",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "Federal budget",
+      "mode": "base",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        208,
+        273.265625,
+        517,
+        498.671875
+      ],
+      "secWidth": 1048,
+      "fold": 671,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "A",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "Federal budget",
+      "mode": "candidate",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        208,
+        265.125,
+        1048,
+        474.15625
+      ],
+      "secWidth": 1048,
+      "fold": 671,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "A",
+      "q": 0,
+      "nav": "Energy",
+      "sub": "Your grid",
+      "mode": "base",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 2,
+      "panelBounds": [
+        208,
+        177.1875,
+        1048,
+        424.5625
+      ],
+      "secWidth": 1048,
+      "fold": 671,
+      "overflow": 0,
+      "kpiVisible": false,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "A",
+      "q": 0,
+      "nav": "Energy",
+      "sub": "Your grid",
+      "mode": "candidate",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        208,
+        330.125,
+        1048,
+        580.125
+      ],
+      "secWidth": 1048,
+      "fold": 671,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "A",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "The nation",
+      "mode": "base",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 2,
+      "panelBounds": [
+        208,
+        177.1875,
+        1048,
+        308.3125
+      ],
+      "secWidth": 1048,
+      "fold": 671,
+      "overflow": 0,
+      "kpiVisible": false,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "A",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "The nation",
+      "mode": "candidate",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        208,
+        285.125,
+        1048,
+        512.515625
+      ],
+      "secWidth": 1048,
+      "fold": 671,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "A",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "Your state",
+      "mode": "base",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        208,
+        273.265625,
+        659,
+        562.234375
+      ],
+      "secWidth": 1332,
+      "fold": 671,
+      "overflow": 22,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "A",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "Your state",
+      "mode": "candidate",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        208,
+        282.484375,
+        1048,
+        571.453125
+      ],
+      "secWidth": 1048,
+      "fold": 671,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "A",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "Federal budget",
+      "mode": "base",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        208,
+        273.265625,
+        517,
+        516.515625
+      ],
+      "secWidth": 1048,
+      "fold": 671,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "A",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "Federal budget",
+      "mode": "candidate",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        208,
+        265.125,
+        1048,
+        492.515625
+      ],
+      "secWidth": 1048,
+      "fold": 671,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "A",
+      "q": 4,
+      "nav": "Energy",
+      "sub": "Your grid",
+      "mode": "base",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 2,
+      "panelBounds": [
+        208,
+        177.1875,
+        1048,
+        354.5
+      ],
+      "secWidth": 1048,
+      "fold": 671,
+      "overflow": 0,
+      "kpiVisible": false,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "A",
+      "q": 4,
+      "nav": "Energy",
+      "sub": "Your grid",
+      "mode": "candidate",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        208,
+        330.125,
+        1048,
+        580.125
+      ],
+      "secWidth": 1048,
+      "fold": 671,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "B",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "The nation",
+      "mode": "base",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 2,
+      "panelBounds": [
+        208,
+        177.1875,
+        1048,
+        314.90625
+      ],
+      "secWidth": 1048,
+      "fold": 671,
+      "overflow": 0,
+      "kpiVisible": false,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "B",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "The nation",
+      "mode": "candidate",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        208,
+        282.484375,
+        1048,
+        491.515625
+      ],
+      "secWidth": 1048,
+      "fold": 671,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "B",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "Your state",
+      "mode": "base",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        208,
+        273.265625,
+        659,
+        562.234375
+      ],
+      "secWidth": 1332,
+      "fold": 671,
+      "overflow": 22,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "B",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "Your state",
+      "mode": "candidate",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        208,
+        282.484375,
+        1048,
+        571.453125
+      ],
+      "secWidth": 1048,
+      "fold": 671,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "B",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "Federal budget",
+      "mode": "base",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        208,
+        273.265625,
+        517,
+        498.671875
+      ],
+      "secWidth": 1048,
+      "fold": 671,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "B",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "Federal budget",
+      "mode": "candidate",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        208,
+        265.125,
+        1048,
+        474.15625
+      ],
+      "secWidth": 1048,
+      "fold": 671,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "B",
+      "q": 0,
+      "nav": "Energy",
+      "sub": "Your grid",
+      "mode": "base",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 2,
+      "panelBounds": [
+        208,
+        177.1875,
+        1048,
+        424.5625
+      ],
+      "secWidth": 1048,
+      "fold": 671,
+      "overflow": 0,
+      "kpiVisible": false,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "B",
+      "q": 0,
+      "nav": "Energy",
+      "sub": "Your grid",
+      "mode": "candidate",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        208,
+        330.125,
+        1048,
+        580.125
+      ],
+      "secWidth": 1048,
+      "fold": 671,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "B",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "The nation",
+      "mode": "base",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 2,
+      "panelBounds": [
+        208,
+        177.1875,
+        1048,
+        308.3125
+      ],
+      "secWidth": 1048,
+      "fold": 671,
+      "overflow": 0,
+      "kpiVisible": false,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "B",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "The nation",
+      "mode": "candidate",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        208,
+        285.125,
+        1048,
+        512.515625
+      ],
+      "secWidth": 1048,
+      "fold": 671,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "B",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "Your state",
+      "mode": "base",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        208,
+        273.265625,
+        659,
+        562.234375
+      ],
+      "secWidth": 1332,
+      "fold": 671,
+      "overflow": 22,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "B",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "Your state",
+      "mode": "candidate",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        208,
+        282.484375,
+        1048,
+        571.453125
+      ],
+      "secWidth": 1048,
+      "fold": 671,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "B",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "Federal budget",
+      "mode": "base",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        208,
+        273.265625,
+        517,
+        516.515625
+      ],
+      "secWidth": 1048,
+      "fold": 671,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "B",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "Federal budget",
+      "mode": "candidate",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        208,
+        265.125,
+        1048,
+        492.515625
+      ],
+      "secWidth": 1048,
+      "fold": 671,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "B",
+      "q": 4,
+      "nav": "Energy",
+      "sub": "Your grid",
+      "mode": "base",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 2,
+      "panelBounds": [
+        208,
+        177.1875,
+        1048,
+        354.5
+      ],
+      "secWidth": 1048,
+      "fold": 671,
+      "overflow": 0,
+      "kpiVisible": false,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "B",
+      "q": 4,
+      "nav": "Energy",
+      "sub": "Your grid",
+      "mode": "candidate",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        208,
+        330.125,
+        1048,
+        580.125
+      ],
+      "secWidth": 1048,
+      "fold": 671,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "off",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "The nation",
+      "mode": "base",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        224,
+        347.953125,
+        1192,
+        581.46875
+      ],
+      "secWidth": 1192,
+      "fold": 851,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "off",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "The nation",
+      "mode": "candidate",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        224,
+        344.53125,
+        1192,
+        578.5625
+      ],
+      "secWidth": 1192,
+      "fold": 851,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "off",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "Your state",
+      "mode": "base",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        224,
+        347.953125,
+        1192,
+        658.921875
+      ],
+      "secWidth": 1192,
+      "fold": 851,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "off",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "Your state",
+      "mode": "candidate",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        224,
+        344.53125,
+        1192,
+        655.5
+      ],
+      "secWidth": 1192,
+      "fold": 851,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "off",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "Federal budget",
+      "mode": "base",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        224,
+        347.953125,
+        1192,
+        581.46875
+      ],
+      "secWidth": 1192,
+      "fold": 851,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "off",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "Federal budget",
+      "mode": "candidate",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        224,
+        344.53125,
+        1192,
+        578.5625
+      ],
+      "secWidth": 1192,
+      "fold": 851,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "off",
+      "q": 0,
+      "nav": "Energy",
+      "sub": "Your grid",
+      "mode": "base",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        224,
+        251.953125,
+        1192,
+        520.953125
+      ],
+      "secWidth": 1192,
+      "fold": 851,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "off",
+      "q": 0,
+      "nav": "Energy",
+      "sub": "Your grid",
+      "mode": "candidate",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        224,
+        365.53125,
+        1192,
+        634.53125
+      ],
+      "secWidth": 1192,
+      "fold": 851,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "off",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "The nation",
+      "mode": "base",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        224,
+        347.953125,
+        1192,
+        599.3125
+      ],
+      "secWidth": 1192,
+      "fold": 851,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "off",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "The nation",
+      "mode": "candidate",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        224,
+        344.53125,
+        1192,
+        596.921875
+      ],
+      "secWidth": 1192,
+      "fold": 851,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "off",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "Your state",
+      "mode": "base",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        224,
+        347.953125,
+        1192,
+        658.921875
+      ],
+      "secWidth": 1192,
+      "fold": 851,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "off",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "Your state",
+      "mode": "candidate",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        224,
+        344.53125,
+        1192,
+        655.5
+      ],
+      "secWidth": 1192,
+      "fold": 851,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "off",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "Federal budget",
+      "mode": "base",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        224,
+        347.953125,
+        1192,
+        599.3125
+      ],
+      "secWidth": 1192,
+      "fold": 851,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "off",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "Federal budget",
+      "mode": "candidate",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        224,
+        344.53125,
+        1192,
+        596.921875
+      ],
+      "secWidth": 1192,
+      "fold": 851,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "off",
+      "q": 4,
+      "nav": "Energy",
+      "sub": "Your grid",
+      "mode": "base",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        224,
+        368.953125,
+        1192,
+        637.953125
+      ],
+      "secWidth": 1192,
+      "fold": 851,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "off",
+      "q": 4,
+      "nav": "Energy",
+      "sub": "Your grid",
+      "mode": "candidate",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        224,
+        365.53125,
+        1192,
+        634.53125
+      ],
+      "secWidth": 1192,
+      "fold": 851,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "A",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "The nation",
+      "mode": "base",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 2,
+      "panelBounds": [
+        224,
+        177.1875,
+        1192,
+        330.90625
+      ],
+      "secWidth": 1192,
+      "fold": 851,
+      "overflow": 0,
+      "kpiVisible": false,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "A",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "The nation",
+      "mode": "candidate",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        224,
+        276.84375,
+        1192,
+        510.875
+      ],
+      "secWidth": 1192,
+      "fold": 851,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "A",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "Your state",
+      "mode": "base",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        224,
+        284.84375,
+        659,
+        612
+      ],
+      "secWidth": 1332,
+      "fold": 851,
+      "overflow": 22,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "A",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "Your state",
+      "mode": "candidate",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        224,
+        294.203125,
+        1192,
+        605.171875
+      ],
+      "secWidth": 1192,
+      "fold": 851,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "A",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "Federal budget",
+      "mode": "base",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        224,
+        284.84375,
+        589,
+        518.359375
+      ],
+      "secWidth": 1192,
+      "fold": 851,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "A",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "Federal budget",
+      "mode": "candidate",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        224,
+        276.84375,
+        1192,
+        510.875
+      ],
+      "secWidth": 1192,
+      "fold": 851,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "A",
+      "q": 0,
+      "nav": "Energy",
+      "sub": "Your grid",
+      "mode": "base",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 2,
+      "panelBounds": [
+        224,
+        114.1875,
+        1192,
+        355.96875
+      ],
+      "secWidth": 1192,
+      "fold": 851,
+      "overflow": 0,
+      "kpiVisible": false,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "A",
+      "q": 0,
+      "nav": "Energy",
+      "sub": "Your grid",
+      "mode": "candidate",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        224,
+        318.203125,
+        1192,
+        587.203125
+      ],
+      "secWidth": 1192,
+      "fold": 851,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "A",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "The nation",
+      "mode": "base",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 2,
+      "panelBounds": [
+        224,
+        177.1875,
+        1192,
+        324.3125
+      ],
+      "secWidth": 1192,
+      "fold": 851,
+      "overflow": 0,
+      "kpiVisible": false,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "A",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "The nation",
+      "mode": "candidate",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        224,
+        296.84375,
+        1192,
+        549.234375
+      ],
+      "secWidth": 1192,
+      "fold": 851,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "A",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "Your state",
+      "mode": "base",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        224,
+        284.84375,
+        659,
+        612
+      ],
+      "secWidth": 1332,
+      "fold": 851,
+      "overflow": 22,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "A",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "Your state",
+      "mode": "candidate",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        224,
+        294.203125,
+        1192,
+        605.171875
+      ],
+      "secWidth": 1192,
+      "fold": 851,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "A",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "Federal budget",
+      "mode": "base",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        224,
+        284.84375,
+        589,
+        536.203125
+      ],
+      "secWidth": 1192,
+      "fold": 851,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "A",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "Federal budget",
+      "mode": "candidate",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        224,
+        276.84375,
+        1192,
+        529.234375
+      ],
+      "secWidth": 1192,
+      "fold": 851,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "A",
+      "q": 4,
+      "nav": "Energy",
+      "sub": "Your grid",
+      "mode": "base",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 2,
+      "panelBounds": [
+        224,
+        177.1875,
+        1192,
+        342.4375
+      ],
+      "secWidth": 1192,
+      "fold": 851,
+      "overflow": 0,
+      "kpiVisible": false,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "A",
+      "q": 4,
+      "nav": "Energy",
+      "sub": "Your grid",
+      "mode": "candidate",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        224,
+        318.203125,
+        1192,
+        587.203125
+      ],
+      "secWidth": 1192,
+      "fold": 851,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "B",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "The nation",
+      "mode": "base",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 2,
+      "panelBounds": [
+        224,
+        177.1875,
+        1192,
+        330.90625
+      ],
+      "secWidth": 1192,
+      "fold": 851,
+      "overflow": 0,
+      "kpiVisible": false,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "B",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "The nation",
+      "mode": "candidate",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        224,
+        276.84375,
+        1192,
+        510.875
+      ],
+      "secWidth": 1192,
+      "fold": 851,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "B",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "Your state",
+      "mode": "base",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        224,
+        284.84375,
+        659,
+        612
+      ],
+      "secWidth": 1332,
+      "fold": 851,
+      "overflow": 22,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "B",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "Your state",
+      "mode": "candidate",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        224,
+        294.203125,
+        1192,
+        605.171875
+      ],
+      "secWidth": 1192,
+      "fold": 851,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "B",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "Federal budget",
+      "mode": "base",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        224,
+        284.84375,
+        589,
+        518.359375
+      ],
+      "secWidth": 1192,
+      "fold": 851,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "B",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "Federal budget",
+      "mode": "candidate",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        224,
+        276.84375,
+        1192,
+        510.875
+      ],
+      "secWidth": 1192,
+      "fold": 851,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "B",
+      "q": 0,
+      "nav": "Energy",
+      "sub": "Your grid",
+      "mode": "base",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 2,
+      "panelBounds": [
+        224,
+        177.1875,
+        1192,
+        418.96875
+      ],
+      "secWidth": 1192,
+      "fold": 851,
+      "overflow": 0,
+      "kpiVisible": false,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "B",
+      "q": 0,
+      "nav": "Energy",
+      "sub": "Your grid",
+      "mode": "candidate",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        224,
+        318.203125,
+        1192,
+        587.203125
+      ],
+      "secWidth": 1192,
+      "fold": 851,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "B",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "The nation",
+      "mode": "base",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 2,
+      "panelBounds": [
+        224,
+        177.1875,
+        1192,
+        324.3125
+      ],
+      "secWidth": 1192,
+      "fold": 851,
+      "overflow": 0,
+      "kpiVisible": false,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "B",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "The nation",
+      "mode": "candidate",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        224,
+        296.84375,
+        1192,
+        549.234375
+      ],
+      "secWidth": 1192,
+      "fold": 851,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "B",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "Your state",
+      "mode": "base",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        224,
+        284.84375,
+        659,
+        612
+      ],
+      "secWidth": 1332,
+      "fold": 851,
+      "overflow": 22,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "B",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "Your state",
+      "mode": "candidate",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        224,
+        294.203125,
+        1192,
+        605.171875
+      ],
+      "secWidth": 1192,
+      "fold": 851,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "B",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "Federal budget",
+      "mode": "base",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        224,
+        284.84375,
+        589,
+        536.203125
+      ],
+      "secWidth": 1192,
+      "fold": 851,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "B",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "Federal budget",
+      "mode": "candidate",
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        224,
+        276.84375,
+        1192,
+        529.234375
+      ],
+      "secWidth": 1192,
+      "fold": 851,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "B",
+      "q": 4,
+      "nav": "Energy",
+      "sub": "Your grid",
+      "mode": "base",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 2,
+      "panelBounds": [
+        224,
+        177.1875,
+        1192,
+        342.4375
+      ],
+      "secWidth": 1192,
+      "fold": 851,
+      "overflow": 0,
+      "kpiVisible": false,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "B",
+      "q": 4,
+      "nav": "Energy",
+      "sub": "Your grid",
+      "mode": "candidate",
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()"
+      ],
+      "panel": true,
+      "fragments": 1,
+      "panelBounds": [
+        224,
+        318.203125,
+        1192,
+        587.203125
+      ],
+      "secWidth": 1192,
+      "fold": 851,
+      "overflow": 0,
+      "kpiVisible": true,
+      "clipped": 0,
+      "modelHash": "8bcc14524e24be75255c0f7382532e1d3855581aab66553ba8ecf8d89dd3c977"
+    }
+  ],
+  "checks": [
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "off",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "The nation",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "off",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "Your state",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "off",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "Federal budget",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "off",
+      "q": 0,
+      "nav": "Energy",
+      "sub": "Your grid",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "off",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "The nation",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "off",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "Your state",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "off",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "Federal budget",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "off",
+      "q": 4,
+      "nav": "Energy",
+      "sub": "Your grid",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "A",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "The nation",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "A",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "Your state",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "A",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "Federal budget",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "A",
+      "q": 0,
+      "nav": "Energy",
+      "sub": "Your grid",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "A",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "The nation",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "A",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "Your state",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "A",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "Federal budget",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "A",
+      "q": 4,
+      "nav": "Energy",
+      "sub": "Your grid",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "B",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "The nation",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "B",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "Your state",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "B",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "Federal budget",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "B",
+      "q": 0,
+      "nav": "Energy",
+      "sub": "Your grid",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "B",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "The nation",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "B",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "Your state",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "B",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "Federal budget",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "v": "B",
+      "q": 4,
+      "nav": "Energy",
+      "sub": "Your grid",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "off",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "The nation",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "off",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "Your state",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "off",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "Federal budget",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "off",
+      "q": 0,
+      "nav": "Energy",
+      "sub": "Your grid",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "off",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "The nation",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "off",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "Your state",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "off",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "Federal budget",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "off",
+      "q": 4,
+      "nav": "Energy",
+      "sub": "Your grid",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "A",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "The nation",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "A",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "Your state",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "A",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "Federal budget",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "A",
+      "q": 0,
+      "nav": "Energy",
+      "sub": "Your grid",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "A",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "The nation",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "A",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "Your state",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "A",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "Federal budget",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "A",
+      "q": 4,
+      "nav": "Energy",
+      "sub": "Your grid",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "B",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "The nation",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "B",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "Your state",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "B",
+      "q": 0,
+      "nav": "Economy",
+      "sub": "Federal budget",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "B",
+      "q": 0,
+      "nav": "Energy",
+      "sub": "Your grid",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "B",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "The nation",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "B",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "Your state",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "B",
+      "q": 4,
+      "nav": "Economy",
+      "sub": "Federal budget",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "v": "B",
+      "q": 4,
+      "nav": "Energy",
+      "sub": "Your grid",
+      "model": true,
+      "actions": true,
+      "overflow": true,
+      "fullPanel": true,
+      "fold": true,
+      "kpi": true
+    }
+  ],
+  "errors": []
+}

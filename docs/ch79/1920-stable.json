@@ -1,0 +1,4308 @@
+{
+  "query": "?ch76=on&ch70c=B&ch70h=A&ch67l=A&ch67s=B&ch59=on&ch59v=A&ch57=B&elx=1&ofx=1",
+  "cases": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "before",
+      "route": "Office",
+      "screen": "Office",
+      "mainOverflow": 0,
+      "docOverflow": 0,
+      "seen": 95,
+      "small": 16,
+      "smallExamples": [
+        {
+          "s": "State legislature · Q1 2027",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Schedule slots",
+          "size": 10,
+          "cls": ""
+        },
+        {
+          "s": "Office budget",
+          "size": 10,
+          "cls": ""
+        },
+        {
+          "s": "Staff",
+          "size": 10,
+          "cls": ""
+        },
+        {
+          "s": "Campaign funds",
+          "size": 10,
+          "cls": ""
+        },
+        {
+          "s": "Waiting on you",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Next on the calendar",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "free",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "5k/qtr",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "free",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "free",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Briefing · Q1 2027 · from your own desk",
+          "size": 10,
+          "cls": ""
+        }
+      ],
+      "minFont": 10,
+      "fonts": {
+        "Georgia": 23,
+        "Segoe UI": 72
+      },
+      "clipCount": 0,
+      "clip": [],
+      "controls": 23,
+      "unnamed": 5,
+      "actions": [
+        "G.guideOff=1;render()",
+        "hire()",
+        "hire()",
+        "letGo()",
+        "openPro(0)",
+        "openPro(1)",
+        "openPro(21)",
+        "openPro(98)",
+        "stSet('ofx',0)",
+        "stSet('ofx',1)",
+        "stSet('ofx',2)",
+        "stSet('ofx',3)",
+        "tab='Draft';render()",
+        "tab='Draft';render()",
+        "tab='Elections';render()",
+        "tab='Legislature';render()",
+        "tab='News';render()",
+        "tab='People';render()",
+        "togglePlat('edu')",
+        "togglePlat('hlt')",
+        "togglePlat('hou')",
+        "togglePlat('inf')",
+        "togglePlat('wel')"
+      ],
+      "fontsReady": [
+        true,
+        true
+      ],
+      "fontFaceCount": 0,
+      "loadedFaces": [],
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "cf799bb0b212c2769279a190b029d8a436c9af9d9893120ab6bbe2a209e6e4e2"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "before",
+      "route": "Stories",
+      "screen": "Stories",
+      "mainOverflow": 0,
+      "docOverflow": 0,
+      "seen": 60,
+      "small": 4,
+      "smallExamples": [
+        {
+          "s": "In the papers",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "Elsewhere, and who remembers you",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "Around the country",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "Who remembers you",
+          "size": 10.5,
+          "cls": ""
+        }
+      ],
+      "minFont": 10.5,
+      "fonts": {
+        "Georgia": 15,
+        "Segoe UI": 45
+      },
+      "clipCount": 0,
+      "clip": [],
+      "controls": 3,
+      "unnamed": 0,
+      "actions": [],
+      "fontsReady": [
+        true,
+        true
+      ],
+      "fontFaceCount": 0,
+      "loadedFaces": [],
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "e8e2b68fc490dc2333969e8e6aa449a0a86f9f659eb3ed585427119945fc972a"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "before",
+      "route": "People",
+      "screen": "People",
+      "mainOverflow": 0,
+      "docOverflow": 0,
+      "seen": 149,
+      "small": 68,
+      "smallExamples": [
+        {
+          "s": "Who’s who",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Party",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Relationship",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Sort by",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Relationships · State House",
+          "size": 10.5,
+          "cls": "command-kicker"
+        },
+        {
+          "s": "Friendly 0",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "0%",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Neutral 98",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "100%",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Wary 0",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "0%",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Nobody in this chamber is a friend or a rival yet. The bar fills only as you dea",
+          "size": 10.5,
+          "cls": "relationship-bar-note"
+        }
+      ],
+      "minFont": 10,
+      "fonts": {
+        "Georgia": 24,
+        "Segoe UI": 125
+      },
+      "clipCount": 0,
+      "clip": [],
+      "controls": 119,
+      "unnamed": 0,
+      "actions": [
+        "PCH='FORMER';render()",
+        "PCH='SH';render()",
+        "PCH='SS';render()",
+        "PCH='USH';render()",
+        "PCH='USS';render()",
+        "PPF='all';PRF='all';PSORT='role';PQ='';render()",
+        "mtAsk(23)",
+        "mtAsk(49)",
+        "mtAsk(84)",
+        "mtAsk(88)",
+        "openPro(1)",
+        "openPro(10)",
+        "openPro(11)",
+        "openPro(12)",
+        "openPro(12)",
+        "openPro(13)",
+        "openPro(14)",
+        "openPro(15)",
+        "openPro(16)",
+        "openPro(17)",
+        "openPro(18)",
+        "openPro(19)",
+        "openPro(2)",
+        "openPro(20)",
+        "openPro(21)",
+        "openPro(21)",
+        "openPro(22)",
+        "openPro(22)",
+        "openPro(23)",
+        "openPro(23)",
+        "openPro(23)",
+        "openPro(24)",
+        "openPro(25)",
+        "openPro(26)",
+        "openPro(27)",
+        "openPro(28)",
+        "openPro(29)",
+        "openPro(3)",
+        "openPro(3)",
+        "openPro(30)",
+        "openPro(31)",
+        "openPro(32)",
+        "openPro(33)",
+        "openPro(33)",
+        "openPro(34)",
+        "openPro(35)",
+        "openPro(36)",
+        "openPro(36)",
+        "openPro(37)",
+        "openPro(38)",
+        "openPro(38)",
+        "openPro(39)",
+        "openPro(4)",
+        "openPro(4)",
+        "openPro(40)",
+        "openPro(41)",
+        "openPro(42)",
+        "openPro(43)",
+        "openPro(44)",
+        "openPro(45)",
+        "openPro(45)",
+        "openPro(46)",
+        "openPro(46)",
+        "openPro(47)",
+        "openPro(48)",
+        "openPro(48)",
+        "openPro(49)",
+        "openPro(49)",
+        "openPro(49)",
+        "openPro(5)",
+        "openPro(50)",
+        "openPro(51)",
+        "openPro(52)",
+        "openPro(53)",
+        "openPro(53)",
+        "openPro(54)",
+        "openPro(55)",
+        "openPro(56)",
+        "openPro(56)",
+        "openPro(57)",
+        "openPro(58)",
+        "openPro(58)",
+        "openPro(59)",
+        "openPro(6)",
+        "openPro(6)",
+        "openPro(60)",
+        "openPro(61)",
+        "openPro(61)",
+        "openPro(62)",
+        "openPro(62)",
+        "openPro(63)",
+        "openPro(63)",
+        "openPro(64)",
+        "openPro(65)",
+        "openPro(66)",
+        "openPro(67)",
+        "openPro(68)",
+        "openPro(68)",
+        "openPro(69)",
+        "openPro(7)",
+        "openPro(7)",
+        "openPro(70)",
+        "openPro(71)",
+        "openPro(72)",
+        "openPro(73)",
+        "openPro(73)",
+        "openPro(74)",
+        "openPro(74)",
+        "openPro(75)",
+        "openPro(75)",
+        "openPro(76)",
+        "openPro(77)",
+        "openPro(78)",
+        "openPro(78)",
+        "openPro(79)",
+        "openPro(79)",
+        "openPro(8)",
+        "openPro(8)",
+        "openPro(80)",
+        "openPro(80)",
+        "openPro(81)",
+        "openPro(81)",
+        "openPro(82)",
+        "openPro(83)",
+        "openPro(84)",
+        "openPro(84)",
+        "openPro(84)",
+        "openPro(85)",
+        "openPro(86)",
+        "openPro(87)",
+        "openPro(88)",
+        "openPro(88)",
+        "openPro(88)",
+        "openPro(89)",
+        "openPro(89)",
+        "openPro(9)",
+        "openPro(9)",
+        "openPro(90)",
+        "openPro(91)",
+        "openPro(91)",
+        "openPro(92)",
+        "openPro(93)",
+        "openPro(94)",
+        "openPro(95)",
+        "openPro(95)",
+        "openPro(96)",
+        "openPro(97)",
+        "openPro(98)"
+      ],
+      "fontsReady": [
+        true,
+        true
+      ],
+      "fontFaceCount": 0,
+      "loadedFaces": [],
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "348280455efb2513f6ef0accc75676a1bd6c4fb69b8cb518efbb47e0b6419f67"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "before",
+      "route": "Elections",
+      "screen": "Elections",
+      "mainOverflow": 0,
+      "docOverflow": 0,
+      "seen": 104,
+      "small": 13,
+      "smallExamples": [
+        {
+          "s": "No race this cycle · 2028",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "open",
+          "size": 11,
+          "cls": "rk-tag go"
+        },
+        {
+          "s": "not yet",
+          "size": 11,
+          "cls": "rk-tag "
+        },
+        {
+          "s": "not yet",
+          "size": 11,
+          "cls": "rk-tag "
+        },
+        {
+          "s": "The 2028 election",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "State House of Representatives",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "What the office does",
+          "size": 10.5,
+          "cls": "ch"
+        },
+        {
+          "s": "Political viability:",
+          "size": 10.5,
+          "cls": "ch"
+        },
+        {
+          "s": "Incumbent",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "Inside the State House",
+          "size": 10.5,
+          "cls": "ch"
+        },
+        {
+          "s": "The record you run on",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "Platform promises",
+          "size": 10.5,
+          "cls": "ch"
+        }
+      ],
+      "minFont": 10.5,
+      "fonts": {
+        "Georgia": 19,
+        "Segoe UI": 85
+      },
+      "clipCount": 0,
+      "clip": [],
+      "controls": 13,
+      "unnamed": 0,
+      "actions": [
+        "cdAsk('none')",
+        "cdAsk('seat')",
+        "cdSel('gov')",
+        "cdSel('pres')",
+        "cdSel('seat')",
+        "cdSel('ss')",
+        "cdSel('ush')",
+        "cdSel('uss')",
+        "fund()",
+        "stSet('elx',0)",
+        "stSet('elx',1)",
+        "stSet('elx',2)",
+        "stSet('elx',3)"
+      ],
+      "fontsReady": [
+        true,
+        true
+      ],
+      "fontFaceCount": 0,
+      "loadedFaces": [],
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "3d4cea2b04325848c002d579007fbf6658387b44862e89b1029c908c3ebd18ca"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "before",
+      "route": "Legislature",
+      "screen": "Legislature",
+      "mainOverflow": 0,
+      "docOverflow": 0,
+      "seen": 89,
+      "small": 27,
+      "smallExamples": [
+        {
+          "s": "Legislature · Ohio · Q1 2027",
+          "size": 11,
+          "cls": "cir-kicker"
+        },
+        {
+          "s": "State House",
+          "size": 11,
+          "cls": "lgx-chamber on"
+        },
+        {
+          "s": "State Senate",
+          "size": 11,
+          "cls": "lgx-chamber"
+        },
+        {
+          "s": "U.S. House",
+          "size": 11,
+          "cls": "lgx-chamber"
+        },
+        {
+          "s": "U.S. Senate",
+          "size": 11,
+          "cls": "lgx-chamber"
+        },
+        {
+          "s": "4 slots left",
+          "size": 9.5,
+          "cls": "lgx-chip"
+        },
+        {
+          "s": "Draft a bill",
+          "size": 11.5,
+          "cls": "lgx-btn"
+        },
+        {
+          "s": "Speaker",
+          "size": 10,
+          "cls": ""
+        },
+        {
+          "s": "R · Mainstream Republicans",
+          "size": 11.5,
+          "cls": ""
+        },
+        {
+          "s": "Minority leader",
+          "size": 10,
+          "cls": ""
+        },
+        {
+          "s": "D · Blue Dog Coalition",
+          "size": 11.5,
+          "cls": ""
+        },
+        {
+          "s": "Governor",
+          "size": 10,
+          "cls": ""
+        }
+      ],
+      "minFont": 9.5,
+      "fonts": {
+        "Georgia": 22,
+        "Segoe UI": 67
+      },
+      "clipCount": 0,
+      "clip": [],
+      "controls": 16,
+      "unnamed": 0,
+      "actions": [
+        "CHV='SH';HM='party';render()",
+        "CHV='SS';HM='party';render()",
+        "CHV='USH';HM='party';render()",
+        "CHV='USS';HM='party';render()",
+        "HM='b1';render()",
+        "LGX.openMember()",
+        "openPro(0)",
+        "openPro(1)",
+        "openPro(10)",
+        "openPro(11)",
+        "openPro(12)",
+        "openPro(13)",
+        "openPro(14)",
+        "openPro(15)",
+        "openPro(1568)",
+        "openPro(16)",
+        "openPro(17)",
+        "openPro(18)",
+        "openPro(19)",
+        "openPro(2)",
+        "openPro(20)",
+        "openPro(21)",
+        "openPro(21)",
+        "openPro(21)",
+        "openPro(22)",
+        "openPro(23)",
+        "openPro(23)",
+        "openPro(24)",
+        "openPro(25)",
+        "openPro(26)",
+        "openPro(27)",
+        "openPro(28)",
+        "openPro(29)",
+        "openPro(3)",
+        "openPro(30)",
+        "openPro(31)",
+        "openPro(32)",
+        "openPro(33)",
+        "openPro(34)",
+        "openPro(35)",
+        "openPro(36)",
+        "openPro(37)",
+        "openPro(38)",
+        "openPro(39)",
+        "openPro(4)",
+        "openPro(4)",
+        "openPro(40)",
+        "openPro(41)",
+        "openPro(42)",
+        "openPro(43)",
+        "openPro(44)",
+        "openPro(45)",
+        "openPro(45)",
+        "openPro(46)",
+        "openPro(47)",
+        "openPro(48)",
+        "openPro(49)",
+        "openPro(5)",
+        "openPro(50)",
+        "openPro(51)",
+        "openPro(52)",
+        "openPro(53)",
+        "openPro(54)",
+        "openPro(55)",
+        "openPro(56)",
+        "openPro(56)",
+        "openPro(57)",
+        "openPro(58)",
+        "openPro(59)",
+        "openPro(6)",
+        "openPro(60)",
+        "openPro(61)",
+        "openPro(62)",
+        "openPro(63)",
+        "openPro(64)",
+        "openPro(65)",
+        "openPro(66)",
+        "openPro(67)",
+        "openPro(68)",
+        "openPro(69)",
+        "openPro(7)",
+        "openPro(70)",
+        "openPro(71)",
+        "openPro(72)",
+        "openPro(73)",
+        "openPro(74)",
+        "openPro(75)",
+        "openPro(75)",
+        "openPro(76)",
+        "openPro(77)",
+        "openPro(78)",
+        "openPro(79)",
+        "openPro(8)",
+        "openPro(80)",
+        "openPro(81)",
+        "openPro(82)",
+        "openPro(83)",
+        "openPro(84)",
+        "openPro(85)",
+        "openPro(86)",
+        "openPro(87)",
+        "openPro(88)",
+        "openPro(89)",
+        "openPro(9)",
+        "openPro(90)",
+        "openPro(91)",
+        "openPro(92)",
+        "openPro(93)",
+        "openPro(94)",
+        "openPro(95)",
+        "openPro(95)",
+        "openPro(96)",
+        "openPro(97)",
+        "openPro(98)",
+        "tab='Draft';render()"
+      ],
+      "fontsReady": [
+        true,
+        true
+      ],
+      "fontFaceCount": 0,
+      "loadedFaces": [],
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "66e08ef23dc5b80ad1f7d15f44f49d047d09032dd1acceda66e044008265ba3b"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "before",
+      "route": "Draft",
+      "screen": "Draft",
+      "mainOverflow": 0,
+      "docOverflow": 0,
+      "seen": 67,
+      "small": 8,
+      "smallExamples": [
+        {
+          "s": "Drafting desk",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Office of legislative counsel",
+          "size": 10.5,
+          "cls": "command-kicker"
+        },
+        {
+          "s": "Working draft",
+          "size": 11,
+          "cls": "draft-workspace-state"
+        },
+        {
+          "s": "Bill drafting desk",
+          "size": 10.5,
+          "cls": "ch"
+        },
+        {
+          "s": "Bill title",
+          "size": 11,
+          "cls": "dfl"
+        },
+        {
+          "s": "Legislative text",
+          "size": 11,
+          "cls": "dfl"
+        },
+        {
+          "s": "What the desk understands",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "The process",
+          "size": 10.5,
+          "cls": ""
+        }
+      ],
+      "minFont": 10.5,
+      "fonts": {
+        "Georgia": 12,
+        "Segoe UI": 55
+      },
+      "clipCount": 0,
+      "clip": [],
+      "controls": 13,
+      "unnamed": 0,
+      "actions": [
+        "addTpl(0)",
+        "addTpl(1)",
+        "addTpl(2)",
+        "addTpl(3)",
+        "addTpl(4)",
+        "addTpl(5)",
+        "addTpl(6)",
+        "addTpl(7)",
+        "addTpl(8)",
+        "addTpl(9)",
+        "an()",
+        "dfNew()",
+        "dfSave()"
+      ],
+      "fontsReady": [
+        true,
+        true
+      ],
+      "fontFaceCount": 0,
+      "loadedFaces": [],
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "ddf1358ec111a1c9b098324f68be7b314f1c845c74a89488b0a487f0b92e5651"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "before",
+      "route": "Laws",
+      "screen": "Laws",
+      "mainOverflow": 0,
+      "docOverflow": 0,
+      "seen": 56,
+      "small": 0,
+      "smallExamples": [],
+      "minFont": 12,
+      "fonts": {
+        "Georgia": 13,
+        "Segoe UI": 43
+      },
+      "clipCount": 0,
+      "clip": [],
+      "controls": 2,
+      "unnamed": 0,
+      "actions": [],
+      "fontsReady": [
+        true,
+        true
+      ],
+      "fontFaceCount": 0,
+      "loadedFaces": [],
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "7ab79f9f5f5473d43f63670fbb7268021eee3f5f7a86f1240f28641a121365cc"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "before",
+      "route": "Executive",
+      "screen": "Executive",
+      "mainOverflow": 0,
+      "docOverflow": 0,
+      "seen": 89,
+      "small": 12,
+      "smallExamples": [
+        {
+          "s": "Executive branch",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "State of Ohio",
+          "size": 9.5,
+          "cls": ""
+        },
+        {
+          "s": "Orders in force",
+          "size": 9,
+          "cls": ""
+        },
+        {
+          "s": "No order in force.",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Before the court",
+          "size": 9,
+          "cls": ""
+        },
+        {
+          "s": "No case pending.",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Awaiting signature",
+          "size": 9,
+          "cls": ""
+        },
+        {
+          "s": "Nothing from the chamber.",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Department",
+          "size": 9,
+          "cls": ""
+        },
+        {
+          "s": "Head",
+          "size": 9,
+          "cls": ""
+        },
+        {
+          "s": "Performance",
+          "size": 9,
+          "cls": ""
+        },
+        {
+          "s": "Watch",
+          "size": 9,
+          "cls": ""
+        }
+      ],
+      "minFont": 9,
+      "fonts": {
+        "Georgia": 19,
+        "Segoe UI": 70
+      },
+      "clipCount": 0,
+      "clip": [],
+      "controls": 17,
+      "unnamed": 0,
+      "actions": [
+        "openPro(1577)",
+        "openPro(1577)",
+        "openPro(1578)",
+        "openPro(1578)",
+        "openPro(1579)",
+        "openPro(1579)",
+        "openPro(1580)",
+        "openPro(1580)",
+        "openPro(1581)",
+        "openPro(1581)",
+        "openPro(1582)",
+        "openPro(1582)",
+        "openPro(1583)",
+        "openPro(1583)",
+        "xgSet('')",
+        "xgSet('a')",
+        "xgSet('b')"
+      ],
+      "fontsReady": [
+        true,
+        true
+      ],
+      "fontFaceCount": 0,
+      "loadedFaces": [],
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "616c4bb1e704a029f1127fd31bc5bd67581aa51fe0c889128400c6b3868af98a"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "before",
+      "route": "Courts",
+      "screen": "Courts",
+      "mainOverflow": 0,
+      "docOverflow": 0,
+      "seen": 80,
+      "small": 30,
+      "smallExamples": [
+        {
+          "s": "Federal bench · Q1 2027",
+          "size": 10.5,
+          "cls": "command-kicker"
+        },
+        {
+          "s": "Seats",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "confirmed",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "Docket",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "cases pending",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "Precedent",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "binding rulings",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "Next ruling",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "scheduled",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "The justices",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "The bench is",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "evenly split",
+          "size": 11,
+          "cls": ""
+        }
+      ],
+      "minFont": 10,
+      "fonts": {
+        "Georgia": 22,
+        "Segoe UI": 58
+      },
+      "clipCount": 0,
+      "clip": [],
+      "controls": 13,
+      "unnamed": 0,
+      "actions": [
+        "CTV='F';CTC=null;render()",
+        "CTV='S';CTC=null;render()",
+        "openPro(1584)",
+        "openPro(1585)",
+        "openPro(1586)",
+        "openPro(1587)",
+        "openPro(1588)",
+        "openPro(1589)",
+        "openPro(1590)",
+        "openPro(1591)",
+        "openPro(1592)"
+      ],
+      "fontsReady": [
+        true,
+        true
+      ],
+      "fontFaceCount": 0,
+      "loadedFaces": [],
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "118c6e24688fc72a473a7531dda91755a22874f30379268d3b38e7c98b20d339"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "before",
+      "route": "Justice",
+      "screen": "Justice",
+      "mainOverflow": 0,
+      "docOverflow": 0,
+      "seen": 100,
+      "small": 16,
+      "smallExamples": [
+        {
+          "s": "Violent crime",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "per 100,000 residents",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Property crime",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "per 100,000",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Prisons",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "34,252 of 35,679 beds",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Re-offending",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "released and re-arrested within 3 years",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Police",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "officers per 1,000 residents",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Convictions",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "of cases filed end in conviction · courts keeping up",
+          "size": 11,
+          "cls": ""
+        }
+      ],
+      "minFont": 10.5,
+      "fonts": {
+        "Georgia": 18,
+        "Segoe UI": 82
+      },
+      "clipCount": 0,
+      "clip": [],
+      "controls": 11,
+      "unnamed": 0,
+      "actions": [
+        "JSUB='cmp';render()",
+        "JSUB='st';render()",
+        "jDraft(0)",
+        "jDraft(1)",
+        "jDraft(2)",
+        "jDraft(3)",
+        "jDraft(4)",
+        "jDraft(5)",
+        "jDraft(6)",
+        "jDraft(7)",
+        "jDraft(8)"
+      ],
+      "fontsReady": [
+        true,
+        true
+      ],
+      "fontFaceCount": 0,
+      "loadedFaces": [],
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "e968ac57d28f55186b946a41f51928f2bb67383637a90adfc3a350a0ed2e0bd1"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "before",
+      "route": "State",
+      "screen": "State",
+      "mainOverflow": 0,
+      "docOverflow": 0,
+      "seen": 73,
+      "small": 5,
+      "smallExamples": [
+        {
+          "s": "The Nation",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Union",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "The United States",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "Ohio · your state",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "Conditions at home",
+          "size": 10.5,
+          "cls": ""
+        }
+      ],
+      "minFont": 10.5,
+      "fonts": {
+        "Georgia": 13,
+        "Segoe UI": 60
+      },
+      "clipCount": 0,
+      "clip": [],
+      "controls": 7,
+      "unnamed": 0,
+      "actions": [
+        "kp='b';render()",
+        "kp='h';render()",
+        "kp='pop';render()",
+        "kp='pov';render()",
+        "kp='u';render()",
+        "kp='w';render()",
+        "selSt('AK')",
+        "selSt('AL')",
+        "selSt('AR')",
+        "selSt('AZ')",
+        "selSt('CA')",
+        "selSt('CO')",
+        "selSt('CT')",
+        "selSt('DC')",
+        "selSt('DE')",
+        "selSt('FL')",
+        "selSt('GA')",
+        "selSt('HI')",
+        "selSt('IA')",
+        "selSt('ID')",
+        "selSt('IL')",
+        "selSt('IN')",
+        "selSt('KS')",
+        "selSt('KY')",
+        "selSt('LA')",
+        "selSt('MA')",
+        "selSt('MD')",
+        "selSt('ME')",
+        "selSt('MI')",
+        "selSt('MN')",
+        "selSt('MO')",
+        "selSt('MS')",
+        "selSt('MT')",
+        "selSt('NC')",
+        "selSt('ND')",
+        "selSt('NE')",
+        "selSt('NH')",
+        "selSt('NJ')",
+        "selSt('NM')",
+        "selSt('NV')",
+        "selSt('NY')",
+        "selSt('OH')",
+        "selSt('OK')",
+        "selSt('OR')",
+        "selSt('PA')",
+        "selSt('RI')",
+        "selSt('SC')",
+        "selSt('SD')",
+        "selSt('TN')",
+        "selSt('TX')",
+        "selSt('UT')",
+        "selSt('VA')",
+        "selSt('VT')",
+        "selSt('WA')",
+        "selSt('WI')",
+        "selSt('WV')",
+        "selSt('WY')",
+        "stress()"
+      ],
+      "fontsReady": [
+        true,
+        true
+      ],
+      "fontFaceCount": 0,
+      "loadedFaces": [],
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "bec4b6e77b6f0067372d4b84541ce002d7da33b75955d835c5b9979ecf2ecd20"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "before",
+      "route": "Economy",
+      "screen": "Economy",
+      "mainOverflow": 0,
+      "docOverflow": 0,
+      "seen": 100,
+      "small": 28,
+      "smallExamples": [
+        {
+          "s": "Q1 2027",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Single reading",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Q1 2027",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Single reading",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Q1 2027",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Single reading",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Q1 2027",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Single reading",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Growth, prices and jobs",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "Real growth %",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "Q1 2027",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "Inflation %",
+          "size": 10.5,
+          "cls": ""
+        }
+      ],
+      "minFont": 10.5,
+      "fonts": {
+        "Georgia": 21,
+        "Segoe UI": 58,
+        "system-ui": 21
+      },
+      "clipCount": 0,
+      "clip": [],
+      "controls": 3,
+      "unnamed": 0,
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "fontsReady": [
+        true,
+        true
+      ],
+      "fontFaceCount": 0,
+      "loadedFaces": [],
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "33963527fba26f8787f191c9e727167a1cde445536e96acbc7e089767b5610f0"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "before",
+      "route": "Energy",
+      "screen": "Energy",
+      "mainOverflow": 0,
+      "docOverflow": 0,
+      "seen": 115,
+      "small": 14,
+      "smallExamples": [
+        {
+          "s": "Opening grid report",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "Where the power comes from",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "Electricity price",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Spare capacity",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Clean power",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Emissions",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Outages",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Air quality",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Power plants",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "Source",
+          "size": 10,
+          "cls": ""
+        },
+        {
+          "s": "Capacity",
+          "size": 10,
+          "cls": ""
+        },
+        {
+          "s": "Share of output",
+          "size": 10,
+          "cls": ""
+        }
+      ],
+      "minFont": 10,
+      "fonts": {
+        "Georgia": 24,
+        "Segoe UI": 67,
+        "system-ui": 24
+      },
+      "clipCount": 0,
+      "clip": [],
+      "controls": 3,
+      "unnamed": 0,
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()"
+      ],
+      "fontsReady": [
+        true,
+        true
+      ],
+      "fontFaceCount": 0,
+      "loadedFaces": [],
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "e9a4f80801fb131deef8fe850b533725e6db13bba89a9da77b2e4523678dfd98"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "before",
+      "route": "News",
+      "screen": "News",
+      "mainOverflow": 0,
+      "docOverflow": 0,
+      "seen": 68,
+      "small": 6,
+      "smallExamples": [
+        {
+          "s": "News",
+          "size": 11.84,
+          "cls": "mp-tag"
+        },
+        {
+          "s": "Q1 2027",
+          "size": 11.84,
+          "cls": ""
+        },
+        {
+          "s": "From the editors · The Capitol Ledger",
+          "size": 11.84,
+          "cls": ""
+        },
+        {
+          "s": "Poll Watch",
+          "size": 11.84,
+          "cls": ""
+        },
+        {
+          "s": "News",
+          "size": 11.5456,
+          "cls": "mp-tag"
+        },
+        {
+          "s": "Q1 2027",
+          "size": 11.5456,
+          "cls": ""
+        }
+      ],
+      "minFont": 11.5456,
+      "fonts": {
+        "Georgia": 22,
+        "Segoe UI": 45,
+        "monospace": 1
+      },
+      "clipCount": 0,
+      "clip": [],
+      "controls": 13,
+      "unnamed": 0,
+      "actions": [],
+      "fontsReady": [
+        true,
+        true
+      ],
+      "fontFaceCount": 0,
+      "loadedFaces": [],
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "33b273fde10252e7ffa4f91860aaf5a7fba80add2b5bde574730ccf78d6b29ea"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "before",
+      "route": "History",
+      "screen": "History",
+      "mainOverflow": 0,
+      "docOverflow": 0,
+      "seen": 56,
+      "small": 10,
+      "smallExamples": [
+        {
+          "s": "Dana Whitfield: your record",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "laws enacted",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "roll calls",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "attendance",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "with your party",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "promises kept / broken",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Career timeline",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "Voting record",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "Laws you sponsored",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "Allies and rivals",
+          "size": 10.5,
+          "cls": ""
+        }
+      ],
+      "minFont": 10.5,
+      "fonts": {
+        "Georgia": 12,
+        "Segoe UI": 44
+      },
+      "clipCount": 0,
+      "clip": [],
+      "controls": 2,
+      "unnamed": 0,
+      "actions": [
+        "hSet('me')",
+        "hSet('world')"
+      ],
+      "fontsReady": [
+        true,
+        true
+      ],
+      "fontFaceCount": 0,
+      "loadedFaces": [],
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "75d34e8c16c781c55c9d11ef6cec8d2fb446d0cbed9c956a19207de3725713e5"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "after",
+      "route": "Office",
+      "screen": "Office",
+      "mainOverflow": 0,
+      "docOverflow": 0,
+      "seen": 93,
+      "small": 0,
+      "smallExamples": [],
+      "minFont": 12,
+      "fonts": {
+        "Republic Serif": 18,
+        "Republic Sans": 75
+      },
+      "clipCount": 0,
+      "clip": [],
+      "controls": 23,
+      "unnamed": 5,
+      "actions": [
+        "G.guideOff=1;render()",
+        "hire()",
+        "hire()",
+        "letGo()",
+        "openPro(0)",
+        "openPro(1)",
+        "openPro(21)",
+        "openPro(98)",
+        "stSet('ofx',0)",
+        "stSet('ofx',1)",
+        "stSet('ofx',2)",
+        "stSet('ofx',3)",
+        "tab='Draft';render()",
+        "tab='Draft';render()",
+        "tab='Elections';render()",
+        "tab='Legislature';render()",
+        "tab='News';render()",
+        "tab='People';render()",
+        "togglePlat('edu')",
+        "togglePlat('hlt')",
+        "togglePlat('hou')",
+        "togglePlat('inf')",
+        "togglePlat('wel')"
+      ],
+      "fontsReady": [
+        true,
+        true
+      ],
+      "fontFaceCount": 6,
+      "loadedFaces": [
+        "Republic Sans 400",
+        "Republic Sans 600 900",
+        "Republic Serif 400",
+        "Republic Serif 600 900"
+      ],
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "cf799bb0b212c2769279a190b029d8a436c9af9d9893120ab6bbe2a209e6e4e2"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "after",
+      "route": "Stories",
+      "screen": "Stories",
+      "mainOverflow": 0,
+      "docOverflow": 0,
+      "seen": 60,
+      "small": 0,
+      "smallExamples": [],
+      "minFont": 12,
+      "fonts": {
+        "Republic Serif": 10,
+        "Republic Sans": 50
+      },
+      "clipCount": 0,
+      "clip": [],
+      "controls": 3,
+      "unnamed": 0,
+      "actions": [],
+      "fontsReady": [
+        true,
+        true
+      ],
+      "fontFaceCount": 6,
+      "loadedFaces": [
+        "Republic Sans 400",
+        "Republic Sans 600 900",
+        "Republic Serif 400",
+        "Republic Serif 600 900"
+      ],
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "c440261c71d72621c4339e7f4163c68ebae4bd699317f9fcb3a40bb379d1e5f2"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "after",
+      "route": "People",
+      "screen": "People",
+      "mainOverflow": 0,
+      "docOverflow": 0,
+      "seen": 149,
+      "small": 0,
+      "smallExamples": [],
+      "minFont": 12,
+      "fonts": {
+        "Republic Serif": 19,
+        "Republic Sans": 130
+      },
+      "clipCount": 0,
+      "clip": [],
+      "controls": 119,
+      "unnamed": 0,
+      "actions": [
+        "PCH='FORMER';render()",
+        "PCH='SH';render()",
+        "PCH='SS';render()",
+        "PCH='USH';render()",
+        "PCH='USS';render()",
+        "PPF='all';PRF='all';PSORT='role';PQ='';render()",
+        "mtAsk(23)",
+        "mtAsk(49)",
+        "mtAsk(84)",
+        "mtAsk(88)",
+        "openPro(1)",
+        "openPro(10)",
+        "openPro(11)",
+        "openPro(12)",
+        "openPro(12)",
+        "openPro(13)",
+        "openPro(14)",
+        "openPro(15)",
+        "openPro(16)",
+        "openPro(17)",
+        "openPro(18)",
+        "openPro(19)",
+        "openPro(2)",
+        "openPro(20)",
+        "openPro(21)",
+        "openPro(21)",
+        "openPro(22)",
+        "openPro(22)",
+        "openPro(23)",
+        "openPro(23)",
+        "openPro(23)",
+        "openPro(24)",
+        "openPro(25)",
+        "openPro(26)",
+        "openPro(27)",
+        "openPro(28)",
+        "openPro(29)",
+        "openPro(3)",
+        "openPro(3)",
+        "openPro(30)",
+        "openPro(31)",
+        "openPro(32)",
+        "openPro(33)",
+        "openPro(33)",
+        "openPro(34)",
+        "openPro(35)",
+        "openPro(36)",
+        "openPro(36)",
+        "openPro(37)",
+        "openPro(38)",
+        "openPro(38)",
+        "openPro(39)",
+        "openPro(4)",
+        "openPro(4)",
+        "openPro(40)",
+        "openPro(41)",
+        "openPro(42)",
+        "openPro(43)",
+        "openPro(44)",
+        "openPro(45)",
+        "openPro(45)",
+        "openPro(46)",
+        "openPro(46)",
+        "openPro(47)",
+        "openPro(48)",
+        "openPro(48)",
+        "openPro(49)",
+        "openPro(49)",
+        "openPro(49)",
+        "openPro(5)",
+        "openPro(50)",
+        "openPro(51)",
+        "openPro(52)",
+        "openPro(53)",
+        "openPro(53)",
+        "openPro(54)",
+        "openPro(55)",
+        "openPro(56)",
+        "openPro(56)",
+        "openPro(57)",
+        "openPro(58)",
+        "openPro(58)",
+        "openPro(59)",
+        "openPro(6)",
+        "openPro(6)",
+        "openPro(60)",
+        "openPro(61)",
+        "openPro(61)",
+        "openPro(62)",
+        "openPro(62)",
+        "openPro(63)",
+        "openPro(63)",
+        "openPro(64)",
+        "openPro(65)",
+        "openPro(66)",
+        "openPro(67)",
+        "openPro(68)",
+        "openPro(68)",
+        "openPro(69)",
+        "openPro(7)",
+        "openPro(7)",
+        "openPro(70)",
+        "openPro(71)",
+        "openPro(72)",
+        "openPro(73)",
+        "openPro(73)",
+        "openPro(74)",
+        "openPro(74)",
+        "openPro(75)",
+        "openPro(75)",
+        "openPro(76)",
+        "openPro(77)",
+        "openPro(78)",
+        "openPro(78)",
+        "openPro(79)",
+        "openPro(79)",
+        "openPro(8)",
+        "openPro(8)",
+        "openPro(80)",
+        "openPro(80)",
+        "openPro(81)",
+        "openPro(81)",
+        "openPro(82)",
+        "openPro(83)",
+        "openPro(84)",
+        "openPro(84)",
+        "openPro(84)",
+        "openPro(85)",
+        "openPro(86)",
+        "openPro(87)",
+        "openPro(88)",
+        "openPro(88)",
+        "openPro(88)",
+        "openPro(89)",
+        "openPro(89)",
+        "openPro(9)",
+        "openPro(9)",
+        "openPro(90)",
+        "openPro(91)",
+        "openPro(91)",
+        "openPro(92)",
+        "openPro(93)",
+        "openPro(94)",
+        "openPro(95)",
+        "openPro(95)",
+        "openPro(96)",
+        "openPro(97)",
+        "openPro(98)"
+      ],
+      "fontsReady": [
+        true,
+        true
+      ],
+      "fontFaceCount": 6,
+      "loadedFaces": [
+        "Republic Sans 400",
+        "Republic Sans 600 900",
+        "Republic Serif 400",
+        "Republic Serif 600 900"
+      ],
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "bca94c41be83760b10377b0859632300f0e489c9382ec313fd1aed701a0a9568"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "after",
+      "route": "Elections",
+      "screen": "Elections",
+      "mainOverflow": 0,
+      "docOverflow": 0,
+      "seen": 104,
+      "small": 0,
+      "smallExamples": [],
+      "minFont": 12,
+      "fonts": {
+        "Republic Serif": 14,
+        "Republic Sans": 90
+      },
+      "clipCount": 0,
+      "clip": [],
+      "controls": 13,
+      "unnamed": 0,
+      "actions": [
+        "cdAsk('none')",
+        "cdAsk('seat')",
+        "cdSel('gov')",
+        "cdSel('pres')",
+        "cdSel('seat')",
+        "cdSel('ss')",
+        "cdSel('ush')",
+        "cdSel('uss')",
+        "fund()",
+        "stSet('elx',0)",
+        "stSet('elx',1)",
+        "stSet('elx',2)",
+        "stSet('elx',3)"
+      ],
+      "fontsReady": [
+        true,
+        true
+      ],
+      "fontFaceCount": 6,
+      "loadedFaces": [
+        "Republic Sans 400",
+        "Republic Sans 600 900",
+        "Republic Serif 400",
+        "Republic Serif 600 900"
+      ],
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "3d4cea2b04325848c002d579007fbf6658387b44862e89b1029c908c3ebd18ca"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "after",
+      "route": "Legislature",
+      "screen": "Legislature",
+      "mainOverflow": 0,
+      "docOverflow": 0,
+      "seen": 89,
+      "small": 0,
+      "smallExamples": [],
+      "minFont": 12,
+      "fonts": {
+        "Republic Serif": 17,
+        "Republic Sans": 72
+      },
+      "clipCount": 0,
+      "clip": [],
+      "controls": 16,
+      "unnamed": 0,
+      "actions": [
+        "CHV='SH';HM='party';render()",
+        "CHV='SS';HM='party';render()",
+        "CHV='USH';HM='party';render()",
+        "CHV='USS';HM='party';render()",
+        "HM='b1';render()",
+        "LGX.openMember()",
+        "openPro(0)",
+        "openPro(1)",
+        "openPro(10)",
+        "openPro(11)",
+        "openPro(12)",
+        "openPro(13)",
+        "openPro(14)",
+        "openPro(15)",
+        "openPro(1568)",
+        "openPro(16)",
+        "openPro(17)",
+        "openPro(18)",
+        "openPro(19)",
+        "openPro(2)",
+        "openPro(20)",
+        "openPro(21)",
+        "openPro(21)",
+        "openPro(21)",
+        "openPro(22)",
+        "openPro(23)",
+        "openPro(23)",
+        "openPro(24)",
+        "openPro(25)",
+        "openPro(26)",
+        "openPro(27)",
+        "openPro(28)",
+        "openPro(29)",
+        "openPro(3)",
+        "openPro(30)",
+        "openPro(31)",
+        "openPro(32)",
+        "openPro(33)",
+        "openPro(34)",
+        "openPro(35)",
+        "openPro(36)",
+        "openPro(37)",
+        "openPro(38)",
+        "openPro(39)",
+        "openPro(4)",
+        "openPro(4)",
+        "openPro(40)",
+        "openPro(41)",
+        "openPro(42)",
+        "openPro(43)",
+        "openPro(44)",
+        "openPro(45)",
+        "openPro(45)",
+        "openPro(46)",
+        "openPro(47)",
+        "openPro(48)",
+        "openPro(49)",
+        "openPro(5)",
+        "openPro(50)",
+        "openPro(51)",
+        "openPro(52)",
+        "openPro(53)",
+        "openPro(54)",
+        "openPro(55)",
+        "openPro(56)",
+        "openPro(56)",
+        "openPro(57)",
+        "openPro(58)",
+        "openPro(59)",
+        "openPro(6)",
+        "openPro(60)",
+        "openPro(61)",
+        "openPro(62)",
+        "openPro(63)",
+        "openPro(64)",
+        "openPro(65)",
+        "openPro(66)",
+        "openPro(67)",
+        "openPro(68)",
+        "openPro(69)",
+        "openPro(7)",
+        "openPro(70)",
+        "openPro(71)",
+        "openPro(72)",
+        "openPro(73)",
+        "openPro(74)",
+        "openPro(75)",
+        "openPro(75)",
+        "openPro(76)",
+        "openPro(77)",
+        "openPro(78)",
+        "openPro(79)",
+        "openPro(8)",
+        "openPro(80)",
+        "openPro(81)",
+        "openPro(82)",
+        "openPro(83)",
+        "openPro(84)",
+        "openPro(85)",
+        "openPro(86)",
+        "openPro(87)",
+        "openPro(88)",
+        "openPro(89)",
+        "openPro(9)",
+        "openPro(90)",
+        "openPro(91)",
+        "openPro(92)",
+        "openPro(93)",
+        "openPro(94)",
+        "openPro(95)",
+        "openPro(95)",
+        "openPro(96)",
+        "openPro(97)",
+        "openPro(98)",
+        "tab='Draft';render()"
+      ],
+      "fontsReady": [
+        true,
+        true
+      ],
+      "fontFaceCount": 6,
+      "loadedFaces": [
+        "Republic Sans 400",
+        "Republic Sans 600 900",
+        "Republic Serif 400",
+        "Republic Serif 600 900"
+      ],
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "66e08ef23dc5b80ad1f7d15f44f49d047d09032dd1acceda66e044008265ba3b"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "after",
+      "route": "Draft",
+      "screen": "Draft",
+      "mainOverflow": 0,
+      "docOverflow": 0,
+      "seen": 67,
+      "small": 0,
+      "smallExamples": [],
+      "minFont": 12,
+      "fonts": {
+        "Republic Serif": 7,
+        "Republic Sans": 60
+      },
+      "clipCount": 0,
+      "clip": [],
+      "controls": 13,
+      "unnamed": 0,
+      "actions": [
+        "addTpl(0)",
+        "addTpl(1)",
+        "addTpl(2)",
+        "addTpl(3)",
+        "addTpl(4)",
+        "addTpl(5)",
+        "addTpl(6)",
+        "addTpl(7)",
+        "addTpl(8)",
+        "addTpl(9)",
+        "an()",
+        "dfNew()",
+        "dfSave()"
+      ],
+      "fontsReady": [
+        true,
+        true
+      ],
+      "fontFaceCount": 6,
+      "loadedFaces": [
+        "Republic Sans 400",
+        "Republic Sans 600 900",
+        "Republic Serif 400",
+        "Republic Serif 600 900"
+      ],
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "10a6103f31506602f909732af9631b276f752573613bc9c9d898a4e992bf96b5"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "after",
+      "route": "Laws",
+      "screen": "Laws",
+      "mainOverflow": 0,
+      "docOverflow": 0,
+      "seen": 56,
+      "small": 0,
+      "smallExamples": [],
+      "minFont": 12,
+      "fonts": {
+        "Republic Serif": 8,
+        "Republic Sans": 48
+      },
+      "clipCount": 0,
+      "clip": [],
+      "controls": 2,
+      "unnamed": 0,
+      "actions": [],
+      "fontsReady": [
+        true,
+        true
+      ],
+      "fontFaceCount": 6,
+      "loadedFaces": [
+        "Republic Sans 400",
+        "Republic Sans 600 900",
+        "Republic Serif 400",
+        "Republic Serif 600 900"
+      ],
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "17dc364a18c34944c8b11423a93df679fcd90610f43604e2e920420b783f74f5"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "after",
+      "route": "Executive",
+      "screen": "Executive",
+      "mainOverflow": 0,
+      "docOverflow": 0,
+      "seen": 102,
+      "small": 0,
+      "smallExamples": [],
+      "minFont": 12,
+      "fonts": {
+        "Republic Serif": 14,
+        "Republic Sans": 88
+      },
+      "clipCount": 0,
+      "clip": [],
+      "controls": 17,
+      "unnamed": 0,
+      "actions": [
+        "openPro(1577)",
+        "openPro(1577)",
+        "openPro(1578)",
+        "openPro(1578)",
+        "openPro(1579)",
+        "openPro(1579)",
+        "openPro(1580)",
+        "openPro(1580)",
+        "openPro(1581)",
+        "openPro(1581)",
+        "openPro(1582)",
+        "openPro(1582)",
+        "openPro(1583)",
+        "openPro(1583)",
+        "xgSet('')",
+        "xgSet('a')",
+        "xgSet('b')"
+      ],
+      "fontsReady": [
+        true,
+        true
+      ],
+      "fontFaceCount": 6,
+      "loadedFaces": [
+        "Republic Sans 400",
+        "Republic Sans 600 900",
+        "Republic Serif 400",
+        "Republic Serif 600 900"
+      ],
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "90dcea1226595f9c5da8a9e599b32e9665e16d846fbc75765e3b5a5d1a438f44"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "after",
+      "route": "Courts",
+      "screen": "Courts",
+      "mainOverflow": 0,
+      "docOverflow": 0,
+      "seen": 80,
+      "small": 0,
+      "smallExamples": [],
+      "minFont": 12,
+      "fonts": {
+        "Republic Serif": 17,
+        "Republic Sans": 63
+      },
+      "clipCount": 0,
+      "clip": [],
+      "controls": 13,
+      "unnamed": 0,
+      "actions": [
+        "CTV='F';CTC=null;render()",
+        "CTV='S';CTC=null;render()",
+        "openPro(1584)",
+        "openPro(1585)",
+        "openPro(1586)",
+        "openPro(1587)",
+        "openPro(1588)",
+        "openPro(1589)",
+        "openPro(1590)",
+        "openPro(1591)",
+        "openPro(1592)"
+      ],
+      "fontsReady": [
+        true,
+        true
+      ],
+      "fontFaceCount": 6,
+      "loadedFaces": [
+        "Republic Sans 400",
+        "Republic Sans 600 900",
+        "Republic Serif 400",
+        "Republic Serif 600 900"
+      ],
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "118c6e24688fc72a473a7531dda91755a22874f30379268d3b38e7c98b20d339"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "after",
+      "route": "Justice",
+      "screen": "Justice",
+      "mainOverflow": 0,
+      "docOverflow": 0,
+      "seen": 100,
+      "small": 0,
+      "smallExamples": [],
+      "minFont": 12,
+      "fonts": {
+        "Republic Serif": 13,
+        "Republic Sans": 87
+      },
+      "clipCount": 0,
+      "clip": [],
+      "controls": 11,
+      "unnamed": 0,
+      "actions": [
+        "JSUB='cmp';render()",
+        "JSUB='st';render()",
+        "jDraft(0)",
+        "jDraft(1)",
+        "jDraft(2)",
+        "jDraft(3)",
+        "jDraft(4)",
+        "jDraft(5)",
+        "jDraft(6)",
+        "jDraft(7)",
+        "jDraft(8)"
+      ],
+      "fontsReady": [
+        true,
+        true
+      ],
+      "fontFaceCount": 6,
+      "loadedFaces": [
+        "Republic Sans 400",
+        "Republic Sans 600 900",
+        "Republic Serif 400",
+        "Republic Serif 600 900"
+      ],
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "a0d56c86a57770fdbc3118c880f49924ce667cb0502c323025e37f48a458a693"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "after",
+      "route": "State",
+      "screen": "State",
+      "mainOverflow": 0,
+      "docOverflow": 0,
+      "seen": 73,
+      "small": 0,
+      "smallExamples": [],
+      "minFont": 12,
+      "fonts": {
+        "Republic Serif": 8,
+        "Republic Sans": 65
+      },
+      "clipCount": 0,
+      "clip": [],
+      "controls": 7,
+      "unnamed": 0,
+      "actions": [
+        "kp='b';render()",
+        "kp='h';render()",
+        "kp='pop';render()",
+        "kp='pov';render()",
+        "kp='u';render()",
+        "kp='w';render()",
+        "selSt('AK')",
+        "selSt('AL')",
+        "selSt('AR')",
+        "selSt('AZ')",
+        "selSt('CA')",
+        "selSt('CO')",
+        "selSt('CT')",
+        "selSt('DC')",
+        "selSt('DE')",
+        "selSt('FL')",
+        "selSt('GA')",
+        "selSt('HI')",
+        "selSt('IA')",
+        "selSt('ID')",
+        "selSt('IL')",
+        "selSt('IN')",
+        "selSt('KS')",
+        "selSt('KY')",
+        "selSt('LA')",
+        "selSt('MA')",
+        "selSt('MD')",
+        "selSt('ME')",
+        "selSt('MI')",
+        "selSt('MN')",
+        "selSt('MO')",
+        "selSt('MS')",
+        "selSt('MT')",
+        "selSt('NC')",
+        "selSt('ND')",
+        "selSt('NE')",
+        "selSt('NH')",
+        "selSt('NJ')",
+        "selSt('NM')",
+        "selSt('NV')",
+        "selSt('NY')",
+        "selSt('OH')",
+        "selSt('OK')",
+        "selSt('OR')",
+        "selSt('PA')",
+        "selSt('RI')",
+        "selSt('SC')",
+        "selSt('SD')",
+        "selSt('TN')",
+        "selSt('TX')",
+        "selSt('UT')",
+        "selSt('VA')",
+        "selSt('VT')",
+        "selSt('WA')",
+        "selSt('WI')",
+        "selSt('WV')",
+        "selSt('WY')",
+        "stress()"
+      ],
+      "fontsReady": [
+        true,
+        true
+      ],
+      "fontFaceCount": 6,
+      "loadedFaces": [
+        "Republic Sans 400",
+        "Republic Sans 600 900",
+        "Republic Serif 400",
+        "Republic Serif 600 900"
+      ],
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "bec4b6e77b6f0067372d4b84541ce002d7da33b75955d835c5b9979ecf2ecd20"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "after",
+      "route": "Economy",
+      "screen": "Economy",
+      "mainOverflow": 0,
+      "docOverflow": 0,
+      "seen": 97,
+      "small": 0,
+      "smallExamples": [],
+      "minFont": 12,
+      "fonts": {
+        "Republic Serif": 16,
+        "Republic Sans": 81
+      },
+      "clipCount": 0,
+      "clip": [],
+      "controls": 3,
+      "unnamed": 0,
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "fontsReady": [
+        true,
+        true
+      ],
+      "fontFaceCount": 6,
+      "loadedFaces": [
+        "Republic Sans 400",
+        "Republic Sans 600 900",
+        "Republic Sans 400",
+        "Republic Serif 400",
+        "Republic Serif 600 900"
+      ],
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "cbdfb04502728fc88f9b57bd6a3590dc25e2d642e8d5007812bc2da121b05b9c"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "after",
+      "route": "Energy",
+      "screen": "Energy",
+      "mainOverflow": 0,
+      "docOverflow": 0,
+      "seen": 113,
+      "small": 0,
+      "smallExamples": [],
+      "minFont": 12,
+      "fonts": {
+        "Republic Serif": 19,
+        "Republic Sans": 94
+      },
+      "clipCount": 0,
+      "clip": [],
+      "controls": 3,
+      "unnamed": 0,
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()"
+      ],
+      "fontsReady": [
+        true,
+        true
+      ],
+      "fontFaceCount": 6,
+      "loadedFaces": [
+        "Republic Sans 400",
+        "Republic Sans 600 900",
+        "Republic Sans 400",
+        "Republic Serif 400",
+        "Republic Serif 600 900"
+      ],
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "f4a02b214ca95ea1b4093d352dd7557e54dad8c244b558f263c7033410316161"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "after",
+      "route": "News",
+      "screen": "News",
+      "mainOverflow": 0,
+      "docOverflow": 0,
+      "seen": 68,
+      "small": 0,
+      "smallExamples": [],
+      "minFont": 12,
+      "fonts": {
+        "Republic Serif": 6,
+        "Republic Sans": 27,
+        "Segoe UI": 23,
+        "Georgia": 11,
+        "monospace": 1
+      },
+      "clipCount": 0,
+      "clip": [],
+      "controls": 13,
+      "unnamed": 0,
+      "actions": [],
+      "fontsReady": [
+        true,
+        true
+      ],
+      "fontFaceCount": 6,
+      "loadedFaces": [
+        "Republic Sans 400",
+        "Republic Sans 600 900",
+        "Republic Sans 400",
+        "Republic Serif 400",
+        "Republic Serif 600 900"
+      ],
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "33b273fde10252e7ffa4f91860aaf5a7fba80add2b5bde574730ccf78d6b29ea"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "after",
+      "route": "History",
+      "screen": "History",
+      "mainOverflow": 0,
+      "docOverflow": 0,
+      "seen": 56,
+      "small": 0,
+      "smallExamples": [],
+      "minFont": 12,
+      "fonts": {
+        "Republic Serif": 7,
+        "Republic Sans": 49
+      },
+      "clipCount": 0,
+      "clip": [],
+      "controls": 2,
+      "unnamed": 0,
+      "actions": [
+        "hSet('me')",
+        "hSet('world')"
+      ],
+      "fontsReady": [
+        true,
+        true
+      ],
+      "fontFaceCount": 6,
+      "loadedFaces": [
+        "Republic Sans 400",
+        "Republic Sans 600 900",
+        "Republic Sans 400",
+        "Republic Serif 400",
+        "Republic Serif 600 900"
+      ],
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "75d34e8c16c781c55c9d11ef6cec8d2fb446d0cbed9c956a19207de3725713e5"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "off",
+      "route": "Office",
+      "screen": "Office",
+      "mainOverflow": 0,
+      "docOverflow": 0,
+      "seen": 95,
+      "small": 16,
+      "smallExamples": [
+        {
+          "s": "State legislature · Q1 2027",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Schedule slots",
+          "size": 10,
+          "cls": ""
+        },
+        {
+          "s": "Office budget",
+          "size": 10,
+          "cls": ""
+        },
+        {
+          "s": "Staff",
+          "size": 10,
+          "cls": ""
+        },
+        {
+          "s": "Campaign funds",
+          "size": 10,
+          "cls": ""
+        },
+        {
+          "s": "Waiting on you",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Next on the calendar",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "free",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "5k/qtr",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "free",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "free",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Briefing · Q1 2027 · from your own desk",
+          "size": 10,
+          "cls": ""
+        }
+      ],
+      "minFont": 10,
+      "fonts": {
+        "Georgia": 23,
+        "Segoe UI": 72
+      },
+      "clipCount": 0,
+      "clip": [],
+      "controls": 23,
+      "unnamed": 5,
+      "actions": [
+        "G.guideOff=1;render()",
+        "hire()",
+        "hire()",
+        "letGo()",
+        "openPro(0)",
+        "openPro(1)",
+        "openPro(21)",
+        "openPro(98)",
+        "stSet('ofx',0)",
+        "stSet('ofx',1)",
+        "stSet('ofx',2)",
+        "stSet('ofx',3)",
+        "tab='Draft';render()",
+        "tab='Draft';render()",
+        "tab='Elections';render()",
+        "tab='Legislature';render()",
+        "tab='News';render()",
+        "tab='People';render()",
+        "togglePlat('edu')",
+        "togglePlat('hlt')",
+        "togglePlat('hou')",
+        "togglePlat('inf')",
+        "togglePlat('wel')"
+      ],
+      "fontsReady": [
+        false,
+        false
+      ],
+      "fontFaceCount": 6,
+      "loadedFaces": [],
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "cf799bb0b212c2769279a190b029d8a436c9af9d9893120ab6bbe2a209e6e4e2"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "off",
+      "route": "Stories",
+      "screen": "Stories",
+      "mainOverflow": 0,
+      "docOverflow": 0,
+      "seen": 60,
+      "small": 4,
+      "smallExamples": [
+        {
+          "s": "In the papers",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "Elsewhere, and who remembers you",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "Around the country",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "Who remembers you",
+          "size": 10.5,
+          "cls": ""
+        }
+      ],
+      "minFont": 10.5,
+      "fonts": {
+        "Georgia": 15,
+        "Segoe UI": 45
+      },
+      "clipCount": 0,
+      "clip": [],
+      "controls": 3,
+      "unnamed": 0,
+      "actions": [],
+      "fontsReady": [
+        false,
+        false
+      ],
+      "fontFaceCount": 6,
+      "loadedFaces": [],
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "e8e2b68fc490dc2333969e8e6aa449a0a86f9f659eb3ed585427119945fc972a"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "off",
+      "route": "People",
+      "screen": "People",
+      "mainOverflow": 0,
+      "docOverflow": 0,
+      "seen": 149,
+      "small": 68,
+      "smallExamples": [
+        {
+          "s": "Who’s who",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Party",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Relationship",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Sort by",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Relationships · State House",
+          "size": 10.5,
+          "cls": "command-kicker"
+        },
+        {
+          "s": "Friendly 0",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "0%",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Neutral 98",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "100%",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Wary 0",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "0%",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Nobody in this chamber is a friend or a rival yet. The bar fills only as you dea",
+          "size": 10.5,
+          "cls": "relationship-bar-note"
+        }
+      ],
+      "minFont": 10,
+      "fonts": {
+        "Georgia": 24,
+        "Segoe UI": 125
+      },
+      "clipCount": 0,
+      "clip": [],
+      "controls": 119,
+      "unnamed": 0,
+      "actions": [
+        "PCH='FORMER';render()",
+        "PCH='SH';render()",
+        "PCH='SS';render()",
+        "PCH='USH';render()",
+        "PCH='USS';render()",
+        "PPF='all';PRF='all';PSORT='role';PQ='';render()",
+        "mtAsk(23)",
+        "mtAsk(49)",
+        "mtAsk(84)",
+        "mtAsk(88)",
+        "openPro(1)",
+        "openPro(10)",
+        "openPro(11)",
+        "openPro(12)",
+        "openPro(12)",
+        "openPro(13)",
+        "openPro(14)",
+        "openPro(15)",
+        "openPro(16)",
+        "openPro(17)",
+        "openPro(18)",
+        "openPro(19)",
+        "openPro(2)",
+        "openPro(20)",
+        "openPro(21)",
+        "openPro(21)",
+        "openPro(22)",
+        "openPro(22)",
+        "openPro(23)",
+        "openPro(23)",
+        "openPro(23)",
+        "openPro(24)",
+        "openPro(25)",
+        "openPro(26)",
+        "openPro(27)",
+        "openPro(28)",
+        "openPro(29)",
+        "openPro(3)",
+        "openPro(3)",
+        "openPro(30)",
+        "openPro(31)",
+        "openPro(32)",
+        "openPro(33)",
+        "openPro(33)",
+        "openPro(34)",
+        "openPro(35)",
+        "openPro(36)",
+        "openPro(36)",
+        "openPro(37)",
+        "openPro(38)",
+        "openPro(38)",
+        "openPro(39)",
+        "openPro(4)",
+        "openPro(4)",
+        "openPro(40)",
+        "openPro(41)",
+        "openPro(42)",
+        "openPro(43)",
+        "openPro(44)",
+        "openPro(45)",
+        "openPro(45)",
+        "openPro(46)",
+        "openPro(46)",
+        "openPro(47)",
+        "openPro(48)",
+        "openPro(48)",
+        "openPro(49)",
+        "openPro(49)",
+        "openPro(49)",
+        "openPro(5)",
+        "openPro(50)",
+        "openPro(51)",
+        "openPro(52)",
+        "openPro(53)",
+        "openPro(53)",
+        "openPro(54)",
+        "openPro(55)",
+        "openPro(56)",
+        "openPro(56)",
+        "openPro(57)",
+        "openPro(58)",
+        "openPro(58)",
+        "openPro(59)",
+        "openPro(6)",
+        "openPro(6)",
+        "openPro(60)",
+        "openPro(61)",
+        "openPro(61)",
+        "openPro(62)",
+        "openPro(62)",
+        "openPro(63)",
+        "openPro(63)",
+        "openPro(64)",
+        "openPro(65)",
+        "openPro(66)",
+        "openPro(67)",
+        "openPro(68)",
+        "openPro(68)",
+        "openPro(69)",
+        "openPro(7)",
+        "openPro(7)",
+        "openPro(70)",
+        "openPro(71)",
+        "openPro(72)",
+        "openPro(73)",
+        "openPro(73)",
+        "openPro(74)",
+        "openPro(74)",
+        "openPro(75)",
+        "openPro(75)",
+        "openPro(76)",
+        "openPro(77)",
+        "openPro(78)",
+        "openPro(78)",
+        "openPro(79)",
+        "openPro(79)",
+        "openPro(8)",
+        "openPro(8)",
+        "openPro(80)",
+        "openPro(80)",
+        "openPro(81)",
+        "openPro(81)",
+        "openPro(82)",
+        "openPro(83)",
+        "openPro(84)",
+        "openPro(84)",
+        "openPro(84)",
+        "openPro(85)",
+        "openPro(86)",
+        "openPro(87)",
+        "openPro(88)",
+        "openPro(88)",
+        "openPro(88)",
+        "openPro(89)",
+        "openPro(89)",
+        "openPro(9)",
+        "openPro(9)",
+        "openPro(90)",
+        "openPro(91)",
+        "openPro(91)",
+        "openPro(92)",
+        "openPro(93)",
+        "openPro(94)",
+        "openPro(95)",
+        "openPro(95)",
+        "openPro(96)",
+        "openPro(97)",
+        "openPro(98)"
+      ],
+      "fontsReady": [
+        false,
+        false
+      ],
+      "fontFaceCount": 6,
+      "loadedFaces": [],
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "348280455efb2513f6ef0accc75676a1bd6c4fb69b8cb518efbb47e0b6419f67"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "off",
+      "route": "Elections",
+      "screen": "Elections",
+      "mainOverflow": 0,
+      "docOverflow": 0,
+      "seen": 104,
+      "small": 13,
+      "smallExamples": [
+        {
+          "s": "No race this cycle · 2028",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "open",
+          "size": 11,
+          "cls": "rk-tag go"
+        },
+        {
+          "s": "not yet",
+          "size": 11,
+          "cls": "rk-tag "
+        },
+        {
+          "s": "not yet",
+          "size": 11,
+          "cls": "rk-tag "
+        },
+        {
+          "s": "The 2028 election",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "State House of Representatives",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "What the office does",
+          "size": 10.5,
+          "cls": "ch"
+        },
+        {
+          "s": "Political viability:",
+          "size": 10.5,
+          "cls": "ch"
+        },
+        {
+          "s": "Incumbent",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "Inside the State House",
+          "size": 10.5,
+          "cls": "ch"
+        },
+        {
+          "s": "The record you run on",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "Platform promises",
+          "size": 10.5,
+          "cls": "ch"
+        }
+      ],
+      "minFont": 10.5,
+      "fonts": {
+        "Georgia": 19,
+        "Segoe UI": 85
+      },
+      "clipCount": 0,
+      "clip": [],
+      "controls": 13,
+      "unnamed": 0,
+      "actions": [
+        "cdAsk('none')",
+        "cdAsk('seat')",
+        "cdSel('gov')",
+        "cdSel('pres')",
+        "cdSel('seat')",
+        "cdSel('ss')",
+        "cdSel('ush')",
+        "cdSel('uss')",
+        "fund()",
+        "stSet('elx',0)",
+        "stSet('elx',1)",
+        "stSet('elx',2)",
+        "stSet('elx',3)"
+      ],
+      "fontsReady": [
+        false,
+        false
+      ],
+      "fontFaceCount": 6,
+      "loadedFaces": [],
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "3d4cea2b04325848c002d579007fbf6658387b44862e89b1029c908c3ebd18ca"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "off",
+      "route": "Legislature",
+      "screen": "Legislature",
+      "mainOverflow": 0,
+      "docOverflow": 0,
+      "seen": 89,
+      "small": 27,
+      "smallExamples": [
+        {
+          "s": "Legislature · Ohio · Q1 2027",
+          "size": 11,
+          "cls": "cir-kicker"
+        },
+        {
+          "s": "State House",
+          "size": 11,
+          "cls": "lgx-chamber on"
+        },
+        {
+          "s": "State Senate",
+          "size": 11,
+          "cls": "lgx-chamber"
+        },
+        {
+          "s": "U.S. House",
+          "size": 11,
+          "cls": "lgx-chamber"
+        },
+        {
+          "s": "U.S. Senate",
+          "size": 11,
+          "cls": "lgx-chamber"
+        },
+        {
+          "s": "4 slots left",
+          "size": 9.5,
+          "cls": "lgx-chip"
+        },
+        {
+          "s": "Draft a bill",
+          "size": 11.5,
+          "cls": "lgx-btn"
+        },
+        {
+          "s": "Speaker",
+          "size": 10,
+          "cls": ""
+        },
+        {
+          "s": "R · Mainstream Republicans",
+          "size": 11.5,
+          "cls": ""
+        },
+        {
+          "s": "Minority leader",
+          "size": 10,
+          "cls": ""
+        },
+        {
+          "s": "D · Blue Dog Coalition",
+          "size": 11.5,
+          "cls": ""
+        },
+        {
+          "s": "Governor",
+          "size": 10,
+          "cls": ""
+        }
+      ],
+      "minFont": 9.5,
+      "fonts": {
+        "Georgia": 22,
+        "Segoe UI": 67
+      },
+      "clipCount": 0,
+      "clip": [],
+      "controls": 16,
+      "unnamed": 0,
+      "actions": [
+        "CHV='SH';HM='party';render()",
+        "CHV='SS';HM='party';render()",
+        "CHV='USH';HM='party';render()",
+        "CHV='USS';HM='party';render()",
+        "HM='b1';render()",
+        "LGX.openMember()",
+        "openPro(0)",
+        "openPro(1)",
+        "openPro(10)",
+        "openPro(11)",
+        "openPro(12)",
+        "openPro(13)",
+        "openPro(14)",
+        "openPro(15)",
+        "openPro(1568)",
+        "openPro(16)",
+        "openPro(17)",
+        "openPro(18)",
+        "openPro(19)",
+        "openPro(2)",
+        "openPro(20)",
+        "openPro(21)",
+        "openPro(21)",
+        "openPro(21)",
+        "openPro(22)",
+        "openPro(23)",
+        "openPro(23)",
+        "openPro(24)",
+        "openPro(25)",
+        "openPro(26)",
+        "openPro(27)",
+        "openPro(28)",
+        "openPro(29)",
+        "openPro(3)",
+        "openPro(30)",
+        "openPro(31)",
+        "openPro(32)",
+        "openPro(33)",
+        "openPro(34)",
+        "openPro(35)",
+        "openPro(36)",
+        "openPro(37)",
+        "openPro(38)",
+        "openPro(39)",
+        "openPro(4)",
+        "openPro(4)",
+        "openPro(40)",
+        "openPro(41)",
+        "openPro(42)",
+        "openPro(43)",
+        "openPro(44)",
+        "openPro(45)",
+        "openPro(45)",
+        "openPro(46)",
+        "openPro(47)",
+        "openPro(48)",
+        "openPro(49)",
+        "openPro(5)",
+        "openPro(50)",
+        "openPro(51)",
+        "openPro(52)",
+        "openPro(53)",
+        "openPro(54)",
+        "openPro(55)",
+        "openPro(56)",
+        "openPro(56)",
+        "openPro(57)",
+        "openPro(58)",
+        "openPro(59)",
+        "openPro(6)",
+        "openPro(60)",
+        "openPro(61)",
+        "openPro(62)",
+        "openPro(63)",
+        "openPro(64)",
+        "openPro(65)",
+        "openPro(66)",
+        "openPro(67)",
+        "openPro(68)",
+        "openPro(69)",
+        "openPro(7)",
+        "openPro(70)",
+        "openPro(71)",
+        "openPro(72)",
+        "openPro(73)",
+        "openPro(74)",
+        "openPro(75)",
+        "openPro(75)",
+        "openPro(76)",
+        "openPro(77)",
+        "openPro(78)",
+        "openPro(79)",
+        "openPro(8)",
+        "openPro(80)",
+        "openPro(81)",
+        "openPro(82)",
+        "openPro(83)",
+        "openPro(84)",
+        "openPro(85)",
+        "openPro(86)",
+        "openPro(87)",
+        "openPro(88)",
+        "openPro(89)",
+        "openPro(9)",
+        "openPro(90)",
+        "openPro(91)",
+        "openPro(92)",
+        "openPro(93)",
+        "openPro(94)",
+        "openPro(95)",
+        "openPro(95)",
+        "openPro(96)",
+        "openPro(97)",
+        "openPro(98)",
+        "tab='Draft';render()"
+      ],
+      "fontsReady": [
+        false,
+        false
+      ],
+      "fontFaceCount": 6,
+      "loadedFaces": [],
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "66e08ef23dc5b80ad1f7d15f44f49d047d09032dd1acceda66e044008265ba3b"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "off",
+      "route": "Draft",
+      "screen": "Draft",
+      "mainOverflow": 0,
+      "docOverflow": 0,
+      "seen": 67,
+      "small": 8,
+      "smallExamples": [
+        {
+          "s": "Drafting desk",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Office of legislative counsel",
+          "size": 10.5,
+          "cls": "command-kicker"
+        },
+        {
+          "s": "Working draft",
+          "size": 11,
+          "cls": "draft-workspace-state"
+        },
+        {
+          "s": "Bill drafting desk",
+          "size": 10.5,
+          "cls": "ch"
+        },
+        {
+          "s": "Bill title",
+          "size": 11,
+          "cls": "dfl"
+        },
+        {
+          "s": "Legislative text",
+          "size": 11,
+          "cls": "dfl"
+        },
+        {
+          "s": "What the desk understands",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "The process",
+          "size": 10.5,
+          "cls": ""
+        }
+      ],
+      "minFont": 10.5,
+      "fonts": {
+        "Georgia": 12,
+        "Segoe UI": 55
+      },
+      "clipCount": 0,
+      "clip": [],
+      "controls": 13,
+      "unnamed": 0,
+      "actions": [
+        "addTpl(0)",
+        "addTpl(1)",
+        "addTpl(2)",
+        "addTpl(3)",
+        "addTpl(4)",
+        "addTpl(5)",
+        "addTpl(6)",
+        "addTpl(7)",
+        "addTpl(8)",
+        "addTpl(9)",
+        "an()",
+        "dfNew()",
+        "dfSave()"
+      ],
+      "fontsReady": [
+        false,
+        false
+      ],
+      "fontFaceCount": 6,
+      "loadedFaces": [],
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "ddf1358ec111a1c9b098324f68be7b314f1c845c74a89488b0a487f0b92e5651"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "off",
+      "route": "Laws",
+      "screen": "Laws",
+      "mainOverflow": 0,
+      "docOverflow": 0,
+      "seen": 56,
+      "small": 0,
+      "smallExamples": [],
+      "minFont": 12,
+      "fonts": {
+        "Georgia": 13,
+        "Segoe UI": 43
+      },
+      "clipCount": 0,
+      "clip": [],
+      "controls": 2,
+      "unnamed": 0,
+      "actions": [],
+      "fontsReady": [
+        false,
+        false
+      ],
+      "fontFaceCount": 6,
+      "loadedFaces": [],
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "7ab79f9f5f5473d43f63670fbb7268021eee3f5f7a86f1240f28641a121365cc"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "off",
+      "route": "Executive",
+      "screen": "Executive",
+      "mainOverflow": 0,
+      "docOverflow": 0,
+      "seen": 89,
+      "small": 12,
+      "smallExamples": [
+        {
+          "s": "Executive branch",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "State of Ohio",
+          "size": 9.5,
+          "cls": ""
+        },
+        {
+          "s": "Orders in force",
+          "size": 9,
+          "cls": ""
+        },
+        {
+          "s": "No order in force.",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Before the court",
+          "size": 9,
+          "cls": ""
+        },
+        {
+          "s": "No case pending.",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Awaiting signature",
+          "size": 9,
+          "cls": ""
+        },
+        {
+          "s": "Nothing from the chamber.",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Department",
+          "size": 9,
+          "cls": ""
+        },
+        {
+          "s": "Head",
+          "size": 9,
+          "cls": ""
+        },
+        {
+          "s": "Performance",
+          "size": 9,
+          "cls": ""
+        },
+        {
+          "s": "Watch",
+          "size": 9,
+          "cls": ""
+        }
+      ],
+      "minFont": 9,
+      "fonts": {
+        "Georgia": 19,
+        "Segoe UI": 70
+      },
+      "clipCount": 0,
+      "clip": [],
+      "controls": 17,
+      "unnamed": 0,
+      "actions": [
+        "openPro(1577)",
+        "openPro(1577)",
+        "openPro(1578)",
+        "openPro(1578)",
+        "openPro(1579)",
+        "openPro(1579)",
+        "openPro(1580)",
+        "openPro(1580)",
+        "openPro(1581)",
+        "openPro(1581)",
+        "openPro(1582)",
+        "openPro(1582)",
+        "openPro(1583)",
+        "openPro(1583)",
+        "xgSet('')",
+        "xgSet('a')",
+        "xgSet('b')"
+      ],
+      "fontsReady": [
+        false,
+        false
+      ],
+      "fontFaceCount": 6,
+      "loadedFaces": [],
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "616c4bb1e704a029f1127fd31bc5bd67581aa51fe0c889128400c6b3868af98a"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "off",
+      "route": "Courts",
+      "screen": "Courts",
+      "mainOverflow": 0,
+      "docOverflow": 0,
+      "seen": 80,
+      "small": 30,
+      "smallExamples": [
+        {
+          "s": "Federal bench · Q1 2027",
+          "size": 10.5,
+          "cls": "command-kicker"
+        },
+        {
+          "s": "Seats",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "confirmed",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "Docket",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "cases pending",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "Precedent",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "binding rulings",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "Next ruling",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "scheduled",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "The justices",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "The bench is",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "evenly split",
+          "size": 11,
+          "cls": ""
+        }
+      ],
+      "minFont": 10,
+      "fonts": {
+        "Georgia": 22,
+        "Segoe UI": 58
+      },
+      "clipCount": 0,
+      "clip": [],
+      "controls": 13,
+      "unnamed": 0,
+      "actions": [
+        "CTV='F';CTC=null;render()",
+        "CTV='S';CTC=null;render()",
+        "openPro(1584)",
+        "openPro(1585)",
+        "openPro(1586)",
+        "openPro(1587)",
+        "openPro(1588)",
+        "openPro(1589)",
+        "openPro(1590)",
+        "openPro(1591)",
+        "openPro(1592)"
+      ],
+      "fontsReady": [
+        false,
+        false
+      ],
+      "fontFaceCount": 6,
+      "loadedFaces": [],
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "118c6e24688fc72a473a7531dda91755a22874f30379268d3b38e7c98b20d339"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "off",
+      "route": "Justice",
+      "screen": "Justice",
+      "mainOverflow": 0,
+      "docOverflow": 0,
+      "seen": 100,
+      "small": 16,
+      "smallExamples": [
+        {
+          "s": "Violent crime",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "per 100,000 residents",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Property crime",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "per 100,000",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Prisons",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "34,252 of 35,679 beds",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Re-offending",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "released and re-arrested within 3 years",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Police",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "officers per 1,000 residents",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Convictions",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "of cases filed end in conviction · courts keeping up",
+          "size": 11,
+          "cls": ""
+        }
+      ],
+      "minFont": 10.5,
+      "fonts": {
+        "Georgia": 18,
+        "Segoe UI": 82
+      },
+      "clipCount": 0,
+      "clip": [],
+      "controls": 11,
+      "unnamed": 0,
+      "actions": [
+        "JSUB='cmp';render()",
+        "JSUB='st';render()",
+        "jDraft(0)",
+        "jDraft(1)",
+        "jDraft(2)",
+        "jDraft(3)",
+        "jDraft(4)",
+        "jDraft(5)",
+        "jDraft(6)",
+        "jDraft(7)",
+        "jDraft(8)"
+      ],
+      "fontsReady": [
+        false,
+        false
+      ],
+      "fontFaceCount": 6,
+      "loadedFaces": [],
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "e968ac57d28f55186b946a41f51928f2bb67383637a90adfc3a350a0ed2e0bd1"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "off",
+      "route": "State",
+      "screen": "State",
+      "mainOverflow": 0,
+      "docOverflow": 0,
+      "seen": 73,
+      "small": 5,
+      "smallExamples": [
+        {
+          "s": "The Nation",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Union",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "The United States",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "Ohio · your state",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "Conditions at home",
+          "size": 10.5,
+          "cls": ""
+        }
+      ],
+      "minFont": 10.5,
+      "fonts": {
+        "Georgia": 13,
+        "Segoe UI": 60
+      },
+      "clipCount": 0,
+      "clip": [],
+      "controls": 7,
+      "unnamed": 0,
+      "actions": [
+        "kp='b';render()",
+        "kp='h';render()",
+        "kp='pop';render()",
+        "kp='pov';render()",
+        "kp='u';render()",
+        "kp='w';render()",
+        "selSt('AK')",
+        "selSt('AL')",
+        "selSt('AR')",
+        "selSt('AZ')",
+        "selSt('CA')",
+        "selSt('CO')",
+        "selSt('CT')",
+        "selSt('DC')",
+        "selSt('DE')",
+        "selSt('FL')",
+        "selSt('GA')",
+        "selSt('HI')",
+        "selSt('IA')",
+        "selSt('ID')",
+        "selSt('IL')",
+        "selSt('IN')",
+        "selSt('KS')",
+        "selSt('KY')",
+        "selSt('LA')",
+        "selSt('MA')",
+        "selSt('MD')",
+        "selSt('ME')",
+        "selSt('MI')",
+        "selSt('MN')",
+        "selSt('MO')",
+        "selSt('MS')",
+        "selSt('MT')",
+        "selSt('NC')",
+        "selSt('ND')",
+        "selSt('NE')",
+        "selSt('NH')",
+        "selSt('NJ')",
+        "selSt('NM')",
+        "selSt('NV')",
+        "selSt('NY')",
+        "selSt('OH')",
+        "selSt('OK')",
+        "selSt('OR')",
+        "selSt('PA')",
+        "selSt('RI')",
+        "selSt('SC')",
+        "selSt('SD')",
+        "selSt('TN')",
+        "selSt('TX')",
+        "selSt('UT')",
+        "selSt('VA')",
+        "selSt('VT')",
+        "selSt('WA')",
+        "selSt('WI')",
+        "selSt('WV')",
+        "selSt('WY')",
+        "stress()"
+      ],
+      "fontsReady": [
+        false,
+        false
+      ],
+      "fontFaceCount": 6,
+      "loadedFaces": [],
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "bec4b6e77b6f0067372d4b84541ce002d7da33b75955d835c5b9979ecf2ecd20"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "off",
+      "route": "Economy",
+      "screen": "Economy",
+      "mainOverflow": 0,
+      "docOverflow": 0,
+      "seen": 100,
+      "small": 28,
+      "smallExamples": [
+        {
+          "s": "Q1 2027",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Single reading",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Q1 2027",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Single reading",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Q1 2027",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Single reading",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Q1 2027",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Single reading",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Growth, prices and jobs",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "Real growth %",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "Q1 2027",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "Inflation %",
+          "size": 10.5,
+          "cls": ""
+        }
+      ],
+      "minFont": 10.5,
+      "fonts": {
+        "Georgia": 21,
+        "Segoe UI": 58,
+        "system-ui": 21
+      },
+      "clipCount": 0,
+      "clip": [],
+      "controls": 3,
+      "unnamed": 0,
+      "actions": [
+        "ESUB='fed';render()",
+        "ESUB='ov';render()",
+        "ESUB='st';render()"
+      ],
+      "fontsReady": [
+        false,
+        false
+      ],
+      "fontFaceCount": 6,
+      "loadedFaces": [],
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "33963527fba26f8787f191c9e727167a1cde445536e96acbc7e089767b5610f0"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "off",
+      "route": "Energy",
+      "screen": "Energy",
+      "mainOverflow": 0,
+      "docOverflow": 0,
+      "seen": 115,
+      "small": 14,
+      "smallExamples": [
+        {
+          "s": "Opening grid report",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "Where the power comes from",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "Electricity price",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Spare capacity",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Clean power",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Emissions",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Outages",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Air quality",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Power plants",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "Source",
+          "size": 10,
+          "cls": ""
+        },
+        {
+          "s": "Capacity",
+          "size": 10,
+          "cls": ""
+        },
+        {
+          "s": "Share of output",
+          "size": 10,
+          "cls": ""
+        }
+      ],
+      "minFont": 10,
+      "fonts": {
+        "Georgia": 24,
+        "Segoe UI": 67,
+        "system-ui": 24
+      },
+      "clipCount": 0,
+      "clip": [],
+      "controls": 3,
+      "unnamed": 0,
+      "actions": [
+        "ENSUB='law';render()",
+        "ENSUB='map';render()",
+        "ENSUB='st';render()"
+      ],
+      "fontsReady": [
+        false,
+        false
+      ],
+      "fontFaceCount": 6,
+      "loadedFaces": [],
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "e9a4f80801fb131deef8fe850b533725e6db13bba89a9da77b2e4523678dfd98"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "off",
+      "route": "News",
+      "screen": "News",
+      "mainOverflow": 0,
+      "docOverflow": 0,
+      "seen": 68,
+      "small": 6,
+      "smallExamples": [
+        {
+          "s": "News",
+          "size": 11.84,
+          "cls": "mp-tag"
+        },
+        {
+          "s": "Q1 2027",
+          "size": 11.84,
+          "cls": ""
+        },
+        {
+          "s": "From the editors · The Capitol Ledger",
+          "size": 11.84,
+          "cls": ""
+        },
+        {
+          "s": "Poll Watch",
+          "size": 11.84,
+          "cls": ""
+        },
+        {
+          "s": "News",
+          "size": 11.5456,
+          "cls": "mp-tag"
+        },
+        {
+          "s": "Q1 2027",
+          "size": 11.5456,
+          "cls": ""
+        }
+      ],
+      "minFont": 11.5456,
+      "fonts": {
+        "Georgia": 22,
+        "Segoe UI": 45,
+        "monospace": 1
+      },
+      "clipCount": 0,
+      "clip": [],
+      "controls": 13,
+      "unnamed": 0,
+      "actions": [],
+      "fontsReady": [
+        false,
+        false
+      ],
+      "fontFaceCount": 6,
+      "loadedFaces": [],
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "33b273fde10252e7ffa4f91860aaf5a7fba80add2b5bde574730ccf78d6b29ea"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "off",
+      "route": "History",
+      "screen": "History",
+      "mainOverflow": 0,
+      "docOverflow": 0,
+      "seen": 56,
+      "small": 10,
+      "smallExamples": [
+        {
+          "s": "Dana Whitfield: your record",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "laws enacted",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "roll calls",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "attendance",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "with your party",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "promises kept / broken",
+          "size": 11,
+          "cls": ""
+        },
+        {
+          "s": "Career timeline",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "Voting record",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "Laws you sponsored",
+          "size": 10.5,
+          "cls": ""
+        },
+        {
+          "s": "Allies and rivals",
+          "size": 10.5,
+          "cls": ""
+        }
+      ],
+      "minFont": 10.5,
+      "fonts": {
+        "Georgia": 12,
+        "Segoe UI": 44
+      },
+      "clipCount": 0,
+      "clip": [],
+      "controls": 2,
+      "unnamed": 0,
+      "actions": [
+        "hSet('me')",
+        "hSet('world')"
+      ],
+      "fontsReady": [
+        false,
+        false
+      ],
+      "fontFaceCount": 6,
+      "loadedFaces": [],
+      "modelHash": "56db31a2942e5c4948fa851a5826f1ae9a8a661d16185b38db74d9c43756360f",
+      "textHash": "75d34e8c16c781c55c9d11ef6cec8d2fb446d0cbed9c956a19207de3725713e5"
+    }
+  ],
+  "checks": [
+    {
+      "tag": "1920 Office",
+      "off": true,
+      "actions": true,
+      "overflow": true,
+      "fonts": true,
+      "readable": true,
+      "clip": true
+    },
+    {
+      "tag": "1920 Stories",
+      "off": true,
+      "actions": true,
+      "overflow": true,
+      "fonts": true,
+      "readable": true,
+      "clip": true
+    },
+    {
+      "tag": "1920 People",
+      "off": true,
+      "actions": true,
+      "overflow": true,
+      "fonts": true,
+      "readable": true,
+      "clip": true
+    },
+    {
+      "tag": "1920 Elections",
+      "off": true,
+      "actions": true,
+      "overflow": true,
+      "fonts": true,
+      "readable": true,
+      "clip": true
+    },
+    {
+      "tag": "1920 Legislature",
+      "off": true,
+      "actions": true,
+      "overflow": true,
+      "fonts": true,
+      "readable": true,
+      "clip": true
+    },
+    {
+      "tag": "1920 Draft",
+      "off": true,
+      "actions": true,
+      "overflow": true,
+      "fonts": true,
+      "readable": true,
+      "clip": true
+    },
+    {
+      "tag": "1920 Laws",
+      "off": true,
+      "actions": true,
+      "overflow": true,
+      "fonts": true,
+      "readable": true,
+      "clip": true
+    },
+    {
+      "tag": "1920 Executive",
+      "off": true,
+      "actions": true,
+      "overflow": true,
+      "fonts": true,
+      "readable": true,
+      "clip": true
+    },
+    {
+      "tag": "1920 Courts",
+      "off": true,
+      "actions": true,
+      "overflow": true,
+      "fonts": true,
+      "readable": true,
+      "clip": true
+    },
+    {
+      "tag": "1920 Justice",
+      "off": true,
+      "actions": true,
+      "overflow": true,
+      "fonts": true,
+      "readable": true,
+      "clip": true
+    },
+    {
+      "tag": "1920 State",
+      "off": true,
+      "actions": true,
+      "overflow": true,
+      "fonts": true,
+      "readable": true,
+      "clip": true
+    },
+    {
+      "tag": "1920 Economy",
+      "off": true,
+      "actions": true,
+      "overflow": true,
+      "fonts": true,
+      "readable": true,
+      "clip": true
+    },
+    {
+      "tag": "1920 Energy",
+      "off": true,
+      "actions": true,
+      "overflow": true,
+      "fonts": true,
+      "readable": true,
+      "clip": true
+    },
+    {
+      "tag": "1920 News",
+      "off": true,
+      "actions": true,
+      "overflow": true,
+      "fonts": true,
+      "readable": true,
+      "clip": true
+    },
+    {
+      "tag": "1920 History",
+      "off": true,
+      "actions": true,
+      "overflow": true,
+      "fonts": true,
+      "readable": true,
+      "clip": true
+    }
+  ],
+  "errors": [],
+  "browser": "158.0.8127.0",
+  "pass": true
+}
