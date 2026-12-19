@@ -1,0 +1,44 @@
+{
+  "head": "20100e39d126af02fb5c05ac8da997a203446b38",
+  "entrySha256": "15065d79e7389c366dc92a9a98132c352ed8f0bd0f1cea905a520dee9827518c",
+  "browser": "158.0.8127.0",
+  "viewport": [
+    1440,
+    900
+  ],
+  "query": "?pid75=1&ch80=1&ch79=on&ch76=on&ch70c=B&ch70h=A&ch67l=A&ch67s=B&ch59=on&ch59v=A&elx=1&ofx=1&ch89=1&ch57cat=1&ch92=1&ch94=1",
+  "state": "fresh career, real clicks only; no fixture or state injection",
+  "steps": [
+    {
+      "label": "New career",
+      "text": " Republic\nA Civic\nB Gazette\nC Chamber\nDesigns\nPortrait\nIdentity\nPolitics\nBackground\nHome state\nReview\nCAREER   /   01   PORTRAIT\nPage \n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n of 10\nChoose a portrait\n\nSelect a face to see your candidate. You can change it before you begin.\n\nPortrait 1\nPortrait 2\nPortrait 3\nPortrait 4\n"
+    },
+    {
+      "label": "Entered career",
+      "text": "Skip to main content\nREPUBLIC\nCareer\nOffice\nStories\nPeople\nElections\nLegislature\nChamber\nDrafting\nLaws\nGovernment\nExecutive\nCourts\nJustice\nThe Nation\nNation\nEconomy\nEnergy\nInformation\nPress\nHistory\n◈\nDesigns\nHow to Play\nSave and Load\nSettings\nMain Menu\nQA Test Career\nState Representative · Ohio · De"
+    }
+  ],
+  "nav": [],
+  "errors": [],
+  "requests": [],
+  "draft": {
+    "txt": "Raise the minimum wage by $2. Spend $400 million on education. Raise the income tax by 0.5 points. In 2 years. Raise sales tax by 0.5 points.",
+    "analyzePure": true,
+    "beforeCount": 5,
+    "afterCount": 6,
+    "billExists": true,
+    "pass": true
+  },
+  "save": {
+    "exact": true,
+    "pass": true,
+    "isolation": {
+      "protected": true,
+      "comparisonLength": 657774,
+      "comparisonMeta": true
+    },
+    "diffCount": 0,
+    "diff": []
+  },
+  "pass": true
+}

@@ -12,7 +12,7 @@ def run(args):
  path=root/'gate.py'
  if not path.exists():path=root.parent/'ch92'/'gate.py'
  pg=load('portrait_gate',path)
- panel=pg.read(p);atlas=ag.verify(pg.read(r),panel,s,a);portrait=pg.verify(pg.read(pr),panel,a)
+ panel=ag.read_json(p);atlas=ag.verify(ag.read_json(r),panel,s,a);portrait=pg.verify(ag.read_json(pr),panel,a)
  clear=atlas['machine_visual_clear'] and portrait['visual_coverage_gate_pass']
  return {'machine_clear':clear,'release_accepted':False,'independent_art_review_required':True,'atlas':atlas,'portrait':portrait}
 if __name__=='__main__':

@@ -1,0 +1,8 @@
+/* Desktop readability, scoped to the CH94 comparison. No Executive/Justice changes. */
+html[data-ch94] main.view[data-screen="Office"] h3.ch79-readable b,
+html[data-ch94] main.view[data-screen="Elections"] .pb,
+html[data-ch94] main.view[data-screen="Legislature"] .lgx-star,
+html[data-ch94] main.view[data-screen="Legislature"] svg text.hs,
+html[data-ch94] main.view[data-screen="State"] .nation-metric-indicator,
+html[data-ch94] main.view:is([data-screen="Economy"],[data-screen="Energy"],[data-screen="History"]) .ch59-dateline b,
+html[data-ch94] main.view[data-screen="Economy"] svg.chart text.ax{font-size:12px!important}
