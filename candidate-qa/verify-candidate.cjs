@@ -7,7 +7,7 @@ const read=name=>{assert(!path.isAbsolute(name)&&!name.includes("\\")&&!name.spl
 const raw=read("tools/runtime-profile/inventory.json");assert.equal(sha(raw),receipt.inventory,"Wrong candidate inventory; check desktop-preview, not repository root.");
 const entries=JSON.parse(raw);assert.equal(Object.keys(entries).length,receipt.inventoryCount);
 for(const [name,pin] of Object.entries(entries))assert.equal(sha(read(name)),pin,"Source/asset mismatch: "+name);
-assert.equal(sha(read("tools/runtime-profile/launch.cjs")),receipt.launcher,"Launcher mismatch");
+const launcher=read("tools/runtime-profile/launch.cjs");assert.equal(sha(launcher),receipt.launcher,"Launcher mismatch");assert.ok(launcher.toString().includes('const INVENTORY_SHA="'+receipt.inventory+'"'),"Launcher embedded inventory pin mismatch");
 assert.equal(Object.keys(entries).filter(n=>n.startsWith("assets/")).length,receipt.assetCount);
 for(const row of receipt.changed)assert.equal(sha(read(row.path)),row.after,"Changed file mismatch: "+row.path);
 console.log( "PASS: "+receipt.inventoryCount+" inventory entries, "+receipt.assetCount+" assets, "+receipt.changed.length+" changed files and exact candidate launcher.");
