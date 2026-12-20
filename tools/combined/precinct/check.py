@@ -3,6 +3,10 @@ from playwright.sync_api import sync_playwright
 from pathlib import Path
 import subprocess,sys,os
 root=Path(sys.argv[1]).resolve()
+import runpy
+portraits=Path(__file__).resolve().parents[1]/'portrait-integrity'
+runpy.run_path(str(portraits/'audit.py'))['audit'](root)
+verify_field=runpy.run_path(str(portraits/'field.py'))['verify_field']
 with sync_playwright() as pw:
  browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM','/usr/bin/chromium'))
  for flag in [[],["--rollback"]]:
@@ -21,6 +25,9 @@ with sync_playwright() as pw:
     else:raise RuntimeError('Storage startup failed')
     ev=p.evaluate
     ev("""newGame({st:'OH',sd:1219,pt:'D',nm:'Jordan Reed',start:'citizen'});G.intro=0;tab='Elections';grPetition('rally');for(let i=0;i<3;i++)grPetition('walk');setRun('seat');G.cap=4;G.cash=120;render();window.filed=saveText()""")
+    if not flag:
+     ev("stSet('elx',1);render()")
+     first_portrait=verify_field(p)
     if width==1280:ev("stSet('sc',150,true);stSet('ts',140,true)")
     for layout in [1,2,3]:
      assert ev('loadText(filed)')
@@ -30,6 +37,7 @@ with sync_playwright() as pw:
      box.evaluate('e=>e.scrollIntoView({block:"center"})')
      p.wait_for_timeout(160)
      if not flag and layout==1:
+      verify_field(p,first_portrait)
       p.locator('.pc-match').scroll_into_view_if_needed()
       p.screenshot(path=f'Board-{width}.png')
      assert ev('document.querySelectorAll(".pc-arc circle").length===100') if layout==1 else True
@@ -71,6 +79,9 @@ with sync_playwright() as pw:
     assert ev('G.cash===0 && G.cap===4')
     ev("G.cash=120;G.camp.debated=1;prepDebate()")
     assert ev('G.cap===4 && cs(G.camp,G.me).prep===0')
+    if not flag:
+     ev("stSet('elx',1);render()")
+     first_portrait=verify_field(p)
     if width==1280:
      assert ev("loadText(filed)")
      ev("stSet('elx',1);render()")
