@@ -1,0 +1,631 @@
+--- a/src/career.js
++++ b/src/career.js
+@@ -31,7 +31,9 @@
+ function setRun(k){if(k!="none"){if(!OFC[k]){const why="Unknown office.";msg=why;render();return why}const a=avail(k,NEXTY());if(!a.ok){const why=a.why;msg=why;render();return why}}if(k!=G.run&&NEXTY()==Y0()&&G.n.q%4>=1&&k!="none"){const why="The filing deadline for this year’s election has passed.";msg=why;render();return why}if(k!="none"&&!legal(k).ok){const why=`You cannot run: ${legal(k).bar}.`;msg=why;render();return why}const cur=G.camp;if(G.off>=0){if(k=="none")G.me.nr={yr:seatYr(),q:G.n.q};else if(k=="seat"||k==({1:"gov",2:"pres"}[G.off]))delete G.me.nr}
+  if(cur&&!cur.dead&&cur.k==k&&cur.yr==NEXTY()&&G.run==k){render();return ""}
+  if(cur&&!cur.dead&&cur.ph=="gen"&&inRace(cur)){const why=`You already hold the ${PN(G.me.p)} nomination for ${kn(cur.k)}; you cannot switch races now.`;msg=why;render();return why}
+- G.cst=G.cst||{};if(cur&&!cur.dead)G.cst[cur.yr+cur.k]=cur;G.run=k;const old=G.cst[NEXTY()+k];if(old&&!old.dead){G.camp=old;delete G.cst[NEXTY()+k]}else{G.camp=null;ensureCamp(1)}render();return ""}
++ G.cst=G.cst||{};if(cur&&!cur.dead)G.cst[cur.yr+cur.k]=cur;G.run=k;const old=G.cst[NEXTY()+k];if(old&&!old.dead){G.camp=old;delete G.cst[NEXTY()+k]}else{G.camp=null;ensureCamp(1)}
++ if(G.camp&&typeof p75Safe==="function")p75Safe("filing");
++ render();return ""}
+ const rivals=C=>{const me=G.me,L=C.ph=="prim"?(me.aff=="I"?[]:C.hop[me.p].filter(x=>x!==me)):[C.nom.D,C.nom.R,C.ind].filter(x=>x&&x!==me&&(x.p!=me.p||x===C.nom[me.p]&&C.out));return L},mainOpp=C=>{const me=G.me;if(me.aff=="I"){const L=["D","R"].map(p=>C.ph=="prim"?cand(C,p):C.nom[p]).filter(x=>x&&x!==me);if(L.length<2)return L[0]||null;const v=pollOf(C).V||{};return(v.D||0)>=(v.R||0)?L[0]:L[1]}if(C.ph=="prim")return C.hop[me.p].filter(x=>x!==me).sort((a,b)=>pScore(C,b,me.p)-pScore(C,a,me.p))[0];return C.nom[me.p=="D"?"R":"D"]||C.nom[me.p=="D"?"R":"D"]};
+ const inRace=C=>C&&!C.out&&!C.dead&&(C.ph=="prim"?C.hop[G.me.p].includes(G.me)||C.ind===G.me:(C.nom[G.me.p]===G.me||C.ind===G.me));
+ function snapTerms(C){const x=shareOf(C,{poll:1});return{sh:x.sh,t:Object.fromEntries(x.P.map(p=>[p[0],p[1]]))}}
+--- a/src/ch80.css
++++ b/src/ch80.css
+@@ -58,7 +58,6 @@
+ html[data-ch80] .r80-face { display: block; width: 40px; height: 50px; overflow: hidden; border-radius: 4px; background: #1b222c; }
+ html[data-ch80] .r80-bench .r80-face { flex: none; width: 46px; height: 58px; }
+ html[data-ch80] .r80-face > * { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+-html[data-ch80] .r80-drawn { outline: 1px dashed #8a7a55; outline-offset: -1px; }
+ html[data-ch80] .r80-row .r80-face { height: 44px; align-self: center; }
+ html[data-ch80] .r80-who { display: flex; flex-direction: column; min-width: 0; }
+ html[data-ch80] .r80-who b { font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+--- a/src/ch80.js
++++ b/src/ch80.js
+@@ -3,7 +3,7 @@
+ // Presentation only: it reads people, committees, caucuses, memories and trust through the production functions (peopleResults, who, FNAME, relLbl,
+ // portrait) and never calls rnd(), creates people, assigns portraits or writes G. The production controls (tabs, search, party, relationship, sort,
+ // Clear filters, openPro/closeDw, dossier buttons) stay and keep working: the original card grid is only hidden, never removed, so peopleRefresh() still runs.
+-// Portraits come from portrait(): the painted face when one is assigned, otherwise the procedural face with a dashed frame and a "drawn" label. Nothing is faked.
++// Portraits use the shared image or initials.
+ (() => {
+   const params = new URLSearchParams(location.search);
+   if (!/^(1|on|desk)$/i.test(params.get("ch80") || "")) return;
+@@ -36,7 +36,7 @@
+   const seatsOf = (m, ch) => (G.cm[ch] || []).filter(c => (c.mem || []).includes(m.id)).map(c => c.nm);
+   function face(m, sz) {
+     const painted = typeof pfOn === "function" ? pfOn() && typeof pfPick === "function" && !!pfPick(m) : true;
+-    return `<span class="r80-face${painted ? "" : " r80-drawn"}" data-r80-face="${painted ? "painted" : "drawn"}"${painted ? "" : ' title="Drawn portrait: no painted identity is assigned to this person"'}>${portrait(m, sz)}</span>`;
++    return `<span class="r80-face" data-r80-face="${painted ? "painted" : "monogram"}">${portrait(m, sz)}</span>`;
+   }
+   // Relationship: written by what actually happened, never by a flat number alone.
+   function relCell(m) {
+--- a/src/chamber-ch57-people.js
++++ b/src/chamber-ch57-people.js
+@@ -138,7 +138,7 @@
+     const painted = typeof pfOn === "function" && pfOn() && typeof pfPick === "function" && !!pfPick(m);
+     const idn = painted ? safe(pfPick(m).i) : "";
+     const inner = typeof portrait === "function" ? portrait(m, sz, priority ? "priority" : "") : "";
+-    return `<span class="ch57-facebox" data-ch57-face="${painted ? "painted" : "drawn"}" data-ch57-person="${m.id}" data-ch57-idn="${idn}">${inner}</span>`;
++    return `<span class="ch57-facebox" data-ch57-face="${painted ? "painted" : "monogram"}" data-ch57-person="${m.id}" data-ch57-idn="${idn}">${inner}</span>`;
+   }
+   function sortMatches(matches, ch) {
+     const ld = (G.ld && G.ld[ch]) || {}, cats = (G.cm && G.cm[ch]) || [];
+@@ -469,7 +469,7 @@
+         }
+       } else if (!art.dataset.ch57Face) {
+         const e = typeof pfOn === "function" && pfOn() && typeof pfPick === "function" ? pfPick(who(id)) : null;
+-        art.dataset.ch57Face = e ? "painted" : "drawn"; art.dataset.ch57Person = id; if (e) art.dataset.ch57Idn = e.i;
++        art.dataset.ch57Face = e ? "painted" : "monogram"; art.dataset.ch57Person = id; if (e) art.dataset.ch57Idn = e.i;
+       }
+     }
+   }
+--- a/src/elections.css
++++ b/src/elections.css
+@@ -820,10 +820,8 @@
+  .rkv .pc-match{grid-template-columns:1fr 1fr}
+  .pc-arc{grid-area:2/1/3/3}
+ }
+-.rkv .pc-seal{display:grid;place-items:center;flex-shrink:0;width:76px;height:76px;color:#f7d599;border:4px double #dbb87b;border-radius:50%;font:600 28px var(--serif);background:radial-gradient(#3c3441,#211e2a);box-shadow:0 0 0 4px #141921}
+ @container campaign (max-width:1100px){
+  .rkv .pc-arc>div{position:static;margin-top:5px}
+  .rkv .pc-person{flex-direction:column;align-items:flex-start;gap:6px}
+  .rkv .pc-person.pc-away{align-items:flex-end}
+- .rkv .pc-seal{width:64px;height:64px;font-size:23px}
+ }
+--- a/src/look.js
++++ b/src/look.js
+@@ -1,6 +1,5 @@
+ "use strict";
+-// Milestone 12: appearance model and portrait renderer. Every person (player and NPC) is an `app` object; portraits are layered SVG with shaded
+-// skin, hair highlights, aging and clothing. The player's `app` is chosen in character creation and saved with the career; NPCs derive one from their id.
++// Appearance data still drives matching and remains part of saved careers.
+ const LK={
+  skin:[["#f7e0cd","#e4bb9d","#c99677"],["#f1cfb1","#dba982","#bd8660"],["#e3b690","#c98f66","#a76e48"],["#cf9a6c","#b0784c","#8d5c36"],["#a9754c","#8a5834","#6a3f22"],["#80523a","#653c27","#4a2a19"],["#5e3c29","#472a1b","#321c11"],["#432a1c","#321e13","#22140c"]],
+  hair:[["#1a1512","#3a302a","Black"],["#2e2018","#54402f","Dark brown"],["#4a3022","#77543a","Brown"],["#6b4428","#9a6a40","Chestnut"],["#7b3a22","#b05a35","Auburn"],["#a5532b","#d4824a","Ginger"],["#bf9a52","#e6cb86","Blonde"],["#d9c58a","#f2e6b8","Light blonde"],["#8f9195","#bfc2c6","Gray"],["#dfe0e2","#ffffff","White"]],
+@@ -24,114 +23,23 @@
+  hb=r(4),hairC=hb<.28?0:hb<.55?1+n(5,2):hb<.78?3+n(5,2):hb<.9?5+n(5,2):2;
+  return{g:gd,sk,face:n(6,5),eyes:n(7,5),eyeC:r(8)<.5?n(9,2):n(9,6),brows:n(10,5),nose:n(11,3),mouth:n(12,3),hair:gd==0?[1,2,2,4,5,7,7,8,9,10,11][n(13,11)]:gd==1?[1,2,4,5,7,8,9][n(13,7)]:[1,1,2,2,3,4,4,5,6,0][n(13,10)],hairC,facial:gd==2&&r(14)<.34?1+n(15,5):0,
+   cloth:gd==0?[1,1,2,5,1][n(16,5)]:[0,0,0,3,4,5][n(16,6)],clothC:[0,1,2,3,4,6,7][n(17,7)],glasses:r(18)<.28?1+n(19,3):0,acc:gd==0&&r(20)<.5?[2,3,1,4][n(21,4)]:r(22)<.2?1:0,bg:n(23,5),gr:+r(24).toFixed(2),age:40}}
+-const lkFace=s=>[{w:46,jw:40,cw:15,t:46,y:164,d:6},{w:52,jw:49,cw:25,t:50,y:158,d:3},{w:50,jw:49,cw:31,t:48,y:160,d:-1},{w:42,jw:37,cw:15,t:42,y:172,d:6},{w:48,jw:34,cw:10,t:46,y:168,d:6}][s%5];
+-// Gradient ids must be unique per rendered face: two faces on one page (or one person at two ages) sharing ids would borrow each other's colors.
+-const lkHash=t=>{let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return h.toString(36)};
+-function lkSvgFlat(a,o={}){a=Object.assign({},lkRand(1),a||{});const age=lkClamp(o.age||a.age||40,21,95),sz=o.sz||64,uid="k"+lkHash(JSON.stringify([a,Math.round(age),o.p])),S=LK.skin[a.sk%8],f=lkFace(a.face),fem=a.g==0,mas=a.g==2,
+-  grey=lkClamp((age-46)/32+(a.gr-.5)*.35,0,1),hc0=LK.hair[a.hairC%10],hc=a.hairC>=8?hc0[0]:lkBlend(hc0[0],"#a9acb0",grey*.95),hh=a.hairC>=8?hc0[1]:lkBlend(hc0[1],"#e6e8ea",grey*.95),
+-  cc=LK.cloth[a.clothC%10][0],cd=lkBlend(cc,"#000000",.35),ec=LK.eye[a.eyeC%6][0],P=o.p,tie=P=="D"?"#2f5d9e":P=="R"?"#b13a30":"#8a7a4a",
+-  w=f.w*(fem?.93:mas?1.04:1),jw=f.jw*(fem?.88:mas?1.1:1),cw=f.cw*(fem?.85:mas?1.1:1),t=f.t,cy=f.y,cdp=f.d,cx=100,sh=lkBlend(S[2],"#000000",.0);
+- const facePath=`M100 ${t}C${100+w*.62} ${t} ${100+w} ${t+24} ${100+w} 106C${100+w} 128 ${100+jw} ${cy-20} ${100+cw} ${cy-5}Q100 ${cy+cdp+3} ${100-cw} ${cy-5}C${100-jw} ${cy-20} ${100-w} 128 ${100-w} 106C${100-w} ${t+24} ${100-w*.62} ${t} 100 ${t}Z`;
+- const bgs=[["#27365a","#101828"],["#3a4a6e","#1b2438"],["#5a2a30","#1c1417"],["#4d3b2a","#1d1812"],["#3d5649","#18231f"]][a.bg%5];
+- let s=`<defs><linearGradient id="bg${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bgs[0]}"/><stop offset="1" stop-color="${bgs[1]}"/></linearGradient><radialGradient id="fc${uid}" cx=".42" cy=".38" r=".75"><stop offset="0" stop-color="${S[0]}"/><stop offset=".65" stop-color="${S[1]}"/><stop offset="1" stop-color="${S[2]}"/></radialGradient><radialGradient id="ew${uid}" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#f7f3ec"/><stop offset=".7" stop-color="#e6dfd5"/><stop offset="1" stop-color="#bdb2a6"/></radialGradient><linearGradient id="lt${uid}" x1="0" y1=".1" x2="1" y2=".9"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient><linearGradient id="sh${uid}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".34"/></linearGradient><radialGradient id="vg${uid}" cx=".5" cy=".42" r=".72"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient><radialGradient id="gl${uid}" cx=".5" cy=".38" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="hr${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${hh}"/><stop offset=".5" stop-color="${hc}"/><stop offset="1" stop-color="${lkBlend(hc,"#000000",.3)}"/></linearGradient><linearGradient id="cl${uid}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${lkBlend(cc,"#ffffff",.12)}"/><stop offset=".5" stop-color="${cc}"/><stop offset="1" stop-color="${cd}"/></linearGradient><clipPath id="cf${uid}"><path d="${facePath}"/></clipPath></defs>`;
+- s+=`<rect width="200" height="240" fill="url(#bg${uid})"/>`;
+- if(a.bg==1)s+=`<g opacity=".22" fill="#c9a24e"><rect x="14" y="30" width="6" height="140"/><rect x="30" y="30" width="6" height="140"/><rect x="164" y="30" width="6" height="140"/><rect x="180" y="30" width="6" height="140"/><path d="M8 24h184l-8 10H16z"/></g>`;
+- if(a.bg==2)s+=`<g opacity=".13">${[0,1,2,3,4,5,6].map(i=>`<rect x="0" y="${i*34}" width="200" height="17" fill="${i%2?"#e9e4d6":"#a8392f"}"/>`).join("")}<rect width="86" height="120" fill="#27365a"/></g>`;
+- if(a.bg==3)s+=`<g opacity=".16">${[0,1,2].map(i=>`<rect x="0" y="${30+i*54}" width="200" height="5" fill="#c9a24e"/>${Array.from({length:9},(_,j)=>`<rect x="${6+j*22}" y="${8+i*54}" width="${10+(j*7+i*3)%8}" height="${22}" fill="${["#7a2b2b","#2b4a7a","#2b5a3a","#6a5a2b"][(i+j)%4]}"/>`).join("")}`).join("")}</g>`;
+- s+=`<ellipse cx="100" cy="96" rx="96" ry="104" fill="url(#gl${uid})"/><rect width="200" height="240" fill="url(#vg${uid})"/>`;
+- // ---- hair, back layer
+- const hv=a.hair,back=[""
+-  ,"","","","","",`<circle cx="100" cy="92" r="66" fill="url(#hr${uid})"/>`,
+-  `<path d="M${100-w-8} 118C${100-w-12} 60 ${100-w+4} ${t-8} 100 ${t-10}C${100+w-4} ${t-8} ${100+w+12} 60 ${100+w+8} 118C${100+w+6} 150 ${100+w-6} 160 ${100+w-14} 162L${100-w+14} 162C${100-w-6} 160 ${100-w-6} 150 ${100-w-8} 118Z" fill="url(#hr${uid})"/>`,
+-  `<path d="M${100-w-10} 214C${100-w-16} 140 ${100-w-12} 60 100 ${t-10}C${100+w+12} 60 ${100+w+16} 140 ${100+w+10} 214Z" fill="url(#hr${uid})"/>`,
+-  `<path d="M${100-w-12} 196C${100-w-18} 130 ${100-w-8} 60 100 ${t-12}C${100+w+8} 60 ${100+w+18} 130 ${100+w+12} 196Q${100+w} 210 ${100+w-10} 198Q${100+w-14} 170 ${100+w-8} 150L${100-w+8} 150Q${100-w+14} 170 ${100-w+10} 198Q${100-w} 210 ${100-w-12} 196Z" fill="url(#hr${uid})"/>`,
+-  `<circle cx="100" cy="${t-18}" r="19" fill="url(#hr${uid})"/>`,
+-  `<path d="M${100+w-4} 80Q${100+w+22} 100 ${100+w+10} 170Q${100+w+2} 140 ${100+w-10} 110Z" fill="url(#hr${uid})"/>`][hv]||"";
+- s+=back;
+- // ---- neck and clothing
+- const nw=fem?15:mas?20:17.5;
+- s+=`<path d="M${100-nw} 140V196H${100+nw}V140Z" fill="${S[1]}"/><path d="M${100-nw} 140V196H${100+nw}V140Z" fill="url(#sh${uid})" opacity=".7"/><ellipse cx="100" cy="${cy+8}" rx="${nw+3}" ry="15" fill="#000" opacity=".3"/><path d="M${100-nw} 150Q100 ${176+(mas?4:0)} ${100+nw} 150V170Q100 190 ${100-nw} 170Z" fill="${S[2]}" opacity=".55"/>`;
+- const sho=mas?1.06:fem?.92:1,L=100-96*sho,R=100+96*sho,cl=a.cloth;
+- s+=`<path d="M${L} 240C${L+2} 200 ${L+30} 184 ${100-nw-8} 180L${100+nw+8} 180C${R-30} 184 ${R-2} 200 ${R} 240Z" fill="url(#cl${uid})"/><path d="M${L} 240C${L+2} 200 ${L+30} 184 ${100-nw-8} 180L${100+nw+8} 180C${R-30} 184 ${R-2} 200 ${R} 240Z" fill="url(#sh${uid})"/><path d="M${100-nw-8} 180Q100 ${188+(mas?3:0)} ${100+nw+8} 180" fill="none" stroke="#000" stroke-width="3" opacity=".25"/>`;
+- const sk2=S[1];
+- if(cl==0||cl==4||cl==3||cl==1){ // shirt/collar V
+-  const shirt=cl==1?lkBlend(S[1],"#ffffff",0):"#eef0f3",vw=cl==3?20:cl==1?26:17;
+-  if(cl==1)s+=`<path d="M${100-vw} 182L100 ${214}L${100+vw} 182Z" fill="${S[1]}"/><path d="M${100-vw} 182L100 214L${100+vw} 182" fill="none" stroke="${S[2]}" stroke-width="1" opacity=".7"/>`;
+-  else s+=`<path d="M${100-vw} 182L100 ${cl==3?208:206}L${100+vw} 182Z" fill="${shirt}"/><path d="M${100-vw} 182L${100-3} 196L${100-vw-10} 198Z M${100+vw} 182L${100+3} 196L${100+vw+10} 198Z" fill="#dfe3e8"/>`;
+-  if(cl==0)s+=`<path d="M96 186h8l3 8-7 28-7-28z" fill="${tie}"/><path d="M93 186h14l-3 6h-8z" fill="${lkBlend(tie,"#000000",.25)}"/>`;
+-  if(cl==4)s+=`<path d="M${100-vw-6} 184L100 232L${100+vw+6} 184L${100+vw+30} 240H${100-vw-30}Z" fill="${lkBlend(cc,"#000000",.2)}"/><path d="M${100-vw+4} 192L100 214L${100+vw-4} 192" fill="none" stroke="#000" opacity=".25"/>`;
+-  if(cl==0||cl==1||cl==3)s+=`<path d="M${100-vw-2} 182L${100-vw-18} 240H${100-4}L${100-4} 214Z M${100+vw+2} 182L${100+vw+18} 240H${100+4}L${100+4} 214Z" fill="${lkBlend(cc,"#000000",.18)}" opacity=".55"/>`;
+- }
+- if(cl==2)s+=`<path d="M${100-26} 182Q100 214 ${100+26} 182L${100+30} 240H${100-30}Z" fill="${lkBlend(cc,"#ffffff",.18)}"/><path d="M100 200V240" stroke="#000" opacity=".2"/>${[206,220,234].map(y=>`<circle cx="100" cy="${y}" r="2" fill="#e6c878"/>`).join("")}`;
+- if(cl==5)s+=`<path d="M${100-nw-6} 176Q100 192 ${100+nw+6} 176V198Q100 210 ${100-nw-6} 198Z" fill="${lkBlend(cc,"#ffffff",.1)}"/>`;
+- // accessories on clothes
+- if(a.acc==1)s+=`<g transform="translate(${100+34} 206)"><rect x="-6" y="-4" width="12" height="8" fill="#e9e4d6"/><rect x="-6" y="-4" width="12" height="2.6" fill="#a8392f"/><rect x="-6" y="1.4" width="12" height="2.6" fill="#a8392f"/><rect x="-6" y="-4" width="5" height="4.6" fill="#27365a"/></g>`;
+- if(a.acc==2)s+=`<path d="M${100-nw-2} 180Q100 ${206} ${100+nw+2} 180" fill="none" stroke="#f1ece0" stroke-width="3.5" stroke-dasharray="1 3.6" stroke-linecap="round"/>`;
+- if(a.acc==4)s+=`<g transform="translate(${100+30} 204)"><path d="M0 0l-5 12M0 0l5 12" stroke="${tie}" stroke-width="3.6" fill="none"/><circle r="4" fill="${tie}"/></g>`;
+- // ---- ears, face
+- const ey=fem?104:103,earY=108,sp0=w*.43;
+- s+=`<ellipse cx="${100-w-1}" cy="${earY}" rx="6" ry="11" fill="${S[1]}"/><ellipse cx="${100+w+1}" cy="${earY}" rx="6" ry="11" fill="${S[1]}"/>`;
+- if(a.acc==3)s+=`<circle cx="${100-w-1}" cy="${earY+13}" r="3.2" fill="#e6c878"/><circle cx="${100+w+1}" cy="${earY+13}" r="3.2" fill="#e6c878"/>`;
+- s+=`<path d="${facePath}" fill="url(#fc${uid})"/><g clip-path="url(#cf${uid})"><rect x="0" y="0" width="200" height="240" fill="url(#lt${uid})"/><ellipse cx="${100-w*.18}" cy="${t+26}" rx="${w*.5}" ry="12" fill="#fff" opacity=".07"/><ellipse cx="${100-w*.5}" cy="${ey+14}" rx="10" ry="6" fill="#fff" opacity=".06"/><ellipse cx="${100-sp0}" cy="${ey-3}" rx="14" ry="7" fill="${S[2]}" opacity=".2"/><ellipse cx="${100+sp0}" cy="${ey-3}" rx="14" ry="7" fill="${S[2]}" opacity=".26"/><path d="M${100-3} ${ey-8}L${100-3.5} ${ey+22}" stroke="#fff" stroke-width="3" opacity=".07" stroke-linecap="round"/><path d="M${100+w-6} 78Q${100+w+2} 120 ${100+jw-4} ${cy-12}" stroke="#000" stroke-width="7" opacity=".1" fill="none"/></g>`;
+- s+=`<g clip-path="url(#cf${uid})"><ellipse cx="100" cy="${cy+4}" rx="${cw+14}" ry="14" fill="${S[2]}" opacity=".35"/><path d="M${100+w-10} 70Q${100+w+4} 110 ${100+jw-6} ${cy-14}L${100+w+10} ${cy}L${100+w+10} 60Z" fill="${S[2]}" opacity=".28"/><ellipse cx="${100-w*.45}" cy="${ey+17}" rx="11" ry="7" fill="#e8756a" opacity="${fem?.16:.08}"/><ellipse cx="${100+w*.45}" cy="${ey+17}" rx="11" ry="7" fill="#e8756a" opacity="${fem?.16:.08}"/></g>`;
+- // ---- wrinkles with age
+- const wr=lkClamp((age-47)/42,0,1);
+- if(wr>.02)s+=`<g stroke="${S[2]}" stroke-width="1.2" fill="none" opacity="${(.2+.5*wr).toFixed(2)}" stroke-linecap="round"><path d="M${100-w*.62} 66Q100 ${61-wr*2} ${100+w*.62} 66"/>${wr>.25?`<path d="M${100-w*.55} 72Q100 ${69-wr*2} ${100+w*.55} 72"/>`:""}<path d="M${100-w*.72} ${ey+8}q-5 5-3 12M${100+w*.72} ${ey+8}q5 5 3 12"/>${wr>.4?`<path d="M${100-18} ${ey+30}q-4 12 2 24M${100+18} ${ey+30}q4 12-2 24"/>`:""}</g>`;
+-
+- // deeper aging: under-eye bags, nasolabial folds, jowls, a third forehead line and neck creases
+- if(wr>.22){const o2=(.18+.5*wr).toFixed(2);s+=`<g fill="none" stroke="${S[2]}" stroke-linecap="round" opacity="${o2}"><path d="M${100-w*.43-9} ${ey+9}q9 5 18 0M${100+w*.43-9} ${ey+9}q9 5 18 0" stroke-width="1"/><path d="M${100-21} ${ey+24}q-5 11-3 22M${100+21} ${ey+24}q5 11 3 22" stroke-width="1.5"/>${wr>.4?`<path d="M${100-w*.5} 79Q100 ${76-wr*2} ${100+w*.5} 79" stroke-width="1"/><path d="M${100-nw} 162Q100 168 ${100+nw} 162" stroke-width="1.2"/>`:""}</g><path d="M${100-jw+3} ${cy-18}Q${100-cw-6} ${cy+2} ${100-cw+2} ${cy+3}M${100+jw-3} ${cy-18}Q${100+cw+6} ${cy+2} ${100+cw-2} ${cy+3}" fill="none" stroke="${S[2]}" stroke-width="2.4" opacity="${(wr*.45).toFixed(2)}" stroke-linecap="round"/>`}
+- // ---- nose, mouth
+- const nz=[8,10.5,14][a.nose%3];
+- s+=`<path d="M${100-2.2} ${ey+4}Q${100-3} ${ey+20} ${100-nz*.55} ${ey+26}Q100 ${ey+31} ${100+nz*.55} ${ey+26}Q${100+3} ${ey+20} ${100+2.2} ${ey+4}" fill="none" stroke="${S[2]}" stroke-width="2.4" stroke-linecap="round" opacity=".62"/><path d="M${100-nz*.5} ${ey+27}Q100 ${ey+31} ${100+nz*.5} ${ey+27}" stroke="${lkBlend(S[2],"#000000",.3)}" stroke-width="1.6" fill="none" opacity=".5" stroke-linecap="round"/>`;
+- const my=ey+44+(cy>166?3:0),sm=[0,5,-1.5][a.mouth%3],lipC=fem?"#b4585a":lkBlend(S[2],"#7a3030",.35),mw=fem?15:16;
+- s+=`<path d="M${100-mw} ${my}Q100 ${my+sm+2} ${100+mw} ${my}Q100 ${my+7+sm*.4+(fem?2:0)} ${100-mw} ${my}Z" fill="${lipC}"/><path d="M${100-mw} ${my}Q100 ${my+sm+2} ${100+mw} ${my}" stroke="${lkBlend(lipC,"#000000",.4)}" stroke-width="1.3" fill="none" stroke-linecap="round"/>${sm>2?`<path d="M${100-mw+2} ${my+5}Q100 ${my+12} ${100+mw-2} ${my+5}" fill="#fff" opacity=".9" transform="translate(0 -2.5) scale(1 .5) translate(0 ${my*1.0})"/>`:""}`;
+- // ---- eyes
+- const sp=w*.43,ex=[100-sp,100+sp],es=[[1.12,1.12],[1.04,1.32],[1.17,.82],[1.22,1.26],[1.17,.95]][a.eyes%5],lw=fem?1:.9;
+- const eye=(x,sd)=>{const hw=10.4*es[0],up=7.4*es[1],lo=4.6*es[1],ir=Math.min(4.4,3.5*Math.min(1.15,es[1]+.15)),id="ey"+uid+(sd>0?1:0),ep=`M${x-hw} ${ey}Q${x} ${ey-up*1.7} ${x+hw} ${ey}Q${x} ${ey+lo*1.5} ${x-hw} ${ey}Z`,ld=lkBlend(hc,"#000000",.55);return`<g><clipPath id="${id}"><path d="${ep}"/></clipPath><path d="${ep}" fill="url(#ew${uid})"/><g clip-path="url(#${id})"><circle cx="${x+sd*-.3}" cy="${ey-.4}" r="${ir}" fill="${ec}"/><circle cx="${x+sd*-.3}" cy="${ey-.4}" r="${ir}" fill="none" stroke="${lkBlend(ec,"#000000",.55)}" stroke-width="1"/><circle cx="${x+sd*-.3}" cy="${ey-.4}" r="${ir*.55}" fill="${lkBlend(ec,"#000000",.25)}" opacity=".6"/><circle cx="${x+sd*-.3}" cy="${ey-.4}" r="${ir*.38}" fill="#0b0908"/><circle cx="${x-1.2}" cy="${ey-1.9}" r=".95" fill="#fff" opacity=".85"/><rect x="${x-hw}" y="${ey-up*1.7}" width="${hw*2}" height="${up*.9}" fill="#000" opacity=".26"/></g><path d="M${x-hw} ${ey}Q${x} ${ey-up*1.7} ${x+hw} ${ey}" fill="none" stroke="${ld}" stroke-width="${fem?1.9:1.5}" stroke-linecap="round"/><path d="M${x-hw+1} ${ey+.6}Q${x} ${ey+lo*1.5} ${x+hw-1} ${ey+.6}" fill="none" stroke="${S[2]}" stroke-width=".9" opacity=".55" stroke-linecap="round"/><path d="M${x-hw*.85} ${ey-up*1.05-2.2}Q${x} ${ey-up*1.7-4} ${x+hw*.85} ${ey-up*1.05-2.2}" fill="none" stroke="${S[2]}" stroke-width="1" opacity=".5" stroke-linecap="round"/>${fem?`<path d="M${x+sd*hw} ${ey}l${sd*3.2} -2.6" stroke="#17120f" stroke-width="1.4" stroke-linecap="round"/>`:""}</g>`};
+- s+=eye(ex[0],-1)+eye(ex[1],1);
+- // presentation cues: lashes, a heavier brow ridge and jaw shading
+- if(fem||a.g==1){const lwd=fem?2.4:1.1;s+=[ex[0],ex[1]].map((x,i)=>`<path d="M${x-11*es[0]} ${ey}Q${x} ${ey-9*es[1]-1} ${x+11*es[0]} ${ey}" fill="none" stroke="#17120f" stroke-width="${lwd}" stroke-linecap="round"/>${fem?`<path d="M${i?x+11*es[0]:x-11*es[0]} ${ey}l${i?4:-4} -3" stroke="#17120f" stroke-width="1.6" stroke-linecap="round"/>`:""}`).join("")}
+- if(mas)s+=`<path d="M${ex[0]-14} ${ey-10}Q100 ${ey-14} ${ex[1]+14} ${ey-10}" stroke="${S[2]}" stroke-width="5" opacity=".2" fill="none"/><path d="M${100-jw} ${cy-22}L${100-cw-4} ${cy-4}M${100+jw} ${cy-22}L${100+cw+4} ${cy-4}" stroke="${S[2]}" stroke-width="2" opacity=".3" stroke-linecap="round"/>`;
+- // ---- brows
+- const bw=fem?2.6:mas?3.8:3.2,by=ey-15-(a.brows==2?1:0),bc=lkBlend(hc,"#000000",.2),bk=a.brows;
+- const brow=(x,sd)=>{const x0=x-12,x1=x+12,pk=[[0,-2,0],[0,0,0],[0,-5,1],[0,-2,0],[0,-2,0]][bk],th=(bk==3?bw*1.5:bk==4?bw*.5:bw)*.95,y0=by+(sd<0?2:0)+3,y1=by+(sd<0?0:2)+(bk==2?2:3),cx=x+sd*-3,cy2=by+pk[1]-1;return sd<0?`<path d="M${x0} ${y0}Q${cx} ${cy2} ${x1} ${y1}L${x1} ${y1+th}Q${cx} ${cy2+th*1.1} ${x0} ${y0}Z" fill="${bc}" opacity=".93"/>`:`<path d="M${x0} ${y0}Q${cx} ${cy2} ${x1} ${y1}Q${cx} ${cy2+th*1.1} ${x0} ${y0+th}Z" fill="${bc}" opacity=".93"/>`};
+- s+=brow(ex[0],-1)+brow(ex[1],1);
+- // ---- facial hair
+- const fh=a.facial,fc=lkBlend(hc,"#000000",.1);
+- if(fh==1)s+=`<g clip-path="url(#cf${uid})"><path d="M${100-w+4} 112Q${100-w+6} ${cy+6} 100 ${cy+8}Q${100+w-6} ${cy+6} ${100+w-4} 112L${100+w-12} 120Q100 ${my-8} ${100-w+12} 120Z" fill="${fc}" opacity=".3"/></g>`;
+- if(fh==2||fh==3||fh==4||fh==5)s+=`<path d="M${100-17} ${my-4}Q${100-9} ${my-12} 100 ${my-8}Q${100+9} ${my-12} ${100+17} ${my-4}Q${100+9} ${my-3} 100 ${my-4}Q${100-9} ${my-3} ${100-17} ${my-4}Z" fill="${fc}"/>`;
+- if(fh==3)s+=`<path d="M${100-9} ${my+8}Q100 ${my+4} ${100+9} ${my+8}Q${100+8} ${cy+4} 100 ${cy+6}Q${100-8} ${cy+4} ${100-9} ${my+8}Z" fill="${fc}"/>`;
+- if(fh==4||fh==5){const d=fh==5?16:7;s+=`<g clip-path="url(#cf${uid})"><path d="M${100-w-2} 100Q${100-w+4} ${cy+d} 100 ${cy+d+4}Q${100+w-4} ${cy+d} ${100+w+2} 100L${100+w-8} 118Q${100+w-14} ${my-2} ${100+16} ${my-3}Q100 ${my-9} ${100-16} ${my-3}Q${100-w+14} ${my-2} ${100-w+8} 118Z" fill="${fc}"/></g>`;s+=`<path d="M${100-mw-1} ${my}Q100 ${my+sm+2} ${100+mw+1} ${my}" stroke="${lipC}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`}
+- // ---- hair, front layer
+- const gnd=hv,hy=t,front=["",
+-  `<path d="M${100-w-2} 90C${100-w-6} 50 ${100-w*.5} ${hy-6} 100 ${hy-7}C${100+w*.5} ${hy-6} ${100+w+6} 50 ${100+w+2} 90Q${100+w-8} 66 100 ${hy+10}Q${100-w+8} 66 ${100-w+2} 90Z" fill="url(#hr${uid})"/>`,
+-  `<path d="M${100-w-3} 98C${100-w-9} 44 ${100-w*.4} ${hy-9} 100 ${hy-9}C${100+w*.6} ${hy-9} ${100+w+8} 48 ${100+w+3} 98Q${100+w-6} 62 ${100+w*.2} ${hy+6}Q${100-w*.2} 70 ${100-w+8} 86Z" fill="url(#hr${uid})"/><path d="M${100-w*.2} ${hy-2}Q${100-w*.5} 60 ${100-w+6} 88" stroke="${hh}" stroke-width="1.6" fill="none" opacity=".5"/>`,
+-  `<path d="M${100-w+1} 86C${100-w-2} 50 ${100-w*.5} ${hy-3} 100 ${hy-3}C${100+w*.5} ${hy-3} ${100+w+2} 50 ${100+w-1} 86Q100 ${hy+8} ${100-w+1} 86Z" fill="url(#hr${uid})" opacity=".92"/>`,
+-  `<path d="M${100-w-2} 92C${100-w-7} 40 ${100-w*.3} ${hy-11} ${100+w*.3} ${hy-11}C${100+w+8} ${hy-6} ${100+w+8} 60 ${100+w+2} 92Q${100+w-6} 56 100 ${hy+2}Q${100-w+6} 60 ${100-w+2} 92Z" fill="url(#hr${uid})"/>`,
+-  `<g fill="url(#hr${uid})">${[[-.8,.58],[-.45,.38],[-.1,.3],[.28,.32],[.62,.4],[.88,.62]].map(p=>`<circle cx="${100+w*p[0]*1.1}" cy="${hy+10+p[1]*14-8}" r="${14+Math.abs(p[0])*3}"/>`).join("")}<path d="M${100-w} 90Q${100-w-4} ${hy+4} 100 ${hy-4}Q${100+w+4} ${hy+4} ${100+w} 90Q100 ${hy+14} ${100-w} 90Z"/></g>`,
+-  `<path d="M${100-w-4} 100C${100-w-12} 40 ${100-w*.3} ${hy-26} 100 ${hy-26}C${100+w*.3} ${hy-26} ${100+w+12} 40 ${100+w+4} 100Q${100+w-6} 70 100 ${hy+8}Q${100-w+6} 70 ${100-w-4} 100Z" fill="url(#hr${uid})"/>`,
+-  `<path d="M${100-w-6} 130C${100-w-12} 52 ${100-w*.5} ${hy-8} 100 ${hy-8}C${100+w*.5} ${hy-8} ${100+w+12} 52 ${100+w+6} 130Q${100+w+4} 96 ${100+w-8} 80Q100 ${hy+6} ${100-w+8} 80Q${100-w-4} 96 ${100-w-6} 130Z" fill="url(#hr${uid})"/>`,
+-  `<path d="M${100-w-8} 150C${100-w-12} 54 ${100-w*.5} ${hy-8} 100 ${hy-8}C${100+w*.5} ${hy-8} ${100+w+12} 54 ${100+w+8} 150Q${100+w+2} 100 ${100+w*.1} ${hy+10}Q${100-w*.4} 82 ${100-w+6} 90Q${100-w-4} 120 ${100-w-8} 150Z" fill="url(#hr${uid})"/>`,
+-  `<path d="M${100-w-10} 190C${100-w-14} 54 ${100-w*.5} ${hy-8} 100 ${hy-8}C${100+w*.5} ${hy-8} ${100+w+14} 54 ${100+w+10} 190Q${100+w+2} 100 100 ${hy+12}Q${100-w-2} 100 ${100-w-10} 190Z" fill="url(#hr${uid})"/>`,
+-  `<path d="M${100-w-2} 92C${100-w-6} 48 ${100-w*.5} ${hy-8} 100 ${hy-8}C${100+w*.5} ${hy-8} ${100+w+6} 48 ${100+w+2} 92Q${100+w-8} 62 100 ${hy+6}Q${100-w+8} 62 ${100-w+2} 92Z" fill="url(#hr${uid})"/><path d="M${100-w+6} 70Q100 ${hy+2} ${100+w-6} 70" stroke="${hh}" stroke-width="1.6" fill="none" opacity=".5"/>`,
+-  `<path d="M${100-w-2} 94C${100-w-6} 48 ${100-w*.5} ${hy-8} 100 ${hy-8}C${100+w*.5} ${hy-8} ${100+w+6} 48 ${100+w+2} 94Q${100+w-8} 60 100 ${hy+8}Q${100-w+8} 60 ${100-w+2} 94Z" fill="url(#hr${uid})"/>`,
+-  `<path d="M${100-w+2} 86C${100-w-1} 56 ${100-w*.4} ${hy-14} ${100+w*.2} ${hy-15}C${100+w*.8} ${hy-14} ${100+w+1} 58 ${100+w-2} 86Q${100+w-5} 64 100 ${hy+2}Q${100-w+5} 64 ${100-w+2} 86Z" fill="url(#hr${uid})"/><path d="M${100-w+1} 94Q${100-w-3} 74 ${100-w+2} 84L${100-w+8} 98ZM${100+w-1} 94Q${100+w+3} 74 ${100+w-2} 84L${100+w-8} 98Z" fill="${hc}" opacity=".4"/>`,
+-  `<path d="M${100-w-1} 98C${100-w-6} 48 ${100-w*.4} ${hy-9} ${100+w*.1} ${hy-10}C${100+w*.7} ${hy-10} ${100+w+6} 52 ${100+w+1} 98Q${100+w-4} 76 ${100+w*.45} ${hy+10}Q${100-w*.05} ${hy+20} ${100-w+12} 80Q${100-w+4} 90 ${100-w-1} 98Z" fill="url(#hr${uid})"/>`,
+-  `<path d="M${100-w-8} 174C${100-w-13} 54 ${100-w*.5} ${hy-8} 100 ${hy-8}C${100+w*.5} ${hy-8} ${100+w+13} 54 ${100+w+8} 174Q${100+w+3} 168 ${100+w-6} 176Q${100+w} 110 ${100+w*.4} ${hy+12}Q${100-w*.3} 86 ${100-w+6} 96Q${100-w} 150 ${100-w+6} 176Q${100-w-3} 168 ${100-w-8} 174Z" fill="url(#hr${uid})"/>`,
+-  `<path d="M${100-w-5} 100C${100-w-9} 46 ${100-w*.4} ${hy-14} 100 ${hy-14}C${100+w*.4} ${hy-14} ${100+w+9} 46 ${100+w+5} 100Q${100+w-6} 70 100 ${hy+4}Q${100-w+6} 70 ${100-w-5} 100Z" fill="url(#hr${uid})"/>${[-.9,-.55,-.2,.2,.55,.9].map(k=>`<path d="M${100+w*k} ${hy+6}Q${100+w*k*1.05} ${hy-8} ${100+w*k*.9} ${hy-14}" stroke="${hh}" stroke-width="2.4" fill="none" opacity=".5"/>`).join("")}`][gnd]||"";
+- s+=front;
+- if(hv>0&&hv!=3&&hv!=6){const hy2=hy,sg=[-.55,-.2,.2,.55].map(i=>`<path d="M${100+w*i*1.25} ${hy2+16}Q${100+w*i*.85} ${hy2+1} ${100+w*i*.35} ${hy2-6}"/>`).join(""),sd=hv==8||hv==9||hv==14?[-1,1].map(k=>`<path d="M${100+k*(w+3)} 104Q${100+k*(w+6)} 140 ${100+k*(w+4)} 166"/>`).join(""):"";s+=`<g fill="none" stroke="${hh}" stroke-width="1.4" stroke-linecap="round" opacity=".34">${sg}${sd}</g><path d="M${100-w+4} ${hy2+14}Q100 ${hy2+4} ${100+w-4} ${hy2+14}" fill="none" stroke="#000" stroke-width="5" opacity=".06"/>`}
+- if(hv==0&&age>45&&a.g!=0)s+=`<path d="M${100-w+2} 86Q${100-w} 66 ${100-w*.6} 58M${100+w-2} 86Q${100+w} 66 ${100+w*.6} 58" stroke="${hc}" stroke-width="6" fill="none" stroke-linecap="round" opacity=".55"/>`;
+- // ---- glasses
+- const gl=a.glasses;if(gl){const gx=[ex[0],ex[1]],gw=gl==1?13:15,gh=gl==1?13:10.5,fr=gl==3?"#6a5a3a":"#222a35";s+=`<g fill="rgba(180,210,240,.12)" stroke="${fr}" stroke-width="2.2">${gx.map(x=>gl==1?`<circle cx="${x}" cy="${ey}" r="${gw}"/>`:`<rect x="${x-gw}" y="${ey-gh+1}" width="${gw*2}" height="${gh*2-2}" rx="${gl==2?4:6}"${gl==3?` stroke-dasharray="${gw*2+gh} ${gw+gh*2}"`:""}/>`).join("")}</g><path d="M${ex[0]+gw} ${ey}Q100 ${ey-4} ${ex[1]-gw} ${ey}M${ex[0]-gw} ${ey-1}L${100-w-3} ${ey-3}M${ex[1]+gw} ${ey-1}L${100+w+3} ${ey-3}" stroke="${fr}" stroke-width="2" fill="none"/><path d="M${ex[0]-6} ${ey-6}l5 -2M${ex[1]-6} ${ey-6}l5 -2" stroke="#fff" stroke-width="1.4" opacity=".5" stroke-linecap="round"/>`}
+- // soft vignette
+- s+=`<rect width="200" height="240" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="10"/>`;
+- const h=Math.round(sz*1.2);return`<svg class="pt ${o.cls||""}" width="${sz}" height="${h}" viewBox="24 14 152 188" role="img" aria-label="${esc(o.nm?"Portrait of "+o.nm:"Portrait")}">${s}</svg>`}
+-// ---- who looks like what: the player's chosen look, or a stable one derived from an NPC's id
+-// The flat vector renderer above is kept for reference and as a fallback; portraits are painted by paint.js.
+-function lkSvg(a,o){return typeof lkPaint=="function"?lkPaint(a,o):lkSvgFlat(a,o)}
++// All portrait sizes share one non-figurative fallback. No mutable game state or per-ID cache.
++function portraitSeal({nm,sz,cls}={}){
++ const name=typeof nm==="string"?nm.trim():"", words=name.match(/[\p{L}\p{N}]+/gu)||[];
++ const letters=words.length>1?[words[0],words[words.length-1]]:words;
++ const mark=letters.map(w=>Array.from(w.toUpperCase())[0]).join("")||"★";
++ const width=lkClamp(Math.round(Number(sz)||64),1,1024);
++ return `<svg class="pt portrait-seal ${esc(cls||"")}" data-portrait-kind="monogram" role="img" aria-label="${esc(name?"Initials for "+name:"Portrait unavailable")}" width="${width}" height="${Math.round(width*1.2)}" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
++ <rect width="100" height="120" rx="6" fill="#132131"/>
++ <circle cx="50" cy="60" r="44" fill="#213449" stroke="#bb9760" stroke-width="3"/>
++ <circle cx="50" cy="60" r="38" fill="none" stroke="#977f58"/>
++ <path d="M43 35h14M43 85h14" stroke="#e1bb7c" stroke-width="2"/>
++ <text x="50" y="72" text-anchor="middle" fill="#ffe4ae" font-family="Georgia,serif" font-size="34" font-weight="bold">${esc(mark)}</text></svg>`
++}
+ const lkCache=new Map();
+ function lookOf(m){if(m.P&&m.app)return m.app;if(m.ap2)return m.ap2;const id=m.id||0,k=id+(isF(m)?"f":"m");let a=lkCache.get(k);if(!a){a=lkRand(id*7+13,isF(m)?0:2);lkCache.set(k,a)}return a}
+ function ageFor(m){if(m.agx!=null)return m.agx;if(m.P&&m.age0!=null)return m.age0+Math.floor(((G&&G.n&&G.n.q)||0)/4);return ageOf(m)}
+-const lkMem=new Map();
+-function portraitSvg(m,sz,cls){const pi=typeof pfImg=="function"?pfImg(m,sz,cls):null;if(pi)return pi;const a=lookOf(m),age=ageFor(m),key=[m.id||0,m.P?JSON.stringify(a):"",age,m.p,sz,cls].join("|");let v=lkMem.get(key);if(!v){v=lkSvg(a,{age,p:m.p,sz,cls,nm:m.nm});if(lkMem.size>600)lkMem.clear();lkMem.set(key,v)}return v}
++function portraitSvg(m,sz,cls){
++ const pi=typeof pfImg==="function"?pfImg(m,sz,cls):null;
++ return pi||portraitSeal({nm:m&&m.nm,sz,cls})
++}
+--- a/src/menu.js
++++ b/src/menu.js
+@@ -111,7 +111,7 @@
+ function ngMe(yrs){return{id:0,P:1,app:NG.app,agx:NG.age+(yrs||0),p:effP(),nm:NG.nm}}
+ // Painted career setup is portrait-first; the chosen ID is authoritative.
+ const ngHasPortrait=()=>!!(NG.pl&&pfIdx().has(NG.app.pid));
+-function ngPort(sz,yrs,named){if(pfOn()&&!ngHasPortrait())return `<div class="pfempty" role="img" aria-label="No portrait selected" style="width:${sz}px;max-width:100%;aspect-ratio:4/5">Choose a portrait</div>`;const m=ngMe(yrs),pi=pfImg(m,sz,"");return pi||lkSvg(NG.app,{age:NG.age+(yrs||0),sz,nm:named?NG.nm:undefined,p:effP()})}
++function ngPort(sz,yrs,named){if(pfOn()&&!ngHasPortrait())return `<div class="pfempty" role="img" aria-label="No portrait selected" style="width:${sz}px;max-width:100%;aspect-ratio:4/5">Choose a portrait</div>`;const m=ngMe(yrs),pi=pfImg(m,sz,"");return pi||portraitSeal({sz,nm:NG.nm})}
+ const PFKEYS={g:1,sk:1,hairC:1,facial:1,glasses:1};
+ const PF_PAGE=12;
+ function ngPid(i){const e=pfIdx().get(i);if(!e)return;const a=NG.app;Object.assign(a,{pid:e.i,g:e.g,sk:e.sk[0],hairC:Math.max(0,PFHC.indexOf(e.hc)),facial:e.fh?1:0,glasses:e.gl?1:0});NG.pl=1;MN.wip=1;pfgUp();pvUp();navUp()}
+@@ -133,7 +133,7 @@
+  if(s==0)return`<h2>Who are you?</h2><p class="lede">Your name will be on ballots, bills and headlines for a long career. Everything you choose here stays with you, and your face will age with you.</p>
+   ${fl("Full name")}<div style="display:flex;gap:10px"><input id="ng-nm" class="big-in" value="${esc(NG.nm)}" maxlength="30" autocomplete="off" spellcheck="false" placeholder="Your name" oninput="ngNm(this)" onkeydown="if(event.key=='Enter'&&this.value.trim())wzGo(1)"><button class="s" onclick="ngName()" title="Suggest a name">${ic("star",14)} Suggest</button></div>
+   ${fl("Age at the start of your career: <b id='ng-agev' style='color:#f0d68e;letter-spacing:0'>"+NG.age+"</b>")}<input type="range" id="ng-age" min="25" max="70" value="${NG.age}" style="width:100%;--p:${(NG.age-25)/45*100}%" oninput="ngAge(this)"><small class="m">Younger candidates have more years ahead of them; older ones arrive with more history. You will visibly age as quarters pass.</small>
+-  ${fl("Gender presentation")}${wzOpts("g",LK.gender,a.g)}${pfOn()?`<p class="m">Choose a presentation to browse matching painted faces on the next page. If none are available, the preview uses a drawn face.</p>`:`${fl("Starting look")}<div class="chips2">${LK.presets[a.g||0].map((p,i)=>`<button class="cp${(NG.pst||0)==i?" on":""}" onclick="ngPreset(${i})">${p.n}</button>`).join("")}</div><small class="m" style="display:block;margin-top:6px">A starting point for hair, clothing and expression. Skin, eyes and hair color stay as you set them, and every feature can be changed on the next page.</small>`}
++  ${fl("Gender presentation")}${wzOpts("g",LK.gender,a.g)}${pfOn()?`<p class="m">Choose a presentation to browse matching painted faces on the next page. If none are available, the preview shows initials.</p>`:`${fl("Starting look")}<div class="chips2">${LK.presets[a.g||0].map((p,i)=>`<button class="cp${(NG.pst||0)==i?" on":""}" onclick="ngPreset(${i})">${p.n}</button>`).join("")}</div><small class="m" style="display:block;margin-top:6px">A starting point for hair, clothing and expression. Skin, eyes and hair color stay as you set them, and every feature can be changed on the next page.</small>`}
+   <p class="m" style="margin-top:26px">Next you will design your look, set your beliefs and choose where to run. The portrait on the right updates as you go.</p>`;
+  if(s==1){const T=MN.tab,tabs=["Face","Hair","Attire","Backdrop"];
+   return`<h2>Your look</h2><p class="lede">Design the face voters will see. It is yours for the whole career.</p>
+@@ -247,7 +247,7 @@
+  const ts=Number.isSafeInteger(meta.ts)?meta.ts:0;
+  return Number.isSafeInteger(meta.continueOrder)&&meta.continueOrder>ts?meta.continueOrder:ts;
+ }
+-function metaPort(m,sz){const pi=m.app&&pfImg({id:0,P:1,app:m.app,agx:m.age||45,p:m.p,nm:m.nm},sz,"");if(pi)return pi;return lkSvg(m.app||lkRand(3,2),{age:m.age||45,sz,p:m.p,nm:m.nm})}
++function metaPort(m,sz){const pi=m.app&&pfImg({id:0,P:1,app:m.app,agx:m.age||45,p:m.p,nm:m.nm},sz,"");if(pi)return pi;return portraitSeal({sz,nm:m.nm})}
+ function slotC(k,btn){const m=slotMeta(k),lab=k=="A"?"Autosave":"Slot "+k;if(!m)return`<div class="slotc empty"><div class="t"><b>${lab}</b><small class="m">Empty</small></div>${G?btn:""}</div>`;if(m.bad){const own=!(typeof SB!=="undefined"&&SB.enabled);return`<div class="slotc"><div class="t"><b>${lab}</b><small class="m">This save could not be read.${own&&G?" Saving here replaces it.":""}</small></div>${own&&G?btn:""}</div>`}
+  return`<div class="slotc">${metaPort(m,46)}<div class="t"><b>${esc(m.nm)}</b><small class="m">${esc(m.off||"")} · ${sn(m.home)} · ${esc(m.when||"")}${m.ap!=null?" · "+m.ap+"% approval":""}</small><small class="m" style="display:block">${lab}${m.ts?" · saved "+new Date(m.ts).toLocaleDateString():""}</small></div>${btn}</div>`}
+ const mnGo=v=>{MN.importError="";MN.on=1;MN.v=v;render();if(v==="load"&&!G&&typeof SB!=="undefined"&&SB.enabled)return saveBrowserRefreshArchive()};
+@@ -282,7 +282,7 @@
+  ${setRow("Fit large screens","On screens wider than 1920 pixels, enlarge the interface automatically so text stays comfortable.",swc(ST.au,"stSet('au',"+(ST.au?0:1)+")"))}
+  ${setRow("Text size","Scales text on top of the interface scale.",`<input type="range" min="85" max="140" step="5" value="${ST.ts}" style="--p:${(ST.ts-85)/55*100}%" aria-label="Text size" oninput="stRange('ts',this)"><b id="sv-ts" style="min-width:48px">${ST.ts}%</b>`)}
+  ${setRow("Animations","Interface transitions and subtle visual effects.",swc(ST.fx,"stSet('fx',"+(ST.fx?0:1)+")"))}
+- ${PFL.length?setRow("Painted portraits","Use the painted portrait library for people’s faces. Turn off to use the drawn portraits.",swc(ST.pf,"stSet('pf',"+(ST.pf?0:1)+")")):""}
++ ${PFL.length?setRow("Painted portraits","Use the painted portrait library for people’s faces. Turn off to show initials instead.",swc(ST.pf,"stSet('pf',"+(ST.pf?0:1)+")")):""}
+  ${setRow("Reduce motion","Turns off all animation and transitions, whatever the setting above.",swc(ST.rm,"stSet('rm',"+(ST.rm?0:1)+")"))}
+  ${setRow("Fullscreen","Fill the whole screen (the F key does the same).",`<button class="s" onclick="fsToggle()">Toggle fullscreen</button>`)}
+  ${setRow("Legislature (preview)","Choose a chamber layout. Original restores the standard view.",`<select id="leg-layout" aria-label="Legislature layout" onchange="stSet('lg',Number(this.value))">${["Original","M1 · Division Floor","M2 · Order Paper","A · Institutional Chamber","B · Floor Operations"].map((s,i)=>`<option value="${i}" ${ST.lg===i?"selected":""}>${s}</option>`).join("")}</select>`)}
+--- a/src/paint.js
++++ b/src/paint.js
+@@ -1,212 +1 @@
+-"use strict";
+-// Portrait painter (milestone 18). The first renderer drew every face as flat, hard-edged vector shapes. This one models light instead: the skin is
+-// built from overlapping soft shadows and highlights (a key light from the upper left), eyes have lids, lashes, an iris with a limbal ring and
+-// catchlights, brows and hair are made of strands under a mask, and the backdrop is an out-of-focus room. It reads the same `app` object
+-// (see look.js) so every saved look still produces the same person. It is pure: no random numbers from the game, no state.
+-function lkHairParts(a,w,t,uid,hc,hh){
+- const hv=a.hair,back=[""
+-  ,"","","","","",`<circle cx="100" cy="92" r="66" fill="url(#hr${uid})"/>`,
+-  `<path d="M${100-w-8} 118C${100-w-12} 60 ${100-w+4} ${t-8} 100 ${t-10}C${100+w-4} ${t-8} ${100+w+12} 60 ${100+w+8} 118C${100+w+6} 150 ${100+w-6} 160 ${100+w-14} 162L${100-w+14} 162C${100-w-6} 160 ${100-w-6} 150 ${100-w-8} 118Z" fill="url(#hr${uid})"/>`,
+-  `<path d="M${100-w-10} 214C${100-w-16} 140 ${100-w-12} 60 100 ${t-10}C${100+w+12} 60 ${100+w+16} 140 ${100+w+10} 214Z" fill="url(#hr${uid})"/>`,
+-  `<path d="M${100-w-12} 196C${100-w-18} 130 ${100-w-8} 60 100 ${t-12}C${100+w+8} 60 ${100+w+18} 130 ${100+w+12} 196Q${100+w} 210 ${100+w-10} 198Q${100+w-14} 170 ${100+w-8} 150L${100-w+8} 150Q${100-w+14} 170 ${100-w+10} 198Q${100-w} 210 ${100-w-12} 196Z" fill="url(#hr${uid})"/>`,
+-  `<circle cx="100" cy="${t-18}" r="19" fill="url(#hr${uid})"/>`,
+-  `<path d="M${100+w-4} 80Q${100+w+22} 100 ${100+w+10} 170Q${100+w+2} 140 ${100+w-10} 110Z" fill="url(#hr${uid})"/>`][hv]||"";
+- const gnd=hv,hy=t,front=["",
+-  `<path d="M${100-w-2} 90C${100-w-6} 50 ${100-w*.5} ${hy-6} 100 ${hy-7}C${100+w*.5} ${hy-6} ${100+w+6} 50 ${100+w+2} 90Q${100+w-8} 66 100 ${hy+10}Q${100-w+8} 66 ${100-w+2} 90Z" fill="url(#hr${uid})"/>`,
+-  `<path d="M${100-w-3} 98C${100-w-9} 44 ${100-w*.4} ${hy-9} 100 ${hy-9}C${100+w*.6} ${hy-9} ${100+w+8} 48 ${100+w+3} 98Q${100+w-6} 62 ${100+w*.2} ${hy+6}Q${100-w*.2} 70 ${100-w+8} 86Z" fill="url(#hr${uid})"/><path d="M${100-w*.2} ${hy-2}Q${100-w*.5} 60 ${100-w+6} 88" stroke="${hh}" stroke-width="1.6" fill="none" opacity=".5"/>`,
+-  `<path d="M${100-w+1} 86C${100-w-2} 50 ${100-w*.5} ${hy-3} 100 ${hy-3}C${100+w*.5} ${hy-3} ${100+w+2} 50 ${100+w-1} 86Q100 ${hy+8} ${100-w+1} 86Z" fill="url(#hr${uid})" opacity=".92"/>`,
+-  `<path d="M${100-w-2} 92C${100-w-7} 40 ${100-w*.3} ${hy-11} ${100+w*.3} ${hy-11}C${100+w+8} ${hy-6} ${100+w+8} 60 ${100+w+2} 92Q${100+w-6} 56 100 ${hy+2}Q${100-w+6} 60 ${100-w+2} 92Z" fill="url(#hr${uid})"/>`,
+-  `<g fill="url(#hr${uid})">${[[-.8,.58],[-.45,.38],[-.1,.3],[.28,.32],[.62,.4],[.88,.62]].map(p=>`<circle cx="${100+w*p[0]*1.1}" cy="${hy+10+p[1]*14-8}" r="${14+Math.abs(p[0])*3}"/>`).join("")}<path d="M${100-w} 90Q${100-w-4} ${hy+4} 100 ${hy-4}Q${100+w+4} ${hy+4} ${100+w} 90Q100 ${hy+14} ${100-w} 90Z"/></g>`,
+-  `<path d="M${100-w-4} 100C${100-w-12} 40 ${100-w*.3} ${hy-26} 100 ${hy-26}C${100+w*.3} ${hy-26} ${100+w+12} 40 ${100+w+4} 100Q${100+w-6} 70 100 ${hy+8}Q${100-w+6} 70 ${100-w-4} 100Z" fill="url(#hr${uid})"/>`,
+-  `<path d="M${100-w-6} 130C${100-w-12} 52 ${100-w*.5} ${hy-8} 100 ${hy-8}C${100+w*.5} ${hy-8} ${100+w+12} 52 ${100+w+6} 130Q${100+w+4} 96 ${100+w-8} 80Q100 ${hy+6} ${100-w+8} 80Q${100-w-4} 96 ${100-w-6} 130Z" fill="url(#hr${uid})"/>`,
+-  `<path d="M${100-w-8} 150C${100-w-12} 54 ${100-w*.5} ${hy-8} 100 ${hy-8}C${100+w*.5} ${hy-8} ${100+w+12} 54 ${100+w+8} 150Q${100+w+2} 100 ${100+w*.1} ${hy+10}Q${100-w*.4} 82 ${100-w+6} 90Q${100-w-4} 120 ${100-w-8} 150Z" fill="url(#hr${uid})"/>`,
+-  `<path d="M${100-w-10} 190C${100-w-14} 54 ${100-w*.5} ${hy-8} 100 ${hy-8}C${100+w*.5} ${hy-8} ${100+w+14} 54 ${100+w+10} 190Q${100+w+2} 100 100 ${hy+12}Q${100-w-2} 100 ${100-w-10} 190Z" fill="url(#hr${uid})"/>`,
+-  `<path d="M${100-w-2} 92C${100-w-6} 48 ${100-w*.5} ${hy-8} 100 ${hy-8}C${100+w*.5} ${hy-8} ${100+w+6} 48 ${100+w+2} 92Q${100+w-8} 62 100 ${hy+6}Q${100-w+8} 62 ${100-w+2} 92Z" fill="url(#hr${uid})"/><path d="M${100-w+6} 70Q100 ${hy+2} ${100+w-6} 70" stroke="${hh}" stroke-width="1.6" fill="none" opacity=".5"/>`,
+-  `<path d="M${100-w-2} 94C${100-w-6} 48 ${100-w*.5} ${hy-8} 100 ${hy-8}C${100+w*.5} ${hy-8} ${100+w+6} 48 ${100+w+2} 94Q${100+w-8} 60 100 ${hy+8}Q${100-w+8} 60 ${100-w+2} 94Z" fill="url(#hr${uid})"/>`,
+-  `<path d="M${100-w+2} 86C${100-w-1} 56 ${100-w*.4} ${hy-14} ${100+w*.2} ${hy-15}C${100+w*.8} ${hy-14} ${100+w+1} 58 ${100+w-2} 86Q${100+w-5} 64 100 ${hy+2}Q${100-w+5} 64 ${100-w+2} 86Z" fill="url(#hr${uid})"/><path d="M${100-w+1} 94Q${100-w-3} 74 ${100-w+2} 84L${100-w+8} 98ZM${100+w-1} 94Q${100+w+3} 74 ${100+w-2} 84L${100+w-8} 98Z" fill="${hc}" opacity=".4"/>`,
+-  `<path d="M${100-w-1} 98C${100-w-6} 48 ${100-w*.4} ${hy-9} ${100+w*.1} ${hy-10}C${100+w*.7} ${hy-10} ${100+w+6} 52 ${100+w+1} 98Q${100+w-4} 76 ${100+w*.45} ${hy+10}Q${100-w*.05} ${hy+20} ${100-w+12} 80Q${100-w+4} 90 ${100-w-1} 98Z" fill="url(#hr${uid})"/>`,
+-  `<path d="M${100-w-8} 174C${100-w-13} 54 ${100-w*.5} ${hy-8} 100 ${hy-8}C${100+w*.5} ${hy-8} ${100+w+13} 54 ${100+w+8} 174Q${100+w+3} 168 ${100+w-6} 176Q${100+w} 110 ${100+w*.4} ${hy+12}Q${100-w*.3} 86 ${100-w+6} 96Q${100-w} 150 ${100-w+6} 176Q${100-w-3} 168 ${100-w-8} 174Z" fill="url(#hr${uid})"/>`,
+-  `<path d="M${100-w-5} 100C${100-w-9} 46 ${100-w*.4} ${hy-14} 100 ${hy-14}C${100+w*.4} ${hy-14} ${100+w+9} 46 ${100+w+5} 100Q${100+w-6} 70 100 ${hy+4}Q${100-w+6} 70 ${100-w-5} 100Z" fill="url(#hr${uid})"/>${[-.9,-.55,-.2,.2,.55,.9].map(k=>`<path d="M${100+w*k} ${hy+6}Q${100+w*k*1.05} ${hy-8} ${100+w*k*.9} ${hy-14}" stroke="${hh}" stroke-width="2.4" fill="none" opacity=".5"/>`).join("")}`][gnd]||"";
+- return{hv,hy,back,front}}
+-function lkPaint(a,o={}){
+- a=Object.assign({},lkRand(1),a||{});
+- const age=lkClamp(o.age||a.age||40,21,95),sz=o.sz||64,lite=sz<84,uid="k"+lkHash(JSON.stringify([a,Math.round(age),o.p,lite?1:0])),
+-  S=LK.skin[a.sk%8],f=lkFace(a.face),fem=a.g==0,mas=a.g==2,P=o.p,
+-  grey=lkClamp((age-46)/32+(a.gr-.5)*.35,0,1),hc0=LK.hair[a.hairC%10],hc=a.hairC>=8?hc0[0]:lkBlend(hc0[0],"#a9acb0",grey*.95),hh=a.hairC>=8?hc0[1]:lkBlend(hc0[1],"#e6e8ea",grey*.95),
+-  cc=LK.cloth[a.clothC%10][0],cd=lkBlend(cc,"#000000",.38),ec=LK.eye[a.eyeC%6][0],tie=P=="D"?"#2f5d9e":P=="R"?"#b13a30":"#8a7a4a",
+-  jr=n=>(((parseInt(lkHash(JSON.stringify(a)+"j"+n),36)||5)>>>0)%1000)/1000-.5,  // a lasting, personal variation of the skull and jaw: no two heads share the same proportions
+-  w=(f.w+jr(1)*5)*(fem?.93:mas?1.04:1),jw=(f.jw+jr(2)*7)*(fem?.88:mas?1.1:1),cw=Math.max(9,f.cw+jr(3)*9)*(fem?.85:mas?1.1:1),t=f.t+jr(4)*3,cy=f.y+jr(5)*5,cdp=f.d+jr(6)*3,
+-  sk0=S[0],sk1=S[1],sk2=S[2],dk=lkBlend(sk2,"#1a0c08",.35),warm=lkBlend(sk1,"#c4504a",.32),
+-  sr=(()=>{let h=parseInt(lkHash(JSON.stringify(a)),36)||7;return()=>{h=(Math.imul(h,1664525)+1013904223)>>>0;return h/4294967296}})(),
+-  F=(x)=>(+x).toFixed(1);
+- const facePath=`M100 ${t}C${100+w*.62} ${t} ${100+w} ${t+24} ${100+w} 106C${100+w} 128 ${100+jw} ${cy-20} ${100+cw} ${cy-5}Q100 ${cy+cdp+3} ${100-cw} ${cy-5}C${100-jw} ${cy-20} ${100-w} 128 ${100-w} 106C${100-w} ${t+24} ${100-w*.62} ${t} 100 ${t}Z`;
+- const bgs=[["#2a3b63","#0e1626","#5f7fb8"],["#3d4c70","#161e31","#d9b867"],["#5b2a31","#190f13","#d97a6c"],["#503c28","#18130d","#e0a85a"],["#3d5a4b","#121d18","#9ccfae"]][a.bg%5];
+- const ey=(fem?104:103)+jr(8)*3.2,sp=w*(.43+jr(7)*.07),ex=[100-sp,100+sp],nw=fem?15:mas?20:17.5;
+- const H=lkHairParts(a,w,t,uid,hc,hh),hv=H.hv;
+- const blur=(id,sd)=>`<filter id="${id}${uid}" x="0" y="0" width="200" height="240" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="${sd}"/></filter>`;
+- let d=`<defs>
+-  <linearGradient id="bg${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bgs[0]}"/><stop offset="1" stop-color="${bgs[1]}"/></linearGradient>
+-  <radialGradient id="bk${uid}" cx=".5" cy=".36" r=".55"><stop offset="0" stop-color="${bgs[2]}" stop-opacity=".55"/><stop offset="1" stop-color="${bgs[2]}" stop-opacity="0"/></radialGradient>
+-  <radialGradient id="fc${uid}" cx=".4" cy=".34" r=".78"><stop offset="0" stop-color="${lkBlend(sk0,"#ffffff",.08)}"/><stop offset=".55" stop-color="${sk1}"/><stop offset="1" stop-color="${sk2}"/></radialGradient>
+-  <linearGradient id="nk${uid}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${lkBlend(sk1,sk2,.3)}"/><stop offset=".6" stop-color="${lkBlend(sk1,sk2,.55)}"/><stop offset="1" stop-color="${lkBlend(sk2,"#000000",.2)}"/></linearGradient>
+-  <linearGradient id="hr${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${hh}"/><stop offset=".45" stop-color="${hc}"/><stop offset="1" stop-color="${lkBlend(hc,"#000000",.42)}"/></linearGradient>
+-  <linearGradient id="cl${uid}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${lkBlend(cc,"#ffffff",.16)}"/><stop offset=".45" stop-color="${cc}"/><stop offset="1" stop-color="${cd}"/></linearGradient>
+-  <radialGradient id="ir${uid}" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="${lkBlend(ec,"#000000",.25)}"/><stop offset=".45" stop-color="${lkBlend(ec,"#ffffff",.22)}"/><stop offset=".82" stop-color="${ec}"/><stop offset="1" stop-color="${lkBlend(ec,"#000000",.62)}"/></radialGradient>
+-  <radialGradient id="sc${uid}" cx=".5" cy=".5" r=".6"><stop offset=".35" stop-color="#ebe5dc"/><stop offset="1" stop-color="#a99d92"/></radialGradient>
+-  <radialGradient id="vg${uid}" cx=".5" cy=".44" r=".72"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".46"/></radialGradient>
+-  <linearGradient id="lg${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+-  ${blur("b9",9)}${blur("b5",4.6)}${blur("b2",2.1)}${blur("b1",.9)}${blur("b6",6)}
+-  <filter id="rg${uid}" x="0" y="0" width="200" height="240" filterUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="2" seed="${Math.floor(sr()*90)+1}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.4" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation=".28"/></filter>
+-  <filter id="gr${uid}" x="0" y="0" width="200" height="240" filterUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="${Math.floor(sr()*90)+1}"/><feColorMatrix values="0 0 0 0 .1  0 0 0 0 .06  0 0 0 0 .05  0 0 0 -1.5 .95"/></filter>
+-  <filter id="st${uid}" x="0" y="0" width="200" height="240" filterUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="${Math.floor(sr()*90)+1}"/><feColorMatrix values="0 0 0 0 .08  0 0 0 0 .06  0 0 0 0 .05  13 0 0 0 -7.1"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+-  <clipPath id="cf${uid}"><path d="${facePath}"/></clipPath>
+-  <mask id="hm${uid}"><g fill="#fff" stroke="none">${H.front.split(`url(#hr${uid})`).join("#fff")}</g></mask><mask id="hk${uid}"><g fill="#fff" stroke="none">${H.back.split(`url(#hr${uid})`).join("#fff")}</g></mask>
+-  
+-  <pattern id="wv${uid}" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="3" height="3" fill="none"/><path d="M0 0h3" stroke="#000" stroke-opacity=".16" stroke-width=".8"/></pattern>
+- </defs>`;
+- let s=d;
+- // ---- backdrop: an out-of-focus room, lit from behind the subject
+- s+=`<rect width="200" height="240" fill="url(#bg${uid})"/>`;
+- {const bgx=[];
+-  if(a.bg==0)for(let i=0;i<5;i++)bgx.push(`<ellipse cx="${30+i*40}" cy="${24+(i%2)*14}" rx="${22+i%3*6}" ry="${30+i%2*10}" fill="#9db4e0" opacity="${i%2?.1:.16}"/>`);
+-  if(a.bg==1){for(let i=0;i<4;i++)bgx.push(`<rect x="${i<2?6+i*26:146+(i-2)*26}" y="26" width="14" height="150" fill="#e6cf92" opacity=".3"/>`);bgx.push(`<path d="M0 22h200l-8 12H8z" fill="#e6cf92" opacity=".24"/>`)}
+-  if(a.bg==2){for(let i=0;i<8;i++)bgx.push(`<rect x="0" y="${i*32}" width="200" height="16" fill="${i%2?"#efe9da":"#c24b43"}" opacity=".26"/>`);bgx.push(`<rect width="92" height="124" fill="#2b4a8c" opacity=".4"/>`);for(let i=0;i<14;i++)bgx.push(`<circle cx="${10+(i%5)*17}" cy="${14+Math.floor(i/5)*34}" r="2.4" fill="#fff" opacity=".4"/>`)}
+-  if(a.bg==3){for(let r=0;r<3;r++){bgx.push(`<rect x="0" y="${30+r*52}" width="200" height="4" fill="#d6b266" opacity=".35"/>`);let x=2;while(x<200){const wd=7+Math.floor(sr()*10);bgx.push(`<rect x="${x}" y="${6+r*52}" width="${wd}" height="${24+Math.floor(sr()*8)}" fill="${["#8a3a34","#34588a","#3f6a4a","#9a7a3a","#5a4478"][Math.floor(sr()*5)]}" opacity=".5"/>`);x+=wd+1}}}
+-  if(a.bg==4){for(let i=0;i<6;i++)bgx.push(`<ellipse cx="${sr()*200}" cy="${40+sr()*160}" rx="${14+sr()*20}" ry="${22+sr()*30}" fill="${i%2?"#6aa57c":"#2f5a45"}" opacity=".4"/>`);}
+-  s+=`<g filter="url(#b6${uid})" opacity=".42">${bgx.join("")}</g>`}
+- s+=`<rect width="200" height="240" fill="url(#bk${uid})"/>`;
+- // ---- hair behind the head
+- const roughOn=lite?"":` filter="url(#rg${uid})"`;
+- if(H.back){s+=`<g${roughOn}>${H.back}</g>`;if(!lite){let bs="";for(let i=0;i<34;i++){const x=100-w-14+sr()*(2*w+28),y0=t+10+sr()*40;bs+=`<path d="M${F(x)} ${F(y0)}Q${F(x+(sr()-.5)*10)} ${F(y0+60)} ${F(x+(sr()-.5)*14)} ${F(y0+110+sr()*40)}" stroke="${sr()<.5?hh:"#000"}" stroke-opacity="${(.12+sr()*.2).toFixed(2)}" stroke-width="${(.5+sr()*.8).toFixed(2)}" fill="none"/>`}s+=`<g mask="url(#hk${uid})">${bs}</g>`}}
+- // ---- neck and clothes
+- const sho=mas?1.06:fem?.92:1,L=100-96*sho,R=100+96*sho,cl=a.cloth;
+- const neckP=`M${100-nw} 134C${100-nw} 166 ${100-nw-2} 174 ${100-nw-7} 184L${100+nw+7} 184C${100+nw+2} 174 ${100+nw} 166 ${100+nw} 134Z`;s+=`<path d="${neckP}" fill="url(#nk${uid})"/>`;
+- s+=`<g clip-path="url(#cf${uid})"></g>`;
+- const body=`M${L} 240C${L+2} 202 ${L+28} 184 ${100-nw-8} 177Q100 187 ${100+nw+8} 177C${R-28} 184 ${R-2} 202 ${R} 240Z`;
+- s+=`<path d="${body}" fill="url(#cl${uid})"/>`;
+- if(!lite)s+=`<path d="${body}" fill="url(#wv${uid})" opacity=".55"/>`;
+- // shirt / collar / tie / lapels by garment
+- const shirtC=cl==1?lkBlend(cc,"#ffffff",.78):"#eef0f3",shirtD=lkBlend(shirtC,"#000000",.14);
+- const vw=cl==3?20:cl==1?27:cl==4?19:17;
+- if(cl==5){s+=`<path d="M${100-nw-7} 172Q100 190 ${100+nw+7} 172V199Q100 211 ${100-nw-7} 199Z" fill="${lkBlend(cc,"#ffffff",.1)}"/><path d="M${100-nw-7} 184Q100 202 ${100+nw+7} 184" stroke="#000" stroke-opacity=".22" fill="none" stroke-width="1.2"/>`}
+- else if(cl==2){s+=`<path d="M${100-28} 181Q100 216 ${100+28} 181L${100+34} 240H${100-34}Z" fill="${lkBlend(cc,"#ffffff",.2)}"/><path d="M100 202V240" stroke="#000" opacity=".25"/>${[210,224,238].map(y=>`<circle cx="100" cy="${y}" r="2.3" fill="#d8bd72"/><circle cx="99.3" cy="${y-.7}" r=".8" fill="#fff" opacity=".7"/>`).join("")}`}
+- else{
+-  if(cl==1)s+=`<path d="M${100-vw} 181L100 216L${100+vw} 181Z" fill="${sk1}"/><path d="M${100-vw+4} 181L100 211" stroke="${sk2}" stroke-opacity=".5" fill="none"/>`;
+-  else s+=`<path d="M${100-vw} 181L100 ${cl==3?208:207}L${100+vw} 181Z" fill="${shirtC}"/><path d="M${100-vw} 181L${100-3} 198L${100-vw-11} 200Z M${100+vw} 181L${100+3} 198L${100+vw+11} 200Z" fill="${shirtD}"/>`;
+-  if(cl==3)s+=`<path d="M${100-vw+3} 181L100 198L${100+vw-3} 181" fill="${sk1}" opacity=".0"/>`;
+-  if(cl==0)s+=`<path d="M95 184h10l3 9-8 36-8-36z" fill="${tie}"/><path d="M94.5 183h11l-2.2 6h-6.6z" fill="${lkBlend(tie,"#000000",.3)}"/><path d="M97 196l1 30" stroke="#fff" stroke-opacity=".18"/>`;
+-  if(cl==4)s+=`<path d="M${100-vw-5} 183L100 234L${100+vw+5} 183L${100+vw+32} 240H${100-vw-32}Z" fill="${lkBlend(cc,"#000000",.16)}"/><path d="M${100-vw+3} 190L100 216L${100+vw-3} 190" fill="none" stroke="#000" opacity=".28"/>${[216,228].map(y=>`<circle cx="100" cy="${y}" r="1.8" fill="#222" opacity=".6"/>`).join("")}`;
+-  if(cl==0||cl==1||cl==3){const lp=lkBlend(cc,"#ffffff",.07),ld=lkBlend(cc,"#000000",.26);
+-   s+=`<path d="M${100-vw-3} 181L${100-vw-22} 240H${100-3}L${100-3} 212Z" fill="${lp}"/><path d="M${100+vw+3} 181L${100+vw+22} 240H${100+3}L${100+3} 212Z" fill="${ld}"/><path d="M${100-vw-3} 181L${100-3} 212" stroke="#000" stroke-opacity=".3" fill="none"/><path d="M${100+vw+3} 181L${100+3} 212" stroke="#000" stroke-opacity=".3" fill="none"/>`}
+- }
+- // shading on the garment: neck shadow, the dark right side and the rim of light on the left shoulder
+- s+=`<g clip-path="url(#cb${uid})"><ellipse cx="102" cy="184" rx="${nw+10}" ry="14" fill="#000" opacity=".42" filter="url(#b5${uid})"/><rect x="${R-70}" y="150" width="80" height="100" fill="#000" opacity=".26" filter="url(#b9${uid})"/><path d="M${L+2} 238C${L+3} 204 ${L+29} 188 ${100-nw-9} 183" stroke="#fff" stroke-opacity=".22" stroke-width="2.4" fill="none" filter="url(#b1${uid})"/></g>`;
+- s=s.replace("<clipPath id=\"cf"+uid+"\">",`<clipPath id="cb${uid}"><path d="${body}"/></clipPath><clipPath id="cf${uid}">`);
+- // neck shading (under the jaw) and the throat
+- s+=`<g clip-path="url(#cn${uid})"><ellipse cx="100" cy="${cy+2}" rx="${nw+10}" ry="21" fill="#1a0a06" opacity=".62" filter="url(#b5${uid})"/><rect x="${100+nw*.35}" y="130" width="30" height="80" fill="${sk2}" opacity=".45" filter="url(#b5${uid})"/>${mas?`<ellipse cx="100" cy="${cy+24}" rx="3.2" ry="5" fill="${sk0}" opacity=".18" filter="url(#b1${uid})"/>`:""}</g>`;
+- s=s.replace("<clipPath id=\"cf"+uid+"\">",`<clipPath id="cn${uid}"><path d="${neckP}"/></clipPath><clipPath id="cf${uid}">`);
+- // accessories on the clothes
+- if(a.acc==1)s+=`<g transform="translate(${100+34} 207)"><rect x="-6" y="-4" width="12" height="8" fill="#efe9da"/><rect x="-6" y="-4" width="12" height="2.6" fill="#b9382f"/><rect x="-6" y="1.4" width="12" height="2.6" fill="#b9382f"/><rect x="-6" y="-4" width="5" height="4" fill="#2b4a8c"/><rect x="-6.5" y="-4.5" width="13" height="9" fill="none" stroke="#c9a24e" stroke-width=".8"/></g>`;
+- if(a.acc==2){let pr="";for(let i=0;i<19;i++){const u=i/18,x=100-nw-5+u*(2*nw+10),y=182+Math.sin(u*Math.PI)*21;pr+=`<circle cx="${F(x)}" cy="${F(y)}" r="2.5" fill="#f3eee2"/><circle cx="${F(x-.7)}" cy="${F(y-.8)}" r=".9" fill="#fff"/><circle cx="${F(x+.6)}" cy="${F(y+.8)}" r="1.2" fill="#b9ae98" opacity=".4"/>`}s+=`<g>${pr}</g>`}
+- if(a.acc==4)s+=`<g transform="translate(${100+30} 205)"><path d="M0 0l-5 12M0 0l5 12" stroke="${tie}" stroke-width="3.6" fill="none"/><circle r="4" fill="${tie}"/><circle cx="-1" cy="-1" r="1.2" fill="#fff" opacity=".35"/></g>`;
+- // ---- ears
+- const earY=108;
+- for(const sd of[-1,1]){const x=100+sd*(w+1);s+=`<ellipse cx="${x}" cy="${earY}" rx="6.2" ry="11.5" fill="${sk1}"/><ellipse cx="${x+sd*.8}" cy="${earY}" rx="3" ry="7" fill="${warm}" opacity=".5" filter="url(#b1${uid})"/><path d="M${x+sd*1} ${earY-6}Q${x+sd*3.4} ${earY} ${x+sd*1} ${earY+7}" stroke="${sk2}" stroke-opacity=".6" fill="none" stroke-width="1"/>`;
+-  if(a.acc==3)s+=`<circle cx="${x}" cy="${earY+14}" r="3.4" fill="#d9b85e"/><circle cx="${x-.8}" cy="${earY+13}" r="1.1" fill="#fff" opacity=".7"/>`}
+- // ---- the face: base, then layers of soft light and shade, each blurred to a different degree
+- s+=`<path d="${facePath}" fill="url(#fc${uid})"/>`;
+- const wr=lkClamp((age-47)/42,0,1),Q=(x,y,rx,ry,c,op,r)=>`<ellipse cx="${F(x)}" cy="${F(y)}" rx="${F(rx)}" ry="${F(ry)}" fill="${c}" opacity="${op}"${r?` transform="rotate(${r} ${F(x)} ${F(y)})"`:""}/>`;
+- const nz=[8,10.5,14][a.nose%3]+jr(10)*2.6,my=ey+44+(cy>166?3:0)+jr(9)*3,sm=[0,4.2,-1.4][a.mouth%3],mw=(fem?15.5:16.5)+jr(11)*2.6;
+- const big=[],mid=[],fine=[],hi=[];
+- // large forms: the dark side of the face, the jaw and chin, the hairline shadow, the forehead sheen
+- big.push(`<path d="M${100+w*.45} ${t-4}Q${100+w+16} 90 ${100+w+10} 130L${100+jw} ${cy-4}Q${100+w*.7} 140 ${100+w*.5} 100Z" fill="${lkBlend(sk2,"#8a2c1c",.28)}" opacity=".5"/>`,Q(100,t+30,w*.7,22,warm,.12),Q(100-w*.55,ey+30,w*.45,26,warm,.1));
+- big.push(Q(100,cy+1,cw+22,13,dk,.5),Q(100-w*.2,t+24,w*.55,13,"#fff",.17),Q(100-w*.38,ey+14,w*.3,16,"#fff",.09),Q(100+w*.62,ey+22,w*.3,26,dk,.22));
+- if(hv>0)big.push(Q(100,t+10,w*.92,15,"#000",.34));
+- big.push(Q(100-w*.52,ey+26,w*.22,18,"#fff",.06));
+- // eye sockets, cheekbones, cheeks
+- for(const sd of[-1,1]){const x=100+sd*sp;mid.push(Q(x,ey-1,13.5,8.5,dk,.34+wr*.18),Q(x+sd*2,ey+9,11,4.5,lkBlend(sk2,"#3a4a7a",.2),.22+wr*.22),Q(100+sd*w*.55,ey+13,12,6,"#fff",sd<0?.12:.05),Q(100+sd*w*.56,ey+27,13,8.5,fem?"#d9626a":"#cf6a5a",fem?.2:.13));
+-  if(mas||wr>.3)mid.push(Q(100+sd*w*.62,ey+36,10,7,dk,.16+wr*.1))}
+- // nose: a modelled form. Bridge shadow on the dark side, a lit ridge, the soft shadow of each side wall, wings (alae), nostrils, columella and tip highlight
+- mid.push(`<path d="M${100+3.2} ${ey-9}Q${100+nz*.9} ${ey+9} ${100+nz*1.05} ${ey+24}L${100+2} ${ey+25}Z" fill="${dk}" opacity=".42"/>`,`<path d="M${100-3.4} ${ey-6}Q${100-nz*.8} ${ey+10} ${100-nz*.95} ${ey+24}L${100-2} ${ey+25}Z" fill="${dk}" opacity=".16"/>`,Q(100-1.3,ey+7,2.6,17,"#fff",.24),Q(100,ey+32,nz*.95,3.8,dk,.46),Q(100-.6,ey+22.5,nz*.55,5.2,"#fff",.16));
+- fine.push(Q(100-nz*.7,ey+25,2.9,3.6,sk2,.58,-20),Q(100+nz*.7,ey+25,2.9,3.6,sk2,.62,20),Q(100-nz*.42,ey+28.8,2.6,1.4,"#1c0d0a",.58),Q(100+nz*.42,ey+28.8,2.6,1.4,"#1c0d0a",.58),Q(100-.8,ey+21.3,3.2,2.6,"#fff",.34),Q(100,ey+26.6,1.9,1.1,dk,.34));
+- fine.push(`<path d="M${100-3} ${ey+4}Q${100-3.4} ${ey+19} ${100-nz*.75} ${ey+25}" stroke="${sk2}" stroke-opacity=".5" stroke-width="1.3" fill="none"/><path d="M${100+3.4} ${ey+4}Q${100+3.8} ${ey+19} ${100+nz*.78} ${ey+25}" stroke="${dk}" stroke-opacity=".4" stroke-width="1.5" fill="none"/>`);
+- // the nose is warmer than the cheeks, the brow ridge casts a shadow into the eye sockets, and the cheekbone catches the light on the lit side
+- mid.push(Q(100,ey+24,nz*1.15,7,warm,.2),Q(100,ey-7,w*.62,4.5,dk,.22),Q(100-w*.58,ey+17,10,5.5,"#fff",.16,-18),Q(100+w*.6,ey+19,9,10,dk,.18));
+- // mouth: the philtrum, the shadow under the lower lip, the folds that run from nose to mouth
+- const fold=(.2+wr*.4+(a.mouth==1?.12:0)).toFixed(2);
+- fine.push(`<path d="M${100-nz*.95} ${ey+25}Q${100-mw*1.05} ${ey+34} ${100-mw-1.5-(a.mouth==1?2:0)} ${my-1.5}M${100+nz*.95} ${ey+25}Q${100+mw*1.05} ${ey+34} ${100+mw+1.5+(a.mouth==1?2:0)} ${my-1.5}" stroke="${dk}" stroke-opacity="${fold}" stroke-width="1.5" fill="none" stroke-linecap="round"/>`,Q(100,my+10.5,10.5,3.4,dk,.4),Q(100-w*.1,cy-3,8,5,"#fff",.1));
+- fine.push(`<path d="M${100-2.2} ${ey+31}Q${100-2.8} ${my-5} ${100-3} ${my-4.4}M${100+2.2} ${ey+31}Q${100+2.8} ${my-5} ${100+3} ${my-4.4}" stroke="${dk}" stroke-opacity=".22" stroke-width="1.2" fill="none"/>`);
+- // age: under-eye bags, jowls, forehead and crow's-feet creases, softened
+- if(wr>.05){const o2=(.22+.7*wr).toFixed(2);
+-  for(const sd of[-1,1]){const x=100+sd*sp;hi.push(`<path d="M${x-9} ${ey+9.5}Q${x} ${ey+14.5} ${x+9} ${ey+9.5}" stroke="${dk}" stroke-opacity="${o2}" stroke-width="1.6" fill="none"/>`,`<path d="M${x+sd*13} ${ey-1}l${sd*7} -3M${x+sd*13} ${ey+2}l${sd*8} 1M${x+sd*12.5} ${ey+5}l${sd*7} 4" stroke="${dk}" stroke-opacity="${o2}" stroke-width="1" fill="none" stroke-linecap="round"/>`)}
+-  hi.push(`<g stroke="${dk}" stroke-opacity="${o2}" stroke-width="1.1" fill="none" stroke-linecap="round"><path d="M${100-w*.55} ${t+22}Q100 ${t+17-wr*3} ${100+w*.55} ${t+22}"/><path d="M${100-w*.5} ${t+29}Q100 ${t+25-wr*3} ${100+w*.5} ${t+29}"/>${wr>.4?`<path d="M${100-w*.42} ${t+36}Q100 ${t+33-wr*2} ${100+w*.42} ${t+36}"/>`:""}<path d="M${100-3} ${ey-20}Q${100-4} ${ey-15} ${100-3} ${ey-12}M${100+3} ${ey-20}Q${100+4} ${ey-15} ${100+3} ${ey-12}"/></g>`);
+-  if(wr>.25)mid.push(Q(100-jw*.78,cy-12,8,10,dk,.18*wr+.08,20),Q(100+jw*.78,cy-12,8,10,dk,.22*wr+.08,-20))}
+- mid.push(`<path d="${facePath}" fill="none" stroke="${dk}" stroke-width="9" opacity=".34"/>`);
+- if(hv>0)fine.push(`<g transform="translate(0 3.5)" opacity=".42">${H.front.split(`url(#hr${uid})`).join("#000")}</g>`);
+- const sheet=`<g clip-path="url(#cf${uid})"><g filter="url(#b9${uid})">${big.join("")}</g><g filter="url(#b5${uid})">${mid.join("")}</g><g filter="url(#b2${uid})">${fine.join("")}</g><g filter="url(#b1${uid})">${hi.join("")}</g></g>`;
+- s+=sheet;
+- // skin texture and a little warmth: pores/grain over the face (large portraits only)
+- if(!lite)s+=`<g clip-path="url(#cf${uid})"><rect width="200" height="240" filter="url(#gr${uid})" opacity=".085"/>${Q(100,ey+28,nz*.9,6,warm,.14)}</g>`;
+- // facial hair beneath the lips and on the chin: strands for beards, noise for stubble
+- const fh=a.facial,fcol=lkBlend(hc,"#000000",.08);
+- const beard=(path,op)=>`<g clip-path="url(#cf${uid})"><path d="${path}" fill="${fcol}" opacity="${op}" filter="url(#b1${uid})"/></g>`;
+- if(fh==1)s+=`<g clip-path="url(#cf${uid})"><path d="M${100-w+3} 108Q${100-w+4} ${cy+4} 100 ${cy+9}Q${100+w-4} ${cy+4} ${100+w-3} 108L${100+w-9} 124Q100 ${my-9} ${100-w+9} 124Z" fill="#000" ${lite?"":`filter="url(#st${uid})"`} opacity="${lite?0:.55}"/><path d="M${100-w+3} 108Q${100-w+4} ${cy+4} 100 ${cy+9}Q${100+w-4} ${cy+4} ${100+w-3} 108L${100+w-9} 124Q100 ${my-9} ${100-w+9} 124Z" fill="${fcol}" opacity=".16" filter="url(#b2${uid})"/></g>`;
+- if(fh>=2){s+=`<path d="M${100-18} ${my-3.5}Q${100-9} ${my-12.5} 100 ${my-8.2}Q${100+9} ${my-12.5} ${100+18} ${my-3.5}Q${100+9} ${my-4} 100 ${my-5}Q${100-9} ${my-4} ${100-18} ${my-3.5}Z" fill="${fcol}"${roughOn}/>`}
+- if(fh==3)s+=`<path d="M${100-8} ${my+9}Q100 ${my+5} ${100+8} ${my+9}Q${100+7} ${cy+4} 100 ${cy+6}Q${100-7} ${cy+4} ${100-8} ${my+9}Z" fill="${fcol}"${roughOn}/>`;
+- if(fh==4||fh==5){const dp=fh==5?16:7;s+=`<g clip-path="url(#cf${uid})"><g${roughOn}><path d="M${100-w-1} 102Q${100-w+3} ${cy+dp} 100 ${cy+dp+5}Q${100+w-3} ${cy+dp} ${100+w+1} 102L${100+w-7} 120Q${100+w-13} ${my-3} ${100+17} ${my-4}Q100 ${my-10} ${100-17} ${my-4}Q${100-w+13} ${my-3} ${100-w+7} 120Z" fill="url(#hr${uid})" opacity=".96"/></g></g>`;
+-  if(!lite)s+=`<g clip-path="url(#cf${uid})"><g stroke="${hh}" stroke-width=".7" stroke-opacity=".3" fill="none">${Array.from({length:26},(_,i)=>{const x=100-w+6+i*(2*w-12)/25,y0=my+8+Math.abs(x-100)*.1;return`<path d="M${F(x)} ${F(y0)}q${F((sr()-.5)*3)} ${F(8+sr()*8)} ${F((sr()-.5)*4)} ${F(14+sr()*8)}"/>`}).join("")}</g></g>`}
+- // ---- mouth: modelled lips. The upper lip has a cupid's bow and sits in shadow; the lower lip is fuller and catches the light; the corners tuck into the cheek
+- {const lipC=fem?lkBlend("#a0505a",sk1,.5):lkBlend(sk2,"#7a3a38",.5),lipD=lkBlend(lipC,"#000000",.4),lipL=lkBlend(lipC,"#ffffff",.16),cl2=my-sm*.55,mh=fem?1.12:1,lw=mw*.94,
+-   up=`M${100-lw} ${cl2}Q${100-lw*.6} ${my-5.4*mh} ${100-3.4} ${my-5.2*mh}Q${100-1.6} ${my-6.4*mh} 100 ${my-5*mh}Q${100+1.6} ${my-6.4*mh} ${100+3.4} ${my-5.2*mh}Q${100+lw*.6} ${my-5.4*mh} ${100+lw} ${cl2}Q${100+lw*.5} ${my+.5+sm*.1} 100 ${my+.3}Q${100-lw*.5} ${my+.5+sm*.1} ${100-lw} ${cl2}Z`,
+-   lo=`M${100-lw} ${cl2}Q${100-lw*.5} ${my+.5+sm*.1} 100 ${my+.3}Q${100+lw*.5} ${my+.5+sm*.1} ${100+lw} ${cl2}Q${100+lw*.55} ${my+6.6*mh} 100 ${my+7*mh}Q${100-lw*.55} ${my+6.6*mh} ${100-lw} ${cl2}Z`;
+-  s+=`<path d="${lo}" fill="${lipL}"/><path d="${up}" fill="${lipC}" opacity=".97"/><path d="${up}" fill="${lipD}" opacity=".22"/>`;
+-  s+=`<g filter="url(#b1${uid})"><ellipse cx="${100-1.5}" cy="${my+3.6*mh}" rx="${5*mh}" ry="1.3" fill="#fff" opacity=".3"/><path d="M${100-lw*.55} ${my+8.4*mh}Q100 ${my+10.6*mh} ${100+lw*.55} ${my+8.4*mh}" stroke="${lipD}" stroke-opacity=".3" stroke-width="1.5" fill="none"/></g>`;
+-  s+=`<path d="M${100-lw-.4} ${cl2}Q${100-lw*.5} ${my+.5+sm*.1} 100 ${my+.3}Q${100+lw*.5} ${my+.5+sm*.1} ${100+lw+.4} ${cl2}" stroke="${lipD}" stroke-width="1.1" fill="none" stroke-linecap="round"/><circle cx="${100-lw-1}" cy="${cl2-.2}" r=".9" fill="${lipD}" opacity=".4"/><circle cx="${100+lw+1}" cy="${cl2-.2}" r=".9" fill="${lipD}" opacity=".4"/>${sm>2?`<path d="M${100-lw*.45} ${my+.6}Q100 ${my+3.6} ${100+lw*.45} ${my+.6}Q100 ${my+1.3} ${100-lw*.45} ${my+.6}Z" fill="#f4efe6" opacity=".82"/>`:""}`}
+- // ---- eyes
+- const es=[[1.04,1.05],[.96,1.22],[1.08,.82],[1.1,1.15],[1.05,.92]][a.eyes%5],hw0=8.1*es[0],up0=5.1*es[1],lo0=3.6*es[1],ir0=Math.min(4.2,3.7*Math.min(1.1,es[1]+.15));
+- const eye=(x,sd)=>{const hw=hw0,up=up0,lo=lo0,ox=x+sd*hw,ix=x-sd*hw,oy=ey-1.1-(a.eyes==0?1:0),iy=ey+.6,id="e"+(sd>0?1:0)+uid,
+-   upper=`M${F(ox)} ${F(oy)}C${F(ox-sd*hw*.45)} ${F(ey-up*1.32)} ${F(ix+sd*hw*.5)} ${F(ey-up*1.3)} ${F(ix)} ${F(iy)}`,lower=`C${F(ix+sd*hw*.5)} ${F(ey+lo*1.5)} ${F(ox-sd*hw*.45)} ${F(ey+lo*1.5)} ${F(ox)} ${F(oy)}Z`,ep=upper+lower,
+-   gx=x+sd*.5,iy2=ey-.5,ir=ir0,hood=a.eyes==4,fl=fem?1.55:1.15;
+-  let g=`<clipPath id="${id}"><path d="${ep}"/></clipPath>`;
+-  // lid fold (the shadow above the eye) and the skin of the upper lid
+-  g+=`<path d="M${F(ox+sd*1.5)} ${F(oy-up*(hood?.7:1.15))}Q${F(x)} ${F(ey-up*(hood?2.0:2.45))} ${F(ix-sd*1)} ${F(iy-up*(hood?.55:.85))}" stroke="${dk}" stroke-opacity="${hood?.5:.62}" stroke-width="${hood?2.2:1.3}" fill="none" stroke-linecap="round" filter="url(#b1${uid})"/>`;
+-  g+=`<path d="${ep}" fill="url(#sc${uid})"/>`;
+-  g+=`<g clip-path="url(#${id})"><circle cx="${F(gx)}" cy="${F(iy2)}" r="${F(ir)}" fill="url(#ir${uid})"/><circle cx="${F(gx)}" cy="${F(iy2)}" r="${F(ir)}" fill="none" stroke="#000" stroke-opacity=".5" stroke-width=".8"/>`;
+-  if(!lite)g+=`<g stroke="${lkBlend(ec,"#ffffff",.35)}" stroke-opacity=".35" stroke-width=".35">${Array.from({length:14},(_,i)=>{const an=i/14*6.283,c=Math.cos(an),s2=Math.sin(an);return`<path d="M${F(gx+c*ir*.4)} ${F(iy2+s2*ir*.4)}L${F(gx+c*ir*.88)} ${F(iy2+s2*ir*.88)}"/>`}).join("")}</g>`;
+-  g+=`<circle cx="${F(gx)}" cy="${F(iy2)}" r="${F(ir*.42)}" fill="#07080a"/><ellipse cx="${F(gx-ir*.38)}" cy="${F(iy2-ir*.4)}" rx="${F(ir*.3)}" ry="${F(ir*.26)}" fill="#fff" opacity=".92"/><circle cx="${F(gx+ir*.38)}" cy="${F(iy2+ir*.38)}" r="${F(ir*.13)}" fill="#fff" opacity=".5"/>`;
+-  // the upper lid casts a soft shadow on the eyeball; the inner corner is warm
+-  g+=`<path d="${upper}L${F(ix)} ${F(ey-up*1.8)}L${F(ox)} ${F(ey-up*1.8)}Z" fill="#000" opacity=".3" filter="url(#b1${uid})"/><ellipse cx="${F(ix)}" cy="${F(iy)}" rx="1.9" ry="1.5" fill="#c9645e" opacity=".5"/></g>`;
+-  // lash line, a faint waterline, and lashes
+-  g+=`<path d="${upper}" stroke="#15100d" stroke-width="${fl}" fill="none" stroke-linecap="round"/><path d="M${F(ox-sd*.4)} ${F(oy+.3)}Q${F(ox+sd*2.6)} ${F(oy-1.2)} ${F(ox+sd*3.4)} ${F(oy-2.3)}" stroke="#15100d" stroke-width="${fem?1.1:.7}" fill="none" stroke-linecap="round" opacity="${fem?.9:.45}"/>`;
+-  g+=`<path d="M${F(ix)} ${F(iy)}C${F(ix+sd*hw*.5)} ${F(ey+lo*1.5)} ${F(ox-sd*hw*.45)} ${F(ey+lo*1.5)} ${F(ox)} ${F(oy)}" stroke="${dk}" stroke-opacity=".5" stroke-width=".8" fill="none"/>`;
+-  if(fem&&!lite)g+=`<g stroke="#15100d" stroke-width=".7" stroke-linecap="round" fill="none">${[.4,.6,.8].map((u,i)=>{const px=ox+(ix-ox)*u,py=ey-up*1.28*Math.sin(u*3.14159)*.92+oy*(1-u)*0+(iy-oy)*u*.15+ (oy-ey)*(1-u)*.3;return`<path d="M${F(px)} ${F(py)}q${F(-sd*.6)} ${F(-2.6)} ${F(-sd*(.2+i*.25))} ${F(-3.6)}"/>`}).join("")}</g>`;
+-  return g};
+- s+=eye(ex[0],-1)+eye(ex[1],1);
+- // ---- brows: strands over a soft base
+- {const bk=a.brows,bw=[1,1.1,1,1.55,.7][bk]*(fem?.85:mas?1.15:1),bc=lkBlend(hc,"#000000",.18),arch=[3.2,1.2,5.8,2.6,3.6][bk],by=ey-16-(bk==2?1:0),len=[1,1,1,1.05,.95][bk];
+-  for(const sd of[-1,1]){const x=100+sd*sp,xi=x-sd*(hw0+.5),xo=x+sd*(hw0+5.5*len),yi=by+2.6,yo=by+3.8,xm=x+sd*2,ym=by-arch,hairs=[],N=lite?12:22;
+-   const bz=u=>{const a1=(1-u)*(1-u),b1=2*u*(1-u),c1=u*u;return[a1*xi+b1*xm+c1*xo,a1*yi+b1*ym+c1*yo]};
+-   const base=`M${F(xi)} ${F(yi)}Q${F(xm)} ${F(ym)} ${F(xo)} ${F(yo)}`;
+-   for(let i=0;i<N;i++){const u=i/(N-1),[px,py]=bz(u),px2=px+(sr()-.5)*1.4,py2=py+(sr()-.5)*bw*2.4,ang=(-.5+u*.9+(sr()-.5)*.3)*(-sd)*0+( -.55+u*.95),dx=sd*Math.cos(ang)*(3.6+sr()*2.2),dy=Math.sin(ang)*(3.6+sr()*2.2)*.55;
+-    hairs.push(`<path d="M${F(px2)} ${F(py2+bw*.8)}l${F(dx)} ${F(dy)}" stroke="${bc}" stroke-opacity="${(.55+sr()*.4).toFixed(2)}" stroke-width="${(.7+sr()*.55*bw).toFixed(2)}" stroke-linecap="round" fill="none"/>`)}
+-   s+=`<path d="${base}" stroke="${bc}" stroke-opacity=".34" stroke-width="${(2.2*bw).toFixed(1)}" fill="none" stroke-linecap="round" filter="url(#b1${uid})"/><g>${hairs.join("")}</g>`}}
+- // ---- hair in front: a mask holds the shape; strands, curls and sheen are drawn inside it
+- {const R=H.front,tx=hv==5||hv==6||hv==15?"curl":hv==9||hv==11?"wave":"str";
+-  s+=`<g${roughOn}>${R}</g>`;
+-  if(hv>0){let st="";const N=lite?14:hv==3||hv==12?60:hv==6?0:46,cx0=100-w*.16,cy0=t+2;
+-   if(tx=="curl"){const n=lite?10:hv==6?70:34;for(let i=0;i<n;i++){const an=-.15*3.1416+sr()*1.3*3.1416,rr=hv==6?20+sr()*68:18+sr()*60,x=cx0+Math.cos(an+3.14)*rr*(1+w/80),y=cy0+34-Math.sin(an)*rr*.7+sr()*8,r2=3+sr()*3.4;st+=`<circle cx="${F(x)}" cy="${F(y)}" r="${F(r2)}" fill="none" stroke="${i%3?hh:"#000"}" stroke-opacity="${i%3?.28:.2}" stroke-width="1.3"/>`}}
+-   else for(let i=0;i<N;i++){const an=3.1416*(.04+sr()*.92),r1=6+sr()*14,r2=hv==8||hv==9||hv==14||hv==7?52+sr()*80:hv==3||hv==12?46+sr()*20:46+sr()*30,ox=cx0+Math.cos(an)*r1,oy=cy0+22-Math.sin(an)*r1*.5,ex2=cx0+Math.cos(an)*r2*(1+(hv==8?.15:0))*(w/46)*(an>1.57?1:1),ey2=oy+Math.sin(an)*0+(sr()*.4+.3)*r2*(tx=="wave"?.9:.8),mx=(ox+ex2)/2+(tx=="wave"?Math.sin(i)*3:0),my2=oy-6-sr()*8;st+=`<path d="M${F(ox)} ${F(oy)}Q${F(mx)} ${F(my2)} ${F(ex2)} ${F(ey2)}" stroke="${sr()<.5?hh:"#000"}" stroke-opacity="${(.14+sr()*.2).toFixed(2)}" stroke-width="${(.5+sr()*.7).toFixed(2)}" fill="none"/>`}
+-   s+=`<g mask="url(#hm${uid})"><g>${st}</g><ellipse cx="${F(100-w*.3)}" cy="${t+8}" rx="${F(w*.62)}" ry="10" fill="#fff" opacity="${grey>.6?.2:.28}" filter="url(#b5${uid})"/>${(hv==3||hv==12)&&!lite?`<rect width="200" height="240" filter="url(#st${uid})" opacity=".35"/>`:""}</g>`}
+-  if(hv==0&&age>45&&a.g!=0)s+=`<path d="M${100-w+2} 88Q${100-w} 68 ${100-w*.62} 60M${100+w-2} 88Q${100+w} 68 ${100+w*.62} 60" stroke="${hc}" stroke-width="6" fill="none" stroke-linecap="round" opacity=".5"${roughOn}/>`}
+- // ---- glasses
+- const gl=a.glasses;
+- if(gl){const gw=gl==1?12.4:14.5,gh=gl==1?12.4:10.4,fr=gl==3?"#7a6742":"#1d242e",rr=gl==1?gh:3;
+-  const lens=ex.map(x=>gl==1?`<circle cx="${F(x)}" cy="${ey}" r="${gw}"/>`:`<rect x="${F(x-gw)}" y="${F(ey-gh)}" width="${gw*2}" height="${gh*2-(gl==3?0:0)}" rx="${rr}"/>`);
+-  s+=`<g fill="${P=="D"?"rgba(200,225,250,.05)":"rgba(200,225,250,.045)"}" stroke="${fr}" stroke-width="${gl==3?1.3:1.6}">${lens.join("")}<path d="M${F(ex[0]+gw)} ${ey-1}Q100 ${ey-4} ${F(ex[1]-gw)} ${ey-1}" fill="none"/><path d="M${F(ex[0]-gw)} ${ey-1}L${F(100-w-3)} ${ey-3}M${F(ex[1]+gw)} ${ey-1}L${F(100+w+3)} ${ey-3}" fill="none"/></g>`;
+-  s+=`<g fill="#fff" opacity=".12">${ex.map(x=>`<path d="M${F(x-gw*.55)} ${F(ey-gh*.7)}l${F(gw*.5)} 0l${F(-gw*.4)} ${F(gh*1.1)}h${F(-gw*.3)}z"/>`).join("")}</g>`}
+- // ---- finish: depth-of-field vignette, fine film grain, and a thin edge
+- s+=`<rect width="200" height="240" fill="url(#vg${uid})"/>`;
+- if(!lite)s+=`<rect width="200" height="240" filter="url(#gr${uid})" opacity=".05"/>`;
+- s+=`<rect width="200" height="240" fill="none" stroke="#000" stroke-opacity=".2" stroke-width="10"/>`;
+- const h=Math.round(sz*1.2);
+- return`<svg class="pt ${o.cls||""}" width="${sz}" height="${h}" viewBox="24 14 152 188" role="img" aria-label="${esc(o.nm?"Portrait of "+o.nm:"Portrait")}">${s}</svg>`}
++// Reserved script slot for existing manifests. Portraits use pfImg or portraitSeal.
+--- a/src/pface.js
++++ b/src/pface.js
+@@ -33,18 +33,21 @@
+ pfPick.memo=new Map();
+ function pfBand(age,e){const w=pfBandOf(age,e.n||3);let best=e.b[0],d=9;for(const b of e.b){const x=Math.abs(b-w);if(x<d){d=x;best=b}}return best}
+ function pfFile(m){const e=pfPick(m);if(!e)return null;return e.i+"abcde"[pfBand(ageFor(m),e)]}
+-// Store a compact immutable appearance snapshot; only draw the procedural fallback on load failure.
+-function pfFallbackAttr(a,o){return ' data-pf-fallback="'+esc(encodeURIComponent(JSON.stringify([a,o])))+'" onerror="pfRecover(this)"'}
++// New markup stores presentation only. Accept old [appearance, options] snapshots.
++function pfFallbackAttr({sz,cls,nm}){
++ return ' data-pf-fallback="'+esc(encodeURIComponent(JSON.stringify({sz,cls,nm})))+'" onerror="pfRecover(this)"'
++}
+ function pfRecover(img){
+- if(!img||!img.isConnected)return;
+- const data=img.getAttribute("data-pf-fallback");if(!data)return;
++ if(!img||!img.parentNode)return;
++ const data=img.getAttribute("data-pf-fallback");
+  img.removeAttribute("onerror");img.removeAttribute("data-pf-fallback");
+- const [a,o]=JSON.parse(decodeURIComponent(data));
+- img.outerHTML=lkSvg(a,{...o,cls:((o.cls||"")+" pf-fallback").trim()});
++ let o;
++ try{const v=JSON.parse(decodeURIComponent(data));o=Array.isArray(v)?v[1]:v}catch(_){}
++ const sz=img.getAttribute("width")||64;
++ img.outerHTML=portraitSeal({sz,nm:typeof o?.nm==="string"?o.nm:"",cls:((typeof o?.cls==="string"?o.cls:"")+" pf-fallback").trim()})
+ }
+-// The <img> used wherever portraitSvg would have drawn a portrait; null means "use the painter".
+ function pfImg(m,sz,cls){if(!pfOn()||!m)return null;const f=pfFile(m);if(!f)return null;const mir=!(m.P||(typeof G!="undefined"&&G&&G.pf&&G.pf[m.id]))&&pfHash(m.id||0,"mirror")>.5;
+- return`<img class="pt pf ${cls||""}${mir?" pfm":""}" src="assets/portraits/${f}.webp" width="${sz}" height="${Math.round(sz*1.2)}" alt="${esc(m.nm?"Portrait of "+m.nm:"Portrait")}" loading="${/(^|\s)priority(\s|$)/.test(cls||"")?"eager":"lazy"}" decoding="async" draggable="false"${pfFallbackAttr(lookOf(m),{age:ageFor(m),p:m.p,sz,cls,nm:m.nm})}>`}
++ return`<img class="pt pf ${cls||""}${mir?" pfm":""}" src="assets/portraits/${f}.webp" width="${sz}" height="${Math.round(sz*1.2)}" alt="${esc(m.nm?"Portrait of "+m.nm:"Portrait")}" loading="${/(^|\s)priority(\s|$)/.test(cls||"")?"eager":"lazy"}" decoding="async" draggable="false"${pfFallbackAttr({sz,cls,nm:m.nm})}>`}
+ // People who are seen by everyone (leaders, governors, the President, justices, department heads) get distinct faces. Assignments are recorded once in G.pf, so a
+ // face never changes later. Called at the start of each quarter; uses no random numbers.
+ function pfProminent(){const ids=[];const add=x=>{if(x!=null&&typeof x!="object")ids.push(x);else if(x&&x.id!=null)ids.push(x.id)};
+@@ -57,4 +60,4 @@
+ // The identities that suit a look, for the character creator: what you see is what you will have for the whole career.
+ function pfChoices(a,n){const R=PFL.filter(e=>pfCompatible(a,e)).map(e=>({e,c:pfCost(a,e)}));R.sort((x,y)=>x.c-y.c||(x.e.i<y.e.i?-1:1));return R.slice(0,n||8).map(x=>x.e)}
+ // One identity's image at an age band, for the creator's grid.
+-function pfThumb(e,age,sz){const f=e.i+"abcde"[pfBand(age,e)],a={...lkRand(Math.floor(pfHash(e.i,"fallback")*2147483647),e.g),sk:e.sk[0],hairC:Math.max(0,PFHC.indexOf(e.hc)),facial:e.fh?1:0,glasses:e.gl?1:0};return`<img class="pt pf" src="assets/portraits/${f}.webp" width="${sz}" height="${Math.round(sz*1.25)}" alt="Portrait option" loading="lazy" decoding="async" draggable="false"${pfFallbackAttr(a,{age,sz,nm:"Portrait option"})}>`}
++function pfThumb(e,age,sz){const f=e.i+"abcde"[pfBand(age,e)];return`<img class="pt pf" src="assets/portraits/${f}.webp" width="${sz}" height="${Math.round(sz*1.25)}" alt="Portrait option" loading="lazy" decoding="async" draggable="false"${pfFallbackAttr({sz})}>`}
+--- a/src/pid75.css
++++ b/src/pid75.css
+@@ -1,5 +1,4 @@
+ /* CH75 overlay: only active under html.pid75-on / html.pid75-compact (set by pid75.js from ?pid75=). Loaded last. */
+-html.pid75-on .person-art .pt.pid-gap{outline:1px dashed #8a7a55;outline-offset:-1px}
+ /* Compact People: header, tabs and filters share the first screen with the cards. Controls are the production controls, restyled only. */
+ html.pid75-compact .people-directory{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+ html.pid75-compact .people-summary{grid-template-columns:auto minmax(0,1fr);gap:12px;padding:6px 12px;align-items:center;margin:0 0 6px}
+--- a/src/pid75.js
++++ b/src/pid75.js
+@@ -3,12 +3,12 @@
+ // Loaded after every other script of a disposable candidate (tools/qa/ch75/build.js); production src/ is never edited. With no switch nothing here runs.
+ //
+ // Rules (all test-enforced in tests/ch75-portrait.test.js):
+-//  1. Faces are ALLOCATED, never drawn into existence. Allocation (`pid75Sync`) runs only at explicit points: new game, end of a quarter, after a save is loaded, and after an art
++//  1. Faces are ALLOCATED, never drawn into existence. Allocation (`pid75Sync`) runs only at explicit points: new game, accepted filing, end of a quarter, after a save is loaded, and after an art
+ //     import. Rendering only READS (`pfPick` override); the screen, filter, tab or the order in which people were opened can never change a face.
+ //  2. The roster is enumerated in a fixed order (tier, then id): prominent people, the player's own chamber, the rest of the home state's chambers and delegation, everyone else in office, then former people.
+ //  3. An existing recorded face is never changed: `G.pf` entries (prominent people, the player's own pick) are honoured first and the overlay's own map `G.pf75.m` only grows.
+ //     The overlay writes only `G.pf75`; `G.pf`, saves of the original game and the all-off mode are untouched. No rnd(), no people created.
+-//  4. A person without a free compatible identity is a recorded gap ("-"): the procedural portrait is drawn and marked `pid-gap`. Gaps are retried on every sync, so a later art
++//  4. A person without a free compatible identity is a recorded gap ("-"): a monogram is shown and marked `pid-gap`. Gaps are retried on every sync, so a later art
+ //     import fills them in roster order without touching anyone who already has a face.
+ //  5. Old saves (a career that already has quarters) are adopted once: each person keeps the face the original game was showing unless someone earlier in roster order already
+ //     holds it; only those duplicate holders move, and each move is recorded in `G.pf75.mig` as {id:[old,new]} so the transition is explicit and reversible.
+@@ -21,6 +21,17 @@
+ const _pfPick=pfPick,_portraitSvg=portraitSvg;
+ function pid75Syn(m){if(m.id!=null)return m.id;let h=2166136261;const s=(m.nm||"")+"|"+(m.p||"")+"|"+(m.fac||"");for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return-(1+((h>>>0)%1000000000))}
+ // Fixed enumeration of everyone who can be drawn. Pure read.
++// Include detached candidates from older saves. Preserve existing owner reconciliation order.
++function p75Campaign(){
++ const C=G.camp;
++ if(!C||C.dead)return [];
++ return [C.nom?.D,C.nom?.R,C.ind,...(C.hop?.D||[]),...(C.hop?.R||[]),C.seat]
++  .filter(m=>m&&!m.P&&Number.isSafeInteger(m.id)&&m.id>0)
++}
++// Ten supplemental identities cover both generated presentations across all eight tones.
++// Reserve only unassigned art. Never evict an owner, including one outside the roster.
++const campaignArt=new Set(["c102_11","c102_05","c102_04","c102_18","c102_14",
++ "c102_07","c102_08","c102_02","c102_10","c102_13"]);
+ function pid75Roster(){const seen=new Set(),out=[],home=G.home,mine=typeof pch=="function"?pch():null,inHome=(c,m)=>c==="SH"||c==="SS"||m.st===home;
+  const add=(m,t)=>{if(!m||m.P||typeof m.id!=="number"||!(m.id>0)||seen.has(m.id))return;seen.add(m.id);out.push([t,m.id,m])};
+  for(const id of pfProminent())add(who(id),0);
+@@ -28,6 +39,7 @@
+  for(const c of ["USS","USH","SS","SH"])for(const m of members(c))if(inHome(c,m))add(m,1.5);
+  for(const c of CHALL)for(const m of members(c))add(m,2);
+  for(const m of Object.values(G.pool||{}))add(m,3);
++ for(const m of p75Campaign())add(m,4);
+  out.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);return out}
+ function p75Best(a,id,taken){const L=PFL.filter(e=>!taken.has(e.i)&&pfCompatible(a,e)).map(e=>({e,c:pfCost(a,e)+pfHash(id,e.i)*.9}));if(!L.length)return null;
+  L.sort((x,y)=>x.c-y.c||(x.e.i<y.e.i?-1:1));const top=pfCost(a,L[0].e);let n=1;while(n<L.length&&n<6&&pfCost(a,L[n].e)<=top+2.5)n++;return L[Math.floor(pfHash(id,"pick")*n)].e}
+@@ -61,18 +73,20 @@
+   const priority=m=>chairs.has(m.id)?0:1;
+   pend.sort((a,b)=>priority(a[1])-priority(b[1]));
+  }
+- p102Prioritize(pend,R);
+- for(const [id,m] of pend){const old=S.m[id]==="-";let e=null;
+-  if(adopt){const d=_pfPick(m);if(d&&!taken.has(d.i)){e=d}else if(d){e=p75Best(lookOf(m),id,taken);S.mig[id]=[d.i,e?e.i:"-"]}}
+-  if(!e&&!(adopt&&S.mig[id]))e=p75Best(lookOf(m),id,taken);
+-  if(e){S.m[id]=e.i;delete S.o[id];if(S.mig[id])S.mig[id][1]=e.i;taken.add(e.i)}else if(!old||S.m[id]==null)S.m[id]="-"}
++ const field=new Set(p75Campaign().map(m=>m.id));
++ p102Prioritize(pend,R,field);
++ const reserved=G.cat102===1?new Set([...taken,...campaignArt]):taken;
++ for(const [id,m] of pend){const unavailable=field.has(id)?taken:reserved;const old=S.m[id]==="-";let e=null;
++  if(adopt){const d=_pfPick(m);if(d&&!unavailable.has(d.i)){e=d}else if(d){e=p75Best(lookOf(m),id,unavailable);S.mig[id]=[d.i,e?e.i:"-"]}}
++  if(!e&&!(adopt&&S.mig[id]))e=p75Best(lookOf(m),id,unavailable);
++  if(e){S.m[id]=e.i;delete S.o[id];if(S.mig[id])S.mig[id][1]=e.i;taken.add(e.i);reserved.add(e.i)}else if(!old||S.m[id]==null)S.m[id]="-"}
+  S.init=1;if(fresh||why!=="load"||typeof S.why!=="string")S.why=why||"";S.lib=PFL.length;S.q=G.n.q;G.pf75=S;return pid75Stats()}
+ function pid75Stats(){const S=G.pf75||{m:{}},pf=G.pf||{},R=pid75Roster(),pe=pid75Player();let painted=0,gaps=0;const by=new Map(),gapIds=[];
+  if(pe)by.set(pe,1);
+  for(const [,id] of R){const c=p75Face(S,pf,id);if(c){painted++;by.set(c.f,(by.get(c.f)||0)+1)}else{gaps++;if(gapIds.length<50)gapIds.push(id)}}
+  let shared=0;for(const n of by.values())if(n>1)shared+=n;
+  return{roster:R.length,painted,gaps,distinct:by.size-(pe&&by.has(pe)?1:0),sharedPeople:shared,sharedGroups:[...by.values()].filter(n=>n>1).length,library:PFL.length,migrated:Object.keys(S.mig||{}).length,gapIds}}
+-// Read-only: never records, never creates. A person with no record yet (created after the last sync) is drawn procedurally until the next sync.
++// Read-only: never records, never creates. A person with no record yet (created after the last sync) uses initials until the next sync.
+ pfPick=function(m){if(!p75On()||!m||m.P)return _pfPick(m);const id=m.id;if(!(id>0))return null;const ix=pfIdx(),ov=G&&G.pf75&&G.pf75.o&&G.pf75.o[id];if(ov==="-")return null;if(ov&&ix.has(ov))return ix.get(ov);const a=G&&G.pf&&G.pf[id];if(a&&ix.has(a))return ix.get(a);
+  const b=G&&G.pf75&&G.pf75.m&&G.pf75.m[id];return b&&ix.has(b)?ix.get(b):null};
+ pfPick.memo=_pfPick.memo;
+@@ -96,10 +110,14 @@
+ // Supplemental identities are scarce: reserve unassigned ones for the
+ // player's chamber, real cabinet officials and active case participants.
+ // No render-time allocation, no reassigning and no reuse.
+-function p102Prioritize(pend,R){
+- if(G.cat102!==1)return;
++function p102Prioritize(pend,R,field){
++ if(G.cat102!==1){
++  pend.sort((a,b)=>Number(field.has(b[0]))-Number(field.has(a[0])));
++  return
++ }
+  const rank=new Map();
+  const put=(id,n)=>{if(typeof id==="number"&&id>0)rank.set(id,Math.min(rank.get(id)??99,n))};
++ for(const id of field)put(id,-1);
+  for(const [tier,id] of R)if(tier<=1)put(id,tier);
+  const active=G.off===2||G.off>=3?"F":"S";
+  for(const a of ((G.ex&&G.ex.ag&&G.ex.ag[active])||[]))put(a.head,2);
+--- a/src/raceview.js
++++ b/src/raceview.js
+@@ -125,14 +125,6 @@
+   return`<tr class="${you?"you":""}"><td><span class="rk-who">${rkFace(c,34)}<span><button class="lnk" onclick="openPro(${c.id})"><b>${esc(c.nm)}</b></button>${you?" <small>(you)</small>":d.C.seat===c?" <small>incumbent</small>":""}<small>${esc(rkJob(c))}</small>${you?"":`<small class="rk-fine">${esc(i.wk)}</small>`}</span></span></td><td>${pb2(c.p)}</td><td class="r">${d.pr&&Number.isFinite(d.pst[c.id])?`<b>${rkPct(d.pst[c.id])}</b><span class="rk-bar"><i style="width:${cl(d.pst[c.id],0,100)}%"></i></span>`:`<small>${you?"you":d.C.seat===c?"incumbent":"challenger"}</small>`}</td></tr>`}).join("")}</tbody></table>`}
+ function rkMoveRows(d){return rkMoves(d).map(m=>`<div class="rk-mv"><span><b>${esc(m.t)}</b><small>${m.d}</small></span><span class="rk-mv-b"><small class="rk-price">${esc(m.price)}</small>${m.tiers?m.tiers.map(x=>rkBtn(x)).join(""):rkBtn({lab:m.t==="Fundraise"?"Raise money":m.t==="Town halls"?"Hold":m.t==="Debate preparation"?"Prepare":"Go",act:m.act,off:m.off,why:m.why})}</span></div>`).join("")}
+ function rkBattle(d){if(!d.pres)return"";return`<h3 class="rk-h">Battleground states <small>${d.C.ind?"your decided-voter share":"your party’s polling"}</small></h3>${d.gp.close.map(x=>`<div class="rk-mv"><span><b>${esc(sn(x[0]))}</b><small>${f1(d.C.ind?x[1]:d.me.p=="D"?x[1]:100-x[1])}% · ${G.S[x[0]]?ev(G.S[x[0]]):3} EV</small></span><span class="rk-mv-b"><button class="s" onclick="adBuy('rec',1,'${x[0]}')">Ads $${adAmt(d.C,1,x[0])}k</button><button class="s" onclick="adBuy('att',0,'${x[0]}')">Attack $${adAmt(d.C,0,x[0])}k</button></span></div>`).join("")}`}
+-// Keep the full profile portrait unchanged. Use a campaign monogram at poster
+-// size when painted portraits are enabled but an identity has no painted asset.
+-function precinctPortrait(c){
+- const face=rkFace(c,82);
+- if(!pfOn()||!face.includes("<svg"))return face;
+- const initials=c.nm.trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+- return `<span aria-hidden="true" class="pc-seal">${esc(initials)}</span>`
+-}
+ // A 100-mark share gauge. Each mark is one percentage point, not a seat.
+ function precinctGauge(share,other){
+  let dots="";
+@@ -144,7 +136,7 @@
+  return `<svg viewBox="0 0 272 136" aria-hidden="true">${dots}</svg>`
+ }
+ function precinctMatch(d){
+- const candidate=(c,side,label,value)=>`<div class="pc-person ${side}">${c?precinctPortrait(c):""}<div><small>${label}</small>${c?`<button class="lnk" onclick="openPro(${c.id})">${esc(c.nm)}</button>`:""}<strong>${value}</strong></div></div>`;
++ const candidate=(c,side,label,value)=>`<div class="pc-person ${side}">${c?rkFace(c,82):""}<div><small>${label}</small>${c?`<button class="lnk" onclick="openPro(${c.id})">${esc(c.nm)}</button>`:""}<strong>${value}</strong></div></div>`;
+  const electoral=d.pres&&!d.primary;
+  const mine=d.primary?d.pst[d.me.id]:electoral?100*d.gp.ev/538:d.sh;
+  let rival=null,other=0;
