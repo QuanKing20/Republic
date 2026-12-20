@@ -125,14 +125,6 @@ function rkField(d){
   return`<tr class="${you?"you":""}"><td><span class="rk-who">${rkFace(c,34)}<span><button class="lnk" onclick="openPro(${c.id})"><b>${esc(c.nm)}</b></button>${you?" <small>(you)</small>":d.C.seat===c?" <small>incumbent</small>":""}<small>${esc(rkJob(c))}</small>${you?"":`<small class="rk-fine">${esc(i.wk)}</small>`}</span></span></td><td>${pb2(c.p)}</td><td class="r">${d.pr&&Number.isFinite(d.pst[c.id])?`<b>${rkPct(d.pst[c.id])}</b><span class="rk-bar"><i style="width:${cl(d.pst[c.id],0,100)}%"></i></span>`:`<small>${you?"you":d.C.seat===c?"incumbent":"challenger"}</small>`}</td></tr>`}).join("")}</tbody></table>`}
 function rkMoveRows(d){return rkMoves(d).map(m=>`<div class="rk-mv"><span><b>${esc(m.t)}</b><small>${m.d}</small></span><span class="rk-mv-b"><small class="rk-price">${esc(m.price)}</small>${m.tiers?m.tiers.map(x=>rkBtn(x)).join(""):rkBtn({lab:m.t==="Fundraise"?"Raise money":m.t==="Town halls"?"Hold":m.t==="Debate preparation"?"Prepare":"Go",act:m.act,off:m.off,why:m.why})}</span></div>`).join("")}
 function rkBattle(d){if(!d.pres)return"";return`<h3 class="rk-h">Battleground states <small>${d.C.ind?"your decided-voter share":"your party’s polling"}</small></h3>${d.gp.close.map(x=>`<div class="rk-mv"><span><b>${esc(sn(x[0]))}</b><small>${f1(d.C.ind?x[1]:d.me.p=="D"?x[1]:100-x[1])}% · ${G.S[x[0]]?ev(G.S[x[0]]):3} EV</small></span><span class="rk-mv-b"><button class="s" onclick="adBuy('rec',1,'${x[0]}')">Ads $${adAmt(d.C,1,x[0])}k</button><button class="s" onclick="adBuy('att',0,'${x[0]}')">Attack $${adAmt(d.C,0,x[0])}k</button></span></div>`).join("")}`}
-// Keep the full profile portrait unchanged. Use a campaign monogram at poster
-// size when painted portraits are enabled but an identity has no painted asset.
-function precinctPortrait(c){
- const face=rkFace(c,82);
- if(!pfOn()||!face.includes("<svg"))return face;
- const initials=c.nm.trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase();
- return `<span aria-hidden="true" class="pc-seal">${esc(initials)}</span>`
-}
 // A 100-mark share gauge. Each mark is one percentage point, not a seat.
 function precinctGauge(share,other){
  let dots="";
@@ -144,7 +136,7 @@ function precinctGauge(share,other){
  return `<svg viewBox="0 0 272 136" aria-hidden="true">${dots}</svg>`
 }
 function precinctMatch(d){
- const candidate=(c,side,label,value)=>`<div class="pc-person ${side}">${c?precinctPortrait(c):""}<div><small>${label}</small>${c?`<button class="lnk" onclick="openPro(${c.id})">${esc(c.nm)}</button>`:""}<strong>${value}</strong></div></div>`;
+ const candidate=(c,side,label,value)=>`<div class="pc-person ${side}">${c?rkFace(c,82):""}<div><small>${label}</small>${c?`<button class="lnk" onclick="openPro(${c.id})">${esc(c.nm)}</button>`:""}<strong>${value}</strong></div></div>`;
  const electoral=d.pres&&!d.primary;
  const mine=d.primary?d.pst[d.me.id]:electoral?100*d.gp.ev/538:d.sh;
  let rival=null,other=0;

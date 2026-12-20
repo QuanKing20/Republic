@@ -3,12 +3,12 @@
 // Loaded after every other script of a disposable candidate (tools/qa/ch75/build.js); production src/ is never edited. With no switch nothing here runs.
 //
 // Rules (all test-enforced in tests/ch75-portrait.test.js):
-//  1. Faces are ALLOCATED, never drawn into existence. Allocation (`pid75Sync`) runs only at explicit points: new game, end of a quarter, after a save is loaded, and after an art
+//  1. Faces are ALLOCATED, never drawn into existence. Allocation (`pid75Sync`) runs only at explicit points: new game, accepted filing, end of a quarter, after a save is loaded, and after an art
 //     import. Rendering only READS (`pfPick` override); the screen, filter, tab or the order in which people were opened can never change a face.
 //  2. The roster is enumerated in a fixed order (tier, then id): prominent people, the player's own chamber, the rest of the home state's chambers and delegation, everyone else in office, then former people.
 //  3. An existing recorded face is never changed: `G.pf` entries (prominent people, the player's own pick) are honoured first and the overlay's own map `G.pf75.m` only grows.
 //     The overlay writes only `G.pf75`; `G.pf`, saves of the original game and the all-off mode are untouched. No rnd(), no people created.
-//  4. A person without a free compatible identity is a recorded gap ("-"): the procedural portrait is drawn and marked `pid-gap`. Gaps are retried on every sync, so a later art
+//  4. A person without a free compatible identity is a recorded gap ("-"): a monogram is shown and marked `pid-gap`. Gaps are retried on every sync, so a later art
 //     import fills them in roster order without touching anyone who already has a face.
 //  5. Old saves (a career that already has quarters) are adopted once: each person keeps the face the original game was showing unless someone earlier in roster order already
 //     holds it; only those duplicate holders move, and each move is recorded in `G.pf75.mig` as {id:[old,new]} so the transition is explicit and reversible.
@@ -21,6 +21,17 @@ const p75Valid=v=>!!v&&v!=="-"&&pfIdx().has(v);
 const _pfPick=pfPick,_portraitSvg=portraitSvg;
 function pid75Syn(m){if(m.id!=null)return m.id;let h=2166136261;const s=(m.nm||"")+"|"+(m.p||"")+"|"+(m.fac||"");for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return-(1+((h>>>0)%1000000000))}
 // Fixed enumeration of everyone who can be drawn. Pure read.
+// Include detached candidates from older saves. Preserve existing owner reconciliation order.
+function p75Campaign(){
+ const C=G.camp;
+ if(!C||C.dead)return [];
+ return [C.nom?.D,C.nom?.R,C.ind,...(C.hop?.D||[]),...(C.hop?.R||[]),C.seat]
+  .filter(m=>m&&!m.P&&Number.isSafeInteger(m.id)&&m.id>0)
+}
+// Ten supplemental identities cover both generated presentations across all eight tones.
+// Reserve only unassigned art. Never evict an owner, including one outside the roster.
+const campaignArt=new Set(["c102_11","c102_05","c102_04","c102_18","c102_14",
+ "c102_07","c102_08","c102_02","c102_10","c102_13"]);
 function pid75Roster(){const seen=new Set(),out=[],home=G.home,mine=typeof pch=="function"?pch():null,inHome=(c,m)=>c==="SH"||c==="SS"||m.st===home;
  const add=(m,t)=>{if(!m||m.P||typeof m.id!=="number"||!(m.id>0)||seen.has(m.id))return;seen.add(m.id);out.push([t,m.id,m])};
  for(const id of pfProminent())add(who(id),0);
@@ -28,6 +39,7 @@ function pid75Roster(){const seen=new Set(),out=[],home=G.home,mine=typeof pch==
  for(const c of ["USS","USH","SS","SH"])for(const m of members(c))if(inHome(c,m))add(m,1.5);
  for(const c of CHALL)for(const m of members(c))add(m,2);
  for(const m of Object.values(G.pool||{}))add(m,3);
+ for(const m of p75Campaign())add(m,4);
  out.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);return out}
 function p75Best(a,id,taken){const L=PFL.filter(e=>!taken.has(e.i)&&pfCompatible(a,e)).map(e=>({e,c:pfCost(a,e)+pfHash(id,e.i)*.9}));if(!L.length)return null;
  L.sort((x,y)=>x.c-y.c||(x.e.i<y.e.i?-1:1));const top=pfCost(a,L[0].e);let n=1;while(n<L.length&&n<6&&pfCost(a,L[n].e)<=top+2.5)n++;return L[Math.floor(pfHash(id,"pick")*n)].e}
@@ -61,18 +73,20 @@ function pid75Sync(why){if(!p75On()||!PFL.length||typeof G=="undefined"||!G||!G.
   const priority=m=>chairs.has(m.id)?0:1;
   pend.sort((a,b)=>priority(a[1])-priority(b[1]));
  }
- p102Prioritize(pend,R);
- for(const [id,m] of pend){const old=S.m[id]==="-";let e=null;
-  if(adopt){const d=_pfPick(m);if(d&&!taken.has(d.i)){e=d}else if(d){e=p75Best(lookOf(m),id,taken);S.mig[id]=[d.i,e?e.i:"-"]}}
-  if(!e&&!(adopt&&S.mig[id]))e=p75Best(lookOf(m),id,taken);
-  if(e){S.m[id]=e.i;delete S.o[id];if(S.mig[id])S.mig[id][1]=e.i;taken.add(e.i)}else if(!old||S.m[id]==null)S.m[id]="-"}
+ const field=new Set(p75Campaign().map(m=>m.id));
+ p102Prioritize(pend,R,field);
+ const reserved=G.cat102===1?new Set([...taken,...campaignArt]):taken;
+ for(const [id,m] of pend){const unavailable=field.has(id)?taken:reserved;const old=S.m[id]==="-";let e=null;
+  if(adopt){const d=_pfPick(m);if(d&&!unavailable.has(d.i)){e=d}else if(d){e=p75Best(lookOf(m),id,unavailable);S.mig[id]=[d.i,e?e.i:"-"]}}
+  if(!e&&!(adopt&&S.mig[id]))e=p75Best(lookOf(m),id,unavailable);
+  if(e){S.m[id]=e.i;delete S.o[id];if(S.mig[id])S.mig[id][1]=e.i;taken.add(e.i);reserved.add(e.i)}else if(!old||S.m[id]==null)S.m[id]="-"}
  S.init=1;if(fresh||why!=="load"||typeof S.why!=="string")S.why=why||"";S.lib=PFL.length;S.q=G.n.q;G.pf75=S;return pid75Stats()}
 function pid75Stats(){const S=G.pf75||{m:{}},pf=G.pf||{},R=pid75Roster(),pe=pid75Player();let painted=0,gaps=0;const by=new Map(),gapIds=[];
  if(pe)by.set(pe,1);
  for(const [,id] of R){const c=p75Face(S,pf,id);if(c){painted++;by.set(c.f,(by.get(c.f)||0)+1)}else{gaps++;if(gapIds.length<50)gapIds.push(id)}}
  let shared=0;for(const n of by.values())if(n>1)shared+=n;
  return{roster:R.length,painted,gaps,distinct:by.size-(pe&&by.has(pe)?1:0),sharedPeople:shared,sharedGroups:[...by.values()].filter(n=>n>1).length,library:PFL.length,migrated:Object.keys(S.mig||{}).length,gapIds}}
-// Read-only: never records, never creates. A person with no record yet (created after the last sync) is drawn procedurally until the next sync.
+// Read-only: never records, never creates. A person with no record yet (created after the last sync) uses initials until the next sync.
 pfPick=function(m){if(!p75On()||!m||m.P)return _pfPick(m);const id=m.id;if(!(id>0))return null;const ix=pfIdx(),ov=G&&G.pf75&&G.pf75.o&&G.pf75.o[id];if(ov==="-")return null;if(ov&&ix.has(ov))return ix.get(ov);const a=G&&G.pf&&G.pf[id];if(a&&ix.has(a))return ix.get(a);
  const b=G&&G.pf75&&G.pf75.m&&G.pf75.m[id];return b&&ix.has(b)?ix.get(b):null};
 pfPick.memo=_pfPick.memo;
@@ -96,10 +110,14 @@ function p102Upgrade(){
 // Supplemental identities are scarce: reserve unassigned ones for the
 // player's chamber, real cabinet officials and active case participants.
 // No render-time allocation, no reassigning and no reuse.
-function p102Prioritize(pend,R){
- if(G.cat102!==1)return;
+function p102Prioritize(pend,R,field){
+ if(G.cat102!==1){
+  pend.sort((a,b)=>Number(field.has(b[0]))-Number(field.has(a[0])));
+  return
+ }
  const rank=new Map();
  const put=(id,n)=>{if(typeof id==="number"&&id>0)rank.set(id,Math.min(rank.get(id)??99,n))};
+ for(const id of field)put(id,-1);
  for(const [tier,id] of R)if(tier<=1)put(id,tier);
  const active=G.off===2||G.off>=3?"F":"S";
  for(const a of ((G.ex&&G.ex.ag&&G.ex.ag[active])||[]))put(a.head,2);

@@ -1,5 +1,4 @@
 /* CH75 overlay: only active under html.pid75-on / html.pid75-compact (set by pid75.js from ?pid75=). Loaded last. */
-html.pid75-on .person-art .pt.pid-gap{outline:1px dashed #8a7a55;outline-offset:-1px}
 /* Compact People: header, tabs and filters share the first screen with the cards. Controls are the production controls, restyled only. */
 html.pid75-compact .people-directory{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
 html.pid75-compact .people-summary{grid-template-columns:auto minmax(0,1fr);gap:12px;padding:6px 12px;align-items:center;margin:0 0 6px}

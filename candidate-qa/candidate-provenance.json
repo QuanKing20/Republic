@@ -2,8 +2,8 @@
   "base_snapshot": "f50e61f4f7f21f527f57e780a86b25ecdf9f769e",
   "base_inventory": "8e3907d761e3be2ddb98e5d51ab7b315a3b0713f191c9cf25c9c4cc980e6a831",
   "v12_zip": "8898f311b90b433647d6c8bcc2c0d96a39d5a8ce074c71b6b2887b37fe89f12b",
-  "inventory": "d24de5a8edb811761908a425042773343325c2e7cd315789b871338c8a4495c7",
-  "launcher": "31abecca2658ff3ae70695aefa82a9598f60d4df051b4213548bb7a0153555ba",
+  "inventory": "2f14b614449f4f6141a6c6066231424bdf01678a4bfdaeee54b85f9025f5c280",
+  "launcher": "c0894c1d4a1abcbc2145dd26b5b62c1f99e604283f6d455328d0c1879786fd92",
   "source_prs": [
     471,
     472,
@@ -12,18 +12,29 @@
     475,
     476,
     478,
-    480
+    480,
+    481
   ],
   "changed": [
     {
       "path": "src/career.js",
       "before": "d74966556f42d1bc10a388d43cca436dab0ca5a65d291db4efd953007a0fa41d",
-      "after": "e6cd9224098c7ff688921477ea0493a9e42005d1d5c6878c5ad958f86f760579"
+      "after": "f2e794718b59d869c1e45399b962b496a9eefda505f574bf0fc83072b8653c17"
     },
     {
       "path": "src/ch107-energy.css",
       "before": "22c02b8a83ea8306196051149853c2538ee9e72c23f0aeafc65c8702e6ccbd5e",
       "after": "24b716c157fdd3f26277c40889aae38e5d2b38e67071e4c395907d566491c521"
+    },
+    {
+      "path": "src/ch80.css",
+      "before": "d0099e01b1e3a0ea28b10a6f066dc6f90ffac7ca7890d42fbd13d8aa637b20bd",
+      "after": "df5c317b35b8d53a952a2fdf561027693f127ab9dbb1fc0f7acf6aae52833115"
+    },
+    {
+      "path": "src/ch80.js",
+      "before": "d081b0c56753deb9f4a10b56cd9919d183dc2940ed50258d543f882ec440288b",
+      "after": "48efe4f04539adb9f8ef4f720c53256cea71d43a1a92080433f01e0a8b41677e"
     },
     {
       "path": "src/ch94-typography.css",
@@ -36,6 +47,11 @@
       "after": "df39d777a5852ec05b553f68fc2a60093e61f4713822538bf3053622513b1d01"
     },
     {
+      "path": "src/chamber-ch57-people.js",
+      "before": "7bdec84f3e6e7f9685c4f533e27d6d8d6b85cd8ebaca47eeb2a1ec34321ce4cc",
+      "after": "8c89c7f5ed55ade7e7fe5bd8522aabbfefe86018af5cde8098ba6ed607a6cbcc"
+    },
+    {
       "path": "src/econui.js",
       "before": "24e1e95f2908714d8e3e01664707b5b82ad85ce962f93369f53740705537c3fb",
       "after": "59c7323126985d183f5078eabbed05f27d2d922d4f6bfe8e52b3806216cd7347"
@@ -43,7 +59,7 @@
     {
       "path": "src/elections.css",
       "before": "077a298a9f2745d5582960823386be289e8297237f693f5e9de83ce8ca6d2541",
-      "after": "97b714fbb7b8c7b256c6d3df47160a494ff358db2b756afb502e87209a2e6c24"
+      "after": "eb2c7a068b7edc2256b7112550d1c112ed68711984e635868ae0079793b67730"
     },
     {
       "path": "src/energy.js",
@@ -61,6 +77,36 @@
       "after": "6fb602d66783f7a27bfdd133cf339dbe6ff0f34e524674bf316cd22859f2ec16"
     },
     {
+      "path": "src/look.js",
+      "before": "11f290ce0e2e4c1e93081f92c98928e88f70f708d09d53bc955031156a2e6f34",
+      "after": "b9074fd12802fbb2241ad3985fd515b37e9a2bf24174cf2986e95c4f47c4d0b0"
+    },
+    {
+      "path": "src/menu.js",
+      "before": "0719c7e9dfc6e2752e946afbb4e082476ebeb31a04a4973ae807c31122d3f049",
+      "after": "4639ac1466398640d4d6644b0e1bc21d3c310de805c2ab0ddb1e692a939171a5"
+    },
+    {
+      "path": "src/paint.js",
+      "before": "9303089458cf6b1734847ff4191b66ee7597eaae59f2fc9d5b1c804e4404bd54",
+      "after": "f59d12b37ad725d2e3bd0b5fd72cb72d611191d8806ba154f59c7cf6f2276736"
+    },
+    {
+      "path": "src/pface.js",
+      "before": "2403c2c3e40ed444fe9c197f107e4930c4919c18adf33a06928d91ed7c21af00",
+      "after": "d8dc77e4fe7ea6395f1b2d3fe4190206c816f70c7a2418aad85908fec0254175"
+    },
+    {
+      "path": "src/pid75.css",
+      "before": "a459be36108617e7a0891a63d2857af29eb99e12891521c9f2df4a06d128081e",
+      "after": "c5595b61e04e7af3764710e29fec4d7fa32ad6fdce6b923c756d33b5260754c7"
+    },
+    {
+      "path": "src/pid75.js",
+      "before": "73271d54bc8f0892e71be4fc04a79294538c16b0de986b3f029a17b6ad5ac97a",
+      "after": "83b3ae80af8e03ca31ea66445fef7945b883d78efe653786967d8ee1769fe419"
+    },
+    {
       "path": "src/policy.js",
       "before": "23f0d10b4bad0d7e28db36d894210570b77964dc367aaf5c55ff74b9577b500f",
       "after": "49818c42ce4fa08fe642c057d0ab705b3fb58e1f35c39608ad2b1335854f72a8"
@@ -68,7 +114,7 @@
     {
       "path": "src/raceview.js",
       "before": "b3008dae9a6f3385bf3431a9183ab48959c2378209213c26755c6706b54e61b8",
-      "after": "4230ae5179464a723852a73ee39f413b56988a15a459f68f642d556f3b36469f"
+      "after": "2e0df8021432d84dd06e1eccfeaf7fef28443814b620c5ba94474e48abd99465"
     },
     {
       "path": "src/scenes.js",
@@ -108,12 +154,14 @@
     {
       "path": "tools/runtime-profile/inventory.json",
       "before": "8e3907d761e3be2ddb98e5d51ab7b315a3b0713f191c9cf25c9c4cc980e6a831",
-      "after": "d24de5a8edb811761908a425042773343325c2e7cd315789b871338c8a4495c7"
+      "after": "2f14b614449f4f6141a6c6066231424bdf01678a4bfdaeee54b85f9025f5c280"
     },
     {
       "path": "tools/runtime-profile/launch.cjs",
       "before": "0af9975a799566fcb29680ece7f35f57d7f7d79fc3547ef2388e8d4bc5f3483e",
-      "after": "31abecca2658ff3ae70695aefa82a9598f60d4df051b4213548bb7a0153555ba"
+      "after": "c0894c1d4a1abcbc2145dd26b5b62c1f99e604283f6d455328d0c1879786fd92"
     }
-  ]
+  ],
+  "portrait_followup": "03d66d51ce5aa60edefac0e9fd5b6d08a129d71f",
+  "portrait_test": "OH seed 1219 Marcus Dietrich: same asset c102_21b.webp at 34/82/104 and after reload; zero shared groups, no visual decode"
 }
