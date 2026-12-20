@@ -1,0 +1,149 @@
+--- a/src/career.js
++++ b/src/career.js
+@@ -86,11 +86,30 @@
+ const adAmt=(C,t,scope)=>Math.round(TIERS[t]*(C.k=="pres"?(scope&&scope!="nat"?UNT("pres",scope):totPop()*2.5*.3):UNT(C.k,C.st)));
+ const campSlot=C=>{if(G.cap<1){msg="Your schedule is full this quarter.";render();return false}G.cap--;if(pch()&&G.off>=0){C.abs++;}return true};
+ function adBuy(kind,t,scope){const C=inC();if(!C)return;const me=G.me,a=adAmt(C,t,scope);if(G.cash<a){msg=`That buy costs $${a}k; you have $${Math.round(G.cash)}k. Fundraise first.`;return render()}
++ const target=kind==="rec"?null:mainOpp(C);
++ if(kind!=="rec"&&!target){msg="There is no opponent to contrast yet. No money spent.";return render()}
+  G.cash-=a;const s=cs(C,me),u=buyAds(C,me,a,scope),th=theme(),mu=1+.25*HQ().com;
+  if(kind=="rec"){s.fav=cl(s.fav+4*u*th.cred*mu*(C.k=="pres"&&scope&&scope!="nat"?.3:1),-60,60);msg=`Ad buy ($${a}k) built around ${th.t}${th.kind=="delivered"?", which voters can check":th.kind=="tried"?", though you have little to show for it yet":"; with no record behind it, it barely registers"}.`}
+- else{const o=mainOpp(C);if(!o){msg="There is no opponent to contrast yet.";return render()}const r=hit(C,me,o,u*mu);msg=r.back?`The contrast ad ($${a}k) backfired: voters saw no real weakness in ${o.nm}.`:`Contrast ad ($${a}k) on ${o.nm}'s weakness: ${r.w[1]||"their record"}.`}
++ else{const o=target,r=hit(C,me,o,u*mu);msg=r.back?`The contrast ad ($${a}k) backfired: voters saw no real weakness in ${o.nm}.`:`Contrast ad ($${a}k) on ${o.nm}'s weakness: ${r.w[1]||"their record"}.`}
+  render()}
+ function fieldBuy(t){const C=inC();if(!C)return;const a=adAmt(C,t,"nat");if(G.cash<a){msg=`That costs $${a}k.`;return render()}G.cash-=a;buyField(C,G.me,a,HQ().fld?.4:0);msg=`Paid organizers and canvassers ($${a}k): your ground game grows, and fades if you stop.`;render()}
++// A field shift trades exposure for reliable organizing. No extra save fields.
++function trailForecast(s,b){
++ const org=G.me.oo?.org||0;
++ return {presence:Math.min(1,s.pr[b]+.2),ground:Math.min(100,s.gnd+6+Math.min(4,Math.floor(org/5)))}
++}
++function trailShift(b){
++ if(!["u","s","r"].includes(b))return;
++ const C=inC();if(!C)return;
++ const s=cs(C,G.me),next=trailForecast(s,b);
++ if(next.presence===s.pr[b]&&next.ground===s.gnd){msg="This area and the campaign organization are already at capacity.";return render()}
++ if(!campSlot(C))return;
++ const gain=next.ground-s.gnd;
++ s.pr[b]=next.presence;s.gnd=next.ground;
++ msg=`Canvassed ${BLN[b]}. Coverage reached ${Math.round(next.presence*100)}%. Ground game gained ${f1(gain)} points.`;
++ C.log.unshift({q:G.n.q,t:msg});
++ render()
++}
+ function appear(b){const C=inC();if(!C||!campSlot(C))return;const me=G.me,s=cs(C,me);s.pr[b]=cl(s.pr[b]+.4,0,1);s.nid=cl(s.nid+3,0,100);s.fav=cl(s.fav+1.5,-60,60);let t=`You spent a day with ${BLN[b]}.`;
+  if(rnd()<.09+(me.rsk-.5)*.1-(HQ().mgr?.05:0)){s.fav=cl(s.fav-6,-60,60);t+=" A stray remark was clipped and circulated; it will cost you.";C.log.unshift({q:G.n.q,t:"a gaffe on the trail hurts you"})}msg=t;render()}
+ // a town hall takes up one concern of the district; how it goes depends on what you actually did about it
+--- a/src/raceview.js
++++ b/src/raceview.js
+@@ -53,10 +53,10 @@
+  const {C,s}=d,out=[],cash=G.cash,cap=G.cap,add=(o)=>out.push(o),slotWhy=cap<1?"No schedule slot is left this quarter.":"";
+  add({k:"fund",grp:"Money",t:"Fundraise",d:"A slot of calls and dinners; raises campaign funds.",price:"1 slot",act:"fund()",off:cap<1,why:slotWhy});
+  for(const [k,t0,dsc] of [["rec","Record ads","Build favorability on your record; exposure fades each quarter."],["att","Contrast ads",`Hit ${d.opp?esc(d.opp.nm.split(" ").slice(-1)[0]):"your opponent"}’s weak point; it backfires if there is none.`],["fld","Field organization","Canvassers and phone banks; turnout."]]){
+-  const row=[0,1,2].map(t=>({lab:"$"+d.A(t)+"k",act:k==="fld"?`fieldBuy(${t})`:`adBuy('${k}',${t})`,off:cash<d.A(t),why:cash<d.A(t)?`You have $${Math.round(cash)}k in hand.`:""}));
+-  add({k,grp:"Money",t:t0,d:dsc,price:"money",tiers:row})}
+- if(s){const pr=s.pr||{u:0,s:0,r:0};
+-  add({k:"app",grp:"Time",t:"Appearances",d:"A day on the trail; builds recognition where you go.",price:"1 slot",tiers:["u","s","r"].map(b=>({lab:(b==="u"?"City":b==="s"?"Suburbs":"Rural")+" "+Math.round((pr[b]||0)*100)+"%",act:`appear('${b}')`,off:cap<1,why:slotWhy}))});
++  const blocked=k==="att"&&!d.opp;
++  const row=[0,1,2].map(t=>({lab:"$"+d.A(t)+"k",act:k==="fld"?`fieldBuy(${t})`:`adBuy('${k}',${t})`,off:blocked||cash<d.A(t),why:blocked?"No opponent to target.":cash<d.A(t)?`You have $${Math.round(cash)}k in hand.`:""}));
++  add({k,grp:"Money",t:t0,d:blocked?"No opponent to target.":dsc,price:"money",tiers:row})}
++ if(s){
+   add({k:"town",grp:"Time",t:"Town halls",d:"Listen to voters; standing, and what they care about.",price:"1 slot",act:"outreach()",off:cap<1,why:slotWhy});
+   add({k:"debate",grp:"Time",t:"Debate preparation",d:`${s.prep}/2 sessions done.`,price:"1 slot each",act:"prepDebate()",off:cap<1||s.prep>=2,why:s.prep>=2?"Your team says you are as ready as you can be.":slotWhy})}
+  return out}
+@@ -128,6 +128,7 @@
+  const ph=d.ph;
+  return`<header class="rk-bar-head"><div><small>${esc(rkRaceName(C))}${d.pr?" · "+PN(d.me.p)+" nomination":""}</small><h2>${d.pr?"Win the nomination":"Win the general election"}</h2></div><div class="rk-bar-left"><b>${ph.left}</b><small>quarter${ph.left===1?"":"s"} to ${ph.target}</small></div>${rkWallet()}</header>
+  ${rkTrack(d)}
++ ${rkTerrain(d)}
+  <div class="rk-board">
+   <section class="rk-pane rk-stand"><h3 class="rk-h">Where you stand</h3>${rkStandH(d)}${rkTrend(d,110)}<p class="m rk-why">${rkWhy(d)}</p>${rkGaps(d)}</section>
+   <section class="rk-pane rk-fieldp"><h3 class="rk-h">The field</h3>${rkField(d)}${C.prim&&C.prim[d.me.p]?`<h3 class="rk-h">${PN(d.me.p)} primary result</h3>${C.prim[d.me.p].rounds.map(r=>`<div class="rk-fine">${esc(r.n)}: ${r.res.map(x=>`${esc((who(x.id)||{nm:"?"}).nm)} ${f1(x.sh)}%`).join(" · ")}</div>`).join("")}`:""}${C.log.length?`<h3 class="rk-h">Campaign log</h3>${C.log.slice(0,5).map(l=>`<div class="rk-log"><small>${qlab(l.q)}</small> ${esc(l.t)}</div>`).join("")}`:""}</section>
+@@ -144,7 +145,7 @@
+  const ballot=sorted.map((c,ix)=>{const you=c===d.me,v=share(c),i=rkCandInfo(d,c);
+   return`<li class="rk-cand${you?" you":""}"><span class="rk-pos" aria-hidden="true">${ix+1}</span>${rkFace(c,44)}<span class="rk-cand-t"><button class="lnk" onclick="openPro(${c.id})"><b>${esc(c.nm)}</b></button><small>${c.aff==="I"||C.ind===c?"Independent":PN(c.p)}${you?" · you":d.C.seat===c?" · incumbent":""}</small><small>${esc(rkJob(c))}</small>${you?"":`<small class="rk-fine">${esc(i.st?i.st+". ":"")}${esc(i.wk)}.</small>`}</span><span class="rk-cand-n">${Number.isFinite(v)?`<b>${rkPct(v)}</b><span class="rk-bar"><i style="width:${cl(v/mx*100,0,100)}%"></i></span>`:`<small>—</small>`}</span></li>`}).join("");
+  const S=rkStand(d);
+- return`<div class="rk-ballot-wrap">
++ return`${rkTerrain(d)}<div class="rk-ballot-wrap">
+   <article class="rk-ballot" aria-label="Polling standings, drawn as a ballot-style sheet">
+    <header><small>Polling standings · ${esc(rkRaceName(C))}${d.pr?" · "+PN(d.me.p)+" primary":""}</small><h2>${esc(KN[C.k]||"Race")}</h2><p>${d.pr?"This is the party-primary standing, not a vote. The nomination is settled before the autumn, so this standing, not the general-election poll, is the one to move.":"These are polling standings, not a vote. Polls carry a margin of error and cannot see turnout or late deciders."}</p></header>
+    <ol class="rk-cands">${ballot||`<li class="rk-cand"><span class="rk-cand-t"><small>No named opponent yet; the field settles after the primary.</small></span></li>`}</ol>
+@@ -184,19 +185,46 @@
+  const R=rkStates(d),K=rkSelId(d,R);
+  const r=R[K],cash=G.cash,rec=adAmt(d.C,1,K),att=adAmt(d.C,0,K),near=Math.abs(r.mg)<5;
+  return`<div class="rk-sp" aria-live="polite"><div><small>Selected state</small><h4>${esc(sn(K))}</h4><p class="rk-fine">${r.ev} electoral votes</p></div><div><b class="rk-num sm">${f1(r.sh)}%</b><small class="rk-fine">${d.C.ind?"your decided-voter share":"your party’s two-party polling"}</small><small class="rk-fine">${r.win?"Ahead":"Behind"} by ${f1(Math.abs(r.mg))} points${near?" · within five points":""}</small></div><div class="rk-mv-b"><button class="s" onclick="adBuy('rec',1,'${K}')" ${cash<rec?`disabled title="You have $${Math.round(cash)}k in hand."`:""}>Record ads · $${rec}k</button><button class="s" onclick="adBuy('att',0,'${K}')" ${cash<att?`disabled title="You have $${Math.round(cash)}k in hand."`:""}>Contrast ads · $${att}k</button></div></div>`}
+-function rkTerrain(d){const s=d.s;if(!s)return"";
+- return`<div class="rk-terr">${RKT.map(([k,l])=>{const c=Math.round((s.pr&&s.pr[k]||0)*100);return`<div class="rk-terr-c"><small>${l}</small><b>${c}%</b><span class="rk-bar"><i style="width:${c}%"></i></span><small class="rk-fine">trail coverage</small><button class="s" onclick="appear('${k}')" ${G.cap<1?'disabled title="No schedule slot is left this quarter."':""}>Campaign here · 1 slot</button></div>`}).join("")}</div>`}
++// Cropped landscape strips distinguish the campaign stops without external assets.
++const rkSky={
++ u:"M0 36V23H9V13H20V30H26V8H34V4H37V8H44V26H50V16H61V31H68V10H76V1H78V10H87V21H96V14H104V30H110V19H120V36Z",
++ s:"M0 36V28L12 18L24 28V32H30V23L45 12L60 23V30H68V26L79 17L90 26V29H97V21L108 13L120 21V36Z",
++ r:"M0 36V26Q20 7 43 24L54 26V18L66 10L78 18V25H81V13Q85 6 89 13V23Q109 13 120 18V36Z"
++};
++const rkLight={
++ u:"M12 16h2m1 0h2M12 21h2M29 12h3m4 0h3M29 17h3M36 21h3M53 20h3M71 14h3m5 0h4M71 19h3M79 25h4M99 18h2M113 23h3",
++ s:"M9 29h2m3 0h2M35 25h4m11 0h4M77 27h4M101 24h3m6 0h3",
++ r:"M5 28q16 -6 31 0M16 31q10 -3 23 1M62 21h8M95 28q13 -5 22 -4"
++};
++function rkTerrain(d){
++ const s=d.s;if(!s)return "";
++ const full=G.cap<1;
++ return `<section class="trail-map" aria-label="Campaign trail">
++ <div class="trail-label"><strong>Campaign trail</strong><span>Ground game ${f1(s.gnd)} / 100 · ${G.cap} slots left</span></div>
++ <div class="trail-stops">${RKT.map(([k,l])=>{
++  const n=trailForecast(s,k),at=s.pr[k],pct=Math.round(at*100),max=n.ground===s.gnd&&at===n.presence;
++  return `<div class="trail-stop">
++   <div class="trail-label"><strong>${l}</strong><span>${pct}%</span></div>
++   <svg aria-hidden="true" viewBox="0 0 120 36" preserveAspectRatio="none"><path d="${rkSky[k]}"/><path d="${rkLight[k]}" fill="none" stroke="#ffdda1" stroke-width="2"/></svg>
++   <div class="trail-meter"><i style="width:${pct}%"></i></div>
++   <div class="trail-pair">
++   <button class="s" onclick="appear('${k}')" ${full?"disabled":""}>Visit <span>→ ${Math.round(Math.min(1,at+.4)*100)}%</span></button>
++   <button class="s" onclick="trailShift('${k}')" ${full||max?"disabled":""}>Canvass <span>→ ${Math.round(n.presence*100)}% · +${f1(n.ground-s.gnd)} ground</span></button>
++   </div></div>`
++ }).join("")}</div>
++ <p>${full?"Schedule full. ":""}Each stop costs one slot. Visits build recognition but risk a gaffe. Canvassing builds organization. Local coverage fades each quarter.</p></section>`
++}
+ function rkC(d){
+  const {C}=d;if(!d.inR)return rkOut(d);
+  const pst=d.primary?[d.me,...d.riv].sort((a,b)=>(d.pst[b.id]||0)-(d.pst[a.id]||0)):null;
+  const ladder=pst?`<ol class="rk-lad" aria-label="Primary standing">${pst.map((c,i)=>`<li class="${c===d.me?"you":""}"><span class="rk-rank">${i+1}</span>${rkFace(c,30)}<b>${esc(c.nm)}</b><span class="rk-bar"><i style="width:${cl(d.pst[c.id]||0,0,100)}%"></i></span><em>${rkPct(d.pst[c.id])}</em></li>`).join("")}</ol>`:"";
+  const opps=d.pr?"":`<div class="rk-duel">${[d.me,...d.riv].map(c=>`<div class="rk-duel-c ${c===d.me?"you":""}">${rkFace(c,56)}<b>${esc(c.nm)}</b><small>${c.aff==="I"||C.ind===c?"Independent":PN(c.p)}${c===d.me?" · you":""}</small><small class="rk-fine">${esc(rkCandInfo(d,c).wk)}</small></div>`).join("")}</div>`;
+- const mv=rkMoves(d).filter(m=>!["app"].includes(m.k));
++ const mv=rkMoves(d);
+  const map=d.pres?`<h3 class="rk-h">${d.primary?"General-election map if your party nominates you":"The electoral map"} <small>${d.C.ind?"your decided-voter share":"your party’s state polling"}${d.primary?" · a party projection":""}</small></h3>${rkTiles(d)}${rkStatePanel(d)}`:"";
+  return`<div class="rk-terrain">
+   <section class="rk-stage"><header><div><small>${esc(rkRaceName(C))}${d.pr?" · "+PN(d.me.p)+" nomination":""}</small><h2>${d.primary?"The nomination":d.pres?"The electoral map":"Where the votes are"}</h2></div>${rkStandH(d,1)}</header>
+    ${d.primary?ladder:d.pres?"":opps}${map}
+-   <h3 class="rk-h">${d.pres?"On the trail":"Trail coverage by area"}</h3>${rkTerrain(d)}
++   ${rkTerrain(d)}
+    <div class="rk-two">${rkTrend(d,100)}<p class="m">${rkWhy(d)}</p></div></section>
+   <aside class="rk-dispatch" id="campaign"><header><small>Dispatch · ${esc(qlab(G.n.q))}</small>${rkWallet()}</header>
+    ${rkTrack(d)}
+--- a/src/elections.css
++++ b/src/elections.css
+@@ -748,3 +748,27 @@
+ #petition.fd .fd-after{margin-top:auto;font-size:.94em}
+ #petition.fd .fd-foot{margin-top:12px}
+ #petition.fd .fd-plan{border-left:3px solid #69c9b3;padding:6px 10px;margin:0 0 12px;background:#1b3340;color:#edf4f3}
++
++/* Campaign trail, scoped to the three desktop race layouts. */
++.rkv .trail-map{margin:12px 0;padding:14px;border:1px solid #395565;border-radius:8px;color:#f1ebdd;background:linear-gradient(118deg,#172c3c,#101e2a);font:500 14px/1.4 var(--sans);overflow-wrap:anywhere}
++.rkv .trail-label{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 10px}
++.rkv .trail-label strong{font:600 18px var(--serif);color:#f6ecd9}
++.rkv .trail-label span{color:#eac78c;font-variant-numeric:tabular-nums}
++.rkv .trail-stops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin-top:10px}
++.rkv .trail-stop{container-type:inline-size;min-width:0;padding:10px 12px;border-radius:6px;background:#0e1c28;border:1px solid #324c5d;--area:#77cacf}
++.rkv .trail-stop:nth-child(2){--area:#e8b979}
++.rkv .trail-stop:nth-child(3){--area:#98d6a5}
++.rkv .trail-stop svg{display:block;width:100%;height:34px;fill:var(--area);opacity:.68;margin-top:5px}
++.rkv .trail-meter{height:5px;background:#344553}
++.rkv .trail-meter i{display:block;height:100%;background:var(--area)}
++.rkv .trail-pair{display:grid;grid-template-columns:2fr 3fr;gap:6px;margin-top:10px}
++.rkv .trail-pair button.s{font:600 14px/1.35 var(--sans);background:#20384a;color:#fff3d6;border:1px solid #486578;padding:6px;min-width:0;white-space:normal;overflow-wrap:anywhere}
++.rkv .trail-pair button.s span{display:block;color:var(--area);font-size:13px}
++.rkv .trail-pair button.s:enabled:is(:hover,:focus-visible){outline:2px solid var(--area)}
++.rkv .trail-pair button.s:disabled{opacity:.73;cursor:default}
++.rkv .trail-map p{color:#c2d3df;margin:9px 0 0;font:inherit}
++@container (max-width: 225px){
++ .rkv .trail-stop .trail-label{flex-direction:column;gap:1px}
++ .rkv .trail-pair{grid-template-columns:1fr}
++ .rkv .trail-pair button.s span{display:inline}
++}
