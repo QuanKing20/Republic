@@ -1,0 +1,83 @@
+✖ CH73 pins CH71 base, preserves CH71/CH70/CH67 pins and leaves production source untouched (108.899ms)
+✔ CH73 layer loads after CH70 and before CH61-R1/CH65-R1; 26 modes and all-off default are preserved (2.2235ms)
+✔ keyboard overlay is package-only and DOM-safe: roving seat focus, arrows, Home/End, original Enter/Space/click kept (1.7612ms)
+✔ general regression package gate: explicit exact-pin acquisition, genuine package build only on package-test shard (2.8254ms)
+✔ negative gate tests: missing/corrupt pin and missing/corrupt package fail closed; shallow clone exact fetch acquires the pin (1465.6858ms)
+✔ CH71 regression pins explicitly fetch missing exact pins fail-closed and package ZIP is mandatory (1.0113ms)
+✖ CH73 manifest and package receipts agree with the tree and ZIP (1.1461ms)
+✔ CH73 browser receipt: real Tab/arrow/Enter/Space/click evidence, 6/6 live action parity, full seating and 4 sizes (1.6234ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 6
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1659.4985
+
+✖ failing tests:
+
+test at tests\chamber-ch73.test.js:10:1
+✖ CH73 pins CH71 base, preserves CH71/CH70/CH67 pins and leaves production source untouched (108.899ms)
+  AssertionError [ERR_ASSERTION]: production source differs from the documented CH69/CH74 runtime delta
+  + actual - expected
+  
+    [
+      'src/alliance.js',
+      'src/art.js',
+  +   'src/campaign.js',
+      'src/courts.js',
+      'src/econ.js',
+      'src/economy.js',
+      'src/energy.js',
+      'src/exec.js',
+  
+      at TestContext.<anonymous> (C:\Users\dquan\AppData\Local\Temp\repro456\tests\chamber-ch73.test.js:22:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [
+      'src/alliance.js', 'src/art.js',
+      'src/campaign.js', 'src/courts.js',
+      'src/econ.js',     'src/economy.js',
+      'src/energy.js',   'src/exec.js',
+      'src/justice.js',  'src/lg-floor.css',
+      'src/office.js',   'src/policy.js',
+      'src/politics.js', 'src/sim.js',
+      'src/stories.js',  'src/story.js',
+      'src/util.js'
+    ],
+    expected: [
+      'src/alliance.js',  'src/art.js',
+      'src/courts.js',    'src/econ.js',
+      'src/economy.js',   'src/energy.js',
+      'src/exec.js',      'src/justice.js',
+      'src/lg-floor.css', 'src/office.js',
+      'src/policy.js',    'src/politics.js',
+      'src/sim.js',       'src/stories.js',
+      'src/story.js',     'src/util.js'
+    ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\chamber-ch73.test.js:114:1
+✖ CH73 manifest and package receipts agree with the tree and ZIP (1.1461ms)
+  Error: ENOENT: no such file or directory, open 'C:\Users\dquan\AppData\Local\Temp\repro456\dist\ChamberV849\CH73-MANIFEST.json'
+      at Object.readFileSync (node:fs:627:20)
+      at read (C:\Users\dquan\AppData\Local\Temp\repro456\tests\chamber-ch73.test.js:5:22)
+      at TestContext.<anonymous> (C:\Users\dquan\AppData\Local\Temp\repro456\tests\chamber-ch73.test.js:116:25)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: 'C:\\Users\\dquan\\AppData\\Local\\Temp\\repro456\\dist\\ChamberV849\\CH73-MANIFEST.json'
+  }

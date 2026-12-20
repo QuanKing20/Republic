@@ -1,0 +1,13 @@
+✔ unselected court follow-up remains eligible and scans do not mutate save or RNG (333.6163ms)
+✔ actual scheduler defers a ruling when the desk is full then selects it once room opens (224.7659ms)
+✔ state transition cost is assessed once, federal cost does not debit the state (232.1521ms)
+✔ active, expired and historical laws do not trigger a judicial story (108.2703ms)
+✔ pending and selected rulings survive actual save/reload and deterministic continuation (680.3439ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1659.4775

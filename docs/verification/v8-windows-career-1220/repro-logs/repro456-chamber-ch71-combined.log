@@ -1,0 +1,82 @@
+✖ CH71 pins base CH68 and CH70, keeps earlier pins, and does not modify production layer sources (79.4097ms)
+✔ isolated outputs: CH67 V846, CH70 standalone V846-CH70, CH68 V847, CH71 V848 (2.3719ms)
+✔ CH71 launcher has all 21 CH68 modes, four CH70 alternatives and the full-play provisional mode, default off (1.0595ms)
+✔ CH71 build layers CH70 after CH63/CH67 and before CH61-R1/CH65-R1, keeps CH68 corrections and verifies pinned files (0.5533ms)
+✔ CH71 pin preflight is fail-closed, bounded, hash-checks pinned blobs, and does not print credentials (1.4784ms)
+✔ save-integrity evidence is genuine, names the changed sim.js blob, and the run can reject failures (11.5298ms)
+✖ CH71 manifest and package receipts agree with the tree when present (1.8605ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 5
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 169.6807
+
+✖ failing tests:
+
+test at tests\chamber-ch71-combined.test.js:10:1
+✖ CH71 pins base CH68 and CH70, keeps earlier pins, and does not modify production layer sources (79.4097ms)
+  AssertionError [ERR_ASSERTION]: production source differs from the documented CH69/CH74 runtime delta
+  + actual - expected
+  
+    [
+      'src/alliance.js',
+      'src/art.js',
+  +   'src/campaign.js',
+      'src/courts.js',
+      'src/econ.js',
+      'src/economy.js',
+      'src/energy.js',
+      'src/exec.js',
+  
+      at TestContext.<anonymous> (C:\Users\dquan\AppData\Local\Temp\repro456\tests\chamber-ch71-combined.test.js:22:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [
+      'src/alliance.js', 'src/art.js',
+      'src/campaign.js', 'src/courts.js',
+      'src/econ.js',     'src/economy.js',
+      'src/energy.js',   'src/exec.js',
+      'src/justice.js',  'src/lg-floor.css',
+      'src/office.js',   'src/policy.js',
+      'src/politics.js', 'src/sim.js',
+      'src/stories.js',  'src/story.js',
+      'src/util.js'
+    ],
+    expected: [
+      'src/alliance.js',  'src/art.js',
+      'src/courts.js',    'src/econ.js',
+      'src/economy.js',   'src/energy.js',
+      'src/exec.js',      'src/justice.js',
+      'src/lg-floor.css', 'src/office.js',
+      'src/policy.js',    'src/politics.js',
+      'src/sim.js',       'src/stories.js',
+      'src/story.js',     'src/util.js'
+    ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\chamber-ch71-combined.test.js:97:1
+✖ CH71 manifest and package receipts agree with the tree when present (1.8605ms)
+  AssertionError [ERR_ASSERTION]: package ZIP missing: dist/Republic-CH71-Combined-CH70-1218.zip
+      at TestContext.<anonymous> (C:\Users\dquan\AppData\Local\Temp\repro456\tests\chamber-ch71-combined.test.js:114:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

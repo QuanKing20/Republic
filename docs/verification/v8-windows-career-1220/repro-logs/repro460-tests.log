@@ -1,0 +1,154 @@
+✔ CH65 pins corrected CH63-R1, CH59-R2, CH52, CH61-R1 and leaves production untouched (2.9922ms)
+✔ CH65 leaves production sources and assets untouched against the pinned base, except the recorded CH66 mechanics delta on the CH68 successor (102.8373ms)
+✔ CH65-R1 Elections selected-card overlay is package-only, scoped and fixes both dark-gradient and gold themes (3.3623ms)
+✔ CH65 manifest records pins, precedence, modes, launcher and CH65-R1 hashes (8.8719ms)
+✔ CH65 launcher is offline, keyboard accessible and exposes every mode without selecting a winner (3.1365ms)
+✔ CH65 verification receipts record all 15 tabs, sizes, variants, parity, axe, contrast, journeys and contracts (9.1245ms)
+✔ CH65 actual browser zoom receipt passes all rows (2.7561ms)
+✔ CH65 single-extraction package receipt is internal-only, SHA-verified and contains no nested ZIP (4.9579ms)
+✔ the overlay never writes state, draws randomness, creates people or touches storage (0.9622ms)
+✔ it is off unless a switch is set, the two screens are independent and the keys are free (39.2122ms)
+✔ Chamber designs move the production panels instead of rebuilding them (0.2502ms)
+✔ History reads only stored dated fields and escapes every dynamic string (0.1304ms)
+✔ every stylesheet rule is scoped to the new layouts (0.1959ms)
+✔ build layers after CH67, uses isolated output V846-CH70, refuses a missing base and leaves production and earlier overlays untouched (198.4474ms)
+✔ CH71 pins base CH68 and CH70, keeps earlier pins, and does not modify production layer sources (283.9408ms)
+✔ isolated outputs: CH67 V846, CH70 standalone V846-CH70, CH68 V847, CH71 V848 (2.7595ms)
+✔ CH71 launcher has all 21 CH68 modes, four CH70 alternatives and the full-play provisional mode, default off (0.9664ms)
+✔ CH71 build layers CH70 after CH63/CH67 and before CH61-R1/CH65-R1, keeps CH68 corrections and verifies pinned files (0.7272ms)
+✔ CH71 pin preflight is fail-closed, bounded, hash-checks pinned blobs, and does not print credentials (2.1979ms)
+✔ save-integrity evidence is genuine, names the changed sim.js blob, and the run can reject failures (4.4631ms)
+✖ CH71 manifest and package receipts agree with the tree when present (5.0328ms)
+✔ CH73 pins CH71 base, preserves CH71/CH70/CH67 pins and leaves production source untouched (369.1344ms)
+✔ CH73 layer loads after CH70 and before CH61-R1/CH65-R1; 26 modes and all-off default are preserved (2.6758ms)
+✔ keyboard overlay is package-only and DOM-safe: roving seat focus, arrows, Home/End, original Enter/Space/click kept (1.5229ms)
+✔ general regression package gate: explicit exact-pin acquisition, genuine package build only on package-test shard (4.213ms)
+✔ negative gate tests: missing/corrupt pin and missing/corrupt package fail closed; shallow clone exact fetch acquires the pin (1707.8555ms)
+✔ CH71 regression pins explicitly fetch missing exact pins fail-closed and package ZIP is mandatory (1.1532ms)
+✖ CH73 manifest and package receipts agree with the tree and ZIP (12.4067ms)
+✔ CH73 browser receipt: real Tab/arrow/Enter/Space/click evidence, 6/6 live action parity, full seating and 4 sizes (3.1925ms)
+✖ CH76 pins CH73 base, preserves CH73/CH71/CH70/CH67 files and imports the full 16-file CH69/CH74 runtime delta (163.8419ms)
+✔ CH76 layer preserves 26 modes, all-off default, CH73 keyboard overlay and package gate (3.8571ms)
+✔ CH76 package is independent, single-extraction and the gate builds the genuine corrected chain (11.5296ms)
+✔ CH76 gate fails closed on missing pin/package and fetches an earlier pin in a shallow clone (1475.3304ms)
+✖ CH76 manifest and package receipts agree with the tree, every changed runtime blob and the single ZIP (3.0811ms)
+✖ CH76 browser receipt: corrected runtime loaded, 26 modes, real keyboard/action parity, seating and four desktop sizes (1.5983ms)
+✔ unselected court follow-up remains eligible and scans do not mutate save or RNG (513.3037ms)
+✔ actual scheduler defers a ruling when the desk is full then selects it once room opens (268.8853ms)
+✔ state transition cost is assessed once, federal cost does not debit the state (280.4166ms)
+✔ active, expired and historical laws do not trigger a judicial story (156.3997ms)
+✔ pending and selected rulings survive actual save/reload and deterministic continuation (864.4424ms)
+✔ the runner exercises the defect, can fail, and measures the real page (1.0707ms)
+✔ the evidence was measured on this revision and rejected nothing (11.6317ms)
+✔ installing the player in an executive office stores that office's constituency and round-trips it (0.8084ms)
+✔ a stale district record is preserved by the load and reconciled by the next quarter (0.6655ms)
+✔ five save/load cycles in every office level keep the same stored game (0.6897ms)
+✔ a governorship saved mid-career replays identically from the save (0.6723ms)
+✔ an older save with no district still loads, gets one, and invents nobody (0.6051ms)
+✔ the real page loads the governor save unchanged and names the state as the constituency (0.5998ms)
+✔ in process: loading a governor's save changes no stored field, and the quarter reconciles it (377.2907ms)
+✔ the load path keeps a stored district; the derivation lives in the office change and the quarter (115.8364ms)
+ℹ tests 50
+ℹ suites 0
+ℹ pass 45
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2256.1608
+
+✖ failing tests:
+
+test at tests\chamber-ch71-combined.test.js:97:1
+✖ CH71 manifest and package receipts agree with the tree when present (5.0328ms)
+  AssertionError [ERR_ASSERTION]: package ZIP missing: dist/Republic-CH71-Combined-CH70-1218.zip
+      at TestContext.<anonymous> (C:\Users\dquan\AppData\Local\Temp\repro460\tests\chamber-ch71-combined.test.js:114:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\chamber-ch73.test.js:114:1
+✖ CH73 manifest and package receipts agree with the tree and ZIP (12.4067ms)
+  Error: ENOENT: no such file or directory, open 'C:\Users\dquan\AppData\Local\Temp\repro460\dist\ChamberV849\CH73-MANIFEST.json'
+      at Object.readFileSync (node:fs:627:20)
+      at read (C:\Users\dquan\AppData\Local\Temp\repro460\tests\chamber-ch73.test.js:5:22)
+      at TestContext.<anonymous> (C:\Users\dquan\AppData\Local\Temp\repro460\tests\chamber-ch73.test.js:116:25)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: 'C:\\Users\\dquan\\AppData\\Local\\Temp\\repro460\\dist\\ChamberV849\\CH73-MANIFEST.json'
+  }
+
+test at tests\chamber-ch76.test.js:43:1
+✖ CH76 pins CH73 base, preserves CH73/CH71/CH70/CH67 files and imports the full 16-file CH69/CH74 runtime delta (163.8419ms)
+  AssertionError [ERR_ASSERTION]: runtime blob differs from donor: src/stories.js
+  + actual - expected
+  
+  + '6d981b153dbfad67596620b105758e7a98884567143900da9f838faa4417ad6a'
+  - '394c2c94869be35cb7170cdd0706fd51bd8ed53af0b2784164a7ff292dc06e19'
+  
+      at TestContext.<anonymous> (C:\Users\dquan\AppData\Local\Temp\repro460\tests\chamber-ch76.test.js:54:56)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '6d981b153dbfad67596620b105758e7a98884567143900da9f838faa4417ad6a',
+    expected: '394c2c94869be35cb7170cdd0706fd51bd8ed53af0b2784164a7ff292dc06e19',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\chamber-ch76.test.js:126:1
+✖ CH76 manifest and package receipts agree with the tree, every changed runtime blob and the single ZIP (3.0811ms)
+  Error: ENOENT: no such file or directory, open 'C:\Users\dquan\AppData\Local\Temp\repro460\dist\ChamberV850\CH76-MANIFEST.json'
+      at Object.readFileSync (node:fs:627:20)
+      at read (C:\Users\dquan\AppData\Local\Temp\repro460\tests\chamber-ch76.test.js:5:22)
+      at TestContext.<anonymous> (C:\Users\dquan\AppData\Local\Temp\repro460\tests\chamber-ch76.test.js:128:25)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: 'C:\\Users\\dquan\\AppData\\Local\\Temp\\repro460\\dist\\ChamberV850\\CH76-MANIFEST.json'
+  }
+
+test at tests\chamber-ch76.test.js:160:1
+✖ CH76 browser receipt: corrected runtime loaded, 26 modes, real keyboard/action parity, seating and four desktop sizes (1.5983ms)
+  Error: ENOENT: no such file or directory, open 'C:\Users\dquan\AppData\Local\Temp\repro460\dist\ChamberV850\Game\index.html'
+      at Object.openSync (node:fs:785:18)
+      at Object.readFileSync (node:fs:631:35)
+      at lfSha (C:\Users\dquan\AppData\Local\Temp\repro460\tests\chamber-ch76.test.js:7:39)
+      at TestContext.<anonymous> (C:\Users\dquan\AppData\Local\Temp\repro460\tests\chamber-ch76.test.js:163:31)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: 'C:\\Users\\dquan\\AppData\\Local\\Temp\\repro460\\dist\\ChamberV850\\Game\\index.html'
+  }

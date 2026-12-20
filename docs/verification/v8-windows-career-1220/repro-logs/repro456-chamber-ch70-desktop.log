@@ -1,0 +1,65 @@
+✔ the overlay never writes state, draws randomness, creates people or touches storage (0.7792ms)
+✔ it is off unless a switch is set, the two screens are independent and the keys are free (8.8482ms)
+✔ Chamber designs move the production panels instead of rebuilding them (0.2585ms)
+✔ History reads only stored dated fields and escapes every dynamic string (0.1267ms)
+✔ every stylesheet rule is scoped to the new layouts (0.1954ms)
+✖ build layers after CH67, uses isolated output V846-CH70, refuses a missing base and leaves production and earlier overlays untouched (83.1211ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 155.6337
+
+✖ failing tests:
+
+test at tests\chamber-ch70-desktop.test.js:42:1
+✖ build layers after CH67, uses isolated output V846-CH70, refuses a missing base and leaves production and earlier overlays untouched (83.1211ms)
+  AssertionError [ERR_ASSERTION]: unexpected CH70-base change beyond the documented CH69/CH74 runtime delta
+  + actual - expected
+  
+    [
+      'src/alliance.js',
+      'src/art.js',
+  +   'src/campaign.js',
+      'src/courts.js',
+      'src/econ.js',
+      'src/economy.js',
+      'src/energy.js',
+      'src/exec.js',
+  
+      at TestContext.<anonymous> (C:\Users\dquan\AppData\Local\Temp\repro456\tests\chamber-ch70-desktop.test.js:50:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [
+      'src/alliance.js', 'src/art.js',
+      'src/campaign.js', 'src/courts.js',
+      'src/econ.js',     'src/economy.js',
+      'src/energy.js',   'src/exec.js',
+      'src/justice.js',  'src/lg-floor.css',
+      'src/office.js',   'src/policy.js',
+      'src/politics.js', 'src/sim.js',
+      'src/stories.js',  'src/story.js',
+      'src/util.js'
+    ],
+    expected: [
+      'src/alliance.js',  'src/art.js',
+      'src/courts.js',    'src/econ.js',
+      'src/economy.js',   'src/energy.js',
+      'src/exec.js',      'src/justice.js',
+      'src/lg-floor.css', 'src/office.js',
+      'src/policy.js',    'src/politics.js',
+      'src/sim.js',       'src/stories.js',
+      'src/story.js',     'src/util.js'
+    ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

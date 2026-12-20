@@ -1,0 +1,58 @@
+✖ CH76 pins CH73 base, preserves CH73/CH71/CH70/CH67 files and imports the full 16-file CH69/CH74 runtime delta (71.784ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 150.0089
+
+✖ failing tests:
+
+test at tests\chamber-ch76.test.js:43:1
+✖ CH76 pins CH73 base, preserves CH73/CH71/CH70/CH67 files and imports the full 16-file CH69/CH74 runtime delta (71.784ms)
+  AssertionError [ERR_ASSERTION]: production source delta is not exactly the CH69/CH74 runtime set
+  + actual - expected
+  
+    [
+      'src/alliance.js',
+      'src/art.js',
+  +   'src/campaign.js',
+      'src/courts.js',
+      'src/econ.js',
+      'src/economy.js',
+      'src/energy.js',
+      'src/exec.js',
+  
+      at TestContext.<anonymous> (C:\Users\dquan\AppData\Local\Temp\repro456\tests\chamber-ch76.test.js:53:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [
+      'src/alliance.js', 'src/art.js',
+      'src/campaign.js', 'src/courts.js',
+      'src/econ.js',     'src/economy.js',
+      'src/energy.js',   'src/exec.js',
+      'src/justice.js',  'src/lg-floor.css',
+      'src/office.js',   'src/policy.js',
+      'src/politics.js', 'src/sim.js',
+      'src/stories.js',  'src/story.js',
+      'src/util.js'
+    ],
+    expected: [
+      'src/alliance.js',  'src/art.js',
+      'src/courts.js',    'src/econ.js',
+      'src/economy.js',   'src/energy.js',
+      'src/exec.js',      'src/justice.js',
+      'src/lg-floor.css', 'src/office.js',
+      'src/policy.js',    'src/politics.js',
+      'src/sim.js',       'src/stories.js',
+      'src/story.js',     'src/util.js'
+    ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

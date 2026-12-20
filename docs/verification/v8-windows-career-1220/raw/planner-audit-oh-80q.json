@@ -1,0 +1,445 @@
+{
+  "events": [
+    {
+      "i": 0,
+      "q": 1,
+      "key": "[-1,null,null,null,null,null]",
+      "off": -1,
+      "run": "none",
+      "camp": null,
+      "me": {
+        "nm": "QA Player",
+        "p": "D",
+        "held": false,
+        "yrs": 0
+      }
+    },
+    {
+      "i": 4,
+      "q": 5,
+      "key": "[-1,\"seat\",2028,null,null,null]",
+      "off": -1,
+      "run": "seat",
+      "camp": {
+        "k": "seat",
+        "ph": "gen",
+        "dead": false,
+        "yr": 2028
+      },
+      "me": {
+        "nm": "QA Player",
+        "p": "D",
+        "held": false,
+        "yrs": 0
+      }
+    },
+    {
+      "i": 6,
+      "q": 7,
+      "key": "[0,\"seat\",2030,2028,\"seat\",\"QA Player\"]",
+      "off": 0,
+      "run": "seat",
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "dead": false,
+        "yr": 2030
+      },
+      "en": {
+        "yr": 2028,
+        "k": "seat",
+        "pl": true,
+        "w": "QA Player",
+        "seen": 1
+      },
+      "me": {
+        "nm": "QA Player",
+        "p": "D",
+        "held": true,
+        "yrs": 0
+      }
+    },
+    {
+      "i": 14,
+      "q": 15,
+      "key": "[-1,null,null,2030,\"seat\",\"Marcus Larsen\"]",
+      "off": -1,
+      "run": "none",
+      "camp": null,
+      "en": {
+        "yr": 2030,
+        "k": "seat",
+        "pl": true,
+        "w": "Marcus Larsen",
+        "seen": 1
+      },
+      "me": {
+        "nm": "QA Player",
+        "p": "D",
+        "held": true,
+        "yrs": 2
+      }
+    },
+    {
+      "i": 18,
+      "q": 19,
+      "key": "[-1,\"seat\",2032,2030,\"seat\",\"Marcus Larsen\"]",
+      "off": -1,
+      "run": "seat",
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "dead": false,
+        "yr": 2032
+      },
+      "en": {
+        "yr": 2030,
+        "k": "seat",
+        "pl": true,
+        "w": "Marcus Larsen",
+        "seen": 1
+      },
+      "me": {
+        "nm": "QA Player",
+        "p": "D",
+        "held": true,
+        "yrs": 2
+      }
+    },
+    {
+      "i": 22,
+      "q": 23,
+      "key": "[0,\"seat\",2034,2032,\"seat\",\"QA Player\"]",
+      "off": 0,
+      "run": "seat",
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "dead": false,
+        "yr": 2034
+      },
+      "en": {
+        "yr": 2032,
+        "k": "seat",
+        "pl": true,
+        "w": "QA Player",
+        "seen": 1
+      },
+      "me": {
+        "nm": "QA Player",
+        "p": "D",
+        "held": true,
+        "yrs": 2
+      }
+    },
+    {
+      "i": 30,
+      "q": 31,
+      "key": "[0,\"seat\",2036,2034,\"seat\",\"QA Player\"]",
+      "off": 0,
+      "run": "seat",
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "dead": false,
+        "yr": 2036
+      },
+      "en": {
+        "yr": 2034,
+        "k": "seat",
+        "pl": true,
+        "w": "QA Player",
+        "seen": 1
+      },
+      "me": {
+        "nm": "QA Player",
+        "p": "D",
+        "held": true,
+        "yrs": 4
+      }
+    },
+    {
+      "i": 38,
+      "q": 39,
+      "key": "[0,\"seat\",2038,2036,\"seat\",\"QA Player\"]",
+      "off": 0,
+      "run": "seat",
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "dead": false,
+        "yr": 2038
+      },
+      "en": {
+        "yr": 2036,
+        "k": "seat",
+        "pl": true,
+        "w": "QA Player",
+        "seen": 1
+      },
+      "me": {
+        "nm": "QA Player",
+        "p": "D",
+        "held": true,
+        "yrs": 6
+      }
+    },
+    {
+      "i": 46,
+      "q": 47,
+      "key": "[0,\"seat\",2040,2038,\"seat\",\"QA Player\"]",
+      "off": 0,
+      "run": "seat",
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "dead": false,
+        "yr": 2040
+      },
+      "en": {
+        "yr": 2038,
+        "k": "seat",
+        "pl": true,
+        "w": "QA Player",
+        "seen": 1
+      },
+      "me": {
+        "nm": "QA Player",
+        "p": "D",
+        "held": true,
+        "yrs": 8
+      }
+    },
+    {
+      "i": 54,
+      "q": 55,
+      "key": "[0,\"seat\",2042,2040,\"seat\",\"QA Player\"]",
+      "off": 0,
+      "run": "seat",
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "dead": false,
+        "yr": 2042
+      },
+      "en": {
+        "yr": 2040,
+        "k": "seat",
+        "pl": true,
+        "w": "QA Player",
+        "seen": 1
+      },
+      "me": {
+        "nm": "QA Player",
+        "p": "D",
+        "held": true,
+        "yrs": 10
+      }
+    },
+    {
+      "i": 56,
+      "q": 57,
+      "key": "[0,\"ush\",2042,2040,\"seat\",\"QA Player\"]",
+      "off": 0,
+      "run": "ush",
+      "camp": {
+        "k": "ush",
+        "ph": "prim",
+        "dead": false,
+        "yr": 2042
+      },
+      "en": {
+        "yr": 2040,
+        "k": "seat",
+        "pl": true,
+        "w": "QA Player",
+        "seen": 1
+      },
+      "me": {
+        "nm": "QA Player",
+        "p": "D",
+        "held": true,
+        "yrs": 10.5
+      }
+    },
+    {
+      "i": 62,
+      "q": 63,
+      "key": "[4,\"seat\",2044,2042,\"ush\",\"QA Player\"]",
+      "off": 4,
+      "run": "seat",
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "dead": false,
+        "yr": 2044
+      },
+      "en": {
+        "yr": 2042,
+        "k": "ush",
+        "pl": true,
+        "w": "QA Player",
+        "seen": 1
+      },
+      "me": {
+        "nm": "QA Player",
+        "p": "D",
+        "held": true,
+        "yrs": 12
+      }
+    },
+    {
+      "i": 70,
+      "q": 71,
+      "key": "[4,\"seat\",2046,2044,\"seat\",\"QA Player\"]",
+      "off": 4,
+      "run": "seat",
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "dead": false,
+        "yr": 2046
+      },
+      "en": {
+        "yr": 2044,
+        "k": "seat",
+        "pl": true,
+        "w": "QA Player",
+        "seen": 1
+      },
+      "me": {
+        "nm": "QA Player",
+        "p": "D",
+        "held": true,
+        "yrs": 14
+      }
+    },
+    {
+      "i": 78,
+      "q": 79,
+      "key": "[4,\"seat\",2048,2046,\"seat\",\"QA Player\"]",
+      "off": 4,
+      "run": "seat",
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "dead": false,
+        "yr": 2048
+      },
+      "en": {
+        "yr": 2046,
+        "k": "seat",
+        "pl": true,
+        "w": "QA Player",
+        "seen": 1
+      },
+      "me": {
+        "nm": "QA Player",
+        "p": "D",
+        "held": true,
+        "yrs": 16
+      }
+    }
+  ],
+  "final": [
+    {
+      "q": 1,
+      "off": -1,
+      "name": "Citizen"
+    },
+    {
+      "q": 7,
+      "off": 0,
+      "name": "State House"
+    },
+    {
+      "q": 15,
+      "off": -1,
+      "name": "Citizen"
+    },
+    {
+      "q": 23,
+      "off": 0,
+      "name": "State House"
+    },
+    {
+      "q": 63,
+      "off": 4,
+      "name": "U.S. House"
+    }
+  ],
+  "elections": [
+    {
+      "yr": 2028,
+      "office": "seat",
+      "title": "2028 State legislative seat election",
+      "won": true,
+      "q": 7
+    },
+    {
+      "yr": 2030,
+      "office": "seat",
+      "title": "2030 State legislative seat election",
+      "won": false,
+      "q": 15
+    },
+    {
+      "yr": 2032,
+      "office": "seat",
+      "title": "2032 State legislative seat election",
+      "won": true,
+      "q": 23
+    },
+    {
+      "yr": 2034,
+      "office": "seat",
+      "title": "2034 State legislative seat election",
+      "won": true,
+      "q": 31
+    },
+    {
+      "yr": 2036,
+      "office": "seat",
+      "title": "2036 State legislative seat election",
+      "won": true,
+      "q": 39
+    },
+    {
+      "yr": 2038,
+      "office": "seat",
+      "title": "2038 State legislative seat election",
+      "won": true,
+      "q": 47
+    },
+    {
+      "yr": 2040,
+      "office": "seat",
+      "title": "2040 State legislative seat election",
+      "won": true,
+      "q": 55
+    },
+    {
+      "yr": 2042,
+      "office": "ush",
+      "title": "2042 U.S. House election",
+      "won": true,
+      "q": 63
+    },
+    {
+      "yr": 2044,
+      "office": "seat",
+      "title": "2044 State legislative seat election",
+      "won": true,
+      "q": 71
+    },
+    {
+      "yr": 2046,
+      "office": "seat",
+      "title": "2046 State legislative seat election",
+      "won": true,
+      "q": 79
+    }
+  ],
+  "findings": 0,
+  "errors": []
+}

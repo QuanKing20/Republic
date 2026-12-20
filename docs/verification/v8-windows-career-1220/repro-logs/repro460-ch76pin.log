@@ -1,0 +1,32 @@
+✖ CH76 pins CH73 base, preserves CH73/CH71/CH70/CH67 files and imports the full 16-file CH69/CH74 runtime delta (69.9497ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 135.254
+
+✖ failing tests:
+
+test at tests\chamber-ch76.test.js:43:1
+✖ CH76 pins CH73 base, preserves CH73/CH71/CH70/CH67 files and imports the full 16-file CH69/CH74 runtime delta (69.9497ms)
+  AssertionError [ERR_ASSERTION]: runtime blob differs from donor: src/stories.js
+  + actual - expected
+  
+  + '6d981b153dbfad67596620b105758e7a98884567143900da9f838faa4417ad6a'
+  - '394c2c94869be35cb7170cdd0706fd51bd8ed53af0b2784164a7ff292dc06e19'
+  
+      at TestContext.<anonymous> (C:\Users\dquan\AppData\Local\Temp\repro460\tests\chamber-ch76.test.js:54:56)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '6d981b153dbfad67596620b105758e7a98884567143900da9f838faa4417ad6a',
+    expected: '394c2c94869be35cb7170cdd0706fd51bd8ed53af0b2784164a7ff292dc06e19',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
