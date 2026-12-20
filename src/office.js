@@ -148,7 +148,8 @@ function closeDeal(d,ok,why){if(d.st!="open")return;d.st=ok?"kept":"broken";d.en
    const rum=promiseAudience(d,m);rum.forEach(({x,w})=>remember(x,"slight",w,`heard that you broke your word to ${m?m.nm:"a constituency"}`,d.bill));
    if(d.grp)G.grp[d.grp].rel=cl(G.grp[d.grp].rel-12,-100,100);digest(`You broke a commitment: ${d.t}.${rum.length?` Word reached ${rum.length} politically connected colleague${rum.length===1?"":"s"}.`:" No connected colleague has reacted yet."}`)}}
  else if(m){if(ok){m.kept=(m.kept||0)+1}else{m.wb=(m.wb||0)+1;remember(m,"betray",-8,`broke their promise on your ${d.t}`,d.bill);digest(`${m.nm} broke their commitment to vote for your bill.`)}}}
-function brokeBy(m,b){const d=G.dl.find(x=>x.st=="open"&&x.by=="them"&&x.mid==m.id&&x.bill==b.id);if(d)closeDeal(d,false);else remember(m,"betray",-8,`broke their promise on your ${b.t}`,b.id)}
+// relUpdate settles the ledger before checking commitments. Do not charge the same breach twice.
+function brokeBy(m,b){const ds=G.dl.filter(x=>x.by=="them"&&x.mid==m.id&&x.bill==b.id),d=ds.find(x=>x.st=="open");if(d)closeDeal(d,false);else if(!ds.some(x=>x.st=="broken"&&x.end==G.n.q))remember(m,"betray",-8,`broke their promise on your ${b.t}`,b.id)}
 function settle(M,b,yes){const me=M.some(m=>m.P);
  for(const d of G.dl.filter(x=>x.st=="open"&&x.bill==b.id)){
   if(d.by=="them"){const m=who(d.mid);if(m&&M.includes(m)&&m.v!==3)closeDeal(d,yes.has(m.id))}
