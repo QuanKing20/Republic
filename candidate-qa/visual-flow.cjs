@@ -1,0 +1,24 @@
+"use strict";
+const path=require("node:path"),assert=require("node:assert/strict"),{chromium}=require("playwright");
+const root=path.resolve(process.argv[2]||"desktop-preview");
+const server=require(path.join(root,"tools/runtime-profile/launch.cjs")).start(root,{desktop:true,testPort:47997});
+const tabs=["Office","Stories","People","Elections","Legislature","Draft","Laws","Executive","Courts","Justice","State","Economy","Energy","News","History"];
+(async()=>{await server.listen();const b=await chromium.launch({headless:true,args:["--no-sandbox"]});
+try{const p=await b.newPage({viewport:{width:1440,height:900}}),review=await b.newPage(),errors=[];
+p.on("pageerror",e=>errors.push(String(e)));
+await p.goto(server.url);await p.waitForFunction(()=>typeof newGame==="function"&&(typeof SB==="undefined"||!SB.enabled||(SB.ready&&!SB.pending&&!SB.busy)));
+await p.evaluate(()=>{newGame({st:"OH",pt:"D",sd:45123,ix:-40,se:"comp",nm:"Republic visual QA",start:"office",pri:["edu","hlt"]});G.intro=0;MN.on=0;tab="Office";render()});
+const go=async(name)=>{await p.locator("nav button.nv").nth(tabs.indexOf(name)).click();await p.locator('main.view[data-screen="'+name+'"]').waitFor()};
+const capture=async(name)=>{await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.querySelectorAll("main img")].filter(i=>i.getBoundingClientRect().top<innerHeight).map(async i=>{i.loading="eager";try{await i.decode()}catch{}}))});const shot=await p.screenshot({type:"jpeg",quality:80});const scaled=await review.evaluate(async data=>{const im=new Image();im.src="data:image/jpeg;base64,"+data;await im.decode();const cv=document.createElement("canvas");cv.width=960;cv.height=600;cv.getContext("2d").drawImage(im,0,0,960,600);return cv.toDataURL("image/jpeg",0.78).split(",")[1]},shot.toString("base64"));const pieces=scaled.match(/.{1,5000}/g);for(let k=0;k<pieces.length;k++)console.log("VISUAL "+name+" "+k+"/"+pieces.length+" "+pieces[k]);};
+await p.getByRole("button",{name:/Advance a quarter/}).click();await p.waitForFunction(()=>G.n.q===1);
+await p.evaluate(()=>{stSet("sc",125,true);stSet("ts",120,true)});await go("People");await p.waitForSelector(".r80-row");
+const sizes=await p.evaluate(()=>({panel:document.querySelector(".r80-main").clientWidth,grid:getComputedStyle(document.querySelector(".r80-grid")).gridTemplateAreas,rows:document.querySelectorAll(".r80-row").length}));console.log("ROSTER",JSON.stringify(sizes));assert.ok(sizes.panel>=520);await capture("People");
+await p.locator(".r80-row").first().click();await p.waitForSelector(".r80-doss .drawer");assert.ok(await p.locator(".r80-row").first().getAttribute("aria-pressed")==="true");await capture("Dossier");
+await p.evaluate(()=>{stSet("sc",100,true);stSet("ts",100,true)});await go("Draft");
+await p.locator("#ttl").fill("Desktop QA Education Act");await p.locator("#tx").fill("Spend $100 million on education.");const before=await p.evaluate(()=>({bid:G.bid,fl:G.fl||0}));
+await p.getByRole("button",{name:"Analyze bill",exact:true}).click();assert.ok(await p.getByText("The analysis below matches this draft.").isVisible());assert.equal(await p.evaluate(()=>G.bid),before.bid);
+await p.getByRole("button",{name:"Save draft",exact:true}).click();assert.ok(await p.evaluate(()=>G.drafts.some(d=>d.t==="Desktop QA Education Act")));
+await p.getByRole("button",{name:"Review for introduction",exact:true}).click();await p.getByRole("button",{name:"File this bill",exact:true}).click();assert.ok(await p.evaluate(()=>G.bid>0&&G.fl===1));await go("Legislature");await p.getByText("Desktop QA Education Act",{exact:false}).first().waitFor();await capture("Legislature");
+assert.deepEqual(errors,[]);console.log("FLOW PASS: quarter advance; portrait dossier selection; analyze without consuming bill ID; save draft; review and file; bill present in chamber");
+}finally{await b.close();await new Promise(r=>server.server.close(r))}
+})().catch(e=>{console.error(e);process.exitCode=1});
