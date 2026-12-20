@@ -1,0 +1,207 @@
+{
+  "schema": 1,
+  "new": [
+    {
+      "i": "studio0001",
+      "g": 0,
+      "sk": [
+        6,
+        7
+      ],
+      "hc": 0,
+      "fh": 0,
+      "gl": 0,
+      "b": [
+        0,
+        1,
+        2
+      ],
+      "n": 3
+    },
+    {
+      "i": "studio0002",
+      "g": 2,
+      "sk": [
+        0,
+        1
+      ],
+      "hc": 2,
+      "fh": 1,
+      "gl": 0,
+      "b": [
+        0,
+        1,
+        2
+      ],
+      "n": 3
+    }
+  ],
+  "files": [
+    {
+      "name": "c102_01a.webp",
+      "sha256": "03c3b712565e6e30ac03a94f0fda7f951af3ea55c97d74b1c9e591186b8c0ea5",
+      "original": "b10804ad38a69455921ff8de2b7c2007a6d71b8e8ddd4a8b4d419f5bcfe1a3de",
+      "review": "pass",
+      "review_scope": "assistant visual comparison of full age strip and original at thumbnail, native generated source; independent review pending",
+      "dimensions": [
+        640,
+        853
+      ]
+    },
+    {
+      "name": "c102_01b.webp",
+      "sha256": "7cf90cdd50bdc703f4acde6b88528475d1109891852d9995a03b28af737a6627",
+      "original": "856909551b33e4270a2e5b23da263102c23da496f5d3494002f7d0b134a86734",
+      "review": "pass",
+      "review_scope": "assistant visual comparison of full age strip and original at thumbnail, native generated source; independent review pending",
+      "dimensions": [
+        640,
+        853
+      ]
+    },
+    {
+      "name": "c102_01c.webp",
+      "sha256": "94b44f37e907137db830e5a3cd7dd7c660288bafc3620da8cd4a5f8f6e4c7cd2",
+      "original": "58061fe9881b769305f2d638a46e9b36c30af621bf72f4fee25349aeb41fca9a",
+      "review": "pass",
+      "review_scope": "assistant visual comparison of full age strip and original at thumbnail, native generated source; independent review pending",
+      "dimensions": [
+        640,
+        853
+      ]
+    },
+    {
+      "name": "c102_02a.webp",
+      "sha256": "1bc41e4e95130c73b3c0afe6677407c7db6565525e1ec4a6c9a9399395630510",
+      "original": "ee7003c7206f0695e8601ea64d937073ef1054cdac1d714a62129157b5b44a89",
+      "review": "pass",
+      "review_scope": "assistant visual comparison of full age strip and original at thumbnail, native generated source; independent review pending",
+      "dimensions": [
+        640,
+        853
+      ]
+    },
+    {
+      "name": "c102_02b.webp",
+      "sha256": "89e6dc12b192cebfae94c33ea4fc559d0ac10f83f5307c98c9616ba0b9d4c657",
+      "original": "74d3f8dee278580521add730bdf1e055efb79ca5403b71c8d275ebdd79887556",
+      "review": "pass",
+      "review_scope": "assistant visual comparison of full age strip and original at thumbnail, native generated source; independent review pending",
+      "dimensions": [
+        640,
+        853
+      ]
+    },
+    {
+      "name": "c102_02c.webp",
+      "sha256": "008b9ce2db2966637e73a569434114bb4317c1b1ee1a1858ee284b6e2ef7efb2",
+      "original": "74e3c86b9f20e715ae32044a123caf2ae3cc4c4b0748dfab157e9789d0f53833",
+      "review": "pass",
+      "review_scope": "assistant visual comparison of full age strip and original at thumbnail, native generated source; independent review pending",
+      "dimensions": [
+        640,
+        853
+      ]
+    },
+    {
+      "name": "studio0001a.webp",
+      "sha256": "70ae4ade591d423bcbf54eb7f427d2902358a4eca70895a0170383d39fbaa93b",
+      "original": null,
+      "review": "pass",
+      "review_scope": "assistant visual comparison of full age strip and original at thumbnail, native generated source; independent review pending",
+      "dimensions": [
+        640,
+        800
+      ]
+    },
+    {
+      "name": "studio0001b.webp",
+      "sha256": "e387c7726281c44bd684a62bcc49d1e77f93aaafd020e370265c27d9183d6874",
+      "original": null,
+      "review": "pass",
+      "review_scope": "assistant visual comparison of full age strip and original at thumbnail, native generated source; independent review pending",
+      "dimensions": [
+        640,
+        800
+      ]
+    },
+    {
+      "name": "studio0001c.webp",
+      "sha256": "3db63e53203b9889bca44aec212dd48a6d9cdbad03b03d0f9fdcb300ffba6ad0",
+      "original": null,
+      "review": "pass",
+      "review_scope": "assistant visual comparison of full age strip and original at thumbnail, native generated source; independent review pending",
+      "dimensions": [
+        640,
+        800
+      ]
+    },
+    {
+      "name": "studio0002a.webp",
+      "sha256": "78000a09848bdf8c0008f0037ca171e5f38b5b738d09f3bee3570997427d0796",
+      "original": null,
+      "review": "pass",
+      "review_scope": "assistant visual age continuity and composition; independent review pending",
+      "dimensions": [
+        640,
+        800
+      ]
+    },
+    {
+      "name": "studio0002b.webp",
+      "sha256": "cb6ad69c2c9d7594bd7e4a7c38004ad24ed0207fb8de7fe92ed9ceaae33f7bf0",
+      "original": null,
+      "review": "pass",
+      "review_scope": "assistant visual age continuity and composition; independent review pending",
+      "dimensions": [
+        640,
+        800
+      ]
+    },
+    {
+      "name": "studio0002c.webp",
+      "sha256": "bf122a8e6e99e3450e75dd65898bbaf05a8944e8445321f149e85aae7a0bb635",
+      "original": null,
+      "review": "pass",
+      "review_scope": "assistant visual age continuity and composition; independent review pending",
+      "dimensions": [
+        640,
+        800
+      ]
+    },
+    {
+      "name": "c102_03a.webp",
+      "sha256": "e8e5f0291a0b2ea90ac407cbfc3468db1c5ee8560329a29e8f411755e8693539",
+      "original": "df3fca419bbfcd605a8a5f4a5ce82d25e81724254f0a620b1d553ad39c3e72ed",
+      "review": "pass",
+      "review_scope": "assistant reviewed full three-stage strip and original comparison; independent review pending",
+      "dimensions": [
+        640,
+        853
+      ]
+    },
+    {
+      "name": "c102_03b.webp",
+      "sha256": "08a6154a819dde0fc47680bb2681adfbaf238cbef3baa59f9b328e635cb2ba14",
+      "original": "68df857c4abf21698072eb394834b46b7be573017adb4a05d1ec2ecba52bf70c",
+      "review": "pass",
+      "review_scope": "assistant reviewed full three-stage strip and original comparison; independent review pending",
+      "dimensions": [
+        640,
+        853
+      ]
+    },
+    {
+      "name": "c102_03c.webp",
+      "sha256": "d2e70ee72a8ba21b4e4b658e4e7eae2e9353c2597ab0f7bf7c13cd675ccade0d",
+      "original": "c1c1421731764e06ea7d4de94061d8ad29be99179edde596c33f94b248bdee70",
+      "review": "pass",
+      "review_scope": "assistant reviewed full three-stage strip and original comparison; independent review pending",
+      "dimensions": [
+        640,
+        853
+      ]
+    }
+  ],
+  "source": "generated fictional original art, first studio restoration batch"
+}
