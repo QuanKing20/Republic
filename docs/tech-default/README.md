@@ -25,3 +25,6 @@ node tools/qa/tech-default/default-smoke.cjs release docs/tech-next/natural-walk
 node --test tests/tech-default-source.test.js
 ```
 The captured receipt timestamps and measured times are observations, not guaranteed repeatable speed. Gate prohibits forced defaults when evidence regresses. Remaining: independent actual Windows repository build, new full hosted tests, repeated long-career/profile performance, real storage durability/quota, authenticated developer CLI pilot. No cost.
+
+## Independent Windows repository qualification (December 19, 2026)
+Actual repository source on Windows Node 26.14.0 / Chrome 159.0.8154.110 matched 96/96 desktop renderer pairs (two careers × 1280/1440/1920 × 16 tabs, exact PNG/DOM/focus/scroll/state), keyboard/scroll/interactions, persistent legacy `file://` export/import, hosted `?storage=idb` default worker and `saveworker=0` rollback, two-tab/orphan/queue/worker-failure/quota/migration cases, and exact 20-quarter power modes (0 diffs, default `off`). One confirmed defect was fixed: retained `?tfui=1` shell kept the previous tab's scroll position; it now resets on tab change with a regression test, 9/9 focused tests pass. Details, hashes and limitations: [WINDOWS.md](WINDOWS.md), raw evidence: `windows.json` and `windows-shots/`. No global IDB, no arithmetic default, no production merge.
