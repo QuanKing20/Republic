@@ -1,0 +1,113 @@
+"use strict";
+// Local art: icons, generated portraits, charts, chamber hemicycle and the US map. No external assets or network.
+const ICO={
+ office:'<rect x="3" y="8" width="18" height="12" rx="1.5"/><path d="M9 8V5.5h6V8M3 13h18M11 13v2h2v-2"/>',
+ chamber:'<path d="M3 20h18M5 20v-8M9 20v-8M15 20v-8M19 20v-8M4 12h16M7 12a5 5 0 0 1 10 0M12 7V3.5M12 3.5h3"/>',
+ people:'<circle cx="9" cy="8.5" r="3.2"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6M16 5.6a3 3 0 0 1 0 5.8M18.5 14.4c1.6.8 2.5 2.600 2.500 5.600"/>',
+ draft:'<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6M9 8.500h2"/>',
+ map:'<path d="M3 6.500l6-2.500 6 2.500 6-2.500v13.500l-6 2.500-6-2.500-6 2.500zM9 4v13.500M15 6.500V20"/>',
+ laws:'<path d="M12 3v17M7 20h10M5 7h14M7.500 7L4.500 14a3.500 3.500 0 0 0 6 0zM16.500 7l-3 7a3.500 3.500 0 0 0 6 0z"/>',
+ ballot:'<path d="M4 11h16v9H4zM8 11V4h8v7M9.500 15.500l2 2 3.500-3.500"/>',
+ news:'<path d="M5 4h12v16H7a2 2 0 0 1-2-2zM17 8h3v10a2 2 0 0 1-2 2M8 8h6M8 12h6M8 16h4"/>',
+ bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15zM10 20a2 2 0 0 0 4 0"/>',
+ help:'<circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.400-1 .9-1 1.700M12 17v.1"/>',
+ star:'<path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.800L12 16.800 6.800 19.600l1-5.800L3.500 9.700l5.900-.8z"/>',
+ coin:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7v10M9.500 9.500c0-1 1-1.700 2.500-1.700s2.500.7 2.500 1.700-1 1.500-2.500 1.700-2.500.7-2.500 1.800 1 1.700 2.500 1.700 2.500-.7 2.500-1.700"/>',
+ clock:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/>',
+ mail:'<rect x="3" y="5.500" width="18" height="13" rx="1.500"/><path d="M3.500 7l8.500 6 8.500-6"/>',
+ quill:'<path d="M20 4c-8 0-13 5-14 14l-2 2M20 4c0 6-4 10-11 10M9 14h5"/>',
+ flag:'<path d="M5 21V4M5 5h12l-2.500 3.500L17 12H5"/>',
+ bolt:'<path d="M13 2L5 14h6l-1 8 8-12h-6z"/>',
+ gavel:'<path d="M14 5l5 5M11.500 7.500l5 5M5 19l7-7M3.500 20.500h8M10 4l5 5-3 3-5-5z"/>',
+ save:'<path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/>',
+ chart:'<path d="M4 4v16h16M8 15l3.500-4 3 2.500L20 7"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21M9 21h6"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2.800v3M12 18.200v3M2.800 12h3M18.200 12h3M5.500 5.500l2.100 2.100M16.400 16.400l2.100 2.100M5.500 18.500l2.100-2.100M16.400 7.600l2.100-2.100"/><circle cx="12" cy="12" r="6.800"/>',
+ home:'<path d="M3.500 11.500L12 4l8.500 7.500M6 10v10h12V10M10 20v-5.500h4V20"/>',
+ book:'<path d="M4 5.500C6.600 4 9.600 4 12 5.500c2.400-1.500 5.400-1.500 8 0V19c-2.600-1.500-5.600-1.500-8 0-2.400-1.500-5.400-1.500-8 0zM12 5.500V19"/>',
+ shield:'<path d="M12 3l7 3v5.500c0 4.500-3 8-7 9.500-4-1.500-7-5-7-9.500V6zM9 12l2 2 4-4"/>',
+ history:'<path d="M4 12a8 8 0 1 0 2.500-5.800M4 4v4h4M12 8v4l3 2"/>',
+ dot:'<circle cx="12" cy="12" r="3"/>',
+ search:'<circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.500v.5"/>',
+ trend:'<path d="M3 17l6-6 4 4 8-9M15 6h6v6"/>',
+ pin:'<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z"/>',
+ handshake:'<path d="M3 12l4-4 4 2 4-2 6 6-5 5-3-2-3 2-5-4zM8 14l2 2"/>',
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.500"/>',
+ fire:'<path d="M12 3c1 4 5 5.500 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .2 1.500 1 2 2 2 0-3-.500-5 1-8z"/>'
+};
+const ic=(n,s=18,c="")=>`<svg class="ic ${c}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[n]||""}</svg>`;
+
+// ---- Generated portraits (deterministic from the politician's id; flat illustrated style)
+const SKIN=["#f1cfb1","#e6b98f","#cf9568","#ab724b","#7f5033","#5b3822"],HAIRC=["#17120f","#2f2018","#5a3a20","#8a6130","#b79862","#8c8c8c","#cfcfcf"],SUITC=["#26314a","#34343c","#213a35","#4a2f37","#2b2f3a","#3d392f","#1d2a3d"],BGC=[["#3a4766","#232c44"],["#4a3d2c","#2d241a"],["#2f4c45","#1b2e29"],["#4b3946","#2d2029"],["#3a4558","#222936"],["#4f4636","#2f2a20"]];
+const FEMN=new Set("Dana Robin Elena Priya Grace Hannah Nora Carmen Ingrid Maya Rosa Tamika Leah Imani Celeste Ada Noor Wendy Lila Joan Beth Yasmin Opal Thea Marisol Frances".split(" ")),MALN=new Set("Marcus Tomas Omar Luis Jerome Walter Felix Dwight Harold Gus Victor Ray Boris Calvin Silas Andre Mateo Kofi Raul Cliff Hugo Stan Dev".split(" "));
+const hs=(id,k)=>{const x=Math.sin((id+1)*12.9898+k*78.233)*43758.5453;return x-Math.floor(x)};
+const isF=m=>{const f=(m.nm||"").split(" ")[0];return FEMN.has(f)?1:MALN.has(f)?0:hs(m.id||0,99)<.5};
+const ageOf=m=>m.P&&m.age0!=null?m.age0+Math.floor(((typeof G!="undefined"&&G&&G.n&&G.n.q)||0)/4):Math.round(34+(m.yrs||0)*1.6+hs(m.id||0,5)*16);
+function portrait(m,sz=64,cls=""){if(!m)return"";return portraitSvg(m,sz,cls)}
+
+// ---- Charts
+// Editorial quantitative graphics: no interpolated missing observations or invented data.
+const vizFinite=v=>typeof v==="number"&&Number.isFinite(v);
+function vizRuns(values){const runs=[];let run=[];values.forEach((v,i)=>{if(vizFinite(v))run.push([i,v]);else if(run.length){runs.push(run);run=[]}});if(run.length)runs.push(run);return runs}
+function lineChart(ser,o={}){
+ const all=ser.flatMap(s=>s.d).filter(vizFinite);if(!all.length)return '<p class="m viz-empty">The chart fills in as quarters pass.</p>';
+ const w=o.w||560,h=o.h||170,B=26,T=12,R=14,n=Math.max(...ser.map(s=>s.d.length));
+ const fm=o.fmt||(v=>Math.abs(v)>=1e4?Math.round(v/100)/10+"k":Math.abs(v)>=100?Math.round(v):Math.round(v*10)/10),fmt=v=>esc(String(fm(v)));
+ let mn=Math.min(o.min??Infinity,...all),mx=Math.max(o.max??-Infinity,...all);if(mx-mn<1e-6){mx+=1;mn-=1}const pad=(mx-mn)*.08;if(o.min==null)mn-=pad;if(o.max==null)mx+=pad;
+ if(!ser.some(s=>vizRuns(s.d).some(run=>run.length>=2))){
+  const note=n<2?"A second quarter draws the line.":"No consecutive quarterly readings to draw a line.";
+  return '<div class="onept">'+ser.map(s=>{const points=s.d.map((v,i)=>[i,v]).filter(x=>vizFinite(x[1]));if(!points.length)return "";const last=points.at(-1),label=(o.labels||[])[last[0]];return '<div class="viz-current"><small>'+esc(s.n)+'</small><b>'+fmt(last[1])+'</b>'+(label?'<small>'+esc(label)+'</small>':"")+(points.length>1?'<small class="m">'+points.length+' recorded readings</small>':"")+'</div>'}).join("")+'<small class="m">'+esc(note)+'</small></div>';
+ }
+ const L=Math.max(34,Math.max(...[mn,(mn+mx)/2,mx].map(v=>String(fm(v)).length))*6.5+12),X=i=>L+i/(n-1)*(w-L-R),Y=v=>T+(1-(v-mn)/(mx-mn))*(h-T-B);
+ const grid=[0,.5,1].map(t=>{const v=mn+(mx-mn)*t,y=Y(v);return '<line x1="'+L+'" x2="'+(w-R)+'" y1="'+y+'" y2="'+y+'" class="gl"/><text x="'+(L-7)+'" y="'+(y+4)+'" text-anchor="end" class="ax">'+fmt(v)+'</text>'}).join("");
+ const labels=(o.labels||[]).slice(0,n).map((t,i,a)=>{const k=Math.max(1,Math.ceil(a.length/5)),last=a.length-1,show=i===last||i%k===0&&last-i>=Math.ceil(k*.8);return show?'<text x="'+X(i)+'" y="'+(h-6)+'" text-anchor="'+(i===0?"start":i===last?"end":"middle")+'" class="ax">'+esc(t)+'</text>':""}).join("");
+ const dashes=["","7 3","2 3","9 3 2 3","3 2 1 2"];
+ const series=ser.map((s,si)=>vizRuns(s.d).map(run=>{const pts=run.map(([i,v])=>[X(i),Y(v)]),p=pts.map(a=>a.map(v=>v.toFixed(2)).join(",")).join(" "),first=pts[0],last=pts.at(-1),c=esc(s.c),dash=dashes[si%dashes.length];
+ if(run.length===1)return '<rect class="viz-isolated" x="'+(first[0]-2.5)+'" y="'+(first[1]-2.5)+'" width="5" height="5" rx="1" fill="'+c+'"><title>'+esc(s.n)+': '+fmt(run[0][1])+'</title></rect>';
+ return (o.area&&ser.length===1?'<path class="viz-area" d="M'+first[0]+','+(h-B)+' L'+p.replace(/ /g," L")+' L'+last[0]+','+(h-B)+' Z" fill="'+c+'"/>':"")+'<polyline class="viz-line" fill="none" stroke="'+c+'" '+(dash?'stroke-dasharray="'+dash+'" ':"")+'points="'+p+'"><title>'+esc(s.n)+'</title></polyline>'
+ }).join("")).join("");
+ const summary=ser.map((s,i)=>{const points=s.d.map((v,j)=>[j,v]).filter(x=>vizFinite(x[1]));if(!points.length)return "";const last=points.at(-1),label=(o.labels||[])[last[0]],prev=points.at(-2),delta=prev&&prev[0]===last[0]-1?last[1]-prev[1]:null;
+ return '<div class="viz-current"><small><svg class="viz-swatch" width="18" height="8" aria-hidden="true"><path d="M0 4H18" stroke="'+esc(s.c)+'" stroke-width="2" stroke-dasharray="'+dashes[i%dashes.length]+'"/></svg>'+esc(s.n)+'</small><b>'+fmt(last[1])+'</b>'+(label?'<small>'+esc(label)+'</small>':"")+(delta!=null?'<small class="viz-change">Change: '+(delta>0?"+":"")+fmt(delta)+'</small>':"")+'</div>'}).join("");
+ return '<div class="viz-chart"><div class="viz-summary">'+summary+'</div><svg class="chart" viewBox="0 0 '+w+' '+h+'" width="100%" role="img" aria-label="'+esc(o.title||"Chart")+'">'+grid+labels+series+'</svg></div>'
+}
+function gauge(v,max,label,c){const p=Number.isFinite(v)&&max>0?cl(v/max,0,1):0;return '<div class="viz-gauge" role="img" aria-label="'+esc(label)+': '+esc(String(Math.round(v)))+' out of '+esc(String(max))+'"><div class="viz-gauge-track"><i style="width:'+(p*100)+'%;background:'+esc(c||"var(--br)")+'"></i><span style="left:'+(p*100)+'%"></span></div><small><span>0</span><span>'+esc(String(max))+'</span></small></div>'}
+const hbar=(v,mx,c)=>'<span class="hb"><i style="width:'+(mx>0?cl(v/mx,0,1)*100:0)+'%;background:'+esc(c||"var(--br)")+'"></i></span>';
+
+// ---- Chamber hemicycle: every seat is a politician, selectable. mode: party | vote | trust
+function hemi(ch,o={}){
+ const M=members(ch).slice().sort((a,b)=>a.ideo-b.ideo||a.id-b.id),N=M.length;if(!N)return "";
+ const R=cl(Math.round(Math.sqrt(N/2.3)),2,9),W=640,H=350,cx=320,cy=324,RO=292,radii=Array.from({length:R},(_,i)=>RO*(.42+.58*i/(R-1))),total=radii.reduce((a,b)=>a+b,0);
+ let remaining=N;const seats=[],arcs=[];
+ radii.forEach((r,i)=>{const k=i===R-1?remaining:Math.max(0,Math.min(remaining,Math.round(N*r/total)));remaining-=k;arcs.push('<path class="chamber-aisle" d="M'+(cx-r)+' '+cy+' A'+r+' '+r+' 0 0 1 '+(cx+r)+' '+cy+'"/>');for(let j=0;j<k;j++){const a=Math.PI*(1-(k===1?.5:j/(k-1)));seats.push({a,x:cx+r*Math.cos(a),y:cy-r*Math.sin(a)})}});
+ seats.sort((a,b)=>b.a-a.a||a.y-b.y);
+ // The same bill version is projected for every seat in this synchronous draw.
+ // Build it once; a new draw always recomputes it from the current state.
+ const gap=RO*.58/(R-1),sz=cl(Math.min(gap*.42,Math.PI*RO/N*1.05),2.4,12),projected=o.bill?bv(o.bill,o.bill.ver[ch]||o.bill.p):null,vf=projected?(m=>V(m,projected)):null;
+ const state=m=>{if(vf){const v=vf(m);return v>.12?["#86bba0","Likely yea"]:v<-.12?["#d68b82","Likely nay"]:["#8c9aa7","Undecided"]}if(o.mode==="trust"){const r=m.rel||0;return r>=15?["#86bba0","Trusts you"]:r<=-15?["#d68b82","Distrusts you"]:["#8c9aa7","Neutral"]}const l=cl(Math.abs(m.ideo),0,1);return [m.p==="D"?'hsl(210 38% '+(68-l*23)+'%)':'hsl(9 42% '+(68-l*23)+'%)',m.p==="D"?"Democrat":"Republican"]};
+ const marks=M.map((m,i)=>{const s=seats[i],sel=PRO===m.id,[color,meaning]=state(m),label=esc(m.nm+" · "+meaning+" · "+FNAME(m.fac)+(m.st?" · "+m.st:"")),a=90-s.a*180/Math.PI;
+ return '<g class="seat'+(sel?" sel":"")+(m.P?" me":"")+'" role="button" aria-label="'+label+'" aria-pressed="'+sel+'" onclick="openPro('+m.id+')" tabindex="0" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openPro('+m.id+')}" transform="translate('+s.x.toFixed(2)+' '+s.y.toFixed(2)+') rotate('+a.toFixed(2)+')"><title>'+label+'</title><rect class="seat-hit" x="'+(-sz*1.05)+'" y="'+(-sz*1.05)+'" width="'+(sz*2.1)+'" height="'+(sz*2.1)+'" fill="transparent"/><rect class="seat-tile" x="'+(-sz*.84)+'" y="'+(-sz*.66)+'" width="'+(sz*1.68)+'" height="'+(sz*1.32)+'" rx="'+(sz*.25)+'" fill="'+color+'"/><path class="seat-edge" d="M'+(-sz*.57)+' '+(sz*.37)+' H'+(sz*.57)+'"/>'+(sel||m.P?'<rect class="seat-ring" x="'+(-sz-1)+'" y="'+(-sz*.85-1)+'" width="'+(2*sz+2)+'" height="'+(1.7*sz+2)+'" rx="3"/>':"")+(m.P?'<path class="seat-player" d="M0 -3 L3 0 L0 3 L-3 0 Z"/>':"")+'</g>'}).join("");
+ return '<div class="chamber-plan"><div class="chamber-plan-title"><span>Assembly floor</span><small>'+(vf?"Projected vote":o.mode==="trust"?"Relationship view":"Party alignment")+' · '+N+' seats</small></div><svg class="hemi" viewBox="0 0 '+W+' '+H+'" width="100%" role="group" aria-label="'+esc(CHN[ch])+' seating"><g aria-hidden="true" pointer-events="none">'+arcs.join("")+'<path class="chamber-floor" d="M'+(cx-90)+' '+(cy-10)+' A90 90 0 0 1 '+(cx+90)+' '+(cy-10)+'Z"/><rect class="chamber-rostrum" x="'+(cx-45)+'" y="'+(cy-17)+'" width="90" height="19" rx="3"/></g>'+marks+'<g pointer-events="none" aria-hidden="true"><text x="'+cx+'" y="'+(cy-44)+'" text-anchor="middle" class="hc">'+N+'</text><text x="'+cx+'" y="'+(cy-27)+'" text-anchor="middle" class="hs">'+esc(CHN[ch])+'</text></g></svg></div>'
+}
+
+// ---- Map label ink: the fill painted under a state's abbreviation decides white or near-black ink, so a pale state is never
+// lettered white-on-cream. Halo stroke stays in both cases (paint-order:stroke), so the glyph is separated from a busy edge.
+const MAPVAR={"--un":[108,122,142],"--br":[201,162,78],"--br2":[230,200,120],"--D":[93,143,212],"--R":[208,96,90]};
+function cssRgb(s){
+ s=String(s||"").trim(); const v=/^var\((--[\w-]+)\)$/.exec(s); if(v&&MAPVAR[v[1]])return MAPVAR[v[1]];
+ const h=/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(s); if(h){const x=h[1].length===3?h[1].split("").map(c=>c+c).join(""):h[1];return [0,2,4].map(i=>parseInt(x.slice(i,i+2),16))}
+ const r=/^rgba?\(([^)]+)\)$/i.exec(s); if(r){const a=r[1].split(/[ ,\/]+/).filter(Boolean).map(Number);return a.slice(0,3)}
+ const m=/^hsla?\(\s*([\d.]+)(?:deg)?[\s,]+([\d.]+)%[\s,]+([\d.]+)%/i.exec(s);
+ if(m){const H=+m[1],S=+m[2]/100,L=+m[3]/100,k=n=>(n+H/30)%12,a=S*Math.min(L,1-L),f=n=>L-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return [f(0),f(8),f(4)].map(x=>x*255)}
+ return null}
+const relLum=c=>{const f=v=>{v/=255;return v<=.03928?v/12.92:rPower((v+.055)/1.055,2.4)};return .2126*f(c[0])+.7152*f(c[1])+.0722*f(c[2])};
+function mapInk(fill){const c=cssRgb(fill);if(!c)return "";const L=relLum(c),dark=relLum([0,0,0]),light=relLum([241,238,229]);
+ return (light+.05)/(L+.05)>=(L+.05)/(dark+.05)?"":" dk"}
+
+// ---- US map (US Census cartographic boundaries via us-atlas; see src/mapdata.js)
+function usMap(o={}){
+ const ids=Object.keys(MAPD),tip=id=>esc(o.tip?o.tip(id):id),paths=ids.map(id=>{const s=MAPD[id],f=o.fill?o.fill(id):"var(--un)",on=o.sel===id,home=o.home===id,click=o.click?('role="button" tabindex="0" aria-label="'+tip(id)+'" aria-pressed="'+on+'" onclick="'+o.click+'(\''+id+'\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();'+o.click+'(\''+id+'\')}"'):'role="img" aria-label="'+tip(id)+'"';return '<path data-id="'+id+'" d="'+s.d+'" fill="'+esc(f)+'" class="st'+(on?" on":"")+(home?" home":"")+'" '+click+'><title>'+tip(id)+'</title></path>'}).join("");
+ const outlines=ids.filter(id=>id===o.sel||id===o.home).map(id=>'<path class="atlas-outline '+(id===o.sel?"selected":"home-state")+'" d="'+MAPD[id].d+'" fill="none" pointer-events="none"/>').join("");
+ const labels=o.labels===false?"":ids.filter(id=>!["DC","RI","DE","CT","NJ","MA","MD","NH","VT"].includes(id)).map(id=>'<text x="'+MAPD[id].c[0]+'" y="'+(MAPD[id].c[1]+4)+'" text-anchor="middle" class="sl'+mapInk(o.fill?o.fill(id):"var(--un)")+'">'+id+'</text>').join("");
+ return '<svg class="usmap atlas-map'+(o.small?" sm-map":"")+'" viewBox="0 0 975 610" width="100%" role="group" aria-label="Map of the United States"><rect class="atlas-water" x="0" y="0" width="975" height="610" rx="8"/><g class="atlas-states">'+paths+'</g><g aria-hidden="true" pointer-events="none">'+outlines+labels+'</g></svg>'
+}
