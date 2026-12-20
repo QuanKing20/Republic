@@ -1,0 +1,40 @@
+--- a/src/scenes.js
++++ b/src/scenes.js
+@@ -86,9 +86,9 @@
+  const page=(x,y,r,w,h,n)=>{let c="";for(let i=0;i<3;i++){const cx=x+14+i*((w-28)/3);for(let j=0;j<n;j++)c+=`<rect x="${cx.toFixed(1)}" y="${y+58+j*9}" width="${((w-28)/3-8-((j*7+i*5)%13)).toFixed(1)}" height="2.4" rx="1.2" fill="#6d6657"/>`}
+   return `<g transform="rotate(${r} ${x+w/2} ${y+h/2})"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#e9e1cd" stroke="#9b845f" stroke-width="1.5"/><rect x="${x+14}" y="${y+12}" width="${w-28}" height="9" fill="#2a2a2a"/><rect x="${x+14}" y="${y+27}" width="${w-28}" height="1.5" fill="#6d6657"/><rect x="${x+14}" y="${y+34}" width="${(w-28)*.52}" height="14" fill="#8b8472"/><rect x="${x+14+(w-28)*.56}" y="${y+34}" width="${(w-28)*.44}" height="14" fill="#a79f8b"/>${c}</g>`};
+  return `<svg class="press-plate" viewBox="0 0 640 220" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false"><defs><linearGradient id="ppg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16212e"/><stop offset="1" stop-color="#2b3947"/></linearGradient></defs><rect width="640" height="220" fill="url(#ppg)"/>${page(250,34,-7,170,186,12)}${page(350,18,3,180,196,13)}${page(462,40,9,160,180,11)}</svg>`}
+-function hqFactsH(){const v=(f,d)=>{try{return f()}catch(e){return d}};const fl=v(()=>filingOpen(),false),funds=v(()=>hqMoney(G.cash),"$"+Math.round(G.cash)+"k"),nid=v(()=>Math.round(pwNid())+"%","—"),slots=v(()=>G.cap,"—");
++function hqFactsH(){const v=(f,d)=>{try{return f()}catch(e){return d}};const fl=v(()=>filingOpen(),false),nid=v(()=>Math.round(pwNid())+"%","—");
+  const cell=(a,b,c)=>`<div><small>${a}</small><strong>${b}</strong>${c?`<span>${c}</span>`:""}</div>`;
+- return `<dl class="hq-facts" aria-label="Campaign at a glance">${cell("Election cycle",NEXTY(),fl?"Filing open":"Filing closed")}${cell("Campaign funds",esc(funds),"Cash on hand")}${cell("Name recognition",esc(nid),"Among likely voters")}${cell("Schedule",esc(String(slots)),"Slots this quarter")}</dl>`}
++ return `<dl class="hq-facts" aria-label="Campaign at a glance">${cell("Election cycle",NEXTY(),fl?"Filing open":"Filing closed")}${cell("Name recognition",esc(nid),"Among likely voters")}</dl>`}
+ function sceneH(kind,kick,title,text,who,seed){
+  const special=!!title&&(kind==="hq"||kind==="nation"||kind==="press");
+  const folio=!special?"":kind==="hq"?hqFactsH():kind==="nation"?`<div class="hero-folio"><small>Union</small><strong>${Object.keys(G.S).length}</strong><span>${ch103On()&&tab==="State"&&!(+ST.nat)?esc(sn(SSEL&&G.S[SSEL]?SSEL:G.home))+" inspected":"States · "+esc(sn(G.home))+" selected at home"}</span></div>`:kind==="press"?`<div class="hero-folio"><small>Current edition</small><strong>${esc(dt())}</strong><span>Domestic affairs</span></div>`:"";
+--- a/src/vw-civic.css
++++ b/src/vw-civic.css
+@@ -112,6 +112,20 @@
+  .shell .rkv > .hq-facts > div:nth-child(3) {border-left:0}
+  .shell .rkv > .hq-facts > div:nth-child(n+3) {border-top:1px solid #2c3a4a}
+ }
+-/* The board already shows funds in the summary. Retain the slot pips. */
+-.shell .rkv-a > .hq-facts ~ * .rk-bar-head .rk-wallet > span:first-child,
+-.shell .rkv-a > .hq-facts ~ .rk-bar-head .rk-wallet > span:first-child {display:none}
++
++/* Elections density (V12): the board states each campaign metric once above the actions.
++   Funds and schedule slots live in the always-visible top bar and in the race header's wallet beside the moves; the facts strip
++   keeps only what is shown nowhere else (cycle and filing status, name recognition) as one compact row. */
++.shell .editorial-hero[data-k="hq"] .hq-facts,.shell .rkv > .hq-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
++.shell .rkv > .hq-facts > div,.shell .editorial-hero[data-k="hq"] .hq-facts > div{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding:10px 18px}
++.shell .rkv > .hq-facts > div:nth-child(n){border-top:0}
++.shell .rkv > .hq-facts > div:nth-child(2){border-left:1px solid #2c3a4a}
++.shell .rkv > .hq-facts strong{font-size:clamp(20px,1.7vw,26px)}
++.shell .rkv > .hq-facts span{flex-basis:100%}
++.shell .rkv-a .rk-bar-head{gap:14px 32px;padding-bottom:10px}
++.shell .rkv-a .rk-wallet{gap:10px 22px;flex-wrap:wrap}
++.shell .rkv .rk-cd .c{padding:14px 18px}
++.shell .rkv .rk-cd .c p{margin:6px 0}
++/* Original Elections: office name and status wrap instead of overflowing the card at enlarged text (CA 150/140 measured 5-9px). */
++.shell .view[data-screen="Elections"] .el-office-card .el-oc-top{flex-wrap:wrap;gap:4px 10px;min-width:0}
++.shell .view[data-screen="Elections"] .el-office-card .el-oc-top>*{min-width:0;overflow-wrap:anywhere}

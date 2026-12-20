@@ -1,0 +1,72 @@
+OH 1280 100/100 A · Race board: actionY=1005 labels={"election cycle":1,"campaign funds":1,"cash on hand":1,"name recognition":1,"schedule":2,"slots this quarter":1} maps=1
+OH 1280 100/100 B · Standings sheet: actionY=null labels={"campaign funds":2,"schedule":1} maps=1
+OH 1280 100/100 C · Terrain desk: actionY=null labels={"campaign funds":2,"schedule":1} maps=1
+OH 1280 100/100 Original: actionY=null labels={"schedule":2,"campaign funds":2,"cash on hand":1} maps=0
+OH 1280 150/140 A · Race board: actionY=2346 labels={"election cycle":1,"campaign funds":1,"cash on hand":1,"name recognition":1,"schedule":2,"slots this quarter":1} maps=1
+OH 1280 150/140 B · Standings sheet: actionY=null labels={"campaign funds":2,"schedule":1} maps=1
+OH 1280 150/140 C · Terrain desk: actionY=null labels={"campaign funds":2,"schedule":1} maps=1
+OH 1280 150/140 Original: actionY=null labels={"schedule":2,"campaign funds":2,"cash on hand":1} maps=0
+  FAIL reload {"after":{"cap":3,"cash":30,"q":1},"back":{"cap":4,"cash":0,"q":1}}
+OH 1440 100/100 A · Race board: actionY=1005 labels={"election cycle":1,"campaign funds":1,"cash on hand":1,"name recognition":1,"schedule":2,"slots this quarter":1} maps=1
+OH 1440 100/100 B · Standings sheet: actionY=null labels={"campaign funds":2,"schedule":1} maps=1
+OH 1440 100/100 C · Terrain desk: actionY=null labels={"campaign funds":2,"schedule":1} maps=1
+OH 1440 100/100 Original: actionY=null labels={"schedule":2,"campaign funds":2,"cash on hand":1} maps=0
+OH 1440 150/140 A · Race board: actionY=2139 labels={"election cycle":1,"campaign funds":1,"cash on hand":1,"name recognition":1,"schedule":2,"slots this quarter":1} maps=1
+OH 1440 150/140 B · Standings sheet: actionY=null labels={"campaign funds":2,"schedule":1} maps=1
+OH 1440 150/140 C · Terrain desk: actionY=null labels={"campaign funds":2,"schedule":1} maps=1
+OH 1440 150/140 Original: actionY=null labels={"schedule":2,"campaign funds":2,"cash on hand":1} maps=0
+  FAIL reload {"after":{"cap":3,"cash":30,"q":1},"back":{"cap":4,"cash":0,"q":1}}
+OH 1920 100/100 A · Race board: actionY=645 labels={"election cycle":1,"campaign funds":1,"cash on hand":1,"name recognition":1,"schedule":2,"slots this quarter":1} maps=1
+OH 1920 100/100 B · Standings sheet: actionY=null labels={"campaign funds":2,"schedule":1} maps=1
+OH 1920 100/100 C · Terrain desk: actionY=null labels={"campaign funds":2,"schedule":1} maps=1
+OH 1920 100/100 Original: actionY=null labels={"schedule":2,"campaign funds":2,"cash on hand":1} maps=0
+OH 1920 150/140 A · Race board: actionY=1178 labels={"election cycle":1,"campaign funds":1,"cash on hand":1,"name recognition":1,"schedule":2,"slots this quarter":1} maps=1
+OH 1920 150/140 B · Standings sheet: actionY=null labels={"campaign funds":2,"schedule":1} maps=1
+OH 1920 150/140 C · Terrain desk: actionY=null labels={"campaign funds":2,"schedule":1} maps=1
+OH 1920 150/140 Original: actionY=null labels={"schedule":2,"campaign funds":2,"cash on hand":1} maps=0
+  FAIL reload {"after":{"cap":3,"cash":30,"q":1},"back":{"cap":4,"cash":0,"q":1}}
+OH 2560 100/100 A · Race board: actionY=853 labels={"election cycle":1,"campaign funds":1,"cash on hand":1,"name recognition":1,"schedule":2,"slots this quarter":1} maps=1
+OH 2560 100/100 B · Standings sheet: actionY=null labels={"campaign funds":2,"schedule":1} maps=1
+OH 2560 100/100 C · Terrain desk: actionY=null labels={"campaign funds":2,"schedule":1} maps=1
+OH 2560 100/100 Original: actionY=null labels={"schedule":2,"campaign funds":2,"cash on hand":1} maps=0
+OH 2560 150/140 A · Race board: actionY=1640 labels={"election cycle":1,"campaign funds":1,"cash on hand":1,"name recognition":1,"schedule":2,"slots this quarter":1} maps=1
+OH 2560 150/140 B · Standings sheet: actionY=null labels={"campaign funds":2,"schedule":1} maps=1
+OH 2560 150/140 C · Terrain desk: actionY=null labels={"campaign funds":2,"schedule":1} maps=1
+OH 2560 150/140 Original: actionY=null labels={"schedule":2,"campaign funds":2,"cash on hand":1} maps=0
+  FAIL reload {"after":{"cap":3,"cash":30,"q":1},"back":{"cap":4,"cash":0,"q":1}}
+CA 1280 100/100 A · Race board: actionY=null labels={"election cycle":1,"campaign funds":1,"cash on hand":1,"name recognition":1,"schedule":1,"slots this quarter":1} maps=1
+CA 1280 100/100 B · Standings sheet: actionY=null labels={} maps=1
+CA 1280 100/100 C · Terrain desk: actionY=null labels={} maps=1
+CA 1280 100/100 Original: actionY=null labels={"schedule":1,"campaign funds":1,"cash on hand":1} maps=0
+CA 1280 150/140 A · Race board: actionY=null labels={"election cycle":1,"campaign funds":1,"cash on hand":1,"name recognition":1,"schedule":1,"slots this quarter":1} maps=1
+CA 1280 150/140 B · Standings sheet: actionY=null labels={} maps=1
+CA 1280 150/140 C · Terrain desk: actionY=null labels={} maps=1
+  FAIL CA 1280 150/140 Original overflows: el-oc-top
+CA 1280 150/140 Original: actionY=null labels={"schedule":1,"campaign funds":1,"cash on hand":1} maps=0
+CA 1440 100/100 A · Race board: actionY=null labels={"election cycle":1,"campaign funds":1,"cash on hand":1,"name recognition":1,"schedule":1,"slots this quarter":1} maps=1
+CA 1440 100/100 B · Standings sheet: actionY=null labels={} maps=1
+CA 1440 100/100 C · Terrain desk: actionY=null labels={} maps=1
+CA 1440 100/100 Original: actionY=null labels={"schedule":1,"campaign funds":1,"cash on hand":1} maps=0
+CA 1440 150/140 A · Race board: actionY=null labels={"election cycle":1,"campaign funds":1,"cash on hand":1,"name recognition":1,"schedule":1,"slots this quarter":1} maps=1
+CA 1440 150/140 B · Standings sheet: actionY=null labels={} maps=1
+CA 1440 150/140 C · Terrain desk: actionY=null labels={} maps=1
+CA 1440 150/140 Original: actionY=null labels={"schedule":1,"campaign funds":1,"cash on hand":1} maps=0
+CA 1920 100/100 A · Race board: actionY=null labels={"election cycle":1,"campaign funds":1,"cash on hand":1,"name recognition":1,"schedule":1,"slots this quarter":1} maps=1
+CA 1920 100/100 B · Standings sheet: actionY=null labels={} maps=1
+CA 1920 100/100 C · Terrain desk: actionY=null labels={} maps=1
+CA 1920 100/100 Original: actionY=null labels={"schedule":1,"campaign funds":1,"cash on hand":1} maps=0
+CA 1920 150/140 A · Race board: actionY=null labels={"election cycle":1,"campaign funds":1,"cash on hand":1,"name recognition":1,"schedule":1,"slots this quarter":1} maps=1
+CA 1920 150/140 B · Standings sheet: actionY=null labels={} maps=1
+CA 1920 150/140 C · Terrain desk: actionY=null labels={} maps=1
+  FAIL CA 1920 150/140 Original overflows: el-office-grid,el-office-card on,el-oc-top
+CA 1920 150/140 Original: actionY=null labels={"schedule":1,"campaign funds":1,"cash on hand":1} maps=0
+CA 2560 100/100 A · Race board: actionY=null labels={"election cycle":1,"campaign funds":1,"cash on hand":1,"name recognition":1,"schedule":1,"slots this quarter":1} maps=1
+CA 2560 100/100 B · Standings sheet: actionY=null labels={} maps=1
+CA 2560 100/100 C · Terrain desk: actionY=null labels={} maps=1
+CA 2560 100/100 Original: actionY=null labels={"schedule":1,"campaign funds":1,"cash on hand":1} maps=0
+CA 2560 150/140 A · Race board: actionY=null labels={"election cycle":1,"campaign funds":1,"cash on hand":1,"name recognition":1,"schedule":1,"slots this quarter":1} maps=1
+CA 2560 150/140 B · Standings sheet: actionY=null labels={} maps=1
+CA 2560 150/140 C · Terrain desk: actionY=null labels={} maps=1
+  FAIL CA 2560 150/140 Original overflows: el-office-grid,el-office-card on,el-oc-top
+CA 2560 150/140 Original: actionY=null labels={"schedule":1,"campaign funds":1,"cash on hand":1} maps=0
+FAILED 7
