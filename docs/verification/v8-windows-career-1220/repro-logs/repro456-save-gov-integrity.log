@@ -1,0 +1,43 @@
+✔ the runner exercises the defect, can fail, and measures the real page (1.521ms)
+✖ the evidence was measured on this revision and rejected nothing (5.222ms)
+✔ installing the player in an executive office stores that office's constituency and round-trips it (0.7331ms)
+✔ a stale district record is preserved by the load and reconciled by the next quarter (0.703ms)
+✔ five save/load cycles in every office level keep the same stored game (0.6057ms)
+✔ a governorship saved mid-career replays identically from the save (0.6322ms)
+✔ an older save with no district still loads, gets one, and invents nobody (1.1905ms)
+✔ the real page loads the governor save unchanged and names the state as the constituency (0.5786ms)
+✔ in process: loading a governor's save changes no stored field, and the quarter reconciles it (250.5594ms)
+✔ the load path keeps a stored district; the derivation lives in the office change and the quarter (97.7382ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 9
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 444.3916
+
+✖ failing tests:
+
+test at tests\save-gov-integrity.test.js:47:1
+✖ the evidence was measured on this revision and rejected nothing (5.222ms)
+  AssertionError [ERR_ASSERTION]: src/campaign.js: src/campaign.js is not the file this evidence measured
+  + actual - expected
+  
+  + '45b33e0c6af280d23ee626cbd0dc54c6085543a6'
+  - '3e717c91fbe1b42b921bcbd95f0d3e0f6f05eaf6'
+  
+      at TestContext.<anonymous> (C:\Users\dquan\AppData\Local\Temp\repro456\tests\save-gov-integrity.test.js:54:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '45b33e0c6af280d23ee626cbd0dc54c6085543a6',
+    expected: '3e717c91fbe1b42b921bcbd95f0d3e0f6f05eaf6',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

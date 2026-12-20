@@ -1,0 +1,711 @@
+{
+  "root": "C:/Users/dquan/Projects/Republic-career-fix",
+  "strategy": "planner-citizen",
+  "quarters": 80,
+  "results": [
+    {
+      "label": "planner-citizen/OH/D/401",
+      "controlled": false,
+      "ms": 246454,
+      "metrics": {
+        "quarters": 80,
+        "office": [
+          {
+            "q": 1,
+            "off": -1,
+            "name": "Citizen"
+          },
+          {
+            "q": 7,
+            "off": 0,
+            "name": "State House"
+          },
+          {
+            "q": 15,
+            "off": -1,
+            "name": "Citizen"
+          },
+          {
+            "q": 23,
+            "off": 0,
+            "name": "State House"
+          },
+          {
+            "q": 63,
+            "off": 4,
+            "name": "U.S. House"
+          }
+        ],
+        "elections": [
+          {
+            "yr": 2028,
+            "office": "seat",
+            "title": "2028 State legislative seat election",
+            "won": true,
+            "q": 7
+          },
+          {
+            "yr": 2030,
+            "office": "seat",
+            "title": "2030 State legislative seat election",
+            "won": false,
+            "q": 15
+          },
+          {
+            "yr": 2032,
+            "office": "seat",
+            "title": "2032 State legislative seat election",
+            "won": true,
+            "q": 23
+          },
+          {
+            "yr": 2034,
+            "office": "seat",
+            "title": "2034 State legislative seat election",
+            "won": true,
+            "q": 31
+          },
+          {
+            "yr": 2036,
+            "office": "seat",
+            "title": "2036 State legislative seat election",
+            "won": true,
+            "q": 39
+          },
+          {
+            "yr": 2038,
+            "office": "seat",
+            "title": "2038 State legislative seat election",
+            "won": true,
+            "q": 47
+          },
+          {
+            "yr": 2040,
+            "office": "seat",
+            "title": "2040 State legislative seat election",
+            "won": true,
+            "q": 55
+          },
+          {
+            "yr": 2042,
+            "office": "ush",
+            "title": "2042 U.S. House election",
+            "won": true,
+            "q": 63
+          },
+          {
+            "yr": 2044,
+            "office": "seat",
+            "title": "2044 State legislative seat election",
+            "won": true,
+            "q": 71
+          },
+          {
+            "yr": 2046,
+            "office": "seat",
+            "title": "2046 State legislative seat election",
+            "won": true,
+            "q": 79
+          }
+        ],
+        "bills": {
+          "filed": 8,
+          "enacted": 2,
+          "died": 14,
+          "tried": 8,
+          "live": 0
+        },
+        "decisions": {
+          "n": 339,
+          "multi": 309,
+          "kinds": {
+            "sx.out": 19,
+            "sx.gra": 15,
+            "sx.crw": 10,
+            "sx.grb": 4,
+            "sx.grc": 1,
+            "ecn": 10,
+            "sx.grf": 5,
+            "camp": 15,
+            "sx.gre": 1,
+            "sto": 38,
+            "grp": 58,
+            "con": 27,
+            "sx.con": 12,
+            "hear": 4,
+            "sx.cor": 10,
+            "vote": 10,
+            "ask": 32,
+            "obj": 7,
+            "floor": 6,
+            "carry": 3,
+            "sx.int": 6,
+            "run": 1,
+            "sx.prj": 4,
+            "sx.spe": 2,
+            "sx.grid": 2,
+            "fail": 8,
+            "sx.ind": 1,
+            "sx.rate": 8,
+            "sx.plant": 4,
+            "sx.fed": 4,
+            "exec": 2,
+            "sx.site": 10
+          }
+        },
+        "idleSlots": 27.75,
+        "slotQuarters": 80,
+        "actions": {
+          "declare:seat": 1,
+          "negotiate:ask": 8,
+          "fund": 42,
+          "adBuy": 20,
+          "prepDebate": 13,
+          "negotiate:fix": 7,
+          "negotiate:leave": 26,
+          "declare:ush": 1,
+          "outreach": 14
+        },
+        "reach": {
+          "0": 7,
+          "4": 63,
+          "-1": 1
+        },
+        "ladder": {
+          "seat": {
+            "open": 80,
+            "legal": 76,
+            "seen": 80,
+            "why": {
+              "you need # valid petition signatures (a typical figure; the statute ha": 4
+            },
+            "vmax": 1,
+            "ready": 5
+          },
+          "ss": {
+            "open": 30,
+            "legal": 0,
+            "seen": 80,
+            "why": {
+              "you need # valid petition signatures (a typical figure; the statute ha": 30,
+              "@ seats in Ohio are not on the ballot in #; the next election is #.": 40,
+              "You already sit in a higher chamber.": 10
+            },
+            "vmax": 0.8888888888888888,
+            "ready": 56
+          },
+          "ush": {
+            "open": 62,
+            "legal": 46,
+            "seen": 80,
+            "why": {
+              "you need a $#filing fee (a typical figure; the statute has not yet bee": 16,
+              "You already sit in Congress.": 18
+            },
+            "vmax": 0.8333333333333334,
+            "ready": 56
+          },
+          "uss": {
+            "open": 50,
+            "legal": 35,
+            "seen": 80,
+            "why": {
+              "Neither of your state’s Senate seats is up this cycle.": 30,
+              "you need a $#filing fee (a typical figure; the statute has not yet bee": 15
+            },
+            "vmax": 0.6428571428571428
+          },
+          "gov": {
+            "open": 40,
+            "legal": 33,
+            "seen": 80,
+            "why": {
+              "Ohio elects its governor in #, not in #.": 40,
+              "you need a $#filing fee (a typical figure; the statute has not yet bee": 7
+            },
+            "vmax": 0.6428571428571428
+          },
+          "pres": {
+            "open": 40,
+            "legal": 40,
+            "seen": 80,
+            "why": {
+              "Presidents are elected in years divisible by four.": 40
+            },
+            "vmax": 0.5
+          }
+        },
+        "stuck": [],
+        "plan": {
+          "goals": {
+            "seat": 2,
+            "gov": 2,
+            "ush": 1,
+            "pres": 3,
+            "uss": 1
+          },
+          "steps": {
+            "declare": 2,
+            "file": 8,
+            "invest": 41,
+            "fund": 42,
+            "ad": 20,
+            "debate": 13,
+            "outreach": 14
+          },
+          "trials": 1845,
+          "trialMs": 183474,
+          "decisions": 309,
+          "replans": 8,
+          "quarters": 80,
+          "lastPlan": "pres: build > declare > campaign (~7q)",
+          "filed": 8,
+          "invest": "Party 2/4"
+        },
+        "funnel": {
+          "seat": {
+            "q": 14,
+            "blockers": {
+              "SIGNATURES": 4,
+              "VIABILITY": 6,
+              "WINDOW": 4
+            },
+            "ready": 4,
+            "declared": 5
+          },
+          "ss": {
+            "q": 48,
+            "blockers": {
+              "WINDOW": 36,
+              "SIGNATURES": 12
+            },
+            "ready": null,
+            "declared": null
+          },
+          "ush": {
+            "q": 48,
+            "blockers": {
+              "FILING_FEE": 8,
+              "VIABILITY": 24,
+              "WINDOW": 12,
+              "NONE": 4
+            },
+            "ready": 9,
+            "declared": 57
+          },
+          "gov": {
+            "q": 66,
+            "blockers": {
+              "FILING_FEE": 7,
+              "VIABILITY": 23,
+              "WINDOW": 36
+            },
+            "ready": 9,
+            "declared": null
+          },
+          "uss": {
+            "q": 18,
+            "blockers": {
+              "FILING_FEE": 7,
+              "VIABILITY": 1,
+              "WINDOW": 10
+            },
+            "ready": 68,
+            "declared": null
+          },
+          "pres": {
+            "q": 18,
+            "blockers": {
+              "VIABILITY": 8,
+              "WINDOW": 10
+            },
+            "ready": 63,
+            "declared": null
+          }
+        },
+        "neg": {
+          "talks": 41,
+          "deals": 15
+        },
+        "repeat": {
+          "total": 1196,
+          "unique": 527,
+          "ratio": 0.441,
+          "top": [
+            [
+              "news:@ retires",
+              24
+            ],
+            [
+              "inbox:grp:@’s position on “@”",
+              21
+            ],
+            [
+              "inbox:ask:@ asks you to back “@”",
+              19
+            ],
+            [
+              "inbox:grp:@ of Commerce’s position on “@”",
+              15
+            ],
+            [
+              "news:@ confirmed as @",
+              15
+            ]
+          ]
+        },
+        "finalOffice": 4,
+        "slotUse": 0.65
+      },
+      "findings": [],
+      "findingCount": 0
+    },
+    {
+      "label": "planner-citizen/CA/D/406",
+      "controlled": false,
+      "ms": 217489,
+      "metrics": {
+        "quarters": 80,
+        "office": [
+          {
+            "q": 1,
+            "off": -1,
+            "name": "Citizen"
+          },
+          {
+            "q": 10,
+            "off": 0,
+            "name": "State House"
+          },
+          {
+            "q": 23,
+            "off": 4,
+            "name": "U.S. House"
+          },
+          {
+            "q": 31,
+            "off": 1,
+            "name": "Governor"
+          },
+          {
+            "q": 63,
+            "off": 5,
+            "name": "U.S. Senate"
+          }
+        ],
+        "elections": [
+          {
+            "yr": 2028,
+            "office": "seat",
+            "title": "2028 State legislative seat election",
+            "won": false,
+            "q": 7
+          },
+          {
+            "yr": 2030,
+            "office": "seat",
+            "title": "2030 State legislative seat election",
+            "won": true,
+            "q": 15
+          },
+          {
+            "yr": 2032,
+            "office": "ush",
+            "title": "2032 U.S. House election",
+            "won": true,
+            "q": 23
+          },
+          {
+            "yr": 2034,
+            "office": "gov",
+            "title": "2034 Governor election",
+            "won": true,
+            "q": 31
+          },
+          {
+            "yr": 2038,
+            "office": "gov",
+            "title": "2038 Governor election",
+            "won": true,
+            "q": 47
+          },
+          {
+            "yr": 2042,
+            "office": "uss",
+            "title": "2042 U.S. Senate election",
+            "won": true,
+            "q": 63
+          }
+        ],
+        "bills": {
+          "filed": 5,
+          "enacted": 2,
+          "died": 3,
+          "tried": 5,
+          "live": 0
+        },
+        "decisions": {
+          "n": 369,
+          "multi": 334,
+          "kinds": {
+            "sx.out": 9,
+            "sx.gra": 27,
+            "sx.crw": 2,
+            "sx.grb": 4,
+            "sx.grc": 1,
+            "sx.grf": 5,
+            "ecn": 9,
+            "sx.spe": 2,
+            "sto": 24,
+            "hear": 4,
+            "grp": 19,
+            "con": 27,
+            "sx.hou": 8,
+            "obj": 7,
+            "floor": 6,
+            "camp": 5,
+            "sx.plant": 4,
+            "carry": 3,
+            "ask": 33,
+            "sx.con": 9,
+            "sx.int": 6,
+            "sx.rate": 4,
+            "exec": 80,
+            "sx.site": 25,
+            "vote": 11,
+            "sx.cor": 20,
+            "sx.chr": 10,
+            "sx.audit": 2,
+            "sx.grid": 2,
+            "sx.ind": 1
+          }
+        },
+        "idleSlots": 31.25,
+        "slotQuarters": 80,
+        "actions": {
+          "declare:seat": 1,
+          "negotiate:fix": 2,
+          "fund": 59,
+          "negotiate:leave": 3,
+          "adBuy": 7,
+          "declare:ush": 1,
+          "outreach": 17,
+          "declare:gov": 1,
+          "prepDebate": 4,
+          "declare:uss": 1,
+          "declare:pres": 1,
+          "fieldBuy": 1
+        },
+        "reach": {
+          "0": 10,
+          "1": 31,
+          "4": 23,
+          "5": 63,
+          "-1": 1
+        },
+        "ladder": {
+          "seat": {
+            "open": 32,
+            "legal": 26,
+            "seen": 80,
+            "why": {
+              "you need # valid petition signatures (a typical figure; the statute ha": 6,
+              "You hold executive office; select your executive office to seek re-ele": 32,
+              "@ seat is not on the ballot this cycle.": 16
+            },
+            "vmax": 1,
+            "ready": 5
+          },
+          "ss": {
+            "open": 11,
+            "legal": 0,
+            "seen": 80,
+            "why": {
+              "you need # valid petition signatures (a typical figure; the statute ha": 11,
+              "@ seats in California are not on the ballot in #; the next election is": 45,
+              "You hold executive office.": 16,
+              "You already sit in a higher chamber.": 8
+            },
+            "vmax": 1,
+            "ready": 19
+          },
+          "ush": {
+            "open": 22,
+            "legal": 16,
+            "seen": 80,
+            "why": {
+              "you need a $#filing fee (a typical figure; the statute has not yet bee": 6,
+              "You already sit in Congress.": 26,
+              "You hold executive office.": 32
+            },
+            "vmax": 1,
+            "ready": 19
+          },
+          "uss": {
+            "open": 40,
+            "legal": 37,
+            "seen": 80,
+            "why": {
+              "Neither of your state’s Senate seats is up this cycle.": 32,
+              "you need a $#filing fee (a typical figure; the statute has not yet bee": 3,
+              "You already sit in the Senate.": 8
+            },
+            "vmax": 0.8857142857142858,
+            "ready": 23
+          },
+          "gov": {
+            "open": 40,
+            "legal": 20,
+            "seen": 80,
+            "why": {
+              "California elects its governor in #, not in #.": 40,
+              "you need a $#filing fee (campaign funds: $#)": 4,
+              "your state limits governors to two terms": 8,
+              "your state limits governors to two terms in a lifetime": 8
+            },
+            "vmax": 0.8857142857142858,
+            "ready": 23
+          },
+          "pres": {
+            "open": 40,
+            "legal": 40,
+            "seen": 80,
+            "why": {
+              "Presidents are elected in years divisible by four.": 40
+            },
+            "vmax": 0.8,
+            "ready": 45
+          }
+        },
+        "stuck": [],
+        "plan": {
+          "goals": {
+            "seat": 1,
+            "gov": 2,
+            "ush": 1,
+            "pres": 3,
+            "uss": 2
+          },
+          "steps": {
+            "declare": 5,
+            "gather": 1,
+            "file": 5,
+            "invest": 5,
+            "fund": 59,
+            "ad": 7,
+            "outreach": 17,
+            "debate": 4,
+            "field": 1
+          },
+          "trials": 1895,
+          "trialMs": 186141,
+          "decisions": 334,
+          "replans": 8,
+          "quarters": 80,
+          "lastPlan": "pres: declare > campaign (~2q)",
+          "filed": 5,
+          "invest": "Laws 0/1"
+        },
+        "funnel": {
+          "seat": {
+            "q": 9,
+            "blockers": {
+              "SIGNATURES": 6,
+              "VIABILITY": 1,
+              "WINDOW": 2
+            },
+            "ready": 4,
+            "declared": 5
+          },
+          "ss": {
+            "q": 13,
+            "blockers": {
+              "SIGNATURES": 3,
+              "WINDOW": 10
+            },
+            "ready": null,
+            "declared": null
+          },
+          "ush": {
+            "q": 13,
+            "blockers": {
+              "VIABILITY": 6,
+              "WINDOW": 4,
+              "FILING_FEE": 1,
+              "NONE": 2
+            },
+            "ready": 10,
+            "declared": 20
+          },
+          "gov": {
+            "q": 21,
+            "blockers": {
+              "VIABILITY": 4,
+              "WINDOW": 12,
+              "FILING_FEE": 1,
+              "NONE": 4
+            },
+            "ready": 10,
+            "declared": 24
+          },
+          "uss": {
+            "q": 40,
+            "blockers": {
+              "WINDOW": 22,
+              "FILING_FEE": 1,
+              "NONE": 12,
+              "VIABILITY": 5
+            },
+            "ready": 32,
+            "declared": 56
+          },
+          "pres": {
+            "q": 58,
+            "blockers": {
+              "WINDOW": 38,
+              "VIABILITY": 19,
+              "NONE": 1
+            },
+            "ready": 31,
+            "declared": 80
+          }
+        },
+        "neg": {
+          "talks": 5,
+          "deals": 2
+        },
+        "repeat": {
+          "total": 1177,
+          "unique": 557,
+          "ratio": 0.473,
+          "top": [
+            [
+              "news:@ retires",
+              19
+            ],
+            [
+              "inbox:sto:Your platform is slipping on education, healthcare and welfare",
+              16
+            ],
+            [
+              "inbox-body:sto:Voters expected action on education, healthcare and welfare this year, and ",
+              16
+            ],
+            [
+              "inbox:con:Letter from @ of Fairton",
+              15
+            ],
+            [
+              "inbox:ask:@ asks you to back “@”",
+              14
+            ]
+          ]
+        },
+        "finalOffice": 5,
+        "slotUse": 0.61
+      },
+      "findings": [],
+      "findingCount": 0
+    }
+  ]
+}

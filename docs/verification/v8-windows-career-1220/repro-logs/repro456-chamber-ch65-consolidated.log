@@ -1,0 +1,36 @@
+✔ CH65 pins corrected CH63-R1, CH59-R2, CH52, CH61-R1 and leaves production untouched (2.9796ms)
+✖ CH65 leaves production sources and assets untouched against the pinned base, except the recorded CH66 mechanics delta on the CH68 successor (50.3199ms)
+✔ CH65-R1 Elections selected-card overlay is package-only, scoped and fixes both dark-gradient and gold themes (2.6611ms)
+✔ CH65 manifest records pins, precedence, modes, launcher and CH65-R1 hashes (2.5615ms)
+✔ CH65 launcher is offline, keyboard accessible and exposes every mode without selecting a winner (0.7517ms)
+✔ CH65 verification receipts record all 15 tabs, sizes, variants, parity, axe, contrast, journeys and contracts (2.8734ms)
+✔ CH65 actual browser zoom receipt passes all rows (0.8159ms)
+✔ CH65 single-extraction package receipt is internal-only, SHA-verified and contains no nested ZIP (1.0048ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 163.8268
+
+✖ failing tests:
+
+test at tests\chamber-ch65-consolidated.test.js:20:1
+✖ CH65 leaves production sources and assets untouched against the pinned base, except the recorded CH66 mechanics delta on the CH68 successor (50.3199ms)
+  AssertionError [ERR_ASSERTION]: unexpected production change beyond CH66 + CH69/CH74: src/campaign.js
+      at TestContext.<anonymous> (C:\Users\dquan\AppData\Local\Temp\repro456\tests\chamber-ch65-consolidated.test.js:23:35)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
