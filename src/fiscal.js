@@ -36,7 +36,10 @@ function fedStep(){if(!G.F)fedInit();const F=G.F,n=G.n,r=fedRev(),o=fedOut(r),ba
  F.sust=fedSust(F.dpt);
  const qy=F.yr;qy.rev=(qy.rev||0)*.75+r.tot*.25;qy.out=(qy.out||0)*.75+o.tot*.25}
 // ---- NPC politics of the federal budget (the player's own budget runs through exec.js when they are President)
-function fedPolitics(){const F=G.F,n=G.n,q=n.q;if(q%4!=0||q==0)return;const E=G.ex;if(E&&E.bud&&E.bud.l=="F"&&E.bud.st!="done"&&G.prs&&G.prs.P)return;
+function fedPolitics(){const F=G.F,n=G.n,q=n.q;if(q%4!=0||q==0)return;const E=G.ex,B=E&&E.bud,fy=2027+Math.floor(q/4);
+ // A passed budget or an already resolved impasse owns this fiscal year, even after a change of President.
+ if(E&&((E.bd&&E.bd["F"+fy])||(B&&B.l=="F"&&B.fy==fy&&B.st=="done")))return;
+ if(B&&B.l=="F"&&B.st!="done"&&G.prs&&G.prs.P)return;
  const pr=n.pp||"R",hm=(G.ld.USH||{}).maj,sm=(G.ld.USS||{}).maj,div=pr!=hm||pr!=sm;
  if(div&&rnd()<.16+(F.dpt>110?.08:0)+(n.mood<-1?.04:0)){if(rnd()<.45){if(E&&!E.sd){const d=1+Math.floor(rnd()*3);E.sd={q,l:"F",end:q+d,npc:1};
    news("Federal government shutdown",`The ${pr=="D"?"Democratic":"Republican"} President and the ${hm==pr?"Senate":"House"} majority deadlocked over spending. Nonessential agencies close, federal workers are furloughed and contractors stop work until a deal passes.`)}}
