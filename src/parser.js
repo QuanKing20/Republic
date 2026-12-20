@@ -15,7 +15,7 @@ function cut(c,m){return(c.slice(0,m.index)+" "+c.slice(m.index+m[0].length)).re
 function takeExp(c){let m,len=null,until=null; // expiration: "for 3 years", "expires in 5 years", "until 2032"
  if(m=c.match(/\b(?:for|lasting)\s+(?:the\s+next\s+)?(\d+(?:\.\d+)?)\s*(year|month|quarter)s?\b/))len=unitQ(m[2],+m[1]);
  else if(m=c.match(/\b(?:expires?|sunsets?|ends?|terminates?|lapses?)\s+(?:in|after)\s+(\d+(?:\.\d+)?)\s*(year|month|quarter)s?\b/))until=unitQ(m[2],+m[1]);
- else if(m=c.match(/\b(?:until|through|expires?|sunsets?|ends?)\s+(?:(?:on|in|at the end of)\s+)?(?:q([1-4])\s+)?(20\d\d)\b/))until=qIndex(+m[2]+(/through/.test(m[0])?1:0),m[1]?+m[1]:1)-G.n.q;
+ else if(m=c.match(/\b(?:until|through|expires?|sunsets?|ends?)\s+(?:(?:on|in|at the end of)\s+)?(?:q([1-4])\s+)?(20\d\d)\b/))until=qIndex(+m[2],m[1]?+m[1]:1)+(/through/.test(m[0])?(m[1]?1:4):0)-G.n.q;
  if(m)c=cut(c,m);return{c,len,until}}
 function takeDate(c){ // effective date -> {c:rest,dl}|{c,err}
  let m,dl=null;const cur=G.n.q;
