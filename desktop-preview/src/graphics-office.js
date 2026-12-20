@@ -17,6 +17,34 @@
     window.dkIdentity = enhancedIdentity;
   }
 
+  if (typeof window.dkA === "function" && !window.dkA.graphicsOffice) {
+    const desk = window.dkA;
+    const enhancedDesk = function () {
+      const html = desk.apply(this, arguments);
+      if (!active()) return html;
+      try {
+        const template = document.createElement("template");
+        template.innerHTML = html;
+        const read = template.content.querySelector(".dk-read");
+        const kicker = read && read.querySelector(":scope > .dk-kick");
+        const label = read && read.querySelector(":scope > .it > .row > .pf > span > small.tag");
+        if (!kicker || !label) return html;
+        const normalize = value => value.trim().replace(/\s+/g, " ").toLowerCase();
+        const category = kicker.textContent.replace(/\s*·\s*\d+\s+of\s+\d+\s*$/i, "");
+        // Keep the category and position in the decision header. Remove only
+        // its exact repeated native item label; other tags remain untouched.
+        if (!normalize(category) || normalize(category) !== normalize(label.textContent)) return html;
+        label.remove();
+        return template.innerHTML;
+      } catch (error) {
+        console.warn("Office category presentation fell back to the original desk.", error);
+        return html;
+      }
+    };
+    enhancedDesk.graphicsOffice = true;
+    window.dkA = enhancedDesk;
+  }
+
   if (typeof window.vX === "function" && !window.vX.graphicsOffice) {
     const executive = window.vX;
     const enhancedExecutive = function () {

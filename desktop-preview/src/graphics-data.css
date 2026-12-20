@@ -186,6 +186,17 @@
   html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .ch76-energy {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .ch76-energy .ch76-reading {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 6px;
+  }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .ch76-energy .ch76-reading > span {
+    max-width: none;
+    min-height: 2.9em;
+    width: 100%;
+  }
   html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .ch76-energy > .ch76-bars {
     grid-column: 1 / -1;
     display: grid;

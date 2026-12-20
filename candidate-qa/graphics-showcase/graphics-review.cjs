@@ -9,7 +9,7 @@ const shotsPath = path.resolve(process.env.REPUBLIC_SHOTS || path.join(path.dirn
 const tabs = ["Office", "Stories", "People", "Elections", "Legislature", "Draft", "Laws", "Executive", "Courts", "Justice", "State", "Economy", "Energy", "News", "History"];
 const shown = ["Office", "Executive", "People", "Courts", "Economy", "Energy"];
 const configurations = [[1280, 800, 100, 100], [1440, 900, 125, 120], [1920, 1080, 100, 100]];
-const report = { source: "same saved OH/D/45123 natural Q1", frames: [], tabs: [], parity: [], interactions: [], errors: [], httpErrors: [] };
+const report = { source: "same saved OH/D/45123 natural Q1", frames: [], extraFrames: [], tabs: [], parity: [], interactions: [], errors: [], httpErrors: [] };
 const digest = value => crypto.createHash("sha256").update(value).digest("hex");
 const server = require(path.join(root, "tools/runtime-profile/launch.cjs")).start(root, { desktop: true, testPort: 47996 });
 
@@ -43,7 +43,9 @@ function differentKeys(a, b) {
     p.setDefaultTimeout(12000);
     p.on("pageerror", error => report.errors.push({ mode, width, error: String(error) }));
     p.on("response", response => { if (response.status() >= 400) report.httpErrors.push({ mode, status: response.status(), url: response.url() }); });
-    await p.goto(server.url + (mode === "before" ? "&graphics=off" : ""));
+    const target = new URL(server.url);
+    if (mode === "before") target.searchParams.set("graphics", "off");
+    await p.goto(target.href);
     await p.waitForFunction(() => typeof newGame === "function" && (typeof SB === "undefined" || !SB.enabled || (SB.ready && !SB.pending && !SB.busy)));
     if (saved) {
       const loaded = await p.evaluate(raw => { const ok = loadText(raw); MN.on = 0; tab = "Office"; render(); return ok; }, saved);
@@ -115,6 +117,13 @@ function differentKeys(a, b) {
     });
     const fontFaces = [...document.fonts].filter(f => /Republic/.test(f.family)).map(f => ({ family: f.family, weight: f.weight, status: f.status }));
     const h = v.querySelector("h2");
+    const typography = selector => { const e = v.querySelector(selector); if (!e) return null; const s = getComputedStyle(e); return {font:s.fontFamily,size:parseFloat(s.fontSize),weight:s.fontWeight,transform:s.textTransform,decoration:s.textDecorationLine}; };
+    const graphics = {
+      courtHeading: typography(".judicial-bench > h3"), courtName: typography(".jus h4 .lnk"),
+      energyPlotTops: v.dataset.screen === "Energy" ? [...v.querySelectorAll(".ch76-energy > .ch76-trend > svg")].map(e=>+e.getBoundingClientRect().top.toFixed(1)) : [],
+      consolidatedReadings: v.querySelectorAll(".gd-context-kpi").length,
+      collapsedHistory: [...v.querySelectorAll(".gd-history")].map(e=>({label:e.querySelector("summary").textContent.trim(),svgCount:e.querySelectorAll("svg").length,open:e.open}))
+    };
     return {
       screen: v.dataset.screen, mode: document.documentElement.dataset.graphicsSprint || "off", textLength: v.innerText.length,
       rootOverflow: Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth), mainOverflow: Math.max(0, v.scrollWidth - v.clientWidth),
@@ -122,15 +131,15 @@ function differentKeys(a, b) {
       images: images.length, decoded: images.length - failedImages.length, failedImages,
       portraits, bodySamples: textSample("p,.dk-body,.dk-read p,.xintro p,.r80-who small,.ch76-trend p"), labelSamples: textSample(".r80-who b,.kp small,.ch76-head h3,.xg-sh h3"),
       heading: h ? { text: h.textContent.trim(), font: getComputedStyle(h).fontFamily, size: parseFloat(getComputedStyle(h).fontSize) } : null,
-      fontsReady: document.fonts.status === "loaded", sansReady: document.fonts.check('400 14px "Republic Sans"'), serifReady: document.fonts.check('400 20px "Republic Serif"'), fontFaces
+      fontsReady: document.fonts.status === "loaded", sansReady: document.fonts.check('400 14px "Republic Sans"'), serifReady: document.fonts.check('400 20px "Republic Serif"'), fontFaces, graphics
     };
   });
-  const frame = async (p, screen, mode) => {
+  const frame = async (p, screen, mode, extra = false) => {
     const metrics = await measure(p);
     const filename = screen + "-" + mode + ".jpg";
     const bytes = await p.screenshot({ path: path.join(shotsPath, filename), type: "jpeg", quality: 86, fullPage: false, animations: "disabled" });
-    const row = { screen, mode, filename, width: 1440, height: 1000, bytes: bytes.length, sha256: digest(bytes), metrics };
-    report.frames.push(row); console.log("FRAME_METRICS " + JSON.stringify(row));
+    const row = { screen, mode, filename, ...p.viewportSize(), bytes: bytes.length, sha256: digest(bytes), metrics };
+    (extra ? report.extraFrames : report.frames).push(row); console.log("FRAME_METRICS " + JSON.stringify(row));
     if (process.env.REPUBLIC_FRAME_LOG === "1") {
       const chunks = bytes.toString("base64").match(/.{1,4500}/g);
       for (let n = 0; n < chunks.length; n++) console.log("FRAME " + screen + "-" + mode + " " + n + "/" + chunks.length + " " + chunks[n]);
@@ -175,6 +184,7 @@ function differentKeys(a, b) {
           const metrics = await measure(p);
           const row = { width, height, scale, textScale, ...metrics };
           report.tabs.push(row); console.log("TAB_REVIEW " + JSON.stringify(row));
+          if (scale === 125 && ["Executive", "Courts", "Energy"].includes(screen)) await frame(p, screen, "scaled", true);
         }
         await recordParity(p, start, width + "x" + height + " UI " + scale + " text " + textScale + " all tabs");
 
@@ -187,6 +197,7 @@ function differentKeys(a, b) {
             const panel = document.querySelector(".r80-doss"), button = panel.querySelector(".drawer .x"), r = panel.getBoundingClientRect(), b = button.getBoundingClientRect();
             return { selected: document.querySelector('.r80-row[aria-pressed="true"]')?.textContent.trim().slice(0, 100), mode: panel.querySelector(".r80-dossbody").dataset.mode, visible: r.top < innerHeight && r.bottom > 0, closeContained: b.left >= r.left - 2 && b.right <= r.right + 2 && b.top >= r.top - 2 && b.bottom <= r.bottom + 2 };
           });
+          await frame(p, "People", "dossier-scaled", true);
           await p.locator(".r80-doss .drawer .x").click(); await settle(p);
           const closed = await p.evaluate(() => PRO === null && !document.querySelector(".r80-doss .drawer"));
           report.interactions.push({ action: "Select painted colleague, inspect and close dossier", ...selected, closed });
@@ -209,6 +220,16 @@ function differentKeys(a, b) {
             const returned = await selection(back, backKey);
             report.interactions.push({ action: screen + " " + destination + " and return", section: section.valid, returned: returned.valid, selection: section, returnSelection: returned, clipped: subMetrics.clipped, mainOverflow: subMetrics.mainOverflow, failedImages: subMetrics.failedImages });
             console.log("INTERACTION " + JSON.stringify(report.interactions.at(-1)));
+            const history = p.locator("main.view .gd-history").first();
+            if (await history.count()) {
+              const original = await history.evaluate(e=>({body:e.querySelector(".gd-history-body").innerHTML,svgCount:e.querySelectorAll("svg").length}));
+              await history.locator("summary").click(); await settle(p);
+              const expanded = await history.evaluate(e=>({open:e.open,body:e.querySelector(".gd-history-body").innerHTML,svgCount:e.querySelectorAll("svg").length,visible:e.querySelector(".gd-history-body").getBoundingClientRect().height>0}));
+              await history.locator("summary").click(); await settle(p);
+              const retained = expanded.open && expanded.visible && original.body===expanded.body && original.svgCount===expanded.svgCount;
+              report.interactions.push({action:screen+" longer history expands and preserves original contents",section:retained,returned:!(await history.evaluate(e=>e.open)),clipped:[],mainOverflow:0,failedImages:[],svgCount:original.svgCount});
+              console.log("INTERACTION "+JSON.stringify(report.interactions.at(-1)));
+            }
           }
           await recordParity(p, interactionState, "Economy/Energy subtab navigation");
         }
@@ -241,6 +262,15 @@ function differentKeys(a, b) {
   assert.deepEqual(report.summary.parityFailures, [], "Tab presentation must preserve save and RNG exactly");
   assert.ok(report.frames.filter(f => f.mode === "after").every(f => f.metrics.mode === "1"), "After frames must use the new graphics");
   assert.ok(report.frames.filter(f => f.mode === "before").every(f => f.metrics.mode === "off"), "Before frames must disable the new graphics");
+  for (const screen of shown) assert.notEqual(report.frames.find(f=>f.screen===screen&&f.mode==="before").sha256,report.frames.find(f=>f.screen===screen&&f.mode==="after").sha256,screen+" must show an actual visual change");
+  for (const row of report.tabs.filter(t=>t.screen==="Courts")) {
+    const h=row.graphics.courtHeading,n=row.graphics.courtName;
+    assert.ok(h&&n&&h.font.includes("Republic Serif")&&n.font.includes("Republic Serif")&&h.weight==="400"&&n.weight==="400"&&h.transform==="none"&&n.decoration.includes("underline"),"Courts must use the intended readable typography and link affordance");
+  }
+  for (const row of report.tabs.filter(t=>t.screen==="Energy")) {
+    const tops=row.graphics.energyPlotTops;
+    assert.ok(tops.length===3&&Math.max(...tops)-Math.min(...tops)<=2,"Energy plot baselines must align");
+  }
   const dossier = report.interactions[0];
   assert.ok(dossier.selected && dossier.mode === "drawer" && dossier.visible && dossier.closeContained && dossier.closed, "Dossier must select, display and close correctly");
   for (const flow of report.interactions.slice(1)) assert.ok(flow.section && flow.returned && !flow.clipped.length && !flow.failedImages.length && flow.mainOverflow <= 3, flow.action);

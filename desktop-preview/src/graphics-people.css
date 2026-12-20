@@ -224,14 +224,17 @@ html[data-graphics-sprint="1"] main.view[data-screen="Courts"] .cols > div > .c.
   border-radius: 8px;
   background: linear-gradient(135deg,#1c2a34,#14202a 65%);
 }
-html[data-graphics-sprint="1"] main.view[data-screen="Courts"] .judicial-bench > h3 {
-  font-family: var(--serif, "Lora", Georgia, serif);
+/* The foundation's .c heading shorthand and CH94 input-family rule are
+   deliberately strong. This precise Court exception preserves their other
+   screens while making the institutional heading and profile links serif. */
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Courts"] .court-report .c.judicial-bench > h3 {
+  font-family: var(--serif, "Lora", Georgia, serif) !important;
   font-size: calc(27px * var(--ts,1)) !important;
-  font-weight: 400;
+  font-weight: 400 !important;
   line-height: 1.2 !important;
-  letter-spacing: -.02em;
-  text-transform: none;
-  color: #f1e5cc;
+  letter-spacing: -.02em !important;
+  text-transform: none !important;
+  color: #f1e5cc !important;
   margin: 0 0 16px;
 }
 html[data-graphics-sprint="1"] main.view[data-screen="Courts"] .judicial-alignment {
@@ -333,25 +336,29 @@ html[data-graphics-sprint="1"] main.view[data-screen="Courts"] .judicial-bench .
 }
 html[data-graphics-sprint="1"] main.view[data-screen="Courts"] .judicial-bench .jus h4,
 html[data-graphics-sprint="1"] main.view[data-screen="Courts"] .judicial-bench .jus h4 .lnk {
-  font-family: var(--serif, "Lora", Georgia, serif);
+  font-family: var(--serif, "Lora", Georgia, serif) !important;
   font-size: calc(20px * var(--ts,1)) !important;
-  font-weight: 400;
+  font-weight: 400 !important;
   line-height: 1.25;
-  letter-spacing: -.02em;
+  letter-spacing: -.02em !important;
+  text-transform: none !important;
   text-align: left;
   color: #f1e5cc;
   white-space: normal;
   word-break: normal;
   overflow-wrap: break-word;
-  text-decoration: none;
 }
 html[data-graphics-sprint="1"] main.view[data-screen="Courts"] .judicial-bench .jus h4 .lnk {
   min-height: 36px;
   padding: 0;
   max-width: 100%;
+  color: #e8ce96 !important;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 html[data-graphics-sprint="1"] main.view[data-screen="Courts"] .judicial-bench .jus h4 .lnk:hover {
-  color: #ffdfa0;
+  color: #ffdfa0 !important;
   text-decoration: underline;
   text-underline-offset: 3px;
 }

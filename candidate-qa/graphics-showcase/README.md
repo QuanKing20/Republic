@@ -1,9 +1,11 @@
 # Desktop graphics showcase
 
-This isolated candidate starts from portrait build #488 at `031ea104e7d4d6891da07daece9812a9ae60c662`.
-It changes presentation in Office, Executive, People, Courts, Economy and Energy. All 916 existing assets and the simulation/save sources remain unchanged.
+This isolated candidate started from portrait build #488 at `031ea104e7d4d6891da07daece9812a9ae60c662` and integrates its next four-identity batch at `6e871cd8dbd857b7923d8dda1092ea380efa86ee`.
+It changes presentation in Office, Executive, People, Courts, Economy and Energy. All 928 current assets and the simulation/save sources remain unchanged against that updated parent; the four new identities preserve all earlier 198 entries.
 
 `graphics-provenance.json` pins this candidate's full runtime inventory, launcher and changed source paths. Historical provenance files remain historical evidence, not replacement pins for this branch.
+
+To rederive this candidate after an authorized graphics change, use `node candidate-qa/graphics-showcase/build-graphics.cjs /path/to/exact-baseline/desktop-preview desktop-preview candidate-qa/graphics-showcase/graphics-provenance.json`. The script requires the exact batch-four baseline inventory, rejects edits outside the five new graphics files and index, and preserves all original runtime files/assets before deriving the candidate inventory and launcher pins.
 
 ## Actual browser evidence
 

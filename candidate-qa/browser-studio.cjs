@@ -40,7 +40,7 @@ try{
   // Decode every new and existing catalog image in throttled batches.
   const images=await mp.evaluate(async()=>{const names=PFL.flatMap(e=>e.b.map(b=>e.i+"abcde"[b]+".webp"));let n=0;
    for(let k=0;k<names.length;k+=12){const batch=await Promise.all(names.slice(k,k+12).map(async f=>{let i=new Image();i.src="assets/portraits/"+f;await i.decode();return i.naturalWidth>0&&i.naturalHeight>0}));n+=batch.filter(Boolean).length}return {files:n,expected:names.length}});
-  assert.equal(images.expected,890);assert.equal(images.files,890);console.log("DECODE ALL",JSON.stringify(images));
+  assert.equal(images.expected,902);assert.equal(images.files,902);console.log("DECODE ALL",JSON.stringify(images));
  }finally{await mc.close()}
 
  for(const [width,height,scale,ts] of [[1280,800,100,100],[1600,900,100,100],[1920,1080,125,120],[1440,900,125,120]]){const {c,p}=await open({st:"OH",pt:"D",sd:45123},width,height);
@@ -57,5 +57,5 @@ try{
  }
 }finally{await browser.close();await new Promise(r=>server.server.close(r))}
 const p=report.portraits, t=report.tabs;const summary={rows:p.reduce((a,r)=>a+r.rows,0),painted:p.reduce((a,r)=>a+r.painted,0),decoded:p.reduce((a,r)=>a+r.decoded,0),duplicates:p.reduce((a,r)=>a+r.duplicate,0),save:p.filter(r=>r.save).length,portraitCases:p.length,tabCases:t.length,tabOverflow:t.filter(r=>r.scroll>r.width+3||r.rootOverflow>3).map(r=>[r.screen,r.width,r.scroll,r.rootOverflow]),errors:report.errors};console.log("SUMMARY",JSON.stringify(summary));fs.writeFileSync(process.argv[3]||"browser-receipt.json",JSON.stringify({...report,summary},null,2));
-assert.equal(summary.portraitCases,16);assert.equal(summary.rows,1608);assert.equal(summary.painted,summary.rows);assert.equal(summary.decoded,summary.rows);assert.equal(summary.duplicates,0);assert.equal(summary.save,16);assert.ok(p.every(r=>r.gaps===0&&r.library===198&&!r.err));assert.equal(t.length,60);assert.ok(t.every(r=>r.text>70));assert.deepEqual(summary.tabOverflow,[]);assert.deepEqual(t.filter(r=>r.clipped>0).map(r=>[r.screen,r.width,r.scale,r.ts,r.clipped]),[],"Clipped interactive controls or text");assert.ok(t.every(r=>r.missingPortraits===0),"Unpainted visible person");assert.ok(t.every(r=>r.badChips===0),"Filing status chip wrapping or stretching");assert.deepEqual(report.errors,[]);
+assert.equal(summary.portraitCases,16);assert.equal(summary.rows,1608);assert.equal(summary.painted,summary.rows);assert.equal(summary.decoded,summary.rows);assert.equal(summary.duplicates,0);assert.equal(summary.save,16);assert.ok(p.every(r=>r.gaps===0&&r.library===202&&!r.err));assert.equal(t.length,60);assert.ok(t.every(r=>r.text>70));assert.deepEqual(summary.tabOverflow,[]);assert.deepEqual(t.filter(r=>r.clipped>0).map(r=>[r.screen,r.width,r.scale,r.ts,r.clipped]),[],"Clipped interactive controls or text");assert.ok(t.every(r=>r.missingPortraits===0),"Unpainted visible person");assert.ok(t.every(r=>r.badChips===0),"Filing status chip wrapping or stretching");assert.deepEqual(report.errors,[]);
 })().catch(async e=>{console.error(e);try{server.server.close()}catch{};process.exitCode=1});

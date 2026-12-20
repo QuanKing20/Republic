@@ -9,7 +9,7 @@ run(`render=()=>{};newGame({st:'OH',sd:1219,pt:'D',nm:'Jordan Reed',start:'citiz
 let m=run('rkFace(marcus,34)');assert.match(m,/<img class="pt pf/);let f=m.match(/src="([^"]+)"/)[1];assert.ok(fs.existsSync(root+'/'+f));
 console.log('Marcus',f,'stats',run('JSON.stringify(pid75Stats())'));
 if(initial){fs.writeFileSync(path.join(evidence,'old-save.txt'),run('saveText()'));fs.writeFileSync(path.join(evidence,'old-map.json'),run('JSON.stringify(G.pf75.m)'));process.exit(0)}
-const ids=['studio0001','studio0002','studio2001','studio2002','studio2003','studio2004','studio2005','studio2006','studio2007','studio2008','studio2009','studio2010','studio2011','studio2012'];
+const ids=['studio0001','studio0002','studio2001','studio2002','studio2003','studio2004','studio2005','studio2006','studio2007','studio2008','studio2009','studio2010','studio2011','studio2012','studio2013','studio2014','studio2015','studio2016'];
 for (const id of ids) {
  const e=JSON.parse(run('JSON.stringify(PFL.find(e=>e.i==='+JSON.stringify(id)+'))'));
  assert.equal(e.n,3)
