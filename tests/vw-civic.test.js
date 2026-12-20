@@ -8,7 +8,7 @@ test("stylesheet is attached last by scenes.js and scoped to the three screens",
   const selectors = css.split("}").map(b => b.split("{")[0].trim()).filter(Boolean).filter(s => !s.startsWith("@"));
   for (const sel of selectors) for (const part of sel.split(",")) {
     const p = part.trim();
-    assert.ok(/data-screen=|\.hq-facts|\.map-legend|\.editorial-hero\[data-k="(hq|press)"\]|\.cdc|\.view\[data-screen/.test(p) || /^\.(hq-facts|map-legend)/.test(p) || p.startsWith(".shell .editorial-hero[data-k"), "unscoped selector: " + p);
+    assert.ok(/data-screen=|\.hq-facts|\.editorial-hero\[data-k="(hq|press)"\]|\.cdc|\.view\[data-screen/.test(p) || /^\.(hq-facts|map-legend)/.test(p) || p.startsWith(".shell .editorial-hero[data-k"), "unscoped selector: " + p);
   }
 });
 test("Press hero draws a procedural newsprint plate, not the trading-floor painting", () => {
@@ -19,5 +19,6 @@ test("Press hero draws a procedural newsprint plate, not the trading-floor paint
 });
 test("Campaign hero shows facts from live state and Elections map has a legend", () => {
   assert.match(read("src/scenes.js"), /function hqFactsH\(/);
-  assert.match(read("src/hq.js"), /map-legend/);
+  assert.doesNotMatch(read("src/hq.js"), /map-legend/, "hq.js is pinned by the CH68 manifest");
+  assert.match(read("src/vw-civic.css"), /Republican Democratic/);
 });

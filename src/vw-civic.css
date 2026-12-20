@@ -51,8 +51,8 @@
 /* record + map */
 .shell .view[data-screen="Elections"] .c .row.n{padding:9px 0;border-top:1px solid #243140}
 .shell .view[data-screen="Elections"] .c .row.n b{font-weight:600;color:var(--cv-ink)}
-.map-legend{display:flex;align-items:center;gap:10px;margin:10px 0 2px;font:600 11px var(--sans);letter-spacing:.04em;color:var(--cv-mut)}
-.map-legend i{flex:1;height:8px;border-radius:2px;background:linear-gradient(90deg,#d0605a,#6c7a8e 50%,#5d8fd4);border:1px solid #0006}
+/* lean legend for the map card: drawn on the caption so hq.js (pinned by the CH68 manifest) stays untouched */
+.shell .view[data-screen="Elections"] .c:has(svg) > p.m:last-child::before{content:"Republican Democratic";display:block;margin:0 0 8px;padding:2px 8px;border-radius:2px;border:1px solid #0006;font:700 11px/16px var(--sans);letter-spacing:.06em;text-transform:uppercase;text-align:justify;text-align-last:justify;color:#fff;text-shadow:0 1px 2px #000b;background:linear-gradient(90deg,#d0605a,#6c7a8e 50%,#5d8fd4)}
 .shell .view[data-screen="Elections"] .c svg.map,.shell .view[data-screen="Elections"] .c .map{border-radius:3px}
 
 /* ---------- Office ---------- */
