@@ -1,0 +1,18 @@
+const test=require('node:test'),assert=require('node:assert/strict');
+const {newGame}=require('./harness.js');
+const starts=[['OH','D',42],['TX','R',21]];
+function start(st='OH',p='D',seed=42){const g=newGame(st,p,seed);g.run('render=function(){};tick(true)');return g;}
+// A controlled judicial ruling on a real law record, after a seeded career quarter.
+function ruling(g,status='enj',fed=false){return g.run(`(()=>{const L=mkLaw(G.lid++,'Court follow-up fixture',[{t:'sp',k:'edu',d:20}],G.n.q,0);L.items[0].st='${status}';${fed?'L.fed=1;':''}G.S[G.home].laws.push(L);return L.id})()`);}
+function count(g,id){return g.run(`G.sx.st.filter(s=>s.k==='crt'&&s.d.lid===${id}).length`);}
+function pending(g,id){return g.run(`STY.crt.scan().some(x=>x.key==='crt'+${id})`);}
+// Keep the production scheduler and its pacing/lottery; isolate its candidate type
+// so selection and deferral assertions do not depend on unrelated news weights.
+function spawn(g){g.run(`(()=>{const other=Object.keys(STY).filter(k=>k!=='crt').map(k=>[k,STY[k].scan]);try{for(const [k] of other)STY[k].scan=()=>[];sxSpawn()}finally{for(const [k,scan] of other)STY[k].scan=scan}})()`);}
+function clearDesk(g){g.run('for(const s of sxOpen())if(s.sc===G.home)sxEnd(s,"Fixture desk cleared")');}
+function fillDesk(g){g.run(`while(sxCount('home')<3)sxMake('crt',G.home,{}, {lid:-1,law:'Other court business'},'Other court business')`);}
+test('unselected court follow-up remains eligible and scans do not mutate save or RNG',()=>{for(const [st,p,seed] of starts){const g=start(st,p,seed),id=ruling(g);const before=g.run('saveText()');assert.equal(pending(g,id),true);assert.ok(g.run('saveText()')===before);assert.equal(pending(g,id),true);assert.equal(count(g,id),0);}});
+test('actual scheduler defers a ruling when the desk is full then selects it once room opens',()=>{for(const [st,p,seed] of starts){const g=start(st,p,seed),id=ruling(g);fillDesk(g);spawn(g);assert.equal(count(g,id),0);assert.equal(g.run(`!!G.sx.seen['c'+${id}]`),false);clearDesk(g);spawn(g);assert.equal(count(g,id),1);assert.equal(g.run(`!!G.sx.seen['c'+${id}]`),true);assert.equal(pending(g,id),false);clearDesk(g);spawn(g);assert.equal(count(g,id),1);}});
+test('state transition cost is assessed once, federal cost does not debit the state',()=>{for(const fed of [false,true]){const g=start(),id=ruling(g,'void',fed);clearDesk(g);const r=g.run('G.S[G.home].res');spawn(g);assert.equal(count(g,id),1);const c=g.run(`G.sx.st.find(s=>s.k==='crt'&&s.d.lid===${id}).d.cost/G.S[G.home].pop`);assert.ok(Math.abs(g.run('G.S[G.home].res')-(r-(fed?0:c)))<1e-8);const after=g.run('G.S[G.home].res');clearDesk(g);spawn(g);assert.equal(g.run('G.S[G.home].res'),after);assert.equal(count(g,id),1);}});
+test('active, expired and historical laws do not trigger a judicial story',()=>{const g=start(),ids=['active','expired','void'].map(s=>ruling(g,s));g.run(`G.S[G.home].laws.find(L=>L.id===${ids[2]}).q=-1`);for(const id of ids)assert.equal(pending(g,id),false);});
+test('pending and selected rulings survive actual save/reload and deterministic continuation',()=>{for(const [st,p,seed] of starts){const g=start(st,p,seed),id=ruling(g);fillDesk(g);spawn(g);clearDesk(g);const snapshot=g.run('saveText()');spawn(g);assert.equal(count(g,id),1);const selected=g.run('saveText()');assert.equal(g.run('loadText('+JSON.stringify(snapshot)+')'),true);spawn(g);assert.ok(g.run('saveText()')===selected);g.run('tick(true);tick(true)');const later=g.run('saveText()');assert.equal(g.run('loadText('+JSON.stringify(selected)+')'),true);g.run('tick(true);tick(true)');assert.ok(g.run('saveText()')===later);}});
