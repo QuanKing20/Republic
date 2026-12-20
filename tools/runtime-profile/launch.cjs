@@ -32,7 +32,7 @@ function manifest(profileDir){
  assert.equal(imports.schema,"republic.import-profile/1");
  assert.equal(imports.parentSha256,MANIFEST_PIN);
  // Worker recovery and Continue ordering retain the original base pins.
- m.files["src/save-browser.js"].overlaySha256="f068332694c39eaa4af4e14adaf12de5b8f39ab62790fb61a5e58d9d8670f320";
+ m.files["src/save-browser.js"].overlaySha256="ecf100a65140d2863d87765ab00924851cf23520e191b668d9a72e0791e6debe";
  m.files["src/menu.js"].overlaySha256="67863c98e69e253ec4dece29ebf80854e32ac3e39834b49cfb32335aadb31e7d";
  // Extend the verified profile in memory. Keep its original manifest and
  // historical save adapter intact for baseline and package comparisons.
