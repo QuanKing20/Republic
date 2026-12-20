@@ -1,0 +1,196 @@
+--- a/src/story.js
++++ b/src/story.js
+@@ -51,9 +51,16 @@
+ }
+ function sxMake(k,sc,cast,d,why,slant){const X=G.sx,s={id:X.sid++,k,q:G.n.q,t0:G.n.q,sc,stg:0,open:1,cast,d:d||{},log:[],act:[],why:why||"",slant:slant||{},pend:0,ign:0,urg:0};const prev=sxPrior(k,sc,cast,G.n.q,X.hist);if(prev)s.prior={id:prev.id,t:prev.t,out:prev.out,end:prev.end};X.st.push(s);return s}
+ function sxLog(s,t,you){s.log.push({q:G.n.q,d:dt(),t,y:you?1:0})}
+-function sxStage(s,n){s.stg=n;s.t0=G.n.q;s.pend=0}
++// A receipt belongs to one particular prompt, never the story as a whole.
++const sxReceiptDue=it=>it.q+(it.dl==null?2:it.dl);
++function sxReceiptMatches(s,it){return !!(s&&s.open&&s.pend&&it&&it.k==="sx"&&it.sid==s.id&&
++ (it.stage==null?it.key==="sx"+s.id+"-"+s.stg:it.stage===s.stg)&&
++ sxReceiptDue(it)===s.due&&(s.askId==null||it.id===s.askId))}
++function sxRetire(s,reason){for(const it of G.inbox)if(it.k==="sx"&&it.sid==s.id&&it.st==="open"){it.st="done";it.res=reason;it.end=G.n.q}
++ if(G.sx.halt&&G.sx.halt.sid==s.id)G.sx.halt=null}
++function sxStage(s,n){sxRetire(s,"The situation moved to a new stage.");s.stg=n;s.t0=G.n.q;s.pend=0;delete s.askId}
+ function sxEnd(s,t){if(!s.open)return;s.open=0;s.end=G.n.q;if(t)sxLog(s,t);const X=G.sx;X.hist.unshift({id:s.id,k:s.k,q:s.q,end:G.n.q,sc:s.sc,t:s.t,out:t||"",you:s.act.length,actors:sxCastKeys(s.cast)});if(s.t&&s.sc)alog("crisis",`${sn(s.sc)}: ${s.t}${t?" — "+t:""}`,{w:s.act.length?2:1,st:s.sc,ids:s.act.length?[0]:[]});if(X.hist.length>40)X.hist.pop();
+- const it=G.inbox.find(i=>i.k=="sx"&&i.sid==s.id&&i.st=="open");if(it){it.st="expired";it.res=s.t?`“${s.t}” closed: ${t||"the story ended."}`:(t||"Overtaken by events.")}}
++ s.pend=0;delete s.askId;sxRetire(s,s.t?`“${s.t}” closed: ${t||"the story ended."}`:(t||"Overtaken by events."))}
+ // the three outlets report each development in their own way; interest depends on theme, region and their investigative priorities
+ function sxCover(s,h,d,her,dis){const X=G.sx,lean=G.S[s.sc]?G.S[s.sc].lean:0;news(h,d);
+  for(const o of["led","her","dis"]){const w=(OUTX[o].w[s.k]||1)*(o=="her"?1+Math.max(0,lean)/60:o=="dis"?1+Math.max(0,-lean)/60:1)*(s.sc==G.home?1.3:1);if(hn(s.id*7+G.n.q,o.length+s.stg)>.42*w+.25&&o!="led")continue;
+@@ -68,39 +75,55 @@
+ //  wait    - you have acted and the world has not answered yet
+ //  read    - nothing to decide; the file is a briefing (or an investigation for integrity cases)
+ //  outcome - the story is over
+-function sxLiveAsk(s){if(!s.open||!s.pend||s.sc!=G.home)return null;const a=sxAskOf(s);return a&&a.opts.some(o=>!o.lock)?a:null}
++function sxLiveAsk(s){if(!s.open||!s.pend||s.sc!=G.home||s.due<G.n.q)return null;const a=sxAskOf(s);return a&&a.opts.some(o=>!o.lock)?a:null}
+ function sxStatus(s){if(!s.open)return{k:"outcome",lbl:"View outcome",stamp:"CLOSED"};
+  const a=sxLiveAsk(s);if(a){const left=s.due-G.n.q;return{k:"decide",a,left,lbl:left<=0?"Decide now":"Review decision",stamp:s.urg?"BREAKING":"DEVELOPING"}}
+  if(s.sc!=G.home)return{k:"read",lbl:"Read briefing",stamp:"DEVELOPING"};
+  if(s.acted||s.act.some(x=>x.q==G.n.q))return{k:"wait",lbl:"Awaiting response",stamp:"AWAITING RESPONSE"};
+  return{k:"read",lbl:s.k=="cor"?"View investigation":"Read briefing",stamp:"DEVELOPING"}}
+-function sxAsk(s,urg){if(s.sc!=G.home)return;const T=STY[s.k],a=sxAskOf(s);if(!a||!a.opts.some(o=>!o.lock)||s.pend)return;s.pend=1;s.asked=1;s.acted=0;s.due=G.n.q+(a.dl==null?2:a.dl);s.urg=urg?1:0;
+- const e=a.mid?{mid:a.mid}:{},it=post("sx",{key:"sx"+s.id+"-"+s.stg,sid:s.id,t:a.t,body:a.body,why:a.why,dl:a.dl==null?2:a.dl,opts:a.opts.filter(o=>!o.lock).map(o=>({id:o.id,l:o.l})).concat([{id:"go",l:"Open the case file"}]),pri:urg?3:1,...e});
+- if(it&&urg&&!G.sx.halt)G.sx.halt={sid:s.id,t:a.t}}
++function sxAsk(s,urg){if(!s.open||s.sc!=G.home)return;const a=sxAskOf(s);if(!a||!a.opts.some(o=>!o.lock)||s.pend)return;sxRetire(s,"Superseded by a new decision.");s.pend=1;s.asked=1;s.acted=0;s.due=G.n.q+(a.dl==null?2:a.dl);s.urg=urg?1:0;
++ const e=a.mid?{mid:a.mid}:{},it=post("sx",{key:"sx"+s.id+"-"+s.stg,sid:s.id,stage:s.stg,due:s.due,t:a.t,body:a.body,why:a.why,dl:a.dl==null?2:a.dl,opts:a.opts.filter(o=>!o.lock).map(o=>({id:o.id,l:o.l})).concat([{id:"go",l:"Open the case file"}]),pri:urg?3:1,...e});
++ if(it){s.askId=it.id;if(urg&&!G.sx.halt)G.sx.halt={sid:s.id,t:a.t}}}
+ // choosing "Wait" means wait: the same stage does not ask again for three quarters (a new stage always may)
+ function sxMuted(s){return !!(s.mute&&s.mute.stg==s.stg&&G.n.q<s.mute.q)}
+-function sxDo(sid,oid){return sxRng(()=>sxDo0(sid,oid))}
+-function sxDo0(sid,oid){const s=G.sx.st.find(x=>x.id==sid);if(!s||!s.open||!s.pend)return"";const T=STY[s.k],a=sxAskOf(s),o=a&&a.opts.find(x=>x.id==oid);if(!o||o.lock){msg=o&&o.lock?"Not available: "+o.lock:"";render();return""}
+- const stage=s.stg,res=T.act(s,oid);if(res===false)return"";s.used=s.used||{};s.used[stage+":"+oid]=1;s.act.push({q:G.n.q,d:dt(),t:o.l,r:res||"",stage});if(!s.open){const h=G.sx.hist.find(x=>x.id===s.id);if(h)h.you=s.act.length}s.acted=1;sxLog(s,`You: ${o.l}${res?" — "+res:""}`,1);
++function sxDo(sid,oid,stage,due,askId){return sxRng(()=>sxDo0(sid,oid,stage,due,askId))}
++function sxDo0(sid,oid,expectedStage,expectedDue,expectedId){const s=G.sx.st.find(x=>x.id==sid);
++ if(!s||!s.open||!s.pend||s.sc!=G.home||s.due<G.n.q||(expectedStage!=null&&s.stg!==expectedStage)||(expectedDue!=null&&s.due!==expectedDue)||(expectedId!=null&&s.askId!==expectedId))return"";
++ const T=STY[s.k],a=sxAskOf(s),o=a&&a.opts.find(x=>x.id==oid);if(!o||o.lock){msg=o&&o.lock?"Not available: "+o.lock:"";render();return""}
++ const stage=s.stg,promptId=s.askId,it=G.inbox.find(i=>i.st==="open"&&sxReceiptMatches(s,i)),res=T.act(s,oid);if(res===false)return"";s.used=s.used||{};s.used[stage+":"+oid]=1;s.act.push({q:G.n.q,d:dt(),t:o.l,r:res||"",stage});if(!s.open){const h=G.sx.hist.find(x=>x.id===s.id);if(h)h.you=s.act.length}if(s.stg===stage&&s.askId===promptId)s.acted=1;sxLog(s,`You: ${o.l}${res?" — "+res:""}`,1);
+  // a decision stays open until you say you are done or the deadline passes, so you can do several things in one quarter
+- const nx=s.open?sxAskOf(s):null,more=nx&&nx.opts.some(x=>!x.lock&&x.id!="ign"),it=G.inbox.find(i=>i.k=="sx"&&i.sid==sid&&i.st=="open");
++ if(!s.open||s.stg!==stage||s.askId!==promptId||!s.pend){if(it){it.st="done";it.res=res||o.l;it.end=G.n.q}msg=res||"";render();return res||o.l}
++ const nx=sxAskOf(s),more=nx&&nx.opts.some(x=>!x.lock&&x.id!="ign");
+  if(G.sx.halt&&G.sx.halt.sid==sid)G.sx.halt=null;
+  if(oid=="ign"||!more||!s.open||T.once){s.pend=0;if(oid=="ign")s.mute={stg:s.stg,q:G.n.q+4};if(it){it.st="done";it.res=res||o.l;it.end=G.n.q}}else if(it){it.opts=nx.opts.filter(o=>!o.lock).map(o=>({id:o.id,l:o.l})).concat([{id:"go",l:"Open the case file"}]);it.body=nx.body}
+  msg=res||"";render();return res||o.l}
+ // optional involvement in stories elsewhere: no inbox pressure, just a call or a statement if you want it
+-function sxOther(sid,oid){return sxRng(()=>{const s=G.sx.st.find(x=>x.id==sid);if(!s||!s.open||s.oth||G.off<0)return;const g=s.cast.g&&s.cast.g.id!=null?who(s.cast.g.id):sxGov(s.sc);
+- if(oid=="call"){if(!sxSlot())return render();remember(g,"help",3,"you called to offer support",0);s.oth=1;sxLog(s,`You called Gov. ${g.nm}: “Washington is watching.”`,1);s.act.push({q:G.n.q,d:dt(),t:"Called the governor",r:""});msg=`${g.nm} took your call.`}
++function sxOtherGov(s){return (s.cast.g&&s.cast.g.id!=null?who(s.cast.g.id):null)||sxGov(s.sc)}
++function sxOther(sid,oid){return sxRng(()=>{const s=G.sx.st.find(x=>x.id==sid);if(!s||!s.open||s.sc==G.home||s.oth||G.off<0||!["call","say"].includes(oid))return;const g=sxOtherGov(s);
++ if(oid=="call"){if(!g){msg="No governor is available to call.";return render()}if(!sxSlot())return render();remember(g,"help",3,"you called to offer support",0);s.oth=1;sxLog(s,`You called Gov. ${g.nm}: “Washington is watching.”`,1);s.act.push({q:G.n.q,d:dt(),t:"Called the governor",r:""});msg=`${g.nm} took your call.`}
+  else{pub("press",.15,`You spoke up about ${sn(s.sc)}`);remember(g,"note",1,"you commented on their state’s crisis",0);s.oth=1;sxLog(s,"You commented publicly.",1);s.act.push({q:G.n.q,d:dt(),t:"Commented publicly",r:""})}render()})}
+-function sxInbox(it,oid,done){if(oid=="go"){it.st="open";tab="Stories";SXV=it.sid;return render()}const r=sxDo(it.sid,oid),st=G.sx.st.find(x=>x.id==it.sid);if(!r&&it.st=="open")return;/* the item stays open while the story still has decisions waiting */if(it.st=="open"&&!(st&&st.open&&st.pend))done(r||"Done.")}
+-function sxExpire(it){const s=G.sx.st.find(x=>x.id==it.sid);if(!s||!s.open)return;if(s.pend){s.pend=0;if(s.acted){it.res=`You acted on “${s.t||"the story"}”, then let the rest of the deadline pass.`;return}s.ign++;const T=STY[s.k];const r=T.auto?T.auto(s):"";if(s.k!="out")sxLog(s,"You let the moment pass"+(r?": "+r:"."),1);it.res=`You let the moment pass${s.t?` on “${s.t}”`: ""}. ${r||"The matter went forward without you."}`}}
++function sxInbox(it,oid,done){const s=G.sx.st.find(x=>x.id==it.sid);
++ if(!sxReceiptMatches(s,it)){done("This decision is no longer current.");return render()}
++ if(oid=="go"){tab="Stories";SXV=it.sid;return render()}
++ if(s.due<G.n.q)return render();const r=sxDo(it.sid,oid,s.stg,s.due,s.askId);
++ if(it.st==="open"&&!(s.open&&s.pend))done(r||"Decision closed.")}
++function sxExpire(it){const s=G.sx.st.find(x=>x.id==it.sid);if(!sxReceiptMatches(s,it)){it.res=it.res||"This decision is no longer current.";return}
++ s.pend=0;delete s.askId;if(G.sx.halt&&G.sx.halt.sid==s.id)G.sx.halt=null;
++ if(s.acted){it.res=`You acted on “${s.t||"the story"}”, then let the rest of the deadline pass.`;return}s.ign++;const T=STY[s.k];const r=T&&T.auto?T.auto(s):"";if(s.k!="out")sxLog(s,"You let the moment pass"+(r?": "+r:"."),1);it.res=`You let the moment pass${s.t?` on “${s.t}”`: ""}. ${r||"The matter went forward without you."}`}
+ // ---- the quarterly tick
+ function sxTick(){sxInit();return sxRng(sxTick0)}
+ function sxTick0(){const X=G.sx;X.halt=null;if(typeof pfAssign=="function")pfAssign();const q=G.n.q;
++ // Old save receipts with dl=0 were posted using a two-quarter fallback.
++ // Reconcile their saved inbox deadline without changing any other inbox kind.
++ for(const it of G.inbox){if(it.k!=="sx"||it.st!=="open"||it.stage!=null)continue;
++  const s=X.st.find(x=>x.id==it.sid);if(!sxReceiptMatches(s,it))continue;
++  it.due=sxReceiptDue(it);if(it.due<=q){it.st="expired";it.end=q;sxExpire(it)}}
++
+  govTick();bizTick();ooTick();crewTick();grTick();enTick();frTick();alTick();
+  // An out-of-office file cannot outlive the office. Election night stops the clock, so the
+  // guard runs here rather than waiting on the story's own step to notice.
+  for(const s of sxOpen())if(s.k==="out"&&G.off>=0)sxEnd(s,"You returned to office.");
+- for(const s of sxOpen()){const T=STY[s.k];if(!T)continue;if(s.pend&&!sxLiveAsk(s)&&s.sc==G.home)s.pend=0;try{T.step(s)}catch(e){sxEnd(s,"The story fizzled out.")}if(s.open&&!s.pend&&!(T.once&&s.act.length)&&!sxMuted(s))sxAsk(s,!s.asked&&T.urgent&&T.urgent(s))}
++ for(const s of sxOpen()){const T=STY[s.k];if(!T)continue;if(s.pend&&!sxLiveAsk(s)&&s.sc==G.home){sxRetire(s,"No decisions remain available at this stage.");s.pend=0;delete s.askId;}try{T.step(s)}catch(e){sxEnd(s,"The story fizzled out.")}if(s.open&&!s.pend&&!(T.once&&s.act.length)&&!sxMuted(s))sxAsk(s,!s.asked&&T.urgent&&T.urgent(s))}
+  if(q>=1)sxSpawn();for(const s of sxOpen())if(!s.asked&&!s.pend&&s.sc==G.home){const T=STY[s.k];sxAsk(s,T.urgent&&T.urgent(s))}
+  intTick();chrTick();
+  X.st=X.st.filter(s=>s.open||q-(s.end||0)<20);X.pr=X.pr.filter(p=>q-p.q<24)}
+--- a/src/storyui.js
++++ b/src/storyui.js
+@@ -9,7 +9,7 @@
+ // A decision is the page's headline, not a footnote under a timeline: what is being decided,
+ // the deadline, the body, and every option with its real cost printed on the key.
+ function sxDecH(s){const st=sxStatus(s),a=st.a;if(!a)return st.k==="outcome"?"":`<p class="m dec0">${st.k==="wait"?"You have made your move. The people involved will respond; watch the file and the papers.":st.k==="read"&&s.sc!=G.home?"This is not your state's case. You can follow it here and weigh in below.":"Nothing needs your decision right now. The case is developing, and you will be told when it does."}</p>`;
+- const left=st.left;return`<div class="dec" style="--k:${sxKc(s)}"><div class="row decision-heading"><b>${esc(a.t)}</b><small class="m">${left<=0?"decide this quarter":left==1?"by next quarter":left+" quarters left"}</small></div>${sxDecisionBody(s,a)}${sxOptsH(s,a)}</div>`}
++ const left=st.left,available=a.opts.filter(o=>!o.lock).length;return`<div class="dec" style="--k:${sxKc(s)}"><div class="row decision-heading"><b>${esc(a.t)}</b><small class="m">${left<=0?"Decide this quarter":left==1?"By next quarter":left+" quarters left"}</small></div><div class="sx-decision-status"><span><small>Deadline</small><strong>${esc(qlab(s.due))}</strong></span><span><small>Available choices</small><strong>${available} of ${a.opts.length}</strong></span><span><small>Schedule slots</small><strong>${G.cap}</strong></span></div>${sxDecisionBody(s,a)}${sxOptsH(s,a)}</div>`}
+ // The record of what the player actually chose, with the consequence the model returned.
+ function sxPartH(s){return s.act.length?`<div class="case-part"><small class="command-kicker">Your part, recorded</small>${s.act.map(x=>`<div class="n"><small class="m">${esc(x.d||qlab(x.q||G.n.q))}</small> ${esc(x.t)}${x.r?` — ${esc(x.r)}`:""}</div>`).join("")}</div>`:""}
+ 
+@@ -35,7 +35,7 @@
+  ${s.prior?`<aside class="case-history"><small class="command-kicker">Earlier case involving the same participants</small><b>${esc(s.prior.t)}</b><small class="m">${esc(qlab(s.prior.end))} · ${esc(s.prior.out)}</small><p class="m">Related history, not necessarily the cause of this new development.</p></aside>`:""}
+  <div class="story-label">Developments</div><ol class="tl">${s.log.map(e=>`<li class="${e.y?"you":""}"><small class="m">${esc(e.d)}</small> ${esc(e.t)}</li>`).join("")}</ol>
+  ${full?sxPressH(s):""}</details>
+- ${!full&&s.open?`<button class="s" onclick="SXV=${s.id};tab='Stories';render()">Open the file</button>`:""}${full&&s.open&&s.sc!=G.home&&G.off>=0?(s.oth?`<p class="m"><small>You have weighed in.</small></p>`:`<div class="dec" style="--k:${c[0]}"><b>Not your state, but you can weigh in</b><div class="opts"><button class="s" onclick="sxOther(${s.id},'call')">Call the governor (1 slot)</button> <button class="s" onclick="sxOther(${s.id},'say')">Make a statement</button></div></div>`):""}</article>`}
++ ${!full&&s.open?`<button class="s" onclick="SXV=${s.id};tab='Stories';render()">Open the file</button>`:""}${full&&s.open&&s.sc!=G.home&&G.off>=0?(s.oth?`<p class="m"><small>You have weighed in.</small></p>`:`<div class="dec" style="--k:${c[0]}"><b>Not your state, but you can weigh in</b><div class="opts"><button class="s" ${!sxOtherGov(s)||G.cap<1?'disabled title="'+(!sxOtherGov(s)?'No governor available':'Schedule is full')+'"':''} onclick="sxOther(${s.id},'call')">Call the governor (1 slot)</button> <button class="s" onclick="sxOther(${s.id},'say')">Make a statement</button></div></div>`):""}</article>`}
+ 
+ function vSt(){const X=G.sx,open=sxOpen(),home=open.filter(s=>s.sc==G.home),els=open.filter(s=>s.sc!=G.home),sel=SXV!=null?X.st.find(s=>s.id==SXV):null,closed=X.st.filter(s=>!s.open).slice(-4).reverse();
+  const front=["led","her","dis"].map(o=>{const sk={},it=X.pr.filter(p=>p.o==o).sort((a,b)=>(b.sc==G.home)-(a.sc==G.home)).filter(p=>{if(p.sc==G.home)return 1;if(sk[p.k])return 0;return sk[p.k]=1}).slice(0,2);return`<div class="paper press-edition press-compact" data-outlet="${esc(o)}"><div class="mast">${esc(OUT[o].n)}</div><small class="m">${esc(OUT[o].s)} · reaches ${esc(OUTX[o].aud)}</small>${it.length?it.map(p=>`<div class="hd"><b>${esc(p.h)}</b><br><small class="m">${esc(p.d.slice(0,150))}${p.d.length>150?"…":""}</small></div>`).join(""):`<p class="m"><small>Nothing in this paper yet.</small></p>`}</div>`}).join("");
+@@ -63,7 +63,7 @@
+  const split=l=>{const m=String(l).match(/[(]([^)]*slot[^)]*)[)] *$/i)||String(l).match(/[(]([$][^)]*)[)]/);return m?{t:l.replace(m[0]," ").trim(),c:m[1]}:{t:l,c:""}};
+  const btn=(o,i)=>{const q=split(o.l),cost=q.c?`<small class="opt-cost">${esc(q.c)}</small>`:"";// No option is primary by position: a bright key marks what the game recommends, and a story
+  // option never is. Every live option reads as available, equally weighted.
+- const rec=o.rec?" rec":"";return o.lock?`<button class="s lk" disabled title="${esc(o.lock)}">${esc(q.t)}${cost}<small>${esc(o.lock)}</small></button>`:`<button class="s av${rec}" onclick="sxDo(${s.id},'${o.id}')">${esc(q.t)}${cost}</button>`};
++ const rec=o.rec?" rec":"";return o.lock?`<button class="s lk" disabled title="${esc(o.lock)}">${esc(q.t)}${cost}<small>${esc(o.lock)}</small></button>`:`<button class="s av${rec}" onclick="sxDo(${s.id},'${o.id}',${s.stg},${s.due},${s.askId??'null'})">${esc(q.t)}${cost}</button>`};
+  if(!a.opts.some(o=>o.g))return`<div class="opts">${a.opts.map(btn).join(" ")}</div>`;
+  const gs=[];a.opts.forEach((o,i)=>{const k=o.g||"Other";let g=gs.find(x=>x.k==k);if(!g)gs.push(g={k,o:[]});g.o.push([o,i])});
+  return gs.map(g=>`<div class="og"><small class="m decision-group-label">${esc(g.k)}</small><div class="opts">${g.o.map(x=>btn(x[0],x[1])).join(" ")}</div></div>`).join("")}
+--- a/src/ch94-typography.css
++++ b/src/ch94-typography.css
+@@ -6,3 +6,40 @@
+ html[data-ch94] main.view[data-screen="State"] .nation-metric-indicator,
+ html[data-ch94] main.view:is([data-screen="Economy"],[data-screen="Energy"],[data-screen="History"]) .ch59-dateline b,
+ html[data-ch94] main.view[data-screen="Economy"] svg.chart text.ax{font-size:12px!important}
++
++/* Desktop editorial system: keep the Chamber's seat map, portrait crops and
++   chart labels intact. Roles below are text, not a blanket re-sizing of cards. */
++@media(min-width:1000px){
++html[data-ch94="1"][data-ch79="on"] .shell main.view{
++ --rp-caption:max(12px,calc(12px * var(--ts,1)));
++ --rp-prose:max(14px,calc(14px * var(--ts,1)));
++}
++html[data-ch94="1"][data-ch79="on"] .shell main.view :is(button,input,select,textarea){
++ font-family:var(--sans)!important;
++}
++html[data-ch94="1"][data-ch79="on"] .shell main.view :is(.command-kicker,.cir-kicker,.report-hero-heading small,.scene-heading small,.dfl){
++ font-size:var(--rp-caption)!important;line-height:1.4!important;letter-spacing:.065em!important;
++}
++html[data-ch94="1"][data-ch79="on"] .shell main.view :is(.kp small,.kp span,.ch59-dateline b){
++ font-size:var(--rp-caption)!important;line-height:1.4!important;overflow-wrap:break-word;
++}
++html[data-ch94="1"][data-ch79="on"] .shell main.view :is(.kp b,.k b,.ch76-reading strong,.ch76-bar b,.ch57-count){
++ font-variant-numeric:tabular-nums lining-nums;letter-spacing:0;
++}
++/* Narrative, legal and institutional screens: deliberate, readable prose. */
++html[data-ch94="1"][data-ch79="on"] .shell main.view:is([data-screen="Office"],[data-screen="Stories"],[data-screen="People"],[data-screen="Elections"],[data-screen="Draft"],[data-screen="Laws"],[data-screen="Executive"],[data-screen="Courts"],[data-screen="News"],[data-screen="History"]) :is(.c>p,.case-stakes p,.story-now p,.case-history small,.career-brief p){
++ font-family:var(--sans);font-size:var(--rp-prose);line-height:1.55;overflow-wrap:break-word;
++}
++/* Analytical screens and legislative workspace: comparable numbers, clear labels. */
++html[data-ch94="1"][data-ch79="on"] .shell main.view:is([data-screen="Legislature"],[data-screen="Justice"],[data-screen="State"],[data-screen="Economy"],[data-screen="Energy"]) :is(.economic-breakdown,.just-brief p,.nation-metric-indicator,.ch59-dateline,.ch76-head>span){
++ font-family:var(--sans);font-size:var(--rp-caption);line-height:1.45;font-variant-numeric:tabular-nums;
++}
++/* Section headings maintain natural case and don't acquire excess tracking.
++   Exclude Legislature's custom chamber panels and seating labels. */
++html[data-ch94="1"][data-ch79="on"] .shell main.view:not([data-screen="Legislature"]) .c>h3{
++ letter-spacing:.015em!important;line-height:1.35;overflow-wrap:break-word;
++}
++html[data-ch94="1"][data-ch79="on"] .shell main.view[data-screen="Stories"] :is(.decision-heading>small,.decision-group-label,.opt-cost){
++ font-size:var(--rp-caption)!important;line-height:1.4!important;letter-spacing:.02em!important;
++}
++}
+--- a/src/stories-laws.css
++++ b/src/stories-laws.css
+@@ -147,3 +147,31 @@
+ body[data-ss=b] .view[data-screen=Stories] .scene{border-top-width:1px;padding:var(--ch-s2) 0}
+ body[data-ss=b] .view[data-screen=Stories] .scene .cap{padding:0;min-height:0}
+ body[data-ss=b] .view[data-screen=Stories] .story-columns>div:first-child .case:first-child{border-top-width:2px;padding-top:var(--ch-s3)}
++
++/* Decision briefing: real deadline, availability and remaining schedule capacity. */
++@media(min-width:1000px){
++html[data-ch94="1"] main.view[data-screen="Stories"] .sx-decision-status{
++ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;
++ background:rgba(9,16,24,.55);border:1px solid var(--ch-line,#414b52);
++ border-left:3px solid var(--k,#b99a62);border-radius:3px;margin:12px 0;padding:9px 0;
++}
++html[data-ch94="1"] main.view[data-screen="Stories"] .sx-decision-status>span{
++ min-width:0;display:flex;flex-direction:column;gap:4px;padding:0 12px;
++}
++html[data-ch94="1"] main.view[data-screen="Stories"] .sx-decision-status>span+span{
++ border-left:1px solid var(--ch-line,#414b52);
++}
++html[data-ch94="1"] main.view[data-screen="Stories"] .sx-decision-status small{
++ font:400 max(12px,calc(12px * var(--ts,1)))/1.4 var(--sans);color:var(--ch-soft,#aebbc3);
++}
++html[data-ch94="1"] main.view[data-screen="Stories"] .sx-decision-status strong{
++ font:700 max(15px,calc(15px * var(--ts,1)))/1.3 var(--sans);color:var(--ch-ink,#e8e4db);
++ font-variant-numeric:tabular-nums;overflow-wrap:break-word;
++}
++}
++html:not([data-ch94="1"]) main.view[data-screen="Stories"] .sx-decision-status{
++ display:flex;flex-wrap:wrap;gap:8px 16px;margin:8px 0;
++}
++html:not([data-ch94="1"]) main.view[data-screen="Stories"] .sx-decision-status>span{
++ display:flex;flex-direction:column;gap:2px;
++}
