@@ -25,6 +25,10 @@ try{
    try{await p.evaluate(([scale,ts])=>{stSet("sc",scale,true);stSet("ts",ts,true)},[scale,ts]);
     for(const t of tabs){await goto(p,t);const d=await p.evaluate(()=>{const v=document.querySelector("main.view"),bounds=v.getBoundingClientRect();const clipped=[...v.querySelectorAll("button,select,input,th,td,small")].filter(x=>x.clientWidth>0&&x.scrollWidth>x.clientWidth+3).length;const badChips=[...v.querySelectorAll(".rk-open>.rk-tag")].filter(x=>x.scrollWidth>x.clientWidth+2||x.getBoundingClientRect().height>45||getComputedStyle(x).whiteSpace!=="nowrap").length;return {badChips,screen:v.dataset.screen,text:v.innerText.length,width:v.clientWidth,scroll:v.scrollWidth,rootOverflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,clipped,bounds:[Math.round(bounds.width),Math.round(bounds.height)]}});
        report.tabs.push({width,height,scale,ts,...d});console.log("TAB",JSON.stringify(report.tabs.at(-1)));
+       if(t==="People"&&scale===125&&width===1440){
+         await p.locator(".r80-row").first().click();await p.waitForSelector(".r80-doss .drawer .x");const panel=await p.evaluate(()=>{const d=document.querySelector(".r80-doss"),x=d.querySelector(".drawer .x"),grid=document.querySelector(".r80-grid"),r=d.getBoundingClientRect(),b=x.getBoundingClientRect();return {mode:d.dataset.mode,areas:getComputedStyle(grid).gridTemplateAreas,inside:b.left>=r.left-2&&b.right<=r.right+2&&b.top>=r.top-2&&b.bottom<=r.bottom+2,visible:r.top<innerHeight&&r.bottom>0}});console.log("DOSSIER",JSON.stringify(panel));assert.ok(panel.inside&&panel.visible&&panel.mode==="drawer"&&panel.areas.startsWith('\"dossier list\"'),"Selected dossier must be visible and close control contained");await p.locator(".r80-doss .drawer .x").click();
+       }
+
        if(process.env.REPUBLIC_SHOTS){fs.mkdirSync(process.env.REPUBLIC_SHOTS,{recursive:true});await p.screenshot({path:path.join(process.env.REPUBLIC_SHOTS,t+"-"+width+".png")})}
     }
    }finally{await c.close()}

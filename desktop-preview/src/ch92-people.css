@@ -56,3 +56,20 @@ html[data-ch92] .r80-ws{container:roster-shell / inline-size}
   html[data-ch92] .r80-ws .r80-cols{grid-template-columns:54px minmax(0,1fr) 32px minmax(0,1fr);grid-template-rows:auto auto;gap:3px 8px}
   html[data-ch92] .r80-ws .r80-cols>button:last-child{grid-column:3/5;grid-row:2}
 }
+/* Dossier is embedded in the roster panel, not a screen-level overlay. */
+html[data-ch92] .r80-ws .r80-doss .drawer .x{
+  position:sticky!important;float:right;top:0;right:auto!important;z-index:3;
+  width:28px;height:28px;margin:0 0 5px 6px;padding:0!important;line-height:1;
+  border:1px solid #657581!important;border-radius:5px!important;
+  background:#22313d!important;color:#eadab5!important;
+}
+html[data-ch92] .r80-ws .r80-doss .profile-identity .t{padding-right:0}
+@container roster-shell (max-width:1100px){
+  html[data-ch92] .r80-ws .r80-grid:has(.r80-doss[data-mode="drawer"]){grid-template-areas:"dossier list" "rail list"}
+  html[data-ch92] .r80-ws .r80-doss .profile-identity{display:grid;gap:8px;padding:10px;justify-items:start}
+  html[data-ch92] .r80-ws .r80-doss .profile-identity h2{font-size:22px!important;overflow-wrap:anywhere}
+  html[data-ch92] .r80-ws .r80-doss .profile-portrait img{width:80px;height:100px;object-fit:cover}
+}
+@container roster (max-width:779px){
+  html[data-ch92] .r80-ws .r80-cols>span:nth-child(2){font-size:0}
+}
