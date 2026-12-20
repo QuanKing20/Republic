@@ -30,8 +30,18 @@ async function saveBrowserInit(){
 // Ordinary and offline/file storage remain unchanged.
 // A worker failure is a failed save, never a delayed snapshot of newer game state.
 let SBWorker=null,SBWorkerId=0,SBWorkerPending=new Map(),SBWriteTail=Promise.resolve();
-function saveWorkerEnabled(){return SB.enabled&&typeof location!=="undefined"&&/^https?:$/.test(location.protocol)&&new URLSearchParams(location.search).get("saveworker")!=="0"&&typeof Worker==="function"}
+function saveWorkerEnabled(){return SB.enabled&&!SB.workerUnavailable&&typeof location!=="undefined"&&/^https?:$/.test(location.protocol)&&new URLSearchParams(location.search).get("saveworker")!=="0"&&typeof Worker==="function"}
 function saveWorkerReset(w,err){if(SBWorker===w)SBWorker=null;try{w.terminate()}catch(e){}for(const [id,p] of SBWorkerPending){if(p.worker===w){clearTimeout(p.timer);SBWorkerPending.delete(id);p.reject(err)}}}
+// A failed worker script can remain unavailable until the launcher restarts.
+// Reject every outstanding request. Only new requests may use synchronous
+// serialization in this tab. Reloading the page tries the configured worker again.
+function saveWorkerUnavailable(w,message){
+ if(w!==SBWorker)return;
+ SB.workerUnavailable=true;
+ const error=Error(message);
+ error.name="SaveWorkerError";
+ saveWorkerReset(w,error);
+}
 function saveWorkerSnapshot(){
  if(!saveWorkerEnabled())return Promise.resolve(saveText());
  let w=SBWorker;
@@ -39,12 +49,12 @@ function saveWorkerSnapshot(){
   try{w=new Worker("src/save-worker.js")}catch(e){return Promise.resolve(saveText())}
   SBWorker=w;
   w.onmessage=e=>{const p=SBWorkerPending.get(e.data?.id);if(!p||p.worker!==w)return;clearTimeout(p.timer);SBWorkerPending.delete(e.data.id);if(typeof e.data.text==="string"&&e.data.text.length)p.resolve(e.data.text);else p.reject(Error("Snapshot serialization failed"))};
-  w.onerror=()=>saveWorkerReset(w,Error("Snapshot worker failed"));
-  w.onmessageerror=()=>saveWorkerReset(w,Error("Snapshot response could not be decoded"));
+  w.onerror=()=>saveWorkerUnavailable(w,"Snapshot worker failed");
+  w.onmessageerror=()=>saveWorkerUnavailable(w,"Snapshot response could not be decoded");
  }
  const id=++SBWorkerId;
  return new Promise((resolve,reject)=>{
-  const timer=setTimeout(()=>saveWorkerReset(w,Error("Snapshot worker timed out")),30000);
+  const timer=setTimeout(()=>saveWorkerUnavailable(w,"Snapshot worker timed out"),30000);
   SBWorkerPending.set(id,{worker:w,resolve,reject,timer});
   try{w.postMessage({id,snapshot:{app:"republic",v:SAVE_VER,G,R}})}
   catch(e){clearTimeout(timer);SBWorkerPending.delete(id);try{resolve(saveText())}catch(err){reject(err)}}
@@ -79,7 +89,14 @@ async function saveBrowserWrite(k,q){
   if(e?.name==="SaveConflictError"&&SB.latest[k]===request){
    try{const record=await SB.store.read(k,{observe:false});if(SB.latest[k]===request)saveBrowserRemember(k,record)}catch(_){if(SB.latest[k]===request)SB.metas[k]={bad:1}}
   }
-  if(SB.latest[k]===request){const reason=e?.name==="SaveConflictError"?"This slot may have changed in another tab. Your current career is still open. Export it or save to another slot before loading the newer save; retrying this slot will not overwrite it.":"Save failed. The previous committed save is preserved. Export the current career or retry.";SB.errors[k]=reason;if(k==="A"&&career===G){SVWARN=1;SVFAIL=reason}if(!q&&career===G)msg=reason}
+  if(SB.latest[k]===request){
+   let reason="Save failed. The previous committed save is preserved. Export the current career or retry.";
+   if(e?.name==="SaveConflictError")reason="This slot may have changed in another tab. Your current career is still open. Export it or save to another slot before loading the newer save; retrying this slot will not overwrite it.";
+   if(e?.name==="SaveWorkerError")reason="Save failed. Background saving is unavailable. Retry to save the current career directly in this tab.";
+   SB.errors[k]=reason;
+   if(k==="A"&&career===G){SVWARN=1;SVFAIL=reason}
+   if(!q&&career===G)msg=reason;
+  }
   return false;
  }finally{SB.pending--;if(!SB.busy)render()}
 }
