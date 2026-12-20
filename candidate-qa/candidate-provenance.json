@@ -2,7 +2,7 @@
   "base_snapshot": "f50e61f4f7f21f527f57e780a86b25ecdf9f769e",
   "base_inventory": "8e3907d761e3be2ddb98e5d51ab7b315a3b0713f191c9cf25c9c4cc980e6a831",
   "v12_zip": "8898f311b90b433647d6c8bcc2c0d96a39d5a8ce074c71b6b2887b37fe89f12b",
-  "inventory": "0368cda98362a23b67b01e5cdea9817a8af64d3c771c494986522317209ee5ec",
+  "inventory": "f426ff8c6f05b3d0064c3a628f49ba4a2a9356e067f688b21dd65e1e3efd31ad",
   "launcher": "18c2da482f55adf3c10dd14a4df359d36c9c56aa0f9187e57a175377a23cdaf6",
   "source_prs": [
     471,
@@ -1070,7 +1070,7 @@
     {
       "path": "tools/runtime-profile/inventory.json",
       "before": "8e3907d761e3be2ddb98e5d51ab7b315a3b0713f191c9cf25c9c4cc980e6a831",
-      "after": "0368cda98362a23b67b01e5cdea9817a8af64d3c771c494986522317209ee5ec"
+      "after": "f426ff8c6f05b3d0064c3a628f49ba4a2a9356e067f688b21dd65e1e3efd31ad"
     },
     {
       "path": "tools/runtime-profile/launch.cjs",
@@ -1081,6 +1081,11 @@
       "path": "src/ch92-people.css",
       "before": "9abe2bc6ccfa5fe9120138bde3a045c4731169ee8c63b4f0ff44019f76aadb31",
       "after": "cbd1090aa76c0bc98bccb17cda1d0c7249b62f47caa63fae3845df61ba9f1dfa"
+    },
+    {
+      "path": "src/ch102-visual.css",
+      "before": "2f3198b71d33c48c7c01ff613c3d0833c4270af2db7e9bf3f585d2ae059a13c3",
+      "after": "340e8f69ebf1ff4142267ae095756f1c496591cc6c80c21b4838d8855f30949d"
     }
   ],
   "portrait_followup": "03d66d51ce5aa60edefac0e9fd5b6d08a129d71f",
