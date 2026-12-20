@@ -1,0 +1,13 @@
+# Federal budget accountability (source-only)
+Claim #65 7894640092. Parent #473 de7c636e5872862967cfc352fcd71e92de282451, exact Laws candidate inventory 8bb391cb376c17de664b3c486fb49fc56714b30ae2fc518a50c0a4cea540e9f7. Safety hold #65 7894487441 remains in effect. No download/launch, new ZIP, Defender changes, restoring quarantined items, or production merge.
+
+## Confirmed source gaps and candidate changes
+- fedOut includes bp (one-off costs and back pay) in total but ecFed omitted it from the line items. Values below 0.1% of GDP vanished. Signed negative law revenue had zero-width hbar. The replacement includes every recorded revenue/outlay category, negative values with a visible diverging scale, a reconciliation residual when needed, explicit annualized units, proportional total-revenue/outlays comparison and deficit/surplus labels. Missing records are marked not recorded, not fabricated.
+- The federal budget view previously displayed a state shutdown in the federal report. Scope the notice to a federal shutdown only.
+- fedNet governs NPC fiscal braking but used h0() instead of national population and zero direct defense cost. Use natView for provision cost estimates, capped defense-index changes for defense costs and weighted federal tax bases for direct tax changes (same approximate bases as fedRev fallback). This is a direct-cost agenda heuristic, not a full behavioral forecast. It may change NPC proposal selection and thus seeded political trajectories; no historical pins rewritten, existing full gates must rerun. No change to enacted policy mechanics, debt accumulation, serialized state or randomness functions.
+
+## Static evidence
+Only already-recovered source copies inspected/edited. Exact five input pins verified. Three source entries changed and 852 paths retained; 693 asset entries unchanged. node --check passed on econui.js, fiscal.js, and check.cjs; no game, browser or executable tests run. Candidate inventory 5c17ca07b42ddf865704f72131e0cf2c74dc90614b285adc8d245f9539a282e5.
+
+## After written safety clearance
+Apply patch.py to an isolated #473 runtime output, never an owner's installed game. Run check.cjs and the full existing suite, independently compare fiscal gate decisions/seeded trajectories and calibrate if required rather than loosening acceptance gates. Check negative/zero/unknown revenue, sub-$1B values, BP costs, surplus and positive deficit, absent and state/federal shutdowns. Verify actual enacted federal programs and debt bookkeeping. Desktop screenshots at 1280/1600/1920 and 100–150% scale, inspect signed bar alignment and overflow. Windows and save round-trip remain pending. No package or production merge before qualification.
