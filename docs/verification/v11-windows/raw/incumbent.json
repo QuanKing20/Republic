@@ -1,0 +1,1296 @@
+{
+  "schema": "republic.windows-v11-incumbent/1",
+  "startedAt": "2026-12-20T21:13:59.421Z",
+  "zipPath": "D:\\Downloads\\Republic-CH110-V11-Playtest.zip",
+  "extractedRoot": "C:\\Users\\dquan\\AppData\\Local\\Temp\\republic-v11-extract-145939",
+  "expected": {
+    "zipBytes": 18597365,
+    "zipSha256": "42ed61df5948400361fcb4e48db66b1029560a50252429fac9d9de999b525f7c",
+    "snapshotFiles": 852,
+    "snapshotHash": "e5d676fbe57f67e441eb3174ce30c0a6ca5735ea2586697ff621ce22b7e57a0e"
+  },
+  "platform": "win32",
+  "node": "v26.14.0",
+  "browserExecutable": "C:/Users/dquan/AppData/Local/ms-playwright/chromium-1259/chrome-win64/chrome.exe",
+  "scenarios": [
+    {
+      "id": "house",
+      "name": "V11 House Incumbent",
+      "state": "OH",
+      "chamber": "USH",
+      "expectedOffice": "U\\.S\\. (Representative|House)",
+      "profileIsolated": true,
+      "steps": [],
+      "errors": {
+        "console": [],
+        "page": [],
+        "http": []
+      },
+      "passed": true,
+      "launch": {
+        "at": "2026-12-20T21:14:00.542Z",
+        "entry": "START-REPUBLIC.cmd --no-open",
+        "snapshot": "e5d676fbe57f67e441eb3174ce30c0a6ca5735ea2586697ff621ce22b7e57a0e",
+        "files": "852",
+        "log": "Republic: Political Sandbox — desktop candidate\nDefault: IndexedDB + save worker + retained renderer; original arithmetic.\nhttp://127.0.0.1:47725/\nSnapshot e5d676fbe57f67e441eb3174ce30c0a6ca5735ea2586697ff621ce22b7e57a0e (852 files)\nUse the same browser profile for Continue. Leave this window open while playing. Ctrl+C closes the server.\nExisting file:// or other-origin saves are NOT moved automatically: export/import explicitly."
+      },
+      "setup": {
+        "before": {
+          "code": null,
+          "off": -1,
+          "name": "V11 House Incumbent"
+        },
+        "target": {
+          "nm": "Victor Larsen",
+          "st": "OH",
+          "dist": 1,
+          "cls": null,
+          "dl": 42.99549403571026
+        },
+        "after": {
+          "code": "USH",
+          "off": 4,
+          "run": "seat",
+          "office": "U.S. Representative",
+          "chamber": "USH",
+          "kind": "seat",
+          "year": 2028,
+          "filed": true
+        }
+      },
+      "preElection": {
+        "hash": "9d46a55da7a09b3f8ec355a0328da404925a1062227844022748c635eedeb3ea",
+        "at": "pre-election",
+        "q": 0,
+        "currentYear": 2027,
+        "nextElectionYear": 2028,
+        "home": "OH",
+        "name": "V11 House Incumbent",
+        "office": "U.S. Representative",
+        "off": 4,
+        "run": "seat",
+        "officeChamber": "USH",
+        "officeChamberLabel": "U.S. House",
+        "campaignChamber": "USH",
+        "campaignChamberLabel": "U.S. House",
+        "campaignKind": "seat",
+        "campaignKindShort": "legislative seat",
+        "campaignKindKnownLabel": "State legislative seat",
+        "campaignYear": 2028,
+        "campaignPhase": "prim",
+        "campaignFiled": true,
+        "campaignSeat": {
+          "nm": "V11 House Incumbent",
+          "st": null,
+          "dist": null,
+          "cls": null
+        },
+        "electionNight": null,
+        "eventLog": [],
+        "ui": {
+          "screen": "Elections",
+          "title": "Republic: Political Sandbox",
+          "lines": [
+            "ELECTION CYCLE",
+            "CAMPAIGN FUNDS",
+            "ON THE PRIMARY BALLOT: STATE LEGISLATIVE SEAT",
+            "You filed for the 2028 primary. Filing is behind you; the campaign below decides the result.",
+            "Exploring another office Withdraw from the race",
+            "Setting aside your filed campaign for the legislative seat ends this race; petition signatures and any filing fee are not returned.",
+            "2028 STATE LEGISLATIVE SEAT · DEMOCRATIC NOMINATION",
+            "Campaign",
+            "Election",
+            "PRIMARY STANDING · DEMOCRATIC NOMINATION",
+            "No other candidate has filed in the Democratic primary.",
+            "GENERAL ELECTION · IF YOU WIN THE NOMINATION",
+            "V11 House Incumbent",
+            "CAMPAIGN LOG",
+            "Q1 2027 you file for legislative seat: $1,000 filing fee paid from your campaign funds, $740 covered by your party committee",
+            "Q1 2027 you open a campaign for legislative seat",
+            "A slot of calls and dinners; raises campaign funds.",
+            "State House minority leader · has not dealt with you · unlikely to say yes yet",
+            "State Senate minority leader · has not dealt with you · unlikely to say yes yet",
+            "U.S. House Speaker · has not dealt with you · unlikely to say yes yet",
+            "U.S. Senate minority leader · has not dealt with you · unlikely to say yes yet",
+            "CAMPAIGN FILE everything else the standard Elections screen holds",
+            "CAMPAIGN STRATEGY · Q1 2027",
+            "campaign funds",
+            "Raise campaign funds",
+            "Next town hall: education, a platform promise with no bill or law behind it (−2 campaign favorability; your opponent gains 1.2). Door-to-door petition work or appearances build recognition without that penalty.",
+            "Campaign overview",
+            "Review your campaign",
+            "— Democratic nomination, 2028",
+            "Your standing among Democratic primary voters. The nomination is decided in one round; this standing, not the general-election poll, is what you have to move.",
+            "D V11 House Incumbent you",
+            "CAMPAIGN HEADQUARTERS",
+            "Campaign funds available",
+            "Campaign manager",
+            "Requires $12,000 more in campaign funds."
+          ],
+          "mentionsLegislativeSeat": true,
+          "mentionsUSHouse": true,
+          "mentionsUSSenate": true
+        }
+      },
+      "screenshots": [
+        "house-pre-election-elections.png",
+        "house-pre-election-reloaded.png",
+        "house-election-night.png",
+        "house-election-result.png",
+        "house-outcome-reloaded.png"
+      ],
+      "preElectionAfterSave": {
+        "hash": "9d46a55da7a09b3f8ec355a0328da404925a1062227844022748c635eedeb3ea",
+        "at": "pre-election-after-save",
+        "q": 0,
+        "currentYear": 2027,
+        "nextElectionYear": 2028,
+        "home": "OH",
+        "name": "V11 House Incumbent",
+        "office": "U.S. Representative",
+        "off": 4,
+        "run": "seat",
+        "officeChamber": "USH",
+        "officeChamberLabel": "U.S. House",
+        "campaignChamber": "USH",
+        "campaignChamberLabel": "U.S. House",
+        "campaignKind": "seat",
+        "campaignKindShort": "legislative seat",
+        "campaignKindKnownLabel": "State legislative seat",
+        "campaignYear": 2028,
+        "campaignPhase": "prim",
+        "campaignFiled": true,
+        "campaignSeat": {
+          "nm": "V11 House Incumbent",
+          "st": null,
+          "dist": null,
+          "cls": null
+        },
+        "electionNight": null,
+        "eventLog": [],
+        "ui": {
+          "screen": "Elections",
+          "title": "Republic: Political Sandbox",
+          "lines": [
+            "ELECTION CYCLE",
+            "CAMPAIGN FUNDS",
+            "ON THE PRIMARY BALLOT: STATE LEGISLATIVE SEAT",
+            "You filed for the 2028 primary. Filing is behind you; the campaign below decides the result.",
+            "Exploring another office Withdraw from the race",
+            "Setting aside your filed campaign for the legislative seat ends this race; petition signatures and any filing fee are not returned.",
+            "2028 STATE LEGISLATIVE SEAT · DEMOCRATIC NOMINATION",
+            "Campaign",
+            "Election",
+            "PRIMARY STANDING · DEMOCRATIC NOMINATION",
+            "No other candidate has filed in the Democratic primary.",
+            "GENERAL ELECTION · IF YOU WIN THE NOMINATION",
+            "V11 House Incumbent",
+            "CAMPAIGN LOG",
+            "Q1 2027 you file for legislative seat: $1,000 filing fee paid from your campaign funds, $740 covered by your party committee",
+            "Q1 2027 you open a campaign for legislative seat",
+            "A slot of calls and dinners; raises campaign funds.",
+            "State House minority leader · has not dealt with you · unlikely to say yes yet",
+            "State Senate minority leader · has not dealt with you · unlikely to say yes yet",
+            "U.S. House Speaker · has not dealt with you · unlikely to say yes yet",
+            "U.S. Senate minority leader · has not dealt with you · unlikely to say yes yet",
+            "CAMPAIGN FILE everything else the standard Elections screen holds",
+            "CAMPAIGN STRATEGY · Q1 2027",
+            "campaign funds",
+            "Raise campaign funds",
+            "Next town hall: education, a platform promise with no bill or law behind it (−2 campaign favorability; your opponent gains 1.2). Door-to-door petition work or appearances build recognition without that penalty.",
+            "Campaign overview",
+            "Review your campaign",
+            "— Democratic nomination, 2028",
+            "Your standing among Democratic primary voters. The nomination is decided in one round; this standing, not the general-election poll, is what you have to move.",
+            "D V11 House Incumbent you",
+            "CAMPAIGN HEADQUARTERS",
+            "Campaign funds available",
+            "Campaign manager",
+            "Requires $12,000 more in campaign funds."
+          ],
+          "mentionsLegislativeSeat": true,
+          "mentionsUSHouse": true,
+          "mentionsUSSenate": true
+        }
+      },
+      "preElectionReloaded": {
+        "hash": "5c9e188a04c4c5cf43ae7f74b0f6f56670553c06723fa8769d0b4a25e758bcca",
+        "at": "pre-election-reloaded",
+        "q": 0,
+        "currentYear": 2027,
+        "nextElectionYear": 2028,
+        "home": "OH",
+        "name": "V11 House Incumbent",
+        "office": "U.S. Representative",
+        "off": 4,
+        "run": "seat",
+        "officeChamber": "USH",
+        "officeChamberLabel": "U.S. House",
+        "campaignChamber": "USH",
+        "campaignChamberLabel": "U.S. House",
+        "campaignKind": "seat",
+        "campaignKindShort": "legislative seat",
+        "campaignKindKnownLabel": "State legislative seat",
+        "campaignYear": 2028,
+        "campaignPhase": "prim",
+        "campaignFiled": true,
+        "campaignSeat": {
+          "nm": "V11 House Incumbent",
+          "st": null,
+          "dist": null,
+          "cls": null
+        },
+        "electionNight": null,
+        "eventLog": [],
+        "ui": {
+          "screen": "Elections",
+          "title": "Republic: Political Sandbox",
+          "lines": [
+            "ELECTION CYCLE",
+            "CAMPAIGN FUNDS",
+            "ON THE PRIMARY BALLOT: STATE LEGISLATIVE SEAT",
+            "You filed for the 2028 primary. Filing is behind you; the campaign below decides the result.",
+            "Exploring another office Withdraw from the race",
+            "Setting aside your filed campaign for the legislative seat ends this race; petition signatures and any filing fee are not returned.",
+            "2028 STATE LEGISLATIVE SEAT · DEMOCRATIC NOMINATION",
+            "Campaign",
+            "Election",
+            "PRIMARY STANDING · DEMOCRATIC NOMINATION",
+            "No other candidate has filed in the Democratic primary.",
+            "GENERAL ELECTION · IF YOU WIN THE NOMINATION",
+            "V11 House Incumbent",
+            "CAMPAIGN LOG",
+            "Q1 2027 you file for legislative seat: $1,000 filing fee paid from your campaign funds, $740 covered by your party committee",
+            "Q1 2027 you open a campaign for legislative seat",
+            "A slot of calls and dinners; raises campaign funds.",
+            "State House minority leader · has not dealt with you · unlikely to say yes yet",
+            "State Senate minority leader · has not dealt with you · unlikely to say yes yet",
+            "U.S. House Speaker · has not dealt with you · unlikely to say yes yet",
+            "U.S. Senate minority leader · has not dealt with you · unlikely to say yes yet",
+            "CAMPAIGN FILE everything else the standard Elections screen holds",
+            "CAMPAIGN STRATEGY · Q1 2027",
+            "campaign funds",
+            "Raise campaign funds",
+            "Next town hall: education, a platform promise with no bill or law behind it (−2 campaign favorability; your opponent gains 1.2). Door-to-door petition work or appearances build recognition without that penalty.",
+            "Campaign overview",
+            "Review your campaign",
+            "— Democratic nomination, 2028",
+            "Your standing among Democratic primary voters. The nomination is decided in one round; this standing, not the general-election poll, is what you have to move.",
+            "D V11 House Incumbent you",
+            "CAMPAIGN HEADQUARTERS",
+            "Campaign funds available",
+            "Campaign manager",
+            "Requires $12,000 more in campaign funds."
+          ],
+          "mentionsLegislativeSeat": true,
+          "mentionsUSHouse": true,
+          "mentionsUSSenate": true
+        }
+      },
+      "preElectionSaveStable": true,
+      "preElectionReloadExact": false,
+      "preElectionReloadDiff": [
+        {
+          "key": "G",
+          "aType": "object",
+          "bType": "object"
+        },
+        {
+          "key": "G.pf75",
+          "aLen": 8867,
+          "bLen": 8975,
+          "at": 5439,
+          "sampleA": "62\":\"-\",\"1363\":\"-\",\"1364\":\"-\",\"1365\":\"-\",\"1366\":\"-\",\"1367\":\"-\",\"1368\":\"-\",\"1369\":\"-\",\"1370\":\"cast251\",\"1371\":\"-\",\"1372\":\"-\",\"1373\":\"-\",\"1374\":\"-\",\"1375\":\"-\",\"1376\":\"-\",\"1377\":\"-\",\"",
+          "sampleB": "62\":\"-\",\"1363\":\"-\",\"1364\":\"-\",\"1365\":\"-\",\"1366\":\"-\",\"1367\":\"c102_33\",\"1368\":\"c102_29\",\"1369\":\"c102_13\",\"1370\":\"cast251\",\"1371\":\"c102_02\",\"1372\":\"c102_05\",\"1373\":\"c102_11\",\"1374\":\"c"
+        }
+      ],
+      "preElectionReloadPortraitCacheOnlyDiff": true,
+      "preElectionReloadDiffNote": "Pre-election full save hash differs only in derived portrait cache G.pf75; campaign kind, chamber, year, office and off persist exactly.",
+      "campaignPersistedThroughReload": true,
+      "advance": {
+        "target": 2028,
+        "steps": 7,
+        "en": {
+          "yr": 2028,
+          "k": "seat",
+          "title": "2028 State legislative seat election",
+          "w": "V11 House Incumbent",
+          "wp": "D",
+          "mine": true,
+          "noResult": false,
+          "myShare": 70.79787912017916,
+          "cons": "You are sworn in as U.S. Representative. The campaign account is spent; your donors expect to be heard, and your opponents will be back."
+        },
+        "offAfter": 4,
+        "officeAfter": "U.S. Representative",
+        "eventLog": [
+          {
+            "headline": "2028 presidential election: Republican Felix Iverson wins with 350 electoral votes",
+            "detail": "Frances Moreno (D) faced Felix Iverson (R, incumbent). Result: Felix Iverson (R) 350 electoral votes and 55.6% of the vote; Frances Moreno (D) 188 electoral votes and 44.4% of the vote. Frances Moreno won a 3-way Democratic primary after Gus Barlow withdrew; Felix Iverson won a 3-way Republican primary after Pat Wozniak withdrew. Closest states: NM 48.9, CO 51.7, NJ 51.9. Biggest factors: Partisan lean +4.0, Ideology fit +3.1, Incumbency +2.5 (points, from your side)."
+          },
+          {
+            "headline": "You win the legislative seat race",
+            "detail": "V11 House Incumbent (D) wins. Result: V11 House Incumbent (D) 70.8% of the vote; Jamie Ortega (R) 29.2% of the vote. You finished with 70.8%. Biggest factors: Partisan lean +21.5, Ideology fit +4.5, Local factors −2.5 (points, from your side)."
+          }
+        ]
+      },
+      "nightUI": {
+        "visible": false,
+        "title": "2028 State legislative seat election",
+        "text": "LIVE\nREPUBLIC ELECTION DESK\n2028 · Election night\nRACE FOR OFFICE · YOUR CAMPAIGN\n2028 State legislative seat election\nCOUNTING IN PROGRESS\n6 reporting batches ahead\nPRECINCTS REPORTING\n0%\n6 reporting batches ahead\nLIVE COUNT\n\nWaiting for the first results.\n\nVOTE COMPARISON\nReported share\nD\nV11 House Incumbent\nDemocratic\n—\nR\nJamie Ortega\nRepublican\n—\n\nNo votes have been reported yet.\n\nAS THE COUNT CAME IN\nAwaiting returns\nTREND\n\nVote shares are plotted here as each real reporting batch arrives.\n\nLATEST REPORT\n\nWaiting for the first results.\n\nNext report\nSkip to results\nWaiting for the first results.",
+        "hasSkip": true,
+        "hasContinue": false
+      },
+      "resultUI": {
+        "winnerHeading": "V11 House Incumbent wins",
+        "hasContinue": true
+      },
+      "postElection": {
+        "hash": "2df3990fcff6a82c169e1f9ce9c5bb0112026637b55d8fec6d132f774cbb9d1a",
+        "at": "post-election",
+        "q": 7,
+        "currentYear": 2028,
+        "nextElectionYear": 2030,
+        "home": "OH",
+        "name": "V11 House Incumbent",
+        "office": "U.S. Representative",
+        "off": 4,
+        "run": "seat",
+        "officeChamber": "USH",
+        "officeChamberLabel": "U.S. House",
+        "campaignChamber": "USH",
+        "campaignChamberLabel": "U.S. House",
+        "campaignKind": "seat",
+        "campaignKindShort": "legislative seat",
+        "campaignKindKnownLabel": "State legislative seat",
+        "campaignYear": 2030,
+        "campaignPhase": "prim",
+        "campaignFiled": false,
+        "campaignSeat": {
+          "nm": "V11 House Incumbent",
+          "st": null,
+          "dist": null,
+          "cls": null
+        },
+        "electionNight": {
+          "yr": 2028,
+          "k": "seat",
+          "title": "2028 State legislative seat election",
+          "w": "V11 House Incumbent",
+          "wp": "D",
+          "mine": true,
+          "seen": 1,
+          "noResult": false,
+          "myShare": 70.79787912017916,
+          "cons": "You are sworn in as U.S. Representative. The campaign account is spent; your donors expect to be heard, and your opponents will be back."
+        },
+        "eventLog": [
+          {
+            "headline": "2028 presidential election: Republican Felix Iverson wins with 350 electoral votes",
+            "detail": "Frances Moreno (D) faced Felix Iverson (R, incumbent). Result: Felix Iverson (R) 350 electoral votes and 55.6% of the vote; Frances Moreno (D) 188 electoral votes and 44.4% of the vote. Frances Moreno won a 3-way Democratic primary after Gus Barlow withdrew; Felix Iverson won a 3-way Republican primary after Pat Wozniak withdrew. Closest states: NM 48.9, CO 51.7, NJ 51.9. Biggest factors: Partisan lean +4.0, Ideology fit +3.1, Incumbency +2.5 (points, from your side)."
+          },
+          {
+            "headline": "You win the legislative seat race",
+            "detail": "V11 House Incumbent (D) wins. Result: V11 House Incumbent (D) 70.8% of the vote; Jamie Ortega (R) 29.2% of the vote. You finished with 70.8%. Biggest factors: Partisan lean +21.5, Ideology fit +4.5, Local factors −2.5 (points, from your side)."
+          }
+        ],
+        "ui": {
+          "screen": "Elections",
+          "title": "Republic: Political Sandbox",
+          "lines": [
+            "ELECTION CYCLE",
+            "CAMPAIGN FUNDS",
+            "ON THE PRIMARY BALLOT: STATE LEGISLATIVE SEAT",
+            "You filed for the 2030 primary. Filing is behind you; the campaign below decides the result.",
+            "Exploring another office Withdraw from the race",
+            "Setting aside your filed campaign for the legislative seat ends this race; petition signatures and any filing fee are not returned.",
+            "2030 STATE LEGISLATIVE SEAT · DEMOCRATIC NOMINATION",
+            "Campaign",
+            "Election",
+            "PRIMARY STANDING · DEMOCRATIC NOMINATION",
+            "No other candidate has filed in the Democratic primary.",
+            "GENERAL ELECTION · IF YOU WIN THE NOMINATION",
+            "V11 House Incumbent",
+            "public school teacher · 1.75 years in office",
+            "CAMPAIGN LOG",
+            "Q4 2028 you open a campaign for legislative seat",
+            "A slot of calls and dinners; raises campaign funds.",
+            "State House minority leader · has not dealt with you · unlikely to say yes yet",
+            "State Senate minority leader · has not dealt with you · unlikely to say yes yet",
+            "U.S. House Speaker · has not dealt with you · unlikely to say yes yet",
+            "U.S. Senate minority leader · has not dealt with you · unlikely to say yes yet",
+            "CAMPAIGN FILE everything else the standard Elections screen holds",
+            "CAMPAIGN STRATEGY · Q4 2028",
+            "campaign funds",
+            "Raise campaign funds",
+            "Next town hall: education, a platform promise with no bill or law behind it (−2 campaign favorability; your opponent gains 1.2). Door-to-door petition work or appearances build recognition without that penalty.",
+            "Campaign overview",
+            "Review your campaign",
+            "— Democratic nomination, 2030",
+            "Your standing among Democratic primary voters. The nomination is decided in one round; this standing, not the general-election poll, is what you have to move.",
+            "D V11 House Incumbent you",
+            "CAMPAIGN HEADQUARTERS",
+            "Campaign funds available",
+            "Campaign manager",
+            "Requires $12,000 more in campaign funds."
+          ],
+          "mentionsLegislativeSeat": true,
+          "mentionsUSHouse": true,
+          "mentionsUSSenate": true
+        }
+      },
+      "outcomeReloaded": {
+        "hash": "2df3990fcff6a82c169e1f9ce9c5bb0112026637b55d8fec6d132f774cbb9d1a",
+        "at": "outcome-reloaded",
+        "q": 7,
+        "currentYear": 2028,
+        "nextElectionYear": 2030,
+        "home": "OH",
+        "name": "V11 House Incumbent",
+        "office": "U.S. Representative",
+        "off": 4,
+        "run": "seat",
+        "officeChamber": "USH",
+        "officeChamberLabel": "U.S. House",
+        "campaignChamber": "USH",
+        "campaignChamberLabel": "U.S. House",
+        "campaignKind": "seat",
+        "campaignKindShort": "legislative seat",
+        "campaignKindKnownLabel": "State legislative seat",
+        "campaignYear": 2030,
+        "campaignPhase": "prim",
+        "campaignFiled": false,
+        "campaignSeat": {
+          "nm": "V11 House Incumbent",
+          "st": null,
+          "dist": null,
+          "cls": null
+        },
+        "electionNight": {
+          "yr": 2028,
+          "k": "seat",
+          "title": "2028 State legislative seat election",
+          "w": "V11 House Incumbent",
+          "wp": "D",
+          "mine": true,
+          "seen": 1,
+          "noResult": false,
+          "myShare": 70.79787912017916,
+          "cons": "You are sworn in as U.S. Representative. The campaign account is spent; your donors expect to be heard, and your opponents will be back."
+        },
+        "eventLog": [
+          {
+            "headline": "2028 presidential election: Republican Felix Iverson wins with 350 electoral votes",
+            "detail": "Frances Moreno (D) faced Felix Iverson (R, incumbent). Result: Felix Iverson (R) 350 electoral votes and 55.6% of the vote; Frances Moreno (D) 188 electoral votes and 44.4% of the vote. Frances Moreno won a 3-way Democratic primary after Gus Barlow withdrew; Felix Iverson won a 3-way Republican primary after Pat Wozniak withdrew. Closest states: NM 48.9, CO 51.7, NJ 51.9. Biggest factors: Partisan lean +4.0, Ideology fit +3.1, Incumbency +2.5 (points, from your side)."
+          },
+          {
+            "headline": "You win the legislative seat race",
+            "detail": "V11 House Incumbent (D) wins. Result: V11 House Incumbent (D) 70.8% of the vote; Jamie Ortega (R) 29.2% of the vote. You finished with 70.8%. Biggest factors: Partisan lean +21.5, Ideology fit +4.5, Local factors −2.5 (points, from your side)."
+          }
+        ],
+        "ui": {
+          "screen": "Office",
+          "title": "Republic: Political Sandbox",
+          "lines": [
+            "HOUSE OF REPRESENTATIVES · Q4 2028",
+            "V11 House Incumbent D Democrat",
+            "U.S. Representative · Ohio. 1 year in office; the next general election is Q4 2030. No bill of yours is moving yet.",
+            "OFFICE BUDGET",
+            "CAMPAIGN FUNDS",
+            "General election, November 2030",
+            "The U.S. House is Democratic-controlled, 219 to 216. Your party sets the agenda; your standing with leadership is what protects your bills.",
+            "DESK FILE everything else the standard Office screen holds",
+            "Safe: Democratic by 44 points (your party’s ground); drifting Democratic",
+            "Health & education; incomes 12% above the state average",
+            "Trust is built in the Chamber and remembered. A leader who will not schedule a bill cannot be argued with from the Office.",
+            "You win the legislative seat race",
+            "V11 House Incumbent (D) wins. Result: V11 House Incumbent (D) 70.8% of the vote; Jamie Ortega (R) 29.2% of the vote. You finished with 70.8%.",
+            "Q4 2028 ★ Won the legislative seat race"
+          ],
+          "mentionsLegislativeSeat": true,
+          "mentionsUSHouse": true,
+          "mentionsUSSenate": false
+        }
+      },
+      "outcomeReloadExact": true,
+      "bugReproduced": true,
+      "checks": {
+        "seatedInExpectedChamber": true,
+        "officeMatchesExpected": true,
+        "preElectionSaveStable": true,
+        "preElectionReloadPortraitCacheOnlyDiff": true,
+        "campaignPersistedThroughReload": true,
+        "electionNightReached": true,
+        "electionTitleShowsLegislativeSeatMismatch": true,
+        "outcomeReloadExact": true,
+        "outcomePersistedThroughReload": true,
+        "pageErrorsZero": true,
+        "consoleErrorsZero": true,
+        "httpErrorsZero": true
+      }
+    },
+    {
+      "id": "senate",
+      "name": "V11 Senate Incumbent",
+      "state": "TX",
+      "chamber": "USS",
+      "expectedOffice": "U\\.S\\. (Senator|Senate)",
+      "profileIsolated": true,
+      "steps": [],
+      "errors": {
+        "console": [],
+        "page": [],
+        "http": []
+      },
+      "passed": true,
+      "launch": {
+        "at": "2026-12-20T21:14:13.162Z",
+        "entry": "START-REPUBLIC.cmd --no-open",
+        "snapshot": "e5d676fbe57f67e441eb3174ce30c0a6ca5735ea2586697ff621ce22b7e57a0e",
+        "files": "852",
+        "log": "Republic: Political Sandbox — desktop candidate\nDefault: IndexedDB + save worker + retained renderer; original arithmetic.\nhttp://127.0.0.1:47725/\nSnapshot e5d676fbe57f67e441eb3174ce30c0a6ca5735ea2586697ff621ce22b7e57a0e (852 files)\nUse the same browser profile for Continue. Leave this window open while playing. Ctrl+C closes the server.\nExisting file:// or other-origin saves are NOT moved automatically: export/import explicitly."
+      },
+      "setup": {
+        "before": {
+          "code": null,
+          "off": -1,
+          "name": "V11 Senate Incumbent"
+        },
+        "target": {
+          "nm": "Jordan Novak",
+          "st": "TX",
+          "dist": null,
+          "cls": 0,
+          "dl": -14.004580296469292
+        },
+        "after": {
+          "code": "USS",
+          "off": 5,
+          "run": "seat",
+          "office": "U.S. Senator",
+          "chamber": "USS",
+          "kind": "seat",
+          "year": 2028,
+          "filed": true
+        }
+      },
+      "preElection": {
+        "hash": "071a711e8942974270a44cc7efdb37d890000bb85652ab2a66e9981f491d7b91",
+        "at": "pre-election",
+        "q": 0,
+        "currentYear": 2027,
+        "nextElectionYear": 2028,
+        "home": "TX",
+        "name": "V11 Senate Incumbent",
+        "office": "U.S. Senator",
+        "off": 5,
+        "run": "seat",
+        "officeChamber": "USS",
+        "officeChamberLabel": "U.S. Senate",
+        "campaignChamber": "USS",
+        "campaignChamberLabel": "U.S. Senate",
+        "campaignKind": "seat",
+        "campaignKindShort": "legislative seat",
+        "campaignKindKnownLabel": "State legislative seat",
+        "campaignYear": 2028,
+        "campaignPhase": "prim",
+        "campaignFiled": true,
+        "campaignSeat": {
+          "nm": "V11 Senate Incumbent",
+          "st": null,
+          "dist": null,
+          "cls": null
+        },
+        "electionNight": null,
+        "eventLog": [],
+        "ui": {
+          "screen": "Elections",
+          "title": "Republic: Political Sandbox",
+          "lines": [
+            "ELECTION CYCLE",
+            "CAMPAIGN FUNDS",
+            "ON THE PRIMARY BALLOT: STATE LEGISLATIVE SEAT",
+            "You filed for the 2028 primary. Filing is behind you; the campaign below decides the result.",
+            "Exploring another office Withdraw from the race",
+            "Setting aside your filed campaign for the legislative seat ends this race; petition signatures and any filing fee are not returned.",
+            "2028 STATE LEGISLATIVE SEAT · DEMOCRATIC NOMINATION",
+            "Campaign",
+            "Election",
+            "PRIMARY STANDING · DEMOCRATIC NOMINATION",
+            "No other candidate has filed in the Democratic primary.",
+            "GENERAL ELECTION · IF YOU WIN THE NOMINATION",
+            "V11 Senate Incumbent",
+            "CAMPAIGN LOG",
+            "Q1 2027 you file for legislative seat: $1,000 filing fee paid from your campaign funds, $740 covered by your party committee",
+            "Q1 2027 you open a campaign for legislative seat",
+            "A slot of calls and dinners; raises campaign funds.",
+            "State House minority leader · has not dealt with you · unlikely to say yes yet",
+            "State Senate Majority Leader · has not dealt with you · unlikely to say yes yet",
+            "U.S. House Speaker · has not dealt with you · unlikely to say yes yet",
+            "U.S. Senate minority leader · has not dealt with you · unlikely to say yes yet",
+            "CAMPAIGN FILE everything else the standard Elections screen holds",
+            "CAMPAIGN STRATEGY · Q1 2027",
+            "campaign funds",
+            "Raise campaign funds",
+            "Next town hall: education, a platform promise with no bill or law behind it (−2 campaign favorability; your opponent gains 1.2). Door-to-door petition work or appearances build recognition without that penalty.",
+            "Campaign overview",
+            "Review your campaign",
+            "— Democratic nomination, 2028",
+            "Your standing among Democratic primary voters. The nomination is decided in one round; this standing, not the general-election poll, is what you have to move.",
+            "D V11 Senate Incumbent you",
+            "CAMPAIGN HEADQUARTERS",
+            "Campaign funds available",
+            "Campaign manager",
+            "Requires $12,000 more in campaign funds."
+          ],
+          "mentionsLegislativeSeat": true,
+          "mentionsUSHouse": true,
+          "mentionsUSSenate": true
+        }
+      },
+      "screenshots": [
+        "senate-pre-election-elections.png",
+        "senate-pre-election-reloaded.png",
+        "senate-election-night.png",
+        "senate-election-result.png",
+        "senate-outcome-reloaded.png"
+      ],
+      "preElectionAfterSave": {
+        "hash": "071a711e8942974270a44cc7efdb37d890000bb85652ab2a66e9981f491d7b91",
+        "at": "pre-election-after-save",
+        "q": 0,
+        "currentYear": 2027,
+        "nextElectionYear": 2028,
+        "home": "TX",
+        "name": "V11 Senate Incumbent",
+        "office": "U.S. Senator",
+        "off": 5,
+        "run": "seat",
+        "officeChamber": "USS",
+        "officeChamberLabel": "U.S. Senate",
+        "campaignChamber": "USS",
+        "campaignChamberLabel": "U.S. Senate",
+        "campaignKind": "seat",
+        "campaignKindShort": "legislative seat",
+        "campaignKindKnownLabel": "State legislative seat",
+        "campaignYear": 2028,
+        "campaignPhase": "prim",
+        "campaignFiled": true,
+        "campaignSeat": {
+          "nm": "V11 Senate Incumbent",
+          "st": null,
+          "dist": null,
+          "cls": null
+        },
+        "electionNight": null,
+        "eventLog": [],
+        "ui": {
+          "screen": "Elections",
+          "title": "Republic: Political Sandbox",
+          "lines": [
+            "ELECTION CYCLE",
+            "CAMPAIGN FUNDS",
+            "ON THE PRIMARY BALLOT: STATE LEGISLATIVE SEAT",
+            "You filed for the 2028 primary. Filing is behind you; the campaign below decides the result.",
+            "Exploring another office Withdraw from the race",
+            "Setting aside your filed campaign for the legislative seat ends this race; petition signatures and any filing fee are not returned.",
+            "2028 STATE LEGISLATIVE SEAT · DEMOCRATIC NOMINATION",
+            "Campaign",
+            "Election",
+            "PRIMARY STANDING · DEMOCRATIC NOMINATION",
+            "No other candidate has filed in the Democratic primary.",
+            "GENERAL ELECTION · IF YOU WIN THE NOMINATION",
+            "V11 Senate Incumbent",
+            "CAMPAIGN LOG",
+            "Q1 2027 you file for legislative seat: $1,000 filing fee paid from your campaign funds, $740 covered by your party committee",
+            "Q1 2027 you open a campaign for legislative seat",
+            "A slot of calls and dinners; raises campaign funds.",
+            "State House minority leader · has not dealt with you · unlikely to say yes yet",
+            "State Senate Majority Leader · has not dealt with you · unlikely to say yes yet",
+            "U.S. House Speaker · has not dealt with you · unlikely to say yes yet",
+            "U.S. Senate minority leader · has not dealt with you · unlikely to say yes yet",
+            "CAMPAIGN FILE everything else the standard Elections screen holds",
+            "CAMPAIGN STRATEGY · Q1 2027",
+            "campaign funds",
+            "Raise campaign funds",
+            "Next town hall: education, a platform promise with no bill or law behind it (−2 campaign favorability; your opponent gains 1.2). Door-to-door petition work or appearances build recognition without that penalty.",
+            "Campaign overview",
+            "Review your campaign",
+            "— Democratic nomination, 2028",
+            "Your standing among Democratic primary voters. The nomination is decided in one round; this standing, not the general-election poll, is what you have to move.",
+            "D V11 Senate Incumbent you",
+            "CAMPAIGN HEADQUARTERS",
+            "Campaign funds available",
+            "Campaign manager",
+            "Requires $12,000 more in campaign funds."
+          ],
+          "mentionsLegislativeSeat": true,
+          "mentionsUSHouse": true,
+          "mentionsUSSenate": true
+        }
+      },
+      "preElectionReloaded": {
+        "hash": "f4bcb2f7b4296a94a7ec644c415e0813b23df98877e5541053e33ed4ffccc45d",
+        "at": "pre-election-reloaded",
+        "q": 0,
+        "currentYear": 2027,
+        "nextElectionYear": 2028,
+        "home": "TX",
+        "name": "V11 Senate Incumbent",
+        "office": "U.S. Senator",
+        "off": 5,
+        "run": "seat",
+        "officeChamber": "USS",
+        "officeChamberLabel": "U.S. Senate",
+        "campaignChamber": "USS",
+        "campaignChamberLabel": "U.S. Senate",
+        "campaignKind": "seat",
+        "campaignKindShort": "legislative seat",
+        "campaignKindKnownLabel": "State legislative seat",
+        "campaignYear": 2028,
+        "campaignPhase": "prim",
+        "campaignFiled": true,
+        "campaignSeat": {
+          "nm": "V11 Senate Incumbent",
+          "st": null,
+          "dist": null,
+          "cls": null
+        },
+        "electionNight": null,
+        "eventLog": [],
+        "ui": {
+          "screen": "Elections",
+          "title": "Republic: Political Sandbox",
+          "lines": [
+            "ELECTION CYCLE",
+            "CAMPAIGN FUNDS",
+            "ON THE PRIMARY BALLOT: STATE LEGISLATIVE SEAT",
+            "You filed for the 2028 primary. Filing is behind you; the campaign below decides the result.",
+            "Exploring another office Withdraw from the race",
+            "Setting aside your filed campaign for the legislative seat ends this race; petition signatures and any filing fee are not returned.",
+            "2028 STATE LEGISLATIVE SEAT · DEMOCRATIC NOMINATION",
+            "Campaign",
+            "Election",
+            "PRIMARY STANDING · DEMOCRATIC NOMINATION",
+            "No other candidate has filed in the Democratic primary.",
+            "GENERAL ELECTION · IF YOU WIN THE NOMINATION",
+            "V11 Senate Incumbent",
+            "CAMPAIGN LOG",
+            "Q1 2027 you file for legislative seat: $1,000 filing fee paid from your campaign funds, $740 covered by your party committee",
+            "Q1 2027 you open a campaign for legislative seat",
+            "A slot of calls and dinners; raises campaign funds.",
+            "State House minority leader · has not dealt with you · unlikely to say yes yet",
+            "State Senate Majority Leader · has not dealt with you · unlikely to say yes yet",
+            "U.S. House Speaker · has not dealt with you · unlikely to say yes yet",
+            "U.S. Senate minority leader · has not dealt with you · unlikely to say yes yet",
+            "CAMPAIGN FILE everything else the standard Elections screen holds",
+            "CAMPAIGN STRATEGY · Q1 2027",
+            "campaign funds",
+            "Raise campaign funds",
+            "Next town hall: education, a platform promise with no bill or law behind it (−2 campaign favorability; your opponent gains 1.2). Door-to-door petition work or appearances build recognition without that penalty.",
+            "Campaign overview",
+            "Review your campaign",
+            "— Democratic nomination, 2028",
+            "Your standing among Democratic primary voters. The nomination is decided in one round; this standing, not the general-election poll, is what you have to move.",
+            "D V11 Senate Incumbent you",
+            "CAMPAIGN HEADQUARTERS",
+            "Campaign funds available",
+            "Campaign manager",
+            "Requires $12,000 more in campaign funds."
+          ],
+          "mentionsLegislativeSeat": true,
+          "mentionsUSHouse": true,
+          "mentionsUSSenate": true
+        }
+      },
+      "preElectionSaveStable": true,
+      "preElectionReloadExact": false,
+      "preElectionReloadDiff": [
+        {
+          "key": "G",
+          "aType": "object",
+          "bType": "object"
+        },
+        {
+          "key": "G.pf75",
+          "aLen": 9360,
+          "bLen": 9408,
+          "at": 7254,
+          "sampleA": "78\":\"-\",\"1479\":\"-\",\"1480\":\"-\",\"1481\":\"-\",\"1482\":\"-\",\"1483\":\"-\",\"1484\":\"-\",\"1485\":\"-\",\"1486\":\"-\",\"1487\":\"-\",\"1488\":\"-\",\"1489\":\"-\",\"1490\":\"-\",\"1491\":\"-\",\"1492\":\"-\",\"1493\":\"-\",\"1494\":",
+          "sampleB": "78\":\"-\",\"1479\":\"-\",\"1480\":\"-\",\"1481\":\"-\",\"1482\":\"-\",\"1483\":\"c102_15\",\"1484\":\"-\",\"1485\":\"-\",\"1486\":\"-\",\"1487\":\"-\",\"1488\":\"-\",\"1489\":\"-\",\"1490\":\"-\",\"1491\":\"-\",\"1492\":\"-\",\"1493\":\"-\",\""
+        }
+      ],
+      "preElectionReloadPortraitCacheOnlyDiff": true,
+      "preElectionReloadDiffNote": "Pre-election full save hash differs only in derived portrait cache G.pf75; campaign kind, chamber, year, office and off persist exactly.",
+      "campaignPersistedThroughReload": true,
+      "advance": {
+        "target": 2028,
+        "steps": 7,
+        "en": {
+          "yr": 2028,
+          "k": "seat",
+          "title": "2028 State legislative seat election",
+          "w": "Marcus Vasquez",
+          "wp": "R",
+          "mine": true,
+          "noResult": false,
+          "myShare": 38.85160460194618,
+          "cons": "You lost. Your record, relationships and name recognition carry into your next campaign. The next election is 2030: rebuild, raise money, and run again."
+        },
+        "offAfter": -1,
+        "officeAfter": "Former official",
+        "eventLog": [
+          {
+            "headline": "2028 presidential election: Republican Stan Gomez wins with 323 electoral votes",
+            "detail": "Kofi Castillo (D) faced Stan Gomez (R, incumbent). Result: Stan Gomez (R) 323 electoral votes and 52.5% of the vote; Kofi Castillo (D) 215 electoral votes and 47.5% of the vote. Kofi Castillo won a 3-way Democratic primary after Joan Hart withdrew; Stan Gomez won a 3-way Republican primary after Jordan Novak withdrew. Closest states: MN 50.1, ME 49.4, NH 48.9. Biggest factors: Partisan lean +2.8, Incumbency +2.5, Economic mood +2.1 (points, from your side)."
+          },
+          {
+            "headline": "You lose the legislative seat race",
+            "detail": "Marcus Vasquez (R) wins. Result: Marcus Vasquez (R) 61.1% of the vote; V11 Senate Incumbent (D) 38.9% of the vote. You finished with 38.9%. Biggest factors: Partisan lean −7.0, Incumbency +2.5, Ideology fit −2.3 (points, from your side)."
+          }
+        ]
+      },
+      "nightUI": {
+        "visible": false,
+        "title": "2028 State legislative seat election",
+        "text": "LIVE\nREPUBLIC ELECTION DESK\n2028 · Election night\nRACE FOR OFFICE · YOUR CAMPAIGN\n2028 State legislative seat election\nCOUNTING IN PROGRESS\n6 reporting batches ahead\nPRECINCTS REPORTING\n0%\n6 reporting batches ahead\nLIVE COUNT\n\nWaiting for the first results.\n\nVOTE COMPARISON\nReported share\nD\nV11 Senate Incumbent\nDemocratic\n—\nR\nMarcus Vasquez\nRepublican\n—\n\nNo votes have been reported yet.\n\nAS THE COUNT CAME IN\nAwaiting returns\nTREND\n\nVote shares are plotted here as each real reporting batch arrives.\n\nLATEST REPORT\n\nWaiting for the first results.\n\nNext report\nSkip to results\nWaiting for the first results.",
+        "hasSkip": true,
+        "hasContinue": false
+      },
+      "resultUI": {
+        "winnerHeading": "Marcus Vasquez wins",
+        "hasContinue": true
+      },
+      "postElection": {
+        "hash": "ba18628220158b53cc620b5d78f8a77d8df27b9fc0b2c21e5e0210ebea9c6b8c",
+        "at": "post-election",
+        "q": 7,
+        "currentYear": 2028,
+        "nextElectionYear": 2030,
+        "home": "TX",
+        "name": "V11 Senate Incumbent",
+        "office": "Former official",
+        "off": -1,
+        "run": "none",
+        "officeChamber": null,
+        "officeChamberLabel": null,
+        "campaignChamber": null,
+        "campaignChamberLabel": null,
+        "campaignKind": null,
+        "campaignKindShort": null,
+        "campaignKindKnownLabel": null,
+        "campaignYear": null,
+        "campaignPhase": null,
+        "campaignFiled": null,
+        "campaignSeat": null,
+        "electionNight": {
+          "yr": 2028,
+          "k": "seat",
+          "title": "2028 State legislative seat election",
+          "w": "Marcus Vasquez",
+          "wp": "R",
+          "mine": true,
+          "seen": 1,
+          "noResult": false,
+          "myShare": 38.85160460194618,
+          "cons": "You lost. Your record, relationships and name recognition carry into your next campaign. The next election is 2030: rebuild, raise money, and run again."
+        },
+        "eventLog": [
+          {
+            "headline": "2028 presidential election: Republican Stan Gomez wins with 323 electoral votes",
+            "detail": "Kofi Castillo (D) faced Stan Gomez (R, incumbent). Result: Stan Gomez (R) 323 electoral votes and 52.5% of the vote; Kofi Castillo (D) 215 electoral votes and 47.5% of the vote. Kofi Castillo won a 3-way Democratic primary after Joan Hart withdrew; Stan Gomez won a 3-way Republican primary after Jordan Novak withdrew. Closest states: MN 50.1, ME 49.4, NH 48.9. Biggest factors: Partisan lean +2.8, Incumbency +2.5, Economic mood +2.1 (points, from your side)."
+          },
+          {
+            "headline": "You lose the legislative seat race",
+            "detail": "Marcus Vasquez (R) wins. Result: Marcus Vasquez (R) 61.1% of the vote; V11 Senate Incumbent (D) 38.9% of the vote. You finished with 38.9%. Biggest factors: Partisan lean −7.0, Incumbency +2.5, Ideology fit −2.3 (points, from your side)."
+          }
+        ],
+        "ui": {
+          "screen": "Elections",
+          "title": "Republic: Political Sandbox",
+          "lines": [
+            "ELECTION CYCLE",
+            "CAMPAIGN FUNDS",
+            "State legislative seat",
+            "State Senate",
+            "U.S. House",
+            "U.S. Senate",
+            "Still needed: Years in public office; Laws you got enacted; Party colleagues who back you; Standing with your party’s leaders",
+            "Still needed: Years in public office; Laws you got enacted; Party colleagues who back you; Standing with your party’s leaders",
+            "OFFICIAL RESULT · 2028 STATE LEGISLATIVE SEAT",
+            "V11 Senate Incumbent (D)",
+            "42.6% Democratic · 60% of the vote",
+            "35.6% Democratic · 28% of the vote",
+            "27.6% Democratic · 12% of the vote",
+            "Review the election night reporting",
+            "THE 2030 ELECTION",
+            "Choose a path. You may explore offices freely. Eligibility, election timing and filing deadlines govern declaration; how far you get depends on the campaign you build.",
+            "Texas: lower house 2-year terms, elected every even-numbered year; senate 4-year terms, elected in staggered halves, one class each even-numbered year; governor 4-year terms, elected in midterm years (2030, 2034, …).",
+            "State legislative seat",
+            "BALLOT ACCESS NEEDED",
+            "you need 500 valid petition signatures or a $750 filing fee and have 0 signatures (campaign funds: $0)",
+            "State Senate",
+            "BALLOT ACCESS NEEDED",
+            "Four-year term · One Senate district, larger than a House district",
+            "you need 1000 valid petition signatures or a $1,250 filing fee and have 0 signatures (campaign funds: $0)",
+            "U.S. House",
+            "you need a $1,740 filing fee (a typical figure; the statute has not yet been checked) (campaign funds: $0)",
+            "U.S. Senate",
+            "Six-year term · The whole state",
+            "you need a $1,740 filing fee (a typical figure; the statute has not yet been checked) (campaign funds: $0)",
+            "Four-year term · The whole state",
+            "you need a $3,500 filing fee (a typical figure; the statute has not yet been checked) (campaign funds: $0)",
+            "NOT ON THE BALLOT",
+            "STATE LEGISLATIVE SEAT",
+            "You are between offices and may seek a legislative seat.",
+            "WHAT THE OFFICE DOES"
+          ],
+          "mentionsLegislativeSeat": true,
+          "mentionsUSHouse": true,
+          "mentionsUSSenate": true
+        }
+      },
+      "outcomeReloaded": {
+        "hash": "ba18628220158b53cc620b5d78f8a77d8df27b9fc0b2c21e5e0210ebea9c6b8c",
+        "at": "outcome-reloaded",
+        "q": 7,
+        "currentYear": 2028,
+        "nextElectionYear": 2030,
+        "home": "TX",
+        "name": "V11 Senate Incumbent",
+        "office": "Former official",
+        "off": -1,
+        "run": "none",
+        "officeChamber": null,
+        "officeChamberLabel": null,
+        "campaignChamber": null,
+        "campaignChamberLabel": null,
+        "campaignKind": null,
+        "campaignKindShort": null,
+        "campaignKindKnownLabel": null,
+        "campaignYear": null,
+        "campaignPhase": null,
+        "campaignFiled": null,
+        "campaignSeat": null,
+        "electionNight": {
+          "yr": 2028,
+          "k": "seat",
+          "title": "2028 State legislative seat election",
+          "w": "Marcus Vasquez",
+          "wp": "R",
+          "mine": true,
+          "seen": 1,
+          "noResult": false,
+          "myShare": 38.85160460194618,
+          "cons": "You lost. Your record, relationships and name recognition carry into your next campaign. The next election is 2030: rebuild, raise money, and run again."
+        },
+        "eventLog": [
+          {
+            "headline": "2028 presidential election: Republican Stan Gomez wins with 323 electoral votes",
+            "detail": "Kofi Castillo (D) faced Stan Gomez (R, incumbent). Result: Stan Gomez (R) 323 electoral votes and 52.5% of the vote; Kofi Castillo (D) 215 electoral votes and 47.5% of the vote. Kofi Castillo won a 3-way Democratic primary after Joan Hart withdrew; Stan Gomez won a 3-way Republican primary after Jordan Novak withdrew. Closest states: MN 50.1, ME 49.4, NH 48.9. Biggest factors: Partisan lean +2.8, Incumbency +2.5, Economic mood +2.1 (points, from your side)."
+          },
+          {
+            "headline": "You lose the legislative seat race",
+            "detail": "Marcus Vasquez (R) wins. Result: Marcus Vasquez (R) 61.1% of the vote; V11 Senate Incumbent (D) 38.9% of the vote. You finished with 38.9%. Biggest factors: Partisan lean −7.0, Incumbency +2.5, Ideology fit −2.3 (points, from your side)."
+          }
+        ],
+        "ui": {
+          "screen": "Office",
+          "title": "Republic: Political Sandbox",
+          "lines": [
+            "V11 Senate Incumbent D Democrat",
+            "Former official · Texas. You hold no office. The next election is Q4 2032.",
+            "OFFICE BUDGET",
+            "CAMPAIGN FUNDS",
+            "Next election you can enter: State legislative seat, November 2032",
+            "DESK FILE everything else the standard Office screen holds",
+            "Open Elections",
+            "You hold no office. The next general election is Q4 2032. A new campaign begins with the record, name recognition and relationships you kept; the standing panel shows where they stand today.",
+            "You lose the legislative seat race",
+            "Marcus Vasquez (R) wins. Result: Marcus Vasquez (R) 61.1% of the vote; V11 Senate Incumbent (D) 38.9% of the vote. You finished with 38.9%."
+          ],
+          "mentionsLegislativeSeat": true,
+          "mentionsUSHouse": false,
+          "mentionsUSSenate": false
+        }
+      },
+      "outcomeReloadExact": true,
+      "bugReproduced": true,
+      "checks": {
+        "seatedInExpectedChamber": true,
+        "officeMatchesExpected": true,
+        "preElectionSaveStable": true,
+        "preElectionReloadPortraitCacheOnlyDiff": true,
+        "campaignPersistedThroughReload": true,
+        "electionNightReached": true,
+        "electionTitleShowsLegislativeSeatMismatch": true,
+        "outcomeReloadExact": true,
+        "outcomePersistedThroughReload": true,
+        "pageErrorsZero": true,
+        "consoleErrorsZero": true,
+        "httpErrorsZero": true
+      }
+    }
+  ],
+  "completed": true,
+  "build": {
+    "zipBytes": 18597365,
+    "zipSha256": "42ed61df5948400361fcb4e48db66b1029560a50252429fac9d9de999b525f7c",
+    "snapshotFiles": 852,
+    "snapshotHash": "e5d676fbe57f67e441eb3174ce30c0a6ca5735ea2586697ff621ce22b7e57a0e",
+    "launcherSha256": "fc95d89e2046b96e78bf04f56dd9f2f23834e06656d792b14614111254016135"
+  },
+  "summary": [
+    {
+      "id": "house",
+      "chamber": "USH",
+      "passed": true,
+      "failure": null,
+      "preElection": {
+        "office": "U.S. Representative",
+        "off": 4,
+        "campaignKind": "seat",
+        "campaignKindShort": "legislative seat",
+        "campaignKindKnownLabel": "State legislative seat",
+        "campaignChamber": "USH",
+        "campaignChamberLabel": "U.S. House",
+        "campaignYear": 2028,
+        "campaignPhase": "prim",
+        "hash": "9d46a55da7a09b3f8ec355a0328da404925a1062227844022748c635eedeb3ea"
+      },
+      "preElectionReloaded": {
+        "campaignKind": "seat",
+        "campaignChamber": "USH",
+        "hash": "5c9e188a04c4c5cf43ae7f74b0f6f56670553c06723fa8769d0b4a25e758bcca",
+        "exact": false,
+        "portraitCacheOnlyDiff": true,
+        "diff": [
+          {
+            "key": "G",
+            "aType": "object",
+            "bType": "object"
+          },
+          {
+            "key": "G.pf75",
+            "aLen": 8867,
+            "bLen": 8975,
+            "at": 5439,
+            "sampleA": "62\":\"-\",\"1363\":\"-\",\"1364\":\"-\",\"1365\":\"-\",\"1366\":\"-\",\"1367\":\"-\",\"1368\":\"-\",\"1369\":\"-\",\"1370\":\"cast251\",\"1371\":\"-\",\"1372\":\"-\",\"1373\":\"-\",\"1374\":\"-\",\"1375\":\"-\",\"1376\":\"-\",\"1377\":\"-\",\"",
+            "sampleB": "62\":\"-\",\"1363\":\"-\",\"1364\":\"-\",\"1365\":\"-\",\"1366\":\"-\",\"1367\":\"c102_33\",\"1368\":\"c102_29\",\"1369\":\"c102_13\",\"1370\":\"cast251\",\"1371\":\"c102_02\",\"1372\":\"c102_05\",\"1373\":\"c102_11\",\"1374\":\"c"
+          }
+        ]
+      },
+      "electionNight": {
+        "yr": 2028,
+        "k": "seat",
+        "title": "2028 State legislative seat election",
+        "w": "V11 House Incumbent",
+        "wp": "D",
+        "mine": true,
+        "noResult": false,
+        "myShare": 70.79787912017916,
+        "cons": "You are sworn in as U.S. Representative. The campaign account is spent; your donors expect to be heard, and your opponents will be back."
+      },
+      "outcome": {
+        "off": 4,
+        "office": "U.S. Representative",
+        "electionNight": {
+          "yr": 2028,
+          "k": "seat",
+          "title": "2028 State legislative seat election",
+          "w": "V11 House Incumbent",
+          "wp": "D",
+          "mine": true,
+          "seen": 1,
+          "noResult": false,
+          "myShare": 70.79787912017916,
+          "cons": "You are sworn in as U.S. Representative. The campaign account is spent; your donors expect to be heard, and your opponents will be back."
+        },
+        "eventLog": [
+          {
+            "headline": "2028 presidential election: Republican Felix Iverson wins with 350 electoral votes",
+            "detail": "Frances Moreno (D) faced Felix Iverson (R, incumbent). Result: Felix Iverson (R) 350 electoral votes and 55.6% of the vote; Frances Moreno (D) 188 electoral votes and 44.4% of the vote. Frances Moreno won a 3-way Democratic primary after Gus Barlow withdrew; Felix Iverson won a 3-way Republican primary after Pat Wozniak withdrew. Closest states: NM 48.9, CO 51.7, NJ 51.9. Biggest factors: Partisan lean +4.0, Ideology fit +3.1, Incumbency +2.5 (points, from your side)."
+          },
+          {
+            "headline": "You win the legislative seat race",
+            "detail": "V11 House Incumbent (D) wins. Result: V11 House Incumbent (D) 70.8% of the vote; Jamie Ortega (R) 29.2% of the vote. You finished with 70.8%. Biggest factors: Partisan lean +21.5, Ideology fit +4.5, Local factors −2.5 (points, from your side)."
+          }
+        ],
+        "hash": "2df3990fcff6a82c169e1f9ce9c5bb0112026637b55d8fec6d132f774cbb9d1a"
+      },
+      "outcomeReloaded": {
+        "off": 4,
+        "office": "U.S. Representative",
+        "electionNight": {
+          "yr": 2028,
+          "k": "seat",
+          "title": "2028 State legislative seat election",
+          "w": "V11 House Incumbent",
+          "wp": "D",
+          "mine": true,
+          "seen": 1,
+          "noResult": false,
+          "myShare": 70.79787912017916,
+          "cons": "You are sworn in as U.S. Representative. The campaign account is spent; your donors expect to be heard, and your opponents will be back."
+        },
+        "eventLog": [
+          {
+            "headline": "2028 presidential election: Republican Felix Iverson wins with 350 electoral votes",
+            "detail": "Frances Moreno (D) faced Felix Iverson (R, incumbent). Result: Felix Iverson (R) 350 electoral votes and 55.6% of the vote; Frances Moreno (D) 188 electoral votes and 44.4% of the vote. Frances Moreno won a 3-way Democratic primary after Gus Barlow withdrew; Felix Iverson won a 3-way Republican primary after Pat Wozniak withdrew. Closest states: NM 48.9, CO 51.7, NJ 51.9. Biggest factors: Partisan lean +4.0, Ideology fit +3.1, Incumbency +2.5 (points, from your side)."
+          },
+          {
+            "headline": "You win the legislative seat race",
+            "detail": "V11 House Incumbent (D) wins. Result: V11 House Incumbent (D) 70.8% of the vote; Jamie Ortega (R) 29.2% of the vote. You finished with 70.8%. Biggest factors: Partisan lean +21.5, Ideology fit +4.5, Local factors −2.5 (points, from your side)."
+          }
+        ],
+        "hash": "2df3990fcff6a82c169e1f9ce9c5bb0112026637b55d8fec6d132f774cbb9d1a"
+      },
+      "bugReproduced": true,
+      "checks": {
+        "seatedInExpectedChamber": true,
+        "officeMatchesExpected": true,
+        "preElectionSaveStable": true,
+        "preElectionReloadPortraitCacheOnlyDiff": true,
+        "campaignPersistedThroughReload": true,
+        "electionNightReached": true,
+        "electionTitleShowsLegislativeSeatMismatch": true,
+        "outcomeReloadExact": true,
+        "outcomePersistedThroughReload": true,
+        "pageErrorsZero": true,
+        "consoleErrorsZero": true,
+        "httpErrorsZero": true
+      },
+      "errors": {
+        "console": [],
+        "page": [],
+        "http": []
+      }
+    },
+    {
+      "id": "senate",
+      "chamber": "USS",
+      "passed": true,
+      "failure": null,
+      "preElection": {
+        "office": "U.S. Senator",
+        "off": 5,
+        "campaignKind": "seat",
+        "campaignKindShort": "legislative seat",
+        "campaignKindKnownLabel": "State legislative seat",
+        "campaignChamber": "USS",
+        "campaignChamberLabel": "U.S. Senate",
+        "campaignYear": 2028,
+        "campaignPhase": "prim",
+        "hash": "071a711e8942974270a44cc7efdb37d890000bb85652ab2a66e9981f491d7b91"
+      },
+      "preElectionReloaded": {
+        "campaignKind": "seat",
+        "campaignChamber": "USS",
+        "hash": "f4bcb2f7b4296a94a7ec644c415e0813b23df98877e5541053e33ed4ffccc45d",
+        "exact": false,
+        "portraitCacheOnlyDiff": true,
+        "diff": [
+          {
+            "key": "G",
+            "aType": "object",
+            "bType": "object"
+          },
+          {
+            "key": "G.pf75",
+            "aLen": 9360,
+            "bLen": 9408,
+            "at": 7254,
+            "sampleA": "78\":\"-\",\"1479\":\"-\",\"1480\":\"-\",\"1481\":\"-\",\"1482\":\"-\",\"1483\":\"-\",\"1484\":\"-\",\"1485\":\"-\",\"1486\":\"-\",\"1487\":\"-\",\"1488\":\"-\",\"1489\":\"-\",\"1490\":\"-\",\"1491\":\"-\",\"1492\":\"-\",\"1493\":\"-\",\"1494\":",
+            "sampleB": "78\":\"-\",\"1479\":\"-\",\"1480\":\"-\",\"1481\":\"-\",\"1482\":\"-\",\"1483\":\"c102_15\",\"1484\":\"-\",\"1485\":\"-\",\"1486\":\"-\",\"1487\":\"-\",\"1488\":\"-\",\"1489\":\"-\",\"1490\":\"-\",\"1491\":\"-\",\"1492\":\"-\",\"1493\":\"-\",\""
+          }
+        ]
+      },
+      "electionNight": {
+        "yr": 2028,
+        "k": "seat",
+        "title": "2028 State legislative seat election",
+        "w": "Marcus Vasquez",
+        "wp": "R",
+        "mine": true,
+        "noResult": false,
+        "myShare": 38.85160460194618,
+        "cons": "You lost. Your record, relationships and name recognition carry into your next campaign. The next election is 2030: rebuild, raise money, and run again."
+      },
+      "outcome": {
+        "off": -1,
+        "office": "Former official",
+        "electionNight": {
+          "yr": 2028,
+          "k": "seat",
+          "title": "2028 State legislative seat election",
+          "w": "Marcus Vasquez",
+          "wp": "R",
+          "mine": true,
+          "seen": 1,
+          "noResult": false,
+          "myShare": 38.85160460194618,
+          "cons": "You lost. Your record, relationships and name recognition carry into your next campaign. The next election is 2030: rebuild, raise money, and run again."
+        },
+        "eventLog": [
+          {
+            "headline": "2028 presidential election: Republican Stan Gomez wins with 323 electoral votes",
+            "detail": "Kofi Castillo (D) faced Stan Gomez (R, incumbent). Result: Stan Gomez (R) 323 electoral votes and 52.5% of the vote; Kofi Castillo (D) 215 electoral votes and 47.5% of the vote. Kofi Castillo won a 3-way Democratic primary after Joan Hart withdrew; Stan Gomez won a 3-way Republican primary after Jordan Novak withdrew. Closest states: MN 50.1, ME 49.4, NH 48.9. Biggest factors: Partisan lean +2.8, Incumbency +2.5, Economic mood +2.1 (points, from your side)."
+          },
+          {
+            "headline": "You lose the legislative seat race",
+            "detail": "Marcus Vasquez (R) wins. Result: Marcus Vasquez (R) 61.1% of the vote; V11 Senate Incumbent (D) 38.9% of the vote. You finished with 38.9%. Biggest factors: Partisan lean −7.0, Incumbency +2.5, Ideology fit −2.3 (points, from your side)."
+          }
+        ],
+        "hash": "ba18628220158b53cc620b5d78f8a77d8df27b9fc0b2c21e5e0210ebea9c6b8c"
+      },
+      "outcomeReloaded": {
+        "off": -1,
+        "office": "Former official",
+        "electionNight": {
+          "yr": 2028,
+          "k": "seat",
+          "title": "2028 State legislative seat election",
+          "w": "Marcus Vasquez",
+          "wp": "R",
+          "mine": true,
+          "seen": 1,
+          "noResult": false,
+          "myShare": 38.85160460194618,
+          "cons": "You lost. Your record, relationships and name recognition carry into your next campaign. The next election is 2030: rebuild, raise money, and run again."
+        },
+        "eventLog": [
+          {
+            "headline": "2028 presidential election: Republican Stan Gomez wins with 323 electoral votes",
+            "detail": "Kofi Castillo (D) faced Stan Gomez (R, incumbent). Result: Stan Gomez (R) 323 electoral votes and 52.5% of the vote; Kofi Castillo (D) 215 electoral votes and 47.5% of the vote. Kofi Castillo won a 3-way Democratic primary after Joan Hart withdrew; Stan Gomez won a 3-way Republican primary after Jordan Novak withdrew. Closest states: MN 50.1, ME 49.4, NH 48.9. Biggest factors: Partisan lean +2.8, Incumbency +2.5, Economic mood +2.1 (points, from your side)."
+          },
+          {
+            "headline": "You lose the legislative seat race",
+            "detail": "Marcus Vasquez (R) wins. Result: Marcus Vasquez (R) 61.1% of the vote; V11 Senate Incumbent (D) 38.9% of the vote. You finished with 38.9%. Biggest factors: Partisan lean −7.0, Incumbency +2.5, Ideology fit −2.3 (points, from your side)."
+          }
+        ],
+        "hash": "ba18628220158b53cc620b5d78f8a77d8df27b9fc0b2c21e5e0210ebea9c6b8c"
+      },
+      "bugReproduced": true,
+      "checks": {
+        "seatedInExpectedChamber": true,
+        "officeMatchesExpected": true,
+        "preElectionSaveStable": true,
+        "preElectionReloadPortraitCacheOnlyDiff": true,
+        "campaignPersistedThroughReload": true,
+        "electionNightReached": true,
+        "electionTitleShowsLegislativeSeatMismatch": true,
+        "outcomeReloadExact": true,
+        "outcomePersistedThroughReload": true,
+        "pageErrorsZero": true,
+        "consoleErrorsZero": true,
+        "httpErrorsZero": true
+      },
+      "errors": {
+        "console": [],
+        "page": [],
+        "http": []
+      }
+    }
+  ],
+  "finishedAt": "2026-12-20T21:14:24.939Z"
+}
