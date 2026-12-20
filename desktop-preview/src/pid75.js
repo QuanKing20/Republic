@@ -32,7 +32,7 @@ function p75Campaign(){
 // Reserve only unassigned art. Never evict an owner, including one outside the roster.
 const campaignArt=new Set(["c102_11","c102_05","c102_04","c102_18","c102_14",
  "c102_07","c102_08","c102_02","c102_10","c102_13"]);
-function pid75Roster(){const seen=new Set(),out=[],home=G.home,mine=typeof pch=="function"?pch():null,inHome=(c,m)=>c==="SH"||c==="SS"||m.st===home;
+function pid75Roster(){const seen=new Set(),out=[],home=G.home,mine=(typeof pch=="function"?pch():null)||"SH",inHome=(c,m)=>c==="SH"||c==="SS"||m.st===home;
  const add=(m,t)=>{if(!m||m.P||typeof m.id!=="number"||!(m.id>0)||seen.has(m.id))return;seen.add(m.id);out.push([t,m.id,m])};
  for(const id of pfProminent())add(who(id),0);
  for(const c of CHALL)if(c===mine)for(const m of members(c))if(inHome(c,m))add(m,1);
@@ -76,9 +76,38 @@ function pid75Sync(why){if(!p75On()||!PFL.length||typeof G=="undefined"||!G||!G.
  const field=new Set(p75Campaign().map(m=>m.id));
  p102Prioritize(pend,R,field);
  const reserved=G.cat102===1?new Set([...taken,...campaignArt]):taken;
- for(const [id,m] of pend){const unavailable=field.has(id)?taken:reserved;const old=S.m[id]==="-";let e=null;
+ // Fill gaps as an augmenting-path matching, keeping all recorded owners fixed.
+ // A later candidate may move only a tentative assignment in this pass, never a saved face.
+ // Earlier priority rows stay matched, even if their tentative face changes.
+ const freshMatches=new Map(),faceOwner=new Map(),choices=new Map();
+ if(!adopt){
+  for(const [id,m] of pend){
+   const blocked=field.has(id)?taken:reserved,a=lookOf(m);
+   choices.set(id,PFL.filter(e=>!blocked.has(e.i)&&pfCompatible(a,e)).sort((x,y)=>
+    pfCost(a,x)+pfHash(id,x.i)*.9-(pfCost(a,y)+pfHash(id,y.i)*.9)||x.i.localeCompare(y.i)));
+  }
+  function assign(id,seen){
+   for(const e of choices.get(id)||[]){
+    if(seen.has(e.i))continue;seen.add(e.i);
+    const owner=faceOwner.get(e.i);
+    if(owner==null||assign(owner,seen)){faceOwner.set(e.i,id);freshMatches.set(id,e);return true}
+   }
+   return false
+  }
+  for(const [id] of pend)assign(id,new Set());
+  // An unused reserve must not leave the current chamber visibly incomplete.
+  // Only release art after ordinary matching is exhausted; active campaign
+  // candidates were already placed first and saved identities remain fixed.
+  const homeIds=new Set((members(pch()||"SH")||[]).map(m=>m.id));
+  for(const [id,m] of pend)if(homeIds.has(id)&&!freshMatches.has(id)){
+   const a=lookOf(m),more=PFL.filter(e=>campaignArt.has(e.i)&&!taken.has(e.i)&&pfCompatible(a,e));
+   choices.set(id,[...(choices.get(id)||[]),...more.filter(e=>!(choices.get(id)||[]).some(x=>x.i===e.i))]);
+   assign(id,new Set());
+  }
+ }
+ for(const [id,m] of pend){const unavailable=field.has(id)?taken:reserved;const old=S.m[id]==="-";let e=freshMatches.get(id)||null;
   if(adopt){const d=_pfPick(m);if(d&&!unavailable.has(d.i)){e=d}else if(d){e=p75Best(lookOf(m),id,unavailable);S.mig[id]=[d.i,e?e.i:"-"]}}
-  if(!e&&!(adopt&&S.mig[id]))e=p75Best(lookOf(m),id,unavailable);
+  if(adopt&&!e&&!S.mig[id])e=p75Best(lookOf(m),id,unavailable);
   if(e){S.m[id]=e.i;delete S.o[id];if(S.mig[id])S.mig[id][1]=e.i;taken.add(e.i);reserved.add(e.i)}else if(!old||S.m[id]==null)S.m[id]="-"}
  S.init=1;if(fresh||why!=="load"||typeof S.why!=="string")S.why=why||"";S.lib=PFL.length;S.q=G.n.q;G.pf75=S;return pid75Stats()}
 function pid75Stats(){const S=G.pf75||{m:{}},pf=G.pf||{},R=pid75Roster(),pe=pid75Player();let painted=0,gaps=0;const by=new Map(),gapIds=[];
@@ -118,7 +147,7 @@ function p102Prioritize(pend,R,field){
  const rank=new Map();
  const put=(id,n)=>{if(typeof id==="number"&&id>0)rank.set(id,Math.min(rank.get(id)??99,n))};
  for(const id of field)put(id,-1);
- for(const [tier,id] of R)if(tier<=1)put(id,tier);
+ for(const [tier,id] of R)if(tier<=1)put(id,tier);else if(tier===1.5)put(id,4);
  const active=G.off===2||G.off>=3?"F":"S";
  for(const a of ((G.ex&&G.ex.ag&&G.ex.ag[active])||[]))put(a.head,2);
  for(const s of ((G.sx&&G.sx.st)||[]))if(s.open)for(const c of Object.values(s.cast||{}))if(c&&c.k==="p")put(c.id,3);

@@ -2,8 +2,8 @@
   "base_snapshot": "f50e61f4f7f21f527f57e780a86b25ecdf9f769e",
   "base_inventory": "8e3907d761e3be2ddb98e5d51ab7b315a3b0713f191c9cf25c9c4cc980e6a831",
   "v12_zip": "8898f311b90b433647d6c8bcc2c0d96a39d5a8ce074c71b6b2887b37fe89f12b",
-  "inventory": "2f14b614449f4f6141a6c6066231424bdf01678a4bfdaeee54b85f9025f5c280",
-  "launcher": "c0894c1d4a1abcbc2145dd26b5b62c1f99e604283f6d455328d0c1879786fd92",
+  "inventory": "d13108c02cd15b9cf681b25bbf7aaf06a991fa71ca9279714fdef448301fa20f",
+  "launcher": "18c2da482f55adf3c10dd14a4df359d36c9c56aa0f9187e57a175377a23cdaf6",
   "source_prs": [
     471,
     472,
@@ -13,9 +13,920 @@
     476,
     478,
     480,
-    481
+    481,
+    482
   ],
   "changed": [
+    {
+      "path": "assets/portraits/cast097a.webp",
+      "before": null,
+      "after": "08fd1c9e92410622e2abf12e76a16367a32995d263391bb0c41fcbc144b77381"
+    },
+    {
+      "path": "assets/portraits/cast097b.webp",
+      "before": null,
+      "after": "445e044be34fd940a8dd31f8036f94c0d0ad2d51f5b160404fea05cf3b5f09b7"
+    },
+    {
+      "path": "assets/portraits/cast097c.webp",
+      "before": null,
+      "after": "278512474ecdf85539eea537f05243c07ef6a710229e1c80866e97823e0d530b"
+    },
+    {
+      "path": "assets/portraits/cast097d.webp",
+      "before": null,
+      "after": "7715001c9a9d6163639f477fa89f6378f89d83fb01a6a10d84f9dfe4bc78591a"
+    },
+    {
+      "path": "assets/portraits/cast097e.webp",
+      "before": null,
+      "after": "d3041f0177113764ea680b4308ca4c89ca5b8f4da94f0f2e70cb9fd03f6a4648"
+    },
+    {
+      "path": "assets/portraits/cast098a.webp",
+      "before": null,
+      "after": "7ef1b5613cd15a9e2ab2cf10c42011ebff651c09042bc5134fa5e9e7620901a9"
+    },
+    {
+      "path": "assets/portraits/cast098b.webp",
+      "before": null,
+      "after": "a9c5c2a53f566bff8f8da8c561cccd8c06aeba93990c3cb1346858ab123da8bf"
+    },
+    {
+      "path": "assets/portraits/cast098c.webp",
+      "before": null,
+      "after": "97c7ee71706d39589606aa8cd2c540b27a38dccb9628b84f97dfb5b131cc8d0e"
+    },
+    {
+      "path": "assets/portraits/cast098d.webp",
+      "before": null,
+      "after": "bb1c3ef4ea9375737629ac2ce520204038c6d5e0f8bf23e941e41ff63d4a3b68"
+    },
+    {
+      "path": "assets/portraits/cast098e.webp",
+      "before": null,
+      "after": "0f7e57abcff13bf90e2271cbce5203bec6e73dce6cace0aca6d5c8e10e8c80b0"
+    },
+    {
+      "path": "assets/portraits/cast100a.webp",
+      "before": null,
+      "after": "df2fae4e081f73d32f47ca8d166829b685bc535f23b8b3d48318b66764b20cb9"
+    },
+    {
+      "path": "assets/portraits/cast100b.webp",
+      "before": null,
+      "after": "b5f9f47413677a11d1f1632f962dd4efbae43c261409db6743d9a4c966cc6aae"
+    },
+    {
+      "path": "assets/portraits/cast100c.webp",
+      "before": null,
+      "after": "70a5f0ab7e6ffa3a0fad64977c58b55de70f3b29553499fae80a093213c661a7"
+    },
+    {
+      "path": "assets/portraits/cast100d.webp",
+      "before": null,
+      "after": "e330ee9df55bdf2a1241576ea5b3976e3af674c1f4f24a20da34fd275c492515"
+    },
+    {
+      "path": "assets/portraits/cast100e.webp",
+      "before": null,
+      "after": "c7d66de2642536733b6febadcb839e8c7a9af3efff248199b0283a5167965cf5"
+    },
+    {
+      "path": "assets/portraits/cast102a.webp",
+      "before": null,
+      "after": "c798be496b250437b9f6f893e1408dfcc19474e995cb873c8570b422e86f4235"
+    },
+    {
+      "path": "assets/portraits/cast102b.webp",
+      "before": null,
+      "after": "af01d3208b00bbd8e152836faf0f05761efaf03f0114e182883280589507aab9"
+    },
+    {
+      "path": "assets/portraits/cast102c.webp",
+      "before": null,
+      "after": "6f09d5c885fe6d33c3befc54e47c38f78b666ba51a2cc3ca9671cf73d4ac4839"
+    },
+    {
+      "path": "assets/portraits/cast102d.webp",
+      "before": null,
+      "after": "76b271c993ab2e40ee0a326437b7be2d0bd1e9d24c2b32eb258d772d2abc5501"
+    },
+    {
+      "path": "assets/portraits/cast102e.webp",
+      "before": null,
+      "after": "3d22e3fa956b628f78da8b186cb8aaecf8106b9845aa57be653bbc47bb2bf76a"
+    },
+    {
+      "path": "assets/portraits/cast104a.webp",
+      "before": null,
+      "after": "012c9d5a417710b46caa748193eb4e4ebb223d963ae97ba4f90e7cf1f0bf6716"
+    },
+    {
+      "path": "assets/portraits/cast104b.webp",
+      "before": null,
+      "after": "98160ff3f08166aace38bb13ceff573985f1e9d3da723246a4f1ce2565f20641"
+    },
+    {
+      "path": "assets/portraits/cast104c.webp",
+      "before": null,
+      "after": "08083859f914ede0b86defa2bdb8c7694976c9786fc82388c3f09bcbcf46131f"
+    },
+    {
+      "path": "assets/portraits/cast104d.webp",
+      "before": null,
+      "after": "d344e3b8e56645046754d4dbc63100a65adf755a2571044a301f4905cecdd92e"
+    },
+    {
+      "path": "assets/portraits/cast104e.webp",
+      "before": null,
+      "after": "30477d07663559e458b437ba9d06640daf0d75ee12b87eec431cade40a4ce26d"
+    },
+    {
+      "path": "assets/portraits/cast107a.webp",
+      "before": null,
+      "after": "f4319dad39a9ffa79b5599b938d7fa514a8511a7cca08b94b287531fda7e53e4"
+    },
+    {
+      "path": "assets/portraits/cast107b.webp",
+      "before": null,
+      "after": "6d45f93e4207f38f67d71f3ca093a005efae87df5d2450f1360f0d7602ace985"
+    },
+    {
+      "path": "assets/portraits/cast107c.webp",
+      "before": null,
+      "after": "b546a67020c6fab62bd51131acf176d236491bb5bfbc6c72698ce22be7e72c4c"
+    },
+    {
+      "path": "assets/portraits/cast107d.webp",
+      "before": null,
+      "after": "e6b1725bad5d57e2d757ab74547ed95c824f2518759a5799a4fcb4ebc82ff0e2"
+    },
+    {
+      "path": "assets/portraits/cast107e.webp",
+      "before": null,
+      "after": "df6d8c0cd91f3f43076fb524935f9654c85a9025c39a10e73dbd4d5be63eb64b"
+    },
+    {
+      "path": "assets/portraits/cast108a.webp",
+      "before": null,
+      "after": "0f84c0045ff00dc2b506adb4ed3a06a280aafb51e93203a073ece8bc8a9bf5e6"
+    },
+    {
+      "path": "assets/portraits/cast108b.webp",
+      "before": null,
+      "after": "901d8c3c7b896d59322c408359febf5590d2e3b6c50eb0f6c3b742b8c0ed119b"
+    },
+    {
+      "path": "assets/portraits/cast108c.webp",
+      "before": null,
+      "after": "dd3de2c055abc3e802541f7b02dedf44ec92431de6406671ac7172de64a7881e"
+    },
+    {
+      "path": "assets/portraits/cast108d.webp",
+      "before": null,
+      "after": "aa0c797eee7d5a07d4b1252c52421ab1b5d584a8e1cc754fb088acc5db57a2b5"
+    },
+    {
+      "path": "assets/portraits/cast108e.webp",
+      "before": null,
+      "after": "afbadb9a81ea0f891161fbf74bb59e4289ca9adad37c75918a13c7ce538ad98e"
+    },
+    {
+      "path": "assets/portraits/cast109a.webp",
+      "before": null,
+      "after": "a7cd636b1f19cf9434736496fd18805ed12c91b50fbd10af4deb7f389fb49f9f"
+    },
+    {
+      "path": "assets/portraits/cast109b.webp",
+      "before": null,
+      "after": "38d8e5ea8f1e69e7cf3cd444bb30e397bc2c880bb23905a155bcf4d1a7c77301"
+    },
+    {
+      "path": "assets/portraits/cast109c.webp",
+      "before": null,
+      "after": "caaff3e67392820976e63fbdafa641a3593cf37f0c5e5308a08da08f13f979f7"
+    },
+    {
+      "path": "assets/portraits/cast109d.webp",
+      "before": null,
+      "after": "67238d66ecda241febad31d16c0a3aee0e35b538d4ce57bba85f3a0e367764c2"
+    },
+    {
+      "path": "assets/portraits/cast109e.webp",
+      "before": null,
+      "after": "47699cbf4fb25c1d1484385f3d13380938ddc5c434998020f89142f5cba5f183"
+    },
+    {
+      "path": "assets/portraits/cast111a.webp",
+      "before": null,
+      "after": "e7bfec4b69c5de49d296d0b277a8f348a0cfa04eb48813d3c939cc805ecc3598"
+    },
+    {
+      "path": "assets/portraits/cast111b.webp",
+      "before": null,
+      "after": "80cd47c393928eeb4f97609f7dada4812b0a8f67373ae92681348902fafa572f"
+    },
+    {
+      "path": "assets/portraits/cast111c.webp",
+      "before": null,
+      "after": "0cf8666da6b0deb22b47b8e0f59c14fc8c6667e87d8de49f38712cbe43ef426f"
+    },
+    {
+      "path": "assets/portraits/cast111d.webp",
+      "before": null,
+      "after": "63ddcf9586f52ba5ce105fa752a9731b19e482aebdbdde0c901acfc235bed7c3"
+    },
+    {
+      "path": "assets/portraits/cast111e.webp",
+      "before": null,
+      "after": "c20983dcd2c4061a8bb26a20028118899628c816cb57a66b3247b0457908e350"
+    },
+    {
+      "path": "assets/portraits/cast121a.webp",
+      "before": null,
+      "after": "97bea50b837bb1700ab6e9f51018169368981d91062ce3f40c4b9be1848d43d8"
+    },
+    {
+      "path": "assets/portraits/cast121b.webp",
+      "before": null,
+      "after": "c05502e48dce6bff8e4dea7f6890927ecea81fb3383a6a801d5af490c7df960f"
+    },
+    {
+      "path": "assets/portraits/cast121c.webp",
+      "before": null,
+      "after": "2ed46e06bd23fbe2f425971a2cdaba731fc3d848db5e1e038419f38b7e7df4c3"
+    },
+    {
+      "path": "assets/portraits/cast121d.webp",
+      "before": null,
+      "after": "f0c451b4599646aa3774049afd259a8e09c7ea32b902a0ba65024bd64e17b987"
+    },
+    {
+      "path": "assets/portraits/cast121e.webp",
+      "before": null,
+      "after": "d55f2d672be3197d2165a5fee8509223ba3ea835b9a891e731189379f902ca2b"
+    },
+    {
+      "path": "assets/portraits/cast126a.webp",
+      "before": null,
+      "after": "e4a55a36e6088a441bdfe5b2acc04faf55c19f94cb6e42d2d40ceb77bc267e30"
+    },
+    {
+      "path": "assets/portraits/cast126b.webp",
+      "before": null,
+      "after": "5acbe09986eafbb87b5f39b54c4e70fdae614a7040cecec45b2664291e8975a7"
+    },
+    {
+      "path": "assets/portraits/cast126c.webp",
+      "before": null,
+      "after": "5b1c1feb91cca1059c5ce095e18c3a87b731a92426d5e676e399f66206f38e68"
+    },
+    {
+      "path": "assets/portraits/cast126d.webp",
+      "before": null,
+      "after": "80c447c13ef378ca1b4cfd52d570afebc9a385a5ad5fbf48b8089e919cc861ed"
+    },
+    {
+      "path": "assets/portraits/cast126e.webp",
+      "before": null,
+      "after": "ede4235450faa3a51982b6e232e4d6e10f32bd049eee0a6702fdc8f70e244181"
+    },
+    {
+      "path": "assets/portraits/cast133a.webp",
+      "before": null,
+      "after": "386e307f163c5e0b3d2cabb94d3cb24cce5eabccb370b42429602bf8c90a7f28"
+    },
+    {
+      "path": "assets/portraits/cast133b.webp",
+      "before": null,
+      "after": "e5c03e67eaee0216381da25d5b20f2aca0cab2dee18047cc0eea41c615dbcfcb"
+    },
+    {
+      "path": "assets/portraits/cast133c.webp",
+      "before": null,
+      "after": "698f2d1db4e44406515de685973cea57028277d88a1ce218f3d9e84826be81f4"
+    },
+    {
+      "path": "assets/portraits/cast133d.webp",
+      "before": null,
+      "after": "bdc106592af5c1a16ef28cbbaac83feb01f63c118cb7b8bcbec85f2d43431084"
+    },
+    {
+      "path": "assets/portraits/cast133e.webp",
+      "before": null,
+      "after": "e9d0415f8848e283f36f81742216b7afbfa04c3706e8c251e1f4d4f33b34b610"
+    },
+    {
+      "path": "assets/portraits/cast134a.webp",
+      "before": null,
+      "after": "172e26d71c46dd3857e4e614194eae343676874fc9aa2e76d9ee42775560dd74"
+    },
+    {
+      "path": "assets/portraits/cast134b.webp",
+      "before": null,
+      "after": "f2ee45dfa844158a09626029facd1760bc5cccc90a0e3d57e09737f8880916a5"
+    },
+    {
+      "path": "assets/portraits/cast134c.webp",
+      "before": null,
+      "after": "d5c655f84864d5bce80986a3a585f3826d7345a33bb27f10f94fd6e691cd414f"
+    },
+    {
+      "path": "assets/portraits/cast134d.webp",
+      "before": null,
+      "after": "81fa9e5f7b8479fd1634a965d227c918d71cd2bc1c91691a6f7caab2ea746a8b"
+    },
+    {
+      "path": "assets/portraits/cast134e.webp",
+      "before": null,
+      "after": "398ab7fadebaf514a314e825a68130e67a61f1191fba39362f54b7fda44aabb6"
+    },
+    {
+      "path": "assets/portraits/cast137a.webp",
+      "before": null,
+      "after": "3b0f639795bffb18fe2fa8c2cb169e2cba1df2cc1f2776a0438edebf58872669"
+    },
+    {
+      "path": "assets/portraits/cast137b.webp",
+      "before": null,
+      "after": "6f0e06476494431b792f1e6ff0bf07da9769a8d83a92a311fb8f8baf07c15868"
+    },
+    {
+      "path": "assets/portraits/cast137c.webp",
+      "before": null,
+      "after": "cafa546cb3a063935347341099643ea902763c773c18d7909ad64df12621ae72"
+    },
+    {
+      "path": "assets/portraits/cast137d.webp",
+      "before": null,
+      "after": "2775eecb8b87126b70aeeafa5c4254901729ae1b4076e97050a6852fad9e1f7e"
+    },
+    {
+      "path": "assets/portraits/cast137e.webp",
+      "before": null,
+      "after": "a5de32b772f9275ac15d7b316dc56d545b3b7f2880c7af531573276a4fc51006"
+    },
+    {
+      "path": "assets/portraits/cast140a.webp",
+      "before": null,
+      "after": "d423ee3c0c5068be2b131a42a401cd6f11395cda14e2f35b5a6fe93942170414"
+    },
+    {
+      "path": "assets/portraits/cast140b.webp",
+      "before": null,
+      "after": "f5c7e1ad08709b856842e9d616e9125222c2fba10fea567bd73562f07739c2cc"
+    },
+    {
+      "path": "assets/portraits/cast140c.webp",
+      "before": null,
+      "after": "25025947a5bd7d3f0891a82ee960142201f7d323850ffa9298049f2f0cc000dc"
+    },
+    {
+      "path": "assets/portraits/cast140d.webp",
+      "before": null,
+      "after": "61c386ef135140dd9939c1b183f53995639625cf0cad63fa3f27ec491cd0c8f7"
+    },
+    {
+      "path": "assets/portraits/cast140e.webp",
+      "before": null,
+      "after": "6b808dc0ca6efb2fc456e6bbdfdd29af2fe1fe6cd83468363205042e5aa407ad"
+    },
+    {
+      "path": "assets/portraits/cast145a.webp",
+      "before": null,
+      "after": "d9a2158212cc1337f9f205874680b1224c39c60d84f0607c2eb0a22ae393f6c7"
+    },
+    {
+      "path": "assets/portraits/cast145b.webp",
+      "before": null,
+      "after": "66f201d685e0f62008666db223aed3028069aa3c94689642e779ba306d7c0f89"
+    },
+    {
+      "path": "assets/portraits/cast145c.webp",
+      "before": null,
+      "after": "5a9b6cb2fbb0962ae3a7d2d72ef0a494b78b978309c0e1ca19615418baebdd8c"
+    },
+    {
+      "path": "assets/portraits/cast145d.webp",
+      "before": null,
+      "after": "8d6cbdb9e8b59b41f45adc56ec9da31d6de61c0665f8551faa72ab980938e890"
+    },
+    {
+      "path": "assets/portraits/cast145e.webp",
+      "before": null,
+      "after": "2b3332812613e31089242fa8b4db54e478d08b4a2beddcc9db5bd78dcbb6641d"
+    },
+    {
+      "path": "assets/portraits/cast146a.webp",
+      "before": null,
+      "after": "de489ec90a0201726f27f69e746534e59b56229af376f8dc3fafd2c87941dbf0"
+    },
+    {
+      "path": "assets/portraits/cast146b.webp",
+      "before": null,
+      "after": "3b81f1121c579c0c5a0b9d5b54e54f534382d556cab6c23e0129e27b024c7802"
+    },
+    {
+      "path": "assets/portraits/cast146c.webp",
+      "before": null,
+      "after": "65025dd093d477c2a804b149841cefff371fa49d9a62fa201539878cc81225ea"
+    },
+    {
+      "path": "assets/portraits/cast146d.webp",
+      "before": null,
+      "after": "1accc8ce0a45bf8a2c5fcbae87cdd725840ef51300a0d739db06ef34eb215df2"
+    },
+    {
+      "path": "assets/portraits/cast146e.webp",
+      "before": null,
+      "after": "fdf09344246549fa11e9cc041cb1bacd34091d10e213c3b6f8bed98c00e07f52"
+    },
+    {
+      "path": "assets/portraits/cast155a.webp",
+      "before": null,
+      "after": "c1b321c54f5d86210f93f5739aa1287a083cd95e35618923adc227d510fa8f2c"
+    },
+    {
+      "path": "assets/portraits/cast155b.webp",
+      "before": null,
+      "after": "f68d79b28a811ccf2442d98f78d17a6f8f6aeff40495dda8d0ba2e392b252559"
+    },
+    {
+      "path": "assets/portraits/cast155c.webp",
+      "before": null,
+      "after": "3c7c5f6fc5afe97d5c04c191ca7992ad21cebc45997c3dd24014b7355f43a994"
+    },
+    {
+      "path": "assets/portraits/cast155d.webp",
+      "before": null,
+      "after": "ad4291043415f2171094be9a7353b03267302c332e5df1932664ede876fc534d"
+    },
+    {
+      "path": "assets/portraits/cast155e.webp",
+      "before": null,
+      "after": "2616f093fe58579c702b65b6afa0eae3f30e9c5c12fa780a4a75593da2089f22"
+    },
+    {
+      "path": "assets/portraits/cast161a.webp",
+      "before": null,
+      "after": "c0826017fac6330777f399becafd862731660f774ebbea9dc9e31f8a5650cbe2"
+    },
+    {
+      "path": "assets/portraits/cast161b.webp",
+      "before": null,
+      "after": "b9e2869041f8efd0dffa8b8b1e2b9a0b9496bf9b1736f4edd0f8bdb23ffa87c6"
+    },
+    {
+      "path": "assets/portraits/cast161c.webp",
+      "before": null,
+      "after": "a5909896796a878f9cfb05bb718f4a7a972cac1039f79fd1bf8ec891643e9e6f"
+    },
+    {
+      "path": "assets/portraits/cast161d.webp",
+      "before": null,
+      "after": "0f1b12438aed70c6c650f37b797fbdd9b2e5af2c5e2df68f365998e08ab0ee51"
+    },
+    {
+      "path": "assets/portraits/cast161e.webp",
+      "before": null,
+      "after": "e9a8fbba029067ab04cbcf0484e9e2f85d60bf65e9a73e6e6f85fa01e8ad0235"
+    },
+    {
+      "path": "assets/portraits/cast171a.webp",
+      "before": null,
+      "after": "bb22ed1948800ca1a8f034330272475a1d781a27ee34ca389796565b3cd50699"
+    },
+    {
+      "path": "assets/portraits/cast171b.webp",
+      "before": null,
+      "after": "77c3e6bf31a9bdb78c17d03ee8171effa1e71b63a2144ede23d08d3ec9ef0511"
+    },
+    {
+      "path": "assets/portraits/cast171c.webp",
+      "before": null,
+      "after": "01cb1a7ed5ba600465ef1426cb53f89553e7f437f97a81ae1597517320cd273b"
+    },
+    {
+      "path": "assets/portraits/cast171d.webp",
+      "before": null,
+      "after": "a20815d916ecb3ddf2748dcbb6af1d04d98f03c1e7baace9fdfb10c7829704e5"
+    },
+    {
+      "path": "assets/portraits/cast171e.webp",
+      "before": null,
+      "after": "38fefb334e43776512cf961967ecc65ad35bdbd2cac863fe27f5727688bcbc46"
+    },
+    {
+      "path": "assets/portraits/cast172a.webp",
+      "before": null,
+      "after": "678f74a2b7555a2c058db201cee2cba326cd51a7c1b7ce525797c75fd82346cb"
+    },
+    {
+      "path": "assets/portraits/cast172b.webp",
+      "before": null,
+      "after": "6be768d3c659033ea29ab4f9b2458f464bc65355ab47f63b809f5455a1206bc1"
+    },
+    {
+      "path": "assets/portraits/cast172c.webp",
+      "before": null,
+      "after": "f18a261c59d545f129d74e5a64b2964538b2c72c493ae0709e01405f34672eda"
+    },
+    {
+      "path": "assets/portraits/cast172d.webp",
+      "before": null,
+      "after": "64b1a9a3dd5500e4f634ac6efc1f35cad0fb267eb1d2e034830be15de9dc29b4"
+    },
+    {
+      "path": "assets/portraits/cast172e.webp",
+      "before": null,
+      "after": "bb3a75742cb291b93b9fbfb904beba21305c7eb45f3bec122c21723f6eada742"
+    },
+    {
+      "path": "assets/portraits/cast185a.webp",
+      "before": null,
+      "after": "594ae1b960f53ba24eca71c29fea3792fcbc8f77c9dabadf8b32ac9ba4c61486"
+    },
+    {
+      "path": "assets/portraits/cast185b.webp",
+      "before": null,
+      "after": "124d29fcb377ebd87b0af2ce0f8ce2cdae0acfaa5f5bc196b25d6066c8ac91dd"
+    },
+    {
+      "path": "assets/portraits/cast185c.webp",
+      "before": null,
+      "after": "c196c14c7474f88f0a8bb52b20b7dc4144e5d4c28a60367fd4babb0b5d78e1f8"
+    },
+    {
+      "path": "assets/portraits/cast185d.webp",
+      "before": null,
+      "after": "e0ad5ccc6b21d76aef408b4a0bebf5cc7386592a2cdc01848c7d2bbcd03698e0"
+    },
+    {
+      "path": "assets/portraits/cast185e.webp",
+      "before": null,
+      "after": "53f103d1bfd96b9e02a11c2be213bfb112eea53c4ab2770cf68b866363b0a786"
+    },
+    {
+      "path": "assets/portraits/cast188a.webp",
+      "before": null,
+      "after": "ae5acd8854ead8c9131890f07d61027eeab423e7e29dbc109d676a5f560c4b14"
+    },
+    {
+      "path": "assets/portraits/cast188b.webp",
+      "before": null,
+      "after": "a5f2b8f76b0e4e9a278374acbd3579d991a97540f83fd09335e6eb6bca299e07"
+    },
+    {
+      "path": "assets/portraits/cast188c.webp",
+      "before": null,
+      "after": "17bf7d0b9ce4e78fa39c296d0cef7f78b1727ce7dab3b59b71b5acc6c7727800"
+    },
+    {
+      "path": "assets/portraits/cast188d.webp",
+      "before": null,
+      "after": "d53d62a302b12eaf0d180ebc8c2f65c0d4b548b81911fe4a2eba98d781c4de0d"
+    },
+    {
+      "path": "assets/portraits/cast188e.webp",
+      "before": null,
+      "after": "31f1b6bca15df03b2846b74678942ab24696ae13584800f5dfe09948683b0b1c"
+    },
+    {
+      "path": "assets/portraits/cast189a.webp",
+      "before": null,
+      "after": "5bc2c5358951b9ad51b9b1f984e81a6d72ed62c6980baee291b64f80a3c4d993"
+    },
+    {
+      "path": "assets/portraits/cast189b.webp",
+      "before": null,
+      "after": "b2817c222216da21b5b6d162473ee26a6d382e78018461c06bde1a39d17a0e2d"
+    },
+    {
+      "path": "assets/portraits/cast189c.webp",
+      "before": null,
+      "after": "8e3ee2d6b229f64fcf8cf6c6716390139d1eb51b595426a60126a4d6da8d4c13"
+    },
+    {
+      "path": "assets/portraits/cast189d.webp",
+      "before": null,
+      "after": "21b6a76e42c843bb80843500e0dbc30209b0173aa75ddb27be19304a7662a800"
+    },
+    {
+      "path": "assets/portraits/cast189e.webp",
+      "before": null,
+      "after": "7df95d1ce6bbb0a7d54161260354f8e82191d163a8a7738eef9f757c69213458"
+    },
+    {
+      "path": "assets/portraits/cast197a.webp",
+      "before": null,
+      "after": "5f364157070676bb24faedff73dede931b60f159a15183cf6edeb553de8faa53"
+    },
+    {
+      "path": "assets/portraits/cast197b.webp",
+      "before": null,
+      "after": "c26f3fb14988852711bfbbdf80d1dc85a13197ff2001d4a2f0ef2a7c37c637ed"
+    },
+    {
+      "path": "assets/portraits/cast197c.webp",
+      "before": null,
+      "after": "7406c2fb383ea6ca7e5f524033737c453b8e9cd71210b22d59b1f90a929eec0c"
+    },
+    {
+      "path": "assets/portraits/cast197d.webp",
+      "before": null,
+      "after": "7e2d3ed4a4b815ebfb797bf6784993366b76cc7a87bb4819c599905f2a17013a"
+    },
+    {
+      "path": "assets/portraits/cast197e.webp",
+      "before": null,
+      "after": "279fb323a80c6281890e72bd87952ef781fa60e946fa695e17df6e8179e8c9fc"
+    },
+    {
+      "path": "assets/portraits/cast203a.webp",
+      "before": null,
+      "after": "e81f7672ef33a12ab79fd20edabdc4216cacd7b435c91771c92e74835db6984f"
+    },
+    {
+      "path": "assets/portraits/cast203b.webp",
+      "before": null,
+      "after": "c8fd4af14378c350457cee32f46d39e6c881b71aa4e2ba7e2bd6088b86d2a09b"
+    },
+    {
+      "path": "assets/portraits/cast203c.webp",
+      "before": null,
+      "after": "7c2177492f3f3f41b7e4c90300b46f93c5b2c335cad569bc243e83340e60d265"
+    },
+    {
+      "path": "assets/portraits/cast203d.webp",
+      "before": null,
+      "after": "3bd230fb1349da0bdf61bf9fc15f309fcb6025cf3792258a79bf86d023a21bcf"
+    },
+    {
+      "path": "assets/portraits/cast203e.webp",
+      "before": null,
+      "after": "58f0d07ea5ff559764bd17585a51283fea3c80460a3f1cdf1b3b21b48b82371f"
+    },
+    {
+      "path": "assets/portraits/cast207a.webp",
+      "before": null,
+      "after": "5a95d3c910b958838d3ece97cfe1a95c513a9a1327a41f349c3c96820351cc07"
+    },
+    {
+      "path": "assets/portraits/cast207b.webp",
+      "before": null,
+      "after": "51db664cf90a4e5fbb81a903f69690f620a656452e954df9b1f6e6e74f56ec6f"
+    },
+    {
+      "path": "assets/portraits/cast207c.webp",
+      "before": null,
+      "after": "58b03b6dcd6dfe76c60c6f743aef8ec462686f0363a4a5aebc9c3d1991c21919"
+    },
+    {
+      "path": "assets/portraits/cast207d.webp",
+      "before": null,
+      "after": "9539e7c40b392fbdd9921bbf656960d3df864fc2c8afd0437613ddd9c5fd7aed"
+    },
+    {
+      "path": "assets/portraits/cast207e.webp",
+      "before": null,
+      "after": "e3fa42c3e5fce6992974aba2e05b86ed43d376e8818cf3f86f4b20dc2cfa8968"
+    },
+    {
+      "path": "assets/portraits/cast211a.webp",
+      "before": null,
+      "after": "32fca58e5c3e4fb1a3585dec98bd096541a5db9fd9e2cd01f924e381fdb45c5f"
+    },
+    {
+      "path": "assets/portraits/cast211b.webp",
+      "before": null,
+      "after": "174da9155f66517941cef9c7184d24de03addb55dee478e529d1cf7a80e110f8"
+    },
+    {
+      "path": "assets/portraits/cast211c.webp",
+      "before": null,
+      "after": "80992a6c6fea62891b87be027bcb884b0ea660d20ea2678e34adc270a36f9dff"
+    },
+    {
+      "path": "assets/portraits/cast211d.webp",
+      "before": null,
+      "after": "016c328074260a58277b8a6bcb6b09271f3407d02cf2b589d91621552d4e70e5"
+    },
+    {
+      "path": "assets/portraits/cast211e.webp",
+      "before": null,
+      "after": "4cdcd0563a5a4bd31e1b2cb94ca8671147d83bc05990ac9bad2e3f749a617fa0"
+    },
+    {
+      "path": "assets/portraits/cast223a.webp",
+      "before": null,
+      "after": "2fcefb116a2148c8aefcaed58345e7fc9ba3304a6340c8b432a4ea2f75017803"
+    },
+    {
+      "path": "assets/portraits/cast223b.webp",
+      "before": null,
+      "after": "f702796ade582983bfeca10c503b49abcc67ea62a25ec7e9e6bc62a3fb3f8d3d"
+    },
+    {
+      "path": "assets/portraits/cast223c.webp",
+      "before": null,
+      "after": "2d656a4ea4f8002dfcddc6139e73e90bfd674bd099302285af210365a11bdb1c"
+    },
+    {
+      "path": "assets/portraits/cast223d.webp",
+      "before": null,
+      "after": "ede5c3d6722b24b591108eb5938467131a2478ba198d7d89a4de65b13fd17c0b"
+    },
+    {
+      "path": "assets/portraits/cast223e.webp",
+      "before": null,
+      "after": "d8ff224ada145276c25f00880cad27147faf12a0a3f9d262e50c661d6d43a726"
+    },
+    {
+      "path": "assets/portraits/cast225a.webp",
+      "before": null,
+      "after": "a81dc56e09e4e14f7c3e63cbc61a5e25fe5ffa1956154fc9e54dd4343b27c585"
+    },
+    {
+      "path": "assets/portraits/cast225b.webp",
+      "before": null,
+      "after": "011759b1364059d4097ab143e172faae9b706598a7248a929ee309a86e654b1b"
+    },
+    {
+      "path": "assets/portraits/cast225c.webp",
+      "before": null,
+      "after": "9f124024e91ba5ca9f4339aaa2b74b1a4316aa10d97d535a4f52f589509d70cf"
+    },
+    {
+      "path": "assets/portraits/cast225d.webp",
+      "before": null,
+      "after": "ee8485aacbaeca7f3bffa54c18f85bbf2f3161bd4f0a8a2ee5e4e3d47f99cefb"
+    },
+    {
+      "path": "assets/portraits/cast225e.webp",
+      "before": null,
+      "after": "f11dddeaae95329a3b29f284be1b70f835d57446b798e7383be859d35617bdc6"
+    },
+    {
+      "path": "assets/portraits/cast228a.webp",
+      "before": null,
+      "after": "db97bb852195a303343682cb13118fcd9800c6b58490fe013680796e4a9067f9"
+    },
+    {
+      "path": "assets/portraits/cast228b.webp",
+      "before": null,
+      "after": "3ee98b8028bcfb34d2b8541fbc3828e5ca19c9ed95a5a13d4b58c2244fa98bbf"
+    },
+    {
+      "path": "assets/portraits/cast228c.webp",
+      "before": null,
+      "after": "81ec8736b5cc6e5937f25f1802f38e1559ea8c3cf93defc5dedbdde577705cb9"
+    },
+    {
+      "path": "assets/portraits/cast228d.webp",
+      "before": null,
+      "after": "15d4e574872300e6a24715572cc9c0832cf4d1725fb2e6b7256f57fb66550b4b"
+    },
+    {
+      "path": "assets/portraits/cast228e.webp",
+      "before": null,
+      "after": "a7b10a7b536b416e5abca9c1c8b397acf0b4fe4c89cf4e7586f92d93d2995937"
+    },
+    {
+      "path": "assets/portraits/cast235a.webp",
+      "before": null,
+      "after": "b27f8ffd8a6b952b306d6cdd9ac83d558f7438d8ac15e61f2ace73a77d8a4f6d"
+    },
+    {
+      "path": "assets/portraits/cast235b.webp",
+      "before": null,
+      "after": "1a212533c20c5861a86134f455eed8b6b4f8c132a90635130283d48330ef67ef"
+    },
+    {
+      "path": "assets/portraits/cast235c.webp",
+      "before": null,
+      "after": "0c85dcd00d19f7742756e76493044041a6c9b498cba38a72621df40e71244e1f"
+    },
+    {
+      "path": "assets/portraits/cast235d.webp",
+      "before": null,
+      "after": "8910af2a4b30f998e2ccc37771313084eb5e423fbcd04e059f3ecf06ba4b1e0b"
+    },
+    {
+      "path": "assets/portraits/cast235e.webp",
+      "before": null,
+      "after": "3af3bf5eeb8492651d5d3937e654deaea70ad5c85529818c364491c78cc8337f"
+    },
+    {
+      "path": "assets/portraits/cast249a.webp",
+      "before": null,
+      "after": "2d6a98a47d46eb4feb3c75281802215439639123749a270f92154d49bc7e6090"
+    },
+    {
+      "path": "assets/portraits/cast249b.webp",
+      "before": null,
+      "after": "05802b5c05504603336eee9becbbf8d127fa93b4fd3ddedd2d6d891ef9abdd96"
+    },
+    {
+      "path": "assets/portraits/cast249c.webp",
+      "before": null,
+      "after": "f7bbcc1d90193eafca84363b6cbdf1af51db023c7ed8cf68588ed5190f4fa2df"
+    },
+    {
+      "path": "assets/portraits/cast249d.webp",
+      "before": null,
+      "after": "b688fef9bac9717424e556b9c84406b064510e86394a0744d1d1f6c903a3f728"
+    },
+    {
+      "path": "assets/portraits/cast249e.webp",
+      "before": null,
+      "after": "a287bea6b9fa476d50329bf0a78fb69a1234ba80b30a9613ff41730d4caf12a0"
+    },
+    {
+      "path": "assets/portraits/cast258a.webp",
+      "before": null,
+      "after": "58d16d596d323f8c99f907c3d8a5f518123d58f522880a715dddda490c936ea9"
+    },
+    {
+      "path": "assets/portraits/cast258b.webp",
+      "before": null,
+      "after": "7833178cec548af60a3b9da9298b8aeba199afe5aa86eb041c384b16823c69e7"
+    },
+    {
+      "path": "assets/portraits/cast258c.webp",
+      "before": null,
+      "after": "e1a4ba9a0703310c85d2c9133fd23ace770edfef543f1b9898a8079cad7f29d6"
+    },
+    {
+      "path": "assets/portraits/cast258d.webp",
+      "before": null,
+      "after": "c914619f6772b0026121dc931f087a314ffa4728e91798d48dbd51954e007554"
+    },
+    {
+      "path": "assets/portraits/cast258e.webp",
+      "before": null,
+      "after": "f0a1bb190c55d2c86adadb87dff708a640f584cbea77b2a90348bd0c42020a4c"
+    },
+    {
+      "path": "assets/portraits/cast281a.webp",
+      "before": null,
+      "after": "2dad0383e250e94c53c948a50620647f9048ed39275c79bc95a8c1478d974817"
+    },
+    {
+      "path": "assets/portraits/cast281b.webp",
+      "before": null,
+      "after": "fe645939eeaad9a86aaab61f51baee04dbc653fe3388801cde6ce286d9df3f55"
+    },
+    {
+      "path": "assets/portraits/cast281c.webp",
+      "before": null,
+      "after": "8681d0b21082b223883ff39b160608633c3471af35d9c40bb1969881fc4c1b4a"
+    },
+    {
+      "path": "assets/portraits/cast281d.webp",
+      "before": null,
+      "after": "bf27daef16c8beb6e4ffef781ed3e4fe979359e0a4425ceb541a007cdb73a54b"
+    },
+    {
+      "path": "assets/portraits/cast281e.webp",
+      "before": null,
+      "after": "8dca805c5b704f2602e0c07faccbe2f9b3d55cde594670eeae27454688c1abcd"
+    },
+    {
+      "path": "assets/portraits/cast291a.webp",
+      "before": null,
+      "after": "9335dd30d02e00970cbd52a1bd25d3b2d40882237946d0ca76490596d00cb862"
+    },
+    {
+      "path": "assets/portraits/cast291b.webp",
+      "before": null,
+      "after": "c023c1ca3be654ad08cbaadad56741a4fe1bb4c1faf6dd050caceb62733f72b4"
+    },
+    {
+      "path": "assets/portraits/cast291c.webp",
+      "before": null,
+      "after": "14b1dd8579b44b575521e792a5c6b27704e3961abaaa5d994c8df06281a7cca8"
+    },
+    {
+      "path": "assets/portraits/cast291d.webp",
+      "before": null,
+      "after": "6f3aa8b5bb1ca1703b7a17b576ea1bd318d9c883e46f666c0f67d2662604f014"
+    },
+    {
+      "path": "assets/portraits/cast291e.webp",
+      "before": null,
+      "after": "f7f300e114cad3d259be93f07e05c992132cd24b7a9475a466a4abd7a990ec82"
+    },
+    {
+      "path": "assets/portraits/overlay-catalog.js",
+      "before": null,
+      "after": "36d02c9760b746789b96b33623ea76d0f7d24549c679bc7482cfdb55b96282bd"
+    },
+    {
+      "path": "index.html",
+      "before": "7ee63b878863e429e2c4b51e8ff7e31fda98cd6878f234a61f98c9a5cdb2aab5",
+      "after": "214f5f9bb8b5c679bcedda7a5560dc528a768f95988569b4e2075dc9fd04c3ac"
+    },
     {
       "path": "src/career.js",
       "before": "d74966556f42d1bc10a388d43cca436dab0ca5a65d291db4efd953007a0fa41d",
@@ -104,12 +1015,17 @@
     {
       "path": "src/pid75.js",
       "before": "73271d54bc8f0892e71be4fc04a79294538c16b0de986b3f029a17b6ad5ac97a",
-      "after": "83b3ae80af8e03ca31ea66445fef7945b883d78efe653786967d8ee1769fe419"
+      "after": "b8145784f835d70121855046bc9efe7d667e990094be506322a345c3423b4dd7"
     },
     {
       "path": "src/policy.js",
       "before": "23f0d10b4bad0d7e28db36d894210570b77964dc367aaf5c55ff74b9577b500f",
       "after": "49818c42ce4fa08fe642c057d0ab705b3fb58e1f35c39608ad2b1335854f72a8"
+    },
+    {
+      "path": "src/portrait-overlay.js",
+      "before": null,
+      "after": "7d33171995bce3231e9c5cfbef913beb94567bfa6aa87fe47a715aea45246086"
     },
     {
       "path": "src/raceview.js",
@@ -154,14 +1070,27 @@
     {
       "path": "tools/runtime-profile/inventory.json",
       "before": "8e3907d761e3be2ddb98e5d51ab7b315a3b0713f191c9cf25c9c4cc980e6a831",
-      "after": "2f14b614449f4f6141a6c6066231424bdf01678a4bfdaeee54b85f9025f5c280"
+      "after": "d13108c02cd15b9cf681b25bbf7aaf06a991fa71ca9279714fdef448301fa20f"
     },
     {
       "path": "tools/runtime-profile/launch.cjs",
       "before": "0af9975a799566fcb29680ece7f35f57d7f7d79fc3547ef2388e8d4bc5f3483e",
-      "after": "c0894c1d4a1abcbc2145dd26b5b62c1f99e604283f6d455328d0c1879786fd92"
+      "after": "18c2da482f55adf3c10dd14a4df359d36c9c56aa0f9187e57a175377a23cdaf6"
     }
   ],
   "portrait_followup": "03d66d51ce5aa60edefac0e9fd5b6d08a129d71f",
-  "portrait_test": "OH seed 1219 Marcus Dietrich: same asset c102_21b.webp at 34/82/104 and after reload; zero shared groups, no visual decode"
+  "portrait_test": "OH seed 1219 Marcus Dietrich: same asset c102_21b.webp at 34/82/104 and after reload; zero shared groups, no visual decode",
+  "inventoryCount": 1034,
+  "assetCount": 874,
+  "overlay_source": "84b16571507bf9a38e213125bec788b72b8313ac",
+  "portrait_coverage": {
+    "prior": 1456,
+    "expanded": 1592,
+    "matching": 1608,
+    "total": 1608,
+    "duplicate": 0,
+    "saveRoundtripCases": 16,
+    "browserDecoded": null,
+    "oldFixturePreserved": 543
+  }
 }
