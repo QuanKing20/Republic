@@ -25,14 +25,14 @@ function manifest(profileDir){
  const raw=lf(readSafe(fs.realpathSync(profileDir),"manifest.json"));assert.equal(sha(raw),MANIFEST_PIN,"Runtime profile manifest pin mismatch");
  const m=JSON.parse(raw);assert.equal(m.schema,"republic.runtime-profile/1");
  // The original manifest still authenticates all historical base files.
- // Verify the import profile before applying the newer menu overlay.
+ // Verify the import profile before applying the successor overlays.
  const next=lf(readSafe(fs.realpathSync(profileDir),"manifest-import.json"));
  assert.equal(sha(next),IMPORT_PIN,"Import profile manifest pin mismatch");
  const imports=JSON.parse(next);
  assert.equal(imports.schema,"republic.import-profile/1");
  assert.equal(imports.parentSha256,MANIFEST_PIN);
- m.files["src/save-browser.js"].overlaySha256=imports.overlays["src/save-browser.js"];
- // Continue ordering advances only the menu from the pinned import profile.
+ // Worker recovery and Continue ordering retain the original base pins.
+ m.files["src/save-browser.js"].overlaySha256="f068332694c39eaa4af4e14adaf12de5b8f39ab62790fb61a5e58d9d8670f320";
  m.files["src/menu.js"].overlaySha256="67863c98e69e253ec4dece29ebf80854e32ac3e39834b49cfb32335aadb31e7d";
  // Extend the verified profile in memory. Keep its original manifest and
  // historical save adapter intact for baseline and package comparisons.
