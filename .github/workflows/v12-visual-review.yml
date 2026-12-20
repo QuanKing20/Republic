@@ -1,0 +1,25 @@
+name: V12 desktop interaction and corrected roster review
+on:
+  push:
+    branches: [qa/v12-desktop-flow-1220]
+    paths: ['.github/workflows/v12-visual-review.yml', 'candidate-qa/visual-flow.cjs']
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node candidate-qa/verify-candidate.cjs desktop-preview
+      - shell: bash
+        run: |
+          npm install --prefix "$RUNNER_TEMP/republic-browser" --no-save --ignore-scripts playwright@1.62.1
+          echo "NODE_PATH=$RUNNER_TEMP/republic-browser/node_modules" >> "$GITHUB_ENV"
+          node "$RUNNER_TEMP/republic-browser/node_modules/playwright/cli.js" install --with-deps chromium
+      - run: node candidate-qa/visual-flow.cjs desktop-preview
