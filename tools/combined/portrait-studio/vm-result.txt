@@ -1,0 +1,8 @@
+{"names":["Jordan Reed","Marcus Dietrich","Rosa Tran"],"error":null,"stats":{"roster":751,"painted":751,"gaps":0,"distinct":149,"sharedPeople":752,"sharedGroups":150,"library":150,"reused":612,"migrated":0,"gapIds":[]}}
+Marcus <img class="pt pf  pfm" src="assets/portraits/cast200c.webp" width="34" height="41" alt="Portrait of Marcus Dietrich" loading="lazy" decoding="async" draggable="false" onerror="pfRecover(this)">
+PASS Marcus raw portrait path + same file at three sizes + save roundtrip + painted synthetic person (VM, no browser decode)
+NH {"roster":1041,"painted":1041,"gaps":0,"distinct":149,"sharedPeople":1042,"sharedGroups":150,"library":150,"reused":902,"migrated":0,"gapIds":[]}
+TX {"roster":798,"painted":798,"gaps":0,"distinct":149,"sharedPeople":799,"sharedGroups":150,"library":150,"reused":659,"migrated":0,"gapIds":[]}
+CA {"roster":737,"painted":737,"gaps":0,"distinct":149,"sharedPeople":738,"sharedGroups":150,"library":150,"reused":598,"migrated":0,"gapIds":[]}
+AL {"roster":757,"painted":757,"gaps":0,"distinct":149,"sharedPeople":758,"sharedGroups":150,"library":150,"reused":618,"migrated":0,"gapIds":[]}
+PASS four large state fixtures; player persisted and all roster records painted
