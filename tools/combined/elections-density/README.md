@@ -16,6 +16,6 @@ node tools/combined/elections-density/gate-v10.cjs <new dir>                    
 node tools/combined/elections-density/capture.cjs <dir> <out> --shot=Race,Original
 ```
 ## Results
-See `qa/elections-density/`. Metric labels above the campaign moves: 4 → 2 per (CA) and 7 → 4 (OH) in every scenario; first move 15-160 px higher at 150/140 (OH 1280/150: campaign card and its two buttons now start above the fold); no overflow in A/B/C/Original at any size. V10 civic gate 30/30 (only its facts expectation changed), v9-dispatch and v7-shell exit 0.
+See `qa/elections-density/`. Metric labels above the campaign moves: OH 7 → 4 and CA 6 → 2 in every scenario; first move 15-160 px higher at 150/140 (OH 1280/150: campaign card and its two buttons now start above the fold); no overflow in A/B/C/Original at any size. V10 civic gate 30/30 (only its facts expectation changed), v9-dispatch and v7-shell exit 0.
 ## Open
 Native Windows, independent review, full-career coverage. The first campaign move is still far down at 150/140 on narrow windows because the standing and field panes precede it; moving it would change focus order, so this patch does not.
