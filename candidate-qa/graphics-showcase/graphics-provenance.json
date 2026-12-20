@@ -1,0 +1,52 @@
+{
+  "parent": "031ea104e7d4d6891da07daece9812a9ae60c662",
+  "scope": "Presentation only: Office, Executive, People, Courts, Economy and Energy",
+  "baselineInventory": "5bf987f5fa0d9155bae025b263de2887abaca5a41369e66d0e645f4653c7ee5d",
+  "inventory": "e27209b668fe4c5f55a5b196584313371f16d1a22a3344db5cdf9c62459f978a",
+  "launcher": "522e3210e06781eada3b67df9656d7dab3c027a0e1310a7e600a822e27f0aa82",
+  "inventoryCount": 1081,
+  "assetCount": 916,
+  "preservedAssetCount": 916,
+  "changed": [
+    {
+      "path": "index.html",
+      "before": "214f5f9bb8b5c679bcedda7a5560dc528a768f95988569b4e2075dc9fd04c3ac",
+      "after": "1d98a33a2b6dea7d32325964effa836a1996778ce39ff335d41c174fb9e9cbed"
+    },
+    {
+      "path": "src/graphics-office.css",
+      "before": null,
+      "after": "61b115a4a2ccdffedb91eec878a8a20d183f04c995916487dff940bd67d084ff"
+    },
+    {
+      "path": "src/graphics-people.css",
+      "before": null,
+      "after": "9041740dfe3dca1d21437f51e0ef57332cccb84c35ab669318108bac4316b9e5"
+    },
+    {
+      "path": "src/graphics-data.css",
+      "before": null,
+      "after": "db9890a4841f2c569a58af7ac051a1f77e46f5567cade9f6780f8ae3d0fde0d8"
+    },
+    {
+      "path": "src/graphics-office.js",
+      "before": null,
+      "after": "9e38f1e5110a1dd2ce6f48c2a2b08c570a413483358954cceef09a4e961642f0"
+    },
+    {
+      "path": "src/graphics-data.js",
+      "before": null,
+      "after": "0998b324cf6ef6983a2d5224aa2117ed25747a666536f30431b4e15f5371dfbe"
+    },
+    {
+      "path": "tools/runtime-profile/inventory.json",
+      "before": "5bf987f5fa0d9155bae025b263de2887abaca5a41369e66d0e645f4653c7ee5d",
+      "after": "e27209b668fe4c5f55a5b196584313371f16d1a22a3344db5cdf9c62459f978a"
+    },
+    {
+      "path": "tools/runtime-profile/launch.cjs",
+      "before": "34b65ccc979181e68fc01a3dab27ef8000169c581f57c0842b32026f7f568d1f",
+      "after": "522e3210e06781eada3b67df9656d7dab3c027a0e1310a7e600a822e27f0aa82"
+    }
+  ]
+}
