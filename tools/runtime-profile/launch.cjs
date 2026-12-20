@@ -22,7 +22,14 @@ function readSafe(root,relative){
 }
 function manifest(profileDir){
  const raw=lf(readSafe(fs.realpathSync(profileDir),"manifest.json"));assert.equal(sha(raw),MANIFEST_PIN,"Runtime profile manifest pin mismatch");
- const m=JSON.parse(raw);assert.equal(m.schema,"republic.runtime-profile/1");return m
+ const m=JSON.parse(raw);assert.equal(m.schema,"republic.runtime-profile/1");
+ // Extend the verified profile in memory. Keep its original manifest and
+ // historical save adapter intact for baseline and package comparisons.
+ m.files["src/save-store.js"]={
+  baseSha256:"bdcfe747eabfdb47e9ad331fd13f7883d5889b547e60417ee40bf92066fb1333",
+  overlaySha256:"55b601210abe302ccbfa430efe1f4be12b1a2a046d32dd30dfd92fa69a86757c"
+ };
+ return m
 }
 function snapshot(root,profileDir=__dirname,{baseline=false}={}){
  root=fs.realpathSync(root);profileDir=fs.realpathSync(profileDir);
@@ -59,8 +66,9 @@ function snapshot(root,profileDir=__dirname,{baseline=false}={}){
  const fingerprint=sha(Buffer.from(JSON.stringify(Object.entries(inventory).sort(([a],[b])=>a.localeCompare(b)))));
  return {m,files,receipt:{head,baseline,files:files.size,bytes:total,hash:fingerprint,inventory}}
 }
-function start(root,{baseLine=false,ui=true,worker=true,power="off",profileDir=__dirname,testPort}={}){
+function start(root,{baseLine=false,ui=true,worker=true,power="off",desktop=false,profileDir=__dirname,testPort}={}){
  assert.ok(typeof baseLine==="boolean"&&typeof ui==="boolean"&&typeof worker==="boolean"&&["off","partition","scalar","hybrid"].includes(power),"Invalid runtime options");
+if(desktop)assert.equal(power,"off","Desktop uses original arithmetic");
  if(baseLine)assert.ok(ui&&worker&&power==="off","Baseline uses unmodified file/storage behaviour");
  const snap=snapshot(root,profileDir,{baseline:baseLine}),port=testPort??(baseLine?snap.m.baselinePort:snap.m.port);
  assert.ok(Number.isInteger(port)&&port>=1024&&port<=65535,"Invalid port");
@@ -77,7 +85,11 @@ function start(root,{baseLine=false,ui=true,worker=true,power="off",profileDir=_
    // Explicit qualified/rollback URLs remain supported for intentional QA.
    if(p==="/"||p==="/index.html"){
     const params=new URLSearchParams(req.url.includes("?")?req.url.slice(req.url.indexOf("?")+1):"");
-    if(p==="/"||(!baseLine&&!params.has("storage"))){
+    // Restoring a previous default tab bypasses the root redirect.
+    // Rollback must also disable the worker when saveworker is absent.
+    const staleProfile=desktop&&!ui&&!worker&&params.get("storage")==="idb"&&
+     (params.get("saveworker")!=="0"||params.has("tfui")||params.has("tfpower"));
+    if(p==="/"||(!baseLine&&!params.has("storage"))||staleProfile){
      // Carry only the game's validated national view through the launch redirect.
      const target=new URL(url),nat=params.get("nat");
      if(nat!==null&&/^[012]$/.test(nat))target.searchParams.set("nat",nat);

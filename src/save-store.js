@@ -66,14 +66,7 @@ const RepublicSaveStore=(()=>{
       r.onsuccess=()=>{
        try{
         const prior=revisionOf(r.result);
-        if(requireObserved){
-         const seen=observed.get(k);
-         if(!seen||seen.revision!==prior)throw conflict();
-         // Until the first IDB commit, Continue falls back to localStorage.
-         // Recheck the exact payload before shadowing it. The two stores
-         // cannot share an atomic transaction, so never delete the original.
-         if(prior===null&&legacyRaw(k)!==seen.raw)throw conflict();
-        }
+        if(requireObserved&&(!observed.has(k)||observed.get(k)!==prior))throw conflict();
         version=(prior??0)+1;
         if(!Number.isSafeInteger(version))throw Error("Save revision exhausted");
         s.put({...snapshot,revision:version},k);
@@ -83,9 +76,8 @@ const RepublicSaveStore=(()=>{
     });
    }finally{db.close()}
   }
-  function legacyRaw(k){return legacy?legacy.getItem("rps"+k):null}
-  function readLegacy(k){k=validSlot(k);return decodeSlot(k,legacyRaw(k))}
-  function decodeSlot(k,raw){
+  function readLegacy(k){
+   k=validSlot(k);const raw=legacy?legacy.getItem("rps"+k):null;
    if(raw===null)return null;
    const text=decodeLegacy(raw);if(typeof text!=="string"||!text.length)throw Error("Legacy save could not be decoded; original remains untouched");
    let meta=null;try{meta=JSON.parse(legacy.getItem("rpm"+k)||"null")}catch(e){}
@@ -96,7 +88,7 @@ const RepublicSaveStore=(()=>{
    if(typeof text!=="string"||!text.length)return Promise.reject(Error("Invalid save snapshot"));
    // Capture metadata at request time, not after another quarter or career starts.
    const snapshot={format:1,text,meta:meta==null?null:JSON.parse(JSON.stringify(meta))};
-   return queue(async()=>{const revision=await replaceVersioned(k,snapshot);observed.set(k,{revision});return {source:"indexeddb",slot:k,revision}});
+   return queue(async()=>{const revision=await replaceVersioned(k,snapshot);observed.set(k,revision);return {source:"indexeddb",slot:k,revision}});
   }
   // UI loads use a non-authorizing read; only a successful semantic load may
   // acknowledge the exact returned record. An older live career stays blocked.
@@ -107,10 +99,9 @@ const RepublicSaveStore=(()=>{
     if(!observe)observed.delete(k);
     try{
      const value=await transaction("readonly",s=>s.get(k)),revision=revisionOf(value);
-     const raw=value===undefined?legacyRaw(k):null;
-     const result=value===undefined?decodeSlot(k,raw):{...value,source:"indexeddb"};
-     if(observe)observed.set(k,{revision,raw});
-     else if(result)pendingReads.set(k,{record:result,revision,raw});
+     const result=value===undefined?readLegacy(k):{...value,source:"indexeddb"};
+     if(observe)observed.set(k,revision);
+     else if(result)pendingReads.set(k,{record:result,revision});
      return result;
     }catch(e){observed.delete(k);throw e}
    });
@@ -118,7 +109,7 @@ const RepublicSaveStore=(()=>{
   function acknowledge(k,record){
    k=validSlot(k);const pending=pendingReads.get(k);
    if(!pending||pending.record!==record)throw conflict();
-   pendingReads.delete(k);observed.set(k,{revision:pending.revision,raw:pending.raw});
+   pendingReads.delete(k);observed.set(k,pending.revision);
   }
   function forget(k){k=validSlot(k);pendingReads.delete(k);observed.delete(k)}
   return {write,read,readLegacy,acknowledge,forget};

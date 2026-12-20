@@ -22,7 +22,8 @@ function openBrowser(url,{platform=process.platform,spawn=cp.spawn,warn=console.
   child.unref();
  }catch(e){warn(e.message)}
 }
-async function run(args,{root=path.resolve(__dirname,"../.."),startRuntime=start,open=openBrowser,log=console.log}={}){
+function startDesktop(root,options){return start(root,{...options,desktop:true})}
+async function run(args,{root=path.resolve(__dirname,"../.."),startRuntime=startDesktop,open=openBrowser,log=console.log}={}){
  const opt=parseDesktopArgs(args);
  if(opt.help){log("Republic desktop candidate: double-click START-REPUBLIC.cmd or npm start.\n--rollback keeps IndexedDB on the same origin, disables retained renderer and save worker.\n--no-open prints the local URL without opening a browser.\nLegacy file:// saves require explicit export/import. Node 22+ and a committed checkout required.");return null}
  assert.ok(Number(process.versions.node.split(".")[0])>=22,"Node 22+ required");
