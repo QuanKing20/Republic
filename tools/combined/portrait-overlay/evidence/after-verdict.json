@@ -1,0 +1,73 @@
+{
+  "schema": "republic.portrait-overlay.verdict/1",
+  "complete": true,
+  "coverageClear": false,
+  "rows": 1608,
+  "painted": 1604,
+  "cases": 16,
+  "fallbackVisible": 4,
+  "findings": [
+    {
+      "fixture": [
+        "TX",
+        "R",
+        43,
+        0
+      ],
+      "rows": 149,
+      "painted": 147,
+      "decoded": 147,
+      "fallback": 2,
+      "duplicateFiles": 0,
+      "sharedPeople": 0,
+      "metadataIncompatible": [],
+      "saveRoundTrip": {
+        "loaded": true,
+        "exactText": true,
+        "recordsKept": true
+      },
+      "pid75": true
+    },
+    {
+      "fixture": [
+        "TX",
+        "R",
+        43,
+        1
+      ],
+      "rows": 149,
+      "painted": 147,
+      "decoded": 147,
+      "fallback": 2,
+      "duplicateFiles": 0,
+      "sharedPeople": 0,
+      "metadataIncompatible": [],
+      "saveRoundTrip": {
+        "loaded": true,
+        "exactText": true,
+        "recordsKept": true
+      },
+      "pid75": true
+    }
+  ],
+  "errors": [],
+  "humanVisualReviewRequired": true,
+  "releaseAccepted": false,
+  "expectOverlay": true,
+  "negativeControls": [
+    "missing case",
+    "duplicate case",
+    "missing paint",
+    "failed decode",
+    "duplicate file",
+    "shared identity",
+    "metadata mismatch",
+    "invalid counts",
+    "browser error",
+    "save text mismatch",
+    "save record mismatch",
+    "pid75 inactive",
+    "overlay inactive",
+    "wrong library"
+  ]
+}
