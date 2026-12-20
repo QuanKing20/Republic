@@ -1,0 +1,26 @@
+--- a/src/legislature.js
++++ b/src/legislature.js
+@@ -17,6 +17,12 @@
+     const f = String(window.__LG_FORCE_VARIANT__);
+     if (f === "A" || f === "B") return f;
+     if (f === "base" || f === "baseline" || f === "0") return "base";
++  }
++  // In the integrated design shell, Preview owns the live selection. A URL
++  // initializes Preview; it must not lock the user out of subsequent choices.
++  if (typeof Preview !== "undefined" && Preview &&
++      ["original", "M1", "M2", "A", "B"].includes(Preview.legislature)) {
++    return ["A", "B"].includes(Preview.legislature) ? Preview.legislature : "base";
+   }
+   try {
+     if (typeof location !== "undefined" && location.search && typeof URLSearchParams !== "undefined") {
+--- a/src/menu.js
++++ b/src/menu.js
+@@ -285,7 +285,7 @@
+  ${PFL.length?setRow("Painted portraits","Use the painted portrait library for people’s faces. Turn off to use the drawn portraits.",swc(ST.pf,"stSet('pf',"+(ST.pf?0:1)+")")):""}
+  ${setRow("Reduce motion","Turns off all animation and transitions, whatever the setting above.",swc(ST.rm,"stSet('rm',"+(ST.rm?0:1)+")"))}
+  ${setRow("Fullscreen","Fill the whole screen (the F key does the same).",`<button class="s" onclick="fsToggle()">Toggle fullscreen</button>`)}
+- ${setRow("Legislature (preview)","Choose a chamber layout. Original restores the standard view.",`<select id="leg-layout" aria-label="Legislature layout" onchange="stSet('lg',Number(this.value))">${["Original","M1 · Division Floor","M2 · Order Paper"].map((s,i)=>`<option value="${i}" ${ST.lg===i?"selected":""}>${s}</option>`).join("")}</select>`)}
++ ${setRow("Legislature (preview)","Choose a chamber layout. Original restores the standard view.",`<select id="leg-layout" aria-label="Legislature layout" onchange="stSet('lg',Number(this.value))">${["Original","M1 · Division Floor","M2 · Order Paper","A · Institutional Chamber","B · Floor Operations"].map((s,i)=>`<option value="${i}" ${ST.lg===i?"selected":""}>${s}</option>`).join("")}</select>`)}
+  ${setRow("National screens (preview)","Redraw Nation, Economy, Energy, Justice and History. Original restores the standard screens at once.",`<select id="nat-view" aria-label="National screens" onchange="stSet('nat',Number(this.value))">${["Original","A · Atlas, ledger, pipeline, timeline","B · As A, with an equal-area tile map"].map((s,i)=>`<option value="${i}" ${ST.nat===i?"selected":""}>${s}</option>`).join("")}</select>`)}
+  ${setRow("Elections screen (comparison build)","Redraw the Elections tab as a race board, a ballot-style standings sheet or a terrain desk. Original restores the standard screen at once.",`<select id="elx-view" aria-label="Elections screen" onchange="stSet('elx',Number(this.value))">${RKN.map((s,i)=>`<option value="${i}" ${ST.elx===i?"selected":""}>${s}</option>`).join("")}</select>`)}
+  ${setRow("Office screen (comparison build)","Redraw the Office tab as a triage desk, a day sheet or an authority board. Original restores the standard screen at once.",`<select id="ofx-view" aria-label="Office screen" onchange="stSet('ofx',Number(this.value))">${DKN.map((s,i)=>`<option value="${i}" ${ST.ofx===i?"selected":""}>${s}</option>`).join("")}</select>`)}
