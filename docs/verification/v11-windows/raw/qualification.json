@@ -1,0 +1,1010 @@
+{
+  "schema": "republic.windows-v11-qualification/1",
+  "startedAt": "2026-12-20T21:12:03.524Z",
+  "zipPath": "D:\\Downloads\\Republic-CH110-V11-Playtest.zip",
+  "extractedRoot": "C:\\Users\\dquan\\AppData\\Local\\Temp\\republic-v11-extract-145939",
+  "expected": {
+    "zipBytes": 18597365,
+    "zipSha256": "42ed61df5948400361fcb4e48db66b1029560a50252429fac9d9de999b525f7c",
+    "snapshotFiles": 852,
+    "snapshotHash": "e5d676fbe57f67e441eb3174ce30c0a6ca5735ea2586697ff621ce22b7e57a0e"
+  },
+  "quartersRequested": 6,
+  "platform": "win32",
+  "node": "v26.14.0",
+  "browserExecutable": "C:/Users/dquan/AppData/Local/ms-playwright/chromium-1259/chrome-win64/chrome.exe",
+  "launches": [
+    {
+      "at": "2026-12-20T21:12:04.675Z",
+      "entry": "START-REPUBLIC.cmd",
+      "rollback": false,
+      "snapshot": "e5d676fbe57f67e441eb3174ce30c0a6ca5735ea2586697ff621ce22b7e57a0e",
+      "files": "852",
+      "log": "Republic: Political Sandbox — desktop candidate\nDefault: IndexedDB + save worker + retained renderer; original arithmetic.\nhttp://127.0.0.1:47725/\nSnapshot e5d676fbe57f67e441eb3174ce30c0a6ca5735ea2586697ff621ce22b7e57a0e (852 files)\nUse the same browser profile for Continue. Leave this window open while playing. Ctrl+C closes the server.\nExisting file:// or other-origin saves are NOT moved automatically: export/import explicitly.",
+      "redirects": [
+        {
+          "tail": "/",
+          "status": 302,
+          "location": "http://127.0.0.1:47725/index.html?storage=idb&saveworker=1&tfui=1&pid75=1&ch80=1&ch79=on&ch76=on&ch70c=B&ch70h=A&ch67l=A&ch67s=B&ch59=on&ch59v=A&elx=1&ofx=1&ch89=1&ch57cat=1&ch92=1&ch94=1&ch95=1&ch96=1&ch97=1&ch98=1&ch100=1&ch101=1&ch102=1&ch103=1&ch104=1&ch105=1&ch106=1&ch107=1&ch109=1&techsave=1"
+        },
+        {
+          "tail": "/index.html",
+          "status": 302,
+          "location": "http://127.0.0.1:47725/index.html?storage=idb&saveworker=1&tfui=1&pid75=1&ch80=1&ch79=on&ch76=on&ch70c=B&ch70h=A&ch67l=A&ch67s=B&ch59=on&ch59v=A&elx=1&ofx=1&ch89=1&ch57cat=1&ch92=1&ch94=1&ch95=1&ch96=1&ch97=1&ch98=1&ch100=1&ch101=1&ch102=1&ch103=1&ch104=1&ch105=1&ch106=1&ch107=1&ch109=1&techsave=1"
+        }
+      ],
+      "flags": {
+        "idb": true,
+        "worker": true,
+        "ui": true,
+        "power": "off"
+      }
+    },
+    {
+      "at": "2026-12-20T21:12:31.627Z",
+      "entry": "START-REPUBLIC.cmd",
+      "rollback": true,
+      "snapshot": "e5d676fbe57f67e441eb3174ce30c0a6ca5735ea2586697ff621ce22b7e57a0e",
+      "files": "852",
+      "log": "Republic: Political Sandbox — desktop candidate\nRollback: IndexedDB + synchronous saves, original renderer.\nhttp://127.0.0.1:47725/\nSnapshot e5d676fbe57f67e441eb3174ce30c0a6ca5735ea2586697ff621ce22b7e57a0e (852 files)\nUse the same browser profile for Continue. Leave this window open while playing. Ctrl+C closes the server.\nExisting file:// or other-origin saves are NOT moved automatically: export/import explicitly.",
+      "redirects": [
+        {
+          "tail": "/",
+          "status": 302,
+          "location": "http://127.0.0.1:47725/index.html?storage=idb&saveworker=0&pid75=1&ch80=1&ch79=on&ch76=on&ch70c=B&ch70h=A&ch67l=A&ch67s=B&ch59=on&ch59v=A&elx=1&ofx=1&ch89=1&ch57cat=1&ch92=1&ch94=1&ch95=1&ch96=1&ch97=1&ch98=1&ch100=1&ch101=1&ch102=1&ch103=1&ch104=1&ch105=1&ch106=1&ch107=1&ch109=1&techsave=1"
+        },
+        {
+          "tail": "/index.html",
+          "status": 302,
+          "location": "http://127.0.0.1:47725/index.html?storage=idb&saveworker=0&pid75=1&ch80=1&ch79=on&ch76=on&ch70c=B&ch70h=A&ch67l=A&ch67s=B&ch59=on&ch59v=A&elx=1&ofx=1&ch89=1&ch57cat=1&ch92=1&ch94=1&ch95=1&ch96=1&ch97=1&ch98=1&ch100=1&ch101=1&ch102=1&ch103=1&ch104=1&ch105=1&ch106=1&ch107=1&ch109=1&techsave=1"
+        }
+      ],
+      "flags": {
+        "idb": true,
+        "worker": false,
+        "ui": false,
+        "power": "off"
+      }
+    },
+    {
+      "at": "2026-12-20T21:12:50.373Z",
+      "entry": "START-REPUBLIC.cmd",
+      "rollback": false,
+      "snapshot": "e5d676fbe57f67e441eb3174ce30c0a6ca5735ea2586697ff621ce22b7e57a0e",
+      "files": "852",
+      "log": "Republic: Political Sandbox — desktop candidate\nDefault: IndexedDB + save worker + retained renderer; original arithmetic.\nhttp://127.0.0.1:47725/\nSnapshot e5d676fbe57f67e441eb3174ce30c0a6ca5735ea2586697ff621ce22b7e57a0e (852 files)\nUse the same browser profile for Continue. Leave this window open while playing. Ctrl+C closes the server.\nExisting file:// or other-origin saves are NOT moved automatically: export/import explicitly.",
+      "redirects": [
+        {
+          "tail": "/",
+          "status": 302,
+          "location": "http://127.0.0.1:47725/index.html?storage=idb&saveworker=1&tfui=1&pid75=1&ch80=1&ch79=on&ch76=on&ch70c=B&ch70h=A&ch67l=A&ch67s=B&ch59=on&ch59v=A&elx=1&ofx=1&ch89=1&ch57cat=1&ch92=1&ch94=1&ch95=1&ch96=1&ch97=1&ch98=1&ch100=1&ch101=1&ch102=1&ch103=1&ch104=1&ch105=1&ch106=1&ch107=1&ch109=1&techsave=1"
+        },
+        {
+          "tail": "/index.html",
+          "status": 302,
+          "location": "http://127.0.0.1:47725/index.html?storage=idb&saveworker=1&tfui=1&pid75=1&ch80=1&ch79=on&ch76=on&ch70c=B&ch70h=A&ch67l=A&ch67s=B&ch59=on&ch59v=A&elx=1&ofx=1&ch89=1&ch57cat=1&ch92=1&ch94=1&ch95=1&ch96=1&ch97=1&ch98=1&ch100=1&ch101=1&ch102=1&ch103=1&ch104=1&ch105=1&ch106=1&ch107=1&ch109=1&techsave=1"
+        }
+      ],
+      "flags": {
+        "idb": true,
+        "worker": true,
+        "ui": true,
+        "power": "off"
+      }
+    },
+    {
+      "at": "2026-12-20T21:12:54.041Z",
+      "entry": "START-REPUBLIC.cmd",
+      "rollback": false,
+      "snapshot": "e5d676fbe57f67e441eb3174ce30c0a6ca5735ea2586697ff621ce22b7e57a0e",
+      "files": "852",
+      "log": "Republic: Political Sandbox — desktop candidate\nDefault: IndexedDB + save worker + retained renderer; original arithmetic.\nhttp://127.0.0.1:47725/\nSnapshot e5d676fbe57f67e441eb3174ce30c0a6ca5735ea2586697ff621ce22b7e57a0e (852 files)\nUse the same browser profile for Continue. Leave this window open while playing. Ctrl+C closes the server.\nExisting file:// or other-origin saves are NOT moved automatically: export/import explicitly.",
+      "redirects": [
+        {
+          "tail": "/",
+          "status": 302,
+          "location": "http://127.0.0.1:47725/index.html?storage=idb&saveworker=1&tfui=1&pid75=1&ch80=1&ch79=on&ch76=on&ch70c=B&ch70h=A&ch67l=A&ch67s=B&ch59=on&ch59v=A&elx=1&ofx=1&ch89=1&ch57cat=1&ch92=1&ch94=1&ch95=1&ch96=1&ch97=1&ch98=1&ch100=1&ch101=1&ch102=1&ch103=1&ch104=1&ch105=1&ch106=1&ch107=1&ch109=1&techsave=1"
+        },
+        {
+          "tail": "/index.html",
+          "status": 302,
+          "location": "http://127.0.0.1:47725/index.html?storage=idb&saveworker=1&tfui=1&pid75=1&ch80=1&ch79=on&ch76=on&ch70c=B&ch70h=A&ch67l=A&ch67s=B&ch59=on&ch59v=A&elx=1&ofx=1&ch89=1&ch57cat=1&ch92=1&ch94=1&ch95=1&ch96=1&ch97=1&ch98=1&ch100=1&ch101=1&ch102=1&ch103=1&ch104=1&ch105=1&ch106=1&ch107=1&ch109=1&techsave=1"
+        }
+      ],
+      "flags": {
+        "idb": true,
+        "worker": true,
+        "ui": true,
+        "power": "off"
+      }
+    }
+  ],
+  "faviconRequests": [
+    {
+      "at": "2026-12-20T21:12:05.244Z",
+      "source": "cdp",
+      "url": "http://127.0.0.1:47725/favicon.ico",
+      "status": 204
+    },
+    {
+      "at": "2026-12-20T21:12:32.332Z",
+      "source": "cdp",
+      "url": "http://127.0.0.1:47725/favicon.ico",
+      "status": 204
+    },
+    {
+      "at": "2026-12-20T21:12:51.021Z",
+      "source": "cdp",
+      "url": "http://127.0.0.1:47725/favicon.ico",
+      "status": 204
+    },
+    {
+      "at": "2026-12-20T21:12:54.667Z",
+      "source": "cdp",
+      "url": "http://127.0.0.1:47725/favicon.ico",
+      "status": 204
+    }
+  ],
+  "httpControls": [
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 302,
+      "location": "http://127.0.0.1:47725/index.html?storage=idb&saveworker=1&tfui=1&pid75=1&ch80=1&ch79=on&ch76=on&ch70c=B&ch70h=A&ch67l=A&ch67s=B&ch59=on&ch59v=A&elx=1&ofx=1&ch89=1&ch57cat=1&ch92=1&ch94=1&ch95=1&ch96=1&ch97=1&ch98=1&ch100=1&ch101=1&ch102=1&ch103=1&ch104=1&ch105=1&ch106=1&ch107=1&ch109=1&techsave=1",
+      "contentType": null,
+      "bodyBytes": 0
+    },
+    {
+      "method": "GET",
+      "path": "/favicon.ico",
+      "status": 204,
+      "location": null,
+      "contentType": null,
+      "bodyBytes": 0
+    },
+    {
+      "method": "HEAD",
+      "path": "/favicon.ico",
+      "status": 204,
+      "location": null,
+      "contentType": null,
+      "bodyBytes": 0
+    },
+    {
+      "method": "GET",
+      "path": "/missing.ico",
+      "status": 404,
+      "location": null,
+      "contentType": null,
+      "bodyBytes": 0
+    },
+    {
+      "method": "HEAD",
+      "path": "/missing.ico",
+      "status": 404,
+      "location": null,
+      "contentType": null,
+      "bodyBytes": 0
+    },
+    {
+      "method": "GET",
+      "path": "/missing-file.js",
+      "status": 404,
+      "location": null,
+      "contentType": null,
+      "bodyBytes": 0
+    }
+  ],
+  "tamperControl": {
+    "missingFile": {
+      "kind": "disposable-copy missing runtime file control",
+      "entry": "START-REPUBLIC.cmd --no-open",
+      "exitCode": 1,
+      "signal": null,
+      "error": null,
+      "stdout": "Press any key to continue . . .",
+      "stderr": "ENOENT: no such file or directory, lstat 'C:\\Users\\dquan\\AppData\\Local\\Temp\\republic-v11-tamper-2b0OmF\\Game\\src\\sim.js'",
+      "rejected": true,
+      "noServerStarted": true,
+      "passed": true,
+      "removedFile": "src/sim.js"
+    },
+    "modifiedFile": {
+      "kind": "disposable-copy modified runtime file control",
+      "entry": "START-REPUBLIC.cmd --no-open",
+      "exitCode": 1,
+      "signal": null,
+      "error": null,
+      "stdout": "Press any key to continue . . .",
+      "stderr": "Missing or changed package file: index.html\n+ actual - expected\n\n+ '860741b8609e04a6f74c9a73cf56701f9ca8b350b4c24967ee3ba0d911e4a44a'\n- '7ee63b878863e429e2c4b51e8ff7e31fda98cd6878f234a61f98c9a5cdb2aab5'",
+      "rejected": true,
+      "noServerStarted": true,
+      "passed": true,
+      "modifiedFile": "index.html"
+    },
+    "passed": true
+  },
+  "timeline": [
+    {
+      "type": "render-samples",
+      "at": "q0",
+      "q": 0,
+      "ms": [
+        {
+          "tab": "People",
+          "ms": 158
+        },
+        {
+          "tab": "Elections",
+          "ms": 65
+        },
+        {
+          "tab": "Stories",
+          "ms": 71
+        },
+        {
+          "tab": "State",
+          "ms": 55
+        },
+        {
+          "tab": "Office",
+          "ms": 52
+        }
+      ]
+    },
+    {
+      "type": "quarter",
+      "at": "2026-12-20T21:12:12.365Z",
+      "index": 1,
+      "quarterMs": 228,
+      "before": {
+        "q": 0,
+        "cap": 0,
+        "cash": 2,
+        "off": -1
+      },
+      "state": {
+        "q": 1,
+        "off": -1,
+        "office": "Private citizen",
+        "home": "OH",
+        "name": "V11 Citizen",
+        "system": "citizen",
+        "cash": 2,
+        "cap": 4,
+        "bills": 0,
+        "laws": 0,
+        "hash": "f0ea7e1e318be62ba2b518b7dca9a5835b60fc4b6c9c924afe0f6f4a6affb820"
+      }
+    },
+    {
+      "type": "quarter",
+      "at": "2026-12-20T21:12:14.666Z",
+      "index": 2,
+      "quarterMs": 197,
+      "before": {
+        "q": 1,
+        "cap": 0,
+        "cash": 3,
+        "off": -1
+      },
+      "state": {
+        "q": 2,
+        "off": -1,
+        "office": "Private citizen",
+        "home": "OH",
+        "name": "V11 Citizen",
+        "system": "citizen",
+        "cash": 3,
+        "cap": 4,
+        "bills": 0,
+        "laws": 0,
+        "hash": "0113b4f1d647ae21bd33fdb4076b2d325f3e21915159a7f46c40f46244a70590"
+      }
+    },
+    {
+      "type": "quarter",
+      "at": "2026-12-20T21:12:16.546Z",
+      "index": 3,
+      "quarterMs": 241,
+      "before": {
+        "q": 2,
+        "cap": 0,
+        "cash": 8,
+        "off": -1
+      },
+      "state": {
+        "q": 3,
+        "off": -1,
+        "office": "Private citizen",
+        "home": "OH",
+        "name": "V11 Citizen",
+        "system": "citizen",
+        "cash": 8,
+        "cap": 4,
+        "bills": 0,
+        "laws": 0,
+        "hash": "60b287a926ce978048aaa52015fc2deb3ee90aa7ba66550d288c8ddf9b85de33"
+      }
+    },
+    {
+      "type": "quarter",
+      "at": "2026-12-20T21:12:20.437Z",
+      "index": 4,
+      "quarterMs": 197,
+      "before": {
+        "q": 3,
+        "cap": 0,
+        "cash": 9,
+        "off": -1
+      },
+      "state": {
+        "q": 4,
+        "off": -1,
+        "office": "Private citizen",
+        "home": "OH",
+        "name": "V11 Citizen",
+        "system": "citizen",
+        "cash": 11,
+        "cap": 4,
+        "bills": 0,
+        "laws": 0,
+        "hash": "22c5ce98772f7266ebbccb7a98c9ddc8ce23d602840cabee12e83c6307802c0a"
+      }
+    },
+    {
+      "type": "render-samples",
+      "at": "q4",
+      "q": 4,
+      "ms": [
+        {
+          "tab": "People",
+          "ms": 142
+        },
+        {
+          "tab": "Elections",
+          "ms": 54
+        },
+        {
+          "tab": "Stories",
+          "ms": 79
+        },
+        {
+          "tab": "State",
+          "ms": 50
+        },
+        {
+          "tab": "Office",
+          "ms": 46
+        }
+      ]
+    },
+    {
+      "type": "quarter",
+      "at": "2026-12-20T21:12:24.901Z",
+      "index": 5,
+      "quarterMs": 227,
+      "before": {
+        "q": 4,
+        "cap": 0,
+        "cash": 11,
+        "off": -1
+      },
+      "state": {
+        "q": 5,
+        "off": -1,
+        "office": "Private citizen",
+        "home": "OH",
+        "name": "V11 Citizen",
+        "system": "citizen",
+        "cash": 13,
+        "cap": 4,
+        "bills": 0,
+        "laws": 0,
+        "hash": "5084a28c621aae1a431dad120cb4b2d093c4250614ba5a629e0eb567274504a6"
+      }
+    },
+    {
+      "type": "quarter",
+      "at": "2026-12-20T21:12:27.142Z",
+      "index": 6,
+      "quarterMs": 227,
+      "before": {
+        "q": 5,
+        "cap": 0,
+        "cash": 13,
+        "off": -1
+      },
+      "state": {
+        "q": 6,
+        "off": -1,
+        "office": "Private citizen",
+        "home": "OH",
+        "name": "V11 Citizen",
+        "system": "citizen",
+        "cash": 14,
+        "cap": 4,
+        "bills": 0,
+        "laws": 0,
+        "hash": "85e9eb9d78b3b992cede60a71e372e09836e42d8d7c12f31e25029dab6fef91d"
+      }
+    },
+    {
+      "type": "render-samples",
+      "at": "final",
+      "q": 6,
+      "ms": [
+        {
+          "tab": "People",
+          "ms": 129
+        },
+        {
+          "tab": "Elections",
+          "ms": 36
+        },
+        {
+          "tab": "Stories",
+          "ms": 59
+        },
+        {
+          "tab": "State",
+          "ms": 47
+        },
+        {
+          "tab": "Office",
+          "ms": 49
+        }
+      ]
+    }
+  ],
+  "actions": [],
+  "decisions": [
+    {
+      "at": "2026-12-20T21:12:11.202Z",
+      "kind": "story",
+      "trigger": {
+        "onclick": "SXV=1;tab='Stories';render()",
+        "text": "Review decision"
+      },
+      "choice": {
+        "onclick": "sxDo(1,'door')",
+        "text": "Knock doors in your district1 slot"
+      }
+    },
+    {
+      "at": "2026-12-20T21:12:11.390Z",
+      "kind": "story-option",
+      "choice": {
+        "onclick": "sxDo(1,'meet')",
+        "text": "Host a house meeting on your top issue1 slot"
+      }
+    },
+    {
+      "at": "2026-12-20T21:12:11.575Z",
+      "kind": "story-option",
+      "choice": {
+        "onclick": "sxDo(1,'fund')",
+        "text": "Hold a kitchen-table fundraiser1 slot"
+      }
+    },
+    {
+      "at": "2026-12-20T21:12:11.776Z",
+      "kind": "story-option",
+      "choice": {
+        "onclick": "sxDo(1,'party')",
+        "text": "Work the county party committees1 slot"
+      }
+    },
+    {
+      "at": "2026-12-20T21:12:11.961Z",
+      "kind": "story-option",
+      "choice": {
+        "onclick": "sxDo(2,'inc')",
+        "text": "Ask Imani Hughes to act on it"
+      }
+    },
+    {
+      "at": "2026-12-20T21:12:13.542Z",
+      "kind": "story",
+      "trigger": {
+        "onclick": "SXV=1;tab='Stories';render()",
+        "text": "Review decision"
+      },
+      "choice": {
+        "onclick": "sxDo(3,'me')",
+        "text": "Go and speak yourself1 slot"
+      }
+    },
+    {
+      "at": "2026-12-20T21:12:13.741Z",
+      "kind": "story-option",
+      "choice": {
+        "onclick": "sxDo(1,'door')",
+        "text": "Knock doors in your district1 slot"
+      }
+    },
+    {
+      "at": "2026-12-20T21:12:13.925Z",
+      "kind": "story-option",
+      "choice": {
+        "onclick": "sxDo(1,'meet')",
+        "text": "Host a house meeting on your top issue1 slot"
+      }
+    },
+    {
+      "at": "2026-12-20T21:12:14.110Z",
+      "kind": "story-option",
+      "choice": {
+        "onclick": "sxDo(1,'fund')",
+        "text": "Hold a kitchen-table fundraiser1 slot"
+      }
+    },
+    {
+      "at": "2026-12-20T21:12:14.294Z",
+      "kind": "story-option",
+      "choice": {
+        "onclick": "sxDo(2,'ign')",
+        "text": "Leave it for now"
+      }
+    },
+    {
+      "at": "2026-12-20T21:12:15.338Z",
+      "kind": "story",
+      "trigger": {
+        "onclick": "SXV=1;tab='Stories';render()",
+        "text": "Review decision"
+      },
+      "choice": {
+        "onclick": "sxDo(1,'door')",
+        "text": "Knock doors in your district1 slot"
+      }
+    },
+    {
+      "at": "2026-12-20T21:12:15.525Z",
+      "kind": "story-option",
+      "choice": {
+        "onclick": "sxDo(1,'meet')",
+        "text": "Host a house meeting on your top issue1 slot"
+      }
+    },
+    {
+      "at": "2026-12-20T21:12:15.724Z",
+      "kind": "story-option",
+      "choice": {
+        "onclick": "sxDo(1,'fund')",
+        "text": "Hold a kitchen-table fundraiser1 slot"
+      }
+    },
+    {
+      "at": "2026-12-20T21:12:15.908Z",
+      "kind": "story-option",
+      "choice": {
+        "onclick": "sxDo(1,'rc50050')",
+        "text": "Ask Luis Castillo, a church deacon who ran three food drives, to run your neighborhood canvass1 slot"
+      }
+    },
+    {
+      "at": "2026-12-20T21:12:16.108Z",
+      "kind": "story-option",
+      "choice": {
+        "onclick": "sxDo(2,'ign')",
+        "text": "Leave it for now"
+      }
+    },
+    {
+      "at": "2026-12-20T21:12:19.266Z",
+      "kind": "story",
+      "trigger": {
+        "onclick": "SXV=1;tab='Stories';render()",
+        "text": "Review decision"
+      },
+      "choice": {
+        "onclick": "sxDo(7,'meet')",
+        "text": "Meet Walter Mbeki1 slot"
+      }
+    },
+    {
+      "at": "2026-12-20T21:12:19.469Z",
+      "kind": "story-option",
+      "choice": {
+        "onclick": "sxDo(1,'fund')",
+        "text": "Hold a kitchen-table fundraiser1 slot"
+      }
+    },
+    {
+      "at": "2026-12-20T21:12:19.684Z",
+      "kind": "story-option",
+      "choice": {
+        "onclick": "sxDo(1,'rc50051')",
+        "text": "Ask Stan Kim, a co-worker who believes in you, to run your finance committee1 slot"
+      }
+    },
+    {
+      "at": "2026-12-20T21:12:19.870Z",
+      "kind": "story-option",
+      "choice": {
+        "onclick": "sxDo(1,'crew')",
+        "text": "Meet with your crew leaders1 slot"
+      }
+    },
+    {
+      "at": "2026-12-20T21:12:20.055Z",
+      "kind": "story-option",
+      "choice": {
+        "onclick": "sxDo(8,'pledge')",
+        "text": "Pledge to back the party’s priorities"
+      }
+    },
+    {
+      "at": "2026-12-20T21:12:23.527Z",
+      "kind": "story",
+      "trigger": {
+        "onclick": "SXV=1;tab='Stories';render()",
+        "text": "Review decision"
+      },
+      "choice": {
+        "onclick": "sxDo(9,'disc')",
+        "text": "Disclose it yourself, with context"
+      }
+    },
+    {
+      "at": "2026-12-20T21:12:23.712Z",
+      "kind": "story-option",
+      "choice": {
+        "onclick": "sxDo(1,'crew')",
+        "text": "Meet with your crew leaders1 slot"
+      }
+    },
+    {
+      "at": "2026-12-20T21:12:23.915Z",
+      "kind": "story-option",
+      "choice": {
+        "onclick": "sxDo(1,'party')",
+        "text": "Work the county party committees1 slot"
+      }
+    },
+    {
+      "at": "2026-12-20T21:12:24.099Z",
+      "kind": "story-option",
+      "choice": {
+        "onclick": "sxDo(1,'rc50052')",
+        "text": "Ask Casey Hughes, a young staffer let go by the incumbent’s office, to run your press and letters1 s"
+      }
+    },
+    {
+      "at": "2026-12-20T21:12:24.288Z",
+      "kind": "story-option",
+      "choice": {
+        "onclick": "sxDo(1,'chair')",
+        "text": "Run for county party chair1 slot"
+      }
+    },
+    {
+      "at": "2026-12-20T21:12:24.488Z",
+      "kind": "story-option",
+      "choice": {
+        "onclick": "sxDo(8,'ign')",
+        "text": "Thank them and leave it there"
+      }
+    },
+    {
+      "at": "2026-12-20T21:12:25.601Z",
+      "kind": "story",
+      "trigger": {
+        "onclick": "SXV=1;tab='Stories';render()",
+        "text": "Review decision"
+      },
+      "choice": {
+        "onclick": "sxDo(10,'med')",
+        "text": "Sit them down together1 slot"
+      }
+    },
+    {
+      "at": "2026-12-20T21:12:25.814Z",
+      "kind": "story-option",
+      "choice": {
+        "onclick": "sxDo(1,'rc50112')",
+        "text": "Ask Nora Mbeki, a retired union steward, to run your coalition liaison1 slot"
+      }
+    },
+    {
+      "at": "2026-12-20T21:12:26.012Z",
+      "kind": "story-option",
+      "choice": {
+        "onclick": "sxDo(1,'crew')",
+        "text": "Meet with your crew leaders1 slot"
+      }
+    },
+    {
+      "at": "2026-12-20T21:12:26.258Z",
+      "kind": "story-option",
+      "choice": {
+        "onclick": "sxDo(1,'party')",
+        "text": "Work the county party committees1 slot"
+      }
+    },
+    {
+      "at": "2026-12-20T21:12:26.507Z",
+      "kind": "story-option",
+      "choice": {
+        "onclick": "sxDo(8,'ign')",
+        "text": "Thank them and leave it there"
+      }
+    },
+    {
+      "at": "2026-12-20T21:12:26.710Z",
+      "kind": "story-option",
+      "choice": {
+        "onclick": "sxDo(11,'inc')",
+        "text": "Ask Imani Hughes to act on it"
+      }
+    }
+  ],
+  "errors": {
+    "http": [],
+    "console": [],
+    "page": [],
+    "requestFailed": []
+  },
+  "metrics": {
+    "quarterMs": [
+      228,
+      197,
+      241,
+      197,
+      227,
+      227,
+      410
+    ],
+    "renderMs": [
+      158,
+      65,
+      71,
+      55,
+      52,
+      142,
+      54,
+      79,
+      50,
+      46,
+      129,
+      36,
+      59,
+      47,
+      49
+    ],
+    "memory": [
+      {
+        "at": "q0",
+        "q": 0,
+        "js": {
+          "usedJSHeapMB": 9.92,
+          "totalJSHeapMB": 19.64,
+          "nodes": 6208,
+          "documents": 4,
+          "frames": 4
+        },
+        "proc": {
+          "serverPid": 51000,
+          "serverWS_MB": 81.3,
+          "chromeWS_MB": 604.4,
+          "chromeCount": 8
+        }
+      },
+      {
+        "at": "q4",
+        "q": 4,
+        "js": {
+          "usedJSHeapMB": 18.09,
+          "totalJSHeapMB": 64.88,
+          "nodes": 16293,
+          "documents": 2,
+          "frames": 2
+        },
+        "proc": {
+          "serverPid": 51000,
+          "serverWS_MB": 81.4,
+          "chromeWS_MB": 850.6,
+          "chromeCount": 8
+        }
+      },
+      {
+        "at": "final",
+        "q": 6,
+        "js": {
+          "usedJSHeapMB": 29.8,
+          "totalJSHeapMB": 99.53,
+          "nodes": 10397,
+          "documents": 2,
+          "frames": 2
+        },
+        "proc": {
+          "serverPid": 51000,
+          "serverWS_MB": 81.4,
+          "chromeWS_MB": 924,
+          "chromeCount": 8
+        }
+      }
+    ]
+  },
+  "saves": {
+    "slot1": {
+      "q": 3,
+      "hash": "60b287a926ce978048aaa52015fc2deb3ee90aa7ba66550d288c8ddf9b85de33"
+    },
+    "export": {
+      "q": 3,
+      "bytes": 1097236,
+      "hash": "60b287a926ce978048aaa52015fc2deb3ee90aa7ba66550d288c8ddf9b85de33",
+      "matchesCurrent": true
+    },
+    "import": {
+      "sourceQ": 3,
+      "beforeImportQ": 4,
+      "importedQ": 3,
+      "exportedHash": "60b287a926ce978048aaa52015fc2deb3ee90aa7ba66550d288c8ddf9b85de33",
+      "importedHash": "60b287a926ce978048aaa52015fc2deb3ee90aa7ba66550d288c8ddf9b85de33",
+      "exact": true,
+      "confirmation": "Import this file without saving"
+    },
+    "rollbackContinue": {
+      "q": 6,
+      "hash": "85e9eb9d78b3b992cede60a71e372e09836e42d8d7c12f31e25029dab6fef91d",
+      "exact": true
+    },
+    "defaultContinue": {
+      "q": 6,
+      "hash": "85e9eb9d78b3b992cede60a71e372e09836e42d8d7c12f31e25029dab6fef91d",
+      "exact": true
+    },
+    "restartContinue": {
+      "q": 7,
+      "hash": "d0f3652d1181ec8bab24c111c6dc37d4705b2cf1cc273d63d1a8d3f871be553f",
+      "expectedQ": 7,
+      "exact": true
+    }
+  },
+  "completed": true,
+  "build": {
+    "zipPath": "D:\\Downloads\\Republic-CH110-V11-Playtest.zip",
+    "zipBytes": 18597365,
+    "zipSha256": "42ed61df5948400361fcb4e48db66b1029560a50252429fac9d9de999b525f7c",
+    "extractedRoot": "C:\\Users\\dquan\\AppData\\Local\\Temp\\republic-v11-extract-145939",
+    "snapshotFiles": 852,
+    "snapshotHash": "e5d676fbe57f67e441eb3174ce30c0a6ca5735ea2586697ff621ce22b7e57a0e",
+    "launcherSha256": "fc95d89e2046b96e78bf04f56dd9f2f23834e06656d792b14614111254016135",
+    "launcherHasFavicon204": true,
+    "startCmdSha256": "48ca93c05792f9c34ad8822c97a010a21b8962e7e52b1576c1d3d2dfdfeef5cf",
+    "rollbackCmdSha256": "5270a47dd5ee01e53ecc4c013829322d39c2d9c3bd14a52e81f0c452f87e28a9",
+    "rollbackCmdText": "@echo off\r\ncall \"%~dp0START-REPUBLIC.cmd\" --rollback"
+  },
+  "initial": {
+    "q": 0,
+    "off": -1,
+    "office": "Private citizen",
+    "home": "OH",
+    "name": "V11 Citizen",
+    "system": "citizen",
+    "cash": 1,
+    "cap": 4,
+    "bills": 0,
+    "laws": 0,
+    "hash": "f259cd31848139e992071cbaa00b747fc18da0cf4ba8bd4d53a6e5141dbf1958"
+  },
+  "final": {
+    "q": 6,
+    "off": -1,
+    "office": "Private citizen",
+    "home": "OH",
+    "name": "V11 Citizen",
+    "system": "citizen",
+    "cash": 14,
+    "cap": 4,
+    "bills": 0,
+    "laws": 0,
+    "hash": "85e9eb9d78b3b992cede60a71e372e09836e42d8d7c12f31e25029dab6fef91d"
+  },
+  "summary": {
+    "quarterMs": {
+      "n": 7,
+      "p50": 227,
+      "p95": 410,
+      "min": 197,
+      "max": 410
+    },
+    "renderMs": {
+      "n": 15,
+      "p50": 55,
+      "p95": 158
+    },
+    "httpErrors": 0,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "requestFailed": 0,
+    "distinctHttpErrorUrls": [],
+    "savesExact": {
+      "exportMatches": true,
+      "importExact": true,
+      "rollbackContinueExact": true,
+      "defaultContinueExact": true,
+      "restartContinueExact": true
+    },
+    "completedQuarters": 6,
+    "finalOffice": "Private citizen",
+    "faviconRequests": [
+      {
+        "source": "cdp",
+        "status": 204,
+        "url": "http://127.0.0.1:47725/favicon.ico"
+      },
+      {
+        "source": "cdp",
+        "status": 204,
+        "url": "http://127.0.0.1:47725/favicon.ico"
+      },
+      {
+        "source": "cdp",
+        "status": 204,
+        "url": "http://127.0.0.1:47725/favicon.ico"
+      },
+      {
+        "source": "cdp",
+        "status": 204,
+        "url": "http://127.0.0.1:47725/favicon.ico"
+      }
+    ],
+    "faviconAll204": true,
+    "httpControls": [
+      {
+        "method": "GET",
+        "path": "/",
+        "status": 302,
+        "location": "http://127.0.0.1:47725/index.html?storage=idb&saveworker=1&tfui=1&pid75=1&ch80=1&ch79=on&ch76=on&ch70c=B&ch70h=A&ch67l=A&ch67s=B&ch59=on&ch59v=A&elx=1&ofx=1&ch89=1&ch57cat=1&ch92=1&ch94=1&ch95=1&ch96=1&ch97=1&ch98=1&ch100=1&ch101=1&ch102=1&ch103=1&ch104=1&ch105=1&ch106=1&ch107=1&ch109=1&techsave=1",
+        "contentType": null,
+        "bodyBytes": 0
+      },
+      {
+        "method": "GET",
+        "path": "/favicon.ico",
+        "status": 204,
+        "location": null,
+        "contentType": null,
+        "bodyBytes": 0
+      },
+      {
+        "method": "HEAD",
+        "path": "/favicon.ico",
+        "status": 204,
+        "location": null,
+        "contentType": null,
+        "bodyBytes": 0
+      },
+      {
+        "method": "GET",
+        "path": "/missing.ico",
+        "status": 404,
+        "location": null,
+        "contentType": null,
+        "bodyBytes": 0
+      },
+      {
+        "method": "HEAD",
+        "path": "/missing.ico",
+        "status": 404,
+        "location": null,
+        "contentType": null,
+        "bodyBytes": 0
+      },
+      {
+        "method": "GET",
+        "path": "/missing-file.js",
+        "status": 404,
+        "location": null,
+        "contentType": null,
+        "bodyBytes": 0
+      }
+    ],
+    "tamperControlPassed": true
+  },
+  "finishedAt": "2026-12-20T21:12:59.661Z"
+}
