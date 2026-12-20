@@ -29,3 +29,30 @@ html[data-ch92] .r80-ws .r80-fac,html[data-ch92] .r80-ws .r80-cols > span:nth-ch
   html[data-ch92] .r80-ws .r80-fac{display:flex}
   html[data-ch92] .r80-ws .r80-cols > span:nth-child(4){display:inline}
 }
+/* At effective desktop widths below 1100px, retain readable roster columns
+   by stacking both supporting panels on the left rather than squeezing the roster. */
+html[data-ch92] .r80-ws{container:roster-shell / inline-size}
+@container roster-shell (max-width:1100px){
+  html[data-ch92] .r80-ws .r80-grid{
+    grid-template-columns:minmax(180px,220px) minmax(0,1fr);
+    grid-template-areas:"rail list" "dossier list";
+    grid-template-rows:auto 1fr;
+  }
+  html[data-ch92] .r80-ws .r80-main{grid-area:list}
+  html[data-ch92] .r80-ws .r80-rail{grid-area:rail;position:static;max-height:35vh}
+  html[data-ch92] .r80-ws .r80-doss{grid-area:dossier;position:static;max-height:55vh}
+}
+@container roster (max-width:520px){
+  html[data-ch92] .r80-ws .r80-row{
+    grid-template-columns:54px minmax(0,1fr) 32px minmax(0,1fr);
+    grid-template-areas:"portrait person party role" "portrait person rel rel";
+    column-gap:8px;row-gap:4px;
+  }
+  html[data-ch92] .r80-ws .r80-face{grid-area:portrait}
+  html[data-ch92] .r80-ws .r80-row .r80-who{grid-area:person}
+  html[data-ch92] .r80-ws .r80-row .r80-party{grid-area:party}
+  html[data-ch92] .r80-ws .r80-row .r80-role{grid-area:role}
+  html[data-ch92] .r80-ws .r80-row .r80-rel{grid-area:rel}
+  html[data-ch92] .r80-ws .r80-cols{grid-template-columns:54px minmax(0,1fr) 32px minmax(0,1fr);grid-template-rows:auto auto;gap:3px 8px}
+  html[data-ch92] .r80-ws .r80-cols>button:last-child{grid-column:3/5;grid-row:2}
+}
