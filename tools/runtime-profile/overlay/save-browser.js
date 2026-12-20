@@ -3,11 +3,17 @@
 // synchronous storage backend until the exact offline/hosted UI tests and migration
 // gates pass. Start with index.html?storage=idb; never deletes old localStorage slots.
 const SB={enabled:typeof location!=="undefined"&&new URLSearchParams(location.search).get("storage")==="idb",store:null,metas:Object.create(null),errors:Object.create(null),busy:"",pending:0,ready:false,latest:Object.create(null),seq:0};
+// Track the imported object only in this tab. A pending save from an older
+// career must never dismiss the warning for a newly opened file.
+const SBUnsavedImports=new WeakSet();
 function saveBrowserBusyH(){return '<div class="mn"><div class="pane" role="status" aria-live="polite"><h2>'+esc(SB.busy)+'</h2><p>Waiting for browser storage. Do not close this tab.</p></div></div>'}
 function saveBrowserStatusH(){const problems=Object.entries(SB.errors),pending=SB.pending;
+ const unsaved=SBUnsavedImports.has(G);
+ const notice=unsaved?'<div class="c" role="status" style="margin:8px 12px"><b>Imported career is not saved in this browser.</b> Save it to a slot before closing. '+
+  (MN.on?"":'<button class="s" onclick="mnGo(\'load\')">Choose a save slot</button>')+"</div>":"";
  // Only expose storage status in the archive/menu or while a write/error needs attention.
- if(G&&!MN.on&&!pending&&!problems.length)return "";
- return '<div class="c" role="'+(problems.length?"alert":"status")+'" style="margin:8px 12px"><small>Large-career storage preview · IndexedDB'+(pending?" · "+pending+" save"+(pending===1?"":"s")+" pending":" · No pending writes")+'</small>'+problems.map(([k,m])=>'<p><b>'+esc(k==="A"?"Autosave":"Slot "+k)+':</b> '+esc(m)+'</p>').join("")+(problems.length&&G?'<button class="s" onclick="exportSave()">Export current career</button>':'')+'</div>'}
+ if(G&&!MN.on&&!pending&&!problems.length)return notice;
+ return notice+'<div class="c" role="'+(problems.length?"alert":"status")+'" style="margin:8px 12px"><small>Large-career storage preview · IndexedDB'+(pending?" · "+pending+" save"+(pending===1?"":"s")+" pending":" · No pending writes")+'</small>'+problems.map(([k,m])=>'<p><b>'+esc(k==="A"?"Autosave":"Slot "+k)+':</b> '+esc(m)+'</p>').join("")+(problems.length&&G?'<button class="s" onclick="exportSave()">Export current career</button>':'')+'</div>'}
 function saveBrowserRemember(k,record){SB.metas[k]=record?saveMetaFrom(record.text,record.meta):null}
 async function saveBrowserInit(){
  if(!SB.enabled)return;
@@ -18,7 +24,7 @@ async function saveBrowserInit(){
   await Promise.all(["A","1","2","3"].map(async k=>{try{saveBrowserRemember(k,await SB.store.read(k))}catch(e){SB.metas[k]={bad:1};SB.errors[k]="Storage could not be read. Your previous data has not been overwritten."}}));
  }catch(e){for(const k of ["A","1","2","3"]){SB.metas[k]={bad:1};SB.errors[k]="Storage is unavailable."}}
  finally{SB.ready=true;SB.busy="";render()}
- window.addEventListener("beforeunload",e=>{if(SB.pending){e.preventDefault();e.returnValue=""}});
+ window.addEventListener("beforeunload",e=>{if(SB.pending||SBUnsavedImports.has(G)){e.preventDefault();e.returnValue=""}});
 }
 // Default worker only inside the existing hosted IndexedDB preview; saveworker=0 rolls back.
 // Ordinary and offline/file storage remain unchanged.
@@ -64,6 +70,7 @@ async function saveBrowserWrite(k,q){
  try{
   const meta=JSON.parse(JSON.stringify(metaOf()));
   await saveBrowserCommit(k,meta);
+  SBUnsavedImports.delete(career);
   SB.metas[k]=meta;
   if(SB.latest[k]===request){delete SB.errors[k];if(k==="A"&&career===G){SVWARN=0;SVFAIL=""}if(!q&&career===G)msg="Saved to slot "+k+"."}
   return true;
