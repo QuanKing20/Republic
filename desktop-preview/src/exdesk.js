@@ -37,7 +37,6 @@
   // Production panels (budget desk, order desk, program) are written for the dark report surface. Dropped into a paper
   // page or a custom container they must keep that surface, or their light text lands on cream.
   const dark = h => (h && String(h).trim() ? '<div class="prod-dark">' + h + '</div>' : '');
-  const initials = n => String(n || "?").split(/\s+/).map(w => w[0] || "").join("").slice(0, 2).toUpperCase();
 
   // ---------- shared pieces (each direction composes them differently) ----------
   function face(m, sz) {
@@ -261,7 +260,7 @@
       : `<article class="xp-D-lead"><p class="xp-D-kicker">From the president’s desk</p><h3>A quiet desk, a government still moving</h3>
           <p class="xp-D-deck">No department has brought the president a matter that needs a decision this quarter. What is in force below is doing the work.</p></article>`;
     const also = rest.length ? `<section class="xp-D-also"><h4>Also on the desk</h4>${rest.map(it => `<div><b>${esc(it.t)}</b><small>${it.due - G.n.q <= 0 ? "due now" : "due in " + (it.due - G.n.q) + "q"}</small></div>`).join("")}</section>` : "";
-    const cab = d.A.map(a => { const r = agencyRow(a); return `<tr><td>${r.h ? portrait(r.h, 26) : initials(r.nm)}</td><td><b>${esc(r.nm)}</b><small>${r.h ? esc(r.h.nm) : "acting"}</small></td><td class="n">${Math.round(a.perf)}</td></tr>`; }).join("");
+    const cab = d.A.map(a => { const r = agencyRow(a); return `<tr><td>${r.h ? portrait(r.h, 26) : "—"}</td><td><b>${esc(r.nm)}</b><small>${r.h ? esc(r.h.nm) : "acting"}</small></td><td class="n">${Math.round(a.perf)}</td></tr>`; }).join("");
     const orders = d.orders.length ? d.orders.slice(0, 5).map(o => `<li><b>${esc(o.nm)}</b><small>signed ${esc(qlab(o.q))}${G.ct.cs.some(x => x.ord === o.id && x.st !== "closed") ? " · contested" : ""}</small></li>`).join("") : `<li class="xq-note">No order in force.</li>`;
     const cases = d.docket.length ? d.docket.slice(0, 4).map(c => `<li><b>${esc(c.nm)}</b><small>${esc(CLAIM[c.claim][0])} · ${esc(qlab(c.q))}</small></li>`).join("") : `<li class="xq-note">No case against this administration.</li>`;
     return `<div class="xp xp-D">

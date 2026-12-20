@@ -3,7 +3,7 @@
 // Presentation only: it reads people, committees, caucuses, memories and trust through the production functions (peopleResults, who, FNAME, relLbl,
 // portrait) and never calls rnd(), creates people, assigns portraits or writes G. The production controls (tabs, search, party, relationship, sort,
 // Clear filters, openPro/closeDw, dossier buttons) stay and keep working: the original card grid is only hidden, never removed, so peopleRefresh() still runs.
-// Portraits use the shared image or initials.
+// Portraits use the shared painted image.
 (() => {
   const params = new URLSearchParams(location.search);
   if (!/^(1|on|desk)$/i.test(params.get("ch80") || "")) return;
@@ -36,7 +36,7 @@
   const seatsOf = (m, ch) => (G.cm[ch] || []).filter(c => (c.mem || []).includes(m.id)).map(c => c.nm);
   function face(m, sz) {
     const painted = typeof pfOn === "function" ? pfOn() && typeof pfPick === "function" && !!pfPick(m) : true;
-    return `<span class="r80-face" data-r80-face="${painted ? "painted" : "monogram"}">${portrait(m, sz)}</span>`;
+    return `<span class="r80-face" data-r80-face="${painted ? "painted" : "unavailable"}">${portrait(m, sz)}</span>`;
   }
   // Relationship: written by what actually happened, never by a flat number alone.
   function relCell(m) {

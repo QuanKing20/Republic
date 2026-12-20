@@ -35,10 +35,6 @@ function apply(){
   if(!s||!el||el.closest("script,style,svg,textarea,input,select,option,[contenteditable],template,[aria-hidden=true],.sr,.sr-only,.visually-hidden"))continue;
   if((view.dataset.screen==="People"||view.dataset.screen==="Executive"||view.dataset.screen==="Justice")&&exact.has(s))rewrite.push([n,n.nodeValue.replace(s,exact.get(s))]);
   if(view.dataset.screen==="People"){
-   const visible=s.match(/^(\d+) of (\d+) show initials$/);
-   const chamber=s.match(/^· reserved faces; chamber: (\d+) painted \/ (\d+) initials$/);
-   if(visible)rewrite.push([n,n.nodeValue.replace(s,`${visible[1]} of ${visible[2]} members use initials`)]);
-   if(chamber)rewrite.push([n,n.nodeValue.replace(s,`· Chamber: ${chamber[1]} portraits, ${chamber[2]} initials`)]);
   }
   if(s.length<2)continue;
   const cs=getComputedStyle(el),f=parseFloat(cs.fontSize);

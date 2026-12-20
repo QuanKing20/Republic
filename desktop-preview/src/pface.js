@@ -9,7 +9,7 @@
 // first library (about 34, 52, 69) and 5 for the curated library (about 28, 42, 57, 72, 85); files are <id> plus a letter a-e for the stage. Both formats work side by side.
 let PFL=typeof PLIB!="undefined"?PLIB:[];
 const PFHC=[0,1,1,1,2,2,3,3,4,4];            // game hair colour (0-9) -> library group: 0 black, 1 brown, 2 red, 3 blond, 4 grey or white
-const pfOn=()=>PFL.length>0&&!(typeof ST!="undefined"&&ST&&ST.pf===0);
+const pfOn=()=>PFL.length>0;
 const pfBandOf=(age,n)=>n==5?(age<35?0:age<50?1:age<65?2:age<79?3:4):(age<44?0:age<62?1:2);
 const pfHash=(a,b)=>{let h=2166136261;const s=a+"|"+b;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0)/4294967296};
 const pfIdx=()=>{if(pfIdx.src!==PFL){pfIdx.src=PFL;pfIdx.m=new Map(PFL.map(e=>[e.i,e]));if(typeof pfPick==="function"&&pfPick.memo)pfPick.memo.clear()}return pfIdx.m};
@@ -26,28 +26,39 @@ function pfRank(a,id,taken){const L=PFL.filter(e=>pfCompatible(a,e)).map(e=>({e,
  if(taken&&L.length){const best=pfCost(a,L[0].e),free=L.filter(x=>!taken.has(x.e.i)&&pfCost(a,x.e)<=best+6);if(free.length)return free.map(x=>x.e)}return L.map(x=>x.e)}
 // A few near-equal matches per person: the winner is chosen by the person's id, so two people with the same look rarely share a face.
 function pfBest(a,id,taken){const R=pfRank(a,id,taken);if(!R.length)return null;const top=pfCost(a,R[0]);let n=1;while(n<R.length&&n<6&&pfCost(a,R[n])<=top+2.5)n++;return R[Math.floor(pfHash(id,"pick")*n)]}
+// Always choose a painting from a nonempty catalog. Prefer compatible faces,
+// then minimize repeats in the relevant chamber/field and across the career.
+function pfCoverage(a,id,library=PFL,counts=new Map(),near=new Set()){
+ const compatible=library.filter(e=>pfCompatible(a,e));
+ const same=library.filter(e=>e.g===a.g);
+ const choices=compatible.length?compatible:same.length?same:library;
+ const ranked=choices.map(e=>({e,local:near.has(e.i)?1:0,n:counts.get(e.i)||0,c:pfCost(a,e)+pfHash(id,e.i)}));
+ ranked.sort((x,y)=>x.local-y.local||x.n-y.n||x.c-y.c||x.e.i.localeCompare(y.e.i));
+ return ranked[0]?.e||null
+}
 function pfPick(m){if(!PFL.length)return null;const a=lookOf(m),ix=pfIdx();
  if(m.P&&a.pid&&ix.has(a.pid))return ix.get(a.pid);
  const as=typeof G!="undefined"&&G&&G.pf&&G.pf[m.id];if(as&&ix.has(as))return ix.get(as);
- const k=(m.id||0)+"|"+a.g+a.sk+a.hairC+a.facial+a.glasses;let e=pfPick.memo.get(k);if(e===undefined){e=pfBest(a,m.id||0,null);if(pfPick.memo.size>3000)pfPick.memo.clear();pfPick.memo.set(k,e)}return e}
+ const k=(m.id||0)+"|"+a.g+a.sk+a.hairC+a.facial+a.glasses;let e=pfPick.memo.get(k);if(e===undefined){e=pfBest(a,m.id||0,null)||pfCoverage(a,m.id||m.nm);if(pfPick.memo.size>3000)pfPick.memo.clear();pfPick.memo.set(k,e)}return e}
 pfPick.memo=new Map();
 function pfBand(age,e){const w=pfBandOf(age,e.n||3);let best=e.b[0],d=9;for(const b of e.b){const x=Math.abs(b-w);if(x<d){d=x;best=b}}return best}
 function pfFile(m){const e=pfPick(m);if(!e)return null;return e.i+"abcde"[pfBand(ageFor(m),e)]}
-// New markup stores presentation only. Accept old [appearance, options] snapshots.
-function pfFallbackAttr({sz,cls,nm}){
- return ' data-pf-fallback="'+esc(encodeURIComponent(JSON.stringify({sz,cls,nm})))+'" onerror="pfRecover(this)"'
-}
+// Retry the nearest other age stage of the same painted identity only.
 function pfRecover(img){
  if(!img||!img.parentNode)return;
- const data=img.getAttribute("data-pf-fallback");
- img.removeAttribute("onerror");img.removeAttribute("data-pf-fallback");
- let o;
- try{const v=JSON.parse(decodeURIComponent(data));o=Array.isArray(v)?v[1]:v}catch(_){}
- const sz=img.getAttribute("width")||64;
- img.outerHTML=portraitSeal({sz,nm:typeof o?.nm==="string"?o.nm:"",cls:((typeof o?.cls==="string"?o.cls:"")+" pf-fallback").trim()})
+ const file=img.getAttribute("src")||"",match=/^assets\/portraits\/([A-Za-z][A-Za-z0-9_-]+)([a-e])\.webp$/.exec(file);
+ const e=match&&pfIdx().get(match[1]),tried=new Set((img.dataset.pfTried||"").split(","));
+ if(e){
+  tried.add(match[2]);img.dataset.pfTried=[...tried].join(",");
+  const order=e.b.map(b=>"abcde"[b]).sort((a,b)=>Math.abs(a.charCodeAt(0)-match[2].charCodeAt(0))-Math.abs(b.charCodeAt(0)-match[2].charCodeAt(0)));
+  const next=order.find(b=>!tried.has(b));
+  if(next){img.src="assets/portraits/"+e.i+next+".webp";return}
+ }
+ img.removeAttribute("onerror");
+ img.outerHTML=portraitUnavailable({sz:img.getAttribute("width"),nm:img.alt,cls:"pf-fallback"})
 }
 function pfImg(m,sz,cls){if(!pfOn()||!m)return null;const f=pfFile(m);if(!f)return null;const mir=!(m.P||(typeof G!="undefined"&&G&&G.pf&&G.pf[m.id]))&&pfHash(m.id||0,"mirror")>.5;
- return`<img class="pt pf ${cls||""}${mir?" pfm":""}" src="assets/portraits/${f}.webp" width="${sz}" height="${Math.round(sz*1.2)}" alt="${esc(m.nm?"Portrait of "+m.nm:"Portrait")}" loading="${/(^|\s)priority(\s|$)/.test(cls||"")?"eager":"lazy"}" decoding="async" draggable="false"${pfFallbackAttr({sz,cls,nm:m.nm})}>`}
+ return`<img class="pt pf ${esc(cls||"")}${mir?" pfm":""}" src="assets/portraits/${f}.webp" width="${sz}" height="${Math.round(sz*1.2)}" alt="${esc(m.nm?"Portrait of "+m.nm:"Portrait")}" loading="${/(^|\s)priority(\s|$)/.test(cls||"")?"eager":"lazy"}" decoding="async" draggable="false" onerror="pfRecover(this)">`}
 // People who are seen by everyone (leaders, governors, the President, justices, department heads) get distinct faces. Assignments are recorded once in G.pf, so a
 // face never changes later. Called at the start of each quarter; uses no random numbers.
 function pfProminent(){const ids=[];const add=x=>{if(x!=null&&typeof x!="object")ids.push(x);else if(x&&x.id!=null)ids.push(x.id)};
@@ -60,4 +71,4 @@ function pfAssign(){if(!PFL.length||typeof G=="undefined"||!G||!G.me)return;G.pf
 // The identities that suit a look, for the character creator: what you see is what you will have for the whole career.
 function pfChoices(a,n){const R=PFL.filter(e=>pfCompatible(a,e)).map(e=>({e,c:pfCost(a,e)}));R.sort((x,y)=>x.c-y.c||(x.e.i<y.e.i?-1:1));return R.slice(0,n||8).map(x=>x.e)}
 // One identity's image at an age band, for the creator's grid.
-function pfThumb(e,age,sz){const f=e.i+"abcde"[pfBand(age,e)];return`<img class="pt pf" src="assets/portraits/${f}.webp" width="${sz}" height="${Math.round(sz*1.25)}" alt="Portrait option" loading="lazy" decoding="async" draggable="false"${pfFallbackAttr({sz})}>`}
+function pfThumb(e,age,sz){const f=e.i+"abcde"[pfBand(age,e)];return`<img class="pt pf" src="assets/portraits/${f}.webp" width="${sz}" height="${Math.round(sz*1.25)}" alt="Portrait option" loading="lazy" decoding="async" draggable="false" onerror="pfRecover(this)">`}

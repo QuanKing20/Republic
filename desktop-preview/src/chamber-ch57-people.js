@@ -5,8 +5,8 @@
 // Existing saves without G.catV===2 stay on catalog v1 (old pool/picks frozen); recorded G.pf / player app.pid always win.
 // No network, no localStorage, no Math.random/rnd, no image creation; the layout code only changes presentation.
 // Painted portraits: one stable plan per chamber over the unfiltered roster reserves each painted face once.
-// Layout, filter, sort and selection never change who owns a painted face; non-owners show dignified initials,
-// and the selected dossier honors the same initials fallback. Saved faces (G.pf / player app.pid) are never modified.
+// Layout, filter, sort and selection never change who owns a painted face; repeated paintings remain visible,
+// and the selected dossier honors the same painting. Saved faces (G.pf / player app.pid) are never modified.
 (() => {
   const V = ["off", "A", "B", "C"];
   const html = document.documentElement;
@@ -67,12 +67,7 @@
   const partyWord = m => partyOf(m) === "D" ? "Democrat" : partyOf(m) === "R" ? "Republican" : "Independent";
   const partyChip = m => `<span class="ch57-party p${partyOf(m)}" data-party="${partyOf(m)}">${partyWord(m)}</span>`;
   const el = (tag, cls) => { const n = document.createElement(tag); if (cls) n.className = cls; return n; };
-  function initialsOf(nm) {
-    const w = String(nm || "").trim().split(/\s+/).filter(Boolean);
-    if (!w.length) return "?";
-    if (w.length === 1) return w[0].slice(0, 2).toUpperCase();
-    return (w[0][0] + w[w.length - 1][0]).toUpperCase();
-  }
+
   function roleOf(m, ch) {
     const ld = (G.ld && G.ld[ch]) || {}, cats = (G.cm && G.cm[ch]) || [];
     if (m.id === ld.lead) return (typeof LEADN !== "undefined" && LEADN[ch]) || "Leader";
@@ -130,15 +125,10 @@
   }
   function chamberPlan(r, ch) { return planFor(r && r.chamber ? r.chamber : [], ch); }
   function faceHtml(m, sz, plan, priority) {
-    const fb = plan && plan.fallback && plan.fallback.get(m.id);
-    if (fb) {
-      const fs = Math.max(11, Math.round(sz * 0.36));
-      return `<span class="ch57-mono" data-ch57-face="initials" data-ch57-person="${m.id}" data-ch57-owner="${fb.id}" aria-hidden="true" title="Initials shown here: the unique painted face for this member is reserved for ${safe(fb.nm)} in this chamber" style="width:${sz}px;height:${Math.round(sz * 1.2)}px;font-size:${fs}px">${safe(initialsOf(m.nm))}</span>`;
-    }
     const painted = typeof pfOn === "function" && pfOn() && typeof pfPick === "function" && !!pfPick(m);
     const idn = painted ? safe(pfPick(m).i) : "";
     const inner = typeof portrait === "function" ? portrait(m, sz, priority ? "priority" : "") : "";
-    return `<span class="ch57-facebox" data-ch57-face="${painted ? "painted" : "monogram"}" data-ch57-person="${m.id}" data-ch57-idn="${idn}">${inner}</span>`;
+    return `<span class="ch57-facebox" data-ch57-face="${painted ? "painted" : "unavailable"}" data-ch57-person="${m.id}" data-ch57-idn="${idn}">${inner}</span>`;
   }
   function sortMatches(matches, ch) {
     const ld = (G.ld && G.ld[ch]) || {}, cats = (G.cm && G.cm[ch]) || [];
@@ -189,24 +179,10 @@
       pi.dataset.ch57Person = personId;
       const m = typeof who === "function" ? who(personId) : null;
       const e = m && typeof pfOn === "function" && pfOn() && typeof pfPick === "function" ? pfPick(m) : null;
-      const fb = plan && plan.fallback ? plan.fallback.get(personId) : null;
-      pi.dataset.ch57Face = fb ? "initials" : "dossier";
+      pi.dataset.ch57Face = e ? "painted" : "unavailable";
       pi.dataset.ch57Idn = e ? e.i : "";
-      pi.dataset.ch57Owner = fb ? String(fb.id) : "";
       const box = pi.querySelector(".profile-portrait");
-      if (box) {
-        box.classList.toggle("ch57-has-initials", !!fb);
-        let mono = box.querySelector(".ch57-dossier-mono");
-        if (fb) {
-          if (!mono) { mono = document.createElement("span"); mono.className = "ch57-dossier-mono"; box.append(mono); }
-          mono.dataset.ch57Face = "initials";
-          mono.dataset.ch57Person = String(personId);
-          mono.dataset.ch57Owner = String(fb.id);
-          mono.setAttribute("aria-hidden", "true");
-          mono.title = "Initials shown because the unique painted portrait for this member is reserved for " + fb.nm + " in this chamber.";
-          mono.textContent = initialsOf(m ? m.nm : "");
-        } else if (mono) mono.remove();
-      }
+      if(box){box.classList.remove("ch57-has-initials");box.querySelector(".ch57-dossier-mono")?.remove()}
     } catch (e) {}
   }
   function extProfileDrawer() {
@@ -358,12 +334,9 @@
     }
     return h;
   }
-  const planTitle = "Each painted portrait is reserved for one colleague per chamber. The same plan holds in every layout, filter, sort and selection; saved faces are unchanged.";
+  const planTitle = "Painted faces are stable across layouts. Repeated paintings are tracked when the library runs out.";
   function noteHtml(list, r, plan) {
-    const fbHere = list.filter(m => plan.fallback.has(m.id)).length;
-    const fbAll = plan.fallback.size, painted = plan.painted;
-    if (!fbHere) return `<span class="ch57-ok">All ${list.length} painted</span> · chamber: ${painted} painted / ${fbAll} initials`;
-    return `<span>${fbHere} of ${list.length} show initials</span> · reserved faces; chamber: ${painted} painted / ${fbAll} initials`;
+    return `<span class="ch57-ok">${list.length} colleagues</span> · ${plan.painted} distinct paintings`;
   }
   function cardsHtml(list, r, ch, plan, selectedId) {
     return list.map((m, i) => {
@@ -394,7 +367,7 @@
     if (!meta) { meta = document.createElement("span"); meta.className = "ch57-hero-meta"; cap.append(meta); }
     const title = variant === "A" ? "Leadership desk" : "Political directory";
     const cat = catalogVersion === 2 ? ` · v2 +${CAT57 ? CAT57.added.length : 0}` : "";
-    const txt = `${title} · ${(typeof CHN !== "undefined" && CHN[ch]) || ch} · ${r.chamber.length} colleagues · ${plan.painted} painted / ${plan.fallback.size} initials${cat}`;
+    const txt = `${title} · ${(typeof CHN !== "undefined" && CHN[ch]) || ch} · ${r.chamber.length} colleagues · ${plan.painted} distinct paintings${cat}`;
     if (meta.textContent !== txt) meta.textContent = txt;
   }
   function syncCatalogBar() {
@@ -451,7 +424,7 @@
       syncInlineDossier(slot, r, ch, selId, plan);
     }
   }
-  // Former & candidates is a preserved baseline subview; apply only the same portrait-collision fallback there (no layout change).
+  // Former & candidates is a preserved baseline subview; apply only the same portrait-coverage metadata there (no layout change).
   function applyFormerFallback(main) {
     const cards = [...main.querySelectorAll(".former-grid .person-card[data-person]")];
     if (!cards.length) return;
@@ -461,16 +434,10 @@
     const plan = planFor(list, ch);
     for (const c of cards) {
       const id = Number(c.dataset.person), art = c.querySelector(".person-art"); if (!art) continue;
-      const owner = plan.fallback.get(id);
-      if (owner) {
-        if (art.dataset.ch57Face !== "initials") {
-          art.dataset.ch57Face = "initials"; art.dataset.ch57Person = id; art.dataset.ch57Owner = owner.id;
-          art.innerHTML = `<span class="ch57-mono ch57-mono-sm" data-ch57-face="initials" data-ch57-person="${id}" data-ch57-owner="${owner.id}" aria-hidden="true" title="Initials shown here: the unique painted face for this member is reserved for ${safe(owner.nm)} in this list">${safe(initialsOf((who(id) || {}).nm))}</span>`;
-        }
-      } else if (!art.dataset.ch57Face) {
-        const e = typeof pfOn === "function" && pfOn() && typeof pfPick === "function" ? pfPick(who(id)) : null;
-        art.dataset.ch57Face = e ? "painted" : "monogram"; art.dataset.ch57Person = id; if (e) art.dataset.ch57Idn = e.i;
-      }
+      const e = pfPick(who(id));
+      art.dataset.ch57Face = e?"painted":"unavailable";
+      art.dataset.ch57Person=id;
+      if(e)art.dataset.ch57Idn=e.i;
     }
   }
   function decorate() {
@@ -506,7 +473,7 @@
     return { screen: "People", variant: v, chamber: ch, shown: list.length, matches: r.matches.length, chamberCount: r.chamber.length, cluster: { ...cluster }, selected: selId, catalog: cat,
       plan: { paintedOwners: plan.painted, chamberCount: plan.list, fallback: [...plan.fallback.entries()].map(([id, own]) => ({ personId: id, person: (who(id) || {}).nm, ownerId: own.id, owner: own.nm })), pairs: plan.pairs },
       view: { fallbackPersons: list.filter(m => plan.fallback.has(m.id)).map(m => m.id), fallbackInView: list.filter(m => plan.fallback.has(m.id)).length, paintedInView: list.filter(m => !plan.fallback.has(m.id)).length },
-      selectedDossier: selId == null ? null : { personId: selId, face: selFb ? "initials" : "painted", ownerId: selFb ? selFb.id : null } };
+      selectedDossier: selId == null ? null : { personId: selId, face: "painted", ownerId: selFb ? selFb.id : null } };
   }
   function set(v) {
     if (!V.includes(v)) v = "off";
