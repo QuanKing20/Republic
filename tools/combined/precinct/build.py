@@ -16,10 +16,15 @@ if code.count(old.encode())!=1 or any(digest((root/k).read_bytes())!=v for k,v i
 subprocess.run(['git','apply','--whitespace=error',str(Path(__file__).resolve().with_name('precinct.patch'))],cwd=root,check=True)
 portraits=Path(__file__).resolve().parents[1]/'portrait-integrity'
 subprocess.run(['git','apply','--whitespace=error',str(portraits/'portraits.patch')],cwd=root,check=True)
-subprocess.run([sys.executable,str(portraits/'audit.py'),str(root)],check=True)
-for k in ['src/career.js', 'src/ch80.css', 'src/ch80.js', 'src/chamber-ch57-people.js', 'src/elections.css', 'src/look.js', 'src/menu.js', 'src/paint.js', 'src/pface.js', 'src/pid75.css', 'src/pid75.js', 'src/raceview.js']:
+coverage=portraits.parent/'portrait-coverage'
+subprocess.run(['git','apply','--whitespace=error',str(coverage/'coverage.patch')],cwd=root,check=True)
+# Existing, exact #467 Git objects only. No archive or network operation.
+import runpy
+runpy.run_path(str(coverage/'import_art.py'))['append'](root,Path(sys.argv[2]).resolve(),items)
+for k in ['src/exdesk.js', 'src/ch79-editorial.js', 'src/career.js', 'src/ch80.css', 'src/ch80.js', 'src/chamber-ch57-people.js', 'src/elections.css', 'src/look.js', 'src/menu.js', 'src/paint.js', 'src/pface.js', 'src/pid75.css', 'src/pid75.js', 'src/raceview.js']:
     items[k]=digest((root/k).read_bytes())
 raw=(json.dumps(items,indent=2,ensure_ascii=False)+'\n').encode()
 inv.write_bytes(raw)
 launch.write_bytes(code.replace(old.encode(),digest(raw).encode()))
+subprocess.run([sys.executable,str(coverage/'audit.py'),str(root)],check=True)
 print(digest(raw))
