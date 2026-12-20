@@ -117,4 +117,5 @@ function campInit(){G.pool=G.pool||{};G.hq=G.hq||{mgr:0,pol:0,fld:0,com:0};G.cid
 
 // ---- independents keep their own identity (aff "I", their own label); only their legislative caucus follows a party
 function caucus(w,C){const sup=Math.abs(w.ideo)<.15?(G.n.pp||"D"):w.ideo<0?"D":"R";w.aff="I";w.ind=1;w.cau=sup;w.p=sup;if(!w.pl)w.pl=C&&C.indN||"Independent";chron(w,`Won as an independent and caucuses with the ${PN(sup)}s`);
- for(const m of CHALL.flatMap(members))if(!m.P&&m!==w&&m.p==sup)remember(w,"help",1.2,"their caucus welcomed them",0);IX=null}
+ // Joining a caucus is not a personal interaction with the player.
+ IX=null}
