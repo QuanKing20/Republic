@@ -10,7 +10,7 @@ const prjG=s=>OOG[s.d.pk],prjUp=t=>t[0].toUpperCase()+t.slice(1);
 // Keep the selected project stable from preview to commitment; district needs and platform issues are offered first.
 function prjChoices(){const me=G.me,dk=DK.find(k=>k.k==(me.dst&&me.dst.ar))||DK[1];return [...new Set([...dk.pri,...(G.plat||[]),...Object.keys(PJN)])].filter(k=>Object.hasOwn(PJN,k))}
 const prjOption=(k,i)=>i===0?"proj":"proj_"+k;
-const prjEffort=l=>l?Math.max(0,l.sk*Math.max(0,1-.16*l.fat)):0;
+const prjEffort=l=>l&&!(l.rest>0)?Math.max(0,l.sk*Math.max(0,1-.16*l.fat)):0;
 STY.prj={gap:0,once:0,title:s=>s.d.tt||"A project of your own",scan:()=>[],
  mk(pk=prjChoices()[0]){if(!Object.hasOwn(PJN,pk))return null;const me=G.me,inc=grInc(),dn=me.dst?me.dst.nm:"your district",
   d={pk,sh:PJN[pk][1],nm:PJN[pk][0],q:0,inc:inc?inc.id:null,gap:Math.round(3+rnd()*4),opp:pick(["A neighborhood association","A group of landlords","The county commissioner’s office","A coalition of homeowners"]),done:0,dn};
