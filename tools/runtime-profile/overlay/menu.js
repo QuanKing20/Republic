@@ -229,7 +229,24 @@ function wzH(){return`<div class="wz"><aside class="steps"><div class="brand" st
 function slotMeta(k){if(typeof SB!=="undefined"&&SB.enabled)return SB.metas[String(k)]||null;const raw=localStorage.getItem("rps"+k);if(raw==null)return null;let m=null;try{m=JSON.parse(localStorage.getItem("rpm"+k)||"null")}catch(e){}
  if(!m){const t=unpackText(raw);if(t==null)return{bad:1};m=saveMetaFrom(t,null);if(m.bad)return m}return m}
 function saveMetaFrom(raw,m){if(!m){try{const g=JSON.parse(raw).G,me=g.me||g.leg.find(x=>x.P),q=g.n.q;m={nm:me.nm,off:OFFN(g),home:g.home,when:"Q"+(q%4+1)+" "+(2027+Math.floor(q/4)),p:me.p,app:me.app||null,age:me.age0!=null?me.age0+Math.floor(q/4):null,ap:null}}catch(e){return{bad:1}}}return m}
-function metaOf(){const m=G.me;return{nm:m.nm,off:OFF(),home:G.home,when:dt(),p:m.p,app:m.app||null,age:ageFor(m),ap:appr(),ts:Date.now()}}
+function metaOf(){
+ const m=G.me,meta={nm:m.nm,off:OFF(),home:G.home,when:dt(),p:m.p,app:m.app||null,age:ageFor(m),ap:appr(),ts:Date.now()};
+ if(typeof SB!=="undefined"&&SB.enabled){
+  // Reserve order before the worker runs. Only committed metadata is
+  // visible to Continue. Keep the real timestamp for the archive label.
+  let previous=SB.lastOrder||0;
+  for(const slot of Object.values(SB.metas)){
+   if(slot&&!slot.bad)previous=Math.max(previous,desktopSaveOrder(slot));
+  }
+  SB.lastOrder=Math.max(meta.ts,previous+1);
+  if(SB.lastOrder>meta.ts)meta.continueOrder=SB.lastOrder;
+ }
+ return meta;
+}
+function desktopSaveOrder(meta){
+ const ts=Number.isSafeInteger(meta.ts)?meta.ts:0;
+ return Number.isSafeInteger(meta.continueOrder)&&meta.continueOrder>ts?meta.continueOrder:ts;
+}
 function metaPort(m,sz){const pi=m.app&&pfImg({id:0,P:1,app:m.app,agx:m.age||45,p:m.p,nm:m.nm},sz,"");if(pi)return pi;return lkSvg(m.app||lkRand(3,2),{age:m.age||45,sz,p:m.p,nm:m.nm})}
 function slotC(k,btn){const m=slotMeta(k),lab=k=="A"?"Autosave":"Slot "+k;if(!m)return`<div class="slotc empty"><div class="t"><b>${lab}</b><small class="m">Empty</small></div>${G?btn:""}</div>`;if(m.bad){const own=!(typeof SB!=="undefined"&&SB.enabled);return`<div class="slotc"><div class="t"><b>${lab}</b><small class="m">This save could not be read.${own&&G?" Saving here replaces it.":""}</small></div>${own&&G?btn:""}</div>`}
  return`<div class="slotc">${metaPort(m,46)}<div class="t"><b>${esc(m.nm)}</b><small class="m">${esc(m.off||"")} · ${sn(m.home)} · ${esc(m.when||"")}${m.ap!=null?" · "+m.ap+"% approval":""}</small><small class="m" style="display:block">${lab}${m.ts?" · saved "+new Date(m.ts).toLocaleDateString():""}</small></div>${btn}</div>`}
@@ -237,7 +254,17 @@ const mnGo=v=>{MN.importError="";MN.on=1;MN.v=v;render()};
 function mnClose(){MN.saveError="";if(G){MN.on=0}else MN.v="main";render()}
 function mnLoad(k,ok){if(G&&ok!==1){MN.v="ask";MN.ask="load";MN.arg=k;render();return}if(typeof SB!=="undefined"&&SB.enabled)return saveBrowserLoad(k);const raw=slotRaw(k);if(raw==null){msg="That slot is empty.";render();return}const t=unpackText(raw);if(t==null){msg="That save could not be read; your current game is untouched.";render();return}if(loadText(t)){MN.on=0;tab="Office";PRO=null;msg="Loaded "+(k=="A"?"autosave":"slot "+k)+"."}render()}
 function mnExit(){if(typeof SB!=="undefined"&&SB.enabled)return saveBrowserExit();if(G){if(!sv("A",1)){msg="Save failed. Your career remains open.";render();return false}G=null}MN.on=1;MN.v="bye";render();return true}
-function bestSlot(){let b=null;for(const k of["A","1","2","3"]){const m=slotMeta(k);if(m&&!m.bad&&(!b||(m.ts||0)>(b[1].ts||0)))b=[k,m]}return b}
+function bestSlot(){
+ const desktop=typeof SB!=="undefined"&&SB.enabled;
+ let best=null,latest=0;
+ for(const k of ["A","1","2","3"]){
+  const m=slotMeta(k);
+  if(!m||m.bad)continue;
+  const order=desktop?desktopSaveOrder(m):(m.ts||0);
+  if(!best||order>latest){best=[k,m];latest=order}
+ }
+ return best;
+}
 const mbtn=(ico,t,sub,on,cls)=>`<button class="${cls||"s"} menu-action" onclick="${on}"><span class="menu-action-icon">${ic(ico,22)}</span><span class="menu-action-copy">${t}${sub?`<small>${sub}</small>`:""}</span><span class="menu-chevron" aria-hidden="true">›</span></button>`;
 function mainH(){const b=bestSlot();
  return`<div class="mn mn-title" role="main">${scenePaintH("legislative-office","sky menu-paint")}<div class="title-frame" aria-hidden="true"></div><div class="box"><div class="title-identity"><div class="title-kicker">The American political experience</div><svg class="seal" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="#c9a24e" stroke-width="1.600"/><circle cx="20" cy="20" r="14" fill="#151d28" stroke="#c9a24e" stroke-width=".8"/><path d="M20 9l2.700 6.500 7 .6-5.300 4.600 1.600 6.900L20 24l-6 3.600 1.600-6.900-5.300-4.600 7-.6z" fill="#c9a24e"/></svg><h1>Republic</h1><div class="title-rule" aria-hidden="true"><i></i><span>✦</span><i></i></div><div class="tag-l">Power is earned. Every choice leaves a record.</div><p class="m title-description">Begin as a citizen, build a coalition, serve in the legislature and shape the nation. Your promises, alliances and decisions become part of its history.</p><div class="title-chapters" role="group" aria-label="Political career possibilities"><span>Citizen</span><i></i><span>Legislator</span><i></i><span>National leader</span></div></div>
