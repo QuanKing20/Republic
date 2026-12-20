@@ -31,7 +31,8 @@ const FAVAGE=24;
 const favDebt=(c,sp)=>(G.fav||[]).find(f=>f.c==c.id&&f.d==sp.id&&f.called==null)||null;
 function favPrune(){if(!G.fav)return;for(const f of G.fav)if(f.called!=null&&!G.bills.some(b=>b.id==f.bill)){delete f.called;delete f.bill} // a bill that died never called the vote: the debt is still collectible
  G.fav=G.fav.filter(f=>G.n.q-(f.q||0)<FAVAGE&&f.c!=null&&f.d!=null&&who(f.c)&&who(f.d))}
-function favOwed(b,sp,c){G.fav.push({c:c.id,d:sp.id,q:G.n.q,bill:b.id});G.favMade=(G.favMade||0)+1;if(G.fav.length>60)G.fav.shift();
+// The sponsor receives the commitment and owes the supporting colleague the return favor.
+function favOwed(b,sp,c){G.fav.push({c:sp.id,d:c.id,q:G.n.q,bill:b.id});G.favMade=(G.favMade||0)+1;if(G.fav.length>60)G.fav.shift();
  buzz("deal",`${nm2(sp)} won ${nm2(c)}’s vote for “${b.t}” and now owes a favor in return.`,[sp.id,c.id])}
 function favPaid(f,b,sp,c){const i=G.fav.indexOf(f);if(i>=0)G.fav.splice(i,1);c.fv=(c.fv||0)+1;G.favPaid=(G.favPaid||0)+1;mdMark(sp,c,.35,"kept their word on a favor");mdMark(c,sp,.15,"was treated fairly");
  buzz("favor",`${nm2(c)} repays ${nm2(sp)} and backs “${b.t}”.`,[c.id,sp.id])}
