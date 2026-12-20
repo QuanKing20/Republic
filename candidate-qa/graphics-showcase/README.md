@@ -5,6 +5,8 @@ It changes presentation in Office, Executive, People, Courts, Economy and Energy
 
 `graphics-provenance.json` pins this candidate's full runtime inventory, launcher and changed source paths. Historical provenance files remain historical evidence, not replacement pins for this branch.
 
+The new `graphics=off` option is carried through the launcher's existing presentation-only query allowlist alongside `look` and `leg`. Its storage, worker, arithmetic, host and path rules are unchanged. The browser review checks the effective mode before loading a fixture or taking any screenshots.
+
 To rederive this candidate after an authorized graphics change, use `node candidate-qa/graphics-showcase/build-graphics.cjs /path/to/exact-baseline/desktop-preview desktop-preview candidate-qa/graphics-showcase/graphics-provenance.json`. The script requires the exact batch-four baseline inventory, rejects edits outside the five new graphics files and index, and preserves all original runtime files/assets before deriving the candidate inventory and launcher pins.
 
 ## Actual browser evidence

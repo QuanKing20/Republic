@@ -61,7 +61,7 @@ if(desktop)assert.equal(power,"off","Desktop uses original arithmetic");
     if(nat!==null&&/^[012]$/.test(nat))target.searchParams.set("nat",nat);
     // Design choices are safe presentation options; never carry storage, worker
     // or arithmetic flags from a stale bookmark.
-    for(const [key,allowed] of Object.entries({look:["dusk","ink","studio","original"],leg:["original","M1","M2","A","B"]})){
+    for(const [key,allowed] of Object.entries({look:["dusk","ink","studio","original"],leg:["original","M1","M2","A","B"],graphics:["off"]})){
      const value=params.get(key);if(allowed.includes(value))target.searchParams.set(key,value);
     }
     if(p==="/"||params.toString()!==target.searchParams.toString()){

@@ -47,6 +47,7 @@ function differentKeys(a, b) {
     if (mode === "before") target.searchParams.set("graphics", "off");
     await p.goto(target.href);
     await p.waitForFunction(() => typeof newGame === "function" && (typeof SB === "undefined" || !SB.enabled || (SB.ready && !SB.pending && !SB.busy)));
+    assert.equal(await p.evaluate(()=>document.documentElement.dataset.graphicsSprint||"off"),mode==="before"?"off":"1","Launcher must retain the requested comparison mode before any capture");
     if (saved) {
       const loaded = await p.evaluate(raw => { const ok = loadText(raw); MN.on = 0; tab = "Office"; render(); return ok; }, saved);
       assert.ok(loaded, "Fixture save must load in both presentation modes");

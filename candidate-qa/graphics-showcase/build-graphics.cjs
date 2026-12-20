@@ -26,6 +26,11 @@ fs.writeFileSync(path.join(root,'tools/runtime-profile/inventory.json'),raw);
 let launch=read(base,'tools/runtime-profile/launch.cjs').toString();
 assert.match(launch,/const INVENTORY_SHA="[a-f0-9]{64}"/);
 launch=launch.replace(/const INVENTORY_SHA="[a-f0-9]{64}"/,'const INVENTORY_SHA="'+inventory+'"');
+// Carry the new visual-comparison option through the existing safe presentation
+// allowlist. Storage, worker, arithmetic, host and path rules remain unchanged.
+const presentationOptions='look:["dusk","ink","studio","original"],leg:["original","M1","M2","A","B"]';
+assert(launch.includes(presentationOptions),'Missing presentation-only query allowlist');
+launch=launch.replace(presentationOptions,presentationOptions+',graphics:["off"]');
 fs.writeFileSync(path.join(root,'tools/runtime-profile/launch.cjs'),launch);
 const changed=[...allowed,'tools/runtime-profile/inventory.json','tools/runtime-profile/launch.cjs'].map(p=>({path:p,before:fs.existsSync(path.join(base,p))?sha(read(base,p)):null,after:sha(read(root,p))}));
 const receipt={parent:'6e871cd8dbd857b7923d8dda1092ea380efa86ee',originalSource:'031ea104e7d4d6891da07daece9812a9ae60c662',scope:'Presentation only: Office, Executive, People, Courts, Economy and Energy',baselineInventory:sha(read(base,'tools/runtime-profile/inventory.json')),inventory,launcher:sha(Buffer.from(launch)),inventoryCount:Object.keys(entries).length,assetCount:Object.keys(entries).filter(n=>n.startsWith('assets/')).length,preservedAssetCount:Object.keys(original).filter(n=>n.startsWith('assets/')).length,changed};
