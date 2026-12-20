@@ -1,0 +1,38 @@
+[
+  {
+    "pr": 450,
+    "sha": "a4fd08bb976beabab3a68396507c44f433b0992e",
+    "base": "477e11d836ce7852ec3f39afde4c72c574fd15f5",
+    "filename": "src/fiscal.js",
+    "patch": "@@ -36,7 +36,10 @@ function fedStep(){if(!G.F)fedInit();const F=G.F,n=G.n,r=fedRev(),o=fedOut(r),ba\n  F.sust=fedSust(F.dpt);\n  const qy=F.yr;qy.rev=(qy.rev||0)*.75+r.tot*.25;qy.out=(qy.out||0)*.75+o.tot*.25}\n // ---- NPC politics of the federal budget (the player's own budget runs through exec.js when they are President)\n-function fedPolitics(){const F=G.F,n=G.n,q=n.q;if(q%4!=0||q==0)return;const E=G.ex;if(E&&E.bud&&E.bud.l==\"F\"&&E.bud.st!=\"done\"&&G.prs&&G.prs.P)return;\n+function fedPolitics(){const F=G.F,n=G.n,q=n.q;if(q%4!=0||q==0)return;const E=G.ex,B=E&&E.bud,fy=2027+Math.floor(q/4);\n+ // A passed budget or an already resolved impasse owns this fiscal year, even after a change of President.\n+ if(E&&((E.bd&&E.bd[\"F\"+fy])||(B&&B.l==\"F\"&&B.fy==fy&&B.st==\"done\")))return;\n+ if(B&&B.l==\"F\"&&B.st!=\"done\"&&G.prs&&G.prs.P)return;\n  const pr=n.pp||\"R\",hm=(G.ld.USH||{}).maj,sm=(G.ld.USS||{}).maj,div=pr!=hm||pr!=sm;\n  if(div&&rnd()<.16+(F.dpt>110?.08:0)+(n.mood<-1?.04:0)){if(rnd()<.45){if(E&&!E.sd){const d=1+Math.floor(rnd()*3);E.sd={q,l:\"F\",end:q+d,npc:1};\n    news(\"Federal government shutdown\",`The ${pr==\"D\"?\"Democratic\":\"Republican\"} President and the ${hm==pr?\"Senate\":\"House\"} majority deadlocked over spending. Nonessential agencies close, federal workers are furloughed and contractors stop work until a deal passes.`)}}",
+    "before": "9582f3b69b7443ec25cd666b0205b3ba1fe99cb49cfd7779a569b617c4aab7f8",
+    "after": "212ccd7297b87832d928d2ff97127c107308542d64922fa6abce0f1e2cb6dfaa"
+  },
+  {
+    "pr": 451,
+    "sha": "dc0b920ef4b8f1b927f64427f499cce53bafc6d2",
+    "base": "477e11d836ce7852ec3f39afde4c72c574fd15f5",
+    "filename": "src/policy.js",
+    "patch": "@@ -19,7 +19,8 @@ INCW=k=>({inc:QS.wInc,sal:QS.wSal,corp:QS.wCorp,prop:QS.wProp})[k]||QS.wInc,addR\n const PROV={},brSh=(s,p)=>p.above&&p.below?Math.max(0,incB(s,p.below)-incB(s,p.above)):p.above?incA(s,p.above):p.below?incB(s,p.below):1;\n // Federal items change FEDERAL rates and grants (s.ftx / s.fg), never the state's own taxes and programs.\n const FTK={inc:\"inc\",sal:\"exc\",corp:\"corp\",prop:\"prop\"},apF=(s,p,sg)=>{const d=(p.d||0)*sg;if(p.t==\"tax\"){const k=FTK[p.k];if(k)s.ftx[k]=cl(s.ftx[k]+d,0,60)}else if(p.t==\"sp\"&&s.fg[p.k]!=null)s.fg[p.k]=cl(s.fg[p.k]+d,.5*s.fg0[p.k],1.7*s.fg0[p.k])};\n-const supersede=(s,it)=>{for(const L of s.laws)for(const j of L.items)if(j!==it&&j.st==\"active\"&&j.end!=null&&j.p.t==it.p.t&&j.p.k==it.p.k){j.st=\"ended\";j.out.superseded=1}};\n+// State and federal taxes write different rate tables; wage-floor changes still share s.mw.\n+const supersede=(s,it)=>{for(const L of s.laws)for(const j of L.items)if(j!==it&&j.st==\"active\"&&j.end!=null&&j.p.t==it.p.t&&j.p.k==it.p.k&&(it.p.t!=\"tax\"||!!j.fed===!!it.fed)){j.st=\"ended\";j.out.superseded=1}};\n const leg=(t,o)=>PROV[t]=Object.assign({sup:\"full\",val:()=>null,lean:p=>Math.sign(p.d)*.5,on:(s,it)=>{const p=it.p;if(it.fed&&(p.t==\"tax\"||p.t==\"sp\"))return apF(s,p,1);if(p.lvl!=null&&it.end==null&&(p.t==\"tax\"||p.t==\"mw\")){supersede(s,it);if(p.t==\"tax\")s.tx[p.k]=p.lvl;else s.mw=p.lvl}else{ap(s,p);if(p.t==\"mw\"&&p.at==null)p.at=+s.mw.toFixed(2)}},off:(s,it)=>it.fed&&(it.p.t==\"tax\"||it.p.t==\"sp\")?apF(s,it.p,-1):ap(s,{...it.p,d:-it.p.d}),desc:Dleg},o);\n leg(\"tax\",{stat:(s,p)=>-p.d/100*y(s)*RF[p.k]});leg(\"mw\",{stat:()=>0});leg(\"reg\",{stat:()=>0});\n leg(\"sp\",{stat:(s,p)=>p.d,lean:p=>p.k==\"inf\"?0:Math.sign(p.d)*.5});",
+    "before": "7322cfb1e3fbe53a9c00876f7548f0006b4b29aad4035ae66e6399e1e8d449f5",
+    "after": "23f0d10b4bad0d7e28db36d894210570b77964dc367aaf5c55ff74b9577b500f"
+  },
+  {
+    "pr": 452,
+    "sha": "7cf9b03a906ebc30301893bb2af074678b6b70b0",
+    "base": "477e11d836ce7852ec3f39afde4c72c574fd15f5",
+    "filename": "src/world.js",
+    "patch": "@@ -31,7 +31,8 @@ const FAVAGE=24;\n const favDebt=(c,sp)=>(G.fav||[]).find(f=>f.c==c.id&&f.d==sp.id&&f.called==null)||null;\n function favPrune(){if(!G.fav)return;for(const f of G.fav)if(f.called!=null&&!G.bills.some(b=>b.id==f.bill)){delete f.called;delete f.bill} // a bill that died never called the vote: the debt is still collectible\n  G.fav=G.fav.filter(f=>G.n.q-(f.q||0)<FAVAGE&&f.c!=null&&f.d!=null&&who(f.c)&&who(f.d))}\n-function favOwed(b,sp,c){G.fav.push({c:c.id,d:sp.id,q:G.n.q,bill:b.id});G.favMade=(G.favMade||0)+1;if(G.fav.length>60)G.fav.shift();\n+// The sponsor receives the commitment and owes the supporting colleague the return favor.\n+function favOwed(b,sp,c){G.fav.push({c:sp.id,d:c.id,q:G.n.q,bill:b.id});G.favMade=(G.favMade||0)+1;if(G.fav.length>60)G.fav.shift();\n  buzz(\"deal\",`${nm2(sp)} won ${nm2(c)}\u2019s vote for \u201c${b.t}\u201d and now owes a favor in return.`,[sp.id,c.id])}\n function favPaid(f,b,sp,c){const i=G.fav.indexOf(f);if(i>=0)G.fav.splice(i,1);c.fv=(c.fv||0)+1;G.favPaid=(G.favPaid||0)+1;mdMark(sp,c,.35,\"kept their word on a favor\");mdMark(c,sp,.15,\"was treated fairly\");\n  buzz(\"favor\",`${nm2(c)} repays ${nm2(sp)} and backs \u201c${b.t}\u201d.`,[c.id,sp.id])}",
+    "before": "04f255b16bdde5e404a73b11c2b9c8b5fcf7cac7446da193e3aa9c282602f98b",
+    "after": "b7c8b8a4bae624f827b7ae2e806a260722a9361428fcf0df13a4c9ee5ffffa6b"
+  },
+  {
+    "pr": 453,
+    "sha": "1a0912f26407fb2cbadab542dfb3b9ad6a3bdb8a",
+    "base": "477e11d836ce7852ec3f39afde4c72c574fd15f5",
+    "filename": "src/office.js",
+    "patch": "@@ -148,7 +148,8 @@ function closeDeal(d,ok,why){if(d.st!=\"open\")return;d.st=ok?\"kept\":\"broken\";d.en\n    const rum=promiseAudience(d,m);rum.forEach(({x,w})=>remember(x,\"slight\",w,`heard that you broke your word to ${m?m.nm:\"a constituency\"}`,d.bill));\n    if(d.grp)G.grp[d.grp].rel=cl(G.grp[d.grp].rel-12,-100,100);digest(`You broke a commitment: ${d.t}.${rum.length?` Word reached ${rum.length} politically connected colleague${rum.length===1?\"\":\"s\"}.`:\" No connected colleague has reacted yet.\"}`)}}\n  else if(m){if(ok){m.kept=(m.kept||0)+1}else{m.wb=(m.wb||0)+1;remember(m,\"betray\",-8,`broke their promise on your ${d.t}`,d.bill);digest(`${m.nm} broke their commitment to vote for your bill.`)}}}\n-function brokeBy(m,b){const d=G.dl.find(x=>x.st==\"open\"&&x.by==\"them\"&&x.mid==m.id&&x.bill==b.id);if(d)closeDeal(d,false);else remember(m,\"betray\",-8,`broke their promise on your ${b.t}`,b.id)}\n+// relUpdate settles the ledger before checking commitments. Do not charge the same breach twice.\n+function brokeBy(m,b){const ds=G.dl.filter(x=>x.by==\"them\"&&x.mid==m.id&&x.bill==b.id),d=ds.find(x=>x.st==\"open\");if(d)closeDeal(d,false);else if(!ds.some(x=>x.st==\"broken\"&&x.end==G.n.q))remember(m,\"betray\",-8,`broke their promise on your ${b.t}`,b.id)}\n function settle(M,b,yes){const me=M.some(m=>m.P);\n  for(const d of G.dl.filter(x=>x.st==\"open\"&&x.bill==b.id)){\n   if(d.by==\"them\"){const m=who(d.mid);if(m&&M.includes(m)&&m.v!==3)closeDeal(d,yes.has(m.id))}",
+    "before": "279744e213fbec04cc58bb30740f81ee29bb9d61041a884665536d20c7a6d418",
+    "after": "b99e2d260d22ae4fffd2c8ddf8ec66f1adc6b84d7cd458ed2454069de573f744"
+  }
+]
