@@ -37,6 +37,8 @@ function cosAsk(bid,mid){const b=bOf(bid),m=who(mid);if(!b||!m||m.P||b.sp.id!=0|
 // joining a colleague's bill: it costs a slot, ties you to the sponsor, and puts your name on the record
 function cosJoin(bid){const b=bOf(bid),sp=b&&b.sp&&b.sp.id?who(b.sp.id):null;if(!b||!sp||sp.P||b.req||!["committee","calendar"].includes(b.st)||pch()!=b.ch)return;
  b.cos=b.cos||[];if(b.cos.includes(0)){msg="You are already a co-sponsor.";return render()}
+ // Joining a colleague’s bill uses the same limit as asking or NPC recruitment.
+ if(b.cos.length>=COSMAX){msg=`This bill already has the maximum ${COSMAX} co-sponsors.`;return render()}
  if(G.cap<1){msg="Your schedule is full this quarter.";return render()}if(sp.rv&&sp.rel<-30){msg=`${sp.nm} will not accept your name on their bill while the rivalry stands.`;return render()}
  G.cap--;b.cos.push(0);const A=wrS(),x=sp.p!=G.me.p;A.cs=(A.cs||[]).concat(bid).slice(-12);
  remember(sp,"ally",x?3:2.2,`you co-sponsored their ${b.t}`,b.id);log(b,b.ch,"cosp",`${G.me.nm} (${G.me.p}) joined as a co-sponsor.`);
