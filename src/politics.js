@@ -63,7 +63,7 @@ function pjBase(s0,q,em){const sig=JSON.stringify(s0),hit=PJB.get(s0);if(hit&&hi
  const n={...NATD(),u:s0.u,h:s0.h,aw:s0.w},em0=EL.m;if(em)EL.m=em;
  try{for(let i=0;i<8;i++){sched(A,i);stepS(A,n)}}finally{EL.m=em0}
  PJB.set(s0,{q,em,sig,json:JSON.stringify(A)});return A}
-function proj(s0,P,dl,title,fed,em){const A=pjBase(s0,G.n.q,em),B=JSON.parse(JSON.stringify(s0)),nB={...NATD(),u:s0.u,h:s0.h,aw:s0.w},Tq=i=>P.reduce((a,p)=>{if(p.t!="tariff")return a;const st=p.dl??dl??0,en=p.len!=null?st+p.len:p.until!=null?p.until:null;return a+(i>=st&&(en==null||i<en)?p.d:0)},0),T=P.some(p=>p.t=="tariff"),Iq=i=>P.reduce((a,p)=>{if(p.t!="immig")return a;const st=p.dl??dl??0;return a+(i>=st?p.d:0)},0),TI=P.some(p=>p.t=="immig");
+function proj(s0,P,dl,title,fed,em){const A=pjBase(s0,G.n.q,em),B=JSON.parse(JSON.stringify(s0)),nB={...NATD(),u:s0.u,h:s0.h,aw:s0.w},Tq=i=>P.reduce((a,p)=>{if(p.t!="tariff")return a;const st=p.dl??dl??0,en=p.len!=null?st+p.len:p.until!=null?p.until:null;return a+(i>=st&&(en==null||i<en)?p.d:0)},0),T=P.some(p=>p.t=="tariff"),Iq=i=>P.reduce((a,p)=>{if(p.t!="immig")return a;const st=p.dl??dl??0,en=p.len!=null?st+p.len:p.until!=null?p.until:null;return a+(i>=st&&(en==null||i<en)?p.d:0)},0),TI=P.some(p=>p.t=="immig");
  B.laws=B.laws||[];shiftLaws(B,-G.n.q);
  if(P.length){const L=mkLaw(-1,title||"Proposed bill",P,0,dl);if(fed){L.fed=1;L.items.forEach(i=>i.fed=1)}B.laws.push(L)}
  const em0=EL.m;if(em)EL.m=em;
