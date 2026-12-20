@@ -147,3 +147,31 @@ body[data-ss=b] .view[data-screen=Stories] .story-command-sub{display:none}
 body[data-ss=b] .view[data-screen=Stories] .scene{border-top-width:1px;padding:var(--ch-s2) 0}
 body[data-ss=b] .view[data-screen=Stories] .scene .cap{padding:0;min-height:0}
 body[data-ss=b] .view[data-screen=Stories] .story-columns>div:first-child .case:first-child{border-top-width:2px;padding-top:var(--ch-s3)}
+
+/* Decision briefing: real deadline, availability and remaining schedule capacity. */
+@media(min-width:1000px){
+html[data-ch94="1"] main.view[data-screen="Stories"] .sx-decision-status{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;
+ background:rgba(9,16,24,.55);border:1px solid var(--ch-line,#414b52);
+ border-left:3px solid var(--k,#b99a62);border-radius:3px;margin:12px 0;padding:9px 0;
+}
+html[data-ch94="1"] main.view[data-screen="Stories"] .sx-decision-status>span{
+ min-width:0;display:flex;flex-direction:column;gap:4px;padding:0 12px;
+}
+html[data-ch94="1"] main.view[data-screen="Stories"] .sx-decision-status>span+span{
+ border-left:1px solid var(--ch-line,#414b52);
+}
+html[data-ch94="1"] main.view[data-screen="Stories"] .sx-decision-status small{
+ font:400 max(12px,calc(12px * var(--ts,1)))/1.4 var(--sans);color:var(--ch-soft,#aebbc3);
+}
+html[data-ch94="1"] main.view[data-screen="Stories"] .sx-decision-status strong{
+ font:700 max(15px,calc(15px * var(--ts,1)))/1.3 var(--sans);color:var(--ch-ink,#e8e4db);
+ font-variant-numeric:tabular-nums;overflow-wrap:break-word;
+}
+}
+html:not([data-ch94="1"]) main.view[data-screen="Stories"] .sx-decision-status{
+ display:flex;flex-wrap:wrap;gap:8px 16px;margin:8px 0;
+}
+html:not([data-ch94="1"]) main.view[data-screen="Stories"] .sx-decision-status>span{
+ display:flex;flex-direction:column;gap:2px;
+}

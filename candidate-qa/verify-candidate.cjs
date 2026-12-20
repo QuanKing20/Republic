@@ -1,0 +1,13 @@
+"use strict";
+const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto"),assert=require("node:assert/strict");
+const root=path.resolve(process.argv[2]||"desktop-preview");
+const sha=b=>crypto.createHash("sha256").update(b).digest("hex");
+const receipt=JSON.parse(fs.readFileSync(path.join(__dirname,"candidate-provenance.json"),"utf8"));
+const read=name=>{assert(!path.isAbsolute(name)&&!name.includes("\\")&&!name.split("/").some(x=>!x||x==="."||x===".."),"Unsafe path");let p=root;for(const x of name.split("/")){p=path.join(p,x);assert(!fs.lstatSync(p).isSymbolicLink(),"Symlink: "+name)}return fs.readFileSync(p)};
+const raw=read("tools/runtime-profile/inventory.json");assert.equal(sha(raw),receipt.inventory,"Wrong candidate inventory; check desktop-preview, not repository root.");
+const entries=JSON.parse(raw);assert.equal(Object.keys(entries).length,852);
+for(const [name,pin] of Object.entries(entries))assert.equal(sha(read(name)),pin,"Source/asset mismatch: "+name);
+assert.equal(sha(read("tools/runtime-profile/launch.cjs")),receipt.launcher,"Launcher mismatch");
+assert.equal(Object.keys(entries).filter(n=>n.startsWith("assets/")).length,693);
+for(const row of receipt.changed)assert.equal(sha(read(row.path)),row.after,"Changed file mismatch: "+row.path);
+console.log("PASS: 852 inventory entries, 693 assets, "+receipt.changed.length+" changed files and exact candidate launcher.");

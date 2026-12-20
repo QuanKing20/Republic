@@ -53,7 +53,7 @@ function campTick(){const me=G.me,yr=Y0(),q=G.n.q;me.nid=cl((me.nid||fame())+(fa
  aiAct(C,ey?[.12,.2,.28,.4][qy]:.05);campEvents(C);
  // staff are paid from campaign funds
  hqPay(C);
- for(const id in C.cs){const s=C.cs[id];s.ad*=.5;s.gnd*=.65;s.fav*=.85;for(const b in s.pr)s.pr[b]*=.6}
+ for(const id in C.cs){const s=C.cs[id];s.ad*=.5;s.gnd*=.65;s.fav*=.85;precinctDecay(s,q)}
  decayStock(C)
  if(C.log.length>30)C.log.length=30}
 // each state's advertising stock fades once per quarter, however many candidates there are
@@ -122,7 +122,39 @@ function outreach(){const C=inC();if(!C||!campSlot(C))return;const me=G.me,s=cs(
  C.th=n0+1;s.fav=cl(s.fav+f,-60,60);C.rev++;G.sal=G.sal||{};G.sal[k]=cl((G.sal[k]||0)+.4,0,3);
  if(f<=1&&opp&&opp!==me){cs(C,opp).fav=cl(cs(C,opp).fav+1.2,-60,60);t+=` ${opp.nm}’s campaign noticed and has started talking about it.`;C.log.unshift({q:G.n.q,t:`${opp.nm} attacks you on ${nm}`})}
  msg=t;render()}
-function prepDebate(){const C=inC();if(!C)return;const s=cs(C,G.me);if(s.prep>=2){msg="Your team says you are as ready as you can be.";return render()}if(!campSlot(C))return;s.prep++;msg=`Debate preparation session ${s.prep} of 2 done.`;render()}
+// Field offices retain local coverage over the next two quarter changes.
+// Only the player's candidate state carries this optional, per-race field.
+function precinctPlan(C,s,b){
+ const cost=Math.max(1,Math.round(adAmt(C,0,"nat")/2));
+ const turns=Math.max(0,Math.min(2,(C.yr-2027)*4+3-G.n.q));
+ const left=Math.max(0,(s.precinctUntil?.[b]||0)-G.n.q);
+ const reason=left?"Team active":!turns?"Final quarter":G.cap<1?"Schedule full":G.cash<cost?"Short "+balMon(cost-G.cash):"";
+ return {cost,turns,left,reason}
+}
+function precinctTeam(b){
+ if(!["u","s","r"].includes(b))return;
+ const C=inC();if(!C)return;
+ const s=cs(C,G.me),p=precinctPlan(C,s,b);
+ if(p.reason){msg=p.reason;return render()}
+ if(!campSlot(C))return;
+ G.cash-=p.cost;s.sp+=p.cost;
+ (s.precinctUntil??={})[b]=G.n.q+p.turns;
+ s.pr[b]=Math.min(1,s.pr[b]+.15);s.gnd=Math.min(100,s.gnd+3);
+ msg=`Your team reached ${BLN[b]} for ${balMon(p.cost)}. It will keep 85% of local coverage at each quarter change through ${qlab(G.n.q+p.turns)}.`;
+ C.log.unshift({q:G.n.q,t:msg});render()
+}
+function precinctDecay(s,q){
+ for(const b in s.pr){
+  const end=s.precinctUntil?.[b];
+  s.pr[b]*=end>=q?.85:.6;
+  if(end!=null&&end<=q)delete s.precinctUntil[b]
+ }
+ if(s.precinctUntil&&!Object.keys(s.precinctUntil).length)delete s.precinctUntil
+}
+function debateClosed(C){
+ return C.debated?"The debate has already taken place.":C.ind===G.me?"Only the two party nominees take part in this debate.":""
+}
+function prepDebate(){const C=inC();if(!C)return;const why=debateClosed(C);if(why){msg=why;return render()}const s=cs(C,G.me);if(s.prep>=2){msg="Your team says you are as ready as you can be.";return render()}if(!campSlot(C))return;s.prep++;msg=`Debate preparation session ${s.prep} of 2 done.`;render()}
 function endTargets(){const me=G.me,C=G.camp,have=C?cs(C,me).el||[]:[],out=[];if(G.gov&&!G.gov.P&&G.gov.p==me.p)out.push({id:G.gov.id,nm:G.gov.nm,t:"Governor",v:1.2});
  for(const c of CHALL){const l=G.ld[c];if(l){const m=who(l.maj==me.p?l.lead:l.min);if(m&&!m.P)out.push({id:m.id,nm:m.nm,t:`${CHN[c]} ${l.maj==me.p?LEADN[c]:"minority leader"}`,v:.8})}}
  CHALL.flatMap(members).filter(m=>!m.P&&m.p==me.p&&m.rel>=8&&!out.some(o=>o.id==m.id)).sort((a,b)=>b.rel-a.rel).slice(0,2).forEach(m=>out.push({id:m.id,nm:m.nm,t:"Colleague",v:.4}));return out.filter(o=>!have.includes(o.id)).slice(0,5)}

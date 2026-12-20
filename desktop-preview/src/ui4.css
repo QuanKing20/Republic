@@ -712,3 +712,57 @@
 /* Nine seats read as a bench, not as a grid that reflows by width: three columns are the composition. */
 .view[data-screen="Courts"] .judicial-bench .bench{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(min-width:1800px){.view[data-screen="Courts"] .judicial-bench .bench{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Native law register: desktop institutional typography and truthful status proportions. */
+.view[data-screen="Laws"] .law-register{padding:18px;min-width:0}
+.view[data-screen="Laws"] .law-register h3{font:600 24px/1.25 var(--serif);color:#eee3ca;margin:0 0 14px}
+.view[data-screen="Laws"] .law-register-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.view[data-screen="Laws"] .law-register-summary>div{display:grid;gap:5px;padding:12px;border-top:2px solid #aa9360;background:#1b2835;min-width:0}
+.view[data-screen="Laws"] .law-register-summary b{font:600 26px/1.2 var(--serif);color:#f5e8cd;font-variant-numeric:tabular-nums}
+.view[data-screen="Laws"] .law-register-summary small{font-size:12px;line-height:1.4;color:#c4d1db;overflow-wrap:anywhere}
+.view[data-screen="Laws"] .law-register-controls{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px}
+.view[data-screen="Laws"] .law-register-controls label{display:grid;gap:6px;font-size:13px;min-width:0;color:#d7e0e9}
+.view[data-screen="Laws"] .law-register-controls input,.view[data-screen="Laws"] .law-register-controls select{min-width:0;width:100%;font-size:14px;box-sizing:border-box;padding:8px}
+.view[data-screen="Laws"] .law-register-controls :focus-visible{outline:2px solid #eed39a;outline-offset:2px}
+.view[data-screen="Laws"] .law-record[hidden],.view[data-screen="Laws"] .law-record-no-match[hidden]{display:none!important}
+.view[data-screen="Laws"] .law-record h3 small{display:block;margin-top:5px;font:400 13px/1.4 var(--sans, sans-serif);color:#becbd6;overflow-wrap:anywhere}
+.view[data-screen="Laws"] .law-record-distribution{display:flex;height:8px;gap:2px;overflow:hidden;border-radius:3px;margin:12px 0 7px}
+.view[data-screen="Laws"] .law-record-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:#c9d4de;margin-bottom:10px}
+.view[data-screen="Laws"] .law-record-legend span{display:inline-flex;align-items:center;gap:5px}
+.view[data-screen="Laws"] .law-record-legend i{width:9px;height:9px;border-radius:2px}
+.view[data-screen="Laws"] .law-record [data-law-cat="inforce"]{--law-status:#84bca0}
+.view[data-screen="Laws"] .law-record [data-law-cat="sched"]{--law-status:#82adc9}
+.view[data-screen="Laws"] .law-record [data-law-cat="susp"]{--law-status:#deb77a}
+.view[data-screen="Laws"] .law-record [data-law-cat="struck"]{--law-status:#d79285}
+.view[data-screen="Laws"] .law-record [data-law-cat="repealed"]{--law-status:#b0a4ce}
+.view[data-screen="Laws"] .law-record [data-law-cat="ended"],.view[data-screen="Laws"] .law-record [data-law-cat="carried"]{--law-status:#9aabba}
+.view[data-screen="Laws"] .law-record [data-law-cat="unres"]{--law-status:#c7a38e}
+.view[data-screen="Laws"] .law-record i[data-law-cat]{background:var(--law-status)}
+.view[data-screen="Laws"] .law-record-provision{border-left:3px solid var(--law-status);padding:8px 12px;margin-top:8px}
+.view[data-screen="Laws"] .law-record-provision>small:first-child{font-size:12px;color:var(--law-status);line-height:1.4}
+.view[data-screen="Laws"] .law-record-provision p{font-size:15px;line-height:1.5;color:#e2e8ee;margin:6px 0;overflow-wrap:anywhere}
+@media(max-width:1350px){.view[data-screen="Laws"] .law-register-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Signed federal accounts; one chart scale, readable monetary labels and visible zero line. */
+.view[data-screen="Economy"] .fiscal-balance,.view[data-screen="Economy"] .fiscal-ledger{padding:16px;min-width:0}
+.view[data-screen="Economy"] .fiscal-balance h3,.view[data-screen="Economy"] .fiscal-ledger h3{font:600 21px/1.3 var(--serif);color:#f0e2c5;margin:0 0 10px}
+.view[data-screen="Economy"] .fiscal-balance-body{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.view[data-screen="Economy"] .fiscal-balance-body>div{display:grid;gap:7px;min-width:0;padding:12px;background:#192633;border-top:2px solid #ad986f}
+.view[data-screen="Economy"] .fiscal-balance-body span,.view[data-screen="Economy"] .fiscal-balance-body small{font-size:13px;color:#c7d3dd;overflow-wrap:anywhere}
+.view[data-screen="Economy"] .fiscal-balance-body b{font:600 25px/1.2 var(--serif);color:#f2e8d4;font-variant-numeric:tabular-nums}
+.view[data-screen="Economy"] .fiscal-total-track{height:8px;background:#334252;border-radius:3px;overflow:hidden}
+.view[data-screen="Economy"] .fiscal-total-track i{height:100%;display:block;background:#83bea4}
+.view[data-screen="Economy"] .fiscal-total-track.costs i{background:#d4ab72}
+.view[data-screen="Economy"] .fiscal-ledger header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.view[data-screen="Economy"] .fiscal-ledger header b{color:#f0e2c5;font:600 20px/1.2 var(--serif);font-variant-numeric:tabular-nums}
+.view[data-screen="Economy"] .fiscal-scale{display:flex;justify-content:space-between;color:#c7d3dd;font-size:11px;font-variant-numeric:tabular-nums}
+.view[data-screen="Economy"] .fiscal-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 8px;padding:9px 0;border-bottom:1px solid #354554;color:#dce5eb;font-size:13px;line-height:1.4}
+.view[data-screen="Economy"] .fiscal-row span{overflow-wrap:anywhere}
+.view[data-screen="Economy"] .fiscal-row strong,.view[data-screen="Economy"] .fiscal-row small{text-align:right;font-variant-numeric:tabular-nums}
+.view[data-screen="Economy"] .fiscal-row small{display:block;font-weight:400;font-size:11px;color:#c5d2dc}
+.view[data-screen="Economy"] .fiscal-track{grid-column:1/-1;position:relative;height:9px;background:#293746;border-radius:2px;margin-top:3px}
+.view[data-screen="Economy"] .fiscal-track:after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px solid #a9b7c3;pointer-events:none}
+.view[data-screen="Economy"] .fiscal-track i{position:absolute;top:1px;bottom:1px;border-radius:2px;background:#8ebca0}
+.view[data-screen="Economy"] .fiscal-track i.negative{background:#d39185}
+.view[data-screen="Economy"] .fiscal-row[data-fiscal-key="unreconciled"]{color:#f1c58c;border-left:2px solid #d4ab72;padding-left:6px}
+@media(max-width:1350px){.view[data-screen="Economy"] .fiscal-balance-body{grid-template-columns:repeat(2,minmax(0,1fr))}.view[data-screen="Economy"] .fiscal-balance-result{grid-column:1/-1}}

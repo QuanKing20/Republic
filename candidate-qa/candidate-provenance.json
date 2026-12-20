@@ -1,0 +1,119 @@
+{
+  "base_snapshot": "f50e61f4f7f21f527f57e780a86b25ecdf9f769e",
+  "base_inventory": "8e3907d761e3be2ddb98e5d51ab7b315a3b0713f191c9cf25c9c4cc980e6a831",
+  "v12_zip": "8898f311b90b433647d6c8bcc2c0d96a39d5a8ce074c71b6b2887b37fe89f12b",
+  "inventory": "d24de5a8edb811761908a425042773343325c2e7cd315789b871338c8a4495c7",
+  "launcher": "31abecca2658ff3ae70695aefa82a9598f60d4df051b4213548bb7a0153555ba",
+  "source_prs": [
+    471,
+    472,
+    473,
+    474,
+    475,
+    476,
+    478,
+    480
+  ],
+  "changed": [
+    {
+      "path": "src/career.js",
+      "before": "d74966556f42d1bc10a388d43cca436dab0ca5a65d291db4efd953007a0fa41d",
+      "after": "e6cd9224098c7ff688921477ea0493a9e42005d1d5c6878c5ad958f86f760579"
+    },
+    {
+      "path": "src/ch107-energy.css",
+      "before": "22c02b8a83ea8306196051149853c2538ee9e72c23f0aeafc65c8702e6ccbd5e",
+      "after": "24b716c157fdd3f26277c40889aae38e5d2b38e67071e4c395907d566491c521"
+    },
+    {
+      "path": "src/ch94-typography.css",
+      "before": "37e84c0faf3fd9eeb1f1d5f5350c74ddd1fca58ecaf2bbb7c89113c7552284f6",
+      "after": "7c2e21b0a4f63f07c2b5f1b02ce1dd82d70fb1246b0ef9fbdb6f080b0e625909"
+    },
+    {
+      "path": "src/chamber-ch52.js",
+      "before": "1e68c4938e78a4bc64301fa5f51d8712154c2f2f8eb6df5b6756d33fe5d0abaf",
+      "after": "df39d777a5852ec05b553f68fc2a60093e61f4713822538bf3053622513b1d01"
+    },
+    {
+      "path": "src/econui.js",
+      "before": "24e1e95f2908714d8e3e01664707b5b82ad85ce962f93369f53740705537c3fb",
+      "after": "59c7323126985d183f5078eabbed05f27d2d922d4f6bfe8e52b3806216cd7347"
+    },
+    {
+      "path": "src/elections.css",
+      "before": "077a298a9f2745d5582960823386be289e8297237f693f5e9de83ce8ca6d2541",
+      "after": "97b714fbb7b8c7b256c6d3df47160a494ff358db2b756afb502e87209a2e6c24"
+    },
+    {
+      "path": "src/energy.js",
+      "before": "1b736bfee5e456753aaa3940b858f3440f1d164fbfaaae5b5c97a9068e61814d",
+      "after": "890eea6a5933eb2955cde9917458e9ca87e2535ef33853ffbdf20a53e6e3bc29"
+    },
+    {
+      "path": "src/energyui.js",
+      "before": "10e06f8809660f6faf24052778f5eb9df08db29ecb999b384e9dc01b0c50166a",
+      "after": "6c45de341a2d19c3cf41d4088cee65f69ddd01ebf8829e067df650f3822c9e23"
+    },
+    {
+      "path": "src/fiscal.js",
+      "before": "212ccd7297b87832d928d2ff97127c107308542d64922fa6abce0f1e2cb6dfaa",
+      "after": "6fb602d66783f7a27bfdd133cf339dbe6ff0f34e524674bf316cd22859f2ec16"
+    },
+    {
+      "path": "src/policy.js",
+      "before": "23f0d10b4bad0d7e28db36d894210570b77964dc367aaf5c55ff74b9577b500f",
+      "after": "49818c42ce4fa08fe642c057d0ab705b3fb58e1f35c39608ad2b1335854f72a8"
+    },
+    {
+      "path": "src/raceview.js",
+      "before": "b3008dae9a6f3385bf3431a9183ab48959c2378209213c26755c6706b54e61b8",
+      "after": "4230ae5179464a723852a73ee39f413b56988a15a459f68f642d556f3b36469f"
+    },
+    {
+      "path": "src/scenes.js",
+      "before": "bf379e75f02206dc8c903dc3c7cb412df510a4bd656ce4b76e220c9e7979fa3e",
+      "after": "aadd97b32a29506ea3bf9e7561608c5da288bf2788947a48923db92559e7e7b5"
+    },
+    {
+      "path": "src/stories-laws.css",
+      "before": "dd02f09472637a11cb9ce8705dac66e78964b33d833a788830973a8872b5066d",
+      "after": "4325fca97289b1c73d4d403a0fe814ce0decf0a5ac57aed0a83d8a3aadae4487"
+    },
+    {
+      "path": "src/story.js",
+      "before": "d037f8a57eda522dc55ce7c13fc2be07ebc3ac6302b88cfeca012e407281f576",
+      "after": "388a2cef830ef71748c8e4bfa855a429fafb908208ccb14301de819fa6ec9627"
+    },
+    {
+      "path": "src/storyui.js",
+      "before": "727456a580c0480fe4fd7a36d470098975e148272b74ee3da13c5e8ae739666b",
+      "after": "3663a45a354db8d04b1d2f163b7c90cd811b7932b64f3730e90e838875af8ea9"
+    },
+    {
+      "path": "src/ui.js",
+      "before": "409fc643d8513e4b72caaa32dde923ea30575a6b660932f5b6653fa47c413914",
+      "after": "1c4f71ac9a18ff85e6c4c56a9c005c2326e7fac0a2850c6b911aae9a2928aea2"
+    },
+    {
+      "path": "src/ui4.css",
+      "before": "94d7482873eb666377c89adec5b0005a7b1c648ec6a883cb8c3d10d4664b5c3b",
+      "after": "e8e7250ca9189b179d7f3ef99d650240490e3bf1caca09ad4b8a794551ebed8e"
+    },
+    {
+      "path": "src/vw-civic.css",
+      "before": "8dfb0b405bee41fa54e3a9f29790d684401f61c7bdbadc125976613fba49c3b2",
+      "after": "464031f7447349c494d200f89af974bf692ae4b4c59db28e13967230d339ccc6"
+    },
+    {
+      "path": "tools/runtime-profile/inventory.json",
+      "before": "8e3907d761e3be2ddb98e5d51ab7b315a3b0713f191c9cf25c9c4cc980e6a831",
+      "after": "d24de5a8edb811761908a425042773343325c2e7cd315789b871338c8a4495c7"
+    },
+    {
+      "path": "tools/runtime-profile/launch.cjs",
+      "before": "0af9975a799566fcb29680ece7f35f57d7f7d79fc3547ef2388e8d4bc5f3483e",
+      "after": "31abecca2658ff3ae70695aefa82a9598f60d4df051b4213548bb7a0153555ba"
+    }
+  ]
+}

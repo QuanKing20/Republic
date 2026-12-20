@@ -53,7 +53,33 @@ const sdOn=l=>{const sd=G.ex&&G.ex.sd;return!!sd&&(sd.l==l)};
 function sdBackPay(){const sd=G.ex&&G.ex.sd;if(sd&&sd.l=="F"&&G.n.q>(sd.end!=null?sd.end:sd.q+1)){G.F.bp=(G.F.bp||0)+.0014*G.F.gdp*(1+(sd.end!=null?sd.end-sd.q:1))}}
 // NPC members in the federal chambers propose fewer unfunded bills when the deficit is large (fiscal hawks, pay-as-you-go habits)
 const fedBrake=()=>G.F?cl((G.F.def-3.5)/5+(G.F.dpt>110?.15:0),0,.9):0;
-function fedNet(b){const h=h0();let t=0;for(const p of b.p){try{t+=PROV[p.t].stat?PROV[p.t].stat(h,p):0}catch(e){}}return t}
+// Approximate national direct annual cost per resident, not a home-state estimate.
+ // The estimate is a voting/agenda heuristic, not a behavioral revenue forecast.
+function fedNet(b){
+ const h=natView(h0()),pop=h.pop,F=G.F,states=Object.values(G.S);
+ let t=0,df=F?.dfx||1;
+ if(!(pop>0))return 0;
+ for(const p of b.p){
+  if(p.t==="defense"){
+   const next=cl(df*(1+p.d/100),.6,1.9);
+   if(F&&Number.isFinite(F.gdp))t+=FSH.def*F.gdp*(next-df)*(1-.6*(F.cons||0))*1000/pop;
+   df=next;continue;
+  }
+  if(p.t==="tax"){
+   const k=FTK[p.k];
+   // fedRev collects inc, pay, corp and exc; no separate property-tax receipt.
+   if(["inc","corp","exc"].includes(k)){
+    for(const s of states){
+     const rate=s.ftx?.[k],v=Number.isFinite(rate)?cl(rate+p.d,0,60)-rate:0;
+     t-=s.pop/pop*v/100*y(s)*FB[k]*(k==="corp"?s.inv:1);
+    }
+   }
+   continue;
+  }
+  try{const cost=PROV[p.t]?.stat?.(h,p);if(Number.isFinite(cost))t+=cost}catch(e){}
+ }
+ return t
+}
 // federal bills are written against the nation, not Ohio: the wage they react to is the national average (otherwise a state-only repeal re-opens the need and federal raises ratchet every state upward)
 const FEDNO=["jus","prison","sent","mand","decrim","divert","eplant","erate"]; // state-only provision types
 function npcBill(ch,m){const fed=FEDQ(ch),h=h0(),s0=fed?Object.assign(Object.create(h),{mw:Object.values(G.S).reduce((a,x)=>a+x.mw,0)/Object.keys(G.S).length}):h;const ex=recentTitles(fed),hard=new Set();if(fed)for(const x of BL)if(x[3](s0).some(p=>FEDNO.includes(p.t))){ex.add(x[0]);hard.add(x[0])} // policing, courts and prisons are state matters: Congress never files them
