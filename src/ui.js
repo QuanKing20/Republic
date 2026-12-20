@@ -125,6 +125,8 @@ function tfShell(a,rail,head,view,overlay){
    if(TF_UI_PREV.rail===rail&&TF_UI_PREV.railNode===oldRail&&TF_UI_PREV.railSnapshot===oldRail.outerHTML)TF_UI_STATS.railKept++;else oldRail.outerHTML=rail;
    if(TF_UI_PREV.head===head&&TF_UI_PREV.headNode===oldHead&&TF_UI_PREV.headSnapshot===oldHead.outerHTML)TF_UI_STATS.headerKept++;else oldHead.outerHTML=head;
    oldView.outerHTML=view;
+   // The original renderer replaces the shell on a tab change, so the scroll container starts at the top. A reused shell must match that, while same-tab renders keep the restored scroll position.
+   if(tab!==LT)main.scrollTop=0;
    while(shell.nextSibling)shell.nextSibling.remove();
    if(overlay)shell.insertAdjacentHTML("afterend",overlay);
    TF_UI_STATS.patch++;
