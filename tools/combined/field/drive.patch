@@ -1,0 +1,156 @@
+--- a/src/grassroots.js
++++ b/src/grassroots.js
+@@ -33,19 +33,87 @@
+ // ---- Ballot access is an Elections workflow, not a story: the rule, the count and the
+ // filing window live with the office you want. The story file reports it and hands over.
+ const GRD_WHY="A first-time candidate has to qualify for the ballot. The rule is legal and local: some states ask for a filing fee, some for a petition, some allow either. Doing the work yourself builds name recognition and an organization; a petition firm is faster, and voters notice paid circulators. About one name in five is ruled invalid, so a cushion matters.";
+-function grPetitionH(){if(!grCit())return "";const need=grSigNeed();if(!need)return "";const g=grS(),o=oo(),have=Math.round(g.sig||0),pct=Math.max(0,Math.min(100,have/need*100)),left=filingLeft(),firm=G.cash>=6,vol=o.org>=4;
+- return `<div class="c pet-card" id="petition"><h3>${ic("people",14)} Petition drive <small class="m">— ${sn(G.home)} ballot access</small></h3>
+- <p class="m" style="margin-top:0">A first-time candidate for the ${esc((officeFor("seat")||{}).t||"legislature")} qualifies with ${esc(balText("seat"))}. The count below is your own candidate petition; names on a community petition never count.</p>
+- <div class="pet-meter"><div class="pet-bar" role="img" aria-label="${have} of ${need} valid signatures"><span style="width:${pct.toFixed(1)}%"></span></div><b>${have} of ${need}</b><small class="m">valid signatures${left!=null?` · filing closes in ${left} quarter${left==1?"":"s"}`:""}${have>=need?" · enough to file":""}</small></div>
+- <div class="g" style="grid-template-columns:repeat(auto-fill,minmax(215px,1fr))">
+- <div class="k"><b>Door to door</b><small class="m" style="display:block">You collect and meet voters, building name recognition and organization. About ${Math.round(22+o.org*1.4)} more names.</small><button class="s" onclick="grPetition('walk')" ${G.cap<1?"disabled":""}>Collect signatures <span class="opt-cost">1 slot</span></button></div>
+- <div class="k"><b>Volunteers</b><small class="m" style="display:block">${vol?`Your ${o.org} volunteers bring back about ${Math.round(o.org*3.2)} names.`:"You need a volunteer organization of at least 4."}</small><button class="s" onclick="grPetition('vol')" ${(!vol||G.cap<1)?"disabled":""}>Put volunteers on petitions <span class="opt-cost">1 slot</span></button></div>
+- <div class="k"><b>A petition firm</b><small class="m" style="display:block">60 valid signatures for $6k, with no new voters and a visible cost.</small><button class="s" onclick="grPetition('firm')" ${!firm?"disabled":""}>Hire a firm <span class="opt-cost">$6k</span></button></div></div>
+- ${have>=need?`<p class="m" style="margin-bottom:0"><b>You have enough signatures to file.</b> Open the office in the election list to declare.</p>`:`<p class="m" style="margin-bottom:0">A cushion protects you from challenges to invalid names; around a fifth of what circulators bring back is thrown out.</p>`}</div>`}
+-function grPetition(oid){if(!grCit())return;const g=grS(),o=oo();
+- if(oid==="walk"){if(G.cap<1){msg="Your schedule is full this quarter.";return render()}G.cap--;const n=Math.round(22+o.org*1.4);g.sig=(g.sig||0)+n;ooC("nid",1.4);ooOrg(.6);msg=`You gathered ${n} valid signatures and talked to a hundred people you had not met.`;return render()}
+- if(oid==="vol"){if(o.org<4){msg="You need a volunteer organization of at least 4.";return render()}if(G.cap<1){msg="Your schedule is full this quarter.";return render()}G.cap--;const n=Math.round(o.org*3.2);g.sig=(g.sig||0)+n;ooOrg(.4);msg=`Your volunteers brought back ${n} valid signatures.`;return render()}
+- if(oid==="firm"){if(G.cash<6){msg="You need $6k in campaign funds.";return render()}G.cash-=6;g.sig=(g.sig||0)+60;ooC("fav",-1);msg="A petition firm delivered 60 valid signatures for $6k. Local reporters noted that the candidate who talks about neighbors paid strangers to collect them.";return render()}}
++// Candidate field actions share one projection with the spending path.
++const grWalkYield=org=>Math.round(22+org*1.4);
++function grFieldMoves(){
++ const org=oo().org;
++ return [
++  ["walk","Door to door",grWalkYield(org),1,0,"Build recognition and recruit locally."],
++  ["rally","Petition rally",Math.round(30+org*2),1,1,org>=40?"Volunteer team at capacity.":"Grow your volunteer team.",org>=40?0:Math.min(1,40-org)],
++  ["vol","Volunteer teams",Math.round(org*3.2),1,0,"Send your team across the district."],
++  ["firm","Petition firm",60,0,6,"Save time but lose favorability."]
++ ].map(([id,title,n,slots,cash,note,growth])=>{
++  const lock=id==="vol"&&org<4?"Needs 4 volunteers":G.cap<slots?"Schedule full":G.cash<cash?"Need "+balMon(cash-G.cash)+" more":"";
++  return {id,title,n,slots,cash,note,lock,growth}
++ })
++}
++// Project only the current quarter. Each walk recruits before the next shift.
++function grFieldPlan(gap,moves){
++ const walk=(shifts,org=oo().org)=>{
++  let n=0;
++  for(let i=0;i<shifts;i++){n+=grWalkYield(org);org=Math.min(40,org+.6)}
++  return n
++ };
++ const rally=moves.find(m=>m.id==="rally");
++ const short=gap-walk(Math.max(0,Math.floor(G.cap)));
++ if(G.cap<1)return "No slots left this quarter.";
++ if(short<=0){
++  let shifts=1;
++  while(shifts<G.cap&&walk(shifts)<gap)shifts++;
++  return `Door to door can finish in ${shifts} slot${shifts===1?"":"s"} without spending money.`
++ }
++ if(!rally.lock){
++  const org=Math.min(40,oo().org+rally.growth);let n=rally.n,extra=0;
++  while(n<gap&&extra<G.cap-1){extra++;n=rally.n+walk(extra,org)}
++  if(n>=gap)return `Walking alone leaves you ${short} short. A rally${extra?" and "+extra+" walking shift"+(extra===1?"":"s"):""} can finish this quarter.`
++ }
++ return `Walking alone leaves you ${short} short this quarter.`
++}
++function grPetitionH(){
++ if(!grCit())return "";
++ const {b,have}=balRoute("seat"),need=b.sig;
++ if(!need||G.run==="seat")return "";
++ const left=filingLeft(),gap=Math.max(0,need-have),pct=Math.min(100,100*have/need);
++ const timing=left==null||left<0?"Filing closed":left===0?"Last quarter to file":"File by Q1 "+NEXTY();
++ const moves=grFieldMoves();
++ const row=m=>{
++  const cost=[m.slots?"1 slot":"",m.cash?balMon(m.cash):""].filter(Boolean).join(" + ");
++  const after=have+m.n;
++  return `<button type="button" data-drive="${m.id}" onclick="grPetition('${m.id}')" ${m.lock?"disabled":""}>
++    <span><strong>${m.title}</strong><span>${cost}</span></span>
++    <span class="fd-gain">${m.id==="vol"&&oo().org<4?"Locked":"+"+m.n}</span>
++    <span class="fd-note">${m.note}</span>
++    <span class="fd-after">${m.lock?m.lock:after>=need?"Meets target":after+" total"}</span>
++  </button>`
++ };
++ return `<section class="pet-card fd" id="petition" aria-label="Petition drive">
++  <div class="fd-top"><span>${esc(sn(G.home))} · Petition drive</span><span>${timing}</span></div>
++  <div class="fd-head"><div><h3>Ballot access</h3><span>${esc(officeFor("seat").t)}</span></div>
++   <span class="fd-dial" style="--fill:${pct}%"><strong>${Math.floor(pct)}%</strong></span></div>
++  <div class="fd-line" role="status"><strong>${have} / ${need}</strong><span>${gap?gap+" still needed":"Target reached"}</span></div>
++  <div class="fd-track" role="progressbar" aria-label="Valid signatures" aria-valuenow="${Math.min(have,need)}" aria-valuemax="${need}"><div style="width:${pct}%"></div></div>
++  <div class="fd-res">${G.cap} slots · ${balMon(G.cash)} · ${Math.floor(oo().org)} volunteers</div>
++  ${gap?`<div class="fd-plan">${grFieldPlan(gap,moves)}</div><div class="fd-grid">${moves.map(row).join("")}</div>`:`<p>You have enough signatures. Review the office requirements before filing.</p>`}
++  <div class="fd-foot">Valid candidate signatures only. ${b.fee?"You may instead pay "+balMon(b.fee)+" at filing. ":""}${b.v?"":"This state uses an estimated game rule."}</div>
++ </section>`
++}
++function grPetition(oid){
++ if(!grCit()||!grSigNeed())return;
++ const m=grFieldMoves().find(x=>x.id===oid);
++ if(!m)return;
++ const g=grS();
++ if(m.lock){msg=m.lock;return render()}
++ if(oid==="rally"&&(petHave("seat")>=grSigNeed()||G.run==="seat"))return;
++ if(m.slots)G.cap-=m.slots;
++ if(m.cash)G.cash-=m.cash;
++ g.sig=(g.sig||0)+m.n;
++ if(oid==="walk"){ooC("nid",1.4);ooOrg(.6)}
++ if(oid==="vol")ooOrg(.4);
++ if(oid==="firm")ooC("fav",-1);
++ if(oid==="rally"&&m.growth)ooOrg(m.growth);
++ msg=`${m.title} brought in ${m.n} valid signatures. ${petHave("seat")} of ${grSigNeed()} collected.`+(oid==="firm"?" Reporters questioned your use of paid collectors.":oid==="rally"&&m.growth?" Your volunteer team grew.":"");
++ return render()
++}
+ function grOpenDrive(){tab="Elections";SXV=null;render();if(typeof setTimeout==="function")setTimeout(()=>{revealWorkspaceSection("petition")},0)}
+ // ---- A local fight: the first thing that gives a stranger a reason to be known
+ STY.gra={gap:0,once:0,title:s=>"A fight at "+(GRI[s.d.pk]?GRI[s.d.pk][s.d.i][0]:"home"),scan:()=>[],
+--- a/src/raceview.js
++++ b/src/raceview.js
+@@ -76,9 +76,14 @@
+ // The no-race state: facts the player can act on (filing window, the offices open to them and what is missing).
+ function rkNone(v){
+  const nx=NEXTY(),opts=runOpts(nx).filter(o=>o[0]!=="none"),fl=typeof filingLeft==="function"?filingLeft():null,nr=G.me.nr&&G.me.nr.yr===nx;
+- const msgT=nr?`You decided to sit out the ${nx} election. That stands until the election is over.`:fl!=null&&fl>=0?`Filing for ${nx} stays open for ${fl} more quarter${fl===1?"":"s"}.`:`You are not on the ballot this cycle. Build your record and relationships.`;
+- const rows=opts.map(([k,l,miss])=>`<div class="rk-open${miss?" lock":""}"><span><b>${esc(l)}</b><small>${miss&&miss.length?"Still needed: "+miss.map(x=>esc(x.t)).join("; "):"You meet the requirements today."}</small></span><span class="rk-tag ${miss?"":"go"}">${miss?"not yet":"open"}</span></div>`).join("");
+- return`<div class="rk-none"><section class="rk-pane"><header><small>No race this cycle · ${nx}</small><h2>${esc(msgT)}</h2></header>${rows?`<div class="rk-opens">${rows}</div>`:""}<p><button onclick="fund()" ${G.cap<1?'disabled title="No schedule slot is left this quarter."':""}>Fundraise <small>(a slot)</small></button></p></section><div class="rk-none-cd">${officialH()}${grPetitionH()}${rkCdView()}</div><aside class="rk-pane">${ladderH()}${recordH()}${lastH()}</aside></div>`}
++ const msgT=nr?`You decided to sit out the ${nx} election. That stands until the election is over.`:fl===0?`Filing closes this quarter. Declare before advancing.`:fl!=null&&fl>0?`Filing for ${nx} stays open for ${fl} more quarter${fl===1?"":"s"}.`:`You are not on the ballot this cycle. Build your record and relationships.`;
++ const rows=opts.map(([k,l,miss])=>{
++  const a=avail(k,nx),lg=legal(k);
++  const why=nr?"Sitting out this election":!a.ok?a.why:!filingOpen()?"Filing closed":!lg.ok?lg.bar:"";
++  const hint=miss&&miss.length?"Eligible. Campaign weaknesses include "+miss.map(i=>i.t.toLowerCase()).join(", ")+".":"You meet the filing requirements.";
++  return `<div class="rk-open${why?" lock":""}"><span><b>${esc(l)}</b><small>${why?esc(why):esc(hint)}</small></span><span class="rk-tag ${why?"":"go"}">${why?"not yet":"open"}</span></div>`
++ }).join("");
++ return`<div class="rk-none"><section class="rk-pane"><header><small>Explore offices · ${nx}</small><h2>${esc(msgT)}</h2></header>${rows?`<div class="rk-opens">${rows}</div>`:""}<p><button onclick="fund()" ${G.cap<1?'disabled title="No schedule slot is left this quarter."':""}>Fundraise <small>(a slot)</small></button></p></section><div class="rk-none-cd">${officialH()}${grPetitionH()}${rkCdView()}</div><aside class="rk-pane">${ladderH()}${recordH()}${lastH()}</aside></div>`}
+ 
+ // ---------- shared chrome ----------
+ function rkFrame(v,body){
+--- a/src/elections.css
++++ b/src/elections.css
+@@ -721,3 +721,30 @@
+   .elw .el-poll-top{grid-template-columns:minmax(0,1fr)}
+   .el-b .el-head-b{padding-left:16px;padding-right:16px}
+ }
++
++/* Candidate field office */
++#petition.fd{container-type:inline-size;margin:0 0 16px;padding:16px;color:#f7f2df!important;background:radial-gradient(ellipse at top right,#254851,transparent 46%),#101f2b!important;border:1px solid #48616a!important;border-radius:9px;overflow-wrap:anywhere;font:500 14px/1.4 var(--sans)}
++#petition.fd :is(.fd-top,.fd-head,.fd-line){display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
++#petition.fd .fd-top{color:#f4cb80;text-transform:uppercase;font-size:.83em;letter-spacing:.065em}
++#petition.fd .fd-head{margin:12px 0;color:#bfd1dc}
++#petition.fd h3{font:600 26px/1.18 var(--serif);text-transform:none;letter-spacing:0;border:none!important;margin:0 0 4px;color:#fff6df!important}
++#petition.fd .fd-dial{display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:conic-gradient(#75dfbc var(--fill),#435966 0)}
++#petition.fd .fd-dial strong{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#132736;color:#f7f4df!important;font-size:16px}
++#petition.fd .fd-line strong{font:600 24px var(--serif);color:#fff5de!important}
++#petition.fd .fd-line span,#petition.fd .fd-after{color:#89e3c3}
++#petition.fd .fd-track{position:relative;overflow:hidden;height:9px;background:#354956;border-radius:3px;margin:6px 0}
++#petition.fd .fd-track div{height:100%;background:linear-gradient(90deg,#479f9c,#8af0c1)}
++#petition.fd .fd-track:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to right,transparent 0 calc(10% - 2px),#101f2b calc(10% - 2px) 10%)}
++#petition.fd .fd-res{font-variant-numeric:tabular-nums;margin:10px 0 14px;color:#d4e0ea}
++#petition.fd .fd-grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr))}
++#petition.fd button[data-drive]{display:flex;flex-direction:column;align-items:stretch;gap:4px;width:100%;min-width:0;text-align:left;padding:11px 12px;border:1px solid #496077!important;border-radius:6px;color:#ffda91!important;background:#1b3041!important;white-space:normal;box-shadow:none;font:inherit;cursor:pointer}
++#petition.fd button[data-drive] strong{display:block;color:#f7f3e8!important;font-size:1.05em}
++#petition.fd button[data-drive=rally]:enabled{background:linear-gradient(135deg,#254c49,#17363b)!important;border-color:#64c3a9!important}
++#petition.fd button[data-drive]:disabled{opacity:1;cursor:default;background:#152430!important;border-color:#324352!important;color:#d3bba5!important}
++#petition.fd button[data-drive]:enabled:is(:hover,:focus-visible){outline:2px solid #f8cf85;outline-offset:1px}
++#petition.fd .fd-gain{font:600 24px var(--serif);color:#99edcf}
++#petition.fd button:disabled .fd-gain{font:600 16px var(--sans);color:#a9baca}
++#petition.fd .fd-note,#petition.fd .fd-foot{color:#bfd0dc;font-size:.92em}
++#petition.fd .fd-after{margin-top:auto;font-size:.94em}
++#petition.fd .fd-foot{margin-top:12px}
++#petition.fd .fd-plan{border-left:3px solid #69c9b3;padding:6px 10px;margin:0 0 12px;background:#1b3340;color:#edf4f3}
