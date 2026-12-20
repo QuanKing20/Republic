@@ -138,7 +138,7 @@
     const painted = typeof pfOn === "function" && pfOn() && typeof pfPick === "function" && !!pfPick(m);
     const idn = painted ? safe(pfPick(m).i) : "";
     const inner = typeof portrait === "function" ? portrait(m, sz, priority ? "priority" : "") : "";
-    return `<span class="ch57-facebox" data-ch57-face="${painted ? "painted" : "drawn"}" data-ch57-person="${m.id}" data-ch57-idn="${idn}">${inner}</span>`;
+    return `<span class="ch57-facebox" data-ch57-face="${painted ? "painted" : "monogram"}" data-ch57-person="${m.id}" data-ch57-idn="${idn}">${inner}</span>`;
   }
   function sortMatches(matches, ch) {
     const ld = (G.ld && G.ld[ch]) || {}, cats = (G.cm && G.cm[ch]) || [];
@@ -469,7 +469,7 @@
         }
       } else if (!art.dataset.ch57Face) {
         const e = typeof pfOn === "function" && pfOn() && typeof pfPick === "function" ? pfPick(who(id)) : null;
-        art.dataset.ch57Face = e ? "painted" : "drawn"; art.dataset.ch57Person = id; if (e) art.dataset.ch57Idn = e.i;
+        art.dataset.ch57Face = e ? "painted" : "monogram"; art.dataset.ch57Person = id; if (e) art.dataset.ch57Idn = e.i;
       }
     }
   }

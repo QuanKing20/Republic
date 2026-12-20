@@ -31,7 +31,9 @@ function ensureCamp(explicit){const yr=NEXTY();let k=kindFor(yr);if(k=="none"||!
 function setRun(k){if(k!="none"){if(!OFC[k]){const why="Unknown office.";msg=why;render();return why}const a=avail(k,NEXTY());if(!a.ok){const why=a.why;msg=why;render();return why}}if(k!=G.run&&NEXTY()==Y0()&&G.n.q%4>=1&&k!="none"){const why="The filing deadline for this year’s election has passed.";msg=why;render();return why}if(k!="none"&&!legal(k).ok){const why=`You cannot run: ${legal(k).bar}.`;msg=why;render();return why}const cur=G.camp;if(G.off>=0){if(k=="none")G.me.nr={yr:seatYr(),q:G.n.q};else if(k=="seat"||k==({1:"gov",2:"pres"}[G.off]))delete G.me.nr}
  if(cur&&!cur.dead&&cur.k==k&&cur.yr==NEXTY()&&G.run==k){render();return ""}
  if(cur&&!cur.dead&&cur.ph=="gen"&&inRace(cur)){const why=`You already hold the ${PN(G.me.p)} nomination for ${kn(cur.k)}; you cannot switch races now.`;msg=why;render();return why}
- G.cst=G.cst||{};if(cur&&!cur.dead)G.cst[cur.yr+cur.k]=cur;G.run=k;const old=G.cst[NEXTY()+k];if(old&&!old.dead){G.camp=old;delete G.cst[NEXTY()+k]}else{G.camp=null;ensureCamp(1)}render();return ""}
+ G.cst=G.cst||{};if(cur&&!cur.dead)G.cst[cur.yr+cur.k]=cur;G.run=k;const old=G.cst[NEXTY()+k];if(old&&!old.dead){G.camp=old;delete G.cst[NEXTY()+k]}else{G.camp=null;ensureCamp(1)}
+ if(G.camp&&typeof p75Safe==="function")p75Safe("filing");
+ render();return ""}
 const rivals=C=>{const me=G.me,L=C.ph=="prim"?(me.aff=="I"?[]:C.hop[me.p].filter(x=>x!==me)):[C.nom.D,C.nom.R,C.ind].filter(x=>x&&x!==me&&(x.p!=me.p||x===C.nom[me.p]&&C.out));return L},mainOpp=C=>{const me=G.me;if(me.aff=="I"){const L=["D","R"].map(p=>C.ph=="prim"?cand(C,p):C.nom[p]).filter(x=>x&&x!==me);if(L.length<2)return L[0]||null;const v=pollOf(C).V||{};return(v.D||0)>=(v.R||0)?L[0]:L[1]}if(C.ph=="prim")return C.hop[me.p].filter(x=>x!==me).sort((a,b)=>pScore(C,b,me.p)-pScore(C,a,me.p))[0];return C.nom[me.p=="D"?"R":"D"]||C.nom[me.p=="D"?"R":"D"]};
 const inRace=C=>C&&!C.out&&!C.dead&&(C.ph=="prim"?C.hop[G.me.p].includes(G.me)||C.ind===G.me:(C.nom[G.me.p]===G.me||C.ind===G.me));
 function snapTerms(C){const x=shareOf(C,{poll:1});return{sh:x.sh,t:Object.fromEntries(x.P.map(p=>[p[0],p[1]]))}}
@@ -53,7 +55,7 @@ function campTick(){const me=G.me,yr=Y0(),q=G.n.q;me.nid=cl((me.nid||fame())+(fa
  aiAct(C,ey?[.12,.2,.28,.4][qy]:.05);campEvents(C);
  // staff are paid from campaign funds
  hqPay(C);
- for(const id in C.cs){const s=C.cs[id];s.ad*=.5;s.gnd*=.65;s.fav*=.85;for(const b in s.pr)s.pr[b]*=.6}
+ for(const id in C.cs){const s=C.cs[id];s.ad*=.5;s.gnd*=.65;s.fav*=.85;precinctDecay(s,q)}
  decayStock(C)
  if(C.log.length>30)C.log.length=30}
 // each state's advertising stock fades once per quarter, however many candidates there are
@@ -122,7 +124,39 @@ function outreach(){const C=inC();if(!C||!campSlot(C))return;const me=G.me,s=cs(
  C.th=n0+1;s.fav=cl(s.fav+f,-60,60);C.rev++;G.sal=G.sal||{};G.sal[k]=cl((G.sal[k]||0)+.4,0,3);
  if(f<=1&&opp&&opp!==me){cs(C,opp).fav=cl(cs(C,opp).fav+1.2,-60,60);t+=` ${opp.nm}’s campaign noticed and has started talking about it.`;C.log.unshift({q:G.n.q,t:`${opp.nm} attacks you on ${nm}`})}
  msg=t;render()}
-function prepDebate(){const C=inC();if(!C)return;const s=cs(C,G.me);if(s.prep>=2){msg="Your team says you are as ready as you can be.";return render()}if(!campSlot(C))return;s.prep++;msg=`Debate preparation session ${s.prep} of 2 done.`;render()}
+// Field offices retain local coverage over the next two quarter changes.
+// Only the player's candidate state carries this optional, per-race field.
+function precinctPlan(C,s,b){
+ const cost=Math.max(1,Math.round(adAmt(C,0,"nat")/2));
+ const turns=Math.max(0,Math.min(2,(C.yr-2027)*4+3-G.n.q));
+ const left=Math.max(0,(s.precinctUntil?.[b]||0)-G.n.q);
+ const reason=left?"Team active":!turns?"Final quarter":G.cap<1?"Schedule full":G.cash<cost?"Short "+balMon(cost-G.cash):"";
+ return {cost,turns,left,reason}
+}
+function precinctTeam(b){
+ if(!["u","s","r"].includes(b))return;
+ const C=inC();if(!C)return;
+ const s=cs(C,G.me),p=precinctPlan(C,s,b);
+ if(p.reason){msg=p.reason;return render()}
+ if(!campSlot(C))return;
+ G.cash-=p.cost;s.sp+=p.cost;
+ (s.precinctUntil??={})[b]=G.n.q+p.turns;
+ s.pr[b]=Math.min(1,s.pr[b]+.15);s.gnd=Math.min(100,s.gnd+3);
+ msg=`Your team reached ${BLN[b]} for ${balMon(p.cost)}. It will keep 85% of local coverage at each quarter change through ${qlab(G.n.q+p.turns)}.`;
+ C.log.unshift({q:G.n.q,t:msg});render()
+}
+function precinctDecay(s,q){
+ for(const b in s.pr){
+  const end=s.precinctUntil?.[b];
+  s.pr[b]*=end>=q?.85:.6;
+  if(end!=null&&end<=q)delete s.precinctUntil[b]
+ }
+ if(s.precinctUntil&&!Object.keys(s.precinctUntil).length)delete s.precinctUntil
+}
+function debateClosed(C){
+ return C.debated?"The debate has already taken place.":C.ind===G.me?"Only the two party nominees take part in this debate.":""
+}
+function prepDebate(){const C=inC();if(!C)return;const why=debateClosed(C);if(why){msg=why;return render()}const s=cs(C,G.me);if(s.prep>=2){msg="Your team says you are as ready as you can be.";return render()}if(!campSlot(C))return;s.prep++;msg=`Debate preparation session ${s.prep} of 2 done.`;render()}
 function endTargets(){const me=G.me,C=G.camp,have=C?cs(C,me).el||[]:[],out=[];if(G.gov&&!G.gov.P&&G.gov.p==me.p)out.push({id:G.gov.id,nm:G.gov.nm,t:"Governor",v:1.2});
  for(const c of CHALL){const l=G.ld[c];if(l){const m=who(l.maj==me.p?l.lead:l.min);if(m&&!m.P)out.push({id:m.id,nm:m.nm,t:`${CHN[c]} ${l.maj==me.p?LEADN[c]:"minority leader"}`,v:.8})}}
  CHALL.flatMap(members).filter(m=>!m.P&&m.p==me.p&&m.rel>=8&&!out.some(o=>o.id==m.id)).sort((a,b)=>b.rel-a.rel).slice(0,2).forEach(m=>out.push({id:m.id,nm:m.nm,t:"Colleague",v:.4}));return out.filter(o=>!have.includes(o.id)).slice(0,5)}

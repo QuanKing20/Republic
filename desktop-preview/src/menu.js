@@ -111,7 +111,7 @@ const STARTS=[["office","Sitting legislator","You already hold a seat in the sta
 function ngMe(yrs){return{id:0,P:1,app:NG.app,agx:NG.age+(yrs||0),p:effP(),nm:NG.nm}}
 // Painted career setup is portrait-first; the chosen ID is authoritative.
 const ngHasPortrait=()=>!!(NG.pl&&pfIdx().has(NG.app.pid));
-function ngPort(sz,yrs,named){if(pfOn()&&!ngHasPortrait())return `<div class="pfempty" role="img" aria-label="No portrait selected" style="width:${sz}px;max-width:100%;aspect-ratio:4/5">Choose a portrait</div>`;const m=ngMe(yrs),pi=pfImg(m,sz,"");return pi||lkSvg(NG.app,{age:NG.age+(yrs||0),sz,nm:named?NG.nm:undefined,p:effP()})}
+function ngPort(sz,yrs,named){if(pfOn()&&!ngHasPortrait())return `<div class="pfempty" role="img" aria-label="No portrait selected" style="width:${sz}px;max-width:100%;aspect-ratio:4/5">Choose a portrait</div>`;const m=ngMe(yrs),pi=pfImg(m,sz,"");return pi||portraitSeal({sz,nm:NG.nm})}
 const PFKEYS={g:1,sk:1,hairC:1,facial:1,glasses:1};
 const PF_PAGE=12;
 function ngPid(i){const e=pfIdx().get(i);if(!e)return;const a=NG.app;Object.assign(a,{pid:e.i,g:e.g,sk:e.sk[0],hairC:Math.max(0,PFHC.indexOf(e.hc)),facial:e.fh?1:0,glasses:e.gl?1:0});NG.pl=1;MN.wip=1;pfgUp();pvUp();navUp()}
@@ -133,7 +133,7 @@ function stepH(){const a=NG.app,s=MN.step;
  if(s==0)return`<h2>Who are you?</h2><p class="lede">Your name will be on ballots, bills and headlines for a long career. Everything you choose here stays with you, and your face will age with you.</p>
   ${fl("Full name")}<div style="display:flex;gap:10px"><input id="ng-nm" class="big-in" value="${esc(NG.nm)}" maxlength="30" autocomplete="off" spellcheck="false" placeholder="Your name" oninput="ngNm(this)" onkeydown="if(event.key=='Enter'&&this.value.trim())wzGo(1)"><button class="s" onclick="ngName()" title="Suggest a name">${ic("star",14)} Suggest</button></div>
   ${fl("Age at the start of your career: <b id='ng-agev' style='color:#f0d68e;letter-spacing:0'>"+NG.age+"</b>")}<input type="range" id="ng-age" min="25" max="70" value="${NG.age}" style="width:100%;--p:${(NG.age-25)/45*100}%" oninput="ngAge(this)"><small class="m">Younger candidates have more years ahead of them; older ones arrive with more history. You will visibly age as quarters pass.</small>
-  ${fl("Gender presentation")}${wzOpts("g",LK.gender,a.g)}${pfOn()?`<p class="m">Choose a presentation to browse matching painted faces on the next page. If none are available, the preview uses a drawn face.</p>`:`${fl("Starting look")}<div class="chips2">${LK.presets[a.g||0].map((p,i)=>`<button class="cp${(NG.pst||0)==i?" on":""}" onclick="ngPreset(${i})">${p.n}</button>`).join("")}</div><small class="m" style="display:block;margin-top:6px">A starting point for hair, clothing and expression. Skin, eyes and hair color stay as you set them, and every feature can be changed on the next page.</small>`}
+  ${fl("Gender presentation")}${wzOpts("g",LK.gender,a.g)}${pfOn()?`<p class="m">Choose a presentation to browse matching painted faces on the next page. If none are available, the preview shows initials.</p>`:`${fl("Starting look")}<div class="chips2">${LK.presets[a.g||0].map((p,i)=>`<button class="cp${(NG.pst||0)==i?" on":""}" onclick="ngPreset(${i})">${p.n}</button>`).join("")}</div><small class="m" style="display:block;margin-top:6px">A starting point for hair, clothing and expression. Skin, eyes and hair color stay as you set them, and every feature can be changed on the next page.</small>`}
   <p class="m" style="margin-top:26px">Next you will design your look, set your beliefs and choose where to run. The portrait on the right updates as you go.</p>`;
  if(s==1){const T=MN.tab,tabs=["Face","Hair","Attire","Backdrop"];
   return`<h2>Your look</h2><p class="lede">Design the face voters will see. It is yours for the whole career.</p>
@@ -247,7 +247,7 @@ function desktopSaveOrder(meta){
  const ts=Number.isSafeInteger(meta.ts)?meta.ts:0;
  return Number.isSafeInteger(meta.continueOrder)&&meta.continueOrder>ts?meta.continueOrder:ts;
 }
-function metaPort(m,sz){const pi=m.app&&pfImg({id:0,P:1,app:m.app,agx:m.age||45,p:m.p,nm:m.nm},sz,"");if(pi)return pi;return lkSvg(m.app||lkRand(3,2),{age:m.age||45,sz,p:m.p,nm:m.nm})}
+function metaPort(m,sz){const pi=m.app&&pfImg({id:0,P:1,app:m.app,agx:m.age||45,p:m.p,nm:m.nm},sz,"");if(pi)return pi;return portraitSeal({sz,nm:m.nm})}
 function slotC(k,btn){const m=slotMeta(k),lab=k=="A"?"Autosave":"Slot "+k;if(!m)return`<div class="slotc empty"><div class="t"><b>${lab}</b><small class="m">Empty</small></div>${G?btn:""}</div>`;if(m.bad){const own=!(typeof SB!=="undefined"&&SB.enabled);return`<div class="slotc"><div class="t"><b>${lab}</b><small class="m">This save could not be read.${own&&G?" Saving here replaces it.":""}</small></div>${own&&G?btn:""}</div>`}
  return`<div class="slotc">${metaPort(m,46)}<div class="t"><b>${esc(m.nm)}</b><small class="m">${esc(m.off||"")} · ${sn(m.home)} · ${esc(m.when||"")}${m.ap!=null?" · "+m.ap+"% approval":""}</small><small class="m" style="display:block">${lab}${m.ts?" · saved "+new Date(m.ts).toLocaleDateString():""}</small></div>${btn}</div>`}
 const mnGo=v=>{MN.importError="";MN.on=1;MN.v=v;render();if(v==="load"&&!G&&typeof SB!=="undefined"&&SB.enabled)return saveBrowserRefreshArchive()};
@@ -282,7 +282,7 @@ function setH(){return`<div class="mn"><button class="s back" onclick="mnClose()
  ${setRow("Fit large screens","On screens wider than 1920 pixels, enlarge the interface automatically so text stays comfortable.",swc(ST.au,"stSet('au',"+(ST.au?0:1)+")"))}
  ${setRow("Text size","Scales text on top of the interface scale.",`<input type="range" min="85" max="140" step="5" value="${ST.ts}" style="--p:${(ST.ts-85)/55*100}%" aria-label="Text size" oninput="stRange('ts',this)"><b id="sv-ts" style="min-width:48px">${ST.ts}%</b>`)}
  ${setRow("Animations","Interface transitions and subtle visual effects.",swc(ST.fx,"stSet('fx',"+(ST.fx?0:1)+")"))}
- ${PFL.length?setRow("Painted portraits","Use the painted portrait library for people’s faces. Turn off to use the drawn portraits.",swc(ST.pf,"stSet('pf',"+(ST.pf?0:1)+")")):""}
+ ${PFL.length?setRow("Painted portraits","Use the painted portrait library for people’s faces. Turn off to show initials instead.",swc(ST.pf,"stSet('pf',"+(ST.pf?0:1)+")")):""}
  ${setRow("Reduce motion","Turns off all animation and transitions, whatever the setting above.",swc(ST.rm,"stSet('rm',"+(ST.rm?0:1)+")"))}
  ${setRow("Fullscreen","Fill the whole screen (the F key does the same).",`<button class="s" onclick="fsToggle()">Toggle fullscreen</button>`)}
  ${setRow("Legislature (preview)","Choose a chamber layout. Original restores the standard view.",`<select id="leg-layout" aria-label="Legislature layout" onchange="stSet('lg',Number(this.value))">${["Original","M1 · Division Floor","M2 · Order Paper","A · Institutional Chamber","B · Floor Operations"].map((s,i)=>`<option value="${i}" ${ST.lg===i?"selected":""}>${s}</option>`).join("")}</select>`)}

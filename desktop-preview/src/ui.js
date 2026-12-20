@@ -89,8 +89,57 @@ function policyOutcomeH(s,compact=false){
 function npcLawsH(){const a=(G.nlaws||[]).filter(s=>!s.state||s.state===G.home).slice(-4).reverse();if(!a.length)return"";
  return '<section class="policy-portfolio npc-laws"><h2>Laws the legislature passed without you</h2><p class="m">Carried by other members. They change the state the same way your laws do, and are measured the same way: against the other states, with the normal swing shown as “±”. A law you voted for counts in your own record.</p>'+a.map(s=>policyOutcomeH(s)).join("")+'</section>'}
 function policyPortfolioH(){const a=(G.snap||[]).slice(-6).reverse();return a.length?'<section class="policy-portfolio"><h2>Your laws in practice</h2><p class="m">Follow implementation, court interruptions, measured outcomes and political reactions. Latest six accomplishments; all enacted laws remain below.</p>'+a.map(s=>policyOutcomeH(s)).join("")+'</section>':""}
+// Native desktop law register. Derive status from provisions, not the aggregate engine flag.
+const LR_LABEL={inforce:"In force",sched:"Scheduled",susp:"Suspended",struck:"Struck down",repealed:"Repealed / withdrawn",ended:"Expired / ended",carried:"Carried out",unres:"Unresolved"};
+function lawRecordCause(L){
+ const order=(G.ex?.ord||[]).find(o=>(o.refs||[]).some(r=>r[0]===G.home&&r[1]===L.id));
+ const other=(G.al?.lb?.[G.home]||[]).find(e=>e.lid===L.id);
+ return {order,other};
+}
+function lawRecordInfo(L,it){
+ const cause=lawRecordCause(L),blocks=Array.isArray(it.blk)?it.blk:[],ids=blocks.map(b=>"#"+b.c).join(", ");
+ if(it.st==="active")return ["inforce",""];
+ if(it.st==="pending")return ["sched","Starts "+qlab(it.start)];
+ if(it.st==="done")return ["carried","Completed action"];
+ if(it.st==="enj")return ["susp","Court suspension"+(ids?" · case "+ids:"")];
+ if(it.st==="void"&&blocks.some(b=>b.m==="void"))return ["struck","Court ruling"+(ids?" · case "+ids:"")];
+ if(it.st==="ended"&&it.out?.superseded)return ["ended","Replaced by a later provision"];
+ if(L.st==="repealed"||it.rep){
+  if(cause.other?.st==="struck")return ["struck","Court decision recorded in state history"];
+  if(cause.order)return ["repealed",cause.order.st==="revoked"?"Order revoked":cause.order.st==="lapsed"?"Emergency order lapsed":"Order provision withdrawn"];
+  return ["repealed","Law record marked repealed"+(it.st==="void"?" · provision canceled":"")];
+ }
+ if(it.st==="ended")return ["ended",it.end!=null&&it.end<=G.n.q?"Scheduled end "+qlab(it.end):"End cause not recorded"];
+ return ["unres","No recorded cause for this status"];
+}
+function lawRecordCounts(L){const counts={};for(const it of L.items){const k=lawRecordInfo(L,it)[0];counts[k]=(counts[k]||0)+1}return counts}
+let LR_SEARCH="",LR_STATUS="all",LR_HOME=null;
+function lawRecordMatch(L,query,status,h){return (status==="all"||Object.hasOwn(lawRecordCounts(L),status))&&(!query||((L.title+" #"+L.id+" "+L.items.map(it=>D(it.p,h,it.fed)).join(" ")).toLowerCase().includes(query.toLowerCase())))}
+function lawRecordFilter(query,status){
+ if(query!==null)LR_SEARCH=String(query);if(status!==null)LR_STATUS=status;
+ const laws=(G.S[G.home].laws||[]),byId=new Map(laws.map(l=>[String(l.id),l]));let count=0;
+ const view=document.querySelector('.view[data-screen="Laws"]');if(!view)return;
+ for(const card of view.querySelectorAll(".law-record[data-law-id]")){const law=byId.get(card.dataset.lawId);card.hidden=!law||!lawRecordMatch(law,LR_SEARCH,LR_STATUS,G.S[G.home]);if(!card.hidden)count++}
+ const result=view.querySelector(".law-record-result");if(result)result.textContent="Showing "+count+" of "+laws.length+" records";
+ const empty=view.querySelector(".law-record-no-match");if(empty)empty.hidden=count!==0||laws.length===0;
+}
+function lawRecordHead(L,h,overlay){
+ if(LR_HOME!==G.home){LR_HOME=G.home;LR_SEARCH="";LR_STATUS="all"}
+ const provisions=L.flatMap(l=>l.items.map(it=>lawRecordInfo(l,it)[0])),n=k=>provisions.filter(x=>x===k).length,shown=L.filter(l=>lawRecordMatch(l,LR_SEARCH,LR_STATUS,h)).length;
+ if(overlay)return '<div class="c"><h3>Enacted laws in '+esc(sn(G.home))+'</h3><p class="m">● fully supported · ◐ partially supported. Specify a register number when amending or repealing a law.</p></div>';
+ return `<div class="c law-register"><h3>Enacted laws in ${esc(sn(G.home))}</h3><div class="law-register-summary"><div><b>${L.length}</b><small>Records</small></div><div><b>${n("inforce")}</b><small>Provisions in force</small></div><div><b>${n("sched")}</b><small>Scheduled</small></div><div><b>${n("susp")+n("struck")}</b><small>Suspended or struck</small></div></div>
+ ${L.length?`<div class="law-register-controls"><label>Search title, number or provision<input type="search" value="${esc(LR_SEARCH)}" oninput="lawRecordFilter(this.value,null)" placeholder="Search the lawbook"></label><label>Provision status<select onchange="lawRecordFilter(null,this.value)"><option value="all">All statuses</option>${Object.entries(LR_LABEL).map(([k,label])=>`<option value="${k}" ${LR_STATUS===k?"selected":""}>${label} (${n(k)})</option>`).join("")}</select></label></div><p class="law-record-result m" role="status">Showing ${shown} of ${L.length} records</p>`:""}
+ <p class="m">For an active statute, draft “Repeal law #123” or “Amend law #123 to …” using the actual number shown below. ● fully supported · ◐ partially supported.</p></div>${L.length?`<div class="c law-record-no-match" ${shown?"hidden":""}>No records match the selected filters.</div>`:""}`;
+}
 function vLaws(){const h=G.S[G.home],qn=q=>qlab(q),big=n=>n>=1e6?(n/1e6).toFixed(1)+"M":n>=1e3?Math.round(n/1e3)+"k":String(Math.round(n*100)/100);
- const L=[...(h.laws||[])].reverse();return policyPortfolioH()+npcLawsH()+`<div class="c"><h3>${ic("laws",14)} Enacted laws in ${sn(G.home)}</h3><p class="m" style="margin:0">● fully supported · ◐ partially supported. Repeal or amend a law by drafting “Repeal the … Act” or “Amend the … Act to …”.</p></div>`+(L.length?L.map(l=>`<div class="doc"><h3>${esc(l.title)} <small class="m">${qn(l.q)} · ${l.st}</small></h3>${l.items.map(it=>`<div class="n"><small>${badge(it.p)} ${SQ[it.st]}${it.st=="pending"?" from "+qn(it.start):""}${it.end!=null&&it.st!="ended"?" until "+qn(it.end):""}</small><br>${D(it.p,h,it.fed)}<br><small class="m">${Object.keys(it.out).map(k=>(OUTL[k]||k)+" "+big(it.out[k])).join(" · ")||"no measurable outcomes yet"}</small></div>`).join("")}</div>`).join(""):'<div class="c"><p class="m">No laws enacted yet. Draft a bill and carry it through the legislature.</p></div>')}
+ const L=[...(h.laws||[])].reverse(),overlay=typeof CH52!=="undefined"&&CH52.on(),head=lawRecordHead(L,h,overlay);
+ const docs=L.map(l=>{const counts=lawRecordCounts(l),total=l.items.length;
+ return `<div class="doc law-record" data-law-id="${l.id}" ${!overlay&&!lawRecordMatch(l,LR_SEARCH,LR_STATUS,h)?"hidden":""}><h3>${esc(l.title)} <small class="m">#${l.id} · ${l.ord?"Executive order":l.fed?"Federal law":"State law"} · ${qn(l.q)}</small></h3>
+ ${total?`<div class="law-record-distribution" role="img" aria-label="${esc(Object.entries(counts).map(([k,n])=>n+" "+LR_LABEL[k]).join(", "))}">${Object.entries(counts).map(([k,n])=>`<i data-law-cat="${k}" style="flex:${n}"></i>`).join("")}</div><div class="law-record-legend">${Object.entries(counts).map(([k,n])=>`<span><i data-law-cat="${k}"></i>${n} ${LR_LABEL[k]}</span>`).join("")}</div>`:""}
+ ${l.items.map(it=>{const [k,why]=lawRecordInfo(l,it);const outputs=Object.entries(it.out||{}).filter(([key,n])=>key!=="superseded"&&Number.isFinite(n));return `<div class="n law-record-provision" data-law-cat="${k}"><small>${badge(it.p)} ${LR_LABEL[k]}${why?" · "+esc(why):""}${it.st==="active"&&it.end!=null?" · scheduled end "+qn(it.end):""}</small><p>${esc(D(it.p,h,it.fed))}</p><small class="m">${outputs.map(([key,n])=>esc((OUTL[key]||key)+" "+big(n))).join(" · ")||"No measurable outcomes recorded"}</small></div>`}).join("")}</div>`}).join("");
+ const empty='<div class="c"><p class="m">No laws enacted yet. Draft a bill and carry it through the legislature.</p></div>',reports=policyPortfolioH()+npcLawsH();
+ return overlay?reports+head+(L.length?docs:empty):head+(L.length?docs:empty)+reports;
+}
 // ---- drafting desk
 const TPL=[["Raise sales tax by 0.5 points.","Sales tax"],["Raise the income tax by 1 point on incomes over $200,000.","Income tax"],["Spend $200 million on education.","Spending"],["Pay $500 a year to every veteran.","Targeted program"],["Create a $1,000 child tax credit.","Tax credit"],["Build 20,000 homes over 5 years at $200,000 each.","Housing"],["Raise the minimum wage by $1.","Minimum wage"],["Cap rent increases at 3%.","Rent cap"],["Grant $100 million to schools over 3 years.","Grant"],["This program expires in 5 years.","Sunset"]];
 const PIC={tax:"coin",bracket:"coin",credit:"coin",exempt:"coin",program:"coin",grant:"coin",sp:"coin",mw:"clock",reg:"gavel",rentcap:"gavel",repeal:"gavel",housing:"office"};

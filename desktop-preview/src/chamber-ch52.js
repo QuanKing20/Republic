@@ -29,31 +29,12 @@
   ];
   const LAB = Object.fromEntries(CATS.map(c => [c[0], c[1]]));
   function itemCat(L, it) {
-    const rep = L.st === "repealed" || it.rep;
-    switch (it.st) {
-      case "active": return "inforce";
-      case "pending": return "sched";
-      case "enj": return "susp";
-      case "void": return rep ? "repealed" : (it.blk && it.blk.some(x => x.m === "void") ? "struck" : "unres");
-      case "ended": return rep ? "repealed" : "ended";
-      case "done": return "carried";
-      default: return "unres";
-    }
+    return lawRecordInfo(L,it)[0];
   }
-  function itemWhy(L, it) {
-    const rep = L.st === "repealed" || it.rep, cs = (it.blk || []).map(x => "#" + x.c).join(", ");
-    switch (it.st) {
-      case "void": return rep ? "canceled by repeal" : (it.blk && it.blk.some(x => x.m === "void") ? "struck down by a court (case " + cs + ")" : "marked void; no court record or repeal explains it");
-      case "enj": return "paused by a court" + (cs ? " (case " + cs + ")" : "") + "; returns if the ruling is reversed";
-      case "ended": return rep ? "repealed" : it.out && it.out.superseded ? "replaced by a later provision" : it.end != null && it.end <= G.n.q ? "expired " + qn(it.end) : "ended; the record gives no cause";
-      case "done": return "carried out";
-      case "active": case "pending": return "";
-      default: return "status not recognized: " + String(it.st);
-    }
-  }
+  function itemWhy(L,it) { return lawRecordInfo(L,it)[1]; }
   function lawCats(L) {
     const set = new Set(L.items.map(it => itemCat(L, it)));
-    if (L.st === "repealed") set.add("repealed");
+    // No aggregate flag may override a recorded provision outcome.
     return CATS.map(c => c[0]).filter(k => set.has(k));
   }
   function countOf(L, cat) { return L.items.filter(it => itemCat(L, it) === cat).length; }
@@ -90,14 +71,14 @@
           l.el.dataset.ch52Status = l.cats.join(" ");
           l.el.classList.add("ch52-law");
           const title = l.el.querySelector(":scope > h3 > small");
-          if (title) title.insertAdjacentHTML("beforeend", ` <em class="ch52-chip" data-mixed="${l.cats.length > 1}">${E(lawBadge(l.L, l.cats))}</em>`);
+          if (title && !l.el.classList.contains("law-record")) title.insertAdjacentHTML("beforeend", ` <em class="ch52-chip" data-mixed="${l.cats.length > 1}">${E(lawBadge(l.L, l.cats))}</em>`);
           const ns = [...l.el.querySelectorAll(":scope > .n")];
           l.L.items.forEach((it, i) => {
             const why = itemWhy(l.L, it), n = ns[i];
             if (!n) return;
             n.dataset.ch52Item = itemCat(l.L, it);
             const sm = n.querySelector("small");
-            if (why && sm) sm.insertAdjacentHTML("beforeend", ` <em class="ch52-why">· ${E(why)}</em>`);
+            if (why && sm && !l.el.classList.contains("law-record")) sm.insertAdjacentHTML("beforeend", ` <em class="ch52-why">· ${E(why)}</em>`);
           });
         }
         const idx = parse(indexH(all, shown)), idxEl = idx.firstElementChild;

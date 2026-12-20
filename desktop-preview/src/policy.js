@@ -141,12 +141,23 @@ const PARSERS=[
  function law(c,ctx){const{cur}=ctx,vb=/\b(repeal|rescind|revoke|terminate|abolish|scrap|end|eliminate|cancel|amend|modify|revise|replace)\b/.exec(c);if(!vb)return null;
   const lw=/\b(act|law|program|credit|exemption|grant|surcharge|bracket|rent (?:control|cap)|housing (?:program|construction)|ordinance|statute)\b/.test(c);if(!lw)return null;
   const all=(cur.laws||[]).filter(l=>l.st=="active"),fd=!!cur.$fed,act=all.filter(l=>!!l.fed==fd),nm=l=>l.title.replace(/^\[Federal\]\s*/,"").toLowerCase(),tm=act.filter(l=>c.includes(nm(l)));let hit=tm;
-  if(!tm.length){const o=all.find(l=>!!l.fed!=fd&&c.includes(nm(l)));if(o)return{why:fd?`“${o.title}” is a state law; Congress cannot repeal or amend it here`:`“${o.title}” is a federal law; only Congress and the President can change it`}}
+  // A numbered reference resolves the exact local register entry; federal enactment still carries fid.
+  const refs=[...c.matchAll(/\blaw\s*#\s*(\d+)\b/g)],ref=refs[0];
+  if(refs.length>1)return{why:"specify one law number per clause"};
+  if(ref){const L=(cur.laws||[]).find(l=>l.id===Number(ref[1]));
+   if(!L)return{why:"no enacted law has register number #"+ref[1]};
+   if(!!L.fed!==fd)return{why:"law #"+ref[1]+" belongs to the other jurisdiction"};
+   if(L.ord)return{why:"law #"+ref[1]+" is an executive order; use the executive order process"};
+   if(L.st!=="active")return{why:"law #"+ref[1]+" is no longer active"};
+   hit=[L];
+  }else if(tm.length>1){return{why:"more than one enacted law matches that title; specify "+tm.map(l=>"law #"+l.id).join(" or ")}}
+
+  if(!ref&&!tm.length){const o=all.find(l=>!!l.fed!=fd&&c.includes(nm(l)));if(o)return{why:fd?`“${o.title}” is a state law; Congress cannot repeal or amend it here`:`“${o.title}” is a federal law; only Congress and the President can change it`}}
   if(!hit.length){const TY=[[/rent (control|cap|stabiliz|regulation)|rent cap/,"rentcap"],[/housing (program|construction)|public housing/,"housing"],[/bracket|surcharge|millionaire/,"bracket"],[/\bcredit\b/,"credit"],[/\bexemption\b/,"exempt"],[/\bgrant\b/,"grant"],[/\b(benefit|assistance|program)\b/,"program"]];
    const t=TY.find(x=>x[0].test(c));if(t)hit=act.filter(l=>l.items.some(i=>i.p.t==t[1]&&(i.st=="active"||i.st=="pending")))}
   if(!hit.length)return/\b(act|law|program|credit|exemption|grant|surcharge|bracket|ordinance|statute)\b/.test(c)?{why:"no enacted law matches that reference (laws can be repealed by title, e.g. “Repeal the Rent Cap Act”)"}:null;
   const L=hit[hit.length-1],W=hit.length>1&&!tm.length?[`Several laws matched; acting on the most recent: “${L.title}”.`]:[],R={t:"repeal",law:L.id,title:L.title,...(L.fed?{fid:L.fid}:{})},am=/\b(amend|modify|revise|replace)\b/.test(vb[0]);
-  if(!am)return{P:[R],W};const ti=tm.includes(L)?c.indexOf(nm(L))+nm(L).length:0,mm=c.slice(ti).match(/\b(?:so that|to)\b/),rest=mm?c.slice(ti+mm.index+mm[0].length).trim():"";if(!rest)return{why:"say what the amended law should do (“Amend the X Act to …”)"};
+  if(!am)return{P:[R],W};const ti=ref?ref.index+ref[0].length:tm.includes(L)?c.indexOf(nm(L))+nm(L).length:0,mm=c.slice(ti).match(/\b(?:so that|to)\b/),rest=mm?c.slice(ti+mm.index+mm[0].length).trim():"";if(!rest)return{why:"say what the amended law should do (“Amend the X Act to …”)"};
   const r=seg1(rest,ctx.dir,cur);if(r.bad)return{why:r.bad.why};return{P:[R,...r.P.map(p=>({...p,am:L.id}))],W:W.concat(r.W)}},
  function rent(c,ctx){if(!/\brents?\b|\brental\b/.test(c)||!/\b(cap|control|freeze|stabiliz\w*|limit|ban|prohibit|restrict|ceiling|increases?|growth|hikes?)\b/.test(c)||/\b(assistance|subsid\w*|voucher|aid)\b/.test(c))return null;
   if(/\bfreeze\b/.test(c))return{P:[{t:"rentcap",cap:0}],W:[]};const pc=pctOf(c);if(!pc)return{why:"give the rent cap as a percentage, e.g. “cap rent increases at 3%”"};return{P:[{t:"rentcap",cap:pc.v}],W:[]}},

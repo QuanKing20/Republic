@@ -112,6 +112,20 @@
  .shell .rkv > .hq-facts > div:nth-child(3) {border-left:0}
  .shell .rkv > .hq-facts > div:nth-child(n+3) {border-top:1px solid #2c3a4a}
 }
-/* The board already shows funds in the summary. Retain the slot pips. */
-.shell .rkv-a > .hq-facts ~ * .rk-bar-head .rk-wallet > span:first-child,
-.shell .rkv-a > .hq-facts ~ .rk-bar-head .rk-wallet > span:first-child {display:none}
+
+/* Elections density (V12): the board states each campaign metric once above the actions.
+   Funds and schedule slots live in the always-visible top bar and in the race header's wallet beside the moves; the facts strip
+   keeps only what is shown nowhere else (cycle and filing status, name recognition) as one compact row. */
+.shell .editorial-hero[data-k="hq"] .hq-facts,.shell .rkv > .hq-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.shell .rkv > .hq-facts > div,.shell .editorial-hero[data-k="hq"] .hq-facts > div{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding:10px 18px}
+.shell .rkv > .hq-facts > div:nth-child(n){border-top:0}
+.shell .rkv > .hq-facts > div:nth-child(2){border-left:1px solid #2c3a4a}
+.shell .rkv > .hq-facts strong{font-size:clamp(20px,1.7vw,26px)}
+.shell .rkv > .hq-facts span{flex-basis:100%}
+.shell .rkv-a .rk-bar-head{gap:14px 32px;padding-bottom:10px}
+.shell .rkv-a .rk-wallet{gap:10px 22px;flex-wrap:wrap}
+.shell .rkv .rk-cd .c{padding:14px 18px}
+.shell .rkv .rk-cd .c p{margin:6px 0}
+/* Original Elections: office name and status wrap instead of overflowing the card at enlarged text (CA 150/140 measured 5-9px). */
+.shell .view[data-screen="Elections"] .el-office-card .el-oc-top{flex-wrap:wrap;gap:4px 10px;min-width:0}
+.shell .view[data-screen="Elections"] .el-office-card .el-oc-top>*{min-width:0;overflow-wrap:anywhere}

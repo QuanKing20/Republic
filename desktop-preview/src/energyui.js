@@ -19,24 +19,41 @@ function enBrief(s){const E=s.en,g=E.g||{},n=enGWh(g),cl_=enPct(g,["coal"]),gs_=
  if(pj.length)bits.push(`${pj.length} project${pj.length>1?"s are":" is"} in the pipeline (${pj.map(j=>`${ENN[j.src].toLowerCase()} ${f1(j.gw)} GW`).join(", ")}). New plants take years: nothing in the pipeline changes today’s bills.`);else bits.push("Nothing is being built. Retirements will eat into spare capacity unless a plant is permitted soon.");
  if(E.rc)bits.push(`${E.ut} has asked the commission for a ${f1(E.rc.ask)}¢ increase; a decision is due within two quarters.`);return bits.join(" ")}
 function enWhy(s){const E=s.en,P=E.P||enBlank(),o=[];if(P.ct||E.lam)o.push(`carbon costs add ${f1((P.ct+E.lam)*(E.co2||0)/Math.max(1,E.D||1)/10)}¢`);if(P.rps)o.push(`the clean-electricity standard is ${E.rsf>.05?"falling short":"on track"}`);if(E.cur>.5)o.push(`${f1(E.cur)} TWh of wind and solar had to be wasted because the grid could not carry it`);if(E.imp>.3)o.push(`${f1(E.imp)} TWh was imported at peak prices`);
- return o.length?`What is moving it: ${o.join("; ")}.`:`Fuel is the main swing: gas is $${f1(enNat().g)} and coal $${f1(enNat().c)} per million BTU.`}
-const enTpl=s=>{const E=s.en,pop=s.pop,m=x=>Math.max(1,Math.round(x)),gm=Math.max(.5,Math.min(2,Math.round(pop*.1*10)/10));return[
- ["Clean-electricity standard","Clean Energy Standard Act",`Require ${Math.min(80,enPct(E.g,["win","sol","hyd","nuc"])+25)} percent clean electricity by 2042.`,"Utilities must build or buy clean power. Credits make developers build wind and solar within a couple of years, but they do not provide firm power on a calm winter evening: watch the reserve margin."],
+ return o.length?`What is moving it: ${o.join("; ")}.`:`Fuel is the main swing: gas is $${f1(enFuelSnapshot().g)} and coal $${f1(enFuelSnapshot().c)} per million BTU.`}
+const EN_TPL_STATE_ONLY=new Set([3,7]),EN_TPL_DATED=new Set([0,5]);
+function enDraftCh(){const opts=introOpts();return opts.includes(ICH)?ICH:opts[0]||"SH"}
+function enTemplateTarget(s,fed){
+ const ks=["win","sol","hyd","nuc"],grids=Object.values(G.S);
+ if(fed){if(!grids.every(x=>x.en?.g))return 50;const all=grids.map(x=>x.en.g),total=all.reduce((a,g)=>a+enGWh(g),0),clean=all.reduce((a,g)=>a+ks.reduce((z,k)=>z+(g[k]||0),0),0);return total>0?Math.min(100,Math.round(clean/total*100)+25):50}
+ return Math.min(100,enPct(s.en.g,ks)+25)
+}
+const enTpl=s=>{s=enPreviewGrid(s);const E=s.en,pop=s.pop,gm=Math.max(.5,Math.min(2,Math.round(pop*.1*10)/10)),year=enYr(),standard=Math.min(2060,year+15),coal=Math.min(2060,year+9),fed=FEDQ(enDraftCh()),target=enTemplateTarget(s,fed);return[
+ ["Clean-electricity standard","Clean Energy Standard Act",`Require ${target} percent clean electricity by ${standard}.`,"Utilities must build or buy clean power. Credits make developers build wind and solar within a couple of years, but they do not provide firm power on a calm winter evening: watch the reserve margin."],
  ["Carbon price on power","Carbon Pricing Act","Impose a carbon tax of $30 per ton on power plants.","Coal gets expensive first, gas next. Bills rise, revenue comes in, and the state loses coal jobs; whether the lights stay on depends on what replaces the coal."],
  ["Production credits for wind and solar","Renewable Production Credit Act","Provide a production credit of $15 per megawatt-hour for wind and solar power.","Cheaper than a mandate and quicker to act on, but it costs the budget every year the plants run."],
  [`A ${f1(gm)} GW nuclear plant`,"Nuclear Authorization Act",`Authorize a ${f1(gm)} gigawatt nuclear plant.`,"The utility builds it and recovers the cost through rates (write “state-owned” for a public plant, paid by the state). Zero-carbon firm power, but permits take years, construction takes most of a decade, costs overrun, and ratepayers pay its capital cost. It cannot help for a long time."],
- ["Faster permits","Energy Permitting Reform Act","Streamline permitting for solar, wind, gas and nuclear projects by 35 percent.","Projects move faster, and there are fewer reviews, so more local opposition and lawsuits."],
- ["Retire coal","Coal Phase-out Act","Phase out coal power plants by 2036.","Closing plants on a schedule works only if replacements are permitted and built first; otherwise spare capacity vanishes."],
+ ["Faster permits","Energy Permitting Reform Act",fed?"Streamline permitting for nuclear projects by 35 percent.":"Streamline permitting for solar, wind, gas and nuclear projects by 35 percent.",fed?"Congress can speed federal nuclear licensing; state permits and construction still take time.":"Projects move faster, and there are fewer reviews, so more local opposition and lawsuits."],
+ ["Retire coal","Coal Phase-out Act",`Phase out coal power plants by ${coal}.`,"Closing plants on a schedule works only if replacements are permitted and built first; otherwise spare capacity vanishes."],
  ["Grid investment","Grid Modernization Act","Invest $20 per person a year in the electric grid.","Fewer outages and less wasted wind and solar, but it is slow and the spending is yours."],
  ["Cap rate increases","Ratepayer Protection Act","Limit increases in electricity rates to 3 percent a year.","Popular, but a utility that cannot recover its costs builds less and maintains less; reliability slips years later."]]};
-function eDraft(i){const s=G.S[G.home],t=enTpl(s)[i];TTL="";DFID=0;TXT="Title: "+t[1]+"\n"+t[2];tab="Draft";PRO=null;render()}
+function enTemplateBlock(i,ch=enDraftCh()){
+ if(EN_TPL_STATE_ONLY.has(i)&&FEDQ(ch))return "State authority only";
+ if(EN_TPL_DATED.has(i)&&enYr()>=2060)return "No future target year in the supported range";
+ return ""
+}
+function eDraft(i){
+ const ch=enDraftCh(),t=enTpl(G.S[G.home])[i];if(!t||enTemplateBlock(i,ch))return;
+ const changed=dfTitle()||String(TXT||"").trim()&&TXT!==DFTXT;
+ if(changed&&!window.confirm("Replace the draft currently on your desk? Save it first if you want to keep it."))return;
+ TTL=t[1];TTLX=0;TXT=t[2];DFID=0;DR=null;DRC=0;ICH=ch;tab="Draft";PRO=null;render()
+}
 function enPeopleH(s){const E=s.en,A=E.act||{},row=(r,id,t)=>{const m=id!=null&&who(id);if(!m)return"";return`<div class="n"><b>${esc(m.nm)}</b> <small class="m">${esc(t)}</small><br><small class="m">${esc(r)}</small></div>`};
- const biz=G.sx&&G.sx.biz.filter(b=>b.st==s.id&&[1,0].includes(b.ind)).slice(0,2);
+ const biz=(G.sx?.biz||[]).filter(b=>b.st==s.id&&[1,0].includes(b.ind)).slice(0,2);
  return row(`${E.ut}: owns the wires and most plants, earns a return on a rate base of ${sxM(E.rb)}`,A.ceo,"President and CEO of "+E.ut)+row("Sets rates through hearings; a new party in the governor’s office usually brings a new chair",A.puc,"Chair, Public Utilities Commission")+row("Speaks for residential customers in every rate case",A.adv,"Consumer advocate")+row("Files comments and lawsuits against new plants and permits",A.env,"Clean Air Alliance")
   +(biz||[]).map(b=>`<div class="n"><b>${esc(b.nm)}</b> <small class="m">${esc(b.ceo)}, ${b.emp.toLocaleString("en-US")} employees</small><br><small class="m">An energy-intensive employer; its margins move with electricity prices and reliability.</small></div>`).join("")}
 const yrN=n=>`${n} year${n==1?"":"s"}`;
 function vEnergy(s0){let s=G.S[G.home],E=s.en,base="";
- if(!E){s=JSON.parse(JSON.stringify(s));E=enInit(s);enStep(s,G.n);E=s.en;base=`<div class="c"><h3>${ic("bolt",14)} Opening grid report</h3><p class="m">This is the system you inherit in ${sn(G.home)}: the plants that exist today and how they serve the state. Quarterly measurements of prices, emissions and reliability begin when the first quarter closes.</p></div>`}
+ if(!E){s=enPreviewGrid(s);E=s.en;base=`<div class="c"><h3>${ic("bolt",14)} Opening grid report</h3><p class="m">This is the system you inherit in ${sn(G.home)}: the plants that exist today and how they serve the state. Quarterly measurements of prices, emissions and reliability begin when the first quarter closes.</p></div>`}
 
  const T=[["st","Your grid"],["map","The nation"],["law","Policy"]];
  return `<section class="economic-report institutional-report" aria-label="Energy report">${reportMastH("Grid operations",sn(G.home)+" · "+(ENSUB==="map"?"national comparison":ENSUB==="law"?"policy agenda":"electricity system"))}`+base+`<div class="subnav">${T.map(t=>`<button class="${t[0]==ENSUB?"on":""}" aria-pressed="${t[0]===ENSUB}" onclick="ENSUB='${t[0]}';render()">${t[1]}</button>`).join("")}</div>`+(ENSUB=="map"?(base?`<div class="c"><p class="m">The national comparison fills in after the first quarter, when every state’s grid has been measured. Until then only your own state’s inherited grid is shown (see Your grid).</p></div>`:enMapH()):ENSUB=="law"?enLawH(s):enMine(s,E))+"</section>"}
@@ -60,7 +77,7 @@ function enMine(s,E){const g=E.g||{},H=(E.h||[]).slice(-60),qs=H.map((x,i)=>qlab
  <div class="c"><h3>${ic("laws",14)} Projects in the pipeline</h3>${en107On()?en107Pipe(E):pj.length?pj.map(j=>`<div class="n"><b>${esc(j.nm)}</b> <small class="m">${f1(j.gw)} GW ${ENN[j.src].toLowerCase()} · ${enOwn[j.own]||""}</small><br><small class="m">${j.st=="permit"?`In permitting: about ${yrN(Math.max(1,Math.round(j.tp/4*10)/10))} left${j.lit>0?`; in court (environmental lawsuit)`:j.opp>.5?`; strong local opposition`:""}`:`Under construction: ${yrN(Math.round(Math.max(1,j.tb)/4*10)/10)} to go, $${Math.round(j.cost).toLocaleString("en-US")} million${j.ov>.1?` (${Math.round(j.ov*100)}% over budget)`:""}`}</small>${j.why?`<br><small class="m">${esc(j.why)}</small>`:""}</div>`).join(""):`<p class="m">Nothing is permitted or under construction.</p>`}
   <p class="m" style="margin-top:6px">Wind and solar take one to two years; gas two to three; nuclear most of a decade. Cost, delay and opposition vary by plant.</p></div>
  <div class="c"><h3>${ic("people",14)} Who runs the grid</h3>${enPeopleH(s)||`<p class="m">The utility’s chief executive, the rate regulator, the consumer advocate and the environmental group are named when the first quarter closes. Until then, the grid runs on its starting rules.</p>`}</div>
- <div class="c"><h3>${ic("gavel",14)} Energy laws in force</h3>${acts.length?acts.map(a=>`<div class="n"><b>${esc(a[0])}</b><br><small class="m">${esc(PROV[a[1].p.t].desc(a[1].p,s))}${a[1].fed?" · federal":""}${a[1].st=="pending"?" · starts later":a[1].st=="enj"?" · blocked by a court":""}</small></div>`).join(""):`<p class="m">None. ${fed?"Federal laws still apply.":"The grid runs on its starting rules."}</p>`}
+ <div class="c"><h3>${ic("gavel",14)} Energy policy record</h3>${acts.length?acts.map(a=>`<div class="n"><b>${esc(a[0])}</b><br><small class="m">${esc(PROV[a[1].p.t].desc(a[1].p,s))}${a[1].fed?" · federal":""}${a[1].st=="pending"?" · starts later":a[1].st=="enj"?" · blocked by a court":""}</small></div>`).join(""):`<p class="m">None. ${fed?"Federal laws still apply.":"The grid runs on its starting rules."}</p>`}
   <p class="m" style="margin-top:8px">Retail rates, siting and utilities are state matters; the federal government can tax, subsidize, set emissions rules and license reactors, but cannot authorize a plant or set your rates.</p></div>
  ${E.rl&&E.rl.length?`<div class="c"><h3>${ic("coin",14)} Rate cases</h3>${E.rl.map(r=>`<div class="n"><small class="m">${esc(qlab(r.q))}</small> asked +${f2(r.ask)}¢, granted +${f2(r.got)}¢</div>`).join("")}</div>`:""}
  </div></div>`}
@@ -121,8 +138,10 @@ function enMapH(){if(en107On())return en107Map();const m=ENM[ENMET],ids=Object.k
  ${enStack(E)}<p class="m">${esc(E.ut)} serves ${sn(sel)}. ${cnt(E.pj.filter(j=>j.st!="dead").length,"project")} in the pipeline. </p>
  ${(G.al&&G.al.lb&&G.al.lb[sel]||[]).filter(e=>e.a=="env"&&e.st=="active").slice(0,3).map(e=>`<div class="n"><b>${esc(e.t)}</b> <small class="m">${esc(e.x||"")}</small></div>`).join("")}</div></div>`}
 function enPick(id){ENSEL=id;render()}
-function enLawH(s){const T=enTpl(s);return`<div class="c"><h3>${ic("draft",14)} Draft an energy bill</h3><p class="m" style="margin:0 0 6px">Each button writes a ready bill on the Drafting tab, sized for your state. The analysis there says what it changes and, as important, what it cannot change quickly. Federal bills (Congress) can add credits and a carbon price for every state, but cannot authorize plants or set rates.</p>
- ${T.map((t,i)=>`<div class="n"><div class="row"><span><b>${esc(t[0])}</b><br><small class="m">${esc(t[3])}</small></span><button class="s sm" onclick="eDraft(${i})">Draft</button></div></div>`).join("")}</div>`}
+function enLawH(s){const T=enTpl(s),ch=enDraftCh(),fed=FEDQ(ch),available=T.filter((_,i)=>!enTemplateBlock(i,ch)).length;
+ return `<section class="c energy-policy-desk"><header><div><h3>Energy legislation</h3><p class="m">${fed?"Federal":"State"} drafting jurisdiction · ${introOpts().length?"filing chamber available":"analysis only; no filing authority"}.</p></div><b>${available} / ${T.length} available</b></header>
+ <div class="energy-policy-grid">${T.map((t,i)=>{const blocked=enTemplateBlock(i,ch);return `<article class="energy-policy-card"><div class="energy-policy-card-head"><h4>${esc(t[0])}</h4><small>${EN_TPL_STATE_ONLY.has(i)?"State only":"State or federal"}</small></div><p class="energy-policy-text">${esc(t[2])}</p><p>${esc(t[3])}</p><button type="button" class="s" onclick="eDraft(${i})" ${blocked?"disabled":""}>${blocked?esc(blocked):"Open draft"}</button></article>`}).join("")}</div></section>`
+}
 // ================================================================== stories
 SXC.rate=["#d9a441","coin","Utility rates"];SXC.grid=["#b55a5a","bell","Grid emergency"];SXC.plant=["#5b9a6a","office","Power plant"];SXC.ind=["#c9863e","fire","Employer"];
 for(const o in OUTX)for(const k of["rate","grid","plant","ind"])OUTX[o].w[k]=OUTX[o].w[k]||(o=="dis"&&k=="rate"?1.2:1);
