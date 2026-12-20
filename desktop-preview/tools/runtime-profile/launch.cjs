@@ -21,7 +21,7 @@ function readSafe(root,relative){
  const rel=path.relative(root,fs.realpathSync(p));if(!rel||rel.startsWith(".."+path.sep)||path.isAbsolute(rel)||!fs.statSync(p).isFile())throw Error("Unsafe profile file: "+relative);
  return fs.readFileSync(p)
 }
-const INVENTORY_SHA="188200c4ef96519fdf669e2a9ebfa17f7d5390519de2f75a58ca3dd0f0741ff0";
+const INVENTORY_SHA="73ea9c29d3a885c91d6e9c7f0e7a97c468dd06ff1d7147345b21eacb40fde3aa";
 // Included in the portable launcher at build time. All runtime bytes are
 // allowlisted at build time, then rechecked before binding the loopback port.
 function snapshot(root, profileDir) {
@@ -61,7 +61,7 @@ if(desktop)assert.equal(power,"off","Desktop uses original arithmetic");
     if(nat!==null&&/^[012]$/.test(nat))target.searchParams.set("nat",nat);
     // Design choices are safe presentation options; never carry storage, worker
     // or arithmetic flags from a stale bookmark.
-    for(const [key,allowed] of Object.entries({look:["dusk","ink","studio","original"],leg:["original","M1","M2","A","B"]})){
+    for(const [key,allowed] of Object.entries({look:["dusk","ink","studio","original"],leg:["original","M1","M2","A","B"],graphics:["off"]})){
      const value=params.get(key);if(allowed.includes(value))target.searchParams.set(key,value);
     }
     if(p==="/"||params.toString()!==target.searchParams.toString()){

@@ -1,0 +1,53 @@
+{
+  "parent": "6e871cd8dbd857b7923d8dda1092ea380efa86ee",
+  "originalSource": "031ea104e7d4d6891da07daece9812a9ae60c662",
+  "scope": "Presentation only: Office, Executive, People, Courts, Economy and Energy",
+  "baselineInventory": "188200c4ef96519fdf669e2a9ebfa17f7d5390519de2f75a58ca3dd0f0741ff0",
+  "inventory": "73ea9c29d3a885c91d6e9c7f0e7a97c468dd06ff1d7147345b21eacb40fde3aa",
+  "launcher": "5ebc24009f2861021b591649641f53cc00c9e5ad1bffe43bd04692ca3e6da5f5",
+  "inventoryCount": 1093,
+  "assetCount": 928,
+  "preservedAssetCount": 928,
+  "changed": [
+    {
+      "path": "index.html",
+      "before": "214f5f9bb8b5c679bcedda7a5560dc528a768f95988569b4e2075dc9fd04c3ac",
+      "after": "1d98a33a2b6dea7d32325964effa836a1996778ce39ff335d41c174fb9e9cbed"
+    },
+    {
+      "path": "src/graphics-office.css",
+      "before": null,
+      "after": "61b115a4a2ccdffedb91eec878a8a20d183f04c995916487dff940bd67d084ff"
+    },
+    {
+      "path": "src/graphics-people.css",
+      "before": null,
+      "after": "5abc7f8dc951c8e7c2543e33f646beed4ec4de6535c800d527e24d82d0be2316"
+    },
+    {
+      "path": "src/graphics-data.css",
+      "before": null,
+      "after": "5c646da67bbb1f56c7bcafef04e1e582d7532e7e27916f6e4b9b14aab8de9f51"
+    },
+    {
+      "path": "src/graphics-office.js",
+      "before": null,
+      "after": "4c8ff64cd131347d59e88f3c62056911aa9aac95eeae9b33d6f2f11d22560bfa"
+    },
+    {
+      "path": "src/graphics-data.js",
+      "before": null,
+      "after": "0998b324cf6ef6983a2d5224aa2117ed25747a666536f30431b4e15f5371dfbe"
+    },
+    {
+      "path": "tools/runtime-profile/inventory.json",
+      "before": "188200c4ef96519fdf669e2a9ebfa17f7d5390519de2f75a58ca3dd0f0741ff0",
+      "after": "73ea9c29d3a885c91d6e9c7f0e7a97c468dd06ff1d7147345b21eacb40fde3aa"
+    },
+    {
+      "path": "tools/runtime-profile/launch.cjs",
+      "before": "08304b3ad71f737cb3ac0a4eb22f76c25e56707d40150909b6c738e1fd984e5e",
+      "after": "5ebc24009f2861021b591649641f53cc00c9e5ad1bffe43bd04692ca3e6da5f5"
+    }
+  ]
+}
