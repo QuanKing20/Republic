@@ -1,0 +1,1856 @@
+{
+  "schema": "republic.portrait.additions/1",
+  "count": 36,
+  "identities": [
+    {
+      "id": "cast097",
+      "batch": "batch-09",
+      "face": "woman, South Asian features, warm brown skin, angular cheekbones, subtle oval glasses",
+      "hair": "short natural curls",
+      "color": "brown",
+      "clothing": "gray business-casual jacket",
+      "expression": "gentle smile",
+      "glasses": true,
+      "automatedFlags": [
+        "face detector: 2 faces; manually review",
+        "face detector: 3 faces; manually review"
+      ],
+      "ageTargets": [
+        28,
+        42,
+        57,
+        72,
+        85
+      ],
+      "catalog": {
+        "i": "cast097",
+        "g": 0,
+        "sk": [
+          4,
+          5
+        ],
+        "hc": 1,
+        "fh": 0,
+        "gl": 1,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "files": [
+        "assets/portraits/cast097a.webp",
+        "assets/portraits/cast097b.webp",
+        "assets/portraits/cast097c.webp",
+        "assets/portraits/cast097d.webp",
+        "assets/portraits/cast097e.webp"
+      ],
+      "review": {
+        "status": "manually reviewed in five-stage strip (ages 28/42/57/72/85), accepted",
+        "basis": "consistent frontal head-and-shoulders framing, painted art direction, recognizable identity and age progression, no visible watermark/signature; automated detector flag reviewed and overruled",
+        "ageStagesVerified": true
+      }
+    },
+    {
+      "id": "cast098",
+      "batch": "batch-09",
+      "face": "man, dark brown skin, high cheekbones, hooded eyes, trimmed mustache",
+      "hair": "modern side part",
+      "color": "black",
+      "clothing": "plum blazer",
+      "expression": "warm smile",
+      "glasses": false,
+      "automatedFlags": [
+        "face detector: 2 faces; manually review"
+      ],
+      "ageTargets": [
+        28,
+        42,
+        57,
+        72,
+        85
+      ],
+      "catalog": {
+        "i": "cast098",
+        "g": 2,
+        "sk": [
+          6,
+          7
+        ],
+        "hc": 0,
+        "fh": 1,
+        "gl": 0,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "files": [
+        "assets/portraits/cast098a.webp",
+        "assets/portraits/cast098b.webp",
+        "assets/portraits/cast098c.webp",
+        "assets/portraits/cast098d.webp",
+        "assets/portraits/cast098e.webp"
+      ],
+      "review": {
+        "status": "manually reviewed in five-stage strip (ages 28/42/57/72/85), accepted",
+        "basis": "consistent frontal head-and-shoulders framing, painted art direction, recognizable identity and age progression, no visible watermark/signature; automated detector flag reviewed and overruled",
+        "ageStagesVerified": true
+      }
+    },
+    {
+      "id": "cast100",
+      "batch": "batch-09",
+      "face": "man, fair freckled skin, strong jaw, long face, modern square glasses, clean shaven",
+      "hair": "neat locs",
+      "color": "auburn",
+      "clothing": "light gray blazer",
+      "expression": "confident expression",
+      "glasses": true,
+      "automatedFlags": [
+        "tight face or insufficient headroom; review"
+      ],
+      "ageTargets": [
+        28,
+        42,
+        57,
+        72,
+        85
+      ],
+      "catalog": {
+        "i": "cast100",
+        "g": 2,
+        "sk": [
+          0,
+          1
+        ],
+        "hc": 2,
+        "fh": 0,
+        "gl": 1,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "files": [
+        "assets/portraits/cast100a.webp",
+        "assets/portraits/cast100b.webp",
+        "assets/portraits/cast100c.webp",
+        "assets/portraits/cast100d.webp",
+        "assets/portraits/cast100e.webp"
+      ],
+      "review": {
+        "status": "manually reviewed in five-stage strip (ages 28/42/57/72/85), accepted",
+        "basis": "consistent frontal head-and-shoulders framing, painted art direction, recognizable identity and age progression, no visible watermark/signature; automated detector flag reviewed and overruled",
+        "ageStagesVerified": true
+      }
+    },
+    {
+      "id": "cast102",
+      "batch": "batch-09",
+      "face": "man, pale skin, asymmetric smile, strong nose, clean shaven",
+      "hair": "close-cropped hair",
+      "color": "brown",
+      "clothing": "blue open-collar shirt",
+      "expression": "broad smile",
+      "glasses": false,
+      "automatedFlags": [
+        "tight face or insufficient headroom; review"
+      ],
+      "ageTargets": [
+        28,
+        42,
+        57,
+        72,
+        85
+      ],
+      "catalog": {
+        "i": "cast102",
+        "g": 2,
+        "sk": [
+          0,
+          1
+        ],
+        "hc": 1,
+        "fh": 0,
+        "gl": 0,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "files": [
+        "assets/portraits/cast102a.webp",
+        "assets/portraits/cast102b.webp",
+        "assets/portraits/cast102c.webp",
+        "assets/portraits/cast102d.webp",
+        "assets/portraits/cast102e.webp"
+      ],
+      "review": {
+        "status": "manually reviewed in five-stage strip (ages 28/42/57/72/85), accepted",
+        "basis": "consistent frontal head-and-shoulders framing, painted art direction, recognizable identity and age progression, no visible watermark/signature; automated detector flag reviewed and overruled",
+        "ageStagesVerified": true
+      }
+    },
+    {
+      "id": "cast104",
+      "batch": "batch-09",
+      "face": "man, warm tan skin, long narrow face, clean shaven",
+      "hair": "wavy hair",
+      "color": "black",
+      "clothing": "charcoal suit, white shirt",
+      "expression": "reserved expression",
+      "glasses": false,
+      "automatedFlags": [
+        "face detector: 2 faces; manually review"
+      ],
+      "ageTargets": [
+        28,
+        42,
+        57,
+        72,
+        85
+      ],
+      "catalog": {
+        "i": "cast104",
+        "g": 2,
+        "sk": [
+          2,
+          3
+        ],
+        "hc": 0,
+        "fh": 0,
+        "gl": 0,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "files": [
+        "assets/portraits/cast104a.webp",
+        "assets/portraits/cast104b.webp",
+        "assets/portraits/cast104c.webp",
+        "assets/portraits/cast104d.webp",
+        "assets/portraits/cast104e.webp"
+      ],
+      "review": {
+        "status": "manually reviewed in five-stage strip (ages 28/42/57/72/85), accepted",
+        "basis": "consistent frontal head-and-shoulders framing, painted art direction, recognizable identity and age progression, no visible watermark/signature; automated detector flag reviewed and overruled",
+        "ageStagesVerified": true
+      }
+    },
+    {
+      "id": "cast107",
+      "batch": "batch-09",
+      "face": "woman, olive skin, round full face",
+      "hair": "braided updo",
+      "color": "black",
+      "clothing": "burgundy blazer",
+      "expression": "warm smile",
+      "glasses": false,
+      "automatedFlags": [
+        "tight face or insufficient headroom; review"
+      ],
+      "ageTargets": [
+        28,
+        42,
+        57,
+        72,
+        85
+      ],
+      "catalog": {
+        "i": "cast107",
+        "g": 0,
+        "sk": [
+          2,
+          3,
+          4
+        ],
+        "hc": 0,
+        "fh": 0,
+        "gl": 0,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "files": [
+        "assets/portraits/cast107a.webp",
+        "assets/portraits/cast107b.webp",
+        "assets/portraits/cast107c.webp",
+        "assets/portraits/cast107d.webp",
+        "assets/portraits/cast107e.webp"
+      ],
+      "review": {
+        "status": "manually reviewed in five-stage strip (ages 28/42/57/72/85), accepted",
+        "basis": "consistent frontal head-and-shoulders framing, painted art direction, recognizable identity and age progression, no visible watermark/signature; automated detector flag reviewed and overruled",
+        "ageStagesVerified": true
+      }
+    },
+    {
+      "id": "cast108",
+      "batch": "batch-09",
+      "face": "man, medium brown skin, square jaw, broad nose, thin rectangular glasses, clean shaven",
+      "hair": "short natural coils",
+      "color": "dark brown",
+      "clothing": "navy suit, pale blue shirt",
+      "expression": "reserved expression",
+      "glasses": true,
+      "automatedFlags": [
+        "face detector: 0 faces; manually review",
+        "implausibly small or invalid detection; original framing preserved",
+        "tight face or insufficient headroom; review"
+      ],
+      "ageTargets": [
+        28,
+        42,
+        57,
+        72,
+        85
+      ],
+      "catalog": {
+        "i": "cast108",
+        "g": 2,
+        "sk": [
+          4,
+          5
+        ],
+        "hc": 1,
+        "fh": 0,
+        "gl": 1,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "files": [
+        "assets/portraits/cast108a.webp",
+        "assets/portraits/cast108b.webp",
+        "assets/portraits/cast108c.webp",
+        "assets/portraits/cast108d.webp",
+        "assets/portraits/cast108e.webp"
+      ],
+      "review": {
+        "status": "manually reviewed in five-stage strip (ages 28/42/57/72/85), accepted",
+        "basis": "consistent frontal head-and-shoulders framing, painted art direction, recognizable identity and age progression, no visible watermark/signature; automated detector flag reviewed and overruled",
+        "ageStagesVerified": true
+      }
+    },
+    {
+      "id": "cast109",
+      "batch": "batch-10",
+      "face": "woman, medium brown skin, asymmetric smile, strong nose",
+      "hair": "straight shoulder-length hair",
+      "color": "dark brown",
+      "clothing": "black blazer",
+      "expression": "broad smile",
+      "glasses": false,
+      "automatedFlags": [
+        "tight face or insufficient headroom; review"
+      ],
+      "ageTargets": [
+        28,
+        42,
+        57,
+        72,
+        85
+      ],
+      "catalog": {
+        "i": "cast109",
+        "g": 0,
+        "sk": [
+          4,
+          5
+        ],
+        "hc": 1,
+        "fh": 0,
+        "gl": 0,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "files": [
+        "assets/portraits/cast109a.webp",
+        "assets/portraits/cast109b.webp",
+        "assets/portraits/cast109c.webp",
+        "assets/portraits/cast109d.webp",
+        "assets/portraits/cast109e.webp"
+      ],
+      "review": {
+        "status": "manually reviewed in five-stage strip (ages 28/42/57/72/85), accepted",
+        "basis": "consistent frontal head-and-shoulders framing, painted art direction, recognizable identity and age progression, no visible watermark/signature; automated detector flag reviewed and overruled",
+        "ageStagesVerified": true
+      }
+    },
+    {
+      "id": "cast111",
+      "batch": "batch-10",
+      "face": "woman, deep brown skin, soft heart-shaped face",
+      "hair": "short pixie",
+      "color": "black",
+      "clothing": "modern denim jacket",
+      "expression": "neutral expression",
+      "glasses": false,
+      "automatedFlags": [
+        "tight face or insufficient headroom; review",
+        "face detector: 2 faces; manually review"
+      ],
+      "ageTargets": [
+        28,
+        42,
+        57,
+        72,
+        85
+      ],
+      "catalog": {
+        "i": "cast111",
+        "g": 0,
+        "sk": [
+          6,
+          7
+        ],
+        "hc": 0,
+        "fh": 0,
+        "gl": 0,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "files": [
+        "assets/portraits/cast111a.webp",
+        "assets/portraits/cast111b.webp",
+        "assets/portraits/cast111c.webp",
+        "assets/portraits/cast111d.webp",
+        "assets/portraits/cast111e.webp"
+      ],
+      "review": {
+        "status": "manually reviewed in five-stage strip (ages 28/42/57/72/85), accepted",
+        "basis": "consistent frontal head-and-shoulders framing, painted art direction, recognizable identity and age progression, no visible watermark/signature; automated detector flag reviewed and overruled",
+        "ageStagesVerified": true
+      }
+    },
+    {
+      "id": "cast121",
+      "batch": "batch-11",
+      "face": "woman, fair freckled skin, broad forehead, small chin, modern square glasses",
+      "hair": "asymmetric bob",
+      "color": "auburn",
+      "clothing": "charcoal suit, white shirt",
+      "expression": "neutral expression",
+      "glasses": true,
+      "automatedFlags": [
+        "face detector: 2 faces; manually review",
+        "tight face or insufficient headroom; review"
+      ],
+      "ageTargets": [
+        28,
+        42,
+        57,
+        72,
+        85
+      ],
+      "catalog": {
+        "i": "cast121",
+        "g": 0,
+        "sk": [
+          0,
+          1
+        ],
+        "hc": 2,
+        "fh": 0,
+        "gl": 1,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "files": [
+        "assets/portraits/cast121a.webp",
+        "assets/portraits/cast121b.webp",
+        "assets/portraits/cast121c.webp",
+        "assets/portraits/cast121d.webp",
+        "assets/portraits/cast121e.webp"
+      ],
+      "review": {
+        "status": "manually reviewed in five-stage strip (ages 28/42/57/72/85), accepted",
+        "basis": "consistent frontal head-and-shoulders framing, painted art direction, recognizable identity and age progression, no visible watermark/signature; automated detector flag reviewed and overruled",
+        "ageStagesVerified": true
+      }
+    },
+    {
+      "id": "cast126",
+      "batch": "batch-11",
+      "face": "man, olive skin, strong jaw, long face, light stubble",
+      "hair": "wavy hair",
+      "color": "dark brown",
+      "clothing": "forest green blazer",
+      "expression": "reserved expression",
+      "glasses": false,
+      "automatedFlags": [
+        "face detector: 2 faces; manually review"
+      ],
+      "ageTargets": [
+        28,
+        42,
+        57,
+        72,
+        85
+      ],
+      "catalog": {
+        "i": "cast126",
+        "g": 2,
+        "sk": [
+          2,
+          3,
+          4
+        ],
+        "hc": 1,
+        "fh": 1,
+        "gl": 0,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "files": [
+        "assets/portraits/cast126a.webp",
+        "assets/portraits/cast126b.webp",
+        "assets/portraits/cast126c.webp",
+        "assets/portraits/cast126d.webp",
+        "assets/portraits/cast126e.webp"
+      ],
+      "review": {
+        "status": "manually reviewed in five-stage strip (ages 28/42/57/72/85), accepted",
+        "basis": "consistent frontal head-and-shoulders framing, painted art direction, recognizable identity and age progression, no visible watermark/signature; automated detector flag reviewed and overruled",
+        "ageStagesVerified": true
+      }
+    },
+    {
+      "id": "cast133",
+      "batch": "batch-12",
+      "face": "woman, East Asian features, light skin, square jaw, broad nose",
+      "hair": "low ponytail",
+      "color": "black",
+      "clothing": "blue open-collar shirt",
+      "expression": "warm smile",
+      "glasses": false,
+      "automatedFlags": [
+        "face detector: 2 faces; manually review"
+      ],
+      "ageTargets": [
+        28,
+        42,
+        57,
+        72,
+        85
+      ],
+      "catalog": {
+        "i": "cast133",
+        "g": 0,
+        "sk": [
+          1,
+          2
+        ],
+        "hc": 0,
+        "fh": 0,
+        "gl": 0,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "files": [
+        "assets/portraits/cast133a.webp",
+        "assets/portraits/cast133b.webp",
+        "assets/portraits/cast133c.webp",
+        "assets/portraits/cast133d.webp",
+        "assets/portraits/cast133e.webp"
+      ],
+      "review": {
+        "status": "manually reviewed in five-stage strip (ages 28/42/57/72/85), accepted",
+        "basis": "consistent frontal head-and-shoulders framing, painted art direction, recognizable identity and age progression, no visible watermark/signature; automated detector flag reviewed and overruled",
+        "ageStagesVerified": true
+      }
+    },
+    {
+      "id": "cast134",
+      "batch": "batch-12",
+      "face": "man, East Asian features, medium skin, angular cheekbones, clean shaven",
+      "hair": "neat locs",
+      "color": "brown",
+      "clothing": "charcoal suit, white shirt",
+      "expression": "focused expression",
+      "glasses": false,
+      "automatedFlags": [
+        "tight face or insufficient headroom; review"
+      ],
+      "ageTargets": [
+        28,
+        42,
+        57,
+        72,
+        85
+      ],
+      "catalog": {
+        "i": "cast134",
+        "g": 2,
+        "sk": [
+          2,
+          3,
+          4
+        ],
+        "hc": 1,
+        "fh": 0,
+        "gl": 0,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "files": [
+        "assets/portraits/cast134a.webp",
+        "assets/portraits/cast134b.webp",
+        "assets/portraits/cast134c.webp",
+        "assets/portraits/cast134d.webp",
+        "assets/portraits/cast134e.webp"
+      ],
+      "review": {
+        "status": "manually reviewed in five-stage strip (ages 28/42/57/72/85), accepted",
+        "basis": "consistent frontal head-and-shoulders framing, painted art direction, recognizable identity and age progression, no visible watermark/signature; automated detector flag reviewed and overruled",
+        "ageStagesVerified": true
+      }
+    },
+    {
+      "id": "cast137",
+      "batch": "batch-12",
+      "face": "woman, South Asian features, warm brown skin, heavy brows, wide cheeks, subtle oval glasses",
+      "hair": "natural coils",
+      "color": "dark brown",
+      "clothing": "cobalt blazer",
+      "expression": "thoughtful expression",
+      "glasses": true,
+      "automatedFlags": [
+        "face detector: 2 faces; manually review"
+      ],
+      "ageTargets": [
+        28,
+        42,
+        57,
+        72,
+        85
+      ],
+      "catalog": {
+        "i": "cast137",
+        "g": 0,
+        "sk": [
+          4,
+          5
+        ],
+        "hc": 1,
+        "fh": 0,
+        "gl": 1,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "files": [
+        "assets/portraits/cast137a.webp",
+        "assets/portraits/cast137b.webp",
+        "assets/portraits/cast137c.webp",
+        "assets/portraits/cast137d.webp",
+        "assets/portraits/cast137e.webp"
+      ],
+      "review": {
+        "status": "manually reviewed in five-stage strip (ages 28/42/57/72/85), accepted",
+        "basis": "consistent frontal head-and-shoulders framing, painted art direction, recognizable identity and age progression, no visible watermark/signature; automated detector flag reviewed and overruled",
+        "ageStagesVerified": true
+      }
+    },
+    {
+      "id": "cast140",
+      "batch": "batch-12",
+      "face": "man, fair freckled skin, asymmetric smile, strong nose, modern square glasses, clean shaven",
+      "hair": "short natural coils",
+      "color": "blond",
+      "clothing": "plum blazer",
+      "expression": "broad smile",
+      "glasses": true,
+      "automatedFlags": [
+        "tight face or insufficient headroom; review"
+      ],
+      "ageTargets": [
+        28,
+        42,
+        57,
+        72,
+        85
+      ],
+      "catalog": {
+        "i": "cast140",
+        "g": 2,
+        "sk": [
+          0,
+          1
+        ],
+        "hc": 3,
+        "fh": 0,
+        "gl": 1,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "files": [
+        "assets/portraits/cast140a.webp",
+        "assets/portraits/cast140b.webp",
+        "assets/portraits/cast140c.webp",
+        "assets/portraits/cast140d.webp",
+        "assets/portraits/cast140e.webp"
+      ],
+      "review": {
+        "status": "manually reviewed in five-stage strip (ages 28/42/57/72/85), accepted",
+        "basis": "consistent frontal head-and-shoulders framing, painted art direction, recognizable identity and age progression, no visible watermark/signature; automated detector flag reviewed and overruled",
+        "ageStagesVerified": true
+      }
+    },
+    {
+      "id": "cast145",
+      "batch": "batch-13",
+      "face": "woman, warm tan skin, angular cheekbones, modern square glasses",
+      "hair": "straight shoulder-length hair",
+      "color": "dark brown",
+      "clothing": "navy knit jacket",
+      "expression": "confident expression",
+      "glasses": true,
+      "automatedFlags": [
+        "face detector: 2 faces; manually review"
+      ],
+      "ageTargets": [
+        28,
+        42,
+        57,
+        72,
+        85
+      ],
+      "catalog": {
+        "i": "cast145",
+        "g": 0,
+        "sk": [
+          2,
+          3
+        ],
+        "hc": 1,
+        "fh": 0,
+        "gl": 1,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "files": [
+        "assets/portraits/cast145a.webp",
+        "assets/portraits/cast145b.webp",
+        "assets/portraits/cast145c.webp",
+        "assets/portraits/cast145d.webp",
+        "assets/portraits/cast145e.webp"
+      ],
+      "review": {
+        "status": "manually reviewed in five-stage strip (ages 28/42/57/72/85), accepted",
+        "basis": "consistent frontal head-and-shoulders framing, painted art direction, recognizable identity and age progression, no visible watermark/signature; automated detector flag reviewed and overruled",
+        "ageStagesVerified": true
+      }
+    },
+    {
+      "id": "cast146",
+      "batch": "batch-13",
+      "face": "man, olive skin, soft heart-shaped face, short beard",
+      "hair": "neat locs",
+      "color": "dark brown",
+      "clothing": "blue open-collar shirt",
+      "expression": "focused expression",
+      "glasses": false,
+      "automatedFlags": [
+        "tight face or insufficient headroom; review"
+      ],
+      "ageTargets": [
+        28,
+        42,
+        57,
+        72,
+        85
+      ],
+      "catalog": {
+        "i": "cast146",
+        "g": 2,
+        "sk": [
+          2,
+          3,
+          4
+        ],
+        "hc": 1,
+        "fh": 1,
+        "gl": 0,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "files": [
+        "assets/portraits/cast146a.webp",
+        "assets/portraits/cast146b.webp",
+        "assets/portraits/cast146c.webp",
+        "assets/portraits/cast146d.webp",
+        "assets/portraits/cast146e.webp"
+      ],
+      "review": {
+        "status": "manually reviewed in five-stage strip (ages 28/42/57/72/85), accepted",
+        "basis": "consistent frontal head-and-shoulders framing, painted art direction, recognizable identity and age progression, no visible watermark/signature; automated detector flag reviewed and overruled",
+        "ageStagesVerified": true
+      }
+    },
+    {
+      "id": "cast155",
+      "batch": "batch-13",
+      "face": "woman, East Asian features, medium skin, broad forehead, small chin",
+      "hair": "long waves",
+      "color": "brown",
+      "clothing": "gray business-casual jacket",
+      "expression": "gentle smile",
+      "glasses": false,
+      "automatedFlags": [
+        "face detector: 2 faces; manually review"
+      ],
+      "ageTargets": [
+        28,
+        42,
+        57,
+        72,
+        85
+      ],
+      "catalog": {
+        "i": "cast155",
+        "g": 0,
+        "sk": [
+          2,
+          3,
+          4
+        ],
+        "hc": 1,
+        "fh": 0,
+        "gl": 0,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "files": [
+        "assets/portraits/cast155a.webp",
+        "assets/portraits/cast155b.webp",
+        "assets/portraits/cast155c.webp",
+        "assets/portraits/cast155d.webp",
+        "assets/portraits/cast155e.webp"
+      ],
+      "review": {
+        "status": "manually reviewed in five-stage strip (ages 28/42/57/72/85), accepted",
+        "basis": "consistent frontal head-and-shoulders framing, painted art direction, recognizable identity and age progression, no visible watermark/signature; automated detector flag reviewed and overruled",
+        "ageStagesVerified": true
+      }
+    },
+    {
+      "id": "cast161",
+      "batch": "batch-14",
+      "face": "woman, fair freckled skin, broad forehead, small chin, thin rectangular glasses",
+      "hair": "short natural curls",
+      "color": "brown",
+      "clothing": "forest green blazer",
+      "expression": "confident expression",
+      "glasses": true,
+      "automatedFlags": [
+        "face detector: 2 faces; manually review"
+      ],
+      "ageTargets": [
+        28,
+        42,
+        57,
+        72,
+        85
+      ],
+      "catalog": {
+        "i": "cast161",
+        "g": 0,
+        "sk": [
+          0,
+          1
+        ],
+        "hc": 1,
+        "fh": 0,
+        "gl": 1,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "files": [
+        "assets/portraits/cast161a.webp",
+        "assets/portraits/cast161b.webp",
+        "assets/portraits/cast161c.webp",
+        "assets/portraits/cast161d.webp",
+        "assets/portraits/cast161e.webp"
+      ],
+      "review": {
+        "status": "manually reviewed in five-stage strip (ages 28/42/57/72/85), accepted",
+        "basis": "consistent frontal head-and-shoulders framing, painted art direction, recognizable identity and age progression, no visible watermark/signature; automated detector flag reviewed and overruled",
+        "ageStagesVerified": true
+      }
+    },
+    {
+      "id": "cast171",
+      "batch": "batch-15",
+      "face": "woman, deep brown skin, square jaw, broad nose",
+      "hair": "asymmetric bob",
+      "color": "brown",
+      "clothing": "light gray blazer",
+      "expression": "confident expression",
+      "glasses": false,
+      "automatedFlags": [
+        "face detector: 2 faces; manually review"
+      ],
+      "ageTargets": [
+        28,
+        42,
+        57,
+        72,
+        85
+      ],
+      "catalog": {
+        "i": "cast171",
+        "g": 0,
+        "sk": [
+          6,
+          7
+        ],
+        "hc": 1,
+        "fh": 0,
+        "gl": 0,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "files": [
+        "assets/portraits/cast171a.webp",
+        "assets/portraits/cast171b.webp",
+        "assets/portraits/cast171c.webp",
+        "assets/portraits/cast171d.webp",
+        "assets/portraits/cast171e.webp"
+      ],
+      "review": {
+        "status": "manually reviewed in five-stage strip (ages 28/42/57/72/85), accepted",
+        "basis": "consistent frontal head-and-shoulders framing, painted art direction, recognizable identity and age progression, no visible watermark/signature; automated detector flag reviewed and overruled",
+        "ageStagesVerified": true
+      }
+    },
+    {
+      "id": "cast172",
+      "batch": "batch-15",
+      "face": "man, East Asian features, light skin, strong jaw, long face, modern square glasses, light stubble",
+      "hair": "short textured crop",
+      "color": "brown",
+      "clothing": "light gray blazer",
+      "expression": "warm smile",
+      "glasses": true,
+      "automatedFlags": [
+        "tight face or insufficient headroom; review",
+        "face detector: 2 faces; manually review"
+      ],
+      "ageTargets": [
+        28,
+        42,
+        57,
+        72,
+        85
+      ],
+      "catalog": {
+        "i": "cast172",
+        "g": 2,
+        "sk": [
+          1,
+          2
+        ],
+        "hc": 1,
+        "fh": 1,
+        "gl": 1,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "files": [
+        "assets/portraits/cast172a.webp",
+        "assets/portraits/cast172b.webp",
+        "assets/portraits/cast172c.webp",
+        "assets/portraits/cast172d.webp",
+        "assets/portraits/cast172e.webp"
+      ],
+      "review": {
+        "status": "manually reviewed in five-stage strip (ages 28/42/57/72/85), accepted",
+        "basis": "consistent frontal head-and-shoulders framing, painted art direction, recognizable identity and age progression, no visible watermark/signature; automated detector flag reviewed and overruled",
+        "ageStagesVerified": true
+      }
+    },
+    {
+      "id": "cast185",
+      "batch": "batch-16",
+      "face": "woman, warm tan skin, angular cheekbones, modern square glasses",
+      "hair": "braided updo",
+      "color": "black",
+      "clothing": "gray business-casual jacket",
+      "expression": "gentle smile",
+      "glasses": true,
+      "automatedFlags": [
+        "face detector: 2 faces; manually review"
+      ],
+      "ageTargets": [
+        28,
+        42,
+        57,
+        72,
+        85
+      ],
+      "catalog": {
+        "i": "cast185",
+        "g": 0,
+        "sk": [
+          2,
+          3
+        ],
+        "hc": 0,
+        "fh": 0,
+        "gl": 1,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "files": [
+        "assets/portraits/cast185a.webp",
+        "assets/portraits/cast185b.webp",
+        "assets/portraits/cast185c.webp",
+        "assets/portraits/cast185d.webp",
+        "assets/portraits/cast185e.webp"
+      ],
+      "review": {
+        "status": "manually reviewed in five-stage strip (ages 28/42/57/72/85), accepted",
+        "basis": "consistent frontal head-and-shoulders framing, painted art direction, recognizable identity and age progression, no visible watermark/signature; automated detector flag reviewed and overruled",
+        "ageStagesVerified": true
+      }
+    },
+    {
+      "id": "cast188",
+      "batch": "batch-16",
+      "face": "man, medium brown skin, wide-set eyes, oval face, thin rectangular glasses, trimmed mustache",
+      "hair": "short textured crop",
+      "color": "brown",
+      "clothing": "light gray blazer",
+      "expression": "warm smile",
+      "glasses": true,
+      "automatedFlags": [
+        "face detector: 2 faces; manually review",
+        "tight face or insufficient headroom; review"
+      ],
+      "ageTargets": [
+        28,
+        42,
+        57,
+        72,
+        85
+      ],
+      "catalog": {
+        "i": "cast188",
+        "g": 2,
+        "sk": [
+          4,
+          5
+        ],
+        "hc": 1,
+        "fh": 1,
+        "gl": 1,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "files": [
+        "assets/portraits/cast188a.webp",
+        "assets/portraits/cast188b.webp",
+        "assets/portraits/cast188c.webp",
+        "assets/portraits/cast188d.webp",
+        "assets/portraits/cast188e.webp"
+      ],
+      "review": {
+        "status": "manually reviewed in five-stage strip (ages 28/42/57/72/85), accepted",
+        "basis": "consistent frontal head-and-shoulders framing, painted art direction, recognizable identity and age progression, no visible watermark/signature; automated detector flag reviewed and overruled",
+        "ageStagesVerified": true
+      }
+    },
+    {
+      "id": "cast189",
+      "batch": "batch-16",
+      "face": "woman, medium brown skin, asymmetric smile, strong nose",
+      "hair": "layered bob",
+      "color": "brown",
+      "clothing": "navy suit, pale blue shirt",
+      "expression": "reserved expression",
+      "glasses": false,
+      "automatedFlags": [
+        "face detector: 2 faces; manually review"
+      ],
+      "ageTargets": [
+        28,
+        42,
+        57,
+        72,
+        85
+      ],
+      "catalog": {
+        "i": "cast189",
+        "g": 0,
+        "sk": [
+          4,
+          5
+        ],
+        "hc": 1,
+        "fh": 0,
+        "gl": 0,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "files": [
+        "assets/portraits/cast189a.webp",
+        "assets/portraits/cast189b.webp",
+        "assets/portraits/cast189c.webp",
+        "assets/portraits/cast189d.webp",
+        "assets/portraits/cast189e.webp"
+      ],
+      "review": {
+        "status": "manually reviewed in five-stage strip (ages 28/42/57/72/85), accepted",
+        "basis": "consistent frontal head-and-shoulders framing, painted art direction, recognizable identity and age progression, no visible watermark/signature; automated detector flag reviewed and overruled",
+        "ageStagesVerified": true
+      }
+    },
+    {
+      "id": "cast197",
+      "batch": "batch-17",
+      "face": "woman, South Asian features, warm brown skin, broad forehead, small chin",
+      "hair": "sleek bun",
+      "color": "brown",
+      "clothing": "plum blazer",
+      "expression": "focused expression",
+      "glasses": false,
+      "automatedFlags": [
+        "face detector: 2 faces; manually review"
+      ],
+      "ageTargets": [
+        28,
+        42,
+        57,
+        72,
+        85
+      ],
+      "catalog": {
+        "i": "cast197",
+        "g": 0,
+        "sk": [
+          4,
+          5
+        ],
+        "hc": 1,
+        "fh": 0,
+        "gl": 0,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "files": [
+        "assets/portraits/cast197a.webp",
+        "assets/portraits/cast197b.webp",
+        "assets/portraits/cast197c.webp",
+        "assets/portraits/cast197d.webp",
+        "assets/portraits/cast197e.webp"
+      ],
+      "review": {
+        "status": "manually reviewed in five-stage strip (ages 28/42/57/72/85), accepted",
+        "basis": "consistent frontal head-and-shoulders framing, painted art direction, recognizable identity and age progression, no visible watermark/signature; automated detector flag reviewed and overruled",
+        "ageStagesVerified": true
+      }
+    },
+    {
+      "id": "cast203",
+      "batch": "batch-17",
+      "face": "woman, pale skin, asymmetric smile, strong nose",
+      "hair": "natural coils",
+      "color": "brown",
+      "clothing": "gray business-casual jacket",
+      "expression": "neutral expression",
+      "glasses": false,
+      "automatedFlags": [
+        "face detector: 2 faces; manually review"
+      ],
+      "ageTargets": [
+        28,
+        42,
+        57,
+        72,
+        85
+      ],
+      "catalog": {
+        "i": "cast203",
+        "g": 0,
+        "sk": [
+          0,
+          1
+        ],
+        "hc": 1,
+        "fh": 0,
+        "gl": 0,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "files": [
+        "assets/portraits/cast203a.webp",
+        "assets/portraits/cast203b.webp",
+        "assets/portraits/cast203c.webp",
+        "assets/portraits/cast203d.webp",
+        "assets/portraits/cast203e.webp"
+      ],
+      "review": {
+        "status": "manually reviewed in five-stage strip (ages 28/42/57/72/85), accepted",
+        "basis": "consistent frontal head-and-shoulders framing, painted art direction, recognizable identity and age progression, no visible watermark/signature; automated detector flag reviewed and overruled",
+        "ageStagesVerified": true
+      }
+    },
+    {
+      "id": "cast207",
+      "batch": "batch-18",
+      "face": "woman, olive skin, soft heart-shaped face",
+      "hair": "asymmetric bob",
+      "color": "black",
+      "clothing": "plum blazer",
+      "expression": "thoughtful expression",
+      "glasses": false,
+      "automatedFlags": [
+        "face detector: 2 faces; manually review"
+      ],
+      "ageTargets": [
+        28,
+        42,
+        57,
+        72,
+        85
+      ],
+      "catalog": {
+        "i": "cast207",
+        "g": 0,
+        "sk": [
+          2,
+          3,
+          4
+        ],
+        "hc": 0,
+        "fh": 0,
+        "gl": 0,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "files": [
+        "assets/portraits/cast207a.webp",
+        "assets/portraits/cast207b.webp",
+        "assets/portraits/cast207c.webp",
+        "assets/portraits/cast207d.webp",
+        "assets/portraits/cast207e.webp"
+      ],
+      "review": {
+        "status": "manually reviewed in five-stage strip (ages 28/42/57/72/85), accepted",
+        "basis": "consistent frontal head-and-shoulders framing, painted art direction, recognizable identity and age progression, no visible watermark/signature; automated detector flag reviewed and overruled",
+        "ageStagesVerified": true
+      }
+    },
+    {
+      "id": "cast211",
+      "batch": "batch-18",
+      "face": "woman, deep brown skin, broad forehead, small chin",
+      "hair": "short natural curls",
+      "color": "brown",
+      "clothing": "black blazer",
+      "expression": "broad smile",
+      "glasses": false,
+      "automatedFlags": [
+        "face detector: 2 faces; manually review"
+      ],
+      "ageTargets": [
+        28,
+        42,
+        57,
+        72,
+        85
+      ],
+      "catalog": {
+        "i": "cast211",
+        "g": 0,
+        "sk": [
+          6,
+          7
+        ],
+        "hc": 1,
+        "fh": 0,
+        "gl": 0,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "files": [
+        "assets/portraits/cast211a.webp",
+        "assets/portraits/cast211b.webp",
+        "assets/portraits/cast211c.webp",
+        "assets/portraits/cast211d.webp",
+        "assets/portraits/cast211e.webp"
+      ],
+      "review": {
+        "status": "manually reviewed in five-stage strip (ages 28/42/57/72/85), accepted",
+        "basis": "consistent frontal head-and-shoulders framing, painted art direction, recognizable identity and age progression, no visible watermark/signature; automated detector flag reviewed and overruled",
+        "ageStagesVerified": true
+      }
+    },
+    {
+      "id": "cast223",
+      "batch": "batch-19",
+      "face": "woman, pale skin, angular cheekbones",
+      "hair": "straight shoulder-length hair",
+      "color": "dark brown",
+      "clothing": "plum blazer",
+      "expression": "broad smile",
+      "glasses": false,
+      "automatedFlags": [
+        "face detector: 2 faces; manually review"
+      ],
+      "ageTargets": [
+        28,
+        42,
+        57,
+        72,
+        85
+      ],
+      "catalog": {
+        "i": "cast223",
+        "g": 0,
+        "sk": [
+          0,
+          1
+        ],
+        "hc": 1,
+        "fh": 0,
+        "gl": 0,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "files": [
+        "assets/portraits/cast223a.webp",
+        "assets/portraits/cast223b.webp",
+        "assets/portraits/cast223c.webp",
+        "assets/portraits/cast223d.webp",
+        "assets/portraits/cast223e.webp"
+      ],
+      "review": {
+        "status": "manually reviewed in five-stage strip (ages 28/42/57/72/85), accepted",
+        "basis": "consistent frontal head-and-shoulders framing, painted art direction, recognizable identity and age progression, no visible watermark/signature; automated detector flag reviewed and overruled",
+        "ageStagesVerified": true
+      }
+    },
+    {
+      "id": "cast225",
+      "batch": "batch-19",
+      "face": "woman, warm tan skin, soft heart-shaped face, subtle oval glasses",
+      "hair": "braided updo",
+      "color": "brown",
+      "clothing": "forest green blazer",
+      "expression": "broad smile",
+      "glasses": true,
+      "automatedFlags": [
+        "face detector: 2 faces; manually review"
+      ],
+      "ageTargets": [
+        28,
+        42,
+        57,
+        72,
+        85
+      ],
+      "catalog": {
+        "i": "cast225",
+        "g": 0,
+        "sk": [
+          2,
+          3
+        ],
+        "hc": 1,
+        "fh": 0,
+        "gl": 1,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "files": [
+        "assets/portraits/cast225a.webp",
+        "assets/portraits/cast225b.webp",
+        "assets/portraits/cast225c.webp",
+        "assets/portraits/cast225d.webp",
+        "assets/portraits/cast225e.webp"
+      ],
+      "review": {
+        "status": "manually reviewed in five-stage strip (ages 28/42/57/72/85), accepted",
+        "basis": "consistent frontal head-and-shoulders framing, painted art direction, recognizable identity and age progression, no visible watermark/signature; automated detector flag reviewed and overruled",
+        "ageStagesVerified": true
+      }
+    },
+    {
+      "id": "cast228",
+      "batch": "batch-19",
+      "face": "man, medium brown skin, heavy brows, wide cheeks, modern square glasses, light stubble",
+      "hair": "short textured crop",
+      "color": "brown",
+      "clothing": "blue open-collar shirt",
+      "expression": "thoughtful expression",
+      "glasses": true,
+      "automatedFlags": [
+        "tight face or insufficient headroom; review"
+      ],
+      "ageTargets": [
+        28,
+        42,
+        57,
+        72,
+        85
+      ],
+      "catalog": {
+        "i": "cast228",
+        "g": 2,
+        "sk": [
+          4,
+          5
+        ],
+        "hc": 1,
+        "fh": 1,
+        "gl": 1,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "files": [
+        "assets/portraits/cast228a.webp",
+        "assets/portraits/cast228b.webp",
+        "assets/portraits/cast228c.webp",
+        "assets/portraits/cast228d.webp",
+        "assets/portraits/cast228e.webp"
+      ],
+      "review": {
+        "status": "manually reviewed in five-stage strip (ages 28/42/57/72/85), accepted",
+        "basis": "consistent frontal head-and-shoulders framing, painted art direction, recognizable identity and age progression, no visible watermark/signature; automated detector flag reviewed and overruled",
+        "ageStagesVerified": true
+      }
+    },
+    {
+      "id": "cast235",
+      "batch": "batch-20",
+      "face": "woman, East Asian features, medium skin, wide-set eyes, oval face",
+      "hair": "natural coils",
+      "color": "black",
+      "clothing": "black blazer",
+      "expression": "focused expression",
+      "glasses": false,
+      "automatedFlags": [
+        "face detector: 2 faces; manually review"
+      ],
+      "ageTargets": [
+        28,
+        42,
+        57,
+        72,
+        85
+      ],
+      "catalog": {
+        "i": "cast235",
+        "g": 0,
+        "sk": [
+          2,
+          3,
+          4
+        ],
+        "hc": 0,
+        "fh": 0,
+        "gl": 0,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "files": [
+        "assets/portraits/cast235a.webp",
+        "assets/portraits/cast235b.webp",
+        "assets/portraits/cast235c.webp",
+        "assets/portraits/cast235d.webp",
+        "assets/portraits/cast235e.webp"
+      ],
+      "review": {
+        "status": "manually reviewed in five-stage strip (ages 28/42/57/72/85), accepted",
+        "basis": "consistent frontal head-and-shoulders framing, painted art direction, recognizable identity and age progression, no visible watermark/signature; automated detector flag reviewed and overruled",
+        "ageStagesVerified": true
+      }
+    },
+    {
+      "id": "cast249",
+      "batch": "batch-21",
+      "face": "woman, medium brown skin, broad forehead, small chin, thin rectangular glasses",
+      "hair": "sleek bun",
+      "color": "black",
+      "clothing": "charcoal suit, white shirt",
+      "expression": "reserved expression",
+      "glasses": true,
+      "automatedFlags": [
+        "face detector: 2 faces; manually review"
+      ],
+      "ageTargets": [
+        28,
+        42,
+        57,
+        72,
+        85
+      ],
+      "catalog": {
+        "i": "cast249",
+        "g": 0,
+        "sk": [
+          4,
+          5
+        ],
+        "hc": 0,
+        "fh": 0,
+        "gl": 1,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "files": [
+        "assets/portraits/cast249a.webp",
+        "assets/portraits/cast249b.webp",
+        "assets/portraits/cast249c.webp",
+        "assets/portraits/cast249d.webp",
+        "assets/portraits/cast249e.webp"
+      ],
+      "review": {
+        "status": "manually reviewed in five-stage strip (ages 28/42/57/72/85), accepted",
+        "basis": "consistent frontal head-and-shoulders framing, painted art direction, recognizable identity and age progression, no visible watermark/signature; automated detector flag reviewed and overruled",
+        "ageStagesVerified": true
+      }
+    },
+    {
+      "id": "cast258",
+      "batch": "batch-22",
+      "face": "man, dark brown skin, strong jaw, long face, clean shaven",
+      "hair": "bald",
+      "color": "black",
+      "clothing": "maroon sweater",
+      "expression": "warm smile",
+      "glasses": false,
+      "automatedFlags": [
+        "tight face or insufficient headroom; review"
+      ],
+      "ageTargets": [
+        28,
+        42,
+        57,
+        72,
+        85
+      ],
+      "catalog": {
+        "i": "cast258",
+        "g": 2,
+        "sk": [
+          6,
+          7
+        ],
+        "hc": 0,
+        "fh": 0,
+        "gl": 0,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "files": [
+        "assets/portraits/cast258a.webp",
+        "assets/portraits/cast258b.webp",
+        "assets/portraits/cast258c.webp",
+        "assets/portraits/cast258d.webp",
+        "assets/portraits/cast258e.webp"
+      ],
+      "review": {
+        "status": "manually reviewed in five-stage strip (ages 28/42/57/72/85), accepted",
+        "basis": "consistent frontal head-and-shoulders framing, painted art direction, recognizable identity and age progression, no visible watermark/signature; automated detector flag reviewed and overruled",
+        "ageStagesVerified": true
+      }
+    },
+    {
+      "id": "cast281",
+      "batch": "batch-24",
+      "face": "woman, fair freckled skin, high cheekbones, hooded eyes, subtle oval glasses",
+      "hair": "short pixie",
+      "color": "brown",
+      "clothing": "maroon sweater",
+      "expression": "gentle smile",
+      "glasses": true,
+      "automatedFlags": [
+        "tight face or insufficient headroom; review"
+      ],
+      "ageTargets": [
+        28,
+        42,
+        57,
+        72,
+        85
+      ],
+      "catalog": {
+        "i": "cast281",
+        "g": 0,
+        "sk": [
+          0,
+          1
+        ],
+        "hc": 1,
+        "fh": 0,
+        "gl": 1,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "files": [
+        "assets/portraits/cast281a.webp",
+        "assets/portraits/cast281b.webp",
+        "assets/portraits/cast281c.webp",
+        "assets/portraits/cast281d.webp",
+        "assets/portraits/cast281e.webp"
+      ],
+      "review": {
+        "status": "manually reviewed in five-stage strip (ages 28/42/57/72/85), accepted",
+        "basis": "consistent frontal head-and-shoulders framing, painted art direction, recognizable identity and age progression, no visible watermark/signature; automated detector flag reviewed and overruled",
+        "ageStagesVerified": true
+      }
+    },
+    {
+      "id": "cast291",
+      "batch": "batch-25",
+      "face": "woman, deep brown skin, angular cheekbones",
+      "hair": "layered bob",
+      "color": "brown",
+      "clothing": "forest green blazer",
+      "expression": "confident expression",
+      "glasses": false,
+      "automatedFlags": [
+        "face detector: 2 faces; manually review"
+      ],
+      "ageTargets": [
+        28,
+        42,
+        57,
+        72,
+        85
+      ],
+      "catalog": {
+        "i": "cast291",
+        "g": 0,
+        "sk": [
+          6,
+          7
+        ],
+        "hc": 1,
+        "fh": 0,
+        "gl": 0,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "files": [
+        "assets/portraits/cast291a.webp",
+        "assets/portraits/cast291b.webp",
+        "assets/portraits/cast291c.webp",
+        "assets/portraits/cast291d.webp",
+        "assets/portraits/cast291e.webp"
+      ],
+      "review": {
+        "status": "manually reviewed in five-stage strip (ages 28/42/57/72/85), accepted",
+        "basis": "consistent frontal head-and-shoulders framing, painted art direction, recognizable identity and age progression, no visible watermark/signature; automated detector flag reviewed and overruled",
+        "ageStagesVerified": true
+      }
+    }
+  ]
+}
