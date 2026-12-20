@@ -233,10 +233,17 @@ function afterPass(b,ch,V){b.pass[ch]=1;b.ver[ch]=V;const o=oth(ch);
  if(o&&ch!=b.org&&JSON.stringify(b.ver[b.org])!=JSON.stringify(V)){b.st="conference";log(b,ch,"transfer",`The ${CHN[ch]} passed a different version; a conference committee is needed.`);return}
  b.st="exec";b.fin=V}
 function conference(b){const a=b.ver[b.org],o=oth(b.org),B=b.ver[o],Cs=[b.org,o].map(c=>{const C=cmte(c,b.cm),ms=members(c);return[who(C.chair),who(C.rank),...ms.filter(m=>C.mem.includes(m.id)).sort((x,y)=>Math.abs(x.ideo)-Math.abs(y.ideo)).slice(0,2)].filter(Boolean)}),conf=[...new Set(Cs.flat())];
- const key=p=>[p.t,p.k||"",p.area||"",p.cat||"",p.above||"",p.below||""].join("|"),mb=new Map(B.map(p=>[key(p),p])),P=[],drop=[];
- for(const p of a){const q=mb.get(key(p));if(q){const m={...p};for(const f of NUMF)if(typeof p[f]=="number"&&typeof q[f]=="number")m[f]=+((p[f]+q[f])/2).toFixed(2);if(p.units)m.units=Math.max(1,Math.round((p.units+q.units)/2));P.push(m);mb.delete(key(p))}else P.push(p)}
- for(const q of mb.values())P.push(q);
- const lone=P.filter(p=>!a.some(x=>key(x)==key(p))||!B.some(x=>key(x)==key(p))),yes=conf.filter(m=>m.P?vote(G.me,bv(b,P))>0:vote(m,bv(b,P))>0).length;
+ const key=p=>[p.t,p.k||"",p.area||"",p.cat||"",p.above||"",p.below||""].join("|"),mb=new Map(),used=new Set(),pairs=new Map(),P=[],lone=[],drop=[];
+ // Repeated provisions in one category are separate measures. Reserve unchanged
+ // occurrences first, then match the remaining occurrences in chamber order.
+ const sig=p=>JSON.stringify(Object.keys(p).sort().map(k=>[k,p[k]]));
+ B.forEach((p,j)=>{const k=key(p);if(!mb.has(k))mb.set(k,[]);mb.get(k).push(j)});
+ const pair=(i,j)=>{pairs.set(i,j);used.add(j)},bs=B.map(sig);
+ a.forEach((p,i)=>{const s=sig(p),j=(mb.get(key(p))||[]).find(j=>!used.has(j)&&bs[j]===s);if(j!==undefined)pair(i,j)});
+ a.forEach((p,i)=>{if(pairs.has(i))return;const j=(mb.get(key(p))||[]).find(j=>!used.has(j));if(j!==undefined)pair(i,j)});
+ a.forEach((p,i)=>{if(pairs.has(i)){const q=B[pairs.get(i)],m={...p};for(const f of NUMF)if(typeof p[f]=="number"&&typeof q[f]=="number")m[f]=+((p[f]+q[f])/2).toFixed(2);if(p.units)m.units=Math.max(1,Math.round((p.units+q.units)/2));P.push(m)}else{P.push(p);lone.push(p)}});
+ B.forEach((q,j)=>{if(!used.has(j)){P.push(q);lone.push(q)}});
+ const yes=conf.filter(m=>m.P?vote(G.me,bv(b,P))>0:vote(m,bv(b,P))>0).length;
  let final=P;if(lone.length&&yes*2<=conf.length){final=P.filter(p=>!lone.includes(p));drop.push(...lone.map(p=>p.t))}
  log(b,b.ch,"conference",`Conference committee (${conf.length} conferees) agreed on a compromise averaging both versions${drop.length?`; dropped provisions in only one version (${drop.join(", ")})`:""}.`);
  if(!final.length)return kill(b,b.ch,"Conference produced an empty bill.");
