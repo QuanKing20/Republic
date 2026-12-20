@@ -1,0 +1,115 @@
+{
+  "schema": "republic.portrait.audit/1",
+  "created": "2026-12-20T20:22:43.602Z",
+  "catalog": {
+    "identities": 136,
+    "files": 680,
+    "bytes": 16400846,
+    "uniquePayloads": 680,
+    "duplicatePayloads": 0,
+    "orphanFiles": 0
+  },
+  "decode": {
+    "ok": 680,
+    "total": 680,
+    "dimensions": {
+      "588x735": 1,
+      "580x725": 1,
+      "582x728": 1,
+      "598x748": 1,
+      "575x719": 1,
+      "640x800": 675
+    }
+  },
+  "issues": [],
+  "duplicatedPayloadFiles": [],
+  "orphanFiles": [],
+  "coverageByPresentationSkin": {
+    "0:2": 33,
+    "0:3": 28,
+    "2:0": 13,
+    "2:1": 18,
+    "0:0": 14,
+    "0:1": 19,
+    "0:4": 34,
+    "2:4": 28,
+    "2:5": 15,
+    "0:6": 13,
+    "0:7": 13,
+    "2:2": 21,
+    "2:3": 16,
+    "0:5": 15,
+    "2:6": 12,
+    "2:7": 12
+  },
+  "repeatedFaceScreen": {
+    "method": "32x32 grayscale face-region Pearson correlation across all catalog stages; screen only, not biometric or identity certification",
+    "threshold": 0.82,
+    "pairs": []
+  },
+  "ageContinuityScreen": {
+    "method": "consecutive-stage face-region correlation within each identity; low values need visual review",
+    "lowest": [
+      {
+        "i": "cast118",
+        "minConsecutive": 0.0543
+      },
+      {
+        "i": "cast112",
+        "minConsecutive": 0.2459
+      },
+      {
+        "i": "cast185",
+        "minConsecutive": 0.2696
+      },
+      {
+        "i": "cast277",
+        "minConsecutive": 0.2875
+      },
+      {
+        "i": "cast220",
+        "minConsecutive": 0.2886
+      },
+      {
+        "i": "cast130",
+        "minConsecutive": 0.2923
+      },
+      {
+        "i": "cast103",
+        "minConsecutive": 0.3107
+      },
+      {
+        "i": "cast145",
+        "minConsecutive": 0.4048
+      },
+      {
+        "i": "cast075",
+        "minConsecutive": 0.4695
+      },
+      {
+        "i": "cast262",
+        "minConsecutive": 0.4772
+      },
+      {
+        "i": "cast135",
+        "minConsecutive": 0.569
+      },
+      {
+        "i": "cast257",
+        "minConsecutive": 0.6331
+      },
+      {
+        "i": "cast028",
+        "minConsecutive": 0.7109
+      },
+      {
+        "i": "cast265",
+        "minConsecutive": 0.7134
+      },
+      {
+        "i": "cast090",
+        "minConsecutive": 0.7358
+      }
+    ]
+  }
+}

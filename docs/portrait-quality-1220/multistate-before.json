@@ -1,0 +1,448 @@
+{
+  "summary": {
+    "label": "before",
+    "root": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\qa-report\\portraits\\baseline-src",
+    "created": "2026-12-20T20:18:14.373Z",
+    "renderSavePass": true,
+    "uniqueAllocationDisplayed": false,
+    "cases": 8,
+    "observations": 16,
+    "rows": 576,
+    "painted": 576,
+    "decoded": 576,
+    "fallback": 0,
+    "duplicateFiles": 58,
+    "sharedFaces": 124,
+    "metadataIncompatible": 0,
+    "saveRoundTripPass": 16,
+    "library": 100,
+    "errors": []
+  },
+  "rows": [
+    {
+      "st": "OH",
+      "pt": "D",
+      "sd": 7,
+      "q0": {
+        "q": 0,
+        "cards": 36,
+        "painted": 36,
+        "fallback": 0,
+        "decoded": 36,
+        "duplicateFiles": 3,
+        "sharedFaces": 7,
+        "assigned": 36,
+        "metadataIncompatible": [],
+        "player": {
+          "pid": null,
+          "face": "cast295"
+        },
+        "library": 100,
+        "pfRecords": 0,
+        "saveRoundTrip": {
+          "loaded": true,
+          "exactText": true,
+          "savedHash": "0b0c20cfdc92c8b756789364dfb3d4d47d969d3bf380b4af02b4bcf3687432ca",
+          "reloadedHash": "0b0c20cfdc92c8b756789364dfb3d4d47d969d3bf380b4af02b4bcf3687432ca",
+          "recordsKept": true
+        }
+      },
+      "q1": {
+        "q": 1,
+        "cards": 36,
+        "painted": 36,
+        "fallback": 0,
+        "decoded": 36,
+        "duplicateFiles": 3,
+        "sharedFaces": 7,
+        "assigned": 36,
+        "metadataIncompatible": [],
+        "player": {
+          "pid": null,
+          "face": "cast295"
+        },
+        "library": 100,
+        "pfRecords": 26,
+        "saveRoundTrip": {
+          "loaded": true,
+          "exactText": true,
+          "savedHash": "38daa64950aafe2854f75c2d94f331ec58061154be66973355347a5221accc9e",
+          "reloadedHash": "38daa64950aafe2854f75c2d94f331ec58061154be66973355347a5221accc9e",
+          "recordsKept": true
+        }
+      }
+    },
+    {
+      "st": "OH",
+      "pt": "R",
+      "sd": 19,
+      "q0": {
+        "q": 0,
+        "cards": 36,
+        "painted": 36,
+        "fallback": 0,
+        "decoded": 36,
+        "duplicateFiles": 4,
+        "sharedFaces": 8,
+        "assigned": 36,
+        "metadataIncompatible": [],
+        "player": {
+          "pid": null,
+          "face": "cast295"
+        },
+        "library": 100,
+        "pfRecords": 0,
+        "saveRoundTrip": {
+          "loaded": true,
+          "exactText": true,
+          "savedHash": "cbd02e724bef9da158dd0f845c4aaf0924f9a0bb2680b6c4b23242d87c6f34fb",
+          "reloadedHash": "cbd02e724bef9da158dd0f845c4aaf0924f9a0bb2680b6c4b23242d87c6f34fb",
+          "recordsKept": true
+        }
+      },
+      "q1": {
+        "q": 1,
+        "cards": 36,
+        "painted": 36,
+        "fallback": 0,
+        "decoded": 36,
+        "duplicateFiles": 4,
+        "sharedFaces": 8,
+        "assigned": 36,
+        "metadataIncompatible": [],
+        "player": {
+          "pid": null,
+          "face": "cast295"
+        },
+        "library": 100,
+        "pfRecords": 26,
+        "saveRoundTrip": {
+          "loaded": true,
+          "exactText": true,
+          "savedHash": "155a40515d343c625f17121c42b02a3c76b0ca69b2982fea8ca639b68ae3c2b2",
+          "reloadedHash": "155a40515d343c625f17121c42b02a3c76b0ca69b2982fea8ca639b68ae3c2b2",
+          "recordsKept": true
+        }
+      }
+    },
+    {
+      "st": "TX",
+      "pt": "R",
+      "sd": 43,
+      "q0": {
+        "q": 0,
+        "cards": 36,
+        "painted": 36,
+        "fallback": 0,
+        "decoded": 36,
+        "duplicateFiles": 3,
+        "sharedFaces": 8,
+        "assigned": 36,
+        "metadataIncompatible": [],
+        "player": {
+          "pid": null,
+          "face": "cast295"
+        },
+        "library": 100,
+        "pfRecords": 0,
+        "saveRoundTrip": {
+          "loaded": true,
+          "exactText": true,
+          "savedHash": "fe9c9eebc3b72f24f37cf8b1a8c25b181ca9cefa28c3532a84d1a7c62c638208",
+          "reloadedHash": "fe9c9eebc3b72f24f37cf8b1a8c25b181ca9cefa28c3532a84d1a7c62c638208",
+          "recordsKept": true
+        }
+      },
+      "q1": {
+        "q": 1,
+        "cards": 36,
+        "painted": 36,
+        "fallback": 0,
+        "decoded": 36,
+        "duplicateFiles": 3,
+        "sharedFaces": 8,
+        "assigned": 36,
+        "metadataIncompatible": [],
+        "player": {
+          "pid": null,
+          "face": "cast295"
+        },
+        "library": 100,
+        "pfRecords": 26,
+        "saveRoundTrip": {
+          "loaded": true,
+          "exactText": true,
+          "savedHash": "49f902803f53c5c8962bfbed07fdb40a60519ff92844bb15fc17a358f31b7540",
+          "reloadedHash": "49f902803f53c5c8962bfbed07fdb40a60519ff92844bb15fc17a358f31b7540",
+          "recordsKept": true
+        }
+      }
+    },
+    {
+      "st": "TX",
+      "pt": "D",
+      "sd": 55,
+      "q0": {
+        "q": 0,
+        "cards": 36,
+        "painted": 36,
+        "fallback": 0,
+        "decoded": 36,
+        "duplicateFiles": 2,
+        "sharedFaces": 4,
+        "assigned": 36,
+        "metadataIncompatible": [],
+        "player": {
+          "pid": null,
+          "face": "cast295"
+        },
+        "library": 100,
+        "pfRecords": 0,
+        "saveRoundTrip": {
+          "loaded": true,
+          "exactText": true,
+          "savedHash": "43c5448ff10804e1184e30d2637288c05dc0b5420fbebebdddc8216333d7ade7",
+          "reloadedHash": "43c5448ff10804e1184e30d2637288c05dc0b5420fbebebdddc8216333d7ade7",
+          "recordsKept": true
+        }
+      },
+      "q1": {
+        "q": 1,
+        "cards": 36,
+        "painted": 36,
+        "fallback": 0,
+        "decoded": 36,
+        "duplicateFiles": 2,
+        "sharedFaces": 4,
+        "assigned": 36,
+        "metadataIncompatible": [],
+        "player": {
+          "pid": null,
+          "face": "cast295"
+        },
+        "library": 100,
+        "pfRecords": 26,
+        "saveRoundTrip": {
+          "loaded": true,
+          "exactText": true,
+          "savedHash": "87f768e3a7065c287d42d6930b50412ea9daf520f8daaf0f8fe1d85719623f71",
+          "reloadedHash": "87f768e3a7065c287d42d6930b50412ea9daf520f8daaf0f8fe1d85719623f71",
+          "recordsKept": true
+        }
+      }
+    },
+    {
+      "st": "CA",
+      "pt": "D",
+      "sd": 17,
+      "q0": {
+        "q": 0,
+        "cards": 36,
+        "painted": 36,
+        "fallback": 0,
+        "decoded": 36,
+        "duplicateFiles": 2,
+        "sharedFaces": 6,
+        "assigned": 36,
+        "metadataIncompatible": [],
+        "player": {
+          "pid": null,
+          "face": "cast295"
+        },
+        "library": 100,
+        "pfRecords": 0,
+        "saveRoundTrip": {
+          "loaded": true,
+          "exactText": true,
+          "savedHash": "45a7c58df2d67924e2923467820c53e74917d8a4c5859ed47aa85a46edc70d52",
+          "reloadedHash": "45a7c58df2d67924e2923467820c53e74917d8a4c5859ed47aa85a46edc70d52",
+          "recordsKept": true
+        }
+      },
+      "q1": {
+        "q": 1,
+        "cards": 36,
+        "painted": 36,
+        "fallback": 0,
+        "decoded": 36,
+        "duplicateFiles": 2,
+        "sharedFaces": 6,
+        "assigned": 36,
+        "metadataIncompatible": [],
+        "player": {
+          "pid": null,
+          "face": "cast295"
+        },
+        "library": 100,
+        "pfRecords": 26,
+        "saveRoundTrip": {
+          "loaded": true,
+          "exactText": true,
+          "savedHash": "7cc03ab8fa5618c0031fe4b3213dfc19d570418f7f3494b60a6ac6f32193c352",
+          "reloadedHash": "7cc03ab8fa5618c0031fe4b3213dfc19d570418f7f3494b60a6ac6f32193c352",
+          "recordsKept": true
+        }
+      }
+    },
+    {
+      "st": "CA",
+      "pt": "R",
+      "sd": 71,
+      "q0": {
+        "q": 0,
+        "cards": 36,
+        "painted": 36,
+        "fallback": 0,
+        "decoded": 36,
+        "duplicateFiles": 5,
+        "sharedFaces": 9,
+        "assigned": 36,
+        "metadataIncompatible": [],
+        "player": {
+          "pid": null,
+          "face": "cast295"
+        },
+        "library": 100,
+        "pfRecords": 0,
+        "saveRoundTrip": {
+          "loaded": true,
+          "exactText": true,
+          "savedHash": "77bc37db1028cab83c772e96def90e7f3b9c19f3a27d57c768b08649223536b3",
+          "reloadedHash": "77bc37db1028cab83c772e96def90e7f3b9c19f3a27d57c768b08649223536b3",
+          "recordsKept": true
+        }
+      },
+      "q1": {
+        "q": 1,
+        "cards": 36,
+        "painted": 36,
+        "fallback": 0,
+        "decoded": 36,
+        "duplicateFiles": 5,
+        "sharedFaces": 9,
+        "assigned": 36,
+        "metadataIncompatible": [],
+        "player": {
+          "pid": null,
+          "face": "cast295"
+        },
+        "library": 100,
+        "pfRecords": 26,
+        "saveRoundTrip": {
+          "loaded": true,
+          "exactText": true,
+          "savedHash": "ec54ca5bfd5ff92cc21ac7281ec064f738ca44c02b386c4a94ea4f5c0a731ed0",
+          "reloadedHash": "ec54ca5bfd5ff92cc21ac7281ec064f738ca44c02b386c4a94ea4f5c0a731ed0",
+          "recordsKept": true
+        }
+      }
+    },
+    {
+      "st": "NE",
+      "pt": "R",
+      "sd": 43,
+      "q0": {
+        "q": 0,
+        "cards": 36,
+        "painted": 36,
+        "fallback": 0,
+        "decoded": 36,
+        "duplicateFiles": 4,
+        "sharedFaces": 9,
+        "assigned": 36,
+        "metadataIncompatible": [],
+        "player": {
+          "pid": null,
+          "face": "cast295"
+        },
+        "library": 100,
+        "pfRecords": 0,
+        "saveRoundTrip": {
+          "loaded": true,
+          "exactText": true,
+          "savedHash": "6e98631b7570d7d60399994e379e7cfab0e9ecc8e618f924b319f1e21f9c0e94",
+          "reloadedHash": "6e98631b7570d7d60399994e379e7cfab0e9ecc8e618f924b319f1e21f9c0e94",
+          "recordsKept": true
+        }
+      },
+      "q1": {
+        "q": 1,
+        "cards": 36,
+        "painted": 36,
+        "fallback": 0,
+        "decoded": 36,
+        "duplicateFiles": 4,
+        "sharedFaces": 9,
+        "assigned": 36,
+        "metadataIncompatible": [],
+        "player": {
+          "pid": null,
+          "face": "cast295"
+        },
+        "library": 100,
+        "pfRecords": 24,
+        "saveRoundTrip": {
+          "loaded": true,
+          "exactText": true,
+          "savedHash": "1005746073b7a9039faa9f38d0da11ac99cb6eb2be97544e8b46a992b79d6a26",
+          "reloadedHash": "1005746073b7a9039faa9f38d0da11ac99cb6eb2be97544e8b46a992b79d6a26",
+          "recordsKept": true
+        }
+      }
+    },
+    {
+      "st": "AL",
+      "pt": "D",
+      "sd": 95,
+      "q0": {
+        "q": 0,
+        "cards": 36,
+        "painted": 36,
+        "fallback": 0,
+        "decoded": 36,
+        "duplicateFiles": 6,
+        "sharedFaces": 11,
+        "assigned": 36,
+        "metadataIncompatible": [],
+        "player": {
+          "pid": null,
+          "face": "cast295"
+        },
+        "library": 100,
+        "pfRecords": 0,
+        "saveRoundTrip": {
+          "loaded": true,
+          "exactText": true,
+          "savedHash": "a7d56b1dbbb9e1fe1707ced2c66ce95139093f679d75ea2c1d5a0dd12d735d21",
+          "reloadedHash": "a7d56b1dbbb9e1fe1707ced2c66ce95139093f679d75ea2c1d5a0dd12d735d21",
+          "recordsKept": true
+        }
+      },
+      "q1": {
+        "q": 1,
+        "cards": 36,
+        "painted": 36,
+        "fallback": 0,
+        "decoded": 36,
+        "duplicateFiles": 6,
+        "sharedFaces": 11,
+        "assigned": 36,
+        "metadataIncompatible": [],
+        "player": {
+          "pid": null,
+          "face": "cast295"
+        },
+        "library": 100,
+        "pfRecords": 26,
+        "saveRoundTrip": {
+          "loaded": true,
+          "exactText": true,
+          "savedHash": "b070679ffb488ed98524a12551fabaf1b4bf5eeb0867c6830e3b4c4ff3a52f75",
+          "reloadedHash": "b070679ffb488ed98524a12551fabaf1b4bf5eeb0867c6830e3b4c4ff3a52f75",
+          "recordsKept": true
+        }
+      }
+    }
+  ],
+  "errors": []
+}
