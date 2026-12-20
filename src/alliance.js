@@ -54,24 +54,24 @@ function cosTerm(m,b,sp,add){let c=0;for(const id of b.cos){if(id==m.id){add("co
 function mtCands(){const me=G.me,ch=pch();if(G.off<0||!ch)return[];const A=G.me.al||{};
  return members(ch).filter(m=>!m.P&&m.p==me.p&&(m.yrs||0)>=6&&!m.rv&&relPeek(m)>-10&&Math.abs(m.ideo-me.ideo)<.5&&!(A.mt&&A.mt.id==m.id)).map(m=>{const ld=G.ld[ch],leader=ld&&(m.id==ld.lead||m.id==ld.min);return{m,s:.4*m.yrs+3*m.amb+2*(m.int||.5)-2*Math.abs(m.ideo-me.ideo)+.05*relPeek(m)+(leader?3:0)}}).sort((a,b)=>b.s-a.s||a.m.id-b.m.id).slice(0,4)}
 function mtP(m){const me=G.me;return cl(.28+.02*relPeek(m)+.2*(1-Math.abs(m.ideo-me.ideo))+(m.cat==me.exp?.1:0)+.001*(me.nid||0)-.12*(m.amb>.7?1:0),.1,.85)}
-function mtAsk(mid){const A=wrS(),m=who(mid);if(!m||m.P||G.off<0)return;if(A.mt){msg="You already have a mentor.";return render()}
+function mtAsk(mid){const A=wrS(),m=who(mid);if(!m||m.P||G.off<0)return;if(A.mt&&!who(A.mt.id))mtEnd("they are no longer available");if(A.mt){msg="You already have a mentor.";return render()}
  if(G.n.q-A.mq<4){msg="You asked recently; a request that keeps coming back looks needy. Wait a year.";return render()}
  if(G.cap<1){msg="Your schedule is full this quarter.";return render()}G.cap--;A.mq=G.n.q;
  if(hn(mid,G.n.q*7+3)<mtP(m)){A.mt={id:mid,q:G.n.q,n:0,mq:-9,in:[]};remember(m,"mentor",3,"agreed to mentor you",0);chron(m,`Took ${G.me.nm} under their wing`);digest(`${m.nm} agrees to be your mentor.`);msg=`${m.nm} agrees to mentor you. Meet them each quarter; they will vouch for you with people who do not know you yet.`}
  else{remember(m,"note",-.2,"you asked them to mentor you before they knew you well enough",0);msg=`${m.nm} says it is too early: they want to see you deliver something first.`}render()}
-function mtMeet(){const A=wrS(),m=A.mt&&who(A.mt.id);if(!m){msg="You have no mentor.";return render()}
+function mtMeet(){const A=wrS(),m=A.mt&&who(A.mt.id);if(!m){if(A.mt)mtEnd("they are no longer available");msg="You have no mentor.";return render()}
  if(A.mt.mq==G.n.q){msg=`You have already met ${m.nm} this quarter.`;return render()}if(G.cap<1){msg="Your schedule is full this quarter.";return render()}G.cap--;A.mt.mq=G.n.q;A.mt.n++;
  remember(m,"mentor",+(1.2*cl(1-relPeek(m)/50,.15,1)).toFixed(2),"met with you for advice",0);/* a close tie grows slowly: the tenth coffee counts for less than the first */let t="";
  const ch=pch();
  if(A.mt.n%2==0&&ch&&G.cm&&Array.isArray(G.cm[ch])){const ld=G.ld&&G.ld[ch],ids=[ld&&ld.lead,ld&&ld.min,...G.cm[ch].map(c=>c.chair)].filter(id=>id!=null&&id!=0&&id!=m.id),pool=[...ids.map(who),...members(ch).filter(x=>!x.P&&(x.yrs||0)>=4)].filter(x=>x&&!x.P&&x.id!=m.id&&x.p==G.me.p&&!A.mt.in.includes(x.id)&&relPeek(x)<20),c=pool.sort((a,b)=>(ids.includes(b.id)-ids.includes(a.id))||relPeek(a)-relPeek(b)||a.id-b.id)[0];
   if(c){A.mt.in.push(c.id);remember(c,"note",2.5,`${m.nm} vouched for you`,0);t=` ${m.nm} also made a call to ${c.nm} on your behalf.`}}
  msg=`You spent an afternoon with ${m.nm}.${t}`;render()}
-function mtEnd(why){const A=wrS(),m=A.mt&&who(A.mt.id);if(!m)return;A.mt=null;if(why)digest(`${m.nm} is no longer your mentor: ${why}`)}
+function mtEnd(why){const A=wrS();if(!A.mt)return;const m=who(A.mt.id);A.mt=null;if(why)digest(m?`${m.nm} is no longer your mentor: ${why}`:"Your mentor is no longer available. You can ask another colleague after the usual waiting period.")}
 // the junior colleague who asks you to take them on
 function wrMentee(it,oid,m,done){const A=wrS();if(oid=="yes"){if(G.cap<1){msg="Your schedule is full this quarter.";return render()}G.cap--;A.pr=(A.pr||[]).concat(m.id);remember(m,"mentor",4,"you agreed to mentor them",0);chron(m,`Was mentored by ${G.me.nm}`);return done(`You took ${m.nm} on. They will remember who gave them a start.`)}
  remember(m,"note",-.4,"you turned them down when they asked for guidance",0);done("You declined.")}
 function wrTick(){const me=G.me,A=me.al;if(A)A.xp=+(A.xp*.985).toFixed(2);if(G.off<0)return;
- if(A&&A.mt){const m=who(A.mt.id);if(!m||!m.id||relOf(m)<0)mtEnd("the relationship has soured")}
+ if(A&&A.mt){const m=who(A.mt.id);if(!m)mtEnd("they are no longer available");else if(!m.id||relOf(m)<0)mtEnd("the relationship has soured")}
  for(const id of A?A.pr||[]:[]){const m=who(id);if(m&&!m.P&&(m.hi||0)>=1&&!(A.pd||[]).includes(id)){A.pd=(A.pd||[]).concat(id);digest(`${m.nm}, whom you mentored, has moved up.`);pub("press",.3,`${m.nm}, whom you mentored, has moved up`)}}
  if(pch()&&(me.yrs||0)>=6&&((A&&A.pr)||[]).length<2&&G.n.q%2==0&&hn(me.id||1,G.n.q+211)<.25){const ch=pch(),c=members(ch).filter(m=>!m.P&&m.p==me.p&&(m.yrs||0)<=3&&!((A&&A.pr)||[]).includes(m.id)&&Math.abs(m.ideo-me.ideo)<.5&&!G.inbox.some(i=>i.mid==m.id&&i.sub=="mentee")).sort((a,b)=>a.id-b.id)[0];
   if(c)post("ask",{key:"mn"+c.id,mid:c.id,sub:"mentee",t:`${c.nm} asks you for guidance`,body:`${c.nm} (${c.p}), in their first years in the ${CHN[ch]}, wants to learn from you how the place works. Taking them on costs you a slot; they will remember who gave them a start.`,why:"Mentoring builds a lasting tie that outlasts most favors, and a protégé votes with people who helped them.",dl:3,opts:[{id:"yes",l:"Take them on (1 slot)"},{id:"no",l:"Decline"}],pri:1})}}
