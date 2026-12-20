@@ -75,6 +75,9 @@ STY.gra={gap:0,once:0,title:s=>"A fight at "+(GRI[s.d.pk]?GRI[s.d.pk][s.d.i][0]:
   return""},
  auto:()=>"The quarter passed with no one speaking up."};
 // ---- The county party: gatekeepers, not voters
+// Story stages advance each quarter; an endorsement already won must not be awarded again.
+const GRB_ENDORSED="The county committee voted to endorse you over its own incumbent. That almost never happens, and it will be in the newspapers.";
+const grCountyEndorsed=s=>!!(s.d.endorsed||(s.act||[]).some(a=>a.r===GRB_ENDORSED));
 STY.grb={gap:0,once:0,title:s=>"The county party chair",scan:()=>[],
  mk(){const st=ooStand(),M=st.own.slice().sort((a,b)=>b.rel-a.rel||a.id-b.id),c=M[0]||null;if(!c)return null;
   const t=sxMake("grb",G.home,{c:{k:"p",id:c.id}},{cid:c.id},`${c.nm} (${c.p}), who sits on your county committee, has heard you are organizing in the district. A seat held by a member of your own party is not given up lightly, and ${c.nm} wants to know what you intend before anyone offers help.`);t.t="A meeting with the county party";sxLog(t,`${c.nm} asks to meet you`);return t},
@@ -85,12 +88,12 @@ STY.grb={gap:0,once:0,title:s=>"The county party chair",scan:()=>[],
    {id:"pledge",l:"Pledge to back the party’s priorities",lock:sxLock(!g.pledged&&!g.outsider,"you already gave your answer")},
    {id:"out",l:"Say you are running against the establishment",lock:sxLock(!g.pledged&&!g.outsider,"you already gave your answer")},
    {id:"cap",l:"Take a precinct captain job (1 slot)",lock:sxLock(!o.roles.includes("captain"),"you are already a precinct captain")},
-   {id:"end",l:"Ask the county committee for its endorsement",lock:sxLock(o.org>=10&&st.al>=2,"you need a volunteer organization of 10 and two party colleagues who back you")},{id:"ign",l:"Thank them and leave it there"}]}},
+   {id:"end",l:"Ask the county committee for its endorsement",lock:grCountyEndorsed(s)?"the county committee already endorsed you":sxLock(o.org>=10&&st.al>=2,"you need a volunteer organization of 10 and two party colleagues who back you")},{id:"ign",l:"Thank them and leave it there"}]}},
  act(s,oid){const c=who(s.d.cid),o=oo(),st=ooStand(),g=grS();
   if(oid=="pledge"){g.pledged=1;if(c)remember(c,"help",3,"you pledged to work with the party",0);ooOrg(1);ooC("fav",-.5);return`${c?c.nm:"The chair"} nodded and said the party would take your calls. Some volunteers who dislike the party noticed.`}
   if(oid=="out"){g.outsider=1;if(c)remember(c,"slight",-2,"you announced you would run against the party’s incumbent",0);ooC("fav",2);ooC("nid",2);return`${c?c.nm:"The chair"} did not hide the annoyance. Independents and critics of the party heard you loud and clear.`}
   if(oid=="cap"){if(!sxSlot())return false;o.roles.push("captain");ooOrg(3);if(c)remember(c,"help",2,"you took a precinct captain job",0);return`You took a precinct. It is unglamorous: lists, rides to the polls, yard signs. The people who do it will remember you.`}
-  if(oid=="end"){const p=cl(.35+(c?c.rel*.01:0)+(g.pledged?.2:0)-(g.outsider?.3:0)+.02*o.org,.1,.85);if(rnd()<p){ooC("end",.8);if(c)remember(c,"help",3,"you earned the county committee’s endorsement",0);pchron("Won the county committee’s endorsement");return"The county committee voted to endorse you over its own incumbent. That almost never happens, and it will be in the newspapers."}
+  if(oid=="end"){if(grCountyEndorsed(s))return false;const p=cl(.35+(c?c.rel*.01:0)+(g.pledged?.2:0)-(g.outsider?.3:0)+.02*o.org,.1,.85);if(rnd()<p){s.d.endorsed=1;ooC("end",.8);if(c)remember(c,"help",3,"you earned the county committee’s endorsement",0);pchron("Won the county committee’s endorsement");return GRB_ENDORSED}
    if(c)remember(c,"note",-.5,"you asked for an endorsement before you had earned it",0);return"The committee declined to endorse a challenger. Several members said they would reconsider next time."}
   return""},auto:()=>"The chair stopped waiting for an answer."};
 // ---- Opposition research
