@@ -1,3 +1,5 @@
+**Superseded on this branch by ../portrait-coverage/README.md.** The initial monogram gate is historical; use the painted-coverage gate.
+
 # Campaign portrait integrity
 
 Source review only. The Defender hold remains in force. No game or browser execution, packaging, distribution or merge until clearance and review.

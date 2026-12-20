@@ -1,0 +1,435 @@
+--- a/src/ch79-editorial.js
++++ b/src/ch79-editorial.js
+@@ -35,10 +35,6 @@
+   if(!s||!el||el.closest("script,style,svg,textarea,input,select,option,[contenteditable],template,[aria-hidden=true],.sr,.sr-only,.visually-hidden"))continue;
+   if((view.dataset.screen==="People"||view.dataset.screen==="Executive"||view.dataset.screen==="Justice")&&exact.has(s))rewrite.push([n,n.nodeValue.replace(s,exact.get(s))]);
+   if(view.dataset.screen==="People"){
+-   const visible=s.match(/^(\d+) of (\d+) show initials$/);
+-   const chamber=s.match(/^· reserved faces; chamber: (\d+) painted \/ (\d+) initials$/);
+-   if(visible)rewrite.push([n,n.nodeValue.replace(s,`${visible[1]} of ${visible[2]} members use initials`)]);
+-   if(chamber)rewrite.push([n,n.nodeValue.replace(s,`· Chamber: ${chamber[1]} portraits, ${chamber[2]} initials`)]);
+   }
+   if(s.length<2)continue;
+   const cs=getComputedStyle(el),f=parseFloat(cs.fontSize);
+--- a/src/ch80.js
++++ b/src/ch80.js
+@@ -3,7 +3,7 @@
+ // Presentation only: it reads people, committees, caucuses, memories and trust through the production functions (peopleResults, who, FNAME, relLbl,
+ // portrait) and never calls rnd(), creates people, assigns portraits or writes G. The production controls (tabs, search, party, relationship, sort,
+ // Clear filters, openPro/closeDw, dossier buttons) stay and keep working: the original card grid is only hidden, never removed, so peopleRefresh() still runs.
+-// Portraits use the shared image or initials.
++// Portraits use the shared painted image.
+ (() => {
+   const params = new URLSearchParams(location.search);
+   if (!/^(1|on|desk)$/i.test(params.get("ch80") || "")) return;
+@@ -36,7 +36,7 @@
+   const seatsOf = (m, ch) => (G.cm[ch] || []).filter(c => (c.mem || []).includes(m.id)).map(c => c.nm);
+   function face(m, sz) {
+     const painted = typeof pfOn === "function" ? pfOn() && typeof pfPick === "function" && !!pfPick(m) : true;
+-    return `<span class="r80-face" data-r80-face="${painted ? "painted" : "monogram"}">${portrait(m, sz)}</span>`;
++    return `<span class="r80-face" data-r80-face="${painted ? "painted" : "unavailable"}">${portrait(m, sz)}</span>`;
+   }
+   // Relationship: written by what actually happened, never by a flat number alone.
+   function relCell(m) {
+--- a/src/chamber-ch57-people.js
++++ b/src/chamber-ch57-people.js
+@@ -5,8 +5,8 @@
+ // Existing saves without G.catV===2 stay on catalog v1 (old pool/picks frozen); recorded G.pf / player app.pid always win.
+ // No network, no localStorage, no Math.random/rnd, no image creation; the layout code only changes presentation.
+ // Painted portraits: one stable plan per chamber over the unfiltered roster reserves each painted face once.
+-// Layout, filter, sort and selection never change who owns a painted face; non-owners show dignified initials,
+-// and the selected dossier honors the same initials fallback. Saved faces (G.pf / player app.pid) are never modified.
++// Layout, filter, sort and selection never change who owns a painted face; repeated paintings remain visible,
++// and the selected dossier honors the same painting. Saved faces (G.pf / player app.pid) are never modified.
+ (() => {
+   const V = ["off", "A", "B", "C"];
+   const html = document.documentElement;
+@@ -67,12 +67,7 @@
+   const partyWord = m => partyOf(m) === "D" ? "Democrat" : partyOf(m) === "R" ? "Republican" : "Independent";
+   const partyChip = m => `<span class="ch57-party p${partyOf(m)}" data-party="${partyOf(m)}">${partyWord(m)}</span>`;
+   const el = (tag, cls) => { const n = document.createElement(tag); if (cls) n.className = cls; return n; };
+-  function initialsOf(nm) {
+-    const w = String(nm || "").trim().split(/\s+/).filter(Boolean);
+-    if (!w.length) return "?";
+-    if (w.length === 1) return w[0].slice(0, 2).toUpperCase();
+-    return (w[0][0] + w[w.length - 1][0]).toUpperCase();
+-  }
++
+   function roleOf(m, ch) {
+     const ld = (G.ld && G.ld[ch]) || {}, cats = (G.cm && G.cm[ch]) || [];
+     if (m.id === ld.lead) return (typeof LEADN !== "undefined" && LEADN[ch]) || "Leader";
+@@ -130,15 +125,10 @@
+   }
+   function chamberPlan(r, ch) { return planFor(r && r.chamber ? r.chamber : [], ch); }
+   function faceHtml(m, sz, plan, priority) {
+-    const fb = plan && plan.fallback && plan.fallback.get(m.id);
+-    if (fb) {
+-      const fs = Math.max(11, Math.round(sz * 0.36));
+-      return `<span class="ch57-mono" data-ch57-face="initials" data-ch57-person="${m.id}" data-ch57-owner="${fb.id}" aria-hidden="true" title="Initials shown here: the unique painted face for this member is reserved for ${safe(fb.nm)} in this chamber" style="width:${sz}px;height:${Math.round(sz * 1.2)}px;font-size:${fs}px">${safe(initialsOf(m.nm))}</span>`;
+-    }
+     const painted = typeof pfOn === "function" && pfOn() && typeof pfPick === "function" && !!pfPick(m);
+     const idn = painted ? safe(pfPick(m).i) : "";
+     const inner = typeof portrait === "function" ? portrait(m, sz, priority ? "priority" : "") : "";
+-    return `<span class="ch57-facebox" data-ch57-face="${painted ? "painted" : "monogram"}" data-ch57-person="${m.id}" data-ch57-idn="${idn}">${inner}</span>`;
++    return `<span class="ch57-facebox" data-ch57-face="${painted ? "painted" : "unavailable"}" data-ch57-person="${m.id}" data-ch57-idn="${idn}">${inner}</span>`;
+   }
+   function sortMatches(matches, ch) {
+     const ld = (G.ld && G.ld[ch]) || {}, cats = (G.cm && G.cm[ch]) || [];
+@@ -189,24 +179,10 @@
+       pi.dataset.ch57Person = personId;
+       const m = typeof who === "function" ? who(personId) : null;
+       const e = m && typeof pfOn === "function" && pfOn() && typeof pfPick === "function" ? pfPick(m) : null;
+-      const fb = plan && plan.fallback ? plan.fallback.get(personId) : null;
+-      pi.dataset.ch57Face = fb ? "initials" : "dossier";
++      pi.dataset.ch57Face = e ? "painted" : "unavailable";
+       pi.dataset.ch57Idn = e ? e.i : "";
+-      pi.dataset.ch57Owner = fb ? String(fb.id) : "";
+       const box = pi.querySelector(".profile-portrait");
+-      if (box) {
+-        box.classList.toggle("ch57-has-initials", !!fb);
+-        let mono = box.querySelector(".ch57-dossier-mono");
+-        if (fb) {
+-          if (!mono) { mono = document.createElement("span"); mono.className = "ch57-dossier-mono"; box.append(mono); }
+-          mono.dataset.ch57Face = "initials";
+-          mono.dataset.ch57Person = String(personId);
+-          mono.dataset.ch57Owner = String(fb.id);
+-          mono.setAttribute("aria-hidden", "true");
+-          mono.title = "Initials shown because the unique painted portrait for this member is reserved for " + fb.nm + " in this chamber.";
+-          mono.textContent = initialsOf(m ? m.nm : "");
+-        } else if (mono) mono.remove();
+-      }
++      if(box){box.classList.remove("ch57-has-initials");box.querySelector(".ch57-dossier-mono")?.remove()}
+     } catch (e) {}
+   }
+   function extProfileDrawer() {
+@@ -358,12 +334,9 @@
+     }
+     return h;
+   }
+-  const planTitle = "Each painted portrait is reserved for one colleague per chamber. The same plan holds in every layout, filter, sort and selection; saved faces are unchanged.";
++  const planTitle = "Painted faces are stable across layouts. Repeated paintings are tracked when the library runs out.";
+   function noteHtml(list, r, plan) {
+-    const fbHere = list.filter(m => plan.fallback.has(m.id)).length;
+-    const fbAll = plan.fallback.size, painted = plan.painted;
+-    if (!fbHere) return `<span class="ch57-ok">All ${list.length} painted</span> · chamber: ${painted} painted / ${fbAll} initials`;
+-    return `<span>${fbHere} of ${list.length} show initials</span> · reserved faces; chamber: ${painted} painted / ${fbAll} initials`;
++    return `<span class="ch57-ok">${list.length} colleagues</span> · ${plan.painted} distinct paintings`;
+   }
+   function cardsHtml(list, r, ch, plan, selectedId) {
+     return list.map((m, i) => {
+@@ -394,7 +367,7 @@
+     if (!meta) { meta = document.createElement("span"); meta.className = "ch57-hero-meta"; cap.append(meta); }
+     const title = variant === "A" ? "Leadership desk" : "Political directory";
+     const cat = catalogVersion === 2 ? ` · v2 +${CAT57 ? CAT57.added.length : 0}` : "";
+-    const txt = `${title} · ${(typeof CHN !== "undefined" && CHN[ch]) || ch} · ${r.chamber.length} colleagues · ${plan.painted} painted / ${plan.fallback.size} initials${cat}`;
++    const txt = `${title} · ${(typeof CHN !== "undefined" && CHN[ch]) || ch} · ${r.chamber.length} colleagues · ${plan.painted} distinct paintings${cat}`;
+     if (meta.textContent !== txt) meta.textContent = txt;
+   }
+   function syncCatalogBar() {
+@@ -451,7 +424,7 @@
+       syncInlineDossier(slot, r, ch, selId, plan);
+     }
+   }
+-  // Former & candidates is a preserved baseline subview; apply only the same portrait-collision fallback there (no layout change).
++  // Former & candidates is a preserved baseline subview; apply only the same portrait-coverage metadata there (no layout change).
+   function applyFormerFallback(main) {
+     const cards = [...main.querySelectorAll(".former-grid .person-card[data-person]")];
+     if (!cards.length) return;
+@@ -461,16 +434,10 @@
+     const plan = planFor(list, ch);
+     for (const c of cards) {
+       const id = Number(c.dataset.person), art = c.querySelector(".person-art"); if (!art) continue;
+-      const owner = plan.fallback.get(id);
+-      if (owner) {
+-        if (art.dataset.ch57Face !== "initials") {
+-          art.dataset.ch57Face = "initials"; art.dataset.ch57Person = id; art.dataset.ch57Owner = owner.id;
+-          art.innerHTML = `<span class="ch57-mono ch57-mono-sm" data-ch57-face="initials" data-ch57-person="${id}" data-ch57-owner="${owner.id}" aria-hidden="true" title="Initials shown here: the unique painted face for this member is reserved for ${safe(owner.nm)} in this list">${safe(initialsOf((who(id) || {}).nm))}</span>`;
+-        }
+-      } else if (!art.dataset.ch57Face) {
+-        const e = typeof pfOn === "function" && pfOn() && typeof pfPick === "function" ? pfPick(who(id)) : null;
+-        art.dataset.ch57Face = e ? "painted" : "monogram"; art.dataset.ch57Person = id; if (e) art.dataset.ch57Idn = e.i;
+-      }
++      const e = pfPick(who(id));
++      art.dataset.ch57Face = e?"painted":"unavailable";
++      art.dataset.ch57Person=id;
++      if(e)art.dataset.ch57Idn=e.i;
+     }
+   }
+   function decorate() {
+@@ -506,7 +473,7 @@
+     return { screen: "People", variant: v, chamber: ch, shown: list.length, matches: r.matches.length, chamberCount: r.chamber.length, cluster: { ...cluster }, selected: selId, catalog: cat,
+       plan: { paintedOwners: plan.painted, chamberCount: plan.list, fallback: [...plan.fallback.entries()].map(([id, own]) => ({ personId: id, person: (who(id) || {}).nm, ownerId: own.id, owner: own.nm })), pairs: plan.pairs },
+       view: { fallbackPersons: list.filter(m => plan.fallback.has(m.id)).map(m => m.id), fallbackInView: list.filter(m => plan.fallback.has(m.id)).length, paintedInView: list.filter(m => !plan.fallback.has(m.id)).length },
+-      selectedDossier: selId == null ? null : { personId: selId, face: selFb ? "initials" : "painted", ownerId: selFb ? selFb.id : null } };
++      selectedDossier: selId == null ? null : { personId: selId, face: "painted", ownerId: selFb ? selFb.id : null } };
+   }
+   function set(v) {
+     if (!V.includes(v)) v = "off";
+--- a/src/exdesk.js
++++ b/src/exdesk.js
+@@ -37,7 +37,6 @@
+   // Production panels (budget desk, order desk, program) are written for the dark report surface. Dropped into a paper
+   // page or a custom container they must keep that surface, or their light text lands on cream.
+   const dark = h => (h && String(h).trim() ? '<div class="prod-dark">' + h + '</div>' : '');
+-  const initials = n => String(n || "?").split(/\s+/).map(w => w[0] || "").join("").slice(0, 2).toUpperCase();
+ 
+   // ---------- shared pieces (each direction composes them differently) ----------
+   function face(m, sz) {
+@@ -261,7 +260,7 @@
+       : `<article class="xp-D-lead"><p class="xp-D-kicker">From the president’s desk</p><h3>A quiet desk, a government still moving</h3>
+           <p class="xp-D-deck">No department has brought the president a matter that needs a decision this quarter. What is in force below is doing the work.</p></article>`;
+     const also = rest.length ? `<section class="xp-D-also"><h4>Also on the desk</h4>${rest.map(it => `<div><b>${esc(it.t)}</b><small>${it.due - G.n.q <= 0 ? "due now" : "due in " + (it.due - G.n.q) + "q"}</small></div>`).join("")}</section>` : "";
+-    const cab = d.A.map(a => { const r = agencyRow(a); return `<tr><td>${r.h ? portrait(r.h, 26) : initials(r.nm)}</td><td><b>${esc(r.nm)}</b><small>${r.h ? esc(r.h.nm) : "acting"}</small></td><td class="n">${Math.round(a.perf)}</td></tr>`; }).join("");
++    const cab = d.A.map(a => { const r = agencyRow(a); return `<tr><td>${r.h ? portrait(r.h, 26) : "—"}</td><td><b>${esc(r.nm)}</b><small>${r.h ? esc(r.h.nm) : "acting"}</small></td><td class="n">${Math.round(a.perf)}</td></tr>`; }).join("");
+     const orders = d.orders.length ? d.orders.slice(0, 5).map(o => `<li><b>${esc(o.nm)}</b><small>signed ${esc(qlab(o.q))}${G.ct.cs.some(x => x.ord === o.id && x.st !== "closed") ? " · contested" : ""}</small></li>`).join("") : `<li class="xq-note">No order in force.</li>`;
+     const cases = d.docket.length ? d.docket.slice(0, 4).map(c => `<li><b>${esc(c.nm)}</b><small>${esc(CLAIM[c.claim][0])} · ${esc(qlab(c.q))}</small></li>`).join("") : `<li class="xq-note">No case against this administration.</li>`;
+     return `<div class="xp xp-D">
+--- a/src/look.js
++++ b/src/look.js
+@@ -23,23 +23,14 @@
+  hb=r(4),hairC=hb<.28?0:hb<.55?1+n(5,2):hb<.78?3+n(5,2):hb<.9?5+n(5,2):2;
+  return{g:gd,sk,face:n(6,5),eyes:n(7,5),eyeC:r(8)<.5?n(9,2):n(9,6),brows:n(10,5),nose:n(11,3),mouth:n(12,3),hair:gd==0?[1,2,2,4,5,7,7,8,9,10,11][n(13,11)]:gd==1?[1,2,4,5,7,8,9][n(13,7)]:[1,1,2,2,3,4,4,5,6,0][n(13,10)],hairC,facial:gd==2&&r(14)<.34?1+n(15,5):0,
+   cloth:gd==0?[1,1,2,5,1][n(16,5)]:[0,0,0,3,4,5][n(16,6)],clothC:[0,1,2,3,4,6,7][n(17,7)],glasses:r(18)<.28?1+n(19,3):0,acc:gd==0&&r(20)<.5?[2,3,1,4][n(21,4)]:r(22)<.2?1:0,bg:n(23,5),gr:+r(24).toFixed(2),age:40}}
+-// All portrait sizes share one non-figurative fallback. No mutable game state or per-ID cache.
+-function portraitSeal({nm,sz,cls}={}){
+- const name=typeof nm==="string"?nm.trim():"", words=name.match(/[\p{L}\p{N}]+/gu)||[];
+- const letters=words.length>1?[words[0],words[words.length-1]]:words;
+- const mark=letters.map(w=>Array.from(w.toUpperCase())[0]).join("")||"★";
+- const width=lkClamp(Math.round(Number(sz)||64),1,1024);
+- return `<svg class="pt portrait-seal ${esc(cls||"")}" data-portrait-kind="monogram" role="img" aria-label="${esc(name?"Initials for "+name:"Portrait unavailable")}" width="${width}" height="${Math.round(width*1.2)}" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+- <rect width="100" height="120" rx="6" fill="#132131"/>
+- <circle cx="50" cy="60" r="44" fill="#213449" stroke="#bb9760" stroke-width="3"/>
+- <circle cx="50" cy="60" r="38" fill="none" stroke="#977f58"/>
+- <path d="M43 35h14M43 85h14" stroke="#e1bb7c" stroke-width="2"/>
+- <text x="50" y="72" text-anchor="middle" fill="#ffe4ae" font-family="Georgia,serif" font-size="34" font-weight="bold">${esc(mark)}</text></svg>`
++// An unavailable catalog is a data error, never an alternative illustration.
++function portraitUnavailable({sz=64,nm="",cls=""}={}){
++ return `<span class="pt portrait-error ${esc(cls)}" role="img" aria-label="${esc("Portrait unavailable: "+nm)}" style="width:${lkClamp(Number(sz)||64,1,1024)}px">Portrait unavailable</span>`
+ }
+ const lkCache=new Map();
+ function lookOf(m){if(m.P&&m.app)return m.app;if(m.ap2)return m.ap2;const id=m.id||0,k=id+(isF(m)?"f":"m");let a=lkCache.get(k);if(!a){a=lkRand(id*7+13,isF(m)?0:2);lkCache.set(k,a)}return a}
+ function ageFor(m){if(m.agx!=null)return m.agx;if(m.P&&m.age0!=null)return m.age0+Math.floor(((G&&G.n&&G.n.q)||0)/4);return ageOf(m)}
+ function portraitSvg(m,sz,cls){
+  const pi=typeof pfImg==="function"?pfImg(m,sz,cls):null;
+- return pi||portraitSeal({nm:m&&m.nm,sz,cls})
++ return pi||portraitUnavailable({nm:m&&m.nm,sz,cls})
+ }
+--- a/src/menu.js
++++ b/src/menu.js
+@@ -111,7 +111,7 @@
+ function ngMe(yrs){return{id:0,P:1,app:NG.app,agx:NG.age+(yrs||0),p:effP(),nm:NG.nm}}
+ // Painted career setup is portrait-first; the chosen ID is authoritative.
+ const ngHasPortrait=()=>!!(NG.pl&&pfIdx().has(NG.app.pid));
+-function ngPort(sz,yrs,named){if(pfOn()&&!ngHasPortrait())return `<div class="pfempty" role="img" aria-label="No portrait selected" style="width:${sz}px;max-width:100%;aspect-ratio:4/5">Choose a portrait</div>`;const m=ngMe(yrs),pi=pfImg(m,sz,"");return pi||portraitSeal({sz,nm:NG.nm})}
++function ngPort(sz,yrs,named){if(pfOn()&&!ngHasPortrait())return `<div class="pfempty" role="img" aria-label="No portrait selected" style="width:${sz}px;max-width:100%;aspect-ratio:4/5">Choose a portrait</div>`;const m=ngMe(yrs),pi=pfImg(m,sz,"");return pi||portraitUnavailable({sz,nm:NG.nm})}
+ const PFKEYS={g:1,sk:1,hairC:1,facial:1,glasses:1};
+ const PF_PAGE=12;
+ function ngPid(i){const e=pfIdx().get(i);if(!e)return;const a=NG.app;Object.assign(a,{pid:e.i,g:e.g,sk:e.sk[0],hairC:Math.max(0,PFHC.indexOf(e.hc)),facial:e.fh?1:0,glasses:e.gl?1:0});NG.pl=1;MN.wip=1;pfgUp();pvUp();navUp()}
+@@ -133,7 +133,7 @@
+  if(s==0)return`<h2>Who are you?</h2><p class="lede">Your name will be on ballots, bills and headlines for a long career. Everything you choose here stays with you, and your face will age with you.</p>
+   ${fl("Full name")}<div style="display:flex;gap:10px"><input id="ng-nm" class="big-in" value="${esc(NG.nm)}" maxlength="30" autocomplete="off" spellcheck="false" placeholder="Your name" oninput="ngNm(this)" onkeydown="if(event.key=='Enter'&&this.value.trim())wzGo(1)"><button class="s" onclick="ngName()" title="Suggest a name">${ic("star",14)} Suggest</button></div>
+   ${fl("Age at the start of your career: <b id='ng-agev' style='color:#f0d68e;letter-spacing:0'>"+NG.age+"</b>")}<input type="range" id="ng-age" min="25" max="70" value="${NG.age}" style="width:100%;--p:${(NG.age-25)/45*100}%" oninput="ngAge(this)"><small class="m">Younger candidates have more years ahead of them; older ones arrive with more history. You will visibly age as quarters pass.</small>
+-  ${fl("Gender presentation")}${wzOpts("g",LK.gender,a.g)}${pfOn()?`<p class="m">Choose a presentation to browse matching painted faces on the next page. If none are available, the preview shows initials.</p>`:`${fl("Starting look")}<div class="chips2">${LK.presets[a.g||0].map((p,i)=>`<button class="cp${(NG.pst||0)==i?" on":""}" onclick="ngPreset(${i})">${p.n}</button>`).join("")}</div><small class="m" style="display:block;margin-top:6px">A starting point for hair, clothing and expression. Skin, eyes and hair color stay as you set them, and every feature can be changed on the next page.</small>`}
++  ${fl("Gender presentation")}${wzOpts("g",LK.gender,a.g)}${pfOn()?`<p class="m">Choose a presentation to browse matching painted faces on the next page. Choose a painted face.</p>`:`${fl("Starting look")}<div class="chips2">${LK.presets[a.g||0].map((p,i)=>`<button class="cp${(NG.pst||0)==i?" on":""}" onclick="ngPreset(${i})">${p.n}</button>`).join("")}</div><small class="m" style="display:block;margin-top:6px">A starting point for hair, clothing and expression. Skin, eyes and hair color stay as you set them, and every feature can be changed on the next page.</small>`}
+   <p class="m" style="margin-top:26px">Next you will design your look, set your beliefs and choose where to run. The portrait on the right updates as you go.</p>`;
+  if(s==1){const T=MN.tab,tabs=["Face","Hair","Attire","Backdrop"];
+   return`<h2>Your look</h2><p class="lede">Design the face voters will see. It is yours for the whole career.</p>
+@@ -247,7 +247,7 @@
+  const ts=Number.isSafeInteger(meta.ts)?meta.ts:0;
+  return Number.isSafeInteger(meta.continueOrder)&&meta.continueOrder>ts?meta.continueOrder:ts;
+ }
+-function metaPort(m,sz){const pi=m.app&&pfImg({id:0,P:1,app:m.app,agx:m.age||45,p:m.p,nm:m.nm},sz,"");if(pi)return pi;return portraitSeal({sz,nm:m.nm})}
++function metaPort(m,sz){return portrait({id:0,P:1,app:m.app,agx:m.age||45,p:m.p,nm:m.nm},sz)}
+ function slotC(k,btn){const m=slotMeta(k),lab=k=="A"?"Autosave":"Slot "+k;if(!m)return`<div class="slotc empty"><div class="t"><b>${lab}</b><small class="m">Empty</small></div>${G?btn:""}</div>`;if(m.bad){const own=!(typeof SB!=="undefined"&&SB.enabled);return`<div class="slotc"><div class="t"><b>${lab}</b><small class="m">This save could not be read.${own&&G?" Saving here replaces it.":""}</small></div>${own&&G?btn:""}</div>`}
+  return`<div class="slotc">${metaPort(m,46)}<div class="t"><b>${esc(m.nm)}</b><small class="m">${esc(m.off||"")} · ${sn(m.home)} · ${esc(m.when||"")}${m.ap!=null?" · "+m.ap+"% approval":""}</small><small class="m" style="display:block">${lab}${m.ts?" · saved "+new Date(m.ts).toLocaleDateString():""}</small></div>${btn}</div>`}
+ const mnGo=v=>{MN.importError="";MN.on=1;MN.v=v;render();if(v==="load"&&!G&&typeof SB!=="undefined"&&SB.enabled)return saveBrowserRefreshArchive()};
+@@ -282,7 +282,7 @@
+  ${setRow("Fit large screens","On screens wider than 1920 pixels, enlarge the interface automatically so text stays comfortable.",swc(ST.au,"stSet('au',"+(ST.au?0:1)+")"))}
+  ${setRow("Text size","Scales text on top of the interface scale.",`<input type="range" min="85" max="140" step="5" value="${ST.ts}" style="--p:${(ST.ts-85)/55*100}%" aria-label="Text size" oninput="stRange('ts',this)"><b id="sv-ts" style="min-width:48px">${ST.ts}%</b>`)}
+  ${setRow("Animations","Interface transitions and subtle visual effects.",swc(ST.fx,"stSet('fx',"+(ST.fx?0:1)+")"))}
+- ${PFL.length?setRow("Painted portraits","Use the painted portrait library for people’s faces. Turn off to show initials instead.",swc(ST.pf,"stSet('pf',"+(ST.pf?0:1)+")")):""}
++
+  ${setRow("Reduce motion","Turns off all animation and transitions, whatever the setting above.",swc(ST.rm,"stSet('rm',"+(ST.rm?0:1)+")"))}
+  ${setRow("Fullscreen","Fill the whole screen (the F key does the same).",`<button class="s" onclick="fsToggle()">Toggle fullscreen</button>`)}
+  ${setRow("Legislature (preview)","Choose a chamber layout. Original restores the standard view.",`<select id="leg-layout" aria-label="Legislature layout" onchange="stSet('lg',Number(this.value))">${["Original","M1 · Division Floor","M2 · Order Paper","A · Institutional Chamber","B · Floor Operations"].map((s,i)=>`<option value="${i}" ${ST.lg===i?"selected":""}>${s}</option>`).join("")}</select>`)}
+--- a/src/paint.js
++++ b/src/paint.js
+@@ -1 +1 @@
+-// Reserved script slot for existing manifests. Portraits use pfImg or portraitSeal.
++// Reserved script slot for existing manifests. Portraits use pfImg or portraitUnavailable.
+--- a/src/pface.js
++++ b/src/pface.js
+@@ -9,7 +9,7 @@
+ // first library (about 34, 52, 69) and 5 for the curated library (about 28, 42, 57, 72, 85); files are <id> plus a letter a-e for the stage. Both formats work side by side.
+ let PFL=typeof PLIB!="undefined"?PLIB:[];
+ const PFHC=[0,1,1,1,2,2,3,3,4,4];            // game hair colour (0-9) -> library group: 0 black, 1 brown, 2 red, 3 blond, 4 grey or white
+-const pfOn=()=>PFL.length>0&&!(typeof ST!="undefined"&&ST&&ST.pf===0);
++const pfOn=()=>PFL.length>0;
+ const pfBandOf=(age,n)=>n==5?(age<35?0:age<50?1:age<65?2:age<79?3:4):(age<44?0:age<62?1:2);
+ const pfHash=(a,b)=>{let h=2166136261;const s=a+"|"+b;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0)/4294967296};
+ const pfIdx=()=>{if(pfIdx.src!==PFL){pfIdx.src=PFL;pfIdx.m=new Map(PFL.map(e=>[e.i,e]));if(typeof pfPick==="function"&&pfPick.memo)pfPick.memo.clear()}return pfIdx.m};
+@@ -26,28 +26,39 @@
+  if(taken&&L.length){const best=pfCost(a,L[0].e),free=L.filter(x=>!taken.has(x.e.i)&&pfCost(a,x.e)<=best+6);if(free.length)return free.map(x=>x.e)}return L.map(x=>x.e)}
+ // A few near-equal matches per person: the winner is chosen by the person's id, so two people with the same look rarely share a face.
+ function pfBest(a,id,taken){const R=pfRank(a,id,taken);if(!R.length)return null;const top=pfCost(a,R[0]);let n=1;while(n<R.length&&n<6&&pfCost(a,R[n])<=top+2.5)n++;return R[Math.floor(pfHash(id,"pick")*n)]}
++// Always choose a painting from a nonempty catalog. Prefer compatible faces,
++// then minimize repeats in the relevant chamber/field and across the career.
++function pfCoverage(a,id,library=PFL,counts=new Map(),near=new Set()){
++ const compatible=library.filter(e=>pfCompatible(a,e));
++ const same=library.filter(e=>e.g===a.g);
++ const choices=compatible.length?compatible:same.length?same:library;
++ const ranked=choices.map(e=>({e,local:near.has(e.i)?1:0,n:counts.get(e.i)||0,c:pfCost(a,e)+pfHash(id,e.i)}));
++ ranked.sort((x,y)=>x.local-y.local||x.n-y.n||x.c-y.c||x.e.i.localeCompare(y.e.i));
++ return ranked[0]?.e||null
++}
+ function pfPick(m){if(!PFL.length)return null;const a=lookOf(m),ix=pfIdx();
+  if(m.P&&a.pid&&ix.has(a.pid))return ix.get(a.pid);
+  const as=typeof G!="undefined"&&G&&G.pf&&G.pf[m.id];if(as&&ix.has(as))return ix.get(as);
+- const k=(m.id||0)+"|"+a.g+a.sk+a.hairC+a.facial+a.glasses;let e=pfPick.memo.get(k);if(e===undefined){e=pfBest(a,m.id||0,null);if(pfPick.memo.size>3000)pfPick.memo.clear();pfPick.memo.set(k,e)}return e}
++ const k=(m.id||0)+"|"+a.g+a.sk+a.hairC+a.facial+a.glasses;let e=pfPick.memo.get(k);if(e===undefined){e=pfBest(a,m.id||0,null)||pfCoverage(a,m.id||m.nm);if(pfPick.memo.size>3000)pfPick.memo.clear();pfPick.memo.set(k,e)}return e}
+ pfPick.memo=new Map();
+ function pfBand(age,e){const w=pfBandOf(age,e.n||3);let best=e.b[0],d=9;for(const b of e.b){const x=Math.abs(b-w);if(x<d){d=x;best=b}}return best}
+ function pfFile(m){const e=pfPick(m);if(!e)return null;return e.i+"abcde"[pfBand(ageFor(m),e)]}
+-// New markup stores presentation only. Accept old [appearance, options] snapshots.
+-function pfFallbackAttr({sz,cls,nm}){
+- return ' data-pf-fallback="'+esc(encodeURIComponent(JSON.stringify({sz,cls,nm})))+'" onerror="pfRecover(this)"'
+-}
++// Retry the nearest other age stage of the same painted identity only.
+ function pfRecover(img){
+  if(!img||!img.parentNode)return;
+- const data=img.getAttribute("data-pf-fallback");
+- img.removeAttribute("onerror");img.removeAttribute("data-pf-fallback");
+- let o;
+- try{const v=JSON.parse(decodeURIComponent(data));o=Array.isArray(v)?v[1]:v}catch(_){}
+- const sz=img.getAttribute("width")||64;
+- img.outerHTML=portraitSeal({sz,nm:typeof o?.nm==="string"?o.nm:"",cls:((typeof o?.cls==="string"?o.cls:"")+" pf-fallback").trim()})
++ const file=img.getAttribute("src")||"",match=/^assets\/portraits\/([A-Za-z][A-Za-z0-9_-]+)([a-e])\.webp$/.exec(file);
++ const e=match&&pfIdx().get(match[1]),tried=new Set((img.dataset.pfTried||"").split(","));
++ if(e){
++  tried.add(match[2]);img.dataset.pfTried=[...tried].join(",");
++  const order=e.b.map(b=>"abcde"[b]).sort((a,b)=>Math.abs(a.charCodeAt(0)-match[2].charCodeAt(0))-Math.abs(b.charCodeAt(0)-match[2].charCodeAt(0)));
++  const next=order.find(b=>!tried.has(b));
++  if(next){img.src="assets/portraits/"+e.i+next+".webp";return}
++ }
++ img.removeAttribute("onerror");
++ img.outerHTML=portraitUnavailable({sz:img.getAttribute("width"),nm:img.alt,cls:"pf-fallback"})
+ }
+ function pfImg(m,sz,cls){if(!pfOn()||!m)return null;const f=pfFile(m);if(!f)return null;const mir=!(m.P||(typeof G!="undefined"&&G&&G.pf&&G.pf[m.id]))&&pfHash(m.id||0,"mirror")>.5;
+- return`<img class="pt pf ${cls||""}${mir?" pfm":""}" src="assets/portraits/${f}.webp" width="${sz}" height="${Math.round(sz*1.2)}" alt="${esc(m.nm?"Portrait of "+m.nm:"Portrait")}" loading="${/(^|\s)priority(\s|$)/.test(cls||"")?"eager":"lazy"}" decoding="async" draggable="false"${pfFallbackAttr({sz,cls,nm:m.nm})}>`}
++ return`<img class="pt pf ${esc(cls||"")}${mir?" pfm":""}" src="assets/portraits/${f}.webp" width="${sz}" height="${Math.round(sz*1.2)}" alt="${esc(m.nm?"Portrait of "+m.nm:"Portrait")}" loading="${/(^|\s)priority(\s|$)/.test(cls||"")?"eager":"lazy"}" decoding="async" draggable="false" onerror="pfRecover(this)">`}
+ // People who are seen by everyone (leaders, governors, the President, justices, department heads) get distinct faces. Assignments are recorded once in G.pf, so a
+ // face never changes later. Called at the start of each quarter; uses no random numbers.
+ function pfProminent(){const ids=[];const add=x=>{if(x!=null&&typeof x!="object")ids.push(x);else if(x&&x.id!=null)ids.push(x.id)};
+@@ -60,4 +71,4 @@
+ // The identities that suit a look, for the character creator: what you see is what you will have for the whole career.
+ function pfChoices(a,n){const R=PFL.filter(e=>pfCompatible(a,e)).map(e=>({e,c:pfCost(a,e)}));R.sort((x,y)=>x.c-y.c||(x.e.i<y.e.i?-1:1));return R.slice(0,n||8).map(x=>x.e)}
+ // One identity's image at an age band, for the creator's grid.
+-function pfThumb(e,age,sz){const f=e.i+"abcde"[pfBand(age,e)];return`<img class="pt pf" src="assets/portraits/${f}.webp" width="${sz}" height="${Math.round(sz*1.25)}" alt="Portrait option" loading="lazy" decoding="async" draggable="false"${pfFallbackAttr({sz})}>`}
++function pfThumb(e,age,sz){const f=e.i+"abcde"[pfBand(age,e)];return`<img class="pt pf" src="assets/portraits/${f}.webp" width="${sz}" height="${Math.round(sz*1.25)}" alt="Portrait option" loading="lazy" decoding="async" draggable="false" onerror="pfRecover(this)">`}
+--- a/src/pid75.js
++++ b/src/pid75.js
+@@ -8,7 +8,7 @@
+ //  2. The roster is enumerated in a fixed order (tier, then id): prominent people, the player's own chamber, the rest of the home state's chambers and delegation, everyone else in office, then former people.
+ //  3. An existing recorded face is never changed: `G.pf` entries (prominent people, the player's own pick) are honoured first and the overlay's own map `G.pf75.m` only grows.
+ //     The overlay writes only `G.pf75`; `G.pf`, saves of the original game and the all-off mode are untouched. No rnd(), no people created.
+-//  4. A person without a free compatible identity is a recorded gap ("-"): a monogram is shown and marked `pid-gap`. Gaps are retried on every sync, so a later art
++//  4. A person without a free compatible identity is a recorded gap ("-"): a recorded coverage assignment is used and marked `pid-gap`. Gaps are retried on every sync, so a later art
+ //     import fills them in roster order without touching anyone who already has a face.
+ //  5. Old saves (a career that already has quarters) are adopted once: each person keeps the face the original game was showing unless someone earlier in roster order already
+ //     holds it; only those duplicate holders move, and each move is recorded in `G.pf75.mig` as {id:[old,new]} so the transition is explicit and reversible.
+@@ -48,7 +48,7 @@
+ function pid75Player(){const pa=G.me.app&&G.me.app.pid,ix=pfIdx();return pa&&ix.has(pa)?pa:((_pfPick(G.me)||{}).i||null)}
+ function pid75Sync(why){if(!p75On()||!PFL.length||typeof G=="undefined"||!G||!G.me||!G.n)return null;
+  // Transactional: all work happens on a copy; G.pf75 is replaced only when the whole pass succeeded, so an error never leaves a half-written map.
+- const fresh=!G.pf75||G.pf75.v!==1,S=fresh?{v:1,m:{},mig:{},o:{},init:0,why:""}:JSON.parse(JSON.stringify(G.pf75));S.m=S.m||{};S.mig=S.mig||{};S.o=S.o||{};
++ const fresh=!G.pf75||G.pf75.v!==1,S=fresh?{v:1,m:{},mig:{},o:{},init:0,why:""}:JSON.parse(JSON.stringify(G.pf75));S.m=S.m||{};S.mig=S.mig||{};S.o=S.o||{};S.r=S.r||{};
+  const adopt=fresh&&G.n.q>0,pf=G.pf||{},taken=new Set(),pe=pid75Player(),R=pid75Roster();
+  if(pe)taken.add(pe);
+  // 1. Reconcile in priority order (player, then roster order): a face already held by someone earlier never stays with a later holder. G.pf itself is never edited;
+@@ -57,7 +57,7 @@
+  for(const [,id,m] of R){const c=p75Face(S,pf,id);if(!c)continue;
+   if(!holder.has(c.f)){holder.set(c.f,id);continue}
+   if(c.src!=="m"&&p75Valid(S.m[id]))delete S.m[id];  // a stale shadowed mapping must not keep a face reserved
+-  const e=p75Best(lookOf(m),id,new Set([...holder.keys(),...Object.values(pf).filter(p75Valid),...Object.values(S.m).filter(p75Valid),...Object.values(S.o).filter(p75Valid)]));
++  const e=p75Best(lookOf(m),id,new Set([...holder.keys(),...Object.values(pf).filter(p75Valid),...Object.values(S.m).filter(p75Valid),...Object.values(S.o).filter(p75Valid),...Object.values(S.r).filter(p75Valid)]));
+   const old=S.mig[id]?S.mig[id][0]:c.f;S.mig[id]=[old,e?e.i:"-"];
+   if(c.src==="m"){S.m[id]=e?e.i:"-";delete S.o[id]}else S.o[id]=e?e.i:"-";
+   if(e)holder.set(e.i,id)}
+@@ -66,7 +66,7 @@
+  for(const v of Object.values(S.m))if(p75Valid(v))taken.add(v);
+  for(const v of Object.values(S.o))if(p75Valid(v))taken.add(v);
+  // 2. Allocate people with no face (new, never mapped, or a mapped face that left the library). Adoption of an old save keeps the face the original showed.
+- const pend=[];for(const [,id,m] of R){if(p75Face(S,pf,id))continue;pend.push([id,m])}
++ const pend=[];for(const [,id,m] of R){if(p75Face(S,pf,id)||p75Valid(S.r[id]))continue;pend.push([id,m])}
+  // CH92: prioritize unallocated current-chamber chairs; existing faces remain reserved.
+  if(typeof location!=="undefined"&&new URLSearchParams(location.search).get("ch92")==="1"){
+   const ch=pch(),chairs=new Set(((G.cm||{})[ch]||[]).map(c=>c.chair));
+@@ -75,22 +75,45 @@
+  }
+  const field=new Set(p75Campaign().map(m=>m.id));
+  p102Prioritize(pend,R,field);
++ for(const v of Object.values(S.r))if(p75Valid(v))taken.add(v);
+  const reserved=G.cat102===1?new Set([...taken,...campaignArt]):taken;
++ const unfilled=[];
+  for(const [id,m] of pend){const unavailable=field.has(id)?taken:reserved;const old=S.m[id]==="-";let e=null;
+   if(adopt){const d=_pfPick(m);if(d&&!unavailable.has(d.i)){e=d}else if(d){e=p75Best(lookOf(m),id,unavailable);S.mig[id]=[d.i,e?e.i:"-"]}}
+   if(!e&&!(adopt&&S.mig[id]))e=p75Best(lookOf(m),id,unavailable);
+-  if(e){S.m[id]=e.i;delete S.o[id];if(S.mig[id])S.mig[id][1]=e.i;taken.add(e.i);reserved.add(e.i)}else if(!old||S.m[id]==null)S.m[id]="-"}
++  if(e){S.m[id]=e.i;delete S.o[id];if(S.mig[id])S.mig[id][1]=e.i;taken.add(e.i);reserved.add(e.i)}else {if(!old||S.m[id]==null)S.m[id]="-";unfilled.push([id,m])}}
++ // Reuse only after all distinct compatible allocations have been attempted.
++ // S.r stores intentional reuse separately, so existing conflict migration does not move it.
++ const counts=new Map(),count=f=>{if(p75Valid(f))counts.set(f,(counts.get(f)||0)+1)};
++ for(const f of [pe,...Object.values(pf),...Object.values(S.m),...Object.values(S.o),...Object.values(S.r)])count(f);
++ const groups=new Map(),byId=new Map(R.map(([,id])=>[id,[]]));
++ for(const ch of CHALL)groups.set(ch,new Set(members(ch).map(m=>m.id)));
++ groups.set("field",field);
++ const occupied=new Map();
++ for(const [ch,ids] of groups){
++  const seen=new Set(pe?[pe]:[]);occupied.set(ch,seen);
++  for(const id of ids){if(byId.has(id))byId.get(id).push(ch);
++   const f=p75Face(S,pf,id)?.f||S.r[id];if(p75Valid(f))seen.add(f)}
++ }
++ for(const [id,m] of unfilled){
++  const keys=byId.get(id)||[],near=new Set([...(pe?[pe]:[]),...keys.flatMap(ch=>[...occupied.get(ch)])]);
++  const e=pfCoverage(lookOf(m),id,PFL,counts,near);
++  if(e){S.r[id]=e.i;count(e.i);for(const ch of keys)occupied.get(ch).add(e.i)}
++ }
+  S.init=1;if(fresh||why!=="load"||typeof S.why!=="string")S.why=why||"";S.lib=PFL.length;S.q=G.n.q;G.pf75=S;return pid75Stats()}
+ function pid75Stats(){const S=G.pf75||{m:{}},pf=G.pf||{},R=pid75Roster(),pe=pid75Player();let painted=0,gaps=0;const by=new Map(),gapIds=[];
+  if(pe)by.set(pe,1);
+- for(const [,id] of R){const c=p75Face(S,pf,id);if(c){painted++;by.set(c.f,(by.get(c.f)||0)+1)}else{gaps++;if(gapIds.length<50)gapIds.push(id)}}
++ for(const [,id] of R){const f=p75Face(S,pf,id)?.f||S.r?.[id];if(p75Valid(f)){painted++;by.set(f,(by.get(f)||0)+1)}else{gaps++;if(gapIds.length<50)gapIds.push(id)}}
+  let shared=0;for(const n of by.values())if(n>1)shared+=n;
+- return{roster:R.length,painted,gaps,distinct:by.size-(pe&&by.has(pe)?1:0),sharedPeople:shared,sharedGroups:[...by.values()].filter(n=>n>1).length,library:PFL.length,migrated:Object.keys(S.mig||{}).length,gapIds}}
+-// Read-only: never records, never creates. A person with no record yet (created after the last sync) uses initials until the next sync.
+-pfPick=function(m){if(!p75On()||!m||m.P)return _pfPick(m);const id=m.id;if(!(id>0))return null;const ix=pfIdx(),ov=G&&G.pf75&&G.pf75.o&&G.pf75.o[id];if(ov==="-")return null;if(ov&&ix.has(ov))return ix.get(ov);const a=G&&G.pf&&G.pf[id];if(a&&ix.has(a))return ix.get(a);
+- const b=G&&G.pf75&&G.pf75.m&&G.pf75.m[id];return b&&ix.has(b)?ix.get(b):null};
++ return{roster:R.length,painted,gaps,distinct:by.size-(pe&&by.has(pe)?1:0),sharedPeople:shared,sharedGroups:[...by.values()].filter(n=>n>1).length,library:PFL.length,reused:Object.values(S.r||{}).filter(p75Valid).length,migrated:Object.keys(S.mig||{}).length,gapIds}}
++// Read-only path for new, synthetic and id-less people, including judges.
++pfPick=function(m){
++ if(!p75On()||!m||m.P)return _pfPick(m);
++ const id=m.id,S=G&&G.pf75,ix=pfIdx(),c=S&&p75Face(S,G.pf||{},id);
++ const f=c?.f||S?.r?.[id];
++ return p75Valid(f)?ix.get(f):pfCoverage(lookOf(m),id??m.nm)
++};
+ pfPick.memo=_pfPick.memo;
+-portraitSvg=function(m,sz,cls){if(p75On()&&m&&!m.P&&typeof pfPick=="function"&&!pfPick(m))cls=((cls||"")+" pid-gap").trim();return _portraitSvg(m,sz,cls)};
+ const _pfAssign=pfAssign;pfAssign=function(){if(!p75On())return _pfAssign();p75Safe("assign")};
+ const _newGame=newGame,_tick=tick,_loadText=loadText;
+ // Appended to the CH75 source via exact anchor replacements in build.py.
+@@ -122,13 +145,11 @@
+  const active=G.off===2||G.off>=3?"F":"S";
+  for(const a of ((G.ex&&G.ex.ag&&G.ex.ag[active])||[]))put(a.head,2);
+  for(const s of ((G.sx&&G.sx.st)||[]))if(s.open)for(const c of Object.values(s.cast||{}))if(c&&c.k==="p")put(c.id,3);
+- const ready=pend.filter(x=>rank.has(x[0]));
+- ready.sort((a,b)=>rank.get(a[0])-rank.get(b[0]));
+- pend.splice(0,pend.length,...ready);
++ pend.sort((a,b)=>(rank.get(a[0])??9)-(rank.get(b[0])??9));
+ }
+ 
+ function p75Safe(w){try{p102Ensure();pid75Sync(w);P75.err=null}catch(e){P75.err=String(e&&e.message||e);P75.fails=(P75.fails||0)+1;P75.last=w}}
+-newGame=function(){const r=_newGame.apply(this,arguments);p75Safe("new");p102Upgrade();return r};
++newGame=function(){const r=_newGame.apply(this,arguments);if(p75On()&&typeof location!=="undefined"&&new URLSearchParams(location.search).get("ch102")==="1")G.cat102=1;p75Safe("new");return r};
+ tick=function(){const r=_tick.apply(this,arguments);p75Safe("quarter");return r};
+ loadText=function(){const r=_loadText.apply(this,arguments);if(r){p75Safe("load");p102Upgrade()}return r};
+ // After approved art is added to assets/portraits/index.js: grow PFL, then call this once. Existing identities are untouched; gaps fill in roster order.

@@ -4,7 +4,7 @@ from pathlib import Path
 import subprocess,sys,os
 root=Path(sys.argv[1]).resolve()
 import runpy
-portraits=Path(__file__).resolve().parents[1]/'portrait-integrity'
+portraits=Path(__file__).resolve().parents[1]/'portrait-coverage'
 runpy.run_path(str(portraits/'audit.py'))['audit'](root)
 verify_field=runpy.run_path(str(portraits/'field.py'))['verify_field']
 with sync_playwright() as pw:
