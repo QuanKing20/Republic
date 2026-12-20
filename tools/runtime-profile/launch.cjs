@@ -2,6 +2,7 @@
 // Local-only development profile. Historical root source/evidence remains untouched.
 const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto"),http=require("node:http"),cp=require("node:child_process"),assert=require("node:assert/strict");
 const MANIFEST_PIN="5fc111229b987c3ad87436100008113d411da6b7692ce77fc16cfc612a8ac5bc";
+const IMPORT_PIN="6af981a84ba3616018970466fd823d3dfa6f8650774416a1e44c5df6ee6f36ae";
 const sha=b=>crypto.createHash("sha256").update(b).digest("hex");
 const gitBlob=b=>crypto.createHash("sha1").update(Buffer.from("blob "+b.length+"\0")).update(b).digest("hex");
 function lf(b){
@@ -23,6 +24,14 @@ function readSafe(root,relative){
 function manifest(profileDir){
  const raw=lf(readSafe(fs.realpathSync(profileDir),"manifest.json"));assert.equal(sha(raw),MANIFEST_PIN,"Runtime profile manifest pin mismatch");
  const m=JSON.parse(raw);assert.equal(m.schema,"republic.runtime-profile/1");
+ // The original manifest still authenticates all historical base files.
+ // Only the two import-aware desktop overlays advance to successor hashes.
+ const next=lf(readSafe(fs.realpathSync(profileDir),"manifest-import.json"));
+ assert.equal(sha(next),IMPORT_PIN,"Import profile manifest pin mismatch");
+ const imports=JSON.parse(next);
+ assert.equal(imports.schema,"republic.import-profile/1");
+ assert.equal(imports.parentSha256,MANIFEST_PIN);
+ for(const k of ["src/menu.js","src/save-browser.js"])m.files[k].overlaySha256=imports.overlays[k];
  // Extend the verified profile in memory. Keep its original manifest and
  // historical save adapter intact for baseline and package comparisons.
  m.files["src/save-store.js"]={

@@ -209,7 +209,20 @@ function askH(){if(!G)return mainH();const m=G.me,k=["1","2","3"].find(askSlotEm
  <p style="margin-top:14px">${what} and this career goes away. Autosave slot A is overwritten the next time a quarter passes, so anything since then is lost unless you save it now.</p>
  <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">${k?`<button onclick="askSave('${k}')">Save this career to Slot ${k}, then continue</button>`:`<p role="status">No empty manual save slot is available. Existing archives will not be overwritten from this prompt. Export a file copy, cancel to manage the archive, or continue without saving.</p>`}<button class="s" onclick="exportSave()">Export this career to file</button><button class="s" onclick="proceed()">${what} without saving</button><button class="s" onclick="askCancel()">Cancel: keep my career</button></div></div></div>`}
 function impPick(inp){importSave(inp)}
-function impDo(){const fresh=typeof SB!=="undefined"&&!G&&saveBrowserFreshArchive();MN.importError="";const imported=loadText(MN.txt);if(imported){MN.on=0;tab="Office";PRO=null;msg="Imported "+MN.fname+"."}else{MN.on=1;MN.v="load";MN.importError=msg||"That save could not be read; your current game is untouched."}MN.txt=null;MN.ask=null;MN.fname=null;render();if(imported&&fresh)saveBrowserImportedCareer()}
+function impDo(){
+ const desktop=typeof SB!=="undefined"&&SB.enabled;
+ const fresh=desktop&&!G&&saveBrowserFreshArchive();
+ MN.importError="";
+ const imported=loadText(MN.txt);
+ if(imported){
+  if(desktop)SBUnsavedImports.add(G);
+  MN.on=0;tab="Office";PRO=null;msg="Imported "+MN.fname+".";
+ }else{
+  MN.on=1;MN.v="load";MN.importError=msg||"That save could not be read; your current game is untouched.";
+ }
+ MN.txt=null;MN.ask=null;MN.fname=null;render();
+ if(imported&&fresh)saveBrowserImportedCareer();
+}
 function wzH(){return`<div class="wz"><aside class="steps"><div class="brand" style="border:0">${sealSvg()}<div><h1>Republic</h1><small>New career</small></div></div>${(pfOn()?["Portrait","Identity","Beliefs","Background","Constituency","Summary"]:WST).map((t,i)=>`<button class="stp-i${i==MN.step?" on":""}${i<MN.step?" ok":""}" onclick="wzSet(${i})"><i>${i<MN.step?"✓":i+1}</i><span>${t}</span></button>`).join("")}</aside>
  <div class="main" id="stp">${stepH()}</div><aside class="pv" id="pv">${pvH()}</aside><div class="nav" id="wnav">${navH()}</div></div>`}
 // ---- main menu, load, settings
