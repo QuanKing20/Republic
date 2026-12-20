@@ -65,7 +65,7 @@ html[data-ch92] .r80-ws .r80-doss .drawer .x{
 }
 html[data-ch92] .r80-ws .r80-doss .profile-identity .t{padding-right:0}
 @container roster-shell (max-width:1100px){
-  html[data-ch92] .r80-ws .r80-grid:has(.r80-doss[data-mode="drawer"]){grid-template-areas:"dossier list" "rail list"}
+  html[data-ch92] .r80-ws .r80-grid:has(.r80-dossbody[data-mode="drawer"]){grid-template-areas:"dossier list" "rail list"}
   html[data-ch92] .r80-ws .r80-doss .profile-identity{display:grid;gap:8px;padding:10px;justify-items:start}
   html[data-ch92] .r80-ws .r80-doss .profile-identity h2{font-size:22px!important;overflow-wrap:anywhere}
   html[data-ch92] .r80-ws .r80-doss .profile-portrait img{width:80px;height:100px;object-fit:cover}
