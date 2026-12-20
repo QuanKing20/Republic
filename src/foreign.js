@@ -59,7 +59,7 @@ STY.frc={title:s=>s.d.t,gap:8,
   return s},
  urgent:s=>s.stg==0&&PLPRES(),
  step(s){const age=G.n.q-s.t0,f=frInit();
-  if(!s.d.res&&!PLPRES()&&age>=2){const o=f.rd>=55||frH(f,3,G.n.q)<.35?"deploy":"talks";sxLog(s,frFx(s,o))}
+  if(!s.d.res&&!PLPRES()&&age>=2){const o=f.rd>=20&&(f.rd>=55||frH(f,3,G.n.q)<.35)?"deploy":"talks";sxLog(s,frFx(s,o))}
   if(!s.d.res&&PLPRES()&&age>=3){sxLog(s,frFx(s,"none"))}
   if(s.d.res=="deploy")wpStep(s);
   if(s.d.res&&age>=4)sxEnd(s,f.tn<40?"Tension eased.":"The standoff continues but has stopped escalating.")},
