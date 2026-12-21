@@ -131,12 +131,18 @@ function worldTick(){if(G.me&&G.me.cit&&G.off>=0&&!G.me.held){G.me.held=1;try{gr
   if(open){open.n=(open.n||1)+1;open.mid=tgt.m.id;open.t=`The opposition is whipping against “${b.t}”`;open.body=`${open.n} colleagues have now been pressed to vote against it. ${VAR[(vi+open.n)%3](opp.m,tgt.m)}. ${tgt.m.nm} is now leaning against it. ${stand}`;open.due=Math.max(open.due,G.n.q+2)}
   else if(!G.inbox.some(x=>x.k=="sto"&&x.key=="wh"+b.id&&G.n.q-x.q<8))post("sto",{key:"wh"+b.id,bill:b.id,mid:tgt.m.id,n:1,t:`${opp.m.nm} is whipping against “${b.t}”`,body:`${VAR[vi](opp.m,tgt.m)}. ${tgt.m.nm} is now leaning against it. ${stand}`,why:"A promise to oppose counts against you until you answer it. Talking to them takes a slot in your schedule unless they already trust you; it tells you what it would take.",dl:2,opts:[{id:"talk",l:`Talk to ${tgt.m.nm}`},{id:"go",l:"Open the bill"},{id:"ok",l:"Noted"}],pri:3})}
  // 3) feuds between rival members; they last and cost each other votes
- G.fd=G.fd||[];G.fd=G.fd.filter(f=>G.n.q-f.q<12&&who(f.a)&&who(f.b));
+ // Historical identities remain resolvable through who(), but only sitting members can maintain a legislative feud.
+ const seated=CHALL.flatMap(members),seatedIds=new Set(seated.map(m=>m.id)),priorFeuds=G.fd||[];
+ G.fd=priorFeuds.filter(f=>G.n.q-f.q<12&&seatedIds.has(f.a)&&seatedIds.has(f.b));
+ // Release expired/departed rivals before selecting new ones; preserve the separate, fading grudge ledger.
+ const affected=new Set(seated);
+ for(const f of priorFeuds)if(!G.fd.includes(f)){const a=who(f.a),b=who(f.b);if(a)affected.add(a);if(b)affected.add(b)}
+ for(const m of affected)if(m.fd!=null&&!G.fd.some(f=>(f.a==m.id&&f.b==m.fd)||(f.b==m.id&&f.a==m.fd)))m.fd=null;
  if(G.fd.length<3&&hs(G.n.q,77)<.22){const ch=CHALL[Math.floor(hs(G.n.q,78)*4)];const M=members(ch).filter(m=>!m.P&&m.amb>.55&&m.fd==null);const a=M[Math.floor(hs(G.n.q,79)*M.length)];
   if(a){const rv=mdRival(a),b2=rv?rv.o:M.filter(o=>o!==a&&o.fac!=a.fac&&(o.p!=a.p||Math.abs(o.ideo-a.ideo)>.35)).sort((x,y)=>hs(x.id,G.n.q)-hs(y.id,G.n.q))[0];
    if(b2){a.fd=b2.id;b2.fd=a.id;G.fd.push({a:a.id,b:b2.id,q:G.n.q});mdMark(a,b2,-.5,"a public feud");mdMark(b2,a,-.5,"a public feud");chron(a,`Feud with ${b2.nm}`);chron(b2,`Feud with ${a.nm}`);buzz("feud",`${nm2(a)} and ${nm2(b2)} are feuding over ${CATS[a.cat]}. Expect them to vote against each other’s bills.`,[a.id,b2.id]);
     news(`${a.nm} and ${b2.nm} clash`,`The ${CHN[ch]} members, ${a.p==b2.p?"both "+a.p+" but of rival wings":a.p+" and "+b2.p}, are in a public feud over ${CATS[a.cat]}. Colleagues say it is now personal.`)}}}
- for(const m of CHALL.flatMap(members))if(m.fd!=null&&!G.fd.some(f=>f.a==m.id||f.b==m.id))m.fd=null}
+}
 // ---- the press: three outlets cover the same events differently
 const OUT={led:{n:"The Capitol Ledger",s:"Independent · Since the first session",c:"var(--br)",lean:0},her:{n:"Commonwealth Herald",s:"Progressive daily",c:"var(--D)",lean:-1},dis:{n:"The Free Dispatch",s:"Conservative weekly",c:"var(--R)",lean:1}};
 function nkind(x){const h=x.h;return/Federal law|State law|adopts/.test(h)?"law":/dies|vetoed/.test(h)?"fail":/Ethics|resigns|cleared|scandal/i.test(h)?"scandal":/Hurricane|Wildfire|Flood|Tornado/.test(h)?"disaster":/elections|wins|ousts|challenges|switches|clash/.test(h)?"politics":/budget|in review|working/.test(h)?"econ":"misc"}
