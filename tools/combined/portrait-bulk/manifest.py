@@ -11,9 +11,27 @@ import hashlib, json, sys, time
 from pathlib import Path
 from PIL import Image
 
+CH = {"deabfcg": ["d", "e", "a", "b", "f", "c", "g"], "deafbcg": ["d", "e", "a", "f", "b", "c", "g"]}
+BANDS = ["under 25", "25-34", "35-44", "45-54", "55-64", "65-74", "75+"]
+
 
 def sha(p):
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+
+def c102_orders(root):
+    orders = {}
+    for line in (root / "desktop-preview/src/pface.js").read_text(encoding="utf-8").splitlines():
+        if '"deabfcg"' in line:
+            names, order = line.split('"')[3].split(), "deabfcg"
+        elif '"deafbcg"' in line:
+            names, order = line.split('"')[3].split(), "deafbcg"
+        else:
+            continue
+        for token in names:
+            if token.startswith("c102_"):
+                orders[token] = order
+    return orders
 
 
 def main():
@@ -21,12 +39,19 @@ def main():
     q = json.loads(queue_path.read_text())
     receipts = json.loads(receipts_path.read_text())
     reviews = json.loads(review_path.read_text())
+    root = lane.parents[2]
+    orders = c102_orders(root)
     manifest = dict(
-        schema=1, lane="tools/combined/portrait-bulk", base_commit=q["base"],
+        schema=2, lane="tools/combined/portrait-bulk", base_commit=q["base"],
         generated_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         policy="Add-only staging lane: no shared catalog, inventory, launcher or runtime source edits.",
+        method="New identities: stage d is a text-to-image base; stages a/b/c/e/f/g are text-to-image paintings with "
+               "the IP-Adapter anchored to the same identity's d painting (lower adapter weight at older ages). "
+               "c102: native 640x864 repaints of the original 354x472 painting, center-cropped to 640x853; "
+               "flagged identities use a gentle restore (denoise 0.30, adapter 0.90), others denoise 0.42, adapter 0.82.",
         apply_targets={"unique_new_identities": "desktop-preview/assets/portraits/<file>",
                        "replacements_only_after_original_hash_check": "desktop-preview/assets/portraits/<file>"},
+        c102_production_chronology={rid: "".join(CH[orders[rid]]) for rid in sorted(orders)},
         new_identities=[], c102_repairs=[])
     total = 0
     unique = set()
@@ -43,12 +68,13 @@ def main():
             h = sha(p)
             unique.add(h)
             total += p.stat().st_size
+            age = {"a": 22, "b": 28, "c": 38, "d": 48, "e": 60, "f": 70, "g": 85}[st]
             row["stages"].append(dict(stage=st, file=f"{eid}{st}.webp", lane_path=f"art/{rel}",
                                       apply_target=f"desktop-preview/assets/portraits/{eid}{st}.webp",
                                       width=im.size[0], height=im.size[1], bytes=p.stat().st_size, sha256=h,
-                                      source=("text-to-image base (age 48)" if st == "d" else f"anchored image-to-image edit of {eid}d"),
-                                      target_age={"a": 22, "b": 28, "c": 38, "d": 48, "e": 60, "f": 70, "g": 85}[st],
-                                      inputs=rec.get("inputs"), seconds=rec.get("seconds"),
+                                      source=("text-to-image base (age 48 band)" if st == "d" else
+                                              f"IP-Adapter text-to-image edit anchored to {eid}d (target age {age})"),
+                                      target_age=age, inputs=rec.get("inputs"), seconds=rec.get("seconds"),
                                       review=rv.get("verdict", "pending"), reviewer=rv.get("reviewer"),
                                       review_scope=rv.get("scope"), review_notes=rv.get("notes", "")))
         manifest["new_identities"].append(row)
@@ -61,14 +87,22 @@ def main():
         h = sha(p)
         unique.add(h)
         total += p.stat().st_size
-        manifest["c102_repairs"].append(dict(id=j["id"], stage=j["stage"], file=j["file"], lane_path=f"art/{rel}",
-                                             apply_target=f"desktop-preview/assets/portraits/{j['file']}",
-                                             original_sha256=j["original_sha256"], original_size=j["original_size"],
-                                             width=im.size[0], height=im.size[1], bytes=p.stat().st_size, sha256=h,
-                                             source="native 640x864 repaint, center-cropped to 640x853; anchored image-to-image edit of the original painting",
-                                             inputs=rec.get("inputs"), seconds=rec.get("seconds"),
-                                             review=rv.get("verdict", "pending"), reviewer=rv.get("reviewer"),
-                                             review_scope=rv.get("scope"), review_notes=rv.get("notes", "")))
+        order = orders.get(j["id"], "deabfcg")
+        rank = CH[order].index(j["stage"])
+        gentle = j.get("kind") == "c102-restore-gentle"
+        manifest["c102_repairs"].append(dict(
+            id=j["id"], stage=j["stage"], file=j["file"], lane_path=f"art/{rel}",
+            apply_target=f"desktop-preview/assets/portraits/{j['file']}",
+            original_sha256=j["original_sha256"], original_size=j["original_size"],
+            production_chronology="".join(CH[order]), production_rank=rank, production_band=BANDS[rank],
+            width=im.size[0], height=im.size[1], bytes=p.stat().st_size, sha256=h,
+            source=("native 640x864 gentle repaint, center-cropped to 640x853; anchored restore of the original painting "
+                    "(denoise 0.30, IP-Adapter 0.90, preserves soft facial planes and apparent age)" if gentle else
+                    "native 640x864 repaint, center-cropped to 640x853; anchored restore of the original painting "
+                    "(denoise 0.42, IP-Adapter 0.82)"),
+            inputs=rec.get("inputs"), seconds=rec.get("seconds"),
+            review=rv.get("verdict", "pending"), reviewer=rv.get("reviewer"),
+            review_scope=rv.get("scope"), review_notes=rv.get("notes", "")))
     files = sum(len(x["stages"]) for x in manifest["new_identities"]) + len(manifest["c102_repairs"])
     manifest["totals"] = dict(new_identities=len(manifest["new_identities"]),
                               new_files=sum(len(x["stages"]) for x in manifest["new_identities"]),

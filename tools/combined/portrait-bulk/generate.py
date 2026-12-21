@@ -98,6 +98,17 @@ class Comfy:
         else:
             graph.update({"6": node("EmptyLatentImage", width=w, height=gh, batch_size=1)})
             model = ["1", 0]
+            if job.get("anchor") and job.get("ip_weight", 0) > 0:
+                anchor_name = self.upload(job["anchor"])
+                graph.update({
+                    "4": node("LoadImage", image=anchor_name),
+                    "20": node("CLIPVisionLoader", clip_name=CLIP),
+                    "21": node("IPAdapterModelLoader", ipadapter_file=IPADAPTER),
+                    "22": node("IPAdapterAdvanced", model=["1", 0], ipadapter=["21", 0], image=["4", 0],
+                               weight=job["ip_weight"], weight_type="linear", combine_embeds="concat",
+                               start_at=0.0, end_at=1.0, embeds_scaling="V only", clip_vision=["20", 0]),
+                })
+                model = ["22", 0]
             latent = ["6", 0]
         graph.update({
             "11": node("KSampler", model=model, seed=job["seed"], steps=job["steps"], cfg=job["cfg"],
@@ -190,7 +201,14 @@ def main():
             else:
                 raise RuntimeError(f"Source stage not generated yet: {init_for_sig}")
         else:
-            init_file = anchor_file = None
+            init_file = None
+            anchor_file = None
+            if anchor_for_sig:
+                src_raw = raw_dir / anchor_for_sig
+                if src_raw.exists():
+                    anchor_file = str(src_raw)
+                else:
+                    raise RuntimeError(f"Anchor stage not generated yet: {anchor_for_sig}")
         run_job = dict(job, init=init_file, anchor=anchor_file)
         sig = dict(prompt=job["prompt"], negative=job["negative"], seed=job["seed"], width=job["width"],
                    height=job["height"], denoise=job["denoise"], ip_weight=job.get("ip_weight", 0),
