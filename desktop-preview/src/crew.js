@@ -79,7 +79,8 @@ function crewWhy(d){const c=G.me.crew,l=crewLd(d),b=crewLd(d,"j"),r=c.riv,dk=DK.
  if(d.kd=="forum"&&r)return`At a neighborhood forum ${r.m.nm}, ${r.m.job}, called you an outsider who showed up when it was time to ask for votes. Several people nodded.`;
  if(d.kd=="riv0")return`${r.m.nm}, ${r.m.job}, has been holding meetings in your district. They belong to ${G.me.aff=="I"?"neither party":"your party"}’s world and have the same donors’ phone numbers as you. Sooner or later you will meet in the same race.`;
  return`A neighborhood meeting on ${CATS[d.pk]} is planned for next week. The people who show up will remember who spoke and who sent a representative.`}
-function crewAsk(s){const d=s.d,c=G.me.crew,l=crewLd(d),b=crewLd(d,"j"),r=c&&c.riv,k=d.kd,o=[];if(!c)return null;
+// Private organizing receipts can still be open on election night, before the next story tick.
+function crewAsk(s){if(!crewOn())return null;const d=s.d,c=G.me.crew,l=crewLd(d),b=crewLd(d,"j"),r=c&&c.riv,k=d.kd,o=[];if(!c)return null;
  if(["burn","ask","poach"].includes(k)&&!l)return null;if(k=="feud"&&!(l&&b))return null;
  if(k=="burn"){o.push({id:"rest",l:`Tell ${l.m.nm} to take a quarter off`});o.push({id:"thank",l:`Take ${l.m.nm} to dinner and thank the volunteers (1 slot)`});o.push({id:"push",l:"Ask for one more push before things get busy"})}
  if(k=="feud"){o.push({id:"med",l:"Sit them down together (1 slot)"});o.push({id:"sa",l:`Back ${l.m.nm}`});o.push({id:"sb",l:`Back ${b.m.nm}`});o.push({id:"ign",l:"Stay out of it"})}
@@ -89,7 +90,7 @@ function crewAsk(s){const d=s.d,c=G.me.crew,l=crewLd(d),b=crewLd(d,"j"),r=c&&c.r
  if(k=="riv0"){o.push({id:"meet",l:`Meet ${r.m.nm} (1 slot)`});o.push({id:"ign",l:"Keep your head down and your volunteers busy"})}
  if(k=="fight"){const p=c.ld.find(l=>!(l.rest>0));o.push({id:"me",l:"Go and speak yourself (1 slot)"});o.push({id:"send",l:p?`Send ${p.m.nm}`:"Send a volunteer",lock:sxLock(!!p,c.ld.length?"your volunteers are resting":"you have no one to send")});o.push({id:"ign",l:"Stay away"})}
  return{t:d.tt,body:s.why,why:"Crew decisions have lasting effects: the people you handle well stay and work harder; the ones you ignore burn out, quarrel, and eventually leave, often to the other side.",dl:2,opts:o}}
-function crewAct(s,oid){const d=s.d,c=G.me.crew,l=crewLd(d),b=crewLd(d,"j"),r=c.riv,k=d.kd,me=G.me,rm=(m,w,t)=>m&&remember(m,w>0?"help":"slight",w,t,0),end=t=>{sxEnd(s,t);return t};
+function crewAct(s,oid){if(!crewOn())return false;const d=s.d,c=G.me.crew,l=crewLd(d),b=crewLd(d,"j"),r=c.riv,k=d.kd,me=G.me,rm=(m,w,t)=>m&&remember(m,w>0?"help":"slight",w,t,0),end=t=>{sxEnd(s,t);return t};
  if(k=="burn"){if(oid=="rest"){l.rest=1;l.loy=+cl(l.loy+.06,0,1).toFixed(2);rm(l.m,1,"you let them rest when they were exhausted");return end(`${l.m.nm} takes the quarter off. The ${PRG[l.pr].n.toLowerCase()} will be quiet for a quarter, and ${crewFn(l)} will be back.`)}
   if(oid=="thank"){if(!sxSlot())return false;l.fat=Math.max(0,l.fat-1.5);l.loy=+cl(l.loy+.14,0,1).toFixed(2);rm(l.m,2,"you came to thank them in person");oo().org=Math.min(40,oo().org+.5);return end(`You bought dinner and thanked the volunteers by name. ${crewFn(l)} is tired, but not alone.`)}
   l.push=1;l.loy=+cl(l.loy-.12,0,1).toFixed(2);rm(l.m,-1.5,"you asked for another push when they were exhausted");return end(`${l.m.nm} agrees, and the work goes on. It will show in the numbers this quarter and somewhere else later.`)}
@@ -115,7 +116,7 @@ function crewAct(s,oid){const d=s.d,c=G.me.crew,l=crewLd(d),b=crewLd(d,"j"),r=c.
    p.loy=+cl(p.loy-.04,0,1).toFixed(2);ooC("fav",-.5);return end(`${p.m.nm} was put on the spot at the meeting on ${nm}. It did not go well, and some asked why you were not there.`)}
   ooC("fav",-.4);return end(`You stayed away. The meeting on ${nm} went ahead without you.`)}
  return""}
-function crewAuto(s){const d=s.d,l=crewLd(d),r=G.me.crew&&G.me.crew.riv,k=d.kd;
+function crewAuto(s){if(!crewOn())return "Your private organizing role is no longer active.";const d=s.d,l=crewLd(d),r=G.me.crew&&G.me.crew.riv,k=d.kd;
  if(k=="burn"&&l){l.loy=+cl(l.loy-.15,0,1).toFixed(2);if(rnd()<.35){crewLose(l,"nobody noticed how tired they were");return"nobody noticed, and they quit."}return`${l.m.nm} kept working, and noticed that nobody noticed.`}
  if(k=="feud"){const a=crewLd(d),b=crewLd(d,"j");if(a&&b){a.loy=+cl(a.loy-.08,0,1).toFixed(2);b.loy=+cl(b.loy-.08,0,1).toFixed(2)}return"the dispute festered."}
  if(k=="ask"&&l){l.asked=1;l.loy=+cl(l.loy-.12,0,1).toFixed(2);return`${l.m.nm} waited for an answer and did not get one.`}
