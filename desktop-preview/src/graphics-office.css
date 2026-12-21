@@ -238,7 +238,7 @@ html[data-graphics-sprint="1"] main.view[data-screen="Executive"] .graphics-exec
 
 /* Desktop-wide keyboard visibility. No geometry or stored state changes. */
 html[data-graphics-sprint="1"] main.view :is(button,a[href],input,select,textarea,summary,[tabindex="0"]):focus-visible {
- outline:2px solid #f3d69a!important;outline-offset:2px!important;
+ outline:3px solid #f3d69a!important;outline-offset:2px!important;
 }
 html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .studio-endorser {
  display:flex;align-items:center;gap:9px;min-width:0;
