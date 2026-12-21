@@ -1,0 +1,60 @@
+{
+ "root": "/tmp/ev/fisc2/desktop-preview",
+ "fixtures": 30,
+ "arms": {
+  "fundOnly": {
+   "comparable": 16,
+   "meanDelta": 2.44,
+   "sdDelta": 0.4,
+   "positive": 16,
+   "negative": 0,
+   "wins": 12,
+   "passiveWins": 9
+  },
+  "ads": {
+   "comparable": 16,
+   "meanDelta": 3.09,
+   "sdDelta": 0.64,
+   "positive": 16,
+   "negative": 0,
+   "wins": 19,
+   "passiveWins": 9
+  },
+  "field": {
+   "comparable": 16,
+   "meanDelta": 2.54,
+   "sdDelta": 1.34,
+   "positive": 15,
+   "negative": 1,
+   "wins": 20,
+   "passiveWins": 9
+  },
+  "appear": {
+   "comparable": 16,
+   "meanDelta": 3.73,
+   "sdDelta": 0.45,
+   "positive": 16,
+   "negative": 0,
+   "wins": 16,
+   "passiveWins": 9
+  },
+  "ask": {
+   "comparable": 16,
+   "meanDelta": 2.44,
+   "sdDelta": 0.4,
+   "positive": 16,
+   "negative": 0,
+   "wins": 12,
+   "passiveWins": 9
+  },
+  "full": {
+   "comparable": 16,
+   "meanDelta": 4.02,
+   "sdDelta": 0.95,
+   "positive": 16,
+   "negative": 0,
+   "wins": 21,
+   "passiveWins": 9
+  }
+ }
+}

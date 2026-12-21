@@ -1,0 +1,60 @@
+{
+ "root": "/tmp/ev/basepre/desktop-preview",
+ "fixtures": 30,
+ "arms": {
+  "fundOnly": {
+   "comparable": 16,
+   "meanDelta": 2.91,
+   "sdDelta": 0.45,
+   "positive": 16,
+   "negative": 0,
+   "wins": 14,
+   "passiveWins": 9
+  },
+  "ads": {
+   "comparable": 16,
+   "meanDelta": 3.11,
+   "sdDelta": 0.7,
+   "positive": 16,
+   "negative": 0,
+   "wins": 19,
+   "passiveWins": 9
+  },
+  "field": {
+   "comparable": 16,
+   "meanDelta": 2.78,
+   "sdDelta": 1.53,
+   "positive": 15,
+   "negative": 1,
+   "wins": 21,
+   "passiveWins": 9
+  },
+  "appear": {
+   "comparable": 16,
+   "meanDelta": 4.09,
+   "sdDelta": 0.5,
+   "positive": 16,
+   "negative": 0,
+   "wins": 18,
+   "passiveWins": 9
+  },
+  "ask": {
+   "comparable": 16,
+   "meanDelta": 2.91,
+   "sdDelta": 0.45,
+   "positive": 16,
+   "negative": 0,
+   "wins": 14,
+   "passiveWins": 9
+  },
+  "full": {
+   "comparable": 16,
+   "meanDelta": 4.21,
+   "sdDelta": 1.03,
+   "positive": 16,
+   "negative": 0,
+   "wins": 22,
+   "passiveWins": 9
+  }
+ }
+}
