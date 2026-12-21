@@ -189,7 +189,7 @@ loadText=function(){const r=_loadText.apply(this,arguments);if(r){p75Safe("load"
 const P75ENT=e=>{if(!e||typeof e!="object"||Array.isArray(e))return"not an object";if(typeof e.i!="string"||!/^[A-Za-z][A-Za-z0-9_-]{1,31}$/.test(e.i))return"bad id";
  if(e.g!==0&&e.g!==2)return"bad presentation g";if(!Array.isArray(e.sk)||!e.sk.length||e.sk.some(x=>!Number.isInteger(x)||x<0||x>7))return"bad skin tones";
  if(!Number.isInteger(e.hc)||e.hc<0||e.hc>4)return"bad hair group";if(e.fh!==0&&e.fh!==1||e.gl!==0&&e.gl!==1)return"bad flags";
- if(e.n!==3&&e.n!==5)return"bad stage count";if(!Array.isArray(e.b)||e.b.length!==e.n||e.b.some((x,k)=>!Number.isInteger(x)||x<0||x>4||(k&&x<=e.b[k-1])))return"bad stage bands";return null};
+ if(e.n!==3&&e.n!==5&&e.n!==7)return"bad stage count";if(!Array.isArray(e.b)||e.b.length!==e.n||e.b.some((x,k)=>!Number.isInteger(x)||x<0||x>(e.n===7?6:4)||(k&&x<=e.b[k-1])))return"bad stage bands";return null};
 function pid75Import(entries){const have=new Set(PFL.map(e=>e.i)),add=[],rejected=[];
  if(!Array.isArray(entries)){return{added:0,rejected:[{i:null,reason:"entries is not an array"}],stats:null}}
  for(const e of entries){const why=P75ENT(e);if(why){rejected.push({i:e&&e.i!=null?String(e.i):null,reason:why});continue}
