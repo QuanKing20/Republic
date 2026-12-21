@@ -14,7 +14,7 @@ function ready(k){const n=NEED[k];if(!n)return{ok:1,items:[]};const s=standing()
  if(n.alt){const ok=s.hi>=1||(s.laws>=4&&s.fame>=40);add("Held higher office, or a statewide profile (4 laws, 40 recognition)",ok?"yes":"not yet",0,ok)}
  if(n.hi2){const ok=s.hi>=2||(s.hi>=1&&s.fame>=55);add("Governor or U.S. senator, or a national profile",ok?"yes":"not yet",0,ok);add("National name recognition",Math.round(s.fame),n.fame)}
  return{ok:it.every(x=>x.ok),items:it}}
-function theme(){const me=G.me,c={};(me.acc||[]).forEach(a=>a.iss.forEach(k=>c[k]=(c[k]||0)+1));const k=Object.keys(c).sort((a,b)=>c[b]-c[a]||a<b?-1:1)[0];
+function theme(){const me=G.me,c={};(me.acc||[]).forEach(a=>a.iss.forEach(k=>c[k]=(c[k]||0)+1));const k=Object.keys(c).sort((a,b)=>c[b]-c[a]||(a<b?-1:a>b?1:0))[0];
  if(k)return{k,cred:Math.min(1.35,.85+.25*c[k]),t:`your ${ISSN[k]||k} law${c[k]>1?"s":""}`,kind:"delivered"};
  const e=Object.keys(me.eff||{}).sort((a,b)=>me.eff[b]-me.eff[a])[0];if(e)return{k:e,cred:.5,t:`your effort on ${ISSN[e]||e}`,kind:"tried"};return{k:null,cred:.3,t:"your promise to listen",kind:"none"}}
 function promises(){const me=G.me;return(G.plat||[]).map(k=>({k,st:(me.acc||[]).some(a=>a.iss.includes(k))?"delivered":(me.eff||{})[k]?"tried":"nothing"}))}
