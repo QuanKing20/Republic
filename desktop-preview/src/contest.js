@@ -21,7 +21,11 @@ const UNT=(k,st)=>k=="seat"?18:k=="ss"?30:k=="ush"?60:k=="pres"?2.5*(G.S[st||G.h
 function issuesOf(st){const s=G.S[st]||h0(),v={hou:(s.h-5)*.9,wel:(s.pov-11)/3,edu:.2,hlt:.3,inf:.15,jobs:(s.u-4.5)*.8,tax:.35};
  return Object.keys(v).map(k=>[k,v[k]+hn(st.charCodeAt(0)+st.charCodeAt(1)*7,k.charCodeAt(0))*.9]).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>({k:x[0],sal:cl(.5+x[1]*.25,.35,1.4)}))}
 function blocsOf(st){const s=G.S[st]||h0(),u=cl(.14+s.pop/45+hn(st.charCodeAt(0)+st.length,3)*.22,.12,.6),r=cl(.52-u*.7+(hn(st.charCodeAt(1),9)-.5)*.2,.08,.6);return{u,r,s:1-u-r}}
-function csNew(C,c){const inc=C.seat===c;return{nid:cl(10+(c.hi||0)*16+(c.yrs||0)*1.5+(inc?32:0)+(c.P?(G.me.nid||0)*.5:0)+rnd()*10,4,97),fav:Math.round(gs()*5)-(c.sc?14:0),ad:0,gnd:cl(15+rnd()*18,0,100),pr:{u:.1,s:.1,r:.1},end:0,deb:0,prep:0,cash:c.P?G.cash:Math.round((c.cash||30)*FS[contestOffice(C)]*(inc?1.3:1)*(.7+(c.amb||.5)*.6)),sp:0,st:c.rsk>.62?"attack":c.loy>.62||(c.cash||30)<28?"ground":inc?"frontrunner":"air"}}
+// Campaign-depth v1 applies only to newly declared player races. Legacy
+// active campaigns and background elections retain their original calibration.
+const persona=c=>{const g=(v,d)=>v==null?d:v,m=g(c.cash,30)/60;return{hawk:cl(g(c.rsk,.5)+.4*g(c.amb,.5)-.3*g(c.int,.5),0,1.2),field:cl(g(c.loy,.5)+.25*(1-m),0,1.3),purse:cl(m,0,1.5)}};
+function openStyle(c,inc){const z=persona(c);return z.hawk>.78&&!inc?"attack":inc&&z.hawk<.7?"frontrunner":z.purse>.62&&z.field<.62?"air":z.field>=.62||z.purse<.45?"ground":inc?"frontrunner":"air"}
+function csNew(C,c){const inc=C.seat===c;return{nid:cl(10+(c.hi||0)*16+(c.yrs||0)*1.5+(inc?32:0)+(c.P?(G.me.nid||0)*.5:0)+rnd()*10,4,97),fav:Math.round(gs()*5)-(c.sc?14:0),ad:0,gnd:cl(15+rnd()*18,0,100),pr:{u:.1,s:.1,r:.1},end:0,deb:0,prep:0,cash:c.P?G.cash:Math.round((c.cash||30)*FS[contestOffice(C)]*(inc?1.3:1)*(.7+(c.amb||.5)*.6)),sp:0,st:C.depth===1&&!c.P?openStyle(c,inc):c.rsk>.62?"attack":c.loy>.62||(c.cash||30)<28?"ground":inc?"frontrunner":"air"}}
 const cs=(C,c)=>C.cs[c.id]||(C.cs[c.id]=csNew(C,c)),cand=(C,p)=>C.nom[p]||(C.hop[p]||[]).slice().sort((a,b)=>pScore(C,b,p)-pScore(C,a,p))[0]||null,STRAT={attack:"hard-hitting attack campaign",ground:"grassroots organization",frontrunner:"cautious front-runner campaign",air:"heavy television advertising"};
 function regCand(C,c){if(c.P||chOf(c)||c.now||pool()[c.id])return c;c.out={q:G.n.q,how:"candidate"};c.lv=c.lv||C.ch;pool()[c.id]=c;return c}
 function weak(C,c){const o=[];if(c.sc)o.push([.9,"an ethics scandal"]);if(c.P){if((C.abs||0)>=3)o.push([.35+(C.abs||0)*.1,"missing votes to campaign"]);if(G.trk<-1)o.push([.6,"bills that failed"]);if(appr()<45)o.push([.5,"low approval"])}
@@ -42,6 +46,7 @@ function recruitSeat(me,yr){const M=G.leg.filter(m=>!m.P);if(!M.length)return nu
  return M.slice().sort((a,b)=>rank(a)-rank(b)||Math.abs(a.dl-dl)-Math.abs(b.dl-dl)||a.id-b.id)[0]}
 // ---- building a contest
 function buildContest(k,yr,o={}){const me=G.me,h=h0(),C={id:G.cid=(G.cid||0)+1,k,yr,st:G.home,dl:h.lean,ch:null,seat:null,hop:{D:[],R:[]},nom:{D:null,R:null},ind:null,ph:"prim",cs:{},sa:{},log:[],rev:0,abs:0,res:null,prim:null,player:!o.npc,qs:0};
+ if(C.player)C.depth=1;
  const cl2=(a,b)=>Math.abs(a.dl-me.dl)-Math.abs(b.dl-me.dl);
  if(k=="seat"){const c=pch();C.ch=c||"SH";C.seat=c?members(c).find(m=>m.P):(G.off==0?me:recruitSeat(me,yr));if(c&&c!="SH")C.st=G.home;C.dl=c==="USS"?h.lean:C.seat?C.seat.dl:me.dl}
  else if(k=="ss"){C.ch="SS";C.seat=G.sen.filter(m=>!m.P).sort(cl2)[0];C.dl=C.seat.dl}
@@ -123,6 +128,28 @@ function primStage(C){C.prim={};for(const p of["D","R"]){const L=C.hop[p];if(!L.
   for(const c of L)if(c!==w){if(!c.P){chron(c,`Lost the ${PN(p)} nomination for ${kn(contestOffice(C))}`);if(c.rsk>.8&&c.amb>.7&&!C.ind&&C.k!="seat"&&rnd()<.18){C.ind=c;C.indN="Independent"}}else C.out="primary"}}
  if(!C.ind&&C.k!="seat"&&C.k!="ss"&&rnd()<(C.k=="pres"?.45:.3)){const o=Object.assign(freshFor(C.ch,0,rnd()<.5?"D":"R"),{p:"I",ideo:gs()*.55,amb:.5,yrs:1,q:.3});o.pl=pick(["Libertarian","Green","Forward Alliance","Reform"]);o.nm=o.nm;C.ind=regCand(C,o);C.indN=o.pl}
  if(C.ind)cs(C,C.ind);C.ph="gen";C.log.unshift({q:G.n.q,t:"nominations settled: "+["D","R"].map(p=>C.nom[p]?`${C.nom[p].nm} (${p})`:"").join(" vs ")})}
+// The ledger is read-only on screen render, seeded from older saves on an
+// action or quarter. A previously banked endorsement is never credited twice.
+function endBacking(C,id){if(!C)return null;const v=C.en&&C.en[id];if(v!=null)return v;return C.cs?.[G.me.id]?.el?.some(x=>String(x)===String(id))?G.me.id:null}
+function endLedger(C){const en=C.en||(C.en={});for(const id of C.cs?.[G.me.id]?.el||[])if(en[id]==null)en[id]=G.me.id;return en}
+function endRival(C,m){const id=m&&endBacking(C,m.id);if(id==null||String(id)===String(G.me.id))return null;return who(id)||{id,nm:"another candidate"}}
+function endorsers(C){const o=[],add=(m,t,v)=>{if(m&&!m.P&&m.id!=null&&!o.some(x=>x.m.id===m.id))o.push({m,t,v})};
+ if(!["seat","ss"].includes(contestOffice(C)))add(G.gov,"Governor",1.2);
+ for(const c of CHALL){const l=G.ld&&G.ld[c];if(l){add(who(l.lead),CHN[c]+" "+LEADN[c],.8);add(who(l.min),CHN[c]+" minority leader",.8)}}
+ CHALL.flatMap(members).filter(m=>!m.P&&m.id!=null).sort((a,b)=>(b.yrs||0)-(a.yrs||0)||a.id-b.id).slice(0,6).forEach(m=>add(m,"Senior colleague",.4));return o}
+function endAff(C,m,c){const s=C.cs[c.id];return .9-1.4*Math.abs((m.ideo||0)-(c.ideo||0))+(C.seat===c?.25:0)+.3*(c.int??.5)+.12*(c.hi||0)+.2*(s.nid||0)/100+.15*(s.gnd||0)/100+(c.P?cl((m.rel||0)/40,-.6,.8):(hn(m.id*7+c.id,3)-.5)*.5)-(c.sc?.6:0)}
+function endMarket(C){endLedger(C);if(C.depth!==1||C.ph!=="prim")return;
+ for(const {m,t,v} of endorsers(C)){if(endBacking(C,m.id)!=null)continue;const L=(C.hop[m.p]||[]).filter(c=>c&&c.id!==m.id&&C.cs[c.id]);if(L.length<2)continue;
+  const scores=L.map(c=>[c,endAff(C,m,c)]).sort((a,b)=>b[1]-a[1]||a[0].id-b[0].id),best=scores[0][0];
+  if(scores[0][1]<.2||hn(m.id*3+7,C.id*29+G.n.q)>.5)continue;
+  if(L.some(c=>c.P)&&!best.P)continue; // do not silently handicap the player's primary.
+  C.en[m.id]=best.id;const s=C.cs[best.id];s.end=Math.min(3,s.end+v*.5);
+  if(best.P){s.el=(s.el||[]).concat(m.id);remember(m,"help",2,"endorsed your campaign",0)}
+  C.log.unshift({q:G.n.q,t:m.nm+" ("+t+") endorses "+(best.P?"you":best.nm)})}}
+function endSettle(C,w){if(!C.player||C.endSettled)return;endLedger(C);C.endSettled=1;
+ for(const id of Object.keys(C.en)){const m=who(+id),cid=C.en[id];if(!m||m.P)continue;
+  if(String(cid)===String(G.me.id))remember(m,w===G.me?"help":"note",w===G.me?2:-1.5,w===G.me?"your win vindicated their endorsement":"they spent their endorsement on you and you lost",0);
+  else if(w===G.me)remember(m,"rival",-1.5,"you beat the candidate they endorsed",0)}}
 // ---- opposing campaigns act on their own
 function buyAds(C,c,amt,scope,att){const s=cs(C,c),side=c.p,u0=C.k=="pres"?amt/(2.5*totPop()):amt/UNT(contestOffice(C),C.st);s.sp+=amt;s.cash-=c.P?0:amt;
  let u=u0;if(C.k=="pres"&&scope&&scope!="nat"){u=amt/UNT("pres",scope);const a=C.sa[scope]||(C.sa[scope]={D:0,R:0,I:0});a[side]+=u}else s.ad+=u0;
@@ -132,11 +159,13 @@ function hit(C,from,to,u){const w=weak(C,to),t=cs(C,to),f=cs(C,from);const g=u*6
 // An opposing campaign changes method as the race moves: a front-runner protects a lead, a candidate well behind goes on
 // the attack (or to the doors when there is no money for air), and a thin ground game is rebuilt. Pure: the caller
 // supplies the current two-party position.
-function aiStyle(sh,cash,gnd,cur){if(sh>=56)return"frontrunner";if(sh<=44)return cash>=8?"attack":"ground";if(gnd<28)return"ground";return cur||"air"}
+function aiStyle(sh,cash,gnd,cur,z){const h=z?z.hawk:.5;if(sh>=56-6*(.5-h))return"frontrunner";if(sh<=44+4*(h-.5))return cash>=8&&h>=.35?"attack":cash>=8&&z&&z.purse>.5?"air":"ground";if(gnd<28&&!(z&&z.purse>.62&&z.field<.6))return"ground";return cur||"air"}
+function campaignOwnShare(C,c,poll){return C.ind?100*poll.V[c===C.ind?"I":c===C.nom.D?"D":"R"]:c.p==="D"?poll.sh:c.p==="R"?100-poll.sh:(poll.V.I||0)*100}
+function donorFactor(C,c,gen,poll){if(C.depth!==1)return 1;let sd=0;if(gen&&poll)sd=(campaignOwnShare(C,c,poll)-50)/120;else {const L=C.hop[c.p]||[];if(L.length>1&&L.every(x=>C.cs[x.id])){const p=primShares(C,L,c.p);sd=(p[c.id]*L.length/100-1)*.18}}return cl(1+sd+.04*Math.min(3,C.cs[c.id].end),.75,1.25)}
 function aiAct(C,f){const gen=C.ph=="gen",all=gen?[C.nom.D,C.nom.R,C.ind]:[...C.hop.D,...C.hop.R],poll=gen?shareOf(C,{poll:1}):null;
  for(const c of all){if(!c||c.P)continue;const s=cs(C,c),inc=C.seat===c;
-  if(gen&&poll){const own=C.ind?100*poll.V[c===C.ind?"I":c===C.nom.D?"D":"R"]:c.p=="D"?poll.sh:c.p=="R"?100-poll.sh:(poll.V.I||0)*100;s.st=aiStyle(own,s.cash,s.gnd,s.st)}
-  s.cash+=Math.round((6+rnd()*8)*FS[contestOffice(C)]*(.6+c.amb*.6)*(inc?1.3:1)*(f>.2?1:.5));
+  if(gen&&poll){const own=campaignOwnShare(C,c,poll);s.st=aiStyle(own,s.cash,s.gnd,s.st,C.depth===1?persona(c):undefined)}
+  s.cash+=Math.round((6+rnd()*8)*FS[contestOffice(C)]*(.6+c.amb*.6)*(inc?1.3:1)*(f>.2?1:.5)*donorFactor(C,c,gen,poll));
   // The purchase helpers debit actual NPC spending; reserving amt here would charge the campaign twice.
   const amt=Math.round(s.cash*f);if(amt<1)continue;const opp=gen?(c.p=="D"?C.nom.R:c.p=="R"?C.nom.D:C.nom.D):(C.hop[c.p].filter(x=>x!==c)[0]);
   if(C.k=="pres"){const near=Object.keys(G.S).map(id=>[id,Math.abs(shareOf(C,{st:id,dl:G.S[id].lean,poll:1}).sh-50)]).sort((a,b)=>a[1]-b[1]).slice(0,6).map(x=>x[0]);
