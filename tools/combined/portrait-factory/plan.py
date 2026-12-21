@@ -1,0 +1,228 @@
+"""Build the deterministic portrait-factory queue for base 2a552c0d (CH120).
+
+  python plan.py <repo_root> <out_queue.json> [--count N] [--skip-lo N]
+
+Outputs a JSON job list: new seven-stage identities in studio0015-0064
+(native 640x800). Nothing is generated or edited here. Prompts and seeds are
+fixed so every batch is reproducible.
+
+Age stages: stage d (48) is a text-to-image base. Stages a/b/c/e/f/g are
+text-to-image paintings with the IP-Adapter anchored to the identity's own d
+painting, so the age prompt controls apparent age while the adapter keeps the
+same face. Age words deliberately overshoot the band targets slightly.
+"""
+import argparse, json
+from pathlib import Path
+
+BASE = "2a552c0d7db40a8d88d9d57363578dfefe54ceeb"
+STYLE = ("Realistic hand-painted oil portrait, classical commissioned political portrait, matte brushwork, "
+         "visible fine oil texture, muted earth tones, subdued dark olive-brown mottled studio backdrop, close head and shoulders, "
+         "soft directional light, calm serious expression, looking at the camera, dark tailored business clothes, "
+         "no text, no letters, no initials, no signature, no watermark")
+NEG = ("cartoon, caricature, anime, vector, sketch, photo, glossy, plastic skin, neon, saturated colors, "
+       "text, letters, initials, signature, artist mark, watermark, frame, border, cropped head, profile view, "
+       "side view, three-quarter view, extra people, hands, arms, open mouth, teeth, distorted face, deformed, "
+       "extra limbs, ugly, famous person, celebrity, uniform, hat, veil, hood, black and white, grayscale, "
+       "desaturated, sepia, crossed arms, folded arms, hands in frame")
+HAIRC = {0: "black", 1: "brown", 2: "auburn", 3: "blond", 4: "gray"}
+
+# (id, g, sk, hc, fh, gl, who, face, hairstyle, beard, glasses, earrings, clothes, build, seed)
+TABLE = [
+    ("studio0015", 0, [0, 1], 2, 0, 0, "fictional 44-year-old white woman", "oval face, green eyes, fair skin with light freckles", "long straight hair tied back", "", "", "pearl stud earrings", "teal blazer over a cream blouse", "slender shoulders", 3315),
+    ("studio0016", 2, [5, 6], 0, 1, 0, "fictional 47-year-old Black man", "strong jawline, deep brown skin, brown eyes", "short faded haircut", "trimmed short black beard", "", "", "charcoal suit, light blue shirt and dark red tie", "athletic shoulders", 3416),
+    ("studio0017", 0, [3, 4], 0, 0, 1, "fictional 43-year-old Southeast Asian woman", "heart-shaped face, dark brown eyes, warm tan skin", "shoulder-length straight hair", "", "round thin glasses", "", "plum blazer over a pale pink blouse", "average shoulders", 3517),
+    ("studio0018", 2, [1, 2], 1, 0, 0, "fictional 46-year-old Mediterranean man", "long oval face, hazel eyes, light olive skin", "short curly hair", "clean-shaven face", "", "", "slate grey suit, white shirt and teal tie", "lean shoulders", 3618),
+    ("studio0019", 0, [6, 7], 0, 0, 0, "fictional 42-year-old Black woman", "round face, high cheekbones, dark brown eyes, deep brown skin", "short natural afro", "", "", "small silver hoop earrings", "mustard blazer over a white blouse", "average shoulders", 3719),
+    ("studio0020", 2, [0, 1], 3, 0, 0, "fictional 45-year-old white man", "square jaw, grey-blue eyes, fair skin", "neat short blond hair", "", "", "", "navy suit, white shirt and burgundy tie", "broad shoulders", 3820),
+    ("studio0021", 0, [1, 2], 0, 0, 1, "fictional 46-year-old East Asian woman", "oval face, dark almond eyes, light olive skin", "sleek shoulder-length black hair", "", "thin gold-rimmed glasses", "small pearl earrings", "emerald green blazer over a white blouse", "slender shoulders", 3921),
+    ("studio0022", 2, [4, 5], 0, 1, 1, "fictional 48-year-old South Asian man", "broad face, brown skin, dark eyes", "short black hair", "full black beard", "rectangular glasses", "", "grey suit, white shirt and burgundy tie", "stocky build", 4022),
+    ("studio0023", 0, [0, 1], 3, 0, 0, "fictional 41-year-old white woman", "soft oval face, blue eyes, fair skin", "short wavy blonde hair", "", "", "small diamond stud earrings", "dark navy blazer over a light grey blouse", "average shoulders", 4123),
+    ("studio0024", 2, [3, 4], 1, 1, 0, "fictional 44-year-old Latino man", "square face, warm brown eyes, tan skin", "short wavy brown hair", "neat short brown beard", "", "", "charcoal suit, white shirt and rust tie", "average shoulders", 4224),
+    ("studio0025", 0, [4, 5], 0, 0, 1, "fictional 45-year-old Latina woman", "full cheeks, warm brown eyes, tan skin", "long dark wavy hair", "", "thin round glasses", "small gold hoop earrings", "burgundy blazer over a cream blouse", "average shoulders", 4325),
+    ("studio0026", 2, [0, 1], 2, 0, 1, "fictional 46-year-old Irish-American man", "long face, freckled fair skin, pale eyes", "short wavy auburn hair", "clean-shaven face", "thin oval glasses", "", "forest green jacket, white shirt and brown tie", "lean shoulders", 4426),
+    ("studio0027", 0, [6, 7], 0, 0, 0, "fictional 48-year-old Black woman", "heart-shaped face, dark eyes, deep brown skin", "braided crown updo", "", "", "gold drop earrings", "black blazer over a cream blouse", "average shoulders", 4527),
+    ("studio0028", 2, [1, 2], 0, 0, 0, "fictional 44-year-old East Asian man", "strong jawline, dark eyes, light olive skin", "neat short black side-parted hair", "clean-shaven face", "", "", "charcoal suit, white shirt and navy tie", "lean shoulders", 4628),
+    ("studio0029", 0, [2, 3], 2, 0, 0, "fictional 47-year-old Mediterranean woman", "angular oval face, dark eyes, olive skin", "shoulder-length wavy auburn hair", "", "", "small gold stud earrings", "navy blazer over a white blouse", "slender shoulders", 4729),
+    ("studio0030", 2, [6, 7], 0, 1, 0, "fictional 49-year-old Black man", "broad nose, deep brown skin, dark eyes", "very short black hair", "short black goatee", "", "", "dark navy suit, white shirt and maroon tie", "broad shoulders", 4830),
+    ("studio0031", 0, [0, 1], 1, 0, 0, "fictional 43-year-old white woman", "heart-shaped face, grey eyes, fair skin", "chin-length brown bob", "", "", "small stud earrings", "dark grey jacket over a light blue blouse", "average shoulders", 4931),
+    ("studio0032", 2, [4, 5], 0, 0, 1, "fictional 45-year-old Southeast Asian man", "oval face, brown eyes, tan skin", "short black hair", "clean-shaven face", "modern square glasses", "", "slate suit, white shirt and teal tie", "average shoulders", 5032),
+    ("studio0033", 0, [5, 6], 0, 0, 0, "fictional 41-year-old Black woman", "oval face, high cheekbones, warm brown eyes, dark brown skin", "short natural curls", "", "", "small gold hoop earrings", "teal blazer over a white blouse", "slender shoulders", 5133),
+    ("studio0034", 2, [0, 1], 1, 1, 0, "fictional 47-year-old white man", "square jaw, blue eyes, fair skin", "short side-parted brown hair", "neat short brown beard", "", "", "navy suit, white shirt and blue tie", "broad shoulders", 5234),
+    ("studio0035", 0, [3, 4], 0, 0, 1, "fictional 44-year-old East Asian woman", "round face, dark eyes, tan skin", "hair pulled into a neat low bun", "", "thin rectangular glasses", "small pearl earrings", "forest green blazer over a white blouse", "slender shoulders", 5335),
+    ("studio0036", 2, [3, 4], 0, 1, 0, "fictional 46-year-old Latino man", "square face, warm brown eyes, tan skin", "short dark hair", "neat short black beard", "", "", "charcoal suit, light blue shirt and navy tie", "stocky build", 5436),
+    ("studio0037", 0, [0, 1], 3, 0, 0, "fictional 45-year-old white woman", "oval face, blue eyes, fair skin", "shoulder-length blonde hair", "", "", "small earrings", "dark grey blazer over a burgundy blouse", "average shoulders", 5537),
+    ("studio0038", 2, [5, 6], 0, 0, 1, "fictional 43-year-old Black man", "strong jaw, brown eyes, dark brown skin", "short faded haircut", "clean-shaven face", "round thin glasses", "", "grey suit, white shirt and burgundy tie", "athletic shoulders", 5638),
+    ("studio0039", 0, [4, 5], 0, 0, 0, "fictional 47-year-old South Asian woman", "oval face, dark eyes, brown skin", "long braided black hair", "", "", "small gold earrings", "plum blazer over a cream blouse", "average shoulders", 5739),
+    ("studio0040", 2, [2, 3], 2, 1, 0, "fictional 48-year-old Mediterranean man", "angular face, dark eyes, olive skin", "short curly auburn hair", "short auburn beard", "", "", "charcoal suit, white shirt and dark red tie", "lean shoulders", 5840),
+    ("studio0041", 0, [6, 7], 0, 0, 1, "fictional 46-year-old Black woman", "round face, full cheeks, dark eyes, deep brown skin", "braided updo", "", "thin round glasses", "small gold earrings", "mustard blazer over a white blouse", "average shoulders", 5941),
+    ("studio0042", 2, [0, 1], 3, 0, 0, "fictional 44-year-old white man", "long face, blue eyes, fair skin", "short side-parted blond hair", "clean-shaven face", "", "", "forest green jacket, white shirt and brown tie", "lean shoulders", 6042),
+    ("studio0043", 0, [1, 2], 1, 0, 0, "fictional 42-year-old Latina woman", "soft oval face, brown eyes, light olive skin", "shoulder-length wavy brown hair", "", "", "small earrings", "burgundy blazer over a white blouse", "slender shoulders", 6143),
+    ("studio0044", 2, [4, 5], 0, 1, 0, "fictional 45-year-old Black man", "broad face, dark eyes, dark brown skin", "short natural coils", "short black beard", "", "", "navy suit, white shirt and blue tie", "broad shoulders", 6244),
+    ("studio0045", 0, [0, 1], 2, 0, 0, "fictional 48-year-old white woman", "oval face, green eyes, fair skin", "hair pulled into a loose bun", "", "", "pearl earrings", "dark grey jacket over a cream blouse", "average shoulders", 6345),
+    ("studio0046", 2, [1, 2], 0, 0, 1, "fictional 46-year-old East Asian man", "long narrow face, dark eyes, light olive skin", "short straight black hair", "clean-shaven face", "thin rectangular glasses", "", "slate suit, white shirt and navy tie", "lean shoulders", 6446),
+    ("studio0047", 0, [5, 6], 0, 0, 0, "fictional 44-year-old Black woman", "heart-shaped face, warm brown eyes, dark brown skin", "short natural afro", "", "", "small silver hoop earrings", "teal blazer over a pale pink blouse", "average shoulders", 6547),
+    ("studio0048", 2, [2, 3], 0, 1, 0, "fictional 47-year-old South Asian man", "strong jaw, brown eyes, olive skin", "short black hair", "neat short black beard", "", "", "charcoal suit, white shirt and maroon tie", "stocky build", 6648),
+    ("studio0049", 0, [0, 1], 1, 0, 1, "fictional 43-year-old white woman", "heart-shaped face, hazel eyes, fair skin", "chin-length brown bob", "", "thin oval glasses", "small stud earrings", "navy blazer over a light blue blouse", "slender shoulders", 6749),
+    ("studio0050", 2, [4, 5], 0, 0, 0, "fictional 45-year-old South Asian man", "oval face, brown eyes, tan skin", "short black hair", "clean-shaven face", "", "", "dark grey suit, white shirt and burgundy tie", "lean shoulders", 6850),
+    ("studio0051", 0, [6, 7], 0, 0, 0, "fictional 49-year-old Black woman", "oval face, dark eyes, deep brown skin", "shoulder-length natural twists", "", "", "small gold hoop earrings", "black blazer over a cream blouse", "average shoulders", 6951),
+    ("studio0052", 2, [0, 1], 2, 1, 0, "fictional 46-year-old white man", "square jaw, pale eyes, fair skin", "short wavy auburn hair", "neat short auburn beard", "", "", "charcoal suit, light blue shirt and navy tie", "broad shoulders", 7052),
+    ("studio0053", 0, [1, 2], 0, 0, 0, "fictional 40-year-old Southeast Asian woman", "round face, dark eyes, light olive skin", "shoulder-length straight black hair", "", "", "small pearl earrings", "plum blazer over a white blouse", "slender shoulders", 7153),
+    ("studio0054", 2, [3, 4], 1, 0, 0, "fictional 48-year-old Latino man", "oval face, brown eyes, tan skin", "short wavy brown hair", "clean-shaven face", "", "", "navy suit, white shirt and brown tie", "stocky build", 7254),
+    ("studio0055", 0, [4, 5], 0, 0, 1, "fictional 46-year-old South Asian woman", "oval face, dark eyes, brown skin", "hair pulled into a neat low bun", "", "round thin glasses", "small gold stud earrings", "forest green blazer over a cream blouse", "average shoulders", 7355),
+    ("studio0056", 2, [6, 7], 0, 1, 1, "fictional 50-year-old Black man", "broad nose, dark eyes, deep brown skin", "close-cropped black hair", "short black beard", "modern square glasses", "", "grey suit, white shirt and burgundy tie", "broad shoulders", 7456),
+    ("studio0057", 0, [0, 1], 3, 0, 0, "fictional 45-year-old white woman", "oval face, blue eyes, fair skin", "short wavy blonde hair", "", "", "pearl stud earrings", "teal blazer over a white blouse", "average shoulders", 7557),
+    ("studio0058", 2, [1, 2], 1, 1, 0, "fictional 44-year-old white man", "long face, blue eyes, fair skin", "short curly brown hair", "short brown beard", "", "", "navy suit, white shirt and dark red tie", "lean shoulders", 7658),
+    ("studio0059", 0, [5, 6], 0, 0, 0, "fictional 47-year-old Black woman", "round face, full cheeks, dark eyes, dark brown skin", "braided crown updo", "", "", "gold drop earrings", "mustard blazer over a white blouse", "average shoulders", 7759),
+    ("studio0060", 2, [2, 3], 2, 0, 1, "fictional 46-year-old Mediterranean man", "angular oval face, dark eyes, olive skin", "short side-parted auburn hair", "clean-shaven face", "round glasses", "", "slate suit, white shirt and teal tie", "lean shoulders", 7860),
+    ("studio0061", 0, [0, 1], 1, 0, 0, "fictional 42-year-old white woman", "heart-shaped face, grey eyes, fair skin", "chin-length brown bob", "", "", "small earrings", "burgundy blazer over a cream blouse", "slender shoulders", 7961),
+    ("studio0062", 2, [4, 5], 0, 0, 0, "fictional 47-year-old South Asian man", "square face, brown eyes, tan skin", "short black hair", "clean-shaven face", "", "", "charcoal suit, white shirt and burgundy tie", "average shoulders", 8062),
+    ("studio0063", 0, [1, 2], 0, 0, 0, "fictional 48-year-old East Asian woman", "oval face, dark eyes, light olive skin", "shoulder-length black hair", "", "", "pearl stud earrings", "navy blazer over a pale pink blouse", "slender shoulders", 8163),
+    ("studio0064", 2, [5, 6], 0, 1, 0, "fictional 46-year-old Black man", "strong jawline, brown eyes, dark brown skin", "short natural coils", "short black beard", "", "", "charcoal suit, light blue shirt and navy tie", "athletic shoulders", 8264),
+]
+
+IDENTITIES = []
+for (i, g, sk, hc, fh, gl, who, face, hairstyle, beard, glasses, earrings, clothes, build, seed) in TABLE:
+    d = dict(i=i, g=g, sk=sk, hc=hc, fh=fh, gl=gl, who=who, face=face, hairc=HAIRC[hc],
+             hairstyle=hairstyle, beard=beard, glasses=glasses, clothes=clothes, build=build, seed=seed)
+    if earrings:
+        d["earrings"] = earrings
+    IDENTITIES.append(d)
+
+AGES = {
+    "a": dict(age=22, prompt_age=19, ip=0.30,
+              pre="very youthful baby-faced young adult, round full cheeks, smooth porcelain skin with zero lines, bright eyes, fresh complexion, just out of adolescence, no wrinkles, no gray hair,",
+              cues="same facial features, same clothes, no gray hair",
+              neg_extra=", middle-aged, mature face, wrinkles, facial lines, crow's feet, gray hair, aged skin, beard stubble, 40 years old, 50 years old, 60 years old, gaunt"),
+    "b": dict(age=28, prompt_age=25, ip=0.32,
+              pre="young adult, smooth fresh skin, soft youthful facial volume, clear bright eyes, no wrinkles, no lines, no gray hair,",
+              cues="same facial features, same clothes, no gray hair",
+              neg_extra=", middle-aged, mature face, wrinkles, facial lines, crow's feet, gray hair, aged skin, 45 years old, 50 years old, 60 years old"),
+    "c": dict(age=38, prompt_age=34, ip=0.40,
+              pre="adult in the early thirties, smooth skin with only faint expression lines, fresh face, no gray hair,",
+              cues="same facial features, same clothes, no gray hair",
+              neg_extra=", gray hair, old face, deep wrinkles, sagging skin, 50 years old, 60 years old"),
+    "d": dict(age=48, prompt_age=48, ip=0.80,
+              pre="", cues="48 years old, mature adult face, natural middle-aged skin, composed expression", neg_extra=""),
+    "e": dict(age=60, prompt_age=63, ip=0.42,
+              pre="mature older adult, clear age lines around eyes and forehead, some gray at the temples, older skin,",
+              cues="same facial features, same clothes",
+              neg_extra=", young face, smooth skin, dark hair, 35 years old, 45 years old"),
+    "f": dict(age=70, prompt_age=77, ip=0.24,
+              pre="elderly person, deep forehead wrinkles, crow's feet, sagging cheeks and jaw, thin lips, age spots, gray hair,",
+              cues="same facial features, same clothes",
+              neg_extra=", young face, smooth skin, dark hair, 40 years old, 50 years old, 55 years old, middle-aged"),
+    "g": dict(age=85, prompt_age=94, ip=0.12,
+              pre="extremely old frail elderly person, heavily wrinkled ancient face, loose sagging skin folds, deep forehead furrows, drooping eyelids, sunken cheeks, thin lips, liver spots, thin papery skin, white hair, near end of life,",
+              cues="same facial features, same clothes, frail stooped elderly",
+              neg_extra=", young face, smooth skin, youthful, dark hair, 40 years old, 50 years old, 60 years old, 70 years old, 75 years old, middle-aged, muscular, handsome, 80 years old"),
+}
+GEN_ORDER = ["d", "c", "b", "a", "e", "f", "g"]
+
+STAGE_FIXES = {
+    "studio0017a": dict(prompt_extra=", wearing round thin glasses, visible eyeglasses", ip_weight=0.34,
+                         neg_extra=", no glasses, without glasses, bare eyes"),
+    "studio0018c": dict(neg_extra=", gray hair, gray temples, white hair, salt and pepper hair"),
+    "studio0018d": dict(neg_extra=", gray hair, gray temples, white hair, salt and pepper hair"),
+    "studio0021f": dict(prompt_extra=", close-up head and shoulders portrait, face and shoulders filling the frame, cropped at the upper chest, plain studio backdrop, no chair",
+                         neg_extra=", full body, seated, sitting, chair, room, legs, lap, hands, knees, waist-up, three-quarter body, visible hands, armrests", seed_off=1),
+    "studio0024d": dict(neg_extra=", white bar, white border, white band, caption, text, frame, border, picture frame"),
+    "studio0024f": dict(prompt_extra=", close-up head and shoulders portrait, face and shoulders filling the frame, cropped at the upper chest, plain studio backdrop, no chair",
+                         neg_extra=", full body, seated, sitting, chair, room, legs, lap, hands, knees, waist-up, three-quarter body, visible hands, armrests", seed_off=1),
+}
+IDENTITY_FIXES = {
+    "studio0022": dict(prompt_extra=", unframed close-up head and shoulders portrait, plain studio backdrop, no picture frame, no border",
+                        neg_extra=", ornate frame, picture frame, gold frame, wooden frame, framed painting, picture border, mat, mount, passepartout, canvas edge, text, plaque", seed_off=1),
+    "studio0024": dict(seed_off=1),
+}
+
+
+def age_hair(d, stage):
+    if stage == "e":
+        return f"{d['hairc']} {d['hairstyle']} with a little gray at the temples"
+    if stage == "f":
+        return f"gray {d['hairstyle']}" if d["hairc"] != "gray" else f"{d['hairstyle']}"
+    if stage == "g":
+        return f"white {d['hairstyle']}"
+    return f"{d['hairc']} {d['hairstyle']}"
+
+
+def age_beard(d, stage):
+    b = d.get("beard", "")
+    if not b or b == "clean-shaven face":
+        return b
+    if stage == "e":
+        return b + " with some gray"
+    if stage == "f":
+        return "gray " + b.replace(d["hairc"], "").strip() if d["hairc"] != "gray" else b
+    if stage == "g":
+        return "white " + b.replace(d["hairc"], "").strip()
+    return b
+
+
+def identity_prompt(d, stage):
+    spec = AGES[stage]
+    if stage == "d":
+        who = d["who"]
+        bits = [f"head and shoulders portrait of a {who}", d["face"], age_hair(d, stage)]
+        if d.get("beard"):
+            bits.append(age_beard(d, stage))
+        if d.get("glasses"):
+            bits.append("wearing " + d["glasses"])
+        if d.get("earrings"):
+            bits.append(d["earrings"])
+        bits += [d["clothes"], d["build"], spec["cues"]]
+        return ", ".join(bits) + ", neutral composed expression, " + STYLE
+    parts = d["who"].split(" ")
+    parts[1] = f"{spec['prompt_age']}-year-old"
+    who = " ".join(parts)
+    bits = [f"{spec['prompt_age']}-year-old {who}", d["face"], age_hair(d, stage)]
+    if d.get("beard"):
+        bits.append(age_beard(d, stage))
+    if d.get("glasses"):
+        bits.append("wearing " + d["glasses"])
+    if d.get("earrings"):
+        bits.append(d["earrings"])
+    bits += [d["clothes"], d["build"], spec["cues"], "neutral composed expression", STYLE]
+    return spec["pre"] + " " + ", ".join(bits)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("root", type=Path)
+    ap.add_argument("out", type=Path)
+    ap.add_argument("--count", type=int, default=50, help="identities in this queue")
+    ap.add_argument("--skip-lo", type=int, default=0)
+    args = ap.parse_args()
+    queue = dict(schema=3, base=BASE, style=STYLE, negative=NEG, new=[], repairs=[])
+    for d in IDENTITIES[args.skip_lo:args.skip_lo + args.count]:
+        eid = d["i"]
+        assert 15 <= int(eid[6:]) <= 64, f"id outside studio0015-0064: {eid}"
+        stages = {}
+        for st in GEN_ORDER:
+            spec = AGES[st]
+            is_base = st == "d"
+            fix = dict(IDENTITY_FIXES.get(eid, {}))
+            fix.update(STAGE_FIXES.get(f"{eid}{st}", {}))
+            neg_extra = spec.get("neg_extra", "") + fix.get("neg_extra", "")
+            negative = NEG + neg_extra + (d.get("neg_young", "") if st in "abcd" else "") + d.get("neg_all", "")
+            for token in fix.get("neg_remove", []):
+                negative = negative.replace(token, "")
+            prompt = identity_prompt(d, st) + fix.get("prompt_extra", "")
+            stages[st] = dict(file=f"{eid}{st}.webp", id=eid, stage=st, target_age=spec["age"],
+                              prompt=prompt, negative=negative,
+                              seed=d["seed"] * 100 + ord(st) + fix.get("seed_off", 0), width=640, height=800,
+                              init=None, anchor=None if is_base else f"{eid}d.png",
+                              denoise=1.0, ip_weight=fix.get("ip_weight", spec["ip"]), steps=28, cfg=6.5,
+                              ip_used=not is_base,
+                              kind="new-base" if is_base else "age-t2i-ip")
+        entry = dict(i=eid, g=d["g"], sk=d["sk"], hc=d["hc"], fh=d["fh"], gl=d["gl"],
+                     b=[0, 1, 2, 3, 4, 5, 6], n=7)
+        queue["new"].append(dict(entry=entry, seed=d["seed"], description=d["who"],
+                                 stages=[stages[st] for st in GEN_ORDER]))
+    args.out.write_text(json.dumps(queue, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(dict(new_identities=len(queue["new"]), new_files=sum(len(x["stages"]) for x in queue["new"]),
+                          out=str(args.out))))
+
+
+if __name__ == "__main__":
+    main()
