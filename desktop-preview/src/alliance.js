@@ -24,7 +24,12 @@ function cosCands(b){const ch=b.ch,A=G.me.al||{},have=b.cos||[],sp=b.sp&&b.sp.id
  const C=b.cm&&G.cm[ch]?cmte(ch,b.cm):null,M=members(ch).filter(m=>!m.P&&m.id!=sp&&!have.includes(m.id)&&(!C||b.st!="committee"||C.mem.includes(m.id)||true));
  const L=M.map(m=>({m,...cosWill(m,b)})).filter(x=>x.ok||x.v>-.6).sort((p,q)=>(q.ok-p.ok)||q.v-p.v).slice(0,40),out=[];
  const same=L.filter(x=>!x.x).slice(0,3),cross=L.filter(x=>x.x).slice(0,2);return[...same,...cross].sort((p,q)=>(q.ok-p.ok)||q.v-p.v)}
-function cosAsk(bid,mid){const b=bOf(bid),m=who(mid);if(!b||!m||m.P||b.sp.id!=0||b.req||!["committee","calendar"].includes(b.st))return;
+function cosAsk(bid,mid){const b=bOf(bid);if(!b||!b.sp||b.sp.id!=0||b.req||pch()!==b.ch||!["committee","calendar"].includes(b.st))return;
+ // A full bill cannot accept any new signature. Reject before roster lookup,
+ // while retaining the specific duplicate message for an existing signer.
+ if((b.cos||[]).length>=COSMAX&&!(b.cos||[]).some(id=>id==mid)){msg=`A bill carries at most ${COSMAX} co-sponsors besides you.`;return render()}
+ // Only current colleagues in the bill’s chamber can sign. who() also resolves former members and officials in the pool.
+ const m=members(b.ch).find(x=>x.id==mid&&!x.P);if(!m)return;mid=m.id;
  b.cos=b.cos||[];if(b.cos.includes(mid)){msg=`${m.nm} has already signed on.`;return render()}
  if(b.cos.length>=COSMAX){msg=`A bill carries at most ${COSMAX} co-sponsors besides you.`;return render()}
  G.cq=G.cq||{};if(G.cq[mid]==G.n.q){msg=`${m.nm} has already answered a request from you this quarter.`;return render()}
