@@ -191,7 +191,9 @@ function contingent(C,ev,st){const top=["D","R","I"].filter(p=>(p=="I"?C.ind:C.n
  return{top,dv,need,w:lead||top[0],stalemate:!lead}}
 const ev_=s=>typeof ev=="function"?ev(s):3;
 function blocRes(C,r){const b=C.bl,P=["u","s","r"],d=r.V.D*100,sp={u:7,s:0,r:-8},t=P.reduce((a,k)=>a+b[k]*sp[k],0);return P.map(k=>({k,w:b[k],D:cl(d+sp[k]-t+ (cs(C,r.D).pr[k]-cs(C,r.R).pr[k])*3,5,95)}))}
-function blitz(C){for(const c of[C.nom.D,C.nom.R,C.ind]){if(!c)continue;const s=cs(C,c),amt=c.P?G.cash:s.cash;if(amt<=0)continue;
+// Money held back for the last week buys air time at rush rates and into crowded airwaves: the same rule applies to every candidate, so saving a war chest for a final blitz is worth less per dollar than building recognition and organization through the campaign. (CH113 paired simulations showed banking was as good as spending.)
+const RUSH=1.5;
+function blitz(C){for(const c of[C.nom.D,C.nom.R,C.ind]){if(!c)continue;const s=cs(C,c),amt=c.P?G.cash:s.cash;if(amt<=0)continue;const am=amt/RUSH;
   if(C.k=="pres"){const mg=c.P&&G.hq&&G.hq.mgr,near=Object.keys(G.S).map(id=>[id,Math.abs(shareOf(C,{st:id,dl:G.S[id].lean,poll:1}).sh-50)]).sort((a,b)=>a[1]-b[1]).slice(0,8).map(x=>x[0]);
-   if(c.P){buyAds(C,c,amt*(mg?.35:1),"nat");if(mg)near.forEach(id=>buyAds(C,c,amt*.65/8,id))}else{buyAds(C,c,amt*.4,"nat");near.slice(0,6).forEach(id=>buyAds(C,c,amt*.6/6,id))}}
-  else buyAds(C,c,amt);if(c.P)G.cash=0;else s.cash=0}}
+   if(c.P){buyAds(C,c,am*(mg?.35:1),"nat");if(mg)near.forEach(id=>buyAds(C,c,am*.65/8,id))}else{buyAds(C,c,am*.4,"nat");near.slice(0,6).forEach(id=>buyAds(C,c,am*.6/6,id))}}
+  else buyAds(C,c,am);if(c.P)G.cash=0;else s.cash=0}}
