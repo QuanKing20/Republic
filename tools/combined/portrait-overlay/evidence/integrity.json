@@ -1,0 +1,48 @@
+{
+  "schema": "republic.portrait-overlay.integrity/1",
+  "root": "D:\\tmp\\portrait-overlay-v11\\overlay-package",
+  "checks": {
+    "historicalCatalogPreserved": true,
+    "baselinePayloads500Preserved": true,
+    "v11ExistingExtrasPreserved": true,
+    "overlayAssets180MatchManifest": true,
+    "overlayCatalogJsPresent": true,
+    "overlayRuntimePresent": true,
+    "inventoryFiles1034": true,
+    "inventoryHashMatchesLauncher": true
+  },
+  "allChecksPass": true,
+  "sourceCommitCatalogMatch": true,
+  "overlay": {
+    "entries": 36,
+    "files": 180,
+    "bytes": 4463778,
+    "women": 23,
+    "men": 13,
+    "skinTones": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "glasses": 15,
+    "facialHair": 6
+  },
+  "package": {
+    "inventoryFiles": 1034,
+    "inventorySha256": "bf44927e6de61104a614693e3958d14479d29173ef9b4e594e0a1badd5b57e96",
+    "portraitWebpFiles": 848,
+    "uniqueWebpPayloads": 848,
+    "duplicatePayloadPairs": [],
+    "webpFilesByFamily": {
+      "baseline500": 500,
+      "ch57Catalog": 60,
+      "ch102Catalog": 108,
+      "overlay": 180
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "republic.portrait-overlay.apply-receipt/1",
+  "root": "D:\\tmp\\portrait-overlay-v11\\overlay-package",
+  "applied": true,
+  "overlay": {
+    "entries": 36,
+    "newAssetFiles": 180,
+    "newRuntimeFiles": [
+      "assets/portraits/overlay-catalog.js",
+      "src/portrait-overlay.js"
+    ],
+    "sourceCommit": "0fce9ba41420795d7f984d53f694dadbc2a2d598",
+    "catalogSha256": "434fcb8baa8e06fc90d44b1b90040ed44011b0163e1156f0e129e7feb2ec6481"
+  },
+  "preserved": {
+    "historicalCatalog": true,
+    "historicalCatalogSha256": "c723279d0314da7d3743e4a611382a5bc788c2844d160b34a317020074d33d72",
+    "baselineAssets500": true,
+    "v11ExistingOverlays": [
+      "ch57Catalog",
+      "ch102Catalog",
+      "pid75"
+    ]
+  },
+  "package": {
+    "inventoryFiles": 1034,
+    "inventorySha256": "bf44927e6de61104a614693e3958d14479d29173ef9b4e594e0a1badd5b57e96",
+    "indexHtmlSha256": "214f5f9bb8b5c679bcedda7a5560dc528a768f95988569b4e2075dc9fd04c3ac",
+    "launcherPin": "bf44927e6de61104a614693e3958d14479d29173ef9b4e594e0a1badd5b57e96"
+  }
+}

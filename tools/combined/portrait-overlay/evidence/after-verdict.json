@@ -1,0 +1,30 @@
+{
+  "schema": "republic.portrait-overlay.verdict/1",
+  "complete": true,
+  "coverageClear": true,
+  "rows": 1608,
+  "painted": 1608,
+  "cases": 16,
+  "fallbackVisible": 0,
+  "findings": [],
+  "errors": [],
+  "humanVisualReviewRequired": true,
+  "releaseAccepted": false,
+  "expectOverlay": true,
+  "negativeControls": [
+    "missing case",
+    "duplicate case",
+    "missing paint",
+    "failed decode",
+    "duplicate file",
+    "shared identity",
+    "metadata mismatch",
+    "invalid counts",
+    "browser error",
+    "save text mismatch",
+    "save record mismatch",
+    "pid75 inactive",
+    "overlay inactive",
+    "wrong library"
+  ]
+}
