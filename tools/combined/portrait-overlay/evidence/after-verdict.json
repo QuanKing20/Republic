@@ -1,55 +1,12 @@
 {
   "schema": "republic.portrait-overlay.verdict/1",
   "complete": true,
-  "coverageClear": false,
+  "coverageClear": true,
   "rows": 1608,
-  "painted": 1604,
+  "painted": 1608,
   "cases": 16,
-  "fallbackVisible": 4,
-  "findings": [
-    {
-      "fixture": [
-        "TX",
-        "R",
-        43,
-        0
-      ],
-      "rows": 149,
-      "painted": 147,
-      "decoded": 147,
-      "fallback": 2,
-      "duplicateFiles": 0,
-      "sharedPeople": 0,
-      "metadataIncompatible": [],
-      "saveRoundTrip": {
-        "loaded": true,
-        "exactText": true,
-        "recordsKept": true
-      },
-      "pid75": true
-    },
-    {
-      "fixture": [
-        "TX",
-        "R",
-        43,
-        1
-      ],
-      "rows": 149,
-      "painted": 147,
-      "decoded": 147,
-      "fallback": 2,
-      "duplicateFiles": 0,
-      "sharedPeople": 0,
-      "metadataIncompatible": [],
-      "saveRoundTrip": {
-        "loaded": true,
-        "exactText": true,
-        "recordsKept": true
-      },
-      "pid75": true
-    }
-  ],
+  "fallbackVisible": 0,
+  "findings": [],
   "errors": [],
   "humanVisualReviewRequired": true,
   "releaseAccepted": false,

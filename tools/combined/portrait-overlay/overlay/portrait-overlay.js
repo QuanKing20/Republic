@@ -57,25 +57,41 @@
   const _pid75Sync = pid75Sync;
   pid75Sync = function (why) {
     state.lastSyncWhy = why || "";
-    if (why !== "new" && why !== "ch102-art") append();
+    append();
     return _pid75Sync.apply(this, arguments);
+  };
+  // Keep the player's visible home chamber ahead of the non-visible prominent
+  // tier when V11's supplemental allocator orders gaps. Existing recorded faces
+  // stay fixed; on load this only orders people who still have no face.
+  const _p102Prioritize = p102Prioritize;
+  p102Prioritize = function (pend, R) {
+    if (typeof G === "undefined" || !G) return _p102Prioritize.apply(this, arguments);
+    if (G.cat102 !== 1) {
+      const rank = new Map();
+      for (const [tier, id] of R) if (tier <= 3) rank.set(id, tier === 1 ? 0 : tier === 0 ? 1 : tier + 1);
+      pend.sort((a, b) => (rank.get(a[0]) ?? 99) - (rank.get(b[0]) ?? 99));
+      return;
+    }
+    const rank = new Map();
+    const put = (id, n) => { if (typeof id === "number" && id > 0) rank.set(id, Math.min(rank.get(id) ?? 99, n)); };
+    for (const [tier, id] of R) { if (tier === 1) put(id, 0); else if (tier === 0) put(id, 1); }
+    const active = G.off === 2 || G.off >= 3 ? "F" : "S";
+    for (const a of ((G.ex && G.ex.ag && G.ex.ag[active]) || [])) put(a.head, 2);
+    for (const s of ((G.sx && G.sx.st) || [])) if (s.open) for (const c of Object.values(s.cast || {})) if (c && c.k === "p") put(c.id, 3);
+    const ready = pend.filter(x => rank.has(x[0]));
+    ready.sort((a, b) => rank.get(a[0]) - rank.get(b[0]));
+    pend.splice(0, pend.length, ...ready);
   };
   const _newGame = newGame;
   newGame = function () {
     const out = _newGame.apply(this, arguments);
-    // chamber-ch57 resets PFL inside newGame; after V11's own + CH102 allocation,
-    // import the 36 overlay identities so only gaps receive them, then re-sync.
-    const imported = pid75Import(add);
-    state.lastNewImport = { added: imported.added, rejected: imported.rejected.map(x => ({ i: x.i, reason: x.reason })), stats: imported.stats };
-    if (imported.added !== 36 || imported.rejected.length) throw new Error("Portrait overlay import failed after newGame");
     append();
     return out;
   };
   const _loadText = loadText;
   loadText = function () {
     const out = _loadText.apply(this, arguments);
-    // If launch query has no pid75 / no game yet, still expose the overlay pool.
-    if (!PFL.some(e => e.i === add[0].i)) append();
+    append();
     return out;
   };
   window.PORTRAIT_OVERLAY = Object.freeze({
