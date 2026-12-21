@@ -134,8 +134,15 @@ function endorsers(C){const o=[],add=(m,t,v)=>{if(m&&!m.P&&m.id&&!o.some(x=>x.m=
 // How warmly an insider regards one hopeful: shared outlook, a clean record, standing in the race, and for the player the real relationship.
 function endAff(C,m,c,p){const d=Math.abs((m.ideo||0)-(c.ideo||0));
  return +(.9-1.4*d+(C.seat===c?.25:0)+.3*(c.int==null?.5:c.int)+.12*pScore(C,c,p)+.12*(c.hi||0)+(c.P?cl((m.rel||0)/40,-.6,.8)+cl((G.me.acc||[]).length*.08,0,.4):(hn(m.id*7+c.id,3)-.5)*.5)-(c.sc?.6:0)).toFixed(3)}
-const endTaken=(C,m)=>{const id=C.en&&C.en[m.id];return id==null?null:who(id)||null};
-function endMarket(C){if(!C.en)C.en={};if(C.ph!="prim")return;const q=G.n.q;
+// Older saves record the player's endorsements in cs.el but have no market ledger.
+// Seed missing ledger entries without granting points, relationship changes, or random draws.
+function endLedger(C){
+ const en=C.en||(C.en={});
+ if(C.player){const s=C.cs&&C.cs[G.me.id];for(const id of (s&&s.el)||[])if(en[id]==null)en[id]=G.me.id}
+ return en
+}
+const endTaken=(C,m)=>{const id=endLedger(C)[m.id];return id==null?null:who(id)||null};
+function endMarket(C){endLedger(C);if(C.ph!="prim")return;const q=G.n.q;
  for(const e of endorsers(C)){const m=e.m;if(C.en[m.id]!=null)continue;
   const L=(C.hop[m.p]||[]).filter(c=>c&&c.id!==m.id);if(L.length<2)continue;
   const sc=L.map(c=>[c,endAff(C,m,c,m.p)]).sort((a,b)=>b[1]-a[1]),best=sc[0][0];
@@ -145,7 +152,7 @@ function endMarket(C){if(!C.en)C.en={};if(C.ph!="prim")return;const q=G.n.q;
   if(best.P){s.el=(s.el||[]).concat(m.id);remember(m,"help",2,"endorsed your campaign",0);C.log.unshift({q,t:`${m.nm} (${e.t}) endorses you`})}
   else C.log.unshift({q,t:`${m.nm} (${e.t}) endorses ${best.nm}${L.some(c=>c.P)?" over you":""}`})}}
 // After the votes: endorsers remember whether the candidate they backed won, and whom they backed against.
-function endSettle(C,w){if(!C.en||!C.player)return;const me=G.me;
+function endSettle(C,w){if(!C.player)return;endLedger(C);const me=G.me;
  for(const id in C.en){const m=who(+id),c=who(C.en[id]);if(!m||m.P||!c)continue;
   if(c.P)remember(m,w===me?"help":"note",w===me?2:-1.5,w===me?"your win vindicated their endorsement":"they spent their endorsement on you and you lost",0);
   else if(w===me)remember(m,"rival",-1.5,"you beat the candidate they endorsed",0)}}
