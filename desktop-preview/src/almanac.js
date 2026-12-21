@@ -56,7 +56,7 @@ const ALA={tax:["the state’s revenue power","the Department of Revenue","every
 const ALS={civil:["a privacy-protection resolution","a public-order resolution"],immig:["a resolution welcoming newcomers","a resolution urging tougher immigration enforcement"],foreign:["a resolution urging open trade","a resolution urging tariffs on imports"],defense:["a resolution urging a peace dividend","a resolution honoring the military and bases"]};
 const alLaws=st=>{const A=alInit();return A.lb[st]||(A.lb[st]=[])};
 // the live laws of a state's lawbook (the engine still owns their effects)
-function alActive(st){const s=G.S[st];return alLaws(st).filter(e=>e.r!="failed"&&e.r!="vetoed"&&e.r!="statement"&&e.st=="active"&&(!e.lid||s.laws.some(l=>l.id==e.lid&&l.st!="repealed")))}
+function alActive(st){const s=G.S[st];return alLaws(st).filter(e=>e.r!="failed"&&e.r!="vetoed"&&e.r!="statement"&&e.st=="active"&&(!e.lid||s.laws.some(l=>l.id==e.lid&&l.st==="active")))}
 function alNote(st,e){const B=alLaws(st);B.unshift(e);if(B.length>30){let i=B.length-1;while(i>0&&B[i].st=="active"&&B[i].r!="failed"&&B[i].r!="vetoed")i--;B.splice(i,1)}}
 const alSide=(m,a,need,key)=>{const p=posOf(m)[a];return p>.3?1:p<-.3?0:(need>.5?(key=="tax"||key=="spend"?0:(m.p=="D"?0:1)):m.p=="D"?0:1)};
 // what a person wants to move, from their beliefs and what is going wrong in the state
