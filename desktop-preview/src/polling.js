@@ -23,10 +23,13 @@ function pwRace(){const C=G.camp;if(C&&!C.dead&&C.k&&inRace(C))return{k:C.k,C,op
  const k=pwKey(),yr=pwYear(k);return{k,C:null,opp:pwIncumbent(k,yr),yr,ph:"pre",scope:pwScopeOf(k),rk:[k,yr,pwScopeOf(k),"pre"].join("|")}}
 // the polls that belong to the race now being measured (records saved before this existed fall back to the office)
 const pwHere=(R)=>(G.pw||[]).filter(x=>x.rk?x.rk==R.rk:x.k==R.k);
+// Match the election result’s population-weighted popular-vote model, without revealing hidden election-day noise.
+function pwNationalShares(C){const st={};for(const id of Object.keys(G.S))if(id!=="DC")st[id]=shareOf(C,{st:id,dl:G.S[id].lean,poll:1});st.DC=shareOf(C,{st:"DC",dl:78,poll:1});return contestPopularShares(C,{st})}
 // the field: every candidate with a share of the whole sample, and the undecided
 function pwBallot(){const me=G.me,t=pwTrue(),R=pwRace(),h=h0(),indep=me.aff=="I",sgn=me.p=="D"?1:-1;
  const dl=R.k=="gov"||R.k=="uss"?G.S[G.home].lean:R.k=="pres"?0:me.dst&&Number.isFinite(me.dst.dl)?me.dst.dl:h.lean,nm=x=>x&&x.nm?x.nm:"";let cands=[],und,src="model",prim=false;
- if(R.C){const C=R.C,p=pollOf(C,C.k=="pres"?{st:G.home,dl:G.S[G.home].lean}:{});src="race";und=cl((100-t.nid)*.2+3,3,28);
+ const nat=R.C&&R.C.k==="pres"&&(R.C.ph!=="prim"||indep);
+ if(R.C){const C=R.C,p=nat?{V:pwNationalShares(C)}:pollOf(C,C.k=="pres"?{st:G.home,dl:G.S[G.home].lean}:{});src="race";und=cl((100-t.nid)*.2+3,3,28);
   if(C.ph=="prim"&&!indep){const L=C.hop[me.p]||[],sc=L.map(c=>[c,pScore(C,c,me.p)]),T=sc.reduce((x,y)=>x+Math.exp(y[1]/1.5),0)||1;prim=true;und=cl(und+10,12,38);
    cands=sc.map(x=>({id:x[0].id,nm:nm(x[0]),p:x[0].p,aff:x[0].aff,you:x[0]===me,sh:100*Math.exp(x[1]/1.5)/T}))}
   else{const V=p.V||{D:p.sh/100,R:1-p.sh/100,I:0},D=cand(C,"D"),Rr=cand(C,"R");
@@ -39,9 +42,9 @@ function pwBallot(){const me=G.me,t=pwTrue(),R=pwRace(),h=h0(),indep=me.aff=="I"
    you=n*(.55*party+.45*(t.favA+jobAdj))+(1-n)*(.55*party*(1-(oNid/100)*.3)),opn=n*(.55*(100-party)+.45*(100-t.favA-jobAdj))+(1-n)*(.55*(100-party)+(mi?0:.45*oFav*(oNid/100))),m=you/(you+opn)*100;
    cands=[{nm:me.nm,p:me.p,you:true,sh:m},{nm:inc?nm(inc):mi?"Challenger (none has filed yet)":"Incumbent",p:inc?inc.p:me.p=="D"?"R":"D",id:inc&&inc.id,sh:100-m}]}}
  const tot=cands.reduce((x,y)=>x+y.sh,0)||1,sc=1-und/100;cands.forEach(c=>c.sh=c.sh/tot*100);
- const mine=cands.find(c=>c.you),others=cands.filter(c=>!c.you).sort((x,y)=>y.sh-x.sh),top=R.C?R.opp:null,main=(top&&others.find(c=>c.id==top.id))||others[0]||null;
+ const mine=cands.find(c=>c.you),others=cands.filter(c=>!c.you).sort((x,y)=>y.sh-x.sh),top=R.C&&!(nat&&indep)?R.opp:null,main=(top&&others.find(c=>c.id==top.id))||others[0]||null;
  const two=mine?mine.sh:0;cands.forEach(c=>c.sh=c.sh*sc);
- return{you:mine?mine.sh:0,opp:main?main.sh:0,und,two,src,oppP:R.opp||(main&&main.id?who(main.id):null),mainOpp:main,field:cands,k:R.k,yr:R.yr,ph:R.ph,scope:R.scope,rk:R.rk,prim:prim}}
+ return{you:mine?mine.sh:0,opp:main?main.sh:0,und,two,src,oppP:nat&&indep?(main?cand(R.C,main.p):null):R.opp||(main&&main.id?who(main.id):null),mainOpp:main,field:cands,k:R.k,yr:R.yr,ph:R.ph,scope:R.scope,rk:R.rk,prim:prim}}
 // the sample behind a poll
 function pwSample(){const wide=G.off==2||pwRace().k=="gov"||pwRace().k=="pres"||pwRace().k=="uss",n=wide?800:400;return{n,moe:Math.round(196*Math.sqrt(.25/n)*10)/10}}
 // one published poll for this quarter (kept in G.pw, an optional field)
