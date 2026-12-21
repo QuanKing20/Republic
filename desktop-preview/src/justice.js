@@ -58,9 +58,11 @@ function jxStep(s,n){const J=s.jx||jxInit(s),X=(s.px&&s.px.jx)||jxX({}),pp=jpp(s
  // every case is queued by category; courts process at most their capacity; only processed cases can end in a conviction, and only convictions can become prison admissions
  J.pc=J.pc||{v:J.pend*.2,p:J.pend*.5,d:J.pend*.3};const Q={},PR={};let tq=0;for(const c of JCN){Q[c]=J.pc[c]+A[c]*q;tq+=Q[c]}
  const proc=Math.min(tq,capC*q),fr=tq>0?proc/tq:0;for(const c of JCN){PR[c]=Q[c]*fr;J.pc[c]=Q[c]-PR[c]}J.pend=Math.max(0,tq-proc);J.bl=J.pend/Math.max(1,capC);J.cr=JCR*(1-.35*Math.min(1,J.bl/.5));
+ // Sentencing releases are an annualized flow from opening inmates; never release more than that stock in a quarter.
+ // Admissions in this step are new inmates, not part of the opening cohort.
  // sentencing, admissions, releases
  let adm=0,rel=0,dvc=0,cvA=0;J.ho=J.ho||[];
- for(const c of JCN){const cv=PR[c]/q*J.cr;cvA+=cv;const sh=cl(JK[c].pr*(J.si||1)*(1+.22*mf(c))*(1-X.div[c])*(c=="d"?1-.85*dec:1),0,.95),len=Math.max(.2,JK[c].len*X.sen[c]*(1+.15*mf(c))),a=cv*sh,out=J.inm[c]/len*(1+2.2*Math.max(0,J.oc-1.05));
+ for(const c of JCN){const cv=PR[c]/q*J.cr;cvA+=cv;const sh=cl(JK[c].pr*(J.si||1)*(1+.22*mf(c))*(1-X.div[c])*(c=="d"?1-.85*dec:1),0,.95),len=Math.max(.2,JK[c].len*X.sen[c]*(1+.15*mf(c))),a=cv*sh,out=Math.min(J.inm[c]/q,J.inm[c]/len*(1+2.2*Math.max(0,J.oc-1.05)));
   J.inm[c]=Math.max(0,J.inm[c]+q*(a-out));adm+=a;rel+=out;dvc+=cv*JK[c].pr*X.div[c]}
  J.prA=proc/q;J.cvA=cvA;J.capC=capC;
  // The measure the Justice tab prints is the share of cases FILED that end in conviction, not the conditional rate among the
