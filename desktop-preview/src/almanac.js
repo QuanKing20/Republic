@@ -177,7 +177,8 @@ function alReview(){gbRec();const A=alInit(),q=G.n.q;
    const dsc=["u","p","h"].filter(k=>Math.abs(R[k].v)>=R[k].b).map(k=>({u:"unemployment",p:"poverty",h:"housing costs"})[k]+(R[k].v<0?" fell":" rose")).join(" and ");
    alog("state",`${sn(st)}: the ${e.t} ${v>0?"looks to be working":"looks to be backfiring"}: ${dsc||"conditions"} against the other states six quarters on. Gov. ${gvm.nm} (${gvm.p}) ${v>0?"gains standing":"loses standing"}.`,{w:1,st,ids:[gvm.id]});chron(gvm,`The ${e.t} ${v>0?"worked":"backfired"}`);
    const ab=Math.abs((posOf(gvm)[POLX[e.a]])||0);
-   if(v<0&&gvm.p==alLeg(st,1).p&&hn(gvm.id,q+23)<cl(.7-.3*ab,.03,.6)){repealLaw(s,e.lid);e.st="repealed";e.rq=q;e.rr="regret";alog("state",`${sn(st)}: Gov. ${gvm.nm} (${gvm.p}) admits the ${e.t} has not worked and signs its repeal.`,{w:2,st,ids:[gvm.id]});chron(gvm,`Repealed the ${e.t}, which had not worked`)}}}}
+   // A retrospective verdict is valid even after expiry, but only a live law can be repealed.
+   if(v<0&&s.laws.some(l=>l.id===e.lid&&l.st==="active")&&gvm.p==alLeg(st,1).p&&hn(gvm.id,q+23)<cl(.7-.3*ab,.03,.6)){repealLaw(s,e.lid);e.st="repealed";e.rq=q;e.rr="regret";alog("state",`${sn(st)}: Gov. ${gvm.nm} (${gvm.p}) admits the ${e.t} has not worked and signs its repeal.`,{w:2,st,ids:[gvm.id]});chron(gvm,`Repealed the ${e.t}, which had not worked`)}}}}
 function alTick(){alInit();stTick();alBlocs();alPartyShift();alReview()}
 // who controls the presidency / Congress, recorded when it changes
 function alPartyShift(){const A=alInit(),k=(G.prs&&!G.prs.P?G.prs.p:(G.me.p||""))+"|"+(G.ld&&G.ld.USH?G.ld.USH.maj:"")+"|"+(G.ld&&G.ld.USS?G.ld.USS.maj:"");
