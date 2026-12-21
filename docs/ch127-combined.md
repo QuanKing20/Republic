@@ -1,0 +1,7 @@
+# CH127 combined candidate
+
+Exact qualified CH126 parent 4ec96f171e262e2b193dee1b1338f2e42dec9347 (#545; runs 50910725958 and 50910725880).
+CH122 source 0d4c153bbcff9af2c8189ec063deaa7a95523f9c (#546; Windows/Linux run 50911139058 success). Applies exactly 58 independently accepted same-name native portrait files, not the rejected proposals. All 58 original SHA-256 values match CH126 inventory; all replacements were fetched and verified against source blobs and applied manifest, dimensions checked. Retains 225 identities and 1575 stages; no new catalog, allocator or chronology changes. All 58 original versions remain in parent history. QC tooling/evidence preserved.
+Campaign source 9287f45e78b0c04c0b35950be91bdc220cdf9bcf (#547): exact career.js and regression. Local targeted 12/12 and strict paired campaign calibration 6/6 pass.
+Inventory has 1770 paths, only 59 runtime hashes changed (58 paintings and career.js), launcher re-pinned. New verifier checks each original/replacement digest, all other inventory entries unchanged, native dimensions and historical unchanged painting sizes, 26 gameplay suites and age selection. Historical verifiers and workflow files unchanged.
+Full native Windows/Linux qualification is requested on the new branch. Sparse local tree lacks historical assets so no complete local inventory/browser claim. Final artistic acceptance and integration gate remain pending. No production merge.
