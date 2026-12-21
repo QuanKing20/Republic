@@ -11,3 +11,25 @@ const n=run('pfStages(pfPick(marcus)).length'),seen=new Set([im.src]);
 for(let i=1;i<n;i++){run('pfRecover(errImg)');assert.equal(im.src.slice(17,-6),id);assert.ok(!seen.has(im.src));seen.add(im.src);assert.ok(fs.existsSync(root+'/'+im.src));}
 run('pfRecover(errImg)');assert.equal(im.removed,'onerror');assert.match(im.outerHTML,/portrait-error/);assert.doesNotMatch(im.outerHTML,/monogram|initials/);assert.equal(run('saveText()'),before);assert.equal(run('pfFile(marcus)'),file);
 console.log('PASS same-identity retry, stage exhaustion explicit error, no save changes',id,seen.size);
+
+// A second failure must still select the closest stage to the original age.
+// Exercise every starting frame, including the nonalphabetic studio orders.
+const sequences=JSON.parse(run('JSON.stringify(PFL.map(e=>[e.i,pfStages(e)]))'));
+assert.equal(sequences.length,202);
+assert.equal(run("pfChronology.size===PFL.length && PFL.every(e=>pfChronology.has(e.i))"),true);
+for(const [identity,sequence] of sequences){
+  assert.equal([...sequence].sort().join(""),"abcdefg");
+  for(let age=0;age<7;age++){
+    const stages=Array.from({length:7},(_,i)=>i).sort((x,y)=>Math.abs(x-age)-Math.abs(y-age));
+    const urls=stages.map(i=>"assets/portraits/"+identity+sequence[i]+".webp");
+    const image={...im,dataset:{},src:urls[0],outerHTML:""};
+    ctx.errImg=image;
+    for(const url of urls){
+      assert.equal(image.src,url);
+      run("pfRecover(errImg)");
+    }
+    assert.match(image.outerHTML,/portrait-error/);
+  }
+}
+assert.equal(run("saveText()"),before);
+console.log("PASS all 1414 recovery chains stay nearest to the original requested age");

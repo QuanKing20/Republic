@@ -22,7 +22,7 @@ jobs:
           persist-credentials: false
       - name: Confirm exact generations runtime tree
         shell: bash
-        run: test "$(git rev-parse HEAD:desktop-preview)" = "7b3693182d283496486e48b4324f9da736fa86ce"
+        run: test "$(git rev-parse HEAD:desktop-preview)" = "4f166bbf44ea5af5c543f8c38b216b28c23b1d06"
       - uses: actions/setup-node@v4
         with:
           node-version: '22'

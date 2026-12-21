@@ -15,6 +15,7 @@ const server = require(path.join(root,"tools/runtime-profile/launch.cjs")).start
   p.on("response",r=>{if(r.status()>=400)errors.push(r.status()+" "+r.url())});
   await p.goto(server.url);
   await p.waitForFunction(()=>typeof newGame==="function"&&(!SB.enabled||(SB.ready&&!SB.pending&&!SB.busy)));
+  assert.deepEqual(await p.evaluate(()=>{startFresh();return [PFL.length,new Set(PFL.map(e=>e.i)).size]}),[202,202]);
   await p.evaluate(()=>{startFresh();ngPid("unique05");NG.nm="Taylor Gray";wzSet(1)});
   const slider=p.locator("#ng-age");
   await slider.focus();
@@ -49,6 +50,10 @@ const server = require(path.join(root,"tools/runtime-profile/launch.cjs")).start
   await p.waitForSelector(".r80-doss .drawer .x");
   const text=await p.locator(".r80-doss").innerText();
   assert.match(text,/born \d{4}/i);
+  const selected=await p.evaluate(()=>{startFresh();ngPid("c102_36");NG.nm="Career Test";NG.st="OH";NG.sd="77";const cfg=cfgOf();newGame(cfg);const initial=pfFile(G.me);return [cfg.app.pid,initial,loadText(saveText()),pfFile(G.me),PFL.length]});
+  assert.equal(selected[0],"c102_36");
+  assert.match(selected[1],/^c102_36[a-g]$/);
+  assert.deepEqual(selected.slice(2),[true,selected[1],202]);
   assert.deepEqual(errors,[]);
   console.log("PASS age slider, organizer, underage office lock, portrait ID and dated People dossier");
  } finally { await browser.close();await new Promise(done=>server.server.close(done)) }

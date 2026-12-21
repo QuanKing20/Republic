@@ -194,8 +194,8 @@ function wzBegin(ok){if(wzAllowed(WST.length-1)!==WST.length-1){MN.step=wzAllowe
  try{localStorage.setItem("rpsLast",JSON.stringify({...NG,app0:null}))}catch(e){}
  MN.on=0;MN.v="main";MN.step=0;MN.wip=0;newGame(cfgOf())}
 function lastCfg(){try{return JSON.parse(localStorage.getItem("rpsLast")||"null")}catch(e){return null}}
-function startFresh(){NG=NGD();MN.step=0;MN.tab="Face";MN.wip=0;mnGo("new")}
-function startReuse(){const o=lastCfg();if(!o)return startFresh();NG=Object.assign(NGD(),o,{sd:""});NG.app0={...NG.app};if(pfOn()&&pfIdx().has(NG.app.pid)){NG.pl=1;NG.pgp=Math.floor(PFL.findIndex(e=>e.i===NG.app.pid)/PF_PAGE)}NG.seed0=o.seed0||NG.seed0;MN.step=0;MN.tab="Face";MN.wip=1;mnGo("new")}
+function startFresh(){if(typeof p102Ensure==="function")p102Ensure(true);NG=NGD();MN.step=0;MN.tab="Face";MN.wip=0;mnGo("new")}
+function startReuse(){if(typeof p102Ensure==="function")p102Ensure(true);const o=lastCfg();if(!o)return startFresh();NG=Object.assign(NGD(),o,{sd:""});NG.app0={...NG.app};if(pfOn()&&pfIdx().has(NG.app.pid)){NG.pl=1;NG.pgp=Math.floor(PFL.findIndex(e=>e.i===NG.app.pid)/PF_PAGE)}NG.seed0=o.seed0||NG.seed0;MN.step=0;MN.tab="Face";MN.wip=1;mnGo("new")}
 function mnNew(){if(lastCfg())mnGo("newchoice");else startFresh()}
 function newChoiceH(){const o=lastCfg();return`<div class="mn"><button class="s back" onclick="mnGo('main')">← Back</button><div class="pane" style="width:min(760px,94vw)"><h2>New career</h2><p class="m">Start from a blank page, or begin again from the character you created last time.</p>
  <div class="fgrid g2" style="margin-top:18px"><button class="opt" onclick="startFresh()" style="align-items:center;text-align:center;padding:26px 18px"><div style="font-size:42px;color:#c9a24e">✦</div><b style="font-size:20px">Create a new character</b><small>A new face, a blank name and default beliefs.</small></button>
