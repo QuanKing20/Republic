@@ -33,8 +33,10 @@ const IDN_ALL=IDN.D.concat(IDN.R,IDN.I);
 // a person's positions: from their record if set, otherwise derived (deterministically) from id, ideology, district and temperament
 // derived beliefs are a pure function of a person's stored fields; the cache lives outside saved state so a loaded game replays identically
 const PSC={},SSC={};
-function posOf(m){if(m.P&&m.pos)return m.pos;const id=m.id,c=PSC[id];if(c&&c.i===m.ideo&&c.a===m.ar&&c.f===(m.aff||m.ind||0))return c.p;const out=posOf0(m);PSC[id]={i:m.ideo,a:m.ar,f:m.aff||m.ind||0,p:out};return out}
-function posOf0(m){const id=m.id||0,base=m.ideo||0,ar=ARP[m.ar]||{},ind=m.aff=="I"||m.ind,amp=ind?1.1:.72,tw=hs(id,400),out=[];
+// A new independent runs with p=I before election; after joining a caucus p is D/R and aff remains I.
+const independentBeliefs=m=>m.p==="I"||m.aff==="I"||!!m.ind;
+function posOf(m){if(m.P&&m.pos)return m.pos;const id=m.id,c=PSC[id];if(c&&c.i===m.ideo&&c.a===m.ar&&c.f===independentBeliefs(m))return c.p;const out=posOf0(m);PSC[id]={i:m.ideo,a:m.ar,f:independentBeliefs(m),p:out};return out}
+function posOf0(m){const id=m.id||0,base=m.ideo||0,ar=ARP[m.ar]||{},ind=independentBeliefs(m),amp=ind?1.1:.72,tw=hs(id,400),out=[];
  for(let a=0;a<POLN;a++){const g=hs(id,300+a)+hs(id,340+a)+hs(id,380+a)-1.5;let v=base*POLL[a]+(ar[POL[a][0]]||0)+g*2*amp;
   if(tw<.16){const pop={labor:-.9,spend:-.3,immig:.9,foreign:.9,civil:.4,reg:-.5,tax:-.3}[POL[a][0]];if(pop)v+=pop}      // populist streak
   else if(tw<.3){const lib={civil:-.9,crime:-.5,tax:.5,reg:.6,gov:.6,immig:-.4,spend:.3}[POL[a][0]];if(lib)v+=lib}   // libertarian streak

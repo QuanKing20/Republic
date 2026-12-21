@@ -30,14 +30,18 @@ function comebacks(p,ch,st){if(CBCQ!==G.n.q||(CBCM.g&&CBCM.g!==G)){CBCQ=G.n.q;CB
  if(!v){const bk=p+"|"+ch+"|#";let base=CBCM.get(bk);
   if(!base){base=Object.values(pool()).filter(m=>m.p==p&&m.out&&!m.now&&m.out.q<G.n.q-1&&m.out.how!="candidate"&&m.out.how!="outsider"&&m.out.how!="died"&&ageOf(m)<=COMEBACK_AGE&&(m.out.how=="defeated"||m.amb>.7)&&m.lv&&FEDQ(m.lv)==fed&&mdWants(m,MDCH[ch]||ch)).sort((a,b)=>b.amb-a.amb||a.id-b.id);CBCM.set(bk,base)}
   v=fed?base.filter(m=>m.st==st):base;CBCM.set(k,v)}
- return v.filter(m=>m.out&&!m.now&&m.mv!=Y0()&&ageOf(m)>=MINAGE[MDCH[ch]||"seat"])}
+ return v.filter(m=>m.out&&!m.now&&m.mv!=Y0()&&!contested(m)&&ageOf(m)>=MINAGE[MDCH[ch]||"seat"])}
 // A party's own view of a person: ideological fit, appetite, resources, offices held — and, for the player, the record they
 // have actually built (laws passed, years served). A first-time candidate starts where they used to (0.3) and can grow it.
 const primScore=(m,p)=>Math.abs(m.ideo)*(m.ideo*sgn(p)<0?.9:.2)+(m.amb==null?.5:m.amb)*.5+(m.P?cl(.3+(G.me.acc||[]).length*.1+(G.yrs||0)*.02,0,.8):(m.cash||30)/100)+(m.hi||0)*.2+hn(m.id,G.n.q)*.7;
 // ---- NPC chamber elections: incumbents retire, face named challengers (some are comebacks), open seats are decided in primaries
 function challenger(m,ch,dl){const p=m.p=="D"?"R":"D",ex=mdChallenger(ch,p,m);if(ex){ex.w.cq=Y0();return ex}const cb=comebacks(p,ch,m.st);if(cb.length&&rnd()<.22){const c=cb[0];c.q=.45+c.amb*.4;return{w:c,back:1}}return{w:freshFor(ch,dl,p)}}
-// The holder of the seat the player is contesting this year is a candidate in that race and cannot also be moved up, appointed or promoted elsewhere before the count: the result names that person as the incumbent.
-const contested=m=>{const C=G.camp;return!!(C&&!C.dead&&C.yr==Y0()&&C.seat&&!C.seat.P&&C.seat===m)};
+// Reserve the incumbent and live candidates in the player's current election until the count. Eliminated primary contenders are released.
+const contested=m=>{const C=G.camp;if(!m||m.P||!C||C.dead||C.yr!=Y0())return false;
+ const same=x=>!!(x&&!x.P&&(x===m||(m.id!=null&&x.id===m.id)));
+ if(same(C.seat)||same(C.ind))return true;
+ if(C.ph==="prim")return [...(C.hop?.D||[]),...(C.hop?.R||[])].some(same);
+ return same(C.nom?.D)||same(C.nom?.R)};
 // Old age (research: docs/research/long-horizon.md). ageOf() uses each saved birth year, so the rules below act on it: nobody starts a comeback or a new candidacy
 // past COMEBACK_AGE, members past 85 are pressed to retire, and the chance of dying in office follows a Gompertz-like annual hazard (about 2% at 80, 5% at 90, 11% at 100;
 // real members of Congress die in office at roughly a third of that, they are healthier than their cohort). Death is a retirement with how "died": the person keeps their id and stays in G.pool.

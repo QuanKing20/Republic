@@ -57,3 +57,17 @@ html[data-ch102="1"] main.view[data-screen="Elections"] .rk-open{align-items:fle
 html[data-ch102="1"] main.view[data-screen="Elections"] .rk-open>span:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
 html[data-ch102="1"] main.view[data-screen="Elections"] .rk-open>.rk-tag{flex:0 0 auto;align-self:flex-start;white-space:nowrap;line-height:1.4;padding:3px 8px;font-size:12px;color:#c5ced8;border-color:#566573}
 html[data-ch102="1"] main.view[data-screen="Elections"] .rk-open>.rk-tag.go{color:#9bd8b0;border-color:#6a9c7c}
+
+/* Studio: portrait-first field ledger. Real painted faces are more readable at
+   desktop size, while status and polling stay aligned in fixed measure columns. */
+html[data-ch102="1"] main.view[data-screen="Elections"] .rk-fieldp .rk-tbl th{font-size:12px;letter-spacing:.045em;color:#ced7dc;padding-block:5px 9px}
+html[data-ch102="1"] main.view[data-screen="Elections"] .rk-fieldp .rk-tbl td{padding-block:12px;vertical-align:middle;border-top-color:#394956}
+html[data-ch102="1"] main.view[data-screen="Elections"] .rk-fieldp .rk-tbl tbody tr:nth-child(even):not(.you){background:#ffffff04}
+html[data-ch102="1"] main.view[data-screen="Elections"] .rk-fieldp .rk-who{align-items:flex-start;gap:10px;min-width:0}
+html[data-ch102="1"] main.view[data-screen="Elections"] .rk-fieldp .rk-who img.pt{flex:none;width:46px;height:58px;object-fit:cover;border:1px solid #716047;border-radius:3px;box-shadow:0 2px 7px #0005}
+html[data-ch102="1"] main.view[data-screen="Elections"] .rk-fieldp .rk-who .lnk{color:#e9cb8c;text-align:left;white-space:normal;overflow-wrap:anywhere;font-size:14px;line-height:1.3}
+html[data-ch102="1"] main.view[data-screen="Elections"] .rk-fieldp .rk-who small{color:#c2cbd1;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+html[data-ch102="1"] main.view[data-screen="Elections"] .rk-fieldp .rk-who .rk-fine{color:#aebfc9}
+html[data-ch102="1"] main.view[data-screen="Elections"] .rk-fieldp .rk-tbl .r{font-variant-numeric:tabular-nums}
+html[data-ch102="1"] main.view[data-screen="Elections"] .rk-fieldp .rk-bar{background:#293946;height:6px;border-radius:3px;margin-top:5px}
+html[data-ch102="1"] main.view[data-screen="Elections"] .rk-fieldp .rk-bar i{background:linear-gradient(90deg,#ab864b,#e5c587);border-radius:3px}
