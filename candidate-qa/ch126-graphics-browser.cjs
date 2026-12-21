@@ -13,7 +13,7 @@ const screens={Laws:[6,".ch67-empty"],History:[14,".ch59-etop>.ch59-sheet"],Econ
  await p.locator("nav button.nv").nth(idx).click();await p.locator('main.view[data-screen="'+screen+'"] '+selector).first().waitFor();
  const measure=async(enabled)=>{await p.evaluate(enabled=>{const sheet=[...document.styleSheets].find(s=>s.href&&new URL(s.href).pathname.endsWith("/ch126-graphics.css"));if(!sheet)throw Error("CH126 stylesheet missing");sheet.disabled=!enabled;if(sheet.disabled===enabled)throw Error("toggle failed")},enabled);
  await p.waitForTimeout(350);await p.evaluate(()=>document.querySelector("main.view").scrollTop=0);
- const data=await p.evaluate(selector=>{const v=document.querySelector("main.view"),x=v.querySelector(selector),b=x.getBoundingClientRect(),vb=v.getBoundingClientRect();const label=v.querySelector(".ch76-axis,.ch76-reading>span,.vrtiles small,.ch67-empty>p");return {text:v.textContent,rootOverflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,viewOverflow:v.scrollWidth-v.clientWidth,panelOverflow:x.scrollWidth-x.clientWidth,ratio:b.width/vb.width,font:label?parseFloat(getComputedStyle(label).fontSize):null,chartGrid:v.querySelector(".ch76-trend>svg>path")?getComputedStyle(v.querySelector(".ch76-trend>svg>path")).stroke:null,track:v.querySelector(".ch76-track")?getComputedStyle(v.querySelector(".ch76-track")).height:null,save:saveText(),rng:R}},selector);
+ const data=await p.evaluate(selector=>{const v=document.querySelector("main.view"),x=v.querySelector(selector),b=x.getBoundingClientRect(),vb=v.getBoundingClientRect();const label=v.querySelector(".ch76-axis,.ch76-reading>span,.vrtiles small,.ch67-empty>p");return {text:v.textContent,rootOverflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,viewOverflow:v.scrollWidth-v.clientWidth,panelOverflow:x.scrollWidth-x.clientWidth,ratio:b.width/vb.width,font:label?parseFloat(getComputedStyle(label).fontSize):null,plotRatio:(()=>{let el=v.querySelector(".ch76-trend>svg");if(!el)return null;let r=el.getBoundingClientRect();return r.width/r.height})(),chartGrid:v.querySelector(".ch76-trend>svg>path")?getComputedStyle(v.querySelector(".ch76-trend>svg>path")).stroke:null,track:v.querySelector(".ch76-track")?getComputedStyle(v.querySelector(".ch76-track")).height:null,save:saveText(),rng:R}},selector);
  if(process.env.STUDIO_SHOTS){fs.mkdirSync(process.env.STUDIO_SHOTS,{recursive:true});await p.screenshot({path:path.join(process.env.STUDIO_SHOTS,"ch126-"+screen+"-"+width+"-"+scale+"-"+(enabled?"after":"before")+".png")})}
  return data;};
  const before=await measure(false),after=await measure(true);
@@ -22,7 +22,7 @@ const screens={Laws:[6,".ch67-empty"],History:[14,".ch59-etop>.ch59-sheet"],Econ
  assert.ok(after.rootOverflow<=3&&after.viewOverflow<=3&&after.panelOverflow<=3,screen+" horizontal fit");
  assert.ok(after.font>=12,screen+" readable labels");
  if(screen==="Laws"||screen==="History")assert.ok(after.ratio>=0.85,screen+" report width");
- if(screen==="Economy")assert.equal(after.chartGrid,"rgb(81, 103, 115)");
+ if(screen==="Economy"){assert.equal(after.chartGrid,"rgb(81, 103, 115)");assert.ok(after.plotRatio<=3.65&&after.plotRatio>=2.5,"plot should use nearly its full width without letterbox");}
  if(screen==="Energy")assert.equal(after.track,"11px");
  delete before.save;delete after.save;delete before.text;delete after.text;rows.push({screen,width,height,scale,text,before,after});
  }

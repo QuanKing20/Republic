@@ -90,3 +90,13 @@ html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data
   html[data-graphics-sprint="1"][data-ch59="on"][data-ch59v="A"] .shell main.view[data-screen="History"] .history-report .ch59-etop > .ch59-stack {grid-template-columns:minmax(0,1fr);}
   html[data-graphics-sprint="1"][data-ch59="on"][data-ch59v="A"] .shell main.view[data-screen="History"] .history-report .ch59-etop > * {grid-column:1 !important;grid-row:auto !important;}
 }
+/* Follow-up from real CH126 screenshots: preserve the plot's native 260:74
+   aspect ratio instead of letterboxing inside a shallow fixed-height box.
+   On wide desktop layouts four national indicators fit in a single row. */
+html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .ch76-trend > svg {
+  height:auto !important; min-height:72px; max-height:none;
+}
+@media(min-width:1760px) {
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Economy"] .ch76-four {grid-template-columns:repeat(4,minmax(0,1fr));}
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Laws"] .ch67-empty .ch67-actions {align-self:start;}
