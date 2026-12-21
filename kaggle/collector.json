@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "kind": "republic-kaggle-collector",
-  "observedAt": "2026-12-21T20:09:20.654120+00:00",
+  "observedAt": "2026-12-21T21:09:21.490265+00:00",
   "source": "local",
   "jobs": {
     "office-art-v1": {
@@ -26,31 +26,7 @@
           "status": "completed"
         },
         "gpt-6.2-astra": {
-          "status": "completed",
-          "score": {
-            "correct": 16,
-            "total": 16,
-            "cases": {
-              "01": true,
-              "02": true,
-              "03": true,
-              "04": true,
-              "05": true,
-              "06": true,
-              "07": true,
-              "08": true,
-              "09": true,
-              "10": true,
-              "11": true,
-              "12": true,
-              "13": true,
-              "14": true,
-              "15": true,
-              "16": true
-            },
-            "formatValid": true,
-            "runId": 9005499
-          }
+          "status": "completed"
         },
         "claude-opus-5-5-default": {
           "status": "completed"
@@ -81,7 +57,7 @@
       "used": 0.13,
       "remaining": 99.87,
       "total": 100.0,
-      "refreshAt": "2027-01-05T19:10:42.895000"
+      "refreshAt": "2027-01-05T19:10:42.896000"
     }
   },
   "discovery": {
