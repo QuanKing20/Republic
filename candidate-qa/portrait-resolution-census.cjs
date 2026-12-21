@@ -2,7 +2,10 @@
 // Full installed-art census: dimensions and bytes, not an aesthetic or source-resolution verdict.
 const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto"),assert=require("node:assert/strict");
 const root=path.resolve(process.argv[2]||"desktop-preview"),out=process.argv[3]||"portrait-resolution-census.json",p=path.join(root,"assets/portraits");
-const catalog=JSON.parse(fs.readFileSync(path.join(p,"index.js"),"utf8").match(/const PLIB=(\[.*\]);/s)[1]);
+// Read the actual assembled catalog; the base PLIB excludes overlay additions.
+const calibration=fs.readFileSync(path.join(__dirname,"campaign-depth-calibration.cjs"),"utf8");
+const runtime=new Function("require","process",calibration.slice(0,calibration.indexOf("const root="))+"\nreturn runtime;")(require,process);
+const catalog=JSON.parse(runtime(root)("render=()=>{}; startFresh(); JSON.stringify(PFL)"));
 const inventory=JSON.parse(fs.readFileSync(path.join(root,"tools/runtime-profile/inventory.json"))),seen=new Map(),rows=[];
 function dims(b){
  assert.equal(b.toString("ascii",0,4),"RIFF");assert.equal(b.toString("ascii",8,12),"WEBP");
