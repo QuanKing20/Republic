@@ -1,0 +1,184 @@
+{
+  "pass": true,
+  "cases": [
+    {
+      "state": "OH",
+      "quarters": 9,
+      "polls": 10,
+      "nonpoll_parity": true,
+      "reload": [
+        {
+          "type": "legacy",
+          "ok": true,
+          "pollSame": true,
+          "stateSame": true,
+          "legacyDisplay": {
+            "field": [
+              {
+                "label": "Dana WhitfieldD \u00b7 You",
+                "share": "66%",
+                "width": "66%"
+              },
+              {
+                "label": "Undecided",
+                "share": "33%",
+                "width": "33%"
+              }
+            ],
+            "balance": "Legacy record \u00b7 original values retained\n99%",
+            "rating": false,
+            "overflow": 0,
+            "chart": "Your ballot share\n\nTwo published readings are needed for a trend. Only polls of this matchup count."
+          },
+          "shot": "1677df11ef6889a39da49efb16152397335a05dbe82999b7201d726caf086850"
+        },
+        {
+          "type": "new",
+          "ok": true,
+          "pollSame": true,
+          "stateSame": true
+        }
+      ]
+    },
+    {
+      "state": "TX",
+      "quarters": 9,
+      "polls": 10,
+      "nonpoll_parity": true,
+      "reload": [
+        {
+          "type": "legacy",
+          "ok": true,
+          "pollSame": true,
+          "stateSame": true,
+          "legacyDisplay": {
+            "field": [
+              {
+                "label": "Dana WhitfieldR \u00b7 You",
+                "share": "69%",
+                "width": "69%"
+              },
+              {
+                "label": "Undecided",
+                "share": "30%",
+                "width": "30%"
+              }
+            ],
+            "balance": "Legacy record \u00b7 original values retained\n99%",
+            "rating": false,
+            "overflow": 0,
+            "chart": "Your ballot share\n\nTwo published readings are needed for a trend. Only polls of this matchup count."
+          },
+          "shot": "d6b3bf918c49927352a494440fefa30e6362fa9d8296d8c9efd5b71f700870da"
+        },
+        {
+          "type": "new",
+          "ok": true,
+          "pollSame": true,
+          "stateSame": true
+        }
+      ]
+    },
+    {
+      "state": "NE",
+      "quarters": 9,
+      "polls": 10,
+      "nonpoll_parity": true,
+      "reload": [
+        {
+          "type": "legacy",
+          "ok": true,
+          "pollSame": true,
+          "stateSame": true,
+          "legacyDisplay": {
+            "field": [
+              {
+                "label": "Dana WhitfieldR \u00b7 You",
+                "share": "26%",
+                "width": "26%"
+              },
+              {
+                "label": "Yasmin TranR",
+                "share": "44%",
+                "width": "44%"
+              },
+              {
+                "label": "Undecided",
+                "share": "30%",
+                "width": "30%"
+              }
+            ],
+            "balance": "Legacy record \u00b7 original values retained\n100%",
+            "rating": false,
+            "overflow": 0,
+            "chart": "Your ballot share\nUnchanged\n0\n25\n50\n75\n100\nQ4 2028\nQ2 2029\n\u2501 You\n\u2504 Opponent\nPercent\nRead chart values"
+          },
+          "shot": "6c9753c6bdac69c9209ed715b2098998715105eadcaa8522ee3d8a044a53d1ed"
+        },
+        {
+          "type": "new",
+          "ok": true,
+          "pollSame": true,
+          "stateSame": true
+        }
+      ]
+    },
+    {
+      "state": "CA",
+      "quarters": 9,
+      "polls": 10,
+      "nonpoll_parity": true,
+      "reload": [
+        {
+          "type": "legacy",
+          "ok": true,
+          "pollSame": true,
+          "stateSame": true,
+          "legacyDisplay": {
+            "field": [
+              {
+                "label": "Dana WhitfieldI \u00b7 You",
+                "share": "3%",
+                "width": "3%"
+              },
+              {
+                "label": "Devon BarlowD",
+                "share": "36%",
+                "width": "36%"
+              },
+              {
+                "label": "Republican nomineeR",
+                "share": "34%",
+                "width": "34%"
+              },
+              {
+                "label": "Undecided",
+                "share": "26%",
+                "width": "26%"
+              }
+            ],
+            "balance": "Legacy record \u00b7 original values retained\n99%",
+            "rating": false,
+            "overflow": 0,
+            "chart": "Your ballot share\n\nQ4 2028 \u00b7 5%. Two published readings are needed for a trend. Only polls of this matchup count."
+          },
+          "shot": "3733f80e592de7bbef8651b40c52608cf220da6893f009a8a510aefe81b74e9c"
+        },
+        {
+          "type": "new",
+          "ok": true,
+          "pollSame": true,
+          "stateSame": true
+        }
+      ]
+    }
+  ],
+  "natural_samples_each": 40,
+  "old_unbalanced": 20,
+  "new_unbalanced": 0,
+  "old_phantom_opponent": 12,
+  "new_phantom_opponent": 0,
+  "old_phantom_player": 0,
+  "new_phantom_player": 0,
+  "full_screenshots": 28
+}

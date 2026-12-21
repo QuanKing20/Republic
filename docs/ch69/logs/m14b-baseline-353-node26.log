@@ -1,0 +1,27 @@
+✖ M14b rate caps starve the utility: approvals fall, credit weakens, building slows (67009.8482ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 67424.4137
+
+✖ failing tests:
+
+test at tests\m14b-rates-ratecaps.test.js:5:1
+✖ M14b rate caps starve the utility: approvals fall, credit weakens, building slows (67009.8482ms)
+  AssertionError [ERR_ASSERTION]: customers pay less meanwhile: 12.183093980053652 vs 12.182322983444283
+      at TestContext.<anonymous> (D:\Documents\Republic\Freebuff-PoliticalIntelligence\tests\m14b-rates-ratecaps.test.js:12:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

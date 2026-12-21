@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "base": "ce9d53086e0ee837d2b1738933c48d1947916acc",
+  "reviewModel": "qwen3-vl:8b-instruct",
+  "digest": "70e58e37beb15464e19aa903dedb2cba828b89c0fb186f75ff2738c7347b96eb",
+  "assets": [
+    {
+      "key": "campaign-hq",
+      "sourceSha256": "6a0d69ffcaa546083a9517e7f0da8c0acdf03c1b711b77c5e153e9b89a710fe2",
+      "score": 5,
+      "issues": []
+    },
+    {
+      "key": "legislative-chamber",
+      "sourceSha256": "c6042143ef0b068699b9587538fc8acd534c88c62beb0c957b3aaf907cbb43f5",
+      "score": 5,
+      "issues": []
+    },
+    {
+      "key": "judicial-chamber",
+      "sourceSha256": "152049e9232e8a5ca89ed5d67db40163992283d020497a822e66db21779fa16a",
+      "score": 5,
+      "issues": []
+    },
+    {
+      "key": "news-room",
+      "sourceSha256": "698f8ba0dade852eba63a33ba2ac73ff77ffd7f8378bad1eb7e1f194842aa25c",
+      "score": 5,
+      "issues": []
+    },
+    {
+      "key": "archives",
+      "sourceSha256": "e218b95c7a53dfaa7452ab44faf5f1ee4452b0502a6827db21c4505dd24d1a6e",
+      "score": 5,
+      "issues": []
+    },
+    {
+      "key": "national-atlas",
+      "sourceSha256": "4bc0a3becc62e64b7dd586c090d99f16d6cef8ce9ef92ce1b17c86ddce07817c",
+      "score": 5,
+      "issues": []
+    },
+    {
+      "key": "economic-office",
+      "sourceSha256": "c9b9db798941172528b5dea53ab3ee71e56cf744ecb4d995317d3d9436b95761",
+      "score": 5,
+      "issues": []
+    },
+    {
+      "key": "power-grid",
+      "sourceSha256": "dde1b3b7ab2064db6829ef31db076a959dab35278b790d2f4e39e3b2928c3243",
+      "score": 5,
+      "issues": []
+    },
+    {
+      "key": "drafting-room",
+      "sourceSha256": "3a62f0283e149f07243baa45d91fa67749e826d061c9bd1b3a15d7d752dfdbc5",
+      "score": 5,
+      "issues": []
+    },
+    {
+      "key": "law-library",
+      "sourceSha256": "acc85aa4635b931eab3c1e18f577bc6d9d6081010ffe24cd362ef70190aa4135",
+      "score": 5,
+      "issues": []
+    }
+  ],
+  "gate": "local browser and asset integrity passed; final visual approval pending"
+}

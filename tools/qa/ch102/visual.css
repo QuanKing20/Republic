@@ -1,0 +1,51 @@
+/* CH102 desktop convergence. Chamber is the reference and remains completely unstyled by this overlay. */
+@media(min-width:1200px){
+html[data-ch102="1"] main.view[data-screen="Office"] .dk-list{background:#18232d;border-color:#53636b;border-top:3px solid #d0ad70}
+html[data-ch102="1"] main.view[data-screen="Office"] .dk-list h3{font-size:14px!important;letter-spacing:.045em!important;line-height:1.3!important}
+html[data-ch102="1"] main.view[data-screen="Office"] .dk-id-t h2{font-family:var(--serif)!important}
+html[data-ch102="1"] main.view[data-screen="Stories"] .ch67-card.decide{background:linear-gradient(112deg,#253026,#1b232b 64%);border-left-color:#e0ba77;border-top-color:#8d7550}
+html[data-ch102="1"] main.view[data-screen="Stories"] .ch67-card h3{font-size:23px;line-height:1.25}
+html[data-ch102="1"] main.view[data-screen="Stories"] .ch67-lane>h3{font-size:14px;line-height:1.35}
+html[data-ch102="1"] main.view[data-screen="Stories"] .ch67-card button{min-height:34px}
+html[data-ch102="1"] main.view[data-screen="People"] .r80-ws .r80-cols{background:#202d37;border-bottom:1px solid #61717c;padding-block:8px}
+html[data-ch102="1"] main.view[data-screen="People"] .r80-ws .r80-row:nth-of-type(even):not(.on){background-color:#ffffff04!important}
+html[data-ch102="1"] main.view[data-screen="People"] .r80-ws .r80-sec>h3{font-size:14px!important;color:#e7cf9a}
+html[data-ch102="1"] main.view[data-screen="Elections"] .rk-pane .rk-h{font-size:14px!important;line-height:1.35!important;letter-spacing:.035em!important;border-bottom:1px solid #50616b;padding-bottom:7px}
+html[data-ch102="1"] main.view[data-screen="Elections"] .rkv-a .rk-board .rk-stand{background:linear-gradient(150deg,#202f33,#16232d 60%);border-top:3px solid #9bc7ae}
+html[data-ch102="1"] main.view[data-screen="Elections"] .rkv-a .rk-board .rk-fieldp{background:#19242e;border-top:3px solid #bc9e64}
+html[data-ch102="1"] main.view[data-screen="Draft"] .draft-editor #tx{background:#101d28!important;border-color:#607788!important;color:#f1efe4!important;font-size:15px!important;line-height:1.55!important}
+html[data-ch102="1"] main.view[data-screen="Draft"] .draft-editor .dfl{font-size:14px!important;line-height:1.4}
+html[data-ch102="1"] main.view[data-screen="Draft"] .draft-workspace .c>h3{font-size:14px!important;line-height:1.3!important}
+html[data-ch102="1"] main.view[data-screen="Laws"] .ch67-empty{max-width:min(100%,920px);padding:22px 24px;background:linear-gradient(120deg,#252b2e,#18252f 80%);border-top:3px solid #bc9e64}
+html[data-ch102="1"] main.view[data-screen="Laws"] .ch67-empty h3{font-size:27px;line-height:1.3}
+html[data-ch102="1"] main.view[data-screen="Laws"] .ch67-empty dl{grid-template-columns:minmax(140px,190px) 1fr;gap:8px 16px}
+html[data-ch102="1"] main.view[data-screen="Executive"] .xg.cir-exec .xg-sh{border-bottom-color:#7e6c4c}
+html[data-ch102="1"] main.view[data-screen="Executive"] .xg.cir-exec .xg-sh h3{color:#ead7ad}
+html[data-ch102="1"] main.view[data-screen="Courts"] .judicial-bench{border-top:3px solid #bc9e64;background:#19252f}
+html[data-ch102="1"] main.view[data-screen="Courts"] .judicial-bench>h3{font-size:15px!important;line-height:1.3!important}
+html[data-ch102="1"] main.view[data-screen="Justice"] .just-draft>h3{font-size:15px!important;line-height:1.3!important;color:#e7cf9a}
+html[data-ch102="1"] main.view[data-screen="Justice"] .just-brief{background:linear-gradient(115deg,#202c31,#17232e 75%)}
+html[data-ch102="1"] main.view[data-screen="State"] .nation-state-record{border-top:3px solid #c7ad75;background:#1c2b31}
+html[data-ch102="1"] main.view[data-screen="State"] .nation-map-legend{font-size:13px;line-height:1.35}
+html[data-ch102="1"] main.view[data-screen]:is([data-screen="Economy"],[data-screen="Energy"],[data-screen="History"],[data-screen="Justice"]) .ch59-dateline{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:4px 16px;align-items:center;padding:12px 16px;border:1px solid #40545e;border-left:4px solid #c7ad75;border-radius:4px;background:#19252f
+}
+html[data-ch102="1"] main.view[data-screen] .ch59-dateline>b{font-size:13px!important;line-height:1.35;color:#e3c384;opacity:1;grid-column:1;grid-row:1;letter-spacing:.055em}
+html[data-ch102="1"] main.view[data-screen] .ch59-dateline>span{font-size:26px;line-height:1.25;grid-column:1;grid-row:2}
+html[data-ch102="1"] main.view[data-screen] .ch59-dateline>i{grid-column:2;grid-row:1 / span 2;font-size:14px;color:#c0cbd4}
+html[data-ch102="1"] main.view[data-screen="Economy"] .ch76-workspace{border-top-color:#83c8ad;background:#15282c}
+html[data-ch102="1"] main.view[data-screen="Economy"] .ch76-trend{background:#17282c;border-color:#405b5b}
+html[data-ch102="1"] main.view[data-screen="Energy"] .ch76-workspace{border-top-color:#dfb363;background:#202932}
+html[data-ch102="1"] main.view[data-screen="Energy"] .ch76-bars{border-color:#766341;background:#26302f}
+html[data-ch102="1"] main.view:is([data-screen="Economy"],[data-screen="Energy"]) .ch76-head h3{font-size:23px;line-height:1.25}
+html[data-ch102="1"] main.view[data-screen="News"] .mp-lead .mp-copy p{font-size:17px;line-height:1.5;max-width:62ch}
+html[data-ch102="1"] main.view[data-screen="News"] .mp-side>.mp-row h3{font-size:14px!important;line-height:1.35}
+html[data-ch102="1"] main.view[data-screen="History"] .ch59-sheet{border-top:3px solid #c7ad75;background:linear-gradient(110deg,#262d30,#1a2833)}
+html[data-ch102="1"] main.view[data-screen="History"] .ch59-sheet>h3,
+html[data-ch102="1"] main.view[data-screen="History"] .ch40-empty>h3{font-size:14px!important;line-height:1.35!important;color:#e5c991}
+html[data-ch102="1"] main.view[data-screen="History"] .ch40-empty{border-color:#3f525e}
+}
+@media(min-width:1200px){
+html[data-ch102="1"] main.view[data-screen="Office"] .dk-list h3 b{font-size:12px!important}
+html[data-ch102="1"] main.view[data-screen="History"] .history-report .ch40-empty{align-self:start;min-height:0}
+}

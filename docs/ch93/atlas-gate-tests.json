@@ -1,0 +1,124 @@
+[
+  {
+    "name": "actual panel: complete but blocking candidates",
+    "pass": true,
+    "result": true,
+    "clear": false,
+    "errors": []
+  },
+  {
+    "name": "synthetic clear predicate control ONLY",
+    "pass": true,
+    "result": true,
+    "clear": true,
+    "errors": []
+  },
+  {
+    "name": "empty panel",
+    "pass": true,
+    "result": false,
+    "clear": false,
+    "errors": [
+      "incomplete route panel"
+    ]
+  },
+  {
+    "name": "missing route",
+    "pass": true,
+    "result": false,
+    "clear": false,
+    "errors": [
+      "incomplete route panel"
+    ]
+  },
+  {
+    "name": "duplicate route",
+    "pass": true,
+    "result": false,
+    "clear": false,
+    "errors": [
+      "duplicate/unknown route"
+    ]
+  },
+  {
+    "name": "wrong route",
+    "pass": true,
+    "result": false,
+    "clear": false,
+    "errors": [
+      "wrong rendered route/quarter"
+    ]
+  },
+  {
+    "name": "wrong quarter",
+    "pass": true,
+    "result": false,
+    "clear": false,
+    "errors": [
+      "wrong rendered route/quarter"
+    ]
+  },
+  {
+    "name": "wrong screenshot hash",
+    "pass": true,
+    "result": false,
+    "clear": false,
+    "errors": [
+      "screenshot hash mismatch"
+    ]
+  },
+  {
+    "name": "wrong screenshot path",
+    "pass": true,
+    "result": false,
+    "clear": false,
+    "errors": [
+      "wrong screenshot path"
+    ]
+  },
+  {
+    "name": "wrong entry",
+    "pass": true,
+    "result": false,
+    "clear": false,
+    "errors": [
+      "entry hash mismatch"
+    ]
+  },
+  {
+    "name": "missing action",
+    "pass": true,
+    "result": false,
+    "clear": false,
+    "errors": [
+      "missing quarter action proof"
+    ]
+  },
+  {
+    "name": "runtime error",
+    "pass": true,
+    "result": false,
+    "clear": false,
+    "errors": [
+      "missing/nonempty runtime error list"
+    ]
+  },
+  {
+    "name": "missing metric",
+    "pass": true,
+    "result": false,
+    "clear": false,
+    "errors": [
+      "invalid metric tiny"
+    ]
+  },
+  {
+    "name": "missing record",
+    "pass": true,
+    "result": false,
+    "clear": false,
+    "errors": [
+      "missing findings inventory"
+    ]
+  }
+]

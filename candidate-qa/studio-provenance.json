@@ -1,0 +1,210 @@
+{
+  "parent": "c3c43a0bc98825d85106c9757b12669ac55ae089",
+  "coverage_source": "PR #484 coverage.patch reconciled with #483 augmenting path matcher",
+  "inventory": "188200c4ef96519fdf669e2a9ebfa17f7d5390519de2f75a58ca3dd0f0741ff0",
+  "launcher": "08304b3ad71f737cb3ac0a4eb22f76c25e56707d40150909b6c738e1fd984e5e",
+  "inventoryCount": 1088,
+  "assetCount": 928,
+  "changed": [
+    {
+      "path": "assets/portraits/index.js",
+      "before": "a7633a5359633955a5df8df8f28ea712217334c55210031627fcb2738ea2285a",
+      "after": "f13acc36eea790baaab7e8099398428b8dd75dcb2d957c95c905ba563139d9d6"
+    },
+    {
+      "path": "src/ch79-editorial.js",
+      "before": "b9cc3170b8bbc5198629d1b0c6656fc502c29c2b676cc657d85bd9719242770e",
+      "after": "cef7e786f324e6f43bff619a0334dbaa232f2fa61fb4db3889853a826010a8a0"
+    },
+    {
+      "path": "src/ch80.js",
+      "before": "48efe4f04539adb9f8ef4f720c53256cea71d43a1a92080433f01e0a8b41677e",
+      "after": "d97d6a9ba2451f9aa43af755a9145703176545a85234b682085fffc0e2452ad0"
+    },
+    {
+      "path": "src/chamber-ch57-people.js",
+      "before": "8c89c7f5ed55ade7e7fe5bd8522aabbfefe86018af5cde8098ba6ed607a6cbcc",
+      "after": "ea547bf4b71e8e5d0751ffbd9f3eb3d3c827cbc1de90547ace8e3d1a026ca9c0"
+    },
+    {
+      "path": "src/exdesk.js",
+      "before": "89b53caf9bdf88f281110b401fb87fa4a506e264a67843807edcac816de45e08",
+      "after": "d4981539c241eb7fd361c1c8880f05164c168e4cf0a9049fe2c7ecb715bfa558"
+    },
+    {
+      "path": "src/look.js",
+      "before": "b9074fd12802fbb2241ad3985fd515b37e9a2bf24174cf2986e95c4f47c4d0b0",
+      "after": "a6dd630cf0dbb7b52199109f723cde33824df9d7b0997ce549ea12fb0dc7ddfb"
+    },
+    {
+      "path": "src/menu.js",
+      "before": "4639ac1466398640d4d6644b0e1bc21d3c310de805c2ab0ddb1e692a939171a5",
+      "after": "51465678b66f5625a5c31b55faf4d7b75c085bb27f287213bf7acec5dfabca1f"
+    },
+    {
+      "path": "src/paint.js",
+      "before": "f59d12b37ad725d2e3bd0b5fd72cb72d611191d8806ba154f59c7cf6f2276736",
+      "after": "8ce27764e85b9835560ee274641c8122b1b5b1a0baae78d84756d45d6a561e9f"
+    },
+    {
+      "path": "src/pface.js",
+      "before": "d8dc77e4fe7ea6395f1b2d3fe4190206c816f70c7a2418aad85908fec0254175",
+      "after": "f737b83c9dd198b47877b0c5b7062e1f7745e53e0b87e5a038b0f886b0e8f072"
+    },
+    {
+      "path": "src/pid75.js",
+      "before": "b8145784f835d70121855046bc9efe7d667e990094be506322a345c3423b4dd7",
+      "after": "289902963c5d429638aa713c94ec5660025804e117b9abdf97807d8a3e10d025"
+    },
+    {
+      "path": "assets/portraits/studio2007a.webp",
+      "before": null,
+      "after": "29865e2cddc3beacfb71d00d4281665525d4379c9b7728cf92d45149da582e42"
+    },
+    {
+      "path": "assets/portraits/studio2007b.webp",
+      "before": null,
+      "after": "eb503ea5929fe2d54f831e8e46b584ca3375d8941085ab89fb5336549877ec3f"
+    },
+    {
+      "path": "assets/portraits/studio2007c.webp",
+      "before": null,
+      "after": "6fcc1b61d154a2863a200f75f35f9b364a629176d0d91b8c50b3de7ccdb9d421"
+    },
+    {
+      "path": "assets/portraits/studio2008a.webp",
+      "before": null,
+      "after": "1c7e91073a74b3a39ac4010f4f98f2309052ffdd9658c39eb2e4e0d5f8d07267"
+    },
+    {
+      "path": "assets/portraits/studio2008b.webp",
+      "before": null,
+      "after": "40d58e35d72d8584e85900beb1f3ab508a5da9e22d0740b45ccb87b21d192721"
+    },
+    {
+      "path": "assets/portraits/studio2008c.webp",
+      "before": null,
+      "after": "3b39c06c43b6d11124ec7a44b4b22b0fcfae2b6daecbf0807ff9f0998aa9e4d7"
+    },
+    {
+      "path": "assets/portraits/studio2009a.webp",
+      "before": null,
+      "after": "d91a2ffc55091401ac6d246fb00e824fddf75023696d03bf80d60441af3b8989"
+    },
+    {
+      "path": "assets/portraits/studio2009b.webp",
+      "before": null,
+      "after": "75d652b3cf41fa987ba034b2fe7e4a9913b89e0e544ceec442cdfe7810107e7f"
+    },
+    {
+      "path": "assets/portraits/studio2009c.webp",
+      "before": null,
+      "after": "ea9380d95bb7d0f831f0f6dcbcb234c76f2c4ccfa55a9bebca86911dffc800fb"
+    },
+    {
+      "path": "assets/portraits/studio2010a.webp",
+      "before": null,
+      "after": "345d632d71e6d1d825a96f88e7ca38efda9e3e3811793be889a531d3da3d255d"
+    },
+    {
+      "path": "assets/portraits/studio2010b.webp",
+      "before": null,
+      "after": "9d248422d0c39b3c749a8e209646989ded9b7e0e008850d5d0d5773309d5b470"
+    },
+    {
+      "path": "assets/portraits/studio2010c.webp",
+      "before": null,
+      "after": "09d7ee1ea49a64497890388cde1929aefc4da199ac2c347a1fc41dcea2f3a69f"
+    },
+    {
+      "path": "assets/portraits/studio2011a.webp",
+      "before": null,
+      "after": "91592804d09bc0a1e9142b9fc86087b519f1ed02cd0658b35c2886bce240a3bc"
+    },
+    {
+      "path": "assets/portraits/studio2011b.webp",
+      "before": null,
+      "after": "66a4018ce53770f9f3a2e49a19ae4f916d37caef59a18ca8209446803dfd160b"
+    },
+    {
+      "path": "assets/portraits/studio2011c.webp",
+      "before": null,
+      "after": "01d2826359e61eba3361ffb8b634b0c7ff0cb007cd879b402218af69a7b90a13"
+    },
+    {
+      "path": "assets/portraits/studio2012a.webp",
+      "before": null,
+      "after": "2797baad9ae85d2539157eb3132cc222c2e8d701aa2db6f516ce9d8fddee5408"
+    },
+    {
+      "path": "assets/portraits/studio2012b.webp",
+      "before": null,
+      "after": "15732abeca952d592d517ab4d2685b21d6cc41a602e30189e1a9c535cfcef51f"
+    },
+    {
+      "path": "assets/portraits/studio2012c.webp",
+      "before": null,
+      "after": "2d2879c2a3d90bb1f952b574400fc76f8bbd45f62606b19cc02f4fcc71a92af0"
+    },
+    {
+      "path": "assets/portraits/studio2013a.webp",
+      "before": null,
+      "after": "7cccd38fd1463c2d174c0ab12bb7229affbe2dd85f46e85f009f053b7afdc1ba"
+    },
+    {
+      "path": "assets/portraits/studio2013b.webp",
+      "before": null,
+      "after": "453ea1a6881923dd6384ffe094b98100c0f3060df9ebadb7e342b9211243a6b4"
+    },
+    {
+      "path": "assets/portraits/studio2013c.webp",
+      "before": null,
+      "after": "b221e017a1d93b5faa93119931d93740d4dffd9d0c7d9aa99c9baad975641f07"
+    },
+    {
+      "path": "assets/portraits/studio2014a.webp",
+      "before": null,
+      "after": "5e275dfb1c8de01dcde9bb2388dab27ec32a88dfc2f592a0069b10329c6b0741"
+    },
+    {
+      "path": "assets/portraits/studio2014b.webp",
+      "before": null,
+      "after": "2aa19e951786d946e18a9738b22dbe742dd6fda26f1c5f9e32eef722bf94e962"
+    },
+    {
+      "path": "assets/portraits/studio2014c.webp",
+      "before": null,
+      "after": "658293a721bbe7aa6ed4c518fe5ff9da5a993cc4bb3fd16e22a9750b65a7aeff"
+    },
+    {
+      "path": "assets/portraits/studio2015a.webp",
+      "before": null,
+      "after": "c600f7cf1b31f0cd16cc48128d1601168ca5788117af3d817fffb98354a369c0"
+    },
+    {
+      "path": "assets/portraits/studio2015b.webp",
+      "before": null,
+      "after": "06c70952f15201c55977abd86cbb8452cbd7e13fb6836cf9f2c6cc7121628c63"
+    },
+    {
+      "path": "assets/portraits/studio2015c.webp",
+      "before": null,
+      "after": "d1ec17f44f6e2c956aab07a26ce6674073e6fa167c21adbf46cb52bd78e89ae8"
+    },
+    {
+      "path": "assets/portraits/studio2016a.webp",
+      "before": null,
+      "after": "5d2f309262f12e41f893f3fcaefcea88e6358183193e288e46cab1aec3dd8600"
+    },
+    {
+      "path": "assets/portraits/studio2016b.webp",
+      "before": null,
+      "after": "a89a4f5b9f61287bf187c5df3d7ce7ce5eba6df23eecfa5925ed553696773153"
+    },
+    {
+      "path": "assets/portraits/studio2016c.webp",
+      "before": null,
+      "after": "6321a63b01b026f972386682f5f8a8db9ad2971d9d6b36ecc0dd03892eaf2cd7"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+name: legislative-comparison
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  matched-funnel:
+    if: github.head_ref == 'chatgpt/reconciled-legislative-alpha'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {state: OH, party: D, seeds: '3,8,12'}
+          - {state: TX, party: R, seeds: '17,29,43'}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: d0236e51122a8240e2b7e4e6044bb74cb0dda351
+          path: baseline
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - name: Matched legislative funnel and integrity evidence
+        shell: bash
+        run: |
+          mkdir -p evidence
+          cp candidate/tools/qa/lab/congress-funnel.js baseline/tools/qa/lab/congress-funnel.js
+          for version in baseline candidate; do
+            (cd "$version" && node tools/qa/lab/congress-funnel.js --st=${{ matrix.state }} --pt=${{ matrix.party }} --sd=${{ matrix.seeds }} --q=48 --json) > "evidence/$version.json"
+          done
+          node - <<'NODE'
+          const fs=require('fs'),assert=require('node:assert/strict');
+          const b=JSON.parse(fs.readFileSync('evidence/baseline.json')),c=JSON.parse(fs.readFileSync('evidence/candidate.json'));
+          assert.equal(b.length,3);assert.equal(c.length,3);
+          for(let i=0;i<b.length;i++){
+            assert.deepEqual(c[i].spec,b[i].spec);
+            for(const x of [b[i],c[i]]){assert.equal(x.errors,0);assert.equal(x.quartersCompleted,48);assert.equal(x.state.q-x.startQuarter,48);assert.ok(Object.keys(x.cf.filed).length>0)}
+          }
+          const total=rows=>Object.fromEntries(['SH','SS','USH','USS'].map(k=>[k,rows.reduce((n,x)=>n+(x.cf.laws[k]||0),0)]));
+          const report={baseline:total(b),candidate:total(c),matchedCareers:c.length,seeds:c.map(x=>x.spec.sd)};
+          fs.writeFileSync('evidence/comparison.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report));
+          NODE
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: legislative-comparison-${{ matrix.state }}
+          path: evidence/
+          retention-days: 14

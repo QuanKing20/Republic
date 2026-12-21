@@ -1,0 +1,142 @@
+/* Republic · CHAMBER 04 — People and Courts treatments (isolated preview).
+   Scoped to body (Chamber 01 tokens, --ch-*). Four treatments on the real DOM and real handlers:
+   People A Portrait gallery · People B Influence roll · Courts A The bench · Courts B Docket first.
+   Attributes on <body>: data-pp = a|b|off, data-pc = a|b|off. "off" removes every rule here. */
+
+/* ---------- shared: the scene banner becomes one quiet cinematic moment ---------- */
+body:is([data-pp=a],[data-pp=b]) .view[data-screen=People] .scene,
+body:is([data-pc=a],[data-pc=b]) .view[data-screen=Courts] .report-hero{border:0;border-radius:0;box-shadow:none}
+
+/* ======================= PEOPLE A · Portrait gallery ======================= */
+body[data-pp=a] .view[data-screen=People] .scene{min-height:150px;margin-bottom:var(--ch-s5);border-bottom:1px solid var(--ch-line)}
+body[data-pp=a] .view[data-screen=People] .scene h2{font:400 clamp(34px,3.4vw,52px)/1.05 var(--ch-serif);letter-spacing:.06em;text-transform:uppercase}
+body[data-pp=a] .view[data-screen=People] .people-summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr);gap:var(--ch-s6);align-items:end;border-top:0!important;padding-top:0!important}
+body[data-pp=a] .view[data-screen=People] .people-summary h3{font:400 28px/1.1 var(--ch-serif);color:var(--ch-ink);margin:2px 0 var(--ch-s3)}
+body[data-pp=a] .view[data-screen=People] .relationship-distribution{height:6px;border-radius:0;background:var(--ch-line-soft);overflow:hidden}
+body:is([data-pp=a],[data-pp=b]) .view[data-screen=People] .relationship-bar-read{display:none}
+body[data-pp=a] .view[data-screen=People] .people-tabs{border-bottom:1px solid var(--ch-line);gap:var(--ch-s5);padding-bottom:0}
+body[data-pp=a] .view[data-screen=People] .people-tabs>button{background:none!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0;color:var(--ch-soft);padding:10px 2px;box-shadow:none}
+body[data-pp=a] .view[data-screen=People] .people-tabs>button.on{color:var(--ch-accent);border-bottom-color:var(--ch-accent)!important}
+body[data-pp=a] .view[data-screen=People] .people-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--ch-s6) var(--ch-s5)}
+body[data-pp=a] .view[data-screen=People] .k.person-card{display:flex;flex-direction:column;gap:var(--ch-s3);padding:0;background:none!important;border:0!important;box-shadow:none;border-radius:0;min-height:0;text-align:left;overflow:visible}
+body[data-pp=a] .view[data-screen=People] .person-card:hover{background:none}
+body[data-pp=a] .view[data-screen=People] .person-art .pt{width:100%;height:auto;aspect-ratio:4/5;max-height:none;object-fit:cover;border:0!important;border-radius:2px!important;border-top:3px solid var(--ch-line)!important;filter:saturate(.92)}
+body[data-pp=a] .view[data-screen=People] .person-card[data-party=D] .pt{border-top-color:var(--ch-D)!important}
+body[data-pp=a] .view[data-screen=People] .person-card[data-party=R] .pt{border-top-color:var(--ch-R)!important}
+body[data-pp=a] .view[data-screen=People] .person-card[data-party=I] .pt{border-top-color:var(--ch-I)!important}
+body[data-pp=a] .view[data-screen=People] .person-card:hover .pt,body[data-pp=a] .view[data-screen=People] .person-card:focus-visible .pt{filter:none;box-shadow:0 0 0 1px var(--ch-accent)}
+body[data-pp=a] .view[data-screen=People] .person-name{font:400 19px/1.2 var(--ch-serif);color:var(--ch-ink)}
+body[data-pp=a] .view[data-screen=People] .person-name .pb{display:none}
+body[data-pp=a] .view[data-screen=People] .person-role{font:var(--ch-kick);letter-spacing:.12em;text-transform:uppercase;color:var(--ch-accent)}
+body[data-pp=a] .view[data-screen=People] .person-background{color:var(--ch-mute)}
+body[data-pp=a] .view[data-screen=People] .person-relationship{border-top:0;padding-top:var(--ch-s2)}
+body[data-pp=a] .view[data-screen=People] .person-card small{color:var(--ch-soft)}
+body[data-pp=a] .view[data-screen=People] .people-layout{grid-template-columns:minmax(0,1fr) 300px;gap:var(--ch-s7)}
+
+/* ======================= PEOPLE B · Influence roll ======================= */
+body[data-pp=b] .view[data-screen=People] .scene{min-height:0;padding:var(--ch-s4) 0;margin-bottom:var(--ch-s5);border-top:1px solid var(--ch-ink);border-bottom:4px double var(--ch-line);background:none}
+body[data-pp=b] .view[data-screen=People] .scene>img{display:none}
+body[data-pp=b] .view[data-screen=People] .scene .cap{position:static;background:none;padding:0}
+body[data-pp=b] .view[data-screen=People] .scene h2{font:400 36px/1.05 var(--ch-serif)}
+body[data-pp=b] .view[data-screen=People] .people-summary{border-top:0!important;padding:0 0 var(--ch-s4)!important}
+body[data-pp=b] .view[data-screen=People] .people-summary h3{font:700 15px var(--ch-serif);letter-spacing:.12em;text-transform:uppercase}
+body[data-pp=b] .view[data-screen=People] .relationship-distribution{height:10px;border-radius:0}
+body[data-pp=b] .view[data-screen=People] .people-tabs>button{border-radius:0;background:none!important;border:1px solid var(--ch-line)!important;color:var(--ch-soft)}
+body[data-pp=b] .view[data-screen=People] .people-tabs>button.on{background:var(--ch-accent)!important;color:var(--ch-inverse);border-color:var(--ch-accent)!important}
+body[data-pp=b] .view[data-screen=People] .people-grid{display:block;counter-reset:roll}
+body[data-pp=b] .view[data-screen=People] .k.person-card{display:grid;grid-template-columns:56px minmax(180px,1.1fr) minmax(0,1fr) 190px;column-gap:var(--ch-s4);align-items:center;width:100%;min-height:0;padding:var(--ch-s2) var(--ch-s2);background:none!important;border:0!important;border-top:1px solid var(--ch-line-soft)!important;border-radius:0;box-shadow:none;overflow:visible;text-align:left}
+body[data-pp=b] .view[data-screen=People] .person-card:hover{background:#f4cd850d}
+body[data-pp=b] .view[data-screen=People] .person-card .person-info{display:contents}
+body[data-pp=b] .view[data-screen=People] .person-art .pt{width:56px;height:56px;aspect-ratio:1;object-fit:cover;object-position:50% 18%;border-radius:50%!important;border:2px solid var(--ch-line)!important}
+body[data-pp=b] .view[data-screen=People] .person-card[data-party=D] .pt{border-color:var(--ch-D)!important}
+body[data-pp=b] .view[data-screen=People] .person-card[data-party=R] .pt{border-color:var(--ch-R)!important}
+body[data-pp=b] .view[data-screen=People] .person-card[data-party=I] .pt{border-color:var(--ch-I)!important}
+body[data-pp=b] .view[data-screen=People] .person-name{grid-column:2;grid-row:1;font:400 18px/1.2 var(--ch-serif);color:var(--ch-ink);align-self:end}
+body[data-pp=b] .view[data-screen=People] .person-name .pb{display:none}
+body[data-pp=b] .view[data-screen=People] .person-role{grid-column:2;grid-row:2;align-self:start;font:var(--ch-kick);letter-spacing:.1em;text-transform:uppercase;color:var(--ch-accent)}
+body[data-pp=b] .view[data-screen=People] .person-art{grid-column:1;grid-row:1 / span 2}
+body[data-pp=b] .view[data-screen=People] .person-background{grid-column:3;grid-row:1 / span 2;color:var(--ch-soft);border-left:1px solid var(--ch-line-soft);padding-left:var(--ch-s4)}
+body[data-pp=b] .view[data-screen=People] .person-relationship{grid-column:4;grid-row:1 / span 2;border:0;padding:0;display:grid;gap:4px}
+body[data-pp=b] .view[data-screen=People] .people-layout{grid-template-columns:minmax(0,1fr) 300px;gap:var(--ch-s6)}
+body[data-pp=b] .view[data-screen=People] .people-layout>div:last-child{border-left:1px solid var(--ch-line);padding-left:var(--ch-s5)}
+
+/* shared People: filters as one quiet ruled line */
+body:is([data-pp=a],[data-pp=b]) .view[data-screen=People] .people-filters select,body:is([data-pp=a],[data-pp=b]) .view[data-screen=People] #people-search{background:transparent;border:0;border-bottom:1px solid var(--ch-line);border-radius:0;color:var(--ch-ink)}
+body:is([data-pp=a],[data-pp=b]) .view[data-screen=People] .people-filter span{font:var(--ch-kick);letter-spacing:.14em;text-transform:uppercase;color:var(--ch-mute)}
+
+/* ======================= COURTS A · The bench ======================= */
+/* Marble-and-oak reading: a cooler, calmer plate than the working screens; the bench is one row of faces. */
+body[data-pc=a] .view[data-screen=Courts] .report-hero{min-height:190px;background:linear-gradient(180deg,var(--ch-well),var(--ch-paper));border-bottom:1px solid var(--ch-line)}
+body[data-pc=a] .view[data-screen=Courts] .report-hero h2{font:400 clamp(34px,3.6vw,56px)/1.05 var(--ch-serif);letter-spacing:.07em;text-transform:uppercase}
+body[data-pc=a] .view[data-screen=Courts] .report-hero-heading p{font:italic 18px var(--ch-serif);color:var(--ch-soft)}
+body[data-pc=a] .view[data-screen=Courts] .court-strip{background:none;border:0;border-radius:0;border-bottom:1px solid var(--ch-line);box-shadow:none;padding:var(--ch-s4) 0}
+body[data-pc=a] .view[data-screen=Courts] .court-strip svg{display:none}
+body[data-pc=a] .view[data-screen=Courts] .court-strip{grid-template-columns:minmax(0,1fr) auto}
+body[data-pc=a] .view[data-screen=Courts] .cs-stat b{font:400 28px/1 var(--ch-serif);color:var(--ch-accent)}
+body[data-pc=a] .view[data-screen=Courts] .court-nav .subnav button{border-radius:0;background:none;border:0;border-bottom:2px solid transparent;color:var(--ch-soft)}
+body[data-pc=a] .view[data-screen=Courts] .court-nav .subnav button.on{color:var(--ch-accent);border-bottom-color:var(--ch-accent);background:none}
+body[data-pc=a] .view[data-screen=Courts] .cols{display:block}
+body[data-pc=a] .view[data-screen=Courts] .cols>div>.c,body[data-pc=a] .view[data-screen=Courts] .court-docket{background:none;border:0;border-radius:0;box-shadow:none}
+body[data-pc=a] .view[data-screen=Courts] .judicial-alignment{background:none;border:0;padding:0;margin-bottom:var(--ch-s4)}
+body[data-pc=a] .view[data-screen=Courts] .judicial-band{background:none;border:0;border-top:2px solid var(--ch-line);border-radius:0}
+body[data-pc=a] .view[data-screen=Courts] .judicial-band.lib{border-top-color:var(--ch-D)}
+body[data-pc=a] .view[data-screen=Courts] .judicial-band.con{border-top-color:var(--ch-R)}
+body[data-pc=a] .view[data-screen=Courts] .judicial-band strong{font:400 34px/1 var(--ch-serif);color:var(--ch-ink)}
+body[data-pc=a] .view[data-screen=Courts] .judicial-bench .bench{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:var(--ch-s4);align-items:start;padding:var(--ch-s5) 0 var(--ch-s6);border-bottom:1px solid var(--ch-line)}
+body[data-pc=a] .view[data-screen=Courts] .judicial-bench .jus{background:none;border:0;border-top:0;border-radius:0;box-shadow:none;padding:0;text-align:center}
+body[data-pc=a] .view[data-screen=Courts] .judicial-bench .jus{order:1}
+body[data-pc=a] .view[data-screen=Courts] .judicial-bench .jus:first-child{order:2}
+body[data-pc=a] .view[data-screen=Courts] .judicial-bench .jus:nth-child(n+6){order:3}
+body[data-pc=a] .view[data-screen=Courts] .jus .pf{display:block;margin:0 0 var(--ch-s2)}
+body[data-pc=a] .view[data-screen=Courts] .jus .pf img,body[data-pc=a] .view[data-screen=Courts] .jus .pf .pt{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:2px;border:0;border-top:3px solid var(--ch-line)}
+body[data-pc=a] .view[data-screen=Courts] .jus[data-philosophy=lib] .pt{border-top-color:var(--ch-D)}
+body[data-pc=a] .view[data-screen=Courts] .jus[data-philosophy=con] .pt{border-top-color:var(--ch-R)}
+body[data-pc=a] .view[data-screen=Courts] .jus h4,body[data-pc=a] .view[data-screen=Courts] .jus h4 .lnk{font:400 14px/1.25 var(--ch-serif);color:var(--ch-ink);text-decoration:none}
+body[data-pc=a] .view[data-screen=Courts] .jus .judicial-profile-meta small{font:var(--ch-kick);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ch-accent)}
+body[data-pc=a] .view[data-screen=Courts] .jus>small.m{display:none}
+body[data-pc=a] .view[data-screen=Courts] .court-docket{padding:var(--ch-s5) 0}
+body[data-pc=a] .view[data-screen=Courts] .cols>div:last-child{display:grid;grid-template-columns:1fr 1fr;gap:var(--ch-s7)}
+body[data-pc=a] .view[data-screen=Courts] .cols>div:last-child .court-route{grid-column:1 / -1}
+
+/* ======================= COURTS B · Docket first ======================= */
+body[data-pc=b] .view[data-screen=Courts] .report-hero{min-height:0;padding:var(--ch-s4) 0;background:none;border-top:1px solid var(--ch-ink);border-bottom:4px double var(--ch-line)}
+body[data-pc=b] .view[data-screen=Courts] .report-hero>img,body[data-pc=b] .view[data-screen=Courts] .report-hero-emblem{display:none}
+body[data-pc=b] .view[data-screen=Courts] .report-hero h2{font:400 38px/1.05 var(--ch-serif)}
+body[data-pc=b] .view[data-screen=Courts] .court-strip{background:none;border:0;border-radius:0;box-shadow:none;padding:var(--ch-s3) 0;border-bottom:1px solid var(--ch-line-soft)}
+body[data-pc=b] .view[data-screen=Courts] .court-strip svg{display:none}
+body[data-pc=b] .view[data-screen=Courts] .court-strip{grid-template-columns:minmax(0,1fr) auto}
+body[data-pc=b] .view[data-screen=Courts] .cs-stat b{font:400 24px/1 var(--ch-serif);color:var(--ch-ink)}
+body[data-pc=b] .view[data-screen=Courts] .cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0}
+body[data-pc=b] .view[data-screen=Courts] .cols>div:first-child{display:flex;flex-direction:column;padding-right:var(--ch-s5);border-right:1px solid var(--ch-line)}
+body[data-pc=b] .view[data-screen=Courts] .cols>div:first-child>.court-docket{order:-1}
+body[data-pc=b] .view[data-screen=Courts] .cols>div:last-child{padding-left:var(--ch-s5)}
+body[data-pc=b] .view[data-screen=Courts] .court-docket{border:0;background:none;box-shadow:none;padding:var(--ch-s3) 0 var(--ch-s5)}
+body[data-pc=b] .view[data-screen=Courts] .judicial-case{border:0;border-top:1px solid var(--ch-line-soft);border-radius:0;background:none;padding:var(--ch-s4) 0}
+body[data-pc=b] .view[data-screen=Courts] .judicial-case .row b{font:400 22px/1.25 var(--ch-serif);color:var(--ch-ink)}
+body[data-pc=b] .view[data-screen=Courts] .court-stage.on span{color:var(--ch-accent)}
+body:is([data-pc=a],[data-pc=b]) .view[data-screen=Courts] .stg .on{color:var(--ch-inverse);background:var(--ch-accent);font-weight:700}
+body[data-pc=b] .view[data-screen=Courts] .judicial-bench{background:none;border:0;box-shadow:none;border-radius:0;padding:var(--ch-s3) 0}
+body[data-pc=b] .view[data-screen=Courts] .judicial-alignment{background:none;border:0;padding:0}
+body[data-pc=b] .view[data-screen=Courts] .judicial-band{background:none;border:0;border-top:2px solid var(--ch-line);border-radius:0}
+body[data-pc=b] .view[data-screen=Courts] .judicial-band.lib{border-top-color:var(--ch-D)}
+body[data-pc=b] .view[data-screen=Courts] .judicial-band.con{border-top-color:var(--ch-R)}
+body[data-pc=b] .view[data-screen=Courts] .judicial-bench .bench{display:block;counter-reset:jn}
+body[data-pc=b] .view[data-screen=Courts] .judicial-bench .jus{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:var(--ch-s3);align-items:center;text-align:left;background:none;border:0;border-top:1px solid var(--ch-line-soft);border-radius:0;box-shadow:none;padding:var(--ch-s2) 0}
+body[data-pc=b] .view[data-screen=Courts] .jus .pf{grid-row:1 / span 3;display:block;margin:0}
+body[data-pc=b] .view[data-screen=Courts] .jus .pf img,body[data-pc=b] .view[data-screen=Courts] .jus .pf .pt{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:2px solid var(--ch-line)}
+body[data-pc=b] .view[data-screen=Courts] .jus[data-philosophy=lib] .pt{border-color:var(--ch-D)}
+body[data-pc=b] .view[data-screen=Courts] .jus[data-philosophy=con] .pt{border-color:var(--ch-R)}
+body[data-pc=b] .view[data-screen=Courts] .jus h4{margin:0;text-align:left}
+body[data-pc=b] .view[data-screen=Courts] .jus h4 .lnk{font:400 15px var(--ch-serif);color:var(--ch-ink);text-decoration:none}
+body[data-pc=b] .view[data-screen=Courts] .jus .judicial-profile-meta small{color:var(--ch-accent);font:var(--ch-kick);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+body[data-pc=b] .view[data-screen=Courts] .jus>small.m{font-size:12px;color:var(--ch-mute);line-height:1.4}
+
+/* shared Courts details */
+body:is([data-pc=a],[data-pc=b]) .view[data-screen=Courts] .court-route{background:none;border:0;border-top:1px solid var(--ch-line)}
+body:is([data-pc=a],[data-pc=b]) .view[data-screen=Courts] .court-docket-head h3,body:is([data-pc=a],[data-pc=b]) .view[data-screen=Courts] .judicial-bench>h3{font:var(--ch-kick);letter-spacing:.16em;text-transform:uppercase;color:var(--ch-accent)}
+
+/* mode pill (only on the two screens it affects) */
+#pj-sw{position:fixed;z-index:60;left:calc(var(--rw,208px) + 612px);bottom:20px;display:flex;gap:2px;background:#0c131cf0;border:1px solid #59554e;border-radius:3px;padding:3px;font:600 12px "Segoe UI",Arial,sans-serif}
+#pj-sw span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#pj-sw button{background:none;border:0;border-bottom:2px solid transparent;color:#d3cabb;padding:6px 10px;cursor:pointer;min-height:30px}
+#pj-sw button[aria-pressed=true]{color:#f4cd85;border-color:#f4cd85}

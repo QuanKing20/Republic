@@ -1,0 +1,61 @@
+name: ch71-combined-ch70
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+permissions:
+  contents: read
+concurrency:
+  group: ch71-package-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  package:
+    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'freebuff/ch71-combined-ch70-1218'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          filter: blob:none
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: 22 }
+      - name: Pin preflight (fail-closed bounded acquisition)
+        run: node tools/qa/ch71/pin-preflight.js --fetch
+      - name: Build CH65 layer (includes CH66 production mechanics)
+        env:
+          GIT_NO_LAZY_FETCH: "1"
+        run: |
+          node tools/package.js
+          python3 tools/qa/comparison-v8_4/build.py
+          python3 tools/qa/comparison-v8_4_1/build.py
+          python3 tools/qa/comparison-v8_4_2/build.py
+          node tools/qa/ch65/build.js --force
+      - name: Build CH68 and CH71 combined successors and package
+        env:
+          GIT_NO_LAZY_FETCH: "1"
+        run: |
+          node tools/qa/ch68/build.js --force
+          node tools/qa/ch71/build.js --force
+          python3 tools/qa/ch71/package.py
+      - name: Record package receipt and manifest
+        run: |
+          mkdir -p qa-report
+          cp docs/ch71/package.json qa-report/ch71-package.json
+          cp docs/ch71/manifest.json qa-report/ch71-manifest.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: republic-ch71-combined-ch70
+          path: |
+            dist/Republic-CH71-Combined-CH70-1218.zip
+            docs/ch71/package.json
+            docs/ch71/manifest.json
+            docs/ch71/verify.json
+            docs/ch71/ch70-verify.json
+            docs/ch71/ch67-verify.json
+            dist/ChamberV848/CH71-MANIFEST.json
+            dist/ChamberV848/LAUNCH.html
+          retention-days: 14
+      - name: Focused CH71/CH70/CH68/CH67/CH65/CH66 tests
+        run: node --test tests/chamber-ch71-combined.test.js tests/chamber-ch70-desktop.test.js tests/chamber-ch68-combined.test.js tests/chamber-ch67-workspaces.test.js tests/chamber-ch65-consolidated.test.js tests/chamber-ch63-institutional.test.js tests/chamber-ch59-analytic-layouts.test.js tests/chamber-ch61-consolidated.test.js tests/ch66-election-lifecycle.test.js tests/campaign-lifecycle.test.js tests/save-gov-integrity.test.js tests/election-lost-primary.test.js tests/m6.test.js

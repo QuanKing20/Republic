@@ -1,0 +1,45 @@
+/* GRAPHICS RECOVERY 12 — V4 comparison overlay (build-time only; #273/#274/#281 sources stay exact).
+   Scoped to the grouped designs; no simulation, save or content changes. */
+
+/* Legislature: keep below-the-fold panels out of the first layout/paint. The browser measures a panel when it
+   scrolls into view and remembers that size for later renders (safe render-bounding; panels and controls unchanged). */
+@supports (content-visibility: auto) {
+  /* Render-bound panel bodies, not the top-level <details> summary: Chromium omits skipped
+     content-visibility subtrees from the accessibility tree, and the summary must stay exposed
+     to screen-reader navigation and keyboard focus before the panel scrolls into view. */
+  .lgx .lgx-panel > :not(summary) { content-visibility: auto; contain-intrinsic-size: auto 340px; }
+}
+
+/* Election Night A on short desktop windows (1280×720 etc.): a presidential final result carries the EV board,
+   national popular vote, closest states, outcome and other results; tighten only that case so the result and
+   Continue control stay above the fold as they already do for other races. #281 night.css stays byte-exact. */
+@media (max-height: 780px) and (min-width: 901px) {
+  .night.nv-a .nva-pres .nva-desk { padding: 8px 16px; }
+  .night.nv-a .nva-pres .nva-mast { padding-bottom: 3px; margin-bottom: 4px; }
+  .night.nv-a .nva-pres .nva-race { margin-bottom: 4px; }
+  .night.nv-a .nva-pres h2 { font-size: 24px; }
+  .night.nv-a .nva-pres .nva-report { padding: 5px 10px; }
+  .night.nv-a .nva-pres .nva-report-head strong { font-size: 18px; }
+  .night.nv-a .nva-pres .meter { margin-top: 4px; }
+  .night.nv-a .nva-pres .broadcast-result { margin-top: 5px; padding: 7px 12px 6px; }
+  .night.nv-a .nva-pres .nva-result-head h3 { font-size: 26px; margin: 1px 0; }
+  .night.nv-a .nva-pres .nva-personal { font-size: 12px; }
+  .night.nv-a .nva-pres .nva-final-ev { margin-top: 4px; }
+  .night.nv-a .nva-pres .nva-ev-side { padding: 6px 11px; }
+  .night.nv-a .nva-pres .nva-final-ev .nva-ev-side strong { font-size: 32px; }
+  .night.nv-a .nva-pres .nva-evbar { margin-top: 5px; }
+  .night.nv-a .nva-pres .nva-close, .night.nv-a .nva-pres .nva-poll { margin-top: 3px; }
+  .night.nv-a .nva-pres .nva-outcome { margin-top: 4px; padding: 5px 10px; }
+  .night.nv-a .nva-pres .nva-outcome p { font-size: 12px; line-height: 1.35; }
+  .night.nv-a .nva-pres .nva-also { margin-top: 3px; }
+  .night.nv-a .nva-pres .nva-result-foot { margin-top: 4px; padding-top: 5px; }
+}
+
+/* Elections at 1280×720 desktop widths: put the campaign desk first in the reading column so the primary
+   fundraising and advertising controls sit above the fixed command bar in Original/A/B/C compositions. */
+@media (max-width: 1366px) {
+  .view[data-screen="Elections"] .elw .el-a-main,
+  .view[data-screen="Elections"] .elw .el-b-reading,
+  .view[data-screen="Elections"] .elw .el-c-main { display: flex; flex-direction: column; }
+  .view[data-screen="Elections"] .elw #campaign { order: -1; }
+}

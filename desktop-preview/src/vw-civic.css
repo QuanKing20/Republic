@@ -1,0 +1,131 @@
+/* Civic screens (Elections, Office, Press): one institutional vocabulary shared with the Chamber.
+   Navy panels with a hairline top rule, small-caps gold kickers, serif headings, tabular figures.
+   Everything is scoped to the three screens; no rule here touches data, controls or saves. */
+.shell .view:is([data-screen="Elections"],[data-screen="Office"],[data-screen="News"]){
+ --cv-pan:#121b26;--cv-pan2:#18232f;--cv-line:#2c3a4a;--cv-line2:#3b4b5d;--cv-gold:#d3b578;--cv-ink:#e8eaee;--cv-mut:#b3bfcc}
+.shell .view:is([data-screen="Elections"],[data-screen="Office"]) .c:not(.pcard){
+ background:linear-gradient(180deg,#161f2b,var(--cv-pan));border:1px solid var(--cv-line);border-top:2px solid #4a4231;border-radius:4px;box-shadow:0 6px 18px #0005;padding:18px 20px 20px}
+.shell .view:is([data-screen="Elections"],[data-screen="Office"]) .c>h3:first-child{
+ display:flex;align-items:center;gap:9px;font:700 11.5px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--cv-gold);padding:0 0 11px;margin:0 0 14px;border-bottom:1px solid var(--cv-line)}
+.shell .view:is([data-screen="Elections"],[data-screen="Office"]) .c>h3:first-child small{letter-spacing:.02em;text-transform:none;font-weight:500;color:var(--cv-mut)}
+.shell .view:is([data-screen="Elections"],[data-screen="Office"]) .c>h3.ch,
+.shell .view[data-screen="Elections"] .c h3.ch{font:700 11px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--cv-gold);border-bottom:1px solid var(--cv-line);padding-bottom:8px;margin:18px 0 8px}
+.shell .view:is([data-screen="Elections"],[data-screen="Office"]) .c .m{color:var(--cv-mut)}
+
+/* ---------- Elections ---------- */
+.shell .view[data-screen="Elections"]{display:grid;gap:18px;align-content:start}
+.shell .view[data-screen="Elections"]>.cols{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(300px,1fr);gap:18px;align-items:start}
+.shell .view[data-screen="Elections"]>.cols>div{display:grid;gap:18px;min-width:0}
+.shell .view[data-screen="Elections"]>.cols>div>.c{margin:0}
+.shell .editorial-hero[data-k="hq"]{min-height:0}
+.shell .editorial-hero[data-k="hq"] .cap{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;align-items:center;gap:6px 26px;padding:24px 28px 0;min-height:0}
+.shell .editorial-hero[data-k="hq"] .campaign-hero-portrait{grid-row:1;align-self:center}
+.shell .editorial-hero[data-k="hq"] .scene-heading{grid-row:1}
+.shell .editorial-hero[data-k="hq"] .scene-heading small{font:700 11.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--cv-gold)}
+.shell .editorial-hero[data-k="hq"] .scene-heading h2{font-size:clamp(28px,2.8vw,44px)}
+.shell .editorial-hero[data-k="hq"]>.scene-paint{object-position:62% 45%;filter:saturate(.9) brightness(.92)}
+.shell .editorial-hero[data-k="hq"] .hq-facts{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:18px -28px 0;padding:0;background:#0b121be8;border-top:1px solid #8b7a55}
+.hq-facts>div{display:flex;flex-direction:column;gap:2px;padding:12px 28px;border-left:1px solid #2c3a4a;min-width:0}
+.hq-facts>div:first-child{border-left:0}
+.hq-facts small{font:700 10.5px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#c9b88f}
+.hq-facts strong{font:600 clamp(20px,1.9vw,28px)/1.1 var(--serif);color:#f3ead9;font-variant-numeric:tabular-nums}
+.hq-facts span{font:12px var(--sans);color:var(--cv-mut)}
+@media(max-width:1100px){.shell .editorial-hero[data-k="hq"] .hq-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.hq-facts>div:nth-child(3){border-left:0}}
+
+/* office ballots: a card per office, status as a pill, selection by gold rule rather than a filled card */
+.shell .view[data-screen="Elections"] .candidacy-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px}
+.shell .view[data-screen="Elections"] .candidacy-grid .cdc{position:relative;background:#141e2a;border:1px solid var(--cv-line2);border-top:3px solid #3b4b5d;border-radius:4px;padding:14px 14px 15px;box-shadow:none;transition:border-color .12s,background .12s}
+.shell .view[data-screen="Elections"] .candidacy-grid .cdc:hover{background:#1a2635;border-color:#6d7f92}
+.shell .view[data-screen="Elections"] .candidacy-grid .cdc.on{background:#1c2938;border-color:var(--cv-gold);box-shadow:0 0 0 1px var(--cv-gold) inset,0 8px 20px #0006}
+.shell .view[data-screen="Elections"] .candidacy-grid .cdc.on b,.shell .view[data-screen="Elections"] .candidacy-grid .cdc b{color:#f3ead9}
+.shell .view[data-screen="Elections"] .candidacy-grid .cdc .m{color:#cdd6e0}
+.shell .view[data-screen="Elections"] .candidacy-grid .cdc .candidacy-status,
+.shell .view[data-screen="Elections"] .candidacy-grid .cdc.on .candidacy-status{display:inline-block;order:-1;font:700 10px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:4px 7px;border-radius:2px;border:1px solid #55657a;background:#1f2b3a;color:#b9c5d2}
+.shell .view[data-screen="Elections"] .cdc .st-run{border-color:#4f8a63;background:#16301f;color:#9fd8b0}
+.shell .view[data-screen="Elections"] .cdc .st-sig{border-color:#9a7c3c;background:#33290f;color:#e6c878}
+.shell .view[data-screen="Elections"] .cdc .st-bar{border-color:#a8524c;background:#341716;color:#f0a49e}
+.shell .view[data-screen="Elections"] .cdc:has(.st-run){border-top-color:#4f8a63}
+.shell .view[data-screen="Elections"] .cdc:has(.st-sig){border-top-color:#9a7c3c}
+.shell .view[data-screen="Elections"] .cdc:has(.st-bar){border-top-color:#a8524c}
+
+/* record + map */
+.shell .view[data-screen="Elections"] .c .row.n{padding:9px 0;border-top:1px solid #243140}
+.shell .view[data-screen="Elections"] .c .row.n b{font-weight:600;color:var(--cv-ink)}
+/* lean legend for the map card: drawn on the caption so hq.js (pinned by the CH68 manifest) stays untouched */
+.shell .view[data-screen="Elections"] .c > svg.usmap.sm-map + p.m:last-child::before{content:"Republican Democratic";display:block;margin:0 0 8px;padding:2px 8px;border-radius:2px;border:1px solid #0006;font:700 11px/16px var(--sans);letter-spacing:.06em;text-transform:uppercase;text-align:justify;text-align-last:justify;color:#fff;text-shadow:0 1px 2px #000b;background:linear-gradient(90deg,#d0605a,#6c7a8e 50%,#5d8fd4)}
+.shell .view[data-screen="Elections"] .c svg.map,.shell .view[data-screen="Elections"] .c .map{border-radius:3px}
+
+/* ---------- Office ---------- */
+.shell .view[data-screen="Office"] .office-front{gap:18px}
+.shell .view[data-screen="Office"] .office-rail{display:grid;gap:18px;align-content:start;min-width:0}
+.shell .view[data-screen="Office"] .office-rail>.c,.shell .view[data-screen="Office"] .office-rail>details.c{margin:0}
+.shell .view[data-screen="Office"] .office-main>.c,.shell .view[data-screen="Office"] .office-main>.doc{margin:0 0 18px}
+.shell .view[data-screen="Office"] .office-rail>.c>h3:first-child,.shell .view[data-screen="Office"] .office-rail small.command-kicker{color:var(--cv-gold)}
+.shell .view[data-screen="Office"] .office-head{border:1px solid #8b7a55;border-radius:4px;box-shadow:0 8px 24px #0005}
+.shell .view[data-screen="Office"] .office-head h1{font-size:clamp(34px,3.6vw,56px);letter-spacing:-.02em}
+.shell .view[data-screen="Office"] .command-kicker{font:700 11px var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--cv-gold)}
+
+/* ---------- Press ---------- */
+.shell .editorial-hero[data-k="press"]{min-height:0}
+.shell .editorial-hero[data-k="press"]>.press-plate{position:absolute;inset:0 0 0 auto;width:min(58%,860px);height:100%;pointer-events:none;mask-image:linear-gradient(90deg,transparent 0,#000 160px);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 160px);opacity:.95}
+.shell .editorial-hero[data-k="press"] .scene-heading small{font:700 11.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--cv-gold)}
+.shell .view[data-screen="News"]{display:grid;gap:16px;align-content:start}
+.shell .view[data-screen="News"]>.press-tabs{margin:0;border:1px solid var(--cv-line);border-radius:4px;background:#101922}
+.shell .view[data-screen="News"] .ticker{position:relative;margin:0;padding:12px 16px 12px 108px;background:#0f1720;border:1px solid var(--cv-line);border-radius:4px;color:#cfd7df}
+.shell .view[data-screen="News"] .ticker:before{content:"The wire";position:absolute;left:0;top:0;bottom:0;display:flex;align-items:center;padding:0 18px;background:#2a2417;color:#e6c878;font:700 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;border-right:2px solid #8b7a55;border-radius:3px 0 0 3px}
+.shell .view[data-screen="News"] .ticker b{color:#e6c878;font:700 10.5px var(--sans);letter-spacing:.1em;margin-right:4px}
+.shell .view[data-screen="News"] .paper.press-edition{background:linear-gradient(180deg,#1b2630,#17212a);border-top:3px solid var(--press-accent);box-shadow:0 10px 28px #0006}
+.shell .view[data-screen="News"] .press-edition .mast{border-bottom:0;position:relative;padding-bottom:18px;margin-bottom:20px}
+.shell .view[data-screen="News"] .press-edition .mast:after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;border-top:3px solid #60707a;border-bottom:1px solid #60707a}
+.shell .view[data-screen="News"] .press-edition .mast h2{font-size:clamp(34px,4vw,60px);letter-spacing:-.03em}
+.shell .view[data-screen="News"] .press-edition .lead>.pt,.shell .view[data-screen="News"] .press-edition .lead .pt{border:1px solid #6a7780;box-shadow:0 3px 10px #0007}
+.shell .view[data-screen="News"] .press-edition .side{background:#141d25;padding:16px 18px;border:1px solid #2f3e49;border-radius:3px}
+.shell .view[data-screen="News"] .press-edition article:first-of-type{border-top:0}
+.shell .view[data-screen="Elections"] .candidacy-grid .cdc.on b{color:#f3ead9!important}
+.shell .view[data-screen="Elections"] .candidacy-grid .cdc.on small,.shell .view[data-screen="Elections"] .candidacy-grid .cdc.on .m{color:#d5dde6!important}
+.shell .view[data-screen="Elections"] .candidacy-grid .cdc.on .candidacy-reason{color:#e3dccb!important;border-top-color:#46515a}
+.shell .view[data-screen="Elections"] .candidacy-grid .cdc>.tag:not(.candidacy-status){order:-1;font:700 10px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:4px 7px;border:1px solid #55657a;border-radius:2px;background:#1f2b3a;color:#b9c5d2!important}
+.shell .view[data-screen="Elections"] .candidacy-grid .cdc.on b{-webkit-text-fill-color:#f3ead9!important}
+.shell .view[data-screen="Elections"] .candidacy-grid .cdc.on small,.shell .view[data-screen="Elections"] .candidacy-grid .cdc.on .m{-webkit-text-fill-color:#d5dde6!important}
+.shell .view[data-screen="Elections"] .candidacy-grid .cdc.on .candidacy-reason{-webkit-text-fill-color:#e3dccb!important}
+.shell .view[data-screen="Elections"] .candidacy-grid .cdc.on .candidacy-status,.shell .view[data-screen="Elections"] .candidacy-grid .cdc.on>.tag{-webkit-text-fill-color:currentColor}
+
+/* The combined desktop opens Race board, which renders its own header. */
+.shell .view[data-screen="Elections"] { container: campaign / inline-size; grid-template-columns:minmax(0,1fr) }
+.shell .rkv > .hq-facts {
+ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));
+ border-block:1px solid #806c48; background:linear-gradient(115deg,#142332,#0b131c); margin:0 0 14px;
+}
+.shell .rkv > .hq-facts > div { padding:10px 14px; overflow-wrap:anywhere }
+.shell .rkv > .hq-facts strong {font-size:21px}
+.shell .view[data-screen="Elections"] .rk-none-cd .ch {white-space:normal;overflow-wrap:anywhere}
+.shell .view[data-screen="Office"] .pf > button.lnk:has(img) {flex-shrink:0}
+@container campaign (max-width: 1150px) {
+ .shell .view[data-screen="Elections"] :is(.rk-none,.el-c-grid,.el-c-duo,.el-ops-groups,.el-detail-grid,.rk-ballot-wrap,.rk-terrain) {grid-template-columns:minmax(0,1fr)}
+ .shell .view[data-screen="Elections"] .el-c-metrics {grid-template-columns:repeat(3,minmax(0,1fr));row-gap:10px}
+ .shell .view[data-screen="Elections"] .rk-open {flex-wrap:wrap}
+ .shell .view[data-screen="Elections"] :is(.rk-mv,.el-op-row,.el-staff-sum,.hq-finances) {flex-wrap:wrap;overflow-wrap:anywhere}
+ .shell .view[data-screen="Elections"] :is(dt,.el-staff-sum span) {white-space:normal;overflow-wrap:anywhere}
+}
+@container campaign (max-width: 850px) {
+ .shell .rkv > .hq-facts {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .shell .rkv > .hq-facts > div:nth-child(3) {border-left:0}
+ .shell .rkv > .hq-facts > div:nth-child(n+3) {border-top:1px solid #2c3a4a}
+}
+
+/* Elections density (V12): the board states each campaign metric once above the actions.
+   Funds and schedule slots live in the always-visible top bar and in the race header's wallet beside the moves; the facts strip
+   keeps only what is shown nowhere else (cycle and filing status, name recognition) as one compact row. */
+.shell .editorial-hero[data-k="hq"] .hq-facts,.shell .rkv > .hq-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.shell .rkv > .hq-facts > div,.shell .editorial-hero[data-k="hq"] .hq-facts > div{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding:10px 18px}
+.shell .rkv > .hq-facts > div:nth-child(n){border-top:0}
+.shell .rkv > .hq-facts > div:nth-child(2){border-left:1px solid #2c3a4a}
+.shell .rkv > .hq-facts strong{font-size:clamp(20px,1.7vw,26px)}
+.shell .rkv > .hq-facts span{flex-basis:100%}
+.shell .rkv-a .rk-bar-head{gap:14px 32px;padding-bottom:10px}
+.shell .rkv-a .rk-wallet{gap:10px 22px;flex-wrap:wrap}
+.shell .rkv .rk-cd .c{padding:14px 18px}
+.shell .rkv .rk-cd .c p{margin:6px 0}
+/* Original Elections: office name and status wrap instead of overflowing the card at enlarged text (CA 150/140 measured 5-9px). */
+.shell .view[data-screen="Elections"] .el-office-card .el-oc-top{flex-wrap:wrap;gap:4px 10px;min-width:0}
+.shell .view[data-screen="Elections"] .el-office-card .el-oc-top>*{min-width:0;overflow-wrap:anywhere}

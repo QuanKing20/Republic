@@ -1,0 +1,29 @@
+/* CH42 refined candidate "R" (Office, People, Stories). Needs <html data-ch40="A" data-ch42i="R">; ch42.js sets both.
+   Builds on the CH40 "Working desk" and gives back everything CH40 A hid: press echo, district sentence, relationship legend and counts,
+   per-person background and the outlets' names. Compactness comes from disclosure (a closed fold) and layout, not removal. */
+/* Office: press echo returns inside a closed fold; the district sentence returns */
+html[data-ch42i="R"] .office-rail .office-press{display:block}
+html[data-ch42i="R"] .office-press .ch42-fold>summary{cursor:pointer;padding:6px 0;font-weight:600;color:var(--ch-accent,#f4cd85)}
+html[data-ch42i="R"] .office-press .ch42-fold[open]>summary{margin-bottom:8px}
+html[data-ch42i="R"] .shell .view[data-screen="Office"] .office-district-note p.m:nth-of-type(2){display:block;font-size:.9em}
+/* People: summary stays complete, laid out as one band instead of a tall card */
+html[data-ch42i="R"] .people-summary.ch40-flat{display:block;padding:12px 16px}
+html[data-ch42i="R"] .people-summary.ch40-flat>div:first-child{display:grid;grid-template-columns:minmax(170px,.7fr) minmax(260px,1.3fr);grid-template-rows:auto auto;gap:2px 24px;align-items:center;width:auto}
+html[data-ch42i="R"] .people-summary.ch40-flat .command-kicker{grid-column:1;grid-row:1;display:block;margin:0}
+html[data-ch42i="R"] .people-summary.ch40-flat h3{grid-column:1;grid-row:2;margin:0;font-size:24px}
+html[data-ch42i="R"] .people-summary.ch40-flat .relationship-distribution{display:flex;grid-column:2;grid-row:1;margin:0}
+html[data-ch42i="R"] .people-summary.ch40-flat .relationship-labels{display:flex;grid-column:2;grid-row:2;flex-wrap:wrap;gap:2px 16px;font-size:.88em;margin:0}
+html[data-ch42i="R"] .people-summary.ch40-flat .relationship-bar-note{display:block;grid-column:1/-1;margin:6px 0 0;font-size:.85em}
+html[data-ch42i="R"] .people-summary.ch40-flat .people-summary-note{display:block;margin:4px 0 0;padding:0;border:0;font-size:.8em;color:var(--ch-soft,#d3cabb)}
+html[data-ch42i="R"] #people-cards.people-grid .person-background{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-ch42i="R"] #people-cards.people-grid .person-role{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Stories: art-free hero. The generic scene is dropped (the room scene showed market charts unrelated to politics); case files keep their own
+   thematic context picture, untouched. */
+html[data-ch42i="R"] .shell .view[data-screen="Stories"] header.scene>img.scene-paint{display:none}
+html[data-ch42i="R"] .shell .view[data-screen="Stories"] header.scene{height:auto;min-height:0;background:var(--ch-panel,#141b27);border:1px solid var(--ch-line,#2b3445);border-left:3px solid var(--ch-accent,#f4cd85)}
+html[data-ch42i="R"] .shell .view[data-screen="Stories"] header.scene .cap{position:static;padding:12px 18px;min-height:0;background:none}
+/* Stories rail: every outlet stays visible by name; empty ones shrink to a single line */
+html[data-ch42i="R"] .ch40-none{display:block;padding:6px 10px;min-height:0}
+html[data-ch42i="R"] .front.ch40-allnone::after{content:none}
+html[data-ch42i="R"] .front>.ch40-none>*:not(:first-child){margin-block:2px}
+html[data-ch42i="R"] .people-summary.ch40-flat>div:first-child{grid-template-columns:minmax(230px,.6fr) minmax(280px,1.4fr)}

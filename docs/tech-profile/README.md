@@ -1,0 +1,29 @@
+# TECH-PROFILE — immutable historical source and actual executable repository technology profile
+
+Exact parent draft #417 `daa4bcb7b93affac420232c5171cd850128482c2`. Seven applicable hosted workflows succeeded; tests run 50549790364 failed (shards 2/4 and 4/4 CH18 package gate, shard 1/4 two exact-source/evidence assertions). See hosted-failures.txt. No evidence rule or historical manifest changed.
+
+## Why this architecture is needed
+Direct edits to the five root sources made #417 incompatible with preexisting exact-source/evidence acceptance. Restored **all five root sources byte-for-byte** from known-green #415 `0681cdfdc72d4f2acd4375cc8bf0eb7cad0adde1`:
+- menu.js c2f7475b81081a624fa9f2bc90b1ecff3d21db62
+- save-browser.js 5fe6643e4d9e4c18c823b8da0b060b42fb7467df
+- sim.js 5a4b6b5120e18764b0dc39128f96d7d2d00ec98f
+- ui.js 17c95b1bacec7ca0dd156cc3f4a5d55d9160816d
+- util.js 7c941056bca1f26ef8dc5d09ed8eed77d221fde0
+
+Retain the actual implementation as five manifest-pinned served source replacements in tools/runtime-profile/overlay. Four overlay files exactly #417 source; save-browser.js has only narrow idle status correction (active healthy career suppresses permanent preview banner; pending, errors and menu status preserved). Existing math safety, bounded queue, fresh import, worker, and optional retained shell implementation preserved. No global IDB switch or arithmetic default. The historical root game remains byte-exact.
+
+## Run the ACTUAL checkout, no ZIP, no build/install
+From a committed Git checkout of this branch:
+```
+npm run game:tech
+```
+Open printed http://127.0.0.1:47725/index.html?storage=idb&saveworker=1&tfui=1 in a disposable test browser profile. This is the actual repository's root game, with renderer + worker default in the launcher. Raw arithmetic default; optional `npm run game:tech -- --power=hybrid` or scalar/partition. Stop and restart with `npm run game:tech -- --no-ui --sync` on SAME isolated origin for rollback. `npm run game:tech:baseline` opens unmodified root on separate 47726 origin. No old saves touched; explicit export/import only. Never point testing at irreplaceable saves.
+Runtime walks committed Git tree for index/src/assets, validates actual working copy against each committed Git blob (complete CRLF conversion accepted; invalid UTF-8/mixed/lone CR rejected when canonicalizing). Five base and five overlay pins + index pin checked. Takes a bounded immutable snapshot; serves only specific allowlisted static files with type, no-store, local Host/Origin, GET/HEAD, strict path, CSP etc. No live file serving, network services, disk writes, secret paths or automatic upload. Existing worktree drift fails closed; use a clean committed tree. Runtime profile is separate from regular release. Manifest and overlay pins must be intentionally regenerated and requalified when updating runtime source — do not silently unlock pins.
+
+## Actual verification
+- Independently fetched 74 exact #415 source/index/script blobs; checked Git hashes. Full root fixture assembled locally with prior exact candidate art; all **100 requested binary art blobs** during the two natural careers independently fetched/verified against #415 (one transient missing connector response retried). Unused fixture art not independently verified. Local disposable Git commit is not GitHub source head; source/asset receipt explicitly lists exact blobs. Real repo launcher uses committed tree of actual checkout.
+- Invoked **unchanged historical source-integrity implementation and unchanged executive evidence** against restored fixture: all nine CH18 pins and five executive evidence source entries match; prior #417 modified ui and menu rejected, as expected. Exact historical pin checks reproduced, not full original hosted suite.
+- Real Chromium from exact root fixture: OH/CA natural wizard, 28 actual route pairs (Office, People, Elections, Legislature, Draft, Laws, Executive, Courts, Justice, State, Economy, Energy, News, History), 28/28 exact PNG and DOM including focus, 32/32 complete normalized full-state samples incl wizard/quarter, real quarter autosave worker, 2 exact Continue and 2 exact same-origin renderer/sync rollback, zero page/console errors, failed requests, broken images or horizontal overflow. Each requested art byte matched root GitHub blob. First actual run verified state/Continue but identified redundant idle banner from source, no PNG measurement in V1; final narrow fix qualified in full 28 pairs. No user save. 1440x900 Linux Chromium, not native Windows. No new benchmark speed claim.
+- 12/12 focused tests in actual root fixture: previous eight source tests now point at exact served overlay, new status test, three executable real Git/HTTP profile tests incl actual pins, CRLF, mixed newline, dirty/committed drift, overlay/manifest tamper, missing worker, snapshot independence, path/host/origin/method/port rejection and rollback. New hosted full tests still needed. See raw receipts and logs. Prior standalone #417 playable 47722 remains usable in test profile independently; CH110 composition separate.
+- Reproduce on clean new branch: `node --test tests/tech-default-source.test.js tests/tech-runtime-profile.test.js`; with existing Playwright, `node tools/runtime-profile/play.cjs . docs/tech-next/natural-walk.json /tmp/profile-play.json` on disposable browser. Use Node 24+, Git and Chromium.
+No production merge, no spending, no change to other developer branches. Keep #415 qualified archive and #417 separate lab historical evidence. Actual current source restoration eliminates the exact known failing pins, but fresh full hosted and independent Windows acceptance remain mandatory. Future changes should go through auditable versioned profiles or newly qualified evidence, never edit historical gates to get green.

@@ -1,0 +1,11 @@
+--- a/src/ui3.css
++++ b/src/ui3.css
+@@ -58,7 +58,7 @@
+ .fdd{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:12px;padding:10px 12px;border:1px solid #b9ab88;border-radius:8px;background:rgba(138,106,31,.12);color:#2a2417}
+ 
+ /* ---- How to Play guide */
+-.drawer.gdw{width:min(1040px,100vw);padding:18px 22px 22px;display:flex;flex-direction:column;border-radius:14px 0 0 14px}
++.drawer.gdw{width:min(1040px,calc(100vw / var(--z,1)));padding:18px 22px 22px;display:flex;flex-direction:column;border-radius:14px 0 0 14px}
+ .gdw .gh{margin:0 40px 12px 0;font-size:26px}
+ .gw{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;min-height:0;flex:1}
+ .gl{display:flex;flex-direction:column;min-height:0;border-right:1px solid #223046;padding-right:14px}

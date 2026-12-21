@@ -1,0 +1,62 @@
+[
+ {
+  "name": "metric chip repaints the map",
+  "pass": true,
+  "ms": 311
+ },
+ {
+  "name": "tile click selects the state",
+  "pass": true,
+  "ms": 32
+ },
+ {
+  "name": "rank-strip bar selectable by keyboard",
+  "pass": true
+ },
+ {
+  "name": "switch to the Albers map",
+  "pass": true
+ },
+ {
+  "name": "numbers table opens",
+  "pass": true
+ },
+ {
+  "name": "summary shows a focus outline",
+  "pass": true,
+  "outline": "solid"
+ },
+ {
+  "name": "Justice flow has no prison stage and a separate stock",
+  "pass": true
+ },
+ {
+  "name": "timeline is one tab stop (roving tabindex)",
+  "pass": true,
+  "roving": 1
+ },
+ {
+  "name": "ArrowRight moves the selection and the focus to the next event",
+  "pass": true,
+  "a": 0,
+  "ev": 2,
+  "focus": "nvev-2"
+ },
+ {
+  "name": "End jumps to the last event",
+  "pass": true
+ },
+ {
+  "name": "Earlier button steps back",
+  "pass": true
+ },
+ {
+  "name": "History navigation does not change G, R or DR",
+  "pass": true
+ },
+ {
+  "name": "no page errors during the run",
+  "pass": true,
+  "errs": []
+ }
+]

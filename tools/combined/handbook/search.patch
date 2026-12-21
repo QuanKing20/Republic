@@ -1,0 +1,113 @@
+--- a/HOW_TO_PLAY.txt
++++ b/HOW_TO_PLAY.txt
+@@ -1,3 +1,8 @@
+ Republic: Political Sandbox
+ 
+-Double-click index.html to play. It works offline in any modern browser. Your career saves in the browser on this computer.
++Extract the entire ZIP. On Windows, install Node.js 22 or newer and double-click START-REPUBLIC.cmd.
++Keep the launcher open while playing. The game runs offline at http://127.0.0.1:47725/.
++Use the same browser profile each time. Back up careers with Save & Load > Export file.
++For a career on port 47724, export it from the old build, import it here and save to an empty slot.
++
++Press H during a career to open the handbook. Type a topic and press Enter for the first result.
+--- a/src/help.js
++++ b/src/help.js
+@@ -10,7 +10,7 @@
+ <p>There is no score and no required path. Your goals are whatever you decide: pass a law you believe in, win a seat, hold a coalition together, or simply survive a bad year.</p>
+ <details open><summary>How time works</summary><p>The game runs in <b>quarters</b> (three months). Press <b>Advance a quarter</b> at the bottom of the screen to move time forward. Elections, hearings, scandals, budgets and the economy all happen on the calendar. <b>Advance a year</b> moves four quarters and stops early if something needs you.</p></details>
+ <details><summary>What limits you</summary><p>There is no political capital or currency of favors. You are limited by your <b>schedule</b> (what you can do each quarter), your <b>office budget</b>, your <b>staff</b>, the <b>trust</b> others have in you and the institutions around you. Read <i>Time and resources</i> next.</p></details>
+-<details><summary>Offline and saving</summary><p>Everything runs in your browser from the folder you unzipped. No internet, account or payment is needed. Your game saves to this browser every quarter (slot A); use <b>Save &amp; Load</b> to keep several saves or to export a file.</p></details>`)},
++<details><summary>Offline and saving</summary><p>Start the game with <b>START-REPUBLIC.cmd</b> on Windows. Keep the launcher running while you play. No internet, account or payment is needed. Your game saves to this browser every quarter (slot A); use <b>Save &amp; Load</b> to keep several saves or to export a file.</p></details>`)},
+ {id:"time",c:"res",t:"How time passes",k:"time quarter year advance calendar date turn pause stops early inbox deadline",h:GU(`
+ <p>Republic is turn-based. One turn is a <b>quarter</b>: three months. Nothing happens while you read, think or draft; time moves only when you advance it.</p>
+ <details><summary>Advancing time</summary><p><b>Advance a quarter</b> (the <span class="kbd">N</span> key) moves one quarter. <b>Advance a year</b> (<span class="kbd">Y</span>) moves up to four quarters but stops early when something needs you: a decision with a deadline, an election night you have not seen, or a crisis.</p></details>
+@@ -22,7 +22,7 @@
+ <details><summary>I cannot file a bill</summary><p>Check in order: you hold a seat that can introduce bills; the analysis is current (editing after analysis makes it out of date); rejected provisions have been corrected or accepted; your staff can still prepare a bill this quarter.</p></details>
+ <details><summary>I cannot run for an office</summary><p>The Elections screen lists what is missing: age, residence, term limits or petition signatures. Only the law locks an office; your record affects how likely you are to win, not whether you may run.</p></details>
+ <details><summary>Time will not advance</summary><p>An election night you have not viewed, or a decision with a deadline, can stop advancing. Open the item in the inbox or press <b>Skip</b> on election night.</p></details>
+-<details><summary>The game will not load or looks wrong</summary><p>Open <b>index.html</b> from the unzipped folder, not from inside the zip file. Use a current version of Chrome, Edge, Firefox or Safari. If a save will not load, the old game stays as it was; try another slot. Zoom or text size can be changed under <b>Settings</b>.</p></details>
++<details><summary>The game will not load or looks wrong</summary><p>Extract the entire ZIP. On Windows, run <b>START-REPUBLIC.cmd</b> with Node.js 22 or newer installed. Keep the launcher open. Use a current version of Chrome, Edge, Firefox or Safari. If a save will not load, the old game stays as it was; try another slot. Zoom or text size can be changed under <b>Settings</b>.</p></details>
+ <details><summary>The text looks cut off</summary><p>Use <b>Settings</b> to reduce the text size, or widen the window. Hover or press Tab on a chip or bar to read its full explanation.</p></details>`)},
+ {id:"first",c:"start",t:"Your first quarter",k:"tutorial walkthrough begin first day checklist",h:GU(`
+ <p>You do not have to follow a path, but this is a reliable first quarter for a sitting legislator.</p>
+@@ -255,8 +255,8 @@
+ <ul><li><b>Do few things well.</b> Your schedule is small. A relationship you invest in pays back for years.</li><li><b>Read the “why”.</b> Every vote forecast, poll and rating explains itself.</li><li><b>Keep promises you can keep.</b> Say “I will consider it” instead of “yes.”</li><li><b>Amend, do not just press.</b> A member’s objection is usually a fixable detail.</li><li><b>Mind the calendar.</b> Filing windows and budgets are fixed; plan quarters ahead.</li><li><b>Failure is part of play.</b> A lost election is a story, not the end; out of office you rebuild.</li></ul>`)},
+ {id:"faq",c:"ref",t:"Questions and troubleshooting",k:"faq troubleshooting save load export import error blank offline browser reset lost",h:GU(`
+ <details open><summary>How do I save?</summary><p>The game autosaves every quarter to slot A in this browser. Open <b>Save &amp; Load</b> to save to other slots or <b>Export file</b> to keep a copy you can move to another computer. <b>Import file</b> loads it back.</p></details>
+-<details><summary>My save disappeared</summary><p>Saves live in the browser’s storage for this folder. Clearing site data, using a private window or opening the game from a different folder uses different storage. Export a file regularly.</p></details>
+-<details><summary>Can I play offline?</summary><p>Yes. Unzip the folder and open <b>index.html</b>. No internet is used.</p></details>
++<details><summary>My save disappeared</summary><p>Use the same browser profile and launcher address as before. This build runs at <b>http://127.0.0.1:47725/</b>. For a career on the older port 47724, export it from that build and import the file here under <b>Save &amp; Load</b>. Save it to an empty slot. Clearing browser data can erase local saves. Keep an exported backup.</p></details>
++<details><summary>Can I play offline?</summary><p>Yes. Once Node.js 22 or newer is installed, extract the ZIP and run <b>START-REPUBLIC.cmd</b> on Windows. The game runs locally.</p></details>
+ <details><summary>The text is too small or too large</summary><p>Open Settings (press <span class="kbd">,</span>) and adjust interface scale and text size.</p></details>
+ <details><summary>A button is greyed out</summary><p>Hover or focus it: greyed controls give the reason, such as a full schedule or a filing window that has closed.</p></details>`)},
+ {id:"gloss",c:"ref",t:"Glossary",k:"glossary terms definitions quorum caucus whip filibuster cloture ledger",h:GU(`
+@@ -267,23 +267,59 @@
+ <tr><td><b>Viability</b></td><td>How credible a candidacy is, from standing, money, organization and record.</td></tr></table>`)}
+ ];
+ let GCUR="welcome",GQ="";
+-const gTxt=t=>(t.t+" "+t.k+" "+t.h.replace(/<[^>]+>/g," ")).toLowerCase().replace(/&amp;/g,"&");
+-const gHit=(t,q)=>{const w=q.toLowerCase().split(/\s+/).filter(Boolean),x=gTxt(t);return w.every(a=>x.includes(a))};
++// Index only on first search, after the encyclopedia has extended the glossary.
++const gIndex=new WeakMap();
++const gNorm=s=>s.toLowerCase().replace(/&amp;/g,"&").replace(/[’‘]/g,"'").replace(/[-–—\s]+/g," ").trim();
++const gPlain=s=>gNorm(s.replace(/<[^>]+>/g," "));
++function gFields(t){
++ let f=gIndex.get(t);
++ if(!f||f.source!==t.h){
++  const title=gNorm(t.t),keys=gNorm(t.k),heads=Array.from(t.h.matchAll(/<summary>(.*?)<\/summary>/gs),m=>gPlain(m[1]));
++  f={source:t.h,title,keys,heads,all:title+" "+keys+" "+gPlain(t.h)};
++  gIndex.set(t,f)
++ }
++ return f
++}
++const gTxt=t=>gFields(t).all;
++const gHit=(t,q)=>gNorm(q).split(" ").every(w=>gTxt(t).includes(w));
++function gScore(t,q){
++ const {title,keys,heads,all}=gFields(t);
++ q=gNorm(q);
++ const words=q.split(" ");
++ // Favor whole words and simple plurals ("vote" should find votes before voters).
++ const whole=s=>(" "+s.replace(/[^a-z0-9']+/g," ")+" ").includes(" "+q+" ");
++ const plural=(" "+title.replace(/[^a-z0-9']+/g," ")+" ").includes(" "+q+"s ");
++ return (whole(title)||plural?40:0)+(heads.some(whole)?12:0)+(title===q?100:0)+(title.includes(q)?24:0)+(heads.some(h=>h.includes(q))?14:0)
++  +(keys.includes(q)?8:0)+(all.includes(q)?4:0)
++  +words.reduce((n,w)=>n+(title.includes(w)?4:0)+(keys.includes(w)?3:0)+(heads.some(h=>h.includes(w))?2:0),0)
++}
++function gResults(q){
++ return GT.filter(t=>gHit(t,q)).map(t=>({t,score:gScore(t,q)})).sort((a,b)=>b.score-a.score).map(r=>r.t)
++}
++function gResultsH(q){
++ const hits=gResults(q);
++ if(!hits.length)return `<p role="status" class="m" style="padding:8px 4px;overflow-wrap:anywhere">No topic matches “${esc(q)}”. Try a shorter word such as “vote”, “trust” or “budget”.</p>`;
++ return `<p role="status" class="m" style="margin:4px 8px 10px">${hits.length} ${hits.length===1?"topic":"topics"} · Enter opens the first</p>`+
++ hits.map(t=>`<button class="gi${t.id==GCUR?" on":""}" data-id="${t.id}" onclick="gGo('${t.id}')" style="overflow-wrap:anywhere"><small style="display:block;color:var(--br)">${GCAT.find(c=>c[0]===t.c)[1]}</small>${t.t}</button>`).join("")
++}
+ // Everything starts closed: categories in the index and sections in an article. Sections open by themselves only when the player deliberately
+ // asks for them: contextual help for the current screen opens that topic's sections; choosing a search result opens the sections that match.
+ let GOPEN={};
+ const gCatOf=id=>(GT.find(x=>x.id==id)||{}).c;
+-function gListH(){const q=GQ.trim();let n=0;const cur=gCatOf(GCUR),out=GCAT.map(c=>{const ts=GT.filter(t=>t.c==c[0]&&(!q||gHit(t,q)));n+=ts.length;
+- return ts.length?`<details class="gcd" data-c="${c[0]}" ontoggle="gTog(this)" ${q||GOPEN[c[0]]?"open":""}><summary class="gc">${c[1]} <small>${ts.length}</small></summary>${ts.map(t=>`<button class="gi${t.id==GCUR?" on":""}" data-id="${t.id}" onclick="gGo('${t.id}')">${t.t}</button>`).join("")}</details>`:""}).join("");
+- return n?out:`<p class="m" style="padding:8px 4px">No topic matches “${esc(q)}”. Try a shorter word such as “vote”, “trust” or “budget”.</p>`}
++function gListH(){if(gNorm(GQ))return gResultsH(GQ);return GCAT.map(c=>{const ts=GT.filter(t=>t.c==c[0]);
++ return ts.length?`<details class="gcd" data-c="${c[0]}" ontoggle="gTog(this)" ${GOPEN[c[0]]?"open":""}><summary class="gc">${c[1]} <small>${ts.length}</small></summary>${ts.map(t=>`<button class="gi${t.id==GCUR?" on":""}" data-id="${t.id}" onclick="gGo('${t.id}')">${t.t}</button>`).join("")}</details>`:""}).join("");
++}
+ function gTog(e){if(!GQ.trim())GOPEN[e.dataset.c]=e.open}
+-function gBodyH(id,mode){const t=GT.find(x=>x.id==id)||GT[0],c=GCAT.find(x=>x[0]==t.c)[1],i=GT.indexOf(t),pv=GT[i-1],nx=GT[i+1],w=GQ.trim().toLowerCase().split(/\s+/).filter(Boolean);
+- const body=t.h.replace(/<details( open)?>([\s\S]*?)<\/details>/g,(m,o,inner)=>{const open=mode=="ctx"||(mode=="search"&&(!w.length||w.some(a=>inner.replace(/<[^>]+>/g," ").toLowerCase().includes(a))));return`<details${open?" open":""}>${inner}</details>`});
++function gBodyH(id,mode){const t=GT.find(x=>x.id==id)||GT[0],c=GCAT.find(x=>x[0]==t.c)[1],i=GT.indexOf(t),pv=GT[i-1],nx=GT[i+1],w=gNorm(GQ).split(/\s+/).filter(Boolean);
++ const body=t.h.replace(/<details( open)?>([\s\S]*?)<\/details>/g,(m,o,inner)=>{const open=mode=="ctx"||(mode=="search"&&(!w.length||w.some(a=>gPlain(inner).includes(a))));return`<details${open?" open":""}>${inner}</details>`});
+  return`<div class="gk">${c}</div><h2>${t.t}</h2><div class="gbd">${body}</div><div class="gn">${pv?`<button class="s" onclick="gGo('${pv.id}')">← ${pv.t}</button>`:"<span></span>"}${nx?`<button class="s" onclick="gGo('${nx.id}')">${nx.t} →</button>`:""}</div>`}
+ function gGo(id,mode){GCUR=id;if(mode===undefined)mode=GQ.trim()?"search":0;GMODE=mode;if(mode)GOPEN[gCatOf(id)]=true;const b=$("gb");if(b){b.innerHTML=gBodyH(id,mode);b.scrollTop=0}const l=$("gl");if(l){const d=l.querySelector&&l.querySelector('.gcd[data-c="'+gCatOf(id)+'"]');if(d)d.open=true;l.querySelectorAll?l.querySelectorAll(".gi").forEach(e=>e.classList.toggle("on",e.dataset.id==id)):0}}
+-function gSearch(v){GQ=v;const l=$("gl");if(l)l.innerHTML=gListH()}
+-const gScore=(t,q)=>{q=q.toLowerCase();return(t.t.toLowerCase().includes(q)?4:0)+(t.k.includes(q)?2:0)+(gTxt(t).includes(q)?1:0)};
+-function gEnter(e){if(e.key!="Enter")return;const q=GQ.trim(),h=GT.filter(x=>!q||gHit(x,q)).sort((a,b)=>gScore(b,q)-gScore(a,q));if(h[0])gGo(h[0].id,"search")}
++function gSearch(v){GQ=v;const l=$("gl");if(l){l.innerHTML=gListH();l.scrollTop=0}}
++function gEnter(e){
++ if(e.key!="Enter"||e.isComposing||!gNorm(GQ))return;
++ const first=gResults(GQ)[0];
++ if(first){gGo(first.id,"search");const l=$("gl");if(l)l.scrollTop=0}
++}
+ function helpH(){return`<h2 class="gh">Republic Handbook</h2><div class="gw"><nav class="gl" aria-label="Guide topics"><input id="gq" type="search" placeholder="Search the handbook" aria-label="Search the handbook" value="${esc(GQ)}" oninput="gSearch(this.value)" onkeydown="gEnter(event)" autocomplete="off"><div id="gl">${gListH()}</div></nav><article id="gb" class="gb">${gBodyH(GCUR,GMODE)}</article></div>`}
+ let GMODE=0;
+ // openGuide() is contextual help for the current screen (its sections open); openGuide("welcome",0) is the plain handbook index (everything closed)

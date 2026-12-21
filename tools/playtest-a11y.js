@@ -6,10 +6,20 @@ const { chromium } = require("playwright"), path = require("path");
   p.on("pageerror", e => errs.push(e.message));
   const ok = (c, m) => { if (!c) bad.push(m); console.log(c ? "ok  " : "FAIL", m); };
   await p.goto("file://" + path.resolve(__dirname, "../index.html")); await p.waitForTimeout(400);
-  await p.click("text=New career"); await p.fill("#ng-nm", "Dana Whitfield"); await p.click("#wnext"); await p.click("#wnext");
-  await p.click('[data-g="pa"][data-v="D"]'); await p.click("#wnext"); await p.click('[data-g="bg"][data-v="teacher"]').catch(() => {}); await p.click("#wnext");
-  await p.click('.usmap path[data-id="PA"]'); await p.click("#wnext"); await p.click("#wnext"); await p.waitForTimeout(500);
-  const st = () => p.evaluate(() => { const a = document.querySelector("aside.drawer"); return a ? { role: a.getAttribute("role"), modal: a.getAttribute("aria-modal"), inside: a.contains(document.activeElement) } : null; });
+  await p.click("text=New career"); await p.waitForTimeout(250);
+  // The opening now begins with the painted portrait gallery; walk whatever step it shows, as a player does.
+  for (let i = 0; i < 12; i++) {
+    if (await p.locator('[data-screen="Office"]').count()) break;
+    if (await p.locator('.pf-gallery .pfo').count() && !(await p.locator('.pf-gallery .pfo.on').count())) await p.locator('.pf-gallery .pfo').first().click().catch(() => {});
+    if (await p.locator("#ng-nm").count()) await p.fill("#ng-nm", "Dana Whitfield");
+    if (await p.locator("#ng-st").count()) { await p.selectOption("#ng-st", "OH").catch(() => {}); await p.click('[data-g="se"][data-v="comp"]').catch(() => {}); }
+    if (await p.locator('[data-g="bg"]').count()) await p.locator('[data-g="bg"]').first().click().catch(() => {});
+    const next = p.locator("#wnext"); if (!(await next.count())) break;
+    if (await next.isDisabled().catch(() => false)) { if (await p.locator("#ng-nm").count()) await p.fill("#ng-nm", "Dana Whitfield"); }
+    await next.click({ timeout: 1500 }).catch(() => {}); await p.waitForTimeout(280);
+  }
+  await p.waitForTimeout(300); await p.click("text=Got it").catch(() => {});
+  const st = () => p.evaluate(() => { const a = document.querySelector("div.drawer"); return a ? { role: a.getAttribute("role"), modal: a.getAttribute("aria-modal"), inside: a.contains(document.activeElement) } : null; });
   // opened with the mouse from the rail: focus must return to that button
   await p.click('button.nv[aria-label="Save and load"]'); await p.waitForTimeout(250);
   let s = await st(); ok(s && s.role === "dialog" && s.modal === "true", "save and load is a modal dialog"); ok(s && s.inside, "focus moved into the dialog");

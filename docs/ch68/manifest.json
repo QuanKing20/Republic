@@ -1,0 +1,334 @@
+{
+  "schema": "republic-ch68-combined-successor/1",
+  "name": "Republic Combined Successor Candidate CH68 (internal)",
+  "label": "INTERNAL COMPARISON — NOT AN APPROVED RELEASE",
+  "branch": "freebuff/ch68-combined-successor-1218",
+  "base": {
+    "commit": "45343068927caf75cd3f88b5952b7fbe9fad7aa0",
+    "pr": 353,
+    "role": "CH65 consolidated desktop comparison"
+  },
+  "pinned": {
+    "ch65": {
+      "commit": "45343068927caf75cd3f88b5952b7fbe9fad7aa0",
+      "pr": 353
+    },
+    "ch67": {
+      "commit": "54a32f6c80e8f57573a4ba5810e571878ca22ff5",
+      "pr": 354,
+      "branch": "claude/chamber-stories-lawbook-1218",
+      "role": "Stories A/B and Laws A/B workspaces; provisional preference Laws A / Stories B; all variants retained; standalone output isolated to dist/ChamberV846"
+    },
+    "ch66": {
+      "commit": "a0131f98988112475cf1d1e230192e51ea3d0f32",
+      "pr": 355,
+      "branch": "freebuff/chamber-election-lifecycle-1218",
+      "role": "Election lifecycle and campaign honesty mechanics (intentional production mechanics delta)"
+    },
+    "ch63": {
+      "commit": "1a05550fe7d56157602e775a67295b3f81260a7a",
+      "pr": 350
+    },
+    "ch61R1": {
+      "commit": "bcaaafd0f857ba99747239e6de187e2673faaf83",
+      "pr": 349
+    }
+  },
+  "ch66MechanicsDelta": {
+    "note": "Intentional mechanics/text corrections from CH66 live in production src/ and are rebuilt into Game/src; they are not a visual-only layer. Default/off parity with CH65 is therefore checked for structure/state purity, not byte-identical text in corrected campaign states.",
+    "files": {
+      "src/calendar.js": {
+        "sha256": "34ef3de1dbf21202119aa8b73e9f15cbbb43dbeea706f5ebb3fa15c4939a5d7a",
+        "sourcePin": "a0131f98988112475cf1d1e230192e51ea3d0f32"
+      },
+      "src/candidacy.js": {
+        "sha256": "55fcd283532f19fde9cf24693dd45c79b6c3aa60d422582389abd47918b5f60d",
+        "sourcePin": "a0131f98988112475cf1d1e230192e51ea3d0f32"
+      },
+      "src/econui.js": {
+        "sha256": "24e1e95f2908714d8e3e01664707b5b82ad85ce962f93369f53740705537c3fb",
+        "sourcePin": "a0131f98988112475cf1d1e230192e51ea3d0f32"
+      },
+      "src/grassroots.js": {
+        "sha256": "4d5d65292f06d4a1115436191c92981c3cd07ec6e42c177c4b654c5d4bac3586",
+        "sourcePin": "a0131f98988112475cf1d1e230192e51ea3d0f32"
+      },
+      "src/help.js": {
+        "sha256": "6014e97f2d9b0804c06dc283d28dbab49ea37af5d2096e376bb7da9f922ca014",
+        "sourcePin": "a0131f98988112475cf1d1e230192e51ea3d0f32"
+      },
+      "src/hq.js": {
+        "sha256": "9b3fbf87004dc33dff89a5651da6b4171fbb5e4960211eb2691e377c3095e96f",
+        "sourcePin": "a0131f98988112475cf1d1e230192e51ea3d0f32"
+      },
+      "src/sim.js": {
+        "sha256": "c198aec53f2b5b556a752fcc8447ba052ade3ab705868af92650c057229d9361",
+        "sourcePin": "a0131f98988112475cf1d1e230192e51ea3d0f32"
+      }
+    }
+  },
+  "ch67Layer": {
+    "inherited": {
+      "schema": "republic-ch67-overlay/1",
+      "pin": "54a32f6c80e8f57573a4ba5810e571878ca22ff5",
+      "pr": 354,
+      "branch": "claude/chamber-stories-lawbook-1218",
+      "base": "1a05550fe7d56157602e775a67295b3f81260a7a",
+      "isolatedOutput": "dist/ChamberV846 (standalone CH67 build; CH68 uses dist/ChamberV847)",
+      "overlay": {
+        "src/chamber-ch67.css": {
+          "sha256": "7e6953cbfe8de5e0bcb99c5f81143acf986b6673f790358326b82a6e75d632e9",
+          "bytes": 14180
+        },
+        "src/chamber-ch67.js": {
+          "sha256": "1a520e327bc158d9c81deb489ce96117516b66aef5aef0cc275e71e400bd8fe1",
+          "bytes": 26802
+        }
+      },
+      "switches": "?ch67s=A|B|off (Stories, Alt+Shift+J), ?ch67l=A|B|off (Laws, Alt+Shift+M)",
+      "default": "off",
+      "provisionalPreference": "Laws A / Stories B preferred provisionally by the reviewer; all variants retained and default stays off"
+    },
+    "loadOrder": "after CH63 CSS/JS, before CH61-R1 and CH65-R1",
+    "standaloneIsolation": "dist/ChamberV846"
+  },
+  "ch68Corrections": [
+    {
+      "id": "ch19-next-ballot-year-after-loss",
+      "issue": "CH19 A/B/C said 'next on the ballot in 2028' after a 2028 primary loss",
+      "fix": "Package copy of src/elections.js uses nextBallotYr(k) for the next cycle after a lost campaign (2030 after 2028)"
+    },
+    {
+      "id": "ch19-primary-ballot-poll-labels",
+      "issue": "CH19 A/B/C showed 'On the ballot' and an unqualified 'Ahead/Behind' poll badge during a primary",
+      "fix": "Primary ballot status reads 'On the primary ballot' with primary date; poll badge reads 'Polling if nominated'; C metric reads 'Polling if nominated'; presidential poll label is conditional"
+    },
+    {
+      "id": "ch56-primary-ballot-label",
+      "issue": "CH56 A/B/C kept the old 'On the ballot: ... You filed for the 2028 election' wording in a primary",
+      "fix": "Package copy of src/raceview.js wraps cdView in a primary and labels the card 'On the primary ballot' / 'filed for the primary'"
+    }
+  ],
+  "defaultOff": {
+    "rule": "With no query or setting, all CH65/CH67 overlays are off; CH68 does not select a winner.",
+    "switches": {
+      "ch58": "?ch58=on|off or Alt+Shift+F",
+      "ch57": "?ch57=A|B|C (or ?ch53=A|B|C) or Alt+Shift+P",
+      "ch57cat": "?ch57cat=1 opts a NEW career into catalog v2; legacy saves stay v1",
+      "elections": "Settings > Elections screen, ?elx=0|1|2|3, or in-page switch",
+      "office": "Settings > Office screen, ?ofx=0|1|2|3, or in-page switch",
+      "ch59": "?ch59=on|off (Alt+Shift+G); variants ?ch59v=A|B (Alt+Shift+H)",
+      "ch52": "?ch52=on|off (Alt+Shift+L)",
+      "ch63": "?ch63=on|off turns both CH52 and CH59 on (Alt+Shift+K); fails closed if either layer is missing",
+      "ch67Stories": "?ch67s=A|B|off or Alt+Shift+J",
+      "ch67Laws": "?ch67l=A|B|off or Alt+Shift+M"
+    }
+  },
+  "modes": [
+    {
+      "id": "default",
+      "label": "Default · all overlays off",
+      "query": "Game/index.html",
+      "note": "Exact V8.4.2 default presentation; no automatic winner."
+    },
+    {
+      "id": "ch58",
+      "label": "CH58 finish",
+      "query": "Game/index.html?ch58=on",
+      "note": "Cross-screen finish overlay."
+    },
+    {
+      "id": "people-a",
+      "label": "People A · Directory cards",
+      "query": "Game/index.html?ch57=A",
+      "note": "CH57 People A with CH61-R1 header/compact fixes."
+    },
+    {
+      "id": "people-b",
+      "label": "People B · Split directory",
+      "query": "Game/index.html?ch57=B",
+      "note": "CH57 People B with content-aware hero."
+    },
+    {
+      "id": "people-c",
+      "label": "People C · Compact table",
+      "query": "Game/index.html?ch57=C",
+      "note": "CH57 People C with content-aware hero."
+    },
+    {
+      "id": "people-a-cat2",
+      "label": "People A + catalog v2",
+      "query": "Game/index.html?ch57=A&ch57cat=1",
+      "note": "New career only: 112 identities (12 appended CH57 identities)."
+    },
+    {
+      "id": "elections-a",
+      "label": "Elections A · Race board",
+      "query": "Game/index.html?elx=1",
+      "note": "CH56 Elections A."
+    },
+    {
+      "id": "elections-b",
+      "label": "Elections B · Ballot sheet",
+      "query": "Game/index.html?elx=2",
+      "note": "CH56 Elections B with CH61-R1 contrast fix."
+    },
+    {
+      "id": "elections-c",
+      "label": "Elections C · Terrain desk",
+      "query": "Game/index.html?elx=3",
+      "note": "CH56 Elections C."
+    },
+    {
+      "id": "office-a",
+      "label": "Office A · Triage desk",
+      "query": "Game/index.html?ofx=1",
+      "note": "CH56 Office A with CH61-R1 queue contrast fix."
+    },
+    {
+      "id": "office-b",
+      "label": "Office B · Day sheet",
+      "query": "Game/index.html?ofx=2",
+      "note": "CH56 Office B with CH61-R1 power-card contrast fix."
+    },
+    {
+      "id": "office-c",
+      "label": "Office C · Authority board",
+      "query": "Game/index.html?ofx=3",
+      "note": "CH56 Office C with CH61-R1 contrast fix."
+    },
+    {
+      "id": "ch59-a",
+      "label": "CH59 A · Analytic layouts",
+      "query": "Game/index.html?ch59=on&ch59v=A",
+      "note": "Economy/Energy/History/Justice layouts."
+    },
+    {
+      "id": "ch59-b",
+      "label": "CH59 B · Analytic layouts",
+      "query": "Game/index.html?ch59=on&ch59v=B",
+      "note": "Alternate compact analytic layouts."
+    },
+    {
+      "id": "ch52",
+      "label": "CH52 · Institutional overlay",
+      "query": "Game/index.html?ch52=on",
+      "note": "Laws status index/filter, Courts docket first, Justice levers."
+    },
+    {
+      "id": "ch63-both",
+      "label": "CH63 · CH52 + CH59 together",
+      "query": "Game/index.html?ch63=on",
+      "note": "Both switches on, with CH63 resolved precedence."
+    },
+    {
+      "id": "stories-a",
+      "label": "Stories A · Case workbench",
+      "query": "Game/index.html?ch67s=A",
+      "note": "CH67 Stories workbench: file list left, selected decision and record right."
+    },
+    {
+      "id": "stories-b",
+      "label": "Stories B · Agenda",
+      "query": "Game/index.html?ch67s=B",
+      "note": "CH67 Stories agenda: live decisions on cards with world chronology alongside."
+    },
+    {
+      "id": "laws-a",
+      "label": "Laws A · Register",
+      "query": "Game/index.html?ch67l=A",
+      "note": "CH67 Lawbook register: status chips, dense table, provisions and history pane."
+    },
+    {
+      "id": "laws-b",
+      "label": "Laws B · Statute book",
+      "query": "Game/index.html?ch67l=B",
+      "note": "CH67 Lawbook statute book: status rail, chapters by year, expandable laws."
+    },
+    {
+      "id": "provisional-combined",
+      "label": "Provisional · Laws A + Stories B",
+      "query": "Game/index.html?ch67l=A&ch67s=B",
+      "note": "Reviewer's provisional preference; not selected automatically and not a release choice."
+    }
+  ],
+  "launcher": {
+    "file": "LAUNCH.html",
+    "sha256": "6b18c7b0b5fe9dea8d0d4819922ab4db34202960642b1259acfda3fad70a02dd",
+    "modes": 21
+  },
+  "files": {
+    "index.html": "04cbc1a8b4779a0eef89eb33954eb9142952651a297caeb52fc2d727497b17ba",
+    "LAUNCH.html": "6b18c7b0b5fe9dea8d0d4819922ab4db34202960642b1259acfda3fad70a02dd",
+    "src/chamber-ch67.css": {
+      "sha256": "7e6953cbfe8de5e0bcb99c5f81143acf986b6673f790358326b82a6e75d632e9",
+      "bytes": 14180
+    },
+    "src/chamber-ch67.js": {
+      "sha256": "1a520e327bc158d9c81deb489ce96117516b66aef5aef0cc275e71e400bd8fe1",
+      "bytes": 26802
+    },
+    "src/elections.js": "2f633a1012f5f81200966c23da2cda876af0ab8047235ce049755872e4527601",
+    "src/raceview.js": "aeb5e802af85a15fde79efd6d062378d1b3ee3373aa3c94e28efea276e3b82c3",
+    "CH67-INHERITED.json": "8fa317936fd222bb6e2e88c222271128229a3bc0802198e68cf36b5e6ef77a7a"
+  },
+  "compatibility": [
+    {
+      "rule": "CH65 16 modes preserved in manifest",
+      "result": "compatible"
+    },
+    {
+      "rule": "Default mode is all overlays off",
+      "result": "compatible"
+    },
+    {
+      "rule": "CH67 overlay present",
+      "result": "compatible"
+    },
+    {
+      "rule": "CH67 loads after CH63",
+      "result": "compatible"
+    },
+    {
+      "rule": "CH67 loads before CH61-R1 and CH65-R1",
+      "result": "compatible"
+    },
+    {
+      "rule": "CH65-R1 stays last comparison layer",
+      "result": "compatible"
+    },
+    {
+      "rule": "CH66 elect() mechanics present in candidate",
+      "result": "compatible"
+    },
+    {
+      "rule": "CH66 nextBallotYr present in candidate",
+      "result": "compatible"
+    },
+    {
+      "rule": "CH66 hq overrides present in candidate",
+      "result": "compatible"
+    },
+    {
+      "rule": "CH19 stale next year fixed in package",
+      "result": "compatible"
+    },
+    {
+      "rule": "CH19 primary poll badge removed",
+      "result": "compatible"
+    },
+    {
+      "rule": "CH56 primary ballot wording fixed in package",
+      "result": "compatible"
+    },
+    {
+      "rule": "CH67 standalone output isolated from CH65",
+      "result": "compatible"
+    },
+    {
+      "rule": "no nested ZIP in candidate",
+      "result": "compatible"
+    }
+  ],
+  "provenanceMethod": "Reuses the verified CH65 build (rebuilt from production sources so CH66 mechanics are present), adds the pinned CH67 overlay hashes verified against 54a32f6c8, applies recorded package-only single-match patches, and writes CH68-MANIFEST.json. Earlier package ZIPs, receipts and pins are untouched."
+}

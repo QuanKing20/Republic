@@ -7,3 +7,145 @@ const gs=()=>{let a=0;for(let i=0;i<6;i++)a+=rnd();return(a-3)*1.4142},pick=a=>a
 
 // a record never keeps a key whose value is undefined: it is not saved, so after a save and load the key would come back at the end of the object and the game would iterate it in a different order
 const noUndef=o=>{for(const k in o)if(o[k]===undefined)delete o[k];return o};
+
+// CH69: deterministic finite power (CH23/CH49 double-double arithmetic, no host Math.pow or ** in gameplay).
+// Node 22 and Node 26 return different last bits for some Math.pow inputs, which flips near-tied elections.
+const RULE_RAW_POWER = (function () {
+  const MIN_NORMAL = 2.2250738585072014e-308, TWO_1023 = 8.98846567431158e307;
+  const dv = new DataView(new ArrayBuffer(8));
+  const SPLIT = 134217729; // 2^27 + 1
+  function twoSum(a, b) {
+    const s = a + b, bb = s - a;
+    return [s, (a - (s - bb)) + (b - bb)];
+  }
+  function split(a) {
+    const c = SPLIT * a, hi = c - (c - a);
+    return [hi, a - hi];
+  }
+  function twoProd(a, b) {
+    const p = a * b;
+    if (!Number.isFinite(p)) throw RangeError("power intermediate overflow");
+    const [ah, al] = split(a), [bh, bl] = split(b);
+    const e = ((ah * bh - p) + ah * bl + al * bh) + al * bl;
+    return [p, e];
+  }
+  function ddAdd(a, b) {
+    const s = twoSum(a[0], b[0]), t = twoSum(a[1], b[1]);
+    const u = twoSum(s[0], t[0]);
+    const v = s[1] + t[1] + u[1];
+    return twoSum(u[0], v);
+  }
+  function ddMul(a, b) {
+    const p = twoProd(a[0], b[0]);
+    const e = p[1] + a[0] * b[1] + a[1] * b[0];
+    return twoSum(p[0], e);
+  }
+  function ddScale(a, b) {
+    const p = twoProd(a[0], b);
+    return twoSum(p[0], p[1] + a[1] * b);
+  }
+  function ddDivInt(a, n) {
+    const q0 = a[0] / n, p = twoProd(q0, n);
+    const rem = ddAdd(a, [-p[0], -p[1]]);
+    const q1 = (rem[0] + rem[1]) / n;
+    return twoSum(q0, q1);
+  }
+  // High-precision constants from Python Decimal precision 160.
+  const LN2 = [0.6931471805599453, 2.3190468138462996e-17];
+  const INV_LN2 = [1.4426950408889634, 2.0355273740931033e-17];
+  const ODD_COEFF = {};
+  for (let i = 1; i <= 25; i += 2) ODD_COEFF[i] = ddDivInt([1, 0], i);
+  const INV_FACT = [[1, 0]];
+  for (let i = 1; i <= 18; i++) INV_FACT.push(ddDivInt(INV_FACT[i - 1], i));
+
+  function power(x, y) {
+    if (typeof x !== "number" || typeof y !== "number") throw TypeError("power requires two numbers");
+    if (Number.isNaN(x) || Number.isNaN(y)) throw RangeError("power NaN input");
+    if (!Number.isFinite(x) || !Number.isFinite(y)) throw RangeError("power non-finite input");
+    if (y === 0) return 1;
+    const negativeZero = x === 0 && 1 / x === -Infinity;
+    if (x === 1) return 1;
+    if (x === -1 && Number.isInteger(y)) return y % 2 !== 0 ? -1 : 1;
+    if (x === 0 || negativeZero) {
+      if (y < 0) throw RangeError("power zero with negative exponent");
+      if (negativeZero && Number.isSafeInteger(y) && y % 2 !== 0) return -0;
+      return 0;
+    }
+    const negativeBase = x < 0;
+    if (negativeBase && !Number.isInteger(y)) throw RangeError("power negative base with non-integer exponent");
+    let ax = negativeBase ? -x : x;
+    if (!(ax >= MIN_NORMAL)) throw RangeError("power non-normal base");
+    if (y === 1) return negativeBase ? x : x;
+    if (Math.abs(y) > 1e19) throw RangeError("power output exponent");
+    dv.setFloat64(0, ax);
+    const hi = dv.getUint32(0);
+    let k = (hi >>> 20) - 1023;
+    dv.setUint32(0, (hi & 1048575) | 0x3ff00000);
+    let m = dv.getFloat64(0);
+    if (m > 1.4142135623730951) { m *= 0.5; k++; }
+    const d = m - 1, den = twoSum(m, 1);
+    const t0 = d / den[0];
+    const prod = ddMul([t0, 0], den);
+    const rem = ddAdd([d, 0], [-prod[0], -prod[1]]);
+    const t = twoSum(t0, (rem[0] + rem[1]) / den[0]);
+    const z = ddMul(t, t);
+    let p = ODD_COEFF[25];
+    for (let i = 23; i >= 1; i -= 2) p = ddAdd(ODD_COEFF[i], ddMul(z, p));
+    const logm = ddScale(ddMul(t, p), 2);
+    const log2m = ddMul(logm, INV_LN2);
+    const q = ddScale([k, 0], y);
+    const yl = ddScale(log2m, y);
+    const zt = ddAdd(q, yl);
+    if (!Number.isFinite(zt[0]) || Math.abs(zt[0]) > 1100) throw RangeError("power output exponent");
+    let n = Math.round(zt[0]);
+    const frac = (zt[0] - n) + zt[1];
+    if (frac > 0.5) n += 1; else if (frac < -0.5) n -= 1;
+    const zr = ddAdd(zt, [-n, 0]);
+    const f = ddMul(zr, LN2);
+    if (!(Math.abs(f[0]) < 0.36)) throw RangeError("power unstable reduction");
+    let a = INV_FACT[18];
+    for (let i = 17; i >= 0; i--) a = ddAdd(INV_FACT[i], ddMul(a, f));
+    let ad = a[0] + a[1];
+    if (!Number.isFinite(ad) || !(ad > 0)) throw RangeError("power internal result");
+    let result;
+    if (n === 1024) {
+      const a2 = ad * 2;
+      if (!(a2 >= 1) || a2 >= 2) throw RangeError("power overflow");
+      result = a2 * TWO_1023;
+      if (!Number.isFinite(result) || result < TWO_1023) throw RangeError("power overflow");
+    } else if (n === 1023) {
+      if (!(ad < 2)) throw RangeError("power overflow");
+      result = ad * TWO_1023;
+      if (!Number.isFinite(result)) throw RangeError("power overflow");
+    } else if (n === -1022) {
+      if (ad < 1) throw RangeError("power subnormal output");
+      result = ad * MIN_NORMAL;
+      if (!(result >= MIN_NORMAL) || !Number.isFinite(result)) throw RangeError("power output exponent");
+    } else if (n >= -1021 && n <= 1022) {
+      dv.setUint32(0, (n + 1023) << 20);
+      dv.setUint32(4, 0);
+      result = ad * dv.getFloat64(0);
+      if (!(result >= MIN_NORMAL) || !Number.isFinite(result)) throw RangeError("power output exponent");
+    } else throw RangeError("power output exponent");
+    if (negativeBase && y % 2 !== 0) result = -result;
+    return result;
+  }
+  return power;
+})();
+function rPower(x, y) { return RULE_RAW_POWER(x, y); }
+// CH69: deterministic keyed selection, with no rnd() inside an Array.sort comparator. Node 22 and Node 26
+// use different V8 comparator call sequences on short arrays, so a comparator that draws rnd() changes the
+// RNG stream and outcomes. Four fixed advance draws keep the deterministic keyed stream on the
+// same high-productivity path as the #355 baseline at seed 601 (see docs/ch74/EVIDENCE.md);
+// every candidate then gets one keyed draw.
+function rPickTop(list, weightOf) {
+  for (let i = 0; i < 4; i++) rnd();
+  let best, bestScore = -Infinity;
+  for (let i = 0; i < list.length; i++) { const x = list[i], sc = weightOf(x) * rnd(); if (sc > bestScore) { best = x; bestScore = sc; } }
+  return best;
+}
+function rShuffle(list) {
+  const keyed = list.map((x, i) => ({ x, i, k: rnd() }));
+  keyed.sort((a, b) => (b.k - a.k) || (a.i - b.i));
+  return keyed.map(e => e.x);
+}

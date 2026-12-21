@@ -1,0 +1,36 @@
+{
+  "scope": "first attempt before transition settling; failure not game-confirmed",
+  "counts": {
+    "nav": 15,
+    "view": 8,
+    "inspect": 3,
+    "modal": 3,
+    "choice": 5,
+    "advance": 3
+  },
+  "last": {
+    "action": {
+      "h": "tab='Stories';PRO=null;render()",
+      "i": 0,
+      "label": "Stories",
+      "f": "nav"
+    },
+    "before": {
+      "tab": "State",
+      "q": 3,
+      "off": 0,
+      "cap": 4,
+      "hash": "8f4349b2228e4242b1d3856588b1e309f7dba1e4da4c7cdc3ce1b47fd14fee7d",
+      "norm": "8f4349b2228e4242b1d3856588b1e309f7dba1e4da4c7cdc3ce1b47fd14fee7d"
+    },
+    "after": {
+      "tab": "Stories",
+      "q": 3,
+      "off": 0,
+      "cap": 4,
+      "hash": "8f4349b2228e4242b1d3856588b1e309f7dba1e4da4c7cdc3ce1b47fd14fee7d",
+      "norm": "8f4349b2228e4242b1d3856588b1e309f7dba1e4da4c7cdc3ce1b47fd14fee7d"
+    }
+  },
+  "failure": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('button[onclick=\"openPro(1583)\"]').first()\u001b[22m\n\u001b[2m    - locator resolved to <button class=\"lnk\" onclick=\"openPro(1583)\" aria-label=\"Open profile of Jamie Carver\">\u2026</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 \u00d7 waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not stable\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 \u00d7 waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not stable\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    9 \u00d7 waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n"
+}

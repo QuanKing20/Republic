@@ -1,0 +1,104 @@
+/* CH79: desktop-only, opt-in editorial visual system. Licensed fonts remain local. */
+@font-face{font-family:"Republic Sans";src:url("../assets/ch79-fonts/IBMPlexSans_400Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Republic Sans";src:url("../assets/ch79-fonts/IBMPlexSans_700Bold.ttf") format("truetype");font-style:normal;font-weight:600 900;font-display:swap}
+@font-face{font-family:"Republic Sans";src:url("../assets/ch79-fonts/IBMPlexSans_400Regular_Italic.ttf") format("truetype");font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:"Republic Serif";src:url("../assets/ch79-fonts/Lora_400Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Republic Serif";src:url("../assets/ch79-fonts/Lora_700Bold.ttf") format("truetype");font-style:normal;font-weight:600 900;font-display:swap}
+@font-face{font-family:"Republic Serif";src:url("../assets/ch79-fonts/Lora_400Regular_Italic.ttf") format("truetype");font-style:italic;font-weight:400;font-display:swap}
+@media(min-width:1000px){
+html[data-ch79="on"] body:has(.shell) .shell{
+ --ch-sans:"Republic Sans","Segoe UI",Arial,sans-serif!important;
+ --ch-serif:"Republic Serif",Georgia,serif!important;
+ --sans:"Republic Sans","Segoe UI",Arial,sans-serif!important;
+ --serif:"Republic Serif",Georgia,serif!important;
+ --ch57-sans:var(--sans)!important;--ch57-serif:var(--serif)!important;
+ font-family:var(--sans);
+ text-rendering:optimizeLegibility;
+}
+html[data-ch79="on"] .shell .rail .ng{
+ font-family:var(--sans)!important;font-style:normal!important;font-weight:700!important;
+ font-size:12px!important;letter-spacing:.04em!important;
+ color:#9eb8b2!important;
+}
+html[data-ch79="on"] .shell .rail .nv{font-family:var(--sans)!important;font-weight:400;letter-spacing:.005em!important}
+html[data-ch79="on"] .shell .rail .nv.on{font-weight:700!important}
+html[data-ch79="on"] .shell .brand h1{font-family:var(--serif)!important;font-size:17px!important;letter-spacing:.12em!important}
+html[data-ch79="on"] .shell .top .who h2{font-family:var(--serif)!important;font-weight:700;letter-spacing:0!important}
+html[data-ch79="on"] .shell .top .chip :is(b,strong),html[data-ch79="on"] .shell .cmd .when{
+ font-family:var(--sans)!important;font-variant-numeric:tabular-nums;font-weight:700!important;letter-spacing:0!important;
+}
+html[data-ch79="on"] .shell .view :is(.ch76-workspace,.ch76-trend,.ch76-bars,.ch76-head>span){font-family:var(--sans)!important}
+html[data-ch79="on"] .shell .view .ch76-head h3{font-family:var(--serif)!important;font-weight:700}
+html[data-ch79="on"] .shell .view :is(.ch76-trend,.ch76-bars) h4{font-family:var(--sans)!important}
+html[data-ch79="on"] .shell .view :is(header.scene .scene-heading h2,.economic-mast h2,.report-hero h2){
+ font-family:var(--serif)!important;text-transform:none!important;letter-spacing:0!important;
+ line-height:1.2!important;font-weight:700!important;
+}
+html[data-ch79="on"] .shell .view :is(.command-kicker,.cir-kicker,.ch,.dfl,.scene-heading small,.report-hero-heading small){
+ letter-spacing:.065em!important;font-family:var(--sans)!important;font-style:normal!important;
+}
+html[data-ch79="on"] .shell .view :is(.c>h3,.case h3,.ch76-workspace h4,.ch57-ws h4){
+ letter-spacing:.045em!important;
+}
+html[data-ch79="on"] .shell .view :is(.kp b,.k b,.ch76-reading strong,.ch76-bar b,.ch57-ws .ch57-count){
+ font-variant-numeric:tabular-nums;
+}
+html[data-ch79="on"] .shell .view .ch79-readable{
+ font-size:max(12px,calc(12px * var(--ts,1)))!important;
+ line-height:1.28!important;letter-spacing:normal!important;
+}
+/* Native CH59 state economy rows shipped with fixed inline min-widths; allow line breaks on compact desktops. */
+html[data-ch79="on"] .shell .view[data-screen="Economy"] .economic-breakdown{
+ display:flex!important;flex-wrap:wrap!important;gap:4px 10px!important;align-items:center!important;
+}
+html[data-ch79="on"] .shell .view[data-screen="Economy"] .economic-breakdown>span{
+ min-width:0!important;max-width:100%;overflow-wrap:anywhere;
+}
+html[data-ch79="on"] .shell .view[data-screen="Economy"] .economic-breakdown>span:first-child{flex:1 1 125px}
+html[data-ch79="on"] .shell .view[data-screen="Economy"] .economic-breakdown>span:nth-child(2){flex:1 1 72px!important}
+html[data-ch79="on"] .shell .view[data-screen="Economy"] .economic-breakdown>span:nth-child(n+3){flex:0 1 auto!important}
+html[data-ch79="on"] .shell .view :is(button,a,input,select,textarea,[tabindex]):focus-visible{
+ outline:2px solid #e4c385!important;outline-offset:2px!important;
+}
+/* People identity allocation and underlying directory modes are unmodified. */
+html[data-ch79="on"] .shell .view[data-screen="People"] .relationship-bar-note{line-height:1.4!important}
+html[data-ch79="on"] .shell .view[data-screen="People"] .ch57-ws :is(button,select,input){font-family:var(--sans)!important}
+}
+@media(min-width:1000px){
+html[data-ch79="on"] .shell .view .ch79-sans{font-family:var(--sans)!important}
+html[data-ch79="on"] .shell .view .ch79-serif{font-family:var(--serif)!important}
+html[data-ch79="on"][data-ch59="on"] .shell .view .economic-report[data-ch79-analytic="on"]{
+ columns:1!important;column-gap:0!important;
+}
+html[data-ch79="on"][data-ch59="on"] .shell .view .economic-report[data-ch79-analytic="on"]>.ch76-workspace{
+ column-span:all!important;break-inside:avoid;width:100%;min-width:0;
+}
+html[data-ch79="on"][data-ch59="on"] .shell .view .economic-report[data-ch79-analytic="on"] .ch59-etop{
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+}
+html[data-ch79="on"][data-ch59="on"] .shell .view .economic-report[data-ch79-analytic="on"] .ch59-etop>*{
+ grid-column:auto!important;grid-row:auto!important;min-width:0;
+}
+html[data-ch79="on"][data-ch59="on"] .shell .view .economic-report[data-ch79-analytic="on"] .ch59-etop>:only-child{grid-column:1/-1!important}
+html[data-ch79="on"][data-ch59="on"] .shell .view .economic-report[data-ch79-analytic="on"] .cols{
+ display:grid!important;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;
+}
+html[data-ch79="on"][data-ch59="on"] .shell .view .economic-report[data-ch79-analytic="on"] .cols>div{display:block!important;min-width:0}
+html[data-ch79="on"] .shell .view[data-screen="Executive"]>header.scene:has(~.xg.cir-exec),
+html[data-ch79="on"] .shell .view[data-screen="Executive"]:has(.xg.cir-exec)>header.scene{
+ height:84px!important;min-height:84px!important;margin-bottom:8px!important;
+}
+html[data-ch79="on"] .shell .view[data-screen="Executive"]:has(.xg.cir-exec)>header.scene .cap{
+ height:84px!important;min-height:84px!important;padding:10px 20px!important;
+}
+html[data-ch79="on"] .shell .view[data-screen="Executive"] .xg.cir-exec .xhero{min-height:92px!important;}
+html[data-ch79="on"] .shell .view[data-screen="Executive"] .xg.cir-exec .xhero:has(>.scene-paint.is-ready){min-height:92px!important;}
+}
+@media(min-width:1200px){
+html[data-ch79="on"] .shell .view[data-screen="Energy"] .economic-report[data-ch79-analytic="on"] > .kpis{
+ display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:5px!important;align-items:stretch;
+}
+html[data-ch79="on"] .shell .view[data-screen="Energy"] .economic-report[data-ch79-analytic="on"] > .kpis .kp{
+ min-width:0!important;overflow-wrap:anywhere;
+}
+}

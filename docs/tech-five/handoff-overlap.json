@@ -1,0 +1,15 @@
+{
+  "snapshot": "2026-12-19",
+  "advisoryOnly": true,
+  "overlaps": [
+    {
+      "id": "POWER-EXACT",
+      "status": "hold",
+      "overlaps": [
+        "src/util.js"
+      ],
+      "next": "Profile on owner hardware, avoid default adoption until whole-tick improvement stable."
+    }
+  ],
+  "liveCheckRequired": true
+}

@@ -1,0 +1,408 @@
+/* Republic desktop graphics sprint — People and Courts presentation only.
+   Opt-in integration. Existing roster container queries, input handlers,
+   portrait ownership, data, saves and simulation code remain authoritative. */
+
+/* PEOPLE: a readable working roster, with portraits large enough to recognize. */
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-ws {
+  --gp-paper: #f2ead7;
+  --gp-muted: #b5c0cb;
+  --gp-rule: #354451;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] > header.scene .scene-heading h2 {
+  font-size: calc(30px * var(--ts,1)) !important;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-bar {
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  background: #17232d;
+  border: 1px solid #354451;
+  border-top: 2px solid #a78e5b;
+  border-radius: 8px;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-bar :is(.people-tabs,.people-filters,.r80-extra) {
+  gap: 10px;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-bar :is(input,select,.people-tabs button) {
+  min-height: 36px;
+  font-size: calc(14px * var(--ts,1));
+  line-height: 1.35;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-ws .r80-seg button {
+  min-height: 32px;
+  padding: 4px 12px !important;
+  font-size: calc(13px * var(--ts,1));
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-grid {
+  gap: 14px;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] :is(.r80-main,.r80-rail,.r80-doss) {
+  background: #15212b;
+  border-color: #354451;
+  border-radius: 8px;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-head {
+  padding: 12px 12px 0;
+  gap: 8px;
+  background: #1d2b36;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-status {
+  margin: 0;
+  font-size: calc(13px * var(--ts,1));
+  line-height: 1.45;
+  color: #c2cbd2;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-ws :is(.r80-row,.r80-cols) {
+  grid-template-columns: 76px minmax(0,1.35fr) 32px minmax(0,1.1fr) minmax(0,1fr);
+  gap: 10px;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-cols {
+  padding: 8px 0 10px;
+  letter-spacing: .055em;
+  color: #b9c3cc;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-cols button {
+  min-height: 28px;
+  font-size: calc(11px * var(--ts,1)) !important;
+  line-height: 1.3;
+  letter-spacing: .055em;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-ws button.r80-row {
+  min-height: 112px;
+  padding: 10px 12px !important;
+  border-bottom-color: #2b3b47 !important;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-ws button.r80-row:hover {
+  background: #243642 !important;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-ws button.r80-row.on {
+  background: #2c362f !important;
+  border-left-color: #e1c07d !important;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-ws .r80-row .r80-face {
+  width: 72px;
+  height: 90px;
+  border: 1px solid #87764f;
+  border-radius: 4px;
+  box-shadow: 0 3px 10px #0005;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-ws .r80-row .r80-who b {
+  font-family: var(--sans, "IBM Plex Sans", sans-serif);
+  font-size: calc(18px * var(--ts,1)) !important;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--gp-paper);
+  letter-spacing: -.015em;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-ws .r80-row :is(.r80-who small,.r80-badge,.r80-dim,.r80-rel,.r80-fac) {
+  font-family: var(--sans, "IBM Plex Sans", sans-serif);
+  font-size: calc(13px * var(--ts,1)) !important;
+  line-height: 1.45;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+  text-overflow: clip;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-ws .r80-row .r80-who small {
+  margin-top: 5px;
+  color: var(--gp-muted);
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-ws .r80-row .r80-badge {
+  display: inline-block;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 4px 7px;
+  border-radius: 4px;
+  border-color: #83754e;
+  background: #c9ac6410;
+  color: #ead8ac;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-ws .r80-row .r80-role {
+  min-width: 0;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-ws .r80-rel.r80-norec {
+  color: #aebcc7;
+  font-style: normal;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-ws .r80-bench {
+  gap: 10px;
+  padding: 8px !important;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-ws .r80-bench .r80-face {
+  width: 52px;
+  height: 65px;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-ws .r80-bench b {
+  font-size: calc(15px * var(--ts,1));
+  line-height: 1.3;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-ws .r80-bench small {
+  font-size: calc(12px * var(--ts,1));
+  line-height: 1.35;
+  letter-spacing: .015em;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-doss {
+  border-top: 2px solid #b69b64;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-doss .profile-identity h2 {
+  font-size: calc(25px * var(--ts,1)) !important;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+  overflow-wrap: break-word;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-doss .profile-portrait img {
+  width: 104px;
+  height: 130px;
+  max-width: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 4px;
+}
+/* Preserve CH92's roster-shell panel stacking and named compact row areas.
+   These thresholds measure the actual panel after UI zoom, not screen pixels. */
+@container roster (min-width: 780px) {
+  html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-ws :is(.r80-row,.r80-cols) {
+    grid-template-columns: 76px minmax(0,1.4fr) minmax(0,.8fr) minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.2fr);
+  }
+}
+@container roster (max-width: 520px) {
+  html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-ws :is(.r80-row,.r80-cols) {
+    grid-template-columns: 76px minmax(0,1fr) 32px minmax(0,1fr);
+    column-gap: 8px;
+  }
+  html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-ws .r80-row .r80-who b {
+    font-size: calc(17px * var(--ts,1)) !important;
+  }
+}
+
+/* COURTS: nine legible portrait dossiers, rather than nine narrow text strips. */
+html[data-graphics-sprint="1"] main.view[data-screen="Courts"] {
+  container: graphics-courts / inline-size;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Courts"] .court-nav {
+  align-items: center;
+  gap: 16px;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Courts"] .court-nav .subnav button {
+  min-height: 38px;
+  font-size: calc(14px * var(--ts,1));
+  line-height: 1.35;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Courts"] .court-strip {
+  background: #182630;
+  border: 1px solid #3d4a52;
+  border-top: 2px solid #ac925e;
+  border-radius: 8px;
+  padding: 18px 20px;
+  margin-block: 14px 20px;
+  gap: 20px;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Courts"] .court-strip-copy p {
+  font-size: calc(14px * var(--ts,1));
+  line-height: 1.5;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Courts"] .cs-stat b {
+  font-size: calc(30px * var(--ts,1));
+  line-height: 1.15;
+  color: #ecd5a1;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Courts"] .cols > div > .c.judicial-bench {
+  container: graphics-bench / inline-size;
+  padding: 20px;
+  border: 1px solid #384752;
+  border-top: 3px solid #b99e69;
+  border-radius: 8px;
+  background: linear-gradient(135deg,#1c2a34,#14202a 65%);
+}
+/* The foundation's .c heading shorthand and CH94 input-family rule are
+   deliberately strong. This precise Court exception preserves their other
+   screens while making the institutional heading and profile links serif. */
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Courts"] .court-report .c.judicial-bench > h3 {
+  font-family: var(--serif, "Lora", Georgia, serif) !important;
+  font-size: calc(27px * var(--ts,1)) !important;
+  font-weight: 400 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -.02em !important;
+  text-transform: none !important;
+  color: #f1e5cc !important;
+  margin: 0 0 16px;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Courts"] .judicial-alignment {
+  margin: 0 0 20px;
+  padding: 0;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Courts"] .judicial-alignment-heading {
+  gap: 12px;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Courts"] .judicial-alignment-heading span {
+  font-size: calc(13px * var(--ts,1));
+  line-height: 1.45;
+  color: #b9c3cd;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Courts"] .judicial-alignment-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 12px;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Courts"] .judicial-band {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  gap: 6px 10px;
+  align-items: center;
+  padding: 10px 12px;
+  background: #0c151c66;
+  border-radius: 0 0 5px 5px;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Courts"] .judicial-band > span {
+  font-size: calc(13px * var(--ts,1));
+  line-height: 1.3;
+  letter-spacing: .025em;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Courts"] .judicial-band strong {
+  font-size: calc(25px * var(--ts,1));
+  line-height: 1;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Courts"] .judicial-markers {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Courts"] .judicial-bench .bench {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 14px;
+  align-items: stretch;
+  padding: 0;
+  border-bottom: 0;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Courts"] .judicial-bench .jus {
+  display: grid;
+  grid-template-columns: 120px minmax(0,1fr);
+  grid-template-rows: auto auto 1fr;
+  gap: 8px 14px;
+  align-items: start;
+  min-width: 0;
+  min-height: 176px;
+  box-sizing: border-box;
+  padding: 12px;
+  text-align: left;
+  background: #21313c;
+  border: 1px solid #3b4b57;
+  border-top: 2px solid #8e7c54;
+  border-radius: 5px;
+  box-shadow: 0 3px 10px #0002;
+  order: 0 !important;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Courts"] .judicial-bench .jus[data-philosophy="lib"] {
+  border-top-color: #6d9ac2;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Courts"] .judicial-bench .jus[data-philosophy="con"] {
+  border-top-color: #bc8279;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Courts"] .judicial-bench .jus .pf {
+  display: block;
+  grid-column: 1;
+  grid-row: 1 / 4;
+  margin: 0;
+  width: 120px;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Courts"] .judicial-bench .jus .pf :is(img,.pt) {
+  width: 120px;
+  height: 150px;
+  max-width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 1px solid #8e7c54;
+  border-radius: 3px;
+  box-shadow: 0 3px 10px #0005;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Courts"] .judicial-bench .jus h4 {
+  grid-column: 2;
+  margin: 2px 0 0;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Courts"] .judicial-bench .jus h4,
+html[data-graphics-sprint="1"] main.view[data-screen="Courts"] .judicial-bench .jus h4 .lnk {
+  font-family: var(--serif, "Lora", Georgia, serif) !important;
+  font-size: calc(20px * var(--ts,1)) !important;
+  font-weight: 400 !important;
+  line-height: 1.25;
+  letter-spacing: -.02em !important;
+  text-transform: none !important;
+  text-align: left;
+  color: #f1e5cc;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Courts"] .judicial-bench .jus h4 .lnk {
+  min-height: 36px;
+  padding: 0;
+  max-width: 100%;
+  color: #e8ce96 !important;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Courts"] .judicial-bench .jus h4 .lnk:hover {
+  color: #ffdfa0 !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Courts"] .judicial-bench .jus .judicial-profile-meta {
+  grid-column: 2;
+  min-width: 0;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Courts"] .judicial-bench .jus .judicial-profile-meta small {
+  font-family: var(--sans, "IBM Plex Sans", sans-serif);
+  font-size: calc(13px * var(--ts,1));
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #c0cbd4;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Courts"] .judicial-bench .jus.vac {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-style: dashed;
+  text-align: center;
+  color: #b7c3cc;
+}
+@container graphics-courts (max-width: 1050px) {
+  html[data-graphics-sprint="1"] main.view[data-screen="Courts"] .court-strip {
+    grid-template-columns: minmax(0,1fr);
+    gap: 14px;
+  }
+  html[data-graphics-sprint="1"] main.view[data-screen="Courts"] .court-strip-stats {
+    border-left: 0;
+    border-top: 1px solid #3b4b57;
+    padding-top: 12px;
+  }
+}
+/* Measure the bench itself: the alternative docket layout can give it a
+   narrower column even on a large desktop. */
+@container graphics-bench (max-width: 1050px) {
+  html[data-graphics-sprint="1"] main.view[data-screen="Courts"] .judicial-bench .bench {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+@container graphics-bench (max-width: 640px) {
+  html[data-graphics-sprint="1"] main.view[data-screen="Courts"] .judicial-bench .bench {
+    grid-template-columns: minmax(0,1fr);
+  }
+}

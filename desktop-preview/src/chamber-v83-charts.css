@@ -1,0 +1,14 @@
+/* CH43 — V8.3 chart and accessibility corrections. Comparison package only; production source is untouched.
+   Scoped to the foundation theme like the CH34 overlay it follows.
+   The inherited .it fade animation runs opacity 0 -> 1 for 0.3s. At 1920 and 2560 the Office axe scan could land
+   mid-fade, so the carry pledge button's static 10.6:1 contrast was measured as 3.11-4.03:1. Keep inbox decisions
+   fully opaque under the foundation theme. */
+
+html[data-ch-theme="foundation"] .office-desk .it{animation:none}
+
+/* Real browser zoom 1280x720 at 200% leaves 640 CSS px: the History "Your career" voting-record filter
+   select kept its intrinsic width and crossed the viewport edge. Let it shrink inside its row. */
+html[data-ch-theme="foundation"] .nv-rec .row>select#vt{max-width:100%;min-width:0}
+@media (max-width:700px){
+  html[data-ch-theme="foundation"] .nv-rec .row>input#vq{flex-basis:100%!important}
+}

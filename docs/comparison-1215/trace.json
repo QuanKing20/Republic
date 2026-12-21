@@ -1,0 +1,116 @@
+{
+  "frozen264": [
+    {
+      "q": 14,
+      "run": "gov",
+      "phase": "gen",
+      "out": "primary",
+      "live": false,
+      "cash": 36.5,
+      "cap": 4,
+      "seed": -652425677,
+      "filing": false,
+      "offers": [
+        50
+      ]
+    },
+    [
+      "inboxAct run",
+      {
+        "id": 50,
+        "pick": "no"
+      }
+    ],
+    [
+      "sxDo out",
+      {
+        "id": 15,
+        "pick": "ign"
+      }
+    ],
+    [
+      "climb",
+      [
+        "pres",
+        "gov",
+        "uss",
+        "ush",
+        "ss",
+        "seat"
+      ]
+    ],
+    [
+      "fund",
+      null
+    ],
+    {
+      "q": 14,
+      "run": "none",
+      "live": false,
+      "cash": 46.5,
+      "cap": 3,
+      "seed": 1179140136,
+      "filing": false,
+      "offers": []
+    },
+    {
+      "q": 15,
+      "run": "seat",
+      "phase": "prim",
+      "live": true,
+      "cash": 46.5,
+      "cap": 4,
+      "seed": 1640240980,
+      "filing": true,
+      "offers": []
+    }
+  ],
+  "campaign267": [
+    {
+      "q": 14,
+      "run": "gov",
+      "phase": "gen",
+      "out": "primary",
+      "live": false,
+      "cash": 36.5,
+      "cap": 4,
+      "seed": -652425677,
+      "filing": false,
+      "offers": []
+    },
+    [
+      "sxDo out",
+      {
+        "id": 15,
+        "pick": "ign"
+      }
+    ],
+    [
+      "fund",
+      null
+    ],
+    {
+      "q": 14,
+      "run": "gov",
+      "phase": "gen",
+      "out": "primary",
+      "live": false,
+      "cash": 67.5,
+      "cap": 3,
+      "seed": 1179140136,
+      "filing": false,
+      "offers": []
+    },
+    {
+      "q": 15,
+      "run": "seat",
+      "phase": "prim",
+      "live": true,
+      "cash": 0,
+      "cap": 4,
+      "seed": 1392052492,
+      "filing": true,
+      "offers": []
+    }
+  ]
+}

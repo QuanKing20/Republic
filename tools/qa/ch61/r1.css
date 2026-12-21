@@ -1,0 +1,143 @@
+/* CH61-R1 corrective overlay. Loaded last in the INTERNAL comparison package only.
+   Default-off screens are untouched: CH56 rules apply only inside .rkv/.dkv variant roots;
+   People rules apply only under html[data-ch57]; compact controls exist only for variant A. */
+
+/* ---------- CH56 Elections/Office: switch buttons (selected/unselected/hover/focus/disabled) ---------- */
+html .view .rkv .rk-switch,
+html .view .dkv .dk-switch { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+html .view .rkv .rk-switch button,
+html .view .dkv .dk-switch button {
+  min-height: 30px; padding: 0 12px; border-radius: 15px;
+  border: 1px solid #7b8796 !important;
+  background: #18212c !important; background-image: none !important;
+  color: #eef2f7 !important; font: 600 12px var(--sans) !important;
+  letter-spacing: 0 !important; box-shadow: none !important; opacity: 1 !important; cursor: pointer;
+}
+html .view .rkv .rk-switch button:hover:not(:disabled),
+html .view .dkv .dk-switch button:hover:not(:disabled) {
+  background: #263545 !important; border-color: #f4cd85 !important; color: #fff7e6 !important;
+}
+html .view .rkv .rk-switch button:focus-visible,
+html .view .dkv .dk-switch button:focus-visible {
+  outline: 2px solid #ffe0a6 !important; outline-offset: 2px !important;
+  box-shadow: 0 0 0 4px rgba(255, 224, 166, .24) !important;
+}
+html .view .rkv .rk-switch button.on,
+html .view .dkv .dk-switch button.on,
+html .view .rkv .rk-switch button[aria-pressed="true"],
+html .view .dkv .dk-switch button[aria-pressed="true"] {
+  background: #f4cd85 !important; background-image: none !important;
+  border-color: #fff0c2 !important; color: #1b1608 !important; font-weight: 700 !important;
+  box-shadow: inset 0 0 0 1px #fff4d9, 0 0 0 2px rgba(244, 205, 133, .3) !important;
+}
+html .view .rkv .rk-switch button.on:hover:not(:disabled),
+html .view .dkv .dk-switch button.on:hover:not(:disabled),
+html .view .rkv .rk-switch button[aria-pressed="true"]:hover:not(:disabled),
+html .view .dkv .dk-switch button[aria-pressed="true"]:hover:not(:disabled) {
+  background: #ffe0a6 !important; border-color: #fff4d9 !important; color: #1b1608 !important;
+}
+html .view .rkv .rk-switch button:disabled:not(.mp *):not(.press-edition *):not(.ca-el *):not(.ca-press *):not(.xg *):not(.nvr *),
+html .view .dkv .dk-switch button:disabled:not(.mp *):not(.press-edition *):not(.ca-el *):not(.ca-press *):not(.xg *):not(.nvr *) {
+  background: #2a323c !important; color: #d2dae4 !important; border-color: #56616e !important;
+  opacity: 1 !important; box-shadow: none !important; cursor: not-allowed;
+}
+
+/* Selected + disabled must still read as unavailable, never as the brass active state. */
+html .view .rkv .rk-switch button.on:disabled,
+html .view .rkv .rk-switch button[aria-pressed="true"]:disabled,
+html .view .dkv .dk-switch button.on:disabled,
+html .view .dkv .dk-switch button[aria-pressed="true"]:disabled {
+  background: #2a323c !important; background-color: #2a323c !important; background-image: none !important;
+  color: #d2dae4 !important; border-color: #56616e !important; box-shadow: none !important; opacity: 1 !important;
+}
+
+/* ---------- CH56 Office A: queue rows were getting the global brass button fill ---------- */
+html .view .dkv .dk-q {
+  background: transparent !important; background-image: none !important;
+  color: #eef2f7 !important; border: 1px solid transparent !important;
+  box-shadow: none !important; font-weight: 500 !important; opacity: 1 !important;
+}
+html .view .dkv .dk-q:hover { background: #1c2634 !important; border-color: #7b8796 !important; color: #fff7e6 !important; }
+html .view .dkv .dk-q.on,
+html .view .dkv .dk-q[aria-pressed="true"] {
+  background: #1c2634 !important; border-color: #f4cd85 !important;
+  box-shadow: inset 3px 0 0 #f4cd85 !important;
+}
+html .view .dkv .dk-q:focus-visible { outline: 2px solid #ffe0a6 !important; outline-offset: 2px !important; }
+html .view .dkv .dk-q small { color: #f4cd85 !important; }
+html .view .dkv .dk-q b { color: #eef2f7 !important; }
+html .view .dkv .dk-q em { color: #cbd5e1 !important; }
+html .view .dkv .dk-q.hi small { color: #ffb4ac !important; }
+html .view .dkv .dk-q:hover b,
+html .view .dkv .dk-q.on b { color: #fff7e6 !important; }
+html .view .dkv .dk-q:disabled:not(.mp *):not(.press-edition *):not(.ca-el *):not(.ca-press *):not(.xg *):not(.nvr *) { background: #2a323c !important; color: #d2dae4 !important; border-color: #56616e !important; }
+
+/* ---------- CH56 Office B/C: power/government cards, including disabled ---------- */
+html .view .dkv .dk-powers button {
+  background: #262e37 !important; background-image: none !important;
+  color: #f7efe0 !important; border: 1px solid #7b8796 !important;
+  box-shadow: none !important; opacity: 1 !important;
+}
+html .view .dkv .dk-powers button:hover:not(:disabled) {
+  background: #334252 !important; border-color: #f4cd85 !important; color: #fff7e6 !important;
+}
+html .view .dkv .dk-powers button:not(.s) {
+  background: #f4cd85 !important; color: #1b1608 !important; border-color: #fff0c2 !important;
+}
+html .view .dkv .dk-powers button:not(.s):hover:not(:disabled) {
+  background: #ffe0a6 !important; border-color: #fff4d9 !important; color: #1b1608 !important;
+}
+html .view .dkv .dk-powers button b { color: inherit !important; }
+html .view .dkv .dk-powers button small { color: inherit !important; opacity: .88 !important; }
+html .view .dkv .dk-powers button i { color: inherit !important; opacity: .92 !important; }
+html .view .dkv .dk-powers button:focus-visible { outline: 2px solid #ffe0a6 !important; outline-offset: 2px !important; }
+html .view .dkv .dk-powers button:disabled:not(.mp *):not(.press-edition *):not(.ca-el *):not(.ca-press *):not(.xg *):not(.nvr *) {
+  background: #2a323c !important; color: #d2dae4 !important; border-color: #56616e !important;
+  box-shadow: none !important; opacity: 1 !important; cursor: not-allowed;
+}
+html .view .dkv .dk-powers button:disabled:not(.mp *):not(.press-edition *):not(.ca-el *):not(.ca-press *):not(.xg *):not(.nvr *) small { color: #c8d2de !important; opacity: 1 !important; }
+
+/* ---------- CH56 Elections B: ballot heading must use the paper ink ---------- */
+.rk-ballot h2 { color: var(--pi) !important; }
+
+/* ---------- CH57 People A/B/C: content-aware hero height (no clipped subtitle) ---------- */
+html[data-ch57="A"] .view[data-screen="People"] > header.scene,
+html[data-ch57="B"] .view[data-screen="People"] > header.scene,
+html[data-ch57="C"] .view[data-screen="People"] > header.scene {
+  height: auto !important; min-height: 72px !important; overflow: visible !important;
+  padding-top: 0 !important; padding-bottom: 0 !important;
+}
+html[data-ch57="B"] .view[data-screen="People"] > header.scene { min-height: 96px !important; margin-bottom: 8px !important; }
+html[data-ch57="A"] .view[data-screen="People"] > header.scene > .cap,
+html[data-ch57="B"] .view[data-screen="People"] > header.scene > .cap,
+html[data-ch57="C"] .view[data-screen="People"] > header.scene > .cap {
+  height: auto !important; min-height: 72px !important; box-sizing: border-box;
+  padding-top: 8px !important; padding-bottom: 8px !important; align-items: center !important;
+}
+html[data-ch57="B"] .view[data-screen="People"] > header.scene > .cap {
+  min-height: 96px !important; padding-top: 10px !important; padding-bottom: 10px !important;
+}
+html[data-ch57="A"] .view[data-screen="People"] > header.scene .scene-heading,
+html[data-ch57="B"] .view[data-screen="People"] > header.scene .scene-heading,
+html[data-ch57="C"] .view[data-screen="People"] > header.scene .scene-heading { flex: 1 1 auto; min-width: 0; }
+html[data-ch57="A"] .view[data-screen="People"] > header.scene .scene-heading p,
+html[data-ch57="B"] .view[data-screen="People"] > header.scene .scene-heading p,
+html[data-ch57="C"] .view[data-screen="People"] > header.scene .scene-heading p { flex-wrap: wrap; }
+
+/* ---------- CH61-R1 optional bounded compact paging for People A (default: Show all) ---------- */
+html[data-ch57="A"] .ch57-card[hidden] { display: none !important; }
+html[data-ch57="A"] .ch61-r1-compact {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin: 0 0 6px; padding: 4px 0; font: 600 11.5px/1.3 var(--ch57-sans); color: var(--ch57-soft);
+}
+html[data-ch57="A"] .ch61-r1-compact[hidden] { display: none !important; }
+html[data-ch57="A"] .ch61-r1-btns { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+html[data-ch57="A"] .ch61-r1-compact button {
+  min-height: 26px; padding: 3px 9px; border-radius: 3px; cursor: pointer;
+  border: 1px solid #7b8796 !important; background: #16212c !important; background-image: none !important;
+  color: #eef2f7 !important; font: 600 11.5px/1.2 var(--ch57-sans) !important; box-shadow: none !important; opacity: 1 !important;
+}
+html[data-ch57="A"] .ch61-r1-compact button:hover:not(:disabled) { background: #263545 !important; border-color: #f4cd85 !important; color: #fff7e6 !important; }
+html[data-ch57="A"] .ch61-r1-compact button[aria-pressed="true"] { background: #f4cd85 !important; color: #1b1608 !important; border-color: #fff0c2 !important; font-weight: 700 !important; }
+html[data-ch57="A"] .ch61-r1-compact button:focus-visible { outline: 2px solid var(--ch57-accent) !important; outline-offset: 2px !important; }
+html[data-ch57="A"] .ch61-r1-compact button:disabled:not(.mp *):not(.press-edition *):not(.ca-el *):not(.ca-press *):not(.xg *):not(.nvr *) { background: #2a323c !important; color: #d2dae4 !important; border-color: #56616e !important; opacity: 1 !important; cursor: not-allowed; }

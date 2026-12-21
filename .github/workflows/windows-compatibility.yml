@@ -3,9 +3,16 @@ on:
   pull_request:
     paths:
       - 'scripts/windows/**'
+      - 'tools/package.js'
       - 'QA/**'
       - 'tools/orchestrator/**'
       - 'tools/qa/**'
+      - 'tools/runtime-profile/**'
+      - 'START-REPUBLIC.cmd'
+      - 'tests/tech-desktop.test.js'
+      - 'tests/tech-runtime-profile.test.js'
+      - 'tests/tech-default-source.test.js'
+      - 'tests/tech-runtime-profile-accept.test.js'
       - 'tests/orchestrator.test.js'
       - '.github/workflows/windows-compatibility.yml'
   workflow_dispatch:
@@ -19,10 +26,10 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
       - name: Windows PowerShell 5.1 syntax validation
@@ -40,10 +47,14 @@ jobs:
       - name: Actual Windows QA launcher smoke run
         shell: powershell
         run: |
-          & powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/windows/qa-lab.ps1 -Task quick -NoOpen -Jobs 2
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $timer = [Diagnostics.Stopwatch]::StartNew()
+          & powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/windows/qa-lab.ps1 -Task quick -NoOpen -Jobs 4
+          $launcherExit = $LASTEXITCODE
+          $timer.Stop()
+          Write-Output "WINDOWS_LAUNCHER workers=4 seconds=$($timer.Elapsed.TotalSeconds) exit=$launcherExit"
+          if ($launcherExit -ne 0) { exit $launcherExit }
           if (-not (Test-Path qa-report/quick/report.json)) { throw "QA report missing" }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: windows-quick-report
@@ -51,3 +62,100 @@ jobs:
             qa-report/quick/REPORT.md
             qa-report/quick/report.json
           retention-days: 7
+
+  desktop-package:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      - name: Build with Git Bash
+        shell: bash
+        run: |
+          set -eu
+          git rev-parse HEAD
+          node tools/package.js
+          sha256sum dist/Republic.zip > dist/desktop.sha256
+          cat dist/desktop.sha256
+      - name: Compare PowerShell output and exercise native extraction and restart
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          node tools/package.js
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $hash = (Get-FileHash dist/Republic.zip).Hash.ToLowerInvariant()
+          if ($hash -ne (Get-Content dist/desktop.sha256).Split(' ')[0]) { throw 'Archive mismatch' }
+          npm install --no-save --no-audit --no-fund --ignore-scripts playwright@1.66.0
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npx --no-install playwright install chromium
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          node tools/qa/package-acceptance.js --os-extract --browsers=msedge,chromium --out=qa-report/desktop
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          node -e "const r=require('./qa-report/desktop/report.json'); console.log(r.zip.sha256,r.browser_msedge,r.browser_chromium); if(!r.browser_msedge||!r.browser_chromium||r.verdict!=='PASS')process.exit(1)"
+      - name: Actual repository technology profile — rendered and durable parity
+        if: ${{ hashFiles('tools/runtime-profile/manifest.json') != '' }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          node tools/runtime-profile/play.cjs . docs/tech-next/natural-walk.json qa-report/runtime-profile/report.json
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          node -e "const r=require('./qa-report/runtime-profile/report.json'); if(!r.ok || r.environment.platform!=='win32' || r.summary.routePairs!==28 || r.summary.statePairs!==32 || r.summary.continue!==2 || r.summary.rollback!==2)process.exit(1); console.log(r.summary)"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Default desktop launcher — real process and browser restarts
+        if: ${{ hashFiles('tools/runtime-profile/desktop.cjs') != '' }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          node --test tests/tech-desktop.test.js
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          node tools/runtime-profile/desktop-play.cjs . docs/tech-next/natural-walk.json qa-report/runtime-profile/desktop-play.json
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          node -e "const r=require('./qa-report/runtime-profile/desktop-play.json'); if(!r.ok||r.platform!=='win32'||r.launches.length!==4||r.states.length!==5||r.workerRequests<2||r.errors.length||r.launches.some(l=>l.entry!=='START-REPUBLIC.cmd')||r.states[0].hash!==r.states[1].hash||r.states[0].hash!==r.states[2].hash||r.states[3].hash!==r.states[4].hash)process.exit(1); console.log('Native desktop launch and durable restarts accepted')"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ always() && hashFiles('tools/runtime-profile/manifest.json') != '' }}
+        with:
+          name: windows-runtime-profile
+          path: qa-report/runtime-profile/
+          if-no-files-found: warn
+          retention-days: 7
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9dccaf9804889ff7435fab5d28c3b77e0018c1d8
+          persist-credentials: false
+          path: previous-release
+      - name: Offline upgrade, relocation, real storage pressure and live election
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          node previous-release/tools/package.js
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $prior = 'previous-release/dist/Republic.zip'
+          if ((Get-FileHash $prior).Hash -ne '7d4ee6f4bb2a1f7dd109d4ed1527e10255431769825b021a342af81376f04c4f') { throw 'Previous release mismatch' }
+          Expand-Archive $prior 'Prior desktop'
+          Expand-Archive dist/Republic.zip 'New desktop ü'
+          foreach ($channel in 'msedge','chromium') {
+            node tools/qa/desktop-recovery.js 'Prior desktop/Republic' 'New desktop ü/Republic' $channel
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: desktop-package-report
+          path: qa-report/desktop/report.json
+          retention-days: 7
+      - name: Retain the verified internal desktop package
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Republic-desktop-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            dist/Republic.zip
+            dist/desktop.sha256
+          if-no-files-found: error
+          retention-days: 14
+

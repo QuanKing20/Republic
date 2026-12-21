@@ -1,0 +1,14 @@
+reuse 0 true false false
+reuse 1 true false false
+reuse 2 true false false
+reuse 3 true false false
+reuse 4 true false false
+reuse 5 true false false
+reuse 6 true false false
+reuse 7 true false false
+reuse 8 true false false
+reuse 9 true false false
+reuse 10 true false false
+reuse 11 true false false
+AssertionError [ERR_ASSERTION]: insufficient actual region reuse: rail
+    at /workspace/scratch/c23cedd102b6/tech-five/runtime-test.cjs:18:47

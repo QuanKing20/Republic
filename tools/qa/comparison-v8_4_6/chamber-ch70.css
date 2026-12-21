@@ -1,0 +1,128 @@
+/* CH70 comparison-only desktop designs for the Chamber and History. Every rule is scoped to .ch70-* (present only when a switch is on) or html[data-ch70on]. */
+:root { --ch70-ink: var(--ch-ink, #fff4d9); --ch70-soft: var(--ch-soft, #d3cabb); --ch70-line: var(--ch-line-soft, #393b3d); --ch70-panel: var(--ch-panel, #1b2128); --ch70-accent: var(--ch-accent, #f4cd85); }
+/* ============================ Chamber ============================ */
+/* masthead: one slim band (kicker, title and summary, chamber switch); the balance bar moves down to the figures */
+html[data-ch70on] .lgx:has(> .ch70-board) .cir-mast { min-height: 0; height: auto; margin-bottom: 10px; }
+html[data-ch70on] .lgx:has(> .ch70-board) .cir-mast-copy { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 16px; row-gap: 2px; padding: 8px 18px 10px; position: relative; }
+html[data-ch70on] .lgx:has(> .ch70-board) .cir-kicker { grid-column: 1 / -1; font-size: 11px; margin: 0; }
+html[data-ch70on] .lgx:has(> .ch70-board) .cir-mast-row { grid-column: 1; gap: 14px; flex-wrap: wrap; align-items: baseline; }
+html[data-ch70on] .lgx:has(> .ch70-board) .cir-mast-row h1 { font-size: 26px; line-height: 1.1; margin: 0; }
+html[data-ch70on] .lgx:has(> .ch70-board) .cir-mast-foot { display: contents; }
+html[data-ch70on] .lgx:has(> .ch70-board) .cir-mast .lgx-balance { display: none; }
+html[data-ch70on] .lgx:has(> .ch70-board) .cir-mast-tabs { grid-column: 2; grid-row: 2; }
+html[data-ch70on] .lgx:has(> .ch70-board) .cir-mast .lgx-visitor { grid-column: 1 / -1; margin: 2px 0 0; font-size: 13px; }
+html[data-ch70on] .lgx:has(> .ch70-board) .cir-mast .lgx-chambers button { padding: 5px 11px; }
+/* board geometry */
+.ch70-board { display: grid; gap: 12px; align-items: start; margin-bottom: 12px; --ch70-hemi: max(250px, calc(100vh - 345px)); }
+.ch70-board > .ch70-col { display: grid; gap: 12px; min-width: 0; align-content: start; }
+.ch70-board.ch70-a { grid-template-columns: minmax(0, 1.55fr) minmax(330px, 1fr); }
+.ch70-board.ch70-b { grid-template-columns: minmax(300px, .95fr) minmax(0, 1.9fr) minmax(270px, .9fr); }
+.ch70-board .lgx-panel { margin: 0; }
+.ch70-board .lgx-panel-head { margin-bottom: 6px; }
+/* seating plan: the whole hemicycle fits the first view; legend, colour and member finder are one compact strip */
+.ch70-board .lgx-seating { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; padding-bottom: 10px; }
+.ch70-board .lgx-seating > .lgx-panel-head { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; min-height: 0; }
+.ch70-board .lgx-seating > .lgx-panel-head h2 { margin: 0; font-size: 18px; }
+.ch70-board .lgx-seating .lgx-legend { margin: 0; font-size: 12px; }
+.ch70-board .lgx-seating > .lgx-plan { grid-column: 1 / -1; margin: 4px 0 6px; padding: 2px 4px 0; }
+.ch70-board .lgx-seating .lgx-plan .hemi { max-height: var(--ch70-hemi); width: auto; max-width: 100%; margin: 0 auto; }
+.ch70-board .lgx-seating > .lgx-plan-bar { grid-column: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 0; }
+.ch70-board .lgx-seating .lgx-plan-bar .lgx-note { margin: 0; font-size: 12px; }
+.ch70-board .lgx-seating > .lgx-finder { grid-column: 2; margin: 0; display: flex; align-items: center; gap: 6px; }
+.ch70-board .lgx-seating .lgx-finder label { font-size: 12px; white-space: nowrap; }
+.ch70-board .lgx-seating .lgx-finder select { max-width: 190px; }
+/* figures: one strip */
+.ch70-board .lgx-figures-panel { padding: 10px 14px; }
+.ch70-board .lgx-figures-panel > h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; margin: 0 0 6px; color: var(--ch70-soft); }
+.ch70-board .lgx-figures-panel .lgx-balance { display: block; margin: 0 0 8px; }
+.ch70-board .lgx-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 6px 12px; margin: 0; }
+.ch70-board .lgx-figures > div { padding: 0; min-height: 0; }
+.ch70-board .lgx-figures dt { font-size: 11px; }
+.ch70-board .lgx-figures dd { margin: 0; display: flex; flex-direction: column; }
+.ch70-board .lgx-figures dd b { font-size: 20px; line-height: 1.1; }
+.ch70-board .lgx-figures dd small { font-size: 11px; }
+/* desk and floor panels */
+.ch70-board .lgx-biz-list { max-height: none; }
+.ch70-board .lgx-division .lgx-vote-totals { margin: 6px 0; }
+.ch70-board .lgx-sign .lgx-panel-head, .ch70-board .lgx-biz .lgx-panel-head, .ch70-board .lgx-own .lgx-panel-head { min-height: 0; }
+.ch70-board.ch70-b .lgx-leaders { padding: 10px 12px; }
+.ch70-board.ch70-b .lgx-leaders .lgx-rule { display: none; }
+.ch70-low { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 12px; align-items: start; margin: 12px 0; }
+.ch70-low.ch70-empty-low { display: none; }
+.ch70-low > .lgx-panel { margin: 0; }
+.lgx:has(> .ch70-board) > .lgx-committees { margin: 0 0 12px; }
+@media (max-width: 1500px) { .ch70-board.ch70-b .lgx-seating { grid-template-columns: 1fr; } .ch70-board.ch70-b .lgx-seating > .lgx-finder { grid-column: 1; margin-top: 6px; } }
+.ch70-board .lgx-filter { display: flex; align-items: center; gap: 8px; margin: 0; }
+.ch70-board .lgx-filter span { font-size: 12px; white-space: nowrap; }
+.ch70-board .lgx-filter select { max-width: 230px; }
+/* narrow rails (B): bill cards and business rows reflow instead of overlapping */
+.ch70-board.ch70-b .bc .row { flex-wrap: wrap; gap: 4px 10px; }
+.ch70-board.ch70-b .bc .row small { flex: 1 1 100%; }
+.ch70-board.ch70-b .bc .stg span { font-size: 9px; letter-spacing: 0; min-width: 0; padding: 3px 1px; }
+.lgx.cir-refined .ch70-board.ch70-b .lgx-biz-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "main btn" "stage proj"; gap: 4px 8px; }
+.lgx.cir-refined .ch70-board.ch70-b .lgx-biz-row .lgx-stage { justify-self: start; }
+.lgx.cir-refined .ch70-board.ch70-b .lgx-biz-row .lgx-biz-proj { justify-self: end; }
+/* ============================ History ============================ */
+html[data-ch70on] .history-report:has(.ch70-hist) > .report-hero { height: 88px; min-height: 0; }
+html[data-ch70on] .history-report:has(.ch70-hist) > .report-hero .report-hero-emblem { transform: scale(.7); }
+html[data-ch70on] .history-report:has(.ch70-hist) > .report-hero .report-hero-heading p { display: none; }
+html[data-ch70on] .history-report:has(.ch70-hist) > .report-hero h2 { font-size: 30px; margin: 0; }
+html[data-ch70on] .history-report:has(.ch70-hist) > .subnav { margin: 10px 0; }
+.ch70-hist { display: block; }
+.ch70-hist > .ch70-sheet { padding: 10px 16px 12px; margin-bottom: 12px; }
+.ch70-hist .ch70-sheet > h3 { display: inline; margin-right: 12px; }
+.ch70-hist .ch70-sheet > p.m { display: inline; margin: 0 !important; }
+.ch70-hist .ch70-sheet .vrtiles { margin-top: 8px; }
+.ch70-hist .ch70-sheet .vrtiles > div { padding: 8px 10px; min-height: 0; }
+.ch70-hist .ch70-sheet .vrtile-v { font-size: 22px; }
+.ch70-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(320px, 1fr); gap: 14px; align-items: start; }
+.ch70-side { display: grid; gap: 12px; min-width: 0; }
+.ch70-side > .c, .ch70-low > .c { margin: 0; }
+.ch70-hist .ch70-low { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 12px; margin: 12px 0; align-items: start; }
+.ch70-ledger { margin: 0; min-width: 0; }
+.ch70-ledger > h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.ch70-ledger > h3 small { font-weight: 400; color: var(--ch70-soft); font-size: 12px; text-transform: none; letter-spacing: 0; }
+.ch70-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+.ch70-chip { padding: 5px 12px; border-radius: 999px; }
+.ch70-chip i { font-style: normal; opacity: .8; margin-left: 4px; }
+.ch70-chip:disabled { opacity: .45; }
+.ch70-chip:focus-visible, .ch70-go:focus-visible { outline: 2px solid #f2d48a; outline-offset: 2px; }
+.ch70-yr { margin: 0 0 6px; }
+.ch70-yr[hidden], .ch70-ev[hidden] { display: none; }
+.ch70-yr > h4 { margin: 10px 0 4px; font: 700 12px var(--ch-sans, sans-serif); text-transform: uppercase; letter-spacing: .12em; color: var(--ch70-accent); border-bottom: 1px solid var(--ch70-line); padding-bottom: 4px; display: flex; gap: 10px; align-items: baseline; }
+.ch70-yr > h4 small { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--ch70-soft); }
+.ch70-yr ol { list-style: none; margin: 0; padding: 0; }
+.ch70-ev { display: grid; grid-template-columns: 74px 84px minmax(0, 1fr); gap: 4px 10px; padding: 7px 0; border-bottom: 1px solid var(--ch70-line); align-items: baseline; }
+.ch70-ev time { font-size: 12px; color: var(--ch70-soft); white-space: nowrap; }
+.ch70-ev p { margin: 0; line-height: 1.35; }
+.ch70-ev p small { display: block; color: var(--ch70-soft); font-size: 12px; margin-top: 1px; }
+.ch70-badge { font: 700 10px var(--ch-sans, sans-serif); letter-spacing: .08em; text-transform: uppercase; padding: 2px 7px; border-radius: 4px; border: 1px solid var(--ch70-line); text-align: center; color: var(--ch70-soft); }
+.ch70-ev.k-law .ch70-badge { border-color: #4b8b6a; color: #bfe8cc; }
+.ch70-ev.k-word .ch70-badge { border-color: #8a62a0; color: #ecd0fa; }
+.ch70-ev.k-vote .ch70-badge { border-color: #5c7ea8; color: #c3dafa; }
+.ch70-ev.k-ms .ch70-badge { border-color: #a98530; color: #f4d98e; }
+.ch70-note { margin: 10px 0 0; font-size: 12px; }
+.ch70-years { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0 18px; align-items: start; }
+.ch70-years .ch70-yr { border-left: 2px solid var(--ch70-line); padding-left: 12px; min-width: 0; }
+.ch70-years .ch70-yr.now { border-left-color: var(--ch70-accent); }
+.ch70-years .ch70-ev { grid-template-columns: 74px minmax(0, 1fr); }
+.ch70-years .ch70-ev p { grid-column: 1 / -1; }
+.ch70-years .ch70-ev .ch70-badge { justify-self: start; }
+.ch70-older { margin-top: 10px; } .ch70-older > summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+.ch70-oldtl { padding: 8px 14px; } .ch70-oldtl > summary { cursor: pointer; font-weight: 600; }
+.ch70-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+.ch70-empty { border: 1px dashed var(--ch70-line); border-radius: 6px; padding: 14px 16px; margin-top: 6px; }
+.ch70-empty h3 { margin: 0 0 4px; font: 400 22px var(--ch-serif, Georgia, serif); }
+.ch70-will, .ch70-facts { margin: 6px 0 6px 18px; padding: 0; color: var(--ch70-soft); }
+.ch70-facts { border-top: 1px solid var(--ch70-line); padding-top: 6px; list-style: none; margin-left: 0; }
+.ch70-hist .ch70-orig[hidden] { display: none; }
+html[data-ch70on] .history-report:has(.ch70-hist) > .report-hero .report-issue { top: 12px; }
+html[data-ch70on] .history-report:has(.ch70-hist) > .report-hero .report-issue span { display: none; }
+html[data-ch70on] .history-report:has(.ch70-hist) > .report-hero .report-issue time { font-size: 22px; }
+/* the signature desk is compact so Sign and Veto stay in the first view at 1280x720 */
+.ch70-board .lgx-sign > .lgx-panel-head .lgx-sub { display: none; }
+.ch70-board .lgx-sign { padding-top: 10px; padding-bottom: 10px; }
+.ch70-board .lgx-sign .bc { padding: 8px 12px; margin: 4px 0; }
+.ch70-board .lgx-sign .bc .path { font-size: 12.5px; line-height: 1.35; margin: 4px 0; padding: 6px 10px; }
+.ch70-board .lgx-sign .bc .stg { margin: 5px 0; }
+.ch70-board .lgx-sign .bc .st { margin: 4px 0; }

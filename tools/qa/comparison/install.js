@@ -1,0 +1,92 @@
+"use strict";
+(()=>{
+ const base=Preview.base, keys=Object.keys(base),enhanced=Object.fromEntries(keys.map(k=>[k,window[k]]));
+ const LG={original:0,M1:1,M2:2,A:3,B:4};
+ const LG_VALUE=["original","M1","M2","A","B"];
+ const dialog=document.createElement("dialog");
+ dialog.id="designs";dialog.setAttribute("aria-labelledby","designTitle");
+ const labels=["Opening","Navigation","Elections","Press","Legislature"];
+ const options=[
+  [["A","Civic"],["B","Gazette"],["C","Chamber"]],
+  [["A","Ledger"],["B","Horizontal"]],
+  [["A","A"],["B","B"],["C","C"]],
+  [["A","Print"],["B","Broadcast"]],
+  [["M1","M1 · Division Floor"],["M2","M2 · Order Paper"],["A","A · Institutional Chamber"],["B","B · Floor Operations"]]
+ ];
+ dialog.innerHTML=`<form method="dialog">
+ <small>REPUBLIC &nbsp; / &nbsp; GRAPHICS COMPARISON V2</small><h2 id="designTitle">Compare designs</h2>
+ <p>Changes last until you reload. Your career stays in place. Preview saves use their own <code>republic.compare06</code> browser namespace.</p>
+ <div class="choices"><button type="button" value="dusk">Suggested dark</button><button type="button" value="original">All original</button></div>
+ ${Preview.fields.map((f,i)=>`<label>${labels[i]}<select name="${f}"><option value="original">Original</option>${options[i].map(([v,l])=>`<option value="${v}">${l}</option>`).join("")}</select></label>`).join("")}
+ <div class="prev-import"><button type="button" id="prev-import-btn">Import previous preview save…</button><div id="prev-import-list" hidden></div></div>
+ <p>Opening applies to the main menu and new careers. Legislature keeps Original and M1/M2 and adds A/B. Alt+G reopens this panel.</p>
+ <footer><button value="cancel" type="button">Cancel</button><button value="apply">Apply designs</button></footer></form>`;
+ document.body.append(dialog);
+ const form=dialog.querySelector("form");
+ function fill(values){Preview.fields.forEach((k,i)=>{form.elements[k].value=values[i];if(form.elements[k].value!==values[i])form.elements[k].value="original"})}
+ Preview.open=()=>{fill(Preview.fields.map(k=>Preview[k]));dialog.querySelector("#prev-import-list").hidden=true;dialog.showModal()};
+ dialog.querySelectorAll(".choices button").forEach(b=>b.onclick=()=>fill(Preview.presets[b.value]));
+ form.querySelector("[value=cancel]").onclick=()=>dialog.close();
+ form.onsubmit=e=>{
+  e.preventDefault();
+  for(const k of Preview.fields)Preview[k]=form.elements[k].value;
+  if(typeof ST!=="undefined")ST.lg=Preview.lgIndex(Preview.legislature);
+  dialog.close();render();
+  document.querySelector(".looks,.op-switch button:last-child,.baseline-look")?.focus({preventScroll:true});
+ };
+ // Keep the Settings "Legislature (preview)" control and the Designs field as one choice.
+ document.addEventListener("change",e=>{
+  if(e.target&&e.target.id==="leg-layout")Preview.legislature=LG_VALUE[Number(e.target.value)]||"original";
+ },true);
+ // The render-error fallback button calls stSet('lg',0); mirror that into the preview choice.
+ document.addEventListener("click",e=>{
+  if(e.target&&e.target.closest&&e.target.closest(".lgx-recovery button"))Preview.legislature="original";
+ },true);
+ // Explicit import of a save from the earlier comparison namespace (republic.compare05).
+ const prevBtn=dialog.querySelector("#prev-import-btn"),prevList=dialog.querySelector("#prev-import-list");
+ prevBtn.onclick=()=>{
+  const slots=Preview.previousSlots();
+  prevList.replaceChildren();
+  prevList.hidden=false;
+  const note=document.createElement("p");
+  note.className="prev-import-note";
+  if(!slots.length){
+   note.textContent="No earlier preview saves were found in this browser. You can also use Load career → Import save file with a file exported from Preview 05.";
+   prevList.append(note);return;
+  }
+  note.textContent="Stored in the earlier preview namespace (republic.compare05). Importing copies the save here and leaves the old copy intact.";
+  prevList.append(note);
+  for(const s of slots){
+   const b=document.createElement("button");
+   b.type="button";b.className="prev-slot";
+   b.textContent=`${s.slot==="A"?"Autosave":"Slot "+s.slot} · ${s.nm}${s.off?" · "+s.off:""}${s.when?" · "+s.when:""}`;
+   b.onclick=()=>{
+    if(!Preview.importPrevious(s.slot)){note.textContent="That earlier preview save could not be read.";return}
+    dialog.close();
+    if(typeof G!=="undefined"&&G)mnLoad(s.slot);else mnLoad(s.slot,1);
+   };
+   prevList.append(b);
+  }
+ };
+ document.addEventListener("keydown",e=>{
+  if(dialog.open){e.stopImmediatePropagation();return}
+  if(e.altKey&&e.code==="KeyG"){e.preventDefault();e.stopImmediatePropagation();Preview.open()}
+ },true);
+ const draw=render0;
+ window.render0=()=>{
+  Opening.select(Preview.opening);
+  Object.assign(window,Opening.active()?enhanced:base);
+  if(typeof ST!=="undefined")ST.lg=Preview.lgIndex(Preview.legislature);
+  window.__EL_FORCE_VARIANT__=Preview.elections==="original"?"base":Preview.elections;
+  const shell=G&&!MN.on&&Preview.shell!=="original"?Preview.shell:"";
+  for(const el of [document.documentElement,document.body]){
+   el.classList.toggle("proto",!!shell);
+   for(const k of ["A","B"])el.classList.toggle("proto-"+k.toLowerCase(),shell===k);
+  }
+  draw();
+  const legSelect=document.getElementById("leg-layout");
+  if(legSelect&&typeof ST!=="undefined")legSelect.value=String(ST.lg||0);
+  const title=document.querySelector(".mn-title .menu-section-title");
+  if(title)title.insertAdjacentHTML("beforeend",'<button class="baseline-look" onclick="Preview.open()">Designs</button>');
+ };
+})();

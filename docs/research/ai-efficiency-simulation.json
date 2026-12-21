@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "baseline": {
+    "commit": "cd9729c66fa3351b4e60458741bea70470156bed",
+    "tree": "e1eb4e59fd7aea50be9ce917b4231d0c215f1b12",
+    "job": 147049776972,
+    "seconds": 4372,
+    "node": "v22.23.5",
+    "seed": 20261204,
+    "cases": 109,
+    "cpuModel": "INTEL(R) XEON(R) PLATINUM 8573C"
+  },
+  "pilot": {
+    "commit": "c785bf81830bd030d0d02af1d899c3affc0a7ad0",
+    "tree": "b4f5e6bca0a06c0cab65e3195654759a95e3260f",
+    "run": "47965610028",
+    "attempt": "1",
+    "cases": 109,
+    "caseDigest": "195dc8a2f62164c95edd58475a572310f5ed9e47b191a9663db8d960410c5af8",
+    "wallSeconds": 1361,
+    "assemblyStagesSeconds": {
+      "static checks": 1.3,
+      "careers and scenarios": 0,
+      "existing tools (fuzz, soak)": 20,
+      "property tests": 66.9
+    },
+    "totalRunnerSeconds": 4039,
+    "startUtc": "2026-12-08T01:48:16Z",
+    "endUtc": "2026-12-08T02:10:57Z",
+    "cpuModel": "AMD EPYC 9V45 96-Core Processor"
+  },
+  "comparison": {
+    "coverage": "equal",
+    "careerMetricsDigest": "252b4cd5393aba6a7210246e1d91900d1adb801c088ae5d8772774df017212ab",
+    "excludedTimingField": "metrics[career].plan.trialMs",
+    "findingCount": 3,
+    "observedWallReductionSeconds": 3011,
+    "below25Minutes": true
+  },
+  "independentArtifactRead": {
+    "caseDigest": "195dc8a2f62164c95edd58475a572310f5ed9e47b191a9663db8d960410c5af8",
+    "cases": 109,
+    "perShard": [
+      {
+        "shard": 1,
+        "cases": 27,
+        "sumCaseWallSeconds": 3625.9
+      },
+      {
+        "shard": 2,
+        "cases": 26,
+        "sumCaseWallSeconds": 2175
+      },
+      {
+        "shard": 3,
+        "cases": 28,
+        "sumCaseWallSeconds": 2214.6
+      },
+      {
+        "shard": 4,
+        "cases": 28,
+        "sumCaseWallSeconds": 3319.2
+      }
+    ],
+    "offlineTimingReplay": [
+      {
+        "shard": 1,
+        "cases": 26,
+        "projectedCaseSeconds": 2842.2
+      },
+      {
+        "shard": 2,
+        "cases": 28,
+        "projectedCaseSeconds": 2819.8
+      },
+      {
+        "shard": 3,
+        "cases": 26,
+        "projectedCaseSeconds": 2850
+      },
+      {
+        "shard": 4,
+        "cases": 29,
+        "projectedCaseSeconds": 2822.7
+      }
+    ]
+  }
+}

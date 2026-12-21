@@ -1,0 +1,90 @@
+/* CHAMBER 15 — V7 consolidated comparison overlay (build-time only; pinned source lanes stay exact).
+   Scoped to the grouped designs; no simulation, save or content changes. Extends the V5 overlay rules with
+   the canonical Chamber token block for the transferred #288/CH05/#291 treatments so every design works
+   under Original, Foundation and Chamber 01 themes. */
+
+/* Unified Chamber tokens for V7 lane subtrees. Values are identical to Opening C / Chamber 01; the
+   attributes are only set when a V6 treatment is active (Original removes them). */
+body:is(.chm,[data-pp],[data-pc],[data-ss],[data-sl]),
+.lgx.cir-refined,
+.xg.cir-exec {
+  --ch-paper: #10151c; --ch-panel: #1b2128; --ch-ink: #fff4d9; --ch-soft: #d3cabb;
+  --ch-line: #59554e; --ch-accent: #f4cd85; --ch-inverse: #261a10;
+  --ch-line-soft: #3a3a38; --ch-well: #151b22; --ch-raise: #222a33; --ch-mute: #a79f92;
+  --ch-good: #a9d6a6; --ch-warn: #f4cd85; --ch-bad: #f0a08a; --ch-info: #9cc3e6;
+  --ch-D: #7fb0ee; --ch-R: #ee8a78; --ch-I: #c0a6e2;
+  --ch-serif: Georgia, "Times New Roman", serif; --ch-sans: "Segoe UI", Arial, sans-serif;
+  --ch-s1: 4px; --ch-s2: 8px; --ch-s3: 12px; --ch-s4: 16px; --ch-s5: 24px; --ch-s6: 32px; --ch-s7: 48px;
+  --ch-kick: 700 calc(11px * var(--ts, 1)) / 1.4 var(--ch-sans);
+}
+
+/* Legislature: render-bound panel bodies, not the top-level <details> summary: Chromium omits skipped
+   content-visibility subtrees from the accessibility tree, and the summary must stay exposed. */
+@supports (content-visibility: auto) {
+  .lgx .lgx-panel > :not(summary) { content-visibility: auto; contain-intrinsic-size: auto 340px; }
+}
+
+/* Election Night A on short desktop windows: tighten the presidential final so result and Continue stay above
+   the fold. #281 night.css stays byte-exact. */
+@media (max-height: 780px) and (min-width: 901px) {
+  .night.nv-a .nva-pres .nva-desk { padding: 8px 16px; }
+  .night.nv-a .nva-pres .nva-mast { padding-bottom: 3px; margin-bottom: 4px; }
+  .night.nv-a .nva-pres .nva-race { margin-bottom: 4px; }
+  .night.nv-a .nva-pres h2 { font-size: 24px; }
+  .night.nv-a .nva-pres .nva-report { padding: 5px 10px; }
+  .night.nv-a .nva-pres .nva-report-head strong { font-size: 18px; }
+  .night.nv-a .nva-pres .meter { margin-top: 4px; }
+  .night.nv-a .nva-pres .broadcast-result { margin-top: 5px; padding: 7px 12px 6px; }
+  .night.nv-a .nva-pres .nva-result-head h3 { font-size: 26px; margin: 1px 0; }
+  .night.nv-a .nva-pres .nva-personal { font-size: 12px; }
+  .night.nv-a .nva-pres .nva-final-ev { margin-top: 4px; }
+  .night.nv-a .nva-pres .nva-ev-side { padding: 6px 11px; }
+  .night.nv-a .nva-pres .nva-final-ev .nva-ev-side strong { font-size: 32px; }
+  .night.nv-a .nva-pres .nva-evbar { margin-top: 5px; }
+  .night.nv-a .nva-pres .nva-close, .night.nv-a .nva-pres .nva-poll { margin-top: 3px; }
+  .night.nv-a .nva-pres .nva-outcome { margin-top: 4px; padding: 5px 10px; }
+  .night.nv-a .nva-pres .nva-outcome p { font-size: 12px; line-height: 1.35; }
+  .night.nv-a .nva-pres .nva-also { margin-top: 3px; }
+  .night.nv-a .nva-pres .nva-result-foot { margin-top: 4px; padding-top: 5px; }
+}
+
+/* Elections at 1280×720 desktop widths: campaign desk first so primary fundraising and advertising controls sit
+   above the fixed command bar in Original/A/B/C compositions. */
+@media (max-width: 1366px) {
+  .view[data-screen="Elections"] .elw .el-a-main,
+  .view[data-screen="Elections"] .elw .el-b-reading,
+  .view[data-screen="Elections"] .elw .el-c-main { display: flex; flex-direction: column; }
+  .view[data-screen="Elections"] .elw #campaign { order: -1; }
+}
+
+/* V6 integration: channels that own their dark reading surfaces use canonical --ch-* tones under Foundation
+   too, and Courts A alignment markers sit clear of the large number's glyph box. */
+body[data-pp=a] .view[data-screen=People] .people-tabs>button{color:var(--ch-soft)!important}
+body[data-pp=a] .view[data-screen=People] .people-tabs>button.on{color:var(--ch-accent)!important}
+body[data-pp=b] .view[data-screen=People] .people-tabs>button{color:var(--ch-soft)!important}
+body[data-pp=b] .view[data-screen=People] .people-tabs>button.on{color:var(--ch-inverse)!important}
+body:is([data-pc=a],[data-pc=b]) .view[data-screen=Courts] .judicial-band strong{margin-bottom:var(--ch-s2)}
+
+/* Dispatch rail focus correction (V7 review fix; #297 src/lg-paper.css stays pinned byte-exact).
+   The released #297 rule opens the rail with :focus-within. Pointer activation leaves focus on a rail control
+   (and the Designs dialog restores focus to the rail's Designs button), which kept the 218px overlay open over the
+   content column after the pointer left. Restrict that non-hover expansion to keyboard-visible focus. */
+@supports selector(:has(*)) {
+  body[data-shell="b"] .rail:focus-within:not(:hover):not(:has(:focus-visible)) { width: var(--rw); box-shadow: none; }
+  body[data-shell="b"] .rail:focus-within:not(:hover):not(:has(:focus-visible)) .ng { height: 1px; margin: 6px 6px; padding: 0; font-size: 0; background: var(--sh-line); }
+  body[data-shell="b"] .rail:focus-within:not(:hover):not(:has(:focus-visible)) .nv .nb { position: absolute; top: 2px; left: 25px; margin: 0; min-width: 17px; height: 17px; background: #fff; color: #10151b; font-size: 12px; box-shadow: 0 0 0 2px #0a0d12; }
+}
+
+/* Dispatch collapsed icon rail: remove nav labels from layout while the rail is collapsed (they were only clipped
+   by overflow and produced false contrast failures against the rail background). Buttons keep their aria-labels
+   and the hover/keyboard-open rail shows the labels again. */
+@media (max-width: 1699px) {
+  body[data-shell="b"]:not([data-rail="open"]) .rail:not(:hover):not(:has(:focus-visible)) .nv span:not(.nb) { display: none; }
+}
+@media (min-width: 1700px) {
+  body[data-shell="b"][data-rail="shut"] .rail:not(:hover):not(:has(:focus-visible)) .nv span:not(.nb) { display: none; }
+}
+
+/* Designs dialog at large-desktop auto zoom: ST.auto scales body via --z, including the top-layer dialog, so cap
+   its dimensions by --z to keep the panel inside the visual viewport and its Apply/Cancel controls reachable. */
+#designs { max-height: calc(90vh / var(--z, 1)); max-width: calc(94vw / var(--z, 1)); }

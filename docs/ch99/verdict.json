@@ -1,0 +1,227 @@
+{
+  "complete_machine_evidence": true,
+  "machine_visual_clear": false,
+  "human_review_required": true,
+  "release_accepted": false,
+  "errors": [],
+  "findings": [
+    {
+      "w": 1280,
+      "q": 0,
+      "route": "People",
+      "flags": {
+        "roster_gaps": 12
+      }
+    },
+    {
+      "w": 1280,
+      "q": 0,
+      "route": "Executive",
+      "flags": {
+        "fallback": 2
+      }
+    },
+    {
+      "w": 1280,
+      "q": 0,
+      "route": "Justice",
+      "flags": {
+        "tiny": 1
+      }
+    },
+    {
+      "w": 1280,
+      "q": 1,
+      "route": "People",
+      "flags": {
+        "roster_gaps": 12
+      }
+    },
+    {
+      "w": 1280,
+      "q": 1,
+      "route": "Executive",
+      "flags": {
+        "fallback": 2
+      }
+    },
+    {
+      "w": 1280,
+      "q": 1,
+      "route": "Justice",
+      "flags": {
+        "tiny": 1
+      }
+    },
+    {
+      "w": 1440,
+      "q": 0,
+      "route": "People",
+      "flags": {
+        "roster_gaps": 12
+      }
+    },
+    {
+      "w": 1440,
+      "q": 0,
+      "route": "Executive",
+      "flags": {
+        "fallback": 5
+      }
+    },
+    {
+      "w": 1440,
+      "q": 0,
+      "route": "Justice",
+      "flags": {
+        "tiny": 1
+      }
+    },
+    {
+      "w": 1440,
+      "q": 1,
+      "route": "Stories",
+      "flags": {
+        "fallback": 2
+      }
+    },
+    {
+      "w": 1440,
+      "q": 1,
+      "route": "People",
+      "flags": {
+        "roster_gaps": 12
+      }
+    },
+    {
+      "w": 1440,
+      "q": 1,
+      "route": "Executive",
+      "flags": {
+        "fallback": 5
+      }
+    },
+    {
+      "w": 1440,
+      "q": 1,
+      "route": "Justice",
+      "flags": {
+        "tiny": 1
+      }
+    },
+    {
+      "w": 1920,
+      "q": 0,
+      "route": "People",
+      "flags": {
+        "roster_gaps": 12
+      }
+    },
+    {
+      "w": 1920,
+      "q": 0,
+      "route": "Executive",
+      "flags": {
+        "fallback": 7
+      }
+    },
+    {
+      "w": 1920,
+      "q": 0,
+      "route": "Justice",
+      "flags": {
+        "tiny": 1
+      }
+    },
+    {
+      "w": 1920,
+      "q": 1,
+      "route": "Stories",
+      "flags": {
+        "fallback": 3
+      }
+    },
+    {
+      "w": 1920,
+      "q": 1,
+      "route": "People",
+      "flags": {
+        "roster_gaps": 12
+      }
+    },
+    {
+      "w": 1920,
+      "q": 1,
+      "route": "Executive",
+      "flags": {
+        "fallback": 7
+      }
+    },
+    {
+      "w": 1920,
+      "q": 1,
+      "route": "Justice",
+      "flags": {
+        "tiny": 1
+      }
+    },
+    {
+      "w": 2560,
+      "q": 0,
+      "route": "People",
+      "flags": {
+        "roster_gaps": 12
+      }
+    },
+    {
+      "w": 2560,
+      "q": 0,
+      "route": "Executive",
+      "flags": {
+        "clipping_candidates": 1,
+        "fallback": 7
+      }
+    },
+    {
+      "w": 2560,
+      "q": 0,
+      "route": "Justice",
+      "flags": {
+        "tiny": 1
+      }
+    },
+    {
+      "w": 2560,
+      "q": 1,
+      "route": "Stories",
+      "flags": {
+        "fallback": 3
+      }
+    },
+    {
+      "w": 2560,
+      "q": 1,
+      "route": "People",
+      "flags": {
+        "roster_gaps": 12
+      }
+    },
+    {
+      "w": 2560,
+      "q": 1,
+      "route": "Executive",
+      "flags": {
+        "clipping_candidates": 1,
+        "fallback": 7
+      }
+    },
+    {
+      "w": 2560,
+      "q": 1,
+      "route": "Justice",
+      "flags": {
+        "tiny": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+manual {"arg":"text","res":"Your lawyers will argue: the plain text and delegated authority.","cap":3,"office":null}
+appeal {"stage":"sc","old":"expired","oldRes":"Your lawyers will argue: the plain text and delegated authority.","next":[{"key":"ct1:sc","stage":"sc","due":5}],"q":2,"due":5}
+early unvisited: 2
+tie label: true
+additional safeguards {"stale":{"st":"expired","arg":null},"unauthorized":{"res":"You no longer have authority over this case.","arg":null}}
+PASS patched

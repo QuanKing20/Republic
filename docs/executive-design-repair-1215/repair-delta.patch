@@ -1,0 +1,79 @@
+diff --git a/src/govui.js b/src/govui.js
+index e148f3aa2..d70bf9663 100644
+--- a/src/govui.js
++++ b/src/govui.js
+@@ -15,7 +15,7 @@ function sceneSvg(l){const gold="#c9a24e";
+  <path d="M96 14V128M804 14V128" stroke="#8a7a52" stroke-width="3"/><path d="M96 20h56v50H96z" fill="#1f3b7a"/><circle cx="124" cy="45" r="11" fill="${gold}"/><path d="M804 20h56v50h-56z" fill="#1f3b7a" transform="translate(-56 0)"/>
+  <rect x="268" y="96" width="150" height="26" rx="3" fill="#4a3322" stroke="#6a4d33"/><rect x="274" y="122" width="9" height="16" fill="#2b1d12"/><rect x="404" y="122" width="9" height="16" fill="#2b1d12"/><path d="M330 96V80M318 80h24l-4 -14h-16z" stroke="${gold}" fill="#f1d88e" stroke-width="1.5"/></svg>`}
+ function heroH(){const l=exLv();if(!l)return"";const c=chief(l),E=G.ex,vac=ags(l).filter(a=>!headOf(a)).length,I=openI().filter(i=>i.k=="exec").length+G.bills.filter(b=>b.st=="exec"&&b.lvl==l).length,em=emOn(l),cs=G.ct.cs.filter(x=>x.st!="closed").length;
+- return`<div class="xhero">${tab==="Office"?"":bandPaintH(l==="F"?"president-office":"governor-office")}<div class="ht"><div><small>At your desk</small><h2>${l=="F"?"The Oval Office":"The Governor’s Mansion"}</h2></div><div class="m">${I?`${I} decision${I>1?"s":""} on your desk. `:"Your desk is clear. "}${vac?`${vac} department${vac>1?"s":""} without a confirmed head. `:""}${em?`Emergency powers in force. `:""}${cs?`${cs} case${cs>1?"s":""} before the courts.`:""}</div></div></div>`}
++ return`<div class="xhero">${tab==="Office"?"":scenePaintH(l==="F"?"president-office":"governor-office")}<div class="ht"><div><small>At your desk</small><h2>${l=="F"?"The Oval Office":"The Governor’s Mansion"}</h2></div><div class="m">${I?`${I} decision${I>1?"s":""} on your desk. `:"Your desk is clear. "}${vac?`${vac} department${vac>1?"s":""} without a confirmed head. `:""}${em?`Emergency powers in force. `:""}${cs?`${cs} case${cs>1?"s":""} before the courts.`:""}</div></div></div>`}
+ // ---- Executive tab
+ let XSEL="edu";const lvName=l=>l=="F"?"Federal government":`State of ${sn(G.home)}`;
+ const mtr=(v,lo,hi)=>`<span class="mtr ${v<lo?"lo":v<hi?"md":""}"><span class="mt"><i style="width:${cl(v,0,100)}%"></i></span>${Math.round(v)}</span>`;
+diff --git a/src/menu.js b/src/menu.js
+index 3b1bc3537..f377f176f 100644
+--- a/src/menu.js
++++ b/src/menu.js
+@@ -268,7 +268,8 @@ function banner(ni){if(!G||!G.me)return"";if(ni===undefined)ni=openI().length;co
+   case"Office":return""; // the Office screen renders its own command header
+   case"History":case"Courts":case"Justice":case"Economy":case"Energy":return""; // Their institutional report owns the screen title.
+   case"Legislature":return sceneH("chamber",G.off>=3?"Congress":"The legislature",esc((CHN&&CHN[CHV])||"The chamber"),"Click any seat to read that member’s dossier.","",CHV?CHV.length:3);
+-  case"Executive":return sceneH(G.off==1||G.off==2?"ceremony":"office",lv?(lv=="federal"?"The White House":"The Governor’s office"):"Executive branch",lv?esc(G.off==2?"President "+me.nm:"Governor "+me.nm):"The executive branch",lv?"Your orders, appointments, budget and crises.":"Who runs the agencies, and how well.","",5);
++  // The Executive hero right below this banner paints the officeholder's own room, so a governor's or president's banner keeps a text masthead instead of a second copy of the same plate.
++  case"Executive":return sceneH(G.off==1||G.off==2?"executive":"office",lv?(lv=="federal"?"The White House":"The Governor’s office"):"Executive branch",lv?esc(G.off==2?"President "+me.nm:"Governor "+me.nm):"The executive branch",lv?"Your orders, appointments, budget and crises.":"Who runs the agencies, and how well.","",5);
+   case"Elections":return sceneH("hq","Campaign headquarters",esc(me.nm)+" for "+sn(G.home),"Races, polls and the machine that wins them.",portrait(me,112,"priority"),11);
+   case"Stories":return sceneH(ni>3?"crisis":"people","Situation room","Developing situations","","",13);
+   case"People":return sceneH("people","Who’s who","People","Everyone who matters to your career.","",17);
+diff --git a/src/scenes.js b/src/scenes.js
+index abdd02cbc..9f8c3397c 100644
+--- a/src/scenes.js
++++ b/src/scenes.js
+@@ -149,8 +149,4 @@ function scenePaintH(key,cls="scene-paint"){
+ function officeSceneH(off,kind,seed){return scenePaintH(officeSceneKey(off))}
+ // Keep the retired vector renderer available solely as a negative calibration fixture.
+ function decorativeSceneH(kind){const distinct={hq:"campaign-hq",chamber:"legislative-chamber",draft:"drafting-room",laws:"law-library",nation:"national-atlas",press:"news-room",people:"archives"}[kind];if(distinct){const paint=scenePaintH(distinct);if(paint)return paint}const key=kind==="people"?officeSceneKey(typeof G!=="undefined"&&G?G.off:-1):kind==="chamber"||kind==="draft"||kind==="laws"?"legislative-office":kind==="office"||kind==="ceremony"?officeSceneKey(typeof G!=="undefined"&&G?G.off:-1):null;return key?scenePaintH(key):""}
+-// The desk band under a screen banner paints a room only when the banner above it does not already paint that file.
+-// The Executive banner carries the officeholder's own room; the band wants the executive they now report on, so the two
+-// differ for a legislator and coincide for a governor or a president, whose band is a strip instead of a second canvas.
+-function bandPaintH(key){const banner=officeSceneKey(typeof G!=="undefined"&&G?G.off:-1);return key===banner?"":scenePaintH(key)}
+ function gameplayStageH(screen){return screen==="Office"||screen==="People"?scenePaintH(officeSceneKey(typeof G!=="undefined"&&G?G.off:-1),"view-stage"):screen==="Legislature"?scenePaintH("legislative-office","view-stage"):""}
+diff --git a/src/ui3.css b/src/ui3.css
+index d717b692d..16b186858 100644
+--- a/src/ui3.css
++++ b/src/ui3.css
+@@ -309,9 +309,9 @@ table.lg{border-collapse:collapse;margin:5px 0 3px;font-size:11px;width:100%}tab
+ .scene .cap{background:linear-gradient(90deg,#0c151ef2,#0c151e9e 45%,#0c151e15)}
+ .xhero{min-height:110px;isolation:isolate}.xhero>.scene-paint{z-index:-1}.xhero:has(>.scene-paint.is-ready){min-height:150px}
+ .office-context .xhero{min-height:0}.office-context .xhero>.scene-paint{display:none}
+-/* One room, one picture. The band asks `bandPaintH` (scenes.js) for its room, and that helper returns nothing when the
+-   banner above it already paints the same file, so the band never shows a second copy and never shows an empty canvas:
+-   it becomes the compact desk strip below. (Verified: the Executive screen carried two `governor-office` plates.) */
++/* One room, one picture. The Executive hero below the banner paints the officeholder's own room (a painted plate in a
++   150 px band); `banner()` (menu.js) gives a governor or president a text masthead above it instead of a second copy of
++   the same file. A legislator's banner keeps their own room and the hero paints the executive they report on. */
+ @media(max-width:700px){.scene .cap{background:linear-gradient(90deg,#0c151ee8,#0c151e9e)}}
+ 
+ /* Cinematic art belongs to the scene, not a duplicated wallpaper behind every card. */
+@@ -345,21 +345,6 @@ body:before{background:radial-gradient(1000px 500px at 75% -12%,#3b35281c,transp
+ @media(max-width:700px){.mn:has(>.menu-paint.is-ready):before{background:#101923c7}}
+ 
+ 
+-/* ---- Desk band: a strip, not a second canvas ------------------------------------------------------------ */
+-/* The Executive band under the banner used to be ~1,100 x 145 px of empty dark plate when its room was suppressed,
+-   which reads as missing art. It is now a 60-80 px strip: a gold rule, the kicker and title on the left, the desk's
+-   counts on the right. The painted band stays at 150 px whenever a different room is available (`bandPaintH`). */
+-.xhero{background:linear-gradient(105deg,#0f1923,#16222d 62%,#1b2731)}
+-.xhero:not(:has(>.scene-paint.is-ready)){min-height:0}
+-.xhero:not(:has(>.scene-paint.is-ready)):after{display:none}
+-.xhero:not(:has(>.scene-paint.is-ready)) .ht{position:static;align-items:center;justify-content:space-between;gap:6px 20px;flex-wrap:wrap;padding:12px 18px 12px 20px;border-left:3px solid #b79c69;text-shadow:none}
+-.xhero:not(:has(>.scene-paint.is-ready)) .ht small{letter-spacing:.14em}
+-.xhero:not(:has(>.scene-paint.is-ready)) .ht h2{font-size:clamp(20px,1.9vw,26px);margin:1px 0 0}
+-.xhero .ht .m{display:flex;align-items:center;justify-content:flex-end;gap:2px 16px;flex-wrap:wrap;max-width:62%;text-align:right}
+-.xhero .ht .m span{position:relative;padding-left:13px}
+-.xhero .ht .m span:before{content:"";position:absolute;left:0;top:.62em;width:4px;height:4px;border-radius:50%;background:#c9a24e;opacity:.8}
+-.xhero .ht .m span:first-child{padding-left:0}
+-.xhero .ht .m span:first-child:before{display:none}
+ 
+ /* ---- Press: one row of navigation, front matter on the paper side --------------------------------------- */
+ /* Two stacked rows of tabs, with the right 40 % of both empty, read as a settings panel. The mastheads are the papers

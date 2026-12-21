@@ -1,0 +1,36 @@
+/* CH58 cross-screen graphical finish (comparison overlay). Every rule is scoped to html[data-ch58="on"];
+   with the switch off (the default) this file changes nothing. Layout and wrapping only: no data, no colour
+   palette, no art. */
+
+/* 1 · Creator: step route and preview facts at large zoom */
+html[data-ch58="on"] .op-route {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(7.4em, 1fr)); gap: 0 10px; align-items: stretch;
+}
+html[data-ch58="on"] .op-route button {
+  min-width: 0; padding-inline: 6px; text-align: center; overflow-wrap: normal; word-break: normal; hyphens: manual;
+}
+html[data-ch58="on"] .op-route button:disabled { opacity: .7; }
+html[data-ch58="on"] .op #pv dl div { flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
+html[data-ch58="on"] .op #pv dl dt { flex: 0 0 auto; white-space: nowrap; }
+html[data-ch58="on"] .op #pv dl dd { flex: 1 1 8em; min-width: 0; margin: 0; text-align: right; overflow-wrap: break-word; }
+
+/* 2 · Press: edition ordinals keep one line and one width; headline leads */
+html[data-ch58="on"] .mp-index .mp-no, html[data-ch58="on"] .ca-press .ca-story-no {
+  flex: 0 0 auto; box-sizing: content-box; min-inline-size: 2ch; margin-left: 0; text-align: right; white-space: nowrap;
+  font-variant-numeric: tabular-nums; letter-spacing: .04em; font-size: .8em; line-height: 1.5; padding-top: .45em;
+}
+html[data-ch58="on"] .mp .mp-index button[data-mp=story] { gap: .9em; }
+html[data-ch58="on"] .mp-index .mp-kicker { display: block; }
+
+/* 3 · Executive: standing record lists one case per line */
+html[data-ch58="on"] .cir-exec-record .ch58-list { margin: 0; padding: 0; list-style: none; }
+html[data-ch58="on"] .cir-exec-record .ch58-list li { margin: 0; padding: 3px 0; overflow-wrap: anywhere; }
+html[data-ch58="on"] .cir-exec-record .ch58-list li + li { border-top: 1px solid currentColor; border-top-color: color-mix(in srgb, currentColor 18%, transparent); }
+html[data-ch58="on"] .cir-exec-record .ch58-more { display: block; margin-top: 4px; opacity: .72; font-size: .86em; }
+
+/* 4 · Drafting: the action row stays above the footer */
+html[data-ch58="on"] .view[data-screen="Draft"] #tx { height: clamp(150px, calc(100vh - 700px), 260px); }
+html[data-ch58="on"] .view[data-screen="Draft"] .draft-editor > p:has(button[onclick="an()"]) {
+  position: sticky; bottom: 0; z-index: 3; margin: 0; padding: 10px 0 12px; background: var(--ch58-bar, #0d1420);
+  border-top: 1px solid rgba(244, 205, 133, .28); box-shadow: 0 -10px 14px -8px rgba(5, 8, 14, .8);
+}

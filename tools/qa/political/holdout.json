@@ -1,0 +1,9 @@
+{
+  "base": "53d2620b74f30faf434df04aa1d1fa345883a5f9",
+  "states": ["CA","OH"],
+  "seeds": [101,102,103,104,105,106],
+  "modes": [0,1,2,0,1,2],
+  "policy": "cohort",
+  "rule": "All 12 once. No replacement, no retries. Require consistent evidence for every case, at least one evidenced loss and one signed law with full capabilities. Unknown paths stay unresolved. Report counts per state and never substitute for the six release scenarios.",
+  "controls": ["threshold","hearing","passage","override","automation","missing evidence","duplicate","contradiction"]
+}

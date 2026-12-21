@@ -1,0 +1,33 @@
+--- a/src/ch107-energy.css
++++ b/src/ch107-energy.css
+@@ -1,4 +1,4 @@
+-html[data-ch107="1"] .c107-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px;align-items:start}
++html[data-ch107="1"] .c107-layout{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:14px;align-items:start}
+ html[data-ch107="1"] .c107-layout>.c{min-width:0;padding:16px}
+ html[data-ch107="1"] .c107-metrics{margin-bottom:12px;display:flex;flex-wrap:wrap;gap:6px}
+ html[data-ch107="1"] .c107-select{display:flex;gap:10px;align-items:center;margin:10px 0 14px;color:#d7dfe5;font-size:13px}
+@@ -25,5 +25,5 @@
+ html[data-ch107="1"] .c107-pipebar{display:flex;height:10px;background:#283645;border-radius:2px;overflow:hidden;margin:8px 0}
+ html[data-ch107="1"] .c107-pipebar i.permit{background:repeating-linear-gradient(135deg,#63788e 0 3px,#303f50 3px 6px)}
+ html[data-ch107="1"] .c107-project p{font-size:12px;color:#c8d4dc;margin:0}
+-@media(max-width:1100px){html[data-ch107="1"] .c107-layout{grid-template-columns:1fr}}
++/* Fit the national comparison to its actual report width at desktop UI zoom. */
+ html[data-ch107="1"] .c107-energy{column-span:all;width:100%;min-width:0}html[data-ch107="1"] .c107-table th{letter-spacing:normal;overflow-wrap:normal}html[data-ch107="1"] .c107-layout>.c{box-sizing:border-box}
+--- a/src/ch104-archive.css
++++ b/src/ch104-archive.css
+@@ -49,3 +49,15 @@
+ html[data-ch104="1"] .c104-filtergrid button{min-height:30px;font-size:13px}
+ html[data-ch104="1"] .c104-tags{margin:5px 0 0;font-size:12px}
+ }
++
++/* The world archive: preserve the wide editorial hierarchy, but let the
++   real report width (after sidebar and UI zoom) decide the column count. */
++html[data-ch104="1"] main.view[data-screen="History"]:has(.c104-controls){container:archive-report / inline-size}
++@container archive-report (max-width:999px){
++ html[data-ch104="1"] .history-report:has(>.c104-controls){columns:1!important}
++ html[data-ch104="1"] .history-report:has(.c104-controls) .cols{grid-template-columns:minmax(0,1fr)}
++}
++@container archive-report (max-width:800px){
++ html[data-ch104="1"] .c104-filtergrid{grid-template-columns:repeat(3,minmax(0,1fr))}
++ html[data-ch104="1"] .c104-filtergrid .c104-check{grid-column:span 2}
++}

@@ -1,0 +1,43 @@
+{
+  "revision": "5d00ff172758b9503bbc0fbf4383c2b8d8341d1a",
+  "full_suite": {
+    "command": "node --test tests/",
+    "tests": 1480,
+    "pass": 1480,
+    "fail": 0,
+    "skipped": 0,
+    "duration_ms": 314902.6313,
+    "exit": 0
+  },
+  "career_gate": {
+    "command": "node tools/qa/gui/career-interface.js",
+    "accepted": true,
+    "browser": "159.0.8154.6",
+    "cases": [
+      { "state": "CA", "seed": 12, "mode": 0, "status": "legislative-slice-reached", "agreements": 4 },
+      { "state": "CA", "seed": 12, "mode": 1, "status": "legislative-slice-reached", "agreements": 4 },
+      { "state": "CA", "seed": 12, "mode": 2, "status": "legislative-slice-reached", "agreements": 4 },
+      { "state": "OH", "seed": 8, "mode": 0, "status": "legislative-slice-reached", "agreements": 1 },
+      { "state": "OH", "seed": 8, "mode": 1, "status": "legislative-slice-reached", "agreements": 1 },
+      { "state": "OH", "seed": 8, "mode": 2, "status": "legislative-slice-reached", "agreements": 1 }
+    ]
+  },
+  "package_acceptance": {
+    "command": "node tools/qa/package-acceptance.js --build --os-extract --browsers=msedge,chromium",
+    "steps_passed": 10,
+    "steps_total": 10,
+    "zip_sha256": "7c35d3d681abbc8231b08fa25b4edd2a0a3fb743fe2967d6163fe9cfa0ba7e52",
+    "zip_bytes": 14603972,
+    "zip_entries": 588,
+    "os_extract_files_identical": 588,
+    "edge": "159.0.4402.55",
+    "chromium": "159.0.8154.6",
+    "quarter": 8,
+    "saved_characters_identical": 1449937
+  },
+  "purity": {
+    "src_assets_index_diff": "empty",
+    "save_version": 11,
+    "graphics_inputs_changed": false
+  }
+}

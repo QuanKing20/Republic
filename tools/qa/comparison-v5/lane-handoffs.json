@@ -1,0 +1,80 @@
+{
+  "schema": "republic.chamber-lanes/1",
+  "theme": {
+    "id": "shared-theme",
+    "label": "Shared Chamber theme",
+    "owner": "Claude (Chamber 01)",
+    "branch": "claude/chamber-design-system-1215",
+    "observedHead": "529e9109adaa7ffd057e1694889d9330bdd1f69c",
+    "pr": 287,
+    "status": "integrated_in_preview",
+    "commit": "529e9109adaa7ffd057e1694889d9330bdd1f69c",
+    "files": {
+      "chamber/chamber.css": {
+        "sha256": "86934cf4bb025cb690865cb400ccba365fc854c3d6606b5f6ad33037208092ba",
+        "gitBlob": "7ca953ef2f2e8c117fd9c73c7d1f454da8a34144"
+      },
+      "docs/chamber-01/README.md": {
+        "sha256": "e44f45ec496b1d8fc051dfeb09442bf1dce2ddb9fabdf8d2097300e8cfb97490",
+        "gitBlob": "b3ac297fa281695428c8208968ccd9984d5af7f9"
+      }
+    },
+    "transferred": {
+      "css": "src/chamber01.css",
+      "sha256": "86934cf4bb025cb690865cb400ccba365fc854c3d6606b5f6ad33037208092ba"
+    },
+    "treatments": {
+      "A": "Office A · Institutional",
+      "B": "Office B · Command desk"
+    },
+    "adapter": {
+      "themes": ["chamber-a", "chamber-b"],
+      "body": "body.chm + data-chm=a|b mounted and removed by Chamber adapter",
+      "scope": "CSS byte-exact from #287; standalone pill, Alt+Shift+C and republic.chamber01.mode storage are not loaded; Designs owns switching and preview storage remains republic.compare09"
+    },
+    "review": "Token values match Opening C; both Office alternatives are preserved and selectable as theme adapters; owner choice A vs B is not inferred; Opening C style lock is rechecked in browser evidence."
+  },
+  "art": {
+    "id": "scene-art",
+    "label": "Scene art alternatives",
+    "owner": "Freebuff 2 (Chamber 02)",
+    "branch": "freebuff/chamber-art-coherence-1215",
+    "observedHead": "839fbfa1567f5dee7275219ed57f3c6d14489b67",
+    "implementationHead": "7557c7bae12695ec9364ff7989bb241debcf1dc8",
+    "pr": 289,
+    "status": "integrated_in_preview",
+    "files": {
+      "tools/qa/chamber-art-coherence/chamber-art.css": {
+        "sourceSha256": "ceb128472c5730bb04e7bbcff364fd6acca3e0b549036951a2cbfd49220b6df6",
+        "gitBlob": "af4a4e2683f3c8651bc6b05e188df407670dd6fe",
+        "transferredSha256": "a86cb368123c5cabc91529fa28c5c1bd32627e0e2066b3b169051c0dd33b2e72"
+      },
+      "tools/qa/chamber-art-coherence/chamber-art.js": {
+        "sourceSha256": "ca858dc0eb96c8f76ea2807b69c4f7d575f9ce41abb0682e4ab9ad5f12ac66e2",
+        "gitBlob": "03fcaa6caa93ad9b34fdcd2eb339f63b7dc49780",
+        "transferredSha256": "877cff081614baee357077081a11ae33e574e26ead482704737a7019781d7b98"
+      }
+    },
+    "transferred": {
+      "css": "src/chamber-art.css",
+      "js": "src/chamber-art.js"
+    },
+    "transform": "Deterministic token-prefix reconciliation: --ca-* renamed to shared --ch-* with identical values and unchanged .ca-el/.ca-press scope; no functional code change.",
+    "treatments": {
+      "elections": {
+        "D": "Chamber Console",
+        "E": "Chamber Folio"
+      },
+      "press": {
+        "C": "Chamber Gallery",
+        "D": "Chamber Folio"
+      }
+    },
+    "art": {
+      "Elections": "plate-free; campaign-hq.webp excluded per owner direction",
+      "Press": "news-room.webp with explicit newsroom/research desk label",
+      "Poll Watch": "news-room.webp labeled; no poll-specific plate exists"
+    },
+    "review": "Pinned overlay transferred into V5 preview fields Elections D/E and Press C/D; existing groups and save namespace unchanged; owner choice is not inferred."
+  }
+}

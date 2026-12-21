@@ -1,0 +1,47 @@
+{
+  "visual_coverage_gate_pass": false,
+  "failed_cases": [
+    {
+      "seed": 7,
+      "catalog2": false,
+      "gaps": 23,
+      "leadership_gaps": 0,
+      "meta_clips": 0
+    },
+    {
+      "seed": 19,
+      "catalog2": false,
+      "gaps": 23,
+      "leadership_gaps": 0,
+      "meta_clips": 0
+    },
+    {
+      "seed": 43,
+      "catalog2": false,
+      "gaps": 27,
+      "leadership_gaps": 0,
+      "meta_clips": 0
+    },
+    {
+      "seed": 7,
+      "catalog2": true,
+      "gaps": 12,
+      "leadership_gaps": 0,
+      "meta_clips": 0
+    },
+    {
+      "seed": 19,
+      "catalog2": true,
+      "gaps": 12,
+      "leadership_gaps": 0,
+      "meta_clips": 0
+    },
+    {
+      "seed": 43,
+      "catalog2": true,
+      "gaps": 16,
+      "leadership_gaps": 0,
+      "meta_clips": 0
+    }
+  ]
+}

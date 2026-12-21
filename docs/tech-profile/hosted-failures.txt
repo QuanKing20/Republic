@@ -1,0 +1,6 @@
+#417 exact daa4bcb7b93affac420232c5171cd850128482c2, tests run 50549790364.
+Regression shard 4/4 job 155976079017: ValueError: Source differs from CH18 source-integrity manifest: src/ui.js (src/ui.js).
+Regression shard 2/4 job 155976079179: same CH18 package gate.
+Regression shard 1/4 job 155976079283: not ok 57 - V7/V8 integrates the exact qualified shell, career-navigation and CH19 national-screen sources without touching V6/V5 tooling (src/ui.js canonical LF and Git blob mismatch); not ok 159 - the evidence was measured on this revision and names the files it measured (src/menu.js actual 42583c38fab60a051770f8d5950209a23ae4b8ad vs expected c2f7475b81081a624fa9f2bc90b1ecff3d21db62).
+Regression shard 3/4 job 155976079189 success. Aggregator failure 155978561995.
+Other seven applicable hosted workflows success: portrait-preview 50549790424, visual-studio 50549790389, repository-audit 50549790367, executive-design-lock 50549790386, QA 50549790358, career-interface 50549790412, Windows compatibility 50549790388.

@@ -1,0 +1,4309 @@
+{
+  "rows": [
+    {
+      "id": "OH-1280x720-0-Office",
+      "w": 1280,
+      "h": 720,
+      "home": "OH",
+      "tab": "Office",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "9c45ce5b4ae2a0fa931fc2833ffc4c62413c01fc87bbb650a80f79799c634546",
+        "optimized": "9c45ce5b4ae2a0fa931fc2833ffc4c62413c01fc87bbb650a80f79799c634546"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 18,
+          "twoFrames": 77,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 14,
+          "twoFrames": 61,
+          "reuse": [
+            true,
+            true,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1280x720-1-Stories",
+      "w": 1280,
+      "h": 720,
+      "home": "OH",
+      "tab": "Stories",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "98749e791ad311b4ac2a592b252e825966fe08505e6b6954868b57a931ac2f0c",
+        "optimized": "98749e791ad311b4ac2a592b252e825966fe08505e6b6954868b57a931ac2f0c"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 3,
+          "twoFrames": 33,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 3,
+          "twoFrames": 47,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1280x720-2-People",
+      "w": 1280,
+      "h": 720,
+      "home": "OH",
+      "tab": "People",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "0f49fa6afb188064eb7837d19e2dc2939608947c13526ba2c1880386e946e4f6",
+        "optimized": "0f49fa6afb188064eb7837d19e2dc2939608947c13526ba2c1880386e946e4f6"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 8,
+          "twoFrames": 110,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 8,
+          "twoFrames": 120,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1280x720-3-Elections",
+      "w": 1280,
+      "h": 720,
+      "home": "OH",
+      "tab": "Elections",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "f0c4ed6bf786d508e6f0e6a3bce4491dfd6d1c55ae341ed78ce5554f63b6ca00",
+        "optimized": "f0c4ed6bf786d508e6f0e6a3bce4491dfd6d1c55ae341ed78ce5554f63b6ca00"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 13,
+          "twoFrames": 36,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 10,
+          "twoFrames": 39,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1280x720-4-Legislature",
+      "w": 1280,
+      "h": 720,
+      "home": "OH",
+      "tab": "Legislature",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "67e729e92cb2c5da9aaa6485a4dc3f6f9347224c7c8e53f1495fff1441cb8731",
+        "optimized": "67e729e92cb2c5da9aaa6485a4dc3f6f9347224c7c8e53f1495fff1441cb8731"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 15,
+          "twoFrames": 138,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 16,
+          "twoFrames": 108,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1280x720-5-Draft",
+      "w": 1280,
+      "h": 720,
+      "home": "OH",
+      "tab": "Draft",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "f81be1fff4d7973880735e0551931cce4fc3cf0493a5bcf2cf6517171dcaff95",
+        "optimized": "f81be1fff4d7973880735e0551931cce4fc3cf0493a5bcf2cf6517171dcaff95"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 5,
+          "twoFrames": 40,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 5,
+          "twoFrames": 46,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1280x720-6-Laws",
+      "w": 1280,
+      "h": 720,
+      "home": "OH",
+      "tab": "Laws",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "6f542d788fdc9a8f66cee946e06b23313c91f1c42fc67ed10ab1521d121c6638",
+        "optimized": "6f542d788fdc9a8f66cee946e06b23313c91f1c42fc67ed10ab1521d121c6638"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 2,
+          "twoFrames": 30,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 3,
+          "twoFrames": 34,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1280x720-7-Executive",
+      "w": 1280,
+      "h": 720,
+      "home": "OH",
+      "tab": "Executive",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "52583bdc84496d0fbddd0156c7aac11f8f36d1a4f7c5040ff7d4d547c5a21492",
+        "optimized": "52583bdc84496d0fbddd0156c7aac11f8f36d1a4f7c5040ff7d4d547c5a21492"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 5,
+          "twoFrames": 55,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 5,
+          "twoFrames": 46,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1280x720-8-Courts",
+      "w": 1280,
+      "h": 720,
+      "home": "OH",
+      "tab": "Courts",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "9f64575f9a3df893f84d4e50016a730943dff9c1764d0cb27fbafde54553cda7",
+        "optimized": "9f64575f9a3df893f84d4e50016a730943dff9c1764d0cb27fbafde54553cda7"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 4,
+          "twoFrames": 43,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 4,
+          "twoFrames": 43,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1280x720-9-Justice",
+      "w": 1280,
+      "h": 720,
+      "home": "OH",
+      "tab": "Justice",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "5745c7248d16293d574a41c14149df87439a8499221e6c1df01029424309b6de",
+        "optimized": "5745c7248d16293d574a41c14149df87439a8499221e6c1df01029424309b6de"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 4,
+          "twoFrames": 31,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 4,
+          "twoFrames": 43,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1280x720-10-State",
+      "w": 1280,
+      "h": 720,
+      "home": "OH",
+      "tab": "State",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "9c1575f166795b3f514e9d2142d83bf7c4d9f993ddbd1249b7538c9304623123",
+        "optimized": "9c1575f166795b3f514e9d2142d83bf7c4d9f993ddbd1249b7538c9304623123"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 6,
+          "twoFrames": 45,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 7,
+          "twoFrames": 32,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1280x720-11-Economy",
+      "w": 1280,
+      "h": 720,
+      "home": "OH",
+      "tab": "Economy",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "427663bbd93d02427026f6f4ce50e08c0e8787af41442eb90ab4fe547865e5e9",
+        "optimized": "427663bbd93d02427026f6f4ce50e08c0e8787af41442eb90ab4fe547865e5e9"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 3,
+          "twoFrames": 45,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 4,
+          "twoFrames": 46,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1280x720-12-Energy",
+      "w": 1280,
+      "h": 720,
+      "home": "OH",
+      "tab": "Energy",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "9d1bd2cec7bc7fc6f072654d7a1fe6d385d70a046bcceaf3b821a467b239af47",
+        "optimized": "9d1bd2cec7bc7fc6f072654d7a1fe6d385d70a046bcceaf3b821a467b239af47"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 4,
+          "twoFrames": 48,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 3,
+          "twoFrames": 34,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1280x720-13-News",
+      "w": 1280,
+      "h": 720,
+      "home": "OH",
+      "tab": "News",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "754c72f6a0cda355f806c288b95945d88ca4df9c5af2cfe4a6a22265e5244b00",
+        "optimized": "754c72f6a0cda355f806c288b95945d88ca4df9c5af2cfe4a6a22265e5244b00"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 6,
+          "twoFrames": 38,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 7,
+          "twoFrames": 48,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1280x720-14-History",
+      "w": 1280,
+      "h": 720,
+      "home": "OH",
+      "tab": "History",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "dce0570dfa4a19f32dd0a64a1b6053f0c2179e5d15f039877f1ab8055c0b4f56",
+        "optimized": "dce0570dfa4a19f32dd0a64a1b6053f0c2179e5d15f039877f1ab8055c0b4f56"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 3,
+          "twoFrames": 43,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 3,
+          "twoFrames": 32,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1280x720-15-Office",
+      "w": 1280,
+      "h": 720,
+      "home": "OH",
+      "tab": "Office",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "9c45ce5b4ae2a0fa931fc2833ffc4c62413c01fc87bbb650a80f79799c634546",
+        "optimized": "9c45ce5b4ae2a0fa931fc2833ffc4c62413c01fc87bbb650a80f79799c634546"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 4,
+          "twoFrames": 34,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 4,
+          "twoFrames": 32,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1280x720-0-Office",
+      "w": 1280,
+      "h": 720,
+      "home": "CA",
+      "tab": "Office",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "c23f771c920d3e27dbef8f883cac76482fea9ea70266d5d5dfc2e94099472336",
+        "optimized": "c23f771c920d3e27dbef8f883cac76482fea9ea70266d5d5dfc2e94099472336"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 11,
+          "twoFrames": 45,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 10,
+          "twoFrames": 41,
+          "reuse": [
+            true,
+            true,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1280x720-1-Stories",
+      "w": 1280,
+      "h": 720,
+      "home": "CA",
+      "tab": "Stories",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "beaf4959aca8c8acd09faccef558df0de7d86e3608c2c678578065697af45598",
+        "optimized": "beaf4959aca8c8acd09faccef558df0de7d86e3608c2c678578065697af45598"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 5,
+          "twoFrames": 52,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 5,
+          "twoFrames": 71,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1280x720-2-People",
+      "w": 1280,
+      "h": 720,
+      "home": "CA",
+      "tab": "People",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "4c90428686ca0cbbe0364e43b4d08b7ea1d90f3d0f69c24f7fe95cd14aebd646",
+        "optimized": "4c90428686ca0cbbe0364e43b4d08b7ea1d90f3d0f69c24f7fe95cd14aebd646"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 14,
+          "twoFrames": 135,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 20,
+          "twoFrames": 170,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1280x720-3-Elections",
+      "w": 1280,
+      "h": 720,
+      "home": "CA",
+      "tab": "Elections",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "5d8bd0a4950e19534acad404e0098fbd6fdb80d59fcebe195dce650d15c83823",
+        "optimized": "5d8bd0a4950e19534acad404e0098fbd6fdb80d59fcebe195dce650d15c83823"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 15,
+          "twoFrames": 47,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 15,
+          "twoFrames": 58,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1280x720-4-Legislature",
+      "w": 1280,
+      "h": 720,
+      "home": "CA",
+      "tab": "Legislature",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "d5567a4893e3ff51c8e417d4eab096eb6c366182352ad8a26a218cc68c940169",
+        "optimized": "d5567a4893e3ff51c8e417d4eab096eb6c366182352ad8a26a218cc68c940169"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 13,
+          "twoFrames": 69,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 12,
+          "twoFrames": 67,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1280x720-5-Draft",
+      "w": 1280,
+      "h": 720,
+      "home": "CA",
+      "tab": "Draft",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "5053a5b4fc4a1dadb2e405aaf3c325e25c336c5e7132738c256d67e141b83d26",
+        "optimized": "5053a5b4fc4a1dadb2e405aaf3c325e25c336c5e7132738c256d67e141b83d26"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 5,
+          "twoFrames": 32,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 5,
+          "twoFrames": 35,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1280x720-6-Laws",
+      "w": 1280,
+      "h": 720,
+      "home": "CA",
+      "tab": "Laws",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "2e132e39b2c0e7bbce85e48ef850af396c7d2c022e8c4767c58649544685c396",
+        "optimized": "2e132e39b2c0e7bbce85e48ef850af396c7d2c022e8c4767c58649544685c396"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 3,
+          "twoFrames": 43,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 3,
+          "twoFrames": 42,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1280x720-7-Executive",
+      "w": 1280,
+      "h": 720,
+      "home": "CA",
+      "tab": "Executive",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "8e091c4dffac99bf411d71e3732737606c76bac68d1db700a88804a41b040cc0",
+        "optimized": "8e091c4dffac99bf411d71e3732737606c76bac68d1db700a88804a41b040cc0"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 4,
+          "twoFrames": 40,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 4,
+          "twoFrames": 54,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1280x720-8-Courts",
+      "w": 1280,
+      "h": 720,
+      "home": "CA",
+      "tab": "Courts",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "5cc0f3b64ea4a368dc22e524a0b15f7d627df765c943b09088b002b27c3d234b",
+        "optimized": "5cc0f3b64ea4a368dc22e524a0b15f7d627df765c943b09088b002b27c3d234b"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 14,
+          "twoFrames": 74,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 5,
+          "twoFrames": 46,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1280x720-9-Justice",
+      "w": 1280,
+      "h": 720,
+      "home": "CA",
+      "tab": "Justice",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "cc6ce6060669bbaa4f8cfa981d73e997ff87312797bdd59af9cdc1a39c6b17a5",
+        "optimized": "cc6ce6060669bbaa4f8cfa981d73e997ff87312797bdd59af9cdc1a39c6b17a5"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 4,
+          "twoFrames": 37,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 4,
+          "twoFrames": 31,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1280x720-10-State",
+      "w": 1280,
+      "h": 720,
+      "home": "CA",
+      "tab": "State",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "ee2cce9c5cbd4ad8f1ea34c677997752f2cca341ae11986d4611bfd2685fb424",
+        "optimized": "ee2cce9c5cbd4ad8f1ea34c677997752f2cca341ae11986d4611bfd2685fb424"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 7,
+          "twoFrames": 46,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 6,
+          "twoFrames": 39,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1280x720-11-Economy",
+      "w": 1280,
+      "h": 720,
+      "home": "CA",
+      "tab": "Economy",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "0b937ffca128473ec93cd047a87a502cd9924964a5aa5000ec2ae58709470fbe",
+        "optimized": "0b937ffca128473ec93cd047a87a502cd9924964a5aa5000ec2ae58709470fbe"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 3,
+          "twoFrames": 42,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 11,
+          "twoFrames": 72,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1280x720-12-Energy",
+      "w": 1280,
+      "h": 720,
+      "home": "CA",
+      "tab": "Energy",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "caecec520993caa244d9947c1698218a1436dd778189481a9a19bf4e417160d2",
+        "optimized": "caecec520993caa244d9947c1698218a1436dd778189481a9a19bf4e417160d2"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 4,
+          "twoFrames": 41,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 4,
+          "twoFrames": 44,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1280x720-13-News",
+      "w": 1280,
+      "h": 720,
+      "home": "CA",
+      "tab": "News",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "091c47bb1746174a27fef6fe2463ebcaa3a88bd432dcd1ef73c6865671ef0185",
+        "optimized": "091c47bb1746174a27fef6fe2463ebcaa3a88bd432dcd1ef73c6865671ef0185"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 5,
+          "twoFrames": 42,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 6,
+          "twoFrames": 40,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1280x720-14-History",
+      "w": 1280,
+      "h": 720,
+      "home": "CA",
+      "tab": "History",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "64635511370a94b655e8f676cac1b7a05f8e589636713df9fa8d28b8ed072391",
+        "optimized": "64635511370a94b655e8f676cac1b7a05f8e589636713df9fa8d28b8ed072391"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 3,
+          "twoFrames": 44,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 3,
+          "twoFrames": 32,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1280x720-15-Office",
+      "w": 1280,
+      "h": 720,
+      "home": "CA",
+      "tab": "Office",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "c23f771c920d3e27dbef8f883cac76482fea9ea70266d5d5dfc2e94099472336",
+        "optimized": "c23f771c920d3e27dbef8f883cac76482fea9ea70266d5d5dfc2e94099472336"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 11,
+          "twoFrames": 40,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 13,
+          "twoFrames": 30,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1440x900-0-Office",
+      "w": 1440,
+      "h": 900,
+      "home": "OH",
+      "tab": "Office",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "5910413107dc5cdb18359ba0d3867708e72dae997d0dee487f34d87ecc521435",
+        "optimized": "5910413107dc5cdb18359ba0d3867708e72dae997d0dee487f34d87ecc521435"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 17,
+          "twoFrames": 57,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 18,
+          "twoFrames": 57,
+          "reuse": [
+            true,
+            true,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1440x900-1-Stories",
+      "w": 1440,
+      "h": 900,
+      "home": "OH",
+      "tab": "Stories",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "c5661f520215f7809dff76abefee3cd53ec0a9b072de1608cef68d16ddd77f4f",
+        "optimized": "c5661f520215f7809dff76abefee3cd53ec0a9b072de1608cef68d16ddd77f4f"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 4,
+          "twoFrames": 49,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 3,
+          "twoFrames": 49,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1440x900-2-People",
+      "w": 1440,
+      "h": 900,
+      "home": "OH",
+      "tab": "People",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "c5630730eb7d214093a5b0be9a4173051f307d3005a5d90457e7d710438034be",
+        "optimized": "c5630730eb7d214093a5b0be9a4173051f307d3005a5d90457e7d710438034be"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 8,
+          "twoFrames": 95,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 12,
+          "twoFrames": 143,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1440x900-3-Elections",
+      "w": 1440,
+      "h": 900,
+      "home": "OH",
+      "tab": "Elections",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "0700e242050b52b64cbc8457a8cd76a4d48c31ff1238d60deef1834b840aecd1",
+        "optimized": "0700e242050b52b64cbc8457a8cd76a4d48c31ff1238d60deef1834b840aecd1"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 11,
+          "twoFrames": 32,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 12,
+          "twoFrames": 44,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1440x900-4-Legislature",
+      "w": 1440,
+      "h": 900,
+      "home": "OH",
+      "tab": "Legislature",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "b5420c9a04fa0447baa726c30ab38b94a469c845ce49a6ca0eb3d6035946bc74",
+        "optimized": "b5420c9a04fa0447baa726c30ab38b94a469c845ce49a6ca0eb3d6035946bc74"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 12,
+          "twoFrames": 111,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 13,
+          "twoFrames": 99,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1440x900-5-Draft",
+      "w": 1440,
+      "h": 900,
+      "home": "OH",
+      "tab": "Draft",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "c76f530f5baad61cd3482299af8b5f81fb23061b6494b41c7f8aa330440dd1a9",
+        "optimized": "c76f530f5baad61cd3482299af8b5f81fb23061b6494b41c7f8aa330440dd1a9"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 4,
+          "twoFrames": 39,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 5,
+          "twoFrames": 43,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1440x900-6-Laws",
+      "w": 1440,
+      "h": 900,
+      "home": "OH",
+      "tab": "Laws",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "5468b3c38603bb754e3b746442768b57a65114431b943adc3058ade8137bcb64",
+        "optimized": "5468b3c38603bb754e3b746442768b57a65114431b943adc3058ade8137bcb64"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 3,
+          "twoFrames": 45,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 2,
+          "twoFrames": 31,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1440x900-7-Executive",
+      "w": 1440,
+      "h": 900,
+      "home": "OH",
+      "tab": "Executive",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "9aee04ede7446cdebec951e015f14b86aa8367aaac2e1e9e50d97b63aebe2430",
+        "optimized": "9aee04ede7446cdebec951e015f14b86aa8367aaac2e1e9e50d97b63aebe2430"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 4,
+          "twoFrames": 48,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 6,
+          "twoFrames": 48,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1440x900-8-Courts",
+      "w": 1440,
+      "h": 900,
+      "home": "OH",
+      "tab": "Courts",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "749022a1e7cdfe45f45753454c55a90dc5c17a678939bf03137dd47ab50c9559",
+        "optimized": "749022a1e7cdfe45f45753454c55a90dc5c17a678939bf03137dd47ab50c9559"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 5,
+          "twoFrames": 52,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 4,
+          "twoFrames": 47,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1440x900-9-Justice",
+      "w": 1440,
+      "h": 900,
+      "home": "OH",
+      "tab": "Justice",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "61383428c52a34de5ddf8f309cd8ad24d83ddad6425482ef493e77356dc06943",
+        "optimized": "61383428c52a34de5ddf8f309cd8ad24d83ddad6425482ef493e77356dc06943"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 4,
+          "twoFrames": 31,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 4,
+          "twoFrames": 46,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1440x900-10-State",
+      "w": 1440,
+      "h": 900,
+      "home": "OH",
+      "tab": "State",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "38a8ab2c45ae0725c68c8e0361bc5d9173d73d2bffdc0c02a45dc7dc808242ff",
+        "optimized": "38a8ab2c45ae0725c68c8e0361bc5d9173d73d2bffdc0c02a45dc7dc808242ff"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 8,
+          "twoFrames": 46,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 8,
+          "twoFrames": 44,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1440x900-11-Economy",
+      "w": 1440,
+      "h": 900,
+      "home": "OH",
+      "tab": "Economy",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "46a47af5d61f6b12e4430e46fa30498f9bba2fcd7f23a6ef8da508d86389603e",
+        "optimized": "46a47af5d61f6b12e4430e46fa30498f9bba2fcd7f23a6ef8da508d86389603e"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 3,
+          "twoFrames": 49,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 3,
+          "twoFrames": 55,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1440x900-12-Energy",
+      "w": 1440,
+      "h": 900,
+      "home": "OH",
+      "tab": "Energy",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "e1fc7db5489b68057b9abbb00ce742612a2d073184a0b1cadae7007debe8dd34",
+        "optimized": "e1fc7db5489b68057b9abbb00ce742612a2d073184a0b1cadae7007debe8dd34"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 4,
+          "twoFrames": 47,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 3,
+          "twoFrames": 31,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1440x900-13-News",
+      "w": 1440,
+      "h": 900,
+      "home": "OH",
+      "tab": "News",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "d9d4aef1caba7fcb1eb7b24405b97bfaa0f53936b778af35388f4ddf24eb8bbd",
+        "optimized": "d9d4aef1caba7fcb1eb7b24405b97bfaa0f53936b778af35388f4ddf24eb8bbd"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 6,
+          "twoFrames": 48,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 6,
+          "twoFrames": 31,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1440x900-14-History",
+      "w": 1440,
+      "h": 900,
+      "home": "OH",
+      "tab": "History",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "14d66786bd2b70472da8799c0ba707a98702bfbf3e725b7fe069ea91e99f047b",
+        "optimized": "14d66786bd2b70472da8799c0ba707a98702bfbf3e725b7fe069ea91e99f047b"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 5,
+          "twoFrames": 43,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 4,
+          "twoFrames": 36,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1440x900-15-Office",
+      "w": 1440,
+      "h": 900,
+      "home": "OH",
+      "tab": "Office",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "5910413107dc5cdb18359ba0d3867708e72dae997d0dee487f34d87ecc521435",
+        "optimized": "5910413107dc5cdb18359ba0d3867708e72dae997d0dee487f34d87ecc521435"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 3,
+          "twoFrames": 28,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 3,
+          "twoFrames": 43,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1440x900-0-Office",
+      "w": 1440,
+      "h": 900,
+      "home": "CA",
+      "tab": "Office",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "926f2b6d2e1f26465c08eb020100948a6ee76ecbc0fee8250a9de7dbfe4566a3",
+        "optimized": "926f2b6d2e1f26465c08eb020100948a6ee76ecbc0fee8250a9de7dbfe4566a3"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 12,
+          "twoFrames": 62,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 10,
+          "twoFrames": 38,
+          "reuse": [
+            true,
+            true,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1440x900-1-Stories",
+      "w": 1440,
+      "h": 900,
+      "home": "CA",
+      "tab": "Stories",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "c191b7d491719b142e59dde18dc59d757ab31cb5dae01a14c6876ec53d20dfc7",
+        "optimized": "c191b7d491719b142e59dde18dc59d757ab31cb5dae01a14c6876ec53d20dfc7"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 4,
+          "twoFrames": 50,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 4,
+          "twoFrames": 54,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1440x900-2-People",
+      "w": 1440,
+      "h": 900,
+      "home": "CA",
+      "tab": "People",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "65bdb4dda7cf00d2210a75f21755024c93b25bbd9a4d09c81e8c8573d43f2078",
+        "optimized": "65bdb4dda7cf00d2210a75f21755024c93b25bbd9a4d09c81e8c8573d43f2078"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 13,
+          "twoFrames": 101,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 12,
+          "twoFrames": 106,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1440x900-3-Elections",
+      "w": 1440,
+      "h": 900,
+      "home": "CA",
+      "tab": "Elections",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "dddbdd0bc758ddc10bd8d0494b5f2f7ef37f1a1d217e945d371472a276a2b644",
+        "optimized": "dddbdd0bc758ddc10bd8d0494b5f2f7ef37f1a1d217e945d371472a276a2b644"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 15,
+          "twoFrames": 48,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 15,
+          "twoFrames": 56,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1440x900-4-Legislature",
+      "w": 1440,
+      "h": 900,
+      "home": "CA",
+      "tab": "Legislature",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "37b73cc2040586a0cf35a0da02a8f8aa1ab26826553038dbd8f232f083ceab5e",
+        "optimized": "37b73cc2040586a0cf35a0da02a8f8aa1ab26826553038dbd8f232f083ceab5e"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 11,
+          "twoFrames": 88,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 12,
+          "twoFrames": 90,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1440x900-5-Draft",
+      "w": 1440,
+      "h": 900,
+      "home": "CA",
+      "tab": "Draft",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "d3d193dc5004cfe7e62d5a2be6743683a3d94013787af0c99c6258a3b80748eb",
+        "optimized": "d3d193dc5004cfe7e62d5a2be6743683a3d94013787af0c99c6258a3b80748eb"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 5,
+          "twoFrames": 39,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 5,
+          "twoFrames": 43,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1440x900-6-Laws",
+      "w": 1440,
+      "h": 900,
+      "home": "CA",
+      "tab": "Laws",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "7617505570ed55d674f6491e76406c9469e07850f4d6632178db5905554daf91",
+        "optimized": "7617505570ed55d674f6491e76406c9469e07850f4d6632178db5905554daf91"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 3,
+          "twoFrames": 31,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 3,
+          "twoFrames": 31,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1440x900-7-Executive",
+      "w": 1440,
+      "h": 900,
+      "home": "CA",
+      "tab": "Executive",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "496e3230c5f6c0ad4af18111cdf2ae33a2659795e86e8cbda7344b7e78575900",
+        "optimized": "496e3230c5f6c0ad4af18111cdf2ae33a2659795e86e8cbda7344b7e78575900"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 4,
+          "twoFrames": 40,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 4,
+          "twoFrames": 48,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1440x900-8-Courts",
+      "w": 1440,
+      "h": 900,
+      "home": "CA",
+      "tab": "Courts",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "b60b173156036d381e232d43fe731a74e91a214574a5c8bcbafabea1819975e0",
+        "optimized": "b60b173156036d381e232d43fe731a74e91a214574a5c8bcbafabea1819975e0"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 4,
+          "twoFrames": 49,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 4,
+          "twoFrames": 34,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1440x900-9-Justice",
+      "w": 1440,
+      "h": 900,
+      "home": "CA",
+      "tab": "Justice",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "2e172bc29245e119cb0e3136553d3fc683dfa61c05e88cbe558699e809d58423",
+        "optimized": "2e172bc29245e119cb0e3136553d3fc683dfa61c05e88cbe558699e809d58423"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 4,
+          "twoFrames": 44,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 6,
+          "twoFrames": 36,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1440x900-10-State",
+      "w": 1440,
+      "h": 900,
+      "home": "CA",
+      "tab": "State",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "0cd7d5cc9419f7a2fcf5f83647c61305dcb07e77f4e504faa3ced0c377ae3635",
+        "optimized": "0cd7d5cc9419f7a2fcf5f83647c61305dcb07e77f4e504faa3ced0c377ae3635"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 7,
+          "twoFrames": 34,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 6,
+          "twoFrames": 40,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1440x900-11-Economy",
+      "w": 1440,
+      "h": 900,
+      "home": "CA",
+      "tab": "Economy",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "8fa53070b4271b62d4f224345c41536fd420662a588ade2a9f5bb5e2663cf5e5",
+        "optimized": "8fa53070b4271b62d4f224345c41536fd420662a588ade2a9f5bb5e2663cf5e5"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 4,
+          "twoFrames": 44,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 4,
+          "twoFrames": 60,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1440x900-12-Energy",
+      "w": 1440,
+      "h": 900,
+      "home": "CA",
+      "tab": "Energy",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "9b9457c05fb8ceb3d11e528e76e94fa83d5f85963cef52132213434f5f902f3f",
+        "optimized": "9b9457c05fb8ceb3d11e528e76e94fa83d5f85963cef52132213434f5f902f3f"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 5,
+          "twoFrames": 38,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 4,
+          "twoFrames": 32,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1440x900-13-News",
+      "w": 1440,
+      "h": 900,
+      "home": "CA",
+      "tab": "News",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "5acf6f212ac0b7b75999226b78b0fd0090140752da98812db1a2a867af63639c",
+        "optimized": "5acf6f212ac0b7b75999226b78b0fd0090140752da98812db1a2a867af63639c"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 5,
+          "twoFrames": 44,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 5,
+          "twoFrames": 30,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1440x900-14-History",
+      "w": 1440,
+      "h": 900,
+      "home": "CA",
+      "tab": "History",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "d01660ffef454fbc4f7c0c422af70a95868609e73e2d33abe014d1d4ecb1550a",
+        "optimized": "d01660ffef454fbc4f7c0c422af70a95868609e73e2d33abe014d1d4ecb1550a"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 3,
+          "twoFrames": 31,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 2,
+          "twoFrames": 40,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1440x900-15-Office",
+      "w": 1440,
+      "h": 900,
+      "home": "CA",
+      "tab": "Office",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "926f2b6d2e1f26465c08eb020100948a6ee76ecbc0fee8250a9de7dbfe4566a3",
+        "optimized": "926f2b6d2e1f26465c08eb020100948a6ee76ecbc0fee8250a9de7dbfe4566a3"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 11,
+          "twoFrames": 38,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 12,
+          "twoFrames": 44,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1920x1080-0-Office",
+      "w": 1920,
+      "h": 1080,
+      "home": "OH",
+      "tab": "Office",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "89b8bbbffac1076f51b968c30b18c140ddadd8dbc293938520fc27b00c0b58a4",
+        "optimized": "89b8bbbffac1076f51b968c30b18c140ddadd8dbc293938520fc27b00c0b58a4"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 21,
+          "twoFrames": 66,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 15,
+          "twoFrames": 51,
+          "reuse": [
+            true,
+            true,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1920x1080-1-Stories",
+      "w": 1920,
+      "h": 1080,
+      "home": "OH",
+      "tab": "Stories",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "e85fb6269b5c32943dca0267acb10718896ee36752c9618e5ade17ce5e2b67b2",
+        "optimized": "e85fb6269b5c32943dca0267acb10718896ee36752c9618e5ade17ce5e2b67b2"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 3,
+          "twoFrames": 30,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 3,
+          "twoFrames": 38,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1920x1080-2-People",
+      "w": 1920,
+      "h": 1080,
+      "home": "OH",
+      "tab": "People",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "1f22a4144624f39f6205b21923c04a3e09e89cf7f2c8de0b86f572da3c75283f",
+        "optimized": "1f22a4144624f39f6205b21923c04a3e09e89cf7f2c8de0b86f572da3c75283f"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 9,
+          "twoFrames": 108,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 9,
+          "twoFrames": 105,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1920x1080-3-Elections",
+      "w": 1920,
+      "h": 1080,
+      "home": "OH",
+      "tab": "Elections",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "32f53bb21805e03b21aadb4701e752de092e0a9d0fd478b12036095a67347a97",
+        "optimized": "32f53bb21805e03b21aadb4701e752de092e0a9d0fd478b12036095a67347a97"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 10,
+          "twoFrames": 37,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 11,
+          "twoFrames": 36,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1920x1080-4-Legislature",
+      "w": 1920,
+      "h": 1080,
+      "home": "OH",
+      "tab": "Legislature",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "9a0028d6f1fcbed8165bf7641a7c3f8734139d1d295f9e59d73f01b0a2e61749",
+        "optimized": "9a0028d6f1fcbed8165bf7641a7c3f8734139d1d295f9e59d73f01b0a2e61749"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 13,
+          "twoFrames": 98,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 15,
+          "twoFrames": 120,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1920x1080-5-Draft",
+      "w": 1920,
+      "h": 1080,
+      "home": "OH",
+      "tab": "Draft",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "8a3b09e1917290ff5f642062d8eebeacf2d1bdaff1cf71927d170615ca95cc1c",
+        "optimized": "8a3b09e1917290ff5f642062d8eebeacf2d1bdaff1cf71927d170615ca95cc1c"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 5,
+          "twoFrames": 30,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 5,
+          "twoFrames": 37,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1920x1080-6-Laws",
+      "w": 1920,
+      "h": 1080,
+      "home": "OH",
+      "tab": "Laws",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "5a678913c1e9363aa25eca48933400ce4416832c7e823cf9bba372b028e8de2c",
+        "optimized": "5a678913c1e9363aa25eca48933400ce4416832c7e823cf9bba372b028e8de2c"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 3,
+          "twoFrames": 41,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 3,
+          "twoFrames": 30,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1920x1080-7-Executive",
+      "w": 1920,
+      "h": 1080,
+      "home": "OH",
+      "tab": "Executive",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "b666fc2eceb41002588a5ab7a3be79e33dad6f53178a1243bcfdff3f3a87b812",
+        "optimized": "b666fc2eceb41002588a5ab7a3be79e33dad6f53178a1243bcfdff3f3a87b812"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 5,
+          "twoFrames": 53,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 6,
+          "twoFrames": 40,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1920x1080-8-Courts",
+      "w": 1920,
+      "h": 1080,
+      "home": "OH",
+      "tab": "Courts",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "dcb06e93b710dc84e34f7859c720515f886eb1c3615927bf22712619e8a302fb",
+        "optimized": "dcb06e93b710dc84e34f7859c720515f886eb1c3615927bf22712619e8a302fb"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 5,
+          "twoFrames": 48,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 5,
+          "twoFrames": 41,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1920x1080-9-Justice",
+      "w": 1920,
+      "h": 1080,
+      "home": "OH",
+      "tab": "Justice",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "7a294da4fbc6d919f7783ff8dfe8a8de725af76f0d9defb940fb51bf9bb33b93",
+        "optimized": "7a294da4fbc6d919f7783ff8dfe8a8de725af76f0d9defb940fb51bf9bb33b93"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 3,
+          "twoFrames": 30,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 5,
+          "twoFrames": 43,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1920x1080-10-State",
+      "w": 1920,
+      "h": 1080,
+      "home": "OH",
+      "tab": "State",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "23776955ddb2f1612224ee6efd2808c10f7d05216dd46ca746b86f5647c8a986",
+        "optimized": "23776955ddb2f1612224ee6efd2808c10f7d05216dd46ca746b86f5647c8a986"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 7,
+          "twoFrames": 50,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 7,
+          "twoFrames": 30,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1920x1080-11-Economy",
+      "w": 1920,
+      "h": 1080,
+      "home": "OH",
+      "tab": "Economy",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "4ba2203af9b0c888545144671826ee91e7d74cc34d1a529f93b7986d47e4b6fe",
+        "optimized": "4ba2203af9b0c888545144671826ee91e7d74cc34d1a529f93b7986d47e4b6fe"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 3,
+          "twoFrames": 38,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 4,
+          "twoFrames": 37,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1920x1080-12-Energy",
+      "w": 1920,
+      "h": 1080,
+      "home": "OH",
+      "tab": "Energy",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "5f1734976e2cbb3999e57ac93126b07372bc22a151ef7396669723ba8d64631b",
+        "optimized": "5f1734976e2cbb3999e57ac93126b07372bc22a151ef7396669723ba8d64631b"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 5,
+          "twoFrames": 55,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 3,
+          "twoFrames": 43,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1920x1080-13-News",
+      "w": 1920,
+      "h": 1080,
+      "home": "OH",
+      "tab": "News",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "3a711afcbcd1e2e26430b0fa35c54d90757f88c21c99e34cded86e5951c7b71d",
+        "optimized": "3a711afcbcd1e2e26430b0fa35c54d90757f88c21c99e34cded86e5951c7b71d"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 6,
+          "twoFrames": 43,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 11,
+          "twoFrames": 46,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1920x1080-14-History",
+      "w": 1920,
+      "h": 1080,
+      "home": "OH",
+      "tab": "History",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "03dc54ad6ea7c31b31ceb548a366bacdd9108dea500730ad34655258e22171d9",
+        "optimized": "03dc54ad6ea7c31b31ceb548a366bacdd9108dea500730ad34655258e22171d9"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 4,
+          "twoFrames": 43,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 3,
+          "twoFrames": 32,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "OH-1920x1080-15-Office",
+      "w": 1920,
+      "h": 1080,
+      "home": "OH",
+      "tab": "Office",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "89b8bbbffac1076f51b968c30b18c140ddadd8dbc293938520fc27b00c0b58a4",
+        "optimized": "89b8bbbffac1076f51b968c30b18c140ddadd8dbc293938520fc27b00c0b58a4"
+      },
+      "state": "93dbe7b665a20aa93eb620cc65cfc7932ded6fbd15abd25a3a03ba5f87f39aba",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 3,
+          "twoFrames": 46,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 5,
+          "twoFrames": 44,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1920x1080-0-Office",
+      "w": 1920,
+      "h": 1080,
+      "home": "CA",
+      "tab": "Office",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "ce5492dc686253953c75971c94a030a9ec4c3a31113e22c83b90c31bee57e30a",
+        "optimized": "ce5492dc686253953c75971c94a030a9ec4c3a31113e22c83b90c31bee57e30a"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 11,
+          "twoFrames": 40,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 10,
+          "twoFrames": 37,
+          "reuse": [
+            true,
+            true,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1920x1080-1-Stories",
+      "w": 1920,
+      "h": 1080,
+      "home": "CA",
+      "tab": "Stories",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "202941e45dfb55b464a3d050b8457b7e06ec4866ec0f90364c4ee887046212d9",
+        "optimized": "202941e45dfb55b464a3d050b8457b7e06ec4866ec0f90364c4ee887046212d9"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 5,
+          "twoFrames": 57,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 7,
+          "twoFrames": 67,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1920x1080-2-People",
+      "w": 1920,
+      "h": 1080,
+      "home": "CA",
+      "tab": "People",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "88fcfb4b77fb258ad3f33581faf2846b9e9861a63f21caf03961427f3a4b9d45",
+        "optimized": "88fcfb4b77fb258ad3f33581faf2846b9e9861a63f21caf03961427f3a4b9d45"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 12,
+          "twoFrames": 104,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 11,
+          "twoFrames": 108,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1920x1080-3-Elections",
+      "w": 1920,
+      "h": 1080,
+      "home": "CA",
+      "tab": "Elections",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "09ace307660b620baacdd8c8142413f749b26bb3738b469fc6dd963346fac817",
+        "optimized": "09ace307660b620baacdd8c8142413f749b26bb3738b469fc6dd963346fac817"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 16,
+          "twoFrames": 48,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 19,
+          "twoFrames": 62,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1920x1080-4-Legislature",
+      "w": 1920,
+      "h": 1080,
+      "home": "CA",
+      "tab": "Legislature",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "fbb68d44b7691161c50460254a3049119323442c847bdd8ceb8b53972eaf0fb7",
+        "optimized": "fbb68d44b7691161c50460254a3049119323442c847bdd8ceb8b53972eaf0fb7"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 11,
+          "twoFrames": 65,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 12,
+          "twoFrames": 93,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1920x1080-5-Draft",
+      "w": 1920,
+      "h": 1080,
+      "home": "CA",
+      "tab": "Draft",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "bbfb081e3c7b65d729eb34c67403e8bb242ac75ba5aab8c02b6651858d276add",
+        "optimized": "bbfb081e3c7b65d729eb34c67403e8bb242ac75ba5aab8c02b6651858d276add"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 4,
+          "twoFrames": 40,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 8,
+          "twoFrames": 49,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1920x1080-6-Laws",
+      "w": 1920,
+      "h": 1080,
+      "home": "CA",
+      "tab": "Laws",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "db2426350bb1c4cef89dbda386fe1d2c9f6a32f1b000d8c075b9eb56e0debe9d",
+        "optimized": "db2426350bb1c4cef89dbda386fe1d2c9f6a32f1b000d8c075b9eb56e0debe9d"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 2,
+          "twoFrames": 41,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 2,
+          "twoFrames": 31,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1920x1080-7-Executive",
+      "w": 1920,
+      "h": 1080,
+      "home": "CA",
+      "tab": "Executive",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "33e3e40dbd2c920c942fa296a9f4510b90dd035d7023affb9d924bac47317041",
+        "optimized": "33e3e40dbd2c920c942fa296a9f4510b90dd035d7023affb9d924bac47317041"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 4,
+          "twoFrames": 45,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 4,
+          "twoFrames": 50,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1920x1080-8-Courts",
+      "w": 1920,
+      "h": 1080,
+      "home": "CA",
+      "tab": "Courts",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "3bf1311cde0452b7bb963756e0f717dfdf26c7996bd21b388ccbc4456e6ade9b",
+        "optimized": "3bf1311cde0452b7bb963756e0f717dfdf26c7996bd21b388ccbc4456e6ade9b"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 4,
+          "twoFrames": 32,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 5,
+          "twoFrames": 36,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1920x1080-9-Justice",
+      "w": 1920,
+      "h": 1080,
+      "home": "CA",
+      "tab": "Justice",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "9f445916d8f328fe2cd11b9144a3bcac3094abca1460cb3c3fd97e8077d98f64",
+        "optimized": "9f445916d8f328fe2cd11b9144a3bcac3094abca1460cb3c3fd97e8077d98f64"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 4,
+          "twoFrames": 32,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 4,
+          "twoFrames": 52,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1920x1080-10-State",
+      "w": 1920,
+      "h": 1080,
+      "home": "CA",
+      "tab": "State",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "dfb88a10bac0b6d31a95360810dba9f7ffbf11eb4322410d1acaa3c01f57fedc",
+        "optimized": "dfb88a10bac0b6d31a95360810dba9f7ffbf11eb4322410d1acaa3c01f57fedc"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 8,
+          "twoFrames": 48,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 7,
+          "twoFrames": 32,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1920x1080-11-Economy",
+      "w": 1920,
+      "h": 1080,
+      "home": "CA",
+      "tab": "Economy",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "a896fa1e9ff3a2df11af98e2bcda07dea42346a0a60899e9ce2c74b5934b0589",
+        "optimized": "a896fa1e9ff3a2df11af98e2bcda07dea42346a0a60899e9ce2c74b5934b0589"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 4,
+          "twoFrames": 51,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 3,
+          "twoFrames": 52,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1920x1080-12-Energy",
+      "w": 1920,
+      "h": 1080,
+      "home": "CA",
+      "tab": "Energy",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "f5383b38dbf442feac5c7e1812c6e65a660fc39d7d9fb1fe9d2c26b0b62e155c",
+        "optimized": "f5383b38dbf442feac5c7e1812c6e65a660fc39d7d9fb1fe9d2c26b0b62e155c"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 6,
+          "twoFrames": 48,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 4,
+          "twoFrames": 33,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1920x1080-13-News",
+      "w": 1920,
+      "h": 1080,
+      "home": "CA",
+      "tab": "News",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "a14ba90700c5a94ccaa16c368a4eb4890988e5ccce238fbb00f1db5465a7ec4c",
+        "optimized": "a14ba90700c5a94ccaa16c368a4eb4890988e5ccce238fbb00f1db5465a7ec4c"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 5,
+          "twoFrames": 46,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 5,
+          "twoFrames": 42,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1920x1080-14-History",
+      "w": 1920,
+      "h": 1080,
+      "home": "CA",
+      "tab": "History",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "32c6afaf99593efafb6fa71e972c5e4acdc618222335dae8269b95b9f8850555",
+        "optimized": "32c6afaf99593efafb6fa71e972c5e4acdc618222335dae8269b95b9f8850555"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "standard": {
+          "sync": 4,
+          "twoFrames": 42,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        },
+        "optimized": {
+          "sync": 4,
+          "twoFrames": 35,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "CA-1920x1080-15-Office",
+      "w": 1920,
+      "h": 1080,
+      "home": "CA",
+      "tab": "Office",
+      "pixelExact": true,
+      "domExact": true,
+      "stateExact": true,
+      "hashes": {
+        "standard": "ce5492dc686253953c75971c94a030a9ec4c3a31113e22c83b90c31bee57e30a",
+        "optimized": "ce5492dc686253953c75971c94a030a9ec4c3a31113e22c83b90c31bee57e30a"
+      },
+      "state": "5a76eb506cd19aa7be0d24ff5872c9154b97a56700e762b9dda00e80a5a983df",
+      "overflow": [
+        false,
+        false
+      ],
+      "broken": [
+        [],
+        []
+      ],
+      "times": {
+        "optimized": {
+          "sync": 11,
+          "twoFrames": 39,
+          "reuse": [
+            true,
+            false,
+            true
+          ]
+        },
+        "standard": {
+          "sync": 14,
+          "twoFrames": 35,
+          "reuse": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    }
+  ],
+  "keyboard": [
+    {
+      "w": 1280,
+      "h": 720,
+      "home": "OH",
+      "standard": {
+        "focus": {
+          "tag": "BUTTON",
+          "label": "Stories",
+          "text": "Stories"
+        },
+        "menu": 1,
+        "resumed": true
+      },
+      "optimized": {
+        "focus": {
+          "tag": "BUTTON",
+          "label": "Stories",
+          "text": "Stories"
+        },
+        "menu": 1,
+        "resumed": true
+      }
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "home": "CA",
+      "standard": {
+        "focus": {
+          "tag": "BUTTON",
+          "label": "Stories",
+          "text": "Stories"
+        },
+        "menu": 1,
+        "resumed": true
+      },
+      "optimized": {
+        "focus": {
+          "tag": "BUTTON",
+          "label": "Stories",
+          "text": "Stories"
+        },
+        "menu": 1,
+        "resumed": true
+      }
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "home": "OH",
+      "standard": {
+        "focus": {
+          "tag": "BUTTON",
+          "label": "Stories",
+          "text": "Stories"
+        },
+        "menu": 1,
+        "resumed": true
+      },
+      "optimized": {
+        "focus": {
+          "tag": "BUTTON",
+          "label": "Stories",
+          "text": "Stories"
+        },
+        "menu": 1,
+        "resumed": true
+      }
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "home": "CA",
+      "standard": {
+        "focus": {
+          "tag": "BUTTON",
+          "label": "Stories",
+          "text": "Stories"
+        },
+        "menu": 1,
+        "resumed": true
+      },
+      "optimized": {
+        "focus": {
+          "tag": "BUTTON",
+          "label": "Stories",
+          "text": "Stories"
+        },
+        "menu": 1,
+        "resumed": true
+      }
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "home": "OH",
+      "standard": {
+        "focus": {
+          "tag": "BUTTON",
+          "label": "Stories",
+          "text": "Stories"
+        },
+        "menu": 1,
+        "resumed": true
+      },
+      "optimized": {
+        "focus": {
+          "tag": "BUTTON",
+          "label": "Stories",
+          "text": "Stories"
+        },
+        "menu": 1,
+        "resumed": true
+      }
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "home": "CA",
+      "standard": {
+        "focus": {
+          "tag": "BUTTON",
+          "label": "Stories",
+          "text": "Stories"
+        },
+        "menu": 1,
+        "resumed": true
+      },
+      "optimized": {
+        "focus": {
+          "tag": "BUTTON",
+          "label": "Stories",
+          "text": "Stories"
+        },
+        "menu": 1,
+        "resumed": true
+      }
+    }
+  ],
+  "errors": [],
+  "scope": "actual GUI natural wizard; standard vs retained-shell+hybrid; worker storage in both; 3 desktop resolutions, 2 careers",
+  "summary": {
+    "pairs": 96,
+    "pixelExact": 96,
+    "domExact": 96,
+    "stateExact": 96,
+    "overflow": 0,
+    "broken": 0,
+    "keyboard": 6,
+    "timing": {
+      "standard": {
+        "sync": {
+          "n": 96,
+          "median": 5,
+          "p95": 15
+        },
+        "twoFrames": {
+          "n": 96,
+          "median": 46,
+          "p95": 108
+        }
+      },
+      "optimized": {
+        "sync": {
+          "n": 96,
+          "median": 5,
+          "p95": 15
+        },
+        "twoFrames": {
+          "n": 96,
+          "median": 40,
+          "p95": 108
+        }
+      }
+    }
+  }
+}

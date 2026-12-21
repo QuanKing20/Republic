@@ -1,0 +1,167 @@
+[
+  {
+    "scenario": {
+      "state": "CA",
+      "seed": 12,
+      "mode": 0
+    },
+    "status": "legislative-slice-reached",
+    "errors": [],
+    "assessment": {
+      "integrity": "consistent",
+      "outcome": "signed",
+      "reason": "",
+      "caps": [
+        "filing",
+        "seating",
+        "introduction",
+        "chair",
+        "agreement",
+        "coalition",
+        "amendment",
+        "SH",
+        "SS",
+        "signature"
+      ],
+      "status": "legislative-slice-reached"
+    },
+    "ms": 45330
+  },
+  {
+    "scenario": {
+      "state": "CA",
+      "seed": 12,
+      "mode": 1
+    },
+    "status": "legislative-slice-reached",
+    "errors": [],
+    "assessment": {
+      "integrity": "consistent",
+      "outcome": "signed",
+      "reason": "",
+      "caps": [
+        "filing",
+        "seating",
+        "introduction",
+        "chair",
+        "agreement",
+        "coalition",
+        "amendment",
+        "SH",
+        "SS",
+        "signature"
+      ],
+      "status": "legislative-slice-reached"
+    },
+    "ms": 43946
+  },
+  {
+    "scenario": {
+      "state": "CA",
+      "seed": 12,
+      "mode": 2
+    },
+    "status": "legislative-slice-reached",
+    "errors": [],
+    "assessment": {
+      "integrity": "consistent",
+      "outcome": "signed",
+      "reason": "",
+      "caps": [
+        "filing",
+        "seating",
+        "introduction",
+        "chair",
+        "agreement",
+        "coalition",
+        "amendment",
+        "SH",
+        "SS",
+        "signature"
+      ],
+      "status": "legislative-slice-reached"
+    },
+    "ms": 46727
+  },
+  {
+    "scenario": {
+      "state": "OH",
+      "seed": 8,
+      "mode": 0
+    },
+    "status": "coverage-gap",
+    "errors": [],
+    "assessment": {
+      "integrity": "incomplete",
+      "outcome": "unknown",
+      "reason": "The conference report failed in the State House: Yeas 46, Nays 52 (1 Not Voting).",
+      "caps": [
+        "filing",
+        "seating",
+        "introduction",
+        "chair",
+        "agreement",
+        "coalition",
+        "amendment",
+        "SH",
+        "SS"
+      ],
+      "status": "coverage-gap"
+    },
+    "ms": 43312
+  },
+  {
+    "scenario": {
+      "state": "OH",
+      "seed": 8,
+      "mode": 1
+    },
+    "status": "coverage-gap",
+    "errors": [],
+    "assessment": {
+      "integrity": "incomplete",
+      "outcome": "unknown",
+      "reason": "The conference report failed in the State House: Yeas 46, Nays 52 (1 Not Voting).",
+      "caps": [
+        "filing",
+        "seating",
+        "introduction",
+        "chair",
+        "agreement",
+        "coalition",
+        "amendment",
+        "SH",
+        "SS"
+      ],
+      "status": "coverage-gap"
+    },
+    "ms": 41837
+  },
+  {
+    "scenario": {
+      "state": "OH",
+      "seed": 8,
+      "mode": 2
+    },
+    "status": "coverage-gap",
+    "errors": [],
+    "assessment": {
+      "integrity": "incomplete",
+      "outcome": "unknown",
+      "reason": "The conference report failed in the State House: Yeas 46, Nays 52 (1 Not Voting).",
+      "caps": [
+        "filing",
+        "seating",
+        "introduction",
+        "chair",
+        "agreement",
+        "coalition",
+        "amendment",
+        "SH",
+        "SS"
+      ],
+      "status": "coverage-gap"
+    },
+    "ms": 44521
+  }
+]
