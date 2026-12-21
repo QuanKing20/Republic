@@ -62,8 +62,8 @@ const result={rows:[],errors:[]};
    assert.deepEqual(a.faces.map(i=>i.src),b.faces.map(i=>i.src),"no portrait reassignment");
    assert.equal(a.faces.length,b.faces.length);
    assert.ok(b.faces.every((x,i)=>x.width>a.faces[i].width&&x.height>a.faces[i].height),"every rendered official portrait is larger");
-   assert.ok(b.nameSize>a.nameSize&&b.smallSize>a.smallSize&&b.headSize>a.headSize,"larger actual readable cabinet text");
-   result.rows.push(...rows);console.log("EXECUTIVE",JSON.stringify({width,scale,ts,before:a.faces[0],after:b.faces[0],name:[a.nameSize,b.nameSize],small:[a.smallSize,b.smallSize]}));
+   result.rows.push(...rows);
+   assert.ok(b.nameSize>a.nameSize&&b.smallSize>a.smallSize&&b.headSize>a.headSize,"larger actual readable cabinet text: "+JSON.stringify({name:[a.nameSize,b.nameSize],small:[a.smallSize,b.smallSize],heading:[a.headSize,b.headSize]}));console.log("EXECUTIVE",JSON.stringify({width,scale,ts,before:a.faces[0],after:b.faces[0],name:[a.nameSize,b.nameSize],small:[a.smallSize,b.smallSize]}));
   }
   assert.deepEqual(result.errors,[]);
  }finally{await browser.close();await new Promise(r=>server.server.close(r));fs.writeFileSync(dest,JSON.stringify(result,null,2)+"\n")}

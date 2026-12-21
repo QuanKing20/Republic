@@ -253,16 +253,17 @@ html[data-graphics-sprint="1"] main.view[data-screen="Executive"] .graphics-exec
 }
 html[data-graphics-sprint="1"] main.view[data-screen="Executive"] .graphics-exec .xg-who {gap:12px;}
 html[data-graphics-sprint="1"] main.view[data-screen="Executive"] .graphics-exec .xg-nm {
-  font-size:calc(16px * var(--ts,1));line-height:1.4;overflow-wrap:anywhere;
+  font-size:calc(16px * var(--ts,1))!important;line-height:1.4;overflow-wrap:anywhere;
 }
-html[data-graphics-sprint="1"] main.view[data-screen="Executive"] .graphics-exec .xg-tbl tbody th b {font-size:calc(16px * var(--ts,1));}
+html[data-graphics-sprint="1"] main.view[data-screen="Executive"] .graphics-exec .xg-tbl tbody th b {font-size:calc(16px * var(--ts,1))!important;}
+html[data-graphics-sprint="1"] main.view[data-screen="Executive"] .graphics-exec .xg-tbl tbody th small,
 html[data-graphics-sprint="1"] main.view[data-screen="Executive"] .graphics-exec .xg-tbl small,
 html[data-graphics-sprint="1"] main.view[data-screen="Executive"] .graphics-exec .xg-acc small,
 html[data-graphics-sprint="1"] main.view[data-screen="Executive"] .graphics-exec>.cir-exec-record p {
-  font-size:calc(13px * var(--ts,1));line-height:1.5;color:#b9c8d1;
+  font-size:calc(13px * var(--ts,1))!important;line-height:1.5;color:#b9c8d1;
 }
 html[data-graphics-sprint="1"] main.view[data-screen="Executive"] .graphics-exec .xg-tbl thead th {
-  font-size:calc(12px * var(--ts,1));letter-spacing:.035em;
+  font-size:calc(12px * var(--ts,1))!important;letter-spacing:.035em;
 }
 @container executive-graphics (max-width:1060px) {
   html[data-graphics-sprint="1"] main.view[data-screen="Executive"] .graphics-exec .xg-pf {
