@@ -61,3 +61,48 @@ html[data-ch104="1"] main.view[data-screen="History"]:has(.c104-controls){contai
  html[data-ch104="1"] .c104-filtergrid{grid-template-columns:repeat(3,minmax(0,1fr))}
  html[data-ch104="1"] .c104-filtergrid .c104-check{grid-column:span 2}
 }
+
+/* Archive reading room: align the eight controls into deliberate rows based
+   on available report width, not window width. Scoped to History only. */
+html[data-ch104="1"]:not([data-archive-polish="off"]) .c104-filtergrid{
+ grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px
+}
+html[data-ch104="1"]:not([data-archive-polish="off"]) .c104-filtergrid label{
+ font-size:13px;line-height:1.35;min-width:0
+}
+html[data-ch104="1"]:not([data-archive-polish="off"]) .c104-filtergrid .c104-search{grid-column:span 2}
+html[data-ch104="1"]:not([data-archive-polish="off"]) .c104-filtergrid .c104-check{grid-column:auto;min-height:36px}
+html[data-ch104="1"]:not([data-archive-polish="off"]) .c104-filtergrid :is(input:not([type="checkbox"]),select,button){
+ min-height:36px;font-size:14px;padding:6px 9px
+}
+html[data-ch104="1"]:not([data-archive-polish="off"]) .c104-filtergrid :is(input,select,button):focus-visible{
+ outline:2px solid #e5c587;outline-offset:2px
+}
+html[data-ch104="1"]:not([data-archive-polish="off"]) .c104-stats>div{
+ min-width:0;padding:10px 12px;border-left:2px solid #9b8358
+}
+html[data-ch104="1"]:not([data-archive-polish="off"]) .c104-stats strong{font-size:27px;line-height:1.1}
+html[data-ch104="1"]:not([data-archive-polish="off"]) .c104-stats span{font-size:13px;line-height:1.35}
+html[data-ch104="1"]:not([data-archive-polish="off"]) .c104-event{padding:14px 12px 14px 14px}
+html[data-ch104="1"]:not([data-archive-polish="off"]) .c104-event:nth-child(even):not(.w3){background:#ffffff03}
+html[data-ch104="1"]:not([data-archive-polish="off"]) .c104-meta{gap:5px 8px;line-height:1.35}
+html[data-ch104="1"]:not([data-archive-polish="off"]) .c104-meta span{
+ border:1px solid #40515b;border-radius:3px;padding:2px 5px
+}
+html[data-ch104="1"]:not([data-archive-polish="off"]) .c104-meta time{font-variant-numeric:tabular-nums}
+html[data-ch104="1"]:not([data-archive-polish="off"]) .c104-event p{font-size:18px;line-height:1.5;margin:8px 0;text-wrap:pretty}
+html[data-ch104="1"]:not([data-archive-polish="off"]) .c104-pagination button{min-height:34px}
+@container archive-report (min-width:650px) and (max-width:899px){
+ html[data-ch104="1"]:not([data-archive-polish="off"]) .c104-filtergrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@container archive-report (min-width:900px){
+ html[data-ch104="1"]:not([data-archive-polish="off"]) .c104-filtergrid{grid-template-columns:repeat(18,minmax(0,1fr))}
+ html[data-ch104="1"]:not([data-archive-polish="off"]) .c104-filtergrid .c104-search{grid-column:span 6}
+ html[data-ch104="1"]:not([data-archive-polish="off"]) .c104-filtergrid label:is([for="c104-kind"],[for="al-s"],[for="c104-year"],[for="c104-sort"]){grid-column:span 4}
+ html[data-ch104="1"]:not([data-archive-polish="off"]) .c104-filtergrid label[for="c104-weight"]{grid-column:span 5}
+ html[data-ch104="1"]:not([data-archive-polish="off"]) .c104-filtergrid .c104-check{grid-column:span 5}
+ html[data-ch104="1"]:not([data-archive-polish="off"]) #c104-reset{grid-column:span 4}
+}
+@container archive-report (max-width:620px){
+ html[data-ch104="1"]:not([data-archive-polish="off"]) .c104-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

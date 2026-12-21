@@ -15,7 +15,7 @@ for(const [order,names] of [
   ["fabcgde", "cast041 cast046 cast057 cast063 cast071 cast093 cast099 cast105 cast110 cast112 cast118 cast124 cast131 cast135 cast138 cast151 cast158 cast169 cast173 cast196 cast208 cast220 cast230 cast241 cast242 cast243 cast253 cast255 cast256 cast257 cast265 cast272 cast277 cast302 cast207 cast235 cast225 cast137 cast311 cast103 cast115 cast184 cast292 cast308 cast312 cast189 cast140 cast066 cast176 cast097 cast130 cast145"],
   ["deabfcg", "studio0001 studio0002 studio2001 studio2002 studio2003 studio2004 studio2006 studio2007 studio2008 studio2009 studio2011 studio2012 studio2013 studio2015 studio2016 c102_01 c102_02 c102_03 c102_04 c102_05 c102_08 c102_10 c102_12 c102_14 c102_15 c102_17 c102_22 c102_23 c102_24 c102_26 c102_27 c102_28 c102_31 c102_32 c102_33 c102_35 c102_36"],
   ["deafbcg", "studio2005 studio2010 studio2014 c102_06 c102_07 c102_09 c102_11 c102_13 c102_16 c102_18 c102_19 c102_20 c102_21 c102_25 c102_29 c102_30 c102_34"],
-  ["abcdfeg", "studio2017 studio2018"],
+  ["abcdfeg", "studio2017 studio2018 studio2020 studio2021 studio2022"],
   ["abcdefg", "studio2019"],
 ])for(const id of names.split(" "))pfChronology.set(id,order);
 const pfStages=e=>pfChronology.get(e.i)||(e.n===7?"abcdefg":e.n===5?"fabgcde":"deafbcg");
