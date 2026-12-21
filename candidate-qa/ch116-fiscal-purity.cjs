@@ -19,6 +19,6 @@ ok("brake draws a random number only while the estimate is a net cost",()=>{
 ok("same save replays to the same outcome twice",()=>{
  const s=run("saveText()"),play=()=>{run("loadText("+JSON.stringify(s)+")");for(let i=0;i<6;i++)run("G.inbox=[];tick(1);G.inbox=[]");return run("JSON.stringify({R,def:G.F.def,mood:G.n.mood,u:G.n.u,bills:(G.bills||[]).length})")};
  assert.equal(play(),play())});
-ok("estimates stay bounded across all states and populations",()=>{
+ok("estimates for the three sample bills stay bounded (one OH game fixture, not an exhaustive state sweep)",()=>{
  const v=JSON.parse(run(`JSON.stringify((${bills}).map(b=>fedNet(b)))`));assert.ok(v.every(x=>Math.abs(x)<5000),"per-resident cost within thousands of dollars")});
 console.log(n+"/6 passed on "+root);

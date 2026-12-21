@@ -17,7 +17,7 @@ Conclusion: no defect in #523. The estimator is more correct; the stream shift i
 `ch116-robustness.cjs`: 36 predeclared fixtures, one shared baseline save each, natural unsynchronised RNG, active vs passive. Criterion: lower bound of the 95% interval of the mean share difference > 0 with at least 16 comparable fixtures.
 - baseline: +4.00 [2.62, 5.38], 19/20 positive, 26 active wins vs 13 passive.
 - #523: +3.38 [1.07, 5.69], 18/21 positive, 25 vs 12.
-Both pass. Receipts: `candidate-qa/ch116-evidence/`. Purity/replay/save checks: `ch116-fiscal-purity.cjs` (6/6 on baseline and #523).
+Both pass. Receipts: `candidate-qa/ch116-evidence/`. Purity/replay/save checks: `ch116-fiscal-purity.cjs` (6/6 on baseline and #523; they use one OH game fixture, not an exhaustive state sweep; the 50-state bounds evidence is #523 own hourly script).
 
 ## Recommendation
 #523 may be integrated on the robustness criterion; the historical strict gate must be re-baselined by the owner (it compares worlds that diverge by construction), and was left unchanged here.
