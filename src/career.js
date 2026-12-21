@@ -45,7 +45,7 @@ function campTick(){const me=G.me,yr=Y0(),q=G.n.q;me.nid=cl((me.nid||fame())+(fa
  const ey=C.yr==yr,qy=q%4;if(ey&&qy>=1&&C.fl===0&&!C.dead)balDeadline(C);C.mv=moved(C);C.snap=snapTerms(C);C.hist.push([G.n.q,pollOf(C,C.k=="pres"?{st:G.home,dl:G.S[G.home].lean}:{}).sh]);if(C.hist.length>14)C.hist.shift();
  if(C.ph=="prim"&&ey&&qy==1)primResolve(C);
  if(C.ph=="gen"&&ey&&qy==2)debateRun(C);
- aiAct(C,ey?[.12,.2,.28,.4][qy]:.05);campEvents(C);
+ endMarket(C);aiAct(C,ey?[.12,.2,.28,.4][qy]:.05);campEvents(C);
  // staff are paid from campaign funds
  hqPay(C);
  for(const id in C.cs){const s=C.cs[id];s.ad*=.5;s.gnd*=.65;s.fav*=.85;for(const b in s.pr)s.pr[b]*=.6}
@@ -104,8 +104,8 @@ function endTargets(){const me=G.me,C=G.camp,have=C?cs(C,me).el||[]:[],out=[];if
  CHALL.flatMap(members).filter(m=>!m.P&&m.p==me.p&&m.rel>=8&&!out.some(o=>o.id==m.id)).sort((a,b)=>b.rel-a.rel).slice(0,2).forEach(m=>out.push({id:m.id,nm:m.nm,t:"Colleague",v:.4}));return out.filter(o=>!have.includes(o.id)).slice(0,5)}
 // Same eligibility rule used by the visible endorsement prediction and actual request.
 function endYes(m){const me=G.me;return m.rel>=15||(m.p==me.p&&m.rel>=3&&Math.abs(m.ideo-me.ideo)<.45&&!(m.fd==0))}
-function askEnd(id){const C=inC();if(!C)return;const m=who(id),me=G.me,s=cs(C,me),t=endTargets().find(x=>x.id==id);if(!m||!t)return;const free=m.rel>=30;if(!free&&!campSlot(C))return;
- const yes=endYes(m);if(yes){s.end=Math.min(3,s.end+t.v);s.el=(s.el||[]).concat(id);remember(m,"help",2,"endorsed your campaign",0);msg=`${m.nm} endorses you (${t.t}).`}
+function askEnd(id){const C=inC();if(!C)return;const m=who(id),me=G.me,s=cs(C,me),t=endTargets().find(x=>x.id==id);if(!m||!t)return;const tk=endTaken(C,m);if(tk&&tk!==me){msg=`${m.nm} has already endorsed ${tk.nm} in this race.`;return render()}const free=m.rel>=30;if(!free&&!campSlot(C))return;
+ const yes=endYes(m);if(yes){s.end=Math.min(3,s.end+t.v);s.el=(s.el||[]).concat(id);(C.en||(C.en={}))[id]=me.id;remember(m,"help",2,"endorsed your campaign",0);msg=`${m.nm} endorses you (${t.t}).`}
  else{remember(m,"slight",-.8,"you asked for an endorsement they were unwilling to give",0);msg=`${m.nm} declines to endorse you${m.rel<0?"; the relationship is too strained":"; you have not given them enough reason yet"}.`}render()}
 function hqHire(r,on){const C=G.camp,q=hqQuote(r,C);if(!q||!C||C.dead){msg="Staff changes require an active campaign.";return render()}
  // A campaign that ended in a lost primary still pays its staff every quarter (campTick) until November. Releasing them
@@ -114,14 +114,14 @@ function hqHire(r,on){const C=G.camp,q=hqQuote(r,C);if(!q||!C||C.dead){msg="Staf
  const live=inRace(C);if(on==null)on=!HQ()[r];if(on&&!live){msg="You are no longer in the race, so you cannot hire. You can release staff.";return render()}if(!!HQ()[r]===!!on)return render();if(!on){HQ()[r]=0;msg=`${HQN[r][0]} released. Quarterly payroll is now ${hqMoney(hqPayroll(C))}.`;return render()}if(G.cash+1e-9<q.hire){msg=`Hiring a ${HQN[r][0].toLowerCase()} costs ${hqMoney(q.hire)} up front and ${hqMoney(q.salary)} each quarter.`;return render()}G.cash=Math.max(0,G.cash-q.hire);HQ()[r]=1;msg=`${HQN[r][0]} hired for ${hqMoney(q.hire)}. Quarterly payroll is now ${hqMoney(hqPayroll(C))}.`;render()}
 function fundRaise(){const C=G.camp,k=C?C.k:"seat",ally=CHALL.flatMap(members).filter(m=>!m.P&&m.rel>20).length,gs2=GROUPS.reduce((a,g)=>a+Math.max(0,G.grp[g[0]].rel)/25,0),a=Math.round((12+rnd()*18+ally*1.2+gs2)*FS[k]*(G.off<0?.7:1)*(G.n.pp==G.me.p&&k=="pres"?1.1:1)*(1+instLead().pts*.025));G.cash+=a;if(C&&G.off>=0&&pch())C.abs+=0;return a}
 // ---- the election itself
-function npcRun(k,yr){const C=buildContest(k,yr,{npc:1});C.ph="prim";aiAct(C,.15);aiAct(C,.25);primStage(C);for(const c of[C.nom.D,C.nom.R])if(c)cs(C,c).deb=gs()*.5;aiAct(C,.3);blitz(C);resolve(C);return C}
+function npcRun(k,yr){const C=buildContest(k,yr,{npc:1});C.ph="prim";aiAct(C,.15);endMarket(C);aiAct(C,.25);primStage(C);for(const c of[C.nom.D,C.nom.R])if(c)cs(C,c).deb=gs()*.5;aiAct(C,.3);blitz(C);resolve(C);return C}
 // The contest was built when the campaign began; the incumbent it names can have left the seat since (resigned in scandal, been replaced). The seat belongs to whoever sits in it now, so a result retires,
 // replaces or seats the real occupant and never someone who holds another seat. Returns the contest's seat. Pure apart from re-pointing C.seat.
 function seatNow(C){const o=C.seat;if(!o||o.P||!C.ch)return o;const M=members(C.ch);if(M.indexOf(o)>=0)return o;const c=M.find(m=>!m.P&&m.st===o.st&&m.dist===o.dist&&m.cls===o.cls);if(c)C.seat=c;return C.seat}
 function applyContest(C,out){const me=G.me,res=C.res,w=res.winner,pl=C.player,won=pl&&w===me,k=C.k,nm=KN[k];if(w&&w.p=="I")caucus(w,C);
  const losers=[C.nom.D,C.nom.R,C.ind].filter(c=>c&&c!==w&&!c.P);
  for(const c of[...C.hop.D,...C.hop.R,C.ind].filter(Boolean)){if(c.P)continue;const x=pool()[c.id];if(x&&x.out&&x.out.how=="candidate"&&c!==w)x.out={q:G.n.q,how:"defeated"};if(c===C.nom.D||c===C.nom.R||c===C.ind){if(c!==w)chron(c,`Lost the race for ${kn(k)}`)}}
- if(pl)for(const c of losers.concat(C.seat&&!C.seat.P&&C.seat!==w?[C.seat]:[]).concat(w&&!w.P&&!won?[w]:[]))if(c&&!c.P){remember(c,"rival",won?-4:-1,`you ${won?"defeated them":"ran against them"} for ${kn(k)}`,0);c.rv=1}
+ endSettle(C,w);if(pl)for(const c of losers.concat(C.seat&&!C.seat.P&&C.seat!==w?[C.seat]:[]).concat(w&&!w.P&&!won?[w]:[]))if(c&&!c.P){remember(c,"rival",won?-4:-1,`you ${won?"defeated them":"ran against them"} for ${kn(k)}`,0);c.rv=1}
  if(["seat","ss","ush","uss"].includes(k)){seatNow(C);const M=members(C.ch),i=C.seat&&C.seat.P?M.findIndex(m=>m.P):M.indexOf(C.seat),sc=i>=0&&M[i]?M[i]:C.seat,s={st:sc&&sc.st,dist:sc&&sc.dist,cls:sc&&sc.cls,dl:sc&&sc.dl}; // the seat's own record (the player's contest seat is G.me, which carries no state or district)
  
   if(w===C.seat){if(!w.P){w.yrs+=2;w.sc=0}}

@@ -15,7 +15,11 @@ const UNT=(k,st)=>k=="seat"?18:k=="ss"?30:k=="ush"?60:k=="pres"?2.5*(G.S[st||G.h
 function issuesOf(st){const s=G.S[st]||h0(),v={hou:(s.h-5)*.9,wel:(s.pov-11)/3,edu:.2,hlt:.3,inf:.15,jobs:(s.u-4.5)*.8,tax:.35};
  return Object.keys(v).map(k=>[k,v[k]+hn(st.charCodeAt(0)+st.charCodeAt(1)*7,k.charCodeAt(0))*.9]).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>({k:x[0],sal:cl(.5+x[1]*.25,.35,1.4)}))}
 function blocsOf(st){const s=G.S[st]||h0(),u=cl(.14+s.pop/45+hn(st.charCodeAt(0)+st.length,3)*.22,.12,.6),r=cl(.52-u*.7+(hn(st.charCodeAt(1),9)-.5)*.2,.08,.6);return{u,r,s:1-u-r}}
-function csNew(C,c){const inc=C.seat===c;return{nid:cl(10+(c.hi||0)*16+(c.yrs||0)*1.5+(inc?32:0)+(c.P?(G.me.nid||0)*.5:0)+rnd()*10,4,97),fav:Math.round(gs()*5)-(c.sc?14:0),ad:0,gnd:cl(15+rnd()*18,0,100),pr:{u:.1,s:.1,r:.1},end:0,deb:0,prep:0,cash:c.P?G.cash:Math.round((c.cash||30)*FS[C.k]*(inc?1.3:1)*(.7+(c.amb||.5)*.6)),sp:0,st:c.rsk>.62?"attack":c.loy>.62||(c.cash||30)<28?"ground":inc?"frontrunner":"air"}}
+// A candidate's campaign temperament, read from the fields every person already carries (risk appetite, loyalty, ambition, integrity, money).
+// Pure. hawk: willingness to go negative; field: preference for doors and volunteers; purse: money to put on the air.
+const persona=c=>{const g=(v,d)=>v==null?d:v,m=g(c.cash,30)/60;return{hawk:cl(g(c.rsk,.5)+.4*g(c.amb,.5)-.3*g(c.int,.5),0,1.2),field:cl(g(c.loy,.5)+.25*(1-m),0,1.3),purse:cl(m,0,1.5)}};
+function openStyle(C,c,inc){const z=persona(c);return z.hawk>.78&&!inc?"attack":inc&&z.hawk<.7?"frontrunner":z.purse>.62&&z.field<.62?"air":z.field>=.62||z.purse<.45?"ground":inc?"frontrunner":"air"}
+function csNew(C,c){const inc=C.seat===c;return{nid:cl(10+(c.hi||0)*16+(c.yrs||0)*1.5+(inc?32:0)+(c.P?(G.me.nid||0)*.5:0)+rnd()*10,4,97),fav:Math.round(gs()*5)-(c.sc?14:0),ad:0,gnd:cl(15+rnd()*18,0,100),pr:{u:.1,s:.1,r:.1},end:0,deb:0,prep:0,cash:c.P?G.cash:Math.round((c.cash||30)*FS[C.k]*(inc?1.3:1)*(.7+(c.amb||.5)*.6)),sp:0,st:openStyle(C,c,inc)}}
 const cs=(C,c)=>C.cs[c.id]||(C.cs[c.id]=csNew(C,c)),cand=(C,p)=>C.nom[p]||(C.hop[p]||[]).slice().sort((a,b)=>pScore(C,b,p)-pScore(C,a,p))[0]||null,STRAT={attack:"hard-hitting attack campaign",ground:"grassroots organization",frontrunner:"cautious front-runner campaign",air:"heavy television advertising"};
 function regCand(C,c){if(c.P||chOf(c)||c.now||pool()[c.id])return c;c.out={q:G.n.q,how:"candidate"};c.lv=c.lv||C.ch;pool()[c.id]=c;return c}
 function weak(C,c){const o=[];if(c.sc)o.push([.9,"an ethics scandal"]);if(c.P){if((C.abs||0)>=3)o.push([.35+(C.abs||0)*.1,"missing votes to campaign"]);if(G.trk<-1)o.push([.6,"bills that failed"]);if(appr()<45)o.push([.5,"low approval"])}
@@ -58,7 +62,10 @@ function buildContest(k,yr,o={}){const me=G.me,h=h0(),C={id:G.cid=(G.cid||0)+1,k
  if(!o.npc&&me.aff=="I"){C.ind=me;C.indN="Independent";regCand(C,me)}
  if(hd&&runs&&hd.aff=="I"&&!hd.P){C.ind=hd;C.indN=hd.pl||"Independent";regCand(C,hd)}
  C.iss=issuesOf(C.st);C.bl=blocsOf(C.st);C.hid={nz:gs()*1.5,ld:gs()*.9,tu:gs()*.8,sw:gs()*1.3,sd:C.id*17+yr};
- [...C.hop.D,...C.hop.R].forEach(x=>cs(C,x));return C}
+ [...C.hop.D,...C.hop.R].forEach(x=>cs(C,x));
+ // Small and open races are harder to read: less is known about the candidates and fewer voters have made up their minds. Scales the hidden terms only (no new random draws).
+ {const al=[...C.hop.D,...C.hop.R],nd=al.length?al.reduce((a,x)=>a+cs(C,x).nid,0)/al.length:50,vz=+((({seat:1.45,ss:1.4,ush:1.25,uss:1.1,gov:1.1,pres:1})[k]||1)+(runs?0:.2)+.3*(1-cl(nd/60,0,1))).toFixed(3);C.hid.vz=vz;C.hid.nz*=vz;C.hid.ld*=vz;C.hid.tu*=vz}
+ return C}
 // ---- the vote model (always explainable; hidden terms exist but are not shown)
 function recT(C,c,k){if(c.P){const L=(G.me.acc||[]).filter(a=>a.iss.includes(k)).length,E=(G.me.eff||{})[k]||0;return Math.min(1,L*.45)+Math.min(.24,E*.06)}return c.cat==k?.3:0}
 // Voters weigh a candidate's age: no penalty up to 72, then a growing doubt about stamina (about 0.18 points of vote share per year, at most 5; party leaders weigh it in primaries too, at 0.4 of that), applied
@@ -81,7 +88,7 @@ function indT(C,x,D,R){const I=C.ind,i=cs(C,I),sa=0,dis=cl(-(cs(C,D).fav+cs(C,R)
 function shareOf(C,o={}){const T=termsOf(C,o),d=cl(T.x.sh,.5,99.5),P=T.x.P.filter(p=>p[0]!="Campaign money"&&Math.abs(p[1])>.001);let V={D:d/100,R:1-d/100,I:0};
  if(C.ind){const z=indT(C,T.x,T.D,T.R),a=cl(d/100,.005,.995),D0=Math.max(.001,a-z.t*z.wD),R0=Math.max(.001,1-a-z.t*(1-z.wD)),k=(1-z.t)/(D0+R0);V={D:D0*k,R:R0*k,I:z.t}}return{sh:d,P,V,D:T.D,R:T.R}}
 const winP=V=>V.I>V.D&&V.I>V.R?"I":V.D>V.R?"D":"R";
-function pollOf(C,o={}){const x=shareOf(C,{...o,poll:1}),moe=cl(6-(G.hq&&G.hq.pol?2.2:0)-Math.min(2,C.rev)*.5,2.2,7),sd=o.st?o.st.charCodeAt(0)+o.st.charCodeAt(1):0,noise=(hn(C.hid.sd*3+sd,G.n.q)-.5)*2*moe*.5;return{...x,sh:x.sh+noise,moe}}
+function pollOf(C,o={}){const x=shareOf(C,{...o,poll:1}),moe=cl(6-(G.hq&&G.hq.pol?2.2:0)-Math.min(2,C.rev)*.5,2.2,7),sd=o.st?o.st.charCodeAt(0)+o.st.charCodeAt(1):0,noise=(hn(C.hid.sd*3+sd,G.n.q)-.5)*2*moe*.5+(hn(C.hid.sd*5+sd,41)-.5)*2*1.3;return{...x,sh:x.sh+noise,moe}}
 // ---- primaries and nominations
 // What holding the seat is worth inside the party: a clean freshman is a wall; a scandal-hit, long-serving member in a
 // hostile year is not. mdVuln is +1 when an incumbent looks weak, -1 when strong. Pure.
@@ -117,6 +124,31 @@ function primStage(C){C.prim={};for(const p of["D","R"]){const L=C.hop[p];if(!L.
   for(const c of L)if(c!==w){if(!c.P){chron(c,`Lost the ${PN(p)} nomination for ${kn(C.k)}`);if(c.rsk>.8&&c.amb>.7&&!C.ind&&C.k!="seat"&&rnd()<.18){C.ind=c;C.indN="Independent"}}else C.out="primary"}}
  if(!C.ind&&C.k!="seat"&&C.k!="ss"&&rnd()<(C.k=="pres"?.45:.3)){const o=Object.assign(freshFor(C.ch=="PRES"||C.ch=="GOV"?"USS":C.ch,0,rnd()<.5?"D":"R"),{p:"I",ideo:gs()*.55,amb:.5,yrs:1,q:.3});o.pl=pick(["Libertarian","Green","Forward Alliance","Reform"]);o.nm=o.nm;C.ind=regCand(C,o);C.indN=o.pl}
  if(C.ind)cs(C,C.ind);C.ph="gen";C.log.unshift({q:G.n.q,t:"nominations settled: "+["D","R"].map(p=>C.nom[p]?`${C.nom[p].nm} (${p})`:"").join(" vs ")})}
+// ---- the endorsement market: party insiders choose among their own party's hopefuls before the primary
+// Who can endorse: the governor, the legislative leaders and the longest-serving members of the party. Each backs at most one hopeful per contest
+// (`C.en`: endorser id -> candidate id), so an endorsement the opponent got is one the player cannot. Pure apart from the contest it is given.
+function endorsers(C){const o=[],add=(m,t,v)=>{if(m&&!m.P&&m.id&&!o.some(x=>x.m===m))o.push({m,t,v})},low=C.k=="seat"||C.k=="ss"; // a governor does not take sides in legislative primaries
+ if(!low)add(G.gov,"Governor",1.2);
+ for(const c of CHALL){const l=G.ld&&G.ld[c];if(l){add(who(l.lead),`${CHN[c]} ${LEADN[c]}`,.8);add(who(l.min),`${CHN[c]} minority leader`,.8)}}
+ CHALL.flatMap(members).filter(m=>!m.P&&m.id).sort((a,b)=>(b.yrs||0)-(a.yrs||0)||a.id-b.id).slice(0,6).forEach(m=>add(m,"Senior colleague",.4));return o}
+// How warmly an insider regards one hopeful: shared outlook, a clean record, standing in the race, and for the player the real relationship.
+function endAff(C,m,c,p){const d=Math.abs((m.ideo||0)-(c.ideo||0));
+ return +(.9-1.4*d+(C.seat===c?.25:0)+.3*(c.int==null?.5:c.int)+.12*pScore(C,c,p)+.12*(c.hi||0)+(c.P?cl((m.rel||0)/40,-.6,.8)+cl((G.me.acc||[]).length*.08,0,.4):(hn(m.id*7+c.id,3)-.5)*.5)-(c.sc?.6:0)).toFixed(3)}
+const endTaken=(C,m)=>{const id=C.en&&C.en[m.id];return id==null?null:who(id)||null};
+function endMarket(C){if(!C.en)C.en={};if(C.ph!="prim")return;const q=G.n.q;
+ for(const e of endorsers(C)){const m=e.m;if(C.en[m.id]!=null)continue;
+  const L=(C.hop[m.p]||[]).filter(c=>c&&c.id!==m.id);if(L.length<2)continue;
+  const sc=L.map(c=>[c,endAff(C,m,c,m.p)]).sort((a,b)=>b[1]-a[1]),best=sc[0][0];
+  if(sc[0][1]<.2||hn(m.id*3+7,C.id*29+q)>.5)continue;
+  if(L.some(c=>c.P)&&!best.P)continue; // in the player's own primary insiders back the player or stay out until asked: the rival's side of the race is the player's to contest, not a hidden handicap
+  C.en[m.id]=best.id;const s=cs(C,best);s.end=Math.min(3,s.end+e.v*.5);
+  if(best.P){s.el=(s.el||[]).concat(m.id);remember(m,"help",2,"endorsed your campaign",0);C.log.unshift({q,t:`${m.nm} (${e.t}) endorses you`})}
+  else C.log.unshift({q,t:`${m.nm} (${e.t}) endorses ${best.nm}${L.some(c=>c.P)?" over you":""}`})}}
+// After the votes: endorsers remember whether the candidate they backed won, and whom they backed against.
+function endSettle(C,w){if(!C.en||!C.player)return;const me=G.me;
+ for(const id in C.en){const m=who(+id),c=who(C.en[id]);if(!m||m.P||!c)continue;
+  if(c.P)remember(m,w===me?"help":"note",w===me?2:-1.5,w===me?"your win vindicated their endorsement":"they spent their endorsement on you and you lost",0);
+  else if(w===me)remember(m,"rival",-1.5,"you beat the candidate they endorsed",0)}}
 // ---- opposing campaigns act on their own
 function buyAds(C,c,amt,scope,att){const s=cs(C,c),side=c.p,u0=C.k=="pres"?amt/(2.5*totPop()):amt/UNT(C.k,C.st);s.sp+=amt;s.cash-=c.P?0:amt;
  let u=u0;if(C.k=="pres"&&scope&&scope!="nat"){u=amt/UNT("pres",scope);const a=C.sa[scope]||(C.sa[scope]={D:0,R:0,I:0});a[side]+=u}else s.ad+=u0;
@@ -126,11 +158,16 @@ function hit(C,from,to,u){const w=weak(C,to),t=cs(C,to),f=cs(C,from);const g=u*6
 // An opposing campaign changes method as the race moves: a front-runner protects a lead, a candidate well behind goes on
 // the attack (or to the doors when there is no money for air), and a thin ground game is rebuilt. Pure: the caller
 // supplies the current two-party position.
-function aiStyle(sh,cash,gnd,cur){if(sh>=56)return"frontrunner";if(sh<=44)return cash>=8?"attack":"ground";if(gnd<28)return"ground";return cur||"air"}
+// Temperament shifts the thresholds: cautious candidates protect a lead sooner, hawks attack sooner, and doves who fall behind do not go negative.
+function aiStyle(sh,cash,gnd,cur,z){const h=z?z.hawk:.5;if(sh>=56-6*(.5-h))return"frontrunner";if(sh<=44+4*(h-.5))return cash>=8&&h>=.35?"attack":cash>=8&&(z?z.purse:0)>.5?"air":"ground";if(gnd<28&&!(z&&z.purse>.62&&z.field<.6))return"ground";return cur||"air"}
+// Donors back candidates who look like winners, and an endorsement tells them who the party's insiders trust. Pure; 1 is neutral.
+function donors(C,c,gen,poll){let sd=0;if(gen&&poll){const own=c.p=="D"?poll.sh:c.p=="R"?100-poll.sh:(poll.V.I||0)*100;sd=(own-50)/80}
+ else if(!gen){const L=C.hop[c.p]||[];if(L.length>1)sd=(primShares(C,L,c.p)[c.id]*L.length/100-1)*.35}
+ return +cl(1+sd+.07*Math.min(3,cs(C,c).end),.65,1.45).toFixed(3)}
 function aiAct(C,f){const gen=C.ph=="gen",all=gen?[C.nom.D,C.nom.R,C.ind]:[...C.hop.D,...C.hop.R],poll=gen?shareOf(C,{poll:1}):null;
  for(const c of all){if(!c||c.P)continue;const s=cs(C,c),inc=C.seat===c;
-  if(gen&&poll){const own=c.p=="D"?poll.sh:c.p=="R"?100-poll.sh:(poll.V.I||0)*100;s.st=aiStyle(own,s.cash,s.gnd,s.st)}
-  s.cash+=Math.round((6+rnd()*8)*FS[C.k]*(.6+c.amb*.6)*(inc?1.3:1)*(f>.2?1:.5));
+  if(gen&&poll){const own=c.p=="D"?poll.sh:c.p=="R"?100-poll.sh:(poll.V.I||0)*100;s.st=aiStyle(own,s.cash,s.gnd,s.st,persona(c))}
+  s.cash+=Math.round((6+rnd()*8)*FS[C.k]*(.6+c.amb*.6)*(inc?1.3:1)*(f>.2?1:.5)*donors(C,c,gen,poll));
   const amt=Math.round(s.cash*f);if(amt<1)continue;s.cash-=amt;const opp=gen?(c.p=="D"?C.nom.R:c.p=="R"?C.nom.D:C.nom.D):(C.hop[c.p].filter(x=>x!==c)[0]);
   if(C.k=="pres"){const near=Object.keys(G.S).map(id=>[id,Math.abs(shareOf(C,{st:id,dl:G.S[id].lean,poll:1}).sh-50)]).sort((a,b)=>a[1]-b[1]).slice(0,6).map(x=>x[0]);
    const nat=s.st=="air"?.4:.6;buyAds(C,c,amt*nat*(s.st=="ground"?.5:.8),"nat");near.forEach(id=>buyAds(C,c,amt*(1-nat)/6*(s.st=="ground"?.5:.8),id));if(s.st=="ground"||s.st=="frontrunner")buyField(C,c,amt*.3)}
