@@ -1,0 +1,1117 @@
+{
+ "out": {
+  "fixtures": 36,
+  "variants": [
+   {
+    "root": "/tmp/ev/b116/desktop-preview",
+    "comparable": 20,
+    "meanDelta": 4,
+    "ci95": [
+     2.62,
+     5.38
+    ],
+    "positive": 19,
+    "activeWins": 26,
+    "passiveWins": 13,
+    "passiveOutcomeIdenticalToBase": null,
+    "total": 36
+   },
+   {
+    "root": "/tmp/ev/t116/desktop-preview",
+    "comparable": 21,
+    "meanDelta": 3.38,
+    "ci95": [
+     1.07,
+     5.69
+    ],
+    "positive": 18,
+    "activeWins": 25,
+    "passiveWins": 12,
+    "passiveOutcomeIdenticalToBase": 20,
+    "total": 36
+   }
+  ]
+ },
+ "rows": [
+  {
+   "cfg": [
+    "OH",
+    "D",
+    1100,
+    "ush"
+   ],
+   "v": [
+    {
+     "passive": {
+      "w": false,
+      "sh": 49.1751137737388
+     },
+     "active": {
+      "w": true,
+      "sh": 52.04629607177495
+     }
+    },
+    {
+     "passive": {
+      "w": false,
+      "sh": 49.1751137737388
+     },
+     "active": {
+      "w": true,
+      "sh": 52.04629607177495
+     }
+    }
+   ]
+  },
+  {
+   "cfg": [
+    "TX",
+    "R",
+    1113,
+    "ush"
+   ],
+   "v": [
+    {
+     "passive": {
+      "w": false,
+      "sh": null
+     },
+     "active": {
+      "w": false,
+      "sh": null
+     }
+    },
+    {
+     "passive": {
+      "w": false,
+      "sh": null
+     },
+     "active": {
+      "w": false,
+      "sh": null
+     }
+    }
+   ]
+  },
+  {
+   "cfg": [
+    "CA",
+    "D",
+    1126,
+    "ush"
+   ],
+   "v": [
+    {
+     "passive": {
+      "w": false,
+      "sh": 44.58651374205275
+     },
+     "active": {
+      "w": true,
+      "sh": 52.10932548977105
+     }
+    },
+    {
+     "passive": {
+      "w": false,
+      "sh": 47.630485418069846
+     },
+     "active": {
+      "w": true,
+      "sh": 47.49209165777536
+     }
+    }
+   ]
+  },
+  {
+   "cfg": [
+    "VT",
+    "R",
+    1139,
+    "ush"
+   ],
+   "v": [
+    {
+     "passive": {
+      "w": false,
+      "sh": 34.65106447587156
+     },
+     "active": {
+      "w": false,
+      "sh": 36.29863439725941
+     }
+    },
+    {
+     "passive": {
+      "w": false,
+      "sh": 34.65106447587156
+     },
+     "active": {
+      "w": false,
+      "sh": 36.29863439725941
+     }
+    }
+   ]
+  },
+  {
+   "cfg": [
+    "GA",
+    "D",
+    1152,
+    "ush"
+   ],
+   "v": [
+    {
+     "passive": {
+      "w": true,
+      "sh": 49.459604004107945
+     },
+     "active": {
+      "w": true,
+      "sh": 53.32429487444118
+     }
+    },
+    {
+     "passive": {
+      "w": true,
+      "sh": 49.459604004107945
+     },
+     "active": {
+      "w": true,
+      "sh": 53.32429487444118
+     }
+    }
+   ]
+  },
+  {
+   "cfg": [
+    "PA",
+    "R",
+    1165,
+    "ush"
+   ],
+   "v": [
+    {
+     "passive": {
+      "w": true,
+      "sh": 49.99228785299808
+     },
+     "active": {
+      "w": true,
+      "sh": 47.76149938264081
+     }
+    },
+    {
+     "passive": {
+      "w": true,
+      "sh": 50.83604522367102
+     },
+     "active": {
+      "w": true,
+      "sh": 55.71804803739362
+     }
+    }
+   ]
+  },
+  {
+   "cfg": [
+    "MI",
+    "D",
+    1178,
+    "ush"
+   ],
+   "v": [
+    {
+     "passive": {
+      "w": true,
+      "sh": 51.6733239141401
+     },
+     "active": {
+      "w": true,
+      "sh": 51.73259610856399
+     }
+    },
+    {
+     "passive": {
+      "w": true,
+      "sh": 56.65728857393819
+     },
+     "active": {
+      "w": true,
+      "sh": 48.849196696689425
+     }
+    }
+   ]
+  },
+  {
+   "cfg": [
+    "NC",
+    "R",
+    1191,
+    "ush"
+   ],
+   "v": [
+    {
+     "passive": {
+      "w": false,
+      "sh": 41.47627975797777
+     },
+     "active": {
+      "w": true,
+      "sh": 50.77436770851313
+     }
+    },
+    {
+     "passive": {
+      "w": false,
+      "sh": 47.021283624239395
+     },
+     "active": {
+      "w": true,
+      "sh": 52.48879394474313
+     }
+    }
+   ]
+  },
+  {
+   "cfg": [
+    "WA",
+    "D",
+    1204,
+    "ush"
+   ],
+   "v": [
+    {
+     "passive": {
+      "w": false,
+      "sh": null
+     },
+     "active": {
+      "w": true,
+      "sh": 59.868494193605535
+     }
+    },
+    {
+     "passive": {
+      "w": false,
+      "sh": null
+     },
+     "active": {
+      "w": true,
+      "sh": 58.38685677289605
+     }
+    }
+   ]
+  },
+  {
+   "cfg": [
+    "NY",
+    "R",
+    1217,
+    "ush"
+   ],
+   "v": [
+    {
+     "passive": {
+      "w": false,
+      "sh": 43.90598466570565
+     },
+     "active": {
+      "w": false,
+      "sh": 46.78041067500671
+     }
+    },
+    {
+     "passive": {
+      "w": false,
+      "sh": 45.8677812667402
+     },
+     "active": {
+      "w": false,
+      "sh": 36.06125691518503
+     }
+    }
+   ]
+  },
+  {
+   "cfg": [
+    "FL",
+    "D",
+    1230,
+    "ush"
+   ],
+   "v": [
+    {
+     "passive": {
+      "w": false,
+      "sh": null
+     },
+     "active": {
+      "w": true,
+      "sh": 64.82699834850168
+     }
+    },
+    {
+     "passive": {
+      "w": false,
+      "sh": null
+     },
+     "active": {
+      "w": true,
+      "sh": 65.59113849989771
+     }
+    }
+   ]
+  },
+  {
+   "cfg": [
+    "IL",
+    "R",
+    1243,
+    "ush"
+   ],
+   "v": [
+    {
+     "passive": {
+      "w": false,
+      "sh": null
+     },
+     "active": {
+      "w": true,
+      "sh": 59.629836412737546
+     }
+    },
+    {
+     "passive": {
+      "w": false,
+      "sh": null
+     },
+     "active": {
+      "w": true,
+      "sh": 57.69384856861757
+     }
+    }
+   ]
+  },
+  {
+   "cfg": [
+    "OH",
+    "D",
+    1256,
+    "gov"
+   ],
+   "v": [
+    {
+     "passive": {
+      "w": true,
+      "sh": 52.57139772715526
+     },
+     "active": {
+      "w": true,
+      "sh": 55.73504057451929
+     }
+    },
+    {
+     "passive": {
+      "w": true,
+      "sh": 53.42977293237586
+     },
+     "active": {
+      "w": true,
+      "sh": 57.91532304822735
+     }
+    }
+   ]
+  },
+  {
+   "cfg": [
+    "TX",
+    "R",
+    1269,
+    "gov"
+   ],
+   "v": [
+    {
+     "passive": {
+      "w": true,
+      "sh": 54.50629926023878
+     },
+     "active": {
+      "w": true,
+      "sh": 58.675620214711145
+     }
+    },
+    {
+     "passive": {
+      "w": true,
+      "sh": 54.37134280647694
+     },
+     "active": {
+      "w": true,
+      "sh": 59.46860008031194
+     }
+    }
+   ]
+  },
+  {
+   "cfg": [
+    "CA",
+    "D",
+    1282,
+    "gov"
+   ],
+   "v": [
+    {
+     "passive": {
+      "w": true,
+      "sh": 57.10284801964083
+     },
+     "active": {
+      "w": true,
+      "sh": 63.333348574008994
+     }
+    },
+    {
+     "passive": {
+      "w": true,
+      "sh": 58.6509702865619
+     },
+     "active": {
+      "w": true,
+      "sh": 62.40363746065915
+     }
+    }
+   ]
+  },
+  {
+   "cfg": [
+    "VT",
+    "R",
+    1295,
+    "gov"
+   ],
+   "v": [
+    {
+     "passive": {
+      "w": false,
+      "sh": null
+     },
+     "active": {
+      "w": false,
+      "sh": null
+     }
+    },
+    {
+     "passive": {
+      "w": false,
+      "sh": null
+     },
+     "active": {
+      "w": false,
+      "sh": null
+     }
+    }
+   ]
+  },
+  {
+   "cfg": [
+    "GA",
+    "D",
+    1308,
+    "gov"
+   ],
+   "v": [
+    {
+     "passive": {
+      "w": true,
+      "sh": 54.68753663990971
+     },
+     "active": {
+      "w": true,
+      "sh": 59.00344281641523
+     }
+    },
+    {
+     "passive": {
+      "w": true,
+      "sh": 54.18401832389229
+     },
+     "active": {
+      "w": true,
+      "sh": 58.635403108416064
+     }
+    }
+   ]
+  },
+  {
+   "cfg": [
+    "PA",
+    "R",
+    1321,
+    "gov"
+   ],
+   "v": [
+    {
+     "passive": {
+      "w": true,
+      "sh": 54.494043554710544
+     },
+     "active": {
+      "w": true,
+      "sh": 59.04113174037919
+     }
+    },
+    {
+     "passive": {
+      "w": true,
+      "sh": 54.494043554710544
+     },
+     "active": {
+      "w": true,
+      "sh": 59.04113174037919
+     }
+    }
+   ]
+  },
+  {
+   "cfg": [
+    "MI",
+    "D",
+    1334,
+    "gov"
+   ],
+   "v": [
+    {
+     "passive": {
+      "w": true,
+      "sh": 56.12920917622266
+     },
+     "active": {
+      "w": true,
+      "sh": 62.78291221220857
+     }
+    },
+    {
+     "passive": {
+      "w": true,
+      "sh": 54.37151349489383
+     },
+     "active": {
+      "w": true,
+      "sh": 61.53368925159028
+     }
+    }
+   ]
+  },
+  {
+   "cfg": [
+    "NC",
+    "R",
+    1347,
+    "gov"
+   ],
+   "v": [
+    {
+     "passive": {
+      "w": false,
+      "sh": null
+     },
+     "active": {
+      "w": false,
+      "sh": null
+     }
+    },
+    {
+     "passive": {
+      "w": false,
+      "sh": null
+     },
+     "active": {
+      "w": false,
+      "sh": null
+     }
+    }
+   ]
+  },
+  {
+   "cfg": [
+    "WA",
+    "D",
+    1360,
+    "gov"
+   ],
+   "v": [
+    {
+     "passive": {
+      "w": false,
+      "sh": null
+     },
+     "active": {
+      "w": false,
+      "sh": null
+     }
+    },
+    {
+     "passive": {
+      "w": false,
+      "sh": null
+     },
+     "active": {
+      "w": false,
+      "sh": null
+     }
+    }
+   ]
+  },
+  {
+   "cfg": [
+    "NY",
+    "R",
+    1373,
+    "gov"
+   ],
+   "v": [
+    {
+     "passive": {
+      "w": true,
+      "sh": 54.41099913137306
+     },
+     "active": {
+      "w": true,
+      "sh": 56.20776401019162
+     }
+    },
+    {
+     "passive": {
+      "w": true,
+      "sh": 54.41099913137306
+     },
+     "active": {
+      "w": true,
+      "sh": 56.20776401019162
+     }
+    }
+   ]
+  },
+  {
+   "cfg": [
+    "FL",
+    "D",
+    1386,
+    "gov"
+   ],
+   "v": [
+    {
+     "passive": {
+      "w": true,
+      "sh": 53.65708522996102
+     },
+     "active": {
+      "w": true,
+      "sh": 54.8801505117441
+     }
+    },
+    {
+     "passive": {
+      "w": true,
+      "sh": 52.42113771488472
+     },
+     "active": {
+      "w": true,
+      "sh": 54.48226869991256
+     }
+    }
+   ]
+  },
+  {
+   "cfg": [
+    "IL",
+    "R",
+    1399,
+    "gov"
+   ],
+   "v": [
+    {
+     "passive": {
+      "w": true,
+      "sh": 53.49681563968161
+     },
+     "active": {
+      "w": true,
+      "sh": 56.31134954849445
+     }
+    },
+    {
+     "passive": {
+      "w": true,
+      "sh": 52.303420735273875
+     },
+     "active": {
+      "w": true,
+      "sh": 59.36553624258401
+     }
+    }
+   ]
+  },
+  {
+   "cfg": [
+    "OH",
+    "D",
+    1412,
+    "pres"
+   ],
+   "v": [
+    {
+     "passive": {
+      "w": false,
+      "sh": null
+     },
+     "active": {
+      "w": false,
+      "sh": 48.59790139525048
+     }
+    },
+    {
+     "passive": {
+      "w": false,
+      "sh": null
+     },
+     "active": {
+      "w": false,
+      "sh": 48.19412575443416
+     }
+    }
+   ]
+  },
+  {
+   "cfg": [
+    "TX",
+    "R",
+    1425,
+    "pres"
+   ],
+   "v": [
+    {
+     "passive": {
+      "w": false,
+      "sh": null
+     },
+     "active": {
+      "w": true,
+      "sh": 53.95951842261781
+     }
+    },
+    {
+     "passive": {
+      "w": false,
+      "sh": null
+     },
+     "active": {
+      "w": true,
+      "sh": 54.80254289906982
+     }
+    }
+   ]
+  },
+  {
+   "cfg": [
+    "CA",
+    "D",
+    1438,
+    "pres"
+   ],
+   "v": [
+    {
+     "passive": {
+      "w": false,
+      "sh": 50.23029717122731
+     },
+     "active": {
+      "w": true,
+      "sh": 53.33542698212636
+     }
+    },
+    {
+     "passive": {
+      "w": false,
+      "sh": 48.17426367497573
+     },
+     "active": {
+      "w": false,
+      "sh": 49.117364103524054
+     }
+    }
+   ]
+  },
+  {
+   "cfg": [
+    "VT",
+    "R",
+    1451,
+    "pres"
+   ],
+   "v": [
+    {
+     "passive": {
+      "w": false,
+      "sh": null
+     },
+     "active": {
+      "w": false,
+      "sh": null
+     }
+    },
+    {
+     "passive": {
+      "w": false,
+      "sh": null
+     },
+     "active": {
+      "w": false,
+      "sh": null
+     }
+    }
+   ]
+  },
+  {
+   "cfg": [
+    "GA",
+    "D",
+    1464,
+    "pres"
+   ],
+   "v": [
+    {
+     "passive": {
+      "w": true,
+      "sh": 46.82377045302002
+     },
+     "active": {
+      "w": true,
+      "sh": 56.00910872864635
+     }
+    },
+    {
+     "passive": {
+      "w": false,
+      "sh": 41.73677582157477
+     },
+     "active": {
+      "w": true,
+      "sh": 53.405357695418054
+     }
+    }
+   ]
+  },
+  {
+   "cfg": [
+    "PA",
+    "R",
+    1477,
+    "pres"
+   ],
+   "v": [
+    {
+     "passive": {
+      "w": false,
+      "sh": null
+     },
+     "active": {
+      "w": true,
+      "sh": 51.145077977699614
+     }
+    },
+    {
+     "passive": {
+      "w": false,
+      "sh": null
+     },
+     "active": {
+      "w": true,
+      "sh": 51.145077977699614
+     }
+    }
+   ]
+  },
+  {
+   "cfg": [
+    "MI",
+    "D",
+    1490,
+    "pres"
+   ],
+   "v": [
+    {
+     "passive": {
+      "w": false,
+      "sh": 46.956103951992624
+     },
+     "active": {
+      "w": true,
+      "sh": 53.834653474131244
+     }
+    },
+    {
+     "passive": {
+      "w": false,
+      "sh": 48.23331561163446
+     },
+     "active": {
+      "w": true,
+      "sh": 53.089802477960276
+     }
+    }
+   ]
+  },
+  {
+   "cfg": [
+    "NC",
+    "R",
+    1503,
+    "pres"
+   ],
+   "v": [
+    {
+     "passive": {
+      "w": false,
+      "sh": null
+     },
+     "active": {
+      "w": true,
+      "sh": 49.81920450884321
+     }
+    },
+    {
+     "passive": {
+      "w": false,
+      "sh": null
+     },
+     "active": {
+      "w": true,
+      "sh": 49.81920450884321
+     }
+    }
+   ]
+  },
+  {
+   "cfg": [
+    "WA",
+    "D",
+    1516,
+    "pres"
+   ],
+   "v": [
+    {
+     "passive": {
+      "w": false,
+      "sh": null
+     },
+     "active": {
+      "w": true,
+      "sh": 45.72412968305848
+     }
+    },
+    {
+     "passive": {
+      "w": false,
+      "sh": null
+     },
+     "active": {
+      "w": true,
+      "sh": 48.88509423221111
+     }
+    }
+   ]
+  },
+  {
+   "cfg": [
+    "NY",
+    "R",
+    1529,
+    "pres"
+   ],
+   "v": [
+    {
+     "passive": {
+      "w": false,
+      "sh": null
+     },
+     "active": {
+      "w": false,
+      "sh": null
+     }
+    },
+    {
+     "passive": {
+      "w": false,
+      "sh": null
+     },
+     "active": {
+      "w": false,
+      "sh": 42.37539284509942
+     }
+    }
+   ]
+  },
+  {
+   "cfg": [
+    "FL",
+    "D",
+    1542,
+    "pres"
+   ],
+   "v": [
+    {
+     "passive": {
+      "w": false,
+      "sh": null
+     },
+     "active": {
+      "w": true,
+      "sh": 55.93482362403304
+     }
+    },
+    {
+     "passive": {
+      "w": false,
+      "sh": 44.18866572884598
+     },
+     "active": {
+      "w": true,
+      "sh": 56.2428137018071
+     }
+    }
+   ]
+  },
+  {
+   "cfg": [
+    "IL",
+    "R",
+    1555,
+    "pres"
+   ],
+   "v": [
+    {
+     "passive": {
+      "w": false,
+      "sh": null
+     },
+     "active": {
+      "w": false,
+      "sh": null
+     }
+    },
+    {
+     "passive": {
+      "w": false,
+      "sh": null
+     },
+     "active": {
+      "w": false,
+      "sh": null
+     }
+    }
+   ]
+  }
+ ]
+}
