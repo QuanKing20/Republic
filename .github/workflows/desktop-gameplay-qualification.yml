@@ -1,0 +1,44 @@
+name: Desktop gameplay integration qualification
+on:
+  push:
+    branches: [chatgpt/desktop-qualification-1221]
+    paths:
+      - 'desktop-preview/**'
+      - 'candidate-qa/**'
+      - '.github/workflows/desktop-gameplay-qualification.yml'
+permissions:
+  contents: read
+concurrency:
+  group: gameplay-browser-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  chromium:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact candidate before browser installation
+        run: node candidate-qa/verify-gameplay-integration.cjs desktop-preview
+      - name: Install pinned Playwright in runner temporary directory
+        shell: bash
+        run: |
+          npm install --prefix "$RUNNER_TEMP/republic-browser" --no-save --ignore-scripts playwright@1.62.1
+          echo "NODE_PATH=$RUNNER_TEMP/republic-browser/node_modules" >> "$GITHUB_ENV"
+          if [ "$RUNNER_OS" = "Linux" ]; then
+            node "$RUNNER_TEMP/republic-browser/node_modules/playwright/cli.js" install --with-deps chromium
+          else
+            node "$RUNNER_TEMP/republic-browser/node_modules/playwright/cli.js" install chromium
+          fi
+      - name: Qualify decoded portraits and all desktop tabs
+        run: node candidate-qa/browser-studio.cjs desktop-preview browser-receipt.json
+      - name: Exercise desktop layouts and save parity
+        run: node candidate-qa/graphics-showcase/graphics-review.cjs desktop-preview graphics-receipt.json
