@@ -241,9 +241,9 @@ html[data-graphics-sprint="1"] .shell main.view[data-screen] :is(button,a[href],
  outline:3px solid #f3d69a!important;outline-offset:2px!important;
 }
 html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .studio-endorser {
- display:flex;align-items:center;gap:9px;min-width:0;
+ display:flex;flex-direction:row;align-items:center;gap:10px;min-width:0;
 }
-html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .studio-endorser>span {min-width:0;overflow-wrap:anywhere;}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .studio-endorser>span {display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere;}
 html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .studio-endorser-face {
  width:32px;height:40px;flex:0 0 32px;padding:0!important;overflow:hidden;
  border:1px solid #8c7955!important;border-radius:3px!important;

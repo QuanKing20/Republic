@@ -1,0 +1,42 @@
+name: Studio campaign portrait alignment regression
+on:
+  push:
+    branches: [chatgpt/studio-campaign-portrait-alignment-1221]
+permissions:
+  contents: read
+jobs:
+  actual-endorsement:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify pinned runtime integrity
+        shell: bash
+        run: |
+          node -e "const fs=require('fs'),h=require('crypto').createHash; const r='desktop-preview/',p=r+'tools/runtime-profile/',inv=fs.readFileSync(p+'inventory.json');const hash=b=>h('sha256').update(b).digest('hex');if(hash(inv)!=='b587c5241efb8bc211ec050efede5b9fe65c1cfa66ca046c3badf4770b12426a')throw Error('inventory');if(hash(fs.readFileSync(p+'launch.cjs'))!=='5d5456c0759cb335c02651e18e1b1c7250c6d585dac126391b93f1b9a0bc1804')throw Error('launch');for(const [n,d] of Object.entries(JSON.parse(inv)))if(hash(fs.readFileSync(r+n))!==d)throw Error(n);console.log('All runtime hashes pass')"
+      - name: Install pinned Chromium
+        shell: bash
+        run: |
+          npm install --prefix "$RUNNER_TEMP/republic-browser" --no-save --ignore-scripts playwright@1.62.1
+          echo "NODE_PATH=$RUNNER_TEMP/republic-browser/node_modules" >> "$GITHUB_ENV"
+          if [ "$RUNNER_OS" = "Linux" ]; then
+            node "$RUNNER_TEMP/republic-browser/node_modules/playwright/cli.js" install --with-deps chromium
+          else
+            node "$RUNNER_TEMP/republic-browser/node_modules/playwright/cli.js" install chromium
+          fi
+      - name: Require real portrait alignment and exact profile save parity
+        env:
+          STUDIO_SHOTS: studio-shots
+        run: node candidate-qa/campaign-depth-browser.cjs desktop-preview
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: campaign-alignment-${{ matrix.os }}
+          path: studio-shots
