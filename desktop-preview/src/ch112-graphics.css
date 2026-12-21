@@ -1,0 +1,266 @@
+/* CH112 — independent all-tab desktop graphics and accessibility audit.
+   Final, scoped presentation layer loaded after ch111-graphics.css.
+   No state, handlers, saves, portrait assets, catalogs or JS are modified.
+
+   Corrections come from measured defects on all 15 tabs at 1280/1440/1920
+   and scaled desktop interfaces (125% interface, 120% text):
+   1. Chamber masthead tabs and secondary Chamber buttons lost their intended
+      style to the broad foundation button rule; the active tab lost its
+      indicator and the "your chamber" star was gold on gold (contrast 1.0).
+   2. Scaled 1280 Chamber seating grid refused to shrink below its min-content
+      width and overlapped the Chamber business column.
+   3. History "Allies and rivals" cards had flex-basis 0 and spilled text
+      below their borders.
+   4. Stories decision options had no spacing and the lock reason ran into
+      the disabled option label.
+   5. Controls below 34px on Office, People, Elections, Legislature, Draft
+      and shared name links.
+   6. The Elections help glyph rendered below 11px.
+*/
+
+html[data-graphics-sprint="1"] .shell main.view {
+  --g112-sans: var(--sans, "IBM Plex Sans", "Segoe UI", sans-serif);
+  --g112-soft: #c1cfdb;
+  --g112-ink: #f4f8fb;
+  --g112-line: #314454;
+  --g112-gold: #f4cd85;
+}
+
+/* =====================================================================
+   1. LEGISLATURE — restore masthead tabs, active state and star
+   The foundation theme rule sets every view button to accent fill with a
+   longer specificity chain than the Chamber tab rules, making all four
+   tabs look selected and hiding the gold star on a gold background.
+   ===================================================================== */
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Legislature"] .lgx .cir-mast .lgx-chambers button.lgx-chamber {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  min-height: 34px !important;
+  padding: 7px 11px !important;
+  border: 0 !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 0 !important;
+  background: none !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: #c1cfdb !important;
+  font-family: var(--g112-sans) !important;
+  font-weight: 600 !important;
+  letter-spacing: .04em;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Legislature"] .lgx .cir-mast .lgx-chambers button.lgx-chamber:hover {
+  color: #f4f8fb !important;
+  border-bottom-color: rgba(244, 205, 133, .5) !important;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Legislature"] .lgx .cir-mast .lgx-chambers button.lgx-chamber.on {
+  color: #f4cd85 !important;
+  border-bottom-color: #f4cd85 !important;
+  background: rgba(244, 205, 133, .08) !important;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Legislature"] .lgx .cir-mast .lgx-chambers button.lgx-chamber .lgx-star {
+  color: currentColor !important;
+  font-size: 12px !important;
+  line-height: 1;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Legislature"] .lgx .cir-mast .lgx-chambers button.lgx-chamber:focus-visible {
+  outline: 3px solid #f3d69a !important;
+  outline-offset: 2px !important;
+}
+
+/* Restore the secondary Chamber button treatment (for example "Open profile"
+   and "Project vote"); the foundation rule filled them like primary gold. */
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Legislature"] .lgx.cir-refined .lgx-btn.secondary {
+  background: linear-gradient(#213243, #182533) !important;
+  background-image: linear-gradient(#213243, #182533) !important;
+  color: #edf3f8 !important;
+  border: 1px solid #314454 !important;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Legislature"] .lgx.cir-refined .lgx-btn.secondary:hover {
+  background: linear-gradient(#2a3f54, #1f3042) !important;
+  color: #fff7e4 !important;
+  border-color: #c5a763 !important;
+}
+
+/* Chamber actions and name links meet the 34px desktop target. */
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Legislature"] .lgx button.lgx-btn {
+  min-height: 34px !important;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Legislature"] .lgx button.lgx-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  min-height: 34px !important;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Legislature"] .lgx .lgx-leader-t .lgx-link {
+  min-height: 34px !important;
+}
+
+/* =====================================================================
+   2. LEGISLATURE — seating panel fit at scaled narrow desktop widths
+   A 1fr grid track keeps its min-content width (220.8px) inside a 198px
+   column and spills 36px into the Chamber business column. Allow the
+   track and its children to shrink and let controls wrap.
+   ===================================================================== */
+@media (max-width: 1500px) {
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Legislature"] .ch70-board.ch70-b .lgx-seating {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Legislature"] .ch70-board .lgx-seating > * {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Legislature"] .ch70-board .lgx-seating .lgx-plan .chamber-plan,
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Legislature"] .ch70-board .lgx-seating .lgx-plan svg.hemi {
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Legislature"] .ch70-board .lgx-seating .lgx-plan svg.hemi {
+  height: auto !important;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Legislature"] .ch70-board .lgx-seating .lgx-filter,
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Legislature"] .ch70-board .lgx-seating .lgx-finder {
+  flex-wrap: wrap !important;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Legislature"] .ch70-board .lgx-seating :is(.lgx-filter, .lgx-finder) select {
+  max-width: 100% !important;
+  min-width: 0 !important;
+  flex: 1 1 130px;
+}
+
+/* =====================================================================
+   3. HISTORY — stop empty-state cards shrinking below their content
+   The CH59 stack gave both cards flex-basis 0 with min-height 0; the
+   "Allies and rivals" card spilled 22px below its border at 1440.
+   ===================================================================== */
+html[data-graphics-sprint="1"] .shell main.view[data-screen="History"] .ch59-stack {
+  height: auto;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="History"] .ch59-stack > .c {
+  flex: 0 0 auto !important;
+}
+
+/* =====================================================================
+   4. STORIES — separate decision labels, costs and lock reasons
+   Cards under the CH67 agenda used plain inline buttons: options touched
+   each other and the disabled option's lock reason read as one sentence
+   with its label.
+   ===================================================================== */
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Stories"] .ch67-card .dec .opts {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  align-items: stretch;
+  margin-top: 10px;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Stories"] .dec .opts > button {
+  white-space: normal;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Stories"] .dec .opts > button.s {
+  min-height: 38px;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Stories"] .dec .opts .opt-cost {
+  display: inline-block !important;
+  margin-left: 8px !important;
+  padding: 1px 7px !important;
+  border: 1px solid rgba(244, 205, 133, .45) !important;
+  border-radius: 9px !important;
+  font-size: max(11px, calc(11px * var(--ts, 1))) !important;
+  line-height: 1.5 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  color: #f4dfae !important;
+  vertical-align: 1px;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Stories"] .dec .opts > button > small:not(.opt-cost) {
+  display: inline-block !important;
+  margin-left: 8px !important;
+  padding-left: 9px !important;
+  border-left: 1px solid rgba(208, 199, 182, .45) !important;
+  font-family: var(--g112-sans);
+  font-size: max(11.5px, calc(11.5px * var(--ts, 1))) !important;
+  font-weight: 500;
+  line-height: 1.35 !important;
+  color: #b9c7cf !important;
+  vertical-align: 1px;
+}
+
+/* =====================================================================
+   5. DESKTOP TARGETS — controls and links at 34px minimum
+   Scoped per screen so layout density elsewhere is preserved.
+   ===================================================================== */
+html[data-graphics-sprint="1"] .shell main.view button.lnk {
+  min-height: 34px !important;
+  align-items: center;
+}
+
+/* Office: desk view tabs and the "Hide" control in Your first term. */
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Office"] .dk-switch button {
+  min-height: 36px !important;
+  padding: 6px 13px !important;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Office"] .c > h3 button.s[onclick*="G.guideOff"] {
+  min-height: 34px !important;
+  padding: 5px 11px !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  float: right;
+}
+
+/* People: dealings filter, group list and sortable column keys. */
+html[data-graphics-sprint="1"] .shell main.view[data-screen="People"] .r80-ws .r80-seg button {
+  min-height: 36px !important;
+  padding: 6px 12px !important;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="People"] .r80-ws button.r80-grp {
+  min-height: 34px !important;
+  padding: 6px 8px !important;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="People"] .r80-ws .r80-cols button {
+  min-height: 34px !important;
+  padding: 5px 0 !important;
+  display: inline-flex !important;
+  align-items: center;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="People"] .r80-ws .r80-doss .drawer .x {
+  min-height: 34px;
+  min-width: 34px;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="People"] .r80-quick {
+  min-height: 34px !important;
+}
+
+/* Elections: race view tabs, team and move buttons. */
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Elections"] .rk-switch button {
+  min-height: 36px !important;
+  padding: 6px 13px !important;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Elections"] .rkv button:not(.lnk),
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Elections"] .pc-team {
+  min-height: 34px !important;
+}
+
+/* Drafting: suggested-provision buttons were 23px tall. */
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-editor button.s[data-tpl] {
+  min-height: 34px !important;
+  padding: 6px 12px !important;
+  margin: 2px 6px 3px 0 !important;
+  display: inline-flex !important;
+  align-items: center;
+  line-height: 1.3;
+}
+
+/* Executive: cabinet name actions (shared link rule also applies). */
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Executive"] .graphics-exec .xg-nm {
+  min-height: 34px !important;
+  padding: 5px 0 !important;
+}
+
+/* =====================================================================
+   6. TYPOGRAPHY — help glyph was 10.5px in Elections
+   ===================================================================== */
+html[data-graphics-sprint="1"] .shell main.view .hp {
+  font-size: 11.5px !important;
+  line-height: 1.2 !important;
+}
