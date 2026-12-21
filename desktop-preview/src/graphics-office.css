@@ -235,3 +235,44 @@ html[data-graphics-sprint="1"] main.view[data-screen="Executive"] .graphics-exec
   html[data-graphics-sprint="1"] main.view[data-screen="Executive"] .graphics-exec .xg-pf {width:40px!important;height:50px!important;flex-basis:40px;}
   html[data-graphics-sprint="1"] main.view[data-screen="Executive"] .graphics-exec .xg-bar {width:40px;}
 }
+
+/* STUDIO-2026 EXECUTIVE PORTRAIT READABILITY — preserve cabinet table semantics.
+   At ordinary desktop widths, recognizable painted faces should receive space
+   before extra chrome. At scaled/narrow widths, yield that space to the text. */
+html[data-graphics-sprint="1"] main.view[data-screen="Executive"] .graphics-exec .xg-pf {
+  width:64px!important;height:80px!important;flex:0 0 64px;
+  padding:0!important;min-width:0!important;min-height:0!important;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Executive"] .graphics-exec .xg-pf>img {
+  display:block;width:100%!important;height:100%!important;
+  max-width:none!important;max-height:none!important;aspect-ratio:auto!important;
+  margin:0!important;padding:0!important;object-fit:cover;object-position:center 35%;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Executive"] .graphics-exec .xg-pf:focus-visible {
+  outline:2px solid #f3d69a;outline-offset:3px;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Executive"] .graphics-exec .xg-who {gap:12px;}
+html[data-graphics-sprint="1"] main.view[data-screen="Executive"] .graphics-exec .xg-nm {
+  font-size:calc(16px * var(--ts,1))!important;line-height:1.4;overflow-wrap:anywhere;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Executive"] .graphics-exec .xg-tbl tbody th b {font-size:calc(16px * var(--ts,1))!important;}
+html[data-graphics-sprint="1"] main.view[data-screen="Executive"] .graphics-exec .xg-tbl tbody th small,
+html[data-graphics-sprint="1"] main.view[data-screen="Executive"] .graphics-exec .xg-tbl small,
+html[data-graphics-sprint="1"] main.view[data-screen="Executive"] .graphics-exec .xg-acc small,
+html[data-graphics-sprint="1"] main.view[data-screen="Executive"] .graphics-exec>.cir-exec-record p {
+  font-size:calc(13px * var(--ts,1))!important;line-height:1.5;color:#b9c8d1;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Executive"] .graphics-exec .xg-tbl thead th {
+  font-size:calc(12px * var(--ts,1))!important;letter-spacing:.035em;
+}
+@container executive-graphics (max-width:1060px) {
+  html[data-graphics-sprint="1"] main.view[data-screen="Executive"] .graphics-exec .xg-pf {
+    width:56px!important;height:70px!important;flex:0 0 56px;
+  }
+}
+@container executive-graphics (max-width:680px) {
+  html[data-graphics-sprint="1"] main.view[data-screen="Executive"] .graphics-exec .xg-pf {
+    width:44px!important;height:55px!important;flex:0 0 44px;
+  }
+  html[data-graphics-sprint="1"] main.view[data-screen="Executive"] .graphics-exec .xg-who {gap:8px;}
+}
