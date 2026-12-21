@@ -87,7 +87,16 @@ function ctClose(c,inv){c.st="closed";c.end=G.n.q;c.res=inv.length?(inv.length==
    if(chief(o.l).P)pub("court",-2.2,`A court ruled your order exceeded the law: ${o.nm}`);if(o.l=="F"&&chief("F").P||o.l=="S"&&chief("S").P)milestone("ovr"+c.id,`A court struck an order you issued`)}}
  else if(inv.length&&c.sp===0){pub("court",-1.4,`A court struck down part of your law: ${c.sub}`)}
  alCourt(c);if(c.sp===0&&c.res=="upheld")pub("court",.8,`A court upheld your law: ${c.sub}`);digest(`Court ${c.res=="upheld"?"upholds":c.res=="struck"?"strikes down":"partly strikes"} ${c.sub}`)}
-function ctMoot(id){for(const c of CT().cs)if(c.ord==id&&c.st!="closed"){ctSet(c,c.provs.map(p=>p.i),"act");c.st="closed";c.end=G.n.q;c.res="moot";const s=G.sto.find(x=>x.id==c.sid);if(s){s.lines.push({q:dt(),t:"The order was revoked and the case became moot."});s.st="done"}}}
+function ctMoot(id,reason){const C=CT();if(!C)return;
+ // The measure no longer has force: discard unfiled challenges and close
+ // every live docket and its obsolete player argument without deciding merits.
+ C.pend=C.pend.filter(x=>!(x.src=="order"&&x.ord==id));
+ for(const c of C.cs)if(c.ord==id&&c.st!="closed"){
+  ctSet(c,c.provs.map(p=>p.i),"act");c.st="closed";c.end=G.n.q;c.res="moot";
+  const receipt=reason==="lapse"?"The emergency order lapsed and the case became moot.":"The order was revoked and the case became moot.";
+  for(const it of G.inbox||[])if(it.sub==="ctarg"&&it.cid===c.id&&it.st==="open"){it.st="expired";it.end=G.n.q;it.res=receipt}
+  const s=G.sto.find(x=>x.id==c.sid);if(s){s.lines.push({q:dt(),t:receipt});s.st="done"}
+ }}
 function ctMootAll(){}
 // ---- the player's choices in court
 function ctPlayerCase(c){const l=exLv();return c.own||c.sp===0||(l&&(c.src=="order"?(G.ex.ord.find(o=>o.id==c.ord)||{}).l==l:c.lv==l))}
