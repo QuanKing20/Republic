@@ -57,6 +57,10 @@ const fedBrake=()=>G.F?cl((G.F.def-3.5)/5+(G.F.dpt>110?.15:0),0,.9):0;
  // The estimate is a voting/agenda heuristic, not a behavioral revenue forecast.
 function fedNet(b){
  const h=natView(h0()),pop=h.pop,F=G.F,states=Object.values(G.S);
+ // Track only touched rates/grants locally, in provision order, as apF does at enactment.
+ const projected=new Map(),values=(table,k)=>{const key=table+":"+k;
+  if(!projected.has(key))projected.set(key,states.map(s=>s[table]?.[k]));
+  return projected.get(key)};
  let t=0,df=F?.dfx||1;
  if(!(pop>0))return 0;
  for(const p of b.p){
@@ -69,10 +73,26 @@ function fedNet(b){
    const k=FTK[p.k];
    // fedRev collects inc, pay, corp and exc; no separate property-tax receipt.
    if(["inc","corp","exc"].includes(k)){
-    for(const s of states){
-     const rate=s.ftx?.[k],v=Number.isFinite(rate)?cl(rate+p.d,0,60)-rate:0;
+    const rates=values("ftx",k);
+    for(let i=0;i<states.length;i++){
+     const s=states[i],rate=rates[i];
+     if(!Number.isFinite(rate))continue;
+     const next=cl(rate+p.d,0,60),v=next-rate;
+     rates[i]=next;
      t-=s.pop/pop*v/100*y(s)*FB[k]*(k==="corp"?s.inv:1);
     }
+   }
+   continue;
+  }
+  if(p.t==="sp"&&Object.hasOwn(CATS,p.k)){
+   const grants=values("fg",p.k);
+   for(let i=0;i<states.length;i++){
+    const s=states[i],rate=grants[i],floor=s.fg0?.[p.k];
+    if(!Number.isFinite(rate)||!Number.isFinite(floor))continue;
+    const next=cl(rate+p.d,.5*floor,1.7*floor);
+    grants[i]=next;
+    // Match fedOut's population, wage scaling and fiscal consolidation.
+    t+=s.pop/pop*(next-rate)*(s.w/s.w0)*(1-.5*(F?.cons||0));
    }
    continue;
   }
