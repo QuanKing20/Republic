@@ -1,0 +1,1028 @@
+/* CH110 — Chamber-quality presentation recovery for Elections, People and Office.
+   Scoped to the opt-in desktop graphics build. Presentation only: no state,
+   handlers, saves, portrait assets or catalogs are modified. */
+
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"],
+html[data-graphics-sprint="1"] main.view[data-screen="People"],
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] {
+  --g110-gold: #c6a66b;
+  --g110-gold-hi: #efd29a;
+  --g110-line: #364650;
+  --g110-panel: #15222c;
+  --g110-panel2: #111c25;
+  --g110-ink: #f2e9d7;
+  --g110-soft: #c8d2d8;
+  --g110-muted: #aebbc4;
+  --g110-serif: var(--serif, "Lora", Georgia, serif);
+  --g110-sans: var(--sans, "IBM Plex Sans", "Segoe UI", sans-serif);
+}
+
+/* ---------- Shared layout switch: a quiet segmented control ---------- */
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-switch,
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-switch {
+  display: inline-flex;
+  align-self: flex-end;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid #3a4a55;
+  border-radius: 5px;
+  background: #0d1720;
+  box-shadow: inset 0 1px 0 #ffffff08;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dkv > .dk-switch {
+  align-self: flex-start;
+  justify-content: flex-start;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-switch button,
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-switch button {
+  min-height: 32px;
+  padding: 5px 13px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  color: #b8c3cb;
+  font: 600 calc(12px * var(--ts, 1)) / 1.3 var(--g110-sans);
+  letter-spacing: .01em;
+  cursor: pointer;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-switch button:hover,
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-switch button:hover {
+  color: var(--g110-ink);
+  background: #1a2833;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-switch button.on,
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-switch button.on {
+  background: linear-gradient(180deg, #e4cb95, #c7a66b);
+  border-color: #efd8a8;
+  color: #1a1710;
+  font-weight: 700;
+  box-shadow: inset 0 1px 0 #ffffff45;
+}
+
+/* =====================================================================
+   ELECTIONS
+   ===================================================================== */
+
+/* Inactive cycle: an editorial two-column workspace.
+   The explore rail and context ladder stack on the left; the wide filing
+   desk holds the office picker and readable two-column office brief. */
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-none {
+  display: grid;
+  grid-template-columns: clamp(248px, 26%, 320px) minmax(0, 1fr);
+  grid-template-areas: "explore picker" "context picker";
+  gap: 16px 18px;
+  align-items: start;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-none > .rk-pane:first-child {
+  grid-area: explore;
+  align-self: start;
+  padding: 19px 20px 18px;
+  border: 1px solid #3b4b56;
+  border-top: 3px solid var(--g110-gold);
+  border-radius: 5px;
+  background: linear-gradient(160deg, #182630, #121e27 74%);
+  box-shadow: 0 8px 22px #0002;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-none > .rk-none-cd {
+  grid-area: picker;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  container: rk-picker / inline-size;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-none > .rk-pane:last-child {
+  grid-area: context;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid #3b4b56;
+  border-radius: 5px;
+  background: #121e27;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-none > .rk-pane:first-child > header small,
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-none > .rk-pane:last-child .c > h3 {
+  font: 700 calc(11px * var(--ts, 1)) / 1.45 var(--g110-sans);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #d8bb83;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-none > .rk-pane:first-child > header h2 {
+  margin: 8px 0 14px;
+  font: 400 calc(27px * var(--ts, 1)) / 1.16 var(--g110-serif);
+  letter-spacing: -.02em;
+  color: var(--g110-ink);
+  text-wrap: balance;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-none .rk-open {
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid #2e3f4a;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-none .rk-open > span:first-child {
+  flex: 1 1 0;
+  min-width: 0;
+  gap: 4px;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-none .rk-open b {
+  font: 600 calc(14.5px * var(--ts, 1)) / 1.35 var(--g110-sans);
+  color: #f0e6d3;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-none .rk-open small {
+  font: 400 calc(12.5px * var(--ts, 1)) / 1.52 var(--g110-sans);
+  color: var(--g110-muted);
+  overflow-wrap: anywhere;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-none .rk-open.lock b {
+  color: #b7c0c5;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-none .rk-open > .rk-tag {
+  flex: 0 0 auto;
+  align-self: flex-start;
+  white-space: nowrap;
+  padding: 3px 8px;
+  border: 1px solid #52616b;
+  border-radius: 3px;
+  background: #ffffff06;
+  color: #b8c3ca;
+  font: 700 calc(10.5px * var(--ts, 1)) / 1.35 var(--g110-sans);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-none .rk-open > .rk-tag.go {
+  border-color: #5f8f72;
+  background: #1b3a2a66;
+  color: #a9dcb9;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-none > .rk-pane:first-child > p {
+  margin: 14px 0 0;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-none > .rk-pane:last-child > .c {
+  margin: 0 !important;
+  padding: 15px 15px 14px;
+  border: 1px solid #344550;
+  border-top: 2px solid #8f7a52;
+  border-radius: 4px;
+  background: linear-gradient(155deg, #1a2731, #141f28);
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-none > .rk-pane:last-child .c p,
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-none > .rk-pane:last-child .c .m {
+  font: 400 calc(13px * var(--ts, 1)) / 1.58 var(--g110-sans);
+  color: var(--g110-soft);
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-none > .rk-pane:last-child .c b {
+  color: #efe3cc;
+}
+
+/* Filing desk cards */
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-none-cd > .c {
+  margin: 0;
+  padding: 20px 22px 22px;
+  border: 1px solid #3a4c57;
+  border-top: 3px solid var(--g110-gold);
+  border-radius: 5px;
+  background: linear-gradient(145deg, #182630, #121e27 74%);
+  box-shadow: 0 8px 24px #0002;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-none-cd > .c > h3 {
+  margin: 0 0 12px;
+  font: 700 calc(11.5px * var(--ts, 1)) / 1.45 var(--g110-sans);
+  letter-spacing: .1em;
+  color: #d8bc85;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-none-cd > .c > p.m {
+  max-width: 82ch;
+  font: 400 calc(13.5px * var(--ts, 1)) / 1.65 var(--g110-sans);
+  color: var(--g110-soft);
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-none-cd .candidacy-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0 2px;
+  align-items: stretch;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-none-cd .candidacy-grid .cdc {
+  height: 100%;
+  min-width: 0;
+  border-radius: 4px;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-none-cd .candidacy-grid > .cdc:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-none-cd .candidacy-grid .cdc:hover {
+  border-color: #8b7a55;
+  background-color: #172835;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-none-cd .candidacy-grid .cdc.on {
+  background: linear-gradient(145deg, #26352c, #17231f);
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-none-cd .candidacy-grid .cdc b {
+  font: 500 calc(19px * var(--ts, 1)) / 1.22 var(--g110-serif);
+  letter-spacing: -.01em;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-none-cd .candidacy-grid .cdc .m,
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-none-cd .candidacy-grid .cdc small {
+  line-height: 1.48;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-none-cd .candidacy-grid .candidacy-reason {
+  margin-top: 7px !important;
+  padding-top: 7px;
+  border-top: 1px solid #2d3f4b;
+  line-height: 1.45;
+}
+
+/* Office brief inside the filing desk */
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-none-cd .c .cols {
+  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-none-cd .c .cols > div {
+  min-width: 0;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-none-cd .c .cols > div + div {
+  padding-left: 22px;
+  border-left: 1px solid #2f404c;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-none-cd .c .cols h3 {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  margin: 18px 0 6px;
+  font: 700 calc(10.5px * var(--ts, 1)) / 1.5 var(--g110-sans);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: #d6b981;
+  white-space: normal;
+  overflow-wrap: normal;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-none-cd .c .cols > div > h3:first-child {
+  margin-top: 0;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-none-cd .c .cols .n {
+  padding: 8px 0;
+  border-top: 1px solid #2b3c48;
+  font: 400 calc(13px * var(--ts, 1)) / 1.6 var(--g110-sans);
+  color: var(--g110-soft);
+  overflow-wrap: anywhere;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-none-cd .c .cols small.m {
+  font-size: calc(12px * var(--ts, 1));
+  line-height: 1.55;
+  color: var(--g110-muted);
+}
+
+@container rk-picker (max-width: 680px) {
+  html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-none-cd .c .cols {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-none-cd .c .cols > div + div {
+    padding-left: 0;
+    padding-top: 14px;
+    border-left: 0;
+    border-top: 1px solid #2f404c;
+  }
+}
+@container rk-picker (max-width: 700px) {
+  html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-none-cd .candidacy-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container campaign (max-width: 880px) {
+  html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-none {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "explore" "picker" "context";
+  }
+}
+
+/* Active race: balanced three-column race board and calm dispatch rail. */
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv .pc-file {
+  margin: 0 0 12px;
+  padding: 0;
+  border: 1px solid #3a4c57;
+  border-top: 2px solid #b3955f;
+  border-radius: 5px;
+  background: linear-gradient(145deg, #182630, #121e27);
+  overflow: hidden;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv .pc-file > summary {
+  padding: 12px 16px;
+  color: #e3c58e !important;
+  font: 700 calc(12px * var(--ts, 1)) / 1.45 var(--g110-sans) !important;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv .pc-file[open] > summary {
+  border-bottom: 1px solid #2f404c;
+  background: #101b24;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv .pc-file > .rk-cd {
+  padding: 4px 16px 10px;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv > .rk-cd {
+  margin: 0 0 12px;
+  padding: 0 16px;
+  border: 1px solid #3a4c57;
+  border-top: 2px solid #b3955f;
+  border-radius: 5px;
+  background: linear-gradient(145deg, #182630, #121e27);
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv .rk-cd .c {
+  margin: 0;
+  padding: 12px 0 14px;
+  border: 0;
+  background: transparent;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv .rk-cd .c h3 {
+  margin: 0 0 8px;
+  font: 700 calc(12px * var(--ts, 1)) / 1.45 var(--g110-sans);
+  letter-spacing: .07em;
+  color: #e0c38c;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv .rk-cd .c p,
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv .rk-cd .c .m {
+  font-size: calc(13.5px * var(--ts, 1));
+  line-height: 1.58;
+  color: var(--g110-soft);
+}
+
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv-a .rk-board {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, .95fr) minmax(0, 1.2fr);
+  gap: 0;
+  align-items: stretch;
+  border: 1px solid #3a4a55;
+  border-radius: 6px;
+  background: #111d27;
+  overflow: hidden;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv-a .rk-board .rk-pane {
+  min-width: 0;
+  padding: 18px 20px 20px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv-a .rk-board .rk-pane + .rk-pane {
+  border-left: 1px solid #2f404c;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv-a .rk-board .rk-moves {
+  grid-column: auto;
+  border-top: 0;
+  border-left: 1px solid #2f404c;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv-a .rk-moves .rk-mv {
+  gap: 8px 10px;
+  padding: 9px 0;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv-a .rk-moves .rk-mv-b {
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  gap: 5px;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv-a .rk-moves .rk-mv-b button {
+  min-width: 46px;
+  min-height: 30px;
+  padding: 4px 7px;
+  font: 700 calc(11.5px * var(--ts, 1)) / 1.35 var(--g110-sans);
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv-a .rk-moves .rk-mv-b > small {
+  font-size: calc(11px * var(--ts, 1));
+  white-space: nowrap;
+}
+@container campaign (max-width: 1100px) {
+  html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv-a .rk-board {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv-a .rk-board .rk-moves {
+    grid-column: 1 / -1;
+    border-left: 0;
+    border-top: 1px solid #2f404c;
+  }
+}
+@container campaign (max-width: 1020px) {
+  html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv-a .rk-board {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv-a .rk-board .rk-pane + .rk-pane,
+  html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv-a .rk-board .rk-moves {
+    border-left: 0;
+    border-top: 1px solid #2f404c;
+  }
+}
+
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv .rk-stage {
+  padding: 20px 22px 22px;
+  border: 1px solid #3a4c57;
+  border-top: 3px solid var(--g110-gold);
+  border-radius: 6px;
+  background: linear-gradient(150deg, #182630, #111d27 74%);
+  box-shadow: 0 8px 24px #0002;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv .rk-terrain {
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+@container campaign (max-width: 1000px) {
+  html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv .rk-terrain {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv .rk-dispatch {
+  min-width: 0;
+  padding: 18px 20px 20px;
+  border: 1px solid #3a4c57;
+  border-top: 3px solid var(--g110-gold);
+  border-radius: 6px;
+  background: linear-gradient(150deg, #182630, #111d27 74%);
+  box-shadow: 0 8px 24px #0002;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv .rk-dispatch > header {
+  margin-bottom: 14px;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv .rk-dispatch .rk-mv {
+  gap: 8px 10px;
+  padding: 10px 0;
+  border-top-color: #2c3e4a;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv .rk-dispatch .rk-mv > span:first-child {
+  flex: 1 1 auto;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv .rk-dispatch .rk-mv b {
+  font-size: calc(14px * var(--ts, 1));
+  line-height: 1.4;
+  color: #efe5d3;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv .rk-dispatch .rk-mv small {
+  font-size: calc(12.5px * var(--ts, 1));
+  line-height: 1.5;
+  color: var(--g110-muted);
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv .rk-dispatch .rk-mv-b {
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  gap: 5px;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv .rk-dispatch .rk-mv-b button {
+  min-width: 46px;
+  min-height: 30px;
+  padding: 4px 7px;
+  font: 700 calc(11.5px * var(--ts, 1)) / 1.35 var(--g110-sans);
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv .rk-dispatch .rk-end,
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv .rk-dispatch .rk-gap {
+  border-top-color: #2c3e4a;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv .trail-stops {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 156px), 1fr));
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv .rk-out {
+  padding: 20px 22px;
+  border: 1px solid #3a4c57;
+  border-top: 3px solid var(--g110-gold);
+  border-radius: 5px;
+}
+
+/* =====================================================================
+   PEOPLE
+   ===================================================================== */
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-bar {
+  padding: 13px 16px;
+  border: 1px solid #3a4b57;
+  border-top: 2px solid #a78e5b;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #182630, #14212b);
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-grid {
+  gap: 14px;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] :is(.r80-main, .r80-rail, .r80-doss) {
+  border-color: #364650;
+  background: linear-gradient(170deg, #172630, #121e27);
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-rail {
+  border-top: 2px solid #a78e5b !important;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-bench {
+  border-color: #786a4d !important;
+  background: linear-gradient(145deg, #233028, #19251f) !important;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-bench:hover {
+  border-color: #b89b65 !important;
+  background: linear-gradient(145deg, #2a382e, #1c2922) !important;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-ws .r80-head {
+  background: #1a2832;
+  border-bottom: 1px solid #2e3f4a;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-ws .r80-row {
+  background: transparent;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-ws button.r80-row.on {
+  background: linear-gradient(90deg, #29342d, #222d27) !important;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-ws .r80-row .r80-face {
+  border-color: #8e7a52;
+  background: #0e1820;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-ws .r80-row .r80-badge {
+  border-color: #7b6d4d;
+  background: #c9ac6412;
+  color: #ebd9ae;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-ws .r80-row :is(.r80-rel, .r80-dim, .r80-who small) {
+  color: #b6c1ca;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-ws .r80-cols > span,
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-ws .r80-cols button {
+  color: #c4b18a;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-ws .r80-cols button.on {
+  color: #efd39f !important;
+}
+
+/* Dossier: clear identity, readable name and a Chamber-like placard. */
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-doss {
+  border-top: 2px solid #b39660 !important;
+  background: linear-gradient(170deg, #172630, #111d27) !important;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-doss .drawer {
+  padding: 12px !important;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-doss .profile-identity {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 14px;
+  border: 1px solid #5d594c;
+  border-top: 2px solid #b99a62;
+  border-radius: 4px;
+  background: linear-gradient(145deg, #1b2b36, #14212b);
+  box-shadow: 0 4px 14px #0003;
+  overflow-wrap: break-word;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-doss .profile-identity .t {
+  min-width: 0;
+  width: 100%;
+  padding-right: 26px !important;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-doss .profile-portrait {
+  padding: 2px;
+  border: 1px solid #9b855c;
+  border-radius: 3px;
+  background: #0d1720;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-doss .profile-portrait img {
+  display: block;
+  width: 84px;
+  height: 106px;
+  max-width: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  border-radius: 2px;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-doss .profile-identity .command-kicker {
+  display: block;
+  font: 700 calc(10px * var(--ts, 1)) / 1.35 var(--g110-sans);
+  letter-spacing: .11em;
+  color: #d8bd86;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-doss .profile-identity h2 {
+  margin: 5px 0 7px !important;
+  font: 400 calc(24px * var(--ts, 1)) / 1.16 var(--g110-serif) !important;
+  letter-spacing: -.02em;
+  color: #f4ead5;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-doss .profile-identity .t > div {
+  margin: 4px 0 !important;
+  font: 400 calc(12.5px * var(--ts, 1)) / 1.5 var(--g110-sans);
+  color: var(--g110-soft);
+  overflow-wrap: anywhere;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-doss .profile-identity .t > div b {
+  color: #efe2c7;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-doss .profile-identity .tag {
+  margin-top: 6px !important;
+  padding: 3px 8px;
+  border: 1px solid #85734f;
+  border-radius: 3px;
+  background: #c9ac6412;
+  color: #ebd6a8;
+  font: 700 calc(10.5px * var(--ts, 1)) / 1.35 var(--g110-sans);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-doss .drawer .x {
+  width: 26px !important;
+  height: 26px !important;
+  border-color: #6a6659 !important;
+  background: #1b2a35 !important;
+  color: #ecd9b2 !important;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-doss .drawer > .c {
+  border-color: #354651 !important;
+  border-radius: 4px;
+  background: #17242d !important;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-doss .drawer h3.ch {
+  margin: 16px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #3a4a55;
+  font: 400 calc(19px * var(--ts, 1)) / 1.25 var(--g110-serif);
+  letter-spacing: -.01em;
+  color: #efe3cc;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-doss .drawer :is(p, .m, .row, .n) {
+  line-height: 1.55;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-doss .r80-glance {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid #6f6044;
+  border-radius: 4px;
+  background: rgba(201, 170, 111, .07);
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-doss .r80-g-row {
+  grid-template-columns: 82px minmax(0, 1fr);
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom-color: #ffffff0b;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-doss .r80-g-k {
+  font: 700 calc(9.5px * var(--ts, 1)) / 1.5 var(--g110-sans);
+  letter-spacing: .09em;
+  color: #d6ba82;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-doss .r80-g-row > span:last-child {
+  font-size: calc(12.5px * var(--ts, 1));
+  line-height: 1.5;
+  color: #d0d9df;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-doss .r80-pill {
+  border-color: #55646e;
+  border-radius: 3px;
+  color: #d8e0e5;
+  font-size: calc(11.5px * var(--ts, 1));
+}
+
+/* Context-driven columns: full roster focus at 1280, wider dossier at 1440+. */
+@container roster-shell (min-width: 1161px) {
+  html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-ws .r80-grid {
+    grid-template-columns: 204px minmax(0, 1fr) 360px;
+    gap: 14px;
+  }
+}
+@container roster-shell (min-width: 1540px) {
+  html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-ws .r80-grid {
+    grid-template-columns: 232px minmax(0, 1fr) 400px;
+  }
+}
+@container roster-shell (max-width: 1160px) {
+  html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-ws .r80-grid {
+    grid-template-columns: 250px minmax(0, 1fr);
+    grid-template-areas: "rail list" "dossier list";
+    grid-template-rows: auto 1fr;
+    gap: 12px 14px;
+  }
+  html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-ws .r80-main { grid-area: list; }
+  html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-ws .r80-rail { grid-area: rail; position: static; max-height: 35vh; }
+  html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-ws .r80-doss { grid-area: dossier; position: static; max-height: 55vh; }
+  html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-ws .r80-grid:has(.r80-dossbody[data-mode="drawer"]) {
+    grid-template-areas: "dossier list" "rail list";
+  }
+  html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-doss .drawer {
+    padding: 10px !important;
+  }
+  html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-doss .profile-identity {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    justify-items: start;
+    padding: 12px;
+  }
+  html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-doss .profile-identity .t {
+    padding-right: 0 !important;
+  }
+  html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-doss .profile-portrait img {
+    width: 82px;
+    height: 102px;
+  }
+  html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-doss .profile-identity h2 {
+    font-size: calc(22px * var(--ts, 1)) !important;
+  }
+}
+
+/* =====================================================================
+   OFFICE
+   ===================================================================== */
+
+/* Office B · Day sheet header: title, schedule and meters read in order. */
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-sheet {
+  margin: 0;
+  padding: 18px 20px 16px;
+  border: 1px solid #3b4a51;
+  border-top: 3px solid #c0a16a;
+  border-radius: 5px;
+  background: linear-gradient(145deg, #18262f, #121f28 74%);
+  box-shadow: 0 8px 22px #0002;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-sheet-h {
+  display: grid;
+  grid-template-columns: minmax(170px, 1fr) auto minmax(440px, 520px);
+  gap: 14px 24px;
+  align-items: center;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-sheet-h > * {
+  order: 0 !important;
+  min-width: 0;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-sheet-h > div:first-child {
+  min-width: 0;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-sheet-h > div:first-child small {
+  display: block;
+  font: 700 calc(11px * var(--ts, 1)) / 1.4 var(--g110-sans);
+  letter-spacing: .12em;
+  color: #d9bd85;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-sheet-h > div:first-child h2 {
+  margin: 4px 0 0;
+  font: 400 calc(28px * var(--ts, 1)) / 1.15 var(--g110-serif);
+  letter-spacing: -.02em;
+  color: var(--g110-ink);
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-sheet-h .dk-bigpips {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-sheet-h .dk-bigpips i {
+  width: 52px;
+  height: 52px;
+  border: 1px dashed #58666e;
+  border-radius: 4px;
+  background: #0f1a22;
+  color: #9fb0ba;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-sheet-h .dk-bigpips i.on {
+  border: 1px solid #cbae77;
+  background: linear-gradient(180deg, #c6a66b26, #c6a66b0d);
+  color: #f1d8a7;
+  box-shadow: inset 0 0 0 1px #ffffff10;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-sheet-h .dk-bigpips b {
+  font-size: 19px;
+  line-height: 1.1;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-sheet-h .dk-bigpips span {
+  font-size: 9px;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-sheet-h .dk-meters.dk-inline {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  width: 100%;
+  margin: 0;
+  border: 1px solid #374853;
+  border-radius: 4px;
+  background: #101b24;
+  overflow: hidden;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-sheet-h .dk-meters > div {
+  padding: 10px 12px;
+  border-left: 1px solid #2f404b;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-sheet-h .dk-meters > div:first-child {
+  border-left: 0;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-sheet-h .dk-meters small {
+  font-size: calc(10px * var(--ts, 1));
+  letter-spacing: .06em;
+  color: #aebcc5;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-sheet-h .dk-meters b {
+  font-size: calc(21px * var(--ts, 1));
+  line-height: 1.25;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-sheet-h .dk-meters span {
+  font-size: calc(12px * var(--ts, 1));
+  line-height: 1.45;
+  color: #aebcc5;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-sheet-n {
+  margin: 12px 0 0 !important;
+  font-size: calc(12.5px * var(--ts, 1));
+  line-height: 1.55;
+  color: var(--g110-muted);
+}
+
+/* Office B · Day sheet lanes */
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-lane {
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 22px;
+  padding-top: 16px;
+  border-top-color: #34444f;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-lane > header h3 {
+  font-size: 12.5px;
+  letter-spacing: .11em;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-lane > header small {
+  display: block;
+  margin-top: 4px;
+  font-size: calc(12px * var(--ts, 1));
+  line-height: 1.5;
+  color: var(--g110-muted);
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-empty {
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px dashed #3a4a55;
+  border-radius: 4px;
+  background: #ffffff03;
+  color: #bac6ce;
+  font: 400 calc(14px * var(--ts, 1)) / 1.55 var(--g110-sans);
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dkv .office-standing-grid {
+  gap: 6px;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dkv .office-standing-grid small {
+  font-size: calc(11px * var(--ts, 1));
+  line-height: 1.35;
+  letter-spacing: .03em;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dkv .dk-powers {
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-lane.stand .dk-lane-b {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+@container office-graphics (max-width: 960px) {
+  html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-sheet-h {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-sheet-h .dk-meters.dk-inline {
+    grid-column: 1 / -1;
+  }
+  html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-lane {
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 16px;
+  }
+  html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-lane.stand .dk-lane-b {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container office-graphics (max-width: 660px) {
+  html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-sheet-h {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-sheet-h .dk-meters.dk-inline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-sheet-h .dk-meters > div:nth-child(3) {
+    border-left: 0;
+  }
+  html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-sheet-h .dk-meters > div:nth-child(n+3) {
+    border-top: 1px solid #2f404b;
+  }
+  html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-lane {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-lane.stand .dk-lane-b {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Office C · Authority board */
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-powerbar {
+  margin: 0;
+  padding: 18px 20px 20px;
+  border: 1px solid #3a4a55;
+  border-top: 3px solid #c0a16a;
+  border-radius: 5px;
+  background: linear-gradient(150deg, #182630, #121e27 74%);
+  box-shadow: 0 8px 22px #0002;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-powerbar header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px 20px;
+  align-items: center;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-powerbar header > * {
+  order: 0 !important;
+  min-width: 0;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-powerbar header h3 {
+  margin: 0;
+  font: 700 calc(11.5px * var(--ts, 1)) / 1.45 var(--g110-sans);
+  letter-spacing: .11em;
+  color: #d6b981;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-powerbar header .dk-meters.dk-inline {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  width: 100%;
+  margin: 0;
+  border: 1px solid #374853;
+  border-radius: 4px;
+  background: #101b24;
+  overflow: hidden;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-powerbar header .dk-meters > div {
+  padding: 10px 12px;
+  border-left: 1px solid #2f404b;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-powerbar header .dk-meters > div:first-child {
+  border-left: 0;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-powerbar header .dk-meters b {
+  font-size: calc(21px * var(--ts, 1));
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-powerbar header .dk-meters small {
+  font-size: calc(10px * var(--ts, 1));
+  color: #aebcc5;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-powerbar header .dk-meters span {
+  font-size: calc(12px * var(--ts, 1));
+  color: #aebcc5;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-powerbar .dk-powers {
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  margin: 14px 0 0;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-powerbar .dk-powers button {
+  min-height: 92px;
+  padding: 14px 15px;
+  border-radius: 4px;
+}
+@container office-graphics (max-width: 900px) {
+  html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-powerbar header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container office-graphics (max-width: 660px) {
+  html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-powerbar header .dk-meters.dk-inline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-powerbar header .dk-meters > div:nth-child(3) {
+    border-left: 0;
+  }
+  html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-powerbar header .dk-meters > div:nth-child(n+3) {
+    border-top: 1px solid #2f404b;
+  }
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-board {
+  border: 1px solid #3a4a55;
+  border-radius: 5px;
+  background: #121f28;
+  overflow: hidden;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-col {
+  padding: 18px 20px;
+  border-color: #2f404b;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-col > header {
+  border-bottom-color: #8f7a52;
+  padding-bottom: 9px;
+  margin-bottom: 12px;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-col > header h3 {
+  color: #d6b981;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-col > header b {
+  font: 400 calc(24px * var(--ts, 1)) / 1.15 var(--g110-serif);
+  color: #e6cf9f;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-card {
+  padding: 8px 0 12px;
+  border-bottom-color: #2d3f4a;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-res {
+  padding: 9px 0;
+  border-top-color: #2c3e4a;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-res small {
+  font-size: calc(11.5px * var(--ts, 1));
+  color: #b8c4cc;
+}

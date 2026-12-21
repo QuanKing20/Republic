@@ -1,0 +1,122 @@
+{
+  "task": "CH110 Chamber-quality graphics recovery",
+  "base": "50327f07a83d8502ae9e9697995a9213cd2d1410",
+  "date": "2026-12-21",
+  "scope": "Presentation/CSS only. No JS gameplay, saves, shared catalogs, portrait assets or portrait ownership changed.",
+  "files_changed": [
+    "desktop-preview/src/ch110-graphics.css (new)",
+    "desktop-preview/index.html (one stylesheet link)",
+    "desktop-preview/tools/runtime-profile/inventory.json (new CSS entry, index hash)",
+    "desktop-preview/tools/runtime-profile/launch.cjs (inventory pin only)"
+  ],
+  "screenshots": {
+    "viewports": [
+      "1280x800",
+      "1440x900",
+      "1920x1080"
+    ],
+    "pairs": [
+      {
+        "name": "elections-default-1280",
+        "before": "screenshots/before/elections-default-1280.png",
+        "after": "screenshots/after/elections-default-1280.png"
+      },
+      {
+        "name": "elections-default-1440",
+        "before": "screenshots/before/elections-default-1440.png",
+        "after": "screenshots/after/elections-default-1440.png"
+      },
+      {
+        "name": "elections-default-1920",
+        "before": "screenshots/before/elections-default-1920.png",
+        "after": "screenshots/after/elections-default-1920.png"
+      },
+      {
+        "name": "elections-none-brief-1440",
+        "before": "screenshots/before/elections-none-brief-1440.png",
+        "after": "screenshots/after/elections-none-brief-1440.png"
+      },
+      {
+        "name": "elections-live-A-board-1440",
+        "before": "screenshots/before/elections-live-A-board-1440.png",
+        "after": "screenshots/after/elections-live-A-board-1440.png"
+      },
+      {
+        "name": "elections-live-C-dispatch-1440",
+        "before": "screenshots/before/elections-live-C-dispatch-1440.png",
+        "after": "screenshots/after/elections-live-C-dispatch-1440.png"
+      },
+      {
+        "name": "office-A-1440",
+        "before": "screenshots/before/office-A-1440.png",
+        "after": "screenshots/after/office-A-1440.png"
+      },
+      {
+        "name": "office-B-1280",
+        "before": "screenshots/before/office-B-1280.png",
+        "after": "screenshots/after/office-B-1280.png"
+      },
+      {
+        "name": "office-B-1440",
+        "before": "screenshots/before/office-B-1440.png",
+        "after": "screenshots/after/office-B-1440.png"
+      },
+      {
+        "name": "office-B-1920",
+        "before": "screenshots/before/office-B-1920.png",
+        "after": "screenshots/after/office-B-1920.png"
+      },
+      {
+        "name": "office-C-1280",
+        "before": "screenshots/before/office-C-1280.png",
+        "after": "screenshots/after/office-C-1280.png"
+      },
+      {
+        "name": "office-C-1440",
+        "before": "screenshots/before/office-C-1440.png",
+        "after": "screenshots/after/office-C-1440.png"
+      },
+      {
+        "name": "people-selected-1280",
+        "before": "screenshots/before/people-selected-1280.png",
+        "after": "screenshots/after/people-selected-1280.png"
+      },
+      {
+        "name": "people-selected-1440",
+        "before": "screenshots/before/people-selected-1440.png",
+        "after": "screenshots/after/people-selected-1440.png"
+      },
+      {
+        "name": "people-selected-1920",
+        "before": "screenshots/before/people-selected-1920.png",
+        "after": "screenshots/after/people-selected-1920.png"
+      },
+      {
+        "name": "people-ushouse-1440",
+        "before": "screenshots/before/people-ushouse-1440.png",
+        "after": "screenshots/after/people-ushouse-1440.png"
+      }
+    ]
+  },
+  "tests": {
+    "browser_regression": "candidate-qa/studio-1221-browser.cjs passed",
+    "browser_summary": {
+      "rows": 1608,
+      "painted": 1608,
+      "decoded": 1608,
+      "duplicates": 0,
+      "save": 16,
+      "portraitCases": 16,
+      "tabCases": 60,
+      "tabOverflow": [],
+      "errors": []
+    },
+    "focused_changed_states": {
+      "script": ".visual/ch110-focus-check.cjs (local evidence script)",
+      "states": 40,
+      "errors": []
+    },
+    "clip_check": "clip-report.txt: zero clipped elements and zero panel overflow across 40 configurations/states",
+    "text_and_scale": "1280x800 100/100 and 100/120; 1440x900 100/100 and 125/120; 1920x1080 100/100"
+  }
+}
