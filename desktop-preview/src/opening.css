@@ -218,3 +218,17 @@
 #ng-timeline figcaption{padding-top:8px;font-size:.88em}
 #ng-timeline .age-current{color:#f1d291;font-weight:700}
 #ng-timeline .age-current .pt{outline:2px solid #e5be71;outline-offset:1px}
+
+/* Character creation: reserve a real portrait column rather than a full
+   empty horizontal row; keep age labels readable even at narrow desktop sizes. */
+@media (min-width: 1050px){
+ .op #stp .pfidentity{display:grid;grid-template-columns:clamp(100px,9vw,136px) minmax(0,1fr);gap:clamp(14px,1.5vw,24px);align-items:start;margin:clamp(16px,2.5vh,30px) 0}
+ .op #stp .pfidentity>div:last-child{min-width:0}
+ .op #stp .pfidentity .fld2:first-child{margin-top:0}
+ .op #stp #pf-identity-preview .pt{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 30%}
+ .op #stp .ng-progression{margin-top:clamp(16px,2.5vh,32px)}
+}
+#ng-timeline{grid-template-columns:repeat(auto-fit,minmax(min(70px,100%),1fr));gap:clamp(8px,.7vw,14px);max-width:900px}
+#ng-timeline figcaption{font-size:max(12px,.88em);line-height:1.4;color:var(--ink);white-space:nowrap;padding:7px 0 3px}
+#ng-timeline .age-current figcaption{color:#f1d291}
+#ng-timeline .age-current .pt{outline-offset:2px}

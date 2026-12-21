@@ -54,7 +54,10 @@ function mkLaw(id,title,P,now,dl){return{id,title,q:now,st:"active",items:P.map(
  const end=len!=null?start+len+(p.t=="housing"?4:0):p.until!=null?now+p.until:null;return{p,st:"pending",start,end,rt:{qa:0},out:{}}})}}
 function enact(s,b,title,now,fid){const L=mkLaw(G.lid++,title||b.t,b.p,now,b.dl||0);if(/^\[Federal\]/.test(title||b.t||"")){L.fed=1;L.fid=fid!=null?fid:L.id;for(const it of L.items)it.fed=1}s.laws.push(L);sched(s,now);return L}
 function offItem(s,it){PROV[it.p.t].off?.(s,it);it.st="ended"}
-function sched(s,now){for(const L of s.laws){if(L.st!="active")continue;
+function sched(s,now){for(const L of s.laws){
+ // Older saves could record a restored provision under an expired mixed law. Its item state is authoritative; never reapply an already active effect.
+ if(L.st=="expired"&&L.items.some(it=>it.st=="active"||it.st=="pending"||it.st=="enj"))L.st="active";
+ if(L.st!="active")continue;
  for(const it of L.items){if(it.st=="pending"&&now>=it.start){it.st="active";if(it.p.t=="repeal"){repealLaw(s,it.p.fid!=null?(s.laws.find(l=>l.fid==it.p.fid)||{}).id:it.p.law);it.st="done"}else PROV[it.p.t].on?.(s,it)}
   if(it.st=="active"&&it.end!=null&&now>=it.end)offItem(s,it)}
  if(L.items.every(i=>i.st=="ended"||i.st=="done"||i.st=="void"))L.st="expired"}}
