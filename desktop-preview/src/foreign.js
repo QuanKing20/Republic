@@ -47,7 +47,8 @@ function wpStep(s){const d=s.d,f=frInit(),da=G.n.q-d.dq;if(d.wp===4||d.dq==null)
  if(!PLPRES()&&d.wp===1&&da>=1&&!d.seek){d.seek=1;if(wpVote(d.sev).ok)sxLog(s,wpAuthorize(s)); // a President asks only when the count is there (1991 and 2002 asked and won; Syria 2013 asked and backed away)
   else{d.wpd=1;sxLog(s,"The President continues on constitutional authority and files the required report.")}}
  if((d.wp===1||d.wp===3)&&da>=2){const opp=wpOpp(),k=d.wp===3?1.8:1;pub("foreign",-(.5+1*opp)*k,"The deployment has outlasted the War Powers Resolution's 60 days without authorization");
-  if(opp>0&&G.F)G.F.dfx=Math.max(.6,G.F.dfx*(1-.012*opp*k));
+  // Funding limits must never undo an existing deeper deficit-deal cut.
+  if(opp>0&&G.F)G.F.dfx=Math.min(G.F.dfx,Math.max(.6,G.F.dfx*(1-.012*opp*k)));
   if(!d.ovs){d.ovs=1;news("Lawmakers say the deployment has outrun the War Powers clock",`The 60 days have passed without an authorization. ${opp>0?"Opposition leaders in Congress threaten funding limits.":"Members of both parties ask for a vote."}`);sxLog(s,"Oversight begins: the clock has run without authorization.")}}}
 STY.frc={title:s=>s.d.t,gap:8,
  scan(){const f=frInit(),b=(f.tn-44)/10;if(G.off<0||G.n.q<8||b<.1||G.n.q-f.last<6)return[];return[{key:"fr"+Math.floor(G.n.q/4),sc:G.home,w:5+b*5,cool:6,go:()=>STY.frc.mk()}]},
