@@ -1,0 +1,534 @@
+Verified all 1706 runtime files and launcher.
+[
+  {
+    "name": "OH nationwide popular share",
+    "pass": true,
+    "detail": {
+      "poll": 56.657309428736326,
+      "national": 56.657309428736326,
+      "local": 24.75448031257079
+    }
+  },
+  {
+    "name": "TX nationwide popular share",
+    "pass": true,
+    "detail": {
+      "poll": 40.09133697139682,
+      "national": 40.09133697139682
+    }
+  },
+  {
+    "name": "Independent three-way field and strongest rival",
+    "pass": true
+  },
+  {
+    "name": "Post-primary independent ranks both nominees despite previous party",
+    "pass": true
+  },
+  {
+    "name": "Statewide race stays local",
+    "pass": true
+  },
+  {
+    "name": "Party primary retains score-based field",
+    "pass": true
+  },
+  {
+    "name": "Polling is read-only and seed deterministic",
+    "pass": true
+  },
+  {
+    "name": "Recorded poll totals and save/reload",
+    "pass": true
+  }
+]
+[
+  {
+    "name": "Ohio three-way Democratic NPC",
+    "pass": true,
+    "detail": [
+      {
+        "k": "D",
+        "actual": 49.97509216705386,
+        "old": 70.29375318736304,
+        "expect": "air",
+        "oldStyle": "frontrunner",
+        "id": 1,
+        "got": "air"
+      },
+      {
+        "k": "I",
+        "actual": 40.63732204061836,
+        "old": 29.706246812636962,
+        "expect": "attack",
+        "oldStyle": "attack",
+        "id": 3,
+        "got": "attack"
+      }
+    ]
+  },
+  {
+    "name": "Texas three-way Republican NPC",
+    "pass": true,
+    "detail": [
+      {
+        "k": "R",
+        "actual": 48.336232192460926,
+        "old": 68.6548932127701,
+        "expect": "air",
+        "oldStyle": "frontrunner",
+        "id": 2,
+        "got": "air"
+      },
+      {
+        "k": "I",
+        "actual": 40.63732204061836,
+        "old": 31.345106787229888,
+        "expect": "attack",
+        "oldStyle": "attack",
+        "id": 3,
+        "got": "attack"
+      }
+    ]
+  },
+  {
+    "name": "Independent with Democratic caucus",
+    "pass": true,
+    "detail": [
+      {
+        "k": "D",
+        "actual": 59.27483097899924,
+        "old": 87.79375318736304,
+        "expect": "frontrunner",
+        "oldStyle": "frontrunner",
+        "id": 1,
+        "got": "frontrunner"
+      },
+      {
+        "k": "I",
+        "actual": 40.63732204061836,
+        "old": 87.79375318736304,
+        "expect": "attack",
+        "oldStyle": "frontrunner",
+        "id": 3,
+        "got": "attack"
+      }
+    ]
+  },
+  {
+    "name": "Independent with Republican caucus",
+    "pass": true,
+    "detail": [
+      {
+        "k": "R",
+        "actual": 59.272647522419284,
+        "old": 86.1548932127701,
+        "expect": "frontrunner",
+        "oldStyle": "frontrunner",
+        "id": 2,
+        "got": "frontrunner"
+      },
+      {
+        "k": "I",
+        "actual": 40.63732204061836,
+        "old": 86.1548932127701,
+        "expect": "attack",
+        "oldStyle": "frontrunner",
+        "id": 3,
+        "got": "attack"
+      }
+    ]
+  },
+  {
+    "name": "Two-party Ohio unchanged",
+    "pass": true,
+    "detail": [
+      {
+        "k": "D",
+        "actual": 70.29375318736304,
+        "old": 70.29375318736304,
+        "expect": "frontrunner",
+        "oldStyle": "frontrunner",
+        "id": 1,
+        "got": "frontrunner"
+      }
+    ]
+  },
+  {
+    "name": "Two-party Texas unchanged",
+    "pass": true,
+    "detail": [
+      {
+        "k": "R",
+        "actual": 68.65489321277012,
+        "old": 68.6548932127701,
+        "expect": "frontrunner",
+        "oldStyle": "frontrunner",
+        "id": 2,
+        "got": "frontrunner"
+      }
+    ]
+  },
+  {
+    "name": "Primary strategy unchanged",
+    "pass": true
+  },
+  {
+    "name": "Actual spending and serialized seeded replay",
+    "pass": true,
+    "detail": {
+      "1": {
+        "nid": 75.28656631609017,
+        "fav": -20,
+        "gnd": 35,
+        "ad": 0.19166666666666668,
+        "pr": {
+          "u": 0,
+          "s": 0,
+          "r": 0
+        },
+        "end": 0,
+        "deb": 0,
+        "cash": 92,
+        "sp": 23,
+        "st": "air"
+      },
+      "2": {
+        "nid": 71.38201171881519,
+        "fav": -20.06875,
+        "gnd": 35,
+        "ad": 0,
+        "pr": {
+          "u": 0,
+          "s": 0,
+          "r": 0
+        },
+        "end": 0,
+        "deb": 0,
+        "cash": 100,
+        "sp": 0,
+        "st": "air"
+      },
+      "3": {
+        "nid": 97.033,
+        "fav": 9.45,
+        "gnd": 90,
+        "ad": 70.18333333333334,
+        "pr": {
+          "u": 0,
+          "s": 0,
+          "r": 0
+        },
+        "end": 0,
+        "deb": 0,
+        "cash": 87,
+        "sp": 22,
+        "st": "attack"
+      }
+    }
+  }
+]
+PASS Ohio: retired rival can be replaced at the 12-quarter boundary 
+PASS Texas: retired rival can be replaced at the 12-quarter boundary 
+PASS no replacement during cooldown; neither RNG nor old identity changes 
+PASS active rival is preserved by event and creation 
+PASS first rival still emerges on a seeded eligible quarter 
+PASS insufficient organization still blocks a replacement 
+PASS an open crew story prevents duplicate decisions 
+PASS retired career JSON roundtrip gives identical replacement and RNG 
+PASS replacement cannot produce a second same-quarter introduction 
+PASS live primary retains actual endorsement and costs — [19,2,0.7]
+PASS Ohio primary defeat cannot collect endorsement — {"cash":10,"cap":3,"endorsement":0}
+PASS Texas defeated general-election campaign cannot collect endorsement — {"cash":10,"cap":3,"endorsement":0}
+PASS withdrawal immediately removes stale action — {"cash":10,"cap":3}
+PASS replacement race cannot consume previous interview — {"cash":10,"cap":3,"endorsement":0}
+PASS elected player cannot collect old challenger endorsement — {"cash":10,"cap":3,"endorsement":0}
+PASS quarter closes stale story and retires inbox — "Your campaign is no longer in this race; the endorsement interviews ended."
+PASS legacy saved active interview still works; legacy loss blocked — {"cash":10,"cap":3,"endorsement":0}
+PASS live general election and serialized fixture replay unchanged — "The tea said it would stay neutral in this race. They liked you, but wanted to see more."
+9/9 passed
+PASS Ohio live project lawyer cost and quality — "The lawyer found a zoning variance nobody had thought of. It cost $2k and saved months."
+PASS Texas live fundraising still consumes a slot — "$4k came in against a $7k gap. It may open smaller than planned."
+PASS live opposition and opening decisions unchanged — true
+PASS post-election stale action cannot spend cash — 10
+PASS all six offices and all four stages hide and refuse obsolete choices — 24
+PASS stale expiration no quality penalty — true
+PASS actual receipt expiry before project step does not penalize quality — "“A free tutoring program for your district” closed: You took office, and the project passed to the volunteers."
+PASS ordinary project expiry preserved — true
+PASS post-election transfer retires live inbox — "You took office, and the project passed to the volunteers."
+PASS serialized fixture replay live and elected — true
+10/10 passed
+PASS insufficient cash stays in primary defeat, no side effects, offer remains open
+PASS Ohio exact funds, actual action and party memory
+PASS Texas Republican with excess funds
+PASS different contest
+PASS withdrawn
+PASS dead campaign
+PASS not a primary defeat
+PASS wrong phase
+PASS decline unchanged
+PASS legacy JSON replay with candidate relinking
+PASS second acceptance cannot charge or duplicate political effects
+PASS TX exact fee, active declaration remains eligible without new fee
+PASS FL US House exact fee, actual withdraw and return
+PASS TX seat exact fee, actual withdraw and return
+PASS unfiled or wrong-cycle cached campaigns do not waive fees
+PASS dead and defeated filed records remain ineligible
+PASS another office still needs its own fee
+PASS age restrictions still apply
+PASS existing filing deadline still prevents return
+PASS fresh affordable filing charges full fee exactly once
+PASS fresh unaffordable filing changes no state
+PASS JSON replay restores a filed campaign with relinked candidate identity
+PASS fresh contest cannot inherit an old filing receipt
+PASS petition qualification and ordinary filing remain unchanged
+PASS OH before same-quarter vote 
+PASS OH player consequences 
+PASS OH quarterly withdrawal 
+PASS OH unchanged subject 
+PASS OH save replay 
+PASS TX before same-quarter vote 
+PASS TX player consequences 
+PASS TX quarterly withdrawal 
+PASS TX unchanged subject 
+PASS TX save replay 
+PASS OH live nominee cannot challenge another seat
+PASS OH live nominee cannot enter another open-seat primary
+PASS OH cached comeback nomination is reserved
+PASS OH actual chamber election never seats active rival
+PASS OH phase, independent, and incumbent reservations
+PASS OH released and future campaigns preserve ordinary selection
+PASS OH serialized replay preserves candidates, RNG and results
+PASS TX live nominee cannot challenge another seat
+PASS TX live nominee cannot enter another open-seat primary
+PASS TX cached comeback nomination is reserved
+PASS TX actual chamber election never seats active rival
+PASS TX phase, independent, and incumbent reservations
+PASS TX released and future campaigns preserve ordinary selection
+PASS TX serialized replay preserves candidates, RNG and results
+14/14
+PASS Governor refusal repeals active emergency contractor wage order — "The legislature refused to extend it; emergency powers lapse."
+PASS President refusal repeals both state law copies — "The legislature refused to extend it; emergency powers lapse."
+PASS Refusal leaves procedural, ordinary and other jurisdiction orders active — true
+PASS Approved extension preserves orders and resets deadline — "The legislature voted to extend the emergency for two quarters."
+PASS Voluntary lapse remains unchanged — "You let the emergency lapse."
+PASS Expired decision auto-lapses — true
+PASS NPC legislative refusal uses same cleanup — "The legislature refused to extend it; emergency powers lapse."
+PASS No office cannot resolve stale player decision — true
+PASS JSON reload before refusal yields exact same outcome — true
+PASS Repeated lapse does not re-repeal or duplicate news — true
+PASS full D NPC bill refuses player without side effects, seed 42
+PASS full R NPC bill refuses player without side effects, seed 43
+PASS overfull legacy record retained without new signature
+PASS valid fourth same-party signature retains cost and goodwill
+PASS valid fourth cross-party signature retains political consequences
+PASS existing player signature remains idempotent at capacity
+PASS other chamber and closed bill remain inaccessible
+PASS existing player ask limit remains intact
+PASS serialized state and RNG continuation equivalent after valid join and full rejection
+9/9 passed
+PASS Ohio governor independent retains political positions on joining caucus — {"seed":2,"id":1002,"score":-0.91016,"before":[2,0.4,2,2,2,0.4,2,1,2,0.8,2,2,0.5,2],"after":[2,0.4,2,2,2,0.4,2,1,2,0.8,2,2,0.5,2]}
+PASS Texas presidential independent retains political positions on joining caucus — {"seed":18,"id":1002,"score":-0.70246,"before":[2,0.5,2,2,2,0.5,2,1.1,2,0.8,2,2,0.6,2],"after":[2,0.5,2,2,2,0.5,2,1.1,2,0.8,2,2,0.6,2]}
+PASS Cold derived positions agree across independent representations — [2,0.4,2,2,2,0.4,2,1,2,0.8,2,2,0.5,2]
+PASS Warm cache handles a party candidate becoming independent without caucus metadata — {"before":[2,1,2,2,2,0.7,2,1.1,2,0.8,2,2,1,2],"after":[2,0.4,2,2,2,0.4,2,1,2,0.8,2,2,0.5,2]}
+PASS Already caucused independent keeps established position model — [0.9,-1,2,1.4,2,-0.5,2,0.2,1.9,0.1,2,1.4,-0.7,1.7]
+PASS Major party switch does not change positions at fixed ideology — [-0.5,-0.9,-0.6,-1,-1,-0.1,0.9,-0.9,0.8,-1.2,-0.1,0.6,-0.1,-0.8]
+PASS Explicit player positions remain authoritative — true
+PASS Save JSON and fresh cache preserve the independent's vote beliefs and RNG — {"score":-0.9904499999999999,"id":1002}
+PASS Seeded primary generates identical serialized results on replay — 18
+PASS OH expiry permits renewed legislation
+PASS OH expired statutes cannot be challenged
+PASS OH live and pending statutes still block duplicates
+PASS OH mixed and enjoined law stays eligible
+PASS OH repeal, missing and nonbinding entries excluded
+PASS OH JSON replay of renewal preserves state and RNG
+PASS TX expiry permits renewed legislation
+PASS TX expired statutes cannot be challenged
+PASS TX live and pending statutes still block duplicates
+PASS TX mixed and enjoined law stays eligible
+PASS TX repeal, missing and nonbinding entries excluded
+PASS TX JSON replay of renewal preserves state and RNG
+12/12 passed
+PASS D fiscal deal then congressional restriction
+PASS D refused authorization below floor
+PASS D ordinary restriction
+PASS D refused ordinary restriction
+PASS D at floor
+PASS D authorized and no opposition
+PASS D serialized replay
+PASS R fiscal deal then congressional restriction
+PASS R refused authorization below floor
+PASS R ordinary restriction
+PASS R refused ordinary restriction
+PASS R at floor
+PASS R authorized and no opposition
+PASS R serialized replay
+PASS D affirmative tie passes reconciliation
+PASS D negative tie fails
+PASS D 51 votes passes without tie
+PASS D 49 votes fails
+PASS D 60 votes ordinary passage
+PASS D nonbudget stays blocked
+PASS D cooldown remains
+PASS D leader refusal remains
+PASS D mixed bill strips nonbudget
+PASS D save replay and RNG
+PASS R affirmative tie passes reconciliation
+PASS R negative tie fails
+PASS R 51 votes passes without tie
+PASS R 49 votes fails
+PASS R 60 votes ordinary passage
+PASS R nonbudget stays blocked
+PASS R cooldown remains
+PASS R leader refusal remains
+PASS R mixed bill strips nonbudget
+PASS R save replay and RNG
+PASS no quorum and override unchanged
+21/21
+PASS OH expired retrospective review cannot invent a repeal
+PASS OH repealed retrospective review cannot invent a repeal
+PASS OH missing retrospective review cannot invent a repeal
+PASS OH active retrospective review cannot invent a repeal
+PASS TX expired retrospective review cannot invent a repeal
+PASS TX repealed retrospective review cannot invent a repeal
+PASS TX missing retrospective review cannot invent a repeal
+PASS TX active retrospective review cannot invent a repeal
+8/8 passed
+PASS OH office 0 blocks pending manager decision
+PASS OH office 0 expiration leaves private crew intact
+PASS OH office 1 blocks pending manager decision
+PASS OH office 1 expiration leaves private crew intact
+PASS OH office 2 blocks pending manager decision
+PASS OH office 2 expiration leaves private crew intact
+PASS OH office 3 blocks pending manager decision
+PASS OH office 3 expiration leaves private crew intact
+PASS OH office 4 blocks pending manager decision
+PASS OH office 4 expiration leaves private crew intact
+PASS OH office 5 blocks pending manager decision
+PASS OH office 5 expiration leaves private crew intact
+PASS OH citizen manager remains available
+PASS OH citizen expiration still affects loyalty
+PASS OH officer closes obsolete story at regular step
+PASS OH JSON reload preserves protected state and story RNG
+PASS OH direct action also refuses obsolete decision
+PASS TX office 0 blocks pending manager decision
+PASS TX office 0 expiration leaves private crew intact
+PASS TX office 1 blocks pending manager decision
+PASS TX office 1 expiration leaves private crew intact
+PASS TX office 2 blocks pending manager decision
+PASS TX office 2 expiration leaves private crew intact
+PASS TX office 3 blocks pending manager decision
+PASS TX office 3 expiration leaves private crew intact
+PASS TX office 4 blocks pending manager decision
+PASS TX office 4 expiration leaves private crew intact
+PASS TX office 5 blocks pending manager decision
+PASS TX office 5 expiration leaves private crew intact
+PASS TX citizen manager remains available
+PASS TX citizen expiration still affects loyalty
+PASS TX officer closes obsolete story at regular step
+PASS TX JSON reload preserves protected state and story RNG
+PASS TX direct action also refuses obsolete decision
+34/34 passed
+PASS S active lapse closes docket, prompt and pending filing
+PASS S active repeated lapse is idempotent
+PASS S active save/reload replay preserves case state and RNG
+PASS S enjoined lapse closes docket, prompt and pending filing
+PASS S enjoined repeated lapse is idempotent
+PASS S enjoined save/reload replay preserves case state and RNG
+PASS F active lapse closes docket, prompt and pending filing
+PASS F active repeated lapse is idempotent
+PASS F active save/reload replay preserves case state and RNG
+PASS F enjoined lapse closes docket, prompt and pending filing
+PASS F enjoined repeated lapse is idempotent
+PASS F enjoined save/reload replay preserves case state and RNG
+PASS Ordinary revocation also closes an existing prompt and queued suit
+13/13 passed
+PASS OH sitting colleague signs
+PASS OH cross-party colleague signs
+PASS OH other chamber refused
+PASS OH former member refused
+PASS OH retired member with warm who cache refused
+PASS OH old chamber after election refused
+PASS OH private citizen refused
+PASS OH executive refused
+PASS OH new chamber calendar valid
+PASS OH duplicate refused
+PASS OH cap preserved
+PASS OH prior request this quarter refused
+PASS OH closed bill refused
+PASS OH serialized-state replay of valid and invalid requests
+PASS TX sitting colleague signs
+PASS TX cross-party colleague signs
+PASS TX other chamber refused
+PASS TX former member refused
+PASS TX retired member with warm who cache refused
+PASS TX old chamber after election refused
+PASS TX private citizen refused
+PASS TX executive refused
+PASS TX new chamber calendar valid
+PASS TX duplicate refused
+PASS TX cap preserved
+PASS TX prior request this quarter refused
+PASS TX closed bill refused
+PASS TX serialized-state replay of valid and invalid requests
+28/28 passed
+PASS OH defeated rival releases both active markers, keeps history
+PASS OH two former members release feud
+PASS OH unexpired feud between sitting members remains
+PASS OH sitting cross-chamber feud remains
+PASS OH expired feud releases both and retains grudge
+PASS OH departure does not clear an unrelated sitting feud
+PASS OH expired/departed rival can be replaced this same quarter
+PASS OH serialized replay retains outcome and RNG
+PASS OH no feud stays unchanged on non-spawn quarter
+PASS TX defeated rival releases both active markers, keeps history
+PASS TX two former members release feud
+PASS TX unexpired feud between sitting members remains
+PASS TX sitting cross-chamber feud remains
+PASS TX expired feud releases both and retains grudge
+PASS TX departure does not clear an unrelated sitting feud
+PASS TX expired/departed rival can be replaced this same quarter
+PASS TX serialized replay retains outcome and RNG
+PASS TX no feud stays unchanged on non-spawn quarter
+18/18 passed
+All twenty gameplay suites passed.
+Verified all 90 repainted stages at 354 x 472.
+Verified 21 new native-size 640 x 800 paintings.
+Verified 21 more original native-size paintings: nine 576x720 and twelve 640x800.
+Verified seven additional native-size portraits.
+Verified fourteen new native-size paintings: eight 760x950 and six 576x720.
+Verified fourteen new native portraits, no upscaling or historical replacement.
+Verified fourteen additional native portraits, no upscaling or historic replacement.
+PASS 18 starts outside the legislature
+PASS Office and candidacy both gated
+PASS Special election rejects an underage run without spending a slot
+PASS Fresh presidential outsiders and state governors meet minimum ages
+PASS All six age thresholds
+PASS Calendar age independent of terms
+PASS Ages fit initial offices
+PASS Cohorts include new entrants and older officials
+PASS Young organizers and veteran volunteers
+PASS Hire ages and payroll separation
+PASS Seven frames for every catalog identity
+PASS Same portrait on every boundary and same band until next birthday
+PASS Career survives serialization
+PASS Birth year follows the player across quarters
+PASS Legacy migration anchors current age and survives reload
+PASS New generation takes vacant seats at a legal age
+PASS Retirement and death freeze
+PASS An eligible player can start in office without losing the selected portrait
+PASS Campaign staff retain names and birthdays on save, then leave payroll
+PASS New seven-stage catalog validates and selects age-appropriate studio files
+PASS studio2020 is selectable, ages through seven unique paintings, survives reload
+PASS studio2021 is selectable, ages through seven unique paintings, survives reload
+PASS studio2022 is selectable, ages through seven unique paintings, survives reload
+PASS studio2023 is selectable, ages through seven unique paintings, survives reload
+PASS studio2024 is selectable, ages through seven unique paintings, survives reload
+PASS studio2025 is selectable, ages through seven unique paintings, survives reload
+PASS studio2026 is selectable, ages through seven unique paintings, survives reload
+PASS studio2027 is selectable, ages through seven unique paintings, survives reload
+PASS studio2028 is selectable, ages through seven unique paintings, survives reload
+PASS studio2029 is selectable, ages through seven unique paintings, survives reload
+PASS studio2030 is selectable, ages through seven unique paintings, survives reload
+PASS 1512 distinct portrait paths present
+EXIT=0

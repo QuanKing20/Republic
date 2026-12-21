@@ -1,0 +1,51 @@
+{
+  "generated": "2026-12-21T21:31:32.897Z",
+  "baseCommit": "c55b53d79070d2c259c811713ec08405164e62db",
+  "branch": "freebuff/ch112-graphics-audit-1221",
+  "sourceReferences": {
+    "527": "9e03d64fef8ab816d8466f26dd8a89c449d509c3",
+    "528": "8a7b7117e09705055795627bee8a6fc0ad2e1a56"
+  },
+  "environment": {
+    "node": "v26.14.0",
+    "platform": "win32",
+    "browser": "Playwright Chromium headless (--no-sandbox)",
+    "viewportConfigs": [
+      "1280x800 100/100",
+      "1440x900 100/100",
+      "1920x1080 100/100",
+      "1280x800 125/120",
+      "1440x900 125/120",
+      "1920x1080 125/120"
+    ]
+  },
+  "runtimePins": {
+    "inventorySha256": "e6a3a9c31a2ff44134769626054d4304571df85d63ca2838ae377e375c175510",
+    "launcherSha256": "3bd4a81b420cd1b696108d64673c43a89e1c6c099db947b5e5099b76605cf549",
+    "runtimeFiles": 1706,
+    "assetFiles": 1538
+  },
+  "fileHashes": {
+    "desktop-preview/src/ch112-graphics.css": "9ad0fd7c78ed39201304ca789af9c7b7ed0cfecdf19030eddc2ad55b2be39c1f",
+    "desktop-preview/index.html": "bcb7c66c016f9c05a9cb62132684616f1d12dd3629a1997f09b787b3b39bc279",
+    "desktop-preview/tools/runtime-profile/inventory.json": "e6a3a9c31a2ff44134769626054d4304571df85d63ca2838ae377e375c175510",
+    "desktop-preview/tools/runtime-profile/launch.cjs": "3bd4a81b420cd1b696108d64673c43a89e1c6c099db947b5e5099b76605cf549",
+    "candidate-qa/verify-studio-2031.cjs": "2e2df2fb58d92411146167f44f4bb7d6b029fb37cf67977246d0e97e62aff98c"
+  },
+  "claim": {
+    "issue": "https://github.com/QuanKing20/Republic/issues/65#issuecomment-7925798072",
+    "addendum": "https://github.com/QuanKing20/Republic/issues/65#issuecomment-7926470265"
+  },
+  "commands": [
+    "node .visual/ch112-audit.cjs desktop-preview .visual/ch112/after3",
+    "node .visual/ch112-scroll.cjs desktop-preview .visual/ch112/after-scroll3",
+    "node .visual/ch112-metrics.cjs desktop-preview .visual/ch112-metrics.json",
+    "node candidate-qa/graphics-showcase/graphics-review.cjs desktop-preview candidate-qa/ch112-graphics/tests/graphics-review.json",
+    "node candidate-qa/verify-studio-2031.cjs desktop-preview",
+    "node candidate-qa/studio-2031-browser.cjs desktop-preview candidate-qa/ch112-graphics/tests/studio-2031-browser.json",
+    "node candidate-qa/campaign-depth-browser.cjs desktop-preview",
+    "node candidate-qa/executive-portrait-readability-2029.cjs desktop-preview candidate-qa/ch112-graphics/tests/executive-portrait-readability-2029.json",
+    "node candidate-qa/archive-polish-browser.cjs desktop-preview",
+    "node tools/qa/repository-audit.js"
+  ]
+}

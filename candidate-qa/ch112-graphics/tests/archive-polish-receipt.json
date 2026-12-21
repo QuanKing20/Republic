@@ -1,0 +1,624 @@
+{
+  "rows": [
+    {
+      "width": 1096,
+      "scale": 100,
+      "ts": 100,
+      "mode": "before",
+      "overflow": 0,
+      "gridHeight": 115,
+      "columns": 6,
+      "controls": [
+        {
+          "id": "al-q",
+          "width": 333.328125,
+          "height": 31.5,
+          "top": 382.890625,
+          "bottom": 414.390625,
+          "left": 223,
+          "right": 556.328125,
+          "clipped": false
+        },
+        {
+          "id": "c104-kind",
+          "width": 162.171875,
+          "height": 31.5,
+          "top": 382.890625,
+          "bottom": 414.390625,
+          "left": 565.328125,
+          "right": 727.5,
+          "clipped": false
+        },
+        {
+          "id": "al-s",
+          "width": 162.15625,
+          "height": 31.5,
+          "top": 382.890625,
+          "bottom": 414.390625,
+          "left": 736.5,
+          "right": 898.65625,
+          "clipped": false
+        },
+        {
+          "id": "c104-year",
+          "width": 162.171875,
+          "height": 31.5,
+          "top": 382.890625,
+          "bottom": 414.390625,
+          "left": 907.65625,
+          "right": 1069.828125,
+          "clipped": false
+        },
+        {
+          "id": "c104-weight",
+          "width": 162.171875,
+          "height": 31.5,
+          "top": 382.890625,
+          "bottom": 414.390625,
+          "left": 1078.828125,
+          "right": 1241,
+          "clipped": false
+        },
+        {
+          "id": "c104-sort",
+          "width": 162.15625,
+          "height": 31.5,
+          "top": 443.890625,
+          "bottom": 475.390625,
+          "left": 223,
+          "right": 385.15625,
+          "clipped": false
+        },
+        {
+          "id": "c104-player",
+          "width": 20,
+          "height": 18,
+          "top": 449.390625,
+          "bottom": 467.390625,
+          "left": 394.15625,
+          "right": 414.15625,
+          "clipped": false
+        },
+        {
+          "id": "c104-reset",
+          "width": 162.15625,
+          "height": 35.5,
+          "top": 439.890625,
+          "bottom": 475.390625,
+          "left": 736.5,
+          "right": 898.65625,
+          "clipped": false
+        }
+      ],
+      "controlRows": 2,
+      "contained": true,
+      "eventFont": 17,
+      "result": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1"
+      ]
+    },
+    {
+      "width": 1096,
+      "scale": 100,
+      "ts": 100,
+      "mode": "after",
+      "overflow": 0,
+      "gridHeight": 123.09375,
+      "columns": 18,
+      "controls": [
+        {
+          "id": "al-q",
+          "width": 331.328125,
+          "height": 36,
+          "top": 388.671875,
+          "bottom": 424.671875,
+          "left": 223,
+          "right": 554.328125,
+          "clipped": false
+        },
+        {
+          "id": "c104-kind",
+          "width": 216.890625,
+          "height": 36,
+          "top": 388.671875,
+          "bottom": 424.671875,
+          "left": 566.328125,
+          "right": 783.21875,
+          "clipped": false
+        },
+        {
+          "id": "al-s",
+          "width": 216.890625,
+          "height": 36,
+          "top": 388.671875,
+          "bottom": 424.671875,
+          "left": 795.21875,
+          "right": 1012.109375,
+          "clipped": false
+        },
+        {
+          "id": "c104-year",
+          "width": 216.890625,
+          "height": 36,
+          "top": 388.671875,
+          "bottom": 424.671875,
+          "left": 1024.109375,
+          "right": 1241,
+          "clipped": false
+        },
+        {
+          "id": "c104-weight",
+          "width": 274.109375,
+          "height": 36,
+          "top": 455.21875,
+          "bottom": 491.21875,
+          "left": 223,
+          "right": 497.109375,
+          "clipped": false
+        },
+        {
+          "id": "c104-sort",
+          "width": 216.890625,
+          "height": 36,
+          "top": 455.21875,
+          "bottom": 491.21875,
+          "left": 509.109375,
+          "right": 726,
+          "clipped": false
+        },
+        {
+          "id": "c104-player",
+          "width": 20,
+          "height": 18,
+          "top": 464.21875,
+          "bottom": 482.21875,
+          "left": 738,
+          "right": 758,
+          "clipped": false
+        },
+        {
+          "id": "c104-reset",
+          "width": 216.890625,
+          "height": 36,
+          "top": 455.21875,
+          "bottom": 491.21875,
+          "left": 1024.109375,
+          "right": 1241,
+          "clipped": false
+        }
+      ],
+      "controlRows": 2,
+      "contained": true,
+      "eventFont": 18,
+      "result": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1"
+      ]
+    },
+    {
+      "width": 952,
+      "scale": 125,
+      "ts": 120,
+      "mode": "before",
+      "overflow": 0,
+      "gridHeight": 142.75,
+      "columns": 6,
+      "controls": [
+        {
+          "id": "al-q",
+          "width": 356.828125,
+          "height": 38.875,
+          "top": 497.0625,
+          "bottom": 535.9375,
+          "left": 298.5,
+          "right": 655.328125,
+          "clipped": false
+        },
+        {
+          "id": "c104-kind",
+          "width": 172.796875,
+          "height": 38.875,
+          "top": 497.0625,
+          "bottom": 535.9375,
+          "left": 666.578125,
+          "right": 839.375,
+          "clipped": false
+        },
+        {
+          "id": "al-s",
+          "width": 172.78125,
+          "height": 38.875,
+          "top": 497.0625,
+          "bottom": 535.9375,
+          "left": 850.625,
+          "right": 1023.40625,
+          "clipped": false
+        },
+        {
+          "id": "c104-year",
+          "width": 172.796875,
+          "height": 38.875,
+          "top": 497.0625,
+          "bottom": 535.9375,
+          "left": 1034.65625,
+          "right": 1207.453125,
+          "clipped": false
+        },
+        {
+          "id": "c104-weight",
+          "width": 172.796875,
+          "height": 38.875,
+          "top": 497.0625,
+          "bottom": 535.9375,
+          "left": 1218.703125,
+          "right": 1391.5,
+          "clipped": false
+        },
+        {
+          "id": "c104-sort",
+          "width": 172.78125,
+          "height": 38.875,
+          "top": 572.8125,
+          "bottom": 611.6875,
+          "left": 298.5,
+          "right": 471.28125,
+          "clipped": false
+        },
+        {
+          "id": "c104-player",
+          "width": 24.5,
+          "height": 22.5,
+          "top": 579.1875,
+          "bottom": 601.6875,
+          "left": 482.53125,
+          "right": 507.03125,
+          "clipped": false
+        },
+        {
+          "id": "c104-reset",
+          "width": 172.78125,
+          "height": 43.875,
+          "top": 567.8125,
+          "bottom": 611.6875,
+          "left": 850.625,
+          "right": 1023.40625,
+          "clipped": false
+        }
+      ],
+      "controlRows": 2,
+      "contained": true,
+      "eventFont": 17,
+      "result": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1"
+      ]
+    },
+    {
+      "width": 952,
+      "scale": 125,
+      "ts": 120,
+      "mode": "after",
+      "overflow": 0,
+      "gridHeight": 153.875,
+      "columns": 18,
+      "controls": [
+        {
+          "id": "al-q",
+          "width": 354.328125,
+          "height": 45,
+          "top": 503.3125,
+          "bottom": 548.3125,
+          "left": 298.5,
+          "right": 652.828125,
+          "clipped": false
+        },
+        {
+          "id": "c104-kind",
+          "width": 231.21875,
+          "height": 45,
+          "top": 503.3125,
+          "bottom": 548.3125,
+          "left": 667.828125,
+          "right": 899.046875,
+          "clipped": false
+        },
+        {
+          "id": "al-s",
+          "width": 231.21875,
+          "height": 45,
+          "top": 503.3125,
+          "bottom": 548.3125,
+          "left": 914.046875,
+          "right": 1145.265625,
+          "clipped": false
+        },
+        {
+          "id": "c104-year",
+          "width": 231.234375,
+          "height": 45,
+          "top": 503.3125,
+          "bottom": 548.3125,
+          "left": 1160.265625,
+          "right": 1391.5,
+          "clipped": false
+        },
+        {
+          "id": "c104-weight",
+          "width": 292.765625,
+          "height": 45,
+          "top": 586.5,
+          "bottom": 631.5,
+          "left": 298.5,
+          "right": 591.265625,
+          "clipped": false
+        },
+        {
+          "id": "c104-sort",
+          "width": 231.234375,
+          "height": 45,
+          "top": 586.5,
+          "bottom": 631.5,
+          "left": 606.265625,
+          "right": 837.5,
+          "clipped": false
+        },
+        {
+          "id": "c104-player",
+          "width": 24.5,
+          "height": 22.5,
+          "top": 597.75,
+          "bottom": 620.25,
+          "left": 852.5,
+          "right": 877,
+          "clipped": false
+        },
+        {
+          "id": "c104-reset",
+          "width": 231.234375,
+          "height": 45,
+          "top": 586.5,
+          "bottom": 631.5,
+          "left": 1160.265625,
+          "right": 1391.5,
+          "clipped": false
+        }
+      ],
+      "controlRows": 2,
+      "contained": true,
+      "eventFont": 18,
+      "result": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1"
+      ]
+    },
+    {
+      "width": 1700,
+      "scale": 100,
+      "ts": 100,
+      "mode": "before",
+      "overflow": 0,
+      "gridHeight": 115,
+      "columns": 6,
+      "controls": [
+        {
+          "id": "al-q",
+          "width": 528,
+          "height": 31.5,
+          "top": 386.890625,
+          "bottom": 418.390625,
+          "left": 259,
+          "right": 787,
+          "clipped": false
+        },
+        {
+          "id": "c104-kind",
+          "width": 259.5,
+          "height": 31.5,
+          "top": 386.890625,
+          "bottom": 418.390625,
+          "left": 796,
+          "right": 1055.5,
+          "clipped": false
+        },
+        {
+          "id": "al-s",
+          "width": 259.5,
+          "height": 31.5,
+          "top": 386.890625,
+          "bottom": 418.390625,
+          "left": 1064.5,
+          "right": 1324,
+          "clipped": false
+        },
+        {
+          "id": "c104-year",
+          "width": 259.5,
+          "height": 31.5,
+          "top": 386.890625,
+          "bottom": 418.390625,
+          "left": 1333,
+          "right": 1592.5,
+          "clipped": false
+        },
+        {
+          "id": "c104-weight",
+          "width": 259.5,
+          "height": 31.5,
+          "top": 386.890625,
+          "bottom": 418.390625,
+          "left": 1601.5,
+          "right": 1861,
+          "clipped": false
+        },
+        {
+          "id": "c104-sort",
+          "width": 259.5,
+          "height": 31.5,
+          "top": 447.890625,
+          "bottom": 479.390625,
+          "left": 259,
+          "right": 518.5,
+          "clipped": false
+        },
+        {
+          "id": "c104-player",
+          "width": 20,
+          "height": 18,
+          "top": 453.390625,
+          "bottom": 471.390625,
+          "left": 527.5,
+          "right": 547.5,
+          "clipped": false
+        },
+        {
+          "id": "c104-reset",
+          "width": 259.5,
+          "height": 35.5,
+          "top": 443.890625,
+          "bottom": 479.390625,
+          "left": 1064.5,
+          "right": 1324,
+          "clipped": false
+        }
+      ],
+      "controlRows": 2,
+      "contained": true,
+      "eventFont": 17,
+      "result": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1"
+      ]
+    },
+    {
+      "width": 1700,
+      "scale": 100,
+      "ts": 100,
+      "mode": "after",
+      "overflow": 0,
+      "gridHeight": 123.09375,
+      "columns": 18,
+      "controls": [
+        {
+          "id": "al-q",
+          "width": 525.984375,
+          "height": 36,
+          "top": 392.671875,
+          "bottom": 428.671875,
+          "left": 259,
+          "right": 784.984375,
+          "clipped": false
+        },
+        {
+          "id": "c104-kind",
+          "width": 346.671875,
+          "height": 36,
+          "top": 392.671875,
+          "bottom": 428.671875,
+          "left": 796.984375,
+          "right": 1143.65625,
+          "clipped": false
+        },
+        {
+          "id": "al-s",
+          "width": 346.671875,
+          "height": 36,
+          "top": 392.671875,
+          "bottom": 428.671875,
+          "left": 1155.65625,
+          "right": 1502.328125,
+          "clipped": false
+        },
+        {
+          "id": "c104-year",
+          "width": 346.65625,
+          "height": 36,
+          "top": 392.671875,
+          "bottom": 428.671875,
+          "left": 1514.328125,
+          "right": 1860.984375,
+          "clipped": false
+        },
+        {
+          "id": "c104-weight",
+          "width": 436.328125,
+          "height": 36,
+          "top": 459.21875,
+          "bottom": 495.21875,
+          "left": 259,
+          "right": 695.328125,
+          "clipped": false
+        },
+        {
+          "id": "c104-sort",
+          "width": 346.65625,
+          "height": 36,
+          "top": 459.21875,
+          "bottom": 495.21875,
+          "left": 707.328125,
+          "right": 1053.984375,
+          "clipped": false
+        },
+        {
+          "id": "c104-player",
+          "width": 20,
+          "height": 18,
+          "top": 468.21875,
+          "bottom": 486.21875,
+          "left": 1065.984375,
+          "right": 1085.984375,
+          "clipped": false
+        },
+        {
+          "id": "c104-reset",
+          "width": 346.65625,
+          "height": 36,
+          "top": 459.21875,
+          "bottom": 495.21875,
+          "left": 1514.328125,
+          "right": 1860.984375,
+          "clipped": false
+        }
+      ],
+      "controlRows": 2,
+      "contained": true,
+      "eventFont": 18,
+      "result": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1"
+      ]
+    }
+  ],
+  "total": 7,
+  "errors": []
+}

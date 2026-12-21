@@ -1,0 +1,614 @@
+{
+  "issue": "CH112",
+  "title": "Independent graphical and artistic quality audit",
+  "date": "2026-12-21",
+  "branch": "freebuff/ch112-graphics-audit-1221",
+  "base": {
+    "ref": "chatgpt/studio-campaign-portrait-alignment-1221",
+    "commit": "c55b53d79070d2c259c811713ec08405164e62db",
+    "includes": {
+      "527": "9e03d64fef8ab816d8466f26dd8a89c449d509c3",
+      "528": "8a7b7117e09705055795627bee8a6fc0ad2e1a56"
+    }
+  },
+  "scope": "Presentation-only final overlay desktop-preview/src/ch112-graphics.css linked after ch111-graphics.css. No gameplay, state, save, catalog, JS, portrait asset or existing CSS layer changes. Pin-only update in candidate-qa/verify-studio-2031.cjs for the new inventory/launcher hashes.",
+  "method": {
+    "configs": [
+      "1280x800 unscaled",
+      "1440x900 unscaled",
+      "1920x1080 unscaled",
+      "1280x800 @125% interface / 120% text",
+      "1440x900 @125% interface / 120% text",
+      "1920x1080 @125% interface / 120% text"
+    ],
+    "tabs": [
+      "Office",
+      "Stories",
+      "People",
+      "Elections",
+      "Legislature",
+      "Draft",
+      "Laws",
+      "Executive",
+      "Courts",
+      "Justice",
+      "State",
+      "Economy",
+      "Energy",
+      "News",
+      "History"
+    ],
+    "state": "OH / Democrat / seed 45123, natural two quarters advanced, same save reused for before and after with the overlay stylesheet toggled on the same page for the defect probe",
+    "captures": "90 top-of-tab before and after screenshots (15 tabs x 6 configs); scroll sweep at 0/25/50/75/100% of each tab (435 before and 435 after attempts; lazy lists render the visible state count)"
+  },
+  "audit": {
+    "before": {
+      "errors": 0,
+      "configs": {
+        "1280": {
+          "width": 1280,
+          "height": 800,
+          "interfaceScale": 100,
+          "textScale": 100,
+          "tabs": 15,
+          "clipped": 0,
+          "shortButtons": 84,
+          "shortByTab": {
+            "Office": 8,
+            "People": 20,
+            "Elections": 21,
+            "Legislature": 18,
+            "Draft": 10,
+            "Executive": 7
+          },
+          "overflowElements": 0,
+          "lowContrast": 1,
+          "rootOverflow": 0,
+          "visibleTiny": 1,
+          "hiddenZeroSizeTiny": 0,
+          "monograms": 0,
+          "portraitCrops": 6,
+          "portraitElements": 142
+        },
+        "1440": {
+          "width": 1440,
+          "height": 900,
+          "interfaceScale": 100,
+          "textScale": 100,
+          "tabs": 15,
+          "clipped": 0,
+          "shortButtons": 83,
+          "shortByTab": {
+            "Office": 8,
+            "People": 19,
+            "Elections": 21,
+            "Legislature": 18,
+            "Draft": 10,
+            "Executive": 7
+          },
+          "overflowElements": 0,
+          "lowContrast": 1,
+          "rootOverflow": 0,
+          "visibleTiny": 1,
+          "hiddenZeroSizeTiny": 98,
+          "monograms": 0,
+          "portraitCrops": 6,
+          "portraitElements": 142
+        },
+        "1920": {
+          "width": 1920,
+          "height": 1080,
+          "interfaceScale": 100,
+          "textScale": 100,
+          "tabs": 15,
+          "clipped": 0,
+          "shortButtons": 85,
+          "shortByTab": {
+            "Office": 8,
+            "People": 21,
+            "Elections": 21,
+            "Legislature": 18,
+            "Draft": 10,
+            "Executive": 7
+          },
+          "overflowElements": 0,
+          "lowContrast": 1,
+          "rootOverflow": 0,
+          "visibleTiny": 1,
+          "hiddenZeroSizeTiny": 0,
+          "monograms": 0,
+          "portraitCrops": 6,
+          "portraitElements": 142
+        },
+        "1280-s125-t120": {
+          "width": 1280,
+          "height": 800,
+          "interfaceScale": 125,
+          "textScale": 120,
+          "tabs": 15,
+          "clipped": 0,
+          "shortButtons": 29,
+          "shortByTab": {
+            "Office": 4,
+            "People": 4,
+            "Elections": 2,
+            "Legislature": 9,
+            "Draft": 10
+          },
+          "overflowElements": 2,
+          "lowContrast": 1,
+          "rootOverflow": 0,
+          "visibleTiny": 1,
+          "hiddenZeroSizeTiny": 98,
+          "monograms": 0,
+          "portraitCrops": 6,
+          "portraitElements": 142
+        },
+        "1440-s125-t120": {
+          "width": 1440,
+          "height": 900,
+          "interfaceScale": 125,
+          "textScale": 120,
+          "tabs": 15,
+          "clipped": 0,
+          "shortButtons": 29,
+          "shortByTab": {
+            "Office": 4,
+            "People": 4,
+            "Elections": 2,
+            "Legislature": 9,
+            "Draft": 10
+          },
+          "overflowElements": 0,
+          "lowContrast": 1,
+          "rootOverflow": 0,
+          "visibleTiny": 1,
+          "hiddenZeroSizeTiny": 98,
+          "monograms": 0,
+          "portraitCrops": 6,
+          "portraitElements": 142
+        },
+        "1920-s125-t120": {
+          "width": 1920,
+          "height": 1080,
+          "interfaceScale": 125,
+          "textScale": 120,
+          "tabs": 15,
+          "clipped": 0,
+          "shortButtons": 29,
+          "shortByTab": {
+            "Office": 4,
+            "People": 4,
+            "Elections": 2,
+            "Legislature": 9,
+            "Draft": 10
+          },
+          "overflowElements": 0,
+          "lowContrast": 1,
+          "rootOverflow": 0,
+          "visibleTiny": 1,
+          "hiddenZeroSizeTiny": 98,
+          "monograms": 0,
+          "portraitCrops": 6,
+          "portraitElements": 142
+        }
+      }
+    },
+    "after": {
+      "errors": 0,
+      "configs": {
+        "1280": {
+          "width": 1280,
+          "height": 800,
+          "interfaceScale": 100,
+          "textScale": 100,
+          "tabs": 15,
+          "clipped": 0,
+          "shortButtons": 0,
+          "shortByTab": {},
+          "overflowElements": 0,
+          "lowContrast": 0,
+          "rootOverflow": 0,
+          "visibleTiny": 0,
+          "hiddenZeroSizeTiny": 0,
+          "monograms": 0,
+          "portraitCrops": 6,
+          "portraitElements": 142
+        },
+        "1440": {
+          "width": 1440,
+          "height": 900,
+          "interfaceScale": 100,
+          "textScale": 100,
+          "tabs": 15,
+          "clipped": 0,
+          "shortButtons": 0,
+          "shortByTab": {},
+          "overflowElements": 0,
+          "lowContrast": 0,
+          "rootOverflow": 0,
+          "visibleTiny": 0,
+          "hiddenZeroSizeTiny": 98,
+          "monograms": 0,
+          "portraitCrops": 6,
+          "portraitElements": 142
+        },
+        "1920": {
+          "width": 1920,
+          "height": 1080,
+          "interfaceScale": 100,
+          "textScale": 100,
+          "tabs": 15,
+          "clipped": 0,
+          "shortButtons": 0,
+          "shortByTab": {},
+          "overflowElements": 0,
+          "lowContrast": 0,
+          "rootOverflow": 0,
+          "visibleTiny": 0,
+          "hiddenZeroSizeTiny": 0,
+          "monograms": 0,
+          "portraitCrops": 6,
+          "portraitElements": 142
+        },
+        "1280-s125-t120": {
+          "width": 1280,
+          "height": 800,
+          "interfaceScale": 125,
+          "textScale": 120,
+          "tabs": 15,
+          "clipped": 0,
+          "shortButtons": 0,
+          "shortByTab": {},
+          "overflowElements": 0,
+          "lowContrast": 0,
+          "rootOverflow": 0,
+          "visibleTiny": 0,
+          "hiddenZeroSizeTiny": 98,
+          "monograms": 0,
+          "portraitCrops": 6,
+          "portraitElements": 142
+        },
+        "1440-s125-t120": {
+          "width": 1440,
+          "height": 900,
+          "interfaceScale": 125,
+          "textScale": 120,
+          "tabs": 15,
+          "clipped": 0,
+          "shortButtons": 0,
+          "shortByTab": {},
+          "overflowElements": 0,
+          "lowContrast": 0,
+          "rootOverflow": 0,
+          "visibleTiny": 0,
+          "hiddenZeroSizeTiny": 98,
+          "monograms": 0,
+          "portraitCrops": 6,
+          "portraitElements": 142
+        },
+        "1920-s125-t120": {
+          "width": 1920,
+          "height": 1080,
+          "interfaceScale": 125,
+          "textScale": 120,
+          "tabs": 15,
+          "clipped": 0,
+          "shortButtons": 0,
+          "shortByTab": {},
+          "overflowElements": 0,
+          "lowContrast": 0,
+          "rootOverflow": 0,
+          "visibleTiny": 0,
+          "hiddenZeroSizeTiny": 98,
+          "monograms": 0,
+          "portraitCrops": 6,
+          "portraitElements": 142
+        }
+      }
+    }
+  },
+  "scroll": {
+    "before": {
+      "errors": 0,
+      "configs": {
+        "1280": {
+          "captureStates": 75,
+          "shortButtons": 420,
+          "overflowElements": 0,
+          "lowContrast": 5,
+          "clippedText": 0,
+          "tinyText": 5,
+          "lazyPendingDecode": 5
+        },
+        "1440": {
+          "captureStates": 71,
+          "shortButtons": 415,
+          "overflowElements": 0,
+          "lowContrast": 5,
+          "clippedText": 0,
+          "tinyText": 5,
+          "lazyPendingDecode": 8
+        },
+        "1920": {
+          "captureStates": 67,
+          "shortButtons": 425,
+          "overflowElements": 0,
+          "lowContrast": 5,
+          "clippedText": 0,
+          "tinyText": 5,
+          "lazyPendingDecode": 16
+        },
+        "1280-s125-t120": {
+          "captureStates": 75,
+          "shortButtons": 145,
+          "overflowElements": 10,
+          "lowContrast": 5,
+          "clippedText": 0,
+          "tinyText": 5,
+          "lazyPendingDecode": 4
+        },
+        "1440-s125-t120": {
+          "captureStates": 75,
+          "shortButtons": 145,
+          "overflowElements": 0,
+          "lowContrast": 5,
+          "clippedText": 0,
+          "tinyText": 5,
+          "lazyPendingDecode": 5
+        },
+        "1920-s125-t120": {
+          "captureStates": 71,
+          "shortButtons": 145,
+          "overflowElements": 0,
+          "lowContrast": 5,
+          "clippedText": 0,
+          "tinyText": 5,
+          "lazyPendingDecode": 7
+        }
+      }
+    },
+    "after": {
+      "errors": 0,
+      "configs": {
+        "1280": {
+          "captureStates": 75,
+          "shortButtons": 0,
+          "overflowElements": 0,
+          "lowContrast": 0,
+          "clippedText": 0,
+          "tinyText": 0,
+          "lazyPendingDecode": 5
+        },
+        "1440": {
+          "captureStates": 71,
+          "shortButtons": 0,
+          "overflowElements": 0,
+          "lowContrast": 0,
+          "clippedText": 0,
+          "tinyText": 0,
+          "lazyPendingDecode": 8
+        },
+        "1920": {
+          "captureStates": 67,
+          "shortButtons": 0,
+          "overflowElements": 0,
+          "lowContrast": 0,
+          "clippedText": 0,
+          "tinyText": 0,
+          "lazyPendingDecode": 16
+        },
+        "1280-s125-t120": {
+          "captureStates": 75,
+          "shortButtons": 0,
+          "overflowElements": 0,
+          "lowContrast": 0,
+          "clippedText": 0,
+          "tinyText": 0,
+          "lazyPendingDecode": 4
+        },
+        "1440-s125-t120": {
+          "captureStates": 75,
+          "shortButtons": 0,
+          "overflowElements": 0,
+          "lowContrast": 0,
+          "clippedText": 0,
+          "tinyText": 0,
+          "lazyPendingDecode": 5
+        },
+        "1920-s125-t120": {
+          "captureStates": 71,
+          "shortButtons": 0,
+          "overflowElements": 0,
+          "lowContrast": 0,
+          "clippedText": 0,
+          "tinyText": 0,
+          "lazyPendingDecode": 7
+        }
+      }
+    }
+  },
+  "defects": [
+    {
+      "id": "D1-chamber-tabs",
+      "screen": "Legislature",
+      "scope": "masthead chamber tabs + active state + star + secondary buttons",
+      "before": {
+        "solid gold filled tabs": 4,
+        "active tab background": "rgb(244, 205, 133)",
+        "active tab height px": 30,
+        "star color": "rgb(244, 205, 133)",
+        "star backdrop": "rgb(244,205,133)",
+        "star contrast ratio": 1,
+        "secondary button bg": "rgb(244, 205, 133)",
+        "secondary button text": "rgb(38, 26, 16)"
+      },
+      "after": {
+        "solid gold filled tabs": 0,
+        "translucent active tab": "rgba(244, 205, 133, 0.08)",
+        "active tab color": "rgb(244, 205, 133)",
+        "active tab height px": 34,
+        "star contrast ratio": 10.36,
+        "secondary button bg": "linear-gradient(rgb(33, 50, 67), rgb(24, 37, 51))",
+        "secondary button text": "rgb(237, 243, 248)"
+      }
+    },
+    {
+      "id": "D2-chamber-seating-scaled",
+      "screen": "Legislature",
+      "scope": "1280 wide, 125% interface, 120% text",
+      "before": {
+        "center column scrollWidth vs clientWidth px": "234 vs 198",
+        "seating scrollWidth vs clientWidth px": "233 vs 196",
+        "overflowing elements": [
+          "ch70-col ch70-m:36",
+          "lgx-panel lgx-seating:37"
+        ],
+        "plan right edge vs business column left px": "942 vs 912.5",
+        "overlap into business column px": 29.5
+      },
+      "after": {
+        "center column scrollWidth vs clientWidth px": "198 vs 198",
+        "seating scrollWidth vs clientWidth px": "196 vs 196",
+        "overflowing elements": [],
+        "plan right edge px": 881.5,
+        "clear of business column px": 31
+      }
+    },
+    {
+      "id": "D3-history-card-spill",
+      "screen": "History",
+      "scope": "Allies and rivals card at 1440",
+      "before": {
+        "card clientHeight vs scrollHeight px": "159 vs 183",
+        "text spill below border px": 22.8,
+        "Laws card clientHeight vs scrollHeight px": "159 vs 159"
+      },
+      "after": {
+        "card clientHeight vs scrollHeight px": "198 vs 198",
+        "text spill below border px": 0
+      }
+    },
+    {
+      "id": "D4-stories-options",
+      "screen": "Stories",
+      "scope": "CH67 decision options at 1440",
+      "before": {
+        "options display/gap": "block / normal",
+        "minimum gap between options px": 0,
+        "disabled label-to-reason gap px": 0,
+        "reason left divider": "0px",
+        "cost display": "block",
+        "option min height px": 37
+      },
+      "after": {
+        "options display/gap": "flex / 8px",
+        "minimum gap between options px": 8,
+        "disabled label-to-reason gap px": 8,
+        "reason left divider": "1px",
+        "cost display": "inline-block",
+        "option min height px": 37.99993896484375
+      }
+    },
+    {
+      "id": "D5-draft-chips",
+      "screen": "Draft",
+      "scope": "suggested-provision chips at 1440",
+      "before": {
+        "min/max height px": "23 / 23",
+        "padding": "2px",
+        "buttons": 10
+      },
+      "after": {
+        "min/max height px": "34 / 34",
+        "padding": "6px 12px",
+        "buttons": 10
+      }
+    },
+    {
+      "id": "D6-office-targets",
+      "screen": "Office",
+      "scope": "desk view tabs, Hide button, name links",
+      "before": {
+        "view tabs height px": 32,
+        "Hide height px": 19.4,
+        "min link height px": 24,
+        "short buttons": 8
+      },
+      "after": {
+        "view tabs height px": 36,
+        "Hide height px": 34,
+        "min link height px": 34,
+        "short buttons": 0
+      }
+    },
+    {
+      "id": "D7-people-targets",
+      "screen": "People",
+      "scope": "filter segments, groups, column keys, quick chips, links",
+      "before": {
+        "segments height px": 32,
+        "groups height px": 30,
+        "column keys height px": 28,
+        "quick chips height px": 33.5,
+        "links height px": 24,
+        "short buttons": 19
+      },
+      "after": {
+        "segments height px": 36,
+        "groups height px": 34,
+        "column keys height px": 34,
+        "quick chips height px": 34,
+        "links height px": 34,
+        "short buttons": 0
+      }
+    },
+    {
+      "id": "D8-elections-targets-type",
+      "screen": "Elections",
+      "scope": "race view tabs, team/action buttons, help glyph",
+      "before": {
+        "short buttons": 21,
+        "help glyph font px": "10.5px"
+      },
+      "after": {
+        "short buttons": 0,
+        "help glyph font px": "11.5px"
+      }
+    },
+    {
+      "id": "D9-executive-names",
+      "screen": "Executive",
+      "scope": "cabinet name actions",
+      "before": {
+        "name action height px": 28.4,
+        "short buttons": 7
+      },
+      "after": {
+        "name action height px": 34,
+        "short buttons": 1
+      }
+    }
+  ],
+  "portraitPresentation": {
+    "studio2031": "16 portrait cases, 1608/1608 rows painted and decoded, 0 duplicates, library 216, 16/16 save parity",
+    "campaignDepth": "Endorser portrait beside name geometry verified in row layout; rival refusal, profile navigation, exact save/RNG preserved",
+    "executiveReadability": "Four configs pass: same portrait sources, larger rendered faces (54x68 at 1280; 62x78 at 1440/1920; 68x85.5 scaled) and larger name/caption text",
+    "crops": "Square 26x26 committee/leadership thumbnails use object-fit: cover (crop, not stretch); all decoded, no monograms or broken images"
+  },
+  "regressionReceipts": {
+    "graphics-review.cjs": "PASS exit 0: 6 native screenshot pairs, 45 tab/config cases, 386 controls, 567 decoded images, 0 clips, 0 overflow, 0 broken images, 0 parity/font failures, 0 errors",
+    "verify-studio-2031.cjs": "PASS exit 0: 1706 runtime files, 1538 assets, 20 gameplay suites, 1512 distinct portrait paths, 90 repainted stages and all studio generation checks",
+    "studio-2031-browser.cjs": "PASS exit 0: 60 tab cases, 16 portrait cases, 1608/1608 rows painted/decoded, 0 tab overflow, 0 clipped, 0 focused-control failures, 0 errors",
+    "campaign-depth-browser.cjs": "PASS exit 0: real campaign portrait geometry, rival refusal, profile navigation, exact save/RNG",
+    "executive-portrait-readability-2029.cjs": "PASS exit 0: 4 configs, every cabinet portrait larger, readable text, no portrait reassignment, 0 errors",
+    "archive-polish-browser.cjs": "PASS exit 0: 6 cases, 7 events, exact save parity, 0 errors",
+    "repository-audit.js": "PASS exit 0 on commit d9383abc7: JS 1181 pass / 0 fail, JSON 488 pass / 0 fail, Python 150 pass / 0 fail, 100 baseline findings, 0 high"
+  },
+  "notes": [
+    "People .r80-party spans are intentionally font-size:0 duplicate party labels; they are counted separately as hiddenZeroSizeTiny (98 per unscaled config) and are unchanged by CH112.",
+    "Lazy-loaded portrait images below the fold can report pendingDecode during scroll; they are not broken and all decoded in the studio-2031 browser suite.",
+    "Legislature 'likely yea' text is a complete label from legislature.js (no clipping); Chamber tabs keep the translucent active accent and no solid gold fill.",
+    "No production merge; draft PR only."
+  ]
+}
