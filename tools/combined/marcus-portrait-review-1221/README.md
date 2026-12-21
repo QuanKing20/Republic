@@ -1,0 +1,4 @@
+# Marcus Dietrich / c102_20 restoration candidate
+This is staging only: preserve all existing game artwork. The verified campaign fixture uses identity c102_20. Four current files d/e/f/g are only 266 × 336. Four reference-guided native paintings now measure 760 × 950, no scaling. The chronology sheet shows the old seven paintings above, proposed combined seven below (a/b/c remain untouched).
+The new paintings retain the distinctive hair, eye color, face proportions, jacket and tie; their paint texture is more defined and skin warmer than the old files. The 18–24 and 25–34 age bands must be checked independently, as should the 55–64 stage next to 45–54. This staging must be reviewed with Buff1's separate a/b/c repaints before runtime adoption. Never silently replace the identity. No asset, portrait assignment, save or launcher changes in this branch.
+Run `node tools/combined/marcus-portrait-review-1221/verify.cjs desktop-preview` against the parent checkout.
