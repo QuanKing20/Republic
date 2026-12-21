@@ -24,7 +24,7 @@ function mkObj(m){const a=m.amb,y=m.yrs;
  return{k:"safe",t:"wants to keep the seat and bring projects home"}}
 function dec(m){const dm=m.p=="D",w=JOBS.map(j=>1+(["tea","lab","ten","hos"].includes(j[2])==dm?1.6:0));let r=rnd()*w.reduce((a,b)=>a+b,0),j=JOBS[0];for(let i=0;i<JOBS.length;i++){r-=w[i];if(r<=0){j=JOBS[i];break}}
  m.job=j[0];m.cat=j[1];m.ties={[j[2]]:+(.5+rnd()*.5).toFixed(2)};const g2=GROUPS[Math.floor(rnd()*GROUPS.length)][0];if(!m.ties[g2])m.ties[g2]=+(.2+rnd()*.3).toFixed(2);
- m.fac=facOf(m);m.obj=mkObj(m);m.mem=m.mem||[];m.bt=0;return m}
+ m.fac=facOf(m);m.obj=mkObj(m);m.mem=m.mem||[];m.bt=0;if(typeof bornAt==="function")bornAt(m,35+Math.floor(hs(m.id,164)*29));return m}
 const FNAME=id=>(FACS[id]||["Independent"])[0],GNAME=id=>(GROUPS.find(g=>g[0]==id)||[0,id])[1];
 // ---- what a bill does, summarized once per bill version (cached; never stored in saves)
 const BXC=new WeakMap();

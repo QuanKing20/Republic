@@ -10,6 +10,11 @@ const SIZES={AL:[105,35],AK:[40,20],AZ:[60,30],AR:[100,35],CA:[80,40],CO:[65,35]
 const JOBS=[["retired teacher","edu","tea"],["school principal","edu","tea"],["nurse practitioner","hlt","hos"],["hospital administrator","hlt","hos"],["union electrician","inf","lab"],["labor organizer","wel","lab"],["small-business owner","inf","cha"],["community banker","inf","cha"],["real-estate broker","hou","rea"],["homebuilder","hou","rea"],["tenant lawyer","hou","ten"],["social worker","wel","ten"],["county accountant","inf","tpa"],["radio host","edu","tpa"],["retired firefighter","hlt","sen"],["pharmacist","hlt","sen"],["attorney","wel","cha"],["farm co-op manager","inf","tpa"]];
 const GROUPS=[["tea","Teachers’ Union"],["lab","Labor Federation"],["cha","Chamber of Commerce"],["rea","Realtors & Builders"],["tpa","Taxpayers Association"],["hos","Hospital & Health Alliance"],["sen","Seniors’ Alliance"],["ten","Tenants Union"]];
 const FACS={prg:["Progressive Caucus","D"],mnd:["Mainstream Democrats","D"],bld:["Blue Dog Coalition","D"],frd:["Freedom Caucus","R"],mnr:["Mainstream Republicans","R"],mod:["Moderate Republicans","R"]};
+function careerBackground(b,age){
+ if(age>=23)return b;
+ const job=({teacher:"school tutor",organizer:"student organizer",owner:"small-business founder",broker:"housing intern",nurse:"healthcare aide",cpa:"bookkeeping assistant",advocate:"tenant activist"})[b.id]||b.job;
+ return {...b,n:job[0].toUpperCase()+job.slice(1),job};
+}
 const BGS=[
  {id:"teacher",n:"Public school teacher",job:"public school teacher",d:"The Teachers’ Union trusts you, and you are credible on education.",g:{tea:22,lab:6},x:"edu"},
  {id:"organizer",n:"Labor organizer",job:"labor organizer",d:"Unions back you, and you speak with authority on wages and welfare.",g:{lab:22,ten:8},x:"wel"},

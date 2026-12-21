@@ -1,16 +1,22 @@
 // Painted portrait library (docs/research/portrait-ai.md). The portraits are pre-rendered painted images that ship in assets/portraits/; no image is made at
-// play time and nothing needs the network. Each library identity has up to three images of the same face (about 34, 52 and 69 years old), so a person
-// keeps a recognizable face while ageing.
-//
-// Everything here is a pure function of stored fields: a person's portrait follows from their look (`lookOf`), their id and, for prominent people, the
-// assignment recorded at the start of each quarter in `G.pf`. Rendering never creates people, consumes `rnd()` or changes `G`.
-// PLIB (assets/portraits/index.js) lists the identities: {i:id, g:0|1|2, sk:[skin tones it suits], hc:hair group, fh:facial hair, gl:glasses, b:[age stages present], n:stage count}.
-// An identity is permanent: once chosen (the player) or recorded (prominent people) it never changes, and it keeps one face through every age stage. `n` is 3 for the
-// first library (about 34, 52, 69) and 5 for the curated library (about 28, 42, 57, 72, 85); files are <id> plus a letter a-e for the stage. Both formats work side by side.
+// play time and nothing needs the network. Existing asset suffixes remain stable.
+// Three- and five-stage base catalogs retain their allocation metadata. The
+// extra paintings use unused suffixes so established identities never change.
 let PFL=typeof PLIB!="undefined"?PLIB:[];
 const PFHC=[0,1,1,1,2,2,3,3,4,4];            // game hair colour (0-9) -> library group: 0 black, 1 brown, 2 red, 3 blond, 4 grey or white
 const pfOn=()=>PFL.length>0;
-const pfBandOf=(age,n)=>n==5?(age<35?0:age<50?1:age<65?2:age<79?3:4):(age<44?0:age<62?1:2);
+const pfBandOf=age=>age<25?0:age<35?1:age<45?2:age<55?3:age<65?4:age<75?5:6;
+// File suffixes reflect production batches. Keep the reviewed age order
+// keyed by stable portrait ID, independent of catalog position or save age.
+const pfChronology=new Map();
+for(const [order,names] of [
+  ["fagbcde", "unique05 new09 new23 cast025 cast047 cast049 cast065 cast080 cast095 cast136 cast175 cast179 cast194 cast195 cast206 cast234 cast262 cast263 cast267 cast280 cast282 cast286 cast295 cast299 cast300 cast301 cast304 cast306 cast307 cast309 cast310 cast121 cast203 cast133 cast223 cast107 cast211 cast291 cast109 cast172 cast134 cast108 cast188 cast228 cast098"],
+  ["fabgcde", "new22 cast028 cast031 cast032 cast054 cast055 cast068 cast075 cast076 cast089 cast090 cast101 cast106 cast114 cast116 cast120 cast127 cast156 cast193 cast198 cast200 cast214 cast215 cast216 cast237 cast238 cast251 cast259 cast261 cast269 cast275 cast278 cast285 cast297 cast303 cast305 cast161 cast281 cast155 cast185 cast197 cast249 cast111 cast171 cast100 cast102 cast104 cast126 cast146 cast258 cast168"],
+  ["fabcgde", "cast041 cast046 cast057 cast063 cast071 cast093 cast099 cast105 cast110 cast112 cast118 cast124 cast131 cast135 cast138 cast151 cast158 cast169 cast173 cast196 cast208 cast220 cast230 cast241 cast242 cast243 cast253 cast255 cast256 cast257 cast265 cast272 cast277 cast302 cast207 cast235 cast225 cast137 cast311 cast103 cast115 cast184 cast292 cast308 cast312 cast189 cast140 cast066 cast176 cast097 cast130 cast145"],
+  ["deabfcg", "studio0001 studio0002 studio2001 studio2002 studio2003 studio2004 studio2006 studio2007 studio2008 studio2009 studio2011 studio2012 studio2013 studio2015 studio2016 c102_01 c102_02 c102_03 c102_04 c102_05 c102_08 c102_10 c102_12 c102_14 c102_15 c102_17 c102_22 c102_23 c102_24 c102_26 c102_27 c102_28 c102_31 c102_32 c102_33 c102_35 c102_36"],
+  ["deafbcg", "studio2005 studio2010 studio2014 c102_06 c102_07 c102_09 c102_11 c102_13 c102_16 c102_18 c102_19 c102_20 c102_21 c102_25 c102_29 c102_30 c102_34"],
+])for(const id of names.split(" "))pfChronology.set(id,order);
+const pfStages=e=>pfChronology.get(e.i)||(e.n===5?"fabgcde":"deafbcg");
 const pfHash=(a,b)=>{let h=2166136261;const s=a+"|"+b;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0)/4294967296};
 const pfIdx=()=>{if(pfIdx.src!==PFL){pfIdx.src=PFL;pfIdx.m=new Map(PFL.map(e=>[e.i,e]));if(typeof pfPick==="function"&&pfPick.memo)pfPick.memo.clear()}return pfIdx.m};
 // how far an identity is from what a look asks for; 0 is a perfect match. Presentation and skin tone matter most, then hair colour, beard and glasses.
@@ -41,16 +47,17 @@ function pfPick(m){if(!PFL.length)return null;const a=lookOf(m),ix=pfIdx();
  const as=typeof G!="undefined"&&G&&G.pf&&G.pf[m.id];if(as&&ix.has(as))return ix.get(as);
  const k=(m.id||0)+"|"+a.g+a.sk+a.hairC+a.facial+a.glasses;let e=pfPick.memo.get(k);if(e===undefined){e=pfBest(a,m.id||0,null)||pfCoverage(a,m.id||m.nm);if(pfPick.memo.size>3000)pfPick.memo.clear();pfPick.memo.set(k,e)}return e}
 pfPick.memo=new Map();
-function pfBand(age,e){const w=pfBandOf(age,e.n||3);let best=e.b[0],d=9;for(const b of e.b){const x=Math.abs(b-w);if(x<d){d=x;best=b}}return best}
-function pfFile(m){const e=pfPick(m);if(!e)return null;return e.i+"abcde"[pfBand(ageFor(m),e)]}
+function pfBand(age,e){return pfStages(e)[pfBandOf(age)]}
+function pfFile(m){const e=pfPick(m);return e?e.i+pfBand(ageFor(m),e):null}
 // Retry the nearest other age stage of the same painted identity only.
 function pfRecover(img){
  if(!img||!img.parentNode)return;
- const file=img.getAttribute("src")||"",match=/^assets\/portraits\/([A-Za-z][A-Za-z0-9_-]+)([a-e])\.webp$/.exec(file);
+ const file=img.getAttribute("src")||"",match=/^assets\/portraits\/([A-Za-z][A-Za-z0-9_-]+)([a-g])\.webp$/.exec(file);
  const e=match&&pfIdx().get(match[1]),tried=new Set((img.dataset.pfTried||"").split(","));
  if(e){
   tried.add(match[2]);img.dataset.pfTried=[...tried].join(",");
-  const order=e.b.map(b=>"abcde"[b]).sort((a,b)=>Math.abs(a.charCodeAt(0)-match[2].charCodeAt(0))-Math.abs(b.charCodeAt(0)-match[2].charCodeAt(0)));
+  const stages=pfStages(e),target=stages.indexOf(img.dataset.pfOrigin ||= match[2]);
+  const order=[...stages].sort((a,b)=>Math.abs(stages.indexOf(a)-target)-Math.abs(stages.indexOf(b)-target));
   const next=order.find(b=>!tried.has(b));
   if(next){img.src="assets/portraits/"+e.i+next+".webp";return}
  }
@@ -71,4 +78,4 @@ function pfAssign(){if(!PFL.length||typeof G=="undefined"||!G||!G.me)return;G.pf
 // The identities that suit a look, for the character creator: what you see is what you will have for the whole career.
 function pfChoices(a,n){const R=PFL.filter(e=>pfCompatible(a,e)).map(e=>({e,c:pfCost(a,e)}));R.sort((x,y)=>x.c-y.c||(x.e.i<y.e.i?-1:1));return R.slice(0,n||8).map(x=>x.e)}
 // One identity's image at an age band, for the creator's grid.
-function pfThumb(e,age,sz){const f=e.i+"abcde"[pfBand(age,e)];return`<img class="pt pf" src="assets/portraits/${f}.webp" width="${sz}" height="${Math.round(sz*1.25)}" alt="Portrait option" loading="lazy" decoding="async" draggable="false" onerror="pfRecover(this)">`}
+function pfThumb(e,age,sz){const f=e.i+pfBand(age,e);return`<img class="pt pf" src="assets/portraits/${f}.webp" width="${sz}" height="${Math.round(sz*1.25)}" alt="Portrait option" loading="lazy" decoding="async" draggable="false" onerror="pfRecover(this)">`}

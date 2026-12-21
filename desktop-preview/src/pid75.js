@@ -146,10 +146,13 @@ pfPick.memo=_pfPick.memo;
 const _pfAssign=pfAssign;pfAssign=function(){if(!p75On())return _pfAssign();p75Safe("assign")};
 const _newGame=newGame,_tick=tick,_loadText=loadText;
 // Appended to the CH75 source via exact anchor replacements in build.py.
-// CH102 never edits recorded portrait IDs. New assets are offered only after
-// the established allocator completes, or when a marked save is loaded.
-function p102Ensure(){
- if(typeof G==="undefined"||!G||G.cat102!==1||typeof CH102_ART==="undefined")return;
+// The desktop creator offers the full catalog before selection. Loading a
+// save still follows its catalog marker and preserves recorded owners.
+function p102Ensure(creator=false){
+ if(typeof CH102_ART==="undefined")return;
+ if(creator){
+  if(!p75On()||new URLSearchParams(location.search).get("ch102")!=="1")return;
+ }else if(typeof G==="undefined"||!G||G.cat102!==1)return;
  const have=new Set(PFL.map(e=>e.i)),add=CH102_ART.filter(e=>!have.has(e.i));
  if(add.length){PFL=PFL.concat(add);pfPick.memo.clear()}
 }

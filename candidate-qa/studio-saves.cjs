@@ -15,9 +15,10 @@ for (const id of ids) {
  assert.equal(e.n,3)
  run('newGame('+JSON.stringify({st:'OH',sd:1219,pt:'D',nm:'Studio Candidate',start:'citizen',app:{pid:id,g:e.g,sk:e.sk[0]},age:34})+');G.intro=0;MN.on=0');
  assert.equal(run('pfPick(G.me).i'),id);
- for(const [age,band] of [[34,'a'],[52,'b'],[69,'c']]){assert.equal(run('pfFile({...G.me,agx:'+age+'})'),id+band);assert.ok(fs.existsSync(root+'/assets/portraits/'+id+band+'.webp'))}
+ const expected=['studio2005','studio2010','studio2014'].includes(id)?'deafbcg':'deabfcg';
+ for(const [age,band] of [20,29,39,49,59,69,79].map((a,i)=>[a,expected[i]])){assert.equal(run('pfFile({...G.me,agx:'+age+'})'),id+band);assert.ok(fs.existsSync(root+'/assets/portraits/'+id+band+'.webp'))}
  assert.equal(run('loadText(saveText())&&pfPick(G.me).i==='+JSON.stringify(id)),true);
- console.log('PASS',id,'3 age stages + player save round-trip');
+ console.log('PASS',id,'7 age stages + player save round-trip');
 }
 ctx.oldSave=fs.readFileSync(path.join(evidence,'old-save.txt'),'utf8');assert.equal(run('loadText(oldSave)'),true);
 const old=JSON.parse(fs.readFileSync(path.join(evidence,'old-map.json'))),post=JSON.parse(run('JSON.stringify(G.pf75.m)'));let n=0;

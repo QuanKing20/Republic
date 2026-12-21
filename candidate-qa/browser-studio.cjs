@@ -38,9 +38,9 @@ try{
   assert.ok(await mp.evaluate(()=>{let x=document.createElement("div");x.innerHTML=portrait({id:-1,nm:"Synthetic QA"},34);return !!x.querySelector("img.pt.pf")}));
   console.log("MARCUS PASS",src,retry);
   // Decode every new and existing catalog image in throttled batches.
-  const images=await mp.evaluate(async()=>{const names=PFL.flatMap(e=>e.b.map(b=>e.i+"abcde"[b]+".webp"));let n=0;
+  const images=await mp.evaluate(async()=>{const names=PFL.flatMap(e=>[...pfStages(e)].map(b=>e.i+b+".webp"));let n=0;
    for(let k=0;k<names.length;k+=12){const batch=await Promise.all(names.slice(k,k+12).map(async f=>{let i=new Image();i.src="assets/portraits/"+f;await i.decode();return i.naturalWidth>0&&i.naturalHeight>0}));n+=batch.filter(Boolean).length}return {files:n,expected:names.length}});
-  assert.equal(images.expected,902);assert.equal(images.files,902);console.log("DECODE ALL",JSON.stringify(images));
+  assert.equal(images.expected,1414);assert.equal(images.files,1414);console.log("DECODE ALL",JSON.stringify(images));
  }finally{await mc.close()}
 
  for(const [width,height,scale,ts] of [[1280,800,100,100],[1600,900,100,100],[1920,1080,125,120],[1440,900,125,120]]){const {c,p}=await open({st:"OH",pt:"D",sd:45123},width,height);

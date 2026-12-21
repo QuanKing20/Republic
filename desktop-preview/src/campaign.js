@@ -13,7 +13,7 @@ function heir(o,ch){const ap=ch=='USS'&&o.st==G.home&&G.gov&&G.gov!==o&&!G.gov.P
 // party draws that party's experienced figures, while a hopeless seat draws novices (Bond, Fleisher and Talbert 1997;
 // UC Davis 2010 Congressional Election Study). Quality therefore follows party-seat fit, not a flat random draw.
 function freshFor(ch,dl,p){const fit=cl((p=="D"?dl:-dl)/DSIG,-1,1),qual=cl(.32+.48*fit+rnd()*.25,0,1),yrs=Math.round(qual*qual*7),hi=fit>.45&&rnd()<.4?1:0;
- return ch=="SH"?Object.assign(mem(h0(),G.pid++,p,{...distBuild(h0().lean,1,G.home)[0],dl}),{dl,yrs,hi,q:.25+rnd()*.6}):Object.assign(nmem(dl,p),{yrs,hi,q:.25+rnd()*.6,ideo:ideoFor(p||(dl>0?"D":"R"),dl)})}
+ const entrant=ch=="SH"?Object.assign(mem(h0(),G.pid++,p,{...distBuild(h0().lean,1,G.home)[0],dl}),{dl,yrs,hi,q:.25+rnd()*.6}):Object.assign(nmem(dl,p),{yrs,hi,q:.25+rnd()*.6,ideo:ideoFor(p||(dl>0?"D":"R"),dl)});return typeof generationMember==="function"?generationMember(entrant,ch):entrant}
 function enthrone(w,now){/* by identity first, then by id: a copy of the person (a story copy, a saved-game relink) must still leave the seat they held */let c=chOf(w);if(!c&&w.id)c=CHALL.find(x=>members(x).some(o=>o.id===w.id))||"";if(c){const L=members(c);let j=L.indexOf(w);if(j<0)j=L.findIndex(o=>o.id===w.id);if(j>=0)L[j]=heir(L[j],c)}w.lv=c||w.lv;w.hi=Math.max(w.hi||0,now=="President"?3:2);w.now=now;delete w.out;pool()[w.id]=w;IX=null}
 function prunePool(){const p=pool(),keep=m=>(m.hi||0)>=2||m.now||(m.mem||[]).some(e=>Math.abs(e.w)>1)||m.rv;for(const id in p){const m=p[id];if(m.out&&m.out.q<G.n.q-28&&!keep(m)){m.mem=[];m.pz=1;if(m.car&&m.car.length>3)m.car=m.car.slice(-3)}} // people keep one id for life: long-retired ones are shrunk, never deleted
  IX=null;CHALL.forEach(c=>members(c).forEach(m=>{if(m.fd!=null&&!who(m.fd))delete m.fd}))}
@@ -30,7 +30,7 @@ function comebacks(p,ch,st){if(CBCQ!==G.n.q||(CBCM.g&&CBCM.g!==G)){CBCQ=G.n.q;CB
  if(!v){const bk=p+"|"+ch+"|#";let base=CBCM.get(bk);
   if(!base){base=Object.values(pool()).filter(m=>m.p==p&&m.out&&!m.now&&m.out.q<G.n.q-1&&m.out.how!="candidate"&&m.out.how!="outsider"&&m.out.how!="died"&&ageOf(m)<=COMEBACK_AGE&&(m.out.how=="defeated"||m.amb>.7)&&m.lv&&FEDQ(m.lv)==fed&&mdWants(m,MDCH[ch]||ch)).sort((a,b)=>b.amb-a.amb||a.id-b.id);CBCM.set(bk,base)}
   v=fed?base.filter(m=>m.st==st):base;CBCM.set(k,v)}
- return v.filter(m=>m.out&&!m.now&&m.mv!=Y0())}
+ return v.filter(m=>m.out&&!m.now&&m.mv!=Y0()&&ageOf(m)>=MINAGE[MDCH[ch]||"seat"])}
 // A party's own view of a person: ideological fit, appetite, resources, offices held — and, for the player, the record they
 // have actually built (laws passed, years served). A first-time candidate starts where they used to (0.3) and can grow it.
 const primScore=(m,p)=>Math.abs(m.ideo)*(m.ideo*sgn(p)<0?.9:.2)+(m.amb==null?.5:m.amb)*.5+(m.P?cl(.3+(G.me.acc||[]).length*.1+(G.yrs||0)*.02,0,.8):(m.cash||30)/100)+(m.hi||0)*.2+hn(m.id,G.n.q)*.7;
@@ -38,18 +38,18 @@ const primScore=(m,p)=>Math.abs(m.ideo)*(m.ideo*sgn(p)<0?.9:.2)+(m.amb==null?.5:
 function challenger(m,ch,dl){const p=m.p=="D"?"R":"D",ex=mdChallenger(ch,p,m);if(ex){ex.w.cq=Y0();return ex}const cb=comebacks(p,ch,m.st);if(cb.length&&rnd()<.22){const c=cb[0];c.q=.45+c.amb*.4;return{w:c,back:1}}return{w:freshFor(ch,dl,p)}}
 // The holder of the seat the player is contesting this year is a candidate in that race and cannot also be moved up, appointed or promoted elsewhere before the count: the result names that person as the incumbent.
 const contested=m=>{const C=G.camp;return!!(C&&!C.dead&&C.yr==Y0()&&C.seat&&!C.seat.P&&C.seat===m)};
-// Old age (research: docs/research/long-horizon.md). ageOf() is a tenure-derived display age, so the rules below act on it: nobody starts a comeback or a new candidacy
+// Old age (research: docs/research/long-horizon.md). ageOf() uses each saved birth year, so the rules below act on it: nobody starts a comeback or a new candidacy
 // past COMEBACK_AGE, members past 85 are pressed to retire, and the chance of dying in office follows a Gompertz-like annual hazard (about 2% at 80, 5% at 90, 11% at 100;
 // real members of Congress die in office at roughly a third of that, they are healthier than their cohort). Death is a retirement with how "died": the person keeps their id and stays in G.pool.
 const COMEBACK_AGE=78,AGE_FORCE=85;
 const diesIn=m=>{const a=ageOf(m);if(a<62)return false;const an=Math.min(.5,.0014*Math.exp(.088*(a-50))),two=1-(1-an)*(1-an);return hn(m.id,G.n.q+7)<two};
-const retirePr=m=>{const a=ageOf(m),b=mdRetire(m);return a>=AGE_FORCE?Math.max(b,cl((a-AGE_FORCE+4)*.05,0,.9)):b};
+const retirePr=m=>{const a=ageOf(m),b=mdRetire(m);if(a>=90)return 1;return a>=AGE_FORCE?Math.max(b,cl((a-AGE_FORCE+4)*.05,0,.9)):b};
 function nominee(ch,p,s,out){const c=[],bad=x=>x.P||x.mv==Y0()||x==out||contested(x),home=s.st==G.home;
  const low=ch=="SS"?[["SH",G.leg]]:ch=="USH"&&home?[["SH",G.leg],["SS",G.sen]]:ch=="USS"&&home?[["USH",G.USH.filter(m=>m.st==G.home)],["SS",G.sen]]:[];
  for(const[lc,L]of low){const q=L.filter(m=>!bad(m)&&m.p==p&&m.yrs>=2&&mdWants(m,MDCH[ch])&&eligible(m,MDCH[ch])).sort((a,b)=>b.amb*(1+b.yrs/10)-a.amb*(1+a.yrs/10)||a.id-b.id)[0];if(q){q.q=q.q||.4+q.amb*.4;c.push({w:q,from:{ch:lc}})}}
  const cb=comebacks(p,ch,s.st);if(cb.length&&rnd()<.3){cb[0].q=.45+cb[0].amb*.4;c.push({w:cb[0],back:1})}
  c.push({w:freshFor(ch,s.dl,p)});if(rnd()<.5)c.push({w:freshFor(ch,s.dl,p)});
- return c.map(x=>[x,primScore(x.w,p)]).sort((a,b)=>b[1]-a[1])[0][0]}
+ return c.map(x=>[x,primScore(x.w,p)+(x.w.rising && ageOf(x.w)<35 ? .12 : 0)]).sort((a,b)=>b[1]-a[1])[0][0]}
 // A promotion creates a vacancy in the source chamber too. Refresh that chamber once after the move.
 function seatIn(M,i,w,s,ch){const o=w.w;let vacated=null;if(w.from){const L=members(w.from.ch),j=L.indexOf(o);if(j>=0){L[j]=heir(o,w.from.ch);vacated=w.from.ch}chron(o,`Moved up from the ${CHN[w.from.ch]}`)}
  if(pool()[o.id])reinstate(o);o.mv=Y0();M[i]=noUndef(Object.assign(o,s));IX=null;chron(o,w.back?`Comeback: won the ${CHN[ch]} seat`:`Elected to the ${CHN[ch]}`);if(vacated&&vacated!==ch)organize(vacated)}

@@ -43,7 +43,58 @@ const SKIN=["#f1cfb1","#e6b98f","#cf9568","#ab724b","#7f5033","#5b3822"],HAIRC=[
 const FEMN=new Set("Dana Robin Elena Priya Grace Hannah Nora Carmen Ingrid Maya Rosa Tamika Leah Imani Celeste Ada Noor Wendy Lila Joan Beth Yasmin Opal Thea Marisol Frances".split(" ")),MALN=new Set("Marcus Tomas Omar Luis Jerome Walter Felix Dwight Harold Gus Victor Ray Boris Calvin Silas Andre Mateo Kofi Raul Cliff Hugo Stan Dev".split(" "));
 const hs=(id,k)=>{const x=Math.sin((id+1)*12.9898+k*78.233)*43758.5453;return x-Math.floor(x)};
 const isF=m=>{const f=(m.nm||"").split(" ")[0];return FEMN.has(f)?1:MALN.has(f)?0:hs(m.id||0,99)<.5};
-const ageOf=m=>m.P&&m.age0!=null?m.age0+Math.floor(((typeof G!="undefined"&&G&&G.n&&G.n.q)||0)/4):Math.round(34+(m.yrs||0)*1.6+hs(m.id||0,5)*16);
+// Birth years are fixed at creation. Service, party changes and promotions never reset the clock.
+const careerYear=()=>2027+Math.floor((typeof G!=="undefined"&&G&&G.n?G.n.q:0)/4);
+const legacyAge=m=>Math.round(34+(m.yrs||0)*1.6+hs(m.id||0,5)*16);
+function ageOf(m){
+ if(m.P&&Number.isFinite(m.age0))return m.age0+careerYear()-2027;
+ if(Number.isSafeInteger(m.birthYear)){
+  const q=m.out&&m.out.how==="died"?m.out.q:null;
+  return (Number.isFinite(q)?2027+Math.floor(q/4):careerYear())-m.birthYear;
+ }
+ return legacyAge(m);
+}
+function bornAt(m,age){
+ m.birthYear=careerYear()-Math.floor(age);
+ return m;
+}
+function generationMember(m,ch){
+ const min=MINAGE[MDCH[ch]||({GOV:"gov",PRES:"pres"})[ch]||"seat"];
+ const seed=hs(m.id,161),years=Math.max(0,Math.floor(m.yrs||0));
+ // Some first-time challengers come from local organizing instead of a long term in office.
+ const rising=seed<.18&&ch!=="PRES"&&ch!=="GOV";
+ const age=min+years+(rising?Math.floor(seed*24):7+Math.floor(hs(m.id,162)*32));
+ if(rising&&age<35&&m.amb>=.7)m.rising=1;
+ bornAt(m,age);
+ if(age<26)m.job=hs(m.id,165)<.5?"community organizer":"district aide";
+ return m;
+}
+// One migration per old career. New entrants are dated by their creation path.
+function dateCareer(legacy){
+ if(G.generations===1)return;
+ const seen=new Map();
+ function date(m,ch){
+  if(!m||m.P||!m.nm)return;
+  if(seen.has(m.id)&&Number.isInteger(m.id)){m.birthYear=seen.get(m.id);return}
+  if(legacy){
+   const age=m.jlv&&Number.isFinite(m.age0)&&Number.isFinite(m.qj)?Math.round(m.age0+(G.n.q-m.qj)/4):legacyAge(m);
+   bornAt(m,age);
+   if(m.out&&m.out.how==="died")m.birthYear=2027+Math.floor(m.out.q/4)-age;
+  }else if(ch)generationMember(m,ch);
+  else if(!Number.isInteger(m.birthYear))bornAt(m,legacyAge(m));
+  seen.set(m.id,m.birthYear);
+ }
+ for(const ch of CHALL)for(const m of members(ch))date(m,ch);
+ date(G.gov,"GOV");date(G.prs,"PRES");
+ for(const m of Object.values(G.pool||{}))date(m);
+ for(const bench of Object.values(G.ct?.sc||{}))for(const m of bench)date(m);
+
+ const crew=G.me.crew;
+ if(crew){for(const l of [...(crew.ld||[]),...(crew.cd?.l||[])])date(l.m);date(crew.riv?.m)}
+ if(!Number.isFinite(G.me.age0))G.me.age0=Math.max(18,legacyAge(G.me)-Math.floor(G.n.q/4));
+ G.me.birthYear=2027-G.me.age0;
+ G.generations=1;
+}
 function portrait(m,sz=64,cls=""){if(!m)return"";return portraitSvg(m,sz,cls)}
 
 // ---- Charts
