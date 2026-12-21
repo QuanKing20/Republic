@@ -1,0 +1,31 @@
+PORTRAIT {"st":"OH","pt":"D","sd":7,"q":0,"rows":98,"painted":98,"decoded":98,"duplicate":0,"shared":208,"gaps":0,"roster":747,"library":208,"save":true,"err":null}
+PORTRAIT {"st":"OH","pt":"D","sd":7,"q":1,"rows":98,"painted":98,"decoded":98,"duplicate":0,"shared":208,"gaps":0,"roster":769,"library":208,"save":true,"err":null}
+PORTRAIT {"st":"OH","pt":"R","sd":19,"q":0,"rows":98,"painted":98,"decoded":98,"duplicate":0,"shared":208,"gaps":0,"roster":747,"library":208,"save":true,"err":null}
+PORTRAIT {"st":"OH","pt":"R","sd":19,"q":1,"rows":98,"painted":98,"decoded":98,"duplicate":0,"shared":208,"gaps":0,"roster":768,"library":208,"save":true,"err":null}
+PORTRAIT {"st":"TX","pt":"R","sd":43,"q":0,"rows":149,"painted":149,"decoded":149,"duplicate":0,"shared":208,"gaps":0,"roster":796,"library":208,"save":true,"err":null}
+PORTRAIT {"st":"TX","pt":"R","sd":43,"q":1,"rows":149,"painted":149,"decoded":149,"duplicate":0,"shared":208,"gaps":0,"roster":816,"library":208,"save":true,"err":null}
+PORTRAIT {"st":"TX","pt":"D","sd":55,"q":0,"rows":149,"painted":149,"decoded":149,"duplicate":0,"shared":208,"gaps":0,"roster":796,"library":208,"save":true,"err":null}
+PORTRAIT {"st":"TX","pt":"D","sd":55,"q":1,"rows":149,"painted":149,"decoded":149,"duplicate":0,"shared":208,"gaps":0,"roster":817,"library":208,"save":true,"err":null}
+PORTRAIT {"st":"CA","pt":"D","sd":17,"q":0,"rows":79,"painted":79,"decoded":79,"duplicate":0,"shared":208,"gaps":0,"roster":735,"library":208,"save":true,"err":null}
+PORTRAIT {"st":"CA","pt":"D","sd":17,"q":1,"rows":79,"painted":79,"decoded":79,"duplicate":0,"shared":208,"gaps":0,"roster":750,"library":208,"save":true,"err":null}
+PORTRAIT {"st":"CA","pt":"R","sd":71,"q":0,"rows":79,"painted":79,"decoded":79,"duplicate":0,"shared":208,"gaps":0,"roster":735,"library":208,"save":true,"err":null}
+PORTRAIT {"st":"CA","pt":"R","sd":71,"q":1,"rows":79,"painted":79,"decoded":79,"duplicate":0,"shared":208,"gaps":0,"roster":752,"library":208,"save":true,"err":null}
+PORTRAIT {"st":"NE","pt":"R","sd":43,"q":0,"rows":48,"painted":48,"decoded":48,"duplicate":0,"shared":208,"gaps":0,"roster":664,"library":208,"save":true,"err":null}
+PORTRAIT {"st":"NE","pt":"R","sd":43,"q":1,"rows":48,"painted":48,"decoded":48,"duplicate":0,"shared":208,"gaps":0,"roster":683,"library":208,"save":true,"err":null}
+PORTRAIT {"st":"AL","pt":"D","sd":95,"q":0,"rows":104,"painted":104,"decoded":104,"duplicate":0,"shared":208,"gaps":0,"roster":755,"library":208,"save":true,"err":null}
+PORTRAIT {"st":"AL","pt":"D","sd":95,"q":1,"rows":104,"painted":104,"decoded":104,"duplicate":0,"shared":208,"gaps":0,"roster":769,"library":208,"save":true,"err":null}
+FIELD GEOMETRY 1440 { width: 46, height: 58, overflow: 0, decoded: true }
+FIELD GEOMETRY 1280 { width: 46, height: 58, overflow: 0, decoded: true }
+MARCUS PASS assets/portraits/c102_20e.webp assets/portraits/c102_20d.webp
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+1456 !== 1435
+
+    at D:\Documents\Republic\Republic-worktrees\ch111-graphics-polish-1221\candidate-qa\studio-1221-browser.cjs:50:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 1456,
+  expected: 1435,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
