@@ -196,7 +196,7 @@ function elActionBlocks(C) {
   const me = G.me, s = cs(C, me), opp = mainOpp(C), A = t => `$${adAmt(C, t, "nat")}k`;
   const oppName = opp ? (opp.nm.split(" ")[1] || opp.nm) : "your opponent";
   return [
-    { id: "fund", group: "Money", title: "Fundraise", copy: "Calls and dinners · 1 slot.", buttons: `<button type="button" onclick="fund()">Raise money</button>`, meta: "1 slot" },
+    { id: "fund", group: "Money", title: "Fundraise", copy: "Calls and dinners · 1 slot. "+rushHint(), buttons: `<button type="button" onclick="fund()">Raise money</button>`, meta: "1 slot" },
     { id: "rec", group: "Persuasion", title: "Record ads", copy: "Builds favorability; fades each quarter.", buttons: [0, 1, 2].map(t => `<button type="button" class="s" onclick="adBuy('rec',${t})">${A(t)}</button>`).join(""), meta: "Fades each quarter" },
     { id: "att", group: "Persuasion", title: "Contrast ads", copy: `Hits ${oppName}’s weak point; backfires if none.`, buttons: [0, 1, 2].map(t => `<button type="button" class="s" onclick="adBuy('att',${t})">${A(t)}</button>`).join(""), meta: "Target the opponent" },
     { id: "field", group: "Field", title: "Field organization", copy: "Canvassers and phone banks; fades.", buttons: [0, 1, 2].map(t => `<button type="button" class="s" onclick="fieldBuy(${t})">${A(t)}</button>`).join(""), meta: "Fades unless kept up" },

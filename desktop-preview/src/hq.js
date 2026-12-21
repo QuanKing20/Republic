@@ -64,7 +64,7 @@ function vE(){const C=G.camp,me=G.me,nx=NEXTY(),o=runOpts(nx),ap=(G.apH||[]).sli
  ${inR?`<div class="c" id="campaign"><h3>${ic("coin",14)} Campaign activities <small class="m">— $${Math.round(G.cash)}k in hand · ${G.cap} slot${G.cap==1?"":"s"} left</small></h3>
  <p class="m">Money buys exposure that fades each quarter; time in the field builds lasting standing but takes you away from your office${C.abs?` (${C.abs} campaign day${C.abs>1?"s":""} so far)`:""}. Your message: <b>${esc(tr.t)}</b> <small>(${tr.kind=="delivered"?"you delivered it":tr.kind=="tried"?"you only tried":"nothing behind it"})</small>.</p>
  <div class="g" style="grid-template-columns:repeat(auto-fill,minmax(215px,1fr))">
- <div class="k"><b>Fundraise</b><small class="m" style="display:block">A slot of calls and dinners.</small><button onclick="fund()">Raise money</button></div>
+ <div class="k"><b>Fundraise</b><small class="m" style="display:block">A slot of calls and dinners. ${rushHint()}</small><button onclick="fund()">Raise money</button></div>
  <div class="k"><b>Record ads</b><small class="m" style="display:block">Build favorability on your record.</small>${[0,1,2].map(t=>`<button class="s" onclick="adBuy('rec',${t})">${A(t)}</button>`).join(" ")}</div>
  <div class="k"><b>Contrast ads</b><small class="m" style="display:block">Hit ${opp?esc(opp.nm.split(" ")[1]||opp.nm):"your opponent"}’s weak point; backfires if there is none.</small>${[0,1,2].map(t=>`<button class="s" onclick="adBuy('att',${t})">${A(t)}</button>`).join(" ")}</div>
  <div class="k"><b>Field organization</b><small class="m" style="display:block">Canvassers and phone banks; turnout.</small>${[0,1,2].map(t=>`<button class="s" onclick="fieldBuy(${t})">${A(t)}</button>`).join(" ")}</div>
