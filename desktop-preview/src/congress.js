@@ -208,8 +208,8 @@ function floor(b){const ch=b.ch,V=b.ver[ch]||b.p,ld=G.ld[ch],path=fpath(b);b.sch
    else{b.cf++;log(b,ch,"cloture",`Cloture failed, Yeas ${r.y}, Nays ${r.n}${rcNote(r)}: 60 Yeas were needed and ${r.n} senators (${np}) sustained a filibuster (${ts(r.t)}).`);
     const fisc=V.filter(p=>FISC.includes(p.t));
     if(pass&&fisc.length&&b.p.some(p=>FISC.includes(p.t))/* a budget vehicle as filed: a grant added later to win cloture does not make a defense or regulatory bill reconcilable */&&b.sp.p==ld.maj&&G.n.q-G.recon>=4&&!(ld.lead==0&&G.act["r"+b.id]===0)){const R=chamberVote(b,ch,fisc,"reconciliation");
-     if(carried(ch,R)){G.recon=G.n.q;const st=V.filter(p=>!FISC.includes(p.t)).map(p=>p.t);relUpdate(R.M,b,R.yes);
-      log(b,ch,"reconciliation",`Budget reconciliation avoids the filibuster (simple majority). The Byrd rule ${st.length?"struck non-budget provisions ("+st.join(", ")+")":"left every provision intact"}; passed, Yeas ${R.y}, Nays ${R.n}.`);return afterPass(b,ch,fisc)}}
+     const rtie=vpTie(ch,R,b)&&vpYea(b,bv(b,fisc));if(carried(ch,R)||rtie){G.recon=G.n.q;const st=V.filter(p=>!FISC.includes(p.t)).map(p=>p.t);relUpdate(R.M,b,R.yes);
+      log(b,ch,"reconciliation",`Budget reconciliation avoids the filibuster (simple majority). The Byrd rule ${st.length?"struck non-budget provisions ("+st.join(", ")+")":"left every provision intact"}; passed, Yeas ${R.y}, Nays ${R.n}.${rtie&&!carried(ch,R)?" The Vice President voted Yea to break the tie.":""}`);return afterPass(b,ch,fisc)}}
     // Rule XXII in practice: a leader who is short of 60 can still find the last votes by accepting an amendment the
     // holdouts want (a time agreement in the real Senate does the same work). compromise() returns the smallest amendment
     // that reaches 60; the bill then waits for another vote, so nothing passes on fewer than 60 Yeas.
