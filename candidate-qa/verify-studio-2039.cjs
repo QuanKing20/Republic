@@ -1,0 +1,158 @@
+"use strict";
+// CH119 combined candidate verification; CH117 historical verifier remains unchanged.
+// Parent #516 42b616b4c6fbab2597d52ea113d5b19521319fc1. Keep historical pins intact.
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const { createHash } = require("node:crypto");
+const { execFileSync } = require("node:child_process");
+const root = path.resolve(process.argv[2] || "desktop-preview");
+function read(file) {
+  let target = root;
+  for (const part of file.split("/")) {
+    assert(part && part !== "." && part !== ".." && !part.includes("\\"));
+    target = path.join(target, part);
+    assert(!fs.lstatSync(target).isSymbolicLink(), target);
+  }
+  return fs.readFileSync(target);
+}
+const sha = bytes => createHash("sha256").update(bytes).digest("hex");
+const profile = "tools/runtime-profile/";
+const raw = read(profile + "inventory.json");
+const launch = read(profile + "launch.cjs");
+const pin = "f59707471f65117c10035348630f24ff71e423420c43984e15eb690577a5e1d3";
+assert.equal(sha(raw), pin);
+assert.equal(sha(launch), "25e0a30a80f2902841ca3c9e9d317b1f606c6cac157cb22eb67557564ca504e5");
+assert(launch.toString().includes('const INVENTORY_SHA="' + pin + '"'));
+const files = Object.entries(JSON.parse(raw));
+assert.equal(files.length, 1755);
+assert.equal(files.filter(([name]) => name.startsWith("assets/")).length, 1587);
+for (const [name, digest] of files) assert.equal(sha(read(name)), digest, name);
+console.log("Verified all 1755 runtime files and launcher.");
+const suites = [
+  "hourly-national-ballot.cjs", // #490
+  "hourly-three-way-strategy.cjs", // #491
+  "hourly-rival-renewal.cjs", // #492
+  "hourly-endorsement-race-lifecycle.cjs", // #493
+  "hourly-project-office-lifecycle.cjs", // #494
+  "hourly-independent-petition.cjs", // #495
+  "hourly-filed-ballot-return.cjs", // #496
+  "hourly-caucus-amendment.cjs", // #497
+  "hourly-comeback-eligibility.cjs",
+  "hourly-emergency-refusal.cjs",
+  "hourly-cosponsor-cap.cjs",
+  "hourly-independent-beliefs.cjs",
+  "hourly-npc-law-expiry.cjs",
+  "hourly-war-powers-funding.cjs",
+  "hourly-reconciliation-vp.cjs",
+  "npc-review-expiry.cjs",
+  "hourly-crew-office-lifecycle.cjs",
+  "hourly-emergency-court-moot.cjs",
+  "hourly-cosponsor-eligibility.cjs",
+  "hourly-feud-lifecycle.cjs",
+  "hourly-court-restoration-expiry.cjs",
+  "hourly-legacy-restored-law.cjs",
+  "ch115-rush-accounting.cjs",
+  "ch117-field-offers.cjs",
+  "hourly-prison-release-bounds.cjs",
+];
+for (const suite of suites) {
+  execFileSync(process.execPath, [path.join(__dirname, suite), root], { stdio: "inherit" });
+}
+console.log("All twenty-five gameplay suites passed.");
+
+// Check native VP8 frame dimensions and ensure every age stage has distinct bytes.
+// Full decoding is covered separately in browser-studio.cjs on both platforms.
+const digests = new Set();
+for (let id = 7; id <= 36; id++) {
+  for (const stage of "abc") {
+    const file = 'assets/portraits/c102_' + String(id).padStart(2, '0') + stage + '.webp';
+    const image = read(file);
+    assert.equal(image.toString('ascii', 8, 16), 'WEBPVP8 ', file);
+    assert.equal(image.readUInt16LE(26) & 16383, 354, file);
+    assert.equal(image.readUInt16LE(28) & 16383, 472, file);
+    digests.add(sha(image));
+  }
+}
+assert.equal(digests.size, 90);
+console.log("Verified all 90 repainted stages at 354 x 472.");
+
+for (let id=2017;id<=2019;id++)for(const stage of "abcdefg"){
+  const file="assets/portraits/studio"+id+stage+".webp",image=read(file);
+  assert.equal(image.toString("ascii",8,16),"WEBPVP8 ",file);assert.equal(image.readUInt16LE(26)&16383,640,file);assert.equal(image.readUInt16LE(28)&16383,800,file);assert(!digests.has(sha(image)));digests.add(sha(image));
+}
+assert.equal(digests.size,111);
+console.log("Verified 21 new native-size 640 x 800 paintings.");
+for(let id=2020;id<=2022;id++)for(const stage of "abcdefg"){
+  const file="assets/portraits/studio"+id+stage+".webp",image=read(file);
+  const young="abc".includes(stage),w=young?576:640,h=young?720:800;
+  assert.equal(image.toString("ascii",8,16),"WEBPVP8 ",file);assert.equal(image.readUInt16LE(26)&16383,w,file);assert.equal(image.readUInt16LE(28)&16383,h,file);assert(!digests.has(sha(image)));digests.add(sha(image));
+}
+assert.equal(digests.size,132);
+console.log("Verified 21 more original native-size paintings: nine 576x720 and twelve 640x800.");
+for(const stage of "abcdefg"){
+  const file="assets/portraits/studio2023"+stage+".webp",image=read(file),young="abc".includes(stage);
+  assert.equal(image.toString("ascii",8,16),"WEBPVP8 ",file);
+  assert.equal(image.readUInt16LE(26)&16383,young?560:680,file);
+  assert.equal(image.readUInt16LE(28)&16383,young?700:850,file);
+  assert(!digests.has(sha(image)));digests.add(sha(image));
+}
+assert.equal(digests.size,139);
+console.log("Verified seven additional native-size portraits.");
+for(let id=2024;id<=2025;id++)for(const stage of "abcdefg"){
+ const file="assets/portraits/studio"+id+stage+".webp", image=read(file), full="abeg".includes(stage);
+ assert.equal(image.toString("ascii",8,16),"WEBPVP8 ",file);
+ assert.equal(image.readUInt16LE(26)&16383,full?760:576,file);
+ assert.equal(image.readUInt16LE(28)&16383,full?950:720,file);
+ assert(!digests.has(sha(image)));digests.add(sha(image));
+}
+assert.equal(digests.size,153);
+console.log("Verified fourteen new native-size paintings: eight 760x950 and six 576x720.");
+for(let id=2026;id<=2027;id++)for(const stage of "abcdefg"){
+ const file="assets/portraits/studio"+id+stage+".webp",image=read(file),young="abcd".includes(stage),w=young?560:id===2026?644:636,h=young?700:id===2026?805:795;
+ assert.equal(image.toString("ascii",8,16),"WEBPVP8 ",file);assert.equal(image.readUInt16LE(26)&16383,w,file);assert.equal(image.readUInt16LE(28)&16383,h,file);assert(!digests.has(sha(image)));digests.add(sha(image));
+}
+assert.equal(digests.size,167);
+console.log("Verified fourteen new native portraits, no upscaling or historical replacement.");
+
+for(let id=2028;id<=2029;id++)for(const stage of "abcdefg"){
+ const file="assets/portraits/studio"+id+stage+".webp",image=read(file),young="abcd".includes(stage);
+ assert.equal(image.toString("ascii",8,16),"WEBPVP8 ",file);assert.equal(image.readUInt16LE(26)&16383,young?560:644,file);assert.equal(image.readUInt16LE(28)&16383,young?700:805,file);assert(!digests.has(sha(image)));digests.add(sha(image));
+}
+assert.equal(digests.size,181);
+console.log("Verified fourteen additional native portraits, no upscaling or historic replacement.");
+for(const stage of "abcdefg"){
+ const file="assets/portraits/studio2030"+stage+".webp",image=read(file),young="abcd".includes(stage);
+ assert.equal(image.toString("ascii",8,16),"WEBPVP8 ",file);assert.equal(image.readUInt16LE(26)&16383,young?560:644,file);assert.equal(image.readUInt16LE(28)&16383,young?700:805,file);assert(!digests.has(sha(image)));digests.add(sha(image));
+}
+assert.equal(digests.size,188);
+for(let id=2031;id<=2032;id++)for(const stage of "abcdefg"){
+ const file="assets/portraits/studio"+id+stage+".webp",image=read(file),elder=stage==="g";
+ assert.equal(image.toString("ascii",8,16),"WEBPVP8 ",file);
+ assert.equal(image.readUInt16LE(26)&16383,elder?1080:760,file);
+ assert.equal(image.readUInt16LE(28)&16383,elder?1350:950,file);
+ assert(!digests.has(sha(image)));digests.add(sha(image));
+}
+assert.equal(digests.size,202);
+console.log("Fourteen additional original, native-resolution portraits verified.");
+
+
+for(let id=2033;id<=2034;id++)for(const stage of "abcdefg"){
+ const file="assets/portraits/studio"+id+stage+".webp",image=read(file),young="abcd".includes(stage);
+ assert.equal(image.toString("ascii",8,16),"WEBPVP8 ",file);
+ assert.equal(image.readUInt16LE(26)&16383,young?536:576,file);
+ assert.equal(image.readUInt16LE(28)&16383,young?670:720,file);
+ assert(!digests.has(sha(image)));digests.add(sha(image));
+}
+assert.equal(digests.size,216);
+console.log("Fourteen more original native painting crops verified.");
+for(let id=2035;id<=2037;id++)for(const stage of "abcdefg"){
+ const file="assets/portraits/studio"+id+stage+".webp",image=read(file);
+ assert.equal(image.toString("ascii",8,16),"WEBPVP8 ",file);
+ const w=image.readUInt16LE(26)&16383,h=image.readUInt16LE(28)&16383;
+ assert(w>=640&&h>=800&&w*5===h*4,file);
+ assert(!digests.has(sha(image)),file);digests.add(sha(image));
+}
+assert.equal(digests.size,237);
+console.log("Verified twenty-one new original native paintings >=640x800.");
+execFileSync(process.execPath,[path.join(__dirname,"studio-2039-generations.cjs"),root],{stdio:"inherit"});

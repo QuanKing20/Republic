@@ -1,0 +1,30 @@
+name: CH124 targeted same-state overlay requalification
+on:
+  push:
+    branches: [chatgpt/studio-native-family-2037-1221]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install native Chromium
+        shell: bash
+        run: |
+          npm install --prefix "$RUNNER_TEMP/republic-browser" --no-save --ignore-scripts playwright@1.62.1
+          echo "NODE_PATH=$RUNNER_TEMP/republic-browser/node_modules" >> "$GITHUB_ENV"
+          node "$RUNNER_TEMP/republic-browser/node_modules/playwright/cli.js" install --with-deps chromium
+      - name: Exact same-state geometry and save/RNG probe
+        run: node candidate-qa/ch124-graphics-browser.cjs desktop-preview ch124-graphics-receipt.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ch124-fast-probe
+          path: ch124-graphics-receipt.json
