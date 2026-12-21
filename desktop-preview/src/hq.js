@@ -24,7 +24,7 @@ function campaignBriefH(C,pwhy){
  const cost=adAmt(C,0,"nat"),gap=pwhy?.rows?.find(r=>["nid","fav","ad","gnd","end","party"].includes(r.k));
  const choices=[],add=(t,d,action,disabled=false)=>choices.push({t,d,action,disabled});
  if(G.cap>0&&G.cash<cost+ hqPayroll(C))add("Raise campaign funds","Reserve enough money for field work and staff payroll.","fund()");
- if(primary&&gap?.k==="gnd"||s.gnd<20)add("Strengthen field organization","Paid organizers improve turnout and party standing; field support decays over time.","fieldBuy(0)",G.cash<cost);
+ if(primary&&gap?.k==="gnd"||s.gnd<20){const p=fieldOffer(C,s,0);add("Strengthen field organization",fieldOfferLabel(p)+" ground points now; 35% fades each quarter.","fieldBuy(0)",!!p.reason)}
  if(primary&&gap?.k==="end")add("Pursue endorsements","Open campaign activities to ask available political and community backers.","jumpCamp()");
  if(primary&&gap?.k==="ad")add("Buy record advertising","Exposure can improve recognition; it fades each quarter.","adBuy('rec',0)",G.cash<cost);
  if(!C.debated&&q<=b+2&&q>=b&&s.prep<2)add("Prepare for the debate","Each preparation session costs one schedule slot.","prepDebate()",G.cap<1);
@@ -67,7 +67,7 @@ function vE(){const C=G.camp,me=G.me,nx=NEXTY(),o=runOpts(nx),ap=(G.apH||[]).sli
  <div class="k"><b>Fundraise</b><small class="m" style="display:block">A slot of calls and dinners. ${rushHint()}</small><button onclick="fund()">Raise money</button></div>
  <div class="k"><b>Record ads</b><small class="m" style="display:block">Build favorability on your record.</small>${[0,1,2].map(t=>`<button class="s" onclick="adBuy('rec',${t})">${A(t)}</button>`).join(" ")}</div>
  <div class="k"><b>Contrast ads</b><small class="m" style="display:block">Hit ${opp?esc(opp.nm.split(" ")[1]||opp.nm):"your opponent"}’s weak point; backfires if there is none.</small>${[0,1,2].map(t=>`<button class="s" onclick="adBuy('att',${t})">${A(t)}</button>`).join(" ")}</div>
- <div class="k"><b>Field organization</b><small class="m" style="display:block">Canvassers and phone banks; turnout.</small>${[0,1,2].map(t=>`<button class="s" onclick="fieldBuy(${t})">${A(t)}</button>`).join(" ")}</div>
+ <div class="k"><b>Field organization</b><small class="m" style="display:block">Immediate ground points; 35% fades each quarter.</small>${[0,1,2].map(t=>fieldOfferButton(C,s,t)).join(" ")}</div>
  <div class="k"><b>Appearances</b><small class="m" style="display:block">A day on the trail (1 slot).</small>${["u","s","r"].map(b=>`<button class="s" onclick="appear('${b}')">${b=="u"?"City":b=="s"?"Suburbs":"Rural"} <span class="trail-coverage">${Math.round(s.pr[b]*100)}%</span></button>`).join(" ")}</div>
  <div class="k"><b>Town halls</b><small class="m" style="display:block">${esc(outreachDesc(C))}</small><button class="s" onclick="outreach()">Hold town halls</button></div>
  <div class="k"><b>Debate preparation</b><small class="m" style="display:block">${s.prep}/2 sessions (1 slot each).</small><button class="s" onclick="prepDebate()">Prepare</button></div></div>

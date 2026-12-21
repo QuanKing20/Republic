@@ -109,7 +109,17 @@ function adBuy(kind,t,scope){const C=inC();if(!C)return;const me=G.me,a=adAmt(C,
  if(kind=="rec"){s.fav=cl(s.fav+4*u*th.cred*mu*(C.k=="pres"&&scope&&scope!="nat"?.3:1),-60,60);msg=`Ad buy ($${a}k) built around ${th.t}${th.kind=="delivered"?", which voters can check":th.kind=="tried"?", though you have little to show for it yet":"; with no record behind it, it barely registers"}.`}
  else{const o=target,r=hit(C,me,o,u*mu);msg=r.back?`The contrast ad ($${a}k) backfired: voters saw no real weakness in ${o.nm}.`:`Contrast ad ($${a}k) on ${o.nm}'s weakness: ${r.w[1]||"their record"}.`}
  render()}
-function fieldBuy(t){const C=inC();if(!C)return;const a=adAmt(C,t,"nat");if(G.cash<a){msg=`That costs $${a}k.`;return render()}G.cash-=a;buyField(C,G.me,a,HQ().fld?.4:0);msg=`Paid organizers and canvassers ($${a}k): your ground game grows, and fades if you stop.`;render()}
+// Read-only quote: marginal gain of buyField, including director and 100-point ceiling.
+function fieldOffer(C,s,t){
+ if(!s||!Number.isInteger(t)||t<0||t>=TIERS.length)return {cost:0,gain:0,after:s?.gnd||0,reason:"Invalid field purchase."};
+ const cost=adAmt(C,t,"nat"),u=C.k==="pres"?cost/(2.5*totPop())*8:cost/UNT(contestOffice(C),C.st);
+ const after=cl(s.gnd+22*u*(1+(G.hq?.fld?.4:0)),0,100),gain=after-s.gnd;
+ const reason=!Number.isFinite(cost)||!Number.isFinite(gain)||cost<=0?"Invalid field purchase.":gain<=0?"Ground game already at capacity.":G.cash<cost?"Need "+balMon(cost-G.cash)+" more.":"";
+ return {cost,gain,after,reason}
+}
+const fieldOfferLabel=p=>`$${p.cost}k · +${f1(p.gain)}`;
+function fieldOfferButton(C,s,t){const p=fieldOffer(C,s,t);return `<button type="button" class="s" onclick="fieldBuy(${t})" ${p.reason?"disabled":""} title="${esc(p.reason||"Ground game after purchase: "+f1(p.after)+" / 100")}">${fieldOfferLabel(p)}</button>`}
+function fieldBuy(t){const C=inC();if(!C)return;const s=cs(C,G.me),p=fieldOffer(C,s,t);if(p.reason){msg=p.reason;return render()}G.cash-=p.cost;buyField(C,G.me,p.cost,HQ().fld?.4:0);msg=`Paid organizers ($${p.cost}k): +${f1(p.gain)} ground, now ${f1(s.gnd)} / 100. Organization decays each quarter.`;render()}
 // A field shift trades exposure for reliable organizing. No extra save fields.
 function trailForecast(s,b){
  const org=G.me.oo?.org||0;
