@@ -1,0 +1,92 @@
+/* CH126: final desktop-only, read-only refinement of four report screens.
+   Scoped to the approved graphic mode; no model, dates, amounts or controls changed. */
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Laws"] .ch67-empty {
+  box-sizing: border-box; width: 100%; max-width: none;
+  padding: clamp(20px,2vw,32px); display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.15fr);
+  grid-template-rows: auto auto 1fr; column-gap: clamp(20px,3vw,48px);
+  row-gap: 12px; align-items: start;
+  background: linear-gradient(115deg,#252d34 0%,#192832 57%,#15232f 100%);
+  border-color: #47535b; border-top: 3px solid #c9a96e;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Laws"] .ch67-empty > h3 {
+  grid-column: 1; grid-row: 1; margin: 0; font-size: max(27px,calc(27px * var(--ts,1)));
+  color:#f4e6ca; line-height:1.2;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Laws"] .ch67-empty > p {
+  grid-column: 1; grid-row: 2; font-size: max(14px,calc(14px * var(--ts,1)));
+  line-height: 1.65; color:#c5d1db; margin:0; max-width:54ch;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Laws"] .ch67-empty > h4 {
+  grid-column: 2; grid-row: 1; margin:0; align-self:center; font-size:max(13px,calc(13px * var(--ts,1)));
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Laws"] .ch67-empty > dl {
+  grid-column:2; grid-row:2 / span 2; margin:0; padding: 12px 15px; background:#101e29;
+  border:1px solid #354756; border-radius:4px;
+  grid-template-columns:minmax(0,auto) minmax(0,1fr); align-items:center; gap:9px 12px;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Laws"] .ch67-empty dd {
+  color:#c4d2dc; line-height:1.45; font-size:max(13px,calc(13px * var(--ts,1)));
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Laws"] .ch67-empty .ch67-actions {
+  grid-column:1; grid-row:3; align-self:end; display:flex; flex-wrap:wrap; gap:9px;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Laws"] .ch67-empty .ch67-actions button { min-height:36px; white-space:normal; }
+@media(max-width:1400px) {
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Laws"] .ch67-empty { grid-template-columns:minmax(0,1fr); grid-template-rows:auto; }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Laws"] .ch67-empty > :is(h3,p,h4,dl,.ch67-actions) {grid-column:1 !important;grid-row:auto !important;}
+}
+/* Personal chronicle: make the overview a full-width record, then balance the
+   timeline and voting sections. Keep the original DOM and keyboard order. */
+html[data-graphics-sprint="1"][data-ch59="on"][data-ch59v="A"] .shell main.view[data-screen="History"] .history-report .ch59-etop:has(>.ch59-sheet) {
+  grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; align-items:stretch;
+}
+html[data-graphics-sprint="1"][data-ch59="on"][data-ch59v="A"] .shell main.view[data-screen="History"] .history-report .ch59-etop > .ch59-sheet {
+  grid-column:1 / -1;grid-row:1; padding:18px 21px;
+  background:linear-gradient(110deg,#263039,#192731);border-top:2px solid #bba16d;
+}
+html[data-graphics-sprint="1"][data-ch59="on"][data-ch59v="A"] .shell main.view[data-screen="History"] .history-report .ch59-etop > [data-ch59-lead] {
+  grid-column:2;grid-row:2;align-self:stretch;
+}
+html[data-graphics-sprint="1"][data-ch59="on"][data-ch59v="A"] .shell main.view[data-screen="History"] .history-report .ch59-etop > .ch59-stack {
+  grid-column:1 / -1;grid-row:3;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="History"] .history-report .vrtiles {
+  grid-template-columns:repeat(auto-fit,minmax(112px,1fr)); background:#101b25;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="History"] .history-report .vrtiles > div {padding:13px 9px;}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="History"] .history-report .vrtiles small {
+  font-size:max(12px,calc(12px * var(--ts,1)));color:#c4d0dd;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="History"] .history-report .career-timeline time {
+  font-size:max(12px,calc(12px * var(--ts,1)));color:#e4ca94;
+}
+/* Measured trends: consistent reading hierarchy, visible grid and honest
+   single-reading/empty-state treatments. No interpolated or fabricated data. */
+html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .ch76-reading {
+  flex-direction:column; align-items:flex-start; gap:5px;
+}
+html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .ch76-reading > span {
+  font-size:max(13px,calc(13px * var(--ts,1))) !important; color:#c6d5dc; max-width:none; min-height:0;
+}
+html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .ch76-trend > svg {
+  height:clamp(66px,6vw,95px) !important; min-height:0; margin:9px 0 7px;
+  background:#0e1c237a; border-radius:3px;
+}
+html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .ch76-trend > svg > path {stroke:#516773;}
+html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) :is(.ch76-axis,.ch76-range) {
+  font-size:max(13px,calc(13px * var(--ts,1))) !important; color:#c4d3db;
+}
+html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .ch76-axis {flex-wrap:wrap;gap:4px 10px;}
+html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .ch76-empty {
+  min-height:72px; border:1px dashed #536974; color:#c4d3db; background:#101d26;
+}
+html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .ch76-track {height:11px;}
+@media(max-width:1400px) {
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .ch76-energy > .ch76-bars {grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 16px;}
+}
+@media(max-width:1100px) {
+  html[data-graphics-sprint="1"][data-ch59="on"][data-ch59v="A"] .shell main.view[data-screen="History"] .history-report .ch59-etop:has(>.ch59-sheet),
+  html[data-graphics-sprint="1"][data-ch59="on"][data-ch59v="A"] .shell main.view[data-screen="History"] .history-report .ch59-etop > .ch59-stack {grid-template-columns:minmax(0,1fr);}
+  html[data-graphics-sprint="1"][data-ch59="on"][data-ch59v="A"] .shell main.view[data-screen="History"] .history-report .ch59-etop > * {grid-column:1 !important;grid-row:auto !important;}
+}
