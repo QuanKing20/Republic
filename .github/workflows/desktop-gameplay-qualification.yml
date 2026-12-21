@@ -1,11 +1,8 @@
 name: Desktop gameplay integration qualification
 on:
-  push:
-    branches: [chatgpt/desktop-qualification-1221]
-    paths:
-      - 'desktop-preview/**'
-      - 'candidate-qa/**'
-      - '.github/workflows/desktop-gameplay-qualification.yml'
+  pull_request:
+    branches: [chatgpt/desktop-gameplay-integration-1221]
+    paths: ['.github/workflows/desktop-gameplay-qualification.yml']
 permissions:
   contents: read
 concurrency:
