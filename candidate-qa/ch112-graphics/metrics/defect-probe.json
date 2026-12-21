@@ -1,0 +1,560 @@
+{
+  "configs": {
+    "1440": {
+      "before": {
+        "legislature": {
+          "tabs": [
+            {
+              "label": "State House ★",
+              "bg": "rgb(244, 205, 133)",
+              "bgImage": "none",
+              "color": "rgb(38, 26, 16)",
+              "h": 30,
+              "goldFill": true,
+              "translucentAccent": false,
+              "active": true
+            },
+            {
+              "label": "State Senate",
+              "bg": "rgb(244, 205, 133)",
+              "bgImage": "none",
+              "color": "rgb(38, 26, 16)",
+              "h": 30,
+              "goldFill": true,
+              "translucentAccent": false,
+              "active": false
+            },
+            {
+              "label": "U.S. House",
+              "bg": "rgb(244, 205, 133)",
+              "bgImage": "none",
+              "color": "rgb(38, 26, 16)",
+              "h": 30,
+              "goldFill": true,
+              "translucentAccent": false,
+              "active": false
+            },
+            {
+              "label": "U.S. Senate",
+              "bg": "rgb(244, 205, 133)",
+              "bgImage": "none",
+              "color": "rgb(38, 26, 16)",
+              "h": 30,
+              "goldFill": true,
+              "translucentAccent": false,
+              "active": false
+            }
+          ],
+          "goldFilledTabs": 4,
+          "star": {
+            "color": "rgb(244, 205, 133)",
+            "backdrop": "rgb(244,205,133)",
+            "contrast": 1,
+            "visible": true
+          },
+          "secondary": [
+            {
+              "t": "Open profile",
+              "bg": "none",
+              "bgColor": "rgb(244, 205, 133)",
+              "color": "rgb(38, 26, 16)",
+              "h": 30,
+              "goldFill": true
+            },
+            {
+              "t": "Project vote",
+              "bg": "none",
+              "bgColor": "rgb(244, 205, 133)",
+              "color": "rgb(38, 26, 16)",
+              "h": 30,
+              "goldFill": true
+            },
+            {
+              "t": "Project vote",
+              "bg": "none",
+              "bgColor": "rgb(244, 205, 133)",
+              "color": "rgb(38, 26, 16)",
+              "h": 30,
+              "goldFill": true
+            },
+            {
+              "t": "Project vote",
+              "bg": "none",
+              "bgColor": "rgb(244, 205, 133)",
+              "color": "rgb(38, 26, 16)",
+              "h": 30,
+              "goldFill": true
+            }
+          ],
+          "shortButtons": 18,
+          "maxLinkHeight": 24
+        },
+        "history": [
+          {
+            "title": "Laws you sponsored",
+            "clientHeight": 159,
+            "scrollHeight": 159,
+            "height": 161,
+            "bottom": 588.4,
+            "contentBottom": 527.6,
+            "spill": 0
+          },
+          {
+            "title": "Allies and rivals",
+            "clientHeight": 159,
+            "scrollHeight": 183,
+            "height": 161,
+            "bottom": 763.4,
+            "contentBottom": 786.1,
+            "spill": 22.8
+          }
+        ],
+        "stories": {
+          "display": "block",
+          "gap": "normal",
+          "minGap": 0,
+          "minHeight": 37,
+          "disabledLabelGap": 0,
+          "disabledBorder": "0px",
+          "costDisplay": "block"
+        },
+        "draft": {
+          "count": 10,
+          "minHeight": 23,
+          "maxHeight": 23,
+          "pad": "2px"
+        },
+        "office": {
+          "viewTabs": {
+            "count": 4,
+            "min": 32,
+            "max": 32
+          },
+          "hideHeight": 19.4,
+          "minLink": 24,
+          "short": 8
+        },
+        "people": {
+          "seg": {
+            "count": 4,
+            "min": 32,
+            "max": 32
+          },
+          "grp": {
+            "count": 13,
+            "min": 30,
+            "max": 64.4
+          },
+          "cols": {
+            "count": 3,
+            "min": 28,
+            "max": 28
+          },
+          "quick": {
+            "count": 3,
+            "min": 33.5,
+            "max": 33.5
+          },
+          "lnk": {
+            "count": 4,
+            "min": 24,
+            "max": 24
+          },
+          "short": 19
+        },
+        "elections": {
+          "samples": [
+            {
+              "tag": "BUTTON",
+              "cls": "on",
+              "h": 32,
+              "fs": "12px"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "",
+              "h": 32,
+              "fs": "12px"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "",
+              "h": 32,
+              "fs": "12px"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "",
+              "h": 32,
+              "fs": "12px"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "s",
+              "h": 37.3,
+              "fs": "13.5px"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "s",
+              "h": 37.3,
+              "fs": "13.5px"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "lnk",
+              "h": 24.1,
+              "fs": "21px"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "s",
+              "h": 50.4,
+              "fs": "14px"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "s",
+              "h": 50.4,
+              "fs": "14px"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "pc-team",
+              "h": 32.9,
+              "fs": "13px"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "s",
+              "h": 50.4,
+              "fs": "14px"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "s",
+              "h": 50.4,
+              "fs": "14px"
+            }
+          ],
+          "short": 21,
+          "hpFont": "10.5px"
+        },
+        "executive": {
+          "min": 28.4,
+          "count": 7,
+          "short": 7
+        }
+      },
+      "after": {
+        "legislature": {
+          "tabs": [
+            {
+              "label": "State House ★",
+              "bg": "rgba(244, 205, 133, 0.08)",
+              "bgImage": "none",
+              "color": "rgb(244, 205, 133)",
+              "h": 34,
+              "goldFill": false,
+              "translucentAccent": true,
+              "active": true
+            },
+            {
+              "label": "State Senate",
+              "bg": "rgba(0, 0, 0, 0)",
+              "bgImage": "none",
+              "color": "rgb(193, 207, 219)",
+              "h": 34,
+              "goldFill": false,
+              "translucentAccent": false,
+              "active": false
+            },
+            {
+              "label": "U.S. House",
+              "bg": "rgba(0, 0, 0, 0)",
+              "bgImage": "none",
+              "color": "rgb(193, 207, 219)",
+              "h": 34,
+              "goldFill": false,
+              "translucentAccent": false,
+              "active": false
+            },
+            {
+              "label": "U.S. Senate",
+              "bg": "rgba(0, 0, 0, 0)",
+              "bgImage": "none",
+              "color": "rgb(193, 207, 219)",
+              "h": 34,
+              "goldFill": false,
+              "translucentAccent": false,
+              "active": false
+            }
+          ],
+          "goldFilledTabs": 0,
+          "star": {
+            "color": "rgb(244, 205, 133)",
+            "backdrop": "rgb(34,36,36)",
+            "contrast": 10.36,
+            "visible": true
+          },
+          "secondary": [
+            {
+              "t": "Open profile",
+              "bg": "linear-gradient(rgb(33, 50, 67), rgb(24, 37, 51))",
+              "bgColor": "rgba(0, 0, 0, 0)",
+              "color": "rgb(237, 243, 248)",
+              "h": 34,
+              "goldFill": false
+            },
+            {
+              "t": "Project vote",
+              "bg": "linear-gradient(rgb(33, 50, 67), rgb(24, 37, 51))",
+              "bgColor": "rgba(0, 0, 0, 0)",
+              "color": "rgb(237, 243, 248)",
+              "h": 34,
+              "goldFill": false
+            },
+            {
+              "t": "Project vote",
+              "bg": "linear-gradient(rgb(33, 50, 67), rgb(24, 37, 51))",
+              "bgColor": "rgba(0, 0, 0, 0)",
+              "color": "rgb(237, 243, 248)",
+              "h": 34,
+              "goldFill": false
+            },
+            {
+              "t": "Project vote",
+              "bg": "linear-gradient(rgb(33, 50, 67), rgb(24, 37, 51))",
+              "bgColor": "rgba(0, 0, 0, 0)",
+              "color": "rgb(237, 243, 248)",
+              "h": 34,
+              "goldFill": false
+            }
+          ],
+          "shortButtons": 0,
+          "maxLinkHeight": 34
+        },
+        "history": [
+          {
+            "title": "Laws you sponsored",
+            "clientHeight": 120,
+            "scrollHeight": 120,
+            "height": 122.3,
+            "bottom": 549.6,
+            "contentBottom": 527.6,
+            "spill": 0
+          },
+          {
+            "title": "Allies and rivals",
+            "clientHeight": 198,
+            "scrollHeight": 198,
+            "height": 199.8,
+            "bottom": 763.4,
+            "contentBottom": 747.4,
+            "spill": 0
+          }
+        ],
+        "stories": {
+          "display": "flex",
+          "gap": "8px",
+          "minGap": 8,
+          "minHeight": 37.99993896484375,
+          "disabledLabelGap": 8,
+          "disabledBorder": "1px",
+          "costDisplay": "inline-block"
+        },
+        "draft": {
+          "count": 10,
+          "minHeight": 34,
+          "maxHeight": 34,
+          "pad": "6px 12px"
+        },
+        "office": {
+          "viewTabs": {
+            "count": 4,
+            "min": 36,
+            "max": 36
+          },
+          "hideHeight": 34,
+          "minLink": 34,
+          "short": 0
+        },
+        "people": {
+          "seg": {
+            "count": 4,
+            "min": 36,
+            "max": 36
+          },
+          "grp": {
+            "count": 13,
+            "min": 34,
+            "max": 68.4
+          },
+          "cols": {
+            "count": 3,
+            "min": 34,
+            "max": 34
+          },
+          "quick": {
+            "count": 3,
+            "min": 34,
+            "max": 34
+          },
+          "lnk": {
+            "count": 4,
+            "min": 34,
+            "max": 34
+          },
+          "short": 0
+        },
+        "elections": {
+          "samples": [
+            {
+              "tag": "BUTTON",
+              "cls": "on",
+              "h": 34,
+              "fs": "12px"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "",
+              "h": 34,
+              "fs": "12px"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "",
+              "h": 34,
+              "fs": "12px"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "",
+              "h": 34,
+              "fs": "12px"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "s",
+              "h": 37.3,
+              "fs": "13.5px"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "s",
+              "h": 37.3,
+              "fs": "13.5px"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "lnk",
+              "h": 34,
+              "fs": "21px"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "s",
+              "h": 50.4,
+              "fs": "14px"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "s",
+              "h": 50.4,
+              "fs": "14px"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "pc-team",
+              "h": 34,
+              "fs": "13px"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "s",
+              "h": 50.4,
+              "fs": "14px"
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "s",
+              "h": 50.4,
+              "fs": "14px"
+            }
+          ],
+          "short": 0,
+          "hpFont": "11.5px"
+        },
+        "executive": {
+          "min": 34,
+          "count": 7,
+          "short": 1
+        }
+      }
+    },
+    "1280-s125-t120": {
+      "before": {
+        "legislature": {
+          "col": {
+            "w": 247.5,
+            "right": 897.5,
+            "cw": 198,
+            "sw": 234,
+            "overflow": 36
+          },
+          "seating": {
+            "w": 247.5,
+            "right": 897.5,
+            "cw": 196,
+            "sw": 233,
+            "overflow": 37
+          },
+          "plan": {
+            "w": 276,
+            "right": 942,
+            "cw": 219,
+            "sw": 219,
+            "overflow": 0
+          },
+          "businessLeft": 912.5,
+          "seatingRight": 897.5,
+          "overlapIntoBusiness": 0,
+          "overflowEls": [
+            "ch70-col ch70-m:36",
+            "lgx-panel lgx-seating:37"
+          ]
+        }
+      },
+      "after": {
+        "legislature": {
+          "col": {
+            "w": 247.5,
+            "right": 897.5,
+            "cw": 198,
+            "sw": 198,
+            "overflow": 0
+          },
+          "seating": {
+            "w": 247.5,
+            "right": 897.5,
+            "cw": 196,
+            "sw": 196,
+            "overflow": 0
+          },
+          "plan": {
+            "w": 215.5,
+            "right": 881.5,
+            "cw": 171,
+            "sw": 171,
+            "overflow": 0
+          },
+          "businessLeft": 912.5,
+          "seatingRight": 897.5,
+          "overlapIntoBusiness": 0,
+          "overflowEls": []
+        }
+      }
+    }
+  },
+  "errors": []
+}

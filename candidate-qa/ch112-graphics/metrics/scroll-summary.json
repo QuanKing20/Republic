@@ -1,0 +1,120 @@
+{
+  "before": {
+    "errors": 0,
+    "configs": {
+      "1280": {
+        "captureStates": 75,
+        "shortButtons": 420,
+        "overflowElements": 0,
+        "lowContrast": 5,
+        "clippedText": 0,
+        "tinyText": 5,
+        "lazyPendingDecode": 5
+      },
+      "1440": {
+        "captureStates": 71,
+        "shortButtons": 415,
+        "overflowElements": 0,
+        "lowContrast": 5,
+        "clippedText": 0,
+        "tinyText": 5,
+        "lazyPendingDecode": 8
+      },
+      "1920": {
+        "captureStates": 67,
+        "shortButtons": 425,
+        "overflowElements": 0,
+        "lowContrast": 5,
+        "clippedText": 0,
+        "tinyText": 5,
+        "lazyPendingDecode": 16
+      },
+      "1280-s125-t120": {
+        "captureStates": 75,
+        "shortButtons": 145,
+        "overflowElements": 10,
+        "lowContrast": 5,
+        "clippedText": 0,
+        "tinyText": 5,
+        "lazyPendingDecode": 4
+      },
+      "1440-s125-t120": {
+        "captureStates": 75,
+        "shortButtons": 145,
+        "overflowElements": 0,
+        "lowContrast": 5,
+        "clippedText": 0,
+        "tinyText": 5,
+        "lazyPendingDecode": 5
+      },
+      "1920-s125-t120": {
+        "captureStates": 71,
+        "shortButtons": 145,
+        "overflowElements": 0,
+        "lowContrast": 5,
+        "clippedText": 0,
+        "tinyText": 5,
+        "lazyPendingDecode": 7
+      }
+    }
+  },
+  "after": {
+    "errors": 0,
+    "configs": {
+      "1280": {
+        "captureStates": 75,
+        "shortButtons": 0,
+        "overflowElements": 0,
+        "lowContrast": 0,
+        "clippedText": 0,
+        "tinyText": 0,
+        "lazyPendingDecode": 5
+      },
+      "1440": {
+        "captureStates": 71,
+        "shortButtons": 0,
+        "overflowElements": 0,
+        "lowContrast": 0,
+        "clippedText": 0,
+        "tinyText": 0,
+        "lazyPendingDecode": 8
+      },
+      "1920": {
+        "captureStates": 67,
+        "shortButtons": 0,
+        "overflowElements": 0,
+        "lowContrast": 0,
+        "clippedText": 0,
+        "tinyText": 0,
+        "lazyPendingDecode": 16
+      },
+      "1280-s125-t120": {
+        "captureStates": 75,
+        "shortButtons": 0,
+        "overflowElements": 0,
+        "lowContrast": 0,
+        "clippedText": 0,
+        "tinyText": 0,
+        "lazyPendingDecode": 4
+      },
+      "1440-s125-t120": {
+        "captureStates": 75,
+        "shortButtons": 0,
+        "overflowElements": 0,
+        "lowContrast": 0,
+        "clippedText": 0,
+        "tinyText": 0,
+        "lazyPendingDecode": 5
+      },
+      "1920-s125-t120": {
+        "captureStates": 71,
+        "shortButtons": 0,
+        "overflowElements": 0,
+        "lowContrast": 0,
+        "clippedText": 0,
+        "tinyText": 0,
+        "lazyPendingDecode": 7
+      }
+    }
+  }
+}
