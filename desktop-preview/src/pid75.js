@@ -85,8 +85,11 @@ function pid75Sync(why){if(!p75On()||!PFL.length||typeof G=="undefined"||!G||!G.
  if(!adopt){
   for(const [id,m] of pend){
    const blocked=field.has(id)?taken:reserved,a=lookOf(m);
-   choices.set(id,PFL.filter(e=>!blocked.has(e.i)&&pfCompatible(a,e)).sort((x,y)=>
-    pfCost(a,x)+pfHash(id,x.i)*.9-(pfCost(a,y)+pfHash(id,y.i)*.9)||x.i.localeCompare(y.i)));
+   // Score each eligible identity once per person, not on every comparison.
+   // Retain the precise arithmetic, lexical tie break and original objects.
+   choices.set(id,PFL.filter(e=>!blocked.has(e.i)&&pfCompatible(a,e))
+    .map(e=>({e,c:pfCost(a,e)+pfHash(id,e.i)*.9}))
+    .sort((x,y)=>x.c-y.c||x.e.i.localeCompare(y.e.i)).map(x=>x.e));
   }
   function assign(id,seen){
    for(const e of choices.get(id)||[]){
