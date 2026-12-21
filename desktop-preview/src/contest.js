@@ -135,7 +135,7 @@ function hit(C,from,to,u){const w=weak(C,to),t=cs(C,to),f=cs(C,from);const g=u*6
 function aiStyle(sh,cash,gnd,cur){if(sh>=56)return"frontrunner";if(sh<=44)return cash>=8?"attack":"ground";if(gnd<28)return"ground";return cur||"air"}
 function aiAct(C,f){const gen=C.ph=="gen",all=gen?[C.nom.D,C.nom.R,C.ind]:[...C.hop.D,...C.hop.R],poll=gen?shareOf(C,{poll:1}):null;
  for(const c of all){if(!c||c.P)continue;const s=cs(C,c),inc=C.seat===c;
-  if(gen&&poll){const own=c.p=="D"?poll.sh:c.p=="R"?100-poll.sh:(poll.V.I||0)*100;s.st=aiStyle(own,s.cash,s.gnd,s.st)}
+  if(gen&&poll){const own=C.ind?100*poll.V[c===C.ind?"I":c===C.nom.D?"D":"R"]:c.p=="D"?poll.sh:c.p=="R"?100-poll.sh:(poll.V.I||0)*100;s.st=aiStyle(own,s.cash,s.gnd,s.st)}
   s.cash+=Math.round((6+rnd()*8)*FS[contestOffice(C)]*(.6+c.amb*.6)*(inc?1.3:1)*(f>.2?1:.5));
   // The purchase helpers debit actual NPC spending; reserving amt here would charge the campaign twice.
   const amt=Math.round(s.cash*f);if(amt<1)continue;const opp=gen?(c.p=="D"?C.nom.R:c.p=="R"?C.nom.D:C.nom.D):(C.hop[c.p].filter(x=>x!==c)[0]);
