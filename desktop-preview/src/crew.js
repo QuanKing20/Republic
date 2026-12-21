@@ -38,7 +38,9 @@ function crewQuarter(){const c=crewS(),o=oo(),out=[];
 function crewLose(l,why){const c=crewS();c.ld.splice(c.ld.indexOf(l),1);if(c.cm==l.m.id)c.cm=0;c.hist.unshift({q:G.n.q,t:`${l.m.nm} left your ${PRG[l.pr].n.toLowerCase()}: ${why}`});c.hist.length=Math.min(c.hist.length,30);digest(`${l.m.nm} left your ${PRG[l.pr].n.toLowerCase()}: ${why}.`)}
 // ---- the rival organizer: a real person with a base of their own, who may file against you
 const rivWord=s=>s<4?"a newcomer":s<8?"a growing name":s<13?"a serious challenger":"an established organizer";
-function crewRival(){const c=crewS();if(c.riv&&!c.riv.gone)return c.riv;if(c.riv&&c.riv.gone&&G.n.q-c.riv.gone<12)return null;
+// Use the same retirement cooldown for event eligibility and rival creation.
+const crewRivalReady=(c,q)=>!c.riv||!!c.riv.gone&&q-c.riv.gone>=12;
+function crewRival(){const c=crewS();if(c.riv&&!c.riv.gone)return c.riv;if(!crewRivalReady(c,G.n.q))return null;
  const m=sxPerson(G.me.dst?G.me.dst.dl:0,G.me.aff=="I"?(rnd()<.5?"D":"R"):G.me.p);m.job=pick(["a former school-board candidate","an assistant to a county commissioner","the director of a neighborhood nonprofit","a local radio host"]);return c.riv={m,str:3+rnd()*3,q:G.n.q,met:0,run:0}}
 function crewRivTick(){const c=crewS(),r=c.riv;if(!r||r.gone)return;const o=oo();
  if(r.run&&(!G.camp||G.camp.dead||G.camp.yr!=r.run)){r.gone=G.n.q;r.str*=.5;r.run=0;return}
@@ -55,7 +57,7 @@ function crewEv(){const c=crewS(),q=G.n.q;if(sxOpen().some(s=>s.k=="crw"))return
  if(c.riv&&!c.riv.gone&&c.riv.str>6&&c.ld.length&&open("poach")){const l=c.ld.slice().sort((x,y)=>x.loy-y.loy)[0];W.push(["poach",1.6,{i:l.m.id}])}
  if(c.riv&&!c.riv.gone&&c.riv.str>4.5&&open("forum"))W.push(["forum",1.5,{}]);
  if(open("fight")&&(c.ld.length||oo().org>=3))W.push(["fight",2,{pk:(()=>{const dk=DK.find(k=>k.k==(G.me.dst&&G.me.dst.ar))||DK[1];return pick(dk.pri)})()}]);
- if(!c.riv&&q>=3&&oo().org>=4&&open("riv0"))W.push(["riv0",4,{}]);
+ if(crewRivalReady(c,q)&&q>=3&&oo().org>=4&&open("riv0"))W.push(["riv0",4,{}]);
  if(!W.length||rnd()>.55)return;let r=rnd()*W.reduce((a,x)=>a+x[1],0),w=W[0];for(const x of W){r-=x[1];if(r<=0){w=x;break}}
  const kd=w[0],d=Object.assign({kd},w[2]);if(kd=="riv0")crewRival();c.ev[kd]=q;
  const t=sxMake("crw",G.home,{},d,crewWhy(d));d.tt=crewTitle(t);sxLog(t,t.why);sxAsk(t,0)}
