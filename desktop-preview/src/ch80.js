@@ -111,7 +111,7 @@
   }
   function glanceHtml(m, ch) {
     const ro = roleOf(m, ch), st = seatsOf(m, ch), mem = (m.mem || []).filter(real).slice(-1)[0];
-    return `<div class="r80-glance" data-r80-glance="${m.id}"><div class="r80-g-row"><span class="r80-g-k">Standing</span><span>${ro ? `<em class="r80-badge r80-b-${ro.k}">${safe(ro.t)}</em>` : "Rank-and-file member"} · ${Number(m.yrs || 0)} yr${(m.yrs || 0) == 1 ? "" : "s"}</span></div>` +
+    return `<div class="r80-glance" data-r80-glance="${m.id}"><div class="r80-g-row"><span class="r80-g-k">Age</span><span>${ageOf(m)} · Born ${careerYear()-ageOf(m)}${m.rising&&ageOf(m)<35?" · Rising star":""}</span></div><div class="r80-g-row"><span class="r80-g-k">Standing</span><span>${ro ? `<em class="r80-badge r80-b-${ro.k}">${safe(ro.t)}</em>` : "Rank-and-file member"} · ${Number(m.yrs || 0)} yr${(m.yrs || 0) == 1 ? "" : "s"}</span></div>` +
       `<div class="r80-g-row"><span class="r80-g-k">Wing</span><span>${safe(facName(m))}</span></div>` +
       `<div class="r80-g-row"><span class="r80-g-k">Committees</span><span>${st.length ? st.map(s => `<em class="r80-pill">${safe(s)}</em>`).join("") : '<span class="r80-dim">None</span>'}</span></div>` +
       `<div class="r80-g-row"><span class="r80-g-k">Toward you</span>${relCell(m)}</div>` +

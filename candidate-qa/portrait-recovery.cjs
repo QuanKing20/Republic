@@ -7,7 +7,7 @@ const run=s=>vm.runInContext(s,ctx);
 run('render=()=>{};newGame({st:"OH",sd:1219,pt:"D",nm:"Jordan Reed",start:"citizen"});G.intro=0;MN.on=0;tab="Elections";grPetition("rally");for(let i=0;i<3;i++)grPetition("walk");setRun("seat");G.cap=4;G.cash=120;var marcus=[...G.camp.hop.D,...G.camp.hop.R].find(x=>x.nm==="Marcus Dietrich")');
 const file=run('pfFile(marcus)'),id=file.slice(0,-1),before=run('saveText()');
 const im={parentNode:{},dataset:{},src:'assets/portraits/'+file+'.webp',alt:'Marcus Dietrich',getAttribute(k){return k==='src'?this.src:k==='width'?'34':null},removeAttribute(k){this.removed=k},outerHTML:''};ctx.errImg=im;
-const n=run('pfPick(marcus).b.length'),seen=new Set([im.src]);
+const n=run('pfStages(pfPick(marcus)).length'),seen=new Set([im.src]);
 for(let i=1;i<n;i++){run('pfRecover(errImg)');assert.equal(im.src.slice(17,-6),id);assert.ok(!seen.has(im.src));seen.add(im.src);assert.ok(fs.existsSync(root+'/'+im.src));}
 run('pfRecover(errImg)');assert.equal(im.removed,'onerror');assert.match(im.outerHTML,/portrait-error/);assert.doesNotMatch(im.outerHTML,/monogram|initials/);assert.equal(run('saveText()'),before);assert.equal(run('pfFile(marcus)'),file);
 console.log('PASS same-identity retry, stage exhaustion explicit error, no save changes',id,seen.size);

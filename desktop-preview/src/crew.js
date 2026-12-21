@@ -9,7 +9,7 @@ const PRGO=["door","fund","press","coal"],
   press:{n:"Press and letters",d:"op-eds, letters to the editor and the phone numbers of local reporters"},coal:{n:"Coalition liaison",d:"standing relationships with the groups on your platform"}},
  CWAR={vet:{n:"veteran",pr:["door","fund"],sk:[.55,.78],loy:[.55,.8],amb:[.05,.3],fr:["a retired union steward","a school secretary of thirty years","a former county clerk","a church deacon who ran three food drives"]},
   fri:{n:"friend",pr:["fund","press","door"],sk:[.3,.55],loy:[.8,.97],amb:[.05,.3],fr:["a neighbor from the next block","an old college friend who lives nearby","a co-worker who believes in you"]},
-  ris:{n:"rising organizer",pr:["press","coal","door"],sk:[.7,.95],loy:[.35,.6],amb:[.65,.95],fr:["a graduate student who ran a campus drive","a young staffer let go by the incumbent’s office","a tenant-union organizer, twenty-six"]}},
+  ris:{n:"rising organizer",pr:["press","coal","door"],sk:[.7,.95],loy:[.35,.6],amb:[.65,.95],fr:["a graduate student who ran a campus drive","a young staffer let go by the incumbent’s office","a tenant-union organizer"]}},
  CWPERK={organizer:"door",owner:"fund",broker:"fund",cpa:"fund",teacher:"coal",advocate:"coal",nurse:"coal"};
 const crewOn=()=>G.me&&G.off<0&&G.me.oo,crewS=()=>G.me.crew||(G.me.crew={ld:[],cd:null,riv:null,cm:0,hist:[],ev:{}}),
  crewMax=()=>{const g=oo().org;return g<3?0:g<7?1:g<12?2:g<18?3:4},
@@ -18,6 +18,11 @@ const crewOn=()=>G.me&&G.off<0&&G.me.oo,crewS=()=>G.me.crew||(G.me.crew={ld:[],c
 const crewSk=l=>crewWord(l.sk,[.4,.6,.8,"learning the work","capable","skilled","exceptional"]),crewLoy=l=>crewWord(l.loy,[.25,.5,.75,"ready to walk","restless","steady","devoted"]),crewFat=l=>l.fat<1?"fresh":l.fat<2?"busy":l.fat<3?"tired":"worn out";
 // ---- people: persistent, named, and remembered
 function crewMk(ar,pr){const A=CWAR[ar],me=G.me,m=sxPerson(me.dst?me.dst.dl:0,me.p),sk=A.sk[0]+rnd()*(A.sk[1]-A.sk[0]),perk=CWPERK[me.bg]==pr?.12:0;
+ if(typeof bornAt==="function"){
+  const u=hs(m.id,171);
+  bornAt(m,ar==="ris"?18+u*12:ar==="vet"?54+u*18:Math.min(70,Math.max(18,ageOf(me)-4+u*9)));
+  m.yrs=0;
+ }
  return{m,ar,pr,sk:+Math.min(.97,sk+perk).toFixed(2),loy:+(A.loy[0]+rnd()*(A.loy[1]-A.loy[0])).toFixed(2),amb:+(A.amb[0]+rnd()*(A.amb[1]-A.amb[0])).toFixed(2),fat:0,since:G.n.q,y:"",job:pick(A.fr),rest:0,push:0}}
 function crewOffer(){const c=crewS(),free=PRGO.filter(p=>!crewOf(p));if(!free.length||c.ld.length>=crewMax())return;if(c.cd&&G.n.q-c.cd.q<4&&c.cd.l.some(x=>free.includes(x.pr)))return;
  const l=[],used=[];for(const ar of["vet","fri","ris"]){const pr=CWAR[ar].pr.find(p=>free.includes(p)&&!used.includes(p))||free.find(p=>!used.includes(p))||free[0];used.push(pr);l.push(crewMk(ar,pr))}
@@ -31,7 +36,9 @@ function crewYield(l,f){const o=oo(),pk=((G.plat||[]).map(k=>OOG[k]).filter(Bool
  else{const g=G.grp[pk];if(g)g.rel=cl(g.rel+1.2*f,-100,100);ooC("nid",.4*f);t=crewV(l,[`${n0} kept up the ${GNAME(pk)} relationship`,`${n0} sat in on two ${GNAME(pk)} meetings for you`,`${n0} brought the ${GNAME(pk)}’s concerns back to you`])}
  return t}
 function crewQuarter(){const c=crewS(),o=oo(),out=[];
- for(const l of c.ld){if(l.rest>0){l.rest--;l.fat=Math.max(0,l.fat-1.5);l.y=`${l.m.nm} is resting`;continue}
+ for(const l of [...c.ld]){
+  if(typeof ageOf==="function"&&ageOf(l.m)>=75){crewLose(l,"retired from organizing");continue}
+  if(l.rest>0){l.rest--;l.fat=Math.max(0,l.fat-1.5);l.y=`${l.m.nm} is resting`;continue}
   const f=l.sk*Math.max(0,1-.16*l.fat)*cl(1.15-o.org/40,.45,1.1)*(l.push?1.5:1)*(c.cm&&c.cm!=l.m.id?1.15:1);l.y=f>0?crewYield(l,f):`${l.m.nm} is too exhausted to run the ${PRG[l.pr].n.toLowerCase()}`;out.push(l.y);
   l.fat=+(l.fat+.45+(l.push?.5:0)).toFixed(2);l.push=0;l.sk=+Math.min(.97,l.sk+.015).toFixed(3);l.loy=+cl(l.loy-.02,0,1).toFixed(2)}
  if(out.length)digest(out.join("; ")+".")}
@@ -41,13 +48,13 @@ const rivWord=s=>s<4?"a newcomer":s<8?"a growing name":s<13?"a serious challenge
 // Use the same retirement cooldown for event eligibility and rival creation.
 const crewRivalReady=(c,q)=>!c.riv||!!c.riv.gone&&q-c.riv.gone>=12;
 function crewRival(){const c=crewS();if(c.riv&&!c.riv.gone)return c.riv;if(!crewRivalReady(c,G.n.q))return null;
- const m=sxPerson(G.me.dst?G.me.dst.dl:0,G.me.aff=="I"?(rnd()<.5?"D":"R"):G.me.p);m.job=pick(["a former school-board candidate","an assistant to a county commissioner","the director of a neighborhood nonprofit","a local radio host"]);return c.riv={m,str:3+rnd()*3,q:G.n.q,met:0,run:0}}
+ const m=sxPerson(G.me.dst?G.me.dst.dl:0,G.me.aff=="I"?(rnd()<.5?"D":"R"):G.me.p);if(typeof bornAt==="function")bornAt(m,21+hs(m.id,172)*23);m.job=pick(["a former school-board candidate","an assistant to a county commissioner","the director of a neighborhood nonprofit","a local radio host"]);return c.riv={m,str:3+rnd()*3,q:G.n.q,met:0,run:0}}
 function crewRivTick(){const c=crewS(),r=c.riv;if(!r||r.gone)return;const o=oo();
  if(r.run&&(!G.camp||G.camp.dead||G.camp.yr!=r.run)){r.gone=G.n.q;r.str*=.5;r.run=0;return}
  r.str=+Math.min(20,r.str+Math.max(.15,.8-o.org*.025)+rnd()*.35-(r.met?.15:0)).toFixed(2)}
 // at the opening of a campaign the rival decides whether to file against the player in the primary
 function crewRivalEnter(C){const c=G.me&&G.me.crew,r=c&&c.riv;if(!r||r.gone||r.run||r.str<5||G.me.aff=="I"||C.ph!="prim"||C.k!="seat")return null;
- if(r.m.p!=G.me.p||(r.met&&r.str<9&&r.m.rel>=2))return null;const m=r.m;m.hi=Math.min(1,r.str/14);m.yrs=Math.round(r.str/2);m.cash=22+r.str*2.2;m.amb=.85;m.rsk=.55;m.loy=.5;
+ if((typeof ageOf==="function"&&ageOf(r.m)<21)||r.m.p!=G.me.p||(r.met&&r.str<9&&r.m.rel>=2))return null;const m=r.m;m.hi=Math.min(1,r.str/14);m.yrs=Math.min(Math.round(r.str/2),Math.max(0,ageOf(m)-21));m.cash=22+r.str*2.2;m.amb=.85;m.rsk=.55;m.loy=.5;
  if(C.hop[G.me.p].includes(m))return null;regCand(C,m);if(!C.hop[G.me.p].includes(m))C.hop[G.me.p].push(m);r.run=C.yr;C.log.unshift({q:G.n.q,t:`${m.nm}, ${m.job}, files against you in the primary`});alog("campaign",`${m.nm} challenges ${G.me.nm} in the primary`,{w:1,ids:[m.id]});return m}
 // ---- events
 function crewEv(){const c=crewS(),q=G.n.q;if(sxOpen().some(s=>s.k=="crw"))return;const open=k=>!(c.ev[k]!=null&&q-c.ev[k]<(k=="fight"?3:5)),W=[];
@@ -135,10 +142,10 @@ function crewTick(){if(!crewOn())return;const c=G.me.crew;if(oo().org<3&&!(c&&c.
 // ---- the desk panel
 function crewH(){if(!crewOn())return"";const c=G.me.crew||{ld:[],riv:null,hist:[]},mx=crewMax(),o=oo();
  const rows=PRGO.map((p,i)=>{const l=c.ld.find(x=>x.pr==p);
-  if(l)return`<div class="row n" style="align-items:flex-start;gap:10px"><span style="display:flex;gap:10px;align-items:flex-start"><span style="flex:none">${portrait(l.m,40)}</span><span><b>${PRG[p].n}</b> <small class="m">${esc(l.ar=="vet"?"veteran":l.ar=="fri"?"friend":"rising organizer")}</small><br>${esc(l.m.nm)} · <small class="m">${crewSk(l)}, ${crewLoy(l)}, ${crewFat(l)}${c.cm==l.m.id?" · campaign manager":""}</small><br><small class="m">${esc(l.y||PRG[p].d)}</small></span></span></div>`;
+  if(l)return`<div class="row n" style="align-items:flex-start;gap:10px"><span style="display:flex;gap:10px;align-items:flex-start"><span style="flex:none">${portrait(l.m,40)}</span><span><b>${PRG[p].n}</b> <small class="m">${esc(l.ar=="vet"?"veteran":l.ar=="fri"?"friend":"rising organizer")}</small><br>${esc(l.m.nm)} · age ${ageOf(l.m)} · <small class="m">${crewSk(l)}, ${crewLoy(l)}, ${crewFat(l)}${c.cm==l.m.id?" · campaign manager":""}</small><br><small class="m">${esc(l.y||PRG[p].d)}</small></span></span></div>`;
   return`<div class="row n"><span><b>${PRG[p].n}</b><br><small class="m">${c.ld.length<mx?"No one runs it yet.":"Another leader needs a larger volunteer organization ("+[3,7,12,18][Math.min(3,c.ld.length)]+"+; now "+Math.round(o.org)+")."}</small></span></div>`}).join("");
  const r=c.riv&&!c.riv.gone?c.riv:null,offers=c.cd&&c.ld.length<mx?c.cd.l.filter(x=>!c.ld.find(l=>l.pr==x.pr)):[],
-  offH=offers.length?`<h4 style="margin:12px 0 4px">Offers to lead a program</h4>`+offers.map(x=>`<div class="row n" style="align-items:flex-start;gap:10px"><span style="display:flex;gap:10px;align-items:flex-start"><span style="flex:none">${portrait(x.m,40)}</span><span><b>${esc(x.m.nm)}</b> <small class="m">${esc(x.job)}</small><br><small class="m">Would run: ${PRG[x.pr].n.toLowerCase()} · ${crewSk(x)} · ${x.amb>.6?"ambitious":"content where they are"} · ${x.loy>.75?"loyal":"independent-minded"}</small></span></span><button class="s" onclick="crewHire(${x.m.id})">Ask (1 slot)</button></div>`).join(""):"";
+  offH=offers.length?`<h4 style="margin:12px 0 4px">Offers to lead a program</h4>`+offers.map(x=>`<div class="row n" style="align-items:flex-start;gap:10px"><span style="display:flex;gap:10px;align-items:flex-start"><span style="flex:none">${portrait(x.m,40)}</span><span><b>${esc(x.m.nm)}</b> · age ${ageOf(x.m)} <small class="m">${esc(x.job)}</small><br><small class="m">Would run: ${PRG[x.pr].n.toLowerCase()} · ${crewSk(x)} · ${x.amb>.6?"ambitious":"content where they are"} · ${x.loy>.75?"loyal":"independent-minded"}</small></span></span><button class="s" onclick="crewHire(${x.m.id})">Ask (1 slot)</button></div>`).join(""):"";
  return`<div class="c"><h3>${ic("people",14)} Your crew</h3><p class="m" style="margin-top:0">Leaders run standing programs every quarter without using your schedule slots. Keep them busy, thanked and trusted, or they burn out, quarrel and leave.</p>${rows}${offH}${r?`<div class="row n"><span><b>Rival organizer</b><br>${esc(r.m.nm)} · <small class="m">${rivWord(r.str)}</small></span></div>`:""}${c.hist.length?`<p class="m" style="margin:8px 0 0"><small>${esc(c.hist[0].t)}</small></p>`:""}</div>`}
 
 function crewHire(id){const s=sxOpen().find(x=>x.k=="out");if(!s){msg="Nothing to decide about the crew right now.";return render()}sxDo(s.id,"rc"+id)}

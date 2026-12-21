@@ -23,15 +23,16 @@ const sxs=()=>G.sx.st,sxOpen=()=>G.sx.st.filter(s=>s.open),sxLv=()=>[0,1,3].incl
  sxLock=(c,t)=>c?null:t,sxBiz=id=>G.sx.biz.find(b=>b.id==id),sxJr=id=>G.sx.jr.find(j=>j.id==id),sxGov=st=>st==G.home?G.gov:who(G.sx.gv[st]),sxHome=s=>s.sc==G.home;
 // the story world runs on its own seeded random stream so that adding people, firms and stories never reshuffles the rest of the simulation
 function sxRng(fn){const X=G.sx,keep=R;R=X.r!=null?X.r:(keep^0x5bd1e995)|0;try{return fn()}finally{X.r=R;R=keep}}
-function sxPerson(dl,p){const p0=G.pid,m=nmem(dl,p);G.pid=p0;m.id=G.sx.pid++;return m}
+function sxPerson(dl,p){const p0=G.pid,m=nmem(dl,p);G.pid=p0;m.id=G.sx.pid++;if(typeof bornAt==="function")bornAt(m,26+hs(m.id,173)*38);return m}
 function sxInit(){const X=G.sx=G.sx||{sid:1,st:[],cl:{},biz:[],jr:[],gv:{},pr:[],hist:[],halt:null,bid:1,seen:{},pid:50000};if(!X.pid)X.pid=50000;return sxRng(()=>sxInit0(X))}
 function sxInit0(X){
  if(!X.biz.length){const ids=Object.keys(G.S),W=ids.map(i=>G.S[i].pop);for(let i=0;i<26;i++){let r=rnd()*W.reduce((a,b)=>a+b,0),st=ids[0];for(let k=0;k<ids.length;k++){r-=W[k];if(r<=0){st=ids[k];break}}
    const ind=pick([1,1,0,3,5,5,6,7,2]);sxNewBiz(st,ind)}}
  if(!X.jr.length){const outs=["led","her","dis","led","her","dis","led"],beats=["economy","labor","taxes","government","corruption","regulation","housing"];
   outs.forEach((o,i)=>X.jr.push({id:"J"+(i+1),nm:pick(FN)+" "+pick(LN),out:o,beat:beats[i],skep:+(.3+.6*rnd()).toFixed(2),mem:[],log:[],scoops:0,reg:i%3}))}
+ for(const [i,j] of X.jr.entries())if(!Number.isInteger(j.birthYear))bornAt(j,24+hs(i+1,183)*34);
  for(const id in G.S){if(id==G.home||X.gv[id]&&who(X.gv[id]))continue;const s=G.S[id],p=rnd()<.5+s.lean/100?"D":"R",m=Object.assign(sxPerson(s.lean,p),{now:"Governor of "+id,st:id,ag:rnd(),hi:2,yrs:Math.floor(rnd()*6),gv:1,ap:50+gs()*8,gq:G.n.q+4*(1+Math.floor(rnd()*4)),cmp:.5});
-  G.pool=G.pool||{};G.pool[m.id]=m;X.gv[id]=m.id;chron(m,`Took office as governor of ${id}`)}
+  G.pool=G.pool||{};generationMember(m,"GOV");G.pool[m.id]=m;X.gv[id]=m.id;chron(m,`Took office as governor of ${id}`)}
  return X}
 function sxNewBiz(st,ind){const X=G.sx,s=G.S[st],b={id:"B"+X.bid++,nm:pick(BN1)+" "+pick(BN2[ind]||["Group"]),st,ind,emp:Math.round(s.pop*1e6*s.ls*.0006*(.4+rnd()*1.6)/10)*10,mood:0,mem:[],log:[],ceo:pick(FN)+" "+pick(LN),since:G.n.q};X.biz.push(b);return b}
 // ---- entities in a story cast
@@ -147,7 +148,7 @@ function govTick(){const X=G.sx,q=G.n.q;for(const st in X.gv){const m=who(X.gv[s
   m.ap=cl((m.ap||50)*.85+.15*(50-3.2*(s.u-G.n.u)+4*s.mood-1.2*(s.h-G.n.h)+(m.p==(G.n.pp||"R")?1.5*G.n.mood:-1.5*G.n.mood)+gs()*3),15,85);
   if(govDue(st,m,q)){const vac=!!m.gz;delete m.gz;const lose=m.ap<44&&rnd()<.75||rnd()<.12+Math.max(0,s.lean*(m.p=="D"?-1:1))/200,term=govCap(st)<99?(m.tr||0)+1>=govCap(st)||(govLife(st)&&(m.gn||0)>=2):(m.tr||0)>=1&&rnd()<.5,
     up=m===G.prs||m===G.gov||!!m.now&&!/^Governor of/.test(m.now); // a governor who now holds higher office keeps it; only the state's seat changes hands
-   if(lose||term||up||vac){const old=m.nm,p=!up&&!vac&&lose?(m.p=="D"?"R":"D"):m.p;if(up){chron(m,"Left the governorship of "+sn(st)+" for higher office")}else{m.out={q,how:vac?"resigned":lose?"defeated":"retired"};delete m.now;chron(m,vac?"Resigned the governorship":lose?"Lost the governorship":"Left the governorship")}const n=Object.assign(sxPerson(s.lean,p),{now:"Governor of "+st,st,hi:2,gv:1,ap:55,yrs:0,gq:q+16,cmp:.5,tr:0});G.pool[n.id]=n;X.gv[st]=n.id;chron(n,vac?`Took over as governor of ${st}`:`Elected governor of ${st}`);
+   if(lose||term||up||vac){const old=m.nm,p=!up&&!vac&&lose?(m.p=="D"?"R":"D"):m.p;if(up){chron(m,"Left the governorship of "+sn(st)+" for higher office")}else{m.out={q,how:vac?"resigned":lose?"defeated":"retired"};delete m.now;chron(m,vac?"Resigned the governorship":lose?"Lost the governorship":"Left the governorship")}const n=Object.assign(sxPerson(s.lean,p),{now:"Governor of "+st,st,hi:2,gv:1,ap:55,yrs:0,gq:q+16,cmp:.5,tr:0});generationMember(n,"GOV");G.pool[n.id]=n;X.gv[st]=n.id;chron(n,vac?`Took over as governor of ${st}`:`Elected governor of ${st}`);
     alog('state',vac?`${n.nm} (${n.p}) takes over as governor of ${sn(st)} after ${old} resigned.`:`${n.nm} (${n.p}) is elected governor of ${sn(st)}${lose&&!up?`, ousting ${old}`:`, succeeding ${old}`}.`,{w:2,st,ids:[n.id,m.id]});news(vac?`${n.nm} becomes governor of ${sn(st)}`:`${n.nm} elected governor of ${sn(st)}`,`${vac?`${old} resigned`:lose&&!up?`${old} lost with ${Math.round(m.ap)}% approval`:up?`${old} left for higher office`:`${old} stepped aside`}; ${n.p=="D"?"Democrat":"Republican"} ${n.nm} takes over a state with ${f1(s.u)}% unemployment and housing at ${f2(s.h)}× income.`)}
    else{m.tr=(m.tr||0)+1;m.gq=q+16;alog('state',`Gov. ${m.nm} (${m.p}) wins another term in ${sn(st)}.`,{w:1,st,ids:[m.id]});news(`${m.nm} wins another term in ${sn(st)}`,`The governor was returned with ${Math.round(m.ap)}% approval, helped by ${s.u<5?"a tight job market":"a divided opposition"}.`)}}
   // a governor's quarter: agendas are in almanac.js (alAgenda); here only the reaction to the White House

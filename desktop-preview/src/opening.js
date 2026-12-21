@@ -63,10 +63,10 @@ const Opening = (() => {
   const labels=()=>[...(pfOn()?["Portrait","Identity"]:["Identity","Appearance"]),"Politics","Background","Home state","Review"];
   function profile(){
     const bg=BGS.find(b=>b.id===NG.bg)||BGS[0], empty=pfOn()&&!ngHasPortrait();
-    const facts=[["Party",partyLab()],["Outlook",IXL(ixOf(NG.pos))],["Profession",esc(bg.job)],["Home",esc(sn(NG.st))],["Start",STARTS.find(x=>x[0]===NG.start)?.[1]||"Sitting legislator"]];
+    const facts=[["Party",partyLab()],["Outlook",IXL(ixOf(NG.pos))],["Profession",esc(careerBackground(bg,NG.age).job)],["Home",esc(sn(NG.st))],["Start",STARTS.find(x=>x[0]===NG.start)?.[1]||"Sitting legislator"]];
     return `<div class="op-person">${empty?`<div class="op-unset">${wings}<span>Select a face</span></div>`:ngPort(280,0,1)}
       <h2>${esc(NG.nm.trim()||"Your candidate")}</h2><p>${partyLab()} · ${NG.age} · ${esc(NG.st)}</p></div>
-      ${empty?'<p>Browse every portrait, then choose a name and age. Your appearance has no effect on your politics.</p>':MN.step===1&&pfOn()?`<div class="op-years">${[8,18,30].map(y=>`<div>${ngPort(65,y)}<small>Age ${NG.age+y}</small></div>`).join("")}</div>`:
+      ${empty?'<p>Browse every portrait, then choose a name and age. Your appearance has no effect on your politics.</p>':MN.step===1&&pfOn()?`<dl><div><dt>Born</dt><dd>${2027-NG.age}</dd></div><div><dt>First legislative run</dt><dd>${NG.age<21?"From "+(2027+21-NG.age):"Age eligible"}</dd></div></dl>`:
       `<dl>${facts.slice(1).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl><p>${NG.pri.map(k=>CATS[k]).join(" · ")||"No promises yet"}</p>`}`;
   }
   function nav(){

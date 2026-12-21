@@ -208,3 +208,13 @@
 .op-A #stp .dossier .kk{margin:0}
 .op-A .op-step-5 .dossier p{color:var(--ink)}
 .op-B .op-step-4 #stp .mix .rw span,.op-B #stp .pol .pt2{color:var(--ink)}
+
+/* Seven independent paintings. The full-size selection remains in the sidebar. */
+.ng-progression{margin-top:clamp(18px,4vh,48px);border-top:1px solid var(--line);padding-top:16px}
+.ng-progression h3{margin:0 0 14px;font-size:1.2em}
+#ng-timeline{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(4px,.65vw,12px)}
+#ng-timeline figure{min-width:0;margin:0;text-align:center;color:var(--soft);font-variant-numeric:tabular-nums}
+#ng-timeline .pt{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 30%;border:1px solid var(--line);border-radius:5px;box-sizing:border-box}
+#ng-timeline figcaption{padding-top:8px;font-size:.88em}
+#ng-timeline .age-current{color:#f1d291;font-weight:700}
+#ng-timeline .age-current .pt{outline:2px solid #e5be71;outline-offset:1px}
