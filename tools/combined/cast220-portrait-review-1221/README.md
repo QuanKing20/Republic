@@ -1,0 +1,4 @@
+# cast220 — independent repair review
+Seven reference-guided paintings at native 780×975 (five) and 1120×1400 (two); no enlargement. The original chronology is f,a,b,c,g,d,e. Contact sheet: original upper row, candidate lower row, age progression left to right. Glasses, profile, coat and palette are intentionally continuous.
+ 
+This is a non-runtime review package, not an artistic acceptance. Review age 45–54 vs 55–64 particularly closely: the revised g has gray temples but some facial texture reads less aged than c. Check facial identity and original character consistency as well; reject any pair that does not convincingly represent the same person. Do not overwrite the production originals or change assignments until independent approval. Verify original and candidate bytes with `node tools/combined/cast220-portrait-review-1221/verify.cjs desktop-preview`. On approval regenerate inventory and run complete browser/runtime and save qualification.
