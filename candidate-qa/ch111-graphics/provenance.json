@@ -1,0 +1,97 @@
+{
+  "work": "CH111 graphics polish",
+  "baseCommit": "b10b5f6b01b01d5504f5e06a122c41b367ca49c4",
+  "branch": "freebuff/ch111-graphics-polish-1221",
+  "scope": "Presentation/CSS only. Portrait assets, catalogs, saves and gameplay/JS are unchanged.",
+  "claimedPathsIn65": [
+    "desktop-preview/src/ch111-graphics.css",
+    "desktop-preview/index.html",
+    "desktop-preview/tools/runtime-profile/inventory.json",
+    "desktop-preview/tools/runtime-profile/launch.cjs",
+    "candidate-qa/ch111-graphics/"
+  ],
+  "claimComment": "https://github.com/QuanKing20/Republic/issues/65#issuecomment-7918496695",
+  "changedFiles": [
+    {
+      "path": "desktop-preview/index.html",
+      "before": "acc106c9beba5dc24b575ea34df67610b0e32ff1c36e9c1f1ed216345a5e195e",
+      "after": "3d64968264ca2c1dcdced96d5d1e3a8fc836b73f992f24f95eee39e2e009c43f",
+      "note": "Append ch111 stylesheet link after ch110; no markup/script change"
+    },
+    {
+      "path": "desktop-preview/src/ch111-graphics.css",
+      "before": null,
+      "after": "1268076db360e8b7819db584c1ea9d0331a6f27b9fe71a6c228c41866bb73b0f",
+      "note": "New final scoped presentation overlay (all CH111 CSS)"
+    },
+    {
+      "path": "desktop-preview/tools/runtime-profile/inventory.json",
+      "before": "513789793abcacc1bc0e8e9f1518d9a382b3101e9df49381c0eb021fd8555242",
+      "after": "0c80693007c8967065ec32f601a2a4edc6745ecb158ec5c87ec2982e18ec1c86",
+      "note": "Register ch111 CSS and update index.html hash"
+    },
+    {
+      "path": "desktop-preview/tools/runtime-profile/launch.cjs",
+      "before": "a872ecc8965b29b65bac1acf3654c2ced4853ca3ae433c350ec10c0712b842eb",
+      "after": "27ed8bb346930b2e372dbe3a0276af833a61f160234e9cf96acfc1e7415f0da0",
+      "note": "Pin updated inventory SHA only"
+    }
+  ],
+  "inventory": {
+    "beforeSha256": "513789793abcacc1bc0e8e9f1518d9a382b3101e9df49381c0eb021fd8555242",
+    "afterSha256": "0c80693007c8967065ec32f601a2a4edc6745ecb158ec5c87ec2982e18ec1c86",
+    "entriesBefore": 1648,
+    "entriesAfter": 1649,
+    "launchPinBefore": "513789793abcacc1bc0e8e9f1518d9a382b3101e9df49381c0eb021fd8555242",
+    "launchPinAfter": "0c80693007c8967065ec32f601a2a4edc6745ecb158ec5c87ec2982e18ec1c86"
+  },
+  "preserved": {
+    "portraitWebpFiles": 1456,
+    "portraitDirectoryFiles": 1458,
+    "portraitTreeFilesAtBase": 1458,
+    "assetDiffAtBase": "",
+    "jsDiffAtBase": "",
+    "priorCssLayersChanged": []
+  },
+  "tests": {
+    "captureGeometry": {
+      "beforeStates": 28,
+      "afterStates": 28,
+      "errorsBefore": [],
+      "errorsAfter": [],
+      "clipped": 0,
+      "tiny": 0,
+      "overflow": 0
+    },
+    "studio1221": {
+      "unmodified": {
+        "result": "failed at stale retained-catalog count assertion",
+        "expectedPortraits": 1435,
+        "expectedLibrary": 205,
+        "actualPortraitWebp": 1456,
+        "actualLibrary": 208,
+        "log": "tests/studio-1221-browser-unmodified.log"
+      },
+      "adaptedScratch": {
+        "result": "passed",
+        "changes": [
+          "assert portrait count 1435 -> 1456",
+          "assert library 205 -> 208"
+        ],
+        "receipt": "tests/studio-1221-browser-adapted.json",
+        "log": "tests/studio-1221-browser-adapted.log",
+        "summary": {
+          "rows": 1608,
+          "painted": 1608,
+          "decoded": 1608,
+          "duplicates": 0,
+          "save": 16,
+          "portraitCases": 16,
+          "tabCases": 60,
+          "tabOverflow": [],
+          "errors": []
+        }
+      }
+    }
+  }
+}

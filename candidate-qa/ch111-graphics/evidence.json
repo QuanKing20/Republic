@@ -1,0 +1,2173 @@
+{
+  "measurements": {
+    "work": "CH111 graphics polish",
+    "baseCommit": "b10b5f6b01b01d5504f5e06a122c41b367ca49c4",
+    "scope": "Presentation/CSS only: Field wrap fix, Press/Poll Watch, Nation, Economy and Energy polish",
+    "field": {
+      "before": {
+        "1280": {
+          "paneWidth": 523,
+          "tableWidth": 482,
+          "roleColumn": 96,
+          "cells": [
+            345,
+            41,
+            96
+          ],
+          "bodyWidth": 289,
+          "role": {
+            "text": "district aide \u00b7 3 years in office",
+            "lines": 1,
+            "lineWidths": [
+              160
+            ]
+          },
+          "weakPoint": {
+            "text": "Weak point unknown (town halls or a pollster reveal it)",
+            "lines": 2,
+            "lineWidths": [
+              281,
+              11
+            ]
+          }
+        },
+        "1440": {
+          "paneWidth": 377,
+          "tableWidth": 336,
+          "roleColumn": 96,
+          "cells": [
+            199,
+            41,
+            96
+          ],
+          "bodyWidth": 143,
+          "role": {
+            "text": "district aide \u00b7 3 years in office",
+            "lines": 2,
+            "lineWidths": [
+              127,
+              30
+            ]
+          },
+          "weakPoint": {
+            "text": "Weak point unknown (town halls or a pollster reveal it)",
+            "lines": 3,
+            "lineWidths": [
+              114,
+              128,
+              48
+            ]
+          }
+        },
+        "1920": {
+          "paneWidth": 516,
+          "tableWidth": 475,
+          "roleColumn": 96,
+          "cells": [
+            339,
+            41,
+            96
+          ],
+          "bodyWidth": 283,
+          "role": {
+            "text": "district aide \u00b7 3 years in office",
+            "lines": 1,
+            "lineWidths": [
+              160
+            ]
+          },
+          "weakPoint": {
+            "text": "Weak point unknown (town halls or a pollster reveal it)",
+            "lines": 2,
+            "lineWidths": [
+              281,
+              11
+            ]
+          }
+        }
+      },
+      "after": {
+        "1280": {
+          "paneWidth": 523,
+          "tableWidth": 482,
+          "roleColumn": 72,
+          "cells": [
+            368,
+            42,
+            72
+          ],
+          "bodyWidth": 296,
+          "role": {
+            "text": "district aide \u00b7 3 years in office",
+            "lines": 1,
+            "lineWidths": [
+              160
+            ]
+          },
+          "weakPoint": {
+            "text": "Weak point unknown (town halls or a pollster reveal it)",
+            "lines": 1,
+            "lineWidths": [
+              296
+            ]
+          }
+        },
+        "1440": {
+          "paneWidth": 377,
+          "tableWidth": 336,
+          "roleColumn": 72,
+          "cells": [
+            223,
+            41,
+            72
+          ],
+          "bodyWidth": 167,
+          "role": {
+            "text": "district aide \u00b7 3 years in office",
+            "lines": 1,
+            "lineWidths": [
+              160
+            ]
+          },
+          "weakPoint": {
+            "text": "Weak point unknown (town halls or a pollster reveal it)",
+            "lines": 2,
+            "lineWidths": [
+              148,
+              145
+            ]
+          }
+        },
+        "1920": {
+          "paneWidth": 516,
+          "tableWidth": 475,
+          "roleColumn": 72,
+          "cells": [
+            361,
+            42,
+            72
+          ],
+          "bodyWidth": 296,
+          "role": {
+            "text": "district aide \u00b7 3 years in office",
+            "lines": 1,
+            "lineWidths": [
+              160
+            ]
+          },
+          "weakPoint": {
+            "text": "Weak point unknown (town halls or a pollster reveal it)",
+            "lines": 1,
+            "lineWidths": [
+              296
+            ]
+          }
+        }
+      }
+    },
+    "health": {
+      "before": {
+        "measuredStates": 28,
+        "clipped": 0,
+        "under34pxButtons": 0,
+        "tinyText": 0,
+        "overflowElements": 0,
+        "rootOverflow": 0
+      },
+      "after": {
+        "measuredStates": 28,
+        "clipped": 0,
+        "under34pxButtons": 0,
+        "tinyText": 0,
+        "overflowElements": 0,
+        "rootOverflow": 0
+      }
+    },
+    "healthAfterPerState": [
+      {
+        "width": 1280,
+        "state": "nation",
+        "clipped": 0,
+        "under34pxButtons": 0,
+        "tinyText": 0,
+        "overflowElements": 0,
+        "rootOverflow": 0
+      },
+      {
+        "width": 1280,
+        "state": "economyNation",
+        "clipped": 0,
+        "under34pxButtons": 0,
+        "tinyText": 0,
+        "overflowElements": 0,
+        "rootOverflow": 0
+      },
+      {
+        "width": 1280,
+        "state": "energyGrid",
+        "clipped": 0,
+        "under34pxButtons": 0,
+        "tinyText": 0,
+        "overflowElements": 0,
+        "rootOverflow": 0
+      },
+      {
+        "width": 1280,
+        "state": "energyNation",
+        "clipped": 0,
+        "under34pxButtons": 0,
+        "tinyText": 0,
+        "overflowElements": 0,
+        "rootOverflow": 0
+      },
+      {
+        "width": 1280,
+        "state": "energyPolicy",
+        "clipped": 0,
+        "under34pxButtons": 0,
+        "tinyText": 0,
+        "overflowElements": 0,
+        "rootOverflow": 0
+      },
+      {
+        "width": 1280,
+        "state": "pressPrint",
+        "clipped": 0,
+        "under34pxButtons": 0,
+        "tinyText": 0,
+        "overflowElements": 0,
+        "rootOverflow": 0
+      },
+      {
+        "width": 1280,
+        "state": "pressBroadcast",
+        "clipped": 0,
+        "under34pxButtons": 0,
+        "tinyText": 0,
+        "overflowElements": 0,
+        "rootOverflow": 0
+      },
+      {
+        "width": 1280,
+        "state": "pollingPrint",
+        "clipped": 0,
+        "under34pxButtons": 0,
+        "tinyText": 0,
+        "overflowElements": 0,
+        "rootOverflow": 0
+      },
+      {
+        "width": 1440,
+        "state": "nation",
+        "clipped": 0,
+        "under34pxButtons": 0,
+        "tinyText": 0,
+        "overflowElements": 0,
+        "rootOverflow": 0
+      },
+      {
+        "width": 1440,
+        "state": "economyNation",
+        "clipped": 0,
+        "under34pxButtons": 0,
+        "tinyText": 0,
+        "overflowElements": 0,
+        "rootOverflow": 0
+      },
+      {
+        "width": 1440,
+        "state": "economyState",
+        "clipped": 0,
+        "under34pxButtons": 0,
+        "tinyText": 0,
+        "overflowElements": 0,
+        "rootOverflow": 0
+      },
+      {
+        "width": 1440,
+        "state": "economyFederal",
+        "clipped": 0,
+        "under34pxButtons": 0,
+        "tinyText": 0,
+        "overflowElements": 0,
+        "rootOverflow": 0
+      },
+      {
+        "width": 1440,
+        "state": "energyGrid",
+        "clipped": 0,
+        "under34pxButtons": 0,
+        "tinyText": 0,
+        "overflowElements": 0,
+        "rootOverflow": 0
+      },
+      {
+        "width": 1440,
+        "state": "energyNation",
+        "clipped": 0,
+        "under34pxButtons": 0,
+        "tinyText": 0,
+        "overflowElements": 0,
+        "rootOverflow": 0
+      },
+      {
+        "width": 1440,
+        "state": "energyPolicy",
+        "clipped": 0,
+        "under34pxButtons": 0,
+        "tinyText": 0,
+        "overflowElements": 0,
+        "rootOverflow": 0
+      },
+      {
+        "width": 1440,
+        "state": "pressPrint",
+        "clipped": 0,
+        "under34pxButtons": 0,
+        "tinyText": 0,
+        "overflowElements": 0,
+        "rootOverflow": 0
+      },
+      {
+        "width": 1440,
+        "state": "pressBroadcast",
+        "clipped": 0,
+        "under34pxButtons": 0,
+        "tinyText": 0,
+        "overflowElements": 0,
+        "rootOverflow": 0
+      },
+      {
+        "width": 1440,
+        "state": "pollingPrint",
+        "clipped": 0,
+        "under34pxButtons": 0,
+        "tinyText": 0,
+        "overflowElements": 0,
+        "rootOverflow": 0
+      },
+      {
+        "width": 1440,
+        "state": "pollingRecords",
+        "clipped": 0,
+        "under34pxButtons": 0,
+        "tinyText": 0,
+        "overflowElements": 0,
+        "rootOverflow": 0
+      },
+      {
+        "width": 1440,
+        "state": "pollingDetail",
+        "clipped": 0,
+        "under34pxButtons": 0,
+        "tinyText": 0,
+        "overflowElements": 0,
+        "rootOverflow": 0
+      },
+      {
+        "width": 1920,
+        "state": "nation",
+        "clipped": 0,
+        "under34pxButtons": 0,
+        "tinyText": 0,
+        "overflowElements": 0,
+        "rootOverflow": 0
+      },
+      {
+        "width": 1920,
+        "state": "economyNation",
+        "clipped": 0,
+        "under34pxButtons": 0,
+        "tinyText": 0,
+        "overflowElements": 0,
+        "rootOverflow": 0
+      },
+      {
+        "width": 1920,
+        "state": "energyGrid",
+        "clipped": 0,
+        "under34pxButtons": 0,
+        "tinyText": 0,
+        "overflowElements": 0,
+        "rootOverflow": 0
+      },
+      {
+        "width": 1920,
+        "state": "energyNation",
+        "clipped": 0,
+        "under34pxButtons": 0,
+        "tinyText": 0,
+        "overflowElements": 0,
+        "rootOverflow": 0
+      },
+      {
+        "width": 1920,
+        "state": "energyPolicy",
+        "clipped": 0,
+        "under34pxButtons": 0,
+        "tinyText": 0,
+        "overflowElements": 0,
+        "rootOverflow": 0
+      },
+      {
+        "width": 1920,
+        "state": "pressPrint",
+        "clipped": 0,
+        "under34pxButtons": 0,
+        "tinyText": 0,
+        "overflowElements": 0,
+        "rootOverflow": 0
+      },
+      {
+        "width": 1920,
+        "state": "pressBroadcast",
+        "clipped": 0,
+        "under34pxButtons": 0,
+        "tinyText": 0,
+        "overflowElements": 0,
+        "rootOverflow": 0
+      },
+      {
+        "width": 1920,
+        "state": "pollingPrint",
+        "clipped": 0,
+        "under34pxButtons": 0,
+        "tinyText": 0,
+        "overflowElements": 0,
+        "rootOverflow": 0
+      }
+    ],
+    "energyPolicyGrid": {
+      "1280": {
+        "gridTemplateColumns": "495px 495px",
+        "columns": 2,
+        "cardsPerRow": 2
+      },
+      "1440": {
+        "gridTemplateColumns": "567px 567px",
+        "columns": 2,
+        "cardsPerRow": 2
+      },
+      "1920": {
+        "gridTemplateColumns": "385.5px 385.5px 385.5px 385.5px",
+        "columns": 4,
+        "cardsPerRow": 4
+      }
+    },
+    "pollingDetailSummaryCards": {
+      "1440": {
+        "cardWidthBefore": 278,
+        "cardWidthAfter": 374,
+        "headingTextTransformBefore": "uppercase",
+        "headingTextTransformAfter": "none"
+      }
+    },
+    "styleChanges1440": [
+      {
+        "element": "Press Print shell",
+        "screen": "pressPrint",
+        "width": 1440,
+        "key": "mp",
+        "changed": {
+          "borderRadius": {
+            "before": "0px",
+            "after": "6px"
+          },
+          "paddingTop": {
+            "before": "0px",
+            "after": "4px"
+          }
+        }
+      },
+      {
+        "element": "Press Print nav control group",
+        "screen": "pressPrint",
+        "width": 1440,
+        "key": "navGroup",
+        "changed": {
+          "backgroundColor": {
+            "before": "rgba(0, 0, 0, 0)",
+            "after": "rgba(0, 0, 0, 0.24)"
+          },
+          "borderTopWidth": {
+            "before": "0px",
+            "after": "1px"
+          },
+          "borderRightWidth": {
+            "before": "0px",
+            "after": "1px"
+          },
+          "borderBottomWidth": {
+            "before": "0px",
+            "after": "1px"
+          },
+          "borderLeftWidth": {
+            "before": "0px",
+            "after": "1px"
+          },
+          "borderColor": {
+            "before": "rgb(241, 235, 224)",
+            "after": "rgb(65, 80, 87)"
+          },
+          "borderRadius": {
+            "before": "0px",
+            "after": "5px"
+          },
+          "paddingTop": {
+            "before": "0px",
+            "after": "3px"
+          },
+          "paddingRight": {
+            "before": "0px",
+            "after": "3px"
+          },
+          "paddingBottom": {
+            "before": "0px",
+            "after": "3px"
+          },
+          "paddingLeft": {
+            "before": "0px",
+            "after": "3px"
+          },
+          "gap": {
+            "before": "6px",
+            "after": "3px"
+          }
+        }
+      },
+      {
+        "element": "Press Print active tab",
+        "screen": "pressPrint",
+        "width": 1440,
+        "key": "navBtnActive",
+        "changed": {
+          "fontSize": {
+            "before": "14.08px",
+            "after": "12.5px"
+          },
+          "lineHeight": {
+            "before": "18.304px",
+            "after": "16px"
+          },
+          "fontWeight": {
+            "before": "600",
+            "after": "700"
+          },
+          "color": {
+            "before": "rgb(235, 193, 128)",
+            "after": "rgb(17, 28, 33)"
+          },
+          "backgroundColor": {
+            "before": "rgb(25, 39, 44)",
+            "after": "rgb(235, 193, 128)"
+          },
+          "borderColor": {
+            "before": "rgb(235, 193, 128)",
+            "after": "rgb(17, 28, 33)"
+          },
+          "borderRadius": {
+            "before": "0px",
+            "after": "3px"
+          },
+          "paddingTop": {
+            "before": "9px",
+            "after": "7px"
+          },
+          "paddingBottom": {
+            "before": "9px",
+            "after": "7px"
+          }
+        }
+      },
+      {
+        "element": "Press Print search desk",
+        "screen": "pressPrint",
+        "width": 1440,
+        "key": "searchWrap",
+        "changed": {
+          "backgroundColor": {
+            "before": "rgba(0, 0, 0, 0)",
+            "after": "rgba(0, 0, 0, 0.18)"
+          },
+          "borderTopWidth": {
+            "before": "0px",
+            "after": "1px"
+          },
+          "borderRightWidth": {
+            "before": "0px",
+            "after": "1px"
+          },
+          "borderLeftWidth": {
+            "before": "0px",
+            "after": "1px"
+          },
+          "borderColor": {
+            "before": "rgb(241, 235, 224) rgb(241, 235, 224) rgb(65, 80, 87)",
+            "after": "rgb(65, 80, 87)"
+          },
+          "borderRadius": {
+            "before": "0px",
+            "after": "5px"
+          },
+          "paddingTop": {
+            "before": "14px",
+            "after": "13px"
+          },
+          "paddingRight": {
+            "before": "0px",
+            "after": "14px"
+          },
+          "paddingBottom": {
+            "before": "9px",
+            "after": "11px"
+          },
+          "paddingLeft": {
+            "before": "0px",
+            "after": "14px"
+          },
+          "marginTop": {
+            "before": "0px",
+            "after": "13px"
+          }
+        }
+      },
+      {
+        "element": "Press Print search input",
+        "screen": "pressPrint",
+        "width": 1440,
+        "key": "searchInput",
+        "changed": {
+          "fontSize": {
+            "before": "14px",
+            "after": "13px"
+          },
+          "lineHeight": {
+            "before": "20.3px",
+            "after": "18.2px"
+          },
+          "fontWeight": {
+            "before": "600",
+            "after": "400"
+          },
+          "backgroundColor": {
+            "before": "rgb(25, 39, 44)",
+            "after": "rgba(0, 0, 0, 0.24)"
+          },
+          "borderColor": {
+            "before": "rgb(129, 139, 151)",
+            "after": "rgb(65, 80, 87)"
+          },
+          "paddingTop": {
+            "before": "7px",
+            "after": "8px"
+          },
+          "paddingRight": {
+            "before": "9px",
+            "after": "10px"
+          },
+          "paddingBottom": {
+            "before": "7px",
+            "after": "8px"
+          },
+          "paddingLeft": {
+            "before": "9px",
+            "after": "10px"
+          },
+          "minHeight": {
+            "before": "36px",
+            "after": "38px"
+          }
+        }
+      },
+      {
+        "element": "Press Print editor's note",
+        "screen": "pressPrint",
+        "width": 1440,
+        "key": "opinion",
+        "changed": {
+          "backgroundColor": {
+            "before": "rgba(0, 0, 0, 0)",
+            "after": "rgba(0, 0, 0, 0.16)"
+          },
+          "borderRightWidth": {
+            "before": "0px",
+            "after": "1px"
+          },
+          "borderBottomWidth": {
+            "before": "0px",
+            "after": "1px"
+          },
+          "borderLeftWidth": {
+            "before": "0px",
+            "after": "3px"
+          },
+          "borderColor": {
+            "before": "rgb(65, 80, 87) rgb(241, 235, 224) rgb(241, 235, 224)",
+            "after": "rgb(65, 80, 87) rgb(65, 80, 87) rgb(65, 80, 87) rgb(133, 201, 192)"
+          },
+          "borderRadius": {
+            "before": "0px",
+            "after": "4px"
+          },
+          "paddingTop": {
+            "before": "15.4043px",
+            "after": "14px"
+          },
+          "paddingRight": {
+            "before": "0px",
+            "after": "16px"
+          },
+          "paddingBottom": {
+            "before": "0px",
+            "after": "15px"
+          },
+          "paddingLeft": {
+            "before": "0px",
+            "after": "16px"
+          },
+          "marginTop": {
+            "before": "18.257px",
+            "after": "18px"
+          }
+        }
+      },
+      {
+        "element": "Press Print story list row",
+        "screen": "pressPrint",
+        "width": 1440,
+        "key": "indexBtn",
+        "changed": {
+          "backgroundColor": {
+            "before": "rgb(25, 39, 44)",
+            "after": "rgba(255, 255, 255, 0.05)"
+          },
+          "borderLeftWidth": {
+            "before": "0px",
+            "after": "3px"
+          },
+          "borderColor": {
+            "before": "rgb(241, 235, 224) rgb(241, 235, 224) rgb(65, 80, 87)",
+            "after": "rgb(241, 235, 224) rgb(241, 235, 224) rgb(65, 80, 87) rgb(235, 193, 128)"
+          },
+          "paddingTop": {
+            "before": "14px",
+            "after": "13px"
+          },
+          "paddingRight": {
+            "before": "12px",
+            "after": "11px"
+          },
+          "paddingBottom": {
+            "before": "14px",
+            "after": "13px"
+          },
+          "paddingLeft": {
+            "before": "12px",
+            "after": "13px"
+          },
+          "gridTemplateColumns": {
+            "before": "330.484px",
+            "after": "327.484px"
+          },
+          "minHeight": {
+            "before": "36px",
+            "after": "46px"
+          }
+        }
+      },
+      {
+        "element": "Press Broadcast desk",
+        "screen": "pressBroadcast",
+        "width": 1440,
+        "key": "desk",
+        "changed": {
+          "borderRightWidth": {
+            "before": "0px",
+            "after": "1px"
+          },
+          "borderBottomWidth": {
+            "before": "0px",
+            "after": "1px"
+          },
+          "borderLeftWidth": {
+            "before": "0px",
+            "after": "1px"
+          },
+          "borderColor": {
+            "before": "rgb(255, 168, 104) rgb(237, 244, 255) rgb(237, 244, 255)",
+            "after": "rgb(255, 168, 104) rgb(51, 72, 96) rgb(51, 72, 96)"
+          },
+          "borderRadius": {
+            "before": "0px",
+            "after": "4px"
+          },
+          "paddingTop": {
+            "before": "17.1159px",
+            "after": "17px"
+          },
+          "paddingRight": {
+            "before": "17.1159px",
+            "after": "18px"
+          },
+          "paddingBottom": {
+            "before": "17.1159px",
+            "after": "18px"
+          },
+          "paddingLeft": {
+            "before": "17.1159px",
+            "after": "18px"
+          }
+        }
+      },
+      {
+        "element": "Press Broadcast side panel",
+        "screen": "pressBroadcast",
+        "width": 1440,
+        "key": "side",
+        "changed": {
+          "backgroundColor": {
+            "before": "rgba(0, 0, 0, 0)",
+            "after": "rgba(0, 0, 0, 0.18)"
+          },
+          "borderTopWidth": {
+            "before": "0px",
+            "after": "1px"
+          },
+          "borderRightWidth": {
+            "before": "0px",
+            "after": "1px"
+          },
+          "borderBottomWidth": {
+            "before": "0px",
+            "after": "1px"
+          },
+          "borderLeftWidth": {
+            "before": "0px",
+            "after": "1px"
+          },
+          "borderColor": {
+            "before": "rgb(237, 244, 255)",
+            "after": "rgb(51, 72, 96)"
+          },
+          "borderRadius": {
+            "before": "0px",
+            "after": "4px"
+          },
+          "paddingTop": {
+            "before": "0px",
+            "after": "15px"
+          },
+          "paddingRight": {
+            "before": "6.84637px",
+            "after": "16px"
+          },
+          "paddingBottom": {
+            "before": "0px",
+            "after": "17px"
+          },
+          "paddingLeft": {
+            "before": "6.84637px",
+            "after": "16px"
+          }
+        }
+      },
+      {
+        "element": "Poll Watch ballot panel",
+        "screen": "pollingPrint",
+        "width": 1440,
+        "key": "ballot",
+        "changed": {
+          "backgroundColor": {
+            "before": "rgba(0, 0, 0, 0)",
+            "after": "rgba(0, 0, 0, 0.16)"
+          },
+          "borderTopWidth": {
+            "before": "0px",
+            "after": "2px"
+          },
+          "borderRightWidth": {
+            "before": "0px",
+            "after": "1px"
+          },
+          "borderBottomWidth": {
+            "before": "0px",
+            "after": "1px"
+          },
+          "borderLeftWidth": {
+            "before": "0px",
+            "after": "1px"
+          },
+          "borderColor": {
+            "before": "rgb(241, 235, 224)",
+            "after": "rgb(235, 193, 128) rgb(65, 80, 87) rgb(65, 80, 87)"
+          },
+          "borderRadius": {
+            "before": "0px",
+            "after": "4px"
+          },
+          "paddingTop": {
+            "before": "0px",
+            "after": "16px"
+          },
+          "paddingRight": {
+            "before": "0px",
+            "after": "18px"
+          },
+          "paddingBottom": {
+            "before": "0px",
+            "after": "17px"
+          },
+          "paddingLeft": {
+            "before": "0px",
+            "after": "18px"
+          }
+        }
+      },
+      {
+        "element": "Poll Watch fact card",
+        "screen": "pollingPrint",
+        "width": 1440,
+        "key": "fact",
+        "changed": {
+          "backgroundColor": {
+            "before": "rgba(0, 0, 0, 0)",
+            "after": "rgba(0, 0, 0, 0.16)"
+          },
+          "borderTopWidth": {
+            "before": "0px",
+            "after": "2px"
+          },
+          "borderRightWidth": {
+            "before": "0px",
+            "after": "1px"
+          },
+          "borderBottomWidth": {
+            "before": "0px",
+            "after": "1px"
+          },
+          "borderLeftWidth": {
+            "before": "2px",
+            "after": "1px"
+          },
+          "borderColor": {
+            "before": "rgb(241, 235, 224) rgb(241, 235, 224) rgb(241, 235, 224) rgb(65, 80, 87)",
+            "after": "rgb(235, 193, 128) rgb(65, 80, 87) rgb(65, 80, 87)"
+          },
+          "borderRadius": {
+            "before": "0px",
+            "after": "4px"
+          },
+          "paddingTop": {
+            "before": "0px",
+            "after": "12px"
+          },
+          "paddingRight": {
+            "before": "0px",
+            "after": "14px"
+          },
+          "paddingBottom": {
+            "before": "0px",
+            "after": "13px"
+          },
+          "paddingLeft": {
+            "before": "13.6927px",
+            "after": "14px"
+          }
+        }
+      },
+      {
+        "element": "Poll Watch fact label",
+        "screen": "pollingPrint",
+        "width": 1440,
+        "key": "factLabel",
+        "changed": {
+          "fontFamily": {
+            "before": "\"Segoe UI\", Arial, sans-serif",
+            "after": "\"Republic Sans\", \"Segoe UI\", Arial, sans-serif"
+          }
+        }
+      },
+      {
+        "element": "Poll Watch detail panel",
+        "screen": "pollingDetail",
+        "width": 1440,
+        "key": "nativeC",
+        "changed": {
+          "backgroundColor": {
+            "before": "rgb(36, 39, 45)",
+            "after": "rgba(0, 0, 0, 0.15)"
+          },
+          "borderColor": {
+            "before": "rgb(81, 89, 99)",
+            "after": "rgb(65, 80, 87)"
+          },
+          "borderRadius": {
+            "before": "8px",
+            "after": "4px"
+          },
+          "paddingTop": {
+            "before": "15px",
+            "after": "17px"
+          },
+          "paddingRight": {
+            "before": "17px",
+            "after": "18px"
+          },
+          "paddingBottom": {
+            "before": "15px",
+            "after": "17px"
+          },
+          "paddingLeft": {
+            "before": "17px",
+            "after": "18px"
+          },
+          "marginBottom": {
+            "before": "16px",
+            "after": "14px"
+          }
+        }
+      },
+      {
+        "element": "Poll Watch detail heading",
+        "screen": "pollingDetail",
+        "width": 1440,
+        "key": "nativeH3",
+        "changed": {
+          "fontSize": {
+            "before": "12px",
+            "after": "19px"
+          },
+          "lineHeight": {
+            "before": "16.2px",
+            "after": "24.7px"
+          },
+          "fontFamily": {
+            "before": "\"Segoe UI\", Arial, sans-serif",
+            "after": "\"Republic Serif\", Georgia, serif"
+          },
+          "fontWeight": {
+            "before": "750",
+            "after": "600"
+          },
+          "letterSpacing": {
+            "before": "0.18px",
+            "after": "0.285px"
+          },
+          "textTransform": {
+            "before": "uppercase",
+            "after": "none"
+          },
+          "color": {
+            "before": "rgb(201, 205, 212)",
+            "after": "rgb(241, 235, 224)"
+          },
+          "borderColor": {
+            "before": "rgb(201, 205, 212) rgb(201, 205, 212) rgb(75, 81, 90)",
+            "after": "rgb(241, 235, 224) rgb(241, 235, 224) rgb(65, 80, 87)"
+          },
+          "marginBottom": {
+            "before": "12px",
+            "after": "10px"
+          }
+        }
+      },
+      {
+        "element": "Poll Watch detail summary card",
+        "screen": "pollingDetail",
+        "width": 1440,
+        "key": "pwc",
+        "changed": {
+          "backgroundColor": {
+            "before": "rgb(27, 33, 40)",
+            "after": "rgba(0, 0, 0, 0.2)"
+          },
+          "borderColor": {
+            "before": "rgb(36, 50, 72)",
+            "after": "rgb(65, 80, 87)"
+          },
+          "borderRadius": {
+            "before": "12px",
+            "after": "4px"
+          },
+          "paddingRight": {
+            "before": "14px",
+            "after": "13px"
+          },
+          "paddingLeft": {
+            "before": "14px",
+            "after": "13px"
+          }
+        }
+      },
+      {
+        "element": "Poll Watch detail summary label",
+        "screen": "pollingDetail",
+        "width": 1440,
+        "key": "pwcSmall",
+        "changed": {
+          "fontSize": {
+            "before": "13.12px",
+            "after": "12px"
+          },
+          "lineHeight": {
+            "before": "19.024px",
+            "after": "15.36px"
+          },
+          "fontFamily": {
+            "before": "\"Segoe UI\", Arial, sans-serif",
+            "after": "\"Republic Sans\", \"Segoe UI\", Arial, sans-serif"
+          },
+          "fontWeight": {
+            "before": "400",
+            "after": "700"
+          },
+          "letterSpacing": {
+            "before": "1.312px",
+            "after": "normal"
+          },
+          "color": {
+            "before": "rgb(184, 195, 194)",
+            "after": "rgb(235, 193, 128)"
+          },
+          "borderColor": {
+            "before": "rgb(184, 195, 194)",
+            "after": "rgb(235, 193, 128)"
+          }
+        }
+      },
+      {
+        "element": "Nation card",
+        "screen": "nation",
+        "width": 1440,
+        "key": "card",
+        "changed": {
+          "borderTopWidth": {
+            "before": "1px",
+            "after": "3px"
+          },
+          "borderColor": {
+            "before": "rgb(106, 101, 91) rgb(71, 74, 76) rgb(71, 74, 76)",
+            "after": "rgb(201, 171, 114) rgb(71, 74, 76) rgb(71, 74, 76)"
+          },
+          "paddingRight": {
+            "before": "18px",
+            "after": "19px"
+          },
+          "paddingLeft": {
+            "before": "18px",
+            "after": "19px"
+          },
+          "minHeight": {
+            "before": "0px",
+            "after": "auto"
+          }
+        }
+      },
+      {
+        "element": "Nation atlas heading",
+        "screen": "nation",
+        "width": 1440,
+        "key": "atlasH3",
+        "changed": {
+          "textTransform": {
+            "before": "uppercase",
+            "after": "none"
+          }
+        }
+      },
+      {
+        "element": "Nation table header cell",
+        "screen": "nation",
+        "width": 1440,
+        "key": "tableTh",
+        "changed": {
+          "paddingTop": {
+            "before": "10px",
+            "after": "8px"
+          },
+          "paddingRight": {
+            "before": "5px",
+            "after": "7px"
+          },
+          "paddingBottom": {
+            "before": "10px",
+            "after": "9px"
+          },
+          "paddingLeft": {
+            "before": "5px",
+            "after": "7px"
+          }
+        }
+      },
+      {
+        "element": "Nation metric button (active)",
+        "screen": "nation",
+        "width": 1440,
+        "key": "metricButtonActive",
+        "changed": {
+          "color": {
+            "before": "rgb(255, 244, 217)",
+            "after": "rgb(226, 234, 238)"
+          },
+          "borderColor": {
+            "before": "rgb(106, 105, 96)",
+            "after": "rgb(209, 180, 122)"
+          },
+          "borderRadius": {
+            "before": "3px",
+            "after": "4px"
+          },
+          "paddingRight": {
+            "before": "11px",
+            "after": "12px"
+          },
+          "paddingBottom": {
+            "before": "11px",
+            "after": "10px"
+          },
+          "paddingLeft": {
+            "before": "11px",
+            "after": "12px"
+          },
+          "gap": {
+            "before": "4px",
+            "after": "3px"
+          },
+          "minHeight": {
+            "before": "96px",
+            "after": "92px"
+          }
+        }
+      },
+      {
+        "element": "Nation metric button label",
+        "screen": "nation",
+        "width": 1440,
+        "key": "metricSmall",
+        "changed": {
+          "fontSize": {
+            "before": "12px",
+            "after": "11px"
+          },
+          "lineHeight": {
+            "before": "18px",
+            "after": "14.85px"
+          },
+          "fontWeight": {
+            "before": "600",
+            "after": "700"
+          },
+          "letterSpacing": {
+            "before": "0.14px",
+            "after": "normal"
+          },
+          "textTransform": {
+            "before": "none",
+            "after": "uppercase"
+          },
+          "color": {
+            "before": "rgb(228, 240, 225)",
+            "after": "rgb(185, 199, 207)"
+          },
+          "borderColor": {
+            "before": "rgb(228, 240, 225)",
+            "after": "rgb(185, 199, 207)"
+          }
+        }
+      },
+      {
+        "element": "Nation notes panel",
+        "screen": "nation",
+        "width": 1440,
+        "key": "notes",
+        "changed": {
+          "backgroundColor": {
+            "before": "rgb(20, 34, 42)",
+            "after": "rgba(0, 0, 0, 0)"
+          },
+          "borderTopWidth": {
+            "before": "0px",
+            "after": "1px"
+          },
+          "borderRightWidth": {
+            "before": "0px",
+            "after": "1px"
+          },
+          "borderBottomWidth": {
+            "before": "0px",
+            "after": "1px"
+          },
+          "borderLeftWidth": {
+            "before": "2px",
+            "after": "3px"
+          },
+          "borderColor": {
+            "before": "rgb(255, 244, 217) rgb(255, 244, 217) rgb(255, 244, 217) rgb(147, 124, 82)",
+            "after": "rgb(59, 79, 89) rgb(59, 79, 89) rgb(59, 79, 89) rgb(201, 171, 114)"
+          },
+          "borderRadius": {
+            "before": "0px",
+            "after": "4px"
+          },
+          "paddingTop": {
+            "before": "12px",
+            "after": "13px"
+          },
+          "paddingRight": {
+            "before": "12px",
+            "after": "14px"
+          },
+          "paddingBottom": {
+            "before": "12px",
+            "after": "13px"
+          },
+          "paddingLeft": {
+            "before": "12px",
+            "after": "14px"
+          },
+          "marginTop": {
+            "before": "14px",
+            "after": "13px"
+          }
+        }
+      },
+      {
+        "element": "Economy card",
+        "screen": "economyFederal",
+        "width": 1440,
+        "key": "c",
+        "changed": {
+          "borderTopWidth": {
+            "before": "1px",
+            "after": "2px"
+          },
+          "borderColor": {
+            "before": "rgb(106, 101, 91) rgb(71, 74, 76) rgb(71, 74, 76)",
+            "after": "rgb(140, 199, 173) rgb(58, 85, 89) rgb(58, 85, 89)"
+          },
+          "paddingRight": {
+            "before": "18px",
+            "after": "19px"
+          },
+          "paddingLeft": {
+            "before": "18px",
+            "after": "19px"
+          }
+        }
+      },
+      {
+        "element": "Economy card heading",
+        "screen": "economyFederal",
+        "width": 1440,
+        "key": "cH3",
+        "changed": {
+          "fontSize": {
+            "before": "22px",
+            "after": "20px"
+          },
+          "lineHeight": {
+            "before": "27.5px",
+            "after": "26px"
+          },
+          "letterSpacing": {
+            "before": "0.33px",
+            "after": "0.1px"
+          },
+          "textTransform": {
+            "before": "uppercase",
+            "after": "none"
+          },
+          "color": {
+            "before": "rgb(244, 205, 133)",
+            "after": "rgb(241, 229, 205)"
+          },
+          "borderColor": {
+            "before": "rgb(244, 205, 133) rgb(244, 205, 133) rgb(57, 59, 61)",
+            "after": "rgb(241, 229, 205) rgb(241, 229, 205) rgb(57, 59, 61)"
+          },
+          "marginBottom": {
+            "before": "12px",
+            "after": "11px"
+          }
+        }
+      },
+      {
+        "element": "Economy KPI cell",
+        "screen": "economyFederal",
+        "width": 1440,
+        "key": "kpi",
+        "changed": {
+          "borderRightWidth": {
+            "before": "1px",
+            "after": "0px"
+          },
+          "borderColor": {
+            "before": "rgb(255, 244, 217) rgb(44, 58, 77) rgb(255, 244, 217) rgb(255, 244, 217)",
+            "after": "rgb(255, 244, 217)"
+          },
+          "paddingTop": {
+            "before": "8px",
+            "after": "11px"
+          },
+          "paddingRight": {
+            "before": "10px",
+            "after": "13px"
+          },
+          "paddingBottom": {
+            "before": "8px",
+            "after": "11px"
+          },
+          "paddingLeft": {
+            "before": "10px",
+            "after": "13px"
+          },
+          "gap": {
+            "before": "2px 8px",
+            "after": "3px"
+          },
+          "minHeight": {
+            "before": "0px",
+            "after": "92px"
+          }
+        }
+      },
+      {
+        "element": "Economy fiscal sub-card heading",
+        "screen": "economyFederal",
+        "width": 1440,
+        "key": "fiscalBalanceH3",
+        "changed": {
+          "fontSize": {
+            "before": "22px",
+            "after": "20px"
+          },
+          "lineHeight": {
+            "before": "27.5px",
+            "after": "26px"
+          },
+          "letterSpacing": {
+            "before": "0.33px",
+            "after": "0.1px"
+          },
+          "textTransform": {
+            "before": "uppercase",
+            "after": "none"
+          },
+          "color": {
+            "before": "rgb(244, 205, 133)",
+            "after": "rgb(241, 229, 205)"
+          },
+          "borderColor": {
+            "before": "rgb(244, 205, 133) rgb(244, 205, 133) rgb(57, 59, 61)",
+            "after": "rgb(241, 229, 205) rgb(241, 229, 205) rgb(57, 59, 61)"
+          },
+          "marginBottom": {
+            "before": "12px",
+            "after": "11px"
+          }
+        }
+      },
+      {
+        "element": "Economy fiscal row",
+        "screen": "economyFederal",
+        "width": 1440,
+        "key": "fiscalRow",
+        "changed": {
+          "lineHeight": {
+            "before": "18.2px",
+            "after": "18.85px"
+          },
+          "color": {
+            "before": "rgb(220, 229, 235)",
+            "after": "rgb(215, 226, 221)"
+          },
+          "borderColor": {
+            "before": "rgb(220, 229, 235) rgb(220, 229, 235) rgb(53, 69, 84)",
+            "after": "rgb(215, 226, 221) rgb(215, 226, 221) rgb(49, 69, 75)"
+          },
+          "paddingTop": {
+            "before": "9px",
+            "after": "10px"
+          },
+          "paddingBottom": {
+            "before": "9px",
+            "after": "10px"
+          },
+          "gridTemplateColumns": {
+            "before": "509.297px 75.8594px",
+            "after": "507.297px 75.8594px"
+          }
+        }
+      },
+      {
+        "element": "Energy policy desk",
+        "screen": "energyPolicy",
+        "width": 1440,
+        "key": "desk",
+        "changed": {
+          "color": {
+            "before": "rgb(255, 244, 217)",
+            "after": "rgb(237, 241, 232)"
+          },
+          "borderColor": {
+            "before": "rgb(106, 101, 91) rgb(71, 74, 76) rgb(71, 74, 76)",
+            "after": "rgb(82, 96, 91)"
+          },
+          "paddingTop": {
+            "before": "18px",
+            "after": "20px"
+          },
+          "paddingRight": {
+            "before": "18px",
+            "after": "20px"
+          },
+          "paddingBottom": {
+            "before": "18px",
+            "after": "22px"
+          },
+          "paddingLeft": {
+            "before": "18px",
+            "after": "20px"
+          }
+        }
+      },
+      {
+        "element": "Energy policy card",
+        "screen": "energyPolicy",
+        "width": 1440,
+        "key": "card",
+        "changed": {
+          "color": {
+            "before": "rgb(255, 244, 217)",
+            "after": "rgb(237, 241, 232)"
+          },
+          "borderColor": {
+            "before": "rgb(223, 189, 121) rgb(84, 96, 90) rgb(84, 96, 90)",
+            "after": "rgb(223, 189, 121) rgb(82, 96, 91) rgb(82, 96, 91)"
+          },
+          "paddingTop": {
+            "before": "20px",
+            "after": "18px"
+          },
+          "paddingRight": {
+            "before": "20px",
+            "after": "18px"
+          },
+          "paddingBottom": {
+            "before": "20px",
+            "after": "17px"
+          },
+          "paddingLeft": {
+            "before": "20px",
+            "after": "18px"
+          },
+          "gap": {
+            "before": "9px",
+            "after": "10px"
+          }
+        }
+      },
+      {
+        "element": "Energy policy card label",
+        "screen": "energyPolicy",
+        "width": 1440,
+        "key": "cardSmall",
+        "changed": {
+          "fontSize": {
+            "before": "12px",
+            "after": "11px"
+          },
+          "lineHeight": {
+            "before": "18px",
+            "after": "14.85px"
+          },
+          "letterSpacing": {
+            "before": "0.07px",
+            "after": "normal"
+          },
+          "textTransform": {
+            "before": "none",
+            "after": "uppercase"
+          },
+          "color": {
+            "before": "rgb(177, 202, 206)",
+            "after": "rgb(197, 214, 208)"
+          },
+          "backgroundColor": {
+            "before": "rgba(0, 0, 0, 0)",
+            "after": "rgb(20, 32, 38)"
+          },
+          "borderTopWidth": {
+            "before": "0px",
+            "after": "1px"
+          },
+          "borderRightWidth": {
+            "before": "0px",
+            "after": "1px"
+          },
+          "borderBottomWidth": {
+            "before": "0px",
+            "after": "1px"
+          },
+          "borderLeftWidth": {
+            "before": "0px",
+            "after": "1px"
+          },
+          "borderColor": {
+            "before": "rgb(177, 202, 206)",
+            "after": "rgb(94, 115, 112)"
+          },
+          "borderRadius": {
+            "before": "0px",
+            "after": "2px"
+          },
+          "paddingTop": {
+            "before": "0px",
+            "after": "2px"
+          },
+          "paddingRight": {
+            "before": "0px",
+            "after": "7px"
+          },
+          "paddingBottom": {
+            "before": "0px",
+            "after": "2px"
+          },
+          "paddingLeft": {
+            "before": "0px",
+            "after": "7px"
+          }
+        }
+      },
+      {
+        "element": "Energy policy card statement",
+        "screen": "energyPolicy",
+        "width": 1440,
+        "key": "cardText",
+        "changed": {
+          "fontSize": {
+            "before": "15px",
+            "after": "14.5px"
+          },
+          "lineHeight": {
+            "before": "23.25px",
+            "after": "22.62px"
+          },
+          "color": {
+            "before": "rgb(227, 231, 223)",
+            "after": "rgb(232, 230, 220)"
+          },
+          "backgroundColor": {
+            "before": "rgba(13, 25, 31, 0.6)",
+            "after": "rgba(13, 25, 31, 0.8)"
+          },
+          "borderLeftWidth": {
+            "before": "2px",
+            "after": "3px"
+          },
+          "borderColor": {
+            "before": "rgb(227, 231, 223) rgb(227, 231, 223) rgb(227, 231, 223) rgb(188, 161, 108)",
+            "after": "rgb(232, 230, 220) rgb(232, 230, 220) rgb(232, 230, 220) rgb(201, 171, 114)"
+          },
+          "borderRadius": {
+            "before": "0px",
+            "after": "0px 3px 3px 0px"
+          },
+          "paddingTop": {
+            "before": "12px",
+            "after": "11px"
+          },
+          "paddingRight": {
+            "before": "14px",
+            "after": "13px"
+          },
+          "paddingBottom": {
+            "before": "12px",
+            "after": "11px"
+          },
+          "paddingLeft": {
+            "before": "14px",
+            "after": "13px"
+          }
+        }
+      },
+      {
+        "element": "Energy policy button",
+        "screen": "energyPolicy",
+        "width": 1440,
+        "key": "cardButton",
+        "changed": {
+          "fontSize": {
+            "before": "14px",
+            "after": "13px"
+          },
+          "lineHeight": {
+            "before": "19.6px",
+            "after": "16.9px"
+          },
+          "letterSpacing": {
+            "before": "0.14px",
+            "after": "0.13px"
+          },
+          "color": {
+            "before": "rgb(255, 244, 217)",
+            "after": "rgb(239, 212, 159)"
+          },
+          "borderColor": {
+            "before": "rgb(106, 105, 96)",
+            "after": "rgb(201, 171, 114)"
+          },
+          "paddingTop": {
+            "before": "10px",
+            "after": "9px"
+          },
+          "paddingRight": {
+            "before": "16px",
+            "after": "15px"
+          },
+          "paddingBottom": {
+            "before": "10px",
+            "after": "9px"
+          },
+          "paddingLeft": {
+            "before": "16px",
+            "after": "15px"
+          },
+          "minHeight": {
+            "before": "40px",
+            "after": "38px"
+          }
+        }
+      },
+      {
+        "element": "Energy comparison map heading",
+        "screen": "energyNation",
+        "width": 1440,
+        "key": "mapH3",
+        "changed": {
+          "fontSize": {
+            "before": "22px",
+            "after": "21.6px"
+          },
+          "lineHeight": {
+            "before": "27.5px",
+            "after": "27px"
+          },
+          "letterSpacing": {
+            "before": "0.33px",
+            "after": "0.108px"
+          },
+          "textTransform": {
+            "before": "uppercase",
+            "after": "none"
+          },
+          "color": {
+            "before": "rgb(244, 205, 133)",
+            "after": "rgb(241, 229, 205)"
+          },
+          "borderColor": {
+            "before": "rgb(244, 205, 133) rgb(244, 205, 133) rgb(57, 59, 61)",
+            "after": "rgb(241, 229, 205) rgb(241, 229, 205) rgb(57, 59, 61)"
+          }
+        }
+      },
+      {
+        "element": "Energy comparison table header",
+        "screen": "energyNation",
+        "width": 1440,
+        "key": "recordTh",
+        "changed": {
+          "paddingTop": {
+            "before": "12px",
+            "after": "8px"
+          },
+          "paddingBottom": {
+            "before": "12px",
+            "after": "9px"
+          },
+          "paddingLeft": {
+            "before": "7px",
+            "after": "0px"
+          }
+        }
+      },
+      {
+        "element": "Energy comparison row header",
+        "screen": "energyNation",
+        "width": 1440,
+        "key": "recordRowTh",
+        "changed": {
+          "textTransform": {
+            "before": "uppercase",
+            "after": "none"
+          },
+          "paddingTop": {
+            "before": "12px",
+            "after": "11px"
+          },
+          "paddingBottom": {
+            "before": "12px",
+            "after": "11px"
+          },
+          "paddingLeft": {
+            "before": "7px",
+            "after": "0px"
+          }
+        }
+      }
+    ],
+    "screenshots": [
+      {
+        "view": "field",
+        "width": 1440,
+        "before": "screenshots/before-1440/field-1440.png",
+        "after": "screenshots/after-1440/field-1440.png"
+      },
+      {
+        "view": "press-print",
+        "width": 1440,
+        "before": "screenshots/before-1440/press-print-1440.png",
+        "after": "screenshots/after-1440/press-print-1440.png"
+      },
+      {
+        "view": "press-broadcast",
+        "width": 1440,
+        "before": "screenshots/before-1440/press-broadcast-1440.png",
+        "after": "screenshots/after-1440/press-broadcast-1440.png"
+      },
+      {
+        "view": "polling-print-overview",
+        "width": 1440,
+        "before": "screenshots/before-1440/polling-print-overview-1440.png",
+        "after": "screenshots/after-1440/polling-print-overview-1440.png"
+      },
+      {
+        "view": "polling-detail",
+        "width": 1440,
+        "before": "screenshots/before-1440/polling-detail-1440.png",
+        "after": "screenshots/after-1440/polling-detail-1440.png"
+      },
+      {
+        "view": "nation-selected",
+        "width": 1440,
+        "before": "screenshots/before-1440/nation-selected-1440.png",
+        "after": "screenshots/after-1440/nation-selected-1440.png"
+      },
+      {
+        "view": "economy-your-state",
+        "width": 1440,
+        "before": "screenshots/before-1440/economy-your-state-1440.png",
+        "after": "screenshots/after-1440/economy-your-state-1440.png"
+      },
+      {
+        "view": "economy-federal-budget",
+        "width": 1440,
+        "before": "screenshots/before-1440/economy-federal-budget-1440.png",
+        "after": "screenshots/after-1440/economy-federal-budget-1440.png"
+      },
+      {
+        "view": "energy-policy",
+        "width": 1440,
+        "before": "screenshots/before-1440/energy-policy-1440.png",
+        "after": "screenshots/after-1440/energy-policy-1440.png"
+      },
+      {
+        "view": "energy-the-nation",
+        "width": 1440,
+        "before": "screenshots/before-1440/energy-the-nation-1440.png",
+        "after": "screenshots/after-1440/energy-the-nation-1440.png"
+      },
+      {
+        "view": "field",
+        "width": 1280,
+        "before": null,
+        "after": "screenshots/after-1280/field-1280.png"
+      },
+      {
+        "view": "press-print",
+        "width": 1280,
+        "before": null,
+        "after": "screenshots/after-1280/press-print-1280.png"
+      },
+      {
+        "view": "press-broadcast",
+        "width": 1280,
+        "before": null,
+        "after": "screenshots/after-1280/press-broadcast-1280.png"
+      },
+      {
+        "view": "polling-top",
+        "width": 1280,
+        "before": null,
+        "after": "screenshots/after-1280/polling-top-1280.png"
+      },
+      {
+        "view": "nation-top",
+        "width": 1280,
+        "before": null,
+        "after": "screenshots/after-1280/nation-top-1280.png"
+      },
+      {
+        "view": "economy-top",
+        "width": 1280,
+        "before": null,
+        "after": "screenshots/after-1280/economy-top-1280.png"
+      },
+      {
+        "view": "energy-top",
+        "width": 1280,
+        "before": null,
+        "after": "screenshots/after-1280/energy-top-1280.png"
+      },
+      {
+        "view": "field",
+        "width": 1920,
+        "before": null,
+        "after": "screenshots/after-1920/field-1920.png"
+      },
+      {
+        "view": "press-print",
+        "width": 1920,
+        "before": null,
+        "after": "screenshots/after-1920/press-print-1920.png"
+      },
+      {
+        "view": "press-broadcast",
+        "width": 1920,
+        "before": null,
+        "after": "screenshots/after-1920/press-broadcast-1920.png"
+      },
+      {
+        "view": "polling-top",
+        "width": 1920,
+        "before": null,
+        "after": "screenshots/after-1920/polling-top-1920.png"
+      },
+      {
+        "view": "nation-top",
+        "width": 1920,
+        "before": null,
+        "after": "screenshots/after-1920/nation-top-1920.png"
+      },
+      {
+        "view": "economy-top",
+        "width": 1920,
+        "before": null,
+        "after": "screenshots/after-1920/economy-top-1920.png"
+      },
+      {
+        "view": "energy-top",
+        "width": 1920,
+        "before": null,
+        "after": "screenshots/after-1920/energy-top-1920.png"
+      },
+      {
+        "view": "combined-review-office-A",
+        "width": 1440,
+        "before": "screenshots/combined-review/office-A-1440.png",
+        "after": null
+      },
+      {
+        "view": "combined-review-people-selected",
+        "width": 1440,
+        "before": "screenshots/combined-review/people-selected-1440.png",
+        "after": null
+      },
+      {
+        "view": "combined-review-elections-live-A",
+        "width": 1440,
+        "before": "screenshots/combined-review/elections-live-A-1440.png",
+        "after": null
+      }
+    ],
+    "metricsFiles": [
+      "metrics/metrics-before.json",
+      "metrics/metrics-after.json"
+    ],
+    "metricsErrorsAfter": [],
+    "combinedReviewScreenshots": [
+      {
+        "view": "combined-review-office-A",
+        "width": 1440,
+        "before": "screenshots/combined-review/office-A-1440.png",
+        "after": null
+      },
+      {
+        "view": "combined-review-people-selected",
+        "width": 1440,
+        "before": "screenshots/combined-review/people-selected-1440.png",
+        "after": null
+      },
+      {
+        "view": "combined-review-elections-live-A",
+        "width": 1440,
+        "before": "screenshots/combined-review/elections-live-A-1440.png",
+        "after": null
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "view": "field",
+      "width": 1440,
+      "before": "screenshots/before-1440/field-1440.png",
+      "after": "screenshots/after-1440/field-1440.png"
+    },
+    {
+      "view": "press-print",
+      "width": 1440,
+      "before": "screenshots/before-1440/press-print-1440.png",
+      "after": "screenshots/after-1440/press-print-1440.png"
+    },
+    {
+      "view": "press-broadcast",
+      "width": 1440,
+      "before": "screenshots/before-1440/press-broadcast-1440.png",
+      "after": "screenshots/after-1440/press-broadcast-1440.png"
+    },
+    {
+      "view": "polling-print-overview",
+      "width": 1440,
+      "before": "screenshots/before-1440/polling-print-overview-1440.png",
+      "after": "screenshots/after-1440/polling-print-overview-1440.png"
+    },
+    {
+      "view": "polling-detail",
+      "width": 1440,
+      "before": "screenshots/before-1440/polling-detail-1440.png",
+      "after": "screenshots/after-1440/polling-detail-1440.png"
+    },
+    {
+      "view": "nation-selected",
+      "width": 1440,
+      "before": "screenshots/before-1440/nation-selected-1440.png",
+      "after": "screenshots/after-1440/nation-selected-1440.png"
+    },
+    {
+      "view": "economy-your-state",
+      "width": 1440,
+      "before": "screenshots/before-1440/economy-your-state-1440.png",
+      "after": "screenshots/after-1440/economy-your-state-1440.png"
+    },
+    {
+      "view": "economy-federal-budget",
+      "width": 1440,
+      "before": "screenshots/before-1440/economy-federal-budget-1440.png",
+      "after": "screenshots/after-1440/economy-federal-budget-1440.png"
+    },
+    {
+      "view": "energy-policy",
+      "width": 1440,
+      "before": "screenshots/before-1440/energy-policy-1440.png",
+      "after": "screenshots/after-1440/energy-policy-1440.png"
+    },
+    {
+      "view": "energy-the-nation",
+      "width": 1440,
+      "before": "screenshots/before-1440/energy-the-nation-1440.png",
+      "after": "screenshots/after-1440/energy-the-nation-1440.png"
+    },
+    {
+      "view": "field",
+      "width": 1280,
+      "before": null,
+      "after": "screenshots/after-1280/field-1280.png"
+    },
+    {
+      "view": "press-print",
+      "width": 1280,
+      "before": null,
+      "after": "screenshots/after-1280/press-print-1280.png"
+    },
+    {
+      "view": "press-broadcast",
+      "width": 1280,
+      "before": null,
+      "after": "screenshots/after-1280/press-broadcast-1280.png"
+    },
+    {
+      "view": "polling-top",
+      "width": 1280,
+      "before": null,
+      "after": "screenshots/after-1280/polling-top-1280.png"
+    },
+    {
+      "view": "nation-top",
+      "width": 1280,
+      "before": null,
+      "after": "screenshots/after-1280/nation-top-1280.png"
+    },
+    {
+      "view": "economy-top",
+      "width": 1280,
+      "before": null,
+      "after": "screenshots/after-1280/economy-top-1280.png"
+    },
+    {
+      "view": "energy-top",
+      "width": 1280,
+      "before": null,
+      "after": "screenshots/after-1280/energy-top-1280.png"
+    },
+    {
+      "view": "field",
+      "width": 1920,
+      "before": null,
+      "after": "screenshots/after-1920/field-1920.png"
+    },
+    {
+      "view": "press-print",
+      "width": 1920,
+      "before": null,
+      "after": "screenshots/after-1920/press-print-1920.png"
+    },
+    {
+      "view": "press-broadcast",
+      "width": 1920,
+      "before": null,
+      "after": "screenshots/after-1920/press-broadcast-1920.png"
+    },
+    {
+      "view": "polling-top",
+      "width": 1920,
+      "before": null,
+      "after": "screenshots/after-1920/polling-top-1920.png"
+    },
+    {
+      "view": "nation-top",
+      "width": 1920,
+      "before": null,
+      "after": "screenshots/after-1920/nation-top-1920.png"
+    },
+    {
+      "view": "economy-top",
+      "width": 1920,
+      "before": null,
+      "after": "screenshots/after-1920/economy-top-1920.png"
+    },
+    {
+      "view": "energy-top",
+      "width": 1920,
+      "before": null,
+      "after": "screenshots/after-1920/energy-top-1920.png"
+    },
+    {
+      "view": "combined-review-office-A",
+      "width": 1440,
+      "before": "screenshots/combined-review/office-A-1440.png",
+      "after": null
+    },
+    {
+      "view": "combined-review-people-selected",
+      "width": 1440,
+      "before": "screenshots/combined-review/people-selected-1440.png",
+      "after": null
+    },
+    {
+      "view": "combined-review-elections-live-A",
+      "width": 1440,
+      "before": "screenshots/combined-review/elections-live-A-1440.png",
+      "after": null
+    }
+  ]
+}
