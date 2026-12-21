@@ -26,7 +26,8 @@ const pwHere=(R)=>(G.pw||[]).filter(x=>x.rk?x.rk==R.rk:x.k==R.k);
 // Match the election result’s population-weighted popular-vote model, without revealing hidden election-day noise.
 function pwNationalShares(C){const st={};for(const id of Object.keys(G.S))if(id!=="DC")st[id]=shareOf(C,{st:id,dl:G.S[id].lean,poll:1});st.DC=shareOf(C,{st:"DC",dl:78,poll:1});return contestPopularShares(C,{st})}
 // the field: every candidate with a share of the whole sample, and the undecided
-function pwBallot(){const me=G.me,t=pwTrue(),R=pwRace(),h=h0(),indep=me.aff=="I",sgn=me.p=="D"?1:-1;
+// A successful independent petition changes the ballot line without changing party membership.
+function pwBallot(){const me=G.me,t=pwTrue(),R=pwRace(),h=h0(),indep=me.aff=="I"||!!(R.C&&R.C.ind===me),sgn=me.p=="D"?1:-1;
  const dl=R.k=="gov"||R.k=="uss"?G.S[G.home].lean:R.k=="pres"?0:me.dst&&Number.isFinite(me.dst.dl)?me.dst.dl:h.lean,nm=x=>x&&x.nm?x.nm:"";let cands=[],und,src="model",prim=false;
  const nat=R.C&&R.C.k==="pres"&&(R.C.ph!=="prim"||indep);
  if(R.C){const C=R.C,p=nat?{V:pwNationalShares(C)}:pollOf(C,C.k=="pres"?{st:G.home,dl:G.S[G.home].lean}:{});src="race";und=cl((100-t.nid)*.2+3,3,28);
