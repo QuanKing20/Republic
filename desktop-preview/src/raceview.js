@@ -51,7 +51,7 @@ function rkStandH(d,big){const s=rkStand(d),P=s.prim;
 // The moves a campaign can make this quarter, with their real price. One list, three presentations.
 function rkMoves(d){
  const {C,s}=d,out=[],cash=G.cash,cap=G.cap,add=(o)=>out.push(o),slotWhy=cap<1?"No schedule slot is left this quarter.":"";
- add({k:"fund",grp:"Money",t:"Fundraise",d:"A slot of calls and dinners; raises campaign funds.",price:"1 slot",act:"fund()",off:cap<1,why:slotWhy});
+ add({k:"fund",grp:"Money",t:"Fundraise",d:"A slot of calls and dinners; raises campaign funds. "+rushHint(),price:"1 slot",act:"fund()",off:cap<1,why:slotWhy});
  for(const [k,t0,dsc] of [["rec","Record ads","Build favorability on your record; exposure fades each quarter."],["att","Contrast ads",`Hit ${d.opp?esc(d.opp.nm.split(" ").slice(-1)[0]):"your opponent"}’s weak point; it backfires if there is none.`],["fld","Field organization","Canvassers and phone banks; turnout."]]){
   const blocked=k==="att"&&!d.opp;
   const row=[0,1,2].map(t=>({lab:"$"+d.A(t)+"k",act:k==="fld"?`fieldBuy(${t})`:`adBuy('${k}',${t})`,off:blocked||cash<d.A(t),why:blocked?"No opponent to target.":cash<d.A(t)?`You have $${Math.round(cash)}k in hand.`:""}));
