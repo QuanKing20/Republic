@@ -136,7 +136,12 @@ jobs:
         if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
         env:
           STUDIO_SHOTS: studio-shots
-        run: node candidate-qa/ch138-report-browser.cjs desktop-preview
+        run: node candidate-qa/ch139-report-browser.cjs desktop-preview
+      - name: Actual campaign header without mismatched background photo
+        if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
+        env:
+          STUDIO_SHOTS: studio-shots
+        run: node candidate-qa/ch139-election-banner.cjs desktop-preview
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -156,4 +161,5 @@ jobs:
             ch136-poll-district-receipt.json
             ch137-poll-display-receipt.json
             ch131-refinement-receipt.json
-            ch138-report-receipt.json
+            ch139-report-receipt.json
+            ch139-election-banner-receipt.json
