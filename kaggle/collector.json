@@ -1,12 +1,13 @@
 {
   "schema": 2,
   "kind": "republic-kaggle-collector",
-  "observedAt": "2026-12-22T13:39:40.560794+00:00",
+  "observedAt": "2026-12-22T13:49:22.539228+00:00",
   "source": "local",
   "jobs": {
     "office-art-v1": {
       "version": 1,
-      "status": "unavailable"
+      "status": "error",
+      "errorClass": "unclassified"
     }
   },
   "benchmarks": {
@@ -19,14 +20,32 @@
       }
     },
     "republic-office-source-trace-v2": {
-      "status": "unavailable"
+      "version": 1,
+      "models": {
+        "gemini-3.8-flash": {
+          "status": "completed"
+        },
+        "gpt-6.2-astra": {
+          "status": "completed"
+        },
+        "claude-opus-5-5-default": {
+          "status": "completed"
+        }
+      }
     }
   },
   "quota": {},
   "discovery": {
-    "kernels": "unavailable",
-    "tasks": "unavailable"
+    "kernels": "available",
+    "tasks": "available"
   },
-  "discoveredKernels": {},
+  "discoveredKernels": {
+    "republic-office-art-pilot": {
+      "status": "unavailable"
+    },
+    "republic-sdxl-pilot": {
+      "status": "unavailable"
+    }
+  },
   "discoveredTasks": {}
 }
