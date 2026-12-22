@@ -1,0 +1,241 @@
+{
+  "schema": "republic.portrait-game-visual-finding/1",
+  "reviewer": "ChatGPT independent portrait_source_qc agent",
+  "reviewDate": "2026-12-22",
+  "candidateInventorySha256": "902c9a2a2d69a5b95c63e1ed827b4a7f56db149a5429c603b3b1cd3aaca3a786",
+  "id": "cast267",
+  "finding": "The after creator screenshot has an empty 75+ timeline tile while the before screenshot shows that tile populated.",
+  "scope": "Visible completeness of actual creator capture; independent of improved g artwork",
+  "status": "needs-reproduction-or-corrected-capture",
+  "candidateGArtVerdict": "No blocking g-art defect seen in creator, Office or dossier; screenshot completeness unresolved",
+  "evidence": [
+    {
+      "id": "cast267",
+      "stage": "g",
+      "arm": "before",
+      "route": "Character creator \u2192 Identity",
+      "creatorAge": 38,
+      "scale": 100,
+      "textScale": 100,
+      "path": "cast267-before-creator.png",
+      "sha256": "8dac841a33db766bfe1059535b611b882066775d851f4fcfb27ffe40e85e3979",
+      "bytes": 718159,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "animations": "disabled",
+      "devicePixelRatio": 1,
+      "sourceImages": [
+        {
+          "path": "assets/portraits/cast267f.webp",
+          "natural": [
+            268,
+            336
+          ],
+          "rendered": [
+            115.390625,
+            144.234375
+          ],
+          "objectFit": "cover",
+          "sourceSha256": "3f4278362404af790c748cd66cb05eb34a4a5a08aece55344414e848ff841353"
+        },
+        {
+          "path": "assets/portraits/cast267a.webp",
+          "natural": [
+            640,
+            800
+          ],
+          "rendered": [
+            115.390625,
+            144.234375
+          ],
+          "objectFit": "cover",
+          "sourceSha256": "b8e68115ca6427bbe7b711bac339d652d325f41dfc65098ce19f0201363e9d96"
+        },
+        {
+          "path": "assets/portraits/cast267g.webp",
+          "natural": [
+            268,
+            336
+          ],
+          "rendered": [
+            115.390625,
+            144.234375
+          ],
+          "objectFit": "cover",
+          "sourceSha256": "4a353989d82e25ebb07ae4cb9ac07c256e63aeacf0cc76de664c703440744065"
+        },
+        {
+          "path": "assets/portraits/cast267b.webp",
+          "natural": [
+            640,
+            800
+          ],
+          "rendered": [
+            115.390625,
+            144.234375
+          ],
+          "objectFit": "cover",
+          "sourceSha256": "b6141fcfdd8eb86c83d8707411ed5a6e070f97c56960fbf2a4f5c3b189816bac"
+        },
+        {
+          "path": "assets/portraits/cast267c.webp",
+          "natural": [
+            640,
+            800
+          ],
+          "rendered": [
+            115.390625,
+            144.234375
+          ],
+          "objectFit": "cover",
+          "sourceSha256": "4ef358bb0ebab433e376b67b67f9da705634a76bebf2ced137efdc01ef48f2c4"
+        },
+        {
+          "path": "assets/portraits/cast267d.webp",
+          "natural": [
+            640,
+            800
+          ],
+          "rendered": [
+            115.390625,
+            144.234375
+          ],
+          "objectFit": "cover",
+          "sourceSha256": "ce440fe55cf8d70c788b419a3691824a316bda5a8f20d7f2047afe64fa4b5fe2"
+        },
+        {
+          "path": "assets/portraits/cast267e.webp",
+          "natural": [
+            640,
+            800
+          ],
+          "rendered": [
+            115.390625,
+            144.234375
+          ],
+          "objectFit": "cover",
+          "sourceSha256": "e564aa7141ceec53fd2ab8ec59b8065203997a912fcf267f30524a7ab334d2ef"
+        }
+      ],
+      "sourceBindingMethod": "Observed DOM source path bound to independently verified runtime inventory bytes",
+      "artisticStatus": "unreviewed; machine capture is not visual acceptance"
+    },
+    {
+      "id": "cast267",
+      "stage": "g",
+      "arm": "after",
+      "route": "Character creator \u2192 Identity",
+      "creatorAge": 38,
+      "scale": 100,
+      "textScale": 100,
+      "path": "cast267-after-creator.png",
+      "sha256": "7c6f37c3fbe052406470552a2996624add73524de9aeaba8e2b0587f9b1a4794",
+      "bytes": 674694,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "animations": "disabled",
+      "devicePixelRatio": 1,
+      "sourceImages": [
+        {
+          "path": "assets/portraits/cast267f.webp",
+          "natural": [
+            268,
+            336
+          ],
+          "rendered": [
+            115.390625,
+            144.234375
+          ],
+          "objectFit": "cover",
+          "sourceSha256": "3f4278362404af790c748cd66cb05eb34a4a5a08aece55344414e848ff841353"
+        },
+        {
+          "path": "assets/portraits/cast267a.webp",
+          "natural": [
+            640,
+            800
+          ],
+          "rendered": [
+            115.390625,
+            144.234375
+          ],
+          "objectFit": "cover",
+          "sourceSha256": "b8e68115ca6427bbe7b711bac339d652d325f41dfc65098ce19f0201363e9d96"
+        },
+        {
+          "path": "assets/portraits/cast267g.webp",
+          "natural": [
+            1122,
+            1402
+          ],
+          "rendered": [
+            115.390625,
+            144.234375
+          ],
+          "objectFit": "cover",
+          "sourceSha256": "ab1f187adbc2931c4c83970ccd73680fe40e236a6c14345625b66ffe17b31f0d"
+        },
+        {
+          "path": "assets/portraits/cast267b.webp",
+          "natural": [
+            640,
+            800
+          ],
+          "rendered": [
+            115.390625,
+            144.234375
+          ],
+          "objectFit": "cover",
+          "sourceSha256": "b6141fcfdd8eb86c83d8707411ed5a6e070f97c56960fbf2a4f5c3b189816bac"
+        },
+        {
+          "path": "assets/portraits/cast267c.webp",
+          "natural": [
+            640,
+            800
+          ],
+          "rendered": [
+            115.390625,
+            144.234375
+          ],
+          "objectFit": "cover",
+          "sourceSha256": "4ef358bb0ebab433e376b67b67f9da705634a76bebf2ced137efdc01ef48f2c4"
+        },
+        {
+          "path": "assets/portraits/cast267d.webp",
+          "natural": [
+            640,
+            800
+          ],
+          "rendered": [
+            115.390625,
+            144.234375
+          ],
+          "objectFit": "cover",
+          "sourceSha256": "ce440fe55cf8d70c788b419a3691824a316bda5a8f20d7f2047afe64fa4b5fe2"
+        },
+        {
+          "path": "assets/portraits/cast267e.webp",
+          "natural": [
+            640,
+            800
+          ],
+          "rendered": [
+            115.390625,
+            144.234375
+          ],
+          "objectFit": "cover",
+          "sourceSha256": "e564aa7141ceec53fd2ab8ec59b8065203997a912fcf267f30524a7ab334d2ef"
+        }
+      ],
+      "sourceBindingMethod": "Observed DOM source path bound to independently verified runtime inventory bytes",
+      "artisticStatus": "unreviewed; machine capture is not visual acceptance"
+    }
+  ],
+  "receiptSha256": "fc12cb7037d76069d8eda8881de80dde073b779d2dd84c2ac1c94b948d22a2b1",
+  "request": "Preserve these screenshots. Inspect lazy/paint readiness and capture a separate verified complete creator state. No regeneration or art hold is justified solely by this blank unchanged e-stage tile."
+}

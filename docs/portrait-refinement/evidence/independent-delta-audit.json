@@ -1,0 +1,993 @@
+{
+  "schema": "republic.portrait-refinement-independent-delta-audit/1",
+  "reviewer": "/root/portrait_research",
+  "date": "2026-12-22",
+  "status": "local technical and evidence audit passed; hosted qualification and actual-game visual verdicts separate",
+  "baselineCommit": "1273a42582c2ce146fef4530e7f6c9be4e93ab25",
+  "candidateInventorySha256": "902c9a2a2d69a5b95c63e1ed827b4a7f56db149a5429c603b3b1cd3aaca3a786",
+  "repairsManifestSha256": "6b0447d509af83d4bc7efca371383a23d21c25e9c1082c60e7a8d1536f13e3a9",
+  "preservationReceipt": {
+    "path": "candidate-preservation-independent-10.json",
+    "sha256": "91676e65a9b6aeddac15ff9f26a2d4b43c1c7c351dcf9298b19cba953ad220ab"
+  },
+  "nativeCandidateBindings": {
+    "count": 10,
+    "records": [
+      {
+        "id": "new09",
+        "hash": "01713ee9481775b6903203358adb1db92f7f4520a9be0f54d19aeb34489a896f",
+        "report": "native-hold-triage-001-020.json",
+        "status": "native-export-art-accepted"
+      },
+      {
+        "id": "new23",
+        "hash": "96e67f2d30c80560e830a7879557ee70f3cebe3611fe5e819fcd1da8794ba0b6",
+        "report": "native-hold-triage-001-020.json",
+        "status": "native-export-art-accepted"
+      },
+      {
+        "id": "cast049",
+        "hash": "d38316cc2a3b871723d0485a67981a1b57e74cc553b3dd46b321bcad1a0b073d",
+        "report": "repair-independent-review-batch2.json",
+        "status": "pass"
+      },
+      {
+        "id": "cast175",
+        "hash": "5c204502d0595027f9ebbbf25a165218a909a977dd0cb3dee9c1edabc0cc5b57",
+        "report": "repair-independent-review-batch2.json",
+        "status": "pass"
+      },
+      {
+        "id": "cast047",
+        "hash": "f78875cd46330fdacc5cd399e530e73a693ade61a0424333541ea3a9d4db71ec",
+        "report": "repair-independent-review-batch2.json",
+        "status": "pass"
+      },
+      {
+        "id": "cast095",
+        "hash": "06f4e3917eca44342da7d9e5438453e47f9da29a03c21907adc51bd042e450cd",
+        "report": "repair-independent-review-batch2.json",
+        "status": "pass"
+      },
+      {
+        "id": "cast195",
+        "hash": "b1ddaaad0b4b7e2f880f3402c010df7b8b3bfe7662f8fbb1b785d86faadfd0d9",
+        "report": "repair-independent-review-batch2.json",
+        "status": "pass"
+      },
+      {
+        "id": "cast261",
+        "hash": "58dad7d5b0461b10a8ee5c0f8bfcf5ef55c0491a33f9de1b99bbf9d444c975a3",
+        "report": "native-review-cast261-263-267.json",
+        "status": "pass; no blocking defect established in compared source views"
+      },
+      {
+        "id": "cast263",
+        "hash": "3bb2ea1e7ad51b1ab697aa3b0b66df41e16819841fcdef46a3d2d48f70e5cb54",
+        "report": "native-review-cast261-263-267.json",
+        "status": "pass; no blocking defect established in compared source views"
+      },
+      {
+        "id": "cast267",
+        "hash": "ab1f187adbc2931c4c83970ccd73680fe40e236a6c14345625b66ffe17b31f0d",
+        "report": "native-review-cast261-263-267.json",
+        "status": "pass; no blocking defect established in compared source views"
+      }
+    ]
+  },
+  "comparison": {
+    "generatorSha256": "6d61e158a79daf30e07133619a615f00cd5ec22e4625ad5f7ffd208ba58b1cbb",
+    "generatedHtmlSha256": "2fa1902b5b51837c00d8d7af0089782022225cfa6bdeb136f7cf483dbec8f4fe",
+    "families": 10,
+    "imagesBound": 140,
+    "originalChangedReferences": 10,
+    "candidateChangedReferences": 10,
+    "unchangedSiblingReferences": 120,
+    "tests": {
+      "command": "node --test candidate-qa/portrait-refinement/compare.test.cjs",
+      "passed": 4,
+      "failed": 0,
+      "testSourceSha256": "64d1c880c18965be2fe37a35b37264c7e19cc60e414b17f915c4e775409cbc7a",
+      "covers": [
+        "Current family/stage order",
+        "Two repaired stages in one family never leak candidate bytes into Before",
+        "Duplicate/unknown/wrong-age declarations reject",
+        "Comparison labels separate art comparison from actual-game or automatic acceptance",
+        "Saved comparison HTML must exactly match current manifest/generator output"
+      ]
+    },
+    "imageBindings": [
+      {
+        "arm": "Before",
+        "file": "assets/portraits/new09f.webp",
+        "src": "../../desktop-preview/assets/portraits/new09f.webp",
+        "sha256": "ad100d2fcdda9cb1ef4515a096917aba8c09578d96a94c417a6af6d747a6be8a"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/new09a.webp",
+        "src": "../../desktop-preview/assets/portraits/new09a.webp",
+        "sha256": "673c54b250c89c767cdb4c460759a044cdf84b88f113c6455f164d086781c647"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/new09g.webp",
+        "src": "originals/new09g.webp",
+        "sha256": "c37fd188c8b9c775d9dd8748475a169ece87fe877a99f1367e6144135871eaed"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/new09b.webp",
+        "src": "../../desktop-preview/assets/portraits/new09b.webp",
+        "sha256": "dbeb9a2fec5b841ac8904fe3bdc9f8758525944bf0c2b000b69243febecae927"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/new09c.webp",
+        "src": "../../desktop-preview/assets/portraits/new09c.webp",
+        "sha256": "ce29330bb26d51e4656533d0dbbf051d9f44f578e930d45cd9239df3234c0e8b"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/new09d.webp",
+        "src": "../../desktop-preview/assets/portraits/new09d.webp",
+        "sha256": "070802978415afff16d6fdcf4ce340b269a5230d13838b968289da0675973589"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/new09e.webp",
+        "src": "../../desktop-preview/assets/portraits/new09e.webp",
+        "sha256": "f68aba7cf4d83ae06e6a1e12797ccd3649e7076a3bf3f514aaa0108645a708cb"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/new09f.webp",
+        "src": "../../desktop-preview/assets/portraits/new09f.webp",
+        "sha256": "ad100d2fcdda9cb1ef4515a096917aba8c09578d96a94c417a6af6d747a6be8a"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/new09a.webp",
+        "src": "../../desktop-preview/assets/portraits/new09a.webp",
+        "sha256": "673c54b250c89c767cdb4c460759a044cdf84b88f113c6455f164d086781c647"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/new09g.webp",
+        "src": "candidates/new09g.webp",
+        "sha256": "01713ee9481775b6903203358adb1db92f7f4520a9be0f54d19aeb34489a896f"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/new09b.webp",
+        "src": "../../desktop-preview/assets/portraits/new09b.webp",
+        "sha256": "dbeb9a2fec5b841ac8904fe3bdc9f8758525944bf0c2b000b69243febecae927"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/new09c.webp",
+        "src": "../../desktop-preview/assets/portraits/new09c.webp",
+        "sha256": "ce29330bb26d51e4656533d0dbbf051d9f44f578e930d45cd9239df3234c0e8b"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/new09d.webp",
+        "src": "../../desktop-preview/assets/portraits/new09d.webp",
+        "sha256": "070802978415afff16d6fdcf4ce340b269a5230d13838b968289da0675973589"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/new09e.webp",
+        "src": "../../desktop-preview/assets/portraits/new09e.webp",
+        "sha256": "f68aba7cf4d83ae06e6a1e12797ccd3649e7076a3bf3f514aaa0108645a708cb"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/new23f.webp",
+        "src": "../../desktop-preview/assets/portraits/new23f.webp",
+        "sha256": "71f9b98a0331ae3d52f4ea0be72a6339f1360952e21c65325a6c29b49c6542ad"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/new23a.webp",
+        "src": "../../desktop-preview/assets/portraits/new23a.webp",
+        "sha256": "efe0c65970292490dac6abecb7135bc6fd0cb498da5ff7b5f5af1dd66cc9e8b0"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/new23g.webp",
+        "src": "originals/new23g.webp",
+        "sha256": "76407fe4b09d55baf81ee272b261c95965061c3e30b3ebf90375bdd3d335f00c"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/new23b.webp",
+        "src": "../../desktop-preview/assets/portraits/new23b.webp",
+        "sha256": "52856f43187b64032b395fd520e5e52d20992f3f904da83fbf1e9bb20acff586"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/new23c.webp",
+        "src": "../../desktop-preview/assets/portraits/new23c.webp",
+        "sha256": "ced02952f394a2b65c20a7dfca6265a0c881d7165b2ac7c2461e0e83828c13e5"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/new23d.webp",
+        "src": "../../desktop-preview/assets/portraits/new23d.webp",
+        "sha256": "5d5d876d1b34b3020a782aaa545ba9fd57bbf9fce898926488b002168d182e08"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/new23e.webp",
+        "src": "../../desktop-preview/assets/portraits/new23e.webp",
+        "sha256": "8c1e1fc9e1123ec1b68b6129407c33f3459693e52e0f3cd6a4dc24d7322c77d5"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/new23f.webp",
+        "src": "../../desktop-preview/assets/portraits/new23f.webp",
+        "sha256": "71f9b98a0331ae3d52f4ea0be72a6339f1360952e21c65325a6c29b49c6542ad"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/new23a.webp",
+        "src": "../../desktop-preview/assets/portraits/new23a.webp",
+        "sha256": "efe0c65970292490dac6abecb7135bc6fd0cb498da5ff7b5f5af1dd66cc9e8b0"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/new23g.webp",
+        "src": "candidates/new23g.webp",
+        "sha256": "96e67f2d30c80560e830a7879557ee70f3cebe3611fe5e819fcd1da8794ba0b6"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/new23b.webp",
+        "src": "../../desktop-preview/assets/portraits/new23b.webp",
+        "sha256": "52856f43187b64032b395fd520e5e52d20992f3f904da83fbf1e9bb20acff586"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/new23c.webp",
+        "src": "../../desktop-preview/assets/portraits/new23c.webp",
+        "sha256": "ced02952f394a2b65c20a7dfca6265a0c881d7165b2ac7c2461e0e83828c13e5"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/new23d.webp",
+        "src": "../../desktop-preview/assets/portraits/new23d.webp",
+        "sha256": "5d5d876d1b34b3020a782aaa545ba9fd57bbf9fce898926488b002168d182e08"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/new23e.webp",
+        "src": "../../desktop-preview/assets/portraits/new23e.webp",
+        "sha256": "8c1e1fc9e1123ec1b68b6129407c33f3459693e52e0f3cd6a4dc24d7322c77d5"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast049f.webp",
+        "src": "../../desktop-preview/assets/portraits/cast049f.webp",
+        "sha256": "35e67bb89865c57b5fd75fd1b4c77b9a47751e9db974491b762e71d42d23c2fa"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast049a.webp",
+        "src": "../../desktop-preview/assets/portraits/cast049a.webp",
+        "sha256": "be129fc7baad6ff97dbd7b8b67ae5a03ab8f099ae46602759d7a82af4cf28520"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast049g.webp",
+        "src": "originals/cast049g.webp",
+        "sha256": "87a012c6ecf86b9078130911cc808bad9932b526e11f047fe866aeaa63db4db7"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast049b.webp",
+        "src": "../../desktop-preview/assets/portraits/cast049b.webp",
+        "sha256": "97504dfa23821068495f0f95aa89e5931d702a7283858fe8c480c7968e9a95bf"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast049c.webp",
+        "src": "../../desktop-preview/assets/portraits/cast049c.webp",
+        "sha256": "0e3a0f86dd1eaf1b682ec4e0c3d11e83727b6e2143f4c69c6a21119ae2fb541a"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast049d.webp",
+        "src": "../../desktop-preview/assets/portraits/cast049d.webp",
+        "sha256": "c2d4862a4fa280572592bd5c8d4dc739b177c6bd52964d933b36f61782cf4dc9"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast049e.webp",
+        "src": "../../desktop-preview/assets/portraits/cast049e.webp",
+        "sha256": "f1589d840ffd693e5cec1e8236dea51b4e6c325f34d721568f19450f084f3232"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast049f.webp",
+        "src": "../../desktop-preview/assets/portraits/cast049f.webp",
+        "sha256": "35e67bb89865c57b5fd75fd1b4c77b9a47751e9db974491b762e71d42d23c2fa"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast049a.webp",
+        "src": "../../desktop-preview/assets/portraits/cast049a.webp",
+        "sha256": "be129fc7baad6ff97dbd7b8b67ae5a03ab8f099ae46602759d7a82af4cf28520"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast049g.webp",
+        "src": "candidates/cast049g.webp",
+        "sha256": "d38316cc2a3b871723d0485a67981a1b57e74cc553b3dd46b321bcad1a0b073d"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast049b.webp",
+        "src": "../../desktop-preview/assets/portraits/cast049b.webp",
+        "sha256": "97504dfa23821068495f0f95aa89e5931d702a7283858fe8c480c7968e9a95bf"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast049c.webp",
+        "src": "../../desktop-preview/assets/portraits/cast049c.webp",
+        "sha256": "0e3a0f86dd1eaf1b682ec4e0c3d11e83727b6e2143f4c69c6a21119ae2fb541a"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast049d.webp",
+        "src": "../../desktop-preview/assets/portraits/cast049d.webp",
+        "sha256": "c2d4862a4fa280572592bd5c8d4dc739b177c6bd52964d933b36f61782cf4dc9"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast049e.webp",
+        "src": "../../desktop-preview/assets/portraits/cast049e.webp",
+        "sha256": "f1589d840ffd693e5cec1e8236dea51b4e6c325f34d721568f19450f084f3232"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast175f.webp",
+        "src": "../../desktop-preview/assets/portraits/cast175f.webp",
+        "sha256": "62283f5303e11bd531d18ff79a56140ca83f960de4cad49a276f9e2a42d6e083"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast175a.webp",
+        "src": "../../desktop-preview/assets/portraits/cast175a.webp",
+        "sha256": "214d556f052f35a2d152e241963b332ed6be3ef33916a4ab82fec2d44f3eb812"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast175g.webp",
+        "src": "originals/cast175g.webp",
+        "sha256": "4756be081ebe3ba84bd00d5a8675a17d34a97375af4c220f8b809cf7f23dc9a0"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast175b.webp",
+        "src": "../../desktop-preview/assets/portraits/cast175b.webp",
+        "sha256": "343803116b625669a5e83f07838d4b25b1957a0ea7681783d8ab27cd6b057199"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast175c.webp",
+        "src": "../../desktop-preview/assets/portraits/cast175c.webp",
+        "sha256": "bce44c8b1b6fe07263ded14c59ec99a4cbe8c109d8a6c39d3956cebea5be9d6f"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast175d.webp",
+        "src": "../../desktop-preview/assets/portraits/cast175d.webp",
+        "sha256": "9978c140849d30a7345c759c489e6572d5e352784810be330c86e5a66717f9f3"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast175e.webp",
+        "src": "../../desktop-preview/assets/portraits/cast175e.webp",
+        "sha256": "c7027950235d61bfe3835dd0d53919cd366d2dc100b6f811d84cf755083bcfa5"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast175f.webp",
+        "src": "../../desktop-preview/assets/portraits/cast175f.webp",
+        "sha256": "62283f5303e11bd531d18ff79a56140ca83f960de4cad49a276f9e2a42d6e083"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast175a.webp",
+        "src": "../../desktop-preview/assets/portraits/cast175a.webp",
+        "sha256": "214d556f052f35a2d152e241963b332ed6be3ef33916a4ab82fec2d44f3eb812"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast175g.webp",
+        "src": "candidates/cast175g.webp",
+        "sha256": "5c204502d0595027f9ebbbf25a165218a909a977dd0cb3dee9c1edabc0cc5b57"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast175b.webp",
+        "src": "../../desktop-preview/assets/portraits/cast175b.webp",
+        "sha256": "343803116b625669a5e83f07838d4b25b1957a0ea7681783d8ab27cd6b057199"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast175c.webp",
+        "src": "../../desktop-preview/assets/portraits/cast175c.webp",
+        "sha256": "bce44c8b1b6fe07263ded14c59ec99a4cbe8c109d8a6c39d3956cebea5be9d6f"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast175d.webp",
+        "src": "../../desktop-preview/assets/portraits/cast175d.webp",
+        "sha256": "9978c140849d30a7345c759c489e6572d5e352784810be330c86e5a66717f9f3"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast175e.webp",
+        "src": "../../desktop-preview/assets/portraits/cast175e.webp",
+        "sha256": "c7027950235d61bfe3835dd0d53919cd366d2dc100b6f811d84cf755083bcfa5"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast047f.webp",
+        "src": "../../desktop-preview/assets/portraits/cast047f.webp",
+        "sha256": "ed3dfd5ee539d105f0a4ae60fbed709a01e1577c4d6f31048f46e8e68346b1a1"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast047a.webp",
+        "src": "../../desktop-preview/assets/portraits/cast047a.webp",
+        "sha256": "d32a57362971ce03c0fc19c0200433a3df24636406db3573963d16f8205d7da2"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast047g.webp",
+        "src": "originals/cast047g.webp",
+        "sha256": "90fe730bf65405dba728843cce79b49f24515bc4733b87a7b36ae66ef7649400"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast047b.webp",
+        "src": "../../desktop-preview/assets/portraits/cast047b.webp",
+        "sha256": "890e773d0325d5f95a287b7893e674603b1661521a4c9ebc82f65af9277091f1"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast047c.webp",
+        "src": "../../desktop-preview/assets/portraits/cast047c.webp",
+        "sha256": "db53054f2b97121656b377125a0ff7b426bd6b888c2efffbb5492af3c00244bc"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast047d.webp",
+        "src": "../../desktop-preview/assets/portraits/cast047d.webp",
+        "sha256": "b3c42a6fa0bb00901b2f0e03deb7179ed187649b879ec0cd904319f3fedeb929"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast047e.webp",
+        "src": "../../desktop-preview/assets/portraits/cast047e.webp",
+        "sha256": "674359dd20d728ffca1ca47ba2df0ad0cfcbb2c7883554a3a509685ce2c9cac9"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast047f.webp",
+        "src": "../../desktop-preview/assets/portraits/cast047f.webp",
+        "sha256": "ed3dfd5ee539d105f0a4ae60fbed709a01e1577c4d6f31048f46e8e68346b1a1"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast047a.webp",
+        "src": "../../desktop-preview/assets/portraits/cast047a.webp",
+        "sha256": "d32a57362971ce03c0fc19c0200433a3df24636406db3573963d16f8205d7da2"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast047g.webp",
+        "src": "candidates/cast047g.webp",
+        "sha256": "f78875cd46330fdacc5cd399e530e73a693ade61a0424333541ea3a9d4db71ec"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast047b.webp",
+        "src": "../../desktop-preview/assets/portraits/cast047b.webp",
+        "sha256": "890e773d0325d5f95a287b7893e674603b1661521a4c9ebc82f65af9277091f1"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast047c.webp",
+        "src": "../../desktop-preview/assets/portraits/cast047c.webp",
+        "sha256": "db53054f2b97121656b377125a0ff7b426bd6b888c2efffbb5492af3c00244bc"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast047d.webp",
+        "src": "../../desktop-preview/assets/portraits/cast047d.webp",
+        "sha256": "b3c42a6fa0bb00901b2f0e03deb7179ed187649b879ec0cd904319f3fedeb929"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast047e.webp",
+        "src": "../../desktop-preview/assets/portraits/cast047e.webp",
+        "sha256": "674359dd20d728ffca1ca47ba2df0ad0cfcbb2c7883554a3a509685ce2c9cac9"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast095f.webp",
+        "src": "../../desktop-preview/assets/portraits/cast095f.webp",
+        "sha256": "0364359268665bd63fcafed280f868d2fb758925aa0f08cfb4f8e5b9ce8bb382"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast095a.webp",
+        "src": "../../desktop-preview/assets/portraits/cast095a.webp",
+        "sha256": "78a6c39ac2dba5c9d9971b9cce26088bc9bfe1b640a737b9c0f68885ba437e8f"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast095g.webp",
+        "src": "originals/cast095g.webp",
+        "sha256": "aea33bf5ca0c615307fad2291b6bafed9aad67e15e1556823df8bfa1358b1f89"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast095b.webp",
+        "src": "../../desktop-preview/assets/portraits/cast095b.webp",
+        "sha256": "dbc0e16ccddb9dc495aa955d14e8daa35ece4f0680fb8bee13c3c4a5cec2fbf1"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast095c.webp",
+        "src": "../../desktop-preview/assets/portraits/cast095c.webp",
+        "sha256": "8014ea1a39f87d9ed72ea5f7aac7dc8127cfeb5aeabf370ba6dfb48cf6bfabc1"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast095d.webp",
+        "src": "../../desktop-preview/assets/portraits/cast095d.webp",
+        "sha256": "14304b12cca33aae2392fadcfc58dd8ba747909f4ca6af0880eef6150c475206"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast095e.webp",
+        "src": "../../desktop-preview/assets/portraits/cast095e.webp",
+        "sha256": "51439600b8aad6a38cea9fc4321e104e2595f4f647d44ff9027a6ddf8ede4bfc"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast095f.webp",
+        "src": "../../desktop-preview/assets/portraits/cast095f.webp",
+        "sha256": "0364359268665bd63fcafed280f868d2fb758925aa0f08cfb4f8e5b9ce8bb382"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast095a.webp",
+        "src": "../../desktop-preview/assets/portraits/cast095a.webp",
+        "sha256": "78a6c39ac2dba5c9d9971b9cce26088bc9bfe1b640a737b9c0f68885ba437e8f"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast095g.webp",
+        "src": "candidates/cast095g.webp",
+        "sha256": "06f4e3917eca44342da7d9e5438453e47f9da29a03c21907adc51bd042e450cd"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast095b.webp",
+        "src": "../../desktop-preview/assets/portraits/cast095b.webp",
+        "sha256": "dbc0e16ccddb9dc495aa955d14e8daa35ece4f0680fb8bee13c3c4a5cec2fbf1"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast095c.webp",
+        "src": "../../desktop-preview/assets/portraits/cast095c.webp",
+        "sha256": "8014ea1a39f87d9ed72ea5f7aac7dc8127cfeb5aeabf370ba6dfb48cf6bfabc1"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast095d.webp",
+        "src": "../../desktop-preview/assets/portraits/cast095d.webp",
+        "sha256": "14304b12cca33aae2392fadcfc58dd8ba747909f4ca6af0880eef6150c475206"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast095e.webp",
+        "src": "../../desktop-preview/assets/portraits/cast095e.webp",
+        "sha256": "51439600b8aad6a38cea9fc4321e104e2595f4f647d44ff9027a6ddf8ede4bfc"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast195f.webp",
+        "src": "../../desktop-preview/assets/portraits/cast195f.webp",
+        "sha256": "4660a969f585c585824af4184d7aeb8f67ef963da813865da3158c3590c49722"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast195a.webp",
+        "src": "../../desktop-preview/assets/portraits/cast195a.webp",
+        "sha256": "c0c598e36646929f4815e268f47f2e2bcf976e0a3e19b98d1805459e2bf0e7e0"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast195g.webp",
+        "src": "originals/cast195g.webp",
+        "sha256": "f181c62e976d385b21672100ba98823c594b779c9e926bef0b8d7f73f2f234db"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast195b.webp",
+        "src": "../../desktop-preview/assets/portraits/cast195b.webp",
+        "sha256": "0a845dc332d724e78225292b8c8656ce8df0ddbe796605aded34598a603f4ebf"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast195c.webp",
+        "src": "../../desktop-preview/assets/portraits/cast195c.webp",
+        "sha256": "ecee7f6d143778d4d441ec5d089ba3fdedcbc91cbf1765d946336182b3403961"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast195d.webp",
+        "src": "../../desktop-preview/assets/portraits/cast195d.webp",
+        "sha256": "44c5e3215005a83b04c886c4f6a01bcb7c7f105a753c344a6fffbd61149e01a4"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast195e.webp",
+        "src": "../../desktop-preview/assets/portraits/cast195e.webp",
+        "sha256": "aab1e627db6d4ca271121d3d3b98b9a94b0c3d2a4ee1b8a9dbdefcd0cf83b2d3"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast195f.webp",
+        "src": "../../desktop-preview/assets/portraits/cast195f.webp",
+        "sha256": "4660a969f585c585824af4184d7aeb8f67ef963da813865da3158c3590c49722"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast195a.webp",
+        "src": "../../desktop-preview/assets/portraits/cast195a.webp",
+        "sha256": "c0c598e36646929f4815e268f47f2e2bcf976e0a3e19b98d1805459e2bf0e7e0"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast195g.webp",
+        "src": "candidates/cast195g.webp",
+        "sha256": "b1ddaaad0b4b7e2f880f3402c010df7b8b3bfe7662f8fbb1b785d86faadfd0d9"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast195b.webp",
+        "src": "../../desktop-preview/assets/portraits/cast195b.webp",
+        "sha256": "0a845dc332d724e78225292b8c8656ce8df0ddbe796605aded34598a603f4ebf"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast195c.webp",
+        "src": "../../desktop-preview/assets/portraits/cast195c.webp",
+        "sha256": "ecee7f6d143778d4d441ec5d089ba3fdedcbc91cbf1765d946336182b3403961"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast195d.webp",
+        "src": "../../desktop-preview/assets/portraits/cast195d.webp",
+        "sha256": "44c5e3215005a83b04c886c4f6a01bcb7c7f105a753c344a6fffbd61149e01a4"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast195e.webp",
+        "src": "../../desktop-preview/assets/portraits/cast195e.webp",
+        "sha256": "aab1e627db6d4ca271121d3d3b98b9a94b0c3d2a4ee1b8a9dbdefcd0cf83b2d3"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast261f.webp",
+        "src": "../../desktop-preview/assets/portraits/cast261f.webp",
+        "sha256": "29ae33a4b0647faf09aa6d72109a776b5da05d44dd9e516f4690bda2c45a2dd4"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast261a.webp",
+        "src": "../../desktop-preview/assets/portraits/cast261a.webp",
+        "sha256": "8f4a3e6b1771f097b708c20d62f86ea4e3228c30251bd017b59989b848d4e1e3"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast261b.webp",
+        "src": "../../desktop-preview/assets/portraits/cast261b.webp",
+        "sha256": "a753e0181d656ee181f33108f665b7eb31cfeac1440313139e0dd92e8f86e4be"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast261g.webp",
+        "src": "originals/cast261g.webp",
+        "sha256": "97c6abcc175a7921f7d85e69535c71ff4b1aeba4917a211d7e9e9cda367d8084"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast261c.webp",
+        "src": "../../desktop-preview/assets/portraits/cast261c.webp",
+        "sha256": "5d510d799e653b60419f9aef583f5fc8ecf175b58da6bb5e90b4acd9652088f4"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast261d.webp",
+        "src": "../../desktop-preview/assets/portraits/cast261d.webp",
+        "sha256": "c3492ef58ac6507315a00686613686560ea492c24660df544a097fae2754192c"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast261e.webp",
+        "src": "../../desktop-preview/assets/portraits/cast261e.webp",
+        "sha256": "8b5119c79cd0f4c26e2ffe0980366df617e7722e0ce50fb93fe0458c7e23cf3f"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast261f.webp",
+        "src": "../../desktop-preview/assets/portraits/cast261f.webp",
+        "sha256": "29ae33a4b0647faf09aa6d72109a776b5da05d44dd9e516f4690bda2c45a2dd4"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast261a.webp",
+        "src": "../../desktop-preview/assets/portraits/cast261a.webp",
+        "sha256": "8f4a3e6b1771f097b708c20d62f86ea4e3228c30251bd017b59989b848d4e1e3"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast261b.webp",
+        "src": "../../desktop-preview/assets/portraits/cast261b.webp",
+        "sha256": "a753e0181d656ee181f33108f665b7eb31cfeac1440313139e0dd92e8f86e4be"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast261g.webp",
+        "src": "candidates/cast261g.webp",
+        "sha256": "58dad7d5b0461b10a8ee5c0f8bfcf5ef55c0491a33f9de1b99bbf9d444c975a3"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast261c.webp",
+        "src": "../../desktop-preview/assets/portraits/cast261c.webp",
+        "sha256": "5d510d799e653b60419f9aef583f5fc8ecf175b58da6bb5e90b4acd9652088f4"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast261d.webp",
+        "src": "../../desktop-preview/assets/portraits/cast261d.webp",
+        "sha256": "c3492ef58ac6507315a00686613686560ea492c24660df544a097fae2754192c"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast261e.webp",
+        "src": "../../desktop-preview/assets/portraits/cast261e.webp",
+        "sha256": "8b5119c79cd0f4c26e2ffe0980366df617e7722e0ce50fb93fe0458c7e23cf3f"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast263f.webp",
+        "src": "../../desktop-preview/assets/portraits/cast263f.webp",
+        "sha256": "8f558ef1c0eb13bba1358729ef8f3b915cea1186426351decd28e2e6be401e8b"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast263a.webp",
+        "src": "../../desktop-preview/assets/portraits/cast263a.webp",
+        "sha256": "dbe2d7c9a4b11ea0fd773ea82b722a9cea7f7a507df4310c997ba3b5de160f7c"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast263g.webp",
+        "src": "originals/cast263g.webp",
+        "sha256": "4b2d3e1274ceecb326a249a594d6cccf664a68c4e3535cde7b02f7cbe5eea785"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast263b.webp",
+        "src": "../../desktop-preview/assets/portraits/cast263b.webp",
+        "sha256": "1d32adb96b3ae90a457d2c4300045b57c96f055534c40f76369e0fb5107cc431"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast263c.webp",
+        "src": "../../desktop-preview/assets/portraits/cast263c.webp",
+        "sha256": "5ae7eed6b78537840438c531d0dd11ab0dd9a51779dfe2c38a106920e9559c66"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast263d.webp",
+        "src": "../../desktop-preview/assets/portraits/cast263d.webp",
+        "sha256": "e19e26dead0d941c76de5b61bceeb1f7846bcefb9f1cac7920e7762b43c1c94e"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast263e.webp",
+        "src": "../../desktop-preview/assets/portraits/cast263e.webp",
+        "sha256": "5d0d7d70fb684ee858d17d7a6d763798da01ef5271868e8037e2a822179ff818"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast263f.webp",
+        "src": "../../desktop-preview/assets/portraits/cast263f.webp",
+        "sha256": "8f558ef1c0eb13bba1358729ef8f3b915cea1186426351decd28e2e6be401e8b"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast263a.webp",
+        "src": "../../desktop-preview/assets/portraits/cast263a.webp",
+        "sha256": "dbe2d7c9a4b11ea0fd773ea82b722a9cea7f7a507df4310c997ba3b5de160f7c"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast263g.webp",
+        "src": "candidates/cast263g.webp",
+        "sha256": "3bb2ea1e7ad51b1ab697aa3b0b66df41e16819841fcdef46a3d2d48f70e5cb54"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast263b.webp",
+        "src": "../../desktop-preview/assets/portraits/cast263b.webp",
+        "sha256": "1d32adb96b3ae90a457d2c4300045b57c96f055534c40f76369e0fb5107cc431"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast263c.webp",
+        "src": "../../desktop-preview/assets/portraits/cast263c.webp",
+        "sha256": "5ae7eed6b78537840438c531d0dd11ab0dd9a51779dfe2c38a106920e9559c66"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast263d.webp",
+        "src": "../../desktop-preview/assets/portraits/cast263d.webp",
+        "sha256": "e19e26dead0d941c76de5b61bceeb1f7846bcefb9f1cac7920e7762b43c1c94e"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast263e.webp",
+        "src": "../../desktop-preview/assets/portraits/cast263e.webp",
+        "sha256": "5d0d7d70fb684ee858d17d7a6d763798da01ef5271868e8037e2a822179ff818"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast267f.webp",
+        "src": "../../desktop-preview/assets/portraits/cast267f.webp",
+        "sha256": "3f4278362404af790c748cd66cb05eb34a4a5a08aece55344414e848ff841353"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast267a.webp",
+        "src": "../../desktop-preview/assets/portraits/cast267a.webp",
+        "sha256": "b8e68115ca6427bbe7b711bac339d652d325f41dfc65098ce19f0201363e9d96"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast267g.webp",
+        "src": "originals/cast267g.webp",
+        "sha256": "4a353989d82e25ebb07ae4cb9ac07c256e63aeacf0cc76de664c703440744065"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast267b.webp",
+        "src": "../../desktop-preview/assets/portraits/cast267b.webp",
+        "sha256": "b6141fcfdd8eb86c83d8707411ed5a6e070f97c56960fbf2a4f5c3b189816bac"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast267c.webp",
+        "src": "../../desktop-preview/assets/portraits/cast267c.webp",
+        "sha256": "4ef358bb0ebab433e376b67b67f9da705634a76bebf2ced137efdc01ef48f2c4"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast267d.webp",
+        "src": "../../desktop-preview/assets/portraits/cast267d.webp",
+        "sha256": "ce440fe55cf8d70c788b419a3691824a316bda5a8f20d7f2047afe64fa4b5fe2"
+      },
+      {
+        "arm": "Before",
+        "file": "assets/portraits/cast267e.webp",
+        "src": "../../desktop-preview/assets/portraits/cast267e.webp",
+        "sha256": "e564aa7141ceec53fd2ab8ec59b8065203997a912fcf267f30524a7ab334d2ef"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast267f.webp",
+        "src": "../../desktop-preview/assets/portraits/cast267f.webp",
+        "sha256": "3f4278362404af790c748cd66cb05eb34a4a5a08aece55344414e848ff841353"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast267a.webp",
+        "src": "../../desktop-preview/assets/portraits/cast267a.webp",
+        "sha256": "b8e68115ca6427bbe7b711bac339d652d325f41dfc65098ce19f0201363e9d96"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast267g.webp",
+        "src": "candidates/cast267g.webp",
+        "sha256": "ab1f187adbc2931c4c83970ccd73680fe40e236a6c14345625b66ffe17b31f0d"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast267b.webp",
+        "src": "../../desktop-preview/assets/portraits/cast267b.webp",
+        "sha256": "b6141fcfdd8eb86c83d8707411ed5a6e070f97c56960fbf2a4f5c3b189816bac"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast267c.webp",
+        "src": "../../desktop-preview/assets/portraits/cast267c.webp",
+        "sha256": "4ef358bb0ebab433e376b67b67f9da705634a76bebf2ced137efdc01ef48f2c4"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast267d.webp",
+        "src": "../../desktop-preview/assets/portraits/cast267d.webp",
+        "sha256": "ce440fe55cf8d70c788b419a3691824a316bda5a8f20d7f2047afe64fa4b5fe2"
+      },
+      {
+        "arm": "After",
+        "file": "assets/portraits/cast267e.webp",
+        "src": "../../desktop-preview/assets/portraits/cast267e.webp",
+        "sha256": "e564aa7141ceec53fd2ab8ec59b8065203997a912fcf267f30524a7ab334d2ef"
+      }
+    ]
+  },
+  "qualificationWorkflow": {
+    "path": ".github/workflows/portrait-refinement-qualification.yml",
+    "sha256": "3f7a3ce6aba0ca4c1766aebb17855ea53bdfc485df8761c4f27a003794ed1014",
+    "review": "Static command review only; no hosted run claimed here",
+    "checks": [
+      "Read-only repository permissions and pinned checkout/setup/upload action references",
+      "Separate immutable baseline worktree at exact source commit",
+      "Frozen-source and candidate preservation checks before browser tests",
+      "Browser version pinned to the independently used Playwright 1.57.0",
+      "Linux and Windows matrix",
+      "Preservation checks repeat after browser checks",
+      "Failure artifacts uploaded with always()"
+    ],
+    "pending": "Hosted run must actually pass and its receipts must match the submitted head.",
+    "includesComparisonRegressionTests": true
+  },
+  "corrections": [
+    "Comparison now groups all repairs by family and binds every changed stage correctly in Before/After.",
+    "Comparison explicitly separates its fixed-size art evidence from game/approval views.",
+    "README corrected by coordinator: current ten-repair candidate is distinct from frozen audit export."
+  ],
+  "limits": [
+    "This audit does not replace full seven-stage candidate or actual-game visual acceptance.",
+    "The browser runner uses baseline-produced save fixtures and selected state-field comparisons, not a universal proof for every historical save.",
+    "No runtime, image or GitHub changes were made by this reviewer."
+  ],
+  "postGamePreservationReceipt": {
+    "path": "candidate-preservation-independent-after-game.json",
+    "sha256": "40878009453eda4751181d76d86bcd36204883578578023ff0a2c946ff1dc6d8",
+    "status": "passed",
+    "checkedAt": "2026-12-22T13:12:45.790Z"
+  },
+  "completedBrowserEvidence": {
+    "path": "game-shots-expanded/browser-receipt.json",
+    "sha256": "fc12cb7037d76069d8eda8881de80dde073b779d2dd84c2ac1c94b948d22a2b1",
+    "summary": {
+      "candidatePayloads": 10,
+      "ageBoundaryAndReloadCases": 180,
+      "crossArmBoundaryChecks": 90,
+      "dossierGeometryCases": 60,
+      "originalSaveFixtures": 10,
+      "hashedScreenshots": 140,
+      "pageAndHttpErrors": 0
+    },
+    "receiptRunnerManifestAndInventoryBindingsVerified": true,
+    "screenshotFileHashesVerified": 140,
+    "screenshotSourceInventoryBindingsVerified": true,
+    "saveFixtureHashesVerified": 10,
+    "visualAcceptance": "Not granted by this technical evidence audit"
+  },
+  "readmeSha256": "91f012760ff30cf967d8674372e379361a7a8a536664f373fe2ddbe45083996e"
+}

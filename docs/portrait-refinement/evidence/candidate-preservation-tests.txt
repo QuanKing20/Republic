@@ -1,0 +1,26 @@
+✔ exactly listed changes pass without granting artistic, gameplay, or production approval (54.95014ms)
+✔ change count is dynamic and accepts seven independently listed payloads (25.234359ms)
+✔ an unlisted portrait edit is rejected even after its inventory and current pin are recomputed (6.084185ms)
+✔ removing an original runtime path is rejected (6.9956ms)
+✔ deleting both the file and its inventory entry cannot hide a removal (4.830917ms)
+✔ an incorrect original archive is rejected (4.96357ms)
+✔ unauthorized gameplay code drift is rejected even with a recomputed inventory (2.166715ms)
+✔ a wrong current launcher pin is rejected (2.97432ms)
+✔ changing a historical pin is rejected while the current pin remains correct (2.59323ms)
+✔ launcher behavior edits cannot accompany an otherwise legitimate pin update (2.856638ms)
+✔ the source PNG must be the exact manifest-bound original (4.537598ms)
+✔ incorrect declared dimensions are rejected independently of a matching asset hash (3.274685ms)
+✔ the archived candidate WebP must equal the active runtime bytes (5.898467ms)
+✔ a portrait cannot be relabeled into a different age band (5.79662ms)
+✔ duplicate change records cannot inflate approved payload counts (3.458611ms)
+✔ an extra runtime file is rejected even when absent from the inventory (2.661282ms)
+✔ a symbolic link cannot substitute for an approved payload (3.573467ms)
+✔ production entry point refuses a synthetic baseline; no CLI pin override exists (5.171858ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 359.119764

@@ -1,0 +1,739 @@
+{
+  "schema": "republic.portrait-native-hold-triage/1",
+  "reviewer": "/root/portrait_research",
+  "date": "2026-12-22",
+  "sourceCommit": "1273a42582c2ce146fef4530e7f6c9be4e93ab25",
+  "inventorySha256": "b165536c936d53c81f87ec287c711758885f5f1719cfaf1f5530ed8c15078dcc",
+  "sourceContactReport": "evidence/screening-001-020.json",
+  "scope": "Native a/g/b confirmation of the 12 remaining contact holds; separate native review of two encoded candidate exports.",
+  "coverage": {
+    "familiesTriaged": 12,
+    "originalNativeFilesViewed": 36,
+    "encodedCandidatesViewed": 2,
+    "actualGameViewsByThisReviewer": 0
+  },
+  "summary": {
+    "advisory-uncertain": 7,
+    "confirmed-material-continuity-defect": 5
+  },
+  "priorityOrder": [
+    "cast049g",
+    "cast175g",
+    "cast047g",
+    "cast095g",
+    "cast195g"
+  ],
+  "limitations": [
+    "Decisions are visual art-continuity judgments, not reliable inference of exact ages.",
+    "Natural asymmetry, hairstyle, facial hair, and small native source dimensions are not automatic defects.",
+    "Every triaged g was compared with both a and b at native resolution; no blanket rule was applied to textured g stages.",
+    "This report refines the earlier contact-level suspicion but does not grant full-family or actual-game acceptance.",
+    "Original files and earlier hash-bound contact evidence were preserved."
+  ],
+  "families": [
+    {
+      "id": "cast025",
+      "flaggedFile": "assets/portraits/cast025g.webp",
+      "decision": "advisory-uncertain",
+      "repairPriority": null,
+      "confidence": "moderate",
+      "details": [
+        "The g has more finely described skin texture, but b itself has conspicuous brow/under-eye definition, angular cheek shaping, and pronounced neck planes.",
+        "Native comparison does not establish a material age-order reversal beyond treatment and expression differences. Identity remains recognizable."
+      ],
+      "recommendedNextAction": "Retain the original pending actual-size comparison; do not regenerate solely to remove texture.",
+      "nativeFiles": [
+        {
+          "role": "preceding-stage",
+          "file": "catalog/desktop-preview/assets/portraits/cast025a.webp",
+          "assetPath": "assets/portraits/cast025a.webp",
+          "ageBand": "25–34",
+          "sha256": "de21baf4fa7d6118e917daa0eebc45b6cf05323a580fa50076f1de4dfae2541a",
+          "dimensions": [
+            640,
+            800
+          ],
+          "viewedWith": "view_image",
+          "nativeChecked": true
+        },
+        {
+          "role": "flagged-intermediate-stage",
+          "file": "catalog/desktop-preview/assets/portraits/cast025g.webp",
+          "assetPath": "assets/portraits/cast025g.webp",
+          "ageBand": "35–44",
+          "sha256": "161008a69c71f8b14a98c893fb57ec7d57ca303f1124b11010ce7f6191386e46",
+          "dimensions": [
+            266,
+            336
+          ],
+          "viewedWith": "view_image",
+          "nativeChecked": true
+        },
+        {
+          "role": "following-stage",
+          "file": "catalog/desktop-preview/assets/portraits/cast025b.webp",
+          "assetPath": "assets/portraits/cast025b.webp",
+          "ageBand": "45–54",
+          "sha256": "4e54125d635a8da4cdf38ca9ea35ecb469140039c44cba9248db341d0fe62dfd",
+          "dimensions": [
+            640,
+            800
+          ],
+          "viewedWith": "view_image",
+          "nativeChecked": true
+        }
+      ],
+      "actualGameStatus": "unreviewed",
+      "familyAcceptance": "not-granted"
+    },
+    {
+      "id": "cast047",
+      "flaggedFile": "assets/portraits/cast047g.webp",
+      "decision": "confirmed-material-continuity-defect",
+      "repairPriority": 3,
+      "confidence": "moderate",
+      "details": [
+        "The intermediate g combines stronger horizontal forehead/under-eye lines with a leaner lower face and thinner-looking mouth than following b.",
+        "The following b returns to a smoother upper face and fuller mouth/cheek treatment; the cumulative change is more than a hair or texture difference."
+      ],
+      "recommendedNextAction": "Refine only g using a and b as the identity/continuity anchors; reduce the excess mature upper-face/lower-face treatment while keeping its intended intermediate appearance.",
+      "nativeFiles": [
+        {
+          "role": "preceding-stage",
+          "file": "catalog/desktop-preview/assets/portraits/cast047a.webp",
+          "assetPath": "assets/portraits/cast047a.webp",
+          "ageBand": "25–34",
+          "sha256": "d32a57362971ce03c0fc19c0200433a3df24636406db3573963d16f8205d7da2",
+          "dimensions": [
+            640,
+            800
+          ],
+          "viewedWith": "view_image",
+          "nativeChecked": true
+        },
+        {
+          "role": "flagged-intermediate-stage",
+          "file": "catalog/desktop-preview/assets/portraits/cast047g.webp",
+          "assetPath": "assets/portraits/cast047g.webp",
+          "ageBand": "35–44",
+          "sha256": "90fe730bf65405dba728843cce79b49f24515bc4733b87a7b36ae66ef7649400",
+          "dimensions": [
+            268,
+            336
+          ],
+          "viewedWith": "view_image",
+          "nativeChecked": true
+        },
+        {
+          "role": "following-stage",
+          "file": "catalog/desktop-preview/assets/portraits/cast047b.webp",
+          "assetPath": "assets/portraits/cast047b.webp",
+          "ageBand": "45–54",
+          "sha256": "890e773d0325d5f95a287b7893e674603b1661521a4c9ebc82f65af9277091f1",
+          "dimensions": [
+            640,
+            800
+          ],
+          "viewedWith": "view_image",
+          "nativeChecked": true
+        }
+      ],
+      "actualGameStatus": "unreviewed",
+      "familyAcceptance": "not-granted"
+    },
+    {
+      "id": "cast049",
+      "flaggedFile": "assets/portraits/cast049g.webp",
+      "decision": "confirmed-material-continuity-defect",
+      "repairPriority": 1,
+      "confidence": "high",
+      "details": [
+        "The g has stronger forehead/glabellar lines, under-eye folds, and a thinner mouth/lower-cheek treatment than following b.",
+        "The b image has a notably smoother forehead and fuller lower face. The intermediate stage visibly overshoots the surrounding progression."
+      ],
+      "recommendedNextAction": "Refine g against a/b, preserving face shape, pose, curls, and tan jacket while reducing the multi-region overstatement of mature facial cues.",
+      "nativeFiles": [
+        {
+          "role": "preceding-stage",
+          "file": "catalog/desktop-preview/assets/portraits/cast049a.webp",
+          "assetPath": "assets/portraits/cast049a.webp",
+          "ageBand": "25–34",
+          "sha256": "be129fc7baad6ff97dbd7b8b67ae5a03ab8f099ae46602759d7a82af4cf28520",
+          "dimensions": [
+            640,
+            800
+          ],
+          "viewedWith": "view_image",
+          "nativeChecked": true
+        },
+        {
+          "role": "flagged-intermediate-stage",
+          "file": "catalog/desktop-preview/assets/portraits/cast049g.webp",
+          "assetPath": "assets/portraits/cast049g.webp",
+          "ageBand": "35–44",
+          "sha256": "87a012c6ecf86b9078130911cc808bad9932b526e11f047fe866aeaa63db4db7",
+          "dimensions": [
+            268,
+            336
+          ],
+          "viewedWith": "view_image",
+          "nativeChecked": true
+        },
+        {
+          "role": "following-stage",
+          "file": "catalog/desktop-preview/assets/portraits/cast049b.webp",
+          "assetPath": "assets/portraits/cast049b.webp",
+          "ageBand": "45–54",
+          "sha256": "97504dfa23821068495f0f95aa89e5931d702a7283858fe8c480c7968e9a95bf",
+          "dimensions": [
+            640,
+            800
+          ],
+          "viewedWith": "view_image",
+          "nativeChecked": true
+        }
+      ],
+      "actualGameStatus": "unreviewed",
+      "familyAcceptance": "not-granted"
+    },
+    {
+      "id": "cast065",
+      "flaggedFile": "assets/portraits/cast065g.webp",
+      "decision": "advisory-uncertain",
+      "repairPriority": null,
+      "confidence": "moderate",
+      "details": [
+        "The g has detailed skin texture and central brow lines, but b already has strong central-brow, nasolabial, and neck shaping.",
+        "On native inspection the b can still read as the later stage; the contact alarm is insufficient to confirm a material reversal."
+      ],
+      "recommendedNextAction": "Retain and compare in the actual UI; do not flatten natural facial lines or change the hairstyle to force uniformity.",
+      "nativeFiles": [
+        {
+          "role": "preceding-stage",
+          "file": "catalog/desktop-preview/assets/portraits/cast065a.webp",
+          "assetPath": "assets/portraits/cast065a.webp",
+          "ageBand": "25–34",
+          "sha256": "cc44bcb6d7e6e86272ce383b8a92386b74df01fbd5cb27eef842db368bdca192",
+          "dimensions": [
+            640,
+            800
+          ],
+          "viewedWith": "view_image",
+          "nativeChecked": true
+        },
+        {
+          "role": "flagged-intermediate-stage",
+          "file": "catalog/desktop-preview/assets/portraits/cast065g.webp",
+          "assetPath": "assets/portraits/cast065g.webp",
+          "ageBand": "35–44",
+          "sha256": "1ea604c144aee1186f663e754831d1c8fd2618539dc4426b3c149093152e8778",
+          "dimensions": [
+            268,
+            336
+          ],
+          "viewedWith": "view_image",
+          "nativeChecked": true
+        },
+        {
+          "role": "following-stage",
+          "file": "catalog/desktop-preview/assets/portraits/cast065b.webp",
+          "assetPath": "assets/portraits/cast065b.webp",
+          "ageBand": "45–54",
+          "sha256": "f4b567f6c921346f8630de6790591998118d964f5fa2967159682cca0f6857a1",
+          "dimensions": [
+            640,
+            800
+          ],
+          "viewedWith": "view_image",
+          "nativeChecked": true
+        }
+      ],
+      "actualGameStatus": "unreviewed",
+      "familyAcceptance": "not-granted"
+    },
+    {
+      "id": "cast095",
+      "flaggedFile": "assets/portraits/cast095g.webp",
+      "decision": "confirmed-material-continuity-defect",
+      "repairPriority": 4,
+      "confidence": "moderate",
+      "details": [
+        "The g has a narrower eye aperture and a longer/slimmer-looking lower face and thinner mouth than the consistent a/b references.",
+        "This weakens the intended likeness bridge between a and b; the concern is facial-structure continuity rather than simply fine skin texture or a claimed exact age."
+      ],
+      "recommendedNextAction": "Refine g with both a and b as likeness references; retain the short hair, earrings, pose, and clothing while restoring compatible eye/mouth/lower-face proportions.",
+      "nativeFiles": [
+        {
+          "role": "preceding-stage",
+          "file": "catalog/desktop-preview/assets/portraits/cast095a.webp",
+          "assetPath": "assets/portraits/cast095a.webp",
+          "ageBand": "25–34",
+          "sha256": "78a6c39ac2dba5c9d9971b9cce26088bc9bfe1b640a737b9c0f68885ba437e8f",
+          "dimensions": [
+            640,
+            800
+          ],
+          "viewedWith": "view_image",
+          "nativeChecked": true
+        },
+        {
+          "role": "flagged-intermediate-stage",
+          "file": "catalog/desktop-preview/assets/portraits/cast095g.webp",
+          "assetPath": "assets/portraits/cast095g.webp",
+          "ageBand": "35–44",
+          "sha256": "aea33bf5ca0c615307fad2291b6bafed9aad67e15e1556823df8bfa1358b1f89",
+          "dimensions": [
+            268,
+            336
+          ],
+          "viewedWith": "view_image",
+          "nativeChecked": true
+        },
+        {
+          "role": "following-stage",
+          "file": "catalog/desktop-preview/assets/portraits/cast095b.webp",
+          "assetPath": "assets/portraits/cast095b.webp",
+          "ageBand": "45–54",
+          "sha256": "dbc0e16ccddb9dc495aa955d14e8daa35ece4f0680fb8bee13c3c4a5cec2fbf1",
+          "dimensions": [
+            640,
+            800
+          ],
+          "viewedWith": "view_image",
+          "nativeChecked": true
+        }
+      ],
+      "actualGameStatus": "unreviewed",
+      "familyAcceptance": "not-granted"
+    },
+    {
+      "id": "cast136",
+      "flaggedFile": "assets/portraits/cast136g.webp",
+      "decision": "advisory-uncertain",
+      "repairPriority": null,
+      "confidence": "moderate",
+      "details": [
+        "The g has more detailed forehead/eye lines, but b retains clear under-eye and nasolabial folds and comparable mature face shaping.",
+        "Expression, lighting, and surface-detail differences explain much of the contact-level alarm; a material reversal is not established."
+      ],
+      "recommendedNextAction": "Keep advisory status and compare at actual display size before choosing an edit.",
+      "nativeFiles": [
+        {
+          "role": "preceding-stage",
+          "file": "catalog/desktop-preview/assets/portraits/cast136a.webp",
+          "assetPath": "assets/portraits/cast136a.webp",
+          "ageBand": "25–34",
+          "sha256": "15721b7475bd089d03caf3e19146893b57e5e29aea0d81a0ac6ea2962844699b",
+          "dimensions": [
+            640,
+            800
+          ],
+          "viewedWith": "view_image",
+          "nativeChecked": true
+        },
+        {
+          "role": "flagged-intermediate-stage",
+          "file": "catalog/desktop-preview/assets/portraits/cast136g.webp",
+          "assetPath": "assets/portraits/cast136g.webp",
+          "ageBand": "35–44",
+          "sha256": "c474d81c5525ee1e8d7abbc96b447d87470a08381f93fb7a83da0698e9034d21",
+          "dimensions": [
+            268,
+            336
+          ],
+          "viewedWith": "view_image",
+          "nativeChecked": true
+        },
+        {
+          "role": "following-stage",
+          "file": "catalog/desktop-preview/assets/portraits/cast136b.webp",
+          "assetPath": "assets/portraits/cast136b.webp",
+          "ageBand": "45–54",
+          "sha256": "207f2033b267f8d1e1c3af719e104da8ef8b36e8771156bd320dfbd78ef719e4",
+          "dimensions": [
+            640,
+            800
+          ],
+          "viewedWith": "view_image",
+          "nativeChecked": true
+        }
+      ],
+      "actualGameStatus": "unreviewed",
+      "familyAcceptance": "not-granted"
+    },
+    {
+      "id": "cast175",
+      "flaggedFile": "assets/portraits/cast175g.webp",
+      "decision": "confirmed-material-continuity-defect",
+      "repairPriority": 2,
+      "confidence": "high",
+      "details": [
+        "The g has a cumulative increase in forehead, outer-eye, mouth/cheek, and neck line treatment relative to b.",
+        "The following b returns to a fuller, smoother cheek/lower-face appearance despite keeping a similar smile; the intermediate stage reads disproportionately mature."
+      ],
+      "recommendedNextAction": "Refine g using a/b references, retaining identity and the green jacket while reducing the excess multi-region aging treatment.",
+      "nativeFiles": [
+        {
+          "role": "preceding-stage",
+          "file": "catalog/desktop-preview/assets/portraits/cast175a.webp",
+          "assetPath": "assets/portraits/cast175a.webp",
+          "ageBand": "25–34",
+          "sha256": "214d556f052f35a2d152e241963b332ed6be3ef33916a4ab82fec2d44f3eb812",
+          "dimensions": [
+            640,
+            800
+          ],
+          "viewedWith": "view_image",
+          "nativeChecked": true
+        },
+        {
+          "role": "flagged-intermediate-stage",
+          "file": "catalog/desktop-preview/assets/portraits/cast175g.webp",
+          "assetPath": "assets/portraits/cast175g.webp",
+          "ageBand": "35–44",
+          "sha256": "4756be081ebe3ba84bd00d5a8675a17d34a97375af4c220f8b809cf7f23dc9a0",
+          "dimensions": [
+            268,
+            336
+          ],
+          "viewedWith": "view_image",
+          "nativeChecked": true
+        },
+        {
+          "role": "following-stage",
+          "file": "catalog/desktop-preview/assets/portraits/cast175b.webp",
+          "assetPath": "assets/portraits/cast175b.webp",
+          "ageBand": "45–54",
+          "sha256": "343803116b625669a5e83f07838d4b25b1957a0ea7681783d8ab27cd6b057199",
+          "dimensions": [
+            640,
+            800
+          ],
+          "viewedWith": "view_image",
+          "nativeChecked": true
+        }
+      ],
+      "actualGameStatus": "unreviewed",
+      "familyAcceptance": "not-granted"
+    },
+    {
+      "id": "cast179",
+      "flaggedFile": "assets/portraits/cast179g.webp",
+      "decision": "advisory-uncertain",
+      "repairPriority": null,
+      "confidence": "moderate",
+      "details": [
+        "The g has more texture and a different light/contrast treatment, but b already shows prominent nasolabial folds and angular cheek shaping.",
+        "Native inspection does not separate a true age-order defect confidently from style, lighting, and expression."
+      ],
+      "recommendedNextAction": "Retain as an advisory; judge in the actual UI before any replacement.",
+      "nativeFiles": [
+        {
+          "role": "preceding-stage",
+          "file": "catalog/desktop-preview/assets/portraits/cast179a.webp",
+          "assetPath": "assets/portraits/cast179a.webp",
+          "ageBand": "25–34",
+          "sha256": "be4d51bf9777fdb51af5fc5d2ad37675651847d1dff0d5cb777018d671db2ca4",
+          "dimensions": [
+            640,
+            800
+          ],
+          "viewedWith": "view_image",
+          "nativeChecked": true
+        },
+        {
+          "role": "flagged-intermediate-stage",
+          "file": "catalog/desktop-preview/assets/portraits/cast179g.webp",
+          "assetPath": "assets/portraits/cast179g.webp",
+          "ageBand": "35–44",
+          "sha256": "6b09b7912f1cc9abb548a2bdd02c5c3ea0af37ae33fa65e190f3d1a626861fb5",
+          "dimensions": [
+            268,
+            336
+          ],
+          "viewedWith": "view_image",
+          "nativeChecked": true
+        },
+        {
+          "role": "following-stage",
+          "file": "catalog/desktop-preview/assets/portraits/cast179b.webp",
+          "assetPath": "assets/portraits/cast179b.webp",
+          "ageBand": "45–54",
+          "sha256": "36733052bafe211ea891928dc7f7771d47f9fe18dbe349f450fda54446024fd0",
+          "dimensions": [
+            640,
+            800
+          ],
+          "viewedWith": "view_image",
+          "nativeChecked": true
+        }
+      ],
+      "actualGameStatus": "unreviewed",
+      "familyAcceptance": "not-granted"
+    },
+    {
+      "id": "cast194",
+      "flaggedFile": "assets/portraits/cast194g.webp",
+      "decision": "advisory-uncertain",
+      "repairPriority": null,
+      "confidence": "moderate",
+      "details": [
+        "The b has substantial forehead/glabellar folds, under-eye shaping, and mature mouth/lower-face treatment comparable to g.",
+        "The g looks more finely textured, but texture or hair color alone does not prove it is out of sequence."
+      ],
+      "recommendedNextAction": "Do not repair solely from the contact-sheet age impression; retain for actual-size art-direction comparison.",
+      "nativeFiles": [
+        {
+          "role": "preceding-stage",
+          "file": "catalog/desktop-preview/assets/portraits/cast194a.webp",
+          "assetPath": "assets/portraits/cast194a.webp",
+          "ageBand": "25–34",
+          "sha256": "1a3d04656e58ddfb7f4205b991580920a42681d62da219839b62dfd8aba136fa",
+          "dimensions": [
+            640,
+            800
+          ],
+          "viewedWith": "view_image",
+          "nativeChecked": true
+        },
+        {
+          "role": "flagged-intermediate-stage",
+          "file": "catalog/desktop-preview/assets/portraits/cast194g.webp",
+          "assetPath": "assets/portraits/cast194g.webp",
+          "ageBand": "35–44",
+          "sha256": "763f4c5036eeebad8f3ffa80437e98c6148a7b777a492e06f87e4031b7bf56be",
+          "dimensions": [
+            268,
+            336
+          ],
+          "viewedWith": "view_image",
+          "nativeChecked": true
+        },
+        {
+          "role": "following-stage",
+          "file": "catalog/desktop-preview/assets/portraits/cast194b.webp",
+          "assetPath": "assets/portraits/cast194b.webp",
+          "ageBand": "45–54",
+          "sha256": "83448ac11fb3dd973c4b29eb0aed592a528c6b16fe73db268149dad88334f67f",
+          "dimensions": [
+            640,
+            800
+          ],
+          "viewedWith": "view_image",
+          "nativeChecked": true
+        }
+      ],
+      "actualGameStatus": "unreviewed",
+      "familyAcceptance": "not-granted"
+    },
+    {
+      "id": "cast195",
+      "flaggedFile": "assets/portraits/cast195g.webp",
+      "decision": "confirmed-material-continuity-defect",
+      "repairPriority": 5,
+      "confidence": "moderate",
+      "details": [
+        "The g combines more pronounced under-eye/smile-area treatment with conspicuous transverse neck creases and reduced cheek fullness.",
+        "The following b has smoother neck planes and a fuller cheek treatment despite its own age lines. This is a visible continuity inconsistency, weaker than the top-ranked cases."
+      ],
+      "recommendedNextAction": "After higher-priority candidates, refine g against a/b to reduce excess neck/under-eye treatment without changing the recognizable smile, hair, jewelry, or clothing.",
+      "nativeFiles": [
+        {
+          "role": "preceding-stage",
+          "file": "catalog/desktop-preview/assets/portraits/cast195a.webp",
+          "assetPath": "assets/portraits/cast195a.webp",
+          "ageBand": "25–34",
+          "sha256": "c0c598e36646929f4815e268f47f2e2bcf976e0a3e19b98d1805459e2bf0e7e0",
+          "dimensions": [
+            640,
+            800
+          ],
+          "viewedWith": "view_image",
+          "nativeChecked": true
+        },
+        {
+          "role": "flagged-intermediate-stage",
+          "file": "catalog/desktop-preview/assets/portraits/cast195g.webp",
+          "assetPath": "assets/portraits/cast195g.webp",
+          "ageBand": "35–44",
+          "sha256": "f181c62e976d385b21672100ba98823c594b779c9e926bef0b8d7f73f2f234db",
+          "dimensions": [
+            268,
+            336
+          ],
+          "viewedWith": "view_image",
+          "nativeChecked": true
+        },
+        {
+          "role": "following-stage",
+          "file": "catalog/desktop-preview/assets/portraits/cast195b.webp",
+          "assetPath": "assets/portraits/cast195b.webp",
+          "ageBand": "45–54",
+          "sha256": "0a845dc332d724e78225292b8c8656ce8df0ddbe796605aded34598a603f4ebf",
+          "dimensions": [
+            640,
+            800
+          ],
+          "viewedWith": "view_image",
+          "nativeChecked": true
+        }
+      ],
+      "actualGameStatus": "unreviewed",
+      "familyAcceptance": "not-granted"
+    },
+    {
+      "id": "cast206",
+      "flaggedFile": "assets/portraits/cast206g.webp",
+      "decision": "advisory-uncertain",
+      "repairPriority": null,
+      "confidence": "moderate",
+      "details": [
+        "The b already has visible forehead lines, crow-foot/under-eye folds, and smile/neck definition comparable to g.",
+        "The g difference is dominated by texture, warmth, and expression rather than a clearly established material aging reversal."
+      ],
+      "recommendedNextAction": "Retain the original and compare in actual gameplay before selecting an art repair.",
+      "nativeFiles": [
+        {
+          "role": "preceding-stage",
+          "file": "catalog/desktop-preview/assets/portraits/cast206a.webp",
+          "assetPath": "assets/portraits/cast206a.webp",
+          "ageBand": "25–34",
+          "sha256": "6c4b83ec80057ee7f2b8c05782f77af58cc25e8170ff759cee5b4d7a6cc6dd99",
+          "dimensions": [
+            640,
+            800
+          ],
+          "viewedWith": "view_image",
+          "nativeChecked": true
+        },
+        {
+          "role": "flagged-intermediate-stage",
+          "file": "catalog/desktop-preview/assets/portraits/cast206g.webp",
+          "assetPath": "assets/portraits/cast206g.webp",
+          "ageBand": "35–44",
+          "sha256": "eb0e347773013f990cb8409532a2a7d666780a4e3a21a0476c4213bcaa6c9b8e",
+          "dimensions": [
+            268,
+            336
+          ],
+          "viewedWith": "view_image",
+          "nativeChecked": true
+        },
+        {
+          "role": "following-stage",
+          "file": "catalog/desktop-preview/assets/portraits/cast206b.webp",
+          "assetPath": "assets/portraits/cast206b.webp",
+          "ageBand": "45–54",
+          "sha256": "00b9462b8941756822bc1c50238c6dd6e3513ed7916ecada0798e3ed3d055858",
+          "dimensions": [
+            640,
+            800
+          ],
+          "viewedWith": "view_image",
+          "nativeChecked": true
+        }
+      ],
+      "actualGameStatus": "unreviewed",
+      "familyAcceptance": "not-granted"
+    },
+    {
+      "id": "cast234",
+      "flaggedFile": "assets/portraits/cast234g.webp",
+      "decision": "advisory-uncertain",
+      "repairPriority": null,
+      "confidence": "moderate",
+      "details": [
+        "The b has strong central-brow/forehead folds, under-eye definition, and mature cheek/mouth shaping; it does not clearly read as younger than g at native size.",
+        "Differences in fine texture, hair, and lighting are insufficient on their own to establish the contact-level suspected reversal."
+      ],
+      "recommendedNextAction": "Retain advisory status; no automatic replacement recommended.",
+      "nativeFiles": [
+        {
+          "role": "preceding-stage",
+          "file": "catalog/desktop-preview/assets/portraits/cast234a.webp",
+          "assetPath": "assets/portraits/cast234a.webp",
+          "ageBand": "25–34",
+          "sha256": "3dc33a8a97b3b872488117c095436877967a17aa59d4d4fa1b4a47b210cd2e56",
+          "dimensions": [
+            640,
+            800
+          ],
+          "viewedWith": "view_image",
+          "nativeChecked": true
+        },
+        {
+          "role": "flagged-intermediate-stage",
+          "file": "catalog/desktop-preview/assets/portraits/cast234g.webp",
+          "assetPath": "assets/portraits/cast234g.webp",
+          "ageBand": "35–44",
+          "sha256": "e6455b099d43a26b4f490ee7539e4dcf8684ae5958d73b5fcc1df97a8512f3a5",
+          "dimensions": [
+            268,
+            336
+          ],
+          "viewedWith": "view_image",
+          "nativeChecked": true
+        },
+        {
+          "role": "following-stage",
+          "file": "catalog/desktop-preview/assets/portraits/cast234b.webp",
+          "assetPath": "assets/portraits/cast234b.webp",
+          "ageBand": "45–54",
+          "sha256": "04cd53a11410eb3f674c1b0c89f7f1b64c2730a2844b73c5804abb0cd23abfe9",
+          "dimensions": [
+            640,
+            800
+          ],
+          "viewedWith": "view_image",
+          "nativeChecked": true
+        }
+      ],
+      "actualGameStatus": "unreviewed",
+      "familyAcceptance": "not-granted"
+    }
+  ],
+  "encodedCandidates": [
+    {
+      "id": "new09",
+      "file": "source/docs/portrait-refinement/candidates/new09g.webp",
+      "sha256": "01713ee9481775b6903203358adb1db92f7f4520a9be0f54d19aeb34489a896f",
+      "dimensions": [
+        1122,
+        1402
+      ],
+      "rawPng": "/workspace/scratch/5911303a9338/generated_images/exec-12098f48-4d4c-4bd6-9247-27628597f2c5.png",
+      "rawPngSha256": "d4ce07a646a7d0b52de27f5d0fa073940b46ae29f954988179c9b075ca5993eb",
+      "nativeChecked": true,
+      "viewedWith": "view_image",
+      "decision": "native-export-art-accepted",
+      "details": [
+        "The encoded WebP was visually inspected at its native resolution.",
+        "No material compression artifacts, new anatomy issue, identity drift, or changed framing were observed relative to the previously reviewed PNG.",
+        "The earlier native art verdict carries over to this exact encoded hash."
+      ],
+      "actualGameStatus": "unreviewed-by-this-reviewer",
+      "productionApproval": false
+    },
+    {
+      "id": "new23",
+      "file": "source/docs/portrait-refinement/candidates/new23g.webp",
+      "sha256": "96e67f2d30c80560e830a7879557ee70f3cebe3611fe5e819fcd1da8794ba0b6",
+      "dimensions": [
+        1122,
+        1402
+      ],
+      "rawPng": "/workspace/scratch/5911303a9338/generated_images/exec-36075516-9a1a-4c7b-9a00-725afd725d1a.png",
+      "rawPngSha256": "28e1a96ce685c6b943e94f0603478fe6ac331134a9a3b741e73d184cdd33a98d",
+      "nativeChecked": true,
+      "viewedWith": "view_image",
+      "decision": "native-export-art-accepted",
+      "details": [
+        "The encoded WebP was visually inspected at its native resolution.",
+        "No material compression artifacts, new anatomy issue, identity drift, or changed framing were observed relative to the previously reviewed PNG.",
+        "The earlier native art verdict carries over to this exact encoded hash."
+      ],
+      "actualGameStatus": "unreviewed-by-this-reviewer",
+      "productionApproval": false
+    }
+  ]
+}

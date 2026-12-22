@@ -1,0 +1,2447 @@
+{
+  "schema": "republic.portrait-contact-screening/1",
+  "reviewer": "/root/portrait_research",
+  "date": "2026-12-22",
+  "sourceCommit": "1273a42582c2ce146fef4530e7f6c9be4e93ab25",
+  "inventorySha256": "b165536c936d53c81f87ec287c711758885f5f1719cfaf1f5530ed8c15078dcc",
+  "assignedPages": [
+    1,
+    20
+  ],
+  "assignedFamilyIndices": [
+    0,
+    79
+  ],
+  "coverage": {
+    "pagesViewed": 20,
+    "familiesScreened": 80,
+    "stagesScreened": 560,
+    "nativeOriginalsInspected": 10,
+    "actualGameViewsInspected": 0
+  },
+  "summary": {
+    "advisory": 29,
+    "hold": 14,
+    "no-material-issue-seen": 37
+  },
+  "limitations": [
+    "Contact screening is not native-detail or actual-game acceptance.",
+    "No exact ages were inferred; judgments concern relative continuity of the ordered family.",
+    "Natural asymmetry, hairstyle changes, facial-hair changes, and small source dimensions alone were not treated as artistic failures.",
+    "Except the explicitly native-checked files, flagged stages require native confirmation before a repair is selected.",
+    "No original images were changed. Candidate reviews are separate and do not alter baseline screening verdicts."
+  ],
+  "pageEvidence": [
+    {
+      "page": 1,
+      "file": "evidence/catalog-pages/page-001.png",
+      "sha256": "71711772d6445de21e8aa7637e3e19b1a832461b96b5a98e387ece3c3cce937a",
+      "viewedWith": "view_image"
+    },
+    {
+      "page": 2,
+      "file": "evidence/catalog-pages/page-002.png",
+      "sha256": "2bc9fbb3a963595d9bc1f1a4a950ff78681b70be5f3e908d1db9d6780c6b53c5",
+      "viewedWith": "view_image"
+    },
+    {
+      "page": 3,
+      "file": "evidence/catalog-pages/page-003.png",
+      "sha256": "82dfac4f3dcca3bd39af5d37ea9d6ae50a630ac3bddf0c5c21097f115bcc6649",
+      "viewedWith": "view_image"
+    },
+    {
+      "page": 4,
+      "file": "evidence/catalog-pages/page-004.png",
+      "sha256": "f33461b5c9d14590c29818d8a72ebd389fa131be2ea0e0537ed3416ff444f7bd",
+      "viewedWith": "view_image"
+    },
+    {
+      "page": 5,
+      "file": "evidence/catalog-pages/page-005.png",
+      "sha256": "9683cff8a33d933fe3a1a295a9f5d7635a7f297a2c25819bb538c8303f14322a",
+      "viewedWith": "view_image"
+    },
+    {
+      "page": 6,
+      "file": "evidence/catalog-pages/page-006.png",
+      "sha256": "d1c40e9afeb7640cf26b1ccdc4e20421752c3275d87db88e006d8f925bf341b8",
+      "viewedWith": "view_image"
+    },
+    {
+      "page": 7,
+      "file": "evidence/catalog-pages/page-007.png",
+      "sha256": "9227dc7037a9ee70581ff86d3b912aafd60922bed29d758f9c00518b6bb58b4c",
+      "viewedWith": "view_image"
+    },
+    {
+      "page": 8,
+      "file": "evidence/catalog-pages/page-008.png",
+      "sha256": "5cfd263380bbc903a54cd9d93605d3ca359fbaf5d0219dcf1ca07b1358062520",
+      "viewedWith": "view_image"
+    },
+    {
+      "page": 9,
+      "file": "evidence/catalog-pages/page-009.png",
+      "sha256": "0a0940cb8217301fab2e7802a209d596f0d9b90ff25654365cbf80f16561dcfb",
+      "viewedWith": "view_image"
+    },
+    {
+      "page": 10,
+      "file": "evidence/catalog-pages/page-010.png",
+      "sha256": "2aefbb4c6072dcc3f99a25cc9e038201027d58ae1b24e9ed03a328468a0899a8",
+      "viewedWith": "view_image"
+    },
+    {
+      "page": 11,
+      "file": "evidence/catalog-pages/page-011.png",
+      "sha256": "babd8f724a7e1d49f5f7210ba255ad822fdc0e2ef5432d6b14d07a1bd2e8fc5b",
+      "viewedWith": "view_image"
+    },
+    {
+      "page": 12,
+      "file": "evidence/catalog-pages/page-012.png",
+      "sha256": "ae9638d0b5a0e5f6a96e5603c74c0d824c5330674e016997a0f8388ac9ca078d",
+      "viewedWith": "view_image"
+    },
+    {
+      "page": 13,
+      "file": "evidence/catalog-pages/page-013.png",
+      "sha256": "207b8f64cd430e1c81600039338111499166fe0ef878ed8f88f2f51f1c08fce3",
+      "viewedWith": "view_image"
+    },
+    {
+      "page": 14,
+      "file": "evidence/catalog-pages/page-014.png",
+      "sha256": "2b07ce7f78c39134efcab28576bc81248679f37af4d4ee2a3aa6a00ec7ab4084",
+      "viewedWith": "view_image"
+    },
+    {
+      "page": 15,
+      "file": "evidence/catalog-pages/page-015.png",
+      "sha256": "2fbb40d6e07633c55eb1224adaadb22c1d841e8010739ee9686dc643a8be0e97",
+      "viewedWith": "view_image"
+    },
+    {
+      "page": 16,
+      "file": "evidence/catalog-pages/page-016.png",
+      "sha256": "11044e778a03c5ea55ee1c917c6e4c1390333f8fce55d29947b32f201585ef0f",
+      "viewedWith": "view_image"
+    },
+    {
+      "page": 17,
+      "file": "evidence/catalog-pages/page-017.png",
+      "sha256": "67e356f45e56fa84cc042dfc9a5ba5aaf228f7bb5648e572ae67626c82ac87b3",
+      "viewedWith": "view_image"
+    },
+    {
+      "page": 18,
+      "file": "evidence/catalog-pages/page-018.png",
+      "sha256": "87b2918f6dc89c928c5bdb2fa07bd5a9b91d73895c8e3cbc173640b8164c15d4",
+      "viewedWith": "view_image"
+    },
+    {
+      "page": 19,
+      "file": "evidence/catalog-pages/page-019.png",
+      "sha256": "74e05f23179ae4a6d5bdcddb031ef979741e72b00845e76bc68ca9040a0e48b1",
+      "viewedWith": "view_image"
+    },
+    {
+      "page": 20,
+      "file": "evidence/catalog-pages/page-020.png",
+      "sha256": "4659f5a72a3e9e4e3974454f1ecef34ab718727a35e64c52660372107c650808",
+      "viewedWith": "view_image"
+    }
+  ],
+  "families": [
+    {
+      "id": "unique05",
+      "page": 1,
+      "screening": "advisory",
+      "notes": [
+        "Identity remains recognizable; the inserted g has stronger cheek/eye definition than b, a mild continuity concern rather than an anatomy failure."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/unique05g.webp",
+          "sha256": "80ee2ca88a089a06a7cdc6a851f6f320941f203fdcc4756a86aea4c8c75f18db",
+          "ageBand": "35–44",
+          "reason": "Check the g-to-b change in cheek and eye-line treatment against the intended age progression.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "71711772d6445de21e8aa7637e3e19b1a832461b96b5a98e387ece3c3cce937a",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/unique05f.webp": "a1ab1211990ce23bc446c2e7f44a31c12ebfefece783defff94496669ddb0c56",
+        "assets/portraits/unique05a.webp": "36a8a9d34746b6cd3ec027a17ecb7cd2a34bb910493b0087487e5d9fdff047e0",
+        "assets/portraits/unique05g.webp": "80ee2ca88a089a06a7cdc6a851f6f320941f203fdcc4756a86aea4c8c75f18db",
+        "assets/portraits/unique05b.webp": "2c9731e02d166cd86062779c96d69152b4568e897e7b4730755008cc90e6f73e",
+        "assets/portraits/unique05c.webp": "335275c9dfb3944167328401944ec75664f24ea0f67b4b1365301fa9bcdeeae1",
+        "assets/portraits/unique05d.webp": "177738155b8b2da8984fc9e8ed46b15c0f99fbf8be1038a29e3b9dc9ff62a1e4",
+        "assets/portraits/unique05e.webp": "9dfdf139b92ba38a5b92e14d8a9b7674146f700c32eacd2abb07c21c0fffa143"
+      }
+    },
+    {
+      "id": "new22",
+      "page": 1,
+      "screening": "advisory",
+      "notes": [
+        "Native g/c comparison confirms a shift from a more lined/textured g to a smoother c. The perceived age discontinuity is weaker than new09/new23 and needs art-direction judgment."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/new22g.webp",
+          "sha256": "950dbf3d8043543a181b283cd3275984ad1420475353f321e70f6ba4d5594cda",
+          "ageBand": "45–54",
+          "reason": "More pronounced under-eye and skin-line treatment than following c; native comparison completed.",
+          "severity": "advisory",
+          "nativeChecked": true
+        }
+      ],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "71711772d6445de21e8aa7637e3e19b1a832461b96b5a98e387ece3c3cce937a",
+      "nativeDetailStatus": "partial",
+      "nativeInspectionFiles": [
+        "assets/portraits/new22g.webp",
+        "assets/portraits/new22c.webp"
+      ],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/new22f.webp": "a29ba3f66c505610e7ab46fa2fbf1a44c03db9b608f2a5e896fa4ebd9a0271c6",
+        "assets/portraits/new22a.webp": "80484279e98b26444190af2e82610e46335aa76800a14d6556f0358a0c741832",
+        "assets/portraits/new22b.webp": "e7b3c3196798ebf1872741ee2660c2e83d15f6d9b54510cea05bfc1351d02f81",
+        "assets/portraits/new22g.webp": "950dbf3d8043543a181b283cd3275984ad1420475353f321e70f6ba4d5594cda",
+        "assets/portraits/new22c.webp": "60b03aa648acbf8a29e1d16e330a15a39f84bb1ad437163e7358c20489a9cd9c",
+        "assets/portraits/new22d.webp": "8c6ced9b2958fd9992b4f60124eb93eb78edc57d298e67c53fb1783c51ba0a79",
+        "assets/portraits/new22e.webp": "91394697f93c64faf9ace7ceda1cf5b4a5c624e879e0e4eea0d3e18756e653bc"
+      }
+    },
+    {
+      "id": "new09",
+      "page": 1,
+      "screening": "hold",
+      "notes": [
+        "Native a/g/b comparison confirms the inserted g looks more lined and hollow-cheeked than following b; preserve originals and repair the intermediate stage."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/new09g.webp",
+          "sha256": "c37fd188c8b9c775d9dd8748475a169ece87fe877a99f1367e6144135871eaed",
+          "ageBand": "35–44",
+          "reason": "Forehead and under-eye creases, thinner mouth, and hollow cheeks are stronger than in following b, creating a visible progression reversal.",
+          "severity": "material",
+          "nativeChecked": true
+        }
+      ],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "71711772d6445de21e8aa7637e3e19b1a832461b96b5a98e387ece3c3cce937a",
+      "nativeDetailStatus": "partial",
+      "nativeInspectionFiles": [
+        "assets/portraits/new09a.webp",
+        "assets/portraits/new09g.webp",
+        "assets/portraits/new09b.webp"
+      ],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/new09f.webp": "ad100d2fcdda9cb1ef4515a096917aba8c09578d96a94c417a6af6d747a6be8a",
+        "assets/portraits/new09a.webp": "673c54b250c89c767cdb4c460759a044cdf84b88f113c6455f164d086781c647",
+        "assets/portraits/new09g.webp": "c37fd188c8b9c775d9dd8748475a169ece87fe877a99f1367e6144135871eaed",
+        "assets/portraits/new09b.webp": "dbeb9a2fec5b841ac8904fe3bdc9f8758525944bf0c2b000b69243febecae927",
+        "assets/portraits/new09c.webp": "ce29330bb26d51e4656533d0dbbf051d9f44f578e930d45cd9239df3234c0e8b",
+        "assets/portraits/new09d.webp": "070802978415afff16d6fdcf4ce340b269a5230d13838b968289da0675973589",
+        "assets/portraits/new09e.webp": "f68aba7cf4d83ae06e6a1e12797ccd3649e7076a3bf3f514aaa0108645a708cb"
+      }
+    },
+    {
+      "id": "new23",
+      "page": 1,
+      "screening": "hold",
+      "notes": [
+        "Native a/g/b comparison confirms the inserted g overstates aging relative to following b; identity remains recognizable but continuity needs repair."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/new23g.webp",
+          "sha256": "76407fe4b09d55baf81ee272b261c95965061c3e30b3ebf90375bdd3d335f00c",
+          "ageBand": "35–44",
+          "reason": "Deeper forehead/outer-eye lines and sharper cheek/mouth folds soften again in following b.",
+          "severity": "material",
+          "nativeChecked": true
+        }
+      ],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "71711772d6445de21e8aa7637e3e19b1a832461b96b5a98e387ece3c3cce937a",
+      "nativeDetailStatus": "partial",
+      "nativeInspectionFiles": [
+        "assets/portraits/new23a.webp",
+        "assets/portraits/new23g.webp",
+        "assets/portraits/new23b.webp"
+      ],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/new23f.webp": "71f9b98a0331ae3d52f4ea0be72a6339f1360952e21c65325a6c29b49c6542ad",
+        "assets/portraits/new23a.webp": "efe0c65970292490dac6abecb7135bc6fd0cb498da5ff7b5f5af1dd66cc9e8b0",
+        "assets/portraits/new23g.webp": "76407fe4b09d55baf81ee272b261c95965061c3e30b3ebf90375bdd3d335f00c",
+        "assets/portraits/new23b.webp": "52856f43187b64032b395fd520e5e52d20992f3f904da83fbf1e9bb20acff586",
+        "assets/portraits/new23c.webp": "ced02952f394a2b65c20a7dfca6265a0c881d7165b2ac7c2461e0e83828c13e5",
+        "assets/portraits/new23d.webp": "5d5d876d1b34b3020a782aaa545ba9fd57bbf9fce898926488b002168d182e08",
+        "assets/portraits/new23e.webp": "8c1e1fc9e1123ec1b68b6129407c33f3459693e52e0f3cd6a4dc24d7322c77d5"
+      }
+    },
+    {
+      "id": "cast025",
+      "page": 2,
+      "screening": "hold",
+      "notes": [
+        "At contact scale g appears more aged around eyes and cheeks than following b/c. Hold for native comparison before deciding the repair."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast025g.webp",
+          "sha256": "161008a69c71f8b14a98c893fb57ec7d57ca303f1124b11010ce7f6191386e46",
+          "ageBand": "35–44",
+          "reason": "Hollow cheek and under-eye treatment is stronger than following older-stage images.",
+          "severity": "potential-material",
+          "nativeChecked": false
+        }
+      ],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "2bc9fbb3a963595d9bc1f1a4a950ff78681b70be5f3e908d1db9d6780c6b53c5",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast025f.webp": "2002792f011991a6ea6499046703402715e592f07903a23fff32dab285933385",
+        "assets/portraits/cast025a.webp": "de21baf4fa7d6118e917daa0eebc45b6cf05323a580fa50076f1de4dfae2541a",
+        "assets/portraits/cast025g.webp": "161008a69c71f8b14a98c893fb57ec7d57ca303f1124b11010ce7f6191386e46",
+        "assets/portraits/cast025b.webp": "4e54125d635a8da4cdf38ca9ea35ecb469140039c44cba9248db341d0fe62dfd",
+        "assets/portraits/cast025c.webp": "206f9d8b480309cca0ae7f16831c2a1ebd131a14f89459b6e9a597a8fed2cbd4",
+        "assets/portraits/cast025d.webp": "8c115277f3b84b19b1dcd37a56da42941ee211a9fac2f314816b2469815070e8",
+        "assets/portraits/cast025e.webp": "1de41cc24e05dbcae3cd9714ae39efc7bf57195d9a32dc1db16616e8e4ce0cfb"
+      }
+    },
+    {
+      "id": "cast028",
+      "page": 2,
+      "screening": "no-material-issue-seen",
+      "notes": [
+        "Recognizable identity, coherent overall age progression, and intact head/shoulder framing at contact scale."
+      ],
+      "flaggedStages": [],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "2bc9fbb3a963595d9bc1f1a4a950ff78681b70be5f3e908d1db9d6780c6b53c5",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast028f.webp": "1ca0685ffb9f3596890a5a2a1873319cf575ff4996e35ad3e066eed75a729fa6",
+        "assets/portraits/cast028a.webp": "4aff7f566b8315557107f49056d14c429085f3baa87a1f022287e555e231f2ef",
+        "assets/portraits/cast028b.webp": "15970347fffa57a22d71b53017c66ce8a85f123b30e486654c4485f9dcc92f9d",
+        "assets/portraits/cast028g.webp": "914aa7dd1b786e09a9f5eb2074f4b14cb9a2ece2d314c9fdddb7b0318f9f307f",
+        "assets/portraits/cast028c.webp": "f1bae7b8e886a728c5478656dedaad2c171a48e537e18f933e4fe441040a4f91",
+        "assets/portraits/cast028d.webp": "e98df2ab90051851f95bc1214fbda7ed67934a217f686e43bf16ac7de0b73edf",
+        "assets/portraits/cast028e.webp": "4c5a6fed3d4929d60dc9123ba11788febbc6e1c3bf3668ae6d7d98cd3311c85e"
+      }
+    },
+    {
+      "id": "cast031",
+      "page": 2,
+      "screening": "advisory",
+      "notes": [
+        "The glasses and facial identity remain coherent; g has a harsher brow/neck-line treatment than following c."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast031g.webp",
+          "sha256": "66bffdddc5af81369aa46fb624e904bd19bee828c500bcb6ad43fe45f544baa8",
+          "ageBand": "45–54",
+          "reason": "Check the g-to-c reduction in facial/neck-line emphasis at native size.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "2bc9fbb3a963595d9bc1f1a4a950ff78681b70be5f3e908d1db9d6780c6b53c5",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast031f.webp": "18d940769e1d5e85347d8009fbb83d0b3c6a954182a5ac4a30b241276d00573f",
+        "assets/portraits/cast031a.webp": "e81b48f37eb55c75eb0edf2ca07b080006dfc36326f1670de6e4c3ab221d0bc8",
+        "assets/portraits/cast031b.webp": "ee4d025baa5e37bd1007cab6fe78dc0232f19d37d6ddac140098c3fb9cdd9809",
+        "assets/portraits/cast031g.webp": "66bffdddc5af81369aa46fb624e904bd19bee828c500bcb6ad43fe45f544baa8",
+        "assets/portraits/cast031c.webp": "b8c8651ebf934b8db0fdddc85b256f13bf7dbe65259b83ca911bdf9addc44a89",
+        "assets/portraits/cast031d.webp": "067dcc7fb6f15b1ff36e2d6c3c63d06160c0e841f9a2276e4da7620b6bb7895f",
+        "assets/portraits/cast031e.webp": "385d06dc19b2148afd4bf3cff9835f7fb7881ed5f25ef84c61e4087c3a4911b3"
+      }
+    },
+    {
+      "id": "cast032",
+      "page": 2,
+      "screening": "no-material-issue-seen",
+      "notes": [
+        "Face, round glasses, and mustache remain recognizable across the row; no conspicuous anatomical or framing break seen."
+      ],
+      "flaggedStages": [],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "2bc9fbb3a963595d9bc1f1a4a950ff78681b70be5f3e908d1db9d6780c6b53c5",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast032f.webp": "628b5d5589079a2f843989a293c8024a0ec5d49797934cabad5d0063ebc5ab64",
+        "assets/portraits/cast032a.webp": "19b0a33643256c417ccf4c19dfdbd711e92c6395b4090a9ce49074902b26c9c3",
+        "assets/portraits/cast032b.webp": "af17b04961ab68a19f4102956858993cd5e7f492f1c65c053c5e69b3b86fedf0",
+        "assets/portraits/cast032g.webp": "aff68b1cc4289d84622989bb77a65cd744174419c07bd728d1c36ac4cfc58665",
+        "assets/portraits/cast032c.webp": "92955ebfb1816072d42f138ca6a285c7a176140f7c187d272791450a777a648b",
+        "assets/portraits/cast032d.webp": "d380e853d728ce7c15e11b10ba2819dac8c1acc2215614e28836b9832d9e0b5a",
+        "assets/portraits/cast032e.webp": "886738527f79f4e3670912e145ebfc095c4f122b7781a0b6be43d7dcc29f6557"
+      }
+    },
+    {
+      "id": "cast041",
+      "page": 3,
+      "screening": "no-material-issue-seen",
+      "notes": [
+        "The three-quarter pose and facial structure stay coherent; older stages progress without a conspicuous contact-level reversal."
+      ],
+      "flaggedStages": [],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "82dfac4f3dcca3bd39af5d37ea9d6ae50a630ac3bddf0c5c21097f115bcc6649",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast041f.webp": "316c86ebe44153627df78322bf581d914695f7068c58a45584d0b1e37698cbab",
+        "assets/portraits/cast041a.webp": "850a3193e843dc9d2874ccbf29c8d735394c55b584e37306c16c7420914a55c7",
+        "assets/portraits/cast041b.webp": "f01a27e491e6d020507a1dd35a1cb84b4dd8b2e32fa134d211639c1a133f2be1",
+        "assets/portraits/cast041c.webp": "d94a3657ecd16aa4216db1fb2111cd3e0bbe95632b634ec07948e93f7cbfc1a3",
+        "assets/portraits/cast041g.webp": "97358a298e37ef4c5955e13fd7ddce55fe54ce25b3baf54658eea3b905fe232e",
+        "assets/portraits/cast041d.webp": "a6af28d18be648eb95e3333a8845224d4be957b26f971b850e7b0ea5f90d125d",
+        "assets/portraits/cast041e.webp": "bcd5b464d41d9ba916cbdedf7fca4960e7303b0b9f89418751705ce925a88120"
+      }
+    },
+    {
+      "id": "cast046",
+      "page": 3,
+      "screening": "no-material-issue-seen",
+      "notes": [
+        "Bald head, glasses, facial outline, and overall aging remain coherent; no obvious contact-level anatomy defect seen."
+      ],
+      "flaggedStages": [],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "82dfac4f3dcca3bd39af5d37ea9d6ae50a630ac3bddf0c5c21097f115bcc6649",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast046f.webp": "65bcb32a71776fcc24f160c06303cb15950dd498c087ca4559a45c8dc7fb00ac",
+        "assets/portraits/cast046a.webp": "da430fd126f12657375a44de4613784ffb4c49e24909c0a7e759734934f5dc8d",
+        "assets/portraits/cast046b.webp": "8739971caac0e0b81a4446d183ea6881b429d6939abd9a31ff9b74d6ebcabf26",
+        "assets/portraits/cast046c.webp": "5b6b5641154f51db4512ede18f7e3beb107d80d8e088b259d75d520928d8d4b3",
+        "assets/portraits/cast046g.webp": "981f634ad570ca6fa14204dd4cdf56e17d5dd690f51564a387589405eccd9d70",
+        "assets/portraits/cast046d.webp": "b0fa110abb412fd23d585b65d72f0260fa2723b7a305dc3dcc359ab15f6ae4da",
+        "assets/portraits/cast046e.webp": "e490aaf843d9b4808a49276f53810085b1e08e813a25acebd9900f0cf21e5d92"
+      }
+    },
+    {
+      "id": "cast047",
+      "page": 3,
+      "screening": "hold",
+      "notes": [
+        "The inserted g reads more mature around eyes and cheeks than following b/c. Needs native continuity review."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast047g.webp",
+          "sha256": "90fe730bf65405dba728843cce79b49f24515bc4733b87a7b36ae66ef7649400",
+          "ageBand": "35–44",
+          "reason": "Stronger eye-area lines and hollow cheek treatment than following b/c suggest a progression reversal.",
+          "severity": "potential-material",
+          "nativeChecked": false
+        }
+      ],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "82dfac4f3dcca3bd39af5d37ea9d6ae50a630ac3bddf0c5c21097f115bcc6649",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast047f.webp": "ed3dfd5ee539d105f0a4ae60fbed709a01e1577c4d6f31048f46e8e68346b1a1",
+        "assets/portraits/cast047a.webp": "d32a57362971ce03c0fc19c0200433a3df24636406db3573963d16f8205d7da2",
+        "assets/portraits/cast047g.webp": "90fe730bf65405dba728843cce79b49f24515bc4733b87a7b36ae66ef7649400",
+        "assets/portraits/cast047b.webp": "890e773d0325d5f95a287b7893e674603b1661521a4c9ebc82f65af9277091f1",
+        "assets/portraits/cast047c.webp": "db53054f2b97121656b377125a0ff7b426bd6b888c2efffbb5492af3c00244bc",
+        "assets/portraits/cast047d.webp": "b3c42a6fa0bb00901b2f0e03deb7179ed187649b879ec0cd904319f3fedeb929",
+        "assets/portraits/cast047e.webp": "674359dd20d728ffca1ca47ba2df0ad0cfcbb2c7883554a3a509685ce2c9cac9"
+      }
+    },
+    {
+      "id": "cast049",
+      "page": 3,
+      "screening": "hold",
+      "notes": [
+        "The inserted g appears older through facial lines and cheek shaping than following b; hold pending native comparison."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast049g.webp",
+          "sha256": "87a012c6ecf86b9078130911cc808bad9932b526e11f047fe866aeaa63db4db7",
+          "ageBand": "35–44",
+          "reason": "Facial creasing and hollow-cheek treatment diminish in following b.",
+          "severity": "potential-material",
+          "nativeChecked": false
+        }
+      ],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "82dfac4f3dcca3bd39af5d37ea9d6ae50a630ac3bddf0c5c21097f115bcc6649",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast049f.webp": "35e67bb89865c57b5fd75fd1b4c77b9a47751e9db974491b762e71d42d23c2fa",
+        "assets/portraits/cast049a.webp": "be129fc7baad6ff97dbd7b8b67ae5a03ab8f099ae46602759d7a82af4cf28520",
+        "assets/portraits/cast049g.webp": "87a012c6ecf86b9078130911cc808bad9932b526e11f047fe866aeaa63db4db7",
+        "assets/portraits/cast049b.webp": "97504dfa23821068495f0f95aa89e5931d702a7283858fe8c480c7968e9a95bf",
+        "assets/portraits/cast049c.webp": "0e3a0f86dd1eaf1b682ec4e0c3d11e83727b6e2143f4c69c6a21119ae2fb541a",
+        "assets/portraits/cast049d.webp": "c2d4862a4fa280572592bd5c8d4dc739b177c6bd52964d933b36f61782cf4dc9",
+        "assets/portraits/cast049e.webp": "f1589d840ffd693e5cec1e8236dea51b4e6c325f34d721568f19450f084f3232"
+      }
+    },
+    {
+      "id": "cast054",
+      "page": 4,
+      "screening": "no-material-issue-seen",
+      "notes": [
+        "Consistent facial identity and a readable overall progression; no conspicuous anatomy or framing break at contact scale."
+      ],
+      "flaggedStages": [],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "f33461b5c9d14590c29818d8a72ebd389fa131be2ea0e0537ed3416ff444f7bd",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast054f.webp": "ca0f40b8be63f0bfbf381107846f00be9d236c187d251882c90ea2d3cd161e58",
+        "assets/portraits/cast054a.webp": "685df8047f69c9e0c080f8c59dfbc633db7bee1452d91334d3173756c156f254",
+        "assets/portraits/cast054b.webp": "24707033336037d32e07927f6058e01930dd25c1f049e0f21630d4685a677491",
+        "assets/portraits/cast054g.webp": "7c29d8426176402a472c856fce2bade290df59ad47db61361860ea9dfe345845",
+        "assets/portraits/cast054c.webp": "2cce12e0b3d3751ae46be24c4978e820dc69ac991e6d9a0da235567e5a4e34bf",
+        "assets/portraits/cast054d.webp": "51ea34981ae92acbc9919eace10d5519977d9180ef7b2020fd07dcb61c218a32",
+        "assets/portraits/cast054e.webp": "9f8ce3bb5a75711a1dfd01eb866a157aa0157be1dd8794877bc0e1070fdfea79"
+      }
+    },
+    {
+      "id": "cast055",
+      "page": 4,
+      "screening": "no-material-issue-seen",
+      "notes": [
+        "Glasses, face shape, and age progression remain coherent; variation in hairstyle is not treated as a defect."
+      ],
+      "flaggedStages": [],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "f33461b5c9d14590c29818d8a72ebd389fa131be2ea0e0537ed3416ff444f7bd",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast055f.webp": "54629f3b80da4b73354e5d7ba2977a8ed5cd7e86cb5cb81e4d54c26b123019ff",
+        "assets/portraits/cast055a.webp": "a88413125ead67f29d1fbecd8635e5d5246d60d7c3af33ade2472acc00a5866e",
+        "assets/portraits/cast055b.webp": "0d00c5af88288853d2d9a20177d55ee43718a25f314365a4e373bffba4a1a7e6",
+        "assets/portraits/cast055g.webp": "a84ffc5b496aca57d609da94be51f48667780af481b890d105c30e9d742263ce",
+        "assets/portraits/cast055c.webp": "b06d58e9ffd9fdb94f102f7f0f090efc662229d8f7b54853c878337317140c81",
+        "assets/portraits/cast055d.webp": "e328817e4120f042ff5b09a782bb75f513c001eb80bef2171dd65ed263df769e",
+        "assets/portraits/cast055e.webp": "fc3b753f71da54abe24a44ffde7888f02aedbfc225d35cfa52eaf5c7908ac8e4"
+      }
+    },
+    {
+      "id": "cast057",
+      "page": 4,
+      "screening": "no-material-issue-seen",
+      "notes": [
+        "Identity and glasses stay recognizable across stages; no material issue established from the contact row."
+      ],
+      "flaggedStages": [],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "f33461b5c9d14590c29818d8a72ebd389fa131be2ea0e0537ed3416ff444f7bd",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast057f.webp": "d04121eb31c857cc5664dc6a40ef3bcd1a76f83badf804655b0ce91bf01e6d3b",
+        "assets/portraits/cast057a.webp": "83f7c04e5f2c6f445d688ba84be5effbcce1d00a52a797a79ffa44da54ac10b2",
+        "assets/portraits/cast057b.webp": "8c3841818bc31d788405b939e4e8a8180ddf6af37ca484bcaf61cfc80054234a",
+        "assets/portraits/cast057c.webp": "a4f6a20ead8480706cf71cb8b3090cb45e490d7789dcb3d203bdd8b109b8190b",
+        "assets/portraits/cast057g.webp": "d245ecf25aebbfdae809c6f1d4b3f168f0685ddcbbee6c03b0ac88ead01b6c64",
+        "assets/portraits/cast057d.webp": "5bd5b0cc821d53a39481447de1a8e476d73ad1a48c7b3c0dd605650e3b51fc10",
+        "assets/portraits/cast057e.webp": "ebb05b71c99c4bcbd5e8b6d375e2c9584af2b318945057c5258e82066ef9725a"
+      }
+    },
+    {
+      "id": "cast063",
+      "page": 4,
+      "screening": "no-material-issue-seen",
+      "notes": [
+        "Facial identity, round glasses, and overall progression remain coherent; head remains fully framed."
+      ],
+      "flaggedStages": [],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "f33461b5c9d14590c29818d8a72ebd389fa131be2ea0e0537ed3416ff444f7bd",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast063f.webp": "ae521c4a755e417c2e6404308eebbf6daaa49b5826097d8a8039d13efe19d3d5",
+        "assets/portraits/cast063a.webp": "d8bc46def6f46c629839837a5841d8d4768effae87d02d79178352d7e3098f6c",
+        "assets/portraits/cast063b.webp": "ae9583a8211a99813f7f5753d5227fac5ca505397508a156de0d6a4f50e294c7",
+        "assets/portraits/cast063c.webp": "eb2100fc27e5a01e85e03bc85d3753a318566251c61fb7c448b13ce481ff4680",
+        "assets/portraits/cast063g.webp": "220bbd18226822d26ed45215a13ba077dfb38466417ba89ecc6f0de97f475181",
+        "assets/portraits/cast063d.webp": "382d7bdd4f7f4286b85330b69f2930829748a4cdcb184192c08d5f73cd95723d",
+        "assets/portraits/cast063e.webp": "7fbc2728b839cc1b560a9420ae01d4b13d7ba5b8884045b48420ec27dd9eeed0"
+      }
+    },
+    {
+      "id": "cast065",
+      "page": 5,
+      "screening": "hold",
+      "notes": [
+        "The inserted g has stronger forehead/cheek aging cues than following b/c. Hold for native review."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast065g.webp",
+          "sha256": "1ea604c144aee1186f663e754831d1c8fd2618539dc4426b3c149093152e8778",
+          "ageBand": "35–44",
+          "reason": "Forehead creases and mature cheek shaping reduce again after g.",
+          "severity": "potential-material",
+          "nativeChecked": false
+        }
+      ],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "9683cff8a33d933fe3a1a295a9f5d7635a7f297a2c25819bb538c8303f14322a",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast065f.webp": "c85a71cf2e042111aed23f4bb7c7fd273c6ade81beec3e311f3f9369834d5480",
+        "assets/portraits/cast065a.webp": "cc44bcb6d7e6e86272ce383b8a92386b74df01fbd5cb27eef842db368bdca192",
+        "assets/portraits/cast065g.webp": "1ea604c144aee1186f663e754831d1c8fd2618539dc4426b3c149093152e8778",
+        "assets/portraits/cast065b.webp": "f4b567f6c921346f8630de6790591998118d964f5fa2967159682cca0f6857a1",
+        "assets/portraits/cast065c.webp": "4ae21b44e670eb0dbcac9e73797711ea6abd89ceebdf4b6ae68761dfccd56635",
+        "assets/portraits/cast065d.webp": "5b700d92636add76844ced1edfc820a9903446c36ba32f3d7d156b93d0e86378",
+        "assets/portraits/cast065e.webp": "182bd7d0dd1bd6b941c4eebd1770f0b960b7692f15a190781e92b8c282e0efc7"
+      }
+    },
+    {
+      "id": "cast066",
+      "page": 5,
+      "screening": "no-material-issue-seen",
+      "notes": [
+        "Recognizable face, glasses, and head framing; no conspicuous anatomy break or age reversal seen in this row."
+      ],
+      "flaggedStages": [],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "9683cff8a33d933fe3a1a295a9f5d7635a7f297a2c25819bb538c8303f14322a",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast066f.webp": "7b9cb009763c256a85b445e868c2006cb23c66fe842283c8e0568b3d0867e3e5",
+        "assets/portraits/cast066a.webp": "cfeb01c6355623e47e8994a40acd85ee271edb39da87cea1e28fdb341a81985c",
+        "assets/portraits/cast066b.webp": "e21922b3b75ad8e36ca2db6518444a18ad289da2bc28709888125e0a49b7df09",
+        "assets/portraits/cast066c.webp": "54564412ec345ce48bbf19c6b611b870dfc27ec4899b312e434087a3a4fa0a49",
+        "assets/portraits/cast066g.webp": "4438fdaa1828974dc9f4ab8d6f23d8cb9967ddb485d95bc926b58f2798c16d1c",
+        "assets/portraits/cast066d.webp": "a450b0c28beb5eba68bf7c06bb36322fea835b73542c3cd79eaa5a7fc430dfc5",
+        "assets/portraits/cast066e.webp": "f6070e38ea76fec05bc8d852c631692c32b6397c223fc0b31834abfe4e282e36"
+      }
+    },
+    {
+      "id": "cast068",
+      "page": 5,
+      "screening": "no-material-issue-seen",
+      "notes": [
+        "Identity and facial-hair progression are coherent; no conspicuous contact-level anatomical defect seen."
+      ],
+      "flaggedStages": [],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "9683cff8a33d933fe3a1a295a9f5d7635a7f297a2c25819bb538c8303f14322a",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast068f.webp": "09b16231a06684b9d4c2c28ac3037905b3f3379051bd2c9252d2856a770491bf",
+        "assets/portraits/cast068a.webp": "f1ec5776ce807515c52f938674ed724496d8472946439ec3f31bceb8ebca004b",
+        "assets/portraits/cast068b.webp": "61a6cac3d7271e29bb9cac71cf56a82cfb42b5ef2322f0eb9baa821fe6d7651f",
+        "assets/portraits/cast068g.webp": "3a68d26acf7ff9806d2fd5af40a90cdf4464618c1f7957236bd9259cf45ac364",
+        "assets/portraits/cast068c.webp": "4fe2c81d7eb5dc4fa0be49ca370e225de607245d4136d5dba207beac992a4ada",
+        "assets/portraits/cast068d.webp": "25e027d0a150134a8d33c191f0d7b754402ccf36d624f690a90a498cc2f82fd4",
+        "assets/portraits/cast068e.webp": "94b86496d6b19cc79ffac1b595e5ecc578c3f9ed8e9528242f4317d51a46f93c"
+      }
+    },
+    {
+      "id": "cast071",
+      "page": 5,
+      "screening": "advisory",
+      "notes": [
+        "Identity remains recognizable; g has a more strongly lined face than following d, worth checking without treating hair changes as defects."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast071g.webp",
+          "sha256": "ffb25a15ec484329516c750e905ca5380b476de17ae69c91cbe3624fd7c79d1c",
+          "ageBand": "55–64",
+          "reason": "Compare eye/forehead line treatment with following d at native size.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "9683cff8a33d933fe3a1a295a9f5d7635a7f297a2c25819bb538c8303f14322a",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast071f.webp": "a649d5e289ef088ca1083baf636417d737b2afdcb24e4628fa24620901e40291",
+        "assets/portraits/cast071a.webp": "54617a21b4ca522166987f69b9ad5326f38619e4211f46f0457ba8a2c24933bb",
+        "assets/portraits/cast071b.webp": "1739792fad35eb2794292001e57dad5261464aa59b556358b4cd9cc0840e5a8b",
+        "assets/portraits/cast071c.webp": "476532d2eb736d45ad8253b04ef104553caa63b3a8413e2290dcefc57181f668",
+        "assets/portraits/cast071g.webp": "ffb25a15ec484329516c750e905ca5380b476de17ae69c91cbe3624fd7c79d1c",
+        "assets/portraits/cast071d.webp": "417487fe1c168aab55819b8584e6f6ba8a82057ff00f6bd4ea889c95e8d3b1fd",
+        "assets/portraits/cast071e.webp": "805e3d9bcd51d7dc18fca4485d8b677e1a9044bd0870df0a6875795f33a3a07b"
+      }
+    },
+    {
+      "id": "cast075",
+      "page": 6,
+      "screening": "advisory",
+      "notes": [
+        "Facial identity remains coherent; final e shows more torso and a noticeably smaller head within the frame."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast075e.webp",
+          "sha256": "7f5b19de44813bfdede3f1c1bfb608fcccafcc585844b5e27103ea519e22437e",
+          "ageBand": "75+",
+          "reason": "Check reduced face scale relative to preceding d in actual dossier/roster rendering.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "d1c40e9afeb7640cf26b1ccdc4e20421752c3275d87db88e006d8f925bf341b8",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast075f.webp": "7c18c62a54836eda21ffc64098b1e29d071b0784cb05344a4b8921b4953d6987",
+        "assets/portraits/cast075a.webp": "a3e2c0fad1b5748ba742a19031e6c529e292a1dced041a82313c94727f6e9bfb",
+        "assets/portraits/cast075b.webp": "26abd82309022064217a2e4a1a0c78a75c5a835f64be9b576784a856a5855d91",
+        "assets/portraits/cast075g.webp": "64e3c815b43d18e99b9695d4fff06c7bd5ea2ea0f114db73efee2750f3a3751a",
+        "assets/portraits/cast075c.webp": "b7ef4df849dbf9fa33506a5dc348fa1fb070ed5184a2636941ce446de37e6296",
+        "assets/portraits/cast075d.webp": "c808fb06cd1fcd4a9bfaef93a223531f6d2d42f4d95df1ab2b9e18afb58e24a7",
+        "assets/portraits/cast075e.webp": "7f5b19de44813bfdede3f1c1bfb608fcccafcc585844b5e27103ea519e22437e"
+      }
+    },
+    {
+      "id": "cast076",
+      "page": 6,
+      "screening": "advisory",
+      "notes": [
+        "Identity is consistent, but g facial-line detail is more pronounced than the following c."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast076g.webp",
+          "sha256": "beaa4d81c3b7360005933c48ffa540c86da3bb26704a944e11f747c898f994f3",
+          "ageBand": "45–54",
+          "reason": "Review g-to-c under-eye/cheek line continuity at native size.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "d1c40e9afeb7640cf26b1ccdc4e20421752c3275d87db88e006d8f925bf341b8",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast076f.webp": "e21a9c39d682077cc302f45dd9a3353f89e0d55693fab4c799955707bb7a374f",
+        "assets/portraits/cast076a.webp": "2d4a5648fc036627fad3f2780b71e1952df01c2d1a29417c7afaf981c217fb9d",
+        "assets/portraits/cast076b.webp": "86a970c663e19c443e32c6231d0cceb36b8b91efd676af009410f852d3f18081",
+        "assets/portraits/cast076g.webp": "beaa4d81c3b7360005933c48ffa540c86da3bb26704a944e11f747c898f994f3",
+        "assets/portraits/cast076c.webp": "478c01b62c204666f924bd8f1cbcca387fd9e9d26070bed872da318a4c215b5f",
+        "assets/portraits/cast076d.webp": "8712309712224531215b3dfae18c06d248b29b659aed4279456e99af333a665c",
+        "assets/portraits/cast076e.webp": "5b5213a7ef9db5bdaf6280726903816e464681762d9f63c941d03256f8c71236"
+      }
+    },
+    {
+      "id": "cast080",
+      "page": 6,
+      "screening": "advisory",
+      "notes": [
+        "The inserted g looks more lined at the forehead/eyes than following b; the concern is milder than the confirmed new09/new23 reversals."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast080g.webp",
+          "sha256": "4b5b3306c364e904351a689a846c41783be026e85686bb807fb22e8b753f4c34",
+          "ageBand": "35–44",
+          "reason": "Check apparent reduction in forehead/eye lines from g to b.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "d1c40e9afeb7640cf26b1ccdc4e20421752c3275d87db88e006d8f925bf341b8",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast080f.webp": "e88caa38896183b9d0bf760194a1c3fe67410ef9c65df7839b178b77388b3488",
+        "assets/portraits/cast080a.webp": "b2c5b8a326db8dbc08bad4a407d4c103500e07cfccefc4bb2fb91db2c433b503",
+        "assets/portraits/cast080g.webp": "4b5b3306c364e904351a689a846c41783be026e85686bb807fb22e8b753f4c34",
+        "assets/portraits/cast080b.webp": "c44cf6ba9a175fa7bffd05d0890de5fc2ca29a86350e1f3cc7767c3e960a1b6b",
+        "assets/portraits/cast080c.webp": "877454e55024be8fee0f087f2cfb79230befde943968c89d49b142764eed9917",
+        "assets/portraits/cast080d.webp": "941fe2fe70d146ce9662673118bd0c3ba07befff0487757f0b66f2a54c6b74f5",
+        "assets/portraits/cast080e.webp": "c93c8dad905da257d6195aec5734d8684cf38e38b133b753801dad87eaf1f760"
+      }
+    },
+    {
+      "id": "cast089",
+      "page": 6,
+      "screening": "advisory",
+      "notes": [
+        "Glasses and facial identity stay coherent; g has harsher brow/face-line treatment than following c."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast089g.webp",
+          "sha256": "d519dc8c5398cdc41e667c3c26f9ffc2b10c1a0890ca8e102fc0686ca9bb94ec",
+          "ageBand": "45–54",
+          "reason": "Check brow and cheek-line emphasis against subsequent c.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "d1c40e9afeb7640cf26b1ccdc4e20421752c3275d87db88e006d8f925bf341b8",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast089f.webp": "7bbee7b71ff5e60d1cf1cf20632d33cd21dfb6057d0c6676d673cac3552cc3ac",
+        "assets/portraits/cast089a.webp": "3d487021b9b8cee4703e454d262b548a18481d9b476912582e646f3dc85467ee",
+        "assets/portraits/cast089b.webp": "1adbf3d559fc6d919843b0d4e2a7757407a5ce6609981ad5ce477a263b717829",
+        "assets/portraits/cast089g.webp": "d519dc8c5398cdc41e667c3c26f9ffc2b10c1a0890ca8e102fc0686ca9bb94ec",
+        "assets/portraits/cast089c.webp": "9ec13da400f4fb7ed800b2da557d0f226d47959752ecf9296173f165061be41a",
+        "assets/portraits/cast089d.webp": "ea8fa656c6cd5cd771cd7e5ac4432a00203e5247eaab7bb10dbdacb45d2b4f3d",
+        "assets/portraits/cast089e.webp": "da5573046f55c11f9d6fd383bd5dace1c0620bf28be790127c25ce0ea041044e"
+      }
+    },
+    {
+      "id": "cast090",
+      "page": 7,
+      "screening": "no-material-issue-seen",
+      "notes": [
+        "Consistent identity and overall progression. Clothing changes are not treated as continuity defects."
+      ],
+      "flaggedStages": [],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "9227dc7037a9ee70581ff86d3b912aafd60922bed29d758f9c00518b6bb58b4c",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast090f.webp": "d89f163b50808e27822c9a355356dc2ba0d16fbc598e8c87b6f39924612e6c76",
+        "assets/portraits/cast090a.webp": "e1565b07dbdedb96f1dfee5eff4a11190515aee4a16e6b8a227db1becefb0cf9",
+        "assets/portraits/cast090b.webp": "c159572d7162ae0e3f299065a99a0d63794dc7ba2b6132fab129bde6bbf6bf62",
+        "assets/portraits/cast090g.webp": "93d716612f1761b0aa7aba2497cd655e2dffb4dc0199ead60262259ab25a7a59",
+        "assets/portraits/cast090c.webp": "459c8a23c0b25bf91e89d186267d1538cccc568541c71b30170f3f66977909ce",
+        "assets/portraits/cast090d.webp": "1e5e0de85156b6cc36071ef007ea2f87697c8c4cabc502f4f144457fc3b9f41f",
+        "assets/portraits/cast090e.webp": "310f1bac5e760ab1b69b1efc8a976bb10e884355584eda7286acc454f492576e"
+      }
+    },
+    {
+      "id": "cast093",
+      "page": 7,
+      "screening": "no-material-issue-seen",
+      "notes": [
+        "Round glasses and facial structure remain recognizable; no material contact-level issue established."
+      ],
+      "flaggedStages": [],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "9227dc7037a9ee70581ff86d3b912aafd60922bed29d758f9c00518b6bb58b4c",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast093f.webp": "f74228cdc1c756218720918913ecd60b924ad570ce5f2dbb9f80546e967814ee",
+        "assets/portraits/cast093a.webp": "27590034bfb04b3983038a931d9673250307b36d2e235f7862cefff9784caae3",
+        "assets/portraits/cast093b.webp": "cd95cdc353aaca98a425e8d0d3c81c2292cdf85a644d1c51b92414a5d914c948",
+        "assets/portraits/cast093c.webp": "d6f889efa1d0352cbe962de073f6b106f3d14b999b15353555ca44056bf4bc0b",
+        "assets/portraits/cast093g.webp": "7dfc70955a3158d66ef79167c495dc184868f51ad7925c083896b8610f6b631a",
+        "assets/portraits/cast093d.webp": "4c84902f6d351dd6976ce751a1876b8066057c2750ec6999757537bf50fd3d20",
+        "assets/portraits/cast093e.webp": "38d4cbd936f52115ee51c6de54c451386d3a7bcf7d68fbbb7079fe499fbc61d5"
+      }
+    },
+    {
+      "id": "cast095",
+      "page": 7,
+      "screening": "hold",
+      "notes": [
+        "The inserted g has a more lined, mature facial appearance than following b. Requires native comparison before repair."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast095g.webp",
+          "sha256": "aea33bf5ca0c615307fad2291b6bafed9aad67e15e1556823df8bfa1358b1f89",
+          "ageBand": "35–44",
+          "reason": "Eye/cheek line treatment and mature facial shaping soften again in b.",
+          "severity": "potential-material",
+          "nativeChecked": false
+        }
+      ],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "9227dc7037a9ee70581ff86d3b912aafd60922bed29d758f9c00518b6bb58b4c",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast095f.webp": "0364359268665bd63fcafed280f868d2fb758925aa0f08cfb4f8e5b9ce8bb382",
+        "assets/portraits/cast095a.webp": "78a6c39ac2dba5c9d9971b9cce26088bc9bfe1b640a737b9c0f68885ba437e8f",
+        "assets/portraits/cast095g.webp": "aea33bf5ca0c615307fad2291b6bafed9aad67e15e1556823df8bfa1358b1f89",
+        "assets/portraits/cast095b.webp": "dbc0e16ccddb9dc495aa955d14e8daa35ece4f0680fb8bee13c3c4a5cec2fbf1",
+        "assets/portraits/cast095c.webp": "8014ea1a39f87d9ed72ea5f7aac7dc8127cfeb5aeabf370ba6dfb48cf6bfabc1",
+        "assets/portraits/cast095d.webp": "14304b12cca33aae2392fadcfc58dd8ba747909f4ca6af0880eef6150c475206",
+        "assets/portraits/cast095e.webp": "51439600b8aad6a38cea9fc4321e104e2595f4f647d44ff9027a6ddf8ede4bfc"
+      }
+    },
+    {
+      "id": "cast099",
+      "page": 7,
+      "screening": "no-material-issue-seen",
+      "notes": [
+        "Recognizable identity through the progression; no conspicuous contact-level anatomy or framing break seen."
+      ],
+      "flaggedStages": [],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "9227dc7037a9ee70581ff86d3b912aafd60922bed29d758f9c00518b6bb58b4c",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast099f.webp": "6dc345a5b2e4013c11ecbb222566ed819444d4a5bae170fa2c91fdb1a5674a24",
+        "assets/portraits/cast099a.webp": "5da6960fd4a35a611dec43bcae7ea831ba3b4ff60aa08d479000254b2d2b5544",
+        "assets/portraits/cast099b.webp": "b069ed26454b93ee3ca307f2aa2a12786be67491b293b26f7374494eeb379b95",
+        "assets/portraits/cast099c.webp": "379422f11be9505b732edd2d80a63055162d60442c7f4d258dc99c05684f43b7",
+        "assets/portraits/cast099g.webp": "2594a363354502e0cc2009fcb36dce8904632c48745f2c14b038d73471e2753a",
+        "assets/portraits/cast099d.webp": "bd99559f7b75f4e249ef1aed5f03f587d4984857bb2927ef962a3cb6f407be11",
+        "assets/portraits/cast099e.webp": "fbc6fbe922af8f3c069f7823b272d4eb6264c3f672a09829ab497e21ec33d954"
+      }
+    },
+    {
+      "id": "cast101",
+      "page": 8,
+      "screening": "no-material-issue-seen",
+      "notes": [
+        "Face and pose remain coherent; expression changes do not establish an aging defect."
+      ],
+      "flaggedStages": [],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "5cfd263380bbc903a54cd9d93605d3ca359fbaf5d0219dcf1ca07b1358062520",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast101f.webp": "2adb2e6ab4ebbedbada23cf8c11388ff33d297a5b3325c34d8a9ca6982b502b6",
+        "assets/portraits/cast101a.webp": "3f6095902365cb5cf8005c124a97c1295fa5046f19e28600b5d353656ff02ec8",
+        "assets/portraits/cast101b.webp": "4743d28d109b9a90e204a5d965f152daa71ae506dc72aa90181bab35c7664cac",
+        "assets/portraits/cast101g.webp": "28ecd28d52fa95fe190d395ce974c751882ada5dfc418b0e3e35d0ab43307138",
+        "assets/portraits/cast101c.webp": "3fb739e27f3a2ae01f3ed380ec8d4115db65e607bf74155bb36561c9ede58d45",
+        "assets/portraits/cast101d.webp": "4bc6e9956e979609e480c817686f24b5121e0a43e77338e91c6e57d799437427",
+        "assets/portraits/cast101e.webp": "dcbf80697863b401daf45590decc14046fa57d9e55d07a2f3b759d1269a049f8"
+      }
+    },
+    {
+      "id": "cast103",
+      "page": 8,
+      "screening": "advisory",
+      "notes": [
+        "Identity remains recognizable; e has a substantially wider body crop and smaller face than the preceding stages."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast103e.webp",
+          "sha256": "feb8f7978125e825ad8212567e009fbdfe133b2ace1aa4181601922fc5b8c29f",
+          "ageBand": "75+",
+          "reason": "Check final-stage face scale and wider torso composition against d in the actual UI.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "5cfd263380bbc903a54cd9d93605d3ca359fbaf5d0219dcf1ca07b1358062520",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast103f.webp": "b471d71092caef9a42f603daef2a1f61c17cd82be1dee8951157df4424bd0ee9",
+        "assets/portraits/cast103a.webp": "838b8fb6fb5e9808b5f8f4edad1b7bed947769670d594cff704a13acfc1f14eb",
+        "assets/portraits/cast103b.webp": "430b4302e951c6f94a37648f5924ed3600ee29f346f4f8cfcb91db14e870b89e",
+        "assets/portraits/cast103c.webp": "6d4e610cca18056729320422694cffe61bba698d9c601798acccca53a9410e57",
+        "assets/portraits/cast103g.webp": "58c9cb9c5ed99d5572dd69060309c9562b4c7dd6a52f049dfef720c618712584",
+        "assets/portraits/cast103d.webp": "2ecfb9c5afabef7de19bafc0449b30b2fcfe7bbdc3e0c7d384d0c9daf9321b63",
+        "assets/portraits/cast103e.webp": "feb8f7978125e825ad8212567e009fbdfe133b2ace1aa4181601922fc5b8c29f"
+      }
+    },
+    {
+      "id": "cast105",
+      "page": 8,
+      "screening": "advisory",
+      "notes": [
+        "Face and glasses remain coherent; g has stronger lower-face/skin-line detail than following d."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast105g.webp",
+          "sha256": "0dda221578d61fcdbdf08ee72c13e5ca68c90c96c22c699197f1ae74189703f4",
+          "ageBand": "55–64",
+          "reason": "Review line-treatment continuity with subsequent d at native size.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "5cfd263380bbc903a54cd9d93605d3ca359fbaf5d0219dcf1ca07b1358062520",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast105f.webp": "bf24a93898143499f28f9e2e810fc40417b9b75050afc1e538a63618f38c4b05",
+        "assets/portraits/cast105a.webp": "ae04b8dc4abb04231a14a1250b128d3843a506ea6c7e49a9af39b6d06d6cf6a9",
+        "assets/portraits/cast105b.webp": "5f5fba235dde879bd6a4b0f16c9453c45278df17e76ddcf6dd051b98cea21332",
+        "assets/portraits/cast105c.webp": "048662caff6ba515c25689e48b7892839c4ea38e6d9fae96faeb1bc884e31bd8",
+        "assets/portraits/cast105g.webp": "0dda221578d61fcdbdf08ee72c13e5ca68c90c96c22c699197f1ae74189703f4",
+        "assets/portraits/cast105d.webp": "789294d386809f616103eab6349e5bf16d8a0e0765053168768c770e22403611",
+        "assets/portraits/cast105e.webp": "0ce72d5d087688eb7a3e4fa4b93cdcec407b7ecfea20259fb242bc838b3b619c"
+      }
+    },
+    {
+      "id": "cast106",
+      "page": 8,
+      "screening": "no-material-issue-seen",
+      "notes": [
+        "Consistent face, pose, and overall progression; no conspicuous contact-level structural defect seen."
+      ],
+      "flaggedStages": [],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "5cfd263380bbc903a54cd9d93605d3ca359fbaf5d0219dcf1ca07b1358062520",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast106f.webp": "c30a27283383f57e4d31056173e96e18c9b881c575d1fcb7cd9d345f4f9f76b6",
+        "assets/portraits/cast106a.webp": "84e5da97d47a1e7b4d2fd3e62d137319d7b19405105e15c0844798b4bf286279",
+        "assets/portraits/cast106b.webp": "3724c49c5e192c7feccebacdc6e178078951ab45acf957d7d6c64a84b691997c",
+        "assets/portraits/cast106g.webp": "63cad26f4b6a56d012fc84616541baeee7b48ec032172e76a181eda35acb3fb9",
+        "assets/portraits/cast106c.webp": "76e4d4b01a370796f61da0e550f01ed884577b00babb7be0f462130ba78a4c7a",
+        "assets/portraits/cast106d.webp": "29fcc466aafa2a34c19272e7df4aa8c7a92f7a3deb24e03e55fa22c8273b3fd3",
+        "assets/portraits/cast106e.webp": "85b406cad71b10c31296c3d6ee3b16417b88b9b0299c01a74920ac7a9d8d9bd3"
+      }
+    },
+    {
+      "id": "cast110",
+      "page": 9,
+      "screening": "no-material-issue-seen",
+      "notes": [
+        "Mustache and facial structure remain recognizable; no material contact-level issue established."
+      ],
+      "flaggedStages": [],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "0a0940cb8217301fab2e7802a209d596f0d9b90ff25654365cbf80f16561dcfb",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast110f.webp": "2761743fe04e5bea0d81dbb724ccb5babdd78425f8c40df3b1b4a3516801e9ff",
+        "assets/portraits/cast110a.webp": "20c8388e06414e52ee408de63fe900eb9016293959302a95542ffea93054ad7a",
+        "assets/portraits/cast110b.webp": "08ecd1ffa923dfba235c6feaf6aa107eb106aa2410683b0ed173527e077fc347",
+        "assets/portraits/cast110c.webp": "ce33580c40e7793dafe975eb355a499d168c96828879f7090d8589de56f41129",
+        "assets/portraits/cast110g.webp": "732f1ed69de9ebcb3bba44b8bf566c14f1c00edd14c1855e316a21d1b21f623e",
+        "assets/portraits/cast110d.webp": "d7d78cf7b9a57cd18c9513e84b893ac2391c1208f0622b16d39288da26dbf3fc",
+        "assets/portraits/cast110e.webp": "f3785c4e765f0b348fac84469cfa4040cb5537ea88a7068c77ce0108db9daccd"
+      }
+    },
+    {
+      "id": "cast112",
+      "page": 9,
+      "screening": "advisory",
+      "notes": [
+        "Identity is recognizable, but b and e show noticeably smaller head scale/more torso than neighboring images."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast112b.webp",
+          "sha256": "c5dfc2cb44fec32425b141a0b77937c9f7bf713c946fc5c05091fcf6292b8b01",
+          "ageBand": "35–44",
+          "reason": "Check face-scale reduction relative to a/c in actual rendering.",
+          "severity": "advisory",
+          "nativeChecked": false
+        },
+        {
+          "file": "assets/portraits/cast112e.webp",
+          "sha256": "33752a3f5a8c1c6ecfea31c83b5518af2408c208fcc279f26474ed1da9f1b811",
+          "ageBand": "75+",
+          "reason": "Check wider body crop and smaller face relative to d.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "0a0940cb8217301fab2e7802a209d596f0d9b90ff25654365cbf80f16561dcfb",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast112f.webp": "9d09991aac2b6a8ad5e92b0ff8b860933141f78b9e7b8b1b71bcb83a55773067",
+        "assets/portraits/cast112a.webp": "da99c962ac118d96657322f0ca51ee3d9a5fb4c8681255f1a9d08b88cf637198",
+        "assets/portraits/cast112b.webp": "c5dfc2cb44fec32425b141a0b77937c9f7bf713c946fc5c05091fcf6292b8b01",
+        "assets/portraits/cast112c.webp": "e1854eeb610a8b7a944580372c12b39a646af41538d94ab78b370c9c2e6f029b",
+        "assets/portraits/cast112g.webp": "31b25dba7dd3062add7041794cd8ae414dfcadb544e69dcb643068eab8b315a6",
+        "assets/portraits/cast112d.webp": "17ffcae0e9d85d3b212989997e31c4509b3c7a38d178912335be76986285dfb3",
+        "assets/portraits/cast112e.webp": "33752a3f5a8c1c6ecfea31c83b5518af2408c208fcc279f26474ed1da9f1b811"
+      }
+    },
+    {
+      "id": "cast114",
+      "page": 9,
+      "screening": "no-material-issue-seen",
+      "notes": [
+        "Three-quarter face and overall age progression remain coherent; no conspicuous anatomy defect seen."
+      ],
+      "flaggedStages": [],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "0a0940cb8217301fab2e7802a209d596f0d9b90ff25654365cbf80f16561dcfb",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast114f.webp": "e29aefb7162a4a74729386bd1f921ad42a454d1aa6c06983d908804c45389872",
+        "assets/portraits/cast114a.webp": "d65a3b86ffd4c3369dac276fcf379cd6acc5bba4a70b8f90bc58fe0e86923c10",
+        "assets/portraits/cast114b.webp": "722426367c344d0251ebed7c8429d40c901e44b6174051c2c084be82e23f987e",
+        "assets/portraits/cast114g.webp": "43bd74889348bd842a235c8e9121e06bc2700bf194b91c2e9fa5ba2a5661a1a7",
+        "assets/portraits/cast114c.webp": "76fd832d5979d4ebb556344ea864542710719dbc0e8aa7d9029f51d56e387191",
+        "assets/portraits/cast114d.webp": "ce3b8cfbbad7b915b960866d11d7ea644f146b7379972836d83f467667dab358",
+        "assets/portraits/cast114e.webp": "46e8f36042edd89fda2bf65b8504b59dc2313db2c8f85c88012254c6c60e2516"
+      }
+    },
+    {
+      "id": "cast115",
+      "page": 9,
+      "screening": "advisory",
+      "notes": [
+        "Face remains recognizable; c has a wider body crop and smaller head than b/g."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast115c.webp",
+          "sha256": "73b6653cf265ad0c41f458685347f579985559761603253afd86bfd297e2a7eb",
+          "ageBand": "45–54",
+          "reason": "Check abrupt framing/face-scale change relative to adjacent stages.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "0a0940cb8217301fab2e7802a209d596f0d9b90ff25654365cbf80f16561dcfb",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast115f.webp": "3735715ef4384bc561b856470b3b1d763c665e25e3dc538e2299fc53d1aa6e8b",
+        "assets/portraits/cast115a.webp": "4ed75545ff35030ebe58ca4be8c0b233c4d68a1f28d19e911f0dec4eef7a9dff",
+        "assets/portraits/cast115b.webp": "e80a15c509ede6d7c38f5ba8453b0e94d895753bf462880ed727f93908aac982",
+        "assets/portraits/cast115c.webp": "73b6653cf265ad0c41f458685347f579985559761603253afd86bfd297e2a7eb",
+        "assets/portraits/cast115g.webp": "8ff13ade02b386953da9a4f3deb4e8cf175ddc548ac53ff3da7db52a6aa79dff",
+        "assets/portraits/cast115d.webp": "d5369a3ce9ae50e16a6184b5aaa1b5689c77658b4dd0129fec2319f99e0b5bf5",
+        "assets/portraits/cast115e.webp": "466f8d725e7978ccf55376f9ca24d375f9a25ce50970fc87797c6bb4e66557e6"
+      }
+    },
+    {
+      "id": "cast116",
+      "page": 10,
+      "screening": "advisory",
+      "notes": [
+        "Identity and smile remain coherent; g has more pronounced forehead/eye-line treatment than following c."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast116g.webp",
+          "sha256": "dfc41b92b04168f1292279bbe5a49f07d047c47f731189c8a6cdab24a35a5eef",
+          "ageBand": "45–54",
+          "reason": "Check g-to-c facial-line continuity; smile differences alone are not a failure.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "2aefbb4c6072dcc3f99a25cc9e038201027d58ae1b24e9ed03a328468a0899a8",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast116f.webp": "08922d22b53e9d11ce14db40ae0b9f0a325c2e267652d8ff446c015c2538372f",
+        "assets/portraits/cast116a.webp": "443d7e339550ee359cbe698925553fe81e7eb97cdeba14031a64652f01e0ba56",
+        "assets/portraits/cast116b.webp": "facbfc576bc646463f91d535e2d477644dbd98d9af5a52996bfda5143832e0fa",
+        "assets/portraits/cast116g.webp": "dfc41b92b04168f1292279bbe5a49f07d047c47f731189c8a6cdab24a35a5eef",
+        "assets/portraits/cast116c.webp": "b0c3470bacaa10f85a82c31b5fcddf059a33d282032c03fb3d2a8c513da4a7df",
+        "assets/portraits/cast116d.webp": "277c9e0084efdf84797ab92dcfee1e8af9031ae47a2d244747a6cd26c454f1fc",
+        "assets/portraits/cast116e.webp": "1da5a198579a27567abf3f8a99f3761f48f8647c6bddf77c5041057997ca58dd"
+      }
+    },
+    {
+      "id": "cast118",
+      "page": 10,
+      "screening": "no-material-issue-seen",
+      "notes": [
+        "Recognizable facial structure, pose, and overall progression; no material issue established at contact scale."
+      ],
+      "flaggedStages": [],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "2aefbb4c6072dcc3f99a25cc9e038201027d58ae1b24e9ed03a328468a0899a8",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast118f.webp": "6621b9ea0e054e9a52076aaa5c2eb705306175a4737c4cfd33adb42b7ca1fec1",
+        "assets/portraits/cast118a.webp": "bc4c11b5f0aa898adeb6bb33b1ed1ec87297e0f8c20952a47a9af35b16fc2ef6",
+        "assets/portraits/cast118b.webp": "d898833a3144cfcb763acf75a4495b39d7c166a2ff7849e498038974e41ed0c8",
+        "assets/portraits/cast118c.webp": "4dc6d979354937f4d59cdcf1798ac585e160cc138a1b7c650a357848db3b52b4",
+        "assets/portraits/cast118g.webp": "062a7bce03d4c491bd63df36df119fd79b66e4de8b87086abd7c5adb1bce2f8c",
+        "assets/portraits/cast118d.webp": "6b89885b994e7dc67117f5766cfc01422fdfd30e662677b655bfff1ca7b8e243",
+        "assets/portraits/cast118e.webp": "f5b90f60786c0589c338eb96dd58e6934e2175acddc31a76639486de5f0ed376"
+      }
+    },
+    {
+      "id": "cast120",
+      "page": 10,
+      "screening": "advisory",
+      "notes": [
+        "Identity stays coherent; g looks more weathered around eyes/forehead than following c."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast120g.webp",
+          "sha256": "3164fe4e662ced10e8273bc7ae5ec27bcf2f257baceca711b94526e2605a2034",
+          "ageBand": "45–54",
+          "reason": "Check g-to-c reduction in facial-line treatment at native size.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "2aefbb4c6072dcc3f99a25cc9e038201027d58ae1b24e9ed03a328468a0899a8",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast120f.webp": "2f04aae61fa11df64e90cb58cefe9ad7e72faa9f73c9b05faf47d79465a15066",
+        "assets/portraits/cast120a.webp": "a34c3c4c706bb0a81956e1a6e24393a6796ffe233f2092b1568d7ebf323e390d",
+        "assets/portraits/cast120b.webp": "a364a0849b80c04684dcea0ae270c1cfa42a4a75b538101ac49c59efc5454e37",
+        "assets/portraits/cast120g.webp": "3164fe4e662ced10e8273bc7ae5ec27bcf2f257baceca711b94526e2605a2034",
+        "assets/portraits/cast120c.webp": "3c972617b53692a704280dda29f5fa7349b3f2055f28c4d275925676c616d974",
+        "assets/portraits/cast120d.webp": "d146cff5916a270ef418def10e497863c79d4fdbcea77776275c65f0bcb7a473",
+        "assets/portraits/cast120e.webp": "24da5d29960cd80051f5161ec61e3983e6c6a42929c5639c5be18d465f936a2b"
+      }
+    },
+    {
+      "id": "cast124",
+      "page": 10,
+      "screening": "no-material-issue-seen",
+      "notes": [
+        "Face and rectangular glasses remain consistent; no conspicuous anatomy or framing defect seen."
+      ],
+      "flaggedStages": [],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "2aefbb4c6072dcc3f99a25cc9e038201027d58ae1b24e9ed03a328468a0899a8",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast124f.webp": "7704dd690b30ed9164ab1d8891e1ada55920ffc8c846730d024faa8c6aeeffdd",
+        "assets/portraits/cast124a.webp": "1c05df7cbcfd784c771ebe7e328b0208c1a68f90ddf6e7ed0727c98855cd6d7d",
+        "assets/portraits/cast124b.webp": "13c4285ea42694de12f7bcbbdaa954918272c16c2c600973cea8858e97408bd6",
+        "assets/portraits/cast124c.webp": "da6c9e9af952582da7a77a2ffc1172e9b40a7a1af89c2c1820c4e22d20e0d15b",
+        "assets/portraits/cast124g.webp": "f1af22b380dadb7162ecdb5046ee5ec7e2ee217815f66419dcb1ac00630133b0",
+        "assets/portraits/cast124d.webp": "8761ee364354468ef21104d15d03853cd727a6451892f035c114cd695a8493d6",
+        "assets/portraits/cast124e.webp": "e278a9884cd67bc66b4299b667c438e3067334f371ed8697409871d4bbe3acac"
+      }
+    },
+    {
+      "id": "cast127",
+      "page": 11,
+      "screening": "advisory",
+      "notes": [
+        "Identity is recognizable; g has considerably stronger facial-line treatment than following c."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast127g.webp",
+          "sha256": "c046602539f83e0b5d983205b9eebde79befb53558e4e6c41c0783b7c1c127be",
+          "ageBand": "45–54",
+          "reason": "Review forehead/under-eye treatment against subsequent c.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "babd8f724a7e1d49f5f7210ba255ad822fdc0e2ef5432d6b14d07a1bd2e8fc5b",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast127f.webp": "5b832fa1f520a15c7975b7a142a3f13b19666024cf6ea60e946e59b9eb0f2ced",
+        "assets/portraits/cast127a.webp": "9992bf26b5b79e64c706c0c3828f57bc7f892c4883096d9d0ddb6ed245fdd880",
+        "assets/portraits/cast127b.webp": "8257236f05f4bb93c1b9f01186bb6fbaf9e62240c82cca09c088eb4cfde4566f",
+        "assets/portraits/cast127g.webp": "c046602539f83e0b5d983205b9eebde79befb53558e4e6c41c0783b7c1c127be",
+        "assets/portraits/cast127c.webp": "1296afe2879a2eee9e275aaa813e6c69518187ba8396fa2b59944d08a4c0b26b",
+        "assets/portraits/cast127d.webp": "fcbf4d52deeda8d81340b6f601132d9abf6ec79830a2c3086c1f40f1a6d87941",
+        "assets/portraits/cast127e.webp": "f6a36dfdb4e9bc53aa62639834ae710cd4a818af84646cbe68fcf644dc781ef0"
+      }
+    },
+    {
+      "id": "cast130",
+      "page": 11,
+      "screening": "no-material-issue-seen",
+      "notes": [
+        "Recognizable facial structure and coherent older-stage progression; no material contact-level defect established."
+      ],
+      "flaggedStages": [],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "babd8f724a7e1d49f5f7210ba255ad822fdc0e2ef5432d6b14d07a1bd2e8fc5b",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast130f.webp": "d38fcdffdf59b777a475c478215cdbf3e694f0ec0cc941cb638da31f9b5daff9",
+        "assets/portraits/cast130a.webp": "3a5e3490a49b5377b209afcc66c7047dbc74823743d1a1a3ef5488f13a1362bf",
+        "assets/portraits/cast130b.webp": "4fba71c25f13b00d2ca904f2fce76392e53aa9aea297bc2592fc34e9deb15ffb",
+        "assets/portraits/cast130c.webp": "0ee180c7f586d6e764b077d8bc3a780537245bf5b0a4d911baa4c6fa70f24c61",
+        "assets/portraits/cast130g.webp": "bdf917dad39c2531b46cd22d14272d3df3086c4e854098bced33a3577a9b0c60",
+        "assets/portraits/cast130d.webp": "db895b05a9f986e3f5ee030c7fc545aed4ded7c0ae980a2439fb8c97d6d81494",
+        "assets/portraits/cast130e.webp": "4fb8d2858cf442c1a30ad9a0bd922ee3f826a052a888b19bd46904b787595447"
+      }
+    },
+    {
+      "id": "cast131",
+      "page": 11,
+      "screening": "advisory",
+      "notes": [
+        "Identity is recognizable; g has sharper eye/cheek-line treatment than following d."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast131g.webp",
+          "sha256": "624c196d078f6cefebfc9bcc047bdca305b7a49c8337d9d14ccd9800f4526cf1",
+          "ageBand": "55–64",
+          "reason": "Check whether the g-to-d treatment change reads as an age discontinuity at actual size.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "babd8f724a7e1d49f5f7210ba255ad822fdc0e2ef5432d6b14d07a1bd2e8fc5b",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast131f.webp": "47cac387b2ac2e0184645aabda1e7e6cb3261e5947d72692e0d49bada1177bbc",
+        "assets/portraits/cast131a.webp": "7b11bc7a9ef8043dc70c06fc6bd12a511e56eaae10e373b8770058e6408563e7",
+        "assets/portraits/cast131b.webp": "5f8ed956d09b103f3fbe557038afb1f28e423474ab1137cfdf4b19965b29a234",
+        "assets/portraits/cast131c.webp": "a20eac1656e3ad038df8b5ce758ee1ad13ff40984d475a02aa038f3be321d65d",
+        "assets/portraits/cast131g.webp": "624c196d078f6cefebfc9bcc047bdca305b7a49c8337d9d14ccd9800f4526cf1",
+        "assets/portraits/cast131d.webp": "bd293ba64dff77a2dcf6abb0ff37ec6a2abd7fdad75e72e5e2acb4e4fa1f77d4",
+        "assets/portraits/cast131e.webp": "61a1acf9ef8c591fcb7112584cb8b2f932cf13e7049a6cb49efca8cd7f656102"
+      }
+    },
+    {
+      "id": "cast135",
+      "page": 11,
+      "screening": "no-material-issue-seen",
+      "notes": [
+        "Recognizable face and coherent overall progression; no conspicuous anatomy or crop issue seen."
+      ],
+      "flaggedStages": [],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "babd8f724a7e1d49f5f7210ba255ad822fdc0e2ef5432d6b14d07a1bd2e8fc5b",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast135f.webp": "09348be8fc484c17d780587e3a7dca33dcec66adc5f1f9b9a04d212a1076ec44",
+        "assets/portraits/cast135a.webp": "ba3ce98103187b0d5a81ed3fd37688b26632a1278c1ebf78b4efb8717f8d25dd",
+        "assets/portraits/cast135b.webp": "bba6e53c9cab4b7201a8db48ae1a6c3a3266d0b98897a19bb9aaaf7cf8c80193",
+        "assets/portraits/cast135c.webp": "812492eeae94004b52967e801ad0aa31f1f7a59ffd1d1749ef6e2188d9bfcfc5",
+        "assets/portraits/cast135g.webp": "611fd79d2bc486d7be6d5fc1e8f3cc69093b696eadea80cb77f89208595c20e8",
+        "assets/portraits/cast135d.webp": "cca56943df1329eaba055459ae1db51ce997a9eab6b7a52e026b4d7610c928df",
+        "assets/portraits/cast135e.webp": "7be1e74bb48864e4750651ecebf5031a6e763eeb5b063ccc8efa937bbdb5eabe"
+      }
+    },
+    {
+      "id": "cast136",
+      "page": 12,
+      "screening": "hold",
+      "notes": [
+        "The inserted g looks more lined and mature than following b/c; hold for native continuity review."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast136g.webp",
+          "sha256": "c474d81c5525ee1e8d7abbc96b447d87470a08381f93fb7a83da0698e9034d21",
+          "ageBand": "35–44",
+          "reason": "Eye/forehead creasing and cheek treatment diminish again in later b/c.",
+          "severity": "potential-material",
+          "nativeChecked": false
+        }
+      ],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "ae9638d0b5a0e5f6a96e5603c74c0d824c5330674e016997a0f8388ac9ca078d",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast136f.webp": "3fafae18c0dff9599add3122b66c97dd55bf973959ecead75f0330090832c838",
+        "assets/portraits/cast136a.webp": "15721b7475bd089d03caf3e19146893b57e5e29aea0d81a0ac6ea2962844699b",
+        "assets/portraits/cast136g.webp": "c474d81c5525ee1e8d7abbc96b447d87470a08381f93fb7a83da0698e9034d21",
+        "assets/portraits/cast136b.webp": "207f2033b267f8d1e1c3af719e104da8ef8b36e8771156bd320dfbd78ef719e4",
+        "assets/portraits/cast136c.webp": "e4945cb2c446446ab069f4dce2814dadebdf294d710ed5162ea6b8177d9861a3",
+        "assets/portraits/cast136d.webp": "6158b9a2dadc9b1fb41e614b41eb3b3fbe05cd2aa6b52be34299f4fa43c00d99",
+        "assets/portraits/cast136e.webp": "7a4ce9fdc08eab6396c7c287f70502580f60c015c66757e6648a2799f251ed3e"
+      }
+    },
+    {
+      "id": "cast138",
+      "page": 12,
+      "screening": "no-material-issue-seen",
+      "notes": [
+        "Face, pose, and overall progression remain coherent; no conspicuous anatomical issue established."
+      ],
+      "flaggedStages": [],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "ae9638d0b5a0e5f6a96e5603c74c0d824c5330674e016997a0f8388ac9ca078d",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast138f.webp": "4afb685eca87d4f8c56078656bbf5253e92fb3d4623dd2208db081e9cb646c98",
+        "assets/portraits/cast138a.webp": "879d0510739f70e56419c20bd5ee3b3a4ac09e21e36e75b52771891df471efec",
+        "assets/portraits/cast138b.webp": "3f940f6f7daf653ae57028059bbe29c760aba3946faa66ca93137b428535b4b7",
+        "assets/portraits/cast138c.webp": "904ac7c54e482bded5e06e9c9cab1cc308631b5600f2f8e1bf14ca2a75baa7f4",
+        "assets/portraits/cast138g.webp": "fe099f0acc60987e869aef278c30ae55ac2395665a784dab7a23be64e1b461ca",
+        "assets/portraits/cast138d.webp": "335783f701e179e13d85dad181881e2099bc9622ab2b7d525697f689bb21fded",
+        "assets/portraits/cast138e.webp": "2e59293e63591fcddea0eea03d685f44afe5d31d8adf4cd61a4bc618fca0ad05"
+      }
+    },
+    {
+      "id": "cast151",
+      "page": 12,
+      "screening": "no-material-issue-seen",
+      "notes": [
+        "Recognizable face and progression; hairstyle/accessory variation alone is not a defect."
+      ],
+      "flaggedStages": [],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "ae9638d0b5a0e5f6a96e5603c74c0d824c5330674e016997a0f8388ac9ca078d",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast151f.webp": "10a0bd6372efc7a3d43c0d17309fd08341b0539890876fc980245a4541ba3392",
+        "assets/portraits/cast151a.webp": "de31c42c7d1c07205d76063812328f5d90ba7a5e4b3f52a8df8c2e00a8ca7bb4",
+        "assets/portraits/cast151b.webp": "903a273e8fd1d18f61aee9d77482395ae71e43c503d8f9ce5a22749d9879200a",
+        "assets/portraits/cast151c.webp": "9661b0f056d9479a4b9da71f664dcaaf7a57241499e13b94bd4bcd5bcf84d022",
+        "assets/portraits/cast151g.webp": "6a5f1927a6235f36d090118a324109ee2c223c3128ed6593ea15c343e55b0615",
+        "assets/portraits/cast151d.webp": "4b14347b19376017ae1e8cefcc4c1699eac8dc01bac1522d6caa73af7d77b0d8",
+        "assets/portraits/cast151e.webp": "8b5be3e35dcec3557bd30f27d6325273875ff242f1a5a82b3ffc03a0de5135d1"
+      }
+    },
+    {
+      "id": "cast156",
+      "page": 12,
+      "screening": "advisory",
+      "notes": [
+        "Identity remains coherent; g has a more lined/textured face than following c."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast156g.webp",
+          "sha256": "800a720a24847c4c8f28499a5085a9703c83e8e5e945c5eb0e4d27d21d2d53f7",
+          "ageBand": "45–54",
+          "reason": "Check g-to-c facial-line discontinuity at native size.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "ae9638d0b5a0e5f6a96e5603c74c0d824c5330674e016997a0f8388ac9ca078d",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast156f.webp": "cdb075f1ed11bce1cc23c6b91c3ee1420ddb542cd317c479a7aa05ea8f02f960",
+        "assets/portraits/cast156a.webp": "8b6279063f58a1764bd0eb8160371c72ad12420586dd6e23a5c1e88527120275",
+        "assets/portraits/cast156b.webp": "3aee28501aa1597a5fbe182b0c47ece133ae9d79dab02de55c55670fafb4eca7",
+        "assets/portraits/cast156g.webp": "800a720a24847c4c8f28499a5085a9703c83e8e5e945c5eb0e4d27d21d2d53f7",
+        "assets/portraits/cast156c.webp": "82c76e8833041d8127db54e236dd18c94b49ca2aec8e700565bd2570d95dfbde",
+        "assets/portraits/cast156d.webp": "dabf854aee841384c30d4a10d519ff5c33d0cd9912517dc313d8bfa8b3f417a1",
+        "assets/portraits/cast156e.webp": "53f065c823c1002654a7679ed22162b76314779d004f0b14b68a63fd67bb162e"
+      }
+    },
+    {
+      "id": "cast158",
+      "page": 13,
+      "screening": "advisory",
+      "notes": [
+        "Face and overall progression stay recognizable; several original stages show rust-colored exposed edge marks at the bottom."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast158a.webp",
+          "sha256": "4bfbbffcd4f3bed0b5653ac092d8100f145cf4751e0bdf6a95c528f80d2852d4",
+          "ageBand": "25–34",
+          "reason": "Visible bottom-edge marks; establish whether intentional and check actual crop.",
+          "severity": "advisory",
+          "nativeChecked": false
+        },
+        {
+          "file": "assets/portraits/cast158b.webp",
+          "sha256": "96063840dce6719b9e38afb50935b526d6f48e52090da03429df6b945f333524",
+          "ageBand": "35–44",
+          "reason": "Visible bottom-edge marks; establish whether intentional and check actual crop.",
+          "severity": "advisory",
+          "nativeChecked": false
+        },
+        {
+          "file": "assets/portraits/cast158c.webp",
+          "sha256": "ff508d433f540e0ef07d5ec1072a7914c8d70cc1f3fef0de4be92c26d1c62cf9",
+          "ageBand": "45–54",
+          "reason": "Visible bottom-edge marks; establish whether intentional and check actual crop.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "207b8f64cd430e1c81600039338111499166fe0ef878ed8f88f2f51f1c08fce3",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast158f.webp": "a230440502ab74926f01cdf3df942f95cc1dc62de587d8dc86d64e9aed2cb734",
+        "assets/portraits/cast158a.webp": "4bfbbffcd4f3bed0b5653ac092d8100f145cf4751e0bdf6a95c528f80d2852d4",
+        "assets/portraits/cast158b.webp": "96063840dce6719b9e38afb50935b526d6f48e52090da03429df6b945f333524",
+        "assets/portraits/cast158c.webp": "ff508d433f540e0ef07d5ec1072a7914c8d70cc1f3fef0de4be92c26d1c62cf9",
+        "assets/portraits/cast158g.webp": "96f529145783d6eeb1398d6f4e8d4ff4a78272d82b2997f051da099f5e8019f5",
+        "assets/portraits/cast158d.webp": "dc6dce1eaa461f6d56f69de92393605e48c7b22c3b4b8fe39d83d9ea312eb4c6",
+        "assets/portraits/cast158e.webp": "2bd1ebd5046817ae62e117cae799cabed2246cb04081bfba1806e1dc03e69f1e"
+      }
+    },
+    {
+      "id": "cast168",
+      "page": 13,
+      "screening": "no-material-issue-seen",
+      "notes": [
+        "All stages form a coherent identity and visibly progressive older sequence; no material contact-level issue established."
+      ],
+      "flaggedStages": [],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "207b8f64cd430e1c81600039338111499166fe0ef878ed8f88f2f51f1c08fce3",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast168f.webp": "ff312ec7391f890e5076ea6b542f783f1780186dda95aba82dc6d86b178f664c",
+        "assets/portraits/cast168a.webp": "333a361b8f92a225b647c871b47231fcd3d4c61f3fe4a61e78679c88030ceab4",
+        "assets/portraits/cast168b.webp": "58840754fad266ee68dcefe17ebdd270d66a82df765deba17a5aeb85f9a58f61",
+        "assets/portraits/cast168g.webp": "c834b79a4d6ea72d9103a64f3891685141c9dd6e7476d339b17823bb57ce949d",
+        "assets/portraits/cast168c.webp": "8a916f4a70ff132c296a0af13ab6a6cf4f118a1778ddea8fa78292c8ac6b0dd8",
+        "assets/portraits/cast168d.webp": "d9594cab1f91484058b0ab337aae0ec783d3ddf059bdf7c37cb9577ba52e0de3",
+        "assets/portraits/cast168e.webp": "4e682afbd22c2d06ff52fe2cce3616377dfe4715d280540293fa699f2f3c562c"
+      }
+    },
+    {
+      "id": "cast169",
+      "page": 13,
+      "screening": "advisory",
+      "notes": [
+        "Identity and glasses remain coherent; g has stronger facial/neck line detail than following d."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast169g.webp",
+          "sha256": "3a2246f7db5a97c46efa89aa2f6e6fb82c0f4e833e7b10790b43a148d00b2b8b",
+          "ageBand": "55–64",
+          "reason": "Review facial/neck line treatment against subsequent d at native size.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "207b8f64cd430e1c81600039338111499166fe0ef878ed8f88f2f51f1c08fce3",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast169f.webp": "0e608c67195153a46b22c5839076090e381d377a36d92c52303f7c5485b1177a",
+        "assets/portraits/cast169a.webp": "3c8166664ca2a4285b4d65dec14d84228c880b12136bf65cdbd23714e4ee637f",
+        "assets/portraits/cast169b.webp": "44b9d0ec75c6d1bc677827d743160351ca6b17a1e4b66a6440e0a6058143ef65",
+        "assets/portraits/cast169c.webp": "816ca88b8c5a612d487cebaff8135a8028f4174379a085d9a0d042fbc5260375",
+        "assets/portraits/cast169g.webp": "3a2246f7db5a97c46efa89aa2f6e6fb82c0f4e833e7b10790b43a148d00b2b8b",
+        "assets/portraits/cast169d.webp": "aa0873844649d2b01e7cc567b927203214ddcb700c615deacdc817bb00c34c27",
+        "assets/portraits/cast169e.webp": "a7f4a95ace589f4eefc17260902001d1db76e2139d553ba2d5a9e7979076cf22"
+      }
+    },
+    {
+      "id": "cast173",
+      "page": 13,
+      "screening": "no-material-issue-seen",
+      "notes": [
+        "Recognizable facial identity and overall progression; expression and hairstyle variation are not automatic failures."
+      ],
+      "flaggedStages": [],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "207b8f64cd430e1c81600039338111499166fe0ef878ed8f88f2f51f1c08fce3",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast173f.webp": "adcc9bc0be705fc2b95510bd92948d46c0a9c669fe437c752a405778dd1318d4",
+        "assets/portraits/cast173a.webp": "9a9150fa77e15f57fe16cc55cbab7bab2c746adf5a15c8f9093abcb702292660",
+        "assets/portraits/cast173b.webp": "2cc0bc51a2a9f0b9dcf7b9d4e4fcac83655a076f0232e6ad0f2595e7394e416e",
+        "assets/portraits/cast173c.webp": "ba4351639640676a60ddec2917f622dd614e4d6f43d1996417e4f9b7b0561feb",
+        "assets/portraits/cast173g.webp": "2b38e6bd5877aa0785241b68cd847a3ba38bf8f4ba4b69fe7c4ea430fc73fba1",
+        "assets/portraits/cast173d.webp": "334770db2812b1406f3c70cea6a18bd03d7ed1eccd3a9a58cab717727751098c",
+        "assets/portraits/cast173e.webp": "24cdccb7dde43a8476db4ac7582f92f645e3fdd65300e35dbcc92bac3b80f125"
+      }
+    },
+    {
+      "id": "cast175",
+      "page": 14,
+      "screening": "hold",
+      "notes": [
+        "The inserted g reads more aged through eye/cheek detail than following b. Hold pending native comparison."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast175g.webp",
+          "sha256": "4756be081ebe3ba84bd00d5a8675a17d34a97375af4c220f8b809cf7f23dc9a0",
+          "ageBand": "35–44",
+          "reason": "Stronger eye-area and cheek aging cues diminish in following b.",
+          "severity": "potential-material",
+          "nativeChecked": false
+        }
+      ],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "2b07ce7f78c39134efcab28576bc81248679f37af4d4ee2a3aa6a00ec7ab4084",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast175f.webp": "62283f5303e11bd531d18ff79a56140ca83f960de4cad49a276f9e2a42d6e083",
+        "assets/portraits/cast175a.webp": "214d556f052f35a2d152e241963b332ed6be3ef33916a4ab82fec2d44f3eb812",
+        "assets/portraits/cast175g.webp": "4756be081ebe3ba84bd00d5a8675a17d34a97375af4c220f8b809cf7f23dc9a0",
+        "assets/portraits/cast175b.webp": "343803116b625669a5e83f07838d4b25b1957a0ea7681783d8ab27cd6b057199",
+        "assets/portraits/cast175c.webp": "bce44c8b1b6fe07263ded14c59ec99a4cbe8c109d8a6c39d3956cebea5be9d6f",
+        "assets/portraits/cast175d.webp": "9978c140849d30a7345c759c489e6572d5e352784810be330c86e5a66717f9f3",
+        "assets/portraits/cast175e.webp": "c7027950235d61bfe3835dd0d53919cd366d2dc100b6f811d84cf755083bcfa5"
+      }
+    },
+    {
+      "id": "cast176",
+      "page": 14,
+      "screening": "no-material-issue-seen",
+      "notes": [
+        "Facial structure and overall progression remain coherent; no conspicuous anatomy or crop defect seen."
+      ],
+      "flaggedStages": [],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "2b07ce7f78c39134efcab28576bc81248679f37af4d4ee2a3aa6a00ec7ab4084",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast176f.webp": "c9f9ffd772ddac713669cee2dc4cbd18bc6c48534c30c8d5ab4ce627582b7acd",
+        "assets/portraits/cast176a.webp": "a6b5fa482dd0c35c838571369d82fb4a21fd3dd189c7d28f3f24d8929de34a62",
+        "assets/portraits/cast176b.webp": "3e078ac160cb87ea87049950c3e9002dca116345e399e5f2c94190a6c6080bc2",
+        "assets/portraits/cast176c.webp": "8ddd8575740fa938c63dfff32321be660b941773a29a8c9a5b91fc0025df3cb5",
+        "assets/portraits/cast176g.webp": "601e6551788bc615f6a6aab605d4d65775d13b97b50e5bad8ab2601b83544231",
+        "assets/portraits/cast176d.webp": "31222a1c7fe2a4d3900e80630b8756d9f468d39393ce6c40a5f39856653b99b3",
+        "assets/portraits/cast176e.webp": "0fe968c76053d628714eaa73f96c31fc648d84136295f31065e6fe31cff3e8c5"
+      }
+    },
+    {
+      "id": "cast179",
+      "page": 14,
+      "screening": "hold",
+      "notes": [
+        "The inserted g appears more mature around eyes/cheeks than following b; hold for native review."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast179g.webp",
+          "sha256": "6b09b7912f1cc9abb548a2bdd02c5c3ea0af37ae33fa65e190f3d1a626861fb5",
+          "ageBand": "35–44",
+          "reason": "Eye/cheek lines and mature facial shaping reduce again in b.",
+          "severity": "potential-material",
+          "nativeChecked": false
+        }
+      ],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "2b07ce7f78c39134efcab28576bc81248679f37af4d4ee2a3aa6a00ec7ab4084",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast179f.webp": "13856e69dfdcb8d3b7d4282335e63f211b0f9246a7df35b217fad252ff11b5df",
+        "assets/portraits/cast179a.webp": "be4d51bf9777fdb51af5fc5d2ad37675651847d1dff0d5cb777018d671db2ca4",
+        "assets/portraits/cast179g.webp": "6b09b7912f1cc9abb548a2bdd02c5c3ea0af37ae33fa65e190f3d1a626861fb5",
+        "assets/portraits/cast179b.webp": "36733052bafe211ea891928dc7f7771d47f9fe18dbe349f450fda54446024fd0",
+        "assets/portraits/cast179c.webp": "2d12ede28257f1a26eef8fe9b52ad0b676e1430aa201c287af5ec2150c73b480",
+        "assets/portraits/cast179d.webp": "ba44ede477ef066c2b04b122635cf7c2c3b2bb6e30f2fde59ae994ed1ebc40b9",
+        "assets/portraits/cast179e.webp": "d15306105462044de8b8211cf86a29e54d34a4035d292fd8f1501a2e29d7545e"
+      }
+    },
+    {
+      "id": "cast184",
+      "page": 14,
+      "screening": "no-material-issue-seen",
+      "notes": [
+        "Consistent facial identity, pose, and overall age progression; no material issue established from contact screening."
+      ],
+      "flaggedStages": [],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "2b07ce7f78c39134efcab28576bc81248679f37af4d4ee2a3aa6a00ec7ab4084",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast184f.webp": "76825a6cc9cec53ac726d4314132038606fb8af4943c2a14d3dee641e8cc2a83",
+        "assets/portraits/cast184a.webp": "12ca403f404497593425ae263782c2338d14268069049eed98ef90089eeee34f",
+        "assets/portraits/cast184b.webp": "3e6fa0a169e1bb94c7b9c1abb0bd55c04ebdf21fc62a53ba4d9b34e4e12191c7",
+        "assets/portraits/cast184c.webp": "992230ea71832ebc97cc582e7677d497f2172ae4fde9b896e8dc25ac1fc2772d",
+        "assets/portraits/cast184g.webp": "b73eb44000a56a571218aadaf7fd4a18b3f1800e459ef04527f1a1e148261755",
+        "assets/portraits/cast184d.webp": "6ebdf780aaf58819e2463f52e33c8b5d6a1c6e565332a3f086d55f0456a7bcd2",
+        "assets/portraits/cast184e.webp": "08344072ac5a0fd4639c27802c9005801bde4568308901fbc7319920195a6297"
+      }
+    },
+    {
+      "id": "cast193",
+      "page": 15,
+      "screening": "advisory",
+      "notes": [
+        "Face and glasses remain coherent; g has stronger forehead/cheek creasing than following c."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast193g.webp",
+          "sha256": "aac3b0288ca48f7acb126fb96652b00287dd274393e8203e3599b517bf8997eb",
+          "ageBand": "45–54",
+          "reason": "Review g-to-c forehead/cheek line continuity.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "2fbb40d6e07633c55eb1224adaadb22c1d841e8010739ee9686dc643a8be0e97",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast193f.webp": "0de91b5e73b64d70eee5e04b865b7d86765e536486006d0aa89ba5c85d1714f8",
+        "assets/portraits/cast193a.webp": "b07550625156ae8dea3e1249c712c9b197cb2ed3ba48e6fc05686f9387fddc65",
+        "assets/portraits/cast193b.webp": "97c6d51d17878825b74082f7d48c662106fd8570fd40d051cc5fc31edd9dbe51",
+        "assets/portraits/cast193g.webp": "aac3b0288ca48f7acb126fb96652b00287dd274393e8203e3599b517bf8997eb",
+        "assets/portraits/cast193c.webp": "d55c3c27938fdf6eb79473b5101a406a78d3d62e0f30d083d19c20889a3e6cb6",
+        "assets/portraits/cast193d.webp": "f5f3ac8aafce56c0c9914c450ab230cb7dbf188fdc91f41967db565e58f98428",
+        "assets/portraits/cast193e.webp": "a505a4e74b17fcdfc1da72d2fb8face27932f43ae2d28b8550d88e93287da28b"
+      }
+    },
+    {
+      "id": "cast194",
+      "page": 15,
+      "screening": "hold",
+      "notes": [
+        "The inserted g appears more aged around forehead/eyes than following b; hold for native comparison."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast194g.webp",
+          "sha256": "763f4c5036eeebad8f3ffa80437e98c6148a7b777a492e06f87e4031b7bf56be",
+          "ageBand": "35–44",
+          "reason": "Pronounced forehead/eye creases reduce again in later b.",
+          "severity": "potential-material",
+          "nativeChecked": false
+        }
+      ],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "2fbb40d6e07633c55eb1224adaadb22c1d841e8010739ee9686dc643a8be0e97",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast194f.webp": "3dab466b9163f606e7bbd6d2cddd3048d579ef0f141a4ea53bcc3a813002eb53",
+        "assets/portraits/cast194a.webp": "1a3d04656e58ddfb7f4205b991580920a42681d62da219839b62dfd8aba136fa",
+        "assets/portraits/cast194g.webp": "763f4c5036eeebad8f3ffa80437e98c6148a7b777a492e06f87e4031b7bf56be",
+        "assets/portraits/cast194b.webp": "83448ac11fb3dd973c4b29eb0aed592a528c6b16fe73db268149dad88334f67f",
+        "assets/portraits/cast194c.webp": "4e7fe142b451feba0d0f0001390f3b75719c3411cbcfdf0c9de0dcb03d3f5b40",
+        "assets/portraits/cast194d.webp": "4a2eca844b3272495c90eedce889d574331ff07b77804273e4af8d5c54e2941a",
+        "assets/portraits/cast194e.webp": "9ceb0465f773db153dece0a368184ceb6b2ddda941ca6bfc293b9716d8a142fe"
+      }
+    },
+    {
+      "id": "cast195",
+      "page": 15,
+      "screening": "hold",
+      "notes": [
+        "The inserted g has more mature eye/cheek/neck treatment than following b; hold for native review."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast195g.webp",
+          "sha256": "f181c62e976d385b21672100ba98823c594b779c9e926bef0b8d7f73f2f234db",
+          "ageBand": "35–44",
+          "reason": "Stronger eye/cheek and neck-line cues reduce again in b.",
+          "severity": "potential-material",
+          "nativeChecked": false
+        }
+      ],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "2fbb40d6e07633c55eb1224adaadb22c1d841e8010739ee9686dc643a8be0e97",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast195f.webp": "4660a969f585c585824af4184d7aeb8f67ef963da813865da3158c3590c49722",
+        "assets/portraits/cast195a.webp": "c0c598e36646929f4815e268f47f2e2bcf976e0a3e19b98d1805459e2bf0e7e0",
+        "assets/portraits/cast195g.webp": "f181c62e976d385b21672100ba98823c594b779c9e926bef0b8d7f73f2f234db",
+        "assets/portraits/cast195b.webp": "0a845dc332d724e78225292b8c8656ce8df0ddbe796605aded34598a603f4ebf",
+        "assets/portraits/cast195c.webp": "ecee7f6d143778d4d441ec5d089ba3fdedcbc91cbf1765d946336182b3403961",
+        "assets/portraits/cast195d.webp": "44c5e3215005a83b04c886c4f6a01bcb7c7f105a753c344a6fffbd61149e01a4",
+        "assets/portraits/cast195e.webp": "aab1e627db6d4ca271121d3d3b98b9a94b0c3d2a4ee1b8a9dbdefcd0cf83b2d3"
+      }
+    },
+    {
+      "id": "cast196",
+      "page": 15,
+      "screening": "no-material-issue-seen",
+      "notes": [
+        "Face, glasses, and overall progression remain coherent; no conspicuous contact-level anatomy failure seen."
+      ],
+      "flaggedStages": [],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "2fbb40d6e07633c55eb1224adaadb22c1d841e8010739ee9686dc643a8be0e97",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast196f.webp": "b1f5520d2feb2e74d7ff886b39b1a80c6a789a9fb919d10274925bdfe248cdbd",
+        "assets/portraits/cast196a.webp": "397cf7637b3e21d82d0576e757464ac46ca777c41ec9ed4caa8b55d70027c67f",
+        "assets/portraits/cast196b.webp": "c8fe29e6bd2b10fa436f100971f2316c5558502f2e8eda9580b575de474903c0",
+        "assets/portraits/cast196c.webp": "6ef9e4119f9d3b9ea96c4b11bbe3fe431fb6b4801096c302aa1ce80497ec8c32",
+        "assets/portraits/cast196g.webp": "c9c697d46c25d738c12895ee81bc2a6d37ddb39af87dd4b4fa5d21e12e96cd57",
+        "assets/portraits/cast196d.webp": "dbee333cf6c244695f04a41186b2cef4955b3b15d8ebbdfdd830e6a7f66db79f",
+        "assets/portraits/cast196e.webp": "32277d928b2bc887eec33c743513d8cc328fd18ed7f7f36bb3c340efe4ba0f52"
+      }
+    },
+    {
+      "id": "cast198",
+      "page": 16,
+      "screening": "no-material-issue-seen",
+      "notes": [
+        "Recognizable face and smile across the sequence; no material contact-level structural issue established."
+      ],
+      "flaggedStages": [],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "11044e778a03c5ea55ee1c917c6e4c1390333f8fce55d29947b32f201585ef0f",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast198f.webp": "251301efc373b99f98ad69e0515c298a7c95a686ba3351543ab649fd235cf568",
+        "assets/portraits/cast198a.webp": "c24b22282ae1156c169be9862881f541cdc0a1cf3c49e05b494efcc631d6227a",
+        "assets/portraits/cast198b.webp": "7476524125df3b41f0c22f0a1fde4ea1326e42125e8d61fe900ea08a0f40b977",
+        "assets/portraits/cast198g.webp": "5ed7b9b4b605fbdae6717ac9b6971b3eef39559f1a04c34611a05198e8337938",
+        "assets/portraits/cast198c.webp": "1e8caacaf2fd4dd815a1ae26970d6414ea2c89b8248137c95323d7919724ae84",
+        "assets/portraits/cast198d.webp": "3bba3674236899dbb678c2d36abeaeee6091636031be9897f1a1ef3d50f6cc53",
+        "assets/portraits/cast198e.webp": "0bf600db7a6d6d93977ce2256b3a756db51d922c2241a977cbda4ca2ca3f009c"
+      }
+    },
+    {
+      "id": "cast200",
+      "page": 16,
+      "screening": "advisory",
+      "notes": [
+        "Identity is recognizable; g has more pronounced forehead and eye-line treatment than following c."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast200g.webp",
+          "sha256": "11a611e0edfd61d7a3b2a16d253d9e36dd8a2142cefc73be9084a596673ea673",
+          "ageBand": "45–54",
+          "reason": "Check g-to-c facial-line continuity at native size.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "11044e778a03c5ea55ee1c917c6e4c1390333f8fce55d29947b32f201585ef0f",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast200f.webp": "acc76d703f9211e61e61418b88ced49df7b0e7bdcaf5b4e7cc54e8a8d1b1dac5",
+        "assets/portraits/cast200a.webp": "3ecbccd10fb98059c5a9f2993ba6955700b830acd41c96b99c8f77ac804cff40",
+        "assets/portraits/cast200b.webp": "b9308dbbfb8711158a2aef62c6b935cd65ba54fc3fa277f361af3f52add35c99",
+        "assets/portraits/cast200g.webp": "11a611e0edfd61d7a3b2a16d253d9e36dd8a2142cefc73be9084a596673ea673",
+        "assets/portraits/cast200c.webp": "0f5184cc9354fb278d67be9fcd87955dcaed0a8d6807b8e125eefbf2e00d809d",
+        "assets/portraits/cast200d.webp": "d28bf0408d0cdcc8a6d2447050f45c2ec16ec4d9a0b6134ba60eb4bb6b10304b",
+        "assets/portraits/cast200e.webp": "37f7f0e25c4c792defa0b18eeb6d742a67ff6eb0fa94350dc807c06fac2750e4"
+      }
+    },
+    {
+      "id": "cast206",
+      "page": 16,
+      "screening": "hold",
+      "notes": [
+        "The inserted g shows substantially more facial-line detail than following b, producing a suspected age-order reversal."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast206g.webp",
+          "sha256": "eb0e347773013f990cb8409532a2a7d666780a4e3a21a0476c4213bcaa6c9b8e",
+          "ageBand": "35–44",
+          "reason": "Eye/cheek/forehead line treatment diminishes in following b; native confirmation required.",
+          "severity": "potential-material",
+          "nativeChecked": false
+        }
+      ],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "11044e778a03c5ea55ee1c917c6e4c1390333f8fce55d29947b32f201585ef0f",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast206f.webp": "67957c91a3f9d00d7942482169dad4062b6f95c98bc3997a38e35b401da3a9f2",
+        "assets/portraits/cast206a.webp": "6c4b83ec80057ee7f2b8c05782f77af58cc25e8170ff759cee5b4d7a6cc6dd99",
+        "assets/portraits/cast206g.webp": "eb0e347773013f990cb8409532a2a7d666780a4e3a21a0476c4213bcaa6c9b8e",
+        "assets/portraits/cast206b.webp": "00b9462b8941756822bc1c50238c6dd6e3513ed7916ecada0798e3ed3d055858",
+        "assets/portraits/cast206c.webp": "466848f2de9c86126885787e203334d7d3bb4bd01585ecb7ee3c6e043f4e10f7",
+        "assets/portraits/cast206d.webp": "1c6abbf3541a635410ee87f9c2e389f7cd748d5a2e565d9749110993833b7d21",
+        "assets/portraits/cast206e.webp": "a84af7c5ccd920adafc40a90e499f1abf121aec429f801d78e2e4220c9258148"
+      }
+    },
+    {
+      "id": "cast208",
+      "page": 16,
+      "screening": "no-material-issue-seen",
+      "notes": [
+        "Face and overall progression are coherent; no material contact-level issue established."
+      ],
+      "flaggedStages": [],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "11044e778a03c5ea55ee1c917c6e4c1390333f8fce55d29947b32f201585ef0f",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast208f.webp": "8c7a6664ae1e324b49752fda38401166488e3a3007328d5453db2adddef10fa7",
+        "assets/portraits/cast208a.webp": "4e2ebd74d637ae66c40807c081cc2c02cd98e9cbd7c829dd323150c7663ebc3f",
+        "assets/portraits/cast208b.webp": "8933522195cef5dd3348aa00e4cdc5e794b32f50a1cce21c54a77e77ca19c97e",
+        "assets/portraits/cast208c.webp": "99ef69cbfa0ec24be67e8fdd6a3ee6084eeca0fafc395fa581a88121bdc39a78",
+        "assets/portraits/cast208g.webp": "1a71328f163f3594f982199c480729e0453d478220691d9b8ef9fd6dd35c2005",
+        "assets/portraits/cast208d.webp": "b564f2415c5795488981eec45ebf0b1237f386c3dd4be26636fdc94a0681df47",
+        "assets/portraits/cast208e.webp": "e23bc341c64ca2886d8181798144844fd7639021ec4e7a0305941016849070e1"
+      }
+    },
+    {
+      "id": "cast214",
+      "page": 17,
+      "screening": "advisory",
+      "notes": [
+        "Facial identity remains recognizable; g has stronger forehead/eye lines than following c."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast214g.webp",
+          "sha256": "fd036598aac10d8d5a49fad5214df231f689874a1ca216ea5db25ecc5e831d37",
+          "ageBand": "45–54",
+          "reason": "Review g-to-c facial-line continuity at native size.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "67e356f45e56fa84cc042dfc9a5ba5aaf228f7bb5648e572ae67626c82ac87b3",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast214f.webp": "2635feef95aff94cb55cd3335f210a645bfbcad3515bd3799630c15e885f6bf4",
+        "assets/portraits/cast214a.webp": "b0aaaaba3371f80430ecd40b5909e6d245fa464e3cd634bfb8af414d0997708b",
+        "assets/portraits/cast214b.webp": "d36f4153d8c148a17730d7542fa45fe8d2e85d7d962837ea0bbaa5a4e45ad987",
+        "assets/portraits/cast214g.webp": "fd036598aac10d8d5a49fad5214df231f689874a1ca216ea5db25ecc5e831d37",
+        "assets/portraits/cast214c.webp": "48daae40cce464d33db8536d8d9991f72cc73e7fbe5a0b1a493cb1fc5105fc43",
+        "assets/portraits/cast214d.webp": "98b21f63f4ef89fc0347daa0008f8ccb605922d38248054635e097c04b8ae25b",
+        "assets/portraits/cast214e.webp": "6fc813bab7c0b68a4406779d312d34012260971627b13a8d169b4bcba78d756b"
+      }
+    },
+    {
+      "id": "cast215",
+      "page": 17,
+      "screening": "advisory",
+      "notes": [
+        "Identity is recognizable; g has finer, stronger facial-line treatment than following c."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast215g.webp",
+          "sha256": "b3fee6442a7c260e51ea03912e51cd871055e5b70e9c90ae16a9d93b335f02d5",
+          "ageBand": "45–54",
+          "reason": "Review eye/cheek line treatment against subsequent c.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "67e356f45e56fa84cc042dfc9a5ba5aaf228f7bb5648e572ae67626c82ac87b3",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast215f.webp": "f65b18dcba0da0661d3a7f1a24f6e79c7f7e3d5129c6dccbe01f3dab1d2694ac",
+        "assets/portraits/cast215a.webp": "f76526bad6f2a24436d30d1813f98df077c79e227fc45ed8d3b33391d9c9374d",
+        "assets/portraits/cast215b.webp": "4936c0a5f6394ddfa4a5528132a975eb5b7fb64b4cc70d2ff12818e6cdc9f186",
+        "assets/portraits/cast215g.webp": "b3fee6442a7c260e51ea03912e51cd871055e5b70e9c90ae16a9d93b335f02d5",
+        "assets/portraits/cast215c.webp": "4154a3004daffabae09be0be6bb701208f750b432ace7f3583eeb781708b8618",
+        "assets/portraits/cast215d.webp": "7a34a2d302114153423ab4f9b889eb9000199eeda2ee156659c4efd69f44ce24",
+        "assets/portraits/cast215e.webp": "1ec62c41d53c21b3abd72926f3c874c4f45998e0d4565115ba0d58fb7bfcb480"
+      }
+    },
+    {
+      "id": "cast216",
+      "page": 17,
+      "screening": "advisory",
+      "notes": [
+        "Face stays recognizable; g appears more strongly lined around forehead/eyes than following c."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast216g.webp",
+          "sha256": "8ed7b1621890cba0508845479ddd1274b6b81d650cb8986d0889ba37dfd47edb",
+          "ageBand": "45–54",
+          "reason": "Check g-to-c forehead/eye-line continuity.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "67e356f45e56fa84cc042dfc9a5ba5aaf228f7bb5648e572ae67626c82ac87b3",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast216f.webp": "a15d5b8494af2f5b7af204445d9eb36046d202c8169db1a2a019405bce446b7c",
+        "assets/portraits/cast216a.webp": "245a2112962083e9dae471c76a7f45fa90d5e4fb78c0b8363e31eeb14f40b5b4",
+        "assets/portraits/cast216b.webp": "c32350a51f9fb3654828d5fe0f65385d68f3980de3f56e5a950d046b279fbf18",
+        "assets/portraits/cast216g.webp": "8ed7b1621890cba0508845479ddd1274b6b81d650cb8986d0889ba37dfd47edb",
+        "assets/portraits/cast216c.webp": "eed7031a65df4c5ad19dcdbc0a6ac63ec74fae8a7afc693c4b1ec96709fca928",
+        "assets/portraits/cast216d.webp": "4876f389a60a445f230065c46c7555d93f15c29828efecfeb7fdda73587b91d1",
+        "assets/portraits/cast216e.webp": "65667f458fccbdff7b6c028220b9352805cc979b865e9105da2c5dbd84cb1cc7"
+      }
+    },
+    {
+      "id": "cast220",
+      "page": 17,
+      "screening": "no-material-issue-seen",
+      "notes": [
+        "Identity and full age progression are coherent. Early-stage changes are subtle; source softness alone is not treated as an artistic failure."
+      ],
+      "flaggedStages": [],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "67e356f45e56fa84cc042dfc9a5ba5aaf228f7bb5648e572ae67626c82ac87b3",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast220f.webp": "e51ffb62aedf0592454a64434727c8ce427c00d8f53b6aedaab376acaaa5de56",
+        "assets/portraits/cast220a.webp": "3f85c9e25dff4775fc98f530c824f7a5073ce3a5c340339f9b10097948bb65ac",
+        "assets/portraits/cast220b.webp": "e0280aac68c44eedb44da87cc049dd6b93cb0aa283fd6add681c5628787616c7",
+        "assets/portraits/cast220c.webp": "1784d9885c41fb953644d8afa7ffcf336b3c72eb4ab8afaf82ff3d85c3c061d0",
+        "assets/portraits/cast220g.webp": "a8fdf8ad1c8a63c891960e067a746ee5d155509fa4c90fb8c80f62d849ece396",
+        "assets/portraits/cast220d.webp": "30da14c02d8a42fcd7ffa26af73d4645be5f59844bc0fef90ab033e7114c8b66",
+        "assets/portraits/cast220e.webp": "d60336039c726cdf6519175fd8a1ee7dbff281ea244871245392c2770f7bf7e1"
+      }
+    },
+    {
+      "id": "cast230",
+      "page": 18,
+      "screening": "no-material-issue-seen",
+      "notes": [
+        "Facial structure, pose, and overall progression remain coherent; no conspicuous contact-level defect seen."
+      ],
+      "flaggedStages": [],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "87b2918f6dc89c928c5bdb2fa07bd5a9b91d73895c8e3cbc173640b8164c15d4",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast230f.webp": "b64dfbba8c98f6f59bea06e5236cdf30a8de27281bc613e0211911677e796c04",
+        "assets/portraits/cast230a.webp": "58e1da1e03f9ca6424b71bf391aeb188d7f89c95b96fa5506df9d7a994f219c4",
+        "assets/portraits/cast230b.webp": "ead8bcf54a02e18f554d5b0e9dd0c5f0742d21da419bca9b76531534f984fabf",
+        "assets/portraits/cast230c.webp": "6e6c0f49bd7acfc892b52151b8def725372640ce6627562bca1421c0a82e9cec",
+        "assets/portraits/cast230g.webp": "17994413c6805658a45cdadd94008dcce95e92f84f4574197cf40e3fd6a6b499",
+        "assets/portraits/cast230d.webp": "b84dbeb1fa404416389d2b5c26bc5f88ffd0f13b6d1aa760d87ddd0215bce34f",
+        "assets/portraits/cast230e.webp": "64365173ae855abae108e183e1ad516e8b9daa657185360d250ce502123b5de2"
+      }
+    },
+    {
+      "id": "cast234",
+      "page": 18,
+      "screening": "hold",
+      "notes": [
+        "The inserted g has stronger forehead/cheek aging cues than following b; hold pending native review."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast234g.webp",
+          "sha256": "e6455b099d43a26b4f490ee7539e4dcf8684ae5958d73b5fcc1df97a8512f3a5",
+          "ageBand": "35–44",
+          "reason": "More pronounced mature forehead/cheek shaping reduces in following b.",
+          "severity": "potential-material",
+          "nativeChecked": false
+        }
+      ],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "87b2918f6dc89c928c5bdb2fa07bd5a9b91d73895c8e3cbc173640b8164c15d4",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast234f.webp": "f118b797411e98172d36d137641638c91c62c2383fc1a622f884e2268e9ee5c4",
+        "assets/portraits/cast234a.webp": "3dc33a8a97b3b872488117c095436877967a17aa59d4d4fa1b4a47b210cd2e56",
+        "assets/portraits/cast234g.webp": "e6455b099d43a26b4f490ee7539e4dcf8684ae5958d73b5fcc1df97a8512f3a5",
+        "assets/portraits/cast234b.webp": "04cd53a11410eb3f674c1b0c89f7f1b64c2730a2844b73c5804abb0cd23abfe9",
+        "assets/portraits/cast234c.webp": "4c2b7f555c3283ae56615d434e76cb70352b15a9e99f012338642553e28f5d24",
+        "assets/portraits/cast234d.webp": "10c2f4645c3a9984f115acab626b583bc8aef7bf0f9192458aeadcaff190fb21",
+        "assets/portraits/cast234e.webp": "01c332dd07d2379fc158f13d0e5eb0a652081cc9beaf076cb1b48e97774fd213"
+      }
+    },
+    {
+      "id": "cast237",
+      "page": 18,
+      "screening": "advisory",
+      "notes": [
+        "Identity remains recognizable; g has stronger skin/eye-line treatment than following c."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast237g.webp",
+          "sha256": "ae1d42f397f296df5134459fb8f28ab2ad30a65ef17d756bbe2fc3e59ab3b411",
+          "ageBand": "45–54",
+          "reason": "Check g-to-c facial-line treatment at native size.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "87b2918f6dc89c928c5bdb2fa07bd5a9b91d73895c8e3cbc173640b8164c15d4",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast237f.webp": "e7da102ebc1650b7fe700ab3c1651c049cfd1ff4386d5dd214b16de522e16f2b",
+        "assets/portraits/cast237a.webp": "1f5a8b91d2947abe6bb2d524de4f4775400c5d97ba248f2e4b02f0a4b6b5ecea",
+        "assets/portraits/cast237b.webp": "65840cc0a28934bad9a6df80efbf1a0c35a661760f405e01a7c4b6bb1ca8ae76",
+        "assets/portraits/cast237g.webp": "ae1d42f397f296df5134459fb8f28ab2ad30a65ef17d756bbe2fc3e59ab3b411",
+        "assets/portraits/cast237c.webp": "6a05cdb54ad48ee601801ee3b3873d5ad643fdcef2f2cdc581f78fdeaa5db166",
+        "assets/portraits/cast237d.webp": "72c52f0913d897fe74af3c7c752f5b8a8ef16aaab66fb49a695921daeb65cd16",
+        "assets/portraits/cast237e.webp": "dfc627c08fb87be734bacf3a32cdea7f7675339b1676d613f52ef55d1c6ccd02"
+      }
+    },
+    {
+      "id": "cast238",
+      "page": 18,
+      "screening": "advisory",
+      "notes": [
+        "Identity and smile remain recognizable; g has more pronounced forehead/eye creases than following c."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast238g.webp",
+          "sha256": "ab4f45bc33bacfb5ca1c584764e04fd53ec5e1e89f5484c2b5effd7b8a3635e7",
+          "ageBand": "45–54",
+          "reason": "Check the change to a smoother, fuller-looking c after g.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "87b2918f6dc89c928c5bdb2fa07bd5a9b91d73895c8e3cbc173640b8164c15d4",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast238f.webp": "d35326ab5b8c385dd495c9f66a008ed2c0cac42942e77eaba3680881bf518384",
+        "assets/portraits/cast238a.webp": "7599f2d31e86dc5a0a2bf17d8b18a7cf17be8e965d3eb40c497c9e527eb1baae",
+        "assets/portraits/cast238b.webp": "8c71ce01a89c6c3f7bb30135279accd3022f8295230fe526b0ea5af30b4a8ccb",
+        "assets/portraits/cast238g.webp": "ab4f45bc33bacfb5ca1c584764e04fd53ec5e1e89f5484c2b5effd7b8a3635e7",
+        "assets/portraits/cast238c.webp": "18c41b1d3f7c2b1e785531bcfa72157999d7bfc86e91ecc6ee14d98ba0c48545",
+        "assets/portraits/cast238d.webp": "652933bcdfb238dd3ab60cc9fe630853fcd3bef7b8ba5776511e04a5171d386e",
+        "assets/portraits/cast238e.webp": "468e27ef53c1c77a035249f5f1acc5129bcfdbd486b30e83300bf9e93284d46d"
+      }
+    },
+    {
+      "id": "cast241",
+      "page": 19,
+      "screening": "no-material-issue-seen",
+      "notes": [
+        "Recognizable face and glasses; overall age progression is coherent at contact scale."
+      ],
+      "flaggedStages": [],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "74e05f23179ae4a6d5bdcddb031ef979741e72b00845e76bc68ca9040a0e48b1",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast241f.webp": "fdd4a3ab2b608d00ca1d2bd346a1ffa4481eca091ee2dd545a33d8cf91a6428b",
+        "assets/portraits/cast241a.webp": "462b1ff0b057701134056eaded99710ac86ec12c6132b255d3a5b9bceb20579e",
+        "assets/portraits/cast241b.webp": "d365dec68d16ed2b70a7610f0e31321332482e9e4be447b9f78bc32ae1477f92",
+        "assets/portraits/cast241c.webp": "3ed50f4d8892477dc960b51ca2206da7a850ee4bf23b664833768992270e965f",
+        "assets/portraits/cast241g.webp": "98ddfcf1a4ca7b23c100f0c5cedc39c44c93747a8d2e9a5c9cfcd284287d8823",
+        "assets/portraits/cast241d.webp": "23935f3f77641984d221b54d7feb9df0ac0e944416a4582be75c4806a421a297",
+        "assets/portraits/cast241e.webp": "de4456fec8290a5f12082b94ce80b9387b8c2fd02141e5dcb46f84fdcca5a12e"
+      }
+    },
+    {
+      "id": "cast242",
+      "page": 19,
+      "screening": "no-material-issue-seen",
+      "notes": [
+        "Consistent facial structure and overall progression; no material contact-level defect established."
+      ],
+      "flaggedStages": [],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "74e05f23179ae4a6d5bdcddb031ef979741e72b00845e76bc68ca9040a0e48b1",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast242f.webp": "d157f23a4abe5088f9fcb311608ad20e6d47f54bd165831c77019827e1a0d98f",
+        "assets/portraits/cast242a.webp": "d4ca9ed8b333cd6868eee1be218392b1389e1cf3e657b2d5bc49f791dab1026a",
+        "assets/portraits/cast242b.webp": "a15d1cf5a183e8152f11583a473563ec44cd91288873d3da162593cf50267de1",
+        "assets/portraits/cast242c.webp": "dcaf35a1d5d9d32aab53d57933c010f969556d17c61daa0a3fe320aac8b8e3be",
+        "assets/portraits/cast242g.webp": "2ea7bd06f88ec6afcd23493867da72645b2d1f72a82b13bae4f0f9c1c845080a",
+        "assets/portraits/cast242d.webp": "1638badcf111d8262d197f6e5add5b2fa9b9af30d050a2e1c323692cbaa6db12",
+        "assets/portraits/cast242e.webp": "8f404302027cf2d9e9cb76248c2fc9e94602b1d91dfaea9824532f315e89daba"
+      }
+    },
+    {
+      "id": "cast243",
+      "page": 19,
+      "screening": "no-material-issue-seen",
+      "notes": [
+        "Recognizable identity and older sequence; no conspicuous anatomy or framing issue seen."
+      ],
+      "flaggedStages": [],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "74e05f23179ae4a6d5bdcddb031ef979741e72b00845e76bc68ca9040a0e48b1",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast243f.webp": "8cb93af109d465357492107ce6633b9ef67240ac45d4081415d36f3b86a224c1",
+        "assets/portraits/cast243a.webp": "87c090faa7803066e5a65601b266b31493a76e4ecb5ba394a4e86671de99db56",
+        "assets/portraits/cast243b.webp": "75ef391faf490e91c05ed1464bd013f76ae88f2489dc0c22c20ffabcb8fb105c",
+        "assets/portraits/cast243c.webp": "ac4c68f6776b55a10053d6c3ed077ab8bae2ec6fe244908387085a63782ee298",
+        "assets/portraits/cast243g.webp": "80d7ff00796637679caa7de648453eb65f8adafc1b072445d087d6c2ea1b5653",
+        "assets/portraits/cast243d.webp": "e6ae99502605ead94cb3be52a610006d9e3cefb1610c6344a1d63e59745df83f",
+        "assets/portraits/cast243e.webp": "0e771ba6d0df088fe3e984538962323716066247734b903a03013ffe5cc9c2fd"
+      }
+    },
+    {
+      "id": "cast251",
+      "page": 19,
+      "screening": "advisory",
+      "notes": [
+        "Identity remains recognizable; g has stronger cheek/neck-line treatment than following c."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast251g.webp",
+          "sha256": "5eb6a06842a639429659996f217a2df3abd5874b681554d2b607bbe4806dc536",
+          "ageBand": "45–54",
+          "reason": "Review apparent reduction in cheek/neck-line emphasis from g to c.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "74e05f23179ae4a6d5bdcddb031ef979741e72b00845e76bc68ca9040a0e48b1",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast251f.webp": "095c7e97d6853957d7b925e92152f79d645b2c151dd87110a2a15b665db5fa84",
+        "assets/portraits/cast251a.webp": "e8a4c288daf46014c4c831c9af554b91224ea342d9c9bbd4b7e42ec36652980c",
+        "assets/portraits/cast251b.webp": "d2460142c75cf545edebd4a6bfa87d47ec325678f8b6c4db9b15d133c2c57fda",
+        "assets/portraits/cast251g.webp": "5eb6a06842a639429659996f217a2df3abd5874b681554d2b607bbe4806dc536",
+        "assets/portraits/cast251c.webp": "3c4fcf508940811423ffbb27be5c2aaccbd0ea353283ba79cc415e1e8e1b7ca3",
+        "assets/portraits/cast251d.webp": "47bdbe8e760aa6de941221ca612624b98cc6cd7c209904c4df90a5eb68a96fab",
+        "assets/portraits/cast251e.webp": "597859b3840079b86c6382e9138aaa29fe4eaa6c315af143e4956872e3bc6dba"
+      }
+    },
+    {
+      "id": "cast253",
+      "page": 20,
+      "screening": "advisory",
+      "notes": [
+        "Native a/d inspection confirms small signature-like painted marks at lower right; b/c show similar marks on the contact page. Establish intentionality/provenance before any removal."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast253a.webp",
+          "sha256": "d43f2d0c52000994cad721c72a3cdf5c31ba543137db4d8b1c96a6dc89c75d1d",
+          "ageBand": "25–34",
+          "reason": "Lower-right signature-like painted strokes visible at native size.",
+          "severity": "advisory",
+          "nativeChecked": true
+        },
+        {
+          "file": "assets/portraits/cast253b.webp",
+          "sha256": "0f68f5fa189bfade3d831a94c496b51f5d66bf8be1f8606348bccd60f8dfcccf",
+          "ageBand": "35–44",
+          "reason": "Lower-right signature-like strokes visible on contact page; native review pending.",
+          "severity": "advisory",
+          "nativeChecked": false
+        },
+        {
+          "file": "assets/portraits/cast253c.webp",
+          "sha256": "433681343a470d97c51f957aaae1c7ac1996d5bde4aed55d340ba0854cfcf467",
+          "ageBand": "45–54",
+          "reason": "Lower-right signature-like strokes visible on contact page; native review pending.",
+          "severity": "advisory",
+          "nativeChecked": false
+        },
+        {
+          "file": "assets/portraits/cast253d.webp",
+          "sha256": "a6f4b22a9f9bfcb26afcc990df8f5180846eb0199ef0d1dace530fa161a45d1b",
+          "ageBand": "65–74",
+          "reason": "Lower-right signature-like painted strokes visible at native size.",
+          "severity": "advisory",
+          "nativeChecked": true
+        }
+      ],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "4659f5a72a3e9e4e3974454f1ecef34ab718727a35e64c52660372107c650808",
+      "nativeDetailStatus": "partial",
+      "nativeInspectionFiles": [
+        "assets/portraits/cast253a.webp",
+        "assets/portraits/cast253d.webp"
+      ],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast253f.webp": "e23a79de17c9100bfe52905d0061a491830670fc64738d5431d38fd429a8f64b",
+        "assets/portraits/cast253a.webp": "d43f2d0c52000994cad721c72a3cdf5c31ba543137db4d8b1c96a6dc89c75d1d",
+        "assets/portraits/cast253b.webp": "0f68f5fa189bfade3d831a94c496b51f5d66bf8be1f8606348bccd60f8dfcccf",
+        "assets/portraits/cast253c.webp": "433681343a470d97c51f957aaae1c7ac1996d5bde4aed55d340ba0854cfcf467",
+        "assets/portraits/cast253g.webp": "7fa6a9fb2a9ae369e2ca79723f7bddf1f01ee584985e4c739c0b89e9632475f8",
+        "assets/portraits/cast253d.webp": "a6f4b22a9f9bfcb26afcc990df8f5180846eb0199ef0d1dace530fa161a45d1b",
+        "assets/portraits/cast253e.webp": "f5d421f822657704ff88a8dbd5f5bfd8f14d2e17eb832afaf6c5706039ab0f77"
+      }
+    },
+    {
+      "id": "cast255",
+      "page": 20,
+      "screening": "advisory",
+      "notes": [
+        "Identity remains recognizable; g fills more of the frame than neighboring c/d, producing a noticeable face-scale change."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast255g.webp",
+          "sha256": "94e8c2efe51d9c98e7c7ed810d7e18012880cdce8b8fcbcb5d492182533d9455",
+          "ageBand": "55–64",
+          "reason": "Check face scale and torso crop relative to c/d in actual rendering.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "4659f5a72a3e9e4e3974454f1ecef34ab718727a35e64c52660372107c650808",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast255f.webp": "b75022d08acd232622621b40e65be85b1780e90f07a1d68ba61a16453667f661",
+        "assets/portraits/cast255a.webp": "5c1fd8ae4deb336b004012a0b979c619421865671e0d6724f85fde011e455460",
+        "assets/portraits/cast255b.webp": "54c4f15489b6a1827e1985d7e190c2bff6c6d52330d297c52c1ca14cf6cef400",
+        "assets/portraits/cast255c.webp": "d87ba62eb55f4e1d990b3190e7a6f1d17eb3b228a8b14a9c9d003e4e1ce4182a",
+        "assets/portraits/cast255g.webp": "94e8c2efe51d9c98e7c7ed810d7e18012880cdce8b8fcbcb5d492182533d9455",
+        "assets/portraits/cast255d.webp": "b83d830bacf2ef841e942e54fc73fc6ed0e27cd5dfbcd1d24f8158beeafd0100",
+        "assets/portraits/cast255e.webp": "0db05603fb70f26188e95570a19911f8ed0e22d0590aa2ffc1b6cda848f1aca8"
+      }
+    },
+    {
+      "id": "cast256",
+      "page": 20,
+      "screening": "no-material-issue-seen",
+      "notes": [
+        "Facial structure and overall progression remain coherent; no material contact-level issue established."
+      ],
+      "flaggedStages": [],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "4659f5a72a3e9e4e3974454f1ecef34ab718727a35e64c52660372107c650808",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast256f.webp": "eff28e2945c46f6a7bfe19cccfaebc592350315928ed6d3ae0edcb7245d3970a",
+        "assets/portraits/cast256a.webp": "c61a72d2c53ab1555a6c2a0cabc106da1d77d19ed779503def2a546afc7d1c0b",
+        "assets/portraits/cast256b.webp": "cda7d5f3e5bd8f58cbd93dd9a8f179a1afd4b4186282a68968246e5b02882d7c",
+        "assets/portraits/cast256c.webp": "187563dde8983f7a95c46c32a2f0f5e8bce925c49b2669c5b5a1463bdfde24ba",
+        "assets/portraits/cast256g.webp": "778b3d169803040e891476c41387516190335e00a10330d6b126a7a7a31bdc97",
+        "assets/portraits/cast256d.webp": "e3f68867ee3417d86222ca4c5dc7ca08c6a2299c13301f839fbf5070147ed08c",
+        "assets/portraits/cast256e.webp": "175d624889e32f16c5f68b2a6648cedcfde6b3f42061c6ffc04be349f2ff7e7d"
+      }
+    },
+    {
+      "id": "cast257",
+      "page": 20,
+      "screening": "no-material-issue-seen",
+      "notes": [
+        "Face, glasses, and overall progression remain recognizable; no conspicuous contact-level anatomy or crop defect seen."
+      ],
+      "flaggedStages": [],
+      "screeningScope": "contact screening only; not final art or gameplay acceptance",
+      "contactSheetSha256": "4659f5a72a3e9e4e3974454f1ecef34ab718727a35e64c52660372107c650808",
+      "nativeDetailStatus": "unreviewed",
+      "nativeInspectionFiles": [],
+      "actualGameStatus": "unreviewed",
+      "stageBindings": {
+        "assets/portraits/cast257f.webp": "28931a149f5d518a7dfa2b92cf73f67351350e60791c6d0b71df9e11bf9934f8",
+        "assets/portraits/cast257a.webp": "fd471c6eace26c5d8426ba95a203d44531b8f0306658c49a13d2f4821eb42e0c",
+        "assets/portraits/cast257b.webp": "40ab12ea017e04a7ecece9c2ed63e8f31900a01a54af5c61769a4346a54aa85a",
+        "assets/portraits/cast257c.webp": "13ce72d680f18380662aa56ff9e65d1cb2ab8818f61b026a4c5789eeb08ade5b",
+        "assets/portraits/cast257g.webp": "b3b6b23ca2825b4f3a537862713dc3c7f1a135a5915bf378ac82cdda808a1e64",
+        "assets/portraits/cast257d.webp": "d5d0f92cbcae93472c02edd65606756a6a52dce06197537372e250fec1803d0e",
+        "assets/portraits/cast257e.webp": "0e222ba9d78aa7a6fcd499f4fec8277bf1d426fd4988ad3d774413356c7c85ff"
+      }
+    }
+  ]
+}

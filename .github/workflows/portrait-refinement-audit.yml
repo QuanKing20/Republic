@@ -3,8 +3,7 @@ on:
   push:
     branches: [chatgpt/portrait-refinement-1222]
     paths:
-      - 'candidate-qa/portrait-refinement/**'
-      - 'docs/portrait-refinement/**'
+      - 'candidate-qa/portrait-refinement/package.cjs'
       - '.github/workflows/portrait-refinement-audit.yml'
 permissions:
   contents: read

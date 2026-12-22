@@ -1,0 +1,66 @@
+{
+  "schema": "republic.portrait-candidate-preservation/1",
+  "status": "passed",
+  "baselineAnchorsVerified": true,
+  "baseCommit": "1273a42582c2ce146fef4530e7f6c9be4e93ab25",
+  "baselineInventorySha256": "b165536c936d53c81f87ec287c711758885f5f1719cfaf1f5530ed8c15078dcc",
+  "candidateInventorySha256": "eebe21a065127db6ba0e5a7059d06810e3d39ad345fafde09b82f81c1cc9f639",
+  "repairManifestSha256": "0431f4b4534d844d6600e4742d0c25250f7f555f9d0823b3b1cc22fa06eb03b5",
+  "runtimeInventoryPathsPreserved": 1807,
+  "completeRuntimeFilePathsPreserved": 1813,
+  "portraitPayloadsChanged": 2,
+  "otherInventoryPayloadsByteIdentical": 1805,
+  "changedFiles": [
+    "assets/portraits/new09g.webp",
+    "assets/portraits/new23g.webp",
+    "tools/runtime-profile/inventory.json",
+    "tools/runtime-profile/launch.cjs"
+  ],
+  "launcherChange": "Only the current INVENTORY_SHA value; every other launcher byte, including historical pins, is unchanged.",
+  "catalogsAllocationsChronologyAndGameplay": "All unlisted runtime files are byte-identical to the frozen baseline.",
+  "artifacts": [
+    {
+      "file": "assets/portraits/new09g.webp",
+      "originalSha256": "c37fd188c8b9c775d9dd8748475a169ece87fe877a99f1367e6144135871eaed",
+      "candidateSha256": "01713ee9481775b6903203358adb1db92f7f4520a9be0f54d19aeb34489a896f",
+      "sourcePng": "exec-12098f48-4d4c-4bd6-9247-27628597f2c5.png",
+      "sourcePngSha256": "d4ce07a646a7d0b52de27f5d0fa073940b46ae29f954988179c9b075ca5993eb",
+      "originalDimensions": [
+        266,
+        336
+      ],
+      "candidateDimensions": [
+        1122,
+        1402
+      ],
+      "candidateBytes": 113960
+    },
+    {
+      "file": "assets/portraits/new23g.webp",
+      "originalSha256": "76407fe4b09d55baf81ee272b261c95965061c3e30b3ebf90375bdd3d335f00c",
+      "candidateSha256": "96e67f2d30c80560e830a7879557ee70f3cebe3611fe5e819fcd1da8794ba0b6",
+      "sourcePng": "exec-36075516-9a1a-4c7b-9a00-725afd725d1a.png",
+      "sourcePngSha256": "28e1a96ce685c6b943e94f0603478fe6ac331134a9a3b741e73d184cdd33a98d",
+      "originalDimensions": [
+        266,
+        336
+      ],
+      "candidateDimensions": [
+        1122,
+        1402
+      ],
+      "candidateBytes": 91006
+    }
+  ],
+  "artisticApproval": false,
+  "gameplayApproval": false,
+  "productionApproval": false,
+  "limits": [
+    "Image header dimensions and exact artifact hashes are checked; browser image decoding and independent visual review remain separate.",
+    "Manifest inclusion is an allowlist, not an artistic or production approval."
+  ],
+  "sourceRoot": "/workspace/scratch/5911303a9338/portrait-refinement-1222/source",
+  "baselineRoot": "/workspace/scratch/5911303a9338/portrait-refinement-1222/catalog/desktop-preview",
+  "pngRoot": "/workspace/scratch/5911303a9338/portrait-refinement-1222/source/docs/portrait-refinement/source-pngs",
+  "checkedAt": "2026-12-22T13:02:59.323Z"
+}

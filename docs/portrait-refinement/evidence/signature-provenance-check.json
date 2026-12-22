@@ -1,0 +1,14 @@
+{
+  "scope": [
+    "assets/portraits/cast261b.webp",
+    "assets/portraits/cast309b.webp"
+  ],
+  "sourceCommit": "1273a42582c2ce146fef4530e7f6c9be4e93ab25",
+  "historyResult": {
+    "commit": "f50e61f4f7f21f527f57e780a86b25ecdf9f769e",
+    "message": "Provide a byte-exact V12 Courts desktop checkout and refresh instructions for Claude and QA"
+  },
+  "finding": "The checked desktop-preview paths originate in a byte-exact snapshot import. This path history does not establish whether the small signature-like marks were intentional, generated artifacts, or copied from an earlier authorized source.",
+  "action": "Keep the originals and record an art-direction/provenance advisory; do not erase a possible intended mark without verifying its source.",
+  "artModified": false
+}

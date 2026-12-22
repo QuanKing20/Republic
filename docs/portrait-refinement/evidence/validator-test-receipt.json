@@ -1,0 +1,78 @@
+{
+  "schema": "republic.portrait-audit-test-receipt/1",
+  "reviewDate": "2026-12-22",
+  "runtime": "Node.js v24.24.0",
+  "baseCommit": "1273a42582c2ce146fef4530e7f6c9be4e93ab25",
+  "baseInventorySha256": "b165536c936d53c81f87ec287c711758885f5f1719cfaf1f5530ed8c15078dcc",
+  "fixtureDirectory": "/workspace/scratch/5911303a9338/portrait-refinement-1222/catalog/desktop-preview",
+  "command": "PORTRAIT_AUDIT_SOURCE_ROOT=/workspace/scratch/5911303a9338/portrait-refinement-1222/catalog/desktop-preview node --test candidate-qa/portrait-refinement/verify.test.cjs",
+  "workingDirectory": "/workspace/scratch/5911303a9338/portrait-refinement-1222/source",
+  "exitCode": 0,
+  "tests": 22,
+  "passed": 22,
+  "failed": 0,
+  "skipped": 0,
+  "durationMs": 343.747327,
+  "testToolChunk": "4aef0c",
+  "manifestVerification": {
+    "command": "node candidate-qa/portrait-refinement/verify.cjs /workspace/scratch/5911303a9338/portrait-refinement-1222/catalog/desktop-preview docs/portrait-refinement/manifest-574.json",
+    "exitCode": 0,
+    "families": 230,
+    "stages": 1610,
+    "artisticAccepted": 0,
+    "artisticUnreviewed": 230,
+    "toolChunk": "3e939a"
+  },
+  "observedStrictFailure": {
+    "command": "node --test candidate-qa/portrait-refinement/verify.test.cjs",
+    "reason": "Active runtime inventory differed after two intentional candidate art integrations. Frozen-source assertion rejected it before synthetic tests ran.",
+    "actualInventorySha256": "eebe21a065127db6ba0e5a7059d06810e3d39ad345fafde09b82f81c1cc9f639",
+    "resolution": "Select the separate immutable catalog fixture; no source validation pin was loosened."
+  },
+  "testedFiles": [
+    {
+      "path": "candidate-qa/portrait-refinement/package.cjs",
+      "sha256": "086b21b176c268572850bc9ab7d7e806d0e849b1b7b6748fe354409adefd8143"
+    },
+    {
+      "path": "candidate-qa/portrait-refinement/verify.cjs",
+      "sha256": "1ed402fb45e5333e1ebd422dbf59bc5f0da3d6d4cdcf2e8924419429daf5add4"
+    },
+    {
+      "path": "candidate-qa/portrait-refinement/verify.test.cjs",
+      "sha256": "16fb9b54ae60cdb080da7bb75ec54b291e31af17657acd096c30a85645fbba4a"
+    },
+    {
+      "path": "candidate-qa/portrait-refinement/init-reviews.cjs",
+      "sha256": "4d5a3594d46596c5e2e0cc144171cf32bc89c05b0214f26533b9c2c53b332a3d"
+    },
+    {
+      "path": "docs/portrait-refinement/manifest-574.json",
+      "sha256": "8fbdb4588e226b2afae46a176bb8ac0434a6ad6711c7c933617fac1ce9942178"
+    }
+  ],
+  "coverage": [
+    "missing stage",
+    "suffix chronology",
+    "mislabeled age band",
+    "stale image and source hashes",
+    "stale family sibling hash",
+    "whole-family hard hold survives perfect score",
+    "held criterion survives misleading accept or unreviewed verdict",
+    "complete family sequence requirement",
+    "technical verification is not art approval",
+    "unreviewed criteria block acceptance",
+    "duplicate reviews rejected",
+    "generated manifest cannot grant acceptance",
+    "complete all-unreviewed template",
+    "contact-only cannot accept",
+    "missing native/game blocks acceptance",
+    "game needs viewport or rendered dimensions",
+    "native+game+contact+sequence can accept synthetic family",
+    "contact-only may hold without implying native/game review"
+  ],
+  "limits": [
+    "Synthetic test fixtures exercise audit logic; they are not real art approvals.",
+    "This receipt covers the source-bound audit validator, not full game integration or CI status."
+  ]
+}

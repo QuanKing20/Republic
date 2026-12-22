@@ -1,0 +1,50 @@
+{
+  "schema": "republic.portrait-browser-helper-test-receipt/1",
+  "reviewDate": "2026-12-22",
+  "scope": "Pure browser planning and preservation helpers only; full candidate browser suite deliberately not run while repairs are in progress",
+  "command": "PORTRAIT_AUDIT_SOURCE_ROOT=/workspace/scratch/5911303a9338/portrait-refinement-1222/catalog/desktop-preview node --test candidate-qa/portrait-refinement/browser.test.cjs",
+  "tests": 8,
+  "passed": 8,
+  "failed": 0,
+  "skipped": 0,
+  "exitCode": 0,
+  "durationMs": 399.423806,
+  "toolChunk": "773ea9",
+  "sourceCommit": "1273a42582c2ce146fef4530e7f6c9be4e93ab25",
+  "testedFiles": [
+    {
+      "path": "candidate-qa/portrait-refinement/browser.cjs",
+      "sha256": "59d1fc22e07d81a4f993ec7520cfd7d99a9956c4d256e9e92891da91e5879562"
+    },
+    {
+      "path": "candidate-qa/portrait-refinement/browser.test.cjs",
+      "sha256": "dc6eef7808403842b39f67325d5f8b163d5522e0fe0a6548489324b95695f8cb"
+    },
+    {
+      "path": "candidate-qa/portrait-refinement/framing-probe.cjs",
+      "sha256": "57e715b573c5d834e09540a9ba81551977cd7577caa0e21d68039fc145205b30"
+    }
+  ],
+  "verifiedBehavior": [
+    "new09g derives age38 and existing nine cases from true chronology",
+    "cast261g derives age48 and correct f,a,b,g,c,d,e order",
+    "oldest-stage age range has no invented upper cutoff",
+    "malformed age bands rejected",
+    "exact portrait/legacy maps, RNG, age, birth year and PID comparisons",
+    "missing birth year cannot pass",
+    "optional absent legacy map preserves absence"
+  ],
+  "smallRuntimeProbe": {
+    "path": "evidence/cast185-framing-probe/framing-probe-receipt.json",
+    "sourceImages": 2,
+    "screenshots": 4,
+    "pageAndHttpErrors": 0,
+    "scope": "Unchanged baseline cast185 d/e only; exercised shared fixture/reload/hash-capture helpers"
+  },
+  "previousFailureEvidence": {
+    "path": "evidence/browser-fixture-initial-failure.json",
+    "sha256": "a13e9958f99d34e1ee32f6b4887ab68adace429c93bea66fc5c57308f8160fe8",
+    "preserved": true
+  },
+  "fullCandidateSuiteRun": false
+}

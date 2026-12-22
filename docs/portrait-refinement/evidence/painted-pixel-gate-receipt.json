@@ -1,0 +1,111 @@
+{
+  "schema": "republic.portrait-painted-pixel-gate-receipt/1",
+  "scope": "Evidence readiness correction only; no game, art, DOM-visible style or image-source changes",
+  "sourceCommit": "1273a42582c2ce146fef4530e7f6c9be4e93ab25",
+  "candidateInventorySha256": "902c9a2a2d69a5b95c63e1ed827b4a7f56db149a5429c603b3b1cd3aaca3a786",
+  "currentBrowserRunner": {
+    "path": "source/candidate-qa/portrait-refinement/browser.cjs",
+    "sha256": "be435e658881af24f921852aae051db3358ba117016808dac46240abc1be4f2c"
+  },
+  "targetedRecaptureRunner": {
+    "path": "source/candidate-qa/portrait-refinement/creator-recapture.cjs",
+    "sha256": "5aa46ecbdb4edbc18d056cc9308aac9bf23a73f5014188429caee05b6ce9f091"
+  },
+  "helperTests": {
+    "source": {
+      "path": "source/candidate-qa/portrait-refinement/browser.test.cjs",
+      "sha256": "960eee29236f85015f6d78c2362174fd92b87faf3e75b938ad05002cd266178b"
+    },
+    "command": "PORTRAIT_AUDIT_SOURCE_ROOT=/workspace/scratch/5911303a9338/portrait-refinement-1222/catalog/desktop-preview node --test candidate-qa/portrait-refinement/browser.test.cjs",
+    "observedExitCode": 0,
+    "passed": 11,
+    "failed": 0,
+    "durationMilliseconds": 601.161249,
+    "observedToolChunk": "7673c1",
+    "previousEightTestReceiptPreserved": {
+      "path": "evidence/browser-helper-test-receipt.json",
+      "sha256": "bf1e30b22cc8ff3ac3d57200cb773bf7e2ca9774f0645946b7157d9878e2e5b5"
+    }
+  },
+  "archivedInitialRunner": {
+    "path": "evidence/browser-expanded-initial-runner.cjs",
+    "sha256": "59d1fc22e07d81a4f993ec7520cfd7d99a9956c4d256e9e92891da91e5879562"
+  },
+  "initialExpandedReceipt": {
+    "path": "evidence/game-shots-expanded/browser-receipt.json",
+    "sha256": "fc12cb7037d76069d8eda8881de80dde073b779d2dd84c2ac1c94b948d22a2b1"
+  },
+  "targetedRecaptureReceipt": {
+    "path": "evidence/game-creators-painted/creator-recapture-receipt.json",
+    "sha256": "b3cc40c22e0cb66572f4822a50c9de8977d019a50dc3b6a1bb82c9fdbd790184"
+  },
+  "finalVisualReview": {
+    "path": "evidence/game-visual-review-expanded-source-qc.json",
+    "sha256": "73b097d105fcc95d6f5cc98c6aec6b87a0ee52342c9b2beb441b192f03e107ac"
+  },
+  "verification": {
+    "runtimeInventoryFilesPerArm": 1807,
+    "unchangedRuntimeFiles": 1797,
+    "declaredArtChanges": 10,
+    "allRuntimeInventoryBytesReverified": true,
+    "initialScreenshotHashesVerified": 140,
+    "correctedCreatorScreenshotHashesVerified": 20,
+    "originalSaveFilesVerified": 10,
+    "allScreenshotSourceHashesMatchArmInventory": true,
+    "allSavedIdentityMapsRngAgesBirthYearsPreserved": true,
+    "paintedCreatorPortraitRectangles": 140,
+    "preservedFailedAttemptsVerified": 1,
+    "historicalBlankControlRejected": true,
+    "historicalCompleteControlPassed": true,
+    "initialRunnerArchiveHashMatches": true,
+    "currentCaptureRunnerHashMatches": true
+  },
+  "recaptureSummary": {
+    "families": 10,
+    "creatorScreenshots": 20,
+    "paintedPortraitRectangles": 140,
+    "preservedUnpaintedAttempts": 1,
+    "pageAndHttpErrors": 0,
+    "runtimeAndArtChanged": false,
+    "historicalNegativeControlPassed": true
+  },
+  "failedAttempt": {
+    "path": "evidence/game-creators-painted/cast267-after-creator-attempt-001-unpainted.png",
+    "sha256": "f26ffebedc09331b1e23666aaea1e29ff0075a514ec224171876c03c34c589b4",
+    "unpaintedPaths": [
+      "assets/portraits/cast267c.webp",
+      "assets/portraits/cast267d.webp",
+      "assets/portraits/cast267e.webp"
+    ],
+    "visibleGeometryAndDecodedImages": true,
+    "retained": true
+  },
+  "historicalControls": {
+    "failedScreenshot": {
+      "path": "evidence/game-shots-expanded/cast267-after-creator.png",
+      "sha256": "7c6f37c3fbe052406470552a2996624add73524de9aeaba8e2b0587f9b1a4794",
+      "rejectedPaths": [
+        "assets/portraits/cast267e.webp"
+      ]
+    },
+    "completeScreenshot": {
+      "path": "evidence/game-shots-expanded/cast267-before-creator.png",
+      "sha256": "8dac841a33db766bfe1059535b611b882066775d851f4fcfb27ffe40e85e3979",
+      "passedPortraitRectangles": 7
+    },
+    "unchangedOldestImageSha256": "e564aa7141ceec53fd2ab8ec59b8065203997a912fcf267f30524a7ab334d2ef"
+  },
+  "gatePolicy": {
+    "version": "portrait-painted-pixels/1",
+    "minimumSamples": 64,
+    "minimumUniqueColors": 16,
+    "minimumLuminanceStdDevExclusive": 2,
+    "inBoundsRequired": true,
+    "failureEvidenceBeforeRetry": true,
+    "ordinaryAnimationFramesOnly": true,
+    "maxAttempts": 8,
+    "timeoutMilliseconds": 3000,
+    "artisticAcceptance": false
+  },
+  "hostedFullSuiteStatus": "Parent will run corrected full suite on submitted head; not claimed by this receipt"
+}
