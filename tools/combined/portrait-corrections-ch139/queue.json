@@ -1,0 +1,203 @@
+{
+  "schema": 4,
+  "base": "4b204ed1c6370b7f41fc6b2c132c19323b747b33",
+  "new": [
+    {
+      "entry": {
+        "i": "studio0015"
+      },
+      "seed": 3665,
+      "description": "CH139 correction",
+      "stages": [
+        {
+          "file": "studio0015d.webp",
+          "id": "studio0015",
+          "stage": "d",
+          "target_age": 48,
+          "prompt": "head and shoulders portrait of a fictional 48-year-old white woman, oval face, green eyes, fair skin with light freckles, long straight hair tied back, pearl stud earrings, teal blazer over a cream blouse, slender shoulders, clearly 48 years old, mature middle-aged face, fine expression lines around eyes, slight maturity, frontal view, face and shoulders centered and filling the frame, same close head-and-shoulders framing and scale as the other stages, neutral composed expression, Realistic hand-painted oil portrait, classical commissioned political portrait, matte brushwork, visible fine oil texture, muted earth tones, subdued dark olive-brown mottled studio backdrop, close head and shoulders, soft directional light, calm serious expression, looking at the camera, dark tailored business clothes, no text, no letters, no initials, no signature, no watermark",
+          "negative": "cartoon, caricature, anime, vector, sketch, photo, glossy, plastic skin, neon, saturated colors, text, letters, initials, signature, artist mark, watermark, frame, border, cropped head, profile view, side view, three-quarter view, extra people, hands, arms, open mouth, teeth, distorted face, deformed, extra limbs, ugly, famous person, celebrity, uniform, hat, veil, hood, black and white, grayscale, desaturated, sepia, crossed arms, folded arms, hands in frame, three-quarter body, turned shoulders, lower crop, waist-up, seated, chair, room, full body, small figure, zoomed out, dark lighting",
+          "seed": 3665,
+          "width": 640,
+          "height": 800,
+          "init": "D:/Documents/Republic/Republic-worktrees/freebuff-portrait-corrections-ch139/tools/combined/portrait-corrections-ch139/reference_png/studio0015/studio0015c.png",
+          "anchor": "D:/Documents/Republic/Republic-worktrees/freebuff-portrait-corrections-ch139/tools/combined/portrait-corrections-ch139/reference_png/studio0015/studio0015c.png",
+          "denoise": 0.58,
+          "ip_weight": 0.4,
+          "steps": 28,
+          "cfg": 6.5,
+          "ip_used": true,
+          "kind": "ch139-correction"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "i": "studio0018"
+      },
+      "seed": 3797,
+      "description": "CH139 correction",
+      "stages": [
+        {
+          "file": "studio0018f.webp",
+          "id": "studio0018",
+          "stage": "f",
+          "target_age": 70,
+          "prompt": "head and shoulders portrait of a fictional 70-year-old Mediterranean man, long oval face, hazel eyes, light olive skin, short curly gray hair, clean-shaven face, slate grey suit, white shirt and teal tie, lean shoulders, clearly 70 years old, elderly person, deep forehead wrinkles, crow's feet, sagging cheeks and jaw, gray eyebrows, frontal view, close head and shoulders filling the frame, same framing and scale, muted olive-brown mottled painted backdrop, neutral composed expression, Realistic hand-painted oil portrait, classical commissioned political portrait, matte brushwork, visible fine oil texture, muted earth tones, subdued dark olive-brown mottled studio backdrop, close head and shoulders, soft directional light, calm serious expression, looking at the camera, dark tailored business clothes, no text, no letters, no initials, no signature, no watermark",
+          "negative": "cartoon, caricature, anime, vector, sketch, photo, glossy, plastic skin, neon, saturated colors, text, letters, initials, signature, artist mark, watermark, frame, border, cropped head, profile view, side view, three-quarter view, extra people, hands, arms, open mouth, teeth, distorted face, deformed, extra limbs, ugly, famous person, celebrity, uniform, hat, veil, hood, black and white, grayscale, desaturated, sepia, crossed arms, folded arms, hands in frame, white background, white backdrop, bright background, pale background, sketch, drawing, pencil, watercolor, illustration, flat colors, line art, younger, dark hair",
+          "seed": 3797,
+          "width": 640,
+          "height": 800,
+          "init": "D:/Documents/Republic/Republic-worktrees/freebuff-portrait-corrections-ch139/tools/combined/portrait-corrections-ch139/reference_png/studio0018/studio0018e.png",
+          "anchor": "D:/Documents/Republic/Republic-worktrees/freebuff-portrait-corrections-ch139/tools/combined/portrait-corrections-ch139/reference_png/studio0018/studio0018e.png",
+          "denoise": 0.55,
+          "ip_weight": 0.35,
+          "steps": 28,
+          "cfg": 6.5,
+          "ip_used": true,
+          "kind": "ch139-correction"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "i": "studio0019"
+      },
+      "seed": 3906,
+      "description": "CH139 correction",
+      "stages": [
+        {
+          "file": "studio0019e.webp",
+          "id": "studio0019",
+          "stage": "e",
+          "target_age": 60,
+          "prompt": "head and shoulders portrait of a fictional 60-year-old Black woman, round face, high cheekbones, dark brown eyes, deep brown skin, short natural afro with gray streaks at the temples, small silver hoop earrings, taupe brown blazer over a mustard yellow blouse, average shoulders, clearly 60 years old, mature older adult, fine age lines around eyes and forehead, frontal view, close head and shoulders filling the frame, same framing and scale, neutral composed expression, Realistic hand-painted oil portrait, classical commissioned political portrait, matte brushwork, visible fine oil texture, muted earth tones, subdued dark olive-brown mottled studio backdrop, close head and shoulders, soft directional light, calm serious expression, looking at the camera, dark tailored business clothes, no text, no letters, no initials, no signature, no watermark",
+          "negative": "cartoon, caricature, anime, vector, sketch, photo, glossy, plastic skin, neon, saturated colors, text, letters, initials, signature, artist mark, watermark, frame, border, cropped head, profile view, side view, three-quarter view, extra people, hands, arms, open mouth, teeth, distorted face, deformed, extra limbs, ugly, famous person, celebrity, uniform, hat, veil, hood, black and white, grayscale, desaturated, sepia, crossed arms, folded arms, hands in frame, side-swept hair, straight hair, wig, long hair, different earrings, necklace, huge earrings, bare shoulders, younger, 40 years old, 45 years old, smooth skin, dark hair",
+          "seed": 3906,
+          "width": 640,
+          "height": 800,
+          "init": "D:/Documents/Republic/Republic-worktrees/freebuff-portrait-corrections-ch139/tools/combined/portrait-corrections-ch139/reference_png/studio0019/studio0019f.png",
+          "anchor": "D:/Documents/Republic/Republic-worktrees/freebuff-portrait-corrections-ch139/tools/combined/portrait-corrections-ch139/reference_png/studio0019/studio0019f.png",
+          "denoise": 0.55,
+          "ip_weight": 0.4,
+          "steps": 28,
+          "cfg": 6.5,
+          "ip_used": true,
+          "kind": "ch139-correction"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "i": "studio0020"
+      },
+      "seed": 4015,
+      "description": "CH139 correction",
+      "stages": [
+        {
+          "file": "studio0020d.webp",
+          "id": "studio0020",
+          "stage": "d",
+          "target_age": 48,
+          "prompt": "head and shoulders portrait of a fictional 48-year-old white man, square jaw, grey-blue eyes, fair skin, neat short blond hair with a little gray at the temples, clean-shaven face, navy suit, white shirt and burgundy tie, broad shoulders, clearly 48 years old, mature middle-aged face, fine expression lines, frontal view, close-up head and shoulders portrait, face and shoulders filling the frame, cropped at upper chest, same scale and framing as the other stages, medium warm painterly lighting, neutral composed expression, Realistic hand-painted oil portrait, classical commissioned political portrait, matte brushwork, visible fine oil texture, muted earth tones, subdued dark olive-brown mottled studio backdrop, close head and shoulders, soft directional light, calm serious expression, looking at the camera, dark tailored business clothes, no text, no letters, no initials, no signature, no watermark",
+          "negative": "cartoon, caricature, anime, vector, sketch, photo, glossy, plastic skin, neon, saturated colors, text, letters, initials, signature, artist mark, watermark, frame, border, cropped head, profile view, side view, three-quarter view, extra people, hands, arms, open mouth, teeth, distorted face, deformed, extra limbs, ugly, famous person, celebrity, uniform, hat, veil, hood, black and white, grayscale, desaturated, sepia, crossed arms, folded arms, hands in frame, small figure, zoomed out, distant, full body, waist-up, seated, chair, room, dark shadow, underexposed, black background, younger, 35 years old",
+          "seed": 4015,
+          "width": 640,
+          "height": 800,
+          "init": "D:/Documents/Republic/Republic-worktrees/freebuff-portrait-corrections-ch139/tools/combined/portrait-corrections-ch139/reference_png/studio0020/studio0020c.png",
+          "anchor": "D:/Documents/Republic/Republic-worktrees/freebuff-portrait-corrections-ch139/tools/combined/portrait-corrections-ch139/reference_png/studio0020/studio0020c.png",
+          "denoise": 0.58,
+          "ip_weight": 0.35,
+          "steps": 28,
+          "cfg": 6.5,
+          "ip_used": true,
+          "kind": "ch139-correction"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "i": "studio0022"
+      },
+      "seed": 4132,
+      "description": "CH139 correction",
+      "stages": [
+        {
+          "file": "studio0022a.webp",
+          "id": "studio0022",
+          "stage": "a",
+          "target_age": 22,
+          "prompt": "head and shoulders portrait of a fictional 22-year-old South Asian man, broad face, brown skin, dark eyes, short black hair, full black beard without any gray, dark mustache, no gray temples, wearing dark rectangular glasses, visible eyeglasses, grey suit, white shirt and burgundy tie, stocky build, youthful 22-year-old appearance, smooth young adult skin, no wrinkles, frontal view, close head and shoulders filling the frame, same framing and scale, neutral composed expression, Realistic hand-painted oil portrait, classical commissioned political portrait, matte brushwork, visible fine oil texture, muted earth tones, subdued dark olive-brown mottled studio backdrop, close head and shoulders, soft directional light, calm serious expression, looking at the camera, dark tailored business clothes, no text, no letters, no initials, no signature, no watermark",
+          "negative": "cartoon, caricature, anime, vector, sketch, photo, glossy, plastic skin, neon, saturated colors, text, letters, initials, signature, artist mark, watermark, frame, border, cropped head, profile view, side view, three-quarter view, extra people, hands, arms, open mouth, teeth, distorted face, deformed, extra limbs, ugly, famous person, celebrity, uniform, hat, veil, hood, black and white, grayscale, desaturated, sepia, crossed arms, folded arms, hands in frame, gray hair, gray beard, gray temples, white hair, white beard, salt and pepper, mature face, 35 years old, 40 years old, 45 years old, wrinkles, no glasses, without glasses, bare eyes",
+          "seed": 4132,
+          "width": 640,
+          "height": 800,
+          "init": "D:/Documents/Republic/Republic-worktrees/freebuff-portrait-corrections-ch139/tools/combined/portrait-corrections-ch139/reference_png/studio0022/studio0022b.png",
+          "anchor": "D:/Documents/Republic/Republic-worktrees/freebuff-portrait-corrections-ch139/tools/combined/portrait-corrections-ch139/reference_png/studio0022/studio0022b.png",
+          "denoise": 0.55,
+          "ip_weight": 0.4,
+          "steps": 28,
+          "cfg": 6.5,
+          "ip_used": true,
+          "kind": "ch139-correction"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "i": "studio0023"
+      },
+      "seed": 4245,
+      "description": "CH139 correction",
+      "stages": [
+        {
+          "file": "studio0023d.webp",
+          "id": "studio0023",
+          "stage": "d",
+          "target_age": 48,
+          "prompt": "head and shoulders portrait of a fictional 48-year-old white woman, soft oval face, blue eyes, fair skin, short wavy light blonde hair, small diamond stud earrings, dark navy blazer over a light grey blouse, average shoulders, clearly 48 years old, mature middle-aged face, fine expression lines around eyes, frontal view, close-up head and shoulders portrait, face and shoulders filling the frame, cropped at upper chest, same scale and framing as the other stages, medium warm painterly lighting, neutral composed expression, Realistic hand-painted oil portrait, classical commissioned political portrait, matte brushwork, visible fine oil texture, muted earth tones, subdued dark olive-brown mottled studio backdrop, close head and shoulders, soft directional light, calm serious expression, looking at the camera, dark tailored business clothes, no text, no letters, no initials, no signature, no watermark",
+          "negative": "cartoon, caricature, anime, vector, sketch, photo, glossy, plastic skin, neon, saturated colors, text, letters, initials, signature, artist mark, watermark, frame, border, cropped head, profile view, side view, three-quarter view, extra people, hands, arms, open mouth, teeth, distorted face, deformed, extra limbs, ugly, famous person, celebrity, uniform, hat, veil, hood, black and white, grayscale, desaturated, sepia, crossed arms, folded arms, hands in frame, seated, sitting, chair, three-quarter pose, turned body, full body, waist-up, small figure, zoomed out, dark background, dark lighting, hands, arms",
+          "seed": 4245,
+          "width": 640,
+          "height": 800,
+          "init": "D:/Documents/Republic/Republic-worktrees/freebuff-portrait-corrections-ch139/tools/combined/portrait-corrections-ch139/reference_png/studio0023/studio0023c.png",
+          "anchor": "D:/Documents/Republic/Republic-worktrees/freebuff-portrait-corrections-ch139/tools/combined/portrait-corrections-ch139/reference_png/studio0023/studio0023c.png",
+          "denoise": 0.58,
+          "ip_weight": 0.35,
+          "steps": 28,
+          "cfg": 6.5,
+          "ip_used": true,
+          "kind": "ch139-correction"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "i": "studio0024"
+      },
+      "seed": 4355,
+      "description": "CH139 correction",
+      "stages": [
+        {
+          "file": "studio0024d.webp",
+          "id": "studio0024",
+          "stage": "d",
+          "target_age": 48,
+          "prompt": "head and shoulders portrait of a fictional 48-year-old Latino man, square face, warm brown eyes, tan skin, short wavy brown hair with gray at the temples, short brown beard with gray streaks, salt-and-pepper beard, charcoal suit, white shirt and rust tie, average shoulders, clearly 48 years old, mature middle-aged face, fine expression lines around eyes and forehead, frontal view, close head and shoulders filling the frame, same framing and scale, neutral composed expression, Realistic hand-painted oil portrait, classical commissioned political portrait, matte brushwork, visible fine oil texture, muted earth tones, subdued dark olive-brown mottled studio backdrop, close head and shoulders, soft directional light, calm serious expression, looking at the camera, dark tailored business clothes, no text, no letters, no initials, no signature, no watermark",
+          "negative": "cartoon, caricature, anime, vector, sketch, photo, glossy, plastic skin, neon, saturated colors, text, letters, initials, signature, artist mark, watermark, frame, border, cropped head, profile view, side view, three-quarter view, extra people, hands, arms, open mouth, teeth, distorted face, deformed, extra limbs, ugly, famous person, celebrity, uniform, hat, veil, hood, black and white, grayscale, desaturated, sepia, crossed arms, folded arms, hands in frame, dark young hair, black goatee only, clean-shaven, 30 years old, 35 years old, younger face, smooth skin, white beard",
+          "seed": 4355,
+          "width": 640,
+          "height": 800,
+          "init": "D:/Documents/Republic/Republic-worktrees/freebuff-portrait-corrections-ch139/tools/combined/portrait-corrections-ch139/reference_png/studio0024/studio0024e.png",
+          "anchor": "D:/Documents/Republic/Republic-worktrees/freebuff-portrait-corrections-ch139/tools/combined/portrait-corrections-ch139/reference_png/studio0024/studio0024c.png",
+          "denoise": 0.52,
+          "ip_weight": 0.35,
+          "steps": 28,
+          "cfg": 6.5,
+          "ip_used": true,
+          "kind": "ch139-correction"
+        }
+      ]
+    }
+  ],
+  "repairs": []
+}
