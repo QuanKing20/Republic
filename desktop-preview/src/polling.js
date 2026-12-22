@@ -19,7 +19,7 @@ function pwYear(k){const y0=NEXTY();for(let y=y0;y<y0+12;y++){let a=null;try{a=a
 function pwScopeOf(k){return k=="pres"?"Nationwide":k=="gov"||k=="uss"?sn(G.home):G.me.dst&&G.me.dst.nm?G.me.dst.nm:sn(G.home)}
 // the person who holds the office being measured, if that is somebody other than the player (the player is never their own opponent)
 function pwIncumbent(k,yr){let i=null;try{i=incOf(k||pwKey(),yr||pwYear(k||pwKey()))}catch(e){}return i&&!i.P?i:null}
-function pwRace(){const C=G.camp;if(C&&!C.dead&&C.k&&inRace(C))return{k:C.k,C,opp:mainOpp(C),yr:C.yr,ph:C.ph,scope:pwScopeOf(C.k),rk:[C.k,C.yr,pwScopeOf(C.k),C.ph].join("|")};
+function pwRace(){const C=G.camp;if(C&&!C.dead&&C.k&&inRace(C)){const k=contestOffice(C),scope=pwScopeOf(k);return{k,C,opp:mainOpp(C),yr:C.yr,ph:C.ph,scope,rk:[k,C.yr,scope,C.ph].join("|")}}
  const k=pwKey(),yr=pwYear(k);return{k,C:null,opp:pwIncumbent(k,yr),yr,ph:"pre",scope:pwScopeOf(k),rk:[k,yr,pwScopeOf(k),"pre"].join("|")}}
 // the polls that belong to the race now being measured (records saved before this existed fall back to the office)
 const pwHere=(R)=>(G.pw||[]).filter(x=>x.rk?x.rk==R.rk:x.k==R.k);

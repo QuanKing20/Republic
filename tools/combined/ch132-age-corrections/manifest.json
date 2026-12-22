@@ -1,0 +1,40 @@
+{
+  "base": "45b50fbd99c4e2d27ac9adf96c98eebcf297cd69",
+  "method": "reference-guided image generation from true prior age stage f; same identity, pose, clothes, background; increased silver hair and natural aging",
+  "proposals": [
+    {
+      "file": "studio2038g.webp",
+      "target": "desktop-preview/assets/portraits/studio2038g.webp",
+      "original_sha256": "d73b064e7c177019fad1d0505a666230bae3ed783e8edfafb00ebbff4d028920",
+      "reference": "assets/portraits/studio2038f.webp",
+      "reference_sha256": "7da54b54131d05493c2221a5601d827f962b009cda4b087de62f94751d97c12a",
+      "source_png": "exec-b0ce3d08-7433-43b1-a55a-0340792b7973.png",
+      "source_sha256": "916034e115b15186cff151c285ba175b06ab74d2d4b7f8165ace72ab5ae0e25e",
+      "width": 1120,
+      "height": 1400,
+      "bytes": 190078,
+      "sha256": "c3ac7dc52bc18827e542a33125817ebcf057ed72aa1e0098bc69189831498230",
+      "target_age": 83,
+      "band": "75+",
+      "crop": "center 1120x1400 from native 1122x1402 (1px each edge), WebP q88, no upscaling",
+      "status": "staged, independent review required"
+    },
+    {
+      "file": "studio2039g.webp",
+      "target": "desktop-preview/assets/portraits/studio2039g.webp",
+      "original_sha256": "dc7823b9c39a4db56aa049ced1ea57a84bd2eec477251e764f7384238399adb9",
+      "reference": "assets/portraits/studio2039f.webp",
+      "reference_sha256": "9bca19f75cbdf67bbaf0b53cde13c980411db238b6a4599122eb509bd9755fd2",
+      "source_png": "exec-f6d1c32a-767c-44a9-a94e-306eb0cf188b.png",
+      "source_sha256": "ba36e906848112d3aef2e21700b59a0150ca8ff4094725f8df69db89d0dd11e7",
+      "width": 1120,
+      "height": 1400,
+      "bytes": 120234,
+      "sha256": "114890f563fc87e574a4d16194012ca3b9b043a666b7e1257b8a485a4cced225",
+      "target_age": 83,
+      "band": "75+",
+      "crop": "center 1120x1400 from native 1122x1402 (1px each edge), WebP q88, no upscaling",
+      "status": "staged, independent review required"
+    }
+  ]
+}
