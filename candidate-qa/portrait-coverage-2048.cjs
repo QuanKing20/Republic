@@ -6,7 +6,7 @@ for(const m of fs.readFileSync(root+'/index.html','utf8').matchAll(/<script src=
 const run=s=>vm.runInContext(s,ctx);
 const receipts=[];for(const c of [{st:'OH',pt:'D',sd:7},{st:'AL',pt:'R',sd:95},{st:'CA',pt:'D',sd:71},{st:'TX',pt:'R',sd:43}]){
  const res=run('(()=>{render=()=>{};startFresh();newGame('+JSON.stringify({...c,nm:"Coverage",start:"office",age:30})+');const groups={};for(const [t,id,m] of pid75Roster()){const a=lookOf(m);const k=[a.g??0,a.sk??3,PFHC[(a.hairC??1)%10],+(!!a.facial),+(!!a.glasses)].join(":");const v=groups[k]??(groups[k]={demand:0,exact:PFL.filter(e=>pfCost(a,e)===0).length});v.demand++;}return JSON.stringify({state:G.home,stats:pid75Stats(),top:Object.entries(groups).filter(([,v])=>v.exact<v.demand).sort((a,b)=>(b[1].demand-b[1].exact)-(a[1].demand-a[1].exact)).slice(0,10)})})()');
- const parsed=JSON.parse(res);assert.equal(parsed.stats.gaps,0);assert.equal(parsed.stats.library,234);assert.equal(parsed.stats.painted,parsed.stats.roster);receipts.push(parsed);console.log(res)
+ const parsed=JSON.parse(res);assert.equal(parsed.stats.gaps,0);assert.equal(parsed.stats.library,254);assert.equal(parsed.stats.painted,parsed.stats.roster);receipts.push(parsed);console.log(res)
 }
 
 if(process.argv[3])fs.writeFileSync(process.argv[3],JSON.stringify({note:"Exact appearance availability per requested group. A compatible source can occur in several skin groups; counts are not disjoint quotas. Real roster reuse is reported separately.",receipts},null,2)+"\n");

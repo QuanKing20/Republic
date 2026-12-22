@@ -62,12 +62,12 @@ function cosTerm(m,b,sp,add){let c=0;for(const id of b.cos){if(id==m.id){add("co
 function mtCands(){const me=G.me,ch=pch();if(G.off<0||!ch)return[];const A=G.me.al||{};
  return members(ch).filter(m=>!m.P&&m.p==me.p&&(m.yrs||0)>=6&&!m.rv&&relPeek(m)>-10&&Math.abs(m.ideo-me.ideo)<.5&&!(A.mt&&A.mt.id==m.id)).map(m=>{const ld=G.ld[ch],leader=ld&&(m.id==ld.lead||m.id==ld.min);return{m,s:.4*m.yrs+3*m.amb+2*(m.int||.5)-2*Math.abs(m.ideo-me.ideo)+.05*relPeek(m)+(leader?3:0)}}).sort((a,b)=>b.s-a.s||a.m.id-b.m.id).slice(0,4)}
 function mtP(m){const me=G.me;return cl(.28+.02*relPeek(m)+.2*(1-Math.abs(m.ideo-me.ideo))+(m.cat==me.exp?.1:0)+.001*(me.nid||0)-.12*(m.amb>.7?1:0),.1,.85)}
-function mtAsk(mid){const A=wrS(),m=who(mid);if(!m||m.P||G.off<0)return;if(A.mt&&!who(A.mt.id))mtEnd("they are no longer available");if(A.mt){msg="You already have a mentor.";return render()}
+function mtAsk(mid){const A=wrS(),m=who(mid);if(!m||m.P||m.out?.how==="died"||G.off<0)return;if(A.mt){const prior=who(A.mt.id);if(!prior||prior.out?.how==="died")mtEnd(prior?"they have died":"they are no longer available")}if(A.mt){msg="You already have a mentor.";return render()}
  if(G.n.q-A.mq<4){msg="You asked recently; a request that keeps coming back looks needy. Wait a year.";return render()}
  if(G.cap<1){msg="Your schedule is full this quarter.";return render()}G.cap--;A.mq=G.n.q;
  if(hn(mid,G.n.q*7+3)<mtP(m)){A.mt={id:mid,q:G.n.q,n:0,mq:-9,in:[]};remember(m,"mentor",3,"agreed to mentor you",0);chron(m,`Took ${G.me.nm} under their wing`);digest(`${m.nm} agrees to be your mentor.`);msg=`${m.nm} agrees to mentor you. Meet them each quarter; they will vouch for you with people who do not know you yet.`}
  else{remember(m,"note",-.2,"you asked them to mentor you before they knew you well enough",0);msg=`${m.nm} says it is too early: they want to see you deliver something first.`}render()}
-function mtMeet(){const A=wrS(),m=A.mt&&who(A.mt.id);if(!m){if(A.mt)mtEnd("they are no longer available");msg="You have no mentor.";return render()}
+function mtMeet(){const A=wrS(),m=A.mt&&who(A.mt.id);if(!m||m.out?.how==="died"){if(A.mt)mtEnd(m?"they have died":"they are no longer available");msg="You have no mentor.";return render()}
  if(A.mt.mq==G.n.q){msg=`You have already met ${m.nm} this quarter.`;return render()}if(G.cap<1){msg="Your schedule is full this quarter.";return render()}G.cap--;A.mt.mq=G.n.q;A.mt.n++;
  remember(m,"mentor",+(1.2*cl(1-relPeek(m)/50,.15,1)).toFixed(2),"met with you for advice",0);/* a close tie grows slowly: the tenth coffee counts for less than the first */let t="";
  const ch=pch();
@@ -78,7 +78,9 @@ function mtEnd(why){const A=wrS();if(!A.mt)return;const m=who(A.mt.id);A.mt=null
 // the junior colleague who asks you to take them on
 function wrMentee(it,oid,m,done){const A=wrS();if(oid=="yes"){if(G.cap<1){msg="Your schedule is full this quarter.";return render()}G.cap--;A.pr=(A.pr||[]).concat(m.id);remember(m,"mentor",4,"you agreed to mentor them",0);chron(m,`Was mentored by ${G.me.nm}`);return done(`You took ${m.nm} on. They will remember who gave them a start.`)}
  remember(m,"note",-.4,"you turned them down when they asked for guidance",0);done("You declined.")}
-function wrTick(){const me=G.me,A=me.al;if(A)A.xp=+(A.xp*.985).toFixed(2);if(G.off<0)return;
+function wrTick(){const me=G.me,A=me.al;if(A)A.xp=+(A.xp*.985).toFixed(2);
+ // The historical pool keeps deceased people resolvable; close the active tie even between offices.
+ if(A&&A.mt&&who(A.mt.id)?.out?.how==="died")mtEnd("they have died");if(G.off<0)return;
  if(A&&A.mt){const m=who(A.mt.id);if(!m)mtEnd("they are no longer available");else if(!m.id||relOf(m)<0)mtEnd("the relationship has soured")}
  for(const id of A?A.pr||[]:[]){const m=who(id);if(m&&!m.P&&(m.hi||0)>=1&&!(A.pd||[]).includes(id)){A.pd=(A.pd||[]).concat(id);digest(`${m.nm}, whom you mentored, has moved up.`);pub("press",.3,`${m.nm}, whom you mentored, has moved up`)}}
  if(pch()&&(me.yrs||0)>=6&&((A&&A.pr)||[]).length<2&&G.n.q%2==0&&hn(me.id||1,G.n.q+211)<.25){const ch=pch(),c=members(ch).filter(m=>!m.P&&m.p==me.p&&(m.yrs||0)<=3&&!((A&&A.pr)||[]).includes(m.id)&&Math.abs(m.ideo-me.ideo)<.5&&!G.inbox.some(i=>i.mid==m.id&&i.sub=="mentee")).sort((a,b)=>a.id-b.id)[0];
@@ -86,7 +88,7 @@ function wrTick(){const me=G.me,A=me.al;if(A)A.xp=+(A.xp*.985).toFixed(2);if(G.o
 // ---- the campaign: allies endorse a run for higher office
 function wrSlate(C,s){const me=G.me,A=me.al;if(!A)return[];const out=[];let t=0;
  const T=wrTies().filter(x=>x.m.p==me.p&&x.r>=12).slice(0,5),list=T.map(x=>x.m);
- if(A.mt){const m=who(A.mt.id);if(m&&!m.P&&relPeek(m)>=5&&!list.includes(m))list.unshift(m)}
+ if(A.mt){const m=who(A.mt.id);if(m&&!m.P&&m.out?.how!=="died"&&relPeek(m)>=5&&!list.includes(m))list.unshift(m)}
  for(const m of list){const role=(T.find(x=>x.m===m)||{}).role,v=(A.mt&&A.mt.id==m.id?.3:.12+.002*Math.min(40,relPeek(m)))*(role=="gov"||role=="sen"||role=="ldr"?1.3:1);t+=v;out.push(m.nm)}
  const x=wrTies().filter(y=>y.m.p!=me.p&&y.r>=18)[0];
  if(x){t+=.18;out.push(`${x.m.nm} (${x.m.p})`);C.xe=(C.xe||[]).concat(x.m.id)}
