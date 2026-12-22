@@ -2,6 +2,7 @@
 
 Branch: `freebuff/ch146-desktop-ui-1222`
 Base pin: `aa9614abc6947886206272fddb882d678404b88d` (#600 exact head, shared base for CH146).
+Implementation and test commit: `556a8d505de25353ee7fa23195eab10dd6455648` (this report is updated in the following evidence commit).
 Mission: issue #65 comment 7971175049 — audit the actual desktop at 1440x900 and 1280x720 (100% and 125% text scale) across Office, Elections, Legislature, Press and Almanac; fix two to four proven readability/overflow/focus/density defects, CSS/layout only; capture exact before/after screenshots and keyboard/overflow assertions. No production merge, no art generation, no catalog/inventory asset updates.
 
 ## Scope reviewed first
