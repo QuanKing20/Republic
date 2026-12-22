@@ -141,7 +141,38 @@ function importSave(inp){
 }
 // events that need the player stop a multi-quarter advance: a decision with a deadline, a vote or hearing on your business, an emergency, a campaign or court moment
 function nqStop(){const all=typeof ST!="undefined"&&ST.nt=="all",it=openI().find(i=>i.q==G.n.q&&(all||(i.pri||0)>=4||i.k=="vote"||i.k=="floor"||i.k=="hear")&&i.k!="sx");return it?{t:it.t||it.sub||"something needs your decision"}:null}
-function nq(k){if(typeof saveBrowserQueueFull==="function"&&saveBrowserQueueFull()){saveBrowserQueueNotice();return}G.intro=0;const n0=openI().length,d0=(G.dig||[]).length,en0=G.en;let stop=null;/* one autosave after the last quarter, not one per quarter: serializing the whole world is the single most expensive step of a tick */try{for(let i=0;i<k;i++){tick(1);if(i<k-1){if(G.en&&G.en!==en0&&!G.en.seen&&!G.en.none){stop={t:"election night: your result is in"};break}if(G.sx&&G.sx.halt){stop=G.sx.halt;break}const ev=nqStop();if(ev){stop=ev;break}}}}finally{sv("A",1)}if(stop)k=Math.max(1,k);const nd=Math.min(5,(G.dig||[]).length-d0+(G.dig.length>=40?5:0)),ev=(G.dig||[]).slice(0,k>1?4:Math.max(0,nd));msg=stop?`${dt()}: advance stopped — ${stop.t}`:`${dt()}${k>1?" (after "+k+" quarters)":""}: ${ev.length?ev.map(x=>x.t).join(" ")+" ":""}${openI().length?`${openI().length} item${openI().length>1?"s":""} in your inbox.`:"Your inbox is clear."}`;render()}
+function nq(k){
+ if(typeof saveBrowserQueueFull==="function"&&saveBrowserQueueFull()){saveBrowserQueueNotice();return}
+ G.intro=0;
+ // The digest prepends entries and drops old ones at 40. Its length can stay flat.
+ const previous=(G.dig||[])[0],en0=G.en;
+ let stop=null,advanced=0;
+ try{
+  for(let i=0;i<k;i++){
+   tick(1);advanced++;
+   if(i<k-1){
+    if(G.en&&G.en!==en0&&!G.en.seen&&!G.en.none){stop={t:"election night: your result is in"};break}
+    if(G.sx&&G.sx.halt){stop=G.sx.halt;break}
+    stop=nqStop();if(stop)break;
+   }
+  }
+ }finally{sv("A",1)}
+ if(stop){
+  msg=dt()+": advance stopped — "+stop.t+" ("+advanced+" of "+k+" quarters).";
+ }else{
+  const headlines=[];
+  for(const entry of G.dig||[]){
+   if(entry===previous)break;
+   headlines.push(entry.t);
+   if(headlines.length===(k>1?4:5))break;
+  }
+  let count=0;
+  for(const item of G.inbox)if(visibleOpenItem(item))count++;
+  const inbox=count?count+" item"+(count===1?"":"s")+" in your inbox.":"Your inbox is clear.";
+  msg=dt()+(k>1?" (after "+k+" quarters)":"")+": "+[...headlines,inbox].join(" ");
+ }
+ render();
+}
 function stress(){const live=G,r0=R,dr0=DR;let lo=99,hi=0,rc=0,pp,n,h;
  try{G=JSON.parse(JSON.stringify(live));IX=null;relinkMe();pp=[G.n.pp];
   for(let i=0;i<120;i++){const o=G.n.rec;tick(1);lo=Math.min(lo,G.n.u);hi=Math.max(hi,G.n.u);if(!o&&G.n.rec)rc++;if(G.n.pp!=pp[pp.length-1])pp.push(G.n.pp)}
