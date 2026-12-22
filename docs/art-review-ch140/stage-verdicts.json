@@ -1,0 +1,1388 @@
+{
+ "studio0015": {
+  "source": "#548 8881b2b4",
+  "notes": "a/b are a pale, ornate, teenage-looking girl (reads 16-19, drop earrings, updo) with a different face and hair from c-g (brunette adult). Style jump at b->c. Earlier d reject is resolved.",
+  "fix": "Regenerate a and b from the c face reference: same brow, nose, mouth, brunette hair; apparent age 20-30; same green-ochre backdrop. c: keep, but loosen the tight crop to match d.",
+  "stages": {
+   "a": {
+    "verdict": "hold",
+    "sha256": "9a78e2dd6253a9c5f99abc972e761b54123e222ee3e2de55552d9a669bdedf52",
+    "size": "640x800"
+   },
+   "b": {
+    "verdict": "hold",
+    "sha256": "a802ae6984d43717bf8c502fd77880da3bd54aa687ed4a67f3d7189361acd49c",
+    "size": "640x800"
+   },
+   "c": {
+    "verdict": "advisory",
+    "sha256": "0771cd895dd32f0101474ca68752fb24576787e42c2fc0d4ae7594b5f8c64680",
+    "size": "640x800"
+   },
+   "d": {
+    "verdict": "pass",
+    "sha256": "ac7c55af790bbd712f9b537172c782a45a01ea904537ac0885f5a69700460e4a",
+    "size": "640x800"
+   },
+   "e": {
+    "verdict": "pass",
+    "sha256": "9d5362f4ad78fc5ce7e744ae2a35d29c76e35307b8c075bff6524511bbee5ac0",
+    "size": "640x800"
+   },
+   "f": {
+    "verdict": "pass",
+    "sha256": "0fa08a8684d705c11a2c68d3db453c551a53aaf68d13023d387d0f387869b79f",
+    "size": "640x800"
+   },
+   "g": {
+    "verdict": "pass",
+    "sha256": "d9185bad0c7b4be8f7c1f037f72decf044b9399d11843146f8845484ded5d9b5",
+    "size": "640x800"
+   }
+  }
+ },
+ "studio0016": {
+  "source": "#548 8881b2b4",
+  "notes": "a reads 17-19 and b about 21 with rounder jaw than c-g (bearded adult). a/b do not read as the same man as c.",
+  "fix": "Regenerate a with the c jaw, brow and nose, age 20-24; b advisory: narrow the jaw slightly and keep the short flat-top hair of c.",
+  "stages": {
+   "a": {
+    "verdict": "hold",
+    "sha256": "aac010d65ba55a7cc84fb9b3622326204bc62e67943e196fcc15ded102f37e35",
+    "size": "640x800"
+   },
+   "b": {
+    "verdict": "advisory",
+    "sha256": "bc857725c4d5d25ddb3409b48925ff141846b2b84e9d0795c4080ad092844310",
+    "size": "640x800"
+   },
+   "c": {
+    "verdict": "pass",
+    "sha256": "182054091a741adc70d1deeac51d76ae7190146212cdeef49108241cfde7ba0a",
+    "size": "640x800"
+   },
+   "d": {
+    "verdict": "pass",
+    "sha256": "2ebb510dba8a0b292de835b963eead4af3893868f1f76506dbc9720eb222f579",
+    "size": "640x800"
+   },
+   "e": {
+    "verdict": "pass",
+    "sha256": "df0799a7a3d45b287d8783bcc9c19f54d1247b0e558169f753659e614084d4c0",
+    "size": "640x800"
+   },
+   "f": {
+    "verdict": "pass",
+    "sha256": "f4be8b20e8331366082834c9f40fe9ebed66594410926c101ef4cc0d0a012cd0",
+    "size": "640x800"
+   },
+   "g": {
+    "verdict": "pass",
+    "sha256": "3c176b17e04ead025d4434b0363fe615d4b0fb327111961d6a37dae8ac2045b2",
+    "size": "640x800"
+   }
+  }
+ },
+ "studio0017": {
+  "source": "#548 8881b2b4",
+  "notes": "Unchanged since CH129 review. a reads about 30 for 18-24.",
+  "fix": "Optional: soften a's face to read 22-25.",
+  "stages": {
+   "a": {
+    "verdict": "advisory",
+    "sha256": "a38b86749863c2c19c7f6974cb37b6f2de5ea384f0feb1ef92709c9ce905c5ab",
+    "size": "640x800"
+   },
+   "b": {
+    "verdict": "pass",
+    "sha256": "89c98f88f823c615d57d803ccbab348c6ae63adf356fa5ec7f017b72f85ddf82",
+    "size": "640x800"
+   },
+   "c": {
+    "verdict": "pass",
+    "sha256": "32df2210ec02565183dcaf82ee39d8214289c60f4ee25762850bb83210aa06dd",
+    "size": "640x800"
+   },
+   "d": {
+    "verdict": "pass",
+    "sha256": "0e2372756fb919883516865731d0d58a3bd8c5be9d1b9baa15d8cf5316793bda",
+    "size": "640x800"
+   },
+   "e": {
+    "verdict": "pass",
+    "sha256": "9e4c23961d99df5e2678adf729f7f87ea0f50092b5f518c618e5cfeb31676cf5",
+    "size": "640x800"
+   },
+   "f": {
+    "verdict": "pass",
+    "sha256": "c5260f64ab26559348dc5df79984f19254c27f888e39acb9c49e87fca87fc6ad",
+    "size": "640x800"
+   },
+   "g": {
+    "verdict": "pass",
+    "sha256": "39bc916ee33ac595635e7b9bbe6d0eaff32d0d4dac352e8e980f13cd335f60c7",
+    "size": "640x800"
+   }
+  }
+ },
+ "studio0018": {
+  "source": "#548 8881b2b4",
+  "notes": "All seven regenerated and now on one warm backdrop. d about 48, e about 55, the white-background sketch defect on f is gone. Earlier f reject resolved.",
+  "fix": {},
+  "stages": {
+   "a": {
+    "verdict": "pass",
+    "sha256": "d167c2623622f357660f073c9dc8a3efee83fe44869ba055fe8c9f053eebd2d8",
+    "size": "640x800"
+   },
+   "b": {
+    "verdict": "pass",
+    "sha256": "c4eb3db452562fb0a16577c4f93e37e7c03e5ce6b47e581924627a76adf23c8a",
+    "size": "640x800"
+   },
+   "c": {
+    "verdict": "pass",
+    "sha256": "8c1e7e41aeb4a43ed44b0c590039d505226aa99a79fa9f939ea7aa21c0bf0cea",
+    "size": "640x800"
+   },
+   "d": {
+    "verdict": "pass",
+    "sha256": "caef1594c6861200c10c42297b314b547b2abd5eea2e6473b2ed4fecf9949b9d",
+    "size": "640x800"
+   },
+   "e": {
+    "verdict": "pass",
+    "sha256": "2818ecf7923dd24f58980e62c518dd72ce189918bca2dfef08aa48d6b5498863",
+    "size": "640x800"
+   },
+   "f": {
+    "verdict": "pass",
+    "sha256": "70cad47506558b40f866032736f7429d4e768ba84eab435ec73f3862b03c5e95",
+    "size": "640x800"
+   },
+   "g": {
+    "verdict": "pass",
+    "sha256": "fe3cb8524ce3558dfba4eedbce12d56a5e6899ac79e8561f7fd9d2d08420c673",
+    "size": "640x800"
+   }
+  }
+ },
+ "studio0019": {
+  "source": "#548 8881b2b4",
+  "notes": "a-c: gray-brown, powdery afro and different face from d-g (black, tight curls); hair colour and style discontinuity c->d. e keeps a side-swept curl absent from d and f.",
+  "fix": "Regenerate a-c with black tight-curl hair like d, same face structure and hoop earrings, backdrop like d. e: remove the side sweep.",
+  "stages": {
+   "a": {
+    "verdict": "hold",
+    "sha256": "a3356af651d7e57a629f2e3f7ed00269ccae856902b0ccd360e38edc7020f244",
+    "size": "640x800"
+   },
+   "b": {
+    "verdict": "hold",
+    "sha256": "9be5a2aab40d386987c54245f6363d0108458d01dab5461e6bdfa033d9b951d0",
+    "size": "640x800"
+   },
+   "c": {
+    "verdict": "hold",
+    "sha256": "64b5034d186762e3a9e3b7364d7ce55c772a902014d0b3c449863fd85e7aa027",
+    "size": "640x800"
+   },
+   "d": {
+    "verdict": "pass",
+    "sha256": "0f439389278bbe05f09630e62e77516a1f4f86e499c9b1fd0ff886e84d6672de",
+    "size": "640x800"
+   },
+   "e": {
+    "verdict": "advisory",
+    "sha256": "b803719c52ba34e81b79d08b4e71cf8620f6b98d1ab66f159140a03d4039cce3",
+    "size": "640x800"
+   },
+   "f": {
+    "verdict": "pass",
+    "sha256": "908e46124c712ffa0ad9311d12ef0ee14fcd8bdeb197426c76a256cac2c94506",
+    "size": "640x800"
+   },
+   "g": {
+    "verdict": "pass",
+    "sha256": "16457ed7b883e12d53896d948d7fead5efdc2c56b5dffff92d200676d6c2dee9",
+    "size": "640x800"
+   }
+  }
+ },
+ "studio0020": {
+  "source": "#548 8881b2b4",
+  "notes": "Unchanged. d is a small-figure, darker-palette outlier (CH129 reject stands).",
+  "fix": "Regenerate d at the same head scale and warm backdrop as c and e.",
+  "stages": {
+   "a": {
+    "verdict": "pass",
+    "sha256": "e5ac0ba47509505ec54fce1d61bf09d4dd9761e59df9943eaf30f71e1a86c7d9",
+    "size": "640x800"
+   },
+   "b": {
+    "verdict": "pass",
+    "sha256": "c4c338ad45a2af56dd076b2e55b0da6dea6d359d54b690e5f8a415bcb8f61e37",
+    "size": "640x800"
+   },
+   "c": {
+    "verdict": "pass",
+    "sha256": "5b9f072da971fbc9b63f2df1ad81615f4e636ad5d72c9dac367b9b44945fc5e1",
+    "size": "640x800"
+   },
+   "d": {
+    "verdict": "reject",
+    "sha256": "1123b25f61118fdee86ecae02daf34b7a5e2bc8bc500b8deccbb080c251f88d3",
+    "size": "640x800"
+   },
+   "e": {
+    "verdict": "pass",
+    "sha256": "763142471082a2da6727e11a683ce1cc49d8a00c87b823a07376a44be62dc9ed",
+    "size": "640x800"
+   },
+   "f": {
+    "verdict": "pass",
+    "sha256": "a49276e666d989f7b8216a276442fa0a774c1256325362dbc853b4b8a69a898f",
+    "size": "640x800"
+   },
+   "g": {
+    "verdict": "pass",
+    "sha256": "5ad37668a8eec995db7baee7be6ff786e60ab92ef37ab44d442e89396dac0fe7",
+    "size": "640x800"
+   }
+  }
+ },
+ "studio0021": {
+  "source": "#548 8881b2b4",
+  "notes": "a-c: gold wire glasses, updo, drop earrings, teenage-looking face; d-g: black-frame glasses and a black bob, different face. Identity discontinuity at c->d.",
+  "fix": "Regenerate a-c with the d face, black-frame glasses and bob (shorter, darker hair); apparent age 22-34.",
+  "stages": {
+   "a": {
+    "verdict": "hold",
+    "sha256": "1b0ec5ce3eaefcee343db22813d891a5ed44fb42680c304ecd02afff7cabbe13",
+    "size": "640x800"
+   },
+   "b": {
+    "verdict": "hold",
+    "sha256": "1a3c7f6ac2e08607c6f5f3fb5ac4a33ca81463c754159dfce4066c5bb38635c7",
+    "size": "640x800"
+   },
+   "c": {
+    "verdict": "hold",
+    "sha256": "49551c9af107a0617007b3f34e78c6e251791da31666677da164819c54e27abc",
+    "size": "640x800"
+   },
+   "d": {
+    "verdict": "pass",
+    "sha256": "239d51534990a94ea8dbdeb51c185f835a156b3a11cd1707452398d97a403e93",
+    "size": "640x800"
+   },
+   "e": {
+    "verdict": "pass",
+    "sha256": "d7e1a86348209ef57efa75f7dc104c904abf0c008fc97cb1bc071b72fc97b970",
+    "size": "640x800"
+   },
+   "f": {
+    "verdict": "pass",
+    "sha256": "99049f535c4f1ec9b9edb4c9b4dfab49fb675f70c25254d96c9a8b6f31ace5e7",
+    "size": "640x800"
+   },
+   "g": {
+    "verdict": "pass",
+    "sha256": "52f8db340944df4959538bb568287f763207b9b52b2c28c06729899141f9829c",
+    "size": "640x800"
+   }
+  }
+ },
+ "studio0022": {
+  "source": "#548 8881b2b4",
+  "notes": "a fixed (goatee, no gray hair; earlier reject resolved). Beard shape changes from a to c.",
+  "fix": "Hold beard shape constant across a-c (full beard as in d).",
+  "stages": {
+   "a": {
+    "verdict": "pass",
+    "sha256": "6e61ed778c01f5ee58209b6139864a077d34b81efccb1309c3f3fa29011d17d9",
+    "size": "640x800"
+   },
+   "b": {
+    "verdict": "advisory",
+    "sha256": "055c28276e4969b7a301b9767939b775c8cb78fe8909486f4e9538aed1dfa99e",
+    "size": "640x800"
+   },
+   "c": {
+    "verdict": "advisory",
+    "sha256": "b182721e37a8ae6ad2dc956ac72500e2daa6b5293184d879e07073768ec4ea94",
+    "size": "640x800"
+   },
+   "d": {
+    "verdict": "pass",
+    "sha256": "041ca92a022d7e1231d32784a9c25633bb108b4ca1b8638edaf418c032b8dc15",
+    "size": "640x800"
+   },
+   "e": {
+    "verdict": "pass",
+    "sha256": "a1ee1b4424b071d3e4727b3037b8c1e0f4dd0684213edc5645c3262105d6a212",
+    "size": "640x800"
+   },
+   "f": {
+    "verdict": "pass",
+    "sha256": "69ecd6cdbccaa742c630787fadff279735266fc38bf5fa27aa519159f8b391de",
+    "size": "640x800"
+   },
+   "g": {
+    "verdict": "pass",
+    "sha256": "bef285061df1d460beaa9d24361f0182a9e9481f5d4540df6a090291471a5d1f",
+    "size": "640x800"
+   }
+  }
+ },
+ "studio0023": {
+  "source": "#548 8881b2b4",
+  "notes": "Consistent identity, hair and pearls; earlier d reject resolved.",
+  "fix": {},
+  "stages": {
+   "a": {
+    "verdict": "pass",
+    "sha256": "57ca5dbb4b60ea2691f6131ba767da7b0c22ac8f4b1eb58cb388637131bc5a27",
+    "size": "640x800"
+   },
+   "b": {
+    "verdict": "pass",
+    "sha256": "bed5cc736de78f80f820bc11572157e1c8bf1fa3460d1683229780fb991c73a3",
+    "size": "640x800"
+   },
+   "c": {
+    "verdict": "pass",
+    "sha256": "19f2b6cb229db7f6106939ed84b904ea95e61b900f7a7ec43e5de9325091b3a0",
+    "size": "640x800"
+   },
+   "d": {
+    "verdict": "pass",
+    "sha256": "b74d3d08af310e8a0cb551039a1b42856347638bf73350ef54df4b4d5341fe44",
+    "size": "640x800"
+   },
+   "e": {
+    "verdict": "pass",
+    "sha256": "9f8a3200d30d76798f7fc75b82dd6c282cab83b04a069b80843841611f4dd837",
+    "size": "640x800"
+   },
+   "f": {
+    "verdict": "pass",
+    "sha256": "0ace5be70a61b8bc86bcfae29f0cf30b015bba0d3cafd2aba0f770322375e515",
+    "size": "640x800"
+   },
+   "g": {
+    "verdict": "pass",
+    "sha256": "7a1195c22e4ed2d6ec476955917f1a322d8615af2e999da5dd2d17b8db26c3db",
+    "size": "640x800"
+   }
+  }
+ },
+ "studio0024": {
+  "source": "#548 8881b2b4",
+  "notes": "b and c are near-identical and read about 22, too young for 35-44. d is a different man (straight hair, heavier brow) and was a CH129 reject; unchanged.",
+  "fix": "Regenerate c at 38-44 with first lines and slightly receding hair; regenerate d from the c face with the same wavy hair, then mustache and gray.",
+  "stages": {
+   "a": {
+    "verdict": "pass",
+    "sha256": "c68af77bec642b920de0078fb118f9c1840b5643c9c3d39c39371915fc603957",
+    "size": "640x800"
+   },
+   "b": {
+    "verdict": "advisory",
+    "sha256": "5257db72621a8f405eed202d8f0c3efd7a955382fd147b92c9e1ae10d41a9d8d",
+    "size": "640x800"
+   },
+   "c": {
+    "verdict": "advisory",
+    "sha256": "f9e92b4f7d68c5c89004e4fb0854a80ee92f5faf7ab262163a1edb9f24c7cf93",
+    "size": "640x800"
+   },
+   "d": {
+    "verdict": "hold",
+    "sha256": "6580ab448ee9ba2c557b4bb5def46378570a137223beff9ac82978554d98dadc",
+    "size": "640x800"
+   },
+   "e": {
+    "verdict": "pass",
+    "sha256": "95f469c4bfe8cbc6cc43f7b4d962eaa2fe749be5957b5b882f28a52eca4d1968",
+    "size": "640x800"
+   },
+   "f": {
+    "verdict": "pass",
+    "sha256": "dc358a58beb2c3adacf05b824cb67235593303db522b9ea43503133e5e72c9c0",
+    "size": "640x800"
+   },
+   "g": {
+    "verdict": "pass",
+    "sha256": "f2dbf0b1895916a8da17142ea5aaa43d4c1c80b84421c2284f693191997498af",
+    "size": "640x800"
+   }
+  }
+ },
+ "studio0025": {
+  "source": "#548 8881b2b4",
+  "notes": "a reads about 40-45 for 18-24.",
+  "fix": "Regenerate a at 20-24: smoother skin, no brow lines.",
+  "stages": {
+   "a": {
+    "verdict": "advisory",
+    "sha256": "8f42595575614a2206420bedc1de1362418156ff5950d7fdd17a23e277cba450",
+    "size": "640x800"
+   },
+   "b": {
+    "verdict": "pass",
+    "sha256": "ca99e38a28e2f24e61981bb376c187fb8b83bee550fd6ffed43d58722f0c953a",
+    "size": "640x800"
+   },
+   "c": {
+    "verdict": "pass",
+    "sha256": "7b59ca7365e4d8c9d49705bbbb745117330247c238d91c766b908eb3d6351c81",
+    "size": "640x800"
+   },
+   "d": {
+    "verdict": "pass",
+    "sha256": "ae6602ad199e9ac1f2cbe49b036e1cf04578886f3de919fd19fb772dee09f3fa",
+    "size": "640x800"
+   },
+   "e": {
+    "verdict": "pass",
+    "sha256": "84b8464a171d9a7068e33778f29d3a8f7d78992c1ab9f4389ef570784028ddef",
+    "size": "640x800"
+   },
+   "f": {
+    "verdict": "pass",
+    "sha256": "a5e8bd18aab2c9489e6971a1ad1185d20abdb899640a60b3e5a5e7df400bb911",
+    "size": "640x800"
+   },
+   "g": {
+    "verdict": "pass",
+    "sha256": "9b8fc903abdd44f16752ba8b424d7237b3b9af04052df6a764001a996aa6e270",
+    "size": "640x800"
+   }
+  }
+ },
+ "studio0026": {
+  "source": "#548 8881b2b4",
+  "notes": "Consistent.",
+  "fix": {},
+  "stages": {
+   "a": {
+    "verdict": "pass",
+    "sha256": "ebf79e21d6db91586bf038089c84a42dc43df2fa9db83190d309becac5f2bd2a",
+    "size": "640x800"
+   },
+   "b": {
+    "verdict": "pass",
+    "sha256": "8df313ae7cd9df570744bb37a261189f1e3e43ca694d078bbf55326b02207e14",
+    "size": "640x800"
+   },
+   "c": {
+    "verdict": "pass",
+    "sha256": "7087d618309b42fc3e04af50edef8f02e307c7d7eb19e7eb3f7ae2686cec8e13",
+    "size": "640x800"
+   },
+   "d": {
+    "verdict": "pass",
+    "sha256": "8730294c05413f4ed4a8a621321eef0765d11dc6a1b3e1e8135e6813f72b6f9d",
+    "size": "640x800"
+   },
+   "e": {
+    "verdict": "pass",
+    "sha256": "3b4f1a76874e3ef48b1f51f0debb97a6ac7abd342aa1e17d8a3c60eb419e55a5",
+    "size": "640x800"
+   },
+   "f": {
+    "verdict": "pass",
+    "sha256": "7a80a155f6b28c9e29754719c32f00d906eef0d0568c2ced3b72b9c5f91d1401",
+    "size": "640x800"
+   },
+   "g": {
+    "verdict": "pass",
+    "sha256": "f2fea83f6719c9c732da15994bc5ce7726bc453e282f84f8265ae1a19ecab32d",
+    "size": "640x800"
+   }
+  }
+ },
+ "studio0027": {
+  "source": "#548 8881b2b4",
+  "notes": "a reads about 26.",
+  "fix": "Optional.",
+  "stages": {
+   "a": {
+    "verdict": "advisory",
+    "sha256": "c1827fa46db9cd78f3b3be119acac356a645861161f40378a763d40dcae7d2a0",
+    "size": "640x800"
+   },
+   "b": {
+    "verdict": "pass",
+    "sha256": "9da5f0c63c8aedc20827d3a2765345c28beeab3278f42a6322db1774ea122392",
+    "size": "640x800"
+   },
+   "c": {
+    "verdict": "pass",
+    "sha256": "6c50b6a0a1bd76ee33aca10a25ab76af3bfe2634fae1ea82625e12070e0b9721",
+    "size": "640x800"
+   },
+   "d": {
+    "verdict": "pass",
+    "sha256": "459750c34a8833a0f924f6bd8ef896601367df7a1cd387d395e0037465f1f417",
+    "size": "640x800"
+   },
+   "e": {
+    "verdict": "pass",
+    "sha256": "d686cff7f1472b61eddaeb3d3e56bda85c306cc67f6e12bec3f4ba87dba14161",
+    "size": "640x800"
+   },
+   "f": {
+    "verdict": "pass",
+    "sha256": "e5e15ae930e0457adfdde9000ef910279330c9e8eb91403538d6eecb13a7b9b9",
+    "size": "640x800"
+   },
+   "g": {
+    "verdict": "pass",
+    "sha256": "f4a7667812ce28ea9061752401c41ff1a97bc767fc5f5f66e614cb7b150150be",
+    "size": "640x800"
+   }
+  }
+ },
+ "studio0028": {
+  "source": "#548 8881b2b4",
+  "notes": "Consistent. (Already in runtime as the earlier accepted set.)",
+  "fix": {},
+  "stages": {
+   "a": {
+    "verdict": "pass",
+    "sha256": "029ff8ee2d0710bb0a61cee15207720c4a26b013f154900f88469fb64cf7a337",
+    "size": "640x800"
+   },
+   "b": {
+    "verdict": "pass",
+    "sha256": "941508f543bbb21ffbb00239a32287a2656698fab5bfd6b1c1eaadf9058d553e",
+    "size": "640x800"
+   },
+   "c": {
+    "verdict": "pass",
+    "sha256": "6d3ca975dc8ace2957a20d44f1dbe7da2073fc1ca02edf874339d0f0bcd75f76",
+    "size": "640x800"
+   },
+   "d": {
+    "verdict": "pass",
+    "sha256": "5223ad5ba30f171444a4a7e41d7119aca0a43dbff86bd58f289a7acc98488e08",
+    "size": "640x800"
+   },
+   "e": {
+    "verdict": "pass",
+    "sha256": "1e718450dd2cf3ce1d980bae62c956989f1e34c8de8d5f2f4e69f0579fbd8eaa",
+    "size": "640x800"
+   },
+   "f": {
+    "verdict": "pass",
+    "sha256": "d55468dfcadf8eae13f3ecc1e0686020914fa3cd58f37ea9914aebf0aa7674b5",
+    "size": "640x800"
+   },
+   "g": {
+    "verdict": "pass",
+    "sha256": "19fada412e2a817d2277f1714b8da60dd96511f910354d384420c613150099c3",
+    "size": "640x800"
+   }
+  }
+ },
+ "studio0029": {
+  "source": "#548 8881b2b4",
+  "notes": "a and b close in age (about 30).",
+  "fix": "Optional: make a younger.",
+  "stages": {
+   "a": {
+    "verdict": "advisory",
+    "sha256": "bbf5a63098f6493e926bad86350da8ae0d670951396c2225cee373a4058df56a",
+    "size": "640x800"
+   },
+   "b": {
+    "verdict": "advisory",
+    "sha256": "e837da414e7eebb6a26ef90d1bed30573e358d65dfe5b4d25dfabf35f9a439f9",
+    "size": "640x800"
+   },
+   "c": {
+    "verdict": "pass",
+    "sha256": "c6fac4ce847be614be8762ba05ef2d900dcf0bacc0e58542d0a47cf3b8ae2dbb",
+    "size": "640x800"
+   },
+   "d": {
+    "verdict": "pass",
+    "sha256": "c2f985af0544f7a04fdbd06d26823e1b6f795349b0ef78f976b8846ff9efb5db",
+    "size": "640x800"
+   },
+   "e": {
+    "verdict": "pass",
+    "sha256": "dbd58d3df1d8ff2a85f635b9bb7f951457935d5922072293ad306416f6f26ecb",
+    "size": "640x800"
+   },
+   "f": {
+    "verdict": "pass",
+    "sha256": "d5131bbb8ea06c6cee31191a4ee20f344190152eec23f21c50ad75310cbdf073",
+    "size": "640x800"
+   },
+   "g": {
+    "verdict": "pass",
+    "sha256": "046280dee38fd07552ac800f332ce2d6ebee82669982b0ac0c2b6edacd743d44",
+    "size": "640x800"
+   }
+  }
+ },
+ "studio0030": {
+  "source": "#548 8881b2b4",
+  "notes": "a reads about 28 for 18-24; goatee early.",
+  "fix": "Optional.",
+  "stages": {
+   "a": {
+    "verdict": "advisory",
+    "sha256": "3160fd63062c862a89cd4e36a3c988456efde1784801914f3eb9166e224aa8a7",
+    "size": "640x800"
+   },
+   "b": {
+    "verdict": "pass",
+    "sha256": "43c106f1e16b1da29aecfa7d8be55306e0c5c9e2141be4d8d3c545012565a02e",
+    "size": "640x800"
+   },
+   "c": {
+    "verdict": "pass",
+    "sha256": "754eaf9d50a376c8cb792038b627e27b55b693cf0f651d41e88a3c4a56009f7b",
+    "size": "640x800"
+   },
+   "d": {
+    "verdict": "pass",
+    "sha256": "975b53ae3084df820bc42bf2afedcb6b8e4656fb9e61316c0ab72db1d9499601",
+    "size": "640x800"
+   },
+   "e": {
+    "verdict": "pass",
+    "sha256": "c69fb4fbbbef37d07e8d8d75fc687450e93f52746db0d7ce2ebf53d340b9cd9e",
+    "size": "640x800"
+   },
+   "f": {
+    "verdict": "pass",
+    "sha256": "f51b2897be756ece47061175ec3677b92c233ab6d6df920a271382722e053ab7",
+    "size": "640x800"
+   },
+   "g": {
+    "verdict": "pass",
+    "sha256": "7dca78198b1883536e32c5163584adeac6adf103c540bfaf650278331470836f",
+    "size": "640x800"
+   }
+  }
+ },
+ "studio0031": {
+  "source": "#548 8881b2b4",
+  "notes": "a reads about 38 for 18-24.",
+  "fix": "Regenerate a at 20-24.",
+  "stages": {
+   "a": {
+    "verdict": "advisory",
+    "sha256": "ff68c059e21463c158d690555af6ecf8034c0ab5475b9f98615f16d35e92dff7",
+    "size": "640x800"
+   },
+   "b": {
+    "verdict": "pass",
+    "sha256": "2ff972b2c77d22343a322e31a4a97fa9fe97bf4aa2a6123f87dce31dc5b3550f",
+    "size": "640x800"
+   },
+   "c": {
+    "verdict": "pass",
+    "sha256": "44851de367b1bd619094bb0b9b2d15497b24803e88b5b3f045a5c2e0a76e3fd9",
+    "size": "640x800"
+   },
+   "d": {
+    "verdict": "pass",
+    "sha256": "1f45fd375999744460d35da930cf8ba52e96342f13427fcf9fdb584f47a480f5",
+    "size": "640x800"
+   },
+   "e": {
+    "verdict": "pass",
+    "sha256": "3975042819d7370ee7da13b4392a7a0a94907ee7448e47cb50cfde6029bea219",
+    "size": "640x800"
+   },
+   "f": {
+    "verdict": "pass",
+    "sha256": "6096757aeca7cb709d16fa0ca752de58b201d0e2074f3f00ea1fc0fb21b704d7",
+    "size": "640x800"
+   },
+   "g": {
+    "verdict": "pass",
+    "sha256": "df9a078676c72346b377174ac2e9a1db76611eac8f4b696154716638837a9306",
+    "size": "640x800"
+   }
+  }
+ },
+ "studio0032": {
+  "source": "#548 8881b2b4",
+  "notes": "a face fills 75% of the frame, tighter than b-g.",
+  "fix": "Re-crop a to match b.",
+  "stages": {
+   "a": {
+    "verdict": "advisory",
+    "sha256": "f2e7682b6fc6dd54771e0942d911f1a7aef16b0db531138b4ea319ba5523bab7",
+    "size": "640x800"
+   },
+   "b": {
+    "verdict": "pass",
+    "sha256": "ce6d2742c928b2b236dbd28c32b9da23cc636bbc9a14ad92c99afc9b202cfe31",
+    "size": "640x800"
+   },
+   "c": {
+    "verdict": "pass",
+    "sha256": "5cb6705c8e78eca6f7d6e0ade16e63bf6bc89dd73d2d4077ab8eb868d20f4550",
+    "size": "640x800"
+   },
+   "d": {
+    "verdict": "pass",
+    "sha256": "0108e327140235766c1fb432dc359ce211b8afa5995521dc2b8d2181b97aba8b",
+    "size": "640x800"
+   },
+   "e": {
+    "verdict": "pass",
+    "sha256": "53c249aace5662197bf3e32b4afa2172690d88ead0840bc12ad02589b02793e0",
+    "size": "640x800"
+   },
+   "f": {
+    "verdict": "pass",
+    "sha256": "06149d99ac36c2e6e0d6e7c1d0e0fe8d60b9ef365ddd5fdefb5ed6d4dc59d4a8",
+    "size": "640x800"
+   },
+   "g": {
+    "verdict": "pass",
+    "sha256": "bb97c81de2639f2d5aea2016d57c9a1ae91898d5ff4a37519676a955bceb7265",
+    "size": "640x800"
+   }
+  }
+ },
+ "studio0033": {
+  "source": "#548 8881b2b4",
+  "notes": "a reads about 33. d hair is shorter than c and e (age reversal in hairstyle).",
+  "fix": "Give d the same afro volume as c and e.",
+  "stages": {
+   "a": {
+    "verdict": "advisory",
+    "sha256": "71933137ec6ad600a91033c5a3151115ec13dafa80bb77b3cdd79b5907a5c446",
+    "size": "640x800"
+   },
+   "b": {
+    "verdict": "pass",
+    "sha256": "a719aff054d7742834d549fbb839f1ba2556a47bfdbb39a682883de2a4b43395",
+    "size": "640x800"
+   },
+   "c": {
+    "verdict": "pass",
+    "sha256": "21e07e0914d8954d60790649427551846abb5870a15e8a9b4c5baa04c2160bb1",
+    "size": "640x800"
+   },
+   "d": {
+    "verdict": "advisory",
+    "sha256": "93c3633a28e1b2b953ad6816fb33a4363e7e032a3c13518db0a021c52b6d7247",
+    "size": "640x800"
+   },
+   "e": {
+    "verdict": "pass",
+    "sha256": "c7033ad3c94739fbdd9a1f765334489f17947f0a20310fa6d1bec112a143d3c5",
+    "size": "640x800"
+   },
+   "f": {
+    "verdict": "pass",
+    "sha256": "c9713d3145a8b3c676bf252a33794047af31aef1efc0468238764594283b50cb",
+    "size": "640x800"
+   },
+   "g": {
+    "verdict": "pass",
+    "sha256": "dbe9136e9f375a23893e8e21306fd1a65d376714ec9861809484ce8905c27b61",
+    "size": "640x800"
+   }
+  }
+ },
+ "studio0034": {
+  "source": "#548 8881b2b4",
+  "notes": "a goatee, b clean-shaven, c-e full beard; a reads about 25.",
+  "fix": "Add the same beard to b; make a younger.",
+  "stages": {
+   "a": {
+    "verdict": "advisory",
+    "sha256": "b101e1c050d2a737b66c5cc498a41a05acfdd28c5147cf2574860ed1ae2ae501",
+    "size": "640x800"
+   },
+   "b": {
+    "verdict": "advisory",
+    "sha256": "84c91074a5f30425ac128af93a20864e340010d6fb4b95d4f75fd345c6958a07",
+    "size": "640x800"
+   },
+   "c": {
+    "verdict": "pass",
+    "sha256": "a76f7919c51099cac77910732f944fabcdfc9b9150cac8184ab47044783f9be3",
+    "size": "640x800"
+   },
+   "d": {
+    "verdict": "pass",
+    "sha256": "485cdd041f362d329ddb349ec1ef280b96c719affcbe859449f785b307bfd528",
+    "size": "640x800"
+   },
+   "e": {
+    "verdict": "pass",
+    "sha256": "e9937b7ca7d0a044672ae09702b3f3687e1ac0b934ea10f9580644d0690f7bbd",
+    "size": "640x800"
+   },
+   "f": {
+    "verdict": "pass",
+    "sha256": "c9df1c136228e75308b42c3430e2acacc73c6b999dc9f1741c2800b726315509",
+    "size": "640x800"
+   },
+   "g": {
+    "verdict": "pass",
+    "sha256": "23997add6294e50cf83ff8c473fac6716cd6c3745ea4bb146426e7ee52545380",
+    "size": "640x800"
+   }
+  }
+ },
+ "studio0035": {
+  "source": "#548 8881b2b4",
+  "notes": "a-c: plain curtain backdrop, pale doll-like style with saturated red lips and standing pose; d-g: dark painterly backdrop and a different face.",
+  "fix": "Regenerate a-c in the d-g backdrop and paint style, softer lips, d face structure and bob, age 22-40.",
+  "stages": {
+   "a": {
+    "verdict": "hold",
+    "sha256": "0302f46b06d80ffef49fa6585c81aa800ee95f9e7226c918d7b7b4ef8155e78d",
+    "size": "640x800"
+   },
+   "b": {
+    "verdict": "hold",
+    "sha256": "54ad526f50bfacf34042c37021df5993fd4d649d2c113117c6ee5192b1bd7870",
+    "size": "640x800"
+   },
+   "c": {
+    "verdict": "hold",
+    "sha256": "3c2dad22299c44b2b2c399777aa325c2814c8c144d571e8c743b9bf4a7fc613e",
+    "size": "640x800"
+   },
+   "d": {
+    "verdict": "pass",
+    "sha256": "9eb672a6aad447d58ce6e1c9c0bda998b07162d799e0e8e2581ba7c08a8db0c1",
+    "size": "640x800"
+   },
+   "e": {
+    "verdict": "pass",
+    "sha256": "609ea0a2b5e77bc6ac056f3e6b65ec28408b9333b2749e483cb3d5b1be422821",
+    "size": "640x800"
+   },
+   "f": {
+    "verdict": "pass",
+    "sha256": "774c03ee3ab8512f5606758bf2d7b0c12811a09ee148dea51ee276e3dc1f5359",
+    "size": "640x800"
+   },
+   "g": {
+    "verdict": "pass",
+    "sha256": "199b6931d34b77f55e362ce7ab8a4db85c4f65e7a8e5dabbad65e244e4fc6519",
+    "size": "640x800"
+   }
+  }
+ },
+ "studio0036": {
+  "source": "#548 8881b2b4",
+  "notes": "Mustache style changes across a-c (full beard, then handlebar), d is trimmed. a reads about 22.",
+  "fix": "Keep the same beard cut a-c and trim as d.",
+  "stages": {
+   "a": {
+    "verdict": "advisory",
+    "sha256": "f8f612e205efcbaf166b2e75cc5070e7048bd8fa1611bf87c07b4c0006fec819",
+    "size": "640x800"
+   },
+   "b": {
+    "verdict": "advisory",
+    "sha256": "862ee8472bdabf92d737a66ddfc7b2a6ff64466ffe58348c98a4bd01d80a62a8",
+    "size": "640x800"
+   },
+   "c": {
+    "verdict": "advisory",
+    "sha256": "12f832144ae36013929b63c3eff8b8ea07ade362d742ef90e2ec3d1b116f5850",
+    "size": "640x800"
+   },
+   "d": {
+    "verdict": "pass",
+    "sha256": "7a9b21e739b63b920b0eb1ef5eabd58580a34ef20ec049ef787e4c7dc9a24980",
+    "size": "640x800"
+   },
+   "e": {
+    "verdict": "pass",
+    "sha256": "49aadb2113dc8a31b711e3a43e0b1848d7e81dcca853b0769e96cd90526c18e1",
+    "size": "640x800"
+   },
+   "f": {
+    "verdict": "pass",
+    "sha256": "a83599621086f2ee7625d42e55fcbac54e45e6a2200ad3173531871a13e529e1",
+    "size": "640x800"
+   },
+   "g": {
+    "verdict": "pass",
+    "sha256": "a33eccde56a35553dc3730821671e8d916ab517e1b0ee231d14dbdbe95663e66",
+    "size": "640x800"
+   }
+  }
+ },
+ "studio0037": {
+  "source": "#548 8881b2b4",
+  "notes": "a-c read about 15-20 (a looks under 18), photographic style, reddish backdrop; d-g painted, different face.",
+  "fix": "Regenerate a-c in the d painted style, adult faces 20-35, backdrop like d.",
+  "stages": {
+   "a": {
+    "verdict": "hold",
+    "sha256": "498963eaf655ef48cd66a106d06501f3f1e20dc9b9b82c494807ac4fa91a084a",
+    "size": "640x800"
+   },
+   "b": {
+    "verdict": "hold",
+    "sha256": "05c77bf07b746431b59364362f187236f7c93172ff86f0f47714db4ff8d87f47",
+    "size": "640x800"
+   },
+   "c": {
+    "verdict": "hold",
+    "sha256": "5a508fa9b84a544391c1d546d185f3e3fb433810218816edf6ba81104bdb6c10",
+    "size": "640x800"
+   },
+   "d": {
+    "verdict": "pass",
+    "sha256": "e6ae7c61a2ff3b7a1dcb55ef4232a39f59ec912218420fdba7c082d7559c2ab8",
+    "size": "640x800"
+   },
+   "e": {
+    "verdict": "pass",
+    "sha256": "6870aa0dc52519ecfa887523fcbc34bf1db983ae4d04c9049b002cbe8ebe28fb",
+    "size": "640x800"
+   },
+   "f": {
+    "verdict": "pass",
+    "sha256": "e5369d1f29a96216b8309f63f08e62464fa7992410e3651c7c8059e868fdfd35",
+    "size": "640x800"
+   },
+   "g": {
+    "verdict": "pass",
+    "sha256": "00023e3ff3e058a4ea777b3da93d99e7cf9c4740d31da4a9b2802aca4884c56a",
+    "size": "640x800"
+   }
+  }
+ },
+ "studio0038": {
+  "source": "#548 8881b2b4",
+  "notes": "a-c read 16-19, glossy photographic style, abstract block backdrop; d-g bald adult on warm backdrop, different face.",
+  "fix": "Regenerate a-c in the d-g backdrop, with the d face, short hair and glasses, age 20-40.",
+  "stages": {
+   "a": {
+    "verdict": "hold",
+    "sha256": "840832a952788063d5ae6a3eb62f0382ea41756e6d0544430c0280de96f70354",
+    "size": "640x800"
+   },
+   "b": {
+    "verdict": "hold",
+    "sha256": "afa1f5f92a5786fd37c9702c2754b4238c166915e2c4c950b6467043333a9bb3",
+    "size": "640x800"
+   },
+   "c": {
+    "verdict": "hold",
+    "sha256": "74f47df188386c7346348a172458f0f57e40b5f64746c88c50476cab2ff98834",
+    "size": "640x800"
+   },
+   "d": {
+    "verdict": "pass",
+    "sha256": "98c605e89f8788faa14fc1a7f2b76948684f8208dcf777a1ee3aeb9afd823fec",
+    "size": "640x800"
+   },
+   "e": {
+    "verdict": "pass",
+    "sha256": "19dc7878023c6ef9ca07fdab41dffff750d372c440e543ea16c8e6f5288b6a68",
+    "size": "640x800"
+   },
+   "f": {
+    "verdict": "pass",
+    "sha256": "7a9ffff3cd27f1a18cacfc03fb7d0719db377bc39d8ca3857d209b9170598341",
+    "size": "640x800"
+   },
+   "g": {
+    "verdict": "pass",
+    "sha256": "fa2aa21cba47c8fe5ac0d7c7117b3d8800d81c11cb509343b5115185c7a2e958",
+    "size": "640x800"
+   }
+  }
+ },
+ "studio0039": {
+  "source": "#548 8881b2b4",
+  "notes": "a reads about 17. c has clipped shadows (automated lo 0.10). d is a small figure on a different backdrop and the face differs from c.",
+  "fix": "Regenerate d at the head scale of c and e, same backdrop; lift c shadows.",
+  "stages": {
+   "a": {
+    "verdict": "advisory",
+    "sha256": "7458c314dbb6ac3b3b3ceed2eb1c618c6463c83b329616ec2ec8ba11498cf6e1",
+    "size": "640x800"
+   },
+   "b": {
+    "verdict": "advisory",
+    "sha256": "7a2c9cf4aa78db92ebe773305df39be3f00dd22ebd4d6f12ae899cd95b8c2157",
+    "size": "640x800"
+   },
+   "c": {
+    "verdict": "advisory",
+    "sha256": "037b93d057ee970fd7a47c9433fa1f8bd0ab0a3342d19aac36b395fb191c8ab4",
+    "size": "640x800"
+   },
+   "d": {
+    "verdict": "hold",
+    "sha256": "4857ea79211096842973b3322e942b19a55e5872bb9b03ed12949404a6d4bb30",
+    "size": "640x800"
+   },
+   "e": {
+    "verdict": "pass",
+    "sha256": "8e679a7ac66261256e3d122d390f7a1667a95ae3d92f28a147827da684c4bec0",
+    "size": "640x800"
+   },
+   "f": {
+    "verdict": "pass",
+    "sha256": "ae22989c9862b2e58f076d89426bcb2e57ab186907c271323f221fae16d6f228",
+    "size": "640x800"
+   },
+   "g": {
+    "verdict": "pass",
+    "sha256": "c79007fa3491c56f1fabfc47def996891e421107608bc4045486567aa25cbf49",
+    "size": "640x800"
+   }
+  }
+ },
+ "studio0040": {
+  "source": "#548 8881b2b4",
+  "notes": "d-g are seated, smaller and wider than a-c.",
+  "fix": "Re-crop d-g to head and shoulders at a-c scale.",
+  "stages": {
+   "a": {
+    "verdict": "pass",
+    "sha256": "8102b6094552c90797487034f8df27fdaf1f01eda22c04b7167168f2fc69bff3",
+    "size": "640x800"
+   },
+   "b": {
+    "verdict": "pass",
+    "sha256": "aa1eac974b903ffc29aca62b43896518d561a8af725680e0a1707fa85b7ca52c",
+    "size": "640x800"
+   },
+   "c": {
+    "verdict": "pass",
+    "sha256": "e8202b9387ceea29e71bdf6edc979e71bf41b1cac93be5892590ecf942d3fff1",
+    "size": "640x800"
+   },
+   "d": {
+    "verdict": "advisory",
+    "sha256": "8b760db4c7eabe7da825360850a2a71a0f0d752936e674de485b39845ca9baf3",
+    "size": "640x800"
+   },
+   "e": {
+    "verdict": "advisory",
+    "sha256": "45b4556946ca21a642d1896634e82e60bdc7e88160c4ffdff0d1102c3caae7ab",
+    "size": "640x800"
+   },
+   "f": {
+    "verdict": "advisory",
+    "sha256": "8db362e1577446b166ba9e9ade1f0ea2fffd20718496430eba91ace83921de5c",
+    "size": "640x800"
+   },
+   "g": {
+    "verdict": "advisory",
+    "sha256": "94fa588e16b0f4b79265f04b193004bb4051ee047af23aac86b280403c1c4cf6",
+    "size": "640x800"
+   }
+  }
+ },
+ "studio0041": {
+  "source": "#548 8881b2b4",
+  "notes": "a and b read 16-18.",
+  "fix": "Regenerate a and b at 20-26.",
+  "stages": {
+   "a": {
+    "verdict": "advisory",
+    "sha256": "c4bb287377441646409b3d90efe5b112a2ec60119080b07ea163dedd37b396c5",
+    "size": "640x800"
+   },
+   "b": {
+    "verdict": "advisory",
+    "sha256": "34411099782c562db038decb7234d05f977df0571ba871d188fec61cc1b834a5",
+    "size": "640x800"
+   },
+   "c": {
+    "verdict": "pass",
+    "sha256": "938d829b514bb54e748b644a2fac6caee279f36e03e0d450f3b87f43d11839b3",
+    "size": "640x800"
+   },
+   "d": {
+    "verdict": "pass",
+    "sha256": "6c9cd317d9179e1c2c4f3daae843c6fffd2208219468889a3183b064f625a124",
+    "size": "640x800"
+   },
+   "e": {
+    "verdict": "pass",
+    "sha256": "093b05123542bd07be2270573257e511d8c635ddf6a5339cd9590bc62636bdde",
+    "size": "640x800"
+   },
+   "f": {
+    "verdict": "pass",
+    "sha256": "28df6948c8a3e04fbfb3432ad1386ae9d100ca029a05953855c9b133a9e680d4",
+    "size": "640x800"
+   },
+   "g": {
+    "verdict": "pass",
+    "sha256": "897f746b30e8a98554e410609f448e02950a5bf9ba760afde9b26187beb958fc",
+    "size": "640x800"
+   }
+  }
+ },
+ "studio0042": {
+  "source": "#548 8881b2b4",
+  "notes": "a reads about 17.",
+  "fix": "Regenerate a at 20-24.",
+  "stages": {
+   "a": {
+    "verdict": "advisory",
+    "sha256": "142fb07f8dd55a167af3fa1d8914e49429c597b6483b9f7fc21a411b01acb072",
+    "size": "640x800"
+   },
+   "b": {
+    "verdict": "pass",
+    "sha256": "cdec3c0fe6193a2a8c93adf469f9f61751a5df5a8ecf959073ff3c95fd83870d",
+    "size": "640x800"
+   },
+   "c": {
+    "verdict": "pass",
+    "sha256": "42763ba6f0dc85848b9d3f63a7c65d60e4ba62aef829778a25d7f59b6fcb61d8",
+    "size": "640x800"
+   },
+   "d": {
+    "verdict": "pass",
+    "sha256": "4e974d553695c118337201a54c01d69adca54a9da4e4ed8757227650a51c9530",
+    "size": "640x800"
+   },
+   "e": {
+    "verdict": "pass",
+    "sha256": "849f7015ccb7f85b1513c7f5c6711712fd01fb073c0b570db4eb7d1e44e6018c",
+    "size": "640x800"
+   },
+   "f": {
+    "verdict": "pass",
+    "sha256": "8a72c3835942599bc22e698179e74f510de4412ffdf0cfa4138aed8592a596f4",
+    "size": "640x800"
+   },
+   "g": {
+    "verdict": "pass",
+    "sha256": "df58c64a5532c981d47072a716a888a5ef6077d56dbe8b45e0e34affebb614b3",
+    "size": "640x800"
+   }
+  }
+ },
+ "studio0043": {
+  "source": "#548 8881b2b4",
+  "notes": "a reads about 18-20.",
+  "fix": "Optional.",
+  "stages": {
+   "a": {
+    "verdict": "advisory",
+    "sha256": "2c12e962cc0450c29868e1baf9fa926b60536de0493b500f5354fd378ca101f9",
+    "size": "640x800"
+   },
+   "b": {
+    "verdict": "pass",
+    "sha256": "cd3b4638bdedf90624e61e6d95c840124672ad6c35c88e8766c35332cd11befe",
+    "size": "640x800"
+   },
+   "c": {
+    "verdict": "pass",
+    "sha256": "1b3578085b2328ffab16eb5750cd0bf03ec85846a54cb890fd6fbd7c963f1884",
+    "size": "640x800"
+   },
+   "d": {
+    "verdict": "pass",
+    "sha256": "2eb509c7186358bddb91e0e73801af2259047ab58ec2478afffaa1574122e2b3",
+    "size": "640x800"
+   },
+   "e": {
+    "verdict": "pass",
+    "sha256": "3cf45f916986ea1d49edc6c8c5fc1f99c7c6a913d840789d3ca97c3b1399ff5f",
+    "size": "640x800"
+   },
+   "f": {
+    "verdict": "pass",
+    "sha256": "8a43f0eaae7103b4028e4a86010545e681ee99f8c6d5caeec16bbea18bbc21c1",
+    "size": "640x800"
+   },
+   "g": {
+    "verdict": "pass",
+    "sha256": "3ff43bcf2afebd9ac9b6a1cde2f66f2e4291353f75190b76c6d0831a03b61692",
+    "size": "640x800"
+   }
+  }
+ },
+ "studio0044": {
+  "source": "#548 8881b2b4",
+  "notes": "a and b near-identical; b beard shows white speckle artifacts. d is a small figure with a different face and shorter curly hair.",
+  "fix": "Regenerate d at the head scale of c and e with the c face; remove speckles in b beard.",
+  "stages": {
+   "a": {
+    "verdict": "advisory",
+    "sha256": "075d03d0aa680937863977f2f95c86e4c7ba228d9070ca30c2b1c78a60a9208b",
+    "size": "640x800"
+   },
+   "b": {
+    "verdict": "advisory",
+    "sha256": "d45716831da7a1d4e3d02db8f6f36ebd8c141ab01858d1fc84b765a4273633a4",
+    "size": "640x800"
+   },
+   "c": {
+    "verdict": "pass",
+    "sha256": "b4c8b485b750697831d0dd13388d095e7c18fe23827fea3b05ff554440bef6be",
+    "size": "640x800"
+   },
+   "d": {
+    "verdict": "hold",
+    "sha256": "995ef1cd2cb30e451bbcebb47d703935526b111da14b0f679118bfebfe133d95",
+    "size": "640x800"
+   },
+   "e": {
+    "verdict": "pass",
+    "sha256": "9be00dfb8fbbac9927974941296362ad422ad51c0b70ca77ef37445b992acb41",
+    "size": "640x800"
+   },
+   "f": {
+    "verdict": "pass",
+    "sha256": "8899a3eb1ebc6086ac9f380cde0c8856f126a6a67812d4c55e265420cb4750f4",
+    "size": "640x800"
+   },
+   "g": {
+    "verdict": "pass",
+    "sha256": "1954282f4853b6614f9cb56c76ceaeb8ab68d52a2eeb184c703f9db646428096",
+    "size": "640x800"
+   }
+  }
+ },
+ "studio2041": {
+  "source": "#575 runtime",
+  "notes": "a/b step subtle; c reads about 33, close to b. Lighting and framing consistent. Byte-identical FAIL in the automated tool is expected: these files are already in the #575 runtime.",
+  "fix": {},
+  "stages": {
+   "a": {
+    "verdict": "advisory",
+    "sha256": "3a5709bd01150d29626a5e0cbe7421b0436f5c6f51c509bfe7077c1e06072047",
+    "size": "780x975"
+   },
+   "b": {
+    "verdict": "pass",
+    "sha256": "19f04e56a4cf33ccdeff48063a49dfe27ced2983db6faca9d57a2e1588e5c0b8",
+    "size": "780x975"
+   },
+   "c": {
+    "verdict": "advisory",
+    "sha256": "19fee2c1a75129cf94a634d70dfa8bf3949c940ae0709f184dc6e0ad558ef807",
+    "size": "780x975"
+   },
+   "d": {
+    "verdict": "pass",
+    "sha256": "97500442b12fd70428d8f0446dbc6782f1b60aaf14158c56c1f0431b38d93664",
+    "size": "780x975"
+   },
+   "e": {
+    "verdict": "pass",
+    "sha256": "bd8ee3d4f42b21e95b26cab2dce11a6654f21a38d311121d6d7247558a33aac6",
+    "size": "780x975"
+   },
+   "f": {
+    "verdict": "pass",
+    "sha256": "09409ac4918044fe9472735e048a2ad8ae99b655062974a7e41227c6b4490849",
+    "size": "780x975"
+   },
+   "g": {
+    "verdict": "pass",
+    "sha256": "98f3257c6df9982fa21cc488a6c95bb8d938bbd37d337ae9b3fe266e76361c0e",
+    "size": "1120x1400"
+   }
+  }
+ },
+ "studio2042": {
+  "source": "#575 runtime",
+  "notes": "b face wider than a and c. Lighting and framing consistent. Byte-identical FAIL in the automated tool is expected: these files are already in the #575 runtime.",
+  "fix": {},
+  "stages": {
+   "a": {
+    "verdict": "pass",
+    "sha256": "2b484e7ab2363b9f448804d12449fb517b22d67ee25f29ad1d7c3816a7719dc2",
+    "size": "780x975"
+   },
+   "b": {
+    "verdict": "advisory",
+    "sha256": "49b4087d12c5120519e51b5a87627fe26f0be1bcd449b2f3d02c3eec2df2b359",
+    "size": "780x975"
+   },
+   "c": {
+    "verdict": "pass",
+    "sha256": "71e4bc21548f97e2bbb122b300ad336492bae989fcf9ea329d81e151f8e72cd5",
+    "size": "780x975"
+   },
+   "d": {
+    "verdict": "pass",
+    "sha256": "3307ed0f1dff6825fa443363c76f7ebcdbe39dea45c5400960ec8301d870e18e",
+    "size": "780x975"
+   },
+   "e": {
+    "verdict": "pass",
+    "sha256": "e7f2796ec5a59a2c6a322cd87a39dc01a653b80c46724e437e3aca87b3856bd9",
+    "size": "780x975"
+   },
+   "f": {
+    "verdict": "pass",
+    "sha256": "872a9bc5dc3076321dbded210b8fe791ae775f25435f60d5007482390b911821",
+    "size": "780x975"
+   },
+   "g": {
+    "verdict": "pass",
+    "sha256": "570502e33856558fe31a47120d292e62a832783ca6c021f0d8816669610d74d2",
+    "size": "1120x1400"
+   }
+  }
+ },
+ "studio2043": {
+  "source": "#575 runtime",
+  "notes": "a reads about 27, close to b. Lighting and framing consistent. Byte-identical FAIL in the automated tool is expected: these files are already in the #575 runtime.",
+  "fix": {},
+  "stages": {
+   "a": {
+    "verdict": "advisory",
+    "sha256": "16a53aec510d949d79a465f420634c6e18c3b703cceaa1edccc035cec0cba57d",
+    "size": "780x975"
+   },
+   "b": {
+    "verdict": "pass",
+    "sha256": "26bea7d004e5c3f83c07f3efec47af11c5aa4a0a249fb97ae9e5c19cd390f1ea",
+    "size": "780x975"
+   },
+   "c": {
+    "verdict": "pass",
+    "sha256": "1af753616f40218e6568faaba6cea59a76de0197200f29772ce5d70f127c47b0",
+    "size": "780x975"
+   },
+   "d": {
+    "verdict": "pass",
+    "sha256": "346849c5028d60b3120ae7c8cd2625ba584532afc3e69b04841382be077478f6",
+    "size": "780x975"
+   },
+   "e": {
+    "verdict": "pass",
+    "sha256": "5a3745d69dc389938e4d1e96445ec1621e5be5e04f11f4fff0a2220163c00047",
+    "size": "780x975"
+   },
+   "f": {
+    "verdict": "pass",
+    "sha256": "2387796fabc2b2da6b6c5864bc67e94b317d5f44d20439b37ed90e53a0a7dafa",
+    "size": "780x975"
+   },
+   "g": {
+    "verdict": "pass",
+    "sha256": "a588feafa78757d75b41e5ef0be61be731dcf3555683583b5ca1d1fa6fee86f3",
+    "size": "1120x1400"
+   }
+  }
+ }
+}
