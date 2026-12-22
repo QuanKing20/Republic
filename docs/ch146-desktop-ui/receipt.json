@@ -1,0 +1,1669 @@
+{
+  "schema": "republic-ch146-desktop-ui/1",
+  "package": "desktop-preview",
+  "configs": [
+    [
+      1440,
+      900,
+      100,
+      100
+    ],
+    [
+      1440,
+      900,
+      100,
+      125
+    ],
+    [
+      1440,
+      900,
+      125,
+      125
+    ],
+    [
+      1280,
+      720,
+      100,
+      100
+    ],
+    [
+      1280,
+      720,
+      100,
+      125
+    ],
+    [
+      1280,
+      720,
+      125,
+      125
+    ]
+  ],
+  "tabs": [
+    "Office",
+    "Elections",
+    "Legislature",
+    "News",
+    "History"
+  ],
+  "flags": {
+    "railFixed": true,
+    "barFixed": true,
+    "seatingFixed": [
+      "1440x900",
+      "1280x720"
+    ]
+  },
+  "rows": [
+    {
+      "tab": "Office",
+      "width": 1440,
+      "height": 900,
+      "sc": 100,
+      "ts": 100,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 30,
+        "navScroll": [
+          794,
+          794
+        ],
+        "navHidden": [],
+        "nx": [
+          627,
+          627
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 30,
+        "navScroll": [
+          794,
+          794
+        ],
+        "navHidden": [],
+        "nx": [
+          627,
+          627
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "errors": []
+    },
+    {
+      "tab": "Elections",
+      "width": 1440,
+      "height": 900,
+      "sc": 100,
+      "ts": 100,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 30,
+        "navScroll": [
+          794,
+          794
+        ],
+        "navHidden": [],
+        "nx": [
+          627,
+          627
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 30,
+        "navScroll": [
+          794,
+          794
+        ],
+        "navHidden": [],
+        "nx": [
+          627,
+          627
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "errors": []
+    },
+    {
+      "tab": "Legislature",
+      "width": 1440,
+      "height": 900,
+      "sc": 100,
+      "ts": 100,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 30,
+        "navScroll": [
+          794,
+          794
+        ],
+        "navHidden": [],
+        "nx": [
+          627,
+          627
+        ],
+        "seating": 589,
+        "plan": 553
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 30,
+        "navScroll": [
+          794,
+          794
+        ],
+        "navHidden": [],
+        "nx": [
+          627,
+          627
+        ],
+        "seating": 589,
+        "plan": 553
+      },
+      "errors": []
+    },
+    {
+      "tab": "News",
+      "width": 1440,
+      "height": 900,
+      "sc": 100,
+      "ts": 100,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 30,
+        "navScroll": [
+          794,
+          794
+        ],
+        "navHidden": [],
+        "nx": [
+          627,
+          627
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 30,
+        "navScroll": [
+          794,
+          794
+        ],
+        "navHidden": [],
+        "nx": [
+          627,
+          627
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "errors": []
+    },
+    {
+      "tab": "History",
+      "width": 1440,
+      "height": 900,
+      "sc": 100,
+      "ts": 100,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 30,
+        "navScroll": [
+          794,
+          794
+        ],
+        "navHidden": [],
+        "nx": [
+          627,
+          627
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 30,
+        "navScroll": [
+          794,
+          794
+        ],
+        "navHidden": [],
+        "nx": [
+          627,
+          627
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "errors": []
+    },
+    {
+      "tab": "Office",
+      "width": 1440,
+      "height": 900,
+      "sc": 100,
+      "ts": 125,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 30,
+        "navScroll": [
+          794,
+          794
+        ],
+        "navHidden": [],
+        "nx": [
+          569,
+          569
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 30,
+        "navScroll": [
+          794,
+          794
+        ],
+        "navHidden": [],
+        "nx": [
+          569,
+          569
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "errors": []
+    },
+    {
+      "tab": "Elections",
+      "width": 1440,
+      "height": 900,
+      "sc": 100,
+      "ts": 125,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 30,
+        "navScroll": [
+          794,
+          794
+        ],
+        "navHidden": [],
+        "nx": [
+          569,
+          569
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 30,
+        "navScroll": [
+          794,
+          794
+        ],
+        "navHidden": [],
+        "nx": [
+          569,
+          569
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "errors": []
+    },
+    {
+      "tab": "Legislature",
+      "width": 1440,
+      "height": 900,
+      "sc": 100,
+      "ts": 125,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 30,
+        "navScroll": [
+          794,
+          794
+        ],
+        "navHidden": [],
+        "nx": [
+          569,
+          569
+        ],
+        "seating": 589,
+        "plan": 553
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 30,
+        "navScroll": [
+          794,
+          794
+        ],
+        "navHidden": [],
+        "nx": [
+          569,
+          569
+        ],
+        "seating": 589,
+        "plan": 553
+      },
+      "errors": []
+    },
+    {
+      "tab": "News",
+      "width": 1440,
+      "height": 900,
+      "sc": 100,
+      "ts": 125,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 30,
+        "navScroll": [
+          794,
+          794
+        ],
+        "navHidden": [],
+        "nx": [
+          569,
+          569
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 30,
+        "navScroll": [
+          794,
+          794
+        ],
+        "navHidden": [],
+        "nx": [
+          569,
+          569
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "errors": []
+    },
+    {
+      "tab": "History",
+      "width": 1440,
+      "height": 900,
+      "sc": 100,
+      "ts": 125,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 30,
+        "navScroll": [
+          794,
+          794
+        ],
+        "navHidden": [],
+        "nx": [
+          569,
+          569
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 30,
+        "navScroll": [
+          794,
+          794
+        ],
+        "navHidden": [],
+        "nx": [
+          569,
+          569
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "errors": []
+    },
+    {
+      "tab": "Office",
+      "width": 1440,
+      "height": 900,
+      "sc": 125,
+      "ts": 125,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 37.5,
+        "navScroll": [
+          614,
+          614
+        ],
+        "navHidden": [],
+        "nx": [
+          283,
+          283
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 37.5,
+        "navScroll": [
+          614,
+          614
+        ],
+        "navHidden": [],
+        "nx": [
+          283,
+          283
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "errors": []
+    },
+    {
+      "tab": "Elections",
+      "width": 1440,
+      "height": 900,
+      "sc": 125,
+      "ts": 125,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 37.5,
+        "navScroll": [
+          614,
+          614
+        ],
+        "navHidden": [],
+        "nx": [
+          283,
+          283
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 37.5,
+        "navScroll": [
+          614,
+          614
+        ],
+        "navHidden": [],
+        "nx": [
+          283,
+          283
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "errors": []
+    },
+    {
+      "tab": "Legislature",
+      "width": 1440,
+      "height": 900,
+      "sc": 125,
+      "ts": 125,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 37.5,
+        "navScroll": [
+          614,
+          614
+        ],
+        "navHidden": [],
+        "nx": [
+          283,
+          283
+        ],
+        "seating": 387.5,
+        "plan": 343.5
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 37.5,
+        "navScroll": [
+          614,
+          614
+        ],
+        "navHidden": [],
+        "nx": [
+          283,
+          283
+        ],
+        "seating": 596.4,
+        "plan": 552.4
+      },
+      "errors": []
+    },
+    {
+      "tab": "News",
+      "width": 1440,
+      "height": 900,
+      "sc": 125,
+      "ts": 125,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 37.5,
+        "navScroll": [
+          614,
+          614
+        ],
+        "navHidden": [],
+        "nx": [
+          283,
+          283
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 37.5,
+        "navScroll": [
+          614,
+          614
+        ],
+        "navHidden": [],
+        "nx": [
+          283,
+          283
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "errors": []
+    },
+    {
+      "tab": "History",
+      "width": 1440,
+      "height": 900,
+      "sc": 125,
+      "ts": 125,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 37.5,
+        "navScroll": [
+          614,
+          614
+        ],
+        "navHidden": [],
+        "nx": [
+          283,
+          283
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 37.5,
+        "navScroll": [
+          614,
+          614
+        ],
+        "navHidden": [],
+        "nx": [
+          283,
+          283
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "errors": []
+    },
+    {
+      "tab": "Office",
+      "width": 1280,
+      "height": 720,
+      "sc": 100,
+      "ts": 100,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 30,
+        "navScroll": [
+          614,
+          614
+        ],
+        "navHidden": [],
+        "nx": [
+          483,
+          483
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 30,
+        "navScroll": [
+          614,
+          614
+        ],
+        "navHidden": [],
+        "nx": [
+          519,
+          519
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "errors": []
+    },
+    {
+      "tab": "Elections",
+      "width": 1280,
+      "height": 720,
+      "sc": 100,
+      "ts": 100,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 30,
+        "navScroll": [
+          614,
+          614
+        ],
+        "navHidden": [],
+        "nx": [
+          483,
+          483
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 30,
+        "navScroll": [
+          614,
+          614
+        ],
+        "navHidden": [],
+        "nx": [
+          519,
+          519
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "errors": []
+    },
+    {
+      "tab": "Legislature",
+      "width": 1280,
+      "height": 720,
+      "sc": 100,
+      "ts": 100,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 30,
+        "navScroll": [
+          614,
+          614
+        ],
+        "navHidden": [],
+        "nx": [
+          483,
+          483
+        ],
+        "seating": 454,
+        "plan": 418
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 30,
+        "navScroll": [
+          614,
+          614
+        ],
+        "navHidden": [],
+        "nx": [
+          519,
+          519
+        ],
+        "seating": 454,
+        "plan": 418
+      },
+      "errors": []
+    },
+    {
+      "tab": "News",
+      "width": 1280,
+      "height": 720,
+      "sc": 100,
+      "ts": 100,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 30,
+        "navScroll": [
+          614,
+          614
+        ],
+        "navHidden": [],
+        "nx": [
+          483,
+          483
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 30,
+        "navScroll": [
+          614,
+          614
+        ],
+        "navHidden": [],
+        "nx": [
+          519,
+          519
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "errors": []
+    },
+    {
+      "tab": "History",
+      "width": 1280,
+      "height": 720,
+      "sc": 100,
+      "ts": 100,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 30,
+        "navScroll": [
+          614,
+          614
+        ],
+        "navHidden": [],
+        "nx": [
+          483,
+          483
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 30,
+        "navScroll": [
+          614,
+          614
+        ],
+        "navHidden": [],
+        "nx": [
+          519,
+          519
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "errors": []
+    },
+    {
+      "tab": "Office",
+      "width": 1280,
+      "height": 720,
+      "sc": 100,
+      "ts": 125,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 30,
+        "navScroll": [
+          614,
+          614
+        ],
+        "navHidden": [],
+        "nx": [
+          425,
+          425
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 30,
+        "navScroll": [
+          614,
+          614
+        ],
+        "navHidden": [],
+        "nx": [
+          461,
+          461
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "errors": []
+    },
+    {
+      "tab": "Elections",
+      "width": 1280,
+      "height": 720,
+      "sc": 100,
+      "ts": 125,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 30,
+        "navScroll": [
+          614,
+          614
+        ],
+        "navHidden": [],
+        "nx": [
+          425,
+          425
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 30,
+        "navScroll": [
+          614,
+          614
+        ],
+        "navHidden": [],
+        "nx": [
+          461,
+          461
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "errors": []
+    },
+    {
+      "tab": "Legislature",
+      "width": 1280,
+      "height": 720,
+      "sc": 100,
+      "ts": 125,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 30,
+        "navScroll": [
+          614,
+          614
+        ],
+        "navHidden": [],
+        "nx": [
+          425,
+          425
+        ],
+        "seating": 454,
+        "plan": 418
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 30,
+        "navScroll": [
+          614,
+          614
+        ],
+        "navHidden": [],
+        "nx": [
+          461,
+          461
+        ],
+        "seating": 454,
+        "plan": 418
+      },
+      "errors": []
+    },
+    {
+      "tab": "News",
+      "width": 1280,
+      "height": 720,
+      "sc": 100,
+      "ts": 125,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 30,
+        "navScroll": [
+          614,
+          614
+        ],
+        "navHidden": [],
+        "nx": [
+          425,
+          425
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 30,
+        "navScroll": [
+          614,
+          614
+        ],
+        "navHidden": [],
+        "nx": [
+          461,
+          461
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "errors": []
+    },
+    {
+      "tab": "History",
+      "width": 1280,
+      "height": 720,
+      "sc": 100,
+      "ts": 125,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 30,
+        "navScroll": [
+          614,
+          614
+        ],
+        "navHidden": [],
+        "nx": [
+          425,
+          425
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 30,
+        "navScroll": [
+          614,
+          614
+        ],
+        "navHidden": [],
+        "nx": [
+          461,
+          461
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "errors": []
+    },
+    {
+      "tab": "Office",
+      "width": 1280,
+      "height": 720,
+      "sc": 125,
+      "ts": 125,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 37.5,
+        "navScroll": [
+          470,
+          572
+        ],
+        "navHidden": [
+          "Energy",
+          "Press",
+          "History"
+        ],
+        "nx": [
+          171,
+          187
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 30,
+        "navScroll": [
+          482,
+          482
+        ],
+        "navHidden": [],
+        "nx": [
+          207,
+          207
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "errors": []
+    },
+    {
+      "tab": "Elections",
+      "width": 1280,
+      "height": 720,
+      "sc": 125,
+      "ts": 125,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 37.5,
+        "navScroll": [
+          470,
+          572
+        ],
+        "navHidden": [
+          "Energy",
+          "Press",
+          "History"
+        ],
+        "nx": [
+          171,
+          187
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 30,
+        "navScroll": [
+          482,
+          482
+        ],
+        "navHidden": [],
+        "nx": [
+          207,
+          207
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "errors": []
+    },
+    {
+      "tab": "Legislature",
+      "width": 1280,
+      "height": 720,
+      "sc": 125,
+      "ts": 125,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 37.5,
+        "navScroll": [
+          470,
+          572
+        ],
+        "navHidden": [
+          "Energy",
+          "Press",
+          "History"
+        ],
+        "nx": [
+          171,
+          187
+        ],
+        "seating": 247.5,
+        "plan": 203.5
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 30,
+        "navScroll": [
+          482,
+          482
+        ],
+        "navHidden": [],
+        "nx": [
+          207,
+          207
+        ],
+        "seating": 521.5,
+        "plan": 477.5
+      },
+      "errors": []
+    },
+    {
+      "tab": "News",
+      "width": 1280,
+      "height": 720,
+      "sc": 125,
+      "ts": 125,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 37.5,
+        "navScroll": [
+          470,
+          572
+        ],
+        "navHidden": [
+          "Energy",
+          "Press",
+          "History"
+        ],
+        "nx": [
+          171,
+          187
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 30,
+        "navScroll": [
+          482,
+          482
+        ],
+        "navHidden": [],
+        "nx": [
+          207,
+          207
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "errors": []
+    },
+    {
+      "tab": "History",
+      "width": 1280,
+      "height": 720,
+      "sc": 125,
+      "ts": 125,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 37.5,
+        "navScroll": [
+          470,
+          572
+        ],
+        "navHidden": [
+          "Energy",
+          "Press",
+          "History"
+        ],
+        "nx": [
+          171,
+          187
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "minRowH": 30,
+        "navScroll": [
+          482,
+          482
+        ],
+        "navHidden": [],
+        "nx": [
+          207,
+          207
+        ],
+        "seating": null,
+        "plan": null
+      },
+      "errors": []
+    }
+  ],
+  "keyboard": [
+    {
+      "config": "1280x720 sc125 ts125",
+      "rail": [
+        {
+          "inRail": true,
+          "label": "Office",
+          "matched": true,
+          "outlineStyle": "solid",
+          "outlineWidth": 2.4,
+          "inNav": true,
+          "inView": true,
+          "rect": [
+            84,
+            114
+          ],
+          "navScrollTop": 0,
+          "navScrollW": [
+            482,
+            482
+          ]
+        },
+        {
+          "inRail": true,
+          "label": "Stories",
+          "matched": true,
+          "outlineStyle": "solid",
+          "outlineWidth": 2.4,
+          "inNav": true,
+          "inView": true,
+          "rect": [
+            114,
+            144
+          ],
+          "navScrollTop": 0,
+          "navScrollW": [
+            482,
+            482
+          ]
+        },
+        {
+          "inRail": true,
+          "label": "People",
+          "matched": true,
+          "outlineStyle": "solid",
+          "outlineWidth": 2.4,
+          "inNav": true,
+          "inView": true,
+          "rect": [
+            144,
+            174
+          ],
+          "navScrollTop": 0,
+          "navScrollW": [
+            482,
+            482
+          ]
+        },
+        {
+          "inRail": true,
+          "label": "Elections",
+          "matched": true,
+          "outlineStyle": "solid",
+          "outlineWidth": 2.4,
+          "inNav": true,
+          "inView": true,
+          "rect": [
+            174,
+            204
+          ],
+          "navScrollTop": 0,
+          "navScrollW": [
+            482,
+            482
+          ]
+        },
+        {
+          "inRail": true,
+          "label": "Chamber",
+          "matched": true,
+          "outlineStyle": "solid",
+          "outlineWidth": 2.4,
+          "inNav": true,
+          "inView": true,
+          "rect": [
+            227,
+            257
+          ],
+          "navScrollTop": 0,
+          "navScrollW": [
+            482,
+            482
+          ]
+        },
+        {
+          "inRail": true,
+          "label": "Drafting",
+          "matched": true,
+          "outlineStyle": "solid",
+          "outlineWidth": 2.4,
+          "inNav": true,
+          "inView": true,
+          "rect": [
+            257,
+            287
+          ],
+          "navScrollTop": 0,
+          "navScrollW": [
+            482,
+            482
+          ]
+        },
+        {
+          "inRail": true,
+          "label": "Laws",
+          "matched": true,
+          "outlineStyle": "solid",
+          "outlineWidth": 2.4,
+          "inNav": true,
+          "inView": true,
+          "rect": [
+            287,
+            317
+          ],
+          "navScrollTop": 0,
+          "navScrollW": [
+            482,
+            482
+          ]
+        },
+        {
+          "inRail": true,
+          "label": "Executive",
+          "matched": true,
+          "outlineStyle": "solid",
+          "outlineWidth": 2.4,
+          "inNav": true,
+          "inView": true,
+          "rect": [
+            340,
+            370
+          ],
+          "navScrollTop": 0,
+          "navScrollW": [
+            482,
+            482
+          ]
+        },
+        {
+          "inRail": true,
+          "label": "Courts",
+          "matched": true,
+          "outlineStyle": "solid",
+          "outlineWidth": 2.4,
+          "inNav": true,
+          "inView": true,
+          "rect": [
+            370,
+            400
+          ],
+          "navScrollTop": 0,
+          "navScrollW": [
+            482,
+            482
+          ]
+        },
+        {
+          "inRail": true,
+          "label": "Justice",
+          "matched": true,
+          "outlineStyle": "solid",
+          "outlineWidth": 2.4,
+          "inNav": true,
+          "inView": true,
+          "rect": [
+            400,
+            430
+          ],
+          "navScrollTop": 0,
+          "navScrollW": [
+            482,
+            482
+          ]
+        },
+        {
+          "inRail": true,
+          "label": "Nation",
+          "matched": true,
+          "outlineStyle": "solid",
+          "outlineWidth": 2.4,
+          "inNav": true,
+          "inView": true,
+          "rect": [
+            452,
+            482
+          ],
+          "navScrollTop": 0,
+          "navScrollW": [
+            482,
+            482
+          ]
+        },
+        {
+          "inRail": true,
+          "label": "Economy",
+          "matched": true,
+          "outlineStyle": "solid",
+          "outlineWidth": 2.4,
+          "inNav": true,
+          "inView": true,
+          "rect": [
+            482,
+            512
+          ],
+          "navScrollTop": 0,
+          "navScrollW": [
+            482,
+            482
+          ]
+        },
+        {
+          "inRail": true,
+          "label": "Energy",
+          "matched": true,
+          "outlineStyle": "solid",
+          "outlineWidth": 2.4,
+          "inNav": true,
+          "inView": true,
+          "rect": [
+            512,
+            542
+          ],
+          "navScrollTop": 0,
+          "navScrollW": [
+            482,
+            482
+          ]
+        },
+        {
+          "inRail": true,
+          "label": "Press",
+          "matched": true,
+          "outlineStyle": "solid",
+          "outlineWidth": 2.4,
+          "inNav": true,
+          "inView": true,
+          "rect": [
+            565,
+            595
+          ],
+          "navScrollTop": 0,
+          "navScrollW": [
+            482,
+            482
+          ]
+        },
+        {
+          "inRail": true,
+          "label": "History",
+          "matched": true,
+          "outlineStyle": "solid",
+          "outlineWidth": 2.4,
+          "inNav": true,
+          "inView": true,
+          "rect": [
+            595,
+            625
+          ],
+          "navScrollTop": 0,
+          "navScrollW": [
+            482,
+            482
+          ]
+        }
+      ],
+      "main": {
+        "Office": [
+          {
+            "tab": "Office",
+            "tag": "BUTTON",
+            "label": "A · Triage",
+            "matched": true,
+            "outlineStyle": "solid",
+            "outlineWidth": 2.4,
+            "shadow": true,
+            "inView": true
+          },
+          {
+            "tab": "Office",
+            "tag": "BUTTON",
+            "label": "B · Day sheet",
+            "matched": true,
+            "outlineStyle": "solid",
+            "outlineWidth": 2.4,
+            "shadow": true,
+            "inView": true
+          }
+        ],
+        "Elections": [
+          {
+            "tab": "Elections",
+            "tag": "BUTTON",
+            "label": "A · Race board",
+            "matched": true,
+            "outlineStyle": "solid",
+            "outlineWidth": 2.4,
+            "shadow": true,
+            "inView": true
+          },
+          {
+            "tab": "Elections",
+            "tag": "BUTTON",
+            "label": "B · Standings sheet",
+            "matched": true,
+            "outlineStyle": "solid",
+            "outlineWidth": 2.4,
+            "shadow": true,
+            "inView": true
+          }
+        ],
+        "Legislature": [
+          {
+            "tab": "Legislature",
+            "tag": "BUTTON",
+            "label": "State House · your chamber",
+            "matched": true,
+            "outlineStyle": "solid",
+            "outlineWidth": 2.4,
+            "shadow": false,
+            "inView": true
+          },
+          {
+            "tab": "Legislature",
+            "tag": "BUTTON",
+            "label": "State Senate",
+            "matched": true,
+            "outlineStyle": "solid",
+            "outlineWidth": 2.4,
+            "shadow": false,
+            "inView": true
+          }
+        ],
+        "News": [
+          {
+            "tab": "News",
+            "tag": "BUTTON",
+            "label": "The Capitol Ledger",
+            "matched": true,
+            "outlineStyle": "solid",
+            "outlineWidth": 2.4,
+            "shadow": false,
+            "inView": true
+          },
+          {
+            "tab": "News",
+            "tag": "BUTTON",
+            "label": "Commonwealth Herald",
+            "matched": true,
+            "outlineStyle": "solid",
+            "outlineWidth": 2.4,
+            "shadow": false,
+            "inView": true
+          }
+        ],
+        "History": [
+          {
+            "tab": "History",
+            "tag": "BUTTON",
+            "label": "Your career",
+            "matched": true,
+            "outlineStyle": "solid",
+            "outlineWidth": 2.4,
+            "shadow": true,
+            "inView": true
+          },
+          {
+            "tab": "History",
+            "tag": "BUTTON",
+            "label": "The world",
+            "matched": true,
+            "outlineStyle": "solid",
+            "outlineWidth": 2.4,
+            "shadow": true,
+            "inView": true
+          }
+        ]
+      },
+      "reachedHistoryByKeyboard": true
+    }
+  ]
+}
