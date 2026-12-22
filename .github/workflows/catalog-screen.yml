@@ -28,9 +28,7 @@ jobs:
         run: |
           git worktree add --detach ../republic-parent 9dff2f78dbb4e83be2b89d42312294f400bee0b2
           node candidate-qa/verify-catalog-screen.cjs desktop-preview ../republic-parent/desktop-preview
-          node tools/combined/ch132-age-corrections/verify.cjs desktop-preview
-          node tools/combined/ch133-age-corrections/verify.cjs desktop-preview
-          node tools/combined/ch134-age-correction/verify.cjs desktop-preview
+          node tools/catalog-screen/promotions.cjs desktop-preview ../republic-parent/desktop-preview
       - name: Preserve exact parent save portrait assignments
         shell: bash
         run: |
@@ -118,7 +116,7 @@ jobs:
         env:
           STUDIO_SHOTS: studio-shots
         run: node candidate-qa/ch133-pollwatch-browser.cjs desktop-preview
-      - name: Decode all six held-age correction proposals
+      - name: Decode all six promoted source paintings
         if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
         run: node candidate-qa/ch135-stage-decode.cjs
       - name: Actual challenger district scope across five presentations
