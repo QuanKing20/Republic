@@ -25,3 +25,9 @@ html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-sear
     min-width:0;
   }
 }
+/* Real browser QA flagged the short Clear action at a desktop width.
+   Match the other controls' clickable area without changing its label. */
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .c105-search button[data-c105-clear] {
+  min-width: 70px;
+  min-height: 38px;
+}

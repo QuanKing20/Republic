@@ -19,7 +19,7 @@ try{for(const [width,height,scale,ts] of [[1280,800,100,100],[1440,900,125,120],
   assert.equal(after.save,before.save);assert.equal(after.rng,before.rng);assert.equal(after.text,before.text);assert(after.root<=3);
   if(t==="Elections"){assert(after.header,"filing rail must exist");if(after.font<before.font)assert(after.header.h<before.header.h,"compact header must expose more office choices");}
   else{assert(after.form,"press search must exist");assert.equal(after.controls.length,6);assert.deepEqual(after.controls.map(x=>x.name),before.controls.map(x=>x.name));
-   for(const c of after.controls)assert(c.w>=70&&c.h>=34,"usable control geometry "+c.name);
+   for(const c of after.controls)assert(c.w>=70&&c.h>=34,"usable control geometry "+JSON.stringify(c)+" at "+width+"/"+scale);
    if(after.formCols!==before.formCols)assert(after.form.h<before.form.h,"compact search should reveal lead earlier");}
   delete before.text;delete before.save;delete after.text;delete after.save;rows.push({t,width,height,scale,ts,before,after});
  }
