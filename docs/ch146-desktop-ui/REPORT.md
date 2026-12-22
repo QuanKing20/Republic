@@ -72,7 +72,7 @@ All 30 config/tab rows (6 configs x 5 screens) passed:
 | `desktop-preview/tools/runtime-profile/inventory.json` | adds CSS entry, updates `index.html` hash (2083 → 2084 files) | `79043d53cd931932d729c15619c08c0b682aa6923db31c5aa32228e0ac15d312` |
 | `desktop-preview/tools/runtime-profile/launch.cjs` | `INVENTORY_SHA` updated to the new inventory | `03f802b93712033f2766e026de68507ca9b697be79fcb86bcd1cd4203da98df8` |
 | `candidate-qa/ch146-desktop-ui.cjs` | new Playwright layout/keyboard test and receipt writer | `75d910a10a0e83f398f87a869766d3ae589741fd962072ecdf9c00f9c8058195` |
-| `candidate-qa/verify-ch146.cjs` | new static scope/pin verifier | `8abc015ea626337e9d7d41e644278d88db907ced6ec270db4ce2b5d0347b9cc6` |
+| `candidate-qa/verify-ch146.cjs` | new static scope/pin verifier | `5dab5863ba54d00135f1a1740d08de66eb6a635c80a51c36585489e6476137be` |
 | `docs/ch146-desktop-ui/**` | report, receipt, 14 before/after screenshots, checksums | see `SHA256SUMS.txt` |
 
 No runtime JavaScript, gameplay, art, portraits, catalog, saves, stylesheets from earlier milestones, or prior evidence files were changed.
