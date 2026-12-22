@@ -1,0 +1,1471 @@
+{
+ "schema": "republic-art-review-ch145/1",
+ "reviewer": "Freebuff 1 (independent art reviewer; did not create these images)",
+ "date": "2026-12-22",
+ "branch": "freebuff/ch145-art-review-1222",
+ "pin": "aa9614abc6947886206272fddb882d678404b88d",
+ "sourcePins": {
+  "civic4301": {
+   "pr": 595,
+   "head": "ef3c8e5af9ee8b0858eb44ac1a95a7f187be02ce",
+   "alsoPr": 598,
+   "alsoHead": "4e29eab62018fb68c543197c797c3374ce3ab2ca",
+   "manifest": "docs/research/portrait-ch143/manifest.json",
+   "assetPath": "desktop-preview/assets/portraits/",
+   "note": "Same blobs in #595 and #598; also present at pin aa9614a with matching hashes."
+  },
+  "repairs597": {
+   "pr": 597,
+   "head": "cf5c9886e215128c1c2931dff26b6146095bd350",
+   "manifest": "tools/combined/portrait-repair-ch143/manifest.json",
+   "proposalPath": "tools/combined/portrait-repair-ch143/proposals/",
+   "baselineFamilyPath": "tools/combined/portrait-factory/art/studio/"
+  },
+  "civic4302": {
+   "pr": 599,
+   "head": "fe0f575b6181c99c6b5defe85c4df64a171d3602",
+   "manifest": "tools/combined/portrait-ch143-next/manifest.json",
+   "proposalPath": "tools/combined/portrait-ch143-next/proposals/"
+  },
+  "civic4303": {
+   "pr": 601,
+   "head": "81362ed328a1c700e79834d335c37d185f023e1c",
+   "manifest": "tools/combined/portrait-ch144-red/manifest.json",
+   "proposalPath": "tools/combined/portrait-ch144-red/proposals/"
+  }
+ },
+ "summary": {
+  "targetPaintings": 26,
+  "targetVerdicts": {
+   "PASS": 22,
+   "ADVISORY": 4,
+   "HOLD": 0
+  },
+  "unchangedNeighbors": 16,
+  "neighborVerdicts": {
+   "PASS": 10,
+   "ADVISORY": 6,
+   "HOLD": 0
+  },
+  "priorBaselinesCompared": 5,
+  "totalReviewedFrameFiles": 47,
+  "familyVerdicts": {
+   "civic4301": "PASS",
+   "civic4302": "ADVISORY",
+   "civic4303": "ADVISORY",
+   "studio0038": "ADVISORY",
+   "studio0039": "ADVISORY",
+   "studio0044": "ADVISORY"
+  },
+  "notes": "26 target paintings plus 16 unchanged family neighbors and 5 superseded baseline comparison frames (47 distinct files). No HOLD. Owner decides promotion; this is independent review, not self-approval."
+ },
+ "families": {
+  "civic4301": {
+   "sourcePr": "#595 / #598",
+   "verdict": "PASS",
+   "targets": [
+    "civic4301a",
+    "civic4301b",
+    "civic4301c",
+    "civic4301d",
+    "civic4301e",
+    "civic4301f",
+    "civic4301g"
+   ],
+   "neighbors": [],
+   "priorBaselines": [],
+   "findings": "Seven ages read in order with one consistent man. Hair grayness, lines and jaw carry the progression; lighting, warm olive-brown backdrop, crop and navy jacket are stable. No artifacts at native or thumbnail sizes. Same hashes at the exact pin.",
+   "remedy": null
+  },
+  "civic4302": {
+   "sourcePr": "#599",
+   "verdict": "ADVISORY",
+   "targets": [
+    "civic4302a",
+    "civic4302b",
+    "civic4302c",
+    "civic4302d",
+    "civic4302e",
+    "civic4302f",
+    "civic4302g"
+   ],
+   "neighbors": [],
+   "priorBaselines": [],
+   "findings": "Consistent woman, hoop earrings, skin tone, lighting and crop across all seven. Age order is generally correct, but b->c is a plateau at thumbnail sizes and the hairstyle alternates down/up/down/up. c is advisory; no holds.",
+   "remedy": "Regenerate c at 40-42 with clearer eye/forehead lines and hair up like b/d, or accept the advisory."
+  },
+  "civic4303": {
+   "sourcePr": "#601",
+   "verdict": "ADVISORY",
+   "targets": [
+    "civic4303a",
+    "civic4303b",
+    "civic4303c",
+    "civic4303d",
+    "civic4303e",
+    "civic4303f",
+    "civic4303g"
+   ],
+   "neighbors": [],
+   "priorBaselines": [],
+   "findings": "One consistent red-haired freckled man with clean-shaven jaw and navy jacket; lighting, backdrop and crop are stable. a,b,d,e,f pass; c has a weak/ambiguous 32->42 step and style reset; g has a subtle 72->84 step. Hair alternates long/short/long/short/long, which weakens early age reading. No holds.",
+   "remedy": "Strengthen c at 40-42 and g at 80-84 (more lines and gray/white hair); keep c's hair short or at least not returned to the a look; or accept as advisory."
+  },
+  "studio0038": {
+   "sourcePr": "#597 proposal on #594 baseline",
+   "verdict": "ADVISORY",
+   "targets": [
+    "studio0038a",
+    "studio0038b"
+   ],
+   "neighbors": [
+    "studio0038c",
+    "studio0038d",
+    "studio0038e",
+    "studio0038f",
+    "studio0038g"
+   ],
+   "priorBaselines": [
+    "studio0038a.prior",
+    "studio0038b.prior"
+   ],
+   "findings": "Proposed family a(22) proposal, b(28) proposal, c(38), d(48), e(60), f(70), g(85). Proposals a/b are good: same man, round black glasses, warm painterly backdrop, clear 22->28 step, suit/tie consistent through c/d; d-g remain pass. However unchanged c still has the glossy photographic finish and bright abstract backdrop that the proposals replace, so b->c breaks style/backdrop continuity.",
+   "remedy": "Regenerate c in the matte warm-brown backdrop and painterly finish of proposals a/b and d-g (outside this repair), or accept advisory; proposals a/b need no change."
+  },
+  "studio0039": {
+   "sourcePr": "#597 proposal on #594 baseline",
+   "verdict": "ADVISORY",
+   "targets": [
+    "studio0039d"
+   ],
+   "neighbors": [
+    "studio0039a",
+    "studio0039b",
+    "studio0039c",
+    "studio0039e",
+    "studio0039f",
+    "studio0039g"
+   ],
+   "priorBaselines": [
+    "studio0039d.prior"
+   ],
+   "findings": "Proposed family a(22), b(28), c(38), d(48) proposal, e(60), f(70), g(85). d now fits e's scale, backdrop and painterly style and is no longer an outlier; d itself passes. Unchanged a,b,c still read about 18-25 (c target 38; inherited #577 advisory; b/c also glossy vs a/d/e), and g's abrupt photorealistic shift from f is advisory, so c->d and f->g need attention.",
+   "remedy": "Regenerate c at 38 and g with f's painted continuity (outside this repair), or accept advisory; d needs no change."
+  },
+  "studio0044": {
+   "sourcePr": "#597 proposal on #594 baseline",
+   "verdict": "ADVISORY",
+   "targets": [
+    "studio0044b",
+    "studio0044d"
+   ],
+   "neighbors": [
+    "studio0044a",
+    "studio0044c",
+    "studio0044e",
+    "studio0044f",
+    "studio0044g"
+   ],
+   "priorBaselines": [
+    "studio0044b.prior",
+    "studio0044d.prior"
+   ],
+   "findings": "Proposed family a(22), b(28) proposal, c(38), d(48) proposal, e(60), f(70), g(85). d fixes the hold and gives a believable c->d->e->f->g progression. b's beard flecks are gone, but b remains advisory for a tight crop, glossy finish and weak a->b age step; unchanged a is advisory when paired with b. c-g pass; no holds.",
+   "remedy": "Regenerate b with the c face and painterly finish at a/c head scale, or accept the advisory; d needs no change."
+  }
+ },
+ "frames": {
+  "civic4301a": {
+   "family": "civic4301",
+   "role": "target",
+   "stage": "a",
+   "targetAge": 20,
+   "verdict": "PASS",
+   "sha256": "476dc31c8897a5d8bf844772749c89c5a21ef06e970c2ba05732cda47311071b",
+   "bytes": 65092,
+   "width": 780,
+   "height": 975,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr598",
+   "sourcePath": "desktop-preview/assets/portraits/civic4301a.webp",
+   "reason": "Youthful smooth face, rounded cheeks and full dark hair; same nose, brows, mouth and navy jacket as later stages. Reads about 20.",
+   "sourceHash": "3f4b42293771af3b78cfaf2b7caf80ce765ad066cd69a81a83aef729af31c4e5",
+   "sourceSize": [
+    1586,
+    992
+   ],
+   "crop": [
+    6,
+    8,
+    780,
+    975
+   ],
+   "upscaled": false
+  },
+  "civic4301b": {
+   "family": "civic4301",
+   "role": "target",
+   "stage": "b",
+   "targetAge": 32,
+   "verdict": "PASS",
+   "sha256": "07939dcf02ef5e89cbd6eb9fcc5bfc9b233e6173eb04b0d550a1188c66893e11",
+   "bytes": 66602,
+   "width": 780,
+   "height": 975,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr598",
+   "sourcePath": "desktop-preview/assets/portraits/civic4301b.webp",
+   "reason": "Leaner jaw with first fine lines and light stubble; clear step from a; same identity, clothing and backdrop. Reads about 30-32.",
+   "sourceHash": "3f4b42293771af3b78cfaf2b7caf80ce765ad066cd69a81a83aef729af31c4e5",
+   "sourceSize": [
+    1586,
+    992
+   ],
+   "crop": [
+    798,
+    8,
+    780,
+    975
+   ],
+   "upscaled": false
+  },
+  "civic4301c": {
+   "family": "civic4301",
+   "role": "target",
+   "stage": "c",
+   "targetAge": 42,
+   "verdict": "PASS",
+   "sha256": "db5d7c845cc879f1917900ffe734dbaaa62f2954c74ae00ce2b5a07a9db4c1ee",
+   "bytes": 64404,
+   "width": 780,
+   "height": 975,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr598",
+   "sourcePath": "desktop-preview/assets/portraits/civic4301c.webp",
+   "reason": "Gray at the temples and crow's feet; reads about 40-42 and is distinguishable from b at 120x150. Identity and backdrop consistent.",
+   "sourceHash": "3ad6488e3ab2bb5ab4dede5960aa82cf5f9036b8ee5af5581653c873463ec236",
+   "sourceSize": [
+    1586,
+    992
+   ],
+   "crop": [
+    6,
+    8,
+    780,
+    975
+   ],
+   "upscaled": false
+  },
+  "civic4301d": {
+   "family": "civic4301",
+   "role": "target",
+   "stage": "d",
+   "targetAge": 52,
+   "verdict": "PASS",
+   "sha256": "f84725caf00a52856473ca9d1d21c26e1677ae2532058c06cfcf940d2bd97965",
+   "bytes": 73290,
+   "width": 780,
+   "height": 975,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr598",
+   "sourcePath": "desktop-preview/assets/portraits/civic4301d.webp",
+   "reason": "Stronger temple and sideburn gray with deeper lines; clear midlife step from c. Reads about 50-52.",
+   "sourceHash": "3ad6488e3ab2bb5ab4dede5960aa82cf5f9036b8ee5af5581653c873463ec236",
+   "sourceSize": [
+    1586,
+    992
+   ],
+   "crop": [
+    798,
+    8,
+    780,
+    975
+   ],
+   "upscaled": false
+  },
+  "civic4301e": {
+   "family": "civic4301",
+   "role": "target",
+   "stage": "e",
+   "targetAge": 62,
+   "verdict": "PASS",
+   "sha256": "b34c2c5a9c0ac4b582a8f0cba09645dbb22c95e611ce8f3a83e86334f6f71335",
+   "bytes": 85140,
+   "width": 780,
+   "height": 975,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr598",
+   "sourcePath": "desktop-preview/assets/portraits/civic4301e.webp",
+   "reason": "More gray and deeper lines with stable framing and palette. Reads about 60-62.",
+   "sourceHash": "d2ca051a902a0b74cc67b7161c65013d343f75bcd55e3dca304d971ffaadd643",
+   "sourceSize": [
+    1586,
+    992
+   ],
+   "crop": [
+    6,
+    8,
+    780,
+    975
+   ],
+   "upscaled": false
+  },
+  "civic4301f": {
+   "family": "civic4301",
+   "role": "target",
+   "stage": "f",
+   "targetAge": 72,
+   "verdict": "PASS",
+   "sha256": "b9f8b4bde059dc8fab60d4935d9057c29db3885362f0084e94eae9c96582a1f0",
+   "bytes": 96186,
+   "width": 780,
+   "height": 975,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr598",
+   "sourcePath": "desktop-preview/assets/portraits/civic4301f.webp",
+   "reason": "Mostly gray-white hair and heavier lines; reads about 70-72.",
+   "sourceHash": "d2ca051a902a0b74cc67b7161c65013d343f75bcd55e3dca304d971ffaadd643",
+   "sourceSize": [
+    1586,
+    992
+   ],
+   "crop": [
+    798,
+    8,
+    780,
+    975
+   ],
+   "upscaled": false
+  },
+  "civic4301g": {
+   "family": "civic4301",
+   "role": "target",
+   "stage": "g",
+   "targetAge": 84,
+   "verdict": "PASS",
+   "sha256": "30a199ffa7cb678262c6b1575ef606a1b6487b330d7e897120c5edfedd9a5710",
+   "bytes": 174026,
+   "width": 1120,
+   "height": 1400,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr598",
+   "sourcePath": "desktop-preview/assets/portraits/civic4301g.webp",
+   "reason": "White hair, jowls and wrinkles; reads about 80-84 and is clearly older than f. No artifacts.",
+   "sourceHash": "c0f32c8637460fc36f762b19b0fbc944430743e550095c8eb9ac932a4502166e",
+   "sourceSize": [
+    1122,
+    1402
+   ],
+   "crop": [
+    1,
+    1,
+    1120,
+    1400
+   ],
+   "upscaled": false
+  },
+  "civic4302a": {
+   "family": "civic4302",
+   "role": "target",
+   "stage": "a",
+   "targetAge": 20,
+   "verdict": "PASS",
+   "sha256": "d9085c7bbf5c441ad1a25f03435036c1dfb92dce0b842b7cac8a68aaf4975ffd",
+   "bytes": 85760,
+   "width": 780,
+   "height": 975,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr599",
+   "sourcePath": "tools/combined/portrait-ch143-next/proposals/civic4302a.webp",
+   "reason": "Young smooth face, loose dark hair, small hoops and cream shirt. Reads about 20.",
+   "sourceHash": "406ad7abf8130a347885893703210b6000306ce92812e5c49acfa3fc6b507b26",
+   "sourceSize": [
+    1586,
+    992
+   ],
+   "crop": [
+    6,
+    8,
+    780,
+    975
+   ],
+   "upscaled": false
+  },
+  "civic4302b": {
+   "family": "civic4302",
+   "role": "target",
+   "stage": "b",
+   "targetAge": 32,
+   "verdict": "PASS",
+   "sha256": "e88dce47f949e98b6e03fa11cf66545ededee87d6534e6c3a8c742efa47c88cd",
+   "bytes": 90152,
+   "width": 780,
+   "height": 975,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr599",
+   "sourcePath": "tools/combined/portrait-ch143-next/proposals/civic4302b.webp",
+   "reason": "Hair in an updo, leaner face and faint under-eye/cheek lines; reads about 30-32 and is a clear step from a.",
+   "sourceHash": "406ad7abf8130a347885893703210b6000306ce92812e5c49acfa3fc6b507b26",
+   "sourceSize": [
+    1586,
+    992
+   ],
+   "crop": [
+    799,
+    8,
+    780,
+    975
+   ],
+   "upscaled": false
+  },
+  "civic4302c": {
+   "family": "civic4302",
+   "role": "target",
+   "stage": "c",
+   "targetAge": 42,
+   "verdict": "ADVISORY",
+   "sha256": "5852aab9314b93456d1238de1da8a57f23ed99e2c11130f824a080edbcad869e",
+   "bytes": 74840,
+   "width": 780,
+   "height": 975,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr599",
+   "sourcePath": "tools/combined/portrait-ch143-next/proposals/civic4302c.webp",
+   "reason": "Eye-area and smile lines are present and identity is consistent, but loose hair and the olive shirt reset the look toward a. The b(32)->c(42) step is weak at 120x150 and barely distinguishable at 48x60. Remedy: add clearer 40-42 cues (more eye/forehead lines, firmer jaw or slight temple gray) and keep hair up as in b/d, or accept as advisory.",
+   "sourceHash": "bc4d3176f85c5477a87a49a810a8501344a9bec48b2ebad9c09bc506c2d5735a",
+   "sourceSize": [
+    1586,
+    992
+   ],
+   "crop": [
+    6,
+    8,
+    780,
+    975
+   ],
+   "upscaled": false
+  },
+  "civic4302d": {
+   "family": "civic4302",
+   "role": "target",
+   "stage": "d",
+   "targetAge": 52,
+   "verdict": "PASS",
+   "sha256": "2556a9fa8bdbe60a19bc859503b275b713a6dbd0fad7bf1db7f77188ffe63432",
+   "bytes": 77324,
+   "width": 780,
+   "height": 975,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr599",
+   "sourcePath": "tools/combined/portrait-ch143-next/proposals/civic4302d.webp",
+   "reason": "Gray streaks at the temples, deeper lines and updo; clearly older than c; reads about 50-52.",
+   "sourceHash": "bc4d3176f85c5477a87a49a810a8501344a9bec48b2ebad9c09bc506c2d5735a",
+   "sourceSize": [
+    1586,
+    992
+   ],
+   "crop": [
+    799,
+    8,
+    780,
+    975
+   ],
+   "upscaled": false
+  },
+  "civic4302e": {
+   "family": "civic4302",
+   "role": "target",
+   "stage": "e",
+   "targetAge": 62,
+   "verdict": "PASS",
+   "sha256": "2e435f335c3f98194f058dd19d9f5bbd7fe8d9e97374bcd3a4bca96e33634d99",
+   "bytes": 73052,
+   "width": 780,
+   "height": 975,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr599",
+   "sourcePath": "tools/combined/portrait-ch143-next/proposals/civic4302e.webp",
+   "reason": "More gray and lines with the same updo and purple jacket; reads about 60-62.",
+   "sourceHash": "976e54dac54aafd4005a94e1a01e72d5345b98e9590793df20739ad6ce267d6e",
+   "sourceSize": [
+    1585,
+    992
+   ],
+   "crop": [
+    6,
+    8,
+    780,
+    975
+   ],
+   "upscaled": false
+  },
+  "civic4302f": {
+   "family": "civic4302",
+   "role": "target",
+   "stage": "f",
+   "targetAge": 72,
+   "verdict": "PASS",
+   "sha256": "25760b5f9293250fa6e3dc7c9132bec1ad113ec4183a55aba7ca7755fe14a9ee",
+   "bytes": 87022,
+   "width": 780,
+   "height": 975,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr599",
+   "sourcePath": "tools/combined/portrait-ch143-next/proposals/civic4302f.webp",
+   "reason": "Mostly gray hair and heavier lines; reads about 70-72.",
+   "sourceHash": "976e54dac54aafd4005a94e1a01e72d5345b98e9590793df20739ad6ce267d6e",
+   "sourceSize": [
+    1585,
+    992
+   ],
+   "crop": [
+    798,
+    8,
+    780,
+    975
+   ],
+   "upscaled": false
+  },
+  "civic4302g": {
+   "family": "civic4302",
+   "role": "target",
+   "stage": "g",
+   "targetAge": 84,
+   "verdict": "PASS",
+   "sha256": "d121b2d8ca7271826cc8c37acb92bb0ce59b03ee798537f9fc0039139befc5c4",
+   "bytes": 187978,
+   "width": 1120,
+   "height": 1400,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr599",
+   "sourcePath": "tools/combined/portrait-ch143-next/proposals/civic4302g.webp",
+   "reason": "White hair, jowls and wrinkles; reads about 80-84 and is older than f. No artifacts.",
+   "sourceHash": "d6031939719cd733fe1dbe8cebcb0c9be81a26e00a5ead1f733cf55fa939f79b",
+   "sourceSize": [
+    1122,
+    1402
+   ],
+   "crop": [
+    1,
+    1,
+    1120,
+    1400
+   ],
+   "upscaled": false
+  },
+  "civic4303a": {
+   "family": "civic4303",
+   "role": "target",
+   "stage": "a",
+   "targetAge": 20,
+   "verdict": "PASS",
+   "sha256": "5daa7611115efb1a8bd0356bc1bd5bbdc4b03ceaeabfcf5634198ec35551e0df",
+   "bytes": 105282,
+   "width": 780,
+   "height": 975,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr601",
+   "sourcePath": "tools/combined/portrait-ch144-red/proposals/civic4303a.webp",
+   "reason": "Youthful smooth pale freckled face, long wavy copper hair and cream shirt; reads about 20.",
+   "sourceHash": "f49ba6e197496f724d346a7b0e8008de837129e08f71e314490a2b2f625f8887",
+   "sourceSize": [
+    1586,
+    992
+   ],
+   "crop": [
+    6,
+    8,
+    780,
+    975
+   ],
+   "upscaled": false
+  },
+  "civic4303b": {
+   "family": "civic4303",
+   "role": "target",
+   "stage": "b",
+   "targetAge": 32,
+   "verdict": "PASS",
+   "sha256": "0f75c4071af260843e93a75ff2aa6d107095a135d95ab790a49bebab7c5394ea",
+   "bytes": 95300,
+   "width": 780,
+   "height": 975,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr601",
+   "sourcePath": "tools/combined/portrait-ch144-red/proposals/civic4303b.webp",
+   "reason": "Shorter copper hair, forehead and eye lines and a leaner face; reads about 30-32 and is a clear step from a.",
+   "sourceHash": "f49ba6e197496f724d346a7b0e8008de837129e08f71e314490a2b2f625f8887",
+   "sourceSize": [
+    1586,
+    992
+   ],
+   "crop": [
+    799,
+    8,
+    780,
+    975
+   ],
+   "upscaled": false
+  },
+  "civic4303c": {
+   "family": "civic4303",
+   "role": "target",
+   "stage": "c",
+   "targetAge": 42,
+   "verdict": "ADVISORY",
+   "sha256": "66404bb8dff83cf5ace14af28c0d9a2291c97aec0657638dbe72cdeb5b393432",
+   "bytes": 91978,
+   "width": 780,
+   "height": 975,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr601",
+   "sourcePath": "tools/combined/portrait-ch144-red/proposals/civic4303c.webp",
+   "reason": "Identity and freckles are consistent, but long wavy hair and the cream shirt return to the age-20 look; the forehead is smoother than b and c reads no older than b at 120x150 or 48x60. The b(32)->c(42) progression is weak/ambiguous. Remedy: add clear 40-42 cues (forehead/eye lines, slight temple gray) and do not reset hair and shirt to the a look, or accept as advisory.",
+   "sourceHash": "a95bbe71ff4f690b09e12332677175957e20e1643cbce5461ad80a285d8e9a96",
+   "sourceSize": [
+    1585,
+    992
+   ],
+   "crop": [
+    6,
+    8,
+    780,
+    975
+   ],
+   "upscaled": false
+  },
+  "civic4303d": {
+   "family": "civic4303",
+   "role": "target",
+   "stage": "d",
+   "targetAge": 52,
+   "verdict": "PASS",
+   "sha256": "25f969a265289e24f692f4e64eacd3e387231384f1c96fe61e9b402c89687a57",
+   "bytes": 82260,
+   "width": 780,
+   "height": 975,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr601",
+   "sourcePath": "tools/combined/portrait-ch144-red/proposals/civic4303d.webp",
+   "reason": "Short hair with gray at the temples and clear lines; reads about 50-52 and is a strong step from c.",
+   "sourceHash": "a95bbe71ff4f690b09e12332677175957e20e1643cbce5461ad80a285d8e9a96",
+   "sourceSize": [
+    1585,
+    992
+   ],
+   "crop": [
+    798,
+    8,
+    780,
+    975
+   ],
+   "upscaled": false
+  },
+  "civic4303e": {
+   "family": "civic4303",
+   "role": "target",
+   "stage": "e",
+   "targetAge": 62,
+   "verdict": "PASS",
+   "sha256": "35526a7b3716a8149d09d1691a01a263de5263967f2a1fb880f83c8d46b09d65",
+   "bytes": 99440,
+   "width": 780,
+   "height": 975,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr601",
+   "sourcePath": "tools/combined/portrait-ch144-red/proposals/civic4303e.webp",
+   "reason": "Wavy gray-flecked hair and deeper lines; reads about 60-62 and is older than d.",
+   "sourceHash": "8710cef255f7e4c35855303652723ce411c8f96edbcfc93372f853702e583ead",
+   "sourceSize": [
+    1586,
+    992
+   ],
+   "crop": [
+    6,
+    8,
+    780,
+    975
+   ],
+   "upscaled": false
+  },
+  "civic4303f": {
+   "family": "civic4303",
+   "role": "target",
+   "stage": "f",
+   "targetAge": 72,
+   "verdict": "PASS",
+   "sha256": "5936f430a06d6faa7b6343e0b1f43a00d533d9f4644e5aa086c67bca435cc32f",
+   "bytes": 95156,
+   "width": 780,
+   "height": 975,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr601",
+   "sourcePath": "tools/combined/portrait-ch144-red/proposals/civic4303f.webp",
+   "reason": "White-gray hair and pronounced lines; reads about 70-72.",
+   "sourceHash": "8710cef255f7e4c35855303652723ce411c8f96edbcfc93372f853702e583ead",
+   "sourceSize": [
+    1586,
+    992
+   ],
+   "crop": [
+    799,
+    8,
+    780,
+    975
+   ],
+   "upscaled": false
+  },
+  "civic4303g": {
+   "family": "civic4303",
+   "role": "target",
+   "stage": "g",
+   "targetAge": 84,
+   "verdict": "ADVISORY",
+   "sha256": "298dd02f0f13e1b64e461d3ca8840836cfdde3d4995a7f850ce1bae9b1c47720",
+   "bytes": 172430,
+   "width": 1120,
+   "height": 1400,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr601",
+   "sourcePath": "tools/combined/portrait-ch144-red/proposals/civic4303g.webp",
+   "reason": "Reads older than f (whiter hair, more gaunt cheeks and lines) and identity holds, but the 72->84 step is subtle at 120x150 and weak at 48x60. Remedy: strengthen 80s cues (whiter hair, more jowls and wrinkles) or accept as advisory.",
+   "sourceHash": "2f437c8e036359b360a4ed1a36e4f0671756bc45b24f1d08f1bd4c21b0530c6d",
+   "sourceSize": [
+    1122,
+    1402
+   ],
+   "crop": [
+    1,
+    1,
+    1120,
+    1400
+   ],
+   "upscaled": false
+  },
+  "studio0038a": {
+   "family": "studio0038",
+   "role": "target",
+   "stage": "a",
+   "targetAge": 22,
+   "verdict": "PASS",
+   "sha256": "7919b295260fcfaad62c1325bddfc8a43079d4ec31021775a8c9c927d3843fe1",
+   "bytes": 58284,
+   "width": 780,
+   "height": 975,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr597",
+   "sourcePath": "tools/combined/portrait-repair-ch143/proposals/studio0038a.webp",
+   "reason": "Replaces the glossy #594 baseline. Reads about 20-22; the open collar is a plausible young-adult variant of the tan suit. Round black glasses, nose, lips and jaw match proposal b and connect to c-d. Warm brown backdrop matches b/c. Native crop 780x975 from 1586x992; no upscale; no artifacts.",
+   "sourceHash": "a091b038a28daefbf15e8185f2b95e688fda22428490215af68c4f4683019a28",
+   "sourceSize": [
+    1586,
+    992
+   ],
+   "crop": [
+    6,
+    8,
+    780,
+    975
+   ],
+   "upscaled": false,
+   "priorSha256": "7698cbb64ea5a057069ff020cc427cfec9fdd7bd640ab09d8d9ca013df588cc9"
+  },
+  "studio0038b": {
+   "family": "studio0038",
+   "role": "target",
+   "stage": "b",
+   "targetAge": 28,
+   "verdict": "PASS",
+   "sha256": "937319f0f551c28271436683ccb7e125a393d1ac2c8601342765d0399142818e",
+   "bytes": 61092,
+   "width": 780,
+   "height": 975,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr597",
+   "sourcePath": "tools/combined/portrait-repair-ch143/proposals/studio0038b.webp",
+   "reason": "Reads about 28: same man as proposal a, white shirt and burgundy tie bridge to c; light stubble and a leaner face make a clear step from a. Glasses, identity, warm backdrop and crop match. Native crop 780x975 from 1586x992; no upscale; no artifacts.",
+   "sourceHash": "a091b038a28daefbf15e8185f2b95e688fda22428490215af68c4f4683019a28",
+   "sourceSize": [
+    1586,
+    992
+   ],
+   "crop": [
+    798,
+    8,
+    780,
+    975
+   ],
+   "upscaled": false,
+   "priorSha256": "085a8f6e4c1ae4294baaf9ac6a1fe2eee61861e06a878c673c248a4ead8ac9d5"
+  },
+  "studio0039d": {
+   "family": "studio0039",
+   "role": "target",
+   "stage": "d",
+   "targetAge": 48,
+   "verdict": "PASS",
+   "sha256": "d075c07e5d4c83baa04eb3e2a9f2fb0a3b75ebceafb4873c1b39f05076eb9f3d",
+   "bytes": 170744,
+   "width": 1120,
+   "height": 1400,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr597",
+   "sourcePath": "tools/combined/portrait-repair-ch143/proposals/studio0039d.webp",
+   "reason": "Replaces the held cartoonish/small-figure baseline. Reads about 45-48: mature South Asian woman with dark bun, red sindoor, bindi, small gold earrings, gold necklace and olive blazer with sari border. Matches e's backdrop, palette and light; face structure bridges c to e. Native crop 1120x1400 from 1122x1402; no upscale; no artifacts.",
+   "sourceHash": "f9cd1205ce2e2d20a733ff3f2e6b9b15e5568865b5f75017758dcd11928f6cc3",
+   "sourceSize": [
+    1122,
+    1402
+   ],
+   "crop": [
+    1,
+    1,
+    1120,
+    1400
+   ],
+   "upscaled": false,
+   "priorSha256": "31a59fe9c53af21140076f60bc216fb0714bf398989c7a2fc5d35f559cb31f0c"
+  },
+  "studio0044b": {
+   "family": "studio0044",
+   "role": "target",
+   "stage": "b",
+   "targetAge": 28,
+   "verdict": "ADVISORY",
+   "sha256": "bf91620bfc70935cc2aeab757b9251c631d58417b2ef4c71d5e670f272223fdf",
+   "bytes": 155124,
+   "width": 1120,
+   "height": 1400,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr597",
+   "sourcePath": "tools/combined/portrait-repair-ch143/proposals/studio0044b.webp",
+   "reason": "White flecks in the beard are removed; face, pose, suit and tie are otherwise preserved, so the stated cleanup is met. Residual: b remains a tight close-up with glossy wide eyes and full pink lips relative to a and c, and a(22)->b(28) reads as a plateau at 120x150 and 48x60. Remedy: regenerate b with the c face and painterly finish at the head scale of a/c rather than retouch only, or accept as advisory. Native crop 1120x1400 from 1122x1402; no upscale; speckle artifact gone.",
+   "sourceHash": "7a223518e925e9b278a1c4cfc8be67addb73a3b368e4d2636aec67e5ffa26f40",
+   "sourceSize": [
+    1122,
+    1402
+   ],
+   "crop": [
+    1,
+    1,
+    1120,
+    1400
+   ],
+   "upscaled": false,
+   "priorSha256": "d45716831da7a1d4e3d02db8f6f36ebd8c141ab01858d1fc84b765a4273633a4"
+  },
+  "studio0044d": {
+   "family": "studio0044",
+   "role": "target",
+   "stage": "d",
+   "targetAge": 48,
+   "verdict": "PASS",
+   "sha256": "3259043151c4f95429e3565e048d1bd4697cacc47e5c389a301ec1c1d9f0265d",
+   "bytes": 216252,
+   "width": 1120,
+   "height": 1400,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr597",
+   "sourcePath": "tools/combined/portrait-repair-ch143/proposals/studio0044d.webp",
+   "reason": "Reads about 45-48: lined forehead, salt-and-pepper beard and hair, navy suit/white shirt/burgundy tie match c; warm beige studio backdrop matches c/e. Face bridges c(38) to e(60). Replaces the held face/scale outlier. Native crop 1120x1400 from 1122x1402; no upscale; no artifacts.",
+   "sourceHash": "a5984ecf409db2529a3f78e2bec90124c90740abc6e6b97451762f9c574bdd49",
+   "sourceSize": [
+    1122,
+    1402
+   ],
+   "crop": [
+    1,
+    1,
+    1120,
+    1400
+   ],
+   "upscaled": false,
+   "priorSha256": "4d1bff6567996b40195955ed7172a0f3556fc0b6e17aad8af7e584151b8acf77"
+  },
+  "studio0038c": {
+   "family": "studio0038",
+   "role": "neighbor",
+   "stage": "c",
+   "targetAge": 38,
+   "verdict": "ADVISORY",
+   "sha256": "2c52a791cc88234f68a7ebffa0f55bb7c0b51babc791eb9855244f91c440bbc7",
+   "bytes": 40458,
+   "width": 640,
+   "height": 800,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr597",
+   "sourcePath": "tools/combined/portrait-factory/art/studio/studio0038c.webp",
+   "reason": "Unchanged neighbor; adult about 38 with the same man and glasses, but its glossy photographic finish and bright abstract backdrop differ from the matte warm-brown proposals a/b and from d-g; style/backdrop step at b->c. Remedy: regenerate c in the warm painterly backdrop of proposals a/b and d-g, or accept advisory."
+  },
+  "studio0038d": {
+   "family": "studio0038",
+   "role": "neighbor",
+   "stage": "d",
+   "targetAge": 48,
+   "verdict": "PASS",
+   "sha256": "98c605e89f8788faa14fc1a7f2b76948684f8208dcf777a1ee3aeb9afd823fec",
+   "bytes": 36578,
+   "width": 640,
+   "height": 800,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr597",
+   "sourcePath": "tools/combined/portrait-factory/art/studio/studio0038d.webp",
+   "reason": "Unchanged neighbor; bald, about 48; prior #577 pass."
+  },
+  "studio0038e": {
+   "family": "studio0038",
+   "role": "neighbor",
+   "stage": "e",
+   "targetAge": 60,
+   "verdict": "PASS",
+   "sha256": "19dc7878023c6ef9ca07fdab41dffff750d372c440e543ea16c8e6f5288b6a68",
+   "bytes": 51440,
+   "width": 640,
+   "height": 800,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr597",
+   "sourcePath": "tools/combined/portrait-factory/art/studio/studio0038e.webp",
+   "reason": "Unchanged neighbor; gray goatee, about 60; prior #577 pass."
+  },
+  "studio0038f": {
+   "family": "studio0038",
+   "role": "neighbor",
+   "stage": "f",
+   "targetAge": 70,
+   "verdict": "PASS",
+   "sha256": "7a9ffff3cd27f1a18cacfc03fb7d0719db377bc39d8ca3857d209b9170598341",
+   "bytes": 55292,
+   "width": 640,
+   "height": 800,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr597",
+   "sourcePath": "tools/combined/portrait-factory/art/studio/studio0038f.webp",
+   "reason": "Unchanged neighbor; gray hair and mustache, about 70; prior #577 pass."
+  },
+  "studio0038g": {
+   "family": "studio0038",
+   "role": "neighbor",
+   "stage": "g",
+   "targetAge": 85,
+   "verdict": "PASS",
+   "sha256": "fa2aa21cba47c8fe5ac0d7c7117b3d8800d81c11cb509343b5115185c7a2e958",
+   "bytes": 59900,
+   "width": 640,
+   "height": 800,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr597",
+   "sourcePath": "tools/combined/portrait-factory/art/studio/studio0038g.webp",
+   "reason": "Unchanged neighbor; white hair and rounder glasses, about 85; prior #577 pass; glasses variation is minor."
+  },
+  "studio0039a": {
+   "family": "studio0039",
+   "role": "neighbor",
+   "stage": "a",
+   "targetAge": 22,
+   "verdict": "ADVISORY",
+   "sha256": "7458c314dbb6ac3b3b3ceed2eb1c618c6463c83b329616ec2ec8ba11498cf6e1",
+   "bytes": 63720,
+   "width": 640,
+   "height": 800,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr597",
+   "sourcePath": "tools/combined/portrait-factory/art/studio/studio0039a.webp",
+   "reason": "Unchanged neighbor; reads about 18-20 for target 22; inherited #577 advisory."
+  },
+  "studio0039b": {
+   "family": "studio0039",
+   "role": "neighbor",
+   "stage": "b",
+   "targetAge": 28,
+   "verdict": "ADVISORY",
+   "sha256": "7a2c9cf4aa78db92ebe773305df39be3f00dd22ebd4d6f12ae899cd95b8c2157",
+   "bytes": 88210,
+   "width": 640,
+   "height": 800,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr597",
+   "sourcePath": "tools/combined/portrait-factory/art/studio/studio0039b.webp",
+   "reason": "Unchanged neighbor; reads about 20-22 for target 28; glossy doll-like finish differs from a and the mature d-g style; inherited #577 advisory."
+  },
+  "studio0039c": {
+   "family": "studio0039",
+   "role": "neighbor",
+   "stage": "c",
+   "targetAge": 38,
+   "verdict": "ADVISORY",
+   "sha256": "037b93d057ee970fd7a47c9433fa1f8bd0ab0a3342d19aac36b395fb191c8ab4",
+   "bytes": 92764,
+   "width": 640,
+   "height": 800,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr597",
+   "sourcePath": "tools/combined/portrait-factory/art/studio/studio0039c.webp",
+   "reason": "Unchanged neighbor; reads about 22-25 for target 38 and is close to b; glossy finish and bright backdrop differ from d/e; inherited #577 advisory."
+  },
+  "studio0039e": {
+   "family": "studio0039",
+   "role": "neighbor",
+   "stage": "e",
+   "targetAge": 60,
+   "verdict": "PASS",
+   "sha256": "8e679a7ac66261256e3d122d390f7a1667a95ae3d92f28a147827da684c4bec0",
+   "bytes": 58456,
+   "width": 640,
+   "height": 800,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr597",
+   "sourcePath": "tools/combined/portrait-factory/art/studio/studio0039e.webp",
+   "reason": "Unchanged neighbor; about 60 with gray streaks and lines; prior #577 pass."
+  },
+  "studio0039f": {
+   "family": "studio0039",
+   "role": "neighbor",
+   "stage": "f",
+   "targetAge": 70,
+   "verdict": "PASS",
+   "sha256": "ae22989c9862b2e58f076d89426bcb2e57ab186907c271323f221fae16d6f228",
+   "bytes": 84690,
+   "width": 640,
+   "height": 800,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr597",
+   "sourcePath": "tools/combined/portrait-factory/art/studio/studio0039f.webp",
+   "reason": "Unchanged neighbor; about 70; prior #577 pass."
+  },
+  "studio0039g": {
+   "family": "studio0039",
+   "role": "neighbor",
+   "stage": "g",
+   "targetAge": 85,
+   "verdict": "ADVISORY",
+   "sha256": "c79007fa3491c56f1fabfc47def996891e421107608bc4045486567aa25cbf49",
+   "bytes": 73254,
+   "width": 640,
+   "height": 800,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr597",
+   "sourcePath": "tools/combined/portrait-factory/art/studio/studio0039g.webp",
+   "reason": "Unchanged neighbor; reads about 85, but the step from f is abrupt: gaunt darker photorealistic finish, wilder white hair and beige shawl replace f's warm painted blazer look; prior #577 pass; advisory."
+  },
+  "studio0044a": {
+   "family": "studio0044",
+   "role": "neighbor",
+   "stage": "a",
+   "targetAge": 22,
+   "verdict": "ADVISORY",
+   "sha256": "075d03d0aa680937863977f2f95c86e4c7ba228d9070ca30c2b1c78a60a9208b",
+   "bytes": 87812,
+   "width": 640,
+   "height": 800,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr597",
+   "sourcePath": "tools/combined/portrait-factory/art/studio/studio0044a.webp",
+   "reason": "Unchanged neighbor; clean painterly young man, but paired with proposal b still reads similar in age at 120x150; inherited #577 advisory (near-identical a/b)."
+  },
+  "studio0044c": {
+   "family": "studio0044",
+   "role": "neighbor",
+   "stage": "c",
+   "targetAge": 38,
+   "verdict": "PASS",
+   "sha256": "b4c8b485b750697831d0dd13388d095e7c18fe23827fea3b05ff554440bef6be",
+   "bytes": 49642,
+   "width": 640,
+   "height": 800,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr597",
+   "sourcePath": "tools/combined/portrait-factory/art/studio/studio0044c.webp",
+   "reason": "Unchanged neighbor; about 38 with matching suit family; prior #577 pass."
+  },
+  "studio0044e": {
+   "family": "studio0044",
+   "role": "neighbor",
+   "stage": "e",
+   "targetAge": 60,
+   "verdict": "PASS",
+   "sha256": "9be00dfb8fbbac9927974941296362ad422ad51c0b70ca77ef37445b992acb41",
+   "bytes": 55716,
+   "width": 640,
+   "height": 800,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr597",
+   "sourcePath": "tools/combined/portrait-factory/art/studio/studio0044e.webp",
+   "reason": "Unchanged neighbor; gray hair and beard, about 60; prior #577 pass."
+  },
+  "studio0044f": {
+   "family": "studio0044",
+   "role": "neighbor",
+   "stage": "f",
+   "targetAge": 70,
+   "verdict": "PASS",
+   "sha256": "8899a3eb1ebc6086ac9f380cde0c8856f126a6a67812d4c55e265420cb4750f4",
+   "bytes": 57616,
+   "width": 640,
+   "height": 800,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr597",
+   "sourcePath": "tools/combined/portrait-factory/art/studio/studio0044f.webp",
+   "reason": "Unchanged neighbor; about 70; prior #577 pass."
+  },
+  "studio0044g": {
+   "family": "studio0044",
+   "role": "neighbor",
+   "stage": "g",
+   "targetAge": 85,
+   "verdict": "PASS",
+   "sha256": "1954282f4853b6614f9cb56c76ceaeb8ab68d52a2eeb184c703f9db646428096",
+   "bytes": 60376,
+   "width": 640,
+   "height": 800,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr597",
+   "sourcePath": "tools/combined/portrait-factory/art/studio/studio0044g.webp",
+   "reason": "Unchanged neighbor; about 85; prior #577 pass."
+  },
+  "studio0038a.prior": {
+   "family": "studio0038",
+   "role": "prior-baseline",
+   "stage": "a",
+   "targetAge": 22,
+   "verdict": null,
+   "status": "superseded-baseline",
+   "sha256": "7698cbb64ea5a057069ff020cc427cfec9fdd7bd640ab09d8d9ca013df588cc9",
+   "bytes": 38724,
+   "width": 640,
+   "height": 800,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr597",
+   "sourcePath": "tools/combined/portrait-factory/art/studio/studio0038a.webp",
+   "reason": "Replaced by proposal; glossy #594 baseline with harsher backdrop; comparison only."
+  },
+  "studio0038b.prior": {
+   "family": "studio0038",
+   "role": "prior-baseline",
+   "stage": "b",
+   "targetAge": 28,
+   "verdict": null,
+   "status": "superseded-baseline",
+   "sha256": "085a8f6e4c1ae4294baaf9ac6a1fe2eee61861e06a878c673c248a4ead8ac9d5",
+   "bytes": 39198,
+   "width": 640,
+   "height": 800,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr597",
+   "sourcePath": "tools/combined/portrait-factory/art/studio/studio0038b.webp",
+   "reason": "Replaced by proposal; glossy #594 baseline, close in age to baseline a; comparison only."
+  },
+  "studio0039d.prior": {
+   "family": "studio0039",
+   "role": "prior-baseline",
+   "stage": "d",
+   "targetAge": 48,
+   "verdict": null,
+   "status": "superseded-baseline",
+   "sha256": "31a59fe9c53af21140076f60bc216fb0714bf398989c7a2fc5d35f559cb31f0c",
+   "bytes": 52256,
+   "width": 640,
+   "height": 800,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr597",
+   "sourcePath": "tools/combined/portrait-factory/art/studio/studio0039d.webp",
+   "reason": "Replaced by proposal; held #594 baseline with cartoonish face and scale/backdrop outlier; comparison only."
+  },
+  "studio0044b.prior": {
+   "family": "studio0044",
+   "role": "prior-baseline",
+   "stage": "b",
+   "targetAge": 28,
+   "verdict": null,
+   "status": "superseded-baseline",
+   "sha256": "d45716831da7a1d4e3d02db8f6f36ebd8c141ab01858d1fc84b765a4273633a4",
+   "bytes": 65380,
+   "width": 640,
+   "height": 800,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr597",
+   "sourcePath": "tools/combined/portrait-factory/art/studio/studio0044b.webp",
+   "reason": "Replaced by proposal; baseline had white beard flecks; comparison only."
+  },
+  "studio0044d.prior": {
+   "family": "studio0044",
+   "role": "prior-baseline",
+   "stage": "d",
+   "targetAge": 48,
+   "verdict": null,
+   "status": "superseded-baseline",
+   "sha256": "4d1bff6567996b40195955ed7172a0f3556fc0b6e17aad8af7e584151b8acf77",
+   "bytes": 45980,
+   "width": 640,
+   "height": 800,
+   "aspect": "4:5",
+   "format": "WEBP VP8",
+   "sourceRef": "origin/pr597",
+   "sourcePath": "tools/combined/portrait-factory/art/studio/studio0044d.webp",
+   "reason": "Replaced by proposal; held #594 baseline with different face/shorter curly hair; comparison only."
+  }
+ },
+ "evidenceSheets": [
+  {
+   "file": "sheets/civic4301_ages.jpg",
+   "sha256": "16d54e5873993d89a25f2af0bb8276f3bb139ab2bbeee5b00bf71e637a498939",
+   "bytes": 320991,
+   "width": 1640,
+   "height": 1084,
+   "format": "JPEG"
+  },
+  {
+   "file": "sheets/civic4301_thumbs.jpg",
+   "sha256": "300bfc88c5cb8f04c4b0b45a763b2a1ac7f3d4ebf53f69e220712e1f6696a04c",
+   "bytes": 79505,
+   "width": 1248,
+   "height": 610,
+   "format": "JPEG"
+  },
+  {
+   "file": "sheets/civic4302_abc_face_compare.jpg",
+   "sha256": "0de790585fde61b20cdea0ca89fafbd09a6f9e615d0fd8576796bdc4fade8a18",
+   "bytes": 240993,
+   "width": 1624,
+   "height": 714,
+   "format": "JPEG"
+  },
+  {
+   "file": "sheets/civic4302_ages.jpg",
+   "sha256": "593c836def7a97f361e5329c213961fc50b52b2a22d1463f420b0465141a697d",
+   "bytes": 326047,
+   "width": 1640,
+   "height": 1084,
+   "format": "JPEG"
+  },
+  {
+   "file": "sheets/civic4302_thumbs.jpg",
+   "sha256": "19d88d6cff92c85e270bff6190e2f1a2c877ba3340437a65d8c8dce4f8aa64ea",
+   "bytes": 77142,
+   "width": 1248,
+   "height": 610,
+   "format": "JPEG"
+  },
+  {
+   "file": "sheets/civic4303_ages.jpg",
+   "sha256": "8bca6596ca1d6f6101198491f6bc89242f7ba0ecea40087d4a37c6643ec82bbd",
+   "bytes": 339192,
+   "width": 1640,
+   "height": 1084,
+   "format": "JPEG"
+  },
+  {
+   "file": "sheets/civic4303_bcfg_face_compare.jpg",
+   "sha256": "4bea84e1ff0ccfe7239046fba6045bc505f9c63d961fe89957ffb7f2d5572c75",
+   "bytes": 232057,
+   "width": 1640,
+   "height": 552,
+   "format": "JPEG"
+  },
+  {
+   "file": "sheets/civic4303_thumbs.jpg",
+   "sha256": "d734df7a76bc504ae2f2b8ec87624a0468bf32dc60ba1144cd6045f5068ce8c2",
+   "bytes": 76796,
+   "width": 1248,
+   "height": 610,
+   "format": "JPEG"
+  },
+  {
+   "file": "sheets/studio0038_abc_compare.jpg",
+   "sha256": "33814ce6c83d1d4fde9afcc28468f1fcb2c89d34b3fbffce5a76ea15c35de227",
+   "bytes": 191723,
+   "width": 1624,
+   "height": 714,
+   "format": "JPEG"
+  },
+  {
+   "file": "sheets/studio0038_family_baseline.jpg",
+   "sha256": "b839bf8ff740b82a7ead225fd962f8597fed17205f19d12c3f7a7828fd383ee9",
+   "bytes": 223673,
+   "width": 1360,
+   "height": 908,
+   "format": "JPEG"
+  },
+  {
+   "file": "sheets/studio0038_family_proposed.jpg",
+   "sha256": "57395e35934e1534b7a46a912059935f8cac2d947dd8b45d7cf10bdf9d44b27f",
+   "bytes": 225072,
+   "width": 1360,
+   "height": 908,
+   "format": "JPEG"
+  },
+  {
+   "file": "sheets/studio0038_thumbs.jpg",
+   "sha256": "73c96b1c0a83ca31dff16900143e729d4252a41eff4b68a771c19228b9ffb783",
+   "bytes": 88810,
+   "width": 1248,
+   "height": 610,
+   "format": "JPEG"
+  },
+  {
+   "file": "sheets/studio0038a_before_after.jpg",
+   "sha256": "b52e5c44dfb21af7c110128786db231d5bb1230b9aa352e02400f14a7586d201",
+   "bytes": 175276,
+   "width": 1276,
+   "height": 830,
+   "format": "JPEG"
+  },
+  {
+   "file": "sheets/studio0038b_before_after.jpg",
+   "sha256": "ccedd9af3be40d2ddd1f039aaaa554e82e0ed643d2028ac62363e3ac75c2c597",
+   "bytes": 173730,
+   "width": 1276,
+   "height": 830,
+   "format": "JPEG"
+  },
+  {
+   "file": "sheets/studio0039_cde_compare.jpg",
+   "sha256": "573a9bd56b22ce8520aeedf8e8bb0e3920647ce5de66731114c753c0978735a9",
+   "bytes": 255281,
+   "width": 1624,
+   "height": 714,
+   "format": "JPEG"
+  },
+  {
+   "file": "sheets/studio0039_family_baseline.jpg",
+   "sha256": "b5208e6edc5e2474a4d4ecb7c072b595b7b9d3dd56e601dbbc49586095c483f6",
+   "bytes": 277662,
+   "width": 1360,
+   "height": 908,
+   "format": "JPEG"
+  },
+  {
+   "file": "sheets/studio0039_family_proposed.jpg",
+   "sha256": "244e4b5efe347c13489af31ca350441d8ec4334d5a0bdc62d0481847741db734",
+   "bytes": 282025,
+   "width": 1360,
+   "height": 908,
+   "format": "JPEG"
+  },
+  {
+   "file": "sheets/studio0039_fg_compare.jpg",
+   "sha256": "74155bc66a6c1373fcc439cf5fede9871afe6230927f9fe7388fa13a262215dd",
+   "bytes": 190070,
+   "width": 1088,
+   "height": 714,
+   "format": "JPEG"
+  },
+  {
+   "file": "sheets/studio0039_thumbs.jpg",
+   "sha256": "ea104264e227bbe02637bb6febf43ce3b69b33f284dc6bb5c58d4eb36dc7628f",
+   "bytes": 106344,
+   "width": 1248,
+   "height": 610,
+   "format": "JPEG"
+  },
+  {
+   "file": "sheets/studio0039d_before_after.jpg",
+   "sha256": "1af79c688a284334d0670def55ce1939db33b3f08137a10aeb2206c478da3cf6",
+   "bytes": 227155,
+   "width": 1276,
+   "height": 830,
+   "format": "JPEG"
+  },
+  {
+   "file": "sheets/studio0044_abc_compare.jpg",
+   "sha256": "513c3b349e5e73399782159725173ff10f283f00a3c9a9acc3d652f71329de72",
+   "bytes": 225590,
+   "width": 1624,
+   "height": 714,
+   "format": "JPEG"
+  },
+  {
+   "file": "sheets/studio0044_family_baseline.jpg",
+   "sha256": "05f88e74eed5f0840c204594a30971c7f1396fb2c31c3750c242e24bab361e5e",
+   "bytes": 242403,
+   "width": 1360,
+   "height": 908,
+   "format": "JPEG"
+  },
+  {
+   "file": "sheets/studio0044_family_proposed.jpg",
+   "sha256": "41faaa89d86ea14d250f0e704d78be8d95ddad5c83b4397caf5b95d5f963dda0",
+   "bytes": 248851,
+   "width": 1360,
+   "height": 908,
+   "format": "JPEG"
+  },
+  {
+   "file": "sheets/studio0044_thumbs.jpg",
+   "sha256": "e22b1d32040ceb80896448a9a367d5557c8b1fcbd216eb1adb0f3eeab4a9c51c",
+   "bytes": 96916,
+   "width": 1248,
+   "height": 610,
+   "format": "JPEG"
+  },
+  {
+   "file": "sheets/studio0044b_before_after.jpg",
+   "sha256": "9f5d3aacfc2936ee277c80a03a561fe9e7fbf2b84d03a6b7732af820c8a15ea5",
+   "bytes": 223705,
+   "width": 1276,
+   "height": 830,
+   "format": "JPEG"
+  },
+  {
+   "file": "sheets/studio0044b_face_zoom.jpg",
+   "sha256": "846ec59e6a2432824e5bd46737080b2e536621f2725c97e1e05bc5ac9b98d31d",
+   "bytes": 224522,
+   "width": 1262,
+   "height": 680,
+   "format": "JPEG"
+  },
+  {
+   "file": "sheets/studio0044d_before_after.jpg",
+   "sha256": "4f2d044f18244481b6a8aaf86137759fee7a8c4ce8b50227d432fec3ffa4b115",
+   "bytes": 230844,
+   "width": 1276,
+   "height": 830,
+   "format": "JPEG"
+  }
+ ]
+}
