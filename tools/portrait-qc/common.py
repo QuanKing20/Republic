@@ -3,8 +3,10 @@ import hashlib, json, os, re
 from PIL import Image
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-RUNTIME = os.path.join(ROOT, "desktop-preview", "assets", "portraits")
-PFACE = os.path.join(ROOT, "desktop-preview", "src", "pface.js")
+# PORTRAIT_QC_ROOT points the checker at another checkout's desktop-preview (e.g. a candidate worktree).
+_BASE = os.environ.get("PORTRAIT_QC_ROOT") or os.path.join(ROOT, "desktop-preview")
+RUNTIME = os.path.join(_BASE, "assets", "portraits")
+PFACE = os.path.join(_BASE, "src", "pface.js")
 BANDS = ["18-24", "25-34", "35-44", "45-54", "55-64", "65-74", "75+"]
 
 
