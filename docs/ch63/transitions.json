@@ -1,0 +1,906 @@
+{
+ "schema": "republic-ch63-transitions/1",
+ "seeds": [
+  {
+   "seed": 5,
+   "steps": 8,
+   "errors": 0,
+   "finalTiles": {
+    "All laws": 9,
+    "In force": 2,
+    "Scheduled": 0,
+    "Suspended": 0,
+    "Struck down": 1,
+    "Repealed": 2,
+    "Expired or ended": 1,
+    "Carried out": 2,
+    "Unresolved": 1,
+    "Mixed": 0
+   },
+   "log": [
+    {
+     "step": "enacted: in force and scheduled",
+     "laws": {
+      "TX Short": {
+       "law": "active",
+       "chip": "In force",
+       "items": [
+        "inforce"
+       ]
+      },
+      "TX Delayed": {
+       "law": "active",
+       "chip": "Scheduled",
+       "items": [
+        "sched",
+        "sched"
+       ]
+      },
+      "TX One": {
+       "law": "active",
+       "chip": "In force",
+       "items": [
+        "inforce",
+        "inforce",
+        "inforce"
+       ]
+      }
+     }
+    },
+    {
+     "step": "court pauses provision 1",
+     "laws": {
+      "TX Short": {
+       "law": "active",
+       "chip": "In force",
+       "items": [
+        "inforce"
+       ]
+      },
+      "TX Delayed": {
+       "law": "active",
+       "chip": "Scheduled",
+       "items": [
+        "sched",
+        "sched"
+       ]
+      },
+      "TX One": {
+       "law": "active",
+       "chip": "Mixed · 2 in force, 1 suspended",
+       "items": [
+        "susp · paused by a court (case #2); returns if the ruling is reversed",
+        "inforce",
+        "inforce"
+       ]
+      }
+     }
+    },
+    {
+     "step": "court strikes provision 2",
+     "laws": {
+      "TX Short": {
+       "law": "active",
+       "chip": "In force",
+       "items": [
+        "inforce"
+       ]
+      },
+      "TX Delayed": {
+       "law": "active",
+       "chip": "Scheduled",
+       "items": [
+        "sched",
+        "sched"
+       ]
+      },
+      "TX One": {
+       "law": "active",
+       "chip": "Mixed · 1 in force, 1 suspended, 1 struck down",
+       "items": [
+        "susp · paused by a court (case #2); returns if the ruling is reversed",
+        "struck · struck down by a court (case #2)",
+        "inforce"
+       ]
+      }
+     }
+    },
+    {
+     "step": "ruling on provision 1 reversed: back in force",
+     "laws": {
+      "TX Short": {
+       "law": "active",
+       "chip": "In force",
+       "items": [
+        "inforce"
+       ]
+      },
+      "TX Delayed": {
+       "law": "active",
+       "chip": "Scheduled",
+       "items": [
+        "sched",
+        "sched"
+       ]
+      },
+      "TX One": {
+       "law": "active",
+       "chip": "Mixed · 2 in force, 1 struck down",
+       "items": [
+        "inforce",
+        "struck · struck down by a court (case #2)",
+        "inforce"
+       ]
+      }
+     }
+    },
+    {
+     "step": "repeal cancels a scheduled law; repeal runs",
+     "laws": {
+      "TX Repeal Delayed": {
+       "law": "expired",
+       "chip": "Carried out",
+       "items": [
+        "carried · carried out"
+       ]
+      },
+      "TX Short": {
+       "law": "expired",
+       "chip": "Expired or ended",
+       "items": [
+        "ended · expired Q3 2028"
+       ]
+      },
+      "TX Delayed": {
+       "law": "repealed",
+       "chip": "Repealed",
+       "items": [
+        "repealed · canceled by repeal",
+        "repealed · canceled by repeal"
+       ]
+      },
+      "TX One": {
+       "law": "active",
+       "chip": "Mixed · 2 in force, 1 suspended",
+       "items": [
+        "inforce",
+        "susp · paused by a court (case #2); returns if the ruling is reversed",
+        "inforce"
+       ]
+      }
+     }
+    },
+    {
+     "step": "short-term provision expires",
+     "laws": {
+      "TX Repeal Delayed": {
+       "law": "expired",
+       "chip": "Carried out",
+       "items": [
+        "carried · carried out"
+       ]
+      },
+      "TX Short": {
+       "law": "expired",
+       "chip": "Expired or ended",
+       "items": [
+        "ended · expired Q3 2028"
+       ]
+      },
+      "TX Delayed": {
+       "law": "repealed",
+       "chip": "Repealed",
+       "items": [
+        "repealed · canceled by repeal",
+        "repealed · canceled by repeal"
+       ]
+      },
+      "TX One": {
+       "law": "active",
+       "chip": "Mixed · 1 in force, 2 struck down",
+       "items": [
+        "struck · struck down by a court (case #2)",
+        "struck · struck down by a court (case #2)",
+        "inforce"
+       ]
+      }
+     }
+    },
+    {
+     "step": "repeal of a law with paused/struck provisions",
+     "laws": {
+      "TX Repeal One": {
+       "law": "expired",
+       "chip": "Carried out",
+       "items": [
+        "carried · carried out"
+       ]
+      },
+      "TX Repeal Delayed": {
+       "law": "expired",
+       "chip": "Carried out",
+       "items": [
+        "carried · carried out"
+       ]
+      },
+      "TX Short": {
+       "law": "expired",
+       "chip": "Expired or ended",
+       "items": [
+        "ended · expired Q3 2028"
+       ]
+      },
+      "TX Delayed": {
+       "law": "repealed",
+       "chip": "Repealed",
+       "items": [
+        "repealed · canceled by repeal",
+        "repealed · canceled by repeal"
+       ]
+      },
+      "TX One": {
+       "law": "repealed",
+       "chip": "Repealed",
+       "items": [
+        "repealed · repealed",
+        "repealed · repealed",
+        "repealed · repealed"
+       ]
+      }
+     }
+    },
+    {
+     "step": "hand-built: void with no record",
+     "laws": {
+      "TX Legacy": {
+       "law": "active",
+       "chip": "Unresolved",
+       "items": [
+        "unres · marked void; no court record or repeal explains it"
+       ]
+      },
+      "TX Repeal One": {
+       "law": "expired",
+       "chip": "Carried out",
+       "items": [
+        "carried · carried out"
+       ]
+      },
+      "TX Repeal Delayed": {
+       "law": "expired",
+       "chip": "Carried out",
+       "items": [
+        "carried · carried out"
+       ]
+      },
+      "TX Short": {
+       "law": "expired",
+       "chip": "Expired or ended",
+       "items": [
+        "ended · expired Q3 2028"
+       ]
+      },
+      "TX Delayed": {
+       "law": "repealed",
+       "chip": "Repealed",
+       "items": [
+        "repealed · canceled by repeal",
+        "repealed · canceled by repeal"
+       ]
+      },
+      "TX One": {
+       "law": "repealed",
+       "chip": "Repealed",
+       "items": [
+        "repealed · repealed",
+        "repealed · repealed",
+        "repealed · repealed"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "seed": 11,
+   "steps": 8,
+   "errors": 0,
+   "finalTiles": {
+    "All laws": 12,
+    "In force": 6,
+    "Scheduled": 0,
+    "Suspended": 0,
+    "Struck down": 0,
+    "Repealed": 2,
+    "Expired or ended": 1,
+    "Carried out": 2,
+    "Unresolved": 1,
+    "Mixed": 0
+   },
+   "log": [
+    {
+     "step": "enacted: in force and scheduled",
+     "laws": {
+      "TX Short": {
+       "law": "active",
+       "chip": "In force",
+       "items": [
+        "inforce"
+       ]
+      },
+      "TX Delayed": {
+       "law": "active",
+       "chip": "Scheduled",
+       "items": [
+        "sched",
+        "sched"
+       ]
+      },
+      "TX One": {
+       "law": "active",
+       "chip": "In force",
+       "items": [
+        "inforce",
+        "inforce",
+        "inforce"
+       ]
+      }
+     }
+    },
+    {
+     "step": "court pauses provision 1",
+     "laws": {
+      "TX Short": {
+       "law": "active",
+       "chip": "In force",
+       "items": [
+        "inforce"
+       ]
+      },
+      "TX Delayed": {
+       "law": "active",
+       "chip": "Scheduled",
+       "items": [
+        "sched",
+        "sched"
+       ]
+      },
+      "TX One": {
+       "law": "active",
+       "chip": "Mixed · 2 in force, 1 suspended",
+       "items": [
+        "susp · paused by a court (case #1); returns if the ruling is reversed",
+        "inforce",
+        "inforce"
+       ]
+      }
+     }
+    },
+    {
+     "step": "court strikes provision 2",
+     "laws": {
+      "TX Short": {
+       "law": "active",
+       "chip": "In force",
+       "items": [
+        "inforce"
+       ]
+      },
+      "TX Delayed": {
+       "law": "active",
+       "chip": "Scheduled",
+       "items": [
+        "sched",
+        "sched"
+       ]
+      },
+      "TX One": {
+       "law": "active",
+       "chip": "Mixed · 1 in force, 1 suspended, 1 struck down",
+       "items": [
+        "susp · paused by a court (case #1); returns if the ruling is reversed",
+        "struck · struck down by a court (case #1)",
+        "inforce"
+       ]
+      }
+     }
+    },
+    {
+     "step": "ruling on provision 1 reversed: back in force",
+     "laws": {
+      "TX Short": {
+       "law": "active",
+       "chip": "In force",
+       "items": [
+        "inforce"
+       ]
+      },
+      "TX Delayed": {
+       "law": "active",
+       "chip": "Scheduled",
+       "items": [
+        "sched",
+        "sched"
+       ]
+      },
+      "TX One": {
+       "law": "active",
+       "chip": "Mixed · 2 in force, 1 struck down",
+       "items": [
+        "inforce",
+        "struck · struck down by a court (case #1)",
+        "inforce"
+       ]
+      }
+     }
+    },
+    {
+     "step": "repeal cancels a scheduled law; repeal runs",
+     "laws": {
+      "TX Repeal Delayed": {
+       "law": "expired",
+       "chip": "Carried out",
+       "items": [
+        "carried · carried out"
+       ]
+      },
+      "TX Short": {
+       "law": "expired",
+       "chip": "Expired or ended",
+       "items": [
+        "ended · expired Q3 2028"
+       ]
+      },
+      "TX Delayed": {
+       "law": "repealed",
+       "chip": "Repealed",
+       "items": [
+        "repealed · canceled by repeal",
+        "repealed · canceled by repeal"
+       ]
+      },
+      "TX One": {
+       "law": "active",
+       "chip": "Mixed · 2 in force, 1 struck down",
+       "items": [
+        "inforce",
+        "struck · struck down by a court (case #1)",
+        "inforce"
+       ]
+      }
+     }
+    },
+    {
+     "step": "short-term provision expires",
+     "laws": {
+      "TX Repeal Delayed": {
+       "law": "expired",
+       "chip": "Carried out",
+       "items": [
+        "carried · carried out"
+       ]
+      },
+      "TX Short": {
+       "law": "expired",
+       "chip": "Expired or ended",
+       "items": [
+        "ended · expired Q3 2028"
+       ]
+      },
+      "TX Delayed": {
+       "law": "repealed",
+       "chip": "Repealed",
+       "items": [
+        "repealed · canceled by repeal",
+        "repealed · canceled by repeal"
+       ]
+      },
+      "TX One": {
+       "law": "active",
+       "chip": "In force",
+       "items": [
+        "inforce",
+        "inforce",
+        "inforce"
+       ]
+      }
+     }
+    },
+    {
+     "step": "repeal of a law with paused/struck provisions",
+     "laws": {
+      "TX Repeal One": {
+       "law": "expired",
+       "chip": "Carried out",
+       "items": [
+        "carried · carried out"
+       ]
+      },
+      "TX Repeal Delayed": {
+       "law": "expired",
+       "chip": "Carried out",
+       "items": [
+        "carried · carried out"
+       ]
+      },
+      "TX Short": {
+       "law": "expired",
+       "chip": "Expired or ended",
+       "items": [
+        "ended · expired Q3 2028"
+       ]
+      },
+      "TX Delayed": {
+       "law": "repealed",
+       "chip": "Repealed",
+       "items": [
+        "repealed · canceled by repeal",
+        "repealed · canceled by repeal"
+       ]
+      },
+      "TX One": {
+       "law": "repealed",
+       "chip": "Repealed",
+       "items": [
+        "repealed · repealed",
+        "repealed · repealed",
+        "repealed · repealed"
+       ]
+      }
+     }
+    },
+    {
+     "step": "hand-built: void with no record",
+     "laws": {
+      "TX Legacy": {
+       "law": "active",
+       "chip": "Unresolved",
+       "items": [
+        "unres · marked void; no court record or repeal explains it"
+       ]
+      },
+      "TX Repeal One": {
+       "law": "expired",
+       "chip": "Carried out",
+       "items": [
+        "carried · carried out"
+       ]
+      },
+      "TX Repeal Delayed": {
+       "law": "expired",
+       "chip": "Carried out",
+       "items": [
+        "carried · carried out"
+       ]
+      },
+      "TX Short": {
+       "law": "expired",
+       "chip": "Expired or ended",
+       "items": [
+        "ended · expired Q3 2028"
+       ]
+      },
+      "TX Delayed": {
+       "law": "repealed",
+       "chip": "Repealed",
+       "items": [
+        "repealed · canceled by repeal",
+        "repealed · canceled by repeal"
+       ]
+      },
+      "TX One": {
+       "law": "repealed",
+       "chip": "Repealed",
+       "items": [
+        "repealed · repealed",
+        "repealed · repealed",
+        "repealed · repealed"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "seed": 23,
+   "steps": 8,
+   "errors": 0,
+   "finalTiles": {
+    "All laws": 10,
+    "In force": 4,
+    "Scheduled": 0,
+    "Suspended": 0,
+    "Struck down": 0,
+    "Repealed": 2,
+    "Expired or ended": 1,
+    "Carried out": 2,
+    "Unresolved": 1,
+    "Mixed": 0
+   },
+   "log": [
+    {
+     "step": "enacted: in force and scheduled",
+     "laws": {
+      "TX Short": {
+       "law": "active",
+       "chip": "In force",
+       "items": [
+        "inforce"
+       ]
+      },
+      "TX Delayed": {
+       "law": "active",
+       "chip": "Scheduled",
+       "items": [
+        "sched",
+        "sched"
+       ]
+      },
+      "TX One": {
+       "law": "active",
+       "chip": "In force",
+       "items": [
+        "inforce",
+        "inforce",
+        "inforce"
+       ]
+      }
+     }
+    },
+    {
+     "step": "court pauses provision 1",
+     "laws": {
+      "TX Short": {
+       "law": "active",
+       "chip": "In force",
+       "items": [
+        "inforce"
+       ]
+      },
+      "TX Delayed": {
+       "law": "active",
+       "chip": "Scheduled",
+       "items": [
+        "sched",
+        "sched"
+       ]
+      },
+      "TX One": {
+       "law": "active",
+       "chip": "Mixed · 2 in force, 1 suspended",
+       "items": [
+        "susp · paused by a court (case #1); returns if the ruling is reversed",
+        "inforce",
+        "inforce"
+       ]
+      }
+     }
+    },
+    {
+     "step": "court strikes provision 2",
+     "laws": {
+      "TX Short": {
+       "law": "active",
+       "chip": "In force",
+       "items": [
+        "inforce"
+       ]
+      },
+      "TX Delayed": {
+       "law": "active",
+       "chip": "Scheduled",
+       "items": [
+        "sched",
+        "sched"
+       ]
+      },
+      "TX One": {
+       "law": "active",
+       "chip": "Mixed · 1 in force, 1 suspended, 1 struck down",
+       "items": [
+        "susp · paused by a court (case #1); returns if the ruling is reversed",
+        "struck · struck down by a court (case #1)",
+        "inforce"
+       ]
+      }
+     }
+    },
+    {
+     "step": "ruling on provision 1 reversed: back in force",
+     "laws": {
+      "TX Short": {
+       "law": "active",
+       "chip": "In force",
+       "items": [
+        "inforce"
+       ]
+      },
+      "TX Delayed": {
+       "law": "active",
+       "chip": "Scheduled",
+       "items": [
+        "sched",
+        "sched"
+       ]
+      },
+      "TX One": {
+       "law": "active",
+       "chip": "Mixed · 2 in force, 1 struck down",
+       "items": [
+        "inforce",
+        "struck · struck down by a court (case #1)",
+        "inforce"
+       ]
+      }
+     }
+    },
+    {
+     "step": "repeal cancels a scheduled law; repeal runs",
+     "laws": {
+      "TX Repeal Delayed": {
+       "law": "expired",
+       "chip": "Carried out",
+       "items": [
+        "carried · carried out"
+       ]
+      },
+      "TX Short": {
+       "law": "expired",
+       "chip": "Expired or ended",
+       "items": [
+        "ended · expired Q3 2028"
+       ]
+      },
+      "TX Delayed": {
+       "law": "repealed",
+       "chip": "Repealed",
+       "items": [
+        "repealed · canceled by repeal",
+        "repealed · canceled by repeal"
+       ]
+      },
+      "TX One": {
+       "law": "active",
+       "chip": "Mixed · 2 in force, 1 struck down",
+       "items": [
+        "inforce",
+        "struck · struck down by a court (case #1)",
+        "inforce"
+       ]
+      }
+     }
+    },
+    {
+     "step": "short-term provision expires",
+     "laws": {
+      "TX Repeal Delayed": {
+       "law": "expired",
+       "chip": "Carried out",
+       "items": [
+        "carried · carried out"
+       ]
+      },
+      "TX Short": {
+       "law": "expired",
+       "chip": "Expired or ended",
+       "items": [
+        "ended · expired Q3 2028"
+       ]
+      },
+      "TX Delayed": {
+       "law": "repealed",
+       "chip": "Repealed",
+       "items": [
+        "repealed · canceled by repeal",
+        "repealed · canceled by repeal"
+       ]
+      },
+      "TX One": {
+       "law": "active",
+       "chip": "In force",
+       "items": [
+        "inforce",
+        "inforce",
+        "inforce"
+       ]
+      }
+     }
+    },
+    {
+     "step": "repeal of a law with paused/struck provisions",
+     "laws": {
+      "TX Repeal One": {
+       "law": "expired",
+       "chip": "Carried out",
+       "items": [
+        "carried · carried out"
+       ]
+      },
+      "TX Repeal Delayed": {
+       "law": "expired",
+       "chip": "Carried out",
+       "items": [
+        "carried · carried out"
+       ]
+      },
+      "TX Short": {
+       "law": "expired",
+       "chip": "Expired or ended",
+       "items": [
+        "ended · expired Q3 2028"
+       ]
+      },
+      "TX Delayed": {
+       "law": "repealed",
+       "chip": "Repealed",
+       "items": [
+        "repealed · canceled by repeal",
+        "repealed · canceled by repeal"
+       ]
+      },
+      "TX One": {
+       "law": "repealed",
+       "chip": "Repealed",
+       "items": [
+        "repealed · repealed",
+        "repealed · repealed",
+        "repealed · repealed"
+       ]
+      }
+     }
+    },
+    {
+     "step": "hand-built: void with no record",
+     "laws": {
+      "TX Legacy": {
+       "law": "active",
+       "chip": "Unresolved",
+       "items": [
+        "unres · marked void; no court record or repeal explains it"
+       ]
+      },
+      "TX Repeal One": {
+       "law": "expired",
+       "chip": "Carried out",
+       "items": [
+        "carried · carried out"
+       ]
+      },
+      "TX Repeal Delayed": {
+       "law": "expired",
+       "chip": "Carried out",
+       "items": [
+        "carried · carried out"
+       ]
+      },
+      "TX Short": {
+       "law": "expired",
+       "chip": "Expired or ended",
+       "items": [
+        "ended · expired Q3 2028"
+       ]
+      },
+      "TX Delayed": {
+       "law": "repealed",
+       "chip": "Repealed",
+       "items": [
+        "repealed · canceled by repeal",
+        "repealed · canceled by repeal"
+       ]
+      },
+      "TX One": {
+       "law": "repealed",
+       "chip": "Repealed",
+       "items": [
+        "repealed · repealed",
+        "repealed · repealed",
+        "repealed · repealed"
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "failures": []
+}

@@ -1,0 +1,257 @@
+[
+  {
+    "pr": 426,
+    "commit": "a2151b313af067d293106851a781103f6e0550a6",
+    "path": "src/career.js",
+    "before": "fa73f03b9733bf22c9c1cfeddb30083c9d2deff50113cf8e43d20443cb7f4a3d",
+    "after": "e1634d5a867a173e5b9799e289b48c750ea7db395cb969ede914367a8049a320",
+    "edits": [
+      [
+        44,
+        45,
+        " const ey=C.yr==yr,qy=q%4;if(ey&&qy>=1&&C.fl===0&&!C.dead){\n  balDeadline(C);\n  // Failed filing ends this campaign before polling, primaries or payroll.\n  if(C.dead||G.camp!==C)return;\n }\n C.mv=moved(C);C.snap=snapTerms(C);C.hist.push([G.n.q,pollOf(C,C.k==\"pres\"?{st:G.home,dl:G.S[G.home].lean}:{}).sh]);if(C.hist.length>14)C.hist.shift();\n"
+      ]
+    ]
+  },
+  {
+    "pr": 430,
+    "commit": "08ee61908e42ec43beb91091d2556188622f9eae",
+    "path": "src/alliance.js",
+    "before": "a4944fb791c63e7626deb06673bcf457d4b617f9e0375a029f06bc68e4e6c554",
+    "after": "0af751ca5c372830167d1295183cb6ce20072b4f3503be09937fdd74eb5abea8",
+    "edits": [
+      [
+        56,
+        57,
+        "function mtAsk(mid){const A=wrS(),m=who(mid);if(!m||m.P||G.off<0)return;if(A.mt&&!who(A.mt.id))mtEnd(\"they are no longer available\");if(A.mt){msg=\"You already have a mentor.\";return render()}\n"
+      ],
+      [
+        61,
+        62,
+        "function mtMeet(){const A=wrS(),m=A.mt&&who(A.mt.id);if(!m){if(A.mt)mtEnd(\"they are no longer available\");msg=\"You have no mentor.\";return render()}\n"
+      ],
+      [
+        68,
+        69,
+        "function mtEnd(why){const A=wrS();if(!A.mt)return;const m=who(A.mt.id);A.mt=null;if(why)digest(m?`${m.nm} is no longer your mentor: ${why}`:\"Your mentor is no longer available. You can ask another colleague after the usual waiting period.\")}\n"
+      ],
+      [
+        73,
+        74,
+        " if(A&&A.mt){const m=who(A.mt.id);if(!m)mtEnd(\"they are no longer available\");else if(!m.id||relOf(m)<0)mtEnd(\"the relationship has soured\")}\n"
+      ]
+    ]
+  },
+  {
+    "pr": 431,
+    "commit": "da9a994c8fe447cc0eaccb04cac1b9cdef44cb31",
+    "path": "src/contest.js",
+    "before": "03a7b3d4c7ef3ba2b27efa0f6e7c083e5b634fb04ecf4f8af2377d798a963d19",
+    "after": "cd13148591a58c70c0248f6e9e939ed23ebb4c5dd1567e869534351d446d8e06",
+    "edits": [
+      [
+        133,
+        134,
+        "  // The purchase helpers debit actual NPC spending; reserving amt here would charge the campaign twice.\n  const amt=Math.round(s.cash*f);if(amt<1)continue;const opp=gen?(c.p==\"D\"?C.nom.R:c.p==\"R\"?C.nom.D:C.nom.D):(C.hop[c.p].filter(x=>x!==c)[0]);\n"
+      ]
+    ]
+  },
+  {
+    "pr": 432,
+    "commit": "1d639a1fb64ac39d99913577e57821154f134799",
+    "path": "src/beliefs.js",
+    "before": "9ed22a874bfabb6aac77a2a26c50a5c7b0ebe5797ca892de1463af92214bdee0",
+    "after": "67f53089f75e8ff008b6ee675192f158b0e5a2b50e25a6b5ec9b004b22914979",
+    "edits": [
+      [
+        62,
+        63,
+        "  else if(t==\"defense\"){add(\"defense\",sg>0?.7:-.7);add(\"spend\",sg>0?-.2:.2)}\n"
+      ]
+    ]
+  },
+  {
+    "pr": 433,
+    "commit": "2fbbf0aafcadc7e0d1fd2ae26c8704ef05ec1676",
+    "path": "src/projects.js",
+    "before": "8a14ddee7a9ad4db44e452bb0299f9185c3da2f6f4e8ff71af433d66d476f558",
+    "after": "5f7406943a49c82b4ad3e7186b37243f55513f8d69fc858b9282766fbe099c34",
+    "edits": [
+      [
+        12,
+        13,
+        "const prjEffort=l=>l&&!(l.rest>0)?Math.max(0,l.sk*Math.max(0,1-.16*l.fat)):0;\n"
+      ]
+    ]
+  },
+  {
+    "pr": 435,
+    "commit": "a93f5f7913a93a036d2e31ebfcf05684d4062916",
+    "path": "src/crew.js",
+    "before": "5acad3c279076c4bec5db68b80c3f2f45cdff30f0f733e8d7041acfcde2f5e6a",
+    "after": "629d97db9144b85bcf3eca582676ee7cb241f08be465a530d854b8150cf55873",
+    "edits": [
+      [
+        78,
+        79,
+        " if(k==\"forum\"){o.push({id:\"resp\",l:\"Answer in person at the next forum (1 slot)\"});const p=crewOf(\"press\");o.push({id:\"pr\",l:p?`Have ${p.m.nm}’s team answer in the press`:\"Have your press team answer\",lock:sxLock(!!p&&!(p.rest>0),p?\"your press leader is resting\":\"you have no press program\")});o.push({id:\"ign\",l:\"Let it go\"})}\n"
+      ],
+      [
+        80,
+        81,
+        " if(k==\"fight\"){const p=c.ld.find(l=>!(l.rest>0));o.push({id:\"me\",l:\"Go and speak yourself (1 slot)\"});o.push({id:\"send\",l:p?`Send ${p.m.nm}`:\"Send a volunteer\",lock:sxLock(!!p,c.ld.length?\"your volunteers are resting\":\"you have no one to send\")});o.push({id:\"ign\",l:\"Stay away\"})}\n"
+      ],
+      [
+        98,
+        99,
+        "  if(oid==\"pr\"){const p=crewOf(\"press\");if(!p||p.rest>0)return false;const q=p.sk*(1-.16*p.fat);ooC(\"nid\",1.5*q+.3);r.str=Math.max(0,r.str-.5*q);return end(`${p.m.nm}’s team put out a letter and got it printed. It did not settle the matter, but it was seen.`)}\n"
+      ],
+      [
+        104,
+        105,
+        "  if(oid==\"send\"){const p=c.ld.find(l=>!(l.rest>0));if(!p)return false;const q=p.sk*(1-.16*p.fat);if(rnd()<.35+.5*q){ooC(\"nid\",1.5);ooC(\"fav\",1);ooOrg(.6);if(g)g.rel=cl(g.rel+1,-100,100);p.loy=+cl(p.loy+.07,0,1).toFixed(2);rm(p.m,1,\"you trusted them to speak for you\");return end(`${p.m.nm} spoke well on ${nm} and said you would follow up. People noted that you have a team.`)}\n"
+      ]
+    ]
+  },
+  {
+    "pr": 436,
+    "commit": "be9234e3b89d23339d65df4280180a29845cff38",
+    "path": "src/candidacy.js",
+    "before": "55fcd283532f19fde9cf24693dd45c79b6c3aa60d422582389abd47918b5f60d",
+    "after": "59dcf807dc60770fd12b332f9e57cbc6ec99b4c7c2ba443c6070742557b3bbc2",
+    "edits": [
+      [
+        18,
+        19,
+        " if(k==\"seat\"){if(o==1||o==2)return{ok:0,why:\"You hold executive office; select your executive office to seek re-election.\"};if(!c&&!seatUpC(G.home,\"SH\",nx,calSeatM(\"seat\",nx)))return{ok:0,why:`No seat in your district is on the ballot in ${nx}. The next election for this seat is ${calNext(\"seat\",calSeatM(\"seat\",nx))||\"later\"}.`};if(c==\"SH\"&&!seatUpC(G.home,\"SH\",nx,G.me))return{ok:0,why:`Your seat is not on the ballot in ${nx}. In ${sn(G.home)} it carries a ${(calTerm(G.home,\"seat\")||\"two-year term\").toLowerCase()} and is next up in ${calNext(\"seat\")||\"a later year\"}.`};if(!c)return{ok:1,why:G.me.cit&&!G.me.held?\"You hold no office. Any resident who meets the legal requirements may file for the legislative seat in their district.\":\"You are between offices and may seek a legislative seat.\"};if(c==\"SS\"&&!seatUpC(G.home,\"SS\",nx,G.me))return{ok:0,why:`Your State Senate seat is not on the ballot in ${nx}; it is next up in ${calNext(\"ss\")||\"a later year\"}.`};if(c==\"USH\"&&nx%2!=0)return{ok:0,why:\"Your U.S. House seat is not on the ballot in an odd-numbered year. House elections are held in even-numbered years.\"};if(c==\"USS\"&&!G.USS.find(m=>m.P&&m.cls==clsOf(nx)))return{ok:0,why:\"Your Senate seat is not on the ballot this cycle.\"};return{ok:1,why:\"Your own seat is on the ballot.\"}}\n"
+      ]
+    ]
+  },
+  {
+    "pr": 438,
+    "commit": "688a235708b4bf38f57cc4260142239cf484f237",
+    "path": "src/politics.js",
+    "before": "44cd7a592d927e3c2edb8fc001a87fd8a46e1d55a0f6b41bbbde4d0231a1ef87",
+    "after": "ca92944b27a0d2562df73a01e0afe2c9c7ad1c213ffc7e9633803cb62cbb102b",
+    "edits": [
+      [
+        65,
+        66,
+        "function proj(s0,P,dl,title,fed,em){const A=pjBase(s0,G.n.q,em),B=JSON.parse(JSON.stringify(s0)),nB={...NATD(),u:s0.u,h:s0.h,aw:s0.w},Tq=i=>P.reduce((a,p)=>{if(p.t!=\"tariff\")return a;const st=p.dl??dl??0,en=p.len!=null?st+p.len:p.until!=null?p.until:null;return a+(i>=st&&(en==null||i<en)?p.d:0)},0),T=P.some(p=>p.t==\"tariff\"),Iq=i=>P.reduce((a,p)=>{if(p.t!=\"immig\")return a;const st=p.dl??dl??0,en=p.len!=null?st+p.len:p.until!=null?p.until:null;return a+(i>=st&&(en==null||i<en)?p.d:0)},0),TI=P.some(p=>p.t==\"immig\");\n"
+      ]
+    ]
+  },
+  {
+    "pr": 439,
+    "commit": "4ddda161b10dccdc5b9d569c03c9de95ebcc8d9b",
+    "path": "src/grassroots.js",
+    "before": "4d5d65292f06d4a1115436191c92981c3cd07ec6e42c177c4b654c5d4bac3586",
+    "after": "eccc929d0739c0df65332b69d5677edefe55722cbebcdcb7ccf60959db845552",
+    "edits": [
+      [
+        77,
+        77,
+        "// Story stages advance each quarter; an endorsement already won must not be awarded again.\nconst GRB_ENDORSED=\"The county committee voted to endorse you over its own incumbent. That almost never happens, and it will be in the newspapers.\";\nconst grCountyEndorsed=s=>!!(s.d.endorsed||(s.act||[]).some(a=>a.r===GRB_ENDORSED));\n"
+      ],
+      [
+        87,
+        88,
+        "   {id:\"end\",l:\"Ask the county committee for its endorsement\",lock:grCountyEndorsed(s)?\"the county committee already endorsed you\":sxLock(o.org>=10&&st.al>=2,\"you need a volunteer organization of 10 and two party colleagues who back you\")},{id:\"ign\",l:\"Thank them and leave it there\"}]}},\n"
+      ],
+      [
+        92,
+        93,
+        "  if(oid==\"end\"){if(grCountyEndorsed(s))return false;const p=cl(.35+(c?c.rel*.01:0)+(g.pledged?.2:0)-(g.outsider?.3:0)+.02*o.org,.1,.85);if(rnd()<p){s.d.endorsed=1;ooC(\"end\",.8);if(c)remember(c,\"help\",3,\"you earned the county committee’s endorsement\",0);pchron(\"Won the county committee’s endorsement\");return GRB_ENDORSED}\n"
+      ]
+    ]
+  },
+  {
+    "pr": 441,
+    "commit": "41fc864321db4e43c683d7be876edd381e5c2045",
+    "path": "src/story.js",
+    "before": "7db88a0194fe56991b17375aa9646f914b69eb5e05723922b6576b248011aaa4",
+    "after": "d037f8a57eda522dc55ce7c13fc2be07ebc3ac6302b88cfeca012e407281f576",
+    "edits": [
+      [
+        131,
+        133,
+        "  // Keep historical random draws, but only the current officeholder can initiate new gubernatorial events.\n  if(q%4==(m.id%4)&&rnd()<.3&&m.p!=(G.n.pp||\"R\")&&G.n.q>8&&(m.fs==null||G.n.q-m.fs>8)&&(G.n.tf>4||G.F&&G.F.def>7)&&who(X.gv[st])===m){m.fs=G.n.q;const issue=G.n.tf>4?\"tariffs\":\"deficits\",t=[`Gov. ${m.nm} of ${sn(st)} attacks the President’s ${issue}`,`${m.nm} of ${sn(st)} blames Washington’s ${issue} for the state’s bills`,`Governor ${m.nm} breaks with the White House over ${issue}`][m.id%3];news(t,`The ${m.p==\"D\"?\"Democratic\":\"Republican\"} governor says ${sn(st)} is paying the price: unemployment ${f1(s.u)}%.`);chron(m,t);alog('state',`${t}.`,{w:1,st,ids:[m.id]})}\n  if(!m.sc&&rnd()<.004&&who(X.gv[st])===m){m.sc=1;const sn2=s.ec.ind.length;chron(m,\"Ethics investigation opened\");news([`Ethics probe targets Gov. ${m.nm}`,`${m.nm} faces an ethics investigation in ${sn(st)}`,`Investigation opened into Gov. ${m.nm}’s donors`][m.id%3],`Investigators in ${sn(st)} are examining campaign donations and a state contract; the governor denies wrongdoing.`);m.ap=cl(m.ap-8,15,85)}}\n"
+      ]
+    ]
+  },
+  {
+    "pr": 442,
+    "commit": "49a5ee115808ae321a49e424d1c5a8eb1e6caecc",
+    "path": "src/courts.js",
+    "before": "28410e8a9f55b3addbb78ecd4e19bde46f7c19d98cf4be232389750da593836e",
+    "after": "49afe167d98a4eee473265f05c9ccdfa8c7cdaca1de2aad63ba61e1f2753fda4",
+    "edits": [
+      [
+        58,
+        59,
+        " if(c.st==\"trial\"||c.st==\"appeal\"||c.st==\"sc\"){const tier=c.st==\"trial\"?0:c.st==\"appeal\"?1:2,prev=c.inv.slice(),r=ctRule(c,tier,0),tie=tier==2&&r.vt.some(x=>x.y==x.n),inv=r.vt.filter(x=>tier==2&&x.y==x.n?prev.includes(x.pv.i):x.inv).map(x=>x.pv.i);\n"
+      ]
+    ]
+  },
+  {
+    "pr": 444,
+    "commit": "222ac3fb197aa71218ed3debb40e8697c35edefa",
+    "path": "src/justice.js",
+    "before": "d2c6f4d44a6e7a9f275382d8438a7f3e403d01f31770a185bae45a22caf6098a",
+    "after": "bf167262ac94be7ea91b41da4040179f5b3a19a7c3b7f5051aa4c6777b30bb51",
+    "edits": [
+      [
+        70,
+        71,
+        " let inm=jsum(J.inm);J.oc=inm/Math.max(1,J.cap);\n"
+      ],
+      [
+        73,
+        74,
+        " if(J.over>=6){const f=.18;for(const c of JCN)J.inm[c]*=1-f;J.over=0;J.ord=G.n.q;if(real){const t=`A federal judge orders ${sn(s.id)} to cut its prison population`;news(t,`Prisons held ${Math.round(J.oc*100)}% of capacity for a year and a half. Roughly ${Math.round(inm*f).toLocaleString(\"en-US\")} prisoners are released early under supervision.`);alog(\"crisis\",`${sn(s.id)}: a court orders early release of about ${Math.round(inm*f).toLocaleString(\"en-US\")} prisoners from overcrowded prisons.`,{w:2,st:s.id})}\n  // The order's news uses the pre-release count above; the closing ledger and history must use the actual remaining prisoners.\n  inm=jsum(J.inm);J.oc=inm/Math.max(1,J.cap)}\n"
+      ]
+    ]
+  },
+  {
+    "pr": 445,
+    "commit": "907d0a6d11666dd6bfee5786a85287bc61d8bd15",
+    "path": "src/exec.js",
+    "before": "c36da1fa51c5b8e98fa3cb349cc88e342ceb853f5ef48524f15fb05c6b16d7ed",
+    "after": "b3e5dfe75fe5f137f0da680782ef02f910dbb61245b7f10915f32314dd75b7ec",
+    "edits": [
+      [
+        156,
+        157,
+        " // When no executive decision is offered, the NPC response still takes place.\n else npcDisaster(d)}\n"
+      ]
+    ]
+  },
+  {
+    "pr": 446,
+    "commit": "16071bcf718b3a38c177afac065d16cab69bb3cf",
+    "path": "src/foreign.js",
+    "before": "a2cfbaab4586b6c1e933829854f63c663d73c9cfed966774e7f873882598a91c",
+    "after": "485a30ad09000072f338167630f9ee3df41c093d14913ee91e6a013901594437",
+    "edits": [
+      [
+        61,
+        62,
+        "  if(!s.d.res&&!PLPRES()&&age>=2){const o=f.rd>=20&&(f.rd>=55||frH(f,3,G.n.q)<.35)?\"deploy\":\"talks\";sxLog(s,frFx(s,o))}\n"
+      ]
+    ]
+  },
+  {
+    "pr": 429,
+    "commit": "cff6e46b78628a22776581ffa17d9ad4248784ff",
+    "path": "src/ui.js",
+    "before": "4dd42cd1eeb21149745c5eef6179a212b01bcff190ab21f559d7d13c4d64e429",
+    "after": "8ad725b3fbb4de4cda0a3347f081c19125e8d990d935d2eca5869e665d827ca2",
+    "edits": [
+      [
+        127,
+        127,
+        "   // The original renderer replaces the shell on a tab change, so the scroll container starts at the top. A reused shell must match that, while same-tab renders keep the restored scroll position.\n   if(tab!==LT)main.scrollTop=0;\n"
+      ]
+    ]
+  }
+]

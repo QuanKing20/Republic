@@ -1,0 +1,161 @@
+{
+  "query": "?",
+  "checks": [
+    {
+      "tag": "1440 Office",
+      "off": true,
+      "actions": true,
+      "overflow": true,
+      "fonts": true,
+      "readable": true,
+      "clip": true
+    },
+    {
+      "tag": "1440 Stories",
+      "off": true,
+      "actions": true,
+      "overflow": true,
+      "fonts": true,
+      "readable": true,
+      "clip": true
+    },
+    {
+      "tag": "1440 People",
+      "off": true,
+      "actions": true,
+      "overflow": true,
+      "fonts": true,
+      "readable": true,
+      "clip": true
+    },
+    {
+      "tag": "1440 Elections",
+      "off": true,
+      "actions": true,
+      "overflow": true,
+      "fonts": true,
+      "readable": true,
+      "clip": true
+    },
+    {
+      "tag": "1440 Legislature",
+      "off": true,
+      "actions": true,
+      "overflow": true,
+      "fonts": true,
+      "readable": true,
+      "clip": true
+    },
+    {
+      "tag": "1440 Draft",
+      "off": true,
+      "actions": true,
+      "overflow": true,
+      "fonts": true,
+      "readable": true,
+      "clip": true
+    },
+    {
+      "tag": "1440 Laws",
+      "off": true,
+      "actions": true,
+      "overflow": true,
+      "fonts": true,
+      "readable": true,
+      "clip": true
+    },
+    {
+      "tag": "1440 Executive",
+      "off": true,
+      "actions": true,
+      "overflow": true,
+      "fonts": true,
+      "readable": true,
+      "clip": true
+    },
+    {
+      "tag": "1440 Courts",
+      "off": true,
+      "actions": true,
+      "overflow": true,
+      "fonts": true,
+      "readable": true,
+      "clip": true
+    },
+    {
+      "tag": "1440 Justice",
+      "off": true,
+      "actions": true,
+      "overflow": true,
+      "fonts": true,
+      "readable": true,
+      "clip": true
+    },
+    {
+      "tag": "1440 State",
+      "off": true,
+      "actions": true,
+      "overflow": true,
+      "fonts": true,
+      "readable": true,
+      "clip": true
+    },
+    {
+      "tag": "1440 Economy",
+      "off": true,
+      "actions": true,
+      "overflow": true,
+      "fonts": true,
+      "readable": true,
+      "clip": true
+    },
+    {
+      "tag": "1440 Energy",
+      "off": true,
+      "actions": true,
+      "overflow": true,
+      "fonts": true,
+      "readable": true,
+      "clip": true
+    },
+    {
+      "tag": "1440 News",
+      "off": true,
+      "actions": true,
+      "overflow": true,
+      "fonts": true,
+      "readable": true,
+      "clip": true
+    },
+    {
+      "tag": "1440 History",
+      "off": true,
+      "actions": true,
+      "overflow": true,
+      "fonts": true,
+      "readable": true,
+      "clip": true
+    }
+  ],
+  "errors": [],
+  "browser": "158.0.8127.0",
+  "pass": true,
+  "raw_receipt_sha256": "3ba556041002a6fe8c50ee27c8ba59903e1a4644e1c536a67bfc86cb5fb10aa0",
+  "metrics": {
+    "before": {
+      "cases": 15,
+      "tiny": 223,
+      "visible": 1057
+    },
+    "off": {
+      "cases": 15,
+      "tiny": 223,
+      "visible": 1057
+    },
+    "after": {
+      "cases": 15,
+      "tiny": 0,
+      "visible": 1069
+    }
+  }
+}

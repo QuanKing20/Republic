@@ -26,7 +26,16 @@ function staticChecks(root = ROOT) {
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8"), inHtml = [...html.matchAll(/src="src\/([\w-]+)\.js"/g)].map(m => m[1]);
   const har = fs.readFileSync(path.join(root, "tests/harness.js"), "utf8"), order = (har.match(/ORDER\s*=\s*\[([^\]]*)\]/) || [, ""])[1].match(/"([\w-]+)"/g) || []; const inOrder = order.map(s => s.replace(/"/g, ""));
   for (const m of inHtml) { if (!files.includes(m + ".js")) out.push(mk("static.modules", "critical", "index.html loads a missing file", "Every script tag points at an existing module.", `src/${m}.js does not exist`, ["index.html"], "Remove the tag or add the file.", "missing:" + m)); if (!inOrder.includes(m) && m !== "main" && m !== "mapdata_") out.push(mk("static.modules", "high", "Module is not in tests/harness.js ORDER", "New modules are added to index.html AND ORDER (CLAUDE.md).", `${m} is loaded by the game but never by the tests`, ["tests/harness.js:ORDER"], "Add the module name to ORDER at the same relative position.", "order:" + m)); }
-  for (const f of files) { const m = f.replace(/\.js$/, ""); if (!inHtml.includes(m)) out.push(mk("static.modules", "medium", "Source file is not loaded by index.html", "Every src module is loaded by the game.", `${f} is never loaded`, ["src/" + f], "Add a script tag or delete the file.", "orphan:" + m)); }
+  // Literal worker entry points are loaded in separate browser execution contexts, not script tags.
+  const workerEntries = new Set();
+  for (const m of inHtml.filter(m=>files.includes(m+".js"))) {
+    const code=fs.readFileSync(path.join(src,m+".js"),"utf8");
+    for(const match of code.matchAll(/\bnew\s+Worker\s*\(\s*["']src\/([\w-]+)\.js["']\s*[,)]/g)){
+      const w=match[1];if(files.includes(w+".js"))workerEntries.add(w);
+      else out.push(mk("static.modules","critical","Worker points at a missing file","Every literal Worker entry point exists.",`src/${w}.js does not exist`,["src/"+m+".js"],"Restore the worker file.","missing-worker:"+w));
+    }
+  }
+  for (const f of files) { const m = f.replace(/\.js$/, ""); if (!inHtml.includes(m) && !workerEntries.has(m)) out.push(mk("static.modules", "medium", "Source file is not loaded by index.html", "Every src module is loaded by the game.", `${f} is never loaded`, ["src/" + f], "Add a script tag or delete the file.", "orphan:" + m)); }
   // relative order must agree for modules both lists contain
   const common = inHtml.filter(m => inOrder.includes(m)), seq = common.map(m => inOrder.indexOf(m)); for (let i = 1; i < seq.length; i++) if (seq[i] < seq[i - 1]) { out.push(mk("static.modules", "medium", "Load order differs between index.html and tests/harness.js", "Same relative order in both lists.", `${common[i - 1]} then ${common[i]} in index.html, reversed in ORDER`, ["tests/harness.js:ORDER", "index.html"], "Reorder ORDER to match index.html.", "ordering")); break; }
   // 3. forbidden APIs (CLAUDE.md: seeded rnd() only; no fetch/network in an offline game)

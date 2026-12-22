@@ -1,0 +1,106 @@
+name: Studio 2035 portraits and field purchase qualification
+on:
+  push:
+    branches: [chatgpt/studio-field-portraits-1221]
+permissions:
+  contents: read
+concurrency:
+  group: studio-2035-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  chromium:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact candidate before browser installation
+        run: node candidate-qa/verify-studio-2035.cjs desktop-preview
+      - name: Preserve exact parent save portrait assignments
+        shell: bash
+        run: |
+          git worktree add --detach ../republic-parent c55b53d79070d2c259c811713ec08405164e62db
+          git worktree add --detach ../republic-2034 07424ac8ab3a23a31e9774aa82c596311ea9bc9c
+          node candidate-qa/studio-2035-cross-save.cjs ../republic-2034/desktop-preview desktop-preview
+      - name: Natural campaign, legacy endorsements and deterministic replay
+        run: node candidate-qa/campaign-depth-desktop.cjs desktop-preview
+      - name: Paired effort calibration across six naturally resolved elections
+        run: node candidate-qa/campaign-depth-calibration.cjs desktop-preview
+      - name: Native allocation parity and scale
+        run: node candidate-qa/portrait-ranking-2035-parity.cjs desktop-preview portrait-ranking-native.json
+      - name: Install pinned Playwright in runner temporary directory
+        id: browser_install
+        shell: bash
+        run: |
+          npm install --prefix "$RUNNER_TEMP/republic-browser" --no-save --ignore-scripts playwright@1.62.1
+          echo "NODE_PATH=$RUNNER_TEMP/republic-browser/node_modules" >> "$GITHUB_ENV"
+          if [ "$RUNNER_OS" = "Linux" ]; then
+            node "$RUNNER_TEMP/republic-browser/node_modules/playwright/cli.js" install --with-deps chromium
+          else
+            node "$RUNNER_TEMP/republic-browser/node_modules/playwright/cli.js" install chromium
+          fi
+      - name: Actual Chromium allocation parity and scale
+        if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
+        run: node candidate-qa/portrait-ranking-2035-browser.cjs desktop-preview portrait-ranking-browser.json
+      - name: Qualify decoded portraits and all desktop tabs
+        if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
+        env:
+          STUDIO_SHOTS: studio-shots
+          REPUBLIC_SHOTS: studio-shots/all-tabs
+        run: node candidate-qa/studio-2035-browser.cjs desktop-preview browser-receipt.json
+      - name: Native campaign endorsement panel and profile
+        if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
+        env:
+          STUDIO_SHOTS: studio-shots
+        run: node candidate-qa/campaign-depth-browser.cjs desktop-preview
+      - name: Native field purchase and actual quote geometry
+        if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
+        env:
+          STUDIO_SHOTS: studio-shots
+        run: node candidate-qa/ch117-field-browser.cjs desktop-preview
+      - name: Compare cabinet portrait readability and exact profile state
+        if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
+        env:
+          STUDIO_SHOTS: studio-shots
+        run: node candidate-qa/executive-portrait-readability-2029.cjs desktop-preview executive-portrait-receipt.json
+      - name: Exercise desktop layouts and save parity
+        if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
+        run: node candidate-qa/graphics-showcase/graphics-review.cjs desktop-preview graphics-receipt.json
+      - name: Verify the age slider and organizer route
+        if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
+        run: node candidate-qa/studio-2035-generations-browser.cjs desktop-preview
+      - name: Compare actual creator typography and geometry with exact parent CSS
+        if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
+        env:
+          STUDIO_SHOTS: studio-shots
+        run: node candidate-qa/studio-2034-creator-geometry.cjs desktop-preview ../republic-parent/desktop-preview
+      - name: Recover the same portrait through all seven paintings
+        if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
+        run: node candidate-qa/studio-2035-portrait-recovery.cjs desktop-preview patched
+      - name: Archive interaction, visual comparison and save parity
+        if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
+        env:
+          STUDIO_SHOTS: studio-shots
+        run: node candidate-qa/archive-polish-browser.cjs desktop-preview
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: studio-receipts-${{ matrix.os }}
+          path: |
+            studio-shots
+            browser-receipt.json
+            graphics-receipt.json
+            creator-geometry-receipt.json
+            archive-polish-receipt.json
+            executive-portrait-receipt.json
+            portrait-ranking-native.json
+            portrait-ranking-browser.json

@@ -1,0 +1,20 @@
+/* CH103 scoped comparison, distinct geographic workspace. */
+html[data-ch103="1"] main.view[data-screen="State"] .nation-atlas > h3{gap:8px;flex-wrap:wrap}
+html[data-ch103="1"] .nation-atlas .c103-state-pick{display:flex;align-items:center;gap:12px;padding:8px 0 12px;font-size:13px;color:#dbe3e9}
+html[data-ch103="1"] .c103-state-pick select{flex:1;min-width:0;max-width:260px;font-size:14px}
+html[data-ch103="1"] .nation-atlas path.st:focus-visible{stroke:#fff;stroke-width:3px;outline:none;filter:drop-shadow(0 0 3px #cfb47c)}
+html[data-ch103="1"] .nation-state-record:has(.c103-dossier){border-top:3px solid #c7ad75;padding:18px}
+html[data-ch103="1"] .c103-record-head{display:flex;align-items:baseline;gap:10px;justify-content:space-between;flex-wrap:wrap;margin:0 0 12px}
+html[data-ch103="1"] .c103-record-head h3{font-family:var(--serif);font-size:26px;line-height:1.2;margin:0;color:#ece3cc;border:0;padding:0}
+html[data-ch103="1"] .c103-record-head span{font-size:13px;color:#c7ad75}
+html[data-ch103="1"] .c103-comparison{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px;line-height:1.3}
+html[data-ch103="1"] .c103-comparison th,html[data-ch103="1"] .c103-comparison td{padding:10px 5px;border-bottom:1px solid #41535c;vertical-align:middle}
+html[data-ch103="1"] .c103-comparison thead th{color:#d9c69e;font-size:12px;overflow-wrap:normal}
+html[data-ch103="1"] .c103-comparison tbody th{font-weight:normal;color:#c6d0d7;text-align:left}
+html[data-ch103="1"] .c103-comparison td,html[data-ch103="1"] .c103-comparison thead th:not(:first-child){text-align:right}
+html[data-ch103="1"] .c103-comparison td{font-weight:600;color:#f2ede3}
+html[data-ch103="1"] .c103-comparison td:last-child:not(:nth-child(2)){color:#c9cfbf}
+html[data-ch103="1"] .c103-note{font-size:12px;color:#c1cbd2;line-height:1.45;margin:10px 0}
+html[data-ch103="1"] .c103-notes{margin:14px 0 0;padding:12px;background:#14222a;border-left:2px solid #937c52}
+html[data-ch103="1"] .c103-notes h4{font-size:13px;color:#e5cda0;margin:0 0 6px}
+html[data-ch103="1"] .c103-notes p{font-size:13px;color:#c8d2d9;line-height:1.45;margin:0 0 7px}

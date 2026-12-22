@@ -1,0 +1,10 @@
+# V12 judicial docket and argument lifecycle
+Scope claim #65 comment 7894429384. Base: #471 8ce7ced3bd07e033d749592079e901d219ecf2d3 and exact V12 archive SHA256 8898f311b90b433647d6c8bcc2c0d96a39d5a8ce074c71b6b2887b37fe89f12b. No changes to production files or historical pins.
+
+Extract the exact V12 ZIP into a new directory. Run `python tools/combined/court-docket/patch.py Game` (guarded against the six exact input digests; patches only the extracted runtime). Run `node tools/combined/court-docket/vm-test.cjs Game patched` from a directory with a scratch `work/` directory. The browser test additionally requires Playwright and a functional Chromium (`CHROMIUM_EXECUTABLE` optional). Run `node tools/combined/court-docket/test.cjs Game patched work`.
+
+Defects: legislative court decisions dismissed by executive role guard; an unanswered appeal can reuse the same inbox key and block the Supreme Court decision; expired prompts may act after the intended hearing; early closures falsely display all stages complete; preliminary orders shown as final merits rulings; tied Supreme Court votes display invalid results; moot outcomes shown as affirmed provisions. Implement stage-scoped prompts, settle pending choices before hearing, validate current player authority, render history-based stages and outcomes with labelled vote split meters.
+
+Evidence: controlled state fixtures using actual newGame, ctOpen, inboxAct, ctAdv, caseH and saveText/loadText in Node 24 VM; not a natural campaign and not pixel validation. Imported runtime manifest verifies all 852 entries; local loopback served five tested paths HTTP 200. 858 files, 6 changed (4 gameplay/UI + 2 integrity), 693 assets identical, zero added/deleted. Chromium wrapper present but binary missing; browser test not qualified. Existing full suite, independent visual review and Windows pending.
+
+Output: Republic-CH110-V12-Courts.zip; archive SHA256 ef549914e78b9c3109df908b7ef49be56d0ac9d4d4c190737aa4444095cc8522; manifest SHA256 8e3907d761e3be2ddb98e5d51ab7b315a3b0713f191c9cf25c9c4cc980e6a831.

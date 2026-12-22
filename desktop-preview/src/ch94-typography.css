@@ -1,0 +1,45 @@
+/* Desktop readability, scoped to the CH94 comparison. No Executive/Justice changes. */
+html[data-ch94] main.view[data-screen="Office"] h3.ch79-readable b,
+html[data-ch94] main.view[data-screen="Elections"] .pb,
+html[data-ch94] main.view[data-screen="Legislature"] .lgx-star,
+html[data-ch94] main.view[data-screen="Legislature"] svg text.hs,
+html[data-ch94] main.view[data-screen="State"] .nation-metric-indicator,
+html[data-ch94] main.view:is([data-screen="Economy"],[data-screen="Energy"],[data-screen="History"]) .ch59-dateline b,
+html[data-ch94] main.view[data-screen="Economy"] svg.chart text.ax{font-size:12px!important}
+
+/* Desktop editorial system: keep the Chamber's seat map, portrait crops and
+   chart labels intact. Roles below are text, not a blanket re-sizing of cards. */
+@media(min-width:1000px){
+html[data-ch94="1"][data-ch79="on"] .shell main.view{
+ --rp-caption:max(12px,calc(12px * var(--ts,1)));
+ --rp-prose:max(14px,calc(14px * var(--ts,1)));
+}
+html[data-ch94="1"][data-ch79="on"] .shell main.view :is(button,input,select,textarea){
+ font-family:var(--sans)!important;
+}
+html[data-ch94="1"][data-ch79="on"] .shell main.view :is(.command-kicker,.cir-kicker,.report-hero-heading small,.scene-heading small,.dfl){
+ font-size:var(--rp-caption)!important;line-height:1.4!important;letter-spacing:.065em!important;
+}
+html[data-ch94="1"][data-ch79="on"] .shell main.view :is(.kp small,.kp span,.ch59-dateline b){
+ font-size:var(--rp-caption)!important;line-height:1.4!important;overflow-wrap:break-word;
+}
+html[data-ch94="1"][data-ch79="on"] .shell main.view :is(.kp b,.k b,.ch76-reading strong,.ch76-bar b,.ch57-count){
+ font-variant-numeric:tabular-nums lining-nums;letter-spacing:0;
+}
+/* Narrative, legal and institutional screens: deliberate, readable prose. */
+html[data-ch94="1"][data-ch79="on"] .shell main.view:is([data-screen="Office"],[data-screen="Stories"],[data-screen="People"],[data-screen="Elections"],[data-screen="Draft"],[data-screen="Laws"],[data-screen="Executive"],[data-screen="Courts"],[data-screen="News"],[data-screen="History"]) :is(.c>p,.case-stakes p,.story-now p,.case-history small,.career-brief p){
+ font-family:var(--sans);font-size:var(--rp-prose);line-height:1.55;overflow-wrap:break-word;
+}
+/* Analytical screens and legislative workspace: comparable numbers, clear labels. */
+html[data-ch94="1"][data-ch79="on"] .shell main.view:is([data-screen="Legislature"],[data-screen="Justice"],[data-screen="State"],[data-screen="Economy"],[data-screen="Energy"]) :is(.economic-breakdown,.just-brief p,.nation-metric-indicator,.ch59-dateline,.ch76-head>span){
+ font-family:var(--sans);font-size:var(--rp-caption);line-height:1.45;font-variant-numeric:tabular-nums;
+}
+/* Section headings maintain natural case and don't acquire excess tracking.
+   Exclude Legislature's custom chamber panels and seating labels. */
+html[data-ch94="1"][data-ch79="on"] .shell main.view:not([data-screen="Legislature"]) .c>h3{
+ letter-spacing:.015em!important;line-height:1.35;overflow-wrap:break-word;
+}
+html[data-ch94="1"][data-ch79="on"] .shell main.view[data-screen="Stories"] :is(.decision-heading>small,.decision-group-label,.opt-cost){
+ font-size:var(--rp-caption)!important;line-height:1.4!important;letter-spacing:.02em!important;
+}
+}

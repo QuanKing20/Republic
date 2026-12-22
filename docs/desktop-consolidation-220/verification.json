@@ -1,0 +1,96 @@
+{
+  "consolidation": {
+    "branch": "freebuff/desktop-consolidation-220",
+    "base": "44290682ccc82a391f35aafb104a05752198f446",
+    "parts": ["219", "220"],
+    "gameplayFilesChanged": 0,
+    "saveVersion": 11,
+    "contractBlob": "49ee215f4aeaf9f8bfe469f1c6a2fc0de615b5c9"
+  },
+  "review": {
+    "pr220": {
+      "revision": "c6e6ae5dd19f14dc836082a049500b43dfeb154e",
+      "base": "f933a28c250175a2d8c5ee59f637806b294396a9",
+      "ancestorOfAccepted216": "44290682",
+      "verdict": "accepted in substance for distribution tooling",
+      "files": 9,
+      "gameplayFilesChanged": 0
+    }
+  },
+  "environment": {
+    "os": "Windows 10.0.26300",
+    "node": "v26.14.0",
+    "playwright": "1.65.2",
+    "chromium": "159.0.8154.6",
+    "msedge": "159.0.4402.55"
+  },
+  "focusedTests": {
+    "political": { "tests": 80, "pass": 80, "fail": 0, "skipped": 0 },
+    "desktop": { "tests": 7, "pass": 7, "fail": 0, "skipped": 0 }
+  },
+  "negativeControls": {
+    "damaged": 81,
+    "detected": 81,
+    "matchesPublished": true,
+    "falseSuccessBefore": 35,
+    "falseDefeatBefore": 13,
+    "before": {
+      "interaction-failure": 12,
+      "coverage-gap": 21,
+      "legislative-slice-reached": 35,
+      "political-defeat": 13
+    },
+    "after": {
+      "interaction-failure": 12,
+      "coverage-gap": 27,
+      "integrity-failure": 42
+    }
+  },
+  "sixCareers": {
+    "accepted": true,
+    "hardenedAccept": true,
+    "cases": [
+      { "state": "CA", "seed": 12, "mode": 0, "status": "legislative-slice-reached", "agreements": 4, "ms": 40595 },
+      { "state": "CA", "seed": 12, "mode": 1, "status": "legislative-slice-reached", "agreements": 4, "ms": 41700 },
+      { "state": "CA", "seed": 12, "mode": 2, "status": "legislative-slice-reached", "agreements": 4, "ms": 49830 },
+      { "state": "OH", "seed": 8, "mode": 0, "status": "legislative-slice-reached", "agreements": 1, "ms": 50004 },
+      { "state": "OH", "seed": 8, "mode": 1, "status": "legislative-slice-reached", "agreements": 1, "ms": 50682 },
+      { "state": "OH", "seed": 8, "mode": 2, "status": "legislative-slice-reached", "agreements": 1, "ms": 49068 }
+    ]
+  },
+  "fullSuite": {
+    "command": "node --test tests/",
+    "tests": 1480,
+    "pass": 1480,
+    "fail": 0,
+    "skipped": 0,
+    "durationMs": 234821.8922
+  },
+  "packaging": {
+    "platform": "win32",
+    "verdict": "PASS",
+    "stepsPassed": 10,
+    "stepsTotal": 10,
+    "files": 588,
+    "zipBytes": 14603972,
+    "zipSha256": "7c35d3d681abbc8231b08fa25b4edd2a0a3fb743fe2967d6163fe9cfa0ba7e52",
+    "deterministicRebuild": true,
+    "osExtraction": "588 files identical",
+    "offlineRestart": "quarter 8, 1449937 saved characters identical in Edge and Chromium"
+  },
+  "graphicalPreservation": {
+    "renderingInputs": "byte-identical to 44290682",
+    "artPreviewExit": 0,
+    "structuralRecords": { "total": 50, "identicalExcludingTiming": 50 },
+    "pngByteIdentical": 118,
+    "pngTotal": 136,
+    "sameTreeControlDifferences": 20,
+    "consolidationDifferencesInsideUnstableClass": 18,
+    "verdict": "no rendering change; capture set is not byte-stable on this host"
+  },
+  "holdout": {
+    "ran": false,
+    "reason": "Command failed: git diff --exit-code 53d2620b74f30faf434df04aa1d1fa345883a5f9 HEAD -- src assets index.html",
+    "releaseAuthority": false
+  }
+}

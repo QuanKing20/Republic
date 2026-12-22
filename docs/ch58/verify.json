@@ -1,0 +1,596 @@
+{
+ "schema": "republic-ch58-verify/1",
+ "axe": [
+  {
+   "mode": "off",
+   "size": "1280x720",
+   "screen": "creator",
+   "v": []
+  },
+  {
+   "mode": "off",
+   "size": "1280x720",
+   "screen": "press",
+   "v": []
+  },
+  {
+   "mode": "off",
+   "size": "1280x720",
+   "screen": "executive",
+   "v": []
+  },
+  {
+   "mode": "off",
+   "size": "1280x720",
+   "screen": "draft",
+   "v": []
+  },
+  {
+   "mode": "off",
+   "size": "1440x900",
+   "screen": "creator",
+   "v": []
+  },
+  {
+   "mode": "off",
+   "size": "1440x900",
+   "screen": "press",
+   "v": []
+  },
+  {
+   "mode": "off",
+   "size": "1440x900",
+   "screen": "executive",
+   "v": []
+  },
+  {
+   "mode": "off",
+   "size": "1440x900",
+   "screen": "draft",
+   "v": []
+  },
+  {
+   "mode": "off",
+   "size": "1920x1080",
+   "screen": "creator",
+   "v": []
+  },
+  {
+   "mode": "off",
+   "size": "1920x1080",
+   "screen": "press",
+   "v": []
+  },
+  {
+   "mode": "off",
+   "size": "1920x1080",
+   "screen": "executive",
+   "v": []
+  },
+  {
+   "mode": "off",
+   "size": "1920x1080",
+   "screen": "draft",
+   "v": []
+  },
+  {
+   "mode": "off",
+   "size": "2560x1600",
+   "screen": "creator",
+   "v": []
+  },
+  {
+   "mode": "off",
+   "size": "2560x1600",
+   "screen": "press",
+   "v": []
+  },
+  {
+   "mode": "off",
+   "size": "2560x1600",
+   "screen": "executive",
+   "v": []
+  },
+  {
+   "mode": "off",
+   "size": "2560x1600",
+   "screen": "draft",
+   "v": []
+  },
+  {
+   "mode": "off",
+   "size": "200%@1440",
+   "screen": "creator",
+   "v": []
+  },
+  {
+   "mode": "off",
+   "size": "200%@1280",
+   "screen": "creator",
+   "v": []
+  },
+  {
+   "mode": "on",
+   "size": "1280x720",
+   "screen": "creator",
+   "v": []
+  },
+  {
+   "mode": "on",
+   "size": "1280x720",
+   "screen": "press",
+   "v": []
+  },
+  {
+   "mode": "on",
+   "size": "1280x720",
+   "screen": "executive",
+   "v": []
+  },
+  {
+   "mode": "on",
+   "size": "1280x720",
+   "screen": "draft",
+   "v": []
+  },
+  {
+   "mode": "on",
+   "size": "1440x900",
+   "screen": "creator",
+   "v": []
+  },
+  {
+   "mode": "on",
+   "size": "1440x900",
+   "screen": "press",
+   "v": []
+  },
+  {
+   "mode": "on",
+   "size": "1440x900",
+   "screen": "executive",
+   "v": []
+  },
+  {
+   "mode": "on",
+   "size": "1440x900",
+   "screen": "draft",
+   "v": []
+  },
+  {
+   "mode": "on",
+   "size": "1920x1080",
+   "screen": "creator",
+   "v": []
+  },
+  {
+   "mode": "on",
+   "size": "1920x1080",
+   "screen": "press",
+   "v": []
+  },
+  {
+   "mode": "on",
+   "size": "1920x1080",
+   "screen": "executive",
+   "v": []
+  },
+  {
+   "mode": "on",
+   "size": "1920x1080",
+   "screen": "draft",
+   "v": []
+  },
+  {
+   "mode": "on",
+   "size": "2560x1600",
+   "screen": "creator",
+   "v": []
+  },
+  {
+   "mode": "on",
+   "size": "2560x1600",
+   "screen": "press",
+   "v": []
+  },
+  {
+   "mode": "on",
+   "size": "2560x1600",
+   "screen": "executive",
+   "v": []
+  },
+  {
+   "mode": "on",
+   "size": "2560x1600",
+   "screen": "draft",
+   "v": []
+  },
+  {
+   "mode": "on",
+   "size": "200%@1440",
+   "screen": "creator",
+   "v": []
+  },
+  {
+   "mode": "on",
+   "size": "200%@1280",
+   "screen": "creator",
+   "v": []
+  }
+ ],
+ "keyboard": [
+  {
+   "mode": "off",
+   "size": "1280x720",
+   "screen": "creator",
+   "stops": 14,
+   "noRing": [],
+   "order": "INPUT|World seed (optional > ASIDE|Candidate preview > BUTTON|← Back > BUTTON|Begin your career → > BUTTON|A Civic > BUTTON|B Gazette > BUTTON|C Chamber > BUTTON|Designs > BUTTON|✓ Portrait > BUTTON|✓ Identity > BUTTON|✓ Politics > BUTTON|✓ Background > BUTTON|✓ Home state > BUTTON|06 Review"
+  },
+  {
+   "mode": "off",
+   "size": "1440x900",
+   "screen": "creator",
+   "stops": 13,
+   "noRing": [],
+   "order": "INPUT|World seed (optional > BUTTON|← Back > BUTTON|Begin your career → > BUTTON|A Civic > BUTTON|B Gazette > BUTTON|C Chamber > BUTTON|Designs > BUTTON|✓ Portrait > BUTTON|✓ Identity > BUTTON|✓ Politics > BUTTON|✓ Background > BUTTON|✓ Home state > BUTTON|06 Review"
+  },
+  {
+   "mode": "off",
+   "size": "1920x1080",
+   "screen": "creator",
+   "stops": 13,
+   "noRing": [],
+   "order": "INPUT|World seed (optional > BUTTON|← Back > BUTTON|Begin your career → > BUTTON|A Civic > BUTTON|B Gazette > BUTTON|C Chamber > BUTTON|Designs > BUTTON|✓ Portrait > BUTTON|✓ Identity > BUTTON|✓ Politics > BUTTON|✓ Background > BUTTON|✓ Home state > BUTTON|06 Review"
+  },
+  {
+   "mode": "off",
+   "size": "2560x1600",
+   "screen": "creator",
+   "stops": 13,
+   "noRing": [],
+   "order": "INPUT|World seed (optional > BUTTON|← Back > BUTTON|Begin your career → > BUTTON|A Civic > BUTTON|B Gazette > BUTTON|C Chamber > BUTTON|Designs > BUTTON|✓ Portrait > BUTTON|✓ Identity > BUTTON|✓ Politics > BUTTON|✓ Background > BUTTON|✓ Home state > BUTTON|06 Review"
+  },
+  {
+   "mode": "off",
+   "size": "200%@1440",
+   "screen": "creator",
+   "stops": 14,
+   "noRing": [],
+   "order": "INPUT|World seed (optional > ASIDE|Candidate preview > BUTTON|← Back > BUTTON|Begin your career → > BUTTON|A Civic > BUTTON|B Gazette > BUTTON|C Chamber > BUTTON|Designs > BUTTON|✓ Portrait > BUTTON|✓ Identity > BUTTON|✓ Politics > BUTTON|✓ Background > BUTTON|✓ Home state > BUTTON|06 Review"
+  },
+  {
+   "mode": "off",
+   "size": "200%@1280",
+   "screen": "creator",
+   "stops": 13,
+   "noRing": [],
+   "order": "INPUT|World seed (optional > BUTTON|← Back > BUTTON|Begin your career → > BUTTON|A Civic > BUTTON|B Gazette > BUTTON|C Chamber > BUTTON|Designs > BUTTON|✓ Portrait > BUTTON|✓ Identity > BUTTON|✓ Politics > BUTTON|✓ Background > BUTTON|✓ Home state > BUTTON|06 Review"
+  },
+  {
+   "mode": "on",
+   "size": "1280x720",
+   "screen": "creator",
+   "stops": 14,
+   "noRing": [],
+   "order": "INPUT|World seed (optional > ASIDE|Candidate preview > BUTTON|← Back > BUTTON|Begin your career → > BUTTON|A Civic > BUTTON|B Gazette > BUTTON|C Chamber > BUTTON|Designs > BUTTON|✓ Portrait > BUTTON|✓ Identity > BUTTON|✓ Politics > BUTTON|✓ Background > BUTTON|✓ Home state > BUTTON|06 Review"
+  },
+  {
+   "mode": "on",
+   "size": "1280x720",
+   "screen": "draft",
+   "stops": 30,
+   "noRing": [],
+   "order": "A|Skip to main content > BUTTON|Office > BUTTON|Stories > BUTTON|People > BUTTON|Elections > BUTTON|Chamber > BUTTON|Drafting > BUTTON|Laws > BUTTON|Executive > BUTTON|Courts > BUTTON|Justice > BUTTON|Nation > BUTTON|Economy > BUTTON|Energy > BUTTON|Press > BUTTON|History > BUTTON|Designs > BUTTON|H"
+  },
+  {
+   "mode": "on",
+   "size": "1440x900",
+   "screen": "creator",
+   "stops": 13,
+   "noRing": [],
+   "order": "INPUT|World seed (optional > BUTTON|← Back > BUTTON|Begin your career → > BUTTON|A Civic > BUTTON|B Gazette > BUTTON|C Chamber > BUTTON|Designs > BUTTON|✓ Portrait > BUTTON|✓ Identity > BUTTON|✓ Politics > BUTTON|✓ Background > BUTTON|✓ Home state > BUTTON|06 Review"
+  },
+  {
+   "mode": "on",
+   "size": "1440x900",
+   "screen": "draft",
+   "stops": 30,
+   "noRing": [],
+   "order": "A|Skip to main content > BUTTON|Office > BUTTON|Stories > BUTTON|People > BUTTON|Elections > BUTTON|Chamber > BUTTON|Drafting > BUTTON|Laws > BUTTON|Executive > BUTTON|Courts > BUTTON|Justice > BUTTON|Nation > BUTTON|Economy > BUTTON|Energy > BUTTON|Press > BUTTON|History > BUTTON|Designs > BUTTON|H"
+  },
+  {
+   "mode": "on",
+   "size": "1920x1080",
+   "screen": "creator",
+   "stops": 13,
+   "noRing": [],
+   "order": "INPUT|World seed (optional > BUTTON|← Back > BUTTON|Begin your career → > BUTTON|A Civic > BUTTON|B Gazette > BUTTON|C Chamber > BUTTON|Designs > BUTTON|✓ Portrait > BUTTON|✓ Identity > BUTTON|✓ Politics > BUTTON|✓ Background > BUTTON|✓ Home state > BUTTON|06 Review"
+  },
+  {
+   "mode": "on",
+   "size": "1920x1080",
+   "screen": "draft",
+   "stops": 30,
+   "noRing": [],
+   "order": "A|Skip to main content > BUTTON|Office > BUTTON|Stories > BUTTON|People > BUTTON|Elections > BUTTON|Chamber > BUTTON|Drafting > BUTTON|Laws > BUTTON|Executive > BUTTON|Courts > BUTTON|Justice > BUTTON|Nation > BUTTON|Economy > BUTTON|Energy > BUTTON|Press > BUTTON|History > BUTTON|Designs > BUTTON|H"
+  },
+  {
+   "mode": "on",
+   "size": "2560x1600",
+   "screen": "creator",
+   "stops": 13,
+   "noRing": [],
+   "order": "INPUT|World seed (optional > BUTTON|← Back > BUTTON|Begin your career → > BUTTON|A Civic > BUTTON|B Gazette > BUTTON|C Chamber > BUTTON|Designs > BUTTON|✓ Portrait > BUTTON|✓ Identity > BUTTON|✓ Politics > BUTTON|✓ Background > BUTTON|✓ Home state > BUTTON|06 Review"
+  },
+  {
+   "mode": "on",
+   "size": "2560x1600",
+   "screen": "draft",
+   "stops": 30,
+   "noRing": [],
+   "order": "A|Skip to main content > BUTTON|Office > BUTTON|Stories > BUTTON|People > BUTTON|Elections > BUTTON|Chamber > BUTTON|Drafting > BUTTON|Laws > BUTTON|Executive > BUTTON|Courts > BUTTON|Justice > BUTTON|Nation > BUTTON|Economy > BUTTON|Energy > BUTTON|Press > BUTTON|History > BUTTON|Designs > BUTTON|H"
+  },
+  {
+   "mode": "on",
+   "size": "200%@1440",
+   "screen": "creator",
+   "stops": 14,
+   "noRing": [],
+   "order": "INPUT|World seed (optional > ASIDE|Candidate preview > BUTTON|← Back > BUTTON|Begin your career → > BUTTON|A Civic > BUTTON|B Gazette > BUTTON|C Chamber > BUTTON|Designs > BUTTON|✓ Portrait > BUTTON|✓ Identity > BUTTON|✓ Politics > BUTTON|✓ Background > BUTTON|✓ Home state > BUTTON|06 Review"
+  },
+  {
+   "mode": "on",
+   "size": "200%@1280",
+   "screen": "creator",
+   "stops": 13,
+   "noRing": [],
+   "order": "INPUT|World seed (optional > BUTTON|← Back > BUTTON|Begin your career → > BUTTON|A Civic > BUTTON|B Gazette > BUTTON|C Chamber > BUTTON|Designs > BUTTON|✓ Portrait > BUTTON|✓ Identity > BUTTON|✓ Politics > BUTTON|✓ Background > BUTTON|✓ Home state > BUTTON|06 Review"
+  }
+ ],
+ "clicks": [
+  {
+   "size": "1280x720",
+   "screen": "creator route",
+   "hit": "✓ Identity",
+   "step": 1
+  },
+  {
+   "size": "1280x720",
+   "screen": "press story",
+   "pressed": 3
+  },
+  {
+   "size": "1280x720",
+   "screen": "draft analyze first paint",
+   "bottom": 642,
+   "footTop": 671,
+   "hit": true
+  },
+  {
+   "size": "1280x720",
+   "screen": "draft analyze click",
+   "analyzed": true
+  },
+  {
+   "size": "1440x900",
+   "screen": "creator route",
+   "hit": "✓ Identity",
+   "step": 1
+  },
+  {
+   "size": "1440x900",
+   "screen": "press story",
+   "pressed": 3
+  },
+  {
+   "size": "1440x900",
+   "screen": "draft analyze first paint",
+   "bottom": 822,
+   "footTop": 851,
+   "hit": true
+  },
+  {
+   "size": "1440x900",
+   "screen": "draft analyze click",
+   "analyzed": true
+  },
+  {
+   "size": "1920x1080",
+   "screen": "creator route",
+   "hit": "✓ Identity",
+   "step": 1
+  },
+  {
+   "size": "1920x1080",
+   "screen": "press story",
+   "pressed": 3
+  },
+  {
+   "size": "1920x1080",
+   "screen": "draft analyze first paint",
+   "bottom": 886.96875,
+   "footTop": 1031,
+   "hit": true
+  },
+  {
+   "size": "1920x1080",
+   "screen": "draft analyze click",
+   "analyzed": true
+  },
+  {
+   "size": "2560x1600",
+   "screen": "creator route",
+   "hit": "✓ Identity",
+   "step": 1
+  },
+  {
+   "size": "2560x1600",
+   "screen": "press story",
+   "pressed": 3
+  },
+  {
+   "size": "2560x1600",
+   "screen": "draft analyze first paint",
+   "bottom": 1196.984375,
+   "footTop": 1535.046875,
+   "hit": true
+  },
+  {
+   "size": "2560x1600",
+   "screen": "draft analyze click",
+   "analyzed": true
+  },
+  {
+   "size": "200%@1440",
+   "screen": "creator route",
+   "hit": "✓ Identity",
+   "step": 1
+  },
+  {
+   "size": "200%@1280",
+   "screen": "creator route",
+   "hit": "✓ Identity",
+   "step": 1
+  }
+ ],
+ "exec": [
+  {
+   "size": "1280x720",
+   "n": 0,
+   "count": "0",
+   "items": [],
+   "text": "BEFORE THE COURT | 0 | No case pending."
+  },
+  {
+   "size": "1280x720",
+   "n": 1,
+   "count": "1",
+   "items": [],
+   "text": "BEFORE THE COURT | 1 | Alpha Union v. State of OH"
+  },
+  {
+   "size": "1280x720",
+   "n": 2,
+   "count": "2",
+   "items": [
+    "Alpha Union v. State of OH",
+    "Beta Group v. State of OH"
+   ],
+   "text": "BEFORE THE COURT | 2 | Alpha Union v. State of OH | Beta Group v. State of OH"
+  },
+  {
+   "size": "1280x720",
+   "n": 3,
+   "count": "3",
+   "items": [
+    "Alpha Union v. State of OH",
+    "Beta Group v. State of OH"
+   ],
+   "text": "BEFORE THE COURT | 3 | Alpha Union v. State of OH | Beta Group v. State of OH | +1 more"
+  },
+  {
+   "size": "1440x900",
+   "n": 0,
+   "count": "0",
+   "items": [],
+   "text": "BEFORE THE COURT | 0 | No case pending."
+  },
+  {
+   "size": "1440x900",
+   "n": 1,
+   "count": "1",
+   "items": [],
+   "text": "BEFORE THE COURT | 1 | Alpha Union v. State of OH"
+  },
+  {
+   "size": "1440x900",
+   "n": 2,
+   "count": "2",
+   "items": [
+    "Alpha Union v. State of OH",
+    "Beta Group v. State of OH"
+   ],
+   "text": "BEFORE THE COURT | 2 | Alpha Union v. State of OH | Beta Group v. State of OH"
+  },
+  {
+   "size": "1440x900",
+   "n": 3,
+   "count": "3",
+   "items": [
+    "Alpha Union v. State of OH",
+    "Beta Group v. State of OH"
+   ],
+   "text": "BEFORE THE COURT | 3 | Alpha Union v. State of OH | Beta Group v. State of OH | +1 more"
+  },
+  {
+   "size": "1920x1080",
+   "n": 0,
+   "count": "0",
+   "items": [],
+   "text": "BEFORE THE COURT | 0 | No case pending."
+  },
+  {
+   "size": "1920x1080",
+   "n": 1,
+   "count": "1",
+   "items": [],
+   "text": "BEFORE THE COURT | 1 | Alpha Union v. State of OH"
+  },
+  {
+   "size": "1920x1080",
+   "n": 2,
+   "count": "2",
+   "items": [
+    "Alpha Union v. State of OH",
+    "Beta Group v. State of OH"
+   ],
+   "text": "BEFORE THE COURT | 2 | Alpha Union v. State of OH | Beta Group v. State of OH"
+  },
+  {
+   "size": "1920x1080",
+   "n": 3,
+   "count": "3",
+   "items": [
+    "Alpha Union v. State of OH",
+    "Beta Group v. State of OH"
+   ],
+   "text": "BEFORE THE COURT | 3 | Alpha Union v. State of OH | Beta Group v. State of OH | +1 more"
+  },
+  {
+   "size": "2560x1600",
+   "n": 0,
+   "count": "0",
+   "items": [],
+   "text": "BEFORE THE COURT | 0 | No case pending."
+  },
+  {
+   "size": "2560x1600",
+   "n": 1,
+   "count": "1",
+   "items": [],
+   "text": "BEFORE THE COURT | 1 | Alpha Union v. State of OH"
+  },
+  {
+   "size": "2560x1600",
+   "n": 2,
+   "count": "2",
+   "items": [
+    "Alpha Union v. State of OH",
+    "Beta Group v. State of OH"
+   ],
+   "text": "BEFORE THE COURT | 2 | Alpha Union v. State of OH | Beta Group v. State of OH"
+  },
+  {
+   "size": "2560x1600",
+   "n": 3,
+   "count": "3",
+   "items": [
+    "Alpha Union v. State of OH",
+    "Beta Group v. State of OH"
+   ],
+   "text": "BEFORE THE COURT | 3 | Alpha Union v. State of OH | Beta Group v. State of OH | +1 more"
+  }
+ ],
+ "failures": []
+}

@@ -1,0 +1,23 @@
+{
+  "base": "77c7ad3ccf98781558075c370fa9fd6db010e14c",
+  "method": "Reference-guided correction of final held stage from CH129; staging only.",
+  "proposals": [
+    {
+      "file": "studio2037g.webp",
+      "target": "desktop-preview/assets/portraits/studio2037g.webp",
+      "original_sha256": "e7ece5eb6591ca1ae2e7b4a46b18bbe208e2a9f29e73e8dd665ca277eac0296a",
+      "reference": "assets/portraits/studio2037f.webp",
+      "reference_sha256": "d78e72c97490dedcee86791af71f4254044ce19ee8323d8d5917e1c4e4fad693",
+      "source_png": "exec-c0982172-b280-4b9a-a8e4-cfc3adbeebf7.png",
+      "source_sha256": "ff9337beea878e5578b724c4c32e7331d4643d3a85ad52c2347449994ea4d8d8",
+      "width": 1120,
+      "height": 1400,
+      "bytes": 231338,
+      "sha256": "916e46fdcd30f5f8b79f0b55c4a36997d90edfd74154a630ffce22ff3553a4a3",
+      "target_age": 83,
+      "band": "75+",
+      "crop": "center 1120x1400 native crop, WebP q88, no upscaling",
+      "status": "staged, independent review required"
+    }
+  ]
+}

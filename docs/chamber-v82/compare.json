@@ -1,0 +1,1824 @@
+{
+  "schema": "republic-ch37-compare/1",
+  "v81": "D:\\Documents\\Republic\\Republic-worktrees\\chamber-v8-playability\\dist\\ChamberV81\\Game",
+  "v82": "D:\\Documents\\Republic\\Republic-worktrees\\chamber-v82-coherence\\dist\\ChamberV82\\Game",
+  "sizes": [
+    [
+      1280,
+      720,
+      1
+    ],
+    [
+      1440,
+      900,
+      1
+    ],
+    [
+      1920,
+      1080,
+      1
+    ],
+    [
+      2560,
+      1600,
+      1.25
+    ]
+  ],
+  "shots": [
+    "docs/chamber-v82/compare/1280-V81-default-national-nation.jpg",
+    "docs/chamber-v82/compare/1280-V81-office.jpg",
+    "docs/chamber-v82/compare/1280-V81-office-lower.jpg",
+    "docs/chamber-v82/compare/1280-V81-national-A-nation.jpg",
+    "docs/chamber-v82/compare/1280-V81-national-A-economy.jpg",
+    "docs/chamber-v82/compare/1280-V81-national-A-energy.jpg",
+    "docs/chamber-v82/compare/1280-V81-national-A-justice.jpg",
+    "docs/chamber-v82/compare/1280-V81-national-A-history.jpg",
+    "docs/chamber-v82/compare/1280-V81-national-B-nation.jpg",
+    "docs/chamber-v82/compare/1280-V82-default-national-nation.jpg",
+    "docs/chamber-v82/compare/1280-V82-office.jpg",
+    "docs/chamber-v82/compare/1280-V82-office-lower.jpg",
+    "docs/chamber-v82/compare/1280-V82-national-A-nation.jpg",
+    "docs/chamber-v82/compare/1280-V82-national-A-economy.jpg",
+    "docs/chamber-v82/compare/1280-V82-national-A-energy.jpg",
+    "docs/chamber-v82/compare/1280-V82-national-A-justice.jpg",
+    "docs/chamber-v82/compare/1280-V82-national-A-history.jpg",
+    "docs/chamber-v82/compare/1280-V82-national-B-nation.jpg",
+    "docs/chamber-v82/compare/1440-V81-default-national-nation.jpg",
+    "docs/chamber-v82/compare/1440-V81-office.jpg",
+    "docs/chamber-v82/compare/1440-V81-office-lower.jpg",
+    "docs/chamber-v82/compare/1440-V81-national-A-nation.jpg",
+    "docs/chamber-v82/compare/1440-V81-national-A-economy.jpg",
+    "docs/chamber-v82/compare/1440-V81-national-A-energy.jpg",
+    "docs/chamber-v82/compare/1440-V81-national-A-justice.jpg",
+    "docs/chamber-v82/compare/1440-V81-national-A-history.jpg",
+    "docs/chamber-v82/compare/1440-V81-national-B-nation.jpg",
+    "docs/chamber-v82/compare/1440-V82-default-national-nation.jpg",
+    "docs/chamber-v82/compare/1440-V82-office.jpg",
+    "docs/chamber-v82/compare/1440-V82-office-lower.jpg",
+    "docs/chamber-v82/compare/1440-V82-national-A-nation.jpg",
+    "docs/chamber-v82/compare/1440-V82-national-A-economy.jpg",
+    "docs/chamber-v82/compare/1440-V82-national-A-energy.jpg",
+    "docs/chamber-v82/compare/1440-V82-national-A-justice.jpg",
+    "docs/chamber-v82/compare/1440-V82-national-A-history.jpg",
+    "docs/chamber-v82/compare/1440-V82-national-B-nation.jpg",
+    "docs/chamber-v82/compare/1920-V81-default-national-nation.jpg",
+    "docs/chamber-v82/compare/1920-V81-office.jpg",
+    "docs/chamber-v82/compare/1920-V81-office-lower.jpg",
+    "docs/chamber-v82/compare/1920-V81-national-A-nation.jpg",
+    "docs/chamber-v82/compare/1920-V81-national-A-economy.jpg",
+    "docs/chamber-v82/compare/1920-V81-national-A-energy.jpg",
+    "docs/chamber-v82/compare/1920-V81-national-A-justice.jpg",
+    "docs/chamber-v82/compare/1920-V81-national-A-history.jpg",
+    "docs/chamber-v82/compare/1920-V81-national-B-nation.jpg",
+    "docs/chamber-v82/compare/1920-V82-default-national-nation.jpg",
+    "docs/chamber-v82/compare/1920-V82-office.jpg",
+    "docs/chamber-v82/compare/1920-V82-office-lower.jpg",
+    "docs/chamber-v82/compare/1920-V82-national-A-nation.jpg",
+    "docs/chamber-v82/compare/1920-V82-national-A-economy.jpg",
+    "docs/chamber-v82/compare/1920-V82-national-A-energy.jpg",
+    "docs/chamber-v82/compare/1920-V82-national-A-justice.jpg",
+    "docs/chamber-v82/compare/1920-V82-national-A-history.jpg",
+    "docs/chamber-v82/compare/1920-V82-national-B-nation.jpg",
+    "docs/chamber-v82/compare/2560-V81-default-national-nation.jpg",
+    "docs/chamber-v82/compare/2560-V81-office.jpg",
+    "docs/chamber-v82/compare/2560-V81-office-lower.jpg",
+    "docs/chamber-v82/compare/2560-V81-national-A-nation.jpg",
+    "docs/chamber-v82/compare/2560-V81-national-A-economy.jpg",
+    "docs/chamber-v82/compare/2560-V81-national-A-energy.jpg",
+    "docs/chamber-v82/compare/2560-V81-national-A-justice.jpg",
+    "docs/chamber-v82/compare/2560-V81-national-A-history.jpg",
+    "docs/chamber-v82/compare/2560-V81-national-B-nation.jpg",
+    "docs/chamber-v82/compare/2560-V82-default-national-nation.jpg",
+    "docs/chamber-v82/compare/2560-V82-office.jpg",
+    "docs/chamber-v82/compare/2560-V82-office-lower.jpg",
+    "docs/chamber-v82/compare/2560-V82-national-A-nation.jpg",
+    "docs/chamber-v82/compare/2560-V82-national-A-economy.jpg",
+    "docs/chamber-v82/compare/2560-V82-national-A-energy.jpg",
+    "docs/chamber-v82/compare/2560-V82-national-A-justice.jpg",
+    "docs/chamber-v82/compare/2560-V82-national-A-history.jpg",
+    "docs/chamber-v82/compare/2560-V82-national-B-nation.jpg"
+  ],
+  "rows": [
+    {
+      "size": [
+        1280,
+        720,
+        1
+      ],
+      "builds": {
+        "V81": {
+          "defaultNational": {
+            "nat": 0,
+            "head": false,
+            "sky": false
+          },
+          "office": {
+            "mainH": 1597.7,
+            "railH": 2095.5,
+            "gapAbs": 497.8,
+            "moved": 0,
+            "mainKids": [
+              {
+                "cls": "office-deskcol",
+                "h": 1028,
+                "w": 627.3,
+                "visible": true
+              },
+              {
+                "cls": "c office-work",
+                "h": 208.8,
+                "w": 627.3,
+                "visible": true
+              },
+              {
+                "cls": "doc office-brief",
+                "h": 102.8,
+                "w": 627.3,
+                "visible": true
+              },
+              {
+                "cls": "c office-agenda",
+                "h": 216.1,
+                "w": 627.3,
+                "visible": true
+              }
+            ],
+            "railKids": [
+              {
+                "cls": "c constituency-record",
+                "h": 347.9,
+                "w": 404.7,
+                "visible": true
+              },
+              {
+                "cls": "c office-people",
+                "h": 386.4,
+                "w": 404.7,
+                "visible": true
+              },
+              {
+                "cls": "c office-standing",
+                "h": 172.7,
+                "w": 404.7,
+                "visible": true
+              },
+              {
+                "cls": "c office-casework",
+                "h": 158.5,
+                "w": 404.7,
+                "visible": true
+              },
+              {
+                "cls": "c office-platform",
+                "h": 71,
+                "w": 404.7,
+                "visible": true
+              },
+              {
+                "cls": "c office-staff",
+                "h": 250.4,
+                "w": 404.7,
+                "visible": true
+              },
+              {
+                "cls": "c office-press",
+                "h": 317,
+                "w": 404.7,
+                "visible": true
+              },
+              {
+                "cls": "c office-recent",
+                "h": 293.6,
+                "w": 404.7,
+                "visible": true
+              }
+            ],
+            "press": [
+              {
+                "text": "Prices run 2.7% inflation, −0.1% from migration, −2.0% from mortgage rates (8.0%), −3.5% from the supply of homes (stock index 1.01, vacancy 7.0%), mi…",
+                "chars": 151,
+                "endsEllipsis": true,
+                "clamp": "none",
+                "height": 56.3,
+                "visible": true
+              },
+              {
+                "text": "Sponsor Kofi Dunn (R). cut property tax by 0.15 pts. Passed the State House on third reading: Yeas 59, Nays 38 (2 Not Voting) (D 1–34, R 58–4). Passed…",
+                "chars": 151,
+                "endsEllipsis": true,
+                "clamp": "none",
+                "height": 56.3,
+                "visible": true
+              }
+            ],
+            "allRailVisible": true,
+            "allMainVisible": true
+          },
+          "nationalA": {
+            "nation": {
+              "nat": 1,
+              "head": true,
+              "headH": 102,
+              "bg": "none",
+              "titleVisible": true,
+              "titleTop": 115,
+              "titleBottom": 148,
+              "skyBg": "",
+              "skyH": -1,
+              "picTop": -1,
+              "titleOverPictogram": false,
+              "docOverflow": 0
+            },
+            "economy": {
+              "nat": 1,
+              "head": true,
+              "headH": 123,
+              "bg": "none",
+              "titleVisible": true,
+              "titleTop": 114,
+              "titleBottom": 147,
+              "skyBg": "",
+              "skyH": -1,
+              "picTop": -1,
+              "titleOverPictogram": false,
+              "docOverflow": 0
+            },
+            "energy": {
+              "nat": 1,
+              "head": false,
+              "headH": -1,
+              "bg": "",
+              "titleVisible": true,
+              "titleTop": 128,
+              "titleBottom": 163.2,
+              "skyBg": "none",
+              "skyH": 252.5,
+              "picTop": 85,
+              "titleOverPictogram": true,
+              "docOverflow": 0
+            },
+            "justice": {
+              "nat": 1,
+              "head": true,
+              "headH": 123,
+              "bg": "none",
+              "titleVisible": true,
+              "titleTop": 115,
+              "titleBottom": 148,
+              "skyBg": "",
+              "skyH": -1,
+              "picTop": -1,
+              "titleOverPictogram": false,
+              "docOverflow": 0
+            },
+            "history": {
+              "nat": 1,
+              "head": true,
+              "headH": 102,
+              "bg": "none",
+              "titleVisible": true,
+              "titleTop": 114,
+              "titleBottom": 147,
+              "skyBg": "",
+              "skyH": -1,
+              "picTop": -1,
+              "titleOverPictogram": false,
+              "docOverflow": 0
+            }
+          },
+          "nationalB": {
+            "nat": 2,
+            "tiles": 50,
+            "painted": false
+          },
+          "legislature": {
+            "display": "block",
+            "visibility": "visible",
+            "w": 393.4,
+            "h": 33.8,
+            "text": "Work the legislation you have introduced, or draft a new proposal. A vote or signature is never guaranteed."
+          },
+          "axe": {
+            "Office": [],
+            "State": []
+          },
+          "purity": {
+            "stateSame": true,
+            "rndSame": true
+          }
+        },
+        "V82": {
+          "defaultNational": {
+            "nat": 0,
+            "head": false,
+            "sky": false
+          },
+          "office": {
+            "mainH": 1849.1,
+            "railH": 1787.8,
+            "gapAbs": 61.3,
+            "moved": 1,
+            "mainKids": [
+              {
+                "cls": "office-deskcol",
+                "h": 1028,
+                "w": 627.3,
+                "visible": true
+              },
+              {
+                "cls": "c office-work",
+                "h": 208.8,
+                "w": 627.3,
+                "visible": true
+              },
+              {
+                "cls": "doc office-brief",
+                "h": 102.8,
+                "w": 627.3,
+                "visible": true
+              },
+              {
+                "cls": "c office-agenda",
+                "h": 216.1,
+                "w": 627.3,
+                "visible": true
+              },
+              {
+                "cls": "c office-recent",
+                "h": 237.4,
+                "w": 627.3,
+                "visible": true
+              }
+            ],
+            "railKids": [
+              {
+                "cls": "c constituency-record",
+                "h": 347.9,
+                "w": 404.7,
+                "visible": true
+              },
+              {
+                "cls": "c office-people",
+                "h": 386.4,
+                "w": 404.7,
+                "visible": true
+              },
+              {
+                "cls": "c office-standing",
+                "h": 172.7,
+                "w": 404.7,
+                "visible": true
+              },
+              {
+                "cls": "c office-casework",
+                "h": 158.5,
+                "w": 404.7,
+                "visible": true
+              },
+              {
+                "cls": "c office-platform",
+                "h": 71,
+                "w": 404.7,
+                "visible": true
+              },
+              {
+                "cls": "c office-staff",
+                "h": 250.4,
+                "w": 404.7,
+                "visible": true
+              },
+              {
+                "cls": "c office-press",
+                "h": 317,
+                "w": 404.7,
+                "visible": true
+              }
+            ],
+            "press": [
+              {
+                "text": "Prices run 2.7% inflation, −0.1% from migration, −2.0% from mortgage rates (8.0%), −3.5% from the supply of homes (stock index 1.01, vacancy 7.0%), minus pay growth.",
+                "chars": 165,
+                "endsEllipsis": false,
+                "clamp": "4",
+                "height": 56.3,
+                "visible": true
+              },
+              {
+                "text": "Employment in Hospitality & services grew 10.1% in a year, helped by fat margins. Wages there are rising and skilled workers are scarce.",
+                "chars": 136,
+                "endsEllipsis": false,
+                "clamp": "4",
+                "height": 56.3,
+                "visible": true
+              }
+            ],
+            "allRailVisible": true,
+            "allMainVisible": true
+          },
+          "nationalA": {
+            "nation": {
+              "nat": 1,
+              "head": true,
+              "headH": 128,
+              "bg": "url(\"file:///D:/Documents/Republic/Republic-worktrees/chamber-v82-coherence/dist/ChamberV82/Game/assets/scenes/national-atlas.webp\")",
+              "titleVisible": true,
+              "titleTop": 137,
+              "titleBottom": 170,
+              "skyBg": "",
+              "skyH": -1,
+              "picTop": -1,
+              "titleOverPictogram": false,
+              "docOverflow": 0
+            },
+            "economy": {
+              "nat": 1,
+              "head": true,
+              "headH": 144,
+              "bg": "url(\"file:///D:/Documents/Republic/Republic-worktrees/chamber-v82-coherence/dist/ChamberV82/Game/assets/scenes/economic-office.webp\")",
+              "titleVisible": true,
+              "titleTop": 131,
+              "titleBottom": 164,
+              "skyBg": "",
+              "skyH": -1,
+              "picTop": -1,
+              "titleOverPictogram": false,
+              "docOverflow": 0
+            },
+            "energy": {
+              "nat": 1,
+              "head": false,
+              "headH": -1,
+              "bg": "",
+              "titleVisible": true,
+              "titleTop": 125,
+              "titleBottom": 160.2,
+              "skyBg": "linear-gradient(90deg, rgb(16, 21, 28) 0%, rgba(16, 21, 28, 0.96) 38%, rgba(16, 21, 28, 0.62) 66%, rgba(16, 21, 28, 0.3) 100%), url(\"file:///D:/Documents/Republic/Republic-worktrees/chamber-v82-coherence/dist/ChamberV82/Game/assets/scenes/power-grid.webp\")",
+              "skyH": 328.5,
+              "picTop": 170,
+              "titleOverPictogram": false,
+              "docOverflow": 0
+            },
+            "justice": {
+              "nat": 1,
+              "head": true,
+              "headH": 144,
+              "bg": "repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0px, rgba(255, 255, 255, 0.08) 4px, rgba(0, 0, 0, 0) 4px, rgba(0, 0, 0, 0) 54px), radial-gradient(120% 120% at 84% 132%, rgb(53, 89, 122) 0%, rgb(22, 40, 58) 44%, rgb(7, 14, 21) 78%)",
+              "titleVisible": true,
+              "titleTop": 132,
+              "titleBottom": 165,
+              "skyBg": "",
+              "skyH": -1,
+              "picTop": -1,
+              "titleOverPictogram": false,
+              "docOverflow": 0
+            },
+            "history": {
+              "nat": 1,
+              "head": true,
+              "headH": 128,
+              "bg": "url(\"file:///D:/Documents/Republic/Republic-worktrees/chamber-v82-coherence/dist/ChamberV82/Game/assets/scenes/archives.webp\")",
+              "titleVisible": true,
+              "titleTop": 136,
+              "titleBottom": 169,
+              "skyBg": "",
+              "skyH": -1,
+              "picTop": -1,
+              "titleOverPictogram": false,
+              "docOverflow": 0
+            }
+          },
+          "nationalB": {
+            "nat": 2,
+            "tiles": 50,
+            "painted": true
+          },
+          "legislature": {
+            "display": "block",
+            "visibility": "visible",
+            "w": 393.4,
+            "h": 33.8,
+            "text": "Work the legislation you have introduced, or draft a new proposal. A vote or signature is never guaranteed."
+          },
+          "axe": {
+            "Office": [],
+            "State": []
+          },
+          "purity": {
+            "stateSame": true,
+            "rndSame": true
+          }
+        }
+      },
+      "inheritedAxe": [],
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900,
+        1
+      ],
+      "builds": {
+        "V81": {
+          "defaultNational": {
+            "nat": 0,
+            "head": false,
+            "sky": false
+          },
+          "office": {
+            "mainH": 1574.2,
+            "railH": 1960.9,
+            "gapAbs": 386.7,
+            "moved": 0,
+            "mainKids": [
+              {
+                "cls": "office-deskcol",
+                "h": 1000.2,
+                "w": 714.8,
+                "visible": true
+              },
+              {
+                "cls": "c office-work",
+                "h": 213.1,
+                "w": 714.8,
+                "visible": true
+              },
+              {
+                "cls": "doc office-brief",
+                "h": 102.8,
+                "w": 714.8,
+                "visible": true
+              },
+              {
+                "cls": "c office-agenda",
+                "h": 216.1,
+                "w": 714.8,
+                "visible": true
+              }
+            ],
+            "railKids": [
+              {
+                "cls": "c constituency-record",
+                "h": 328.4,
+                "w": 461.2,
+                "visible": true
+              },
+              {
+                "cls": "c office-people",
+                "h": 368.3,
+                "w": 461.2,
+                "visible": true
+              },
+              {
+                "cls": "c office-standing",
+                "h": 156.6,
+                "w": 461.2,
+                "visible": true
+              },
+              {
+                "cls": "c office-casework",
+                "h": 136.8,
+                "w": 461.2,
+                "visible": true
+              },
+              {
+                "cls": "c office-platform",
+                "h": 71,
+                "w": 461.2,
+                "visible": true
+              },
+              {
+                "cls": "c office-staff",
+                "h": 228.7,
+                "w": 461.2,
+                "visible": true
+              },
+              {
+                "cls": "c office-press",
+                "h": 298.3,
+                "w": 461.2,
+                "visible": true
+              },
+              {
+                "cls": "c office-recent",
+                "h": 274.9,
+                "w": 461.2,
+                "visible": true
+              }
+            ],
+            "press": [
+              {
+                "text": "Prices run 2.7% inflation, −0.1% from migration, −2.0% from mortgage rates (8.0%), −3.5% from the supply of homes (stock index 1.01, vacancy 7.0%), mi…",
+                "chars": 151,
+                "endsEllipsis": true,
+                "clamp": "none",
+                "height": 56.3,
+                "visible": true
+              },
+              {
+                "text": "Sponsor Kofi Dunn (R). cut property tax by 0.15 pts. Passed the State House on third reading: Yeas 59, Nays 38 (2 Not Voting) (D 1–34, R 58–4). Passed…",
+                "chars": 151,
+                "endsEllipsis": true,
+                "clamp": "none",
+                "height": 37.5,
+                "visible": true
+              }
+            ],
+            "allRailVisible": true,
+            "allMainVisible": true
+          },
+          "nationalA": {
+            "nation": {
+              "nat": 1,
+              "head": true,
+              "headH": 102,
+              "bg": "none",
+              "titleVisible": true,
+              "titleTop": 115,
+              "titleBottom": 148,
+              "skyBg": "",
+              "skyH": -1,
+              "picTop": -1,
+              "titleOverPictogram": false,
+              "docOverflow": 0
+            },
+            "economy": {
+              "nat": 1,
+              "head": true,
+              "headH": 123,
+              "bg": "none",
+              "titleVisible": true,
+              "titleTop": 114,
+              "titleBottom": 147,
+              "skyBg": "",
+              "skyH": -1,
+              "picTop": -1,
+              "titleOverPictogram": false,
+              "docOverflow": 0
+            },
+            "energy": {
+              "nat": 1,
+              "head": false,
+              "headH": -1,
+              "bg": "",
+              "titleVisible": true,
+              "titleTop": 127,
+              "titleBottom": 162.2,
+              "skyBg": "none",
+              "skyH": 275.5,
+              "picTop": 84,
+              "titleOverPictogram": true,
+              "docOverflow": 0
+            },
+            "justice": {
+              "nat": 1,
+              "head": true,
+              "headH": 123,
+              "bg": "none",
+              "titleVisible": true,
+              "titleTop": 114,
+              "titleBottom": 147,
+              "skyBg": "",
+              "skyH": -1,
+              "picTop": -1,
+              "titleOverPictogram": false,
+              "docOverflow": 0
+            },
+            "history": {
+              "nat": 1,
+              "head": true,
+              "headH": 102,
+              "bg": "none",
+              "titleVisible": true,
+              "titleTop": 114,
+              "titleBottom": 147,
+              "skyBg": "",
+              "skyH": -1,
+              "picTop": -1,
+              "titleOverPictogram": false,
+              "docOverflow": 0
+            }
+          },
+          "nationalB": {
+            "nat": 2,
+            "tiles": 50,
+            "painted": false
+          },
+          "legislature": {
+            "display": "block",
+            "visibility": "visible",
+            "w": 553.4,
+            "h": 33.8,
+            "text": "Work the legislation you have introduced, or draft a new proposal. A vote or signature is never guaranteed."
+          },
+          "axe": {
+            "Office": [],
+            "State": []
+          },
+          "purity": {
+            "stateSame": true,
+            "rndSame": true
+          }
+        },
+        "V82": {
+          "defaultNational": {
+            "nat": 0,
+            "head": false,
+            "sky": false
+          },
+          "office": {
+            "mainH": 1825.6,
+            "railH": 1672,
+            "gapAbs": 153.6,
+            "moved": 1,
+            "mainKids": [
+              {
+                "cls": "office-deskcol",
+                "h": 1000.2,
+                "w": 714.8,
+                "visible": true
+              },
+              {
+                "cls": "c office-work",
+                "h": 213.1,
+                "w": 714.8,
+                "visible": true
+              },
+              {
+                "cls": "doc office-brief",
+                "h": 102.8,
+                "w": 714.8,
+                "visible": true
+              },
+              {
+                "cls": "c office-agenda",
+                "h": 216.1,
+                "w": 714.8,
+                "visible": true
+              },
+              {
+                "cls": "c office-recent",
+                "h": 237.4,
+                "w": 714.8,
+                "visible": true
+              }
+            ],
+            "railKids": [
+              {
+                "cls": "c constituency-record",
+                "h": 328.4,
+                "w": 461.2,
+                "visible": true
+              },
+              {
+                "cls": "c office-people",
+                "h": 368.3,
+                "w": 461.2,
+                "visible": true
+              },
+              {
+                "cls": "c office-standing",
+                "h": 156.6,
+                "w": 461.2,
+                "visible": true
+              },
+              {
+                "cls": "c office-casework",
+                "h": 136.8,
+                "w": 461.2,
+                "visible": true
+              },
+              {
+                "cls": "c office-platform",
+                "h": 71,
+                "w": 461.2,
+                "visible": true
+              },
+              {
+                "cls": "c office-staff",
+                "h": 228.7,
+                "w": 461.2,
+                "visible": true
+              },
+              {
+                "cls": "c office-press",
+                "h": 298.3,
+                "w": 461.2,
+                "visible": true
+              }
+            ],
+            "press": [
+              {
+                "text": "Prices run 2.7% inflation, −0.1% from migration, −2.0% from mortgage rates (8.0%), −3.5% from the supply of homes (stock index 1.01, vacancy 7.0%), minus pay growth.",
+                "chars": 165,
+                "endsEllipsis": false,
+                "clamp": "4",
+                "height": 56.3,
+                "visible": true
+              },
+              {
+                "text": "Employment in Hospitality & services grew 10.1% in a year, helped by fat margins. Wages there are rising and skilled workers are scarce.",
+                "chars": 136,
+                "endsEllipsis": false,
+                "clamp": "4",
+                "height": 37.5,
+                "visible": true
+              }
+            ],
+            "allRailVisible": true,
+            "allMainVisible": true
+          },
+          "nationalA": {
+            "nation": {
+              "nat": 1,
+              "head": true,
+              "headH": 128,
+              "bg": "url(\"file:///D:/Documents/Republic/Republic-worktrees/chamber-v82-coherence/dist/ChamberV82/Game/assets/scenes/national-atlas.webp\")",
+              "titleVisible": true,
+              "titleTop": 137,
+              "titleBottom": 170,
+              "skyBg": "",
+              "skyH": -1,
+              "picTop": -1,
+              "titleOverPictogram": false,
+              "docOverflow": 0
+            },
+            "economy": {
+              "nat": 1,
+              "head": true,
+              "headH": 144,
+              "bg": "url(\"file:///D:/Documents/Republic/Republic-worktrees/chamber-v82-coherence/dist/ChamberV82/Game/assets/scenes/economic-office.webp\")",
+              "titleVisible": true,
+              "titleTop": 131,
+              "titleBottom": 164,
+              "skyBg": "",
+              "skyH": -1,
+              "picTop": -1,
+              "titleOverPictogram": false,
+              "docOverflow": 0
+            },
+            "energy": {
+              "nat": 1,
+              "head": false,
+              "headH": -1,
+              "bg": "",
+              "titleVisible": true,
+              "titleTop": 125,
+              "titleBottom": 160.2,
+              "skyBg": "linear-gradient(90deg, rgb(16, 21, 28) 0%, rgba(16, 21, 28, 0.96) 38%, rgba(16, 21, 28, 0.62) 66%, rgba(16, 21, 28, 0.3) 100%), url(\"file:///D:/Documents/Republic/Republic-worktrees/chamber-v82-coherence/dist/ChamberV82/Game/assets/scenes/power-grid.webp\")",
+              "skyH": 343.5,
+              "picTop": 170,
+              "titleOverPictogram": false,
+              "docOverflow": 0
+            },
+            "justice": {
+              "nat": 1,
+              "head": true,
+              "headH": 144,
+              "bg": "repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0px, rgba(255, 255, 255, 0.08) 4px, rgba(0, 0, 0, 0) 4px, rgba(0, 0, 0, 0) 54px), radial-gradient(120% 120% at 84% 132%, rgb(53, 89, 122) 0%, rgb(22, 40, 58) 44%, rgb(7, 14, 21) 78%)",
+              "titleVisible": true,
+              "titleTop": 132,
+              "titleBottom": 165,
+              "skyBg": "",
+              "skyH": -1,
+              "picTop": -1,
+              "titleOverPictogram": false,
+              "docOverflow": 0
+            },
+            "history": {
+              "nat": 1,
+              "head": true,
+              "headH": 128,
+              "bg": "url(\"file:///D:/Documents/Republic/Republic-worktrees/chamber-v82-coherence/dist/ChamberV82/Game/assets/scenes/archives.webp\")",
+              "titleVisible": true,
+              "titleTop": 136,
+              "titleBottom": 169,
+              "skyBg": "",
+              "skyH": -1,
+              "picTop": -1,
+              "titleOverPictogram": false,
+              "docOverflow": 0
+            }
+          },
+          "nationalB": {
+            "nat": 2,
+            "tiles": 50,
+            "painted": true
+          },
+          "legislature": {
+            "display": "block",
+            "visibility": "visible",
+            "w": 553.4,
+            "h": 33.8,
+            "text": "Work the legislation you have introduced, or draft a new proposal. A vote or signature is never guaranteed."
+          },
+          "axe": {
+            "Office": [],
+            "State": []
+          },
+          "purity": {
+            "stateSame": true,
+            "rndSame": true
+          }
+        }
+      },
+      "inheritedAxe": [],
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080,
+        1
+      ],
+      "builds": {
+        "V81": {
+          "defaultNational": {
+            "nat": 0,
+            "head": false,
+            "sky": false
+          },
+          "office": {
+            "mainH": 1528.2,
+            "railH": 1804,
+            "gapAbs": 275.8,
+            "moved": 0,
+            "mainKids": [
+              {
+                "cls": "office-deskcol",
+                "h": 945.1,
+                "w": 967.2,
+                "visible": true
+              },
+              {
+                "cls": "c office-work",
+                "h": 213.1,
+                "w": 967.2,
+                "visible": true
+              },
+              {
+                "cls": "doc office-brief",
+                "h": 81.9,
+                "w": 967.2,
+                "visible": true
+              },
+              {
+                "cls": "c office-agenda",
+                "h": 216.1,
+                "w": 967.2,
+                "visible": true
+              }
+            ],
+            "railKids": [
+              {
+                "cls": "c constituency-record",
+                "h": 285.7,
+                "w": 644.8,
+                "visible": true
+              },
+              {
+                "cls": "c office-people",
+                "h": 332,
+                "w": 644.8,
+                "visible": true
+              },
+              {
+                "cls": "c office-standing",
+                "h": 156.6,
+                "w": 644.8,
+                "visible": true
+              },
+              {
+                "cls": "c office-casework",
+                "h": 136.8,
+                "w": 644.8,
+                "visible": true
+              },
+              {
+                "cls": "c office-platform",
+                "h": 71,
+                "w": 644.8,
+                "visible": true
+              },
+              {
+                "cls": "c office-staff",
+                "h": 207,
+                "w": 644.8,
+                "visible": true
+              },
+              {
+                "cls": "c office-press",
+                "h": 279.5,
+                "w": 644.8,
+                "visible": true
+              },
+              {
+                "cls": "c office-recent",
+                "h": 237.4,
+                "w": 644.8,
+                "visible": true
+              }
+            ],
+            "press": [
+              {
+                "text": "Prices run 2.7% inflation, −0.1% from migration, −2.0% from mortgage rates (8.0%), −3.5% from the supply of homes (stock index 1.01, vacancy 7.0%), mi…",
+                "chars": 151,
+                "endsEllipsis": true,
+                "clamp": "none",
+                "height": 37.5,
+                "visible": true
+              },
+              {
+                "text": "Sponsor Kofi Dunn (R). cut property tax by 0.15 pts. Passed the State House on third reading: Yeas 59, Nays 38 (2 Not Voting) (D 1–34, R 58–4). Passed…",
+                "chars": 151,
+                "endsEllipsis": true,
+                "clamp": "none",
+                "height": 37.5,
+                "visible": true
+              }
+            ],
+            "allRailVisible": true,
+            "allMainVisible": true
+          },
+          "nationalA": {
+            "nation": {
+              "nat": 1,
+              "head": true,
+              "headH": 102,
+              "bg": "none",
+              "titleVisible": true,
+              "titleTop": 119,
+              "titleBottom": 152,
+              "skyBg": "",
+              "skyH": -1,
+              "picTop": -1,
+              "titleOverPictogram": false,
+              "docOverflow": 0
+            },
+            "economy": {
+              "nat": 1,
+              "head": true,
+              "headH": 123,
+              "bg": "none",
+              "titleVisible": true,
+              "titleTop": 119,
+              "titleBottom": 152,
+              "skyBg": "",
+              "skyH": -1,
+              "picTop": -1,
+              "titleOverPictogram": false,
+              "docOverflow": 0
+            },
+            "energy": {
+              "nat": 1,
+              "head": false,
+              "headH": -1,
+              "bg": "",
+              "titleVisible": true,
+              "titleTop": 131,
+              "titleBottom": 166.2,
+              "skyBg": "none",
+              "skyH": 306.1,
+              "picTop": 88,
+              "titleOverPictogram": true,
+              "docOverflow": 0
+            },
+            "justice": {
+              "nat": 1,
+              "head": true,
+              "headH": 123,
+              "bg": "none",
+              "titleVisible": true,
+              "titleTop": 119,
+              "titleBottom": 152,
+              "skyBg": "",
+              "skyH": -1,
+              "picTop": -1,
+              "titleOverPictogram": false,
+              "docOverflow": 0
+            },
+            "history": {
+              "nat": 1,
+              "head": true,
+              "headH": 102,
+              "bg": "none",
+              "titleVisible": true,
+              "titleTop": 118,
+              "titleBottom": 151,
+              "skyBg": "",
+              "skyH": -1,
+              "picTop": -1,
+              "titleOverPictogram": false,
+              "docOverflow": 0
+            }
+          },
+          "nationalB": {
+            "nat": 2,
+            "tiles": 50,
+            "painted": false
+          },
+          "legislature": {
+            "display": "block",
+            "visibility": "visible",
+            "w": 1001.4,
+            "h": 16.9,
+            "text": "Work the legislation you have introduced, or draft a new proposal. A vote or signature is never guaranteed."
+          },
+          "axe": {
+            "Office": [
+              {
+                "id": "color-contrast",
+                "nodes": 1,
+                "target": "button[onclick=\"inboxAct(40,'pledge')\"]",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.03 (foreground color: #4c3c27, background color: #b89c69, font size: 10.5pt (14px), font weight: bold). Exp"
+              }
+            ],
+            "State": []
+          },
+          "purity": {
+            "stateSame": true,
+            "rndSame": true
+          }
+        },
+        "V82": {
+          "defaultNational": {
+            "nat": 0,
+            "head": false,
+            "sky": false
+          },
+          "office": {
+            "mainH": 1764.8,
+            "railH": 1552.6,
+            "gapAbs": 212.2,
+            "moved": 1,
+            "mainKids": [
+              {
+                "cls": "office-deskcol",
+                "h": 945.1,
+                "w": 967.2,
+                "visible": true
+              },
+              {
+                "cls": "c office-work",
+                "h": 213.1,
+                "w": 967.2,
+                "visible": true
+              },
+              {
+                "cls": "doc office-brief",
+                "h": 81.9,
+                "w": 967.2,
+                "visible": true
+              },
+              {
+                "cls": "c office-agenda",
+                "h": 216.1,
+                "w": 967.2,
+                "visible": true
+              },
+              {
+                "cls": "c office-recent",
+                "h": 218.6,
+                "w": 967.2,
+                "visible": true
+              }
+            ],
+            "railKids": [
+              {
+                "cls": "c constituency-record",
+                "h": 285.7,
+                "w": 644.8,
+                "visible": true
+              },
+              {
+                "cls": "c office-people",
+                "h": 332,
+                "w": 644.8,
+                "visible": true
+              },
+              {
+                "cls": "c office-standing",
+                "h": 156.6,
+                "w": 644.8,
+                "visible": true
+              },
+              {
+                "cls": "c office-casework",
+                "h": 136.8,
+                "w": 644.8,
+                "visible": true
+              },
+              {
+                "cls": "c office-platform",
+                "h": 71,
+                "w": 644.8,
+                "visible": true
+              },
+              {
+                "cls": "c office-staff",
+                "h": 207,
+                "w": 644.8,
+                "visible": true
+              },
+              {
+                "cls": "c office-press",
+                "h": 279.5,
+                "w": 644.8,
+                "visible": true
+              }
+            ],
+            "press": [
+              {
+                "text": "Prices run 2.7% inflation, −0.1% from migration, −2.0% from mortgage rates (8.0%), −3.5% from the supply of homes (stock index 1.01, vacancy 7.0%), minus pay growth.",
+                "chars": 165,
+                "endsEllipsis": false,
+                "clamp": "4",
+                "height": 37.5,
+                "visible": true
+              },
+              {
+                "text": "Employment in Hospitality & services grew 10.1% in a year, helped by fat margins. Wages there are rising and skilled workers are scarce.",
+                "chars": 136,
+                "endsEllipsis": false,
+                "clamp": "4",
+                "height": 37.5,
+                "visible": true
+              }
+            ],
+            "allRailVisible": true,
+            "allMainVisible": true
+          },
+          "nationalA": {
+            "nation": {
+              "nat": 1,
+              "head": true,
+              "headH": 128,
+              "bg": "url(\"file:///D:/Documents/Republic/Republic-worktrees/chamber-v82-coherence/dist/ChamberV82/Game/assets/scenes/national-atlas.webp\")",
+              "titleVisible": true,
+              "titleTop": 141,
+              "titleBottom": 174,
+              "skyBg": "",
+              "skyH": -1,
+              "picTop": -1,
+              "titleOverPictogram": false,
+              "docOverflow": 0
+            },
+            "economy": {
+              "nat": 1,
+              "head": true,
+              "headH": 144,
+              "bg": "url(\"file:///D:/Documents/Republic/Republic-worktrees/chamber-v82-coherence/dist/ChamberV82/Game/assets/scenes/economic-office.webp\")",
+              "titleVisible": true,
+              "titleTop": 136,
+              "titleBottom": 169,
+              "skyBg": "",
+              "skyH": -1,
+              "picTop": -1,
+              "titleOverPictogram": false,
+              "docOverflow": 0
+            },
+            "energy": {
+              "nat": 1,
+              "head": false,
+              "headH": -1,
+              "bg": "",
+              "titleVisible": true,
+              "titleTop": 130,
+              "titleBottom": 165.2,
+              "skyBg": "linear-gradient(90deg, rgb(16, 21, 28) 0%, rgba(16, 21, 28, 0.96) 38%, rgba(16, 21, 28, 0.62) 66%, rgba(16, 21, 28, 0.3) 100%), url(\"file:///D:/Documents/Republic/Republic-worktrees/chamber-v82-coherence/dist/ChamberV82/Game/assets/scenes/power-grid.webp\")",
+              "skyH": 368.5,
+              "picTop": 175,
+              "titleOverPictogram": false,
+              "docOverflow": 0
+            },
+            "justice": {
+              "nat": 1,
+              "head": true,
+              "headH": 144,
+              "bg": "repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0px, rgba(255, 255, 255, 0.08) 4px, rgba(0, 0, 0, 0) 4px, rgba(0, 0, 0, 0) 54px), radial-gradient(120% 120% at 84% 132%, rgb(53, 89, 122) 0%, rgb(22, 40, 58) 44%, rgb(7, 14, 21) 78%)",
+              "titleVisible": true,
+              "titleTop": 136,
+              "titleBottom": 169,
+              "skyBg": "",
+              "skyH": -1,
+              "picTop": -1,
+              "titleOverPictogram": false,
+              "docOverflow": 0
+            },
+            "history": {
+              "nat": 1,
+              "head": true,
+              "headH": 128,
+              "bg": "url(\"file:///D:/Documents/Republic/Republic-worktrees/chamber-v82-coherence/dist/ChamberV82/Game/assets/scenes/archives.webp\")",
+              "titleVisible": true,
+              "titleTop": 140,
+              "titleBottom": 173,
+              "skyBg": "",
+              "skyH": -1,
+              "picTop": -1,
+              "titleOverPictogram": false,
+              "docOverflow": 0
+            }
+          },
+          "nationalB": {
+            "nat": 2,
+            "tiles": 50,
+            "painted": true
+          },
+          "legislature": {
+            "display": "block",
+            "visibility": "visible",
+            "w": 1001.4,
+            "h": 16.9,
+            "text": "Work the legislation you have introduced, or draft a new proposal. A vote or signature is never guaranteed."
+          },
+          "axe": {
+            "Office": [
+              {
+                "id": "color-contrast",
+                "nodes": 1,
+                "target": "button[onclick=\"inboxAct(40,'pledge')\"]",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.03 (foreground color: #4c3c27, background color: #b89c69, font size: 10.5pt (14px), font weight: bold). Exp"
+              }
+            ],
+            "State": []
+          },
+          "purity": {
+            "stateSame": true,
+            "rndSame": true
+          }
+        }
+      },
+      "inheritedAxe": [
+        {
+          "build": "both",
+          "screen": "Office",
+          "id": "color-contrast",
+          "target": "button[onclick=\"inboxAct(40,'pledge')\"]"
+        }
+      ],
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600,
+        1.25
+      ],
+      "builds": {
+        "V81": {
+          "defaultNational": {
+            "nat": 0,
+            "head": false,
+            "sky": false
+          },
+          "office": {
+            "mainH": 2073.3,
+            "railH": 2487.3,
+            "gapAbs": 414,
+            "moved": 0,
+            "mainKids": [
+              {
+                "cls": "office-deskcol",
+                "h": 1279.6,
+                "w": 1286.5,
+                "visible": true
+              },
+              {
+                "cls": "c office-work",
+                "h": 286.7,
+                "w": 1286.5,
+                "visible": true
+              },
+              {
+                "cls": "doc office-brief",
+                "h": 108.5,
+                "w": 1286.5,
+                "visible": true
+              },
+              {
+                "cls": "c office-agenda",
+                "h": 302.6,
+                "w": 1286.5,
+                "visible": true
+              }
+            ],
+            "railKids": [
+              {
+                "cls": "c constituency-record",
+                "h": 398.8,
+                "w": 857.7,
+                "visible": true
+              },
+              {
+                "cls": "c office-people",
+                "h": 447.7,
+                "w": 857.7,
+                "visible": true
+              },
+              {
+                "cls": "c office-standing",
+                "h": 207.6,
+                "w": 857.7,
+                "visible": true
+              },
+              {
+                "cls": "c office-casework",
+                "h": 185.5,
+                "w": 857.7,
+                "visible": true
+              },
+              {
+                "cls": "c office-platform",
+                "h": 93.9,
+                "w": 857.7,
+                "visible": true
+              },
+              {
+                "cls": "c office-staff",
+                "h": 326.5,
+                "w": 857.7,
+                "visible": true
+              },
+              {
+                "cls": "c office-press",
+                "h": 382.7,
+                "w": 857.7,
+                "visible": true
+              },
+              {
+                "cls": "c office-recent",
+                "h": 313.9,
+                "w": 857.7,
+                "visible": true
+              }
+            ],
+            "press": [
+              {
+                "text": "Prices run 2.7% inflation, −0.1% from migration, −2.0% from mortgage rates (8.0%), −3.5% from the supply of homes (stock index 1.01, vacancy 7.0%), mi…",
+                "chars": 151,
+                "endsEllipsis": true,
+                "clamp": "none",
+                "height": 50,
+                "visible": true
+              },
+              {
+                "text": "Sponsor Kofi Dunn (R). cut property tax by 0.15 pts. Passed the State House on third reading: Yeas 59, Nays 38 (2 Not Voting) (D 1–34, R 58–4). Passed…",
+                "chars": 151,
+                "endsEllipsis": true,
+                "clamp": "none",
+                "height": 50,
+                "visible": true
+              }
+            ],
+            "allRailVisible": true,
+            "allMainVisible": true
+          },
+          "nationalA": {
+            "nation": {
+              "nat": 1,
+              "head": true,
+              "headH": 139.6,
+              "bg": "none",
+              "titleVisible": true,
+              "titleTop": 167.6,
+              "titleBottom": 211.5,
+              "skyBg": "",
+              "skyH": -1,
+              "picTop": -1,
+              "titleOverPictogram": false,
+              "docOverflow": 0
+            },
+            "economy": {
+              "nat": 1,
+              "head": true,
+              "headH": 167.5,
+              "bg": "none",
+              "titleVisible": true,
+              "titleTop": 167.6,
+              "titleBottom": 211.5,
+              "skyBg": "",
+              "skyH": -1,
+              "picTop": -1,
+              "titleOverPictogram": false,
+              "docOverflow": 0
+            },
+            "energy": {
+              "nat": 1,
+              "head": false,
+              "headH": -1,
+              "bg": "",
+              "titleVisible": true,
+              "titleTop": 184.5,
+              "titleBottom": 231.5,
+              "skyBg": "none",
+              "skyH": 415.4,
+              "picTop": 123.3,
+              "titleOverPictogram": true,
+              "docOverflow": 0
+            },
+            "justice": {
+              "nat": 1,
+              "head": true,
+              "headH": 167.5,
+              "bg": "none",
+              "titleVisible": true,
+              "titleTop": 167.6,
+              "titleBottom": 211.5,
+              "skyBg": "",
+              "skyH": -1,
+              "picTop": -1,
+              "titleOverPictogram": false,
+              "docOverflow": 0
+            },
+            "history": {
+              "nat": 1,
+              "head": true,
+              "headH": 139.6,
+              "bg": "none",
+              "titleVisible": true,
+              "titleTop": 167.6,
+              "titleBottom": 211.5,
+              "skyBg": "",
+              "skyH": -1,
+              "picTop": -1,
+              "titleOverPictogram": false,
+              "docOverflow": 0
+            }
+          },
+          "nationalB": {
+            "nat": 2,
+            "tiles": 50,
+            "painted": false
+          },
+          "legislature": {
+            "display": "block",
+            "visibility": "visible",
+            "w": 1277.2,
+            "h": 22.5,
+            "text": "Work the legislation you have introduced, or draft a new proposal. A vote or signature is never guaranteed."
+          },
+          "axe": {
+            "Office": [
+              {
+                "id": "color-contrast",
+                "nodes": 1,
+                "target": "button[onclick=\"inboxAct(40,'pledge')\"]",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.35 (foreground color: #53442e, background color: #917d56, font size: 12.0pt (16px), font weight: bold). Exp"
+              }
+            ],
+            "State": [
+              {
+                "id": "label-content-name-mismatch",
+                "nodes": 1,
+                "target": "g[aria-label=\"Ohio: 3.6%, 28th highest\"]",
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          },
+          "purity": {
+            "stateSame": true,
+            "rndSame": true
+          }
+        },
+        "V82": {
+          "defaultNational": {
+            "nat": 0,
+            "head": false,
+            "sky": false
+          },
+          "office": {
+            "mainH": 2386.2,
+            "railH": 2154.7,
+            "gapAbs": 231.5,
+            "moved": 1,
+            "mainKids": [
+              {
+                "cls": "office-deskcol",
+                "h": 1279.6,
+                "w": 1286.5,
+                "visible": true
+              },
+              {
+                "cls": "c office-work",
+                "h": 286.7,
+                "w": 1286.5,
+                "visible": true
+              },
+              {
+                "cls": "doc office-brief",
+                "h": 108.5,
+                "w": 1286.5,
+                "visible": true
+              },
+              {
+                "cls": "c office-agenda",
+                "h": 302.6,
+                "w": 1286.5,
+                "visible": true
+              },
+              {
+                "cls": "c office-recent",
+                "h": 288.9,
+                "w": 1286.5,
+                "visible": true
+              }
+            ],
+            "railKids": [
+              {
+                "cls": "c constituency-record",
+                "h": 398.8,
+                "w": 857.7,
+                "visible": true
+              },
+              {
+                "cls": "c office-people",
+                "h": 447.7,
+                "w": 857.7,
+                "visible": true
+              },
+              {
+                "cls": "c office-standing",
+                "h": 207.6,
+                "w": 857.7,
+                "visible": true
+              },
+              {
+                "cls": "c office-casework",
+                "h": 185.5,
+                "w": 857.7,
+                "visible": true
+              },
+              {
+                "cls": "c office-platform",
+                "h": 93.9,
+                "w": 857.7,
+                "visible": true
+              },
+              {
+                "cls": "c office-staff",
+                "h": 326.5,
+                "w": 857.7,
+                "visible": true
+              },
+              {
+                "cls": "c office-press",
+                "h": 382.7,
+                "w": 857.7,
+                "visible": true
+              }
+            ],
+            "press": [
+              {
+                "text": "Prices run 2.7% inflation, −0.1% from migration, −2.0% from mortgage rates (8.0%), −3.5% from the supply of homes (stock index 1.01, vacancy 7.0%), minus pay growth.",
+                "chars": 165,
+                "endsEllipsis": false,
+                "clamp": "4",
+                "height": 50,
+                "visible": true
+              },
+              {
+                "text": "Employment in Hospitality & services grew 10.1% in a year, helped by fat margins. Wages there are rising and skilled workers are scarce.",
+                "chars": 136,
+                "endsEllipsis": false,
+                "clamp": "4",
+                "height": 50,
+                "visible": true
+              }
+            ],
+            "allRailVisible": true,
+            "allMainVisible": true
+          },
+          "nationalA": {
+            "nation": {
+              "nat": 1,
+              "head": true,
+              "headH": 170.6,
+              "bg": "url(\"file:///D:/Documents/Republic/Republic-worktrees/chamber-v82-coherence/dist/ChamberV82/Game/assets/scenes/national-atlas.webp\")",
+              "titleVisible": true,
+              "titleTop": 193.3,
+              "titleBottom": 237.2,
+              "skyBg": "",
+              "skyH": -1,
+              "picTop": -1,
+              "titleOverPictogram": false,
+              "docOverflow": 0
+            },
+            "economy": {
+              "nat": 1,
+              "head": true,
+              "headH": 195.2,
+              "bg": "url(\"file:///D:/Documents/Republic/Republic-worktrees/chamber-v82-coherence/dist/ChamberV82/Game/assets/scenes/economic-office.webp\")",
+              "titleVisible": true,
+              "titleTop": 189.9,
+              "titleBottom": 233.9,
+              "skyBg": "",
+              "skyH": -1,
+              "picTop": -1,
+              "titleOverPictogram": false,
+              "docOverflow": 0
+            },
+            "energy": {
+              "nat": 1,
+              "head": false,
+              "headH": -1,
+              "bg": "",
+              "titleVisible": true,
+              "titleTop": 181.9,
+              "titleBottom": 228.8,
+              "skyBg": "linear-gradient(90deg, rgb(16, 21, 28) 0%, rgba(16, 21, 28, 0.96) 38%, rgba(16, 21, 28, 0.62) 66%, rgba(16, 21, 28, 0.3) 100%), url(\"file:///D:/Documents/Republic/Republic-worktrees/chamber-v82-coherence/dist/ChamberV82/Game/assets/scenes/power-grid.webp\")",
+              "skyH": 490,
+              "picTop": 237.9,
+              "titleOverPictogram": false,
+              "docOverflow": 0
+            },
+            "justice": {
+              "nat": 1,
+              "head": true,
+              "headH": 195.2,
+              "bg": "repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0px, rgba(255, 255, 255, 0.08) 4px, rgba(0, 0, 0, 0) 4px, rgba(0, 0, 0, 0) 54px), radial-gradient(120% 120% at 84% 132%, rgb(53, 89, 122) 0%, rgb(22, 40, 58) 44%, rgb(7, 14, 21) 78%)",
+              "titleVisible": true,
+              "titleTop": 189.9,
+              "titleBottom": 233.9,
+              "skyBg": "",
+              "skyH": -1,
+              "picTop": -1,
+              "titleOverPictogram": false,
+              "docOverflow": 0
+            },
+            "history": {
+              "nat": 1,
+              "head": true,
+              "headH": 170.6,
+              "bg": "url(\"file:///D:/Documents/Republic/Republic-worktrees/chamber-v82-coherence/dist/ChamberV82/Game/assets/scenes/archives.webp\")",
+              "titleVisible": true,
+              "titleTop": 193.3,
+              "titleBottom": 237.2,
+              "skyBg": "",
+              "skyH": -1,
+              "picTop": -1,
+              "titleOverPictogram": false,
+              "docOverflow": 0
+            }
+          },
+          "nationalB": {
+            "nat": 2,
+            "tiles": 50,
+            "painted": true
+          },
+          "legislature": {
+            "display": "block",
+            "visibility": "visible",
+            "w": 1277.2,
+            "h": 22.5,
+            "text": "Work the legislation you have introduced, or draft a new proposal. A vote or signature is never guaranteed."
+          },
+          "axe": {
+            "Office": [
+              {
+                "id": "color-contrast",
+                "nodes": 1,
+                "target": "button[onclick=\"inboxAct(40,'pledge')\"]",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.11 (foreground color: #51412b, background color: #a68e60, font size: 12.0pt (16px), font weight: bold). Exp"
+              }
+            ],
+            "State": [
+              {
+                "id": "label-content-name-mismatch",
+                "nodes": 1,
+                "target": "g[aria-label=\"Ohio: 3.6%, 28th highest\"]",
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          },
+          "purity": {
+            "stateSame": true,
+            "rndSame": true
+          }
+        }
+      },
+      "inheritedAxe": [
+        {
+          "build": "both",
+          "screen": "Office",
+          "id": "color-contrast",
+          "target": "button[onclick=\"inboxAct(40,'pledge')\"]"
+        },
+        {
+          "build": "both",
+          "screen": "State",
+          "id": "label-content-name-mismatch",
+          "target": "g[aria-label=\"Ohio: 3.6%, 28th highest\"]"
+        }
+      ],
+      "failures": []
+    }
+  ],
+  "axeViolationsNew": 0,
+  "failures": 0,
+  "errors": [],
+  "limitations": [
+    "Author-collected on one Windows machine with fixture state; default national means the original renderer (national screens off), which is unchanged in both builds.",
+    "Inherited axe findings present identically in V8.1 and V8.2 at 2560x1600 are recorded separately and are not new CH37 faults."
+  ]
+}

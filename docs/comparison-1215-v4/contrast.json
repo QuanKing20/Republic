@@ -1,0 +1,325 @@
+{
+  "schema": "republic-comparison-contrast-v4",
+  "viewportSizes": [
+    [
+      1280,
+      720
+    ],
+    [
+      1440,
+      900
+    ]
+  ],
+  "screens": [
+    {
+      "screen": "elections-original",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 184,
+      "glyphSamples": 214489,
+      "minRatio": 6.97,
+      "failures": []
+    },
+    {
+      "screen": "elections-A",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 198,
+      "glyphSamples": 176332,
+      "minRatio": 6.79,
+      "failures": []
+    },
+    {
+      "screen": "elections-B",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 197,
+      "glyphSamples": 175705,
+      "minRatio": 5.85,
+      "failures": []
+    },
+    {
+      "screen": "elections-C",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 224,
+      "glyphSamples": 182243,
+      "minRatio": 6.88,
+      "failures": []
+    },
+    {
+      "screen": "executive-original",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 140,
+      "glyphSamples": 210115,
+      "minRatio": 6.45,
+      "failures": []
+    },
+    {
+      "screen": "executive-a",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 97,
+      "glyphSamples": 67784,
+      "minRatio": 5.14,
+      "failures": []
+    },
+    {
+      "screen": "executive-b",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 23,
+      "glyphSamples": 40330,
+      "minRatio": 5.14,
+      "failures": []
+    },
+    {
+      "screen": "legislature-A",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 159,
+      "glyphSamples": 142687,
+      "minRatio": 6.8,
+      "failures": []
+    },
+    {
+      "screen": "legislature-B",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 218,
+      "glyphSamples": 203147,
+      "minRatio": 6.8,
+      "failures": []
+    },
+    {
+      "screen": "night-original-house-final",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 18,
+      "glyphSamples": 17097,
+      "minRatio": 7.33,
+      "failures": []
+    },
+    {
+      "screen": "night-A-house-final",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 40,
+      "glyphSamples": 26566,
+      "minRatio": 6.94,
+      "failures": []
+    },
+    {
+      "screen": "night-B-house-final",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 70,
+      "glyphSamples": 97029,
+      "minRatio": 7.6,
+      "failures": []
+    },
+    {
+      "screen": "night-A-pres-final",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 47,
+      "glyphSamples": 25874,
+      "minRatio": 7.05,
+      "failures": []
+    },
+    {
+      "screen": "night-B-pres-final",
+      "size": [
+        1280,
+        720
+      ],
+      "checkedTextNodes": 61,
+      "glyphSamples": 54466,
+      "minRatio": 7.6,
+      "failures": []
+    },
+    {
+      "screen": "elections-original",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 184,
+      "glyphSamples": 282475,
+      "minRatio": 6.96,
+      "failures": []
+    },
+    {
+      "screen": "elections-A",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 198,
+      "glyphSamples": 200514,
+      "minRatio": 6.63,
+      "failures": []
+    },
+    {
+      "screen": "elections-B",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 202,
+      "glyphSamples": 205539,
+      "minRatio": 5.85,
+      "failures": []
+    },
+    {
+      "screen": "elections-C",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 224,
+      "glyphSamples": 204561,
+      "minRatio": 6.97,
+      "failures": []
+    },
+    {
+      "screen": "executive-original",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 140,
+      "glyphSamples": 250315,
+      "minRatio": 6.45,
+      "failures": []
+    },
+    {
+      "screen": "executive-a",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 97,
+      "glyphSamples": 91514,
+      "minRatio": 5.14,
+      "failures": []
+    },
+    {
+      "screen": "executive-b",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 23,
+      "glyphSamples": 20167,
+      "minRatio": 5.14,
+      "failures": []
+    },
+    {
+      "screen": "legislature-A",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 159,
+      "glyphSamples": 196673,
+      "minRatio": 6.8,
+      "failures": []
+    },
+    {
+      "screen": "legislature-B",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 218,
+      "glyphSamples": 244503,
+      "minRatio": 6.8,
+      "failures": []
+    },
+    {
+      "screen": "night-original-house-final",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 18,
+      "glyphSamples": 17097,
+      "minRatio": 7.33,
+      "failures": []
+    },
+    {
+      "screen": "night-A-house-final",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 40,
+      "glyphSamples": 30625,
+      "minRatio": 6.94,
+      "failures": []
+    },
+    {
+      "screen": "night-B-house-final",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 70,
+      "glyphSamples": 71010,
+      "minRatio": 7.6,
+      "failures": []
+    },
+    {
+      "screen": "night-A-pres-final",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 47,
+      "glyphSamples": 61616,
+      "minRatio": 7.05,
+      "failures": []
+    },
+    {
+      "screen": "night-B-pres-final",
+      "size": [
+        1440,
+        900
+      ],
+      "checkedTextNodes": 61,
+      "glyphSamples": 72673,
+      "minRatio": 7.6,
+      "failures": []
+    }
+  ],
+  "failures": 0,
+  "errors": []
+}

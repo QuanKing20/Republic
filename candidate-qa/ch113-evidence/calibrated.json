@@ -1,0 +1,60 @@
+{
+ "root": "desktop-preview",
+ "fixtures": 30,
+ "arms": {
+  "fundOnly": {
+   "comparable": 16,
+   "meanDelta": 2.43,
+   "sdDelta": 0.4,
+   "positive": 16,
+   "negative": 0,
+   "wins": 13,
+   "passiveWins": 9
+  },
+  "ads": {
+   "comparable": 16,
+   "meanDelta": 3.02,
+   "sdDelta": 0.65,
+   "positive": 16,
+   "negative": 0,
+   "wins": 19,
+   "passiveWins": 9
+  },
+  "field": {
+   "comparable": 16,
+   "meanDelta": 2.57,
+   "sdDelta": 1.47,
+   "positive": 15,
+   "negative": 1,
+   "wins": 21,
+   "passiveWins": 9
+  },
+  "appear": {
+   "comparable": 16,
+   "meanDelta": 3.7,
+   "sdDelta": 0.49,
+   "positive": 16,
+   "negative": 0,
+   "wins": 18,
+   "passiveWins": 9
+  },
+  "ask": {
+   "comparable": 16,
+   "meanDelta": 2.43,
+   "sdDelta": 0.4,
+   "positive": 16,
+   "negative": 0,
+   "wins": 13,
+   "passiveWins": 9
+  },
+  "full": {
+   "comparable": 16,
+   "meanDelta": 3.99,
+   "sdDelta": 0.98,
+   "positive": 16,
+   "negative": 0,
+   "wins": 22,
+   "passiveWins": 9
+  }
+ }
+}

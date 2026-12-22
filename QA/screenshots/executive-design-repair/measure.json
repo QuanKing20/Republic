@@ -1,0 +1,197 @@
+{
+  "checked": "2026-12-15T13:12:10.890Z",
+  "cases": [
+    {
+      "office": "gov",
+      "size": "1280x720",
+      "heroH": 150,
+      "bannerH": 118,
+      "heroHasPaint": true,
+      "plates": [
+        {
+          "scene": "governor-office",
+          "ready": true,
+          "parent": "xhero",
+          "w": 830,
+          "h": 148
+        }
+      ],
+      "duplicateScenes": [],
+      "sideways": false,
+      "errors": []
+    },
+    {
+      "office": "gov",
+      "size": "1440x900",
+      "heroH": 150,
+      "bannerH": 119,
+      "heroHasPaint": true,
+      "plates": [
+        {
+          "scene": "governor-office",
+          "ready": true,
+          "parent": "xhero",
+          "w": 830,
+          "h": 148
+        }
+      ],
+      "duplicateScenes": [],
+      "sideways": false,
+      "errors": []
+    },
+    {
+      "office": "gov",
+      "size": "1920x1080",
+      "heroH": 150,
+      "bannerH": 119,
+      "heroHasPaint": true,
+      "plates": [
+        {
+          "scene": "governor-office",
+          "ready": true,
+          "parent": "xhero",
+          "w": 830,
+          "h": 148
+        }
+      ],
+      "duplicateScenes": [],
+      "sideways": false,
+      "errors": []
+    },
+    {
+      "office": "pres",
+      "size": "1280x720",
+      "heroH": 150,
+      "bannerH": 118,
+      "heroHasPaint": true,
+      "plates": [
+        {
+          "scene": "president-office",
+          "ready": true,
+          "parent": "xhero",
+          "w": 830,
+          "h": 148
+        }
+      ],
+      "duplicateScenes": [],
+      "sideways": false,
+      "errors": []
+    },
+    {
+      "office": "pres",
+      "size": "1440x900",
+      "heroH": 150,
+      "bannerH": 119,
+      "heroHasPaint": true,
+      "plates": [
+        {
+          "scene": "president-office",
+          "ready": true,
+          "parent": "xhero",
+          "w": 830,
+          "h": 148
+        }
+      ],
+      "duplicateScenes": [],
+      "sideways": false,
+      "errors": []
+    },
+    {
+      "office": "pres",
+      "size": "1920x1080",
+      "heroH": 150,
+      "bannerH": 119,
+      "heroHasPaint": true,
+      "plates": [
+        {
+          "scene": "president-office",
+          "ready": true,
+          "parent": "xhero",
+          "w": 830,
+          "h": 148
+        }
+      ],
+      "duplicateScenes": [],
+      "sideways": false,
+      "errors": []
+    },
+    {
+      "office": "leg",
+      "size": "1280x720",
+      "heroH": 150,
+      "bannerH": 166,
+      "heroHasPaint": true,
+      "plates": [
+        {
+          "scene": "legislative-office",
+          "ready": true,
+          "parent": "scene",
+          "w": 830,
+          "h": 164
+        },
+        {
+          "scene": "governor-office",
+          "ready": true,
+          "parent": "xhero",
+          "w": 830,
+          "h": 148
+        }
+      ],
+      "duplicateScenes": [],
+      "sideways": false,
+      "errors": []
+    },
+    {
+      "office": "leg",
+      "size": "1440x900",
+      "heroH": 150,
+      "bannerH": 166,
+      "heroHasPaint": true,
+      "plates": [
+        {
+          "scene": "legislative-office",
+          "ready": true,
+          "parent": "scene",
+          "w": 830,
+          "h": 164
+        },
+        {
+          "scene": "governor-office",
+          "ready": true,
+          "parent": "xhero",
+          "w": 830,
+          "h": 148
+        }
+      ],
+      "duplicateScenes": [],
+      "sideways": false,
+      "errors": []
+    },
+    {
+      "office": "leg",
+      "size": "1920x1080",
+      "heroH": 150,
+      "bannerH": 166,
+      "heroHasPaint": true,
+      "plates": [
+        {
+          "scene": "legislative-office",
+          "ready": true,
+          "parent": "scene",
+          "w": 830,
+          "h": 164
+        },
+        {
+          "scene": "governor-office",
+          "ready": true,
+          "parent": "xhero",
+          "w": 830,
+          "h": 148
+        }
+      ],
+      "duplicateScenes": [],
+      "sideways": false,
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+✔ worker defaults only on explicit hosted IndexedDB; rollback and file mode stay synchronous (7.350621ms)
+✔ ordered immutable snapshots, three-request bound, quarter rejects before mutation (2.862819ms)
+✔ fresh import saves once, preserves legacy/orphan slots, refuses occupied or unknown archive (1.902574ms)
+✔ IDB conflict refresh does not acknowledge or retry and failed imported career stays live (4.276858ms)
+✔ replacement confirmation never falls back to an occupied slot, including an orphan legacy label (0.90241ms)
+✔ actual source numeric modes preserve SameValue against original raw, including special numbers (3323.77507ms)
+✔ disabled renderer writes original markup directly, does not allocate retained bar snapshots (1.547908ms)
+✔ headless simulation harness with a location stub has no new URL API dependency (2.001592ms)
+✔ quiet active career avoids an idle storage banner; pending/error/menu statuses remain visible (1.256395ms)
+✔ actual checked-out historical pins and immutable overlay bytes both verified; only the five named runtime paths change (521.885111ms)
+✔ clean fixture snapshot rejects mutated base, committed base drift, overlay drift, tampered manifest, and missing dependency; LF CRLF checkout accepted (248.088119ms)
+✔ runtime serves an immutable allowlist, rejects traversal/untracked/private/host/method/origin and supports explicit rollback (381.253476ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3459.163405

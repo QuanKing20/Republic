@@ -1,0 +1,3768 @@
+{
+  "rows": [
+    {
+      "w": 1280,
+      "h": 720,
+      "seed": 7,
+      "q": 0,
+      "before": {
+        "q": 0,
+        "overflow": 0,
+        "docOverflow": 0,
+        "controls": [
+          [
+            "A · Triage",
+            "stSet('ofx',1)",
+            false
+          ],
+          [
+            "B · Day sheet",
+            "stSet('ofx',2)",
+            false
+          ],
+          [
+            "C · Authority board",
+            "stSet('ofx',3)",
+            false
+          ],
+          [
+            "Original",
+            "stSet('ofx',0)",
+            false
+          ],
+          [
+            "",
+            "openPro(0)",
+            false
+          ],
+          [
+            "Draft a billWrite the text, check its cost, then file it.free",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Hire a stafferAdds a schedule slot; 5k a quarter.5k/qtr",
+            "hire()",
+            false
+          ],
+          [
+            "Open the ChamberCommittees, the calendar and the floor.free",
+            "tab='Legislature';render()",
+            false
+          ],
+          [
+            "ElectionsYour seat, the cycle and the campaign.free",
+            "tab='Elections';render()",
+            false
+          ],
+          [
+            "Draft a bill",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Hide",
+            "G.guideOff=1;render()",
+            false
+          ],
+          [
+            "Everyone",
+            "tab='People';render()",
+            false
+          ],
+          [
+            "Speaker · Jamie Whitfield",
+            "openPro(21)",
+            false
+          ],
+          [
+            "Member · Dev Reyes",
+            "openPro(1)",
+            false
+          ],
+          [
+            "Member · Dwight Espinoza",
+            "openPro(98)",
+            false
+          ],
+          [
+            "✓ Education",
+            "togglePlat('edu')",
+            false
+          ],
+          [
+            "✓ Healthcare",
+            "togglePlat('hlt')",
+            false
+          ],
+          [
+            "Infrastructure",
+            "togglePlat('inf')",
+            false
+          ],
+          [
+            "Welfare",
+            "togglePlat('wel')",
+            false
+          ],
+          [
+            "Housing",
+            "togglePlat('hou')",
+            false
+          ],
+          [
+            "Hire a staffer (5k/qtr)",
+            "hire()",
+            false
+          ],
+          [
+            "Let one go",
+            "letGo()",
+            true
+          ],
+          [
+            "Open press",
+            "tab='News';render()",
+            false
+          ]
+        ],
+        "labels": [
+          {
+            "text": "D",
+            "cls": "pb pD",
+            "px": 13,
+            "w": 18,
+            "h": 19
+          }
+        ],
+        "tiny": 0
+      },
+      "after": {
+        "q": 0,
+        "overflow": 0,
+        "docOverflow": 0,
+        "controls": [
+          [
+            "A · Triage",
+            "stSet('ofx',1)",
+            false
+          ],
+          [
+            "B · Day sheet",
+            "stSet('ofx',2)",
+            false
+          ],
+          [
+            "C · Authority board",
+            "stSet('ofx',3)",
+            false
+          ],
+          [
+            "Original",
+            "stSet('ofx',0)",
+            false
+          ],
+          [
+            "",
+            "openPro(0)",
+            false
+          ],
+          [
+            "Draft a billWrite the text, check its cost, then file it.free",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Hire a stafferAdds a schedule slot; 5k a quarter.5k/qtr",
+            "hire()",
+            false
+          ],
+          [
+            "Open the ChamberCommittees, the calendar and the floor.free",
+            "tab='Legislature';render()",
+            false
+          ],
+          [
+            "ElectionsYour seat, the cycle and the campaign.free",
+            "tab='Elections';render()",
+            false
+          ],
+          [
+            "Draft a bill",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Hide",
+            "G.guideOff=1;render()",
+            false
+          ],
+          [
+            "Everyone",
+            "tab='People';render()",
+            false
+          ],
+          [
+            "Speaker · Jamie Whitfield",
+            "openPro(21)",
+            false
+          ],
+          [
+            "Member · Dev Reyes",
+            "openPro(1)",
+            false
+          ],
+          [
+            "Member · Dwight Espinoza",
+            "openPro(98)",
+            false
+          ],
+          [
+            "✓ Education",
+            "togglePlat('edu')",
+            false
+          ],
+          [
+            "✓ Healthcare",
+            "togglePlat('hlt')",
+            false
+          ],
+          [
+            "Infrastructure",
+            "togglePlat('inf')",
+            false
+          ],
+          [
+            "Welfare",
+            "togglePlat('wel')",
+            false
+          ],
+          [
+            "Housing",
+            "togglePlat('hou')",
+            false
+          ],
+          [
+            "Hire a staffer (5k/qtr)",
+            "hire()",
+            false
+          ],
+          [
+            "Let one go",
+            "letGo()",
+            true
+          ],
+          [
+            "Open press",
+            "tab='News';render()",
+            false
+          ]
+        ],
+        "labels": [
+          {
+            "text": "D",
+            "cls": "pb pD",
+            "px": 12,
+            "w": 18,
+            "h": 17
+          }
+        ],
+        "tiny": 0
+      },
+      "offEqual": true,
+      "stateEqual": true,
+      "help": {
+        "text": "Optional suggestions based on your district and what you have done. They tick themselves off. There is no required path; hide the card any time.",
+        "label": "Help: Optional suggestions based on your district and what you have done. They tick themselves off. There is no required path; hide the card any time.",
+        "actual": "Optional suggestions based on your district and what you have done. They tick themselves off. There is no required path; hide the card any time.",
+        "within": true,
+        "hidden": "true",
+        "officeStillOpen": true,
+        "stateEqual": true
+      },
+      "pass": true
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "seed": 7,
+      "q": 1,
+      "before": {
+        "q": 1,
+        "overflow": 0,
+        "docOverflow": 0,
+        "controls": [
+          [
+            "A · Triage",
+            "stSet('ofx',1)",
+            false
+          ],
+          [
+            "B · Day sheet",
+            "stSet('ofx',2)",
+            false
+          ],
+          [
+            "C · Authority board",
+            "stSet('ofx',3)",
+            false
+          ],
+          [
+            "Original",
+            "stSet('ofx',0)",
+            false
+          ],
+          [
+            "",
+            "openPro(0)",
+            false
+          ],
+          [
+            "Interest groupThe Chamber of Commerce’s position on “Housing Supply Reform Act”2 quarters",
+            "dkSel('i1')",
+            false
+          ],
+          [
+            "ConstituentSilas Sandoval is stuck at Health Commissioner",
+            "dkSel('s1')",
+            false
+          ],
+          [
+            "Pledge to support it",
+            "inboxAct(1,'pledge')",
+            false
+          ],
+          [
+            "Hear them out, no promise",
+            "inboxAct(1,'hear')",
+            false
+          ],
+          [
+            "Ignore",
+            "inboxAct(1,'ign')",
+            false
+          ],
+          [
+            "Draft a bill",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Draft a bill",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Hide",
+            "G.guideOff=1;render()",
+            false
+          ],
+          [
+            "Everyone",
+            "tab='People';render()",
+            false
+          ],
+          [
+            "Speaker · Jamie Whitfield",
+            "openPro(21)",
+            false
+          ],
+          [
+            "Member · Dev Reyes",
+            "openPro(1)",
+            false
+          ],
+          [
+            "Member · Dwight Espinoza",
+            "openPro(98)",
+            false
+          ],
+          [
+            "✓ Education",
+            "togglePlat('edu')",
+            false
+          ],
+          [
+            "✓ Healthcare",
+            "togglePlat('hlt')",
+            false
+          ],
+          [
+            "Infrastructure",
+            "togglePlat('inf')",
+            false
+          ],
+          [
+            "Welfare",
+            "togglePlat('wel')",
+            false
+          ],
+          [
+            "Housing",
+            "togglePlat('hou')",
+            false
+          ],
+          [
+            "Hire a staffer (5k/qtr)",
+            "hire()",
+            false
+          ],
+          [
+            "Let one go",
+            "letGo()",
+            true
+          ],
+          [
+            "Open press",
+            "tab='News';render()",
+            false
+          ]
+        ],
+        "labels": [
+          {
+            "text": "D",
+            "cls": "pb pD",
+            "px": 13,
+            "w": 18,
+            "h": 19
+          }
+        ],
+        "tiny": 0
+      },
+      "after": {
+        "q": 1,
+        "overflow": 0,
+        "docOverflow": 0,
+        "controls": [
+          [
+            "A · Triage",
+            "stSet('ofx',1)",
+            false
+          ],
+          [
+            "B · Day sheet",
+            "stSet('ofx',2)",
+            false
+          ],
+          [
+            "C · Authority board",
+            "stSet('ofx',3)",
+            false
+          ],
+          [
+            "Original",
+            "stSet('ofx',0)",
+            false
+          ],
+          [
+            "",
+            "openPro(0)",
+            false
+          ],
+          [
+            "Interest groupThe Chamber of Commerce’s position on “Housing Supply Reform Act”2 quarters",
+            "dkSel('i1')",
+            false
+          ],
+          [
+            "ConstituentSilas Sandoval is stuck at Health Commissioner",
+            "dkSel('s1')",
+            false
+          ],
+          [
+            "Pledge to support it",
+            "inboxAct(1,'pledge')",
+            false
+          ],
+          [
+            "Hear them out, no promise",
+            "inboxAct(1,'hear')",
+            false
+          ],
+          [
+            "Ignore",
+            "inboxAct(1,'ign')",
+            false
+          ],
+          [
+            "Draft a bill",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Draft a bill",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Hide",
+            "G.guideOff=1;render()",
+            false
+          ],
+          [
+            "Everyone",
+            "tab='People';render()",
+            false
+          ],
+          [
+            "Speaker · Jamie Whitfield",
+            "openPro(21)",
+            false
+          ],
+          [
+            "Member · Dev Reyes",
+            "openPro(1)",
+            false
+          ],
+          [
+            "Member · Dwight Espinoza",
+            "openPro(98)",
+            false
+          ],
+          [
+            "✓ Education",
+            "togglePlat('edu')",
+            false
+          ],
+          [
+            "✓ Healthcare",
+            "togglePlat('hlt')",
+            false
+          ],
+          [
+            "Infrastructure",
+            "togglePlat('inf')",
+            false
+          ],
+          [
+            "Welfare",
+            "togglePlat('wel')",
+            false
+          ],
+          [
+            "Housing",
+            "togglePlat('hou')",
+            false
+          ],
+          [
+            "Hire a staffer (5k/qtr)",
+            "hire()",
+            false
+          ],
+          [
+            "Let one go",
+            "letGo()",
+            true
+          ],
+          [
+            "Open press",
+            "tab='News';render()",
+            false
+          ]
+        ],
+        "labels": [
+          {
+            "text": "?",
+            "cls": "hp",
+            "px": 13,
+            "w": 24,
+            "h": 24
+          }
+        ],
+        "tiny": 0
+      },
+      "offEqual": true,
+      "stateEqual": true,
+      "help": {
+        "text": "Optional suggestions based on your district and what you have done. They tick themselves off. There is no required path; hide the card any time.",
+        "label": "Help: Optional suggestions based on your district and what you have done. They tick themselves off. There is no required path; hide the card any time.",
+        "actual": "Optional suggestions based on your district and what you have done. They tick themselves off. There is no required path; hide the card any time.",
+        "within": true,
+        "hidden": "true",
+        "officeStillOpen": true,
+        "stateEqual": true
+      },
+      "pass": true
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "seed": 7,
+      "q": 0,
+      "before": {
+        "q": 0,
+        "overflow": 0,
+        "docOverflow": 0,
+        "controls": [
+          [
+            "A · Triage",
+            "stSet('ofx',1)",
+            false
+          ],
+          [
+            "B · Day sheet",
+            "stSet('ofx',2)",
+            false
+          ],
+          [
+            "C · Authority board",
+            "stSet('ofx',3)",
+            false
+          ],
+          [
+            "Original",
+            "stSet('ofx',0)",
+            false
+          ],
+          [
+            "",
+            "openPro(0)",
+            false
+          ],
+          [
+            "Draft a billWrite the text, check its cost, then file it.free",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Hire a stafferAdds a schedule slot; 5k a quarter.5k/qtr",
+            "hire()",
+            false
+          ],
+          [
+            "Open the ChamberCommittees, the calendar and the floor.free",
+            "tab='Legislature';render()",
+            false
+          ],
+          [
+            "ElectionsYour seat, the cycle and the campaign.free",
+            "tab='Elections';render()",
+            false
+          ],
+          [
+            "Draft a bill",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Hide",
+            "G.guideOff=1;render()",
+            false
+          ],
+          [
+            "Everyone",
+            "tab='People';render()",
+            false
+          ],
+          [
+            "Speaker · Jamie Whitfield",
+            "openPro(21)",
+            false
+          ],
+          [
+            "Member · Dev Reyes",
+            "openPro(1)",
+            false
+          ],
+          [
+            "Member · Dwight Espinoza",
+            "openPro(98)",
+            false
+          ],
+          [
+            "✓ Education",
+            "togglePlat('edu')",
+            false
+          ],
+          [
+            "✓ Healthcare",
+            "togglePlat('hlt')",
+            false
+          ],
+          [
+            "Infrastructure",
+            "togglePlat('inf')",
+            false
+          ],
+          [
+            "Welfare",
+            "togglePlat('wel')",
+            false
+          ],
+          [
+            "Housing",
+            "togglePlat('hou')",
+            false
+          ],
+          [
+            "Hire a staffer (5k/qtr)",
+            "hire()",
+            false
+          ],
+          [
+            "Let one go",
+            "letGo()",
+            true
+          ],
+          [
+            "Open press",
+            "tab='News';render()",
+            false
+          ]
+        ],
+        "labels": [
+          {
+            "text": "D",
+            "cls": "pb pD",
+            "px": 13,
+            "w": 18,
+            "h": 19
+          }
+        ],
+        "tiny": 0
+      },
+      "after": {
+        "q": 0,
+        "overflow": 0,
+        "docOverflow": 0,
+        "controls": [
+          [
+            "A · Triage",
+            "stSet('ofx',1)",
+            false
+          ],
+          [
+            "B · Day sheet",
+            "stSet('ofx',2)",
+            false
+          ],
+          [
+            "C · Authority board",
+            "stSet('ofx',3)",
+            false
+          ],
+          [
+            "Original",
+            "stSet('ofx',0)",
+            false
+          ],
+          [
+            "",
+            "openPro(0)",
+            false
+          ],
+          [
+            "Draft a billWrite the text, check its cost, then file it.free",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Hire a stafferAdds a schedule slot; 5k a quarter.5k/qtr",
+            "hire()",
+            false
+          ],
+          [
+            "Open the ChamberCommittees, the calendar and the floor.free",
+            "tab='Legislature';render()",
+            false
+          ],
+          [
+            "ElectionsYour seat, the cycle and the campaign.free",
+            "tab='Elections';render()",
+            false
+          ],
+          [
+            "Draft a bill",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Hide",
+            "G.guideOff=1;render()",
+            false
+          ],
+          [
+            "Everyone",
+            "tab='People';render()",
+            false
+          ],
+          [
+            "Speaker · Jamie Whitfield",
+            "openPro(21)",
+            false
+          ],
+          [
+            "Member · Dev Reyes",
+            "openPro(1)",
+            false
+          ],
+          [
+            "Member · Dwight Espinoza",
+            "openPro(98)",
+            false
+          ],
+          [
+            "✓ Education",
+            "togglePlat('edu')",
+            false
+          ],
+          [
+            "✓ Healthcare",
+            "togglePlat('hlt')",
+            false
+          ],
+          [
+            "Infrastructure",
+            "togglePlat('inf')",
+            false
+          ],
+          [
+            "Welfare",
+            "togglePlat('wel')",
+            false
+          ],
+          [
+            "Housing",
+            "togglePlat('hou')",
+            false
+          ],
+          [
+            "Hire a staffer (5k/qtr)",
+            "hire()",
+            false
+          ],
+          [
+            "Let one go",
+            "letGo()",
+            true
+          ],
+          [
+            "Open press",
+            "tab='News';render()",
+            false
+          ]
+        ],
+        "labels": [
+          {
+            "text": "D",
+            "cls": "pb pD",
+            "px": 12,
+            "w": 18,
+            "h": 17
+          }
+        ],
+        "tiny": 0
+      },
+      "offEqual": true,
+      "stateEqual": true,
+      "help": {
+        "text": "Optional suggestions based on your district and what you have done. They tick themselves off. There is no required path; hide the card any time.",
+        "label": "Help: Optional suggestions based on your district and what you have done. They tick themselves off. There is no required path; hide the card any time.",
+        "actual": "Optional suggestions based on your district and what you have done. They tick themselves off. There is no required path; hide the card any time.",
+        "within": true,
+        "hidden": "true",
+        "officeStillOpen": true,
+        "stateEqual": true
+      },
+      "pass": true
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "seed": 7,
+      "q": 1,
+      "before": {
+        "q": 1,
+        "overflow": 0,
+        "docOverflow": 0,
+        "controls": [
+          [
+            "A · Triage",
+            "stSet('ofx',1)",
+            false
+          ],
+          [
+            "B · Day sheet",
+            "stSet('ofx',2)",
+            false
+          ],
+          [
+            "C · Authority board",
+            "stSet('ofx',3)",
+            false
+          ],
+          [
+            "Original",
+            "stSet('ofx',0)",
+            false
+          ],
+          [
+            "",
+            "openPro(0)",
+            false
+          ],
+          [
+            "Interest groupThe Chamber of Commerce’s position on “Housing Supply Reform Act”2 quarters",
+            "dkSel('i1')",
+            false
+          ],
+          [
+            "ConstituentSilas Sandoval is stuck at Health Commissioner",
+            "dkSel('s1')",
+            false
+          ],
+          [
+            "Pledge to support it",
+            "inboxAct(1,'pledge')",
+            false
+          ],
+          [
+            "Hear them out, no promise",
+            "inboxAct(1,'hear')",
+            false
+          ],
+          [
+            "Ignore",
+            "inboxAct(1,'ign')",
+            false
+          ],
+          [
+            "Draft a bill",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Draft a bill",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Hide",
+            "G.guideOff=1;render()",
+            false
+          ],
+          [
+            "Everyone",
+            "tab='People';render()",
+            false
+          ],
+          [
+            "Speaker · Jamie Whitfield",
+            "openPro(21)",
+            false
+          ],
+          [
+            "Member · Dev Reyes",
+            "openPro(1)",
+            false
+          ],
+          [
+            "Member · Dwight Espinoza",
+            "openPro(98)",
+            false
+          ],
+          [
+            "✓ Education",
+            "togglePlat('edu')",
+            false
+          ],
+          [
+            "✓ Healthcare",
+            "togglePlat('hlt')",
+            false
+          ],
+          [
+            "Infrastructure",
+            "togglePlat('inf')",
+            false
+          ],
+          [
+            "Welfare",
+            "togglePlat('wel')",
+            false
+          ],
+          [
+            "Housing",
+            "togglePlat('hou')",
+            false
+          ],
+          [
+            "Hire a staffer (5k/qtr)",
+            "hire()",
+            false
+          ],
+          [
+            "Let one go",
+            "letGo()",
+            true
+          ],
+          [
+            "Open press",
+            "tab='News';render()",
+            false
+          ]
+        ],
+        "labels": [
+          {
+            "text": "D",
+            "cls": "pb pD",
+            "px": 13,
+            "w": 18,
+            "h": 19
+          }
+        ],
+        "tiny": 0
+      },
+      "after": {
+        "q": 1,
+        "overflow": 0,
+        "docOverflow": 0,
+        "controls": [
+          [
+            "A · Triage",
+            "stSet('ofx',1)",
+            false
+          ],
+          [
+            "B · Day sheet",
+            "stSet('ofx',2)",
+            false
+          ],
+          [
+            "C · Authority board",
+            "stSet('ofx',3)",
+            false
+          ],
+          [
+            "Original",
+            "stSet('ofx',0)",
+            false
+          ],
+          [
+            "",
+            "openPro(0)",
+            false
+          ],
+          [
+            "Interest groupThe Chamber of Commerce’s position on “Housing Supply Reform Act”2 quarters",
+            "dkSel('i1')",
+            false
+          ],
+          [
+            "ConstituentSilas Sandoval is stuck at Health Commissioner",
+            "dkSel('s1')",
+            false
+          ],
+          [
+            "Pledge to support it",
+            "inboxAct(1,'pledge')",
+            false
+          ],
+          [
+            "Hear them out, no promise",
+            "inboxAct(1,'hear')",
+            false
+          ],
+          [
+            "Ignore",
+            "inboxAct(1,'ign')",
+            false
+          ],
+          [
+            "Draft a bill",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Draft a bill",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Hide",
+            "G.guideOff=1;render()",
+            false
+          ],
+          [
+            "Everyone",
+            "tab='People';render()",
+            false
+          ],
+          [
+            "Speaker · Jamie Whitfield",
+            "openPro(21)",
+            false
+          ],
+          [
+            "Member · Dev Reyes",
+            "openPro(1)",
+            false
+          ],
+          [
+            "Member · Dwight Espinoza",
+            "openPro(98)",
+            false
+          ],
+          [
+            "✓ Education",
+            "togglePlat('edu')",
+            false
+          ],
+          [
+            "✓ Healthcare",
+            "togglePlat('hlt')",
+            false
+          ],
+          [
+            "Infrastructure",
+            "togglePlat('inf')",
+            false
+          ],
+          [
+            "Welfare",
+            "togglePlat('wel')",
+            false
+          ],
+          [
+            "Housing",
+            "togglePlat('hou')",
+            false
+          ],
+          [
+            "Hire a staffer (5k/qtr)",
+            "hire()",
+            false
+          ],
+          [
+            "Let one go",
+            "letGo()",
+            true
+          ],
+          [
+            "Open press",
+            "tab='News';render()",
+            false
+          ]
+        ],
+        "labels": [
+          {
+            "text": "?",
+            "cls": "hp",
+            "px": 13,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "text": "R",
+            "cls": "pb pR",
+            "px": 12,
+            "w": 18,
+            "h": 20
+          },
+          {
+            "text": "R",
+            "cls": "pb pR",
+            "px": 12,
+            "w": 18,
+            "h": 20
+          },
+          {
+            "text": "R",
+            "cls": "pb pR",
+            "px": 12,
+            "w": 18,
+            "h": 20
+          }
+        ],
+        "tiny": 0
+      },
+      "offEqual": true,
+      "stateEqual": true,
+      "help": {
+        "text": "Optional suggestions based on your district and what you have done. They tick themselves off. There is no required path; hide the card any time.",
+        "label": "Help: Optional suggestions based on your district and what you have done. They tick themselves off. There is no required path; hide the card any time.",
+        "actual": "Optional suggestions based on your district and what you have done. They tick themselves off. There is no required path; hide the card any time.",
+        "within": true,
+        "hidden": "true",
+        "officeStillOpen": true,
+        "stateEqual": true
+      },
+      "pass": true
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "seed": 7,
+      "q": 0,
+      "before": {
+        "q": 0,
+        "overflow": 0,
+        "docOverflow": 0,
+        "controls": [
+          [
+            "A · Triage",
+            "stSet('ofx',1)",
+            false
+          ],
+          [
+            "B · Day sheet",
+            "stSet('ofx',2)",
+            false
+          ],
+          [
+            "C · Authority board",
+            "stSet('ofx',3)",
+            false
+          ],
+          [
+            "Original",
+            "stSet('ofx',0)",
+            false
+          ],
+          [
+            "",
+            "openPro(0)",
+            false
+          ],
+          [
+            "Draft a billWrite the text, check its cost, then file it.free",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Hire a stafferAdds a schedule slot; 5k a quarter.5k/qtr",
+            "hire()",
+            false
+          ],
+          [
+            "Open the ChamberCommittees, the calendar and the floor.free",
+            "tab='Legislature';render()",
+            false
+          ],
+          [
+            "ElectionsYour seat, the cycle and the campaign.free",
+            "tab='Elections';render()",
+            false
+          ],
+          [
+            "Draft a bill",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Hide",
+            "G.guideOff=1;render()",
+            false
+          ],
+          [
+            "Everyone",
+            "tab='People';render()",
+            false
+          ],
+          [
+            "Speaker · Jamie Whitfield",
+            "openPro(21)",
+            false
+          ],
+          [
+            "Member · Dev Reyes",
+            "openPro(1)",
+            false
+          ],
+          [
+            "Member · Dwight Espinoza",
+            "openPro(98)",
+            false
+          ],
+          [
+            "✓ Education",
+            "togglePlat('edu')",
+            false
+          ],
+          [
+            "✓ Healthcare",
+            "togglePlat('hlt')",
+            false
+          ],
+          [
+            "Infrastructure",
+            "togglePlat('inf')",
+            false
+          ],
+          [
+            "Welfare",
+            "togglePlat('wel')",
+            false
+          ],
+          [
+            "Housing",
+            "togglePlat('hou')",
+            false
+          ],
+          [
+            "Hire a staffer (5k/qtr)",
+            "hire()",
+            false
+          ],
+          [
+            "Let one go",
+            "letGo()",
+            true
+          ],
+          [
+            "Open press",
+            "tab='News';render()",
+            false
+          ]
+        ],
+        "labels": [
+          {
+            "text": "D",
+            "cls": "pb pD",
+            "px": 13,
+            "w": 18,
+            "h": 19
+          },
+          {
+            "text": "?",
+            "cls": "hp",
+            "px": 10.5,
+            "w": 24,
+            "h": 24
+          }
+        ],
+        "tiny": 1
+      },
+      "after": {
+        "q": 0,
+        "overflow": 0,
+        "docOverflow": 0,
+        "controls": [
+          [
+            "A · Triage",
+            "stSet('ofx',1)",
+            false
+          ],
+          [
+            "B · Day sheet",
+            "stSet('ofx',2)",
+            false
+          ],
+          [
+            "C · Authority board",
+            "stSet('ofx',3)",
+            false
+          ],
+          [
+            "Original",
+            "stSet('ofx',0)",
+            false
+          ],
+          [
+            "",
+            "openPro(0)",
+            false
+          ],
+          [
+            "Draft a billWrite the text, check its cost, then file it.free",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Hire a stafferAdds a schedule slot; 5k a quarter.5k/qtr",
+            "hire()",
+            false
+          ],
+          [
+            "Open the ChamberCommittees, the calendar and the floor.free",
+            "tab='Legislature';render()",
+            false
+          ],
+          [
+            "ElectionsYour seat, the cycle and the campaign.free",
+            "tab='Elections';render()",
+            false
+          ],
+          [
+            "Draft a bill",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Hide",
+            "G.guideOff=1;render()",
+            false
+          ],
+          [
+            "Everyone",
+            "tab='People';render()",
+            false
+          ],
+          [
+            "Speaker · Jamie Whitfield",
+            "openPro(21)",
+            false
+          ],
+          [
+            "Member · Dev Reyes",
+            "openPro(1)",
+            false
+          ],
+          [
+            "Member · Dwight Espinoza",
+            "openPro(98)",
+            false
+          ],
+          [
+            "✓ Education",
+            "togglePlat('edu')",
+            false
+          ],
+          [
+            "✓ Healthcare",
+            "togglePlat('hlt')",
+            false
+          ],
+          [
+            "Infrastructure",
+            "togglePlat('inf')",
+            false
+          ],
+          [
+            "Welfare",
+            "togglePlat('wel')",
+            false
+          ],
+          [
+            "Housing",
+            "togglePlat('hou')",
+            false
+          ],
+          [
+            "Hire a staffer (5k/qtr)",
+            "hire()",
+            false
+          ],
+          [
+            "Let one go",
+            "letGo()",
+            true
+          ],
+          [
+            "Open press",
+            "tab='News';render()",
+            false
+          ]
+        ],
+        "labels": [
+          {
+            "text": "D",
+            "cls": "pb pD",
+            "px": 12,
+            "w": 18,
+            "h": 17
+          },
+          {
+            "text": "?",
+            "cls": "hp",
+            "px": 13,
+            "w": 24,
+            "h": 24
+          }
+        ],
+        "tiny": 0
+      },
+      "offEqual": true,
+      "stateEqual": true,
+      "help": {
+        "text": "Optional suggestions based on your district and what you have done. They tick themselves off. There is no required path; hide the card any time.",
+        "label": "Help: Optional suggestions based on your district and what you have done. They tick themselves off. There is no required path; hide the card any time.",
+        "actual": "Optional suggestions based on your district and what you have done. They tick themselves off. There is no required path; hide the card any time.",
+        "within": true,
+        "hidden": "true",
+        "officeStillOpen": true,
+        "stateEqual": true
+      },
+      "pass": true
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "seed": 7,
+      "q": 1,
+      "before": {
+        "q": 1,
+        "overflow": 0,
+        "docOverflow": 0,
+        "controls": [
+          [
+            "A · Triage",
+            "stSet('ofx',1)",
+            false
+          ],
+          [
+            "B · Day sheet",
+            "stSet('ofx',2)",
+            false
+          ],
+          [
+            "C · Authority board",
+            "stSet('ofx',3)",
+            false
+          ],
+          [
+            "Original",
+            "stSet('ofx',0)",
+            false
+          ],
+          [
+            "",
+            "openPro(0)",
+            false
+          ],
+          [
+            "Interest groupThe Chamber of Commerce’s position on “Housing Supply Reform Act”2 quarters",
+            "dkSel('i1')",
+            false
+          ],
+          [
+            "ConstituentSilas Sandoval is stuck at Health Commissioner",
+            "dkSel('s1')",
+            false
+          ],
+          [
+            "Pledge to support it",
+            "inboxAct(1,'pledge')",
+            false
+          ],
+          [
+            "Hear them out, no promise",
+            "inboxAct(1,'hear')",
+            false
+          ],
+          [
+            "Ignore",
+            "inboxAct(1,'ign')",
+            false
+          ],
+          [
+            "Draft a bill",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Draft a bill",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Hide",
+            "G.guideOff=1;render()",
+            false
+          ],
+          [
+            "Everyone",
+            "tab='People';render()",
+            false
+          ],
+          [
+            "Speaker · Jamie Whitfield",
+            "openPro(21)",
+            false
+          ],
+          [
+            "Member · Dev Reyes",
+            "openPro(1)",
+            false
+          ],
+          [
+            "Member · Dwight Espinoza",
+            "openPro(98)",
+            false
+          ],
+          [
+            "✓ Education",
+            "togglePlat('edu')",
+            false
+          ],
+          [
+            "✓ Healthcare",
+            "togglePlat('hlt')",
+            false
+          ],
+          [
+            "Infrastructure",
+            "togglePlat('inf')",
+            false
+          ],
+          [
+            "Welfare",
+            "togglePlat('wel')",
+            false
+          ],
+          [
+            "Housing",
+            "togglePlat('hou')",
+            false
+          ],
+          [
+            "Hire a staffer (5k/qtr)",
+            "hire()",
+            false
+          ],
+          [
+            "Let one go",
+            "letGo()",
+            true
+          ],
+          [
+            "Open press",
+            "tab='News';render()",
+            false
+          ]
+        ],
+        "labels": [
+          {
+            "text": "D",
+            "cls": "pb pD",
+            "px": 13,
+            "w": 18,
+            "h": 19
+          },
+          {
+            "text": "?",
+            "cls": "hp",
+            "px": 10.5,
+            "w": 24,
+            "h": 24
+          }
+        ],
+        "tiny": 1
+      },
+      "after": {
+        "q": 1,
+        "overflow": 0,
+        "docOverflow": 0,
+        "controls": [
+          [
+            "A · Triage",
+            "stSet('ofx',1)",
+            false
+          ],
+          [
+            "B · Day sheet",
+            "stSet('ofx',2)",
+            false
+          ],
+          [
+            "C · Authority board",
+            "stSet('ofx',3)",
+            false
+          ],
+          [
+            "Original",
+            "stSet('ofx',0)",
+            false
+          ],
+          [
+            "",
+            "openPro(0)",
+            false
+          ],
+          [
+            "Interest groupThe Chamber of Commerce’s position on “Housing Supply Reform Act”2 quarters",
+            "dkSel('i1')",
+            false
+          ],
+          [
+            "ConstituentSilas Sandoval is stuck at Health Commissioner",
+            "dkSel('s1')",
+            false
+          ],
+          [
+            "Pledge to support it",
+            "inboxAct(1,'pledge')",
+            false
+          ],
+          [
+            "Hear them out, no promise",
+            "inboxAct(1,'hear')",
+            false
+          ],
+          [
+            "Ignore",
+            "inboxAct(1,'ign')",
+            false
+          ],
+          [
+            "Draft a bill",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Draft a bill",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Hide",
+            "G.guideOff=1;render()",
+            false
+          ],
+          [
+            "Everyone",
+            "tab='People';render()",
+            false
+          ],
+          [
+            "Speaker · Jamie Whitfield",
+            "openPro(21)",
+            false
+          ],
+          [
+            "Member · Dev Reyes",
+            "openPro(1)",
+            false
+          ],
+          [
+            "Member · Dwight Espinoza",
+            "openPro(98)",
+            false
+          ],
+          [
+            "✓ Education",
+            "togglePlat('edu')",
+            false
+          ],
+          [
+            "✓ Healthcare",
+            "togglePlat('hlt')",
+            false
+          ],
+          [
+            "Infrastructure",
+            "togglePlat('inf')",
+            false
+          ],
+          [
+            "Welfare",
+            "togglePlat('wel')",
+            false
+          ],
+          [
+            "Housing",
+            "togglePlat('hou')",
+            false
+          ],
+          [
+            "Hire a staffer (5k/qtr)",
+            "hire()",
+            false
+          ],
+          [
+            "Let one go",
+            "letGo()",
+            true
+          ],
+          [
+            "Open press",
+            "tab='News';render()",
+            false
+          ]
+        ],
+        "labels": [
+          {
+            "text": "?",
+            "cls": "hp",
+            "px": 13,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "text": "?",
+            "cls": "hp",
+            "px": 13,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "text": "R",
+            "cls": "pb pR",
+            "px": 12,
+            "w": 18,
+            "h": 20
+          },
+          {
+            "text": "R",
+            "cls": "pb pR",
+            "px": 12,
+            "w": 18,
+            "h": 20
+          },
+          {
+            "text": "R",
+            "cls": "pb pR",
+            "px": 12,
+            "w": 18,
+            "h": 20
+          }
+        ],
+        "tiny": 0
+      },
+      "offEqual": true,
+      "stateEqual": true,
+      "help": {
+        "text": "Optional suggestions based on your district and what you have done. They tick themselves off. There is no required path; hide the card any time.",
+        "label": "Help: Optional suggestions based on your district and what you have done. They tick themselves off. There is no required path; hide the card any time.",
+        "actual": "Optional suggestions based on your district and what you have done. They tick themselves off. There is no required path; hide the card any time.",
+        "within": true,
+        "hidden": "true",
+        "officeStillOpen": true,
+        "stateEqual": true
+      },
+      "pass": true
+    },
+    {
+      "w": 2560,
+      "h": 1600,
+      "seed": 7,
+      "q": 0,
+      "before": {
+        "q": 0,
+        "overflow": 0,
+        "docOverflow": 0,
+        "controls": [
+          [
+            "A · Triage",
+            "stSet('ofx',1)",
+            false
+          ],
+          [
+            "B · Day sheet",
+            "stSet('ofx',2)",
+            false
+          ],
+          [
+            "C · Authority board",
+            "stSet('ofx',3)",
+            false
+          ],
+          [
+            "Original",
+            "stSet('ofx',0)",
+            false
+          ],
+          [
+            "",
+            "openPro(0)",
+            false
+          ],
+          [
+            "Draft a billWrite the text, check its cost, then file it.free",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Hire a stafferAdds a schedule slot; 5k a quarter.5k/qtr",
+            "hire()",
+            false
+          ],
+          [
+            "Open the ChamberCommittees, the calendar and the floor.free",
+            "tab='Legislature';render()",
+            false
+          ],
+          [
+            "ElectionsYour seat, the cycle and the campaign.free",
+            "tab='Elections';render()",
+            false
+          ],
+          [
+            "Draft a bill",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Hide",
+            "G.guideOff=1;render()",
+            false
+          ],
+          [
+            "Everyone",
+            "tab='People';render()",
+            false
+          ],
+          [
+            "Speaker · Jamie Whitfield",
+            "openPro(21)",
+            false
+          ],
+          [
+            "Member · Dev Reyes",
+            "openPro(1)",
+            false
+          ],
+          [
+            "Member · Dwight Espinoza",
+            "openPro(98)",
+            false
+          ],
+          [
+            "✓ Education",
+            "togglePlat('edu')",
+            false
+          ],
+          [
+            "✓ Healthcare",
+            "togglePlat('hlt')",
+            false
+          ],
+          [
+            "Infrastructure",
+            "togglePlat('inf')",
+            false
+          ],
+          [
+            "Welfare",
+            "togglePlat('wel')",
+            false
+          ],
+          [
+            "Housing",
+            "togglePlat('hou')",
+            false
+          ],
+          [
+            "Hire a staffer (5k/qtr)",
+            "hire()",
+            false
+          ],
+          [
+            "Let one go",
+            "letGo()",
+            true
+          ],
+          [
+            "Open press",
+            "tab='News';render()",
+            false
+          ]
+        ],
+        "labels": [
+          {
+            "text": "D",
+            "cls": "pb pD",
+            "px": 13,
+            "w": 23.984375,
+            "h": 25.65625
+          },
+          {
+            "text": "?",
+            "cls": "hp",
+            "px": 10.5,
+            "w": 31.984375,
+            "h": 31.984375
+          },
+          {
+            "text": "R",
+            "cls": "pb pR",
+            "px": 11,
+            "w": 23.984375,
+            "h": 24.640625
+          }
+        ],
+        "tiny": 2
+      },
+      "after": {
+        "q": 0,
+        "overflow": 0,
+        "docOverflow": 0,
+        "controls": [
+          [
+            "A · Triage",
+            "stSet('ofx',1)",
+            false
+          ],
+          [
+            "B · Day sheet",
+            "stSet('ofx',2)",
+            false
+          ],
+          [
+            "C · Authority board",
+            "stSet('ofx',3)",
+            false
+          ],
+          [
+            "Original",
+            "stSet('ofx',0)",
+            false
+          ],
+          [
+            "",
+            "openPro(0)",
+            false
+          ],
+          [
+            "Draft a billWrite the text, check its cost, then file it.free",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Hire a stafferAdds a schedule slot; 5k a quarter.5k/qtr",
+            "hire()",
+            false
+          ],
+          [
+            "Open the ChamberCommittees, the calendar and the floor.free",
+            "tab='Legislature';render()",
+            false
+          ],
+          [
+            "ElectionsYour seat, the cycle and the campaign.free",
+            "tab='Elections';render()",
+            false
+          ],
+          [
+            "Draft a bill",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Hide",
+            "G.guideOff=1;render()",
+            false
+          ],
+          [
+            "Everyone",
+            "tab='People';render()",
+            false
+          ],
+          [
+            "Speaker · Jamie Whitfield",
+            "openPro(21)",
+            false
+          ],
+          [
+            "Member · Dev Reyes",
+            "openPro(1)",
+            false
+          ],
+          [
+            "Member · Dwight Espinoza",
+            "openPro(98)",
+            false
+          ],
+          [
+            "✓ Education",
+            "togglePlat('edu')",
+            false
+          ],
+          [
+            "✓ Healthcare",
+            "togglePlat('hlt')",
+            false
+          ],
+          [
+            "Infrastructure",
+            "togglePlat('inf')",
+            false
+          ],
+          [
+            "Welfare",
+            "togglePlat('wel')",
+            false
+          ],
+          [
+            "Housing",
+            "togglePlat('hou')",
+            false
+          ],
+          [
+            "Hire a staffer (5k/qtr)",
+            "hire()",
+            false
+          ],
+          [
+            "Let one go",
+            "letGo()",
+            true
+          ],
+          [
+            "Open press",
+            "tab='News';render()",
+            false
+          ]
+        ],
+        "labels": [
+          {
+            "text": "D",
+            "cls": "pb pD",
+            "px": 12,
+            "w": 23.984375,
+            "h": 22.65625
+          },
+          {
+            "text": "?",
+            "cls": "hp",
+            "px": 13,
+            "w": 31.984375,
+            "h": 31.984375
+          },
+          {
+            "text": "R",
+            "cls": "pb pR",
+            "px": 12,
+            "w": 23.984375,
+            "h": 26.65625
+          }
+        ],
+        "tiny": 0
+      },
+      "offEqual": true,
+      "stateEqual": true,
+      "help": {
+        "text": "Optional suggestions based on your district and what you have done. They tick themselves off. There is no required path; hide the card any time.",
+        "label": "Help: Optional suggestions based on your district and what you have done. They tick themselves off. There is no required path; hide the card any time.",
+        "actual": "Optional suggestions based on your district and what you have done. They tick themselves off. There is no required path; hide the card any time.",
+        "within": true,
+        "hidden": "true",
+        "officeStillOpen": true,
+        "stateEqual": true
+      },
+      "pass": true
+    },
+    {
+      "w": 2560,
+      "h": 1600,
+      "seed": 7,
+      "q": 1,
+      "before": {
+        "q": 1,
+        "overflow": 0,
+        "docOverflow": 0,
+        "controls": [
+          [
+            "A · Triage",
+            "stSet('ofx',1)",
+            false
+          ],
+          [
+            "B · Day sheet",
+            "stSet('ofx',2)",
+            false
+          ],
+          [
+            "C · Authority board",
+            "stSet('ofx',3)",
+            false
+          ],
+          [
+            "Original",
+            "stSet('ofx',0)",
+            false
+          ],
+          [
+            "",
+            "openPro(0)",
+            false
+          ],
+          [
+            "Interest groupThe Chamber of Commerce’s position on “Housing Supply Reform Act”2 quarters",
+            "dkSel('i1')",
+            false
+          ],
+          [
+            "ConstituentSilas Sandoval is stuck at Health Commissioner",
+            "dkSel('s1')",
+            false
+          ],
+          [
+            "Pledge to support it",
+            "inboxAct(1,'pledge')",
+            false
+          ],
+          [
+            "Hear them out, no promise",
+            "inboxAct(1,'hear')",
+            false
+          ],
+          [
+            "Ignore",
+            "inboxAct(1,'ign')",
+            false
+          ],
+          [
+            "Draft a bill",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Draft a bill",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Hide",
+            "G.guideOff=1;render()",
+            false
+          ],
+          [
+            "Everyone",
+            "tab='People';render()",
+            false
+          ],
+          [
+            "Speaker · Jamie Whitfield",
+            "openPro(21)",
+            false
+          ],
+          [
+            "Member · Dev Reyes",
+            "openPro(1)",
+            false
+          ],
+          [
+            "Member · Dwight Espinoza",
+            "openPro(98)",
+            false
+          ],
+          [
+            "✓ Education",
+            "togglePlat('edu')",
+            false
+          ],
+          [
+            "✓ Healthcare",
+            "togglePlat('hlt')",
+            false
+          ],
+          [
+            "Infrastructure",
+            "togglePlat('inf')",
+            false
+          ],
+          [
+            "Welfare",
+            "togglePlat('wel')",
+            false
+          ],
+          [
+            "Housing",
+            "togglePlat('hou')",
+            false
+          ],
+          [
+            "Hire a staffer (5k/qtr)",
+            "hire()",
+            false
+          ],
+          [
+            "Let one go",
+            "letGo()",
+            true
+          ],
+          [
+            "Open press",
+            "tab='News';render()",
+            false
+          ]
+        ],
+        "labels": [
+          {
+            "text": "D",
+            "cls": "pb pD",
+            "px": 13,
+            "w": 23.984375,
+            "h": 25.65625
+          },
+          {
+            "text": "?",
+            "cls": "hp",
+            "px": 10.5,
+            "w": 31.984375,
+            "h": 31.984375
+          }
+        ],
+        "tiny": 1
+      },
+      "after": {
+        "q": 1,
+        "overflow": 0,
+        "docOverflow": 0,
+        "controls": [
+          [
+            "A · Triage",
+            "stSet('ofx',1)",
+            false
+          ],
+          [
+            "B · Day sheet",
+            "stSet('ofx',2)",
+            false
+          ],
+          [
+            "C · Authority board",
+            "stSet('ofx',3)",
+            false
+          ],
+          [
+            "Original",
+            "stSet('ofx',0)",
+            false
+          ],
+          [
+            "",
+            "openPro(0)",
+            false
+          ],
+          [
+            "Interest groupThe Chamber of Commerce’s position on “Housing Supply Reform Act”2 quarters",
+            "dkSel('i1')",
+            false
+          ],
+          [
+            "ConstituentSilas Sandoval is stuck at Health Commissioner",
+            "dkSel('s1')",
+            false
+          ],
+          [
+            "Pledge to support it",
+            "inboxAct(1,'pledge')",
+            false
+          ],
+          [
+            "Hear them out, no promise",
+            "inboxAct(1,'hear')",
+            false
+          ],
+          [
+            "Ignore",
+            "inboxAct(1,'ign')",
+            false
+          ],
+          [
+            "Draft a bill",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Draft a bill",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Hide",
+            "G.guideOff=1;render()",
+            false
+          ],
+          [
+            "Everyone",
+            "tab='People';render()",
+            false
+          ],
+          [
+            "Speaker · Jamie Whitfield",
+            "openPro(21)",
+            false
+          ],
+          [
+            "Member · Dev Reyes",
+            "openPro(1)",
+            false
+          ],
+          [
+            "Member · Dwight Espinoza",
+            "openPro(98)",
+            false
+          ],
+          [
+            "✓ Education",
+            "togglePlat('edu')",
+            false
+          ],
+          [
+            "✓ Healthcare",
+            "togglePlat('hlt')",
+            false
+          ],
+          [
+            "Infrastructure",
+            "togglePlat('inf')",
+            false
+          ],
+          [
+            "Welfare",
+            "togglePlat('wel')",
+            false
+          ],
+          [
+            "Housing",
+            "togglePlat('hou')",
+            false
+          ],
+          [
+            "Hire a staffer (5k/qtr)",
+            "hire()",
+            false
+          ],
+          [
+            "Let one go",
+            "letGo()",
+            true
+          ],
+          [
+            "Open press",
+            "tab='News';render()",
+            false
+          ]
+        ],
+        "labels": [
+          {
+            "text": "?",
+            "cls": "hp",
+            "px": 13,
+            "w": 31.984375,
+            "h": 31.984375
+          },
+          {
+            "text": "?",
+            "cls": "hp",
+            "px": 13,
+            "w": 31.984375,
+            "h": 31.984375
+          },
+          {
+            "text": "R",
+            "cls": "pb pR",
+            "px": 12,
+            "w": 23.984375,
+            "h": 26.65625
+          },
+          {
+            "text": "R",
+            "cls": "pb pR",
+            "px": 12,
+            "w": 23.984375,
+            "h": 26.65625
+          },
+          {
+            "text": "R",
+            "cls": "pb pR",
+            "px": 12,
+            "w": 23.984375,
+            "h": 26.65625
+          }
+        ],
+        "tiny": 0
+      },
+      "offEqual": true,
+      "stateEqual": true,
+      "help": {
+        "text": "Optional suggestions based on your district and what you have done. They tick themselves off. There is no required path; hide the card any time.",
+        "label": "Help: Optional suggestions based on your district and what you have done. They tick themselves off. There is no required path; hide the card any time.",
+        "actual": "Optional suggestions based on your district and what you have done. They tick themselves off. There is no required path; hide the card any time.",
+        "within": true,
+        "hidden": "true",
+        "officeStillOpen": true,
+        "stateEqual": true
+      },
+      "pass": true
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "seed": 19,
+      "q": 0,
+      "before": {
+        "q": 0,
+        "overflow": 0,
+        "docOverflow": 0,
+        "controls": [
+          [
+            "A · Triage",
+            "stSet('ofx',1)",
+            false
+          ],
+          [
+            "B · Day sheet",
+            "stSet('ofx',2)",
+            false
+          ],
+          [
+            "C · Authority board",
+            "stSet('ofx',3)",
+            false
+          ],
+          [
+            "Original",
+            "stSet('ofx',0)",
+            false
+          ],
+          [
+            "",
+            "openPro(0)",
+            false
+          ],
+          [
+            "Draft a billWrite the text, check its cost, then file it.free",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Hire a stafferAdds a schedule slot; 5k a quarter.5k/qtr",
+            "hire()",
+            false
+          ],
+          [
+            "Open the ChamberCommittees, the calendar and the floor.free",
+            "tab='Legislature';render()",
+            false
+          ],
+          [
+            "ElectionsYour seat, the cycle and the campaign.free",
+            "tab='Elections';render()",
+            false
+          ],
+          [
+            "Draft a bill",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Hide",
+            "G.guideOff=1;render()",
+            false
+          ],
+          [
+            "Everyone",
+            "tab='People';render()",
+            false
+          ],
+          [
+            "Speaker · Ada Fitzgerald",
+            "openPro(22)",
+            false
+          ],
+          [
+            "Committee chair · Pat Brooks",
+            "openPro(1)",
+            false
+          ],
+          [
+            "Member · Tamika Brooks",
+            "openPro(98)",
+            false
+          ],
+          [
+            "✓ Education",
+            "togglePlat('edu')",
+            false
+          ],
+          [
+            "✓ Healthcare",
+            "togglePlat('hlt')",
+            false
+          ],
+          [
+            "Infrastructure",
+            "togglePlat('inf')",
+            false
+          ],
+          [
+            "Welfare",
+            "togglePlat('wel')",
+            false
+          ],
+          [
+            "Housing",
+            "togglePlat('hou')",
+            false
+          ],
+          [
+            "Hire a staffer (5k/qtr)",
+            "hire()",
+            false
+          ],
+          [
+            "Let one go",
+            "letGo()",
+            true
+          ],
+          [
+            "Open press",
+            "tab='News';render()",
+            false
+          ]
+        ],
+        "labels": [
+          {
+            "text": "D",
+            "cls": "pb pD",
+            "px": 13,
+            "w": 18,
+            "h": 19
+          }
+        ],
+        "tiny": 0
+      },
+      "after": {
+        "q": 0,
+        "overflow": 0,
+        "docOverflow": 0,
+        "controls": [
+          [
+            "A · Triage",
+            "stSet('ofx',1)",
+            false
+          ],
+          [
+            "B · Day sheet",
+            "stSet('ofx',2)",
+            false
+          ],
+          [
+            "C · Authority board",
+            "stSet('ofx',3)",
+            false
+          ],
+          [
+            "Original",
+            "stSet('ofx',0)",
+            false
+          ],
+          [
+            "",
+            "openPro(0)",
+            false
+          ],
+          [
+            "Draft a billWrite the text, check its cost, then file it.free",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Hire a stafferAdds a schedule slot; 5k a quarter.5k/qtr",
+            "hire()",
+            false
+          ],
+          [
+            "Open the ChamberCommittees, the calendar and the floor.free",
+            "tab='Legislature';render()",
+            false
+          ],
+          [
+            "ElectionsYour seat, the cycle and the campaign.free",
+            "tab='Elections';render()",
+            false
+          ],
+          [
+            "Draft a bill",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Hide",
+            "G.guideOff=1;render()",
+            false
+          ],
+          [
+            "Everyone",
+            "tab='People';render()",
+            false
+          ],
+          [
+            "Speaker · Ada Fitzgerald",
+            "openPro(22)",
+            false
+          ],
+          [
+            "Committee chair · Pat Brooks",
+            "openPro(1)",
+            false
+          ],
+          [
+            "Member · Tamika Brooks",
+            "openPro(98)",
+            false
+          ],
+          [
+            "✓ Education",
+            "togglePlat('edu')",
+            false
+          ],
+          [
+            "✓ Healthcare",
+            "togglePlat('hlt')",
+            false
+          ],
+          [
+            "Infrastructure",
+            "togglePlat('inf')",
+            false
+          ],
+          [
+            "Welfare",
+            "togglePlat('wel')",
+            false
+          ],
+          [
+            "Housing",
+            "togglePlat('hou')",
+            false
+          ],
+          [
+            "Hire a staffer (5k/qtr)",
+            "hire()",
+            false
+          ],
+          [
+            "Let one go",
+            "letGo()",
+            true
+          ],
+          [
+            "Open press",
+            "tab='News';render()",
+            false
+          ]
+        ],
+        "labels": [
+          {
+            "text": "D",
+            "cls": "pb pD",
+            "px": 12,
+            "w": 18,
+            "h": 17
+          }
+        ],
+        "tiny": 0
+      },
+      "offEqual": true,
+      "stateEqual": true,
+      "help": {
+        "text": "Optional suggestions based on your district and what you have done. They tick themselves off. There is no required path; hide the card any time.",
+        "label": "Help: Optional suggestions based on your district and what you have done. They tick themselves off. There is no required path; hide the card any time.",
+        "actual": "Optional suggestions based on your district and what you have done. They tick themselves off. There is no required path; hide the card any time.",
+        "within": true,
+        "hidden": "true",
+        "officeStillOpen": true,
+        "stateEqual": true
+      },
+      "pass": true
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "seed": 19,
+      "q": 1,
+      "before": {
+        "q": 1,
+        "overflow": 0,
+        "docOverflow": 0,
+        "controls": [
+          [
+            "A · Triage",
+            "stSet('ofx',1)",
+            false
+          ],
+          [
+            "B · Day sheet",
+            "stSet('ofx',2)",
+            false
+          ],
+          [
+            "C · Authority board",
+            "stSet('ofx',3)",
+            false
+          ],
+          [
+            "Original",
+            "stSet('ofx',0)",
+            false
+          ],
+          [
+            "",
+            "openPro(0)",
+            false
+          ],
+          [
+            "RequestJoan Rossi asks you to back “Schools Investment Act”2 quarters",
+            "dkSel('i1')",
+            false
+          ],
+          [
+            "Interest groupThe Teachers’ Union’s position on “Schools Investment Act”2 quarters",
+            "dkSel('i2')",
+            false
+          ],
+          [
+            "IntegrityQuestions about Gus Cole’s Attorney General",
+            "dkSel('s1')",
+            false
+          ],
+          [
+            "",
+            "openPro(37)",
+            false
+          ],
+          [
+            "Promise your vote",
+            "inboxAct(1,'yes')",
+            false
+          ],
+          [
+            "Agree if they back your bill",
+            "inboxAct(1,'swap')",
+            false
+          ],
+          [
+            "Decline",
+            "inboxAct(1,'no')",
+            false
+          ],
+          [
+            "Draft a bill",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Draft a bill",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Hide",
+            "G.guideOff=1;render()",
+            false
+          ],
+          [
+            "Everyone",
+            "tab='People';render()",
+            false
+          ],
+          [
+            "Speaker · Ada Fitzgerald",
+            "openPro(22)",
+            false
+          ],
+          [
+            "Committee chair · Pat Brooks",
+            "openPro(1)",
+            false
+          ],
+          [
+            "Member · Tamika Brooks",
+            "openPro(98)",
+            false
+          ],
+          [
+            "✓ Education",
+            "togglePlat('edu')",
+            false
+          ],
+          [
+            "✓ Healthcare",
+            "togglePlat('hlt')",
+            false
+          ],
+          [
+            "Infrastructure",
+            "togglePlat('inf')",
+            false
+          ],
+          [
+            "Welfare",
+            "togglePlat('wel')",
+            false
+          ],
+          [
+            "Housing",
+            "togglePlat('hou')",
+            false
+          ],
+          [
+            "Hire a staffer (5k/qtr)",
+            "hire()",
+            false
+          ],
+          [
+            "Let one go",
+            "letGo()",
+            true
+          ],
+          [
+            "Open press",
+            "tab='News';render()",
+            false
+          ]
+        ],
+        "labels": [
+          {
+            "text": "D",
+            "cls": "pb pD",
+            "px": 13,
+            "w": 18,
+            "h": 19
+          }
+        ],
+        "tiny": 0
+      },
+      "after": {
+        "q": 1,
+        "overflow": 0,
+        "docOverflow": 0,
+        "controls": [
+          [
+            "A · Triage",
+            "stSet('ofx',1)",
+            false
+          ],
+          [
+            "B · Day sheet",
+            "stSet('ofx',2)",
+            false
+          ],
+          [
+            "C · Authority board",
+            "stSet('ofx',3)",
+            false
+          ],
+          [
+            "Original",
+            "stSet('ofx',0)",
+            false
+          ],
+          [
+            "",
+            "openPro(0)",
+            false
+          ],
+          [
+            "RequestJoan Rossi asks you to back “Schools Investment Act”2 quarters",
+            "dkSel('i1')",
+            false
+          ],
+          [
+            "Interest groupThe Teachers’ Union’s position on “Schools Investment Act”2 quarters",
+            "dkSel('i2')",
+            false
+          ],
+          [
+            "IntegrityQuestions about Gus Cole’s Attorney General",
+            "dkSel('s1')",
+            false
+          ],
+          [
+            "",
+            "openPro(37)",
+            false
+          ],
+          [
+            "Promise your vote",
+            "inboxAct(1,'yes')",
+            false
+          ],
+          [
+            "Agree if they back your bill",
+            "inboxAct(1,'swap')",
+            false
+          ],
+          [
+            "Decline",
+            "inboxAct(1,'no')",
+            false
+          ],
+          [
+            "Draft a bill",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Draft a bill",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Hide",
+            "G.guideOff=1;render()",
+            false
+          ],
+          [
+            "Everyone",
+            "tab='People';render()",
+            false
+          ],
+          [
+            "Speaker · Ada Fitzgerald",
+            "openPro(22)",
+            false
+          ],
+          [
+            "Committee chair · Pat Brooks",
+            "openPro(1)",
+            false
+          ],
+          [
+            "Member · Tamika Brooks",
+            "openPro(98)",
+            false
+          ],
+          [
+            "✓ Education",
+            "togglePlat('edu')",
+            false
+          ],
+          [
+            "✓ Healthcare",
+            "togglePlat('hlt')",
+            false
+          ],
+          [
+            "Infrastructure",
+            "togglePlat('inf')",
+            false
+          ],
+          [
+            "Welfare",
+            "togglePlat('wel')",
+            false
+          ],
+          [
+            "Housing",
+            "togglePlat('hou')",
+            false
+          ],
+          [
+            "Hire a staffer (5k/qtr)",
+            "hire()",
+            false
+          ],
+          [
+            "Let one go",
+            "letGo()",
+            true
+          ],
+          [
+            "Open press",
+            "tab='News';render()",
+            false
+          ]
+        ],
+        "labels": [
+          {
+            "text": "?",
+            "cls": "hp",
+            "px": 13,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "text": "?",
+            "cls": "hp",
+            "px": 13,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "text": "R",
+            "cls": "pb pR",
+            "px": 12,
+            "w": 18,
+            "h": 20
+          },
+          {
+            "text": "R",
+            "cls": "pb pR",
+            "px": 12,
+            "w": 18,
+            "h": 20
+          },
+          {
+            "text": "R",
+            "cls": "pb pR",
+            "px": 12,
+            "w": 18,
+            "h": 20
+          }
+        ],
+        "tiny": 0
+      },
+      "offEqual": true,
+      "stateEqual": true,
+      "help": {
+        "text": "Optional suggestions based on your district and what you have done. They tick themselves off. There is no required path; hide the card any time.",
+        "label": "Help: Optional suggestions based on your district and what you have done. They tick themselves off. There is no required path; hide the card any time.",
+        "actual": "Optional suggestions based on your district and what you have done. They tick themselves off. There is no required path; hide the card any time.",
+        "within": true,
+        "hidden": "true",
+        "officeStillOpen": true,
+        "stateEqual": true
+      },
+      "pass": true
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "seed": 43,
+      "q": 0,
+      "before": {
+        "q": 0,
+        "overflow": 0,
+        "docOverflow": 0,
+        "controls": [
+          [
+            "A · Triage",
+            "stSet('ofx',1)",
+            false
+          ],
+          [
+            "B · Day sheet",
+            "stSet('ofx',2)",
+            false
+          ],
+          [
+            "C · Authority board",
+            "stSet('ofx',3)",
+            false
+          ],
+          [
+            "Original",
+            "stSet('ofx',0)",
+            false
+          ],
+          [
+            "",
+            "openPro(0)",
+            false
+          ],
+          [
+            "Draft a billWrite the text, check its cost, then file it.free",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Hire a stafferAdds a schedule slot; 5k a quarter.5k/qtr",
+            "hire()",
+            false
+          ],
+          [
+            "Open the ChamberCommittees, the calendar and the floor.free",
+            "tab='Legislature';render()",
+            false
+          ],
+          [
+            "ElectionsYour seat, the cycle and the campaign.free",
+            "tab='Elections';render()",
+            false
+          ],
+          [
+            "Draft a bill",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Hide",
+            "G.guideOff=1;render()",
+            false
+          ],
+          [
+            "Everyone",
+            "tab='People';render()",
+            false
+          ],
+          [
+            "Speaker · Dwight Delgado",
+            "openPro(34)",
+            false
+          ],
+          [
+            "Committee chair · Leah Garcia",
+            "openPro(1)",
+            false
+          ],
+          [
+            "Member · Sam Vance",
+            "openPro(98)",
+            false
+          ],
+          [
+            "✓ Education",
+            "togglePlat('edu')",
+            false
+          ],
+          [
+            "✓ Healthcare",
+            "togglePlat('hlt')",
+            false
+          ],
+          [
+            "Infrastructure",
+            "togglePlat('inf')",
+            false
+          ],
+          [
+            "Welfare",
+            "togglePlat('wel')",
+            false
+          ],
+          [
+            "Housing",
+            "togglePlat('hou')",
+            false
+          ],
+          [
+            "Hire a staffer (5k/qtr)",
+            "hire()",
+            false
+          ],
+          [
+            "Let one go",
+            "letGo()",
+            true
+          ],
+          [
+            "Open press",
+            "tab='News';render()",
+            false
+          ]
+        ],
+        "labels": [
+          {
+            "text": "D",
+            "cls": "pb pD",
+            "px": 13,
+            "w": 18,
+            "h": 19
+          }
+        ],
+        "tiny": 0
+      },
+      "after": {
+        "q": 0,
+        "overflow": 0,
+        "docOverflow": 0,
+        "controls": [
+          [
+            "A · Triage",
+            "stSet('ofx',1)",
+            false
+          ],
+          [
+            "B · Day sheet",
+            "stSet('ofx',2)",
+            false
+          ],
+          [
+            "C · Authority board",
+            "stSet('ofx',3)",
+            false
+          ],
+          [
+            "Original",
+            "stSet('ofx',0)",
+            false
+          ],
+          [
+            "",
+            "openPro(0)",
+            false
+          ],
+          [
+            "Draft a billWrite the text, check its cost, then file it.free",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Hire a stafferAdds a schedule slot; 5k a quarter.5k/qtr",
+            "hire()",
+            false
+          ],
+          [
+            "Open the ChamberCommittees, the calendar and the floor.free",
+            "tab='Legislature';render()",
+            false
+          ],
+          [
+            "ElectionsYour seat, the cycle and the campaign.free",
+            "tab='Elections';render()",
+            false
+          ],
+          [
+            "Draft a bill",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Hide",
+            "G.guideOff=1;render()",
+            false
+          ],
+          [
+            "Everyone",
+            "tab='People';render()",
+            false
+          ],
+          [
+            "Speaker · Dwight Delgado",
+            "openPro(34)",
+            false
+          ],
+          [
+            "Committee chair · Leah Garcia",
+            "openPro(1)",
+            false
+          ],
+          [
+            "Member · Sam Vance",
+            "openPro(98)",
+            false
+          ],
+          [
+            "✓ Education",
+            "togglePlat('edu')",
+            false
+          ],
+          [
+            "✓ Healthcare",
+            "togglePlat('hlt')",
+            false
+          ],
+          [
+            "Infrastructure",
+            "togglePlat('inf')",
+            false
+          ],
+          [
+            "Welfare",
+            "togglePlat('wel')",
+            false
+          ],
+          [
+            "Housing",
+            "togglePlat('hou')",
+            false
+          ],
+          [
+            "Hire a staffer (5k/qtr)",
+            "hire()",
+            false
+          ],
+          [
+            "Let one go",
+            "letGo()",
+            true
+          ],
+          [
+            "Open press",
+            "tab='News';render()",
+            false
+          ]
+        ],
+        "labels": [
+          {
+            "text": "D",
+            "cls": "pb pD",
+            "px": 12,
+            "w": 18,
+            "h": 17
+          }
+        ],
+        "tiny": 0
+      },
+      "offEqual": true,
+      "stateEqual": true,
+      "help": {
+        "text": "Optional suggestions based on your district and what you have done. They tick themselves off. There is no required path; hide the card any time.",
+        "label": "Help: Optional suggestions based on your district and what you have done. They tick themselves off. There is no required path; hide the card any time.",
+        "actual": "Optional suggestions based on your district and what you have done. They tick themselves off. There is no required path; hide the card any time.",
+        "within": true,
+        "hidden": "true",
+        "officeStillOpen": true,
+        "stateEqual": true
+      },
+      "pass": true
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "seed": 43,
+      "q": 1,
+      "before": {
+        "q": 1,
+        "overflow": 0,
+        "docOverflow": 0,
+        "controls": [
+          [
+            "A · Triage",
+            "stSet('ofx',1)",
+            false
+          ],
+          [
+            "B · Day sheet",
+            "stSet('ofx',2)",
+            false
+          ],
+          [
+            "C · Authority board",
+            "stSet('ofx',3)",
+            false
+          ],
+          [
+            "Original",
+            "stSet('ofx',0)",
+            false
+          ],
+          [
+            "",
+            "openPro(0)",
+            false
+          ],
+          [
+            "Interest groupThe Chamber of Commerce’s position on “Schools Investment Act”2 quarters",
+            "dkSel('i1')",
+            false
+          ],
+          [
+            "ConstituentLila Larsen is stuck at Education Director",
+            "dkSel('s1')",
+            false
+          ],
+          [
+            "Pledge to oppose it",
+            "inboxAct(1,'pledge')",
+            false
+          ],
+          [
+            "Hear them out, no promise",
+            "inboxAct(1,'hear')",
+            false
+          ],
+          [
+            "Ignore",
+            "inboxAct(1,'ign')",
+            false
+          ],
+          [
+            "Draft a bill",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Draft a bill",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Hide",
+            "G.guideOff=1;render()",
+            false
+          ],
+          [
+            "Everyone",
+            "tab='People';render()",
+            false
+          ],
+          [
+            "Speaker · Dwight Delgado",
+            "openPro(34)",
+            false
+          ],
+          [
+            "Committee chair · Leah Garcia",
+            "openPro(1)",
+            false
+          ],
+          [
+            "Member · Sam Vance",
+            "openPro(98)",
+            false
+          ],
+          [
+            "✓ Education",
+            "togglePlat('edu')",
+            false
+          ],
+          [
+            "✓ Healthcare",
+            "togglePlat('hlt')",
+            false
+          ],
+          [
+            "Infrastructure",
+            "togglePlat('inf')",
+            false
+          ],
+          [
+            "Welfare",
+            "togglePlat('wel')",
+            false
+          ],
+          [
+            "Housing",
+            "togglePlat('hou')",
+            false
+          ],
+          [
+            "Hire a staffer (5k/qtr)",
+            "hire()",
+            false
+          ],
+          [
+            "Let one go",
+            "letGo()",
+            true
+          ],
+          [
+            "Open press",
+            "tab='News';render()",
+            false
+          ]
+        ],
+        "labels": [
+          {
+            "text": "D",
+            "cls": "pb pD",
+            "px": 13,
+            "w": 18,
+            "h": 19
+          }
+        ],
+        "tiny": 0
+      },
+      "after": {
+        "q": 1,
+        "overflow": 0,
+        "docOverflow": 0,
+        "controls": [
+          [
+            "A · Triage",
+            "stSet('ofx',1)",
+            false
+          ],
+          [
+            "B · Day sheet",
+            "stSet('ofx',2)",
+            false
+          ],
+          [
+            "C · Authority board",
+            "stSet('ofx',3)",
+            false
+          ],
+          [
+            "Original",
+            "stSet('ofx',0)",
+            false
+          ],
+          [
+            "",
+            "openPro(0)",
+            false
+          ],
+          [
+            "Interest groupThe Chamber of Commerce’s position on “Schools Investment Act”2 quarters",
+            "dkSel('i1')",
+            false
+          ],
+          [
+            "ConstituentLila Larsen is stuck at Education Director",
+            "dkSel('s1')",
+            false
+          ],
+          [
+            "Pledge to oppose it",
+            "inboxAct(1,'pledge')",
+            false
+          ],
+          [
+            "Hear them out, no promise",
+            "inboxAct(1,'hear')",
+            false
+          ],
+          [
+            "Ignore",
+            "inboxAct(1,'ign')",
+            false
+          ],
+          [
+            "Draft a bill",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Draft a bill",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Hide",
+            "G.guideOff=1;render()",
+            false
+          ],
+          [
+            "Everyone",
+            "tab='People';render()",
+            false
+          ],
+          [
+            "Speaker · Dwight Delgado",
+            "openPro(34)",
+            false
+          ],
+          [
+            "Committee chair · Leah Garcia",
+            "openPro(1)",
+            false
+          ],
+          [
+            "Member · Sam Vance",
+            "openPro(98)",
+            false
+          ],
+          [
+            "✓ Education",
+            "togglePlat('edu')",
+            false
+          ],
+          [
+            "✓ Healthcare",
+            "togglePlat('hlt')",
+            false
+          ],
+          [
+            "Infrastructure",
+            "togglePlat('inf')",
+            false
+          ],
+          [
+            "Welfare",
+            "togglePlat('wel')",
+            false
+          ],
+          [
+            "Housing",
+            "togglePlat('hou')",
+            false
+          ],
+          [
+            "Hire a staffer (5k/qtr)",
+            "hire()",
+            false
+          ],
+          [
+            "Let one go",
+            "letGo()",
+            true
+          ],
+          [
+            "Open press",
+            "tab='News';render()",
+            false
+          ]
+        ],
+        "labels": [
+          {
+            "text": "?",
+            "cls": "hp",
+            "px": 13,
+            "w": 24,
+            "h": 24
+          },
+          {
+            "text": "R",
+            "cls": "pb pR",
+            "px": 12,
+            "w": 18,
+            "h": 20
+          },
+          {
+            "text": "R",
+            "cls": "pb pR",
+            "px": 12,
+            "w": 18,
+            "h": 20
+          },
+          {
+            "text": "D",
+            "cls": "pb pD",
+            "px": 12,
+            "w": 18,
+            "h": 20
+          }
+        ],
+        "tiny": 0
+      },
+      "offEqual": true,
+      "stateEqual": true,
+      "help": {
+        "text": "Optional suggestions based on your district and what you have done. They tick themselves off. There is no required path; hide the card any time.",
+        "label": "Help: Optional suggestions based on your district and what you have done. They tick themselves off. There is no required path; hide the card any time.",
+        "actual": "Optional suggestions based on your district and what you have done. They tick themselves off. There is no required path; hide the card any time.",
+        "within": true,
+        "hidden": "true",
+        "officeStillOpen": true,
+        "stateEqual": true
+      },
+      "pass": true
+    }
+  ],
+  "actions": [
+    {
+      "w": 1280,
+      "h": 720,
+      "seed": 7,
+      "handler": "inboxAct(1,'pledge')",
+      "changed": true,
+      "exact": true,
+      "pass": true
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "seed": 7,
+      "handler": "inboxAct(1,'pledge')",
+      "changed": true,
+      "exact": true,
+      "pass": true
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "seed": 7,
+      "handler": "inboxAct(1,'pledge')",
+      "changed": true,
+      "exact": true,
+      "pass": true
+    },
+    {
+      "w": 2560,
+      "h": 1600,
+      "seed": 7,
+      "handler": "inboxAct(1,'pledge')",
+      "changed": true,
+      "exact": true,
+      "pass": true
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "seed": 19,
+      "handler": "inboxAct(1,'yes')",
+      "changed": true,
+      "exact": true,
+      "pass": true
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "seed": 43,
+      "handler": "inboxAct(1,'pledge')",
+      "changed": true,
+      "exact": true,
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "pass": true
+}

@@ -1,0 +1,19 @@
+/* CH73 package-only Chamber keyboard overlay. Rules are scoped to the seating plan and CH73/CH70 chamber boards. */
+html[data-ch73kbd] .lgx-plan .seat { cursor: pointer; }
+html[data-ch73kbd] .lgx-plan .seat:focus { outline: none; }
+html[data-ch73kbd] .lgx-plan .seat:focus-visible .seat-tile,
+html[data-ch73kbd] .lgx-plan .seat:focus .seat-tile { stroke: #fff3c4; stroke-width: 3px; }
+html[data-ch73kbd] .lgx-plan .seat:focus-visible .seat-ring,
+html[data-ch73kbd] .lgx-plan .seat:focus .seat-ring { stroke: #fff3c4; stroke-width: 2px; }
+html[data-ch73kbd] .lgx-plan .seat:focus-visible .seat-hit,
+html[data-ch73kbd] .lgx-plan .seat:focus .seat-hit { stroke: #f4cd85; stroke-width: 1.5px; }
+/* CH73 package-only compact desk for Chamber A at narrow desktop widths so all six live actions stay in the first view
+   while the full seating plan stays visible. Scoped to CH70 Chamber A; original, CH70 B and all other screens are untouched. */
+@media (max-width: 1500px) {
+  .ch70-board.ch70-a .ch70-col.ch70-r { gap: 8px; }
+  .ch70-board.ch70-a .ch70-col.ch70-r .lgx-panel-head .lgx-sub { display: none; }
+  .ch70-board.ch70-a .lgx-own, .ch70-board.ch70-a .lgx-biz { padding: 8px 10px; }
+  .ch70-board.ch70-a .lgx-biz-row { padding: 4px 7px; margin: 0 0 4px; gap: 2px 6px; }
+  .ch70-board.ch70-a .lgx-biz-row .lgx-biz-main small { display: none; }
+  .ch70-board.ch70-a .lgx-biz-row .lgx-btn { padding: 3px 8px; min-height: 0; font-size: 11px; }
+}

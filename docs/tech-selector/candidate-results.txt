@@ -1,0 +1,18 @@
+✔ explicit changed test still selects only that test (1.837959ms)
+✔ delete test is not a successful no-op (0.289841ms)
+✔ machine-readable docs evidence and text source fail closed (0.845516ms)
+✔ prose docs change still bypasses unit suite (0.19542ms)
+✔ non-git working directory forces full suite (20.23359ms)
+✔ unborn git HEAD forces full suite (20.488765ms)
+✔ real tracked deletion forces remaining full suite (27.820762ms)
+✔ real staged rename preserves old and new paths (28.845082ms)
+✔ real clean git tree can still skip (24.139596ms)
+✔ tracked file with non-ASCII name stays intact (37.810832ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 292.07559

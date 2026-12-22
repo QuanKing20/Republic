@@ -1,0 +1,120 @@
+"use strict";
+// Actual pixel contrast audit for the comparison overlay: screenshots with real glyphs, then hides text and
+// compares each painted glyph pixel with the background pixel beneath it (working on gradients and solid fills).
+// Visible text nodes only; text hidden behind the fixed command bar is excluded by clipping to the visible main area.
+const fs=require("fs"),path=require("path"),{pathToFileURL}=require("url"),{chromium}=require("playwright"),{PNG}=require("pngjs");
+const root=path.resolve(process.argv[2]||"dist/Comparison/Game"),OLog=process.env.LOG;
+const lum=(r,g,b)=>{const f=v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)};return 0.2126*f(r)+0.7152*f(g)+0.0722*f(b)};
+const ratio=(a,b)=>{const l1=lum(a[0],a[1],a[2]),l2=lum(b[0],b[1],b[2]);return (Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05)};
+const parseColor=s=>{const m=s.match(/rgba?\(([^)]+)\)/);if(!m)return null;const a=m[1].split(/[ ,\/]+/).filter(Boolean).map(Number);return [a[0],a[1],a[2],a.length>3?a[3]:1]};
+function elFixture(){
+ newGame({st:"OH",pt:"D",sd:21,nm:"Dana Whitfield",ix:-40,start:"citizen",pri:["edu","hlt"],se:"comp"});
+ G.intro=0;MN.on=0;G.plat=["edu","hlt"];G.me.gr.sig=grSigNeed()+50;G.cash=60;setRun("seat");G.cap=4;tab="Elections";
+}
+function exFixture(){
+ newGame({st:"OH",pt:"D",sd:5,ix:-40,se:"comp",nm:"Dana Whitfield",age:36,bg:"teacher",pri:["edu","hlt"],start:"office"});
+ G.intro=0;G.inbox=[];for(let i=0;i<13;i++)tick(1);G.en=null;G.off=1;syncSeat();setExec("gov",G.me);G.cap=4;tab="Executive";
+}
+function legFixture(){
+ newGame({st:"PA",pt:"D",sd:417,ix:-40,se:"comp",nm:"Dana Whitfield",age:36,app:lkRand(417,2),bg:"teacher",pri:["edu","hlt"],start:"office"});
+ G.intro=0;G.off=0;syncSeat();G.cap=4;G.inbox=[];MN.on=0;PRO=null;G.cash=120;G.bud=120;
+ const ch=pch(),others=members(ch).filter(m=>!m.P),o1=others[0],o2=others[1];
+ let b=mkB("Rural Broadband Act",[{t:"sp",k:"inf",d:60,o:1}],{id:0,p:G.me.p},h0(),G.bid++);fileBill(b,ch,false);b.st="committee";
+ b=mkB("Clean Schools Bond Act",[{t:"sp",k:"edu",d:48,o:1}],{id:0,p:G.me.p},h0(),G.bid++);fileBill(b,ch,false);b.st="calendar";
+ b=mkB("Water Systems Bond Act",[{t:"sp",k:"inf",d:70,o:1}],{id:o1.id,p:o1.p},h0(),G.bid++);fileBill(b,ch,false);b.st="calendar";chamberVote(b,ch,b.ver[ch]||b.p,"passage");
+ b=mkB("Small Business Relief Act",[{t:"sp",k:"tax",d:55,o:0}],{id:o2.id,p:o2.p},h0(),G.bid++);fileBill(b,ch,false);b.st="committee";
+ G.arch=[];for(let i=0;i<12;i++)G.arch.push({id:900+i,t:"Archived Bill "+i,st:"done",sp:{id:o1.id,p:o1.p},why:"Recorded for the benchmark fixture.",q0:"Q1 2026",ch,org:ch,slim:1});
+ tab="Legislature";CHV=ch;HM="party";
+}
+function modeKey(s){return s.mode}
+async function auditScreen(p,size,spec){
+ await p.evaluate(()=>{const m=document.querySelector(".main");if(m)m.scrollTop=0});
+ await p.waitForTimeout(650);
+ const seen=new Map(),failures=[];let samples=0,achieved=0;
+ const step=Math.max(360,Math.floor(720*0.62));
+ let y=0,lastMax=0;
+ for(let pass=0;pass<40;pass++){
+  const info=await p.evaluate(y=>{const m=document.querySelector(".main");if(!m)return null;m.scrollTop=y;return {max:Math.max(0,m.scrollHeight-m.clientHeight),top:m.scrollTop}},y);
+  if(!info)break;
+  await p.waitForTimeout(180);
+  const items=await p.evaluate(()=>{
+   const main=document.querySelector("main.view");if(!main)return [];
+   const bar=document.getElementById("bar")?.getBoundingClientRect();
+   const mr=main.getBoundingClientRect(),visTop=Math.max(0,mr.top),visBottom=Math.min(innerHeight,bar?bar.top:innerHeight);
+   const out=[];const walk=document.createTreeWalker(main,NodeFilter.SHOW_TEXT);let n,idx=0;
+   while(n=walk.nextNode()){
+    idx++;if(!n.nodeValue.trim())continue;const e=n.parentElement;
+    if(!e||e.closest('.sr,[aria-hidden="true"]')||e.closest('svg'))continue;
+    const cs=getComputedStyle(e);if(cs.visibility==="hidden"||cs.display==="none")continue;
+    const range=document.createRange();range.selectNodeContents(n);
+    const rects=[...range.getClientRects()].map(r=>({x0:Math.max(0,Math.floor(r.left)),y0:Math.max(0,Math.floor(r.top)),x1:Math.min(innerWidth,Math.ceil(r.right)),y1:Math.min(innerHeight,Math.ceil(r.bottom))})).filter(r=>r.x1>r.x0&&r.y1>r.y0&&r.y1>visTop&&r.y0<visBottom).map(r=>({x0:r.x0,x1:r.x1,y0:Math.max(r.y0,Math.floor(visTop)),y1:Math.min(r.y1,Math.ceil(visBottom))})).filter(r=>r.y1>r.y0);
+    if(!rects.length)continue;
+    const r0=rects[0],hit=document.elementFromPoint((r0.x0+r0.x1)/2,(r0.y0+r0.y1)/2);
+    if(hit&&!e.contains(hit)&&!hit.contains(e))continue;
+    let op=1;for(let q=e;q&&q!==document.documentElement;q=q.parentElement){const co=parseFloat(getComputedStyle(q).opacity);if(Number.isFinite(co))op*=co;}
+    out.push({idx,tag:e.tagName,cls:String(e.className).slice(0,50),txt:n.nodeValue.trim().slice(0,48),rects,color:cs.color,fs:parseFloat(cs.fontSize),fw:+cs.fontWeight,op});
+   }
+   return out;
+  });
+  if(items.length){
+   const normal=PNG.sync.read(await p.screenshot({animations:"disabled"}));
+   const style=await p.addStyleTag({content:"*{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important;caret-color:transparent!important}"});
+   const back=PNG.sync.read(await p.screenshot({animations:"disabled"}));
+   await style.evaluate(e=>e.remove());
+   for(const it of items){
+    const c=parseColor(it.color);if(!c)continue;let worst=99,minpx=null,g=0;
+    for(const rc of it.rects)for(let py=rc.y0;py<rc.y1;py++)for(let px=rc.x0;px<rc.x1;px++){
+     const i=(py*normal.width+px)*4;
+     const d=Math.max(Math.abs(normal.data[i]-back.data[i]),Math.abs(normal.data[i+1]-back.data[i+1]),Math.abs(normal.data[i+2]-back.data[i+2]));
+     if(d<35)continue;g++;
+     const bg=[back.data[i],back.data[i+1],back.data[i+2]],a=c[3]*it.op,fg=[c[0]*a+bg[0]*(1-a),c[1]*a+bg[1]*(1-a),c[2]*a+bg[2]*(1-a)];
+     const r=ratio(fg,bg);if(r<worst){worst=r;minpx={x:px,y:py,bg,fg:fg.map(Math.round),diff:d}};
+    }
+    if(!g)continue;samples+=g;const need=it.fs>=24||(it.fs>=18.66&&it.fw>=700)?3:4.5;
+    const prev=seen.get(it.idx);
+    if(!prev||worst<prev.worst)seen.set(it.idx,{tag:it.tag,cls:it.cls,txt:it.txt,fs:+it.fs.toFixed(1),fw:it.fw,worst:+worst.toFixed(2),need,minpx,glyphPx:g,scrollTop:info.top});
+    if(worst+1e-9<need)failures.push({tag:it.tag,cls:it.cls,txt:it.txt,fs:+it.fs.toFixed(1),fw:it.fw,worst:+worst.toFixed(2),need,minpx,scrollTop:info.top});
+   }
+  }
+  lastMax=info.max;
+  if(y>=lastMax)break;
+  y=Math.min(lastMax,y+step);
+ }
+ const list=[...seen.values()].sort((a,b)=>a.worst-b.worst);
+ if(list.length)achieved=list[0].worst;
+ return {screen:spec.screen,size,checkedTextNodes:list.length,glyphSamples:samples,minRatio:achieved,failures:failures.length?failures:[]};
+}
+(async()=>{
+ const browser=await chromium.launch({args:["--disable-gpu"]});
+ const out={schema:"republic-comparison-contrast-v3",viewportSizes:[[1280,720],[1440,900]],screens:[],failures:0,errors:[]};
+ try{
+  for(const [w,h] of out.viewportSizes){
+   const p=await browser.newPage({viewport:{width:w,height:h},offline:true});
+   p.setDefaultTimeout(15000);
+   p.on("pageerror",e=>out.errors.push(e.message));
+   p.on("console",m=>{if(m.type()==="error")out.errors.push(m.text().slice(0,180))});
+   p.on("request",r=>{if(/^https?:/.test(r.url()))out.errors.push(r.url())});
+   await p.goto(pathToFileURL(path.join(root,"index.html")).href+"?look=dusk");
+   const setup=(fn,mode,field)=>p.evaluate(({fn,mode,field})=>{const run=(0,eval)("("+fn+")");run();Preview[field]=mode;render()},{fn,mode,field});
+   for(const mode of ["original","A","B","C"]){
+    await setup(elFixture.toString(),mode,"elections");
+    const r=await auditScreen(p,[w,h],{screen:"elections-"+mode,mode});out.screens.push(r);out.failures+=r.failures.length;
+    console.log(w,r.screen,r.checkedTextNodes,r.minRatio,r.failures.length);
+   }
+   for(const mode of ["original","a","b"]){
+    await setup(exFixture.toString(),mode,"executive");
+    const r=await auditScreen(p,[w,h],{screen:"executive-"+mode,mode});out.screens.push(r);out.failures+=r.failures.length;
+    console.log(w,r.screen,r.checkedTextNodes,r.minRatio,r.failures.length);
+   }
+   for(const mode of ["A","B"]){
+    await setup(legFixture.toString(),mode,"legislature");
+    const r=await auditScreen(p,[w,h],{screen:"legislature-"+mode,mode});out.screens.push(r);out.failures+=r.failures.length;
+    console.log(w,r.screen,r.checkedTextNodes,r.minRatio,r.failures.length);
+   }
+   await p.close();
+  }
+  if(OLog)fs.writeFileSync(OLog,JSON.stringify(out,null,2)+"\n");
+  console.log(JSON.stringify({screens:out.screens.map(s=>({screen:s.screen,size:s.size,nodes:s.checkedTextNodes,min:s.minRatio,fail:s.failures.length})),failures:out.failures,errors:out.errors.length}));
+  if(out.failures||out.errors.length)process.exitCode=1;
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e.stack||e);process.exitCode=1});

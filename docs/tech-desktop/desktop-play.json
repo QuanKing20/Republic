@@ -1,0 +1,68 @@
+{
+  "platform": "linux",
+  "node": "v24.24.0",
+  "launches": [
+    {
+      "entry": "tools/runtime-profile/desktop.cjs",
+      "rollback": false,
+      "rootRedirect": "http://127.0.0.1:47725/index.html?storage=idb&saveworker=1&tfui=1",
+      "bareIndexRedirect": "http://127.0.0.1:47725/index.html?storage=idb&saveworker=1&tfui=1",
+      "snapshot": "5935bfee5221cac55e946ae6bfdbf9be0104384845fddd94acbb33a76af39ea4",
+      "log": "Republic: Political Sandbox — desktop candidate\nDefault: IndexedDB + save worker + retained renderer; original arithmetic.\nhttp://127.0.0.1:47725/\nSnapshot 5935bfee5221cac55e946ae6bfdbf9be0104384845fddd94acbb33a76af39ea4 (756 files)\nUse the same browser profile for Continue. Leave this window open while playing. Ctrl+C closes the server.\nExisting file:// or other-origin saves are NOT moved automatically: export/import explicitly.\n"
+    },
+    {
+      "entry": "tools/runtime-profile/desktop.cjs",
+      "rollback": true,
+      "rootRedirect": "http://127.0.0.1:47725/index.html?storage=idb&saveworker=0",
+      "bareIndexRedirect": "http://127.0.0.1:47725/index.html?storage=idb&saveworker=0",
+      "snapshot": "5935bfee5221cac55e946ae6bfdbf9be0104384845fddd94acbb33a76af39ea4",
+      "log": "Republic: Political Sandbox — desktop candidate\nRollback: IndexedDB + synchronous saves, original renderer.\nhttp://127.0.0.1:47725/\nSnapshot 5935bfee5221cac55e946ae6bfdbf9be0104384845fddd94acbb33a76af39ea4 (756 files)\nUse the same browser profile for Continue. Leave this window open while playing. Ctrl+C closes the server.\nExisting file:// or other-origin saves are NOT moved automatically: export/import explicitly.\n"
+    },
+    {
+      "entry": "tools/runtime-profile/desktop.cjs",
+      "rollback": false,
+      "rootRedirect": "http://127.0.0.1:47725/index.html?storage=idb&saveworker=1&tfui=1",
+      "bareIndexRedirect": "http://127.0.0.1:47725/index.html?storage=idb&saveworker=1&tfui=1",
+      "snapshot": "5935bfee5221cac55e946ae6bfdbf9be0104384845fddd94acbb33a76af39ea4",
+      "log": "Republic: Political Sandbox — desktop candidate\nDefault: IndexedDB + save worker + retained renderer; original arithmetic.\nhttp://127.0.0.1:47725/\nSnapshot 5935bfee5221cac55e946ae6bfdbf9be0104384845fddd94acbb33a76af39ea4 (756 files)\nUse the same browser profile for Continue. Leave this window open while playing. Ctrl+C closes the server.\nExisting file:// or other-origin saves are NOT moved automatically: export/import explicitly.\n"
+    },
+    {
+      "entry": "tools/runtime-profile/desktop.cjs",
+      "rollback": false,
+      "rootRedirect": "http://127.0.0.1:47725/index.html?storage=idb&saveworker=1&tfui=1",
+      "bareIndexRedirect": "http://127.0.0.1:47725/index.html?storage=idb&saveworker=1&tfui=1",
+      "snapshot": "5935bfee5221cac55e946ae6bfdbf9be0104384845fddd94acbb33a76af39ea4",
+      "log": "Republic: Political Sandbox — desktop candidate\nDefault: IndexedDB + save worker + retained renderer; original arithmetic.\nhttp://127.0.0.1:47725/\nSnapshot 5935bfee5221cac55e946ae6bfdbf9be0104384845fddd94acbb33a76af39ea4 (756 files)\nUse the same browser profile for Continue. Leave this window open while playing. Ctrl+C closes the server.\nExisting file:// or other-origin saves are NOT moved automatically: export/import explicitly.\n"
+    }
+  ],
+  "states": [
+    {
+      "label": "default Q1",
+      "q": 1,
+      "hash": "382834fabc9af14e567c520b1a28222318fb2ca95995d15a35e623dbd94f73f6"
+    },
+    {
+      "label": "rollback Continue Q1",
+      "q": 1,
+      "hash": "382834fabc9af14e567c520b1a28222318fb2ca95995d15a35e623dbd94f73f6"
+    },
+    {
+      "label": "default Continue Q1",
+      "q": 1,
+      "hash": "382834fabc9af14e567c520b1a28222318fb2ca95995d15a35e623dbd94f73f6"
+    },
+    {
+      "label": "default Q2",
+      "q": 2,
+      "hash": "85e6a12ee5a3469eb9dfa15d6f46527e0a4d3df13d284363596d4e171b6bac64"
+    },
+    {
+      "label": "new process Continue Q2",
+      "q": 2,
+      "hash": "85e6a12ee5a3469eb9dfa15d6f46527e0a4d3df13d284363596d4e171b6bac64"
+    }
+  ],
+  "errors": [],
+  "workerRequests": 2,
+  "ok": true
+}

@@ -1,0 +1,61 @@
+[
+  {
+    "name": "positive real receipt",
+    "pass": true
+  },
+  {
+    "name": "missing context",
+    "pass": true,
+    "rejection": "panel shape"
+  },
+  {
+    "name": "runtime error",
+    "pass": true,
+    "rejection": "runtime error"
+  },
+  {
+    "name": "gameplay mutation",
+    "pass": true,
+    "rejection": "1280: G/R drift"
+  },
+  {
+    "name": "incorrect total",
+    "pass": true,
+    "rejection": "1280: incorrect totals"
+  },
+  {
+    "name": "wrong governor",
+    "pass": true,
+    "rejection": "1280: governor mismatch"
+  },
+  {
+    "name": "wrong seats",
+    "pass": true,
+    "rejection": "1280: chamber mismatch"
+  },
+  {
+    "name": "lost search focus",
+    "pass": true,
+    "rejection": "1280: search focus"
+  },
+  {
+    "name": "wrong archive order",
+    "pass": true,
+    "rejection": "1280: old incorrect result"
+  },
+  {
+    "name": "missing page entry",
+    "pass": true,
+    "rejection": "long pagination missing or duplicated"
+  },
+  {
+    "name": "duplicate long entry",
+    "pass": true,
+    "rejection": "long pagination missing or duplicated"
+  },
+  {
+    "name": "screenshot swap",
+    "pass": true,
+    "rejection": "1280: legacy parity"
+  }
+]

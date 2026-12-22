@@ -1,0 +1,104 @@
+{
+  "schema": "republic-ch69-regression-gates/1",
+  "mission": "CH69",
+  "assignment": "https://github.com/QuanKing20/Republic/issues/65#issuecomment-7853780503",
+  "intake": "https://github.com/QuanKing20/Republic/issues/63#issuecomment-7853780208",
+  "branch": "freebuff/ch69-regression-gates-1218",
+  "owner": "fb2-ch69-regression-gates-1218",
+  "base": {
+    "sha": "a0131f98988112475cf1d1e230192e51ea3d0f32",
+    "pullRequest": 355
+  },
+  "pullRequest": {
+    "number": 356,
+    "url": "https://github.com/QuanKing20/Republic/pull/356",
+    "baseRefName": "freebuff/chamber-election-lifecycle-1218",
+    "draft": true
+  },
+  "commits": {
+    "claim": "8ae6c4b1d38fc0ac1ba4f3efb29a59a28bfcb188",
+    "mathAndInitialSelection": "5efcc226f09942786827542d9f74ee06b762c2cc",
+    "saveEvidence": "6b14365260df4ab118ffba9d768d0449923220e5",
+    "ch61Attributes": "22b63e0ff05f85d0211ec7a8bc1a0cfe225719b7",
+    "finalKeyedSelection": "08974cb407276217ab6375c8e16f8857d87c6204"
+  },
+  "hostedBaseline": {
+    "runId": 50384583835,
+    "jobId": 155451767739,
+    "headSha": "45343068927caf75cd3f88b5952b7fbe9fad7aa0",
+    "node": "v22.24.0",
+    "npm": "10.9.9",
+    "shard": "1/4",
+    "failedTest": "tests/career-holdout.test.js:43:10",
+    "error": "passive and noisy play is not ejected from every office (1 of 5 hold one)",
+    "rawLog": "logs/hosted-50384583835-shard1-job155451767739.log"
+  },
+  "careerHoldoutAfter": {
+    "node22": { "exitCode": 0, "tests": 4, "pass": 4, "fail": 0, "held": 3, "requiredHeld": 2, "rawLog": "logs/holdout-after-node22.log" },
+    "node26": { "exitCode": 0, "tests": 4, "pass": 4, "fail": 0, "held": 3, "requiredHeld": 2, "rawLog": "logs/holdout-after-node26.log" },
+    "exactSnapshotsNode22VsNode26": true,
+    "totalWins": 15,
+    "totalLosses": 6,
+    "matrix": "holdout-after.json"
+  },
+  "m14bRatesRatecaps": {
+    "baseline353Node22": { "exitCode": 0, "rawLog": "logs/m14b-baseline-353-node22.log" },
+    "baseline353Node26": {
+      "exitCode": 1,
+      "error": "customers pay less meanwhile: 12.183093980053652 vs 12.182322983444283",
+      "rawLog": "logs/m14b-baseline-353-node26.log"
+    },
+    "afterNode22": { "exitCode": 0, "rawLog": "logs/m14b-after-node22.log" },
+    "afterNode26": { "exitCode": 0, "rawLog": "logs/m14b-after-node26.log" }
+  },
+  "ch61": {
+    "baselineA013Node26": {
+      "exitCode": 1,
+      "failedTest": "frozen overlay copies match their exact source pins",
+      "actualSha256": "80ae6fc45a1eb5dce0bf865c4ac0ee3e0659c4fa72f12e92e29a428e1bd70413",
+      "expectedSha256": "2e9c9126fe5fd3f58f7882e1950cd3303ea2cce2c384578a07e4e7853fe83032",
+      "rawLog": "logs/ch61-baseline-a013.log"
+    },
+    "afterPinsNode26": { "exitCode": 0, "tests": 31, "pass": 31, "fail": 0, "rawLog": "logs/pins-after-node26.log" }
+  },
+  "saveIntegrity": {
+    "runner": "tools/qa/save/gov-integrity.js",
+    "rejects": [],
+    "maxDiff": 0,
+    "cases": 39,
+    "cyclesRun": 90,
+    "browserErrors": [],
+    "rawLog": "logs/gov-integrity-runner.log"
+  },
+  "focused": {
+    "finalCombinedNode26": { "exitCode": 0, "tests": 143, "pass": 143, "fail": 0, "rawLog": "logs/focused-after-node26.log" },
+    "finalMixedNode22": { "exitCode": 0, "tests": 38, "pass": 38, "fail": 0, "rawLog": "logs/mixed-after-node22.log" },
+    "executiveOptin": { "exitCode": 0, "rawLog": "logs/executive-optin-after.log" }
+  },
+  "hostedIterations": {
+    "firstRun": {
+      "runId": 50398868318,
+      "headSha": "d131125ac1d3b34ea4689b9925a1533d71402eb7",
+      "result": "failed pinned natview source-integrity tests (shards 1-3) and courts-orphan (shard 4)",
+      "rawLog": "logs/hosted-first-run-shard4-failure.log"
+    },
+    "secondRun": {
+      "runId": 50404242349,
+      "headSha": "c4ba570fda2375ccca4b3c579ee4ce4d4e0e8722",
+      "result": "shards 2 and 4 passed; shard 1 failed career-coverage on Node 22 small-array sort parity",
+      "rawLog": "logs/hosted-second-run-shard1-failure.log"
+    }
+  },
+  "hashes": {
+    "src/util.js": "9c940cfcf15688ab512646ceaaf959c3e97b952f00c64b8404a6afb37bc87160",
+    "src/sim.js": "11596035304dfd0ee634e8abed3624f1b41b45a5aed9a51c30d2d990b8bbb59b",
+    ".gitattributes": "9d6ebe5330b0786a6cedb8331a296854a964abc45df953f67578e0a88137afd6",
+    "QA/screenshots/save-integrity/gov.json": "22d38e49dd8ae276d2e64bbd1d7b963e720e8576fc3bd238219c98c9a8878a52"
+  },
+  "incompleteGates": [
+    "Final hosted four-shard run on the published keyed-selection head is linked in PR #356 and the final receipt comment; previous hosted iterations are recorded above.",
+    "Full local four-shard suite was not repeated on the final revision; focused suites and the hosted full shards are the verification.",
+    "Other host transcendentals (Math.exp, Math.log) remain in src; this fix covers the measured Math.pow/** and RNG-sort causes.",
+    "The hosted Linux Node 22 1/5 baseline is reproduced from the hosted raw job log; the local Windows Node 22 executable produced a different baseline split."
+  ]
+}

@@ -1,0 +1,34 @@
+/* CH75 overlay: only active under html.pid75-on / html.pid75-compact (set by pid75.js from ?pid75=). Loaded last. */
+/* Compact People: header, tabs and filters share the first screen with the cards. Controls are the production controls, restyled only. */
+html.pid75-compact .people-directory{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+html.pid75-compact .people-summary{grid-template-columns:auto minmax(0,1fr);gap:12px;padding:6px 12px;align-items:center;margin:0 0 6px}
+html.pid75-compact .people-summary h3{font-size:17px;margin:0}
+html.pid75-compact .people-summary .command-kicker{display:inline}
+html.pid75-compact .people-summary-note,html.pid75-compact .relationship-bar-note{display:none}
+html.pid75-compact .people-summary .relationship-labels{margin:2px 0 0;font-size:11px}
+html.pid75-compact .people-tabs{margin:0 0 6px;gap:6px}
+html.pid75-compact .people-filters{margin:0 0 6px;gap:8px;align-items:center}
+html.pid75-compact .people-filter span{font-size:11px}
+html.pid75-compact .people-count{margin:0 0 6px;font-size:11px}
+html.pid75-compact .person-art .pt{width:72px;height:90px;max-height:none}
+html.pid75-compact .k.person-card{min-height:104px;grid-template-columns:72px minmax(0,1fr);gap:10px;padding:8px}
+html.pid75-compact .person-name{font-size:16px}
+html.pid75-compact .person-card small{font-size:11.5px;line-height:1.3}
+html.pid75-compact .g.people-grid{gap:8px}
+/* The People banner keeps its heading (h2, landmark) but loses the painted strip and the strapline. */
+html.pid75-compact header.scene[data-k="people"]{min-height:0;height:46px;margin-bottom:6px}
+html.pid75-compact header.scene[data-k="people"] .scene-paint,html.pid75-compact header.scene[data-k="people"] img{display:none}
+html.pid75-compact header.scene[data-k="people"] .scene-heading{display:flex;align-items:baseline;gap:12px;padding:6px 14px}
+html.pid75-compact header.scene[data-k="people"] .scene-heading small{margin:0}
+html.pid75-compact header.scene[data-k="people"] .scene-heading h2{font-size:20px;margin:0}
+html.pid75-compact header.scene[data-k="people"] .scene-heading p{display:none}
+html.pid75-compact .people-summary .relationship-distribution{height:16px}
+html.pid75-compact .people-summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+html.pid75-compact .people-summary>div:first-child{flex:1 1 520px}
+html.pid75-compact header.scene[data-k="people"]{height:auto}
+html.pid75-compact header.scene[data-k="people"] .cap{position:static;inset:auto;display:block;padding:0;background:none;height:auto;min-height:0}
+html.pid75-compact header.scene[data-k="people"] .scene-heading{position:static;color:#f1e5cf}
+html.pid75-compact .view header.scene[data-k="people"]{min-height:0!important;height:auto!important;padding:0!important;aspect-ratio:auto!important}
+html.pid75-compact .view header.scene[data-k="people"] .scene-heading{padding:6px 14px!important}
+html.pid75-compact .view header.scene[data-k="people"] .cap{min-height:0!important;height:auto!important;padding:4px 10px!important}
+html.pid75-compact .view[data-screen="People"]>.scene .cap h2{font-size:22px!important}

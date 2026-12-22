@@ -1,0 +1,1722 @@
+/* CH111 — Press/Poll Watch, Nation, Economy and Energy polish, plus the
+   narrow Elections Field wrap correction. Final, scoped presentation layer:
+   no state, handlers, saves, portrait assets, catalogs or JS are modified. */
+
+html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Elections"],[data-screen="News"],[data-screen="State"],[data-screen="Economy"],[data-screen="Energy"]) {
+  --g111-gold: #c6a66b;
+  --g111-gold-hi: #efd29a;
+  --g111-line: #3b4d57;
+  --g111-panel: #15222c;
+  --g111-panel2: #111c25;
+  --g111-ink: #f2e9d7;
+  --g111-soft: #cbd5da;
+  --g111-muted: #adbac3;
+  --g111-teal: #8cc7ad;
+  --g111-serif: var(--serif, "Lora", Georgia, serif);
+  --g111-sans: var(--sans, "IBM Plex Sans", "Segoe UI", sans-serif);
+}
+
+/* =====================================================================
+   ELECTIONS — narrow Field table wrap fix
+   Reclaim space from the fixed role column so the role line stays on one
+   line at 1280/1440 and the weak-point sentence does not leave an orphan
+   word. At 1440 the sentence balances over two lines, not three.
+   ===================================================================== */
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Elections"] .rk-fieldp .rk-tbl .r {
+  width: 72px;
+  min-width: 72px;
+  padding-left: 6px;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Elections"] .rk-fieldp .rk-tbl th:last-child {
+  padding-left: 6px;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Elections"] .rk-fieldp .rk-who .rk-fine {
+  display: block;
+  line-height: 1.5;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  color: #b9c7cf;
+}
+
+/* =====================================================================
+   PRESS / POLL WATCH — editorial modules and segmented controls
+   Covers Print (A) and Broadcast (B) through the existing paper variables.
+   ===================================================================== */
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp {
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  box-shadow: 0 10px 30px #0003;
+  padding-top: 4px;
+}
+
+/* Segmented publication, presentation and section controls */
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-nav {
+  align-items: center;
+  gap: 10px 14px;
+  padding: 10px 2px;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-nav > :is(nav,div) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  background: rgba(0, 0, 0, .24);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-nav button[data-mp] {
+  min-height: 36px;
+  padding: 7px 12px;
+  border-radius: 3px;
+  color: var(--dim);
+  font: 600 calc(12.5px * var(--ts, 1)) / 1.28 var(--g111-sans);
+  white-space: normal;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-nav button[data-mp]:hover {
+  background: rgba(255, 255, 255, .07);
+  color: var(--ink);
+  box-shadow: none;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-nav button[data-mp][aria-pressed="true"] {
+  background: var(--signal);
+  color: var(--base);
+  box-shadow: none;
+  font-weight: 700;
+}
+
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-context {
+  align-items: center;
+  gap: 10px 16px;
+  padding: 11px 0 12px;
+  border-bottom: 1px solid var(--rule);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  background: rgba(0, 0, 0, .24);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-filter button[data-mp] {
+  min-height: 36px;
+  padding: 7px 12px;
+  border-radius: 3px;
+  color: var(--dim);
+  font: 600 calc(12.5px * var(--ts, 1)) / 1.28 var(--g111-sans);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-filter button[data-mp]:hover {
+  background: rgba(255, 255, 255, .07);
+  color: var(--ink);
+  box-shadow: none;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-filter button[data-mp][aria-pressed="true"] {
+  background: var(--signal);
+  color: var(--base);
+  box-shadow: none;
+  font-weight: 700;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-context > span {
+  margin-left: auto;
+  padding: 6px 11px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, .18);
+  color: var(--dim);
+  font: 400 calc(12px * var(--ts, 1)) / 1.4 var(--g111-sans);
+}
+
+/* Search desk */
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-search-wrap {
+  margin: 13px 0 0;
+  padding: 13px 14px 11px;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  background: rgba(0, 0, 0, .18);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .c105-search {
+  gap: 10px 12px;
+  align-items: end;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .c105-search label {
+  gap: 5px;
+  color: var(--dim);
+  font: 700 calc(11px * var(--ts, 1)) / 1.35 var(--g111-sans);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .c105-search :is(input,select) {
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: rgba(0, 0, 0, .24);
+  color: var(--ink);
+  font: 400 calc(13px * var(--ts, 1)) / 1.4 var(--g111-sans);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .c105-search button {
+  min-height: 38px;
+  padding: 7px 13px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, .04);
+  color: var(--ink);
+  font: 600 calc(12.5px * var(--ts, 1)) / 1.3 var(--g111-sans);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .c105-search button:hover {
+  background: rgba(255, 255, 255, .09);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .c105-search button[type="submit"] {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: var(--base);
+  font-weight: 700;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .c105-search .c105-count {
+  margin-top: 1px;
+  color: var(--dim);
+  font: 400 calc(12px * var(--ts, 1)) / 1.5 var(--g111-sans);
+}
+
+/* Lead, comment, index and notebook modules */
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-lead h3 {
+  line-height: 1.07;
+  letter-spacing: -.035em;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-lead p {
+  line-height: 1.56;
+  max-width: 68ch;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-opinion {
+  margin-top: 18px;
+  padding: 14px 16px 15px;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--warm);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, .16);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-opinion > b {
+  color: var(--warm);
+  font-size: calc(11px * var(--ts, 1));
+  letter-spacing: .09em;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-opinion p {
+  font: italic calc(15.5px * var(--ts, 1)) / 1.56 var(--g111-serif);
+  color: var(--dim);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-index > .mp-row {
+  padding-bottom: 10px;
+  margin-bottom: 2px;
+  border-bottom: 1px solid var(--rule);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-index > .mp-row h3 {
+  font: 600 calc(17px * var(--ts, 1)) / 1.3 var(--g111-serif);
+  letter-spacing: .01em;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-index > .mp-row > span {
+  color: var(--dim);
+  font: 400 calc(12px * var(--ts, 1)) / 1.45 var(--g111-sans);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-index button[data-mp="story"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  min-height: 46px;
+  padding: 13px 11px 13px 13px;
+  border-bottom: 1px solid var(--rule);
+  border-left: 3px solid transparent;
+  border-radius: 0;
+  color: var(--ink);
+  background: transparent;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-index button[data-mp="story"]:hover {
+  background: rgba(255, 255, 255, .035);
+  color: var(--ink);
+  box-shadow: none;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-index button[data-mp="story"][aria-pressed="true"] {
+  background: rgba(255, 255, 255, .05);
+  border-left-color: var(--signal);
+  color: var(--ink);
+  box-shadow: none;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-index .mp-kicker {
+  font-size: calc(11px * var(--ts, 1));
+  line-height: 1.4;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-index strong {
+  margin-top: .3em;
+  font: 700 calc(clamp(18px, 1.32vw, 23px) * var(--ts, 1)) / 1.28 var(--g111-serif);
+  letter-spacing: -.01em;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-note {
+  color: var(--dim);
+  font: 400 calc(12.5px * var(--ts, 1)) / 1.55 var(--g111-sans);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-brief {
+  margin-top: 18px;
+  padding: 15px 17px 16px;
+  border: 1px solid var(--rule);
+  border-top: 2px solid var(--signal);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, .16);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-brief > .mp-row {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-brief > .mp-row h3 {
+  font: 600 calc(16px * var(--ts, 1)) / 1.3 var(--g111-serif);
+  letter-spacing: .01em;
+  color: var(--ink);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-brief > p {
+  margin: 9px 0 0;
+  color: var(--dim);
+  font: 400 calc(13px * var(--ts, 1)) / 1.5 var(--g111-sans);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-brief .mp-chart {
+  margin-top: 12px;
+  padding: 12px 0 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
+  border-radius: 0;
+  background: transparent;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-wire {
+  gap: 14px 18px;
+  margin-top: 18px;
+  padding: 16px 18px 17px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, .14);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-wire h3 {
+  margin-bottom: 2px;
+  font: 600 calc(16px * var(--ts, 1)) / 1.3 var(--g111-serif);
+  letter-spacing: .01em;
+  color: var(--ink);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-wire > div {
+  min-width: 0;
+  padding-top: 9px;
+  border-top: 1px solid var(--rule);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-wire b {
+  font-size: calc(11px * var(--ts, 1));
+  color: var(--signal);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-wire p {
+  margin-top: 4px;
+  font-size: calc(13px * var(--ts, 1));
+  line-height: 1.55;
+  color: var(--dim);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .c105-compare {
+  margin-top: 16px;
+  padding: 0 14px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, .14);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .c105-compare > summary {
+  padding: 11px 0;
+  font-size: calc(13.5px * var(--ts, 1));
+  color: var(--signal);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .c105-compare[open] {
+  padding-bottom: 6px;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .c105-compare section {
+  padding: 12px 0 4px;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .c105-compare :is(h3, .c105-editorial) {
+  color: var(--dim);
+  font-size: calc(12.5px * var(--ts, 1));
+  line-height: 1.55;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .c105-compare strong,
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .c105-compare .c105-head {
+  font: 600 calc(17px * var(--ts, 1)) / 1.32 var(--g111-serif);
+  color: var(--ink);
+}
+
+/* Broadcast desk cards */
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp.mp-B .mp-desk {
+  padding: 17px 18px 18px;
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--warm);
+  border-radius: 4px;
+  background: linear-gradient(135deg, #172d49, #0b192b 78%);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp.mp-B .mp-side {
+  min-width: 0;
+  padding: 15px 16px 17px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, .18);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp.mp-B .mp-side > .mp-row {
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp.mp-B .mp-side > .mp-row h3 {
+  font: 600 calc(17px * var(--ts, 1)) / 1.3 var(--g111-sans);
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp.mp-B .mp-vote {
+  margin-bottom: .85em;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp.mp-B .mp-vote > div {
+  height: 12px;
+  border-radius: 3px;
+  background: #243a52;
+  overflow: hidden;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp.mp-B .mp-vote i {
+  border-radius: 3px;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp.mp-B .mp-below {
+  gap: 16px;
+  margin-top: 16px;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp.mp-B .mp-below > div:last-child {
+  min-width: 0;
+  padding: 15px 16px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, .16);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp.mp-B .mp-below .mp-chart {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp.mp-B .mp-wire {
+  margin-top: 14px;
+  border-top: 1px solid var(--rule);
+}
+
+/* Poll Watch — overview, facts, archive and detailed analysis */
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp[data-paper="watch"] .mp-mast {
+  border-bottom-color: var(--signal);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-overview {
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: stretch;
+  margin-top: 15px;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-overview > :is(.mp-ballot, .mp-history) {
+  min-width: 0;
+  margin: 0;
+  padding: 16px 18px 17px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, .16);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-overview > .mp-history {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-overview > .mp-ballot {
+  border-top: 2px solid var(--signal);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-history .mp-chart {
+  margin: 8px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-history .mp-chart:not(:has(svg)) {
+  margin-top: 10px;
+  padding: 12px 13px;
+  border: 1px dashed var(--rule);
+  border-radius: 3px;
+  background: rgba(0, 0, 0, .12);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-chart {
+  min-width: 0;
+  margin-top: 16px;
+  padding: 15px 17px 16px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, .14);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-chart h3 {
+  font: 600 calc(clamp(19px, 1.5vw, 25px) * var(--ts, 1)) / 1.25 var(--g111-serif);
+  letter-spacing: -.01em;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-chart .mp-row > b {
+  color: var(--signal);
+  font: 700 calc(14px * var(--ts, 1)) / 1.3 var(--g111-sans);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-ballot h3 {
+  margin: 8px 0 18px;
+  line-height: 1.25;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-kicker {
+  color: var(--signal);
+  font-size: calc(11px * var(--ts, 1));
+  letter-spacing: .1em;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-vote {
+  margin-bottom: .9em;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-vote span {
+  color: var(--ink);
+  font-size: calc(14.5px * var(--ts, 1));
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-vote strong {
+  font: 700 calc(20px * var(--ts, 1)) / 1 var(--g111-sans);
+  font-variant-numeric: tabular-nums;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-vote > div {
+  height: 9px;
+  border-radius: 3px;
+  background: #2a3b47;
+  overflow: hidden;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-vote i {
+  border-radius: 3px;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-top: 13px;
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--warm);
+  border-radius: 3px;
+  background: rgba(0, 0, 0, .15);
+  color: var(--dim);
+  font-size: calc(12.5px * var(--ts, 1));
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-rating b {
+  color: var(--ink);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-facts {
+  gap: 12px;
+  margin: 14px 0 9px;
+  padding: 0;
+  border: 0;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-facts > div {
+  min-width: 0;
+  padding: 12px 14px 13px;
+  border: 1px solid var(--rule);
+  border-top: 2px solid var(--signal);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, .16);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-facts span {
+  color: var(--signal);
+  font: 700 calc(11px * var(--ts, 1)) / 1.4 var(--g111-sans);
+  letter-spacing: .08em;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-facts strong {
+  margin: 3px 0 2px;
+  font-size: calc(clamp(26px, 2.3vw, 38px) * var(--ts, 1));
+  line-height: 1.1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-facts small {
+  display: block;
+  color: var(--dim);
+  font: 400 calc(12px * var(--ts, 1)) / 1.45 var(--g111-sans);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-method {
+  margin-top: 14px;
+  padding: 0 14px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, .12);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-method > summary {
+  padding: 11px 0;
+  color: var(--signal);
+  font: 600 calc(13px * var(--ts, 1)) / 1.4 var(--g111-sans);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-method[open] {
+  padding-bottom: 8px;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-method p {
+  font-size: calc(12.5px * var(--ts, 1));
+  line-height: 1.6;
+  color: var(--dim);
+}
+
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-archive {
+  margin-top: 12px;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-archive h3 {
+  margin: 14px 0 7px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+  font: 600 calc(17px * var(--ts, 1)) / 1.3 var(--g111-serif);
+  letter-spacing: .005em;
+  color: var(--ink);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-table {
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, .15);
+  overflow-x: auto;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-table table {
+  margin: 0;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-table th {
+  padding: 10px 12px;
+  background: rgba(0, 0, 0, .2);
+  color: var(--signal);
+  font: 700 calc(11px * var(--ts, 1)) / 1.4 var(--g111-sans);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--rule);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink);
+  font-size: calc(13px * var(--ts, 1));
+  line-height: 1.48;
+  vertical-align: top;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-table tbody tr:hover {
+  background: rgba(255, 255, 255, .035);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-table td small {
+  display: block;
+  margin-top: 2px;
+  color: var(--dim);
+  font-size: calc(11.5px * var(--ts, 1));
+  line-height: 1.45;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .c106-balance {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0 7px;
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--signal);
+  border-radius: 3px;
+  background: rgba(0, 0, 0, .16);
+  color: var(--soft);
+  font: 400 calc(12.5px * var(--ts, 1)) / 1.45 var(--g111-sans);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .c106-balance.c106-legacy {
+  border-left-color: var(--warm);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .c106-balance b {
+  color: var(--signal);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .c106-balance.c106-legacy b {
+  color: var(--warm);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .c106-poll-flag {
+  display: inline-block;
+  width: fit-content;
+  margin-top: 4px;
+  padding: 1px 5px;
+  border: 1px solid var(--warm);
+  border-radius: 2px;
+  color: var(--warm);
+  font: 600 calc(11px * var(--ts, 1)) / 1.4 var(--g111-sans);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-archive details {
+  margin-top: 10px;
+  padding: 0 12px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, .12);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-archive details > summary {
+  padding: 10px 0;
+  font-size: calc(13px * var(--ts, 1));
+}
+
+/* Detailed analysis (native Poll Watch panels harmonised) */
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-native {
+  margin-top: 14px;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-native .c {
+  min-width: 0;
+  margin: 0 0 14px;
+  padding: 17px 18px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, .15);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-native .c > h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--rule);
+  font: 600 calc(19px * var(--ts, 1)) / 1.3 var(--g111-serif);
+  letter-spacing: .005em;
+  text-transform: none !important;
+  color: var(--ink);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-native .c > h3 svg {
+  color: var(--signal);
+  flex: none;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-native :is(.pwk, .pwcs) {
+  gap: 10px;
+  margin-bottom: 12px;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-native .pwc,
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-native .pwk > div {
+  min-width: 0;
+  padding: 12px 13px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, .2);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-native :is(.pwk, .pwcs) {
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)) !important;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-native .pwc small,
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-native .pwk small {
+  display: block;
+  color: var(--signal);
+  font: 700 calc(11px * var(--ts, 1)) / 1.4 var(--g111-sans);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-native .pwc b,
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-native .pwk b {
+  font: 700 calc(24px * var(--ts, 1)) / 1.2 var(--g111-serif);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-native .pwc span {
+  color: var(--dim);
+  font-size: calc(12px * var(--ts, 1));
+  line-height: 1.45;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-native .pwr {
+  min-width: 0;
+  padding: 9px 0;
+  border-top-color: var(--rule);
+  color: var(--ink);
+  font-size: calc(13px * var(--ts, 1));
+  line-height: 1.45;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-native .pwr small,
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-native .legend {
+  color: var(--dim);
+  font-size: calc(12px * var(--ts, 1));
+  line-height: 1.5;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-native .pwt {
+  width: 100%;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: rgba(0, 0, 0, .14);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-native .pwt :is(th, td) {
+  padding: 10px 9px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink);
+  font-size: calc(12.5px * var(--ts, 1));
+  line-height: 1.45;
+  text-align: left;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-native .pwt th {
+  background: rgba(0, 0, 0, .2);
+  color: var(--signal);
+  font: 700 calc(11px * var(--ts, 1)) / 1.4 var(--g111-sans);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-native .pwt tbody tr:last-child td {
+  border-bottom: 0;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-native .pwold {
+  margin-top: 12px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, .13);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-native .pwold > summary {
+  padding: 10px 12px;
+  color: var(--ink);
+  font-size: calc(12.5px * var(--ts, 1));
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp summary {
+  padding: 9px 0;
+  color: var(--signal);
+}
+
+/* =====================================================================
+   NATION — card hierarchy, controls, dossier and metric cards
+   ===================================================================== */
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] > header.scene.editorial-hero {
+  border: 1px solid #8f7a5a;
+  border-radius: 6px;
+  box-shadow: 0 10px 28px #0004;
+  margin-bottom: 15px;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] > header.scene .cap h2 {
+  font-size: calc(clamp(30px, 2.9vw, 40px) * var(--ts, 1));
+  letter-spacing: -.012em;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] > header.scene .cap p {
+  max-width: 64ch;
+  font-size: calc(13.5px * var(--ts, 1));
+  line-height: 1.55;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .cols {
+  gap: 16px 18px;
+  align-items: start;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .cols > div {
+  min-width: 0;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .stack > * + * {
+  margin-top: 0;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .c {
+  min-width: 0;
+  padding: 18px 19px;
+  border: 1px solid #3a4d57;
+  border-radius: 5px;
+  background: linear-gradient(158deg, #192a33, #121e27 76%);
+  box-shadow: 0 4px 16px #0002;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .c > h3 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #40535d;
+  font: 600 calc(clamp(19px, 1.45vw, 22px) * var(--ts, 1)) / 1.3 var(--g111-serif);
+  letter-spacing: -.005em;
+  text-transform: none !important;
+  color: #f1e6cf;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .nation-atlas > h3 > button {
+  margin-left: auto;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid #c9ab72;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, .2);
+  color: #f0d6a2;
+  font: 600 calc(12.5px * var(--ts, 1)) / 1.3 var(--g111-sans);
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: normal;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .nation-atlas > h3 > button:hover {
+  background: #c9ab72;
+  color: #172129;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .c > h3 svg {
+  color: #c9ab72;
+  flex: none;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .nation-atlas {
+  border-top: 3px solid #8fc29a !important;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .nation-trend {
+  border-top: 3px solid #8fa9c6 !important;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .nation-state-record:has(.c103-dossier) {
+  border-top: 3px solid #c9ab72 !important;
+  padding: 18px 19px;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .c > p,
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .stack .c > p {
+  font-size: calc(13.5px * var(--ts, 1));
+  line-height: 1.62;
+  color: #d0dae0;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .stack .c p.m,
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .nation-trend p.m {
+  font-size: calc(12.5px * var(--ts, 1));
+  line-height: 1.6;
+  color: #b5c3cc;
+}
+
+/* Nation map and selectors */
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .nation-atlas > h3 select {
+  min-height: 36px;
+  max-width: 100%;
+  margin-left: auto;
+  padding: 6px 10px;
+  border: 1px solid #4a5e68;
+  border-radius: 4px;
+  background: #101b23;
+  color: #eee4cf;
+  font: 600 calc(12.5px * var(--ts, 1)) / 1.35 var(--g111-sans);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .c103-state-pick {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid #3d505a;
+  border-radius: 4px;
+  background: #111d25;
+  color: #d1dbe1;
+  font: 600 calc(12px * var(--ts, 1)) / 1.4 var(--g111-sans);
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .c103-state-pick select {
+  flex: 1 1 180px;
+  min-width: 0;
+  max-width: 260px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid #4a5e68;
+  border-radius: 3px;
+  background: #182630;
+  color: #f1e6cf;
+  font: 600 calc(13px * var(--ts, 1)) / 1.3 var(--g111-sans);
+  text-transform: none;
+  letter-spacing: normal;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .nation-map-legend {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid #364952;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, .16);
+  color: #cbd6dd;
+  font-size: calc(12px * var(--ts, 1));
+  line-height: 1.45;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .nation-map-legend .atlas-gradient {
+  height: 10px;
+  border-radius: 2px;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .nation-map-caption {
+  margin: 9px 0 0;
+  color: #b6c4cd;
+  font-size: calc(12.5px * var(--ts, 1));
+  line-height: 1.55;
+}
+
+/* Dossier table and notes */
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .c103-record-head {
+  margin: 0 0 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #40535d;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .c103-record-head h3 {
+  font: 600 calc(28px * var(--ts, 1)) / 1.2 var(--g111-serif);
+  letter-spacing: -.012em;
+  color: #f3e8d1;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .c103-record-head span {
+  color: #d2b57c;
+  font: 600 calc(11.5px * var(--ts, 1)) / 1.4 var(--g111-sans);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .c103-comparison {
+  font-size: calc(13px * var(--ts, 1));
+  line-height: 1.4;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .c103-comparison :is(th, td) {
+  padding: 11px 7px;
+  border-bottom: 1px solid #344650;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .c103-comparison thead th {
+  padding-top: 8px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid #4c606b;
+  color: #cfb680;
+  font: 700 calc(11px * var(--ts, 1)) / 1.35 var(--g111-sans);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .c103-comparison tbody th {
+  color: #c6d2d9;
+  font-size: calc(12.5px * var(--ts, 1));
+  font-weight: 500;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .c103-comparison td {
+  color: #f2ede3;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .c103-comparison tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, .022);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .c103-comparison tbody tr:hover {
+  background: rgba(201, 171, 114, .08);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .c103-note {
+  margin: 10px 0 0;
+  color: #b8c5ce;
+  font-size: calc(12px * var(--ts, 1));
+  line-height: 1.55;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .c103-notes {
+  margin: 13px 0 0;
+  padding: 13px 14px;
+  border: 1px solid #3b4f59;
+  border-left: 3px solid #c9ab72;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #182730, #111c24);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .c103-notes h4 {
+  margin: 0 0 8px;
+  color: #e2c48d;
+  font: 700 calc(11px * var(--ts, 1)) / 1.35 var(--g111-sans);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .c103-notes p {
+  margin: 0 0 8px;
+  color: #cbd6dd;
+  font: 400 calc(12.5px * var(--ts, 1)) / 1.62 var(--g111-sans);
+  text-wrap: pretty;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .c103-notes p:last-child {
+  margin-bottom: 0;
+}
+
+/* Conditions metric cards */
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .nation-metric-help {
+  margin: 0 0 11px;
+  color: #b3c1ca;
+  font-size: calc(12.5px * var(--ts, 1));
+  line-height: 1.55;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .nation-metric-grid {
+  gap: 10px !important;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .nation-metric-grid button.k {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 3px;
+  min-width: 0;
+  min-height: 92px;
+  padding: 11px 12px 10px;
+  text-align: left;
+  background: rgba(0, 0, 0, .17) !important;
+  color: #e2eaee !important;
+  border: 1px solid #3f535d !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+  overflow-wrap: anywhere;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .nation-metric-grid button.k:hover {
+  background: #1b2a33 !important;
+  border-color: #718994 !important;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .nation-metric-grid button.k[aria-pressed="true"] {
+  padding: 11px 12px 10px !important;
+  background: linear-gradient(150deg, #20333a, #17252d) !important;
+  border: 1px solid #d1b47a !important;
+  box-shadow: inset 0 -3px #d1b47a !important;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .nation-metric-grid button.k small {
+  display: block;
+  color: #b9c7cf !important;
+  font: 700 calc(11px * var(--ts, 1)) / 1.35 var(--g111-sans) !important;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .nation-metric-grid button.k b {
+  margin: 1px 0 2px;
+  color: #f2e9d7 !important;
+  font: 600 calc(21px * var(--ts, 1)) / 1.22 var(--g111-serif) !important;
+  font-variant-numeric: tabular-nums;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .nation-metric-grid button.k svg {
+  width: 100%;
+  max-width: 100%;
+  height: 22px;
+  margin: 2px 0 1px;
+  color: #8fb9a8;
+  opacity: .85;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .nation-metric-indicator {
+  display: block;
+  margin-top: auto;
+  padding-top: 5px;
+  border-top: 1px solid #3e515b;
+  color: #a9c6b8;
+  font: 600 calc(11px * var(--ts, 1)) / 1.35 var(--g111-sans);
+  letter-spacing: .01em;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .nation-metric-grid button.k[aria-pressed="true"] .nation-metric-indicator {
+  color: #f1d7a3;
+  border-top-color: #7b6a4d;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .stack > .c:last-child button {
+  min-height: 38px;
+  padding: 8px 14px;
+  border: 1px solid #c9ab72 !important;
+  border-radius: 3px;
+  background: transparent !important;
+  color: #f0d6a2 !important;
+  font: 600 calc(12.5px * var(--ts, 1)) / 1.3 var(--g111-sans);
+  white-space: normal;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="State"] .stack > .c:last-child button:hover {
+  background: #c9ab72 !important;
+  color: #172129 !important;
+}
+
+/* =====================================================================
+   ECONOMY & ENERGY — shared report cards, headings, KPI strip and fiscal
+   ===================================================================== */
+html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .economic-report {
+  --g111-card-a: #182b30;
+  --g111-card-b: #122025;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .economic-report {
+  --g111-card-a: #1c2d31;
+  --g111-card-b: #162126;
+}
+html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .economic-report .c {
+  min-width: 0;
+  padding: 18px 19px;
+  margin-bottom: 16px;
+  border: 1px solid var(--gd-line, #3a5559) !important;
+  border-radius: 5px;
+  background: linear-gradient(158deg, var(--g111-card-a), var(--g111-card-b) 78%) !important;
+  box-shadow: 0 4px 16px #0002;
+}
+html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .economic-report .cols > div > .c:last-child {
+  margin-bottom: 0;
+}
+html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .economic-report .c > h3 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px !important;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--gd-line, #3a5559);
+  color: #f1e5cd !important;
+  font: 600 calc(clamp(19px, 1.5vw, 23px) * var(--ts, 1)) / 1.25 var(--g111-serif) !important;
+  letter-spacing: .005em !important;
+  text-transform: none !important;
+}
+html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .economic-report .c > h3 svg {
+  color: var(--gd-accent, #8cc7ad) !important;
+  flex: none;
+}
+html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .economic-report .c p {
+  line-height: 1.62;
+}
+html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .economic-report .c p.m {
+  color: #b6c6c1 !important;
+  font-size: calc(12.5px * var(--ts, 1)) !important;
+  line-height: 1.6 !important;
+}
+html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .economic-report .brf {
+  margin: 0 0 8px !important;
+  padding: 10px 13px;
+  border-left: 3px solid var(--gd-accent, #8cc7ad);
+  border-radius: 0 3px 3px 0;
+  background: rgba(0, 0, 0, .17);
+  color: #d6e1dc;
+  font-size: calc(13px * var(--ts, 1)) !important;
+  line-height: 1.6 !important;
+}
+html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .economic-report .brf.warn {
+  border-left-color: #d9b06a;
+}
+html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .economic-report .brf.bad {
+  border-left-color: #cf8d7c;
+}
+html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .economic-report .ch76-head {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--gd-line, #3a5559);
+}
+html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .economic-report .ch76-head h3 {
+  color: #f1e5cd !important;
+}
+html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .economic-report .gd-summary-strip > .kp:last-child {
+  border-right: 0 !important;
+}
+
+/* Top KPI strip on Economy state/federal reports */
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Economy"] .economic-report > .kpis {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+  padding: 0 !important;
+  border: 1px solid var(--gd-line, #3a5559) !important;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #1a2c31, #132126) !important;
+  overflow: hidden;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Economy"] .economic-report > .kpis > .kp {
+  display: flex !important;
+  flex: 1 1 0 !important;
+  flex-direction: column !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  gap: 3px !important;
+  min-width: 0 !important;
+  min-height: 92px !important;
+  padding: 11px 13px !important;
+  border: 0 !important;
+  border-left: 1px solid var(--gd-line, #3a5559) !important;
+  background: transparent !important;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Economy"] .economic-report > .kpis > .kp:first-child {
+  border-left: 0 !important;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Economy"] .economic-report > .kpis > .kp small {
+  color: #c9d5cf !important;
+  font: 700 calc(11px * var(--ts, 1)) / 1.35 var(--g111-sans) !important;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Economy"] .economic-report > .kpis > .kp b {
+  color: #f2e9d7 !important;
+  font: 600 calc(clamp(20px, 1.7vw, 25px) * var(--ts, 1)) / 1.2 var(--g111-serif) !important;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Economy"] .economic-report > .kpis > .kp span {
+  margin-top: auto;
+  color: #b2c1bb !important;
+  font: 400 calc(11.5px * var(--ts, 1)) / 1.42 var(--g111-sans) !important;
+  overflow-wrap: anywhere;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Economy"] .economic-report > .kpis > .kp.bad {
+  box-shadow: inset 0 3px #cf8d7c;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Economy"] .economic-report > .kpis > .kp.bad b {
+  color: #f1b7a8 !important;
+}
+
+/* Year-over-year cards */
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Economy"] .economic-report .economic-year-grid {
+  gap: 11px;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Economy"] .economic-report .economic-year-grid > div {
+  min-width: 0;
+  padding: 10px 12px 11px;
+  border: 1px solid var(--gd-line, #3a5559);
+  border-left: 3px solid var(--gd-accent, #8cc7ad);
+  border-radius: 3px;
+  background: rgba(0, 0, 0, .15);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Economy"] .economic-report .economic-year-grid b {
+  margin: 3px 0 2px;
+  color: #f2e9d7;
+  font: 600 calc(23px * var(--ts, 1)) / 1.2 var(--g111-serif);
+  font-variant-numeric: tabular-nums;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Economy"] .economic-report .economic-year-grid small {
+  font-size: calc(11.5px * var(--ts, 1));
+  line-height: 1.45;
+  color: #b6c4c7;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Economy"] .economic-report .economic-year-grid small.m {
+  color: #c2d0cc !important;
+  font-weight: 600;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+
+/* State industry/household breakdown rows */
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Economy"] .economic-report .economic-breakdown {
+  padding: 8px 0;
+  border-top: 1px solid var(--gd-line, #3a5559);
+  font-size: calc(13px * var(--ts, 1));
+  line-height: 1.5;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Economy"] .economic-report .economic-breakdown > .m {
+  color: #b6c6c1 !important;
+  font-size: calc(12px * var(--ts, 1)) !important;
+}
+
+/* Federal budget: balance and ledger cards */
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Economy"] .economic-report :is(.fiscal-balance, .fiscal-ledger) {
+  border-top: 2px solid var(--gd-accent, #8cc7ad) !important;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Economy"] .economic-report .fiscal-balance > h3,
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Economy"] .economic-report .fiscal-ledger > header h3 {
+  margin: 0 !important;
+  color: #f1e5cd !important;
+  font: 600 calc(20px * var(--ts, 1)) / 1.3 var(--g111-serif) !important;
+  letter-spacing: .005em !important;
+  text-transform: none !important;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Economy"] .economic-report .fiscal-balance > h3 {
+  margin-bottom: 11px !important;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--gd-line, #3a5559);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Economy"] .economic-report .fiscal-ledger > header {
+  margin-bottom: 9px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--gd-line, #3a5559);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Economy"] .economic-report .fiscal-ledger > header b {
+  color: #f0dfbd;
+  font: 600 calc(19px * var(--ts, 1)) / 1.25 var(--g111-serif);
+  font-variant-numeric: tabular-nums;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Economy"] .economic-report .fiscal-balance-body {
+  gap: 11px;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Economy"] .economic-report .fiscal-balance-body > div {
+  min-width: 0;
+  padding: 12px 13px !important;
+  border: 1px solid var(--gd-line, #3a5559) !important;
+  border-top: 2px solid #c9ab72 !important;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, .17) !important;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Economy"] .economic-report .fiscal-balance-body span,
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Economy"] .economic-report .fiscal-balance-body small {
+  color: #bccbc6 !important;
+  font-size: calc(12px * var(--ts, 1)) !important;
+  line-height: 1.5;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Economy"] .economic-report .fiscal-balance-body b {
+  color: #f2e8d4;
+  font: 600 calc(23px * var(--ts, 1)) / 1.22 var(--g111-serif);
+  font-variant-numeric: tabular-nums;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Economy"] .economic-report .fiscal-scale {
+  margin: 3px 0 1px;
+  color: #b7c8c2;
+  font-size: calc(11px * var(--ts, 1));
+  line-height: 1.5;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Economy"] .economic-report .fiscal-row {
+  padding: 10px 0;
+  border-bottom: 1px solid #31454b;
+  color: #d7e2dd;
+  font-size: calc(13px * var(--ts, 1));
+  line-height: 1.45;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Economy"] .economic-report .fiscal-row > span {
+  color: #d7e2dd;
+  font-weight: 500;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Economy"] .economic-report .fiscal-row strong {
+  color: #f1e5cd;
+  font-weight: 600;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Economy"] .economic-report .fiscal-row small {
+  margin-top: 2px;
+  color: #adbdb8;
+  font-size: calc(11px * var(--ts, 1));
+  line-height: 1.45;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Economy"] .economic-report .fiscal-track {
+  height: 9px;
+  background: #0c191f;
+  box-shadow: inset 0 0 0 1px #ffffff12;
+}
+
+/* =====================================================================
+   ENERGY — policy workbench and national comparison polish
+   ===================================================================== */
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .energy-policy-desk {
+  min-width: 0;
+  margin: 0 0 18px;
+  padding: 20px 20px 22px !important;
+  border: 1px solid var(--gd-line, #52605b) !important;
+  border-top: 3px solid var(--gd-accent, #dfbd79) !important;
+  border-radius: 5px;
+  background: var(--gd-paper, #162126) !important;
+  box-shadow: 0 8px 26px #0002;
+  color: var(--gd-ink, #edf1e8);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .energy-policy-desk > header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin: 0 0 16px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--gd-line, #52605b);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .energy-policy-desk h3 {
+  margin: 0 0 5px;
+  color: #f1e5cd !important;
+  font: 600 calc(26px * var(--ts, 1)) / 1.2 var(--g111-serif) !important;
+  letter-spacing: -.01em;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .energy-policy-desk header p {
+  margin: 0;
+  color: var(--gd-muted, #bdcdc9) !important;
+  font: 400 calc(13px * var(--ts, 1)) / 1.5 var(--g111-sans) !important;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .energy-policy-desk > header > b {
+  padding: 6px 10px;
+  border: 1px solid #7c6a49;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, .28);
+  color: #f1dfb7 !important;
+  font: 600 calc(12px * var(--ts, 1)) / 1.3 var(--g111-sans);
+  letter-spacing: .04em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .energy-policy-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .energy-policy-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 18px 17px !important;
+  border: 1px solid #52605b !important;
+  border-top: 3px solid var(--gd-accent, #dfbd79) !important;
+  border-radius: 4px;
+  background: linear-gradient(148deg, #243439, #162229) !important;
+  box-shadow: 0 3px 12px #0002;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .energy-policy-card-head {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .energy-policy-card h4 {
+  margin: 0;
+  color: #f2e7d0 !important;
+  font: 600 calc(22px * var(--ts, 1)) / 1.22 var(--g111-serif) !important;
+  letter-spacing: -.005em;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .energy-policy-card small {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 2px 7px;
+  border: 1px solid #5e7370;
+  border-radius: 2px;
+  background: #142026;
+  color: #c5d6d0 !important;
+  font: 600 calc(11px * var(--ts, 1)) / 1.35 var(--g111-sans) !important;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .energy-policy-card .energy-policy-text {
+  margin: 0;
+  padding: 11px 13px !important;
+  border-left: 3px solid #c9ab72 !important;
+  border-radius: 0 3px 3px 0;
+  background: rgba(13, 25, 31, .8) !important;
+  color: #e8e6dc !important;
+  font: 400 calc(14.5px * var(--ts, 1)) / 1.56 var(--g111-sans) !important;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .energy-policy-card > p:not(.energy-policy-text) {
+  margin: 0;
+  color: #cbd5d1 !important;
+  font: 400 calc(13.5px * var(--ts, 1)) / 1.58 var(--g111-sans) !important;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .energy-policy-card button {
+  align-self: flex-start;
+  margin-top: auto;
+  min-height: 38px;
+  padding: 9px 15px;
+  border: 1px solid #c9ab72 !important;
+  border-radius: 3px;
+  background: transparent !important;
+  color: #efd49f !important;
+  font: 600 calc(13px * var(--ts, 1)) / 1.3 var(--g111-sans) !important;
+  box-shadow: none !important;
+  white-space: normal;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .energy-policy-card button:hover:not(:disabled) {
+  background: #c9ab72 !important;
+  color: #162126 !important;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .energy-policy-card button:disabled {
+  border-color: #52605b !important;
+  color: #9fb0aa !important;
+  opacity: .8;
+}
+
+/* Energy — The nation (comparison map, table, pipeline) */
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .c107-energy .subnav.c107-metrics {
+  padding: 0 0 12px;
+  gap: 8px;
+  border-bottom: 1px solid var(--gd-line, #52605b);
+  margin-bottom: 16px !important;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .c107-layout {
+  gap: 16px !important;
+  align-items: start;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .c107-layout > .c {
+  min-width: 0;
+  padding: 19px 19px 20px;
+  border: 1px solid var(--gd-line, #52605b) !important;
+  border-top: 3px solid var(--gd-accent, #dfbd79) !important;
+  border-radius: 5px;
+  background: linear-gradient(158deg, var(--g111-card-a, #1c2d31), var(--g111-card-b, #162126) 78%) !important;
+  box-shadow: 0 4px 16px #0002;
+  box-sizing: border-box;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .c107-map h3,
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .c107-record h3 {
+  margin: 0 0 12px !important;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--gd-line, #52605b);
+  color: #f1e5cd !important;
+  font: 600 calc(clamp(20px, 1.5vw, 24px) * var(--ts, 1)) / 1.25 var(--g111-serif) !important;
+  letter-spacing: .005em !important;
+  text-transform: none !important;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .c107-select {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 0 0 12px;
+  padding: 9px 11px;
+  border: 1px solid #4a5c5d;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, .18);
+  color: #cbd7d3;
+  font: 700 calc(11px * var(--ts, 1)) / 1.4 var(--g111-sans);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .c107-select select {
+  flex: 1 1 170px;
+  min-width: 0;
+  max-width: 260px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid #5e706d;
+  border-radius: 3px;
+  background: #16252b;
+  color: #f1e6cf;
+  font: 600 calc(13px * var(--ts, 1)) / 1.3 var(--g111-sans);
+  letter-spacing: normal;
+  text-transform: none;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .c107-legend {
+  gap: 10px;
+  margin: 10px 0 7px;
+  color: #c6d4cf;
+  font-size: calc(12px * var(--ts, 1));
+  line-height: 1.45;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .c107-legend i {
+  height: 10px;
+  border-radius: 2px;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .c107-map p.m {
+  margin: 7px 0 0;
+  color: #b8c8c3 !important;
+  font-size: calc(12.5px * var(--ts, 1)) !important;
+  line-height: 1.58 !important;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .c107-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-bottom: 3px;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .c107-head h3 {
+  margin: 0 !important;
+  padding: 0 !important;
+  border-bottom: 0 !important;
+  color: #f3e8d1 !important;
+  font: 600 calc(28px * var(--ts, 1)) / 1.2 var(--g111-serif) !important;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .c107-head span {
+  color: #d2b57c;
+  font: 600 calc(11.5px * var(--ts, 1)) / 1.4 var(--g111-sans);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .c107-utility {
+  margin: 0 0 12px;
+  color: #c6d3cf;
+  font-size: calc(13px * var(--ts, 1));
+  line-height: 1.5;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .c107-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 4px 0 9px;
+  font-size: calc(13px * var(--ts, 1));
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .c107-table thead th {
+  padding: 8px 7px 9px;
+  border-bottom: 1px solid #53645f;
+  color: #cfb680;
+  font: 700 calc(11px * var(--ts, 1)) / 1.4 var(--g111-sans);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  text-align: right;
+  white-space: normal;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .c107-table thead th:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .c107-table tbody th {
+  padding: 11px 7px 11px 0;
+  border-bottom: 1px solid #35474b;
+  color: #d5e0dc;
+  font-weight: 500;
+  font-size: calc(12.5px * var(--ts, 1));
+  letter-spacing: normal;
+  text-transform: none !important;
+  text-align: left;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .c107-table tbody th small {
+  display: block;
+  margin-top: 2px;
+  color: #aebfb9;
+  font: 400 calc(11px * var(--ts, 1)) / 1.4 var(--g111-sans);
+  letter-spacing: normal;
+  text-transform: none;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .c107-table tbody td {
+  padding: 11px 7px;
+  border-bottom: 1px solid #35474b;
+  color: #f2ede3;
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .c107-table tbody td:last-child {
+  padding-right: 0;
+  color: #c9cfbf;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .c107-table tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, .022);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .c107-table tbody tr:hover {
+  background: rgba(223, 189, 121, .07);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .c107-record > p.m {
+  margin: 0 0 4px;
+  color: #afc0ba !important;
+  font-size: calc(12px * var(--ts, 1)) !important;
+  line-height: 1.55 !important;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .c107-record > h3 {
+  margin-top: 16px !important;
+  margin-bottom: 8px !important;
+  font-size: calc(19px * var(--ts, 1)) !important;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .c107-pipe-scale {
+  margin-bottom: 3px;
+  color: #b9cbc5;
+  font-size: calc(11.5px * var(--ts, 1));
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .c107-project {
+  margin-bottom: 9px;
+  padding: 10px 12px;
+  border: 1px solid #35474b;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, .15);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .c107-project:last-of-type {
+  margin-bottom: 0;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .c107-project-top {
+  gap: 4px 10px;
+  color: #ecdfc7;
+  font-size: calc(13px * var(--ts, 1));
+  line-height: 1.45;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .c107-project-top b {
+  color: #f0e4cc;
+  font-weight: 600;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .c107-project-top span {
+  color: #b9cbc5;
+  font-size: calc(11.5px * var(--ts, 1));
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .c107-project p {
+  margin: 0;
+  color: #b8c9c4;
+  font-size: calc(12px * var(--ts, 1));
+  line-height: 1.5;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .c107-pipebar {
+  height: 10px;
+  margin: 7px 0;
+  border-radius: 2px;
+  background: #0b1a20;
+}
+
+/* Wider Energy policy desk: four columns at large desktop */
+@media (min-width: 1650px) {
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .energy-policy-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Press and Poll Watch narrow desktop fallbacks */
+@container (max-width: 900px) {
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .c105-search {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (max-width: 620px) {
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-wire {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

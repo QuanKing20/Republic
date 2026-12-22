@@ -1,0 +1,55 @@
+✖ actual module and fixture dependency observation, prioritized not omitted (276.044796ms)
+✔ unmapped or stale graph falls back to all (130.57135ms)
+✔ missing, duplicate or fabricated dependency inventory falls back (105.660495ms)
+✖ collect refuses dirty or failed baseline (104.601343ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 2
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 718.63345
+
+✖ failing tests:
+
+test at tests/impact.test.cjs:4:1
+✖ actual module and fixture dependency observation, prioritized not omitted (276.044796ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(g.entries[0].files["src/value.js"])
+  
+      at /workspace/scratch/c23cedd102b6/tech-five/tests/impact.test.cjs:4:136
+      at fixture (/workspace/scratch/c23cedd102b6/tech-five/tests/impact.test.cjs:3:832)
+      at TestContext.<anonymous> (/workspace/scratch/c23cedd102b6/tech-five/tests/impact.test.cjs:4:86)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/impact.test.cjs:7:1
+✖ collect refuses dirty or failed baseline (104.601343ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at /workspace/scratch/c23cedd102b6/tech-five/tests/impact.test.cjs:7:282
+      at fixture (/workspace/scratch/c23cedd102b6/tech-five/tests/impact.test.cjs:3:832)
+      at TestContext.<anonymous> (/workspace/scratch/c23cedd102b6/tech-five/tests/impact.test.cjs:7:53)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /baseline test must pass/,
+    operator: 'throws',
+    diff: 'simple'
+  }

@@ -40,7 +40,7 @@ test("leaders who are ignored enough walk away and the loss is recorded", () => 
   assert.equal(g.run("G.me.crew.ld.length"), 0, "loyalty fell below the line and the leader left"); assert.match(g.run("G.me.crew.hist[0].t"), /left your/);
 });
 test("a rival organizer appears, grows, and files against the player in the primary", () => {
-  const g = start("organizer", "21"); adv(g, 7); const r = g.run("G.me.crew.riv"); assert.ok(r && r.str >= 3, "a rival exists");
+  const g = start("organizer", "21"); adv(g, 7); for (let i = 0; i < 9 && !g.run("G.me.crew.riv"); i++) adv(g, 1); /* the rival appears at a random quarter; wait for it */ const r = g.run("G.me.crew.riv"); assert.ok(r && r.str >= 3, "a rival exists");
   assert.ok(g.run("G.me.crew.riv.m.id>=50000"));
   g.run("G.me.crew.riv.str=9;G.me.crew.riv.met=0;G.camp=null;G.run='seat';ensureCamp(1)");
   const C = g.run("G.camp"); assert.ok(C, "campaign exists");

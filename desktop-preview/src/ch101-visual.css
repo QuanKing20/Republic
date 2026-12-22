@@ -1,0 +1,35 @@
+/* CH101: isolated desktop repair; no simulation, portrait or save changes. */
+@media (min-width: 1200px) {
+html[data-ch101="1"][data-ch79="on"] .shell main.view[data-screen="Executive"]:has(.xg.cir-exec)>header.scene {
+ height:auto!important; min-height:0!important; margin-bottom:12px!important;
+ background:#141d27; border-color:#36434f;
+}
+html[data-ch101="1"][data-ch79="on"] .shell main.view[data-screen="Executive"]:has(.xg.cir-exec)>header.scene>.scene-paint {display:none!important}
+html[data-ch101="1"][data-ch79="on"] .shell main.view[data-screen="Executive"]:has(.xg.cir-exec)>header.scene .cap {
+ height:auto!important; min-height:0!important; padding:14px 20px!important; background:none!important;
+}
+html[data-ch101="1"][data-ch79="on"] .shell main.view[data-screen="Executive"]:has(.xg.cir-exec)>header.scene .scene-heading {
+ display:grid; gap:4px; min-width:0;
+}
+html[data-ch101="1"][data-ch79="on"] .shell main.view[data-screen="Executive"]:has(.xg.cir-exec)>header.scene .scene-heading :is(h2,p,small) {margin:0!important;line-height:1.3!important}
+html[data-ch101="1"][data-ch79="on"] .shell main.view[data-screen="Executive"] .xg.cir-exec .xhero:has(>.scene-paint.is-ready) {min-height:120px!important}
+html[data-ch101="1"][data-ch59="on"] main.view[data-screen="Justice"] .ch59-dateline b {
+ font-size:13px!important;line-height:1.3;letter-spacing:.09em;opacity:1;color:#e7c579;
+}
+html[data-ch101="1"][data-ch59="on"] main.view[data-screen="Justice"] .ch59-top>.justice-kpis {
+ align-self:start; padding:0!important;
+}
+html[data-ch101="1"][data-ch59="on"] main.view[data-screen="Justice"] .ch59-top .justice-kpis .kp {
+ flex:0 0 auto; padding:12px 14px; min-height:72px; row-gap:3px; align-content:center;
+}
+html[data-ch101="1"][data-ch59="on"] main.view[data-screen="Justice"] .ch59-top .justice-kpis .kp:last-child {border-bottom:0}
+html[data-ch101="1"][data-ch59="on"] main.view[data-screen="Justice"] .ch59-top .justice-kpis .kp small {
+ font-size:13px!important;line-height:1.3;letter-spacing:.025em;
+}
+html[data-ch101="1"][data-ch59="on"] main.view[data-screen="Justice"] .ch59-top .justice-kpis .kp span {font-size:13px!important;line-height:1.4}
+html[data-ch101="1"] main.view[data-screen="People"] .r80-norec {font-style:normal;font-weight:400}
+html[data-ch101="1"] main.view[data-screen="People"] .r80-norec .r80-track {display:none}
+html[data-ch101="1"] main.view[data-screen="People"] .ch57-catbar {
+ padding:4px 0 8px; color:#b8c4d4; font-size:13px; line-height:1.4;
+}
+}

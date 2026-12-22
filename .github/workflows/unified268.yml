@@ -1,0 +1,181 @@
+name: Republic 268 combined desktop qualification
+on:
+  push:
+    branches: [chatgpt/portrait-77-review-268-1222]
+permissions:
+  contents: read
+concurrency:
+  group: unified268-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  chromium:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact candidate before browser installation
+        shell: bash
+        run: |
+          git worktree add --detach ../republic-parent 9dff2f78dbb4e83be2b89d42312294f400bee0b2
+          git worktree add --detach ../catalog-parent 39ba0da30a26cf18e365663e73168a0de055b36a
+          git worktree add --detach ../pilot-parent 8d32244300f60aea7d2bba906dd7cf2ad81d7151
+          node tools/portrait-pilot/test.cjs
+          node tools/portrait-pilot/verify-review.cjs desktop-preview
+          git worktree add --detach ../unified-parent 5e7befb14e979f591fc5f77f19873ef9587dc00a
+          node candidate-qa/verify-268.cjs desktop-preview ../unified-parent/desktop-preview
+          node tools/catalog-screen/promotions.cjs desktop-preview ../republic-parent/desktop-preview
+      - name: Preserve exact parent save portrait assignments
+        shell: bash
+        run: |
+          git worktree add --detach ../republic-2041 4ec96f171e262e2b193dee1b1338f2e42dec9347
+          git worktree add --detach ../republic-2040 41d7f71cff1aaa5160b415fed101e351b3397cc0
+          git worktree add --detach ../republic-2034 efd9cbbf88890807314fa4f99cfec288c77e37a9
+          node candidate-qa/studio-2048-cross-save.cjs ../republic-2034/desktop-preview desktop-preview
+          node candidate-qa/studio-2048-cross-save.cjs ../republic-2040/desktop-preview desktop-preview
+          node candidate-qa/studio-2048-cross-save.cjs ../republic-2041/desktop-preview desktop-preview
+          node candidate-qa/studio-2048-cross-save.cjs ../republic-parent/desktop-preview desktop-preview
+          node candidate-qa/studio-2048-cross-save.cjs ../catalog-parent/desktop-preview desktop-preview
+          node candidate-qa/studio-2048-cross-save.cjs ../pilot-parent/desktop-preview desktop-preview
+          node candidate-qa/studio-2048-cross-save.cjs ../unified-parent/desktop-preview desktop-preview
+      - name: Natural campaign, legacy endorsements and deterministic replay
+        run: node candidate-qa/campaign-depth-desktop.cjs desktop-preview
+      - name: Paired effort calibration across six naturally resolved elections
+        run: node candidate-qa/campaign-depth-calibration.cjs desktop-preview
+      - name: Native allocation parity and scale
+        run: node candidate-qa/portrait-ranking-2048-parity.cjs desktop-preview portrait-ranking-native.json
+      - name: Actual roster appearance coverage and reuse
+        run: node candidate-qa/portrait-coverage-2048.cjs desktop-preview portrait-coverage.json
+      - name: Install pinned Playwright in runner temporary directory
+        id: browser_install
+        shell: bash
+        run: |
+          npm install --prefix "$RUNNER_TEMP/republic-browser" --no-save --ignore-scripts playwright@1.62.1
+          echo "NODE_PATH=$RUNNER_TEMP/republic-browser/node_modules" >> "$GITHUB_ENV"
+          if [ "$RUNNER_OS" = "Linux" ]; then
+            node "$RUNNER_TEMP/republic-browser/node_modules/playwright/cli.js" install --with-deps chromium
+          else
+            node "$RUNNER_TEMP/republic-browser/node_modules/playwright/cli.js" install chromium
+          fi
+      - name: Actual Chromium allocation parity and scale
+        if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
+        run: node candidate-qa/portrait-ranking-2048-browser.cjs desktop-preview portrait-ranking-browser.json
+      - name: Qualify decoded portraits and all desktop tabs
+        if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
+        env:
+          STUDIO_SHOTS: studio-shots
+          REPUBLIC_SHOTS: studio-shots/all-tabs
+        run: node candidate-qa/studio-2048-browser.cjs desktop-preview browser-receipt.json
+      - name: Native campaign endorsement panel and profile
+        if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
+        env:
+          STUDIO_SHOTS: studio-shots
+        run: node candidate-qa/campaign-depth-browser.cjs desktop-preview
+      - name: Native field purchase and actual quote geometry
+        if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
+        env:
+          STUDIO_SHOTS: studio-shots
+        run: node candidate-qa/ch117-field-browser.cjs desktop-preview
+      - name: Compare cabinet portrait readability and exact profile state
+        if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
+        env:
+          STUDIO_SHOTS: studio-shots
+        run: node candidate-qa/executive-portrait-readability-2046.cjs desktop-preview executive-portrait-receipt.json
+      - name: Exercise desktop layouts and save parity
+        if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
+        run: node candidate-qa/graphics-showcase/graphics-review.cjs desktop-preview graphics-receipt.json
+      - name: Verify the age slider and organizer route
+        if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
+        run: node candidate-qa/studio-2048-generations-browser.cjs desktop-preview
+      - name: Compare actual creator typography and geometry with exact parent CSS
+        if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
+        env:
+          STUDIO_SHOTS: studio-shots
+        run: node candidate-qa/studio-2034-creator-geometry.cjs desktop-preview ../republic-2040/desktop-preview
+      - name: Recover the same portrait through all seven paintings
+        if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
+        run: node candidate-qa/studio-2048-portrait-recovery.cjs desktop-preview patched
+      - name: Independently assert CH112 defects and overlay save parity
+        if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
+        env:
+          STUDIO_SHOTS: studio-shots
+        run: node candidate-qa/ch124-graphics-browser.cjs desktop-preview ch124-graphics-receipt.json
+      - name: CH126 four report screens before and after
+        if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
+        env:
+          STUDIO_SHOTS: studio-shots
+        run: node candidate-qa/ch126-graphics-browser.cjs desktop-preview ch126-graphics-receipt.json
+      - name: Archive interaction, visual comparison and save parity
+        if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
+        env:
+          STUDIO_SHOTS: studio-shots
+        run: node candidate-qa/archive-polish-browser.cjs desktop-preview
+      - name: Scoped Poll Watch presentations and staged portrait decode
+        if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
+        env:
+          STUDIO_SHOTS: studio-shots
+        run: node candidate-qa/ch133-pollwatch-browser.cjs desktop-preview
+      - name: Decode all six promoted source paintings
+        if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
+        run: node candidate-qa/ch135-stage-decode.cjs
+      - name: Actual challenger district scope across five presentations
+        if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
+        env:
+          STUDIO_SHOTS: studio-shots
+        run: node candidate-qa/ch136-poll-district-browser.cjs desktop-preview
+      - name: Exact rounded ballot display across five presentations
+        if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
+        env:
+          STUDIO_SHOTS: studio-shots
+        run: node candidate-qa/ch137-poll-display-browser.cjs desktop-preview
+      - name: CH131 overlay desktop parity and geometry
+        if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
+        run: node candidate-qa/ch131-refinement-browser.cjs desktop-preview ch131-refinement-receipt.json
+      - name: Elections Stories and Press across six desktop configurations
+        run: node candidate-qa/ch140-refinement-browser.cjs desktop-preview ch140-refinement-receipt.json
+      - name: Economy Energy and Justice report refinement
+        if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
+        env:
+          STUDIO_SHOTS: studio-shots
+        run: node candidate-qa/ch140-report-browser.cjs desktop-preview
+      - name: Actual campaign header without mismatched background photo
+        if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
+        env:
+          STUDIO_SHOTS: studio-shots
+        run: node candidate-qa/ch139-election-banner.cjs desktop-preview
+      - name: Verify source-specific framing in Chromium
+        run: node tools/catalog-screen/framing.cjs desktop-preview
+      - name: Blind match interface and synthetic scoring
+        run: node tools/catalog-screen/test.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: studio-receipts-${{ matrix.os }}
+          path: |
+            studio-shots
+            browser-receipt.json
+            graphics-receipt.json
+            ch124-graphics-receipt.json
+            ch126-graphics-receipt.json
+            creator-geometry-receipt.json
+            archive-polish-receipt.json
+            executive-portrait-receipt.json
+            portrait-ranking-native.json
+            portrait-coverage.json
+            portrait-ranking-browser.json
+            ch133-pollwatch-receipt.json
+            ch136-poll-district-receipt.json
+            ch137-poll-display-receipt.json
+            ch131-refinement-receipt.json
+            ch140-refinement-receipt.json
+            ch140-report-receipt.json
+            ch139-election-banner-receipt.json

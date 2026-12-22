@@ -1,0 +1,286 @@
+{
+ "career": "statesman OH D seed 7",
+ "quarters": 200,
+ "tickMsTotal": 5639,
+ "msPerQuarter": 28.2,
+ "phases": [
+  {
+   "phase": "procTick",
+   "ms": 1774,
+   "calls": 200,
+   "perCall": 8.87,
+   "share": 31.5
+  },
+  {
+   "phase": "elect",
+   "ms": 959,
+   "calls": 25,
+   "perCall": 38.34,
+   "share": 17
+  },
+  {
+   "phase": "stepS",
+   "ms": 937,
+   "calls": 16272,
+   "perCall": 0.06,
+   "share": 16.6
+  },
+  {
+   "phase": "worldTick",
+   "ms": 788,
+   "calls": 200,
+   "perCall": 3.94,
+   "share": 14
+  },
+  {
+   "phase": "sxTick",
+   "ms": 501,
+   "calls": 200,
+   "perCall": 2.51,
+   "share": 8.9
+  },
+  {
+   "phase": "officeTick",
+   "ms": 410,
+   "calls": 200,
+   "perCall": 2.05,
+   "share": 7.3
+  },
+  {
+   "phase": "campTick",
+   "ms": 91,
+   "calls": 200,
+   "perCall": 0.46,
+   "share": 1.6
+  },
+  {
+   "phase": "enTick",
+   "ms": 73,
+   "calls": 200,
+   "perCall": 0.36,
+   "share": 1.3
+  },
+  {
+   "phase": "lbills",
+   "ms": 65,
+   "calls": 200,
+   "perCall": 0.32,
+   "share": 1.1
+  },
+  {
+   "phase": "alAgenda",
+   "ms": 48,
+   "calls": 1442,
+   "perCall": 0.03,
+   "share": 0.9
+  },
+  {
+   "phase": "exTick",
+   "ms": 47,
+   "calls": 200,
+   "perCall": 0.24,
+   "share": 0.8
+  },
+  {
+   "phase": "ctTick",
+   "ms": 33,
+   "calls": 200,
+   "perCall": 0.16,
+   "share": 0.6
+  },
+  {
+   "phase": "cauTick",
+   "ms": 13,
+   "calls": 200,
+   "perCall": 0.07,
+   "share": 0.2
+  },
+  {
+   "phase": "fedStep",
+   "ms": 10,
+   "calls": 200,
+   "perCall": 0.05,
+   "share": 0.2
+  },
+  {
+   "phase": "natStep",
+   "ms": 9,
+   "calls": 200,
+   "perCall": 0.04,
+   "share": 0.2
+  },
+  {
+   "phase": "agg",
+   "ms": 8,
+   "calls": 200,
+   "perCall": 0.04,
+   "share": 0.1
+  },
+  {
+   "phase": "econEvents",
+   "ms": 3,
+   "calls": 200,
+   "perCall": 0.01,
+   "share": 0.1
+  },
+  {
+   "phase": "natAgg",
+   "ms": 2,
+   "calls": 200,
+   "perCall": 0.01,
+   "share": 0
+  },
+  {
+   "phase": "svTick",
+   "ms": 1,
+   "calls": 200,
+   "perCall": 0.01,
+   "share": 0
+  },
+  {
+   "phase": "wrTick",
+   "ms": 1,
+   "calls": 200,
+   "perCall": 0.01,
+   "share": 0
+  },
+  {
+   "phase": "fedPolitics",
+   "ms": 1,
+   "calls": 200,
+   "perCall": 0,
+   "share": 0
+  },
+  {
+   "phase": "ooTick",
+   "ms": 1,
+   "calls": 200,
+   "perCall": 0,
+   "share": 0
+  },
+  {
+   "phase": "grTick",
+   "ms": 1,
+   "calls": 200,
+   "perCall": 0,
+   "share": 0
+  },
+  {
+   "phase": "frTick",
+   "ms": 1,
+   "calls": 200,
+   "perCall": 0,
+   "share": 0
+  }
+ ],
+ "playerFacing": [
+  {
+   "call": "proj",
+   "ms": 782,
+   "calls": 461,
+   "perCall": 1.7
+  },
+  {
+   "call": "an",
+   "ms": 354,
+   "calls": 58,
+   "perCall": 6.1
+  },
+  {
+   "call": "talk",
+   "ms": 208,
+   "calls": 184,
+   "perCall": 1.13
+  },
+  {
+   "call": "shareOf",
+   "ms": 177,
+   "calls": 13091,
+   "perCall": 0.01
+  },
+  {
+   "call": "termsOf",
+   "ms": 159,
+   "calls": 13091,
+   "perCall": 0.01
+  },
+  {
+   "call": "ready",
+   "ms": 104,
+   "calls": 1742,
+   "perCall": 0.06
+  },
+  {
+   "call": "standing",
+   "ms": 99,
+   "calls": 1742,
+   "perCall": 0.06
+  },
+  {
+   "call": "legal",
+   "ms": 52,
+   "calls": 1761,
+   "perCall": 0.03
+  },
+  {
+   "call": "avail",
+   "ms": 50,
+   "calls": 2133,
+   "perCall": 0.02
+  },
+  {
+   "call": "pollOf",
+   "ms": 32,
+   "calls": 630,
+   "perCall": 0.05
+  },
+  {
+   "call": "fund",
+   "ms": 15,
+   "calls": 390,
+   "perCall": 0.04
+  },
+  {
+   "call": "parse",
+   "ms": 14,
+   "calls": 58,
+   "perCall": 0.25
+  },
+  {
+   "call": "setRun",
+   "ms": 10,
+   "calls": 8,
+   "perCall": 1.25
+  },
+  {
+   "call": "inboxAct",
+   "ms": 6,
+   "calls": 530,
+   "perCall": 0.01
+  },
+  {
+   "call": "cvAct",
+   "ms": 5,
+   "calls": 184,
+   "perCall": 0.03
+  },
+  {
+   "call": "intro",
+   "ms": 3,
+   "calls": 58,
+   "perCall": 0.05
+  },
+  {
+   "call": "adBuy",
+   "ms": 3,
+   "calls": 224,
+   "perCall": 0.01
+  },
+  {
+   "call": "fieldBuy",
+   "ms": 0,
+   "calls": 224,
+   "perCall": 0
+  }
+ ]
+}

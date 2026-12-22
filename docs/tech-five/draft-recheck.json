@@ -1,0 +1,138 @@
+{
+  "build": {
+    "schema": 1,
+    "archiveSha256": "ca05065c58cec1db0526449dab59cc6a15c1e45f7320e89418479c1080661af3",
+    "inputEntries": 892,
+    "changed": {
+      "Game/src/ui.js": {
+        "before": "81e28f9382dbdc899c01c1cb596473117078a059e1d82999cb28e90171eeb48f",
+        "after": "acb0aa53413d73aa81c5ababdb3a46a38503a7bc636ba8d62c524388a5144a0a"
+      },
+      "Game/src/util.js": {
+        "before": "c200f5bdc9ba74fccfe165401807f8d883ae9562abc8f379ab5b15692d59f576",
+        "after": "496fa27612c6cdb755f707d464f82e8db15415b02efef76db4abb76b1d354473"
+      }
+    },
+    "unchanged": 890,
+    "flags": [
+      "tfui=1",
+      "tfpower=1"
+    ],
+    "scope": "isolated opt-in exact CH106 overlay, no save or asset edits"
+  },
+  "rows": [
+    {
+      "i": 0,
+      "captures": [
+        {
+          "dom": "c8565573209fabe3d7d7f817204d55596ab6decd0c7090527ec3d7fb2c4d5f21",
+          "png": "7b060e295af14c84dc72643a029a1535eab937aa06d8fcf7609e41ab4091aa08",
+          "state": {
+            "q": 0,
+            "off": 0,
+            "cap": 4,
+            "hash": "fd44e3764da2acdb29c8b2e2a50df607a1fff8da44700fc78232a83ed93b6093",
+            "chars": 657142
+          }
+        },
+        {
+          "dom": "c8565573209fabe3d7d7f817204d55596ab6decd0c7090527ec3d7fb2c4d5f21",
+          "png": "7b060e295af14c84dc72643a029a1535eab937aa06d8fcf7609e41ab4091aa08",
+          "state": {
+            "q": 0,
+            "off": 0,
+            "cap": 4,
+            "hash": "fd44e3764da2acdb29c8b2e2a50df607a1fff8da44700fc78232a83ed93b6093",
+            "chars": 657142
+          }
+        }
+      ],
+      "pixelExact": true
+    },
+    {
+      "i": 1,
+      "captures": [
+        {
+          "dom": "c8565573209fabe3d7d7f817204d55596ab6decd0c7090527ec3d7fb2c4d5f21",
+          "png": "7b060e295af14c84dc72643a029a1535eab937aa06d8fcf7609e41ab4091aa08",
+          "state": {
+            "q": 0,
+            "off": 0,
+            "cap": 4,
+            "hash": "fd44e3764da2acdb29c8b2e2a50df607a1fff8da44700fc78232a83ed93b6093",
+            "chars": 657142
+          }
+        },
+        {
+          "dom": "c8565573209fabe3d7d7f817204d55596ab6decd0c7090527ec3d7fb2c4d5f21",
+          "png": "7b060e295af14c84dc72643a029a1535eab937aa06d8fcf7609e41ab4091aa08",
+          "state": {
+            "q": 0,
+            "off": 0,
+            "cap": 4,
+            "hash": "fd44e3764da2acdb29c8b2e2a50df607a1fff8da44700fc78232a83ed93b6093",
+            "chars": 657142
+          }
+        }
+      ],
+      "pixelExact": true
+    },
+    {
+      "i": 2,
+      "captures": [
+        {
+          "dom": "c8565573209fabe3d7d7f817204d55596ab6decd0c7090527ec3d7fb2c4d5f21",
+          "png": "7b060e295af14c84dc72643a029a1535eab937aa06d8fcf7609e41ab4091aa08",
+          "state": {
+            "q": 0,
+            "off": 0,
+            "cap": 4,
+            "hash": "fd44e3764da2acdb29c8b2e2a50df607a1fff8da44700fc78232a83ed93b6093",
+            "chars": 657142
+          }
+        },
+        {
+          "dom": "c8565573209fabe3d7d7f817204d55596ab6decd0c7090527ec3d7fb2c4d5f21",
+          "png": "7b060e295af14c84dc72643a029a1535eab937aa06d8fcf7609e41ab4091aa08",
+          "state": {
+            "q": 0,
+            "off": 0,
+            "cap": 4,
+            "hash": "fd44e3764da2acdb29c8b2e2a50df607a1fff8da44700fc78232a83ed93b6093",
+            "chars": 657142
+          }
+        }
+      ],
+      "pixelExact": true
+    },
+    {
+      "i": 3,
+      "captures": [
+        {
+          "dom": "c8565573209fabe3d7d7f817204d55596ab6decd0c7090527ec3d7fb2c4d5f21",
+          "png": "7b060e295af14c84dc72643a029a1535eab937aa06d8fcf7609e41ab4091aa08",
+          "state": {
+            "q": 0,
+            "off": 0,
+            "cap": 4,
+            "hash": "fd44e3764da2acdb29c8b2e2a50df607a1fff8da44700fc78232a83ed93b6093",
+            "chars": 657142
+          }
+        },
+        {
+          "dom": "c8565573209fabe3d7d7f817204d55596ab6decd0c7090527ec3d7fb2c4d5f21",
+          "png": "7b060e295af14c84dc72643a029a1535eab937aa06d8fcf7609e41ab4091aa08",
+          "state": {
+            "q": 0,
+            "off": 0,
+            "cap": 4,
+            "hash": "fd44e3764da2acdb29c8b2e2a50df607a1fff8da44700fc78232a83ed93b6093",
+            "chars": 657142
+          }
+        }
+      ],
+      "pixelExact": true
+    }
+  ],
+  "errors": []
+}

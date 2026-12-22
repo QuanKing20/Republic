@@ -1,0 +1,8 @@
+/* CH95 opt-in: retain the existing 24px help target and make the glyph readable. */
+html[data-ch95] main.view[data-screen="Office"] .hp {
+  font-size:13px!important;
+  width:24px; height:24px; line-height:22px;
+}
+html[data-ch95] main.view[data-screen="Office"] .pb {
+  font-size:12px!important;
+}

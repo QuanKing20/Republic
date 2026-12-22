@@ -1,0 +1,568 @@
+{
+  "cases": [
+    {
+      "w": 1280,
+      "h": 720,
+      "seed": 7,
+      "start": "office",
+      "before": {
+        "analyze": {
+          "y": 864.453125,
+          "h": 37.6875,
+          "w": 107.6875,
+          "visible": false
+        },
+        "status": {
+          "y": 909.140625,
+          "h": 31.5,
+          "w": 700,
+          "visible": false
+        },
+        "textarea": {
+          "y": 504.703125,
+          "h": 260,
+          "w": 700,
+          "visible": false
+        },
+        "bottom": 671,
+        "overflow": 0,
+        "docOverflow": 0,
+        "analyzeCount": 1,
+        "statusCount": 1
+      },
+      "after": {
+        "analyze": {
+          "y": 340.875,
+          "h": 36,
+          "w": 103.5625,
+          "visible": true
+        },
+        "status": {
+          "y": 397.375,
+          "h": 31.5,
+          "w": 700,
+          "visible": true
+        },
+        "textarea": {
+          "y": 564.078125,
+          "h": 180,
+          "w": 700,
+          "visible": false
+        },
+        "bottom": 671,
+        "overflow": 0,
+        "docOverflow": 0,
+        "analyzeCount": 1,
+        "statusCount": 1
+      },
+      "legacyExact": true,
+      "initialStateExact": true,
+      "controlsExact": true,
+      "savedDraft": [
+        true,
+        true,
+        true
+      ],
+      "analysisPure": true,
+      "analysisExact": true,
+      "reviewEnabled": [
+        true,
+        true,
+        true
+      ],
+      "staleBlocked": [
+        true,
+        true,
+        true
+      ],
+      "rejectedBlocked": [
+        true,
+        true,
+        true
+      ],
+      "reviewPure": true,
+      "filed": [
+        {
+          "newBill": true,
+          "correct": true
+        },
+        {
+          "newBill": true,
+          "correct": true
+        },
+        {
+          "newBill": true,
+          "correct": true
+        }
+      ],
+      "fileExact": true,
+      "pass": true
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "seed": 7,
+      "start": "office",
+      "before": {
+        "analyze": {
+          "y": 842.25,
+          "h": 37.6875,
+          "w": 107.6875,
+          "visible": false
+        },
+        "status": {
+          "y": 886.9375,
+          "h": 31.5,
+          "w": 844,
+          "visible": false
+        },
+        "textarea": {
+          "y": 509.5,
+          "h": 260,
+          "w": 844,
+          "visible": true
+        },
+        "bottom": 851,
+        "overflow": 0,
+        "docOverflow": 0,
+        "analyzeCount": 1,
+        "statusCount": 1
+      },
+      "after": {
+        "analyze": {
+          "y": 340.875,
+          "h": 36,
+          "w": 103.5625,
+          "visible": true
+        },
+        "status": {
+          "y": 397.375,
+          "h": 31.5,
+          "w": 844,
+          "visible": true
+        },
+        "textarea": {
+          "y": 564.078125,
+          "h": 225,
+          "w": 844,
+          "visible": true
+        },
+        "bottom": 851,
+        "overflow": 0,
+        "docOverflow": 0,
+        "analyzeCount": 1,
+        "statusCount": 1
+      },
+      "legacyExact": true,
+      "initialStateExact": true,
+      "controlsExact": true,
+      "savedDraft": [
+        true,
+        true,
+        true
+      ],
+      "analysisPure": true,
+      "analysisExact": true,
+      "reviewEnabled": [
+        true,
+        true,
+        true
+      ],
+      "staleBlocked": [
+        true,
+        true,
+        true
+      ],
+      "rejectedBlocked": [
+        true,
+        true,
+        true
+      ],
+      "reviewPure": true,
+      "filed": [
+        {
+          "newBill": true,
+          "correct": true
+        },
+        {
+          "newBill": true,
+          "correct": true
+        },
+        {
+          "newBill": true,
+          "correct": true
+        }
+      ],
+      "fileExact": true,
+      "pass": true
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "seed": 7,
+      "start": "office",
+      "before": {
+        "analyze": {
+          "y": 846.25,
+          "h": 37.6875,
+          "w": 107.6875,
+          "visible": true
+        },
+        "status": {
+          "y": 890.9375,
+          "h": 31.5,
+          "w": 1284,
+          "visible": true
+        },
+        "textarea": {
+          "y": 513.5,
+          "h": 260,
+          "w": 1284,
+          "visible": true
+        },
+        "bottom": 1031,
+        "overflow": 0,
+        "docOverflow": 0,
+        "analyzeCount": 1,
+        "statusCount": 1
+      },
+      "after": {
+        "analyze": {
+          "y": 386,
+          "h": 36,
+          "w": 103.5625,
+          "visible": true
+        },
+        "status": {
+          "y": 442.5,
+          "h": 31.5,
+          "w": 1284,
+          "visible": true
+        },
+        "textarea": {
+          "y": 628,
+          "h": 260,
+          "w": 1284,
+          "visible": true
+        },
+        "bottom": 1031,
+        "overflow": 0,
+        "docOverflow": 0,
+        "analyzeCount": 1,
+        "statusCount": 1
+      },
+      "legacyExact": true,
+      "initialStateExact": true,
+      "controlsExact": true,
+      "savedDraft": [
+        true,
+        true,
+        true
+      ],
+      "analysisPure": true,
+      "analysisExact": true,
+      "reviewEnabled": [
+        true,
+        true,
+        true
+      ],
+      "staleBlocked": [
+        true,
+        true,
+        true
+      ],
+      "rejectedBlocked": [
+        true,
+        true,
+        true
+      ],
+      "reviewPure": true,
+      "filed": [
+        {
+          "newBill": true,
+          "correct": true
+        },
+        {
+          "newBill": true,
+          "correct": true
+        },
+        {
+          "newBill": true,
+          "correct": true
+        }
+      ],
+      "fileExact": true,
+      "pass": true
+    },
+    {
+      "w": 2560,
+      "h": 1600,
+      "seed": 7,
+      "start": "office",
+      "before": {
+        "analyze": {
+          "y": 1138.203125,
+          "h": 53.703125,
+          "w": 156.875,
+          "visible": true
+        },
+        "status": {
+          "y": 1201.21875,
+          "h": 41.953125,
+          "w": 1706.921875,
+          "visible": true
+        },
+        "textarea": {
+          "y": 694.0625,
+          "h": 346.578125,
+          "w": 1706.921875,
+          "visible": true
+        },
+        "bottom": 1535.015625,
+        "overflow": 0,
+        "docOverflow": 0,
+        "analyzeCount": 1,
+        "statusCount": 1
+      },
+      "after": {
+        "analyze": {
+          "y": 522.015625,
+          "h": 47.984375,
+          "w": 135.40625,
+          "visible": true
+        },
+        "status": {
+          "y": 598.640625,
+          "h": 41.953125,
+          "w": 1706.921875,
+          "visible": true
+        },
+        "textarea": {
+          "y": 849.28125,
+          "h": 346.578125,
+          "w": 1706.921875,
+          "visible": true
+        },
+        "bottom": 1535.015625,
+        "overflow": 0,
+        "docOverflow": 0,
+        "analyzeCount": 1,
+        "statusCount": 1
+      },
+      "legacyExact": true,
+      "initialStateExact": true,
+      "controlsExact": true,
+      "savedDraft": [
+        true,
+        true,
+        true
+      ],
+      "analysisPure": true,
+      "analysisExact": true,
+      "reviewEnabled": [
+        true,
+        true,
+        true
+      ],
+      "staleBlocked": [
+        true,
+        true,
+        true
+      ],
+      "rejectedBlocked": [
+        true,
+        true,
+        true
+      ],
+      "reviewPure": true,
+      "filed": [
+        {
+          "newBill": true,
+          "correct": true
+        },
+        {
+          "newBill": true,
+          "correct": true
+        },
+        {
+          "newBill": true,
+          "correct": true
+        }
+      ],
+      "fileExact": true,
+      "pass": true
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "seed": 19,
+      "start": "office",
+      "before": {
+        "analyze": {
+          "y": 842.25,
+          "h": 37.6875,
+          "w": 107.6875,
+          "visible": false
+        },
+        "status": {
+          "y": 886.9375,
+          "h": 31.5,
+          "w": 844,
+          "visible": false
+        },
+        "textarea": {
+          "y": 509.5,
+          "h": 260,
+          "w": 844,
+          "visible": true
+        },
+        "bottom": 851,
+        "overflow": 0,
+        "docOverflow": 0,
+        "analyzeCount": 1,
+        "statusCount": 1
+      },
+      "after": {
+        "analyze": {
+          "y": 340.875,
+          "h": 36,
+          "w": 103.5625,
+          "visible": true
+        },
+        "status": {
+          "y": 397.375,
+          "h": 31.5,
+          "w": 844,
+          "visible": true
+        },
+        "textarea": {
+          "y": 564.078125,
+          "h": 225,
+          "w": 844,
+          "visible": true
+        },
+        "bottom": 851,
+        "overflow": 0,
+        "docOverflow": 0,
+        "analyzeCount": 1,
+        "statusCount": 1
+      },
+      "legacyExact": true,
+      "initialStateExact": true,
+      "controlsExact": true,
+      "savedDraft": [
+        true,
+        true,
+        true
+      ],
+      "analysisPure": true,
+      "analysisExact": true,
+      "reviewEnabled": [
+        true,
+        true,
+        true
+      ],
+      "staleBlocked": [
+        true,
+        true,
+        true
+      ],
+      "rejectedBlocked": [
+        true,
+        true,
+        true
+      ],
+      "reviewPure": true,
+      "filed": [
+        {
+          "newBill": true,
+          "correct": true
+        },
+        {
+          "newBill": true,
+          "correct": true
+        },
+        {
+          "newBill": true,
+          "correct": true
+        }
+      ],
+      "fileExact": true,
+      "pass": true
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "seed": 43,
+      "start": "citizen",
+      "before": {
+        "analyze": {
+          "y": 938.453125,
+          "h": 37.6875,
+          "w": 107.6875,
+          "visible": false
+        },
+        "status": {
+          "y": 983.140625,
+          "h": 31.5,
+          "w": 700,
+          "visible": false
+        },
+        "textarea": {
+          "y": 578.703125,
+          "h": 260,
+          "w": 700,
+          "visible": false
+        },
+        "bottom": 671,
+        "overflow": 0,
+        "docOverflow": 0,
+        "analyzeCount": 1,
+        "statusCount": 1
+      },
+      "after": {
+        "analyze": {
+          "y": 410.875,
+          "h": 36,
+          "w": 103.5625,
+          "visible": true
+        },
+        "status": {
+          "y": 467.375,
+          "h": 31.5,
+          "w": 700,
+          "visible": true
+        },
+        "textarea": {
+          "y": 634.078125,
+          "h": 180,
+          "w": 700,
+          "visible": false
+        },
+        "bottom": 671,
+        "overflow": 0,
+        "docOverflow": 0,
+        "analyzeCount": 1,
+        "statusCount": 1
+      },
+      "legacyExact": true,
+      "initialStateExact": true,
+      "controlsExact": true,
+      "savedDraft": [
+        true,
+        true,
+        true
+      ],
+      "analysisPure": true,
+      "analysisExact": true,
+      "practiceBlocked": [
+        true,
+        true,
+        true
+      ],
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "pass": true
+}

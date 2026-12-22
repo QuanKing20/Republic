@@ -1,0 +1,42 @@
+{
+  "scope": "exact artifact hashes and typed receipt predicates; independent rerun/hosted still required",
+  "negativeControls": 10,
+  "renderRoutes": 16,
+  "pixelExact": 15,
+  "pixelTarget": false,
+  "renderHandlerMedian": {
+    "base": 12.149999998509884,
+    "both": 10.149999998509884
+  },
+  "powerMedian": [
+    {
+      "st": "OH",
+      "base": 51.899999998509884,
+      "candidate": 55.5,
+      "reduction": -0.06936416188041372
+    },
+    {
+      "st": "TX",
+      "base": 38.75,
+      "candidate": 35.34999999962747,
+      "reduction": 0.08774193549348464
+    },
+    {
+      "st": "NY",
+      "base": 57.84999999962747,
+      "candidate": 56.79999999888241,
+      "reduction": 0.01815038894990184
+    }
+  ],
+  "walk": {
+    "actions": 65,
+    "realChoices": 4,
+    "quarters": 12,
+    "replayed": true
+  },
+  "hashes": {
+    "runtime": "de5abb6e40188b75b5517b604eb037c81bf41fea8e90838798ba0a7cc3778ed8",
+    "walk": "10fb85c3d13766d6c5b118de1d3e8410362e98073b742861b330a33b8267a254",
+    "replay": "9f4e88e460ab9a1ddc1c644f1a586c9b8adfeda326f1a1c864aec703955595dd"
+  }
+}

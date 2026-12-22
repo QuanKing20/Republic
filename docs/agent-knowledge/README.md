@@ -1,0 +1,2 @@
+# Versioned agent knowledge
+Read the permanent owner directive, COORDINATION.md and live #63/#65 first. This registry is a compact reusable supplement, not a replacement or a live assignment lock. Add evidence-backed entries after exact revision inspection; record unresolved limitations and actual status. Never claim a current PR is accepted just because a stored snapshot says so. See docs/tech-five/README.md for validation and commands.

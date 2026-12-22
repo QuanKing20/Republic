@@ -1,0 +1,2 @@
+/* CH96 opt-in. Correct party badges below first fold; no portrait/layout or identity changes. */
+html[data-ch96] main.view[data-screen="People"] .pb{font-size:12px!important}

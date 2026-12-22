@@ -1,0 +1,194 @@
+[
+  {
+    "test": "synthetic complete positive control",
+    "valid_receipt": true,
+    "gate": true,
+    "pass": true,
+    "errors": []
+  },
+  {
+    "test": "real pilot has gaps",
+    "valid_receipt": true,
+    "gate": false,
+    "pass": true,
+    "errors": []
+  },
+  {
+    "test": "empty",
+    "valid_receipt": false,
+    "gate": false,
+    "pass": true,
+    "errors": [
+      "missing, empty, or extra cases"
+    ]
+  },
+  {
+    "test": "missing case",
+    "valid_receipt": false,
+    "gate": false,
+    "pass": true,
+    "errors": [
+      "missing, empty, or extra cases"
+    ]
+  },
+  {
+    "test": "duplicate case",
+    "valid_receipt": false,
+    "gate": false,
+    "pass": true,
+    "errors": [
+      "duplicate or unknown case"
+    ]
+  },
+  {
+    "test": "zero rows",
+    "valid_receipt": false,
+    "gate": false,
+    "pass": true,
+    "errors": [
+      "missing roster rows"
+    ]
+  },
+  {
+    "test": "missing row",
+    "valid_receipt": false,
+    "gate": false,
+    "pass": true,
+    "errors": [
+      "missing roster rows"
+    ]
+  },
+  {
+    "test": "duplicate row id",
+    "valid_receipt": false,
+    "gate": false,
+    "pass": true,
+    "errors": [
+      "duplicate/missing/unexpected roster IDs"
+    ]
+  },
+  {
+    "test": "unexpected id",
+    "valid_receipt": false,
+    "gate": false,
+    "pass": true,
+    "errors": [
+      "duplicate/missing/unexpected roster IDs"
+    ]
+  },
+  {
+    "test": "fabricated expected roster",
+    "valid_receipt": false,
+    "gate": false,
+    "pass": true,
+    "errors": [
+      "unexpected expected roster IDs"
+    ]
+  },
+  {
+    "test": "wrong catalog",
+    "valid_receipt": false,
+    "gate": false,
+    "pass": true,
+    "errors": [
+      "catalog mismatch"
+    ]
+  },
+  {
+    "test": "wrong commit",
+    "valid_receipt": false,
+    "gate": false,
+    "pass": true,
+    "errors": [
+      "wrong panel or revision"
+    ]
+  },
+  {
+    "test": "wrong archive provenance",
+    "valid_receipt": false,
+    "gate": false,
+    "pass": true,
+    "errors": [
+      "wrong panel or revision"
+    ]
+  },
+  {
+    "test": "wrong entry hash",
+    "valid_receipt": false,
+    "gate": false,
+    "pass": true,
+    "errors": [
+      "entry hash mismatch"
+    ]
+  },
+  {
+    "test": "browser errors",
+    "valid_receipt": false,
+    "gate": false,
+    "pass": true,
+    "errors": [
+      "browser errors absent or present"
+    ]
+  },
+  {
+    "test": "absent errors",
+    "valid_receipt": false,
+    "gate": false,
+    "pass": true,
+    "errors": [
+      "browser errors absent or present"
+    ]
+  },
+  {
+    "test": "wrong render source",
+    "valid_receipt": false,
+    "gate": false,
+    "pass": true,
+    "errors": [
+      "wrong rendered asset"
+    ]
+  },
+  {
+    "test": "duplicate identity",
+    "valid_receipt": false,
+    "gate": false,
+    "pass": true,
+    "errors": [
+      "duplicate identity within roster"
+    ]
+  },
+  {
+    "test": "asset dimensions fake",
+    "valid_receipt": false,
+    "gate": false,
+    "pass": true,
+    "errors": [
+      "decoded dimensions mismatch"
+    ]
+  },
+  {
+    "test": "undecoded",
+    "valid_receipt": true,
+    "gate": false,
+    "pass": true,
+    "errors": []
+  },
+  {
+    "test": "missing painted flag",
+    "valid_receipt": false,
+    "gate": false,
+    "pass": true,
+    "errors": [
+      "missing paint/decode status"
+    ]
+  },
+  {
+    "test": "case boolean masquerading int",
+    "valid_receipt": false,
+    "gate": false,
+    "pass": true,
+    "errors": [
+      "invalid case schema"
+    ]
+  }
+]

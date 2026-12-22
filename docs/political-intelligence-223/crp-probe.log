@@ -1,0 +1,32 @@
+{
+ "sharedIdOne": {
+  "q": 0,
+  "chair": "R",
+  "maj": "R",
+  "costA": 0.658,
+  "costB": 0,
+  "cache": {
+   "-1SH": 0.6868686868686869
+  }
+ },
+ "sharedIdTwo": {
+  "costA": 0.68,
+  "costB": 0,
+  "cache": {
+   "1SH": 0.7171717171717171
+  }
+ },
+ "crossGame": {
+  "q0": 0,
+  "a": 0.673,
+  "keys": [
+   "1SH",
+   "7SH"
+  ],
+  "q1": 0,
+  "cached": 0.63,
+  "fresh": 0.637,
+  "same": false
+ }
+}
+EXIT=0

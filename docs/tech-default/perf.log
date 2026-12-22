@@ -1,0 +1,60 @@
+vectors {
+  n: 92392,
+  stats: {
+    hit: 34000,
+    miss: 34000,
+    entries: 8192,
+    clears: 0,
+    fast: 0,
+    evictions: 25808
+  },
+  cap: 8192
+}
+OH {
+  off: { n: 24, median: 46.5, p95: 77, mean: 49.541666666666664 },
+  partition: { n: 24, median: 51, p95: 97, mean: 53.458333333333336 },
+  scalar: { n: 24, median: 49, p95: 74, mean: 49.041666666666664 },
+  hybrid: { n: 24, median: 47, p95: 67, mean: 47.625 }
+} {
+  off: 11751780,
+  partition: 12134472,
+  scalar: 11961276,
+  hybrid: 12134648
+}
+TX {
+  off: { n: 24, median: 39, p95: 78, mean: 43.041666666666664 },
+  partition: { n: 24, median: 39, p95: 72, mean: 45 },
+  scalar: { n: 24, median: 36, p95: 77, mean: 40.75 },
+  hybrid: { n: 24, median: 37, p95: 73, mean: 42.791666666666664 }
+} {
+  off: 16485404,
+  partition: 16780872,
+  scalar: 16289596,
+  hybrid: 16550872
+}
+NY {
+  off: { n: 24, median: 45, p95: 91, mean: 48.083333333333336 },
+  partition: { n: 24, median: 43.5, p95: 86, mean: 47.75 },
+  scalar: { n: 24, median: 40, p95: 83, mean: 43.5 },
+  hybrid: { n: 24, median: 40.5, p95: 91, mean: 45.083333333333336 }
+} {
+  off: 20328232,
+  partition: 20704208,
+  scalar: 20250036,
+  hybrid: 20576696
+}
+CA {
+  off: { n: 24, median: 44, p95: 71, mean: 46.5 },
+  partition: { n: 24, median: 43, p95: 74, mean: 47.583333333333336 },
+  scalar: { n: 24, median: 40, p95: 70, mean: 43.458333333333336 },
+  hybrid: { n: 24, median: 42.5, p95: 67, mean: 43.708333333333336 }
+} {
+  off: 13880244,
+  partition: 14273100,
+  scalar: 13722628,
+  hybrid: 14237100
+}
+{
+  rule: 'Each representative career must improve median >=3% and p95 must not regress >5%; no material heap inflation >10%; same state every quarter.',
+  modes: { partition: false, scalar: false, hybrid: false }
+}

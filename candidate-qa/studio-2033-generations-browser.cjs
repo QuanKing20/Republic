@@ -1,0 +1,67 @@
+"use strict";
+const { chromium } = require("playwright");
+const assert = require("node:assert/strict");
+const path = require("node:path");
+const root = path.resolve(process.argv[2] || "desktop-preview");
+const server = require(path.join(root,"tools/runtime-profile/launch.cjs")).start(root,{desktop:true,testPort:47994});
+(async()=>{
+ await server.listen();
+ const browser = await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_EXECUTABLE||undefined,args:["--no-sandbox"]});
+ try {
+  const p = await browser.newPage({viewport:{width:1440,height:1000}});
+  p.setDefaultTimeout(16000);
+  const errors=[];
+  p.on("pageerror",e=>errors.push(String(e)));
+  p.on("response",r=>{if(r.status()>=400)errors.push(r.status()+" "+r.url())});
+  await p.goto(server.url);
+  await p.waitForFunction(()=>typeof newGame==="function"&&(!SB.enabled||(SB.ready&&!SB.pending&&!SB.busy)));
+  assert.deepEqual(await p.evaluate(()=>{startFresh();return [PFL.length,new Set(PFL.map(e=>e.i)).size]}),[218,218]);
+  await p.evaluate(()=>{startFresh();ngPid("unique05");NG.nm="Taylor Gray";wzSet(1)});
+  const slider=p.locator("#ng-age");
+  await slider.focus();
+  await slider.press("Home");
+  assert.equal(await slider.inputValue(),"18");
+  assert.equal(await p.evaluate(()=>NG.start),"citizen");
+  const strip=p.locator("#ng-timeline img");
+  assert.equal(await strip.count(),7);
+  const frames=await strip.evaluateAll(imgs=>Promise.all(imgs.map(async img=>{await img.decode();return img.src})));
+  assert.equal(new Set(frames).size,7);
+  assert.match(frames[0],/unique05f\.webp$/);
+  assert.equal(await p.locator("#ng-timeline .age-current").innerText(),"18–24");
+  await slider.press("End");
+  assert.equal(await p.locator("#ng-timeline .age-current").innerText(),"65–74");
+  await slider.press("Home");
+  await p.locator("#ng-timeline img").evaluateAll(list=>Promise.all(list.map(img=>img.decode())));
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  if(process.env.REPUBLIC_AGE_SHOTS)await p.screenshot({path:process.env.REPUBLIC_AGE_SHOTS+"/start.jpg"});
+  await p.evaluate(()=>wzSet(4));
+  const office=p.locator('[data-g="start"][data-v="office"]');
+  assert(await office.isDisabled());
+  await p.locator('[data-g="start"][data-v="organizer"]').click();
+  const input=await p.evaluate(()=>{NG.sd="95";NG.st="AL";const c=cfgOf();return [c.start,c.age,c.app.pid]});
+  assert.deepEqual(input,["organizer",18,"unique05"]);
+  await p.evaluate(()=>{newGame(cfgOf());G.intro=0;MN.on=0;tab="Office";render()});
+  await p.waitForSelector('main.view[data-screen="Office"]');
+  const check=await p.evaluate(()=>[G.off,plAge(),G.me.cit,!!eligP("seat"),pfFile(G.me),G.me.birthYear]);
+  assert.deepEqual(check,[-1,18,2,true,"unique05f",2009]);
+  if(process.env.REPUBLIC_AGE_SHOTS)await p.screenshot({path:process.env.REPUBLIC_AGE_SHOTS+"/organizer.jpg"});
+  await p.locator('nav button.nv').nth(2).click();
+  await p.locator(".r80-row").first().click();
+  await p.waitForSelector(".r80-doss .drawer .x");
+  const text=await p.locator(".r80-doss").innerText();
+  assert.match(text,/born \d{4}/i);
+  const selected=await p.evaluate(()=>{startFresh();ngPid("c102_36");NG.nm="Career Test";NG.st="OH";NG.sd="77";const cfg=cfgOf();newGame(cfg);const initial=pfFile(G.me);return [cfg.app.pid,initial,loadText(saveText()),pfFile(G.me),PFL.length]});
+  assert.equal(selected[0],"c102_36");
+  assert.match(selected[1],/^c102_36[a-g]$/);
+  assert.deepEqual(selected.slice(2),[true,selected[1],218]);
+  for(const id of ["studio2023","studio2024","studio2025","studio2026","studio2027","studio2028","studio2029","studio2030","studio2031","studio2032"]){
+  const newFrames=await p.evaluate(id=>{startFresh();ngPid(id);NG.nm="Studio Age QA";wzSet(1);return [...document.querySelectorAll("#ng-timeline img")].map(i=>i.getAttribute("src"))},id);
+  assert.equal(newFrames.length,7);assert.ok(newFrames.every((f,i)=>f.endsWith(id+"abcdefg"[i]+".webp")));
+  await p.locator("#ng-timeline img").evaluateAll(images=>Promise.all(images.map(i=>i.decode())));
+  const life=await p.evaluate(()=>{NG.sd="71";NG.st="OH";NG.age=18;NG.start="citizen";newGame(cfgOf());const first=pfFile(G.me);const loaded=loadText(saveText());return [first,loaded,pfFile(G.me)]});
+  assert.deepEqual(life,[id+"a",true,id+"a"]);
+  }
+  assert.deepEqual(errors,[]);
+  console.log("PASS age slider, organizer, underage office lock, portrait ID and dated People dossier");
+ } finally { await browser.close();await new Promise(done=>server.server.close(done)) }
+})().catch(e=>{console.error(e);server.server.close();process.exitCode=1});

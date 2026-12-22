@@ -1,0 +1,114 @@
+/* Executive reset (preview). Scoped to .xg; loaded only as a stylesheet, drawn only when ST.exg is a or b.
+   Flat sections divided by one rule; boxes only for things that can be acted on; 12 px text floor; no pure white. */
+.xg{max-width:1240px;margin:0 auto;color:#e4e8ee;font-size:14.5px;line-height:1.45}
+.xg *{box-sizing:border-box}
+.xg small,.xg .m{font-size:12.5px;color:#b9c4d2}
+.xg .xhero{margin-bottom:12px}
+.xg .sr,.xg caption.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.xg-sec{padding:14px 0 6px;border-top:1px solid var(--ln)}
+.xg-sec:first-of-type{border-top:0}
+.xg-sh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
+.xg-sh h3{margin:0;font:600 20px var(--serif);color:#eef0f2;letter-spacing:0;text-transform:none}
+.xg-sh h3 b,.xg-tabs b{font:600 12.5px var(--sans);background:#3a3322;color:#f0d68e;border-radius:10px;padding:1px 8px;margin-left:6px}
+.xg-none{margin:4px 0 10px;color:#c7d0dc;max-width:70ch}
+/* decision queue */
+.xg-list{list-style:none;margin:0;padding:0}
+.xg-q{padding:12px 0 12px 14px;border-left:3px solid #4a5666;border-bottom:1px solid #2a3647;margin:0}
+.xg-q.hot{border-left-color:#e3c27a}
+.xg-q-h{display:flex;gap:10px;align-items:flex-start}
+.xg-q-h>div{flex:1;min-width:0}
+.xg-q-h b{display:block;font-size:16px;color:#f1f3f6}
+.xg-tag{display:block;font-size:12px;color:#b9c4d2;letter-spacing:0;text-transform:none}
+.xg-due{font-size:12.5px;color:#c7d0dc;white-space:nowrap}
+.xg-due.hot{color:#f0d68e;font-weight:600}
+.xg-q p{margin:6px 0;max-width:80ch}
+.xg-why{color:#d3dbe6}
+.xg-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.xg-more{margin-top:6px}.xg-more summary{cursor:pointer;color:#e6c878;font-size:13px;min-height:24px}
+.xg .path{margin:8px 0;padding:8px 10px;border-left:2px solid #4a5666;background:none}
+.xg-pf{padding:0;border:0;background:none;border-radius:50%;flex:none;display:inline-block}
+.xg-empty{display:inline-grid;place-items:center;border-radius:50%;background:#1c2634;color:#b9c4d2}
+.xg-nm{font:inherit;color:#eef2f7;background:none;border:0;padding:0;text-decoration:underline dotted;cursor:pointer;min-height:0}
+.xg-nom{margin:8px 0}.xg .cand{grid-template-columns:44px 1fr auto}
+.xg-ok{color:#8fd0a2}.xg-no{color:#ff9a92}
+/* cabinet table */
+.xg-tbl{width:100%;border-collapse:collapse}
+.xg-tbl th,.xg-tbl td{text-align:left;vertical-align:middle;padding:8px 10px 8px 0;border-bottom:1px solid #2a3647;font-weight:400}
+.xg-tbl thead th{font-size:12px;color:#b9c4d2;font-weight:600;padding-bottom:4px}
+.xg-tbl tbody th b{display:block;font-size:14.5px;color:#eef2f7}
+.xg-tbl small{display:block}
+.xg-tbl tr.attn{background:linear-gradient(90deg,#e3c27a14,transparent 60%)}
+.xg-who{display:flex;gap:10px;align-items:center}
+.xg-perf{display:inline-flex;align-items:center;gap:8px}.xg-perf b{min-width:22px;font-size:13px}
+.xg-bar{display:inline-block;width:84px;height:6px;background:#0d1219;border-radius:3px;overflow:hidden;border:1px solid #2a3647}
+.xg-bar i{display:block;height:100%;background:#6fae80}.xg-bar i.md{background:#d9a54c}.xg-bar i.lo{background:#e07068}
+.xg-fl{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;border:1px solid #4a5666;color:#d3dbe6;margin:0 4px 4px 0}
+.xg-fl.bad{border-color:#b86b64;color:#ffb3ab}.xg-calm{font-size:12.5px;color:#8fd0a2}
+/* accordions: one line each, closed */
+.xg-acc{border-top:1px solid #2a3647}.xg-acc:last-child{border-bottom:1px solid #2a3647}
+.xg-acc>summary,.xg-acc-s{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 4px;cursor:pointer;min-height:44px;list-style:none}
+.xg-acc>summary::-webkit-details-marker{display:none}
+.xg-acc>summary span,.xg-acc-s span{font:600 16px var(--serif);color:#eef0f2}
+.xg-acc>summary:before{content:"▸";color:#e6c878;margin-right:8px}.xg-acc[open]>summary:before{content:"▾"}
+.xg-acc>summary small,.xg-acc-s small{margin-left:auto}
+.xg-acc-off .xg-acc-s{cursor:default;opacity:.8}
+.xg-acc-b{padding:0 4px 14px}
+/* the shipped builders reused inside the new layout lose their card chrome */
+.xg .c{background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 8px!important}
+.xg .c>h3{display:none}
+.xg-acc .c>h3,.xg-flat .c>h3{display:none}
+.xg .ordc{background:none;border:0;border-bottom:1px solid #2a3647;border-radius:0;padding:10px 0;margin:0}
+.xg .n{border-bottom:1px solid #2a3647;padding:8px 0}
+.xg-flat{max-width:900px}
+/* switch */
+.xg-switch{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:22px 0 8px;padding-top:12px;border-top:1px solid #2a3647}
+.xg-switch span{font-size:12.5px;color:#b9c4d2;margin-right:4px}.xg-switch .s.on{border-color:#e6c878;color:#f0d68e}
+/* B: tabs and master/detail */
+.xg-tabs{display:flex;gap:2px;border-bottom:1px solid #3a475a;margin-bottom:14px;flex-wrap:wrap}
+.xg-tabs button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 16px;font:600 15px var(--sans);color:#c7d0dc;min-height:44px;box-shadow:none}
+.xg-tabs button.on{color:#f6f1e2;border-bottom-color:#e6c878}.xg-tabs button.hot b{background:#e6c878;color:#1b1608}
+.xg-ms{display:grid;grid-template-columns:320px minmax(0,1fr);gap:24px;align-items:start}
+.xg-aglist{list-style:none;margin:0;padding:0;border-top:1px solid #2a3647}
+.xg-ag{display:grid;grid-template-columns:36px 1fr auto auto;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #2a3647;border-radius:0;padding:8px 8px;min-height:56px;box-shadow:none;color:#e4e8ee}
+.xg-ag.on{background:#e3c27a1c;box-shadow:inset 3px 0 #e6c878}
+.xg-ag-t b{display:block;font-size:14.5px}.xg-ag-t small{display:block}
+.xg-ag .xg-bar{width:48px}.xg-ag .xg-perf b{display:none}
+.xg-n{min-width:22px;height:22px;border-radius:11px;background:#e6c878;color:#1b1608;font:700 12.5px var(--sans);display:inline-grid;place-items:center}.xg-n.warn{background:#b86b64;color:#fff3f1}
+.xg-dh{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding-bottom:12px;border-bottom:1px solid #2a3647}
+.xg-dh h3{margin:0;font:600 22px var(--serif);color:#eef0f2;text-transform:none;letter-spacing:0}.xg-dh p{margin:2px 0}
+.xg-dact{display:flex;gap:8px;flex-wrap:wrap}
+.xg-dsec{padding:12px 0;border-bottom:1px solid #2a3647}
+.xg-dsec h4{margin:0 0 6px;font:600 15px var(--sans);color:#f0d68e;text-transform:none;letter-spacing:0}
+.xg-stats{display:flex;gap:22px;flex-wrap:wrap}
+.xg-stat small{display:block}.xg-stat b{font-size:19px;display:block}.xg-stat span{font-size:12.5px;color:#b9c4d2}
+.xg-fx{margin:10px 0 0;max-width:72ch}
+.xg-mem{margin:6px 0;padding-left:18px}.xg-mem li{margin:3px 0}
+.xg-panel:focus{outline:none}
+@media(max-width:1100px){.xg-ms{grid-template-columns:1fr}.xg-tbl th:nth-child(3),.xg-tbl td:nth-child(3){display:none}}
+@media(max-width:900px),(max-height:640px){.xg-tabs{position:static}}
+@media(prefers-reduced-motion:reduce){.xg *{transition:none!important;animation:none!important}}
+.xg button:focus-visible,.xg summary:focus-visible{outline:2px solid #e6c878;outline-offset:2px}
+
+.xg .xg-tbl th,.xg .xg-tbl td{background:none;text-transform:none;letter-spacing:0;border-left:0;border-right:0;border-top:0}
+.xg .xg-tbl thead th{font-size:12.5px;text-transform:none;letter-spacing:0;color:#c7d0dc}
+.xg .xg-tbl tbody th small{text-transform:none;letter-spacing:0;font-size:12.5px;color:#b9c4d2}
+.xg .xg-tbl tbody th b{text-transform:none;letter-spacing:0;font-family:var(--sans);font-size:14.5px}
+.xg button.xg-ag{background:none;background-image:none;border:0;border-bottom:1px solid #2a3647;color:#e4e8ee;box-shadow:none;font-weight:400}
+.xg button.xg-ag:hover{background:#ffffff0d}
+.xg button.xg-ag.on{background:#e3c27a1c;box-shadow:inset 3px 0 #e6c878}
+.xg .xg-ag-t b{color:#eef2f7}.xg .xg-ag-t small{color:#b9c4d2}
+.xg .xg-tabs button{background:none;background-image:none}
+.xg .path .pk,.xg .pb,.xg .pill,.xg .tag{font-size:12px}
+.xg-n.warn{background:#9c4a43;color:#fff6f4}
+
+/* A: work column and levers rail side by side on wide windows; stacked below 1500 px */
+.xg-wrap{display:block}
+.xg-foot{margin:8px 0 0;font-size:12.5px;color:#b9c4d2}
+.xg-err{margin:8px 0;padding:8px 12px;border-left:3px solid #e07068;background:#e0706814;color:#ffd1cc}
+.xg-act small.m{align-self:center}
+@media(min-width:1500px){
+ .xg{max-width:1560px}
+ .xg-a .xg-wrap{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(380px,1fr);gap:32px;align-items:start}
+ .xg-a .xg-side{position:sticky;top:12px}
+ .xg-a .xg-main>.xg-sec:first-child{border-top:0}
+}

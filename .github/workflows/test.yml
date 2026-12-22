@@ -19,10 +19,10 @@ jobs:
       matrix:
         shard: [1, 2, 3, 4]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with: { node-version: 22 }
       - name: Run regression test shard (files balanced by recorded duration, tools/ci/shard.js)
         shell: bash
@@ -32,7 +32,27 @@ jobs:
           node tools/ci/shard.js plan --of=4 | sed -n 1,8p
           mapfile -t FILES < <(node tools/ci/shard.js files --shard=${{ matrix.shard }} --of=4)
           echo "shard ${{ matrix.shard }}/4 runs ${#FILES[@]} files"
+          gate=0
+          if printf '%s\n' "${FILES[@]}" | grep -qE '^tests/chamber-(ch71-combined|ch73)\.test\.js$'; then
+            gate=1
+          fi
+          if printf '%s\n' "${FILES[@]}" | grep -q '^tests/chamber-ch76\.test\.js$'; then
+            gate=1
+          fi
+          if [ "$gate" = 1 ]; then
+            echo 'Package gate: this shard runs a package test; preparing exact pins and genuine ZIP artifacts'
+            # Historical CH73 gate contract: node tools/qa/ch73/ci-package-gate.js --prepare (superseded by the CH76 gate below, which builds the CH65->CH76 chain and validates CH71, CH73 and CH76 receipts with the corrected runtime).
+            node tools/qa/ch76/ci-package-gate.js --prepare
+          else
+            echo 'Package gate: no package test in this shard; skipping package build'
+          fi
           node --test "${FILES[@]}" | tee regression-timing.log
+      - name: Verify development toolkit evidence (record and commit API, no repository download)
+        if: matrix.shard == 1
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node tools/dev/eval/verify-tasks.js --all
       - name: Record measured shard results
         if: always()
         shell: bash

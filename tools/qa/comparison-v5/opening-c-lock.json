@@ -1,0 +1,37 @@
+{
+  "schema": "republic.opening-c-lock/1",
+  "pr": 266,
+  "commit": "9c2b61e0a7c558863b8dfaa62545a84e3a303156",
+  "status": "approved_artistic_reference",
+  "files": {
+    "opening.css": {
+      "source": "tools/qa/opening/opening.css",
+      "gitBlob": "7c504397719bb983d58bb405831a9680eca0f89d",
+      "sha256": "139398dabc0fd4a1e837f6bc7ce9b963f8dfbe60b3dfcc24a362353598af0f38"
+    },
+    "opening.js": {
+      "source": "tools/qa/opening/opening.js",
+      "gitBlob": "afe8667b55a0e575a93dbaa2cf9b765c8457366c",
+      "sha256": "c4eb1a9d302a2e99a1537a9a8564ab2ca04a6793ec29fc44d157930cac0acb30"
+    },
+    "legislative-chamber.webp": {
+      "source": "assets/scenes/legislative-chamber.webp",
+      "gitBlob": "2e3d23496cb73a91fa13420d8c11dfa72e5038e9",
+      "sha256": "545d5b6527a67f9e730b90638e2f6b204892b28a515dcacc54592ddf93313fe0"
+    }
+  },
+  "tokens": {
+    "paper": "#10151c",
+    "panel": "#1b2128",
+    "ink": "#fff4d9",
+    "soft": "#d3cabb",
+    "line": "#59554e",
+    "accent": "#f4cd85",
+    "inverse": "#261a10"
+  },
+  "rules": [
+    "Byte-exact #266 opening.css, opening.js and legislative-chamber.webp are copied into the preview.",
+    "Shared Chamber foundation tokens are derived from .op-C and never override .op-C rules or its background plate.",
+    "Opening C remains selectable with look=dusk or opening=C and keeps the exact legislative-chamber.webp plate."
+  ]
+}

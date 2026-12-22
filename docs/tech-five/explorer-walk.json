@@ -1,0 +1,1750 @@
+{
+  "schema": 1,
+  "build": {
+    "schema": 1,
+    "archiveSha256": "ca05065c58cec1db0526449dab59cc6a15c1e45f7320e89418479c1080661af3",
+    "inputEntries": 892,
+    "changed": {
+      "Game/src/ui.js": {
+        "before": "81e28f9382dbdc899c01c1cb596473117078a059e1d82999cb28e90171eeb48f",
+        "after": "acb0aa53413d73aa81c5ababdb3a46a38503a7bc636ba8d62c524388a5144a0a"
+      },
+      "Game/src/util.js": {
+        "before": "c200f5bdc9ba74fccfe165401807f8d883ae9562abc8f379ab5b15692d59f576",
+        "after": "496fa27612c6cdb755f707d464f82e8db15415b02efef76db4abb76b1d354473"
+      }
+    },
+    "unchanged": 890,
+    "flags": [
+      "tfui=1",
+      "tfpower=1"
+    ],
+    "scope": "isolated opt-in exact CH106 overlay, no save or asset edits"
+  },
+  "mode": "both",
+  "cases": [
+    {
+      "config": {
+        "st": "OH",
+        "seed": 73,
+        "start": "office",
+        "pt": "D"
+      },
+      "actions": [
+        {
+          "action": {
+            "handler": "tab='Courts';PRO=null;render()",
+            "index": 0,
+            "label": "Courts",
+            "modal": false,
+            "family": "nav"
+          },
+          "before": {
+            "q": 0,
+            "off": 0,
+            "cap": 4,
+            "tab": "Office",
+            "hash": "739f5368d072408bbc6f79d69ed09c2aa402744633792a62396c9e41992fb142",
+            "replayHash": "739f5368d072408bbc6f79d69ed09c2aa402744633792a62396c9e41992fb142"
+          },
+          "after": {
+            "q": 0,
+            "off": 0,
+            "cap": 4,
+            "tab": "Courts",
+            "hash": "739f5368d072408bbc6f79d69ed09c2aa402744633792a62396c9e41992fb142",
+            "replayHash": "739f5368d072408bbc6f79d69ed09c2aa402744633792a62396c9e41992fb142"
+          }
+        },
+        {
+          "action": {
+            "handler": "tab='Draft';PRO=null;render()",
+            "index": 0,
+            "label": "Drafting",
+            "modal": false,
+            "family": "nav"
+          },
+          "before": {
+            "q": 0,
+            "off": 0,
+            "cap": 4,
+            "tab": "Courts",
+            "hash": "739f5368d072408bbc6f79d69ed09c2aa402744633792a62396c9e41992fb142",
+            "replayHash": "739f5368d072408bbc6f79d69ed09c2aa402744633792a62396c9e41992fb142"
+          },
+          "after": {
+            "q": 0,
+            "off": 0,
+            "cap": 4,
+            "tab": "Draft",
+            "hash": "739f5368d072408bbc6f79d69ed09c2aa402744633792a62396c9e41992fb142",
+            "replayHash": "739f5368d072408bbc6f79d69ed09c2aa402744633792a62396c9e41992fb142"
+          }
+        },
+        {
+          "action": {
+            "handler": "tab='Economy';PRO=null;render()",
+            "index": 0,
+            "label": "Economy",
+            "modal": false,
+            "family": "nav"
+          },
+          "before": {
+            "q": 0,
+            "off": 0,
+            "cap": 4,
+            "tab": "Draft",
+            "hash": "739f5368d072408bbc6f79d69ed09c2aa402744633792a62396c9e41992fb142",
+            "replayHash": "739f5368d072408bbc6f79d69ed09c2aa402744633792a62396c9e41992fb142"
+          },
+          "after": {
+            "q": 0,
+            "off": 0,
+            "cap": 4,
+            "tab": "Economy",
+            "hash": "739f5368d072408bbc6f79d69ed09c2aa402744633792a62396c9e41992fb142",
+            "replayHash": "739f5368d072408bbc6f79d69ed09c2aa402744633792a62396c9e41992fb142"
+          }
+        },
+        {
+          "action": {
+            "handler": "tab='Elections';PRO=null;render()",
+            "index": 0,
+            "label": "Elections",
+            "modal": false,
+            "family": "nav"
+          },
+          "before": {
+            "q": 0,
+            "off": 0,
+            "cap": 4,
+            "tab": "Economy",
+            "hash": "739f5368d072408bbc6f79d69ed09c2aa402744633792a62396c9e41992fb142",
+            "replayHash": "739f5368d072408bbc6f79d69ed09c2aa402744633792a62396c9e41992fb142"
+          },
+          "after": {
+            "q": 0,
+            "off": 0,
+            "cap": 4,
+            "tab": "Elections",
+            "hash": "739f5368d072408bbc6f79d69ed09c2aa402744633792a62396c9e41992fb142",
+            "replayHash": "739f5368d072408bbc6f79d69ed09c2aa402744633792a62396c9e41992fb142"
+          }
+        },
+        {
+          "action": {
+            "handler": "nq(1)",
+            "index": 0,
+            "label": "Advance a quarter",
+            "modal": false,
+            "family": "advance"
+          },
+          "before": {
+            "q": 0,
+            "off": 0,
+            "cap": 4,
+            "tab": "Elections",
+            "hash": "739f5368d072408bbc6f79d69ed09c2aa402744633792a62396c9e41992fb142",
+            "replayHash": "739f5368d072408bbc6f79d69ed09c2aa402744633792a62396c9e41992fb142"
+          },
+          "after": {
+            "q": 1,
+            "off": 0,
+            "cap": 4,
+            "tab": "Elections",
+            "hash": "d8c30d13d57358b37ec55c875a77d05224a7022ce88c16532acd1b957602dcd3",
+            "replayHash": "d8c30d13d57358b37ec55c875a77d05224a7022ce88c16532acd1b957602dcd3"
+          }
+        },
+        {
+          "action": {
+            "handler": "fund()",
+            "index": 0,
+            "label": "Raise money",
+            "modal": false,
+            "family": "choice"
+          },
+          "before": {
+            "q": 1,
+            "off": 0,
+            "cap": 4,
+            "tab": "Elections",
+            "hash": "d8c30d13d57358b37ec55c875a77d05224a7022ce88c16532acd1b957602dcd3",
+            "replayHash": "d8c30d13d57358b37ec55c875a77d05224a7022ce88c16532acd1b957602dcd3"
+          },
+          "after": {
+            "q": 1,
+            "off": 0,
+            "cap": 3,
+            "tab": "Elections",
+            "hash": "ddd95b4e61c4eb6fbe0d30890db741f2d4c3573612e97bfb7a0bb209e1aff79d",
+            "replayHash": "ddd95b4e61c4eb6fbe0d30890db741f2d4c3573612e97bfb7a0bb209e1aff79d"
+          }
+        },
+        {
+          "action": {
+            "handler": "tab='Energy';PRO=null;render()",
+            "index": 0,
+            "label": "Energy",
+            "modal": false,
+            "family": "nav"
+          },
+          "before": {
+            "q": 1,
+            "off": 0,
+            "cap": 3,
+            "tab": "Elections",
+            "hash": "ddd95b4e61c4eb6fbe0d30890db741f2d4c3573612e97bfb7a0bb209e1aff79d",
+            "replayHash": "ddd95b4e61c4eb6fbe0d30890db741f2d4c3573612e97bfb7a0bb209e1aff79d"
+          },
+          "after": {
+            "q": 1,
+            "off": 0,
+            "cap": 3,
+            "tab": "Energy",
+            "hash": "ddd95b4e61c4eb6fbe0d30890db741f2d4c3573612e97bfb7a0bb209e1aff79d",
+            "replayHash": "ddd95b4e61c4eb6fbe0d30890db741f2d4c3573612e97bfb7a0bb209e1aff79d"
+          }
+        },
+        {
+          "action": {
+            "handler": "tab='Executive';PRO=null;render()",
+            "index": 0,
+            "label": "Executive",
+            "modal": false,
+            "family": "nav"
+          },
+          "before": {
+            "q": 1,
+            "off": 0,
+            "cap": 3,
+            "tab": "Energy",
+            "hash": "ddd95b4e61c4eb6fbe0d30890db741f2d4c3573612e97bfb7a0bb209e1aff79d",
+            "replayHash": "ddd95b4e61c4eb6fbe0d30890db741f2d4c3573612e97bfb7a0bb209e1aff79d"
+          },
+          "after": {
+            "q": 1,
+            "off": 0,
+            "cap": 3,
+            "tab": "Executive",
+            "hash": "ddd95b4e61c4eb6fbe0d30890db741f2d4c3573612e97bfb7a0bb209e1aff79d",
+            "replayHash": "ddd95b4e61c4eb6fbe0d30890db741f2d4c3573612e97bfb7a0bb209e1aff79d"
+          }
+        },
+        {
+          "action": {
+            "handler": "openPro(1577)",
+            "index": 0,
+            "label": "Open profile of Boris Lombardi",
+            "modal": false,
+            "family": "inspect"
+          },
+          "before": {
+            "q": 1,
+            "off": 0,
+            "cap": 3,
+            "tab": "Executive",
+            "hash": "ddd95b4e61c4eb6fbe0d30890db741f2d4c3573612e97bfb7a0bb209e1aff79d",
+            "replayHash": "ddd95b4e61c4eb6fbe0d30890db741f2d4c3573612e97bfb7a0bb209e1aff79d"
+          },
+          "after": {
+            "q": 1,
+            "off": 0,
+            "cap": 3,
+            "tab": "Executive",
+            "hash": "ddd95b4e61c4eb6fbe0d30890db741f2d4c3573612e97bfb7a0bb209e1aff79d",
+            "replayHash": "ddd95b4e61c4eb6fbe0d30890db741f2d4c3573612e97bfb7a0bb209e1aff79d"
+          }
+        },
+        {
+          "action": {
+            "handler": "closeDw()",
+            "index": 0,
+            "label": "×",
+            "modal": true,
+            "family": "modal"
+          },
+          "before": {
+            "q": 1,
+            "off": 0,
+            "cap": 3,
+            "tab": "Executive",
+            "hash": "ddd95b4e61c4eb6fbe0d30890db741f2d4c3573612e97bfb7a0bb209e1aff79d",
+            "replayHash": "ddd95b4e61c4eb6fbe0d30890db741f2d4c3573612e97bfb7a0bb209e1aff79d"
+          },
+          "after": {
+            "q": 1,
+            "off": 0,
+            "cap": 3,
+            "tab": "Executive",
+            "hash": "ddd95b4e61c4eb6fbe0d30890db741f2d4c3573612e97bfb7a0bb209e1aff79d",
+            "replayHash": "ddd95b4e61c4eb6fbe0d30890db741f2d4c3573612e97bfb7a0bb209e1aff79d"
+          }
+        },
+        {
+          "action": {
+            "handler": "nq(1)",
+            "index": 0,
+            "label": "Advance a quarter",
+            "modal": false,
+            "family": "advance"
+          },
+          "before": {
+            "q": 1,
+            "off": 0,
+            "cap": 3,
+            "tab": "Executive",
+            "hash": "ddd95b4e61c4eb6fbe0d30890db741f2d4c3573612e97bfb7a0bb209e1aff79d",
+            "replayHash": "ddd95b4e61c4eb6fbe0d30890db741f2d4c3573612e97bfb7a0bb209e1aff79d"
+          },
+          "after": {
+            "q": 2,
+            "off": 0,
+            "cap": 4,
+            "tab": "Executive",
+            "hash": "2891f98de513b4a145cf0c1d6d3df8a7ec6f6c3483e42f1bf29d42741e607d5d",
+            "replayHash": "2891f98de513b4a145cf0c1d6d3df8a7ec6f6c3483e42f1bf29d42741e607d5d"
+          }
+        },
+        {
+          "action": {
+            "handler": "tab='History';PRO=null;render()",
+            "index": 0,
+            "label": "History",
+            "modal": false,
+            "family": "nav"
+          },
+          "before": {
+            "q": 2,
+            "off": 0,
+            "cap": 4,
+            "tab": "Executive",
+            "hash": "2891f98de513b4a145cf0c1d6d3df8a7ec6f6c3483e42f1bf29d42741e607d5d",
+            "replayHash": "2891f98de513b4a145cf0c1d6d3df8a7ec6f6c3483e42f1bf29d42741e607d5d"
+          },
+          "after": {
+            "q": 2,
+            "off": 0,
+            "cap": 4,
+            "tab": "History",
+            "hash": "2891f98de513b4a145cf0c1d6d3df8a7ec6f6c3483e42f1bf29d42741e607d5d",
+            "replayHash": "2891f98de513b4a145cf0c1d6d3df8a7ec6f6c3483e42f1bf29d42741e607d5d"
+          }
+        },
+        {
+          "action": {
+            "handler": "tab='Justice';PRO=null;render()",
+            "index": 0,
+            "label": "Justice",
+            "modal": false,
+            "family": "nav"
+          },
+          "before": {
+            "q": 2,
+            "off": 0,
+            "cap": 4,
+            "tab": "History",
+            "hash": "2891f98de513b4a145cf0c1d6d3df8a7ec6f6c3483e42f1bf29d42741e607d5d",
+            "replayHash": "2891f98de513b4a145cf0c1d6d3df8a7ec6f6c3483e42f1bf29d42741e607d5d"
+          },
+          "after": {
+            "q": 2,
+            "off": 0,
+            "cap": 4,
+            "tab": "Justice",
+            "hash": "2891f98de513b4a145cf0c1d6d3df8a7ec6f6c3483e42f1bf29d42741e607d5d",
+            "replayHash": "2891f98de513b4a145cf0c1d6d3df8a7ec6f6c3483e42f1bf29d42741e607d5d"
+          }
+        },
+        {
+          "action": {
+            "handler": "tab='Laws';PRO=null;render()",
+            "index": 0,
+            "label": "Laws",
+            "modal": false,
+            "family": "nav"
+          },
+          "before": {
+            "q": 2,
+            "off": 0,
+            "cap": 4,
+            "tab": "Justice",
+            "hash": "2891f98de513b4a145cf0c1d6d3df8a7ec6f6c3483e42f1bf29d42741e607d5d",
+            "replayHash": "2891f98de513b4a145cf0c1d6d3df8a7ec6f6c3483e42f1bf29d42741e607d5d"
+          },
+          "after": {
+            "q": 2,
+            "off": 0,
+            "cap": 4,
+            "tab": "Laws",
+            "hash": "2891f98de513b4a145cf0c1d6d3df8a7ec6f6c3483e42f1bf29d42741e607d5d",
+            "replayHash": "2891f98de513b4a145cf0c1d6d3df8a7ec6f6c3483e42f1bf29d42741e607d5d"
+          }
+        },
+        {
+          "action": {
+            "handler": "tab='Legislature';PRO=null;render()",
+            "index": 0,
+            "label": "Chamber",
+            "modal": false,
+            "family": "nav"
+          },
+          "before": {
+            "q": 2,
+            "off": 0,
+            "cap": 4,
+            "tab": "Laws",
+            "hash": "2891f98de513b4a145cf0c1d6d3df8a7ec6f6c3483e42f1bf29d42741e607d5d",
+            "replayHash": "2891f98de513b4a145cf0c1d6d3df8a7ec6f6c3483e42f1bf29d42741e607d5d"
+          },
+          "after": {
+            "q": 2,
+            "off": 0,
+            "cap": 4,
+            "tab": "Legislature",
+            "hash": "2891f98de513b4a145cf0c1d6d3df8a7ec6f6c3483e42f1bf29d42741e607d5d",
+            "replayHash": "2891f98de513b4a145cf0c1d6d3df8a7ec6f6c3483e42f1bf29d42741e607d5d"
+          }
+        },
+        {
+          "action": {
+            "handler": "nq(1)",
+            "index": 0,
+            "label": "Advance a quarter",
+            "modal": false,
+            "family": "advance"
+          },
+          "before": {
+            "q": 2,
+            "off": 0,
+            "cap": 4,
+            "tab": "Legislature",
+            "hash": "2891f98de513b4a145cf0c1d6d3df8a7ec6f6c3483e42f1bf29d42741e607d5d",
+            "replayHash": "2891f98de513b4a145cf0c1d6d3df8a7ec6f6c3483e42f1bf29d42741e607d5d"
+          },
+          "after": {
+            "q": 3,
+            "off": 0,
+            "cap": 4,
+            "tab": "Legislature",
+            "hash": "6945f164c3f096d72a5eb3ac1ca7ca80c01e5e5ba0cf967fabdec0f298b6745b",
+            "replayHash": "6945f164c3f096d72a5eb3ac1ca7ca80c01e5e5ba0cf967fabdec0f298b6745b"
+          }
+        },
+        {
+          "action": {
+            "handler": "tab='News';PRO=null;render()",
+            "index": 0,
+            "label": "Press",
+            "modal": false,
+            "family": "nav"
+          },
+          "before": {
+            "q": 3,
+            "off": 0,
+            "cap": 4,
+            "tab": "Legislature",
+            "hash": "6945f164c3f096d72a5eb3ac1ca7ca80c01e5e5ba0cf967fabdec0f298b6745b",
+            "replayHash": "6945f164c3f096d72a5eb3ac1ca7ca80c01e5e5ba0cf967fabdec0f298b6745b"
+          },
+          "after": {
+            "q": 3,
+            "off": 0,
+            "cap": 4,
+            "tab": "News",
+            "hash": "6945f164c3f096d72a5eb3ac1ca7ca80c01e5e5ba0cf967fabdec0f298b6745b",
+            "replayHash": "6945f164c3f096d72a5eb3ac1ca7ca80c01e5e5ba0cf967fabdec0f298b6745b"
+          }
+        },
+        {
+          "action": {
+            "handler": "tab='Office';PRO=null;render()",
+            "index": 0,
+            "label": "Office",
+            "modal": false,
+            "family": "nav"
+          },
+          "before": {
+            "q": 3,
+            "off": 0,
+            "cap": 4,
+            "tab": "News",
+            "hash": "6945f164c3f096d72a5eb3ac1ca7ca80c01e5e5ba0cf967fabdec0f298b6745b",
+            "replayHash": "6945f164c3f096d72a5eb3ac1ca7ca80c01e5e5ba0cf967fabdec0f298b6745b"
+          },
+          "after": {
+            "q": 3,
+            "off": 0,
+            "cap": 4,
+            "tab": "Office",
+            "hash": "6945f164c3f096d72a5eb3ac1ca7ca80c01e5e5ba0cf967fabdec0f298b6745b",
+            "replayHash": "6945f164c3f096d72a5eb3ac1ca7ca80c01e5e5ba0cf967fabdec0f298b6745b"
+          }
+        },
+        {
+          "action": {
+            "handler": "inboxAct(9,'go')",
+            "index": 0,
+            "label": "Draft a bill",
+            "modal": false,
+            "family": "choice"
+          },
+          "before": {
+            "q": 3,
+            "off": 0,
+            "cap": 4,
+            "tab": "Office",
+            "hash": "6945f164c3f096d72a5eb3ac1ca7ca80c01e5e5ba0cf967fabdec0f298b6745b",
+            "replayHash": "6945f164c3f096d72a5eb3ac1ca7ca80c01e5e5ba0cf967fabdec0f298b6745b"
+          },
+          "after": {
+            "q": 3,
+            "off": 0,
+            "cap": 4,
+            "tab": "Draft",
+            "hash": "e2e2f63e01e0c60c8e7f7a1c58bd72915ca1aa58b78b15e40510e3abc010c823",
+            "replayHash": "e2e2f63e01e0c60c8e7f7a1c58bd72915ca1aa58b78b15e40510e3abc010c823"
+          }
+        },
+        {
+          "action": {
+            "handler": "tab='People';PRO=null;render()",
+            "index": 0,
+            "label": "People",
+            "modal": false,
+            "family": "nav"
+          },
+          "before": {
+            "q": 3,
+            "off": 0,
+            "cap": 4,
+            "tab": "Draft",
+            "hash": "e2e2f63e01e0c60c8e7f7a1c58bd72915ca1aa58b78b15e40510e3abc010c823",
+            "replayHash": "e2e2f63e01e0c60c8e7f7a1c58bd72915ca1aa58b78b15e40510e3abc010c823"
+          },
+          "after": {
+            "q": 3,
+            "off": 0,
+            "cap": 4,
+            "tab": "People",
+            "hash": "e2e2f63e01e0c60c8e7f7a1c58bd72915ca1aa58b78b15e40510e3abc010c823",
+            "replayHash": "e2e2f63e01e0c60c8e7f7a1c58bd72915ca1aa58b78b15e40510e3abc010c823"
+          }
+        },
+        {
+          "action": {
+            "handler": "nq(1)",
+            "index": 0,
+            "label": "Advance a quarter",
+            "modal": false,
+            "family": "advance"
+          },
+          "before": {
+            "q": 3,
+            "off": 0,
+            "cap": 4,
+            "tab": "People",
+            "hash": "e2e2f63e01e0c60c8e7f7a1c58bd72915ca1aa58b78b15e40510e3abc010c823",
+            "replayHash": "e2e2f63e01e0c60c8e7f7a1c58bd72915ca1aa58b78b15e40510e3abc010c823"
+          },
+          "after": {
+            "q": 4,
+            "off": 0,
+            "cap": 4,
+            "tab": "People",
+            "hash": "f6527c65520ce3815af00c1eb979f47b7e9a09a08e87dc2e728879c984324b7f",
+            "replayHash": "f6527c65520ce3815af00c1eb979f47b7e9a09a08e87dc2e728879c984324b7f"
+          }
+        }
+      ],
+      "uniqueHandlers": 18,
+      "quarterAdvances": 4,
+      "choices": 2,
+      "modalActions": 1,
+      "pass": true,
+      "initial": {
+        "q": 0,
+        "off": 0,
+        "cap": 4,
+        "tab": "Office",
+        "hash": "739f5368d072408bbc6f79d69ed09c2aa402744633792a62396c9e41992fb142",
+        "replayHash": "739f5368d072408bbc6f79d69ed09c2aa402744633792a62396c9e41992fb142"
+      },
+      "completed": true,
+      "final": {
+        "q": 4,
+        "off": 0,
+        "cap": 4,
+        "tab": "People",
+        "hash": "f6527c65520ce3815af00c1eb979f47b7e9a09a08e87dc2e728879c984324b7f",
+        "replayHash": "f6527c65520ce3815af00c1eb979f47b7e9a09a08e87dc2e728879c984324b7f"
+      }
+    },
+    {
+      "config": {
+        "st": "TX",
+        "seed": 81,
+        "start": "citizen",
+        "pt": "R"
+      },
+      "actions": [
+        {
+          "action": {
+            "handler": "tab='Courts';PRO=null;render()",
+            "index": 0,
+            "label": "Courts",
+            "modal": false,
+            "family": "nav"
+          },
+          "before": {
+            "q": 0,
+            "off": -1,
+            "cap": 4,
+            "tab": "Office",
+            "hash": "84a43b6c7cb07968ccb6274d26c02d44ce1eff55ccea351a49e030161eeefe0c",
+            "replayHash": "84a43b6c7cb07968ccb6274d26c02d44ce1eff55ccea351a49e030161eeefe0c"
+          },
+          "after": {
+            "q": 0,
+            "off": -1,
+            "cap": 4,
+            "tab": "Courts",
+            "hash": "84a43b6c7cb07968ccb6274d26c02d44ce1eff55ccea351a49e030161eeefe0c",
+            "replayHash": "84a43b6c7cb07968ccb6274d26c02d44ce1eff55ccea351a49e030161eeefe0c"
+          }
+        },
+        {
+          "action": {
+            "handler": "tab='Draft';PRO=null;render()",
+            "index": 0,
+            "label": "Drafting",
+            "modal": false,
+            "family": "nav"
+          },
+          "before": {
+            "q": 0,
+            "off": -1,
+            "cap": 4,
+            "tab": "Courts",
+            "hash": "84a43b6c7cb07968ccb6274d26c02d44ce1eff55ccea351a49e030161eeefe0c",
+            "replayHash": "84a43b6c7cb07968ccb6274d26c02d44ce1eff55ccea351a49e030161eeefe0c"
+          },
+          "after": {
+            "q": 0,
+            "off": -1,
+            "cap": 4,
+            "tab": "Draft",
+            "hash": "84a43b6c7cb07968ccb6274d26c02d44ce1eff55ccea351a49e030161eeefe0c",
+            "replayHash": "84a43b6c7cb07968ccb6274d26c02d44ce1eff55ccea351a49e030161eeefe0c"
+          }
+        },
+        {
+          "action": {
+            "handler": "tab='Economy';PRO=null;render()",
+            "index": 0,
+            "label": "Economy",
+            "modal": false,
+            "family": "nav"
+          },
+          "before": {
+            "q": 0,
+            "off": -1,
+            "cap": 4,
+            "tab": "Draft",
+            "hash": "84a43b6c7cb07968ccb6274d26c02d44ce1eff55ccea351a49e030161eeefe0c",
+            "replayHash": "84a43b6c7cb07968ccb6274d26c02d44ce1eff55ccea351a49e030161eeefe0c"
+          },
+          "after": {
+            "q": 0,
+            "off": -1,
+            "cap": 4,
+            "tab": "Economy",
+            "hash": "84a43b6c7cb07968ccb6274d26c02d44ce1eff55ccea351a49e030161eeefe0c",
+            "replayHash": "84a43b6c7cb07968ccb6274d26c02d44ce1eff55ccea351a49e030161eeefe0c"
+          }
+        },
+        {
+          "action": {
+            "handler": "tab='Elections';PRO=null;render()",
+            "index": 0,
+            "label": "Elections",
+            "modal": false,
+            "family": "nav"
+          },
+          "before": {
+            "q": 0,
+            "off": -1,
+            "cap": 4,
+            "tab": "Economy",
+            "hash": "84a43b6c7cb07968ccb6274d26c02d44ce1eff55ccea351a49e030161eeefe0c",
+            "replayHash": "84a43b6c7cb07968ccb6274d26c02d44ce1eff55ccea351a49e030161eeefe0c"
+          },
+          "after": {
+            "q": 0,
+            "off": -1,
+            "cap": 4,
+            "tab": "Elections",
+            "hash": "84a43b6c7cb07968ccb6274d26c02d44ce1eff55ccea351a49e030161eeefe0c",
+            "replayHash": "84a43b6c7cb07968ccb6274d26c02d44ce1eff55ccea351a49e030161eeefe0c"
+          }
+        },
+        {
+          "action": {
+            "handler": "nq(1)",
+            "index": 0,
+            "label": "Advance a quarter",
+            "modal": false,
+            "family": "advance"
+          },
+          "before": {
+            "q": 0,
+            "off": -1,
+            "cap": 4,
+            "tab": "Elections",
+            "hash": "84a43b6c7cb07968ccb6274d26c02d44ce1eff55ccea351a49e030161eeefe0c",
+            "replayHash": "84a43b6c7cb07968ccb6274d26c02d44ce1eff55ccea351a49e030161eeefe0c"
+          },
+          "after": {
+            "q": 1,
+            "off": -1,
+            "cap": 4,
+            "tab": "Elections",
+            "hash": "fd23080877f66c2c07a24c7aa6042bf120731d417372e93a34364936c2a231e3",
+            "replayHash": "fd23080877f66c2c07a24c7aa6042bf120731d417372e93a34364936c2a231e3"
+          }
+        },
+        {
+          "action": {
+            "handler": "fund()",
+            "index": 0,
+            "label": "Fundraise (a slot)",
+            "modal": false,
+            "family": "choice"
+          },
+          "before": {
+            "q": 1,
+            "off": -1,
+            "cap": 4,
+            "tab": "Elections",
+            "hash": "fd23080877f66c2c07a24c7aa6042bf120731d417372e93a34364936c2a231e3",
+            "replayHash": "fd23080877f66c2c07a24c7aa6042bf120731d417372e93a34364936c2a231e3"
+          },
+          "after": {
+            "q": 1,
+            "off": -1,
+            "cap": 3,
+            "tab": "Elections",
+            "hash": "3c5a9e8b92fd68efaa5b8934b9af828b896534209c995266524bfea1b937335c",
+            "replayHash": "3c5a9e8b92fd68efaa5b8934b9af828b896534209c995266524bfea1b937335c"
+          }
+        },
+        {
+          "action": {
+            "handler": "tab='Energy';PRO=null;render()",
+            "index": 0,
+            "label": "Energy",
+            "modal": false,
+            "family": "nav"
+          },
+          "before": {
+            "q": 1,
+            "off": -1,
+            "cap": 3,
+            "tab": "Elections",
+            "hash": "3c5a9e8b92fd68efaa5b8934b9af828b896534209c995266524bfea1b937335c",
+            "replayHash": "3c5a9e8b92fd68efaa5b8934b9af828b896534209c995266524bfea1b937335c"
+          },
+          "after": {
+            "q": 1,
+            "off": -1,
+            "cap": 3,
+            "tab": "Energy",
+            "hash": "3c5a9e8b92fd68efaa5b8934b9af828b896534209c995266524bfea1b937335c",
+            "replayHash": "3c5a9e8b92fd68efaa5b8934b9af828b896534209c995266524bfea1b937335c"
+          }
+        },
+        {
+          "action": {
+            "handler": "tab='Executive';PRO=null;render()",
+            "index": 0,
+            "label": "Executive",
+            "modal": false,
+            "family": "nav"
+          },
+          "before": {
+            "q": 1,
+            "off": -1,
+            "cap": 3,
+            "tab": "Energy",
+            "hash": "3c5a9e8b92fd68efaa5b8934b9af828b896534209c995266524bfea1b937335c",
+            "replayHash": "3c5a9e8b92fd68efaa5b8934b9af828b896534209c995266524bfea1b937335c"
+          },
+          "after": {
+            "q": 1,
+            "off": -1,
+            "cap": 3,
+            "tab": "Executive",
+            "hash": "3c5a9e8b92fd68efaa5b8934b9af828b896534209c995266524bfea1b937335c",
+            "replayHash": "3c5a9e8b92fd68efaa5b8934b9af828b896534209c995266524bfea1b937335c"
+          }
+        },
+        {
+          "action": {
+            "handler": "openPro(1575)",
+            "index": 0,
+            "label": "Open profile of Beth Quigley",
+            "modal": false,
+            "family": "inspect"
+          },
+          "before": {
+            "q": 1,
+            "off": -1,
+            "cap": 3,
+            "tab": "Executive",
+            "hash": "3c5a9e8b92fd68efaa5b8934b9af828b896534209c995266524bfea1b937335c",
+            "replayHash": "3c5a9e8b92fd68efaa5b8934b9af828b896534209c995266524bfea1b937335c"
+          },
+          "after": {
+            "q": 1,
+            "off": -1,
+            "cap": 3,
+            "tab": "Executive",
+            "hash": "3c5a9e8b92fd68efaa5b8934b9af828b896534209c995266524bfea1b937335c",
+            "replayHash": "3c5a9e8b92fd68efaa5b8934b9af828b896534209c995266524bfea1b937335c"
+          }
+        },
+        {
+          "action": {
+            "handler": "closeDw()",
+            "index": 0,
+            "label": "×",
+            "modal": true,
+            "family": "modal"
+          },
+          "before": {
+            "q": 1,
+            "off": -1,
+            "cap": 3,
+            "tab": "Executive",
+            "hash": "3c5a9e8b92fd68efaa5b8934b9af828b896534209c995266524bfea1b937335c",
+            "replayHash": "3c5a9e8b92fd68efaa5b8934b9af828b896534209c995266524bfea1b937335c"
+          },
+          "after": {
+            "q": 1,
+            "off": -1,
+            "cap": 3,
+            "tab": "Executive",
+            "hash": "3c5a9e8b92fd68efaa5b8934b9af828b896534209c995266524bfea1b937335c",
+            "replayHash": "3c5a9e8b92fd68efaa5b8934b9af828b896534209c995266524bfea1b937335c"
+          }
+        },
+        {
+          "action": {
+            "handler": "nq(1)",
+            "index": 0,
+            "label": "Advance a quarter",
+            "modal": false,
+            "family": "advance"
+          },
+          "before": {
+            "q": 1,
+            "off": -1,
+            "cap": 3,
+            "tab": "Executive",
+            "hash": "3c5a9e8b92fd68efaa5b8934b9af828b896534209c995266524bfea1b937335c",
+            "replayHash": "3c5a9e8b92fd68efaa5b8934b9af828b896534209c995266524bfea1b937335c"
+          },
+          "after": {
+            "q": 2,
+            "off": -1,
+            "cap": 4,
+            "tab": "Executive",
+            "hash": "3f30d9474d5158fbc87a25e2031908d2c1d986a4a749f5bdcb21c3ca565bdc33",
+            "replayHash": "3f30d9474d5158fbc87a25e2031908d2c1d986a4a749f5bdcb21c3ca565bdc33"
+          }
+        },
+        {
+          "action": {
+            "handler": "tab='History';PRO=null;render()",
+            "index": 0,
+            "label": "History",
+            "modal": false,
+            "family": "nav"
+          },
+          "before": {
+            "q": 2,
+            "off": -1,
+            "cap": 4,
+            "tab": "Executive",
+            "hash": "3f30d9474d5158fbc87a25e2031908d2c1d986a4a749f5bdcb21c3ca565bdc33",
+            "replayHash": "3f30d9474d5158fbc87a25e2031908d2c1d986a4a749f5bdcb21c3ca565bdc33"
+          },
+          "after": {
+            "q": 2,
+            "off": -1,
+            "cap": 4,
+            "tab": "History",
+            "hash": "3f30d9474d5158fbc87a25e2031908d2c1d986a4a749f5bdcb21c3ca565bdc33",
+            "replayHash": "3f30d9474d5158fbc87a25e2031908d2c1d986a4a749f5bdcb21c3ca565bdc33"
+          }
+        },
+        {
+          "action": {
+            "handler": "tab='Justice';PRO=null;render()",
+            "index": 0,
+            "label": "Justice",
+            "modal": false,
+            "family": "nav"
+          },
+          "before": {
+            "q": 2,
+            "off": -1,
+            "cap": 4,
+            "tab": "History",
+            "hash": "3f30d9474d5158fbc87a25e2031908d2c1d986a4a749f5bdcb21c3ca565bdc33",
+            "replayHash": "3f30d9474d5158fbc87a25e2031908d2c1d986a4a749f5bdcb21c3ca565bdc33"
+          },
+          "after": {
+            "q": 2,
+            "off": -1,
+            "cap": 4,
+            "tab": "Justice",
+            "hash": "3f30d9474d5158fbc87a25e2031908d2c1d986a4a749f5bdcb21c3ca565bdc33",
+            "replayHash": "3f30d9474d5158fbc87a25e2031908d2c1d986a4a749f5bdcb21c3ca565bdc33"
+          }
+        },
+        {
+          "action": {
+            "handler": "tab='Laws';PRO=null;render()",
+            "index": 0,
+            "label": "Laws",
+            "modal": false,
+            "family": "nav"
+          },
+          "before": {
+            "q": 2,
+            "off": -1,
+            "cap": 4,
+            "tab": "Justice",
+            "hash": "3f30d9474d5158fbc87a25e2031908d2c1d986a4a749f5bdcb21c3ca565bdc33",
+            "replayHash": "3f30d9474d5158fbc87a25e2031908d2c1d986a4a749f5bdcb21c3ca565bdc33"
+          },
+          "after": {
+            "q": 2,
+            "off": -1,
+            "cap": 4,
+            "tab": "Laws",
+            "hash": "3f30d9474d5158fbc87a25e2031908d2c1d986a4a749f5bdcb21c3ca565bdc33",
+            "replayHash": "3f30d9474d5158fbc87a25e2031908d2c1d986a4a749f5bdcb21c3ca565bdc33"
+          }
+        },
+        {
+          "action": {
+            "handler": "tab='Legislature';PRO=null;render()",
+            "index": 0,
+            "label": "Chamber",
+            "modal": false,
+            "family": "nav"
+          },
+          "before": {
+            "q": 2,
+            "off": -1,
+            "cap": 4,
+            "tab": "Laws",
+            "hash": "3f30d9474d5158fbc87a25e2031908d2c1d986a4a749f5bdcb21c3ca565bdc33",
+            "replayHash": "3f30d9474d5158fbc87a25e2031908d2c1d986a4a749f5bdcb21c3ca565bdc33"
+          },
+          "after": {
+            "q": 2,
+            "off": -1,
+            "cap": 4,
+            "tab": "Legislature",
+            "hash": "3f30d9474d5158fbc87a25e2031908d2c1d986a4a749f5bdcb21c3ca565bdc33",
+            "replayHash": "3f30d9474d5158fbc87a25e2031908d2c1d986a4a749f5bdcb21c3ca565bdc33"
+          }
+        },
+        {
+          "action": {
+            "handler": "nq(1)",
+            "index": 0,
+            "label": "Advance a quarter",
+            "modal": false,
+            "family": "advance"
+          },
+          "before": {
+            "q": 2,
+            "off": -1,
+            "cap": 4,
+            "tab": "Legislature",
+            "hash": "3f30d9474d5158fbc87a25e2031908d2c1d986a4a749f5bdcb21c3ca565bdc33",
+            "replayHash": "3f30d9474d5158fbc87a25e2031908d2c1d986a4a749f5bdcb21c3ca565bdc33"
+          },
+          "after": {
+            "q": 3,
+            "off": -1,
+            "cap": 4,
+            "tab": "Legislature",
+            "hash": "7dfae478bbc8280a2e3cfe7d3fc2bf8b1cb4754662a5ea78deb61a5de94760e8",
+            "replayHash": "7dfae478bbc8280a2e3cfe7d3fc2bf8b1cb4754662a5ea78deb61a5de94760e8"
+          }
+        },
+        {
+          "action": {
+            "handler": "tab='News';PRO=null;render()",
+            "index": 0,
+            "label": "Press",
+            "modal": false,
+            "family": "nav"
+          },
+          "before": {
+            "q": 3,
+            "off": -1,
+            "cap": 4,
+            "tab": "Legislature",
+            "hash": "7dfae478bbc8280a2e3cfe7d3fc2bf8b1cb4754662a5ea78deb61a5de94760e8",
+            "replayHash": "7dfae478bbc8280a2e3cfe7d3fc2bf8b1cb4754662a5ea78deb61a5de94760e8"
+          },
+          "after": {
+            "q": 3,
+            "off": -1,
+            "cap": 4,
+            "tab": "News",
+            "hash": "7dfae478bbc8280a2e3cfe7d3fc2bf8b1cb4754662a5ea78deb61a5de94760e8",
+            "replayHash": "7dfae478bbc8280a2e3cfe7d3fc2bf8b1cb4754662a5ea78deb61a5de94760e8"
+          }
+        },
+        {
+          "action": {
+            "handler": "tab='Office';PRO=null;render()",
+            "index": 0,
+            "label": "Office",
+            "modal": false,
+            "family": "nav"
+          },
+          "before": {
+            "q": 3,
+            "off": -1,
+            "cap": 4,
+            "tab": "News",
+            "hash": "7dfae478bbc8280a2e3cfe7d3fc2bf8b1cb4754662a5ea78deb61a5de94760e8",
+            "replayHash": "7dfae478bbc8280a2e3cfe7d3fc2bf8b1cb4754662a5ea78deb61a5de94760e8"
+          },
+          "after": {
+            "q": 3,
+            "off": -1,
+            "cap": 4,
+            "tab": "Office",
+            "hash": "7dfae478bbc8280a2e3cfe7d3fc2bf8b1cb4754662a5ea78deb61a5de94760e8",
+            "replayHash": "7dfae478bbc8280a2e3cfe7d3fc2bf8b1cb4754662a5ea78deb61a5de94760e8"
+          }
+        },
+        {
+          "action": {
+            "handler": "openPro(0)",
+            "index": 0,
+            "label": "Open your own dossier",
+            "modal": false,
+            "family": "inspect"
+          },
+          "before": {
+            "q": 3,
+            "off": -1,
+            "cap": 4,
+            "tab": "Office",
+            "hash": "7dfae478bbc8280a2e3cfe7d3fc2bf8b1cb4754662a5ea78deb61a5de94760e8",
+            "replayHash": "7dfae478bbc8280a2e3cfe7d3fc2bf8b1cb4754662a5ea78deb61a5de94760e8"
+          },
+          "after": {
+            "q": 3,
+            "off": -1,
+            "cap": 4,
+            "tab": "Office",
+            "hash": "7dfae478bbc8280a2e3cfe7d3fc2bf8b1cb4754662a5ea78deb61a5de94760e8",
+            "replayHash": "7dfae478bbc8280a2e3cfe7d3fc2bf8b1cb4754662a5ea78deb61a5de94760e8"
+          }
+        },
+        {
+          "action": {
+            "handler": "closeDw()",
+            "index": 0,
+            "label": "×",
+            "modal": true,
+            "family": "modal"
+          },
+          "before": {
+            "q": 3,
+            "off": -1,
+            "cap": 4,
+            "tab": "Office",
+            "hash": "7dfae478bbc8280a2e3cfe7d3fc2bf8b1cb4754662a5ea78deb61a5de94760e8",
+            "replayHash": "7dfae478bbc8280a2e3cfe7d3fc2bf8b1cb4754662a5ea78deb61a5de94760e8"
+          },
+          "after": {
+            "q": 3,
+            "off": -1,
+            "cap": 4,
+            "tab": "Office",
+            "hash": "7dfae478bbc8280a2e3cfe7d3fc2bf8b1cb4754662a5ea78deb61a5de94760e8",
+            "replayHash": "7dfae478bbc8280a2e3cfe7d3fc2bf8b1cb4754662a5ea78deb61a5de94760e8"
+          }
+        },
+        {
+          "action": {
+            "handler": "tab='People';PRO=null;render()",
+            "index": 0,
+            "label": "People",
+            "modal": false,
+            "family": "nav"
+          },
+          "before": {
+            "q": 3,
+            "off": -1,
+            "cap": 4,
+            "tab": "Office",
+            "hash": "7dfae478bbc8280a2e3cfe7d3fc2bf8b1cb4754662a5ea78deb61a5de94760e8",
+            "replayHash": "7dfae478bbc8280a2e3cfe7d3fc2bf8b1cb4754662a5ea78deb61a5de94760e8"
+          },
+          "after": {
+            "q": 3,
+            "off": -1,
+            "cap": 4,
+            "tab": "People",
+            "hash": "7dfae478bbc8280a2e3cfe7d3fc2bf8b1cb4754662a5ea78deb61a5de94760e8",
+            "replayHash": "7dfae478bbc8280a2e3cfe7d3fc2bf8b1cb4754662a5ea78deb61a5de94760e8"
+          }
+        },
+        {
+          "action": {
+            "handler": "nq(1)",
+            "index": 0,
+            "label": "Advance a quarter",
+            "modal": false,
+            "family": "advance"
+          },
+          "before": {
+            "q": 3,
+            "off": -1,
+            "cap": 4,
+            "tab": "People",
+            "hash": "7dfae478bbc8280a2e3cfe7d3fc2bf8b1cb4754662a5ea78deb61a5de94760e8",
+            "replayHash": "7dfae478bbc8280a2e3cfe7d3fc2bf8b1cb4754662a5ea78deb61a5de94760e8"
+          },
+          "after": {
+            "q": 4,
+            "off": -1,
+            "cap": 4,
+            "tab": "People",
+            "hash": "7fa3badb28a7c59212fbcd2667b2e70b5285f6ef6843801b2c988ddb0195326d",
+            "replayHash": "7fa3badb28a7c59212fbcd2667b2e70b5285f6ef6843801b2c988ddb0195326d"
+          }
+        }
+      ],
+      "uniqueHandlers": 18,
+      "quarterAdvances": 4,
+      "choices": 1,
+      "modalActions": 2,
+      "pass": true,
+      "initial": {
+        "q": 0,
+        "off": -1,
+        "cap": 4,
+        "tab": "Office",
+        "hash": "84a43b6c7cb07968ccb6274d26c02d44ce1eff55ccea351a49e030161eeefe0c",
+        "replayHash": "84a43b6c7cb07968ccb6274d26c02d44ce1eff55ccea351a49e030161eeefe0c"
+      },
+      "completed": true,
+      "final": {
+        "q": 4,
+        "off": -1,
+        "cap": 4,
+        "tab": "People",
+        "hash": "7fa3badb28a7c59212fbcd2667b2e70b5285f6ef6843801b2c988ddb0195326d",
+        "replayHash": "7fa3badb28a7c59212fbcd2667b2e70b5285f6ef6843801b2c988ddb0195326d"
+      }
+    },
+    {
+      "config": {
+        "st": "CA",
+        "seed": 99,
+        "start": "organizer",
+        "pt": "D"
+      },
+      "actions": [
+        {
+          "action": {
+            "handler": "tab='Courts';PRO=null;render()",
+            "index": 0,
+            "label": "Courts",
+            "modal": false,
+            "family": "nav"
+          },
+          "before": {
+            "q": 0,
+            "off": -1,
+            "cap": 4,
+            "tab": "Office",
+            "hash": "19aa934e64ac8c82c6a895d966616f5cfc594d84632593c6988a7542acd702de",
+            "replayHash": "19aa934e64ac8c82c6a895d966616f5cfc594d84632593c6988a7542acd702de"
+          },
+          "after": {
+            "q": 0,
+            "off": -1,
+            "cap": 4,
+            "tab": "Courts",
+            "hash": "19aa934e64ac8c82c6a895d966616f5cfc594d84632593c6988a7542acd702de",
+            "replayHash": "19aa934e64ac8c82c6a895d966616f5cfc594d84632593c6988a7542acd702de"
+          }
+        },
+        {
+          "action": {
+            "handler": "tab='Draft';PRO=null;render()",
+            "index": 0,
+            "label": "Drafting",
+            "modal": false,
+            "family": "nav"
+          },
+          "before": {
+            "q": 0,
+            "off": -1,
+            "cap": 4,
+            "tab": "Courts",
+            "hash": "19aa934e64ac8c82c6a895d966616f5cfc594d84632593c6988a7542acd702de",
+            "replayHash": "19aa934e64ac8c82c6a895d966616f5cfc594d84632593c6988a7542acd702de"
+          },
+          "after": {
+            "q": 0,
+            "off": -1,
+            "cap": 4,
+            "tab": "Draft",
+            "hash": "19aa934e64ac8c82c6a895d966616f5cfc594d84632593c6988a7542acd702de",
+            "replayHash": "19aa934e64ac8c82c6a895d966616f5cfc594d84632593c6988a7542acd702de"
+          }
+        },
+        {
+          "action": {
+            "handler": "tab='Economy';PRO=null;render()",
+            "index": 0,
+            "label": "Economy",
+            "modal": false,
+            "family": "nav"
+          },
+          "before": {
+            "q": 0,
+            "off": -1,
+            "cap": 4,
+            "tab": "Draft",
+            "hash": "19aa934e64ac8c82c6a895d966616f5cfc594d84632593c6988a7542acd702de",
+            "replayHash": "19aa934e64ac8c82c6a895d966616f5cfc594d84632593c6988a7542acd702de"
+          },
+          "after": {
+            "q": 0,
+            "off": -1,
+            "cap": 4,
+            "tab": "Economy",
+            "hash": "19aa934e64ac8c82c6a895d966616f5cfc594d84632593c6988a7542acd702de",
+            "replayHash": "19aa934e64ac8c82c6a895d966616f5cfc594d84632593c6988a7542acd702de"
+          }
+        },
+        {
+          "action": {
+            "handler": "tab='Elections';PRO=null;render()",
+            "index": 0,
+            "label": "Elections",
+            "modal": false,
+            "family": "nav"
+          },
+          "before": {
+            "q": 0,
+            "off": -1,
+            "cap": 4,
+            "tab": "Economy",
+            "hash": "19aa934e64ac8c82c6a895d966616f5cfc594d84632593c6988a7542acd702de",
+            "replayHash": "19aa934e64ac8c82c6a895d966616f5cfc594d84632593c6988a7542acd702de"
+          },
+          "after": {
+            "q": 0,
+            "off": -1,
+            "cap": 4,
+            "tab": "Elections",
+            "hash": "19aa934e64ac8c82c6a895d966616f5cfc594d84632593c6988a7542acd702de",
+            "replayHash": "19aa934e64ac8c82c6a895d966616f5cfc594d84632593c6988a7542acd702de"
+          }
+        },
+        {
+          "action": {
+            "handler": "nq(1)",
+            "index": 0,
+            "label": "Advance a quarter",
+            "modal": false,
+            "family": "advance"
+          },
+          "before": {
+            "q": 0,
+            "off": -1,
+            "cap": 4,
+            "tab": "Elections",
+            "hash": "19aa934e64ac8c82c6a895d966616f5cfc594d84632593c6988a7542acd702de",
+            "replayHash": "19aa934e64ac8c82c6a895d966616f5cfc594d84632593c6988a7542acd702de"
+          },
+          "after": {
+            "q": 1,
+            "off": -1,
+            "cap": 4,
+            "tab": "Elections",
+            "hash": "6e76374e7b24ac505e6d9c8590b734ff7152b23e406714db978a1972a10ae348",
+            "replayHash": "6e76374e7b24ac505e6d9c8590b734ff7152b23e406714db978a1972a10ae348"
+          }
+        },
+        {
+          "action": {
+            "handler": "fund()",
+            "index": 0,
+            "label": "Fundraise (a slot)",
+            "modal": false,
+            "family": "choice"
+          },
+          "before": {
+            "q": 1,
+            "off": -1,
+            "cap": 4,
+            "tab": "Elections",
+            "hash": "6e76374e7b24ac505e6d9c8590b734ff7152b23e406714db978a1972a10ae348",
+            "replayHash": "6e76374e7b24ac505e6d9c8590b734ff7152b23e406714db978a1972a10ae348"
+          },
+          "after": {
+            "q": 1,
+            "off": -1,
+            "cap": 3,
+            "tab": "Elections",
+            "hash": "f0ce9a8b24f5f96dd1f3ebaf85c21cbe17690a147e0623e013591d74e282910a",
+            "replayHash": "f0ce9a8b24f5f96dd1f3ebaf85c21cbe17690a147e0623e013591d74e282910a"
+          }
+        },
+        {
+          "action": {
+            "handler": "tab='Energy';PRO=null;render()",
+            "index": 0,
+            "label": "Energy",
+            "modal": false,
+            "family": "nav"
+          },
+          "before": {
+            "q": 1,
+            "off": -1,
+            "cap": 3,
+            "tab": "Elections",
+            "hash": "f0ce9a8b24f5f96dd1f3ebaf85c21cbe17690a147e0623e013591d74e282910a",
+            "replayHash": "f0ce9a8b24f5f96dd1f3ebaf85c21cbe17690a147e0623e013591d74e282910a"
+          },
+          "after": {
+            "q": 1,
+            "off": -1,
+            "cap": 3,
+            "tab": "Energy",
+            "hash": "f0ce9a8b24f5f96dd1f3ebaf85c21cbe17690a147e0623e013591d74e282910a",
+            "replayHash": "f0ce9a8b24f5f96dd1f3ebaf85c21cbe17690a147e0623e013591d74e282910a"
+          }
+        },
+        {
+          "action": {
+            "handler": "tab='Executive';PRO=null;render()",
+            "index": 0,
+            "label": "Executive",
+            "modal": false,
+            "family": "nav"
+          },
+          "before": {
+            "q": 1,
+            "off": -1,
+            "cap": 3,
+            "tab": "Energy",
+            "hash": "f0ce9a8b24f5f96dd1f3ebaf85c21cbe17690a147e0623e013591d74e282910a",
+            "replayHash": "f0ce9a8b24f5f96dd1f3ebaf85c21cbe17690a147e0623e013591d74e282910a"
+          },
+          "after": {
+            "q": 1,
+            "off": -1,
+            "cap": 3,
+            "tab": "Executive",
+            "hash": "f0ce9a8b24f5f96dd1f3ebaf85c21cbe17690a147e0623e013591d74e282910a",
+            "replayHash": "f0ce9a8b24f5f96dd1f3ebaf85c21cbe17690a147e0623e013591d74e282910a"
+          }
+        },
+        {
+          "action": {
+            "handler": "openPro(1584)",
+            "index": 0,
+            "label": "Open profile of Silas Brooks",
+            "modal": false,
+            "family": "inspect"
+          },
+          "before": {
+            "q": 1,
+            "off": -1,
+            "cap": 3,
+            "tab": "Executive",
+            "hash": "f0ce9a8b24f5f96dd1f3ebaf85c21cbe17690a147e0623e013591d74e282910a",
+            "replayHash": "f0ce9a8b24f5f96dd1f3ebaf85c21cbe17690a147e0623e013591d74e282910a"
+          },
+          "after": {
+            "q": 1,
+            "off": -1,
+            "cap": 3,
+            "tab": "Executive",
+            "hash": "f0ce9a8b24f5f96dd1f3ebaf85c21cbe17690a147e0623e013591d74e282910a",
+            "replayHash": "f0ce9a8b24f5f96dd1f3ebaf85c21cbe17690a147e0623e013591d74e282910a"
+          }
+        },
+        {
+          "action": {
+            "handler": "closeDw()",
+            "index": 0,
+            "label": "×",
+            "modal": true,
+            "family": "modal"
+          },
+          "before": {
+            "q": 1,
+            "off": -1,
+            "cap": 3,
+            "tab": "Executive",
+            "hash": "f0ce9a8b24f5f96dd1f3ebaf85c21cbe17690a147e0623e013591d74e282910a",
+            "replayHash": "f0ce9a8b24f5f96dd1f3ebaf85c21cbe17690a147e0623e013591d74e282910a"
+          },
+          "after": {
+            "q": 1,
+            "off": -1,
+            "cap": 3,
+            "tab": "Executive",
+            "hash": "f0ce9a8b24f5f96dd1f3ebaf85c21cbe17690a147e0623e013591d74e282910a",
+            "replayHash": "f0ce9a8b24f5f96dd1f3ebaf85c21cbe17690a147e0623e013591d74e282910a"
+          }
+        },
+        {
+          "action": {
+            "handler": "nq(1)",
+            "index": 0,
+            "label": "Advance a quarter",
+            "modal": false,
+            "family": "advance"
+          },
+          "before": {
+            "q": 1,
+            "off": -1,
+            "cap": 3,
+            "tab": "Executive",
+            "hash": "f0ce9a8b24f5f96dd1f3ebaf85c21cbe17690a147e0623e013591d74e282910a",
+            "replayHash": "f0ce9a8b24f5f96dd1f3ebaf85c21cbe17690a147e0623e013591d74e282910a"
+          },
+          "after": {
+            "q": 2,
+            "off": -1,
+            "cap": 4,
+            "tab": "Executive",
+            "hash": "019e7daf992f10815524445ac6ae2729e71ea5a7e3177ade533eaea850a9d8df",
+            "replayHash": "019e7daf992f10815524445ac6ae2729e71ea5a7e3177ade533eaea850a9d8df"
+          }
+        },
+        {
+          "action": {
+            "handler": "tab='History';PRO=null;render()",
+            "index": 0,
+            "label": "History",
+            "modal": false,
+            "family": "nav"
+          },
+          "before": {
+            "q": 2,
+            "off": -1,
+            "cap": 4,
+            "tab": "Executive",
+            "hash": "019e7daf992f10815524445ac6ae2729e71ea5a7e3177ade533eaea850a9d8df",
+            "replayHash": "019e7daf992f10815524445ac6ae2729e71ea5a7e3177ade533eaea850a9d8df"
+          },
+          "after": {
+            "q": 2,
+            "off": -1,
+            "cap": 4,
+            "tab": "History",
+            "hash": "019e7daf992f10815524445ac6ae2729e71ea5a7e3177ade533eaea850a9d8df",
+            "replayHash": "019e7daf992f10815524445ac6ae2729e71ea5a7e3177ade533eaea850a9d8df"
+          }
+        },
+        {
+          "action": {
+            "handler": "tab='Justice';PRO=null;render()",
+            "index": 0,
+            "label": "Justice",
+            "modal": false,
+            "family": "nav"
+          },
+          "before": {
+            "q": 2,
+            "off": -1,
+            "cap": 4,
+            "tab": "History",
+            "hash": "019e7daf992f10815524445ac6ae2729e71ea5a7e3177ade533eaea850a9d8df",
+            "replayHash": "019e7daf992f10815524445ac6ae2729e71ea5a7e3177ade533eaea850a9d8df"
+          },
+          "after": {
+            "q": 2,
+            "off": -1,
+            "cap": 4,
+            "tab": "Justice",
+            "hash": "019e7daf992f10815524445ac6ae2729e71ea5a7e3177ade533eaea850a9d8df",
+            "replayHash": "019e7daf992f10815524445ac6ae2729e71ea5a7e3177ade533eaea850a9d8df"
+          }
+        },
+        {
+          "action": {
+            "handler": "tab='Laws';PRO=null;render()",
+            "index": 0,
+            "label": "Laws",
+            "modal": false,
+            "family": "nav"
+          },
+          "before": {
+            "q": 2,
+            "off": -1,
+            "cap": 4,
+            "tab": "Justice",
+            "hash": "019e7daf992f10815524445ac6ae2729e71ea5a7e3177ade533eaea850a9d8df",
+            "replayHash": "019e7daf992f10815524445ac6ae2729e71ea5a7e3177ade533eaea850a9d8df"
+          },
+          "after": {
+            "q": 2,
+            "off": -1,
+            "cap": 4,
+            "tab": "Laws",
+            "hash": "019e7daf992f10815524445ac6ae2729e71ea5a7e3177ade533eaea850a9d8df",
+            "replayHash": "019e7daf992f10815524445ac6ae2729e71ea5a7e3177ade533eaea850a9d8df"
+          }
+        },
+        {
+          "action": {
+            "handler": "tab='Legislature';PRO=null;render()",
+            "index": 0,
+            "label": "Chamber",
+            "modal": false,
+            "family": "nav"
+          },
+          "before": {
+            "q": 2,
+            "off": -1,
+            "cap": 4,
+            "tab": "Laws",
+            "hash": "019e7daf992f10815524445ac6ae2729e71ea5a7e3177ade533eaea850a9d8df",
+            "replayHash": "019e7daf992f10815524445ac6ae2729e71ea5a7e3177ade533eaea850a9d8df"
+          },
+          "after": {
+            "q": 2,
+            "off": -1,
+            "cap": 4,
+            "tab": "Legislature",
+            "hash": "019e7daf992f10815524445ac6ae2729e71ea5a7e3177ade533eaea850a9d8df",
+            "replayHash": "019e7daf992f10815524445ac6ae2729e71ea5a7e3177ade533eaea850a9d8df"
+          }
+        },
+        {
+          "action": {
+            "handler": "nq(1)",
+            "index": 0,
+            "label": "Advance a quarter",
+            "modal": false,
+            "family": "advance"
+          },
+          "before": {
+            "q": 2,
+            "off": -1,
+            "cap": 4,
+            "tab": "Legislature",
+            "hash": "019e7daf992f10815524445ac6ae2729e71ea5a7e3177ade533eaea850a9d8df",
+            "replayHash": "019e7daf992f10815524445ac6ae2729e71ea5a7e3177ade533eaea850a9d8df"
+          },
+          "after": {
+            "q": 3,
+            "off": -1,
+            "cap": 4,
+            "tab": "Legislature",
+            "hash": "372196fbed1db22b6cca3afd84a3bec8aff0735568d8c603ec98eb82c6ec67be",
+            "replayHash": "372196fbed1db22b6cca3afd84a3bec8aff0735568d8c603ec98eb82c6ec67be"
+          }
+        },
+        {
+          "action": {
+            "handler": "tab='News';PRO=null;render()",
+            "index": 0,
+            "label": "Press",
+            "modal": false,
+            "family": "nav"
+          },
+          "before": {
+            "q": 3,
+            "off": -1,
+            "cap": 4,
+            "tab": "Legislature",
+            "hash": "372196fbed1db22b6cca3afd84a3bec8aff0735568d8c603ec98eb82c6ec67be",
+            "replayHash": "372196fbed1db22b6cca3afd84a3bec8aff0735568d8c603ec98eb82c6ec67be"
+          },
+          "after": {
+            "q": 3,
+            "off": -1,
+            "cap": 4,
+            "tab": "News",
+            "hash": "372196fbed1db22b6cca3afd84a3bec8aff0735568d8c603ec98eb82c6ec67be",
+            "replayHash": "372196fbed1db22b6cca3afd84a3bec8aff0735568d8c603ec98eb82c6ec67be"
+          }
+        },
+        {
+          "action": {
+            "handler": "tab='Office';PRO=null;render()",
+            "index": 0,
+            "label": "Office",
+            "modal": false,
+            "family": "nav"
+          },
+          "before": {
+            "q": 3,
+            "off": -1,
+            "cap": 4,
+            "tab": "News",
+            "hash": "372196fbed1db22b6cca3afd84a3bec8aff0735568d8c603ec98eb82c6ec67be",
+            "replayHash": "372196fbed1db22b6cca3afd84a3bec8aff0735568d8c603ec98eb82c6ec67be"
+          },
+          "after": {
+            "q": 3,
+            "off": -1,
+            "cap": 4,
+            "tab": "Office",
+            "hash": "372196fbed1db22b6cca3afd84a3bec8aff0735568d8c603ec98eb82c6ec67be",
+            "replayHash": "372196fbed1db22b6cca3afd84a3bec8aff0735568d8c603ec98eb82c6ec67be"
+          }
+        },
+        {
+          "action": {
+            "handler": "openPro(0)",
+            "index": 0,
+            "label": "Open your own dossier",
+            "modal": false,
+            "family": "inspect"
+          },
+          "before": {
+            "q": 3,
+            "off": -1,
+            "cap": 4,
+            "tab": "Office",
+            "hash": "372196fbed1db22b6cca3afd84a3bec8aff0735568d8c603ec98eb82c6ec67be",
+            "replayHash": "372196fbed1db22b6cca3afd84a3bec8aff0735568d8c603ec98eb82c6ec67be"
+          },
+          "after": {
+            "q": 3,
+            "off": -1,
+            "cap": 4,
+            "tab": "Office",
+            "hash": "372196fbed1db22b6cca3afd84a3bec8aff0735568d8c603ec98eb82c6ec67be",
+            "replayHash": "372196fbed1db22b6cca3afd84a3bec8aff0735568d8c603ec98eb82c6ec67be"
+          }
+        },
+        {
+          "action": {
+            "handler": "closeDw()",
+            "index": 0,
+            "label": "×",
+            "modal": true,
+            "family": "modal"
+          },
+          "before": {
+            "q": 3,
+            "off": -1,
+            "cap": 4,
+            "tab": "Office",
+            "hash": "372196fbed1db22b6cca3afd84a3bec8aff0735568d8c603ec98eb82c6ec67be",
+            "replayHash": "372196fbed1db22b6cca3afd84a3bec8aff0735568d8c603ec98eb82c6ec67be"
+          },
+          "after": {
+            "q": 3,
+            "off": -1,
+            "cap": 4,
+            "tab": "Office",
+            "hash": "372196fbed1db22b6cca3afd84a3bec8aff0735568d8c603ec98eb82c6ec67be",
+            "replayHash": "372196fbed1db22b6cca3afd84a3bec8aff0735568d8c603ec98eb82c6ec67be"
+          }
+        },
+        {
+          "action": {
+            "handler": "tab='People';PRO=null;render()",
+            "index": 0,
+            "label": "People",
+            "modal": false,
+            "family": "nav"
+          },
+          "before": {
+            "q": 3,
+            "off": -1,
+            "cap": 4,
+            "tab": "Office",
+            "hash": "372196fbed1db22b6cca3afd84a3bec8aff0735568d8c603ec98eb82c6ec67be",
+            "replayHash": "372196fbed1db22b6cca3afd84a3bec8aff0735568d8c603ec98eb82c6ec67be"
+          },
+          "after": {
+            "q": 3,
+            "off": -1,
+            "cap": 4,
+            "tab": "People",
+            "hash": "372196fbed1db22b6cca3afd84a3bec8aff0735568d8c603ec98eb82c6ec67be",
+            "replayHash": "372196fbed1db22b6cca3afd84a3bec8aff0735568d8c603ec98eb82c6ec67be"
+          }
+        },
+        {
+          "action": {
+            "handler": "nq(1)",
+            "index": 0,
+            "label": "Advance a quarter",
+            "modal": false,
+            "family": "advance"
+          },
+          "before": {
+            "q": 3,
+            "off": -1,
+            "cap": 4,
+            "tab": "People",
+            "hash": "372196fbed1db22b6cca3afd84a3bec8aff0735568d8c603ec98eb82c6ec67be",
+            "replayHash": "372196fbed1db22b6cca3afd84a3bec8aff0735568d8c603ec98eb82c6ec67be"
+          },
+          "after": {
+            "q": 4,
+            "off": -1,
+            "cap": 4,
+            "tab": "People",
+            "hash": "d8fc0075814ead38e216a806bdbcffc5bfeedbabe85a088f9bdafde7babd8e99",
+            "replayHash": "d8fc0075814ead38e216a806bdbcffc5bfeedbabe85a088f9bdafde7babd8e99"
+          }
+        }
+      ],
+      "uniqueHandlers": 18,
+      "quarterAdvances": 4,
+      "choices": 1,
+      "modalActions": 2,
+      "pass": true,
+      "initial": {
+        "q": 0,
+        "off": -1,
+        "cap": 4,
+        "tab": "Office",
+        "hash": "19aa934e64ac8c82c6a895d966616f5cfc594d84632593c6988a7542acd702de",
+        "replayHash": "19aa934e64ac8c82c6a895d966616f5cfc594d84632593c6988a7542acd702de"
+      },
+      "completed": true,
+      "final": {
+        "q": 4,
+        "off": -1,
+        "cap": 4,
+        "tab": "People",
+        "hash": "d8fc0075814ead38e216a806bdbcffc5bfeedbabe85a088f9bdafde7babd8e99",
+        "replayHash": "d8fc0075814ead38e216a806bdbcffc5bfeedbabe85a088f9bdafde7babd8e99"
+      }
+    }
+  ],
+  "errors": [],
+  "scope": "Controlled newGame starts; subsequent actions are real DOM clicks. No career victory asserted."
+}

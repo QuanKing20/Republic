@@ -1,0 +1,177 @@
+/* Republic · CHAMBER 05 — Stories, Laws and Drafting treatments (isolated preview).
+   Scoped to body (Chamber 01 tokens, --ch-*). Real DOM, real handlers, no new colours or assets.
+   Stories A Case file · Stories B Front page · Laws A Statute book · Laws B Review desk · Draft follows Laws (Bill paper).
+   Attributes on <body>: data-ss, data-sl = a|b|off. "off" removes every rule here. */
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .scene,
+body:is([data-sl=a],[data-sl=b]) .view[data-screen=Laws] .scene,
+body:is([data-sl=a],[data-sl=b]) .view[data-screen=Draft] .scene{border:0;border-radius:0;box-shadow:none;border-bottom:1px solid var(--ch-line);margin-bottom:var(--ch-s5);min-height:130px}
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .scene h2,
+body:is([data-sl=a],[data-sl=b]) .view[data-screen=Laws] .scene h2,
+body:is([data-sl=a],[data-sl=b]) .view[data-screen=Draft] .scene h2{font:400 clamp(32px,3.2vw,48px)/1.05 var(--ch-serif);letter-spacing:.05em;text-transform:uppercase}
+
+/* ======================= STORIES (shared) ======================= */
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .story-command{display:flex;justify-content:space-between;align-items:flex-end;background:none;border:0;border-bottom:1px solid var(--ch-line-soft);border-radius:0;padding:0 0 var(--ch-s3);margin-bottom:var(--ch-s5);box-shadow:none}
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .story-command-stats strong{font:400 30px/1 var(--ch-serif);color:var(--ch-ink)}
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .story-command-stats>div:has(+*) {border-right:1px solid var(--ch-line-soft)}
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .case{display:flex;flex-direction:column;background:none;border:0;border-top:2px solid var(--k,var(--ch-line));border-radius:0;box-shadow:none;padding:var(--ch-s4) 0 var(--ch-s6);margin:0 0 var(--ch-s5)}
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .case>*{order:5}
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .case .story-case-meta{order:0}
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .case>h3{order:1;font:400 clamp(26px,2.4vw,36px)/1.12 var(--ch-serif);color:var(--ch-ink);margin:var(--ch-s2) 0 var(--ch-s1)}
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .case>h3+small{order:2;margin-bottom:var(--ch-s4)}
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .case .story-now{order:3}
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .case .case-stakes{order:4}
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .case .dec,body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .case .dec0{order:5}
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .case .story-cast-row{order:6}
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .case .case-home{order:6}
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .case .case-record{order:8}
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .case .story-context{order:9}
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .case .stamp{background:none;border:0;border-bottom:1px solid var(--ch-line);border-radius:0;padding:0 0 2px;color:var(--ch-soft);font:var(--ch-kick);letter-spacing:.16em}
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .case .tab{background:none;border:0;padding:0;color:var(--ch-soft);font:var(--ch-kick);letter-spacing:.16em;text-transform:uppercase}
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .story-now,body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .case-stakes{background:none;border:0;border-left:1px solid var(--ch-line);border-radius:0;padding:0 0 0 var(--ch-s4);margin:0 0 var(--ch-s4)}
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .story-now p{font:400 19px/1.5 var(--ch-serif);color:var(--ch-ink);margin:var(--ch-s1) 0 0}
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .case-stakes p{color:var(--ch-soft);max-width:70ch}
+/* the decision is the headline of an open case */
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .case .dec{background:none;border:0;border-top:1px solid var(--ch-accent);border-bottom:1px solid var(--ch-line-soft);border-radius:0;padding:var(--ch-s4) 0;margin:var(--ch-s2) 0 var(--ch-s5);box-shadow:none}
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .case .decision-heading b{font:400 22px/1.25 var(--ch-serif);color:var(--ch-ink)}
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .case .decision-heading small{font:var(--ch-kick);letter-spacing:.14em;text-transform:uppercase;color:var(--ch-accent)}
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .case .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 var(--ch-s6);margin-top:var(--ch-s3)}
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .case .opts button{background:none!important;border:0!important;border-bottom:1px solid var(--ch-line-soft)!important;border-radius:0;box-shadow:none;color:var(--ch-ink);text-align:left;padding:var(--ch-s3) var(--ch-s1);font:400 15px/1.35 var(--ch-sans);min-height:44px;margin:0}
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .case .opts button.av:hover,body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .case .opts button.av:focus-visible{color:var(--ch-accent);border-bottom-color:var(--ch-accent)!important}
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .case .opts button.lk{color:var(--ch-mute)}
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .case .opt-cost{display:inline-block;margin-left:var(--ch-s2);font:var(--ch-kick);letter-spacing:.1em;text-transform:uppercase;color:var(--ch-accent)}
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .story-cast-row{display:flex;gap:var(--ch-s4);align-items:flex-start;margin-bottom:var(--ch-s4)}
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .story-cast-row .cast-strip{display:flex;flex-wrap:wrap;gap:var(--ch-s2) var(--ch-s5)}
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .cc{background:none!important;border:0!important;padding:0;box-shadow:none}
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .cc b{font:400 15px var(--ch-serif);color:var(--ch-ink)}
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .case-record{border-top:1px solid var(--ch-line-soft);padding-top:var(--ch-s3)}
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .case-record summary{font:var(--ch-kick);letter-spacing:.16em;text-transform:uppercase;color:var(--ch-accent);cursor:pointer}
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .story-label{font:var(--ch-kick);letter-spacing:.14em;text-transform:uppercase;color:var(--ch-mute)}
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .story-context{margin-top:var(--ch-s4);border-radius:0}
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .case.closed{opacity:1;padding-bottom:var(--ch-s4);border-top-color:var(--ch-line-soft)}
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .case.closed>h3{font-size:22px}
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .case.closed .story-cast-row .story-label{display:none}
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .case.closed .cc small{display:none}
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] h3.sxs{font:var(--ch-kick);letter-spacing:.16em;text-transform:uppercase;color:var(--ch-accent);border-bottom:1px solid var(--ch-line);padding-bottom:var(--ch-s2)}
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .press-edition{background:none!important;border:0;border-top:1px solid var(--ch-line);border-radius:0;box-shadow:none;padding:var(--ch-s3) 0;color:var(--ch-ink)}
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .press-edition .mast{font:400 22px/1.1 var(--ch-serif);color:var(--ch-ink);letter-spacing:.02em}
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .press-edition .hd{padding:var(--ch-s2) 0;border-top:1px solid var(--ch-line-soft);color:var(--ch-ink)}
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .press-edition .hd small{color:var(--ch-soft)}
+body:is([data-ss=a],[data-ss=b]) .view[data-screen=Stories] .side-files>summary{font:var(--ch-kick);letter-spacing:.16em;text-transform:uppercase;color:var(--ch-accent)}
+
+/* ======================= STORIES A · Case file ======================= */
+body[data-ss=a] .view[data-screen=Stories] .story-columns{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:var(--ch-s7);align-items:start}
+body[data-ss=a] .view[data-screen=Stories] .story-columns>div:first-child>.case:first-child>h3{font-size:clamp(34px,3.2vw,46px)}
+body[data-ss=a] .view[data-screen=Stories] .story-columns>div:first-child>.case:not(:first-of-type) .story-context{display:none}
+body[data-ss=a] .view[data-screen=Stories] .story-columns>div:last-child{position:sticky;top:var(--ch-s4)}
+
+/* ======================= STORIES B · Front page ======================= */
+body[data-ss=b] .view[data-screen=Stories] .scene{min-height:0;padding:var(--ch-s4) 0;border-top:1px solid var(--ch-ink);border-bottom:4px double var(--ch-line);background:none}
+body[data-ss=b] .view[data-screen=Stories] .scene>img{display:none}
+body[data-ss=b] .view[data-screen=Stories] .scene .cap{position:static;background:none;padding:0}
+body[data-ss=b] .view[data-screen=Stories] .story-columns{display:flex;flex-direction:column}
+body[data-ss=b] .view[data-screen=Stories] .story-columns>div:last-child{order:-1;margin-bottom:var(--ch-s6)}
+body[data-ss=b] .view[data-screen=Stories] .story-columns>div:last-child>.c{border-top:0!important;padding:0!important}
+body[data-ss=b] .view[data-screen=Stories] .story-columns .front{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+body[data-ss=b] .view[data-screen=Stories] .story-columns .front .press-edition{border-top:2px solid var(--ch-ink);padding:var(--ch-s3) var(--ch-s4)}
+body[data-ss=b] .view[data-screen=Stories] .story-columns .front .press-edition+.press-edition{border-left:1px solid var(--ch-line-soft)}
+body[data-ss=b] .view[data-screen=Stories] .story-columns .front .press-edition .mast{font-size:26px;text-align:center;border-bottom:1px solid var(--ch-line-soft);padding-bottom:var(--ch-s2)}
+body[data-ss=b] .view[data-screen=Stories] .story-columns>div:first-child{max-width:900px;margin:0 auto;width:100%}
+body[data-ss=b] .view[data-screen=Stories] .case .story-case-meta{justify-content:flex-start;gap:var(--ch-s4)}
+body[data-ss=b] .view[data-screen=Stories] .case>h3{font-size:clamp(30px,2.8vw,42px)}
+body[data-ss=b] .view[data-screen=Stories] .case .opts{grid-template-columns:1fr}
+body[data-ss=b] .view[data-screen=Stories] .case .opts button.av:first-child{color:var(--ch-accent)}
+
+/* ======================= LAWS (shared) ======================= */
+body:is([data-sl=a],[data-sl=b]) .view[data-screen=Laws] .policy-portfolio>h2{font:400 26px/1.15 var(--ch-serif);color:var(--ch-ink);margin:0 0 var(--ch-s2)}
+body:is([data-sl=a],[data-sl=b]) .view[data-screen=Laws] .policy-outcome{background:none;border:0;border-top:1px solid var(--ch-line);border-radius:0;box-shadow:none;padding:var(--ch-s4) 0}
+body:is([data-sl=a],[data-sl=b]) .view[data-screen=Laws] .policy-outcome h3{font:400 clamp(22px,2vw,28px)/1.15 var(--ch-serif);color:var(--ch-ink);margin:2px 0 var(--ch-s1)}
+body:is([data-sl=a],[data-sl=b]) .view[data-screen=Laws] .policy-checkpoints{display:flex;gap:0;margin:var(--ch-s2) 0}
+body:is([data-sl=a],[data-sl=b]) .view[data-screen=Laws] .policy-checkpoints span{background:none;border:0;border-top:2px solid var(--ch-line);border-radius:0;padding:var(--ch-s1) var(--ch-s4) 0 0;margin-right:var(--ch-s4);color:var(--ch-mute);font:var(--ch-kick);letter-spacing:.1em;text-transform:uppercase}
+body:is([data-sl=a],[data-sl=b]) .view[data-screen=Laws] .policy-checkpoints span.complete{border-top-color:var(--ch-accent);color:var(--ch-accent)}
+body:is([data-sl=a],[data-sl=b]) .view[data-screen=Laws] .policy-measures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--ch-s5);margin:var(--ch-s3) 0}
+body:is([data-sl=a],[data-sl=b]) .view[data-screen=Laws] .policy-measures>div{border-left:1px solid var(--ch-line);padding-left:var(--ch-s3)}
+body:is([data-sl=a],[data-sl=b]) .view[data-screen=Laws] .policy-measures b{font:400 26px/1.1 var(--ch-serif);color:var(--ch-ink)}
+body:is([data-sl=a],[data-sl=b]) .view[data-screen=Laws] .policy-outcome summary{color:var(--ch-accent);cursor:pointer}
+body:is([data-sl=a],[data-sl=b]) .view[data-screen=Laws] .doc{counter-reset:sec;background:none;border:0;border-top:1px solid var(--ch-line);border-radius:0;box-shadow:none}
+body:is([data-sl=a],[data-sl=b]) .view[data-screen=Laws] .doc>h3{font:400 clamp(20px,1.8vw,26px)/1.2 var(--ch-serif);color:var(--ch-ink)}
+body:is([data-sl=a],[data-sl=b]) .view[data-screen=Laws] .doc>h3 small{display:block;font:var(--ch-kick);letter-spacing:.14em;text-transform:uppercase;color:var(--ch-accent);margin-top:var(--ch-s1)}
+body:is([data-sl=a],[data-sl=b]) .view[data-screen=Laws] .doc .n{counter-increment:sec;position:relative;background:none;border:0;border-top:1px solid var(--ch-line-soft);border-radius:0;padding:var(--ch-s3) 0 var(--ch-s3) 64px;font:400 17px/1.45 var(--ch-serif);color:var(--ch-ink)}
+body:is([data-sl=a],[data-sl=b]) .view[data-screen=Laws] .doc .n:before{content:"§ " counter(sec);position:absolute;left:0;top:var(--ch-s3);font:700 12px var(--ch-sans);letter-spacing:.08em;color:var(--ch-mute)}
+body:is([data-sl=a],[data-sl=b]) .view[data-screen=Laws] .doc .n small{font:400 12px var(--ch-sans);color:var(--ch-soft)}
+
+/* ======================= LAWS A · Statute book ======================= */
+body[data-sl=a] .view[data-screen=Laws] .doc{padding:var(--ch-s5) 0 var(--ch-s4)}
+
+/* ======================= LAWS B · Review desk ======================= */
+body[data-sl=b] .view[data-screen=Laws] .scene{min-height:0;padding:var(--ch-s4) 0;border-top:1px solid var(--ch-ink);border-bottom:4px double var(--ch-line);background:none}
+body[data-sl=b] .view[data-screen=Laws] .scene>img{display:none}
+body[data-sl=b] .view[data-screen=Laws] .scene .cap{position:static;background:none;padding:0}
+body[data-sl=b] .view[data-screen=Laws] .policy-outcome{display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.4fr);column-gap:var(--ch-s6);align-items:start}
+body[data-sl=b] .view[data-screen=Laws] .policy-outcome>header,body[data-sl=b] .view[data-screen=Laws] .policy-outcome>.m:nth-of-type(1),body[data-sl=b] .view[data-screen=Laws] .policy-outcome>.policy-checkpoints{grid-column:1}
+body[data-sl=b] .view[data-screen=Laws] .policy-outcome>:not(header):not(.policy-checkpoints):not(.m:nth-of-type(1)){grid-column:2}
+body[data-sl=b] .view[data-screen=Laws] .policy-outcome{row-gap:var(--ch-s2)}
+body[data-sl=b] .view[data-screen=Laws] .policy-outcome>.policy-measures{margin-top:0}
+body[data-sl=b] .view[data-screen=Laws] .doc-wrap{display:block}
+
+/* ======================= DRAFT · Bill paper (follows the Laws mode) ======================= */
+body:is([data-sl=a],[data-sl=b]) .view[data-screen=Draft] .draft-command{background:none;border:0;border-bottom:1px solid var(--ch-line-soft);border-radius:0;box-shadow:none;padding:0 0 var(--ch-s3)}
+body:is([data-sl=a],[data-sl=b]) .view[data-screen=Draft] .draft-columns{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:var(--ch-s7)}
+body:is([data-sl=a],[data-sl=b]) .view[data-screen=Draft] .draft-editor{background:none;border:0;box-shadow:none;border-radius:0;padding:var(--ch-s4) 0;border-top:2px solid var(--ch-accent)}
+body:is([data-sl=a],[data-sl=b]) .view[data-screen=Draft] .dfl{font:var(--ch-kick);letter-spacing:.16em;text-transform:uppercase;color:var(--ch-accent)}
+body:is([data-sl=a],[data-sl=b]) .view[data-screen=Draft] .dft{font:400 28px/1.2 var(--ch-serif);color:var(--ch-ink);background:none;border:0;border-bottom:1px solid var(--ch-line);border-radius:0;padding:var(--ch-s2) 0;width:100%}
+body:is([data-sl=a],[data-sl=b]) .view[data-screen=Draft] #tx{font:400 17px/32px var(--ch-serif);color:var(--ch-ink);background:repeating-linear-gradient(transparent 0 31px,var(--ch-line-soft) 31px 32px);border:0;border-left:2px solid var(--ch-line);border-radius:0;padding:0 var(--ch-s4);min-height:260px;width:100%}
+body:is([data-sl=a],[data-sl=b]) .view[data-screen=Draft] #tx:focus{outline:2px solid var(--ch-accent);outline-offset:2px}
+body:is([data-sl=a],[data-sl=b]) .view[data-screen=Draft] [data-tpl]{background:none!important;border:0!important;border-bottom:1px solid var(--ch-line)!important;border-radius:0;color:var(--ch-soft);padding:2px 2px!important}
+body:is([data-sl=a],[data-sl=b]) .view[data-screen=Draft] [data-tpl]:hover{color:var(--ch-accent);border-bottom-color:var(--ch-accent)!important}
+body:is([data-sl=a],[data-sl=b]) .view[data-screen=Draft] .stack .c{border-top:1px solid var(--ch-line)}
+body:is([data-sl=a],[data-sl=b]) .view[data-screen=Draft] .step i{background:none;border:1px solid var(--ch-accent);color:var(--ch-accent);font-family:var(--ch-serif)}
+
+/* ---------- preview pill ---------- */
+#sl-sw{position:fixed;z-index:60;left:calc(var(--rw,208px) + 372px);bottom:64px;display:flex;gap:2px;background:#0c131cf0;border:1px solid #59554e;border-radius:3px;padding:3px;font:600 12px "Segoe UI",Arial,sans-serif}
+#sl-sw span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#sl-sw button{background:none;border:0;border-bottom:2px solid transparent;color:#d3cabb;padding:6px 10px;cursor:pointer;min-height:30px}
+#sl-sw button[aria-pressed=true]{color:#f4cd85;border-color:#f4cd85}
+
+/* Stories B: the front page is a slim band so the open decision stays above the fold */
+body[data-ss=b] .view[data-screen=Stories] .scene{padding:var(--ch-s3) 0;margin-bottom:var(--ch-s3)}
+body[data-ss=b] .view[data-screen=Stories] .scene h2{font-size:clamp(28px,2.6vw,38px)}
+body[data-ss=b] .view[data-screen=Stories] .story-command{margin-bottom:var(--ch-s3)}
+body[data-ss=b] .view[data-screen=Stories] .story-columns>div:last-child>.c>h3{display:none}
+body[data-ss=b] .view[data-screen=Stories] .story-columns .front .press-edition>small{display:none}
+body[data-ss=b] .view[data-screen=Stories] .story-columns .front .press-edition .hd~.hd{display:none}
+body[data-ss=b] .view[data-screen=Stories] .story-columns .front .press-edition .mast{font-size:20px;padding-bottom:var(--ch-s1)}
+body[data-ss=b] .view[data-screen=Stories] .story-columns .front .press-edition .hd small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+body[data-ss=b] .view[data-screen=Stories] .story-columns>div:last-child{margin-bottom:var(--ch-s5);width:100%}
+body[data-ss=b] .view[data-screen=Stories] .side-files{margin-top:var(--ch-s3)}
+body[data-ss=b] .view[data-screen=Stories] .story-command-sub{display:none}
+body[data-ss=b] .view[data-screen=Stories] .scene{border-top-width:1px;padding:var(--ch-s2) 0}
+body[data-ss=b] .view[data-screen=Stories] .scene .cap{padding:0;min-height:0}
+body[data-ss=b] .view[data-screen=Stories] .story-columns>div:first-child .case:first-child{border-top-width:2px;padding-top:var(--ch-s3)}
+
+/* Decision briefing: real deadline, availability and remaining schedule capacity. */
+@media(min-width:1000px){
+html[data-ch94="1"] main.view[data-screen="Stories"] .sx-decision-status{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;
+ background:rgba(9,16,24,.55);border:1px solid var(--ch-line,#414b52);
+ border-left:3px solid var(--k,#b99a62);border-radius:3px;margin:12px 0;padding:9px 0;
+}
+html[data-ch94="1"] main.view[data-screen="Stories"] .sx-decision-status>span{
+ min-width:0;display:flex;flex-direction:column;gap:4px;padding:0 12px;
+}
+html[data-ch94="1"] main.view[data-screen="Stories"] .sx-decision-status>span+span{
+ border-left:1px solid var(--ch-line,#414b52);
+}
+html[data-ch94="1"] main.view[data-screen="Stories"] .sx-decision-status small{
+ font:400 max(12px,calc(12px * var(--ts,1)))/1.4 var(--sans);color:var(--ch-soft,#aebbc3);
+}
+html[data-ch94="1"] main.view[data-screen="Stories"] .sx-decision-status strong{
+ font:700 max(15px,calc(15px * var(--ts,1)))/1.3 var(--sans);color:var(--ch-ink,#e8e4db);
+ font-variant-numeric:tabular-nums;overflow-wrap:break-word;
+}
+}
+html:not([data-ch94="1"]) main.view[data-screen="Stories"] .sx-decision-status{
+ display:flex;flex-wrap:wrap;gap:8px 16px;margin:8px 0;
+}
+html:not([data-ch94="1"]) main.view[data-screen="Stories"] .sx-decision-status>span{
+ display:flex;flex-direction:column;gap:2px;
+}

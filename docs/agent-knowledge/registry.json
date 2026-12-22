@@ -1,0 +1,637 @@
+{
+  "schema": 1,
+  "asOf": "2026-12-19",
+  "repo": "QuanKing20/Republic",
+  "entries": [
+    {
+      "id": "RUNTIME-405",
+      "status": "local-qualified",
+      "tags": [
+        "runtime",
+        "save",
+        "worker",
+        "performance"
+      ],
+      "scope": [
+        "src/save-browser.js",
+        "Game/src/save-browser.js",
+        "tools/qa/tech-runtime"
+      ],
+      "lesson": "Bounded three-snapshot transactional worker reduced median quarter blocking about 60% on three controlled careers; orderly fixed-origin browser/server restart exact.",
+      "avoid": "Do not treat asynchronous pending save as durable; worker commit acknowledgement was slower. A non-authorizing CAS read invalidates overwrite authority.",
+      "next": "Keep ordinary stores separate; independent Windows, visual/interaction, actual quota and crash recovery gates before enabling default.",
+      "evidence": [
+        {
+          "kind": "pr",
+          "number": 405,
+          "head": "90108be358392719cb0139afc50d62742b5012a3"
+        }
+      ]
+    },
+    {
+      "id": "CODEC-399",
+      "status": "hold",
+      "tags": [
+        "save",
+        "compression",
+        "runtime",
+        "performance"
+      ],
+      "scope": [
+        "src/pack.js",
+        "Game/src/pack.js",
+        "tools/qa/tech-codec"
+      ],
+      "lesson": "Native decode plus hash/chain candidate improved decoder ~40% but full-quarter timings regressed and packing target failed.",
+      "avoid": "Do not promote the combined codec or use component gains as proof of faster gameplay.",
+      "next": "If warranted isolate native decode; actual Continue p50/p95 comparison and full compatibility required.",
+      "evidence": [
+        {
+          "kind": "pr",
+          "number": 399,
+          "head": "9d9116c948752143cc6221712eebe3e62b27ca40"
+        }
+      ]
+    },
+    {
+      "id": "SELECTOR-406",
+      "status": "draft",
+      "tags": [
+        "selector",
+        "test",
+        "development",
+        "qa"
+      ],
+      "scope": [
+        "tools/dev/select.js",
+        "tests/dev-selector-failclosed.test.js"
+      ],
+      "lesson": "Git inventory failure, deleted tests, renamed paths, non-ASCII names and machine-readable evidence must fail closed. Ten focused tests now pass.",
+      "avoid": "Do not mistake a missing Git diff or evidence under docs/ for no tests needed.",
+      "next": "Verify hosted complete suite; full integration gate never uses local selective shortcut alone.",
+      "evidence": [
+        {
+          "kind": "pr",
+          "number": 406,
+          "head": "188b7c82dee91d35205f192871d8835a9b1c04dd"
+        }
+      ]
+    },
+    {
+      "id": "POLL-404",
+      "status": "local-qualified",
+      "tags": [
+        "poll",
+        "election",
+        "gameplay",
+        "simulation"
+      ],
+      "scope": [
+        "Game/src/polling.js",
+        "Game/src/pollwatch.js",
+        "Game/src/media.js"
+      ],
+      "lesson": "New poll shares use exact deterministic 100% accounting and no absent-candidate phantom support. Legacy records remain unchanged and disclosed.",
+      "avoid": "Do not rewrite historical save records or change actual election mechanics to improve display.",
+      "next": "Independent hosted/combined and alternate renderer/career checks before release.",
+      "evidence": [
+        {
+          "kind": "pr",
+          "number": 404,
+          "head": "6483e23aedc39e7775759e4c067369da5ee328f6"
+        }
+      ]
+    },
+    {
+      "id": "CAREER-403",
+      "status": "hold",
+      "tags": [
+        "career",
+        "campaign",
+        "qa",
+        "gameplay"
+      ],
+      "scope": [
+        "tools/qa/career-path",
+        "docs/career-path",
+        "tests/career-path-harness.test.js"
+      ],
+      "lesson": "Controlled State House starts and eight natural runs are not proof of citizen-to-president playability. Budget receipt predicate needed malformed-row checks.",
+      "avoid": "Do not confuse equal maximum budget with equal actual action counts, or report causal conclusions from four paired seeds.",
+      "next": "Reconcile budget from actual raw quarter/control trace; rerun independent gate.",
+      "evidence": [
+        {
+          "kind": "pr",
+          "number": 403,
+          "head": "829f83b3be253708d89f4522ff82581506f85eea"
+        }
+      ]
+    },
+    {
+      "id": "PORTRAIT-398",
+      "status": "draft",
+      "tags": [
+        "portrait",
+        "art",
+        "visual",
+        "ui"
+      ],
+      "scope": [
+        "Game/src/pid75.js",
+        "src/pid75.js"
+      ],
+      "lesson": "CH102 preserved historic assigned face identities and added a limited painted reserve; exact sampled atlas observations are not world-wide uniqueness.",
+      "avoid": "Do not regenerate all prior accepted portraits or count automated painted observations as owner aesthetic approval.",
+      "next": "Review recognizable age variants and the real display across later careers; preserve history.",
+      "evidence": [
+        {
+          "kind": "pr",
+          "number": 398,
+          "head": "ddf871fbdab6ac5d7dd37981ed7746d8098346c6"
+        }
+      ]
+    },
+    {
+      "id": "SHELL-INCREMENTAL",
+      "status": "hold",
+      "tags": [
+        "ui",
+        "render",
+        "performance",
+        "visual"
+      ],
+      "scope": [
+        "Game/src/ui.js",
+        "src/ui.js",
+        "tools/qa/tech-five"
+      ],
+      "lesson": "Retain unchanged navigation, dossier and command bar only after known async decoration settles; unknown mutations force replacement. Always rebuild interactive main view and dialogs.",
+      "avoid": "Do not cache whole screen HTML or assume equal generated markup means the final DOM was untouched. One atlas pixel hash differed; targeted Draft rechecks matched.",
+      "next": "Full viewport/keyboard/dialog/visual atlas and independent performance validation before enabling.",
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "docs/tech-five/runtime.json",
+          "sha256": "de5abb6e40188b75b5517b604eb037c81bf41fea8e90838798ba0a7cc3778ed8"
+        },
+        {
+          "kind": "file",
+          "path": "docs/tech-five/draft-recheck.json",
+          "sha256": "82e54af792defc8c679991641f71eebb1aa21c0ce39ff7f55314d2c5334fc2ea"
+        }
+      ]
+    },
+    {
+      "id": "POWER-EXACT",
+      "status": "hold",
+      "tags": [
+        "simulation",
+        "performance",
+        "determinism",
+        "runtime"
+      ],
+      "scope": [
+        "Game/src/util.js",
+        "src/util.js",
+        "tools/qa/tech-five"
+      ],
+      "lesson": "Memoize only successful exact numeric inputs to deterministic power; cache bounded to 8192 pairs, bypass signed zero and invalid inputs. All 24026 comparisons and 18 paired quarter states exact.",
+      "avoid": "Do not use Math.pow or approximate arithmetic; cold OH tick regressed, long-career gains varied.",
+      "next": "Profile on owner hardware, avoid default adoption until whole-tick improvement stable.",
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "docs/tech-five/runtime.json",
+          "sha256": "de5abb6e40188b75b5517b604eb037c81bf41fea8e90838798ba0a7cc3778ed8"
+        }
+      ]
+    },
+    {
+      "id": "IMPACT-ORDER",
+      "status": "local-qualified",
+      "tags": [
+        "test",
+        "development",
+        "dependency",
+        "qa"
+      ],
+      "scope": [
+        "tools/dev/impact.cjs",
+        "tools/dev/impact-trace.cjs",
+        "tests/tech-impact.test.js"
+      ],
+      "lesson": "Trace actual module/file dependencies from clean successful test runs and prioritize impacted tests. Run every remaining test on passing first wave.",
+      "avoid": "Observed dependencies are not proof of completeness; stale or missing graph must run full suite, first-only is not acceptance.",
+      "next": "Collect real repository graph on a clean checkout, measure time-to-failure and compare on Windows.",
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "docs/tech-five/actual-dev-plan.json",
+          "sha256": "eb3e170252164a8390d6a64696c0d560a74ead95e599968e17aa8e99d49e03bd"
+        },
+        {
+          "kind": "file",
+          "path": "docs/tech-five/dev-tests.log",
+          "sha256": "2974df3ac010bf571eaada9abf572acd43649c123dee901964f80d2a5a4abaeb"
+        }
+      ]
+    },
+    {
+      "id": "UI-EXPLORER",
+      "status": "local-qualified",
+      "tags": [
+        "exploration",
+        "qa",
+        "gameplay",
+        "ui"
+      ],
+      "scope": [
+        "tools/qa/tech-five/explorer.cjs"
+      ],
+      "lesson": "Novelty-directed actual DOM clicks and recorded replay crossed 65 actions, 12 quarters, 4 gameplay choices, 3 starting roles, with exact normalized state.",
+      "avoid": "Do not label controlled newGame setup a natural career ascent or normalize political state; only election presentation timer t omitted in replay comparison.",
+      "next": "Extend scenario coverage, retain failure screenshots/replay traces, integrate with existing QA lab.",
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "docs/tech-five/explorer-walk.json",
+          "sha256": "10fb85c3d13766d6c5b118de1d3e8410362e98073b742861b330a33b8267a254"
+        },
+        {
+          "kind": "file",
+          "path": "docs/tech-five/explorer-replay.json",
+          "sha256": "9f4e88e460ab9a1ddc1c644f1a586c9b8adfeda326f1a1c864aec703955595dd"
+        }
+      ]
+    },
+    {
+      "id": "CACHE-410",
+      "status": "local-qualified",
+      "tags": [
+        "test",
+        "cache",
+        "development"
+      ],
+      "scope": [
+        "tools/dev/guard.js",
+        "tools/dev/run.js",
+        "tools/dev/select.js"
+      ],
+      "lesson": "Strict #410 cache keys bind runtime, Git, tracked and ignored inputs, and stable pre/post keys; corrects inherited stale prose selector check.",
+      "avoid": "No test cache proves external/time-varying behavior; full acceptance remains mandatory.",
+      "next": "Exact #410 paths combined with #409 in successor; verify hosted combined tree.",
+      "evidence": [
+        {
+          "kind": "pr",
+          "number": 410,
+          "head": "ec1538f1fbb8696fee5212c86f63baac1ca5af4f"
+        },
+        {
+          "kind": "file",
+          "path": "docs/tech-next/combined-tests.log",
+          "sha256": "36a8627a5d75a38915e4ffeb7fb61784aff5e21063fb25991ef8b71e942b64b9"
+        }
+      ]
+    },
+    {
+      "id": "POWER-PROFILE-NEXT",
+      "status": "hold",
+      "tags": [
+        "simulation",
+        "runtime",
+        "performance"
+      ],
+      "scope": [
+        "src/util.js",
+        "Game/src/util.js",
+        "tools/qa/tech-next"
+      ],
+      "lesson": "Partition and scalar candidates both preserve deterministic vectors and all tested real quarter triplets; scalar microbench faster ~19%.",
+      "avoid": "OH tail regressed and actual medians are mixed in repeat panels; do not promote default.",
+      "next": "Profile longer per-state panels independently and retain original algorithms until release gates.",
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "docs/tech-next/perf.json",
+          "sha256": "83cfadc4181b4a552fdba85decb6f625ed2425c3aa632b7822123a5d2dffd85d"
+        },
+        {
+          "kind": "file",
+          "path": "docs/tech-next/scalar.json",
+          "sha256": "632755c1c4d78340899bb62785dbf687924324fe4ee66d77bc4528db775a3538"
+        },
+        {
+          "kind": "file",
+          "path": "docs/tech-next/profile.json",
+          "sha256": "0242565a9a49fc3c83dec2b642f42d6a6dedcb818bff075f19d8da396ddd8c56"
+        }
+      ]
+    },
+    {
+      "id": "UI-FRAME-NEXT",
+      "status": "hold",
+      "tags": [
+        "ui",
+        "visual",
+        "runtime",
+        "performance"
+      ],
+      "scope": [
+        "src/ui.js",
+        "Game/src/ui.js",
+        "tools/qa/tech-next"
+      ],
+      "lesson": "Isolated UI flag matched 16/16 PNGs with capture hashes; p95 two-frame proxy improved but median increased.",
+      "avoid": "Prior Draft mismatch remains unexplained; two animation frames are not presented FPS.",
+      "next": "Dedicated independent full atlas and frame/scroll/modal profile on owner hardware.",
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "docs/tech-next/perf.json",
+          "sha256": "83cfadc4181b4a552fdba85decb6f625ed2425c3aa632b7822123a5d2dffd85d"
+        },
+        {
+          "kind": "pr",
+          "number": 409,
+          "head": "addcb4b70cab0a55fcce4781de279050ffd8bca8"
+        }
+      ]
+    },
+    {
+      "id": "NATURAL-UI-NEXT",
+      "status": "local-qualified",
+      "tags": [
+        "qa",
+        "explorer",
+        "gameplay",
+        "career"
+      ],
+      "scope": [
+        "tools/qa/tech-next"
+      ],
+      "lesson": "Two actual GUI wizard starts followed by 117 real actions including 14 choices and 24 nested views; exact normalized replay.",
+      "avoid": "Six quarters per career are not a natural presidency or upper-office acceptance.",
+      "next": "Expand unknown-control inventory and safe family allowlist; keep career holdout separate.",
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "docs/tech-next/natural-walk.json",
+          "sha256": "b9d3bb8ce70b95c474c67d657080282d6767f2f9e957dcb1f568f8a2b453c68c"
+        },
+        {
+          "kind": "file",
+          "path": "docs/tech-next/natural-replay.json",
+          "sha256": "8b1289bda3735886809241d6af8a9421dc4e2e2f029109fdbc7f63de4a5fed02"
+        },
+        {
+          "kind": "file",
+          "path": "docs/tech-next/gate.json",
+          "sha256": "179a801bf5307671b88d9f19ac879d952c6cc9c043ccb76d4a0807304df22ee9"
+        }
+      ]
+    },
+    {
+      "id": "LIVE-HANDOFF-NEXT",
+      "status": "draft",
+      "tags": [
+        "development",
+        "coordination",
+        "knowledge"
+      ],
+      "scope": [
+        "tools/dev/handoff-live.cjs",
+        "docs/agent-knowledge"
+      ],
+      "lesson": "One bounded read-only GitHub GraphQL query compares historical PR heads and recent engineering ledgers.",
+      "avoid": "Live CLI was not authenticated in executor; eight offline controls passed, not end-to-end verification.",
+      "next": "Existing authenticated developer CLI pilot first; never treat data as executable instructions or merge authority.",
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "docs/tech-next/handoff-tests.log",
+          "sha256": "6c93b8638d2d2682d0dda93072792bc5a0ed352a1a87f330fb5c5dd66d1f27e1"
+        },
+        {
+          "kind": "file",
+          "path": "docs/tech-next/live-cli-attempt.log",
+          "sha256": "f72dbb204d14370f9f395d617c2ff75bcc5ecffad909257604ff6c9a04db930e"
+        }
+      ]
+    },
+    {
+      "id": "USABLE-TECH-LAB",
+      "status": "local-qualified",
+      "tags": [
+        "runtime",
+        "ui",
+        "save",
+        "integration"
+      ],
+      "scope": [
+        "tools/qa/tech-integrated",
+        "Game/src/ui.js",
+        "Game/src/util.js"
+      ],
+      "lesson": "CH108 plus selectable incremental renderer and exact power alternatives ran all 117 real actions per mode, 16 matching routes, exact mode-switch persistence and queue recovery.",
+      "avoid": "This separate playable lab is not production-approved; performance mixed and independent full Windows/atlas gates pending.",
+      "next": "Use test profile at fixed port 47721; no important saves or default promotion before independent acceptance.",
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "docs/tech-integrated/gate.json",
+          "sha256": "6646222e905482ee0b738cd18d9a8f5c61bd688dddef7874b0faebf189b1fd0b"
+        },
+        {
+          "kind": "file",
+          "path": "docs/tech-integrated/switch.json",
+          "sha256": "9f6c6a604da8f65e5e2dba64a95dc9be7cbb426740f2db3b3533886cd4821445"
+        },
+        {
+          "kind": "file",
+          "path": "docs/tech-integrated/backlog.json",
+          "sha256": "e3605d5d0697c1e9d55a4fbc77ff7944c459f3d0ee40c725f73032ec2051e707"
+        },
+        {
+          "kind": "pr",
+          "number": 414,
+          "head": "e13d7e447a9d6ce60a6e09eaef5cf58f3d955af6"
+        }
+      ]
+    },
+    {
+      "id": "TEST-MODE-KEY",
+      "status": "local-qualified",
+      "tags": [
+        "test",
+        "cache",
+        "development",
+        "qa"
+      ],
+      "scope": [
+        "tools/dev/guard.js",
+        "tests/dev-cache-integrity.test.js",
+        "tools/dev/impact.cjs"
+      ],
+      "lesson": "Actual prior cache key collided on permission changes. Schema v3 binds modes/ownership and caller IDs; retain #412 shared test lock.",
+      "avoid": "Windows ACLs/external dependencies not fully captured; local cache is no substitute for full hosted tests.",
+      "next": "Independent Windows full suite and test lock verification before integration.",
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "docs/tech-integrated/mode-repro.json",
+          "sha256": "1c45a491cbe1da0b2b4986aa3355c3790791a4414d8fec788913efcaaa2aa0a8"
+        },
+        {
+          "kind": "file",
+          "path": "docs/tech-integrated/dev-tests.log",
+          "sha256": "404bed30233a28c5dc6c205e3ce680698b413c54f8aea907dde9b48386e3efd8"
+        },
+        {
+          "kind": "pr",
+          "number": 412,
+          "head": "bf3d2fd503f7f3c29982023fd9bbf250e70844dc"
+        }
+      ]
+    },
+    {
+      "id": "DEFAULT-UI-ATLAS",
+      "status": "local-qualified",
+      "tags": [
+        "performance",
+        "renderer",
+        "qa"
+      ],
+      "scope": [
+        "Game/src/ui.js",
+        "src/ui.js",
+        "tools/qa/tech-default"
+      ],
+      "lesson": "96 paired real route screenshots across two natural careers and three desktop viewports exactly match full state/DOM/pixels; navigation median 46\u219240ms, p95 unchanged. Renderer default only in isolated qualification ZIP.",
+      "avoid": "Do not infer production source renderer qualification from package-only atlas; no mobile or actual Windows evidence.",
+      "next": "Independent actual repository and Windows visual/keyboard validation before changing production flag.",
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "docs/tech-default/atlas.json",
+          "sha256": "f455d3aa31c832e266b19c4ecfd53618c66c8c67ed4b4a120255d702e1b7d898"
+        },
+        {
+          "kind": "file",
+          "path": "docs/tech-default/default-smoke.json",
+          "sha256": "b81418035deef8bbd5c0df5afd688a074d3f147ac3bf6577b884d744e20ed632"
+        },
+        {
+          "kind": "file",
+          "path": "docs/tech-default/gate.json",
+          "sha256": "e590462722b560f6060b940018d6523805af0db401fdf4ae1eae6c6214ce0df8"
+        }
+      ]
+    },
+    {
+      "id": "DEFAULT-POWER-HOLD",
+      "status": "local-qualified",
+      "tags": [
+        "performance",
+        "determinism",
+        "simulation"
+      ],
+      "scope": [
+        "Game/src/util.js",
+        "src/util.js"
+      ],
+      "lesson": "Hybrid exact DD scalar + partitioned bounded cache: 92,392 SameValue vector checks, 96 four-way exact quarter state samples, but all arithmetic modes fail predeclared career-wide speed thresholds. Original arithmetic remains default.",
+      "avoid": "Do not cherry-pick winning states or microbenchmarks as a production speed claim.",
+      "next": "Profile Ohio early-career bottleneck; retain bit-exact mode opt-in, rerun balanced benchmarks before promotion.",
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "docs/tech-default/perf.json",
+          "sha256": "c30af13f53a203c253ee679deeb110e36dbb6500233fffa1e29e08fcee3e1063"
+        },
+        {
+          "kind": "file",
+          "path": "docs/tech-default/perf-build.json",
+          "sha256": "d592733efa627aeb5714d87321ae0b470cbb6f053d7f970e653c9c9b6fdbf52f"
+        }
+      ]
+    },
+    {
+      "id": "DEFAULT-SAVE-IMPORT",
+      "status": "local-qualified",
+      "tags": [
+        "save",
+        "runtime",
+        "migration",
+        "qa"
+      ],
+      "scope": [
+        "src/save-browser.js",
+        "src/menu.js",
+        "src/sim.js",
+        "Game/src/save-browser.js",
+        "Game/src/menu.js"
+      ],
+      "lesson": "User-selected file:// exported career imported into empty isolated IDB archive, committed rev1, Continue exact byte hash; duplicate-tab CAS, malformed/cancel and synthetic quota controls protect data. Bounded saves and confirmation safeguard ported to actual source, worker default only on hosted explicit IDB preview.",
+      "avoid": "No automatic legacy migration, no real quota/power-loss guarantee or default IDB across all installs.",
+      "next": "Verify actual repo hosted and Windows standalone migration; use original export as rollback. Review explicit IDB opt-in separately from production default.",
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "docs/tech-default/migration.json",
+          "sha256": "2dc40603b9c20b34cf9a305a9695397fc130baca3129427a1660824d56b24093"
+        },
+        {
+          "kind": "file",
+          "path": "docs/tech-default/source-tests.log",
+          "sha256": "d70500f5247d9c1b0049ba8c64cc2e622f71932adfe9fff9d47df0bbb2cf1012"
+        },
+        {
+          "kind": "file",
+          "path": "docs/tech-default/default-smoke.json",
+          "sha256": "b81418035deef8bbd5c0df5afd688a074d3f147ac3bf6577b884d744e20ed632"
+        }
+      ]
+    },
+    {
+      "id": "IMMUTABLE-RUNTIME-PROFILE",
+      "status": "local-qualified",
+      "tags": [
+        "runtime",
+        "development",
+        "qa",
+        "integration",
+        "save",
+        "renderer"
+      ],
+      "scope": [
+        "tools/runtime-profile",
+        "tests/tech-runtime-profile.test.js"
+      ],
+      "lesson": "#417 direct changes invalidated immutable CH18 and executive source/evidence gates despite correct gameplay. Restore exact root bytes and serve pinned alternative source under separate fixed local origin from committed snapshot: 9 historical CH18 + 5 executive pins pass locally; 28 actual route screenshot/DOM pairs, 32 state samples, 2 exact Continue and rollback, 74 exact code + all 100 requested art blobs verified. Quiet idle status retained only for menus/pending/errors. Use npm run game:tech for root repository profile; independent hosted/Windows acceptance still required.",
+      "avoid": "Do not rewrite old source-integrity or evidence pins, or infer production merge from package or local fixture evidence. Snapshot is a separate opt-in launcher and does not modify checkout or old archive; default raw arithmetic.",
+      "next": "Run full hosted successor and independent Windows real profile. Future runtime optimizations should be packaged as auditable overlay profiles or explicitly refreshed qualified successor evidence; no production switch before gates.",
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "docs/tech-profile/historical-pins.json",
+          "sha256": "2f41c6e3ca2181e225348cf1ba8674a4a72f7f38aa43404923324f11129eb18a"
+        },
+        {
+          "kind": "file",
+          "path": "docs/tech-profile/play.json",
+          "sha256": "a574097a3e615f9e17eedaf79567335039ba7c00d67587f8118f97aa4bea969c"
+        },
+        {
+          "kind": "file",
+          "path": "docs/tech-profile/assets-exact.json",
+          "sha256": "9eac16a857ac6dfdfc6d432270fa47d34ef92a73d3343c41d8511e373d08068c"
+        },
+        {
+          "kind": "file",
+          "path": "docs/tech-profile/profile-tests.log",
+          "sha256": "5bbd0bb0db9161ab23043085e5924e2ef504de082efad10cd45418068f1b810c"
+        }
+      ]
+    }
+  ]
+}

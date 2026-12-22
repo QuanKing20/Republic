@@ -1,0 +1,26 @@
+<!doctype html><html lang=en><meta charset=utf-8><title>Republic · Portrait review</title>
+<style>
+body{background:#101a23;color:#f3e8d5;max-width:1040px;margin:40px auto;font:16px/1.45 system-ui}h1{font:42px Georgia;margin:8px 0 22px}small,aside{color:#dcb87e;letter-spacing:2px}button,select{background:#1d3040;color:inherit;padding:9px 15px;border:1px solid #476172;border-radius:5px;cursor:pointer;font:inherit}button:hover,button:focus-visible{border-color:#efc988;outline:2px solid #efc988}img{vertical-align:middle;border-radius:3px}article{padding:12px 0;border-top:1px solid #344555}section{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}section img{width:100%;aspect-ratio:4/5;object-fit:cover}main{text-align:center;padding:20px}main button{margin:8px}main img{width:120px;height:150px;object-fit:cover}main.compact img{width:48px;height:60px;object-view-box:inset(2% 8% 14% 8%)}nav{position:sticky;top:0;background:#101a23;padding:12px 0;z-index:1}footer{margin-top:20px;color:#c2cbd0}b{font-family:Georgia;font-size:20px}output{padding:10px}p{color:#d4dbe0}
+</style>
+<aside>REPUBLIC &nbsp; / &nbsp; ART REVIEW</aside><h1>Seven ages, one identity</h1>
+<nav><button id="browse">All portraits</button> <button id="changes">Revisions</button> <button id="start">Blind match</button> <label><input id="compact" type="checkbox"> 48 px test</label> <button id="save" disabled>Export results</button></nav>
+<div id="panel"></div>
+<script src="review-data.js"></script>
+<script>
+const $=s=>document.getElementById(s),ages=['18–24','25–34','35–44','45–54','55–64','65–74','75+'],panel=$('panel'),src=(id,c)=>pictures[id+c]||'../../desktop-preview/assets/portraits/'+id+c+'.webp';
+let answers=[],deck=[],turn=0;
+function gallery(only=false,page=0){
+const arr=catalog.filter(e=>!only||e.old!==e.order||e.repaint.length),rows=arr.slice(page*8,page*8+8);
+panel.innerHTML='<p>'+arr.length+' characters · Seven paintings each · Page '+(page+1)+' of '+Math.ceil(arr.length/8)+'</p><button id="prev">Previous</button> <button id="next">Next</button> <select id="pick">'+arr.map((e,i)=>'<option value="'+i+'">'+e.id+'</option>').join('')+'</select>'+rows.map(e=>'<article id="'+e.id+'"><b>'+e.id+'</b> &nbsp; '+(!e.old?'New character':e.repaint.length?'Repainted · '+e.repaint.join(', '):e.old!==e.order?'Age order revised':'')+'<section>'+[...e.order].map((c,i)=>'<div>'+ages[i]+'<br><img alt="'+e.id+' at '+ages[i]+'" src="'+src(e.id,c)+'"></div>').join('')+'</section></article>').join('');
+$('pick').selectedIndex=page*8;$('pick').onchange=()=>{const n=+$('pick').value;gallery(only,Math.floor(n/8));$(arr[n].id).scrollIntoView({block:'center'})};
+$('prev').disabled=!page;$('next').disabled=(page+1)*8>=arr.length;$('prev').onclick=()=>gallery(only,page-1);$('next').onclick=()=>gallery(only,page+1);scrollTo(0,0)}
+function shuffle(a){for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[j],a[i]]=[a[i],a[j]]}return a}
+function trial(){
+if(turn===deck.length){panel.innerHTML='<h2>Session complete</h2>'+['Adjacent','Career'].map(type=>{const r=answers.slice(-24).filter(a=>a.type===type);return '<p>'+type+' · '+r.filter(a=>a.correct).length+' of '+r.length+' correct</p>'}).join('')+'<footer>One short session cannot qualify the full catalog. Export results to retain individual choices.</footer>';return}
+const target=deck[turn],a=turn%2?0:Math.floor(Math.random()*6),b=turn%2?6:a+1,peers=shuffle(catalog.filter(e=>e.g===target.g&&e.id!==target.id)).sort((x,y)=>distance(x)-distance(y)),options=shuffle([target,...shuffle(peers.slice(0,10)).slice(0,3)]);
+function distance(e){return Math.abs(e.sk[0]-target.sk[0])+2*(e.gl!==target.gl)+(e.hc!==target.hc)}
+const compact=$('compact').checked;
+panel.innerHTML='<main class="'+(compact?'compact':'')+'"><small>TRIAL '+(turn+1)+' / 24</small><h2>Who is the same person at '+ages[b]+'?</h2><p>Reference at '+ages[a]+'</p><img alt="Reference" src="'+src(target.id,target.order[a])+'"><p>Choose one portrait</p>'+options.map((e,i)=>'<button disabled><img alt="Choice '+(i+1)+'" src="'+src(e.id,e.order[b])+'"></button>').join('')+'</main>';
+const buttons=[...panel.querySelectorAll('button')];Promise.all([...panel.querySelectorAll('img')].map(i=>i.decode())).then(()=>buttons.forEach((el,i)=>{el.disabled=false;el.onclick=()=>{answers.push({type:turn%2?'Career':'Adjacent',compact,target:target.id,from:a,to:b,options:options.map(x=>x.id),choice:options[i].id,correct:options[i]===target});$('save').disabled=false;turn++;trial()}})).catch(()=>panel.textContent='Missing painting. Session stopped.')}
+$('browse').onclick=()=>gallery();$('changes').onclick=()=>gallery(true);$('start').onclick=()=>{deck=shuffle(catalog.slice()).slice(0,24);turn=0;trial()};$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(answers,null,2)],{type:'application/json'}));a.download='Republic-matches.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};gallery();
+</script></html>

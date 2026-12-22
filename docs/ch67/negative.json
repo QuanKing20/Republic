@@ -1,0 +1,63 @@
+{
+ "schema": "republic-ch67-negative/1",
+ "controls": [
+  {
+   "variant": "A",
+   "control": "classifier broken on purpose",
+   "honestCounts": {
+    "All laws": 27,
+    "In force": 18,
+    "Scheduled": 2,
+    "Suspended": 2,
+    "Struck down": 2,
+    "Repealed": 1,
+    "Expired or ended": 3,
+    "Carried out": 1,
+    "Unresolved": 1,
+    "Mixed": 2
+   },
+   "brokenCounts": {
+    "All laws": 27,
+    "In force": 27,
+    "Scheduled": 0,
+    "Suspended": 0,
+    "Struck down": 0,
+    "Repealed": 0,
+    "Expired or ended": 0,
+    "Carried out": 0,
+    "Unresolved": 0,
+    "Mixed": 0
+   },
+   "detected": true
+  },
+  {
+   "variant": "B",
+   "control": "classifier broken on purpose",
+   "honestCounts": {
+    "All laws": 27,
+    "In force": 18,
+    "Scheduled": 2,
+    "Suspended": 2,
+    "Struck down": 2,
+    "Repealed": 1,
+    "Expired or ended": 3,
+    "Carried out": 1,
+    "Unresolved": 1,
+    "Mixed": 2
+   },
+   "brokenCounts": {
+    "All laws": 27,
+    "In force": 27,
+    "Scheduled": 0,
+    "Suspended": 0,
+    "Struck down": 0,
+    "Repealed": 0,
+    "Expired or ended": 0,
+    "Carried out": 0,
+    "Unresolved": 0,
+    "Mixed": 0
+   },
+   "detected": true
+  }
+ ]
+}

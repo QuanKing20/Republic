@@ -1,0 +1,62 @@
+[
+  {
+    "name": "authentic",
+    "pass": true,
+    "error": ""
+  },
+  {
+    "name": "missing context",
+    "pass": true,
+    "error": "panel shape"
+  },
+  {
+    "name": "state drift",
+    "pass": true,
+    "error": "state drift"
+  },
+  {
+    "name": "wrong archive count",
+    "pass": true,
+    "error": "all count"
+  },
+  {
+    "name": "wrong result order",
+    "pass": true,
+    "error": "old order"
+  },
+  {
+    "name": "wrong law label",
+    "pass": true,
+    "error": "law tag"
+  },
+  {
+    "name": "wrong source",
+    "pass": true,
+    "error": "dis same report"
+  },
+  {
+    "name": "no outlet contrast",
+    "pass": true,
+    "error": "editorial contrast absent"
+  },
+  {
+    "name": "incorrect focus",
+    "pass": true,
+    "error": "search/show more focus"
+  },
+  {
+    "name": "bad screenshot",
+    "pass": true,
+    "error": "screenshot hash"
+  },
+  {
+    "name": "overflow",
+    "pass": true,
+    "error": "all overflow"
+  },
+  {
+    "name": "runtime error",
+    "pass": true,
+    "error": "errors"
+  }
+]

@@ -1,0 +1,2137 @@
+{
+  "rows": [
+    {
+      "w": 1280,
+      "h": 720,
+      "route": "Press",
+      "name": "Poll Watch",
+      "stateEqual": true,
+      "detail": {
+        "screen": "News",
+        "mainText": "The Capitol Ledger\nCommonwealth Herald\nThe Free Dispatch\nPoll Watch\nPrint\nBroadcast\nOriginal\nPublic opinion\nPoll Watch\nOhio edition\nQ2 2027\nOverview\nPoll archive\nDetailed analysis\nDana Whitfield · Fox Run\nBALLOT ESTIMATE · FOX RUN\nLegislative seat · ",
+        "controls": []
+      }
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "route": "Press",
+      "name": "The Capitol Ledger",
+      "stateEqual": true,
+      "detail": {
+        "screen": "News",
+        "mainText": "The Capitol Ledger\nCommonwealth Herald\nThe Free Dispatch\nPoll Watch\nPrint\nBroadcast\nOriginal\nIndependent · Since the first session\nThe Capitol Ledger\nOhio edition\nQ2 2027\nFront page\nOhio\nNational\nAll stories\nDana Whitfield · OH\nPOLITICS Q2 2027\nAvery",
+        "controls": []
+      }
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "route": "Press",
+      "name": "Commonwealth Herald",
+      "stateEqual": true,
+      "detail": {
+        "screen": "News",
+        "mainText": "The Capitol Ledger\nCommonwealth Herald\nThe Free Dispatch\nPoll Watch\nPrint\nBroadcast\nOriginal\nProgressive daily\nCommonwealth Herald\nOhio edition\nQ2 2027\nFront page\nOhio\nNational\nAll stories\nDana Whitfield · OH\nPOLITICS Q2 2027\nAvery Brooks and Tamika ",
+        "controls": []
+      }
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "route": "Press",
+      "name": "The Free Dispatch",
+      "stateEqual": true,
+      "detail": {
+        "screen": "News",
+        "mainText": "The Capitol Ledger\nCommonwealth Herald\nThe Free Dispatch\nPoll Watch\nPrint\nBroadcast\nOriginal\nConservative weekly\nTHE FREE DISPATCH\nOhio edition\nQ2 2027\nFront page\nOhio\nNational\nAll stories\nDana Whitfield · OH\nPOLITICS Q2 2027\nAvery Brooks and Tamika ",
+        "controls": []
+      }
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "route": "Press",
+      "name": "Poll Watch focus → Escape",
+      "tipOn": "false",
+      "v": {
+        "menu": 0,
+        "screen": "News",
+        "tip": "true"
+      },
+      "stateEqual": true
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "route": "Economy",
+      "name": "Your state",
+      "stateEqual": true,
+      "detail": {
+        "screen": "Economy",
+        "mainText": "OFFICE OF ECONOMIC ANALYSIS\nOhio · economic conditions\nQ2 2027\nThe nation\nYour state\nFederal budget\nUNEMPLOYMENT\n4.9%\nstructural 4.0%\nAVERAGE PAY\n$69.3k\nreal +0.8%/yr\nPOVERTY\n11.2%\nhardship 24.2%\nHOME PRICE ÷ INCOME\n6.71\nrent −0.0%\nPOPULATION\n11.80M\n",
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "txt": "The nation",
+            "aria": null,
+            "onclick": "ESUB='ov';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Your state",
+            "aria": null,
+            "onclick": "ESUB='st';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Federal budget",
+            "aria": null,
+            "onclick": "ESUB='fed';render()"
+          }
+        ]
+      }
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "route": "Economy",
+      "name": "Federal budget",
+      "stateEqual": true,
+      "detail": {
+        "screen": "Economy",
+        "mainText": "OFFICE OF ECONOMIC ANALYSIS\nFederal fiscal report\nQ2 2027\nThe nation\nYour state\nFederal budget\nREVENUE\n$4.3T\n16.2% of GDP\nOUTLAYS\n$5.8T\n22.2% of GDP\nDEFICIT\n$1.6T\n6.0% of GDP\nDEBT\n$25.9T\n99% of GDP\nINTEREST\n$766B\n3.1% average rate\nOUTLOOK\nwatchful\nte",
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "txt": "The nation",
+            "aria": null,
+            "onclick": "ESUB='ov';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Your state",
+            "aria": null,
+            "onclick": "ESUB='st';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Federal budget",
+            "aria": null,
+            "onclick": "ESUB='fed';render()"
+          }
+        ]
+      }
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "route": "Economy",
+      "name": "The nation",
+      "stateEqual": true,
+      "detail": {
+        "screen": "Economy",
+        "mainText": "OFFICE OF ECONOMIC ANALYSIS\nNational economic outlook\nQ2 2027\nThe nation\nYour state\nFederal budget\nREAL GROWTH\n2.0%\nGDP $26.3T\nINFLATION\n2.3%\ntarget 2%\nUNEMPLOYMENT\n4.2%\nOH 4.9%\nFED POLICY RATE\n3.9%\nmortgage 6.6%\nCREDIT\n1.00\nnormal\nDEFICIT\n6.0% GDP\nd",
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "txt": "The nation",
+            "aria": null,
+            "onclick": "ESUB='ov';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Your state",
+            "aria": null,
+            "onclick": "ESUB='st';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Federal budget",
+            "aria": null,
+            "onclick": "ESUB='fed';render()"
+          }
+        ]
+      }
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "route": "Energy",
+      "name": "The nation",
+      "stateEqual": true,
+      "detail": {
+        "screen": "Energy",
+        "mainText": "GRID OPERATIONS\nOhio · national comparison\nQ2 2027\nYour grid\nThe nation\nPolicy\nClean power share\nCoal share\nElectricity price\nSpare capacity\nCO₂ per person\nCLEAN POWER SHARE BY STATE\nAL\nAK\nAZ\nCO\nFL\nGA\nIN\nKS\nME\nMN\nNC\nND\nOK\nPA\nSD\nTX\nWY\nMO\nWV\nIL\nNM\nAR\nC",
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "txt": "Your grid",
+            "aria": null,
+            "onclick": "ENSUB='st';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "The nation",
+            "aria": null,
+            "onclick": "ENSUB='map';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Policy",
+            "aria": null,
+            "onclick": "ENSUB='law';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Clean power share",
+            "aria": null,
+            "onclick": "ENMET='clean';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Coal share",
+            "aria": null,
+            "onclick": "ENMET='coal';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Electricity price",
+            "aria": null,
+            "onclick": "ENMET='price';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Spare capacity",
+            "aria": null,
+            "onclick": "ENMET='rm';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "CO₂ per person",
+            "aria": null,
+            "onclick": "ENMET='co2';render()"
+          },
+          {
+            "tag": "path",
+            "aria": "Alabama: 35.0%",
+            "onclick": "enPick('AL')"
+          },
+          {
+            "tag": "path",
+            "aria": "Alaska: 43.0%",
+            "onclick": "enPick('AK')"
+          },
+          {
+            "tag": "path",
+            "aria": "Arizona: 41.0%",
+            "onclick": "enPick('AZ')"
+          },
+          {
+            "tag": "path",
+            "aria": "Colorado: 33.0%",
+            "onclick": "enPick('CO')"
+          },
+          {
+            "tag": "path",
+            "aria": "Florida: 18.0%",
+            "onclick": "enPick('FL')"
+          },
+          {
+            "tag": "path",
+            "aria": "Georgia: 33.0%",
+            "onclick": "enPick('GA')"
+          },
+          {
+            "tag": "path",
+            "aria": "Indiana: 11.0%",
+            "onclick": "enPick('IN')"
+          },
+          {
+            "tag": "path",
+            "aria": "Kansas: 54.0%",
+            "onclick": "enPick('KS')"
+          },
+          {
+            "tag": "path",
+            "aria": "Maine: 33.0%",
+            "onclick": "enPick('ME')"
+          },
+          {
+            "tag": "path",
+            "aria": "Massachusetts: 19.0%",
+            "onclick": "enPick('MA')"
+          },
+          {
+            "tag": "path",
+            "aria": "Minnesota: 53.0%",
+            "onclick": "enPick('MN')"
+          },
+          {
+            "tag": "path",
+            "aria": "New Jersey: 43.0%",
+            "onclick": "enPick('NJ')"
+          },
+          {
+            "tag": "path",
+            "aria": "North Carolina: 44.0%",
+            "onclick": "enPick('NC')"
+          },
+          {
+            "tag": "path",
+            "aria": "North Dakota: 41.0%",
+            "onclick": "enPick('ND')"
+          },
+          {
+            "tag": "path",
+            "aria": "Oklahoma: 38.0%",
+            "onclick": "enPick('OK')"
+          },
+          {
+            "tag": "path",
+            "aria": "Pennsylvania: 36.0%",
+            "onclick": "enPick('PA')"
+          },
+          {
+            "tag": "path",
+            "aria": "South Dakota: 38.0%",
+            "onclick": "enPick('SD')"
+          },
+          {
+            "tag": "path",
+            "aria": "Texas: 37.0%",
+            "onclick": "enPick('TX')"
+          },
+          {
+            "tag": "path",
+            "aria": "Wyoming: 22.0%",
+            "onclick": "enPick('WY')"
+          },
+          {
+            "tag": "path",
+            "aria": "Connecticut: 42.0%",
+            "onclick": "enPick('CT')"
+          },
+          {
+            "tag": "path",
+            "aria": "Missouri: 22.0%",
+            "onclick": "enPick('MO')"
+          },
+          {
+            "tag": "path",
+            "aria": "West Virginia: 4.0%",
+            "onclick": "enPick('WV')"
+          },
+          {
+            "tag": "path",
+            "aria": "Illinois: 56.0%",
+            "onclick": "enPick('IL')"
+          },
+          {
+            "tag": "path",
+            "aria": "New Mexico: 24.0%",
+            "onclick": "enPick('NM')"
+          },
+          {
+            "tag": "path",
+            "aria": "Arkansas: 34.0%",
+            "onclick": "enPick('AR')"
+          },
+          {
+            "tag": "path",
+            "aria": "California: 53.0%",
+            "onclick": "enPick('CA')"
+          },
+          {
+            "tag": "path",
+            "aria": "Delaware: 46.0%",
+            "onclick": "enPick('DE')"
+          },
+          {
+            "tag": "path",
+            "aria": "District of Columbia",
+            "onclick": "enPick('DC')"
+          },
+          {
+            "tag": "path",
+            "aria": "Hawaii: 38.0%",
+            "onclick": "enPick('HI')"
+          },
+          {
+            "tag": "path",
+            "aria": "Iowa: 45.0%",
+            "onclick": "enPick('IA')"
+          },
+          {
+            "tag": "path",
+            "aria": "Kentucky: 3.0%",
+            "onclick": "enPick('KY')"
+          },
+          {
+            "tag": "path",
+            "aria": "Maryland: 54.0%",
+            "onclick": "enPick('MD')"
+          },
+          {
+            "tag": "path",
+            "aria": "Michigan: 37.0%",
+            "onclick": "enPick('MI')"
+          },
+          {
+            "tag": "path",
+            "aria": "Mississippi: 39.0%",
+            "onclick": "enPick('MS')"
+          },
+          {
+            "tag": "path",
+            "aria": "Montana: 43.0%",
+            "onclick": "enPick('MT')"
+          },
+          {
+            "tag": "path",
+            "aria": "New Hampshire: 37.0%",
+            "onclick": "enPick('NH')"
+          },
+          {
+            "tag": "path",
+            "aria": "New York: 57.0%",
+            "onclick": "enPick('NY')"
+          },
+          {
+            "tag": "path",
+            "aria": "Ohio: 19.0%",
+            "onclick": "enPick('OH')"
+          },
+          {
+            "tag": "path",
+            "aria": "Oregon: 70.0%",
+            "onclick": "enPick('OR')"
+          },
+          {
+            "tag": "path",
+            "aria": "Tennessee: 50.0%",
+            "onclick": "enPick('TN')"
+          },
+          {
+            "tag": "path",
+            "aria": "Utah: 14.0%",
+            "onclick": "enPick('UT')"
+          },
+          {
+            "tag": "path",
+            "aria": "Virginia: 35.0%",
+            "onclick": "enPick('VA')"
+          },
+          {
+            "tag": "path",
+            "aria": "Washington: 82.0%",
+            "onclick": "enPick('WA')"
+          },
+          {
+            "tag": "path",
+            "aria": "Wisconsin: 24.0%",
+            "onclick": "enPick('WI')"
+          },
+          {
+            "tag": "path",
+            "aria": "Nebraska: 36.0%",
+            "onclick": "enPick('NE')"
+          },
+          {
+            "tag": "path",
+            "aria": "South Carolina: 56.0%",
+            "onclick": "enPick('SC')"
+          },
+          {
+            "tag": "path",
+            "aria": "Idaho: 81.0%",
+            "onclick": "enPick('ID')"
+          },
+          {
+            "tag": "path",
+            "aria": "Nevada: 24.0%",
+            "onclick": "enPick('NV')"
+          },
+          {
+            "tag": "path",
+            "aria": "Vermont: 36.0%",
+            "onclick": "enPick('VT')"
+          },
+          {
+            "tag": "path",
+            "aria": "Louisiana: 24.0%",
+            "onclick": "enPick('LA')"
+          },
+          {
+            "tag": "path",
+            "aria": "Rhode Island: 46.0%",
+            "onclick": "enPick('RI')"
+          }
+        ]
+      }
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "route": "Energy",
+      "name": "Policy",
+      "stateEqual": true,
+      "detail": {
+        "screen": "Energy",
+        "mainText": "GRID OPERATIONS\nOhio · policy agenda\nQ2 2027\nYour grid\nThe nation\nPolicy\nDRAFT AN ENERGY BILL\n\nEach button writes a ready bill on the Drafting tab, sized for your state. The analysis there says what it changes and, as important, what it cannot change",
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "txt": "Your grid",
+            "aria": null,
+            "onclick": "ENSUB='st';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "The nation",
+            "aria": null,
+            "onclick": "ENSUB='map';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Policy",
+            "aria": null,
+            "onclick": "ENSUB='law';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Draft",
+            "aria": null,
+            "onclick": "eDraft(0)"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Draft",
+            "aria": null,
+            "onclick": "eDraft(1)"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Draft",
+            "aria": null,
+            "onclick": "eDraft(2)"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Draft",
+            "aria": null,
+            "onclick": "eDraft(3)"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Draft",
+            "aria": null,
+            "onclick": "eDraft(4)"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Draft",
+            "aria": null,
+            "onclick": "eDraft(5)"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Draft",
+            "aria": null,
+            "onclick": "eDraft(6)"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Draft",
+            "aria": null,
+            "onclick": "eDraft(7)"
+          }
+        ]
+      }
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "route": "Energy",
+      "name": "Your grid",
+      "stateEqual": true,
+      "detail": {
+        "screen": "Energy",
+        "mainText": "GRID OPERATIONS\nOhio · electricity system\nQ2 2027\nYour grid\nThe nation\nPolicy\nELECTRICITY PRICE\n12.0¢\nper kWh · bill $1,322/yr\nSPARE CAPACITY\n20%\nat the summer peak\nCLEAN POWER\n19%\nof generation\nEMISSIONS\n77.6 Mt\nCO₂ a year\nOUTAGES\n7 min\nper customer",
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "txt": "Your grid",
+            "aria": null,
+            "onclick": "ENSUB='st';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "The nation",
+            "aria": null,
+            "onclick": "ENSUB='map';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Policy",
+            "aria": null,
+            "onclick": "ENSUB='law';render()"
+          }
+        ]
+      }
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "route": "History",
+      "name": "The world",
+      "stateEqual": true,
+      "detail": {
+        "screen": "History",
+        "mainText": "REPUBLIC ARCHIVES\nNational almanac\nQ2 2027\nYour career\nThe world\nTHE RECORD\n\nEvery election, law, ruling and crisis the world has produced since 2027, 8 entries so far. You are one participant among many: the other states keep legislating, switching ",
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "txt": "Your career",
+            "aria": null,
+            "onclick": "hSet('me')"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "The world",
+            "aria": null,
+            "onclick": "hSet('world')"
+          },
+          {
+            "tag": "SELECT",
+            "txt": "All states\nAlaska\nAlabama\nArkansas\nArizona\nCalifornia\nColorado\nConnecticut\nDelaware\nFlorida\nGeorgia\n",
+            "aria": null,
+            "onclick": null
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Frances Kim",
+            "aria": null,
+            "onclick": "openPro(50041)"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Maya Petrov",
+            "aria": null,
+            "onclick": "openPro(50065)"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Opal Zimmer",
+            "aria": null,
+            "onclick": "openPro(50021)"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Robin Hughes",
+            "aria": null,
+            "onclick": "openPro(50009)"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Hannah Sutter",
+            "aria": null,
+            "onclick": "openPro(4)"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Jamie Whitfield",
+            "aria": null,
+            "onclick": "openPro(21)"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Harold Voss",
+            "aria": null,
+            "onclick": "openPro(45)"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Jamie Whitfield",
+            "aria": null,
+            "onclick": "openPro(21)"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Mateo Dunn",
+            "aria": null,
+            "onclick": "openPro(63)"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Open",
+            "aria": null,
+            "onclick": "alSet('s','CO')"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Open",
+            "aria": null,
+            "onclick": "alSet('s','GA')"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Open",
+            "aria": null,
+            "onclick": "alSet('s','IN')"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Open",
+            "aria": null,
+            "onclick": "alSet('s','MI')"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Open",
+            "aria": null,
+            "onclick": "alSet('s','MT')"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Open",
+            "aria": null,
+            "onclick": "alSet('s','RI')"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Open",
+            "aria": null,
+            "onclick": "alSet('s','TX')"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Open",
+            "aria": null,
+            "onclick": "alSet('s','WA')"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Open",
+            "aria": null,
+            "onclick": "alSet('s','AL')"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Open",
+            "aria": null,
+            "onclick": "alSet('s','AK')"
+          }
+        ]
+      }
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "route": "History",
+      "name": "Your career",
+      "stateEqual": true,
+      "detail": {
+        "screen": "History",
+        "mainText": "REPUBLIC ARCHIVES\nPersonal political record\nQ2 2027\nYour career\nThe world\nDANA WHITFIELD: YOUR RECORD\n\nState Representative · 0 years in public life · 0 bills introduced.\n\n0\nlaws enacted\n0\nroll calls\n–\nattendance\n–\nwith your party\n0 / 0\npromises kept",
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "txt": "Your career",
+            "aria": null,
+            "onclick": "hSet('me')"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "The world",
+            "aria": null,
+            "onclick": "hSet('world')"
+          }
+        ]
+      }
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "route": "Nation",
+      "name": "Average pay metric",
+      "stateEqual": true,
+      "detail": {
+        "screen": "State",
+        "mainText": "THE NATION\nThe fifty states\n\nClick a state to see who governs it and what it has done.\n\nUNION\n50\nStates · Ohio selected at home\nTHE UNITED STATES\nPartisan lean\nUnemployment\nPoverty\nHousing costs\nFinancial hardship\nNet migration\nVoter mood\nAL\nAK\nAZ\nCO",
+        "controls": [
+          {
+            "tag": "SELECT",
+            "txt": "Partisan lean\nUnemployment\nPoverty\nHousing costs\nFinancial hardship\nNet migration\nVoter mood",
+            "aria": "National map metric",
+            "onclick": null
+          },
+          {
+            "tag": "path",
+            "aria": "Alabama: 4.0",
+            "onclick": "selSt('AL')"
+          },
+          {
+            "tag": "path",
+            "aria": "Alaska: 4.3",
+            "onclick": "selSt('AK')"
+          },
+          {
+            "tag": "path",
+            "aria": "Arizona: 4.3",
+            "onclick": "selSt('AZ')"
+          },
+          {
+            "tag": "path",
+            "aria": "Colorado: 4.0",
+            "onclick": "selSt('CO')"
+          },
+          {
+            "tag": "path",
+            "aria": "Florida: 4.3",
+            "onclick": "selSt('FL')"
+          },
+          {
+            "tag": "path",
+            "aria": "Georgia: 4.1",
+            "onclick": "selSt('GA')"
+          },
+          {
+            "tag": "path",
+            "aria": "Indiana: 4.1",
+            "onclick": "selSt('IN')"
+          },
+          {
+            "tag": "path",
+            "aria": "Kansas: 4.0",
+            "onclick": "selSt('KS')"
+          },
+          {
+            "tag": "path",
+            "aria": "Maine: 4.1",
+            "onclick": "selSt('ME')"
+          },
+          {
+            "tag": "path",
+            "aria": "Massachusetts: 4.0",
+            "onclick": "selSt('MA')"
+          },
+          {
+            "tag": "path",
+            "aria": "Minnesota: 4.2",
+            "onclick": "selSt('MN')"
+          },
+          {
+            "tag": "path",
+            "aria": "New Jersey: 4.0",
+            "onclick": "selSt('NJ')"
+          },
+          {
+            "tag": "path",
+            "aria": "North Carolina: 4.0",
+            "onclick": "selSt('NC')"
+          },
+          {
+            "tag": "path",
+            "aria": "North Dakota: 4.0",
+            "onclick": "selSt('ND')"
+          },
+          {
+            "tag": "path",
+            "aria": "Oklahoma: 4.0",
+            "onclick": "selSt('OK')"
+          },
+          {
+            "tag": "path",
+            "aria": "Pennsylvania: 4.3",
+            "onclick": "selSt('PA')"
+          },
+          {
+            "tag": "path",
+            "aria": "South Dakota: 4.0",
+            "onclick": "selSt('SD')"
+          },
+          {
+            "tag": "path",
+            "aria": "Texas: 4.0",
+            "onclick": "selSt('TX')"
+          },
+          {
+            "tag": "path",
+            "aria": "Wyoming: 4.0",
+            "onclick": "selSt('WY')"
+          },
+          {
+            "tag": "path",
+            "aria": "Connecticut: 4.3",
+            "onclick": "selSt('CT')"
+          },
+          {
+            "tag": "path",
+            "aria": "Missouri: 4.3",
+            "onclick": "selSt('MO')"
+          },
+          {
+            "tag": "path",
+            "aria": "West Virginia: 4.2",
+            "onclick": "selSt('WV')"
+          },
+          {
+            "tag": "path",
+            "aria": "Illinois: 4.0",
+            "onclick": "selSt('IL')"
+          },
+          {
+            "tag": "path",
+            "aria": "New Mexico: 4.1",
+            "onclick": "selSt('NM')"
+          },
+          {
+            "tag": "path",
+            "aria": "Arkansas: 4.1",
+            "onclick": "selSt('AR')"
+          },
+          {
+            "tag": "path",
+            "aria": "California: 4.2",
+            "onclick": "selSt('CA')"
+          },
+          {
+            "tag": "path",
+            "aria": "Delaware: 4.4",
+            "onclick": "selSt('DE')"
+          },
+          {
+            "tag": "path",
+            "aria": "District of Columbia",
+            "onclick": "selSt('DC')"
+          },
+          {
+            "tag": "path",
+            "aria": "Hawaii: 4.0",
+            "onclick": "selSt('HI')"
+          },
+          {
+            "tag": "path",
+            "aria": "Iowa: 4.3",
+            "onclick": "selSt('IA')"
+          },
+          {
+            "tag": "path",
+            "aria": "Kentucky: 4.1",
+            "onclick": "selSt('KY')"
+          },
+          {
+            "tag": "path",
+            "aria": "Maryland: 4.0",
+            "onclick": "selSt('MD')"
+          },
+          {
+            "tag": "path",
+            "aria": "Michigan: 4.2",
+            "onclick": "selSt('MI')"
+          },
+          {
+            "tag": "path",
+            "aria": "Mississippi: 4.0",
+            "onclick": "selSt('MS')"
+          },
+          {
+            "tag": "path",
+            "aria": "Montana: 4.1",
+            "onclick": "selSt('MT')"
+          },
+          {
+            "tag": "path",
+            "aria": "New Hampshire: 4.0",
+            "onclick": "selSt('NH')"
+          },
+          {
+            "tag": "path",
+            "aria": "New York: 4.0",
+            "onclick": "selSt('NY')"
+          },
+          {
+            "tag": "path",
+            "aria": "Ohio: 4.9",
+            "onclick": "selSt('OH')"
+          },
+          {
+            "tag": "path",
+            "aria": "Oregon: 4.2",
+            "onclick": "selSt('OR')"
+          },
+          {
+            "tag": "path",
+            "aria": "Tennessee: 4.1",
+            "onclick": "selSt('TN')"
+          },
+          {
+            "tag": "path",
+            "aria": "Utah: 4.2",
+            "onclick": "selSt('UT')"
+          },
+          {
+            "tag": "path",
+            "aria": "Virginia: 4.0",
+            "onclick": "selSt('VA')"
+          },
+          {
+            "tag": "path",
+            "aria": "Washington: 4.1",
+            "onclick": "selSt('WA')"
+          },
+          {
+            "tag": "path",
+            "aria": "Wisconsin: 4.2",
+            "onclick": "selSt('WI')"
+          },
+          {
+            "tag": "path",
+            "aria": "Nebraska: 4.0",
+            "onclick": "selSt('NE')"
+          },
+          {
+            "tag": "path",
+            "aria": "South Carolina: 4.0",
+            "onclick": "selSt('SC')"
+          },
+          {
+            "tag": "path",
+            "aria": "Idaho: 4.2",
+            "onclick": "selSt('ID')"
+          },
+          {
+            "tag": "path",
+            "aria": "Nevada: 4.0",
+            "onclick": "selSt('NV')"
+          },
+          {
+            "tag": "path",
+            "aria": "Vermont: 4.2",
+            "onclick": "selSt('VT')"
+          },
+          {
+            "tag": "path",
+            "aria": "Louisiana: 4.0",
+            "onclick": "selSt('LA')"
+          },
+          {
+            "tag": "path",
+            "aria": "Rhode Island: 4.1",
+            "onclick": "selSt('RI')"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Unemployment\n4.9%\nView trend →",
+            "aria": null,
+            "onclick": "kp='u';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Average pay\n$69.3k\n✓ Showing trend",
+            "aria": null,
+            "onclick": "kp='w';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Poverty\n11.2%\nView trend →",
+            "aria": null,
+            "onclick": "kp='pov';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Housing cost ratio\n6.71\nView trend →",
+            "aria": null,
+            "onclick": "kp='h';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Population\n11.80M\nView trend →",
+            "aria": null,
+            "onclick": "kp='pop';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Rainy-day fund\n$210 each\nView trend →",
+            "aria": null,
+            "onclick": "kp='b';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Run 30-year stress test",
+            "aria": null,
+            "onclick": "stress()"
+          }
+        ]
+      }
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "route": "Press",
+      "name": "Poll Watch",
+      "stateEqual": true,
+      "detail": {
+        "screen": "News",
+        "mainText": "The Capitol Ledger\nCommonwealth Herald\nThe Free Dispatch\nPoll Watch\nPrint\nBroadcast\nOriginal\nPublic opinion\nPoll Watch\nOhio edition\nQ2 2027\nOverview\nPoll archive\nDetailed analysis\nDana Whitfield · Fox Run\nBALLOT ESTIMATE · FOX RUN\nLegislative seat · ",
+        "controls": []
+      }
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "route": "Press",
+      "name": "The Capitol Ledger",
+      "stateEqual": true,
+      "detail": {
+        "screen": "News",
+        "mainText": "The Capitol Ledger\nCommonwealth Herald\nThe Free Dispatch\nPoll Watch\nPrint\nBroadcast\nOriginal\nIndependent · Since the first session\nThe Capitol Ledger\nOhio edition\nQ2 2027\nFront page\nOhio\nNational\nAll stories\nDana Whitfield · OH\nPOLITICS Q2 2027\nAvery",
+        "controls": []
+      }
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "route": "Press",
+      "name": "Commonwealth Herald",
+      "stateEqual": true,
+      "detail": {
+        "screen": "News",
+        "mainText": "The Capitol Ledger\nCommonwealth Herald\nThe Free Dispatch\nPoll Watch\nPrint\nBroadcast\nOriginal\nProgressive daily\nCommonwealth Herald\nOhio edition\nQ2 2027\nFront page\nOhio\nNational\nAll stories\nDana Whitfield · OH\nPOLITICS Q2 2027\nAvery Brooks and Tamika ",
+        "controls": []
+      }
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "route": "Press",
+      "name": "The Free Dispatch",
+      "stateEqual": true,
+      "detail": {
+        "screen": "News",
+        "mainText": "The Capitol Ledger\nCommonwealth Herald\nThe Free Dispatch\nPoll Watch\nPrint\nBroadcast\nOriginal\nConservative weekly\nTHE FREE DISPATCH\nOhio edition\nQ2 2027\nFront page\nOhio\nNational\nAll stories\nDana Whitfield · OH\nPOLITICS Q2 2027\nAvery Brooks and Tamika ",
+        "controls": []
+      }
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "route": "Press",
+      "name": "Poll Watch focus → Escape",
+      "tipOn": "false",
+      "v": {
+        "menu": 0,
+        "screen": "News",
+        "tip": "true"
+      },
+      "stateEqual": true
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "route": "Economy",
+      "name": "Your state",
+      "stateEqual": true,
+      "detail": {
+        "screen": "Economy",
+        "mainText": "OFFICE OF ECONOMIC ANALYSIS\nOhio · economic conditions\nQ2 2027\nThe nation\nYour state\nFederal budget\nUNEMPLOYMENT\n4.9%\nstructural 4.0%\nAVERAGE PAY\n$69.3k\nreal +0.8%/yr\nPOVERTY\n11.2%\nhardship 24.2%\nHOME PRICE ÷ INCOME\n6.71\nrent −0.0%\nPOPULATION\n11.80M\n",
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "txt": "The nation",
+            "aria": null,
+            "onclick": "ESUB='ov';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Your state",
+            "aria": null,
+            "onclick": "ESUB='st';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Federal budget",
+            "aria": null,
+            "onclick": "ESUB='fed';render()"
+          }
+        ]
+      }
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "route": "Economy",
+      "name": "Federal budget",
+      "stateEqual": true,
+      "detail": {
+        "screen": "Economy",
+        "mainText": "OFFICE OF ECONOMIC ANALYSIS\nFederal fiscal report\nQ2 2027\nThe nation\nYour state\nFederal budget\nREVENUE\n$4.3T\n16.2% of GDP\nOUTLAYS\n$5.8T\n22.2% of GDP\nDEFICIT\n$1.6T\n6.0% of GDP\nDEBT\n$25.9T\n99% of GDP\nINTEREST\n$766B\n3.1% average rate\nOUTLOOK\nwatchful\nte",
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "txt": "The nation",
+            "aria": null,
+            "onclick": "ESUB='ov';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Your state",
+            "aria": null,
+            "onclick": "ESUB='st';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Federal budget",
+            "aria": null,
+            "onclick": "ESUB='fed';render()"
+          }
+        ]
+      }
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "route": "Economy",
+      "name": "The nation",
+      "stateEqual": true,
+      "detail": {
+        "screen": "Economy",
+        "mainText": "OFFICE OF ECONOMIC ANALYSIS\nNational economic outlook\nQ2 2027\nThe nation\nYour state\nFederal budget\nREAL GROWTH\n2.0%\nGDP $26.3T\nINFLATION\n2.3%\ntarget 2%\nUNEMPLOYMENT\n4.2%\nOH 4.9%\nFED POLICY RATE\n3.9%\nmortgage 6.6%\nCREDIT\n1.00\nnormal\nDEFICIT\n6.0% GDP\nd",
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "txt": "The nation",
+            "aria": null,
+            "onclick": "ESUB='ov';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Your state",
+            "aria": null,
+            "onclick": "ESUB='st';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Federal budget",
+            "aria": null,
+            "onclick": "ESUB='fed';render()"
+          }
+        ]
+      }
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "route": "Energy",
+      "name": "The nation",
+      "stateEqual": true,
+      "detail": {
+        "screen": "Energy",
+        "mainText": "GRID OPERATIONS\nOhio · national comparison\nQ2 2027\nYour grid\nThe nation\nPolicy\nClean power share\nCoal share\nElectricity price\nSpare capacity\nCO₂ per person\nCLEAN POWER SHARE BY STATE\nAL\nAK\nAZ\nCO\nFL\nGA\nIN\nKS\nME\nMN\nNC\nND\nOK\nPA\nSD\nTX\nWY\nMO\nWV\nIL\nNM\nAR\nC",
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "txt": "Your grid",
+            "aria": null,
+            "onclick": "ENSUB='st';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "The nation",
+            "aria": null,
+            "onclick": "ENSUB='map';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Policy",
+            "aria": null,
+            "onclick": "ENSUB='law';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Clean power share",
+            "aria": null,
+            "onclick": "ENMET='clean';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Coal share",
+            "aria": null,
+            "onclick": "ENMET='coal';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Electricity price",
+            "aria": null,
+            "onclick": "ENMET='price';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Spare capacity",
+            "aria": null,
+            "onclick": "ENMET='rm';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "CO₂ per person",
+            "aria": null,
+            "onclick": "ENMET='co2';render()"
+          },
+          {
+            "tag": "path",
+            "aria": "Alabama: 35.0%",
+            "onclick": "enPick('AL')"
+          },
+          {
+            "tag": "path",
+            "aria": "Alaska: 43.0%",
+            "onclick": "enPick('AK')"
+          },
+          {
+            "tag": "path",
+            "aria": "Arizona: 41.0%",
+            "onclick": "enPick('AZ')"
+          },
+          {
+            "tag": "path",
+            "aria": "Colorado: 33.0%",
+            "onclick": "enPick('CO')"
+          },
+          {
+            "tag": "path",
+            "aria": "Florida: 18.0%",
+            "onclick": "enPick('FL')"
+          },
+          {
+            "tag": "path",
+            "aria": "Georgia: 33.0%",
+            "onclick": "enPick('GA')"
+          },
+          {
+            "tag": "path",
+            "aria": "Indiana: 11.0%",
+            "onclick": "enPick('IN')"
+          },
+          {
+            "tag": "path",
+            "aria": "Kansas: 54.0%",
+            "onclick": "enPick('KS')"
+          },
+          {
+            "tag": "path",
+            "aria": "Maine: 33.0%",
+            "onclick": "enPick('ME')"
+          },
+          {
+            "tag": "path",
+            "aria": "Massachusetts: 19.0%",
+            "onclick": "enPick('MA')"
+          },
+          {
+            "tag": "path",
+            "aria": "Minnesota: 53.0%",
+            "onclick": "enPick('MN')"
+          },
+          {
+            "tag": "path",
+            "aria": "New Jersey: 43.0%",
+            "onclick": "enPick('NJ')"
+          },
+          {
+            "tag": "path",
+            "aria": "North Carolina: 44.0%",
+            "onclick": "enPick('NC')"
+          },
+          {
+            "tag": "path",
+            "aria": "North Dakota: 41.0%",
+            "onclick": "enPick('ND')"
+          },
+          {
+            "tag": "path",
+            "aria": "Oklahoma: 38.0%",
+            "onclick": "enPick('OK')"
+          },
+          {
+            "tag": "path",
+            "aria": "Pennsylvania: 36.0%",
+            "onclick": "enPick('PA')"
+          },
+          {
+            "tag": "path",
+            "aria": "South Dakota: 38.0%",
+            "onclick": "enPick('SD')"
+          },
+          {
+            "tag": "path",
+            "aria": "Texas: 37.0%",
+            "onclick": "enPick('TX')"
+          },
+          {
+            "tag": "path",
+            "aria": "Wyoming: 22.0%",
+            "onclick": "enPick('WY')"
+          },
+          {
+            "tag": "path",
+            "aria": "Connecticut: 42.0%",
+            "onclick": "enPick('CT')"
+          },
+          {
+            "tag": "path",
+            "aria": "Missouri: 22.0%",
+            "onclick": "enPick('MO')"
+          },
+          {
+            "tag": "path",
+            "aria": "West Virginia: 4.0%",
+            "onclick": "enPick('WV')"
+          },
+          {
+            "tag": "path",
+            "aria": "Illinois: 56.0%",
+            "onclick": "enPick('IL')"
+          },
+          {
+            "tag": "path",
+            "aria": "New Mexico: 24.0%",
+            "onclick": "enPick('NM')"
+          },
+          {
+            "tag": "path",
+            "aria": "Arkansas: 34.0%",
+            "onclick": "enPick('AR')"
+          },
+          {
+            "tag": "path",
+            "aria": "California: 53.0%",
+            "onclick": "enPick('CA')"
+          },
+          {
+            "tag": "path",
+            "aria": "Delaware: 46.0%",
+            "onclick": "enPick('DE')"
+          },
+          {
+            "tag": "path",
+            "aria": "District of Columbia",
+            "onclick": "enPick('DC')"
+          },
+          {
+            "tag": "path",
+            "aria": "Hawaii: 38.0%",
+            "onclick": "enPick('HI')"
+          },
+          {
+            "tag": "path",
+            "aria": "Iowa: 45.0%",
+            "onclick": "enPick('IA')"
+          },
+          {
+            "tag": "path",
+            "aria": "Kentucky: 3.0%",
+            "onclick": "enPick('KY')"
+          },
+          {
+            "tag": "path",
+            "aria": "Maryland: 54.0%",
+            "onclick": "enPick('MD')"
+          },
+          {
+            "tag": "path",
+            "aria": "Michigan: 37.0%",
+            "onclick": "enPick('MI')"
+          },
+          {
+            "tag": "path",
+            "aria": "Mississippi: 39.0%",
+            "onclick": "enPick('MS')"
+          },
+          {
+            "tag": "path",
+            "aria": "Montana: 43.0%",
+            "onclick": "enPick('MT')"
+          },
+          {
+            "tag": "path",
+            "aria": "New Hampshire: 37.0%",
+            "onclick": "enPick('NH')"
+          },
+          {
+            "tag": "path",
+            "aria": "New York: 57.0%",
+            "onclick": "enPick('NY')"
+          },
+          {
+            "tag": "path",
+            "aria": "Ohio: 19.0%",
+            "onclick": "enPick('OH')"
+          },
+          {
+            "tag": "path",
+            "aria": "Oregon: 70.0%",
+            "onclick": "enPick('OR')"
+          },
+          {
+            "tag": "path",
+            "aria": "Tennessee: 50.0%",
+            "onclick": "enPick('TN')"
+          },
+          {
+            "tag": "path",
+            "aria": "Utah: 14.0%",
+            "onclick": "enPick('UT')"
+          },
+          {
+            "tag": "path",
+            "aria": "Virginia: 35.0%",
+            "onclick": "enPick('VA')"
+          },
+          {
+            "tag": "path",
+            "aria": "Washington: 82.0%",
+            "onclick": "enPick('WA')"
+          },
+          {
+            "tag": "path",
+            "aria": "Wisconsin: 24.0%",
+            "onclick": "enPick('WI')"
+          },
+          {
+            "tag": "path",
+            "aria": "Nebraska: 36.0%",
+            "onclick": "enPick('NE')"
+          },
+          {
+            "tag": "path",
+            "aria": "South Carolina: 56.0%",
+            "onclick": "enPick('SC')"
+          },
+          {
+            "tag": "path",
+            "aria": "Idaho: 81.0%",
+            "onclick": "enPick('ID')"
+          },
+          {
+            "tag": "path",
+            "aria": "Nevada: 24.0%",
+            "onclick": "enPick('NV')"
+          },
+          {
+            "tag": "path",
+            "aria": "Vermont: 36.0%",
+            "onclick": "enPick('VT')"
+          },
+          {
+            "tag": "path",
+            "aria": "Louisiana: 24.0%",
+            "onclick": "enPick('LA')"
+          },
+          {
+            "tag": "path",
+            "aria": "Rhode Island: 46.0%",
+            "onclick": "enPick('RI')"
+          }
+        ]
+      }
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "route": "Energy",
+      "name": "Policy",
+      "stateEqual": true,
+      "detail": {
+        "screen": "Energy",
+        "mainText": "GRID OPERATIONS\nOhio · policy agenda\nQ2 2027\nYour grid\nThe nation\nPolicy\nDRAFT AN ENERGY BILL\n\nEach button writes a ready bill on the Drafting tab, sized for your state. The analysis there says what it changes and, as important, what it cannot change",
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "txt": "Your grid",
+            "aria": null,
+            "onclick": "ENSUB='st';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "The nation",
+            "aria": null,
+            "onclick": "ENSUB='map';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Policy",
+            "aria": null,
+            "onclick": "ENSUB='law';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Draft",
+            "aria": null,
+            "onclick": "eDraft(0)"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Draft",
+            "aria": null,
+            "onclick": "eDraft(1)"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Draft",
+            "aria": null,
+            "onclick": "eDraft(2)"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Draft",
+            "aria": null,
+            "onclick": "eDraft(3)"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Draft",
+            "aria": null,
+            "onclick": "eDraft(4)"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Draft",
+            "aria": null,
+            "onclick": "eDraft(5)"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Draft",
+            "aria": null,
+            "onclick": "eDraft(6)"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Draft",
+            "aria": null,
+            "onclick": "eDraft(7)"
+          }
+        ]
+      }
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "route": "Energy",
+      "name": "Your grid",
+      "stateEqual": true,
+      "detail": {
+        "screen": "Energy",
+        "mainText": "GRID OPERATIONS\nOhio · electricity system\nQ2 2027\nYour grid\nThe nation\nPolicy\nELECTRICITY PRICE\n12.0¢\nper kWh · bill $1,322/yr\nSPARE CAPACITY\n20%\nat the summer peak\nCLEAN POWER\n19%\nof generation\nEMISSIONS\n77.6 Mt\nCO₂ a year\nOUTAGES\n7 min\nper customer",
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "txt": "Your grid",
+            "aria": null,
+            "onclick": "ENSUB='st';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "The nation",
+            "aria": null,
+            "onclick": "ENSUB='map';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Policy",
+            "aria": null,
+            "onclick": "ENSUB='law';render()"
+          }
+        ]
+      }
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "route": "History",
+      "name": "The world",
+      "stateEqual": true,
+      "detail": {
+        "screen": "History",
+        "mainText": "REPUBLIC ARCHIVES\nNational almanac\nQ2 2027\nYour career\nThe world\nTHE RECORD\n\nEvery election, law, ruling and crisis the world has produced since 2027, 8 entries so far. You are one participant among many: the other states keep legislating, switching ",
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "txt": "Your career",
+            "aria": null,
+            "onclick": "hSet('me')"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "The world",
+            "aria": null,
+            "onclick": "hSet('world')"
+          },
+          {
+            "tag": "SELECT",
+            "txt": "All states\nAlaska\nAlabama\nArkansas\nArizona\nCalifornia\nColorado\nConnecticut\nDelaware\nFlorida\nGeorgia\n",
+            "aria": null,
+            "onclick": null
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Frances Kim",
+            "aria": null,
+            "onclick": "openPro(50041)"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Maya Petrov",
+            "aria": null,
+            "onclick": "openPro(50065)"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Opal Zimmer",
+            "aria": null,
+            "onclick": "openPro(50021)"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Robin Hughes",
+            "aria": null,
+            "onclick": "openPro(50009)"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Hannah Sutter",
+            "aria": null,
+            "onclick": "openPro(4)"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Jamie Whitfield",
+            "aria": null,
+            "onclick": "openPro(21)"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Harold Voss",
+            "aria": null,
+            "onclick": "openPro(45)"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Jamie Whitfield",
+            "aria": null,
+            "onclick": "openPro(21)"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Mateo Dunn",
+            "aria": null,
+            "onclick": "openPro(63)"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Open",
+            "aria": null,
+            "onclick": "alSet('s','CO')"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Open",
+            "aria": null,
+            "onclick": "alSet('s','GA')"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Open",
+            "aria": null,
+            "onclick": "alSet('s','IN')"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Open",
+            "aria": null,
+            "onclick": "alSet('s','MI')"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Open",
+            "aria": null,
+            "onclick": "alSet('s','MT')"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Open",
+            "aria": null,
+            "onclick": "alSet('s','RI')"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Open",
+            "aria": null,
+            "onclick": "alSet('s','TX')"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Open",
+            "aria": null,
+            "onclick": "alSet('s','WA')"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Open",
+            "aria": null,
+            "onclick": "alSet('s','AL')"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Open",
+            "aria": null,
+            "onclick": "alSet('s','AK')"
+          }
+        ]
+      }
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "route": "History",
+      "name": "Your career",
+      "stateEqual": true,
+      "detail": {
+        "screen": "History",
+        "mainText": "REPUBLIC ARCHIVES\nPersonal political record\nQ2 2027\nYour career\nThe world\nDANA WHITFIELD: YOUR RECORD\n\nState Representative · 0 years in public life · 0 bills introduced.\n\n0\nlaws enacted\n0\nroll calls\n–\nattendance\n–\nwith your party\n0 / 0\npromises kept",
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "txt": "Your career",
+            "aria": null,
+            "onclick": "hSet('me')"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "The world",
+            "aria": null,
+            "onclick": "hSet('world')"
+          }
+        ]
+      }
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "route": "Nation",
+      "name": "Average pay metric",
+      "stateEqual": true,
+      "detail": {
+        "screen": "State",
+        "mainText": "THE NATION\nThe fifty states\n\nClick a state to see who governs it and what it has done.\n\nUNION\n50\nStates · Ohio selected at home\nTHE UNITED STATES\nPartisan lean\nUnemployment\nPoverty\nHousing costs\nFinancial hardship\nNet migration\nVoter mood\nAL\nAK\nAZ\nCO",
+        "controls": [
+          {
+            "tag": "SELECT",
+            "txt": "Partisan lean\nUnemployment\nPoverty\nHousing costs\nFinancial hardship\nNet migration\nVoter mood",
+            "aria": "National map metric",
+            "onclick": null
+          },
+          {
+            "tag": "path",
+            "aria": "Alabama: 4.0",
+            "onclick": "selSt('AL')"
+          },
+          {
+            "tag": "path",
+            "aria": "Alaska: 4.3",
+            "onclick": "selSt('AK')"
+          },
+          {
+            "tag": "path",
+            "aria": "Arizona: 4.3",
+            "onclick": "selSt('AZ')"
+          },
+          {
+            "tag": "path",
+            "aria": "Colorado: 4.0",
+            "onclick": "selSt('CO')"
+          },
+          {
+            "tag": "path",
+            "aria": "Florida: 4.3",
+            "onclick": "selSt('FL')"
+          },
+          {
+            "tag": "path",
+            "aria": "Georgia: 4.1",
+            "onclick": "selSt('GA')"
+          },
+          {
+            "tag": "path",
+            "aria": "Indiana: 4.1",
+            "onclick": "selSt('IN')"
+          },
+          {
+            "tag": "path",
+            "aria": "Kansas: 4.0",
+            "onclick": "selSt('KS')"
+          },
+          {
+            "tag": "path",
+            "aria": "Maine: 4.1",
+            "onclick": "selSt('ME')"
+          },
+          {
+            "tag": "path",
+            "aria": "Massachusetts: 4.0",
+            "onclick": "selSt('MA')"
+          },
+          {
+            "tag": "path",
+            "aria": "Minnesota: 4.2",
+            "onclick": "selSt('MN')"
+          },
+          {
+            "tag": "path",
+            "aria": "New Jersey: 4.0",
+            "onclick": "selSt('NJ')"
+          },
+          {
+            "tag": "path",
+            "aria": "North Carolina: 4.0",
+            "onclick": "selSt('NC')"
+          },
+          {
+            "tag": "path",
+            "aria": "North Dakota: 4.0",
+            "onclick": "selSt('ND')"
+          },
+          {
+            "tag": "path",
+            "aria": "Oklahoma: 4.0",
+            "onclick": "selSt('OK')"
+          },
+          {
+            "tag": "path",
+            "aria": "Pennsylvania: 4.3",
+            "onclick": "selSt('PA')"
+          },
+          {
+            "tag": "path",
+            "aria": "South Dakota: 4.0",
+            "onclick": "selSt('SD')"
+          },
+          {
+            "tag": "path",
+            "aria": "Texas: 4.0",
+            "onclick": "selSt('TX')"
+          },
+          {
+            "tag": "path",
+            "aria": "Wyoming: 4.0",
+            "onclick": "selSt('WY')"
+          },
+          {
+            "tag": "path",
+            "aria": "Connecticut: 4.3",
+            "onclick": "selSt('CT')"
+          },
+          {
+            "tag": "path",
+            "aria": "Missouri: 4.3",
+            "onclick": "selSt('MO')"
+          },
+          {
+            "tag": "path",
+            "aria": "West Virginia: 4.2",
+            "onclick": "selSt('WV')"
+          },
+          {
+            "tag": "path",
+            "aria": "Illinois: 4.0",
+            "onclick": "selSt('IL')"
+          },
+          {
+            "tag": "path",
+            "aria": "New Mexico: 4.1",
+            "onclick": "selSt('NM')"
+          },
+          {
+            "tag": "path",
+            "aria": "Arkansas: 4.1",
+            "onclick": "selSt('AR')"
+          },
+          {
+            "tag": "path",
+            "aria": "California: 4.2",
+            "onclick": "selSt('CA')"
+          },
+          {
+            "tag": "path",
+            "aria": "Delaware: 4.4",
+            "onclick": "selSt('DE')"
+          },
+          {
+            "tag": "path",
+            "aria": "District of Columbia",
+            "onclick": "selSt('DC')"
+          },
+          {
+            "tag": "path",
+            "aria": "Hawaii: 4.0",
+            "onclick": "selSt('HI')"
+          },
+          {
+            "tag": "path",
+            "aria": "Iowa: 4.3",
+            "onclick": "selSt('IA')"
+          },
+          {
+            "tag": "path",
+            "aria": "Kentucky: 4.1",
+            "onclick": "selSt('KY')"
+          },
+          {
+            "tag": "path",
+            "aria": "Maryland: 4.0",
+            "onclick": "selSt('MD')"
+          },
+          {
+            "tag": "path",
+            "aria": "Michigan: 4.2",
+            "onclick": "selSt('MI')"
+          },
+          {
+            "tag": "path",
+            "aria": "Mississippi: 4.0",
+            "onclick": "selSt('MS')"
+          },
+          {
+            "tag": "path",
+            "aria": "Montana: 4.1",
+            "onclick": "selSt('MT')"
+          },
+          {
+            "tag": "path",
+            "aria": "New Hampshire: 4.0",
+            "onclick": "selSt('NH')"
+          },
+          {
+            "tag": "path",
+            "aria": "New York: 4.0",
+            "onclick": "selSt('NY')"
+          },
+          {
+            "tag": "path",
+            "aria": "Ohio: 4.9",
+            "onclick": "selSt('OH')"
+          },
+          {
+            "tag": "path",
+            "aria": "Oregon: 4.2",
+            "onclick": "selSt('OR')"
+          },
+          {
+            "tag": "path",
+            "aria": "Tennessee: 4.1",
+            "onclick": "selSt('TN')"
+          },
+          {
+            "tag": "path",
+            "aria": "Utah: 4.2",
+            "onclick": "selSt('UT')"
+          },
+          {
+            "tag": "path",
+            "aria": "Virginia: 4.0",
+            "onclick": "selSt('VA')"
+          },
+          {
+            "tag": "path",
+            "aria": "Washington: 4.1",
+            "onclick": "selSt('WA')"
+          },
+          {
+            "tag": "path",
+            "aria": "Wisconsin: 4.2",
+            "onclick": "selSt('WI')"
+          },
+          {
+            "tag": "path",
+            "aria": "Nebraska: 4.0",
+            "onclick": "selSt('NE')"
+          },
+          {
+            "tag": "path",
+            "aria": "South Carolina: 4.0",
+            "onclick": "selSt('SC')"
+          },
+          {
+            "tag": "path",
+            "aria": "Idaho: 4.2",
+            "onclick": "selSt('ID')"
+          },
+          {
+            "tag": "path",
+            "aria": "Nevada: 4.0",
+            "onclick": "selSt('NV')"
+          },
+          {
+            "tag": "path",
+            "aria": "Vermont: 4.2",
+            "onclick": "selSt('VT')"
+          },
+          {
+            "tag": "path",
+            "aria": "Louisiana: 4.0",
+            "onclick": "selSt('LA')"
+          },
+          {
+            "tag": "path",
+            "aria": "Rhode Island: 4.1",
+            "onclick": "selSt('RI')"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Unemployment\n4.9%\nView trend →",
+            "aria": null,
+            "onclick": "kp='u';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Average pay\n$69.3k\n✓ Showing trend",
+            "aria": null,
+            "onclick": "kp='w';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Poverty\n11.2%\nView trend →",
+            "aria": null,
+            "onclick": "kp='pov';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Housing cost ratio\n6.71\nView trend →",
+            "aria": null,
+            "onclick": "kp='h';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Population\n11.80M\nView trend →",
+            "aria": null,
+            "onclick": "kp='pop';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Rainy-day fund\n$210 each\nView trend →",
+            "aria": null,
+            "onclick": "kp='b';render()"
+          },
+          {
+            "tag": "BUTTON",
+            "txt": "Run 30-year stress test",
+            "aria": null,
+            "onclick": "stress()"
+          }
+        ]
+      }
+    }
+  ],
+  "errors": []
+}

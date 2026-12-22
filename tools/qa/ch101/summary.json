@@ -1,0 +1,293 @@
+{
+  "before": {
+    "tiny": 8,
+    "clipped": 14,
+    "unnamed": 0,
+    "painted": 688,
+    "roster": 784,
+    "clipping_non_sr": 2,
+    "named": 2446,
+    "visible": 2446,
+    "routes": 120,
+    "runtime_errors": 0
+  },
+  "after": {
+    "tiny": 0,
+    "clipped": 12,
+    "unnamed": 0,
+    "painted": 688,
+    "roster": 784,
+    "clipping_non_sr": 0,
+    "named": 2428,
+    "visible": 2428,
+    "routes": 120,
+    "runtime_errors": 0
+  },
+  "paired_pass": 24,
+  "paired_total": 24,
+  "paired_errors": [],
+  "executive": [
+    [
+      1280,
+      0,
+      false,
+      true
+    ],
+    [
+      1280,
+      1,
+      false,
+      true
+    ],
+    [
+      1440,
+      0,
+      false,
+      true
+    ],
+    [
+      1440,
+      1,
+      false,
+      true
+    ],
+    [
+      1920,
+      0,
+      false,
+      true
+    ],
+    [
+      1920,
+      1,
+      false,
+      true
+    ],
+    [
+      2560,
+      0,
+      false,
+      true
+    ],
+    [
+      2560,
+      1,
+      false,
+      true
+    ]
+  ],
+  "justice": [
+    [
+      1280,
+      0,
+      3,
+      5
+    ],
+    [
+      1280,
+      1,
+      3,
+      5
+    ],
+    [
+      1440,
+      0,
+      5,
+      6
+    ],
+    [
+      1440,
+      1,
+      5,
+      6
+    ],
+    [
+      1920,
+      0,
+      6,
+      6
+    ],
+    [
+      1920,
+      1,
+      6,
+      6
+    ],
+    [
+      2560,
+      0,
+      6,
+      6
+    ],
+    [
+      2560,
+      1,
+      6,
+      6
+    ]
+  ],
+  "verdict": {
+    "complete_machine_evidence": true,
+    "machine_visual_clear": false,
+    "human_review_required": true,
+    "release_accepted": false,
+    "errors": [],
+    "findings": [
+      {
+        "w": 1280,
+        "q": 0,
+        "route": "People",
+        "flags": {
+          "roster_gaps": 12
+        }
+      },
+      {
+        "w": 1280,
+        "q": 0,
+        "route": "Executive",
+        "flags": {
+          "fallback": 1
+        }
+      },
+      {
+        "w": 1280,
+        "q": 1,
+        "route": "People",
+        "flags": {
+          "roster_gaps": 12
+        }
+      },
+      {
+        "w": 1280,
+        "q": 1,
+        "route": "Executive",
+        "flags": {
+          "fallback": 1
+        }
+      },
+      {
+        "w": 1440,
+        "q": 0,
+        "route": "People",
+        "flags": {
+          "roster_gaps": 12
+        }
+      },
+      {
+        "w": 1440,
+        "q": 0,
+        "route": "Executive",
+        "flags": {
+          "fallback": 4
+        }
+      },
+      {
+        "w": 1440,
+        "q": 1,
+        "route": "Stories",
+        "flags": {
+          "fallback": 2
+        }
+      },
+      {
+        "w": 1440,
+        "q": 1,
+        "route": "People",
+        "flags": {
+          "roster_gaps": 12
+        }
+      },
+      {
+        "w": 1440,
+        "q": 1,
+        "route": "Executive",
+        "flags": {
+          "fallback": 4
+        }
+      },
+      {
+        "w": 1920,
+        "q": 0,
+        "route": "People",
+        "flags": {
+          "roster_gaps": 12
+        }
+      },
+      {
+        "w": 1920,
+        "q": 0,
+        "route": "Executive",
+        "flags": {
+          "fallback": 7
+        }
+      },
+      {
+        "w": 1920,
+        "q": 1,
+        "route": "Stories",
+        "flags": {
+          "fallback": 3
+        }
+      },
+      {
+        "w": 1920,
+        "q": 1,
+        "route": "People",
+        "flags": {
+          "roster_gaps": 12
+        }
+      },
+      {
+        "w": 1920,
+        "q": 1,
+        "route": "Executive",
+        "flags": {
+          "fallback": 7
+        }
+      },
+      {
+        "w": 2560,
+        "q": 0,
+        "route": "People",
+        "flags": {
+          "roster_gaps": 12
+        }
+      },
+      {
+        "w": 2560,
+        "q": 0,
+        "route": "Executive",
+        "flags": {
+          "fallback": 7
+        }
+      },
+      {
+        "w": 2560,
+        "q": 1,
+        "route": "Stories",
+        "flags": {
+          "fallback": 3
+        }
+      },
+      {
+        "w": 2560,
+        "q": 1,
+        "route": "People",
+        "flags": {
+          "roster_gaps": 12
+        }
+      },
+      {
+        "w": 2560,
+        "q": 1,
+        "route": "Executive",
+        "flags": {
+          "fallback": 7
+        }
+      }
+    ]
+  },
+  "controls_pass": 21,
+  "receipt_sha256": "1b78b8d1e51eb0de52334a0fd0d73cb78dd0409a72f7190073e7b58e21707016",
+  "paired_sha256": "e7fcbbf33e4227e9d3560aa1362c98d12de2327f9dd5d5cafbbb7b3768fa55a6"
+}

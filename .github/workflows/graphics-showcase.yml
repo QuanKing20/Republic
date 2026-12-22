@@ -1,0 +1,64 @@
+name: Desktop graphics showcase qualification
+on:
+  push:
+    branches: [chatgpt/graphics-showcase-1220]
+    paths:
+      - 'desktop-preview/**'
+      - 'candidate-qa/graphics-showcase/**'
+      - '.github/workflows/graphics-showcase.yml'
+permissions:
+  contents: read
+concurrency:
+  group: graphics-showcase-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify the integrated graphics candidate
+        run: node candidate-qa/graphics-showcase/verify-graphics.cjs desktop-preview
+      - name: Install the pinned browser
+        shell: bash
+        run: |
+          npm install --prefix "$RUNNER_TEMP/republic-browser" --no-save --ignore-scripts playwright@1.62.1
+          echo "NODE_PATH=$RUNNER_TEMP/republic-browser/node_modules" >> "$GITHUB_ENV"
+          node "$RUNNER_TEMP/republic-browser/node_modules/playwright/cli.js" install --with-deps chromium
+      - name: Capture actual before and after frames and review interactions
+        env:
+          REPUBLIC_FRAME_LOG: '1'
+        run: node candidate-qa/graphics-showcase/graphics-review.cjs desktop-preview
+  compatibility:
+    if: contains(github.event.head_commit.message, '[qualify]')
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node candidate-qa/graphics-showcase/verify-graphics.cjs desktop-preview
+      - name: Install the pinned browser
+        shell: bash
+        run: |
+          npm install --prefix "$RUNNER_TEMP/republic-browser" --no-save --ignore-scripts playwright@1.62.1
+          echo "NODE_PATH=$RUNNER_TEMP/republic-browser/node_modules" >> "$GITHUB_ENV"
+          if [ "$RUNNER_OS" = "Linux" ]; then
+            node "$RUNNER_TEMP/republic-browser/node_modules/playwright/cli.js" install --with-deps chromium
+          else
+            node "$RUNNER_TEMP/republic-browser/node_modules/playwright/cli.js" install chromium
+          fi
+      - name: Preserve the existing portrait and desktop acceptance checks
+        run: node candidate-qa/browser-studio.cjs desktop-preview graphics-compatibility.json

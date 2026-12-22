@@ -1,0 +1,33 @@
+name: CH126 targeted report graphics
+on:
+  push:
+    branches: [chatgpt/studio-graphics-2041-1221]
+permissions:
+  contents: read
+jobs:
+  report-geometry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned native browser
+        run: |
+          npm install --prefix "$RUNNER_TEMP/republic-browser" --no-save --ignore-scripts playwright@1.62.1
+          echo "NODE_PATH=$RUNNER_TEMP/republic-browser/node_modules" >> "$GITHUB_ENV"
+          node "$RUNNER_TEMP/republic-browser/node_modules/playwright/cli.js" install --with-deps chromium
+      - name: Verify CH126 screenshots and same-state geometry
+        env:
+          STUDIO_SHOTS: studio-shots
+        run: node candidate-qa/ch126-graphics-browser.cjs desktop-preview ch126-graphics-receipt.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ch126-report-comparison
+          path: |
+            studio-shots
+            ch126-graphics-receipt.json

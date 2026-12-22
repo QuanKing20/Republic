@@ -1,0 +1,22 @@
+[
+  {
+    "name": "wrong archive",
+    "pass": true,
+    "error": "archive hash mismatch"
+  },
+  {
+    "name": "modified panel",
+    "pass": true,
+    "error": "unregistered panel"
+  },
+  {
+    "name": "duplicate key",
+    "pass": true,
+    "error": "duplicate JSON key: x"
+  },
+  {
+    "name": "existing output",
+    "pass": true,
+    "error": "[Errno 17] File exists: '/tmp/tmp8i9lfghq/existing'"
+  }
+]

@@ -1,0 +1,11 @@
+/* CH89 opt-in Office A: keep decisions next to the queue at compact desktop widths. */
+.dkv-a[data-ch89] .dk-qi{display:grid;place-items:center;border-radius:6px;color:var(--br)}
+.dkv-a[data-ch89] .dk-q b{overflow-wrap:anywhere}
+@media(min-width:1150px) and (max-width:1300px){
+ .dkv-a[data-ch89] .dk-triage{grid-template-columns:minmax(235px,.85fr) minmax(0,2.5fr);gap:12px}
+ .dkv-a[data-ch89] .dk-list{position:static;padding:10px;min-width:0}
+ .dkv-a[data-ch89] .dk-meters{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .dkv-a[data-ch89] .dk-meters>div{padding:8px 10px;min-width:0}
+ .dkv-a[data-ch89] .dk-read{padding:14px 16px;min-width:0}
+ .dkv-a[data-ch89] .dk-id{gap:12px;padding-bottom:8px}
+}

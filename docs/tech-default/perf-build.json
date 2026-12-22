@@ -1,0 +1,18 @@
+{
+  "input": "c8332613c3495dcacb325e7a888f830f3d540ec46aa8c0fc8d00a7f3ee79b46e",
+  "changed": {
+    "START-TECH.cjs": {
+      "before": "ba0074c27224b8c981e8e54999c24648349c3df1a2ec34a3b036d5524517225d",
+      "after": "32bf8d75b60ab9fce4cfa450587d5748f59403e7c741150c1bac512bb9efc523"
+    },
+    "TECH-INTEGRATED-GAME.json": {
+      "before": "cea1fb32ad4484d97a4c25cd340985bc068192826d5a2a8a6ae8b21e89422de2",
+      "after": "c3dfbe998fcd9c85d0df5f46fbea56eb833195f8f477bf8aed15ad8c09dda7c0"
+    },
+    "Game/src/util.js": {
+      "before": "747d39cd3726874ee639270effa049c917d075be6c008cc8acfc2e72d86768d5",
+      "after": "6ad162a6fa23020b25fb1732a6561ec2a4c3ef5c7f1351f1ce674dce9d7dbd81"
+    }
+  },
+  "unchanged": 901
+}

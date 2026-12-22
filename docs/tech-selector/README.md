@@ -1,0 +1,7 @@
+# TECH-SELECTOR: fail-closed local selective testing
+
+Exact CH106 repository HEAD 6483e23aedc39e7775759e4c067369da5ee328f6. Existing selector blob a777bc352bf5675147ef4896f9be6a14ed7a98ba. Independent from runtime/storage candidate; production game unaffected. Existing npm run test:changed workflow retained.
+
+Confirmed defect: git failures were converted to empty inventories, deleted/renamed tests could be skipped, and documentation/QA folder or .txt rules could ignore test-consumed machine-readable evidence. Non-ASCII tracked paths were C-quoted in name-only output. Patch uses NUL-separated diff with renames disabled to retain old/new endpoints, fails closed on both Git inventory errors, runs remaining full suite when test deleted, narrows prose exemption; machine-readable evidence falls back conservatively.
+
+10 focused tests against exact original and patched selector using real disposable Git repositories: original 3 pass / 7 fail, patched 10 pass / 0 fail. Normal clean-tree, documentation and changed-test shortcuts still pass. Run node --test tests/dev-selector-failclosed.test.js. No hosted full suite or speedup benchmark claimed. More conservative fallback may increase local run time for changed evidence; existing history/named mappings are heuristic, not a dependency completeness proof, and full integration gates must remain. Future improvement: measure observed per-test file dependency graphs and compare selection recall on deliberately mutated code before adopting stricter automated selection. 

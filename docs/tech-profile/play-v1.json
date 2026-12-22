@@ -1,0 +1,5763 @@
+{
+  "cases": [
+    {
+      "home": "OH",
+      "steps": [
+        {
+          "label": "wizard",
+          "q": 0,
+          "hash": "fc57d914a573641c362bda5f2466755082ad711a4dc7fd6931adf4d655fd37f9"
+        },
+        {
+          "label": "Office",
+          "q": 0,
+          "hash": "fc57d914a573641c362bda5f2466755082ad711a4dc7fd6931adf4d655fd37f9"
+        },
+        {
+          "label": "People",
+          "q": 0,
+          "hash": "fc57d914a573641c362bda5f2466755082ad711a4dc7fd6931adf4d655fd37f9"
+        },
+        {
+          "label": "Elections",
+          "q": 0,
+          "hash": "fc57d914a573641c362bda5f2466755082ad711a4dc7fd6931adf4d655fd37f9"
+        },
+        {
+          "label": "Legislature",
+          "q": 0,
+          "hash": "fc57d914a573641c362bda5f2466755082ad711a4dc7fd6931adf4d655fd37f9"
+        },
+        {
+          "label": "Draft",
+          "q": 0,
+          "hash": "fc57d914a573641c362bda5f2466755082ad711a4dc7fd6931adf4d655fd37f9"
+        },
+        {
+          "label": "Laws",
+          "q": 0,
+          "hash": "fc57d914a573641c362bda5f2466755082ad711a4dc7fd6931adf4d655fd37f9"
+        },
+        {
+          "label": "Executive",
+          "q": 0,
+          "hash": "fc57d914a573641c362bda5f2466755082ad711a4dc7fd6931adf4d655fd37f9"
+        },
+        {
+          "label": "Courts",
+          "q": 0,
+          "hash": "fc57d914a573641c362bda5f2466755082ad711a4dc7fd6931adf4d655fd37f9"
+        },
+        {
+          "label": "Justice",
+          "q": 0,
+          "hash": "fc57d914a573641c362bda5f2466755082ad711a4dc7fd6931adf4d655fd37f9"
+        },
+        {
+          "label": "State",
+          "q": 0,
+          "hash": "fc57d914a573641c362bda5f2466755082ad711a4dc7fd6931adf4d655fd37f9"
+        },
+        {
+          "label": "Economy",
+          "q": 0,
+          "hash": "fc57d914a573641c362bda5f2466755082ad711a4dc7fd6931adf4d655fd37f9"
+        },
+        {
+          "label": "Energy",
+          "q": 0,
+          "hash": "fc57d914a573641c362bda5f2466755082ad711a4dc7fd6931adf4d655fd37f9"
+        },
+        {
+          "label": "News",
+          "q": 0,
+          "hash": "fc57d914a573641c362bda5f2466755082ad711a4dc7fd6931adf4d655fd37f9"
+        },
+        {
+          "label": "History",
+          "q": 0,
+          "hash": "fc57d914a573641c362bda5f2466755082ad711a4dc7fd6931adf4d655fd37f9"
+        },
+        {
+          "label": "real-quarter",
+          "q": 1,
+          "hash": "382834fabc9af14e567c520b1a28222318fb2ca95995d15a35e623dbd94f73f6"
+        }
+      ],
+      "navigation": [
+        {
+          "tab": "Office",
+          "screen": "Office",
+          "broken": [],
+          "overflow": false
+        },
+        {
+          "tab": "People",
+          "screen": "People",
+          "broken": [],
+          "overflow": false
+        },
+        {
+          "tab": "Elections",
+          "screen": "Elections",
+          "broken": [],
+          "overflow": false
+        },
+        {
+          "tab": "Legislature",
+          "screen": "Legislature",
+          "broken": [],
+          "overflow": false
+        },
+        {
+          "tab": "Draft",
+          "screen": "Draft",
+          "broken": [],
+          "overflow": false
+        },
+        {
+          "tab": "Laws",
+          "screen": "Laws",
+          "broken": [],
+          "overflow": false
+        },
+        {
+          "tab": "Executive",
+          "screen": "Executive",
+          "broken": [],
+          "overflow": false
+        },
+        {
+          "tab": "Courts",
+          "screen": "Courts",
+          "broken": [],
+          "overflow": false
+        },
+        {
+          "tab": "Justice",
+          "screen": "Justice",
+          "broken": [],
+          "overflow": false
+        },
+        {
+          "tab": "State",
+          "screen": "State",
+          "broken": [],
+          "overflow": false
+        },
+        {
+          "tab": "Economy",
+          "screen": "Economy",
+          "broken": [],
+          "overflow": false
+        },
+        {
+          "tab": "Energy",
+          "screen": "Energy",
+          "broken": [],
+          "overflow": false
+        },
+        {
+          "tab": "News",
+          "screen": "News",
+          "broken": [],
+          "overflow": false
+        },
+        {
+          "tab": "History",
+          "screen": "History",
+          "broken": [],
+          "overflow": false
+        }
+      ],
+      "flags": {
+        "baseline": {
+          "idb": false,
+          "worker": false,
+          "ui": false,
+          "power": "off"
+        },
+        "profile": {
+          "idb": true,
+          "worker": true,
+          "ui": true,
+          "power": "off"
+        }
+      },
+      "continueExact": true,
+      "rollbackExact": true,
+      "after": "382834fabc9af14e567c520b1a28222318fb2ca95995d15a35e623dbd94f73f6",
+      "rollbackFlags": {
+        "ui": false,
+        "worker": false
+      }
+    },
+    {
+      "home": "CA",
+      "steps": [
+        {
+          "label": "wizard",
+          "q": 0,
+          "hash": "c90c3222b0bebf8721a9929f4e6e616d0e7921dd427349ff06dcc9b344f2c156"
+        },
+        {
+          "label": "Office",
+          "q": 0,
+          "hash": "c90c3222b0bebf8721a9929f4e6e616d0e7921dd427349ff06dcc9b344f2c156"
+        },
+        {
+          "label": "People",
+          "q": 0,
+          "hash": "c90c3222b0bebf8721a9929f4e6e616d0e7921dd427349ff06dcc9b344f2c156"
+        },
+        {
+          "label": "Elections",
+          "q": 0,
+          "hash": "c90c3222b0bebf8721a9929f4e6e616d0e7921dd427349ff06dcc9b344f2c156"
+        },
+        {
+          "label": "Legislature",
+          "q": 0,
+          "hash": "c90c3222b0bebf8721a9929f4e6e616d0e7921dd427349ff06dcc9b344f2c156"
+        },
+        {
+          "label": "Draft",
+          "q": 0,
+          "hash": "c90c3222b0bebf8721a9929f4e6e616d0e7921dd427349ff06dcc9b344f2c156"
+        },
+        {
+          "label": "Laws",
+          "q": 0,
+          "hash": "c90c3222b0bebf8721a9929f4e6e616d0e7921dd427349ff06dcc9b344f2c156"
+        },
+        {
+          "label": "Executive",
+          "q": 0,
+          "hash": "c90c3222b0bebf8721a9929f4e6e616d0e7921dd427349ff06dcc9b344f2c156"
+        },
+        {
+          "label": "Courts",
+          "q": 0,
+          "hash": "c90c3222b0bebf8721a9929f4e6e616d0e7921dd427349ff06dcc9b344f2c156"
+        },
+        {
+          "label": "Justice",
+          "q": 0,
+          "hash": "c90c3222b0bebf8721a9929f4e6e616d0e7921dd427349ff06dcc9b344f2c156"
+        },
+        {
+          "label": "State",
+          "q": 0,
+          "hash": "c90c3222b0bebf8721a9929f4e6e616d0e7921dd427349ff06dcc9b344f2c156"
+        },
+        {
+          "label": "Economy",
+          "q": 0,
+          "hash": "c90c3222b0bebf8721a9929f4e6e616d0e7921dd427349ff06dcc9b344f2c156"
+        },
+        {
+          "label": "Energy",
+          "q": 0,
+          "hash": "c90c3222b0bebf8721a9929f4e6e616d0e7921dd427349ff06dcc9b344f2c156"
+        },
+        {
+          "label": "News",
+          "q": 0,
+          "hash": "c90c3222b0bebf8721a9929f4e6e616d0e7921dd427349ff06dcc9b344f2c156"
+        },
+        {
+          "label": "History",
+          "q": 0,
+          "hash": "c90c3222b0bebf8721a9929f4e6e616d0e7921dd427349ff06dcc9b344f2c156"
+        },
+        {
+          "label": "real-quarter",
+          "q": 1,
+          "hash": "12a783c4971be6aa0ecb9ccb51fb937b798eb1ab372a951afd2be035bdd17655"
+        }
+      ],
+      "navigation": [
+        {
+          "tab": "Office",
+          "screen": "Office",
+          "broken": [],
+          "overflow": false
+        },
+        {
+          "tab": "People",
+          "screen": "People",
+          "broken": [],
+          "overflow": false
+        },
+        {
+          "tab": "Elections",
+          "screen": "Elections",
+          "broken": [],
+          "overflow": false
+        },
+        {
+          "tab": "Legislature",
+          "screen": "Legislature",
+          "broken": [],
+          "overflow": false
+        },
+        {
+          "tab": "Draft",
+          "screen": "Draft",
+          "broken": [],
+          "overflow": false
+        },
+        {
+          "tab": "Laws",
+          "screen": "Laws",
+          "broken": [],
+          "overflow": false
+        },
+        {
+          "tab": "Executive",
+          "screen": "Executive",
+          "broken": [],
+          "overflow": false
+        },
+        {
+          "tab": "Courts",
+          "screen": "Courts",
+          "broken": [],
+          "overflow": false
+        },
+        {
+          "tab": "Justice",
+          "screen": "Justice",
+          "broken": [],
+          "overflow": false
+        },
+        {
+          "tab": "State",
+          "screen": "State",
+          "broken": [],
+          "overflow": false
+        },
+        {
+          "tab": "Economy",
+          "screen": "Economy",
+          "broken": [],
+          "overflow": false
+        },
+        {
+          "tab": "Energy",
+          "screen": "Energy",
+          "broken": [],
+          "overflow": false
+        },
+        {
+          "tab": "News",
+          "screen": "News",
+          "broken": [],
+          "overflow": false
+        },
+        {
+          "tab": "History",
+          "screen": "History",
+          "broken": [],
+          "overflow": false
+        }
+      ],
+      "flags": {
+        "baseline": {
+          "idb": false,
+          "worker": false,
+          "ui": false,
+          "power": "off"
+        },
+        "profile": {
+          "idb": true,
+          "worker": true,
+          "ui": true,
+          "power": "off"
+        }
+      },
+      "continueExact": true,
+      "rollbackExact": true,
+      "after": "12a783c4971be6aa0ecb9ccb51fb937b798eb1ab372a951afd2be035bdd17655",
+      "rollbackFlags": {
+        "ui": false,
+        "worker": false
+      }
+    }
+  ],
+  "errors": [],
+  "requests": [
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/index.html",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/style.css",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/ui2.css",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/ui3.css",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/interface.css",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/ui4.css",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/exdesk.css",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/natview.css",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/lg-floor.css",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/lg-paper.css",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/util.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/pack.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/data.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/mapdata.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/helpers.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/econ.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/parser.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/economy.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/macro.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/policy.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/fiscal.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/justice.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/energy.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/calendar.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/congress.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/alliance.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/office.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/index.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/pface.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/paint.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/look.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/beliefs.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/world.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/campaign.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/mind.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/contest.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/candidacy.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/career.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/exec.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/courts.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/drafting.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/ui.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/screens.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/story.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/govui.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/justui.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/hq.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/storyui.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/politics.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/crew.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/econui.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/grassroots.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/projects.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/art.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/foreign.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/sim.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/stories.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/polling.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/energyui.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/pollwatch.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/help.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/encyc.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/scenes/index.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/scenes.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/exview.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/save-store.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/legview.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/save-browser.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/menu.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/main.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/almanac.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/exdesk.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/src/natview.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/scenes/legislative-office.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/unique05b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/new22b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/new09b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/new23b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast025b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast028b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast031b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast032b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast041b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast046b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast047b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast049b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/unique05c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/unique05d.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/new22c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast286b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast075c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/index.html",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/style.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/ui2.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/ui3.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/interface.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/natview.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/ui4.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/lg-floor.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/lg-paper.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/exdesk.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/pack.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/data.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/util.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/mapdata.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/helpers.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/justice.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/energy.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/econ.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/sim.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/macro.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/parser.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/economy.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/policy.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/alliance.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/calendar.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/politics.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/congress.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/fiscal.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/look.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/paint.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/office.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/pface.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/index.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/beliefs.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/art.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/mind.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/campaign.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/contest.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/career.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/courts.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/drafting.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/candidacy.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/world.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/ui.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/govui.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/hq.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/story.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/econui.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/justui.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/storyui.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/grassroots.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/projects.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/exec.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/crew.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/foreign.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/energyui.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/polling.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/encyc.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/almanac.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/pollwatch.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/legview.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/scenes/index.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/stories.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/save-store.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/exview.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/main.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/save-browser.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/help.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/scenes.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/screens.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/natview.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/exdesk.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/menu.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/scenes/legislative-office.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/unique05b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/new22b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/new09b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/new23b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast025b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast028b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast031b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast032b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast041b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast046b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast047b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast049b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/unique05c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/unique05d.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/new22c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast286b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast075c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/scenes/archives.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast120c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast047c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast241b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast025c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast206b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast286c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast175c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast127c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast131c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast265c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast065c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast115b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast095c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast263b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast112c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast106c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast193c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast101b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast080c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast195b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast049c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast057c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast151c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast184b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast124c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast251c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/scenes/archives.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast120c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast047c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast241b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast025c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast206b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast286c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast175c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast127c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast131c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast265c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast065c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast115b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast095c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast263b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast112c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast106c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast193c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast101b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast080c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast195b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast049c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast057c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast151c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast251c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast184b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast124c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/scenes/campaign-hq.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/scenes/campaign-hq.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/scenes/legislative-chamber.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast105b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/scenes/legislative-chamber.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast105b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/scenes/drafting-room.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/scenes/drafting-room.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/scenes/law-library.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/scenes/law-library.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/scenes/governor-office.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast275b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast285b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast237b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast238c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast256b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast285c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/scenes/governor-office.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast275b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast285b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast237b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast238c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast256b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast285c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/scenes/judicial-chamber.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast234d.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast196c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast055c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast168c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast216c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/portraits/cast175b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/scenes/judicial-chamber.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast234d.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast196c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast055c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast168c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast216c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast175b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/scenes/national-atlas.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/scenes/national-atlas.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/scenes/economic-office.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/scenes/economic-office.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/scenes/power-grid.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/scenes/power-grid.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "OH",
+      "path": "/assets/scenes/news-room.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/scenes/news-room.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/save-worker.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/index.html",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/style.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/ui2.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/ui3.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/interface.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/ui4.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/exdesk.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/natview.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/lg-floor.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/lg-paper.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/pack.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/helpers.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/util.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/mapdata.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/economy.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/parser.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/econ.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/fiscal.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/macro.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/data.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/politics.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/justice.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/energy.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/congress.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/policy.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/alliance.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/art.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/look.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/index.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/sim.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/paint.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/mind.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/world.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/campaign.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/candidacy.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/career.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/drafting.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/courts.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/exec.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/ui.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/screens.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/contest.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/story.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/govui.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/storyui.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/grassroots.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/hq.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/justui.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/crew.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/stories.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/projects.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/econui.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/energyui.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/foreign.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/polling.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/help.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/encyc.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/almanac.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/natview.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/calendar.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/pface.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/beliefs.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/scenes/index.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/scenes.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/pollwatch.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/exview.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/legview.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/menu.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/save-browser.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/save-store.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/main.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/exdesk.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/office.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/scenes/legislative-office.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/unique05b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast106c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/new22c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast286b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast075c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/index.html",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/style.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/ui2.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/ui3.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/interface.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/ui4.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/exdesk.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/natview.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/lg-floor.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/lg-paper.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/pack.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/helpers.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/mapdata.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/economy.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/parser.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/econ.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/util.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/policy.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/data.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/macro.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/fiscal.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/justice.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/art.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/look.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/sim.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/index.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/pface.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/paint.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/beliefs.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/mind.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/campaign.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/world.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/contest.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/career.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/candidacy.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/ui.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/exec.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/courts.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/drafting.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/hq.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/screens.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/story.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/govui.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/stories.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/justui.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/econui.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/storyui.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/projects.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/grassroots.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/crew.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/foreign.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/polling.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/energyui.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/encyc.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/pollwatch.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/help.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/scenes/index.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/politics.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/almanac.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/alliance.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/energy.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/calendar.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/office.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/natview.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/scenes.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/menu.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/legview.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/exdesk.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/congress.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/exview.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/save-store.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/save-browser.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/src/main.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/scenes/legislative-office.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/unique05b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast106c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/new22c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast286b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "OH",
+      "path": "/assets/portraits/cast075c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/index.html",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/style.css",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/ui2.css",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/ui3.css",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/interface.css",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/ui4.css",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/exdesk.css",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/natview.css",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/lg-floor.css",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/lg-paper.css",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/pack.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/data.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/util.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/helpers.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/mapdata.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/macro.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/econ.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/fiscal.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/justice.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/politics.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/energy.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/calendar.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/congress.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/alliance.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/art.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/look.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/office.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/sim.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/index.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/paint.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/mind.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/campaign.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/contest.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/candidacy.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/career.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/courts.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/ui.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/drafting.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/hq.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/story.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/screens.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/justui.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/stories.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/govui.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/storyui.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/grassroots.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/econui.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/crew.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/projects.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/polling.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/foreign.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/pollwatch.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/parser.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/help.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/beliefs.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/energyui.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/world.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/economy.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/pface.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/policy.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/exec.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/encyc.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/almanac.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/scenes/index.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/natview.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/scenes.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/menu.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/legview.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/exview.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/save-store.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/exdesk.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/save-browser.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/src/main.js",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/scenes/legislative-office.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/unique05b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/new22b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/new09b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/new23b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast025b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast028b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast031b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast032b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast041b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast046b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast047b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast049b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/new09c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/new09d.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/scenes/citizen-office.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/index.html",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/style.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/ui2.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/ui3.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/interface.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/ui4.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/exdesk.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/natview.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/lg-floor.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/lg-paper.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/pack.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/data.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/util.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/mapdata.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/helpers.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/parser.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/economy.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/econ.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/policy.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/macro.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/fiscal.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/energy.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/calendar.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/justice.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/congress.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/alliance.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/politics.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/look.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/sim.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/paint.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/art.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/office.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/index.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/pface.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/beliefs.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/world.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/contest.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/campaign.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/mind.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/career.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/candidacy.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/exec.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/drafting.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/courts.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/ui.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/story.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/hq.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/screens.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/govui.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/econui.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/justui.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/stories.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/storyui.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/grassroots.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/crew.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/projects.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/foreign.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/energyui.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/pollwatch.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/help.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/polling.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/encyc.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/almanac.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/scenes/index.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/natview.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/scenes.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/menu.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/exview.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/legview.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/exdesk.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/save-store.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/save-browser.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/main.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/scenes/legislative-office.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/unique05b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/new22b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/new09b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/new23b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast025b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast028b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast031b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast032b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast041b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast046b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast047b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast049b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/new09c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/new09d.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/scenes/citizen-office.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/scenes/archives.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast277c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast090c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast114c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast194c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast124c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast267c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast115b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast265c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast286c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast256c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast251c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast253c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast184c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast093c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast047c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast066b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast263c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast196c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast028c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast173c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast151c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast175b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast269b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast106b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast106c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast095b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast206c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast259b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast054c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/scenes/archives.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast277c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast090c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast114c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast194c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast124c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast267c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast115b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast265c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast286c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast256c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast251c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast253c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast184c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast093c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast047c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast066b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast263c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast196c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast028c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast173c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast151c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast175b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast269b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast106b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast106c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast095b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast206c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast259b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast054c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/scenes/campaign-hq.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/scenes/campaign-hq.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/scenes/legislative-chamber.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast277b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/scenes/legislative-chamber.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast277b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/scenes/drafting-room.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/scenes/drafting-room.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/scenes/law-library.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/scenes/law-library.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/scenes/governor-office.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast234c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast169c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast241b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast057c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast066c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast168c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast112c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/scenes/governor-office.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast234c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast169c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast241b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast057c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast066c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast168c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast112c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/scenes/judicial-chamber.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast237c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast127c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast261c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast220c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast110b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast295c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/scenes/judicial-chamber.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast237c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast127c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast261c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast220c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast110b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast295c.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/scenes/national-atlas.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/scenes/national-atlas.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/scenes/economic-office.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/scenes/economic-office.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/scenes/power-grid.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/scenes/power-grid.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/scenes/news-room.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/scenes/news-room.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast206b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/cast173b.webp",
+      "status": 200
+    },
+    {
+      "k": "baseline",
+      "home": "CA",
+      "path": "/assets/portraits/new22c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast206b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast173b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/new22c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/save-worker.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/index.html",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/style.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/ui2.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/ui3.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/interface.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/ui4.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/exdesk.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/natview.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/lg-floor.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/lg-paper.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/pack.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/data.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/util.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/mapdata.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/helpers.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/economy.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/parser.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/econ.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/policy.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/macro.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/fiscal.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/politics.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/justice.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/energy.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/congress.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/alliance.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/art.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/sim.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/calendar.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/office.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/look.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/index.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/pface.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/beliefs.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/paint.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/mind.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/world.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/contest.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/campaign.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/career.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/courts.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/exec.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/drafting.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/candidacy.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/ui.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/hq.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/story.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/econui.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/screens.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/justui.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/govui.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/storyui.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/stories.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/grassroots.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/projects.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/polling.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/scenes.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/encyc.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/pollwatch.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/scenes/index.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/foreign.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/energyui.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/crew.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/natview.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/exview.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/main.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/legview.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/save-browser.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/exdesk.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/menu.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/save-store.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/help.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/almanac.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/scenes/legislative-office.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/scenes/legislative-office.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/new09b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/scenes/citizen-office.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast206b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast173b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/new22c.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/index.html",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/style.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/ui2.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/ui3.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/interface.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/ui4.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/exdesk.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/natview.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/lg-floor.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/lg-paper.css",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/util.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/data.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/pack.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/helpers.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/parser.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/policy.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/economy.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/econ.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/mapdata.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/fiscal.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/politics.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/energy.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/macro.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/justice.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/congress.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/calendar.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/art.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/office.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/index.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/paint.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/alliance.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/look.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/sim.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/pface.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/beliefs.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/world.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/mind.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/campaign.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/contest.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/career.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/candidacy.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/courts.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/exec.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/ui.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/drafting.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/screens.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/hq.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/story.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/govui.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/econui.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/stories.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/grassroots.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/projects.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/justui.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/storyui.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/crew.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/energyui.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/foreign.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/polling.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/encyc.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/natview.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/almanac.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/help.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/pollwatch.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/scenes/index.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/exview.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/save-store.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/scenes.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/legview.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/exdesk.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/save-browser.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/main.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/src/menu.js",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/scenes/legislative-office.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/new09b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/scenes/citizen-office.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast206b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/cast173b.webp",
+      "status": 200
+    },
+    {
+      "k": "profile",
+      "home": "CA",
+      "path": "/assets/portraits/new22c.webp",
+      "status": 200
+    }
+  ],
+  "scope": "exact repository source fixture; prior lab art unless independently pinned",
+  "snapshots": {
+    "baseline": "cebab05c6bc126a4460101f32bfbc568dfbfc06fecb4c679da8df8fe90ab0577",
+    "profile": "515334d6ff88d9e49659100f0622392a42eb88ccd9d32d4e6040864017834843",
+    "files": 756,
+    "changed": [
+      "src/menu.js",
+      "src/save-browser.js",
+      "src/sim.js",
+      "src/ui.js",
+      "src/util.js"
+    ]
+  },
+  "ok": true
+}

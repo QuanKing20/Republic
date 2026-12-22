@@ -1,0 +1,172 @@
+{
+  "browser": "158.0.8127.0",
+  "cases": [
+    {
+      "id": "plain",
+      "expected": "Plain",
+      "actual": "Plain",
+      "status": "named",
+      "pass": true
+    },
+    {
+      "id": "unlabelled",
+      "expected": "",
+      "actual": "",
+      "status": "unnamed",
+      "pass": true
+    },
+    {
+      "id": "badref",
+      "expected": "",
+      "actual": "",
+      "status": "unnamed",
+      "pass": true
+    },
+    {
+      "id": "emptyref",
+      "expected": "",
+      "actual": "",
+      "status": "unnamed",
+      "pass": true
+    },
+    {
+      "id": "goodref",
+      "expected": "Linked label",
+      "actual": "Linked label",
+      "status": "named",
+      "pass": true
+    },
+    {
+      "id": "hiddenref",
+      "expected": "Hidden label",
+      "actual": "Hidden label",
+      "status": "named",
+      "pass": true
+    },
+    {
+      "id": "img",
+      "expected": "Image action",
+      "actual": "Image action",
+      "status": "named",
+      "pass": true
+    },
+    {
+      "id": "space",
+      "expected": "Visible text",
+      "actual": "Visible text",
+      "status": "named",
+      "pass": true
+    },
+    {
+      "id": "title",
+      "expected": "Tooltip",
+      "actual": "Tooltip",
+      "status": "named",
+      "pass": true
+    },
+    {
+      "id": "field",
+      "expected": "Field label",
+      "actual": "Field label",
+      "status": "named",
+      "pass": true
+    },
+    {
+      "id": "placeholder",
+      "expected": "Placeholder",
+      "actual": "Placeholder",
+      "status": "named",
+      "pass": true
+    },
+    {
+      "id": "emptyfield",
+      "expected": "",
+      "actual": "",
+      "status": "unnamed",
+      "pass": true
+    },
+    {
+      "id": "ariahidden",
+      "expected": null,
+      "actual": "",
+      "status": "ignored",
+      "pass": true
+    },
+    {
+      "id": "explicit",
+      "expected": "Override",
+      "actual": "Override",
+      "status": "named",
+      "pass": true
+    },
+    {
+      "id": "anchor",
+      "expected": "Link",
+      "actual": "Link",
+      "status": "named",
+      "pass": true
+    },
+    {
+      "id": "rolebutton",
+      "expected": "Role button",
+      "actual": "Role button",
+      "status": "named",
+      "pass": true
+    },
+    {
+      "id": "select",
+      "expected": "",
+      "actual": "",
+      "status": "unnamed",
+      "pass": true
+    },
+    {
+      "id": "textarea",
+      "expected": "Notes",
+      "actual": "Notes",
+      "status": "named",
+      "pass": true
+    },
+    {
+      "id": "summarybtn",
+      "expected": "Summary action",
+      "actual": "Summary action",
+      "status": "named",
+      "pass": true
+    },
+    {
+      "id": "openchild",
+      "expected": "Expanded action",
+      "actual": "Expanded action",
+      "status": "named",
+      "pass": true
+    },
+    {
+      "id": "closedchild",
+      "expected": "not measured",
+      "pass": true
+    },
+    {
+      "id": "displaynone",
+      "expected": "not measured",
+      "pass": true
+    },
+    {
+      "id": "forced-bulk-omission-real-partial-query",
+      "expected": "Image action",
+      "actual": "Image action",
+      "source": "partial",
+      "pass": true
+    }
+  ],
+  "counts": {
+    "visible": 20,
+    "named": 14,
+    "unnamed": 5,
+    "ignored": 1,
+    "missing": 0,
+    "oldFalsePositive": 2,
+    "oldFalseNegative": 3
+  },
+  "pass": true
+}

@@ -1,0 +1,54 @@
+name: CH144 focused editorial density desktop gate
+on:
+  push:
+    branches: [chatgpt/ch144-editorial-density-1222]
+permissions:
+  contents: read
+jobs:
+  chromium:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exact package and presentation-only change
+        shell: bash
+        run: |
+          git worktree add --detach ../ch144-parent 4e29eab62018fb68c543197c797c3374ce3ab2ca
+          node candidate-qa/verify-ch144.cjs desktop-preview ../ch144-parent/desktop-preview
+          node candidate-qa/hourly-pledge-markup.cjs desktop-preview
+      - name: Install pinned Playwright
+        shell: bash
+        run: |
+          npm install --prefix "$RUNNER_TEMP/republic-browser" --no-save --ignore-scripts playwright@1.62.1
+          echo "NODE_PATH=$RUNNER_TEMP/republic-browser/node_modules" >> "$GITHUB_ENV"
+          if [ "$RUNNER_OS" = "Linux" ]; then
+            node "$RUNNER_TEMP/republic-browser/node_modules/playwright/cli.js" install --with-deps chromium
+          else
+            node "$RUNNER_TEMP/republic-browser/node_modules/playwright/cli.js" install chromium
+          fi
+      - name: Filing and press density, actual geometry and save parity
+        run: node candidate-qa/ch144-refinement-browser.cjs desktop-preview
+      - name: All fifteen tabs and decoded portraits
+        if: ${{ !cancelled() }}
+        env:
+          STUDIO_SHOTS: studio-shots
+          REPUBLIC_SHOTS: studio-shots/all-tabs
+        run: node candidate-qa/studio-2049-browser.cjs desktop-preview browser-receipt.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ch144-receipts-${{ matrix.os }}
+          path: |
+            studio-shots
+            ch144-refinement-receipt.json
+            browser-receipt.json

@@ -1,0 +1,36 @@
+{
+  "schema": "republic.runtime-profile/1",
+  "sourceBase": "0681cdfdc72d4f2acd4375cc8bf0eb7cad0adde1",
+  "overlayProvenance": "daa4bcb7b93affac420232c5171cd850128482c2",
+  "indexSha256": "3eeb5f701e14a953585da1529de67c0a4c7a23f4fc21cfb3533836cc1306235b",
+  "files": {
+    "src/menu.js": {
+      "baseSha256": "9cf79804aa7af5173a4507b3b1f5c264ab4101afaa6c02c04e748246a00706b7",
+      "overlaySha256": "41f8e067c80580862c317896ca06b8f5bdb880f3ec457d467123aa3b8fa09060"
+    },
+    "src/save-browser.js": {
+      "baseSha256": "f23e1036f9e845bfe6a7f534186fffc19e6b2e62fa566dee6082d49165a1ff68",
+      "overlaySha256": "62fe58f07e8a7fd78c02f42481ffe8b620b2959098885b1975314fc10cbc32c6"
+    },
+    "src/sim.js": {
+      "baseSha256": "c046dd87ebbddbd621a957c682e8cd87063631ba7e86dc020b7103478694d4d7",
+      "overlaySha256": "cffd41f5b3853bd49bd0ea1afd8004f50ba0583035e16d5ada38db122beda2f1"
+    },
+    "src/ui.js": {
+      "baseSha256": "136bbc2ebf17fb3487bbe59a61f018214993f77a1a7b94ee643a2cca38f3e6be",
+      "overlaySha256": "4dd42cd1eeb21149745c5eef6179a212b01bcff190ab21f559d7d13c4d64e429"
+    },
+    "src/util.js": {
+      "baseSha256": "c200f5bdc9ba74fccfe165401807f8d883ae9562abc8f379ab5b15692d59f576",
+      "overlaySha256": "109a9ef157ea4841438a29d61e48a7e55c88dd5729f730e9ddd3a842e9daffa0"
+    }
+  },
+  "default": {
+    "storage": "idb",
+    "worker": true,
+    "ui": true,
+    "power": "off"
+  },
+  "port": 47725,
+  "baselinePort": 47726
+}

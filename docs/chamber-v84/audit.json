@@ -1,0 +1,7883 @@
+{
+  "schema": "republic-ch47-audit/1",
+  "game": "D:\\Documents\\Republic\\Republic-worktrees\\chamber-v84-creator-integration\\dist\\ChamberV84\\Game",
+  "creator": [
+    {
+      "variant": "off",
+      "size": "1280x720",
+      "stage": "Portrait-unselected",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:40"
+      ],
+      "errors": 0,
+      "keyboard": {
+        "stops": 14,
+        "noRing": 0,
+        "offscreen": 0,
+        "order": "BUTTON#|Choose portrait 3 > BUTTON#|Choose portrait 4 > BUTTON#|Choose portrait 5 > BUTTON#|Choose portrait 6 > BUTTON#|Choose portrait 7 > BUTTON#|Choose portrait 8 > BUTTON#|Choose portrait 9 > BUTTON#|Choose portrait 10 > BUTTON#|Choose portrait 11 > BUTTON#|Choose portrait 12 > BUTTON#|Next → > ASIDE#pv|Candidate preview > BUTTON#|← Menu > BUTTON#wnext|I"
+      }
+    },
+    {
+      "variant": "off",
+      "size": "1280x720",
+      "stage": "Portrait-selected",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:40"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "off",
+      "size": "1280x720",
+      "stage": "Identity",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:26"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "off",
+      "size": "1280x720",
+      "stage": "Politics",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:43"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "off",
+      "size": "1280x720",
+      "stage": "Background",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:36"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "off",
+      "size": "1280x720",
+      "stage": "Homestate",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:57"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "off",
+      "size": "1280x720",
+      "stage": "Review",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:43"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "off",
+      "size": "1440x900",
+      "stage": "Portrait-unselected",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:40"
+      ],
+      "errors": 0,
+      "keyboard": {
+        "stops": 13,
+        "noRing": 0,
+        "offscreen": 0,
+        "order": "BUTTON#|Choose portrait 3 > BUTTON#|Choose portrait 4 > BUTTON#|Choose portrait 5 > BUTTON#|Choose portrait 6 > BUTTON#|Choose portrait 7 > BUTTON#|Choose portrait 8 > BUTTON#|Choose portrait 9 > BUTTON#|Choose portrait 10 > BUTTON#|Choose portrait 11 > BUTTON#|Choose portrait 12 > BUTTON#|Next → > BUTTON#|← Menu > BUTTON#wnext|Identity →"
+      }
+    },
+    {
+      "variant": "off",
+      "size": "1440x900",
+      "stage": "Portrait-selected",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:40"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "off",
+      "size": "1440x900",
+      "stage": "Identity",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:26"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "off",
+      "size": "1440x900",
+      "stage": "Politics",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:43"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "off",
+      "size": "1440x900",
+      "stage": "Background",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:36"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "off",
+      "size": "1440x900",
+      "stage": "Homestate",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:57"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "off",
+      "size": "1440x900",
+      "stage": "Review",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:43"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "off",
+      "size": "1920x1080",
+      "stage": "Portrait-unselected",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:40"
+      ],
+      "errors": 0,
+      "keyboard": {
+        "stops": 13,
+        "noRing": 0,
+        "offscreen": 0,
+        "order": "BUTTON#|Choose portrait 3 > BUTTON#|Choose portrait 4 > BUTTON#|Choose portrait 5 > BUTTON#|Choose portrait 6 > BUTTON#|Choose portrait 7 > BUTTON#|Choose portrait 8 > BUTTON#|Choose portrait 9 > BUTTON#|Choose portrait 10 > BUTTON#|Choose portrait 11 > BUTTON#|Choose portrait 12 > BUTTON#|Next → > BUTTON#|← Menu > BUTTON#wnext|Identity →"
+      }
+    },
+    {
+      "variant": "off",
+      "size": "1920x1080",
+      "stage": "Portrait-selected",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:40"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "off",
+      "size": "1920x1080",
+      "stage": "Identity",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:26"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "off",
+      "size": "1920x1080",
+      "stage": "Politics",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:43"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "off",
+      "size": "1920x1080",
+      "stage": "Background",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:36"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "off",
+      "size": "1920x1080",
+      "stage": "Homestate",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:57"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "off",
+      "size": "1920x1080",
+      "stage": "Review",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:43"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "off",
+      "size": "2560x1600",
+      "stage": "Portrait-unselected",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:40"
+      ],
+      "errors": 0,
+      "keyboard": {
+        "stops": 13,
+        "noRing": 0,
+        "offscreen": 0,
+        "order": "BUTTON#|Choose portrait 3 > BUTTON#|Choose portrait 4 > BUTTON#|Choose portrait 5 > BUTTON#|Choose portrait 6 > BUTTON#|Choose portrait 7 > BUTTON#|Choose portrait 8 > BUTTON#|Choose portrait 9 > BUTTON#|Choose portrait 10 > BUTTON#|Choose portrait 11 > BUTTON#|Choose portrait 12 > BUTTON#|Next → > BUTTON#|← Menu > BUTTON#wnext|Identity →"
+      }
+    },
+    {
+      "variant": "off",
+      "size": "2560x1600",
+      "stage": "Portrait-selected",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:40"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "off",
+      "size": "2560x1600",
+      "stage": "Identity",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:26"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "off",
+      "size": "2560x1600",
+      "stage": "Politics",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:43"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "off",
+      "size": "2560x1600",
+      "stage": "Background",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:36"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "off",
+      "size": "2560x1600",
+      "stage": "Homestate",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:57"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "off",
+      "size": "2560x1600",
+      "stage": "Review",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:43"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "off",
+      "size": "1280x720@200%",
+      "stage": "Portrait-unselected",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:40"
+      ],
+      "errors": 0,
+      "keyboard": {
+        "stops": 13,
+        "noRing": 0,
+        "offscreen": 0,
+        "order": "BUTTON#|Choose portrait 3 > BUTTON#|Choose portrait 4 > BUTTON#|Choose portrait 5 > BUTTON#|Choose portrait 6 > BUTTON#|Choose portrait 7 > BUTTON#|Choose portrait 8 > BUTTON#|Choose portrait 9 > BUTTON#|Choose portrait 10 > BUTTON#|Choose portrait 11 > BUTTON#|Choose portrait 12 > BUTTON#|Next → > BUTTON#|← Menu > BUTTON#wnext|Identity →"
+      }
+    },
+    {
+      "variant": "off",
+      "size": "1280x720@200%",
+      "stage": "Portrait-selected",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:37"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "off",
+      "size": "1280x720@200%",
+      "stage": "Identity",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:26"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "off",
+      "size": "1280x720@200%",
+      "stage": "Politics",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:43"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "off",
+      "size": "1280x720@200%",
+      "stage": "Background",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:36"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "off",
+      "size": "1280x720@200%",
+      "stage": "Homestate",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:57"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "off",
+      "size": "1280x720@200%",
+      "stage": "Review",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:43"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "off",
+      "size": "1440x900@200%",
+      "stage": "Portrait-unselected",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [
+        "scrollable-region-focusable:1"
+      ],
+      "incomplete": [
+        "color-contrast:40"
+      ],
+      "errors": 0,
+      "keyboard": {
+        "stops": 14,
+        "noRing": 0,
+        "offscreen": 0,
+        "order": "BUTTON#|Choose portrait 3 > BUTTON#|Choose portrait 4 > BUTTON#|Choose portrait 5 > BUTTON#|Choose portrait 6 > BUTTON#|Choose portrait 7 > BUTTON#|Choose portrait 8 > BUTTON#|Choose portrait 9 > BUTTON#|Choose portrait 10 > BUTTON#|Choose portrait 11 > BUTTON#|Choose portrait 12 > BUTTON#|Next → > ASIDE#pv|Candidate preview > BUTTON#|← Menu > BUTTON#wnext|I"
+      },
+      "inheritedBaseline": [
+        "scrollable-region-focusable:1"
+      ]
+    },
+    {
+      "variant": "off",
+      "size": "1440x900@200%",
+      "stage": "Portrait-selected",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [
+        "scrollable-region-focusable:1"
+      ],
+      "incomplete": [
+        "color-contrast:37"
+      ],
+      "errors": 0,
+      "inheritedBaseline": [
+        "scrollable-region-focusable:1"
+      ]
+    },
+    {
+      "variant": "off",
+      "size": "1440x900@200%",
+      "stage": "Identity",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:26"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "off",
+      "size": "1440x900@200%",
+      "stage": "Politics",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:43"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "off",
+      "size": "1440x900@200%",
+      "stage": "Background",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:36"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "off",
+      "size": "1440x900@200%",
+      "stage": "Homestate",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:57"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "off",
+      "size": "1440x900@200%",
+      "stage": "Review",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:43"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "A",
+      "size": "1280x720",
+      "stage": "Portrait-unselected",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:44"
+      ],
+      "errors": 0,
+      "keyboard": {
+        "stops": 13,
+        "noRing": 0,
+        "offscreen": 0,
+        "order": "BUTTON#|Choose portrait 3 > BUTTON#|Choose portrait 4 > BUTTON#|Choose portrait 5 > BUTTON#|Choose portrait 6 > BUTTON#|Choose portrait 7 > BUTTON#|Choose portrait 8 > BUTTON#|Choose portrait 9 > BUTTON#|Choose portrait 10 > BUTTON#|Choose portrait 11 > BUTTON#|Choose portrait 12 > BUTTON#|Next → > BUTTON#|← Menu > BUTTON#wnext|Identity →"
+      }
+    },
+    {
+      "variant": "A",
+      "size": "1280x720",
+      "stage": "Portrait-selected",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:44"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "A",
+      "size": "1280x720",
+      "stage": "Identity",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:36"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "A",
+      "size": "1280x720",
+      "stage": "Politics",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:47"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "A",
+      "size": "1280x720",
+      "stage": "Background",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:40"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "A",
+      "size": "1280x720",
+      "stage": "Homestate",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:61"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "A",
+      "size": "1280x720",
+      "stage": "Review",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:47"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "A",
+      "size": "1440x900",
+      "stage": "Portrait-unselected",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:44"
+      ],
+      "errors": 0,
+      "keyboard": {
+        "stops": 13,
+        "noRing": 0,
+        "offscreen": 0,
+        "order": "BUTTON#|Choose portrait 3 > BUTTON#|Choose portrait 4 > BUTTON#|Choose portrait 5 > BUTTON#|Choose portrait 6 > BUTTON#|Choose portrait 7 > BUTTON#|Choose portrait 8 > BUTTON#|Choose portrait 9 > BUTTON#|Choose portrait 10 > BUTTON#|Choose portrait 11 > BUTTON#|Choose portrait 12 > BUTTON#|Next → > BUTTON#|← Menu > BUTTON#wnext|Identity →"
+      }
+    },
+    {
+      "variant": "A",
+      "size": "1440x900",
+      "stage": "Portrait-selected",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:44"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "A",
+      "size": "1440x900",
+      "stage": "Identity",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:36"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "A",
+      "size": "1440x900",
+      "stage": "Politics",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:47"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "A",
+      "size": "1440x900",
+      "stage": "Background",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:40"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "A",
+      "size": "1440x900",
+      "stage": "Homestate",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:61"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "A",
+      "size": "1440x900",
+      "stage": "Review",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:47"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "A",
+      "size": "1920x1080",
+      "stage": "Portrait-unselected",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:44"
+      ],
+      "errors": 0,
+      "keyboard": {
+        "stops": 13,
+        "noRing": 0,
+        "offscreen": 0,
+        "order": "BUTTON#|Choose portrait 3 > BUTTON#|Choose portrait 4 > BUTTON#|Choose portrait 5 > BUTTON#|Choose portrait 6 > BUTTON#|Choose portrait 7 > BUTTON#|Choose portrait 8 > BUTTON#|Choose portrait 9 > BUTTON#|Choose portrait 10 > BUTTON#|Choose portrait 11 > BUTTON#|Choose portrait 12 > BUTTON#|Next → > BUTTON#|← Menu > BUTTON#wnext|Identity →"
+      }
+    },
+    {
+      "variant": "A",
+      "size": "1920x1080",
+      "stage": "Portrait-selected",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:44"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "A",
+      "size": "1920x1080",
+      "stage": "Identity",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:36"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "A",
+      "size": "1920x1080",
+      "stage": "Politics",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:47"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "A",
+      "size": "1920x1080",
+      "stage": "Background",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:40"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "A",
+      "size": "1920x1080",
+      "stage": "Homestate",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:61"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "A",
+      "size": "1920x1080",
+      "stage": "Review",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:47"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "A",
+      "size": "2560x1600",
+      "stage": "Portrait-unselected",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:44"
+      ],
+      "errors": 0,
+      "keyboard": {
+        "stops": 13,
+        "noRing": 0,
+        "offscreen": 0,
+        "order": "BUTTON#|Choose portrait 3 > BUTTON#|Choose portrait 4 > BUTTON#|Choose portrait 5 > BUTTON#|Choose portrait 6 > BUTTON#|Choose portrait 7 > BUTTON#|Choose portrait 8 > BUTTON#|Choose portrait 9 > BUTTON#|Choose portrait 10 > BUTTON#|Choose portrait 11 > BUTTON#|Choose portrait 12 > BUTTON#|Next → > BUTTON#|← Menu > BUTTON#wnext|Identity →"
+      }
+    },
+    {
+      "variant": "A",
+      "size": "2560x1600",
+      "stage": "Portrait-selected",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:44"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "A",
+      "size": "2560x1600",
+      "stage": "Identity",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:36"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "A",
+      "size": "2560x1600",
+      "stage": "Politics",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:47"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "A",
+      "size": "2560x1600",
+      "stage": "Background",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:40"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "A",
+      "size": "2560x1600",
+      "stage": "Homestate",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:61"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "A",
+      "size": "2560x1600",
+      "stage": "Review",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:47"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "A",
+      "size": "1280x720@200%",
+      "stage": "Portrait-unselected",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:44"
+      ],
+      "errors": 0,
+      "keyboard": {
+        "stops": 14,
+        "noRing": 0,
+        "offscreen": 0,
+        "order": "BUTTON#|Choose portrait 3 > BUTTON#|Choose portrait 4 > BUTTON#|Choose portrait 5 > BUTTON#|Choose portrait 6 > BUTTON#|Choose portrait 7 > BUTTON#|Choose portrait 8 > BUTTON#|Choose portrait 9 > BUTTON#|Choose portrait 10 > BUTTON#|Choose portrait 11 > BUTTON#|Choose portrait 12 > BUTTON#|Next → > ASIDE#pv|Candidate preview > BUTTON#|← Menu > BUTTON#wnext|I"
+      }
+    },
+    {
+      "variant": "A",
+      "size": "1280x720@200%",
+      "stage": "Portrait-selected",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:37"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "A",
+      "size": "1280x720@200%",
+      "stage": "Identity",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:36"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "A",
+      "size": "1280x720@200%",
+      "stage": "Politics",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:47"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "A",
+      "size": "1280x720@200%",
+      "stage": "Background",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:40"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "A",
+      "size": "1280x720@200%",
+      "stage": "Homestate",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:61"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "A",
+      "size": "1280x720@200%",
+      "stage": "Review",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:47"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "A",
+      "size": "1440x900@200%",
+      "stage": "Portrait-unselected",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:44"
+      ],
+      "errors": 0,
+      "keyboard": {
+        "stops": 14,
+        "noRing": 0,
+        "offscreen": 0,
+        "order": "BUTTON#|Choose portrait 3 > BUTTON#|Choose portrait 4 > BUTTON#|Choose portrait 5 > BUTTON#|Choose portrait 6 > BUTTON#|Choose portrait 7 > BUTTON#|Choose portrait 8 > BUTTON#|Choose portrait 9 > BUTTON#|Choose portrait 10 > BUTTON#|Choose portrait 11 > BUTTON#|Choose portrait 12 > BUTTON#|Next → > ASIDE#pv|Candidate preview > BUTTON#|← Menu > BUTTON#wnext|I"
+      }
+    },
+    {
+      "variant": "A",
+      "size": "1440x900@200%",
+      "stage": "Portrait-selected",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:44"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "A",
+      "size": "1440x900@200%",
+      "stage": "Identity",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:36"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "A",
+      "size": "1440x900@200%",
+      "stage": "Politics",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:47"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "A",
+      "size": "1440x900@200%",
+      "stage": "Background",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:40"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "A",
+      "size": "1440x900@200%",
+      "stage": "Homestate",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:61"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "A",
+      "size": "1440x900@200%",
+      "stage": "Review",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:47"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "B",
+      "size": "1280x720",
+      "stage": "Portrait-unselected",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:39"
+      ],
+      "errors": 0,
+      "keyboard": {
+        "stops": 13,
+        "noRing": 0,
+        "offscreen": 0,
+        "order": "BUTTON#|Choose portrait 3 > BUTTON#|Choose portrait 4 > BUTTON#|Choose portrait 5 > BUTTON#|Choose portrait 6 > BUTTON#|Choose portrait 7 > BUTTON#|Choose portrait 8 > BUTTON#|Choose portrait 9 > BUTTON#|Choose portrait 10 > BUTTON#|Choose portrait 11 > BUTTON#|Choose portrait 12 > BUTTON#|Next → > BUTTON#|← Menu > BUTTON#wnext|Identity →"
+      }
+    },
+    {
+      "variant": "B",
+      "size": "1280x720",
+      "stage": "Portrait-selected",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:39"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "B",
+      "size": "1280x720",
+      "stage": "Identity",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:23"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "B",
+      "size": "1280x720",
+      "stage": "Politics",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:43"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "B",
+      "size": "1280x720",
+      "stage": "Background",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:36"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "B",
+      "size": "1280x720",
+      "stage": "Homestate",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:57"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "B",
+      "size": "1280x720",
+      "stage": "Review",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:43"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "B",
+      "size": "1440x900",
+      "stage": "Portrait-unselected",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:40"
+      ],
+      "errors": 0,
+      "keyboard": {
+        "stops": 13,
+        "noRing": 0,
+        "offscreen": 0,
+        "order": "BUTTON#|Choose portrait 3 > BUTTON#|Choose portrait 4 > BUTTON#|Choose portrait 5 > BUTTON#|Choose portrait 6 > BUTTON#|Choose portrait 7 > BUTTON#|Choose portrait 8 > BUTTON#|Choose portrait 9 > BUTTON#|Choose portrait 10 > BUTTON#|Choose portrait 11 > BUTTON#|Choose portrait 12 > BUTTON#|Next → > BUTTON#|← Menu > BUTTON#wnext|Identity →"
+      }
+    },
+    {
+      "variant": "B",
+      "size": "1440x900",
+      "stage": "Portrait-selected",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:40"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "B",
+      "size": "1440x900",
+      "stage": "Identity",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:23"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "B",
+      "size": "1440x900",
+      "stage": "Politics",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:43"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "B",
+      "size": "1440x900",
+      "stage": "Background",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:36"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "B",
+      "size": "1440x900",
+      "stage": "Homestate",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:57"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "B",
+      "size": "1440x900",
+      "stage": "Review",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:43"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "B",
+      "size": "1920x1080",
+      "stage": "Portrait-unselected",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:40"
+      ],
+      "errors": 0,
+      "keyboard": {
+        "stops": 13,
+        "noRing": 0,
+        "offscreen": 0,
+        "order": "BUTTON#|Choose portrait 3 > BUTTON#|Choose portrait 4 > BUTTON#|Choose portrait 5 > BUTTON#|Choose portrait 6 > BUTTON#|Choose portrait 7 > BUTTON#|Choose portrait 8 > BUTTON#|Choose portrait 9 > BUTTON#|Choose portrait 10 > BUTTON#|Choose portrait 11 > BUTTON#|Choose portrait 12 > BUTTON#|Next → > BUTTON#|← Menu > BUTTON#wnext|Identity →"
+      }
+    },
+    {
+      "variant": "B",
+      "size": "1920x1080",
+      "stage": "Portrait-selected",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:40"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "B",
+      "size": "1920x1080",
+      "stage": "Identity",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:23"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "B",
+      "size": "1920x1080",
+      "stage": "Politics",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:43"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "B",
+      "size": "1920x1080",
+      "stage": "Background",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:36"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "B",
+      "size": "1920x1080",
+      "stage": "Homestate",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:57"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "B",
+      "size": "1920x1080",
+      "stage": "Review",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:43"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "B",
+      "size": "2560x1600",
+      "stage": "Portrait-unselected",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:40"
+      ],
+      "errors": 0,
+      "keyboard": {
+        "stops": 13,
+        "noRing": 0,
+        "offscreen": 0,
+        "order": "BUTTON#|Choose portrait 3 > BUTTON#|Choose portrait 4 > BUTTON#|Choose portrait 5 > BUTTON#|Choose portrait 6 > BUTTON#|Choose portrait 7 > BUTTON#|Choose portrait 8 > BUTTON#|Choose portrait 9 > BUTTON#|Choose portrait 10 > BUTTON#|Choose portrait 11 > BUTTON#|Choose portrait 12 > BUTTON#|Next → > BUTTON#|← Menu > BUTTON#wnext|Identity →"
+      }
+    },
+    {
+      "variant": "B",
+      "size": "2560x1600",
+      "stage": "Portrait-selected",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:40"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "B",
+      "size": "2560x1600",
+      "stage": "Identity",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:23"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "B",
+      "size": "2560x1600",
+      "stage": "Politics",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:43"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "B",
+      "size": "2560x1600",
+      "stage": "Background",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:36"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "B",
+      "size": "2560x1600",
+      "stage": "Homestate",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:57"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "B",
+      "size": "2560x1600",
+      "stage": "Review",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:43"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "B",
+      "size": "1280x720@200%",
+      "stage": "Portrait-unselected",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:39"
+      ],
+      "errors": 0,
+      "keyboard": {
+        "stops": 13,
+        "noRing": 0,
+        "offscreen": 0,
+        "order": "BUTTON#|Choose portrait 3 > BUTTON#|Choose portrait 4 > BUTTON#|Choose portrait 5 > BUTTON#|Choose portrait 6 > BUTTON#|Choose portrait 7 > BUTTON#|Choose portrait 8 > BUTTON#|Choose portrait 9 > BUTTON#|Choose portrait 10 > BUTTON#|Choose portrait 11 > BUTTON#|Choose portrait 12 > BUTTON#|Next → > BUTTON#|← Menu > BUTTON#wnext|Identity →"
+      }
+    },
+    {
+      "variant": "B",
+      "size": "1280x720@200%",
+      "stage": "Portrait-selected",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:36"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "B",
+      "size": "1280x720@200%",
+      "stage": "Identity",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:23"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "B",
+      "size": "1280x720@200%",
+      "stage": "Politics",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:43"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "B",
+      "size": "1280x720@200%",
+      "stage": "Background",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:36"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "B",
+      "size": "1280x720@200%",
+      "stage": "Homestate",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:57"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "B",
+      "size": "1280x720@200%",
+      "stage": "Review",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:43"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "B",
+      "size": "1440x900@200%",
+      "stage": "Portrait-unselected",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:39"
+      ],
+      "errors": 0,
+      "keyboard": {
+        "stops": 13,
+        "noRing": 0,
+        "offscreen": 0,
+        "order": "BUTTON#|Choose portrait 3 > BUTTON#|Choose portrait 4 > BUTTON#|Choose portrait 5 > BUTTON#|Choose portrait 6 > BUTTON#|Choose portrait 7 > BUTTON#|Choose portrait 8 > BUTTON#|Choose portrait 9 > BUTTON#|Choose portrait 10 > BUTTON#|Choose portrait 11 > BUTTON#|Choose portrait 12 > BUTTON#|Next → > BUTTON#|← Menu > BUTTON#wnext|Identity →"
+      }
+    },
+    {
+      "variant": "B",
+      "size": "1440x900@200%",
+      "stage": "Portrait-selected",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:39"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "B",
+      "size": "1440x900@200%",
+      "stage": "Identity",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:23"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "B",
+      "size": "1440x900@200%",
+      "stage": "Politics",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:43"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "B",
+      "size": "1440x900@200%",
+      "stage": "Background",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:36"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "B",
+      "size": "1440x900@200%",
+      "stage": "Homestate",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:57"
+      ],
+      "errors": 0
+    },
+    {
+      "variant": "B",
+      "size": "1440x900@200%",
+      "stage": "Review",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:43"
+      ],
+      "errors": 0
+    }
+  ],
+  "func": [
+    {
+      "variant": "off",
+      "size": "1280x720",
+      "nextDisabledBefore": true,
+      "selected": {
+        "pressed": 1,
+        "shown": true
+      },
+      "nextEnabledAfter": true,
+      "identity": {
+        "name": "Dana Whitfield",
+        "age": 36
+      },
+      "end": "{\"pid\":\"new22\",\"nm\":\"Dana Whitfield\",\"age\":36,\"pos\":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,-1,-1],\"pri\":[\"edu\",\"hlt\"],\"st\":\"OH\",\"start\":\"office\",\"bg\":\"teacher\",\"step\":5}",
+      "back": {
+        "step": 0,
+        "pid": "new22",
+        "nm": "Dana Whitfield",
+        "age": 36,
+        "selected": 1,
+        "pressed": 1
+      },
+      "routeToReview": 5,
+      "errors": 0
+    },
+    {
+      "variant": "off",
+      "size": "1440x900",
+      "nextDisabledBefore": true,
+      "selected": {
+        "pressed": 1,
+        "shown": true
+      },
+      "nextEnabledAfter": true,
+      "identity": {
+        "name": "Dana Whitfield",
+        "age": 36
+      },
+      "end": "{\"pid\":\"new22\",\"nm\":\"Dana Whitfield\",\"age\":36,\"pos\":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,-1,-1],\"pri\":[\"edu\",\"hlt\"],\"st\":\"OH\",\"start\":\"office\",\"bg\":\"teacher\",\"step\":5}",
+      "back": {
+        "step": 0,
+        "pid": "new22",
+        "nm": "Dana Whitfield",
+        "age": 36,
+        "selected": 1,
+        "pressed": 1
+      },
+      "routeToReview": 5,
+      "errors": 0
+    },
+    {
+      "variant": "off",
+      "size": "1920x1080",
+      "nextDisabledBefore": true,
+      "selected": {
+        "pressed": 1,
+        "shown": true
+      },
+      "nextEnabledAfter": true,
+      "identity": {
+        "name": "Dana Whitfield",
+        "age": 36
+      },
+      "end": "{\"pid\":\"new22\",\"nm\":\"Dana Whitfield\",\"age\":36,\"pos\":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,-1,-1],\"pri\":[\"edu\",\"hlt\"],\"st\":\"OH\",\"start\":\"office\",\"bg\":\"teacher\",\"step\":5}",
+      "back": {
+        "step": 0,
+        "pid": "new22",
+        "nm": "Dana Whitfield",
+        "age": 36,
+        "selected": 1,
+        "pressed": 1
+      },
+      "routeToReview": 5,
+      "errors": 0
+    },
+    {
+      "variant": "off",
+      "size": "2560x1600",
+      "nextDisabledBefore": true,
+      "selected": {
+        "pressed": 1,
+        "shown": true
+      },
+      "nextEnabledAfter": true,
+      "identity": {
+        "name": "Dana Whitfield",
+        "age": 36
+      },
+      "end": "{\"pid\":\"new22\",\"nm\":\"Dana Whitfield\",\"age\":36,\"pos\":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,-1,-1],\"pri\":[\"edu\",\"hlt\"],\"st\":\"OH\",\"start\":\"office\",\"bg\":\"teacher\",\"step\":5}",
+      "back": {
+        "step": 0,
+        "pid": "new22",
+        "nm": "Dana Whitfield",
+        "age": 36,
+        "selected": 1,
+        "pressed": 1
+      },
+      "routeToReview": 5,
+      "errors": 0
+    },
+    {
+      "variant": "off",
+      "size": "1280x720@200%",
+      "nextDisabledBefore": true,
+      "selected": {
+        "pressed": 1,
+        "shown": true
+      },
+      "nextEnabledAfter": true,
+      "identity": {
+        "name": "Dana Whitfield",
+        "age": 36
+      },
+      "end": "{\"pid\":\"new22\",\"nm\":\"Dana Whitfield\",\"age\":36,\"pos\":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,-1,-1],\"pri\":[\"edu\",\"hlt\"],\"st\":\"OH\",\"start\":\"office\",\"bg\":\"teacher\",\"step\":5}",
+      "back": {
+        "step": 0,
+        "pid": "new22",
+        "nm": "Dana Whitfield",
+        "age": 36,
+        "selected": 1,
+        "pressed": 1
+      },
+      "routeToReview": 5,
+      "errors": 0
+    },
+    {
+      "variant": "off",
+      "size": "1440x900@200%",
+      "nextDisabledBefore": true,
+      "selected": {
+        "pressed": 1,
+        "shown": true
+      },
+      "nextEnabledAfter": true,
+      "identity": {
+        "name": "Dana Whitfield",
+        "age": 36
+      },
+      "end": "{\"pid\":\"new22\",\"nm\":\"Dana Whitfield\",\"age\":36,\"pos\":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,-1,-1],\"pri\":[\"edu\",\"hlt\"],\"st\":\"OH\",\"start\":\"office\",\"bg\":\"teacher\",\"step\":5}",
+      "back": {
+        "step": 0,
+        "pid": "new22",
+        "nm": "Dana Whitfield",
+        "age": 36,
+        "selected": 1,
+        "pressed": 1
+      },
+      "routeToReview": 5,
+      "errors": 0
+    },
+    {
+      "variant": "A",
+      "size": "1280x720",
+      "nextDisabledBefore": true,
+      "selected": {
+        "pressed": 1,
+        "shown": true
+      },
+      "nextEnabledAfter": true,
+      "identity": {
+        "name": "Dana Whitfield",
+        "age": 36
+      },
+      "end": "{\"pid\":\"new22\",\"nm\":\"Dana Whitfield\",\"age\":36,\"pos\":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,-1,-1],\"pri\":[\"edu\",\"hlt\"],\"st\":\"OH\",\"start\":\"office\",\"bg\":\"teacher\",\"step\":5}",
+      "back": {
+        "step": 0,
+        "pid": "new22",
+        "nm": "Dana Whitfield",
+        "age": 36,
+        "selected": 1,
+        "pressed": 1
+      },
+      "routeToReview": 5,
+      "errors": 0
+    },
+    {
+      "variant": "A",
+      "size": "1440x900",
+      "nextDisabledBefore": true,
+      "selected": {
+        "pressed": 1,
+        "shown": true
+      },
+      "nextEnabledAfter": true,
+      "identity": {
+        "name": "Dana Whitfield",
+        "age": 36
+      },
+      "end": "{\"pid\":\"new22\",\"nm\":\"Dana Whitfield\",\"age\":36,\"pos\":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,-1,-1],\"pri\":[\"edu\",\"hlt\"],\"st\":\"OH\",\"start\":\"office\",\"bg\":\"teacher\",\"step\":5}",
+      "back": {
+        "step": 0,
+        "pid": "new22",
+        "nm": "Dana Whitfield",
+        "age": 36,
+        "selected": 1,
+        "pressed": 1
+      },
+      "routeToReview": 5,
+      "errors": 0
+    },
+    {
+      "variant": "A",
+      "size": "1920x1080",
+      "nextDisabledBefore": true,
+      "selected": {
+        "pressed": 1,
+        "shown": true
+      },
+      "nextEnabledAfter": true,
+      "identity": {
+        "name": "Dana Whitfield",
+        "age": 36
+      },
+      "end": "{\"pid\":\"new22\",\"nm\":\"Dana Whitfield\",\"age\":36,\"pos\":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,-1,-1],\"pri\":[\"edu\",\"hlt\"],\"st\":\"OH\",\"start\":\"office\",\"bg\":\"teacher\",\"step\":5}",
+      "back": {
+        "step": 0,
+        "pid": "new22",
+        "nm": "Dana Whitfield",
+        "age": 36,
+        "selected": 1,
+        "pressed": 1
+      },
+      "routeToReview": 5,
+      "errors": 0
+    },
+    {
+      "variant": "A",
+      "size": "2560x1600",
+      "nextDisabledBefore": true,
+      "selected": {
+        "pressed": 1,
+        "shown": true
+      },
+      "nextEnabledAfter": true,
+      "identity": {
+        "name": "Dana Whitfield",
+        "age": 36
+      },
+      "end": "{\"pid\":\"new22\",\"nm\":\"Dana Whitfield\",\"age\":36,\"pos\":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,-1,-1],\"pri\":[\"edu\",\"hlt\"],\"st\":\"OH\",\"start\":\"office\",\"bg\":\"teacher\",\"step\":5}",
+      "back": {
+        "step": 0,
+        "pid": "new22",
+        "nm": "Dana Whitfield",
+        "age": 36,
+        "selected": 1,
+        "pressed": 1
+      },
+      "routeToReview": 5,
+      "errors": 0
+    },
+    {
+      "variant": "A",
+      "size": "1280x720@200%",
+      "nextDisabledBefore": true,
+      "selected": {
+        "pressed": 1,
+        "shown": true
+      },
+      "nextEnabledAfter": true,
+      "identity": {
+        "name": "Dana Whitfield",
+        "age": 36
+      },
+      "end": "{\"pid\":\"new22\",\"nm\":\"Dana Whitfield\",\"age\":36,\"pos\":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,-1,-1],\"pri\":[\"edu\",\"hlt\"],\"st\":\"OH\",\"start\":\"office\",\"bg\":\"teacher\",\"step\":5}",
+      "back": {
+        "step": 0,
+        "pid": "new22",
+        "nm": "Dana Whitfield",
+        "age": 36,
+        "selected": 1,
+        "pressed": 1
+      },
+      "routeToReview": 5,
+      "errors": 0
+    },
+    {
+      "variant": "A",
+      "size": "1440x900@200%",
+      "nextDisabledBefore": true,
+      "selected": {
+        "pressed": 1,
+        "shown": true
+      },
+      "nextEnabledAfter": true,
+      "identity": {
+        "name": "Dana Whitfield",
+        "age": 36
+      },
+      "end": "{\"pid\":\"new22\",\"nm\":\"Dana Whitfield\",\"age\":36,\"pos\":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,-1,-1],\"pri\":[\"edu\",\"hlt\"],\"st\":\"OH\",\"start\":\"office\",\"bg\":\"teacher\",\"step\":5}",
+      "back": {
+        "step": 0,
+        "pid": "new22",
+        "nm": "Dana Whitfield",
+        "age": 36,
+        "selected": 1,
+        "pressed": 1
+      },
+      "routeToReview": 5,
+      "errors": 0
+    },
+    {
+      "variant": "B",
+      "size": "1280x720",
+      "nextDisabledBefore": true,
+      "selected": {
+        "pressed": 1,
+        "shown": true
+      },
+      "nextEnabledAfter": true,
+      "identity": {
+        "name": "Dana Whitfield",
+        "age": 36
+      },
+      "end": "{\"pid\":\"new22\",\"nm\":\"Dana Whitfield\",\"age\":36,\"pos\":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,-1,-1],\"pri\":[\"edu\",\"hlt\"],\"st\":\"OH\",\"start\":\"office\",\"bg\":\"teacher\",\"step\":5}",
+      "back": {
+        "step": 0,
+        "pid": "new22",
+        "nm": "Dana Whitfield",
+        "age": 36,
+        "selected": 1,
+        "pressed": 1
+      },
+      "routeToReview": 5,
+      "errors": 0
+    },
+    {
+      "variant": "B",
+      "size": "1440x900",
+      "nextDisabledBefore": true,
+      "selected": {
+        "pressed": 1,
+        "shown": true
+      },
+      "nextEnabledAfter": true,
+      "identity": {
+        "name": "Dana Whitfield",
+        "age": 36
+      },
+      "end": "{\"pid\":\"new22\",\"nm\":\"Dana Whitfield\",\"age\":36,\"pos\":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,-1,-1],\"pri\":[\"edu\",\"hlt\"],\"st\":\"OH\",\"start\":\"office\",\"bg\":\"teacher\",\"step\":5}",
+      "back": {
+        "step": 0,
+        "pid": "new22",
+        "nm": "Dana Whitfield",
+        "age": 36,
+        "selected": 1,
+        "pressed": 1
+      },
+      "routeToReview": 5,
+      "errors": 0
+    },
+    {
+      "variant": "B",
+      "size": "1920x1080",
+      "nextDisabledBefore": true,
+      "selected": {
+        "pressed": 1,
+        "shown": true
+      },
+      "nextEnabledAfter": true,
+      "identity": {
+        "name": "Dana Whitfield",
+        "age": 36
+      },
+      "end": "{\"pid\":\"new22\",\"nm\":\"Dana Whitfield\",\"age\":36,\"pos\":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,-1,-1],\"pri\":[\"edu\",\"hlt\"],\"st\":\"OH\",\"start\":\"office\",\"bg\":\"teacher\",\"step\":5}",
+      "back": {
+        "step": 0,
+        "pid": "new22",
+        "nm": "Dana Whitfield",
+        "age": 36,
+        "selected": 1,
+        "pressed": 1
+      },
+      "routeToReview": 5,
+      "errors": 0
+    },
+    {
+      "variant": "B",
+      "size": "2560x1600",
+      "nextDisabledBefore": true,
+      "selected": {
+        "pressed": 1,
+        "shown": true
+      },
+      "nextEnabledAfter": true,
+      "identity": {
+        "name": "Dana Whitfield",
+        "age": 36
+      },
+      "end": "{\"pid\":\"new22\",\"nm\":\"Dana Whitfield\",\"age\":36,\"pos\":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,-1,-1],\"pri\":[\"edu\",\"hlt\"],\"st\":\"OH\",\"start\":\"office\",\"bg\":\"teacher\",\"step\":5}",
+      "back": {
+        "step": 0,
+        "pid": "new22",
+        "nm": "Dana Whitfield",
+        "age": 36,
+        "selected": 1,
+        "pressed": 1
+      },
+      "routeToReview": 5,
+      "errors": 0
+    },
+    {
+      "variant": "B",
+      "size": "1280x720@200%",
+      "nextDisabledBefore": true,
+      "selected": {
+        "pressed": 1,
+        "shown": true
+      },
+      "nextEnabledAfter": true,
+      "identity": {
+        "name": "Dana Whitfield",
+        "age": 36
+      },
+      "end": "{\"pid\":\"new22\",\"nm\":\"Dana Whitfield\",\"age\":36,\"pos\":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,-1,-1],\"pri\":[\"edu\",\"hlt\"],\"st\":\"OH\",\"start\":\"office\",\"bg\":\"teacher\",\"step\":5}",
+      "back": {
+        "step": 0,
+        "pid": "new22",
+        "nm": "Dana Whitfield",
+        "age": 36,
+        "selected": 1,
+        "pressed": 1
+      },
+      "routeToReview": 5,
+      "errors": 0
+    },
+    {
+      "variant": "B",
+      "size": "1440x900@200%",
+      "nextDisabledBefore": true,
+      "selected": {
+        "pressed": 1,
+        "shown": true
+      },
+      "nextEnabledAfter": true,
+      "identity": {
+        "name": "Dana Whitfield",
+        "age": 36
+      },
+      "end": "{\"pid\":\"new22\",\"nm\":\"Dana Whitfield\",\"age\":36,\"pos\":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,-1,-1],\"pri\":[\"edu\",\"hlt\"],\"st\":\"OH\",\"start\":\"office\",\"bg\":\"teacher\",\"step\":5}",
+      "back": {
+        "step": 0,
+        "pid": "new22",
+        "nm": "Dana Whitfield",
+        "age": 36,
+        "selected": 1,
+        "pressed": 1
+      },
+      "routeToReview": 5,
+      "errors": 0
+    }
+  ],
+  "info": [
+    {
+      "start": "citizen",
+      "variant": "off",
+      "size": "1280x720",
+      "tab": "Office",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:26"
+      ],
+      "errors": 0
+    },
+    {
+      "start": "citizen",
+      "variant": "off",
+      "size": "1280x720",
+      "tab": "People",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr:2",
+        "color-contrast:24"
+      ],
+      "errors": 0
+    },
+    {
+      "start": "citizen",
+      "variant": "off",
+      "size": "1280x720",
+      "tab": "Stories",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:27"
+      ],
+      "errors": 0
+    },
+    {
+      "start": "citizen",
+      "variant": "R",
+      "size": "1280x720",
+      "tab": "Office",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:33"
+      ],
+      "errors": 0,
+      "linesInBase": 57,
+      "missingFromDom": 0,
+      "missingExamples": [],
+      "onlyInsideClosedFold": 6,
+      "foldExamples": [
+        "Q4 2028",
+        "2028 in review: Ohio",
+        "Unemployment 4.1% to 3.4%, pay $57.5k to $59.6k (inflation 2.4%), poverty 12.5% to 11.7%, housing ratio 6.38 to 6.27.",
+        "Q4 2028"
+      ],
+      "discoverability": {
+        "pressFold": {
+          "open": false,
+          "summary": "Press echo · 2 headlines"
+        },
+        "articleNames": 0,
+        "storiesHeroImgVisible": false,
+        "peopleDistribution": false,
+        "peopleLabels": 0,
+        "backgrounds": 0
+      },
+      "contrast": [
+        {
+          "name": "press-fold-summary",
+          "text": "Press echo · 2 headlines",
+          "fg": "rgb(244, 205, 133)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 12.64
+        },
+        {
+          "name": "district-second-sentence",
+          "text": "Composition and income shape what your n",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        }
+      ]
+    },
+    {
+      "start": "citizen",
+      "variant": "R",
+      "size": "1280x720",
+      "tab": "People",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr:2",
+        "color-contrast:36"
+      ],
+      "errors": 0,
+      "linesInBase": 233,
+      "missingFromDom": 0,
+      "missingExamples": [],
+      "onlyInsideClosedFold": 0,
+      "foldExamples": [],
+      "discoverability": {
+        "pressFold": null,
+        "articleNames": 0,
+        "storiesHeroImgVisible": true,
+        "peopleDistribution": true,
+        "peopleLabels": 3,
+        "backgrounds": 36
+      }
+    },
+    {
+      "start": "citizen",
+      "variant": "R",
+      "size": "1280x720",
+      "tab": "Stories",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:27"
+      ],
+      "errors": 0,
+      "linesInBase": 128,
+      "missingFromDom": 0,
+      "missingExamples": [],
+      "onlyInsideClosedFold": 0,
+      "foldExamples": [],
+      "discoverability": {
+        "pressFold": null,
+        "articleNames": 0,
+        "storiesHeroImgVisible": false,
+        "peopleDistribution": false,
+        "peopleLabels": 0,
+        "backgrounds": 0
+      }
+    },
+    {
+      "start": "citizen",
+      "variant": "off",
+      "size": "1440x900",
+      "tab": "Office",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:36"
+      ],
+      "errors": 0
+    },
+    {
+      "start": "citizen",
+      "variant": "off",
+      "size": "1440x900",
+      "tab": "People",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr:2",
+        "color-contrast:43"
+      ],
+      "errors": 0
+    },
+    {
+      "start": "citizen",
+      "variant": "off",
+      "size": "1440x900",
+      "tab": "Stories",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:38"
+      ],
+      "errors": 0
+    },
+    {
+      "start": "citizen",
+      "variant": "R",
+      "size": "1440x900",
+      "tab": "Office",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:38"
+      ],
+      "errors": 0,
+      "linesInBase": 57,
+      "missingFromDom": 0,
+      "missingExamples": [],
+      "onlyInsideClosedFold": 6,
+      "foldExamples": [
+        "Q4 2028",
+        "2028 in review: Ohio",
+        "Unemployment 4.1% to 3.4%, pay $57.5k to $59.6k (inflation 2.4%), poverty 12.5% to 11.7%, housing ratio 6.38 to 6.27.",
+        "Q4 2028"
+      ],
+      "discoverability": {
+        "pressFold": {
+          "open": false,
+          "summary": "Press echo · 2 headlines"
+        },
+        "articleNames": 0,
+        "storiesHeroImgVisible": false,
+        "peopleDistribution": false,
+        "peopleLabels": 0,
+        "backgrounds": 0
+      },
+      "contrast": [
+        {
+          "name": "press-fold-summary",
+          "text": "Press echo · 2 headlines",
+          "fg": "rgb(244, 205, 133)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 12.64
+        },
+        {
+          "name": "district-second-sentence",
+          "text": "Composition and income shape what your n",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        }
+      ]
+    },
+    {
+      "start": "citizen",
+      "variant": "R",
+      "size": "1440x900",
+      "tab": "People",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr:2",
+        "color-contrast:52"
+      ],
+      "errors": 0,
+      "linesInBase": 233,
+      "missingFromDom": 0,
+      "missingExamples": [],
+      "onlyInsideClosedFold": 0,
+      "foldExamples": [],
+      "discoverability": {
+        "pressFold": null,
+        "articleNames": 0,
+        "storiesHeroImgVisible": true,
+        "peopleDistribution": true,
+        "peopleLabels": 3,
+        "backgrounds": 36
+      },
+      "contrast": [
+        {
+          "name": "people-relationship-label",
+          "text": "Friendly 0 0%Neutral 99 100%Wary 0 0%",
+          "fg": "rgb(213, 220, 229)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 13.81
+        },
+        {
+          "name": "people-summary-note",
+          "text": "Relationships reflect actual trust. Frie",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "farm co-op manager",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "homebuilder",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "real-estate broker",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "small-business owner",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "small-business owner",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "pharmacist",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "tenant lawyer",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "farm co-op manager",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "retired teacher",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "attorney",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "radio host",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "labor organizer",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "attorney",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "small-business owner",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "retired teacher",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "retired teacher",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "homebuilder",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "pharmacist",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "real-estate broker",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "retired teacher",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "farm co-op manager",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "tenant lawyer",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "small-business owner",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "small-business owner",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "hospital administrator",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "union electrician",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "small-business owner",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "union electrician",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "retired firefighter",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "real-estate broker",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "community banker",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "retired firefighter",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "tenant lawyer",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "community banker",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "union electrician",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "tenant lawyer",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Speaker",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Chair, Housing",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Chair, Health",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Chair, Labor & Human Services",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Chair, Infrastructure",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Chair, Education",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Minority leader",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Mainstream Democrats",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Mainstream Republicans",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Mainstream Republicans",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Freedom Caucus",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Freedom Caucus",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Freedom Caucus",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Freedom Caucus",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Mainstream Democrats",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Progressive Caucus",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Mainstream Democrats",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Moderate Republicans",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Blue Dog Coalition",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Mainstream Republicans",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Moderate Republicans",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Mainstream Democrats",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Mainstream Republicans",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Mainstream Republicans",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Moderate Republicans",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Mainstream Republicans",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Mainstream Republicans",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Mainstream Democrats",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Mainstream Republicans",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Mainstream Republicans",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Mainstream Republicans",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Moderate Republicans",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Mainstream Republicans",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Mainstream Republicans",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Mainstream Democrats",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Moderate Republicans",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        }
+      ]
+    },
+    {
+      "start": "citizen",
+      "variant": "R",
+      "size": "1440x900",
+      "tab": "Stories",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:35"
+      ],
+      "errors": 0,
+      "linesInBase": 131,
+      "missingFromDom": 0,
+      "missingExamples": [],
+      "onlyInsideClosedFold": 1,
+      "foldExamples": [
+        "DEVELOPING SITUATIONS"
+      ],
+      "discoverability": {
+        "pressFold": null,
+        "articleNames": 0,
+        "storiesHeroImgVisible": false,
+        "peopleDistribution": false,
+        "peopleLabels": 0,
+        "backgrounds": 0
+      },
+      "contrast": []
+    },
+    {
+      "start": "citizen",
+      "variant": "off",
+      "size": "1920x1080",
+      "tab": "Office",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:44"
+      ],
+      "errors": 0
+    },
+    {
+      "start": "citizen",
+      "variant": "off",
+      "size": "1920x1080",
+      "tab": "People",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr:2",
+        "color-contrast:62"
+      ],
+      "errors": 0
+    },
+    {
+      "start": "citizen",
+      "variant": "off",
+      "size": "1920x1080",
+      "tab": "Stories",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:53"
+      ],
+      "errors": 0
+    },
+    {
+      "start": "citizen",
+      "variant": "R",
+      "size": "1920x1080",
+      "tab": "Office",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:43"
+      ],
+      "errors": 0,
+      "linesInBase": 57,
+      "missingFromDom": 0,
+      "missingExamples": [],
+      "onlyInsideClosedFold": 6,
+      "foldExamples": [
+        "Q4 2028",
+        "2028 in review: Ohio",
+        "Unemployment 4.1% to 3.4%, pay $57.5k to $59.6k (inflation 2.4%), poverty 12.5% to 11.7%, housing ratio 6.38 to 6.27.",
+        "Q4 2028"
+      ],
+      "discoverability": {
+        "pressFold": {
+          "open": false,
+          "summary": "Press echo · 2 headlines"
+        },
+        "articleNames": 0,
+        "storiesHeroImgVisible": false,
+        "peopleDistribution": false,
+        "peopleLabels": 0,
+        "backgrounds": 0
+      },
+      "contrast": [
+        {
+          "name": "press-fold-summary",
+          "text": "Press echo · 2 headlines",
+          "fg": "rgb(244, 205, 133)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 12.64
+        },
+        {
+          "name": "district-second-sentence",
+          "text": "Composition and income shape what your n",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        }
+      ]
+    },
+    {
+      "start": "citizen",
+      "variant": "R",
+      "size": "1920x1080",
+      "tab": "People",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr:2",
+        "color-contrast:100"
+      ],
+      "errors": 0,
+      "linesInBase": 233,
+      "missingFromDom": 0,
+      "missingExamples": [],
+      "onlyInsideClosedFold": 0,
+      "foldExamples": [],
+      "discoverability": {
+        "pressFold": null,
+        "articleNames": 0,
+        "storiesHeroImgVisible": true,
+        "peopleDistribution": true,
+        "peopleLabels": 3,
+        "backgrounds": 36
+      }
+    },
+    {
+      "start": "citizen",
+      "variant": "R",
+      "size": "1920x1080",
+      "tab": "Stories",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:43"
+      ],
+      "errors": 0,
+      "linesInBase": 131,
+      "missingFromDom": 0,
+      "missingExamples": [],
+      "onlyInsideClosedFold": 1,
+      "foldExamples": [
+        "DEVELOPING SITUATIONS"
+      ],
+      "discoverability": {
+        "pressFold": null,
+        "articleNames": 0,
+        "storiesHeroImgVisible": false,
+        "peopleDistribution": false,
+        "peopleLabels": 0,
+        "backgrounds": 0
+      }
+    },
+    {
+      "start": "citizen",
+      "variant": "off",
+      "size": "2560x1600",
+      "tab": "Office",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:47"
+      ],
+      "errors": 0
+    },
+    {
+      "start": "citizen",
+      "variant": "off",
+      "size": "2560x1600",
+      "tab": "People",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr:2",
+        "color-contrast:82"
+      ],
+      "errors": 0
+    },
+    {
+      "start": "citizen",
+      "variant": "off",
+      "size": "2560x1600",
+      "tab": "Stories",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:55"
+      ],
+      "errors": 0
+    },
+    {
+      "start": "citizen",
+      "variant": "R",
+      "size": "2560x1600",
+      "tab": "Office",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:46"
+      ],
+      "errors": 0,
+      "linesInBase": 57,
+      "missingFromDom": 0,
+      "missingExamples": [],
+      "onlyInsideClosedFold": 6,
+      "foldExamples": [
+        "Q4 2028",
+        "2028 in review: Ohio",
+        "Unemployment 4.1% to 3.4%, pay $57.5k to $59.6k (inflation 2.4%), poverty 12.5% to 11.7%, housing ratio 6.38 to 6.27.",
+        "Q4 2028"
+      ],
+      "discoverability": {
+        "pressFold": {
+          "open": false,
+          "summary": "Press echo · 2 headlines"
+        },
+        "articleNames": 0,
+        "storiesHeroImgVisible": false,
+        "peopleDistribution": false,
+        "peopleLabels": 0,
+        "backgrounds": 0
+      },
+      "contrast": [
+        {
+          "name": "press-fold-summary",
+          "text": "Press echo · 2 headlines",
+          "fg": "rgb(244, 205, 133)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 12.64
+        },
+        {
+          "name": "district-second-sentence",
+          "text": "Composition and income shape what your n",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        }
+      ]
+    },
+    {
+      "start": "citizen",
+      "variant": "R",
+      "size": "2560x1600",
+      "tab": "People",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr:2",
+        "color-contrast:100"
+      ],
+      "errors": 0,
+      "linesInBase": 233,
+      "missingFromDom": 0,
+      "missingExamples": [],
+      "onlyInsideClosedFold": 0,
+      "foldExamples": [],
+      "discoverability": {
+        "pressFold": null,
+        "articleNames": 0,
+        "storiesHeroImgVisible": true,
+        "peopleDistribution": true,
+        "peopleLabels": 3,
+        "backgrounds": 36
+      }
+    },
+    {
+      "start": "citizen",
+      "variant": "R",
+      "size": "2560x1600",
+      "tab": "Stories",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:46"
+      ],
+      "errors": 0,
+      "linesInBase": 131,
+      "missingFromDom": 0,
+      "missingExamples": [],
+      "onlyInsideClosedFold": 1,
+      "foldExamples": [
+        "DEVELOPING SITUATIONS"
+      ],
+      "discoverability": {
+        "pressFold": null,
+        "articleNames": 0,
+        "storiesHeroImgVisible": false,
+        "peopleDistribution": false,
+        "peopleLabels": 0,
+        "backgrounds": 0
+      }
+    },
+    {
+      "start": "citizen",
+      "variant": "off",
+      "size": "1280x720@200%",
+      "tab": "Office",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:9"
+      ],
+      "errors": 0
+    },
+    {
+      "start": "citizen",
+      "variant": "off",
+      "size": "1280x720@200%",
+      "tab": "People",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr:2",
+        "color-contrast:9"
+      ],
+      "errors": 0
+    },
+    {
+      "start": "citizen",
+      "variant": "off",
+      "size": "1280x720@200%",
+      "tab": "Stories",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:11"
+      ],
+      "errors": 0
+    },
+    {
+      "start": "citizen",
+      "variant": "R",
+      "size": "1280x720@200%",
+      "tab": "Office",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:10"
+      ],
+      "errors": 0,
+      "linesInBase": 57,
+      "missingFromDom": 0,
+      "missingExamples": [],
+      "onlyInsideClosedFold": 6,
+      "foldExamples": [
+        "Q4 2028",
+        "2028 in review: Ohio",
+        "Unemployment 4.1% to 3.4%, pay $57.5k to $59.6k (inflation 2.4%), poverty 12.5% to 11.7%, housing ratio 6.38 to 6.27.",
+        "Q4 2028"
+      ],
+      "discoverability": {
+        "pressFold": {
+          "open": false,
+          "summary": "Press echo · 2 headlines"
+        },
+        "articleNames": 0,
+        "storiesHeroImgVisible": false,
+        "peopleDistribution": false,
+        "peopleLabels": 0,
+        "backgrounds": 0
+      },
+      "contrast": [
+        {
+          "name": "press-fold-summary",
+          "text": "Press echo · 2 headlines",
+          "fg": "rgb(244, 205, 133)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 12.64
+        },
+        {
+          "name": "district-second-sentence",
+          "text": "Composition and income shape what your n",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        }
+      ]
+    },
+    {
+      "start": "citizen",
+      "variant": "R",
+      "size": "1280x720@200%",
+      "tab": "People",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr:2",
+        "color-contrast:18"
+      ],
+      "errors": 0,
+      "linesInBase": 229,
+      "missingFromDom": 0,
+      "missingExamples": [],
+      "onlyInsideClosedFold": 0,
+      "foldExamples": [],
+      "discoverability": {
+        "pressFold": null,
+        "articleNames": 0,
+        "storiesHeroImgVisible": true,
+        "peopleDistribution": true,
+        "peopleLabels": 3,
+        "backgrounds": 36
+      }
+    },
+    {
+      "start": "citizen",
+      "variant": "R",
+      "size": "1280x720@200%",
+      "tab": "Stories",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:13"
+      ],
+      "errors": 0,
+      "linesInBase": 131,
+      "missingFromDom": 0,
+      "missingExamples": [],
+      "onlyInsideClosedFold": 1,
+      "foldExamples": [
+        "DEVELOPING SITUATIONS"
+      ],
+      "discoverability": {
+        "pressFold": null,
+        "articleNames": 0,
+        "storiesHeroImgVisible": false,
+        "peopleDistribution": false,
+        "peopleLabels": 0,
+        "backgrounds": 0
+      }
+    },
+    {
+      "start": "citizen",
+      "variant": "off",
+      "size": "1440x900@200%",
+      "tab": "Office",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:10"
+      ],
+      "errors": 0
+    },
+    {
+      "start": "citizen",
+      "variant": "off",
+      "size": "1440x900@200%",
+      "tab": "People",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr:2",
+        "color-contrast:13"
+      ],
+      "errors": 0
+    },
+    {
+      "start": "citizen",
+      "variant": "off",
+      "size": "1440x900@200%",
+      "tab": "Stories",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:15"
+      ],
+      "errors": 0
+    },
+    {
+      "start": "citizen",
+      "variant": "R",
+      "size": "1440x900@200%",
+      "tab": "Office",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:12"
+      ],
+      "errors": 0,
+      "linesInBase": 57,
+      "missingFromDom": 0,
+      "missingExamples": [],
+      "onlyInsideClosedFold": 6,
+      "foldExamples": [
+        "Q4 2028",
+        "2028 in review: Ohio",
+        "Unemployment 4.1% to 3.4%, pay $57.5k to $59.6k (inflation 2.4%), poverty 12.5% to 11.7%, housing ratio 6.38 to 6.27.",
+        "Q4 2028"
+      ],
+      "discoverability": {
+        "pressFold": {
+          "open": false,
+          "summary": "Press echo · 2 headlines"
+        },
+        "articleNames": 0,
+        "storiesHeroImgVisible": false,
+        "peopleDistribution": false,
+        "peopleLabels": 0,
+        "backgrounds": 0
+      },
+      "contrast": [
+        {
+          "name": "press-fold-summary",
+          "text": "Press echo · 2 headlines",
+          "fg": "rgb(244, 205, 133)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 12.64
+        },
+        {
+          "name": "district-second-sentence",
+          "text": "Composition and income shape what your n",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        }
+      ]
+    },
+    {
+      "start": "citizen",
+      "variant": "R",
+      "size": "1440x900@200%",
+      "tab": "People",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr:2",
+        "color-contrast:19"
+      ],
+      "errors": 0,
+      "linesInBase": 229,
+      "missingFromDom": 0,
+      "missingExamples": [],
+      "onlyInsideClosedFold": 0,
+      "foldExamples": [],
+      "discoverability": {
+        "pressFold": null,
+        "articleNames": 0,
+        "storiesHeroImgVisible": true,
+        "peopleDistribution": true,
+        "peopleLabels": 3,
+        "backgrounds": 36
+      }
+    },
+    {
+      "start": "citizen",
+      "variant": "R",
+      "size": "1440x900@200%",
+      "tab": "Stories",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:15"
+      ],
+      "errors": 0,
+      "linesInBase": 131,
+      "missingFromDom": 0,
+      "missingExamples": [],
+      "onlyInsideClosedFold": 1,
+      "foldExamples": [
+        "DEVELOPING SITUATIONS"
+      ],
+      "discoverability": {
+        "pressFold": null,
+        "articleNames": 0,
+        "storiesHeroImgVisible": false,
+        "peopleDistribution": false,
+        "peopleLabels": 0,
+        "backgrounds": 0
+      }
+    },
+    {
+      "start": "office",
+      "variant": "off",
+      "size": "1280x720",
+      "tab": "Office",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:28"
+      ],
+      "errors": 0
+    },
+    {
+      "start": "office",
+      "variant": "off",
+      "size": "1280x720",
+      "tab": "People",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr:2",
+        "color-contrast:24"
+      ],
+      "errors": 0
+    },
+    {
+      "start": "office",
+      "variant": "off",
+      "size": "1280x720",
+      "tab": "Stories",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:26"
+      ],
+      "errors": 0
+    },
+    {
+      "start": "office",
+      "variant": "R",
+      "size": "1280x720",
+      "tab": "Office",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:35"
+      ],
+      "errors": 0,
+      "linesInBase": 116,
+      "missingFromDom": 0,
+      "missingExamples": [],
+      "onlyInsideClosedFold": 6,
+      "foldExamples": [
+        "Q1 2029",
+        "“Jobs Competitiveness Act” becomes law in Ohio",
+        "Sponsor Marcus Reyes (R). cut corporate tax by 1 pts. Passed the State House on third reading: Yeas 61, Nays 34 (4 Not Voting) (D 1–34, R 60–0). Passed the State Senate on third reading: Yeas 21, Nays 12 (D 1–12, R 20–0).",
+        "Q4 2028"
+      ],
+      "discoverability": {
+        "pressFold": {
+          "open": false,
+          "summary": "Press echo · 2 headlines"
+        },
+        "articleNames": 0,
+        "storiesHeroImgVisible": false,
+        "peopleDistribution": false,
+        "peopleLabels": 0,
+        "backgrounds": 0
+      }
+    },
+    {
+      "start": "office",
+      "variant": "R",
+      "size": "1280x720",
+      "tab": "People",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr:2",
+        "color-contrast:36"
+      ],
+      "errors": 0,
+      "linesInBase": 236,
+      "missingFromDom": 0,
+      "missingExamples": [],
+      "onlyInsideClosedFold": 0,
+      "foldExamples": [],
+      "discoverability": {
+        "pressFold": null,
+        "articleNames": 0,
+        "storiesHeroImgVisible": true,
+        "peopleDistribution": true,
+        "peopleLabels": 3,
+        "backgrounds": 36
+      }
+    },
+    {
+      "start": "office",
+      "variant": "R",
+      "size": "1280x720",
+      "tab": "Stories",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:28"
+      ],
+      "errors": 0,
+      "linesInBase": 92,
+      "missingFromDom": 0,
+      "missingExamples": [],
+      "onlyInsideClosedFold": 0,
+      "foldExamples": [],
+      "discoverability": {
+        "pressFold": null,
+        "articleNames": 0,
+        "storiesHeroImgVisible": false,
+        "peopleDistribution": false,
+        "peopleLabels": 0,
+        "backgrounds": 0
+      }
+    },
+    {
+      "start": "office",
+      "variant": "off",
+      "size": "1440x900",
+      "tab": "Office",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:38"
+      ],
+      "errors": 0
+    },
+    {
+      "start": "office",
+      "variant": "off",
+      "size": "1440x900",
+      "tab": "People",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr:2",
+        "color-contrast:44"
+      ],
+      "errors": 0
+    },
+    {
+      "start": "office",
+      "variant": "off",
+      "size": "1440x900",
+      "tab": "Stories",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:37"
+      ],
+      "errors": 0
+    },
+    {
+      "start": "office",
+      "variant": "R",
+      "size": "1440x900",
+      "tab": "Office",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:41"
+      ],
+      "errors": 0,
+      "linesInBase": 116,
+      "missingFromDom": 0,
+      "missingExamples": [],
+      "onlyInsideClosedFold": 6,
+      "foldExamples": [
+        "Q1 2029",
+        "“Jobs Competitiveness Act” becomes law in Ohio",
+        "Sponsor Marcus Reyes (R). cut corporate tax by 1 pts. Passed the State House on third reading: Yeas 61, Nays 34 (4 Not Voting) (D 1–34, R 60–0). Passed the State Senate on third reading: Yeas 21, Nays 12 (D 1–12, R 20–0).",
+        "Q4 2028"
+      ],
+      "discoverability": {
+        "pressFold": {
+          "open": false,
+          "summary": "Press echo · 2 headlines"
+        },
+        "articleNames": 0,
+        "storiesHeroImgVisible": false,
+        "peopleDistribution": false,
+        "peopleLabels": 0,
+        "backgrounds": 0
+      }
+    },
+    {
+      "start": "office",
+      "variant": "R",
+      "size": "1440x900",
+      "tab": "People",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr:2",
+        "color-contrast:53"
+      ],
+      "errors": 0,
+      "linesInBase": 236,
+      "missingFromDom": 0,
+      "missingExamples": [],
+      "onlyInsideClosedFold": 0,
+      "foldExamples": [],
+      "discoverability": {
+        "pressFold": null,
+        "articleNames": 0,
+        "storiesHeroImgVisible": true,
+        "peopleDistribution": true,
+        "peopleLabels": 3,
+        "backgrounds": 36
+      },
+      "contrast": [
+        {
+          "name": "people-relationship-label",
+          "text": "Friendly 0 0%Neutral 99 100%Wary 0 0%",
+          "fg": "rgb(213, 220, 229)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 13.81
+        },
+        {
+          "name": "people-summary-note",
+          "text": "Relationships reflect actual trust. Frie",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "farm co-op manager",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "homebuilder",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "retired teacher",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "small-business owner",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "retired teacher",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "small-business owner",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "pharmacist",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "union electrician",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "attorney",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "real-estate broker",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "farm co-op manager",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "attorney",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "radio host",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "labor organizer",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "attorney",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "small-business owner",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "retired teacher",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "retired teacher",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "tenant lawyer",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "homebuilder",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "pharmacist",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "real-estate broker",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "retired teacher",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "farm co-op manager",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "nurse practitioner",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "tenant lawyer",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "small-business owner",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "small-business owner",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "hospital administrator",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "union electrician",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "small-business owner",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "tenant lawyer",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "retired firefighter",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "community banker",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "attorney",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-background",
+          "text": "retired firefighter",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Speaker",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Chair, Housing",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Minority leader",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Chair, Education",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Chair, Labor & Human Services",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Chair, Infrastructure",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Chair, Health",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Mainstream Democrats",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Mainstream Republicans",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Freedom Caucus",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Mainstream Democrats",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Mainstream Republicans",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Freedom Caucus",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Freedom Caucus",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Freedom Caucus",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Freedom Caucus",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Mainstream Democrats",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Progressive Caucus",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Mainstream Democrats",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Mainstream Democrats",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Moderate Republicans",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Blue Dog Coalition",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Mainstream Republicans",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Moderate Republicans",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Mainstream Democrats",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Mainstream Democrats",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Mainstream Republicans",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Mainstream Republicans",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Moderate Republicans",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Mainstream Republicans",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Mainstream Republicans",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Mainstream Democrats",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Mainstream Republicans",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Mainstream Republicans",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Moderate Republicans",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        },
+        {
+          "name": "person-role",
+          "text": "Moderate Republicans",
+          "fg": "rgb(211, 202, 187)",
+          "bg": "rgb(11,16,23)",
+          "ratio": 11.75
+        }
+      ]
+    },
+    {
+      "start": "office",
+      "variant": "R",
+      "size": "1440x900",
+      "tab": "Stories",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:35"
+      ],
+      "errors": 0,
+      "linesInBase": 95,
+      "missingFromDom": 0,
+      "missingExamples": [],
+      "onlyInsideClosedFold": 1,
+      "foldExamples": [
+        "DEVELOPING SITUATIONS"
+      ],
+      "discoverability": {
+        "pressFold": null,
+        "articleNames": 0,
+        "storiesHeroImgVisible": false,
+        "peopleDistribution": false,
+        "peopleLabels": 0,
+        "backgrounds": 0
+      },
+      "contrast": []
+    },
+    {
+      "start": "office",
+      "variant": "off",
+      "size": "1920x1080",
+      "tab": "Office",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:49"
+      ],
+      "errors": 0
+    },
+    {
+      "start": "office",
+      "variant": "off",
+      "size": "1920x1080",
+      "tab": "People",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr:2",
+        "color-contrast:64"
+      ],
+      "errors": 0
+    },
+    {
+      "start": "office",
+      "variant": "off",
+      "size": "1920x1080",
+      "tab": "Stories",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:48"
+      ],
+      "errors": 0
+    },
+    {
+      "start": "office",
+      "variant": "R",
+      "size": "1920x1080",
+      "tab": "Office",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:56"
+      ],
+      "errors": 0,
+      "linesInBase": 116,
+      "missingFromDom": 0,
+      "missingExamples": [],
+      "onlyInsideClosedFold": 6,
+      "foldExamples": [
+        "Q1 2029",
+        "“Jobs Competitiveness Act” becomes law in Ohio",
+        "Sponsor Marcus Reyes (R). cut corporate tax by 1 pts. Passed the State House on third reading: Yeas 61, Nays 34 (4 Not Voting) (D 1–34, R 60–0). Passed the State Senate on third reading: Yeas 21, Nays 12 (D 1–12, R 20–0).",
+        "Q4 2028"
+      ],
+      "discoverability": {
+        "pressFold": {
+          "open": false,
+          "summary": "Press echo · 2 headlines"
+        },
+        "articleNames": 0,
+        "storiesHeroImgVisible": false,
+        "peopleDistribution": false,
+        "peopleLabels": 0,
+        "backgrounds": 0
+      }
+    },
+    {
+      "start": "office",
+      "variant": "R",
+      "size": "1920x1080",
+      "tab": "People",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr:2",
+        "color-contrast:104"
+      ],
+      "errors": 0,
+      "linesInBase": 236,
+      "missingFromDom": 0,
+      "missingExamples": [],
+      "onlyInsideClosedFold": 0,
+      "foldExamples": [],
+      "discoverability": {
+        "pressFold": null,
+        "articleNames": 0,
+        "storiesHeroImgVisible": true,
+        "peopleDistribution": true,
+        "peopleLabels": 3,
+        "backgrounds": 36
+      }
+    },
+    {
+      "start": "office",
+      "variant": "R",
+      "size": "1920x1080",
+      "tab": "Stories",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:40"
+      ],
+      "errors": 0,
+      "linesInBase": 95,
+      "missingFromDom": 0,
+      "missingExamples": [],
+      "onlyInsideClosedFold": 1,
+      "foldExamples": [
+        "DEVELOPING SITUATIONS"
+      ],
+      "discoverability": {
+        "pressFold": null,
+        "articleNames": 0,
+        "storiesHeroImgVisible": false,
+        "peopleDistribution": false,
+        "peopleLabels": 0,
+        "backgrounds": 0
+      }
+    },
+    {
+      "start": "office",
+      "variant": "off",
+      "size": "2560x1600",
+      "tab": "Office",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:54"
+      ],
+      "errors": 0
+    },
+    {
+      "start": "office",
+      "variant": "off",
+      "size": "2560x1600",
+      "tab": "People",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr:2",
+        "color-contrast:84"
+      ],
+      "errors": 0
+    },
+    {
+      "start": "office",
+      "variant": "off",
+      "size": "2560x1600",
+      "tab": "Stories",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:48"
+      ],
+      "errors": 0
+    },
+    {
+      "start": "office",
+      "variant": "R",
+      "size": "2560x1600",
+      "tab": "Office",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:57"
+      ],
+      "errors": 0,
+      "linesInBase": 116,
+      "missingFromDom": 0,
+      "missingExamples": [],
+      "onlyInsideClosedFold": 6,
+      "foldExamples": [
+        "Q1 2029",
+        "“Jobs Competitiveness Act” becomes law in Ohio",
+        "Sponsor Marcus Reyes (R). cut corporate tax by 1 pts. Passed the State House on third reading: Yeas 61, Nays 34 (4 Not Voting) (D 1–34, R 60–0). Passed the State Senate on third reading: Yeas 21, Nays 12 (D 1–12, R 20–0).",
+        "Q4 2028"
+      ],
+      "discoverability": {
+        "pressFold": {
+          "open": false,
+          "summary": "Press echo · 2 headlines"
+        },
+        "articleNames": 0,
+        "storiesHeroImgVisible": false,
+        "peopleDistribution": false,
+        "peopleLabels": 0,
+        "backgrounds": 0
+      }
+    },
+    {
+      "start": "office",
+      "variant": "R",
+      "size": "2560x1600",
+      "tab": "People",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr:2",
+        "color-contrast:105"
+      ],
+      "errors": 0,
+      "linesInBase": 236,
+      "missingFromDom": 0,
+      "missingExamples": [],
+      "onlyInsideClosedFold": 0,
+      "foldExamples": [],
+      "discoverability": {
+        "pressFold": null,
+        "articleNames": 0,
+        "storiesHeroImgVisible": true,
+        "peopleDistribution": true,
+        "peopleLabels": 3,
+        "backgrounds": 36
+      }
+    },
+    {
+      "start": "office",
+      "variant": "R",
+      "size": "2560x1600",
+      "tab": "Stories",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:44"
+      ],
+      "errors": 0,
+      "linesInBase": 95,
+      "missingFromDom": 0,
+      "missingExamples": [],
+      "onlyInsideClosedFold": 1,
+      "foldExamples": [
+        "DEVELOPING SITUATIONS"
+      ],
+      "discoverability": {
+        "pressFold": null,
+        "articleNames": 0,
+        "storiesHeroImgVisible": false,
+        "peopleDistribution": false,
+        "peopleLabels": 0,
+        "backgrounds": 0
+      }
+    },
+    {
+      "start": "office",
+      "variant": "off",
+      "size": "1280x720@200%",
+      "tab": "Office",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:9"
+      ],
+      "errors": 0
+    },
+    {
+      "start": "office",
+      "variant": "off",
+      "size": "1280x720@200%",
+      "tab": "People",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr:2",
+        "color-contrast:10"
+      ],
+      "errors": 0
+    },
+    {
+      "start": "office",
+      "variant": "off",
+      "size": "1280x720@200%",
+      "tab": "Stories",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:12"
+      ],
+      "errors": 0
+    },
+    {
+      "start": "office",
+      "variant": "R",
+      "size": "1280x720@200%",
+      "tab": "Office",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:9"
+      ],
+      "errors": 0,
+      "linesInBase": 116,
+      "missingFromDom": 0,
+      "missingExamples": [],
+      "onlyInsideClosedFold": 6,
+      "foldExamples": [
+        "Q1 2029",
+        "“Jobs Competitiveness Act” becomes law in Ohio",
+        "Sponsor Marcus Reyes (R). cut corporate tax by 1 pts. Passed the State House on third reading: Yeas 61, Nays 34 (4 Not Voting) (D 1–34, R 60–0). Passed the State Senate on third reading: Yeas 21, Nays 12 (D 1–12, R 20–0).",
+        "Q4 2028"
+      ],
+      "discoverability": {
+        "pressFold": {
+          "open": false,
+          "summary": "Press echo · 2 headlines"
+        },
+        "articleNames": 0,
+        "storiesHeroImgVisible": false,
+        "peopleDistribution": false,
+        "peopleLabels": 0,
+        "backgrounds": 0
+      }
+    },
+    {
+      "start": "office",
+      "variant": "R",
+      "size": "1280x720@200%",
+      "tab": "People",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr:2",
+        "color-contrast:18"
+      ],
+      "errors": 0,
+      "linesInBase": 232,
+      "missingFromDom": 0,
+      "missingExamples": [],
+      "onlyInsideClosedFold": 0,
+      "foldExamples": [],
+      "discoverability": {
+        "pressFold": null,
+        "articleNames": 0,
+        "storiesHeroImgVisible": true,
+        "peopleDistribution": true,
+        "peopleLabels": 3,
+        "backgrounds": 36
+      }
+    },
+    {
+      "start": "office",
+      "variant": "R",
+      "size": "1280x720@200%",
+      "tab": "Stories",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:13"
+      ],
+      "errors": 0,
+      "linesInBase": 95,
+      "missingFromDom": 0,
+      "missingExamples": [],
+      "onlyInsideClosedFold": 1,
+      "foldExamples": [
+        "DEVELOPING SITUATIONS"
+      ],
+      "discoverability": {
+        "pressFold": null,
+        "articleNames": 0,
+        "storiesHeroImgVisible": false,
+        "peopleDistribution": false,
+        "peopleLabels": 0,
+        "backgrounds": 0
+      }
+    },
+    {
+      "start": "office",
+      "variant": "off",
+      "size": "1440x900@200%",
+      "tab": "Office",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:9"
+      ],
+      "errors": 0
+    },
+    {
+      "start": "office",
+      "variant": "off",
+      "size": "1440x900@200%",
+      "tab": "People",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr:2",
+        "color-contrast:13"
+      ],
+      "errors": 0
+    },
+    {
+      "start": "office",
+      "variant": "off",
+      "size": "1440x900@200%",
+      "tab": "Stories",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:15"
+      ],
+      "errors": 0
+    },
+    {
+      "start": "office",
+      "variant": "R",
+      "size": "1440x900@200%",
+      "tab": "Office",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:11"
+      ],
+      "errors": 0,
+      "linesInBase": 116,
+      "missingFromDom": 0,
+      "missingExamples": [],
+      "onlyInsideClosedFold": 6,
+      "foldExamples": [
+        "Q1 2029",
+        "“Jobs Competitiveness Act” becomes law in Ohio",
+        "Sponsor Marcus Reyes (R). cut corporate tax by 1 pts. Passed the State House on third reading: Yeas 61, Nays 34 (4 Not Voting) (D 1–34, R 60–0). Passed the State Senate on third reading: Yeas 21, Nays 12 (D 1–12, R 20–0).",
+        "Q4 2028"
+      ],
+      "discoverability": {
+        "pressFold": {
+          "open": false,
+          "summary": "Press echo · 2 headlines"
+        },
+        "articleNames": 0,
+        "storiesHeroImgVisible": false,
+        "peopleDistribution": false,
+        "peopleLabels": 0,
+        "backgrounds": 0
+      }
+    },
+    {
+      "start": "office",
+      "variant": "R",
+      "size": "1440x900@200%",
+      "tab": "People",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr:2",
+        "color-contrast:19"
+      ],
+      "errors": 0,
+      "linesInBase": 232,
+      "missingFromDom": 0,
+      "missingExamples": [],
+      "onlyInsideClosedFold": 0,
+      "foldExamples": [],
+      "discoverability": {
+        "pressFold": null,
+        "articleNames": 0,
+        "storiesHeroImgVisible": true,
+        "peopleDistribution": true,
+        "peopleLabels": 3,
+        "backgrounds": 36
+      }
+    },
+    {
+      "start": "office",
+      "variant": "R",
+      "size": "1440x900@200%",
+      "tab": "Stories",
+      "overflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "small": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast:14"
+      ],
+      "errors": 0,
+      "linesInBase": 95,
+      "missingFromDom": 0,
+      "missingExamples": [],
+      "onlyInsideClosedFold": 1,
+      "foldExamples": [
+        "DEVELOPING SITUATIONS"
+      ],
+      "discoverability": {
+        "pressFold": null,
+        "articleNames": 0,
+        "storiesHeroImgVisible": false,
+        "peopleDistribution": false,
+        "peopleLabels": 0,
+        "backgrounds": 0
+      }
+    }
+  ],
+  "platformChips": [
+    {
+      "start": "citizen",
+      "size": [
+        1280,
+        720
+      ],
+      "before": {
+        "details": true,
+        "open": false,
+        "chips": 5,
+        "rects": [
+          [
+            109,
+            37
+          ],
+          [
+            114,
+            37
+          ],
+          [
+            118,
+            37
+          ],
+          [
+            80,
+            37
+          ],
+          [
+            84,
+            37
+          ]
+        ],
+        "focusAttempt": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "after": {
+        "open": true,
+        "focus": [
+          {
+            "active": true,
+            "fv": true,
+            "ring": true
+          },
+          {
+            "active": true,
+            "fv": true,
+            "ring": true
+          },
+          {
+            "active": true,
+            "fv": true,
+            "ring": true
+          },
+          {
+            "active": true,
+            "fv": true,
+            "ring": true
+          },
+          {
+            "active": true,
+            "fv": true,
+            "ring": true
+          }
+        ]
+      }
+    },
+    {
+      "start": "citizen",
+      "size": [
+        1440,
+        900
+      ],
+      "before": {
+        "details": true,
+        "open": false,
+        "chips": 5,
+        "rects": [
+          [
+            109,
+            37
+          ],
+          [
+            114,
+            37
+          ],
+          [
+            118,
+            37
+          ],
+          [
+            80,
+            37
+          ],
+          [
+            84,
+            37
+          ]
+        ],
+        "focusAttempt": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "after": {
+        "open": true,
+        "focus": [
+          {
+            "active": true,
+            "fv": true,
+            "ring": true
+          },
+          {
+            "active": true,
+            "fv": true,
+            "ring": true
+          },
+          {
+            "active": true,
+            "fv": true,
+            "ring": true
+          },
+          {
+            "active": true,
+            "fv": true,
+            "ring": true
+          },
+          {
+            "active": true,
+            "fv": true,
+            "ring": true
+          }
+        ]
+      }
+    },
+    {
+      "start": "citizen",
+      "size": [
+        1920,
+        1080
+      ],
+      "before": {
+        "details": true,
+        "open": false,
+        "chips": 5,
+        "rects": [
+          [
+            109,
+            37
+          ],
+          [
+            114,
+            37
+          ],
+          [
+            118,
+            37
+          ],
+          [
+            80,
+            37
+          ],
+          [
+            84,
+            37
+          ]
+        ],
+        "focusAttempt": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "after": {
+        "open": true,
+        "focus": [
+          {
+            "active": true,
+            "fv": true,
+            "ring": true
+          },
+          {
+            "active": true,
+            "fv": true,
+            "ring": true
+          },
+          {
+            "active": true,
+            "fv": true,
+            "ring": true
+          },
+          {
+            "active": true,
+            "fv": true,
+            "ring": true
+          },
+          {
+            "active": true,
+            "fv": true,
+            "ring": true
+          }
+        ]
+      }
+    },
+    {
+      "start": "citizen",
+      "size": [
+        2560,
+        1600
+      ],
+      "before": {
+        "details": true,
+        "open": false,
+        "chips": 5,
+        "rects": [
+          [
+            159,
+            53
+          ],
+          [
+            168,
+            53
+          ],
+          [
+            174,
+            53
+          ],
+          [
+            115,
+            53
+          ],
+          [
+            122,
+            53
+          ]
+        ],
+        "focusAttempt": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "after": {
+        "open": true,
+        "focus": [
+          {
+            "active": true,
+            "fv": true,
+            "ring": true
+          },
+          {
+            "active": true,
+            "fv": true,
+            "ring": true
+          },
+          {
+            "active": true,
+            "fv": true,
+            "ring": true
+          },
+          {
+            "active": true,
+            "fv": true,
+            "ring": true
+          },
+          {
+            "active": true,
+            "fv": true,
+            "ring": true
+          }
+        ]
+      }
+    },
+    {
+      "start": "office",
+      "size": [
+        1280,
+        720
+      ],
+      "before": {
+        "details": true,
+        "open": false,
+        "chips": 5,
+        "rects": [
+          [
+            109,
+            37
+          ],
+          [
+            114,
+            37
+          ],
+          [
+            118,
+            37
+          ],
+          [
+            80,
+            37
+          ],
+          [
+            84,
+            37
+          ]
+        ],
+        "focusAttempt": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "after": {
+        "open": true,
+        "focus": [
+          {
+            "active": true,
+            "fv": true,
+            "ring": true
+          },
+          {
+            "active": true,
+            "fv": true,
+            "ring": true
+          },
+          {
+            "active": true,
+            "fv": true,
+            "ring": true
+          },
+          {
+            "active": true,
+            "fv": true,
+            "ring": true
+          },
+          {
+            "active": true,
+            "fv": true,
+            "ring": true
+          }
+        ]
+      }
+    },
+    {
+      "start": "office",
+      "size": [
+        1440,
+        900
+      ],
+      "before": {
+        "details": true,
+        "open": false,
+        "chips": 5,
+        "rects": [
+          [
+            109,
+            37
+          ],
+          [
+            114,
+            37
+          ],
+          [
+            118,
+            37
+          ],
+          [
+            80,
+            37
+          ],
+          [
+            84,
+            37
+          ]
+        ],
+        "focusAttempt": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "after": {
+        "open": true,
+        "focus": [
+          {
+            "active": true,
+            "fv": true,
+            "ring": true
+          },
+          {
+            "active": true,
+            "fv": true,
+            "ring": true
+          },
+          {
+            "active": true,
+            "fv": true,
+            "ring": true
+          },
+          {
+            "active": true,
+            "fv": true,
+            "ring": true
+          },
+          {
+            "active": true,
+            "fv": true,
+            "ring": true
+          }
+        ]
+      }
+    },
+    {
+      "start": "office",
+      "size": [
+        1920,
+        1080
+      ],
+      "before": {
+        "details": true,
+        "open": false,
+        "chips": 5,
+        "rects": [
+          [
+            109,
+            37
+          ],
+          [
+            114,
+            37
+          ],
+          [
+            118,
+            37
+          ],
+          [
+            80,
+            37
+          ],
+          [
+            84,
+            37
+          ]
+        ],
+        "focusAttempt": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "after": {
+        "open": true,
+        "focus": [
+          {
+            "active": true,
+            "fv": true,
+            "ring": true
+          },
+          {
+            "active": true,
+            "fv": true,
+            "ring": true
+          },
+          {
+            "active": true,
+            "fv": true,
+            "ring": true
+          },
+          {
+            "active": true,
+            "fv": true,
+            "ring": true
+          },
+          {
+            "active": true,
+            "fv": true,
+            "ring": true
+          }
+        ]
+      }
+    },
+    {
+      "start": "office",
+      "size": [
+        2560,
+        1600
+      ],
+      "before": {
+        "details": true,
+        "open": false,
+        "chips": 5,
+        "rects": [
+          [
+            159,
+            53
+          ],
+          [
+            168,
+            53
+          ],
+          [
+            174,
+            53
+          ],
+          [
+            115,
+            53
+          ],
+          [
+            122,
+            53
+          ]
+        ],
+        "focusAttempt": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "after": {
+        "open": true,
+        "focus": [
+          {
+            "active": true,
+            "fv": true,
+            "ring": true
+          },
+          {
+            "active": true,
+            "fv": true,
+            "ring": true
+          },
+          {
+            "active": true,
+            "fv": true,
+            "ring": true
+          },
+          {
+            "active": true,
+            "fv": true,
+            "ring": true
+          },
+          {
+            "active": true,
+            "fv": true,
+            "ring": true
+          }
+        ]
+      }
+    }
+  ],
+  "contrast": [
+    {
+      "size": "1280x720",
+      "start": "citizen",
+      "tab": "Office",
+      "name": "press-fold-summary",
+      "text": "Press echo · 2 headlines",
+      "fg": "rgb(244, 205, 133)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 12.64
+    },
+    {
+      "size": "1280x720",
+      "start": "citizen",
+      "tab": "Office",
+      "name": "district-second-sentence",
+      "text": "Composition and income shape what your n",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "Office",
+      "name": "press-fold-summary",
+      "text": "Press echo · 2 headlines",
+      "fg": "rgb(244, 205, 133)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 12.64
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "Office",
+      "name": "district-second-sentence",
+      "text": "Composition and income shape what your n",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "people-relationship-label",
+      "text": "Friendly 0 0%Neutral 99 100%Wary 0 0%",
+      "fg": "rgb(213, 220, 229)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 13.81
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "people-summary-note",
+      "text": "Relationships reflect actual trust. Frie",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-background",
+      "text": "farm co-op manager",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-background",
+      "text": "homebuilder",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-background",
+      "text": "real-estate broker",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-background",
+      "text": "small-business owner",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-background",
+      "text": "small-business owner",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-background",
+      "text": "pharmacist",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-background",
+      "text": "tenant lawyer",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-background",
+      "text": "farm co-op manager",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-background",
+      "text": "retired teacher",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-background",
+      "text": "attorney",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-background",
+      "text": "radio host",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-background",
+      "text": "labor organizer",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-background",
+      "text": "attorney",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-background",
+      "text": "small-business owner",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-background",
+      "text": "retired teacher",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-background",
+      "text": "retired teacher",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-background",
+      "text": "homebuilder",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-background",
+      "text": "pharmacist",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-background",
+      "text": "real-estate broker",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-background",
+      "text": "retired teacher",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-background",
+      "text": "farm co-op manager",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-background",
+      "text": "tenant lawyer",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-background",
+      "text": "small-business owner",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-background",
+      "text": "small-business owner",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-background",
+      "text": "hospital administrator",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-background",
+      "text": "union electrician",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-background",
+      "text": "small-business owner",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-background",
+      "text": "union electrician",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-background",
+      "text": "retired firefighter",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-background",
+      "text": "real-estate broker",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-background",
+      "text": "community banker",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-background",
+      "text": "retired firefighter",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-background",
+      "text": "tenant lawyer",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-background",
+      "text": "community banker",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-background",
+      "text": "union electrician",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-background",
+      "text": "tenant lawyer",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Speaker",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Chair, Housing",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Chair, Health",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Chair, Labor & Human Services",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Chair, Infrastructure",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Chair, Education",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Minority leader",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Mainstream Democrats",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Mainstream Republicans",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Mainstream Republicans",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Freedom Caucus",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Freedom Caucus",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Freedom Caucus",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Freedom Caucus",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Mainstream Democrats",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Progressive Caucus",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Mainstream Democrats",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Moderate Republicans",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Blue Dog Coalition",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Mainstream Republicans",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Moderate Republicans",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Mainstream Democrats",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Mainstream Republicans",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Mainstream Republicans",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Moderate Republicans",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Mainstream Republicans",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Mainstream Republicans",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Mainstream Democrats",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Mainstream Republicans",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Mainstream Republicans",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Mainstream Republicans",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Moderate Republicans",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Mainstream Republicans",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Mainstream Republicans",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Mainstream Democrats",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "citizen",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Moderate Republicans",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1920x1080",
+      "start": "citizen",
+      "tab": "Office",
+      "name": "press-fold-summary",
+      "text": "Press echo · 2 headlines",
+      "fg": "rgb(244, 205, 133)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 12.64
+    },
+    {
+      "size": "1920x1080",
+      "start": "citizen",
+      "tab": "Office",
+      "name": "district-second-sentence",
+      "text": "Composition and income shape what your n",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "2560x1600",
+      "start": "citizen",
+      "tab": "Office",
+      "name": "press-fold-summary",
+      "text": "Press echo · 2 headlines",
+      "fg": "rgb(244, 205, 133)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 12.64
+    },
+    {
+      "size": "2560x1600",
+      "start": "citizen",
+      "tab": "Office",
+      "name": "district-second-sentence",
+      "text": "Composition and income shape what your n",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1280x720@200%",
+      "start": "citizen",
+      "tab": "Office",
+      "name": "press-fold-summary",
+      "text": "Press echo · 2 headlines",
+      "fg": "rgb(244, 205, 133)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 12.64
+    },
+    {
+      "size": "1280x720@200%",
+      "start": "citizen",
+      "tab": "Office",
+      "name": "district-second-sentence",
+      "text": "Composition and income shape what your n",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900@200%",
+      "start": "citizen",
+      "tab": "Office",
+      "name": "press-fold-summary",
+      "text": "Press echo · 2 headlines",
+      "fg": "rgb(244, 205, 133)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 12.64
+    },
+    {
+      "size": "1440x900@200%",
+      "start": "citizen",
+      "tab": "Office",
+      "name": "district-second-sentence",
+      "text": "Composition and income shape what your n",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "people-relationship-label",
+      "text": "Friendly 0 0%Neutral 99 100%Wary 0 0%",
+      "fg": "rgb(213, 220, 229)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 13.81
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "people-summary-note",
+      "text": "Relationships reflect actual trust. Frie",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-background",
+      "text": "farm co-op manager",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-background",
+      "text": "homebuilder",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-background",
+      "text": "retired teacher",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-background",
+      "text": "small-business owner",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-background",
+      "text": "retired teacher",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-background",
+      "text": "small-business owner",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-background",
+      "text": "pharmacist",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-background",
+      "text": "union electrician",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-background",
+      "text": "attorney",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-background",
+      "text": "real-estate broker",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-background",
+      "text": "farm co-op manager",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-background",
+      "text": "attorney",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-background",
+      "text": "radio host",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-background",
+      "text": "labor organizer",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-background",
+      "text": "attorney",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-background",
+      "text": "small-business owner",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-background",
+      "text": "retired teacher",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-background",
+      "text": "retired teacher",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-background",
+      "text": "tenant lawyer",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-background",
+      "text": "homebuilder",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-background",
+      "text": "pharmacist",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-background",
+      "text": "real-estate broker",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-background",
+      "text": "retired teacher",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-background",
+      "text": "farm co-op manager",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-background",
+      "text": "nurse practitioner",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-background",
+      "text": "tenant lawyer",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-background",
+      "text": "small-business owner",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-background",
+      "text": "small-business owner",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-background",
+      "text": "hospital administrator",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-background",
+      "text": "union electrician",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-background",
+      "text": "small-business owner",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-background",
+      "text": "tenant lawyer",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-background",
+      "text": "retired firefighter",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-background",
+      "text": "community banker",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-background",
+      "text": "attorney",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-background",
+      "text": "retired firefighter",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Speaker",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Chair, Housing",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Minority leader",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Chair, Education",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Chair, Labor & Human Services",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Chair, Infrastructure",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Chair, Health",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Mainstream Democrats",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Mainstream Republicans",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Freedom Caucus",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Mainstream Democrats",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Mainstream Republicans",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Freedom Caucus",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Freedom Caucus",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Freedom Caucus",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Freedom Caucus",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Mainstream Democrats",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Progressive Caucus",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Mainstream Democrats",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Mainstream Democrats",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Moderate Republicans",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Blue Dog Coalition",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Mainstream Republicans",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Moderate Republicans",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Mainstream Democrats",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Mainstream Democrats",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Mainstream Republicans",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Mainstream Republicans",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Moderate Republicans",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Mainstream Republicans",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Mainstream Republicans",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Mainstream Democrats",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Mainstream Republicans",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Mainstream Republicans",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Moderate Republicans",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    },
+    {
+      "size": "1440x900",
+      "start": "office",
+      "tab": "People",
+      "name": "person-role",
+      "text": "Moderate Republicans",
+      "fg": "rgb(211, 202, 187)",
+      "bg": "rgb(11,16,23)",
+      "ratio": 11.75
+    }
+  ],
+  "finishSave": [
+    {
+      "variant": "off",
+      "started": {
+        "nm": "Dana Whitfield",
+        "pid": "new22",
+        "app": {
+          "g": 2,
+          "sk": 0,
+          "face": 3,
+          "eyes": 4,
+          "eyeC": 0,
+          "brows": 1,
+          "nose": 2,
+          "mouth": 0,
+          "hair": 6,
+          "hairC": 1,
+          "facial": 0,
+          "cloth": 5,
+          "clothC": 2,
+          "glasses": 0,
+          "acc": 0,
+          "bg": 3,
+          "gr": 0.55,
+          "age": 40,
+          "pid": "new22"
+        },
+        "q": 0,
+        "run": "seat",
+        "view": "Office",
+        "ch42": null
+      },
+      "roundtrip": {
+        "ok": true,
+        "same": true,
+        "len": 648767,
+        "nm": "Dana Whitfield",
+        "app": {
+          "g": 2,
+          "sk": 0,
+          "face": 3,
+          "eyes": 4,
+          "eyeC": 0,
+          "brows": 1,
+          "nose": 2,
+          "mouth": 0,
+          "hair": 6,
+          "hairC": 1,
+          "facial": 0,
+          "cloth": 5,
+          "clothC": 2,
+          "glasses": 0,
+          "acc": 0,
+          "bg": 3,
+          "gr": 0.55,
+          "age": 40,
+          "pid": "new22"
+        }
+      },
+      "store": {
+        "ok": true,
+        "loadedNm": "Dana Whitfield",
+        "loadedApp": {
+          "g": 2,
+          "sk": 0,
+          "face": 3,
+          "eyes": 4,
+          "eyeC": 0,
+          "brows": 1,
+          "nose": 2,
+          "mouth": 0,
+          "hair": 6,
+          "hairC": 1,
+          "facial": 0,
+          "cloth": 5,
+          "clothC": 2,
+          "glasses": 0,
+          "acc": 0,
+          "bg": 3,
+          "gr": 0.55,
+          "age": 40,
+          "pid": "new22"
+        },
+        "same": true
+      },
+      "reload": {
+        "menu": "main",
+        "beforeG": false,
+        "loadedNm": "Dana Whitfield",
+        "loadedApp": {
+          "g": 2,
+          "sk": 0,
+          "face": 3,
+          "eyes": 4,
+          "eyeC": 0,
+          "brows": 1,
+          "nose": 2,
+          "mouth": 0,
+          "hair": 6,
+          "hairC": 1,
+          "facial": 0,
+          "cloth": 5,
+          "clothC": 2,
+          "glasses": 0,
+          "acc": 0,
+          "bg": 3,
+          "gr": 0.55,
+          "age": 40,
+          "pid": "new22"
+        }
+      },
+      "errors": 0
+    },
+    {
+      "variant": "A",
+      "started": {
+        "nm": "Dana Whitfield",
+        "pid": "new22",
+        "app": {
+          "g": 2,
+          "sk": 0,
+          "face": 1,
+          "eyes": 2,
+          "eyeC": 0,
+          "brows": 2,
+          "nose": 2,
+          "mouth": 1,
+          "hair": 2,
+          "hairC": 1,
+          "facial": 0,
+          "cloth": 3,
+          "clothC": 6,
+          "glasses": 0,
+          "acc": 0,
+          "bg": 0,
+          "gr": 0.75,
+          "age": 40,
+          "pid": "new22"
+        },
+        "q": 0,
+        "run": "seat",
+        "view": "Office",
+        "ch42": "A"
+      },
+      "roundtrip": {
+        "ok": true,
+        "same": true,
+        "len": 648421,
+        "nm": "Dana Whitfield",
+        "app": {
+          "g": 2,
+          "sk": 0,
+          "face": 1,
+          "eyes": 2,
+          "eyeC": 0,
+          "brows": 2,
+          "nose": 2,
+          "mouth": 1,
+          "hair": 2,
+          "hairC": 1,
+          "facial": 0,
+          "cloth": 3,
+          "clothC": 6,
+          "glasses": 0,
+          "acc": 0,
+          "bg": 0,
+          "gr": 0.75,
+          "age": 40,
+          "pid": "new22"
+        }
+      },
+      "store": {
+        "ok": true,
+        "loadedNm": "Dana Whitfield",
+        "loadedApp": {
+          "g": 2,
+          "sk": 0,
+          "face": 1,
+          "eyes": 2,
+          "eyeC": 0,
+          "brows": 2,
+          "nose": 2,
+          "mouth": 1,
+          "hair": 2,
+          "hairC": 1,
+          "facial": 0,
+          "cloth": 3,
+          "clothC": 6,
+          "glasses": 0,
+          "acc": 0,
+          "bg": 0,
+          "gr": 0.75,
+          "age": 40,
+          "pid": "new22"
+        },
+        "same": true
+      },
+      "reload": {
+        "menu": "main",
+        "beforeG": false,
+        "loadedNm": "Dana Whitfield",
+        "loadedApp": {
+          "g": 2,
+          "sk": 0,
+          "face": 1,
+          "eyes": 2,
+          "eyeC": 0,
+          "brows": 2,
+          "nose": 2,
+          "mouth": 1,
+          "hair": 2,
+          "hairC": 1,
+          "facial": 0,
+          "cloth": 3,
+          "clothC": 6,
+          "glasses": 0,
+          "acc": 0,
+          "bg": 0,
+          "gr": 0.75,
+          "age": 40,
+          "pid": "new22"
+        }
+      },
+      "errors": 0
+    },
+    {
+      "variant": "B",
+      "started": {
+        "nm": "Dana Whitfield",
+        "pid": "new22",
+        "app": {
+          "g": 2,
+          "sk": 0,
+          "face": 1,
+          "eyes": 0,
+          "eyeC": 0,
+          "brows": 0,
+          "nose": 0,
+          "mouth": 1,
+          "hair": 2,
+          "hairC": 1,
+          "facial": 0,
+          "cloth": 0,
+          "clothC": 6,
+          "glasses": 0,
+          "acc": 0,
+          "bg": 4,
+          "gr": 0.69,
+          "age": 40,
+          "pid": "new22"
+        },
+        "q": 0,
+        "run": "seat",
+        "view": "Office",
+        "ch42": "B"
+      },
+      "roundtrip": {
+        "ok": true,
+        "same": true,
+        "len": 648577,
+        "nm": "Dana Whitfield",
+        "app": {
+          "g": 2,
+          "sk": 0,
+          "face": 1,
+          "eyes": 0,
+          "eyeC": 0,
+          "brows": 0,
+          "nose": 0,
+          "mouth": 1,
+          "hair": 2,
+          "hairC": 1,
+          "facial": 0,
+          "cloth": 0,
+          "clothC": 6,
+          "glasses": 0,
+          "acc": 0,
+          "bg": 4,
+          "gr": 0.69,
+          "age": 40,
+          "pid": "new22"
+        }
+      },
+      "store": {
+        "ok": true,
+        "loadedNm": "Dana Whitfield",
+        "loadedApp": {
+          "g": 2,
+          "sk": 0,
+          "face": 1,
+          "eyes": 0,
+          "eyeC": 0,
+          "brows": 0,
+          "nose": 0,
+          "mouth": 1,
+          "hair": 2,
+          "hairC": 1,
+          "facial": 0,
+          "cloth": 0,
+          "clothC": 6,
+          "glasses": 0,
+          "acc": 0,
+          "bg": 4,
+          "gr": 0.69,
+          "age": 40,
+          "pid": "new22"
+        },
+        "same": true
+      },
+      "reload": {
+        "menu": "main",
+        "beforeG": false,
+        "loadedNm": "Dana Whitfield",
+        "loadedApp": {
+          "g": 2,
+          "sk": 0,
+          "face": 1,
+          "eyes": 0,
+          "eyeC": 0,
+          "brows": 0,
+          "nose": 0,
+          "mouth": 1,
+          "hair": 2,
+          "hairC": 1,
+          "facial": 0,
+          "cloth": 0,
+          "clothC": 6,
+          "glasses": 0,
+          "acc": 0,
+          "bg": 4,
+          "gr": 0.69,
+          "age": 40,
+          "pid": "new22"
+        }
+      },
+      "errors": 0
+    }
+  ],
+  "failures": 0,
+  "errors": [],
+  "limitations": [
+    "Author-collected Playwright Chromium on one Windows machine with fixture state and one seed.",
+    "Contrast ratios are computed from solid computed colors for new overlay text; regions over photographs are not verified. Axe color-contrast may be incomplete over images.",
+    "Creator captures cover the default C Chamber presentation; Firefox/Safari/screen readers were not tested."
+  ]
+}

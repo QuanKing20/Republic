@@ -1,0 +1,17 @@
+--- a/src/ch109-justice.css
++++ b/src/ch109-justice.css
+@@ -1,4 +1,4 @@
+-html[data-ch109="1"] .j109-wrap{column-span:all;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start;width:100%;min-width:0}
++html[data-ch109="1"] .j109-wrap{column-span:all;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;align-items:start;width:100%;min-width:0}
+ html[data-ch109="1"] .j109-wrap>.c{min-width:0;padding:16px;box-sizing:border-box}
+ html[data-ch109="1"] .j109-heading{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+ html[data-ch109="1"] .j109-heading h3{font:24px/1.2 var(--serif);margin:0;color:#eee4cb}
+@@ -25,7 +25,7 @@
+ html[data-ch109="1"] .j109-activity dl>div{display:grid;grid-template-columns:minmax(100px,1fr) minmax(110px,1.2fr);gap:12px;align-items:center}
+ html[data-ch109="1"] .j109-activity dd{text-align:right;margin:0;font-variant-numeric:tabular-nums;color:#eee4cb}
+ html[data-ch109="1"] .j109-activity dd .j109-track{margin-top:5px}
+-@media(max-width:1100px){html[data-ch109="1"] .j109-wrap{grid-template-columns:minmax(0,1fr)}}
++/* Fit to the report width, including desktop interface zoom and sidebar. */
+ html[data-ch109="1"] .j109-table tbody th{text-transform:none;font-size:13px}
+ html[data-ch109="1"] .j109-table tbody th small{text-transform:none;font-weight:400}
+ html[data-ch109="1"] .j109-table td{font-weight:500;color:#efe9db}
