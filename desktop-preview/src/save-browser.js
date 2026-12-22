@@ -13,7 +13,8 @@ function saveBrowserBusyH(){return '<div class="mn"><div class="pane" role="stat
 function saveBrowserStatusH(){const problems=Object.entries(SB.errors),pending=SB.pending;
  const unsaved=SBUnsavedImports.has(G);
  const refreshed=SB.continueNotice?'<p role="status">'+esc(SB.continueNotice)+'</p>':"";
- const notice=unsaved?'<div class="c" role="status" style="margin:8px 12px"><b>Imported career is not saved in this browser.</b> Save it to a slot before closing. '+
+ const blocked=!pending&&!unsaved&&!SB.errors.A&&SBUnsavedAutosaves.has(G);
+ const notice=blocked?'<div class="c" role="alert">Your latest progress is not saved. <button class="s" onclick="mnGo(\'load\')">Choose a save slot</button></div>':unsaved?'<div class="c" role="status" style="margin:8px 12px"><b>Imported career is not saved in this browser.</b> Save it to a slot before closing. '+
   (MN.on?"":'<button class="s" onclick="mnGo(\'load\')">Choose a save slot</button>')+"</div>":"";
  // Only expose storage status in the archive/menu or while a write/error needs attention.
  if(G&&!MN.on&&!pending&&!problems.length)return notice;
@@ -77,11 +78,12 @@ const TECH_RUNTIME_PENDING_LIMIT=3;
 function saveBrowserQueueFull(){return SB.enabled&&SB.pending>=TECH_RUNTIME_PENDING_LIMIT}
 function saveBrowserQueueNotice(){msg="Three saves are still pending. Wait for storage to finish, then try again.";render()}
 async function saveBrowserWrite(k,q){
- if(saveBrowserQueueFull()){saveBrowserQueueNotice();return false}
  k=String(k);
  if(!G||!["A","1","2","3"].includes(k))return false;
  const career=G,request=++SB.seq;
  if(k==="A")SBUnsavedAutosaves.set(career,request);
+ // A skipped autosave must outlive older writes that finish after this request.
+ if(saveBrowserQueueFull()){saveBrowserQueueNotice();return false}
  if(!SB.ready||!SB.store){SB.errors[k]="Storage is unavailable; current career kept.";return false}
  SB.latest[k]=request;SB.pending++;
  try{
@@ -110,23 +112,29 @@ async function saveBrowserWrite(k,q){
  }finally{SB.pending--;if(!SB.busy)render()}
 }
 // Continue is offered from menu metadata. Re-read all slots before acting on it.
-async function saveBrowserRefreshArchive(){
+async function saveBrowserRefreshArchive(continuing=false){
  if(G||SB.busy||SB.pending||!SB.ready||!SB.store)return null;
  SB.busy="Refreshing saved careers";render();
- const records=Object.create(null);let failed=false;
+ const records=Object.create(null);let failed=false,ready=false;
  try{
   await Promise.all(["A","1","2","3"].map(async k=>{
    try{records[k]=await SB.store.peek(k);saveBrowserRemember(k,records[k]);delete SB.errors[k]}
    catch(e){failed=true;SB.metas[k]={bad:1};SB.errors[k]="Storage could not be read. Retry before continuing."}
   }));
   if(failed){SB.continueNotice="The archive could not be refreshed. Retry from Load career before continuing.";return null}
+  SB.continueNotice="";
+  ready=true;
   return records;
- }finally{SB.busy="";render()}
+ }finally{
+  SB.busy="";
+  // Continue immediately renders either the load screen or an updated choice.
+  if(!continuing||!ready)render();
+ }
 }
 async function saveBrowserContinue(){
  if(G||SB.busy||SB.pending)return false;
  const shown=bestSlot(),before=shown&&JSON.stringify(shown);
- const records=await saveBrowserRefreshArchive();
+ const records=await saveBrowserRefreshArchive(true);
  if(!records)return false;
  const newest=bestSlot();
  if(!newest){SB.continueNotice="No readable saved career was found.";render();return false}
