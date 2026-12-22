@@ -27,11 +27,12 @@ seven consistent age stages each (350 paintings total), in batches of 10 identit
 All files are native 640 x 800 WebP (VP8), painted at 640 x 800 with the installed local
 SDXL base checkpoint and ViT-H IP-Adapter. No upscaling, no downloads, no network
 generation, no paid services. Every identity uses a fixed seed, character description,
-hair style, facial-hair/glasses flags and clothing. For `youth_base` families, stage `a`
-is generated first as a young reference base, stages `b` and `c` anchor to `a`, and `d`
-is a separate text-to-image middle-age base. Otherwise `stage d` is generated first and
-the age stages anchor to it. The age words deliberately overshoot the band target to
-counter model age compression.
+hair style, facial-hair/glasses flags and clothing. For `youth_base` families (all
+identities from `studio0035` onward, plus the CH130-corrected batch-one families),
+stage `a` is generated first as a young reference base, stages `b` and `c` anchor to
+`a`, and `d` is a separate text-to-image middle-age base. Otherwise `stage d` is
+generated first and the age stages anchor to it. The age words deliberately overshoot
+the band target to counter model age compression.
 
 Identity metadata entries (ready to append to `PLIB`, not applied) are written to
 `catalog-append.json` in the same format as the base catalog: `n:7`, `b:[0..6]`,
@@ -96,6 +97,20 @@ verification report. Batch progress and exact commits are reported in issues #63
 - `generate.py` now submits to the shared local ComfyUI queue even when other jobs are
   running, then waits for its own prompt id so batch generation is not blocked.
 - `catalog-append.json` now contains 20 ready `PLIB` entries; no shared catalog was edited.
+
+### Batch 3 — studio0035 to studio0044
+
+- 10 new identities (70 WebP files, 3,631,666 bytes); lane total 30 identities, 210 files,
+  10,464,920 bytes, 210 unique SHA-256 payloads, 0 collisions with 1,540 base WebPs.
+- `verify.py` result: `ok: true`, 0 errors; colorfulness 21.47 to 58.44.
+- All 10 families use the young-reference base (`a` base, `b`/`c` anchored to `a`).
+- Review fixes: 0035a/b and 0038a/b/c, 0041a/b/c glasses restored; 0036a/b/c and
+  0040a/b/c, 0044a/b/c beards restored to match `fh: 1`; 0042a/b/c ages corrected to
+  adult (b/c use blended d init).
+- Contact sheets: `review/new-group-6.jpg` to `review/new-group-8.jpg`,
+  `review/new-identities.jpg` and per-identity strips in `review/new/`. All 210 lane
+  files were reviewed by the assistant on seven-stage sheets; independent art review
+  is pending.
 
 ## Integration (deliberately not done here)
 

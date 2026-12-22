@@ -163,6 +163,20 @@ STAGE_FIXES = {
                          neg_extra=", extreme close-up, giant face, face filling frame, cropped chin, cropped forehead", seed_off=1),
     "studio0017a": dict(prompt_extra=", wearing round thin glasses, visible eyeglasses", ip_weight=0.34,
                          neg_extra=", no glasses, without glasses, bare eyes"),
+    "studio0035a": dict(anchor="d", ip_weight=0.45, seed_off=2, prompt_extra=", wearing thin rectangular glasses, clear visible eyeglasses on face, glasses frames, subdued dark olive-brown mottled studio oil painting backdrop, matte brushwork",
+                         neg_extra=", no glasses, without glasses, bare eyes, light background, gray background, illustration, flat colors, red seal, stamp, signature"),
+    "studio0035b": dict(prompt_extra=", wearing thin rectangular glasses, visible eyeglasses",
+                         neg_extra=", no glasses, without glasses, bare eyes"),
+    "studio0036a": dict(anchor="d", ip_weight=0.45, seed_off=1, prompt_extra=", full short black beard covering jaw and chin, dark mustache, clearly visible beard", neg_remove=[", beard stubble"]),
+    "studio0038a": dict(anchor="d", ip_weight=0.45, seed_off=1, prompt_extra=", wearing round thin glasses, clear visible eyeglasses on face, glasses frames", neg_extra=", no glasses, without glasses, bare eyes"),
+    "studio0040a": dict(anchor="d", ip_weight=0.55, seed_off=2, prompt_age=22, prompt_extra=", thick short auburn beard and mustache, full reddish-brown beard covering jaw and chin, clearly visible beard", neg_remove=[", beard stubble"]),
+    "studio0042a": dict(anchor="d", ip_weight=0.30, prompt_age=22, prompt_extra=", young adult man in his early twenties, mature adult jawline, not a boy, forest green jacket, white shirt and brown tie", neg_extra=", child, boy, teenager, baby face, 14 years old, 16 years old, schoolboy"),
+    "studio0042b": dict(anchor="a", init_stage="d", denoise=0.58, ip_weight=0.45, prompt_age=28, prompt_extra=", clearly 28-year-old adult man, mature adult facial structure, not a boy, forest green jacket, white shirt and brown tie", neg_extra=", child, boy, teenager, baby face, 14 years old, 16 years old, 20 years old, schoolboy"),
+    "studio0042c": dict(anchor="a", init_stage="d", denoise=0.38, ip_weight=0.45, prompt_age=36, prompt_extra=", clearly late thirties adult man, mature adult facial structure, fine expression lines around eyes, not a boy, forest green jacket, white shirt and brown tie", neg_extra=", child, boy, teenager, baby face, 14 years old, 16 years old, 20 years old, 25 years old, schoolboy"),
+    "studio0041a": dict(anchor="d", ip_weight=0.45, seed_off=1, prompt_extra=", wearing thin round glasses, clear visible eyeglasses on face, glasses frames", neg_extra=", no glasses, without glasses, bare eyes"),
+    "studio0044a": dict(anchor="d", ip_weight=0.45, seed_off=1, prompt_extra=", full short black beard covering jaw and chin, dark mustache, clearly visible beard", neg_remove=[", beard stubble"]),
+    "studio0036b": dict(prompt_extra=", neat short black beard and mustache, clearly visible beard", neg_remove=[", beard stubble"]),
+    "studio0036c": dict(prompt_extra=", neat short black beard and mustache, clearly visible beard", neg_remove=[", beard stubble"]),
     "studio0030a": dict(prompt_extra=", neat short black goatee and mustache", neg_remove=[", beard stubble"]),
     "studio0034a": dict(prompt_extra=", neat short brown beard and mustache", neg_remove=[", beard stubble"]),
     "studio0028g": dict(prompt_extra=", single very elderly man about 85 years old, white hair, deep wrinkles, plain solid studio backdrop", neg_extra=", white paint, white blobs, white splatter, abstract white patches", seed_off=2),
@@ -256,12 +270,27 @@ def main():
         assert 15 <= int(eid[6:]) <= 64, f"id outside studio0015-0064: {eid}"
         stages = {}
         ident_fix = dict(IDENTITY_FIXES.get(eid, {}))
-        youth = bool(ident_fix.pop("youth_base", False))
+        youth = bool(ident_fix.pop("youth_base", int(eid[6:]) >= 35))
         order = ["a", "d", "b", "c", "e", "f", "g"] if youth else GEN_ORDER
         for st in order:
             spec = AGES[st]
             fix = dict(ident_fix)
             fix.update(STAGE_FIXES.get(f"{eid}{st}", {}))
+            if int(eid[6:]) >= 37 and st in "abc":
+                if d["fh"] == 1 and d.get("beard"):
+                    fix["prompt_extra"] = fix.get("prompt_extra", "") + f", neat {d['beard']} clearly visible, beard and mustache"
+                    fix.setdefault("neg_remove", []).append(", beard stubble")
+                    if int(eid[6:]) >= 45:
+                        fix["prompt_extra"] += f", full {d['beard']} covering jaw and chin, dark mustache, clearly visible beard"
+                if d["gl"] == 1 and d.get("glasses"):
+                    fix["prompt_extra"] = fix.get("prompt_extra", "") + f", wearing {d['glasses']}, visible eyeglasses"
+                    fix["neg_extra"] = fix.get("neg_extra", "") + ", no glasses, without glasses, bare eyes"
+                    if int(eid[6:]) >= 45:
+                        fix["prompt_extra"] += ", clear visible eyeglasses on face, glasses frames"
+            if int(eid[6:]) >= 45 and st == "a":
+                fix.setdefault("prompt_age", 21)
+                if d["fh"] == 1 or d["gl"] == 1:
+                    fix.setdefault("seed_off", 1)
             neg_extra = spec.get("neg_extra", "") + fix.get("neg_extra", "")
             negative = NEG + neg_extra + (d.get("neg_young", "") if st in "abcd" else "") + d.get("neg_all", "")
             for token in fix.get("neg_remove", []):
@@ -276,7 +305,7 @@ def main():
                 ipw = fix.get("ip_weight", 0.38 if st == "b" else 0.45)
             else:
                 is_base, anchor, ipw = False, f"{eid}d.png", fix.get("ip_weight", spec["ip"])
-            if fix.get("anchor"):
+            if fix.get("anchor") and not is_base:
                 anchor = f"{eid}{fix['anchor']}.png"
             stages[st] = dict(file=f"{eid}{st}.webp", id=eid, stage=st, target_age=spec["age"],
                               prompt=prompt, negative=negative,

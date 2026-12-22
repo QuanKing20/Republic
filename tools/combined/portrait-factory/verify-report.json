@@ -27,14 +27,14 @@
       }
     },
     "base_portrait_webp_count": 1540,
-    "new_identities": 20,
-    "new_files": 140,
+    "new_identities": 30,
+    "new_files": 210,
     "colorfulness_range": [
-      22.23,
-      51.25
+      21.47,
+      58.44
     ],
-    "lane_files": 140,
-    "lane_unique_sha256": 140,
+    "lane_files": 210,
+    "lane_unique_sha256": 210,
     "duplicate_payloads_in_lane": 0,
     "payload_collisions_with_base": 0
   },
@@ -1866,6 +1866,926 @@
           "bytes": 53402,
           "sha256": "23997add6294e50cf83ff8c473fac6716cd6c3745ea4bb146426e7ee52545380",
           "colorfulness": 35.09
+        }
+      },
+      "chronology": "abcdefg",
+      "target_ages": {
+        "a": 22,
+        "b": 28,
+        "c": 38,
+        "d": 48,
+        "e": 60,
+        "f": 70,
+        "g": 85
+      }
+    },
+    {
+      "id": "studio0035",
+      "entry": {
+        "i": "studio0035",
+        "g": 0,
+        "sk": [
+          3,
+          4
+        ],
+        "hc": 0,
+        "fh": 0,
+        "gl": 1,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "n": 7
+      },
+      "stages": {
+        "a": {
+          "file": "art/studio/studio0035a.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 32256,
+          "sha256": "0302f46b06d80ffef49fa6585c81aa800ee95f9e7226c918d7b7b4ef8155e78d",
+          "colorfulness": 21.47
+        },
+        "b": {
+          "file": "art/studio/studio0035b.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 35246,
+          "sha256": "54ad526f50bfacf34042c37021df5993fd4d649d2c113117c6ee5192b1bd7870",
+          "colorfulness": 22.47
+        },
+        "c": {
+          "file": "art/studio/studio0035c.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 38302,
+          "sha256": "3c2dad22299c44b2b2c399777aa325c2814c8c144d571e8c743b9bf4a7fc613e",
+          "colorfulness": 28.99
+        },
+        "d": {
+          "file": "art/studio/studio0035d.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 49400,
+          "sha256": "9eb672a6aad447d58ce6e1c9c0bda998b07162d799e0e8e2581ba7c08a8db0c1",
+          "colorfulness": 35.72
+        },
+        "e": {
+          "file": "art/studio/studio0035e.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 46214,
+          "sha256": "609ea0a2b5e77bc6ac056f3e6b65ec28408b9333b2749e483cb3d5b1be422821",
+          "colorfulness": 39.2
+        },
+        "f": {
+          "file": "art/studio/studio0035f.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 54534,
+          "sha256": "774c03ee3ab8512f5606758bf2d7b0c12811a09ee148dea51ee276e3dc1f5359",
+          "colorfulness": 40.6
+        },
+        "g": {
+          "file": "art/studio/studio0035g.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 52388,
+          "sha256": "199b6931d34b77f55e362ce7ab8a4db85c4f65e7a8e5dabbad65e244e4fc6519",
+          "colorfulness": 36.21
+        }
+      },
+      "chronology": "abcdefg",
+      "target_ages": {
+        "a": 22,
+        "b": 28,
+        "c": 38,
+        "d": 48,
+        "e": 60,
+        "f": 70,
+        "g": 85
+      }
+    },
+    {
+      "id": "studio0036",
+      "entry": {
+        "i": "studio0036",
+        "g": 2,
+        "sk": [
+          3,
+          4
+        ],
+        "hc": 0,
+        "fh": 1,
+        "gl": 0,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "n": 7
+      },
+      "stages": {
+        "a": {
+          "file": "art/studio/studio0036a.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 27446,
+          "sha256": "f8f612e205efcbaf166b2e75cc5070e7048bd8fa1611bf87c07b4c0006fec819",
+          "colorfulness": 27.52
+        },
+        "b": {
+          "file": "art/studio/studio0036b.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 40564,
+          "sha256": "862ee8472bdabf92d737a66ddfc7b2a6ff64466ffe58348c98a4bd01d80a62a8",
+          "colorfulness": 38.38
+        },
+        "c": {
+          "file": "art/studio/studio0036c.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 40400,
+          "sha256": "12f832144ae36013929b63c3eff8b8ea07ade362d742ef90e2ec3d1b116f5850",
+          "colorfulness": 42.74
+        },
+        "d": {
+          "file": "art/studio/studio0036d.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 55184,
+          "sha256": "7a9b21e739b63b920b0eb1ef5eabd58580a34ef20ec049ef787e4c7dc9a24980",
+          "colorfulness": 30.2
+        },
+        "e": {
+          "file": "art/studio/studio0036e.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 56696,
+          "sha256": "49aadb2113dc8a31b711e3a43e0b1848d7e81dcca853b0769e96cd90526c18e1",
+          "colorfulness": 40.39
+        },
+        "f": {
+          "file": "art/studio/studio0036f.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 55996,
+          "sha256": "a83599621086f2ee7625d42e55fcbac54e45e6a2200ad3173531871a13e529e1",
+          "colorfulness": 41.72
+        },
+        "g": {
+          "file": "art/studio/studio0036g.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 59558,
+          "sha256": "a33eccde56a35553dc3730821671e8d916ab517e1b0ee231d14dbdbe95663e66",
+          "colorfulness": 31.26
+        }
+      },
+      "chronology": "abcdefg",
+      "target_ages": {
+        "a": 22,
+        "b": 28,
+        "c": 38,
+        "d": 48,
+        "e": 60,
+        "f": 70,
+        "g": 85
+      }
+    },
+    {
+      "id": "studio0037",
+      "entry": {
+        "i": "studio0037",
+        "g": 0,
+        "sk": [
+          0,
+          1
+        ],
+        "hc": 3,
+        "fh": 0,
+        "gl": 0,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "n": 7
+      },
+      "stages": {
+        "a": {
+          "file": "art/studio/studio0037a.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 44618,
+          "sha256": "498963eaf655ef48cd66a106d06501f3f1e20dc9b9b82c494807ac4fa91a084a",
+          "colorfulness": 36.5
+        },
+        "b": {
+          "file": "art/studio/studio0037b.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 52688,
+          "sha256": "05c77bf07b746431b59364362f187236f7c93172ff86f0f47714db4ff8d87f47",
+          "colorfulness": 36.91
+        },
+        "c": {
+          "file": "art/studio/studio0037c.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 49892,
+          "sha256": "5a508fa9b84a544391c1d546d185f3e3fb433810218816edf6ba81104bdb6c10",
+          "colorfulness": 38.75
+        },
+        "d": {
+          "file": "art/studio/studio0037d.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 46536,
+          "sha256": "e6ae7c61a2ff3b7a1dcb55ef4232a39f59ec912218420fdba7c082d7559c2ab8",
+          "colorfulness": 36.11
+        },
+        "e": {
+          "file": "art/studio/studio0037e.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 47458,
+          "sha256": "6870aa0dc52519ecfa887523fcbc34bf1db983ae4d04c9049b002cbe8ebe28fb",
+          "colorfulness": 45.43
+        },
+        "f": {
+          "file": "art/studio/studio0037f.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 50374,
+          "sha256": "e5369d1f29a96216b8309f63f08e62464fa7992410e3651c7c8059e868fdfd35",
+          "colorfulness": 35.69
+        },
+        "g": {
+          "file": "art/studio/studio0037g.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 48110,
+          "sha256": "00023e3ff3e058a4ea777b3da93d99e7cf9c4740d31da4a9b2802aca4884c56a",
+          "colorfulness": 36.78
+        }
+      },
+      "chronology": "abcdefg",
+      "target_ages": {
+        "a": 22,
+        "b": 28,
+        "c": 38,
+        "d": 48,
+        "e": 60,
+        "f": 70,
+        "g": 85
+      }
+    },
+    {
+      "id": "studio0038",
+      "entry": {
+        "i": "studio0038",
+        "g": 2,
+        "sk": [
+          5,
+          6
+        ],
+        "hc": 0,
+        "fh": 0,
+        "gl": 1,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "n": 7
+      },
+      "stages": {
+        "a": {
+          "file": "art/studio/studio0038a.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 39960,
+          "sha256": "840832a952788063d5ae6a3eb62f0382ea41756e6d0544430c0280de96f70354",
+          "colorfulness": 22.68
+        },
+        "b": {
+          "file": "art/studio/studio0038b.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 52154,
+          "sha256": "afa1f5f92a5786fd37c9702c2754b4238c166915e2c4c950b6467043333a9bb3",
+          "colorfulness": 35.83
+        },
+        "c": {
+          "file": "art/studio/studio0038c.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 53792,
+          "sha256": "74f47df188386c7346348a172458f0f57e40b5f64746c88c50476cab2ff98834",
+          "colorfulness": 34.4
+        },
+        "d": {
+          "file": "art/studio/studio0038d.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 36578,
+          "sha256": "98c605e89f8788faa14fc1a7f2b76948684f8208dcf777a1ee3aeb9afd823fec",
+          "colorfulness": 28.82
+        },
+        "e": {
+          "file": "art/studio/studio0038e.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 51440,
+          "sha256": "19dc7878023c6ef9ca07fdab41dffff750d372c440e543ea16c8e6f5288b6a68",
+          "colorfulness": 53.0
+        },
+        "f": {
+          "file": "art/studio/studio0038f.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 55292,
+          "sha256": "7a9ffff3cd27f1a18cacfc03fb7d0719db377bc39d8ca3857d209b9170598341",
+          "colorfulness": 30.54
+        },
+        "g": {
+          "file": "art/studio/studio0038g.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 59900,
+          "sha256": "fa2aa21cba47c8fe5ac0d7c7117b3d8800d81c11cb509343b5115185c7a2e958",
+          "colorfulness": 39.52
+        }
+      },
+      "chronology": "abcdefg",
+      "target_ages": {
+        "a": 22,
+        "b": 28,
+        "c": 38,
+        "d": 48,
+        "e": 60,
+        "f": 70,
+        "g": 85
+      }
+    },
+    {
+      "id": "studio0039",
+      "entry": {
+        "i": "studio0039",
+        "g": 0,
+        "sk": [
+          4,
+          5
+        ],
+        "hc": 0,
+        "fh": 0,
+        "gl": 0,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "n": 7
+      },
+      "stages": {
+        "a": {
+          "file": "art/studio/studio0039a.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 63720,
+          "sha256": "7458c314dbb6ac3b3b3ceed2eb1c618c6463c83b329616ec2ec8ba11498cf6e1",
+          "colorfulness": 37.7
+        },
+        "b": {
+          "file": "art/studio/studio0039b.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 88210,
+          "sha256": "7a2c9cf4aa78db92ebe773305df39be3f00dd22ebd4d6f12ae899cd95b8c2157",
+          "colorfulness": 52.69
+        },
+        "c": {
+          "file": "art/studio/studio0039c.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 92764,
+          "sha256": "037b93d057ee970fd7a47c9433fa1f8bd0ab0a3342d19aac36b395fb191c8ab4",
+          "colorfulness": 45.92
+        },
+        "d": {
+          "file": "art/studio/studio0039d.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 44380,
+          "sha256": "4857ea79211096842973b3322e942b19a55e5872bb9b03ed12949404a6d4bb30",
+          "colorfulness": 49.05
+        },
+        "e": {
+          "file": "art/studio/studio0039e.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 58456,
+          "sha256": "8e679a7ac66261256e3d122d390f7a1667a95ae3d92f28a147827da684c4bec0",
+          "colorfulness": 54.64
+        },
+        "f": {
+          "file": "art/studio/studio0039f.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 84690,
+          "sha256": "ae22989c9862b2e58f076d89426bcb2e57ab186907c271323f221fae16d6f228",
+          "colorfulness": 52.46
+        },
+        "g": {
+          "file": "art/studio/studio0039g.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 73254,
+          "sha256": "c79007fa3491c56f1fabfc47def996891e421107608bc4045486567aa25cbf49",
+          "colorfulness": 40.74
+        }
+      },
+      "chronology": "abcdefg",
+      "target_ages": {
+        "a": 22,
+        "b": 28,
+        "c": 38,
+        "d": 48,
+        "e": 60,
+        "f": 70,
+        "g": 85
+      }
+    },
+    {
+      "id": "studio0040",
+      "entry": {
+        "i": "studio0040",
+        "g": 2,
+        "sk": [
+          2,
+          3
+        ],
+        "hc": 2,
+        "fh": 1,
+        "gl": 0,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "n": 7
+      },
+      "stages": {
+        "a": {
+          "file": "art/studio/studio0040a.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 42434,
+          "sha256": "8102b6094552c90797487034f8df27fdaf1f01eda22c04b7167168f2fc69bff3",
+          "colorfulness": 26.97
+        },
+        "b": {
+          "file": "art/studio/studio0040b.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 40480,
+          "sha256": "aa1eac974b903ffc29aca62b43896518d561a8af725680e0a1707fa85b7ca52c",
+          "colorfulness": 31.42
+        },
+        "c": {
+          "file": "art/studio/studio0040c.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 41058,
+          "sha256": "e8202b9387ceea29e71bdf6edc979e71bf41b1cac93be5892590ecf942d3fff1",
+          "colorfulness": 30.47
+        },
+        "d": {
+          "file": "art/studio/studio0040d.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 48670,
+          "sha256": "8b760db4c7eabe7da825360850a2a71a0f0d752936e674de485b39845ca9baf3",
+          "colorfulness": 37.75
+        },
+        "e": {
+          "file": "art/studio/studio0040e.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 51316,
+          "sha256": "45b4556946ca21a642d1896634e82e60bdc7e88160c4ffdff0d1102c3caae7ab",
+          "colorfulness": 44.04
+        },
+        "f": {
+          "file": "art/studio/studio0040f.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 49450,
+          "sha256": "8db362e1577446b166ba9e9ade1f0ea2fffd20718496430eba91ace83921de5c",
+          "colorfulness": 45.31
+        },
+        "g": {
+          "file": "art/studio/studio0040g.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 49732,
+          "sha256": "94fa588e16b0f4b79265f04b193004bb4051ee047af23aac86b280403c1c4cf6",
+          "colorfulness": 32.75
+        }
+      },
+      "chronology": "abcdefg",
+      "target_ages": {
+        "a": 22,
+        "b": 28,
+        "c": 38,
+        "d": 48,
+        "e": 60,
+        "f": 70,
+        "g": 85
+      }
+    },
+    {
+      "id": "studio0041",
+      "entry": {
+        "i": "studio0041",
+        "g": 0,
+        "sk": [
+          6,
+          7
+        ],
+        "hc": 0,
+        "fh": 0,
+        "gl": 1,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "n": 7
+      },
+      "stages": {
+        "a": {
+          "file": "art/studio/studio0041a.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 54524,
+          "sha256": "c4bb287377441646409b3d90efe5b112a2ec60119080b07ea163dedd37b396c5",
+          "colorfulness": 48.6
+        },
+        "b": {
+          "file": "art/studio/studio0041b.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 61470,
+          "sha256": "34411099782c562db038decb7234d05f977df0571ba871d188fec61cc1b834a5",
+          "colorfulness": 58.44
+        },
+        "c": {
+          "file": "art/studio/studio0041c.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 57694,
+          "sha256": "938d829b514bb54e748b644a2fac6caee279f36e03e0d450f3b87f43d11839b3",
+          "colorfulness": 57.58
+        },
+        "d": {
+          "file": "art/studio/studio0041d.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 46284,
+          "sha256": "6c9cd317d9179e1c2c4f3daae843c6fffd2208219468889a3183b064f625a124",
+          "colorfulness": 40.89
+        },
+        "e": {
+          "file": "art/studio/studio0041e.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 52290,
+          "sha256": "093b05123542bd07be2270573257e511d8c635ddf6a5339cd9590bc62636bdde",
+          "colorfulness": 51.42
+        },
+        "f": {
+          "file": "art/studio/studio0041f.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 50594,
+          "sha256": "28df6948c8a3e04fbfb3432ad1386ae9d100ca029a05953855c9b133a9e680d4",
+          "colorfulness": 56.31
+        },
+        "g": {
+          "file": "art/studio/studio0041g.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 53672,
+          "sha256": "897f746b30e8a98554e410609f448e02950a5bf9ba760afde9b26187beb958fc",
+          "colorfulness": 44.09
+        }
+      },
+      "chronology": "abcdefg",
+      "target_ages": {
+        "a": 22,
+        "b": 28,
+        "c": 38,
+        "d": 48,
+        "e": 60,
+        "f": 70,
+        "g": 85
+      }
+    },
+    {
+      "id": "studio0042",
+      "entry": {
+        "i": "studio0042",
+        "g": 2,
+        "sk": [
+          0,
+          1
+        ],
+        "hc": 3,
+        "fh": 0,
+        "gl": 0,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "n": 7
+      },
+      "stages": {
+        "a": {
+          "file": "art/studio/studio0042a.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 34108,
+          "sha256": "142fb07f8dd55a167af3fa1d8914e49429c597b6483b9f7fc21a411b01acb072",
+          "colorfulness": 29.72
+        },
+        "b": {
+          "file": "art/studio/studio0042b.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 44734,
+          "sha256": "cdec3c0fe6193a2a8c93adf469f9f61751a5df5a8ecf959073ff3c95fd83870d",
+          "colorfulness": 37.01
+        },
+        "c": {
+          "file": "art/studio/studio0042c.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 38436,
+          "sha256": "42763ba6f0dc85848b9d3f63a7c65d60e4ba62aef829778a25d7f59b6fcb61d8",
+          "colorfulness": 36.99
+        },
+        "d": {
+          "file": "art/studio/studio0042d.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 44764,
+          "sha256": "4e974d553695c118337201a54c01d69adca54a9da4e4ed8757227650a51c9530",
+          "colorfulness": 37.24
+        },
+        "e": {
+          "file": "art/studio/studio0042e.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 54266,
+          "sha256": "849f7015ccb7f85b1513c7f5c6711712fd01fb073c0b570db4eb7d1e44e6018c",
+          "colorfulness": 41.26
+        },
+        "f": {
+          "file": "art/studio/studio0042f.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 45938,
+          "sha256": "8a72c3835942599bc22e698179e74f510de4412ffdf0cfa4138aed8592a596f4",
+          "colorfulness": 35.2
+        },
+        "g": {
+          "file": "art/studio/studio0042g.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 56804,
+          "sha256": "df58c64a5532c981d47072a716a888a5ef6077d56dbe8b45e0e34affebb614b3",
+          "colorfulness": 37.57
+        }
+      },
+      "chronology": "abcdefg",
+      "target_ages": {
+        "a": 22,
+        "b": 28,
+        "c": 38,
+        "d": 48,
+        "e": 60,
+        "f": 70,
+        "g": 85
+      }
+    },
+    {
+      "id": "studio0043",
+      "entry": {
+        "i": "studio0043",
+        "g": 0,
+        "sk": [
+          1,
+          2
+        ],
+        "hc": 1,
+        "fh": 0,
+        "gl": 0,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "n": 7
+      },
+      "stages": {
+        "a": {
+          "file": "art/studio/studio0043a.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 40106,
+          "sha256": "2c12e962cc0450c29868e1baf9fa926b60536de0493b500f5354fd378ca101f9",
+          "colorfulness": 43.13
+        },
+        "b": {
+          "file": "art/studio/studio0043b.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 43256,
+          "sha256": "cd3b4638bdedf90624e61e6d95c840124672ad6c35c88e8766c35332cd11befe",
+          "colorfulness": 48.06
+        },
+        "c": {
+          "file": "art/studio/studio0043c.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 43154,
+          "sha256": "1b3578085b2328ffab16eb5750cd0bf03ec85846a54cb890fd6fbd7c963f1884",
+          "colorfulness": 46.28
+        },
+        "d": {
+          "file": "art/studio/studio0043d.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 40900,
+          "sha256": "2eb509c7186358bddb91e0e73801af2259047ab58ec2478afffaa1574122e2b3",
+          "colorfulness": 39.73
+        },
+        "e": {
+          "file": "art/studio/studio0043e.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 46888,
+          "sha256": "3cf45f916986ea1d49edc6c8c5fc1f99c7c6a913d840789d3ca97c3b1399ff5f",
+          "colorfulness": 42.94
+        },
+        "f": {
+          "file": "art/studio/studio0043f.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 47638,
+          "sha256": "8a43f0eaae7103b4028e4a86010545e681ee99f8c6d5caeec16bbea18bbc21c1",
+          "colorfulness": 42.9
+        },
+        "g": {
+          "file": "art/studio/studio0043g.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 70854,
+          "sha256": "3ff43bcf2afebd9ac9b6a1cde2f66f2e4291353f75190b76c6d0831a03b61692",
+          "colorfulness": 46.4
+        }
+      },
+      "chronology": "abcdefg",
+      "target_ages": {
+        "a": 22,
+        "b": 28,
+        "c": 38,
+        "d": 48,
+        "e": 60,
+        "f": 70,
+        "g": 85
+      }
+    },
+    {
+      "id": "studio0044",
+      "entry": {
+        "i": "studio0044",
+        "g": 2,
+        "sk": [
+          4,
+          5
+        ],
+        "hc": 0,
+        "fh": 1,
+        "gl": 0,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "n": 7
+      },
+      "stages": {
+        "a": {
+          "file": "art/studio/studio0044a.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 87812,
+          "sha256": "075d03d0aa680937863977f2f95c86e4c7ba228d9070ca30c2b1c78a60a9208b",
+          "colorfulness": 29.04
+        },
+        "b": {
+          "file": "art/studio/studio0044b.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 65380,
+          "sha256": "d45716831da7a1d4e3d02db8f6f36ebd8c141ab01858d1fc84b765a4273633a4",
+          "colorfulness": 39.45
+        },
+        "c": {
+          "file": "art/studio/studio0044c.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 49642,
+          "sha256": "b4c8b485b750697831d0dd13388d095e7c18fe23827fea3b05ff554440bef6be",
+          "colorfulness": 36.02
+        },
+        "d": {
+          "file": "art/studio/studio0044d.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 65160,
+          "sha256": "995ef1cd2cb30e451bbcebb47d703935526b111da14b0f679118bfebfe133d95",
+          "colorfulness": 47.96
+        },
+        "e": {
+          "file": "art/studio/studio0044e.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 55716,
+          "sha256": "9be00dfb8fbbac9927974941296362ad422ad51c0b70ca77ef37445b992acb41",
+          "colorfulness": 40.36
+        },
+        "f": {
+          "file": "art/studio/studio0044f.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 57616,
+          "sha256": "8899a3eb1ebc6086ac9f380cde0c8856f126a6a67812d4c55e265420cb4750f4",
+          "colorfulness": 38.22
+        },
+        "g": {
+          "file": "art/studio/studio0044g.webp",
+          "width": 640,
+          "height": 800,
+          "bytes": 60376,
+          "sha256": "1954282f4853b6614f9cb56c76ceaeb8ab68d52a2eeb184c703f9db646428096",
+          "colorfulness": 35.91
         }
       },
       "chronology": "abcdefg",
