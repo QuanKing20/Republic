@@ -14,7 +14,7 @@ html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data
   text-align:left;
   place-items:center start;
 }
-html[data-graphics-sprint="1"] .shell main.view[data-screen="Justice"] .ch59-top > .just-draft.ch52-levers {
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Justice"] .ch59-top > .just-draft {
   gap:10px;
 }
 html[data-graphics-sprint="1"] .shell main.view[data-screen="Justice"] .just-draft > h3 {
@@ -22,7 +22,7 @@ html[data-graphics-sprint="1"] .shell main.view[data-screen="Justice"] .just-dra
   color:#f0dfbc!important;
   letter-spacing:normal!important;
 }
-html[data-graphics-sprint="1"] .shell main.view[data-screen="Justice"] .ch59-top > .just-draft.ch52-levers > .n {
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Justice"] .ch59-top > .just-draft > .n {
   display:flex;
   min-width:0;
   margin:0;
@@ -32,7 +32,7 @@ html[data-graphics-sprint="1"] .shell main.view[data-screen="Justice"] .ch59-top
   border-radius:4px;
   background:linear-gradient(120deg,#1a2933,#14222c);
 }
-html[data-graphics-sprint="1"] .shell main.view[data-screen="Justice"] .just-draft.ch52-levers > .n > .row {
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Justice"] .just-draft > .n > .row {
   width:100%;
   min-width:0;
   display:flex;
@@ -41,20 +41,29 @@ html[data-graphics-sprint="1"] .shell main.view[data-screen="Justice"] .just-dra
   align-items:stretch;
   gap:8px;
 }
-html[data-graphics-sprint="1"] .shell main.view[data-screen="Justice"] .just-draft.ch52-levers .row b {
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Justice"] .just-draft .row b {
   color:#f3e4c7;
   font-size:max(14px,calc(14px * var(--ts,1)));
   line-height:1.35;
 }
-html[data-graphics-sprint="1"] .shell main.view[data-screen="Justice"] .just-draft.ch52-levers .row small {
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Justice"] .just-draft .row small {
   display:inline-block;
   color:#c6d3dc;
   font-size:max(12px,calc(12px * var(--ts,1)));
   line-height:1.4;
 }
-html[data-graphics-sprint="1"] .shell main.view[data-screen="Justice"] .just-draft.ch52-levers .row button {
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Justice"] .just-draft .row button {
   align-self:flex-end;
   min-height:36px;
   min-width:76px;
   white-space:normal;
+}
+
+/* Match the institutional visual system without an unrelated stock-photo backdrop.
+   Keep the campaign information, composition, and existing interaction untouched. */
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Elections"] .rkv-a .rk-bar-head {
+  background:linear-gradient(115deg,#1c2b37 0%,#172632 55%,#111e29 100%)!important;
+  border:1px solid #40515d;
+  border-bottom:2px solid #b9904e;
+  box-shadow:inset 0 1px 0 #ffffff09;
 }
