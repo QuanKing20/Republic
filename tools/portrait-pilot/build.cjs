@@ -26,12 +26,13 @@ assert(source.trimEnd().endsWith('];'));
 add[catalog]=source.replace(/\];\s*$/,','+JSON.stringify(meta).slice(1)+';\n');
 const c=String(read(chronology));assert.equal(c.split('["abcdefg", "').length,2);
 add[chronology]=c.replace('["abcdefg", "','["abcdefg", "'+ids.join(' ')+' ');
+const previous=fs.existsSync(__dirname+"/manifest.json")?require("./manifest.json"):{};
 const css="src/ch138-report-refinement.css";
 add[css]=String(read(css)).replace("border-left:2px solid #b29a65","border-left:3px solid #b29a65");
 assert.notEqual(sha(add[css]),files[css]);
 for(const [name,data] of Object.entries(add)){
  const file=root+name;
- if(fs.existsSync(file))assert([sha(data),files[name]].includes(sha(fs.readFileSync(file))),file);
+ if(fs.existsSync(file))assert([sha(data),files[name],previous[path.basename(name)]?.sha256].includes(sha(fs.readFileSync(file))),file);
  files[name]=sha(data);
 }
 const raw=json(Object.fromEntries(Object.entries(files).sort(([a],[b])=>a<b?-1:a>b?1:0)));

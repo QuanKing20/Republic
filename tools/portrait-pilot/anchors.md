@@ -1,3 +1,5 @@
+> Original review from commit 2038831. See [the updated youth review](youth-review.md) for all 20 revised 18–24 paintings. The current hash checks use reviewed.json.
+
 # Independent art review of the 20 portrait anchors
 
 I reviewed the three reference ages in sequence for each character using 300 × 375 portrait strips, native-resolution detail crops around the eyes and 64 × 80 thumbnail comparisons. The target bands are 18–24, 45–54 and 75+. The findings cover these three paintings per person only. A visual pass here allows the intermediate ages to be drawn. It does not clear a seven-stage sequence for release.

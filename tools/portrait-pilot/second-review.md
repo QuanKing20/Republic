@@ -1,3 +1,5 @@
+> Original review from commit 2038831. See [the updated youth review](youth-review.md) for all 20 revised 18–24 paintings. The current hash checks use reviewed.json.
+
 # Seven-age independent visual review • group 2
 
 I reviewed the seven-age strips and compared native-scale facial details in the staged WebPs. This group covers pilot3007–3012 and pilot3019–3020. In each strip the age bands are 18–24, 25–34, 35–44, 45–54, 55–64, 65–74 and 75+.

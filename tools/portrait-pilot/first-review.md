@@ -1,3 +1,5 @@
+> Original review from commit 2038831. See [the updated youth review](youth-review.md) for all 20 revised 18–24 paintings. The current hash checks use reviewed.json.
+
 # Seven-age independent visual review • group 1
 
 The review covers pilot3001–3006 and pilot3013–3018 in game order. I compared each seven-painting strip and examined native-scale WebP details around the eyes, cheeks, mouth and facial hair. The bands run from 18–24 through 25–34, 35–44, 45–54, 55–64, 65–74 and 75+.
