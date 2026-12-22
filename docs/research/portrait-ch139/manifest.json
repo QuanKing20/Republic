@@ -1,0 +1,115 @@
+{
+  "parent": "1273a42582c2ce146fef4530e7f6c9be4e93ab25",
+  "identity": "studio2043",
+  "entry": {
+    "i": "studio2043",
+    "g": 0,
+    "sk": [
+      2,
+      3
+    ],
+    "hc": 2,
+    "fh": 0,
+    "gl": 0,
+    "b": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "n": 7
+  },
+  "frames": [
+    {
+      "file": "assets/portraits/studio2043a.webp",
+      "sha256": "16a53aec510d949d79a465f420634c6e18c3b703cceaa1edccc035cec0cba57d",
+      "bytes": 111442,
+      "width": 780,
+      "height": 975,
+      "upscaled": false,
+      "source": "exec-57fc635a-10f2-4b44-8c3b-4a85d3d2fb7f.png",
+      "source_sha256": "5c292d43a8a2b2d81fc2efeecbb2c48b1ea591f5623b0cc0723afe4a685e9d21",
+      "crop": "780x975+6+8",
+      "age": 22
+    },
+    {
+      "file": "assets/portraits/studio2043b.webp",
+      "sha256": "26bea7d004e5c3f83c07f3efec47af11c5aa4a0a249fb97ae9e5c19cd390f1ea",
+      "bytes": 112800,
+      "width": 780,
+      "height": 975,
+      "upscaled": false,
+      "source": "exec-57fc635a-10f2-4b44-8c3b-4a85d3d2fb7f.png",
+      "source_sha256": "5c292d43a8a2b2d81fc2efeecbb2c48b1ea591f5623b0cc0723afe4a685e9d21",
+      "crop": "780x975+798+8",
+      "age": 31
+    },
+    {
+      "file": "assets/portraits/studio2043c.webp",
+      "sha256": "1af753616f40218e6568faaba6cea59a76de0197200f29772ce5d70f127c47b0",
+      "bytes": 95072,
+      "width": 780,
+      "height": 975,
+      "upscaled": false,
+      "source": "exec-e356d046-8040-4d63-b08e-7bca57f9aaad.png",
+      "source_sha256": "59281ff31c4a534d9d0a7e5d3bd2e7e4c9b546c23bcf584daa1e09bb24264fe4",
+      "crop": "780x975+6+8",
+      "age": 42
+    },
+    {
+      "file": "assets/portraits/studio2043d.webp",
+      "sha256": "346849c5028d60b3120ae7c8cd2625ba584532afc3e69b04841382be077478f6",
+      "bytes": 104048,
+      "width": 780,
+      "height": 975,
+      "upscaled": false,
+      "source": "exec-e356d046-8040-4d63-b08e-7bca57f9aaad.png",
+      "source_sha256": "59281ff31c4a534d9d0a7e5d3bd2e7e4c9b546c23bcf584daa1e09bb24264fe4",
+      "crop": "780x975+798+8",
+      "age": 52
+    },
+    {
+      "file": "assets/portraits/studio2043e.webp",
+      "sha256": "5a3745d69dc389938e4d1e96445ec1621e5be5e04f11f4fff0a2220163c00047",
+      "bytes": 109900,
+      "width": 780,
+      "height": 975,
+      "upscaled": false,
+      "source": "exec-c8e46611-17f6-4670-84d4-a7659c336eb8.png",
+      "source_sha256": "ecd207883c1cf00a79352fea9d4f077412884157360d2576858331a30e9f59cf",
+      "crop": "780x975+6+8",
+      "age": 62
+    },
+    {
+      "file": "assets/portraits/studio2043f.webp",
+      "sha256": "2387796fabc2b2da6b6c5864bc67e94b317d5f44d20439b37ed90e53a0a7dafa",
+      "bytes": 112632,
+      "width": 780,
+      "height": 975,
+      "upscaled": false,
+      "source": "exec-c8e46611-17f6-4670-84d4-a7659c336eb8.png",
+      "source_sha256": "ecd207883c1cf00a79352fea9d4f077412884157360d2576858331a30e9f59cf",
+      "crop": "780x975+798+8",
+      "age": 72
+    },
+    {
+      "file": "assets/portraits/studio2043g.webp",
+      "sha256": "a588feafa78757d75b41e5ef0be61be731dcf3555683583b5ca1d1fa6fee86f3",
+      "bytes": 178146,
+      "width": 1120,
+      "height": 1400,
+      "upscaled": false,
+      "source": "exec-fc543a50-94b5-4460-953f-48e07884efa5.png",
+      "source_sha256": "27e0bf607d241116d77d93beb24ed8a13c9ead49137778e9af855ebb3cf8b983",
+      "crop": "1120x1400+1+1",
+      "age": 84
+    }
+  ],
+  "rejected_oldest": {
+    "source": "exec-6201ee6c-bfb6-489e-9fe9-cc4f5d5473c7.png",
+    "reason": "Reversed silver hair and older-stage wrinkles; excluded"
+  }
+}
