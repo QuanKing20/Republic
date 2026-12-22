@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict');
-const people=require('./cast.json');
+const people=require('./cast.json').concat(require('../portrait-reconciliation/cast.json'));
 module.exports=async function check(page){
  for(const {i:id} of people){
   await page.evaluate(id=>{startFresh();ngPid(id);NG.nm="Portrait Review";wzSet(1)},id);
@@ -12,5 +12,5 @@ module.exports=async function check(page){
   assert.deepEqual(paths,[...'abcdefg'].map(s=>id+s+'.webp'));
   if(process.env.REPUBLIC_AGE_SHOTS)await strip.screenshot({path:process.env.REPUBLIC_AGE_SHOTS+'/'+id+'.png'});
  }
- console.log('PASS all twenty pilot creator timelines in chronological order');
+ console.log('PASS all 34 new creator timelines in chronological order');
 };

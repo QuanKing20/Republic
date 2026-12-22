@@ -4,9 +4,9 @@ try{
 const p=await b.newPage({viewport:{width:1360,height:900}}),errors=[];
 p.on('pageerror',e=>errors.push(e.message));
 await p.goto(pathToFileURL(path.resolve(process.argv[2]||path.join(__dirname,'review.html'))).href);
-assert.equal(await p.locator('#pick option').count(),254);
-assert.equal(await p.evaluate(()=>catalog.filter(e=>Array.isArray(e.sk)&&e.sk.length&&new Set(e.order).size===7).length),254);
-for(let i=0;i<32;i++){await p.evaluate(i=>gallery(false,i),i);await p.evaluate(()=>Promise.all([...document.images].map(i=>i.decode())));assert.equal(await p.locator("article img").count(),i===31?42:56)}
+assert.equal(await p.locator('#pick option').count(),268);
+assert.equal(await p.evaluate(()=>catalog.filter(e=>Array.isArray(e.sk)&&e.sk.length&&new Set(e.order).size===7).length),268);
+for(let i=0;i<34;i++){await p.evaluate(i=>gallery(false,i),i);await p.evaluate(()=>Promise.all([...document.images].map(i=>i.decode())));assert.equal(await p.locator("article img").count(),i===33?28:56)}
 await p.click('#changes');await p.selectOption('#pick','72');
 await p.evaluate(()=>Promise.all([...document.images].map(i=>i.decode())));
 await p.click('#compact');await p.click('#start');

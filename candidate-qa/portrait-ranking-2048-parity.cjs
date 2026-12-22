@@ -42,6 +42,6 @@ function load(root,old){
  for(const m of fs.readFileSync(path.join(root,"index.html"),"utf8").matchAll(/<script src="([^"]+)"/g)){if(["src/main.js","src/install.js"].includes(m[1]))continue;let s=fs.readFileSync(path.join(root,m[1]),"utf8");if(old&&m[1]==="src/pid75.js")s=baseline(s);vm.runInContext(s,ctx,{filename:m[1]})}
  return cfg=>JSON.parse(vm.runInContext("JSON.stringify(("+exercise.toString()+")("+JSON.stringify(cfg)+"))",ctx));
 }
-const fixtures=[{st:"OH",pt:"D",sd:7,count:254},{st:"OH",pt:"D",sd:7,count:500},{st:"OH",pt:"D",sd:7,count:1000},{st:"AL",pt:"R",sd:95,count:1000},{st:"CA",pt:"D",sd:71,count:1000}];
+const fixtures=[{st:"OH",pt:"D",sd:7,count:268},{st:"OH",pt:"D",sd:7,count:500},{st:"OH",pt:"D",sd:7,count:1000},{st:"AL",pt:"R",sd:95,count:1000},{st:"CA",pt:"D",sd:71,count:1000}];
 module.exports={baseline,exercise,compare,fixtures};
 if(require.main===module){const root=path.resolve(process.argv[2]||"desktop-preview"),rows=[];for(const f of fixtures){const a=load(root,true)(f),b=load(root,false)(f);const row=compare(a,b);rows.push(row);console.log("PARITY",JSON.stringify(row))}if(process.argv[3])fs.writeFileSync(process.argv[3],JSON.stringify(rows,null,2));console.log("PASS exact allocation, real save reload and RNG for all "+rows.length+" fixtures")}
