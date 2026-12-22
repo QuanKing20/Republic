@@ -1,0 +1,7 @@
+# CH133 — Studio 2040 original seven-age portrait family
+
+Exact parent #551 `ba4ab52e731f0fecc562e9857f1c2c71b49c4e77`. One fictional woman, seven original age stages, no prior portrait overwritten. Native crops: a-f 780×975 and g 1120×1400; no upscaling. Chronological bands: 18–24, 25–34, 35–44, 45–54, 55–64, 65–74, 75+. Source and exported SHA-256, native crop coordinates and file sizes in manifest.json. The initial four-panel reference and first narrow older pair were not used as runtime assets; the older stages were regenerated in a wide canvas. Contact sheet is in chronological order.
+
+Implementer review: coherent distinctive mole, hair part, understated jacket, ochre blouse, lighting and natural aging. Oldest face differs slightly in expression and the 65–74 to 75+ boundary is less pronounced than the younger-to-older transition. Independent artistic acceptance still required. This is a draft integration candidate, not a release.
+
+Catalog grows 225→226 (1575→1582 native stage paths); only index.js and pface.js change in runtime code, plus seven new WebP files. All existing image hashes, keys, and chronology preserved. The two #551 oldest-stage correction proposals stay outside runtime. Historical checks are untouched; the new successor verifier checks parent differences and original asset manifest. Windows/Linux native qualification and all standard checks required before production merge. No paid service authorized.
