@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "kind": "republic-kaggle-collector",
-  "observedAt": "2026-12-22T11:38:00.649887+00:00",
+  "observedAt": "2026-12-22T17:03:58.310669+00:00",
   "source": "hosted",
   "jobs": {
     "office-art-v1": {
@@ -87,35 +87,14 @@
       "used": 0.13,
       "remaining": 99.87,
       "total": 100.0,
-      "refreshAt": "2027-01-05T19:10:42.896000"
+      "refreshAt": "2027-01-05T19:10:42.895000"
     }
   },
   "discovery": {
     "kernels": "available",
     "tasks": "available"
   },
-  "discoveredKernels": {
-    "republic-sdxl-pilot": {
-      "status": "complete",
-      "report": {
-        "reportSha256": "1654fc5cb7e4ddd15901a7282626aac4bfd8bf945a2059d5ad6a55d724fc0d3e",
-        "state": "complete",
-        "schema": 1,
-        "gpuCount": 2,
-        "baselineImages": 6,
-        "identityImages": 27,
-        "totalWallSeconds": 377.726,
-        "perImageMedianSeconds": 14.412,
-        "aggregatePortraitsPerHour": 468.34,
-        "width": 768,
-        "height": 960,
-        "steps": 20,
-        "checkpointSha256": "31e35c80fc4829d14f90153f4c74cd59c90b779f6afe05a74cd6120b893f7e5b",
-        "toolSha256": "4ed4b441c8f1b1557b2b2e7b2b87f8891f3cb5c1b4593957827e98adb6bd5a58",
-        "kind": "kaggle-sdxl-pilot"
-      }
-    }
-  },
+  "discoveredKernels": {},
   "discoveredTasks": {},
   "health": {
     "status": "incomplete",
@@ -140,9 +119,9 @@
     ]
   },
   "provenance": {
-    "runId": 51047500382,
+    "runId": 51117336358,
     "runAttempt": 1,
     "commitSha": "0755c88d1628d30273dbebb5a431048f2c8f567a",
-    "event": "schedule"
+    "event": "workflow_dispatch"
   }
 }
