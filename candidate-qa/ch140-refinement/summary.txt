@@ -1,0 +1,76 @@
+CH140 audit: 6 desktop configs, 15 tabs x before/after = 180 tab states; Press views: 5 x 6 x before/after = 60 states; errors 0
+Issue totals before {"clippedCount":0,"tinyCount":0,"shortBtnCount":114,"overflowCount":0,"rootOverflow":0,"lowContrastCount":0}
+Issue totals after  {"clippedCount":0,"tinyCount":0,"shortBtnCount":0,"overflowCount":0,"rootOverflow":0,"lowContrastCount":0}
+States with any issue: 15
+  ISSUE {"kind":"press","cfg":"1280","view":"gallery","state":"before","clipped":[],"tiny":[],"short":[{"tag":"BUTTON","cls":"","txt":"The Capitol Ledger","h":32,"w":127},{"tag":"BUTTON","cls":"","txt":"Commonwealth Herald","h":32,"w":152},{"tag":"BUTTON","cls":"","txt":"The Free Dispatch","h":32,"w":123}],"overflow":[],"low":[],"rootOverflow":0}
+  ISSUE {"kind":"press","cfg":"1280","view":"folio","state":"before","clipped":[],"tiny":[],"short":[{"tag":"BUTTON","cls":"","txt":"The Capitol Ledger","h":32,"w":127},{"tag":"BUTTON","cls":"","txt":"Commonwealth Herald","h":32,"w":152},{"tag":"BUTTON","cls":"","txt":"The Free Dispatch","h":32,"w":123}],"overflow":[],"low":[],"rootOverflow":0}
+  ISSUE {"kind":"press","cfg":"1280","view":"original","state":"before","clipped":[],"tiny":[],"short":[{"tag":"BUTTON","cls":"on","txt":"The Capitol Ledger","h":31,"w":142},{"tag":"BUTTON","cls":"","txt":"Commonwealth Herald","h":31,"w":167},{"tag":"BUTTON","cls":"","txt":"The Free Dispatch","h":31,"w":138}],"overflow":[],"low":[],"rootOverflow":0}
+  ISSUE {"kind":"press","cfg":"1440","view":"gallery","state":"before","clipped":[],"tiny":[],"short":[{"tag":"BUTTON","cls":"","txt":"The Capitol Ledger","h":32,"w":127},{"tag":"BUTTON","cls":"","txt":"Commonwealth Herald","h":32,"w":152},{"tag":"BUTTON","cls":"","txt":"The Free Dispatch","h":32,"w":123}],"overflow":[],"low":[],"rootOverflow":0}
+  ISSUE {"kind":"press","cfg":"1440","view":"folio","state":"before","clipped":[],"tiny":[],"short":[{"tag":"BUTTON","cls":"","txt":"The Capitol Ledger","h":32,"w":127},{"tag":"BUTTON","cls":"","txt":"Commonwealth Herald","h":32,"w":152},{"tag":"BUTTON","cls":"","txt":"The Free Dispatch","h":32,"w":123}],"overflow":[],"low":[],"rootOverflow":0}
+  ISSUE {"kind":"press","cfg":"1440","view":"original","state":"before","clipped":[],"tiny":[],"short":[{"tag":"BUTTON","cls":"on","txt":"The Capitol Ledger","h":31,"w":142},{"tag":"BUTTON","cls":"","txt":"Commonwealth Herald","h":31,"w":167},{"tag":"BUTTON","cls":"","txt":"The Free Dispatch","h":31,"w":138}],"overflow":[],"low":[],"rootOverflow":0}
+  ISSUE {"kind":"press","cfg":"1920","view":"gallery","state":"before","clipped":[],"tiny":[],"short":[{"tag":"BUTTON","cls":"","txt":"The Capitol Ledger","h":32,"w":127},{"tag":"BUTTON","cls":"","txt":"Commonwealth Herald","h":32,"w":152},{"tag":"BUTTON","cls":"","txt":"The Free Dispatch","h":32,"w":123}],"overflow":[],"low":[],"rootOverflow":0}
+  ISSUE {"kind":"press","cfg":"1920","view":"folio","state":"before","clipped":[],"tiny":[],"short":[{"tag":"BUTTON","cls":"","txt":"The Capitol Ledger","h":32,"w":127},{"tag":"BUTTON","cls":"","txt":"Commonwealth Herald","h":32,"w":152},{"tag":"BUTTON","cls":"","txt":"The Free Dispatch","h":32,"w":123}],"overflow":[],"low":[],"rootOverflow":0}
+  ISSUE {"kind":"press","cfg":"1920","view":"original","state":"before","clipped":[],"tiny":[],"short":[{"tag":"BUTTON","cls":"on","txt":"The Capitol Ledger","h":31,"w":142},{"tag":"BUTTON","cls":"","txt":"Commonwealth Herald","h":31,"w":167},{"tag":"BUTTON","cls":"","txt":"The Free Dispatch","h":31,"w":138}],"overflow":[],"low":[],"rootOverflow":0}
+  ISSUE {"kind":"press","cfg":"1280-s125-t120","view":"gallery","state":"before","clipped":[],"tiny":[],"short":[{"tag":"BUTTON","cls":"ca-poll-jump","txt":"Open Poll Watch →","h":29,"w":136},{"tag":"BUTTON","cls":"ca-more","txt":"Show more ↓","h":29,"w":98}],"overflow":[],"low":[],"rootOverflow":0}
+  ISSUE {"kind":"press","cfg":"1280-s125-t120","view":"folio","state":"before","clipped":[],"tiny":[],"short":[{"tag":"BUTTON","cls":"ca-poll-jump","txt":"Open Poll Watch →","h":29,"w":136},{"tag":"BUTTON","cls":"ca-more","txt":"Show more ↓","h":29,"w":98}],"overflow":[],"low":[],"rootOverflow":0}
+  ISSUE {"kind":"press","cfg":"1440-s125-t120","view":"gallery","state":"before","clipped":[],"tiny":[],"short":[{"tag":"BUTTON","cls":"ca-poll-jump","txt":"Open Poll Watch →","h":29,"w":136},{"tag":"BUTTON","cls":"ca-more","txt":"Show more ↓","h":29,"w":98}],"overflow":[],"low":[],"rootOverflow":0}
+  ISSUE {"kind":"press","cfg":"1440-s125-t120","view":"folio","state":"before","clipped":[],"tiny":[],"short":[{"tag":"BUTTON","cls":"ca-poll-jump","txt":"Open Poll Watch →","h":29,"w":136},{"tag":"BUTTON","cls":"ca-more","txt":"Show more ↓","h":29,"w":98}],"overflow":[],"low":[],"rootOverflow":0}
+  ISSUE {"kind":"press","cfg":"1920-s125-t120","view":"gallery","state":"before","clipped":[],"tiny":[],"short":[{"tag":"BUTTON","cls":"ca-poll-jump","txt":"Open Poll Watch →","h":29,"w":136},{"tag":"BUTTON","cls":"ca-more","txt":"Show more ↓","h":29,"w":98}],"overflow":[],"low":[],"rootOverflow":0}
+  ISSUE {"kind":"press","cfg":"1920-s125-t120","view":"folio","state":"before","clipped":[],"tiny":[],"short":[{"tag":"BUTTON","cls":"ca-poll-jump","txt":"Open Poll Watch →","h":29,"w":136},{"tag":"BUTTON","cls":"ca-more","txt":"Show more ↓","h":29,"w":98}],"overflow":[],"low":[],"rootOverflow":0}
+
+ELECTIONS HERO (before -> after)
+  1280: sceneUrl true -> false; layers 1 -> 5; bg rgba(0, 0, 0, 0) -> rgb(16, 20, 38); heroH 74 -> 74; titleFs 26.88px -> 26.88px; overlaps 0 -> 0
+  1440: sceneUrl true -> false; layers 1 -> 5; bg rgba(0, 0, 0, 0) -> rgb(16, 20, 38); heroH 78 -> 78; titleFs 30.24px -> 30.24px; overlaps 0 -> 0
+  1920: sceneUrl true -> false; layers 1 -> 5; bg rgba(0, 0, 0, 0) -> rgb(16, 20, 38); heroH 79 -> 79; titleFs 31px -> 31px; overlaps 0 -> 0
+  1280-s125-t120: sceneUrl true -> false; layers 1 -> 5; bg rgba(0, 0, 0, 0) -> rgb(16, 20, 38); heroH 123 -> 123; titleFs 27.6px -> 27.6px; overlaps 0 -> 0
+  1440-s125-t120: sceneUrl true -> false; layers 1 -> 5; bg rgba(0, 0, 0, 0) -> rgb(16, 20, 38); heroH 128 -> 128; titleFs 31.2px -> 31.2px; overlaps 0 -> 0
+  1920-s125-t120: sceneUrl true -> false; layers 1 -> 5; bg rgba(0, 0, 0, 0) -> rgb(16, 20, 38); heroH 110 -> 110; titleFs 37.2px -> 37.2px; overlaps 0 -> 0
+
+STORIES CHRONOLOGY (before -> after)
+  1280: feedH 440 -> 418; contentH 413 -> 391; slack 27 -> 27; fill 0.37 -> 0.35; minH 440px -> 0px; pos sticky; sticky null
+  1440: feedH 540 -> 418; contentH 513 -> 391; slack 27 -> 27; fill 0.45 -> 0.35; minH 540px -> 0px; pos sticky; sticky {"container":"main","scrollTop":640,"maxScroll":694,"topBefore":220,"top":8,"bottom":426,"visible":true,"pos":"sticky"}
+  1920: feedH 720 -> 418; contentH 693 -> 391; slack 27 -> 27; fill 0.72 -> 0.42; minH 720px -> 0px; pos sticky; sticky {"container":"main","scrollTop":331,"maxScroll":331,"topBefore":224,"top":8,"bottom":426,"visible":true,"pos":"sticky"}
+  1280-s125-t120: feedH 557 -> 572; contentH 524 -> 539; slack 34 -> 34; fill 0.26 -> 0.26; minH 440px -> 0px; pos sticky; sticky null
+  1440-s125-t120: feedH 675 -> 572; contentH 642 -> 539; slack 34 -> 34; fill 0.37 -> 0.31; minH 540px -> 0px; pos sticky; sticky null
+  1920-s125-t120: feedH 900 -> 572; contentH 867 -> 539; slack 34 -> 34; fill 0.57 -> 0.36; minH 720px -> 0px; pos sticky; sticky null
+
+TYPOGRAPHY (after): scene titles / heading min / label min-median
+  1280: sceneTitles 30/700, 37.12/700, 38.4/700; headingMin 12; labelMin 11; labelMedian 13
+  1440: sceneTitles 30/700, 40/700, 41/700; headingMin 12; labelMin 11; labelMedian 13
+  1920: sceneTitles 30/700, 40/700, 41/700; headingMin 12; labelMin 11; labelMedian 13
+  1280-s125-t120: sceneTitles 36/700, 44.544/700, 46.08/700; headingMin 12; labelMin 12; labelMedian 15.6
+  1440-s125-t120: sceneTitles 36/700, 48/700, 49.2/700; headingMin 12; labelMin 12; labelMedian 15.6
+  1920-s125-t120: sceneTitles 36/700, 48/700, 49.2/700; headingMin 12; labelMin 12; labelMedian 15.6
+
+PRESS VIEWS (after): variant / root / mast title fs / overflow / issues
+  1280 print: variant print-broadcast-A; root 1048x1511; mastH 91; titleFs 38.4; clip 0; tiny 0; short 0; ov 0; low 0; rootOv 0
+  1280 broadcast: variant print-broadcast-B; root 1048x1634; mastH ?; titleFs 38.4; clip 0; tiny 0; short 0; ov 0; low 0; rootOv 0
+  1280 gallery: variant chamber-C; root 1048x1269; mastH 170; titleFs 38.4; clip 0; tiny 0; short 0; ov 0; low 0; rootOv 0
+  1280 folio: variant chamber-D; root 1048x1126; mastH 122; titleFs 38.4; clip 0; tiny 0; short 0; ov 0; low 0; rootOv 0
+  1280 original: variant original; root 1048x152; mastH ?; titleFs 38.4; clip 0; tiny 0; short 0; ov 0; low 0; rootOv 0
+  1440 print: variant print-broadcast-A; root 1192x1567; mastH 103; titleFs 41; clip 0; tiny 0; short 0; ov 0; low 0; rootOv 0
+  1440 broadcast: variant print-broadcast-B; root 1192x1633; mastH ?; titleFs 41; clip 0; tiny 0; short 0; ov 0; low 0; rootOv 0
+  1440 gallery: variant chamber-C; root 1192x1262; mastH 170; titleFs 41; clip 0; tiny 0; short 0; ov 0; low 0; rootOv 0
+  1440 folio: variant chamber-D; root 1192x1096; mastH 125; titleFs 41; clip 0; tiny 0; short 0; ov 0; low 0; rootOv 0
+  1440 original: variant original; root 1192x152; mastH ?; titleFs 41; clip 0; tiny 0; short 0; ov 0; low 0; rootOv 0
+  1920 print: variant print-broadcast-A; root 1632x1602; mastH 140; titleFs 41; clip 0; tiny 0; short 0; ov 0; low 0; rootOv 0
+  1920 broadcast: variant print-broadcast-B; root 1632x1606; mastH ?; titleFs 41; clip 0; tiny 0; short 0; ov 0; low 0; rootOv 0
+  1920 gallery: variant chamber-C; root 1360x1242; mastH 170; titleFs 41; clip 0; tiny 0; short 0; ov 0; low 0; rootOv 0
+  1920 folio: variant chamber-D; root 1360x1009; mastH 125; titleFs 41; clip 0; tiny 0; short 0; ov 0; low 0; rootOv 0
+  1920 original: variant original; root 1632x152; mastH ?; titleFs 41; clip 0; tiny 0; short 0; ov 0; low 0; rootOv 0
+  1280-s125-t120 print: variant print-broadcast-A; root 990x3315; mastH 203; titleFs 46.08; clip 0; tiny 0; short 0; ov 0; low 0; rootOv 0
+  1280-s125-t120 broadcast: variant print-broadcast-B; root 990x3384; mastH ?; titleFs 46.08; clip 0; tiny 0; short 0; ov 0; low 0; rootOv 0
+  1280-s125-t120 gallery: variant chamber-C; root 990x1650; mastH 213; titleFs 46.08; clip 0; tiny 0; short 0; ov 0; low 0; rootOv 0
+  1280-s125-t120 folio: variant chamber-D; root 990x1587; mastH 155; titleFs 46.08; clip 0; tiny 0; short 0; ov 0; low 0; rootOv 0
+  1280-s125-t120 original: variant original; root 990x190; mastH ?; titleFs 46.08; clip 0; tiny 0; short 0; ov 0; low 0; rootOv 0
+  1440-s125-t120 print: variant print-broadcast-A; root 1130x2428; mastH 93; titleFs 49.2; clip 0; tiny 0; short 0; ov 0; low 0; rootOv 0
+  1440-s125-t120 broadcast: variant print-broadcast-B; root 1130x2672; mastH ?; titleFs 49.2; clip 0; tiny 0; short 0; ov 0; low 0; rootOv 0
+  1440-s125-t120 gallery: variant chamber-C; root 1130x1693; mastH 213; titleFs 49.2; clip 0; tiny 0; short 0; ov 0; low 0; rootOv 0
+  1440-s125-t120 folio: variant chamber-D; root 1130x1592; mastH 160; titleFs 49.2; clip 0; tiny 0; short 0; ov 0; low 0; rootOv 0
+  1440-s125-t120 original: variant original; root 1130x192; mastH ?; titleFs 49.2; clip 0; tiny 0; short 0; ov 0; low 0; rootOv 0
+  1920-s125-t120 print: variant print-broadcast-A; root 1585x2219; mastH 136; titleFs 49.2; clip 0; tiny 0; short 0; ov 0; low 0; rootOv 0
+  1920-s125-t120 broadcast: variant print-broadcast-B; root 1585x2230; mastH ?; titleFs 49.2; clip 0; tiny 0; short 0; ov 0; low 0; rootOv 0
+  1920-s125-t120 gallery: variant chamber-C; root 1585x1585; mastH 213; titleFs 49.2; clip 0; tiny 0; short 0; ov 0; low 0; rootOv 0
+  1920-s125-t120 folio: variant chamber-D; root 1585x1379; mastH 160; titleFs 49.2; clip 0; tiny 0; short 0; ov 0; low 0; rootOv 0
+  1920-s125-t120 original: variant original; root 1585x192; mastH ?; titleFs 49.2; clip 0; tiny 0; short 0; ov 0; low 0; rootOv 0
+

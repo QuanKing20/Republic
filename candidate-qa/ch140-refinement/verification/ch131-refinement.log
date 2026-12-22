@@ -1,0 +1,7 @@
+CH131 {"cfg":"1280/100/100","probes":6,"mastheadFs":30}
+CH131 {"cfg":"1440/100/100","probes":6,"mastheadFs":30}
+CH131 {"cfg":"1920/100/100","probes":6,"mastheadFs":30}
+CH131 {"cfg":"1280/125/120","probes":6,"mastheadFs":36}
+CH131 {"cfg":"1440/125/120","probes":6,"mastheadFs":36}
+CH131 {"cfg":"1920/125/120","probes":6,"mastheadFs":36}
+PASS 36 same-save overlay probes across 6 desktop configs, DOM text/save/RNG parity, 6 masthead checks

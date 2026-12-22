@@ -125,12 +125,15 @@ const rows = [], mastheads = [], errors = [];
               const ft = feed?.getBoundingClientRect();
               const feedState = feed ? { topAfterScroll: ft ? Math.round(ft.top) : null, pos: getComputedStyle(feed).position } : null;
               sc.scrollTop = 0;
+              const lk = feed?.lastElementChild?.getBoundingClientRect();
+              const feedSlack = fr && lk ? Math.round(fr.bottom - lk.bottom) : null;
               out.stories = {
                 titleFs: h2 ? parseFloat(getComputedStyle(h2).fontSize) : null, titleWeight: h2 ? getComputedStyle(h2).fontWeight : null, titleDisplay: h2 ? getComputedStyle(h2).display : null, titleHeight: h2 ? Math.round(h2.getBoundingClientRect().height) : null,
                 kickerFs: sm ? parseFloat(getComputedStyle(sm).fontSize) : null, kickerDisplay: sm ? getComputedStyle(sm).display : null,
                 headerOverlap: h2 && wr ? Math.round(h2.getBoundingClientRect().bottom - wr.top) : null,
                 feedFill: fr && ar ? +(fr.height / ar.height).toFixed(2) : null, feedDisplay: feed ? getComputedStyle(feed).display : null,
-                feedMinH: feed ? getComputedStyle(feed).minHeight : null, maxScroll: sc.scrollHeight - sc.clientHeight, feedState
+                feedMinH: feed ? getComputedStyle(feed).minHeight : null, feedPos: feed ? getComputedStyle(feed).position : null,
+                feedSlack, maxScroll: sc.scrollHeight - sc.clientHeight, feedState
               };
             }
             return out;
@@ -185,10 +188,13 @@ const rows = [], mastheads = [], errors = [];
             assert.ok(s.titleHeight >= 30, screen + " masthead title height " + s.titleHeight);
             assert.equal(s.kickerDisplay, "block", screen + " masthead kicker visible");
             assert.ok(s.kickerFs >= 12 && s.titleFs >= 24, screen + " masthead type " + JSON.stringify(s));
-            assert.equal(s.feedDisplay, "flex", screen + " chronology fill");
+            // CH140 supersedes the tall forced fill: the rail sizes to its entries (no dead space)
+            // and keeps position: sticky from ch67.
+            assert.equal(s.feedDisplay, "flex", screen + " chronology panel");
             assert.ok(/px/.test(s.feedMinH || ""), screen + " chronology min-height");
+            assert.equal(s.feedPos, "sticky", screen + " chronology sticky position");
+            assert.ok(s.feedSlack !== null && s.feedSlack <= 48, screen + " chronology fits entries " + s.feedSlack);
             if ((width === 1440 || width === 1920) && scale === 100) {
-              assert.ok(s.feedFill >= (width === 1920 ? 0.65 : 0.42), screen + " chronology fill " + s.feedFill);
               assert.ok(s.feedState && s.feedState.pos === "sticky" && s.feedState.topAfterScroll >= 0 && s.feedState.topAfterScroll <= 16, screen + " chronology sticky " + JSON.stringify(s.feedState));
             }
           }

@@ -1,0 +1,1760 @@
+{
+  "task": "CH140",
+  "tabs": [
+    {
+      "tab": "Office",
+      "width": 1280,
+      "height": 800,
+      "scale": 100,
+      "text": 100,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Stories",
+      "width": 1280,
+      "height": 800,
+      "scale": 100,
+      "text": 100,
+      "before": {
+        "feedPos": "sticky",
+        "feedTop": "8px",
+        "feedDisplay": "flex",
+        "feedMinH": "440px",
+        "feedH": 440,
+        "agendaH": 1191,
+        "feedFill": 0.37,
+        "feedSlack": 27,
+        "feedContentH": 413,
+        "entries": 3,
+        "scrollH": 438,
+        "clientH": 438,
+        "state": {
+          "pos": "sticky",
+          "top": "8px",
+          "scrollTop": 420,
+          "max": 784,
+          "topAfterScroll": 8
+        }
+      },
+      "after": {
+        "feedPos": "sticky",
+        "feedTop": "8px",
+        "feedDisplay": "flex",
+        "feedMinH": "0px",
+        "feedH": 418,
+        "agendaH": 1191,
+        "feedFill": 0.35,
+        "feedSlack": 27,
+        "feedContentH": 391,
+        "entries": 3,
+        "scrollH": 416,
+        "clientH": 416,
+        "state": {
+          "pos": "sticky",
+          "top": "8px",
+          "scrollTop": 420,
+          "max": 784,
+          "topAfterScroll": 8
+        }
+      }
+    },
+    {
+      "tab": "People",
+      "width": 1280,
+      "height": 800,
+      "scale": 100,
+      "text": 100,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Elections",
+      "width": 1280,
+      "height": 800,
+      "scale": 100,
+      "text": 100,
+      "before": {
+        "hasUrl": true,
+        "gradientLayers": 1,
+        "bgLum": 0,
+        "textContrast": 19.194224261796638,
+        "overlap": 0,
+        "heroH": 74,
+        "titleFs": 26.88,
+        "titleH": 30,
+        "titleLineH": 30.1056,
+        "campaignSceneUrl": true
+      },
+      "after": {
+        "hasUrl": false,
+        "gradientLayers": 5,
+        "bgLum": 0.0075,
+        "textContrast": 16.68943561935705,
+        "overlap": 0,
+        "heroH": 74,
+        "titleFs": 26.88,
+        "titleH": 30,
+        "titleLineH": 30.1056,
+        "campaignSceneUrl": false
+      }
+    },
+    {
+      "tab": "Legislature",
+      "width": 1280,
+      "height": 800,
+      "scale": 100,
+      "text": 100,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Draft",
+      "width": 1280,
+      "height": 800,
+      "scale": 100,
+      "text": 100,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Laws",
+      "width": 1280,
+      "height": 800,
+      "scale": 100,
+      "text": 100,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Executive",
+      "width": 1280,
+      "height": 800,
+      "scale": 100,
+      "text": 100,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Courts",
+      "width": 1280,
+      "height": 800,
+      "scale": 100,
+      "text": 100,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Justice",
+      "width": 1280,
+      "height": 800,
+      "scale": 100,
+      "text": 100,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "State",
+      "width": 1280,
+      "height": 800,
+      "scale": 100,
+      "text": 100,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Economy",
+      "width": 1280,
+      "height": 800,
+      "scale": 100,
+      "text": 100,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Energy",
+      "width": 1280,
+      "height": 800,
+      "scale": 100,
+      "text": 100,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "News",
+      "width": 1280,
+      "height": 800,
+      "scale": 100,
+      "text": 100,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "History",
+      "width": 1280,
+      "height": 800,
+      "scale": 100,
+      "text": 100,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Office",
+      "width": 1440,
+      "height": 900,
+      "scale": 100,
+      "text": 100,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Stories",
+      "width": 1440,
+      "height": 900,
+      "scale": 100,
+      "text": 100,
+      "before": {
+        "feedPos": "sticky",
+        "feedTop": "8px",
+        "feedDisplay": "flex",
+        "feedMinH": "540px",
+        "feedH": 540,
+        "agendaH": 1191,
+        "feedFill": 0.45,
+        "feedSlack": 27,
+        "feedContentH": 513,
+        "entries": 3,
+        "scrollH": 538,
+        "clientH": 538,
+        "state": {
+          "pos": "sticky",
+          "top": "8px",
+          "scrollTop": 420,
+          "max": 694,
+          "topAfterScroll": 8
+        }
+      },
+      "after": {
+        "feedPos": "sticky",
+        "feedTop": "8px",
+        "feedDisplay": "flex",
+        "feedMinH": "0px",
+        "feedH": 418,
+        "agendaH": 1191,
+        "feedFill": 0.35,
+        "feedSlack": 27,
+        "feedContentH": 391,
+        "entries": 3,
+        "scrollH": 416,
+        "clientH": 416,
+        "state": {
+          "pos": "sticky",
+          "top": "8px",
+          "scrollTop": 420,
+          "max": 694,
+          "topAfterScroll": 8
+        }
+      }
+    },
+    {
+      "tab": "People",
+      "width": 1440,
+      "height": 900,
+      "scale": 100,
+      "text": 100,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Elections",
+      "width": 1440,
+      "height": 900,
+      "scale": 100,
+      "text": 100,
+      "before": {
+        "hasUrl": true,
+        "gradientLayers": 1,
+        "bgLum": 0,
+        "textContrast": 19.194224261796638,
+        "overlap": 0,
+        "heroH": 78,
+        "titleFs": 30.24,
+        "titleH": 34,
+        "titleLineH": 33.8688,
+        "campaignSceneUrl": true
+      },
+      "after": {
+        "hasUrl": false,
+        "gradientLayers": 5,
+        "bgLum": 0.0075,
+        "textContrast": 16.68943561935705,
+        "overlap": 0,
+        "heroH": 78,
+        "titleFs": 30.24,
+        "titleH": 34,
+        "titleLineH": 33.8688,
+        "campaignSceneUrl": false
+      }
+    },
+    {
+      "tab": "Legislature",
+      "width": 1440,
+      "height": 900,
+      "scale": 100,
+      "text": 100,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Draft",
+      "width": 1440,
+      "height": 900,
+      "scale": 100,
+      "text": 100,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Laws",
+      "width": 1440,
+      "height": 900,
+      "scale": 100,
+      "text": 100,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Executive",
+      "width": 1440,
+      "height": 900,
+      "scale": 100,
+      "text": 100,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Courts",
+      "width": 1440,
+      "height": 900,
+      "scale": 100,
+      "text": 100,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Justice",
+      "width": 1440,
+      "height": 900,
+      "scale": 100,
+      "text": 100,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "State",
+      "width": 1440,
+      "height": 900,
+      "scale": 100,
+      "text": 100,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Economy",
+      "width": 1440,
+      "height": 900,
+      "scale": 100,
+      "text": 100,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Energy",
+      "width": 1440,
+      "height": 900,
+      "scale": 100,
+      "text": 100,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "News",
+      "width": 1440,
+      "height": 900,
+      "scale": 100,
+      "text": 100,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "History",
+      "width": 1440,
+      "height": 900,
+      "scale": 100,
+      "text": 100,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Office",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "text": 100,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Stories",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "text": 100,
+      "before": {
+        "feedPos": "sticky",
+        "feedTop": "8px",
+        "feedDisplay": "flex",
+        "feedMinH": "720px",
+        "feedH": 720,
+        "agendaH": 1004,
+        "feedFill": 0.72,
+        "feedSlack": 27,
+        "feedContentH": 693,
+        "entries": 3,
+        "scrollH": 718,
+        "clientH": 718,
+        "state": {
+          "pos": "sticky",
+          "top": "8px",
+          "scrollTop": 331,
+          "max": 331,
+          "topAfterScroll": 8
+        }
+      },
+      "after": {
+        "feedPos": "sticky",
+        "feedTop": "8px",
+        "feedDisplay": "flex",
+        "feedMinH": "0px",
+        "feedH": 418,
+        "agendaH": 1004,
+        "feedFill": 0.42,
+        "feedSlack": 27,
+        "feedContentH": 391,
+        "entries": 3,
+        "scrollH": 416,
+        "clientH": 416,
+        "state": {
+          "pos": "sticky",
+          "top": "8px",
+          "scrollTop": 331,
+          "max": 331,
+          "topAfterScroll": 8
+        }
+      }
+    },
+    {
+      "tab": "People",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "text": 100,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Elections",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "text": 100,
+      "before": {
+        "hasUrl": true,
+        "gradientLayers": 1,
+        "bgLum": 0,
+        "textContrast": 19.194224261796638,
+        "overlap": 0,
+        "heroH": 79,
+        "titleFs": 31,
+        "titleH": 35,
+        "titleLineH": 34.72,
+        "campaignSceneUrl": true
+      },
+      "after": {
+        "hasUrl": false,
+        "gradientLayers": 5,
+        "bgLum": 0.0075,
+        "textContrast": 16.68943561935705,
+        "overlap": 0,
+        "heroH": 79,
+        "titleFs": 31,
+        "titleH": 35,
+        "titleLineH": 34.72,
+        "campaignSceneUrl": false
+      }
+    },
+    {
+      "tab": "Legislature",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "text": 100,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Draft",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "text": 100,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Laws",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "text": 100,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Executive",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "text": 100,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Courts",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "text": 100,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Justice",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "text": 100,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "State",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "text": 100,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Economy",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "text": 100,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Energy",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "text": 100,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "News",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "text": 100,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "History",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "text": 100,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Office",
+      "width": 1280,
+      "height": 800,
+      "scale": 125,
+      "text": 120,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Stories",
+      "width": 1280,
+      "height": 800,
+      "scale": 125,
+      "text": 120,
+      "before": {
+        "feedPos": "sticky",
+        "feedTop": "8px",
+        "feedDisplay": "flex",
+        "feedMinH": "440px",
+        "feedH": 557,
+        "agendaH": 2168,
+        "feedFill": 0.26,
+        "feedSlack": 34,
+        "feedContentH": 524,
+        "entries": 3,
+        "scrollH": 444,
+        "clientH": 444,
+        "state": {
+          "pos": "sticky",
+          "top": "8px",
+          "scrollTop": 420,
+          "max": 1505,
+          "topAfterScroll": 10
+        }
+      },
+      "after": {
+        "feedPos": "sticky",
+        "feedTop": "8px",
+        "feedDisplay": "flex",
+        "feedMinH": "0px",
+        "feedH": 572,
+        "agendaH": 2168,
+        "feedFill": 0.26,
+        "feedSlack": 34,
+        "feedContentH": 539,
+        "entries": 3,
+        "scrollH": 456,
+        "clientH": 456,
+        "state": {
+          "pos": "sticky",
+          "top": "8px",
+          "scrollTop": 420,
+          "max": 1505,
+          "topAfterScroll": 10
+        }
+      }
+    },
+    {
+      "tab": "People",
+      "width": 1280,
+      "height": 800,
+      "scale": 125,
+      "text": 120,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Elections",
+      "width": 1280,
+      "height": 800,
+      "scale": 125,
+      "text": 120,
+      "before": {
+        "hasUrl": true,
+        "gradientLayers": 1,
+        "bgLum": 0,
+        "textContrast": 19.194224261796638,
+        "overlap": 0,
+        "heroH": 123,
+        "titleFs": 27.6,
+        "titleH": 39,
+        "titleLineH": 30.912,
+        "campaignSceneUrl": true
+      },
+      "after": {
+        "hasUrl": false,
+        "gradientLayers": 5,
+        "bgLum": 0.0075,
+        "textContrast": 16.68943561935705,
+        "overlap": 0,
+        "heroH": 123,
+        "titleFs": 27.6,
+        "titleH": 39,
+        "titleLineH": 30.912,
+        "campaignSceneUrl": false
+      }
+    },
+    {
+      "tab": "Legislature",
+      "width": 1280,
+      "height": 800,
+      "scale": 125,
+      "text": 120,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Draft",
+      "width": 1280,
+      "height": 800,
+      "scale": 125,
+      "text": 120,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Laws",
+      "width": 1280,
+      "height": 800,
+      "scale": 125,
+      "text": 120,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Executive",
+      "width": 1280,
+      "height": 800,
+      "scale": 125,
+      "text": 120,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Courts",
+      "width": 1280,
+      "height": 800,
+      "scale": 125,
+      "text": 120,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Justice",
+      "width": 1280,
+      "height": 800,
+      "scale": 125,
+      "text": 120,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "State",
+      "width": 1280,
+      "height": 800,
+      "scale": 125,
+      "text": 120,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Economy",
+      "width": 1280,
+      "height": 800,
+      "scale": 125,
+      "text": 120,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Energy",
+      "width": 1280,
+      "height": 800,
+      "scale": 125,
+      "text": 120,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "News",
+      "width": 1280,
+      "height": 800,
+      "scale": 125,
+      "text": 120,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "History",
+      "width": 1280,
+      "height": 800,
+      "scale": 125,
+      "text": 120,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Office",
+      "width": 1440,
+      "height": 900,
+      "scale": 125,
+      "text": 120,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Stories",
+      "width": 1440,
+      "height": 900,
+      "scale": 125,
+      "text": 120,
+      "before": {
+        "feedPos": "sticky",
+        "feedTop": "8px",
+        "feedDisplay": "flex",
+        "feedMinH": "540px",
+        "feedH": 675,
+        "agendaH": 1832,
+        "feedFill": 0.37,
+        "feedSlack": 34,
+        "feedContentH": 642,
+        "entries": 3,
+        "scrollH": 538,
+        "clientH": 538,
+        "state": {
+          "pos": "sticky",
+          "top": "8px",
+          "scrollTop": 420,
+          "max": 1166,
+          "topAfterScroll": 10
+        }
+      },
+      "after": {
+        "feedPos": "sticky",
+        "feedTop": "8px",
+        "feedDisplay": "flex",
+        "feedMinH": "0px",
+        "feedH": 572,
+        "agendaH": 1832,
+        "feedFill": 0.31,
+        "feedSlack": 34,
+        "feedContentH": 539,
+        "entries": 3,
+        "scrollH": 456,
+        "clientH": 456,
+        "state": {
+          "pos": "sticky",
+          "top": "8px",
+          "scrollTop": 420,
+          "max": 1166,
+          "topAfterScroll": 10
+        }
+      }
+    },
+    {
+      "tab": "People",
+      "width": 1440,
+      "height": 900,
+      "scale": 125,
+      "text": 120,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Elections",
+      "width": 1440,
+      "height": 900,
+      "scale": 125,
+      "text": 120,
+      "before": {
+        "hasUrl": true,
+        "gradientLayers": 1,
+        "bgLum": 0,
+        "textContrast": 19.194224261796638,
+        "overlap": 0,
+        "heroH": 128,
+        "titleFs": 31.2,
+        "titleH": 44,
+        "titleLineH": 34.944,
+        "campaignSceneUrl": true
+      },
+      "after": {
+        "hasUrl": false,
+        "gradientLayers": 5,
+        "bgLum": 0.0075,
+        "textContrast": 16.68943561935705,
+        "overlap": 0,
+        "heroH": 128,
+        "titleFs": 31.2,
+        "titleH": 44,
+        "titleLineH": 34.944,
+        "campaignSceneUrl": false
+      }
+    },
+    {
+      "tab": "Legislature",
+      "width": 1440,
+      "height": 900,
+      "scale": 125,
+      "text": 120,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Draft",
+      "width": 1440,
+      "height": 900,
+      "scale": 125,
+      "text": 120,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Laws",
+      "width": 1440,
+      "height": 900,
+      "scale": 125,
+      "text": 120,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Executive",
+      "width": 1440,
+      "height": 900,
+      "scale": 125,
+      "text": 120,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Courts",
+      "width": 1440,
+      "height": 900,
+      "scale": 125,
+      "text": 120,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Justice",
+      "width": 1440,
+      "height": 900,
+      "scale": 125,
+      "text": 120,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "State",
+      "width": 1440,
+      "height": 900,
+      "scale": 125,
+      "text": 120,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Economy",
+      "width": 1440,
+      "height": 900,
+      "scale": 125,
+      "text": 120,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Energy",
+      "width": 1440,
+      "height": 900,
+      "scale": 125,
+      "text": 120,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "News",
+      "width": 1440,
+      "height": 900,
+      "scale": 125,
+      "text": 120,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "History",
+      "width": 1440,
+      "height": 900,
+      "scale": 125,
+      "text": 120,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Office",
+      "width": 1920,
+      "height": 1080,
+      "scale": 125,
+      "text": 120,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Stories",
+      "width": 1920,
+      "height": 1080,
+      "scale": 125,
+      "text": 120,
+      "before": {
+        "feedPos": "sticky",
+        "feedTop": "8px",
+        "feedDisplay": "flex",
+        "feedMinH": "720px",
+        "feedH": 900,
+        "agendaH": 1579,
+        "feedFill": 0.57,
+        "feedSlack": 34,
+        "feedContentH": 867,
+        "entries": 3,
+        "scrollH": 718,
+        "clientH": 718,
+        "state": {
+          "pos": "sticky",
+          "top": "8px",
+          "scrollTop": 420,
+          "max": 815,
+          "topAfterScroll": 10
+        }
+      },
+      "after": {
+        "feedPos": "sticky",
+        "feedTop": "8px",
+        "feedDisplay": "flex",
+        "feedMinH": "0px",
+        "feedH": 572,
+        "agendaH": 1579,
+        "feedFill": 0.36,
+        "feedSlack": 34,
+        "feedContentH": 539,
+        "entries": 3,
+        "scrollH": 456,
+        "clientH": 456,
+        "state": {
+          "pos": "sticky",
+          "top": "8px",
+          "scrollTop": 420,
+          "max": 815,
+          "topAfterScroll": 10
+        }
+      }
+    },
+    {
+      "tab": "People",
+      "width": 1920,
+      "height": 1080,
+      "scale": 125,
+      "text": 120,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Elections",
+      "width": 1920,
+      "height": 1080,
+      "scale": 125,
+      "text": 120,
+      "before": {
+        "hasUrl": true,
+        "gradientLayers": 1,
+        "bgLum": 0,
+        "textContrast": 19.194224261796638,
+        "overlap": 0,
+        "heroH": 110,
+        "titleFs": 37.2,
+        "titleH": 52,
+        "titleLineH": 41.664,
+        "campaignSceneUrl": true
+      },
+      "after": {
+        "hasUrl": false,
+        "gradientLayers": 5,
+        "bgLum": 0.0075,
+        "textContrast": 16.68943561935705,
+        "overlap": 0,
+        "heroH": 110,
+        "titleFs": 37.2,
+        "titleH": 52,
+        "titleLineH": 41.664,
+        "campaignSceneUrl": false
+      }
+    },
+    {
+      "tab": "Legislature",
+      "width": 1920,
+      "height": 1080,
+      "scale": 125,
+      "text": 120,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Draft",
+      "width": 1920,
+      "height": 1080,
+      "scale": 125,
+      "text": 120,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Laws",
+      "width": 1920,
+      "height": 1080,
+      "scale": 125,
+      "text": 120,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Executive",
+      "width": 1920,
+      "height": 1080,
+      "scale": 125,
+      "text": 120,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Courts",
+      "width": 1920,
+      "height": 1080,
+      "scale": 125,
+      "text": 120,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Justice",
+      "width": 1920,
+      "height": 1080,
+      "scale": 125,
+      "text": 120,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "State",
+      "width": 1920,
+      "height": 1080,
+      "scale": 125,
+      "text": 120,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Economy",
+      "width": 1920,
+      "height": 1080,
+      "scale": 125,
+      "text": 120,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "Energy",
+      "width": 1920,
+      "height": 1080,
+      "scale": 125,
+      "text": 120,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "News",
+      "width": 1920,
+      "height": 1080,
+      "scale": 125,
+      "text": 120,
+      "before": null,
+      "after": null
+    },
+    {
+      "tab": "History",
+      "width": 1920,
+      "height": 1080,
+      "scale": 125,
+      "text": 120,
+      "before": null,
+      "after": null
+    }
+  ],
+  "pressViews": [
+    {
+      "view": "print",
+      "width": 1280,
+      "height": 800,
+      "scale": 100,
+      "text": 100,
+      "before": {
+        "variant": "print-broadcast-A",
+        "rootClass": "mp mp-A",
+        "mastH": 91,
+        "shortBtns": 0
+      },
+      "after": {
+        "variant": "print-broadcast-A",
+        "rootClass": "mp mp-A",
+        "mastH": 91,
+        "shortBtns": 0
+      }
+    },
+    {
+      "view": "broadcast",
+      "width": 1280,
+      "height": 800,
+      "scale": 100,
+      "text": 100,
+      "before": {
+        "variant": "print-broadcast-B",
+        "rootClass": "mp mp-B",
+        "mastH": null,
+        "shortBtns": 0
+      },
+      "after": {
+        "variant": "print-broadcast-B",
+        "rootClass": "mp mp-B",
+        "mastH": null,
+        "shortBtns": 0
+      }
+    },
+    {
+      "view": "gallery",
+      "width": 1280,
+      "height": 800,
+      "scale": 100,
+      "text": 100,
+      "before": {
+        "variant": "chamber-C",
+        "rootClass": "ca-press ca-press-C",
+        "mastH": 170,
+        "shortBtns": 15
+      },
+      "after": {
+        "variant": "chamber-C",
+        "rootClass": "ca-press ca-press-C",
+        "mastH": 170,
+        "shortBtns": 0
+      }
+    },
+    {
+      "view": "folio",
+      "width": 1280,
+      "height": 800,
+      "scale": 100,
+      "text": 100,
+      "before": {
+        "variant": "chamber-D",
+        "rootClass": "ca-press ca-press-D",
+        "mastH": 122,
+        "shortBtns": 15
+      },
+      "after": {
+        "variant": "chamber-D",
+        "rootClass": "ca-press ca-press-D",
+        "mastH": 122,
+        "shortBtns": 0
+      }
+    },
+    {
+      "view": "original",
+      "width": 1280,
+      "height": 800,
+      "scale": 100,
+      "text": 100,
+      "before": {
+        "variant": "original",
+        "rootClass": "paper press-edition",
+        "mastH": null,
+        "shortBtns": 4
+      },
+      "after": {
+        "variant": "original",
+        "rootClass": "paper press-edition",
+        "mastH": null,
+        "shortBtns": 0
+      }
+    },
+    {
+      "view": "print",
+      "width": 1440,
+      "height": 900,
+      "scale": 100,
+      "text": 100,
+      "before": {
+        "variant": "print-broadcast-A",
+        "rootClass": "mp mp-A",
+        "mastH": 103,
+        "shortBtns": 0
+      },
+      "after": {
+        "variant": "print-broadcast-A",
+        "rootClass": "mp mp-A",
+        "mastH": 103,
+        "shortBtns": 0
+      }
+    },
+    {
+      "view": "broadcast",
+      "width": 1440,
+      "height": 900,
+      "scale": 100,
+      "text": 100,
+      "before": {
+        "variant": "print-broadcast-B",
+        "rootClass": "mp mp-B",
+        "mastH": null,
+        "shortBtns": 0
+      },
+      "after": {
+        "variant": "print-broadcast-B",
+        "rootClass": "mp mp-B",
+        "mastH": null,
+        "shortBtns": 0
+      }
+    },
+    {
+      "view": "gallery",
+      "width": 1440,
+      "height": 900,
+      "scale": 100,
+      "text": 100,
+      "before": {
+        "variant": "chamber-C",
+        "rootClass": "ca-press ca-press-C",
+        "mastH": 170,
+        "shortBtns": 15
+      },
+      "after": {
+        "variant": "chamber-C",
+        "rootClass": "ca-press ca-press-C",
+        "mastH": 170,
+        "shortBtns": 0
+      }
+    },
+    {
+      "view": "folio",
+      "width": 1440,
+      "height": 900,
+      "scale": 100,
+      "text": 100,
+      "before": {
+        "variant": "chamber-D",
+        "rootClass": "ca-press ca-press-D",
+        "mastH": 125,
+        "shortBtns": 15
+      },
+      "after": {
+        "variant": "chamber-D",
+        "rootClass": "ca-press ca-press-D",
+        "mastH": 125,
+        "shortBtns": 0
+      }
+    },
+    {
+      "view": "original",
+      "width": 1440,
+      "height": 900,
+      "scale": 100,
+      "text": 100,
+      "before": {
+        "variant": "original",
+        "rootClass": "paper press-edition",
+        "mastH": null,
+        "shortBtns": 4
+      },
+      "after": {
+        "variant": "original",
+        "rootClass": "paper press-edition",
+        "mastH": null,
+        "shortBtns": 0
+      }
+    },
+    {
+      "view": "print",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "text": 100,
+      "before": {
+        "variant": "print-broadcast-A",
+        "rootClass": "mp mp-A",
+        "mastH": 140,
+        "shortBtns": 0
+      },
+      "after": {
+        "variant": "print-broadcast-A",
+        "rootClass": "mp mp-A",
+        "mastH": 140,
+        "shortBtns": 0
+      }
+    },
+    {
+      "view": "broadcast",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "text": 100,
+      "before": {
+        "variant": "print-broadcast-B",
+        "rootClass": "mp mp-B",
+        "mastH": null,
+        "shortBtns": 0
+      },
+      "after": {
+        "variant": "print-broadcast-B",
+        "rootClass": "mp mp-B",
+        "mastH": null,
+        "shortBtns": 0
+      }
+    },
+    {
+      "view": "gallery",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "text": 100,
+      "before": {
+        "variant": "chamber-C",
+        "rootClass": "ca-press ca-press-C",
+        "mastH": 170,
+        "shortBtns": 15
+      },
+      "after": {
+        "variant": "chamber-C",
+        "rootClass": "ca-press ca-press-C",
+        "mastH": 170,
+        "shortBtns": 0
+      }
+    },
+    {
+      "view": "folio",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "text": 100,
+      "before": {
+        "variant": "chamber-D",
+        "rootClass": "ca-press ca-press-D",
+        "mastH": 125,
+        "shortBtns": 15
+      },
+      "after": {
+        "variant": "chamber-D",
+        "rootClass": "ca-press ca-press-D",
+        "mastH": 125,
+        "shortBtns": 0
+      }
+    },
+    {
+      "view": "original",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "text": 100,
+      "before": {
+        "variant": "original",
+        "rootClass": "paper press-edition",
+        "mastH": null,
+        "shortBtns": 4
+      },
+      "after": {
+        "variant": "original",
+        "rootClass": "paper press-edition",
+        "mastH": null,
+        "shortBtns": 0
+      }
+    },
+    {
+      "view": "print",
+      "width": 1280,
+      "height": 800,
+      "scale": 125,
+      "text": 120,
+      "before": {
+        "variant": "print-broadcast-A",
+        "rootClass": "mp mp-A",
+        "mastH": 203,
+        "shortBtns": 0
+      },
+      "after": {
+        "variant": "print-broadcast-A",
+        "rootClass": "mp mp-A",
+        "mastH": 203,
+        "shortBtns": 0
+      }
+    },
+    {
+      "view": "broadcast",
+      "width": 1280,
+      "height": 800,
+      "scale": 125,
+      "text": 120,
+      "before": {
+        "variant": "print-broadcast-B",
+        "rootClass": "mp mp-B",
+        "mastH": null,
+        "shortBtns": 0
+      },
+      "after": {
+        "variant": "print-broadcast-B",
+        "rootClass": "mp mp-B",
+        "mastH": null,
+        "shortBtns": 0
+      }
+    },
+    {
+      "view": "gallery",
+      "width": 1280,
+      "height": 800,
+      "scale": 125,
+      "text": 120,
+      "before": {
+        "variant": "chamber-C",
+        "rootClass": "ca-press ca-press-C",
+        "mastH": 213,
+        "shortBtns": 2
+      },
+      "after": {
+        "variant": "chamber-C",
+        "rootClass": "ca-press ca-press-C",
+        "mastH": 213,
+        "shortBtns": 0
+      }
+    },
+    {
+      "view": "folio",
+      "width": 1280,
+      "height": 800,
+      "scale": 125,
+      "text": 120,
+      "before": {
+        "variant": "chamber-D",
+        "rootClass": "ca-press ca-press-D",
+        "mastH": 155,
+        "shortBtns": 2
+      },
+      "after": {
+        "variant": "chamber-D",
+        "rootClass": "ca-press ca-press-D",
+        "mastH": 155,
+        "shortBtns": 0
+      }
+    },
+    {
+      "view": "original",
+      "width": 1280,
+      "height": 800,
+      "scale": 125,
+      "text": 120,
+      "before": {
+        "variant": "original",
+        "rootClass": "paper press-edition",
+        "mastH": null,
+        "shortBtns": 0
+      },
+      "after": {
+        "variant": "original",
+        "rootClass": "paper press-edition",
+        "mastH": null,
+        "shortBtns": 0
+      }
+    },
+    {
+      "view": "print",
+      "width": 1440,
+      "height": 900,
+      "scale": 125,
+      "text": 120,
+      "before": {
+        "variant": "print-broadcast-A",
+        "rootClass": "mp mp-A",
+        "mastH": 93,
+        "shortBtns": 0
+      },
+      "after": {
+        "variant": "print-broadcast-A",
+        "rootClass": "mp mp-A",
+        "mastH": 93,
+        "shortBtns": 0
+      }
+    },
+    {
+      "view": "broadcast",
+      "width": 1440,
+      "height": 900,
+      "scale": 125,
+      "text": 120,
+      "before": {
+        "variant": "print-broadcast-B",
+        "rootClass": "mp mp-B",
+        "mastH": null,
+        "shortBtns": 0
+      },
+      "after": {
+        "variant": "print-broadcast-B",
+        "rootClass": "mp mp-B",
+        "mastH": null,
+        "shortBtns": 0
+      }
+    },
+    {
+      "view": "gallery",
+      "width": 1440,
+      "height": 900,
+      "scale": 125,
+      "text": 120,
+      "before": {
+        "variant": "chamber-C",
+        "rootClass": "ca-press ca-press-C",
+        "mastH": 213,
+        "shortBtns": 2
+      },
+      "after": {
+        "variant": "chamber-C",
+        "rootClass": "ca-press ca-press-C",
+        "mastH": 213,
+        "shortBtns": 0
+      }
+    },
+    {
+      "view": "folio",
+      "width": 1440,
+      "height": 900,
+      "scale": 125,
+      "text": 120,
+      "before": {
+        "variant": "chamber-D",
+        "rootClass": "ca-press ca-press-D",
+        "mastH": 160,
+        "shortBtns": 2
+      },
+      "after": {
+        "variant": "chamber-D",
+        "rootClass": "ca-press ca-press-D",
+        "mastH": 160,
+        "shortBtns": 0
+      }
+    },
+    {
+      "view": "original",
+      "width": 1440,
+      "height": 900,
+      "scale": 125,
+      "text": 120,
+      "before": {
+        "variant": "original",
+        "rootClass": "paper press-edition",
+        "mastH": null,
+        "shortBtns": 0
+      },
+      "after": {
+        "variant": "original",
+        "rootClass": "paper press-edition",
+        "mastH": null,
+        "shortBtns": 0
+      }
+    },
+    {
+      "view": "print",
+      "width": 1920,
+      "height": 1080,
+      "scale": 125,
+      "text": 120,
+      "before": {
+        "variant": "print-broadcast-A",
+        "rootClass": "mp mp-A",
+        "mastH": 136,
+        "shortBtns": 0
+      },
+      "after": {
+        "variant": "print-broadcast-A",
+        "rootClass": "mp mp-A",
+        "mastH": 136,
+        "shortBtns": 0
+      }
+    },
+    {
+      "view": "broadcast",
+      "width": 1920,
+      "height": 1080,
+      "scale": 125,
+      "text": 120,
+      "before": {
+        "variant": "print-broadcast-B",
+        "rootClass": "mp mp-B",
+        "mastH": null,
+        "shortBtns": 0
+      },
+      "after": {
+        "variant": "print-broadcast-B",
+        "rootClass": "mp mp-B",
+        "mastH": null,
+        "shortBtns": 0
+      }
+    },
+    {
+      "view": "gallery",
+      "width": 1920,
+      "height": 1080,
+      "scale": 125,
+      "text": 120,
+      "before": {
+        "variant": "chamber-C",
+        "rootClass": "ca-press ca-press-C",
+        "mastH": 213,
+        "shortBtns": 2
+      },
+      "after": {
+        "variant": "chamber-C",
+        "rootClass": "ca-press ca-press-C",
+        "mastH": 213,
+        "shortBtns": 0
+      }
+    },
+    {
+      "view": "folio",
+      "width": 1920,
+      "height": 1080,
+      "scale": 125,
+      "text": 120,
+      "before": {
+        "variant": "chamber-D",
+        "rootClass": "ca-press ca-press-D",
+        "mastH": 160,
+        "shortBtns": 2
+      },
+      "after": {
+        "variant": "chamber-D",
+        "rootClass": "ca-press ca-press-D",
+        "mastH": 160,
+        "shortBtns": 0
+      }
+    },
+    {
+      "view": "original",
+      "width": 1920,
+      "height": 1080,
+      "scale": 125,
+      "text": 120,
+      "before": {
+        "variant": "original",
+        "rootClass": "paper press-edition",
+        "mastH": null,
+        "shortBtns": 0
+      },
+      "after": {
+        "variant": "original",
+        "rootClass": "paper press-edition",
+        "mastH": null,
+        "shortBtns": 0
+      }
+    }
+  ],
+  "errors": []
+}
