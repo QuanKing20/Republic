@@ -1,0 +1,808 @@
+{
+  "schema": "republic-portrait-throughput-summary/1",
+  "generated_utc": "2026-12-22T14:03:23Z",
+  "arms": {
+    "1q": {
+      "queue_depth": 1,
+      "selected_jobs": 7,
+      "accepted_this_run": 7,
+      "skipped_existing": 0,
+      "failed_renders": 0,
+      "unresolved_blocked_jobs": 0,
+      "wall_seconds": 439.214,
+      "execution_mean_seconds": 61.966,
+      "execution_median_seconds": 67.109,
+      "execution_min_seconds": 34.23,
+      "execution_max_seconds": 80.785,
+      "queue_wait_mean_seconds": 0.759,
+      "accepted_stages_per_hour": 57.38,
+      "peak_vram_mib": 7846,
+      "baseline_vram_mib": 4618,
+      "peak_delta_mib": 3228,
+      "min_free_vram_mib": 305,
+      "peak_vram_percent": 96.26,
+      "invalid_vram_samples": 6,
+      "memory_pressure": false,
+      "per_stage": [
+        {
+          "file": "studio0015a.webp",
+          "execution_seconds": 41.012,
+          "completion_seconds": 42.12,
+          "prompt_id": "ca611511-49da-4522-9138-4e7ad1366ead",
+          "sha256": "2add206958d56fc87e0a9c8139625ef98fa7c49c76a38a619417e3e31d036d07"
+        },
+        {
+          "file": "studio0015b.webp",
+          "execution_seconds": 67.109,
+          "completion_seconds": 67.685,
+          "prompt_id": "b2761a94-c529-4cdb-9539-b58267e227ad",
+          "sha256": "af1e8edcc633b6d8e5bdc785d0251e9b9f5f9a2032230155074b8cf8b534bfae"
+        },
+        {
+          "file": "studio0015c.webp",
+          "execution_seconds": 80.785,
+          "completion_seconds": 81.662,
+          "prompt_id": "be3e6b39-08fa-4319-9627-c9760d14b43e",
+          "sha256": "a684658d29d34d56373cd4ee8f28350e13161daa4bc6519f225c0d0a96283931"
+        },
+        {
+          "file": "studio0015d.webp",
+          "execution_seconds": 34.23,
+          "completion_seconds": 35.289,
+          "prompt_id": "5a414275-da4d-40c8-99a9-4d2cfec34fec",
+          "sha256": "59f1db9d6c6d2f1af8d2eae68acedcb1e1aef9ffa88701a7256c03707ba0ce61"
+        },
+        {
+          "file": "studio0015e.webp",
+          "execution_seconds": 66.497,
+          "completion_seconds": 67.176,
+          "prompt_id": "434e5eba-70b2-4db2-a59d-77a3bcab275e",
+          "sha256": "e7174945e93a683cedc871b0da2bb6fe7726118dec3a0323574acead7a5eee8f"
+        },
+        {
+          "file": "studio0015f.webp",
+          "execution_seconds": 75.976,
+          "completion_seconds": 76.48,
+          "prompt_id": "f5d8632e-1835-4833-a42d-fdb1e91b7510",
+          "sha256": "0f9ef044b5eeecf5ec6fdb5ba069c5bd2205b8b1d10ce4438310a643f4701680"
+        },
+        {
+          "file": "studio0015g.webp",
+          "execution_seconds": 68.151,
+          "completion_seconds": 68.658,
+          "prompt_id": "1db8b048-9897-4437-a7db-cd3bea210a54",
+          "sha256": "69f4a82d52accd139c123841cd3901d4596861d09e286365ade459b01bfaae37"
+        }
+      ]
+    },
+    "2q": {
+      "queue_depth": 2,
+      "selected_jobs": 7,
+      "accepted_this_run": 7,
+      "skipped_existing": 0,
+      "failed_renders": 0,
+      "unresolved_blocked_jobs": 0,
+      "wall_seconds": 327.826,
+      "execution_mean_seconds": 46.261,
+      "execution_median_seconds": 36.733,
+      "execution_min_seconds": 21.33,
+      "execution_max_seconds": 76.606,
+      "queue_wait_mean_seconds": 36.3,
+      "accepted_stages_per_hour": 76.87,
+      "peak_vram_mib": 7885,
+      "baseline_vram_mib": 2460,
+      "peak_delta_mib": 5425,
+      "min_free_vram_mib": 266,
+      "peak_vram_percent": 96.74,
+      "invalid_vram_samples": 11,
+      "memory_pressure": false,
+      "per_stage": [
+        {
+          "file": "studio0015a.webp",
+          "execution_seconds": 23.212,
+          "completion_seconds": 24.022,
+          "prompt_id": "7e3f77d2-cafd-4dc0-8ab0-81a2c797dbf8",
+          "sha256": "2add206958d56fc87e0a9c8139625ef98fa7c49c76a38a619417e3e31d036d07"
+        },
+        {
+          "file": "studio0015b.webp",
+          "execution_seconds": 36.733,
+          "completion_seconds": 58.909,
+          "prompt_id": "38fe1d34-ad73-4b63-bb44-dad0acd80058",
+          "sha256": "af1e8edcc633b6d8e5bdc785d0251e9b9f5f9a2032230155074b8cf8b534bfae"
+        },
+        {
+          "file": "studio0015c.webp",
+          "execution_seconds": 35.081,
+          "completion_seconds": 72.657,
+          "prompt_id": "511487e6-f581-4999-b362-ddb9f1113967",
+          "sha256": "a684658d29d34d56373cd4ee8f28350e13161daa4bc6519f225c0d0a96283931"
+        },
+        {
+          "file": "studio0015d.webp",
+          "execution_seconds": 21.33,
+          "completion_seconds": 45.669,
+          "prompt_id": "f9a56ed2-a9af-460b-8227-dce4993da0d2",
+          "sha256": "59f1db9d6c6d2f1af8d2eae68acedcb1e1aef9ffa88701a7256c03707ba0ce61"
+        },
+        {
+          "file": "studio0015e.webp",
+          "execution_seconds": 55.649,
+          "completion_seconds": 91.519,
+          "prompt_id": "0e372091-569b-43d8-9bd3-30a270c635b5",
+          "sha256": "e7174945e93a683cedc871b0da2bb6fe7726118dec3a0323574acead7a5eee8f"
+        },
+        {
+          "file": "studio0015f.webp",
+          "execution_seconds": 75.218,
+          "completion_seconds": 131.827,
+          "prompt_id": "b89487d8-1bbd-4145-9274-424e02c41740",
+          "sha256": "0f9ef044b5eeecf5ec6fdb5ba069c5bd2205b8b1d10ce4438310a643f4701680"
+        },
+        {
+          "file": "studio0015g.webp",
+          "execution_seconds": 76.606,
+          "completion_seconds": 153.328,
+          "prompt_id": "5669cbb9-1678-4b7b-b9ad-d568c2f47a4b",
+          "sha256": "69f4a82d52accd139c123841cd3901d4596861d09e286365ade459b01bfaae37"
+        }
+      ]
+    },
+    "1q-recheck": {
+      "queue_depth": 1,
+      "selected_jobs": 7,
+      "accepted_this_run": 7,
+      "skipped_existing": 0,
+      "failed_renders": 0,
+      "unresolved_blocked_jobs": 0,
+      "wall_seconds": 512.37,
+      "execution_mean_seconds": 72.466,
+      "execution_median_seconds": 78.027,
+      "execution_min_seconds": 51.541,
+      "execution_max_seconds": 85.916,
+      "queue_wait_mean_seconds": 0.709,
+      "accepted_stages_per_hour": 49.18,
+      "peak_vram_mib": 7606,
+      "baseline_vram_mib": 7229,
+      "peak_delta_mib": 377,
+      "min_free_vram_mib": 545,
+      "peak_vram_percent": 93.31,
+      "invalid_vram_samples": 3,
+      "memory_pressure": false,
+      "per_stage": [
+        {
+          "file": "studio0015a.webp",
+          "execution_seconds": 51.541,
+          "completion_seconds": 52.346,
+          "prompt_id": "9eb2a459-3bcc-4e93-8835-a8a940dc542b",
+          "sha256": "2add206958d56fc87e0a9c8139625ef98fa7c49c76a38a619417e3e31d036d07"
+        },
+        {
+          "file": "studio0015b.webp",
+          "execution_seconds": 78.509,
+          "completion_seconds": 79.091,
+          "prompt_id": "67765bc1-f7f9-4300-9c13-02c7e24ffb27",
+          "sha256": "af1e8edcc633b6d8e5bdc785d0251e9b9f5f9a2032230155074b8cf8b534bfae"
+        },
+        {
+          "file": "studio0015c.webp",
+          "execution_seconds": 85.916,
+          "completion_seconds": 86.701,
+          "prompt_id": "2ce0c6a1-9c35-403a-9dd0-a402d56647b7",
+          "sha256": "a684658d29d34d56373cd4ee8f28350e13161daa4bc6519f225c0d0a96283931"
+        },
+        {
+          "file": "studio0015d.webp",
+          "execution_seconds": 56.032,
+          "completion_seconds": 56.712,
+          "prompt_id": "c6f9fa53-65de-42a5-9d00-ef443915b1ad",
+          "sha256": "59f1db9d6c6d2f1af8d2eae68acedcb1e1aef9ffa88701a7256c03707ba0ce61"
+        },
+        {
+          "file": "studio0015e.webp",
+          "execution_seconds": 79.956,
+          "completion_seconds": 80.555,
+          "prompt_id": "6d5232eb-fce6-43f5-b64e-53aa8d1da3d7",
+          "sha256": "e7174945e93a683cedc871b0da2bb6fe7726118dec3a0323574acead7a5eee8f"
+        },
+        {
+          "file": "studio0015f.webp",
+          "execution_seconds": 77.283,
+          "completion_seconds": 77.976,
+          "prompt_id": "2d9eab99-8919-453c-a48f-f7b4ea14130b",
+          "sha256": "0f9ef044b5eeecf5ec6fdb5ba069c5bd2205b8b1d10ce4438310a643f4701680"
+        },
+        {
+          "file": "studio0015g.webp",
+          "execution_seconds": 78.027,
+          "completion_seconds": 78.848,
+          "prompt_id": "041f76c0-6e6d-4ce5-82c5-c8ea68c7b69a",
+          "sha256": "69f4a82d52accd139c123841cd3901d4596861d09e286365ade459b01bfaae37"
+        }
+      ]
+    },
+    "2q-recheck": {
+      "queue_depth": 2,
+      "selected_jobs": 7,
+      "accepted_this_run": 7,
+      "skipped_existing": 0,
+      "failed_renders": 0,
+      "unresolved_blocked_jobs": 0,
+      "wall_seconds": 530.368,
+      "execution_mean_seconds": 75.195,
+      "execution_median_seconds": 74.206,
+      "execution_min_seconds": 69.601,
+      "execution_max_seconds": 84.19,
+      "queue_wait_mean_seconds": 66.026,
+      "accepted_stages_per_hour": 47.51,
+      "peak_vram_mib": 7879,
+      "baseline_vram_mib": 6258,
+      "peak_delta_mib": 1621,
+      "min_free_vram_mib": 272,
+      "peak_vram_percent": 96.66,
+      "invalid_vram_samples": 10,
+      "memory_pressure": false,
+      "per_stage": [
+        {
+          "file": "studio0015a.webp",
+          "execution_seconds": 70.783,
+          "completion_seconds": 71.531,
+          "prompt_id": "1bcab73e-54c9-4046-88f9-5d453f17d8f0",
+          "sha256": "2add206958d56fc87e0a9c8139625ef98fa7c49c76a38a619417e3e31d036d07"
+        },
+        {
+          "file": "studio0015b.webp",
+          "execution_seconds": 79.514,
+          "completion_seconds": 149.835,
+          "prompt_id": "669beda9-656a-4952-bb64-8d586749b861",
+          "sha256": "af1e8edcc633b6d8e5bdc785d0251e9b9f5f9a2032230155074b8cf8b534bfae"
+        },
+        {
+          "file": "studio0015c.webp",
+          "execution_seconds": 84.19,
+          "completion_seconds": 164.537,
+          "prompt_id": "1752ff7b-61ff-4a85-a99d-8d2b2dfa4a58",
+          "sha256": "a684658d29d34d56373cd4ee8f28350e13161daa4bc6519f225c0d0a96283931"
+        },
+        {
+          "file": "studio0015d.webp",
+          "execution_seconds": 69.601,
+          "completion_seconds": 141.349,
+          "prompt_id": "aeb6c6ab-1088-43b9-80c3-0c987f541ba1",
+          "sha256": "59f1db9d6c6d2f1af8d2eae68acedcb1e1aef9ffa88701a7256c03707ba0ce61"
+        },
+        {
+          "file": "studio0015e.webp",
+          "execution_seconds": 76.529,
+          "completion_seconds": 161.743,
+          "prompt_id": "3c9f9920-81f6-4a61-a10d-c38a6c5a47c4",
+          "sha256": "e7174945e93a683cedc871b0da2bb6fe7726118dec3a0323574acead7a5eee8f"
+        },
+        {
+          "file": "studio0015f.webp",
+          "execution_seconds": 74.206,
+          "completion_seconds": 152.38,
+          "prompt_id": "0c859796-7777-4890-a553-6f01c3a29762",
+          "sha256": "0f9ef044b5eeecf5ec6fdb5ba069c5bd2205b8b1d10ce4438310a643f4701680"
+        },
+        {
+          "file": "studio0015g.webp",
+          "execution_seconds": 71.541,
+          "completion_seconds": 147.173,
+          "prompt_id": "e9c73683-1401-445e-a3b5-ae928cd50f9f",
+          "sha256": "69f4a82d52accd139c123841cd3901d4596861d09e286365ade459b01bfaae37"
+        }
+      ]
+    }
+  },
+  "cross_arm": {
+    "common_accepted_stages": 7,
+    "byte_identical_stages": 7,
+    "identical": true,
+    "stages": [
+      {
+        "file": "studio0015a.webp",
+        "sha256": {
+          "1q": "2add206958d56fc87e0a9c8139625ef98fa7c49c76a38a619417e3e31d036d07",
+          "2q": "2add206958d56fc87e0a9c8139625ef98fa7c49c76a38a619417e3e31d036d07",
+          "1q-recheck": "2add206958d56fc87e0a9c8139625ef98fa7c49c76a38a619417e3e31d036d07",
+          "2q-recheck": "2add206958d56fc87e0a9c8139625ef98fa7c49c76a38a619417e3e31d036d07"
+        },
+        "equal": true
+      },
+      {
+        "file": "studio0015b.webp",
+        "sha256": {
+          "1q": "af1e8edcc633b6d8e5bdc785d0251e9b9f5f9a2032230155074b8cf8b534bfae",
+          "2q": "af1e8edcc633b6d8e5bdc785d0251e9b9f5f9a2032230155074b8cf8b534bfae",
+          "1q-recheck": "af1e8edcc633b6d8e5bdc785d0251e9b9f5f9a2032230155074b8cf8b534bfae",
+          "2q-recheck": "af1e8edcc633b6d8e5bdc785d0251e9b9f5f9a2032230155074b8cf8b534bfae"
+        },
+        "equal": true
+      },
+      {
+        "file": "studio0015c.webp",
+        "sha256": {
+          "1q": "a684658d29d34d56373cd4ee8f28350e13161daa4bc6519f225c0d0a96283931",
+          "2q": "a684658d29d34d56373cd4ee8f28350e13161daa4bc6519f225c0d0a96283931",
+          "1q-recheck": "a684658d29d34d56373cd4ee8f28350e13161daa4bc6519f225c0d0a96283931",
+          "2q-recheck": "a684658d29d34d56373cd4ee8f28350e13161daa4bc6519f225c0d0a96283931"
+        },
+        "equal": true
+      },
+      {
+        "file": "studio0015d.webp",
+        "sha256": {
+          "1q": "59f1db9d6c6d2f1af8d2eae68acedcb1e1aef9ffa88701a7256c03707ba0ce61",
+          "2q": "59f1db9d6c6d2f1af8d2eae68acedcb1e1aef9ffa88701a7256c03707ba0ce61",
+          "1q-recheck": "59f1db9d6c6d2f1af8d2eae68acedcb1e1aef9ffa88701a7256c03707ba0ce61",
+          "2q-recheck": "59f1db9d6c6d2f1af8d2eae68acedcb1e1aef9ffa88701a7256c03707ba0ce61"
+        },
+        "equal": true
+      },
+      {
+        "file": "studio0015e.webp",
+        "sha256": {
+          "1q": "e7174945e93a683cedc871b0da2bb6fe7726118dec3a0323574acead7a5eee8f",
+          "2q": "e7174945e93a683cedc871b0da2bb6fe7726118dec3a0323574acead7a5eee8f",
+          "1q-recheck": "e7174945e93a683cedc871b0da2bb6fe7726118dec3a0323574acead7a5eee8f",
+          "2q-recheck": "e7174945e93a683cedc871b0da2bb6fe7726118dec3a0323574acead7a5eee8f"
+        },
+        "equal": true
+      },
+      {
+        "file": "studio0015f.webp",
+        "sha256": {
+          "1q": "0f9ef044b5eeecf5ec6fdb5ba069c5bd2205b8b1d10ce4438310a643f4701680",
+          "2q": "0f9ef044b5eeecf5ec6fdb5ba069c5bd2205b8b1d10ce4438310a643f4701680",
+          "1q-recheck": "0f9ef044b5eeecf5ec6fdb5ba069c5bd2205b8b1d10ce4438310a643f4701680",
+          "2q-recheck": "0f9ef044b5eeecf5ec6fdb5ba069c5bd2205b8b1d10ce4438310a643f4701680"
+        },
+        "equal": true
+      },
+      {
+        "file": "studio0015g.webp",
+        "sha256": {
+          "1q": "69f4a82d52accd139c123841cd3901d4596861d09e286365ade459b01bfaae37",
+          "2q": "69f4a82d52accd139c123841cd3901d4596861d09e286365ade459b01bfaae37",
+          "1q-recheck": "69f4a82d52accd139c123841cd3901d4596861d09e286365ade459b01bfaae37",
+          "2q-recheck": "69f4a82d52accd139c123841cd3901d4596861d09e286365ade459b01bfaae37"
+        },
+        "equal": true
+      }
+    ]
+  },
+  "recovery": {
+    "schema": "republic-portrait-throughput-recovery/1",
+    "generated_utc": "2026-12-22T13:54:17Z",
+    "port": 8191,
+    "queue": "tools\\portraits_ai\\portrait-throughput\\queue.json",
+    "comfyui_version": "0.47.0",
+    "tests": {
+      "interrupted_server_job": {
+        "pass": true,
+        "interrupted_job": {
+          "prompt_id": "5d326ad1-d950-49dd-8211-0af27d336a11",
+          "interrupt_reply": {},
+          "child_returncode": 0,
+          "history_status": {
+            "status_str": "error",
+            "completed": false,
+            "messages": [
+              [
+                "execution_start",
+                {
+                  "prompt_id": "5d326ad1-d950-49dd-8211-0af27d336a11",
+                  "timestamp": 1797947714700
+                }
+              ],
+              [
+                "execution_cached",
+                {
+                  "nodes": [
+                    "1",
+                    "6"
+                  ],
+                  "prompt_id": "5d326ad1-d950-49dd-8211-0af27d336a11",
+                  "timestamp": 1797947714700
+                }
+              ],
+              [
+                "execution_interrupted",
+                {
+                  "prompt_id": "5d326ad1-d950-49dd-8211-0af27d336a11",
+                  "node_id": "11",
+                  "node_type": "KSampler",
+                  "executed": [
+                    "3",
+                    "2"
+                  ],
+                  "timestamp": 1797947716442
+                }
+              ]
+            ]
+          },
+          "classify_events": [
+            "execution_start",
+            "execution_cached",
+            "execution_interrupted"
+          ],
+          "failed_renders": 1,
+          "output_absent": false,
+          "pending_cleared": true,
+          "result": [
+            {
+              "file": "studio0015d.webp",
+              "id": "studio0015",
+              "stage": "d",
+              "status": "failed",
+              "error": "execution_interrupted",
+              "prompt_id": "5d326ad1-d950-49dd-8211-0af27d336a11",
+              "history_status": {
+                "status_str": "error",
+                "completed": false,
+                "messages": [
+                  [
+                    "execution_start",
+                    {
+                      "prompt_id": "5d326ad1-d950-49dd-8211-0af27d336a11",
+                      "timestamp": 1797947714700
+                    }
+                  ],
+                  [
+                    "execution_cached",
+                    {
+                      "nodes": [
+                        "1",
+                        "6"
+                      ],
+                      "prompt_id": "5d326ad1-d950-49dd-8211-0af27d336a11",
+                      "timestamp": 1797947714700
+                    }
+                  ],
+                  [
+                    "execution_interrupted",
+                    {
+                      "prompt_id": "5d326ad1-d950-49dd-8211-0af27d336a11",
+                      "node_id": "11",
+                      "node_type": "KSampler",
+                      "executed": [
+                        "3",
+                        "2"
+                      ],
+                      "timestamp": 1797947716442
+                    }
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "resume": {
+          "command": [
+            "D:\\Documents\\Republic\\ComfyUI_windows_portable_nvidia\\ComfyUI_windows_portable\\python_embeded\\python.exe",
+            "D:\\Documents\\Republic\\Republic-worktrees\\freebuff-portrait-throughput-1222\\tools\\portraits_ai\\portrait-throughput\\benchmark.py",
+            "run",
+            "--queue",
+            "tools\\portraits_ai\\portrait-throughput\\queue.json",
+            "--work",
+            "D:\\Documents\\Republic\\Portrait-Throughput-1222\\recovery\\interrupt",
+            "--queue-depth",
+            "1",
+            "--port",
+            "8191",
+            "--only",
+            "studio0015",
+            "--stages",
+            "a",
+            "d"
+          ],
+          "returncode": 0,
+          "accepted_this_run": 1,
+          "skipped_existing": 1,
+          "failed_renders": 0,
+          "wall_seconds": 58.881,
+          "completed_stage_unchanged": {
+            "before": {
+              "sha256": "2add206958d56fc87e0a9c8139625ef98fa7c49c76a38a619417e3e31d036d07",
+              "mtime_ns": 1797947714156327900
+            },
+            "after": {
+              "sha256": "2add206958d56fc87e0a9c8139625ef98fa7c49c76a38a619417e3e31d036d07",
+              "mtime_ns": 1797947714156327900
+            },
+            "equal": true
+          },
+          "regenerated_stage": {
+            "sha256": "59f1db9d6c6d2f1af8d2eae68acedcb1e1aef9ffa88701a7256c03707ba0ce61",
+            "bytes": 45468,
+            "colorfulness": 39.35
+          }
+        }
+      },
+      "producer_kill_recovery": {
+        "pass": true,
+        "producer": {
+          "pid": "161c179e-c815-45f3-9305-2b3577398c45",
+          "returncode": 1,
+          "pending_written": {
+            "studio0016a.webp": {
+              "inputs": {
+                "anchor": null,
+                "cfg": 6.5,
+                "checkpoint": "sd_xl_base_1.0.safetensors",
+                "clip_vision": "CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors",
+                "denoise": 1.0,
+                "height": 800,
+                "init": null,
+                "ip_weight": 0.0,
+                "ipadapter": "ip-adapter_sdxl_vit-h.safetensors",
+                "negative": "cartoon, caricature, anime, vector, sketch, photo, glossy, plastic skin, neon, saturated colors, text, letters, initials, signature, artist mark, watermark, frame, border, cropped head, profile view, side view, three-quarter view, extra people, hands, arms, open mouth, teeth, distorted face, deformed, extra limbs, ugly, famous person, celebrity, uniform, hat, veil, hood, black and white, grayscale, desaturated, sepia, crossed arms, folded arms, hands in frame, middle-aged, mature face, wrinkles, facial lines, crow's feet, gray hair, aged skin, beard stubble, 40 years old, 50 years old, 60 years old, gaunt",
+                "prompt": "very youthful baby-faced young adult, round full cheeks, smooth porcelain skin with zero lines, bright eyes, fresh complexion, just out of adolescence, no wrinkles, no gray hair, 19-year-old fictional 19-year-old Black man, strong jawline, deep brown skin, brown eyes, black short faded haircut, trimmed short black beard, charcoal suit, light blue shirt and dark red tie, athletic shoulders, same facial features, same clothes, no gray hair, neutral composed expression, Realistic hand-painted oil portrait, classical commissioned political portrait, matte brushwork, visible fine oil texture, muted earth tones, subdued dark olive-brown mottled studio backdrop, close head and shoulders, soft directional light, calm serious expression, looking at the camera, dark tailored business clothes, no text, no letters, no initials, no signature, no watermark, youthful 22-year-old appearance, smooth young skin, no beard stubble, no gray hair",
+                "seed": 341697,
+                "steps": 28,
+                "width": 640
+              },
+              "prompt_id": "161c179e-c815-45f3-9305-2b3577398c45",
+              "queue_depth": 1,
+              "status": "queued",
+              "submitted_monotonic": 751118.1714346,
+              "submitted_utc": "2026-12-22T13:56:16Z"
+            }
+          },
+          "pre_resume": {
+            "output_exists": false,
+            "receipts_exist": false,
+            "pending": {
+              "studio0016a.webp": {
+                "inputs": {
+                  "anchor": null,
+                  "cfg": 6.5,
+                  "checkpoint": "sd_xl_base_1.0.safetensors",
+                  "clip_vision": "CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors",
+                  "denoise": 1.0,
+                  "height": 800,
+                  "init": null,
+                  "ip_weight": 0.0,
+                  "ipadapter": "ip-adapter_sdxl_vit-h.safetensors",
+                  "negative": "cartoon, caricature, anime, vector, sketch, photo, glossy, plastic skin, neon, saturated colors, text, letters, initials, signature, artist mark, watermark, frame, border, cropped head, profile view, side view, three-quarter view, extra people, hands, arms, open mouth, teeth, distorted face, deformed, extra limbs, ugly, famous person, celebrity, uniform, hat, veil, hood, black and white, grayscale, desaturated, sepia, crossed arms, folded arms, hands in frame, middle-aged, mature face, wrinkles, facial lines, crow's feet, gray hair, aged skin, beard stubble, 40 years old, 50 years old, 60 years old, gaunt",
+                  "prompt": "very youthful baby-faced young adult, round full cheeks, smooth porcelain skin with zero lines, bright eyes, fresh complexion, just out of adolescence, no wrinkles, no gray hair, 19-year-old fictional 19-year-old Black man, strong jawline, deep brown skin, brown eyes, black short faded haircut, trimmed short black beard, charcoal suit, light blue shirt and dark red tie, athletic shoulders, same facial features, same clothes, no gray hair, neutral composed expression, Realistic hand-painted oil portrait, classical commissioned political portrait, matte brushwork, visible fine oil texture, muted earth tones, subdued dark olive-brown mottled studio backdrop, close head and shoulders, soft directional light, calm serious expression, looking at the camera, dark tailored business clothes, no text, no letters, no initials, no signature, no watermark, youthful 22-year-old appearance, smooth young skin, no beard stubble, no gray hair",
+                  "seed": 341697,
+                  "steps": 28,
+                  "width": 640
+                },
+                "prompt_id": "161c179e-c815-45f3-9305-2b3577398c45",
+                "queue_depth": 1,
+                "status": "queued",
+                "submitted_monotonic": 751118.1714346,
+                "submitted_utc": "2026-12-22T13:56:16Z"
+              }
+            }
+          }
+        },
+        "comfyui_recovered_prompt": "161c179e-c815-45f3-9305-2b3577398c45",
+        "history_status": {
+          "status_str": "success",
+          "completed": true,
+          "messages": [
+            [
+              "execution_start",
+              {
+                "prompt_id": "161c179e-c815-45f3-9305-2b3577398c45",
+                "timestamp": 1797947776457
+              }
+            ],
+            [
+              "execution_cached",
+              {
+                "nodes": [
+                  "1",
+                  "6"
+                ],
+                "prompt_id": "161c179e-c815-45f3-9305-2b3577398c45",
+                "timestamp": 1797947776458
+              }
+            ],
+            [
+              "execution_success",
+              {
+                "prompt_id": "161c179e-c815-45f3-9305-2b3577398c45",
+                "timestamp": 1797947840978
+              }
+            ]
+          ]
+        },
+        "resume": {
+          "command": [
+            "D:\\Documents\\Republic\\ComfyUI_windows_portable_nvidia\\ComfyUI_windows_portable\\python_embeded\\python.exe",
+            "D:\\Documents\\Republic\\Republic-worktrees\\freebuff-portrait-throughput-1222\\tools\\portraits_ai\\portrait-throughput\\benchmark.py",
+            "run",
+            "--queue",
+            "tools\\portraits_ai\\portrait-throughput\\queue.json",
+            "--work",
+            "D:\\Documents\\Republic\\Portrait-Throughput-1222\\recovery\\client-kill",
+            "--queue-depth",
+            "1",
+            "--port",
+            "8191",
+            "--only",
+            "studio0016",
+            "--stages",
+            "a"
+          ],
+          "returncode": 0,
+          "accepted_this_run": 1,
+          "failed_renders": 0,
+          "job": {
+            "file": "studio0016a.webp",
+            "id": "studio0016",
+            "stage": "a",
+            "status": "accepted",
+            "accepted": true,
+            "skipped": false,
+            "recovered_from_pending": true,
+            "prompt_id": "161c179e-c815-45f3-9305-2b3577398c45",
+            "sha256": "c326366d6ef68b11ae8e78e1454f6ab7b126b68ec90699cda98f1b17135be1b0",
+            "bytes": 40366,
+            "colorfulness": 28.28,
+            "width": 640,
+            "height": 800,
+            "submit_utc": "2026-12-22T13:56:16Z",
+            "completion_utc": "2026-12-22T13:57:21Z",
+            "submit_monotonic": 751118.1714346,
+            "completion_monotonic": 751183.6298758,
+            "completion_seconds": 65.458,
+            "execution_seconds": 64.521,
+            "history_events": [
+              "execution_start",
+              "execution_cached",
+              "execution_success"
+            ]
+          },
+          "history_prompt_ids_before_resume": 38,
+          "history_prompt_ids_after_resume": 38,
+          "no_duplicate_submission": true,
+          "output": {
+            "sha256": "c326366d6ef68b11ae8e78e1454f6ab7b126b68ec90699cda98f1b17135be1b0",
+            "bytes": 40366,
+            "receipt_recovered": true
+          }
+        }
+      },
+      "selective_stage_retries": {
+        "pass": true,
+        "source_arm": "D:\\Documents\\Republic\\Portrait-Throughput-1222\\matrix\\arm-1q",
+        "baseline_outputs": 7,
+        "corrupted_stage": {
+          "file": "studio0015b.webp",
+          "command": [
+            "D:\\Documents\\Republic\\ComfyUI_windows_portable_nvidia\\ComfyUI_windows_portable\\python_embeded\\python.exe",
+            "D:\\Documents\\Republic\\Republic-worktrees\\freebuff-portrait-throughput-1222\\tools\\portraits_ai\\portrait-throughput\\benchmark.py",
+            "run",
+            "--queue",
+            "tools\\portraits_ai\\portrait-throughput\\queue.json",
+            "--work",
+            "D:\\Documents\\Republic\\Portrait-Throughput-1222\\recovery\\selective-retry",
+            "--queue-depth",
+            "1",
+            "--port",
+            "8191",
+            "--only",
+            "studio0015",
+            "--stages",
+            "b"
+          ],
+          "returncode": 0,
+          "accepted_this_run": 1,
+          "failed_renders": 0,
+          "wall_seconds": 73.99,
+          "changed_files": [
+            "studio0015b.webp"
+          ],
+          "untouched_count": 6,
+          "baseline": {
+            "sha256": "af1e8edcc633b6d8e5bdc785d0251e9b9f5f9a2032230155074b8cf8b534bfae",
+            "mtime_ns": 1797945907730663100,
+            "bytes": 45684
+          },
+          "after": {
+            "sha256": "af1e8edcc633b6d8e5bdc785d0251e9b9f5f9a2032230155074b8cf8b534bfae",
+            "mtime_ns": 1797947916525007800,
+            "bytes": 45684
+          },
+          "byte_identical_to_baseline": true,
+          "job": {
+            "file": "studio0015b.webp",
+            "id": "studio0015",
+            "stage": "b",
+            "status": "accepted",
+            "accepted": true,
+            "skipped": false,
+            "recovered_from_pending": false,
+            "prompt_id": "84b25817-00ce-49f8-9e4a-f850eeaee6c4",
+            "sha256": "af1e8edcc633b6d8e5bdc785d0251e9b9f5f9a2032230155074b8cf8b534bfae",
+            "bytes": 45684,
+            "colorfulness": 38.73,
+            "width": 640,
+            "height": 800,
+            "submit_utc": "2026-12-22T13:57:22Z",
+            "completion_utc": "2026-12-22T13:58:36Z",
+            "submit_monotonic": 751184.256111,
+            "completion_monotonic": 751258.245953,
+            "completion_seconds": 73.99,
+            "execution_seconds": 72.838,
+            "history_events": [
+              "execution_start",
+              "execution_cached",
+              "execution_success"
+            ]
+          }
+        },
+        "missing_stage": {
+          "file": "studio0015d.webp",
+          "command": [
+            "D:\\Documents\\Republic\\ComfyUI_windows_portable_nvidia\\ComfyUI_windows_portable\\python_embeded\\python.exe",
+            "D:\\Documents\\Republic\\Republic-worktrees\\freebuff-portrait-throughput-1222\\tools\\portraits_ai\\portrait-throughput\\benchmark.py",
+            "run",
+            "--queue",
+            "tools\\portraits_ai\\portrait-throughput\\queue.json",
+            "--work",
+            "D:\\Documents\\Republic\\Portrait-Throughput-1222\\recovery\\selective-retry",
+            "--queue-depth",
+            "1",
+            "--port",
+            "8191",
+            "--only",
+            "studio0015",
+            "--stages",
+            "d"
+          ],
+          "returncode": 0,
+          "accepted_this_run": 1,
+          "failed_renders": 0,
+          "wall_seconds": 61.457,
+          "changed_files": [
+            "studio0015d.webp"
+          ],
+          "untouched_count": 6,
+          "baseline": {
+            "sha256": "59f1db9d6c6d2f1af8d2eae68acedcb1e1aef9ffa88701a7256c03707ba0ce61",
+            "mtime_ns": 1797945840016368600,
+            "bytes": 45468
+          },
+          "after": {
+            "sha256": "59f1db9d6c6d2f1af8d2eae68acedcb1e1aef9ffa88701a7256c03707ba0ce61",
+            "mtime_ns": 1797947978451344500,
+            "bytes": 45468
+          },
+          "byte_identical_to_baseline": true
+        },
+        "idempotent_resume": {
+          "command": [
+            "D:\\Documents\\Republic\\ComfyUI_windows_portable_nvidia\\ComfyUI_windows_portable\\python_embeded\\python.exe",
+            "D:\\Documents\\Republic\\Republic-worktrees\\freebuff-portrait-throughput-1222\\tools\\portraits_ai\\portrait-throughput\\benchmark.py",
+            "run",
+            "--queue",
+            "tools\\portraits_ai\\portrait-throughput\\queue.json",
+            "--work",
+            "D:\\Documents\\Republic\\Portrait-Throughput-1222\\recovery\\selective-retry",
+            "--queue-depth",
+            "1",
+            "--port",
+            "8191",
+            "--only",
+            "studio0015",
+            "--stages",
+            "b"
+          ],
+          "returncode": 0,
+          "accepted_this_run": 0,
+          "skipped_existing": 1,
+          "failed_renders": 0,
+          "all_outputs_unchanged": true
+        }
+      }
+    },
+    "all_pass": true
+  }
+}
