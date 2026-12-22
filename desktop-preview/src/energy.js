@@ -113,9 +113,18 @@ function enTick(){const N=enNat(),q=G.n.q,X=G.sx;let cum=0;
  for(const id in G.S){const s=G.S[id],E=s.en;if(!E)continue;const P=E.P||enBlank(),pop=s.pop,home=id==G.home;cum+=E.co2||0;
   // retirements: age, economics, and the law
   const g=E.g||{},hzc=.006*(1+cl(((E.mgc||0)),0,3)),cap=E.c;E.pubq=0;
+  // The target year ends in its fourth quarter. Retire the remaining coal stock
+  // over the remaining quarters; the statutory deadline is not an optional economic retirement.
+  const coalLeft=P.std&&P.std.kind=="coal"?Math.max(1,(P.std.yr-2027+1)*4-q):null,
+   coalDeadline=coalLeft===1;
+  if(coalDeadline){for(const j of E.pj){if(j.src!="coal"||j.st=="dead"||j.st=="done")continue;
+   if(j.st=="build"&&j.tb<j.tb0&&typeof sxJobs=="function"&&j.gw>.15)sxJobs(id,2,-Math.round(j.cost/.2/Math.max(1,j.tb0/4)));
+   j.st="dead";j.why2="coal phaseout deadline";
+   if(home)news(`${j.nm} cancelled`,`The statutory coal phaseout deadline ends the project; no new coal capacity enters service.`)}}
   for(const k of["coal","gas","nuc"]){const gg=g[k]||0,own=cap[k]>0&&gg>0?(ENP[k].fo*cap[k])/gg+(k=="coal"?10.5*N.c+5+.95*(P.ct+E.lam)+2.2*Math.max(0,E.rg+P.ab-5):k=="gas"?7*N.g+3+.4*(P.ct+E.lam):11):9e9,alt=k=="nuc"?E.pw+(P.sub.nuc||0)+(P.rec&&P.rec.nuc||0):lc2(E,N,P);
-   const mg=cl((own-alt)/Math.max(10,alt),0,2);let hz=({coal:.006,gas:.003,nuc:.002}[k])*(1+3*mg);if(k=="coal"&&P.std&&P.std.kind=="coal"){const left=Math.max(0,P.std.yr-enYr()+1);hz=Math.max(hz,1-rPower(1,1)-0+(1/Math.max(1,left*4)))}
-   const out=E.hold>0&&k!="nuc"?0:cap[k]*Math.min(.25,hz);if(out>.001){cap[k]-=out;E.rt+=out}}
+   const mg=cl((own-alt)/Math.max(10,alt),0,2),hz=({coal:.006,gas:.003,nuc:.002}[k])*(1+3*mg),statutory=k=="coal"&&coalLeft!=null;
+   const rate=statutory?Math.max(Math.min(.25,hz),1/coalLeft):Math.min(.25,hz);
+   const out=E.hold>0&&k!="nuc"&&!(statutory&&coalDeadline)?0:cap[k]*rate;if(out>.001||(statutory&&out>0)){cap[k]-=out;E.rt+=out}}
   // fuel-clause shocks aside, utilities plan to keep the reserve margin above 17% (five-year view, counting plants already being built)
   const pk=(E.D||1)/8.76*1.55,pj=E.pj,under=pj.filter(j=>j.st!="dead");let fut=ENS.reduce((a,k)=>a+cap[k]*ENP[k].fm,0)+E.tr*.6;for(const j of under)fut+=j.gw*ENP[j.src].fm;
   const need=(1.18-fut/(pk*(1+.012*5)))*pk,room=.012*ENS.reduce((a,k)=>a+cap[k],0),cp=P.ct+E.lam;let started=0;
