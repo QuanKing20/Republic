@@ -16,20 +16,22 @@ seven consistent age stages each (350 paintings total), in batches of 10 identit
 
 | Stage | Target age band | Painting method |
 |---|---|---|
-| `a` | 22 (18-24) | IP-Adapter text-to-image anchored to the same identity's `d` painting; prompt age 19 |
-| `b` | 28 (25-34) | same anchor; prompt age 25 |
-| `c` | 38 (35-44) | same anchor; prompt age 34 |
-| `d` | 48 (45-54) | text-to-image base from the character description |
-| `e` | 60 (55-64) | same anchor; prompt age 63 |
+| `a` | 22 (18-24) | text-to-image young reference base for CH130-corrected and future `youth_base` families; otherwise IP-Adapter edit on `d`; prompt age 19 |
+| `b` | 28 (25-34) | IP-Adapter edit anchored to the `youth_base` stage `a` (young reference) or to `d`; prompt age 25 |
+| `c` | 38 (35-44) | same as `b`; corrected CH130 families use a blended `d` init with an `a` anchor where needed; prompt age 34-36 |
+| `d` | 48 (45-54) | text-to-image middle-age base from the character description |
+| `e` | 60 (55-64) | IP-Adapter edit anchored to `d`; prompt age 63 |
 | `f` | 70 (65-74) | same anchor; prompt age 77 |
 | `g` | 85 (75+) | same anchor; prompt age 94, lower adapter weight |
 
 All files are native 640 x 800 WebP (VP8), painted at 640 x 800 with the installed local
 SDXL base checkpoint and ViT-H IP-Adapter. No upscaling, no downloads, no network
 generation, no paid services. Every identity uses a fixed seed, character description,
-hair style, facial-hair/glasses flags and clothing. `stage d` is generated first; all
-other stages are generated after it so the adapter can anchor to the same face. The
-age words deliberately overshoot the band target to counter model age compression.
+hair style, facial-hair/glasses flags and clothing. For `youth_base` families, stage `a`
+is generated first as a young reference base, stages `b` and `c` anchor to `a`, and `d`
+is a separate text-to-image middle-age base. Otherwise `stage d` is generated first and
+the age stages anchor to it. The age words deliberately overshoot the band target to
+counter model age compression.
 
 Identity metadata entries (ready to append to `PLIB`, not applied) are written to
 `catalog-append.json` in the same format as the base catalog: `n:7`, `b:[0..6]`,
@@ -59,7 +61,7 @@ verification report. Batch progress and exact commits are reported in issues #63
 
 ### Batch 1 — studio0015 to studio0024
 
-- 10 identities, 70 WebP files at 640 x 800, 3,305,506 bytes, 70 unique SHA-256 payloads.
+- 10 identities, 70 WebP files at 640 x 800, 3,326,344 bytes, 70 unique SHA-256 payloads.
 - 0 payload collisions with the 1,540 base portrait WebPs.
 - `verify.py` result: `ok: true`, 0 errors.
 - Contact sheets: `review/new-group-1.jpg`, `review/new-group-2.jpg`,
@@ -69,7 +71,31 @@ verification report. Batch progress and exact commits are reported in issues #63
 - Covered fixes during review: studio0020 metadata changed to clean-shaven (`fh: 0`)
   to match the art and regenerated; studio0021f framing, studio0022 picture frames and
   studio0024d/f artifacts corrected by regeneration.
+- CH130 coordinator holds resolved by regeneration: studio0015, studio0016, studio0019,
+  studio0021, studio0022 and studio0024 use a young reference base `a` with `b`/`c`
+  anchored to it; studio0022 regained matching glasses and black beard without gray;
+  studio0018 c/d age inversion and f white edge fixed; studio0023 d/g framing aligned;
+  studio0024 b/c dark beard without gray; studio0015c and studio0016c use blended age
+  control. Full-size sheets were reviewed again after regeneration.
 - `catalog-append.json` contains 10 ready `PLIB` entries; no shared catalog was edited.
+
+### Batch 2 — studio0025 to studio0034
+
+- 10 new identities (70 WebP files, 3,506,910 bytes); lane total 20 identities, 140 files,
+  6,833,254 bytes, 140 unique SHA-256 payloads, 0 collisions with 1,540 base WebPs.
+- `verify.py` result: `ok: true`, 0 errors; colorfulness 22.23 to 51.25.
+- Contact sheets regenerated: `review/new-group-1.jpg` to `review/new-group-5.jpg`,
+  `review/new-identities.jpg` and per-identity strips in `review/new/`. All 140 files
+  were reviewed by the assistant on the seven-stage sheets; independent art review is
+  pending.
+- Covered fixes during review: studio0026g regenerated as a single portrait after a
+  collage artifact; studio0028 made clean-shaven to match `fh: 0`, studio0028g regenerated
+  for a plain backdrop and older age; studio0029d regenerated without a hand; studio0030a
+  regenerated with goatee and mustache to match `fh: 1`; studio0032 made clean-shaven;
+  studio0034a regenerated with beard to match `fh: 1`.
+- `generate.py` now submits to the shared local ComfyUI queue even when other jobs are
+  running, then waits for its own prompt id so batch generation is not blocked.
+- `catalog-append.json` now contains 20 ready `PLIB` entries; no shared catalog was edited.
 
 ## Integration (deliberately not done here)
 

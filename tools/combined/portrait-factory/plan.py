@@ -119,10 +119,56 @@ AGES = {
 GEN_ORDER = ["d", "c", "b", "a", "e", "f", "g"]
 
 STAGE_FIXES = {
+    "studio0015b": dict(prompt_extra=", youthful 28-year-old appearance, no wrinkles, no gray hair, smooth skin, same framing and scale as the other stages",
+                         neg_extra=", mature face, wrinkles, gray hair, 45 years old, 50 years old"),
+    "studio0015c": dict(prompt_age=36, anchor="a", init_stage="d", denoise=0.32, prompt_extra=", clearly 38 years old, late thirties appearance, mature adult facial structure, fine expression lines around eyes, subtle nasolabial folds, no gray hair, same framing and scale",
+                         neg_extra=", teenage, 20 years old, 25 years old, 30 years old, youthful, baby face, gray hair, 45 years old, 50 years old, 55 years old, deep wrinkles", ip_weight=0.45),
+    "studio0015d": dict(prompt_extra=", clearly 48 years old, mature middle-aged face, visible age lines and slight gray at temples, same framing and scale"),
+    "studio0016a": dict(prompt_extra=", youthful 22-year-old appearance, smooth young skin, no beard stubble, no gray hair"),
+    "studio0016b": dict(prompt_extra=", youthful 28-year-old appearance, smooth skin, no gray hair, same framing and scale",
+                         neg_extra=", 35 years old, 40 years old, mature face, gray hair"),
+    "studio0016c": dict(prompt_age=36, anchor="a", init_stage="d", denoise=0.48, prompt_extra=", close-up head and shoulders portrait, face and shoulders filling the frame, cropped at the upper chest, same framing and scale as the other stages, clearly 38 years old, late thirties appearance, mature adult facial structure, fine expression lines, no gray hair",
+                         neg_extra=", teenage, 20 years old, 25 years old, 30 years old, youthful, baby face, full body, waist-up, zoomed out, small face, room, chair, gray hair, deep wrinkles, 45 years old, 50 years old, 55 years old", ip_weight=0.45),
+    "studio0018c": dict(prompt_extra=", clearly younger early thirties appearance, smooth skin, no gray hair, no gray temples",
+                         neg_extra=", gray hair, gray temples, white hair, salt and pepper hair, 45 years old, 50 years old, mature face"),
+    "studio0018d": dict(prompt_extra=", clearly middle-aged 48 years old, mature face, slight age lines, no gray hair, no gray temples",
+                         neg_extra=", gray hair, gray temples, white hair, salt and pepper hair"),
+    "studio0018f": dict(prompt_extra=", head and shoulders close-up portrait, uniformly painted full background, no white edge, no unpainted border, tie fully visible, same framing and scale",
+                         neg_extra=", white edge, white border, white band, unpainted canvas, raw canvas edge, cropped tie, discontinuity, seam", seed_off=1),
+    "studio0019b": dict(prompt_extra=", youthful 28-year-old appearance, smooth fresh skin, no wrinkles, same framing and scale",
+                         neg_extra=", 35 years old, 40 years old, mature face, gray hair"),
+    "studio0019g": dict(prompt_extra=", head and shoulders portrait, face smaller in frame showing shoulders, same framing and scale as the other stages",
+                         neg_extra=", extreme close-up, giant face, face filling frame, cropped chin, cropped forehead", seed_off=1),
+    "studio0021b": dict(prompt_extra=", youthful 28-year-old appearance, smooth fresh skin, no wrinkles, same framing and scale",
+                         neg_extra=", 35 years old, 40 years old, mature face, gray hair"),
+    "studio0021g": dict(prompt_extra=", close-up head and shoulders portrait, face and shoulders filling the frame, cropped at the upper chest, same framing and scale as the other stages, no chair",
+                         neg_extra=", full body, seated, sitting, chair, room, legs, lap, hands, knees, waist-up, three-quarter body, visible hands, armrests, wide shot, zoomed out", seed_off=1),
+    "studio0022a": dict(prompt_extra=", full black beard without gray, no gray temples, dark hair, youthful 22-year-old appearance, wearing dark rectangular glasses, visible eyeglasses, unframed close-up",
+                         neg_extra=", gray beard, gray temples, white hair, salt and pepper, picture frame, no glasses, without glasses, bare eyes"),
+    "studio0022b": dict(prompt_extra=", full black beard without gray, no gray temples, dark hair, youthful 28-year-old appearance, wearing dark rectangular glasses, visible eyeglasses, same framing",
+                         neg_extra=", gray beard, gray temples, white hair, salt and pepper, 40 years old, 45 years old, no glasses, without glasses, bare eyes"),
+    "studio0022c": dict(prompt_extra=", full black beard without gray, no gray temples, dark hair, early thirties appearance, wearing dark rectangular glasses, visible eyeglasses, same framing",
+                         neg_extra=", gray beard, gray temples, white hair, salt and pepper, 45 years old, 50 years old, mature face, no glasses, without glasses, bare eyes", ip_weight=0.45),
+    "studio0023d": dict(prompt_extra=", close-up head and shoulders portrait, face and shoulders filling the frame, cropped at the upper chest, same framing and scale as the other stages",
+                         neg_extra=", full body, waist-up, zoomed out, small face, room, chair, legs, hands", seed_off=1),
+    "studio0023g": dict(prompt_extra=", head and shoulders portrait, face and shoulders visible, same framing and scale as the other stages, plain studio backdrop",
+                         neg_extra=", extreme close-up, giant face, face filling frame, cropped chin, cropped forehead", seed_off=1),
+    "studio0024a": dict(prompt_extra=", neat short dark brown beard without gray, dark brown hair, youthful 22-year-old appearance",
+                         neg_extra=", gray beard, white beard, gray hair, salt and pepper, mature face"),
+    "studio0024b": dict(prompt_extra=", neat short dark brown beard without gray, dark brown hair, youthful 28-year-old appearance, same framing",
+                         neg_extra=", gray beard, white beard, gray hair, salt and pepper, 40 years old, 45 years old"),
+    "studio0024c": dict(prompt_extra=", neat short dark brown beard without gray, dark brown hair, early thirties appearance, same framing",
+                         neg_extra=", gray beard, white beard, gray hair, salt and pepper, 45 years old, 50 years old, mature face"),
+    "studio0024g": dict(prompt_extra=", head and shoulders portrait, face and shoulders visible, same framing and scale as the other stages",
+                         neg_extra=", extreme close-up, giant face, face filling frame, cropped chin, cropped forehead", seed_off=1),
     "studio0017a": dict(prompt_extra=", wearing round thin glasses, visible eyeglasses", ip_weight=0.34,
                          neg_extra=", no glasses, without glasses, bare eyes"),
-    "studio0018c": dict(neg_extra=", gray hair, gray temples, white hair, salt and pepper hair"),
-    "studio0018d": dict(neg_extra=", gray hair, gray temples, white hair, salt and pepper hair"),
+    "studio0030a": dict(prompt_extra=", neat short black goatee and mustache", neg_remove=[", beard stubble"]),
+    "studio0034a": dict(prompt_extra=", neat short brown beard and mustache", neg_remove=[", beard stubble"]),
+    "studio0028g": dict(prompt_extra=", single very elderly man about 85 years old, white hair, deep wrinkles, plain solid studio backdrop", neg_extra=", white paint, white blobs, white splatter, abstract white patches", seed_off=2),
+    "studio0029d": dict(prompt_extra=", head and shoulders close-up portrait, cropped at upper chest, shoulders only, no hands visible", neg_extra=", hand, hands, fingers, arm, arms, wrist, folded hands, waist", seed_off=1),
+    "studio0026g": dict(prompt_extra=", single elderly man, one face, close-up head and shoulders portrait, plain studio backdrop",
+                         neg_extra=", multiple people, grid, collage, split image, four portraits, panel, tiles, duplicate faces, inset, diptych", seed_off=1),
     "studio0021f": dict(prompt_extra=", close-up head and shoulders portrait, face and shoulders filling the frame, cropped at the upper chest, plain studio backdrop, no chair",
                          neg_extra=", full body, seated, sitting, chair, room, legs, lap, hands, knees, waist-up, three-quarter body, visible hands, armrests", seed_off=1),
     "studio0024d": dict(neg_extra=", white bar, white border, white band, caption, text, frame, border, picture frame"),
@@ -130,9 +176,19 @@ STAGE_FIXES = {
                          neg_extra=", full body, seated, sitting, chair, room, legs, lap, hands, knees, waist-up, three-quarter body, visible hands, armrests", seed_off=1),
 }
 IDENTITY_FIXES = {
-    "studio0022": dict(prompt_extra=", unframed close-up head and shoulders portrait, plain studio backdrop, no picture frame, no border",
+    "studio0015": dict(youth_base=True),
+    "studio0016": dict(youth_base=True),
+    "studio0019": dict(youth_base=True),
+    "studio0021": dict(youth_base=True),
+    "studio0022": dict(youth_base=True, prompt_extra=", unframed close-up head and shoulders portrait, plain studio backdrop, no picture frame, no border",
                         neg_extra=", ornate frame, picture frame, gold frame, wooden frame, framed painting, picture border, mat, mount, passepartout, canvas edge, text, plaque", seed_off=1),
-    "studio0024": dict(seed_off=1),
+    "studio0024": dict(youth_base=True, seed_off=1),
+    "studio0028": dict(prompt_extra=", clean-shaven face, smooth upper lip, no mustache, no beard, no stubble",
+                        neg_extra=", mustache, beard, stubble, facial hair, goatee, bright white background, smoke, paint splatter, messy background"),
+    "studio0029": dict(prompt_extra=", head and shoulders portrait, cropped at the chest, no hands, no arms in frame",
+                        neg_extra=", hands, arms, folded arms, fingers, waist-up, full body"),
+    "studio0032": dict(prompt_extra=", clean-shaven face, smooth upper lip, no mustache, no beard, no stubble",
+                        neg_extra=", mustache, beard, stubble, facial hair, goatee"),
 }
 
 
@@ -159,8 +215,9 @@ def age_beard(d, stage):
     return b
 
 
-def identity_prompt(d, stage):
+def identity_prompt(d, stage, prompt_age=None):
     spec = AGES[stage]
+    pa = prompt_age or spec["prompt_age"]
     if stage == "d":
         who = d["who"]
         bits = [f"head and shoulders portrait of a {who}", d["face"], age_hair(d, stage)]
@@ -173,9 +230,9 @@ def identity_prompt(d, stage):
         bits += [d["clothes"], d["build"], spec["cues"]]
         return ", ".join(bits) + ", neutral composed expression, " + STYLE
     parts = d["who"].split(" ")
-    parts[1] = f"{spec['prompt_age']}-year-old"
+    parts[1] = f"{pa}-year-old"
     who = " ".join(parts)
-    bits = [f"{spec['prompt_age']}-year-old {who}", d["face"], age_hair(d, stage)]
+    bits = [f"{pa}-year-old {who}", d["face"], age_hair(d, stage)]
     if d.get("beard"):
         bits.append(age_beard(d, stage))
     if d.get("glasses"):
@@ -198,27 +255,40 @@ def main():
         eid = d["i"]
         assert 15 <= int(eid[6:]) <= 64, f"id outside studio0015-0064: {eid}"
         stages = {}
-        for st in GEN_ORDER:
+        ident_fix = dict(IDENTITY_FIXES.get(eid, {}))
+        youth = bool(ident_fix.pop("youth_base", False))
+        order = ["a", "d", "b", "c", "e", "f", "g"] if youth else GEN_ORDER
+        for st in order:
             spec = AGES[st]
-            is_base = st == "d"
-            fix = dict(IDENTITY_FIXES.get(eid, {}))
+            fix = dict(ident_fix)
             fix.update(STAGE_FIXES.get(f"{eid}{st}", {}))
             neg_extra = spec.get("neg_extra", "") + fix.get("neg_extra", "")
             negative = NEG + neg_extra + (d.get("neg_young", "") if st in "abcd" else "") + d.get("neg_all", "")
             for token in fix.get("neg_remove", []):
                 negative = negative.replace(token, "")
-            prompt = identity_prompt(d, st) + fix.get("prompt_extra", "")
+            prompt = identity_prompt(d, st, fix.get("prompt_age")) + fix.get("prompt_extra", "")
+            if st == "d":
+                is_base, anchor, ipw = True, None, fix.get("ip_weight", spec["ip"])
+            elif st == "a" and youth:
+                is_base, anchor, ipw = True, None, 0.0
+            elif st in "bc" and youth:
+                is_base, anchor = False, f"{eid}a.png"
+                ipw = fix.get("ip_weight", 0.38 if st == "b" else 0.45)
+            else:
+                is_base, anchor, ipw = False, f"{eid}d.png", fix.get("ip_weight", spec["ip"])
+            if fix.get("anchor"):
+                anchor = f"{eid}{fix['anchor']}.png"
             stages[st] = dict(file=f"{eid}{st}.webp", id=eid, stage=st, target_age=spec["age"],
                               prompt=prompt, negative=negative,
                               seed=d["seed"] * 100 + ord(st) + fix.get("seed_off", 0), width=640, height=800,
-                              init=None, anchor=None if is_base else f"{eid}d.png",
-                              denoise=1.0, ip_weight=fix.get("ip_weight", spec["ip"]), steps=28, cfg=6.5,
+                              init=f"{eid}{fix['init_stage']}.png" if fix.get("init_stage") else None, anchor=anchor,
+                              denoise=fix.get("denoise", 1.0), ip_weight=ipw, steps=28, cfg=6.5,
                               ip_used=not is_base,
                               kind="new-base" if is_base else "age-t2i-ip")
         entry = dict(i=eid, g=d["g"], sk=d["sk"], hc=d["hc"], fh=d["fh"], gl=d["gl"],
                      b=[0, 1, 2, 3, 4, 5, 6], n=7)
         queue["new"].append(dict(entry=entry, seed=d["seed"], description=d["who"],
-                                 stages=[stages[st] for st in GEN_ORDER]))
+                                 stages=[stages[st] for st in order]))
     args.out.write_text(json.dumps(queue, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(dict(new_identities=len(queue["new"]), new_files=sum(len(x["stages"]) for x in queue["new"]),
                           out=str(args.out))))

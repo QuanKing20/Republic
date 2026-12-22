@@ -45,8 +45,9 @@ def main():
         schema=2, lane="tools/combined/portrait-bulk", base_commit=q["base"],
         generated_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         policy="Add-only staging lane: no shared catalog, inventory, launcher or runtime source edits.",
-        method="New identities: stage d is a text-to-image base; stages a/b/c/e/f/g are text-to-image paintings with "
-               "the IP-Adapter anchored to the same identity's d painting (lower adapter weight at older ages). "
+        method="New identities: stage d is a text-to-image middle-age base; where youth_base is used, stage a is a "
+               "text-to-image young reference base and stages b/c anchor to a; otherwise a/b/c/e/f/g use the IP-Adapter "
+               "anchored to the same identity's d painting (lower adapter weight at older ages). "
                "c102: native 640x864 repaints of the original 354x472 painting, center-cropped to 640x853; "
                "flagged identities use a gentle restore (denoise 0.30, adapter 0.90), others denoise 0.42, adapter 0.82.",
         apply_targets={"unique_new_identities": "desktop-preview/assets/portraits/<file>",
@@ -69,11 +70,18 @@ def main():
             unique.add(h)
             total += p.stat().st_size
             age = {"a": 22, "b": 28, "c": 38, "d": 48, "e": 60, "f": 70, "g": 85}[st]
+            job = next((j for j in ent["stages"] if j["stage"] == st), {})
+            if job.get("kind") == "new-base":
+                source_txt = ("text-to-image base (age 48 band)" if st == "d" else
+                              "text-to-image young reference base (target age 22)")
+            else:
+                ast = (job.get("anchor") or "")[-5]
+                alabel = "young reference" if ast == "a" else "middle-age base"
+                source_txt = f"IP-Adapter text-to-image edit anchored to {eid}{ast} ({alabel}, target age {age})"
             row["stages"].append(dict(stage=st, file=f"{eid}{st}.webp", lane_path=f"art/{rel}",
                                       apply_target=f"desktop-preview/assets/portraits/{eid}{st}.webp",
                                       width=im.size[0], height=im.size[1], bytes=p.stat().st_size, sha256=h,
-                                      source=("text-to-image base (age 48 band)" if st == "d" else
-                                              f"IP-Adapter text-to-image edit anchored to {eid}d (target age {age})"),
+                                      source=source_txt,
                                       target_age=age, inputs=rec.get("inputs"), seconds=rec.get("seconds"),
                                       review=rv.get("verdict", "pending"), reviewer=rv.get("reviewer"),
                                       review_scope=rv.get("scope"), review_notes=rv.get("notes", "")))

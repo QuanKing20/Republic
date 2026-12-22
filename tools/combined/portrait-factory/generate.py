@@ -36,9 +36,6 @@ def atomic(path, data):
 class Comfy:
     def __init__(self, port):
         self.url = f"http://127.0.0.1:{port}"
-        q = self.get("/queue")
-        if q.get("queue_running") or q.get("queue_pending"):
-            raise RuntimeError("ComfyUI queue is not idle")
         info = self.get("/object_info")
         ck = info["CheckpointLoaderSimple"]["input"]["required"]["ckpt_name"][0]
         if CKPT not in ck:

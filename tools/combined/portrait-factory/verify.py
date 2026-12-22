@@ -120,11 +120,16 @@ def main():
             job = next((j for j in ent["stages"] if j["stage"] == st), None)
             need(job is not None, f"missing queue job for {eid}{st}")
             if job:
-                need(job.get("kind") == ("new-base" if st == "d" else "age-t2i-ip"), f"unexpected method for {eid}{st}")
-                if st == "d":
+                kind = job.get("kind")
+                if kind == "new-base":
+                    need(st in ("a", "d"), f"unexpected base stage for {eid}{st}")
                     need(job.get("anchor") is None, f"base stage has anchor: {eid}{st}")
+                elif kind == "age-t2i-ip":
+                    need(st != "d", f"stage d must be a base: {eid}{st}")
+                    need(job.get("anchor") in (f"{eid}d.png", f"{eid}a.png"), f"age stage anchor wrong: {eid}{st}")
+                    need(job.get("anchor") != f"{eid}{st}.png", f"age stage anchors itself: {eid}{st}")
                 else:
-                    need(job.get("anchor") == f"{eid}d.png", f"age stage anchor wrong: {eid}{st}")
+                    need(False, f"unexpected method for {eid}{st}")
             need(f.exists(), f"missing {f.name}")
             if not f.exists():
                 continue
