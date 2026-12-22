@@ -1,0 +1,170 @@
+{
+  "studio0016": {
+    "source": "#548 8881b2b4",
+    "notes": "a reads 17-19 and b about 21 with rounder jaw than c-g (bearded adult). a/b do not read as the same man as c.",
+    "fix": "Regenerate a with the c jaw, brow and nose, age 20-24; b advisory: narrow the jaw slightly and keep the short flat-top hair of c.",
+    "stages": {
+      "a": {
+        "verdict": "hold",
+        "sha256": "aac010d65ba55a7cc84fb9b3622326204bc62e67943e196fcc15ded102f37e35",
+        "size": "640x800"
+      },
+      "b": {
+        "verdict": "advisory",
+        "sha256": "bc857725c4d5d25ddb3409b48925ff141846b2b84e9d0795c4080ad092844310",
+        "size": "640x800"
+      },
+      "c": {
+        "verdict": "pass",
+        "sha256": "182054091a741adc70d1deeac51d76ae7190146212cdeef49108241cfde7ba0a",
+        "size": "640x800"
+      },
+      "d": {
+        "verdict": "pass",
+        "sha256": "2ebb510dba8a0b292de835b963eead4af3893868f1f76506dbc9720eb222f579",
+        "size": "640x800"
+      },
+      "e": {
+        "verdict": "pass",
+        "sha256": "df0799a7a3d45b287d8783bcc9c19f54d1247b0e558169f753659e614084d4c0",
+        "size": "640x800"
+      },
+      "f": {
+        "verdict": "pass",
+        "sha256": "f4be8b20e8331366082834c9f40fe9ebed66594410926c101ef4cc0d0a012cd0",
+        "size": "640x800"
+      },
+      "g": {
+        "verdict": "pass",
+        "sha256": "3c176b17e04ead025d4434b0363fe615d4b0fb327111961d6a37dae8ac2045b2",
+        "size": "640x800"
+      }
+    }
+  },
+  "studio0021": {
+    "source": "#548 8881b2b4",
+    "notes": "a-c: gold wire glasses, updo, drop earrings, teenage-looking face; d-g: black-frame glasses and a black bob, different face. Identity discontinuity at c->d.",
+    "fix": "Regenerate a-c with the d face, black-frame glasses and bob (shorter, darker hair); apparent age 22-34.",
+    "stages": {
+      "a": {
+        "verdict": "hold",
+        "sha256": "1b0ec5ce3eaefcee343db22813d891a5ed44fb42680c304ecd02afff7cabbe13",
+        "size": "640x800"
+      },
+      "b": {
+        "verdict": "hold",
+        "sha256": "1a3c7f6ac2e08607c6f5f3fb5ac4a33ca81463c754159dfce4066c5bb38635c7",
+        "size": "640x800"
+      },
+      "c": {
+        "verdict": "hold",
+        "sha256": "49551c9af107a0617007b3f34e78c6e251791da31666677da164819c54e27abc",
+        "size": "640x800"
+      },
+      "d": {
+        "verdict": "pass",
+        "sha256": "239d51534990a94ea8dbdeb51c185f835a156b3a11cd1707452398d97a403e93",
+        "size": "640x800"
+      },
+      "e": {
+        "verdict": "pass",
+        "sha256": "d7e1a86348209ef57efa75f7dc104c904abf0c008fc97cb1bc071b72fc97b970",
+        "size": "640x800"
+      },
+      "f": {
+        "verdict": "pass",
+        "sha256": "99049f535c4f1ec9b9edb4c9b4dfab49fb675f70c25254d96c9a8b6f31ace5e7",
+        "size": "640x800"
+      },
+      "g": {
+        "verdict": "pass",
+        "sha256": "52f8db340944df4959538bb568287f763207b9b52b2c28c06729899141f9829c",
+        "size": "640x800"
+      }
+    }
+  },
+  "studio0035": {
+    "source": "#548 8881b2b4",
+    "notes": "a-c: plain curtain backdrop, pale doll-like style with saturated red lips and standing pose; d-g: dark painterly backdrop and a different face.",
+    "fix": "Regenerate a-c in the d-g backdrop and paint style, softer lips, d face structure and bob, age 22-40.",
+    "stages": {
+      "a": {
+        "verdict": "hold",
+        "sha256": "0302f46b06d80ffef49fa6585c81aa800ee95f9e7226c918d7b7b4ef8155e78d",
+        "size": "640x800"
+      },
+      "b": {
+        "verdict": "hold",
+        "sha256": "54ad526f50bfacf34042c37021df5993fd4d649d2c113117c6ee5192b1bd7870",
+        "size": "640x800"
+      },
+      "c": {
+        "verdict": "hold",
+        "sha256": "3c2dad22299c44b2b2c399777aa325c2814c8c144d571e8c743b9bf4a7fc613e",
+        "size": "640x800"
+      },
+      "d": {
+        "verdict": "pass",
+        "sha256": "9eb672a6aad447d58ce6e1c9c0bda998b07162d799e0e8e2581ba7c08a8db0c1",
+        "size": "640x800"
+      },
+      "e": {
+        "verdict": "pass",
+        "sha256": "609ea0a2b5e77bc6ac056f3e6b65ec28408b9333b2749e483cb3d5b1be422821",
+        "size": "640x800"
+      },
+      "f": {
+        "verdict": "pass",
+        "sha256": "774c03ee3ab8512f5606758bf2d7b0c12811a09ee148dea51ee276e3dc1f5359",
+        "size": "640x800"
+      },
+      "g": {
+        "verdict": "pass",
+        "sha256": "199b6931d34b77f55e362ce7ab8a4db85c4f65e7a8e5dabbad65e244e4fc6519",
+        "size": "640x800"
+      }
+    }
+  },
+  "studio0037": {
+    "source": "#548 8881b2b4",
+    "notes": "a-c read about 15-20 (a looks under 18), photographic style, reddish backdrop; d-g painted, different face.",
+    "fix": "Regenerate a-c in the d painted style, adult faces 20-35, backdrop like d.",
+    "stages": {
+      "a": {
+        "verdict": "hold",
+        "sha256": "498963eaf655ef48cd66a106d06501f3f1e20dc9b9b82c494807ac4fa91a084a",
+        "size": "640x800"
+      },
+      "b": {
+        "verdict": "hold",
+        "sha256": "05c77bf07b746431b59364362f187236f7c93172ff86f0f47714db4ff8d87f47",
+        "size": "640x800"
+      },
+      "c": {
+        "verdict": "hold",
+        "sha256": "5a508fa9b84a544391c1d546d185f3e3fb433810218816edf6ba81104bdb6c10",
+        "size": "640x800"
+      },
+      "d": {
+        "verdict": "pass",
+        "sha256": "e6ae7c61a2ff3b7a1dcb55ef4232a39f59ec912218420fdba7c082d7559c2ab8",
+        "size": "640x800"
+      },
+      "e": {
+        "verdict": "pass",
+        "sha256": "6870aa0dc52519ecfa887523fcbc34bf1db983ae4d04c9049b002cbe8ebe28fb",
+        "size": "640x800"
+      },
+      "f": {
+        "verdict": "pass",
+        "sha256": "e5369d1f29a96216b8309f63f08e62464fa7992410e3651c7c8059e868fdfd35",
+        "size": "640x800"
+      },
+      "g": {
+        "verdict": "pass",
+        "sha256": "00023e3ff3e058a4ea777b3da93d99e7cf9c4740d31da4a9b2802aca4884c56a",
+        "size": "640x800"
+      }
+    }
+  }
+}
