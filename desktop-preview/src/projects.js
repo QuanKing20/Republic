@@ -6,6 +6,8 @@ const PJN={edu:["a free tutoring program","the tutoring program"],hlt:["a mobile
   ["Money",s=>`The budget is about $${s.d.gap}k short. Without it ${s.d.sh} will open late and small.`],
   ["Opposition",s=>`${s.d.opp} says ${s.d.sh} will bring traffic and cost. A few neighbors have started to agree.`],
   ["Opening day",s=>`${s.d.sh[0].toUpperCase()+s.d.sh.slice(1)} is approaching its planned opening. The remaining risks will determine whether it succeeds; decide who will share the credit if it opens.`]];
+// Historical project sponsors remain in the person pool; death ends their active participation.
+const prjInc=s=>{const m=s.d.inc!=null?who(s.d.inc):null;return m&&m.out&&m.out.how==="died"?null:m};
 const prjG=s=>OOG[s.d.pk],prjUp=t=>t[0].toUpperCase()+t.slice(1);
 // Keep the selected project stable from preview to commitment; district needs and platform issues are offered first.
 function prjChoices(){const me=G.me,dk=DK.find(k=>k.k==(me.dst&&me.dst.ar))||DK[1];return [...new Set([...dk.pri,...(G.plat||[]),...Object.keys(PJN)])].filter(k=>Object.hasOwn(PJN,k))}
@@ -18,19 +20,19 @@ STY.prj={gap:0,once:0,title:s=>s.d.tt||"A project of your own",scan:()=>[],
   t.t=d.tt=`${prjUp(PJN[pk][0])} for ${dn}`;sxLog(t,`You commit to ${PJN[pk][0]}`);return t},
  step(s){const d=s.d;if(G.off>=0){sxEnd(s,"You took office, and the project passed to the volunteers.");return}
   if(!d.done)return;d.done=0;if(s.stg>=3){STY.prj.finish(s);return}sxStage(s,s.stg+1);sxLog(s,PJS[s.stg][0])},
- finish(s){const d=s.d,o=oo(),me=G.me,g=G.grp[prjG(s)],inc=d.inc!=null?who(d.inc):null,p=cl(.32+.11*d.q+.012*o.org+(g?.002*g.rel:0),.1,.92);
+ finish(s){const d=s.d,o=oo(),me=G.me,g=G.grp[prjG(s)],inc=prjInc(s),p=cl(.32+.11*d.q+.012*o.org+(g?.002*g.rel:0),.1,.92);
   if(rnd()<p){o.proj=(o.proj||0)+1;ooC("fav",4+d.q*.6);ooC("nid",2.5+(d.shared?0:1.5));ooOrg(1.5);if(g)g.rel=cl(g.rel+4,-100,100);pub("service",1,`You led ${d.nm} at home`);pchron(`Opened ${d.nm} in ${d.dn}`);if(inc&&d.sg==1)remember(inc,"help",2.5,`you shared the stage when ${d.nm} opened`,0);else if(inc&&d.sg==-1)remember(inc,"slight",-1.5,`you opened ${d.nm} without them`,0);alog("local",`${me.nm} opened ${d.nm} in ${d.dn}`,{w:1,st:G.home,ids:[0]});
    moment("prj"+s.id,"Something you built",`${prjUp(d.nm)} opened in ${d.dn}`,[["What it took",`A year, four hard decisions and ${d.q>=2?"more goodwill than you expected":"a lot of favors"}.`],[inc&&d.shared?"Who stood beside you":"Who remembers",inc&&d.shared?`${inc.nm} cut the ribbon with you. They will not forget that you shared the stage.`:"Residents know whose project it was, and who showed up."]]);
    sxEnd(s,`${prjUp(d.nm)} opened.`)}
   else{ooC("fav",-1);ooC("nid",1.5);ooOrg(.5);pchron(`Led an unfinished project in ${d.dn}`);sxEnd(s,"The project stalled before opening. People remember that you tried, and what went wrong.")}},
- ask(s){if(G.off>=0)return null;const d=s.d,st=s.stg,inc=d.inc!=null?who(d.inc):null,fl=crewOf("fund"),cn=crewOf("door");if(d.done||st>3)return null;
+ ask(s){if(G.off>=0)return null;const d=s.d,st=s.stg,inc=prjInc(s),fl=crewOf("fund"),cn=crewOf("door");if(d.done||st>3)return null;
   const O=[];
   if(st==0){O.push({id:"hear",l:"Make your case at a public hearing (1 slot)"});O.push({id:"spon",l:inc?`Ask ${inc.nm} to sponsor it`:"Ask a council member to sponsor it",lock:sxLock(!!inc,"there is no one to ask")});O.push({id:"law",l:"Hire a land-use lawyer ($2k)",lock:sxLock(G.cash>=2,"you do not have $2k")})}
   if(st==1){O.push({id:"fund",l:fl&&prjEffort(fl)>0?`Have ${fl.m.nm}’s finance committee raise it`:"Hold a fundraiser for it (1 slot)"});O.push({id:"gnt",l:`Ask the ${GNAME(prjG(s))} for a grant`});O.push({id:"cut",l:"Scale it back to what you can afford"})}
   if(st==2){O.push({id:"kit",l:"Sit down with the opponents, one kitchen table at a time (1 slot)"});O.push({id:"rally",l:cn&&prjEffort(cn)>0?`Have ${cn.m.nm}’s canvassers turn out supporters`:"Turn out supporters yourself (1 slot)"});O.push({id:"push",l:"Keep building and let them complain"})}
   if(st==3){O.push({id:"share",l:inc?`Invite ${inc.nm} to cut the ribbon with you`:"Invite local officials to the opening"});O.push({id:"own",l:"Hold it with the volunteers and neighbors only"})}
   return{t:d.tt,body:`${PJS[st][1](s)} Stage ${st+1} of 4: ${PJS[st][0].toLowerCase()}.`,why:"Each choice changes the odds that the project opens and who gets the credit. Nothing here buys a result: a project that skips the hard conversations tends to stall.",dl:2,opts:O}},
- act(s,oid){if(G.off>=0)return false;const d=s.d,o=oo(),me=G.me,inc=d.inc!=null?who(d.inc):null,g=G.grp[prjG(s)],ok=t=>{d.done=1;return t},fl=crewOf("fund"),cn=crewOf("door");
+ act(s,oid){if(G.off>=0)return false;const d=s.d,o=oo(),me=G.me,inc=prjInc(s),g=G.grp[prjG(s)],ok=t=>{d.done=1;return t},fl=crewOf("fund"),cn=crewOf("door");
   if(oid=="hear"){if(!sxSlot())return false;if(rnd()<cl(.5+.012*(me.nid||fame())+.015*o.org,.3,.9)){d.q+=1;ooC("nid",1.5);return ok("You made your case to the commissioners with neighbors behind you. They gave you the site.")}d.q+=.2;return ok("The hearing ran long and the commissioners deferred. You will get the site, later and on worse terms.")}
   if(oid=="spon"){if(!inc)return false;if(rnd()<cl(.35+.03*inc.rel,.15,.8)){d.q+=1.2;d.shared=1;remember(inc,"help",2,"you asked them to sponsor your project",0);return ok(`${inc.nm} agreed to sponsor it and called the commissioners. They will expect a seat at the opening.`)}d.q+=.1;remember(inc,"note",-.5,"you asked them for help and were told to wait",0);return ok(`${inc.nm}’s office said it would look into it. Nothing came of it.`)}
   if(oid=="law"){if(G.cash<2)return false;G.cash-=2;d.q+=1.2;return ok("The lawyer found a zoning variance nobody had thought of. It cost $2k and saved months.")}
