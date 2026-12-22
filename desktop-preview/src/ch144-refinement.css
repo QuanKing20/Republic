@@ -1,0 +1,27 @@
+/* CH144 desktop editorial density. Keep all existing controls and content.
+   Narrow election rail: avoid a five-line billboard above the office choices. */
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-none > .rk-pane:first-child {
+  container: filingrail / inline-size;
+}
+@container filingrail (max-width: 260px) {
+  html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rk-none > .rk-pane:first-child > header h2 {
+    font-size: calc(22px * var(--ts,1));
+    line-height: 1.2;
+    margin: 7px 0 10px;
+    text-wrap: pretty;
+  }
+}
+/* At a medium desktop effective width, use two rows of three controls rather
+   than three rows of two. Retain the existing 38px height and text scale. */
+html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .mp-search-wrap {
+  container: presssearch / inline-size;
+}
+@container presssearch (min-width: 690px) and (max-width: 880px) {
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .c105-search {
+    grid-template-columns: minmax(0,1.5fr) minmax(0,1.2fr) minmax(0,1fr);
+    gap: 9px 12px;
+  }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="News"] .mp .c105-search > :is(label,button) {
+    min-width:0;
+  }
+}
