@@ -7,14 +7,24 @@ const PWF=[["Tri-County Research",1.2],["Capitol Survey Group",-1.0],["Midlands 
 const pwSeed=()=>G.home.charCodeAt(0)*31+G.home.charCodeAt(1)*7+((G.me&&G.me.nm)||"").length;
 const pwJob=()=>G.off>=0;
 const pwNum=(k)=>{const q=G.n.q,s=pwSeed();return hn(s+k,q*3.1)+hn(s+k*2,q*5.7+1)-1};
-function pwNid(){const C=G.camp,me=G.me;return cl(C&&!C.dead&&C.k?cs(C,me).nid:(me.nid!=null?me.nid:fame()),1,99)}
+// Only an active race can supply current campaign measurements. Reading a poll
+// must never create missing campaign state or reuse metrics from a withdrawn race.
+const pwActiveCampaign=()=>G.camp&&G.camp.k&&inRace(G.camp)?G.camp:null;
+function pwNid(){const C=pwActiveCampaign(),me=G.me;return cl(C?.cs?.[me.id]?.nid??me.nid??fame(),1,99)}
 // favorability among those who know you: reputation, groups, the district's partisanship, and (for office holders) job performance
-function pwFavAmong(){const me=G.me,C=G.camp,f=C&&!C.dead&&C.k?cs(C,me).fav:(me.fav||0),gr=Object.values(G.grp||{}),mean=gr.length?gr.reduce((a,g)=>a+g.rel,0)/gr.length:0,dl=me.dst&&Number.isFinite(me.dst.dl)?me.dst.dl:h0().lean,al=cl((me.p=="D"?1:-1)*dl*.1,-3,3);
+function pwFavAmong(){const me=G.me,C=pwActiveCampaign(),f=C?.cs?.[me.id]?.fav??(me.fav||0),gr=Object.values(G.grp||{}),mean=gr.length?gr.reduce((a,g)=>a+g.rel,0)/gr.length:0,dl=pwElectorateLean(C?contestOffice(C):pwKey(),C),al=cl((me.p=="D"?1:-1)*dl*.1,-3,3);
  return cl(50+f*.5+mean*.12+al+(pwJob()?(appr()-50)*.5:0),20,82)}
 function pwTrue(){const nid=pwNid(),fa=pwFavAmong();return{nid,fav:nid*fa/100,unf:nid*(100-fa)/100,nev:100-nid,favA:fa,job:pwJob()?appr():null}}
 // ---- which race a poll measures: office, election year, constituency and phase are kept apart (a poll of one race is never averaged with another)
 // the office the player holds or would next contest
 const pwKey=()=>G.off==1?"gov":G.off==2?"pres":G.off>=0?({SS:"ss",USH:"ush",USS:"uss"}[pch()]||"seat"):"seat";
+// National hypothetical polling uses a neutral lean; statewide and district
+// reports use the recorded contest electorate, not the player's home district.
+function pwElectorateLean(k,C=null){
+ if(k==="pres")return 0;
+ if(k==="gov"||k==="uss")return (G.S[C?.st||G.home]||h0()).lean;
+ return Number.isFinite(C?.dl)?C.dl:Number.isFinite(G.me.dst?.dl)?G.me.dst.dl:h0().lean;
+}
 function pwYear(k){const y0=NEXTY();for(let y=y0;y<y0+12;y++){let a=null;try{a=avail(k,y)}catch(e){}if(a&&a.ok)return y}return y0}
 // A challenger may contest a seat other than their present/home district. Use
 // the recorded contest seat, not the player's current constituency. The SH
@@ -33,7 +43,7 @@ function pwScopeOf(k,C=null){
 }
 // the person who holds the office being measured, if that is somebody other than the player (the player is never their own opponent)
 function pwIncumbent(k,yr){let i=null;try{i=incOf(k||pwKey(),yr||pwYear(k||pwKey()))}catch(e){}return i&&!i.P?i:null}
-function pwRace(){const C=G.camp;if(C&&!C.dead&&C.k&&inRace(C)){const k=contestOffice(C),scope=pwScopeOf(k,C);return{k,C,opp:mainOpp(C),yr:C.yr,ph:C.ph,scope,rk:[k,C.yr,scope,C.ph].join("|")}}
+function pwRace(){const C=pwActiveCampaign();if(C){const k=contestOffice(C),scope=pwScopeOf(k,C);return{k,C,opp:mainOpp(C),yr:C.yr,ph:C.ph,scope,rk:[k,C.yr,scope,C.ph].join("|")}}
  const k=pwKey(),yr=pwYear(k);return{k,C:null,opp:pwIncumbent(k,yr),yr,ph:"pre",scope:pwScopeOf(k),rk:[k,yr,pwScopeOf(k),"pre"].join("|")}}
 // the polls that belong to the race now being measured (records saved before this existed fall back to the office)
 const pwHere=(R)=>(G.pw||[]).filter(x=>x.rk?x.rk==R.rk:x.k==R.k);
@@ -42,7 +52,7 @@ function pwNationalShares(C){const st={};for(const id of Object.keys(G.S))if(id!
 // the field: every candidate with a share of the whole sample, and the undecided
 // A successful independent petition changes the ballot line without changing party membership.
 function pwBallot(){const me=G.me,t=pwTrue(),R=pwRace(),h=h0(),indep=me.aff=="I"||!!(R.C&&R.C.ind===me),sgn=me.p=="D"?1:-1;
- const dl=R.k=="gov"||R.k=="uss"?G.S[G.home].lean:R.k=="pres"?0:me.dst&&Number.isFinite(me.dst.dl)?me.dst.dl:h.lean,nm=x=>x&&x.nm?x.nm:"";let cands=[],und,src="model",prim=false;
+ const dl=pwElectorateLean(R.k,R.C),nm=x=>x&&x.nm?x.nm:"";let cands=[],und,src="model",prim=false;
  const nat=R.C&&R.C.k==="pres"&&(R.C.ph!=="prim"||indep);
  if(R.C){const C=R.C,p=nat?{V:pwNationalShares(C)}:pollOf(C,C.k=="pres"?{st:G.home,dl:G.S[G.home].lean}:{});src="race";und=cl((100-t.nid)*.2+3,3,28);
   if(C.ph=="prim"&&!indep){const L=C.hop[me.p]||[],sc=L.map(c=>[c,pScore(C,c,me.p)]),T=sc.reduce((x,y)=>x+Math.exp(y[1]/1.5),0)||1;prim=true;und=cl(und+10,12,38);
@@ -61,7 +71,7 @@ function pwBallot(){const me=G.me,t=pwTrue(),R=pwRace(),h=h0(),indep=me.aff=="I"
  const two=mine?mine.sh:0;cands.forEach(c=>c.sh=c.sh*sc);
  return{you:mine?mine.sh:0,opp:main?main.sh:0,und,two,src,oppP:nat&&indep?(main?cand(R.C,main.p):null):R.opp||(main&&main.id?who(main.id):null),mainOpp:main,field:cands,k:R.k,yr:R.yr,ph:R.ph,scope:R.scope,rk:R.rk,prim:prim}}
 // the sample behind a poll
-function pwSample(){const wide=G.off==2||pwRace().k=="gov"||pwRace().k=="pres"||pwRace().k=="uss",n=wide?800:400;return{n,moe:Math.round(196*Math.sqrt(.25/n)*10)/10}}
+function pwSample(){const C=pwActiveCampaign(),wide=["gov","pres","uss"].includes(C?contestOffice(C):pwKey()),n=wide?800:400;return{n,moe:Math.round(196*Math.sqrt(.25/n)*10)/10}}
 // one published poll for this quarter (kept in G.pw, an optional field)
 // CH106: deterministic sample accounting, versioned per newly recorded poll.
 function pw106On(){return typeof document!=="undefined"&&document.documentElement.dataset.ch106==="1"}

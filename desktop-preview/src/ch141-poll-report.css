@@ -1,0 +1,33 @@
+/* CH141: detailed Poll Watch report, shared across Original and A–D. */
+html[data-graphics-sprint="1"] main.view[data-screen="News"] .pw-report {
+  container: pw-report / inline-size;
+  min-width: 0;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="News"] .pw-report .pwcs {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 208px), 1fr)) !important;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="News"] .pw-report .pw-report-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 16px;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="News"] .pw-report-columns > div {
+  min-width: 0;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="News"] .pw-report .pwfact {
+  grid-template-columns: minmax(86px, 1fr) minmax(0, 2.5fr);
+  align-items: start;
+  gap: 12px;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="News"] .pw-report .pwfact > small {
+  text-align: left;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: calc(12px * var(--ts, 1));
+  line-height: 1.5;
+}
+@container pw-report (max-width: 800px) {
+  html[data-graphics-sprint="1"] main.view[data-screen="News"] .pw-report .pw-report-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
