@@ -1,0 +1,353 @@
+{
+  "note": "Exact appearance availability per requested group. A compatible source can occur in several skin groups; counts are not disjoint quotas. Real roster reuse is reported separately.",
+  "receipts": [
+    {
+      "state": "OH",
+      "stats": {
+        "roster": 747,
+        "painted": 747,
+        "gaps": 0,
+        "distinct": 231,
+        "sharedPeople": 748,
+        "sharedGroups": 232,
+        "library": 232,
+        "reused": 526,
+        "migrated": 0,
+        "gapIds": []
+      },
+      "top": [
+        [
+          "0:5:1:0:0",
+          {
+            "demand": 29,
+            "exact": 5
+          }
+        ],
+        [
+          "0:2:2:0:0",
+          {
+            "demand": 19,
+            "exact": 1
+          }
+        ],
+        [
+          "0:2:1:0:0",
+          {
+            "demand": 34,
+            "exact": 18
+          }
+        ],
+        [
+          "2:3:1:0:0",
+          {
+            "demand": 18,
+            "exact": 6
+          }
+        ],
+        [
+          "2:2:2:0:0",
+          {
+            "demand": 12,
+            "exact": 0
+          }
+        ],
+        [
+          "2:5:1:0:0",
+          {
+            "demand": 12,
+            "exact": 1
+          }
+        ],
+        [
+          "0:3:1:0:0",
+          {
+            "demand": 29,
+            "exact": 18
+          }
+        ],
+        [
+          "2:2:1:0:0",
+          {
+            "demand": 16,
+            "exact": 6
+          }
+        ],
+        [
+          "0:0:0:0:0",
+          {
+            "demand": 13,
+            "exact": 3
+          }
+        ],
+        [
+          "2:2:1:1:0",
+          {
+            "demand": 14,
+            "exact": 5
+          }
+        ]
+      ]
+    },
+    {
+      "state": "AL",
+      "stats": {
+        "roster": 755,
+        "painted": 755,
+        "gaps": 0,
+        "distinct": 231,
+        "sharedPeople": 756,
+        "sharedGroups": 232,
+        "library": 232,
+        "reused": 534,
+        "migrated": 0,
+        "gapIds": []
+      },
+      "top": [
+        [
+          "0:5:1:0:0",
+          {
+            "demand": 24,
+            "exact": 5
+          }
+        ],
+        [
+          "0:2:2:0:0",
+          {
+            "demand": 18,
+            "exact": 1
+          }
+        ],
+        [
+          "0:2:1:0:0",
+          {
+            "demand": 33,
+            "exact": 18
+          }
+        ],
+        [
+          "2:3:1:0:0",
+          {
+            "demand": 20,
+            "exact": 6
+          }
+        ],
+        [
+          "2:2:2:0:0",
+          {
+            "demand": 14,
+            "exact": 0
+          }
+        ],
+        [
+          "2:2:1:0:0",
+          {
+            "demand": 19,
+            "exact": 6
+          }
+        ],
+        [
+          "0:2:0:0:0",
+          {
+            "demand": 28,
+            "exact": 15
+          }
+        ],
+        [
+          "2:5:1:0:0",
+          {
+            "demand": 13,
+            "exact": 1
+          }
+        ],
+        [
+          "0:3:2:0:0",
+          {
+            "demand": 12,
+            "exact": 1
+          }
+        ],
+        [
+          "0:0:0:0:0",
+          {
+            "demand": 12,
+            "exact": 3
+          }
+        ]
+      ]
+    },
+    {
+      "state": "CA",
+      "stats": {
+        "roster": 735,
+        "painted": 735,
+        "gaps": 0,
+        "distinct": 231,
+        "sharedPeople": 736,
+        "sharedGroups": 232,
+        "library": 232,
+        "reused": 514,
+        "migrated": 0,
+        "gapIds": []
+      },
+      "top": [
+        [
+          "0:2:2:0:0",
+          {
+            "demand": 23,
+            "exact": 1
+          }
+        ],
+        [
+          "2:3:1:0:0",
+          {
+            "demand": 25,
+            "exact": 6
+          }
+        ],
+        [
+          "0:2:1:0:0",
+          {
+            "demand": 35,
+            "exact": 18
+          }
+        ],
+        [
+          "2:5:1:0:0",
+          {
+            "demand": 16,
+            "exact": 1
+          }
+        ],
+        [
+          "0:5:1:0:0",
+          {
+            "demand": 19,
+            "exact": 5
+          }
+        ],
+        [
+          "2:2:2:0:0",
+          {
+            "demand": 12,
+            "exact": 0
+          }
+        ],
+        [
+          "2:2:1:0:0",
+          {
+            "demand": 18,
+            "exact": 6
+          }
+        ],
+        [
+          "0:0:0:0:0",
+          {
+            "demand": 12,
+            "exact": 3
+          }
+        ],
+        [
+          "0:3:2:0:0",
+          {
+            "demand": 10,
+            "exact": 1
+          }
+        ],
+        [
+          "0:0:1:0:0",
+          {
+            "demand": 13,
+            "exact": 5
+          }
+        ]
+      ]
+    },
+    {
+      "state": "TX",
+      "stats": {
+        "roster": 796,
+        "painted": 796,
+        "gaps": 0,
+        "distinct": 231,
+        "sharedPeople": 797,
+        "sharedGroups": 232,
+        "library": 232,
+        "reused": 575,
+        "migrated": 0,
+        "gapIds": []
+      },
+      "top": [
+        [
+          "2:5:1:0:0",
+          {
+            "demand": 24,
+            "exact": 1
+          }
+        ],
+        [
+          "0:3:1:0:0",
+          {
+            "demand": 39,
+            "exact": 18
+          }
+        ],
+        [
+          "0:2:1:0:0",
+          {
+            "demand": 39,
+            "exact": 18
+          }
+        ],
+        [
+          "2:2:2:0:0",
+          {
+            "demand": 16,
+            "exact": 0
+          }
+        ],
+        [
+          "0:5:1:0:0",
+          {
+            "demand": 20,
+            "exact": 5
+          }
+        ],
+        [
+          "0:3:2:0:0",
+          {
+            "demand": 16,
+            "exact": 1
+          }
+        ],
+        [
+          "0:2:0:0:0",
+          {
+            "demand": 28,
+            "exact": 15
+          }
+        ],
+        [
+          "0:2:2:0:0",
+          {
+            "demand": 14,
+            "exact": 1
+          }
+        ],
+        [
+          "2:2:1:1:0",
+          {
+            "demand": 17,
+            "exact": 5
+          }
+        ],
+        [
+          "2:0:0:0:0",
+          {
+            "demand": 11,
+            "exact": 0
+          }
+        ]
+      ]
+    }
+  ]
+}
