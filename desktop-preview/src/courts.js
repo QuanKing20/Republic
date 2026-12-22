@@ -67,7 +67,8 @@ function ctAdv(c){ctSettlePrompt(c);const C=CT(),q=G.n.q,L=ln=>c.lines.push({q:d
   add(txt);
   const rh=none?[`${nm} upholds ${c.sub}`,`${nm} leaves ${c.sub} in force`,`${nm} backs ${c.sub}`][c.id%3]:all?[`${nm} strikes down ${c.sub}`,`${nm} voids ${c.sub}`,`${c.sub} is struck down`][c.id%3]:[`${nm} partly strikes ${c.sub}`,`${nm} trims ${c.sub}`,`${c.sub} survives in part`][c.id%3];
   news(rh,txt+(tier==2?` The vote on the lead provision was ${r.vt[0].y}–${r.vt[0].n}.`:""));
-  if(tier>=1)C.pr.push({claim:c.claim,lv:c.lv,dir:inv.length?"struck":"upheld",t:c.sub,q,tier,v:r.vt[0]?`${r.vt[0].y}–${r.vt[0].n}`:""});
+  // An entirely divided final bench affirms the lower judgment without making new precedent.
+  if(tier>=1&&!(tier===2&&r.vt.every(x=>x.y===x.n)))C.pr.push({claim:c.claim,lv:c.lv,dir:inv.length?"struck":"upheld",t:c.sub,q,tier,v:r.vt[0]?`${r.vt[0].y}–${r.vt[0].n}`:""});
   if(tier==2||c.st=="appeal"&&!(c.sal>.5||tie||JSON.stringify(inv)!=JSON.stringify(prev)&&rnd()<.8)){return ctClose(c,inv)}
   if(c.st=="trial"){const appeal=inv.length?rnd()<.92:rnd()<.5;if(!appeal||c.nodef)return ctClose(c,inv);c.st="appeal";c.due=q+2;ctDefence(c,1);return}
   c.st="sc";c.due=q+3;ctDefence(c,1)}}
