@@ -1,0 +1,399 @@
+{
+  "parent": "eb87101fe8378ad2ac3a52d52608ccbb7032c7ce",
+  "entries": [
+    {
+      "i": "studio0017",
+      "g": 0,
+      "sk": [
+        3,
+        4
+      ],
+      "hc": 0,
+      "fh": 0,
+      "gl": 1,
+      "b": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "n": 7
+    },
+    {
+      "i": "studio0028",
+      "g": 2,
+      "sk": [
+        1,
+        2
+      ],
+      "hc": 0,
+      "fh": 0,
+      "gl": 0,
+      "b": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "n": 7
+    },
+    {
+      "i": "studio2041",
+      "g": 2,
+      "sk": [
+        0,
+        1
+      ],
+      "hc": 3,
+      "fh": 0,
+      "gl": 1,
+      "b": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "n": 7
+    }
+  ],
+  "frames": [
+    {
+      "file": "assets/portraits/studio0017a.webp",
+      "identity": "studio0017",
+      "targetAge": 22,
+      "sha256": "a38b86749863c2c19c7f6974cb37b6f2de5ea384f0feb1ef92709c9ce905c5ab",
+      "bytes": 39380,
+      "width": 640,
+      "height": 800,
+      "upscaled": false,
+      "sourceCommit": "8881b2b422ac5c954bcfdc38bbce61033d179817",
+      "sourcePath": "tools/combined/portrait-factory/art/studio/studio0017a.webp",
+      "sourceGitBlob": "358eb16f7fa1448ce263bdbb7786f80b5f447151",
+      "review": "Coordinator full-resolution independent pass with advisory: stylized finish and oldest pose variation"
+    },
+    {
+      "file": "assets/portraits/studio0017b.webp",
+      "identity": "studio0017",
+      "targetAge": 28,
+      "sha256": "89c98f88f823c615d57d803ccbab348c6ae63adf356fa5ec7f017b72f85ddf82",
+      "bytes": 40248,
+      "width": 640,
+      "height": 800,
+      "upscaled": false,
+      "sourceCommit": "8881b2b422ac5c954bcfdc38bbce61033d179817",
+      "sourcePath": "tools/combined/portrait-factory/art/studio/studio0017b.webp",
+      "sourceGitBlob": "3159d580f16b3ca5750491a0f5357107fd59cbc7",
+      "review": "Coordinator full-resolution independent pass with advisory: stylized finish and oldest pose variation"
+    },
+    {
+      "file": "assets/portraits/studio0017c.webp",
+      "identity": "studio0017",
+      "targetAge": 38,
+      "sha256": "32df2210ec02565183dcaf82ee39d8214289c60f4ee25762850bb83210aa06dd",
+      "bytes": 41086,
+      "width": 640,
+      "height": 800,
+      "upscaled": false,
+      "sourceCommit": "8881b2b422ac5c954bcfdc38bbce61033d179817",
+      "sourcePath": "tools/combined/portrait-factory/art/studio/studio0017c.webp",
+      "sourceGitBlob": "bcbe27234cb3678892f07a79e4c9a5fdf2fdb81b",
+      "review": "Coordinator full-resolution independent pass with advisory: stylized finish and oldest pose variation"
+    },
+    {
+      "file": "assets/portraits/studio0017d.webp",
+      "identity": "studio0017",
+      "targetAge": 48,
+      "sha256": "0e2372756fb919883516865731d0d58a3bd8c5be9d1b9baa15d8cf5316793bda",
+      "bytes": 45206,
+      "width": 640,
+      "height": 800,
+      "upscaled": false,
+      "sourceCommit": "8881b2b422ac5c954bcfdc38bbce61033d179817",
+      "sourcePath": "tools/combined/portrait-factory/art/studio/studio0017d.webp",
+      "sourceGitBlob": "90ec1c37ec3445ca2e1d0c9cf3b5f0f52856cf69",
+      "review": "Coordinator full-resolution independent pass with advisory: stylized finish and oldest pose variation"
+    },
+    {
+      "file": "assets/portraits/studio0017e.webp",
+      "identity": "studio0017",
+      "targetAge": 60,
+      "sha256": "9e4c23961d99df5e2678adf729f7f87ea0f50092b5f518c618e5cfeb31676cf5",
+      "bytes": 38340,
+      "width": 640,
+      "height": 800,
+      "upscaled": false,
+      "sourceCommit": "8881b2b422ac5c954bcfdc38bbce61033d179817",
+      "sourcePath": "tools/combined/portrait-factory/art/studio/studio0017e.webp",
+      "sourceGitBlob": "b4c449401681213293d8ac676081ddf34b5a3e0a",
+      "review": "Coordinator full-resolution independent pass with advisory: stylized finish and oldest pose variation"
+    },
+    {
+      "file": "assets/portraits/studio0017f.webp",
+      "identity": "studio0017",
+      "targetAge": 70,
+      "sha256": "c5260f64ab26559348dc5df79984f19254c27f888e39acb9c49e87fca87fc6ad",
+      "bytes": 48308,
+      "width": 640,
+      "height": 800,
+      "upscaled": false,
+      "sourceCommit": "8881b2b422ac5c954bcfdc38bbce61033d179817",
+      "sourcePath": "tools/combined/portrait-factory/art/studio/studio0017f.webp",
+      "sourceGitBlob": "de6cf94a5e378c90caa9f6c3ba8b3039fe534e0a",
+      "review": "Coordinator full-resolution independent pass with advisory: stylized finish and oldest pose variation"
+    },
+    {
+      "file": "assets/portraits/studio0017g.webp",
+      "identity": "studio0017",
+      "targetAge": 85,
+      "sha256": "39bc916ee33ac595635e7b9bbe6d0eaff32d0d4dac352e8e980f13cd335f60c7",
+      "bytes": 49730,
+      "width": 640,
+      "height": 800,
+      "upscaled": false,
+      "sourceCommit": "8881b2b422ac5c954bcfdc38bbce61033d179817",
+      "sourcePath": "tools/combined/portrait-factory/art/studio/studio0017g.webp",
+      "sourceGitBlob": "dc682a696ead425d98ff9ff9eb868bab6bbb551c",
+      "review": "Coordinator full-resolution independent pass with advisory: stylized finish and oldest pose variation"
+    },
+    {
+      "file": "assets/portraits/studio0028a.webp",
+      "identity": "studio0028",
+      "targetAge": 22,
+      "sha256": "029ff8ee2d0710bb0a61cee15207720c4a26b013f154900f88469fb64cf7a337",
+      "bytes": 38328,
+      "width": 640,
+      "height": 800,
+      "upscaled": false,
+      "sourceCommit": "8881b2b422ac5c954bcfdc38bbce61033d179817",
+      "sourcePath": "tools/combined/portrait-factory/art/studio/studio0028a.webp",
+      "sourceGitBlob": "da8b77611881178f3c6a292addc7699aff2a3e16",
+      "review": "Coordinator full-resolution independent pass with advisory: stylized finish and oldest pose variation"
+    },
+    {
+      "file": "assets/portraits/studio0028b.webp",
+      "identity": "studio0028",
+      "targetAge": 28,
+      "sha256": "941508f543bbb21ffbb00239a32287a2656698fab5bfd6b1c1eaadf9058d553e",
+      "bytes": 36336,
+      "width": 640,
+      "height": 800,
+      "upscaled": false,
+      "sourceCommit": "8881b2b422ac5c954bcfdc38bbce61033d179817",
+      "sourcePath": "tools/combined/portrait-factory/art/studio/studio0028b.webp",
+      "sourceGitBlob": "9dc1dbad92b97be01f412d6feceab03e5974b9c7",
+      "review": "Coordinator full-resolution independent pass with advisory: stylized finish and oldest pose variation"
+    },
+    {
+      "file": "assets/portraits/studio0028c.webp",
+      "identity": "studio0028",
+      "targetAge": 38,
+      "sha256": "6d3ca975dc8ace2957a20d44f1dbe7da2073fc1ca02edf874339d0f0bcd75f76",
+      "bytes": 36698,
+      "width": 640,
+      "height": 800,
+      "upscaled": false,
+      "sourceCommit": "8881b2b422ac5c954bcfdc38bbce61033d179817",
+      "sourcePath": "tools/combined/portrait-factory/art/studio/studio0028c.webp",
+      "sourceGitBlob": "936b9925005476ebd20a4420bd31577ea0e2df78",
+      "review": "Coordinator full-resolution independent pass with advisory: stylized finish and oldest pose variation"
+    },
+    {
+      "file": "assets/portraits/studio0028d.webp",
+      "identity": "studio0028",
+      "targetAge": 48,
+      "sha256": "5223ad5ba30f171444a4a7e41d7119aca0a43dbff86bd58f289a7acc98488e08",
+      "bytes": 34674,
+      "width": 640,
+      "height": 800,
+      "upscaled": false,
+      "sourceCommit": "8881b2b422ac5c954bcfdc38bbce61033d179817",
+      "sourcePath": "tools/combined/portrait-factory/art/studio/studio0028d.webp",
+      "sourceGitBlob": "4d54d0ed71799d09f0b74abf76f8acce280aecc2",
+      "review": "Coordinator full-resolution independent pass with advisory: stylized finish and oldest pose variation"
+    },
+    {
+      "file": "assets/portraits/studio0028e.webp",
+      "identity": "studio0028",
+      "targetAge": 60,
+      "sha256": "1e718450dd2cf3ce1d980bae62c956989f1e34c8de8d5f2f4e69f0579fbd8eaa",
+      "bytes": 37100,
+      "width": 640,
+      "height": 800,
+      "upscaled": false,
+      "sourceCommit": "8881b2b422ac5c954bcfdc38bbce61033d179817",
+      "sourcePath": "tools/combined/portrait-factory/art/studio/studio0028e.webp",
+      "sourceGitBlob": "29b75ad9e9be7e621f4a82a01b19607456050581",
+      "review": "Coordinator full-resolution independent pass with advisory: stylized finish and oldest pose variation"
+    },
+    {
+      "file": "assets/portraits/studio0028f.webp",
+      "identity": "studio0028",
+      "targetAge": 70,
+      "sha256": "d55468dfcadf8eae13f3ecc1e0686020914fa3cd58f37ea9914aebf0aa7674b5",
+      "bytes": 43664,
+      "width": 640,
+      "height": 800,
+      "upscaled": false,
+      "sourceCommit": "8881b2b422ac5c954bcfdc38bbce61033d179817",
+      "sourcePath": "tools/combined/portrait-factory/art/studio/studio0028f.webp",
+      "sourceGitBlob": "8dcae5b18c1c2950d2ea429712f8710953effc7e",
+      "review": "Coordinator full-resolution independent pass with advisory: stylized finish and oldest pose variation"
+    },
+    {
+      "file": "assets/portraits/studio0028g.webp",
+      "identity": "studio0028",
+      "targetAge": 85,
+      "sha256": "19fada412e2a817d2277f1714b8da60dd96511f910354d384420c613150099c3",
+      "bytes": 58450,
+      "width": 640,
+      "height": 800,
+      "upscaled": false,
+      "sourceCommit": "8881b2b422ac5c954bcfdc38bbce61033d179817",
+      "sourcePath": "tools/combined/portrait-factory/art/studio/studio0028g.webp",
+      "sourceGitBlob": "f88b6cef562d375e6e2a250b3cccd17525ce7a28",
+      "review": "Coordinator full-resolution independent pass with advisory: stylized finish and oldest pose variation"
+    },
+    {
+      "file": "assets/portraits/studio2041a.webp",
+      "identity": "studio2041",
+      "targetAge": 20,
+      "sha256": "3a5709bd01150d29626a5e0cbe7421b0436f5c6f51c509bfe7077c1e06072047",
+      "bytes": 138396,
+      "width": 780,
+      "height": 975,
+      "upscaled": false,
+      "source": "exec-cecb4bc4-c782-4c1e-8b64-246822e84793.png",
+      "sourceSHA256": "8f5d92d03e1c86625f367b34344d76871c45a9a810a5362d27ab76afff2f9246",
+      "crop": [
+        6,
+        8,
+        780,
+        975
+      ],
+      "review": "Implementer visual acceptance; independent art review pending"
+    },
+    {
+      "file": "assets/portraits/studio2041b.webp",
+      "identity": "studio2041",
+      "targetAge": 30,
+      "sha256": "19f04e56a4cf33ccdeff48063a49dfe27ced2983db6faca9d57a2e1588e5c0b8",
+      "bytes": 141622,
+      "width": 780,
+      "height": 975,
+      "upscaled": false,
+      "source": "exec-cecb4bc4-c782-4c1e-8b64-246822e84793.png",
+      "sourceSHA256": "8f5d92d03e1c86625f367b34344d76871c45a9a810a5362d27ab76afff2f9246",
+      "crop": [
+        799,
+        8,
+        780,
+        975
+      ],
+      "review": "Implementer visual acceptance; independent art review pending"
+    },
+    {
+      "file": "assets/portraits/studio2041c.webp",
+      "identity": "studio2041",
+      "targetAge": 40,
+      "sha256": "19fee2c1a75129cf94a634d70dfa8bf3949c940ae0709f184dc6e0ad558ef807",
+      "bytes": 106920,
+      "width": 780,
+      "height": 975,
+      "upscaled": false,
+      "source": "exec-027a0432-b423-4608-b19f-4391cae38434.png",
+      "sourceSHA256": "568dc98ec1c6bce32c165f95b3da3f8a6d7007b352286543011281d0dc4069e9",
+      "crop": [
+        6,
+        8,
+        780,
+        975
+      ],
+      "review": "Implementer visual acceptance; independent art review pending"
+    },
+    {
+      "file": "assets/portraits/studio2041d.webp",
+      "identity": "studio2041",
+      "targetAge": 50,
+      "sha256": "97500442b12fd70428d8f0446dbc6782f1b60aaf14158c56c1f0431b38d93664",
+      "bytes": 113674,
+      "width": 780,
+      "height": 975,
+      "upscaled": false,
+      "source": "exec-027a0432-b423-4608-b19f-4391cae38434.png",
+      "sourceSHA256": "568dc98ec1c6bce32c165f95b3da3f8a6d7007b352286543011281d0dc4069e9",
+      "crop": [
+        799,
+        8,
+        780,
+        975
+      ],
+      "review": "Implementer visual acceptance; independent art review pending"
+    },
+    {
+      "file": "assets/portraits/studio2041e.webp",
+      "identity": "studio2041",
+      "targetAge": 60,
+      "sha256": "bd8ee3d4f42b21e95b26cab2dce11a6654f21a38d311121d6d7247558a33aac6",
+      "bytes": 116566,
+      "width": 780,
+      "height": 975,
+      "upscaled": false,
+      "source": "exec-ac2a0e53-9a4a-4f10-ad61-784a960c07c1.png",
+      "sourceSHA256": "2579ec4b96c6fe17a1b8bf8ecc7088e4d3ed0a1ee15331ce249ced88061aa5ba",
+      "crop": [
+        6,
+        8,
+        780,
+        975
+      ],
+      "review": "Implementer visual acceptance; independent art review pending"
+    },
+    {
+      "file": "assets/portraits/studio2041f.webp",
+      "identity": "studio2041",
+      "targetAge": 70,
+      "sha256": "09409ac4918044fe9472735e048a2ad8ae99b655062974a7e41227c6b4490849",
+      "bytes": 117728,
+      "width": 780,
+      "height": 975,
+      "upscaled": false,
+      "source": "exec-ac2a0e53-9a4a-4f10-ad61-784a960c07c1.png",
+      "sourceSHA256": "2579ec4b96c6fe17a1b8bf8ecc7088e4d3ed0a1ee15331ce249ced88061aa5ba",
+      "crop": [
+        799,
+        8,
+        780,
+        975
+      ],
+      "review": "Implementer visual acceptance; independent art review pending"
+    },
+    {
+      "file": "assets/portraits/studio2041g.webp",
+      "identity": "studio2041",
+      "targetAge": 83,
+      "sha256": "98f3257c6df9982fa21cc488a6c95bb8d938bbd37d337ae9b3fe266e76361c0e",
+      "bytes": 203010,
+      "width": 1120,
+      "height": 1400,
+      "upscaled": false,
+      "source": "exec-3372b74f-85da-4439-b121-731bc9d914cf.png",
+      "sourceSHA256": "3f536b6ea2c6044cded7fcadc3e534564755d8563f4a4b5d21d9b558037cbbd6",
+      "crop": [
+        1,
+        1,
+        1120,
+        1400
+      ],
+      "review": "Implementer visual acceptance; independent art review pending"
+    }
+  ]
+}
