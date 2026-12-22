@@ -1,0 +1,1898 @@
+{
+  "task": "CH131",
+  "rows": [
+    {
+      "screen": "Office",
+      "width": 1280,
+      "height": 800,
+      "scale": 100,
+      "text": 100,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "face": {
+          "t": 108,
+          "l": 239,
+          "w": 92,
+          "h": 116,
+          "b": 224
+        },
+        "faceImg": {
+          "t": 108,
+          "l": 239,
+          "w": 92,
+          "h": 116,
+          "b": 224
+        },
+        "fit": "cover"
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "face": {
+          "t": 106,
+          "l": 239,
+          "w": 104,
+          "h": 130,
+          "b": 236
+        },
+        "faceImg": {
+          "t": 106,
+          "l": 239,
+          "w": 104,
+          "h": 130,
+          "b": 236
+        },
+        "fit": "cover"
+      }
+    },
+    {
+      "screen": "Stories",
+      "width": 1280,
+      "height": 800,
+      "scale": 100,
+      "text": 100,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "stories": {
+          "titleFs": 24,
+          "titleWeight": "700",
+          "titleDisplay": "none",
+          "titleHeight": 0,
+          "kickerFs": 12,
+          "kickerDisplay": "none",
+          "headerOverlap": -141,
+          "feedFill": 0.34,
+          "feedDisplay": "block",
+          "feedMinH": "auto",
+          "maxScroll": 768,
+          "feedState": {
+            "topAfterScroll": 8,
+            "pos": "sticky"
+          }
+        }
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "stories": {
+          "titleFs": 30,
+          "titleWeight": "700",
+          "titleDisplay": "block",
+          "titleHeight": 35,
+          "kickerFs": 12,
+          "kickerDisplay": "block",
+          "headerOverlap": -19,
+          "feedFill": 0.37,
+          "feedDisplay": "flex",
+          "feedMinH": "440px",
+          "maxScroll": 784,
+          "feedState": {
+            "topAfterScroll": 8,
+            "pos": "sticky"
+          }
+        }
+      }
+    },
+    {
+      "screen": "People",
+      "width": 1280,
+      "height": 800,
+      "scale": 100,
+      "text": 100,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "people": {
+          "headPos": "sticky",
+          "nodFs": 14,
+          "quickMin": 34,
+          "scrollTop": 640,
+          "headTopAfterScroll": 0
+        }
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "people": {
+          "headPos": "sticky",
+          "nodFs": 21,
+          "quickMin": 37,
+          "scrollTop": 640,
+          "headTopAfterScroll": 0
+        }
+      }
+    },
+    {
+      "screen": "Elections",
+      "width": 1280,
+      "height": 800,
+      "scale": 100,
+      "text": 100,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "elections": {
+          "rows": 3,
+          "titleFs": 27,
+          "titleLineH": 31.05,
+          "titleH": 31.046875,
+          "overlaps": 0,
+          "heroH": 83,
+          "bannerH": 152,
+          "bannerDisplay": "block",
+          "switchW": 448,
+          "viewW": 1096,
+          "boardAreas": "none",
+          "panes": [
+            {
+              "cls": "rk-stand",
+              "h": 589,
+              "gap": 26
+            },
+            {
+              "cls": "rk-fieldp",
+              "h": 589,
+              "gap": 331
+            },
+            {
+              "cls": "rk-moves",
+              "h": 760,
+              "gap": 26
+            }
+          ],
+          "plotFs": 11
+        }
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "elections": {
+          "rows": 3,
+          "titleFs": 26.88,
+          "titleLineH": 30.1056,
+          "titleH": 30.09375,
+          "overlaps": 0,
+          "heroH": 74,
+          "bannerH": 124,
+          "bannerDisplay": "grid",
+          "switchW": 1048,
+          "viewW": 1096,
+          "boardAreas": "\"stand moves\" \"field moves\"",
+          "panes": [
+            {
+              "cls": "rk-stand",
+              "h": 603,
+              "gap": 26
+            },
+            {
+              "cls": "rk-fieldp",
+              "h": 279,
+              "gap": 20
+            },
+            {
+              "cls": "rk-moves",
+              "h": 938,
+              "gap": 26
+            }
+          ],
+          "plotFs": 12
+        }
+      }
+    },
+    {
+      "screen": "Executive",
+      "width": 1280,
+      "height": 800,
+      "scale": 100,
+      "text": 100,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "executive": {
+          "sidePos": "static",
+          "sideTop": "110px",
+          "sideHeadings": [
+            {
+              "txt": "Your role",
+              "lines": 1
+            },
+            {
+              "txt": "Orders and inquiries",
+              "lines": 1
+            }
+          ],
+          "sideWrapped": 0,
+          "pf": {
+            "t": 456,
+            "l": 481,
+            "w": 54,
+            "h": 68,
+            "b": 524
+          },
+          "pfFit": "cover"
+        }
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "executive": {
+          "sidePos": "static",
+          "sideTop": "110px",
+          "sideHeadings": [
+            {
+              "txt": "Your role",
+              "lines": 1
+            },
+            {
+              "txt": "Orders and inquiries",
+              "lines": 1
+            }
+          ],
+          "sideWrapped": 0,
+          "pf": {
+            "t": 461,
+            "l": 481,
+            "w": 54,
+            "h": 68,
+            "b": 529
+          },
+          "pfFit": "cover"
+        }
+      }
+    },
+    {
+      "screen": "Economy",
+      "width": 1280,
+      "height": 800,
+      "scale": 100,
+      "text": 100,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "economy": {
+          "primaryFs": 25,
+          "peerSpread": 0.2,
+          "headingSpread": 6,
+          "count": 7
+        }
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "economy": {
+          "primaryFs": 25,
+          "peerSpread": 0,
+          "headingSpread": 4,
+          "count": 7
+        }
+      }
+    },
+    {
+      "screen": "Office",
+      "width": 1440,
+      "height": 900,
+      "scale": 100,
+      "text": 100,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "face": {
+          "t": 110,
+          "l": 255,
+          "w": 92,
+          "h": 116,
+          "b": 226
+        },
+        "faceImg": {
+          "t": 110,
+          "l": 255,
+          "w": 92,
+          "h": 116,
+          "b": 226
+        },
+        "fit": "cover"
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "face": {
+          "t": 106,
+          "l": 255,
+          "w": 104,
+          "h": 130,
+          "b": 236
+        },
+        "faceImg": {
+          "t": 106,
+          "l": 255,
+          "w": 104,
+          "h": 130,
+          "b": 236
+        },
+        "fit": "cover"
+      }
+    },
+    {
+      "screen": "Stories",
+      "width": 1440,
+      "height": 900,
+      "scale": 100,
+      "text": 100,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "stories": {
+          "titleFs": 24,
+          "titleWeight": "700",
+          "titleDisplay": "block",
+          "titleHeight": 29,
+          "kickerFs": 12,
+          "kickerDisplay": "none",
+          "headerOverlap": -25,
+          "feedFill": 0.34,
+          "feedDisplay": "block",
+          "feedMinH": "auto",
+          "maxScroll": 678,
+          "feedState": {
+            "topAfterScroll": 8,
+            "pos": "sticky"
+          }
+        }
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "stories": {
+          "titleFs": 30,
+          "titleWeight": "700",
+          "titleDisplay": "block",
+          "titleHeight": 35,
+          "kickerFs": 12,
+          "kickerDisplay": "block",
+          "headerOverlap": -19,
+          "feedFill": 0.45,
+          "feedDisplay": "flex",
+          "feedMinH": "540px",
+          "maxScroll": 694,
+          "feedState": {
+            "topAfterScroll": 8,
+            "pos": "sticky"
+          }
+        }
+      }
+    },
+    {
+      "screen": "People",
+      "width": 1440,
+      "height": 900,
+      "scale": 100,
+      "text": 100,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "people": {
+          "headPos": "sticky",
+          "nodFs": 14,
+          "quickMin": 34,
+          "scrollTop": 640,
+          "headTopAfterScroll": 0
+        }
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "people": {
+          "headPos": "sticky",
+          "nodFs": 21,
+          "quickMin": 37,
+          "scrollTop": 640,
+          "headTopAfterScroll": 0
+        }
+      }
+    },
+    {
+      "screen": "Elections",
+      "width": 1440,
+      "height": 900,
+      "scale": 100,
+      "text": 100,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "elections": {
+          "rows": 3,
+          "titleFs": 27,
+          "titleLineH": 31.05,
+          "titleH": 31.046875,
+          "overlaps": 0,
+          "heroH": 83,
+          "bannerH": 152,
+          "bannerDisplay": "block",
+          "switchW": 448,
+          "viewW": 1240,
+          "boardAreas": "none",
+          "panes": [
+            {
+              "cls": "rk-stand",
+              "h": 939,
+              "gap": 318
+            },
+            {
+              "cls": "rk-fieldp",
+              "h": 939,
+              "gap": 681
+            },
+            {
+              "cls": "rk-moves",
+              "h": 939,
+              "gap": 26
+            }
+          ],
+          "plotFs": 11
+        }
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "elections": {
+          "rows": 3,
+          "titleFs": 30.24,
+          "titleLineH": 33.8688,
+          "titleH": 33.859375,
+          "overlaps": 0,
+          "heroH": 78,
+          "bannerH": 124,
+          "bannerDisplay": "grid",
+          "switchW": 1192,
+          "viewW": 1240,
+          "boardAreas": "\"stand moves\" \"field moves\"",
+          "panes": [
+            {
+              "cls": "rk-stand",
+              "h": 598,
+              "gap": 26
+            },
+            {
+              "cls": "rk-fieldp",
+              "h": 279,
+              "gap": 20
+            },
+            {
+              "cls": "rk-moves",
+              "h": 795,
+              "gap": 26
+            }
+          ],
+          "plotFs": 12
+        }
+      }
+    },
+    {
+      "screen": "Executive",
+      "width": 1440,
+      "height": 900,
+      "scale": 100,
+      "text": 100,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "executive": {
+          "sidePos": "static",
+          "sideTop": "110px",
+          "sideHeadings": [
+            {
+              "txt": "Your role",
+              "lines": 1
+            },
+            {
+              "txt": "Orders and inquiries",
+              "lines": 1
+            }
+          ],
+          "sideWrapped": 0,
+          "pf": {
+            "t": 456,
+            "l": 456,
+            "w": 62,
+            "h": 78,
+            "b": 534
+          },
+          "pfFit": "cover"
+        }
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "executive": {
+          "sidePos": "sticky",
+          "sideTop": "12px",
+          "sideHeadings": [
+            {
+              "txt": "Your role",
+              "lines": 1
+            },
+            {
+              "txt": "Orders and inquiries",
+              "lines": 1
+            }
+          ],
+          "sideWrapped": 0,
+          "pf": {
+            "t": 461,
+            "l": 456,
+            "w": 70,
+            "h": 88,
+            "b": 549
+          },
+          "pfFit": "cover"
+        }
+      }
+    },
+    {
+      "screen": "Economy",
+      "width": 1440,
+      "height": 900,
+      "scale": 100,
+      "text": 100,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "economy": {
+          "primaryFs": 25,
+          "peerSpread": 2.6,
+          "headingSpread": 6,
+          "count": 7
+        }
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "economy": {
+          "primaryFs": 27,
+          "peerSpread": 0,
+          "headingSpread": 5.4,
+          "count": 7
+        }
+      }
+    },
+    {
+      "screen": "Office",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "text": 100,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "face": {
+          "t": 114,
+          "l": 275,
+          "w": 92,
+          "h": 116,
+          "b": 230
+        },
+        "faceImg": {
+          "t": 114,
+          "l": 275,
+          "w": 92,
+          "h": 116,
+          "b": 230
+        },
+        "fit": "cover"
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "face": {
+          "t": 110,
+          "l": 275,
+          "w": 104,
+          "h": 130,
+          "b": 240
+        },
+        "faceImg": {
+          "t": 110,
+          "l": 275,
+          "w": 104,
+          "h": 130,
+          "b": 240
+        },
+        "fit": "cover"
+      }
+    },
+    {
+      "screen": "Stories",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "text": 100,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "stories": {
+          "titleFs": 24,
+          "titleWeight": "700",
+          "titleDisplay": "block",
+          "titleHeight": 29,
+          "kickerFs": 12,
+          "kickerDisplay": "none",
+          "headerOverlap": -25,
+          "feedFill": 0.4,
+          "feedDisplay": "block",
+          "feedMinH": "auto",
+          "maxScroll": 315,
+          "feedState": {
+            "topAfterScroll": 8,
+            "pos": "sticky"
+          }
+        }
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "stories": {
+          "titleFs": 30,
+          "titleWeight": "700",
+          "titleDisplay": "block",
+          "titleHeight": 35,
+          "kickerFs": 12,
+          "kickerDisplay": "block",
+          "headerOverlap": -19,
+          "feedFill": 0.72,
+          "feedDisplay": "flex",
+          "feedMinH": "720px",
+          "maxScroll": 331,
+          "feedState": {
+            "topAfterScroll": 8,
+            "pos": "sticky"
+          }
+        }
+      }
+    },
+    {
+      "screen": "People",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "text": 100,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "people": {
+          "headPos": "sticky",
+          "nodFs": 14,
+          "quickMin": 34,
+          "scrollTop": 640,
+          "headTopAfterScroll": 0
+        }
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "people": {
+          "headPos": "sticky",
+          "nodFs": 21,
+          "quickMin": 37,
+          "scrollTop": 640,
+          "headTopAfterScroll": 0
+        }
+      }
+    },
+    {
+      "screen": "Elections",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "text": 100,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "elections": {
+          "rows": 3,
+          "titleFs": 27,
+          "titleLineH": 31.05,
+          "titleH": 31.046875,
+          "overlaps": 0,
+          "heroH": 83,
+          "bannerH": 152,
+          "bannerDisplay": "block",
+          "switchW": 448,
+          "viewW": 1700,
+          "boardAreas": "none",
+          "panes": [
+            {
+              "cls": "rk-stand",
+              "h": 795,
+              "gap": 226
+            },
+            {
+              "cls": "rk-fieldp",
+              "h": 795,
+              "gap": 537
+            },
+            {
+              "cls": "rk-moves",
+              "h": 795,
+              "gap": 26
+            }
+          ],
+          "plotFs": 11
+        }
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "elections": {
+          "rows": 3,
+          "titleFs": 31,
+          "titleLineH": 34.72,
+          "titleH": 34.71875,
+          "overlaps": 0,
+          "heroH": 79,
+          "bannerH": 124,
+          "bannerDisplay": "grid",
+          "switchW": 1632,
+          "viewW": 1700,
+          "boardAreas": "\"stand moves\" \"field moves\"",
+          "panes": [
+            {
+              "cls": "rk-stand",
+              "h": 618,
+              "gap": 26
+            },
+            {
+              "cls": "rk-fieldp",
+              "h": 279,
+              "gap": 20
+            },
+            {
+              "cls": "rk-moves",
+              "h": 759,
+              "gap": 26
+            }
+          ],
+          "plotFs": 12
+        }
+      }
+    },
+    {
+      "screen": "Executive",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "text": 100,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "executive": {
+          "sidePos": "static",
+          "sideTop": "110px",
+          "sideHeadings": [
+            {
+              "txt": "Your role",
+              "lines": 1
+            },
+            {
+              "txt": "Orders and inquiries",
+              "lines": 1
+            }
+          ],
+          "sideWrapped": 0,
+          "pf": {
+            "t": 460,
+            "l": 590,
+            "w": 62,
+            "h": 78,
+            "b": 538
+          },
+          "pfFit": "cover"
+        }
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "executive": {
+          "sidePos": "sticky",
+          "sideTop": "12px",
+          "sideHeadings": [
+            {
+              "txt": "Your role",
+              "lines": 1
+            },
+            {
+              "txt": "Orders and inquiries",
+              "lines": 1
+            }
+          ],
+          "sideWrapped": 0,
+          "pf": {
+            "t": 465,
+            "l": 590,
+            "w": 70,
+            "h": 88,
+            "b": 553
+          },
+          "pfFit": "cover"
+        }
+      }
+    },
+    {
+      "screen": "Economy",
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "text": 100,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "economy": {
+          "primaryFs": 25,
+          "peerSpread": 4,
+          "headingSpread": 6,
+          "count": 7
+        }
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "economy": {
+          "primaryFs": 27,
+          "peerSpread": 0,
+          "headingSpread": 4,
+          "count": 7
+        }
+      }
+    },
+    {
+      "screen": "Office",
+      "width": 1280,
+      "height": 800,
+      "scale": 125,
+      "text": 120,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "face": {
+          "t": 173,
+          "l": 286,
+          "w": 115,
+          "h": 145,
+          "b": 318
+        },
+        "faceImg": {
+          "t": 173,
+          "l": 286,
+          "w": 115,
+          "h": 145,
+          "b": 318
+        },
+        "fit": "cover"
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "face": {
+          "t": 173,
+          "l": 286,
+          "w": 115,
+          "h": 145,
+          "b": 318
+        },
+        "faceImg": {
+          "t": 173,
+          "l": 286,
+          "w": 115,
+          "h": 145,
+          "b": 318
+        },
+        "fit": "cover"
+      }
+    },
+    {
+      "screen": "Stories",
+      "width": 1280,
+      "height": 800,
+      "scale": 125,
+      "text": 120,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "stories": {
+          "titleFs": 24,
+          "titleWeight": "700",
+          "titleDisplay": "none",
+          "titleHeight": 0,
+          "kickerFs": 14.4,
+          "kickerDisplay": "none",
+          "headerOverlap": -187,
+          "feedFill": 0.26,
+          "feedDisplay": "block",
+          "feedMinH": "auto",
+          "maxScroll": 1480,
+          "feedState": {
+            "topAfterScroll": 10,
+            "pos": "sticky"
+          }
+        }
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "stories": {
+          "titleFs": 36,
+          "titleWeight": "700",
+          "titleDisplay": "block",
+          "titleHeight": 52,
+          "kickerFs": 14.4,
+          "kickerDisplay": "block",
+          "headerOverlap": -23,
+          "feedFill": 0.26,
+          "feedDisplay": "flex",
+          "feedMinH": "440px",
+          "maxScroll": 1505,
+          "feedState": {
+            "topAfterScroll": 10,
+            "pos": "sticky"
+          }
+        }
+      }
+    },
+    {
+      "screen": "People",
+      "width": 1280,
+      "height": 800,
+      "scale": 125,
+      "text": 120,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "people": {
+          "headPos": "sticky",
+          "nodFs": 16.8,
+          "quickMin": 43,
+          "scrollTop": 640,
+          "headTopAfterScroll": 0
+        }
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "people": {
+          "headPos": "sticky",
+          "nodFs": 25.2,
+          "quickMin": 50,
+          "scrollTop": 640,
+          "headTopAfterScroll": 0
+        }
+      }
+    },
+    {
+      "screen": "Elections",
+      "width": 1280,
+      "height": 800,
+      "scale": 125,
+      "text": 120,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "elections": {
+          "rows": 3,
+          "titleFs": 27,
+          "titleLineH": 31.05,
+          "titleH": 38.8125,
+          "overlaps": 0,
+          "heroH": 180,
+          "bannerH": 205,
+          "bannerDisplay": "block",
+          "switchW": 558,
+          "viewW": 1050,
+          "boardAreas": "none",
+          "panes": [
+            {
+              "cls": "rk-stand",
+              "h": 797,
+              "gap": 33
+            },
+            {
+              "cls": "rk-fieldp",
+              "h": 347,
+              "gap": 25
+            },
+            {
+              "cls": "rk-moves",
+              "h": 1047,
+              "gap": 33
+            }
+          ],
+          "plotFs": 11
+        }
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "elections": {
+          "rows": 4,
+          "titleFs": 27.6,
+          "titleLineH": 30.912,
+          "titleH": 38.625,
+          "overlaps": 0,
+          "heroH": 123,
+          "bannerH": 194,
+          "bannerDisplay": "grid",
+          "switchW": 990,
+          "viewW": 1050,
+          "boardAreas": "\"stand moves\" \"field moves\"",
+          "panes": [
+            {
+              "cls": "rk-stand",
+              "h": 862,
+              "gap": 33
+            },
+            {
+              "cls": "rk-fieldp",
+              "h": 347,
+              "gap": 25
+            },
+            {
+              "cls": "rk-moves",
+              "h": 1339,
+              "gap": 33
+            }
+          ],
+          "plotFs": 12
+        }
+      }
+    },
+    {
+      "screen": "Executive",
+      "width": 1280,
+      "height": 800,
+      "scale": 125,
+      "text": 120,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "executive": {
+          "sidePos": "static",
+          "sideTop": "110px",
+          "sideHeadings": [
+            {
+              "txt": "Your role",
+              "lines": 1
+            },
+            {
+              "txt": "Orders and inquiries",
+              "lines": 1
+            }
+          ],
+          "sideWrapped": 0,
+          "pf": {
+            "t": 610,
+            "l": 518,
+            "w": 68,
+            "h": 86,
+            "b": 695
+          },
+          "pfFit": "cover"
+        }
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "executive": {
+          "sidePos": "static",
+          "sideTop": "110px",
+          "sideHeadings": [
+            {
+              "txt": "Your role",
+              "lines": 1
+            },
+            {
+              "txt": "Orders and inquiries",
+              "lines": 1
+            }
+          ],
+          "sideWrapped": 0,
+          "pf": {
+            "t": 657,
+            "l": 518,
+            "w": 68,
+            "h": 86,
+            "b": 743
+          },
+          "pfFit": "cover"
+        }
+      }
+    },
+    {
+      "screen": "Economy",
+      "width": 1280,
+      "height": 800,
+      "scale": 125,
+      "text": 120,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "economy": {
+          "primaryFs": 30,
+          "peerSpread": 0.2,
+          "headingSpread": 7.2,
+          "count": 7
+        }
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "economy": {
+          "primaryFs": 30,
+          "peerSpread": 0,
+          "headingSpread": 4.8,
+          "count": 7
+        }
+      }
+    },
+    {
+      "screen": "Office",
+      "width": 1440,
+      "height": 900,
+      "scale": 125,
+      "text": 120,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "face": {
+          "t": 161,
+          "l": 319,
+          "w": 115,
+          "h": 145,
+          "b": 306
+        },
+        "faceImg": {
+          "t": 161,
+          "l": 319,
+          "w": 115,
+          "h": 145,
+          "b": 306
+        },
+        "fit": "cover"
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "face": {
+          "t": 161,
+          "l": 319,
+          "w": 115,
+          "h": 145,
+          "b": 306
+        },
+        "faceImg": {
+          "t": 161,
+          "l": 319,
+          "w": 115,
+          "h": 145,
+          "b": 306
+        },
+        "fit": "cover"
+      }
+    },
+    {
+      "screen": "Stories",
+      "width": 1440,
+      "height": 900,
+      "scale": 125,
+      "text": 120,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "stories": {
+          "titleFs": 24,
+          "titleWeight": "700",
+          "titleDisplay": "block",
+          "titleHeight": 36,
+          "kickerFs": 14.4,
+          "kickerDisplay": "none",
+          "headerOverlap": -31,
+          "feedFill": 0.3,
+          "feedDisplay": "block",
+          "feedMinH": "auto",
+          "maxScroll": 1140,
+          "feedState": {
+            "topAfterScroll": 10,
+            "pos": "sticky"
+          }
+        }
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "stories": {
+          "titleFs": 36,
+          "titleWeight": "700",
+          "titleDisplay": "block",
+          "titleHeight": 52,
+          "kickerFs": 14.4,
+          "kickerDisplay": "block",
+          "headerOverlap": -23,
+          "feedFill": 0.37,
+          "feedDisplay": "flex",
+          "feedMinH": "540px",
+          "maxScroll": 1166,
+          "feedState": {
+            "topAfterScroll": 10,
+            "pos": "sticky"
+          }
+        }
+      }
+    },
+    {
+      "screen": "People",
+      "width": 1440,
+      "height": 900,
+      "scale": 125,
+      "text": 120,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "people": {
+          "headPos": "sticky",
+          "nodFs": 16.8,
+          "quickMin": 43,
+          "scrollTop": 640,
+          "headTopAfterScroll": 0
+        }
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "people": {
+          "headPos": "sticky",
+          "nodFs": 25.2,
+          "quickMin": 50,
+          "scrollTop": 640,
+          "headTopAfterScroll": 0
+        }
+      }
+    },
+    {
+      "screen": "Elections",
+      "width": 1440,
+      "height": 900,
+      "scale": 125,
+      "text": 120,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "elections": {
+          "rows": 3,
+          "titleFs": 27,
+          "titleLineH": 31.05,
+          "titleH": 38.8125,
+          "overlaps": 0,
+          "heroH": 140,
+          "bannerH": 205,
+          "bannerDisplay": "block",
+          "switchW": 558,
+          "viewW": 1190,
+          "boardAreas": "none",
+          "panes": [
+            {
+              "cls": "rk-stand",
+              "h": 824,
+              "gap": 33
+            },
+            {
+              "cls": "rk-fieldp",
+              "h": 347,
+              "gap": 25
+            },
+            {
+              "cls": "rk-moves",
+              "h": 994,
+              "gap": 33
+            }
+          ],
+          "plotFs": 11
+        }
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "elections": {
+          "rows": 4,
+          "titleFs": 31.2,
+          "titleLineH": 34.944,
+          "titleH": 43.671875,
+          "overlaps": 0,
+          "heroH": 128,
+          "bannerH": 194,
+          "bannerDisplay": "grid",
+          "switchW": 1130,
+          "viewW": 1190,
+          "boardAreas": "\"stand moves\" \"field moves\"",
+          "panes": [
+            {
+              "cls": "rk-stand",
+              "h": 797,
+              "gap": 33
+            },
+            {
+              "cls": "rk-fieldp",
+              "h": 347,
+              "gap": 25
+            },
+            {
+              "cls": "rk-moves",
+              "h": 1242,
+              "gap": 33
+            }
+          ],
+          "plotFs": 12
+        }
+      }
+    },
+    {
+      "screen": "Executive",
+      "width": 1440,
+      "height": 900,
+      "scale": 125,
+      "text": 120,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "executive": {
+          "sidePos": "static",
+          "sideTop": "110px",
+          "sideHeadings": [
+            {
+              "txt": "Your role",
+              "lines": 1
+            },
+            {
+              "txt": "Orders and inquiries",
+              "lines": 1
+            }
+          ],
+          "sideWrapped": 0,
+          "pf": {
+            "t": 610,
+            "l": 575,
+            "w": 68,
+            "h": 86,
+            "b": 695
+          },
+          "pfFit": "cover"
+        }
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "executive": {
+          "sidePos": "static",
+          "sideTop": "110px",
+          "sideHeadings": [
+            {
+              "txt": "Your role",
+              "lines": 1
+            },
+            {
+              "txt": "Orders and inquiries",
+              "lines": 1
+            }
+          ],
+          "sideWrapped": 0,
+          "pf": {
+            "t": 617,
+            "l": 575,
+            "w": 68,
+            "h": 86,
+            "b": 702
+          },
+          "pfFit": "cover"
+        }
+      }
+    },
+    {
+      "screen": "Economy",
+      "width": 1440,
+      "height": 900,
+      "scale": 125,
+      "text": 120,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "economy": {
+          "primaryFs": 30,
+          "peerSpread": 3.1,
+          "headingSpread": 7.2,
+          "count": 7
+        }
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "economy": {
+          "primaryFs": 32.4,
+          "peerSpread": 0,
+          "headingSpread": 6.5,
+          "count": 7
+        }
+      }
+    },
+    {
+      "screen": "Office",
+      "width": 1920,
+      "height": 1080,
+      "scale": 125,
+      "text": 120,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "face": {
+          "t": 155,
+          "l": 331,
+          "w": 115,
+          "h": 145,
+          "b": 300
+        },
+        "faceImg": {
+          "t": 155,
+          "l": 331,
+          "w": 115,
+          "h": 145,
+          "b": 300
+        },
+        "fit": "cover"
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "face": {
+          "t": 146,
+          "l": 331,
+          "w": 130,
+          "h": 163,
+          "b": 309
+        },
+        "faceImg": {
+          "t": 146,
+          "l": 331,
+          "w": 130,
+          "h": 163,
+          "b": 309
+        },
+        "fit": "cover"
+      }
+    },
+    {
+      "screen": "Stories",
+      "width": 1920,
+      "height": 1080,
+      "scale": 125,
+      "text": 120,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "stories": {
+          "titleFs": 24,
+          "titleWeight": "700",
+          "titleDisplay": "block",
+          "titleHeight": 36,
+          "kickerFs": 14.4,
+          "kickerDisplay": "none",
+          "headerOverlap": -31,
+          "feedFill": 0.35,
+          "feedDisplay": "block",
+          "feedMinH": "auto",
+          "maxScroll": 790,
+          "feedState": {
+            "topAfterScroll": 10,
+            "pos": "sticky"
+          }
+        }
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "stories": {
+          "titleFs": 36,
+          "titleWeight": "700",
+          "titleDisplay": "block",
+          "titleHeight": 52,
+          "kickerFs": 14.4,
+          "kickerDisplay": "block",
+          "headerOverlap": -23,
+          "feedFill": 0.57,
+          "feedDisplay": "flex",
+          "feedMinH": "720px",
+          "maxScroll": 815,
+          "feedState": {
+            "topAfterScroll": 10,
+            "pos": "sticky"
+          }
+        }
+      }
+    },
+    {
+      "screen": "People",
+      "width": 1920,
+      "height": 1080,
+      "scale": 125,
+      "text": 120,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "people": {
+          "headPos": "sticky",
+          "nodFs": 16.8,
+          "quickMin": 43,
+          "scrollTop": 640,
+          "headTopAfterScroll": 0
+        }
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "people": {
+          "headPos": "sticky",
+          "nodFs": 25.2,
+          "quickMin": 50,
+          "scrollTop": 640,
+          "headTopAfterScroll": 0
+        }
+      }
+    },
+    {
+      "screen": "Elections",
+      "width": 1920,
+      "height": 1080,
+      "scale": 125,
+      "text": 120,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "elections": {
+          "rows": 3,
+          "titleFs": 27,
+          "titleLineH": 31.05,
+          "titleH": 38.8125,
+          "overlaps": 0,
+          "heroH": 108,
+          "bannerH": 205,
+          "bannerDisplay": "block",
+          "switchW": 558,
+          "viewW": 1670,
+          "boardAreas": "none",
+          "panes": [
+            {
+              "cls": "rk-stand",
+              "h": 1272,
+              "gap": 448
+            },
+            {
+              "cls": "rk-fieldp",
+              "h": 1272,
+              "gap": 951
+            },
+            {
+              "cls": "rk-moves",
+              "h": 1272,
+              "gap": 33
+            }
+          ],
+          "plotFs": 11
+        }
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "elections": {
+          "rows": 3,
+          "titleFs": 37.2,
+          "titleLineH": 41.664,
+          "titleH": 52.078125,
+          "overlaps": 0,
+          "heroH": 110,
+          "bannerH": 168,
+          "bannerDisplay": "grid",
+          "switchW": 1585,
+          "viewW": 1670,
+          "boardAreas": "\"stand moves\" \"field moves\"",
+          "panes": [
+            {
+              "cls": "rk-stand",
+              "h": 784,
+              "gap": 33
+            },
+            {
+              "cls": "rk-fieldp",
+              "h": 347,
+              "gap": 25
+            },
+            {
+              "cls": "rk-moves",
+              "h": 1038,
+              "gap": 33
+            }
+          ],
+          "plotFs": 12
+        }
+      }
+    },
+    {
+      "screen": "Executive",
+      "width": 1920,
+      "height": 1080,
+      "scale": 125,
+      "text": 120,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "executive": {
+          "sidePos": "static",
+          "sideTop": "110px",
+          "sideHeadings": [
+            {
+              "txt": "Your role",
+              "lines": 1
+            },
+            {
+              "txt": "Orders and inquiries",
+              "lines": 2
+            }
+          ],
+          "sideWrapped": 1,
+          "pf": {
+            "t": 604,
+            "l": 607,
+            "w": 78,
+            "h": 98,
+            "b": 702
+          },
+          "pfFit": "cover"
+        }
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "executive": {
+          "sidePos": "sticky",
+          "sideTop": "12px",
+          "sideHeadings": [
+            {
+              "txt": "Your role",
+              "lines": 1
+            },
+            {
+              "txt": "Orders and inquiries",
+              "lines": 1
+            }
+          ],
+          "sideWrapped": 0,
+          "pf": {
+            "t": 611,
+            "l": 607,
+            "w": 88,
+            "h": 111,
+            "b": 721
+          },
+          "pfFit": "cover"
+        }
+      }
+    },
+    {
+      "screen": "Economy",
+      "width": 1920,
+      "height": 1080,
+      "scale": 125,
+      "text": 120,
+      "before": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "economy": {
+          "primaryFs": 30,
+          "peerSpread": 4.8,
+          "headingSpread": 7.2,
+          "count": 7
+        }
+      },
+      "after": {
+        "rootOverflow": 0,
+        "viewOverflow": 0,
+        "economy": {
+          "primaryFs": 32.4,
+          "peerSpread": 0,
+          "headingSpread": 4.8,
+          "count": 7
+        }
+      }
+    }
+  ],
+  "mastheads": [
+    {
+      "width": 1280,
+      "scale": 100,
+      "text": 100,
+      "titles": {
+        "Stories": {
+          "fs": 30,
+          "fw": "700"
+        },
+        "Laws": {
+          "fs": 30,
+          "fw": "700"
+        },
+        "Draft": {
+          "fs": 30,
+          "fw": "700"
+        },
+        "People": {
+          "fs": 30,
+          "fw": "700"
+        },
+        "Executive": {
+          "fs": 30,
+          "fw": "700"
+        }
+      }
+    },
+    {
+      "width": 1440,
+      "scale": 100,
+      "text": 100,
+      "titles": {
+        "Stories": {
+          "fs": 30,
+          "fw": "700"
+        },
+        "Laws": {
+          "fs": 30,
+          "fw": "700"
+        },
+        "Draft": {
+          "fs": 30,
+          "fw": "700"
+        },
+        "People": {
+          "fs": 30,
+          "fw": "700"
+        },
+        "Executive": {
+          "fs": 30,
+          "fw": "700"
+        }
+      }
+    },
+    {
+      "width": 1920,
+      "scale": 100,
+      "text": 100,
+      "titles": {
+        "Stories": {
+          "fs": 30,
+          "fw": "700"
+        },
+        "Laws": {
+          "fs": 30,
+          "fw": "700"
+        },
+        "Draft": {
+          "fs": 30,
+          "fw": "700"
+        },
+        "People": {
+          "fs": 30,
+          "fw": "700"
+        },
+        "Executive": {
+          "fs": 30,
+          "fw": "700"
+        }
+      }
+    },
+    {
+      "width": 1280,
+      "scale": 125,
+      "text": 120,
+      "titles": {
+        "Stories": {
+          "fs": 36,
+          "fw": "700"
+        },
+        "Laws": {
+          "fs": 36,
+          "fw": "700"
+        },
+        "Draft": {
+          "fs": 36,
+          "fw": "700"
+        },
+        "People": {
+          "fs": 36,
+          "fw": "700"
+        },
+        "Executive": {
+          "fs": 36,
+          "fw": "700"
+        }
+      }
+    },
+    {
+      "width": 1440,
+      "scale": 125,
+      "text": 120,
+      "titles": {
+        "Stories": {
+          "fs": 36,
+          "fw": "700"
+        },
+        "Laws": {
+          "fs": 36,
+          "fw": "700"
+        },
+        "Draft": {
+          "fs": 36,
+          "fw": "700"
+        },
+        "People": {
+          "fs": 36,
+          "fw": "700"
+        },
+        "Executive": {
+          "fs": 36,
+          "fw": "700"
+        }
+      }
+    },
+    {
+      "width": 1920,
+      "scale": 125,
+      "text": 120,
+      "titles": {
+        "Stories": {
+          "fs": 36,
+          "fw": "700"
+        },
+        "Laws": {
+          "fs": 36,
+          "fw": "700"
+        },
+        "Draft": {
+          "fs": 36,
+          "fw": "700"
+        },
+        "People": {
+          "fs": 36,
+          "fw": "700"
+        },
+        "Executive": {
+          "fs": 36,
+          "fw": "700"
+        }
+      }
+    }
+  ],
+  "errors": []
+}

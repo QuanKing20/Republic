@@ -20,15 +20,15 @@ const sha = bytes => createHash("sha256").update(bytes).digest("hex");
 const profile = "tools/runtime-profile/";
 const raw = read(profile + "inventory.json");
 const launch = read(profile + "launch.cjs");
-const pin = "acdc640afe0bb69d63701fec5cf874a4077f9207242e5616484a8f5c1d446632";
+const pin = "a49f465f3fc2f73eb4bbd69098e1305943ca7f6adbd556ed9c92c1dfe86f064b";
 assert.equal(sha(raw), pin);
-assert.equal(sha(launch), "513b5b6219da14db2624025c75fa6d5c7a87039eebdf83b234eed398e2ba9677");
+assert.equal(sha(launch), "488b14a2e24e39a8ac7fdd77c1268e783b7b56f21bd8ebe968115a253625b0c8");
 assert(launch.toString().includes('const INVENTORY_SHA="' + pin + '"'));
 const files = Object.entries(JSON.parse(raw));
-assert.equal(files.length, 1770);
+assert.equal(files.length, 1771);
 assert.equal(files.filter(([name]) => name.startsWith("assets/")).length, 1601);
 for (const [name, digest] of files) assert.equal(sha(read(name)), digest, name);
-console.log("Verified all 1770 runtime files and launcher.");
+console.log("Verified all 1771 runtime files and launcher.");
 const suites = [
   "hourly-national-ballot.cjs", // #490
   "hourly-three-way-strategy.cjs", // #491

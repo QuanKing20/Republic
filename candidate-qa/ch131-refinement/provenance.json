@@ -1,0 +1,65 @@
+{
+  "task": "CH131 second-pass desktop visual refinement",
+  "baseCommit": "45b50fbd99c4e2d27ac9adf96c98eebcf297cd69",
+  "basePr": 549,
+  "branch": "freebuff/ch131-visual-refinement-1221",
+  "claimUrl": "https://github.com/QuanKing20/Republic/issues/65#issuecomment-7932968517",
+  "scope": "Presentation-only overlay: desktop-preview/src/ch131-refinement.css plus one stylesheet link in desktop-preview/index.html; runtime inventory/launcher hash refresh; pin-only refresh in two candidate-qa verifiers; new CH131 browser verifier and evidence.",
+  "files": {
+    "overlay": {
+      "path": "desktop-preview/src/ch131-refinement.css",
+      "sha256": "146e13003041f498e7adfc6080ecce61ac8a8ceccf8b393eb798f93b277ed534"
+    },
+    "indexHtml": {
+      "path": "desktop-preview/index.html",
+      "sha256": "46564067195416e8ed8b37f2871de97c5dcb6db324ac91c35f7fa74d2d5300ad"
+    },
+    "inventory": {
+      "path": "desktop-preview/tools/runtime-profile/inventory.json",
+      "sha256": "a49f465f3fc2f73eb4bbd69098e1305943ca7f6adbd556ed9c92c1dfe86f064b",
+      "entries": 1771,
+      "assets": 1601
+    },
+    "launch": {
+      "path": "desktop-preview/tools/runtime-profile/launch.cjs",
+      "sha256": "488b14a2e24e39a8ac7fdd77c1268e783b7b56f21bd8ebe968115a253625b0c8"
+    }
+  },
+  "preserved": [
+    "gameplay",
+    "RNG",
+    "save schemas",
+    "historical gates",
+    "portrait assets",
+    "existing CSS layers"
+  ],
+  "noMobileDevelopment": true,
+  "productionMerge": false,
+  "verification": {
+    "candidate-qa/ch131-refinement-browser.cjs": {
+      "exit": 0,
+      "result": "PASS 36 same-save overlay probes across 6 desktop configs, DOM text/save/RNG parity, 6 masthead checks"
+    },
+    "candidate-qa/verify-ch127-combined.cjs desktop-preview": {
+      "exit": 0,
+      "result": "Verified all 1771 runtime files and launcher; All twenty-six gameplay suites passed; Verified all 90 earlier stages"
+    },
+    "candidate-qa/ch126-graphics-browser.cjs desktop-preview": {
+      "exit": 0,
+      "result": "PASS 24 same-state report graphics probes, text/save/RNG parity"
+    },
+    "candidate-qa/ch124-graphics-browser.cjs desktop-preview": {
+      "exit": 0,
+      "result": "PASS six same-state overlay probes, visible chamber selection, seating fit, save/RNG parity"
+    },
+    "candidate-qa/verify-studio-2041.cjs desktop-preview": {
+      "exit": 1,
+      "note": "Pre-existing failure at assets/portraits/c102_08a.webp byte-size assertion (640 !== 354); pin refresh only; unrelated to this presentation overlay."
+    }
+  },
+  "screenshots": {
+    "committed": "screenshots/{before,after}/<tab>-<config>.jpg for the six priority tabs at 1440, 1280-s125-t120 and 1920-s125-t120 (36 images)",
+    "fullCorpus": "Workspace .visual/ch131-final/{before,after}/: all 15 tabs x 6 configs x before/after (180 JPEGs) from the same save.",
+    "fixedSave": "newGame({st:\"OH\",pt:\"D\",sd:45123,ix:-40,se:\"comp\",nm:\"Republic browser QA\",start:\"office\",pri:[\"edu\",\"hlt\"]}); G.intro=0; MN.on=0; two quarters advanced."
+  }
+}
