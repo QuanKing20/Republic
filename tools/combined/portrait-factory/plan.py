@@ -189,6 +189,93 @@ STAGE_FIXES = {
     "studio0024f": dict(prompt_extra=", close-up head and shoulders portrait, face and shoulders filling the frame, cropped at the upper chest, plain studio backdrop, no chair",
                          neg_extra=", full body, seated, sitting, chair, room, legs, lap, hands, knees, waist-up, three-quarter body, visible hands, armrests", seed_off=1),
 }
+
+# CH140: exact #577 stage-verdicts fixes. The passing adult stage d is both the
+# identity anchor (IP-Adapter) and the init painting; only the failed a/b/c stages
+# are regenerated. Passing stages and their hair, glasses and jewelry are untouched.
+_CH140_COMMON = dict(force_anchor=True, anchor="d", init_stage="d", seed_off=1)
+for _st, _pa, _den, _pre, _extra, _neg in [
+    ("a", 22, 0.70,
+     "young adult man about 22 years old, smooth young skin, mature adult jaw and brow, no wrinkles, no gray hair,",
+     ", full short black beard and mustache, short flat-top haircut with faded sides, charcoal suit with light blue shirt and dark red striped tie, same strong jawline brow and nose as the 48-year-old portrait, clearly a 22-year-old young adult man, not a teenager, painted oil portrait",
+     ", teenager, 16 years old, 17 years old, 18 years old, schoolboy, boy, clean-shaven, no beard, mustache only, round face, baby face, different person, afro, curly hair, high top fade, pale background"),
+]:
+    STAGE_FIXES[f"studio0016{_st}"] = dict(_CH140_COMMON, prompt_age=_pa, denoise=_den, ip_weight=0.62,
+        pre_override=_pre, prompt_extra=_extra, neg_extra=_neg, neg_remove=[", beard stubble"],
+        ov_who="fictional 47-year-old Black man", ov_face="strong jawline, deep brown skin, brown eyes",
+        ov_hairstyle="short flat-top haircut with faded sides", ov_hairc="black",
+        ov_beard="trimmed short black beard", ov_glasses="", ov_earrings="",
+        ov_clothes="charcoal suit, light blue shirt and dark red striped tie", ov_build="athletic shoulders")
+
+_CH140_21 = dict(ov_who="fictional 46-year-old East Asian woman",
+                 ov_face="oval face, dark almond eyes, light olive skin",
+                 ov_hairstyle="sleek chin-length black bob, side-parted", ov_hairc="black",
+                 ov_glasses="black rectangular glasses", ov_earrings="small pearl stud earrings",
+                 ov_clothes="dark olive-green blazer over a black top", ov_build="slender shoulders")
+for _st, _pa, _den, _pre, _extra, _neg in [
+    ("a", 22, 0.78,
+     "young adult woman about 22 years old, smooth fresh skin, adult facial structure, no wrinkles, no gray hair,",
+     ", clearly a 22-year-old young adult woman, same face as the 48-year-old portrait, black rectangular glasses, sleek chin-length black bob, small pearl stud earrings, dark olive-green blazer over a black top, warm tan mottled painted studio backdrop, matte oil brushwork, soft natural lips",
+     ", gold-rimmed glasses, wire glasses, round glasses, updo, bun, gold drop earrings, long hair, shoulder-length hair, pale backdrop, curtain, bright red lipstick, teenage, girl, child, different person"),
+    ("b", 28, 0.58,
+     "young adult woman about 28 years old, smooth fresh skin, adult facial structure, no wrinkles, no gray hair,",
+     ", clearly a 28-year-old young adult woman, same face as the 48-year-old portrait, black rectangular glasses, sleek chin-length black bob, small pearl stud earrings, dark olive-green blazer over a black top, warm tan mottled painted studio backdrop, matte oil brushwork, soft natural lips",
+     ", gold-rimmed glasses, wire glasses, round glasses, updo, bun, gold drop earrings, long hair, shoulder-length hair, pale backdrop, curtain, bright red lipstick, teenage, girl, child, different person, 40 years old, 45 years old"),
+    ("c", 34, 0.36,
+     "adult woman in her early thirties, smooth skin with faint expression lines, no gray hair,",
+     ", clearly a 34-year-old adult woman in her early thirties, same face as the 48-year-old portrait, black rectangular glasses, sleek chin-length black bob, small pearl stud earrings, dark olive-green blazer over a black top, plain smooth warm tan mottled studio backdrop, matte oil brushwork, soft natural lips, no ornaments, no cracks, no peeling texture, no gold leaf",
+     ", gold-rimmed glasses, wire glasses, round glasses, updo, bun, gold drop earrings, long hair, shoulder-length hair, pale backdrop, curtain, bright red lipstick, teenage, girl, child, different person, 45 years old, 50 years old, deep wrinkles, gold leaf, cracked paint, peeling texture, textured wall, bright gold background, ornaments, debris"),
+]:
+    STAGE_FIXES[f"studio0021{_st}"] = dict(_CH140_COMMON, **_CH140_21, prompt_age=_pa, denoise=_den, ip_weight=0.55,
+        pre_override=_pre, prompt_extra=_extra, neg_extra=_neg)
+STAGE_FIXES["studio0021c"]["seed_off"] = 2
+
+_CH140_35 = dict(ov_who="fictional 44-year-old East Asian woman",
+                 ov_face="round face, dark eyes, tan skin",
+                 ov_hairstyle="chin-length black bob, side-parted", ov_hairc="black",
+                 ov_glasses="narrow black rectangular glasses", ov_earrings="small pearl stud earrings",
+                 ov_clothes="dark olive-green blazer over a cream high-neck blouse", ov_build="slender shoulders")
+for _st, _pa, _den, _pre, _extra, _neg in [
+    ("a", 22, 0.78,
+     "young adult woman about 22 years old, smooth fresh skin, adult facial structure, no wrinkles, no gray hair,",
+     ", clearly a 22-year-old young adult woman, same face as the 48-year-old portrait, chin-length black bob, narrow black rectangular glasses, small pearl stud earrings, dark olive-green blazer over a cream high-neck blouse, dark olive-brown painted studio backdrop, matte oil brushwork, softer muted rose lips, close head and shoulders portrait",
+     ", standing pose, standing, full body, waist-up, folded hands, curtain, pale background, light background, high bun, updo, bun, round wire glasses, gold drop earrings, bright red lipstick, red lips, teenage, girl, child, different person, flat illustration, saturated, red seal, stamp"),
+    ("b", 28, 0.60,
+     "young adult woman about 28 years old, smooth fresh skin, adult facial structure, no wrinkles, no gray hair,",
+     ", clearly a 28-year-old young adult woman, same face as the 48-year-old portrait, chin-length black bob, narrow black rectangular glasses, small pearl stud earrings, dark olive-green blazer over a cream high-neck blouse, dark olive-brown painted studio backdrop, matte oil brushwork, softer muted rose lips, close head and shoulders portrait",
+     ", standing pose, standing, full body, waist-up, folded hands, curtain, pale background, light background, high bun, updo, bun, round wire glasses, gold drop earrings, bright red lipstick, red lips, teenage, girl, child, different person, flat illustration, saturated, red seal, stamp, 45 years old, 50 years old"),
+    ("c", 36, 0.36,
+     "adult woman in her middle thirties, smooth skin with faint expression lines, no gray hair,",
+     ", clearly a 36-year-old adult woman, same face as the 48-year-old portrait, chin-length black bob, narrow black rectangular glasses, small pearl stud earrings, dark olive-green blazer over a cream high-neck blouse, plain smooth dark olive-brown studio backdrop, matte oil brushwork, softer muted rose lips, close head and shoulders portrait, no ornaments, no cracks, no peeling texture, no gold leaf",
+     ", standing pose, standing, full body, waist-up, folded hands, curtain, pale background, light background, high bun, updo, bun, round wire glasses, gold drop earrings, bright red lipstick, red lips, teenage, girl, child, different person, flat illustration, saturated, red seal, stamp, 45 years old, 50 years old, 55 years old, deep wrinkles, gold leaf, cracked paint, peeling texture, textured wall, bright gold background, ornaments, debris"),
+]:
+    STAGE_FIXES[f"studio0035{_st}"] = dict(_CH140_COMMON, **_CH140_35, prompt_age=_pa, denoise=_den, ip_weight=0.55,
+        pre_override=_pre, prompt_extra=_extra, neg_extra=_neg)
+STAGE_FIXES["studio0035c"]["seed_off"] = 2
+
+_CH140_37 = dict(ov_who="fictional 45-year-old white woman",
+                 ov_face="oval face, blue eyes, fair skin",
+                 ov_hairstyle="chin-length wavy blonde bob, side-parted", ov_hairc="blond",
+                 ov_glasses="", ov_earrings="small dark gold drop earrings",
+                 ov_clothes="burgundy blazer with dark navy collar over a dark blouse", ov_build="average shoulders")
+for _st, _pa, _den, _pre, _extra, _neg in [
+    ("a", 22, 0.78,
+     "young adult woman about 22 years old, adult facial structure, smooth fresh skin, subtle natural makeup, no wrinkles, no gray hair,",
+     ", clearly a 22-year-old young adult woman, same face as the 48-year-old portrait, chin-length wavy blonde bob, blue eyes, small dark gold drop earrings, burgundy blazer with dark navy collar over a dark blouse, warm brown and olive mottled painted studio backdrop, matte oil brushwork, soft natural makeup, subtle lips, head and shoulders portrait",
+     ", shoulder-length hair, long hair, long blonde hair, teenage, girl, child, schoolgirl, pale gray blazer, white blouse, red backdrop, reddish background, flat backdrop, photographic, photo, smooth plastic skin, different person"),
+    ("b", 28, 0.60,
+     "young adult woman about 28 years old, smooth fresh skin, adult facial structure, no wrinkles, no gray hair,",
+     ", clearly a 28-year-old young adult woman, same face as the 48-year-old portrait, chin-length wavy blonde bob, blue eyes, small dark gold drop earrings, burgundy blazer with dark navy collar over a dark blouse, warm brown and olive mottled painted studio backdrop, matte oil brushwork, soft natural makeup, subtle lips, head and shoulders portrait",
+     ", shoulder-length hair, long hair, long blonde hair, teenage, girl, child, schoolgirl, pale gray blazer, white blouse, red backdrop, reddish background, flat backdrop, photographic, photo, smooth plastic skin, different person, 40 years old, 45 years old"),
+    ("c", 34, 0.36,
+     "adult woman in her early-to-mid thirties, smooth skin with faint expression lines, no gray hair,",
+     ", clearly a 34-year-old adult woman in her early thirties, same face as the 48-year-old portrait, chin-length wavy blonde bob, blue eyes, small dark gold drop earrings, burgundy blazer with dark navy collar over a dark blouse, plain smooth warm brown and olive mottled studio backdrop, matte oil brushwork, soft natural makeup, subtle lips, head and shoulders portrait, no ornaments, no cracks, no peeling texture, no gold leaf",
+     ", shoulder-length hair, long hair, long blonde hair, teenage, girl, child, schoolgirl, pale gray blazer, white blouse, red backdrop, reddish background, flat backdrop, photographic, photo, smooth plastic skin, different person, 40 years old, 45 years old, 50 years old, deep wrinkles, gold leaf, cracked paint, peeling texture, textured wall, bright gold background, ornaments, debris"),
+]:
+    STAGE_FIXES[f"studio0037{_st}"] = dict(_CH140_COMMON, **_CH140_37, prompt_age=_pa, denoise=_den, ip_weight=0.55,
+        pre_override=_pre, prompt_extra=_extra, neg_extra=_neg)
+STAGE_FIXES["studio0037c"]["seed_off"] = 2
+
 IDENTITY_FIXES = {
     "studio0015": dict(youth_base=True),
     "studio0016": dict(youth_base=True),
@@ -229,9 +316,10 @@ def age_beard(d, stage):
     return b
 
 
-def identity_prompt(d, stage, prompt_age=None):
+def identity_prompt(d, stage, prompt_age=None, pre_override=None):
     spec = AGES[stage]
     pa = prompt_age or spec["prompt_age"]
+    pre = spec["pre"] if pre_override is None else pre_override
     if stage == "d":
         who = d["who"]
         bits = [f"head and shoulders portrait of a {who}", d["face"], age_hair(d, stage)]
@@ -254,7 +342,7 @@ def identity_prompt(d, stage, prompt_age=None):
     if d.get("earrings"):
         bits.append(d["earrings"])
     bits += [d["clothes"], d["build"], spec["cues"], "neutral composed expression", STYLE]
-    return spec["pre"] + " " + ", ".join(bits)
+    return pre + " " + ", ".join(bits)
 
 
 def main():
@@ -295,9 +383,16 @@ def main():
             negative = NEG + neg_extra + (d.get("neg_young", "") if st in "abcd" else "") + d.get("neg_all", "")
             for token in fix.get("neg_remove", []):
                 negative = negative.replace(token, "")
-            prompt = identity_prompt(d, st, fix.get("prompt_age")) + fix.get("prompt_extra", "")
+            d_stage = dict(d)
+            for feature in ("who", "face", "hairstyle", "hairc", "beard", "glasses", "earrings", "clothes", "build"):
+                if f"ov_{feature}" in fix:
+                    d_stage[feature] = fix[f"ov_{feature}"]
+            prompt = identity_prompt(d_stage, st, fix.get("prompt_age"), fix.get("pre_override")) + fix.get("prompt_extra", "")
             if st == "d":
                 is_base, anchor, ipw = True, None, fix.get("ip_weight", spec["ip"])
+            elif fix.get("force_anchor"):
+                is_base, anchor = False, f"{eid}{fix.get('anchor', 'd')}.png"
+                ipw = fix.get("ip_weight", spec["ip"])
             elif st == "a" and youth:
                 is_base, anchor, ipw = True, None, 0.0
             elif st in "bc" and youth:

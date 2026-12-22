@@ -112,6 +112,27 @@ verification report. Batch progress and exact commits are reported in issues #63
   files were reviewed by the assistant on seven-stage sheets; independent art review
   is pending.
 
+### CH140 — #577 stage-verdicts fixes (studio0016, 0021, 0035, 0037)
+
+Limited to the ten authorized stages: `studio0016a`, `studio0021a/b/c`, `studio0035a/b/c`,
+`studio0037a/b/c`. All 28 starting stage SHA-256 values for these four identities were
+verified against `#577 docs/art-review-ch140/stage-verdicts.json` before editing. Only
+these ten files changed; all 18 other stages (including accepted `d`–`g` hair, glasses and
+jewelry) are byte-identical to the starting hashes.
+
+Each replacement uses the accepted `d` raw painting as both the identity anchor and the
+init painting (one queued ComfyUI job at a time per #585; 28 steps, CFG 6.5,
+`dpmpp_2m`/`karras`, native 640x800 WebP q90, no upscaling). The three `c` stages needed
+one retry each because the first pass produced a cracked gold backdrop artifact.
+
+- Full seven-age strips: `review/ch140/seven-age-strips.jpg` and `review/ch140/seven-age-strips/studioNNNN.jpg`
+- 96x120 previews (28 PNGs at exactly 96x120) and contact sheet: `review/ch140/previews96/`, `review/ch140/previews96-contact.jpg`
+- Hashes, timings, retries, starting verification and QC: `review/ch140/evidence.json`, `review/ch140/SHA256SUMS.txt`
+- `#577` verdict excerpt: `review/ch140/stage-verdicts-excerpt.json`
+- Timings: first pass 246.60 s, retries 100.44 s, total 347.04 s; retries: `studio0021c`, `studio0035c`, `studio0037c` (1 each).
+- `verify.py`: `ok: true`, 0 errors; lane 30 identities / 210 files, 210 unique SHA-256, 0 base collisions.
+- `studio0016b` remains advisory per #577 and is outside the authorized CH140 list, so it is unchanged and marked advisory in `review.json`. Other #577 held families are outside this task and unchanged.
+
 ## Integration (deliberately not done here)
 
 1. `python apply.py <disposable_candidate_root> tools/combined/portrait-factory --apply`
