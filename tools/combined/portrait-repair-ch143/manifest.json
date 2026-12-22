@@ -1,0 +1,154 @@
+{
+  "base": "3834bc5112db04e1d77e34bf239d9ebe67f07bc8",
+  "status": "staging only; independent review pending",
+  "frames": [
+    {
+      "stage": "studio0038a",
+      "age": 22,
+      "sourceHash": "a091b038a28daefbf15e8185f2b95e688fda22428490215af68c4f4683019a28",
+      "sourceSize": [
+        1586,
+        992
+      ],
+      "crop": [
+        6,
+        8,
+        780,
+        975
+      ],
+      "width": 780,
+      "height": 975,
+      "upscaled": false,
+      "priorSha256": "7698cbb64ea5a057069ff020cc427cfec9fdd7bd640ab09d8d9ca013df588cc9",
+      "references": [
+        {
+          "name": "studio0038d",
+          "sha256": "98c605e89f8788faa14fc1a7f2b76948684f8208dcf777a1ee3aeb9afd823fec"
+        }
+      ],
+      "sha256": "7919b295260fcfaad62c1325bddfc8a43079d4ec31021775a8c9c927d3843fe1",
+      "bytes": 58284,
+      "reason": "young adult and age differentiation"
+    },
+    {
+      "stage": "studio0038b",
+      "age": 28,
+      "sourceHash": "a091b038a28daefbf15e8185f2b95e688fda22428490215af68c4f4683019a28",
+      "sourceSize": [
+        1586,
+        992
+      ],
+      "crop": [
+        798,
+        8,
+        780,
+        975
+      ],
+      "width": 780,
+      "height": 975,
+      "upscaled": false,
+      "priorSha256": "085a8f6e4c1ae4294baaf9ac6a1fe2eee61861e06a878c673c248a4ead8ac9d5",
+      "references": [
+        {
+          "name": "studio0038d",
+          "sha256": "98c605e89f8788faa14fc1a7f2b76948684f8208dcf777a1ee3aeb9afd823fec"
+        }
+      ],
+      "sha256": "937319f0f551c28271436683ccb7e125a393d1ac2c8601342765d0399142818e",
+      "bytes": 61092,
+      "reason": "distinct mature young adult stage"
+    },
+    {
+      "stage": "studio0039d",
+      "age": 48,
+      "sourceHash": "f9cd1205ce2e2d20a733ff3f2e6b9b15e5568865b5f75017758dcd11928f6cc3",
+      "sourceSize": [
+        1122,
+        1402
+      ],
+      "crop": [
+        1,
+        1,
+        1120,
+        1400
+      ],
+      "width": 1120,
+      "height": 1400,
+      "upscaled": false,
+      "priorSha256": "31a59fe9c53af21140076f60bc216fb0714bf398989c7a2fc5d35f559cb31f0c",
+      "references": [
+        {
+          "name": "studio0039c",
+          "sha256": "037b93d057ee970fd7a47c9433fa1f8bd0ab0a3342d19aac36b395fb191c8ab4"
+        },
+        {
+          "name": "studio0039e",
+          "sha256": "8e679a7ac66261256e3d122d390f7a1667a95ae3d92f28a147827da684c4bec0"
+        }
+      ],
+      "sha256": "d075c07e5d4c83baa04eb3e2a9f2fb0a3b75ebceafb4873c1b39f05076eb9f3d",
+      "bytes": 170744,
+      "reason": "midlife bridge instead of abrupt aging"
+    },
+    {
+      "stage": "studio0044d",
+      "age": 48,
+      "sourceHash": "a5984ecf409db2529a3f78e2bec90124c90740abc6e6b97451762f9c574bdd49",
+      "sourceSize": [
+        1122,
+        1402
+      ],
+      "crop": [
+        1,
+        1,
+        1120,
+        1400
+      ],
+      "width": 1120,
+      "height": 1400,
+      "upscaled": false,
+      "priorSha256": "4d1bff6567996b40195955ed7172a0f3556fc0b6e17aad8af7e584151b8acf77",
+      "references": [
+        {
+          "name": "studio0044c",
+          "sha256": "b4c8b485b750697831d0dd13388d095e7c18fe23827fea3b05ff554440bef6be"
+        },
+        {
+          "name": "studio0044e",
+          "sha256": "9be00dfb8fbbac9927974941296362ad422ad51c0b70ca77ef37445b992acb41"
+        }
+      ],
+      "sha256": "3259043151c4f95429e3565e048d1bd4697cacc47e5c389a301ec1c1d9f0265d",
+      "bytes": 216252,
+      "reason": "midlife beard greying, wrinkles and identity bridge"
+    },
+    {
+      "stage": "studio0044b",
+      "age": 28,
+      "sourceHash": "7a223518e925e9b278a1c4cfc8be67addb73a3b368e4d2636aec67e5ffa26f40",
+      "sourceSize": [
+        1122,
+        1402
+      ],
+      "crop": [
+        1,
+        1,
+        1120,
+        1400
+      ],
+      "width": 1120,
+      "height": 1400,
+      "upscaled": false,
+      "priorSha256": "d45716831da7a1d4e3d02db8f6f36ebd8c141ab01858d1fc84b765a4273633a4",
+      "references": [
+        {
+          "name": "studio0044b",
+          "sha256": "d45716831da7a1d4e3d02db8f6f36ebd8c141ab01858d1fc84b765a4273633a4"
+        }
+      ],
+      "sha256": "bf91620bfc70935cc2aeab757b9251c631d58417b2ef4c71d5e670f272223fdf",
+      "bytes": 155124,
+      "reason": "remove stray white flecks without changing face"
+    }
+  ]
+}
