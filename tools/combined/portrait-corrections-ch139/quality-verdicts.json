@@ -1,0 +1,477 @@
+{
+  "mission": "CH139",
+  "base_commit": "4b204ed1c6370b7f41fc6b2c132c19323b747b33",
+  "source_548_commit": "895f30c2767e0a4af82dcf745c321b76142d880d",
+  "note": "Assistant visual verdicts on seven-stage sheets; independent art review pending. Technical checks are automated and separate.",
+  "stages": [
+    {
+      "identity": "studio0015",
+      "stage": "a",
+      "corrected": false,
+      "sha256": "7ebe92af8b061e245cc2f93c82f0fea54068b512bb329272430777f5c24d5bf5",
+      "verdict": "pass-advisory",
+      "note": "Reads about 26; drop earrings differ from later pearls",
+      "corrected_from": null
+    },
+    {
+      "identity": "studio0015",
+      "stage": "b",
+      "corrected": false,
+      "sha256": "0e6ea9d687b9ecbfd14c400301843bfaaff58c55131cf6b3d390638d0b156ff5",
+      "verdict": "pass",
+      "note": "",
+      "corrected_from": null
+    },
+    {
+      "identity": "studio0015",
+      "stage": "c",
+      "corrected": false,
+      "sha256": "1ddc427ccc5ad905529a1d2ca7abb91c38a12c522c45b78267811894273d6f36",
+      "verdict": "pass",
+      "note": "",
+      "corrected_from": null
+    },
+    {
+      "identity": "studio0015",
+      "stage": "d",
+      "corrected": true,
+      "sha256": "85ebd7aa6120fa2040bb3f7c6f2774487b6e57301e1cd432ecd9677d15449bf0",
+      "verdict": "pass",
+      "note": "Frontal head-and-shoulders framing restored; reads mid-40s between c and e; teal blazer and palette match; resolves 3/4 pose and lower crop.",
+      "corrected_from": {
+        "sha256": "bcba50cca412f263259a2d54890b5124d964e16dcb9b8139f2c5b4202fa6c7f0",
+        "verdict": "reject",
+        "note": "Three-quarter pose and lower crop break the frontal series; reads no older than c"
+      }
+    },
+    {
+      "identity": "studio0015",
+      "stage": "e",
+      "corrected": false,
+      "sha256": "2b11c9f7c5239862c9e0d4939532c8f430c142af093242953c0848dc1b7cde25",
+      "verdict": "pass",
+      "note": "",
+      "corrected_from": null
+    },
+    {
+      "identity": "studio0015",
+      "stage": "f",
+      "corrected": false,
+      "sha256": "45cb40616e894194ba935c20c8e8ffe2354620e56220c4931a0ca6e19e00b21b",
+      "verdict": "pass",
+      "note": "",
+      "corrected_from": null
+    },
+    {
+      "identity": "studio0015",
+      "stage": "g",
+      "corrected": false,
+      "sha256": "d277e7f9875649794a92d8db191c652e110f64ff7dd730e9457cd92a17b676f4",
+      "verdict": "pass-advisory",
+      "note": "Overshoots to about 90, gaunt; clothing changes",
+      "corrected_from": null
+    },
+    {
+      "identity": "studio0018",
+      "stage": "a",
+      "corrected": false,
+      "sha256": "04f9c96afe738ee3c4fb64acd0d48f7821fe3cf6fd15e2764943f0f2b8028461",
+      "verdict": "pass",
+      "note": "",
+      "corrected_from": null
+    },
+    {
+      "identity": "studio0018",
+      "stage": "b",
+      "corrected": false,
+      "sha256": "1b302732fc221d42cb29404f37dbeb2eb23e422ab7d7821348b172f4505ce800",
+      "verdict": "pass",
+      "note": "",
+      "corrected_from": null
+    },
+    {
+      "identity": "studio0018",
+      "stage": "c",
+      "corrected": false,
+      "sha256": "2ea51765407d2657a0805e63f151773bc833a078f9eb890560f258450840bfd1",
+      "verdict": "pass",
+      "note": "",
+      "corrected_from": null
+    },
+    {
+      "identity": "studio0018",
+      "stage": "d",
+      "corrected": false,
+      "sha256": "337544600d114cf8a8911c27408d336a6d0f966a97a8343076a050cb25472c7f",
+      "verdict": "pass-advisory",
+      "note": "Darker palette than neighbours",
+      "corrected_from": null
+    },
+    {
+      "identity": "studio0018",
+      "stage": "e",
+      "corrected": false,
+      "sha256": "74bc1195cf153e83ffd9146c29514e58b0ce8af544cedcaf6592aa6fa76ceac5",
+      "verdict": "pass-advisory",
+      "note": "Head scale larger than neighbours",
+      "corrected_from": null
+    },
+    {
+      "identity": "studio0018",
+      "stage": "f",
+      "corrected": true,
+      "sha256": "f26a43cec0907d468abe0be239bd498c58b49b5999b7d507ef1dec118af48a92",
+      "verdict": "pass",
+      "note": "Painted olive-brown backdrop and palette now match e/g; reads 70; resolves white backdrop and sketch style break.",
+      "corrected_from": {
+        "sha256": "2adf19ef7533a31eb763b42aec588ee5f7817a6b1b7be24465b3506191f61e59",
+        "verdict": "reject",
+        "note": "Style break: white backdrop, sketch rendering, different palette"
+      }
+    },
+    {
+      "identity": "studio0018",
+      "stage": "g",
+      "corrected": false,
+      "sha256": "2251d452397d5a249432d45f6c6e4339c385909578cf8cb4e9c33ade09480d7c",
+      "verdict": "pass",
+      "note": "",
+      "corrected_from": null
+    },
+    {
+      "identity": "studio0019",
+      "stage": "a",
+      "corrected": false,
+      "sha256": "bf74576821a944fce2ebf0bb04f208bf33c4cf9b86276a045adc2856a82c8b27",
+      "verdict": "pass",
+      "note": "",
+      "corrected_from": null
+    },
+    {
+      "identity": "studio0019",
+      "stage": "b",
+      "corrected": false,
+      "sha256": "5fd2f1d0011554ac39ceb1b067357fb19dfe6305bf2215375efffb430f2a6e46",
+      "verdict": "pass",
+      "note": "",
+      "corrected_from": null
+    },
+    {
+      "identity": "studio0019",
+      "stage": "c",
+      "corrected": false,
+      "sha256": "1bbe30f823dd903301c679d81796bcd0f7d7f4c24cb29fcbbbd45e7531bc408b",
+      "verdict": "pass",
+      "note": "",
+      "corrected_from": null
+    },
+    {
+      "identity": "studio0019",
+      "stage": "d",
+      "corrected": false,
+      "sha256": "0f439389278bbe05f09630e62e77516a1f4f86e499c9b1fd0ff886e84d6672de",
+      "verdict": "pass",
+      "note": "",
+      "corrected_from": null
+    },
+    {
+      "identity": "studio0019",
+      "stage": "e",
+      "corrected": true,
+      "sha256": "dd31e37e4dbd4181c1f06a18c4b05c613029e42df0bb5e4504caa06f332269cb",
+      "verdict": "pass",
+      "note": "Natural afro with gray streaks kept; hoop earrings and taupe blazer/mustard top match d/f; reads 60; resolves hairstyle, jewelry and age regression.",
+      "corrected_from": {
+        "sha256": "b803719c52ba34e81b79d08b4e71cf8620f6b98d1ab66f159140a03d4039cce3",
+        "verdict": "reject",
+        "note": "Hairstyle changes from afro to a side sweep, jewelry changes, hair reads younger than d"
+      }
+    },
+    {
+      "identity": "studio0019",
+      "stage": "f",
+      "corrected": false,
+      "sha256": "908e46124c712ffa0ad9311d12ef0ee14fcd8bdeb197426c76a256cac2c94506",
+      "verdict": "pass",
+      "note": "",
+      "corrected_from": null
+    },
+    {
+      "identity": "studio0019",
+      "stage": "g",
+      "corrected": false,
+      "sha256": "c8166136d9e8209438f4eec7f299778f830bd5575c520faca2adcac9c283329d",
+      "verdict": "pass",
+      "note": "",
+      "corrected_from": null
+    },
+    {
+      "identity": "studio0020",
+      "stage": "a",
+      "corrected": false,
+      "sha256": "e5ac0ba47509505ec54fce1d61bf09d4dd9761e59df9943eaf30f71e1a86c7d9",
+      "verdict": "pass",
+      "note": "",
+      "corrected_from": null
+    },
+    {
+      "identity": "studio0020",
+      "stage": "b",
+      "corrected": false,
+      "sha256": "c4c338ad45a2af56dd076b2e55b0da6dea6d359d54b690e5f8a415bcb8f61e37",
+      "verdict": "pass",
+      "note": "",
+      "corrected_from": null
+    },
+    {
+      "identity": "studio0020",
+      "stage": "c",
+      "corrected": false,
+      "sha256": "5b9f072da971fbc9b63f2df1ad81615f4e636ad5d72c9dac367b9b44945fc5e1",
+      "verdict": "pass",
+      "note": "",
+      "corrected_from": null
+    },
+    {
+      "identity": "studio0020",
+      "stage": "d",
+      "corrected": true,
+      "sha256": "c5f416a4595faf6f540457cda1e23a8dc32657f826832d646693f129408d2c1f",
+      "verdict": "pass",
+      "note": "Face and shoulders fill the frame at neighbor scale; medium warm palette; navy suit and burgundy tie; reads 48; resolves small dark figure.",
+      "corrected_from": {
+        "sha256": "1123b25f61118fdee86ecae02daf34b7a5e2bc8bc500b8deccbb080c251f88d3",
+        "verdict": "reject",
+        "note": "Figure about 35% smaller than neighbours and darker palette"
+      }
+    },
+    {
+      "identity": "studio0020",
+      "stage": "e",
+      "corrected": false,
+      "sha256": "763142471082a2da6727e11a683ce1cc49d8a00c87b823a07376a44be62dc9ed",
+      "verdict": "pass",
+      "note": "",
+      "corrected_from": null
+    },
+    {
+      "identity": "studio0020",
+      "stage": "f",
+      "corrected": false,
+      "sha256": "a49276e666d989f7b8216a276442fa0a774c1256325362dbc853b4b8a69a898f",
+      "verdict": "pass",
+      "note": "",
+      "corrected_from": null
+    },
+    {
+      "identity": "studio0020",
+      "stage": "g",
+      "corrected": false,
+      "sha256": "5ad37668a8eec995db7baee7be6ff786e60ab92ef37ab44d442e89396dac0fe7",
+      "verdict": "pass",
+      "note": "",
+      "corrected_from": null
+    },
+    {
+      "identity": "studio0022",
+      "stage": "a",
+      "corrected": true,
+      "sha256": "9b92c088288e7f269ff048ed7858ada0196f576a265eb8f9388641da62878693",
+      "verdict": "pass",
+      "note": "Young 22, full black beard and hair without gray, rectangular glasses retained; resolves gray temples and beard age regression.",
+      "corrected_from": {
+        "sha256": "7c4e96eb9e3a09c5dc66791d2fc04f4722e7f7ccd673b5c1cd39ef62d4aa77c5",
+        "verdict": "reject",
+        "note": "Gray in temples and beard at 18-24; reads 35+, older than b (regression)"
+      }
+    },
+    {
+      "identity": "studio0022",
+      "stage": "b",
+      "corrected": false,
+      "sha256": "f93d5b2442f16379be0c47685e7c5b7ee0831298f049f22faaa9d6c013abd898",
+      "verdict": "pass",
+      "note": "",
+      "corrected_from": null
+    },
+    {
+      "identity": "studio0022",
+      "stage": "c",
+      "corrected": false,
+      "sha256": "22420d21514f28e42288a16b45f1763c9720adaf3287da27b19441f1e855ed86",
+      "verdict": "pass",
+      "note": "",
+      "corrected_from": null
+    },
+    {
+      "identity": "studio0022",
+      "stage": "d",
+      "corrected": false,
+      "sha256": "041ca92a022d7e1231d32784a9c25633bb108b4ca1b8638edaf418c032b8dc15",
+      "verdict": "pass",
+      "note": "",
+      "corrected_from": null
+    },
+    {
+      "identity": "studio0022",
+      "stage": "e",
+      "corrected": false,
+      "sha256": "a1ee1b4424b071d3e4727b3037b8c1e0f4dd0684213edc5645c3262105d6a212",
+      "verdict": "pass",
+      "note": "",
+      "corrected_from": null
+    },
+    {
+      "identity": "studio0022",
+      "stage": "f",
+      "corrected": false,
+      "sha256": "69ecd6cdbccaa742c630787fadff279735266fc38bf5fa27aa519159f8b391de",
+      "verdict": "pass",
+      "note": "",
+      "corrected_from": null
+    },
+    {
+      "identity": "studio0022",
+      "stage": "g",
+      "corrected": false,
+      "sha256": "bef285061df1d460beaa9d24361f0182a9e9481f5d4540df6a090291471a5d1f",
+      "verdict": "pass",
+      "note": "",
+      "corrected_from": null
+    },
+    {
+      "identity": "studio0023",
+      "stage": "a",
+      "corrected": false,
+      "sha256": "d6d8741ea29b7aa61ede79b641c6c53e8c7be4b673e1652474c39e5b117f8bbf",
+      "verdict": "pass",
+      "note": "",
+      "corrected_from": null
+    },
+    {
+      "identity": "studio0023",
+      "stage": "b",
+      "corrected": false,
+      "sha256": "08545868adb2142abe9031e833c51340675caa5fd32060d90e9b39a45b621d86",
+      "verdict": "pass",
+      "note": "",
+      "corrected_from": null
+    },
+    {
+      "identity": "studio0023",
+      "stage": "c",
+      "corrected": false,
+      "sha256": "3eba52f78b3dffd0752c8dbdd7a4ad149bb4e191d1aef696144dfc96bff68d8c",
+      "verdict": "pass",
+      "note": "",
+      "corrected_from": null
+    },
+    {
+      "identity": "studio0023",
+      "stage": "d",
+      "corrected": true,
+      "sha256": "cb0abe25c6765d288d2b939ba08753a3521933db251b61c63f8a81d671c0b24b",
+      "verdict": "pass",
+      "note": "Frontal close portrait, no chair or seated pose; navy blazer, light grey blouse, wavy light blonde hair; reads 48 between c and e.",
+      "corrected_from": {
+        "sha256": "feae6573e18d145d1ae2a21133894325592396820203bb30aced981f3edea4ba",
+        "verdict": "reject",
+        "note": "Seated three-quarter pose with chair visible, small dark figure"
+      }
+    },
+    {
+      "identity": "studio0023",
+      "stage": "e",
+      "corrected": false,
+      "sha256": "a2c69dadd28a0b93e15745b5545967dbe6a9a58ef6d541b54bec076c87b0ae36",
+      "verdict": "pass",
+      "note": "",
+      "corrected_from": null
+    },
+    {
+      "identity": "studio0023",
+      "stage": "f",
+      "corrected": false,
+      "sha256": "4e1528284c63e26ab1ecb08a3f5c2528ef94b9da33f15d7556e3e3f5f2d4633a",
+      "verdict": "pass",
+      "note": "",
+      "corrected_from": null
+    },
+    {
+      "identity": "studio0023",
+      "stage": "g",
+      "corrected": false,
+      "sha256": "a931514022c00915df477a61e5f26dc1866aecf27935eb827df30b98e7d59ac4",
+      "verdict": "pass-advisory",
+      "note": "Tight crop breaks scale",
+      "corrected_from": null
+    },
+    {
+      "identity": "studio0024",
+      "stage": "a",
+      "corrected": false,
+      "sha256": "612e0e2c68031c9ee9059f102e6749cd4512dc2ea213533d52eaa3ea2c5262dc",
+      "verdict": "pass",
+      "note": "",
+      "corrected_from": null
+    },
+    {
+      "identity": "studio0024",
+      "stage": "b",
+      "corrected": false,
+      "sha256": "c14704a887176296c8c9e185453ffa07f5a1463745c8c7acf247abeb4e180f68",
+      "verdict": "pass",
+      "note": "",
+      "corrected_from": null
+    },
+    {
+      "identity": "studio0024",
+      "stage": "c",
+      "corrected": false,
+      "sha256": "0d6cecba4ac5886b71a34e74591f72b0fdfc38850951c7093ec8718349bbc7e3",
+      "verdict": "pass-advisory",
+      "note": "Gray appears earlier than d; fix with d or tone c down",
+      "corrected_from": null
+    },
+    {
+      "identity": "studio0024",
+      "stage": "d",
+      "corrected": true,
+      "sha256": "846789bc39608c18f0bd6d8b10edcef0640c26fda384f11f74c68441090daa63",
+      "verdict": "pass",
+      "note": "Salt-and-pepper wavy hair and beard, mature face; reads 48 between c and e; resolves dark hair/goatee age regression.",
+      "corrected_from": {
+        "sha256": "6580ab448ee9ba2c557b4bb5def46378570a137223beff9ac82978554d98dadc",
+        "verdict": "reject",
+        "note": "Age regression: dark hair and goatee, reads younger than c which has gray streaks"
+      }
+    },
+    {
+      "identity": "studio0024",
+      "stage": "e",
+      "corrected": false,
+      "sha256": "95f469c4bfe8cbc6cc43f7b4d962eaa2fe749be5957b5b882f28a52eca4d1968",
+      "verdict": "pass",
+      "note": "",
+      "corrected_from": null
+    },
+    {
+      "identity": "studio0024",
+      "stage": "f",
+      "corrected": false,
+      "sha256": "dc358a58beb2c3adacf05b824cb67235593303db522b9ea43503133e5e72c9c0",
+      "verdict": "pass",
+      "note": "",
+      "corrected_from": null
+    },
+    {
+      "identity": "studio0024",
+      "stage": "g",
+      "corrected": false,
+      "sha256": "bc64f184faeafb6222f18c6c5420e23a7471bab8d84ef70b04f94985661e691d",
+      "verdict": "pass",
+      "note": "",
+      "corrected_from": null
+    }
+  ]
+}
