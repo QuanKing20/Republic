@@ -144,6 +144,8 @@ jobs:
         env:
           STUDIO_SHOTS: studio-shots
         run: node candidate-qa/ch139-election-banner.cjs desktop-preview
+      - name: Verify source-specific framing in Chromium
+        run: node tools/catalog-screen/framing.cjs desktop-preview
       - name: Blind match interface and synthetic scoring
         run: node tools/catalog-screen/test.cjs
       - uses: actions/upload-artifact@v4

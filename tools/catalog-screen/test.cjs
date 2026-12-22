@@ -7,7 +7,7 @@ await p.goto(pathToFileURL(path.resolve(process.argv[2]||path.join(__dirname,'re
 assert.equal(await p.locator('#pick option').count(),234);
 assert.equal(await p.evaluate(()=>catalog.filter(e=>Array.isArray(e.sk)&&e.sk.length&&new Set(e.order).size===7).length),234);
 for(let i=0;i<30;i++){await p.evaluate(i=>gallery(false,i),i);await p.evaluate(()=>Promise.all([...document.images].map(i=>i.decode())));assert.equal(await p.locator("article img").count(),i===29?14:56)}
-await p.click('#changes');await p.selectOption('#pick','73');
+await p.click('#changes');await p.selectOption('#pick','72');
 await p.evaluate(()=>Promise.all([...document.images].map(i=>i.decode())));
 await p.click('#compact');await p.click('#start');
 for(let n=0;n<24;n++){
