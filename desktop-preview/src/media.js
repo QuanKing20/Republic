@@ -119,7 +119,7 @@
     return x?`${safe(firm(x))} · ${quarter(x)}${x.n?' · n='+safe(x.n):""}${Number.isFinite(x.moe)?" · ±"+x.moe+" pts":""}`:"Model estimate · No published poll for this matchup";
   }
   function read(){
-    const race=pwRace(),polls=G.pw||[],here=pwHere(race),last=here.at(-1),latest=polls.at(-1);
+    const race=pwRace(),polls=G.pw||[],here=pwHere(race),last=here.at(-1),latest=last;
     const b=last?null:pwBallot();
     const field=last?((pw106On()&&Array.isArray(last.f)||last.f?.length)?last.f.map(([nm,p,sh,you])=>({nm,p,sh,you})):
       [{nm:G.me.nm,sh:last.you,you:true},{nm:"Opponent",sh:last.opp}]):b.field;
@@ -146,10 +146,10 @@
   // Fixed percentage axis, observed quarters only. Missing readings and phase changes break a line.
   function chart(d,metric,compact=false){
     const ballotSeries=metric==="you";
-    const rows=(ballotSeries?d.here:d.polls).slice(-16);
+    const rows=(metric==="job"?d.polls:d.here).slice(-16);
     const valid=rows.filter(x=>Number.isFinite(x[metric])&&(!pw106On()||!ballotSeries||pw106Chartable(x,metric)));
     const title=ballotSeries?"Your ballot share":{nid:"Name recognition",fav:"Favorable opinion",job:"Job approval"}[metric];
-    if(valid.length<2)return `<section class="mp-chart"><h3>${title}</h3><p class="mp-note">${valid.length?quarter(valid[0])+" · "+fmt(valid[0][metric])+". ":""}Two published readings are needed for a trend.${ballotSeries?" Only polls of this matchup count.":""}</p></section>`;
+    if(valid.length<2)return `<section class="mp-chart"><h3>${title}</h3><p class="mp-note">${valid.length?quarter(valid[0])+" · "+fmt(valid[0][metric])+". ":""}Two published readings are needed for a trend.${metric!=="job"?" Only polls of this matchup count.":""}</p></section>`;
     const first=rows[0].q,last=rows.at(-1).q,span=Math.max(1,last-first);
     const px=q=>42+440*(q-first)/span,py=v=>148-clamp(v)*1.32;
     const draw=(k,other)=>{
@@ -212,7 +212,7 @@
       return header+`<div class="mp-archive">${table(here,"Current matchup")}${old.length?`<details><summary>Earlier polls of other races (${old.length})</summary>${table(old,"Earlier polls")}</details>`:""}</div>`;
     }
     const trend=`<div class="mp-history"><nav class="mp-filter" aria-label="Trend">${Object.entries(measures).map(([k,t])=>ctrl("metric",k,t,series===k)).join("")}</nav>${chart(d,series)}
-      <p class="mp-note">${series==="you"?"This matchup only.":"Across recorded races."} Up to 16 polls. Gaps indicate missing observations. Changes include sampling noise.</p></div>`;
+      <p class="mp-note">${series!=="job"?"This matchup only.":"Across recorded races."} Up to 16 polls. Gaps indicate missing observations. Changes include sampling noise.</p></div>`;
     const foot=`<details class="mp-method"><summary>How to read these figures</summary>
       <p>Ballot shares include undecided voters. ${pw106On()?"New recorded samples balance to 100%; legacy totals are retained as originally published. Ballot trends omit legacy samples that do not balance.":"Rounded results may not add to 100%."} A dashed line tracks the opponent field, which can change across polls. The rating uses your recent margins against the main opponent, normalized to the two shares. It is not a forecast.</p>
       <p>${last&&Number.isFinite(last.moe)?`The latest sample has a margin of ±${last.moe} points per share. For a gap, allow roughly ±${(2*last.moe).toFixed(1)} points.`:"Estimates are not surveys and have no reported sampling error."} Approval in the summary is current. The approval chart uses published surveys.</p>

@@ -125,7 +125,7 @@
  const caFed=/\b(?:president|federal|congress|white house|national|supreme court|U\.S\.|new law in washington:)/i;
  const caMeasures={you:"Ballot",nid:"Name ID",fav:"Favorable",job:"Approval"};
  function caRead(){
-  const race=pwRace(),polls=G.pw||[],here=pwHere(race),last=here.at(-1),latest=polls.at(-1);
+  const race=pwRace(),polls=G.pw||[],here=pwHere(race),last=here.at(-1),latest=last;
   const b=last?null:pwBallot();
   const field=last?(last.f?.length?last.f.map(([nm,p,sh,you])=>({nm,p,sh,you})):[{nm:G.me.nm,sh:last.you,you:true},{nm:"Opponent",sh:last.opp}]):b.field;
   return {race,polls,here,last,latest,field,und:last?last.und:b.und};
@@ -197,9 +197,9 @@
   </section>`;
  }
  function caChartH(d,metric,compact=false){
-  const ballotSeries=metric==="you",rows=(ballotSeries?d.here:d.polls).slice(-16),valid=rows.filter(x=>Number.isFinite(x[metric]));
+  const ballotSeries=metric==="you",rows=(metric==="job"?d.polls:d.here).slice(-16),valid=rows.filter(x=>Number.isFinite(x[metric]));
   const title=ballotSeries?"Your ballot share":{nid:"Name recognition",fav:"Favorable opinion",job:"Job approval"}[metric];
-  if(valid.length<2)return `<section class="ca-chart"><h3>${title}</h3><p class="ca-note">${valid.length?qText(valid[0])+" · "+fmt(valid[0][metric])+". ":""}Two published readings are needed for a trend.${ballotSeries?" Only polls of this matchup count.":""}</p></section>`;
+  if(valid.length<2)return `<section class="ca-chart"><h3>${title}</h3><p class="ca-note">${valid.length?qText(valid[0])+" · "+fmt(valid[0][metric])+". ":""}Two published readings are needed for a trend.${metric!=="job"?" Only polls of this matchup count.":""}</p></section>`;
   const first=rows[0].q,last=rows.at(-1).q,span=Math.max(1,last-first);
   const px=q=>42+440*(q-first)/span,py=v=>148-clampPct(v)*1.32;
   const draw=(k,other)=>{
@@ -245,7 +245,7 @@
   return `<div class="ca-p-context"><span>${safe(G.me.nm)} · ${safe(pwRace().scope)}</span><span>${safe(dt())}</span></div>`;
  }
  function caPollOverview(d,mode){
-  const trend=`<section class="ca-panel ca-trend"><nav class="ca-p-subnav" aria-label="Trend measure">${caMetricButtons("metric",Object.entries(caMeasures),caState.series)}</nav>${caChartH(d,caState.series)}<p class="ca-note">${caState.series==="you"?"This matchup only.":"Across recorded races."} Up to 16 polls. Gaps indicate missing observations. Changes include sampling noise.</p></section>`;
+  const trend=`<section class="ca-panel ca-trend"><nav class="ca-p-subnav" aria-label="Trend measure">${caMetricButtons("metric",Object.entries(caMeasures),caState.series)}</nav>${caChartH(d,caState.series)}<p class="ca-note">${caState.series!=="job"?"This matchup only.":"Across recorded races."} Up to 16 polls. Gaps indicate missing observations. Changes include sampling noise.</p></section>`;
   const foot=`<details class="ca-method"><summary>How to read these figures</summary>
    <p>Ballot shares include undecided voters. Rounded results may not add to 100%. A dashed line tracks the opponent field, which can change across polls. The rating uses your recent margins against the main opponent, normalized to the two shares. It is not a forecast.</p>
    <p>${d.last&&Number.isFinite(d.last.moe)?`The latest sample has a margin of ±${d.last.moe} points per share. For a gap, allow roughly ±${(2*d.last.moe).toFixed(1)} points.`:"Estimates are not surveys and have no reported sampling error."} Approval in the summary is current. The approval chart uses published surveys.</p>
