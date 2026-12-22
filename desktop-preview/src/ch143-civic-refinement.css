@@ -24,7 +24,7 @@ html[data-graphics-sprint="1"][data-ch80] .shell main.view[data-screen="People"]
   line-height: 1.35;
 }
 html[data-graphics-sprint="1"][data-ch80] .shell main.view[data-screen="People"] .r80-bar :is(select,input,button) {
-  min-height: 34px;
+  min-height: 36px;
 }
 html[data-graphics-sprint="1"][data-ch80] .shell main.view[data-screen="People"] .r80-ws :is(button,input,select):focus-visible {
   outline: 2px solid #e5bd72 !important;
