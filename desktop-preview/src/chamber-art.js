@@ -126,7 +126,7 @@
  const caMeasures={you:"Ballot",nid:"Name ID",fav:"Favorable",job:"Approval"};
  function caRead(){
   const race=pwRace(),polls=G.pw||[],here=pwHere(race),last=here.at(-1),latest=last;
-  const b=last?null:pwBallot();
+  const b=last?null:pwDisplayBallot(pwBallot());
   const field=last?(last.f?.length?last.f.map(([nm,p,sh,you])=>({nm,p,sh,you})):[{nm:G.me.nm,sh:last.you,you:true},{nm:"Opponent",sh:last.opp}]):b.field;
   return {race,polls,here,last,latest,field,und:last?last.und:b.und};
  }

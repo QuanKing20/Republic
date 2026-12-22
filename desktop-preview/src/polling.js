@@ -60,6 +60,21 @@ function pwBallot(){const me=G.me,t=pwTrue(),R=pwRace(),h=h0(),indep=me.aff=="I"
  const mine=cands.find(c=>c.you),others=cands.filter(c=>!c.you).sort((x,y)=>y.sh-x.sh),top=R.C&&!(nat&&indep)?R.opp:null,main=(top&&others.find(c=>c.id==top.id))||others[0]||null;
  const two=mine?mine.sh:0;cands.forEach(c=>c.sh=c.sh*sc);
  return{you:mine?mine.sh:0,opp:main?main.sh:0,und,two,src,oppP:nat&&indep?(main?cand(R.C,main.p):null):R.opp||(main&&main.id?who(main.id):null),mainOpp:main,field:cands,k:R.k,yr:R.yr,ph:R.ph,scope:R.scope,rk:R.rk,prim:prim}}
+// Read-only display apportionment for unpublished estimates. Retain original
+// floating model shares and all recorded sample data; show integers totaling 100.
+function pwDisplayBallot(b){
+ const rows=b.field.map(c=>Number.isFinite(c.sh)&&c.sh>0?c.sh:0);
+ rows.push(Number.isFinite(b.und)&&b.und>0?b.und:0);
+ const total=rows.reduce((a,v)=>a+v,0);
+ if(!total)rows[rows.length-1]=100;
+ const denominator=total||100,quotas=rows.map(v=>v*100/denominator),shares=quotas.map(Math.floor);
+ const rank=quotas.map((v,i)=>({i,r:v-shares[i]})).sort((a,b)=>b.r-a.r||a.i-b.i);
+ const remaining=100-shares.reduce((a,v)=>a+v,0);
+ for(let n=0;n<remaining;n++)shares[rank[n].i]++;
+ const field=b.field.map((c,i)=>({...c,sh:shares[i]}));
+ const mine=b.field.findIndex(c=>c.you),other=b.field.indexOf(b.mainOpp);
+ return {...b,field,und:shares.at(-1),you:mine<0?0:shares[mine],opp:other<0?0:shares[other]};
+}
 // the sample behind a poll
 function pwSample(){const wide=G.off==2||pwRace().k=="gov"||pwRace().k=="pres"||pwRace().k=="uss",n=wide?800:400;return{n,moe:Math.round(196*Math.sqrt(.25/n)*10)/10}}
 // one published poll for this quarter (kept in G.pw, an optional field)
