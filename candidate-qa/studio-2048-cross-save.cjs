@@ -21,6 +21,6 @@ for(const cfg of [{st:"OH",pt:"D",sd:1219},{st:"TX",pt:"R",sd:43},{st:"AL",pt:"D
  assert.deepEqual(nextFaces,expected);
  assert.deepEqual(after.G.pf,before.G.pf);
  for(const k of ["m","r","o","mig"])assert.deepEqual(after.G.pf75[k],before.G.pf75[k],k);
- assert.equal(next("PFL.length"),254);
+ assert.equal(next("PFL.length"),268);
  console.log("PASS cross-build",cfg,oldFaces.length,"recorded portraits and age frames, RNG intact");
 }

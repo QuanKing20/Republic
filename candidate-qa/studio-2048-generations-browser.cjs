@@ -15,7 +15,7 @@ const server = require(path.join(root,"tools/runtime-profile/launch.cjs")).start
   p.on("response",r=>{if(r.status()>=400)errors.push(r.status()+" "+r.url())});
   await p.goto(server.url);
   await p.waitForFunction(()=>typeof newGame==="function"&&(!SB.enabled||(SB.ready&&!SB.pending&&!SB.busy)));
-  assert.deepEqual(await p.evaluate(()=>{startFresh();return [PFL.length,new Set(PFL.map(e=>e.i)).size]}),[254,254]);
+  assert.deepEqual(await p.evaluate(()=>{startFresh();return [PFL.length,new Set(PFL.map(e=>e.i)).size]}),[268,268]);
   await require("../tools/portrait-pilot/timeline.cjs")(p);
   await p.evaluate(()=>{startFresh();ngPid("unique05");NG.nm="Taylor Gray";wzSet(1)});
   const slider=p.locator("#ng-age");
@@ -54,8 +54,8 @@ const server = require(path.join(root,"tools/runtime-profile/launch.cjs")).start
   const selected=await p.evaluate(()=>{startFresh();ngPid("c102_36");NG.nm="Career Test";NG.st="OH";NG.sd="77";const cfg=cfgOf();newGame(cfg);const initial=pfFile(G.me);return [cfg.app.pid,initial,loadText(saveText()),pfFile(G.me),PFL.length]});
   assert.equal(selected[0],"c102_36");
   assert.match(selected[1],/^c102_36[a-g]$/);
-  assert.deepEqual(selected.slice(2),[true,selected[1],254]);
-  for(const id of ["studio2023","studio2024","studio2025","studio2026","studio2027","studio2028","studio2029","studio2030","studio2031","studio2032","studio2033","studio2034","studio2035","studio2036","studio2037","studio2038","studio2039","studio2040","studio2041","studio0017","studio0028","studio2042","studio2043","studio2044","studio2142","studio4101","pilot3001","pilot3002","pilot3003","pilot3004","pilot3005","pilot3006","pilot3007","pilot3008","pilot3009","pilot3010","pilot3011","pilot3012","pilot3013","pilot3014","pilot3015","pilot3016","pilot3017","pilot3018","pilot3019","pilot3020"]){
+  assert.deepEqual(selected.slice(2),[true,selected[1],268]);
+  for(const id of ["studio2023","studio2024","studio2025","studio2026","studio2027","studio2028","studio2029","studio2030","studio2031","studio2032","studio2033","studio2034","studio2035","studio2036","studio2037","studio2038","studio2039","studio2040","studio2041","studio0017","studio0028","studio2042","studio2043","studio2044","studio2142","studio4101","pilot3001","pilot3002","pilot3003","pilot3004","pilot3005","pilot3006","pilot3007","pilot3008","pilot3009","pilot3010","pilot3011","pilot3012","pilot3013","pilot3014","pilot3015","pilot3016","pilot3017","pilot3018","pilot3019","pilot3020","civic4201","civic4202","studio0015","studio0018","studio0019","studio0020","studio0022","studio0023","studio0024","studio2061","studio2062","studio2063","studio2064","civic4203"]){
   const newFrames=await p.evaluate(id=>{startFresh();ngPid(id);NG.nm="Studio Age QA";wzSet(1);return [...document.querySelectorAll("#ng-timeline img")].map(i=>i.getAttribute("src"))},id);
   assert.equal(newFrames.length,7);assert.ok(newFrames.every((f,i)=>f.endsWith(id+require("../tools/catalog-screen/review.json").find(e=>e.id===id).order[i]+".webp")));
   await p.locator("#ng-timeline img").evaluateAll(images=>Promise.all(images.map(i=>i.decode())));
