@@ -20,7 +20,14 @@ try{for(const [width,height,scale,ts] of [[1280,800,100,100],[1440,900,125,120],
   if(t==="Elections"){assert(after.header,"filing rail must exist");if(after.font<before.font)assert(after.header.h<before.header.h,"compact header must expose more office choices");}
   else{assert(after.form,"press search must exist");assert.equal(after.controls.length,6);assert.deepEqual(after.controls.map(x=>x.name),before.controls.map(x=>x.name));
    for(const c of after.controls)assert(c.w>=70&&c.h>=34,"usable control geometry "+JSON.stringify(c)+" at "+width+"/"+scale);
-   if(after.formCols!==before.formCols)assert(after.form.h<before.form.h,"compact search should reveal lead earlier");}
+   const countColumns=s=>s.formCols.trim().split(/\s+/).length;
+   const rowCount=s=>new Set(s.controls.map(c=>Math.round(c.y+c.h))).size;
+   assert(after.form.h<=before.form.h,"search form must never grow taller");
+   if(countColumns(after)!==countColumns(before)){
+    assert.equal(countColumns(before),2);assert.equal(countColumns(after),3);
+    assert(rowCount(after)<rowCount(before),"compact form must use fewer control rows");
+    assert(after.form.h<before.form.h,"compact search should reveal lead earlier");
+   }}
   delete before.text;delete before.save;delete after.text;delete after.save;rows.push({t,width,height,scale,ts,before,after});
  }
  assert.deepEqual(errors,[]);
