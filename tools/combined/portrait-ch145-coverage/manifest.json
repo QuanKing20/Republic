@@ -1,0 +1,1167 @@
+{
+  "schema": "republic-portrait-ch145-coverage/1",
+  "pin": "aa9614abc6947886206272fddb882d678404b88d",
+  "branch": "freebuff/ch145-coverage-art-1222",
+  "status": "staged only; independent review pending",
+  "baseTestPin": "aa9614abc6947886206272fddb882d678404b88d",
+  "models": {
+    "checkpoint": "sd_xl_base_1.0.safetensors",
+    "clip_vision": "CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors",
+    "ipadapter": "ip-adapter_sdxl_vit-h.safetensors"
+  },
+  "settings": {
+    "checkpoint": "sd_xl_base_1.0.safetensors",
+    "clip_vision": "CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors",
+    "ipadapter": "ip-adapter_sdxl_vit-h.safetensors",
+    "steps": 28,
+    "cfg": 6.5,
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "width": 640,
+    "height": 800,
+    "webp_quality": 90,
+    "webp_method": 6
+  },
+  "native": "640x800 WebP VP8 q90/m6 from native 640x800 SDXL generation (full frame, crop 0,0,640,800); no upscaling; no downloads; local ComfyUI port 8189 only",
+  "families": [
+    {
+      "id": "civic4304",
+      "metadata": {
+        "i": "civic4304",
+        "g": 0,
+        "sk": [
+          5
+        ],
+        "hc": 1,
+        "fh": 0,
+        "gl": 0,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "n": 7
+      },
+      "requestedGroup": "0:5:1:0:0",
+      "request": "feminine medium-dark skin (5), brown hair, no facial hair, no glasses",
+      "visualTraitsPlan": "deep medium-dark brown skin, rich brown complexion, brown-skinned woman with medium-dark brown skin, warm dark brown eyes, oval face, high cheekbones, soft natural brows, brown shoulder-length wavy hair, small gold stud earrings, burgundy blazer over a cream blouse",
+      "observedVisualTraits": "Assistant visual QA of all 7 native frames and thumbnails: medium-dark brown skin consistent across a-g; brown eyes; brown hair in a-e, gray hair in f, white-gray hair in g; burgundy blazer over a cream blouse; no glasses; no facial hair; no visible text or watermark. Chronology is broadly readable; the 22/28/38 early steps are subtle and the 70 to 85 late step is modest; independent review must judge.",
+      "frames": [
+        "proposals/civic4304a.webp",
+        "proposals/civic4304b.webp",
+        "proposals/civic4304c.webp",
+        "proposals/civic4304d.webp",
+        "proposals/civic4304e.webp",
+        "proposals/civic4304f.webp",
+        "proposals/civic4304g.webp"
+      ]
+    },
+    {
+      "id": "civic4305",
+      "metadata": {
+        "i": "civic4305",
+        "g": 0,
+        "sk": [
+          3
+        ],
+        "hc": 2,
+        "fh": 0,
+        "gl": 0,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "n": 7
+      },
+      "requestedGroup": "0:3:2:0:0",
+      "request": "feminine light-medium skin (3), red hair, no facial hair, no glasses",
+      "visualTraitsPlan": "light-medium warm skin with light freckles, green eyes, heart-shaped face, defined cheekbones, soft arched brows, natural red eyebrows, red shoulder-length wavy hair, small pearl stud earrings, forest green blazer over a cream blouse",
+      "observedVisualTraits": "Assistant visual QA of all 7 native frames and thumbnails: light-medium warm skin with light freckles; green eyes; vivid copper-red hair in a-e, white-gray hair in f and g; forest-green blazer/cardigan over a cream blouse; no glasses; no facial hair; no visible text or watermark. Chronology is broadly readable; 22/28/38 early steps are subtle, d/e hair wears a variant updo, and the f to g white-hair step is modest; independent review must judge.",
+      "frames": [
+        "proposals/civic4305a.webp",
+        "proposals/civic4305b.webp",
+        "proposals/civic4305c.webp",
+        "proposals/civic4305d.webp",
+        "proposals/civic4305e.webp",
+        "proposals/civic4305f.webp",
+        "proposals/civic4305g.webp"
+      ]
+    }
+  ],
+  "frames": [
+    {
+      "file": "proposals/civic4304a.webp",
+      "id": "civic4304",
+      "stage": "a",
+      "age": 22,
+      "width": 640,
+      "height": 800,
+      "bytes": 44248,
+      "sha256": "fd6bba40f0363802af0ac7505557fbc32dc4c65941e12ec5c330f38db9c8ee9e",
+      "sourceHash": "ecb7b8df24e0e09c20528c0cf040abb9f6e601a582d380e5c4e9411f1a8f4422",
+      "sourceSize": [
+        640,
+        800
+      ],
+      "crop": [
+        0,
+        0,
+        640,
+        800
+      ],
+      "upscaled": false,
+      "prompt": "very youthful young adult in her early twenties, smooth fresh skin with no lines, bright eyes, full youthful cheeks, no wrinkles, no gray hair, 21-year-old fictional 21-year-old dark-skinned brown woman, deep medium-dark brown skin, rich brown complexion, brown-skinned woman with medium-dark brown skin, warm dark brown eyes, oval face, high cheekbones, soft natural brows, brown shoulder-length wavy hair, clearly brown hair, warm chestnut brown hair, medium brown hair, clean-shaven smooth face, no facial hair, small gold stud earrings, burgundy blazer over a cream blouse, average shoulders, same facial features, same hair colour, same clothes, no gray hair, neutral composed expression, Realistic hand-painted oil portrait, classical commissioned political portrait, matte brushwork, visible fine oil texture, muted earth tones, subdued dark olive-brown mottled studio backdrop, close head and shoulders, soft directional light, calm serious expression, looking at the camera, dark tailored business clothes, no text, no letters, no initials, no signature, no watermark",
+      "negative": "cartoon, caricature, anime, vector, sketch, photo, glossy, plastic skin, neon, saturated colors, text, letters, initials, signature, artist mark, watermark, frame, border, cropped head, profile view, side view, three-quarter view, extra people, hands, arms, open mouth, teeth, distorted face, deformed, extra limbs, ugly, famous person, celebrity, uniform, hat, veil, hood, black and white, grayscale, desaturated, sepia, crossed arms, folded arms, hands in frame, glasses, eyeglasses, spectacles, sunglasses, beard, mustache, goatee, facial hair, beard stubble, middle-aged, mature face, wrinkles, facial lines, crow's feet, gray hair, aged skin, 35 years old, 40 years old, 50 years old, 60 years old, gaunt, caucasian, european, light complexion, fair skin, pale skin, light skin, white skin, porcelain skin, olive skin, tan skin, light brown skin, rosy pink cheeks, blonde hair, red hair, black hair",
+      "seed": 4304097,
+      "steps": 28,
+      "cfg": 6.5,
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 1.0,
+      "ip_weight": 0.45,
+      "anchorSource": "civic4304d.png",
+      "anchorSha256": "bab6f2c435f7b28a6f5fc5aac737fb1620688acb2a647cb0082508808a180777",
+      "seconds": 18.25,
+      "queueIdleWaitSeconds": 0.024,
+      "submittedUtc": "2026-12-22T22:07:44Z",
+      "generatedUtc": "2026-12-22T22:08:03Z",
+      "queueDepthAfterSubmit": [
+        1,
+        0
+      ],
+      "rawPng": "civic4304a.png",
+      "rawBytes": 691164,
+      "webpQuality": 90,
+      "webpMethod": 6,
+      "format": "WEBP"
+    },
+    {
+      "file": "proposals/civic4304b.webp",
+      "id": "civic4304",
+      "stage": "b",
+      "age": 28,
+      "width": 640,
+      "height": 800,
+      "bytes": 49898,
+      "sha256": "913b682b27788729162079b8deba414c567967e7003a6d98edf73cb272cfae2e",
+      "sourceHash": "f9b705fd70c417c6391dfd199bdd84e6c5004fc1a8e73e5537bd474971f01619",
+      "sourceSize": [
+        640,
+        800
+      ],
+      "crop": [
+        0,
+        0,
+        640,
+        800
+      ],
+      "upscaled": false,
+      "prompt": "young adult, smooth fresh skin, soft youthful facial volume, clear bright eyes, no wrinkles, no lines, no gray hair, 27-year-old fictional 27-year-old dark-skinned brown woman, deep medium-dark brown skin, rich brown complexion, brown-skinned woman with medium-dark brown skin, warm dark brown eyes, oval face, high cheekbones, soft natural brows, brown shoulder-length wavy hair, clearly brown hair, warm chestnut brown hair, medium brown hair, clean-shaven smooth face, no facial hair, small gold stud earrings, burgundy blazer over a cream blouse, average shoulders, same facial features, same hair colour, same clothes, no gray hair, neutral composed expression, Realistic hand-painted oil portrait, classical commissioned political portrait, matte brushwork, visible fine oil texture, muted earth tones, subdued dark olive-brown mottled studio backdrop, close head and shoulders, soft directional light, calm serious expression, looking at the camera, dark tailored business clothes, no text, no letters, no initials, no signature, no watermark",
+      "negative": "cartoon, caricature, anime, vector, sketch, photo, glossy, plastic skin, neon, saturated colors, text, letters, initials, signature, artist mark, watermark, frame, border, cropped head, profile view, side view, three-quarter view, extra people, hands, arms, open mouth, teeth, distorted face, deformed, extra limbs, ugly, famous person, celebrity, uniform, hat, veil, hood, black and white, grayscale, desaturated, sepia, crossed arms, folded arms, hands in frame, glasses, eyeglasses, spectacles, sunglasses, beard, mustache, goatee, facial hair, beard stubble, middle-aged, mature face, wrinkles, facial lines, crow's feet, gray hair, aged skin, 40 years old, 50 years old, 60 years old, caucasian, european, light complexion, fair skin, pale skin, light skin, white skin, porcelain skin, olive skin, tan skin, light brown skin, rosy pink cheeks, blonde hair, red hair, black hair",
+      "seed": 4304098,
+      "steps": 28,
+      "cfg": 6.5,
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 1.0,
+      "ip_weight": 0.4,
+      "anchorSource": "civic4304a.png",
+      "anchorSha256": "ecb7b8df24e0e09c20528c0cf040abb9f6e601a582d380e5c4e9411f1a8f4422",
+      "seconds": 18.15,
+      "queueIdleWaitSeconds": 0.012,
+      "submittedUtc": "2026-12-22T22:08:03Z",
+      "generatedUtc": "2026-12-22T22:08:21Z",
+      "queueDepthAfterSubmit": [
+        1,
+        0
+      ],
+      "rawPng": "civic4304b.png",
+      "rawBytes": 704574,
+      "webpQuality": 90,
+      "webpMethod": 6,
+      "format": "WEBP"
+    },
+    {
+      "file": "proposals/civic4304c.webp",
+      "id": "civic4304",
+      "stage": "c",
+      "age": 38,
+      "width": 640,
+      "height": 800,
+      "bytes": 53614,
+      "sha256": "582c5b87969744a10e63248d5dd38eca7b2572005cb485a097bedce70a6c69dd",
+      "sourceHash": "30351db88464bfcf8706bccd96340e41570c2aa28df2102f16f7a2f50a0454f8",
+      "sourceSize": [
+        640,
+        800
+      ],
+      "crop": [
+        0,
+        0,
+        640,
+        800
+      ],
+      "upscaled": false,
+      "prompt": "adult in her mid thirties, smooth skin with only faint expression lines, fresh face, no gray hair, 36-year-old fictional 36-year-old dark-skinned brown woman, deep medium-dark brown skin, rich brown complexion, brown-skinned woman with medium-dark brown skin, warm dark brown eyes, oval face, high cheekbones, soft natural brows, brown shoulder-length wavy hair, clearly brown hair, warm chestnut brown hair, medium brown hair, clean-shaven smooth face, no facial hair, small gold stud earrings, burgundy blazer over a cream blouse, average shoulders, same facial features, same hair colour, same clothes, no gray hair, neutral composed expression, Realistic hand-painted oil portrait, classical commissioned political portrait, matte brushwork, visible fine oil texture, muted earth tones, subdued dark olive-brown mottled studio backdrop, close head and shoulders, soft directional light, calm serious expression, looking at the camera, dark tailored business clothes, no text, no letters, no initials, no signature, no watermark",
+      "negative": "cartoon, caricature, anime, vector, sketch, photo, glossy, plastic skin, neon, saturated colors, text, letters, initials, signature, artist mark, watermark, frame, border, cropped head, profile view, side view, three-quarter view, extra people, hands, arms, open mouth, teeth, distorted face, deformed, extra limbs, ugly, famous person, celebrity, uniform, hat, veil, hood, black and white, grayscale, desaturated, sepia, crossed arms, folded arms, hands in frame, glasses, eyeglasses, spectacles, sunglasses, beard, mustache, goatee, facial hair, beard stubble, gray hair, old face, deep wrinkles, sagging skin, 50 years old, 60 years old, caucasian, european, light complexion, fair skin, pale skin, light skin, white skin, porcelain skin, olive skin, tan skin, light brown skin, rosy pink cheeks, blonde hair, red hair, black hair",
+      "seed": 4304099,
+      "steps": 28,
+      "cfg": 6.5,
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 1.0,
+      "ip_weight": 0.46,
+      "anchorSource": "civic4304a.png",
+      "anchorSha256": "ecb7b8df24e0e09c20528c0cf040abb9f6e601a582d380e5c4e9411f1a8f4422",
+      "seconds": 18.18,
+      "queueIdleWaitSeconds": 0.022,
+      "submittedUtc": "2026-12-22T22:08:21Z",
+      "generatedUtc": "2026-12-22T22:08:39Z",
+      "queueDepthAfterSubmit": [
+        1,
+        0
+      ],
+      "rawPng": "civic4304c.png",
+      "rawBytes": 721817,
+      "webpQuality": 90,
+      "webpMethod": 6,
+      "format": "WEBP"
+    },
+    {
+      "file": "proposals/civic4304d.webp",
+      "id": "civic4304",
+      "stage": "d",
+      "age": 48,
+      "width": 640,
+      "height": 800,
+      "bytes": 35948,
+      "sha256": "5ef0d7692f5300e9bae54e8b8c39b1fc390da0056191ed79b3215938479fc64e",
+      "sourceHash": "bab6f2c435f7b28a6f5fc5aac737fb1620688acb2a647cb0082508808a180777",
+      "sourceSize": [
+        640,
+        800
+      ],
+      "crop": [
+        0,
+        0,
+        640,
+        800
+      ],
+      "upscaled": false,
+      "prompt": "head and shoulders portrait of a fictional 44-year-old dark-skinned brown woman, deep medium-dark brown skin, rich brown complexion, brown-skinned woman with medium-dark brown skin, warm dark brown eyes, oval face, high cheekbones, soft natural brows, brown shoulder-length wavy hair, clearly brown hair, warm chestnut brown hair, medium brown hair, clean-shaven smooth face, no facial hair, small gold stud earrings, burgundy blazer over a cream blouse, average shoulders, 48 years old, mature adult face, natural middle-aged skin, composed expression, neutral composed expression, Realistic hand-painted oil portrait, classical commissioned political portrait, matte brushwork, visible fine oil texture, muted earth tones, subdued dark olive-brown mottled studio backdrop, close head and shoulders, soft directional light, calm serious expression, looking at the camera, dark tailored business clothes, no text, no letters, no initials, no signature, no watermark",
+      "negative": "cartoon, caricature, anime, vector, sketch, photo, glossy, plastic skin, neon, saturated colors, text, letters, initials, signature, artist mark, watermark, frame, border, cropped head, profile view, side view, three-quarter view, extra people, hands, arms, open mouth, teeth, distorted face, deformed, extra limbs, ugly, famous person, celebrity, uniform, hat, veil, hood, black and white, grayscale, desaturated, sepia, crossed arms, folded arms, hands in frame, glasses, eyeglasses, spectacles, sunglasses, beard, mustache, goatee, facial hair, beard stubble, caucasian, european, light complexion, fair skin, pale skin, light skin, white skin, porcelain skin, olive skin, tan skin, light brown skin, rosy pink cheeks, blonde hair, red hair, black hair",
+      "seed": 4304100,
+      "steps": 28,
+      "cfg": 6.5,
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 1.0,
+      "ip_weight": 0.0,
+      "anchorSource": null,
+      "anchorSha256": null,
+      "seconds": 10.74,
+      "queueIdleWaitSeconds": 0.001,
+      "submittedUtc": "2026-12-22T22:07:34Z",
+      "generatedUtc": "2026-12-22T22:07:44Z",
+      "queueDepthAfterSubmit": [
+        1,
+        0
+      ],
+      "rawPng": "civic4304d.png",
+      "rawBytes": 733230,
+      "webpQuality": 90,
+      "webpMethod": 6,
+      "format": "WEBP"
+    },
+    {
+      "file": "proposals/civic4304e.webp",
+      "id": "civic4304",
+      "stage": "e",
+      "age": 60,
+      "width": 640,
+      "height": 800,
+      "bytes": 45936,
+      "sha256": "2b8baece427956d2117ebd08ceeec22787f1e7d4f34ccf37d1bc2cccd8de7397",
+      "sourceHash": "327117f6edb63bbb41378b05e06932071d45d9ae647e4b7079ea17c9217b6c8c",
+      "sourceSize": [
+        640,
+        800
+      ],
+      "crop": [
+        0,
+        0,
+        640,
+        800
+      ],
+      "upscaled": false,
+      "prompt": "mature older adult, clear age lines around eyes and forehead, some gray at the temples, older skin, slightly looser jawline, 64-year-old fictional 64-year-old dark-skinned brown woman, deep medium-dark brown skin, rich brown complexion, brown-skinned woman with medium-dark brown skin, warm dark brown eyes, oval face, high cheekbones, soft natural brows, brown shoulder-length wavy hair with a little gray at the temples, clearly brown hair, clean-shaven smooth face, no facial hair, small gold stud earrings, burgundy blazer over a cream blouse, average shoulders, same facial features, same clothes, same hair colour with a little gray at the temples, neutral composed expression, Realistic hand-painted oil portrait, classical commissioned political portrait, matte brushwork, visible fine oil texture, muted earth tones, subdued dark olive-brown mottled studio backdrop, close head and shoulders, soft directional light, calm serious expression, looking at the camera, dark tailored business clothes, no text, no letters, no initials, no signature, no watermark",
+      "negative": "cartoon, caricature, anime, vector, sketch, photo, glossy, plastic skin, neon, saturated colors, text, letters, initials, signature, artist mark, watermark, frame, border, cropped head, profile view, side view, three-quarter view, extra people, hands, arms, open mouth, teeth, distorted face, deformed, extra limbs, ugly, famous person, celebrity, uniform, hat, veil, hood, black and white, grayscale, desaturated, sepia, crossed arms, folded arms, hands in frame, glasses, eyeglasses, spectacles, sunglasses, beard, mustache, goatee, facial hair, beard stubble, young face, smooth skin, 30 years old, 35 years old, 40 years old, 45 years old, caucasian, european, light complexion, fair skin, pale skin, light skin, white skin, porcelain skin, olive skin, tan skin, light brown skin, rosy pink cheeks, blonde hair, red hair, black hair",
+      "seed": 4304101,
+      "steps": 28,
+      "cfg": 6.5,
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 1.0,
+      "ip_weight": 0.4,
+      "anchorSource": "civic4304d.png",
+      "anchorSha256": "bab6f2c435f7b28a6f5fc5aac737fb1620688acb2a647cb0082508808a180777",
+      "seconds": 18.2,
+      "queueIdleWaitSeconds": 0.025,
+      "submittedUtc": "2026-12-22T22:08:39Z",
+      "generatedUtc": "2026-12-22T22:08:58Z",
+      "queueDepthAfterSubmit": [
+        1,
+        0
+      ],
+      "rawPng": "civic4304e.png",
+      "rawBytes": 723701,
+      "webpQuality": 90,
+      "webpMethod": 6,
+      "format": "WEBP"
+    },
+    {
+      "file": "proposals/civic4304f.webp",
+      "id": "civic4304",
+      "stage": "f",
+      "age": 70,
+      "width": 640,
+      "height": 800,
+      "bytes": 43462,
+      "sha256": "fdc59583bf49d7ec99001e331e1c086744d9d399bec4521bffe08acdb486f25b",
+      "sourceHash": "086d82a9df1d7ff194f333b6634e1d83407eff5b1d8e56599a83db6036206229",
+      "sourceSize": [
+        640,
+        800
+      ],
+      "crop": [
+        0,
+        0,
+        640,
+        800
+      ],
+      "upscaled": false,
+      "prompt": "elderly person, deep forehead wrinkles, crow's feet, sagging cheeks and jaw, thin lips, age spots, gray hair, 78-year-old fictional 78-year-old dark-skinned brown woman, deep medium-dark brown skin, rich brown complexion, brown-skinned woman with medium-dark brown skin, warm dark brown eyes, oval face, high cheekbones, soft natural brows, gray shoulder-length wavy hair, clean-shaven smooth face, no facial hair, small gold stud earrings, burgundy blazer over a cream blouse, average shoulders, same facial features, same clothes, gray hair, neutral composed expression, Realistic hand-painted oil portrait, classical commissioned political portrait, matte brushwork, visible fine oil texture, muted earth tones, subdued dark olive-brown mottled studio backdrop, close head and shoulders, soft directional light, calm serious expression, looking at the camera, dark tailored business clothes, no text, no letters, no initials, no signature, no watermark",
+      "negative": "cartoon, caricature, anime, vector, sketch, photo, glossy, plastic skin, neon, saturated colors, text, letters, initials, signature, artist mark, watermark, frame, border, cropped head, profile view, side view, three-quarter view, extra people, hands, arms, open mouth, teeth, distorted face, deformed, extra limbs, ugly, famous person, celebrity, uniform, hat, veil, hood, black and white, grayscale, desaturated, sepia, crossed arms, folded arms, hands in frame, glasses, eyeglasses, spectacles, sunglasses, beard, mustache, goatee, facial hair, beard stubble, young face, smooth skin, 40 years old, 50 years old, 55 years old, middle-aged, caucasian, european, light complexion, fair skin, pale skin, light skin, white skin, porcelain skin, olive skin, tan skin, light brown skin, rosy pink cheeks, brown hair, black hair, red hair",
+      "seed": 4304102,
+      "steps": 28,
+      "cfg": 6.5,
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 1.0,
+      "ip_weight": 0.22,
+      "anchorSource": "civic4304d.png",
+      "anchorSha256": "bab6f2c435f7b28a6f5fc5aac737fb1620688acb2a647cb0082508808a180777",
+      "seconds": 18.19,
+      "queueIdleWaitSeconds": 0.016,
+      "submittedUtc": "2026-12-22T22:08:58Z",
+      "generatedUtc": "2026-12-22T22:09:16Z",
+      "queueDepthAfterSubmit": [
+        1,
+        0
+      ],
+      "rawPng": "civic4304f.png",
+      "rawBytes": 720773,
+      "webpQuality": 90,
+      "webpMethod": 6,
+      "format": "WEBP"
+    },
+    {
+      "file": "proposals/civic4304g.webp",
+      "id": "civic4304",
+      "stage": "g",
+      "age": 85,
+      "width": 640,
+      "height": 800,
+      "bytes": 77894,
+      "sha256": "32b17fb3e444ee4ba1f8461533e284a53be216325c8b9f35859950c7f753842c",
+      "sourceHash": "6685aade77a5de64919730d8ee7073337e82189968de8504826b04edf9362711",
+      "sourceSize": [
+        640,
+        800
+      ],
+      "crop": [
+        0,
+        0,
+        640,
+        800
+      ],
+      "upscaled": false,
+      "prompt": "extremely old frail elderly person, heavily wrinkled ancient face, loose sagging skin folds, deep forehead furrows, drooping eyelids, sunken cheeks, thin lips, liver spots, thin papery skin, snowy white hair, near end of life, wearing a burgundy blazer over a cream blouse, same head and shoulders framing and scale as the other stages, 95-year-old fictional 95-year-old dark-skinned brown woman, deep medium-dark brown skin, rich brown complexion, brown-skinned woman with medium-dark brown skin, warm dark brown eyes, oval face, high cheekbones, soft natural brows, white shoulder-length wavy hair, clean-shaven smooth face, no facial hair, small gold stud earrings, burgundy blazer over a cream blouse, average shoulders, same facial features, same clothes, white hair, frail stooped elderly, neutral composed expression, Realistic hand-painted oil portrait, classical commissioned political portrait, matte brushwork, visible fine oil texture, muted earth tones, subdued dark olive-brown mottled studio backdrop, close head and shoulders, soft directional light, calm serious expression, looking at the camera, dark tailored business clothes, no text, no letters, no initials, no signature, no watermark",
+      "negative": "cartoon, caricature, anime, vector, sketch, photo, glossy, plastic skin, neon, saturated colors, text, letters, initials, signature, artist mark, watermark, frame, border, cropped head, profile view, side view, three-quarter view, extra people, hands, arms, open mouth, teeth, distorted face, deformed, extra limbs, ugly, famous person, celebrity, uniform, hat, veil, hood, black and white, grayscale, desaturated, sepia, crossed arms, folded arms, hands in frame, glasses, eyeglasses, spectacles, sunglasses, beard, mustache, goatee, facial hair, beard stubble, young face, smooth skin, youthful, 40 years old, 50 years old, 60 years old, 70 years old, 75 years old, middle-aged, muscular, handsome, 80 years old, caucasian, european, light complexion, fair skin, pale skin, light skin, white skin, porcelain skin, olive skin, tan skin, light brown skin, rosy pink cheeks, brown hair, dark hair, black hair, red hair, beige cardigan, tan jacket, brown cardigan, cream cardigan, giant face, extreme close-up, cropped shoulders",
+      "seed": 4304108,
+      "steps": 28,
+      "cfg": 6.5,
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 1.0,
+      "ip_weight": 0.14,
+      "anchorSource": "civic4304d.png",
+      "anchorSha256": "bab6f2c435f7b28a6f5fc5aac737fb1620688acb2a647cb0082508808a180777",
+      "seconds": 21.25,
+      "queueIdleWaitSeconds": 0.012,
+      "submittedUtc": "2026-12-22T22:13:24Z",
+      "generatedUtc": "2026-12-22T22:13:46Z",
+      "queueDepthAfterSubmit": [
+        1,
+        0
+      ],
+      "rawPng": "civic4304g.png",
+      "rawBytes": 853559,
+      "webpQuality": 90,
+      "webpMethod": 6,
+      "format": "WEBP"
+    },
+    {
+      "file": "proposals/civic4305a.webp",
+      "id": "civic4305",
+      "stage": "a",
+      "age": 22,
+      "width": 640,
+      "height": 800,
+      "bytes": 48044,
+      "sha256": "11c5e7c2ed3c6ae2190a3ce30564ee1f2c3ee0f44c0cc40ffcd6fe192b2603a7",
+      "sourceHash": "c31797dd2e0111c24e502cb85c9e69bb082bb6f9274f7dcbee22bf940eafb18a",
+      "sourceSize": [
+        640,
+        800
+      ],
+      "crop": [
+        0,
+        0,
+        640,
+        800
+      ],
+      "upscaled": false,
+      "prompt": "very youthful young adult in her early twenties, smooth fresh skin with no lines, bright eyes, full youthful cheeks, no wrinkles, no gray hair, 21-year-old fictional 21-year-old woman, light-medium warm skin with light freckles, green eyes, heart-shaped face, defined cheekbones, soft arched brows, natural red eyebrows, red shoulder-length wavy hair, vivid copper red hair, clearly red hair, bright auburn red hair, clean-shaven smooth face, no facial hair, small pearl stud earrings, forest green blazer over a cream blouse, average shoulders, same facial features, same hair colour, same clothes, no gray hair, neutral composed expression, Realistic hand-painted oil portrait, classical commissioned political portrait, matte brushwork, visible fine oil texture, muted earth tones, subdued dark olive-brown mottled studio backdrop, close head and shoulders, soft directional light, calm serious expression, looking at the camera, dark tailored business clothes, no text, no letters, no initials, no signature, no watermark",
+      "negative": "cartoon, caricature, anime, vector, sketch, photo, glossy, plastic skin, neon, saturated colors, text, letters, initials, signature, artist mark, watermark, frame, border, cropped head, profile view, side view, three-quarter view, extra people, hands, arms, open mouth, teeth, distorted face, deformed, extra limbs, ugly, famous person, celebrity, uniform, hat, veil, hood, black and white, grayscale, desaturated, sepia, crossed arms, folded arms, hands in frame, glasses, eyeglasses, spectacles, sunglasses, beard, mustache, goatee, facial hair, beard stubble, middle-aged, mature face, wrinkles, facial lines, crow's feet, gray hair, aged skin, 35 years old, 40 years old, 50 years old, 60 years old, gaunt, brown hair, dark hair, black hair, blonde hair, dark eyebrows, burgundy blazer, red jacket, turtleneck, high collar",
+      "seed": 4305097,
+      "steps": 28,
+      "cfg": 6.5,
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 1.0,
+      "ip_weight": 0.45,
+      "anchorSource": "civic4305d.png",
+      "anchorSha256": "9a04fee8230dd9c1da5e5a9b8b5b328af4c0f88ea17997089993f7308a3dd6e0",
+      "seconds": 18.19,
+      "queueIdleWaitSeconds": 0.021,
+      "submittedUtc": "2026-12-22T22:09:45Z",
+      "generatedUtc": "2026-12-22T22:10:03Z",
+      "queueDepthAfterSubmit": [
+        1,
+        0
+      ],
+      "rawPng": "civic4305a.png",
+      "rawBytes": 740391,
+      "webpQuality": 90,
+      "webpMethod": 6,
+      "format": "WEBP"
+    },
+    {
+      "file": "proposals/civic4305b.webp",
+      "id": "civic4305",
+      "stage": "b",
+      "age": 28,
+      "width": 640,
+      "height": 800,
+      "bytes": 57022,
+      "sha256": "73bc301c150da724f545e5ebaad15a26840686d7460ef75b34d1b193d25a30c4",
+      "sourceHash": "df35d73cf1e2cfd7fa093865c53a4b2575879154e69662dbe338058dabef86a4",
+      "sourceSize": [
+        640,
+        800
+      ],
+      "crop": [
+        0,
+        0,
+        640,
+        800
+      ],
+      "upscaled": false,
+      "prompt": "young adult, smooth fresh skin, soft youthful facial volume, clear bright eyes, no wrinkles, no lines, no gray hair, 27-year-old fictional 27-year-old woman, light-medium warm skin with light freckles, green eyes, heart-shaped face, defined cheekbones, soft arched brows, natural red eyebrows, red shoulder-length wavy hair, vivid copper red hair, clearly red hair, bright auburn red hair, clean-shaven smooth face, no facial hair, small pearl stud earrings, forest green blazer over a cream blouse, average shoulders, same facial features, same hair colour, same clothes, no gray hair, neutral composed expression, Realistic hand-painted oil portrait, classical commissioned political portrait, matte brushwork, visible fine oil texture, muted earth tones, subdued dark olive-brown mottled studio backdrop, close head and shoulders, soft directional light, calm serious expression, looking at the camera, dark tailored business clothes, no text, no letters, no initials, no signature, no watermark",
+      "negative": "cartoon, caricature, anime, vector, sketch, photo, glossy, plastic skin, neon, saturated colors, text, letters, initials, signature, artist mark, watermark, frame, border, cropped head, profile view, side view, three-quarter view, extra people, hands, arms, open mouth, teeth, distorted face, deformed, extra limbs, ugly, famous person, celebrity, uniform, hat, veil, hood, black and white, grayscale, desaturated, sepia, crossed arms, folded arms, hands in frame, glasses, eyeglasses, spectacles, sunglasses, beard, mustache, goatee, facial hair, beard stubble, middle-aged, mature face, wrinkles, facial lines, crow's feet, gray hair, aged skin, 40 years old, 50 years old, 60 years old, brown hair, dark hair, black hair, blonde hair, dark eyebrows, burgundy blazer, red jacket, turtleneck, high collar",
+      "seed": 4305098,
+      "steps": 28,
+      "cfg": 6.5,
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 1.0,
+      "ip_weight": 0.4,
+      "anchorSource": "civic4305a.png",
+      "anchorSha256": "c31797dd2e0111c24e502cb85c9e69bb082bb6f9274f7dcbee22bf940eafb18a",
+      "seconds": 18.25,
+      "queueIdleWaitSeconds": 0.014,
+      "submittedUtc": "2026-12-22T22:10:03Z",
+      "generatedUtc": "2026-12-22T22:10:21Z",
+      "queueDepthAfterSubmit": [
+        1,
+        0
+      ],
+      "rawPng": "civic4305b.png",
+      "rawBytes": 730983,
+      "webpQuality": 90,
+      "webpMethod": 6,
+      "format": "WEBP"
+    },
+    {
+      "file": "proposals/civic4305c.webp",
+      "id": "civic4305",
+      "stage": "c",
+      "age": 38,
+      "width": 640,
+      "height": 800,
+      "bytes": 53386,
+      "sha256": "43374283bad6ed9c2082f5267fdb928488f8a5fc2037e9016ae3e3ef37b01e7e",
+      "sourceHash": "1e125fa2f2d59c7a320bec08d4c1ee5fcbb674e77f0cfd561972537044d52f61",
+      "sourceSize": [
+        640,
+        800
+      ],
+      "crop": [
+        0,
+        0,
+        640,
+        800
+      ],
+      "upscaled": false,
+      "prompt": "adult in her mid thirties, smooth skin with only faint expression lines, fresh face, no gray hair, 36-year-old fictional 36-year-old woman, light-medium warm skin with light freckles, green eyes, heart-shaped face, defined cheekbones, soft arched brows, natural red eyebrows, red shoulder-length wavy hair, vivid copper red hair, clearly red hair, bright auburn red hair, clean-shaven smooth face, no facial hair, small pearl stud earrings, forest green blazer over a cream blouse, average shoulders, same facial features, same hair colour, same clothes, no gray hair, neutral composed expression, Realistic hand-painted oil portrait, classical commissioned political portrait, matte brushwork, visible fine oil texture, muted earth tones, subdued dark olive-brown mottled studio backdrop, close head and shoulders, soft directional light, calm serious expression, looking at the camera, dark tailored business clothes, no text, no letters, no initials, no signature, no watermark",
+      "negative": "cartoon, caricature, anime, vector, sketch, photo, glossy, plastic skin, neon, saturated colors, text, letters, initials, signature, artist mark, watermark, frame, border, cropped head, profile view, side view, three-quarter view, extra people, hands, arms, open mouth, teeth, distorted face, deformed, extra limbs, ugly, famous person, celebrity, uniform, hat, veil, hood, black and white, grayscale, desaturated, sepia, crossed arms, folded arms, hands in frame, glasses, eyeglasses, spectacles, sunglasses, beard, mustache, goatee, facial hair, beard stubble, gray hair, old face, deep wrinkles, sagging skin, 50 years old, 60 years old, brown hair, dark hair, black hair, blonde hair, dark eyebrows, burgundy blazer, red jacket, turtleneck, high collar",
+      "seed": 4305099,
+      "steps": 28,
+      "cfg": 6.5,
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 1.0,
+      "ip_weight": 0.46,
+      "anchorSource": "civic4305a.png",
+      "anchorSha256": "c31797dd2e0111c24e502cb85c9e69bb082bb6f9274f7dcbee22bf940eafb18a",
+      "seconds": 18.2,
+      "queueIdleWaitSeconds": 0.012,
+      "submittedUtc": "2026-12-22T22:10:21Z",
+      "generatedUtc": "2026-12-22T22:10:40Z",
+      "queueDepthAfterSubmit": [
+        1,
+        0
+      ],
+      "rawPng": "civic4305c.png",
+      "rawBytes": 712774,
+      "webpQuality": 90,
+      "webpMethod": 6,
+      "format": "WEBP"
+    },
+    {
+      "file": "proposals/civic4305d.webp",
+      "id": "civic4305",
+      "stage": "d",
+      "age": 48,
+      "width": 640,
+      "height": 800,
+      "bytes": 41086,
+      "sha256": "3970956da64fd055b7c7886fe3be05fc0dbe41083541437a2724d6017aae1901",
+      "sourceHash": "9a04fee8230dd9c1da5e5a9b8b5b328af4c0f88ea17997089993f7308a3dd6e0",
+      "sourceSize": [
+        640,
+        800
+      ],
+      "crop": [
+        0,
+        0,
+        640,
+        800
+      ],
+      "upscaled": false,
+      "prompt": "head and shoulders portrait of a fictional 44-year-old woman, light-medium warm skin with light freckles, green eyes, heart-shaped face, defined cheekbones, soft arched brows, natural red eyebrows, red shoulder-length wavy hair, vivid copper red hair, clearly red hair, bright auburn red hair, clean-shaven smooth face, no facial hair, small pearl stud earrings, forest green blazer over a cream blouse, average shoulders, 48 years old, mature adult face, natural middle-aged skin, composed expression, neutral composed expression, Realistic hand-painted oil portrait, classical commissioned political portrait, matte brushwork, visible fine oil texture, muted earth tones, subdued dark olive-brown mottled studio backdrop, close head and shoulders, soft directional light, calm serious expression, looking at the camera, dark tailored business clothes, no text, no letters, no initials, no signature, no watermark",
+      "negative": "cartoon, caricature, anime, vector, sketch, photo, glossy, plastic skin, neon, saturated colors, text, letters, initials, signature, artist mark, watermark, frame, border, cropped head, profile view, side view, three-quarter view, extra people, hands, arms, open mouth, teeth, distorted face, deformed, extra limbs, ugly, famous person, celebrity, uniform, hat, veil, hood, black and white, grayscale, desaturated, sepia, crossed arms, folded arms, hands in frame, glasses, eyeglasses, spectacles, sunglasses, beard, mustache, goatee, facial hair, beard stubble, brown hair, dark hair, black hair, blonde hair, dark eyebrows, burgundy blazer, red jacket, turtleneck, high collar",
+      "seed": 4305100,
+      "steps": 28,
+      "cfg": 6.5,
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 1.0,
+      "ip_weight": 0.0,
+      "anchorSource": null,
+      "anchorSha256": null,
+      "seconds": 10.64,
+      "queueIdleWaitSeconds": 0.001,
+      "submittedUtc": "2026-12-22T22:09:34Z",
+      "generatedUtc": "2026-12-22T22:09:45Z",
+      "queueDepthAfterSubmit": [
+        1,
+        0
+      ],
+      "rawPng": "civic4305d.png",
+      "rawBytes": 750852,
+      "webpQuality": 90,
+      "webpMethod": 6,
+      "format": "WEBP"
+    },
+    {
+      "file": "proposals/civic4305e.webp",
+      "id": "civic4305",
+      "stage": "e",
+      "age": 60,
+      "width": 640,
+      "height": 800,
+      "bytes": 47272,
+      "sha256": "10f1937d99057fccf61bdb0352f8369924dd2bf38178939e8252a7596f76b422",
+      "sourceHash": "62d7ca83e0083322f08294d9edf7377fa79638d4563a7e31f32cdd3025d78173",
+      "sourceSize": [
+        640,
+        800
+      ],
+      "crop": [
+        0,
+        0,
+        640,
+        800
+      ],
+      "upscaled": false,
+      "prompt": "mature older adult, clear age lines around eyes and forehead, some gray at the temples, older skin, slightly looser jawline, 64-year-old fictional 64-year-old woman, light-medium warm skin with light freckles, green eyes, heart-shaped face, defined cheekbones, soft arched brows, natural red eyebrows, red shoulder-length wavy hair with a little gray at the temples, clearly red hair, clean-shaven smooth face, no facial hair, small pearl stud earrings, forest green blazer over a cream blouse, average shoulders, same facial features, same clothes, same hair colour with a little gray at the temples, neutral composed expression, Realistic hand-painted oil portrait, classical commissioned political portrait, matte brushwork, visible fine oil texture, muted earth tones, subdued dark olive-brown mottled studio backdrop, close head and shoulders, soft directional light, calm serious expression, looking at the camera, dark tailored business clothes, no text, no letters, no initials, no signature, no watermark",
+      "negative": "cartoon, caricature, anime, vector, sketch, photo, glossy, plastic skin, neon, saturated colors, text, letters, initials, signature, artist mark, watermark, frame, border, cropped head, profile view, side view, three-quarter view, extra people, hands, arms, open mouth, teeth, distorted face, deformed, extra limbs, ugly, famous person, celebrity, uniform, hat, veil, hood, black and white, grayscale, desaturated, sepia, crossed arms, folded arms, hands in frame, glasses, eyeglasses, spectacles, sunglasses, beard, mustache, goatee, facial hair, beard stubble, young face, smooth skin, 30 years old, 35 years old, 40 years old, 45 years old, brown hair, dark hair, black hair, blonde hair, burgundy blazer, red jacket, turtleneck, high collar",
+      "seed": 4305101,
+      "steps": 28,
+      "cfg": 6.5,
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 1.0,
+      "ip_weight": 0.4,
+      "anchorSource": "civic4305d.png",
+      "anchorSha256": "9a04fee8230dd9c1da5e5a9b8b5b328af4c0f88ea17997089993f7308a3dd6e0",
+      "seconds": 18.2,
+      "queueIdleWaitSeconds": 0.019,
+      "submittedUtc": "2026-12-22T22:10:40Z",
+      "generatedUtc": "2026-12-22T22:10:58Z",
+      "queueDepthAfterSubmit": [
+        1,
+        0
+      ],
+      "rawPng": "civic4305e.png",
+      "rawBytes": 743578,
+      "webpQuality": 90,
+      "webpMethod": 6,
+      "format": "WEBP"
+    },
+    {
+      "file": "proposals/civic4305f.webp",
+      "id": "civic4305",
+      "stage": "f",
+      "age": 70,
+      "width": 640,
+      "height": 800,
+      "bytes": 40338,
+      "sha256": "e48ab3524601f3c605ee6bf2d59e28914c6fe114550a42e1ff744da73916263a",
+      "sourceHash": "debd5950c8f1ee8ae588b11adf135ebcb366aa710fa2602b49f80ac39ffce9ae",
+      "sourceSize": [
+        640,
+        800
+      ],
+      "crop": [
+        0,
+        0,
+        640,
+        800
+      ],
+      "upscaled": false,
+      "prompt": "elderly person, deep forehead wrinkles, crow's feet, sagging cheeks and jaw, thin lips, age spots, gray hair, 78-year-old fictional 78-year-old woman, light-medium warm skin with light freckles, green eyes, heart-shaped face, defined cheekbones, soft arched brows, natural red eyebrows, gray shoulder-length wavy hair, clean-shaven smooth face, no facial hair, small pearl stud earrings, forest green blazer over a cream blouse, average shoulders, same facial features, same clothes, gray hair, neutral composed expression, Realistic hand-painted oil portrait, classical commissioned political portrait, matte brushwork, visible fine oil texture, muted earth tones, subdued dark olive-brown mottled studio backdrop, close head and shoulders, soft directional light, calm serious expression, looking at the camera, dark tailored business clothes, no text, no letters, no initials, no signature, no watermark",
+      "negative": "cartoon, caricature, anime, vector, sketch, photo, glossy, plastic skin, neon, saturated colors, text, letters, initials, signature, artist mark, watermark, frame, border, cropped head, profile view, side view, three-quarter view, extra people, hands, arms, open mouth, teeth, distorted face, deformed, extra limbs, ugly, famous person, celebrity, uniform, hat, veil, hood, black and white, grayscale, desaturated, sepia, crossed arms, folded arms, hands in frame, glasses, eyeglasses, spectacles, sunglasses, beard, mustache, goatee, facial hair, beard stubble, young face, smooth skin, 40 years old, 50 years old, 55 years old, middle-aged, red hair, brown hair, dark hair, black hair, burgundy blazer, red jacket, turtleneck, high collar",
+      "seed": 4305102,
+      "steps": 28,
+      "cfg": 6.5,
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 1.0,
+      "ip_weight": 0.22,
+      "anchorSource": "civic4305d.png",
+      "anchorSha256": "9a04fee8230dd9c1da5e5a9b8b5b328af4c0f88ea17997089993f7308a3dd6e0",
+      "seconds": 18.25,
+      "queueIdleWaitSeconds": 0.025,
+      "submittedUtc": "2026-12-22T22:10:58Z",
+      "generatedUtc": "2026-12-22T22:11:16Z",
+      "queueDepthAfterSubmit": [
+        1,
+        0
+      ],
+      "rawPng": "civic4305f.png",
+      "rawBytes": 717632,
+      "webpQuality": 90,
+      "webpMethod": 6,
+      "format": "WEBP"
+    },
+    {
+      "file": "proposals/civic4305g.webp",
+      "id": "civic4305",
+      "stage": "g",
+      "age": 85,
+      "width": 640,
+      "height": 800,
+      "bytes": 39310,
+      "sha256": "a77f8a61404b6a1d918dfdcd26f6b7d71dd473850120a01e31746fd8cf4b45be",
+      "sourceHash": "d1e38c6e68cf60ffa9b076488069abd703ba939cdede155aad894a7e2aeb08d8",
+      "sourceSize": [
+        640,
+        800
+      ],
+      "crop": [
+        0,
+        0,
+        640,
+        800
+      ],
+      "upscaled": false,
+      "prompt": "head and shoulders portrait of a very old gaunt 88-year-old fictional woman with light-medium warm skin, faint freckles, green eyes, heart-shaped face, hollow sunken cheeks, deep forehead wrinkles, crow's feet, sagging jawline, age spots, thin lips, papery wrinkled skin, white shoulder-length wavy hair, white hair, elderly white hair, clean-shaven smooth face, no facial hair, small pearl stud earrings, forest green blazer over a cream blouse, average shoulders, same facial features, same clothes, frail stooped elderly, neutral composed expression, Realistic hand-painted oil portrait, classical commissioned political portrait, matte brushwork, visible fine oil texture, muted earth tones, subdued dark olive-brown mottled studio backdrop, close head and shoulders, soft directional light, calm serious expression, looking at the camera, dark tailored business clothes, no text, no letters, no initials, no signature, no watermark",
+      "negative": "cartoon, caricature, anime, vector, sketch, photo, glossy, plastic skin, neon, saturated colors, text, letters, initials, signature, artist mark, watermark, frame, border, cropped head, profile view, side view, three-quarter view, extra people, hands, arms, open mouth, teeth, distorted face, deformed, extra limbs, ugly, famous person, celebrity, uniform, hat, veil, hood, black and white, grayscale, desaturated, sepia, crossed arms, folded arms, hands in frame, glasses, eyeglasses, spectacles, sunglasses, beard, mustache, goatee, facial hair, beard stubble, young face, smooth skin, youthful, 40 years old, 50 years old, 60 years old, 70 years old, 75 years old, middle-aged, muscular, handsome, 80 years old, red hair, brown hair, black hair, burgundy blazer, red jacket, turtleneck, high collar, brown hair, black hair, auburn hair, red hair, dark hair, necklace, pearl necklace, dangling earrings, drop earrings, beige cardigan, tan jacket, cream shawl, shawl, 50 years old, 60 years old, 65 years old, 70 years old, 75 years old, 80 years old",
+      "seed": 4305132,
+      "steps": 28,
+      "cfg": 6.5,
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 1.0,
+      "ip_weight": 0.15,
+      "anchorSource": "civic4305d.png",
+      "anchorSha256": "9a04fee8230dd9c1da5e5a9b8b5b328af4c0f88ea17997089993f7308a3dd6e0",
+      "seconds": 19.72,
+      "queueIdleWaitSeconds": 0.011,
+      "submittedUtc": "2026-12-22T22:14:52Z",
+      "generatedUtc": "2026-12-22T22:15:12Z",
+      "queueDepthAfterSubmit": [
+        1,
+        0
+      ],
+      "rawPng": "civic4305g.png",
+      "rawBytes": 725309,
+      "webpQuality": 90,
+      "webpMethod": 6,
+      "format": "WEBP"
+    }
+  ],
+  "attempts": {
+    "files": 14,
+    "totalGenerated": 30,
+    "totalGenerationSeconds": 577.08,
+    "totalSharedQueueWaitSeconds": 0.35,
+    "perFile": [
+      {
+        "file": "civic4304a.webp",
+        "attempts": 2,
+        "acceptedSha256": "fd6bba40f0363802af0ac7505557fbc32dc4c65941e12ec5c330f38db9c8ee9e",
+        "secondsTotal": 41.32,
+        "acceptedSeconds": 18.25,
+        "history": [
+          {
+            "pass_file": "receipts-pass1.json",
+            "sha256": "21b56abe408d860849b1f8d454fbe3130c95a4849959bd4b53e4d9f06d2ddebf",
+            "seconds": 23.07,
+            "seed": 4304097,
+            "ip_weight": 0.45,
+            "shared_queue_idle_wait_seconds": 0.012,
+            "generated_utc": "2026-12-22T21:59:53Z"
+          },
+          {
+            "pass_file": "receipts-pass2.json",
+            "sha256": "fd6bba40f0363802af0ac7505557fbc32dc4c65941e12ec5c330f38db9c8ee9e",
+            "seconds": 18.25,
+            "seed": 4304097,
+            "ip_weight": 0.45,
+            "shared_queue_idle_wait_seconds": 0.024,
+            "generated_utc": "2026-12-22T22:08:03Z"
+          }
+        ]
+      },
+      {
+        "file": "civic4304b.webp",
+        "attempts": 2,
+        "acceptedSha256": "913b682b27788729162079b8deba414c567967e7003a6d98edf73cb272cfae2e",
+        "secondsTotal": 40.87,
+        "acceptedSeconds": 18.15,
+        "history": [
+          {
+            "pass_file": "receipts-pass1.json",
+            "sha256": "d13dd719859c8ac5c1b6b2e0be2bc47bac01af8b1a667a445f2ed62deefc89bf",
+            "seconds": 22.72,
+            "seed": 4304098,
+            "ip_weight": 0.4,
+            "shared_queue_idle_wait_seconds": 0.001,
+            "generated_utc": "2026-12-22T22:00:16Z"
+          },
+          {
+            "pass_file": "receipts-pass2.json",
+            "sha256": "913b682b27788729162079b8deba414c567967e7003a6d98edf73cb272cfae2e",
+            "seconds": 18.15,
+            "seed": 4304098,
+            "ip_weight": 0.4,
+            "shared_queue_idle_wait_seconds": 0.012,
+            "generated_utc": "2026-12-22T22:08:21Z"
+          }
+        ]
+      },
+      {
+        "file": "civic4304c.webp",
+        "attempts": 2,
+        "acceptedSha256": "582c5b87969744a10e63248d5dd38eca7b2572005cb485a097bedce70a6c69dd",
+        "secondsTotal": 40.88,
+        "acceptedSeconds": 18.18,
+        "history": [
+          {
+            "pass_file": "receipts-pass1.json",
+            "sha256": "5cf80f07db8f9478b77b0aa8cf15c8aad2586062dea3f17a6ee7266be8f4203e",
+            "seconds": 22.7,
+            "seed": 4304099,
+            "ip_weight": 0.46,
+            "shared_queue_idle_wait_seconds": 0.001,
+            "generated_utc": "2026-12-22T22:00:39Z"
+          },
+          {
+            "pass_file": "receipts-pass2.json",
+            "sha256": "582c5b87969744a10e63248d5dd38eca7b2572005cb485a097bedce70a6c69dd",
+            "seconds": 18.18,
+            "seed": 4304099,
+            "ip_weight": 0.46,
+            "shared_queue_idle_wait_seconds": 0.022,
+            "generated_utc": "2026-12-22T22:08:39Z"
+          }
+        ]
+      },
+      {
+        "file": "civic4304d.webp",
+        "attempts": 2,
+        "acceptedSha256": "5ef0d7692f5300e9bae54e8b8c39b1fc390da0056191ed79b3215938479fc64e",
+        "secondsTotal": 23.0,
+        "acceptedSeconds": 10.74,
+        "history": [
+          {
+            "pass_file": "receipts-pass1.json",
+            "sha256": "d35dd5abed71b8e0bf8125d8121bea474fb3b8e6192b6aecd2ceab9f6d11530b",
+            "seconds": 12.26,
+            "seed": 4304100,
+            "ip_weight": 0.0,
+            "shared_queue_idle_wait_seconds": 0.019,
+            "generated_utc": "2026-12-22T21:59:30Z"
+          },
+          {
+            "pass_file": "receipts-pass2.json",
+            "sha256": "5ef0d7692f5300e9bae54e8b8c39b1fc390da0056191ed79b3215938479fc64e",
+            "seconds": 10.74,
+            "seed": 4304100,
+            "ip_weight": 0.0,
+            "shared_queue_idle_wait_seconds": 0.001,
+            "generated_utc": "2026-12-22T22:07:44Z"
+          }
+        ]
+      },
+      {
+        "file": "civic4304e.webp",
+        "attempts": 2,
+        "acceptedSha256": "2b8baece427956d2117ebd08ceeec22787f1e7d4f34ccf37d1bc2cccd8de7397",
+        "secondsTotal": 37.89,
+        "acceptedSeconds": 18.2,
+        "history": [
+          {
+            "pass_file": "receipts-pass1.json",
+            "sha256": "19efef91c1a3f5c5db542b07a1b888e7dbbe8f37de7f371035cba012cf6a31b0",
+            "seconds": 19.69,
+            "seed": 4304101,
+            "ip_weight": 0.42,
+            "shared_queue_idle_wait_seconds": 0.001,
+            "generated_utc": "2026-12-22T22:00:58Z"
+          },
+          {
+            "pass_file": "receipts-pass2.json",
+            "sha256": "2b8baece427956d2117ebd08ceeec22787f1e7d4f34ccf37d1bc2cccd8de7397",
+            "seconds": 18.2,
+            "seed": 4304101,
+            "ip_weight": 0.4,
+            "shared_queue_idle_wait_seconds": 0.025,
+            "generated_utc": "2026-12-22T22:08:58Z"
+          }
+        ]
+      },
+      {
+        "file": "civic4304f.webp",
+        "attempts": 2,
+        "acceptedSha256": "fdc59583bf49d7ec99001e331e1c086744d9d399bec4521bffe08acdb486f25b",
+        "secondsTotal": 39.4,
+        "acceptedSeconds": 18.19,
+        "history": [
+          {
+            "pass_file": "receipts-pass1.json",
+            "sha256": "126cfe84be9bc5133ae42db57a466a5586a9e8b724ff2a5706d2639690f2a1c0",
+            "seconds": 21.21,
+            "seed": 4304102,
+            "ip_weight": 0.24,
+            "shared_queue_idle_wait_seconds": 0.025,
+            "generated_utc": "2026-12-22T22:01:20Z"
+          },
+          {
+            "pass_file": "receipts-pass2.json",
+            "sha256": "fdc59583bf49d7ec99001e331e1c086744d9d399bec4521bffe08acdb486f25b",
+            "seconds": 18.19,
+            "seed": 4304102,
+            "ip_weight": 0.22,
+            "shared_queue_idle_wait_seconds": 0.016,
+            "generated_utc": "2026-12-22T22:09:16Z"
+          }
+        ]
+      },
+      {
+        "file": "civic4304g.webp",
+        "attempts": 3,
+        "acceptedSha256": "32b17fb3e444ee4ba1f8461533e284a53be216325c8b9f35859950c7f753842c",
+        "secondsTotal": 62.11,
+        "acceptedSeconds": 21.25,
+        "history": [
+          {
+            "pass_file": "receipts-pass1.json",
+            "sha256": "4e1535f949d9a4dcfeb4f616cfb3fba27ca96760a1a95b7fb627fbb668e3c9a7",
+            "seconds": 22.68,
+            "seed": 4304103,
+            "ip_weight": 0.12,
+            "shared_queue_idle_wait_seconds": 0.012,
+            "generated_utc": "2026-12-22T22:01:43Z"
+          },
+          {
+            "pass_file": "receipts-pass2.json",
+            "sha256": "38c58f6f9619de7e93ff9bb4a975c9f2e572aca8ef4e51ca29a77786c5b56007",
+            "seconds": 18.18,
+            "seed": 4304103,
+            "ip_weight": 0.1,
+            "shared_queue_idle_wait_seconds": 0.001,
+            "generated_utc": "2026-12-22T22:09:34Z"
+          },
+          {
+            "pass_file": "receipts-pass3.json",
+            "sha256": "32b17fb3e444ee4ba1f8461533e284a53be216325c8b9f35859950c7f753842c",
+            "seconds": 21.25,
+            "seed": 4304108,
+            "ip_weight": 0.14,
+            "shared_queue_idle_wait_seconds": 0.012,
+            "generated_utc": "2026-12-22T22:13:46Z"
+          }
+        ]
+      },
+      {
+        "file": "civic4305a.webp",
+        "attempts": 2,
+        "acceptedSha256": "11c5e7c2ed3c6ae2190a3ce30564ee1f2c3ee0f44c0cc40ffcd6fe192b2603a7",
+        "secondsTotal": 39.39,
+        "acceptedSeconds": 18.19,
+        "history": [
+          {
+            "pass_file": "receipts-pass1.json",
+            "sha256": "85ce9c1e8d4fd1a46e52b420297b6b90ad4c759342a1d4c80c9f2dc8597c0a96",
+            "seconds": 21.2,
+            "seed": 4305097,
+            "ip_weight": 0.45,
+            "shared_queue_idle_wait_seconds": 0.011,
+            "generated_utc": "2026-12-22T22:02:16Z"
+          },
+          {
+            "pass_file": "receipts-pass2.json",
+            "sha256": "11c5e7c2ed3c6ae2190a3ce30564ee1f2c3ee0f44c0cc40ffcd6fe192b2603a7",
+            "seconds": 18.19,
+            "seed": 4305097,
+            "ip_weight": 0.45,
+            "shared_queue_idle_wait_seconds": 0.021,
+            "generated_utc": "2026-12-22T22:10:03Z"
+          }
+        ]
+      },
+      {
+        "file": "civic4305b.webp",
+        "attempts": 2,
+        "acceptedSha256": "73bc301c150da724f545e5ebaad15a26840686d7460ef75b34d1b193d25a30c4",
+        "secondsTotal": 41.27,
+        "acceptedSeconds": 18.25,
+        "history": [
+          {
+            "pass_file": "receipts-pass1.json",
+            "sha256": "118e1d138ec771af33d38c725b36427b58677f04d03cf1514b9d73fd869286b1",
+            "seconds": 23.02,
+            "seed": 4305098,
+            "ip_weight": 0.4,
+            "shared_queue_idle_wait_seconds": 0.012,
+            "generated_utc": "2026-12-22T22:02:39Z"
+          },
+          {
+            "pass_file": "receipts-pass2.json",
+            "sha256": "73bc301c150da724f545e5ebaad15a26840686d7460ef75b34d1b193d25a30c4",
+            "seconds": 18.25,
+            "seed": 4305098,
+            "ip_weight": 0.4,
+            "shared_queue_idle_wait_seconds": 0.014,
+            "generated_utc": "2026-12-22T22:10:21Z"
+          }
+        ]
+      },
+      {
+        "file": "civic4305c.webp",
+        "attempts": 2,
+        "acceptedSha256": "43374283bad6ed9c2082f5267fdb928488f8a5fc2037e9016ae3e3ef37b01e7e",
+        "secondsTotal": 42.58,
+        "acceptedSeconds": 18.2,
+        "history": [
+          {
+            "pass_file": "receipts-pass1.json",
+            "sha256": "372d12aac3f76987186d101081f6ce2862ddef835edae7877523c1fdd8971201",
+            "seconds": 24.38,
+            "seed": 4305099,
+            "ip_weight": 0.46,
+            "shared_queue_idle_wait_seconds": 0.012,
+            "generated_utc": "2026-12-22T22:03:04Z"
+          },
+          {
+            "pass_file": "receipts-pass2.json",
+            "sha256": "43374283bad6ed9c2082f5267fdb928488f8a5fc2037e9016ae3e3ef37b01e7e",
+            "seconds": 18.2,
+            "seed": 4305099,
+            "ip_weight": 0.46,
+            "shared_queue_idle_wait_seconds": 0.012,
+            "generated_utc": "2026-12-22T22:10:40Z"
+          }
+        ]
+      },
+      {
+        "file": "civic4305d.webp",
+        "attempts": 2,
+        "acceptedSha256": "3970956da64fd055b7c7886fe3be05fc0dbe41083541437a2724d6017aae1901",
+        "secondsTotal": 22.78,
+        "acceptedSeconds": 10.64,
+        "history": [
+          {
+            "pass_file": "receipts-pass1.json",
+            "sha256": "ff074125cd90ee5fc446af40d4f1ff0151aac3e04f5479b4f7a4011fa7418788",
+            "seconds": 12.14,
+            "seed": 4305100,
+            "ip_weight": 0.0,
+            "shared_queue_idle_wait_seconds": 0.001,
+            "generated_utc": "2026-12-22T22:01:55Z"
+          },
+          {
+            "pass_file": "receipts-pass2.json",
+            "sha256": "3970956da64fd055b7c7886fe3be05fc0dbe41083541437a2724d6017aae1901",
+            "seconds": 10.64,
+            "seed": 4305100,
+            "ip_weight": 0.0,
+            "shared_queue_idle_wait_seconds": 0.001,
+            "generated_utc": "2026-12-22T22:09:45Z"
+          }
+        ]
+      },
+      {
+        "file": "civic4305e.webp",
+        "attempts": 2,
+        "acceptedSha256": "10f1937d99057fccf61bdb0352f8369924dd2bf38178939e8252a7596f76b422",
+        "secondsTotal": 43.94,
+        "acceptedSeconds": 18.2,
+        "history": [
+          {
+            "pass_file": "receipts-pass1.json",
+            "sha256": "c824702c89831c206a1440be98701e5c7f376bc5844328fda658662e686fd8fd",
+            "seconds": 25.74,
+            "seed": 4305101,
+            "ip_weight": 0.42,
+            "shared_queue_idle_wait_seconds": 0.001,
+            "generated_utc": "2026-12-22T22:03:29Z"
+          },
+          {
+            "pass_file": "receipts-pass2.json",
+            "sha256": "10f1937d99057fccf61bdb0352f8369924dd2bf38178939e8252a7596f76b422",
+            "seconds": 18.2,
+            "seed": 4305101,
+            "ip_weight": 0.4,
+            "shared_queue_idle_wait_seconds": 0.019,
+            "generated_utc": "2026-12-22T22:10:58Z"
+          }
+        ]
+      },
+      {
+        "file": "civic4305f.webp",
+        "attempts": 2,
+        "acceptedSha256": "e48ab3524601f3c605ee6bf2d59e28914c6fe114550a42e1ff744da73916263a",
+        "secondsTotal": 41.02,
+        "acceptedSeconds": 18.25,
+        "history": [
+          {
+            "pass_file": "receipts-pass1.json",
+            "sha256": "df5f0b8b74664b48d503bc5b3bd4e85532211dc340fa840f0f48db83aad90052",
+            "seconds": 22.77,
+            "seed": 4305102,
+            "ip_weight": 0.24,
+            "shared_queue_idle_wait_seconds": 0.025,
+            "generated_utc": "2026-12-22T22:03:52Z"
+          },
+          {
+            "pass_file": "receipts-pass2.json",
+            "sha256": "e48ab3524601f3c605ee6bf2d59e28914c6fe114550a42e1ff744da73916263a",
+            "seconds": 18.25,
+            "seed": 4305102,
+            "ip_weight": 0.22,
+            "shared_queue_idle_wait_seconds": 0.025,
+            "generated_utc": "2026-12-22T22:11:16Z"
+          }
+        ]
+      },
+      {
+        "file": "civic4305g.webp",
+        "attempts": 3,
+        "acceptedSha256": "a77f8a61404b6a1d918dfdcd26f6b7d71dd473850120a01e31746fd8cf4b45be",
+        "secondsTotal": 60.63,
+        "acceptedSeconds": 19.72,
+        "history": [
+          {
+            "pass_file": "receipts-pass1.json",
+            "sha256": "af78bf4d6628a3c77ddd5e61a8a6cdb7b5bfd29e950189f2924f1ab34708016f",
+            "seconds": 21.18,
+            "seed": 4305103,
+            "ip_weight": 0.12,
+            "shared_queue_idle_wait_seconds": 0.001,
+            "generated_utc": "2026-12-22T22:04:13Z"
+          },
+          {
+            "pass_file": "receipts-pass2.json",
+            "sha256": "9f185532946fdda30f79b4dde02c5ed718f0f539b7a84ee36c7f0fc23678d528",
+            "seconds": 19.73,
+            "seed": 4305103,
+            "ip_weight": 0.1,
+            "shared_queue_idle_wait_seconds": 0.001,
+            "generated_utc": "2026-12-22T22:11:36Z"
+          },
+          {
+            "pass_file": "receipts-pass3.json",
+            "sha256": "a77f8a61404b6a1d918dfdcd26f6b7d71dd473850120a01e31746fd8cf4b45be",
+            "seconds": 19.72,
+            "seed": 4305132,
+            "ip_weight": 0.15,
+            "shared_queue_idle_wait_seconds": 0.011,
+            "generated_utc": "2026-12-22T22:15:12Z"
+          }
+        ]
+      }
+    ]
+  },
+  "previews": {
+    "contact": "review/contact-review.jpg",
+    "ladders": [
+      "review/civic4304-ladder.jpg",
+      "review/civic4305-ladder.jpg"
+    ],
+    "thumbnails120": "review/thumbnails-120x150.jpg",
+    "thumbnails48": "review/thumbnails-48x60.jpg"
+  },
+  "coverage": "coverage.json",
+  "verifier": "verify.cjs",
+  "holds": [
+    "Independent art review is required for all 14 frames before any promotion.",
+    "Staged assets are not active in any runtime catalog; no runtime, inventory, launcher or existing portrait file changed."
+  ],
+  "independentReview": "pending",
+  "generatedUtc": "2026-12-22T22:17:08Z"
+}
