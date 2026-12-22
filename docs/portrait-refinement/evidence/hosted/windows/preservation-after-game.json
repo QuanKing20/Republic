@@ -1,0 +1,202 @@
+{
+  "schema": "republic.portrait-candidate-preservation/1",
+  "status": "passed",
+  "baselineAnchorsVerified": true,
+  "baseCommit": "1273a42582c2ce146fef4530e7f6c9be4e93ab25",
+  "baselineInventorySha256": "b165536c936d53c81f87ec287c711758885f5f1719cfaf1f5530ed8c15078dcc",
+  "candidateInventorySha256": "902c9a2a2d69a5b95c63e1ed827b4a7f56db149a5429c603b3b1cd3aaca3a786",
+  "repairManifestSha256": "3a0d0d12987767229a6c841242685b59f5d72d0e9fd4ce8f2fb0660249b9cc0a",
+  "runtimeInventoryPathsPreserved": 1807,
+  "completeRuntimeFilePathsPreserved": 1813,
+  "portraitPayloadsChanged": 10,
+  "otherInventoryPayloadsByteIdentical": 1797,
+  "changedFiles": [
+    "assets/portraits/cast047g.webp",
+    "assets/portraits/cast049g.webp",
+    "assets/portraits/cast095g.webp",
+    "assets/portraits/cast175g.webp",
+    "assets/portraits/cast195g.webp",
+    "assets/portraits/cast261g.webp",
+    "assets/portraits/cast263g.webp",
+    "assets/portraits/cast267g.webp",
+    "assets/portraits/new09g.webp",
+    "assets/portraits/new23g.webp",
+    "tools/runtime-profile/inventory.json",
+    "tools/runtime-profile/launch.cjs"
+  ],
+  "launcherChange": "Only the current INVENTORY_SHA value; every other launcher byte, including historical pins, is unchanged.",
+  "catalogsAllocationsChronologyAndGameplay": "All unlisted runtime files are byte-identical to the frozen baseline.",
+  "artifacts": [
+    {
+      "file": "assets/portraits/new09g.webp",
+      "originalSha256": "c37fd188c8b9c775d9dd8748475a169ece87fe877a99f1367e6144135871eaed",
+      "candidateSha256": "01713ee9481775b6903203358adb1db92f7f4520a9be0f54d19aeb34489a896f",
+      "sourcePng": "exec-12098f48-4d4c-4bd6-9247-27628597f2c5.png",
+      "sourcePngSha256": "d4ce07a646a7d0b52de27f5d0fa073940b46ae29f954988179c9b075ca5993eb",
+      "originalDimensions": [
+        266,
+        336
+      ],
+      "candidateDimensions": [
+        1122,
+        1402
+      ],
+      "candidateBytes": 113960
+    },
+    {
+      "file": "assets/portraits/new23g.webp",
+      "originalSha256": "76407fe4b09d55baf81ee272b261c95965061c3e30b3ebf90375bdd3d335f00c",
+      "candidateSha256": "96e67f2d30c80560e830a7879557ee70f3cebe3611fe5e819fcd1da8794ba0b6",
+      "sourcePng": "exec-36075516-9a1a-4c7b-9a00-725afd725d1a.png",
+      "sourcePngSha256": "28e1a96ce685c6b943e94f0603478fe6ac331134a9a3b741e73d184cdd33a98d",
+      "originalDimensions": [
+        266,
+        336
+      ],
+      "candidateDimensions": [
+        1122,
+        1402
+      ],
+      "candidateBytes": 91006
+    },
+    {
+      "file": "assets/portraits/cast049g.webp",
+      "originalSha256": "87a012c6ecf86b9078130911cc808bad9932b526e11f047fe866aeaa63db4db7",
+      "candidateSha256": "d38316cc2a3b871723d0485a67981a1b57e74cc553b3dd46b321bcad1a0b073d",
+      "sourcePng": "exec-e8353333-702e-441a-958d-6ef5aeed5f47.png",
+      "sourcePngSha256": "c1ad49080adb3eeb58339cb56a35e82c67716f120d2fb4ebc67d4db357853610",
+      "originalDimensions": [
+        268,
+        336
+      ],
+      "candidateDimensions": [
+        1122,
+        1402
+      ],
+      "candidateBytes": 145596
+    },
+    {
+      "file": "assets/portraits/cast175g.webp",
+      "originalSha256": "4756be081ebe3ba84bd00d5a8675a17d34a97375af4c220f8b809cf7f23dc9a0",
+      "candidateSha256": "5c204502d0595027f9ebbbf25a165218a909a977dd0cb3dee9c1edabc0cc5b57",
+      "sourcePng": "exec-208c0920-5853-4b8a-9b8a-4d0ca74c6794.png",
+      "sourcePngSha256": "2e337de6806104f1574f9c19bdb03d397a758f76f33ac75f1975f351e024226f",
+      "originalDimensions": [
+        268,
+        336
+      ],
+      "candidateDimensions": [
+        1122,
+        1402
+      ],
+      "candidateBytes": 88108
+    },
+    {
+      "file": "assets/portraits/cast047g.webp",
+      "originalSha256": "90fe730bf65405dba728843cce79b49f24515bc4733b87a7b36ae66ef7649400",
+      "candidateSha256": "f78875cd46330fdacc5cd399e530e73a693ade61a0424333541ea3a9d4db71ec",
+      "sourcePng": "exec-e863ed9d-6080-4724-bce9-cf11132096fa.png",
+      "sourcePngSha256": "8afe04f7b02c31021fc2277d36ce4c6f588c58ac860a2ee46812f146dec81344",
+      "originalDimensions": [
+        268,
+        336
+      ],
+      "candidateDimensions": [
+        1122,
+        1402
+      ],
+      "candidateBytes": 124056
+    },
+    {
+      "file": "assets/portraits/cast095g.webp",
+      "originalSha256": "aea33bf5ca0c615307fad2291b6bafed9aad67e15e1556823df8bfa1358b1f89",
+      "candidateSha256": "06f4e3917eca44342da7d9e5438453e47f9da29a03c21907adc51bd042e450cd",
+      "sourcePng": "exec-587030a1-ccab-416c-99fc-b8817544d458.png",
+      "sourcePngSha256": "292f707d12b34dc155452b09cbc1686e16a0409baab3e3fc68b454f5442e4fbe",
+      "originalDimensions": [
+        268,
+        336
+      ],
+      "candidateDimensions": [
+        1122,
+        1402
+      ],
+      "candidateBytes": 103416
+    },
+    {
+      "file": "assets/portraits/cast195g.webp",
+      "originalSha256": "f181c62e976d385b21672100ba98823c594b779c9e926bef0b8d7f73f2f234db",
+      "candidateSha256": "b1ddaaad0b4b7e2f880f3402c010df7b8b3bfe7662f8fbb1b785d86faadfd0d9",
+      "sourcePng": "exec-647b5b06-b6fb-4d72-8764-5500ab7ea8db.png",
+      "sourcePngSha256": "92ca2deca8f32a14b5d1c6a826d466ba7da961c825f99bfeb3ff6d97ce27ff15",
+      "originalDimensions": [
+        268,
+        336
+      ],
+      "candidateDimensions": [
+        1122,
+        1402
+      ],
+      "candidateBytes": 101502
+    },
+    {
+      "file": "assets/portraits/cast261g.webp",
+      "originalSha256": "97c6abcc175a7921f7d85e69535c71ff4b1aeba4917a211d7e9e9cda367d8084",
+      "candidateSha256": "58dad7d5b0461b10a8ee5c0f8bfcf5ef55c0491a33f9de1b99bbf9d444c975a3",
+      "sourcePng": "exec-4177c906-0f15-48c2-8267-722ac87223a8.png",
+      "sourcePngSha256": "2011846d469ffd83f4eb51a737113734f32fdd217ac8b0e7c16ba0ab1f68ed0e",
+      "originalDimensions": [
+        268,
+        336
+      ],
+      "candidateDimensions": [
+        1122,
+        1402
+      ],
+      "candidateBytes": 78968
+    },
+    {
+      "file": "assets/portraits/cast263g.webp",
+      "originalSha256": "4b2d3e1274ceecb326a249a594d6cccf664a68c4e3535cde7b02f7cbe5eea785",
+      "candidateSha256": "3bb2ea1e7ad51b1ab697aa3b0b66df41e16819841fcdef46a3d2d48f70e5cb54",
+      "sourcePng": "exec-e21b52e2-73e4-4e21-9ad5-8bab7ea24cad.png",
+      "sourcePngSha256": "ec12e8391ffc7c0f9f9c8851a5a37a0105ceea2e8c3ba16ca42e2dd2e51ac202",
+      "originalDimensions": [
+        268,
+        336
+      ],
+      "candidateDimensions": [
+        1122,
+        1402
+      ],
+      "candidateBytes": 63346
+    },
+    {
+      "file": "assets/portraits/cast267g.webp",
+      "originalSha256": "4a353989d82e25ebb07ae4cb9ac07c256e63aeacf0cc76de664c703440744065",
+      "candidateSha256": "ab1f187adbc2931c4c83970ccd73680fe40e236a6c14345625b66ffe17b31f0d",
+      "sourcePng": "exec-a0b41412-66af-4c30-9585-1415a205642c.png",
+      "sourcePngSha256": "dda9be58ae79ca2ca681b32c234148ca12b86d6095936372c08a56f1c8a52744",
+      "originalDimensions": [
+        268,
+        336
+      ],
+      "candidateDimensions": [
+        1122,
+        1402
+      ],
+      "candidateBytes": 61286
+    }
+  ],
+  "artisticApproval": false,
+  "gameplayApproval": false,
+  "productionApproval": false,
+  "limits": [
+    "Image header dimensions and exact artifact hashes are checked; browser image decoding and independent visual review remain separate.",
+    "Manifest inclusion is an allowlist, not an artistic or production approval."
+  ],
+  "sourceRoot": "D:\\a\\Republic\\Republic",
+  "baselineRoot": "D:\\a\\Republic\\republic-portrait-baseline\\desktop-preview",
+  "pngRoot": "D:\\a\\Republic\\Republic\\docs\\portrait-refinement\\source-pngs",
+  "checkedAt": "2026-12-22T13:33:01.472Z"
+}

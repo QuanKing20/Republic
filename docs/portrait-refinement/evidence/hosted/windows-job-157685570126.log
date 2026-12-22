@@ -1,0 +1,1538 @@
+﻿2026-12-22T13:27:28.9056039Z Current runner version: '2.338.2'
+2026-12-22T13:27:28.9240850Z ##[group]Runner Image Provisioner
+2026-12-22T13:27:28.9241716Z Hosted Compute Agent
+2026-12-22T13:27:28.9242337Z Version: 20261207.648
+2026-12-22T13:27:28.9242978Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-22T13:27:28.9243757Z Build Date: 2026-12-07T12:11:09Z
+2026-12-22T13:27:28.9244411Z Worker ID: {7d321643-320b-4e5c-8fb8-3e2abec1cffe}
+2026-12-22T13:27:28.9245109Z Region: eastus3
+2026-12-22T13:27:28.9245619Z Cloud: Azure
+2026-12-22T13:27:28.9246169Z ##[endgroup]
+2026-12-22T13:27:28.9247397Z ##[group]Operating System
+2026-12-22T13:27:28.9248008Z Microsoft Windows Server 2025
+2026-12-22T13:27:28.9248591Z 10.0.26100
+2026-12-22T13:27:28.9249086Z Datacenter
+2026-12-22T13:27:28.9249574Z ##[endgroup]
+2026-12-22T13:27:28.9250086Z ##[group]Runner Image
+2026-12-22T13:27:28.9251145Z Image: windows-2025-vs2026
+2026-12-22T13:27:28.9251825Z Version: 20261213.340.1
+2026-12-22T13:27:28.9253370Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261213.340/images/windows/Windows2025-VS2026-Readme.md
+2026-12-22T13:27:28.9254980Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261213.340
+2026-12-22T13:27:28.9256006Z ##[endgroup]
+2026-12-22T13:27:28.9257253Z ##[group]GITHUB_TOKEN Permissions
+2026-12-22T13:27:28.9259430Z Contents: read
+2026-12-22T13:27:28.9260025Z Metadata: read
+2026-12-22T13:27:28.9260539Z ##[endgroup]
+2026-12-22T13:27:28.9262645Z Secret source: Actions
+2026-12-22T13:27:28.9263588Z Cache mode: write
+2026-12-22T13:27:28.9264291Z Prepare workflow directory
+2026-12-22T13:27:29.0088421Z Prepare all required actions
+2026-12-22T13:27:29.0138904Z Getting action download info
+2026-12-22T13:27:29.3283708Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-22T13:27:29.4814822Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-22T13:27:29.7103817Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-22T13:27:30.3277502Z Complete job name: desktop (windows-latest)
+2026-12-22T13:27:30.9460762Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-22T13:27:30.9462773Z with:
+2026-12-22T13:27:30.9463430Z   fetch-depth: 0
+2026-12-22T13:27:30.9464027Z   persist-credentials: false
+2026-12-22T13:27:30.9464777Z   repository: QuanKing20/Republic
+2026-12-22T13:27:30.9469111Z   token: ***
+2026-12-22T13:27:30.9470395Z   ssh-strict: true
+2026-12-22T13:27:30.9471053Z   ssh-user: git
+2026-12-22T13:27:30.9471583Z   clean: true
+2026-12-22T13:27:30.9472116Z   sparse-checkout-cone-mode: true
+2026-12-22T13:27:30.9472774Z   fetch-tags: false
+2026-12-22T13:27:30.9473315Z   show-progress: true
+2026-12-22T13:27:30.9473849Z   lfs: false
+2026-12-22T13:27:30.9474475Z   submodules: false
+2026-12-22T13:27:30.9475026Z   set-safe-directory: true
+2026-12-22T13:27:30.9475637Z   allow-unsafe-pr-checkout: false
+2026-12-22T13:27:30.9476595Z ##[endgroup]
+2026-12-22T13:27:31.1261925Z Syncing repository: QuanKing20/Republic
+2026-12-22T13:27:31.1264100Z ##[group]Getting Git version info
+2026-12-22T13:27:31.1265102Z Working directory is 'D:\a\Republic\Republic'
+2026-12-22T13:27:31.2021325Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-22T13:27:31.5109333Z git version 2.56.1.windows.2
+2026-12-22T13:27:31.5156986Z ##[endgroup]
+2026-12-22T13:27:31.5192807Z Temporarily overriding HOME='D:\a\_temp\c16bcca0-9122-4ed0-bab2-40313c9f22de' before making global git config changes
+2026-12-22T13:27:31.5196366Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-22T13:27:31.5199009Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Republic\Republic
+2026-12-22T13:27:31.5882668Z Deleting the contents of 'D:\a\Republic\Republic'
+2026-12-22T13:27:31.5939019Z ##[group]Initializing the repository
+2026-12-22T13:27:31.5940955Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\Republic\Republic
+2026-12-22T13:27:31.6656985Z Initialized empty Git repository in D:/a/Republic/Republic/.git/
+2026-12-22T13:27:31.6705730Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/QuanKing20/Republic
+2026-12-22T13:27:31.7505662Z ##[endgroup]
+2026-12-22T13:27:31.7507493Z ##[group]Disabling automatic garbage collection
+2026-12-22T13:27:31.7514395Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-22T13:27:31.7866831Z ##[endgroup]
+2026-12-22T13:27:31.7868947Z ##[group]Setting up auth
+2026-12-22T13:27:31.7877314Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-22T13:27:31.8237005Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-22T13:27:33.1779922Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-22T13:27:33.2150205Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-22T13:27:33.7335627Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-22T13:27:33.7710883Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-22T13:27:34.3942512Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-22T13:27:34.4356923Z ##[endgroup]
+2026-12-22T13:27:34.4358432Z ##[group]Fetching the repository
+2026-12-22T13:27:34.4374049Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-22T13:28:21.7892509Z From https://github.com/QuanKing20/Republic
+2026-12-22T13:28:21.7894169Z  * [new branch]        art-review/local-gpu    -> origin/art-review/local-gpu
+2026-12-22T13:28:21.7895482Z  * [new branch]        art-tools/local-gpu     -> origin/art-tools/local-gpu
+2026-12-22T13:28:21.7896419Z  * [new branch]        artwork/candidates-ce9d5308 -> origin/artwork/candidates-ce9d5308
+2026-12-22T13:28:21.7897353Z  * [new branch]        chatgpt/active-trail-1220 -> origin/chatgpt/active-trail-1220
+2026-12-22T13:28:21.7898330Z  * [new branch]        chatgpt/agent-continuity-dec9 -> origin/chatgpt/agent-continuity-dec9
+2026-12-22T13:28:21.7899305Z  * [new branch]        chatgpt/alpha-endurance-ui -> origin/chatgpt/alpha-endurance-ui
+2026-12-22T13:28:21.7900272Z  * [new branch]        chatgpt/art-coherence-preview -> origin/chatgpt/art-coherence-preview
+2026-12-22T13:28:21.7901294Z  * [new branch]        chatgpt/art-director-evaluation-dec9 -> origin/chatgpt/art-director-evaluation-dec9
+2026-12-22T13:28:21.7902358Z  * [new branch]        chatgpt/artwork-autopilot -> origin/chatgpt/artwork-autopilot
+2026-12-22T13:28:21.7903224Z  * [new branch]        chatgpt/artwork-reporter -> origin/chatgpt/artwork-reporter
+2026-12-22T13:28:21.7904081Z  * [new branch]        chatgpt/artwork-windows-fix -> origin/chatgpt/artwork-windows-fix
+2026-12-22T13:28:21.7905307Z  * [new branch]        chatgpt/benchmark-monitor-evidence -> origin/chatgpt/benchmark-monitor-evidence
+2026-12-22T13:28:21.7906612Z  * [new branch]        chatgpt/benchmark-monitor-reconciled -> origin/chatgpt/benchmark-monitor-reconciled
+2026-12-22T13:28:21.7907849Z  * [new branch]        chatgpt/campaign-endorsement-legacy-1221 -> origin/chatgpt/campaign-endorsement-legacy-1221
+2026-12-22T13:28:21.7910484Z  * [new branch]        chatgpt/career-continuity -> origin/chatgpt/career-continuity
+2026-12-22T13:28:21.7911832Z  * [new branch]        chatgpt/career-experience-sprint -> origin/chatgpt/career-experience-sprint
+2026-12-22T13:28:21.7913265Z  * [new branch]        chatgpt/cast220-portrait-review-1221 -> origin/chatgpt/cast220-portrait-review-1221
+2026-12-22T13:28:21.7914481Z  * [new branch]        chatgpt/catalog-screen-1222 -> origin/chatgpt/catalog-screen-1222
+2026-12-22T13:28:21.7915499Z  * [new branch]        chatgpt/ch100-story-profile-1219 -> origin/chatgpt/ch100-story-profile-1219
+2026-12-22T13:28:21.7916436Z  * [new branch]        chatgpt/ch101-visual-repair-1219 -> origin/chatgpt/ch101-visual-repair-1219
+2026-12-22T13:28:21.7917532Z  * [new branch]        chatgpt/ch102-design-portraits-1219 -> origin/chatgpt/ch102-design-portraits-1219
+2026-12-22T13:28:21.7918626Z  * [new branch]        chatgpt/ch103-state-comparison-1219 -> origin/chatgpt/ch103-state-comparison-1219
+2026-12-22T13:28:21.7919587Z  * [new branch]        chatgpt/ch104-world-archive-1219 -> origin/chatgpt/ch104-world-archive-1219
+2026-12-22T13:28:21.7920560Z  * [new branch]        chatgpt/ch105-press-archive-1219 -> origin/chatgpt/ch105-press-archive-1219
+2026-12-22T13:28:21.7921524Z  * [new branch]        chatgpt/ch106-poll-accounting-1219 -> origin/chatgpt/ch106-poll-accounting-1219
+2026-12-22T13:28:21.7922621Z  * [new branch]        chatgpt/ch107-energy-comparison-1219 -> origin/chatgpt/ch107-energy-comparison-1219
+2026-12-22T13:28:21.7923429Z  * [new branch]        chatgpt/ch108-integrated-runtime-1219 -> origin/chatgpt/ch108-integrated-runtime-1219
+2026-12-22T13:28:21.7924121Z  * [new branch]        chatgpt/ch109-justice-comparison-1219 -> origin/chatgpt/ch109-justice-comparison-1219
+2026-12-22T13:28:21.7924835Z  * [new branch]        chatgpt/ch110-integrated-desktop-1219 -> origin/chatgpt/ch110-integrated-desktop-1219
+2026-12-22T13:28:21.7925522Z  * [new branch]        chatgpt/ch111-portrait-capacity-1219 -> origin/chatgpt/ch111-portrait-capacity-1219
+2026-12-22T13:28:21.7926384Z  * [new branch]        chatgpt/ch127-portrait-qc-combined-1221 -> origin/chatgpt/ch127-portrait-qc-combined-1221
+2026-12-22T13:28:21.7928606Z  * [new branch]        chatgpt/ch132-poll-portraits-1221 -> origin/chatgpt/ch132-poll-portraits-1221
+2026-12-22T13:28:21.7929327Z  * [new branch]        chatgpt/ch133-native-portraits-1221 -> origin/chatgpt/ch133-native-portraits-1221
+2026-12-22T13:28:21.7930040Z  * [new branch]        chatgpt/ch133-pollwatch-age-1221 -> origin/chatgpt/ch133-pollwatch-age-1221
+2026-12-22T13:28:21.7930688Z  * [new branch]        chatgpt/ch134-final-age-stage-1221 -> origin/chatgpt/ch134-final-age-stage-1221
+2026-12-22T13:28:21.7931443Z  * [new branch]        chatgpt/ch135-combined-art-pollwatch-1221 -> origin/chatgpt/ch135-combined-art-pollwatch-1221
+2026-12-22T13:28:21.7932150Z  * [new branch]        chatgpt/ch136-poll-district-1221 -> origin/chatgpt/ch136-poll-district-1221
+2026-12-22T13:28:21.7932917Z  * [new branch]        chatgpt/ch137-combine-1222 -> origin/chatgpt/ch137-combine-1222
+2026-12-22T13:28:21.7933670Z  * [new branch]        chatgpt/ch137-portrait-graphics-integration-1222 -> origin/chatgpt/ch137-portrait-graphics-integration-1222
+2026-12-22T13:28:21.7934439Z  * [new branch]        chatgpt/ch138-report-portrait-1222 -> origin/chatgpt/ch138-report-portrait-1222
+2026-12-22T13:28:21.7935391Z  * [new branch]        chatgpt/ch139-original-portraits-1222 -> origin/chatgpt/ch139-original-portraits-1222
+2026-12-22T13:28:21.7937814Z  * [new branch]        chatgpt/ch140-portrait-coverage-1222 -> origin/chatgpt/ch140-portrait-coverage-1222
+2026-12-22T13:28:21.7938844Z  * [new branch]        chatgpt/ch141-portraits-polls-1222 -> origin/chatgpt/ch141-portraits-polls-1222
+2026-12-22T13:28:21.7939904Z  * [new branch]        chatgpt/ch142-civic-portraits-1222 -> origin/chatgpt/ch142-civic-portraits-1222
+2026-12-22T13:28:21.7940944Z  * [new branch]        chatgpt/ch76-economic-workspaces-1219 -> origin/chatgpt/ch76-economic-workspaces-1219
+2026-12-22T13:28:21.7942285Z  * [new branch]        chatgpt/ch79-editorial-desktop-1219 -> origin/chatgpt/ch79-editorial-desktop-1219
+2026-12-22T13:28:21.7943326Z  * [new branch]        chatgpt/ch82-development-control-1219 -> origin/chatgpt/ch82-development-control-1219
+2026-12-22T13:28:21.7944640Z  * [new branch]        chatgpt/ch83-qualified-editorial-convergence-1219 -> origin/chatgpt/ch83-qualified-editorial-convergence-1219
+2026-12-22T13:28:21.7945883Z  * [new branch]        chatgpt/ch85-safe-preview-import-1219 -> origin/chatgpt/ch85-safe-preview-import-1219
+2026-12-22T13:28:21.7947083Z  * [new branch]        chatgpt/ch86-people-runtime-convergence-1219 -> origin/chatgpt/ch86-people-runtime-convergence-1219
+2026-12-22T13:28:21.7948262Z  * [new branch]        chatgpt/ch88-save-confirmation-1219 -> origin/chatgpt/ch88-save-confirmation-1219
+2026-12-22T13:28:21.7949267Z  * [new branch]        chatgpt/ch89-office-triage-1219 -> origin/chatgpt/ch89-office-triage-1219
+2026-12-22T13:28:21.7950767Z  * [new branch]        chatgpt/ch91-safety-office-convergence-1219 -> origin/chatgpt/ch91-safety-office-convergence-1219
+2026-12-22T13:28:21.7952048Z  * [new branch]        chatgpt/ch92-portrait-acceptance-1219 -> origin/chatgpt/ch92-portrait-acceptance-1219
+2026-12-22T13:28:21.7953610Z  * [new branch]        chatgpt/ch93-quality-assurance-integrity-1219 -> origin/chatgpt/ch93-quality-assurance-integrity-1219
+2026-12-22T13:28:21.7954819Z  * [new branch]        chatgpt/ch94-integrated-repair-1219 -> origin/chatgpt/ch94-integrated-repair-1219
+2026-12-22T13:28:21.7955930Z  * [new branch]        chatgpt/ch95-office-quality-1219 -> origin/chatgpt/ch95-office-quality-1219
+2026-12-22T13:28:21.7956865Z  * [new branch]        chatgpt/ch96-people-scroll-1219 -> origin/chatgpt/ch96-people-scroll-1219
+2026-12-22T13:28:21.7957920Z  * [new branch]        chatgpt/ch97-drafting-workflow-1219 -> origin/chatgpt/ch97-drafting-workflow-1219
+2026-12-22T13:28:21.7958982Z  * [new branch]        chatgpt/ch98-observation-safety-1219 -> origin/chatgpt/ch98-observation-safety-1219
+2026-12-22T13:28:21.7960075Z  * [new branch]        chatgpt/ch99-computed-accessibility-1219 -> origin/chatgpt/ch99-computed-accessibility-1219
+2026-12-22T13:28:21.7961377Z  * [new branch]        chatgpt/ci-base-freebuff-1-dec9 -> origin/chatgpt/ci-base-freebuff-1-dec9
+2026-12-22T13:28:21.7962334Z  * [new branch]        chatgpt/ci-base-freebuff-2-dec9 -> origin/chatgpt/ci-base-freebuff-2-dec9
+2026-12-22T13:28:21.7963271Z  * [new branch]        chatgpt/cinematic-menu-depth -> origin/chatgpt/cinematic-menu-depth
+2026-12-22T13:28:21.7964165Z  * [new branch]        chatgpt/collector-owner-refresh -> origin/chatgpt/collector-owner-refresh
+2026-12-22T13:28:21.7965112Z  * [new branch]        chatgpt/combined-ch110-1220 -> origin/chatgpt/combined-ch110-1220
+2026-12-22T13:28:21.7965968Z  * [new branch]        chatgpt/combined-ch110-v3-1220 -> origin/chatgpt/combined-ch110-v3-1220
+2026-12-22T13:28:21.7966917Z  * [new branch]        chatgpt/community-projects-20261204 -> origin/chatgpt/community-projects-20261204
+2026-12-22T13:28:21.7967996Z  * [new branch]        chatgpt/consolidated-acceptance-dec8 -> origin/chatgpt/consolidated-acceptance-dec8
+2026-12-22T13:28:21.7969186Z  * [new branch]        chatgpt/consolidated-career-visual-dec8 -> origin/chatgpt/consolidated-career-visual-dec8
+2026-12-22T13:28:21.7969941Z  * [new branch]        chatgpt/coordination-pilot-hardened-dec7 -> origin/chatgpt/coordination-pilot-hardened-dec7
+2026-12-22T13:28:21.7970717Z  * [new branch]        chatgpt/coordination-session-pilot-dec7 -> origin/chatgpt/coordination-session-pilot-dec7
+2026-12-22T13:28:21.7971508Z  * [new branch]        chatgpt/critic-typography-regression-dec9 -> origin/chatgpt/critic-typography-regression-dec9
+2026-12-22T13:28:21.7972193Z  * [new branch]        chatgpt/deep-graphics-qa -> origin/chatgpt/deep-graphics-qa
+2026-12-22T13:28:21.7973036Z  * [new branch]        chatgpt/design-and-ai-efficiency -> origin/chatgpt/design-and-ai-efficiency
+2026-12-22T13:28:21.7973881Z  * [new branch]        chatgpt/design-and-execution-standard -> origin/chatgpt/design-and-execution-standard
+2026-12-22T13:28:21.7974608Z  * [new branch]        chatgpt/desktop-capture-scroll-dec8 -> origin/chatgpt/desktop-capture-scroll-dec8
+2026-12-22T13:28:21.7975592Z  * [new branch]        chatgpt/desktop-gameplay-integration-1221 -> origin/chatgpt/desktop-gameplay-integration-1221
+2026-12-22T13:28:21.7976447Z  * [new branch]        chatgpt/desktop-qa-policy -> origin/chatgpt/desktop-qa-policy
+2026-12-22T13:28:21.7977058Z  * [new branch]        chatgpt/desktop-qualification-1221 -> origin/chatgpt/desktop-qualification-1221
+2026-12-22T13:28:21.7977742Z  * [new branch]        chatgpt/dev-toolkit-foundation-1214 -> origin/chatgpt/dev-toolkit-foundation-1214
+2026-12-22T13:28:21.7978444Z  * [new branch]        chatgpt/diagnostics-event-fallback -> origin/chatgpt/diagnostics-event-fallback
+2026-12-22T13:28:21.7979119Z  * [new branch]        chatgpt/diagnostics-evidence -> origin/chatgpt/diagnostics-evidence
+2026-12-22T13:28:21.7979744Z  * [new branch]        chatgpt/election-integration-next -> origin/chatgpt/election-integration-next
+2026-12-22T13:28:21.7980488Z  * [new branch]        chatgpt/election-night-review-20261204 -> origin/chatgpt/election-night-review-20261204
+2026-12-22T13:28:21.7981374Z  * [new branch]        chatgpt/energy-policy-source-1220 -> origin/chatgpt/energy-policy-source-1220
+2026-12-22T13:28:21.7982067Z  * [new branch]        chatgpt/executive-optin-replay-dec10 -> origin/chatgpt/executive-optin-replay-dec10
+2026-12-22T13:28:21.7982810Z  * [new branch]        chatgpt/executive-resilience-replay-dec10 -> origin/chatgpt/executive-resilience-replay-dec10
+2026-12-22T13:28:21.7983529Z  * [new branch]        chatgpt/exhaustive-system-audit -> origin/chatgpt/exhaustive-system-audit
+2026-12-22T13:28:21.7984113Z  * [new branch]        chatgpt/field-rally-1220 -> origin/chatgpt/field-rally-1220
+2026-12-22T13:28:21.7984867Z  * [new branch]        chatgpt/fiscal-accountability-source-1220 -> origin/chatgpt/fiscal-accountability-source-1220
+2026-12-22T13:28:21.7986056Z  * [new branch]        chatgpt/freebuff-desktop-reconcile -> origin/chatgpt/freebuff-desktop-reconcile
+2026-12-22T13:28:21.7987024Z  * [new branch]        chatgpt/freebuff-legislative-verification -> origin/chatgpt/freebuff-legislative-verification
+2026-12-22T13:28:21.7987759Z  * [new branch]        chatgpt/freebuff-story-acceptance -> origin/chatgpt/freebuff-story-acceptance
+2026-12-22T13:28:21.7988362Z  * [new branch]        chatgpt/generations-1221 -> origin/chatgpt/generations-1221
+2026-12-22T13:28:21.7988910Z  * [new branch]        chatgpt/gpu-stack-comparison -> origin/chatgpt/gpu-stack-comparison
+2026-12-22T13:28:21.7989568Z  * [new branch]        chatgpt/graphics-cohesion -> origin/chatgpt/graphics-cohesion
+2026-12-22T13:28:21.7990217Z  * [new branch]        chatgpt/graphics-endurance-repair -> origin/chatgpt/graphics-endurance-repair
+2026-12-22T13:28:21.7990988Z  * [new branch]        chatgpt/graphics-raster-refinement -> origin/chatgpt/graphics-raster-refinement
+2026-12-22T13:28:21.7991628Z  * [new branch]        chatgpt/graphics-showcase-1220 -> origin/chatgpt/graphics-showcase-1220
+2026-12-22T13:28:21.7992217Z  * [new branch]        chatgpt/handbook-search-1220 -> origin/chatgpt/handbook-search-1220
+2026-12-22T13:28:21.7993225Z  * [new branch]        chatgpt/hourly-gameplay-campaign-theme-1221-1612 -> origin/chatgpt/hourly-gameplay-campaign-theme-1221-1612
+2026-12-22T13:28:21.7994491Z  * [new branch]        chatgpt/hourly-gameplay-candidate-forum-1222-0105 -> origin/chatgpt/hourly-gameplay-candidate-forum-1222-0105
+2026-12-22T13:28:21.7995453Z  * [new branch]        chatgpt/hourly-gameplay-caucus-amendment-1221-0211 -> origin/chatgpt/hourly-gameplay-caucus-amendment-1221-0211
+2026-12-22T13:28:21.7996604Z  * [new branch]        chatgpt/hourly-gameplay-comeback-eligibility-1221-0312 -> origin/chatgpt/hourly-gameplay-comeback-eligibility-1221-0312
+2026-12-22T13:28:21.7998236Z  * [new branch]        chatgpt/hourly-gameplay-conference-multiplicity-1220 -> origin/chatgpt/hourly-gameplay-conference-multiplicity-1220
+2026-12-22T13:28:21.7999196Z  * [new branch]        chatgpt/hourly-gameplay-confirmation-vote-1222-0405 -> origin/chatgpt/hourly-gameplay-confirmation-vote-1222-0405
+2026-12-22T13:28:21.8000116Z  * [new branch]        chatgpt/hourly-gameplay-cosponsor-cap-1220-1707 -> origin/chatgpt/hourly-gameplay-cosponsor-cap-1220-1707
+2026-12-22T13:28:21.8001045Z  * [new branch]        chatgpt/hourly-gameplay-cosponsor-eligibility-1221-1035 -> origin/chatgpt/hourly-gameplay-cosponsor-eligibility-1221-1035
+2026-12-22T13:28:21.8001971Z  * [new branch]        chatgpt/hourly-gameplay-county-endorsement-1220 -> origin/chatgpt/hourly-gameplay-county-endorsement-1220
+2026-12-22T13:28:21.8002787Z  * [new branch]        chatgpt/hourly-gameplay-court-release-1220 -> origin/chatgpt/hourly-gameplay-court-release-1220
+2026-12-22T13:28:21.8003659Z  * [new branch]        chatgpt/hourly-gameplay-court-restoration-1221-1403 -> origin/chatgpt/hourly-gameplay-court-restoration-1221-1403
+2026-12-22T13:28:21.8004618Z  * [new branch]        chatgpt/hourly-gameplay-court-story-selection-1220 -> origin/chatgpt/hourly-gameplay-court-story-selection-1220
+2026-12-22T13:28:21.8005450Z  * [new branch]        chatgpt/hourly-gameplay-court-ties-1220 -> origin/chatgpt/hourly-gameplay-court-ties-1220
+2026-12-22T13:28:21.8006227Z  * [new branch]        chatgpt/hourly-gameplay-crew-delegation-1219 -> origin/chatgpt/hourly-gameplay-crew-delegation-1219
+2026-12-22T13:28:21.8007023Z  * [new branch]        chatgpt/hourly-gameplay-crew-office-1221-0911 -> origin/chatgpt/hourly-gameplay-crew-office-1221-0911
+2026-12-22T13:28:21.8007925Z  * [new branch]        chatgpt/hourly-gameplay-crew-press-fatigue-1221-2207 -> origin/chatgpt/hourly-gameplay-crew-press-fatigue-1221-2207
+2026-12-22T13:28:21.8008747Z  * [new branch]        chatgpt/hourly-gameplay-deadline-1219 -> origin/chatgpt/hourly-gameplay-deadline-1219
+2026-12-22T13:28:21.8009595Z  * [new branch]        chatgpt/hourly-gameplay-declined-trade-1221-2309 -> origin/chatgpt/hourly-gameplay-declined-trade-1221-2309
+2026-12-22T13:28:21.8010750Z  * [new branch]        chatgpt/hourly-gameplay-defense-beliefs-1219 -> origin/chatgpt/hourly-gameplay-defense-beliefs-1219
+2026-12-22T13:28:21.8011607Z  * [new branch]        chatgpt/hourly-gameplay-emergency-refusal-1221-0410 -> origin/chatgpt/hourly-gameplay-emergency-refusal-1221-0410
+2026-12-22T13:28:21.8012523Z  * [new branch]        chatgpt/hourly-gameplay-endorsement-race-1220-2109 -> origin/chatgpt/hourly-gameplay-endorsement-race-1220-2109
+2026-12-22T13:28:21.8013998Z  * [new branch]        chatgpt/hourly-gameplay-favor-direction-1220 -> origin/chatgpt/hourly-gameplay-favor-direction-1220
+2026-12-22T13:28:21.8014942Z  * [new branch]        chatgpt/hourly-gameplay-favor-rollcall-1222-0606 -> origin/chatgpt/hourly-gameplay-favor-rollcall-1222-0606
+2026-12-22T13:28:21.8016000Z  * [new branch]        chatgpt/hourly-gameplay-fed-confirmation-1222-0308 -> origin/chatgpt/hourly-gameplay-fed-confirmation-1222-0308
+2026-12-22T13:28:21.8016954Z  * [new branch]        chatgpt/hourly-gameplay-federal-tax-sequence-1221-1112 -> origin/chatgpt/hourly-gameplay-federal-tax-sequence-1221-1112
+2026-12-22T13:28:21.8017853Z  * [new branch]        chatgpt/hourly-gameplay-feud-lifecycle-1221-1207 -> origin/chatgpt/hourly-gameplay-feud-lifecycle-1221-1207
+2026-12-22T13:28:21.8018736Z  * [new branch]        chatgpt/hourly-gameplay-filed-ballot-return-1221-0110 -> origin/chatgpt/hourly-gameplay-filed-ballot-return-1221-0110
+2026-12-22T13:28:21.8019646Z  * [new branch]        chatgpt/hourly-gameplay-foreign-readiness-1220 -> origin/chatgpt/hourly-gameplay-foreign-readiness-1220
+2026-12-22T13:28:21.8020614Z  * [new branch]        chatgpt/hourly-gameplay-governor-transition-1220 -> origin/chatgpt/hourly-gameplay-governor-transition-1220
+2026-12-22T13:28:21.8021709Z  * [new branch]        chatgpt/hourly-gameplay-house-calendar-1219 -> origin/chatgpt/hourly-gameplay-house-calendar-1219
+2026-12-22T13:28:21.8022871Z  * [new branch]        chatgpt/hourly-gameplay-immigration-expiry-1220 -> origin/chatgpt/hourly-gameplay-immigration-expiry-1220
+2026-12-22T13:28:21.8023775Z  * [new branch]        chatgpt/hourly-gameplay-independent-beliefs-1221-0512 -> origin/chatgpt/hourly-gameplay-independent-beliefs-1221-0512
+2026-12-22T13:28:21.8024696Z  * [new branch]        chatgpt/hourly-gameplay-independent-caucus-1220 -> origin/chatgpt/hourly-gameplay-independent-caucus-1220
+2026-12-22T13:28:21.8025655Z  * [new branch]        chatgpt/hourly-gameplay-independent-incumbent-1221-2008 -> origin/chatgpt/hourly-gameplay-independent-incumbent-1221-2008
+2026-12-22T13:28:21.8026622Z  * [new branch]        chatgpt/hourly-gameplay-independent-petition-1221-0005 -> origin/chatgpt/hourly-gameplay-independent-petition-1221-0005
+2026-12-22T13:28:21.8027438Z  * [new branch]        chatgpt/hourly-gameplay-mentor-1219 -> origin/chatgpt/hourly-gameplay-mentor-1219
+2026-12-22T13:28:21.8028205Z  * [new branch]        chatgpt/hourly-gameplay-national-ballot-1220-1806 -> origin/chatgpt/hourly-gameplay-national-ballot-1220-1806
+2026-12-22T13:28:21.8029046Z  * [new branch]        chatgpt/hourly-gameplay-npc-budget-1219 -> origin/chatgpt/hourly-gameplay-npc-budget-1219
+2026-12-22T13:28:21.8029793Z  * [new branch]        chatgpt/hourly-gameplay-npc-disaster-1220 -> origin/chatgpt/hourly-gameplay-npc-disaster-1220
+2026-12-22T13:28:21.8030980Z  * [new branch]        chatgpt/hourly-gameplay-npc-law-expiry-1221-0610 -> origin/chatgpt/hourly-gameplay-npc-law-expiry-1221-0610
+2026-12-22T13:28:21.8032361Z  * [new branch]        chatgpt/hourly-gameplay-order-attribution-1222-0507 -> origin/chatgpt/hourly-gameplay-order-attribution-1222-0507
+2026-12-22T13:28:21.8033678Z  * [new branch]        chatgpt/hourly-gameplay-player-budget-1220 -> origin/chatgpt/hourly-gameplay-player-budget-1220
+2026-12-22T13:28:21.8034872Z  * [new branch]        chatgpt/hourly-gameplay-poll-race-1221-1803 -> origin/chatgpt/hourly-gameplay-poll-race-1221-1803
+2026-12-22T13:28:21.8036124Z  * [new branch]        chatgpt/hourly-gameplay-prison-release-1221-1508 -> origin/chatgpt/hourly-gameplay-prison-release-1221-1508
+2026-12-22T13:28:21.8037819Z  * [new branch]        chatgpt/hourly-gameplay-project-office-1220-2204 -> origin/chatgpt/hourly-gameplay-project-office-1220-2204
+2026-12-22T13:28:21.8039121Z  * [new branch]        chatgpt/hourly-gameplay-project-rest-1219 -> origin/chatgpt/hourly-gameplay-project-rest-1219
+2026-12-22T13:28:21.8040274Z  * [new branch]        chatgpt/hourly-gameplay-quarter-sunset-1220 -> origin/chatgpt/hourly-gameplay-quarter-sunset-1220
+2026-12-22T13:28:21.8041689Z  * [new branch]        chatgpt/hourly-gameplay-reconciliation-vp-1221-0811 -> origin/chatgpt/hourly-gameplay-reconciliation-vp-1221-0811
+2026-12-22T13:28:21.8043097Z  * [new branch]        chatgpt/hourly-gameplay-rejected-race-1222-0708 -> origin/chatgpt/hourly-gameplay-rejected-race-1222-0708
+2026-12-22T13:28:21.8044355Z  * [new branch]        chatgpt/hourly-gameplay-rival-renewal-1220-2010 -> origin/chatgpt/hourly-gameplay-rival-renewal-1220-2010
+2026-12-22T13:28:21.8045812Z  * [new branch]        chatgpt/hourly-gameplay-service-record-1221-2105 -> origin/chatgpt/hourly-gameplay-service-record-1221-2105
+2026-12-22T13:28:21.8047099Z  * [new branch]        chatgpt/hourly-gameplay-tax-jurisdiction-1220 -> origin/chatgpt/hourly-gameplay-tax-jurisdiction-1220
+2026-12-22T13:28:21.8048289Z  * [new branch]        chatgpt/hourly-gameplay-three-way-strategy-1220-1909 -> origin/chatgpt/hourly-gameplay-three-way-strategy-1220-1909
+2026-12-22T13:28:21.8049304Z  * [new branch]        chatgpt/hourly-gameplay-vote-promise-penalty-1220 -> origin/chatgpt/hourly-gameplay-vote-promise-penalty-1220
+2026-12-22T13:28:21.8051140Z  * [new branch]        chatgpt/hourly-gameplay-war-powers-funding-1221-0707 -> origin/chatgpt/hourly-gameplay-war-powers-funding-1221-0707
+2026-12-22T13:28:21.8052836Z  * [new branch]        chatgpt/hourly-gameplay-war-powers-vp-1222-0007 -> origin/chatgpt/hourly-gameplay-war-powers-vp-1222-0007
+2026-12-22T13:28:21.8053771Z  * [new branch]        chatgpt/hourly-gameplay-zero-emissions-1222-0204 -> origin/chatgpt/hourly-gameplay-zero-emissions-1222-0204
+2026-12-22T13:28:21.8054575Z  * [new branch]        chatgpt/incumbent-campaign-1220 -> origin/chatgpt/incumbent-campaign-1220
+2026-12-22T13:28:21.8055216Z  * [new branch]        chatgpt/independent-playtest-01 -> origin/chatgpt/independent-playtest-01
+2026-12-22T13:28:21.8055894Z  * [new branch]        chatgpt/independent-semantic-review-01 -> origin/chatgpt/independent-semantic-review-01
+2026-12-22T13:28:21.8057108Z  * [new branch]        chatgpt/installed-stack-verification -> origin/chatgpt/installed-stack-verification
+2026-12-22T13:28:21.8057865Z  * [new branch]        chatgpt/institutional-design-contract -> origin/chatgpt/institutional-design-contract
+2026-12-22T13:28:21.8058672Z  * [new branch]        chatgpt/institutional-evidence-integrity -> origin/chatgpt/institutional-evidence-integrity
+2026-12-22T13:28:21.8059340Z  * [new branch]        chatgpt/integrated-alpha -> origin/chatgpt/integrated-alpha
+2026-12-22T13:28:21.8059979Z  * [new branch]        chatgpt/integration-evidence-audit-dec7 -> origin/chatgpt/integration-evidence-audit-dec7
+2026-12-22T13:28:21.8060640Z  * [new branch]        chatgpt/integration-gate -> origin/chatgpt/integration-gate
+2026-12-22T13:28:21.8061221Z  * [new branch]        chatgpt/integration-throughput -> origin/chatgpt/integration-throughput
+2026-12-22T13:28:21.8061886Z  * [new branch]        chatgpt/interaction-polish-20261204 -> origin/chatgpt/interaction-polish-20261204
+2026-12-22T13:28:21.8062600Z  * [new branch]        chatgpt/interface-clarity-preview -> origin/chatgpt/interface-clarity-preview
+2026-12-22T13:28:21.8063283Z  * [new branch]        chatgpt/interface-design-evidence -> origin/chatgpt/interface-design-evidence
+2026-12-22T13:28:21.8063935Z  * [new branch]        chatgpt/interface-design-system -> origin/chatgpt/interface-design-system
+2026-12-22T13:28:21.8064586Z  * [new branch]        chatgpt/kaggle-collector-hosted -> origin/chatgpt/kaggle-collector-hosted
+2026-12-22T13:28:21.8065398Z  * [new branch]        chatgpt/kaggle-confirm-pilot -> origin/chatgpt/kaggle-confirm-pilot
+2026-12-22T13:28:21.8066030Z  * [new branch]        chatgpt/kaggle-evidence-health -> origin/chatgpt/kaggle-evidence-health
+2026-12-22T13:28:21.8066651Z  * [new branch]        chatgpt/kaggle-gpu-pilot -> origin/chatgpt/kaggle-gpu-pilot
+2026-12-22T13:28:21.8067215Z  * [new branch]        chatgpt/kaggle-office-eval -> origin/chatgpt/kaggle-office-eval
+2026-12-22T13:28:21.8067861Z  * [new branch]        chatgpt/kaggle-office-pilot-preflight -> origin/chatgpt/kaggle-office-pilot-preflight
+2026-12-22T13:28:21.8068961Z  * [new branch]        chatgpt/kaggle-output-recovery -> origin/chatgpt/kaggle-output-recovery
+2026-12-22T13:28:21.8069942Z  * [new branch]        chatgpt/kaggle-pilot-preview-recovery -> origin/chatgpt/kaggle-pilot-preview-recovery
+2026-12-22T13:28:21.8070873Z  * [new branch]        chatgpt/kaggle-private-art-repair -> origin/chatgpt/kaggle-private-art-repair
+2026-12-22T13:28:21.8072150Z  * [new branch]        chatgpt/kaggle-report-bridge -> origin/chatgpt/kaggle-report-bridge
+2026-12-22T13:28:21.8073212Z  * [new branch]        chatgpt/kaggle-run-diagnostics -> origin/chatgpt/kaggle-run-diagnostics
+2026-12-22T13:28:21.8074297Z  * [new branch]        chatgpt/knowledge-retrieval-comparison -> origin/chatgpt/knowledge-retrieval-comparison
+2026-12-22T13:28:21.8075130Z  * [new branch]        chatgpt/l2-edge-replay-dec10 -> origin/chatgpt/l2-edge-replay-dec10
+2026-12-22T13:28:21.8075777Z  * [new branch]        chatgpt/l2-independent-browser-dec10 -> origin/chatgpt/l2-independent-browser-dec10
+2026-12-22T13:28:21.8076522Z  * [new branch]        chatgpt/law-register-source-1220 -> origin/chatgpt/law-register-source-1220
+2026-12-22T13:28:21.8077140Z  * [new branch]        chatgpt/legacy-screen-polish -> origin/chatgpt/legacy-screen-polish
+2026-12-22T13:28:21.8077978Z  * [new branch]        chatgpt/legacy-visual-alignment -> origin/chatgpt/legacy-visual-alignment
+2026-12-22T13:28:21.8078713Z  * [new branch]        chatgpt/legislature-independent-replay-dec10 -> origin/chatgpt/legislature-independent-replay-dec10
+2026-12-22T13:28:21.8079416Z  * [new branch]        chatgpt/living-world-broadcast -> origin/chatgpt/living-world-broadcast
+2026-12-22T13:28:21.8080052Z  * [new branch]        chatgpt/living-world-integrated -> origin/chatgpt/living-world-integrated
+2026-12-22T13:28:21.8080727Z  * [new branch]        chatgpt/living-world-release-candidate -> origin/chatgpt/living-world-release-candidate
+2026-12-22T13:28:21.8081336Z  * [new branch]        chatgpt/local-agent     -> origin/chatgpt/local-agent
+2026-12-22T13:28:21.8081988Z  * [new branch]        chatgpt/local-vision-coverage-experiment -> origin/chatgpt/local-vision-coverage-experiment
+2026-12-22T13:28:21.8082706Z  * [new branch]        chatgpt/local-vision-playtester -> origin/chatgpt/local-vision-playtester
+2026-12-22T13:28:21.8083389Z  * [new branch]        chatgpt/marcus-portrait-review-1221 -> origin/chatgpt/marcus-portrait-review-1221
+2026-12-22T13:28:21.8084091Z  * [new branch]        chatgpt/mentor-office-transition-fix -> origin/chatgpt/mentor-office-transition-fix
+2026-12-22T13:28:21.8084777Z  * [new branch]        chatgpt/model-compat-storage-fixture -> origin/chatgpt/model-compat-storage-fixture
+2026-12-22T13:28:21.8085479Z  * [new branch]        chatgpt/next-acceptance-validation -> origin/chatgpt/next-acceptance-validation
+2026-12-22T13:28:21.8086156Z  * [new branch]        chatgpt/next-sprint-infrastructure -> origin/chatgpt/next-sprint-infrastructure
+2026-12-22T13:28:21.8086871Z  * [new branch]        chatgpt/night-launcher-parity-1221 -> origin/chatgpt/night-launcher-parity-1221
+2026-12-22T13:28:21.8087509Z  * [new branch]        chatgpt/office-visual-evidence -> origin/chatgpt/office-visual-evidence
+2026-12-22T13:28:21.8088134Z  * [new branch]        chatgpt/office-visual-repair -> origin/chatgpt/office-visual-repair
+2026-12-22T13:28:21.8088745Z  * [new branch]        chatgpt/operations-no-temp-cap -> origin/chatgpt/operations-no-temp-cap
+2026-12-22T13:28:21.8089450Z  * [new branch]        chatgpt/orchestration-phase1 -> origin/chatgpt/orchestration-phase1
+2026-12-22T13:28:21.8090139Z  * [new branch]        chatgpt/overnight-runtime-bookmarks-1219 -> origin/chatgpt/overnight-runtime-bookmarks-1219
+2026-12-22T13:28:21.8090994Z  * [new branch]        chatgpt/overnight-runtime-chamber-settings-1220 -> origin/chatgpt/overnight-runtime-chamber-settings-1220
+2026-12-22T13:28:21.8092126Z  * [new branch]        chatgpt/overnight-runtime-civic-1220 -> origin/chatgpt/overnight-runtime-civic-1220
+2026-12-22T13:28:21.8092861Z  * [new branch]        chatgpt/overnight-runtime-combined-1220 -> origin/chatgpt/overnight-runtime-combined-1220
+2026-12-22T13:28:21.8093648Z  * [new branch]        chatgpt/overnight-runtime-continue-order-1220 -> origin/chatgpt/overnight-runtime-continue-order-1220
+2026-12-22T13:28:21.8094519Z  * [new branch]        chatgpt/overnight-runtime-continue-refresh-1220 -> origin/chatgpt/overnight-runtime-continue-refresh-1220
+2026-12-22T13:28:21.8095307Z  * [new branch]        chatgpt/overnight-runtime-dispatch-1220 -> origin/chatgpt/overnight-runtime-dispatch-1220
+2026-12-22T13:28:21.8096233Z  * [new branch]        chatgpt/overnight-runtime-import-status-1219 -> origin/chatgpt/overnight-runtime-import-status-1219
+2026-12-22T13:28:21.8097058Z  * [new branch]        chatgpt/overnight-runtime-justice-layout-1220 -> origin/chatgpt/overnight-runtime-justice-layout-1220
+2026-12-22T13:28:21.8097867Z  * [new branch]        chatgpt/overnight-runtime-ledger-shell-1220 -> origin/chatgpt/overnight-runtime-ledger-shell-1220
+2026-12-22T13:28:21.8098688Z  * [new branch]        chatgpt/overnight-runtime-legacy-conflict-1219 -> origin/chatgpt/overnight-runtime-legacy-conflict-1219
+2026-12-22T13:28:21.8100179Z  * [new branch]        chatgpt/overnight-runtime-report-layout-1220 -> origin/chatgpt/overnight-runtime-report-layout-1220
+2026-12-22T13:28:21.8100972Z  * [new branch]        chatgpt/overnight-runtime-unsaved-quarter-1220 -> origin/chatgpt/overnight-runtime-unsaved-quarter-1220
+2026-12-22T13:28:21.8101868Z  * [new branch]        chatgpt/overnight-runtime-worker-recovery-1220 -> origin/chatgpt/overnight-runtime-worker-recovery-1220
+2026-12-22T13:28:21.8102610Z  * [new branch]        chatgpt/owner-review-policy-dec7 -> origin/chatgpt/owner-review-policy-dec7
+2026-12-22T13:28:21.8103260Z  * [new branch]        chatgpt/painted-coverage-1220 -> origin/chatgpt/painted-coverage-1220
+2026-12-22T13:28:21.8103879Z  * [new branch]        chatgpt/painted-energy-reflow -> origin/chatgpt/painted-energy-reflow
+2026-12-22T13:28:21.8104510Z  * [new branch]        chatgpt/painted-interface-evidence -> origin/chatgpt/painted-interface-evidence
+2026-12-22T13:28:21.8105276Z  * [new branch]        chatgpt/painted-interface-system -> origin/chatgpt/painted-interface-system
+2026-12-22T13:28:21.8105883Z  * [new branch]        chatgpt/painted-vision-qa -> origin/chatgpt/painted-vision-qa
+2026-12-22T13:28:21.8106491Z  * [new branch]        chatgpt/parallel-qa-experiment -> origin/chatgpt/parallel-qa-experiment
+2026-12-22T13:28:21.8107149Z  * [new branch]        chatgpt/parallel-regression-pilot -> origin/chatgpt/parallel-regression-pilot
+2026-12-22T13:28:21.8107883Z  * [new branch]        chatgpt/parallel-review-coordination -> origin/chatgpt/parallel-review-coordination
+2026-12-22T13:28:21.8108626Z  * [new branch]        chatgpt/people-directory-reconciliation -> origin/chatgpt/people-directory-reconciliation
+2026-12-22T13:28:21.8109341Z  * [new branch]        chatgpt/permanent-project-handbook -> origin/chatgpt/permanent-project-handbook
+2026-12-22T13:28:21.8109968Z  * [new branch]        chatgpt/petition-poll-1221 -> origin/chatgpt/petition-poll-1221
+2026-12-22T13:28:21.8110549Z  * [new branch]        chatgpt/playable-ai-baseline -> origin/chatgpt/playable-ai-baseline
+2026-12-22T13:28:21.8111139Z  * [new branch]        chatgpt/playable-art-validation -> origin/chatgpt/playable-art-validation
+2026-12-22T13:28:21.8112647Z  * [new branch]        chatgpt/playable-integration-candidate -> origin/chatgpt/playable-integration-candidate
+2026-12-22T13:28:21.8113612Z  * [new branch]        chatgpt/playable-performance-validation -> origin/chatgpt/playable-performance-validation
+2026-12-22T13:28:21.8114574Z  * [new branch]        chatgpt/policy-followthrough -> origin/chatgpt/policy-followthrough
+2026-12-22T13:28:21.8115212Z  * [new branch]        chatgpt/political-dossier-ribbon -> origin/chatgpt/political-dossier-ribbon
+2026-12-22T13:28:21.8115872Z  * [new branch]        chatgpt/portrait-catalog-integration -> origin/chatgpt/portrait-catalog-integration
+2026-12-22T13:28:21.8116612Z  * [new branch]        chatgpt/portrait-coverage-evidence-1221 -> origin/chatgpt/portrait-coverage-evidence-1221
+2026-12-22T13:28:21.8117347Z  * [new branch]        chatgpt/portrait-identity-pilot -> origin/chatgpt/portrait-identity-pilot
+2026-12-22T13:28:21.8118026Z  * [new branch]        chatgpt/portrait-integration-preview -> origin/chatgpt/portrait-integration-preview
+2026-12-22T13:28:21.8118699Z  * [new branch]        chatgpt/portrait-integrity-1220 -> origin/chatgpt/portrait-integrity-1220
+2026-12-22T13:28:21.8119343Z  * [new branch]        chatgpt/portrait-missing-fallback -> origin/chatgpt/portrait-missing-fallback
+2026-12-22T13:28:21.8120002Z  * [new branch]        chatgpt/portrait-pilot-20-1222 -> origin/chatgpt/portrait-pilot-20-1222
+2026-12-22T13:28:21.8120691Z  * [new branch]        chatgpt/portrait-presentation-regression -> origin/chatgpt/portrait-presentation-regression
+2026-12-22T13:28:21.8121396Z  * [new branch]        chatgpt/portrait-refinement-1222 -> origin/chatgpt/portrait-refinement-1222
+2026-12-22T13:28:21.8122080Z  * [new branch]        chatgpt/portrait-refresh-1221 -> origin/chatgpt/portrait-refresh-1221
+2026-12-22T13:28:21.8123158Z  * [new branch]        chatgpt/portrait-resolution-audit-1221 -> origin/chatgpt/portrait-resolution-audit-1221
+2026-12-22T13:28:21.8123908Z  * [new branch]        chatgpt/portrait-studio-1000-1220 -> origin/chatgpt/portrait-studio-1000-1220
+2026-12-22T13:28:21.8124547Z  * [new branch]        chatgpt/precinct-campaign-1220 -> origin/chatgpt/precinct-campaign-1220
+2026-12-22T13:28:21.8125214Z  * [new branch]        chatgpt/public-compute-game-integrity -> origin/chatgpt/public-compute-game-integrity
+2026-12-22T13:28:21.8125910Z  * [new branch]        chatgpt/qa-integration-candidate -> origin/chatgpt/qa-integration-candidate
+2026-12-22T13:28:21.8126543Z  * [new branch]        chatgpt/qa-integration-next -> origin/chatgpt/qa-integration-next
+2026-12-22T13:28:21.8127161Z  * [new branch]        chatgpt/qa-timeout-repair-dec7 -> origin/chatgpt/qa-timeout-repair-dec7
+2026-12-22T13:28:21.8127825Z  * [new branch]        chatgpt/reconciled-legislative-alpha -> origin/chatgpt/reconciled-legislative-alpha
+2026-12-22T13:28:21.8128509Z  * [new branch]        chatgpt/repair-legacy-playtest-dec8 -> origin/chatgpt/repair-legacy-playtest-dec8
+2026-12-22T13:28:21.8129182Z  * [new branch]        chatgpt/resource-governor-review -> origin/chatgpt/resource-governor-review
+2026-12-22T13:28:21.8129803Z  * [new branch]        chatgpt/save-storage-benchmark -> origin/chatgpt/save-storage-benchmark
+2026-12-22T13:28:21.8130542Z  * [new branch]        chatgpt/sprint-portrait-qa-hardening -> origin/chatgpt/sprint-portrait-qa-hardening
+2026-12-22T13:28:21.8131380Z  * [new branch]        chatgpt/staging-reconcile-dec7 -> origin/chatgpt/staging-reconcile-dec7
+2026-12-22T13:28:21.8132523Z  * [new branch]        chatgpt/storage-conflict-candidate -> origin/chatgpt/storage-conflict-candidate
+2026-12-22T13:28:21.8133181Z  * [new branch]        chatgpt/storage-ui-integration -> origin/chatgpt/storage-ui-integration
+2026-12-22T13:28:21.8133913Z  * [new branch]        chatgpt/story-typography-candidate-handoff-1220 -> origin/chatgpt/story-typography-candidate-handoff-1220
+2026-12-22T13:28:21.8134708Z  * [new branch]        chatgpt/story-typography-source-1220 -> origin/chatgpt/story-typography-source-1220
+2026-12-22T13:28:21.8135512Z  * [new branch]        chatgpt/studio-archive-integration-1221 -> origin/chatgpt/studio-archive-integration-1221
+2026-12-22T13:28:21.8136266Z  * [new branch]        chatgpt/studio-campaign-depth-1221 -> origin/chatgpt/studio-campaign-depth-1221
+2026-12-22T13:28:21.8137051Z  * [new branch]        chatgpt/studio-campaign-portrait-alignment-1221 -> origin/chatgpt/studio-campaign-portrait-alignment-1221
+2026-12-22T13:28:21.8137805Z  * [new branch]        chatgpt/studio-campaign-rush-1221 -> origin/chatgpt/studio-campaign-rush-1221
+2026-12-22T13:28:21.8138500Z  * [new branch]        chatgpt/studio-combined-graphics-1221 -> origin/chatgpt/studio-combined-graphics-1221
+2026-12-22T13:28:21.8139159Z  * [new branch]        chatgpt/studio-coverage-1220 -> origin/chatgpt/studio-coverage-1220
+2026-12-22T13:28:21.8139792Z  * [new branch]        chatgpt/studio-field-portraits-1221 -> origin/chatgpt/studio-field-portraits-1221
+2026-12-22T13:28:21.8140595Z  * [new branch]        chatgpt/studio-generations-integration-1221 -> origin/chatgpt/studio-generations-integration-1221
+2026-12-22T13:28:21.8141314Z  * [new branch]        chatgpt/studio-graphics-2041-1221 -> origin/chatgpt/studio-graphics-2041-1221
+2026-12-22T13:28:21.8141978Z  * [new branch]        chatgpt/studio-graphics-ch112-1221 -> origin/chatgpt/studio-graphics-ch112-1221
+2026-12-22T13:28:21.8142713Z  * [new branch]        chatgpt/studio-graphics-unified-1221 -> origin/chatgpt/studio-graphics-unified-1221
+2026-12-22T13:28:21.8143363Z  * [new branch]        chatgpt/studio-integrated-483-1220 -> origin/chatgpt/studio-integrated-483-1220
+2026-12-22T13:28:21.8144079Z  * [new branch]        chatgpt/studio-native-family-2037-1221 -> origin/chatgpt/studio-native-family-2037-1221
+2026-12-22T13:28:21.8144825Z  * [new branch]        chatgpt/studio-native-portraits-1221 -> origin/chatgpt/studio-native-portraits-1221
+2026-12-22T13:28:21.8145590Z  * [new branch]        chatgpt/studio-portrait-2025-1221 -> origin/chatgpt/studio-portrait-2025-1221
+2026-12-22T13:28:21.8146464Z  * [new branch]        chatgpt/studio-portrait-court-1221 -> origin/chatgpt/studio-portrait-court-1221
+2026-12-22T13:28:21.8147555Z  * [new branch]        chatgpt/studio-portrait-executive-1221 -> origin/chatgpt/studio-portrait-executive-1221
+2026-12-22T13:28:21.8148609Z  * [new branch]        chatgpt/studio-portrait-feud-1221 -> origin/chatgpt/studio-portrait-feud-1221
+2026-12-22T13:28:21.8149392Z  * [new branch]        chatgpt/studio-portrait-ranking-1221 -> origin/chatgpt/studio-portrait-ranking-1221
+2026-12-22T13:28:21.8150153Z  * [new branch]        chatgpt/studio-portrait-recovery-1221 -> origin/chatgpt/studio-portrait-recovery-1221
+2026-12-22T13:28:21.8150845Z  * [new branch]        chatgpt/studio-prison-combined-1221 -> origin/chatgpt/studio-prison-combined-1221
+2026-12-22T13:28:21.8151499Z  * [new branch]        chatgpt/tech-cache-integrity-1219 -> origin/chatgpt/tech-cache-integrity-1219
+2026-12-22T13:28:21.8152520Z  * [new branch]        chatgpt/tech-chamber-projection-1219 -> origin/chatgpt/tech-chamber-projection-1219
+2026-12-22T13:28:21.8153144Z  * [new branch]        chatgpt/tech-codec-1219 -> origin/chatgpt/tech-codec-1219
+2026-12-22T13:28:21.8153698Z  * [new branch]        chatgpt/tech-convergence-1219 -> origin/chatgpt/tech-convergence-1219
+2026-12-22T13:28:21.8154331Z  * [new branch]        chatgpt/tech-default-1219 -> origin/chatgpt/tech-default-1219
+2026-12-22T13:28:21.8154908Z  * [new branch]        chatgpt/tech-desktop-default-1219 -> origin/chatgpt/tech-desktop-default-1219
+2026-12-22T13:28:21.8155573Z  * [new branch]        chatgpt/tech-five-lanes-1219 -> origin/chatgpt/tech-five-lanes-1219
+2026-12-22T13:28:21.8156131Z  * [new branch]        chatgpt/tech-next-1219  -> origin/chatgpt/tech-next-1219
+2026-12-22T13:28:21.8156752Z  * [new branch]        chatgpt/tech-profile-1219 -> origin/chatgpt/tech-profile-1219
+2026-12-22T13:28:21.8157488Z  * [new branch]        chatgpt/tech-profile-ci-1219 -> origin/chatgpt/tech-profile-ci-1219
+2026-12-22T13:28:21.8158197Z  * [new branch]        chatgpt/tech-runtime-1219 -> origin/chatgpt/tech-runtime-1219
+2026-12-22T13:28:21.8159031Z  * [new branch]        chatgpt/tech-selector-safety-1219 -> origin/chatgpt/tech-selector-safety-1219
+2026-12-22T13:28:21.8159713Z  * [new branch]        chatgpt/tech-usable-1219 -> origin/chatgpt/tech-usable-1219
+2026-12-22T13:28:21.8160622Z  * [new branch]        chatgpt/technology-advancement-pilot-1219 -> origin/chatgpt/technology-advancement-pilot-1219
+2026-12-22T13:28:21.8161701Z  * [new branch]        chatgpt/technology-save-ui-1219 -> origin/chatgpt/technology-save-ui-1219
+2026-12-22T13:28:21.8162622Z  * [new branch]        chatgpt/technology-start-1219 -> origin/chatgpt/technology-start-1219
+2026-12-22T13:28:21.8163561Z  * [new branch]        chatgpt/v12-court-docket-1220 -> origin/chatgpt/v12-court-docket-1220
+2026-12-22T13:28:21.8164593Z  * [new branch]        chatgpt/verified-repairs-consolidated -> origin/chatgpt/verified-repairs-consolidated
+2026-12-22T13:28:21.8165809Z  * [new branch]        chatgpt/vision-calibration-repair -> origin/chatgpt/vision-calibration-repair
+2026-12-22T13:28:21.8166875Z  * [new branch]        chatgpt/vision-choice-experiment -> origin/chatgpt/vision-choice-experiment
+2026-12-22T13:28:21.8167887Z  * [new branch]        chatgpt/vision-regression-coverage -> origin/chatgpt/vision-regression-coverage
+2026-12-22T13:28:21.8168884Z  * [new branch]        chatgpt/visual-detail-repairs -> origin/chatgpt/visual-detail-repairs
+2026-12-22T13:28:21.8169501Z  * [new branch]        chatgpt/visual-direction-next -> origin/chatgpt/visual-direction-next
+2026-12-22T13:28:21.8170177Z  * [new branch]        chatgpt/visual-reconcile-dec7 -> origin/chatgpt/visual-reconcile-dec7
+2026-12-22T13:28:21.8170953Z  * [new branch]        chatgpt/visual-system-overhaul -> origin/chatgpt/visual-system-overhaul
+2026-12-22T13:28:21.8172430Z  * [new branch]        chatgpt/whole-system-audit -> origin/chatgpt/whole-system-audit
+2026-12-22T13:28:21.8173447Z  * [new branch]        chatgpt/workflow-evidence-test-dec7 -> origin/chatgpt/workflow-evidence-test-dec7
+2026-12-22T13:28:21.8174500Z  * [new branch]        claude/affectionate-lamport-l9t6yz -> origin/claude/affectionate-lamport-l9t6yz
+2026-12-22T13:28:21.8175416Z  * [new branch]        claude/art-review-ch140 -> origin/claude/art-review-ch140
+2026-12-22T13:28:21.8176247Z  * [new branch]        claude/busy-galileo-rky8tn -> origin/claude/busy-galileo-rky8tn
+2026-12-22T13:28:21.8177231Z  * [new branch]        claude/campaign-edge-review-1214 -> origin/claude/campaign-edge-review-1214
+2026-12-22T13:28:21.8178213Z  * [new branch]        claude/career-action-parity-1215 -> origin/claude/career-action-parity-1215
+2026-12-22T13:28:21.8179201Z  * [new branch]        claude/career-coverage-audit-1214 -> origin/claude/career-coverage-audit-1214
+2026-12-22T13:28:21.8180032Z  * [new branch]        claude/career-hub       -> origin/claude/career-hub
+2026-12-22T13:28:21.8180889Z  * [new branch]        claude/careers-relationships -> origin/claude/careers-relationships
+2026-12-22T13:28:21.8181879Z  * [new branch]        claude/ch113-campaign-calibration -> origin/claude/ch113-campaign-calibration
+2026-12-22T13:28:21.8182946Z  * [new branch]        claude/ch116-fiscal-campaign-isolation -> origin/claude/ch116-fiscal-campaign-isolation
+2026-12-22T13:28:21.8184116Z  * [new branch]        claude/ch75-portrait-stable-1219 -> origin/claude/ch75-portrait-stable-1219
+2026-12-22T13:28:21.8185053Z  * [new branch]        claude/ch77-portrait-layer-1219 -> origin/claude/ch77-portrait-layer-1219
+2026-12-22T13:28:21.8186039Z  * [new branch]        claude/ch80-people-dossier-1219 -> origin/claude/ch80-people-dossier-1219
+2026-12-22T13:28:21.8187071Z  * [new branch]        claude/ch87-judicial-workspaces-1219 -> origin/claude/ch87-judicial-workspaces-1219
+2026-12-22T13:28:21.8188167Z  * [new branch]        claude/chamber-analytic-layouts-1218 -> origin/claude/chamber-analytic-layouts-1218
+2026-12-22T13:28:21.8189979Z  * [new branch]        claude/chamber-creator-and-information-1217 -> origin/claude/chamber-creator-and-information-1217
+2026-12-22T13:28:21.8191267Z  * [new branch]        claude/chamber-cross-screen-finish-1217 -> origin/claude/chamber-cross-screen-finish-1217
+2026-12-22T13:28:21.8192423Z  * [new branch]        claude/chamber-design-system-1215 -> origin/claude/chamber-design-system-1215
+2026-12-22T13:28:21.8193487Z  * [new branch]        claude/chamber-desktop-ux-depth-1217 -> origin/claude/chamber-desktop-ux-depth-1217
+2026-12-22T13:28:21.8194695Z  * [new branch]        claude/chamber-election-office-redesign-1217 -> origin/claude/chamber-election-office-redesign-1217
+2026-12-22T13:28:21.8196012Z  * [new branch]        claude/chamber-institutional-comparison-1217 -> origin/claude/chamber-institutional-comparison-1217
+2026-12-22T13:28:21.8197355Z  * [new branch]        claude/chamber-institutional-compatibility-1218 -> origin/claude/chamber-institutional-compatibility-1218
+2026-12-22T13:28:21.8198674Z  * [new branch]        claude/chamber-institutional-depth-1217 -> origin/claude/chamber-institutional-depth-1217
+2026-12-22T13:28:21.8199778Z  * [new branch]        claude/chamber-national-dossier-1216 -> origin/claude/chamber-national-dossier-1216
+2026-12-22T13:28:21.8200914Z  * [new branch]        claude/chamber-national-hardening-1217 -> origin/claude/chamber-national-hardening-1217
+2026-12-22T13:28:21.8202084Z  * [new branch]        claude/chamber-national-refine-1217 -> origin/claude/chamber-national-refine-1217
+2026-12-22T13:28:21.8203177Z  * [new branch]        claude/chamber-people-justice-1215 -> origin/claude/chamber-people-justice-1215
+2026-12-22T13:28:21.8204265Z  * [new branch]        claude/chamber-playability-1217 -> origin/claude/chamber-playability-1217
+2026-12-22T13:28:21.8205283Z  * [new branch]        claude/chamber-shell-1216 -> origin/claude/chamber-shell-1216
+2026-12-22T13:28:21.8206524Z  * [new branch]        claude/chamber-shell-hardening-1216 -> origin/claude/chamber-shell-hardening-1216
+2026-12-22T13:28:21.8207673Z  * [new branch]        claude/chamber-stories-lawbook-1218 -> origin/claude/chamber-stories-lawbook-1218
+2026-12-22T13:28:21.8208767Z  * [new branch]        claude/chamber-stories-laws-1215 -> origin/claude/chamber-stories-laws-1215
+2026-12-22T13:28:21.8210772Z  * [new branch]        claude/chamber-visual-coherence-1217 -> origin/claude/chamber-visual-coherence-1217
+2026-12-22T13:28:21.8211871Z  * [new branch]        claude/ci-evidence-hardening -> origin/claude/ci-evidence-hardening
+2026-12-22T13:28:21.8212679Z  * [new branch]        claude/consolidation-review-1214 -> origin/claude/consolidation-review-1214
+2026-12-22T13:28:21.8213500Z  * [new branch]        claude/coordination-candidate-dec7 -> origin/claude/coordination-candidate-dec7
+2026-12-22T13:28:21.8214259Z  * [new branch]        claude/coordination-integration -> origin/claude/coordination-integration
+2026-12-22T13:28:21.8215071Z  * [new branch]        claude/coordination-pilot-harness-dec7 -> origin/claude/coordination-pilot-harness-dec7
+2026-12-22T13:28:21.8215848Z  * [new branch]        claude/coordination-registry -> origin/claude/coordination-registry
+2026-12-22T13:28:21.8216478Z  * [new branch]        claude/courts-consolidation-base -> origin/claude/courts-consolidation-base
+2026-12-22T13:28:21.8217269Z  * [new branch]        claude/courts-justice-deep-acceptance -> origin/claude/courts-justice-deep-acceptance
+2026-12-22T13:28:21.8217970Z  * [new branch]        claude/courts-justice-port -> origin/claude/courts-justice-port
+2026-12-22T13:28:21.8218559Z  * [new branch]        claude/courts-selection-only -> origin/claude/courts-selection-only
+2026-12-22T13:28:21.8219122Z  * [new branch]        claude/courts-successor -> origin/claude/courts-successor
+2026-12-22T13:28:21.8219640Z  * [new branch]        claude/creator-dossier2 -> origin/claude/creator-dossier2
+2026-12-22T13:28:21.8220267Z  * [new branch]        claude/desktop-patch-review-1215 -> origin/claude/desktop-patch-review-1215
+2026-12-22T13:28:21.8220858Z  * [new branch]        claude/diag-201-baselines -> origin/claude/diag-201-baselines
+2026-12-22T13:28:21.8221658Z  * [new branch]        claude/diag-201-only    -> origin/claude/diag-201-only
+2026-12-22T13:28:21.8222191Z  * [new branch]        claude/diag-201-selection -> origin/claude/diag-201-selection
+2026-12-22T13:28:21.8222689Z  * [new branch]        claude/diag-202-only    -> origin/claude/diag-202-only
+2026-12-22T13:28:21.8223322Z  * [new branch]        claude/election-balance-review-1214 -> origin/claude/election-balance-review-1214
+2026-12-22T13:28:21.8223968Z  * [new branch]        claude/elections-density-1220 -> origin/claude/elections-density-1220
+2026-12-22T13:28:21.8224558Z  * [new branch]        claude/elegant-johnson-wlx0tc -> origin/claude/elegant-johnson-wlx0tc
+2026-12-22T13:28:21.8225190Z  * [new branch]        claude/eloquent-lamport-yytbiv -> origin/claude/eloquent-lamport-yytbiv
+2026-12-22T13:28:21.8225792Z  * [new branch]        claude/engine-integrity-2 -> origin/claude/engine-integrity-2
+2026-12-22T13:28:21.8226477Z  * [new branch]        claude/executive-lock-control-fix-1215 -> origin/claude/executive-lock-control-fix-1215
+2026-12-22T13:28:21.8227252Z  * [new branch]        claude/executive-lock-negative-control-1215 -> origin/claude/executive-lock-negative-control-1215
+2026-12-22T13:28:21.8228011Z  * [new branch]        claude/executive-transfer-review-1215 -> origin/claude/executive-transfer-review-1215
+2026-12-22T13:28:21.8229015Z  * [new branch]        claude/foundry-hardening-1215 -> origin/claude/foundry-hardening-1215
+2026-12-22T13:28:21.8229905Z  * [new branch]        claude/foundry-independent-review-1215 -> origin/claude/foundry-independent-review-1215
+2026-12-22T13:28:21.8230672Z  * [new branch]        claude/graphics-executive-refine-1215 -> origin/claude/graphics-executive-refine-1215
+2026-12-22T13:28:21.8231508Z  * [new branch]        claude/graphics-executive-reset-1215 -> origin/claude/graphics-executive-reset-1215
+2026-12-22T13:28:21.8232266Z  * [new branch]        claude/graphics-system-audit-1215 -> origin/claude/graphics-system-audit-1215
+2026-12-22T13:28:21.8232904Z  * [new branch]        claude/justice-baselines-201 -> origin/claude/justice-baselines-201
+2026-12-22T13:28:21.8233493Z  * [new branch]        claude/justice-baselines-only -> origin/claude/justice-baselines-only
+2026-12-22T13:28:21.8234069Z  * [new branch]        claude/ledger-gameplay  -> origin/claude/ledger-gameplay
+2026-12-22T13:28:21.8234658Z  * [new branch]        claude/legislative-intelligence -> origin/claude/legislative-intelligence
+2026-12-22T13:28:21.8235261Z  * [new branch]        claude/longcareer       -> origin/claude/longcareer
+2026-12-22T13:28:21.8235905Z  * [new branch]        claude/negotiation-coalitions -> origin/claude/negotiation-coalitions
+2026-12-22T13:28:21.8236456Z  * [new branch]        claude/npc-agency       -> origin/claude/npc-agency
+2026-12-22T13:28:21.8236944Z  * [new branch]        claude/npc-history      -> origin/claude/npc-history
+2026-12-22T13:28:21.8237447Z  * [new branch]        claude/npc-personality  -> origin/claude/npc-personality
+2026-12-22T13:28:21.8237932Z  * [new branch]        claude/npc-records      -> origin/claude/npc-records
+2026-12-22T13:28:21.8238506Z  * [new branch]        claude/political-intelligence -> origin/claude/political-intelligence
+2026-12-22T13:28:21.8239147Z  * [new branch]        claude/political-obligations -> origin/claude/political-obligations
+2026-12-22T13:28:21.8239717Z  * [new branch]        claude/political-strategy -> origin/claude/political-strategy
+2026-12-22T13:28:21.8240283Z  * [new branch]        claude/political-successor -> origin/claude/political-successor
+2026-12-22T13:28:21.8240876Z  * [new branch]        claude/portrait-acceptance-ch138 -> origin/claude/portrait-acceptance-ch138
+2026-12-22T13:28:21.8241619Z  * [new branch]        claude/portrait-artistic-acceptance-ch129 -> origin/claude/portrait-artistic-acceptance-ch129
+2026-12-22T13:28:21.8242400Z  * [new branch]        claude/portrait-quality-integration-ch122 -> origin/claude/portrait-quality-integration-ch122
+2026-12-22T13:28:21.8243262Z  * [new branch]        claude/pr140-future-timestamp-test -> origin/claude/pr140-future-timestamp-test
+2026-12-22T13:28:21.8243944Z  * [new branch]        claude/primary-challenge-pilot-1214 -> origin/claude/primary-challenge-pilot-1214
+2026-12-22T13:28:21.8244563Z  * [new branch]        claude/project-thread-36drf7 -> origin/claude/project-thread-36drf7
+2026-12-22T13:28:21.8245179Z  * [new branch]        claude/project-thread-5ttus8 -> origin/claude/project-thread-5ttus8
+2026-12-22T13:28:21.8245811Z  * [new branch]        claude/project-thread-5yjk4t -> origin/claude/project-thread-5yjk4t
+2026-12-22T13:28:21.8246368Z  * [new branch]        claude/project-thread-9ar445 -> origin/claude/project-thread-9ar445
+2026-12-22T13:28:21.8246967Z  * [new branch]        claude/project-thread-euk1k3 -> origin/claude/project-thread-euk1k3
+2026-12-22T13:28:21.8247594Z  * [new branch]        claude/project-thread-oypqji -> origin/claude/project-thread-oypqji
+2026-12-22T13:28:21.8248193Z  * [new branch]        claude/project-thread-vwdema -> origin/claude/project-thread-vwdema
+2026-12-22T13:28:21.8249006Z  * [new branch]        claude/qa-contracts     -> origin/claude/qa-contracts
+2026-12-22T13:28:21.8249925Z  * [new branch]        claude/qa-integrated-simulation-timeout -> origin/claude/qa-integrated-simulation-timeout
+2026-12-22T13:28:21.8250551Z  * [new branch]        claude/qa-lab           -> origin/claude/qa-lab
+2026-12-22T13:28:21.8251023Z  * [new branch]        claude/qa-lab2          -> origin/claude/qa-lab2
+2026-12-22T13:28:21.8251538Z  * [new branch]        claude/qa-lab3          -> origin/claude/qa-lab3
+2026-12-22T13:28:21.8251993Z  * [new branch]        claude/qa-lab4          -> origin/claude/qa-lab4
+2026-12-22T13:28:21.8252556Z  * [new branch]        claude/qa-round2        -> origin/claude/qa-round2
+2026-12-22T13:28:21.8253092Z  * [new branch]        claude/rare-state-lab-1214 -> origin/claude/rare-state-lab-1214
+2026-12-22T13:28:21.8253679Z  * [new branch]        claude/reconcile-149-onto-148 -> origin/claude/reconcile-149-onto-148
+2026-12-22T13:28:21.8254328Z  * [new branch]        claude/rubric-visual-baseline-1217 -> origin/claude/rubric-visual-baseline-1217
+2026-12-22T13:28:21.8254936Z  * [new branch]        claude/save-seat-alias-fix -> origin/claude/save-seat-alias-fix
+2026-12-22T13:28:21.8255621Z  * [new branch]        claude/secret-scan-coordination-fixture -> origin/claude/secret-scan-coordination-fixture
+2026-12-22T13:28:21.8256274Z  * [new branch]        claude/sim169-ages      -> origin/claude/sim169-ages
+2026-12-22T13:28:21.8256796Z  * [new branch]        claude/sim169-baseline-law -> origin/claude/sim169-baseline-law
+2026-12-22T13:28:21.8257371Z  * [new branch]        claude/sim169-contest-labels -> origin/claude/sim169-contest-labels
+2026-12-22T13:28:21.8257936Z  * [new branch]        claude/sim169-integration -> origin/claude/sim169-integration
+2026-12-22T13:28:21.8258454Z  * [new branch]        claude/sim169-recognition -> origin/claude/sim169-recognition
+2026-12-22T13:28:21.8259005Z  * [new branch]        claude/sim169-succession -> origin/claude/sim169-succession
+2026-12-22T13:28:21.8259717Z  * [new branch]        claude/tech-ui-foundation-1219 -> origin/claude/tech-ui-foundation-1219
+2026-12-22T13:28:21.8260282Z  * [new branch]        codex/ai-efficiency     -> origin/codex/ai-efficiency
+2026-12-22T13:28:21.8260812Z  * [new branch]        codex/bounded-combined-full -> origin/codex/bounded-combined-full
+2026-12-22T13:28:21.8261379Z  * [new branch]        codex/design-intelligence-169 -> origin/codex/design-intelligence-169
+2026-12-22T13:28:21.8262031Z  * [new branch]        codex/design-intelligence-169-rail -> origin/codex/design-intelligence-169-rail
+2026-12-22T13:28:21.8262732Z  * [new branch]        codex/design-intelligence-integration -> origin/codex/design-intelligence-integration
+2026-12-22T13:28:21.8263496Z  * [new branch]        codex/diagnostics-freshness-recovery -> origin/codex/diagnostics-freshness-recovery
+2026-12-22T13:28:21.8264269Z  * [new branch]        codex/freebuff-sprint-reconciled -> origin/codex/freebuff-sprint-reconciled
+2026-12-22T13:28:21.8264896Z  * [new branch]        codex/integration-gate-browser -> origin/codex/integration-gate-browser
+2026-12-22T13:28:21.8265536Z  * [new branch]        codex/pinned-chromium-ci-fonts -> origin/codex/pinned-chromium-ci-fonts
+2026-12-22T13:28:21.8266135Z  * [new branch]        codex/pr154-parallel-default -> origin/codex/pr154-parallel-default
+2026-12-22T13:28:21.8266771Z  * [new branch]        codex/republic-career-consolidation -> origin/codex/republic-career-consolidation
+2026-12-22T13:28:21.8267440Z  * [new branch]        codex/republic-consolidated-169 -> origin/codex/republic-consolidated-169
+2026-12-22T13:28:21.8268177Z  * [new branch]        codex/republic-history-verification-2e781a -> origin/codex/republic-history-verification-2e781a
+2026-12-22T13:28:21.8269154Z  * [new branch]        codex/republic-storage-proof-9660308 -> origin/codex/republic-storage-proof-9660308
+2026-12-22T13:28:21.8270058Z  * [new branch]        codex/republic-technology-validation -> origin/codex/republic-technology-validation
+2026-12-22T13:28:21.8270747Z  * [new branch]        codex/staging-acceptance-reuse-proof -> origin/codex/staging-acceptance-reuse-proof
+2026-12-22T13:28:21.8271562Z  * [new branch]        codex/staging-acceptance-reuse-shadow-one -> origin/codex/staging-acceptance-reuse-shadow-one
+2026-12-22T13:28:21.8272339Z  * [new branch]        codex/staging-acceptance-reuse-shadow-two -> origin/codex/staging-acceptance-reuse-shadow-two
+2026-12-22T13:28:21.8273106Z  * [new branch]        codex/staging-release-build-speed -> origin/codex/staging-release-build-speed
+2026-12-22T13:28:21.8273820Z  * [new branch]        codex/verify-playwright-hosted-deps -> origin/codex/verify-playwright-hosted-deps
+2026-12-22T13:28:21.8274652Z  * [new branch]        codex/windows-launcher-priority-proof -> origin/codex/windows-launcher-priority-proof
+2026-12-22T13:28:21.8275374Z  * [new branch]        codex/windows-launcher-smoke-proof -> origin/codex/windows-launcher-smoke-proof
+2026-12-22T13:28:21.8276037Z  * [new branch]        codex/windows-qa-launcher-workers -> origin/codex/windows-qa-launcher-workers
+2026-12-22T13:28:21.8276642Z  * [new branch]        coordination/registry   -> origin/coordination/registry
+2026-12-22T13:28:21.8277312Z  * [new branch]        coordinator/ch46-evidence-encoding-1217 -> origin/coordinator/ch46-evidence-encoding-1217
+2026-12-22T13:28:21.8278029Z  * [new branch]        coordinator/ch50-evidence-encoding-1217 -> origin/coordinator/ch50-evidence-encoding-1217
+2026-12-22T13:28:21.8278805Z  * [new branch]        coordinator/chamber-visual-defect-audit-1217 -> origin/coordinator/chamber-visual-defect-audit-1217
+2026-12-22T13:28:21.8279511Z  * [new branch]        freebuff/advisor-prompt-budget -> origin/freebuff/advisor-prompt-budget
+2026-12-22T13:28:21.8280104Z  * [new branch]        freebuff/alpha-automation -> origin/freebuff/alpha-automation
+2026-12-22T13:28:21.8280685Z  * [new branch]        freebuff/alpha-storage-pack -> origin/freebuff/alpha-storage-pack
+2026-12-22T13:28:21.8281316Z  * [new branch]        freebuff/alpha-storage-pack-v2 -> origin/freebuff/alpha-storage-pack-v2
+2026-12-22T13:28:21.8281919Z  * [new branch]        freebuff/art-critic-pilot -> origin/freebuff/art-critic-pilot
+2026-12-22T13:28:21.8282617Z  * [new branch]        freebuff/art-director-reconciled -> origin/freebuff/art-director-reconciled
+2026-12-22T13:28:21.8283248Z  * [new branch]        freebuff/artwork-lab-227 -> origin/freebuff/artwork-lab-227
+2026-12-22T13:28:21.8283806Z  * [new branch]        freebuff/bill-reservoir -> origin/freebuff/bill-reservoir
+2026-12-22T13:28:21.8284449Z  * [new branch]        freebuff/campaign-browser-verification-1215 -> origin/freebuff/campaign-browser-verification-1215
+2026-12-22T13:28:21.8285198Z  * [new branch]        freebuff/campaign-stability-1215 -> origin/freebuff/campaign-stability-1215
+2026-12-22T13:28:21.8285919Z  * [new branch]        freebuff/candidate-quality -> origin/freebuff/candidate-quality
+2026-12-22T13:28:21.8286507Z  * [new branch]        freebuff/career-behavior-1217 -> origin/freebuff/career-behavior-1217
+2026-12-22T13:28:21.8287160Z  * [new branch]        freebuff/career-evidence-closure-1216 -> origin/freebuff/career-evidence-closure-1216
+2026-12-22T13:28:21.8287807Z  * [new branch]        freebuff/career-filing-fix-1219 -> origin/freebuff/career-filing-fix-1219
+2026-12-22T13:28:21.8288423Z  * [new branch]        freebuff/career-holdout-1219 -> origin/freebuff/career-holdout-1219
+2026-12-22T13:28:21.8289271Z  * [new branch]        freebuff/career-interface-recovery-1216 -> origin/freebuff/career-interface-recovery-1216
+2026-12-22T13:28:21.8290156Z  * [new branch]        freebuff/career-path-lab-1219 -> origin/freebuff/career-path-lab-1219
+2026-12-22T13:28:21.8290791Z  * [new branch]        freebuff/ch111-graphics-polish-1221 -> origin/freebuff/ch111-graphics-polish-1221
+2026-12-22T13:28:21.8291446Z  * [new branch]        freebuff/ch112-graphics-audit-1221 -> origin/freebuff/ch112-graphics-audit-1221
+2026-12-22T13:28:21.8292145Z  * [new branch]        freebuff/ch131-visual-refinement-1221 -> origin/freebuff/ch131-visual-refinement-1221
+2026-12-22T13:28:21.8292825Z  * [new branch]        freebuff/ch140-visual-refinement-1222 -> origin/freebuff/ch140-visual-refinement-1222
+2026-12-22T13:28:21.8293505Z  * [new branch]        freebuff/ch68-combined-successor-1218 -> origin/freebuff/ch68-combined-successor-1218
+2026-12-22T13:28:21.8294236Z  * [new branch]        freebuff/ch69-regression-gates-1218 -> origin/freebuff/ch69-regression-gates-1218
+2026-12-22T13:28:21.8294870Z  * [new branch]        freebuff/ch71-combined-ch70-1218 -> origin/freebuff/ch71-combined-ch70-1218
+2026-12-22T13:28:21.8296295Z  * [new branch]        freebuff/ch73-package-gate-keyboard-1219 -> origin/freebuff/ch73-package-gate-keyboard-1219
+2026-12-22T13:28:21.8297029Z  * [new branch]        freebuff/ch74-regression-closure-1219 -> origin/freebuff/ch74-regression-closure-1219
+2026-12-22T13:28:21.8297716Z  * [new branch]        freebuff/ch76-qualified-combined-1219 -> origin/freebuff/ch76-qualified-combined-1219
+2026-12-22T13:28:21.8298397Z  * [new branch]        freebuff/ch78-seed-robustness-1219 -> origin/freebuff/ch78-seed-robustness-1219
+2026-12-22T13:28:21.8299089Z  * [new branch]        freebuff/ch81-real-career-coverage-1219 -> origin/freebuff/ch81-real-career-coverage-1219
+2026-12-22T13:28:21.8299838Z  * [new branch]        freebuff/ch84-package-isolation-1219 -> origin/freebuff/ch84-package-isolation-1219
+2026-12-22T13:28:21.8300558Z  * [new branch]        freebuff/ch90-higher-office-coverage-1219 -> origin/freebuff/ch90-higher-office-coverage-1219
+2026-12-22T13:28:21.8301271Z  * [new branch]        freebuff/chamber-art-coherence-1215 -> origin/freebuff/chamber-art-coherence-1215
+2026-12-22T13:28:21.8302065Z  * [new branch]        freebuff/chamber-desktop-budget-1217 -> origin/freebuff/chamber-desktop-budget-1217
+2026-12-22T13:28:21.8302847Z  * [new branch]        freebuff/chamber-determinism-containment-1218 -> origin/freebuff/chamber-determinism-containment-1218
+2026-12-22T13:28:21.8303722Z  * [new branch]        freebuff/chamber-deterministic-career-1217 -> origin/freebuff/chamber-deterministic-career-1217
+2026-12-22T13:28:21.8304504Z  * [new branch]        freebuff/chamber-election-lifecycle-1218 -> origin/freebuff/chamber-election-lifecycle-1218
+2026-12-22T13:28:21.8305354Z  * [new branch]        freebuff/chamber-independent-visual-critic-1217 -> origin/freebuff/chamber-independent-visual-critic-1217
+2026-12-22T13:28:21.8306352Z  * [new branch]        freebuff/chamber-institutional-refinement-1215 -> origin/freebuff/chamber-institutional-refinement-1215
+2026-12-22T13:28:21.8307205Z  * [new branch]        freebuff/chamber-integrated-visual-review-1218 -> origin/freebuff/chamber-integrated-visual-review-1218
+2026-12-22T13:28:21.8308428Z  * [new branch]        freebuff/chamber-integration-foundation-1215 -> origin/freebuff/chamber-integration-foundation-1215
+2026-12-22T13:28:21.8309598Z  * [new branch]        freebuff/chamber-people-redesign-1217 -> origin/freebuff/chamber-people-redesign-1217
+2026-12-22T13:28:21.8310471Z  * [new branch]        freebuff/chamber-player-outcome-audit-1218 -> origin/freebuff/chamber-player-outcome-audit-1218
+2026-12-22T13:28:21.8311260Z  * [new branch]        freebuff/chamber-portable-performance-1218 -> origin/freebuff/chamber-portable-performance-1218
+2026-12-22T13:28:21.8312026Z  * [new branch]        freebuff/chamber-portrait-catalog-pilot-1217 -> origin/freebuff/chamber-portrait-catalog-pilot-1217
+2026-12-22T13:28:21.8312805Z  * [new branch]        freebuff/chamber-quality-recovery-1221 -> origin/freebuff/chamber-quality-recovery-1221
+2026-12-22T13:28:21.8313437Z  * [new branch]        freebuff/chamber-v6-1216 -> origin/freebuff/chamber-v6-1216
+2026-12-22T13:28:21.8314008Z  * [new branch]        freebuff/chamber-v7-1216 -> origin/freebuff/chamber-v7-1216
+2026-12-22T13:28:21.8314577Z  * [new branch]        freebuff/chamber-v8-1217 -> origin/freebuff/chamber-v8-1217
+2026-12-22T13:28:21.8315128Z  * [new branch]        freebuff/chamber-v8-final-1217 -> origin/freebuff/chamber-v8-final-1217
+2026-12-22T13:28:21.8315789Z  * [new branch]        freebuff/chamber-v8-playability-1217 -> origin/freebuff/chamber-v8-playability-1217
+2026-12-22T13:28:21.8316469Z  * [new branch]        freebuff/chamber-v82-coherence-1217 -> origin/freebuff/chamber-v82-coherence-1217
+2026-12-22T13:28:21.8317201Z  * [new branch]        freebuff/chamber-v83-chart-accessibility-1217 -> origin/freebuff/chamber-v83-chart-accessibility-1217
+2026-12-22T13:28:21.8318087Z  * [new branch]        freebuff/chamber-v84-accessibility-closure-1217 -> origin/freebuff/chamber-v84-accessibility-closure-1217
+2026-12-22T13:28:21.8318988Z  * [new branch]        freebuff/chamber-v84-creator-integration-1217 -> origin/freebuff/chamber-v84-creator-integration-1217
+2026-12-22T13:28:21.8319689Z  * [new branch]        freebuff/citizen-path   -> origin/freebuff/citizen-path
+2026-12-22T13:28:21.8320255Z  * [new branch]        freebuff/consolidated-candidate -> origin/freebuff/consolidated-candidate
+2026-12-22T13:28:21.8320961Z  * [new branch]        freebuff/consolidated-desktop-comparison-1218 -> origin/freebuff/consolidated-desktop-comparison-1218
+2026-12-22T13:28:21.8321734Z  * [new branch]        freebuff/consolidated-regression-1214 -> origin/freebuff/consolidated-regression-1214
+2026-12-22T13:28:21.8322457Z  * [new branch]        freebuff/courts-visual-alternatives -> origin/freebuff/courts-visual-alternatives
+2026-12-22T13:28:21.8323108Z  * [new branch]        freebuff/crlf-tooling   -> origin/freebuff/crlf-tooling
+2026-12-22T13:28:21.8323715Z  * [new branch]        freebuff/cross-browser-save-integrity -> origin/freebuff/cross-browser-save-integrity
+2026-12-22T13:28:21.8324372Z  * [new branch]        freebuff/design-intel-content -> origin/freebuff/design-intel-content
+2026-12-22T13:28:21.8325036Z  * [new branch]        freebuff/desktop-consolidated-1214 -> origin/freebuff/desktop-consolidated-1214
+2026-12-22T13:28:21.8325706Z  * [new branch]        freebuff/desktop-consolidation-220 -> origin/freebuff/desktop-consolidation-220
+2026-12-22T13:28:21.8326380Z  * [new branch]        freebuff/desktop-consolidation-234 -> origin/freebuff/desktop-consolidation-234
+2026-12-22T13:28:21.8327070Z  * [new branch]        freebuff/desktop-experience-233 -> origin/freebuff/desktop-experience-233
+2026-12-22T13:28:21.8327726Z  * [new branch]        freebuff/desktop-final-candidate-1215 -> origin/freebuff/desktop-final-candidate-1215
+2026-12-22T13:28:21.8328427Z  * [new branch]        freebuff/desktop-final-polish-1214 -> origin/freebuff/desktop-final-polish-1214
+2026-12-22T13:28:21.8329339Z  * [new branch]        freebuff/desktop-integration-230 -> origin/freebuff/desktop-integration-230
+2026-12-22T13:28:21.8330219Z  * [new branch]        freebuff/desktop-integration-candidate -> origin/freebuff/desktop-integration-candidate
+2026-12-22T13:28:21.8331039Z  * [new branch]        freebuff/desktop-readiness-1214 -> origin/freebuff/desktop-readiness-1214
+2026-12-22T13:28:21.8331731Z  * [new branch]        freebuff/desktop-release-closure-1215 -> origin/freebuff/desktop-release-closure-1215
+2026-12-22T13:28:21.8332488Z  * [new branch]        freebuff/desktop-security-closure-1215 -> origin/freebuff/desktop-security-closure-1215
+2026-12-22T13:28:21.8333195Z  * [new branch]        freebuff/desktop-successor-228 -> origin/freebuff/desktop-successor-228
+2026-12-22T13:28:21.8333895Z  * [new branch]        freebuff/desktop-toolkit-integration-1214 -> origin/freebuff/desktop-toolkit-integration-1214
+2026-12-22T13:28:21.8334645Z  * [new branch]        freebuff/desktop-visual-polish-1214 -> origin/freebuff/desktop-visual-polish-1214
+2026-12-22T13:28:21.8335320Z  * [new branch]        freebuff/determinism-independent-1216 -> origin/freebuff/determinism-independent-1216
+2026-12-22T13:28:21.8336011Z  * [new branch]        freebuff/dev-resources  -> origin/freebuff/dev-resources
+2026-12-22T13:28:21.8336516Z  * [new branch]        freebuff/development    -> origin/freebuff/development
+2026-12-22T13:28:21.8337053Z  * [new branch]        freebuff/differential-audit -> origin/freebuff/differential-audit
+2026-12-22T13:28:21.8337757Z  * [new branch]        freebuff/election-night-gate-closure-1215 -> origin/freebuff/election-night-gate-closure-1215
+2026-12-22T13:28:21.8338457Z  * [new branch]        freebuff/electoral-competition -> origin/freebuff/electoral-competition
+2026-12-22T13:28:21.8339175Z  * [new branch]        freebuff/executive-combined-polish -> origin/freebuff/executive-combined-polish
+2026-12-22T13:28:21.8339865Z  * [new branch]        freebuff/executive-design-repair-1215 -> origin/freebuff/executive-design-repair-1215
+2026-12-22T13:28:21.8340636Z  * [new branch]        freebuff/executive-l2-optin -> origin/freebuff/executive-l2-optin
+2026-12-22T13:28:21.8341300Z  * [new branch]        freebuff/final-acceptance-manifest-1215 -> origin/freebuff/final-acceptance-manifest-1215
+2026-12-22T13:28:21.8342013Z  * [new branch]        freebuff/frozen-career-independent-1217 -> origin/freebuff/frozen-career-independent-1217
+2026-12-22T13:28:21.8342723Z  * [new branch]        freebuff/game-visual-intelligence -> origin/freebuff/game-visual-intelligence
+2026-12-22T13:28:21.8343395Z  * [new branch]        freebuff/governor-save-integrity -> origin/freebuff/governor-save-integrity
+2026-12-22T13:28:21.8344166Z  * [new branch]        freebuff/graphics-comparison-v2-1215 -> origin/freebuff/graphics-comparison-v2-1215
+2026-12-22T13:28:21.8344908Z  * [new branch]        freebuff/graphics-comparison-v3-1215 -> origin/freebuff/graphics-comparison-v3-1215
+2026-12-22T13:28:21.8345568Z  * [new branch]        freebuff/graphics-comparison-v4-1215 -> origin/freebuff/graphics-comparison-v4-1215
+2026-12-22T13:28:21.8346295Z  * [new branch]        freebuff/graphics-election-night-1215 -> origin/freebuff/graphics-election-night-1215
+2026-12-22T13:28:21.8347323Z  * [new branch]        freebuff/graphics-elections-refine-1215 -> origin/freebuff/graphics-elections-refine-1215
+2026-12-22T13:28:21.8348181Z  * [new branch]        freebuff/graphics-elections-reset-1215 -> origin/freebuff/graphics-elections-reset-1215
+2026-12-22T13:28:21.8348884Z  * [new branch]        freebuff/graphics-legislature-1215 -> origin/freebuff/graphics-legislature-1215
+2026-12-22T13:28:21.8349501Z  * [new branch]        freebuff/integration-145 -> origin/freebuff/integration-145
+2026-12-22T13:28:21.8350703Z  * [new branch]        freebuff/integration-145-r2 -> origin/freebuff/integration-145-r2
+2026-12-22T13:28:21.8351290Z  * [new branch]        freebuff/integration-exec-save -> origin/freebuff/integration-exec-save
+2026-12-22T13:28:21.8351932Z  * [new branch]        freebuff/legislative-intelligence -> origin/freebuff/legislative-intelligence
+2026-12-22T13:28:21.8352681Z  * [new branch]        freebuff/legislature-integration -> origin/freebuff/legislature-integration
+2026-12-22T13:28:21.8353392Z  * [new branch]        freebuff/legislature-pilot -> origin/freebuff/legislature-pilot
+2026-12-22T13:28:21.8353971Z  * [new branch]        freebuff/legislature-polish -> origin/freebuff/legislature-polish
+2026-12-22T13:28:21.8354604Z  * [new branch]        freebuff/legislature-with-save -> origin/freebuff/legislature-with-save
+2026-12-22T13:28:21.8355186Z  * [new branch]        freebuff/local-agent-monitor -> origin/freebuff/local-agent-monitor
+2026-12-22T13:28:21.8355781Z  * [new branch]        freebuff/longcareer-storage -> origin/freebuff/longcareer-storage
+2026-12-22T13:28:21.8356384Z  * [new branch]        freebuff/nominee-save-determinism -> origin/freebuff/nominee-save-determinism
+2026-12-22T13:28:21.8357399Z  * [new branch]        freebuff/office-art-failure-fix -> origin/freebuff/office-art-failure-fix
+2026-12-22T13:28:21.8358028Z  * [new branch]        freebuff/office-command-center -> origin/freebuff/office-command-center
+2026-12-22T13:28:21.8358664Z  * [new branch]        freebuff/office-release-review -> origin/freebuff/office-release-review
+2026-12-22T13:28:21.8359311Z  * [new branch]        freebuff/owner-playtest-review-1214 -> origin/freebuff/owner-playtest-review-1214
+2026-12-22T13:28:21.8359902Z  * [new branch]        freebuff/people-depth   -> origin/freebuff/people-depth
+2026-12-22T13:28:21.8360493Z  * [new branch]        freebuff/player-experience-232 -> origin/freebuff/player-experience-232
+2026-12-22T13:28:21.8361105Z  * [new branch]        freebuff/political-intelligence -> origin/freebuff/political-intelligence
+2026-12-22T13:28:21.8361743Z  * [new branch]        freebuff/political-intelligence-223 -> origin/freebuff/political-intelligence-223
+2026-12-22T13:28:21.8362511Z  * [new branch]        freebuff/portable-cost-and-provenance-1217 -> origin/freebuff/portable-cost-and-provenance-1217
+2026-12-22T13:28:21.8363474Z  * [new branch]        freebuff/portable-independent-qualification-1217 -> origin/freebuff/portable-independent-qualification-1217
+2026-12-22T13:28:21.8364285Z  * [new branch]        freebuff/portable-ruleset-routing-1217 -> origin/freebuff/portable-ruleset-routing-1217
+2026-12-22T13:28:21.8365063Z  * [new branch]        freebuff/portable-simulation-corrections-1217 -> origin/freebuff/portable-simulation-corrections-1217
+2026-12-22T13:28:21.8365866Z  * [new branch]        freebuff/portrait-age-fidelity-1219 -> origin/freebuff/portrait-age-fidelity-1219
+2026-12-22T13:28:21.8366499Z  * [new branch]        freebuff/portrait-bulk-1221 -> origin/freebuff/portrait-bulk-1221
+2026-12-22T13:28:21.8367441Z  * [new branch]        freebuff/portrait-corrections-ch139 -> origin/freebuff/portrait-corrections-ch139
+2026-12-22T13:28:21.8368310Z  * [new branch]        freebuff/portrait-factory-ch120 -> origin/freebuff/portrait-factory-ch120
+2026-12-22T13:28:21.8368948Z  * [new branch]        freebuff/portrait-overlay-v11-1220 -> origin/freebuff/portrait-overlay-v11-1220
+2026-12-22T13:28:21.8369557Z  * [new branch]        freebuff/portrait-quality-1220 -> origin/freebuff/portrait-quality-1220
+2026-12-22T13:28:21.8370173Z  * [new branch]        freebuff/portrait-repair-1219 -> origin/freebuff/portrait-repair-1219
+2026-12-22T13:28:21.8370794Z  * [new branch]        freebuff/round2-visual-localization -> origin/freebuff/round2-visual-localization
+2026-12-22T13:28:21.8371422Z  * [new branch]        freebuff/round3-courts-justice -> origin/freebuff/round3-courts-justice
+2026-12-22T13:28:21.8372149Z  * [new branch]        freebuff/rubric-gameplay-baseline-1217 -> origin/freebuff/rubric-gameplay-baseline-1217
+2026-12-22T13:28:21.8372823Z  * [new branch]        freebuff/ruleset-qualification-1217 -> origin/freebuff/ruleset-qualification-1217
+2026-12-22T13:28:21.8373529Z  * [new branch]        freebuff/runtime-default-windows-1219 -> origin/freebuff/runtime-default-windows-1219
+2026-12-22T13:28:21.8374160Z  * [new branch]        freebuff/state-calendar-fix -> origin/freebuff/state-calendar-fix
+2026-12-22T13:28:21.8374778Z  * [new branch]        freebuff/studio-art-1214 -> origin/freebuff/studio-art-1214
+2026-12-22T13:28:21.8375350Z  * [new branch]        freebuff/studio-hardening-1214 -> origin/freebuff/studio-hardening-1214
+2026-12-22T13:28:21.8376085Z  * [new branch]        freebuff/studio-review-integration-1214 -> origin/freebuff/studio-review-integration-1214
+2026-12-22T13:28:21.8376759Z  * [new branch]        freebuff/successor-204-205-215 -> origin/freebuff/successor-204-205-215
+2026-12-22T13:28:21.8377317Z  * [new branch]        freebuff/svg-contrast-160 -> origin/freebuff/svg-contrast-160
+2026-12-22T13:28:21.8377878Z  * [new branch]        freebuff/tech-art-factory-1219 -> origin/freebuff/tech-art-factory-1219
+2026-12-22T13:28:21.8378434Z  * [new branch]        freebuff/tech-qd-1219   -> origin/freebuff/tech-qd-1219
+2026-12-22T13:28:21.8378985Z  * [new branch]        freebuff/tooling-hardening-217 -> origin/freebuff/tooling-hardening-217
+2026-12-22T13:28:21.8379670Z  * [new branch]        freebuff/toolkit-intelligence-replay-1214 -> origin/freebuff/toolkit-intelligence-replay-1214
+2026-12-22T13:28:21.8380448Z  * [new branch]        freebuff/toolkit-resource-replay-1214 -> origin/freebuff/toolkit-resource-replay-1214
+2026-12-22T13:28:21.8381038Z  * [new branch]        freebuff/u1-u2-152      -> origin/freebuff/u1-u2-152
+2026-12-22T13:28:21.8381567Z  * [new branch]        freebuff/v11-windows-1220 -> origin/freebuff/v11-windows-1220
+2026-12-22T13:28:21.8382135Z  * [new branch]        freebuff/v8-windows-career-1220 -> origin/freebuff/v8-windows-career-1220
+2026-12-22T13:28:21.8382739Z  * [new branch]        freebuff/visual-alpha-verify -> origin/freebuff/visual-alpha-verify
+2026-12-22T13:28:21.8383311Z  * [new branch]        freebuff/visual-elections-v2 -> origin/freebuff/visual-elections-v2
+2026-12-22T13:28:21.8383995Z  * [new branch]        freebuff/visual-intelligence -> origin/freebuff/visual-intelligence
+2026-12-22T13:28:21.8384644Z  * [new branch]        freebuff/visual-measurement-integrity -> origin/freebuff/visual-measurement-integrity
+2026-12-22T13:28:21.8385267Z  * [new branch]        freebuff/visual-sprint  -> origin/freebuff/visual-sprint
+2026-12-22T13:28:21.8385794Z  * [new branch]        freebuff/visual-sprint-2 -> origin/freebuff/visual-sprint-2
+2026-12-22T13:28:21.8386376Z  * [new branch]        freebuff/windows-tech-career-1219 -> origin/freebuff/windows-tech-career-1219
+2026-12-22T13:28:21.8387133Z  * [new branch]        kilo/round2-justice     -> origin/kilo/round2-justice
+2026-12-22T13:28:21.8388036Z  * [new branch]        local/sdxl-hybrid-evidence -> origin/local/sdxl-hybrid-evidence
+2026-12-22T13:28:21.8388663Z  * [new branch]        main                    -> origin/main
+2026-12-22T13:28:21.8389157Z  * [new branch]        opencode/round2-courts  -> origin/opencode/round2-courts
+2026-12-22T13:28:21.8389802Z  * [new branch]        playtest/candidate-v12-integrated-1220 -> origin/playtest/candidate-v12-integrated-1220
+2026-12-22T13:28:21.8390403Z  * [new branch]        playtest/current        -> origin/playtest/current
+2026-12-22T13:28:21.8390932Z  * [new branch]        qa-agent-jobs           -> origin/qa-agent-jobs
+2026-12-22T13:28:21.8391437Z  * [new branch]        qa-agent-reports        -> origin/qa-agent-reports
+2026-12-22T13:28:21.8391947Z  * [new branch]        qa-artwork-reports      -> origin/qa-artwork-reports
+2026-12-22T13:28:21.8392552Z  * [new branch]        qa-cloud-reports        -> origin/qa-cloud-reports
+2026-12-22T13:28:21.8393021Z  * [new branch]        qa-dependency-reports   -> origin/qa-dependency-reports
+2026-12-22T13:28:21.8393552Z  * [new branch]        qa-graphics-calibration -> origin/qa-graphics-calibration
+2026-12-22T13:28:21.8394094Z  * [new branch]        qa-graphics-reports     -> origin/qa-graphics-reports
+2026-12-22T13:28:21.8394612Z  * [new branch]        qa-infrastructure-reports -> origin/qa-infrastructure-reports
+2026-12-22T13:28:21.8395138Z  * [new branch]        qa-local-reports        -> origin/qa-local-reports
+2026-12-22T13:28:21.8395599Z  * [new branch]        qa-results              -> origin/qa-results
+2026-12-22T13:28:21.8396363Z  * [new branch]        qa/coordinator-local-launch-1218 -> origin/qa/coordinator-local-launch-1218
+2026-12-22T13:28:21.8396955Z  * [new branch]        qa/v12-desktop-flow-1220 -> origin/qa/v12-desktop-flow-1220
+2026-12-22T13:28:21.8397474Z  * [new branch]        qa/v12-dossier-final-1220 -> origin/qa/v12-dossier-final-1220
+2026-12-22T13:28:21.8398015Z  * [new branch]        qa/v12-visual-final-1220 -> origin/qa/v12-visual-final-1220
+2026-12-22T13:28:21.8398535Z  * [new branch]        qa/v12-visual-review-1220 -> origin/qa/v12-visual-review-1220
+2026-12-22T13:28:21.8399071Z  * [new branch]        work/agent-foundry-1215 -> origin/work/agent-foundry-1215
+2026-12-22T13:28:21.8399713Z  * [new branch]        work/alpha-216-portable-zip -> origin/work/alpha-216-portable-zip
+2026-12-22T13:28:21.8400338Z  * [new branch]        work/alpha-216-review-evidence -> origin/work/alpha-216-review-evidence
+2026-12-22T13:28:21.8401013Z  * [new branch]        work/campaign-holdout-diagnosis-1215 -> origin/work/campaign-holdout-diagnosis-1215
+2026-12-22T13:28:21.8401626Z  * [new branch]        work/career-200-evidence -> origin/work/career-200-evidence
+2026-12-22T13:28:21.8402301Z  * [new branch]        work/career-accountability-candidate-1217 -> origin/work/career-accountability-candidate-1217
+2026-12-22T13:28:21.8403051Z  * [new branch]        work/career-casework-capacity-1217 -> origin/work/career-casework-capacity-1217
+2026-12-22T13:28:21.8403659Z  * [new branch]        work/career-determinism-1216 -> origin/work/career-determinism-1216
+2026-12-22T13:28:21.8404365Z  * [new branch]        work/career-legislature-closure -> origin/work/career-legislature-closure
+2026-12-22T13:28:21.8404948Z  * [new branch]        work/checkpoint-guard-234 -> origin/work/checkpoint-guard-234
+2026-12-22T13:28:21.8405562Z  * [new branch]        work/closure-233        -> origin/work/closure-233
+2026-12-22T13:28:21.8406058Z  * [new branch]        work/closure-evidence-235 -> origin/work/closure-evidence-235
+2026-12-22T13:28:21.8406559Z  * [new branch]        work/codec-pilot-235    -> origin/work/codec-pilot-235
+2026-12-22T13:28:21.8407348Z  * [new branch]        work/consolidated-security-1214 -> origin/work/consolidated-security-1214
+2026-12-22T13:28:21.8408185Z  * [new branch]        work/desktop-220-evidence -> origin/work/desktop-220-evidence
+2026-12-22T13:28:21.8408775Z  * [new branch]        work/desktop-audit-229  -> origin/work/desktop-audit-229
+2026-12-22T13:28:21.8409337Z  * [new branch]        work/desktop-audit-evidence-229 -> origin/work/desktop-audit-evidence-229
+2026-12-22T13:28:21.8409874Z  * [new branch]        work/desktop-ci-242     -> origin/work/desktop-ci-242
+2026-12-22T13:28:21.8410444Z  * [new branch]        work/desktop-distribution-216 -> origin/work/desktop-distribution-216
+2026-12-22T13:28:21.8411016Z  * [new branch]        work/desktop-evidence-d15f -> origin/work/desktop-evidence-d15f
+2026-12-22T13:28:21.8411578Z  * [new branch]        work/desktop-integration-e496 -> origin/work/desktop-integration-e496
+2026-12-22T13:28:21.8412201Z  * [new branch]        work/desktop-next-1214  -> origin/work/desktop-next-1214
+2026-12-22T13:28:21.8412784Z  * [new branch]        work/desktop-next-evidence-1214 -> origin/work/desktop-next-evidence-1214
+2026-12-22T13:28:21.8414514Z  * [new branch]        work/desktop-qa-242     -> origin/work/desktop-qa-242
+2026-12-22T13:28:21.8415266Z  * [new branch]        work/foundry-corrections-1217 -> origin/work/foundry-corrections-1217
+2026-12-22T13:28:21.8415874Z  * [new branch]        work/foundry-qualification-1216 -> origin/work/foundry-qualification-1216
+2026-12-22T13:28:21.8416548Z  * [new branch]        work/foundry-requalification-1217 -> origin/work/foundry-requalification-1217
+2026-12-22T13:28:21.8417179Z  * [new branch]        work/graphics-comparison-1215 -> origin/work/graphics-comparison-1215
+2026-12-22T13:28:21.8418230Z  * [new branch]        work/graphics-first-impressions-1215 -> origin/work/graphics-first-impressions-1215
+2026-12-22T13:28:21.8419087Z  * [new branch]        work/graphics-press-1215 -> origin/work/graphics-press-1215
+2026-12-22T13:28:21.8419700Z  * [new branch]        work/legislature-197-evidence -> origin/work/legislature-197-evidence
+2026-12-22T13:28:21.8420326Z  * [new branch]        work/legislature-combined -> origin/work/legislature-combined
+2026-12-22T13:28:21.8420883Z  * [new branch]        work/local-ai-evidence-226 -> origin/work/local-ai-evidence-226
+2026-12-22T13:28:21.8421621Z  * [new branch]        work/local-ai-qualification-222 -> origin/work/local-ai-qualification-222
+2026-12-22T13:28:21.8422304Z  * [new branch]        work/political-acceptance-hardening -> origin/work/political-acceptance-hardening
+2026-12-22T13:28:21.8423197Z  * [new branch]        work/political-correctness-regression-1217 -> origin/work/political-correctness-regression-1217
+2026-12-22T13:28:21.8423970Z  * [new branch]        work/political-hardening-evidence -> origin/work/political-hardening-evidence
+2026-12-22T13:28:21.8424681Z  * [new branch]        work/political-outcome-correctness-1217 -> origin/work/political-outcome-correctness-1217
+2026-12-22T13:28:21.8425323Z  * [new branch]        work/political-shadow-206 -> origin/work/political-shadow-206
+2026-12-22T13:28:21.8425903Z  * [new branch]        work/political-shadow-evidence -> origin/work/political-shadow-evidence
+2026-12-22T13:28:21.8426569Z  * [new branch]        work/portable-browser-qualification-1217 -> origin/work/portable-browser-qualification-1217
+2026-12-22T13:28:21.8427564Z  * [new branch]        work/portable-parity-performance-1217 -> origin/work/portable-parity-performance-1217
+2026-12-22T13:28:21.8428437Z  * [new branch]        work/portable-runtime-parity-1217 -> origin/work/portable-runtime-parity-1217
+2026-12-22T13:28:21.8429160Z  * [new branch]        work/release-205-evidence -> origin/work/release-205-evidence
+2026-12-22T13:28:21.8429707Z  * [new branch]        work/release-readiness-204 -> origin/work/release-readiness-204
+2026-12-22T13:28:21.8430247Z  * [new branch]        work/security-222-evidence -> origin/work/security-222-evidence
+2026-12-22T13:28:21.8430810Z  * [new branch]        work/security-art-stack-220 -> origin/work/security-art-stack-220
+2026-12-22T13:28:21.8431341Z  * [new branch]        work/security-proof-233 -> origin/work/security-proof-233
+2026-12-22T13:28:21.8431972Z  * [new branch]        work/simulation-ruleset-lab-1216 -> origin/work/simulation-ruleset-lab-1216
+2026-12-22T13:28:21.8433275Z [command]"C:\Program Files\Git\bin\git.exe" branch --list --remote origin/chatgpt/portrait-refinement-1222
+2026-12-22T13:28:21.8644156Z   origin/chatgpt/portrait-refinement-1222
+2026-12-22T13:28:21.8697493Z [command]"C:\Program Files\Git\bin\git.exe" rev-parse refs/remotes/origin/chatgpt/portrait-refinement-1222
+2026-12-22T13:28:21.9078106Z 9bd67b6a7ea712e3363f1790b247291a285ccb23
+2026-12-22T13:28:21.9116593Z ##[endgroup]
+2026-12-22T13:28:21.9117300Z ##[group]Determining the checkout info
+2026-12-22T13:28:21.9118333Z ##[endgroup]
+2026-12-22T13:28:21.9127907Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-22T13:28:21.9617124Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-22T13:28:21.9983505Z ##[group]Checking out the ref
+2026-12-22T13:28:22.0000329Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B chatgpt/portrait-refinement-1222 refs/remotes/origin/chatgpt/portrait-refinement-1222
+2026-12-22T13:28:23.2558581Z Updating files:   8% (674/7540)
+2026-12-22T13:28:23.2725547Z Updating files:   9% (679/7540)
+2026-12-22T13:28:23.2878896Z Updating files:  10% (754/7540)
+2026-12-22T13:28:23.3030143Z Updating files:  11% (830/7540)
+2026-12-22T13:28:23.3256745Z Updating files:  12% (905/7540)
+2026-12-22T13:28:23.3382686Z Updating files:  13% (981/7540)
+2026-12-22T13:28:23.3478902Z Updating files:  14% (1056/7540)
+2026-12-22T13:28:23.3687910Z Updating files:  15% (1131/7540)
+2026-12-22T13:28:23.3824046Z Updating files:  16% (1207/7540)
+2026-12-22T13:28:23.3960869Z Updating files:  17% (1282/7540)
+2026-12-22T13:28:23.4087241Z Updating files:  18% (1358/7540)
+2026-12-22T13:28:23.4206842Z Updating files:  19% (1433/7540)
+2026-12-22T13:28:23.4322308Z Updating files:  20% (1508/7540)
+2026-12-22T13:28:23.4436634Z Updating files:  21% (1584/7540)
+2026-12-22T13:28:23.4552926Z Updating files:  22% (1659/7540)
+2026-12-22T13:28:23.4684558Z Updating files:  23% (1735/7540)
+2026-12-22T13:28:23.4807379Z Updating files:  24% (1810/7540)
+2026-12-22T13:28:23.4932008Z Updating files:  25% (1885/7540)
+2026-12-22T13:28:23.5061116Z Updating files:  26% (1961/7540)
+2026-12-22T13:28:23.5206011Z Updating files:  27% (2036/7540)
+2026-12-22T13:28:23.5322954Z Updating files:  28% (2112/7540)
+2026-12-22T13:28:23.5448078Z Updating files:  29% (2187/7540)
+2026-12-22T13:28:23.5570537Z Updating files:  30% (2262/7540)
+2026-12-22T13:28:23.5698127Z Updating files:  31% (2338/7540)
+2026-12-22T13:28:23.5842654Z Updating files:  32% (2413/7540)
+2026-12-22T13:28:23.6004135Z Updating files:  33% (2489/7540)
+2026-12-22T13:28:23.6178913Z Updating files:  34% (2564/7540)
+2026-12-22T13:28:23.6394110Z Updating files:  35% (2639/7540)
+2026-12-22T13:28:23.6663507Z Updating files:  36% (2715/7540)
+2026-12-22T13:28:23.6860253Z Updating files:  37% (2790/7540)
+2026-12-22T13:28:23.7157147Z Updating files:  38% (2866/7540)
+2026-12-22T13:28:23.7407801Z Updating files:  39% (2941/7540)
+2026-12-22T13:28:23.8481665Z Updating files:  40% (3016/7540)
+2026-12-22T13:28:23.9814594Z Updating files:  41% (3092/7540)
+2026-12-22T13:28:24.0748841Z Updating files:  42% (3167/7540)
+2026-12-22T13:28:24.0880316Z Updating files:  42% (3233/7540)
+2026-12-22T13:28:24.2022668Z Updating files:  43% (3243/7540)
+2026-12-22T13:28:24.8624343Z Updating files:  44% (3318/7540)
+2026-12-22T13:28:25.0235538Z Updating files:  45% (3393/7540)
+2026-12-22T13:28:25.0745693Z Updating files:  46% (3469/7540)
+2026-12-22T13:28:25.1713239Z Updating files:  46% (3493/7540)
+2026-12-22T13:28:25.3193771Z Updating files:  47% (3544/7540)
+2026-12-22T13:28:25.4172339Z Updating files:  48% (3620/7540)
+2026-12-22T13:28:25.5457128Z Updating files:  49% (3695/7540)
+2026-12-22T13:28:26.0207501Z Updating files:  50% (3770/7540)
+2026-12-22T13:28:26.0754765Z Updating files:  51% (3846/7540)
+2026-12-22T13:28:26.1497690Z Updating files:  51% (3866/7540)
+2026-12-22T13:28:26.2448387Z Updating files:  52% (3921/7540)
+2026-12-22T13:28:26.3664624Z Updating files:  53% (3997/7540)
+2026-12-22T13:28:26.4429756Z Updating files:  54% (4072/7540)
+2026-12-22T13:28:26.5015616Z Updating files:  55% (4147/7540)
+2026-12-22T13:28:26.5417439Z Updating files:  56% (4223/7540)
+2026-12-22T13:28:26.6399231Z Updating files:  57% (4298/7540)
+2026-12-22T13:28:26.8067286Z Updating files:  58% (4374/7540)
+2026-12-22T13:28:27.3951055Z Updating files:  59% (4449/7540)
+2026-12-22T13:28:27.3972596Z Updating files:  59% (4523/7540)
+2026-12-22T13:28:27.5868596Z Updating files:  60% (4524/7540)
+2026-12-22T13:28:27.7056752Z Updating files:  61% (4600/7540)
+2026-12-22T13:28:27.9531831Z Updating files:  62% (4675/7540)
+2026-12-22T13:28:28.0807140Z Updating files:  63% (4751/7540)
+2026-12-22T13:28:28.1023688Z Updating files:  63% (4813/7540)
+2026-12-22T13:28:28.1184389Z Updating files:  64% (4826/7540)
+2026-12-22T13:28:28.2074345Z Updating files:  65% (4901/7540)
+2026-12-22T13:28:28.8731988Z Updating files:  66% (4977/7540)
+2026-12-22T13:28:28.8948971Z Updating files:  67% (5052/7540)
+2026-12-22T13:28:28.9101625Z Updating files:  68% (5128/7540)
+2026-12-22T13:28:29.0834108Z Updating files:  69% (5203/7540)
+2026-12-22T13:28:29.1615317Z Updating files:  69% (5263/7540)
+2026-12-22T13:28:29.5229009Z Updating files:  70% (5278/7540)
+2026-12-22T13:28:30.2440565Z Updating files:  71% (5354/7540)
+2026-12-22T13:28:30.2593590Z Updating files:  71% (5426/7540)
+2026-12-22T13:28:30.6622885Z Updating files:  72% (5429/7540)
+2026-12-22T13:28:31.0458855Z Updating files:  73% (5505/7540)
+2026-12-22T13:28:31.0884923Z Updating files:  74% (5580/7540)
+2026-12-22T13:28:31.2883093Z Updating files:  74% (5592/7540)
+2026-12-22T13:28:32.0931675Z Updating files:  75% (5655/7540)
+2026-12-22T13:28:32.1179085Z Updating files:  75% (5727/7540)
+2026-12-22T13:28:32.5025838Z Updating files:  76% (5731/7540)
+2026-12-22T13:28:33.1299819Z Updating files:  77% (5806/7540)
+2026-12-22T13:28:33.2767142Z Updating files:  77% (5852/7540)
+2026-12-22T13:28:33.5460452Z Updating files:  78% (5882/7540)
+2026-12-22T13:28:33.5691465Z Updating files:  79% (5957/7540)
+2026-12-22T13:28:33.5837606Z Updating files:  80% (6032/7540)
+2026-12-22T13:28:33.6006609Z Updating files:  81% (6108/7540)
+2026-12-22T13:28:33.6143619Z Updating files:  82% (6183/7540)
+2026-12-22T13:28:33.6322119Z Updating files:  83% (6259/7540)
+2026-12-22T13:28:33.6526788Z Updating files:  84% (6334/7540)
+2026-12-22T13:28:33.6652402Z Updating files:  85% (6409/7540)
+2026-12-22T13:28:33.6786276Z Updating files:  86% (6485/7540)
+2026-12-22T13:28:33.6960093Z Updating files:  87% (6560/7540)
+2026-12-22T13:28:33.7090668Z Updating files:  88% (6636/7540)
+2026-12-22T13:28:33.7210455Z Updating files:  89% (6711/7540)
+2026-12-22T13:28:33.7397548Z Updating files:  90% (6786/7540)
+2026-12-22T13:28:33.7580752Z Updating files:  91% (6862/7540)
+2026-12-22T13:28:33.7714092Z Updating files:  92% (6937/7540)
+2026-12-22T13:28:33.7873409Z Updating files:  93% (7013/7540)
+2026-12-22T13:28:33.8044473Z Updating files:  94% (7088/7540)
+2026-12-22T13:28:33.8182793Z Updating files:  95% (7163/7540)
+2026-12-22T13:28:33.8317418Z Updating files:  96% (7239/7540)
+2026-12-22T13:28:33.8485123Z Updating files:  97% (7314/7540)
+2026-12-22T13:28:33.8644935Z Updating files:  98% (7390/7540)
+2026-12-22T13:28:33.8801828Z Updating files:  99% (7465/7540)
+2026-12-22T13:28:33.8802957Z Updating files: 100% (7540/7540)
+2026-12-22T13:28:33.8803310Z Updating files: 100% (7540/7540), done.
+2026-12-22T13:28:33.9011916Z Switched to a new branch 'chatgpt/portrait-refinement-1222'
+2026-12-22T13:28:33.9025217Z branch 'chatgpt/portrait-refinement-1222' set up to track 'origin/chatgpt/portrait-refinement-1222'.
+2026-12-22T13:28:33.9983531Z ##[endgroup]
+2026-12-22T13:28:34.0385778Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-22T13:28:34.0735420Z 9bd67b6a7ea712e3363f1790b247291a285ccb23
+2026-12-22T13:28:34.0786237Z ##[group]Removing auth
+2026-12-22T13:28:34.0795591Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-22T13:28:34.1179493Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-22T13:28:34.6860363Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-22T13:28:34.7239857Z http.https://github.com/.extraheader
+2026-12-22T13:28:34.7288292Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-22T13:28:34.7662225Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-22T13:28:35.3188774Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-22T13:28:35.3545356Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-22T13:28:35.9111200Z ##[endgroup]
+2026-12-22T13:28:35.9541438Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+2026-12-22T13:28:35.9541978Z with:
+2026-12-22T13:28:35.9542312Z   node-version: 22
+2026-12-22T13:28:35.9542634Z   always-auth: false
+2026-12-22T13:28:35.9542917Z   check-latest: false
+2026-12-22T13:28:35.9545487Z   token: ***
+2026-12-22T13:28:35.9545788Z ##[endgroup]
+2026-12-22T13:28:36.1386419Z Found in cache @ C:\hostedtoolcache\windows\node\22.24.0\x64
+2026-12-22T13:28:36.1394465Z (node:6224) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-22T13:28:36.1395165Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-22T13:28:36.1398166Z ##[group]Environment details
+2026-12-22T13:28:40.0449098Z node: v22.24.0
+2026-12-22T13:28:40.0449806Z npm: 10.9.9
+2026-12-22T13:28:40.0450579Z yarn: 1.22.22
+2026-12-22T13:28:40.0451221Z ##[endgroup]
+2026-12-22T13:28:40.0762866Z ##[group]Run git worktree add --detach ../republic-portrait-baseline 1273a42582c2ce146fef4530e7f6c9be4e93ab25
+2026-12-22T13:28:40.0763928Z [36;1mgit worktree add --detach ../republic-portrait-baseline 1273a42582c2ce146fef4530e7f6c9be4e93ab25[0m
+2026-12-22T13:28:40.0764540Z [36;1mmkdir -p portrait-qualification[0m
+2026-12-22T13:28:40.0765045Z [36;1mexport PORTRAIT_AUDIT_SOURCE_ROOT=../republic-portrait-baseline/desktop-preview[0m
+2026-12-22T13:28:40.0765744Z [36;1mnode --test candidate-qa/portrait-refinement/*.test.cjs > portrait-qualification/tool-tests.txt[0m
+2026-12-22T13:28:40.0766733Z [36;1mnode candidate-qa/portrait-refinement/verify.cjs ../republic-portrait-baseline/desktop-preview docs/portrait-refinement/manifest-574.json > portrait-qualification/frozen-source.json[0m
+2026-12-22T13:28:40.0768155Z [36;1mnode candidate-qa/portrait-refinement/verify-candidate.cjs --source-root . --baseline-root ../republic-portrait-baseline/desktop-preview --receipt portrait-qualification/preservation.json[0m
+2026-12-22T13:28:40.0769532Z [36;1mnode candidate-qa/portrait-refinement/identity-preflight.cjs ../republic-portrait-baseline/desktop-preview desktop-preview --repairs docs/portrait-refinement/repairs.json > portrait-qualification/identity-preflight.json[0m
+2026-12-22T13:28:40.0794474Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-22T13:28:40.0795000Z ##[endgroup]
+2026-12-22T13:28:40.2633527Z Preparing worktree (detached HEAD 1273a425)
+2026-12-22T13:28:41.4733360Z Updating files:  11% (891/7439)
+2026-12-22T13:28:41.5353419Z Updating files:  12% (893/7439)
+2026-12-22T13:28:41.5480251Z Updating files:  13% (968/7439)
+2026-12-22T13:28:41.5586551Z Updating files:  14% (1042/7439)
+2026-12-22T13:28:41.5796469Z Updating files:  15% (1116/7439)
+2026-12-22T13:28:41.5930632Z Updating files:  16% (1191/7439)
+2026-12-22T13:28:41.6065607Z Updating files:  17% (1265/7439)
+2026-12-22T13:28:41.6187999Z Updating files:  18% (1340/7439)
+2026-12-22T13:28:41.6299119Z Updating files:  19% (1414/7439)
+2026-12-22T13:28:41.6423146Z Updating files:  20% (1488/7439)
+2026-12-22T13:28:41.6544103Z Updating files:  21% (1563/7439)
+2026-12-22T13:28:41.6658027Z Updating files:  22% (1637/7439)
+2026-12-22T13:28:41.6786723Z Updating files:  23% (1711/7439)
+2026-12-22T13:28:41.6904727Z Updating files:  24% (1786/7439)
+2026-12-22T13:28:41.7019367Z Updating files:  25% (1860/7439)
+2026-12-22T13:28:41.7144565Z Updating files:  26% (1935/7439)
+2026-12-22T13:28:41.7287571Z Updating files:  27% (2009/7439)
+2026-12-22T13:28:41.7405990Z Updating files:  28% (2083/7439)
+2026-12-22T13:28:41.7517929Z Updating files:  29% (2158/7439)
+2026-12-22T13:28:41.7642177Z Updating files:  30% (2232/7439)
+2026-12-22T13:28:41.7766900Z Updating files:  31% (2307/7439)
+2026-12-22T13:28:41.7903516Z Updating files:  32% (2381/7439)
+2026-12-22T13:28:41.8076645Z Updating files:  33% (2455/7439)
+2026-12-22T13:28:41.8263290Z Updating files:  34% (2530/7439)
+2026-12-22T13:28:41.8494685Z Updating files:  35% (2604/7439)
+2026-12-22T13:28:41.8760448Z Updating files:  36% (2679/7439)
+2026-12-22T13:28:41.8974622Z Updating files:  37% (2753/7439)
+2026-12-22T13:28:41.9194006Z Updating files:  38% (2827/7439)
+2026-12-22T13:28:41.9451681Z Updating files:  39% (2902/7439)
+2026-12-22T13:28:42.0257802Z Updating files:  40% (2976/7439)
+2026-12-22T13:28:42.1442816Z Updating files:  41% (3050/7439)
+2026-12-22T13:28:42.2492082Z Updating files:  42% (3125/7439)
+2026-12-22T13:28:42.3007783Z Updating files:  43% (3199/7439)
+2026-12-22T13:28:42.3510028Z Updating files:  43% (3237/7439)
+2026-12-22T13:28:42.4870238Z Updating files:  44% (3274/7439)
+2026-12-22T13:28:43.1848227Z Updating files:  45% (3348/7439)
+2026-12-22T13:28:43.3002733Z Updating files:  46% (3422/7439)
+2026-12-22T13:28:43.3291768Z Updating files:  46% (3482/7439)
+2026-12-22T13:28:43.4748308Z Updating files:  47% (3497/7439)
+2026-12-22T13:28:43.5760512Z Updating files:  48% (3571/7439)
+2026-12-22T13:28:43.6711856Z Updating files:  49% (3646/7439)
+2026-12-22T13:28:43.8070238Z Updating files:  50% (3720/7439)
+2026-12-22T13:28:44.3098583Z Updating files:  51% (3794/7439)
+2026-12-22T13:28:44.3112273Z Updating files:  52% (3869/7439)
+2026-12-22T13:28:44.4213823Z Updating files:  52% (3870/7439)
+2026-12-22T13:28:44.5075438Z Updating files:  53% (3943/7439)
+2026-12-22T13:28:44.6306336Z Updating files:  54% (4018/7439)
+2026-12-22T13:28:44.6782919Z Updating files:  55% (4092/7439)
+2026-12-22T13:28:44.7053283Z Updating files:  56% (4166/7439)
+2026-12-22T13:28:44.7802287Z Updating files:  57% (4241/7439)
+2026-12-22T13:28:44.8846525Z Updating files:  58% (4315/7439)
+2026-12-22T13:28:45.0730787Z Updating files:  59% (4390/7439)
+2026-12-22T13:28:45.2651338Z Updating files:  60% (4464/7439)
+2026-12-22T13:28:45.7450184Z Updating files:  61% (4538/7439)
+2026-12-22T13:28:45.8261504Z Updating files:  61% (4556/7439)
+2026-12-22T13:28:45.9679816Z Updating files:  62% (4613/7439)
+2026-12-22T13:28:46.2003185Z Updating files:  63% (4687/7439)
+2026-12-22T13:28:46.2982801Z Updating files:  64% (4761/7439)
+2026-12-22T13:28:46.3122799Z Updating files:  65% (4836/7439)
+2026-12-22T13:28:46.3149888Z Updating files:  65% (4908/7439)
+2026-12-22T13:28:46.3946930Z Updating files:  66% (4910/7439)
+2026-12-22T13:28:46.4145173Z Updating files:  67% (4985/7439)
+2026-12-22T13:28:46.4744577Z Updating files:  68% (5059/7439)
+2026-12-22T13:28:47.1996124Z Updating files:  69% (5133/7439)
+2026-12-22T13:28:47.3198902Z Updating files:  70% (5208/7439)
+2026-12-22T13:28:47.6025602Z Updating files:  70% (5234/7439)
+2026-12-22T13:28:48.0081518Z Updating files:  71% (5282/7439)
+2026-12-22T13:28:48.7465067Z Updating files:  72% (5357/7439)
+2026-12-22T13:28:48.8080976Z Updating files:  72% (5417/7439)
+2026-12-22T13:28:49.1543595Z Updating files:  73% (5431/7439)
+2026-12-22T13:28:49.3170857Z Updating files:  74% (5505/7439)
+2026-12-22T13:28:49.4501625Z Updating files:  74% (5554/7439)
+2026-12-22T13:28:50.2514827Z Updating files:  75% (5580/7439)
+2026-12-22T13:28:50.3265930Z Updating files:  76% (5654/7439)
+2026-12-22T13:28:50.6389639Z Updating files:  76% (5671/7439)
+2026-12-22T13:28:51.3790449Z Updating files:  77% (5729/7439)
+2026-12-22T13:28:51.4501221Z Updating files:  77% (5794/7439)
+2026-12-22T13:28:51.5637047Z Updating files:  78% (5803/7439)
+2026-12-22T13:28:51.5848251Z Updating files:  79% (5877/7439)
+2026-12-22T13:28:51.5991892Z Updating files:  80% (5952/7439)
+2026-12-22T13:28:51.6128617Z Updating files:  81% (6026/7439)
+2026-12-22T13:28:51.6256580Z Updating files:  82% (6100/7439)
+2026-12-22T13:28:51.6479694Z Updating files:  83% (6175/7439)
+2026-12-22T13:28:51.6606070Z Updating files:  84% (6249/7439)
+2026-12-22T13:28:51.6732899Z Updating files:  85% (6324/7439)
+2026-12-22T13:28:51.6882983Z Updating files:  86% (6398/7439)
+2026-12-22T13:28:51.7029820Z Updating files:  87% (6472/7439)
+2026-12-22T13:28:51.7156718Z Updating files:  88% (6547/7439)
+2026-12-22T13:28:51.7281719Z Updating files:  89% (6621/7439)
+2026-12-22T13:28:51.7449223Z Updating files:  90% (6696/7439)
+2026-12-22T13:28:51.7618806Z Updating files:  91% (6770/7439)
+2026-12-22T13:28:51.7767235Z Updating files:  92% (6844/7439)
+2026-12-22T13:28:51.7933426Z Updating files:  93% (6919/7439)
+2026-12-22T13:28:51.8088878Z Updating files:  94% (6993/7439)
+2026-12-22T13:28:51.8227412Z Updating files:  95% (7068/7439)
+2026-12-22T13:28:51.8365445Z Updating files:  96% (7142/7439)
+2026-12-22T13:28:51.8528587Z Updating files:  97% (7216/7439)
+2026-12-22T13:28:51.8697802Z Updating files:  98% (7291/7439)
+2026-12-22T13:28:51.8843913Z Updating files:  99% (7365/7439)
+2026-12-22T13:28:51.8844772Z Updating files: 100% (7439/7439)
+2026-12-22T13:28:51.8845373Z Updating files: 100% (7439/7439), done.
+2026-12-22T13:28:51.8926052Z HEAD is now at 1273a425 CH138: seven-age portrait, report presentation, favor settlement and confirmation coverage
+2026-12-22T13:28:55.3211395Z {
+2026-12-22T13:28:55.3212185Z   "schema": "republic.portrait-candidate-preservation/1",
+2026-12-22T13:28:55.3215198Z   "status": "passed",
+2026-12-22T13:28:55.3215825Z   "baselineAnchorsVerified": true,
+2026-12-22T13:28:55.3216993Z   "baseCommit": "1273a42582c2ce146fef4530e7f6c9be4e93ab25",
+2026-12-22T13:28:55.3217706Z   "baselineInventorySha256": "b165536c936d53c81f87ec287c711758885f5f1719cfaf1f5530ed8c15078dcc",
+2026-12-22T13:28:55.3218648Z   "candidateInventorySha256": "902c9a2a2d69a5b95c63e1ed827b4a7f56db149a5429c603b3b1cd3aaca3a786",
+2026-12-22T13:28:55.3219467Z   "repairManifestSha256": "3a0d0d12987767229a6c841242685b59f5d72d0e9fd4ce8f2fb0660249b9cc0a",
+2026-12-22T13:28:55.3221001Z   "runtimeInventoryPathsPreserved": 1807,
+2026-12-22T13:28:55.3221621Z   "completeRuntimeFilePathsPreserved": 1813,
+2026-12-22T13:28:55.3222393Z   "portraitPayloadsChanged": 10,
+2026-12-22T13:28:55.3222835Z   "otherInventoryPayloadsByteIdentical": 1797,
+2026-12-22T13:28:55.3223261Z   "changedFiles": [
+2026-12-22T13:28:55.3223564Z     "assets/portraits/cast047g.webp",
+2026-12-22T13:28:55.3224333Z     "assets/portraits/cast049g.webp",
+2026-12-22T13:28:55.3224695Z     "assets/portraits/cast095g.webp",
+2026-12-22T13:28:55.3225377Z     "assets/portraits/cast175g.webp",
+2026-12-22T13:28:55.3226353Z     "assets/portraits/cast195g.webp",
+2026-12-22T13:28:55.3226748Z     "assets/portraits/cast261g.webp",
+2026-12-22T13:28:55.3227394Z     "assets/portraits/cast263g.webp",
+2026-12-22T13:28:55.3227765Z     "assets/portraits/cast267g.webp",
+2026-12-22T13:28:55.3228230Z     "assets/portraits/new09g.webp",
+2026-12-22T13:28:55.3228609Z     "assets/portraits/new23g.webp",
+2026-12-22T13:28:55.3229015Z     "tools/runtime-profile/inventory.json",
+2026-12-22T13:28:55.3229422Z     "tools/runtime-profile/launch.cjs"
+2026-12-22T13:28:55.3229762Z   ],
+2026-12-22T13:28:55.3230670Z   "launcherChange": "Only the current INVENTORY_SHA value; every other launcher byte, including historical pins, is unchanged.",
+2026-12-22T13:28:55.3231917Z   "catalogsAllocationsChronologyAndGameplay": "All unlisted runtime files are byte-identical to the frozen baseline.",
+2026-12-22T13:28:55.3232526Z   "artifacts": [
+2026-12-22T13:28:55.3232833Z     {
+2026-12-22T13:28:55.3233419Z       "file": "assets/portraits/new09g.webp",
+2026-12-22T13:28:55.3234045Z       "originalSha256": "c37fd188c8b9c775d9dd8748475a169ece87fe877a99f1367e6144135871eaed",
+2026-12-22T13:28:55.3234732Z       "candidateSha256": "01713ee9481775b6903203358adb1db92f7f4520a9be0f54d19aeb34489a896f",
+2026-12-22T13:28:55.3235329Z       "sourcePng": "exec-12098f48-4d4c-4bd6-9247-27628597f2c5.png",
+2026-12-22T13:28:55.3235927Z       "sourcePngSha256": "d4ce07a646a7d0b52de27f5d0fa073940b46ae29f954988179c9b075ca5993eb",
+2026-12-22T13:28:55.3236679Z       "originalDimensions": [
+2026-12-22T13:28:55.3237632Z         266,
+2026-12-22T13:28:55.3237924Z         336
+2026-12-22T13:28:55.3238214Z       ],
+2026-12-22T13:28:55.3238607Z       "candidateDimensions": [
+2026-12-22T13:28:55.3238924Z         1122,
+2026-12-22T13:28:55.3239243Z         1402
+2026-12-22T13:28:55.3239508Z       ],
+2026-12-22T13:28:55.3240081Z       "candidateBytes": 113960
+2026-12-22T13:28:55.3240414Z     },
+2026-12-22T13:28:55.3240785Z     {
+2026-12-22T13:28:55.3241097Z       "file": "assets/portraits/new23g.webp",
+2026-12-22T13:28:55.3241686Z       "originalSha256": "76407fe4b09d55baf81ee272b261c95965061c3e30b3ebf90375bdd3d335f00c",
+2026-12-22T13:28:55.3243180Z       "candidateSha256": "96e67f2d30c80560e830a7879557ee70f3cebe3611fe5e819fcd1da8794ba0b6",
+2026-12-22T13:28:55.3243911Z       "sourcePng": "exec-36075516-9a1a-4c7b-9a00-725afd725d1a.png",
+2026-12-22T13:28:55.3244495Z       "sourcePngSha256": "28e1a96ce685c6b943e94f0603478fe6ac331134a9a3b741e73d184cdd33a98d",
+2026-12-22T13:28:55.3245032Z       "originalDimensions": [
+2026-12-22T13:28:55.3245344Z         266,
+2026-12-22T13:28:55.3245588Z         336
+2026-12-22T13:28:55.3246117Z       ],
+2026-12-22T13:28:55.3246429Z       "candidateDimensions": [
+2026-12-22T13:28:55.3246838Z         1122,
+2026-12-22T13:28:55.3247162Z         1402
+2026-12-22T13:28:55.3247601Z       ],
+2026-12-22T13:28:55.3247896Z       "candidateBytes": 91006
+2026-12-22T13:28:55.3249076Z     },
+2026-12-22T13:28:55.3249336Z     {
+2026-12-22T13:28:55.3249804Z       "file": "assets/portraits/cast049g.webp",
+2026-12-22T13:28:55.3250371Z       "originalSha256": "87a012c6ecf86b9078130911cc808bad9932b526e11f047fe866aeaa63db4db7",
+2026-12-22T13:28:55.3251038Z       "candidateSha256": "d38316cc2a3b871723d0485a67981a1b57e74cc553b3dd46b321bcad1a0b073d",
+2026-12-22T13:28:55.3251871Z       "sourcePng": "exec-e8353333-702e-441a-958d-6ef5aeed5f47.png",
+2026-12-22T13:28:55.3252564Z       "sourcePngSha256": "c1ad49080adb3eeb58339cb56a35e82c67716f120d2fb4ebc67d4db357853610",
+2026-12-22T13:28:55.3253108Z       "originalDimensions": [
+2026-12-22T13:28:55.3253628Z         268,
+2026-12-22T13:28:55.3254802Z         336
+2026-12-22T13:28:55.3255071Z       ],
+2026-12-22T13:28:55.3255850Z       "candidateDimensions": [
+2026-12-22T13:28:55.3256198Z         1122,
+2026-12-22T13:28:55.3256510Z         1402
+2026-12-22T13:28:55.3256789Z       ],
+2026-12-22T13:28:55.3257076Z       "candidateBytes": 145596
+2026-12-22T13:28:55.3257537Z     },
+2026-12-22T13:28:55.3258330Z     {
+2026-12-22T13:28:55.3258985Z       "file": "assets/portraits/cast175g.webp",
+2026-12-22T13:28:55.3259947Z       "originalSha256": "4756be081ebe3ba84bd00d5a8675a17d34a97375af4c220f8b809cf7f23dc9a0",
+2026-12-22T13:28:55.3260612Z       "candidateSha256": "5c204502d0595027f9ebbbf25a165218a909a977dd0cb3dee9c1edabc0cc5b57",
+2026-12-22T13:28:55.3261455Z       "sourcePng": "exec-208c0920-5853-4b8a-9b8a-4d0ca74c6794.png",
+2026-12-22T13:28:55.3262145Z       "sourcePngSha256": "2e337de6806104f1574f9c19bdb03d397a758f76f33ac75f1975f351e024226f",
+2026-12-22T13:28:55.3262742Z       "originalDimensions": [
+2026-12-22T13:28:55.3263808Z         268,
+2026-12-22T13:28:55.3264153Z         336
+2026-12-22T13:28:55.3267357Z       ],
+2026-12-22T13:28:55.3267924Z       "candidateDimensions": [
+2026-12-22T13:28:55.3268442Z         1122,
+2026-12-22T13:28:55.3268907Z         1402
+2026-12-22T13:28:55.3269348Z       ],
+2026-12-22T13:28:55.3269771Z       "candidateBytes": 88108
+2026-12-22T13:28:55.3270279Z     },
+2026-12-22T13:28:55.3270650Z     {
+2026-12-22T13:28:55.3271162Z       "file": "assets/portraits/cast047g.webp",
+2026-12-22T13:28:55.3272151Z       "originalSha256": "90fe730bf65405dba728843cce79b49f24515bc4733b87a7b36ae66ef7649400",
+2026-12-22T13:28:55.3273300Z       "candidateSha256": "f78875cd46330fdacc5cd399e530e73a693ade61a0424333541ea3a9d4db71ec",
+2026-12-22T13:28:55.3274298Z       "sourcePng": "exec-e863ed9d-6080-4724-bce9-cf11132096fa.png",
+2026-12-22T13:28:55.3275234Z       "sourcePngSha256": "8afe04f7b02c31021fc2277d36ce4c6f588c58ac860a2ee46812f146dec81344",
+2026-12-22T13:28:55.3276010Z       "originalDimensions": [
+2026-12-22T13:28:55.3276491Z         268,
+2026-12-22T13:28:55.3276842Z         336
+2026-12-22T13:28:55.3277194Z       ],
+2026-12-22T13:28:55.3277567Z       "candidateDimensions": [
+2026-12-22T13:28:55.3278251Z         1122,
+2026-12-22T13:28:55.3278608Z         1402
+2026-12-22T13:28:55.3278986Z       ],
+2026-12-22T13:28:55.3279405Z       "candidateBytes": 124056
+2026-12-22T13:28:55.3279796Z     },
+2026-12-22T13:28:55.3280135Z     {
+2026-12-22T13:28:55.3280556Z       "file": "assets/portraits/cast095g.webp",
+2026-12-22T13:28:55.3281307Z       "originalSha256": "aea33bf5ca0c615307fad2291b6bafed9aad67e15e1556823df8bfa1358b1f89",
+2026-12-22T13:28:55.3282309Z       "candidateSha256": "06f4e3917eca44342da7d9e5438453e47f9da29a03c21907adc51bd042e450cd",
+2026-12-22T13:28:55.3283116Z       "sourcePng": "exec-587030a1-ccab-416c-99fc-b8817544d458.png",
+2026-12-22T13:28:55.3283907Z       "sourcePngSha256": "292f707d12b34dc155452b09cbc1686e16a0409baab3e3fc68b454f5442e4fbe",
+2026-12-22T13:28:55.3284587Z       "originalDimensions": [
+2026-12-22T13:28:55.3285062Z         268,
+2026-12-22T13:28:55.3285408Z         336
+2026-12-22T13:28:55.3285738Z       ],
+2026-12-22T13:28:55.3286096Z       "candidateDimensions": [
+2026-12-22T13:28:55.3286819Z         1122,
+2026-12-22T13:28:55.3287145Z         1402
+2026-12-22T13:28:55.3287557Z       ],
+2026-12-22T13:28:55.3287919Z       "candidateBytes": 103416
+2026-12-22T13:28:55.3288677Z     },
+2026-12-22T13:28:55.3289013Z     {
+2026-12-22T13:28:55.3289412Z       "file": "assets/portraits/cast195g.webp",
+2026-12-22T13:28:55.3290164Z       "originalSha256": "f181c62e976d385b21672100ba98823c594b779c9e926bef0b8d7f73f2f234db",
+2026-12-22T13:28:55.3291144Z       "candidateSha256": "b1ddaaad0b4b7e2f880f3402c010df7b8b3bfe7662f8fbb1b785d86faadfd0d9",
+2026-12-22T13:28:55.3291982Z       "sourcePng": "exec-647b5b06-b6fb-4d72-8764-5500ab7ea8db.png",
+2026-12-22T13:28:55.3292771Z       "sourcePngSha256": "92ca2deca8f32a14b5d1c6a826d466ba7da961c825f99bfeb3ff6d97ce27ff15",
+2026-12-22T13:28:55.3293677Z       "originalDimensions": [
+2026-12-22T13:28:55.3294163Z         268,
+2026-12-22T13:28:55.3294566Z         336
+2026-12-22T13:28:55.3294920Z       ],
+2026-12-22T13:28:55.3295337Z       "candidateDimensions": [
+2026-12-22T13:28:55.3295821Z         1122,
+2026-12-22T13:28:55.3296211Z         1402
+2026-12-22T13:28:55.3296840Z       ],
+2026-12-22T13:28:55.3297286Z       "candidateBytes": 101502
+2026-12-22T13:28:55.3297684Z     },
+2026-12-22T13:28:55.3297988Z     {
+2026-12-22T13:28:55.3298417Z       "file": "assets/portraits/cast261g.webp",
+2026-12-22T13:28:55.3299187Z       "originalSha256": "97c6abcc175a7921f7d85e69535c71ff4b1aeba4917a211d7e9e9cda367d8084",
+2026-12-22T13:28:55.3301049Z       "candidateSha256": "58dad7d5b0461b10a8ee5c0f8bfcf5ef55c0491a33f9de1b99bbf9d444c975a3",
+2026-12-22T13:28:55.3302256Z       "sourcePng": "exec-4177c906-0f15-48c2-8267-722ac87223a8.png",
+2026-12-22T13:28:55.3302948Z       "sourcePngSha256": "2011846d469ffd83f4eb51a737113734f32fdd217ac8b0e7c16ba0ab1f68ed0e",
+2026-12-22T13:28:55.3303595Z       "originalDimensions": [
+2026-12-22T13:28:55.3303938Z         268,
+2026-12-22T13:28:55.3304483Z         336
+2026-12-22T13:28:55.3304816Z       ],
+2026-12-22T13:28:55.3305160Z       "candidateDimensions": [
+2026-12-22T13:28:55.3305745Z         1122,
+2026-12-22T13:28:55.3306149Z         1402
+2026-12-22T13:28:55.3306476Z       ],
+2026-12-22T13:28:55.3307001Z       "candidateBytes": 78968
+2026-12-22T13:28:55.3307292Z     },
+2026-12-22T13:28:55.3307579Z     {
+2026-12-22T13:28:55.3307942Z       "file": "assets/portraits/cast263g.webp",
+2026-12-22T13:28:55.3308613Z       "originalSha256": "4b2d3e1274ceecb326a249a594d6cccf664a68c4e3535cde7b02f7cbe5eea785",
+2026-12-22T13:28:55.3309580Z       "candidateSha256": "3bb2ea1e7ad51b1ab697aa3b0b66df41e16819841fcdef46a3d2d48f70e5cb54",
+2026-12-22T13:28:55.3310151Z       "sourcePng": "exec-e21b52e2-73e4-4e21-9ad5-8bab7ea24cad.png",
+2026-12-22T13:28:55.3310759Z       "sourcePngSha256": "ec12e8391ffc7c0f9f9c8851a5a37a0105ceea2e8c3ba16ca42e2dd2e51ac202",
+2026-12-22T13:28:55.3311245Z       "originalDimensions": [
+2026-12-22T13:28:55.3311531Z         268,
+2026-12-22T13:28:55.3311984Z         336
+2026-12-22T13:28:55.3312318Z       ],
+2026-12-22T13:28:55.3312732Z       "candidateDimensions": [
+2026-12-22T13:28:55.3313402Z         1122,
+2026-12-22T13:28:55.3313729Z         1402
+2026-12-22T13:28:55.3314008Z       ],
+2026-12-22T13:28:55.3314315Z       "candidateBytes": 63346
+2026-12-22T13:28:55.3314634Z     },
+2026-12-22T13:28:55.3314895Z     {
+2026-12-22T13:28:55.3315204Z       "file": "assets/portraits/cast267g.webp",
+2026-12-22T13:28:55.3315789Z       "originalSha256": "4a353989d82e25ebb07ae4cb9ac07c256e63aeacf0cc76de664c703440744065",
+2026-12-22T13:28:55.3316757Z       "candidateSha256": "ab1f187adbc2931c4c83970ccd73680fe40e236a6c14345625b66ffe17b31f0d",
+2026-12-22T13:28:55.3317443Z       "sourcePng": "exec-a0b41412-66af-4c30-9585-1415a205642c.png",
+2026-12-22T13:28:55.3318274Z       "sourcePngSha256": "dda9be58ae79ca2ca681b32c234148ca12b86d6095936372c08a56f1c8a52744",
+2026-12-22T13:28:55.3318835Z       "originalDimensions": [
+2026-12-22T13:28:55.3319407Z         268,
+2026-12-22T13:28:55.3319794Z         336
+2026-12-22T13:28:55.3320869Z       ],
+2026-12-22T13:28:55.3321177Z       "candidateDimensions": [
+2026-12-22T13:28:55.3321498Z         1122,
+2026-12-22T13:28:55.3321778Z         1402
+2026-12-22T13:28:55.3322045Z       ],
+2026-12-22T13:28:55.3322439Z       "candidateBytes": 61286
+2026-12-22T13:28:55.3322892Z     }
+2026-12-22T13:28:55.3323213Z   ],
+2026-12-22T13:28:55.3323616Z   "artisticApproval": false,
+2026-12-22T13:28:55.3324051Z   "gameplayApproval": false,
+2026-12-22T13:28:55.3324453Z   "productionApproval": false,
+2026-12-22T13:28:55.3324767Z   "limits": [
+2026-12-22T13:28:55.3325415Z     "Image header dimensions and exact artifact hashes are checked; browser image decoding and independent visual review remain separate.",
+2026-12-22T13:28:55.3326324Z     "Manifest inclusion is an allowlist, not an artistic or production approval."
+2026-12-22T13:28:55.3326964Z   ],
+2026-12-22T13:28:55.3327403Z   "sourceRoot": "D:\\a\\Republic\\Republic",
+2026-12-22T13:28:55.3327959Z   "baselineRoot": "D:\\a\\Republic\\republic-portrait-baseline\\desktop-preview",
+2026-12-22T13:28:55.3328532Z   "pngRoot": "D:\\a\\Republic\\Republic\\docs\\portrait-refinement\\source-pngs",
+2026-12-22T13:28:55.3329660Z   "checkedAt": "2026-12-22T13:28:55.318Z"
+2026-12-22T13:28:55.3330128Z }
+2026-12-22T13:28:55.9017273Z ##[group]Run npm install --prefix "$RUNNER_TEMP/portrait-browser" --no-save --ignore-scripts playwright@1.57.0
+2026-12-22T13:28:55.9018536Z [36;1mnpm install --prefix "$RUNNER_TEMP/portrait-browser" --no-save --ignore-scripts playwright@1.57.0[0m
+2026-12-22T13:28:55.9019429Z [36;1mecho "NODE_PATH=$RUNNER_TEMP/portrait-browser/node_modules" >> "$GITHUB_ENV"[0m
+2026-12-22T13:28:55.9019926Z [36;1mif [ "$RUNNER_OS" = "Linux" ]; then[0m
+2026-12-22T13:28:55.9020524Z [36;1m  node "$RUNNER_TEMP/portrait-browser/node_modules/playwright/cli.js" install --with-deps chromium --only-shell[0m
+2026-12-22T13:28:55.9021181Z [36;1melse[0m
+2026-12-22T13:28:55.9021684Z [36;1m  node "$RUNNER_TEMP/portrait-browser/node_modules/playwright/cli.js" install chromium --only-shell[0m
+2026-12-22T13:28:55.9022208Z [36;1mfi[0m
+2026-12-22T13:28:55.9034937Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-22T13:28:55.9035572Z ##[endgroup]
+2026-12-22T13:29:00.7725983Z 
+2026-12-22T13:29:00.7726714Z added 2 packages in 4s
+2026-12-22T13:29:02.6865955Z Downloading Chromium Headless Shell 143.0.7499.4 (playwright build v1200)[2m from https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1200/chromium-headless-shell-win64.zip[22m
+2026-12-22T13:29:02.9361753Z |                                                                                |   0% of 107.2 MiB
+2026-12-22T13:29:03.0834533Z |■■■■■■■■                                                                        |  10% of 107.2 MiB
+2026-12-22T13:29:03.1674255Z |■■■■■■■■■■■■■■■■                                                                |  20% of 107.2 MiB
+2026-12-22T13:29:03.2491865Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 107.2 MiB
+2026-12-22T13:29:03.3263581Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 107.2 MiB
+2026-12-22T13:29:03.3976199Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 107.2 MiB
+2026-12-22T13:29:03.4736950Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 107.2 MiB
+2026-12-22T13:29:03.5482250Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 107.2 MiB
+2026-12-22T13:29:03.6143626Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 107.2 MiB
+2026-12-22T13:29:03.6729201Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 107.2 MiB
+2026-12-22T13:29:03.7330970Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 107.2 MiB
+2026-12-22T13:29:07.5352693Z Chromium Headless Shell 143.0.7499.4 (playwright build v1200) downloaded to C:\Users\runneradmin\AppData\Local\ms-playwright\chromium_headless_shell-1200
+2026-12-22T13:29:07.5359409Z Downloading FFMPEG playwright build v1011[2m from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-win64.zip[22m
+2026-12-22T13:29:07.7144274Z |                                                                                |   1% of 1.3 MiB
+2026-12-22T13:29:07.7182686Z |■■■■■■■■                                                                        |  10% of 1.3 MiB
+2026-12-22T13:29:07.7198743Z |■■■■■■■■■■■■■■■■                                                                |  20% of 1.3 MiB
+2026-12-22T13:29:07.7209355Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 1.3 MiB
+2026-12-22T13:29:07.7222483Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 1.3 MiB
+2026-12-22T13:29:07.7235094Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  51% of 1.3 MiB
+2026-12-22T13:29:07.7247651Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 1.3 MiB
+2026-12-22T13:29:07.7264242Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  71% of 1.3 MiB
+2026-12-22T13:29:07.7276180Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  81% of 1.3 MiB
+2026-12-22T13:29:07.7283597Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 1.3 MiB
+2026-12-22T13:29:07.7295597Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 1.3 MiB
+2026-12-22T13:29:07.7936149Z FFMPEG playwright build v1011 downloaded to C:\Users\runneradmin\AppData\Local\ms-playwright\ffmpeg-1011
+2026-12-22T13:29:07.7944575Z Downloading Winldd playwright build v1007[2m from https://cdn.playwright.dev/dbazure/download/playwright/builds/winldd/1007/winldd-win64.zip[22m
+2026-12-22T13:29:07.9698264Z |                                                                                |   1% of 0.1 MiB
+2026-12-22T13:29:07.9709402Z |■■■■■■■■                                                                        |  10% of 0.1 MiB
+2026-12-22T13:29:07.9731183Z |■■■■■■■■■■■■■■■■                                                                |  20% of 0.1 MiB
+2026-12-22T13:29:07.9739096Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  31% of 0.1 MiB
+2026-12-22T13:29:07.9740054Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 0.1 MiB
+2026-12-22T13:29:07.9742012Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  63% of 0.1 MiB
+2026-12-22T13:29:07.9744829Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  74% of 0.1 MiB
+2026-12-22T13:29:07.9746738Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  87% of 0.1 MiB
+2026-12-22T13:29:07.9749158Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  99% of 0.1 MiB
+2026-12-22T13:29:07.9752058Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 0.1 MiB
+2026-12-22T13:29:07.9998342Z Winldd playwright build v1007 downloaded to C:\Users\runneradmin\AppData\Local\ms-playwright\winldd-1007
+2026-12-22T13:29:08.0906689Z ##[group]Run node candidate-qa/portrait-refinement/browser.cjs desktop-preview ../republic-portrait-baseline/desktop-preview portrait-qualification/game
+2026-12-22T13:29:08.0907857Z [36;1mnode candidate-qa/portrait-refinement/browser.cjs desktop-preview ../republic-portrait-baseline/desktop-preview portrait-qualification/game[0m
+2026-12-22T13:29:08.4506110Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-22T13:29:08.4506611Z env:
+2026-12-22T13:29:08.4507051Z   NODE_PATH: D:\a\_temp/portrait-browser/node_modules
+2026-12-22T13:29:08.4507505Z ##[endgroup]
+2026-12-22T13:31:29.2900034Z {"candidatePayloads":10,"ageBoundaryAndReloadCases":180,"crossArmBoundaryChecks":90,"dossierGeometryCases":60,"originalSaveFixtures":10,"hashedScreenshots":140,"pageAndHttpErrors":0}
+2026-12-22T13:31:29.4909549Z ##[group]Run node candidate-qa/portrait-refinement/roster-browser.cjs desktop-preview ../republic-portrait-baseline/desktop-preview portrait-qualification/roster
+2026-12-22T13:31:29.4910930Z [36;1mnode candidate-qa/portrait-refinement/roster-browser.cjs desktop-preview ../republic-portrait-baseline/desktop-preview portrait-qualification/roster[0m
+2026-12-22T13:31:29.4980292Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-22T13:31:29.4980762Z env:
+2026-12-22T13:31:29.4981181Z   NODE_PATH: D:\a\_temp/portrait-browser/node_modules
+2026-12-22T13:31:29.4981586Z ##[endgroup]
+2026-12-22T13:33:00.3881444Z {"candidateIdentities":10,"naturalIdentityAndStage":5,"naturalIdentityAgeOnlyFixtures":5,"portraitReassignments":0,"scales":2,"rosterAndDossierCaptures":80,"geometryChecks":80,"assignmentAndRngChecks":42,"pageAndHttpErrors":0,"actualGameVisualAcceptance":"pending explicit image inspection"}
+2026-12-22T13:33:00.5859471Z ##[group]Run node candidate-qa/portrait-refinement/verify-candidate.cjs --source-root . --baseline-root ../republic-portrait-baseline/desktop-preview --receipt portrait-qualification/preservation-after-game.json
+2026-12-22T13:33:00.5862738Z [36;1mnode candidate-qa/portrait-refinement/verify-candidate.cjs --source-root . --baseline-root ../republic-portrait-baseline/desktop-preview --receipt portrait-qualification/preservation-after-game.json[0m
+2026-12-22T13:33:00.5940649Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-22T13:33:00.5941231Z env:
+2026-12-22T13:33:00.5941643Z   NODE_PATH: D:\a\_temp/portrait-browser/node_modules
+2026-12-22T13:33:00.5942397Z ##[endgroup]
+2026-12-22T13:33:01.4759173Z {
+2026-12-22T13:33:01.4759860Z   "schema": "republic.portrait-candidate-preservation/1",
+2026-12-22T13:33:01.4760418Z   "status": "passed",
+2026-12-22T13:33:01.4760833Z   "baselineAnchorsVerified": true,
+2026-12-22T13:33:01.4761417Z   "baseCommit": "1273a42582c2ce146fef4530e7f6c9be4e93ab25",
+2026-12-22T13:33:01.4762255Z   "baselineInventorySha256": "b165536c936d53c81f87ec287c711758885f5f1719cfaf1f5530ed8c15078dcc",
+2026-12-22T13:33:01.4763352Z   "candidateInventorySha256": "902c9a2a2d69a5b95c63e1ed827b4a7f56db149a5429c603b3b1cd3aaca3a786",
+2026-12-22T13:33:01.4764730Z   "repairManifestSha256": "3a0d0d12987767229a6c841242685b59f5d72d0e9fd4ce8f2fb0660249b9cc0a",
+2026-12-22T13:33:01.4765469Z   "runtimeInventoryPathsPreserved": 1807,
+2026-12-22T13:33:01.4765949Z   "completeRuntimeFilePathsPreserved": 1813,
+2026-12-22T13:33:01.4767163Z   "portraitPayloadsChanged": 10,
+2026-12-22T13:33:01.4767664Z   "otherInventoryPayloadsByteIdentical": 1797,
+2026-12-22T13:33:01.4768166Z   "changedFiles": [
+2026-12-22T13:33:01.4768543Z     "assets/portraits/cast047g.webp",
+2026-12-22T13:33:01.4768918Z     "assets/portraits/cast049g.webp",
+2026-12-22T13:33:01.4769257Z     "assets/portraits/cast095g.webp",
+2026-12-22T13:33:01.4770120Z     "assets/portraits/cast175g.webp",
+2026-12-22T13:33:01.4770450Z     "assets/portraits/cast195g.webp",
+2026-12-22T13:33:01.4770807Z     "assets/portraits/cast261g.webp",
+2026-12-22T13:33:01.4771185Z     "assets/portraits/cast263g.webp",
+2026-12-22T13:33:01.4771577Z     "assets/portraits/cast267g.webp",
+2026-12-22T13:33:01.4771998Z     "assets/portraits/new09g.webp",
+2026-12-22T13:33:01.4772450Z     "assets/portraits/new23g.webp",
+2026-12-22T13:33:01.4772920Z     "tools/runtime-profile/inventory.json",
+2026-12-22T13:33:01.4773387Z     "tools/runtime-profile/launch.cjs"
+2026-12-22T13:33:01.4773788Z   ],
+2026-12-22T13:33:01.4774564Z   "launcherChange": "Only the current INVENTORY_SHA value; every other launcher byte, including historical pins, is unchanged.",
+2026-12-22T13:33:01.4775874Z   "catalogsAllocationsChronologyAndGameplay": "All unlisted runtime files are byte-identical to the frozen baseline.",
+2026-12-22T13:33:01.4776657Z   "artifacts": [
+2026-12-22T13:33:01.4776973Z     {
+2026-12-22T13:33:01.4777317Z       "file": "assets/portraits/new09g.webp",
+2026-12-22T13:33:01.4778028Z       "originalSha256": "c37fd188c8b9c775d9dd8748475a169ece87fe877a99f1367e6144135871eaed",
+2026-12-22T13:33:01.4778851Z       "candidateSha256": "01713ee9481775b6903203358adb1db92f7f4520a9be0f54d19aeb34489a896f",
+2026-12-22T13:33:01.4779543Z       "sourcePng": "exec-12098f48-4d4c-4bd6-9247-27628597f2c5.png",
+2026-12-22T13:33:01.4780271Z       "sourcePngSha256": "d4ce07a646a7d0b52de27f5d0fa073940b46ae29f954988179c9b075ca5993eb",
+2026-12-22T13:33:01.4780872Z       "originalDimensions": [
+2026-12-22T13:33:01.4781168Z         266,
+2026-12-22T13:33:01.4781419Z         336
+2026-12-22T13:33:01.4781659Z       ],
+2026-12-22T13:33:01.4781971Z       "candidateDimensions": [
+2026-12-22T13:33:01.4782323Z         1122,
+2026-12-22T13:33:01.4782607Z         1402
+2026-12-22T13:33:01.4782881Z       ],
+2026-12-22T13:33:01.4783175Z       "candidateBytes": 113960
+2026-12-22T13:33:01.4783562Z     },
+2026-12-22T13:33:01.4783813Z     {
+2026-12-22T13:33:01.4786760Z       "file": "assets/portraits/new23g.webp",
+2026-12-22T13:33:01.4787504Z       "originalSha256": "76407fe4b09d55baf81ee272b261c95965061c3e30b3ebf90375bdd3d335f00c",
+2026-12-22T13:33:01.4789198Z       "candidateSha256": "96e67f2d30c80560e830a7879557ee70f3cebe3611fe5e819fcd1da8794ba0b6",
+2026-12-22T13:33:01.4789915Z       "sourcePng": "exec-36075516-9a1a-4c7b-9a00-725afd725d1a.png",
+2026-12-22T13:33:01.4790631Z       "sourcePngSha256": "28e1a96ce685c6b943e94f0603478fe6ac331134a9a3b741e73d184cdd33a98d",
+2026-12-22T13:33:01.4791253Z       "originalDimensions": [
+2026-12-22T13:33:01.4791561Z         266,
+2026-12-22T13:33:01.4791783Z         336
+2026-12-22T13:33:01.4792020Z       ],
+2026-12-22T13:33:01.4792320Z       "candidateDimensions": [
+2026-12-22T13:33:01.4792725Z         1122,
+2026-12-22T13:33:01.4793066Z         1402
+2026-12-22T13:33:01.4793387Z       ],
+2026-12-22T13:33:01.4793691Z       "candidateBytes": 91006
+2026-12-22T13:33:01.4794059Z     },
+2026-12-22T13:33:01.4794282Z     {
+2026-12-22T13:33:01.4794581Z       "file": "assets/portraits/cast049g.webp",
+2026-12-22T13:33:01.4795181Z       "originalSha256": "87a012c6ecf86b9078130911cc808bad9932b526e11f047fe866aeaa63db4db7",
+2026-12-22T13:33:01.4796031Z       "candidateSha256": "d38316cc2a3b871723d0485a67981a1b57e74cc553b3dd46b321bcad1a0b073d",
+2026-12-22T13:33:01.4796738Z       "sourcePng": "exec-e8353333-702e-441a-958d-6ef5aeed5f47.png",
+2026-12-22T13:33:01.4797437Z       "sourcePngSha256": "c1ad49080adb3eeb58339cb56a35e82c67716f120d2fb4ebc67d4db357853610",
+2026-12-22T13:33:01.4798117Z       "originalDimensions": [
+2026-12-22T13:33:01.4798462Z         268,
+2026-12-22T13:33:01.4798725Z         336
+2026-12-22T13:33:01.4798928Z       ],
+2026-12-22T13:33:01.4799236Z       "candidateDimensions": [
+2026-12-22T13:33:01.4799525Z         1122,
+2026-12-22T13:33:01.4799748Z         1402
+2026-12-22T13:33:01.4799960Z       ],
+2026-12-22T13:33:01.4800201Z       "candidateBytes": 145596
+2026-12-22T13:33:01.4800705Z     },
+2026-12-22T13:33:01.4800919Z     {
+2026-12-22T13:33:01.4801212Z       "file": "assets/portraits/cast175g.webp",
+2026-12-22T13:33:01.4801853Z       "originalSha256": "4756be081ebe3ba84bd00d5a8675a17d34a97375af4c220f8b809cf7f23dc9a0",
+2026-12-22T13:33:01.4802793Z       "candidateSha256": "5c204502d0595027f9ebbbf25a165218a909a977dd0cb3dee9c1edabc0cc5b57",
+2026-12-22T13:33:01.4803549Z       "sourcePng": "exec-208c0920-5853-4b8a-9b8a-4d0ca74c6794.png",
+2026-12-22T13:33:01.4804635Z       "sourcePngSha256": "2e337de6806104f1574f9c19bdb03d397a758f76f33ac75f1975f351e024226f",
+2026-12-22T13:33:01.4805250Z       "originalDimensions": [
+2026-12-22T13:33:01.4805566Z         268,
+2026-12-22T13:33:01.4805798Z         336
+2026-12-22T13:33:01.4806006Z       ],
+2026-12-22T13:33:01.4806310Z       "candidateDimensions": [
+2026-12-22T13:33:01.4806674Z         1122,
+2026-12-22T13:33:01.4806963Z         1402
+2026-12-22T13:33:01.4807178Z       ],
+2026-12-22T13:33:01.4807522Z       "candidateBytes": 88108
+2026-12-22T13:33:01.4807805Z     },
+2026-12-22T13:33:01.4808069Z     {
+2026-12-22T13:33:01.4808389Z       "file": "assets/portraits/cast047g.webp",
+2026-12-22T13:33:01.4809068Z       "originalSha256": "90fe730bf65405dba728843cce79b49f24515bc4733b87a7b36ae66ef7649400",
+2026-12-22T13:33:01.4809912Z       "candidateSha256": "f78875cd46330fdacc5cd399e530e73a693ade61a0424333541ea3a9d4db71ec",
+2026-12-22T13:33:01.4810658Z       "sourcePng": "exec-e863ed9d-6080-4724-bce9-cf11132096fa.png",
+2026-12-22T13:33:01.4811350Z       "sourcePngSha256": "8afe04f7b02c31021fc2277d36ce4c6f588c58ac860a2ee46812f146dec81344",
+2026-12-22T13:33:01.4811946Z       "originalDimensions": [
+2026-12-22T13:33:01.4812220Z         268,
+2026-12-22T13:33:01.4812440Z         336
+2026-12-22T13:33:01.4812677Z       ],
+2026-12-22T13:33:01.4812942Z       "candidateDimensions": [
+2026-12-22T13:33:01.4813224Z         1122,
+2026-12-22T13:33:01.4813469Z         1402
+2026-12-22T13:33:01.4813686Z       ],
+2026-12-22T13:33:01.4814808Z       "candidateBytes": 124056
+2026-12-22T13:33:01.4815108Z     },
+2026-12-22T13:33:01.4815343Z     {
+2026-12-22T13:33:01.4815632Z       "file": "assets/portraits/cast095g.webp",
+2026-12-22T13:33:01.4816269Z       "originalSha256": "aea33bf5ca0c615307fad2291b6bafed9aad67e15e1556823df8bfa1358b1f89",
+2026-12-22T13:33:01.4817093Z       "candidateSha256": "06f4e3917eca44342da7d9e5438453e47f9da29a03c21907adc51bd042e450cd",
+2026-12-22T13:33:01.4817772Z       "sourcePng": "exec-587030a1-ccab-416c-99fc-b8817544d458.png",
+2026-12-22T13:33:01.4818518Z       "sourcePngSha256": "292f707d12b34dc155452b09cbc1686e16a0409baab3e3fc68b454f5442e4fbe",
+2026-12-22T13:33:01.4819080Z       "originalDimensions": [
+2026-12-22T13:33:01.4819352Z         268,
+2026-12-22T13:33:01.4819600Z         336
+2026-12-22T13:33:01.4819869Z       ],
+2026-12-22T13:33:01.4820115Z       "candidateDimensions": [
+2026-12-22T13:33:01.4820431Z         1122,
+2026-12-22T13:33:01.4820695Z         1402
+2026-12-22T13:33:01.4820949Z       ],
+2026-12-22T13:33:01.4821209Z       "candidateBytes": 103416
+2026-12-22T13:33:01.4821495Z     },
+2026-12-22T13:33:01.4821717Z     {
+2026-12-22T13:33:01.4822004Z       "file": "assets/portraits/cast195g.webp",
+2026-12-22T13:33:01.4822628Z       "originalSha256": "f181c62e976d385b21672100ba98823c594b779c9e926bef0b8d7f73f2f234db",
+2026-12-22T13:33:01.4823453Z       "candidateSha256": "b1ddaaad0b4b7e2f880f3402c010df7b8b3bfe7662f8fbb1b785d86faadfd0d9",
+2026-12-22T13:33:01.4825059Z       "sourcePng": "exec-647b5b06-b6fb-4d72-8764-5500ab7ea8db.png",
+2026-12-22T13:33:01.4825894Z       "sourcePngSha256": "92ca2deca8f32a14b5d1c6a826d466ba7da961c825f99bfeb3ff6d97ce27ff15",
+2026-12-22T13:33:01.4826537Z       "originalDimensions": [
+2026-12-22T13:33:01.4826859Z         268,
+2026-12-22T13:33:01.4827140Z         336
+2026-12-22T13:33:01.4827417Z       ],
+2026-12-22T13:33:01.4827712Z       "candidateDimensions": [
+2026-12-22T13:33:01.4828008Z         1122,
+2026-12-22T13:33:01.4828228Z         1402
+2026-12-22T13:33:01.4828723Z       ],
+2026-12-22T13:33:01.4829068Z       "candidateBytes": 101502
+2026-12-22T13:33:01.4829436Z     },
+2026-12-22T13:33:01.4829724Z     {
+2026-12-22T13:33:01.4830065Z       "file": "assets/portraits/cast261g.webp",
+2026-12-22T13:33:01.4830731Z       "originalSha256": "97c6abcc175a7921f7d85e69535c71ff4b1aeba4917a211d7e9e9cda367d8084",
+2026-12-22T13:33:01.4832129Z       "candidateSha256": "58dad7d5b0461b10a8ee5c0f8bfcf5ef55c0491a33f9de1b99bbf9d444c975a3",
+2026-12-22T13:33:01.4834949Z       "sourcePng": "exec-4177c906-0f15-48c2-8267-722ac87223a8.png",
+2026-12-22T13:33:01.4835854Z       "sourcePngSha256": "2011846d469ffd83f4eb51a737113734f32fdd217ac8b0e7c16ba0ab1f68ed0e",
+2026-12-22T13:33:01.4836574Z       "originalDimensions": [
+2026-12-22T13:33:01.4836961Z         268,
+2026-12-22T13:33:01.4837284Z         336
+2026-12-22T13:33:01.4837552Z       ],
+2026-12-22T13:33:01.4837902Z       "candidateDimensions": [
+2026-12-22T13:33:01.4838254Z         1122,
+2026-12-22T13:33:01.4838540Z         1402
+2026-12-22T13:33:01.4838802Z       ],
+2026-12-22T13:33:01.4839093Z       "candidateBytes": 78968
+2026-12-22T13:33:01.4839403Z     },
+2026-12-22T13:33:01.4839619Z     {
+2026-12-22T13:33:01.4839937Z       "file": "assets/portraits/cast263g.webp",
+2026-12-22T13:33:01.4840704Z       "originalSha256": "4b2d3e1274ceecb326a249a594d6cccf664a68c4e3535cde7b02f7cbe5eea785",
+2026-12-22T13:33:01.4841680Z       "candidateSha256": "3bb2ea1e7ad51b1ab697aa3b0b66df41e16819841fcdef46a3d2d48f70e5cb54",
+2026-12-22T13:33:01.4842423Z       "sourcePng": "exec-e21b52e2-73e4-4e21-9ad5-8bab7ea24cad.png",
+2026-12-22T13:33:01.4843188Z       "sourcePngSha256": "ec12e8391ffc7c0f9f9c8851a5a37a0105ceea2e8c3ba16ca42e2dd2e51ac202",
+2026-12-22T13:33:01.4843810Z       "originalDimensions": [
+2026-12-22T13:33:01.4844113Z         268,
+2026-12-22T13:33:01.4844333Z         336
+2026-12-22T13:33:01.4844562Z       ],
+2026-12-22T13:33:01.4844896Z       "candidateDimensions": [
+2026-12-22T13:33:01.4845265Z         1122,
+2026-12-22T13:33:01.4845747Z         1402
+2026-12-22T13:33:01.4846281Z       ],
+2026-12-22T13:33:01.4846529Z       "candidateBytes": 63346
+2026-12-22T13:33:01.4846808Z     },
+2026-12-22T13:33:01.4847486Z     {
+2026-12-22T13:33:01.4848174Z       "file": "assets/portraits/cast267g.webp",
+2026-12-22T13:33:01.4849090Z       "originalSha256": "4a353989d82e25ebb07ae4cb9ac07c256e63aeacf0cc76de664c703440744065",
+2026-12-22T13:33:01.4849935Z       "candidateSha256": "ab1f187adbc2931c4c83970ccd73680fe40e236a6c14345625b66ffe17b31f0d",
+2026-12-22T13:33:01.4850687Z       "sourcePng": "exec-a0b41412-66af-4c30-9585-1415a205642c.png",
+2026-12-22T13:33:01.4851365Z       "sourcePngSha256": "dda9be58ae79ca2ca681b32c234148ca12b86d6095936372c08a56f1c8a52744",
+2026-12-22T13:33:01.4851915Z       "originalDimensions": [
+2026-12-22T13:33:01.4852235Z         268,
+2026-12-22T13:33:01.4852450Z         336
+2026-12-22T13:33:01.4852647Z       ],
+2026-12-22T13:33:01.4852898Z       "candidateDimensions": [
+2026-12-22T13:33:01.4853216Z         1122,
+2026-12-22T13:33:01.4853459Z         1402
+2026-12-22T13:33:01.4853690Z       ],
+2026-12-22T13:33:01.4853960Z       "candidateBytes": 61286
+2026-12-22T13:33:01.4854239Z     }
+2026-12-22T13:33:01.4854457Z   ],
+2026-12-22T13:33:01.4854702Z   "artisticApproval": false,
+2026-12-22T13:33:01.4854993Z   "gameplayApproval": false,
+2026-12-22T13:33:01.4855355Z   "productionApproval": false,
+2026-12-22T13:33:01.4855672Z   "limits": [
+2026-12-22T13:33:01.4856387Z     "Image header dimensions and exact artifact hashes are checked; browser image decoding and independent visual review remain separate.",
+2026-12-22T13:33:01.4857319Z     "Manifest inclusion is an allowlist, not an artistic or production approval."
+2026-12-22T13:33:01.4857790Z   ],
+2026-12-22T13:33:01.4858065Z   "sourceRoot": "D:\\a\\Republic\\Republic",
+2026-12-22T13:33:01.4858652Z   "baselineRoot": "D:\\a\\Republic\\republic-portrait-baseline\\desktop-preview",
+2026-12-22T13:33:01.4859299Z   "pngRoot": "D:\\a\\Republic\\Republic\\docs\\portrait-refinement\\source-pngs",
+2026-12-22T13:33:01.4860129Z   "checkedAt": "2026-12-22T13:33:01.472Z"
+2026-12-22T13:33:01.4860440Z }
+2026-12-22T13:33:01.6286706Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-22T13:33:01.6287127Z with:
+2026-12-22T13:33:01.6287354Z   name: portrait-repair-technical-windows-latest
+2026-12-22T13:33:01.6287656Z   path: portrait-qualification/
+2026-12-22T13:33:01.6287877Z   retention-days: 14
+2026-12-22T13:33:01.6288074Z   if-no-files-found: error
+2026-12-22T13:33:01.6288276Z   compression-level: 6
+2026-12-22T13:33:01.6288464Z   overwrite: false
+2026-12-22T13:33:01.6288664Z   include-hidden-files: false
+2026-12-22T13:33:01.6288862Z env:
+2026-12-22T13:33:01.6289076Z   NODE_PATH: D:\a\_temp/portrait-browser/node_modules
+2026-12-22T13:33:01.6289339Z ##[endgroup]
+2026-12-22T13:33:01.8354556Z (node:9264) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-22T13:33:01.8355889Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-22T13:33:01.8917253Z With the provided path, there will be 240 files uploaded
+2026-12-22T13:33:01.8922738Z Artifact name is valid!
+2026-12-22T13:33:01.8924005Z Root directory input is valid!
+2026-12-22T13:33:02.1313777Z Beginning upload of artifact content to blob storage
+2026-12-22T13:33:02.4504511Z (node:9264) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-22T13:33:02.7519472Z Uploaded bytes 8388608
+2026-12-22T13:33:03.0500479Z Uploaded bytes 16777216
+2026-12-22T13:33:03.2135021Z Uploaded bytes 25165824
+2026-12-22T13:33:03.7213846Z Uploaded bytes 33554432
+2026-12-22T13:33:03.7599896Z Uploaded bytes 41943040
+2026-12-22T13:33:04.0378206Z Uploaded bytes 50331648
+2026-12-22T13:33:04.3594992Z Uploaded bytes 58720256
+2026-12-22T13:33:04.7707172Z Uploaded bytes 67108864
+2026-12-22T13:33:05.0688889Z Uploaded bytes 75497472
+2026-12-22T13:33:05.4149260Z Uploaded bytes 83886080
+2026-12-22T13:33:05.6451029Z Uploaded bytes 92274688
+2026-12-22T13:33:05.9416142Z Uploaded bytes 100663296
+2026-12-22T13:33:06.1291209Z Uploaded bytes 105932424
+2026-12-22T13:33:06.1527054Z Finished uploading artifact content to blob storage!
+2026-12-22T13:33:06.1531034Z SHA256 digest of uploaded artifact zip is de7042288d593c5c282c3db54d226d5467f7a794c1b23cc1cdf73d9ea267904b
+2026-12-22T13:33:06.1533161Z Finalizing artifact upload
+2026-12-22T13:33:06.5090985Z Artifact portrait-repair-technical-windows-latest.zip successfully finalized. Artifact ID 17550583606
+2026-12-22T13:33:06.5091914Z Artifact portrait-repair-technical-windows-latest has been successfully uploaded! Final size is 105932424 bytes. Artifact ID is 17550583606
+2026-12-22T13:33:06.5103936Z Artifact download URL: https://github.com/QuanKing20/Republic/actions/runs/51069331327/artifacts/17550583606
+2026-12-22T13:33:06.5505328Z Post job cleanup.
+2026-12-22T13:33:06.7115937Z (node:8440) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-22T13:33:06.7117321Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-22T13:33:06.7445221Z Post job cleanup.
+2026-12-22T13:33:06.9162898Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-22T13:33:06.9498579Z git version 2.56.1.windows.2
+2026-12-22T13:33:06.9565387Z Temporarily overriding HOME='D:\a\_temp\7f477076-e541-4e7e-96f7-465707c68b46' before making global git config changes
+2026-12-22T13:33:06.9566538Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-22T13:33:06.9575830Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Republic\Republic
+2026-12-22T13:33:06.9939021Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-22T13:33:07.0298819Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-22T13:33:07.5677071Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-22T13:33:07.6041166Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-22T13:33:08.1381505Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-22T13:33:08.1735477Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-22T13:33:08.7426535Z Cleaning up orphan processes
+2026-12-22T13:33:08.7869959Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

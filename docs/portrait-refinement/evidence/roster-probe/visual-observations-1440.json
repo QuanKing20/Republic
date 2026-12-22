@@ -1,0 +1,345 @@
+{
+  "status": "visual inspections complete; exact-hash final review in visual-review-1440.json",
+  "observations": [
+    {
+      "id": "new09",
+      "arm": "before",
+      "route": "roster",
+      "filename": "new09-before-roster-1440-125.png",
+      "name": "Grace Banks",
+      "notes": "Target portrait is fully visible at enlarged roster scale, recognizable curly hair and olive-brown jacket. Name, retired-teacher profession and six-year service line are readable; no target image clipping or stretch seen."
+    },
+    {
+      "id": "new09",
+      "arm": "before",
+      "route": "npc-dossier",
+      "filename": "new09-before-npc-dossier-1440-125.png",
+      "name": "Grace Banks",
+      "age": 38,
+      "notes": "Pinned NPC dossier displays Grace Banks and age38/born1989, matching targeted roster identity. Original third-stage facial weathering is visible; portrait is fully bounded and readable. No target portrait clipping or stretch."
+    },
+    {
+      "id": "new09",
+      "arm": "after",
+      "route": "roster",
+      "filename": "new09-after-roster-1440-125.png",
+      "name": "Grace Banks",
+      "notes": "Replacement visibly retains the curly-haired identity and jacket while removing heavy original facial weathering. Face is clear at roster size, fully contained, with no stretch; name/profession/service and neighboring row alignment are unchanged."
+    },
+    {
+      "id": "new09",
+      "arm": "after",
+      "route": "npc-dossier",
+      "filename": "new09-after-npc-dossier-1440-125.png",
+      "name": "Grace Banks",
+      "age": 38,
+      "notes": "Correct Grace Banks pinned dossier and age38/born1989 retained. Replacement looks coherent and refined at enlarged dossier scale; hair and shoulders remain naturally framed with no clipping or identity mismatch."
+    },
+    {
+      "id": "new23",
+      "arm": "before",
+      "route": "roster",
+      "filename": "new23-before-roster-1440-125.png",
+      "name": "Leah Mbeki",
+      "notes": "Target navy-jacket/bob portrait fully visible in Leah Mbeki row; name and farm co-op manager/0 years text readable despite ordinary line wrapping. No image clipping or stretched face."
+    },
+    {
+      "id": "new23",
+      "arm": "before",
+      "route": "npc-dossier",
+      "filename": "new23-before-npc-dossier-1440-125.png",
+      "name": "Leah Mbeki",
+      "age": 38,
+      "notes": "Pinned dossier matches roster person, Republican U.S. Senate Oklahoma and age38/born1989. Original stage facial weathering remains visible at thumbnail size; face and neckline unobstructed."
+    },
+    {
+      "id": "new23",
+      "arm": "after",
+      "route": "roster",
+      "filename": "new23-after-roster-1440-125.png",
+      "name": "Leah Mbeki",
+      "notes": "Replacement is clearly painted in the correct Leah Mbeki row, with recognizable bob, navy jacket and mature facial structure. Face is less heavily weathered and remains fully framed without stretch or text overlap."
+    },
+    {
+      "id": "new23",
+      "arm": "after",
+      "route": "npc-dossier",
+      "filename": "new23-after-npc-dossier-1440-125.png",
+      "name": "Leah Mbeki",
+      "age": 38,
+      "notes": "Correct pinned Senate OK NPC and age38/born1989 preserved. Replacement is refined but stylistically compatible with surrounding portraits; face, hair and neckline readable with no clipping."
+    },
+    {
+      "id": "cast049",
+      "arm": "before",
+      "route": "roster",
+      "filename": "cast049-before-roster-1440-125.png",
+      "name": "Tamika Mahoney",
+      "notes": "Target beige-jacket portrait is fully visible and readable beside Tamika Mahoney, real-estate broker/0 years. Hair, face and shoulder framing are intact; no target clipping or stretching."
+    },
+    {
+      "id": "cast049",
+      "arm": "before",
+      "route": "npc-dossier",
+      "filename": "cast049-before-npc-dossier-1440-125.png",
+      "name": "Tamika Mahoney",
+      "age": 38,
+      "notes": "Pinned dossier matches Tamika Mahoney, U.S. House PA district5, age38/born1989. Name wraps cleanly onto two lines; original weathered portrait is visible and bounded."
+    },
+    {
+      "id": "cast049",
+      "arm": "after",
+      "route": "roster",
+      "filename": "cast049-after-roster-1440-125.png",
+      "name": "Tamika Mahoney",
+      "notes": "Correct Tamika Mahoney row uses the refined long-haired beige-jacket replacement. Heavy original facial lines are reduced; face stays legible and fully framed. No crop/stretch/text overlap introduced."
+    },
+    {
+      "id": "cast049",
+      "arm": "after",
+      "route": "npc-dossier",
+      "filename": "cast049-after-npc-dossier-1440-125.png",
+      "name": "Tamika Mahoney",
+      "age": 38,
+      "notes": "Same House PA district5 NPC and age38/born1989. Replacement retains distinctive wavy hair, neutral expression and beige clothing; visible improvement remains clear at dossier size, with clean portrait bounds and readable wrapped name."
+    },
+    {
+      "id": "cast175",
+      "arm": "before",
+      "route": "roster",
+      "filename": "cast175-before-roster-1440-125.png",
+      "name": "Leah Okafor",
+      "notes": "Fully visible smiling portrait beside Leah Okafor, homebuilder/5 years; olive jacket and pale V-neck readable. No target crop or stretch."
+    },
+    {
+      "id": "cast175",
+      "arm": "before",
+      "route": "npc-dossier",
+      "filename": "cast175-before-npc-dossier-1440-125.png",
+      "name": "Leah Okafor",
+      "age": 38,
+      "notes": "Pinned dossier matches Leah Okafor, Democratic U.S. House MA district5, age38/born1989. Original portrait is fully visible and recognizable; name and identity text stay legible."
+    },
+    {
+      "id": "cast175",
+      "arm": "after",
+      "route": "roster",
+      "filename": "cast175-after-roster-1440-125.png",
+      "name": "Leah Okafor",
+      "notes": "Leah Okafor row retains the smiling, swept-haired olive-jacket identity. Replacement's reduced facial weathering is visible at roster scale; head and folded-arm composition fit the existing tile without stretching or clipping."
+    },
+    {
+      "id": "cast175",
+      "arm": "after",
+      "route": "npc-dossier",
+      "filename": "cast175-after-npc-dossier-1440-125.png",
+      "name": "Leah Okafor",
+      "age": 38,
+      "notes": "Same House MA district5 NPC and age38/born1989. Clear, coherent smiling portrait in the pinned dossier; no facial legibility loss, crop, text overlap or conspicuous style break."
+    },
+    {
+      "id": "cast047",
+      "arm": "before",
+      "route": "roster",
+      "filename": "cast047-before-roster-1440-125.png",
+      "name": "Rosa Shaw",
+      "notes": "Rosa Shaw target row shows the intended side-parted wavy-haired portrait, olive-brown jacket and readable community-banker/5 years text. Target portrait fully framed; no clipping/stretch."
+    },
+    {
+      "id": "cast047",
+      "arm": "before",
+      "route": "npc-dossier",
+      "filename": "cast047-before-npc-dossier-1440-125.png",
+      "name": "Rosa Shaw",
+      "age": 42,
+      "notes": "Clicked dossier matches Rosa Shaw, Republican U.S. House OK district5, age42/born1985. Correct g-band age; original portrait and identity text are fully readable."
+    },
+    {
+      "id": "cast047",
+      "arm": "after",
+      "route": "roster",
+      "filename": "cast047-after-roster-1440-125.png",
+      "name": "Rosa Shaw",
+      "notes": "Rosa Shaw row clearly shows the replacement, maintaining wavy side-parted hair, olive-brown jacket and neutral expression. Lower facial weathering is visible; portrait remains fully contained and readable beside unchanged text."
+    },
+    {
+      "id": "cast047",
+      "arm": "after",
+      "route": "npc-dossier",
+      "filename": "cast047-after-npc-dossier-1440-125.png",
+      "name": "Rosa Shaw",
+      "age": 42,
+      "notes": "Same House OK district5 NPC, age42/born1985. Refinement is visible at dossier size with consistent warm palette, no stretched geometry or clipped facial features."
+    },
+    {
+      "id": "cast095",
+      "arm": "before",
+      "route": "roster",
+      "filename": "cast095-before-roster-1440-125.png",
+      "name": "Nora Thatcher",
+      "notes": "Nora Thatcher row displays the correct short-haired, pearl-stud portrait and readable school-principal/3 years line. Target image fully visible; no stretched or clipped face."
+    },
+    {
+      "id": "cast095",
+      "arm": "before",
+      "route": "npc-dossier",
+      "filename": "cast095-before-npc-dossier-1440-125.png",
+      "name": "Nora Thatcher",
+      "age": 42,
+      "notes": "Dossier matches Nora Thatcher, U.S. House AR district2, age42/born1985. Name wraps onto two clear lines, face remains readable with intact hair/neckline framing."
+    },
+    {
+      "id": "cast095",
+      "arm": "after",
+      "route": "roster",
+      "filename": "cast095-after-roster-1440-125.png",
+      "name": "Nora Thatcher",
+      "notes": "Correct Nora Thatcher row displays refined short-haired portrait with recognizable pearl studs and jacket. Face remains legible at enlarged roster size; no target clipping, stretch or adjacent text collision."
+    },
+    {
+      "id": "cast095",
+      "arm": "after",
+      "route": "npc-dossier",
+      "filename": "cast095-after-npc-dossier-1440-125.png",
+      "name": "Nora Thatcher",
+      "age": 42,
+      "notes": "Same House AR district2 NPC and age42/born1985 retained. Replacement reduces original facial weathering while keeping face/hair and pale neckline clear in the dossier; wrapped name remains readable."
+    },
+    {
+      "id": "cast195",
+      "arm": "before",
+      "route": "roster",
+      "filename": "cast195-before-roster-1440-125.png",
+      "name": "Priya Abbott",
+      "notes": "Correct blue-top smiling portrait beside Priya Abbott; name and profession/service readable. Full hair/face bounds visible without distortion."
+    },
+    {
+      "id": "cast195",
+      "arm": "before",
+      "route": "npc-dossier",
+      "filename": "cast195-before-npc-dossier-1440-125.png",
+      "name": "Priya Abbott",
+      "age": 36,
+      "notes": "Pinned dossier matches Priya Abbott, Republican U.S. House NC district12, age36/born1991. The original face/neck weathering is visible; image remains framed and legible."
+    },
+    {
+      "id": "cast195",
+      "arm": "after",
+      "route": "roster",
+      "filename": "cast195-after-roster-1440-125.png",
+      "name": "Priya Abbott",
+      "notes": "Priya Abbott row retains recognizable smile, shoulder-length hair and blue top. Refined face/neck is clearer and less weathered than original; all target portrait pixels remain within tile, no stretch or text collision."
+    },
+    {
+      "id": "cast195",
+      "arm": "after",
+      "route": "npc-dossier",
+      "filename": "cast195-after-npc-dossier-1440-125.png",
+      "name": "Priya Abbott",
+      "age": 36,
+      "notes": "Same House NC district12 NPC and age36/born1991. Full face and smile are legible in pinned dossier; replacement preserves framing and coherent color palette without clipping."
+    },
+    {
+      "id": "cast261",
+      "arm": "before",
+      "route": "roster",
+      "filename": "cast261-before-roster-1440-125.png",
+      "name": "Priya Kim",
+      "notes": "Correct high-bun original portrait beside Priya Kim, nurse practitioner/4 years. Full target face and hair are visible in roster; no stretch/clipping."
+    },
+    {
+      "id": "cast261",
+      "arm": "before",
+      "route": "npc-dossier",
+      "filename": "cast261-before-npc-dossier-1440-125.png",
+      "name": "Priya Kim",
+      "age": 47,
+      "notes": "Pinned dossier matches Priya Kim, Republican U.S. Senate IN, age47/born1980. Correct nonstandard g45–54 band. Portrait and name remain legible and bounded."
+    },
+    {
+      "id": "cast261",
+      "arm": "after",
+      "route": "roster",
+      "filename": "cast261-after-roster-1440-125.png",
+      "name": "Priya Kim",
+      "notes": "Correct Senate Priya Kim row receives the high-bun, olive zip-jacket replacement. Face is less over-weathered while still mature; hair and shoulders fit the tile with no clipped bun or stretch."
+    },
+    {
+      "id": "cast261",
+      "arm": "after",
+      "route": "npc-dossier",
+      "filename": "cast261-after-npc-dossier-1440-125.png",
+      "name": "Priya Kim",
+      "age": 47,
+      "notes": "Same Senate IN NPC, age47/born1980, correctly using g45–54. Replacement preserves recognizable features and is readable in pinned dossier. No crop/stretch regression; zip jacket matches the independently reviewed family anchors."
+    },
+    {
+      "id": "cast263",
+      "arm": "before",
+      "route": "roster",
+      "filename": "cast263-before-roster-1440-125.png",
+      "name": "Priya Kim",
+      "notes": "This separate Priya Kim is the long-haired navy-jacket homebuilder/3 years row, not the cast261 Senate NPC of the same name. Target portrait fully framed and readable."
+    },
+    {
+      "id": "cast263",
+      "arm": "before",
+      "route": "npc-dossier",
+      "filename": "cast263-before-npc-dossier-1440-125.png",
+      "name": "Priya Kim",
+      "age": 36,
+      "notes": "Pinned dossier matches this U.S. House OH district8 Priya Kim, age36/born1991. Distinct chamber/biography and face distinguish her from cast261's same-name NPC. Original portrait is legible without clipping."
+    },
+    {
+      "id": "cast263",
+      "arm": "after",
+      "route": "roster",
+      "filename": "cast263-after-roster-1440-125.png",
+      "name": "Priya Kim",
+      "notes": "Correct House Priya Kim row uses the long-haired navy-jacket replacement. Refined facial detail remains legible in the same tile, without stretching, clipped hair or text overlap; distinct from the Senate same-name NPC."
+    },
+    {
+      "id": "cast263",
+      "arm": "after",
+      "route": "npc-dossier",
+      "filename": "cast263-after-npc-dossier-1440-125.png",
+      "name": "Priya Kim",
+      "age": 36,
+      "notes": "Same House OH district8 NPC, age36/born1991, with matching replacement in pinned dossier. Recognizable facial structure, long hair and pale V-neck persist; no material framing/style regression at this size."
+    },
+    {
+      "id": "cast267",
+      "arm": "before",
+      "route": "roster",
+      "filename": "cast267-before-roster-1440-125.png",
+      "name": "Nora Sutter",
+      "notes": "Correct curly-haired olive-shirt portrait beside Nora Sutter, hospital administrator/6 years. Target face is fully visible and readable; no clipping or stretch."
+    },
+    {
+      "id": "cast267",
+      "arm": "before",
+      "route": "npc-dossier",
+      "filename": "cast267-before-npc-dossier-1440-125.png",
+      "name": "Nora Sutter",
+      "age": 38,
+      "notes": "Pinned dossier matches Nora Sutter, Democratic U.S. House HI district2, age38/born1989. Original weathering is apparent; portrait bounds and name remain clear."
+    },
+    {
+      "id": "cast267",
+      "arm": "after",
+      "route": "roster",
+      "filename": "cast267-after-roster-1440-125.png",
+      "name": "Nora Sutter",
+      "notes": "Correct Nora Sutter row uses the refined curly-haired olive-shirt portrait. Reduced face/neck weathering is visible with recognizable sideward gaze. Target face fully painted and readable, without stretching or clipping."
+    },
+    {
+      "id": "cast267",
+      "arm": "after",
+      "route": "npc-dossier",
+      "filename": "cast267-after-npc-dossier-1440-125.png",
+      "name": "Nora Sutter",
+      "age": 38,
+      "notes": "Same House HI district2 NPC and age38/born1989. Clear, correctly framed replacement in pinned dossier; no blank portrait, geometric distortion or style break."
+    }
+  ]
+}

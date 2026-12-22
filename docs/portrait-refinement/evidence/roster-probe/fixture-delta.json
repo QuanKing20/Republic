@@ -1,0 +1,73 @@
+{
+  "schema": "republic.portrait-roster-fixture-delta/1",
+  "status": "passed",
+  "receipt": {
+    "path": "roster-probe-receipt.json",
+    "sha256": "0aeb601ccb8a4bfb204273dd426b2e4d524debd2d99f74d90b4c51c19a844016"
+  },
+  "naturalSave": {
+    "path": "fixtures/natural-world.save.txt",
+    "sha256": "b6ef24bc7b6c0b8b869cdeb88ea70182f7ce44f857809de39a1235edb5df76c0"
+  },
+  "importedSave": {
+    "path": "fixtures/roster-age-fixture.save.txt",
+    "sha256": "1cfe8a26d6379a2a3a516308a3105e5feec2a75f20c1de57f5bad0881b596ddf"
+  },
+  "comparison": "Recursive comparison of decoded saved JSON; exact key and array length parity; exactly five scalar birthYear changes. The imported fixture bytes were identical in both isolated arms.",
+  "changedValues": [
+    {
+      "path": "/G/leg/9/birthYear",
+      "before": 1974,
+      "after": 1989,
+      "npcId": 9,
+      "name": "Grace Banks",
+      "family": "new09",
+      "operation": "bornAt(existing NPC, 38)"
+    },
+    {
+      "path": "/G/USH/131/birthYear",
+      "before": 1979,
+      "after": 1989,
+      "npcId": 1151,
+      "name": "Nora Sutter",
+      "family": "cast267",
+      "operation": "bornAt(existing NPC, 38)"
+    },
+    {
+      "path": "/G/USH/194/birthYear",
+      "before": 1980,
+      "after": 1989,
+      "npcId": 1234,
+      "name": "Leah Okafor",
+      "family": "cast175",
+      "operation": "bornAt(existing NPC, 38)"
+    },
+    {
+      "path": "/G/USH/328/birthYear",
+      "before": 1979,
+      "after": 1989,
+      "npcId": 1402,
+      "name": "Tamika Mahoney",
+      "family": "cast049",
+      "operation": "bornAt(existing NPC, 38)"
+    },
+    {
+      "path": "/G/USS/71/birthYear",
+      "before": 1974,
+      "after": 1989,
+      "npcId": 1389,
+      "name": "Leah Mbeki",
+      "family": "new23",
+      "operation": "bornAt(existing NPC, 38)"
+    }
+  ],
+  "otherDecodedValues": "all identical",
+  "rngBefore": 171745182,
+  "rngAfter": 171745182,
+  "naturalIdentityAssignments": 10,
+  "naturalAgeStages": 5,
+  "ageOnlyFixtures": 5,
+  "portraitReassignments": 0,
+  "productionSaveModified": false,
+  "limitation": "Five requested age stages are explicit disposable fixtures; this does not establish natural allocation at those adjusted ages."
+}

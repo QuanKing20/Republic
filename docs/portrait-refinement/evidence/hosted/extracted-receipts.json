@@ -1,0 +1,102 @@
+{
+  "archivesVerifiedAgainstGitHubArtifactSha256": true,
+  "implementationCommit": "9bd67b6a7ea712e3363f1790b247291a285ccb23",
+  "records": [
+    {
+      "os": "ubuntu",
+      "path": "frozen-source.json",
+      "bytes": 623,
+      "sha256": "ec16bbc9e7c39bb62cab33f56c2da03e3ac1540738bc0d6b9eb7972ff096e080"
+    },
+    {
+      "os": "ubuntu",
+      "path": "game/browser-receipt.json",
+      "bytes": 564047,
+      "sha256": "b8e82510ab839207803ac012ae6eafb779819aacd4f77c6c41d31547207f1450"
+    },
+    {
+      "os": "ubuntu",
+      "path": "identity-preflight.json",
+      "bytes": 5514,
+      "sha256": "4272041cb039199280e394b21738039c385f9c6e55cf13c4866cc0308e206a87"
+    },
+    {
+      "os": "ubuntu",
+      "path": "preservation-after-game.json",
+      "bytes": 7676,
+      "sha256": "0743998973ec6b46a1840859c87fceab755cc4ff6c1bf2d3a076378f2b6b1b11"
+    },
+    {
+      "os": "ubuntu",
+      "path": "preservation.json",
+      "bytes": 7676,
+      "sha256": "899aa00a27bab00ecdf3a22f67bf52cfb734311f0bcad0aff283af325e12915b"
+    },
+    {
+      "os": "ubuntu",
+      "path": "roster/preservation-after-roster.json",
+      "bytes": 7676,
+      "sha256": "24256fed669198def693acbc4d51e08b37af121d53e453f784a54595ba83c0ee"
+    },
+    {
+      "os": "ubuntu",
+      "path": "roster/roster-probe-receipt.json",
+      "bytes": 251145,
+      "sha256": "9d81a029ef6cfcc3de8680bf54c1286e4d8484b47aad4fd3200f92c3921da114"
+    },
+    {
+      "os": "ubuntu",
+      "path": "tool-tests.txt",
+      "bytes": 18533,
+      "sha256": "5d42f49061fdc3a6dfe6c53d5223b8bafb90c8d6f05b4da51a84725b126bf6ee"
+    },
+    {
+      "os": "windows",
+      "path": "frozen-source.json",
+      "bytes": 623,
+      "sha256": "ec16bbc9e7c39bb62cab33f56c2da03e3ac1540738bc0d6b9eb7972ff096e080"
+    },
+    {
+      "os": "windows",
+      "path": "game/browser-receipt.json",
+      "bytes": 564029,
+      "sha256": "eab32dd55b33344996e34c681cf0633d61f8aefbd3201d28775d8546b04fb1ce"
+    },
+    {
+      "os": "windows",
+      "path": "identity-preflight.json",
+      "bytes": 5489,
+      "sha256": "d2d61d1797ffe9b70a2c039f8a1ec0d2bed4deefb63a9662864b97b36092aa6a"
+    },
+    {
+      "os": "windows",
+      "path": "preservation-after-game.json",
+      "bytes": 7650,
+      "sha256": "86ec745c9f1d461fdf2fbe91ebbb98ffd94d292448685a2a25ca8cd7c0e37d3b"
+    },
+    {
+      "os": "windows",
+      "path": "preservation.json",
+      "bytes": 7650,
+      "sha256": "50889daf35488e258d1126ff5ff54113ab6c29681bd77d5afcf7574a3e7ede37"
+    },
+    {
+      "os": "windows",
+      "path": "roster/preservation-after-roster.json",
+      "bytes": 7650,
+      "sha256": "ac798c77956e1bd6ada026a167b7af6f6ce7fbb7d975665c1eae6a6c2b6bf0c3"
+    },
+    {
+      "os": "windows",
+      "path": "roster/roster-probe-receipt.json",
+      "bytes": 251145,
+      "sha256": "15199bf6253e4aff0581a750092eee7ebf97863bd7038f4f6fade3b572375774"
+    },
+    {
+      "os": "windows",
+      "path": "tool-tests.txt",
+      "bytes": 18365,
+      "sha256": "54ae71f151e6d1fea9015f286ab5c5409c6ddda3127b6492c226a698f082d504"
+    }
+  ]
+}

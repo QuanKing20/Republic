@@ -4,13 +4,21 @@ This audit has one immutable runtime source: PR #574 commit `1273a42582c2ce146fe
 
 There are **230 identities, 1,610 distinct portrait files, and 1,807 inventoried runtime files**. The portrait payloads total 53,036,254 bytes according to the complete Git tree. The catalog comprises 146 primary entries, 12 CH57 entries, 36 CH102 entries, and 36 overlay entries. All 230 identities have explicit chronological mappings in the actual `pface.js` source.
 
+## Final scoped status — December 22, 2026
+
+All ten repaired stages pass their independent native and inspected actual-game reviews, including the real People roster and clicked NPC dossiers. The focused NPC probe produced **80 individually reviewed before/after screenshots**, 80 geometry checks and 42 assignment/RNG/state checks, with **zero page/HTTP errors**. The latest local tooling suite passed **88/88 tests**, without failures or skips; its [exact output](evidence/roster-probe/final-tool-tests.txt) is retained separately from the older 87-test checkpoint.
+
+The dedicated portrait qualification succeeded on **Windows and Ubuntu 24** in [run 51069331327](https://github.com/QuanKing20/Republic/actions/runs/51069331327), at implementation commit `9bd67b6a7ea712e3363f1790b247291a285ccb23`. This establishes the scoped technical result for that implementation. It does not certify the whole game, approve every family, or authorize production merge. Creation-time manifest statuses and hashes remain unchanged; this dated status is supported by the later review records. See [REPORT.md](REPORT.md) for coverage, findings and remaining work.
+
+Both downloaded hosted archives match GitHub's published SHA-256 digests. The actual retained test output records 88 passes and zero failures or skips on each operating system. See [the hosted record](evidence/hosted/run-51069331327.json) and [the extracted receipt manifest](evidence/hosted/extracted-receipts.json). Their technical success does not replace the independent image reviews.
+
 ## Current candidate changes
 
 The active candidate now replaces **ten existing intermediate-age paintings**: `new09g`, `new23g`, `cast047g`, `cast049g`, `cast095g`, `cast175g`, `cast195g`, `cast261g`, `cast263g`, and `cast267g`. These were independently confirmed continuity defects after viewing the actual native images and chronological neighbors. They are repairs of existing identities; no new identity or catalog entry is added.
 
 Nine repairs correspond to 35–44. **cast261g corresponds to 45–54**, using the real `fabgcde` chronology and b/c references. The remaining nine use `fagbcde` and a/b references. `repairs.json` binds every original, candidate, native PNG, reference and age mapping to exact hashes.
 
-All ten originals are retained byte-for-byte under `originals/`; final encoded candidates are under `candidates/`; raw native generated PNGs are under `source-pngs/`. All candidates are 1122 × 1402 native generated pixels, exported as WebP quality90 without cropping or resampling. Only the ten runtime art payloads, current inventory hashes and the launcher's current inventory pin change. The complete 1,813-file runtime path set and all 1,797 unlisted inventoried payloads remain identical to #574. Allocation, gameplay, saved IDs, chronological mapping and historical pins are preserved.
+All ten originals are retained byte-for-byte under `originals/`; final encoded candidates are under `candidates/`; raw native generated PNGs are under `source-pngs/`. All candidates are 1122 × 1402 native generated pixels, exported as WebP quality 90 without cropping or resampling. Only the ten runtime art payloads, current inventory hashes and the launcher's current inventory pin change. The complete 1,813-file runtime path set and all 1,797 unlisted inventoried payloads remain identical to #574. Allocation, gameplay, saved IDs, chronological mapping and historical pins are preserved.
 
 **Native approval, actual-game approval and final family approval remain separate.** The audit screens all 230 frozen families, while the repair receipts apply to ten exact changed stages. A passing replacement does not automatically approve the other six stages or the entire family. Original contact flags remain in the baseline report; repaired candidates receive their own evidence instead of rewriting that history.
 
@@ -22,6 +30,14 @@ A real regression in the review tooling was reproduced: an unchanged 75+ tile co
 
 A targeted recapture checked all 20 before/after creator states and all 140 expected timeline portraits. The original blank screenshot is a negative control; the complete screenshot is a positive control. Nonblank pixels establish capture readiness only, not anatomy, identity or artistic quality. Independent visual review remains required.
 
+### Real NPC roster coverage
+
+The completed probe uses actual unfiltered People rows and the pinned dossiers opened by clicking them. Reviewers inspected all 40 captures at 1280 × 900 / 100% game and text, and independently all 40 at 1440 × 1000 / 125% game and 120% text. Every target portrait remained readable, correctly sourced and framed. The [roster evidence](evidence/roster-probe/README.md) binds the successful receipt, independent reviews, source images, screenshot hashes and preservation result.
+
+All ten identities were naturally allocated in one deterministic world. Five already selected the changed stage; five required explicitly labeled disposable age fixtures. The [save diff](evidence/roster-probe/fixture-delta.json) proves exactly five `birthYear` edits and no other decoded changes. Both arms imported identical bytes; all 747 effective NPC portrait assignments, portrait maps and RNG state remained unchanged. No production save or portrait allocation was edited.
+
+One separate UI advisory remains: at enlarged game/text settings, scrolled sticky roster column labels partly overlap the fixed top HUD in both baseline and candidate. The art changes do not introduce or fix it. Adjusting that sticky offset and checking the same scrolled states is a separate UI task; the ten repaired-stage approvals do not imply otherwise.
+
 ### Stable identity protection for future imports
 
 `candidate-qa/portrait-refinement/identity-preflight.cjs` compares two explicit runtime trees. It rejects reused or removed identity IDs, changed identity metadata, altered chronology and unapproved existing artwork changes. New unique families are permitted; an exact stage-repair allowlist cannot authorize changing a person’s identity metadata. The real conflicting `studio2041` metadata pair is a regression fixture. The guard is read-only and does not rename, migrate or merge either branch.
@@ -32,6 +48,14 @@ node candidate-qa/portrait-refinement/identity-preflight.cjs ../republic-portrai
 
 The #574 source is an immutable art baseline, not a claim that its entire historical build passed every gameplay or layout gate. Later #579 fixed report-layout failures independently. This refinement branch must be integrated with the current qualified branch under the existing gates; its inventory must never overwrite a newer branch’s unrelated additions.
 
+### Current branch reconciliation
+
+The read-only [#582 integration review](evidence/integration-pr582-39ba0da-review.md) is pinned to `39ba0da30a26cf18e365663e73168a0de055b36a`. It already contains the exact new09g/new23g repairs, but its revised chronology moves seven other repaired g stages from 35–44 to 45–54. Keep the reviewed order when importing those replacements or obtain new age-specific approval; a clean Git merge is insufficient. Its general crop at 56 pixels or less also requires fresh compact-view evidence. The established studio2041 identity is preserved in #582; do not misattribute #576's collision to that branch.
+
+The separately pinned [studio4101 native review](evidence/delta-native-review-studio4101.md) adds seven inspected paintings to the prior 21-image concurrent-family review. Tight crown headroom and enlarged rendering remain game-review advisories. These deltas do not change the 230-family frozen audit denominator or grant whole-catalog approval.
+
+The [separate studio2040g replacement review](evidence/delta-native-review-studio2040g-pr582.md) checks the exact #582 replacement rather than reusing approval of the old original. Both retain the cheek mole. No native blocker was observed; actual-game/crop acceptance remains separate.
+
 ### Reproduce the candidate verification
 
 From the candidate repository root, retain a detached #574 worktree as described below, then run:
@@ -40,11 +64,12 @@ From the candidate repository root, retain a detached #574 worktree as described
 PORTRAIT_AUDIT_SOURCE_ROOT=../republic-portrait-baseline-574/desktop-preview node --test candidate-qa/portrait-refinement/*.test.cjs
 node candidate-qa/portrait-refinement/verify-candidate.cjs --source-root . --baseline-root ../republic-portrait-baseline-574/desktop-preview --receipt candidate-preservation.json
 node candidate-qa/portrait-refinement/browser.cjs desktop-preview ../republic-portrait-baseline-574/desktop-preview portrait-game-evidence
+node candidate-qa/portrait-refinement/roster-browser.cjs desktop-preview ../republic-portrait-baseline-574/desktop-preview portrait-roster-evidence
 node candidate-qa/portrait-refinement/compare.cjs .
 node candidate-qa/portrait-refinement/render-evidence.cjs . portrait-visual-evidence
 ```
 
-The browser scripts use Playwright1.57.0 and its Chromium143.0.7499.4. An existing matching browser can be selected with `CHROMIUM_EXECUTABLE`; `NODE_PATH` can point to a temporary Playwright installation. Browser output directories must be new to preserve prior receipts. Runtime data is isolated in temporary browser contexts. Test-created original saves are retained in the receipt bundle; those fixtures demonstrate their specific compatibility, not universal coverage of every historical user save.
+The browser scripts use Playwright 1.57.0 and its Chromium 143.0.7499.4. An existing matching browser can be selected with `CHROMIUM_EXECUTABLE`; `NODE_PATH` can point to a temporary Playwright installation. Browser output directories must be new to preserve prior receipts. Runtime data is isolated in temporary browser contexts. Test-created original saves are retained in the receipt bundle; those fixtures demonstrate their specific compatibility, not universal coverage of every historical user save.
 
 `compare.html` shows every repaired family in its actual seven-stage order. The renderer produces a portable, self-contained HTML gallery and before/after image without changing any artwork pixels. `verify-candidate.md` beside the verifier documents the exact preservation gates.
 
