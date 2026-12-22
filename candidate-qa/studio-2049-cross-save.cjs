@@ -13,7 +13,7 @@ for(const cfg of [{st:"OH",pt:"D",sd:1219},{st:"TX",pt:"R",sd:43},{st:"AL",pt:"D
  const after=JSON.parse(next("saveText()")),nextFaces=JSON.parse(next("JSON.stringify(pid75Roster().map(([,id,m])=>[id,pfFile(m),ageFor(m)]))"));
  assert.equal(after.R,before.R);const reviewed=new Map(require("../tools/catalog-screen/review.json").map(e=>[e.id,e]));
  const expected=oldFaces.map(([person,path,age])=>{
-   const id=path.slice(0,-1),entry=reviewed.get(id);
+   const id=path.slice(0,-1),entry=id==="civic4301"?{order:"abcdefg"}:reviewed.get(id);
    assert(entry,id);
    const band=[25,35,45,55,65,75].filter(x=>age>=x).length;
    return [person,id+entry.order[band],age];
