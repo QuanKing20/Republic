@@ -41,3 +41,21 @@ Each filename has a sha256 and status (pass, hold or reject).
 Change the rejected stage's seed in a trial queue to invalidate the generator cache.
 Use a separate scratch copy for retries. Preserve approved files and raw anchors.
 No renderer writes to the live game. GPU performance requires a local measurement.
+
+For a paired-sheet retry, archive only the failed WebP first, then set
+PORTRAIT_RETRY to its exact filename (for example pilot3003c.webp) and
+supply just the revised sheet key (c1) after the output directory. The
+sibling crop keeps its original source hash. Leave the original sources intact
+and use a separate input directory for this retry. Clear the variable afterwards.
+
+## Building a draft
+
+Use a clean worktree of 7fffdac716efc0faa5a7b58267c7977616a71409 in ../base
+and run the following from the candidate repository root.
+
+    node tools/portrait-pilot/build.cjs ../base ../batch
+    node candidate-qa/verify-portrait-pilot.cjs desktop-preview ../base/desktop-preview
+    node candidate-qa/studio-2047-generations-browser.cjs desktop-preview
+
+The workflow retains the previous save, campaign and desktop tests. The creator
+check also saves each timeline when REPUBLIC_AGE_SHOTS points to a directory.

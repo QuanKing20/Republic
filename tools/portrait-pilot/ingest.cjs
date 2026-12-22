@@ -3,6 +3,8 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const exec=require('node:child_process').execFileSync;
 const [src,out,...keys]=process.argv.slice(2);
+const only=process.env.PORTRAIT_RETRY;
+if(only&&(!/^pilot30(0[1-9]|1[0-9]|20)[a-g]\.webp$/.test(only)||keys.length!==1||keys[0]!==only[9]+Math.floor((Number(only.slice(5,9))-3001)/2)))throw Error("Provide the exact retry filename and paired sheet key");
 const sha=f=>crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
 const read=f=>JSON.parse(fs.readFileSync(f,'utf8'));
 const save=(file,obj)=>{fs.writeFileSync(file+'.tmp',JSON.stringify(obj,null,2)+'\n');fs.renameSync(file+'.tmp',file)};
@@ -20,6 +22,7 @@ for(const key of keys.length?keys:fs.readdirSync(src).filter(x=>/^[a-g]\d\.png$/
  if(width<640)throw Error('No upscaling '+key);
  for(let side=0;side<2;side++){
   const id='pilot'+(3001+2*Number(key[1])+side),name=id+key[0]+'.webp',file=path.join(out,name);
+  if(only&&only!==name)continue;
   if(fs.existsSync(file)){
    if(imports[name]?.sourceHash===sourceHash&&imports[name].sha256===sha(file))continue;
    throw Error('Staged file differs. Move the disputed stage to review before retrying '+name)

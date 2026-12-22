@@ -13,6 +13,6 @@ for(const cfg of [{st:"OH",pt:"D",sd:1219},{st:"TX",pt:"R",sd:43},{st:"AL",pt:"D
  const after=JSON.parse(next("saveText()")),nextFaces=JSON.parse(next("JSON.stringify(pid75Roster().map(([,id,m])=>[id,pfFile(m),ageFor(m)]))"));
  assert.equal(after.R,before.R);assert.deepEqual(nextFaces,oldFaces);
  for(const k of ["m","r","o","mig"])assert.deepEqual(after.G.pf75[k],before.G.pf75[k],k);
- assert.equal(next("PFL.length"),231);
+ assert.equal(next("PFL.length"),251);
  console.log("PASS cross-build",cfg,oldFaces.length,"recorded portraits and age frames, RNG intact");
 }
