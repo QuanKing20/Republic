@@ -1,0 +1,406 @@
+{
+  "schema": "republic-portrait-ch145-coverage/1",
+  "pin": "aa9614abc6947886206272fddb882d678404b88d",
+  "method": "Actual desktop-preview runtime classic scripts in Node VM; lookOf(m) for every pid75Roster member; group = presentation:skinTone:libraryHairGroup:facialHair:glasses; exact = entries with pfCost(look, entry) === 0. Demand sums eight seeded career fixtures and is not a disjoint quota.",
+  "runtimeIdentities": 233,
+  "fixtures": [
+    {
+      "st": "OH",
+      "pt": "D",
+      "sd": 7
+    },
+    {
+      "st": "AL",
+      "pt": "R",
+      "sd": 95
+    },
+    {
+      "st": "CA",
+      "pt": "D",
+      "sd": 71
+    },
+    {
+      "st": "TX",
+      "pt": "R",
+      "sd": 43
+    },
+    {
+      "st": "TX",
+      "pt": "D",
+      "sd": 55
+    },
+    {
+      "st": "CA",
+      "pt": "R",
+      "sd": 17
+    },
+    {
+      "st": "NE",
+      "pt": "R",
+      "sd": 43
+    },
+    {
+      "st": "AL",
+      "pt": "D",
+      "sd": 19
+    }
+  ],
+  "totalRequests": 5983,
+  "distinctGroups": 175,
+  "topUnmetByGap": [
+    {
+      "group": "0:2:1:0:0",
+      "demand": 285,
+      "exact": 18,
+      "gap": 267,
+      "stagedExact": 0
+    },
+    {
+      "group": "0:3:1:0:0",
+      "demand": 226,
+      "exact": 20,
+      "gap": 206,
+      "stagedExact": 0
+    },
+    {
+      "group": "0:2:0:0:0",
+      "demand": 197,
+      "exact": 15,
+      "gap": 182,
+      "stagedExact": 0
+    },
+    {
+      "group": "0:5:1:0:0",
+      "demand": 166,
+      "exact": 5,
+      "gap": 161,
+      "stagedExact": 1
+    },
+    {
+      "group": "2:3:1:0:0",
+      "demand": 149,
+      "exact": 7,
+      "gap": 142,
+      "stagedExact": 0
+    },
+    {
+      "group": "0:2:2:0:0",
+      "demand": 143,
+      "exact": 3,
+      "gap": 140,
+      "stagedExact": 0
+    },
+    {
+      "group": "2:5:1:0:0",
+      "demand": 133,
+      "exact": 1,
+      "gap": 132,
+      "stagedExact": 0
+    },
+    {
+      "group": "2:2:1:0:0",
+      "demand": 136,
+      "exact": 8,
+      "gap": 128,
+      "stagedExact": 0
+    },
+    {
+      "group": "0:4:1:0:0",
+      "demand": 138,
+      "exact": 21,
+      "gap": 117,
+      "stagedExact": 0
+    },
+    {
+      "group": "2:2:2:0:0",
+      "demand": 110,
+      "exact": 0,
+      "gap": 110,
+      "stagedExact": 0
+    },
+    {
+      "group": "0:2:1:0:1",
+      "demand": 103,
+      "exact": 8,
+      "gap": 95,
+      "stagedExact": 0
+    },
+    {
+      "group": "2:2:0:0:0",
+      "demand": 105,
+      "exact": 11,
+      "gap": 94,
+      "stagedExact": 0
+    }
+  ],
+  "targets": [
+    {
+      "id": "civic4304",
+      "group": "0:5:1:0:0",
+      "label": "feminine medium-dark skin (5), brown hair, no facial hair, no glasses",
+      "baselineDemand": 166,
+      "baselineExact": 5,
+      "baselineGap": 161,
+      "stagedExactAddition": 1,
+      "projectedExact": 6,
+      "projectedGap": 160,
+      "perCase": [
+        {
+          "case": "OHD7",
+          "demand": 29
+        },
+        {
+          "case": "ALR95",
+          "demand": 24
+        },
+        {
+          "case": "CAD71",
+          "demand": 19
+        },
+        {
+          "case": "TXR43",
+          "demand": 20
+        },
+        {
+          "case": "TXD55",
+          "demand": 19
+        },
+        {
+          "case": "CAR17",
+          "demand": 19
+        },
+        {
+          "case": "NER43",
+          "demand": 16
+        },
+        {
+          "case": "ALD19",
+          "demand": 20
+        }
+      ],
+      "rankAmongGroups": 4
+    },
+    {
+      "id": "civic4305",
+      "group": "0:3:2:0:0",
+      "label": "feminine light-medium skin (3), red hair, no facial hair, no glasses",
+      "baselineDemand": 95,
+      "baselineExact": 2,
+      "baselineGap": 93,
+      "stagedExactAddition": 1,
+      "projectedExact": 3,
+      "projectedGap": 92,
+      "perCase": [
+        {
+          "case": "OHD7",
+          "demand": 10
+        },
+        {
+          "case": "ALR95",
+          "demand": 12
+        },
+        {
+          "case": "CAD71",
+          "demand": 10
+        },
+        {
+          "case": "TXR43",
+          "demand": 16
+        },
+        {
+          "case": "TXD55",
+          "demand": 14
+        },
+        {
+          "case": "CAR17",
+          "demand": 12
+        },
+        {
+          "case": "NER43",
+          "demand": 9
+        },
+        {
+          "case": "ALD19",
+          "demand": 12
+        }
+      ],
+      "rankAmongGroups": 14
+    }
+  ],
+  "stagedEntries": [
+    {
+      "id": "civic4304",
+      "g": 0,
+      "sk": [
+        5
+      ],
+      "hc": 1,
+      "fh": 0,
+      "gl": 0
+    },
+    {
+      "id": "civic4305",
+      "g": 0,
+      "sk": [
+        3
+      ],
+      "hc": 2,
+      "fh": 0,
+      "gl": 0
+    }
+  ],
+  "receipts": [
+    {
+      "case": {
+        "st": "OH",
+        "pt": "D",
+        "sd": 7
+      },
+      "stats": {
+        "roster": 747,
+        "painted": 747,
+        "gaps": 0,
+        "distinct": 268,
+        "sharedPeople": 748,
+        "sharedGroups": 269,
+        "library": 269,
+        "reused": 489,
+        "migrated": 0,
+        "gapIds": []
+      }
+    },
+    {
+      "case": {
+        "st": "AL",
+        "pt": "R",
+        "sd": 95
+      },
+      "stats": {
+        "roster": 755,
+        "painted": 755,
+        "gaps": 0,
+        "distinct": 268,
+        "sharedPeople": 756,
+        "sharedGroups": 269,
+        "library": 269,
+        "reused": 497,
+        "migrated": 0,
+        "gapIds": []
+      }
+    },
+    {
+      "case": {
+        "st": "CA",
+        "pt": "D",
+        "sd": 71
+      },
+      "stats": {
+        "roster": 735,
+        "painted": 735,
+        "gaps": 0,
+        "distinct": 268,
+        "sharedPeople": 736,
+        "sharedGroups": 269,
+        "library": 269,
+        "reused": 477,
+        "migrated": 0,
+        "gapIds": []
+      }
+    },
+    {
+      "case": {
+        "st": "TX",
+        "pt": "R",
+        "sd": 43
+      },
+      "stats": {
+        "roster": 796,
+        "painted": 796,
+        "gaps": 0,
+        "distinct": 268,
+        "sharedPeople": 797,
+        "sharedGroups": 269,
+        "library": 269,
+        "reused": 538,
+        "migrated": 0,
+        "gapIds": []
+      }
+    },
+    {
+      "case": {
+        "st": "TX",
+        "pt": "D",
+        "sd": 55
+      },
+      "stats": {
+        "roster": 796,
+        "painted": 796,
+        "gaps": 0,
+        "distinct": 268,
+        "sharedPeople": 797,
+        "sharedGroups": 269,
+        "library": 269,
+        "reused": 538,
+        "migrated": 0,
+        "gapIds": []
+      }
+    },
+    {
+      "case": {
+        "st": "CA",
+        "pt": "R",
+        "sd": 17
+      },
+      "stats": {
+        "roster": 735,
+        "painted": 735,
+        "gaps": 0,
+        "distinct": 268,
+        "sharedPeople": 736,
+        "sharedGroups": 269,
+        "library": 269,
+        "reused": 477,
+        "migrated": 0,
+        "gapIds": []
+      }
+    },
+    {
+      "case": {
+        "st": "NE",
+        "pt": "R",
+        "sd": 43
+      },
+      "stats": {
+        "roster": 664,
+        "painted": 664,
+        "gaps": 0,
+        "distinct": 268,
+        "sharedPeople": 665,
+        "sharedGroups": 269,
+        "library": 269,
+        "reused": 406,
+        "migrated": 0,
+        "gapIds": []
+      }
+    },
+    {
+      "case": {
+        "st": "AL",
+        "pt": "D",
+        "sd": 19
+      },
+      "stats": {
+        "roster": 755,
+        "painted": 755,
+        "gaps": 0,
+        "distinct": 268,
+        "sharedPeople": 756,
+        "sharedGroups": 269,
+        "library": 269,
+        "reused": 497,
+        "migrated": 0,
+        "gapIds": []
+      }
+    }
+  ]
+}
