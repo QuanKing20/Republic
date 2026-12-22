@@ -99,11 +99,13 @@ function grPetitionH(){
 }
 function grPetition(oid){
  if(!grCit()||!grSigNeed())return;
+ const left=filingLeft();
+ if(left==null||left<0){msg="The filing period is closed.";return render()}
+ if(G.run==="seat"||petHave("seat")>=grSigNeed())return;
  const m=grFieldMoves().find(x=>x.id===oid);
  if(!m)return;
  const g=grS();
  if(m.lock){msg=m.lock;return render()}
- if(oid==="rally"&&(petHave("seat")>=grSigNeed()||G.run==="seat"))return;
  if(m.slots)G.cap-=m.slots;
  if(m.cash)G.cash-=m.cash;
  g.sig=(g.sig||0)+m.n;
