@@ -14,6 +14,6 @@ const fs=require("node:fs"),path=require("node:path"),assert=require("node:asser
     console.log("Staged native decode",f.file,dims);
    }
   }
-  assert.equal(seen.size,6);console.log("PASS all six held-age proposals decoded; no runtime overwrite");
+  assert.equal(seen.size,6);console.log("PASS six source paintings decoded independently of runtime");
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

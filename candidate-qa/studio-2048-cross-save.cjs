@@ -11,8 +11,16 @@ for(const cfg of [{st:"OH",pt:"D",sd:1219},{st:"TX",pt:"R",sd:43},{st:"AL",pt:"D
  const raw=JSON.stringify(before);
  assert(next("render=()=>{};startFresh();loadText("+JSON.stringify(raw)+")"));
  const after=JSON.parse(next("saveText()")),nextFaces=JSON.parse(next("JSON.stringify(pid75Roster().map(([,id,m])=>[id,pfFile(m),ageFor(m)]))"));
- assert.equal(after.R,before.R);assert.deepEqual(nextFaces,oldFaces);
+ assert.equal(after.R,before.R);const reviewed=new Map(require("../tools/catalog-screen/review.json").map(e=>[e.id,e]));
+ const expected=oldFaces.map(([person,path,age])=>{
+   const id=path.slice(0,-1),entry=reviewed.get(id);
+   assert(entry && entry.old,id);
+   const band=[25,35,45,55,65,75].filter(x=>age>=x).length;
+   return [person,id+entry.order[band],age];
+ });
+ assert.deepEqual(nextFaces,expected);
+ assert.deepEqual(after.G.pf,before.G.pf);
  for(const k of ["m","r","o","mig"])assert.deepEqual(after.G.pf75[k],before.G.pf75[k],k);
- assert.equal(next("PFL.length"),232);
+ assert.equal(next("PFL.length"),234);
  console.log("PASS cross-build",cfg,oldFaces.length,"recorded portraits and age frames, RNG intact");
 }

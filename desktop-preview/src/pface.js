@@ -10,14 +10,19 @@ const pfBandOf=age=>age<25?0:age<35?1:age<45?2:age<55?3:age<65?4:age<75?5:6;
 // keyed by stable portrait ID, independent of catalog position or save age.
 const pfChronology=new Map();
 for(const [order,names] of [
-  ["fagbcde", "unique05 new09 new23 cast025 cast047 cast049 cast065 cast080 cast095 cast136 cast175 cast179 cast194 cast195 cast206 cast234 cast262 cast263 cast267 cast280 cast282 cast286 cast295 cast299 cast300 cast301 cast304 cast306 cast307 cast309 cast310 cast121 cast203 cast133 cast223 cast107 cast211 cast291 cast109 cast172 cast134 cast108 cast188 cast228 cast098"],
-  ["fabgcde", "new22 cast028 cast031 cast032 cast054 cast055 cast068 cast075 cast076 cast089 cast090 cast101 cast106 cast114 cast116 cast120 cast127 cast156 cast193 cast198 cast200 cast214 cast215 cast216 cast237 cast238 cast251 cast259 cast261 cast269 cast275 cast278 cast285 cast297 cast303 cast305 cast161 cast281 cast155 cast185 cast197 cast249 cast111 cast171 cast100 cast102 cast104 cast126 cast146 cast258 cast168"],
-  ["fabcgde", "cast041 cast046 cast057 cast063 cast071 cast093 cast099 cast105 cast110 cast112 cast118 cast124 cast131 cast135 cast138 cast151 cast158 cast169 cast173 cast196 cast208 cast220 cast230 cast241 cast242 cast243 cast253 cast255 cast256 cast257 cast265 cast272 cast277 cast302 cast207 cast235 cast225 cast137 cast311 cast103 cast115 cast184 cast292 cast308 cast312 cast189 cast140 cast066 cast176 cast097 cast130 cast145"],
-  ["deabfcg", "studio0001 studio0002 studio2001 studio2002 studio2003 studio2004 studio2006 studio2007 studio2008 studio2009 studio2011 studio2012 studio2013 studio2015 studio2016 c102_01 c102_02 c102_03 c102_04 c102_05 c102_08 c102_10 c102_12 c102_14 c102_15 c102_17 c102_22 c102_23 c102_24 c102_26 c102_27 c102_28 c102_31 c102_32 c102_33 c102_35 c102_36"],
-  ["deafbcg", "studio2005 studio2010 studio2014 c102_06 c102_07 c102_09 c102_11 c102_13 c102_16 c102_18 c102_19 c102_20 c102_21 c102_25 c102_29 c102_30 c102_34"],
-  ["abcdfeg", "studio2017 studio2018 studio2020 studio2021 studio2022"],
-  ["abcdefg", "studio2019 studio2023 studio2024 studio2025 studio2026 studio2027 studio2028 studio2029 studio2030 studio2031 studio2032 studio2033 studio2034 studio2035 studio2036 studio2037 studio2038 studio2039 studio2040 studio0017 studio0028 studio2041 studio2042 studio2043 studio2044"],
+  ["fagbcde", "new09 new23 cast237 cast300 cast304 cast309 cast310 cast203 cast108 cast188"],
+  ["fabgcde", "new22 cast028 cast031 cast032 cast041 cast047 cast049 cast054 cast055 cast063 cast065 cast068 cast071 cast075 cast076 cast080 cast089 cast090 cast093 cast095 cast101 cast106 cast112 cast114 cast115 cast116 cast118 cast120 cast127 cast131 cast136 cast156 cast158 cast168 cast175 cast193 cast195 cast198 cast200 cast206 cast214 cast215 cast216 cast220 cast234 cast238 cast251 cast253 cast259 cast261 cast262 cast263 cast267 cast269 cast275 cast278 cast280 cast282 cast285 cast295 cast297 cast299 cast301 cast302 cast303 cast305 cast306 cast121 cast161 cast281 cast133 cast223 cast107 cast145 cast155 cast185 cast207 cast189 cast197 cast249 cast111 cast171 cast211 cast291 cast109 cast100 cast102 cast172 cast104 cast126 cast146 cast228 cast098 cast258"],
+  ["fabcgde", "cast025 cast046 cast057 cast066 cast099 cast103 cast105 cast110 cast124 cast130 cast135 cast138 cast151 cast169 cast173 cast176 cast179 cast184 cast194 cast196 cast208 cast230 cast241 cast242 cast243 cast255 cast256 cast257 cast265 cast272 cast277 cast286 cast292 cast307 cast308 cast311 cast312 cast235 cast225 cast137 cast097 cast140 cast134"],
+  ["deabfcg", "studio0001 studio0002 studio2001 studio2002 studio2003 studio2004 studio2006 studio2007 studio2008 studio2009 studio2011 studio2012 studio2013 studio2015 studio2016 c102_01 c102_02 c102_03 c102_04 c102_05 c102_08 c102_10 c102_12 c102_13 c102_14 c102_15 c102_16 c102_17 c102_18 c102_19 c102_21 c102_22 c102_23 c102_24 c102_26 c102_27 c102_28 c102_31 c102_32 c102_33 c102_34 c102_35 c102_36"],
+  ["deafbcg", "studio2005 studio2010 studio2014 c102_06 c102_07 c102_09 c102_11 c102_20 c102_25 c102_29 c102_30"],
+  ["abcdfeg", "studio2017 studio2018 studio2020 studio2021 studio2022 studio2032"],
+  ["abcdefg", "studio2019 studio2023 studio2024 studio2025 studio2027 studio2031 studio2033 studio2034 studio2035 studio2036 studio2037 studio2038 studio2039 studio2040 studio0017 studio0028 studio2041 studio2042 studio2043 studio2044 studio2142 studio4101"],
 ])for(const id of names.split(" "))pfChronology.set(id,order);
+pfChronology.set("unique05","fgabcde");
+pfChronology.set("studio2026","abcedfg");
+pfChronology.set("studio2028","abcedfg");
+pfChronology.set("studio2029","abcedfg");
+pfChronology.set("studio2030","abcedfg");
 const pfStages=e=>pfChronology.get(e.i)||(e.n===7?"abcdefg":e.n===5?"fabgcde":"deafbcg");
 const pfHash=(a,b)=>{let h=2166136261;const s=a+"|"+b;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0)/4294967296};
 const pfIdx=()=>{if(pfIdx.src!==PFL){pfIdx.src=PFL;pfIdx.m=new Map(PFL.map(e=>[e.i,e]));if(typeof pfPick==="function"&&pfPick.memo)pfPick.memo.clear()}return pfIdx.m};
@@ -66,8 +71,16 @@ function pfRecover(img){
  img.removeAttribute("onerror");
  img.outerHTML=portraitUnavailable({sz:img.getAttribute("width"),nm:img.alt,cls:"pf-fallback"})
 }
+// Source-specific framing keeps faces at a consistent scale without changing source art.
+const pfInsets={cast075e:17,cast103e:14,cast112b:12,cast112e:10,cast115c:9,cast255g:10,cast185e:19};
+function pfFrame(file,size){
+ const inset=Math.max(size<=56?16:0,pfInsets[file]||0,file.startsWith("cast158")?6:file.startsWith("cast253")?10:0);
+ if(!inset)return "";
+ const top=inset>=16?2:0;
+ return 'style="object-view-box:inset('+top+'% '+inset/2+'% '+(inset-top)+'% '+inset/2+'%)" ';
+}
 function pfImg(m,sz,cls){if(!pfOn()||!m)return null;const f=pfFile(m);if(!f)return null;const mir=!(m.P||(typeof G!="undefined"&&G&&G.pf&&G.pf[m.id]))&&pfHash(m.id||0,"mirror")>.5;
- return`<img class="pt pf ${esc(cls||"")}${mir?" pfm":""}" src="assets/portraits/${f}.webp" width="${sz}" height="${Math.round(sz*1.2)}" alt="${esc(m.nm?"Portrait of "+m.nm:"Portrait")}" loading="${/(^|\s)priority(\s|$)/.test(cls||"")?"eager":"lazy"}" decoding="async" draggable="false" onerror="pfRecover(this)">`}
+ return`<img ${pfFrame(f,sz)}class="pt pf ${esc(cls||"")}${mir?" pfm":""}" src="assets/portraits/${f}.webp" width="${sz}" height="${Math.round(sz*1.2)}" alt="${esc(m.nm?"Portrait of "+m.nm:"Portrait")}" loading="${/(^|\s)priority(\s|$)/.test(cls||"")?"eager":"lazy"}" decoding="async" draggable="false" onerror="pfRecover(this)">`}
 // People who are seen by everyone (leaders, governors, the President, justices, department heads) get distinct faces. Assignments are recorded once in G.pf, so a
 // face never changes later. Called at the start of each quarter; uses no random numbers.
 function pfProminent(){const ids=[];const add=x=>{if(x!=null&&typeof x!="object")ids.push(x);else if(x&&x.id!=null)ids.push(x.id)};
@@ -80,4 +93,4 @@ function pfAssign(){if(!PFL.length||typeof G=="undefined"||!G||!G.me)return;G.pf
 // The identities that suit a look, for the character creator: what you see is what you will have for the whole career.
 function pfChoices(a,n){const R=PFL.filter(e=>pfCompatible(a,e)).map(e=>({e,c:pfCost(a,e)}));R.sort((x,y)=>x.c-y.c||(x.e.i<y.e.i?-1:1));return R.slice(0,n||8).map(x=>x.e)}
 // One identity's image at an age band, for the creator's grid.
-function pfThumb(e,age,sz){const f=e.i+pfBand(age,e);return`<img class="pt pf" src="assets/portraits/${f}.webp" width="${sz}" height="${Math.round(sz*1.25)}" alt="Portrait option" loading="lazy" decoding="async" draggable="false" onerror="pfRecover(this)">`}
+function pfThumb(e,age,sz){const f=e.i+pfBand(age,e);return`<img ${pfFrame(f,sz)}class="pt pf" src="assets/portraits/${f}.webp" width="${sz}" height="${Math.round(sz*1.25)}" alt="Portrait option" loading="lazy" decoding="async" draggable="false" onerror="pfRecover(this)">`}

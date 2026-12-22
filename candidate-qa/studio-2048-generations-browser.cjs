@@ -15,7 +15,7 @@ const server = require(path.join(root,"tools/runtime-profile/launch.cjs")).start
   p.on("response",r=>{if(r.status()>=400)errors.push(r.status()+" "+r.url())});
   await p.goto(server.url);
   await p.waitForFunction(()=>typeof newGame==="function"&&(!SB.enabled||(SB.ready&&!SB.pending&&!SB.busy)));
-  assert.deepEqual(await p.evaluate(()=>{startFresh();return [PFL.length,new Set(PFL.map(e=>e.i)).size]}),[232,232]);
+  assert.deepEqual(await p.evaluate(()=>{startFresh();return [PFL.length,new Set(PFL.map(e=>e.i)).size]}),[234,234]);
   await p.evaluate(()=>{startFresh();ngPid("unique05");NG.nm="Taylor Gray";wzSet(1)});
   const slider=p.locator("#ng-age");
   await slider.focus();
@@ -53,10 +53,10 @@ const server = require(path.join(root,"tools/runtime-profile/launch.cjs")).start
   const selected=await p.evaluate(()=>{startFresh();ngPid("c102_36");NG.nm="Career Test";NG.st="OH";NG.sd="77";const cfg=cfgOf();newGame(cfg);const initial=pfFile(G.me);return [cfg.app.pid,initial,loadText(saveText()),pfFile(G.me),PFL.length]});
   assert.equal(selected[0],"c102_36");
   assert.match(selected[1],/^c102_36[a-g]$/);
-  assert.deepEqual(selected.slice(2),[true,selected[1],232]);
-  for(const id of ["studio2023","studio2024","studio2025","studio2026","studio2027","studio2028","studio2029","studio2030","studio2031","studio2032","studio2033","studio2034","studio2035","studio2036","studio2037","studio2038","studio2039","studio2040","studio2041","studio0017","studio0028","studio2042","studio2043","studio2044"]){
+  assert.deepEqual(selected.slice(2),[true,selected[1],234]);
+  for(const id of ["studio2023","studio2024","studio2025","studio2026","studio2027","studio2028","studio2029","studio2030","studio2031","studio2032","studio2033","studio2034","studio2035","studio2036","studio2037","studio2038","studio2039","studio2040","studio2041","studio0017","studio0028","studio2042","studio2043","studio2044","studio2142","studio4101"]){
   const newFrames=await p.evaluate(id=>{startFresh();ngPid(id);NG.nm="Studio Age QA";wzSet(1);return [...document.querySelectorAll("#ng-timeline img")].map(i=>i.getAttribute("src"))},id);
-  assert.equal(newFrames.length,7);assert.ok(newFrames.every((f,i)=>f.endsWith(id+"abcdefg"[i]+".webp")));
+  assert.equal(newFrames.length,7);assert.ok(newFrames.every((f,i)=>f.endsWith(id+require("../tools/catalog-screen/review.json").find(e=>e.id===id).order[i]+".webp")));
   await p.locator("#ng-timeline img").evaluateAll(images=>Promise.all(images.map(i=>i.decode())));
   const life=await p.evaluate(()=>{NG.sd="71";NG.st="OH";NG.age=18;NG.start="citizen";newGame(cfgOf());const first=pfFile(G.me);const loaded=loadText(saveText());return [first,loaded,pfFile(G.me)]});
   assert.deepEqual(life,[id+"a",true,id+"a"]);
