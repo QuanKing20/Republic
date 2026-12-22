@@ -20,15 +20,15 @@ const sha = bytes => createHash("sha256").update(bytes).digest("hex");
 const profile = "tools/runtime-profile/";
 const raw = read(profile + "inventory.json");
 const launch = read(profile + "launch.cjs");
-const pin = "d438aeb58beb39ed4e9fbe08acb85eb70a49fb54d6ad57e8c81fe719c164941d";
+const pin = "bab427c442df81b9cf55e7e2198b26dc2de7c2be19ac82f1669579d42010a25d";
 assert.equal(sha(raw), pin);
-assert.equal(sha(launch), "88758558770957b987110bd0dec035456b1f9ebab832ed2785b95fa5dedfa826");
+assert.equal(sha(launch), "dfbdc5667d4b6a1616422119d9ec7177ebcfa29a4dbd3270c940e2107421dadb");
 assert(launch.toString().includes('const INVENTORY_SHA="' + pin + '"'));
 const files = Object.entries(JSON.parse(raw));
-assert.equal(files.length, 1778);
+assert.equal(files.length, 1779);
 assert.equal(files.filter(([name]) => name.startsWith("assets/")).length, 1608);
 for (const [name, digest] of files) assert.equal(sha(read(name)), digest, name);
-console.log("Verified all 1778 runtime files and launcher.");
+console.log("Verified all 1779 runtime files and launcher.");
 const suites = [
   "hourly-candidate-forum-race.cjs",
   "hourly-confirmation-player-vote.cjs",

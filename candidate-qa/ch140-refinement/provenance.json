@@ -1,0 +1,60 @@
+{
+  "task": "CH140",
+  "title": "Third-pass desktop graphical refinement",
+  "base": {
+    "pr": 570,
+    "commit": "4b204ed1c6370b7f41fc6b2c132c19323b747b33",
+    "branch": "chatgpt/ch137-combine-1222"
+  },
+  "branch": "freebuff/ch140-visual-refinement-1222",
+  "createdAt": "2026-12-22T12:42:25.843Z",
+  "files": {
+    "desktop-preview/src/ch140-refinement.css": "9a466d2de4643cf58c3004070d7ca59591ad5cdf1f8e88a56bc963183d10fd08",
+    "desktop-preview/index.html": "93950d778917938f90b2a03960dca25d9e62ca39eac6dd26aa9e84f50163f45c",
+    "desktop-preview/tools/runtime-profile/inventory.json": "bab427c442df81b9cf55e7e2198b26dc2de7c2be19ac82f1669579d42010a25d",
+    "desktop-preview/tools/runtime-profile/launch.cjs": "dfbdc5667d4b6a1616422119d9ec7177ebcfa29a4dbd3270c940e2107421dadb",
+    "candidate-qa/ch140-refinement-browser.cjs": "9136d016d857ca71bac3a45dccabf257103beebe61e52cff9f8dbbc59e0c8404",
+    "candidate-qa/ch131-refinement-browser.cjs": "7d2e4f04e7249ec4c1b838f25b632767245991beddc63bb80e19b9952bfcc2a0",
+    "candidate-qa/verify-ch137-combined.cjs": "40ab27667ed260da0c03af62324d350595a515ff3def81a967287d956eef4198"
+  },
+  "inventory": {
+    "entries": 1779,
+    "assets": 1608,
+    "pin": "bab427c442df81b9cf55e7e2198b26dc2de7c2be19ac82f1669579d42010a25d",
+    "launch": "dfbdc5667d4b6a1616422119d9ec7177ebcfa29a4dbd3270c940e2107421dadb"
+  },
+  "audit": {
+    "configs": [
+      "1280",
+      "1440",
+      "1920",
+      "1280-s125-t120",
+      "1440-s125-t120",
+      "1920-s125-t120"
+    ],
+    "tabStates": 180,
+    "pressStates": 60,
+    "errors": 0,
+    "screenshotsFullCorpus": 240,
+    "curatedScreenshots": 68
+  },
+  "receipt": {
+    "task": "CH140",
+    "tabs": 90,
+    "pressViews": 30,
+    "errors": 0
+  },
+  "verification": {
+    "ch140-refinement-browser.cjs": "pass: 90 tab probes + 30 Press view probes across 6 configs, same-save save/RNG/DOM text parity",
+    "ch131-refinement-browser.cjs": "pass: 36 same-save overlay probes + 6 masthead checks; Stories chronology assertions updated to CH140 natural-height + sticky expectation",
+    "verify-ch137-combined.cjs": "pass: 1779 runtime files and launcher, 37 gameplay suites, portrait/history/save checks",
+    "ch126-graphics-browser.cjs": "pass: 24 probes, text/save/RNG parity",
+    "ch124-graphics-browser.cjs": "pass: 6 probes, text/save/RNG parity"
+  },
+  "notes": [
+    "Presentation only: one new overlay linked after ch131-refinement.css; no existing CSS layer, JS, save schema, RNG, historical gate or portrait asset changed.",
+    "verify-ch137-combined.cjs pin/launch/count refreshed for the new overlay entry (1778 -> 1779); no assertions removed.",
+    "ch131-refinement-browser.cjs: obsolete chronology forced-fill assertions replaced by natural-height fit and sticky-preserved checks per CH140; other CH131 assertions unchanged.",
+    "Press views inspected: Print A, Broadcast B, Chamber Gallery C, Chamber Folio D, Original. Full 240-image before/after corpus left in workspace .visual/ch140-final."
+  ]
+}
