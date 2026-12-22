@@ -39,7 +39,10 @@ function balRoute(k,reuse=true){const key=balKey(k),b=balOf(G.home,key),ind=G.me
  // Do not require a second payment or allow an unrelated, ended or unfiled contest to qualify.
  if(reuse){const yr=NEXTY(),valid=C=>C&&C.k===k&&C.yr===yr&&C.fl&&!C.dead&&!C.out&&contestOffice(C)===key&&inRace(C);if(valid(G.camp)||valid((G.cst||{})[yr+k]))return R({ok:true,route:"filed"})}
  if(!est){if(b.sig&&have>=b.sig)return R({ok:true,route:"petition"});if(b.fee>0&&G.cash>=b.fee)return R({ok:true,route:"fee",fee:b.fee});return R({ok:false,route:null,fee:b.fee})}
- if(b.fee>0){const short=Math.max(0,b.fee-Math.max(0,G.cash));return R({ok:!ind||!short,route:"fee",fee:b.fee,short})}
+ if(b.fee>0){const short=Math.max(0,b.fee-Math.max(0,G.cash));
+  // Independent incumbents cannot draw party funds, but the statutory petition alternative is still available.
+  if(ind&&short>0&&b.sig>0&&have>=b.sig)return R({ok:true,route:"petition"});
+  return R({ok:!ind||!short,route:"fee",fee:b.fee,short})}
  return R({ok:true,route:b.sig?(ind?"staff":"party"):"none"})}
 // the moment of filing: the fee leaves the campaign account (and only that account); a petition costs nothing here
 function balFile(C){if(!C||C.fl||C.dead)return false;const r=balRoute(C.k,false);if(!r.ok)return false;C.fl=1;C.how=r.route;C.fee=0;C.pty=0;G.me.fld=G.me.fld||{};G.me.fld[r.key]=1;
