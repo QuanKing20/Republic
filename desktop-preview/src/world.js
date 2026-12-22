@@ -19,7 +19,24 @@ function recVote(M,b,yes){const pm={};for(const m of M){if(!pm[m.p])pm[m.p]=[0,0
   if(m.P){const t=pm[m.p]||[0,0],maj=t[0]>t[1]?1:t[1]>t[0]?0:-1,u=c>1||maj<0?2:c===maj?1:0;m.vu=m.vu||[0,0];if(u<2)m.vu[u?0:1]++;r.push([G.n.q,b.id,c,String(b.t).slice(0,70),u])}else r.push([G.n.q,b.id,c]);
   const cap=m.P?800:120;if(r.length>cap)r.splice(0,r.length-cap)}}
 function billBy(id){return G.bills.find(b=>b.id==id)||G.done.find(b=>b.id==id)||(G.arch||[]).find(b=>b.id==id)}
-function recOf(m){const out=[];for(const [q,id,y,t0,u] of (m.vr||[]).slice().reverse()){const b=billBy(id);if(b)out.push({q,id,y,u,t:b.t,sp:b.sp,own:b.sp.id==m.id,law:b.st=="law",st:b.st});else if(t0)out.push({q,id,y,u,t:t0,sp:null,own:false,law:false,st:"gone"})}return out}
+function recOf(m){
+ const votes=m.vr||[],out=[];
+ // Build a local index only for longer records. Keep the first match in docket order.
+ // Never retain bill references across a new quarter or a save reload.
+ let lookup;
+ if(votes.length>=160){
+  lookup=new Map();
+  for(const list of [G.bills,G.done,G.arch||[]])for(const b of list){
+   const key=String(b.id);if(!lookup.has(key))lookup.set(key,b);
+  }
+ }
+ for(let i=votes.length-1;i>=0;i--){
+  const [q,id,y,t0,u]=votes[i],b=lookup?lookup.get(String(id)):billBy(id);
+  if(b)out.push({q,id,y,u,t:b.t,sp:b.sp,own:b.sp.id==m.id,law:b.st=="law",st:b.st});
+  else if(t0)out.push({q,id,y,u,t:t0,sp:null,own:false,law:false,st:"gone"});
+ }
+ return out;
+}
 // ---- Alliances, favors, whip operations, feuds
 const buzzOf=()=>{G.buzz=G.buzz||[];return G.buzz};
 function buzz(k,t,ids){const B=buzzOf();B.unshift({q:G.n.q,k,t,ids:ids||[]});if(B.length>80)B.length=80}

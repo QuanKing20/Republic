@@ -51,7 +51,7 @@ function jxStep(s,n){const J=s.jx||jxInit(s),X=(s.px&&s.px.jx)||jxX({}),pp=jpp(s
  const cw=Math.min(1.4,Math.max(.6,rPower(poR/Math.max(.5,crimeIdx),.45))),cert=rPower(cw,-.25);
  const mc=J.mc||{v:J.m,p:J.m,d:J.m},T={v:mc.v*390*pool*pv*rPower(ue,.8)*rPower(poR,-.3)*cert,p:mc.p*2100*pool*rPower(ue,1.5)*rPower(pv,.5)*hs*rPower(poR,-.35)*cert,
   d:mc.d*600*rPower(pv,.6)*rPower(b.r/J.b0.r,-.1)*(1-.7*dec)*rPower(poR,.5)};
- for(const c of JCN){J.O[c]+=.35*(T[c]-J.O[c]);J.clr[c]=JK[c].cl*(c=="d"?rPower(poR,.3):cw)}
+ for(const c of JCN){J.O[c]+=.35*(T[c]-J.O[c]);J.clr[c]=cl(JK[c].cl*(c=="d"?rPower(poR,.3):cw),0,1)}
  // courts: capacity follows the courts budget; arrests that cannot be processed become backlog, and delay lowers convictions
  let ar=0;const A={};for(const c of JCN){A[c]=J.O[c]*J.clr[c]*pp;ar+=A[c]}J.A=A;
  const capC=J.A0*1.04*(pp/J.pp0)*(b.c/J.b0.c);

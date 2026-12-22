@@ -131,7 +131,9 @@
     try {
       if (html.dataset.ch59 === "on") {
         const main = document.getElementById("main-content"), tab = main && main.dataset.screen;
-        if (main && LEAD[tab]) { tagLead(main, tab); tagWide(main); dateline(main, tab); if (tab === "Energy") energyDedupe(main); if (tab === "History") { history(main); groupQuarters(main); } if (tab === "Justice") justice(main); if (tab === "Economy" || tab === "Energy" || tab === "History") wrap(main, tab); if (tab === "Economy" && html.dataset.ch59v) mergeYear(main); }
+        // The career ledger needs the original columns intact until it mounts.
+        const dedicatedHistory = tab === "History" && html.dataset.ch70h && window.CH70 && main.querySelector(".history-report") && !main.querySelector(".c104-controls");
+        if (main && LEAD[tab] && !dedicatedHistory) { tagLead(main, tab); tagWide(main); dateline(main, tab); if (tab === "Energy") energyDedupe(main); if (tab === "History") { history(main); groupQuarters(main); } if (tab === "Justice") justice(main); if (tab === "Economy" || tab === "Energy" || tab === "History") wrap(main, tab); if (tab === "Economy" && html.dataset.ch59v) mergeYear(main); }
         shell();
         if (main && tab === "Stories") sparseStories(main);
         if (main && tab === "Laws") sparseLaws(main);

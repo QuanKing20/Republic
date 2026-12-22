@@ -126,3 +126,26 @@ html[data-ch70on] .history-report:has(.ch70-hist) > .report-hero .report-issue t
 .ch70-board .lgx-sign .bc .path { font-size: 12.5px; line-height: 1.35; margin: 4px 0; padding: 6px 10px; }
 .ch70-board .lgx-sign .bc .stg { margin: 5px 0; }
 .ch70-board .lgx-sign .bc .st { margin: 4px 0; }
+
+/* Career commitments and roll-call controls. Allow long bill titles to wrap. */
+.history-report .career-word {min-width:0;overflow-wrap:anywhere}
+.history-report .career-word h3,.history-report .word-row>div {display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.history-report .career-word h3 small,.history-report .word-row>div small {margin-left:auto;font-weight:650}
+.history-report .word-row {border-top:1px solid var(--ln);padding:10px 0;line-height:1.4}
+.history-report .word-row b {flex:1 1 12em}
+.history-report .word-row p,.history-report .career-word>p {margin:4px 0 8px;font-size:calc(13px * var(--ts,1))}
+.history-report .word-due {display:inline-block;margin-left:8px;font-size:calc(12px * var(--ts,1))}
+.history-report .word-due.soon {padding:1px 7px;border-radius:4px;color:#ffe1a3;background:#4a371e;border:1px solid #987840}
+.history-report .career-word summary {cursor:pointer;padding:8px 0;font-weight:600}
+.history-report :is(#vr-clear,#vt,#vq) {min-height:36px;max-width:100%}
+.history-report #vrl .vr {flex-wrap:wrap;overflow-wrap:anywhere}
+.history-report #vrl .vr span {min-width:min(9em,100%)}
+/* The career grid owns its columns. Nested newspaper balancing fragments the
+   year ledger and repeatedly lays out the roll-call list after every filter. */
+html[data-ch70h] [data-screen="History"] .economic-report.history-report:not(:has(.c104-controls)) {
+  columns:auto !important;
+  container:career-page / inline-size;
+}
+@container career-page (max-width:800px) {
+  .ch70-hist .ch70-grid,.ch70-hist .ch70-low { grid-template-columns:minmax(0,1fr); }
+}

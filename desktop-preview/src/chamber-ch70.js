@@ -61,14 +61,18 @@
     for (const x of (G.ms || [])) add(qn(x.q), "ms", x.t);
     for (const x of (me.car || [])) add(x.q, "ms", x.t);
     for (const a of (me.acc || [])) add(a.q, "law", a.t, "Law you sponsored" + (typeof CHN === "object" && CHN[a.ch] ? " · " + CHN[a.ch] : ""));
-    for (const d of (G.dl || [])) if (d.by === "me" && d.t) add(d.q, "word", d.t, (d.st === "kept" ? "Promise kept" : d.st === "broken" ? "Promise broken" : d.st === "open" ? "Promise open" : "Promise unresolved") + (d.end != null ? " · judged " + ql(d.end) : ""));
+    for (const d of (G.dl || [])) if (d.by === "me" && d.t) {
+      const label = typeof wordStatus === "function" ? wordStatus(d) : d.st;
+      const due = typeof wordDeadline === "function" ? wordDeadline(d) : "";
+      add(d.q, "word", d.t, [label, due, d.end == null ? "" : "Closed " + ql(d.end), d.why].filter(Boolean).join(" · "));
+    }
     let rec = []; try { rec = typeof recOf === "function" ? recOf(me) : []; } catch (e) {}
     for (const r of rec) if (r.own || r.st === "law") add(r.q, "vote", r.t, ["Nay", "Yea", "Present", "Not Voting"][r.y] + (r.own ? " · your bill" : "") + (r.st === "law" ? " · became law" : ""));
     out.sort((a, b) => b.q - a.q);
     return out;
   }
-  const KINDS = { ms: "Milestone", law: "Law", word: "Promise", vote: "Key vote" };
-  const entry = f => `<li class="ch70-ev k-${f.k}" data-kind="${f.k}"><time>${E(ql(f.q))}</time><span class="ch70-badge">${E(KINDS[f.k])}</span><p><b>${E(f.t)}</b>${f.d ? `<small>${E(f.d)}</small>` : ""}</p></li>`;
+  const KINDS = { ms: "Milestone", law: "Law", word: "Pledge", vote: "Key vote" };
+  const entry = f => `<li class="ch70-ev k-${f.k}" data-kind="${f.k}"><time>${E(ql(f.q))}</time><span class="ch70-badge">${E(f.k==="word"&&f.d.startsWith("Endorsement")?"Backing":KINDS[f.k])}</span><p><b>${E(f.t)}</b>${f.d ? `<small>${E(f.d)}</small>` : ""}</p></li>`;
   function facts() {
     const me = G.me, off = typeof OFFN === "function" ? OFFN() : "", yrs = Math.floor(G.yrs || 0), ne = nextElection(), nb = (G.bills || []).length;
     return `<li>${E(off || "Public life")} · ${plural(yrs, "year")} in public life.</li><li>${plural(nb, "bill is", "bills are")} before the legislature.</li>${ne ? `<li>Next election: ${E(ne)}.</li>` : ""}`;
@@ -80,7 +84,7 @@
   }
   function chips(ws, list) {
     const n = k => list.filter(f => f.k === k).length, bar = el("div", "ch70-chips"); bar.setAttribute("role", "group"); bar.setAttribute("aria-label", "Show in the record");
-    const defs = [["all", "All", list.length], ["ms", "Milestones", n("ms")], ["law", "Laws", n("law")], ["word", "Promises", n("word")], ["vote", "Key votes", n("vote")]];
+    const defs = [["all", "All", list.length], ["ms", "Milestones", n("ms")], ["law", "Laws", n("law")], ["word", "Commitments", n("word")], ["vote", "Key votes", n("vote")]];
     for (const [k, lab, c] of defs) { const b = el("button", "s ch70-chip" + (k === "all" ? " on" : "")); b.type = "button"; b.dataset.k = k; b.setAttribute("aria-pressed", k === "all"); b.innerHTML = `${E(lab)} <i>${c}</i>`;
       if (k !== "all" && !c) b.disabled = true;
       b.addEventListener("click", () => { for (const x of bar.querySelectorAll("button")) { const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); }
@@ -98,7 +102,7 @@
     if (!cols || !cs.length) return false;
     const sheet = cs[0], [leftCol, rightCol] = [...cols.children], leftCs = [...leftCol.children], rightCs = [...rightCol.children];
     const byH = (arr, re) => arr.find(c => re.test(((c.querySelector(":scope > h3") || {}).textContent) || ""));
-    const votes = byH(leftCs, /voting record/i), laws = byH(leftCs, /laws you sponsored/i), word = byH(leftCs, /your word/i), allies = byH(rightCs, /allies and rivals/i), tl = byH(rightCs, /career timeline/i);
+    const votes = byH(leftCs, /voting record/i), laws = byH(leftCs, /laws you sponsored/i), word = sec.querySelector(".career-word") || byH(leftCs, /your word/i), allies = byH(rightCs, /allies and rivals/i), tl = byH(rightCs, /career timeline/i);
     const list = feed(), ws = el("div", "ch70-hist ch70-" + V.toLowerCase());
     ws.dataset.ch70 = V;
     // the ledger replaces the 14-item timeline; the original timeline is kept collapsed so nothing is dropped
@@ -107,27 +111,33 @@
     if (!list.length) ledger.append(emptyRecord());
     else {
       ledger.append(chips(ledger, list));
-      const body = el("div", "ch70-body"), years = [...new Set(list.map(f => yearOf(f.q)))];
+      const body = el("div", "ch70-body"), grouped = new Map();
+      for (const f of list) {
+        const year = yearOf(f.q);
+        if (!grouped.has(year)) grouped.set(year, []);
+        grouped.get(year).push(f);
+      }
+      const years = [...grouped.keys()];
       if (V === "B") {
         // Year board: one column per year, oldest to newest, the latest four years open
         const shown = years.slice(0, 4).reverse(), older = years.slice(4);
         body.className += " ch70-years";
         for (const y of shown) { const g = el("section", "ch70-yr" + (y === yearOf(G.n.q) ? " now" : "")); g.setAttribute("aria-label", String(y));
-          g.innerHTML = `<h4>${y}${y === yearOf(G.n.q) ? " <small>this year</small>" : ""}</h4><ol>${list.filter(f => yearOf(f.q) === y).map(entry).join("")}</ol>`; body.append(g); }
+          g.innerHTML = `<h4>${y}${y === yearOf(G.n.q) ? " <small>this year</small>" : ""}</h4><ol>${grouped.get(y).map(entry).join("")}</ol>`; body.append(g); }
         ledger.append(body);
         if (older.length) { const d = el("details", "ch70-older"); d.innerHTML = `<summary>Earlier years (${older.join(", ")})</summary>`; const ob = el("div", "ch70-years");
-          for (const y of older) { const g = el("section", "ch70-yr"); g.setAttribute("aria-label", String(y)); g.innerHTML = `<h4>${y}</h4><ol>${list.filter(f => yearOf(f.q) === y).map(entry).join("")}</ol>`; ob.append(g); } d.append(ob); ledger.append(d); }
+          for (const y of older) { const g = el("section", "ch70-yr"); g.setAttribute("aria-label", String(y)); g.innerHTML = `<h4>${y}</h4><ol>${grouped.get(y).map(entry).join("")}</ol>`; ob.append(g); } d.append(ob); ledger.append(d); }
       } else {
         // Ledger: one chronological column, newest first, grouped by year
-        for (const y of years) { const g = el("section", "ch70-yr"); g.setAttribute("aria-label", String(y)); g.innerHTML = `<h4>${y}</h4><ol>${list.filter(f => yearOf(f.q) === y).map(entry).join("")}</ol>`; body.append(g); }
+        for (const y of years) { const g = el("section", "ch70-yr"); g.setAttribute("aria-label", String(y)); g.innerHTML = `<h4>${y}</h4><ol>${grouped.get(y).map(entry).join("")}</ol>`; body.append(g); }
         ledger.append(body);
       }
       ledger.append(el("p", "m ch70-none", "Nothing of this kind is recorded yet.")); ledger.querySelector(".ch70-none").hidden = true;
       ledger.append(el("p", "m ch70-note", "Only dated entries the game stored appear here. The full roll-call list, with search, is in Voting record."));
     }
     const side = el("div", "ch70-side"), low = el("div", "ch70-low");
-    if (V === "A") { for (const c of [votes, allies, word, laws]) if (c) side.append(c); }
-    else { for (const c of [votes, laws, allies, word]) if (c) low.append(c); }
+    if (V === "A") { for (const c of [word, votes, allies, laws]) if (c) side.append(c); }
+    else { for (const c of [word, votes, laws, allies]) if (c) low.append(c); }
     // the untouched timeline survives, collapsed, so the production record is complete in both designs
     if (tl) { const d = el("details", "c ch70-oldtl"); d.innerHTML = `<summary>Production timeline (latest 14 events)</summary>`; d.append(tl.querySelector("ol, p") || tl); (V === "A" ? side : low).append(d); }
     const row = el("div", "ch70-actions"); row.append(go("Open the Chamber", "Legislature"), go("Draft a bill", "Draft"), go("Open Laws", "Laws"), go("Meet colleagues", "People"));
