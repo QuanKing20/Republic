@@ -55,7 +55,12 @@ function balDeadline(C){if(balFile(C))return;C.dead=1;G.me.nr={yr:C.yr,q:G.n.q,m
 // signatures for a candidate petition: one slot of door-to-door and desk work; staff and name recognition make a slot go further
 // A citizen collecting for their own State House seat drives the same count Elections shows,
 // so there is one implementation of the petition work instead of two counters.
-function balDrive(k){const key=balKey(k||CD.sel||"seat");if(key==="seat"&&typeof grCit==="function"&&grCit())return grPetition("walk");const b=balOf(G.home,key);if(!b.sig){msg="This office takes a filing fee, not signatures.";return render()}if(G.cap<1){msg="Your schedule is full this quarter.";return render()}
+function balDrive(k){k=k||CD.sel||"seat";const key=balKey(k);if(key==="seat"&&typeof grCit==="function"&&grCit())return grPetition("walk");const b=balOf(G.home,key);if(!b.sig){msg="This office takes a filing fee, not signatures.";return render()}
+ // Do not spend a schedule slot on a closed or already-qualified petition drive.
+ if(!filingOpen()){msg="The filing period is closed.";return render()}
+ if(balRoute(k).route==="filed"){msg="Your filing for this election is already recorded.";return render()}
+ if(petHave(key)>=b.sig){msg="You already have enough petition signatures.";return render()}
+ if(G.cap<1){msg="Your schedule is full this quarter.";return render()}
  G.cap--;const n=Math.round(30+(G.stf||0)*18+(G.me.nid||0)*.5);if(key=="seat"){G.me.gr=G.me.gr||{sig:0};G.me.gr.sig=(G.me.gr.sig||0)+n}else{G.me.pet=G.me.pet||{};G.me.pet[key]=(G.me.pet[key]||0)+n}
  msg=`Your team collected ${n} valid signatures for the ${officeFor(k).t} petition (${petHave(key)} of ${b.sig}).`;render()}
 // legal eligibility only: nothing here depends on how much you have achieved
