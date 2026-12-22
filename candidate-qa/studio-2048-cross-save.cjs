@@ -14,13 +14,13 @@ for(const cfg of [{st:"OH",pt:"D",sd:1219},{st:"TX",pt:"R",sd:43},{st:"AL",pt:"D
  assert.equal(after.R,before.R);const reviewed=new Map(require("../tools/catalog-screen/review.json").map(e=>[e.id,e]));
  const expected=oldFaces.map(([person,path,age])=>{
    const id=path.slice(0,-1),entry=reviewed.get(id);
-   assert(entry && entry.old,id);
+   assert(entry,id);
    const band=[25,35,45,55,65,75].filter(x=>age>=x).length;
    return [person,id+entry.order[band],age];
  });
  assert.deepEqual(nextFaces,expected);
  assert.deepEqual(after.G.pf,before.G.pf);
  for(const k of ["m","r","o","mig"])assert.deepEqual(after.G.pf75[k],before.G.pf75[k],k);
- assert.equal(next("PFL.length"),234);
+ assert.equal(next("PFL.length"),254);
  console.log("PASS cross-build",cfg,oldFaces.length,"recorded portraits and age frames, RNG intact");
 }

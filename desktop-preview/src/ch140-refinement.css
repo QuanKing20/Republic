@@ -1,0 +1,118 @@
+/* CH140 — third-pass desktop presentation refinement.
+   Scoped overlay loaded last (after ch131-refinement.css). It changes
+   presentation only: no state, handlers, saves, RNG, save schemas, historical
+   gates, portrait assets, JavaScript or earlier CSS layers are modified.
+
+   Corrections come from a measured audit of all 15 desktop tabs and the
+   alternate Press views at 1280/1440/1920 and scaled interfaces
+   (125% interface, 120% text):
+   1. Elections: the Race board hero drew the campaign-hq office scene behind
+      "Win the nomination", which read as a mismatched office interior. It now
+      uses a dark campaign-night stage treatment drawn only with CSS: deep ink
+      ground, warm rally spotlight behind the race line, cool rim light, faint
+      stage-light pinstripes and the gold rule. No image asset is requested.
+   2. Stories: the chronology rail kept a forced tall min-height and pushed the
+      "In the papers" disclosure to the bottom, leaving a large empty gap under
+      a short list. The rail now sizes to its entries; position sticky and the
+      scroll cap stay from ch67, so it still pins while the agenda scrolls.
+   3. Press views: Chamber Gallery/Folio navigation buttons were 32px, their
+      story-filter controls 25px, their link-style "Open Poll Watch" and
+      "Show more" controls 29px at 125% interface, and the shipped Press outlet
+      tabs 31px. All are raised to the 34px minimum target with no change to
+      layout, copy or behavior.
+*/
+
+/* =====================================================================
+   1. ELECTIONS — dark campaign-night hero (replaces the office scene)
+   Base elections.css:784 painted ../assets/scenes/campaign-hq.webp behind
+   the race hero. This override clears that image and builds the backdrop
+   from layered CSS gradients only.
+   ===================================================================== */
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Elections"] .rkv-a .rk-bar-head {
+  position: relative;
+  isolation: isolate;
+  background-color: #101426 !important;
+  background-image:
+    radial-gradient(58% 160% at 14% -40%, rgba(244, 197, 106, .36) 0%, rgba(244, 197, 106, 0) 62%),
+    radial-gradient(48% 140% at 97% 135%, rgba(92, 128, 194, .32) 0%, rgba(92, 128, 194, 0) 66%),
+    repeating-linear-gradient(114deg, rgba(255, 255, 255, .045) 0 2px, rgba(255, 255, 255, 0) 2px 26px),
+    repeating-linear-gradient(64deg, rgba(244, 197, 106, .055) 0 1px, rgba(244, 197, 106, 0) 1px 54px),
+    linear-gradient(100deg, #141a2e 0%, #1b1934 46%, #0e1422 100%) !important;
+  background-position: 0 0 !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+  border-color: #3e4560 !important;
+  border-bottom: 2px solid #c9a35a !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), inset 0 -30px 38px -26px rgba(0, 0, 0, .6) !important;
+  overflow: hidden;
+}
+/* A quiet campaign bunting strip above the gold rule. */
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Elections"] .rkv-a .rk-bar-head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: repeating-linear-gradient(90deg, rgba(201, 163, 90, .8) 0 16px, rgba(201, 163, 90, .12) 16px 32px);
+  opacity: .7;
+  pointer-events: none;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Elections"] .rkv-a .rk-bar-head > * {
+  position: relative;
+  z-index: 1;
+}
+/* Hero text sits on the dark ground: keep the race line and labels bright. */
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Elections"] .rkv-a .rk-bar-head h2 {
+  color: #fbf3e4;
+  text-shadow: 0 2px 14px rgba(6, 10, 20, .55);
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Elections"] .rkv-a .rk-bar-head > div:first-child > small {
+  color: #ecd29c !important;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Elections"] .rkv-a .rk-bar-left b {
+  color: #f7e8c8;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Elections"] .rkv-a .rk-wallet small {
+  color: #cbd6df;
+}
+
+/* =====================================================================
+   2. STORIES — chronology rail fits its entries and stays sticky
+   ch131 forced min-height:max(420px, calc(100vh - 360px)) and pushed the
+   papers disclosure to the bottom with margin-top:auto. Under three or four
+   entries that left ~180-330px of empty panel. Natural height keeps the
+   list, the disclosure and the sticky pin (ch67: position sticky, top 8px,
+   max-height calc(100vh - 190px)) intact without the dead space.
+   ===================================================================== */
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Stories"] .ch67-feed {
+  min-height: 0 !important;
+  height: auto !important;
+  align-self: start;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Stories"] .ch67-feed > .ch67-more {
+  margin-top: 12px !important;
+}
+
+/* =====================================================================
+   3. PRESS VIEWS — 34px minimum target for outlet, view and section buttons
+   Chamber Gallery/Folio top navigation (chamber-art.css:311,427) was 32px,
+   link controls (.ca-poll-jump/.ca-more) 29px at 125% interface, and the
+   shipped Press outlet tabs (ui3.css:353) 31px. Min height only.
+   ===================================================================== */
+html[data-graphics-sprint="1"] main.view[data-screen="News"] .ca-press .ca-p-nav button,
+html[data-graphics-sprint="1"] main.view[data-screen="News"] .ca-press .ca-p-subnav button,
+html[data-graphics-sprint="1"] main.view[data-screen="News"] .ca-press .ca-p-filter button {
+  min-height: 34px !important;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="News"] .ca-press .ca-poll-jump,
+html[data-graphics-sprint="1"] main.view[data-screen="News"] .ca-press .ca-more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="News"] .tabs.press-tabs button {
+  min-height: 34px !important;
+}

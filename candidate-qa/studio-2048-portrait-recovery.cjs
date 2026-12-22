@@ -15,7 +15,7 @@ console.log('PASS same-identity retry, stage exhaustion explicit error, no save 
 // A second failure must still select the closest stage to the original age.
 // Exercise every starting frame, including the nonalphabetic studio orders.
 const sequences=JSON.parse(run('JSON.stringify(PFL.map(e=>[e.i,pfStages(e)]))'));
-assert.equal(sequences.length,234);
+assert.equal(sequences.length,254);
 assert.equal(run("pfChronology.size===PFL.length && PFL.every(e=>pfChronology.has(e.i))"),true);
 assert.deepEqual(sequences.sort(),require("../tools/catalog-screen/review.json").map(e=>[e.id,e.order]).sort());
 for(const [identity,sequence] of sequences){
@@ -33,4 +33,4 @@ for(const [identity,sequence] of sequences){
   }
 }
 assert.equal(run("saveText()"),before);
-console.log("PASS all 1638 recovery chains stay nearest to the original requested age");
+console.log("PASS all 1778 recovery chains stay nearest to the original requested age");
