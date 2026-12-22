@@ -1,0 +1,379 @@
+{
+  "schema": "republic-portrait-repair-38-44/1",
+  "generation_attempts": {
+    "candidates_generated": 16,
+    "gpu_exec_seconds": 341.93,
+    "accepted_stages": 5
+  },
+  "generated_utc": "2026-12-22T20:41:38Z",
+  "base": "8881b2b422ac5c954bcfdc38bbce61033d179817",
+  "branch": "freebuff/portrait-repair-38-44",
+  "queue": "tools/combined/portrait-repair-38-44/queue.json",
+  "fixed_settings": {
+    "checkpoint": "sd_xl_base_1.0.safetensors",
+    "clip_vision": "CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors",
+    "ipadapter": "ip-adapter_sdxl_vit-h.safetensors",
+    "steps": 28,
+    "cfg": 6.5,
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "width": 640,
+    "height": 800,
+    "webp_quality": 90,
+    "webp_method": 6
+  },
+  "repaired": [
+    {
+      "file": "studio0038a.webp",
+      "id": "studio0038",
+      "stage": "a",
+      "target_age": 22,
+      "repair_set": "Regenerate a in the d-g backdrop, with the d face, short hair and glasses, age 20-40.",
+      "before": {
+        "verdict": "hold",
+        "sha256": "840832a952788063d5ae6a3eb62f0382ea41756e6d0544430c0280de96f70354",
+        "bytes": 39960
+      },
+      "after": {
+        "verdict": "assistant_pass_independent_review_pending",
+        "sha256": "7698cbb64ea5a057069ff020cc427cfec9fdd7bd640ab09d8d9ca013df588cc9",
+        "bytes": 38724,
+        "format": "WEBP",
+        "size": "640x800",
+        "colorfulness": 33.41
+      },
+      "generation": {
+        "kind": "repair-img2img-ip",
+        "references": {
+          "init": "reference/studio0038/studio0038d.webp",
+          "anchor": "reference/studio0038/studio0038d.webp",
+          "init_sha256": "98c605e89f8788faa14fc1a7f2b76948684f8208dcf777a1ee3aeb9afd823fec",
+          "anchor_sha256": "98c605e89f8788faa14fc1a7f2b76948684f8208dcf777a1ee3aeb9afd823fec"
+        },
+        "seed": 563898,
+        "steps": 28,
+        "cfg": 6.5,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "denoise": 0.9,
+        "ip_weight": 0.32,
+        "checkpoint": "sd_xl_base_1.0.safetensors",
+        "clip_vision": "CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors",
+        "ipadapter": "ip-adapter_sdxl_vit-h.safetensors",
+        "webp_quality": 90,
+        "webp_method": 6,
+        "server_port": 8189,
+        "comfyui_version": "0.47.0",
+        "shared_queue_idle_wait_seconds": 0.013,
+        "queue_depth_after_submit": [
+          1,
+          0
+        ],
+        "submitted_utc": "2026-12-22T20:34:55Z",
+        "generated_utc": "2026-12-22T20:35:16Z",
+        "seconds": 21.28,
+        "raw_sha256": "c1571461e6c6541d9d8314244cce6160e79c20007b0788c5fef30d730385625d",
+        "raw_bytes": 661092
+      }
+    },
+    {
+      "file": "studio0038b.webp",
+      "id": "studio0038",
+      "stage": "b",
+      "target_age": 28,
+      "repair_set": "Regenerate b in the d-g backdrop, with the d face, short hair and glasses, age 20-40.",
+      "before": {
+        "verdict": "hold",
+        "sha256": "afa1f5f92a5786fd37c9702c2754b4238c166915e2c4c950b6467043333a9bb3",
+        "bytes": 52154
+      },
+      "after": {
+        "verdict": "assistant_pass_independent_review_pending",
+        "sha256": "085a8f6e4c1ae4294baaf9ac6a1fe2eee61861e06a878c673c248a4ead8ac9d5",
+        "bytes": 39198,
+        "format": "WEBP",
+        "size": "640x800",
+        "colorfulness": 33.18
+      },
+      "generation": {
+        "kind": "repair-img2img-ip",
+        "references": {
+          "init": "reference/studio0038/studio0038d.webp",
+          "anchor": "reference/studio0038/studio0038d.webp",
+          "init_sha256": "98c605e89f8788faa14fc1a7f2b76948684f8208dcf777a1ee3aeb9afd823fec",
+          "anchor_sha256": "98c605e89f8788faa14fc1a7f2b76948684f8208dcf777a1ee3aeb9afd823fec"
+        },
+        "seed": 563898,
+        "steps": 28,
+        "cfg": 6.5,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "denoise": 0.86,
+        "ip_weight": 0.34,
+        "checkpoint": "sd_xl_base_1.0.safetensors",
+        "clip_vision": "CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors",
+        "ipadapter": "ip-adapter_sdxl_vit-h.safetensors",
+        "webp_quality": 90,
+        "webp_method": 6,
+        "server_port": 8189,
+        "comfyui_version": "0.47.0",
+        "shared_queue_idle_wait_seconds": 0.012,
+        "queue_depth_after_submit": [
+          1,
+          0
+        ],
+        "submitted_utc": "2026-12-22T20:35:58Z",
+        "generated_utc": "2026-12-22T20:36:18Z",
+        "seconds": 19.76,
+        "raw_sha256": "3cf1093c998cdbcb11379b9f8944d08c3ba0c11ac3db71ca54b8b57ef1f59adc",
+        "raw_bytes": 667022
+      }
+    },
+    {
+      "file": "studio0038c.webp",
+      "id": "studio0038",
+      "stage": "c",
+      "target_age": 38,
+      "repair_set": "Regenerate c in the d-g backdrop, with the d face, short hair and glasses, age 20-40.",
+      "before": {
+        "verdict": "hold",
+        "sha256": "74f47df188386c7346348a172458f0f57e40b5f64746c88c50476cab2ff98834",
+        "bytes": 53792
+      },
+      "after": {
+        "verdict": "assistant_pass_independent_review_pending",
+        "sha256": "2c52a791cc88234f68a7ebffa0f55bb7c0b51babc791eb9855244f91c440bbc7",
+        "bytes": 40458,
+        "format": "WEBP",
+        "size": "640x800",
+        "colorfulness": 34.33
+      },
+      "generation": {
+        "kind": "repair-img2img-ip",
+        "references": {
+          "init": "reference/studio0038/studio0038d.webp",
+          "anchor": "reference/studio0038/studio0038d.webp",
+          "init_sha256": "98c605e89f8788faa14fc1a7f2b76948684f8208dcf777a1ee3aeb9afd823fec",
+          "anchor_sha256": "98c605e89f8788faa14fc1a7f2b76948684f8208dcf777a1ee3aeb9afd823fec"
+        },
+        "seed": 563899,
+        "steps": 28,
+        "cfg": 6.5,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "denoise": 0.8,
+        "ip_weight": 0.4,
+        "checkpoint": "sd_xl_base_1.0.safetensors",
+        "clip_vision": "CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors",
+        "ipadapter": "ip-adapter_sdxl_vit-h.safetensors",
+        "webp_quality": 90,
+        "webp_method": 6,
+        "server_port": 8189,
+        "comfyui_version": "0.47.0",
+        "shared_queue_idle_wait_seconds": 0.016,
+        "queue_depth_after_submit": [
+          1,
+          0
+        ],
+        "submitted_utc": "2026-12-22T20:36:18Z",
+        "generated_utc": "2026-12-22T20:36:37Z",
+        "seconds": 18.23,
+        "raw_sha256": "340803a9b18db14be344eec8183cc8b853123d15a17444c8ef6712d8f50db900",
+        "raw_bytes": 657546
+      }
+    },
+    {
+      "file": "studio0039d.webp",
+      "id": "studio0039",
+      "stage": "d",
+      "target_age": 48,
+      "repair_set": "Regenerate d at the head scale of c and e, same backdrop; face like c.",
+      "before": {
+        "verdict": "hold",
+        "sha256": "4857ea79211096842973b3322e942b19a55e5872bb9b03ed12949404a6d4bb30",
+        "bytes": 44380
+      },
+      "after": {
+        "verdict": "assistant_pass_independent_review_pending",
+        "sha256": "31a59fe9c53af21140076f60bc216fb0714bf398989c7a2fc5d35f559cb31f0c",
+        "bytes": 52256,
+        "format": "WEBP",
+        "size": "640x800",
+        "colorfulness": 54.52
+      },
+      "generation": {
+        "kind": "repair-img2img-ip",
+        "references": {
+          "init": "reference/studio0039/studio0039e.webp",
+          "anchor": "reference/studio0039/studio0039c.webp",
+          "init_sha256": "8e679a7ac66261256e3d122d390f7a1667a95ae3d92f28a147827da684c4bec0",
+          "anchor_sha256": "037b93d057ee970fd7a47c9433fa1f8bd0ab0a3342d19aac36b395fb191c8ab4"
+        },
+        "seed": 574000,
+        "steps": 28,
+        "cfg": 6.5,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "denoise": 0.59,
+        "ip_weight": 0.4,
+        "checkpoint": "sd_xl_base_1.0.safetensors",
+        "clip_vision": "CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors",
+        "ipadapter": "ip-adapter_sdxl_vit-h.safetensors",
+        "webp_quality": 90,
+        "webp_method": 6,
+        "server_port": 8189,
+        "comfyui_version": "0.47.0",
+        "shared_queue_idle_wait_seconds": 0.001,
+        "queue_depth_after_submit": [
+          1,
+          0
+        ],
+        "submitted_utc": "2026-12-22T20:38:03Z",
+        "generated_utc": "2026-12-22T20:38:23Z",
+        "seconds": 19.75,
+        "raw_sha256": "0ffca48f4402d4f461f4077896a7a86fd8bc8adac80360310932e21e8f4f83ab",
+        "raw_bytes": 675501
+      }
+    },
+    {
+      "file": "studio0044d.webp",
+      "id": "studio0044",
+      "stage": "d",
+      "target_age": 48,
+      "repair_set": "Regenerate d at the head scale of c and e with the c face.",
+      "before": {
+        "verdict": "hold",
+        "sha256": "995ef1cd2cb30e451bbcebb47d703935526b111da14b0f679118bfebfe133d95",
+        "bytes": 65160
+      },
+      "after": {
+        "verdict": "assistant_pass_independent_review_pending",
+        "sha256": "4d1bff6567996b40195955ed7172a0f3556fc0b6e17aad8af7e584151b8acf77",
+        "bytes": 45980,
+        "format": "WEBP",
+        "size": "640x800",
+        "colorfulness": 35.38
+      },
+      "generation": {
+        "kind": "repair-img2img-ip",
+        "references": {
+          "init": "reference/studio0044/studio0044c.webp",
+          "anchor": "reference/studio0044/studio0044c.webp",
+          "init_sha256": "b4c8b485b750697831d0dd13388d095e7c18fe23827fea3b05ff554440bef6be",
+          "anchor_sha256": "b4c8b485b750697831d0dd13388d095e7c18fe23827fea3b05ff554440bef6be"
+        },
+        "seed": 624500,
+        "steps": 28,
+        "cfg": 6.5,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "denoise": 0.64,
+        "ip_weight": 0.42,
+        "checkpoint": "sd_xl_base_1.0.safetensors",
+        "clip_vision": "CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors",
+        "ipadapter": "ip-adapter_sdxl_vit-h.safetensors",
+        "webp_quality": 90,
+        "webp_method": 6,
+        "server_port": 8189,
+        "comfyui_version": "0.47.0",
+        "shared_queue_idle_wait_seconds": 0.001,
+        "queue_depth_after_submit": [
+          1,
+          0
+        ],
+        "submitted_utc": "2026-12-22T20:36:57Z",
+        "generated_utc": "2026-12-22T20:37:16Z",
+        "seconds": 19.73,
+        "raw_sha256": "fda361c091491ac3109ad8d651b99ed661eb54b8507c2ad24435e86a06b9c3d1",
+        "raw_bytes": 680657
+      }
+    }
+  ],
+  "total_generation_seconds": 98.75,
+  "unchanged_verdicts": {
+    "studio0038d": "pass",
+    "studio0038e": "pass",
+    "studio0038f": "pass",
+    "studio0038g": "pass",
+    "studio0039a": "advisory",
+    "studio0039b": "advisory",
+    "studio0039c": "advisory",
+    "studio0039e": "pass",
+    "studio0039f": "pass",
+    "studio0039g": "pass",
+    "studio0044a": "advisory",
+    "studio0044b": "advisory",
+    "studio0044c": "pass",
+    "studio0044e": "pass",
+    "studio0044f": "pass",
+    "studio0044g": "pass"
+  },
+  "holds": {
+    "assigned_577_holds_repaired": [
+      "studio0038a.webp",
+      "studio0038b.webp",
+      "studio0038c.webp",
+      "studio0039d.webp",
+      "studio0044d.webp"
+    ],
+    "independent_art_review": "pending",
+    "remaining_outside_scope_advisories": {
+      "studio0039a": "advisory",
+      "studio0039b": "advisory",
+      "studio0039c": "advisory",
+      "studio0044a": "advisory",
+      "studio0044b": "advisory"
+    },
+    "remaining_outside_scope_holds": [],
+    "note": "studio0039c clipped-shadow advisory from #577 is not changed because only studio0039d is in this repair set; studio0044b speckles are documented separately and not changed."
+  },
+  "studio0044b_check": {
+    "status": "advisory_unchanged_documented_only",
+    "file": "studio0044b.webp",
+    "before_sha256": "d45716831da7a1d4e3d02db8f6f36ebd8c141ab01858d1fc84b765a4273633a4",
+    "after_sha256": "d45716831da7a1d4e3d02db8f6f36ebd8c141ab01858d1fc84b765a4273633a4",
+    "unchanged": true,
+    "verdict_577": "advisory",
+    "finding": "White speckle artifacts visible in the black beard on both sides of the jaw and chin.",
+    "evidence": "review/studio0044b-beard-zoom.jpg",
+    "proposed_change_outside_accepted_set": "Regenerate studio0044b (or locally retouch) while keeping the 0044c face, hair and beard shape at age 28, removing the white beard speckles. Not applied in this repair PR because only studio0038a/b/c, studio0039d and studio0044d are in the accepted repair set."
+  },
+  "checks": {
+    "lane_files": 210,
+    "changed_art_files": [
+      "studio0038a.webp",
+      "studio0038b.webp",
+      "studio0038c.webp",
+      "studio0039d.webp",
+      "studio0044d.webp"
+    ],
+    "unchanged_art_files": 205,
+    "all_other_art_byte_identical_to_base": true,
+    "lane_unique_sha256": 210,
+    "duplicate_payloads_in_lane": 0,
+    "payload_collisions_with_base": 0,
+    "protected_base_files": {
+      "desktop-preview/assets/portraits/index.js": {
+        "base_sha256": "9db1d9204246664c4ead4102162150d2f35c966df20bf7d6ace897b81cb1b5b0",
+        "current_sha256": "9db1d9204246664c4ead4102162150d2f35c966df20bf7d6ace897b81cb1b5b0",
+        "unchanged": true
+      },
+      "desktop-preview/src/pface.js": {
+        "base_sha256": "afdabc8f34313af3bb669df0a5e77d0b127e08a6d7663ea4a75d1aae94728d1e",
+        "current_sha256": "afdabc8f34313af3bb669df0a5e77d0b127e08a6d7663ea4a75d1aae94728d1e",
+        "unchanged": true
+      },
+      "desktop-preview/tools/runtime-profile/inventory.json": {
+        "base_sha256": "66056bfea94fa3e79a7e1c8246a62c29d94deaed73d76c3ce146e4246364414d",
+        "current_sha256": "66056bfea94fa3e79a7e1c8246a62c29d94deaed73d76c3ce146e4246364414d",
+        "unchanged": true
+      },
+      "desktop-preview/tools/runtime-profile/launch.cjs": {
+        "base_sha256": "378befab3a6dcd45e8b30931f3dedd3f6bf288138104200f995e6cab7294868d",
+        "current_sha256": "378befab3a6dcd45e8b30931f3dedd3f6bf288138104200f995e6cab7294868d",
+        "unchanged": true
+      }
+    },
+    "errors": []
+  }
+}
