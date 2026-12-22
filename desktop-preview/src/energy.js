@@ -79,7 +79,8 @@ function enStep(s,n,N=enNat()){const E=s.en||enInit(s,N),real=G&&G.S&&G.S[s.id]=
  const q=G.n.q,yr=enYr(),pop=s.pop,w=hn(E.sd,q)*2-1;
  // renewable portfolio: the shadow price of a credit rises with the shortfall; a retirement rule or emissions cap raises a carbon-like cost until it is met
  E.rps=P.rps;if(P.rps){const t=P.rps.pct*enPolicyProgress(P.rps,q),sh=enSh(E.g||{},0,P.rps.clean?["win","sol","hyd","nuc"]:["win","sol","hyd"])*100;E.rsf=Math.max(0,(t-sh)/Math.max(5,t));P.rec={win:0,sol:0,hyd:0,nuc:0};const v=45*Math.min(1,E.rsf*3);for(const k of P.rps.clean?["win","sol","hyd","nuc"]:["win","sol","hyd"])P.rec[k]=v}else{E.rsf=0;P.rec=null}
- if(P.std&&P.std.kind=="cut"){const t=(E.co20||1)*(1-P.std.pct/100*enPolicyProgress(P.std,q));E.lam=cl((E.lam||0)+.35*(E.co2/t-1)*20,0,160)}else E.lam=Math.max(0,(E.lam||0)*.8-.5);
+ // A zero target is satisfied at zero emissions; positive emissions still drive the price to its existing cap.
+ if(P.std&&P.std.kind=="cut"){const t=(E.co20||1)*(1-P.std.pct/100*enPolicyProgress(P.std,q)),emissions=E.co2??E.co20,excess=t>0?emissions/t-1:emissions>0?Infinity:-1;E.lam=cl((E.lam||0)+.35*excess*20,0,160)}else E.lam=Math.max(0,(E.lam||0)*.8-.5);
  E.esc=Math.min(1.5,(E.esc||1)*1.0012);E.hf*=1+.0015-.0012*Math.min(3,(P.ef||0)/20);E.gq+=.06*(cl(.6+.4*Math.min(1.1,E.cr)+.6*Math.tanh((P.gi||0)/25),.5,1.6)-E.gq);E.tr*=1+.001*Math.max(0,(P.gi||0))/10;
  const R=enDisp(s,E,P,N,w);E.P=P;E.g=R.g;E.rm=R.rm;E.co2=R.co2;E.H=R.H;E.aq+=.3*(R.aq-E.aq);E.deaths=R.deaths;E.pw=R.pw;E.D=R.D;E.cur=R.cur;E.hot=R.hot;E.imp=R.imp;E.ue=R.ue;E.PIpc=R.PIpc;E.sb=R.subT;E.ctr=P.ct*(R.g.coal*.95+R.g.gas*.4);
  // rate making: the fuel clause follows fuel and carbon costs at once; everything else changes only through a rate case
