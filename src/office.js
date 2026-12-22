@@ -269,13 +269,12 @@ function inboxAct(id,oid){const it=G.inbox.find(i=>i.id==id);if(!it||it.st!="ope
   if(it.sub=="mentee")return wrMentee(it,oid,m,done);
   if(["stump","summit","deleg"].includes(it.sub))return wrAskAct(it,oid,m,done);
   if(oid=="yes"){if(it.sub=="trade"&&b){mkDeal({k:"trade",by:"me",mid:m.id,bill:b.id,t:`vote for ${b.t}`,side:1});if(it.ob)obSettle(it.ob,true);remember(m,"help",3,`you agreed to back their ${b.t}`,b.id);done(`You promised to vote for ${b.t}.`)}
-    else if(it.sub=="endorse"){mkDeal({k:"endorse",by:"me",mid:m.id,yr:it.yr,t:`endorse ${m.nm}`});remember(m,"help",5,"you endorsed their campaign",0);done("You endorsed them.")}}
+    else if(it.sub=="endorse"){mkDeal({k:"endorse",by:"me",mid:m.id,t:`endorse ${m.nm}`});remember(m,"help",5,"you endorsed their campaign",0);done("You endorsed them.")}}
   else if(oid=="swap"&&b){const mine=G.bills.filter(x=>x.sp.id==0&&x.st!="dead"&&x.st!="law"&&x.ch==b.ch).sort((p,q)=>V(m,bv(q,q.ver[q.ch]||q.p))-V(m,bv(p,p.ver[p.ch]||p.p)))[0];
     if(mine&&V(m,bv(mine,mine.ver[mine.ch]||mine.p))>-.9){mine.cmt=mine.cmt||{};mine.cmt[m.id]=1;mkDeal({k:"vote",by:"them",mid:m.id,bill:mine.id,t:mine.t});mkDeal({k:"trade",by:"me",mid:m.id,bill:b.id,t:`vote for ${b.t}`,side:1});remember(m,"help",3,"agreed to a vote trade",b.id);done(`Vote trade: you back ${b.t}; ${m.nm} backs your ${mine.t}.`)}
     else{remember(m,"slight",-1,"asked for a trade they could not honor",b.id);done("They could not offer anything on your bills; you declined.")}}
   else{remember(m,"slight",-1.5,`you declined their request (${it.t})`,0);if(it.ob)obSettle(it.ob,false);done("You declined. They will remember that you would not help, and it will show the next time you need them.")}}
  else if(it.k=="con"){const c=G.con.find(x=>x.id==it.cid);
-  if(oid=="pledge"&&G.off<0){done("You hold no office, so you cannot promise to act on it.");msg="No office to act.";render();return}
   if(oid=="pledge"){const sv=it.lawId!=null?(G.snap||[]).concat(G.nlaws||[]).find(x=>x.id==it.lawId):null;
    if(sv){mkDeal({k:"pledge",by:"me",mid:0,cid:c.id,iss:c.iss,t:`amend the ${sv.t} for ${c.nm}`,due:G.n.q+6});pub("pledge",.6,`You promised ${c.nm} to amend the ${sv.t}`);c.mood+=.5;done(`You promised to amend the ${sv.t} within a year and a half.`);if(typeof lgFollow=="function")return lgFollow(sv.id,"amend")}
    else{mkDeal({k:"pledge",by:"me",mid:0,cid:c.id,iss:c.iss,t:`act on ${CATS[c.iss]} for ${c.nm}`,due:G.n.q+6});pub("pledge",.6,`You promised ${c.nm} action on ${CATS[c.iss]}`);c.mood+=1;done(`You pledged action on ${CATS[c.iss]} within a year and a half.`)}}
@@ -436,26 +435,12 @@ function moment(k,kicker,title,lines){G.mm=G.mm||[];if(G.mm.some(x=>x.k==k))retu
 function mmNext(){if(G.mm&&G.mm.length)G.mm.shift();render()}
 function momentH(){const m=G&&G.mm&&G.mm[0];if(!m)return"";return`<div class="mm" role="dialog" aria-label="${esc(m.kicker)}"><div class="mmc">${momentScene(m)}<small class="kick">${esc(m.kicker)} · ${esc(m.q)}</small><h2>${esc(m.title)}</h2>${m.lines.map(l=>`<p><b>${esc(l[0])}</b> ${esc(l[1])}</p>`).join("")}<button class="big" onclick="mmNext()">${G.mm.length>1?`Continue (${G.mm.length-1} more)`:"Continue"}</button></div></div>`}
 function milestone(k,t){if(G.ms.some(x=>x.k==k))return;G.ms.push({k,q:dt(),t});alog("people",t+".",{w:2,ids:[0]});news(t,"A career milestone, recorded in your history and on the record your rivals will run against.");digest(t)}
-// A promise tied to a bill that has left the docket without the recorded vote it needed cannot be kept or broken. Say why and when (the ledger shows both).
-function voidDeals(){for(const d of G.dl||[]){if(d.st!="open"||!d.bill||G.bills.some(x=>x.id==d.bill))continue;const b=G.done.concat(G.arch||[]).find(x=>x.id==d.bill);
-  d.st="void";d.end=G.n.q;d.why=d.why||(b&&b.st=="law"?"The bill became law without a recorded vote from you on this promise, so it could not be kept or broken.":b&&b.st=="dead"?"The bill died before the vote this promise needed, so it could not be kept or broken.":"The bill was decided without the recorded vote this promise needed, so it could not be kept or broken.")}}
-// An endorsement is judged by the race it was given for (docs/research: endorsements). The endorsed member wins a seat or higher office, loses it, or leaves the race; a race that never happens is closed as void.
-// It is not a promise, so it never touches credibility; it moves the member's memory of you and what the press says of your judgment.
-function endorseSettle(yr){for(const d of G.dl||[]){if(d.st!="open"||d.k!="endorse"||d.by!="me")continue;const m=who(d.mid);
-  if(!m){d.st="void";d.end=G.n.q;d.why="The member you endorsed is no longer in the record.";continue}
-  const q0=2027+Math.floor(d.q/4),out=m.out&&m.out.q>=d.q?m.out:null;
-  if(out&&out.how=="defeated"){d.st="lost";d.end=G.n.q;d.why=`${m.nm} lost the race.`;remember(m,"slight",-1.5,"lost the race you endorsed them for",0);pub("endorse",-.5,`${m.nm}, whom you endorsed, lost`);digest(`${m.nm}, whom you endorsed, lost. Their opponents will remember who stood with them.`)}
-  else if(out&&(out.how=="retired"||out.how=="died")&&!m.now){d.st="void";d.end=G.n.q;d.why=out.how=="died"?`${m.nm} died before the race was decided.`:`${m.nm} left the race before it was decided.`}
-  else if((m.mv!=null&&m.mv>=q0&&m.mv<=yr)||(m.now&&out&&out.q>=d.q)){d.st="won";d.end=G.n.q;d.why=`${m.nm} won${m.now?` and became ${m.now}`:" the seat"}.`;remember(m,"help",4,"your endorsement helped carry them to victory",0);pub("endorse",.4,`${m.nm}, whom you endorsed, won`);digest(`${m.nm}, whom you endorsed, won. They will remember who stood with them.`)}
-  else if(G.n.q>=d.q+20){d.st="void";d.end=G.n.q;d.why=`${m.nm} never entered the race you endorsed them for.`}}}
-// Leaving office (defeat, resignation, retirement) makes a promise that needs a seat impossible to keep: the promise closes as void, with the reason, instead of counting as a lie.
-function pledgesLapse(){if(G.off>=0)return;for(const d of G.dl){if(d.st!="open"||d.by!="me"||!(d.cid||d.bill))continue;d.st="void";d.end=G.n.q;d.why="You left office before this promise came due, so it could not be kept or broken."}}
-function pledgesDue(){pledgesLapse();for(const d of G.dl){if(d.st!="open"||d.k!="pledge"||!d.cid)continue;
+function pledgesDue(){for(const d of G.dl){if(d.st!="open"||d.k!="pledge"||!d.cid)continue;
   const hit=G.bills.concat(G.done).some(b=>b.sp.id==0&&!b.req&&(b.qn||0)>=d.q-1&&(b.p||[]).some(p=>(p.k||p.area)==d.iss||(d.iss=="hou"&&["housing","rentcap","reg"].includes(p.t))||(d.iss=="wel"&&["mw","credit","program","exempt"].includes(p.t)))&&(b.hist||[]).some(e=>/markup|passage|law/.test(e.ev)));
   const c=G.con.find(x=>x.id==d.cid);if(hit){closeDeal(d,true);if(c)c.mood+=1.5}else if(G.n.q>=d.due){closeDeal(d,false,"no bill on the issue reached markup in time");if(c)c.mood-=2}}
  // A promise that needed a recorded vote cannot be judged after the bill leaves the docket without one. "void" says that;
  // it used to drop the promise silently, and an archived bill voided live promises it had nothing to do with.
- voidDeals()}
+ for(const d of G.dl)if(d.st=="open"&&d.bill){const b=G.bills.find(x=>x.id==d.bill);if(!b&&(G.done.some(x=>x.id==d.bill)||G.arch.some(x=>x.id==d.bill))){d.st="void";d.end=G.n.q;d.why=d.why||"The bill was decided without the recorded vote this promise needed, so it could not be kept or broken."}}}
 // Interest groups answer what the player enacts, twice: when it passes (by the stance each group holds on the text) and six quarters later (by whether the thing they care about actually got better or worse).
 // Labor and business judge by unemployment, tenants by housing costs. A group that backed a law that failed its own test turns on the sponsor; one that opposed a law that worked says so.
 const GCON={lab:["du",.6],cha:["du",.6],ten:["dh",.25]};
