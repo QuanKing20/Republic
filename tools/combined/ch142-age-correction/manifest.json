@@ -1,0 +1,22 @@
+{
+  "base": "addcc2e65c978393c6ea89f1a87a802a74e21a7e",
+  "proposals": [
+    {
+      "file": "studio2040g.webp",
+      "target": "desktop-preview/assets/portraits/studio2040g.webp",
+      "original_sha256": "df9d65892519c12bf200e24b6fe5a950a2c63395eef2b69b0ada29d2554b54e1",
+      "reference": "assets/portraits/studio2040f.webp",
+      "reference_sha256": "964bd8af95a4b728deec241639fa7d8408d4db9f60aac6e3d7bb104a88144985",
+      "source_png": "exec-02201303-96d3-46f7-9721-0d3a89d7d5c4.png",
+      "source_sha256": "5d24e283bb7a8a41049195edce08e6ec7998cd83e67fca35ee5e41be28a21535",
+      "width": 1120,
+      "height": 1400,
+      "bytes": 171972,
+      "sha256": "68d04f96d421898f21252577e026a38c0462771709676f88593c7473e72eefd7",
+      "target_age": 82,
+      "band": "75+",
+      "crop": "native 1120x1400 (1px each edge); no upscaling",
+      "status": "staged; independent review required per Claude #572 hold"
+    }
+  ]
+}
