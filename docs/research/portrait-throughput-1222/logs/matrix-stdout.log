@@ -1,0 +1,64 @@
+=== START ARM 1q ===
+=== ARM 1q DONE accepted=7 failed=0 wall=439.214s peak_vram=7846MiB rate=57.38/hr ===
+=== START ARM 2q ===
+=== ARM 2q DONE accepted=7 failed=0 wall=327.826s peak_vram=7885MiB rate=76.87/hr ===
+{
+  "schema": "republic-portrait-throughput-matrix/1",
+  "generated_utc": "2026-12-22T13:35:29Z",
+  "queue": "tools\\portraits_ai\\portrait-throughput\\queue.json",
+  "only": [
+    "studio0015"
+  ],
+  "stages": null,
+  "port": 8191,
+  "guard": {
+    "tested_depths": [
+      1,
+      2
+    ],
+    "stop_reason": null,
+    "further_concurrency_tested": false
+  },
+  "arms": {
+    "1q": {
+      "queue_depth": 1,
+      "selected_jobs": 7,
+      "accepted_this_run": 7,
+      "skipped_existing": 0,
+      "failed_renders": 0,
+      "blocked_jobs": 4,
+      "wall_seconds": 439.214,
+      "execution_mean_seconds": 61.966,
+      "execution_median_seconds": 67.109,
+      "queue_wait_mean_seconds": 0.759,
+      "accepted_stages_per_hour": 57.38,
+      "peak_vram_mib": 7846,
+      "baseline_vram_mib": 4618,
+      "peak_delta_mib": 3228,
+      "min_free_vram_mib": 305,
+      "peak_vram_percent": 96.26,
+      "memory_pressure": false,
+      "invalid_vram_samples": 6
+    },
+    "2q": {
+      "queue_depth": 2,
+      "selected_jobs": 7,
+      "accepted_this_run": 7,
+      "skipped_existing": 0,
+      "failed_renders": 0,
+      "blocked_jobs": 0,
+      "wall_seconds": 327.826,
+      "execution_mean_seconds": 46.261,
+      "execution_median_seconds": 36.733,
+      "queue_wait_mean_seconds": 36.3,
+      "accepted_stages_per_hour": 76.87,
+      "peak_vram_mib": 7885,
+      "baseline_vram_mib": 2460,
+      "peak_delta_mib": 5425,
+      "min_free_vram_mib": 266,
+      "peak_vram_percent": 96.74,
+      "memory_pressure": false,
+      "invalid_vram_samples": 11
+    }
+  }
+}

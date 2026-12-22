@@ -1,0 +1,17 @@
+D:\Documents\Republic\ComfyUI_windows_portable_nvidia\ComfyUI_windows_portable\python_embeded\python.exe D:\Documents\Republic\Republic-worktrees\freebuff-portrait-throughput-1222\tools\portraits_ai\portrait-throughput\benchmark.py run --queue tools\portraits_ai\portrait-throughput\queue.json --work D:\Documents\Republic\Portrait-Throughput-1222\recovery\selective-retry --queue-depth 1 --port 8191 --only studio0015 --stages b
+{
+  "arm": "1q",
+  "queue_depth": 1,
+  "accepted_this_run": 1,
+  "skipped_existing": 0,
+  "failed_renders": 0,
+  "blocked_jobs": 0,
+  "wall_seconds": 73.99,
+  "execution_mean_seconds": 72.838,
+  "accepted_stages_per_hour": 48.66,
+  "peak_vram_mib": 7428,
+  "baseline_vram_mib": 7312,
+  "peak_vram_percent": 91.13,
+  "memory_pressure": false,
+  "generated_utc": "2026-12-22T13:58:36Z"
+}

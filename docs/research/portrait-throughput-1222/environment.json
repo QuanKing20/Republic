@@ -1,0 +1,71 @@
+{
+  "schema": "republic-portrait-throughput-environment/1",
+  "generated_utc": "2026-12-22T14:03:23Z",
+  "host": "Quan",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.14 (ComfyUI embedded python_embeded)",
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "total_mib": 8151,
+    "driver_version": "617.42",
+    "query": "NVIDIA GeForce RTX 5070 Laptop GPU, 8151 MiB, 617.42"
+  },
+  "comfyui_version": "0.47.0",
+  "comfyui_port": 8191,
+  "comfyui_launch_command": "python_embeded/python.exe -s ComfyUI/main.py --windows-standalone-build --port 8191 --disable-assets --disable-nvml-pressure --reserve-vram 0 --vram-headroom 0 --cpu-vae --input-directory D:/Documents/Republic/Portrait-Throughput-1222/comfy/input --output-directory D:/Documents/Republic/Portrait-Throughput-1222/comfy/output --temp-directory D:/Documents/Republic/Portrait-Throughput-1222/comfy/temp --user-directory D:/Documents/Republic/Portrait-Throughput-1222/comfy/user",
+  "models": [
+    {
+      "role": "checkpoint",
+      "path": "sd_xl_base_1.0.safetensors",
+      "exists": true,
+      "bytes": 6938078334,
+      "mtime_utc": "2026-12-06T17:21:28Z"
+    },
+    {
+      "role": "clip_vision",
+      "path": "CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors",
+      "exists": true,
+      "bytes": 2528373448,
+      "mtime_utc": "2026-12-07T03:21:40Z"
+    },
+    {
+      "role": "ipadapter",
+      "path": "ip-adapter_sdxl_vit-h.safetensors",
+      "exists": true,
+      "bytes": 847517512,
+      "mtime_utc": "2026-12-07T03:21:37Z"
+    }
+  ],
+  "queue": {
+    "path": "D:\\Documents\\Republic\\Republic-worktrees\\freebuff-portrait-throughput-1222\\tools\\portraits_ai\\portrait-throughput\\queue.json",
+    "sha256": "c19ce964dedcd42c5af68f87683ba2d3e4c810eeae16326a2dd9e02d2a8d877c",
+    "source": {
+      "lane": "tools/combined/portrait-factory/queue.json",
+      "commit": "8881b2b422ac5c954bcfdc38bbce61033d179817",
+      "branch": "freebuff/portrait-factory-ch120",
+      "sha256": "24be5efcd8a67e461ac5583386456363aab92fb176ccfcf625840ae54f534963",
+      "selected_identities": [
+        "studio0015",
+        "studio0016",
+        "studio0017",
+        "studio0018"
+      ],
+      "note": "Verbatim first four identities and stages from the local portrait-factory queue; prompts, seeds, weights, steps and sizes unchanged."
+    }
+  },
+  "quality_settings": {
+    "checkpoint": "sd_xl_base_1.0.safetensors",
+    "clip_vision": "CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors",
+    "ipadapter": "ip-adapter_sdxl_vit-h.safetensors",
+    "steps": 28,
+    "cfg": 6.5,
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "width": 640,
+    "height": 800,
+    "latent_height": 800,
+    "webp_quality": 90,
+    "webp_method": 6,
+    "latent_crop": "none (640x800 is already on the 16px SDXL latent grid)"
+  }
+}

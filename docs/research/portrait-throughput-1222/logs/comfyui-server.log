@@ -1,0 +1,272 @@
+[INFO] setup plugin alembic.autogenerate.schemas
+[INFO] setup plugin alembic.autogenerate.tables
+[INFO] setup plugin alembic.autogenerate.types
+[INFO] setup plugin alembic.autogenerate.constraints
+[INFO] setup plugin alembic.autogenerate.defaults
+[INFO] setup plugin alembic.autogenerate.comments
+[INFO] setup plugin alembic.ext.checkconstraint_byname
+[WARNING] On windows we are currently forcing single GPU mode in ComfyUI due to a Nvidia related issue, if you want to disable this use: --cuda-device all
+[INFO] Setting output directory to: D:\Documents\Republic\Portrait-Throughput-1222\comfy\output
+[INFO] Setting input directory to: D:\Documents\Republic\Portrait-Throughput-1222\comfy\input
+[INFO] Setting user directory to: D:\Documents\Republic\Portrait-Throughput-1222\comfy\user
+[INFO] Found comfy_kitchen backend triton: {'available': False, 'disabled': True, 'unavailable_reason': "ImportError: No module named 'triton'", 'capabilities': []}
+[INFO] Found comfy_kitchen backend ascend: {'available': False, 'disabled': False, 'unavailable_reason': "torch-npu is not installed: No module named 'torch_npu'", 'capabilities': []}
+[INFO] Found comfy_kitchen backend cuda: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_', 'apply_rope_split_half', 'apply_rope_split_half1', 'apply_rope_split_half1_', 'apply_rope_split_half_', 'closest_hit_on_mesh', 'closest_point_on_mesh', 'connected_components', 'convrot_w4a4_linear', 'delaunay3d', 'dequantize_convrot_w4a4_weight', 'dequantize_int8_convrot_weight', 'dequantize_int8_convrot_weight_dtype', 'dequantize_int8_simple', 'dequantize_int8_simple_dtype', 'dequantize_nvfp4', 'dequantize_per_tensor_fp8', 'dequantize_w4a8_int8_weight', 'edge_collapse_checks', 'fp16_conv3d', 'fp16_conv3d_out', 'fp16_linear', 'gemv_awq_w4a16', 'group_norm_silu_pad3d', 'group_norm_silu_pad3d_out', 'group_norm_stats3d', 'int8_linear', 'mesh_bvh', 'min_cut', 'na3d', 'prepare_int4_weight_for_int8_linear', 'quantize_and_rotate_rowwise', 'quantize_convrot_w4a4_weight', 'quantize_int8_convrot_weight', 'quantize_int8_rowwise', 'quantize_int8_tensorwise', 'quantize_mxfp8', 'quantize_nvfp4', 'quantize_per_tensor_fp8', 'quantize_svdquant_w4a4', 'quantize_w4a8_int8_weight', 'rms_adaln', 'rms_rope', 'rms
+s_rope1', 'rms_rope1_', 'rms_rope_', 'rms_rope_split_half', 'rms_rope_split_half1', 'rms_rope_split_h
+half1_', 'rms_rope_split_half_', 'rotate_int8_convrot_weight', 'scaled_mm_nvfp4', 'scaled_mm_svdquant
+t_w4a4', 'sol_attn', 'stochastic_rounding_fp8', 'w4a8_int8_linear', 'w4a8_packed_linear', 'window_att
+tention']}
+[INFO] Found comfy_kitchen backend hip: {'available': False, 'disabled': False, 'unavailable_reason'
+': 'PyTorch ROCm/HIP runtime not available', 'capabilities': []}
+[INFO] Found comfy_kitchen backend eager: {'available': True, 'disabled': False, 'unavailable_reason
+n': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_', 'appl
+ly_rope_split_half', 'apply_rope_split_half1', 'apply_rope_split_half1_', 'apply_rope_split_half_', '
+'convrot_w4a4_linear', 'dequantize_convrot_w4a4_weight', 'dequantize_int8_convrot_weight', 'dequantiz
+ze_int8_convrot_weight_dtype', 'dequantize_int8_embedding', 'dequantize_int8_simple', 'dequantize_int
+t8_simple_dtype', 'dequantize_mxfp8', 'dequantize_nvfp4', 'dequantize_per_tensor_fp8', 'dequantize_w4
+4a8_int8_weight', 'fp16_conv3d', 'fp16_conv3d_out', 'fp16_linear', 'gemv_awq_w4a16', 'group_norm_silu
+u_pad3d', 'group_norm_silu_pad3d_out', 'group_norm_stats3d', 'int8_linear', 'int8_linear_modulated',
+ 'int8_linear_rms_modulated', 'na3d', 'prepare_int4_weight_for_int8_linear', 'quantize_and_rotate_row
+wwise', 'quantize_convrot_w4a4_weight', 'quantize_int8_convrot_weight', 'quantize_int8_rowwise', 'qua
+antize_int8_tensorwise', 'quantize_mxfp8', 'quantize_nvfp4', 'quantize_per_tensor_fp8', 'quantize_svd
+dquant_w4a4', 'quantize_w4a8_int8_weight', 'rms_adaln', 'rms_gated_residual', 'rms_rope', 'rms_rope1'
+', 'rms_rope1_', 'rms_rope_', 'rms_rope_split_half', 'rms_rope_split_half1', 'rms_rope_split_half1_',
+, 'rms_rope_split_half_', 'rotate_int8_convrot_weight', 'scaled_mm_mxfp8', 'scaled_mm_nvfp4', 'scaled
+d_mm_svdquant_w4a4', 'sol_attn', 'stochastic_rounding_fp8', 'w4a8_int8_linear', 'w4a8_packed_linear',
+, 'window_attention']}
+[INFO] Checkpoint files will always be loaded safely.
+[INFO] Total VRAM 8123 MB, total RAM 15805 MB
+[INFO] pytorch version: 2.14.1+cu130
+[INFO] Set vram state to: NORMAL_VRAM
+[INFO] Device: cuda:0 NVIDIA GeForce RTX 5070 Laptop GPU : cudaMallocAsync
+[INFO] Using async weight offloading with 2 streams
+[INFO] Enabled pinned memory 6322.0
+[INFO] Using pytorch attention
+[INFO] aimdo: src-win/cuda-detour.c:38:INFO:aimdo_setup_hooks: installing 6 hooks
+[INFO] aimdo: src-win/shmem-detect.c:76:INFO:comfy-aimdo DXCore adapter match: NVIDIA GeForce RTX 50
+070 Laptop GPU runtime_luid=00000000:0001048a
+[INFO] aimdo: src-win/shmem-detect.c:112:INFO:comfy-aimdo WDDM adapter match: NVIDIA GeForce RTX 507
+70 Laptop GPU runtime_luid=00000000:0001048a dxgi_luid=00000000:0001048a
+[INFO] aimdo: src/control.c:284:INFO:comfy-aimdo inited for GPU: NVIDIA GeForce RTX 5070 Laptop GPU
+ (VRAM: 8123 MB)
+[INFO] DynamicVRAM support detected and enabled
+[INFO] Python version: 3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AM
+MD64)]
+[INFO] ComfyUI version: 0.47.0
+[INFO] comfy-aimdo version: 0.6.0
+[INFO] comfy-kitchen version: 0.2.42
+[INFO] Setting temp directory to: D:\Documents\Republic\Portrait-Throughput-1222\comfy\temp\temp
+[INFO] comfyui-frontend-package version: 1.59.15
+[INFO] comfyui-workflow-templates version: 0.11.123
+[INFO] comfyui-embedded-docs version: 0.5.18
+[INFO] comfy-aimdo version: 0.6.0
+[INFO] comfy-kitchen version: 0.2.42
+[INFO] [Prompt Server] web root: D:\Documents\Republic\ComfyUI_windows_portable_nvidia\ComfyUI_windo
+ows_portable\python_embeded\Lib\site-packages\comfyui_frontend_package\static
+[INFO] Asset seeder disabled
+[INFO] No OpenGL_accelerate module loaded: No module named 'OpenGL_accelerate'
+[INFO]
+Import times for custom nodes:
+[INFO]    0.0 seconds: D:\Documents\Republic\ComfyUI_windows_portable_nvidia\ComfyUI_windows_portabl
+le\ComfyUI\custom_nodes\websocket_image_save.py
+[INFO]    0.0 seconds: D:\Documents\Republic\ComfyUI_windows_portable_nvidia\ComfyUI_windows_portabl
+le\ComfyUI\custom_nodes\ComfyUI_IPAdapter_plus
+[INFO]
+[INFO] Using RAM pressure cache.
+[INFO] Starting server
+[INFO] To see the GUI go to: http://127.0.0.1:8191
+[INFO] got prompt
+[INFO] model weight dtype torch.float16, manual cast: None
+[INFO] model_type EPS
+[INFO] Model storage policy: fast_disk=False paths=['D:\\Documents\\Republic\\ComfyUI_windows_portab
+ble_nvidia\\ComfyUI_windows_portable\\ComfyUI\\models\\checkpoints\\sd_xl_base_1.0.safetensors']
+[INFO] Model storage policy: fast_disk=False paths=['D:\\Documents\\Republic\\ComfyUI_windows_portab
+ble_nvidia\\ComfyUI_windows_portable\\ComfyUI\\models\\checkpoints\\sd_xl_base_1.0.safetensors']
+[INFO] Using pytorch attention in VAE
+[INFO] VAE load device: cpu, offload device: cpu, dtype: torch.float32
+[INFO] Model storage policy: fast_disk=False paths=['D:\\Documents\\Republic\\ComfyUI_windows_portab
+ble_nvidia\\ComfyUI_windows_portable\\ComfyUI\\models\\checkpoints\\sd_xl_base_1.0.safetensors']
+[INFO] CLIP/text encoder model load device: cuda:0, offload device: cpu, current: cpu, dtype: torch.
+.float16
+[INFO] Requested to load SDXLClipModel
+[INFO] Model SDXLClipModel prepared for dynamic VRAM loading. 1560MB Staged. 0 patches attached. For
+rce pre-loaded 180 weights: 400 KB.
+[INFO] Model SDXLClipModel prepared for dynamic VRAM loading. 1560MB Staged. 0 patches attached. For
+rce pre-loaded 180 weights: 400 KB.
+[INFO] Requested to load SDXL
+[INFO] Model SDXL prepared for dynamic VRAM loading. 4896MB Staged. 0 patches attached. Force pre-lo
+oaded 512 weights: 1197 KB.
+[INFO] Requested to load AutoencoderKL
+[INFO] loaded completely;  319.11 MB loaded, full load: True
+[INFO] Prompt executed in 75.93 seconds
+[INFO] got prompt
+[INFO] Model SDXLClipModel prepared for dynamic VRAM loading. 1560MB Staged. 0 patches attached. For
+rce pre-loaded 180 weights: 400 KB.
+[INFO] 0 models unloaded.
+[INFO] Model SDXLClipModel prepared for dynamic VRAM loading. 1560MB Staged. 0 patches attached. For
+rce pre-loaded 180 weights: 400 KB.
+[INFO] 0 models unloaded.
+[INFO] Model SDXL prepared for dynamic VRAM loading. 4896MB Staged. 0 patches attached. Force pre-lo
+oaded 512 weights: 1197 KB.
+[INFO] Prompt executed in 59.26 seconds
+[INFO] got prompt
+[INFO] Prompt executed in 0.10 seconds
+[INFO] model weight dtype torch.float16, manual cast: None
+[INFO] model_type EPS
+[INFO] Model storage policy: fast_disk=False paths=['D:\\Documents\\Republic\\ComfyUI_windows_portab
+ble_nvidia\\ComfyUI_windows_portable\\ComfyUI\\models\\checkpoints\\sd_xl_base_1.0.safetensors']
+[INFO] Model storage policy: fast_disk=False paths=['D:\\Documents\\Republic\\ComfyUI_windows_portab
+ble_nvidia\\ComfyUI_windows_portable\\ComfyUI\\models\\checkpoints\\sd_xl_base_1.0.safetensors']
+[INFO] Using pytorch attention in VAE
+[INFO] VAE load device: cpu, offload device: cpu, dtype: torch.float32
+[INFO] Model storage policy: fast_disk=False paths=['D:\\Documents\\Republic\\ComfyUI_windows_portab
+ble_nvidia\\ComfyUI_windows_portable\\ComfyUI\\models\\checkpoints\\sd_xl_base_1.0.safetensors']
+[INFO] CLIP/text encoder model load device: cuda:0, offload device: cpu, current: cpu, dtype: torch.
+.float16
+[INFO] got prompt
+[INFO] Requested to load SDXLClipModel
+[INFO] Model SDXLClipModel prepared for dynamic VRAM loading. 1560MB Staged. 0 patches attached. For
+rce pre-loaded 180 weights: 400 KB.
+[INFO] Model SDXLClipModel prepared for dynamic VRAM loading. 1560MB Staged. 0 patches attached. For
+rce pre-loaded 180 weights: 400 KB.
+[INFO] Requested to load SDXL
+[INFO] Model SDXL prepared for dynamic VRAM loading. 4896MB Staged. 0 patches attached. Force pre-lo
+oaded 512 weights: 1197 KB.
+[INFO] Requested to load AutoencoderKL
+[INFO] loaded completely;  319.11 MB loaded, full load: True
+[INFO] Prompt executed in 54.68 seconds
+[INFO] Model SDXLClipModel prepared for dynamic VRAM loading. 1560MB Staged. 0 patches attached. For
+rce pre-loaded 180 weights: 400 KB.
+[INFO] got prompt
+[INFO] 0 models unloaded.
+[INFO] Model SDXLClipModel prepared for dynamic VRAM loading. 1560MB Staged. 0 patches attached. For
+rce pre-loaded 180 weights: 400 KB.
+[INFO] Model storage policy: fast_disk=False paths=['D:\\Documents\\Republic\\ComfyUI_windows_portab
+ble_nvidia\\ComfyUI_windows_portable\\ComfyUI\\models\\clip_vision\\CLIP-ViT-H-14-laion2B-s32B-b79K.s
+safetensors']
+INFO: the IPAdapter reference image is not a square, CLIPImageProcessor will resize and crop it at t
+the center. If the main focus of the picture is not in the middle the result might not be what you ar
+re expecting.
+[INFO] Requested to load CLIPVisionModelProjection
+[INFO] 0 models unloaded.
+[INFO] Model CLIPVisionModelProjection prepared for dynamic VRAM loading. 1209MB Staged. 0 patches a
+attached. Force pre-loaded 132 weights: 660 KB.
+[INFO] 0 models unloaded.
+[INFO] Model CLIPVisionModelProjection prepared for dynamic VRAM loading. 1209MB Staged. 0 patches a
+attached. Force pre-loaded 132 weights: 660 KB.
+[INFO] Requested to load SDXL
+[INFO] Model SDXL prepared for dynamic VRAM loading. 4896MB Staged. 0 patches attached. Force pre-lo
+oaded 512 weights: 1197 KB.
+[INFO] Global interrupt (no prompt_id specified)
+[INFO] Processing interrupted
+[INFO] Prompt executed in 37.17 seconds
+[INFO] Model SDXLClipModel prepared for dynamic VRAM loading. 1560MB Staged. 0 patches attached. For
+rce pre-loaded 180 weights: 400 KB.
+[INFO] 0 models unloaded.
+[INFO] Model SDXLClipModel prepared for dynamic VRAM loading. 1560MB Staged. 0 patches attached. For
+rce pre-loaded 180 weights: 400 KB.
+INFO: the IPAdapter reference image is not a square, CLIPImageProcessor will resize and crop it at t
+the center. If the main focus of the picture is not in the middle the result might not be what you ar
+re expecting.
+[INFO] 0 models unloaded.
+[INFO] Model CLIPVisionModelProjection prepared for dynamic VRAM loading. 1209MB Staged. 0 patches a
+attached. Force pre-loaded 132 weights: 660 KB.
+[INFO] 0 models unloaded.
+[INFO] Model CLIPVisionModelProjection prepared for dynamic VRAM loading. 1209MB Staged. 0 patches a
+attached. Force pre-loaded 132 weights: 660 KB.
+[INFO] Global interru
+[...TRUNCATED DUE TO LENGTH...]
+[INFO] Prompt executed in 74.22 seconds
+[INFO] 0 models unloaded.
+[INFO] Model SDXLClipModel prepared for dynamic VRAM loading. 1560MB Staged. 0 patches attached. For
+rce pre-loaded 180 weights: 400 KB.
+[INFO] 0 models unloaded.
+[INFO] Model SDXLClipModel prepared for dynamic VRAM loading. 1560MB Staged. 0 patches attached. For
+rce pre-loaded 180 weights: 400 KB.
+INFO: the IPAdapter reference image is not a square, CLIPImageProcessor will resize and crop it at t
+the center. If the main focus of the picture is not in the middle the result might not be what you ar
+re expecting.
+[INFO] 0 models unloaded.
+[INFO] Model CLIPVisionModelProjection prepared for dynamic VRAM loading. 1209MB Staged. 0 patches a
+attached. Force pre-loaded 132 weights: 660 KB.
+[INFO] 0 models unloaded.
+[INFO] Model CLIPVisionModelProjection prepared for dynamic VRAM loading. 1209MB Staged. 0 patches a
+attached. Force pre-loaded 132 weights: 660 KB.
+[INFO] Requested to load SDXL
+[INFO] 0 models unloaded.
+[INFO] Model SDXL prepared for dynamic VRAM loading. 4896MB Staged. 0 patches attached. Force pre-lo
+oaded 512 weights: 1197 KB.
+[INFO] Prompt executed in 71.55 seconds
+[INFO] got prompt
+[INFO] Model SDXLClipModel prepared for dynamic VRAM loading. 1560MB Staged. 0 patches attached. For
+rce pre-loaded 180 weights: 400 KB.
+[INFO] 0 models unloaded.
+[INFO] Model SDXLClipModel prepared for dynamic VRAM loading. 1560MB Staged. 0 patches attached. For
+rce pre-loaded 180 weights: 400 KB.
+[INFO] 0 models unloaded.
+[INFO] Model SDXL prepared for dynamic VRAM loading. 4896MB Staged. 0 patches attached. Force pre-lo
+oaded 512 weights: 1197 KB.
+[INFO] Prompt executed in 56.02 seconds
+[INFO] got prompt
+[INFO] Model SDXLClipModel prepared for dynamic VRAM loading. 1560MB Staged. 0 patches attached. For
+rce pre-loaded 180 weights: 400 KB.
+[INFO] 0 models unloaded.
+[INFO] Model SDXLClipModel prepared for dynamic VRAM loading. 1560MB Staged. 0 patches attached. For
+rce pre-loaded 180 weights: 400 KB.
+[INFO] 0 models unloaded.
+[INFO] Global interrupt (no prompt_id specified)
+[INFO] Model SDXL prepared for dynamic VRAM loading. 4896MB Staged. 0 patches attached. Force pre-lo
+oaded 512 weights: 1197 KB.
+[INFO] Processing interrupted
+[INFO] Prompt executed in 1.74 seconds
+[INFO] got prompt
+[INFO] 0 models unloaded.
+[INFO] Model SDXL prepared for dynamic VRAM loading. 4896MB Staged. 0 patches attached. Force pre-lo
+oaded 512 weights: 1197 KB.
+[INFO] Prompt executed in 58.24 seconds
+[INFO] got prompt
+[INFO] 0 models unloaded.
+[INFO] Model SDXLClipModel prepared for dynamic VRAM loading. 1560MB Staged. 0 patches attached. For
+rce pre-loaded 180 weights: 400 KB.
+[INFO] 0 models unloaded.
+[INFO] Model SDXLClipModel prepared for dynamic VRAM loading. 1560MB Staged. 0 patches attached. For
+rce pre-loaded 180 weights: 400 KB.
+[INFO] 0 models unloaded.
+[INFO] Model SDXL prepared for dynamic VRAM loading. 4896MB Staged. 0 patches attached. Force pre-lo
+oaded 512 weights: 1197 KB.
+[INFO] Prompt executed in 64.52 seconds
+[INFO] got prompt
+[INFO] 0 models unloaded.
+[INFO] Model SDXLClipModel prepared for dynamic VRAM loading. 1560MB Staged. 0 patches attached. For
+rce pre-loaded 180 weights: 400 KB.
+[INFO] 0 models unloaded.
+[INFO] Model SDXLClipModel prepared for dynamic VRAM loading. 1560MB Staged. 0 patches attached. For
+rce pre-loaded 180 weights: 400 KB.
+[INFO] Model storage policy: fast_disk=False paths=['D:\\Documents\\Republic\\ComfyUI_windows_portab
+ble_nvidia\\ComfyUI_windows_portable\\ComfyUI\\models\\clip_vision\\CLIP-ViT-H-14-laion2B-s32B-b79K.s
+safetensors']
+INFO: the IPAdapter reference image is not a square, CLIPImageProcessor will resize and crop it at t
+the center. If the main focus of the picture is not in the middle the result might not be what you ar
+re expecting.
+[INFO] Requested to load CLIPVisionModelProjection
+[INFO] 0 models unloaded.
+[INFO] Model CLIPVisionModelProjection prepared for dynamic VRAM loading. 1209MB Staged. 0 patches a
+attached. Force pre-loaded 132 weights: 660 KB.
+[INFO] 0 models unloaded.
+[INFO] Model CLIPVisionModelProjection prepared for dynamic VRAM loading. 1209MB Staged. 0 patches a
+attached. Force pre-loaded 132 weights: 660 KB.
+[INFO] Requested to load SDXL
+[INFO] 0 models unloaded.
+[INFO] Model SDXL prepared for dynamic VRAM loading. 4896MB Staged. 0 patches attached. Force pre-lo
+oaded 512 weights: 1197 KB.
+[INFO] Prompt executed in 72.87 seconds
+[INFO] got prompt
+[INFO] Model SDXLClipModel prepared for dynamic VRAM loading. 1560MB Staged. 0 patches attached. For
+rce pre-loaded 180 weights: 400 KB.
+[INFO] 0 models unloaded.
+[INFO] Model SDXLClipModel prepared for dynamic VRAM loading. 1560MB Staged. 0 patches attached. For
+rce pre-loaded 180 weights: 400 KB.
+[INFO] 0 models unloaded.
+[INFO] Model SDXL prepared for dynamic VRAM loading. 4896MB Staged. 0 patches attached. Force pre-lo
+oaded 512 weights: 1197 KB.
+[INFO] Prompt executed in 60.82 seconds

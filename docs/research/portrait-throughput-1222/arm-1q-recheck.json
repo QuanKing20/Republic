@@ -1,0 +1,452 @@
+{
+  "schema": "republic-portrait-throughput-run/1",
+  "generated_utc": "2026-12-22T13:44:34Z",
+  "arm": "1q",
+  "queue_depth": 1,
+  "work_dir": "D:\\Documents\\Republic\\Portrait-Throughput-1222\\matrix\\arm-1q-recheck",
+  "port": 8191,
+  "queue": {
+    "path": "tools\\portraits_ai\\portrait-throughput\\queue.json",
+    "sha256": "c19ce964dedcd42c5af68f87683ba2d3e4c810eeae16326a2dd9e02d2a8d877c",
+    "source": {
+      "lane": "tools/combined/portrait-factory/queue.json",
+      "commit": "8881b2b422ac5c954bcfdc38bbce61033d179817",
+      "branch": "freebuff/portrait-factory-ch120",
+      "sha256": "24be5efcd8a67e461ac5583386456363aab92fb176ccfcf625840ae54f534963",
+      "selected_identities": [
+        "studio0015",
+        "studio0016",
+        "studio0017",
+        "studio0018"
+      ],
+      "note": "Verbatim first four identities and stages from the local portrait-factory queue; prompts, seeds, weights, steps and sizes unchanged."
+    }
+  },
+  "model": {
+    "checkpoint": "sd_xl_base_1.0.safetensors",
+    "clip_vision": "CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors",
+    "ipadapter": "ip-adapter_sdxl_vit-h.safetensors",
+    "steps": 28,
+    "cfg": 6.5,
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "width": 640,
+    "height": 800,
+    "latent_height": 800,
+    "webp_quality": 90,
+    "webp_method": 6,
+    "latent_crop": "none (640x800 is already on the 16px SDXL latent grid)"
+  },
+  "filter": {
+    "only": [
+      "studio0015"
+    ],
+    "stages": null
+  },
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "total_mib": 8151,
+    "initial_used_mib": 4345,
+    "initial_free_mib": 3547
+  },
+  "comfyui": {
+    "version": "0.47.0",
+    "system_stats_start": {
+      "os": "win32",
+      "ram_total": 16573059072,
+      "ram_free": 2431545344
+    },
+    "devices_start": [
+      {
+        "name": "cuda:0 NVIDIA GeForce RTX 5070 Laptop GPU : cudaMallocAsync",
+        "type": "cuda",
+        "index": 0,
+        "vram_total": 8518041600,
+        "vram_free": 459341496,
+        "torch_vram_total": 905969664,
+        "torch_vram_free": 23150264
+      }
+    ],
+    "system_stats_end": {
+      "os": "win32",
+      "ram_total": 16573059072,
+      "ram_free": 2202431488
+    }
+  },
+  "counts": {
+    "selected_jobs": 7,
+    "accepted_this_run": 7,
+    "skipped_existing": 0,
+    "failed_renders": 0,
+    "blocked_jobs": 0,
+    "total_accepted_present": 7
+  },
+  "timing": {
+    "wall_seconds": 512.37,
+    "execution_seconds": {
+      "count": 7,
+      "sum": 507.264,
+      "mean": 72.466,
+      "median": 78.027,
+      "min": 51.541,
+      "max": 85.916,
+      "p90": 79.956
+    },
+    "completion_seconds": {
+      "count": 7,
+      "sum": 512.229,
+      "mean": 73.176,
+      "median": 78.848,
+      "min": 52.346,
+      "max": 86.701,
+      "p90": 80.555
+    },
+    "queue_wait_seconds": {
+      "count": 7,
+      "sum": 4.965,
+      "mean": 0.709,
+      "median": 0.693,
+      "min": 0.582,
+      "max": 0.821,
+      "p90": 0.805
+    }
+  },
+  "throughput": {
+    "accepted_stages_per_hour": 49.18,
+    "accepted_stages_per_hour_including_skipped": 49.18,
+    "accepted_stages_per_compute_hour": 49.68
+  },
+  "vram": {
+    "sample_count": 866,
+    "baseline_vram_mib": 7229,
+    "peak_vram_mib": 7606,
+    "peak_delta_mib": 377,
+    "mean_vram_mib": 7128.1,
+    "min_free_vram_mib": 545,
+    "total_vram_mib": 8151,
+    "peak_vram_percent": 93.31,
+    "sampling_interval_seconds": 0.5,
+    "sampler_error": null,
+    "invalid_sample_count": 3,
+    "invalid_used_examples": [
+      17592181858421,
+      17592181858346,
+      17592181858186
+    ]
+  },
+  "memory_pressure": false,
+  "failed": [],
+  "blocked": [],
+  "jobs": [
+    {
+      "file": "studio0015a.webp",
+      "id": "studio0015",
+      "stage": "a",
+      "status": "accepted",
+      "accepted": true,
+      "skipped": false,
+      "recovered_from_pending": false,
+      "prompt_id": "9eb2a459-3bcc-4e93-8835-a8a940dc542b",
+      "sha256": "2add206958d56fc87e0a9c8139625ef98fa7c49c76a38a619417e3e31d036d07",
+      "bytes": 42880,
+      "colorfulness": 38.07,
+      "width": 640,
+      "height": 800,
+      "submit_utc": "2026-12-22T13:36:02Z",
+      "completion_utc": "2026-12-22T13:36:54Z",
+      "submit_monotonic": 749903.7330111,
+      "completion_monotonic": 749956.0794684,
+      "completion_seconds": 52.346,
+      "execution_seconds": 51.541,
+      "history_events": [
+        "execution_start",
+        "execution_cached",
+        "execution_success"
+      ]
+    },
+    {
+      "file": "studio0015b.webp",
+      "id": "studio0015",
+      "stage": "b",
+      "status": "accepted",
+      "accepted": true,
+      "skipped": false,
+      "recovered_from_pending": false,
+      "prompt_id": "67765bc1-f7f9-4300-9c13-02c7e24ffb27",
+      "sha256": "af1e8edcc633b6d8e5bdc785d0251e9b9f5f9a2032230155074b8cf8b534bfae",
+      "bytes": 45684,
+      "colorfulness": 38.73,
+      "width": 640,
+      "height": 800,
+      "submit_utc": "2026-12-22T13:37:51Z",
+      "completion_utc": "2026-12-22T13:39:10Z",
+      "submit_monotonic": 750012.8279758,
+      "completion_monotonic": 750091.9190303,
+      "completion_seconds": 79.091,
+      "execution_seconds": 78.509,
+      "history_events": [
+        "execution_start",
+        "execution_cached",
+        "execution_success"
+      ]
+    },
+    {
+      "file": "studio0015c.webp",
+      "id": "studio0015",
+      "stage": "c",
+      "status": "accepted",
+      "accepted": true,
+      "skipped": false,
+      "recovered_from_pending": false,
+      "prompt_id": "2ce0c6a1-9c35-403a-9dd0-a402d56647b7",
+      "sha256": "a684658d29d34d56373cd4ee8f28350e13161daa4bc6519f225c0d0a96283931",
+      "bytes": 38332,
+      "colorfulness": 39.01,
+      "width": 640,
+      "height": 800,
+      "submit_utc": "2026-12-22T13:39:10Z",
+      "completion_utc": "2026-12-22T13:40:36Z",
+      "submit_monotonic": 750091.9430262,
+      "completion_monotonic": 750178.643901,
+      "completion_seconds": 86.701,
+      "execution_seconds": 85.916,
+      "history_events": [
+        "execution_start",
+        "execution_cached",
+        "execution_success"
+      ]
+    },
+    {
+      "file": "studio0015d.webp",
+      "id": "studio0015",
+      "stage": "d",
+      "status": "accepted",
+      "accepted": true,
+      "skipped": false,
+      "recovered_from_pending": false,
+      "prompt_id": "c6f9fa53-65de-42a5-9d00-ef443915b1ad",
+      "sha256": "59f1db9d6c6d2f1af8d2eae68acedcb1e1aef9ffa88701a7256c03707ba0ce61",
+      "bytes": 45468,
+      "colorfulness": 39.35,
+      "width": 640,
+      "height": 800,
+      "submit_utc": "2026-12-22T13:36:54Z",
+      "completion_utc": "2026-12-22T13:37:51Z",
+      "submit_monotonic": 749956.0880143,
+      "completion_monotonic": 750012.8003943,
+      "completion_seconds": 56.712,
+      "execution_seconds": 56.032,
+      "history_events": [
+        "execution_start",
+        "execution_cached",
+        "execution_success"
+      ]
+    },
+    {
+      "file": "studio0015e.webp",
+      "id": "studio0015",
+      "stage": "e",
+      "status": "accepted",
+      "accepted": true,
+      "skipped": false,
+      "recovered_from_pending": false,
+      "prompt_id": "6d5232eb-fce6-43f5-b64e-53aa8d1da3d7",
+      "sha256": "e7174945e93a683cedc871b0da2bb6fe7726118dec3a0323574acead7a5eee8f",
+      "bytes": 49066,
+      "colorfulness": 42.71,
+      "width": 640,
+      "height": 800,
+      "submit_utc": "2026-12-22T13:40:36Z",
+      "completion_utc": "2026-12-22T13:41:57Z",
+      "submit_monotonic": 750178.6817394,
+      "completion_monotonic": 750259.2366396,
+      "completion_seconds": 80.555,
+      "execution_seconds": 79.956,
+      "history_events": [
+        "execution_start",
+        "execution_cached",
+        "execution_success"
+      ]
+    },
+    {
+      "file": "studio0015f.webp",
+      "id": "studio0015",
+      "stage": "f",
+      "status": "accepted",
+      "accepted": true,
+      "skipped": false,
+      "recovered_from_pending": false,
+      "prompt_id": "2d9eab99-8919-453c-a48f-f7b4ea14130b",
+      "sha256": "0f9ef044b5eeecf5ec6fdb5ba069c5bd2205b8b1d10ce4438310a643f4701680",
+      "bytes": 48244,
+      "colorfulness": 42.84,
+      "width": 640,
+      "height": 800,
+      "submit_utc": "2026-12-22T13:41:57Z",
+      "completion_utc": "2026-12-22T13:43:15Z",
+      "submit_monotonic": 750259.2469689,
+      "completion_monotonic": 750337.2229744,
+      "completion_seconds": 77.976,
+      "execution_seconds": 77.283,
+      "history_events": [
+        "execution_start",
+        "execution_cached",
+        "execution_success"
+      ]
+    },
+    {
+      "file": "studio0015g.webp",
+      "id": "studio0015",
+      "stage": "g",
+      "status": "accepted",
+      "accepted": true,
+      "skipped": false,
+      "recovered_from_pending": false,
+      "prompt_id": "041f76c0-6e6d-4ce5-82c5-c8ea68c7b69a",
+      "sha256": "69f4a82d52accd139c123841cd3901d4596861d09e286365ade459b01bfaae37",
+      "bytes": 52828,
+      "colorfulness": 33.93,
+      "width": 640,
+      "height": 800,
+      "submit_utc": "2026-12-22T13:43:15Z",
+      "completion_utc": "2026-12-22T13:44:34Z",
+      "submit_monotonic": 750337.2550099,
+      "completion_monotonic": 750416.1025268,
+      "completion_seconds": 78.848,
+      "execution_seconds": 78.027,
+      "history_events": [
+        "execution_start",
+        "execution_cached",
+        "execution_success"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "utc": "2026-12-22T13:36:02Z",
+      "event": "run_start",
+      "queue_depth": 1,
+      "jobs": 7,
+      "port": 8191
+    },
+    {
+      "utc": "2026-12-22T13:36:02Z",
+      "event": "submitted",
+      "file": "studio0015a.webp",
+      "prompt_id": "9eb2a459-3bcc-4e93-8835-a8a940dc542b",
+      "in_flight": 1
+    },
+    {
+      "utc": "2026-12-22T13:36:54Z",
+      "event": "accepted",
+      "file": "studio0015a.webp",
+      "sha256": "2add206958d56fc87e0a9c8139625ef98fa7c49c76a38a619417e3e31d036d07",
+      "execution_seconds": 51.541,
+      "recovered": false,
+      "prompt_id": "9eb2a459-3bcc-4e93-8835-a8a940dc542b"
+    },
+    {
+      "utc": "2026-12-22T13:36:54Z",
+      "event": "submitted",
+      "file": "studio0015d.webp",
+      "prompt_id": "c6f9fa53-65de-42a5-9d00-ef443915b1ad",
+      "in_flight": 1
+    },
+    {
+      "utc": "2026-12-22T13:37:51Z",
+      "event": "accepted",
+      "file": "studio0015d.webp",
+      "sha256": "59f1db9d6c6d2f1af8d2eae68acedcb1e1aef9ffa88701a7256c03707ba0ce61",
+      "execution_seconds": 56.032,
+      "recovered": false,
+      "prompt_id": "c6f9fa53-65de-42a5-9d00-ef443915b1ad"
+    },
+    {
+      "utc": "2026-12-22T13:37:51Z",
+      "event": "submitted",
+      "file": "studio0015b.webp",
+      "prompt_id": "67765bc1-f7f9-4300-9c13-02c7e24ffb27",
+      "in_flight": 1
+    },
+    {
+      "utc": "2026-12-22T13:39:10Z",
+      "event": "accepted",
+      "file": "studio0015b.webp",
+      "sha256": "af1e8edcc633b6d8e5bdc785d0251e9b9f5f9a2032230155074b8cf8b534bfae",
+      "execution_seconds": 78.509,
+      "recovered": false,
+      "prompt_id": "67765bc1-f7f9-4300-9c13-02c7e24ffb27"
+    },
+    {
+      "utc": "2026-12-22T13:39:10Z",
+      "event": "submitted",
+      "file": "studio0015c.webp",
+      "prompt_id": "2ce0c6a1-9c35-403a-9dd0-a402d56647b7",
+      "in_flight": 1
+    },
+    {
+      "utc": "2026-12-22T13:40:36Z",
+      "event": "accepted",
+      "file": "studio0015c.webp",
+      "sha256": "a684658d29d34d56373cd4ee8f28350e13161daa4bc6519f225c0d0a96283931",
+      "execution_seconds": 85.916,
+      "recovered": false,
+      "prompt_id": "2ce0c6a1-9c35-403a-9dd0-a402d56647b7"
+    },
+    {
+      "utc": "2026-12-22T13:40:36Z",
+      "event": "submitted",
+      "file": "studio0015e.webp",
+      "prompt_id": "6d5232eb-fce6-43f5-b64e-53aa8d1da3d7",
+      "in_flight": 1
+    },
+    {
+      "utc": "2026-12-22T13:41:57Z",
+      "event": "accepted",
+      "file": "studio0015e.webp",
+      "sha256": "e7174945e93a683cedc871b0da2bb6fe7726118dec3a0323574acead7a5eee8f",
+      "execution_seconds": 79.956,
+      "recovered": false,
+      "prompt_id": "6d5232eb-fce6-43f5-b64e-53aa8d1da3d7"
+    },
+    {
+      "utc": "2026-12-22T13:41:57Z",
+      "event": "submitted",
+      "file": "studio0015f.webp",
+      "prompt_id": "2d9eab99-8919-453c-a48f-f7b4ea14130b",
+      "in_flight": 1
+    },
+    {
+      "utc": "2026-12-22T13:43:15Z",
+      "event": "accepted",
+      "file": "studio0015f.webp",
+      "sha256": "0f9ef044b5eeecf5ec6fdb5ba069c5bd2205b8b1d10ce4438310a643f4701680",
+      "execution_seconds": 77.283,
+      "recovered": false,
+      "prompt_id": "2d9eab99-8919-453c-a48f-f7b4ea14130b"
+    },
+    {
+      "utc": "2026-12-22T13:43:15Z",
+      "event": "submitted",
+      "file": "studio0015g.webp",
+      "prompt_id": "041f76c0-6e6d-4ce5-82c5-c8ea68c7b69a",
+      "in_flight": 1
+    },
+    {
+      "utc": "2026-12-22T13:44:34Z",
+      "event": "accepted",
+      "file": "studio0015g.webp",
+      "sha256": "69f4a82d52accd139c123841cd3901d4596861d09e286365ade459b01bfaae37",
+      "execution_seconds": 78.027,
+      "recovered": false,
+      "prompt_id": "041f76c0-6e6d-4ce5-82c5-c8ea68c7b69a"
+    },
+    {
+      "utc": "2026-12-22T13:44:34Z",
+      "event": "run_end",
+      "accepted": 7,
+      "failed": 0,
+      "skipped": 0
+    }
+  ]
+}

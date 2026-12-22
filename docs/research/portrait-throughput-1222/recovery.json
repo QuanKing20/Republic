@@ -1,0 +1,433 @@
+{
+  "schema": "republic-portrait-throughput-recovery/1",
+  "generated_utc": "2026-12-22T13:54:17Z",
+  "port": 8191,
+  "queue": "tools\\portraits_ai\\portrait-throughput\\queue.json",
+  "comfyui_version": "0.47.0",
+  "tests": {
+    "interrupted_server_job": {
+      "pass": true,
+      "interrupted_job": {
+        "prompt_id": "5d326ad1-d950-49dd-8211-0af27d336a11",
+        "interrupt_reply": {},
+        "child_returncode": 0,
+        "history_status": {
+          "status_str": "error",
+          "completed": false,
+          "messages": [
+            [
+              "execution_start",
+              {
+                "prompt_id": "5d326ad1-d950-49dd-8211-0af27d336a11",
+                "timestamp": 1797947714700
+              }
+            ],
+            [
+              "execution_cached",
+              {
+                "nodes": [
+                  "1",
+                  "6"
+                ],
+                "prompt_id": "5d326ad1-d950-49dd-8211-0af27d336a11",
+                "timestamp": 1797947714700
+              }
+            ],
+            [
+              "execution_interrupted",
+              {
+                "prompt_id": "5d326ad1-d950-49dd-8211-0af27d336a11",
+                "node_id": "11",
+                "node_type": "KSampler",
+                "executed": [
+                  "3",
+                  "2"
+                ],
+                "timestamp": 1797947716442
+              }
+            ]
+          ]
+        },
+        "classify_events": [
+          "execution_start",
+          "execution_cached",
+          "execution_interrupted"
+        ],
+        "failed_renders": 1,
+        "output_absent": false,
+        "pending_cleared": true,
+        "result": [
+          {
+            "file": "studio0015d.webp",
+            "id": "studio0015",
+            "stage": "d",
+            "status": "failed",
+            "error": "execution_interrupted",
+            "prompt_id": "5d326ad1-d950-49dd-8211-0af27d336a11",
+            "history_status": {
+              "status_str": "error",
+              "completed": false,
+              "messages": [
+                [
+                  "execution_start",
+                  {
+                    "prompt_id": "5d326ad1-d950-49dd-8211-0af27d336a11",
+                    "timestamp": 1797947714700
+                  }
+                ],
+                [
+                  "execution_cached",
+                  {
+                    "nodes": [
+                      "1",
+                      "6"
+                    ],
+                    "prompt_id": "5d326ad1-d950-49dd-8211-0af27d336a11",
+                    "timestamp": 1797947714700
+                  }
+                ],
+                [
+                  "execution_interrupted",
+                  {
+                    "prompt_id": "5d326ad1-d950-49dd-8211-0af27d336a11",
+                    "node_id": "11",
+                    "node_type": "KSampler",
+                    "executed": [
+                      "3",
+                      "2"
+                    ],
+                    "timestamp": 1797947716442
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "resume": {
+        "command": [
+          "D:\\Documents\\Republic\\ComfyUI_windows_portable_nvidia\\ComfyUI_windows_portable\\python_embeded\\python.exe",
+          "D:\\Documents\\Republic\\Republic-worktrees\\freebuff-portrait-throughput-1222\\tools\\portraits_ai\\portrait-throughput\\benchmark.py",
+          "run",
+          "--queue",
+          "tools\\portraits_ai\\portrait-throughput\\queue.json",
+          "--work",
+          "D:\\Documents\\Republic\\Portrait-Throughput-1222\\recovery\\interrupt",
+          "--queue-depth",
+          "1",
+          "--port",
+          "8191",
+          "--only",
+          "studio0015",
+          "--stages",
+          "a",
+          "d"
+        ],
+        "returncode": 0,
+        "accepted_this_run": 1,
+        "skipped_existing": 1,
+        "failed_renders": 0,
+        "wall_seconds": 58.881,
+        "completed_stage_unchanged": {
+          "before": {
+            "sha256": "2add206958d56fc87e0a9c8139625ef98fa7c49c76a38a619417e3e31d036d07",
+            "mtime_ns": 1797947714156327900
+          },
+          "after": {
+            "sha256": "2add206958d56fc87e0a9c8139625ef98fa7c49c76a38a619417e3e31d036d07",
+            "mtime_ns": 1797947714156327900
+          },
+          "equal": true
+        },
+        "regenerated_stage": {
+          "sha256": "59f1db9d6c6d2f1af8d2eae68acedcb1e1aef9ffa88701a7256c03707ba0ce61",
+          "bytes": 45468,
+          "colorfulness": 39.35
+        }
+      }
+    },
+    "producer_kill_recovery": {
+      "pass": true,
+      "producer": {
+        "pid": "161c179e-c815-45f3-9305-2b3577398c45",
+        "returncode": 1,
+        "pending_written": {
+          "studio0016a.webp": {
+            "inputs": {
+              "anchor": null,
+              "cfg": 6.5,
+              "checkpoint": "sd_xl_base_1.0.safetensors",
+              "clip_vision": "CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors",
+              "denoise": 1.0,
+              "height": 800,
+              "init": null,
+              "ip_weight": 0.0,
+              "ipadapter": "ip-adapter_sdxl_vit-h.safetensors",
+              "negative": "cartoon, caricature, anime, vector, sketch, photo, glossy, plastic skin, neon, saturated colors, text, letters, initials, signature, artist mark, watermark, frame, border, cropped head, profile view, side view, three-quarter view, extra people, hands, arms, open mouth, teeth, distorted face, deformed, extra limbs, ugly, famous person, celebrity, uniform, hat, veil, hood, black and white, grayscale, desaturated, sepia, crossed arms, folded arms, hands in frame, middle-aged, mature face, wrinkles, facial lines, crow's feet, gray hair, aged skin, beard stubble, 40 years old, 50 years old, 60 years old, gaunt",
+              "prompt": "very youthful baby-faced young adult, round full cheeks, smooth porcelain skin with zero lines, bright eyes, fresh complexion, just out of adolescence, no wrinkles, no gray hair, 19-year-old fictional 19-year-old Black man, strong jawline, deep brown skin, brown eyes, black short faded haircut, trimmed short black beard, charcoal suit, light blue shirt and dark red tie, athletic shoulders, same facial features, same clothes, no gray hair, neutral composed expression, Realistic hand-painted oil portrait, classical commissioned political portrait, matte brushwork, visible fine oil texture, muted earth tones, subdued dark olive-brown mottled studio backdrop, close head and shoulders, soft directional light, calm serious expression, looking at the camera, dark tailored business clothes, no text, no letters, no initials, no signature, no watermark, youthful 22-year-old appearance, smooth young skin, no beard stubble, no gray hair",
+              "seed": 341697,
+              "steps": 28,
+              "width": 640
+            },
+            "prompt_id": "161c179e-c815-45f3-9305-2b3577398c45",
+            "queue_depth": 1,
+            "status": "queued",
+            "submitted_monotonic": 751118.1714346,
+            "submitted_utc": "2026-12-22T13:56:16Z"
+          }
+        },
+        "pre_resume": {
+          "output_exists": false,
+          "receipts_exist": false,
+          "pending": {
+            "studio0016a.webp": {
+              "inputs": {
+                "anchor": null,
+                "cfg": 6.5,
+                "checkpoint": "sd_xl_base_1.0.safetensors",
+                "clip_vision": "CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors",
+                "denoise": 1.0,
+                "height": 800,
+                "init": null,
+                "ip_weight": 0.0,
+                "ipadapter": "ip-adapter_sdxl_vit-h.safetensors",
+                "negative": "cartoon, caricature, anime, vector, sketch, photo, glossy, plastic skin, neon, saturated colors, text, letters, initials, signature, artist mark, watermark, frame, border, cropped head, profile view, side view, three-quarter view, extra people, hands, arms, open mouth, teeth, distorted face, deformed, extra limbs, ugly, famous person, celebrity, uniform, hat, veil, hood, black and white, grayscale, desaturated, sepia, crossed arms, folded arms, hands in frame, middle-aged, mature face, wrinkles, facial lines, crow's feet, gray hair, aged skin, beard stubble, 40 years old, 50 years old, 60 years old, gaunt",
+                "prompt": "very youthful baby-faced young adult, round full cheeks, smooth porcelain skin with zero lines, bright eyes, fresh complexion, just out of adolescence, no wrinkles, no gray hair, 19-year-old fictional 19-year-old Black man, strong jawline, deep brown skin, brown eyes, black short faded haircut, trimmed short black beard, charcoal suit, light blue shirt and dark red tie, athletic shoulders, same facial features, same clothes, no gray hair, neutral composed expression, Realistic hand-painted oil portrait, classical commissioned political portrait, matte brushwork, visible fine oil texture, muted earth tones, subdued dark olive-brown mottled studio backdrop, close head and shoulders, soft directional light, calm serious expression, looking at the camera, dark tailored business clothes, no text, no letters, no initials, no signature, no watermark, youthful 22-year-old appearance, smooth young skin, no beard stubble, no gray hair",
+                "seed": 341697,
+                "steps": 28,
+                "width": 640
+              },
+              "prompt_id": "161c179e-c815-45f3-9305-2b3577398c45",
+              "queue_depth": 1,
+              "status": "queued",
+              "submitted_monotonic": 751118.1714346,
+              "submitted_utc": "2026-12-22T13:56:16Z"
+            }
+          }
+        }
+      },
+      "comfyui_recovered_prompt": "161c179e-c815-45f3-9305-2b3577398c45",
+      "history_status": {
+        "status_str": "success",
+        "completed": true,
+        "messages": [
+          [
+            "execution_start",
+            {
+              "prompt_id": "161c179e-c815-45f3-9305-2b3577398c45",
+              "timestamp": 1797947776457
+            }
+          ],
+          [
+            "execution_cached",
+            {
+              "nodes": [
+                "1",
+                "6"
+              ],
+              "prompt_id": "161c179e-c815-45f3-9305-2b3577398c45",
+              "timestamp": 1797947776458
+            }
+          ],
+          [
+            "execution_success",
+            {
+              "prompt_id": "161c179e-c815-45f3-9305-2b3577398c45",
+              "timestamp": 1797947840978
+            }
+          ]
+        ]
+      },
+      "resume": {
+        "command": [
+          "D:\\Documents\\Republic\\ComfyUI_windows_portable_nvidia\\ComfyUI_windows_portable\\python_embeded\\python.exe",
+          "D:\\Documents\\Republic\\Republic-worktrees\\freebuff-portrait-throughput-1222\\tools\\portraits_ai\\portrait-throughput\\benchmark.py",
+          "run",
+          "--queue",
+          "tools\\portraits_ai\\portrait-throughput\\queue.json",
+          "--work",
+          "D:\\Documents\\Republic\\Portrait-Throughput-1222\\recovery\\client-kill",
+          "--queue-depth",
+          "1",
+          "--port",
+          "8191",
+          "--only",
+          "studio0016",
+          "--stages",
+          "a"
+        ],
+        "returncode": 0,
+        "accepted_this_run": 1,
+        "failed_renders": 0,
+        "job": {
+          "file": "studio0016a.webp",
+          "id": "studio0016",
+          "stage": "a",
+          "status": "accepted",
+          "accepted": true,
+          "skipped": false,
+          "recovered_from_pending": true,
+          "prompt_id": "161c179e-c815-45f3-9305-2b3577398c45",
+          "sha256": "c326366d6ef68b11ae8e78e1454f6ab7b126b68ec90699cda98f1b17135be1b0",
+          "bytes": 40366,
+          "colorfulness": 28.28,
+          "width": 640,
+          "height": 800,
+          "submit_utc": "2026-12-22T13:56:16Z",
+          "completion_utc": "2026-12-22T13:57:21Z",
+          "submit_monotonic": 751118.1714346,
+          "completion_monotonic": 751183.6298758,
+          "completion_seconds": 65.458,
+          "execution_seconds": 64.521,
+          "history_events": [
+            "execution_start",
+            "execution_cached",
+            "execution_success"
+          ]
+        },
+        "history_prompt_ids_before_resume": 38,
+        "history_prompt_ids_after_resume": 38,
+        "no_duplicate_submission": true,
+        "output": {
+          "sha256": "c326366d6ef68b11ae8e78e1454f6ab7b126b68ec90699cda98f1b17135be1b0",
+          "bytes": 40366,
+          "receipt_recovered": true
+        }
+      }
+    },
+    "selective_stage_retries": {
+      "pass": true,
+      "source_arm": "D:\\Documents\\Republic\\Portrait-Throughput-1222\\matrix\\arm-1q",
+      "baseline_outputs": 7,
+      "corrupted_stage": {
+        "file": "studio0015b.webp",
+        "command": [
+          "D:\\Documents\\Republic\\ComfyUI_windows_portable_nvidia\\ComfyUI_windows_portable\\python_embeded\\python.exe",
+          "D:\\Documents\\Republic\\Republic-worktrees\\freebuff-portrait-throughput-1222\\tools\\portraits_ai\\portrait-throughput\\benchmark.py",
+          "run",
+          "--queue",
+          "tools\\portraits_ai\\portrait-throughput\\queue.json",
+          "--work",
+          "D:\\Documents\\Republic\\Portrait-Throughput-1222\\recovery\\selective-retry",
+          "--queue-depth",
+          "1",
+          "--port",
+          "8191",
+          "--only",
+          "studio0015",
+          "--stages",
+          "b"
+        ],
+        "returncode": 0,
+        "accepted_this_run": 1,
+        "failed_renders": 0,
+        "wall_seconds": 73.99,
+        "changed_files": [
+          "studio0015b.webp"
+        ],
+        "untouched_count": 6,
+        "baseline": {
+          "sha256": "af1e8edcc633b6d8e5bdc785d0251e9b9f5f9a2032230155074b8cf8b534bfae",
+          "mtime_ns": 1797945907730663100,
+          "bytes": 45684
+        },
+        "after": {
+          "sha256": "af1e8edcc633b6d8e5bdc785d0251e9b9f5f9a2032230155074b8cf8b534bfae",
+          "mtime_ns": 1797947916525007800,
+          "bytes": 45684
+        },
+        "byte_identical_to_baseline": true,
+        "job": {
+          "file": "studio0015b.webp",
+          "id": "studio0015",
+          "stage": "b",
+          "status": "accepted",
+          "accepted": true,
+          "skipped": false,
+          "recovered_from_pending": false,
+          "prompt_id": "84b25817-00ce-49f8-9e4a-f850eeaee6c4",
+          "sha256": "af1e8edcc633b6d8e5bdc785d0251e9b9f5f9a2032230155074b8cf8b534bfae",
+          "bytes": 45684,
+          "colorfulness": 38.73,
+          "width": 640,
+          "height": 800,
+          "submit_utc": "2026-12-22T13:57:22Z",
+          "completion_utc": "2026-12-22T13:58:36Z",
+          "submit_monotonic": 751184.256111,
+          "completion_monotonic": 751258.245953,
+          "completion_seconds": 73.99,
+          "execution_seconds": 72.838,
+          "history_events": [
+            "execution_start",
+            "execution_cached",
+            "execution_success"
+          ]
+        }
+      },
+      "missing_stage": {
+        "file": "studio0015d.webp",
+        "command": [
+          "D:\\Documents\\Republic\\ComfyUI_windows_portable_nvidia\\ComfyUI_windows_portable\\python_embeded\\python.exe",
+          "D:\\Documents\\Republic\\Republic-worktrees\\freebuff-portrait-throughput-1222\\tools\\portraits_ai\\portrait-throughput\\benchmark.py",
+          "run",
+          "--queue",
+          "tools\\portraits_ai\\portrait-throughput\\queue.json",
+          "--work",
+          "D:\\Documents\\Republic\\Portrait-Throughput-1222\\recovery\\selective-retry",
+          "--queue-depth",
+          "1",
+          "--port",
+          "8191",
+          "--only",
+          "studio0015",
+          "--stages",
+          "d"
+        ],
+        "returncode": 0,
+        "accepted_this_run": 1,
+        "failed_renders": 0,
+        "wall_seconds": 61.457,
+        "changed_files": [
+          "studio0015d.webp"
+        ],
+        "untouched_count": 6,
+        "baseline": {
+          "sha256": "59f1db9d6c6d2f1af8d2eae68acedcb1e1aef9ffa88701a7256c03707ba0ce61",
+          "mtime_ns": 1797945840016368600,
+          "bytes": 45468
+        },
+        "after": {
+          "sha256": "59f1db9d6c6d2f1af8d2eae68acedcb1e1aef9ffa88701a7256c03707ba0ce61",
+          "mtime_ns": 1797947978451344500,
+          "bytes": 45468
+        },
+        "byte_identical_to_baseline": true
+      },
+      "idempotent_resume": {
+        "command": [
+          "D:\\Documents\\Republic\\ComfyUI_windows_portable_nvidia\\ComfyUI_windows_portable\\python_embeded\\python.exe",
+          "D:\\Documents\\Republic\\Republic-worktrees\\freebuff-portrait-throughput-1222\\tools\\portraits_ai\\portrait-throughput\\benchmark.py",
+          "run",
+          "--queue",
+          "tools\\portraits_ai\\portrait-throughput\\queue.json",
+          "--work",
+          "D:\\Documents\\Republic\\Portrait-Throughput-1222\\recovery\\selective-retry",
+          "--queue-depth",
+          "1",
+          "--port",
+          "8191",
+          "--only",
+          "studio0015",
+          "--stages",
+          "b"
+        ],
+        "returncode": 0,
+        "accepted_this_run": 0,
+        "skipped_existing": 1,
+        "failed_renders": 0,
+        "all_outputs_unchanged": true
+      }
+    }
+  },
+  "all_pass": true
+}

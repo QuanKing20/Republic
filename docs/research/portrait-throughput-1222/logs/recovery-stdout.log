@@ -1,0 +1,14 @@
+=== Test A: server /interrupt recovery ===
+Test A pass: True
+=== Test B: producer kill recovery ===
+Test B pass: True
+=== Test C: selective stage retries ===
+Test C pass: True
+{
+  "all_pass": true,
+  "tests": {
+    "interrupted_server_job": true,
+    "producer_kill_recovery": true,
+    "selective_stage_retries": true
+  }
+}
