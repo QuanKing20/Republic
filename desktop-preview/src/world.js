@@ -98,7 +98,7 @@ function worldTick(){if(G.me&&G.me.cit&&G.off>=0&&!G.me.held){G.me.held=1;try{gr
   const owing=pool.filter(x=>favDebt(x.m,sp));
   const pick1=owing.length&&hs(b.id,G.n.q+3)<.7?owing[0]:cand[Math.floor(hs(b.id,G.n.q)*cand.length)],c=pick1.m,close=(c.p==sp.p?.25:-.15)+(c.fac==sp.fac?.2:0)+(b.ag!=null?.3-.18*Math.abs(posOf(c)[b.ag]-posOf(sp)[b.ag]):0)+(c.al==sp.id||sp.al==c.id?.3:0)+(c.int-.5)*.1+mdTie(c,sp)[0];
   const debt=favDebt(c,sp),willing=hs(c.id,b.id+G.n.q)<.45+close;
-  if(willing||(debt&&hs(c.id,b.id+G.n.q+5)<.88)){b.cmt=b.cmt||{};b.cmt[c.id]=1;n++;if(debt)favPaid(debt,b,sp,c);else favOwed(b,sp,c)}
+  if(willing||(debt&&hs(c.id,b.id+G.n.q+5)<.88)){b.cmt=b.cmt||{};b.cmt[c.id]=1;n++;if(debt){debt.called=G.n.q;debt.bill=b.id;buzz("favor",`${nm2(sp)} calls in a favor from ${nm2(c)} on “${b.t}”.`,[sp.id,c.id])}else favOwed(b,sp,c)}
    else if(debt&&hs(c.id,b.id+G.n.q+9)<.55)favBroken(debt,b,sp,c)}
 // (the ledger is pruned each quarter: an unused favor lapses after four years, so old debts stop mattering)
  // 1b) creditors collect: a favor is a vote the creditor can call in when their own bill needs it. The roll call decides
