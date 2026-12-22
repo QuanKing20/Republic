@@ -59,3 +59,14 @@ and run the following from the candidate repository root.
 
 The workflow retains the previous save, campaign and desktop tests. The creator
 check also saves each timeline when REPUBLIC_AGE_SHOTS points to a directory.
+
+## Final visual review
+
+Read youth-review.md and office-review.md together for the two revised age bands.
+The original comparison is preserved at 2038831. The final screen contains seven
+similarity advisories, all within a single person's sequence (four c/d and three d/e).
+The independent review also checked the brightness shift on 3001 b/g. In a
+210 × 125 crop at +286+336, mean facial brightness was 96 versus 99. The
+full-frame difference reflects silver hair and a mustard blazer. No holds.
+The earliest two transitions each went from 19 similarity warnings to zero.
+Use gallery.md for all seven columns, and assignments.md for the handoff.
