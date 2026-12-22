@@ -1,0 +1,23 @@
+{
+  "families": 230,
+  "stages": 1610,
+  "sourceCommit": "1273a42582c2ce146fef4530e7f6c9be4e93ab25",
+  "artisticStatus": "unreviewed",
+  "technicalStatus": "metadata-only; original bytes not read",
+  "artisticCounts": {
+    "accepted": 0,
+    "advisory": 0,
+    "held": 0,
+    "unreviewed": 230
+  },
+  "viewCoverage": {
+    "inventoried": 1610,
+    "contactScreened": 0,
+    "nativeReviewed": 0,
+    "gameReviewed": 0,
+    "accepted": 0,
+    "held": 0
+  },
+  "artisticComplete": false,
+  "integrationStatus": "Not granted by this audit; runtime, saves, browser tests, independent review and merge gates remain separate."
+}

@@ -1,0 +1,814 @@
+{
+  "schema": "republic.portrait-delta-native-review/1",
+  "reviewer": "/root/portrait_visual_review",
+  "reviewDate": "2026-12-22",
+  "coverage": {
+    "families": 3,
+    "nativeDeltaStagesViewed": 21,
+    "nativeCollisionImagesViewedSeparately": 2,
+    "gitBlobVerifiedNativeDeltaFiles": 21,
+    "gitBlobVerifiedAdditionalCollisionFile": 1,
+    "sourceTextFilesVerifiedAgainstGitBlob": 9,
+    "actualGameViews": 0,
+    "finalArtisticAccepted": 0
+  },
+  "limits": [
+    "All three explicit pface.js chronologies were read at their exact commits and are abcdefg; alphabetical order was not presumed.",
+    "All seven native stages were visually displayed for each of the three delta families. Anatomy, identity, relative age, style and framing were checked.",
+    "This is source-native asset review. No browser rendering, actual age transition, opened NPC dossier, deployment or production acceptance was verified.",
+    "Hair color, face asymmetry, wrinkle counts and source resolution are not standalone failure rules.",
+    "The old studio2041 collision was identified and left untouched. No runtime art, code or catalog edits were made."
+  ],
+  "families": [
+    {
+      "id": "studio2043",
+      "sourceCommit": "7fffdac716efc0faa5a7b58267c7977616a71409",
+      "chronology": "abcdefg",
+      "catalogEntry": {
+        "i": "studio2043",
+        "g": 0,
+        "sk": [
+          2,
+          3
+        ],
+        "hc": 2,
+        "fh": 0,
+        "gl": 0,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "n": 7
+      },
+      "sourceBindings": [
+        {
+          "path": "pface.js",
+          "sha256": "d51a54e5b4590f5d9394bffeadac9ad936319095297c58a6c34db91a7b44b33f",
+          "gitBlobSha": "d38f7958299137a22d23edc566ad4e4ae727afc2",
+          "displayUrl": "https://github.com/QuanKing20/Republic/blob/7fffdac716efc0faa5a7b58267c7977616a71409/desktop-preview/src/pface.js"
+        },
+        {
+          "path": "overlay-catalog.js",
+          "sha256": "36d02c9760b746789b96b33623ea76d0f7d24549c679bc7482cfdb55b96282bd",
+          "gitBlobSha": "b9fbd73ed72e89691b031d84297d29cf4dc738bf",
+          "displayUrl": "https://github.com/QuanKing20/Republic/blob/7fffdac716efc0faa5a7b58267c7977616a71409/desktop-preview/assets/portraits/overlay-catalog.js"
+        },
+        {
+          "path": "index.js",
+          "sha256": "c4df5294a4c703c53ab1faf0f7f9f1085a185e7297786cc115582496f9b7a866",
+          "gitBlobSha": "70836aa3c157c582064c665bdbdbd55e0f02e1ba",
+          "displayUrl": "https://github.com/QuanKing20/Republic/blob/7fffdac716efc0faa5a7b58267c7977616a71409/desktop-preview/assets/portraits/index.js"
+        }
+      ],
+      "nativeScreening": "no-material-issue-seen",
+      "observations": "All seven native stages retain recognizable eyes, nose, lips, freckles, chin/cheek marks, curled hair, navy jacket and cream blouse. Face and neck age cues progress coherently. No conspicuous anatomy, identity, background seam or destructive framing defect seen.",
+      "nativeStagesViewed": 7,
+      "advisories": [],
+      "stages": [
+        {
+          "id": "studio2043",
+          "suffix": "a",
+          "path": "desktop-preview/assets/portraits/studio2043a.webp",
+          "sourceCommit": "7fffdac716efc0faa5a7b58267c7977616a71409",
+          "encoding": "base64",
+          "sha": "bf3b189d6378036f8c78249f49496371d7c92d37",
+          "display_url": "https://github.com/QuanKing20/Republic/blob/7fffdac716efc0faa5a7b58267c7977616a71409/desktop-preview/assets/portraits/studio2043a.webp",
+          "display_title": "studio2043a.webp",
+          "sha256": "16a53aec510d949d79a465f420634c6e18c3b703cceaa1edccc035cec0cba57d",
+          "bytes": 111442,
+          "dimensions": {
+            "width": 780,
+            "height": 975
+          },
+          "localPath": "portrait-refinement-1222/evidence/delta-native/studio2043/studio2043a.webp",
+          "bandIndex": 0,
+          "ageBand": "18–24",
+          "visuallyViewedNative": true,
+          "observation": "Youthful face, freckled skin and curled red hair; visible ear, eyes, nose and lips appear coherent. No conspicuous malformed feature seen.",
+          "actualGameStatus": "unreviewed",
+          "finalArtisticAcceptance": "not-granted"
+        },
+        {
+          "id": "studio2043",
+          "suffix": "b",
+          "path": "desktop-preview/assets/portraits/studio2043b.webp",
+          "sourceCommit": "7fffdac716efc0faa5a7b58267c7977616a71409",
+          "encoding": "base64",
+          "sha": "13a8122bd39f490d6ae6d9e04b205a8cde066e26",
+          "display_url": "https://github.com/QuanKing20/Republic/blob/7fffdac716efc0faa5a7b58267c7977616a71409/desktop-preview/assets/portraits/studio2043b.webp",
+          "display_title": "studio2043b.webp",
+          "sha256": "26bea7d004e5c3f83c07f3efec47af11c5aa4a0a249fb97ae9e5c19cd390f1ea",
+          "bytes": 112800,
+          "dimensions": {
+            "width": 780,
+            "height": 975
+          },
+          "localPath": "portrait-refinement-1222/evidence/delta-native/studio2043/studio2043b.webp",
+          "bandIndex": 1,
+          "ageBand": "25–34",
+          "visuallyViewedNative": true,
+          "observation": "Recognizable face and hair maintained, with slightly stronger eye/cheek definition than a. Pose and framing remain close.",
+          "actualGameStatus": "unreviewed",
+          "finalArtisticAcceptance": "not-granted"
+        },
+        {
+          "id": "studio2043",
+          "suffix": "c",
+          "path": "desktop-preview/assets/portraits/studio2043c.webp",
+          "sourceCommit": "7fffdac716efc0faa5a7b58267c7977616a71409",
+          "encoding": "base64",
+          "sha": "5cc3770858e9dd22f5aa737cf5b0e5af0d3c1391",
+          "display_url": "https://github.com/QuanKing20/Republic/blob/7fffdac716efc0faa5a7b58267c7977616a71409/desktop-preview/assets/portraits/studio2043c.webp",
+          "display_title": "studio2043c.webp",
+          "sha256": "1af753616f40218e6568faaba6cea59a76de0197200f29772ce5d70f127c47b0",
+          "bytes": 95072,
+          "dimensions": {
+            "width": 780,
+            "height": 975
+          },
+          "localPath": "portrait-refinement-1222/evidence/delta-native/studio2043/studio2043c.webp",
+          "bandIndex": 2,
+          "ageBand": "35–44",
+          "visuallyViewedNative": true,
+          "observation": "Fine facial and under-eye detail increases while eye direction, freckles and recognizable structure remain coherent with b.",
+          "actualGameStatus": "unreviewed",
+          "finalArtisticAcceptance": "not-granted"
+        },
+        {
+          "id": "studio2043",
+          "suffix": "d",
+          "path": "desktop-preview/assets/portraits/studio2043d.webp",
+          "sourceCommit": "7fffdac716efc0faa5a7b58267c7977616a71409",
+          "encoding": "base64",
+          "sha": "70b36855d8fceb60ac678eb7f5e5031ad7ff7374",
+          "display_url": "https://github.com/QuanKing20/Republic/blob/7fffdac716efc0faa5a7b58267c7977616a71409/desktop-preview/assets/portraits/studio2043d.webp",
+          "display_title": "studio2043d.webp",
+          "sha256": "346849c5028d60b3120ae7c8cd2625ba584532afc3e69b04841382be077478f6",
+          "bytes": 104048,
+          "dimensions": {
+            "width": 780,
+            "height": 975
+          },
+          "localPath": "portrait-refinement-1222/evidence/delta-native/studio2043/studio2043d.webp",
+          "bandIndex": 3,
+          "ageBand": "45–54",
+          "visuallyViewedNative": true,
+          "observation": "Stronger face/neck creasing and limited front hair graying extend the earlier stages. No conspicuous identity or crop break seen.",
+          "actualGameStatus": "unreviewed",
+          "finalArtisticAcceptance": "not-granted"
+        },
+        {
+          "id": "studio2043",
+          "suffix": "e",
+          "path": "desktop-preview/assets/portraits/studio2043e.webp",
+          "sourceCommit": "7fffdac716efc0faa5a7b58267c7977616a71409",
+          "encoding": "base64",
+          "sha": "28fe90cdc4a3babe9eb6fea6a816a549956b6578",
+          "display_url": "https://github.com/QuanKing20/Republic/blob/7fffdac716efc0faa5a7b58267c7977616a71409/desktop-preview/assets/portraits/studio2043e.webp",
+          "display_title": "studio2043e.webp",
+          "sha256": "5a3745d69dc389938e4d1e96445ec1621e5be5e04f11f4fff0a2220163c00047",
+          "bytes": 109900,
+          "dimensions": {
+            "width": 780,
+            "height": 975
+          },
+          "localPath": "portrait-refinement-1222/evidence/delta-native/studio2043/studio2043e.webp",
+          "bandIndex": 4,
+          "ageBand": "55–64",
+          "visuallyViewedNative": true,
+          "observation": "Face/neck aging and hair transition continue plausibly. Painted jacket and background remain coherent with d.",
+          "actualGameStatus": "unreviewed",
+          "finalArtisticAcceptance": "not-granted"
+        },
+        {
+          "id": "studio2043",
+          "suffix": "f",
+          "path": "desktop-preview/assets/portraits/studio2043f.webp",
+          "sourceCommit": "7fffdac716efc0faa5a7b58267c7977616a71409",
+          "encoding": "base64",
+          "sha": "64f1a73981ed8cd214c722a240c26b27da4d08e2",
+          "display_url": "https://github.com/QuanKing20/Republic/blob/7fffdac716efc0faa5a7b58267c7977616a71409/desktop-preview/assets/portraits/studio2043f.webp",
+          "display_title": "studio2043f.webp",
+          "sha256": "2387796fabc2b2da6b6c5864bc67e94b317d5f44d20439b37ed90e53a0a7dafa",
+          "bytes": 112632,
+          "dimensions": {
+            "width": 780,
+            "height": 975
+          },
+          "localPath": "portrait-refinement-1222/evidence/delta-native/studio2043/studio2043f.webp",
+          "bandIndex": 5,
+          "ageBand": "65–74",
+          "visuallyViewedNative": true,
+          "observation": "Older eye/cheek/neck detail and fuller gray curls retain identity. Hair-volume change alone is not treated as a defect.",
+          "actualGameStatus": "unreviewed",
+          "finalArtisticAcceptance": "not-granted"
+        },
+        {
+          "id": "studio2043",
+          "suffix": "g",
+          "path": "desktop-preview/assets/portraits/studio2043g.webp",
+          "sourceCommit": "7fffdac716efc0faa5a7b58267c7977616a71409",
+          "encoding": "base64",
+          "sha": "22760019e3cd13c8a461746ee4b361e42a4bdf98",
+          "display_url": "https://github.com/QuanKing20/Republic/blob/7fffdac716efc0faa5a7b58267c7977616a71409/desktop-preview/assets/portraits/studio2043g.webp",
+          "display_title": "studio2043g.webp",
+          "sha256": "a588feafa78757d75b41e5ef0be61be731dcf3555683583b5ca1d1fa6fee86f3",
+          "bytes": 178146,
+          "dimensions": {
+            "width": 1120,
+            "height": 1400
+          },
+          "localPath": "portrait-refinement-1222/evidence/delta-native/studio2043/studio2043g.webp",
+          "bandIndex": 6,
+          "ageBand": "75+",
+          "visuallyViewedNative": true,
+          "observation": "Strong old-age facial/neck detail follows f while retaining recognizable face, skin marks and costume. Higher source dimensions are not used as a quality score.",
+          "actualGameStatus": "unreviewed",
+          "finalArtisticAcceptance": "not-granted"
+        }
+      ],
+      "actualGameStatus": "unreviewed",
+      "finalArtisticAcceptance": "not-granted"
+    },
+    {
+      "id": "studio2044",
+      "sourceCommit": "9dff2f78dbb4e83be2b89d42312294f400bee0b2",
+      "chronology": "abcdefg",
+      "catalogEntry": {
+        "i": "studio2044",
+        "g": 0,
+        "sk": [
+          5,
+          6
+        ],
+        "hc": 0,
+        "fh": 0,
+        "gl": 0,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "n": 7
+      },
+      "sourceBindings": [
+        {
+          "path": "pface.js",
+          "sha256": "3fc410545742485ba48deb95032de9ee5707d2124af5cada99343ca80e967159",
+          "gitBlobSha": "86ea6a1229f51eb8bc951d64c522a986595af7ad",
+          "displayUrl": "https://github.com/QuanKing20/Republic/blob/9dff2f78dbb4e83be2b89d42312294f400bee0b2/desktop-preview/src/pface.js"
+        },
+        {
+          "path": "overlay-catalog.js",
+          "sha256": "36d02c9760b746789b96b33623ea76d0f7d24549c679bc7482cfdb55b96282bd",
+          "gitBlobSha": "b9fbd73ed72e89691b031d84297d29cf4dc738bf",
+          "displayUrl": "https://github.com/QuanKing20/Republic/blob/9dff2f78dbb4e83be2b89d42312294f400bee0b2/desktop-preview/assets/portraits/overlay-catalog.js"
+        },
+        {
+          "path": "index.js",
+          "sha256": "fa6dd0a1ecd694b992a3ff88f8932693ee9ff388f68e48e9884167963c1d6021",
+          "gitBlobSha": "56f4b9560ae8ce4c44f36f79965064195a8462f1",
+          "displayUrl": "https://github.com/QuanKing20/Republic/blob/9dff2f78dbb4e83be2b89d42312294f400bee0b2/desktop-preview/assets/portraits/index.js"
+        }
+      ],
+      "nativeScreening": "advisory",
+      "observations": "All seven native stages retain the recognizable face, parted curls, gold stud, burgundy jacket and cream blouse. The repaired-looking c and oldest g fit the identity and painting style. No new conspicuous anatomy or identity blocker found. The d/e transition has a mild difference in facial finish to check at real game size.",
+      "nativeStagesViewed": 7,
+      "advisories": [
+        {
+          "suffixes": [
+            "d",
+            "e"
+          ],
+          "severity": "advisory",
+          "confidence": "moderate",
+          "reason": "The d→e facial finish is not perfectly even: e appears slightly smoother around parts of the cheek/forehead despite additional gray hair. Both retain age cues. Check at identical actual game display size; do not regenerate solely to force every wrinkle or gray strand to increase.",
+          "sourceCommit": "9dff2f78dbb4e83be2b89d42312294f400bee0b2",
+          "stageBindings": [
+            {
+              "file": "desktop-preview/assets/portraits/studio2044d.webp",
+              "sha256": "c83b4097641bc5caf30b49ca249f2b7176228586da94640b9ace866610bbb40e",
+              "ageBand": "45–54"
+            },
+            {
+              "file": "desktop-preview/assets/portraits/studio2044e.webp",
+              "sha256": "c24d5da6d68459917514a2e85fd7f8854eab346e9611f5fdbf199ef875726e62",
+              "ageBand": "55–64"
+            }
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "id": "studio2044",
+          "suffix": "a",
+          "path": "desktop-preview/assets/portraits/studio2044a.webp",
+          "sourceCommit": "9dff2f78dbb4e83be2b89d42312294f400bee0b2",
+          "encoding": "base64",
+          "sha": "53d21b841bb573a9869ee6cd010d589c73e1de01",
+          "display_url": "https://github.com/QuanKing20/Republic/blob/9dff2f78dbb4e83be2b89d42312294f400bee0b2/desktop-preview/assets/portraits/studio2044a.webp",
+          "display_title": "studio2044a.webp",
+          "sha256": "09c875fa7c31fddee0e574136964c4988ee5dd5beb662f465212d94445b958f4",
+          "bytes": 106214,
+          "dimensions": {
+            "width": 780,
+            "height": 975
+          },
+          "localPath": "portrait-refinement-1222/evidence/delta-native/studio2044/studio2044a.webp",
+          "bandIndex": 0,
+          "ageBand": "18–24",
+          "visuallyViewedNative": true,
+          "observation": "Youthful face and parted curls with one visible gold stud. Eyes, nose, lips and ear appear coherent; framing is usable at native source size.",
+          "actualGameStatus": "unreviewed",
+          "finalArtisticAcceptance": "not-granted"
+        },
+        {
+          "id": "studio2044",
+          "suffix": "b",
+          "path": "desktop-preview/assets/portraits/studio2044b.webp",
+          "sourceCommit": "9dff2f78dbb4e83be2b89d42312294f400bee0b2",
+          "encoding": "base64",
+          "sha": "1dc02abc2d205d47e660dcc83a06d73b5a207ec9",
+          "display_url": "https://github.com/QuanKing20/Republic/blob/9dff2f78dbb4e83be2b89d42312294f400bee0b2/desktop-preview/assets/portraits/studio2044b.webp",
+          "display_title": "studio2044b.webp",
+          "sha256": "a7447b2fec7cf0f782f2f84ba5144f0313e78734828fcc53b8553f19e203382f",
+          "bytes": 110732,
+          "dimensions": {
+            "width": 780,
+            "height": 975
+          },
+          "localPath": "portrait-refinement-1222/evidence/delta-native/studio2044/studio2044b.webp",
+          "bandIndex": 1,
+          "ageBand": "25–34",
+          "visuallyViewedNative": true,
+          "observation": "Recognizable face and pose retained with additional fine eye/cheek definition. No obvious malformed ear, hair boundary or eye conflict seen.",
+          "actualGameStatus": "unreviewed",
+          "finalArtisticAcceptance": "not-granted"
+        },
+        {
+          "id": "studio2044",
+          "suffix": "c",
+          "path": "desktop-preview/assets/portraits/studio2044c.webp",
+          "sourceCommit": "9dff2f78dbb4e83be2b89d42312294f400bee0b2",
+          "encoding": "base64",
+          "sha": "514dd7b8ec6860ecf1a5f9d3243da9eaf55a1a60",
+          "display_url": "https://github.com/QuanKing20/Republic/blob/9dff2f78dbb4e83be2b89d42312294f400bee0b2/desktop-preview/assets/portraits/studio2044c.webp",
+          "display_title": "studio2044c.webp",
+          "sha256": "05745bf93d01818b65b76eefaf6e3c8c3cb37822d8ce400310fa251bc78b7b70",
+          "bytes": 173228,
+          "dimensions": {
+            "width": 1120,
+            "height": 1400
+          },
+          "localPath": "portrait-refinement-1222/evidence/delta-native/studio2044/studio2044c.webp",
+          "bandIndex": 2,
+          "ageBand": "35–44",
+          "visuallyViewedNative": true,
+          "observation": "Native 1120×1400 stage retains recognizable eyes, nose, lips, earring and costume, with more facial detail than b. No new conspicuous identity drift seen.",
+          "actualGameStatus": "unreviewed",
+          "finalArtisticAcceptance": "not-granted"
+        },
+        {
+          "id": "studio2044",
+          "suffix": "d",
+          "path": "desktop-preview/assets/portraits/studio2044d.webp",
+          "sourceCommit": "9dff2f78dbb4e83be2b89d42312294f400bee0b2",
+          "encoding": "base64",
+          "sha": "cc4f0d8580a74fcfa5791fe9dec05e0c362792d1",
+          "display_url": "https://github.com/QuanKing20/Republic/blob/9dff2f78dbb4e83be2b89d42312294f400bee0b2/desktop-preview/assets/portraits/studio2044d.webp",
+          "display_title": "studio2044d.webp",
+          "sha256": "c83b4097641bc5caf30b49ca249f2b7176228586da94640b9ace866610bbb40e",
+          "bytes": 112234,
+          "dimensions": {
+            "width": 780,
+            "height": 975
+          },
+          "localPath": "portrait-refinement-1222/evidence/delta-native/studio2044/studio2044d.webp",
+          "bandIndex": 3,
+          "ageBand": "45–54",
+          "visuallyViewedNative": true,
+          "observation": "Stronger forehead/eye/cheek creasing and slight graying provide readable middle-age cues. Face and pose remain coherent.",
+          "actualGameStatus": "unreviewed",
+          "finalArtisticAcceptance": "not-granted"
+        },
+        {
+          "id": "studio2044",
+          "suffix": "e",
+          "path": "desktop-preview/assets/portraits/studio2044e.webp",
+          "sourceCommit": "9dff2f78dbb4e83be2b89d42312294f400bee0b2",
+          "encoding": "base64",
+          "sha": "fba09217254f1b97f6ffe487017306485fa5713e",
+          "display_url": "https://github.com/QuanKing20/Republic/blob/9dff2f78dbb4e83be2b89d42312294f400bee0b2/desktop-preview/assets/portraits/studio2044e.webp",
+          "display_title": "studio2044e.webp",
+          "sha256": "c24d5da6d68459917514a2e85fd7f8854eab346e9611f5fdbf199ef875726e62",
+          "bytes": 115166,
+          "dimensions": {
+            "width": 780,
+            "height": 975
+          },
+          "localPath": "portrait-refinement-1222/evidence/delta-native/studio2044/studio2044e.webp",
+          "bandIndex": 4,
+          "ageBand": "55–64",
+          "visuallyViewedNative": true,
+          "observation": "More gray curls and older neck cues remain plausible, while the cheek/forehead finish is slightly smoother than d. This is a mild finish advisory rather than a demonstrated anatomy or severe age failure.",
+          "actualGameStatus": "unreviewed",
+          "finalArtisticAcceptance": "not-granted"
+        },
+        {
+          "id": "studio2044",
+          "suffix": "f",
+          "path": "desktop-preview/assets/portraits/studio2044f.webp",
+          "sourceCommit": "9dff2f78dbb4e83be2b89d42312294f400bee0b2",
+          "encoding": "base64",
+          "sha": "994cc0d5c7e4a7ccb36b825c04e6edc6132ac4e1",
+          "display_url": "https://github.com/QuanKing20/Republic/blob/9dff2f78dbb4e83be2b89d42312294f400bee0b2/desktop-preview/assets/portraits/studio2044f.webp",
+          "display_title": "studio2044f.webp",
+          "sha256": "453ca61a10a8def068a597e558ff965f5b6a2f901357dc6423ebf4e014259618",
+          "bytes": 124062,
+          "dimensions": {
+            "width": 780,
+            "height": 975
+          },
+          "localPath": "portrait-refinement-1222/evidence/delta-native/studio2044/studio2044f.webp",
+          "bandIndex": 5,
+          "ageBand": "65–74",
+          "visuallyViewedNative": true,
+          "observation": "Substantially stronger facial and neck aging follows e. Recognizable eyes, mouth, curls and costume remain coherent.",
+          "actualGameStatus": "unreviewed",
+          "finalArtisticAcceptance": "not-granted"
+        },
+        {
+          "id": "studio2044",
+          "suffix": "g",
+          "path": "desktop-preview/assets/portraits/studio2044g.webp",
+          "sourceCommit": "9dff2f78dbb4e83be2b89d42312294f400bee0b2",
+          "encoding": "base64",
+          "sha": "f7ea810e0e8bab733561f6d46f4da7ac46ef6948",
+          "display_url": "https://github.com/QuanKing20/Republic/blob/9dff2f78dbb4e83be2b89d42312294f400bee0b2/desktop-preview/assets/portraits/studio2044g.webp",
+          "display_title": "studio2044g.webp",
+          "sha256": "d77f5039ef93f16ea215285fb2ad0b1c44e7d21f8957931dadf57ba8bb0d3b97",
+          "bytes": 239776,
+          "dimensions": {
+            "width": 1120,
+            "height": 1400
+          },
+          "localPath": "portrait-refinement-1222/evidence/delta-native/studio2044/studio2044g.webp",
+          "bandIndex": 6,
+          "ageBand": "75+",
+          "visuallyViewedNative": true,
+          "observation": "Native 1120×1400 stage carries stronger age cues across both face and neck, retaining the recognizable identity, ear/stud and costume. No new conspicuous anatomy or crop defect seen.",
+          "actualGameStatus": "unreviewed",
+          "finalArtisticAcceptance": "not-granted"
+        }
+      ],
+      "actualGameStatus": "unreviewed",
+      "finalArtisticAcceptance": "not-granted"
+    },
+    {
+      "id": "studio2142",
+      "sourceCommit": "87a5a69266dfdd18cabf447fb70db963378d2e43",
+      "chronology": "abcdefg",
+      "catalogEntry": {
+        "i": "studio2142",
+        "g": 0,
+        "sk": [
+          4,
+          5
+        ],
+        "hc": 0,
+        "fh": 0,
+        "gl": 0,
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "n": 7
+      },
+      "sourceBindings": [
+        {
+          "path": "pface.js",
+          "sha256": "58300fb2000258ca238a07b5c00dcd8f530839ac5471b3992eaf17d9051975c6",
+          "gitBlobSha": "f784f822fd8f000c0995b0b0505dd53a50aa930e",
+          "displayUrl": "https://github.com/QuanKing20/Republic/blob/87a5a69266dfdd18cabf447fb70db963378d2e43/desktop-preview/src/pface.js"
+        },
+        {
+          "path": "overlay-catalog.js",
+          "sha256": "36d02c9760b746789b96b33623ea76d0f7d24549c679bc7482cfdb55b96282bd",
+          "gitBlobSha": "b9fbd73ed72e89691b031d84297d29cf4dc738bf",
+          "displayUrl": "https://github.com/QuanKing20/Republic/blob/87a5a69266dfdd18cabf447fb70db963378d2e43/desktop-preview/assets/portraits/overlay-catalog.js"
+        },
+        {
+          "path": "index.js",
+          "sha256": "eaf6af240b81561e8d94ff3f8c8eec09ca86f78e0a2ae81d51447db855ab7d7c",
+          "gitBlobSha": "ff717cab14938843e079c625f19e34c191c7638f",
+          "displayUrl": "https://github.com/QuanKing20/Republic/blob/87a5a69266dfdd18cabf447fb70db963378d2e43/desktop-preview/assets/portraits/index.js"
+        }
+      ],
+      "nativeScreening": "advisory",
+      "observations": "All seven native stages retain the recognizable frontal face, curls, two studs, navy jacket and cream blouse. Later face/neck aging is coherent; no conspicuous anatomy or identity blocker found. Early a/c age distinction is subtle, and b/d use slightly different pose/face occupancy. These are bounded continuity advisories, not a final acceptance or automatic replacement requirement.",
+      "nativeStagesViewed": 7,
+      "advisories": [
+        {
+          "suffixes": [
+            "a",
+            "b",
+            "c"
+          ],
+          "severity": "advisory",
+          "confidence": "moderate",
+          "reason": "a and c are visually close in pose and facial fullness; c has only subtle added aging. Confirm the intended early-age distinction in the game, without assuming every decade needs heavy wrinkles.",
+          "sourceCommit": "87a5a69266dfdd18cabf447fb70db963378d2e43",
+          "stageBindings": [
+            {
+              "file": "desktop-preview/assets/portraits/studio2142a.webp",
+              "sha256": "440337f9b10788a863b80ae5b26a6064f23d70e7fd609954af35d0505873cda4",
+              "ageBand": "18–24"
+            },
+            {
+              "file": "desktop-preview/assets/portraits/studio2142b.webp",
+              "sha256": "14d5efec7518658bf96d41796d0cbdb75ca4550be3319d32f2b5d2956573bef5",
+              "ageBand": "25–34"
+            },
+            {
+              "file": "desktop-preview/assets/portraits/studio2142c.webp",
+              "sha256": "71d5ea74feb6b04bcff935e8b32c44f019764cf360e01a3d5d554e6c69110150",
+              "ageBand": "35–44"
+            }
+          ]
+        },
+        {
+          "suffixes": [
+            "b",
+            "c",
+            "d"
+          ],
+          "severity": "advisory",
+          "confidence": "moderate",
+          "reason": "The b/d face presentation and neckline differ modestly from a/c/e. Check transition stability at fixed display size; no destructive crop or categorical identity change is established.",
+          "sourceCommit": "87a5a69266dfdd18cabf447fb70db963378d2e43",
+          "stageBindings": [
+            {
+              "file": "desktop-preview/assets/portraits/studio2142b.webp",
+              "sha256": "14d5efec7518658bf96d41796d0cbdb75ca4550be3319d32f2b5d2956573bef5",
+              "ageBand": "25–34"
+            },
+            {
+              "file": "desktop-preview/assets/portraits/studio2142c.webp",
+              "sha256": "71d5ea74feb6b04bcff935e8b32c44f019764cf360e01a3d5d554e6c69110150",
+              "ageBand": "35–44"
+            },
+            {
+              "file": "desktop-preview/assets/portraits/studio2142d.webp",
+              "sha256": "82795de8fed9b7385f0596e07d3b555a1995a3fed55fd7951c22e23181bf1170",
+              "ageBand": "45–54"
+            }
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "id": "studio2142",
+          "suffix": "a",
+          "path": "desktop-preview/assets/portraits/studio2142a.webp",
+          "sourceCommit": "87a5a69266dfdd18cabf447fb70db963378d2e43",
+          "encoding": "base64",
+          "sha": "7eecf093d34e8cd890cb62baaa2a304855117ac2",
+          "display_url": "https://github.com/QuanKing20/Republic/blob/87a5a69266dfdd18cabf447fb70db963378d2e43/desktop-preview/assets/portraits/studio2142a.webp",
+          "display_title": "studio2142a.webp",
+          "sha256": "440337f9b10788a863b80ae5b26a6064f23d70e7fd609954af35d0505873cda4",
+          "bytes": 78574,
+          "dimensions": {
+            "width": 780,
+            "height": 975
+          },
+          "localPath": "portrait-refinement-1222/evidence/delta-native/studio2142/studio2142a.webp",
+          "bandIndex": 0,
+          "ageBand": "18–24",
+          "visuallyViewedNative": true,
+          "observation": "Youthful frontal face, full curls and two studs. Eyes, nose and lips appear coherent; no conspicuous anatomy defect seen.",
+          "actualGameStatus": "unreviewed",
+          "finalArtisticAcceptance": "not-granted"
+        },
+        {
+          "id": "studio2142",
+          "suffix": "b",
+          "path": "desktop-preview/assets/portraits/studio2142b.webp",
+          "sourceCommit": "87a5a69266dfdd18cabf447fb70db963378d2e43",
+          "encoding": "base64",
+          "sha": "289ef0d7a5ec15650db367efedc5e880b3853f77",
+          "display_url": "https://github.com/QuanKing20/Republic/blob/87a5a69266dfdd18cabf447fb70db963378d2e43/desktop-preview/assets/portraits/studio2142b.webp",
+          "display_title": "studio2142b.webp",
+          "sha256": "14d5efec7518658bf96d41796d0cbdb75ca4550be3319d32f2b5d2956573bef5",
+          "bytes": 85398,
+          "dimensions": {
+            "width": 780,
+            "height": 975
+          },
+          "localPath": "portrait-refinement-1222/evidence/delta-native/studio2142/studio2142b.webp",
+          "bandIndex": 1,
+          "ageBand": "25–34",
+          "visuallyViewedNative": true,
+          "observation": "Recognizable face remains, with slightly narrower/longer face presentation and different neckline/pose from a. This creates modest framing variation rather than definite identity drift.",
+          "actualGameStatus": "unreviewed",
+          "finalArtisticAcceptance": "not-granted"
+        },
+        {
+          "id": "studio2142",
+          "suffix": "c",
+          "path": "desktop-preview/assets/portraits/studio2142c.webp",
+          "sourceCommit": "87a5a69266dfdd18cabf447fb70db963378d2e43",
+          "encoding": "base64",
+          "sha": "def543210d7667f37e3ba03b4ac7bf9174d4444a",
+          "display_url": "https://github.com/QuanKing20/Republic/blob/87a5a69266dfdd18cabf447fb70db963378d2e43/desktop-preview/assets/portraits/studio2142c.webp",
+          "display_title": "studio2142c.webp",
+          "sha256": "71d5ea74feb6b04bcff935e8b32c44f019764cf360e01a3d5d554e6c69110150",
+          "bytes": 65952,
+          "dimensions": {
+            "width": 780,
+            "height": 975
+          },
+          "localPath": "portrait-refinement-1222/evidence/delta-native/studio2142/studio2142c.webp",
+          "bandIndex": 2,
+          "ageBand": "35–44",
+          "visuallyViewedNative": true,
+          "observation": "Close in pose and facial fullness to a, with modest additional under-eye and cheek detail. The 18–24 to 35–44 distinction is subtle; no exact-age failure is asserted.",
+          "actualGameStatus": "unreviewed",
+          "finalArtisticAcceptance": "not-granted"
+        },
+        {
+          "id": "studio2142",
+          "suffix": "d",
+          "path": "desktop-preview/assets/portraits/studio2142d.webp",
+          "sourceCommit": "87a5a69266dfdd18cabf447fb70db963378d2e43",
+          "encoding": "base64",
+          "sha": "4af6941e212a69660eac9681462f93bc16c375b0",
+          "display_url": "https://github.com/QuanKing20/Republic/blob/87a5a69266dfdd18cabf447fb70db963378d2e43/desktop-preview/assets/portraits/studio2142d.webp",
+          "display_title": "studio2142d.webp",
+          "sha256": "82795de8fed9b7385f0596e07d3b555a1995a3fed55fd7951c22e23181bf1170",
+          "bytes": 71310,
+          "dimensions": {
+            "width": 780,
+            "height": 975
+          },
+          "localPath": "portrait-refinement-1222/evidence/delta-native/studio2142/studio2142d.webp",
+          "bandIndex": 3,
+          "ageBand": "45–54",
+          "visuallyViewedNative": true,
+          "observation": "Additional facial creasing and limited graying provide readable middle-age cues. Pose/face occupancy is closer to b than c, creating a mild visual alternation.",
+          "actualGameStatus": "unreviewed",
+          "finalArtisticAcceptance": "not-granted"
+        },
+        {
+          "id": "studio2142",
+          "suffix": "e",
+          "path": "desktop-preview/assets/portraits/studio2142e.webp",
+          "sourceCommit": "87a5a69266dfdd18cabf447fb70db963378d2e43",
+          "encoding": "base64",
+          "sha": "489ec41d9c173230e047b1bee23083130343827f",
+          "display_url": "https://github.com/QuanKing20/Republic/blob/87a5a69266dfdd18cabf447fb70db963378d2e43/desktop-preview/assets/portraits/studio2142e.webp",
+          "display_title": "studio2142e.webp",
+          "sha256": "89c5d668e0d06d129785da7d7e6a424b88732d2aa436724f67865ead8190f887",
+          "bytes": 77062,
+          "dimensions": {
+            "width": 780,
+            "height": 975
+          },
+          "localPath": "portrait-refinement-1222/evidence/delta-native/studio2142/studio2142e.webp",
+          "bandIndex": 4,
+          "ageBand": "55–64",
+          "visuallyViewedNative": true,
+          "observation": "Additional skin/neck detail and gray strands extend the sequence. Recognizable eyes, nose, smile and studs remain coherent.",
+          "actualGameStatus": "unreviewed",
+          "finalArtisticAcceptance": "not-granted"
+        },
+        {
+          "id": "studio2142",
+          "suffix": "f",
+          "path": "desktop-preview/assets/portraits/studio2142f.webp",
+          "sourceCommit": "87a5a69266dfdd18cabf447fb70db963378d2e43",
+          "encoding": "base64",
+          "sha": "64d1c4bfbac63a1e0692140a37a4c1aec4b3d59f",
+          "display_url": "https://github.com/QuanKing20/Republic/blob/87a5a69266dfdd18cabf447fb70db963378d2e43/desktop-preview/assets/portraits/studio2142f.webp",
+          "display_title": "studio2142f.webp",
+          "sha256": "f3018c9c3133534fa0075a74a344b0cb8fbda1a1b5b2e164010769e46df9cf3c",
+          "bytes": 98252,
+          "dimensions": {
+            "width": 780,
+            "height": 975
+          },
+          "localPath": "portrait-refinement-1222/evidence/delta-native/studio2142/studio2142f.webp",
+          "bandIndex": 5,
+          "ageBand": "65–74",
+          "visuallyViewedNative": true,
+          "observation": "Older face and neck cues and gray curls retain the same recognizable identity. No conspicuous eye conflict or malformed jewelry seen.",
+          "actualGameStatus": "unreviewed",
+          "finalArtisticAcceptance": "not-granted"
+        },
+        {
+          "id": "studio2142",
+          "suffix": "g",
+          "path": "desktop-preview/assets/portraits/studio2142g.webp",
+          "sourceCommit": "87a5a69266dfdd18cabf447fb70db963378d2e43",
+          "encoding": "base64",
+          "sha": "1137f382eb6e34c2668dfad5fdc12d5423fdb177",
+          "display_url": "https://github.com/QuanKing20/Republic/blob/87a5a69266dfdd18cabf447fb70db963378d2e43/desktop-preview/assets/portraits/studio2142g.webp",
+          "display_title": "studio2142g.webp",
+          "sha256": "e74a4ec1127dd8c124223d43d31729d9868f295d0ab3da0aa383da6ebbd30c25",
+          "bytes": 159062,
+          "dimensions": {
+            "width": 1120,
+            "height": 1400
+          },
+          "localPath": "portrait-refinement-1222/evidence/delta-native/studio2142/studio2142g.webp",
+          "bandIndex": 6,
+          "ageBand": "75+",
+          "visuallyViewedNative": true,
+          "observation": "Stronger eye/cheek/mouth/neck aging follows f, with coherent face, studs and costume. Hair volume changes plausibly; no conspicuous native blocker seen.",
+          "actualGameStatus": "unreviewed",
+          "finalArtisticAcceptance": "not-granted"
+        }
+      ],
+      "actualGameStatus": "unreviewed",
+      "finalArtisticAcceptance": "not-granted"
+    }
+  ],
+  "studio2041Collision": {
+    "id": "studio2041",
+    "sourceCommit": "87a5a69266dfdd18cabf447fb70db963378d2e43",
+    "encoding": "base64",
+    "sha": "f8edc138960bf6c9593fa23b6f7d4a565192b236",
+    "display_url": "https://github.com/QuanKing20/Republic/blob/87a5a69266dfdd18cabf447fb70db963378d2e43/desktop-preview/assets/portraits/studio2041a.webp",
+    "display_title": "studio2041a.webp",
+    "sha256": "6dc1252a5333dc8a85e22d7f071ad2fd6b8f1402759bc36739a5be2ddfb564be",
+    "dimensions": {
+      "width": 780,
+      "height": 975
+    },
+    "baselineComparison": {
+      "sourceCommit": "1273a42582c2ce146fef4530e7f6c9be4e93ab25",
+      "path": "portrait-refinement-1222/catalog/desktop-preview/assets/portraits/studio2041a.webp",
+      "sha256": "3a5709bd01150d29626a5e0cbe7421b0436f5c6f51c509bfe7077c1e06072047",
+      "sameBytes": false
+    },
+    "visualFinding": "Different recognizable people occupy studio2041a: qualified #574 baseline has light hair and glasses; #576 exact commit has dark hair, no glasses, different facial structure, shirt/tie and background. This is an identity-key collision, not merely an age or lighting variation.",
+    "scope": "Only the a-stage binary pair was fetched/compared for the collision; the seven-stage collision family was not audited here.",
+    "baselineCatalogEntry": {
+      "i": "studio2041",
+      "g": 2,
+      "sk": [
+        0,
+        1
+      ],
+      "hc": 3,
+      "fh": 0,
+      "gl": 1,
+      "b": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "n": 7
+    },
+    "deltaCatalogEntry": {
+      "i": "studio2041",
+      "g": 2,
+      "sk": [
+        2,
+        3
+      ],
+      "hc": 0,
+      "fh": 0,
+      "gl": 0,
+      "b": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "n": 7
+    },
+    "status": "integration-hold-preserve-existing-identity",
+    "recommendedAction": "Do not wholesale import the conflicting studio2041 files/catalog row or silently remap saved keys. Preserve each qualified source variant and resolve stable-ID ownership/migration under the existing save and acceptance gates. No art was edited by this reviewer."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "command": [
+    "node",
+    "--test",
+    "/workspace/scratch/5911303a9338/portrait-refinement-1222/source/candidate-qa/portrait-refinement/verify-candidate.test.cjs"
+  ],
+  "exitCode": 0,
+  "transcript": "candidate-preservation-tests.txt",
+  "tests": 18,
+  "passed": 18,
+  "failed": 0
+}

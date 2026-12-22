@@ -1,0 +1,36 @@
+name: Frozen portrait refinement audit artifact
+on:
+  push:
+    branches: [chatgpt/portrait-refinement-1222]
+    paths:
+      - 'candidate-qa/portrait-refinement/package.cjs'
+      - '.github/workflows/portrait-refinement-audit.yml'
+permissions:
+  contents: read
+concurrency:
+  group: portrait-refinement-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  original-artifact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Export immutable original runtime and unreviewed gallery
+        shell: bash
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/republic-portrait-source" 1273a42582c2ce146fef4530e7f6c9be4e93ab25
+          node candidate-qa/portrait-refinement/package.cjs "$RUNNER_TEMP/republic-portrait-source" portrait-refinement-artifact
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: republic-portrait-source-1273a425
+          path: portrait-refinement-artifact/
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error

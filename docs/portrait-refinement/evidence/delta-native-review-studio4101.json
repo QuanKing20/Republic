@@ -1,0 +1,359 @@
+{
+  "schema": "republic.portrait-native-delta-review/1",
+  "reviewer": "portrait_source_qc",
+  "reviewDateClient": "2026-12-22",
+  "repository": "QuanKing20/Republic",
+  "pullRequest": 582,
+  "sourceCommit": "39ba0da30a26cf18e365663e73168a0de055b36a",
+  "family": "studio4101",
+  "scope": "Separate concurrent-family delta. Seven exact-head source paintings, each directly inspected natively, plus labeled full sequence. Not integrated into frozen #574 or ten-repair #578 runtimes.",
+  "retrieval": {
+    "path": "evidence/delta-native/studio4101/retrieval-receipt.json",
+    "sha256": "c1213f9adfc28592e2a2b068f1cf5c0bbf9d2ed712a0810dfffa8d52e80f2e0e"
+  },
+  "inventory": {
+    "path": "evidence/delta-native/studio4101/inventory.json",
+    "sha256": "67a2519d396eee33e632e8ecafa982c6b834839c41f8795b65e38192e353af43"
+  },
+  "catalog": {
+    "path": "evidence/delta-native/studio4101/index.js",
+    "sha256": "ff2ad9fd2e05df6a721a3c3e3743498ac47a100c5253848288cb1d16756223b7"
+  },
+  "pface": {
+    "path": "evidence/delta-native/studio4101/pface.js",
+    "sha256": "3de67dc9cac9ed07cce5650062a38c0c88bce9d631eab1d3b6707fe4c3b45c99"
+  },
+  "chronologyEvidence": {
+    "path": "evidence/delta-native/studio4101/chronology.json",
+    "sha256": "8ed6d76aae9d3f90835bf83b85efc70b0154284a2bdbe8cda39bd5b94fdc1db6"
+  },
+  "sequence": {
+    "path": "evidence/delta-native/studio4101/studio4101-native-sequence.png",
+    "sha256": "c74f02e28e0bbb2d67c31ba2939b7026ff16e0f00e631dc6529c99d4f801f1ae"
+  },
+  "catalogEntry": {
+    "i": "studio4101",
+    "g": 0,
+    "sk": [
+      1,
+      2
+    ],
+    "hc": 2,
+    "fh": 0,
+    "gl": 0,
+    "b": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "n": 7
+  },
+  "chronology": "abcdefg",
+  "boundarySelections": [
+    {
+      "age": 18,
+      "band": 0,
+      "suffix": "a"
+    },
+    {
+      "age": 24,
+      "band": 0,
+      "suffix": "a"
+    },
+    {
+      "age": 25,
+      "band": 1,
+      "suffix": "b"
+    },
+    {
+      "age": 34,
+      "band": 1,
+      "suffix": "b"
+    },
+    {
+      "age": 35,
+      "band": 2,
+      "suffix": "c"
+    },
+    {
+      "age": 44,
+      "band": 2,
+      "suffix": "c"
+    },
+    {
+      "age": 45,
+      "band": 3,
+      "suffix": "d"
+    },
+    {
+      "age": 54,
+      "band": 3,
+      "suffix": "d"
+    },
+    {
+      "age": 55,
+      "band": 4,
+      "suffix": "e"
+    },
+    {
+      "age": 64,
+      "band": 4,
+      "suffix": "e"
+    },
+    {
+      "age": 65,
+      "band": 5,
+      "suffix": "f"
+    },
+    {
+      "age": 74,
+      "band": 5,
+      "suffix": "f"
+    },
+    {
+      "age": 75,
+      "band": 6,
+      "suffix": "g"
+    }
+  ],
+  "technicalVerification": {
+    "images": 7,
+    "allDimensions": [
+      392,
+      490
+    ],
+    "allDecodeAs": "RGB WebP",
+    "allDownloadedGitBlobIdsVerified": true,
+    "allImageSha256HashesMatchExactHeadInventory": true,
+    "independentPfaceRetrievalMatchesOtherReviewer": true,
+    "allSevenSourceHashesDistinct": true,
+    "runtimeOrArtworkModified": false
+  },
+  "nativeAssessment": {
+    "sevenNativeImagesViewed": true,
+    "sequenceViewed": true,
+    "anatomy": "No obvious malformed eye, mouth, jaw, visible ear or neck found; hands are not present to assess.",
+    "likeness": "Freckles, brow/nose/mouth structure, sideward gaze, wavy auburn-to-gray hair, light temple streak and clothing remain a coherent identity.",
+    "ageProgression": "Broadly coherent from a through g, with increasing face/neck detail and later graying. The b\u2192c detail change is larger than some later steps, but no clear reversal was established. Hair color alone and individual line counts were not treated as proof of age.",
+    "framing": "Stable close portrait scale and pose; face and chin stay complete. Crown is extremely close to the top edge across stages, so actual-game object-fit/crop review remains necessary.",
+    "style": "Consistent painterly surfaces, muted teal background/shirt, rust jacket and warm facial lighting; no conspicuous texture seam or style switch found.",
+    "blockingNativeDefectsObserved": 0,
+    "nativeVerdict": "no obvious material native defect; framing advisory pending game display checks"
+  },
+  "advisories": [
+    {
+      "id": "tight-crown-headroom",
+      "severity": "advisory",
+      "finding": "The hair crown touches or nearly touches the native top image edge throughout the family. This does not cut facial features in the source images, but leaves little crop margin.",
+      "requiredNextCheck": "Inspect actual creator, People roster and NPC dossier at accepted desktop scales; confirm no added crown clipping and adequate facial legibility. Do not regenerate or change crop from this advisory alone."
+    },
+    {
+      "id": "native-resolution-display-limit",
+      "severity": "scope limitation",
+      "finding": "These are 392\u00d7490 source images. Native inspection does not establish quality when a game view displays them larger.",
+      "requiredNextCheck": "Inspect the real large creator/dossier rendering before asserting full display-quality acceptance."
+    }
+  ],
+  "acceptance": {
+    "nativeReviewComplete": true,
+    "actualGameStatus": "unreviewed",
+    "fullFamilyAcceptance": false,
+    "productionMergeApproval": false,
+    "finalArtAcceptance": false
+  },
+  "stages": [
+    {
+      "repositoryPath": "desktop-preview/assets/portraits/studio4101a.webp",
+      "localPath": "studio4101a.webp",
+      "sourceCommit": "39ba0da30a26cf18e365663e73168a0de055b36a",
+      "url": "https://github.com/QuanKing20/Republic/blob/39ba0da30a26cf18e365663e73168a0de055b36a/desktop-preview/assets/portraits/studio4101a.webp",
+      "gitBlobSha": "3ae49977d99a5d8f441e084767dc17a66bf10d1a",
+      "sha256": "71cd1141f64b5c6bdd5834da5aa0f636876db698a576c23a72ad8f50d7eee758",
+      "bytes": 53768,
+      "width": 392,
+      "height": 490,
+      "format": "WEBP",
+      "mode": "RGB",
+      "bandIndex": 0,
+      "ageBand": "18\u201324",
+      "suffix": "a",
+      "nativeViewed": true,
+      "inspectionMethod": "Direct view_image of the exact downloaded original WebP at native 392\u00d7490 resolution; not an upscaled substitute",
+      "nativeFindings": "Youngest face has smoother cheek/neck surfaces, freckles, coherent eyes/nose/mouth, auburn waves and a distinctive light temple streak. Rust jacket and teal shirt/background establish a consistent family design. No missing or doubled feature observed.",
+      "anatomy": "no obvious material defect seen in visible face/ear/neck; hands not depicted",
+      "likeness": "coherent with this seven-stage family",
+      "ageContinuity": "no clear reversal established from the sequence",
+      "style": "consistent painterly texture, rust jacket, teal shirt/background and family lighting",
+      "framing": "face/chin fully visible; crown has very tight top headroom",
+      "nativeVerdict": "no blocking defect observed; framing advisory",
+      "actualGameViewed": false,
+      "finalArtAcceptance": false
+    },
+    {
+      "repositoryPath": "desktop-preview/assets/portraits/studio4101b.webp",
+      "localPath": "studio4101b.webp",
+      "sourceCommit": "39ba0da30a26cf18e365663e73168a0de055b36a",
+      "url": "https://github.com/QuanKing20/Republic/blob/39ba0da30a26cf18e365663e73168a0de055b36a/desktop-preview/assets/portraits/studio4101b.webp",
+      "gitBlobSha": "009a2f9fb79e6d2f2cad039ba40efdde34cf9abe",
+      "sha256": "7d3d101125ea4c256f13a9f12de3e37042346e05d7d0d6a3769121da4a037deb",
+      "bytes": 54152,
+      "width": 392,
+      "height": 490,
+      "format": "WEBP",
+      "mode": "RGB",
+      "bandIndex": 1,
+      "ageBand": "25\u201334",
+      "suffix": "b",
+      "nativeViewed": true,
+      "inspectionMethod": "Direct view_image of the exact downloaded original WebP at native 392\u00d7490 resolution; not an upscaled substitute",
+      "nativeFindings": "Slightly more mature cheek, jaw and neck detail than a, without an obvious identity swap. Eye direction, eyebrow shape, freckles, hair part and clothing remain coherent. No visible anatomy or texture seam defect.",
+      "anatomy": "no obvious material defect seen in visible face/ear/neck; hands not depicted",
+      "likeness": "coherent with this seven-stage family",
+      "ageContinuity": "no clear reversal established from the sequence",
+      "style": "consistent painterly texture, rust jacket, teal shirt/background and family lighting",
+      "framing": "face/chin fully visible; crown has very tight top headroom",
+      "nativeVerdict": "no blocking defect observed; framing advisory",
+      "actualGameViewed": false,
+      "finalArtAcceptance": false
+    },
+    {
+      "repositoryPath": "desktop-preview/assets/portraits/studio4101c.webp",
+      "localPath": "studio4101c.webp",
+      "sourceCommit": "39ba0da30a26cf18e365663e73168a0de055b36a",
+      "url": "https://github.com/QuanKing20/Republic/blob/39ba0da30a26cf18e365663e73168a0de055b36a/desktop-preview/assets/portraits/studio4101c.webp",
+      "gitBlobSha": "eee78f6e825dafe4b856eb44d076222401fc73da",
+      "sha256": "eeda0e0bae65e7565b8e51ccdb04fd3ebc555ecbe81a93a0e4f936994dc5538a",
+      "bytes": 56020,
+      "width": 392,
+      "height": 490,
+      "format": "WEBP",
+      "mode": "RGB",
+      "bandIndex": 2,
+      "ageBand": "35\u201344",
+      "suffix": "c",
+      "nativeViewed": true,
+      "inspectionMethod": "Direct view_image of the exact downloaded original WebP at native 392\u00d7490 resolution; not an upscaled substitute",
+      "nativeFindings": "More eye-corner, cheek and forehead texture is visible than in b. Broad facial structure and hair/clothing remain recognizable. This is a larger age-detail step, but the full sequence does not show a clear age reversal; no exact-age classification is claimed.",
+      "anatomy": "no obvious material defect seen in visible face/ear/neck; hands not depicted",
+      "likeness": "coherent with this seven-stage family",
+      "ageContinuity": "no clear reversal established from the sequence",
+      "style": "consistent painterly texture, rust jacket, teal shirt/background and family lighting",
+      "framing": "face/chin fully visible; crown has very tight top headroom",
+      "nativeVerdict": "no blocking defect observed; framing advisory",
+      "actualGameViewed": false,
+      "finalArtAcceptance": false
+    },
+    {
+      "repositoryPath": "desktop-preview/assets/portraits/studio4101d.webp",
+      "localPath": "studio4101d.webp",
+      "sourceCommit": "39ba0da30a26cf18e365663e73168a0de055b36a",
+      "url": "https://github.com/QuanKing20/Republic/blob/39ba0da30a26cf18e365663e73168a0de055b36a/desktop-preview/assets/portraits/studio4101d.webp",
+      "gitBlobSha": "f9bd39084bcb63ebadd11ded3fd5458218823930",
+      "sha256": "227bfa54dec19d03d2af6903d878ce3eea96ec4a2d73ed48fec0d7dbc8c27887",
+      "bytes": 56198,
+      "width": 392,
+      "height": 490,
+      "format": "WEBP",
+      "mode": "RGB",
+      "bandIndex": 3,
+      "ageBand": "45\u201354",
+      "suffix": "d",
+      "nativeViewed": true,
+      "inspectionMethod": "Direct view_image of the exact downloaded original WebP at native 392\u00d7490 resolution; not an upscaled substitute",
+      "nativeFindings": "Forehead and lower-face detail develops relative to c while the same face, gaze, hair part, temple streak and clothing remain coherent. Small line-count differences are not used alone to judge age. No visible distorted eye, ear, jaw or neck.",
+      "anatomy": "no obvious material defect seen in visible face/ear/neck; hands not depicted",
+      "likeness": "coherent with this seven-stage family",
+      "ageContinuity": "no clear reversal established from the sequence",
+      "style": "consistent painterly texture, rust jacket, teal shirt/background and family lighting",
+      "framing": "face/chin fully visible; crown has very tight top headroom",
+      "nativeVerdict": "no blocking defect observed; framing advisory",
+      "actualGameViewed": false,
+      "finalArtAcceptance": false
+    },
+    {
+      "repositoryPath": "desktop-preview/assets/portraits/studio4101e.webp",
+      "localPath": "studio4101e.webp",
+      "sourceCommit": "39ba0da30a26cf18e365663e73168a0de055b36a",
+      "url": "https://github.com/QuanKing20/Republic/blob/39ba0da30a26cf18e365663e73168a0de055b36a/desktop-preview/assets/portraits/studio4101e.webp",
+      "gitBlobSha": "edeb53eb8951c1bd41756cf06cf832902a28bdd0",
+      "sha256": "704486c906c3a14b0fec658e3d55a740c5a90ba512d2e417ac0e5ba6500c22d1",
+      "bytes": 57984,
+      "width": 392,
+      "height": 490,
+      "format": "WEBP",
+      "mode": "RGB",
+      "bandIndex": 4,
+      "ageBand": "55\u201364",
+      "suffix": "e",
+      "nativeViewed": true,
+      "inspectionMethod": "Direct view_image of the exact downloaded original WebP at native 392\u00d7490 resolution; not an upscaled substitute",
+      "nativeFindings": "Additional lower-face and neck aging, slightly more gray in the waves, and consistent facial identity. Warm skin/rust clothing against teal background stays stylistically aligned. No visible anatomy break or strong framing jump.",
+      "anatomy": "no obvious material defect seen in visible face/ear/neck; hands not depicted",
+      "likeness": "coherent with this seven-stage family",
+      "ageContinuity": "no clear reversal established from the sequence",
+      "style": "consistent painterly texture, rust jacket, teal shirt/background and family lighting",
+      "framing": "face/chin fully visible; crown has very tight top headroom",
+      "nativeVerdict": "no blocking defect observed; framing advisory",
+      "actualGameViewed": false,
+      "finalArtAcceptance": false
+    },
+    {
+      "repositoryPath": "desktop-preview/assets/portraits/studio4101f.webp",
+      "localPath": "studio4101f.webp",
+      "sourceCommit": "39ba0da30a26cf18e365663e73168a0de055b36a",
+      "url": "https://github.com/QuanKing20/Republic/blob/39ba0da30a26cf18e365663e73168a0de055b36a/desktop-preview/assets/portraits/studio4101f.webp",
+      "gitBlobSha": "67017fe37fb751e882d526e6a51f9734859eefc1",
+      "sha256": "10991f0df9eaf2f9c21283f104a3953ad98c9fe548267982505c4513d921897f",
+      "bytes": 62346,
+      "width": 392,
+      "height": 490,
+      "format": "WEBP",
+      "mode": "RGB",
+      "bandIndex": 5,
+      "ageBand": "65\u201374",
+      "suffix": "f",
+      "nativeViewed": true,
+      "inspectionMethod": "Direct view_image of the exact downloaded original WebP at native 392\u00d7490 resolution; not an upscaled substitute",
+      "nativeFindings": "More substantial graying and face/neck aging produce a clear older stage. Facial proportions, gaze, eyebrow shape and rust jacket remain recognizable. Hair/ear edges and neckline show no obvious merge or cutout artifact.",
+      "anatomy": "no obvious material defect seen in visible face/ear/neck; hands not depicted",
+      "likeness": "coherent with this seven-stage family",
+      "ageContinuity": "no clear reversal established from the sequence",
+      "style": "consistent painterly texture, rust jacket, teal shirt/background and family lighting",
+      "framing": "face/chin fully visible; crown has very tight top headroom",
+      "nativeVerdict": "no blocking defect observed; framing advisory",
+      "actualGameViewed": false,
+      "finalArtAcceptance": false
+    },
+    {
+      "repositoryPath": "desktop-preview/assets/portraits/studio4101g.webp",
+      "localPath": "studio4101g.webp",
+      "sourceCommit": "39ba0da30a26cf18e365663e73168a0de055b36a",
+      "url": "https://github.com/QuanKing20/Republic/blob/39ba0da30a26cf18e365663e73168a0de055b36a/desktop-preview/assets/portraits/studio4101g.webp",
+      "gitBlobSha": "571e3f8d7acb009938976b2998e9d3731bd7e085",
+      "sha256": "cccbabce0d27f42a8c8d80d434c847d63a7d81f1e3f1c033286282644c40ad63",
+      "bytes": 62666,
+      "width": 392,
+      "height": 490,
+      "format": "WEBP",
+      "mode": "RGB",
+      "bandIndex": 6,
+      "ageBand": "75+",
+      "suffix": "g",
+      "nativeViewed": true,
+      "inspectionMethod": "Direct view_image of the exact downloaded original WebP at native 392\u00d7490 resolution; not an upscaled substitute",
+      "nativeFindings": "Oldest stage develops further facial/neck lines and light hair while preserving the family identity and gaze. Chin, mouth, nose, eyes and visible ear remain plausible. The forehead/hair, shoulders and painterly background remain coherent with preceding stages.",
+      "anatomy": "no obvious material defect seen in visible face/ear/neck; hands not depicted",
+      "likeness": "coherent with this seven-stage family",
+      "ageContinuity": "no clear reversal established from the sequence",
+      "style": "consistent painterly texture, rust jacket, teal shirt/background and family lighting",
+      "framing": "face/chin fully visible; crown has very tight top headroom",
+      "nativeVerdict": "no blocking defect observed; framing advisory",
+      "actualGameViewed": false,
+      "finalArtAcceptance": false
+    }
+  ]
+}

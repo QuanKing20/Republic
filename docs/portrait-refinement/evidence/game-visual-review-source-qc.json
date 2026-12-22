@@ -1,0 +1,287 @@
+{
+  "schema": "republic.portrait-game-visual-review/1",
+  "baseCommit": "1273a42582c2ce146fef4530e7f6c9be4e93ab25",
+  "originalInventorySha256": "b165536c936d53c81f87ec287c711758885f5f1719cfaf1f5530ed8c15078dcc",
+  "candidateInventorySha256": "eebe21a065127db6ba0e5a7059d06810e3d39ad345fafde09b82f81c1cc9f639",
+  "reviewer": "ChatGPT independent portrait_source_qc agent",
+  "reviewDate": "2026-12-22",
+  "method": "Independent visual inspection of 14 actual Chromium screenshots captured by coordinator, plus source-byte binding and browser geometry receipt. This reviewer did not operate the browser for these captures.",
+  "screenshotsVisuallyInspected": 14,
+  "records": [
+    {
+      "id": "new09",
+      "stage": "g",
+      "ageBand": "35\u201344",
+      "runtimeAssetPath": "assets/portraits/new09g.webp",
+      "originalSha256": "c37fd188c8b9c775d9dd8748475a169ece87fe877a99f1367e6144135871eaed",
+      "candidateSha256": "01713ee9481775b6903203358adb1db92f7f4520a9be0f54d19aeb34489a896f",
+      "gameReviewStatus": "pass-at-inspected-conditions",
+      "familyAcceptanceGranted": false,
+      "reviewer": "ChatGPT independent portrait_source_qc agent",
+      "reviewDate": "2026-12-22",
+      "conditions": [
+        {
+          "routes": [
+            "Office",
+            "Own political dossier"
+          ],
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "gameScalePercent": 100,
+          "textScalePercent": 100,
+          "dossierRenderedDimensions": {
+            "width": 104,
+            "height": 125
+          }
+        },
+        {
+          "routes": [
+            "Character creator: Identity step; complete seven-stage timeline and selected g-stage hero"
+          ],
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "gameScalePercent": 100,
+          "textScalePercent": 100
+        },
+        {
+          "routes": [
+            "Own political dossier"
+          ],
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "gameScalePercent": 125,
+          "textScalePercent": 120,
+          "dossierRenderedDimensions": {
+            "width": 130,
+            "height": 156.25
+          }
+        }
+      ],
+      "observations": [
+        "The before creator sequence has a noticeably weathered third stage followed by a less-weathered fourth stage. The replacement gives the seven-stage strip a more coherent broad progression.",
+        "Curly hair silhouette, dark eyes, nose/mouth structure, brown jacket and pale shirt remain recognizable in the Office and dossier presentations.",
+        "The larger creator portrait preserves framing and shows clear facial features without apparent stretched geometry or crop clipping."
+      ],
+      "evidence": [
+        {
+          "path": "evidence/game-shots/new09-before-office-1280-100.png",
+          "sha256": "149933796ce03829c2c191f9668d1693e771fe483e7ec3e9b1906240a1702010",
+          "screenshotDimensions": {
+            "width": 1280,
+            "height": 900
+          },
+          "visuallyInspected": true
+        },
+        {
+          "path": "evidence/game-shots/new09-before-dossier-1280-100.png",
+          "sha256": "fc94901b6272967e6fc16fe0720c9dd3a3af189594e16f9af8c3aef1ecc655fd",
+          "screenshotDimensions": {
+            "width": 1280,
+            "height": 900
+          },
+          "visuallyInspected": true
+        },
+        {
+          "path": "evidence/game-shots/new09-before-creator.png",
+          "sha256": "c29356cc7d5b96be2c08ae6f82acf28f8f0f50182de49d86269062963abf97d0",
+          "screenshotDimensions": {
+            "width": 1440,
+            "height": 1000
+          },
+          "visuallyInspected": true
+        },
+        {
+          "path": "evidence/game-shots/new09-after-office-1280-100.png",
+          "sha256": "4288f6a300b8a87ad1c9c613204e411063d673ce344c3cceb4d0dfabeaebe545",
+          "screenshotDimensions": {
+            "width": 1280,
+            "height": 900
+          },
+          "visuallyInspected": true
+        },
+        {
+          "path": "evidence/game-shots/new09-after-dossier-1280-100.png",
+          "sha256": "3851f6a8a71ef17d4f7d9775d04f1c1e90866b461de2d191b082cbc6eeea5581",
+          "screenshotDimensions": {
+            "width": 1280,
+            "height": 900
+          },
+          "visuallyInspected": true
+        },
+        {
+          "path": "evidence/game-shots/new09-after-creator.png",
+          "sha256": "5a2e7a7b560288577fccd0a704b5873c8f7f7e279cb9413b539174f609429424",
+          "screenshotDimensions": {
+            "width": 1440,
+            "height": 1000
+          },
+          "visuallyInspected": true
+        },
+        {
+          "path": "evidence/game-shots/new09-after-dossier-1440-125.png",
+          "sha256": "2bdcad05f92de6a2740285f7152f962f1d5991c235cea42d80e2c364b73661ea",
+          "screenshotDimensions": {
+            "width": 1440,
+            "height": 1000
+          },
+          "visuallyInspected": true
+        }
+      ]
+    },
+    {
+      "id": "new23",
+      "stage": "g",
+      "ageBand": "35\u201344",
+      "runtimeAssetPath": "assets/portraits/new23g.webp",
+      "originalSha256": "76407fe4b09d55baf81ee272b261c95965061c3e30b3ebf90375bdd3d335f00c",
+      "candidateSha256": "96e67f2d30c80560e830a7879557ee70f3cebe3611fe5e819fcd1da8794ba0b6",
+      "gameReviewStatus": "pass-at-inspected-conditions",
+      "familyAcceptanceGranted": false,
+      "reviewer": "ChatGPT independent portrait_source_qc agent",
+      "reviewDate": "2026-12-22",
+      "conditions": [
+        {
+          "routes": [
+            "Office",
+            "Own political dossier"
+          ],
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "gameScalePercent": 100,
+          "textScalePercent": 100,
+          "dossierRenderedDimensions": {
+            "width": 104,
+            "height": 125
+          }
+        },
+        {
+          "routes": [
+            "Character creator: Identity step; complete seven-stage timeline and selected g-stage hero"
+          ],
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "gameScalePercent": 100,
+          "textScalePercent": 100
+        },
+        {
+          "routes": [
+            "Own political dossier"
+          ],
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "gameScalePercent": 125,
+          "textScalePercent": 120,
+          "dossierRenderedDimensions": {
+            "width": 130,
+            "height": 156.25
+          }
+        }
+      ],
+      "observations": [
+        "The replacement third stage is less weathered than the original and makes the transition from second to fourth stage read more coherently in the actual creator timeline.",
+        "The side-parted bob, gaze, recognizable facial structure, dark jacket and pale neckline persist in the Office, dossier and creator views.",
+        "The replacement is clearer in the larger creator portrait and has no visible crop clipping, frame overflow or obvious anatomy artifact at the inspected game scales."
+      ],
+      "evidence": [
+        {
+          "path": "evidence/game-shots/new23-before-office-1280-100.png",
+          "sha256": "2bb46e6da568738b4d053b67fe0dd765d96e2843c6dccf69bb173b78a520d9f3",
+          "screenshotDimensions": {
+            "width": 1280,
+            "height": 900
+          },
+          "visuallyInspected": true
+        },
+        {
+          "path": "evidence/game-shots/new23-before-dossier-1280-100.png",
+          "sha256": "9f9e04f45f8a35d16b742c75ee97a54b55645888e13be60def31c14edd79533d",
+          "screenshotDimensions": {
+            "width": 1280,
+            "height": 900
+          },
+          "visuallyInspected": true
+        },
+        {
+          "path": "evidence/game-shots/new23-before-creator.png",
+          "sha256": "8874bd4d4f4fd23a6d76ee8e674b4eaa80f51238e88ace104aa5b8b69ce98208",
+          "screenshotDimensions": {
+            "width": 1440,
+            "height": 1000
+          },
+          "visuallyInspected": true
+        },
+        {
+          "path": "evidence/game-shots/new23-after-office-1280-100.png",
+          "sha256": "420dfa4de6cbdfdcab04aba789ef36367567bba45cdbadb01f21b381f00dcbf2",
+          "screenshotDimensions": {
+            "width": 1280,
+            "height": 900
+          },
+          "visuallyInspected": true
+        },
+        {
+          "path": "evidence/game-shots/new23-after-dossier-1280-100.png",
+          "sha256": "7764832b1ef335310c42b1fb6bebbd52188ed8c75bcf51d92e937f6730315518",
+          "screenshotDimensions": {
+            "width": 1280,
+            "height": 900
+          },
+          "visuallyInspected": true
+        },
+        {
+          "path": "evidence/game-shots/new23-after-creator.png",
+          "sha256": "f56b7dd6b6fa9de024293e0a9b83a7e70df25374c368ded650c2f5c2cead84d8",
+          "screenshotDimensions": {
+            "width": 1440,
+            "height": 1000
+          },
+          "visuallyInspected": true
+        },
+        {
+          "path": "evidence/game-shots/new23-after-dossier-1440-125.png",
+          "sha256": "9bb2cb4089af0c4cec423fc1b70df495eaf95245f765f6ca84590efc702fa6b4",
+          "screenshotDimensions": {
+            "width": 1440,
+            "height": 1000
+          },
+          "visuallyInspected": true
+        }
+      ]
+    }
+  ],
+  "supportingBrowserReceipt": {
+    "path": "evidence/game-shots/browser-receipt.json",
+    "sha256": "b49195026bbbaa42ef4f177b788348574501665cc65c6557dfd140baabb3bba5",
+    "browser": "143.0.7499.4",
+    "summary": {
+      "ageBoundaryAndReloadCases": 36,
+      "dossierGeometryCases": 12,
+      "originalSaveFixtures": 2,
+      "pageAndHttpErrors": 0
+    },
+    "failure": null
+  },
+  "retractedObservation": {
+    "observation": "An earlier dossier screenshot looked translucent with Office text visible through the drawer.",
+    "resolution": "Completed settled before/after screenshots are opaque and readable. The earlier capture was during transition; no persistent UI defect established.",
+    "requiresUiFix": false
+  },
+  "acceptanceLimits": [
+    "This records the game-view portion of review for two exact replacement hashes only. Native review and whole-family independent acceptance remain separate records.",
+    "All 14 inspected screenshots are explicitly bound above. Automated geometry at 1920\u00d71080 was read from the receipt but those 1920 screenshots were not visually inspected by this reviewer.",
+    "No claim that all portraits, all tabs or every historical asset is now approved. No production merge approval is granted.",
+    "Facial aging is assessed as broad within-family progression, not an exact-age estimate."
+  ]
+}

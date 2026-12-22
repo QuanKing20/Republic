@@ -1,0 +1,4380 @@
+{
+  "schema": "republic.portrait-independent-game-review/2",
+  "reviewer": "portrait_source_qc",
+  "reviewDateClient": "2026-12-22",
+  "sourceCommit": "1273a42582c2ce146fef4530e7f6c9be4e93ab25",
+  "originalInventorySha256": "b165536c936d53c81f87ec287c711758885f5f1719cfaf1f5530ed8c15078dcc",
+  "candidateInventorySha256": "902c9a2a2d69a5b95c63e1ed827b4a7f56db149a5429c603b3b1cd3aaca3a786",
+  "repairs": {
+    "path": "source/docs/portrait-refinement/repairs.json",
+    "sha256": "6b0447d509af83d4bc7efca371383a23d21c25e9c1082c60e7a8d1536f13e3a9"
+  },
+  "initialReceipt": {
+    "path": "evidence/game-shots-expanded/browser-receipt.json",
+    "sha256": "fc12cb7037d76069d8eda8881de80dde073b779d2dd84c2ac1c94b948d22a2b1"
+  },
+  "correctedCreatorReceipt": {
+    "path": "evidence/game-creators-painted/creator-recapture-receipt.json",
+    "sha256": "b3cc40c22e0cb66572f4822a50c9de8977d019a50dc3b6a1bb82c9fdbd790184"
+  },
+  "verification": {
+    "runtimeInventoryFilesPerArm": 1807,
+    "unchangedRuntimeFiles": 1797,
+    "declaredArtChanges": 10,
+    "allRuntimeInventoryBytesReverified": true,
+    "initialScreenshotHashesVerified": 140,
+    "correctedCreatorScreenshotHashesVerified": 20,
+    "originalSaveFilesVerified": 10,
+    "allScreenshotSourceHashesMatchArmInventory": true,
+    "allSavedIdentityMapsRngAgesBirthYearsPreserved": true,
+    "paintedCreatorPortraitRectangles": 140,
+    "preservedFailedAttemptsVerified": 1,
+    "historicalBlankControlRejected": true,
+    "historicalCompleteControlPassed": true,
+    "initialRunnerArchiveHashMatches": true,
+    "currentCaptureRunnerHashMatches": true
+  },
+  "summary": {
+    "changedPayloadsGameViewPassed": 10,
+    "acceptedFullFamilies": 0,
+    "finalReferencedScreenshots": 39,
+    "allCanonicalCreatorStatesComplete": true,
+    "runtimeOrArtworkModifiedByThisReview": false,
+    "productionMergeApproved": false
+  },
+  "historicalFailure": {
+    "status": "Initial creator evidence withheld from visual pass; original screenshot and receipt retained unchanged. Corrected creator evidence supersedes only the creator captures.",
+    "finding": {
+      "path": "evidence/cast267-creator-empty-stage-finding.json",
+      "sha256": "31e499f59c6dcbfe1b3373249764d17dc82d922e11725a8cd236ea081111fc0a"
+    },
+    "initialFailedScreenshot": {
+      "path": "evidence/game-shots-expanded/cast267-after-creator.png",
+      "sha256": "7c6f37c3fbe052406470552a2996624add73524de9aeaba8e2b0587f9b1a4794"
+    },
+    "reproducedFailedAttempt": {
+      "path": "evidence/game-creators-painted/cast267-after-creator-attempt-001-unpainted.png",
+      "sha256": "f26ffebedc09331b1e23666aaea1e29ff0075a514ec224171876c03c34c589b4"
+    },
+    "causeEvidence": "Decoded images and valid geometry did not guarantee painted pixels. A reproduced empty c/d/e timeline painted fully on the next normal-frame screenshot without source, CSS, game or artwork changes.",
+    "persistentArtOrMissingAssetDefectEstablished": false
+  },
+  "limitations": [
+    "These are visual findings in the tested desktop views. They are not an exact-age classifier, a guarantee of all artwork quality, or blanket whole-family acceptance.",
+    "Pixel variance only rejects flat/unpainted captures; it cannot certify identity, age plausibility or artistic quality.",
+    "The initial 180 save/age cases, 90 cross-arm comparisons and 60 geometry checks were retained with exact hashes; only the 20 creator states were locally recaptured after the readiness finding. The hosted full suite on the submitted head remains a separate gate."
+  ],
+  "families": [
+    {
+      "id": "new09",
+      "status": "game-view-pass",
+      "visibleImprovement": "Final-run spot check is consistent with the prior before/after review: the selected middle-age stage fits the seven-stage progression and remains clear in the actual dossier.",
+      "observations": [
+        "Correct creator age 38 and 35\u201344 selection.",
+        "Recognizable curly hair, face, olive-brown jacket and pale shirt.",
+        "No visible crop clipping, stretched face or new style break in these final-run views."
+      ],
+      "fullFamilyAcceptance": false,
+      "stage": "g",
+      "ageBand": "35\u201344",
+      "chronology": "fagbcde",
+      "path": "assets/portraits/new09g.webp",
+      "originalSha256": "c37fd188c8b9c775d9dd8748475a169ece87fe877a99f1367e6144135871eaed",
+      "candidateSha256": "01713ee9481775b6903203358adb1db92f7f4520a9be0f54d19aeb34489a896f",
+      "creatorAge": 38,
+      "evidence": [
+        {
+          "path": "evidence/game-creators-painted/new09-before-creator.png",
+          "sha256": "052bcb5a544dce563f2d61f522025f81a01627d5be509f3b3a416961359db936",
+          "reviewMethod": "direct visual inspection",
+          "route": "Character creator \u2192 Identity",
+          "arm": "before",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "gameScalePercent": 100,
+          "textScalePercent": 100,
+          "sourceImages": [
+            {
+              "path": "assets/portraits/new09f.webp",
+              "natural": [
+                266,
+                336
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 48,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "ad100d2fcdda9cb1ef4515a096917aba8c09578d96a94c417a6af6d747a6be8a"
+            },
+            {
+              "path": "assets/portraits/new09a.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 173.46875,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "673c54b250c89c767cdb4c460759a044cdf84b88f113c6455f164d086781c647"
+            },
+            {
+              "path": "assets/portraits/new09g.webp",
+              "natural": [
+                266,
+                336
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 298.9375,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "c37fd188c8b9c775d9dd8748475a169ece87fe877a99f1367e6144135871eaed"
+            },
+            {
+              "path": "assets/portraits/new09b.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 424.40625,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "dbeb9a2fec5b841ac8904fe3bdc9f8758525944bf0c2b000b69243febecae927"
+            },
+            {
+              "path": "assets/portraits/new09c.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 549.875,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "ce29330bb26d51e4656533d0dbbf051d9f44f578e930d45cd9239df3234c0e8b"
+            },
+            {
+              "path": "assets/portraits/new09d.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 675.34375,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "070802978415afff16d6fdcf4ce340b269a5230d13838b968289da0675973589"
+            },
+            {
+              "path": "assets/portraits/new09e.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 800.8125,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "f68aba7cf4d83ae06e6a1e12797ccd3649e7076a3bf3f514aaa0108645a708cb"
+            }
+          ],
+          "paintGate": "portrait-painted-pixels/1",
+          "paintAttempts": 1
+        },
+        {
+          "path": "evidence/game-creators-painted/new09-after-creator.png",
+          "sha256": "e519f477d8f7dfa423cee85b4af12325657727048d4d95332cd5f7ccf9d15fbd",
+          "reviewMethod": "direct visual inspection",
+          "route": "Character creator \u2192 Identity",
+          "arm": "after",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "gameScalePercent": 100,
+          "textScalePercent": 100,
+          "sourceImages": [
+            {
+              "path": "assets/portraits/new09f.webp",
+              "natural": [
+                266,
+                336
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 48,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "ad100d2fcdda9cb1ef4515a096917aba8c09578d96a94c417a6af6d747a6be8a"
+            },
+            {
+              "path": "assets/portraits/new09a.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 173.46875,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "673c54b250c89c767cdb4c460759a044cdf84b88f113c6455f164d086781c647"
+            },
+            {
+              "path": "assets/portraits/new09g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 298.9375,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "01713ee9481775b6903203358adb1db92f7f4520a9be0f54d19aeb34489a896f"
+            },
+            {
+              "path": "assets/portraits/new09b.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 424.40625,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "dbeb9a2fec5b841ac8904fe3bdc9f8758525944bf0c2b000b69243febecae927"
+            },
+            {
+              "path": "assets/portraits/new09c.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 549.875,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "ce29330bb26d51e4656533d0dbbf051d9f44f578e930d45cd9239df3234c0e8b"
+            },
+            {
+              "path": "assets/portraits/new09d.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 675.34375,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "070802978415afff16d6fdcf4ce340b269a5230d13838b968289da0675973589"
+            },
+            {
+              "path": "assets/portraits/new09e.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 800.8125,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "f68aba7cf4d83ae06e6a1e12797ccd3649e7076a3bf3f514aaa0108645a708cb"
+            }
+          ],
+          "paintGate": "portrait-painted-pixels/1",
+          "paintAttempts": 1
+        },
+        {
+          "path": "evidence/game-shots-expanded/new09-after-dossier-1280-100.png",
+          "sha256": "3851f6a8a71ef17d4f7d9775d04f1c1e90866b461de2d191b082cbc6eeea5581",
+          "reviewMethod": "direct visual inspection",
+          "route": "Office \u2192 Open your own dossier",
+          "arm": "after",
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "gameScalePercent": 100,
+          "textScalePercent": 100,
+          "sourceImages": [
+            {
+              "path": "assets/portraits/new09g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                104,
+                125
+              ],
+              "objectFit": "cover",
+              "sourceSha256": "01713ee9481775b6903203358adb1db92f7f4520a9be0f54d19aeb34489a896f"
+            }
+          ]
+        }
+      ],
+      "assessmentScope": "Changed payload in actual creator sequence and representative game views; not complete sibling-stage approval or production merge authorization."
+    },
+    {
+      "id": "new23",
+      "status": "game-view-pass",
+      "visibleImprovement": "Final-run spot check retains the previously verified improvement to the middle-stage progression; the third stage now reads coherently between the younger and older anchors.",
+      "observations": [
+        "Correct creator age 38 and 35\u201344 selection.",
+        "Side-parted bob, face, navy jacket and pale neckline remain recognizable.",
+        "No visible crop clipping, stretching or new style regression in final creator/dossier views."
+      ],
+      "fullFamilyAcceptance": false,
+      "stage": "g",
+      "ageBand": "35\u201344",
+      "chronology": "fagbcde",
+      "path": "assets/portraits/new23g.webp",
+      "originalSha256": "76407fe4b09d55baf81ee272b261c95965061c3e30b3ebf90375bdd3d335f00c",
+      "candidateSha256": "96e67f2d30c80560e830a7879557ee70f3cebe3611fe5e819fcd1da8794ba0b6",
+      "creatorAge": 38,
+      "evidence": [
+        {
+          "path": "evidence/game-creators-painted/new23-before-creator.png",
+          "sha256": "8874bd4d4f4fd23a6d76ee8e674b4eaa80f51238e88ace104aa5b8b69ce98208",
+          "reviewMethod": "direct visual inspection",
+          "route": "Character creator \u2192 Identity",
+          "arm": "before",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "gameScalePercent": 100,
+          "textScalePercent": 100,
+          "sourceImages": [
+            {
+              "path": "assets/portraits/new23f.webp",
+              "natural": [
+                266,
+                336
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 48,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "71f9b98a0331ae3d52f4ea0be72a6339f1360952e21c65325a6c29b49c6542ad"
+            },
+            {
+              "path": "assets/portraits/new23a.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 173.46875,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "efe0c65970292490dac6abecb7135bc6fd0cb498da5ff7b5f5af1dd66cc9e8b0"
+            },
+            {
+              "path": "assets/portraits/new23g.webp",
+              "natural": [
+                266,
+                336
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 298.9375,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "76407fe4b09d55baf81ee272b261c95965061c3e30b3ebf90375bdd3d335f00c"
+            },
+            {
+              "path": "assets/portraits/new23b.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 424.40625,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "52856f43187b64032b395fd520e5e52d20992f3f904da83fbf1e9bb20acff586"
+            },
+            {
+              "path": "assets/portraits/new23c.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 549.875,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "ced02952f394a2b65c20a7dfca6265a0c881d7165b2ac7c2461e0e83828c13e5"
+            },
+            {
+              "path": "assets/portraits/new23d.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 675.34375,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "5d5d876d1b34b3020a782aaa545ba9fd57bbf9fce898926488b002168d182e08"
+            },
+            {
+              "path": "assets/portraits/new23e.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 800.8125,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "8c1e1fc9e1123ec1b68b6129407c33f3459693e52e0f3cd6a4dc24d7322c77d5"
+            }
+          ],
+          "paintGate": "portrait-painted-pixels/1",
+          "paintAttempts": 1
+        },
+        {
+          "path": "evidence/game-creators-painted/new23-after-creator.png",
+          "sha256": "00ef63a02954ec8e26aa3dcb6e03546cc447cc8e6974b780ca96076c8764c9bd",
+          "reviewMethod": "direct visual inspection",
+          "route": "Character creator \u2192 Identity",
+          "arm": "after",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "gameScalePercent": 100,
+          "textScalePercent": 100,
+          "sourceImages": [
+            {
+              "path": "assets/portraits/new23f.webp",
+              "natural": [
+                266,
+                336
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 48,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "71f9b98a0331ae3d52f4ea0be72a6339f1360952e21c65325a6c29b49c6542ad"
+            },
+            {
+              "path": "assets/portraits/new23a.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 173.46875,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "efe0c65970292490dac6abecb7135bc6fd0cb498da5ff7b5f5af1dd66cc9e8b0"
+            },
+            {
+              "path": "assets/portraits/new23g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 298.9375,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "96e67f2d30c80560e830a7879557ee70f3cebe3611fe5e819fcd1da8794ba0b6"
+            },
+            {
+              "path": "assets/portraits/new23b.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 424.40625,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "52856f43187b64032b395fd520e5e52d20992f3f904da83fbf1e9bb20acff586"
+            },
+            {
+              "path": "assets/portraits/new23c.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 549.875,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "ced02952f394a2b65c20a7dfca6265a0c881d7165b2ac7c2461e0e83828c13e5"
+            },
+            {
+              "path": "assets/portraits/new23d.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 675.34375,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "5d5d876d1b34b3020a782aaa545ba9fd57bbf9fce898926488b002168d182e08"
+            },
+            {
+              "path": "assets/portraits/new23e.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 800.8125,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "8c1e1fc9e1123ec1b68b6129407c33f3459693e52e0f3cd6a4dc24d7322c77d5"
+            }
+          ],
+          "paintGate": "portrait-painted-pixels/1",
+          "paintAttempts": 1
+        },
+        {
+          "path": "evidence/game-shots-expanded/new23-after-dossier-1280-100.png",
+          "sha256": "7764832b1ef335310c42b1fb6bebbd52188ed8c75bcf51d92e937f6730315518",
+          "reviewMethod": "direct visual inspection",
+          "route": "Office \u2192 Open your own dossier",
+          "arm": "after",
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "gameScalePercent": 100,
+          "textScalePercent": 100,
+          "sourceImages": [
+            {
+              "path": "assets/portraits/new23g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                104,
+                125
+              ],
+              "objectFit": "cover",
+              "sourceSha256": "96e67f2d30c80560e830a7879557ee70f3cebe3611fe5e819fcd1da8794ba0b6"
+            }
+          ]
+        }
+      ],
+      "assessmentScope": "Changed payload in actual creator sequence and representative game views; not complete sibling-stage approval or production merge authorization."
+    },
+    {
+      "id": "cast049",
+      "status": "game-view-pass",
+      "visibleImprovement": "The original third-stage face was markedly more lined/weathered than the following fourth stage. The replacement removes that jump and reads coherently between the 25\u201334 and 45\u201354 portraits in the actual creator timeline.",
+      "observations": [
+        "Correct age 38 and 35\u201344 stage shown in creator and dossier.",
+        "Long wavy dark hair, facial identity and beige jacket remain recognizable.",
+        "Selected hero, Office portrait and dossier retain legible facial features and consistent framing; no clipping or stretching seen.",
+        "Finer facial rendering remains compatible with the family at actual display size."
+      ],
+      "fullFamilyAcceptance": false,
+      "stage": "g",
+      "ageBand": "35\u201344",
+      "chronology": "fagbcde",
+      "path": "assets/portraits/cast049g.webp",
+      "originalSha256": "87a012c6ecf86b9078130911cc808bad9932b526e11f047fe866aeaa63db4db7",
+      "candidateSha256": "d38316cc2a3b871723d0485a67981a1b57e74cc553b3dd46b321bcad1a0b073d",
+      "creatorAge": 38,
+      "evidence": [
+        {
+          "path": "evidence/game-creators-painted/cast049-before-creator.png",
+          "sha256": "cc16ec7c140027e9e96e032c2ae142aad52a3b70740abe4f6b84f0dae23d2ee9",
+          "reviewMethod": "byte-identical to independently inspected initial screenshot; SHA-256 equality verified",
+          "route": "Character creator \u2192 Identity",
+          "arm": "before",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "gameScalePercent": 100,
+          "textScalePercent": 100,
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast049f.webp",
+              "natural": [
+                268,
+                336
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 48,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "35e67bb89865c57b5fd75fd1b4c77b9a47751e9db974491b762e71d42d23c2fa"
+            },
+            {
+              "path": "assets/portraits/cast049a.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 173.46875,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "be129fc7baad6ff97dbd7b8b67ae5a03ab8f099ae46602759d7a82af4cf28520"
+            },
+            {
+              "path": "assets/portraits/cast049g.webp",
+              "natural": [
+                268,
+                336
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 298.9375,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "87a012c6ecf86b9078130911cc808bad9932b526e11f047fe866aeaa63db4db7"
+            },
+            {
+              "path": "assets/portraits/cast049b.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 424.40625,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "97504dfa23821068495f0f95aa89e5931d702a7283858fe8c480c7968e9a95bf"
+            },
+            {
+              "path": "assets/portraits/cast049c.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 549.875,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "0e3a0f86dd1eaf1b682ec4e0c3d11e83727b6e2143f4c69c6a21119ae2fb541a"
+            },
+            {
+              "path": "assets/portraits/cast049d.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 675.34375,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "c2d4862a4fa280572592bd5c8d4dc739b177c6bd52964d933b36f61782cf4dc9"
+            },
+            {
+              "path": "assets/portraits/cast049e.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 800.8125,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "f1589d840ffd693e5cec1e8236dea51b4e6c325f34d721568f19450f084f3232"
+            }
+          ],
+          "paintGate": "portrait-painted-pixels/1",
+          "paintAttempts": 1
+        },
+        {
+          "path": "evidence/game-creators-painted/cast049-after-creator.png",
+          "sha256": "7b48159be136a9bdb89bc14d9c81d1af2017fcd51f8676b63b772aeae0c8d5c3",
+          "reviewMethod": "byte-identical to independently inspected initial screenshot; SHA-256 equality verified",
+          "route": "Character creator \u2192 Identity",
+          "arm": "after",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "gameScalePercent": 100,
+          "textScalePercent": 100,
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast049f.webp",
+              "natural": [
+                268,
+                336
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 48,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "35e67bb89865c57b5fd75fd1b4c77b9a47751e9db974491b762e71d42d23c2fa"
+            },
+            {
+              "path": "assets/portraits/cast049a.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 173.46875,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "be129fc7baad6ff97dbd7b8b67ae5a03ab8f099ae46602759d7a82af4cf28520"
+            },
+            {
+              "path": "assets/portraits/cast049g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 298.9375,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "d38316cc2a3b871723d0485a67981a1b57e74cc553b3dd46b321bcad1a0b073d"
+            },
+            {
+              "path": "assets/portraits/cast049b.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 424.40625,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "97504dfa23821068495f0f95aa89e5931d702a7283858fe8c480c7968e9a95bf"
+            },
+            {
+              "path": "assets/portraits/cast049c.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 549.875,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "0e3a0f86dd1eaf1b682ec4e0c3d11e83727b6e2143f4c69c6a21119ae2fb541a"
+            },
+            {
+              "path": "assets/portraits/cast049d.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 675.34375,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "c2d4862a4fa280572592bd5c8d4dc739b177c6bd52964d933b36f61782cf4dc9"
+            },
+            {
+              "path": "assets/portraits/cast049e.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 800.8125,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "f1589d840ffd693e5cec1e8236dea51b4e6c325f34d721568f19450f084f3232"
+            }
+          ],
+          "paintGate": "portrait-painted-pixels/1",
+          "paintAttempts": 1
+        },
+        {
+          "path": "evidence/game-shots-expanded/cast049-after-office-1280-100.png",
+          "sha256": "689b5fff5e01e019f39cb7aa49d171ee7499ba810700505dc6e1af77100f43bc",
+          "reviewMethod": "direct visual inspection",
+          "route": "Office",
+          "arm": "after",
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "gameScalePercent": 100,
+          "textScalePercent": 100,
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast049g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                104,
+                130
+              ],
+              "objectFit": "cover",
+              "sourceSha256": "d38316cc2a3b871723d0485a67981a1b57e74cc553b3dd46b321bcad1a0b073d"
+            }
+          ]
+        },
+        {
+          "path": "evidence/game-shots-expanded/cast049-after-dossier-1280-100.png",
+          "sha256": "d4d58eabbfecd1cb132b7851b98815c48717fb443827efbf5b442bed11fba576",
+          "reviewMethod": "direct visual inspection",
+          "route": "Office \u2192 Open your own dossier",
+          "arm": "after",
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "gameScalePercent": 100,
+          "textScalePercent": 100,
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast049g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                104,
+                125
+              ],
+              "objectFit": "cover",
+              "sourceSha256": "d38316cc2a3b871723d0485a67981a1b57e74cc553b3dd46b321bcad1a0b073d"
+            }
+          ]
+        }
+      ],
+      "assessmentScope": "Changed payload in actual creator sequence and representative game views; not complete sibling-stage approval or production merge authorization."
+    },
+    {
+      "id": "cast175",
+      "status": "game-view-pass",
+      "visibleImprovement": "The original 35\u201344 portrait had heavier eye/cheek/neck weathering than its following stage. The replacement visibly smooths that chronological jump while retaining a mature, recognizable character in the actual seven-stage timeline.",
+      "observations": [
+        "Correct creator/dossier age 38 and 35\u201344 stage.",
+        "Smile, swept dark hair, olive jacket, pale V-neck and folded-arm pose remain coherent with anchors.",
+        "Face stays readable in Office and dossier; no visible crop or geometric distortion.",
+        "More refined surface detail does not create a conspicuous style break at game scale."
+      ],
+      "fullFamilyAcceptance": false,
+      "stage": "g",
+      "ageBand": "35\u201344",
+      "chronology": "fagbcde",
+      "path": "assets/portraits/cast175g.webp",
+      "originalSha256": "4756be081ebe3ba84bd00d5a8675a17d34a97375af4c220f8b809cf7f23dc9a0",
+      "candidateSha256": "5c204502d0595027f9ebbbf25a165218a909a977dd0cb3dee9c1edabc0cc5b57",
+      "creatorAge": 38,
+      "evidence": [
+        {
+          "path": "evidence/game-creators-painted/cast175-before-creator.png",
+          "sha256": "ab0b9479322f3ab32249e625c39f34129e9de6e29e4ec1933ae78121a0df6239",
+          "reviewMethod": "direct visual inspection",
+          "route": "Character creator \u2192 Identity",
+          "arm": "before",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "gameScalePercent": 100,
+          "textScalePercent": 100,
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast175f.webp",
+              "natural": [
+                268,
+                336
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 48,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "62283f5303e11bd531d18ff79a56140ca83f960de4cad49a276f9e2a42d6e083"
+            },
+            {
+              "path": "assets/portraits/cast175a.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 173.46875,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "214d556f052f35a2d152e241963b332ed6be3ef33916a4ab82fec2d44f3eb812"
+            },
+            {
+              "path": "assets/portraits/cast175g.webp",
+              "natural": [
+                268,
+                336
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 298.9375,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "4756be081ebe3ba84bd00d5a8675a17d34a97375af4c220f8b809cf7f23dc9a0"
+            },
+            {
+              "path": "assets/portraits/cast175b.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 424.40625,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "343803116b625669a5e83f07838d4b25b1957a0ea7681783d8ab27cd6b057199"
+            },
+            {
+              "path": "assets/portraits/cast175c.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 549.875,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "bce44c8b1b6fe07263ded14c59ec99a4cbe8c109d8a6c39d3956cebea5be9d6f"
+            },
+            {
+              "path": "assets/portraits/cast175d.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 675.34375,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "9978c140849d30a7345c759c489e6572d5e352784810be330c86e5a66717f9f3"
+            },
+            {
+              "path": "assets/portraits/cast175e.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 800.8125,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "c7027950235d61bfe3835dd0d53919cd366d2dc100b6f811d84cf755083bcfa5"
+            }
+          ],
+          "paintGate": "portrait-painted-pixels/1",
+          "paintAttempts": 1
+        },
+        {
+          "path": "evidence/game-creators-painted/cast175-after-creator.png",
+          "sha256": "bea711eb66b9d7a067ae25278c2d8e003a2c5c801c165938388ba3c8de1661ad",
+          "reviewMethod": "direct visual inspection",
+          "route": "Character creator \u2192 Identity",
+          "arm": "after",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "gameScalePercent": 100,
+          "textScalePercent": 100,
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast175f.webp",
+              "natural": [
+                268,
+                336
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 48,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "62283f5303e11bd531d18ff79a56140ca83f960de4cad49a276f9e2a42d6e083"
+            },
+            {
+              "path": "assets/portraits/cast175a.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 173.46875,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "214d556f052f35a2d152e241963b332ed6be3ef33916a4ab82fec2d44f3eb812"
+            },
+            {
+              "path": "assets/portraits/cast175g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 298.9375,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "5c204502d0595027f9ebbbf25a165218a909a977dd0cb3dee9c1edabc0cc5b57"
+            },
+            {
+              "path": "assets/portraits/cast175b.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 424.40625,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "343803116b625669a5e83f07838d4b25b1957a0ea7681783d8ab27cd6b057199"
+            },
+            {
+              "path": "assets/portraits/cast175c.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 549.875,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "bce44c8b1b6fe07263ded14c59ec99a4cbe8c109d8a6c39d3956cebea5be9d6f"
+            },
+            {
+              "path": "assets/portraits/cast175d.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 675.34375,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "9978c140849d30a7345c759c489e6572d5e352784810be330c86e5a66717f9f3"
+            },
+            {
+              "path": "assets/portraits/cast175e.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 800.8125,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "c7027950235d61bfe3835dd0d53919cd366d2dc100b6f811d84cf755083bcfa5"
+            }
+          ],
+          "paintGate": "portrait-painted-pixels/1",
+          "paintAttempts": 1
+        },
+        {
+          "path": "evidence/game-shots-expanded/cast175-after-office-1280-100.png",
+          "sha256": "7a9b43868f1eb368d831140467b2f12f7728ca32e396a8b279525a6f9b4bdc30",
+          "reviewMethod": "direct visual inspection",
+          "route": "Office",
+          "arm": "after",
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "gameScalePercent": 100,
+          "textScalePercent": 100,
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast175g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                104,
+                130
+              ],
+              "objectFit": "cover",
+              "sourceSha256": "5c204502d0595027f9ebbbf25a165218a909a977dd0cb3dee9c1edabc0cc5b57"
+            }
+          ]
+        },
+        {
+          "path": "evidence/game-shots-expanded/cast175-after-dossier-1280-100.png",
+          "sha256": "40d78f84aaed076d9eae9c4e6ea6a1d55043de33e22c84e10afc33526bab2095",
+          "reviewMethod": "direct visual inspection",
+          "route": "Office \u2192 Open your own dossier",
+          "arm": "after",
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "gameScalePercent": 100,
+          "textScalePercent": 100,
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast175g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                104,
+                125
+              ],
+              "objectFit": "cover",
+              "sourceSha256": "5c204502d0595027f9ebbbf25a165218a909a977dd0cb3dee9c1edabc0cc5b57"
+            }
+          ]
+        }
+      ],
+      "assessmentScope": "Changed payload in actual creator sequence and representative game views; not complete sibling-stage approval or production merge authorization."
+    },
+    {
+      "id": "cast047",
+      "status": "game-view-pass",
+      "visibleImprovement": "The original third-stage face was more weathered than the following stage. The replacement visibly restores a more plausible step from the second through fourth portraits in the actual creator timeline.",
+      "observations": [
+        "Correct age 38 and 35\u201344 stage.",
+        "Wavy side-parted hair, neutral expression, face and olive-brown jacket remain consistent with neighboring portraits.",
+        "Creator hero, Office and dossier show no clipping, stretched geometry or loss of face readability.",
+        "Warm muted rendering remains compatible at game scale."
+      ],
+      "fullFamilyAcceptance": false,
+      "stage": "g",
+      "ageBand": "35\u201344",
+      "chronology": "fagbcde",
+      "path": "assets/portraits/cast047g.webp",
+      "originalSha256": "90fe730bf65405dba728843cce79b49f24515bc4733b87a7b36ae66ef7649400",
+      "candidateSha256": "f78875cd46330fdacc5cd399e530e73a693ade61a0424333541ea3a9d4db71ec",
+      "creatorAge": 38,
+      "evidence": [
+        {
+          "path": "evidence/game-creators-painted/cast047-before-creator.png",
+          "sha256": "b4fb19722afddbcdaa17ce7360741af1d0e8bd247c15551c4da6d7e6f63903fc",
+          "reviewMethod": "byte-identical to independently inspected initial screenshot; SHA-256 equality verified",
+          "route": "Character creator \u2192 Identity",
+          "arm": "before",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "gameScalePercent": 100,
+          "textScalePercent": 100,
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast047f.webp",
+              "natural": [
+                268,
+                336
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 48,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "ed3dfd5ee539d105f0a4ae60fbed709a01e1577c4d6f31048f46e8e68346b1a1"
+            },
+            {
+              "path": "assets/portraits/cast047a.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 173.46875,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "d32a57362971ce03c0fc19c0200433a3df24636406db3573963d16f8205d7da2"
+            },
+            {
+              "path": "assets/portraits/cast047g.webp",
+              "natural": [
+                268,
+                336
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 298.9375,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "90fe730bf65405dba728843cce79b49f24515bc4733b87a7b36ae66ef7649400"
+            },
+            {
+              "path": "assets/portraits/cast047b.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 424.40625,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "890e773d0325d5f95a287b7893e674603b1661521a4c9ebc82f65af9277091f1"
+            },
+            {
+              "path": "assets/portraits/cast047c.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 549.875,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "db53054f2b97121656b377125a0ff7b426bd6b888c2efffbb5492af3c00244bc"
+            },
+            {
+              "path": "assets/portraits/cast047d.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 675.34375,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "b3c42a6fa0bb00901b2f0e03deb7179ed187649b879ec0cd904319f3fedeb929"
+            },
+            {
+              "path": "assets/portraits/cast047e.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 800.8125,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "674359dd20d728ffca1ca47ba2df0ad0cfcbb2c7883554a3a509685ce2c9cac9"
+            }
+          ],
+          "paintGate": "portrait-painted-pixels/1",
+          "paintAttempts": 1
+        },
+        {
+          "path": "evidence/game-creators-painted/cast047-after-creator.png",
+          "sha256": "ef46bac107b320ce89742e3dd799bad1ec0ea1f8e5f5cab090e266126c5a2bb2",
+          "reviewMethod": "direct visual inspection",
+          "route": "Character creator \u2192 Identity",
+          "arm": "after",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "gameScalePercent": 100,
+          "textScalePercent": 100,
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast047f.webp",
+              "natural": [
+                268,
+                336
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 48,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "ed3dfd5ee539d105f0a4ae60fbed709a01e1577c4d6f31048f46e8e68346b1a1"
+            },
+            {
+              "path": "assets/portraits/cast047a.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 173.46875,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "d32a57362971ce03c0fc19c0200433a3df24636406db3573963d16f8205d7da2"
+            },
+            {
+              "path": "assets/portraits/cast047g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 298.9375,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "f78875cd46330fdacc5cd399e530e73a693ade61a0424333541ea3a9d4db71ec"
+            },
+            {
+              "path": "assets/portraits/cast047b.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 424.40625,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "890e773d0325d5f95a287b7893e674603b1661521a4c9ebc82f65af9277091f1"
+            },
+            {
+              "path": "assets/portraits/cast047c.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 549.875,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "db53054f2b97121656b377125a0ff7b426bd6b888c2efffbb5492af3c00244bc"
+            },
+            {
+              "path": "assets/portraits/cast047d.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 675.34375,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "b3c42a6fa0bb00901b2f0e03deb7179ed187649b879ec0cd904319f3fedeb929"
+            },
+            {
+              "path": "assets/portraits/cast047e.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 800.8125,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "674359dd20d728ffca1ca47ba2df0ad0cfcbb2c7883554a3a509685ce2c9cac9"
+            }
+          ],
+          "paintGate": "portrait-painted-pixels/1",
+          "paintAttempts": 1
+        },
+        {
+          "path": "evidence/game-shots-expanded/cast047-after-office-1280-100.png",
+          "sha256": "477c16168db95f20adc2dedfc0ffd4eb07178dc6cbea0577a0e3e4172d60ac3e",
+          "reviewMethod": "direct visual inspection",
+          "route": "Office",
+          "arm": "after",
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "gameScalePercent": 100,
+          "textScalePercent": 100,
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast047g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                104,
+                130
+              ],
+              "objectFit": "cover",
+              "sourceSha256": "f78875cd46330fdacc5cd399e530e73a693ade61a0424333541ea3a9d4db71ec"
+            }
+          ]
+        },
+        {
+          "path": "evidence/game-shots-expanded/cast047-after-dossier-1280-100.png",
+          "sha256": "59b9adbc0ffbf4654502e33a5a3f0bf92e1d74a6003f42db4a11e75572d4a651",
+          "reviewMethod": "direct visual inspection",
+          "route": "Office \u2192 Open your own dossier",
+          "arm": "after",
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "gameScalePercent": 100,
+          "textScalePercent": 100,
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast047g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                104,
+                125
+              ],
+              "objectFit": "cover",
+              "sourceSha256": "f78875cd46330fdacc5cd399e530e73a693ade61a0424333541ea3a9d4db71ec"
+            }
+          ]
+        }
+      ],
+      "assessmentScope": "Changed payload in actual creator sequence and representative game views; not complete sibling-stage approval or production merge authorization."
+    },
+    {
+      "id": "cast095",
+      "status": "game-view-pass",
+      "visibleImprovement": "The original middle-age stage was more weathered than the next stage. The replacement reduces that reversal and preserves a plausible gradual increase across the actual seven-stage creator sequence.",
+      "observations": [
+        "Correct age 38 and 35\u201344 selection.",
+        "Short swept hair, pearl studs, facial structure, olive-brown jacket and cream blouse remain recognizable.",
+        "Clear eyes and face at creator, Office and dossier sizes; no crop clipping or stretched proportions seen.",
+        "The higher-detail replacement remains compatible with the family palette at game scale."
+      ],
+      "fullFamilyAcceptance": false,
+      "stage": "g",
+      "ageBand": "35\u201344",
+      "chronology": "fagbcde",
+      "path": "assets/portraits/cast095g.webp",
+      "originalSha256": "aea33bf5ca0c615307fad2291b6bafed9aad67e15e1556823df8bfa1358b1f89",
+      "candidateSha256": "06f4e3917eca44342da7d9e5438453e47f9da29a03c21907adc51bd042e450cd",
+      "creatorAge": 38,
+      "evidence": [
+        {
+          "path": "evidence/game-creators-painted/cast095-before-creator.png",
+          "sha256": "fa507715aa3a10f09da20ad28b788a89ecf3bf13c67981a2b0919b88d873ea0b",
+          "reviewMethod": "direct visual inspection",
+          "route": "Character creator \u2192 Identity",
+          "arm": "before",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "gameScalePercent": 100,
+          "textScalePercent": 100,
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast095f.webp",
+              "natural": [
+                268,
+                336
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 48,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "0364359268665bd63fcafed280f868d2fb758925aa0f08cfb4f8e5b9ce8bb382"
+            },
+            {
+              "path": "assets/portraits/cast095a.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 173.46875,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "78a6c39ac2dba5c9d9971b9cce26088bc9bfe1b640a737b9c0f68885ba437e8f"
+            },
+            {
+              "path": "assets/portraits/cast095g.webp",
+              "natural": [
+                268,
+                336
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 298.9375,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "aea33bf5ca0c615307fad2291b6bafed9aad67e15e1556823df8bfa1358b1f89"
+            },
+            {
+              "path": "assets/portraits/cast095b.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 424.40625,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "dbc0e16ccddb9dc495aa955d14e8daa35ece4f0680fb8bee13c3c4a5cec2fbf1"
+            },
+            {
+              "path": "assets/portraits/cast095c.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 549.875,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "8014ea1a39f87d9ed72ea5f7aac7dc8127cfeb5aeabf370ba6dfb48cf6bfabc1"
+            },
+            {
+              "path": "assets/portraits/cast095d.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 675.34375,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "14304b12cca33aae2392fadcfc58dd8ba747909f4ca6af0880eef6150c475206"
+            },
+            {
+              "path": "assets/portraits/cast095e.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 800.8125,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "51439600b8aad6a38cea9fc4321e104e2595f4f647d44ff9027a6ddf8ede4bfc"
+            }
+          ],
+          "paintGate": "portrait-painted-pixels/1",
+          "paintAttempts": 1
+        },
+        {
+          "path": "evidence/game-creators-painted/cast095-after-creator.png",
+          "sha256": "d9e7f2c4f6f0955907d4249e3f9c0af32c0afa6b19860907cff091ac9e5f34e7",
+          "reviewMethod": "byte-identical to independently inspected initial screenshot; SHA-256 equality verified",
+          "route": "Character creator \u2192 Identity",
+          "arm": "after",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "gameScalePercent": 100,
+          "textScalePercent": 100,
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast095f.webp",
+              "natural": [
+                268,
+                336
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 48,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "0364359268665bd63fcafed280f868d2fb758925aa0f08cfb4f8e5b9ce8bb382"
+            },
+            {
+              "path": "assets/portraits/cast095a.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 173.46875,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "78a6c39ac2dba5c9d9971b9cce26088bc9bfe1b640a737b9c0f68885ba437e8f"
+            },
+            {
+              "path": "assets/portraits/cast095g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 298.9375,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "06f4e3917eca44342da7d9e5438453e47f9da29a03c21907adc51bd042e450cd"
+            },
+            {
+              "path": "assets/portraits/cast095b.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 424.40625,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "dbc0e16ccddb9dc495aa955d14e8daa35ece4f0680fb8bee13c3c4a5cec2fbf1"
+            },
+            {
+              "path": "assets/portraits/cast095c.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 549.875,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "8014ea1a39f87d9ed72ea5f7aac7dc8127cfeb5aeabf370ba6dfb48cf6bfabc1"
+            },
+            {
+              "path": "assets/portraits/cast095d.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 675.34375,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "14304b12cca33aae2392fadcfc58dd8ba747909f4ca6af0880eef6150c475206"
+            },
+            {
+              "path": "assets/portraits/cast095e.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 800.8125,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "51439600b8aad6a38cea9fc4321e104e2595f4f647d44ff9027a6ddf8ede4bfc"
+            }
+          ],
+          "paintGate": "portrait-painted-pixels/1",
+          "paintAttempts": 1
+        },
+        {
+          "path": "evidence/game-shots-expanded/cast095-after-office-1280-100.png",
+          "sha256": "53dde7357d98b95c883318753bf3fe75286d2b933050fe29fb3b6d694d926d0d",
+          "reviewMethod": "direct visual inspection",
+          "route": "Office",
+          "arm": "after",
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "gameScalePercent": 100,
+          "textScalePercent": 100,
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast095g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                104,
+                130
+              ],
+              "objectFit": "cover",
+              "sourceSha256": "06f4e3917eca44342da7d9e5438453e47f9da29a03c21907adc51bd042e450cd"
+            }
+          ]
+        },
+        {
+          "path": "evidence/game-shots-expanded/cast095-after-dossier-1280-100.png",
+          "sha256": "e91f4eddc3883a9f922b528c500266d0e301dbc51fe27a9fdc3612ec7ddcb29c",
+          "reviewMethod": "direct visual inspection",
+          "route": "Office \u2192 Open your own dossier",
+          "arm": "after",
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "gameScalePercent": 100,
+          "textScalePercent": 100,
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast095g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                104,
+                125
+              ],
+              "objectFit": "cover",
+              "sourceSha256": "06f4e3917eca44342da7d9e5438453e47f9da29a03c21907adc51bd042e450cd"
+            }
+          ]
+        }
+      ],
+      "assessmentScope": "Changed payload in actual creator sequence and representative game views; not complete sibling-stage approval or production merge authorization."
+    },
+    {
+      "id": "cast195",
+      "status": "game-view-pass",
+      "visibleImprovement": "The original 35\u201344 stage's heavily lined face and neck looked older than the following stage. The replacement visibly restores a more coherent progression while retaining the smiling identity in the real creator timeline.",
+      "observations": [
+        "Correct age 38 and 35\u201344 stage.",
+        "Shoulder-length hair, open smile, blue top and recognizable facial structure persist.",
+        "Smile and eyes remain legible in actual Office/dossier thumbnails; no visible distortion or clipping.",
+        "The replacement's smoother painting remains consistent with the neighboring stages at the game's display size."
+      ],
+      "fullFamilyAcceptance": false,
+      "stage": "g",
+      "ageBand": "35\u201344",
+      "chronology": "fagbcde",
+      "path": "assets/portraits/cast195g.webp",
+      "originalSha256": "f181c62e976d385b21672100ba98823c594b779c9e926bef0b8d7f73f2f234db",
+      "candidateSha256": "b1ddaaad0b4b7e2f880f3402c010df7b8b3bfe7662f8fbb1b785d86faadfd0d9",
+      "creatorAge": 38,
+      "evidence": [
+        {
+          "path": "evidence/game-creators-painted/cast195-before-creator.png",
+          "sha256": "d1ba39143e4381c671539a19ba4549e6d43380942e5982552cdc8df987b9f46d",
+          "reviewMethod": "direct visual inspection",
+          "route": "Character creator \u2192 Identity",
+          "arm": "before",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "gameScalePercent": 100,
+          "textScalePercent": 100,
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast195f.webp",
+              "natural": [
+                268,
+                336
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 48,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "4660a969f585c585824af4184d7aeb8f67ef963da813865da3158c3590c49722"
+            },
+            {
+              "path": "assets/portraits/cast195a.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 173.46875,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "c0c598e36646929f4815e268f47f2e2bcf976e0a3e19b98d1805459e2bf0e7e0"
+            },
+            {
+              "path": "assets/portraits/cast195g.webp",
+              "natural": [
+                268,
+                336
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 298.9375,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "f181c62e976d385b21672100ba98823c594b779c9e926bef0b8d7f73f2f234db"
+            },
+            {
+              "path": "assets/portraits/cast195b.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 424.40625,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "0a845dc332d724e78225292b8c8656ce8df0ddbe796605aded34598a603f4ebf"
+            },
+            {
+              "path": "assets/portraits/cast195c.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 549.875,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "ecee7f6d143778d4d441ec5d089ba3fdedcbc91cbf1765d946336182b3403961"
+            },
+            {
+              "path": "assets/portraits/cast195d.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 675.34375,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "44c5e3215005a83b04c886c4f6a01bcb7c7f105a753c344a6fffbd61149e01a4"
+            },
+            {
+              "path": "assets/portraits/cast195e.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 800.8125,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "aab1e627db6d4ca271121d3d3b98b9a94b0c3d2a4ee1b8a9dbdefcd0cf83b2d3"
+            }
+          ],
+          "paintGate": "portrait-painted-pixels/1",
+          "paintAttempts": 1
+        },
+        {
+          "path": "evidence/game-creators-painted/cast195-after-creator.png",
+          "sha256": "4cb174e897a0a3746e822d668ca7f1dc20d360752b6f38f8ea4e8fdbc95b5bf9",
+          "reviewMethod": "direct visual inspection",
+          "route": "Character creator \u2192 Identity",
+          "arm": "after",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "gameScalePercent": 100,
+          "textScalePercent": 100,
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast195f.webp",
+              "natural": [
+                268,
+                336
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 48,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "4660a969f585c585824af4184d7aeb8f67ef963da813865da3158c3590c49722"
+            },
+            {
+              "path": "assets/portraits/cast195a.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 173.46875,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "c0c598e36646929f4815e268f47f2e2bcf976e0a3e19b98d1805459e2bf0e7e0"
+            },
+            {
+              "path": "assets/portraits/cast195g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 298.9375,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "b1ddaaad0b4b7e2f880f3402c010df7b8b3bfe7662f8fbb1b785d86faadfd0d9"
+            },
+            {
+              "path": "assets/portraits/cast195b.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 424.40625,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "0a845dc332d724e78225292b8c8656ce8df0ddbe796605aded34598a603f4ebf"
+            },
+            {
+              "path": "assets/portraits/cast195c.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 549.875,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "ecee7f6d143778d4d441ec5d089ba3fdedcbc91cbf1765d946336182b3403961"
+            },
+            {
+              "path": "assets/portraits/cast195d.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 675.34375,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "44c5e3215005a83b04c886c4f6a01bcb7c7f105a753c344a6fffbd61149e01a4"
+            },
+            {
+              "path": "assets/portraits/cast195e.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 800.8125,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "aab1e627db6d4ca271121d3d3b98b9a94b0c3d2a4ee1b8a9dbdefcd0cf83b2d3"
+            }
+          ],
+          "paintGate": "portrait-painted-pixels/1",
+          "paintAttempts": 1
+        },
+        {
+          "path": "evidence/game-shots-expanded/cast195-after-office-1280-100.png",
+          "sha256": "ec8f4a63409a6b3dbc39e0ebcbd96d2d54b8e14f3c9c4c78b6aa235ad6820c99",
+          "reviewMethod": "direct visual inspection",
+          "route": "Office",
+          "arm": "after",
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "gameScalePercent": 100,
+          "textScalePercent": 100,
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast195g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                104,
+                130
+              ],
+              "objectFit": "cover",
+              "sourceSha256": "b1ddaaad0b4b7e2f880f3402c010df7b8b3bfe7662f8fbb1b785d86faadfd0d9"
+            }
+          ]
+        },
+        {
+          "path": "evidence/game-shots-expanded/cast195-after-dossier-1280-100.png",
+          "sha256": "f632d876eed8103f8cf7d773c9f05f7280fef9fd646e338c9e09282a4bf5d2a5",
+          "reviewMethod": "direct visual inspection",
+          "route": "Office \u2192 Open your own dossier",
+          "arm": "after",
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "gameScalePercent": 100,
+          "textScalePercent": 100,
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast195g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                104,
+                125
+              ],
+              "objectFit": "cover",
+              "sourceSha256": "b1ddaaad0b4b7e2f880f3402c010df7b8b3bfe7662f8fbb1b785d86faadfd0d9"
+            }
+          ]
+        }
+      ],
+      "assessmentScope": "Changed payload in actual creator sequence and representative game views; not complete sibling-stage approval or production merge authorization."
+    },
+    {
+      "id": "cast261",
+      "status": "game-view-pass",
+      "visibleImprovement": "The original fourth stage was substantially more weathered than the following 55\u201364 portrait. The replacement visibly reduces that age discontinuity and also restores the zip-jacket composition used by its neighboring anchors.",
+      "observations": [
+        "Correct age 48 and fourth 45\u201354 stage, matching the nonstandard f,a,b,g,c,d,e chronology.",
+        "High bun, arched eyebrows, recognizable face and olive zip jacket remain coherent.",
+        "The actual full timeline supports broad b35\u201344 \u2192 g45\u201354 \u2192 c55\u201364 progression; forehead-line count alone was not treated as a monotonic age measure.",
+        "Office, dossier and enlarged 125% game / 120% text dossier show no clipping, distortion or face-legibility regression."
+      ],
+      "fullFamilyAcceptance": false,
+      "stage": "g",
+      "ageBand": "45\u201354",
+      "chronology": "fabgcde",
+      "path": "assets/portraits/cast261g.webp",
+      "originalSha256": "97c6abcc175a7921f7d85e69535c71ff4b1aeba4917a211d7e9e9cda367d8084",
+      "candidateSha256": "58dad7d5b0461b10a8ee5c0f8bfcf5ef55c0491a33f9de1b99bbf9d444c975a3",
+      "creatorAge": 48,
+      "evidence": [
+        {
+          "path": "evidence/game-creators-painted/cast261-before-creator.png",
+          "sha256": "b075f7f28458a0682cdc17968b950d370061b651ea425345119fcc4bef72895b",
+          "reviewMethod": "byte-identical to independently inspected initial screenshot; SHA-256 equality verified",
+          "route": "Character creator \u2192 Identity",
+          "arm": "before",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "gameScalePercent": 100,
+          "textScalePercent": 100,
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast261f.webp",
+              "natural": [
+                268,
+                336
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 48,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "29ae33a4b0647faf09aa6d72109a776b5da05d44dd9e516f4690bda2c45a2dd4"
+            },
+            {
+              "path": "assets/portraits/cast261a.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 173.46875,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "8f4a3e6b1771f097b708c20d62f86ea4e3228c30251bd017b59989b848d4e1e3"
+            },
+            {
+              "path": "assets/portraits/cast261b.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 298.9375,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "a753e0181d656ee181f33108f665b7eb31cfeac1440313139e0dd92e8f86e4be"
+            },
+            {
+              "path": "assets/portraits/cast261g.webp",
+              "natural": [
+                268,
+                336
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 424.40625,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "97c6abcc175a7921f7d85e69535c71ff4b1aeba4917a211d7e9e9cda367d8084"
+            },
+            {
+              "path": "assets/portraits/cast261c.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 549.875,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "5d510d799e653b60419f9aef583f5fc8ecf175b58da6bb5e90b4acd9652088f4"
+            },
+            {
+              "path": "assets/portraits/cast261d.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 675.34375,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "c3492ef58ac6507315a00686613686560ea492c24660df544a097fae2754192c"
+            },
+            {
+              "path": "assets/portraits/cast261e.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 800.8125,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "8b5119c79cd0f4c26e2ffe0980366df617e7722e0ce50fb93fe0458c7e23cf3f"
+            }
+          ],
+          "paintGate": "portrait-painted-pixels/1",
+          "paintAttempts": 1
+        },
+        {
+          "path": "evidence/game-creators-painted/cast261-after-creator.png",
+          "sha256": "8ac6a623541b7175954587a67223234306471903e495401df18a54fc2bebe9ab",
+          "reviewMethod": "direct visual inspection",
+          "route": "Character creator \u2192 Identity",
+          "arm": "after",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "gameScalePercent": 100,
+          "textScalePercent": 100,
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast261f.webp",
+              "natural": [
+                268,
+                336
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 48,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "29ae33a4b0647faf09aa6d72109a776b5da05d44dd9e516f4690bda2c45a2dd4"
+            },
+            {
+              "path": "assets/portraits/cast261a.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 173.46875,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "8f4a3e6b1771f097b708c20d62f86ea4e3228c30251bd017b59989b848d4e1e3"
+            },
+            {
+              "path": "assets/portraits/cast261b.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 298.9375,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "a753e0181d656ee181f33108f665b7eb31cfeac1440313139e0dd92e8f86e4be"
+            },
+            {
+              "path": "assets/portraits/cast261g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 424.40625,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "58dad7d5b0461b10a8ee5c0f8bfcf5ef55c0491a33f9de1b99bbf9d444c975a3"
+            },
+            {
+              "path": "assets/portraits/cast261c.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 549.875,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "5d510d799e653b60419f9aef583f5fc8ecf175b58da6bb5e90b4acd9652088f4"
+            },
+            {
+              "path": "assets/portraits/cast261d.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 675.34375,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "c3492ef58ac6507315a00686613686560ea492c24660df544a097fae2754192c"
+            },
+            {
+              "path": "assets/portraits/cast261e.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 800.8125,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "8b5119c79cd0f4c26e2ffe0980366df617e7722e0ce50fb93fe0458c7e23cf3f"
+            }
+          ],
+          "paintGate": "portrait-painted-pixels/1",
+          "paintAttempts": 1
+        },
+        {
+          "path": "evidence/game-shots-expanded/cast261-after-office-1280-100.png",
+          "sha256": "679585826c7fb2f308df329ff5e20c5f96abf6bcd537fd65ef0108116f4f728f",
+          "reviewMethod": "direct visual inspection",
+          "route": "Office",
+          "arm": "after",
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "gameScalePercent": 100,
+          "textScalePercent": 100,
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast261g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                104,
+                130
+              ],
+              "objectFit": "cover",
+              "sourceSha256": "58dad7d5b0461b10a8ee5c0f8bfcf5ef55c0491a33f9de1b99bbf9d444c975a3"
+            }
+          ]
+        },
+        {
+          "path": "evidence/game-shots-expanded/cast261-after-dossier-1280-100.png",
+          "sha256": "2d36236a9334cff5dd52bb37deb81e5cb12806da7a8644f368da7a23d66f12e2",
+          "reviewMethod": "direct visual inspection",
+          "route": "Office \u2192 Open your own dossier",
+          "arm": "after",
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "gameScalePercent": 100,
+          "textScalePercent": 100,
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast261g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                104,
+                125
+              ],
+              "objectFit": "cover",
+              "sourceSha256": "58dad7d5b0461b10a8ee5c0f8bfcf5ef55c0491a33f9de1b99bbf9d444c975a3"
+            }
+          ]
+        },
+        {
+          "path": "evidence/game-shots-expanded/cast261-after-dossier-1440-125.png",
+          "sha256": "2c6925584878242f65692281e79026aa1919503aee92dea2f16826331f2bf95b",
+          "reviewMethod": "direct visual inspection",
+          "route": "Office \u2192 Open your own dossier",
+          "arm": "after",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "gameScalePercent": 125,
+          "textScalePercent": 120,
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast261g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                130,
+                156.25
+              ],
+              "objectFit": "cover",
+              "sourceSha256": "58dad7d5b0461b10a8ee5c0f8bfcf5ef55c0491a33f9de1b99bbf9d444c975a3"
+            }
+          ]
+        }
+      ],
+      "assessmentScope": "Changed payload in actual creator sequence and representative game views; not complete sibling-stage approval or production merge authorization."
+    },
+    {
+      "id": "cast263",
+      "status": "game-view-pass",
+      "visibleImprovement": "The replacement removes the original middle-stage's conspicuously heavy face/neck weathering and better fits between the second and fourth portraits in the actual seven-stage creator timeline.",
+      "observations": [
+        "Correct age 38 and 35\u201344 stage.",
+        "Long dark hair, gray-green eyes, neutral expression, navy jacket and pale V-neck remain recognizable.",
+        "Creator hero and actual Office/dossier portraits preserve framing and legible face details without visible stretching or clipping.",
+        "Full timeline shows a more coherent broad progression; small differences in individual forehead lines were assessed alongside the rest of the face."
+      ],
+      "fullFamilyAcceptance": false,
+      "stage": "g",
+      "ageBand": "35\u201344",
+      "chronology": "fagbcde",
+      "path": "assets/portraits/cast263g.webp",
+      "originalSha256": "4b2d3e1274ceecb326a249a594d6cccf664a68c4e3535cde7b02f7cbe5eea785",
+      "candidateSha256": "3bb2ea1e7ad51b1ab697aa3b0b66df41e16819841fcdef46a3d2d48f70e5cb54",
+      "creatorAge": 38,
+      "evidence": [
+        {
+          "path": "evidence/game-creators-painted/cast263-before-creator.png",
+          "sha256": "3fa18affe450faacf04b12b4341273abaa262ab664a3a3266f4168e089f59faf",
+          "reviewMethod": "byte-identical to independently inspected initial screenshot; SHA-256 equality verified",
+          "route": "Character creator \u2192 Identity",
+          "arm": "before",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "gameScalePercent": 100,
+          "textScalePercent": 100,
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast263f.webp",
+              "natural": [
+                268,
+                336
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 48,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "8f558ef1c0eb13bba1358729ef8f3b915cea1186426351decd28e2e6be401e8b"
+            },
+            {
+              "path": "assets/portraits/cast263a.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 173.46875,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "dbe2d7c9a4b11ea0fd773ea82b722a9cea7f7a507df4310c997ba3b5de160f7c"
+            },
+            {
+              "path": "assets/portraits/cast263g.webp",
+              "natural": [
+                268,
+                336
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 298.9375,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "4b2d3e1274ceecb326a249a594d6cccf664a68c4e3535cde7b02f7cbe5eea785"
+            },
+            {
+              "path": "assets/portraits/cast263b.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 424.40625,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "1d32adb96b3ae90a457d2c4300045b57c96f055534c40f76369e0fb5107cc431"
+            },
+            {
+              "path": "assets/portraits/cast263c.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 549.875,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "5ae7eed6b78537840438c531d0dd11ab0dd9a51779dfe2c38a106920e9559c66"
+            },
+            {
+              "path": "assets/portraits/cast263d.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 675.34375,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "e19e26dead0d941c76de5b61bceeb1f7846bcefb9f1cac7920e7762b43c1c94e"
+            },
+            {
+              "path": "assets/portraits/cast263e.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 800.8125,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "5d0d7d70fb684ee858d17d7a6d763798da01ef5271868e8037e2a822179ff818"
+            }
+          ],
+          "paintGate": "portrait-painted-pixels/1",
+          "paintAttempts": 1
+        },
+        {
+          "path": "evidence/game-creators-painted/cast263-after-creator.png",
+          "sha256": "64385fa01e93fb418974f94ba29c376447b47dfe2d32a7719db47ccea5cf3b2e",
+          "reviewMethod": "direct visual inspection",
+          "route": "Character creator \u2192 Identity",
+          "arm": "after",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "gameScalePercent": 100,
+          "textScalePercent": 100,
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast263f.webp",
+              "natural": [
+                268,
+                336
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 48,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "8f558ef1c0eb13bba1358729ef8f3b915cea1186426351decd28e2e6be401e8b"
+            },
+            {
+              "path": "assets/portraits/cast263a.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 173.46875,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "dbe2d7c9a4b11ea0fd773ea82b722a9cea7f7a507df4310c997ba3b5de160f7c"
+            },
+            {
+              "path": "assets/portraits/cast263g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 298.9375,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "3bb2ea1e7ad51b1ab697aa3b0b66df41e16819841fcdef46a3d2d48f70e5cb54"
+            },
+            {
+              "path": "assets/portraits/cast263b.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 424.40625,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "1d32adb96b3ae90a457d2c4300045b57c96f055534c40f76369e0fb5107cc431"
+            },
+            {
+              "path": "assets/portraits/cast263c.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 549.875,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "5ae7eed6b78537840438c531d0dd11ab0dd9a51779dfe2c38a106920e9559c66"
+            },
+            {
+              "path": "assets/portraits/cast263d.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 675.34375,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "e19e26dead0d941c76de5b61bceeb1f7846bcefb9f1cac7920e7762b43c1c94e"
+            },
+            {
+              "path": "assets/portraits/cast263e.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 800.8125,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "5d0d7d70fb684ee858d17d7a6d763798da01ef5271868e8037e2a822179ff818"
+            }
+          ],
+          "paintGate": "portrait-painted-pixels/1",
+          "paintAttempts": 1
+        },
+        {
+          "path": "evidence/game-shots-expanded/cast263-after-office-1280-100.png",
+          "sha256": "d50383393552ba838b537d59e66fe4ce5ac7fa2ec71cf86cd7e7d9bcb08e592e",
+          "reviewMethod": "direct visual inspection",
+          "route": "Office",
+          "arm": "after",
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "gameScalePercent": 100,
+          "textScalePercent": 100,
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast263g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                104,
+                130
+              ],
+              "objectFit": "cover",
+              "sourceSha256": "3bb2ea1e7ad51b1ab697aa3b0b66df41e16819841fcdef46a3d2d48f70e5cb54"
+            }
+          ]
+        },
+        {
+          "path": "evidence/game-shots-expanded/cast263-after-dossier-1280-100.png",
+          "sha256": "47f896f0766c1b615f25bba7034803abd6b6c7296633138d90c6184ffd007e73",
+          "reviewMethod": "direct visual inspection",
+          "route": "Office \u2192 Open your own dossier",
+          "arm": "after",
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "gameScalePercent": 100,
+          "textScalePercent": 100,
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast263g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                104,
+                125
+              ],
+              "objectFit": "cover",
+              "sourceSha256": "3bb2ea1e7ad51b1ab697aa3b0b66df41e16819841fcdef46a3d2d48f70e5cb54"
+            }
+          ]
+        }
+      ],
+      "assessmentScope": "Changed payload in actual creator sequence and representative game views; not complete sibling-stage approval or production merge authorization."
+    },
+    {
+      "id": "cast267",
+      "status": "game-view-pass-after-capture-readiness-correction",
+      "visibleImprovement": "The replacement reduces the original third stage's conspicuous face/neck weathering and fits more coherently between the 25\u201334 and 45\u201354 portraits in the actual seven-stage sequence.",
+      "observations": [
+        "Correct age 38 and 35\u201344 stage; curly dark hair, sideward gaze, facial structure and olive shirt remain coherent.",
+        "Actual Office and dossier views keep the face readable without visible clipping or stretching.",
+        "The initial after-creator capture had an empty unchanged 75+ tile despite successful decode and geometry checks. This was explicitly withheld from visual acceptance.",
+        "A targeted recapture reproduced unpainted late-stage tiles. The pixel gate preserved that failed attempt, then ordinary animation frames produced all seven stages without changing runtime code, art, CSS or image sources.",
+        "The corrected complete creator sequence is visually coherent; the unchanged 75+ image has the same original source hash."
+      ],
+      "fullFamilyAcceptance": false,
+      "stage": "g",
+      "ageBand": "35\u201344",
+      "chronology": "fagbcde",
+      "path": "assets/portraits/cast267g.webp",
+      "originalSha256": "4a353989d82e25ebb07ae4cb9ac07c256e63aeacf0cc76de664c703440744065",
+      "candidateSha256": "ab1f187adbc2931c4c83970ccd73680fe40e236a6c14345625b66ffe17b31f0d",
+      "creatorAge": 38,
+      "evidence": [
+        {
+          "path": "evidence/game-creators-painted/cast267-before-creator.png",
+          "sha256": "8dac841a33db766bfe1059535b611b882066775d851f4fcfb27ffe40e85e3979",
+          "reviewMethod": "direct visual inspection",
+          "route": "Character creator \u2192 Identity",
+          "arm": "before",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "gameScalePercent": 100,
+          "textScalePercent": 100,
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast267f.webp",
+              "natural": [
+                268,
+                336
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 48,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "3f4278362404af790c748cd66cb05eb34a4a5a08aece55344414e848ff841353"
+            },
+            {
+              "path": "assets/portraits/cast267a.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 173.46875,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "b8e68115ca6427bbe7b711bac339d652d325f41dfc65098ce19f0201363e9d96"
+            },
+            {
+              "path": "assets/portraits/cast267g.webp",
+              "natural": [
+                268,
+                336
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 298.9375,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "4a353989d82e25ebb07ae4cb9ac07c256e63aeacf0cc76de664c703440744065"
+            },
+            {
+              "path": "assets/portraits/cast267b.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 424.40625,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "b6141fcfdd8eb86c83d8707411ed5a6e070f97c56960fbf2a4f5c3b189816bac"
+            },
+            {
+              "path": "assets/portraits/cast267c.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 549.875,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "4ef358bb0ebab433e376b67b67f9da705634a76bebf2ced137efdc01ef48f2c4"
+            },
+            {
+              "path": "assets/portraits/cast267d.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 675.34375,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "ce440fe55cf8d70c788b419a3691824a316bda5a8f20d7f2047afe64fa4b5fe2"
+            },
+            {
+              "path": "assets/portraits/cast267e.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 800.8125,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "e564aa7141ceec53fd2ab8ec59b8065203997a912fcf267f30524a7ab334d2ef"
+            }
+          ],
+          "paintGate": "portrait-painted-pixels/1",
+          "paintAttempts": 1
+        },
+        {
+          "path": "evidence/game-creators-painted/cast267-after-creator.png",
+          "sha256": "bfa7a56757e29964f896da8f5d7c5652969cb7489360a7fa6288189722ef60ae",
+          "reviewMethod": "direct visual inspection",
+          "route": "Character creator \u2192 Identity",
+          "arm": "after",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "gameScalePercent": 100,
+          "textScalePercent": 100,
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast267f.webp",
+              "natural": [
+                268,
+                336
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 48,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "3f4278362404af790c748cd66cb05eb34a4a5a08aece55344414e848ff841353"
+            },
+            {
+              "path": "assets/portraits/cast267a.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 173.46875,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "b8e68115ca6427bbe7b711bac339d652d325f41dfc65098ce19f0201363e9d96"
+            },
+            {
+              "path": "assets/portraits/cast267g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 298.9375,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "ab1f187adbc2931c4c83970ccd73680fe40e236a6c14345625b66ffe17b31f0d"
+            },
+            {
+              "path": "assets/portraits/cast267b.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 424.40625,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "b6141fcfdd8eb86c83d8707411ed5a6e070f97c56960fbf2a4f5c3b189816bac"
+            },
+            {
+              "path": "assets/portraits/cast267c.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 549.875,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "4ef358bb0ebab433e376b67b67f9da705634a76bebf2ced137efdc01ef48f2c4"
+            },
+            {
+              "path": "assets/portraits/cast267d.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 675.34375,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "ce440fe55cf8d70c788b419a3691824a316bda5a8f20d7f2047afe64fa4b5fe2"
+            },
+            {
+              "path": "assets/portraits/cast267e.webp",
+              "natural": [
+                640,
+                800
+              ],
+              "rendered": [
+                115.390625,
+                144.234375
+              ],
+              "rect": {
+                "x": 800.8125,
+                "y": 506.078125,
+                "width": 115.390625,
+                "height": 144.234375
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "e564aa7141ceec53fd2ab8ec59b8065203997a912fcf267f30524a7ab334d2ef"
+            }
+          ],
+          "paintGate": "portrait-painted-pixels/1",
+          "paintAttempts": 2
+        },
+        {
+          "path": "evidence/game-shots-expanded/cast267-after-office-1280-100.png",
+          "sha256": "9c2035e514d69c7ba3da1204908e723b89746d5be916f8ceccd9449bd3991cf4",
+          "reviewMethod": "direct visual inspection",
+          "route": "Office",
+          "arm": "after",
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "gameScalePercent": 100,
+          "textScalePercent": 100,
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast267g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                104,
+                130
+              ],
+              "objectFit": "cover",
+              "sourceSha256": "ab1f187adbc2931c4c83970ccd73680fe40e236a6c14345625b66ffe17b31f0d"
+            }
+          ]
+        },
+        {
+          "path": "evidence/game-shots-expanded/cast267-after-dossier-1280-100.png",
+          "sha256": "47cee88ed49065ea7546008b38a53721da9b7873d807bf36dcf55eb926506fbc",
+          "reviewMethod": "direct visual inspection",
+          "route": "Office \u2192 Open your own dossier",
+          "arm": "after",
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "gameScalePercent": 100,
+          "textScalePercent": 100,
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast267g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                104,
+                125
+              ],
+              "objectFit": "cover",
+              "sourceSha256": "ab1f187adbc2931c4c83970ccd73680fe40e236a6c14345625b66ffe17b31f0d"
+            }
+          ]
+        }
+      ],
+      "assessmentScope": "Changed payload in actual creator sequence and representative game views; not complete sibling-stage approval or production merge authorization."
+    }
+  ]
+}

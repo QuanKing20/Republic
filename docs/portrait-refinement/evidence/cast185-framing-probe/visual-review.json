@@ -1,0 +1,105 @@
+{
+  "schema": "republic.portrait-framing-visual-review/1",
+  "reviewer": "ChatGPT independent portrait_source_qc agent",
+  "reviewDate": "2026-12-22",
+  "sourceCommit": "1273a42582c2ce146fef4530e7f6c9be4e93ab25",
+  "inventorySha256": "b165536c936d53c81f87ec287c711758885f5f1719cfaf1f5530ed8c15078dcc",
+  "id": "cast185",
+  "stages": [
+    "d",
+    "e"
+  ],
+  "status": "advisory",
+  "nativeOriginalsPreviouslyInspected": true,
+  "actualGameScreenshotsVisuallyInspected": 4,
+  "observations": [
+    "The oldest e painting visibly pulls back to include folded forearms and makes the painted head smaller than d in the actual Office and dossier.",
+    "The image elements have identical sizes across d/e: Office 104\u00d7130 pixels; dossier 104\u00d7125 pixels. Both native originals are 640\u00d7800 and use object-fit cover. The difference therefore comes from painted framing, not a changing CSS image box.",
+    "The face, glasses and identity remain recognizable at these game sizes. No anatomy defect, clipped frame or functional failure is established."
+  ],
+  "recommendation": "Keep as an art-polish advisory; if refined, preserve identity and folded-arm anatomy while matching head/shoulder framing, then compare the complete family and these same game routes. No automatic regeneration or hold.",
+  "evidence": [
+    {
+      "path": "evidence/cast185-framing-probe/cast185d-office-1280-100.png",
+      "sha256": "d86b65e319f3e0f38abbdcca81e17326f5a9729bde937aa466ec7bbfd9673eed",
+      "sourceImages": [
+        {
+          "path": "assets/portraits/cast185d.webp",
+          "natural": [
+            640,
+            800
+          ],
+          "rendered": [
+            104,
+            130
+          ],
+          "objectFit": "cover",
+          "sourceSha256": "e0ad5ccc6b21d76aef408b4a0bebf5cc7386592a2cdc01848c7d2bbcd03698e0"
+        }
+      ]
+    },
+    {
+      "path": "evidence/cast185-framing-probe/cast185d-dossier-1280-100.png",
+      "sha256": "62a84ac6f78db8dc625ce861d14a77c495329851a0a092eaea34ed38f0eb5371",
+      "sourceImages": [
+        {
+          "path": "assets/portraits/cast185d.webp",
+          "natural": [
+            640,
+            800
+          ],
+          "rendered": [
+            104,
+            125
+          ],
+          "objectFit": "cover",
+          "sourceSha256": "e0ad5ccc6b21d76aef408b4a0bebf5cc7386592a2cdc01848c7d2bbcd03698e0"
+        }
+      ]
+    },
+    {
+      "path": "evidence/cast185-framing-probe/cast185e-office-1280-100.png",
+      "sha256": "884b078ac579e7a7e0ebb142759f1132476a7f2cdc00fccb361b7c8f7ca245cf",
+      "sourceImages": [
+        {
+          "path": "assets/portraits/cast185e.webp",
+          "natural": [
+            640,
+            800
+          ],
+          "rendered": [
+            104,
+            130
+          ],
+          "objectFit": "cover",
+          "sourceSha256": "53f103d1bfd96b9e02a11c2be213bfb112eea53c4ab2770cf68b866363b0a786"
+        }
+      ]
+    },
+    {
+      "path": "evidence/cast185-framing-probe/cast185e-dossier-1280-100.png",
+      "sha256": "7653875ea62d288f4282619bd20bca18049d7e7af1bf2972df28395c472722ad",
+      "sourceImages": [
+        {
+          "path": "assets/portraits/cast185e.webp",
+          "natural": [
+            640,
+            800
+          ],
+          "rendered": [
+            104,
+            125
+          ],
+          "objectFit": "cover",
+          "sourceSha256": "53f103d1bfd96b9e02a11c2be213bfb112eea53c4ab2770cf68b866363b0a786"
+        }
+      ]
+    }
+  ],
+  "probeReceiptSha256": "2125034534a852629f26222e5f801a12e3e6b6bbde94af757ec53534279f2d97",
+  "limits": [
+    "Face-scale reduction is a visual observation, not an automated face-box percentage.",
+    "Two synthetic test characters were used at ages68 and75; this is not a natural playthrough of the same save.",
+    "No artwork changed and no family acceptance was granted."
+  ]
+}

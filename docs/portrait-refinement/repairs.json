@@ -1,0 +1,329 @@
+{
+  "schema": "republic.portrait-refinement-candidates/1",
+  "baseCommit": "1273a42582c2ce146fef4530e7f6c9be4e93ab25",
+  "originalInventorySha256": "b165536c936d53c81f87ec287c711758885f5f1719cfaf1f5530ed8c15078dcc",
+  "candidateInventorySha256": "902c9a2a2d69a5b95c63e1ed827b4a7f56db149a5429c603b3b1cd3aaca3a786",
+  "changes": [
+    {
+      "id": "new09",
+      "stage": "g",
+      "ageBand": "35\u201344",
+      "path": "assets/portraits/new09g.webp",
+      "originalSha256": "c37fd188c8b9c775d9dd8748475a169ece87fe877a99f1367e6144135871eaed",
+      "candidateSha256": "01713ee9481775b6903203358adb1db92f7f4520a9be0f54d19aeb34489a896f",
+      "originalDimensions": [
+        266,
+        336
+      ],
+      "candidateDimensions": [
+        1122,
+        1402
+      ],
+      "candidateBytes": 113960,
+      "sourcePng": "exec-12098f48-4d4c-4bd6-9247-27628597f2c5.png",
+      "sourcePngSha256": "d4ce07a646a7d0b52de27f5d0fa073940b46ae29f954988179c9b075ca5993eb",
+      "sourcePngBytes": 2083782,
+      "encoding": "Native generated pixels, WebP quality90; encoding without crop, enlargement or geometric resampling",
+      "references": [
+        {
+          "path": "assets/portraits/new09a.webp",
+          "sha256": "673c54b250c89c767cdb4c460759a044cdf84b88f113c6455f164d086781c647"
+        },
+        {
+          "path": "assets/portraits/new09b.webp",
+          "sha256": "dbeb9a2fec5b841ac8904fe3bdc9f8758525944bf0c2b000b69243febecae927"
+        }
+      ],
+      "status": "independent native review passed; isolated candidate integration and actual-game review pending"
+    },
+    {
+      "id": "new23",
+      "stage": "g",
+      "ageBand": "35\u201344",
+      "path": "assets/portraits/new23g.webp",
+      "originalSha256": "76407fe4b09d55baf81ee272b261c95965061c3e30b3ebf90375bdd3d335f00c",
+      "candidateSha256": "96e67f2d30c80560e830a7879557ee70f3cebe3611fe5e819fcd1da8794ba0b6",
+      "originalDimensions": [
+        266,
+        336
+      ],
+      "candidateDimensions": [
+        1122,
+        1402
+      ],
+      "candidateBytes": 91006,
+      "sourcePng": "exec-36075516-9a1a-4c7b-9a00-725afd725d1a.png",
+      "sourcePngSha256": "28e1a96ce685c6b943e94f0603478fe6ac331134a9a3b741e73d184cdd33a98d",
+      "sourcePngBytes": 1847514,
+      "encoding": "Native generated pixels, WebP quality90; encoding without crop, enlargement or geometric resampling",
+      "references": [
+        {
+          "path": "assets/portraits/new23a.webp",
+          "sha256": "efe0c65970292490dac6abecb7135bc6fd0cb498da5ff7b5f5af1dd66cc9e8b0"
+        },
+        {
+          "path": "assets/portraits/new23b.webp",
+          "sha256": "52856f43187b64032b395fd520e5e52d20992f3f904da83fbf1e9bb20acff586"
+        }
+      ],
+      "status": "independent native review passed; isolated candidate integration and actual-game review pending"
+    },
+    {
+      "id": "cast049",
+      "stage": "g",
+      "ageBand": "35\u201344",
+      "path": "assets/portraits/cast049g.webp",
+      "originalSha256": "87a012c6ecf86b9078130911cc808bad9932b526e11f047fe866aeaa63db4db7",
+      "candidateSha256": "d38316cc2a3b871723d0485a67981a1b57e74cc553b3dd46b321bcad1a0b073d",
+      "originalDimensions": [
+        268,
+        336
+      ],
+      "candidateDimensions": [
+        1122,
+        1402
+      ],
+      "candidateBytes": 145596,
+      "sourcePng": "exec-e8353333-702e-441a-958d-6ef5aeed5f47.png",
+      "sourcePngSha256": "c1ad49080adb3eeb58339cb56a35e82c67716f120d2fb4ebc67d4db357853610",
+      "sourcePngBytes": 2207838,
+      "encoding": "Native generated pixels, WebP quality90; encoding without crop, enlargement or geometric resampling",
+      "references": [
+        {
+          "path": "assets/portraits/cast049a.webp",
+          "sha256": "be129fc7baad6ff97dbd7b8b67ae5a03ab8f099ae46602759d7a82af4cf28520"
+        },
+        {
+          "path": "assets/portraits/cast049b.webp",
+          "sha256": "97504dfa23821068495f0f95aa89e5931d702a7283858fe8c480c7968e9a95bf"
+        }
+      ],
+      "status": "independent native review passed; isolated candidate integration and actual-game review pending"
+    },
+    {
+      "id": "cast175",
+      "stage": "g",
+      "ageBand": "35\u201344",
+      "path": "assets/portraits/cast175g.webp",
+      "originalSha256": "4756be081ebe3ba84bd00d5a8675a17d34a97375af4c220f8b809cf7f23dc9a0",
+      "candidateSha256": "5c204502d0595027f9ebbbf25a165218a909a977dd0cb3dee9c1edabc0cc5b57",
+      "originalDimensions": [
+        268,
+        336
+      ],
+      "candidateDimensions": [
+        1122,
+        1402
+      ],
+      "candidateBytes": 88108,
+      "sourcePng": "exec-208c0920-5853-4b8a-9b8a-4d0ca74c6794.png",
+      "sourcePngSha256": "2e337de6806104f1574f9c19bdb03d397a758f76f33ac75f1975f351e024226f",
+      "sourcePngBytes": 2032533,
+      "encoding": "Native generated pixels, WebP quality90; encoding without crop, enlargement or geometric resampling",
+      "references": [
+        {
+          "path": "assets/portraits/cast175a.webp",
+          "sha256": "214d556f052f35a2d152e241963b332ed6be3ef33916a4ab82fec2d44f3eb812"
+        },
+        {
+          "path": "assets/portraits/cast175b.webp",
+          "sha256": "343803116b625669a5e83f07838d4b25b1957a0ea7681783d8ab27cd6b057199"
+        }
+      ],
+      "status": "independent native review passed; isolated candidate integration and actual-game review pending"
+    },
+    {
+      "id": "cast047",
+      "stage": "g",
+      "ageBand": "35\u201344",
+      "path": "assets/portraits/cast047g.webp",
+      "originalSha256": "90fe730bf65405dba728843cce79b49f24515bc4733b87a7b36ae66ef7649400",
+      "candidateSha256": "f78875cd46330fdacc5cd399e530e73a693ade61a0424333541ea3a9d4db71ec",
+      "originalDimensions": [
+        268,
+        336
+      ],
+      "candidateDimensions": [
+        1122,
+        1402
+      ],
+      "candidateBytes": 124056,
+      "sourcePng": "exec-e863ed9d-6080-4724-bce9-cf11132096fa.png",
+      "sourcePngSha256": "8afe04f7b02c31021fc2277d36ce4c6f588c58ac860a2ee46812f146dec81344",
+      "sourcePngBytes": 2049883,
+      "encoding": "Native generated pixels, WebP quality90; encoding without crop, enlargement or geometric resampling",
+      "references": [
+        {
+          "path": "assets/portraits/cast047a.webp",
+          "sha256": "d32a57362971ce03c0fc19c0200433a3df24636406db3573963d16f8205d7da2"
+        },
+        {
+          "path": "assets/portraits/cast047b.webp",
+          "sha256": "890e773d0325d5f95a287b7893e674603b1661521a4c9ebc82f65af9277091f1"
+        }
+      ],
+      "status": "independent native review passed; isolated candidate integration and actual-game review pending"
+    },
+    {
+      "id": "cast095",
+      "stage": "g",
+      "ageBand": "35\u201344",
+      "path": "assets/portraits/cast095g.webp",
+      "originalSha256": "aea33bf5ca0c615307fad2291b6bafed9aad67e15e1556823df8bfa1358b1f89",
+      "candidateSha256": "06f4e3917eca44342da7d9e5438453e47f9da29a03c21907adc51bd042e450cd",
+      "originalDimensions": [
+        268,
+        336
+      ],
+      "candidateDimensions": [
+        1122,
+        1402
+      ],
+      "candidateBytes": 103416,
+      "sourcePng": "exec-587030a1-ccab-416c-99fc-b8817544d458.png",
+      "sourcePngSha256": "292f707d12b34dc155452b09cbc1686e16a0409baab3e3fc68b454f5442e4fbe",
+      "sourcePngBytes": 1984098,
+      "encoding": "Native generated pixels, WebP quality90; encoding without crop, enlargement or geometric resampling",
+      "references": [
+        {
+          "path": "assets/portraits/cast095a.webp",
+          "sha256": "78a6c39ac2dba5c9d9971b9cce26088bc9bfe1b640a737b9c0f68885ba437e8f"
+        },
+        {
+          "path": "assets/portraits/cast095b.webp",
+          "sha256": "dbc0e16ccddb9dc495aa955d14e8daa35ece4f0680fb8bee13c3c4a5cec2fbf1"
+        }
+      ],
+      "status": "independent native review passed; isolated candidate integration and actual-game review pending"
+    },
+    {
+      "id": "cast195",
+      "stage": "g",
+      "ageBand": "35\u201344",
+      "path": "assets/portraits/cast195g.webp",
+      "originalSha256": "f181c62e976d385b21672100ba98823c594b779c9e926bef0b8d7f73f2f234db",
+      "candidateSha256": "b1ddaaad0b4b7e2f880f3402c010df7b8b3bfe7662f8fbb1b785d86faadfd0d9",
+      "originalDimensions": [
+        268,
+        336
+      ],
+      "candidateDimensions": [
+        1122,
+        1402
+      ],
+      "candidateBytes": 101502,
+      "sourcePng": "exec-647b5b06-b6fb-4d72-8764-5500ab7ea8db.png",
+      "sourcePngSha256": "92ca2deca8f32a14b5d1c6a826d466ba7da961c825f99bfeb3ff6d97ce27ff15",
+      "sourcePngBytes": 2006965,
+      "encoding": "Native generated pixels, WebP quality90; encoding without crop, enlargement or geometric resampling",
+      "references": [
+        {
+          "path": "assets/portraits/cast195a.webp",
+          "sha256": "c0c598e36646929f4815e268f47f2e2bcf976e0a3e19b98d1805459e2bf0e7e0"
+        },
+        {
+          "path": "assets/portraits/cast195b.webp",
+          "sha256": "0a845dc332d724e78225292b8c8656ce8df0ddbe796605aded34598a603f4ebf"
+        }
+      ],
+      "status": "independent native review passed; isolated candidate integration and actual-game review pending"
+    },
+    {
+      "id": "cast261",
+      "stage": "g",
+      "ageBand": "45\u201354",
+      "path": "assets/portraits/cast261g.webp",
+      "originalSha256": "97c6abcc175a7921f7d85e69535c71ff4b1aeba4917a211d7e9e9cda367d8084",
+      "candidateSha256": "58dad7d5b0461b10a8ee5c0f8bfcf5ef55c0491a33f9de1b99bbf9d444c975a3",
+      "originalDimensions": [
+        268,
+        336
+      ],
+      "candidateDimensions": [
+        1122,
+        1402
+      ],
+      "candidateBytes": 78968,
+      "sourcePng": "exec-4177c906-0f15-48c2-8267-722ac87223a8.png",
+      "sourcePngSha256": "2011846d469ffd83f4eb51a737113734f32fdd217ac8b0e7c16ba0ab1f68ed0e",
+      "sourcePngBytes": 1846620,
+      "encoding": "Native generated pixels, WebP quality90; encoding without crop, enlargement or geometric resampling",
+      "references": [
+        {
+          "path": "assets/portraits/cast261b.webp",
+          "sha256": "a753e0181d656ee181f33108f665b7eb31cfeac1440313139e0dd92e8f86e4be"
+        },
+        {
+          "path": "assets/portraits/cast261c.webp",
+          "sha256": "5d510d799e653b60419f9aef583f5fc8ecf175b58da6bb5e90b4acd9652088f4"
+        }
+      ],
+      "status": "independent native review passed; isolated candidate integration and actual-game review pending"
+    },
+    {
+      "id": "cast263",
+      "stage": "g",
+      "ageBand": "35\u201344",
+      "path": "assets/portraits/cast263g.webp",
+      "originalSha256": "4b2d3e1274ceecb326a249a594d6cccf664a68c4e3535cde7b02f7cbe5eea785",
+      "candidateSha256": "3bb2ea1e7ad51b1ab697aa3b0b66df41e16819841fcdef46a3d2d48f70e5cb54",
+      "originalDimensions": [
+        268,
+        336
+      ],
+      "candidateDimensions": [
+        1122,
+        1402
+      ],
+      "candidateBytes": 63346,
+      "sourcePng": "exec-e21b52e2-73e4-4e21-9ad5-8bab7ea24cad.png",
+      "sourcePngSha256": "ec12e8391ffc7c0f9f9c8851a5a37a0105ceea2e8c3ba16ca42e2dd2e51ac202",
+      "sourcePngBytes": 1718887,
+      "encoding": "Native generated pixels, WebP quality90; encoding without crop, enlargement or geometric resampling",
+      "references": [
+        {
+          "path": "assets/portraits/cast263a.webp",
+          "sha256": "dbe2d7c9a4b11ea0fd773ea82b722a9cea7f7a507df4310c997ba3b5de160f7c"
+        },
+        {
+          "path": "assets/portraits/cast263b.webp",
+          "sha256": "1d32adb96b3ae90a457d2c4300045b57c96f055534c40f76369e0fb5107cc431"
+        }
+      ],
+      "status": "independent native review passed; isolated candidate integration and actual-game review pending"
+    },
+    {
+      "id": "cast267",
+      "stage": "g",
+      "ageBand": "35\u201344",
+      "path": "assets/portraits/cast267g.webp",
+      "originalSha256": "4a353989d82e25ebb07ae4cb9ac07c256e63aeacf0cc76de664c703440744065",
+      "candidateSha256": "ab1f187adbc2931c4c83970ccd73680fe40e236a6c14345625b66ffe17b31f0d",
+      "originalDimensions": [
+        268,
+        336
+      ],
+      "candidateDimensions": [
+        1122,
+        1402
+      ],
+      "candidateBytes": 61286,
+      "sourcePng": "exec-a0b41412-66af-4c30-9585-1415a205642c.png",
+      "sourcePngSha256": "dda9be58ae79ca2ca681b32c234148ca12b86d6095936372c08a56f1c8a52744",
+      "sourcePngBytes": 1755758,
+      "encoding": "Native generated pixels, WebP quality90; encoding without crop, enlargement or geometric resampling",
+      "references": [
+        {
+          "path": "assets/portraits/cast267a.webp",
+          "sha256": "b8e68115ca6427bbe7b711bac339d652d325f41dfc65098ce19f0201363e9d96"
+        },
+        {
+          "path": "assets/portraits/cast267b.webp",
+          "sha256": "b6141fcfdd8eb86c83d8707411ed5a6e070f97c56960fbf2a4f5c3b189816bac"
+        }
+      ],
+      "status": "independent native review passed; isolated candidate integration and actual-game review pending"
+    }
+  ],
+  "runtimePolicy": "Only the ten listed art payloads and current inventory/launcher pin changed. Original bytes archived; catalog, age mapping, gameplay, IDs and saves unchanged."
+}

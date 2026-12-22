@@ -1,0 +1,4464 @@
+{
+  "schema": "republic.portrait-screening-consolidated/1",
+  "sourceCommit": "1273a42582c2ce146fef4530e7f6c9be4e93ab25",
+  "inventorySha256": "b165536c936d53c81f87ec287c711758885f5f1719cfaf1f5530ed8c15078dcc",
+  "coverage": {
+    "families": 230,
+    "paintings": 1610,
+    "contactPages": 58,
+    "distinctOriginalNativeFilesInPartitionAndTriageRecords": 106
+  },
+  "baselineContactCounts": {
+    "advisory": 123,
+    "hold": 17,
+    "no-material-issue-seen": 90
+  },
+  "nativeTriage": {
+    "initialContactHoldFamilies": 17,
+    "confirmedRepairStages": 10,
+    "downgradedHoldFamilies": 7
+  },
+  "candidateRepairs": [
+    {
+      "id": "new09",
+      "stage": "g",
+      "ageBand": "35–44",
+      "originalSha256": "c37fd188c8b9c775d9dd8748475a169ece87fe877a99f1367e6144135871eaed",
+      "candidateSha256": "01713ee9481775b6903203358adb1db92f7f4520a9be0f54d19aeb34489a896f"
+    },
+    {
+      "id": "new23",
+      "stage": "g",
+      "ageBand": "35–44",
+      "originalSha256": "76407fe4b09d55baf81ee272b261c95965061c3e30b3ebf90375bdd3d335f00c",
+      "candidateSha256": "96e67f2d30c80560e830a7879557ee70f3cebe3611fe5e819fcd1da8794ba0b6"
+    },
+    {
+      "id": "cast049",
+      "stage": "g",
+      "ageBand": "35–44",
+      "originalSha256": "87a012c6ecf86b9078130911cc808bad9932b526e11f047fe866aeaa63db4db7",
+      "candidateSha256": "d38316cc2a3b871723d0485a67981a1b57e74cc553b3dd46b321bcad1a0b073d"
+    },
+    {
+      "id": "cast175",
+      "stage": "g",
+      "ageBand": "35–44",
+      "originalSha256": "4756be081ebe3ba84bd00d5a8675a17d34a97375af4c220f8b809cf7f23dc9a0",
+      "candidateSha256": "5c204502d0595027f9ebbbf25a165218a909a977dd0cb3dee9c1edabc0cc5b57"
+    },
+    {
+      "id": "cast047",
+      "stage": "g",
+      "ageBand": "35–44",
+      "originalSha256": "90fe730bf65405dba728843cce79b49f24515bc4733b87a7b36ae66ef7649400",
+      "candidateSha256": "f78875cd46330fdacc5cd399e530e73a693ade61a0424333541ea3a9d4db71ec"
+    },
+    {
+      "id": "cast095",
+      "stage": "g",
+      "ageBand": "35–44",
+      "originalSha256": "aea33bf5ca0c615307fad2291b6bafed9aad67e15e1556823df8bfa1358b1f89",
+      "candidateSha256": "06f4e3917eca44342da7d9e5438453e47f9da29a03c21907adc51bd042e450cd"
+    },
+    {
+      "id": "cast195",
+      "stage": "g",
+      "ageBand": "35–44",
+      "originalSha256": "f181c62e976d385b21672100ba98823c594b779c9e926bef0b8d7f73f2f234db",
+      "candidateSha256": "b1ddaaad0b4b7e2f880f3402c010df7b8b3bfe7662f8fbb1b785d86faadfd0d9"
+    },
+    {
+      "id": "cast261",
+      "stage": "g",
+      "ageBand": "45–54",
+      "originalSha256": "97c6abcc175a7921f7d85e69535c71ff4b1aeba4917a211d7e9e9cda367d8084",
+      "candidateSha256": "58dad7d5b0461b10a8ee5c0f8bfcf5ef55c0491a33f9de1b99bbf9d444c975a3"
+    },
+    {
+      "id": "cast263",
+      "stage": "g",
+      "ageBand": "35–44",
+      "originalSha256": "4b2d3e1274ceecb326a249a594d6cccf664a68c4e3535cde7b02f7cbe5eea785",
+      "candidateSha256": "3bb2ea1e7ad51b1ab697aa3b0b66df41e16819841fcdef46a3d2d48f70e5cb54"
+    },
+    {
+      "id": "cast267",
+      "stage": "g",
+      "ageBand": "35–44",
+      "originalSha256": "4a353989d82e25ebb07ae4cb9ac07c256e63aeacf0cc76de664c703440744065",
+      "candidateSha256": "ab1f187adbc2931c4c83970ccd73680fe40e236a6c14345625b66ffe17b31f0d"
+    }
+  ],
+  "finalFamilyArtisticAcceptances": 0,
+  "sources": [
+    {
+      "file": "screening-001-020.json",
+      "sha256": "92c0ae7fcecc91da1125bd3c6596e25c03e0a75b5c8b69033b704d101aac1df0",
+      "reviewer": "/root/portrait_research"
+    },
+    {
+      "file": "screening-021-040.json",
+      "sha256": "6e757a1ecfd426de9f9b7fb3bac1866b8f5127594d3f23ff66089010cbc7e164",
+      "reviewer": "/root/portrait_visual_review"
+    },
+    {
+      "file": "screening-041-058.json",
+      "sha256": "d0d2970920d1b69dc357ee4b400e8ea09200540147601f30a95b411ba5895aa3",
+      "reviewer": "ChatGPT independent portrait_source_qc agent"
+    }
+  ],
+  "triageSource": {
+    "file": "native-hold-triage-001-020.json",
+    "sha256": "429127dc812ff723996892bdd7f255d9006708e8700c9b8119d3d5904264862e"
+  },
+  "nativeOriginalFiles": [
+    "assets/portraits/c102_09a.webp",
+    "assets/portraits/c102_09f.webp",
+    "assets/portraits/c102_16b.webp",
+    "assets/portraits/c102_16f.webp",
+    "assets/portraits/c102_18b.webp",
+    "assets/portraits/c102_18f.webp",
+    "assets/portraits/c102_33a.webp",
+    "assets/portraits/c102_33b.webp",
+    "assets/portraits/cast025a.webp",
+    "assets/portraits/cast025b.webp",
+    "assets/portraits/cast025g.webp",
+    "assets/portraits/cast047a.webp",
+    "assets/portraits/cast047b.webp",
+    "assets/portraits/cast047g.webp",
+    "assets/portraits/cast049a.webp",
+    "assets/portraits/cast049b.webp",
+    "assets/portraits/cast049g.webp",
+    "assets/portraits/cast065a.webp",
+    "assets/portraits/cast065b.webp",
+    "assets/portraits/cast065g.webp",
+    "assets/portraits/cast095a.webp",
+    "assets/portraits/cast095b.webp",
+    "assets/portraits/cast095g.webp",
+    "assets/portraits/cast126c.webp",
+    "assets/portraits/cast126g.webp",
+    "assets/portraits/cast133b.webp",
+    "assets/portraits/cast133g.webp",
+    "assets/portraits/cast134b.webp",
+    "assets/portraits/cast134g.webp",
+    "assets/portraits/cast136a.webp",
+    "assets/portraits/cast136b.webp",
+    "assets/portraits/cast136g.webp",
+    "assets/portraits/cast175a.webp",
+    "assets/portraits/cast175b.webp",
+    "assets/portraits/cast175g.webp",
+    "assets/portraits/cast179a.webp",
+    "assets/portraits/cast179b.webp",
+    "assets/portraits/cast179g.webp",
+    "assets/portraits/cast185d.webp",
+    "assets/portraits/cast185e.webp",
+    "assets/portraits/cast194a.webp",
+    "assets/portraits/cast194b.webp",
+    "assets/portraits/cast194g.webp",
+    "assets/portraits/cast195a.webp",
+    "assets/portraits/cast195b.webp",
+    "assets/portraits/cast195g.webp",
+    "assets/portraits/cast206a.webp",
+    "assets/portraits/cast206b.webp",
+    "assets/portraits/cast206g.webp",
+    "assets/portraits/cast223b.webp",
+    "assets/portraits/cast223g.webp",
+    "assets/portraits/cast234a.webp",
+    "assets/portraits/cast234b.webp",
+    "assets/portraits/cast234g.webp",
+    "assets/portraits/cast253a.webp",
+    "assets/portraits/cast253d.webp",
+    "assets/portraits/cast261b.webp",
+    "assets/portraits/cast261c.webp",
+    "assets/portraits/cast261g.webp",
+    "assets/portraits/cast262b.webp",
+    "assets/portraits/cast262g.webp",
+    "assets/portraits/cast263a.webp",
+    "assets/portraits/cast263b.webp",
+    "assets/portraits/cast263g.webp",
+    "assets/portraits/cast267a.webp",
+    "assets/portraits/cast267b.webp",
+    "assets/portraits/cast267g.webp",
+    "assets/portraits/cast280b.webp",
+    "assets/portraits/cast280g.webp",
+    "assets/portraits/cast295b.webp",
+    "assets/portraits/cast295g.webp",
+    "assets/portraits/cast299b.webp",
+    "assets/portraits/cast299g.webp",
+    "assets/portraits/cast301b.webp",
+    "assets/portraits/cast301g.webp",
+    "assets/portraits/cast306b.webp",
+    "assets/portraits/cast306g.webp",
+    "assets/portraits/cast309b.webp",
+    "assets/portraits/cast309g.webp",
+    "assets/portraits/new09a.webp",
+    "assets/portraits/new09b.webp",
+    "assets/portraits/new09g.webp",
+    "assets/portraits/new22c.webp",
+    "assets/portraits/new22g.webp",
+    "assets/portraits/new23a.webp",
+    "assets/portraits/new23b.webp",
+    "assets/portraits/new23g.webp",
+    "assets/portraits/studio2028d.webp",
+    "assets/portraits/studio2028e.webp",
+    "assets/portraits/studio2030d.webp",
+    "assets/portraits/studio2030e.webp",
+    "assets/portraits/studio2035f.webp",
+    "assets/portraits/studio2035g.webp",
+    "assets/portraits/studio2036f.webp",
+    "assets/portraits/studio2036g.webp",
+    "assets/portraits/studio2037d.webp",
+    "assets/portraits/studio2037e.webp",
+    "assets/portraits/studio2037f.webp",
+    "assets/portraits/studio2037g.webp",
+    "assets/portraits/studio2038f.webp",
+    "assets/portraits/studio2038g.webp",
+    "assets/portraits/studio2039f.webp",
+    "assets/portraits/studio2039g.webp",
+    "assets/portraits/studio2040b.webp",
+    "assets/portraits/studio2040f.webp",
+    "assets/portraits/studio2040g.webp"
+  ],
+  "contactEvidence": [
+    {
+      "page": 1,
+      "sha256": "71711772d6445de21e8aa7637e3e19b1a832461b96b5a98e387ece3c3cce937a"
+    },
+    {
+      "page": 2,
+      "sha256": "2bc9fbb3a963595d9bc1f1a4a950ff78681b70be5f3e908d1db9d6780c6b53c5"
+    },
+    {
+      "page": 3,
+      "sha256": "82dfac4f3dcca3bd39af5d37ea9d6ae50a630ac3bddf0c5c21097f115bcc6649"
+    },
+    {
+      "page": 4,
+      "sha256": "f33461b5c9d14590c29818d8a72ebd389fa131be2ea0e0537ed3416ff444f7bd"
+    },
+    {
+      "page": 5,
+      "sha256": "9683cff8a33d933fe3a1a295a9f5d7635a7f297a2c25819bb538c8303f14322a"
+    },
+    {
+      "page": 6,
+      "sha256": "d1c40e9afeb7640cf26b1ccdc4e20421752c3275d87db88e006d8f925bf341b8"
+    },
+    {
+      "page": 7,
+      "sha256": "9227dc7037a9ee70581ff86d3b912aafd60922bed29d758f9c00518b6bb58b4c"
+    },
+    {
+      "page": 8,
+      "sha256": "5cfd263380bbc903a54cd9d93605d3ca359fbaf5d0219dcf1ca07b1358062520"
+    },
+    {
+      "page": 9,
+      "sha256": "0a0940cb8217301fab2e7802a209d596f0d9b90ff25654365cbf80f16561dcfb"
+    },
+    {
+      "page": 10,
+      "sha256": "2aefbb4c6072dcc3f99a25cc9e038201027d58ae1b24e9ed03a328468a0899a8"
+    },
+    {
+      "page": 11,
+      "sha256": "babd8f724a7e1d49f5f7210ba255ad822fdc0e2ef5432d6b14d07a1bd2e8fc5b"
+    },
+    {
+      "page": 12,
+      "sha256": "ae9638d0b5a0e5f6a96e5603c74c0d824c5330674e016997a0f8388ac9ca078d"
+    },
+    {
+      "page": 13,
+      "sha256": "207b8f64cd430e1c81600039338111499166fe0ef878ed8f88f2f51f1c08fce3"
+    },
+    {
+      "page": 14,
+      "sha256": "2b07ce7f78c39134efcab28576bc81248679f37af4d4ee2a3aa6a00ec7ab4084"
+    },
+    {
+      "page": 15,
+      "sha256": "2fbb40d6e07633c55eb1224adaadb22c1d841e8010739ee9686dc643a8be0e97"
+    },
+    {
+      "page": 16,
+      "sha256": "11044e778a03c5ea55ee1c917c6e4c1390333f8fce55d29947b32f201585ef0f"
+    },
+    {
+      "page": 17,
+      "sha256": "67e356f45e56fa84cc042dfc9a5ba5aaf228f7bb5648e572ae67626c82ac87b3"
+    },
+    {
+      "page": 18,
+      "sha256": "87b2918f6dc89c928c5bdb2fa07bd5a9b91d73895c8e3cbc173640b8164c15d4"
+    },
+    {
+      "page": 19,
+      "sha256": "74e05f23179ae4a6d5bdcddb031ef979741e72b00845e76bc68ca9040a0e48b1"
+    },
+    {
+      "page": 20,
+      "sha256": "4659f5a72a3e9e4e3974454f1ecef34ab718727a35e64c52660372107c650808"
+    },
+    {
+      "page": 21,
+      "sha256": "76d410af93eed5333295ba4b3d3efa494ac7a6ee51c48abb8b86d08e7996c1c2"
+    },
+    {
+      "page": 22,
+      "sha256": "9f3ce6b242c5deecf06bf415443356d5512e56257905643160da43ecd776e87e"
+    },
+    {
+      "page": 23,
+      "sha256": "3563798ffd1a60c8ac782219f7ea092fab646bf9bc42119d56ed33595f80b5ca"
+    },
+    {
+      "page": 24,
+      "sha256": "3153e1c41fbb7d381fed11533dae37b7c306a4126f340d46bba031cac88a2d0f"
+    },
+    {
+      "page": 25,
+      "sha256": "45d373348c616379a7a4c59d95077ff92a508d5d448d6bfc54e02647b735ee40"
+    },
+    {
+      "page": 26,
+      "sha256": "7a2a3768beb9e8d9ea7570989a7503de4cf3a1ef8868121289730dc98ac7e45a"
+    },
+    {
+      "page": 27,
+      "sha256": "1a67ecb4740511c22be7221be1239d23c74e8a8f2e13ab6b537c7bcecab1e8d8"
+    },
+    {
+      "page": 28,
+      "sha256": "72386f6bc8bbaca58557ff7628f423e69d81f62b8947b86536782cb4837dd750"
+    },
+    {
+      "page": 29,
+      "sha256": "39ac159a2553d85f9004df5ff1621ef1778556e69c68737d5c49d6882d2a2089"
+    },
+    {
+      "page": 30,
+      "sha256": "53ad43b22baca7d275c3eb406da2d6dba18b90ea3c21fcb5be2783aee7539ca1"
+    },
+    {
+      "page": 31,
+      "sha256": "c80d3535120116e8d14cd8ff1ff78b15d890dc3e0e84170eb39a55b73ad7d495"
+    },
+    {
+      "page": 32,
+      "sha256": "7957f05df998128a0367e18d0338456fd242e40051e0bed3c9008dbd02d0a0e9"
+    },
+    {
+      "page": 33,
+      "sha256": "5ab3e20f4d138456002f9e9071b85d43162e0ead4f39e6f07919efd1f3c511fb"
+    },
+    {
+      "page": 34,
+      "sha256": "f745d7b8c9d541f6db207b289e009ce50c19706048564ac12c625e262c0688d9"
+    },
+    {
+      "page": 35,
+      "sha256": "409b69367e72e43515b162c5a127dcd738ca4f518cdb7649afe9cd8f8a4eda99"
+    },
+    {
+      "page": 36,
+      "sha256": "2b58022a4be3a3c8de7fe26f564eed8dea7435510ed5901df731a31c349aedbe"
+    },
+    {
+      "page": 37,
+      "sha256": "54e5518e6c242c24b2f23923604c8a274bd01f56afeb7c6e17376aed3f7b7ff5"
+    },
+    {
+      "page": 38,
+      "sha256": "ee86e971cc43d564d2feaf321718172301acb35426970ec389b5245968cae78f"
+    },
+    {
+      "page": 39,
+      "sha256": "afefd4251afa28061e8634819f79119a17b1d59726e71ba2137ced8c80931b90"
+    },
+    {
+      "page": 40,
+      "sha256": "9e5888e0077289d7003d4d34082311a01ffbe87835b5ecef76b4e0114096b8d2"
+    },
+    {
+      "page": 41,
+      "sha256": "2e612d1347e22e6e31c6fe1bddce4cda03e6e12323e5dc0aa425ef4add8d38b7"
+    },
+    {
+      "page": 42,
+      "sha256": "c5974fc8cb5da2ec458a8cdb78b4f86b2b6e4487ef72b08955865c442ae018ed"
+    },
+    {
+      "page": 43,
+      "sha256": "d9dd805c3bfa51d5c39cc78bcea2154edee384060c7e9df04e1b2a80eac9171e"
+    },
+    {
+      "page": 44,
+      "sha256": "d98f1aa31fa74beb0b1f59f6e10413c2a4e800922f5a8a260ba60e5201ae48a7"
+    },
+    {
+      "page": 45,
+      "sha256": "2d36347d23086b6310c0e48d219fbf4264fd083e4b9bea4a38b92ec62657bc97"
+    },
+    {
+      "page": 46,
+      "sha256": "a7ee601ca12c073a664b2a6377b6305884d8a8871a558efa846cd23c27fc5c3d"
+    },
+    {
+      "page": 47,
+      "sha256": "288e03e34df2ca7aae70aaec62e26c41f0158e401bbac61e9f97859329aa68de"
+    },
+    {
+      "page": 48,
+      "sha256": "263b34cd37ab53da00929023449c09e563bdfcc09a0cfe98544f601cea086fb7"
+    },
+    {
+      "page": 49,
+      "sha256": "6735315a70f2f820b2a9aac8c5890b21343b21d99da51e12caa3ac1ab51ce63e"
+    },
+    {
+      "page": 50,
+      "sha256": "ecafb985dc7c2c0d097f35af0d6e2c632a0092542acd6ea3318e1a1312358373"
+    },
+    {
+      "page": 51,
+      "sha256": "f7b57f8bee564d5af194bd1aa4dedac3fd213699c409e7fc1f6af5fed9c2e2f5"
+    },
+    {
+      "page": 52,
+      "sha256": "1291653087234d52b68fefc4a69de3987bfc1658759594df5c2659d947f0bb35"
+    },
+    {
+      "page": 53,
+      "sha256": "2c95acc73c5095a7e3d6aaab38b42bfd54983ab1142bbcd4c137ea71254ad281"
+    },
+    {
+      "page": 54,
+      "sha256": "67266d1e0f060eae1146dd3caecb7db5c3578cbc32d92031ab8b89972d18827e"
+    },
+    {
+      "page": 55,
+      "sha256": "c6642f5b92a012caf407d23d2c87628cab7053b0a5cacb72608372d761957706"
+    },
+    {
+      "page": 56,
+      "sha256": "6746ea39d761e52b62f4ef7b37ae235652973954a9d6d293fcadbb423ee53924"
+    },
+    {
+      "page": 57,
+      "sha256": "decf8b106e6db1c8a3fda193fe177a10630114d48be3d73fc2fe3ebfc7dca264"
+    },
+    {
+      "page": 58,
+      "sha256": "0644d0ba4edd5822c78e254c00ff3e7bba83a01597f6c188426e75c75b9f047d"
+    }
+  ],
+  "families": [
+    {
+      "id": "unique05",
+      "chronology": "fagbcde",
+      "baselineContact": "advisory",
+      "report": "screening-001-020.json",
+      "page": 1,
+      "notes": [
+        "Identity remains recognizable; the inserted g has stronger cheek/eye definition than b, a mild continuity concern rather than an anatomy failure."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/unique05g.webp",
+          "sha256": "80ee2ca88a089a06a7cdc6a851f6f320941f203fdcc4756a86aea4c8c75f18db",
+          "ageBand": "35–44",
+          "reason": "Check the g-to-b change in cheek and eye-line treatment against the intended age progression.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "new22",
+      "chronology": "fabgcde",
+      "baselineContact": "advisory",
+      "report": "screening-001-020.json",
+      "page": 1,
+      "notes": [
+        "Native g/c comparison confirms a shift from a more lined/textured g to a smoother c. The perceived age discontinuity is weaker than new09/new23 and needs art-direction judgment."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/new22g.webp",
+          "sha256": "950dbf3d8043543a181b283cd3275984ad1420475353f321e70f6ba4d5594cda",
+          "ageBand": "45–54",
+          "reason": "More pronounced under-eye and skin-line treatment than following c; native comparison completed.",
+          "severity": "advisory",
+          "nativeChecked": true
+        }
+      ]
+    },
+    {
+      "id": "new09",
+      "chronology": "fagbcde",
+      "baselineContact": "hold",
+      "report": "screening-001-020.json",
+      "page": 1,
+      "notes": [
+        "Native a/g/b comparison confirms the inserted g looks more lined and hollow-cheeked than following b; preserve originals and repair the intermediate stage."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/new09g.webp",
+          "sha256": "c37fd188c8b9c775d9dd8748475a169ece87fe877a99f1367e6144135871eaed",
+          "ageBand": "35–44",
+          "reason": "Forehead and under-eye creases, thinner mouth, and hollow cheeks are stronger than in following b, creating a visible progression reversal.",
+          "severity": "material",
+          "nativeChecked": true
+        }
+      ]
+    },
+    {
+      "id": "new23",
+      "chronology": "fagbcde",
+      "baselineContact": "hold",
+      "report": "screening-001-020.json",
+      "page": 1,
+      "notes": [
+        "Native a/g/b comparison confirms the inserted g overstates aging relative to following b; identity remains recognizable but continuity needs repair."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/new23g.webp",
+          "sha256": "76407fe4b09d55baf81ee272b261c95965061c3e30b3ebf90375bdd3d335f00c",
+          "ageBand": "35–44",
+          "reason": "Deeper forehead/outer-eye lines and sharper cheek/mouth folds soften again in following b.",
+          "severity": "material",
+          "nativeChecked": true
+        }
+      ]
+    },
+    {
+      "id": "cast025",
+      "chronology": "fagbcde",
+      "baselineContact": "hold",
+      "report": "screening-001-020.json",
+      "page": 2,
+      "notes": [
+        "At contact scale g appears more aged around eyes and cheeks than following b/c. Hold for native comparison before deciding the repair."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast025g.webp",
+          "sha256": "161008a69c71f8b14a98c893fb57ec7d57ca303f1124b11010ce7f6191386e46",
+          "ageBand": "35–44",
+          "reason": "Hollow cheek and under-eye treatment is stronger than following older-stage images.",
+          "severity": "potential-material",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast028",
+      "chronology": "fabgcde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-001-020.json",
+      "page": 2,
+      "notes": [
+        "Recognizable identity, coherent overall age progression, and intact head/shoulder framing at contact scale."
+      ],
+      "flaggedStages": []
+    },
+    {
+      "id": "cast031",
+      "chronology": "fabgcde",
+      "baselineContact": "advisory",
+      "report": "screening-001-020.json",
+      "page": 2,
+      "notes": [
+        "The glasses and facial identity remain coherent; g has a harsher brow/neck-line treatment than following c."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast031g.webp",
+          "sha256": "66bffdddc5af81369aa46fb624e904bd19bee828c500bcb6ad43fe45f544baa8",
+          "ageBand": "45–54",
+          "reason": "Check the g-to-c reduction in facial/neck-line emphasis at native size.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast032",
+      "chronology": "fabgcde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-001-020.json",
+      "page": 2,
+      "notes": [
+        "Face, round glasses, and mustache remain recognizable across the row; no conspicuous anatomical or framing break seen."
+      ],
+      "flaggedStages": []
+    },
+    {
+      "id": "cast041",
+      "chronology": "fabcgde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-001-020.json",
+      "page": 3,
+      "notes": [
+        "The three-quarter pose and facial structure stay coherent; older stages progress without a conspicuous contact-level reversal."
+      ],
+      "flaggedStages": []
+    },
+    {
+      "id": "cast046",
+      "chronology": "fabcgde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-001-020.json",
+      "page": 3,
+      "notes": [
+        "Bald head, glasses, facial outline, and overall aging remain coherent; no obvious contact-level anatomy defect seen."
+      ],
+      "flaggedStages": []
+    },
+    {
+      "id": "cast047",
+      "chronology": "fagbcde",
+      "baselineContact": "hold",
+      "report": "screening-001-020.json",
+      "page": 3,
+      "notes": [
+        "The inserted g reads more mature around eyes and cheeks than following b/c. Needs native continuity review."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast047g.webp",
+          "sha256": "90fe730bf65405dba728843cce79b49f24515bc4733b87a7b36ae66ef7649400",
+          "ageBand": "35–44",
+          "reason": "Stronger eye-area lines and hollow cheek treatment than following b/c suggest a progression reversal.",
+          "severity": "potential-material",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast049",
+      "chronology": "fagbcde",
+      "baselineContact": "hold",
+      "report": "screening-001-020.json",
+      "page": 3,
+      "notes": [
+        "The inserted g appears older through facial lines and cheek shaping than following b; hold pending native comparison."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast049g.webp",
+          "sha256": "87a012c6ecf86b9078130911cc808bad9932b526e11f047fe866aeaa63db4db7",
+          "ageBand": "35–44",
+          "reason": "Facial creasing and hollow-cheek treatment diminish in following b.",
+          "severity": "potential-material",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast054",
+      "chronology": "fabgcde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-001-020.json",
+      "page": 4,
+      "notes": [
+        "Consistent facial identity and a readable overall progression; no conspicuous anatomy or framing break at contact scale."
+      ],
+      "flaggedStages": []
+    },
+    {
+      "id": "cast055",
+      "chronology": "fabgcde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-001-020.json",
+      "page": 4,
+      "notes": [
+        "Glasses, face shape, and age progression remain coherent; variation in hairstyle is not treated as a defect."
+      ],
+      "flaggedStages": []
+    },
+    {
+      "id": "cast057",
+      "chronology": "fabcgde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-001-020.json",
+      "page": 4,
+      "notes": [
+        "Identity and glasses stay recognizable across stages; no material issue established from the contact row."
+      ],
+      "flaggedStages": []
+    },
+    {
+      "id": "cast063",
+      "chronology": "fabcgde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-001-020.json",
+      "page": 4,
+      "notes": [
+        "Facial identity, round glasses, and overall progression remain coherent; head remains fully framed."
+      ],
+      "flaggedStages": []
+    },
+    {
+      "id": "cast065",
+      "chronology": "fagbcde",
+      "baselineContact": "hold",
+      "report": "screening-001-020.json",
+      "page": 5,
+      "notes": [
+        "The inserted g has stronger forehead/cheek aging cues than following b/c. Hold for native review."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast065g.webp",
+          "sha256": "1ea604c144aee1186f663e754831d1c8fd2618539dc4426b3c149093152e8778",
+          "ageBand": "35–44",
+          "reason": "Forehead creases and mature cheek shaping reduce again after g.",
+          "severity": "potential-material",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast066",
+      "chronology": "fabcgde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-001-020.json",
+      "page": 5,
+      "notes": [
+        "Recognizable face, glasses, and head framing; no conspicuous anatomy break or age reversal seen in this row."
+      ],
+      "flaggedStages": []
+    },
+    {
+      "id": "cast068",
+      "chronology": "fabgcde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-001-020.json",
+      "page": 5,
+      "notes": [
+        "Identity and facial-hair progression are coherent; no conspicuous contact-level anatomical defect seen."
+      ],
+      "flaggedStages": []
+    },
+    {
+      "id": "cast071",
+      "chronology": "fabcgde",
+      "baselineContact": "advisory",
+      "report": "screening-001-020.json",
+      "page": 5,
+      "notes": [
+        "Identity remains recognizable; g has a more strongly lined face than following d, worth checking without treating hair changes as defects."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast071g.webp",
+          "sha256": "ffb25a15ec484329516c750e905ca5380b476de17ae69c91cbe3624fd7c79d1c",
+          "ageBand": "55–64",
+          "reason": "Compare eye/forehead line treatment with following d at native size.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast075",
+      "chronology": "fabgcde",
+      "baselineContact": "advisory",
+      "report": "screening-001-020.json",
+      "page": 6,
+      "notes": [
+        "Facial identity remains coherent; final e shows more torso and a noticeably smaller head within the frame."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast075e.webp",
+          "sha256": "7f5b19de44813bfdede3f1c1bfb608fcccafcc585844b5e27103ea519e22437e",
+          "ageBand": "75+",
+          "reason": "Check reduced face scale relative to preceding d in actual dossier/roster rendering.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast076",
+      "chronology": "fabgcde",
+      "baselineContact": "advisory",
+      "report": "screening-001-020.json",
+      "page": 6,
+      "notes": [
+        "Identity is consistent, but g facial-line detail is more pronounced than the following c."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast076g.webp",
+          "sha256": "beaa4d81c3b7360005933c48ffa540c86da3bb26704a944e11f747c898f994f3",
+          "ageBand": "45–54",
+          "reason": "Review g-to-c under-eye/cheek line continuity at native size.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast080",
+      "chronology": "fagbcde",
+      "baselineContact": "advisory",
+      "report": "screening-001-020.json",
+      "page": 6,
+      "notes": [
+        "The inserted g looks more lined at the forehead/eyes than following b; the concern is milder than the confirmed new09/new23 reversals."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast080g.webp",
+          "sha256": "4b5b3306c364e904351a689a846c41783be026e85686bb807fb22e8b753f4c34",
+          "ageBand": "35–44",
+          "reason": "Check apparent reduction in forehead/eye lines from g to b.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast089",
+      "chronology": "fabgcde",
+      "baselineContact": "advisory",
+      "report": "screening-001-020.json",
+      "page": 6,
+      "notes": [
+        "Glasses and facial identity stay coherent; g has harsher brow/face-line treatment than following c."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast089g.webp",
+          "sha256": "d519dc8c5398cdc41e667c3c26f9ffc2b10c1a0890ca8e102fc0686ca9bb94ec",
+          "ageBand": "45–54",
+          "reason": "Check brow and cheek-line emphasis against subsequent c.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast090",
+      "chronology": "fabgcde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-001-020.json",
+      "page": 7,
+      "notes": [
+        "Consistent identity and overall progression. Clothing changes are not treated as continuity defects."
+      ],
+      "flaggedStages": []
+    },
+    {
+      "id": "cast093",
+      "chronology": "fabcgde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-001-020.json",
+      "page": 7,
+      "notes": [
+        "Round glasses and facial structure remain recognizable; no material contact-level issue established."
+      ],
+      "flaggedStages": []
+    },
+    {
+      "id": "cast095",
+      "chronology": "fagbcde",
+      "baselineContact": "hold",
+      "report": "screening-001-020.json",
+      "page": 7,
+      "notes": [
+        "The inserted g has a more lined, mature facial appearance than following b. Requires native comparison before repair."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast095g.webp",
+          "sha256": "aea33bf5ca0c615307fad2291b6bafed9aad67e15e1556823df8bfa1358b1f89",
+          "ageBand": "35–44",
+          "reason": "Eye/cheek line treatment and mature facial shaping soften again in b.",
+          "severity": "potential-material",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast099",
+      "chronology": "fabcgde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-001-020.json",
+      "page": 7,
+      "notes": [
+        "Recognizable identity through the progression; no conspicuous contact-level anatomy or framing break seen."
+      ],
+      "flaggedStages": []
+    },
+    {
+      "id": "cast101",
+      "chronology": "fabgcde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-001-020.json",
+      "page": 8,
+      "notes": [
+        "Face and pose remain coherent; expression changes do not establish an aging defect."
+      ],
+      "flaggedStages": []
+    },
+    {
+      "id": "cast103",
+      "chronology": "fabcgde",
+      "baselineContact": "advisory",
+      "report": "screening-001-020.json",
+      "page": 8,
+      "notes": [
+        "Identity remains recognizable; e has a substantially wider body crop and smaller face than the preceding stages."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast103e.webp",
+          "sha256": "feb8f7978125e825ad8212567e009fbdfe133b2ace1aa4181601922fc5b8c29f",
+          "ageBand": "75+",
+          "reason": "Check final-stage face scale and wider torso composition against d in the actual UI.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast105",
+      "chronology": "fabcgde",
+      "baselineContact": "advisory",
+      "report": "screening-001-020.json",
+      "page": 8,
+      "notes": [
+        "Face and glasses remain coherent; g has stronger lower-face/skin-line detail than following d."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast105g.webp",
+          "sha256": "0dda221578d61fcdbdf08ee72c13e5ca68c90c96c22c699197f1ae74189703f4",
+          "ageBand": "55–64",
+          "reason": "Review line-treatment continuity with subsequent d at native size.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast106",
+      "chronology": "fabgcde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-001-020.json",
+      "page": 8,
+      "notes": [
+        "Consistent face, pose, and overall progression; no conspicuous contact-level structural defect seen."
+      ],
+      "flaggedStages": []
+    },
+    {
+      "id": "cast110",
+      "chronology": "fabcgde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-001-020.json",
+      "page": 9,
+      "notes": [
+        "Mustache and facial structure remain recognizable; no material contact-level issue established."
+      ],
+      "flaggedStages": []
+    },
+    {
+      "id": "cast112",
+      "chronology": "fabcgde",
+      "baselineContact": "advisory",
+      "report": "screening-001-020.json",
+      "page": 9,
+      "notes": [
+        "Identity is recognizable, but b and e show noticeably smaller head scale/more torso than neighboring images."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast112b.webp",
+          "sha256": "c5dfc2cb44fec32425b141a0b77937c9f7bf713c946fc5c05091fcf6292b8b01",
+          "ageBand": "35–44",
+          "reason": "Check face-scale reduction relative to a/c in actual rendering.",
+          "severity": "advisory",
+          "nativeChecked": false
+        },
+        {
+          "file": "assets/portraits/cast112e.webp",
+          "sha256": "33752a3f5a8c1c6ecfea31c83b5518af2408c208fcc279f26474ed1da9f1b811",
+          "ageBand": "75+",
+          "reason": "Check wider body crop and smaller face relative to d.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast114",
+      "chronology": "fabgcde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-001-020.json",
+      "page": 9,
+      "notes": [
+        "Three-quarter face and overall age progression remain coherent; no conspicuous anatomy defect seen."
+      ],
+      "flaggedStages": []
+    },
+    {
+      "id": "cast115",
+      "chronology": "fabcgde",
+      "baselineContact": "advisory",
+      "report": "screening-001-020.json",
+      "page": 9,
+      "notes": [
+        "Face remains recognizable; c has a wider body crop and smaller head than b/g."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast115c.webp",
+          "sha256": "73b6653cf265ad0c41f458685347f579985559761603253afd86bfd297e2a7eb",
+          "ageBand": "45–54",
+          "reason": "Check abrupt framing/face-scale change relative to adjacent stages.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast116",
+      "chronology": "fabgcde",
+      "baselineContact": "advisory",
+      "report": "screening-001-020.json",
+      "page": 10,
+      "notes": [
+        "Identity and smile remain coherent; g has more pronounced forehead/eye-line treatment than following c."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast116g.webp",
+          "sha256": "dfc41b92b04168f1292279bbe5a49f07d047c47f731189c8a6cdab24a35a5eef",
+          "ageBand": "45–54",
+          "reason": "Check g-to-c facial-line continuity; smile differences alone are not a failure.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast118",
+      "chronology": "fabcgde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-001-020.json",
+      "page": 10,
+      "notes": [
+        "Recognizable facial structure, pose, and overall progression; no material issue established at contact scale."
+      ],
+      "flaggedStages": []
+    },
+    {
+      "id": "cast120",
+      "chronology": "fabgcde",
+      "baselineContact": "advisory",
+      "report": "screening-001-020.json",
+      "page": 10,
+      "notes": [
+        "Identity stays coherent; g looks more weathered around eyes/forehead than following c."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast120g.webp",
+          "sha256": "3164fe4e662ced10e8273bc7ae5ec27bcf2f257baceca711b94526e2605a2034",
+          "ageBand": "45–54",
+          "reason": "Check g-to-c reduction in facial-line treatment at native size.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast124",
+      "chronology": "fabcgde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-001-020.json",
+      "page": 10,
+      "notes": [
+        "Face and rectangular glasses remain consistent; no conspicuous anatomy or framing defect seen."
+      ],
+      "flaggedStages": []
+    },
+    {
+      "id": "cast127",
+      "chronology": "fabgcde",
+      "baselineContact": "advisory",
+      "report": "screening-001-020.json",
+      "page": 11,
+      "notes": [
+        "Identity is recognizable; g has considerably stronger facial-line treatment than following c."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast127g.webp",
+          "sha256": "c046602539f83e0b5d983205b9eebde79befb53558e4e6c41c0783b7c1c127be",
+          "ageBand": "45–54",
+          "reason": "Review forehead/under-eye treatment against subsequent c.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast130",
+      "chronology": "fabcgde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-001-020.json",
+      "page": 11,
+      "notes": [
+        "Recognizable facial structure and coherent older-stage progression; no material contact-level defect established."
+      ],
+      "flaggedStages": []
+    },
+    {
+      "id": "cast131",
+      "chronology": "fabcgde",
+      "baselineContact": "advisory",
+      "report": "screening-001-020.json",
+      "page": 11,
+      "notes": [
+        "Identity is recognizable; g has sharper eye/cheek-line treatment than following d."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast131g.webp",
+          "sha256": "624c196d078f6cefebfc9bcc047bdca305b7a49c8337d9d14ccd9800f4526cf1",
+          "ageBand": "55–64",
+          "reason": "Check whether the g-to-d treatment change reads as an age discontinuity at actual size.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast135",
+      "chronology": "fabcgde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-001-020.json",
+      "page": 11,
+      "notes": [
+        "Recognizable face and coherent overall progression; no conspicuous anatomy or crop issue seen."
+      ],
+      "flaggedStages": []
+    },
+    {
+      "id": "cast136",
+      "chronology": "fagbcde",
+      "baselineContact": "hold",
+      "report": "screening-001-020.json",
+      "page": 12,
+      "notes": [
+        "The inserted g looks more lined and mature than following b/c; hold for native continuity review."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast136g.webp",
+          "sha256": "c474d81c5525ee1e8d7abbc96b447d87470a08381f93fb7a83da0698e9034d21",
+          "ageBand": "35–44",
+          "reason": "Eye/forehead creasing and cheek treatment diminish again in later b/c.",
+          "severity": "potential-material",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast138",
+      "chronology": "fabcgde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-001-020.json",
+      "page": 12,
+      "notes": [
+        "Face, pose, and overall progression remain coherent; no conspicuous anatomical issue established."
+      ],
+      "flaggedStages": []
+    },
+    {
+      "id": "cast151",
+      "chronology": "fabcgde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-001-020.json",
+      "page": 12,
+      "notes": [
+        "Recognizable face and progression; hairstyle/accessory variation alone is not a defect."
+      ],
+      "flaggedStages": []
+    },
+    {
+      "id": "cast156",
+      "chronology": "fabgcde",
+      "baselineContact": "advisory",
+      "report": "screening-001-020.json",
+      "page": 12,
+      "notes": [
+        "Identity remains coherent; g has a more lined/textured face than following c."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast156g.webp",
+          "sha256": "800a720a24847c4c8f28499a5085a9703c83e8e5e945c5eb0e4d27d21d2d53f7",
+          "ageBand": "45–54",
+          "reason": "Check g-to-c facial-line discontinuity at native size.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast158",
+      "chronology": "fabcgde",
+      "baselineContact": "advisory",
+      "report": "screening-001-020.json",
+      "page": 13,
+      "notes": [
+        "Face and overall progression stay recognizable; several original stages show rust-colored exposed edge marks at the bottom."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast158a.webp",
+          "sha256": "4bfbbffcd4f3bed0b5653ac092d8100f145cf4751e0bdf6a95c528f80d2852d4",
+          "ageBand": "25–34",
+          "reason": "Visible bottom-edge marks; establish whether intentional and check actual crop.",
+          "severity": "advisory",
+          "nativeChecked": false
+        },
+        {
+          "file": "assets/portraits/cast158b.webp",
+          "sha256": "96063840dce6719b9e38afb50935b526d6f48e52090da03429df6b945f333524",
+          "ageBand": "35–44",
+          "reason": "Visible bottom-edge marks; establish whether intentional and check actual crop.",
+          "severity": "advisory",
+          "nativeChecked": false
+        },
+        {
+          "file": "assets/portraits/cast158c.webp",
+          "sha256": "ff508d433f540e0ef07d5ec1072a7914c8d70cc1f3fef0de4be92c26d1c62cf9",
+          "ageBand": "45–54",
+          "reason": "Visible bottom-edge marks; establish whether intentional and check actual crop.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast168",
+      "chronology": "fabgcde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-001-020.json",
+      "page": 13,
+      "notes": [
+        "All stages form a coherent identity and visibly progressive older sequence; no material contact-level issue established."
+      ],
+      "flaggedStages": []
+    },
+    {
+      "id": "cast169",
+      "chronology": "fabcgde",
+      "baselineContact": "advisory",
+      "report": "screening-001-020.json",
+      "page": 13,
+      "notes": [
+        "Identity and glasses remain coherent; g has stronger facial/neck line detail than following d."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast169g.webp",
+          "sha256": "3a2246f7db5a97c46efa89aa2f6e6fb82c0f4e833e7b10790b43a148d00b2b8b",
+          "ageBand": "55–64",
+          "reason": "Review facial/neck line treatment against subsequent d at native size.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast173",
+      "chronology": "fabcgde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-001-020.json",
+      "page": 13,
+      "notes": [
+        "Recognizable facial identity and overall progression; expression and hairstyle variation are not automatic failures."
+      ],
+      "flaggedStages": []
+    },
+    {
+      "id": "cast175",
+      "chronology": "fagbcde",
+      "baselineContact": "hold",
+      "report": "screening-001-020.json",
+      "page": 14,
+      "notes": [
+        "The inserted g reads more aged through eye/cheek detail than following b. Hold pending native comparison."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast175g.webp",
+          "sha256": "4756be081ebe3ba84bd00d5a8675a17d34a97375af4c220f8b809cf7f23dc9a0",
+          "ageBand": "35–44",
+          "reason": "Stronger eye-area and cheek aging cues diminish in following b.",
+          "severity": "potential-material",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast176",
+      "chronology": "fabcgde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-001-020.json",
+      "page": 14,
+      "notes": [
+        "Facial structure and overall progression remain coherent; no conspicuous anatomy or crop defect seen."
+      ],
+      "flaggedStages": []
+    },
+    {
+      "id": "cast179",
+      "chronology": "fagbcde",
+      "baselineContact": "hold",
+      "report": "screening-001-020.json",
+      "page": 14,
+      "notes": [
+        "The inserted g appears more mature around eyes/cheeks than following b; hold for native review."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast179g.webp",
+          "sha256": "6b09b7912f1cc9abb548a2bdd02c5c3ea0af37ae33fa65e190f3d1a626861fb5",
+          "ageBand": "35–44",
+          "reason": "Eye/cheek lines and mature facial shaping reduce again in b.",
+          "severity": "potential-material",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast184",
+      "chronology": "fabcgde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-001-020.json",
+      "page": 14,
+      "notes": [
+        "Consistent facial identity, pose, and overall age progression; no material issue established from contact screening."
+      ],
+      "flaggedStages": []
+    },
+    {
+      "id": "cast193",
+      "chronology": "fabgcde",
+      "baselineContact": "advisory",
+      "report": "screening-001-020.json",
+      "page": 15,
+      "notes": [
+        "Face and glasses remain coherent; g has stronger forehead/cheek creasing than following c."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast193g.webp",
+          "sha256": "aac3b0288ca48f7acb126fb96652b00287dd274393e8203e3599b517bf8997eb",
+          "ageBand": "45–54",
+          "reason": "Review g-to-c forehead/cheek line continuity.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast194",
+      "chronology": "fagbcde",
+      "baselineContact": "hold",
+      "report": "screening-001-020.json",
+      "page": 15,
+      "notes": [
+        "The inserted g appears more aged around forehead/eyes than following b; hold for native comparison."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast194g.webp",
+          "sha256": "763f4c5036eeebad8f3ffa80437e98c6148a7b777a492e06f87e4031b7bf56be",
+          "ageBand": "35–44",
+          "reason": "Pronounced forehead/eye creases reduce again in later b.",
+          "severity": "potential-material",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast195",
+      "chronology": "fagbcde",
+      "baselineContact": "hold",
+      "report": "screening-001-020.json",
+      "page": 15,
+      "notes": [
+        "The inserted g has more mature eye/cheek/neck treatment than following b; hold for native review."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast195g.webp",
+          "sha256": "f181c62e976d385b21672100ba98823c594b779c9e926bef0b8d7f73f2f234db",
+          "ageBand": "35–44",
+          "reason": "Stronger eye/cheek and neck-line cues reduce again in b.",
+          "severity": "potential-material",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast196",
+      "chronology": "fabcgde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-001-020.json",
+      "page": 15,
+      "notes": [
+        "Face, glasses, and overall progression remain coherent; no conspicuous contact-level anatomy failure seen."
+      ],
+      "flaggedStages": []
+    },
+    {
+      "id": "cast198",
+      "chronology": "fabgcde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-001-020.json",
+      "page": 16,
+      "notes": [
+        "Recognizable face and smile across the sequence; no material contact-level structural issue established."
+      ],
+      "flaggedStages": []
+    },
+    {
+      "id": "cast200",
+      "chronology": "fabgcde",
+      "baselineContact": "advisory",
+      "report": "screening-001-020.json",
+      "page": 16,
+      "notes": [
+        "Identity is recognizable; g has more pronounced forehead and eye-line treatment than following c."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast200g.webp",
+          "sha256": "11a611e0edfd61d7a3b2a16d253d9e36dd8a2142cefc73be9084a596673ea673",
+          "ageBand": "45–54",
+          "reason": "Check g-to-c facial-line continuity at native size.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast206",
+      "chronology": "fagbcde",
+      "baselineContact": "hold",
+      "report": "screening-001-020.json",
+      "page": 16,
+      "notes": [
+        "The inserted g shows substantially more facial-line detail than following b, producing a suspected age-order reversal."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast206g.webp",
+          "sha256": "eb0e347773013f990cb8409532a2a7d666780a4e3a21a0476c4213bcaa6c9b8e",
+          "ageBand": "35–44",
+          "reason": "Eye/cheek/forehead line treatment diminishes in following b; native confirmation required.",
+          "severity": "potential-material",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast208",
+      "chronology": "fabcgde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-001-020.json",
+      "page": 16,
+      "notes": [
+        "Face and overall progression are coherent; no material contact-level issue established."
+      ],
+      "flaggedStages": []
+    },
+    {
+      "id": "cast214",
+      "chronology": "fabgcde",
+      "baselineContact": "advisory",
+      "report": "screening-001-020.json",
+      "page": 17,
+      "notes": [
+        "Facial identity remains recognizable; g has stronger forehead/eye lines than following c."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast214g.webp",
+          "sha256": "fd036598aac10d8d5a49fad5214df231f689874a1ca216ea5db25ecc5e831d37",
+          "ageBand": "45–54",
+          "reason": "Review g-to-c facial-line continuity at native size.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast215",
+      "chronology": "fabgcde",
+      "baselineContact": "advisory",
+      "report": "screening-001-020.json",
+      "page": 17,
+      "notes": [
+        "Identity is recognizable; g has finer, stronger facial-line treatment than following c."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast215g.webp",
+          "sha256": "b3fee6442a7c260e51ea03912e51cd871055e5b70e9c90ae16a9d93b335f02d5",
+          "ageBand": "45–54",
+          "reason": "Review eye/cheek line treatment against subsequent c.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast216",
+      "chronology": "fabgcde",
+      "baselineContact": "advisory",
+      "report": "screening-001-020.json",
+      "page": 17,
+      "notes": [
+        "Face stays recognizable; g appears more strongly lined around forehead/eyes than following c."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast216g.webp",
+          "sha256": "8ed7b1621890cba0508845479ddd1274b6b81d650cb8986d0889ba37dfd47edb",
+          "ageBand": "45–54",
+          "reason": "Check g-to-c forehead/eye-line continuity.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast220",
+      "chronology": "fabcgde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-001-020.json",
+      "page": 17,
+      "notes": [
+        "Identity and full age progression are coherent. Early-stage changes are subtle; source softness alone is not treated as an artistic failure."
+      ],
+      "flaggedStages": []
+    },
+    {
+      "id": "cast230",
+      "chronology": "fabcgde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-001-020.json",
+      "page": 18,
+      "notes": [
+        "Facial structure, pose, and overall progression remain coherent; no conspicuous contact-level defect seen."
+      ],
+      "flaggedStages": []
+    },
+    {
+      "id": "cast234",
+      "chronology": "fagbcde",
+      "baselineContact": "hold",
+      "report": "screening-001-020.json",
+      "page": 18,
+      "notes": [
+        "The inserted g has stronger forehead/cheek aging cues than following b; hold pending native review."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast234g.webp",
+          "sha256": "e6455b099d43a26b4f490ee7539e4dcf8684ae5958d73b5fcc1df97a8512f3a5",
+          "ageBand": "35–44",
+          "reason": "More pronounced mature forehead/cheek shaping reduces in following b.",
+          "severity": "potential-material",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast237",
+      "chronology": "fabgcde",
+      "baselineContact": "advisory",
+      "report": "screening-001-020.json",
+      "page": 18,
+      "notes": [
+        "Identity remains recognizable; g has stronger skin/eye-line treatment than following c."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast237g.webp",
+          "sha256": "ae1d42f397f296df5134459fb8f28ab2ad30a65ef17d756bbe2fc3e59ab3b411",
+          "ageBand": "45–54",
+          "reason": "Check g-to-c facial-line treatment at native size.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast238",
+      "chronology": "fabgcde",
+      "baselineContact": "advisory",
+      "report": "screening-001-020.json",
+      "page": 18,
+      "notes": [
+        "Identity and smile remain recognizable; g has more pronounced forehead/eye creases than following c."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast238g.webp",
+          "sha256": "ab4f45bc33bacfb5ca1c584764e04fd53ec5e1e89f5484c2b5effd7b8a3635e7",
+          "ageBand": "45–54",
+          "reason": "Check the change to a smoother, fuller-looking c after g.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast241",
+      "chronology": "fabcgde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-001-020.json",
+      "page": 19,
+      "notes": [
+        "Recognizable face and glasses; overall age progression is coherent at contact scale."
+      ],
+      "flaggedStages": []
+    },
+    {
+      "id": "cast242",
+      "chronology": "fabcgde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-001-020.json",
+      "page": 19,
+      "notes": [
+        "Consistent facial structure and overall progression; no material contact-level defect established."
+      ],
+      "flaggedStages": []
+    },
+    {
+      "id": "cast243",
+      "chronology": "fabcgde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-001-020.json",
+      "page": 19,
+      "notes": [
+        "Recognizable identity and older sequence; no conspicuous anatomy or framing issue seen."
+      ],
+      "flaggedStages": []
+    },
+    {
+      "id": "cast251",
+      "chronology": "fabgcde",
+      "baselineContact": "advisory",
+      "report": "screening-001-020.json",
+      "page": 19,
+      "notes": [
+        "Identity remains recognizable; g has stronger cheek/neck-line treatment than following c."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast251g.webp",
+          "sha256": "5eb6a06842a639429659996f217a2df3abd5874b681554d2b607bbe4806dc536",
+          "ageBand": "45–54",
+          "reason": "Review apparent reduction in cheek/neck-line emphasis from g to c.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast253",
+      "chronology": "fabcgde",
+      "baselineContact": "advisory",
+      "report": "screening-001-020.json",
+      "page": 20,
+      "notes": [
+        "Native a/d inspection confirms small signature-like painted marks at lower right; b/c show similar marks on the contact page. Establish intentionality/provenance before any removal."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast253a.webp",
+          "sha256": "d43f2d0c52000994cad721c72a3cdf5c31ba543137db4d8b1c96a6dc89c75d1d",
+          "ageBand": "25–34",
+          "reason": "Lower-right signature-like painted strokes visible at native size.",
+          "severity": "advisory",
+          "nativeChecked": true
+        },
+        {
+          "file": "assets/portraits/cast253b.webp",
+          "sha256": "0f68f5fa189bfade3d831a94c496b51f5d66bf8be1f8606348bccd60f8dfcccf",
+          "ageBand": "35–44",
+          "reason": "Lower-right signature-like strokes visible on contact page; native review pending.",
+          "severity": "advisory",
+          "nativeChecked": false
+        },
+        {
+          "file": "assets/portraits/cast253c.webp",
+          "sha256": "433681343a470d97c51f957aaae1c7ac1996d5bde4aed55d340ba0854cfcf467",
+          "ageBand": "45–54",
+          "reason": "Lower-right signature-like strokes visible on contact page; native review pending.",
+          "severity": "advisory",
+          "nativeChecked": false
+        },
+        {
+          "file": "assets/portraits/cast253d.webp",
+          "sha256": "a6f4b22a9f9bfcb26afcc990df8f5180846eb0199ef0d1dace530fa161a45d1b",
+          "ageBand": "65–74",
+          "reason": "Lower-right signature-like painted strokes visible at native size.",
+          "severity": "advisory",
+          "nativeChecked": true
+        }
+      ]
+    },
+    {
+      "id": "cast255",
+      "chronology": "fabcgde",
+      "baselineContact": "advisory",
+      "report": "screening-001-020.json",
+      "page": 20,
+      "notes": [
+        "Identity remains recognizable; g fills more of the frame than neighboring c/d, producing a noticeable face-scale change."
+      ],
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast255g.webp",
+          "sha256": "94e8c2efe51d9c98e7c7ed810d7e18012880cdce8b8fcbcb5d492182533d9455",
+          "ageBand": "55–64",
+          "reason": "Check face scale and torso crop relative to c/d in actual rendering.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast256",
+      "chronology": "fabcgde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-001-020.json",
+      "page": 20,
+      "notes": [
+        "Facial structure and overall progression remain coherent; no material contact-level issue established."
+      ],
+      "flaggedStages": []
+    },
+    {
+      "id": "cast257",
+      "chronology": "fabcgde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-001-020.json",
+      "page": 20,
+      "notes": [
+        "Face, glasses, and overall progression remain recognizable; no conspicuous contact-level anatomy or crop defect seen."
+      ],
+      "flaggedStages": []
+    },
+    {
+      "id": "cast259",
+      "chronology": "fabgcde",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 21,
+      "notes": "The inserted 45–54 g has more pronounced fine skin detail than the following 55–64 c, which reads smoother at contact size. Recognizable identity; compare the age/finish transition in native art before changing it.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast259g.webp",
+          "sha256": "11fbd32e75b21f415dd2a27eba002188bf05a6e053cb7461699721744bfe6be1",
+          "ageBand": "45–54",
+          "reason": "The inserted 45–54 g has more pronounced fine skin detail than the following 55–64 c, which reads smoother at contact size. Recognizable identity; compare the age/finish transition in native art before changing it.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast261",
+      "chronology": "fabgcde",
+      "baselineContact": "hold",
+      "report": "screening-021-040.json",
+      "page": 21,
+      "notes": "Native b/g/c comparison confirms a conspicuous transition: 45–54 g has substantially stronger brow, eye, cheek and neck aging than the smoother following 55–64 c. Preserve the recognizable face while reconciling g with its adjacent anchors. Native b also contains a faint signature-like mark in its lower-right corner.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast261g.webp",
+          "sha256": "97c6abcc175a7921f7d85e69535c71ff4b1aeba4917a211d7e9e9cda367d8084",
+          "ageBand": "45–54",
+          "reason": "Native b/g/c comparison confirms a conspicuous transition: 45–54 g has substantially stronger brow, eye, cheek and neck aging than the smoother following 55–64 c. Preserve the recognizable face while reconciling g with its adjacent anchors. Native b also contains a faint signature-like mark in its lower-right corner.",
+          "severity": "hold",
+          "nativeChecked": true
+        },
+        {
+          "file": "assets/portraits/cast261b.webp",
+          "sha256": "a753e0181d656ee181f33108f665b7eb31cfeac1440313139e0dd92e8f86e4be",
+          "ageBand": "35–44",
+          "reason": "Faint signature-like mark in the native lower-right corner; establish intended art direction before cleanup.",
+          "severity": "advisory",
+          "nativeChecked": true
+        }
+      ]
+    },
+    {
+      "id": "cast262",
+      "chronology": "fagbcde",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 21,
+      "notes": "The 35–44 g is more finely textured and differently dressed/framed than 45–54 b. Native comparison makes the apparent age reversal less convincing than the contact sheet; retain as a finish/crop continuity advisory, not an anatomy hold.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast262g.webp",
+          "sha256": "abb841193c88a14193e4c10eb4a139f63b9b6cf9839964c9606bc8c81164d94b",
+          "ageBand": "35–44",
+          "reason": "The 35–44 g is more finely textured and differently dressed/framed than 45–54 b. Native comparison makes the apparent age reversal less convincing than the contact sheet; retain as a finish/crop continuity advisory, not an anatomy hold.",
+          "severity": "advisory",
+          "nativeChecked": true
+        }
+      ]
+    },
+    {
+      "id": "cast263",
+      "chronology": "fagbcde",
+      "baselineContact": "hold",
+      "report": "screening-021-040.json",
+      "page": 21,
+      "notes": "Native a/g/b comparison confirms the inserted 35–44 g has markedly deeper brow, under-eye and cheek/neck age cues than the smoother following 45–54 b. Identity remains recognizable, but the apparent facial-age/finish jump needs reconciliation.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast263g.webp",
+          "sha256": "4b2d3e1274ceecb326a249a594d6cccf664a68c4e3535cde7b02f7cbe5eea785",
+          "ageBand": "35–44",
+          "reason": "Native a/g/b comparison confirms the inserted 35–44 g has markedly deeper brow, under-eye and cheek/neck age cues than the smoother following 45–54 b. Identity remains recognizable, but the apparent facial-age/finish jump needs reconciliation.",
+          "severity": "hold",
+          "nativeChecked": true
+        }
+      ]
+    },
+    {
+      "id": "cast265",
+      "chronology": "fabcgde",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 22,
+      "notes": "Identity, pose and overall aging remain coherent. The 55–64 g has a finer-grained skin and hair treatment than the surrounding painted stages; assess finish consistency at game size.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast265g.webp",
+          "sha256": "3191df88fa3690e0152fcf9952304fa9f4e2e070e9fd108c69c661a6c6c6f9c8",
+          "ageBand": "55–64",
+          "reason": "Identity, pose and overall aging remain coherent. The 55–64 g has a finer-grained skin and hair treatment than the surrounding painted stages; assess finish consistency at game size.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast267",
+      "chronology": "fagbcde",
+      "baselineContact": "hold",
+      "report": "screening-021-040.json",
+      "page": 22,
+      "notes": "Native a/g/b comparison confirms the 35–44 g has visibly stronger eye, cheek and neck aging than the subsequent smoother 45–54 b. This exceeds a hair-color-only concern. Thin tan canvas-like edge strips also remain on native a/b and merit separate art-direction review.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast267g.webp",
+          "sha256": "4a353989d82e25ebb07ae4cb9ac07c256e63aeacf0cc76de664c703440744065",
+          "ageBand": "35–44",
+          "reason": "Native a/g/b comparison confirms the 35–44 g has visibly stronger eye, cheek and neck aging than the subsequent smoother 45–54 b. This exceeds a hair-color-only concern. Thin tan canvas-like edge strips also remain on native a/b and merit separate art-direction review.",
+          "severity": "hold",
+          "nativeChecked": true
+        },
+        {
+          "file": "assets/portraits/cast267a.webp",
+          "sha256": "b8e68115ca6427bbe7b711bac339d652d325f41dfc65098ce19f0201363e9d96",
+          "ageBand": "25–34",
+          "reason": "Thin tan canvas-like strips at native top/bottom edges; confirm intended painted border before cleanup.",
+          "severity": "advisory",
+          "nativeChecked": true
+        },
+        {
+          "file": "assets/portraits/cast267b.webp",
+          "sha256": "b6141fcfdd8eb86c83d8707411ed5a6e070f97c56960fbf2a4f5c3b189816bac",
+          "ageBand": "45–54",
+          "reason": "Thin tan canvas-like strips at native top/bottom edges; confirm intended painted border before cleanup.",
+          "severity": "advisory",
+          "nativeChecked": true
+        }
+      ]
+    },
+    {
+      "id": "cast269",
+      "chronology": "fabgcde",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 22,
+      "notes": "The 45–54 g is more finely creased and detailed than the smoother 55–64 c. The face remains recognizable; native comparison is still required to distinguish an apparent age reversal from paint treatment.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast269g.webp",
+          "sha256": "2a94875b8d7663d89d6f30da9eaee97746bd4b421cc591827eec74576199939a",
+          "ageBand": "45–54",
+          "reason": "The 45–54 g is more finely creased and detailed than the smoother 55–64 c. The face remains recognizable; native comparison is still required to distinguish an apparent age reversal from paint treatment.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast272",
+      "chronology": "fabcgde",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 22,
+      "notes": "The seven stages retain a coherent identity and readable aging. The detailed 55–64 g contrasts with the more angular painted highlights in the neighboring old stages; finish consistency is the concern.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast272g.webp",
+          "sha256": "267c942f33716a54ae6b1151248594e6b9d6694025119d92384af0b4ff7745fb",
+          "ageBand": "55–64",
+          "reason": "The seven stages retain a coherent identity and readable aging. The detailed 55–64 g contrasts with the more angular painted highlights in the neighboring old stages; finish consistency is the concern.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast275",
+      "chronology": "fabgcde",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 23,
+      "notes": "The 45–54 g shows stronger face and neck texture than the following 55–64 c at sheet size. Identity is recognizable; this is an unresolved age/finish continuity advisory, not a native-confirmed anatomy error.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast275g.webp",
+          "sha256": "36c22aca8f7415396b3b6bf4965d1f81d79ca8c74b1c1333093e06782eed32ac",
+          "ageBand": "45–54",
+          "reason": "The 45–54 g shows stronger face and neck texture than the following 55–64 c at sheet size. Identity is recognizable; this is an unresolved age/finish continuity advisory, not a native-confirmed anatomy error.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast277",
+      "chronology": "fabcgde",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 23,
+      "notes": "The 55–64 g fits the age sequence but has noticeably finer photographic skin detail than neighboring stages. No conspicuous malformed feature seen in the contact sequence.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast277g.webp",
+          "sha256": "77c7c34b9d4e830308a8ed456d4aa092d578d6564bd35f017250705f5392fbff",
+          "ageBand": "55–64",
+          "reason": "The 55–64 g fits the age sequence but has noticeably finer photographic skin detail than neighboring stages. No conspicuous malformed feature seen in the contact sequence.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast278",
+      "chronology": "fabgcde",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 23,
+      "notes": "Smile, face and overall progression remain recognizable. The 45–54 g is sharper/more textured than 55–64 c; the contact evidence supports finish review rather than a categorical age failure.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast278g.webp",
+          "sha256": "4a3e6f3ff4ff7b26bd3749a933c11e4adc4071dfff6828c97081d681dc0d63d1",
+          "ageBand": "45–54",
+          "reason": "Smile, face and overall progression remain recognizable. The 45–54 g is sharper/more textured than 55–64 c; the contact evidence supports finish review rather than a categorical age failure.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast280",
+      "chronology": "fagbcde",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 23,
+      "notes": "Native g/b comparison confirms stronger crow’s-feet and fine forehead/cheek texture in 35–44 g than the smoother 45–54 b. The face is recognizable; this remains an age/finish advisory pending intended art-direction review.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast280g.webp",
+          "sha256": "04dc8f221c542219abc8e7d668efff03417deb5961584eb39a88ca862750b352",
+          "ageBand": "35–44",
+          "reason": "Native g/b comparison confirms stronger crow’s-feet and fine forehead/cheek texture in 35–44 g than the smoother 45–54 b. The face is recognizable; this remains an age/finish advisory pending intended art-direction review.",
+          "severity": "advisory",
+          "nativeChecked": true
+        }
+      ]
+    },
+    {
+      "id": "cast282",
+      "chronology": "fagbcde",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 24,
+      "notes": "At contact scale 35–44 g looks more weathered than 45–54 b. Retain for native age/finish comparison; no definite identity or anatomy failure established.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast282g.webp",
+          "sha256": "37bce2295d2bcdee5d67e5081776c77608002e31043bb1e73a62a4ad2d617326",
+          "ageBand": "35–44",
+          "reason": "At contact scale 35–44 g looks more weathered than 45–54 b. Retain for native age/finish comparison; no definite identity or anatomy failure established.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast285",
+      "chronology": "fabgcde",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 24,
+      "notes": "Profile and recognizable facial structure remain coherent. The 45–54 g has finer skin detail than the following painted 55–64 c; no clear age reversal established at this scale.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast285g.webp",
+          "sha256": "fa9fa4bd4cb449e005056775d28caf1c0ded0e7d28546ff82076183c378959fc",
+          "ageBand": "45–54",
+          "reason": "Profile and recognizable facial structure remain coherent. The 45–54 g has finer skin detail than the following painted 55–64 c; no clear age reversal established at this scale.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast286",
+      "chronology": "fagbcde",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 24,
+      "notes": "The 35–44 g has more pronounced facial creasing than the smoother 45–54 b at contact size. Native comparison is required before a repair recommendation.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast286g.webp",
+          "sha256": "2a343cf701c94d58181ae63bdd7bd2d47c5a74222a4231c36cebf8ec4ed1e24e",
+          "ageBand": "35–44",
+          "reason": "The 35–44 g has more pronounced facial creasing than the smoother 45–54 b at contact size. Native comparison is required before a repair recommendation.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast292",
+      "chronology": "fabcgde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-021-040.json",
+      "page": 24,
+      "notes": "Glasses, face and age progression remain coherent through the seven displayed stages. No conspicuous anatomy, identity or crop failure seen at contact size.",
+      "flaggedStages": []
+    },
+    {
+      "id": "cast295",
+      "chronology": "fagbcde",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 25,
+      "notes": "Native g/b comparison confirms 35–44 g has more fine face/neck creasing and different gray-temple treatment than 45–54 b. Identity is recognizable; reconcile visual age and finish only after art-direction review, not from gray hair alone.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast295g.webp",
+          "sha256": "b9cda902152403341958af462f748206911085fc0371aed363ec94cfdb3c868e",
+          "ageBand": "35–44",
+          "reason": "Native g/b comparison confirms 35–44 g has more fine face/neck creasing and different gray-temple treatment than 45–54 b. Identity is recognizable; reconcile visual age and finish only after art-direction review, not from gray hair alone.",
+          "severity": "advisory",
+          "nativeChecked": true
+        }
+      ]
+    },
+    {
+      "id": "cast297",
+      "chronology": "fabgcde",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 25,
+      "notes": "The 45–54 g is more finely textured than the following 55–64 c. The contact sequence suggests an age/finish discontinuity to check at native size.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast297g.webp",
+          "sha256": "669db37cb5868828a489a8afa59b3a70fc1e58047b00e9c397aa5a45680832cd",
+          "ageBand": "45–54",
+          "reason": "The 45–54 g is more finely textured than the following 55–64 c. The contact sequence suggests an age/finish discontinuity to check at native size.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast299",
+      "chronology": "fagbcde",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 25,
+      "notes": "Native g/b comparison retains recognizable eyes, nose, mouth and updo. The 35–44 g is more finely textured and less glossy than 45–54 b, but a severe age reversal is not established; retain finish continuity advisory.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast299g.webp",
+          "sha256": "3d753789154cfc82c02e4a8a539a6e6451e7f9f4305c5dcd2b33edf1e10cef7f",
+          "ageBand": "35–44",
+          "reason": "Native g/b comparison retains recognizable eyes, nose, mouth and updo. The 35–44 g is more finely textured and less glossy than 45–54 b, but a severe age reversal is not established; retain finish continuity advisory.",
+          "severity": "advisory",
+          "nativeChecked": true
+        }
+      ]
+    },
+    {
+      "id": "cast300",
+      "chronology": "fagbcde",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 25,
+      "notes": "The 35–44 g has stronger skin detail than 45–54 b while broad age and identity remain plausible. Contact evidence supports a finish review rather than a hold.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast300g.webp",
+          "sha256": "560e3880c7dbacd2fd5751e753e7401f2c2d09a42c4d033c184cbbd1332b9406",
+          "ageBand": "35–44",
+          "reason": "The 35–44 g has stronger skin detail than 45–54 b while broad age and identity remain plausible. Contact evidence supports a finish review rather than a hold.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "studio0001",
+      "chronology": "deabfcg",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 26,
+      "notes": "The 55–64 f is more brightly illuminated and has stronger crease contrast than the darker 65–74 c. Identity remains coherent; assess lighting/finish continuity without enforcing monotonic brightness.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/studio0001f.webp",
+          "sha256": "99f1429cbd59da7c9450ef1c9bb5d069eb00b13a42888c6d5e9c82e305395875",
+          "ageBand": "55–64",
+          "reason": "The 55–64 f is more brightly illuminated and has stronger crease contrast than the darker 65–74 c. Identity remains coherent; assess lighting/finish continuity without enforcing monotonic brightness.",
+          "severity": "advisory",
+          "nativeChecked": false
+        },
+        {
+          "file": "assets/portraits/studio0001c.webp",
+          "sha256": "3db63e53203b9889bca44aec212dd48a6d9cdbad03b03d0f9fdcb300ffba6ad0",
+          "ageBand": "65–74",
+          "reason": "The 55–64 f is more brightly illuminated and has stronger crease contrast than the darker 65–74 c. Identity remains coherent; assess lighting/finish continuity without enforcing monotonic brightness.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "studio0002",
+      "chronology": "deabfcg",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 26,
+      "notes": "The 55–64 f is warmer and more contrasty than the subdued 65–74 c. The apparent aging remains plausible; lighting consistency is the contact-level advisory.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/studio0002f.webp",
+          "sha256": "4ba33666620fd4ed99a34da12d7b407e403f058d5d79561853b45cd5d1306a7b",
+          "ageBand": "55–64",
+          "reason": "The 55–64 f is warmer and more contrasty than the subdued 65–74 c. The apparent aging remains plausible; lighting consistency is the contact-level advisory.",
+          "severity": "advisory",
+          "nativeChecked": false
+        },
+        {
+          "file": "assets/portraits/studio0002c.webp",
+          "sha256": "bf122a8e6e99e3450e75dd65898bbaf05a8944e8445321f149e85aae7a0bb635",
+          "ageBand": "65–74",
+          "reason": "The 55–64 f is warmer and more contrasty than the subdued 65–74 c. The apparent aging remains plausible; lighting consistency is the contact-level advisory.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "studio2001",
+      "chronology": "deabfcg",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-021-040.json",
+      "page": 26,
+      "notes": "The seven-stage contact sequence preserves recognizable facial structure and pose, with readable later aging. Early neighboring age bands are similar, but no material defect is evident at sheet size.",
+      "flaggedStages": []
+    },
+    {
+      "id": "studio2002",
+      "chronology": "deabfcg",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-021-040.json",
+      "page": 26,
+      "notes": "Face, pose and hair aging form a coherent seven-stage sequence at contact size. No conspicuous anatomy or framing defect seen.",
+      "flaggedStages": []
+    },
+    {
+      "id": "studio2003",
+      "chronology": "deabfcg",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-021-040.json",
+      "page": 27,
+      "notes": "Glasses, beard and recognizable face remain coherent through the displayed progression. No material contact-level issue seen.",
+      "flaggedStages": []
+    },
+    {
+      "id": "studio2004",
+      "chronology": "deabfcg",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-021-040.json",
+      "page": 27,
+      "notes": "Identity and facial aging remain coherent. The higher-contrast 55–64 stage and hair-volume variation do not by themselves establish a defect at contact size.",
+      "flaggedStages": []
+    },
+    {
+      "id": "studio2005",
+      "chronology": "deafbcg",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 27,
+      "notes": "The 45–54 f has stronger contrast and facial creasing than the smoother 55–64 b. Compare the native transition before calling this an age reversal.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/studio2005f.webp",
+          "sha256": "79deaacb9f2b8be26e38ec0d665f3a0d0e5e68f7157c6efdd83d57fd68dd8ca3",
+          "ageBand": "45–54",
+          "reason": "The 45–54 f has stronger contrast and facial creasing than the smoother 55–64 b. Compare the native transition before calling this an age reversal.",
+          "severity": "advisory",
+          "nativeChecked": false
+        },
+        {
+          "file": "assets/portraits/studio2005b.webp",
+          "sha256": "a280218c870489a4a6f980b73eb4b30b06f74582bc6cb367233d7d4e4d226a55",
+          "ageBand": "55–64",
+          "reason": "The 45–54 f has stronger contrast and facial creasing than the smoother 55–64 b. Compare the native transition before calling this an age reversal.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "studio2006",
+      "chronology": "deabfcg",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-021-040.json",
+      "page": 27,
+      "notes": "Glasses, locs, face and pose remain recognizable through the seven displayed ages. No conspicuous malformed feature or disruptive crop seen.",
+      "flaggedStages": []
+    },
+    {
+      "id": "studio2007",
+      "chronology": "deabfcg",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-021-040.json",
+      "page": 28,
+      "notes": "Glasses, facial identity and later hair thinning read coherently. Early hairstyle variation is plausible; no material issue seen at sheet scale.",
+      "flaggedStages": []
+    },
+    {
+      "id": "studio2008",
+      "chronology": "deabfcg",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-021-040.json",
+      "page": 28,
+      "notes": "The face and later hair/skin aging remain coherent. Similarity of the early two bands is not a demonstrated defect at contact size.",
+      "flaggedStages": []
+    },
+    {
+      "id": "studio2009",
+      "chronology": "deabfcg",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-021-040.json",
+      "page": 28,
+      "notes": "Locs, beard and facial structure remain recognizable through the age sequence. No conspicuous anatomy or crop failure seen.",
+      "flaggedStages": []
+    },
+    {
+      "id": "studio2010",
+      "chronology": "deafbcg",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 28,
+      "notes": "The 45–54 f is grayer and more contrasty than the darker-haired 55–64 b. Identity is retained; compare face and lighting natively before changing hair or declaring an age reversal.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/studio2010f.webp",
+          "sha256": "bae6497bdcefab06f1105864de427a7f73f623f3c6304e60ef7e6e2a4740cc51",
+          "ageBand": "45–54",
+          "reason": "The 45–54 f is grayer and more contrasty than the darker-haired 55–64 b. Identity is retained; compare face and lighting natively before changing hair or declaring an age reversal.",
+          "severity": "advisory",
+          "nativeChecked": false
+        },
+        {
+          "file": "assets/portraits/studio2010b.webp",
+          "sha256": "9d248422d0c39b3c749a8e209646989ded9b7e0e008850d5d0d5773309d5b470",
+          "ageBand": "55–64",
+          "reason": "The 45–54 f is grayer and more contrasty than the darker-haired 55–64 b. Identity is retained; compare face and lighting natively before changing hair or declaring an age reversal.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "studio2011",
+      "chronology": "deabfcg",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-021-040.json",
+      "page": 29,
+      "notes": "Face and hair progression remain coherent across the seven displayed stages. No material contact-level issue seen.",
+      "flaggedStages": []
+    },
+    {
+      "id": "studio2012",
+      "chronology": "deabfcg",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-021-040.json",
+      "page": 29,
+      "notes": "Curls, earrings and recognizable face remain consistent, with readable later aging. No conspicuous defect seen at contact scale.",
+      "flaggedStages": []
+    },
+    {
+      "id": "studio2013",
+      "chronology": "deabfcg",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-021-040.json",
+      "page": 29,
+      "notes": "Aging is relatively subtle but readable, and identity remains coherent. No material issue seen in the contact sequence.",
+      "flaggedStages": []
+    },
+    {
+      "id": "studio2014",
+      "chronology": "deafbcg",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 29,
+      "notes": "The 45–54 f has stronger skin texture and contrast than the subsequent 55–64 b. Native comparison is needed to determine whether the transition needs art refinement.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/studio2014f.webp",
+          "sha256": "56fbed3c45693d37eb0e16f2c5b95fe226c388bf1e88a897657f33a12479cf7a",
+          "ageBand": "45–54",
+          "reason": "The 45–54 f has stronger skin texture and contrast than the subsequent 55–64 b. Native comparison is needed to determine whether the transition needs art refinement.",
+          "severity": "advisory",
+          "nativeChecked": false
+        },
+        {
+          "file": "assets/portraits/studio2014b.webp",
+          "sha256": "2aa19e951786d946e18a9738b22dbe742dd6fda26f1c5f9e32eef722bf94e962",
+          "ageBand": "55–64",
+          "reason": "The 45–54 f has stronger skin texture and contrast than the subsequent 55–64 b. Native comparison is needed to determine whether the transition needs art refinement.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "studio2015",
+      "chronology": "deabfcg",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-021-040.json",
+      "page": 30,
+      "notes": "Glasses and recognizable face remain coherent with readable progression. No conspicuous anatomy, identity or crop failure seen at sheet size.",
+      "flaggedStages": []
+    },
+    {
+      "id": "studio2016",
+      "chronology": "deabfcg",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-021-040.json",
+      "page": 30,
+      "notes": "Smile, face and later aging remain coherent through the displayed sequence. No material contact-level issue seen.",
+      "flaggedStages": []
+    },
+    {
+      "id": "studio2017",
+      "chronology": "abcdfeg",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 30,
+      "notes": "The 45–54 d reads smoother and slightly differently framed than 35–44 c at contact size. Native age/framing comparison is required before deciding on repair.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/studio2017c.webp",
+          "sha256": "ce6abebdeec0072485eb22dca38752821fca2082bd7db8c6f7fe1aceda1d2d8b",
+          "ageBand": "35–44",
+          "reason": "The 45–54 d reads smoother and slightly differently framed than 35–44 c at contact size. Native age/framing comparison is required before deciding on repair.",
+          "severity": "advisory",
+          "nativeChecked": false
+        },
+        {
+          "file": "assets/portraits/studio2017d.webp",
+          "sha256": "6d2fff0572cb81da242e6d286d60ef4ecbde488c2f2c54e4ef68943b41abd5ab",
+          "ageBand": "45–54",
+          "reason": "The 45–54 d reads smoother and slightly differently framed than 35–44 c at contact size. Native age/framing comparison is required before deciding on repair.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "studio2018",
+      "chronology": "abcdfeg",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 30,
+      "notes": "The 45–54 d appears slightly smoother/younger than 35–44 c in the displayed sequence. Hair-color variation alone is not grounds for rejection; native comparison remains needed.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/studio2018c.webp",
+          "sha256": "0f1445c7b346d4744351a4dc6c77bb63d2864a0b4481be7178fbcb6d48817a95",
+          "ageBand": "35–44",
+          "reason": "The 45–54 d appears slightly smoother/younger than 35–44 c in the displayed sequence. Hair-color variation alone is not grounds for rejection; native comparison remains needed.",
+          "severity": "advisory",
+          "nativeChecked": false
+        },
+        {
+          "file": "assets/portraits/studio2018d.webp",
+          "sha256": "7ae286b5012e468052aad117eaa0c0efb4481d1a4271a98a68c957b06350b250",
+          "ageBand": "45–54",
+          "reason": "The 45–54 d appears slightly smoother/younger than 35–44 c in the displayed sequence. Hair-color variation alone is not grounds for rejection; native comparison remains needed.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "studio2019",
+      "chronology": "abcdefg",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 31,
+      "notes": "The 45–54 d has a smaller face occupancy and somewhat younger-looking finish than 35–44 c at sheet scale. Check framing and apparent age together natively.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/studio2019c.webp",
+          "sha256": "0ce186b78b30a316d456ba9da64a6bcc162f5689422622c5e1a9c9b20d9b0165",
+          "ageBand": "35–44",
+          "reason": "The 45–54 d has a smaller face occupancy and somewhat younger-looking finish than 35–44 c at sheet scale. Check framing and apparent age together natively.",
+          "severity": "advisory",
+          "nativeChecked": false
+        },
+        {
+          "file": "assets/portraits/studio2019d.webp",
+          "sha256": "3419ea058015d8cf23cd419505776aa888817ccebcf1fd76e38402f4baf73bc1",
+          "ageBand": "45–54",
+          "reason": "The 45–54 d has a smaller face occupancy and somewhat younger-looking finish than 35–44 c at sheet scale. Check framing and apparent age together natively.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "studio2020",
+      "chronology": "abcdfeg",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 31,
+      "notes": "There is a visible change to a smaller head/more torso at 45–54 d relative to 35–44 c. Aging remains plausible; crop continuity is the primary advisory.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/studio2020c.webp",
+          "sha256": "9b697a5dac718d57a79c8412292ba56eb6fae2270ebb6b976eed6a26adb01dbd",
+          "ageBand": "35–44",
+          "reason": "There is a visible change to a smaller head/more torso at 45–54 d relative to 35–44 c. Aging remains plausible; crop continuity is the primary advisory.",
+          "severity": "advisory",
+          "nativeChecked": false
+        },
+        {
+          "file": "assets/portraits/studio2020d.webp",
+          "sha256": "bd2f7b9165629e79def84ab0b42dff1df17337d7546a7fb16f261c3ae0dadc09",
+          "ageBand": "45–54",
+          "reason": "There is a visible change to a smaller head/more torso at 45–54 d relative to 35–44 c. Aging remains plausible; crop continuity is the primary advisory.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "studio2021",
+      "chronology": "abcdfeg",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 31,
+      "notes": "Head occupancy changes at the 35–44 c to 45–54 d transition. Identity and aging remain plausible; review framing at a fixed game display size.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/studio2021c.webp",
+          "sha256": "d0375529404efde5a988867574084bd4c08305a69e63c333e80c70267942eb8c",
+          "ageBand": "35–44",
+          "reason": "Head occupancy changes at the 35–44 c to 45–54 d transition. Identity and aging remain plausible; review framing at a fixed game display size.",
+          "severity": "advisory",
+          "nativeChecked": false
+        },
+        {
+          "file": "assets/portraits/studio2021d.webp",
+          "sha256": "b4bad878594d4ccfaa8ab63e132c4b812a7c8bc81a44df73d8121403c0a86647",
+          "ageBand": "45–54",
+          "reason": "Head occupancy changes at the 35–44 c to 45–54 d transition. Identity and aging remain plausible; review framing at a fixed game display size.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "studio2022",
+      "chronology": "abcdfeg",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-021-040.json",
+      "page": 31,
+      "notes": "Beard, face and aging form a coherent seven-stage contact sequence. No material issue seen at this scale.",
+      "flaggedStages": []
+    },
+    {
+      "id": "studio2023",
+      "chronology": "abcdefg",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-021-040.json",
+      "page": 32,
+      "notes": "Identity and aging remain coherent despite modest pose variation. No conspicuous anatomy or crop failure seen at contact scale.",
+      "flaggedStages": []
+    },
+    {
+      "id": "studio2024",
+      "chronology": "abcdefg",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 32,
+      "notes": "Glasses and recognizable identity persist, but head occupancy alternates: c, d and f appear closer than b, e and g. Assess crop consistency in the game before any re-render.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/studio2024c.webp",
+          "sha256": "14fb39d7656c27d972df5964654b763fe21f5c995e87836c61e19e995be10a4c",
+          "ageBand": "35–44",
+          "reason": "Glasses and recognizable identity persist, but head occupancy alternates: c, d and f appear closer than b, e and g. Assess crop consistency in the game before any re-render.",
+          "severity": "advisory",
+          "nativeChecked": false
+        },
+        {
+          "file": "assets/portraits/studio2024d.webp",
+          "sha256": "19404d9b74605775d981709e6d1a1cf8a87c08d1b6828c6a4cbf20e8d1165a45",
+          "ageBand": "45–54",
+          "reason": "Glasses and recognizable identity persist, but head occupancy alternates: c, d and f appear closer than b, e and g. Assess crop consistency in the game before any re-render.",
+          "severity": "advisory",
+          "nativeChecked": false
+        },
+        {
+          "file": "assets/portraits/studio2024f.webp",
+          "sha256": "f9580d4f0230aa8a15b9e54bd820ababf3290e2ea3f474288290a0046281c493",
+          "ageBand": "65–74",
+          "reason": "Glasses and recognizable identity persist, but head occupancy alternates: c, d and f appear closer than b, e and g. Assess crop consistency in the game before any re-render.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "studio2025",
+      "chronology": "abcdefg",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 32,
+      "notes": "Identity and aging remain coherent. Intermittent head enlargement at c, d and f creates a framing jump relative to adjacent stages; clothing variation alone is not a defect.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/studio2025c.webp",
+          "sha256": "f313977fdcc8e3941b861def1e03e54a1a99546b46998bf9ce6d8273cf245938",
+          "ageBand": "35–44",
+          "reason": "Identity and aging remain coherent. Intermittent head enlargement at c, d and f creates a framing jump relative to adjacent stages; clothing variation alone is not a defect.",
+          "severity": "advisory",
+          "nativeChecked": false
+        },
+        {
+          "file": "assets/portraits/studio2025d.webp",
+          "sha256": "4e017407bbf575b6a6505e04718065c6f91d5e13442f70bc7a6544211a6b449d",
+          "ageBand": "45–54",
+          "reason": "Identity and aging remain coherent. Intermittent head enlargement at c, d and f creates a framing jump relative to adjacent stages; clothing variation alone is not a defect.",
+          "severity": "advisory",
+          "nativeChecked": false
+        },
+        {
+          "file": "assets/portraits/studio2025f.webp",
+          "sha256": "0e54d7b5781dd604c65b99e0ebad21c9462d08840251433a0c3e229611e74c7c",
+          "ageBand": "65–74",
+          "reason": "Identity and aging remain coherent. Intermittent head enlargement at c, d and f creates a framing jump relative to adjacent stages; clothing variation alone is not a defect.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "studio2026",
+      "chronology": "abcdefg",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-021-040.json",
+      "page": 32,
+      "notes": "The face and age progression remain coherent through the seven displayed stages. No material contact-level issue seen.",
+      "flaggedStages": []
+    },
+    {
+      "id": "studio2027",
+      "chronology": "abcdefg",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-021-040.json",
+      "page": 33,
+      "notes": "Recognizable face and overall aging remain coherent. Clothing variation is plausible and does not establish a defect in the contact sequence.",
+      "flaggedStages": []
+    },
+    {
+      "id": "studio2028",
+      "chronology": "abcdefg",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 33,
+      "notes": "Native d/e comparison confirms a substantial hairline change: 45–54 d is more receded than the fuller curls in 55–64 e. Facial age cues are still present in e, so this is a hairline continuity advisory rather than a confirmed age/anatomy hold.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/studio2028d.webp",
+          "sha256": "7ece9a53fb4405cd9bb7c9757ae5de5f182f6b9a83a741e9d6d79fd292130a00",
+          "ageBand": "45–54",
+          "reason": "Native d/e comparison confirms a substantial hairline change: 45–54 d is more receded than the fuller curls in 55–64 e. Facial age cues are still present in e, so this is a hairline continuity advisory rather than a confirmed age/anatomy hold.",
+          "severity": "advisory",
+          "nativeChecked": true
+        },
+        {
+          "file": "assets/portraits/studio2028e.webp",
+          "sha256": "5933f20f99b42beb71194139a6be19dc8f3f97e7100c944280df9b1f9985c1cb",
+          "ageBand": "55–64",
+          "reason": "Native d/e comparison confirms a substantial hairline change: 45–54 d is more receded than the fuller curls in 55–64 e. Facial age cues are still present in e, so this is a hairline continuity advisory rather than a confirmed age/anatomy hold.",
+          "severity": "advisory",
+          "nativeChecked": true
+        }
+      ]
+    },
+    {
+      "id": "studio2029",
+      "chronology": "abcdefg",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 33,
+      "notes": "At contact size 45–54 d reads a little more weathered than 55–64 e, though the transition is close. Retain as a mild relative-age/finish advisory pending native comparison.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/studio2029d.webp",
+          "sha256": "78ead6cefe4178972d2ab188b9a5013fbbe122a184eff9ad3741aca1689ff785",
+          "ageBand": "45–54",
+          "reason": "At contact size 45–54 d reads a little more weathered than 55–64 e, though the transition is close. Retain as a mild relative-age/finish advisory pending native comparison.",
+          "severity": "advisory",
+          "nativeChecked": false
+        },
+        {
+          "file": "assets/portraits/studio2029e.webp",
+          "sha256": "e699f38174e9bdc10d0ffc5c043ce7f1b9dce5729bee7e75ac0de514e24c2236",
+          "ageBand": "55–64",
+          "reason": "At contact size 45–54 d reads a little more weathered than 55–64 e, though the transition is close. Retain as a mild relative-age/finish advisory pending native comparison.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "studio2030",
+      "chronology": "abcdefg",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 33,
+      "notes": "Native d/e comparison confirms silver curls and a different head position in 45–54 d versus darker hair in 55–64 e. Both retain facial creasing; do not call an age reversal solely from hair brightness.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/studio2030d.webp",
+          "sha256": "fb6f63a6dfead95b1a213c2149eb2c169eee204836592bfd1e6bf040ce8ccc48",
+          "ageBand": "45–54",
+          "reason": "Native d/e comparison confirms silver curls and a different head position in 45–54 d versus darker hair in 55–64 e. Both retain facial creasing; do not call an age reversal solely from hair brightness.",
+          "severity": "advisory",
+          "nativeChecked": true
+        },
+        {
+          "file": "assets/portraits/studio2030e.webp",
+          "sha256": "18759b0ef5414887be50948c4f63fc070525d082713427e3fef196b0872be1ad",
+          "ageBand": "55–64",
+          "reason": "Native d/e comparison confirms silver curls and a different head position in 45–54 d versus darker hair in 55–64 e. Both retain facial creasing; do not call an age reversal solely from hair brightness.",
+          "severity": "advisory",
+          "nativeChecked": true
+        }
+      ]
+    },
+    {
+      "id": "studio2031",
+      "chronology": "abcdefg",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-021-040.json",
+      "page": 34,
+      "notes": "Recognizable face and age progression remain coherent. Slightly softer/brighter late-stage treatment does not establish a material contact defect.",
+      "flaggedStages": []
+    },
+    {
+      "id": "studio2032",
+      "chronology": "abcdefg",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-021-040.json",
+      "page": 34,
+      "notes": "Face, pose and later aging remain coherent through the contact sequence. No material issue seen at sheet scale.",
+      "flaggedStages": []
+    },
+    {
+      "id": "studio2033",
+      "chronology": "abcdefg",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-021-040.json",
+      "page": 34,
+      "notes": "Recognizable face and age progression remain coherent. No conspicuous anatomy, identity or framing failure seen at contact size.",
+      "flaggedStages": []
+    },
+    {
+      "id": "studio2034",
+      "chronology": "abcdefg",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-021-040.json",
+      "page": 34,
+      "notes": "The seven displayed stages preserve the face and readable hair/skin aging. No material issue seen at contact scale.",
+      "flaggedStages": []
+    },
+    {
+      "id": "studio2035",
+      "chronology": "abcdefg",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 35,
+      "notes": "Baseline 75+ g has a fuller, smoother facial finish than 65–74 f while retaining stronger neck aging natively. The independently reviewed staged replacement makes age progression clearer without an observed new anatomy defect. Existing PR #576 owns this correction; this baseline advisory does not overwrite its acceptance history.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/studio2035g.webp",
+          "sha256": "4f1c16885f30f5e167dbb9919bddeb192339ae868888529e8c11a730022f17fd",
+          "ageBand": "75+",
+          "reason": "Baseline 75+ g has a fuller, smoother facial finish than 65–74 f while retaining stronger neck aging natively. The independently reviewed staged replacement makes age progression clearer without an observed new anatomy defect. Existing PR #576 owns this correction; this baseline advisory does not overwrite its acceptance history.",
+          "severity": "advisory",
+          "nativeChecked": true
+        }
+      ]
+    },
+    {
+      "id": "studio2036",
+      "chronology": "abcdefg",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 35,
+      "notes": "Baseline 75+ g is differently scaled/finished and the added age distinction is uneven rather than absent. Native comparison finds old-age cues already present. The independently reviewed staged replacement strengthens age continuity; PR #576 owns it.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/studio2036g.webp",
+          "sha256": "89acc71dad414bab1e2a35c2303be88228de67f648eddfe1ad96b79ba345ed16",
+          "ageBand": "75+",
+          "reason": "Baseline 75+ g is differently scaled/finished and the added age distinction is uneven rather than absent. Native comparison finds old-age cues already present. The independently reviewed staged replacement strengthens age continuity; PR #576 owns it.",
+          "severity": "advisory",
+          "nativeChecked": true
+        }
+      ]
+    },
+    {
+      "id": "studio2037",
+      "chronology": "abcdefg",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 35,
+      "notes": "Baseline 55–64 e has a smoother facial/forehead treatment than 45–54 d; baseline 75+ g has a firmer face despite older neck cues. Both native replacements were independently inspected and improve the readable progression. PR #576 owns the two corrections.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/studio2037e.webp",
+          "sha256": "9c2fb546a05ae625e77ccab2b97d81a1266f441c238a931519e1ccdabdc4b8d2",
+          "ageBand": "55–64",
+          "reason": "Baseline 55–64 e has a smoother facial/forehead treatment than 45–54 d; baseline 75+ g has a firmer face despite older neck cues. Both native replacements were independently inspected and improve the readable progression. PR #576 owns the two corrections.",
+          "severity": "advisory",
+          "nativeChecked": true
+        },
+        {
+          "file": "assets/portraits/studio2037g.webp",
+          "sha256": "e7ece5eb6591ca1ae2e7b4a46b18bbe208e2a9f29e73e8dd665ca277eac0296a",
+          "ageBand": "75+",
+          "reason": "Baseline 55–64 e has a smoother facial/forehead treatment than 45–54 d; baseline 75+ g has a firmer face despite older neck cues. Both native replacements were independently inspected and improve the readable progression. PR #576 owns the two corrections.",
+          "severity": "advisory",
+          "nativeChecked": true
+        }
+      ]
+    },
+    {
+      "id": "studio2038",
+      "chronology": "abcdefg",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 35,
+      "notes": "Baseline 75+ g has darker hair and a firmer facial finish than 65–74 f, while native neck aging remains visible. The staged replacement provides clearer combined facial/hair aging; darker hair alone would not justify a rejection. PR #576 owns it.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/studio2038g.webp",
+          "sha256": "d73b064e7c177019fad1d0505a666230bae3ed783e8edfafb00ebbff4d028920",
+          "ageBand": "75+",
+          "reason": "Baseline 75+ g has darker hair and a firmer facial finish than 65–74 f, while native neck aging remains visible. The staged replacement provides clearer combined facial/hair aging; darker hair alone would not justify a rejection. PR #576 owns it.",
+          "severity": "advisory",
+          "nativeChecked": true
+        }
+      ]
+    },
+    {
+      "id": "studio2039",
+      "chronology": "abcdefg",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 36,
+      "notes": "Baseline 75+ g has a smoother facial finish and darker hair than 65–74 f, but visible native old-age cues remain. The independently reviewed staged replacement improves progression without an observed identity/anatomy defect. PR #576 owns it.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/studio2039g.webp",
+          "sha256": "dc7823b9c39a4db56aa049ced1ea57a84bd2eec477251e764f7384238399adb9",
+          "ageBand": "75+",
+          "reason": "Baseline 75+ g has a smoother facial finish and darker hair than 65–74 f, but visible native old-age cues remain. The independently reviewed staged replacement improves progression without an observed identity/anatomy defect. PR #576 owns it.",
+          "severity": "advisory",
+          "nativeChecked": true
+        }
+      ]
+    },
+    {
+      "id": "studio2040",
+      "chronology": "abcdefg",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 36,
+      "notes": "Native b/f/g inspection confirms the image-right cheek mole is present in g; the prior missing-mole claim is unsupported. Face and neck aging continue from f to g. Minor head-scale/hair-volume continuity remains advisory, and darker hair underlayers alone are not a repair reason.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/studio2040g.webp",
+          "sha256": "df9d65892519c12bf200e24b6fe5a950a2c63395eef2b69b0ada29d2554b54e1",
+          "ageBand": "75+",
+          "reason": "Native b/f/g inspection confirms the image-right cheek mole is present in g; the prior missing-mole claim is unsupported. Face and neck aging continue from f to g. Minor head-scale/hair-volume continuity remains advisory, and darker hair underlayers alone are not a repair reason.",
+          "severity": "advisory",
+          "nativeChecked": true
+        }
+      ]
+    },
+    {
+      "id": "studio0017",
+      "chronology": "abcdefg",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 36,
+      "notes": "This brighter/glossier sequence differs in finish from the darker painted catalog, with pose/head-scale variation and a large aging step at 75+ g. Art-direction/framing advisory only; no anatomy failure or replacement approval established.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/studio0017c.webp",
+          "sha256": "32df2210ec02565183dcaf82ee39d8214289c60f4ee25762850bb83210aa06dd",
+          "ageBand": "35–44",
+          "reason": "This brighter/glossier sequence differs in finish from the darker painted catalog, with pose/head-scale variation and a large aging step at 75+ g. Art-direction/framing advisory only; no anatomy failure or replacement approval established.",
+          "severity": "advisory",
+          "nativeChecked": false
+        },
+        {
+          "file": "assets/portraits/studio0017d.webp",
+          "sha256": "0e2372756fb919883516865731d0d58a3bd8c5be9d1b9baa15d8cf5316793bda",
+          "ageBand": "45–54",
+          "reason": "This brighter/glossier sequence differs in finish from the darker painted catalog, with pose/head-scale variation and a large aging step at 75+ g. Art-direction/framing advisory only; no anatomy failure or replacement approval established.",
+          "severity": "advisory",
+          "nativeChecked": false
+        },
+        {
+          "file": "assets/portraits/studio0017e.webp",
+          "sha256": "9e4c23961d99df5e2678adf729f7f87ea0f50092b5f518c618e5cfeb31676cf5",
+          "ageBand": "55–64",
+          "reason": "This brighter/glossier sequence differs in finish from the darker painted catalog, with pose/head-scale variation and a large aging step at 75+ g. Art-direction/framing advisory only; no anatomy failure or replacement approval established.",
+          "severity": "advisory",
+          "nativeChecked": false
+        },
+        {
+          "file": "assets/portraits/studio0017f.webp",
+          "sha256": "c5260f64ab26559348dc5df79984f19254c27f888e39acb9c49e87fca87fc6ad",
+          "ageBand": "65–74",
+          "reason": "This brighter/glossier sequence differs in finish from the darker painted catalog, with pose/head-scale variation and a large aging step at 75+ g. Art-direction/framing advisory only; no anatomy failure or replacement approval established.",
+          "severity": "advisory",
+          "nativeChecked": false
+        },
+        {
+          "file": "assets/portraits/studio0017g.webp",
+          "sha256": "39bc916ee33ac595635e7b9bbe6d0eaff32d0d4dac352e8e980f13cd335f60c7",
+          "ageBand": "75+",
+          "reason": "This brighter/glossier sequence differs in finish from the darker painted catalog, with pose/head-scale variation and a large aging step at 75+ g. Art-direction/framing advisory only; no anatomy failure or replacement approval established.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "studio0028",
+      "chronology": "abcdefg",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 36,
+      "notes": "Background illumination and head occupancy vary across the sequence, with a pronounced final aging step. Identity remains recognizable. Review framing/lighting consistency without treating all changes as errors.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/studio0028c.webp",
+          "sha256": "6d3ca975dc8ace2957a20d44f1dbe7da2073fc1ca02edf874339d0f0bcd75f76",
+          "ageBand": "35–44",
+          "reason": "Background illumination and head occupancy vary across the sequence, with a pronounced final aging step. Identity remains recognizable. Review framing/lighting consistency without treating all changes as errors.",
+          "severity": "advisory",
+          "nativeChecked": false
+        },
+        {
+          "file": "assets/portraits/studio0028d.webp",
+          "sha256": "5223ad5ba30f171444a4a7e41d7119aca0a43dbff86bd58f289a7acc98488e08",
+          "ageBand": "45–54",
+          "reason": "Background illumination and head occupancy vary across the sequence, with a pronounced final aging step. Identity remains recognizable. Review framing/lighting consistency without treating all changes as errors.",
+          "severity": "advisory",
+          "nativeChecked": false
+        },
+        {
+          "file": "assets/portraits/studio0028e.webp",
+          "sha256": "1e718450dd2cf3ce1d980bae62c956989f1e34c8de8d5f2f4e69f0579fbd8eaa",
+          "ageBand": "55–64",
+          "reason": "Background illumination and head occupancy vary across the sequence, with a pronounced final aging step. Identity remains recognizable. Review framing/lighting consistency without treating all changes as errors.",
+          "severity": "advisory",
+          "nativeChecked": false
+        },
+        {
+          "file": "assets/portraits/studio0028f.webp",
+          "sha256": "d55468dfcadf8eae13f3ecc1e0686020914fa3cd58f37ea9914aebf0aa7674b5",
+          "ageBand": "65–74",
+          "reason": "Background illumination and head occupancy vary across the sequence, with a pronounced final aging step. Identity remains recognizable. Review framing/lighting consistency without treating all changes as errors.",
+          "severity": "advisory",
+          "nativeChecked": false
+        },
+        {
+          "file": "assets/portraits/studio0028g.webp",
+          "sha256": "19fada412e2a817d2277f1714b8da60dd96511f910354d384420c613150099c3",
+          "ageBand": "75+",
+          "reason": "Background illumination and head occupancy vary across the sequence, with a pronounced final aging step. Identity remains recognizable. Review framing/lighting consistency without treating all changes as errors.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "studio2041",
+      "chronology": "abcdefg",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 37,
+      "notes": "The 75+ g has a softer finish and different head occupancy than 65–74 f. Identity remains recognizable; assess crop/detail continuity at the actual game display size.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/studio2041g.webp",
+          "sha256": "98f3257c6df9982fa21cc488a6c95bb8d938bbd37d337ae9b3fe266e76361c0e",
+          "ageBand": "75+",
+          "reason": "The 75+ g has a softer finish and different head occupancy than 65–74 f. Identity remains recognizable; assess crop/detail continuity at the actual game display size.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "studio2042",
+      "chronology": "abcdefg",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 37,
+      "notes": "The 75+ g reads softer than 65–74 f while retaining recognizable identity. Contact evidence supports a finish-continuity advisory, not a confirmed anatomy defect.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/studio2042g.webp",
+          "sha256": "570502e33856558fe31a47120d292e62a832783ca6c021f0d8816669610d74d2",
+          "ageBand": "75+",
+          "reason": "The 75+ g reads softer than 65–74 f while retaining recognizable identity. Contact evidence supports a finish-continuity advisory, not a confirmed anatomy defect.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast301",
+      "chronology": "fagbcde",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 37,
+      "notes": "Native g/b comparison shows stronger forehead and fine skin creasing in 35–44 g than in the smoother 45–54 b. Glasses and recognizable face remain coherent; retain age/finish advisory rather than a severe hold.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast301g.webp",
+          "sha256": "c1d81e0e322e1257d6f240f708b6c385d7e25ad5ed1582fe535a131363f9d0cb",
+          "ageBand": "35–44",
+          "reason": "Native g/b comparison shows stronger forehead and fine skin creasing in 35–44 g than in the smoother 45–54 b. Glasses and recognizable face remain coherent; retain age/finish advisory rather than a severe hold.",
+          "severity": "advisory",
+          "nativeChecked": true
+        }
+      ]
+    },
+    {
+      "id": "cast302",
+      "chronology": "fabcgde",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 37,
+      "notes": "The 55–64 g is more finely rendered than the surrounding angular painted stages. Identity and broad aging remain coherent; the issue is finish consistency.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast302g.webp",
+          "sha256": "b1c8fa44f8625a73e7fc87b52dd28d9ae9d7e51454698f981d5faf7d81d9643e",
+          "ageBand": "55–64",
+          "reason": "The 55–64 g is more finely rendered than the surrounding angular painted stages. Identity and broad aging remain coherent; the issue is finish consistency.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast303",
+      "chronology": "fabgcde",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 38,
+      "notes": "The 45–54 g shows finer wrinkles than the smoother 55–64 c at contact scale. Native comparison is required to separate apparent age reversal from paint treatment.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast303g.webp",
+          "sha256": "c0571c8439d0e594634ff9ef8fe98159c50ebf4f0eb0ff927367b5db557bfdf9",
+          "ageBand": "45–54",
+          "reason": "The 45–54 g shows finer wrinkles than the smoother 55–64 c at contact scale. Native comparison is required to separate apparent age reversal from paint treatment.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast304",
+      "chronology": "fagbcde",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 38,
+      "notes": "The f and g stages show a smaller head and more torso than the tighter face crops in a/b/c/d/e. Identity is recognizable; framing is the principal contact-level concern.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast304f.webp",
+          "sha256": "2db6789ef39d3a111a95c08f1152b5fde8697b31cb8a19459c5eb93d604eabd2",
+          "ageBand": "18–24",
+          "reason": "The f and g stages show a smaller head and more torso than the tighter face crops in a/b/c/d/e. Identity is recognizable; framing is the principal contact-level concern.",
+          "severity": "advisory",
+          "nativeChecked": false
+        },
+        {
+          "file": "assets/portraits/cast304g.webp",
+          "sha256": "b22284dc365cb2a1811cc18a780afa33bea60d24bf330d6159db266decbdc126",
+          "ageBand": "35–44",
+          "reason": "The f and g stages show a smaller head and more torso than the tighter face crops in a/b/c/d/e. Identity is recognizable; framing is the principal contact-level concern.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast305",
+      "chronology": "fabgcde",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 38,
+      "notes": "The 45–54 g reads more creased/graying than 55–64 c at sheet scale. Compare native facial age and finish; do not reject solely for gray-hair variation.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast305g.webp",
+          "sha256": "d8162799b83b590e55d7cd57e9fc3fd8d665a09b5459a12e00425d74023abe33",
+          "ageBand": "45–54",
+          "reason": "The 45–54 g reads more creased/graying than 55–64 c at sheet scale. Compare native facial age and finish; do not reject solely for gray-hair variation.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast306",
+      "chronology": "fagbcde",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 38,
+      "notes": "Native g/b comparison retains recognizable glasses, pose and face. The 35–44 g has stronger fine creasing, grayer temples and a more distant crop than 45–54 b; a finish/framing advisory is better supported than a severe anatomy hold.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast306g.webp",
+          "sha256": "4202f0e91b7b39e15c20f64c28ed3afb607bdb2bc3809a7e0d9a23a2061cb03d",
+          "ageBand": "35–44",
+          "reason": "Native g/b comparison retains recognizable glasses, pose and face. The 35–44 g has stronger fine creasing, grayer temples and a more distant crop than 45–54 b; a finish/framing advisory is better supported than a severe anatomy hold.",
+          "severity": "advisory",
+          "nativeChecked": true
+        }
+      ]
+    },
+    {
+      "id": "cast307",
+      "chronology": "fagbcde",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 39,
+      "notes": "The 35–44 g has finer texture than 45–54 b, but broad face and age remain close at contact size. Retain finish continuity advisory.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast307g.webp",
+          "sha256": "0f01c14e522f5a110bb446dc49f0808e29070f1c70db2962006d192caa67d682",
+          "ageBand": "35–44",
+          "reason": "The 35–44 g has finer texture than 45–54 b, but broad face and age remain close at contact size. Retain finish continuity advisory.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast308",
+      "chronology": "fabcgde",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 39,
+      "notes": "The 55–64 g is more detailed/weathered than its painted neighbors while overall aging remains coherent. Review finish consistency at game size.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast308g.webp",
+          "sha256": "71a9f86c409a67a20fb405eb9bfb2c9c7096245ba448e3103abd9c4a0799f87b",
+          "ageBand": "55–64",
+          "reason": "The 55–64 g is more detailed/weathered than its painted neighbors while overall aging remains coherent. Review finish consistency at game size.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast309",
+      "chronology": "fagbcde",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 39,
+      "notes": "Native g/b comparison shows more fine texture in 35–44 g, but 45–54 b also has clear forehead/eye aging, so a severe age reversal is not established. Native b contains a faint signature-like mark in the lower-right background; confirm whether intended and clean up only if unauthorized by art direction.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast309g.webp",
+          "sha256": "e09a21f4c02399118bab18a30d2063c659d2da72787fc27a5c41a293b465513f",
+          "ageBand": "35–44",
+          "reason": "Native g/b comparison shows more fine texture in 35–44 g, but 45–54 b also has clear forehead/eye aging, so a severe age reversal is not established. Native b contains a faint signature-like mark in the lower-right background; confirm whether intended and clean up only if unauthorized by art direction.",
+          "severity": "advisory",
+          "nativeChecked": true
+        },
+        {
+          "file": "assets/portraits/cast309b.webp",
+          "sha256": "2a061afea33346184226002e2f27a47d2950a2e69801eeeb4051abd238d8d059",
+          "ageBand": "45–54",
+          "reason": "Faint signature-like text mark in the native lower-right background; establish provenance/intended art direction before cleanup.",
+          "severity": "advisory",
+          "nativeChecked": true
+        }
+      ]
+    },
+    {
+      "id": "cast310",
+      "chronology": "fagbcde",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 39,
+      "notes": "The 35–44 g is more finely textured and less glossy than 45–54 b. Recognizable identity and broad relative age remain coherent; contact evidence supports finish review.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast310g.webp",
+          "sha256": "65edea135a038cc42206a68321eea98cbddf81d7b933911a30fd2208338f2900",
+          "ageBand": "35–44",
+          "reason": "The 35–44 g is more finely textured and less glossy than 45–54 b. Recognizable identity and broad relative age remain coherent; contact evidence supports finish review.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "cast311",
+      "chronology": "fabcgde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-021-040.json",
+      "page": 40,
+      "notes": "Profile, recognizable face and aging remain coherent through the seven displayed stages. Hairstyle variation appears plausible; no material issue seen at contact size.",
+      "flaggedStages": []
+    },
+    {
+      "id": "cast312",
+      "chronology": "fabcgde",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 40,
+      "notes": "The 55–64 g has a smaller head occupancy and finer detail than neighboring stages. Review crop/finish continuity in the game; no definite anatomy failure seen.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/cast312g.webp",
+          "sha256": "f0ce76ee54010f21a623544d750bd149d5008e22e28a7b525111d640c63545cf",
+          "ageBand": "55–64",
+          "reason": "The 55–64 g has a smaller head occupancy and finer detail than neighboring stages. Review crop/finish continuity in the game; no definite anatomy failure seen.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "c102_01",
+      "chronology": "deabfcg",
+      "baselineContact": "advisory",
+      "report": "screening-021-040.json",
+      "page": 40,
+      "notes": "The 45–54 b shows a smaller head/more torso than 35–44 a and 55–64 f. Facial aging remains plausible; crop continuity is the contact-level advisory.",
+      "flaggedStages": [
+        {
+          "file": "assets/portraits/c102_01b.webp",
+          "sha256": "7cf90cdd50bdc703f4acde6b88528475d1109891852d9995a03b28af737a6627",
+          "ageBand": "45–54",
+          "reason": "The 45–54 b shows a smaller head/more torso than 35–44 a and 55–64 f. Facial aging remains plausible; crop continuity is the contact-level advisory.",
+          "severity": "advisory",
+          "nativeChecked": false
+        }
+      ]
+    },
+    {
+      "id": "c102_02",
+      "chronology": "deabfcg",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-021-040.json",
+      "page": 40,
+      "notes": "Recognizable face and age progression remain coherent through the seven displayed stages. No conspicuous anatomy, identity or crop failure seen at contact scale.",
+      "flaggedStages": []
+    },
+    {
+      "id": "c102_03",
+      "chronology": "deabfcg",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-041-058.json",
+      "page": 41,
+      "notes": "Identity, glasses, pose and background remain coherent through the seven-stage contact sequence. No conspicuous anatomy defect seen at sheet scale.",
+      "flaggedStages": []
+    },
+    {
+      "id": "c102_04",
+      "chronology": "deabfcg",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-041-058.json",
+      "page": 41,
+      "notes": "Coherent facial identity, hair silhouette and later-age progression at contact scale; native and actual-game review still needed.",
+      "flaggedStages": []
+    },
+    {
+      "id": "c102_05",
+      "chronology": "deabfcg",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-041-058.json",
+      "page": 41,
+      "notes": "Glasses, curls, framing and face remain stable; gradual progression broadly readable in the contact strip.",
+      "flaggedStages": []
+    },
+    {
+      "id": "c102_06",
+      "chronology": "deafbcg",
+      "baselineContact": "advisory",
+      "report": "screening-041-058.json",
+      "page": 41,
+      "notes": "Same character and framing preserved. Transition from f (45–54) to b (55–64) shows notably darker hair and possibly less lined face; needs native adjacent-pair assessment, not an automatic hair-color failure.",
+      "flaggedStages": [
+        {
+          "file": "c102_06b.webp",
+          "reason": "Possible combined progression regression versus chronological predecessor f; verify face as well as hair.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "2f63e3f05e965a3a6d47f54dfd2ed2e0846e2d714fd8602cd8bf7ead44d27ea1",
+          "bandIndex": 4,
+          "ageBand": "55–64"
+        }
+      ]
+    },
+    {
+      "id": "c102_07",
+      "chronology": "deafbcg",
+      "baselineContact": "advisory",
+      "report": "screening-041-058.json",
+      "page": 42,
+      "notes": "Coherent identity. f (45–54) and b (55–64) have somewhat inconsistent apparent wrinkle depth and hair lightness; no isolated anatomy defect apparent at this scale.",
+      "flaggedStages": [
+        {
+          "file": "c102_07b.webp",
+          "reason": "Inspect f→b adjacent progression; hairstyle/color alone is not a defect.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "5e697a62312d2565c7ce81b9a781213d9dd9823a435d9e59408f155f3b0d1a48",
+          "bandIndex": 4,
+          "ageBand": "55–64"
+        }
+      ]
+    },
+    {
+      "id": "c102_08",
+      "chronology": "deabfcg",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-041-058.json",
+      "page": 42,
+      "notes": "Face, beard, pose, background and broad aging direction are coherent at contact scale.",
+      "flaggedStages": []
+    },
+    {
+      "id": "c102_09",
+      "chronology": "deafbcg",
+      "baselineContact": "advisory",
+      "report": "screening-041-058.json",
+      "page": 42,
+      "notes": "Chronological stages a/b/c show a more graphic brush treatment and mottled backdrop than neighboring d/e/f/g, with identity broadly retained. Native a and f inspected: a has a broader brush texture in the backdrop and a tighter crop, while f is much smaller and less detailed. This confirms a source/finish discontinuity, not an anatomical fault or exact-age error; actual-game significance is untested.",
+      "flaggedStages": [
+        {
+          "file": "c102_09a.webp",
+          "reason": "Rendering/background texture jumps relative to intervening original stages; apparent extra gloss/sculpting.",
+          "severity": "advisory",
+          "nativeChecked": true,
+          "sha256": "8d31356fc8902f0b0fcd3380b18722c5093b573bf1fd80de3a1f9ee6aa1a3557",
+          "bandIndex": 2,
+          "ageBand": "35–44"
+        },
+        {
+          "file": "c102_09b.webp",
+          "reason": "Rendering/background texture jumps relative to intervening original stages; apparent extra gloss/sculpting.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "0610b4f4acfa3c049ce60471d3529c07a52c8987a8db110e814c7f1c15438b4f",
+          "bandIndex": 4,
+          "ageBand": "55–64"
+        },
+        {
+          "file": "c102_09c.webp",
+          "reason": "Rendering/background texture jumps relative to intervening original stages; apparent extra gloss/sculpting.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "6788f195c57d07aa832ccdfb2f80d1561ecbfc21e0193f5b5ae9b90699b70b5d",
+          "bandIndex": 5,
+          "ageBand": "65–74"
+        }
+      ]
+    },
+    {
+      "id": "c102_10",
+      "chronology": "deabfcg",
+      "baselineContact": "advisory",
+      "report": "screening-041-058.json",
+      "page": 42,
+      "notes": "Same smiling character, but repainted a/b/c use conspicuously smoother stylized skin and different background texture versus d/e/f/g. No definitive anatomical fault at contact scale.",
+      "flaggedStages": [
+        {
+          "file": "c102_10a.webp",
+          "reason": "Alternating rendering treatment/background across the sequence needs consistent native art-direction review.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "8e2e1b0969a86ea8d221f27eb83c78f16f7d96424032ca05ca1d39f873361f69",
+          "bandIndex": 2,
+          "ageBand": "35–44"
+        },
+        {
+          "file": "c102_10b.webp",
+          "reason": "Alternating rendering treatment/background across the sequence needs consistent native art-direction review.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "e64b8d0601a1fdbe51f875cb3dc0f6660654ee43392563216b916e749f3a6b5e",
+          "bandIndex": 3,
+          "ageBand": "45–54"
+        },
+        {
+          "file": "c102_10c.webp",
+          "reason": "Alternating rendering treatment/background across the sequence needs consistent native art-direction review.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "be8c78c549265d637a54ea47e286fb5fa53dfeea9f8310a5ac167f80928cd2da",
+          "bandIndex": 5,
+          "ageBand": "65–74"
+        }
+      ]
+    },
+    {
+      "id": "c102_11",
+      "chronology": "deafbcg",
+      "baselineContact": "advisory",
+      "report": "screening-041-058.json",
+      "page": 43,
+      "notes": "Identity largely stable, but the repainted a/b/c stages use smoother, less freckled skin and a more graphic background than intervening originals. Confirm art-direction continuity in native and game views.",
+      "flaggedStages": [
+        {
+          "file": "c102_11a.webp",
+          "reason": "Alternating finish and texture across adjacent age stages.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "4eba909b45c111d4336a600d7077478ddb3c731e43c6e502748a0c444f154c3d",
+          "bandIndex": 2,
+          "ageBand": "35–44"
+        },
+        {
+          "file": "c102_11b.webp",
+          "reason": "Alternating finish and texture across adjacent age stages.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "7305325d676313d08a405e772e6a681458605a9d1042e9f28a8efa67452173fb",
+          "bandIndex": 4,
+          "ageBand": "55–64"
+        },
+        {
+          "file": "c102_11c.webp",
+          "reason": "Alternating finish and texture across adjacent age stages.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "bffbce8545e1522588bb1984fe67db169b77dc265fecc915ee4b4e1bf7f93e77",
+          "bandIndex": 5,
+          "ageBand": "65–74"
+        }
+      ]
+    },
+    {
+      "id": "c102_12",
+      "chronology": "deabfcg",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-041-058.json",
+      "page": 43,
+      "notes": "Hair silhouette, earrings, pose and character remain coherent across the contact strip; no conspicuous anatomy error seen.",
+      "flaggedStages": []
+    },
+    {
+      "id": "c102_13",
+      "chronology": "deafbcg",
+      "baselineContact": "advisory",
+      "report": "screening-041-058.json",
+      "page": 43,
+      "notes": "Consistent facial identity. f to b progression includes less gray facial hair at the later band; assess combined face-age evidence rather than treating color alone as failure.",
+      "flaggedStages": [
+        {
+          "file": "c102_13b.webp",
+          "reason": "Check f→b progression alongside original-source resolution difference.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "d9e9d2ad8a93fd24a635e63a840d53bfd913279c82cde0736473cc2e90bc6001",
+          "bandIndex": 4,
+          "ageBand": "55–64"
+        }
+      ]
+    },
+    {
+      "id": "c102_14",
+      "chronology": "deabfcg",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-041-058.json",
+      "page": 43,
+      "notes": "Broad progression, pose, hair silhouette and earrings are coherent at contact scale. Native anatomical and game checks remain pending.",
+      "flaggedStages": []
+    },
+    {
+      "id": "c102_15",
+      "chronology": "deabfcg",
+      "baselineContact": "advisory",
+      "report": "screening-041-058.json",
+      "page": 44,
+      "notes": "Same character throughout. f and g look softer/blurrier than several intervening source images; assess at actual rendered size before replacing preserved originals.",
+      "flaggedStages": [
+        {
+          "file": "c102_15f.webp",
+          "reason": "Uneven source sharpness across the family.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "2337102a2acd39959c5e12b52153361618741ffebf15b42fd8fdc591df849987",
+          "bandIndex": 4,
+          "ageBand": "55–64"
+        }
+      ]
+    },
+    {
+      "id": "c102_16",
+      "chronology": "deafbcg",
+      "baselineContact": "advisory",
+      "report": "screening-041-058.json",
+      "page": 44,
+      "notes": "Possible combined age regression from f (45–54) to b (55–64): f looks more lined around cheeks/neck and grayer. Escalated to native comparison. Native f and b inspected: f is substantially lower resolution and softer; a definitive age reversal is not established, so this remains an advisory rather than an automatic hair-color hold.",
+      "flaggedStages": [
+        {
+          "file": "c102_16f.webp",
+          "reason": "Potentially over-aged relative to following b; native comparison required.",
+          "severity": "advisory",
+          "nativeChecked": true,
+          "sha256": "09724a43414de1f37edf490ef92beb511e4121b83172557903bcf74edeaf493b",
+          "bandIndex": 3,
+          "ageBand": "45–54"
+        },
+        {
+          "file": "c102_16b.webp",
+          "reason": "Potentially younger-looking than predecessor f in both face and hair.",
+          "severity": "advisory",
+          "nativeChecked": true,
+          "sha256": "f828462d31f040b5672829c9edf38478a102be86bebdfc5a5451ce05d20c7fc2",
+          "bandIndex": 4,
+          "ageBand": "55–64"
+        }
+      ]
+    },
+    {
+      "id": "c102_17",
+      "chronology": "deabfcg",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-041-058.json",
+      "page": 44,
+      "notes": "Character identity and pose remain stable, with visible later-age progression and no obvious structural artifact at sheet scale.",
+      "flaggedStages": []
+    },
+    {
+      "id": "c102_18",
+      "chronology": "deafbcg",
+      "baselineContact": "advisory",
+      "report": "screening-041-058.json",
+      "page": 44,
+      "notes": "Potential f→b progression inconsistency, especially around face/forehead and hair, with resolution/style differences also present. Escalated to native comparison. Native f and b inspected: f is substantially lower resolution and softer; a definitive age reversal is not established, so this remains an advisory rather than an automatic hair-color hold.",
+      "flaggedStages": [
+        {
+          "file": "c102_18f.webp",
+          "reason": "Potentially over-aged relative to following b; inspect combined facial and hair cues.",
+          "severity": "advisory",
+          "nativeChecked": true,
+          "sha256": "9a0714fb1f4f25e8ac3325d57f109a708c5e94f4bb93276571853a9bdcf7f6aa",
+          "bandIndex": 3,
+          "ageBand": "45–54"
+        },
+        {
+          "file": "c102_18b.webp",
+          "reason": "Apparent regression versus chronological f, beyond hair-color change alone.",
+          "severity": "advisory",
+          "nativeChecked": true,
+          "sha256": "0c2d6cfeec9b9848c9d1591e03a94021ce1efa0f6e0736293b4cc557f7e5a451",
+          "bandIndex": 4,
+          "ageBand": "55–64"
+        }
+      ]
+    },
+    {
+      "id": "c102_19",
+      "chronology": "deafbcg",
+      "baselineContact": "advisory",
+      "report": "screening-041-058.json",
+      "page": 45,
+      "notes": "Coherent bearded character. f→b again alternates a softer, more weathered-looking rendering with a cleaner later-band original; investigate combined progression at native size.",
+      "flaggedStages": [
+        {
+          "file": "c102_19b.webp",
+          "reason": "Potential f→b progression inconsistency; not established from hair color alone.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "45fe245f7a4915d24b40d2ddc8db10f6f640e41265051e61c595fa33770330e7",
+          "bandIndex": 4,
+          "ageBand": "55–64"
+        }
+      ]
+    },
+    {
+      "id": "c102_20",
+      "chronology": "deafbcg",
+      "baselineContact": "advisory",
+      "report": "screening-041-058.json",
+      "page": 45,
+      "notes": "f has more pronounced forehead and lower-face lines than the following b at contact scale. Identity and pose remain stable; verify the apparent progression jump at native size.",
+      "flaggedStages": [
+        {
+          "file": "c102_20f.webp",
+          "reason": "Potential over-aging of f relative to subsequent b.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "774fbcc26c474286bb8312f6e1109a37c74b366996a8b64b6259b0bdf0f71ee2",
+          "bandIndex": 3,
+          "ageBand": "45–54"
+        }
+      ]
+    },
+    {
+      "id": "c102_21",
+      "chronology": "deafbcg",
+      "baselineContact": "advisory",
+      "report": "screening-041-058.json",
+      "page": 45,
+      "notes": "No conspicuous anatomy error. Hair/face finish shifts from f to b and the softness difference may affect perceived age; verify native and actual-size presentation.",
+      "flaggedStages": [
+        {
+          "file": "c102_21f.webp",
+          "reason": "Uneven clarity and apparent progression near the middle-age boundary.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "52ff72e71fd0eede737ef3070bb07449e710a05ab7f3188aa3f0f4182e441867",
+          "bandIndex": 3,
+          "ageBand": "45–54"
+        }
+      ]
+    },
+    {
+      "id": "c102_22",
+      "chronology": "deabfcg",
+      "baselineContact": "advisory",
+      "report": "screening-041-058.json",
+      "page": 45,
+      "notes": "Repainted a/b/c have a noticeably smoother/graphic face and broader brush backdrop than original d/e/f/g. Character remains recognizable; native art-direction consistency review needed.",
+      "flaggedStages": [
+        {
+          "file": "c102_22a.webp",
+          "reason": "Alternating style/skin finish/background across age transitions.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "a0cadcf9e6866ba8f872f9218c3d2f22733238ec6c7b5f6f5efd567826802b20",
+          "bandIndex": 2,
+          "ageBand": "35–44"
+        },
+        {
+          "file": "c102_22b.webp",
+          "reason": "Alternating style/skin finish/background across age transitions.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "9992c62e3a95ce807e6b38bf535ae8e97ae5036c307d4a20c01333db3a9d03d8",
+          "bandIndex": 3,
+          "ageBand": "45–54"
+        },
+        {
+          "file": "c102_22c.webp",
+          "reason": "Alternating style/skin finish/background across age transitions.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "290ca3d4a00174ab9e4aa792ad0f879acc7259fb579972b6adcb8459e616f4c0",
+          "bandIndex": 5,
+          "ageBand": "65–74"
+        }
+      ]
+    },
+    {
+      "id": "c102_23",
+      "chronology": "deabfcg",
+      "baselineContact": "advisory",
+      "report": "screening-041-058.json",
+      "page": 46,
+      "notes": "Similar mixed-source rendering: a/b/c are smoother and more graphic than original stages, with changes to hair volume and neck rendering. No definite anatomy defect at contact scale.",
+      "flaggedStages": [
+        {
+          "file": "c102_23a.webp",
+          "reason": "Style/texture discontinuity merits native comparison with adjacent originals.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "8b6e9172549f895e6c431ed564a25657e8d990faca5a6070d3d76baee62878d0",
+          "bandIndex": 2,
+          "ageBand": "35–44"
+        },
+        {
+          "file": "c102_23b.webp",
+          "reason": "Style/texture discontinuity merits native comparison with adjacent originals.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "0a2d19449f7d8956ebe5112e89e6df61df11280afb181f20eb8d7d0923f8d020",
+          "bandIndex": 3,
+          "ageBand": "45–54"
+        },
+        {
+          "file": "c102_23c.webp",
+          "reason": "Style/texture discontinuity merits native comparison with adjacent originals.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "4f230b99cc462ecba77d825f96eff5cf5ad6e221c581723839de5f2ee8208703",
+          "bandIndex": 5,
+          "ageBand": "65–74"
+        }
+      ]
+    },
+    {
+      "id": "c102_24",
+      "chronology": "deabfcg",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-041-058.json",
+      "page": 46,
+      "notes": "Pose, hair shape, face and broad later-age direction are coherent; minor softness variation does not reveal a material defect at contact scale.",
+      "flaggedStages": []
+    },
+    {
+      "id": "c102_25",
+      "chronology": "deafbcg",
+      "baselineContact": "advisory",
+      "report": "screening-041-058.json",
+      "page": 46,
+      "notes": "Glasses and identity remain recognizable, but a/b/c repaints have a flatter, more graphic skin/backdrop treatment than neighboring f and g originals; native review required.",
+      "flaggedStages": [
+        {
+          "file": "c102_25a.webp",
+          "reason": "Mixed rendering treatment across the chronology; do not infer age failure from auburn hair alone.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "f9e47dfd1e3e7e0c2a394d43282f19194d44d4c665495e15508870bbd961d17d",
+          "bandIndex": 2,
+          "ageBand": "35–44"
+        },
+        {
+          "file": "c102_25b.webp",
+          "reason": "Mixed rendering treatment across the chronology; do not infer age failure from auburn hair alone.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "3da2b34e87a5e39a9f97f0fcd9c5253fb0ea0e593fd68a88a6335b028ad09547",
+          "bandIndex": 4,
+          "ageBand": "55–64"
+        },
+        {
+          "file": "c102_25c.webp",
+          "reason": "Mixed rendering treatment across the chronology; do not infer age failure from auburn hair alone.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "03b5b5ced25145b91897d30c1997eeecb2da156bec22d197038e69e6029a2de3",
+          "bandIndex": 5,
+          "ageBand": "65–74"
+        }
+      ]
+    },
+    {
+      "id": "c102_26",
+      "chronology": "deabfcg",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-041-058.json",
+      "page": 46,
+      "notes": "Stable earrings, hair arrangement and facial identity with coherent progression; no conspicuous material defect seen at sheet scale.",
+      "flaggedStages": []
+    },
+    {
+      "id": "c102_27",
+      "chronology": "deabfcg",
+      "baselineContact": "advisory",
+      "report": "screening-041-058.json",
+      "page": 47,
+      "notes": "a/b/c retain the smiling character but have markedly smoother graphic skin and enlarged brush texture relative to neighboring originals; f looks softer. Confirm native/game continuity.",
+      "flaggedStages": [
+        {
+          "file": "c102_27a.webp",
+          "reason": "Mixed-source finish/background conspicuous across adjacent age transitions.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "74dc7599941e56dff6ce288c48314f9b1d28ad0ef03ecf266efa442dc247d99a",
+          "bandIndex": 2,
+          "ageBand": "35–44"
+        },
+        {
+          "file": "c102_27b.webp",
+          "reason": "Mixed-source finish/background conspicuous across adjacent age transitions.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "7edf56d14d7196cc0b0193667a412588ab83bb456305a00a52ef28b67db704bb",
+          "bandIndex": 3,
+          "ageBand": "45–54"
+        },
+        {
+          "file": "c102_27c.webp",
+          "reason": "Mixed-source finish/background conspicuous across adjacent age transitions.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "3da29045d5c0decb1f468c1c076bd578952080cd66e7030fda2ea9d42a86ef00",
+          "bandIndex": 5,
+          "ageBand": "65–74"
+        }
+      ]
+    },
+    {
+      "id": "c102_28",
+      "chronology": "deabfcg",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-041-058.json",
+      "page": 47,
+      "notes": "Recognizable consistent glasses, face and hair progression; no conspicuous material defect at contact scale.",
+      "flaggedStages": []
+    },
+    {
+      "id": "c102_29",
+      "chronology": "deafbcg",
+      "baselineContact": "advisory",
+      "report": "screening-041-058.json",
+      "page": 47,
+      "notes": "Identity and moustache coherent. f→b changes hair lightness and source finish; combined progression is less clear and should be checked natively before any repair.",
+      "flaggedStages": [
+        {
+          "file": "c102_29b.webp",
+          "reason": "Potential f→b progression/clarity discontinuity.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "73b4377c7f01997e319dd6b0f20778989ed90a84b546a602d308782f2b06a1c4",
+          "bandIndex": 4,
+          "ageBand": "55–64"
+        }
+      ]
+    },
+    {
+      "id": "c102_30",
+      "chronology": "deafbcg",
+      "baselineContact": "advisory",
+      "report": "screening-041-058.json",
+      "page": 47,
+      "notes": "f appears softer and more lined around the cheeks than next b at sheet scale; possible middle-age progression inconsistency, with same character preserved.",
+      "flaggedStages": [
+        {
+          "file": "c102_30f.webp",
+          "reason": "Inspect f→b face/texture progression at native size; color alone is insufficient.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "93803fa1f7d5de766dafb607000a5f6a992a25f15fd4490ba298c561ce8aa26b",
+          "bandIndex": 3,
+          "ageBand": "45–54"
+        }
+      ]
+    },
+    {
+      "id": "c102_31",
+      "chronology": "deabfcg",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-041-058.json",
+      "page": 48,
+      "notes": "Stable character, face proportions, tie and framing; later stages read as broad progression without conspicuous contact-scale error.",
+      "flaggedStages": []
+    },
+    {
+      "id": "c102_32",
+      "chronology": "deabfcg",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-041-058.json",
+      "page": 48,
+      "notes": "Balding, beard and facial identity remain coherent across the strip; some softness variation but no specific material defect identified at sheet scale.",
+      "flaggedStages": []
+    },
+    {
+      "id": "c102_33",
+      "chronology": "deabfcg",
+      "baselineContact": "advisory",
+      "report": "screening-041-058.json",
+      "page": 48,
+      "notes": "Native a and b inspected: b has stronger facial modeling, a more central/tighter crop and a downward mouth expression versus a. Glasses and recognizable facial identity persist; this remains an art-direction/framing advisory, without a confirmed structural defect. The game presentation is untested.",
+      "flaggedStages": [
+        {
+          "file": "c102_33b.webp",
+          "reason": "Native b has stronger facial modeling and a tighter crop than adjacent original a; check game presentation and sequence consistency.",
+          "severity": "advisory",
+          "nativeChecked": true,
+          "sha256": "2a4fb354f705f697fd883715f2c638389b4f09b2e47da4ae170ab77bf5e66abd",
+          "bandIndex": 3,
+          "ageBand": "45–54"
+        }
+      ]
+    },
+    {
+      "id": "c102_34",
+      "chronology": "deafbcg",
+      "baselineContact": "advisory",
+      "report": "screening-041-058.json",
+      "page": 48,
+      "notes": "f looks more lined and gray than following b at contact scale; same systemic middle-band softness/progression concern as several older three-stage families.",
+      "flaggedStages": [
+        {
+          "file": "c102_34f.webp",
+          "reason": "Potential f→b progression inconsistency requires native comparison.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "002c3d538a096159a659ff64008b6084adfe85cb9b0ae3f6b98e4a70fadcc6c1",
+          "bandIndex": 3,
+          "ageBand": "45–54"
+        }
+      ]
+    },
+    {
+      "id": "c102_35",
+      "chronology": "deabfcg",
+      "baselineContact": "advisory",
+      "report": "screening-041-058.json",
+      "page": 49,
+      "notes": "Retained a/b/c replacements are visibly smoother, more sculpted and differently textured than d/e/f/g; identity broadly retained, but polish should include consistency across transitions.",
+      "flaggedStages": [
+        {
+          "file": "c102_35a.webp",
+          "reason": "Alternating face/background finish within one family.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "a6d6b719b5f87a09ae12e35e00a02ff27ce08efba4653ec0767c74150c89c853",
+          "bandIndex": 2,
+          "ageBand": "35–44"
+        },
+        {
+          "file": "c102_35b.webp",
+          "reason": "Alternating face/background finish within one family.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "5a6cf01c14fd2cea5ab3664ede58b918992ffabaaa6d7b505249f93bec187f9c",
+          "bandIndex": 3,
+          "ageBand": "45–54"
+        },
+        {
+          "file": "c102_35c.webp",
+          "reason": "Alternating face/background finish within one family.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "68020bfa4c678bd79a0f856d62d3b977c6d83ee2d3c3a42132166f9e6af3465a",
+          "bandIndex": 5,
+          "ageBand": "65–74"
+        }
+      ]
+    },
+    {
+      "id": "c102_36",
+      "chronology": "deabfcg",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-041-058.json",
+      "page": 49,
+      "notes": "Consistent glasses, curly hair, pose and character with broad later-age progression. No conspicuous contact-scale structural defect.",
+      "flaggedStages": []
+    },
+    {
+      "id": "cast121",
+      "chronology": "fagbcde",
+      "baselineContact": "advisory",
+      "report": "screening-041-058.json",
+      "page": 49,
+      "notes": "f/g are more detailed than old stages; g (35–44) appears more lined than next b (45–54). Review native pair before any chronology-related correction.",
+      "flaggedStages": [
+        {
+          "file": "cast121g.webp",
+          "reason": "Possible g→b face-age/finish regression; preserve uncertainty pending native comparison.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "52ab82a0841d6ebcb429e53ddda8ae147b14b2233e25b2d652ffa008e68a115c",
+          "bandIndex": 2,
+          "ageBand": "35–44"
+        }
+      ]
+    },
+    {
+      "id": "cast161",
+      "chronology": "fabgcde",
+      "baselineContact": "advisory",
+      "report": "screening-041-058.json",
+      "page": 49,
+      "notes": "Detailed inserted f/g alternate with looser original brushwork. Identity recognizable; g→c progression is subtle and sharpness/style difference should be assessed in actual game views.",
+      "flaggedStages": [
+        {
+          "file": "cast161g.webp",
+          "reason": "Cross-source texture/sharpness jump versus adjacent b/c.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "532d4b483d36940ad7292907bcf7f832e089adcf557cf7fe313ea2c1c3a0f3d1",
+          "bandIndex": 3,
+          "ageBand": "45–54"
+        }
+      ]
+    },
+    {
+      "id": "cast203",
+      "chronology": "fagbcde",
+      "baselineContact": "advisory",
+      "report": "screening-041-058.json",
+      "page": 50,
+      "notes": "Inserted g (35–44) appears more lined and textured than following b (45–54); framing remains coherent. Native pair needed to distinguish progression issue from finish difference.",
+      "flaggedStages": [
+        {
+          "file": "cast203g.webp",
+          "reason": "Possible middle-band facial progression reversal mixed with rendering-style change.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "af05c8aad963eb0a9016a352579b04d6cd7354b99b7e6b23d8c9f14e0a641bfb",
+          "bandIndex": 2,
+          "ageBand": "35–44"
+        }
+      ]
+    },
+    {
+      "id": "cast281",
+      "chronology": "fabgcde",
+      "baselineContact": "advisory",
+      "report": "screening-041-058.json",
+      "page": 50,
+      "notes": "Identity and red glasses remain coherent; g→c shifts from detailed wrinkles to smoother brush finish, with visible collar/clothing variation. Native progression review needed.",
+      "flaggedStages": [
+        {
+          "file": "cast281g.webp",
+          "reason": "Possible g→c progression/finish inconsistency.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "7a20c63b4f94d2931c90ce0c06ae38ec00313d58fd3b3c2a074e48e948468def",
+          "bandIndex": 3,
+          "ageBand": "45–54"
+        }
+      ]
+    },
+    {
+      "id": "cast133",
+      "chronology": "fagbcde",
+      "baselineContact": "advisory",
+      "report": "screening-041-058.json",
+      "page": 50,
+      "notes": "g (35–44) appears substantially more lined around cheek/eyes than following b (45–54); escalating the original pair to native inspection. Native g/b inspected: g is much smaller and more textured than b; no decisive age reversal or anatomical fault established. Keep as art-direction/progression advisory.",
+      "flaggedStages": [
+        {
+          "file": "cast133g.webp",
+          "reason": "Apparent middle-age facial regression between chronological g and b.",
+          "severity": "advisory",
+          "nativeChecked": true,
+          "sha256": "9c85e3e3d45883722be2a7c6a662019b0495128c4ab9c22157a9942b5b03cf3b",
+          "bandIndex": 2,
+          "ageBand": "35–44"
+        }
+      ]
+    },
+    {
+      "id": "cast223",
+      "chronology": "fagbcde",
+      "baselineContact": "advisory",
+      "report": "screening-041-058.json",
+      "page": 50,
+      "notes": "g (35–44) appears more lined than following b (45–54), while b/c use softer stylized faces. Escalating to native inspection. Native g/b inspected: g is much smaller and more textured than b; no decisive age reversal or anatomical fault established. Keep as art-direction/progression advisory.",
+      "flaggedStages": [
+        {
+          "file": "cast223g.webp",
+          "reason": "Possible combined face/neck progression regression versus following b.",
+          "severity": "advisory",
+          "nativeChecked": true,
+          "sha256": "fa77b7c7b168231c83b799b219982b7fb9b9cf1209f5f35443108104c3a5d6e2",
+          "bandIndex": 2,
+          "ageBand": "35–44"
+        }
+      ]
+    },
+    {
+      "id": "cast107",
+      "chronology": "fagbcde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-041-058.json",
+      "page": 51,
+      "notes": "Recognizable braided hair, earring and facial identity. Painterly abstraction changes but no specific material defect is established at contact scale.",
+      "flaggedStages": []
+    },
+    {
+      "id": "cast145",
+      "chronology": "fabcgde",
+      "baselineContact": "advisory",
+      "report": "screening-041-058.json",
+      "page": 51,
+      "notes": "Stable glasses and identity; family alternates detailed f/a/g with broader old brushwork. Inspect texture/readability at actual game size rather than infer age from detail level.",
+      "flaggedStages": [
+        {
+          "file": "cast145g.webp",
+          "reason": "Finish/clarity transition versus neighboring c/d needs actual-size consistency review.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "0a8269b301e79a97a4c5f4845766df579c63c856771167bc3fbaa48936679d4d",
+          "bandIndex": 4,
+          "ageBand": "55–64"
+        }
+      ]
+    },
+    {
+      "id": "cast155",
+      "chronology": "fabgcde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-041-058.json",
+      "page": 51,
+      "notes": "Broad later-age progression and facial identity remain coherent; no conspicuous anatomy or framing fault at contact scale.",
+      "flaggedStages": []
+    },
+    {
+      "id": "cast185",
+      "chronology": "fabgcde",
+      "baselineContact": "advisory",
+      "report": "screening-041-058.json",
+      "page": 51,
+      "notes": "The oldest e stage pulls back to show substantially more of the folded arms/body, reducing head size versus neighboring d. Escalated to native comparison. Native d/e inspected: camera pullback is confirmed, with e including both folded forearms and a visibly smaller head. Actual-game legibility still needs checking.",
+      "flaggedStages": [
+        {
+          "file": "cast185e.webp",
+          "reason": "Abrupt oldest-stage camera/framing pullback reduces head scale relative to d.",
+          "severity": "advisory",
+          "nativeChecked": true,
+          "sha256": "53f103d1bfd96b9e02a11c2be213bfb112eea53c4ab2770cf68b866363b0a786",
+          "bandIndex": 6,
+          "ageBand": "75+"
+        }
+      ]
+    },
+    {
+      "id": "cast207",
+      "chronology": "fabcgde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-041-058.json",
+      "page": 52,
+      "notes": "Hair silhouette, jacket and face remain coherent; broad aging direction is visible. Dark hair in later stages is not by itself a defect.",
+      "flaggedStages": []
+    },
+    {
+      "id": "cast235",
+      "chronology": "fabcgde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-041-058.json",
+      "page": 52,
+      "notes": "Character, hairstyle and framing recognizable across all seven stages; no conspicuous structural defect at contact scale.",
+      "flaggedStages": []
+    },
+    {
+      "id": "cast225",
+      "chronology": "fabcgde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-041-058.json",
+      "page": 52,
+      "notes": "Glasses, smile and broad progression remain coherent. Native teeth/glasses inspection and game legibility remain separate pending checks.",
+      "flaggedStages": []
+    },
+    {
+      "id": "cast137",
+      "chronology": "fabcgde",
+      "baselineContact": "advisory",
+      "report": "screening-041-058.json",
+      "page": 52,
+      "notes": "Later d/e show strongly angular neck modeling; may be intentional painterly aging, so inspect native/game presentation before deciding whether it is over-sculpted.",
+      "flaggedStages": [
+        {
+          "file": "cast137d.webp",
+          "reason": "Very angular neck highlights/shadows merit detail review; not confirmed anatomical failure.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "2775eecb8b87126b70aeeafa5c4254901729ae1b4076e97050a6852fad9e1f7e",
+          "bandIndex": 5,
+          "ageBand": "65–74"
+        },
+        {
+          "file": "cast137e.webp",
+          "reason": "Continuation of strongly angular neck modeling; check at actual portrait size.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "a5de32b772f9275ac15d7b316dc56d545b3b7f2880c7af531573276a4fc51006",
+          "bandIndex": 6,
+          "ageBand": "75+"
+        }
+      ]
+    },
+    {
+      "id": "cast189",
+      "chronology": "fabcgde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-041-058.json",
+      "page": 53,
+      "notes": "Stable bob, suit and identity with visible later-age progression. Necklace changes alone do not establish a defect.",
+      "flaggedStages": []
+    },
+    {
+      "id": "cast197",
+      "chronology": "fabgcde",
+      "baselineContact": "advisory",
+      "report": "screening-041-058.json",
+      "page": 53,
+      "notes": "Older d/e contain strongly angular neck structures relative to earlier stages. Could be intentional brush abstraction; inspect native and real game size before calling it anatomy failure.",
+      "flaggedStages": [
+        {
+          "file": "cast197e.webp",
+          "reason": "Pronounced neck sculpting needs detail/actual-size check.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "279fb323a80c6281890e72bd87952ef781fa60e946fa695e17df6e8179e8c9fc",
+          "bandIndex": 6,
+          "ageBand": "75+"
+        }
+      ]
+    },
+    {
+      "id": "cast249",
+      "chronology": "fabgcde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-041-058.json",
+      "page": 53,
+      "notes": "Bun, glasses, vest and facial character remain recognizable; broad progression coherent. No contact-scale material defect identified.",
+      "flaggedStages": []
+    },
+    {
+      "id": "cast097",
+      "chronology": "fabcgde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-041-058.json",
+      "page": 53,
+      "notes": "Glasses, pendant and curly silhouette remain coherent, with clear broad progression. Finish varies but no specific material fault established at sheet scale.",
+      "flaggedStages": []
+    },
+    {
+      "id": "cast111",
+      "chronology": "fabgcde",
+      "baselineContact": "advisory",
+      "report": "screening-041-058.json",
+      "page": 54,
+      "notes": "Later d/e use strong geometric forehead/neck brush shapes. Preserve painterly style, but inspect whether the original detail becomes distractingly angular in the actual game.",
+      "flaggedStages": [
+        {
+          "file": "cast111e.webp",
+          "reason": "Highly angular older-stage face/neck treatment merits native and UI review.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "c20983dcd2c4061a8bb26a20028118899628c816cb57a66b3247b0457908e350",
+          "bandIndex": 6,
+          "ageBand": "75+"
+        }
+      ]
+    },
+    {
+      "id": "cast171",
+      "chronology": "fabgcde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-041-058.json",
+      "page": 54,
+      "notes": "Same bob, pose and character maintained with broad progression; no conspicuous contact-scale structural error.",
+      "flaggedStages": []
+    },
+    {
+      "id": "cast211",
+      "chronology": "fagbcde",
+      "baselineContact": "advisory",
+      "report": "screening-041-058.json",
+      "page": 54,
+      "notes": "Detailed g and later d/e differ in hair volume and age rendering; g-to-b transition looks comparatively younger/smoother but needs native evidence before classification.",
+      "flaggedStages": [
+        {
+          "file": "cast211g.webp",
+          "reason": "Potential middle-stage progression/finish discontinuity, not a confirmed age error.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "9f0556c5dee4e47f51cfaa0c850df6487cbb6e6c8d7e1d1f2526e59e5ee4eee9",
+          "bandIndex": 2,
+          "ageBand": "35–44"
+        }
+      ]
+    },
+    {
+      "id": "cast291",
+      "chronology": "fagbcde",
+      "baselineContact": "advisory",
+      "report": "screening-041-058.json",
+      "page": 54,
+      "notes": "g (35–44) is more tightly framed/textured than neighboring a/b, making the face appear larger and more weathered. Native and UI comparison required.",
+      "flaggedStages": [
+        {
+          "file": "cast291g.webp",
+          "reason": "Inserted stage differs in perceived head scale and finish from neighboring ages.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "d0d5396220849e7cd4ed5db01e98464b52d68a8e93065c511f5a2edfc6da8db7",
+          "bandIndex": 2,
+          "ageBand": "35–44"
+        }
+      ]
+    },
+    {
+      "id": "cast109",
+      "chronology": "fagbcde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-041-058.json",
+      "page": 55,
+      "notes": "Smile, facial identity and hair silhouette persist. Broad later-age progression visible; no specific material error at contact scale.",
+      "flaggedStages": []
+    },
+    {
+      "id": "cast100",
+      "chronology": "fabgcde",
+      "baselineContact": "advisory",
+      "report": "screening-041-058.json",
+      "page": 55,
+      "notes": "Old a–e stages use strong blocky facial highlights and shadow polygons, contrasting with detailed f/g; inspect native glasses/eyes and actual-size finish before considering final polish.",
+      "flaggedStages": [
+        {
+          "file": "cast100e.webp",
+          "reason": "Strong geometric face and neck paint transitions may distract in game; native check required.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "c7d66de2642536733b6febadcb839e8c7a9af3efff248199b0283a5167965cf5",
+          "bandIndex": 6,
+          "ageBand": "75+"
+        }
+      ]
+    },
+    {
+      "id": "cast140",
+      "chronology": "fabcgde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-041-058.json",
+      "page": 55,
+      "notes": "Consistent glasses, smile, tie and broad progression; no definite teeth/anatomy fault established at contact scale.",
+      "flaggedStages": []
+    },
+    {
+      "id": "cast102",
+      "chronology": "fabgcde",
+      "baselineContact": "advisory",
+      "report": "screening-041-058.json",
+      "page": 55,
+      "notes": "Alternating broad brush strokes and detailed g/f around forehead and cheeks; same character remains recognizable. Actual-size art-direction review is warranted.",
+      "flaggedStages": [
+        {
+          "file": "cast102c.webp",
+          "reason": "Noticeable finish contrast with neighboring detailed g; not an established anatomical defect.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "f4acca1c9e5658612f15bded8b80c60f70ae95cbbb40c4e94b709bc5d861e1ad",
+          "bandIndex": 4,
+          "ageBand": "55–64"
+        }
+      ]
+    },
+    {
+      "id": "cast172",
+      "chronology": "fagbcde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-041-058.json",
+      "page": 56,
+      "notes": "Glasses and smiling character remain coherent, with broad progression and modest framing change. No conspicuous structural defect.",
+      "flaggedStages": []
+    },
+    {
+      "id": "cast104",
+      "chronology": "fabgcde",
+      "baselineContact": "advisory",
+      "report": "screening-041-058.json",
+      "page": 56,
+      "notes": "Inserted f/g portraits are noticeably closer/more detailed than original a–e, creating a head-scale/finish transition. Check consistency at the actual game crop.",
+      "flaggedStages": [
+        {
+          "file": "cast104g.webp",
+          "reason": "Apparent camera/finish shift at the inserted middle stage.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "bf332835a32c0295afd8b0b2a07764ef83491a1c677a5b63d00257ae31d947c2",
+          "bandIndex": 3,
+          "ageBand": "45–54"
+        }
+      ]
+    },
+    {
+      "id": "cast126",
+      "chronology": "fabgcde",
+      "baselineContact": "advisory",
+      "report": "screening-041-058.json",
+      "page": 56,
+      "notes": "g (45–54) has more visible face lines and gray than following c (55–64); escalating native pair to assess whether the sequence reads backward beyond brushwork differences. Native pair inspected: finish and hair differences are real, but the succeeding old painting retains forehead/eye lines. A definitive age reversal is not established, so this stays an advisory.",
+      "flaggedStages": [
+        {
+          "file": "cast126g.webp",
+          "reason": "Possible combined age/finish regression from g to c.",
+          "severity": "advisory",
+          "nativeChecked": true,
+          "sha256": "2c4acbe1905293c868e80fd1f69ec814a140c98fbd8402d7356964d560a1491a",
+          "bandIndex": 3,
+          "ageBand": "45–54"
+        }
+      ]
+    },
+    {
+      "id": "cast134",
+      "chronology": "fagbcde",
+      "baselineContact": "advisory",
+      "report": "screening-041-058.json",
+      "page": 56,
+      "notes": "g (35–44) appears more weathered and gray than following b (45–54). Native pair needed before declaring a progression defect. Native pair inspected: finish and hair differences are real, but the succeeding old painting retains forehead/eye lines. A definitive age reversal is not established, so this stays an advisory.",
+      "flaggedStages": [
+        {
+          "file": "cast134g.webp",
+          "reason": "Possible combined facial/hair progression reversal from g to b.",
+          "severity": "advisory",
+          "nativeChecked": true,
+          "sha256": "f02b94aceffdb1f95071c7355b4ed6923677eaf54eb12e6ee0f69e64d695671a",
+          "bandIndex": 2,
+          "ageBand": "35–44"
+        }
+      ]
+    },
+    {
+      "id": "cast146",
+      "chronology": "fabgcde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-041-058.json",
+      "page": 57,
+      "notes": "Consistent facial identity, gaze and broad progression. Clothing variation at the youngest stage alone is not a defect.",
+      "flaggedStages": []
+    },
+    {
+      "id": "cast108",
+      "chronology": "fagbcde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-041-058.json",
+      "page": 57,
+      "notes": "Glasses, beard, pose and facial character remain coherent across the sequence. No conspicuous contact-scale structural error.",
+      "flaggedStages": []
+    },
+    {
+      "id": "cast188",
+      "chronology": "fagbcde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-041-058.json",
+      "page": 57,
+      "notes": "Recognizable moustache/glasses and broad aging sequence; background and brush abstraction change but no material fault established at sheet scale.",
+      "flaggedStages": []
+    },
+    {
+      "id": "cast228",
+      "chronology": "fagbcde",
+      "baselineContact": "advisory",
+      "report": "screening-041-058.json",
+      "page": 57,
+      "notes": "Inserted g is more weathered and detailed than following b, similar to other legacy families. Native progression/finish assessment is needed before classifying age reversal.",
+      "flaggedStages": [
+        {
+          "file": "cast228g.webp",
+          "reason": "Potential middle-stage progression/texture discontinuity.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "194c1ad10f160328bde9eb30532996152f7d2d312ee3f10869221841a108c4cb",
+          "bandIndex": 2,
+          "ageBand": "35–44"
+        }
+      ]
+    },
+    {
+      "id": "cast098",
+      "chronology": "fagbcde",
+      "baselineContact": "advisory",
+      "report": "screening-041-058.json",
+      "page": 58,
+      "notes": "g is a visibly more detailed/weathered rendering than subsequent b; same character preserved. Treat as progression/style review concern, not an exact-age finding.",
+      "flaggedStages": [
+        {
+          "file": "cast098g.webp",
+          "reason": "Inserted middle stage differs in weathering/detail from following stage.",
+          "severity": "advisory",
+          "nativeChecked": false,
+          "sha256": "d5a824d9b363a9aa9c67a4da6e16a7d3b6d8d386b9bb844dd5769d351aaa5f0c",
+          "bandIndex": 2,
+          "ageBand": "35–44"
+        }
+      ]
+    },
+    {
+      "id": "cast258",
+      "chronology": "fabgcde",
+      "baselineContact": "no-material-issue-seen",
+      "report": "screening-041-058.json",
+      "page": 58,
+      "notes": "Same bald, smiling character and hoodie retained; broad later-age progression clear with no conspicuous contact-scale anomaly.",
+      "flaggedStages": []
+    }
+  ],
+  "limits": [
+    "The original contact findings remain tied to original source hashes; candidate repair evidence is separate.",
+    "Native review is targeted, not a claim that every original painting received a full-size inspection.",
+    "The 106-file native count covers named partition/triage records; generated candidates, concurrent additions and gameplay frames are counted separately.",
+    "Advisories request further evaluation; neither an advisory nor small source dimensions alone establishes a defect.",
+    "Existing historical holds, external assignments and production acceptance gates are not overridden by this screening."
+  ]
+}

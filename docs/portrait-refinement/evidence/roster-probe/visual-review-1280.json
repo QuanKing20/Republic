@@ -1,0 +1,1469 @@
+{
+  "schema": "republic.portrait-npc-visual-review/1",
+  "reviewer": "portrait_research",
+  "reviewDate": "2026-12-22",
+  "status": "pass-for-inspected-npc-views",
+  "scope": "All 40 standard-size actual People-roster and clicked pinned NPC-dossier screenshots were individually visually inspected: ten repairs \u00d7 before/after \u00d7 two routes at 1280\u00d7900, 100% game scale and 100% text. No contact-sheet proxy was used.",
+  "receipt": {
+    "path": "roster-probe-receipt.json",
+    "sha256": "0aeb601ccb8a4bfb204273dd426b2e4d524debd2d99f74d90b4c51c19a844016"
+  },
+  "sourceCommit": "1273a42582c2ce146fef4530e7f6c9be4e93ab25",
+  "candidateInventorySha256": "902c9a2a2d69a5b95c63e1ed827b4a7f56db149a5429c603b3b1cd3aaca3a786",
+  "repairsSha256": "6b0447d509af83d4bc7efca371383a23d21c25e9c1082c60e7a8d1536f13e3a9",
+  "runnerSha256": "0eb00dce874f8f200e56336c151c88605924dbab371a63fe769796cd3aa56285",
+  "screenshotHelperSha256": "be435e658881af24f921852aae051db3358ba117016808dac46240abc1be4f2c",
+  "fixtureDelta": {
+    "path": "fixture-delta.json",
+    "sha256": "20a582a6466565ebb22ab429aeaf678ea2933ba892d4ea4c5f50926dba12134b"
+  },
+  "scale": {
+    "width": 1280,
+    "height": 900,
+    "game": 100,
+    "text": 100
+  },
+  "screenshotsVisuallyReviewed": 40,
+  "records": [
+    {
+      "id": "new09",
+      "stage": "g",
+      "npcId": 9,
+      "name": "Grace Banks",
+      "chamber": "SH",
+      "age": 38,
+      "fixtureKind": "natural-identity-with-explicit-age-only-fixture",
+      "status": "pass-for-inspected-npc-views",
+      "hardGates": {
+        "correctNpcAndObservedSource": 2,
+        "targetHeadAndFaceFraming": 2,
+        "smallSizeFacialReadability": 2,
+        "paintedStyleInContext": 2
+      },
+      "notes": "The replacement reads as the same selected Grace Banks NPC in both real row and pinned dossier. Head, glasses-free eyes and mouth remain visible at game size; the heavier original facial lining is reduced without a framing shift.",
+      "screenshots": [
+        {
+          "path": "new09-before-roster-1280-100.png",
+          "sha256": "9c01b941eb1b0ee38a4c3ee944ca2f1df512e766aa2a42a9166aaef961a7b943",
+          "arm": "before",
+          "route": "People \u2192 unfiltered NPC roster",
+          "sourceImages": [
+            {
+              "path": "assets/portraits/new09g.webp",
+              "natural": [
+                266,
+                336
+              ],
+              "rendered": [
+                70,
+                88
+              ],
+              "rect": {
+                "x": 489,
+                "y": 407.09375,
+                "width": 70,
+                "height": 88
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "c37fd188c8b9c775d9dd8748475a169ece87fe877a99f1367e6144135871eaed"
+            }
+          ]
+        },
+        {
+          "path": "new09-before-npc-dossier-1280-100.png",
+          "sha256": "3e41f6c553623b9281a8533e8d27b08abe014b0a2e2248f1e0944b456c0eb00d",
+          "arm": "before",
+          "route": "People \u2192 clicked NPC pinned dossier",
+          "sourceImages": [
+            {
+              "path": "assets/portraits/new09g.webp",
+              "natural": [
+                266,
+                336
+              ],
+              "rendered": [
+                82,
+                102
+              ],
+              "rect": {
+                "x": 235,
+                "y": 352.75,
+                "width": 82,
+                "height": 102
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "c37fd188c8b9c775d9dd8748475a169ece87fe877a99f1367e6144135871eaed"
+            }
+          ]
+        },
+        {
+          "path": "new09-after-roster-1280-100.png",
+          "sha256": "1403c9bf366be7b87c46c575782491375db5dad462127d961125957610760e73",
+          "arm": "after",
+          "route": "People \u2192 unfiltered NPC roster",
+          "sourceImages": [
+            {
+              "path": "assets/portraits/new09g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                70,
+                88
+              ],
+              "rect": {
+                "x": 489,
+                "y": 407.09375,
+                "width": 70,
+                "height": 88
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "01713ee9481775b6903203358adb1db92f7f4520a9be0f54d19aeb34489a896f"
+            }
+          ]
+        },
+        {
+          "path": "new09-after-npc-dossier-1280-100.png",
+          "sha256": "bde7a3ab2746f0d89ab928de398c91abb454d536e9048f62c7ff02010d09cf2f",
+          "arm": "after",
+          "route": "People \u2192 clicked NPC pinned dossier",
+          "sourceImages": [
+            {
+              "path": "assets/portraits/new09g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                82,
+                102
+              ],
+              "rect": {
+                "x": 235,
+                "y": 352.75,
+                "width": 82,
+                "height": 102
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "01713ee9481775b6903203358adb1db92f7f4520a9be0f54d19aeb34489a896f"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "new23",
+      "stage": "g",
+      "npcId": 1389,
+      "name": "Leah Mbeki",
+      "chamber": "USS",
+      "age": 38,
+      "fixtureKind": "natural-identity-with-explicit-age-only-fixture",
+      "status": "pass-for-inspected-npc-views",
+      "hardGates": {
+        "correctNpcAndObservedSource": 2,
+        "targetHeadAndFaceFraming": 2,
+        "smallSizeFacialReadability": 2,
+        "paintedStyleInContext": 2
+      },
+      "notes": "Leah Mbeki has the same observed candidate source in the row and clicked dossier. Facial features, dark hair and shoulders remain legible; no new crop or stretched face is visible.",
+      "screenshots": [
+        {
+          "path": "new23-before-roster-1280-100.png",
+          "sha256": "f1b667fb44cbb126f0b4385142c925c577bd6aa1762c99b905c0c05f6acfc76c",
+          "arm": "before",
+          "route": "People \u2192 unfiltered NPC roster",
+          "sourceImages": [
+            {
+              "path": "assets/portraits/new23g.webp",
+              "natural": [
+                266,
+                336
+              ],
+              "rendered": [
+                70,
+                88
+              ],
+              "rect": {
+                "x": 489,
+                "y": 407.09375,
+                "width": 70,
+                "height": 88
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "76407fe4b09d55baf81ee272b261c95965061c3e30b3ebf90375bdd3d335f00c"
+            }
+          ]
+        },
+        {
+          "path": "new23-before-npc-dossier-1280-100.png",
+          "sha256": "b8cb71135c2aaed1d5256c70b43509a3339b84b041e3071164eb03ed3e8cd530",
+          "arm": "before",
+          "route": "People \u2192 clicked NPC pinned dossier",
+          "sourceImages": [
+            {
+              "path": "assets/portraits/new23g.webp",
+              "natural": [
+                266,
+                336
+              ],
+              "rendered": [
+                82,
+                102
+              ],
+              "rect": {
+                "x": 235,
+                "y": 352.75,
+                "width": 82,
+                "height": 102
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "76407fe4b09d55baf81ee272b261c95965061c3e30b3ebf90375bdd3d335f00c"
+            }
+          ]
+        },
+        {
+          "path": "new23-after-roster-1280-100.png",
+          "sha256": "c08b62f7a1b4baf606260c8de4635a039bdc8b569518f5a16f036a2876f05a97",
+          "arm": "after",
+          "route": "People \u2192 unfiltered NPC roster",
+          "sourceImages": [
+            {
+              "path": "assets/portraits/new23g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                70,
+                88
+              ],
+              "rect": {
+                "x": 489,
+                "y": 407.09375,
+                "width": 70,
+                "height": 88
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "96e67f2d30c80560e830a7879557ee70f3cebe3611fe5e819fcd1da8794ba0b6"
+            }
+          ]
+        },
+        {
+          "path": "new23-after-npc-dossier-1280-100.png",
+          "sha256": "e32bd2a80a5ee706e47be17b3e7f54400dc07148cdae1e5704270a50d141b74c",
+          "arm": "after",
+          "route": "People \u2192 clicked NPC pinned dossier",
+          "sourceImages": [
+            {
+              "path": "assets/portraits/new23g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                82,
+                102
+              ],
+              "rect": {
+                "x": 235,
+                "y": 352.75,
+                "width": 82,
+                "height": 102
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "96e67f2d30c80560e830a7879557ee70f3cebe3611fe5e819fcd1da8794ba0b6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cast049",
+      "stage": "g",
+      "npcId": 1402,
+      "name": "Tamika Mahoney",
+      "chamber": "USH",
+      "age": 38,
+      "fixtureKind": "natural-identity-with-explicit-age-only-fixture",
+      "status": "pass-for-inspected-npc-views",
+      "hardGates": {
+        "correctNpcAndObservedSource": 2,
+        "targetHeadAndFaceFraming": 2,
+        "smallSizeFacialReadability": 2,
+        "paintedStyleInContext": 2
+      },
+      "notes": "Tamika Mahoney retains her recognizable face and painted palette in the small row and larger pinned portrait. The repaired facial treatment is readable and no target portrait edge or hair clipping is visible.",
+      "screenshots": [
+        {
+          "path": "cast049-before-roster-1280-100.png",
+          "sha256": "09f49c1583f2bd649b918f8859bb6129af2ba450ad07191d9d8ee7a854528edf",
+          "arm": "before",
+          "route": "People \u2192 unfiltered NPC roster",
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast049g.webp",
+              "natural": [
+                268,
+                336
+              ],
+              "rendered": [
+                70,
+                88
+              ],
+              "rect": {
+                "x": 489,
+                "y": 407.09375,
+                "width": 70,
+                "height": 88
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "87a012c6ecf86b9078130911cc808bad9932b526e11f047fe866aeaa63db4db7"
+            }
+          ]
+        },
+        {
+          "path": "cast049-before-npc-dossier-1280-100.png",
+          "sha256": "cfae3ebf26f76d43dd244e5125d462598d63f3c9b2b5cb4cc4a7c6094974cc22",
+          "arm": "before",
+          "route": "People \u2192 clicked NPC pinned dossier",
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast049g.webp",
+              "natural": [
+                268,
+                336
+              ],
+              "rendered": [
+                82,
+                102
+              ],
+              "rect": {
+                "x": 235,
+                "y": 352.75,
+                "width": 82,
+                "height": 102
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "87a012c6ecf86b9078130911cc808bad9932b526e11f047fe866aeaa63db4db7"
+            }
+          ]
+        },
+        {
+          "path": "cast049-after-roster-1280-100.png",
+          "sha256": "ac10a79e643e5c40b35bf5ad258a9dcef984be5c38bb56b1b88d45c8eef60ac8",
+          "arm": "after",
+          "route": "People \u2192 unfiltered NPC roster",
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast049g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                70,
+                88
+              ],
+              "rect": {
+                "x": 489,
+                "y": 407.09375,
+                "width": 70,
+                "height": 88
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "d38316cc2a3b871723d0485a67981a1b57e74cc553b3dd46b321bcad1a0b073d"
+            }
+          ]
+        },
+        {
+          "path": "cast049-after-npc-dossier-1280-100.png",
+          "sha256": "235ed1deda3ca48ee06b2cfca0220a61580c9d7e7413ba1fdef42086e60fb078",
+          "arm": "after",
+          "route": "People \u2192 clicked NPC pinned dossier",
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast049g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                82,
+                102
+              ],
+              "rect": {
+                "x": 235,
+                "y": 352.75,
+                "width": 82,
+                "height": 102
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "d38316cc2a3b871723d0485a67981a1b57e74cc553b3dd46b321bcad1a0b073d"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cast175",
+      "stage": "g",
+      "npcId": 1234,
+      "name": "Leah Okafor",
+      "chamber": "USH",
+      "age": 38,
+      "fixtureKind": "natural-identity-with-explicit-age-only-fixture",
+      "status": "pass-for-inspected-npc-views",
+      "hardGates": {
+        "correctNpcAndObservedSource": 2,
+        "targetHeadAndFaceFraming": 2,
+        "smallSizeFacialReadability": 2,
+        "paintedStyleInContext": 2
+      },
+      "notes": "Leah Okafor remains correctly paired across roster and dossier. The younger facial treatment survives the display reduction, and head framing and eyes/mouth read cleanly.",
+      "screenshots": [
+        {
+          "path": "cast175-before-roster-1280-100.png",
+          "sha256": "857a2c85c23985399a0c39437c51918dbbaa3c8576f762158736c352f2688307",
+          "arm": "before",
+          "route": "People \u2192 unfiltered NPC roster",
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast175g.webp",
+              "natural": [
+                268,
+                336
+              ],
+              "rendered": [
+                70,
+                88
+              ],
+              "rect": {
+                "x": 489,
+                "y": 407.09375,
+                "width": 70,
+                "height": 88
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "4756be081ebe3ba84bd00d5a8675a17d34a97375af4c220f8b809cf7f23dc9a0"
+            }
+          ]
+        },
+        {
+          "path": "cast175-before-npc-dossier-1280-100.png",
+          "sha256": "39ef18c8fdfa89b687879708eb12a524c724c98b099f907bb7194b2e9140ae10",
+          "arm": "before",
+          "route": "People \u2192 clicked NPC pinned dossier",
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast175g.webp",
+              "natural": [
+                268,
+                336
+              ],
+              "rendered": [
+                82,
+                102
+              ],
+              "rect": {
+                "x": 235,
+                "y": 352.75,
+                "width": 82,
+                "height": 102
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "4756be081ebe3ba84bd00d5a8675a17d34a97375af4c220f8b809cf7f23dc9a0"
+            }
+          ]
+        },
+        {
+          "path": "cast175-after-roster-1280-100.png",
+          "sha256": "eb205886b7bdeb654dfc541e9cd4c44e6c6229c1ca5c70f902c8e0a4e1c564fd",
+          "arm": "after",
+          "route": "People \u2192 unfiltered NPC roster",
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast175g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                70,
+                88
+              ],
+              "rect": {
+                "x": 489,
+                "y": 407.09375,
+                "width": 70,
+                "height": 88
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "5c204502d0595027f9ebbbf25a165218a909a977dd0cb3dee9c1edabc0cc5b57"
+            }
+          ]
+        },
+        {
+          "path": "cast175-after-npc-dossier-1280-100.png",
+          "sha256": "ecab736ded087bca60797eb45931ca447b2a4aec57e6545823b283317ba5a9b3",
+          "arm": "after",
+          "route": "People \u2192 clicked NPC pinned dossier",
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast175g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                82,
+                102
+              ],
+              "rect": {
+                "x": 235,
+                "y": 352.75,
+                "width": 82,
+                "height": 102
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "5c204502d0595027f9ebbbf25a165218a909a977dd0cb3dee9c1edabc0cc5b57"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cast047",
+      "stage": "g",
+      "npcId": 1387,
+      "name": "Rosa Shaw",
+      "chamber": "USH",
+      "age": 42,
+      "fixtureKind": "natural-identity-and-stage",
+      "status": "pass-for-inspected-npc-views",
+      "hardGates": {
+        "correctNpcAndObservedSource": 2,
+        "targetHeadAndFaceFraming": 2,
+        "smallSizeFacialReadability": 2,
+        "paintedStyleInContext": 2
+      },
+      "notes": "Naturally age-42 Rosa Shaw displays the correct g painting. The candidate remains coherent with surrounding art; the small native-review beauty-mark advisory does not create a visible game-size artifact.",
+      "screenshots": [
+        {
+          "path": "cast047-before-roster-1280-100.png",
+          "sha256": "4b680512a63f02fdd0d009473cc2c49f0f6d742fc858fd5e7588886b703d229e",
+          "arm": "before",
+          "route": "People \u2192 unfiltered NPC roster",
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast047g.webp",
+              "natural": [
+                268,
+                336
+              ],
+              "rendered": [
+                70,
+                88
+              ],
+              "rect": {
+                "x": 489,
+                "y": 407.09375,
+                "width": 70,
+                "height": 88
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "90fe730bf65405dba728843cce79b49f24515bc4733b87a7b36ae66ef7649400"
+            }
+          ]
+        },
+        {
+          "path": "cast047-before-npc-dossier-1280-100.png",
+          "sha256": "b749baf04616e1f3d75b5f744fd263ba2be2e610d2e49a15bde6e858c8779f7c",
+          "arm": "before",
+          "route": "People \u2192 clicked NPC pinned dossier",
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast047g.webp",
+              "natural": [
+                268,
+                336
+              ],
+              "rendered": [
+                82,
+                102
+              ],
+              "rect": {
+                "x": 235,
+                "y": 352.75,
+                "width": 82,
+                "height": 102
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "90fe730bf65405dba728843cce79b49f24515bc4733b87a7b36ae66ef7649400"
+            }
+          ]
+        },
+        {
+          "path": "cast047-after-roster-1280-100.png",
+          "sha256": "7729ae8df0e3ca6004054430f58e74cfedda7f03f4e21d306bacdd4f7fc86d26",
+          "arm": "after",
+          "route": "People \u2192 unfiltered NPC roster",
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast047g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                70,
+                88
+              ],
+              "rect": {
+                "x": 489,
+                "y": 407.09375,
+                "width": 70,
+                "height": 88
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "f78875cd46330fdacc5cd399e530e73a693ade61a0424333541ea3a9d4db71ec"
+            }
+          ]
+        },
+        {
+          "path": "cast047-after-npc-dossier-1280-100.png",
+          "sha256": "b7ae175f9cbfeaf5a27e3564fa0993b691032e7989c86ea87b9b13d8bd36ef7a",
+          "arm": "after",
+          "route": "People \u2192 clicked NPC pinned dossier",
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast047g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                82,
+                102
+              ],
+              "rect": {
+                "x": 235,
+                "y": 352.75,
+                "width": 82,
+                "height": 102
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "f78875cd46330fdacc5cd399e530e73a693ade61a0424333541ea3a9d4db71ec"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cast095",
+      "stage": "g",
+      "npcId": 1025,
+      "name": "Nora Thatcher",
+      "chamber": "USH",
+      "age": 42,
+      "fixtureKind": "natural-identity-and-stage",
+      "status": "pass-for-inspected-npc-views",
+      "hardGates": {
+        "correctNpcAndObservedSource": 2,
+        "targetHeadAndFaceFraming": 2,
+        "smallSizeFacialReadability": 2,
+        "paintedStyleInContext": 2
+      },
+      "notes": "Naturally age-42 Nora Thatcher displays the repaired g painting in both paths. The corrected eyes and lower face remain readable at the actual display sizes without target clipping or a blank image.",
+      "screenshots": [
+        {
+          "path": "cast095-before-roster-1280-100.png",
+          "sha256": "58042e6060f6d54a77fa4f7ca90c572a036c25f441dc3e4e987c1677552ca39d",
+          "arm": "before",
+          "route": "People \u2192 unfiltered NPC roster",
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast095g.webp",
+              "natural": [
+                268,
+                336
+              ],
+              "rendered": [
+                70,
+                88
+              ],
+              "rect": {
+                "x": 489,
+                "y": 407.09375,
+                "width": 70,
+                "height": 88
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "aea33bf5ca0c615307fad2291b6bafed9aad67e15e1556823df8bfa1358b1f89"
+            }
+          ]
+        },
+        {
+          "path": "cast095-before-npc-dossier-1280-100.png",
+          "sha256": "6702ee6bbe29d11e370126b9a58aac418b9ddb92e896a125f6ddd7a75673c9ea",
+          "arm": "before",
+          "route": "People \u2192 clicked NPC pinned dossier",
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast095g.webp",
+              "natural": [
+                268,
+                336
+              ],
+              "rendered": [
+                82,
+                102
+              ],
+              "rect": {
+                "x": 235,
+                "y": 352.75,
+                "width": 82,
+                "height": 102
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "aea33bf5ca0c615307fad2291b6bafed9aad67e15e1556823df8bfa1358b1f89"
+            }
+          ]
+        },
+        {
+          "path": "cast095-after-roster-1280-100.png",
+          "sha256": "3da3667b3180edfbd5d82abc4340b571f86be061352b2b6473f24d327caa7bad",
+          "arm": "after",
+          "route": "People \u2192 unfiltered NPC roster",
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast095g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                70,
+                88
+              ],
+              "rect": {
+                "x": 489,
+                "y": 407.09375,
+                "width": 70,
+                "height": 88
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "06f4e3917eca44342da7d9e5438453e47f9da29a03c21907adc51bd042e450cd"
+            }
+          ]
+        },
+        {
+          "path": "cast095-after-npc-dossier-1280-100.png",
+          "sha256": "6b01f0226525e391a2bf77b747bb8ccc15f27bbb133610d0369e86d778d40819",
+          "arm": "after",
+          "route": "People \u2192 clicked NPC pinned dossier",
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast095g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                82,
+                102
+              ],
+              "rect": {
+                "x": 235,
+                "y": 352.75,
+                "width": 82,
+                "height": 102
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "06f4e3917eca44342da7d9e5438453e47f9da29a03c21907adc51bd042e450cd"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cast195",
+      "stage": "g",
+      "npcId": 1358,
+      "name": "Priya Abbott",
+      "chamber": "USH",
+      "age": 36,
+      "fixtureKind": "natural-identity-and-stage",
+      "status": "pass-for-inspected-npc-views",
+      "hardGates": {
+        "correctNpcAndObservedSource": 2,
+        "targetHeadAndFaceFraming": 2,
+        "smallSizeFacialReadability": 2,
+        "paintedStyleInContext": 2
+      },
+      "notes": "Naturally age-36 Priya Abbott displays the repaired g painting. The smile reads cleanly at roster/dossier size and does not introduce a visible teeth or mouth artifact.",
+      "screenshots": [
+        {
+          "path": "cast195-before-roster-1280-100.png",
+          "sha256": "b0529ca82b62ba8cd46770a0cd590ca2563c4ba12a3947e800a5a24a5530d807",
+          "arm": "before",
+          "route": "People \u2192 unfiltered NPC roster",
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast195g.webp",
+              "natural": [
+                268,
+                336
+              ],
+              "rendered": [
+                70,
+                88
+              ],
+              "rect": {
+                "x": 489,
+                "y": 407.09375,
+                "width": 70,
+                "height": 88
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "f181c62e976d385b21672100ba98823c594b779c9e926bef0b8d7f73f2f234db"
+            }
+          ]
+        },
+        {
+          "path": "cast195-before-npc-dossier-1280-100.png",
+          "sha256": "c54b2c4f75d5e750fbb4d58f628677dd8a7f3df2104b4b5ffcd3f434f568d72e",
+          "arm": "before",
+          "route": "People \u2192 clicked NPC pinned dossier",
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast195g.webp",
+              "natural": [
+                268,
+                336
+              ],
+              "rendered": [
+                82,
+                102
+              ],
+              "rect": {
+                "x": 235,
+                "y": 352.75,
+                "width": 82,
+                "height": 102
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "f181c62e976d385b21672100ba98823c594b779c9e926bef0b8d7f73f2f234db"
+            }
+          ]
+        },
+        {
+          "path": "cast195-after-roster-1280-100.png",
+          "sha256": "d42dd194256a13335405327519b7d3854058260c57970012bb044ec9f80ee71f",
+          "arm": "after",
+          "route": "People \u2192 unfiltered NPC roster",
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast195g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                70,
+                88
+              ],
+              "rect": {
+                "x": 489,
+                "y": 407.09375,
+                "width": 70,
+                "height": 88
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "b1ddaaad0b4b7e2f880f3402c010df7b8b3bfe7662f8fbb1b785d86faadfd0d9"
+            }
+          ]
+        },
+        {
+          "path": "cast195-after-npc-dossier-1280-100.png",
+          "sha256": "a69806488a051ca9478f624cc4aaf82d9090ee95b8419d072373c879c3f0c51f",
+          "arm": "after",
+          "route": "People \u2192 clicked NPC pinned dossier",
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast195g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                82,
+                102
+              ],
+              "rect": {
+                "x": 235,
+                "y": 352.75,
+                "width": 82,
+                "height": 102
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "b1ddaaad0b4b7e2f880f3402c010df7b8b3bfe7662f8fbb1b785d86faadfd0d9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cast261",
+      "stage": "g",
+      "npcId": 1186,
+      "name": "Priya Kim",
+      "chamber": "USS",
+      "age": 47,
+      "fixtureKind": "natural-identity-and-stage",
+      "status": "pass-for-inspected-npc-views",
+      "hardGates": {
+        "correctNpcAndObservedSource": 2,
+        "targetHeadAndFaceFraming": 2,
+        "smallSizeFacialReadability": 2,
+        "paintedStyleInContext": 2
+      },
+      "notes": "The age-47 U.S. Senate Priya Kim is NPC 1186. Both views show the correct 45\u201354 g source, with readable facial planes, hair and collar. This is distinct from the identically named cast263 NPC.",
+      "screenshots": [
+        {
+          "path": "cast261-before-roster-1280-100.png",
+          "sha256": "5e002c6f7eb047fa9916f2d1c422cc1f70a0abc36ac1a7b2d7a6908533f2f300",
+          "arm": "before",
+          "route": "People \u2192 unfiltered NPC roster",
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast261g.webp",
+              "natural": [
+                268,
+                336
+              ],
+              "rendered": [
+                70,
+                88
+              ],
+              "rect": {
+                "x": 489,
+                "y": 407.09375,
+                "width": 70,
+                "height": 88
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "97c6abcc175a7921f7d85e69535c71ff4b1aeba4917a211d7e9e9cda367d8084"
+            }
+          ]
+        },
+        {
+          "path": "cast261-before-npc-dossier-1280-100.png",
+          "sha256": "641967bcd095e6170e268a5f4a95b3eaf2961b5c2c6cdff4ddad38a8cc145fdb",
+          "arm": "before",
+          "route": "People \u2192 clicked NPC pinned dossier",
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast261g.webp",
+              "natural": [
+                268,
+                336
+              ],
+              "rendered": [
+                82,
+                102
+              ],
+              "rect": {
+                "x": 235,
+                "y": 352.75,
+                "width": 82,
+                "height": 102
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "97c6abcc175a7921f7d85e69535c71ff4b1aeba4917a211d7e9e9cda367d8084"
+            }
+          ]
+        },
+        {
+          "path": "cast261-after-roster-1280-100.png",
+          "sha256": "92d26d38d6ba6eb5770097ea7be101d223bb16ccab0e3cf20529983750dd23b8",
+          "arm": "after",
+          "route": "People \u2192 unfiltered NPC roster",
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast261g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                70,
+                88
+              ],
+              "rect": {
+                "x": 489,
+                "y": 407.09375,
+                "width": 70,
+                "height": 88
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "58dad7d5b0461b10a8ee5c0f8bfcf5ef55c0491a33f9de1b99bbf9d444c975a3"
+            }
+          ]
+        },
+        {
+          "path": "cast261-after-npc-dossier-1280-100.png",
+          "sha256": "14ee98b8385fba8508cbf4f7943c3a7d964b0db91a25018ec9612f9b91396927",
+          "arm": "after",
+          "route": "People \u2192 clicked NPC pinned dossier",
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast261g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                82,
+                102
+              ],
+              "rect": {
+                "x": 235,
+                "y": 352.75,
+                "width": 82,
+                "height": 102
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "58dad7d5b0461b10a8ee5c0f8bfcf5ef55c0491a33f9de1b99bbf9d444c975a3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cast263",
+      "stage": "g",
+      "npcId": 1373,
+      "name": "Priya Kim",
+      "chamber": "USH",
+      "age": 36,
+      "fixtureKind": "natural-identity-and-stage",
+      "status": "pass-for-inspected-npc-views",
+      "hardGates": {
+        "correctNpcAndObservedSource": 2,
+        "targetHeadAndFaceFraming": 2,
+        "smallSizeFacialReadability": 2,
+        "paintedStyleInContext": 2
+      },
+      "notes": "The age-36 U.S. House Ohio district-8 Priya Kim is NPC 1373. Both views show the correct 35\u201344 g source; the face and dark hair remain readable and fully inside the frame.",
+      "screenshots": [
+        {
+          "path": "cast263-before-roster-1280-100.png",
+          "sha256": "262d98c660aad6f7fa5458a8ac46bc07978996246d1612ee284462556a9612c9",
+          "arm": "before",
+          "route": "People \u2192 unfiltered NPC roster",
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast263g.webp",
+              "natural": [
+                268,
+                336
+              ],
+              "rendered": [
+                70,
+                88
+              ],
+              "rect": {
+                "x": 489,
+                "y": 407.09375,
+                "width": 70,
+                "height": 88
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "4b2d3e1274ceecb326a249a594d6cccf664a68c4e3535cde7b02f7cbe5eea785"
+            }
+          ]
+        },
+        {
+          "path": "cast263-before-npc-dossier-1280-100.png",
+          "sha256": "2a889dc61bf3ed103597702eaceac72f3fc0dcb439ac99dbf1b9bd6b38887846",
+          "arm": "before",
+          "route": "People \u2192 clicked NPC pinned dossier",
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast263g.webp",
+              "natural": [
+                268,
+                336
+              ],
+              "rendered": [
+                82,
+                102
+              ],
+              "rect": {
+                "x": 235,
+                "y": 352.75,
+                "width": 82,
+                "height": 102
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "4b2d3e1274ceecb326a249a594d6cccf664a68c4e3535cde7b02f7cbe5eea785"
+            }
+          ]
+        },
+        {
+          "path": "cast263-after-roster-1280-100.png",
+          "sha256": "44ea4fbe3cf4e89132dc1f17c30d10209a9955d77f6c896a578b1fd4ae6636bf",
+          "arm": "after",
+          "route": "People \u2192 unfiltered NPC roster",
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast263g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                70,
+                88
+              ],
+              "rect": {
+                "x": 489,
+                "y": 407.09375,
+                "width": 70,
+                "height": 88
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "3bb2ea1e7ad51b1ab697aa3b0b66df41e16819841fcdef46a3d2d48f70e5cb54"
+            }
+          ]
+        },
+        {
+          "path": "cast263-after-npc-dossier-1280-100.png",
+          "sha256": "915cc243667199170bed217e400db0bd2d750b82757deff0813c7b9b1c1407e0",
+          "arm": "after",
+          "route": "People \u2192 clicked NPC pinned dossier",
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast263g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                82,
+                102
+              ],
+              "rect": {
+                "x": 235,
+                "y": 352.75,
+                "width": 82,
+                "height": 102
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "3bb2ea1e7ad51b1ab697aa3b0b66df41e16819841fcdef46a3d2d48f70e5cb54"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cast267",
+      "stage": "g",
+      "npcId": 1151,
+      "name": "Nora Sutter",
+      "chamber": "USH",
+      "age": 38,
+      "fixtureKind": "natural-identity-with-explicit-age-only-fixture",
+      "status": "pass-for-inspected-npc-views",
+      "hardGates": {
+        "correctNpcAndObservedSource": 2,
+        "targetHeadAndFaceFraming": 2,
+        "smallSizeFacialReadability": 2,
+        "paintedStyleInContext": 2
+      },
+      "notes": "The age-only fixture for Nora Sutter displays the correct g source at 38. Hair, eyes and mouth remain distinct, and the same portrait appears in the clicked NPC dossier without a framing regression.",
+      "screenshots": [
+        {
+          "path": "cast267-before-roster-1280-100.png",
+          "sha256": "7cf484dab0e0d32aa44e9d6a63098283c5fb5b194bc1f45e7b681f1e8a90d125",
+          "arm": "before",
+          "route": "People \u2192 unfiltered NPC roster",
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast267g.webp",
+              "natural": [
+                268,
+                336
+              ],
+              "rendered": [
+                70,
+                88
+              ],
+              "rect": {
+                "x": 489,
+                "y": 407.09375,
+                "width": 70,
+                "height": 88
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "4a353989d82e25ebb07ae4cb9ac07c256e63aeacf0cc76de664c703440744065"
+            }
+          ]
+        },
+        {
+          "path": "cast267-before-npc-dossier-1280-100.png",
+          "sha256": "1c77614aa4fa0d6f8d414e7b19cb38ad9bd2c4b97f2e1bc09e2c03b791f70da5",
+          "arm": "before",
+          "route": "People \u2192 clicked NPC pinned dossier",
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast267g.webp",
+              "natural": [
+                268,
+                336
+              ],
+              "rendered": [
+                82,
+                102
+              ],
+              "rect": {
+                "x": 235,
+                "y": 352.75,
+                "width": 82,
+                "height": 102
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "4a353989d82e25ebb07ae4cb9ac07c256e63aeacf0cc76de664c703440744065"
+            }
+          ]
+        },
+        {
+          "path": "cast267-after-roster-1280-100.png",
+          "sha256": "1833829135c5cc4f0d27a3fbbb3367d5b72bdbbcb1c8f3a491893786e0b98bc2",
+          "arm": "after",
+          "route": "People \u2192 unfiltered NPC roster",
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast267g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                70,
+                88
+              ],
+              "rect": {
+                "x": 489,
+                "y": 407.09375,
+                "width": 70,
+                "height": 88
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "ab1f187adbc2931c4c83970ccd73680fe40e236a6c14345625b66ffe17b31f0d"
+            }
+          ]
+        },
+        {
+          "path": "cast267-after-npc-dossier-1280-100.png",
+          "sha256": "8937c3e063f604e774b540b4a8e66427b69d991f2f0a71c6c9d91b466f42c077",
+          "arm": "after",
+          "route": "People \u2192 clicked NPC pinned dossier",
+          "sourceImages": [
+            {
+              "path": "assets/portraits/cast267g.webp",
+              "natural": [
+                1122,
+                1402
+              ],
+              "rendered": [
+                82,
+                102
+              ],
+              "rect": {
+                "x": 235,
+                "y": 352.75,
+                "width": 82,
+                "height": 102
+              },
+              "objectFit": "cover",
+              "complete": true,
+              "display": "block",
+              "visibility": "visible",
+              "effectiveOpacity": 1,
+              "sourceSha256": "ab1f187adbc2931c4c83970ccd73680fe40e236a6c14345625b66ffe17b31f0d"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "This is approval of the ten changed paintings in the two inspected NPC presentation paths, not approval of every age stage or of whole portrait families.",
+    "The original paintings are comparison evidence. Their display framing was reviewed, but that does not revoke the native art defects that motivated repairs.",
+    "Five subjects retain their naturally selected age; five use explicitly disclosed birthYear-only disposable fixtures. No NPC portrait identity was reassigned.",
+    "Exact perceived biological age is not asserted.",
+    "Native-detail anatomy and seven-stage continuity remain covered by the separate native reviews, not certified by these small game images."
+  ],
+  "remainingUiAdvisory": "The independently reviewed enlarged 125%/120% set reveals pre-existing sticky roster header/HUD clipping. See visual-review-1440.json for exact evidence. It is not introduced by these asset changes.",
+  "wholeFamilyAcceptance": false,
+  "productionMergeApproved": false
+}

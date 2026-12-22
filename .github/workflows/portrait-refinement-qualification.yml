@@ -1,0 +1,69 @@
+name: Portrait repair technical qualification
+on:
+  push:
+    branches: [chatgpt/portrait-refinement-1222]
+    paths:
+      - 'candidate-qa/portrait-refinement/**'
+      - 'docs/portrait-refinement/repairs.json'
+      - 'docs/portrait-refinement/manifest-574.json'
+      - 'docs/portrait-refinement/compare.html'
+      - 'docs/portrait-refinement/originals/**'
+      - 'docs/portrait-refinement/candidates/**'
+      - 'docs/portrait-refinement/source-pngs/**'
+      - 'desktop-preview/**'
+      - '.github/workflows/portrait-refinement-qualification.yml'
+permissions:
+  contents: read
+concurrency:
+  group: portrait-repair-qualification-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Preserve the exact original source and verify allowed art changes
+        shell: bash
+        run: |
+          git worktree add --detach ../republic-portrait-baseline 1273a42582c2ce146fef4530e7f6c9be4e93ab25
+          mkdir -p portrait-qualification
+          export PORTRAIT_AUDIT_SOURCE_ROOT=../republic-portrait-baseline/desktop-preview
+          node --test candidate-qa/portrait-refinement/*.test.cjs > portrait-qualification/tool-tests.txt
+          node candidate-qa/portrait-refinement/verify.cjs ../republic-portrait-baseline/desktop-preview docs/portrait-refinement/manifest-574.json > portrait-qualification/frozen-source.json
+          node candidate-qa/portrait-refinement/verify-candidate.cjs --source-root . --baseline-root ../republic-portrait-baseline/desktop-preview --receipt portrait-qualification/preservation.json
+          node candidate-qa/portrait-refinement/identity-preflight.cjs ../republic-portrait-baseline/desktop-preview desktop-preview --repairs docs/portrait-refinement/repairs.json > portrait-qualification/identity-preflight.json
+      - name: Install the independently used browser version
+        id: browser_install
+        shell: bash
+        run: |
+          npm install --prefix "$RUNNER_TEMP/portrait-browser" --no-save --ignore-scripts playwright@1.57.0
+          echo "NODE_PATH=$RUNNER_TEMP/portrait-browser/node_modules" >> "$GITHUB_ENV"
+          if [ "$RUNNER_OS" = "Linux" ]; then
+            node "$RUNNER_TEMP/portrait-browser/node_modules/playwright/cli.js" install --with-deps chromium --only-shell
+          else
+            node "$RUNNER_TEMP/portrait-browser/node_modules/playwright/cli.js" install chromium --only-shell
+          fi
+      - name: Exercise all repaired identities and preserve original saves
+        run: node candidate-qa/portrait-refinement/browser.cjs desktop-preview ../republic-portrait-baseline/desktop-preview portrait-qualification/game
+      - name: Inspect naturally assigned NPCs in People roster and dossiers
+        run: node candidate-qa/portrait-refinement/roster-browser.cjs desktop-preview ../republic-portrait-baseline/desktop-preview portrait-qualification/roster
+      - name: Verify no runtime bytes changed during gameplay checks
+        run: node candidate-qa/portrait-refinement/verify-candidate.cjs --source-root . --baseline-root ../republic-portrait-baseline/desktop-preview --receipt portrait-qualification/preservation-after-game.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: portrait-repair-technical-${{ matrix.os }}
+          path: portrait-qualification/
+          retention-days: 14
+          if-no-files-found: error

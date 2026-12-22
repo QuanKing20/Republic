@@ -1,0 +1,984 @@
+{
+  "check": "Read-only exact-source VM comparison; no browser or native art acceptance",
+  "head": "39ba0da30a26cf18e365663e73168a0de055b36a",
+  "base": "9dff2f78dbb4e83be2b89d42312294f400bee0b2",
+  "existingTimelineChanges": 63,
+  "rowsChecked": 234,
+  "failures": [],
+  "studio2041": {
+    "base": "abcdefg",
+    "head": "abcdefg"
+  },
+  "cases": [
+    {
+      "id": "new09",
+      "stage": "g",
+      "oldOrder": "fagbcde",
+      "newOrder": "fagbcde",
+      "ageBand579": "35–44",
+      "ageBand582": "35–44",
+      "boundaries": [
+        {
+          "age": 18,
+          "oldFile": "new09f",
+          "newFile": "new09f"
+        },
+        {
+          "age": 24,
+          "oldFile": "new09f",
+          "newFile": "new09f"
+        },
+        {
+          "age": 25,
+          "oldFile": "new09a",
+          "newFile": "new09a"
+        },
+        {
+          "age": 34,
+          "oldFile": "new09a",
+          "newFile": "new09a"
+        },
+        {
+          "age": 35,
+          "oldFile": "new09g",
+          "newFile": "new09g"
+        },
+        {
+          "age": 44,
+          "oldFile": "new09g",
+          "newFile": "new09g"
+        },
+        {
+          "age": 45,
+          "oldFile": "new09b",
+          "newFile": "new09b"
+        },
+        {
+          "age": 54,
+          "oldFile": "new09b",
+          "newFile": "new09b"
+        },
+        {
+          "age": 55,
+          "oldFile": "new09c",
+          "newFile": "new09c"
+        },
+        {
+          "age": 64,
+          "oldFile": "new09c",
+          "newFile": "new09c"
+        },
+        {
+          "age": 65,
+          "oldFile": "new09d",
+          "newFile": "new09d"
+        },
+        {
+          "age": 74,
+          "oldFile": "new09d",
+          "newFile": "new09d"
+        },
+        {
+          "age": 75,
+          "oldFile": "new09e",
+          "newFile": "new09e"
+        }
+      ],
+      "crops": [
+        {
+          "size": 32,
+          "inlineStyle": "style=\"object-view-box:inset(2% 8% 14% 8%)\" "
+        },
+        {
+          "size": 48,
+          "inlineStyle": "style=\"object-view-box:inset(2% 8% 14% 8%)\" "
+        },
+        {
+          "size": 56,
+          "inlineStyle": "style=\"object-view-box:inset(2% 8% 14% 8%)\" "
+        },
+        {
+          "size": 57,
+          "inlineStyle": ""
+        },
+        {
+          "size": 104,
+          "inlineStyle": ""
+        }
+      ]
+    },
+    {
+      "id": "new23",
+      "stage": "g",
+      "oldOrder": "fagbcde",
+      "newOrder": "fagbcde",
+      "ageBand579": "35–44",
+      "ageBand582": "35–44",
+      "boundaries": [
+        {
+          "age": 18,
+          "oldFile": "new23f",
+          "newFile": "new23f"
+        },
+        {
+          "age": 24,
+          "oldFile": "new23f",
+          "newFile": "new23f"
+        },
+        {
+          "age": 25,
+          "oldFile": "new23a",
+          "newFile": "new23a"
+        },
+        {
+          "age": 34,
+          "oldFile": "new23a",
+          "newFile": "new23a"
+        },
+        {
+          "age": 35,
+          "oldFile": "new23g",
+          "newFile": "new23g"
+        },
+        {
+          "age": 44,
+          "oldFile": "new23g",
+          "newFile": "new23g"
+        },
+        {
+          "age": 45,
+          "oldFile": "new23b",
+          "newFile": "new23b"
+        },
+        {
+          "age": 54,
+          "oldFile": "new23b",
+          "newFile": "new23b"
+        },
+        {
+          "age": 55,
+          "oldFile": "new23c",
+          "newFile": "new23c"
+        },
+        {
+          "age": 64,
+          "oldFile": "new23c",
+          "newFile": "new23c"
+        },
+        {
+          "age": 65,
+          "oldFile": "new23d",
+          "newFile": "new23d"
+        },
+        {
+          "age": 74,
+          "oldFile": "new23d",
+          "newFile": "new23d"
+        },
+        {
+          "age": 75,
+          "oldFile": "new23e",
+          "newFile": "new23e"
+        }
+      ],
+      "crops": [
+        {
+          "size": 32,
+          "inlineStyle": "style=\"object-view-box:inset(2% 8% 14% 8%)\" "
+        },
+        {
+          "size": 48,
+          "inlineStyle": "style=\"object-view-box:inset(2% 8% 14% 8%)\" "
+        },
+        {
+          "size": 56,
+          "inlineStyle": "style=\"object-view-box:inset(2% 8% 14% 8%)\" "
+        },
+        {
+          "size": 57,
+          "inlineStyle": ""
+        },
+        {
+          "size": 104,
+          "inlineStyle": ""
+        }
+      ]
+    },
+    {
+      "id": "cast049",
+      "stage": "g",
+      "oldOrder": "fagbcde",
+      "newOrder": "fabgcde",
+      "ageBand579": "35–44",
+      "ageBand582": "45–54",
+      "boundaries": [
+        {
+          "age": 18,
+          "oldFile": "cast049f",
+          "newFile": "cast049f"
+        },
+        {
+          "age": 24,
+          "oldFile": "cast049f",
+          "newFile": "cast049f"
+        },
+        {
+          "age": 25,
+          "oldFile": "cast049a",
+          "newFile": "cast049a"
+        },
+        {
+          "age": 34,
+          "oldFile": "cast049a",
+          "newFile": "cast049a"
+        },
+        {
+          "age": 35,
+          "oldFile": "cast049g",
+          "newFile": "cast049b"
+        },
+        {
+          "age": 44,
+          "oldFile": "cast049g",
+          "newFile": "cast049b"
+        },
+        {
+          "age": 45,
+          "oldFile": "cast049b",
+          "newFile": "cast049g"
+        },
+        {
+          "age": 54,
+          "oldFile": "cast049b",
+          "newFile": "cast049g"
+        },
+        {
+          "age": 55,
+          "oldFile": "cast049c",
+          "newFile": "cast049c"
+        },
+        {
+          "age": 64,
+          "oldFile": "cast049c",
+          "newFile": "cast049c"
+        },
+        {
+          "age": 65,
+          "oldFile": "cast049d",
+          "newFile": "cast049d"
+        },
+        {
+          "age": 74,
+          "oldFile": "cast049d",
+          "newFile": "cast049d"
+        },
+        {
+          "age": 75,
+          "oldFile": "cast049e",
+          "newFile": "cast049e"
+        }
+      ],
+      "crops": [
+        {
+          "size": 32,
+          "inlineStyle": "style=\"object-view-box:inset(2% 8% 14% 8%)\" "
+        },
+        {
+          "size": 48,
+          "inlineStyle": "style=\"object-view-box:inset(2% 8% 14% 8%)\" "
+        },
+        {
+          "size": 56,
+          "inlineStyle": "style=\"object-view-box:inset(2% 8% 14% 8%)\" "
+        },
+        {
+          "size": 57,
+          "inlineStyle": ""
+        },
+        {
+          "size": 104,
+          "inlineStyle": ""
+        }
+      ]
+    },
+    {
+      "id": "cast175",
+      "stage": "g",
+      "oldOrder": "fagbcde",
+      "newOrder": "fabgcde",
+      "ageBand579": "35–44",
+      "ageBand582": "45–54",
+      "boundaries": [
+        {
+          "age": 18,
+          "oldFile": "cast175f",
+          "newFile": "cast175f"
+        },
+        {
+          "age": 24,
+          "oldFile": "cast175f",
+          "newFile": "cast175f"
+        },
+        {
+          "age": 25,
+          "oldFile": "cast175a",
+          "newFile": "cast175a"
+        },
+        {
+          "age": 34,
+          "oldFile": "cast175a",
+          "newFile": "cast175a"
+        },
+        {
+          "age": 35,
+          "oldFile": "cast175g",
+          "newFile": "cast175b"
+        },
+        {
+          "age": 44,
+          "oldFile": "cast175g",
+          "newFile": "cast175b"
+        },
+        {
+          "age": 45,
+          "oldFile": "cast175b",
+          "newFile": "cast175g"
+        },
+        {
+          "age": 54,
+          "oldFile": "cast175b",
+          "newFile": "cast175g"
+        },
+        {
+          "age": 55,
+          "oldFile": "cast175c",
+          "newFile": "cast175c"
+        },
+        {
+          "age": 64,
+          "oldFile": "cast175c",
+          "newFile": "cast175c"
+        },
+        {
+          "age": 65,
+          "oldFile": "cast175d",
+          "newFile": "cast175d"
+        },
+        {
+          "age": 74,
+          "oldFile": "cast175d",
+          "newFile": "cast175d"
+        },
+        {
+          "age": 75,
+          "oldFile": "cast175e",
+          "newFile": "cast175e"
+        }
+      ],
+      "crops": [
+        {
+          "size": 32,
+          "inlineStyle": "style=\"object-view-box:inset(2% 8% 14% 8%)\" "
+        },
+        {
+          "size": 48,
+          "inlineStyle": "style=\"object-view-box:inset(2% 8% 14% 8%)\" "
+        },
+        {
+          "size": 56,
+          "inlineStyle": "style=\"object-view-box:inset(2% 8% 14% 8%)\" "
+        },
+        {
+          "size": 57,
+          "inlineStyle": ""
+        },
+        {
+          "size": 104,
+          "inlineStyle": ""
+        }
+      ]
+    },
+    {
+      "id": "cast047",
+      "stage": "g",
+      "oldOrder": "fagbcde",
+      "newOrder": "fabgcde",
+      "ageBand579": "35–44",
+      "ageBand582": "45–54",
+      "boundaries": [
+        {
+          "age": 18,
+          "oldFile": "cast047f",
+          "newFile": "cast047f"
+        },
+        {
+          "age": 24,
+          "oldFile": "cast047f",
+          "newFile": "cast047f"
+        },
+        {
+          "age": 25,
+          "oldFile": "cast047a",
+          "newFile": "cast047a"
+        },
+        {
+          "age": 34,
+          "oldFile": "cast047a",
+          "newFile": "cast047a"
+        },
+        {
+          "age": 35,
+          "oldFile": "cast047g",
+          "newFile": "cast047b"
+        },
+        {
+          "age": 44,
+          "oldFile": "cast047g",
+          "newFile": "cast047b"
+        },
+        {
+          "age": 45,
+          "oldFile": "cast047b",
+          "newFile": "cast047g"
+        },
+        {
+          "age": 54,
+          "oldFile": "cast047b",
+          "newFile": "cast047g"
+        },
+        {
+          "age": 55,
+          "oldFile": "cast047c",
+          "newFile": "cast047c"
+        },
+        {
+          "age": 64,
+          "oldFile": "cast047c",
+          "newFile": "cast047c"
+        },
+        {
+          "age": 65,
+          "oldFile": "cast047d",
+          "newFile": "cast047d"
+        },
+        {
+          "age": 74,
+          "oldFile": "cast047d",
+          "newFile": "cast047d"
+        },
+        {
+          "age": 75,
+          "oldFile": "cast047e",
+          "newFile": "cast047e"
+        }
+      ],
+      "crops": [
+        {
+          "size": 32,
+          "inlineStyle": "style=\"object-view-box:inset(2% 8% 14% 8%)\" "
+        },
+        {
+          "size": 48,
+          "inlineStyle": "style=\"object-view-box:inset(2% 8% 14% 8%)\" "
+        },
+        {
+          "size": 56,
+          "inlineStyle": "style=\"object-view-box:inset(2% 8% 14% 8%)\" "
+        },
+        {
+          "size": 57,
+          "inlineStyle": ""
+        },
+        {
+          "size": 104,
+          "inlineStyle": ""
+        }
+      ]
+    },
+    {
+      "id": "cast095",
+      "stage": "g",
+      "oldOrder": "fagbcde",
+      "newOrder": "fabgcde",
+      "ageBand579": "35–44",
+      "ageBand582": "45–54",
+      "boundaries": [
+        {
+          "age": 18,
+          "oldFile": "cast095f",
+          "newFile": "cast095f"
+        },
+        {
+          "age": 24,
+          "oldFile": "cast095f",
+          "newFile": "cast095f"
+        },
+        {
+          "age": 25,
+          "oldFile": "cast095a",
+          "newFile": "cast095a"
+        },
+        {
+          "age": 34,
+          "oldFile": "cast095a",
+          "newFile": "cast095a"
+        },
+        {
+          "age": 35,
+          "oldFile": "cast095g",
+          "newFile": "cast095b"
+        },
+        {
+          "age": 44,
+          "oldFile": "cast095g",
+          "newFile": "cast095b"
+        },
+        {
+          "age": 45,
+          "oldFile": "cast095b",
+          "newFile": "cast095g"
+        },
+        {
+          "age": 54,
+          "oldFile": "cast095b",
+          "newFile": "cast095g"
+        },
+        {
+          "age": 55,
+          "oldFile": "cast095c",
+          "newFile": "cast095c"
+        },
+        {
+          "age": 64,
+          "oldFile": "cast095c",
+          "newFile": "cast095c"
+        },
+        {
+          "age": 65,
+          "oldFile": "cast095d",
+          "newFile": "cast095d"
+        },
+        {
+          "age": 74,
+          "oldFile": "cast095d",
+          "newFile": "cast095d"
+        },
+        {
+          "age": 75,
+          "oldFile": "cast095e",
+          "newFile": "cast095e"
+        }
+      ],
+      "crops": [
+        {
+          "size": 32,
+          "inlineStyle": "style=\"object-view-box:inset(2% 8% 14% 8%)\" "
+        },
+        {
+          "size": 48,
+          "inlineStyle": "style=\"object-view-box:inset(2% 8% 14% 8%)\" "
+        },
+        {
+          "size": 56,
+          "inlineStyle": "style=\"object-view-box:inset(2% 8% 14% 8%)\" "
+        },
+        {
+          "size": 57,
+          "inlineStyle": ""
+        },
+        {
+          "size": 104,
+          "inlineStyle": ""
+        }
+      ]
+    },
+    {
+      "id": "cast195",
+      "stage": "g",
+      "oldOrder": "fagbcde",
+      "newOrder": "fabgcde",
+      "ageBand579": "35–44",
+      "ageBand582": "45–54",
+      "boundaries": [
+        {
+          "age": 18,
+          "oldFile": "cast195f",
+          "newFile": "cast195f"
+        },
+        {
+          "age": 24,
+          "oldFile": "cast195f",
+          "newFile": "cast195f"
+        },
+        {
+          "age": 25,
+          "oldFile": "cast195a",
+          "newFile": "cast195a"
+        },
+        {
+          "age": 34,
+          "oldFile": "cast195a",
+          "newFile": "cast195a"
+        },
+        {
+          "age": 35,
+          "oldFile": "cast195g",
+          "newFile": "cast195b"
+        },
+        {
+          "age": 44,
+          "oldFile": "cast195g",
+          "newFile": "cast195b"
+        },
+        {
+          "age": 45,
+          "oldFile": "cast195b",
+          "newFile": "cast195g"
+        },
+        {
+          "age": 54,
+          "oldFile": "cast195b",
+          "newFile": "cast195g"
+        },
+        {
+          "age": 55,
+          "oldFile": "cast195c",
+          "newFile": "cast195c"
+        },
+        {
+          "age": 64,
+          "oldFile": "cast195c",
+          "newFile": "cast195c"
+        },
+        {
+          "age": 65,
+          "oldFile": "cast195d",
+          "newFile": "cast195d"
+        },
+        {
+          "age": 74,
+          "oldFile": "cast195d",
+          "newFile": "cast195d"
+        },
+        {
+          "age": 75,
+          "oldFile": "cast195e",
+          "newFile": "cast195e"
+        }
+      ],
+      "crops": [
+        {
+          "size": 32,
+          "inlineStyle": "style=\"object-view-box:inset(2% 8% 14% 8%)\" "
+        },
+        {
+          "size": 48,
+          "inlineStyle": "style=\"object-view-box:inset(2% 8% 14% 8%)\" "
+        },
+        {
+          "size": 56,
+          "inlineStyle": "style=\"object-view-box:inset(2% 8% 14% 8%)\" "
+        },
+        {
+          "size": 57,
+          "inlineStyle": ""
+        },
+        {
+          "size": 104,
+          "inlineStyle": ""
+        }
+      ]
+    },
+    {
+      "id": "cast261",
+      "stage": "g",
+      "oldOrder": "fabgcde",
+      "newOrder": "fabgcde",
+      "ageBand579": "45–54",
+      "ageBand582": "45–54",
+      "boundaries": [
+        {
+          "age": 18,
+          "oldFile": "cast261f",
+          "newFile": "cast261f"
+        },
+        {
+          "age": 24,
+          "oldFile": "cast261f",
+          "newFile": "cast261f"
+        },
+        {
+          "age": 25,
+          "oldFile": "cast261a",
+          "newFile": "cast261a"
+        },
+        {
+          "age": 34,
+          "oldFile": "cast261a",
+          "newFile": "cast261a"
+        },
+        {
+          "age": 35,
+          "oldFile": "cast261b",
+          "newFile": "cast261b"
+        },
+        {
+          "age": 44,
+          "oldFile": "cast261b",
+          "newFile": "cast261b"
+        },
+        {
+          "age": 45,
+          "oldFile": "cast261g",
+          "newFile": "cast261g"
+        },
+        {
+          "age": 54,
+          "oldFile": "cast261g",
+          "newFile": "cast261g"
+        },
+        {
+          "age": 55,
+          "oldFile": "cast261c",
+          "newFile": "cast261c"
+        },
+        {
+          "age": 64,
+          "oldFile": "cast261c",
+          "newFile": "cast261c"
+        },
+        {
+          "age": 65,
+          "oldFile": "cast261d",
+          "newFile": "cast261d"
+        },
+        {
+          "age": 74,
+          "oldFile": "cast261d",
+          "newFile": "cast261d"
+        },
+        {
+          "age": 75,
+          "oldFile": "cast261e",
+          "newFile": "cast261e"
+        }
+      ],
+      "crops": [
+        {
+          "size": 32,
+          "inlineStyle": "style=\"object-view-box:inset(2% 8% 14% 8%)\" "
+        },
+        {
+          "size": 48,
+          "inlineStyle": "style=\"object-view-box:inset(2% 8% 14% 8%)\" "
+        },
+        {
+          "size": 56,
+          "inlineStyle": "style=\"object-view-box:inset(2% 8% 14% 8%)\" "
+        },
+        {
+          "size": 57,
+          "inlineStyle": ""
+        },
+        {
+          "size": 104,
+          "inlineStyle": ""
+        }
+      ]
+    },
+    {
+      "id": "cast263",
+      "stage": "g",
+      "oldOrder": "fagbcde",
+      "newOrder": "fabgcde",
+      "ageBand579": "35–44",
+      "ageBand582": "45–54",
+      "boundaries": [
+        {
+          "age": 18,
+          "oldFile": "cast263f",
+          "newFile": "cast263f"
+        },
+        {
+          "age": 24,
+          "oldFile": "cast263f",
+          "newFile": "cast263f"
+        },
+        {
+          "age": 25,
+          "oldFile": "cast263a",
+          "newFile": "cast263a"
+        },
+        {
+          "age": 34,
+          "oldFile": "cast263a",
+          "newFile": "cast263a"
+        },
+        {
+          "age": 35,
+          "oldFile": "cast263g",
+          "newFile": "cast263b"
+        },
+        {
+          "age": 44,
+          "oldFile": "cast263g",
+          "newFile": "cast263b"
+        },
+        {
+          "age": 45,
+          "oldFile": "cast263b",
+          "newFile": "cast263g"
+        },
+        {
+          "age": 54,
+          "oldFile": "cast263b",
+          "newFile": "cast263g"
+        },
+        {
+          "age": 55,
+          "oldFile": "cast263c",
+          "newFile": "cast263c"
+        },
+        {
+          "age": 64,
+          "oldFile": "cast263c",
+          "newFile": "cast263c"
+        },
+        {
+          "age": 65,
+          "oldFile": "cast263d",
+          "newFile": "cast263d"
+        },
+        {
+          "age": 74,
+          "oldFile": "cast263d",
+          "newFile": "cast263d"
+        },
+        {
+          "age": 75,
+          "oldFile": "cast263e",
+          "newFile": "cast263e"
+        }
+      ],
+      "crops": [
+        {
+          "size": 32,
+          "inlineStyle": "style=\"object-view-box:inset(2% 8% 14% 8%)\" "
+        },
+        {
+          "size": 48,
+          "inlineStyle": "style=\"object-view-box:inset(2% 8% 14% 8%)\" "
+        },
+        {
+          "size": 56,
+          "inlineStyle": "style=\"object-view-box:inset(2% 8% 14% 8%)\" "
+        },
+        {
+          "size": 57,
+          "inlineStyle": ""
+        },
+        {
+          "size": 104,
+          "inlineStyle": ""
+        }
+      ]
+    },
+    {
+      "id": "cast267",
+      "stage": "g",
+      "oldOrder": "fagbcde",
+      "newOrder": "fabgcde",
+      "ageBand579": "35–44",
+      "ageBand582": "45–54",
+      "boundaries": [
+        {
+          "age": 18,
+          "oldFile": "cast267f",
+          "newFile": "cast267f"
+        },
+        {
+          "age": 24,
+          "oldFile": "cast267f",
+          "newFile": "cast267f"
+        },
+        {
+          "age": 25,
+          "oldFile": "cast267a",
+          "newFile": "cast267a"
+        },
+        {
+          "age": 34,
+          "oldFile": "cast267a",
+          "newFile": "cast267a"
+        },
+        {
+          "age": 35,
+          "oldFile": "cast267g",
+          "newFile": "cast267b"
+        },
+        {
+          "age": 44,
+          "oldFile": "cast267g",
+          "newFile": "cast267b"
+        },
+        {
+          "age": 45,
+          "oldFile": "cast267b",
+          "newFile": "cast267g"
+        },
+        {
+          "age": 54,
+          "oldFile": "cast267b",
+          "newFile": "cast267g"
+        },
+        {
+          "age": 55,
+          "oldFile": "cast267c",
+          "newFile": "cast267c"
+        },
+        {
+          "age": 64,
+          "oldFile": "cast267c",
+          "newFile": "cast267c"
+        },
+        {
+          "age": 65,
+          "oldFile": "cast267d",
+          "newFile": "cast267d"
+        },
+        {
+          "age": 74,
+          "oldFile": "cast267d",
+          "newFile": "cast267d"
+        },
+        {
+          "age": 75,
+          "oldFile": "cast267e",
+          "newFile": "cast267e"
+        }
+      ],
+      "crops": [
+        {
+          "size": 32,
+          "inlineStyle": "style=\"object-view-box:inset(2% 8% 14% 8%)\" "
+        },
+        {
+          "size": 48,
+          "inlineStyle": "style=\"object-view-box:inset(2% 8% 14% 8%)\" "
+        },
+        {
+          "size": 56,
+          "inlineStyle": "style=\"object-view-box:inset(2% 8% 14% 8%)\" "
+        },
+        {
+          "size": 57,
+          "inlineStyle": ""
+        },
+        {
+          "size": 104,
+          "inlineStyle": ""
+        }
+      ]
+    }
+  ]
+}

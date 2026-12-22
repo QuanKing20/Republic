@@ -1,0 +1,347 @@
+{
+  "schema": "republic.portrait-independent-native-review/1",
+  "sourceCommit": "1273a42582c2ce146fef4530e7f6c9be4e93ab25",
+  "inventorySha256": "b165536c936d53c81f87ec287c711758885f5f1719cfaf1f5530ed8c15078dcc",
+  "reviewDate": "2026-12-22",
+  "reviewer": "ChatGPT independent portrait_source_qc agent",
+  "scope": "Three final encoded candidates, each compared with original g and two adjacent anchors; 12 native images visually inspected",
+  "nativeImagesVisuallyInspected": 12,
+  "records": [
+    {
+      "id": "cast261",
+      "stage": "g",
+      "ageBand": "45\u201354",
+      "bandIndex": 3,
+      "chronology": "fabgcde",
+      "reviewer": "ChatGPT independent portrait_source_qc agent",
+      "reviewDate": "2026-12-22",
+      "nativeOutcome": "pass; no blocking defect established in compared source views",
+      "suitableForIsolatedGameValidation": true,
+      "familyAcceptanceGranted": false,
+      "original": {
+        "path": "catalog/desktop-preview/assets/portraits/cast261g.webp",
+        "sha256": "97c6abcc175a7921f7d85e69535c71ff4b1aeba4917a211d7e9e9cda367d8084",
+        "dimensions": {
+          "width": 268,
+          "height": 336
+        }
+      },
+      "candidate": {
+        "path": "source/docs/portrait-refinement/candidates/cast261g.webp",
+        "sha256": "58dad7d5b0461b10a8ee5c0f8bfcf5ef55c0491a33f9de1b99bbf9d444c975a3",
+        "dimensions": {
+          "width": 1122,
+          "height": 1402
+        }
+      },
+      "anchors": [
+        {
+          "path": "catalog/desktop-preview/assets/portraits/cast261b.webp",
+          "sha256": "a753e0181d656ee181f33108f665b7eb31cfeac1440313139e0dd92e8f86e4be",
+          "dimensions": {
+            "width": 640,
+            "height": 800
+          },
+          "ageBand": "35\u201344",
+          "suffix": "b"
+        },
+        {
+          "path": "catalog/desktop-preview/assets/portraits/cast261c.webp",
+          "sha256": "5d510d799e653b60419f9aef583f5fc8ecf175b58da6bb5e90b4acd9652088f4",
+          "dimensions": {
+            "width": 640,
+            "height": 800
+          },
+          "ageBand": "55\u201364",
+          "suffix": "c"
+        }
+      ],
+      "generatedPngProvenance": {
+        "path": "source/docs/portrait-refinement/source-pngs/exec-4177c906-0f15-48c2-8267-722ac87223a8.png",
+        "sha256": "2011846d469ffd83f4eb51a737113734f32fdd217ac8b0e7c16ba0ab1f68ed0e",
+        "dimensions": {
+          "width": 1122,
+          "height": 1402
+        },
+        "inspection": "Provenance hash/dimensions only; final encoded WebP is the visually inspected deliverable."
+      },
+      "criteria": {
+        "identity": {
+          "status": "pass-at-native-adjacent-comparison",
+          "finding": "High bun, arched eyebrows, eyes, nose, mouth proportions, olive zip jacket and pale undershirt align with b/c anchors. The old g used a different blazer-like collar; the replacement returns to the anchor clothing."
+        },
+        "ageProgression": {
+          "status": "pass-at-native-adjacent-comparison",
+          "finding": "Reviewed b35\u201344 \u2192 replacement g45\u201354 \u2192 c55\u201364. Replacement g is less heavily weathered than old g. It introduces eye/forehead detail beyond b, while c retains stronger lower-face and neck cues. More visible horizontal forehead lines in g than c alone do not prove reversed aging."
+        },
+        "anatomy": {
+          "status": "pass-at-native-adjacent-comparison",
+          "finding": "Eyes/pupils, eyelids, nose openings, closed lips, ears, visible neck and jacket/zipper junction are coherent at native size. No duplicated feature or malformed limb established; hands are not visible."
+        },
+        "framing": {
+          "status": "pass-at-native-adjacent-comparison",
+          "finding": "Bun and shoulders remain within frame; head position and camera distance are broadly consistent with b/c rather than the original g pullback."
+        },
+        "styleAndLighting": {
+          "status": "pass-at-native-adjacent-comparison",
+          "finding": "Warm painterly skin, olive fabric and muted lighting fit the anchors. The larger candidate has finer and smoother facial texture than the older broad-brush originals; compare at actual game scale before final art-direction acceptance."
+        },
+        "background": {
+          "status": "pass-at-native-adjacent-comparison",
+          "finding": "Muted brown-gray painted background has no obvious seam, cutout halo, text or foreign object."
+        },
+        "desktopReadability": {
+          "status": "unreviewed",
+          "finding": "Not rendered in the actual game for this reviewer yet. Native dimensions and clarity cannot substitute for game-view evidence."
+        }
+      },
+      "views": {
+        "native": {
+          "status": "reviewed",
+          "count": 4,
+          "scope": "Final candidate WebP, original g, and two correct adjacent chronological anchors"
+        },
+        "fullSevenStageContact": {
+          "status": "not-reviewed-for-this-candidate"
+        },
+        "game": {
+          "status": "unreviewed"
+        }
+      },
+      "remainingRequired": [
+        "Complete seven-stage comparison with exact replacement bytes",
+        "Actual creator timeline, Office and dossier screenshots at desktop display sizes",
+        "Independent game-view review and unchanged runtime/save gates"
+      ],
+      "notes": [
+        "These are broad within-family progression judgments, not exact age estimates.",
+        "No image edits, regeneration or activation were performed by this reviewer."
+      ]
+    },
+    {
+      "id": "cast263",
+      "stage": "g",
+      "ageBand": "35\u201344",
+      "bandIndex": 2,
+      "chronology": "fagbcde",
+      "reviewer": "ChatGPT independent portrait_source_qc agent",
+      "reviewDate": "2026-12-22",
+      "nativeOutcome": "pass; no blocking defect established in compared source views",
+      "suitableForIsolatedGameValidation": true,
+      "familyAcceptanceGranted": false,
+      "original": {
+        "path": "catalog/desktop-preview/assets/portraits/cast263g.webp",
+        "sha256": "4b2d3e1274ceecb326a249a594d6cccf664a68c4e3535cde7b02f7cbe5eea785",
+        "dimensions": {
+          "width": 268,
+          "height": 336
+        }
+      },
+      "candidate": {
+        "path": "source/docs/portrait-refinement/candidates/cast263g.webp",
+        "sha256": "3bb2ea1e7ad51b1ab697aa3b0b66df41e16819841fcdef46a3d2d48f70e5cb54",
+        "dimensions": {
+          "width": 1122,
+          "height": 1402
+        }
+      },
+      "anchors": [
+        {
+          "path": "catalog/desktop-preview/assets/portraits/cast263a.webp",
+          "sha256": "dbe2d7c9a4b11ea0fd773ea82b722a9cea7f7a507df4310c997ba3b5de160f7c",
+          "dimensions": {
+            "width": 640,
+            "height": 800
+          },
+          "ageBand": "25\u201334",
+          "suffix": "a"
+        },
+        {
+          "path": "catalog/desktop-preview/assets/portraits/cast263b.webp",
+          "sha256": "1d32adb96b3ae90a457d2c4300045b57c96f055534c40f76369e0fb5107cc431",
+          "dimensions": {
+            "width": 640,
+            "height": 800
+          },
+          "ageBand": "45\u201354",
+          "suffix": "b"
+        }
+      ],
+      "generatedPngProvenance": {
+        "path": "source/docs/portrait-refinement/source-pngs/exec-e21b52e2-73e4-4e21-9ad5-8bab7ea24cad.png",
+        "sha256": "ec12e8391ffc7c0f9f9c8851a5a37a0105ceea2e8c3ba16ca42e2dd2e51ac202",
+        "dimensions": {
+          "width": 1122,
+          "height": 1402
+        },
+        "inspection": "Provenance hash/dimensions only; final encoded WebP is the visually inspected deliverable."
+      },
+      "criteria": {
+        "identity": {
+          "status": "pass-at-native-adjacent-comparison",
+          "finding": "Long side-parted dark hair, gray-green eyes, nose/mouth structure, navy blazer and pale V-neck blouse remain recognizable against a/b."
+        },
+        "ageProgression": {
+          "status": "pass-at-native-adjacent-comparison",
+          "finding": "Reviewed a25\u201334 \u2192 replacement g35\u201344 \u2192 b45\u201354. Old g looks considerably more weathered and angular than both anchors. Replacement g has moderate under-eye/cheek detail and is less severe than old g; b still has stronger lower-cheek/nasolabial modeling. Progression is plausible across the compared anchors; individual forehead lines need not increase monotonically."
+        },
+        "anatomy": {
+          "status": "pass-at-native-adjacent-comparison",
+          "finding": "Both pupils and eyelids are coherent, nostrils and closed lips retain plausible structure, and the neck/blouse/hair boundaries have no visible fused or duplicated elements. No hands are shown."
+        },
+        "framing": {
+          "status": "pass-at-native-adjacent-comparison",
+          "finding": "Head scale, shoulder crop and hair silhouette align with the a/b compositions, with headroom preserved."
+        },
+        "styleAndLighting": {
+          "status": "pass-at-native-adjacent-comparison",
+          "finding": "Soft facial modeling and navy clothing remain within the painterly family palette. Candidate facial detail is finer than the legacy paintings; actual-size comparison remains required."
+        },
+        "background": {
+          "status": "pass-at-native-adjacent-comparison",
+          "finding": "Neutral warm gray-brown backdrop stays unobtrusive and shows no visible halo, seam or stray object."
+        },
+        "desktopReadability": {
+          "status": "unreviewed",
+          "finding": "Not rendered in the actual game for this reviewer yet. Native dimensions and clarity cannot substitute for game-view evidence."
+        }
+      },
+      "views": {
+        "native": {
+          "status": "reviewed",
+          "count": 4,
+          "scope": "Final candidate WebP, original g, and two correct adjacent chronological anchors"
+        },
+        "fullSevenStageContact": {
+          "status": "not-reviewed-for-this-candidate"
+        },
+        "game": {
+          "status": "unreviewed"
+        }
+      },
+      "remainingRequired": [
+        "Complete seven-stage comparison with exact replacement bytes",
+        "Actual creator timeline, Office and dossier screenshots at desktop display sizes",
+        "Independent game-view review and unchanged runtime/save gates"
+      ],
+      "notes": [
+        "These are broad within-family progression judgments, not exact age estimates.",
+        "No image edits, regeneration or activation were performed by this reviewer."
+      ]
+    },
+    {
+      "id": "cast267",
+      "stage": "g",
+      "ageBand": "35\u201344",
+      "bandIndex": 2,
+      "chronology": "fagbcde",
+      "reviewer": "ChatGPT independent portrait_source_qc agent",
+      "reviewDate": "2026-12-22",
+      "nativeOutcome": "pass; no blocking defect established in compared source views",
+      "suitableForIsolatedGameValidation": true,
+      "familyAcceptanceGranted": false,
+      "original": {
+        "path": "catalog/desktop-preview/assets/portraits/cast267g.webp",
+        "sha256": "4a353989d82e25ebb07ae4cb9ac07c256e63aeacf0cc76de664c703440744065",
+        "dimensions": {
+          "width": 268,
+          "height": 336
+        }
+      },
+      "candidate": {
+        "path": "source/docs/portrait-refinement/candidates/cast267g.webp",
+        "sha256": "ab1f187adbc2931c4c83970ccd73680fe40e236a6c14345625b66ffe17b31f0d",
+        "dimensions": {
+          "width": 1122,
+          "height": 1402
+        }
+      },
+      "anchors": [
+        {
+          "path": "catalog/desktop-preview/assets/portraits/cast267a.webp",
+          "sha256": "b8e68115ca6427bbe7b711bac339d652d325f41dfc65098ce19f0201363e9d96",
+          "dimensions": {
+            "width": 640,
+            "height": 800
+          },
+          "ageBand": "25\u201334",
+          "suffix": "a"
+        },
+        {
+          "path": "catalog/desktop-preview/assets/portraits/cast267b.webp",
+          "sha256": "b6141fcfdd8eb86c83d8707411ed5a6e070f97c56960fbf2a4f5c3b189816bac",
+          "dimensions": {
+            "width": 640,
+            "height": 800
+          },
+          "ageBand": "45\u201354",
+          "suffix": "b"
+        }
+      ],
+      "generatedPngProvenance": {
+        "path": "source/docs/portrait-refinement/source-pngs/exec-a0b41412-66af-4c30-9585-1415a205642c.png",
+        "sha256": "dda9be58ae79ca2ca681b32c234148ca12b86d6095936372c08a56f1c8a52744",
+        "dimensions": {
+          "width": 1122,
+          "height": 1402
+        },
+        "inspection": "Provenance hash/dimensions only; final encoded WebP is the visually inspected deliverable."
+      },
+      "criteria": {
+        "identity": {
+          "status": "pass-at-native-adjacent-comparison",
+          "finding": "Short voluminous curls, upward sideward gaze, nose and lip proportions, and olive open-collar shirt remain coherent with a/b."
+        },
+        "ageProgression": {
+          "status": "pass-at-native-adjacent-comparison",
+          "finding": "Reviewed a25\u201334 \u2192 replacement g35\u201344 \u2192 b45\u201354. Replacement g removes the old g\u2019s strongly weathered middle-stage face and neck. It is subtly more modeled around eyes and mouth than a; b retains markedly deeper lower-face and neck shaping. No combined age reversal established."
+        },
+        "anatomy": {
+          "status": "pass-at-native-adjacent-comparison",
+          "finding": "Eyes and gaze direction remain coordinated; nose, lips, visible ear, jaw and collar/neck junction are coherent. No visible doubled features or structural artifacts; hands are outside the frame."
+        },
+        "framing": {
+          "status": "pass-at-native-adjacent-comparison",
+          "finding": "Hair remains fully framed, with the same broad head/shoulder scale as a/b. No new clipped curls or abrupt camera pullback."
+        },
+        "styleAndLighting": {
+          "status": "pass-at-native-adjacent-comparison",
+          "finding": "Brown curls, warm skin, olive fabric and gray background remain consistent with the anchors. Finer skin texture should be checked in the actual UI rather than judged solely at enlarged native size."
+        },
+        "background": {
+          "status": "pass-at-native-adjacent-comparison",
+          "finding": "Quiet gray-brown painted field remains clean; no obvious border seam, halo or stray mark."
+        },
+        "desktopReadability": {
+          "status": "unreviewed",
+          "finding": "Not rendered in the actual game for this reviewer yet. Native dimensions and clarity cannot substitute for game-view evidence."
+        }
+      },
+      "views": {
+        "native": {
+          "status": "reviewed",
+          "count": 4,
+          "scope": "Final candidate WebP, original g, and two correct adjacent chronological anchors"
+        },
+        "fullSevenStageContact": {
+          "status": "not-reviewed-for-this-candidate"
+        },
+        "game": {
+          "status": "unreviewed"
+        }
+      },
+      "remainingRequired": [
+        "Complete seven-stage comparison with exact replacement bytes",
+        "Actual creator timeline, Office and dossier screenshots at desktop display sizes",
+        "Independent game-view review and unchanged runtime/save gates"
+      ],
+      "notes": [
+        "These are broad within-family progression judgments, not exact age estimates.",
+        "No image edits, regeneration or activation were performed by this reviewer."
+      ]
+    }
+  ],
+  "hardHoldsEstablished": 0,
+  "finalFamilyAcceptances": 0,
+  "runtimeAcceptance": "Not granted; source runtime still subject to coordinator integration and actual-game testing."
+}

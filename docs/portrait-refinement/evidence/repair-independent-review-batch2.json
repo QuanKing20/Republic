@@ -1,0 +1,382 @@
+{
+  "schema": "republic.portrait-refinement.independent-native-review.v1",
+  "reviewer": "/root/portrait_research",
+  "date": "2026-12-22",
+  "baselineCommit": "1273a42582c2ce146fef4530e7f6c9be4e93ab25",
+  "scope": {
+    "families": 5,
+    "originalNativeImages": 15,
+    "rawCandidates": 5,
+    "encodedCandidates": 5
+  },
+  "summary": {
+    "nativePass": 5,
+    "nativeHold": 0,
+    "actualGameUnreviewed": 5
+  },
+  "limitations": [
+    "This is native-detail visual review, not automatic artistic certification, exact-age prediction, full-family acceptance or production approval.",
+    "Scores are per-category 0/1/2/3/U hard gates without averaging; all five native categories score 2, not 3/perfection.",
+    "Original contact verdicts remain bound to original hashes. No gameplay review was performed by this reviewer.",
+    "Candidate native dimensions differ from original small intermediate portraits; size alone is not treated as an artistic defect.",
+    "Actual-game crop, legibility and style continuity remain separate gates. Cast261/263/267 are excluded because source_qc independently owns their completed native evidence."
+  ],
+  "candidates": [
+    {
+      "id": "cast049",
+      "stage": "g",
+      "ageBand": "35\u201344",
+      "nativeReview": "pass",
+      "encodedReview": "pass",
+      "actualGameReview": "U",
+      "productionAcceptance": false,
+      "scores": {
+        "anatomyAndFinish": 2,
+        "identityFidelity": 2,
+        "relativeAgeContinuity": 2,
+        "artDirectionAndLighting": 2,
+        "nativeFraming": 2
+      },
+      "actualGameScore": "U",
+      "reviewMethod": "Viewed original a/g/b and raw generated PNG plus encoded candidate WebP individually at native resolution via view_image; PNG archive verified byte-identical to viewed generated file.",
+      "references": [
+        {
+          "path": "catalog/desktop-preview/assets/portraits/cast049a.webp",
+          "sha256": "be129fc7baad6ff97dbd7b8b67ae5a03ab8f099ae46602759d7a82af4cf28520",
+          "bytes": 27234,
+          "dimensions": [
+            640,
+            800
+          ]
+        },
+        {
+          "path": "catalog/desktop-preview/assets/portraits/cast049g.webp",
+          "sha256": "87a012c6ecf86b9078130911cc808bad9932b526e11f047fe866aeaa63db4db7",
+          "bytes": 19204,
+          "dimensions": [
+            268,
+            336
+          ]
+        },
+        {
+          "path": "catalog/desktop-preview/assets/portraits/cast049b.webp",
+          "sha256": "97504dfa23821068495f0f95aa89e5931d702a7283858fe8c480c7968e9a95bf",
+          "bytes": 31052,
+          "dimensions": [
+            640,
+            800
+          ]
+        }
+      ],
+      "sourcePng": {
+        "path": "source/docs/portrait-refinement/source-pngs/exec-e8353333-702e-441a-958d-6ef5aeed5f47.png",
+        "sha256": "c1ad49080adb3eeb58339cb56a35e82c67716f120d2fb4ebc67d4db357853610",
+        "bytes": 2207838,
+        "dimensions": [
+          1122,
+          1402
+        ]
+      },
+      "encodedCandidate": {
+        "path": "source/docs/portrait-refinement/candidates/cast049g.webp",
+        "sha256": "d38316cc2a3b871723d0485a67981a1b57e74cc553b3dd46b321bcad1a0b073d",
+        "bytes": 145596,
+        "dimensions": [
+          1122,
+          1402
+        ]
+      },
+      "improvement": "The original g has pronounced forehead/glabellar lines, under-eye folds and a thinner lower-face treatment that overshoots b. The candidate reduces these cues and restores a plausible relative bridge between a and b.",
+      "identity": "Arched brow shape, eye spacing, nose width, closed-mouth contour and curled hair silhouette remain recognizable against a/b.",
+      "craft": "Coherent pupils, closed lip boundary and ear/neck joins. Warm background and tan jacket brushwork remain painted; head and shoulders are comfortably framed.",
+      "advisories": [
+        "Facial finish is finer than the 640-pixel anchors; judge comparative sharpness and painted texture at actual game sizes."
+      ]
+    },
+    {
+      "id": "cast175",
+      "stage": "g",
+      "ageBand": "35\u201344",
+      "nativeReview": "pass",
+      "encodedReview": "pass",
+      "actualGameReview": "U",
+      "productionAcceptance": false,
+      "scores": {
+        "anatomyAndFinish": 2,
+        "identityFidelity": 2,
+        "relativeAgeContinuity": 2,
+        "artDirectionAndLighting": 2,
+        "nativeFraming": 2
+      },
+      "actualGameScore": "U",
+      "reviewMethod": "Viewed original a/g/b and raw generated PNG plus encoded candidate WebP individually at native resolution via view_image; PNG archive verified byte-identical to viewed generated file.",
+      "references": [
+        {
+          "path": "catalog/desktop-preview/assets/portraits/cast175a.webp",
+          "sha256": "214d556f052f35a2d152e241963b332ed6be3ef33916a4ab82fec2d44f3eb812",
+          "bytes": 18504,
+          "dimensions": [
+            640,
+            800
+          ]
+        },
+        {
+          "path": "catalog/desktop-preview/assets/portraits/cast175g.webp",
+          "sha256": "4756be081ebe3ba84bd00d5a8675a17d34a97375af4c220f8b809cf7f23dc9a0",
+          "bytes": 14578,
+          "dimensions": [
+            268,
+            336
+          ]
+        },
+        {
+          "path": "catalog/desktop-preview/assets/portraits/cast175b.webp",
+          "sha256": "343803116b625669a5e83f07838d4b25b1957a0ea7681783d8ab27cd6b057199",
+          "bytes": 19884,
+          "dimensions": [
+            640,
+            800
+          ]
+        }
+      ],
+      "sourcePng": {
+        "path": "source/docs/portrait-refinement/source-pngs/exec-208c0920-5853-4b8a-9b8a-4d0ca74c6794.png",
+        "sha256": "2e337de6806104f1574f9c19bdb03d397a758f76f33ac75f1975f351e024226f",
+        "bytes": 2032533,
+        "dimensions": [
+          1122,
+          1402
+        ]
+      },
+      "encodedCandidate": {
+        "path": "source/docs/portrait-refinement/candidates/cast175g.webp",
+        "sha256": "5c204502d0595027f9ebbbf25a165218a909a977dd0cb3dee9c1edabc0cc5b57",
+        "bytes": 88108,
+        "dimensions": [
+          1122,
+          1402
+        ]
+      },
+      "improvement": "The candidate reduces the original g cumulative forehead/eye/cheek/mouth/neck lining and returns fuller cheeks consistent with the a-to-b sequence.",
+      "identity": "Eye shape/spacing, nose, smiling closed mouth, green jacket, white inner garment and turned shoulder pose track the anchors.",
+      "craft": "Eye and mouth boundaries remain coherent. The partial hand at the bottom follows the reference composition; no new visible fused structure or compression defect was observed.",
+      "advisories": [
+        "Fine facial finish remains more detailed than the anchors; actual-game relative style must be checked."
+      ]
+    },
+    {
+      "id": "cast047",
+      "stage": "g",
+      "ageBand": "35\u201344",
+      "nativeReview": "pass",
+      "encodedReview": "pass",
+      "actualGameReview": "U",
+      "productionAcceptance": false,
+      "scores": {
+        "anatomyAndFinish": 2,
+        "identityFidelity": 2,
+        "relativeAgeContinuity": 2,
+        "artDirectionAndLighting": 2,
+        "nativeFraming": 2
+      },
+      "actualGameScore": "U",
+      "reviewMethod": "Viewed original a/g/b and raw generated PNG plus encoded candidate WebP individually at native resolution via view_image; PNG archive verified byte-identical to viewed generated file.",
+      "references": [
+        {
+          "path": "catalog/desktop-preview/assets/portraits/cast047a.webp",
+          "sha256": "d32a57362971ce03c0fc19c0200433a3df24636406db3573963d16f8205d7da2",
+          "bytes": 25338,
+          "dimensions": [
+            640,
+            800
+          ]
+        },
+        {
+          "path": "catalog/desktop-preview/assets/portraits/cast047g.webp",
+          "sha256": "90fe730bf65405dba728843cce79b49f24515bc4733b87a7b36ae66ef7649400",
+          "bytes": 17288,
+          "dimensions": [
+            268,
+            336
+          ]
+        },
+        {
+          "path": "catalog/desktop-preview/assets/portraits/cast047b.webp",
+          "sha256": "890e773d0325d5f95a287b7893e674603b1661521a4c9ebc82f65af9277091f1",
+          "bytes": 28086,
+          "dimensions": [
+            640,
+            800
+          ]
+        }
+      ],
+      "sourcePng": {
+        "path": "source/docs/portrait-refinement/source-pngs/exec-e863ed9d-6080-4724-bce9-cf11132096fa.png",
+        "sha256": "8afe04f7b02c31021fc2277d36ce4c6f588c58ac860a2ee46812f146dec81344",
+        "bytes": 2049883,
+        "dimensions": [
+          1122,
+          1402
+        ]
+      },
+      "encodedCandidate": {
+        "path": "source/docs/portrait-refinement/candidates/cast047g.webp",
+        "sha256": "f78875cd46330fdacc5cd399e530e73a693ade61a0424333541ea3a9d4db71ec",
+        "bytes": 124056,
+        "dimensions": [
+          1122,
+          1402
+        ]
+      },
+      "improvement": "The original g horizontal forehead/under-eye creases and lean lower face are reduced; candidate cheek and mouth fullness form a plausible bridge between a and b.",
+      "identity": "Recognizable brow/eyes, nasal shape, closed lips and curled side-parted hair remain aligned with the references.",
+      "craft": "Both eyes, closed mouth and neck/garment borders are coherent. Painted olive jacket/background and original shoulder composition are retained.",
+      "advisories": [
+        "A tiny lower-cheek beauty mark is present in the candidate but is not clearly established in the lower-detail anchors. This is recorded as a minor unproven detail, not a material likeness failure.",
+        "Judge the finer face finish against the anchors at real game sizes."
+      ]
+    },
+    {
+      "id": "cast095",
+      "stage": "g",
+      "ageBand": "35\u201344",
+      "nativeReview": "pass",
+      "encodedReview": "pass",
+      "actualGameReview": "U",
+      "productionAcceptance": false,
+      "scores": {
+        "anatomyAndFinish": 2,
+        "identityFidelity": 2,
+        "relativeAgeContinuity": 2,
+        "artDirectionAndLighting": 2,
+        "nativeFraming": 2
+      },
+      "actualGameScore": "U",
+      "reviewMethod": "Viewed original a/g/b and raw generated PNG plus encoded candidate WebP individually at native resolution via view_image; PNG archive verified byte-identical to viewed generated file.",
+      "references": [
+        {
+          "path": "catalog/desktop-preview/assets/portraits/cast095a.webp",
+          "sha256": "78a6c39ac2dba5c9d9971b9cce26088bc9bfe1b640a737b9c0f68885ba437e8f",
+          "bytes": 25114,
+          "dimensions": [
+            640,
+            800
+          ]
+        },
+        {
+          "path": "catalog/desktop-preview/assets/portraits/cast095g.webp",
+          "sha256": "aea33bf5ca0c615307fad2291b6bafed9aad67e15e1556823df8bfa1358b1f89",
+          "bytes": 14410,
+          "dimensions": [
+            268,
+            336
+          ]
+        },
+        {
+          "path": "catalog/desktop-preview/assets/portraits/cast095b.webp",
+          "sha256": "dbc0e16ccddb9dc495aa955d14e8daa35ece4f0680fb8bee13c3c4a5cec2fbf1",
+          "bytes": 23920,
+          "dimensions": [
+            640,
+            800
+          ]
+        }
+      ],
+      "sourcePng": {
+        "path": "source/docs/portrait-refinement/source-pngs/exec-587030a1-ccab-416c-99fc-b8817544d458.png",
+        "sha256": "292f707d12b34dc155452b09cbc1686e16a0409baab3e3fc68b454f5442e4fbe",
+        "bytes": 1984098,
+        "dimensions": [
+          1122,
+          1402
+        ]
+      },
+      "encodedCandidate": {
+        "path": "source/docs/portrait-refinement/candidates/cast095g.webp",
+        "sha256": "06f4e3917eca44342da7d9e5438453e47f9da29a03c21907adc51bd042e450cd",
+        "bytes": 103416,
+        "dimensions": [
+          1122,
+          1402
+        ]
+      },
+      "improvement": "The candidate restores a/b-consistent eye aperture and fuller lower-face/mouth shape, reducing the long narrow facial drift seen in original g.",
+      "identity": "Broad nose contour, eye spacing, closed-mouth shape, short dark hair and pearl-style earring remain coherent with a/b.",
+      "craft": "Coherent eyelids/pupils, ear/earring attachment and closed lip edge. Olive garment and neutral painted background retain the family palette; full head remains within frame.",
+      "advisories": [
+        "Exact age is not inferred; this is a relative sequence/likeness judgment. Verify expression and apparent sharpness at game sizes."
+      ]
+    },
+    {
+      "id": "cast195",
+      "stage": "g",
+      "ageBand": "35\u201344",
+      "nativeReview": "pass",
+      "encodedReview": "pass",
+      "actualGameReview": "U",
+      "productionAcceptance": false,
+      "scores": {
+        "anatomyAndFinish": 2,
+        "identityFidelity": 2,
+        "relativeAgeContinuity": 2,
+        "artDirectionAndLighting": 2,
+        "nativeFraming": 2
+      },
+      "actualGameScore": "U",
+      "reviewMethod": "Viewed original a/g/b and raw generated PNG plus encoded candidate WebP individually at native resolution via view_image; PNG archive verified byte-identical to viewed generated file.",
+      "references": [
+        {
+          "path": "catalog/desktop-preview/assets/portraits/cast195a.webp",
+          "sha256": "c0c598e36646929f4815e268f47f2e2bcf976e0a3e19b98d1805459e2bf0e7e0",
+          "bytes": 21892,
+          "dimensions": [
+            640,
+            800
+          ]
+        },
+        {
+          "path": "catalog/desktop-preview/assets/portraits/cast195g.webp",
+          "sha256": "f181c62e976d385b21672100ba98823c594b779c9e926bef0b8d7f73f2f234db",
+          "bytes": 18470,
+          "dimensions": [
+            268,
+            336
+          ]
+        },
+        {
+          "path": "catalog/desktop-preview/assets/portraits/cast195b.webp",
+          "sha256": "0a845dc332d724e78225292b8c8656ce8df0ddbe796605aded34598a603f4ebf",
+          "bytes": 25646,
+          "dimensions": [
+            640,
+            800
+          ]
+        }
+      ],
+      "sourcePng": {
+        "path": "source/docs/portrait-refinement/source-pngs/exec-647b5b06-b6fb-4d72-8764-5500ab7ea8db.png",
+        "sha256": "92ca2deca8f32a14b5d1c6a826d466ba7da961c825f99bfeb3ff6d97ce27ff15",
+        "bytes": 2006965,
+        "dimensions": [
+          1122,
+          1402
+        ]
+      },
+      "encodedCandidate": {
+        "path": "source/docs/portrait-refinement/candidates/cast195g.webp",
+        "sha256": "b1ddaaad0b4b7e2f880f3402c010df7b8b3bfe7662f8fbb1b785d86faadfd0d9",
+        "bytes": 101502,
+        "dimensions": [
+          1122,
+          1402
+        ]
+      },
+      "improvement": "The candidate reduces the original g pronounced neck creases and cheek/under-eye aging while retaining some natural smile and eye detail between a and b.",
+      "identity": "Recognizable open smile, broad nose, eye spacing, shoulder-length hair and blue garment follow the anchors.",
+      "craft": "Visible teeth form a coherent single upper row within the smile; no duplicated mouth or eye structures were observed. Hair boundary, neck and garment joins are intact.",
+      "advisories": [
+        "Native review cannot certify every dental detail or exact age; confirm smile readability in the actual roster/dossier."
+      ]
+    }
+  ]
+}

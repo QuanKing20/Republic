@@ -1,0 +1,158 @@
+{
+  "schema": "republic.portrait-changed-source-native-review/1",
+  "reviewer": "portrait_source_qc",
+  "reviewDateClient": "2026-12-22",
+  "repository": "QuanKing20/Republic",
+  "pullRequest": 582,
+  "family": "studio2040",
+  "changedStage": "g",
+  "ageBand": "75+",
+  "sourceCommit": "39ba0da30a26cf18e365663e73168a0de055b36a",
+  "frozenSourceCommit": "1273a42582c2ce146fef4530e7f6c9be4e93ab25",
+  "replacementSha256": "68d04f96d421898f21252577e026a38c0462771709676f88593c7473e72eefd7",
+  "originalSha256": "df9d65892519c12bf200e24b6fe5a950a2c63395eef2b69b0ada29d2554b54e1",
+  "retrievalReceipt": {
+    "path": "evidence/delta-native/studio2040g-pr582/retrieval-receipt.json",
+    "sha256": "4ed16da6b7680e1f4929d01f52f2d141252c8b2ba27431e43dbb4545f4b12d8b"
+  },
+  "candidateInventory": {
+    "path": "evidence/integration-pr582-39ba0da/inventory-582.json",
+    "sha256": "67a2519d396eee33e632e8ecafa982c6b834839c41f8795b65e38192e353af43"
+  },
+  "chronologyEvidence": {
+    "path": "evidence/delta-native/studio2040g-pr582/chronology.json",
+    "sha256": "63efe502ad1f2ab20f64bd4c6cfd178f36a95cc1ff1e5ba0500d85d554d90ed4"
+  },
+  "sourcePface": {
+    "path": "evidence/integration-pr582-39ba0da/pface-582.js",
+    "sha256": "3de67dc9cac9ed07cce5650062a38c0c88bce9d631eab1d3b6707fe4c3b45c99"
+  },
+  "comparison": {
+    "path": "evidence/delta-native/studio2040g-pr582/studio2040g-before-after-anchors.png",
+    "sha256": "63fef40ef698352e94f16099ca9f37323c31c1de42fbdbebbe36552e4991fd11"
+  },
+  "priorReviewCheck": {
+    "earlierReview": {
+      "path": "evidence/screening-021-040.json",
+      "sha256": "6e757a1ecfd426de9f9b7fb3bac1866b8f5127594d3f23ff66089010cbc7e164"
+    },
+    "earlierReviewedOriginalSha256": "df9d65892519c12bf200e24b6fe5a950a2c63395eef2b69b0ada29d2554b54e1",
+    "earlierReviewCoversCurrentReplacement": false,
+    "finding": "Existing local native review is explicitly bound to frozen original df9d6589\u2026, not the replacement 68d04f96\u2026. Before this examination, the exact replacement hash appeared in local source/inventory metadata but no native-review record was found."
+  },
+  "technicalVerification": {
+    "sourceImagesDirectlyViewed": 4,
+    "uniqueStagePathsRepresented": 3,
+    "candidateGitBlobIdVerified": true,
+    "candidateSha256MatchesExactHeadInventory": true,
+    "baselineCopiesMatchFrozenInventory": true,
+    "bAndfUnchangedAtCandidateHead": true,
+    "originalAndReplacementDimensions": [
+      1120,
+      1400
+    ],
+    "anchorDimensions": [
+      780,
+      975
+    ],
+    "runtimeOrArtEdited": false
+  },
+  "nativeAssessment": {
+    "likeness": "Recognizable eyebrow/eye/nose/lip structure, bob hairstyle, cheek marker and clothing are retained relative to b/f and the original g. No clear identity swap found.",
+    "anatomy": "No obvious malformed or duplicated visible facial feature, ear, jaw or neck. Hands are not shown.",
+    "age": "Replacement has more pronounced facial and neck aging than f and reads coherently as the oldest inspected stage. Original g also showed older facial/neck features; this review does not establish an original age-reversal defect.",
+    "mole": "Present in b, f, frozen g and replacement g. The replacement makes it somewhat larger/darker. The earlier missing-mole claim remains explicitly rejected.",
+    "framing": "No native face, chin or ear clipping; replacement head/hair scale is visually closer to f than frozen g at a common display size. Actual-game object-fit/crop behavior is unreviewed.",
+    "style": "Navy jacket, mustard blouse, warm face and muted olive-brown background remain compatible. Replacement uses brighter hair and smoother background/fabric texture, with stronger facial lines; these differences were inspected and are not evidence that the darker original hair was defective.",
+    "blockingNativeDefectsObserved": 0,
+    "verdict": "no obvious material defect in the inspected exact replacement and three comparison images; actual-game review remains required"
+  },
+  "historicalCorrection": {
+    "originalMoleMissing": false,
+    "regenerationRequiredToRestoreMole": false,
+    "darkerHairUnderlayersAloneProveAgeError": false,
+    "necessityOfThisReplacementEstablishedByPriorMoleClaim": false
+  },
+  "remainingChecks": [
+    "Inspect this exact replacement in the #582 creator, People roster and NPC dossier, including any concurrent framing helper behavior, before game acceptance.",
+    "Evaluate full-family sequence and actual-display style/crop continuity if final family acceptance is sought; this comparison covered b, f and both g payloads only."
+  ],
+  "acceptance": {
+    "nativeChangedSourceReviewComplete": true,
+    "actualGameStatus": "unreviewed",
+    "fullFamilyAcceptance": false,
+    "finalArtAcceptance": false,
+    "productionMergeApproval": false
+  },
+  "files": [
+    {
+      "localPath": "studio2040b-frozen.webp",
+      "repositoryPath": "desktop-preview/assets/portraits/studio2040b.webp",
+      "sourceCommit": "1273a42582c2ce146fef4530e7f6c9be4e93ab25",
+      "sha256": "cac274afde8fae594a4cc56f12933a8b44acfa379170845d2218b5c382260cf7",
+      "bytes": 159934,
+      "dimensions": [
+        780,
+        975
+      ],
+      "unchangedAtPr582": true,
+      "ageBand": "25\u201334",
+      "role": "unchanged younger likeness anchor",
+      "findings": "Recognizable bob, brow/eyes/nose/lip shape, dark navy jacket and mustard blouse. A small mole is visible on the image-right cheek.",
+      "directNativeInspection": true,
+      "actualGameInspection": false
+    },
+    {
+      "localPath": "studio2040f-frozen.webp",
+      "repositoryPath": "desktop-preview/assets/portraits/studio2040f.webp",
+      "sourceCommit": "1273a42582c2ce146fef4530e7f6c9be4e93ab25",
+      "sha256": "964bd8af95a4b728deec241639fa7d8408d4db9f60aac6e3d7bb104a88144985",
+      "bytes": 134634,
+      "dimensions": [
+        780,
+        975
+      ],
+      "unchangedAtPr582": true,
+      "ageBand": "65\u201374",
+      "role": "unchanged immediately preceding age anchor",
+      "findings": "Same recognizable face and cheek mole with gray hair including dark underlayers, facial lines and neck aging. No need to treat dark underlayers as an error.",
+      "directNativeInspection": true,
+      "actualGameInspection": false
+    },
+    {
+      "localPath": "studio2040g-frozen.webp",
+      "repositoryPath": "desktop-preview/assets/portraits/studio2040g.webp",
+      "sourceCommit": "1273a42582c2ce146fef4530e7f6c9be4e93ab25",
+      "sha256": "df9d65892519c12bf200e24b6fe5a950a2c63395eef2b69b0ada29d2554b54e1",
+      "bytes": 345456,
+      "dimensions": [
+        1120,
+        1400
+      ],
+      "unchangedAtPr582": false,
+      "ageBand": "75+",
+      "role": "frozen original previously reviewed",
+      "findings": "Cheek mole is visibly present. Face and neck read older than the earlier anchors, with gray hair and darker underlayers. The earlier claim that the mole is missing is unsupported. Framing differs slightly from f, with a somewhat smaller/distant face in the common-size comparison.",
+      "directNativeInspection": true,
+      "actualGameInspection": false
+    },
+    {
+      "localPath": "studio2040g-pr582.webp",
+      "repositoryPath": "desktop-preview/assets/portraits/studio2040g.webp",
+      "sourceCommit": "39ba0da30a26cf18e365663e73168a0de055b36a",
+      "gitBlobSha": "7f931b3d2eedf2b12751bff17265965bbbfb31e6",
+      "sha256": "68d04f96d421898f21252577e026a38c0462771709676f88593c7473e72eefd7",
+      "bytes": 171972,
+      "dimensions": [
+        1120,
+        1400
+      ],
+      "url": "https://github.com/QuanKing20/Republic/blob/39ba0da30a26cf18e365663e73168a0de055b36a/desktop-preview/assets/portraits/studio2040g.webp",
+      "ageBand": "75+",
+      "role": "exact replacement newly reviewed",
+      "findings": "Mole is present and somewhat more prominent/darker. Hair is substantially lighter, face/neck lines are more pronounced, and the same recognizable face, navy jacket and mustard blouse remain. Head/hair scale is visually closer to f in the common-size comparison. No obvious malformed eye, mouth, visible ear, jaw or neck observed.",
+      "directNativeInspection": true,
+      "actualGameInspection": false
+    }
+  ]
+}
