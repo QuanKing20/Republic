@@ -41,3 +41,10 @@ All portraits/assets preserved. Final hosted checks and independent acceptance r
 - NPC refiling after a wide defeat preserves the reduced absolute wage/tax target rather than the original one. 11/11 focused tests, including actual kill/learnFrom/refiles flow (baseline 2/10 direct controls).
 - A delayed permanent state tax or wage absolute target records the actual delta when the prior rate changes. Repeal and real save/load restore the pre-activation value, and actual court ctSet suspend/restore recalculates. 16/16 focused cases.
 - The original 72/72 clamp, 12/12 prison, 32/32 wage, updated 15/15 receipt UI, 48 unclipped control hashes and realism suite remain green locally.
+
+## Integrated sibling candidate #633
+Exact #633 head d2c352e30c5c89afb9363078b2d585ed7a66228c, hosted run 51329886912 all three dedicated jobs successful. Integrated all 12 changed runtime source files and seven changed/new candidate tests. Ten runtime source files are byte-identical to #633, and office.js/ui.js were clean three-way merges retaining both the CH152 performance/receipt code and #633 changes. Workflow and package inventory were combined and repinned rather than overwritten.
+- #633 includes #635 deceased-contact fix: both source and QA blobs match #635 exactly.
+- #633 includes a narrow desktop adaptation of Claude #634 campaign staff lifecycle changes, not the oversized 7,092-file PR against main.
+- Local advance-summary 8/8, candidate campaign staff test, deceased-contact 16/16, NPC bounded adjustment 24/24, and Office deadline test passed against the combined source.
+- Third checkpoint 8299724bad1846723c8d953d19d651de46bdb9ab passed expanded hosted density/receipt visual gate (30 view/config pairs plus Lawbook variants); combined #633 head requires the full rerun.

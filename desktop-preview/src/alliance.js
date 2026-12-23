@@ -127,14 +127,14 @@ function wrBonds(ch){const out=[];for(const m of members(ch)){if(m.P)continue;co
  if(out.length)digest(`You leave the ${CHN[ch]}. ${out.length} colleague${out.length==1?"":"s"} you worked with will remember it for years.`);return out}
 // the people worth keeping: every chamber and the other governors, ranked by what they could do for you and how much attention the tie needs (read-only)
 function wrTies(){const me=G.me,A=me.al||{},seen=new Set(),out=[];
- const push=(m,role)=>{if(!m||m.P||!m.id||seen.has(m.id))return;seen.add(m.id);const r=relPeek(m);if(r<5)return;
+ const push=(m,role)=>{if(!m||m.P||m.out?.how==="died"||!m.id||seen.has(m.id))return;seen.add(m.id);const r=relPeek(m);if(r<5)return;
   const rc=(A.rc||{})[m.id],cool=rc!=null&&G.n.q-rc<4,lt=(m.mem||[]).some(e=>e.k=="bond"||e.k=="ally"||e.k=="mentor");
   out.push({m,r,role,cool,lt,s:r*.1+({gov:3,ldr:3,sen:2.5,chair:1.5}[role]||0)+(m.p==me.p?1:0)+(lt?1.5:0)-(cool?9:0)})};
  for(const c of CHALL){const ld=G.ld[c];for(const m of members(c))push(m,ld&&(m.id==ld.lead||m.id==ld.min)?"ldr":c=="USS"?"sen":(G.cm[c]||[]).some(x=>x.chair==m.id)?"chair":"")}
  for(const st in (G.sx&&G.sx.gv)||{})push(who(G.sx.gv[st]),"gov");
  return out.sort((a,b)=>b.s-a.s||a.m.id-b.m.id)}
 const ROLEN={gov:"governor",ldr:"party leader",sen:"U.S. senator",chair:"committee chair"};
-function wrReach(mid){const m=who(mid),A=wrS();if(!m||m.P||G.off<0)return;A.rc=A.rc||{};
+function wrReach(mid){const m=who(mid);if(!m||m.P||G.off<0)return;if(m.out?.how==="died"){msg="That contact is no longer available.";return render()}const A=wrS();A.rc=A.rc||{};
  if(A.rc[mid]!=null&&G.n.q-A.rc[mid]<4){msg=`You were in touch with ${m.nm} recently; calling again so soon would feel forced.`;return render()}
  if(m.rv&&relOf(m)<-30){msg=`${m.nm} will not take your call while the rivalry stands.`;return render()}
  if(G.cap<1){msg="Your schedule is full this quarter.";return render()}G.cap--;A.rc[mid]=G.n.q;
