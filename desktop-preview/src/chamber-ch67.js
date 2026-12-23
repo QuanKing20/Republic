@@ -51,7 +51,7 @@
     return happened + stake + cast(s) + prior;
   }
   function empty(g) {
-    const nb = (G.bills || []).length, nx = (() => { for (const e of document.querySelectorAll("body *")) if (!e.children.length && /^Next:/.test(e.textContent.trim())) return e.textContent.trim().replace(/^Next:\s*/, ""); return ""; })();
+    const nb = (G.bills || []).length, nx = (() => { try { const e = calendar().find(x => x.k === "elect"); return e ? e.t + " · " + e.lab : ""; } catch (err) { return ""; } })();
     const box = el("div", "ch67-empty");
     box.innerHTML = `<h3>No situation in ${E(sn(G.home))} is open</h3><p>Nothing is waiting on you and no file is being tracked. New files open when the economy, courts, agencies or other people create them; advance a quarter to see what develops.</p><ul><li>${plural(nb, "bill is", "bills are")} before the legislature.</li><li>${E(slotsTxt())} actions are available this quarter.</li>${nx ? `<li>Next election: ${E(nx)}.</li>` : ""}<li>${plural(g.els.length, "file is", "files are")} open elsewhere in the country; ${plural(g.closed.length, "file closed", "files closed")} recently.</li></ul>`;
     const row = el("div", "ch67-actions"); row.append(go("Open the Chamber", "Legislature"), go("Draft a bill", "Draft"), go("Meet colleagues", "People")); box.append(row);
