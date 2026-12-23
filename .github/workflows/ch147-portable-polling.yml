@@ -1,12 +1,12 @@
 name: CH147 portable polling and desktop qualification
 on:
   pull_request:
-    branches: [chatgpt/roll-calls-1222, chatgpt/ch147-polling-portable-1222, chatgpt/ch147-campaign-messages-1222]
+    branches: [chatgpt/roll-calls-1222, chatgpt/ch147-polling-portable-1222, chatgpt/ch147-campaign-messages-1222, chatgpt/ch148-poll-lifecycle-1222]
 permissions:
   contents: read
 jobs:
   chromium:
-    if: github.head_ref == 'chatgpt/ch147-polling-portable-1222' || github.head_ref == 'chatgpt/ch147-campaign-messages-1222' || github.head_ref == 'chatgpt/ch148-poll-lifecycle-1222'
+    if: github.head_ref == 'chatgpt/ch147-polling-portable-1222' || github.head_ref == 'chatgpt/ch147-campaign-messages-1222' || github.head_ref == 'chatgpt/ch148-poll-lifecycle-1222' || github.head_ref == 'chatgpt/ch149-action-lifecycle-1222'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -20,6 +20,12 @@ jobs:
       - name: Actual launcher integrity and focused simulation regressions
         run: |
           node -e "const l=require('./desktop-preview/tools/runtime-profile/launch.cjs'),p=require('path'),r=p.resolve('desktop-preview');console.log(l.snapshot(r,p.join(r,'tools/runtime-profile')).receipt)"
+          node candidate-qa/hourly-grassroots-endorsement.cjs desktop-preview
+          node candidate-qa/ch149-action-lifecycle.cjs desktop-preview
+          node candidate-qa/hourly-network-invitation-lifecycle.cjs desktop-preview
+          node candidate-qa/ch137-confirmation-save.cjs desktop-preview
+          node candidate-qa/hourly-emergency-court-moot.cjs desktop-preview
+          node candidate-qa/poll-snapshot.cjs desktop-preview
           node candidate-qa/ch148-poll-lifecycle.cjs desktop-preview
           node candidate-qa/ch147-campaign-message-lifecycle.cjs desktop-preview
           node candidate-qa/hourly-independent-contest-init.cjs desktop-preview
@@ -36,6 +42,12 @@ jobs:
           node "$RUNNER_TEMP/republic-browser/node_modules/playwright/cli.js" install --with-deps chromium
       - name: Six desktop configurations and keyboard focus
         run: node candidate-qa/ch146-desktop-ui.cjs desktop-preview studio-shots/ch147 ch147-desktop-ui.json
+      - name: Campaign inbox action pricing and eligibility
+        if: ${{ !cancelled() }}
+        run: node candidate-qa/campaign-inbox-browser.cjs desktop-preview
+      - name: Published polling snapshot browser validation
+        if: ${{ !cancelled() }}
+        run: node candidate-qa/poll-snapshot-browser.cjs desktop-preview
       - name: Actual roll-call history and member lookup
         if: ${{ !cancelled() }}
         run: node candidate-qa/division-browser.cjs desktop-preview

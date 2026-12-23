@@ -23,6 +23,13 @@ for(const cfg of [{st:"OH",pt:"D",sd:1219},{st:"TX",pt:"R",sd:43}]){
   check(cfg.st+" "+sub+" old save without race pin accepts live message",()=>{setup();create(false);const b=snap();act();assert(snap()!==b,"legacy live effect missing")});
   check(cfg.st+" "+sub+" old message predates current declaration",()=>{setup();create(false);g("G.inbox[0].q=0;G.camp.log[0].q=1");const b=snap();act();assert(snap()===b,"predating message applied")});
  }
+ for(const sub of ["atk","gaf"]){
+  const prep=()=>{setup();g("G.inbox=[];G.camp.ph='gen';G.camp.nom[G.me.p]=G.me;G.camp.nom[G.me.p==='D'?'R':'D']=G.camp.hop[G.me.p==='D'?'R':'D'][0];post('camp',{sub:'"+sub+"',race:G.camp.id,t:'test',opts:[{id:'ad',l:'Ad'},{id:'town',l:'Town'}]});G.cash=0;G.cap=0")};
+  const snap=()=>g("JSON.stringify({cash:G.cash,cap:G.cap,camp:G.camp,R,inbox:G.inbox})");
+  check(cfg.st+" "+sub+" unaffordable response no mutation",()=>{prep();const b=snap();g("campAct(G.inbox[0],'ad')");assert.equal(snap(),b)});
+  check(cfg.st+" "+sub+" ad charges quoted amount once",()=>{prep();g("G.cash=100000");const cost=g("campaignAdCost(G.inbox[0],G.camp)");assert(cost>0);g("campAct(G.inbox[0],'ad')");assert.equal(g("G.cash"),100000-cost);assert.equal(g("G.inbox[0].st"),"done");const b=snap();g("campAct(G.inbox[0],'ad')");assert.equal(snap(),b)});
+  if(sub==="atk")check(cfg.st+" full schedule blocks town hall without mutation",()=>{prep();const b=snap();g("campAct(G.inbox[0],'town')");assert.equal(snap(),b)});
+ }
  check(cfg.st+" newly generated attack has exact contest ID",()=>{setup();g("(()=>{G.inbox=[];G.camp.atk=1;G.camp.abs=2;G.camp.ph=\"gen\";G.camp.nom.D=G.camp.hop.D[0];G.camp.nom.R=G.camp.hop.R[0];const keepR=rnd;rnd=()=>0;try{campEvents(G.camp)}finally{rnd=keepR}})()");assert(g("G.inbox.length===1 && G.inbox[0].race===G.camp.id"))});
 }
 console.log(pass+"/"+(pass+fail)+" passed");if(fail)process.exitCode=1;
