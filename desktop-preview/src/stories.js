@@ -213,7 +213,7 @@ STY.fed={title:s=>`${sn(s.sc)} says Washington owes it ${CATS[s.d.k]} money`,
 // ============================================================ the press asks about you
 STY.int={title:s=>`${sxWho(s,"j").nm} is writing about you`,
  once:1,
- step(s){const age=G.n.q-s.t0;if(age>=3)sxEnd(s,"The profile ran.")},
+ step(s){const age=G.n.q-s.t0;if(age>=3){const r=(s.act[s.act.length-1]||{}).r;sxEnd(s,r?(/^The profile /.test(r)?r:`The profile ran. ${r}`):"The profile ran without your input; the reporter worked from the public record.")}},
  ask(s){const j=sxJr(s.d.j),me=G.me,acc=(me.acc||[]).length,br=G.rep.b,kp=G.rep.k,pl=(G.plat||[]).filter(k=>![...G.bills,...G.done].some(b=>b.sp.id==0&&!b.req&&bx(b).iss.has(k)));const rec=acc>0?`${acc} law${acc>1?"s":""} you passed`:"no laws passed yet",gap=br>kp||pl.length>0;
   s.d.rec=rec;return{t:`Interview request: ${j.nm}, ${OUT[j.out].n}`,body:`${j.nm} covers ${j.beat} and is ${j.skep>.6?"known as a skeptic":"seen as fair"}. The profile will cover your record: ${rec}, ${cnt(kp,"promise")} kept and ${br} broken${pl.length?`, and no action yet on ${pl.map(k=>CATS[k]).join(" and ")}`:""}. ${OUT[j.out].n} writes for ${OUTX[j.out].aud}.`,why:"Reporters remember whether you were straight. Candor about a weak record reads as integrity; a spin the reporter can disprove costs you more than silence.",dl:2,opts:[{id:"open",l:"Answer candidly, including the weak spots (1 slot)"},{id:"spin",l:"Stick to your best talking points (1 slot)"},{id:"off",l:"Decline"}]}},
  act(s,oid){const j=sxJr(s.d.j),me=G.me,acc=(me.acc||[]).length,weak=G.rep.b>G.rep.k||acc==0,fair=hn(me.id+j.id.length,G.n.q)<.5;
