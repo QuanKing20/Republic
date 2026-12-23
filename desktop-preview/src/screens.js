@@ -475,8 +475,13 @@ function citizenBriefH(){
   if(!ba.ok&&ba.b.fee)add("Raise campaign funds","The filing fee is "+balMon(ba.b.fee)+". Fundraising takes one schedule slot.","fund()",G.cap<1);
   if(lg.ok)add("Review your candidacy","You qualify to file. Review the office and consequences before declaring.","CD.sel='seat';CD.ask=null;tab='Elections';render()");
   else if(ba.ok)add("Review eligibility",lg.bar||"Review the requirements for this office.","CD.sel='seat';CD.ask=null;tab='Elections';render()");
- }else add("Plan the next election",a.ok?"The filing window has closed. Build your reputation for the next cycle.":a.why,"CD.sel='seat';CD.ask=null;tab='Elections';render()");
- add("Build local relationships","Choose a community project, meet voters or work with local organizations.","tab='Stories';render()");
+ }else{
+  // When the seat is not on this cycle's ballot the first real step is local work, not the Elections screen for a year it cannot be entered.
+  const ny=!a.ok&&typeof calNext==="function"?calNext("seat"):null;
+  if(ny&&ny>yr)add("Build local relationships","Your seat is next up in "+ny+". Choose a community project, meet voters or work with local organizations.","tab='Stories';render()");
+  add(ny&&ny>yr?"Plan for the "+ny+" election":"Plan the next election",a.ok?"The filing window has closed. Build your reputation for the next cycle.":a.why,"CD.sel='seat';CD.ask=null;tab='Elections';render()");
+ }
+ if(!tasks.some(x=>x.label==="Build local relationships"))add("Build local relationships","Choose a community project, meet voters or work with local organizations.","tab='Stories';render()");
  const toElections=!tasks.some(x=>/tab='Elections'/.test(x.action)||/jumpCamp/.test(x.action));
  const rows=tasks.map((task,i)=>`<div class="office-task"><button type="button" class="${i?"s":"office-career-action"}" onclick="${task.action}" ${task.disabled?'disabled title="No schedule slots remain this quarter."':""} aria-describedby="office-task-${i}">${esc(task.label)}</button><p id="office-task-${i}">${esc(task.detail)}${task.disabled?" No schedule slots remain this quarter.":""}</p></div>`).join("");
  return`<section class="c office-path"><header class="office-sec-head"><div><small class="command-kicker">Career briefing</small><h2>Your path to the ballot</h2><p class="office-path-sub">${esc(sn(G.home))} · ${esc(officeFor("seat").t)}</p></div></header>
