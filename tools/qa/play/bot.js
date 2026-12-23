@@ -78,8 +78,8 @@ class Bot {
       if (this.call("neg-slot", "G.cap")<1) { const rel = this.call("neg-rel", `(who(${t.mid})||{}).rel||0`); if (rel < 30) break; }
       this.call("talk", `talk(${t.mid},${t.bid})`);
       const opts = this.call("cv", "G.cv&&G.cv.opts?G.cv.opts.map(o=>o.id):[]") || [];
-      const pick = opts.find(o => o.startsWith("fix:")) || (opts.includes("ask") ? "ask" : null) || (opts.includes("trade") ? "trade" : null) || (opts.includes("thanks") ? "thanks" : null) || (opts.includes("leave") ? "leave" : null);
-      if (pick) { this.act("negotiate:" + pick.split(":")[0], "cvAct(__qaData)",pick); this.m.neg = this.m.neg || { talks: 0, deals: 0 }; this.m.neg.talks++; if (pick.startsWith("fix:") || pick === "ask" || pick === "trade") this.m.neg.deals++; n++; }
+      const pick = opts.find(o => o.startsWith("fix:")) || (opts.includes("ask") ? "ask" : null) || (opts.includes("callfav") ? "callfav" : null) || (opts.includes("trade") ? "trade" : null) || (opts.includes("tradepress") ? "tradepress" : null) || (opts.includes("thanks") ? "thanks" : null) || (opts.includes("leave") ? "leave" : null);
+      if (pick) { this.act("negotiate:" + pick.split(":")[0], "cvAct(__qaData)",pick); this.m.neg = this.m.neg || { talks: 0, deals: 0 }; this.m.neg.talks++; if (pick.startsWith("fix:") || pick === "ask" || pick === "trade" || pick === "tradepress" || pick === "callfav") this.m.neg.deals++; n++; }
       this.call("cvclose", "G.cv=null");
     }
     return n;
