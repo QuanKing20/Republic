@@ -4,7 +4,7 @@
 // panel (who gains, which industries, uncertainty range, federal cost) and stories/lobbying generated from real economic
 // developments. Everything shown is read from the engine (econ.js / macro.js / fiscal.js); nothing is invented here.
 // ============================================================================================================
-let ESUB="ov";
+let ESUB="ov",ESUA=null;
 const bn=x=>Math.abs(x)>=1000?`$${(x/1000).toFixed(1)}T`:`$${Math.round(x)}B`,pc1=x=>f1(x)+"%",EC=["#c9a24e","#6f9ec9","#c96f6f","#7fbf8c","#b58fd1","#d1a06f"];
 const IGRP={agr:"tpa",mfg:"lab",con:"rea",trd:"cha",fin:"cha",pro:"cha",hed:"hos",hos:"lab",gov:"tea"},QN5=["Lowest fifth","Second fifth","Middle fifth","Fourth fifth","Top fifth"];
 const kpi=(l,v,sub,t)=>`<div class="kp ${t||""}"><small>${esc(l)}</small><b>${v}</b><span>${sub||""}</span></div>`;
@@ -29,7 +29,8 @@ function fiscalTrendsH(H,qs){
  const series=[{label:"Annual deficit",index:7,color:EC[2]},{label:"Federal debt",index:8,color:EC[1]}];
  return '<div class="fiscal-trends">'+series.map(s=>'<figure class="fiscal-chart" aria-label="'+esc(s.label+' as a percentage of GDP')+'"><figcaption>'+esc(s.label)+' <small>% of GDP</small></figcaption>'+lineChart([{n:s.label+" (% of GDP)",c:s.color,d:H.map(x=>x[s.index])}],{labels:qs,h:150,fmt:v=>f1(v)+"%",title:s.label+" as a percentage of GDP"})+'</figure>').join("")+'</div>';
 }
-function vEc(){const sub=ESUB,T=[["ov","The nation"],["st","Your state"],["fed","Federal budget"]];if(!G.F)fedInit();
+// A state officeholder opens on their own state's economy; everyone else on the nation. Applied once per game object, so a later choice is remembered.
+function vEc(){if(ESUA!==G){ESUA=G;ESUB=G.off==0||G.off==1?"st":"ov"}const sub=ESUB,T=[["ov","The nation"],["st","Your state"],["fed","Federal budget"]];if(!G.F)fedInit();
  return`<section class="economic-report" aria-label="Economic report">${reportMastH("Office of economic analysis",sub==="st"?sn(G.home)+" · economic conditions":sub==="fed"?"Federal fiscal report":"National economic outlook")}<div class="subnav" aria-label="Economic report sections">${T.map(t=>`<button class="${t[0]==sub?"on":""}" aria-pressed="${t[0]===sub}" onclick="ESUB='${t[0]}';render()">${t[1]}</button>`).join("")}</div>`+(sub=="st"?ecState():sub=="fed"?ecFed():ecNation())+"</section>"}
 // Use recorded quarter IDs, not an assumed elapsed year.
 function nationalYearH(H){

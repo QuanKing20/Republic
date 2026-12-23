@@ -120,8 +120,16 @@ function consequences(k){const nx=NEXTY(),o=[],c=pch(),C=G.camp,up=G.off>=0&&sea
  {const ba=balRoute(k);if(ba.route=="fee")o.push(`Filing fee: ${balMon(ba.fee)}, paid from your campaign funds the moment you file${ba.short>0?` (you have ${balMon(Math.max(0,G.cash))}, so your party committee covers ${balMon(ba.short)})`:""}. It is not refunded if you withdraw.`);else if(ba.route=="petition")o.push("Your candidate petition qualifies you; no filing fee is due.")}
  o.push(`Campaigning takes schedule slots away from your office${k=="seat"?"":"; absences are noticed at home"}.`);if(k!="seat")o.push(`Money matters: a modest advertising buy for this race costs about $${Math.round(TIERS[0]*UNT(k,G.home))}k.`);
  return o}
-function cdSel(k){CD.sel=k;CD.ask=null;render()}
-function cdAsk(k){CD.sel=k;CD.ask=k;render()}
+// The office brief (and the declare/confirm step) is rendered below the race cards, often a screen or more below the card just clicked.
+// Bring it into view so the click visibly does something, and give keyboard focus back: the re-render replaces the clicked button, which
+// used to drop focus to the top of the page. Selecting moves it to the office brief heading and asking to the confirmation heading, so the next Tab reaches the actions.
+function cdReveal(ask){if(typeof setTimeout!=="function"||typeof document==="undefined")return;setTimeout(()=>{
+ const c=document.querySelector(".el-confirm"),e=c||document.querySelector(".el-detail");
+ if(e&&e.scrollIntoView)e.scrollIntoView({block:"start",behavior:"instant"});
+ const t=ask&&c?c.querySelector("h3"):document.getElementById("el-detail-title");
+ if(t&&t.focus){if(t.tagName!=="BUTTON"&&!t.hasAttribute("tabindex"))t.setAttribute("tabindex","-1");t.focus({preventScroll:true})}},0)}
+function cdSel(k){CD.sel=k;CD.ask=null;render();cdReveal(false)}
+function cdAsk(k){CD.sel=k;CD.ask=k;render();cdReveal(true)}
 function cdCancel(){CD.ask=null;render()}
 function cdFile(k){CD.ask=null;setRun(k)}
 // the declared-candidate card is where a player looks for the campaign; bring the campaign tools into view instead of saying "below"
