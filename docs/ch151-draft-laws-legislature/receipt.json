@@ -1,6 +1,6 @@
 {
  "harness": "candidate-qa/ch151-draft-laws-legislature.cjs",
- "generatedAt": "2026-12-23T21:27:22.669Z",
+ "generatedAt": "2026-12-23T22:54:27.880Z",
  "base": "b76f931125477db4f5e2cbd51a1f94b59eca430a",
  "configs": [
   "1280x720-ts100",
@@ -8,7 +8,7 @@
   "1440x900-ts100",
   "1440x900-ts125"
  ],
- "checkCount": 384,
+ "checkCount": 418,
  "failureCount": 0,
  "failures": [],
  "screenshots": [
@@ -391,15 +391,15 @@
     "btns": [
      {
       "txt": "Open",
-      "top": 799,
-      "bottom": 836,
+      "top": 723,
+      "bottom": 760,
       "left": 772,
       "right": 837
      },
      {
       "txt": "Delete",
-      "top": 799,
-      "bottom": 836,
+      "top": 723,
+      "bottom": 760,
       "left": 840,
       "right": 914
      }
@@ -482,11 +482,11 @@
     },
     "tx": {
      "top": 398,
-     "bottom": 578,
+     "bottom": 562,
      "left": 208,
      "right": 932,
      "w": 724,
-     "h": 180
+     "h": 164
     },
     "actions": {
      "top": 201,
@@ -698,15 +698,15 @@
      "btns": [
       {
        "txt": "Open",
-       "top": 799,
-       "bottom": 836,
+       "top": 723,
+       "bottom": 760,
        "left": 772,
        "right": 837
       },
       {
        "txt": "Delete",
-       "top": 799,
-       "bottom": 836,
+       "top": 723,
+       "bottom": 760,
        "left": 840,
        "right": 914
       }
@@ -722,15 +722,15 @@
      "btns": [
       {
        "txt": "Open",
-       "top": 855,
-       "bottom": 892,
+       "top": 779,
+       "bottom": 816,
        "left": 772,
        "right": 837
       },
       {
        "txt": "Delete",
-       "top": 855,
-       "bottom": 892,
+       "top": 779,
+       "bottom": 816,
        "left": 840,
        "right": 914
       }
@@ -1430,27 +1430,27 @@
      "badges": 1,
      "items": [
       {
-       "cardTop": 1312,
-       "mlTop": 1510,
-       "mlBottom": 1534,
+       "cardTop": 1320,
+       "mlTop": 1518,
+       "mlBottom": 1542,
        "badge": false
       },
       {
-       "cardTop": 1312,
-       "mlTop": 1510,
-       "mlBottom": 1534,
+       "cardTop": 1320,
+       "mlTop": 1518,
+       "mlBottom": 1542,
        "badge": false
       },
       {
-       "cardTop": 1312,
-       "mlTop": 1510,
-       "mlBottom": 1534,
+       "cardTop": 1320,
+       "mlTop": 1518,
+       "mlBottom": 1542,
        "badge": true
       },
       {
-       "cardTop": 1312,
-       "mlTop": 1510,
-       "mlBottom": 1534,
+       "cardTop": 1320,
+       "mlTop": 1518,
+       "mlBottom": 1542,
        "badge": false
       }
      ]
@@ -1461,15 +1461,15 @@
      "badges": 0,
      "items": [
       {
-       "cardTop": 1544,
-       "mlTop": 1713,
-       "mlBottom": 1737,
+       "cardTop": 1552,
+       "mlTop": 1721,
+       "mlBottom": 1745,
        "badge": false
       },
       {
-       "cardTop": 1544,
-       "mlTop": 1713,
-       "mlBottom": 1737,
+       "cardTop": 1552,
+       "mlTop": 1721,
+       "mlBottom": 1745,
        "badge": false
       }
      ]
@@ -1674,6 +1674,272 @@
    }
   },
   {
+   "name": "[1280x720-ts100] Chamber figure numbers align on one baseline within each row",
+   "ok": true,
+   "detail": {
+    "rows": [
+     2,
+     2
+    ],
+    "numSpread": 0,
+    "cards": [
+     {
+      "txt": "Seats9932 D · 67 R",
+      "dtTop": 426,
+      "numTop": 456
+     },
+     {
+      "txt": "Majority50of 99 seats",
+      "dtTop": 426,
+      "numTop": 456
+     },
+     {
+      "txt": "Projected yea in committee",
+      "dtTop": 504,
+      "numTop": 534
+     },
+     {
+      "txt": "Your schedule4slots left t",
+      "dtTop": 504,
+      "numTop": 534
+     }
+    ]
+   }
+  },
+  {
+   "name": "[1280x720-ts100] base Chamber figure labels push numbers out of line proven",
+   "ok": true,
+   "detail": {
+    "numSpread": 15,
+    "cards": [
+     {
+      "txt": "Seats9932 D · 67 R",
+      "dtTop": 471,
+      "numTop": 486
+     },
+     {
+      "txt": "Majority50of 99 seats",
+      "dtTop": 471,
+      "numTop": 486
+     },
+     {
+      "txt": "Projected yea in committee",
+      "dtTop": 471,
+      "numTop": 501
+     },
+     {
+      "txt": "Your schedule4slots left t",
+      "dtTop": 564,
+      "numTop": 579
+     }
+    ]
+   }
+  },
+  {
+   "name": "[1280x720-ts100] Draft suggestion chips stay above the bottom bar in the first screen",
+   "ok": true,
+   "detail": {
+    "chips": 10,
+    "rows": [
+     6,
+     4
+    ],
+    "minH": 26,
+    "firstTop": 568,
+    "lastBottom": 621,
+    "mainBottom": 671,
+    "allInVp": true,
+    "hintVisible": false
+   }
+  },
+  {
+   "name": "[1280x720-ts100] base Draft suggestion rows are cut by the bottom bar proven",
+   "ok": true,
+   "detail": {
+    "chips": 10,
+    "rows": [
+     6,
+     4
+    ],
+    "minH": 34,
+    "firstTop": 763,
+    "lastBottom": 836,
+    "mainBottom": 671,
+    "allInVp": false,
+    "hintVisible": true
+   }
+  },
+  {
+   "name": "[1280x720-ts100] every Legislature disclosure summary meets the 24px target floor",
+   "ok": true,
+   "detail": [
+    {
+     "t": "History (1 event)",
+     "h": 28.3,
+     "vis": true
+    },
+    {
+     "t": "Names by recorded vote",
+     "h": 25.4,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 24,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 24,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 24,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 24,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 24,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 24,
+     "vis": true
+    },
+    {
+     "t": "Recently resolved and the legislative record",
+     "h": 26,
+     "vis": true
+    },
+    {
+     "t": "Full legislative record",
+     "h": 25.4,
+     "vis": true
+    },
+    {
+     "t": "Routine business in the State House1 bill ha",
+     "h": 26,
+     "vis": true
+    },
+    {
+     "t": "History (1 event)",
+     "h": 28.3,
+     "vis": true
+    }
+   ]
+  },
+  {
+   "name": "[1280x720-ts100] base Legislature record and history summaries fall below 24px proven",
+   "ok": true,
+   "detail": [
+    {
+     "t": "History (1 event)",
+     "h": 20.3,
+     "vis": true
+    },
+    {
+     "t": "Names by recorded vote",
+     "h": 17.4,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 15.4,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 15.4,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 15.4,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 15.4,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 15.4,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 15.4,
+     "vis": true
+    },
+    {
+     "t": "Recently resolved and the legislative record",
+     "h": 18,
+     "vis": true
+    },
+    {
+     "t": "Full legislative record",
+     "h": 17.4,
+     "vis": true
+    },
+    {
+     "t": "Routine business in the State House1 bill ha",
+     "h": 18,
+     "vis": true
+    },
+    {
+     "t": "History (1 event)",
+     "h": 20.3,
+     "vis": true
+    }
+   ]
+  },
+  {
+   "name": "[1280x720-ts100] History summary reads \"1 event\", not \"1 events\"",
+   "ok": true,
+   "detail": [
+    {
+     "t": "History (1 event)",
+     "h": 28.3,
+     "vis": true
+    },
+    {
+     "t": "History (1 event)",
+     "h": 28.3,
+     "vis": true
+    }
+   ]
+  },
+  {
+   "name": "[1280x720-ts100] Laws evidence disclosure meets the 24px target floor",
+   "ok": true,
+   "detail": [
+    {
+     "t": "What limits the evidence?",
+     "h": 29,
+     "vis": true
+    }
+   ]
+  },
+  {
+   "name": "[1280x720-ts100] base Laws evidence disclosure falls below 24px proven",
+   "ok": true,
+   "detail": [
+    {
+     "t": "What limits the evidence?",
+     "h": 21,
+     "vis": true
+    }
+   ]
+  },
+  {
    "name": "[1280x720-ts100] The Chamber figure cards sit inside their column in balanced rows",
    "ok": true,
    "detail": {
@@ -1686,7 +1952,31 @@
     "balanced": true,
     "inside": true,
     "projText": "Projected yea in committee16Classroom Capacity Act… · 17 of 33 needed",
-    "projClean": true
+    "projClean": true,
+    "numSpread": 0,
+    "aligned": true,
+    "cardsDetail": [
+     {
+      "txt": "Seats9932 D · 67 R",
+      "dtTop": 426,
+      "numTop": 456
+     },
+     {
+      "txt": "Majority50of 99 seats",
+      "dtTop": 426,
+      "numTop": 456
+     },
+     {
+      "txt": "Projected yea in committee",
+      "dtTop": 504,
+      "numTop": 534
+     },
+     {
+      "txt": "Your schedule4slots left t",
+      "dtTop": 504,
+      "numTop": 534
+     }
+    ]
    }
   },
   {
@@ -2402,7 +2692,7 @@
      ],
      [
       "filed",
-      "55c25d79"
+      "670737ca"
      ],
      [
       "final",
@@ -2420,7 +2710,7 @@
      ],
      [
       "filed",
-      "55c25d79"
+      "670737ca"
      ],
      [
       "final",
@@ -2474,15 +2764,15 @@
     "btns": [
      {
       "txt": "Open",
-      "top": 855,
-      "bottom": 897,
+      "top": 765,
+      "bottom": 807,
       "left": 751,
       "right": 825
      },
      {
       "txt": "Delete",
-      "top": 855,
-      "bottom": 897,
+      "top": 765,
+      "bottom": 807,
       "left": 829,
       "right": 914
      }
@@ -2528,14 +2818,14 @@
       {
        "txt": "Open",
        "top": 327,
-       "bottom": 369,
+       "bottom": 370,
        "left": 751,
        "right": 825
       },
       {
        "txt": "Delete",
        "top": 327,
-       "bottom": 369,
+       "bottom": 370,
        "left": 829,
        "right": 914
       }
@@ -2565,11 +2855,11 @@
     },
     "tx": {
      "top": 453,
-     "bottom": 633,
+     "bottom": 603,
      "left": 208,
      "right": 932,
      "w": 724,
-     "h": 180
+     "h": 150
     },
     "actions": {
      "top": 215,
@@ -2688,15 +2978,15 @@
      "btns": [
       {
        "txt": "Open",
-       "top": 327,
-       "bottom": 369,
+       "top": 298,
+       "bottom": 340,
        "left": 751,
        "right": 825
       },
       {
        "txt": "Delete",
-       "top": 327,
-       "bottom": 369,
+       "top": 298,
+       "bottom": 340,
        "left": 829,
        "right": 914
       }
@@ -2789,15 +3079,15 @@
      "btns": [
       {
        "txt": "Open",
-       "top": 855,
-       "bottom": 897,
+       "top": 765,
+       "bottom": 807,
        "left": 751,
        "right": 825
       },
       {
        "txt": "Delete",
-       "top": 855,
-       "bottom": 897,
+       "top": 765,
+       "bottom": 807,
        "left": 829,
        "right": 914
       }
@@ -2813,15 +3103,15 @@
      "btns": [
       {
        "txt": "Open",
-       "top": 926,
-       "bottom": 969,
+       "top": 837,
+       "bottom": 879,
        "left": 751,
        "right": 825
       },
       {
        "txt": "Delete",
-       "top": 926,
-       "bottom": 969,
+       "top": 837,
+       "bottom": 879,
        "left": 829,
        "right": 914
       }
@@ -3567,27 +3857,27 @@
      "badges": 1,
      "items": [
       {
-       "cardTop": 1417,
-       "mlTop": 1623,
-       "mlBottom": 1650,
+       "cardTop": 1425,
+       "mlTop": 1631,
+       "mlBottom": 1658,
        "badge": false
       },
       {
-       "cardTop": 1417,
-       "mlTop": 1623,
-       "mlBottom": 1650,
+       "cardTop": 1425,
+       "mlTop": 1631,
+       "mlBottom": 1658,
        "badge": false
       },
       {
-       "cardTop": 1417,
-       "mlTop": 1623,
-       "mlBottom": 1650,
+       "cardTop": 1425,
+       "mlTop": 1631,
+       "mlBottom": 1658,
        "badge": true
       },
       {
-       "cardTop": 1417,
-       "mlTop": 1623,
-       "mlBottom": 1650,
+       "cardTop": 1425,
+       "mlTop": 1631,
+       "mlBottom": 1658,
        "badge": false
       }
      ]
@@ -3598,15 +3888,15 @@
      "badges": 0,
      "items": [
       {
-       "cardTop": 1660,
-       "mlTop": 1833,
-       "mlBottom": 1860,
+       "cardTop": 1668,
+       "mlTop": 1841,
+       "mlBottom": 1868,
        "badge": false
       },
       {
-       "cardTop": 1660,
-       "mlTop": 1833,
-       "mlBottom": 1860,
+       "cardTop": 1668,
+       "mlTop": 1841,
+       "mlBottom": 1868,
        "badge": false
       }
      ]
@@ -3896,6 +4186,261 @@
    }
   },
   {
+   "name": "[1280x720-ts125] Chamber figure numbers align on one baseline within each row",
+   "ok": true,
+   "detail": {
+    "rows": [
+     2,
+     2
+    ],
+    "numSpread": 0,
+    "cards": [
+     {
+      "txt": "Seats9932 D · 67 R",
+      "dtTop": 372,
+      "numTop": 410
+     },
+     {
+      "txt": "Majority50of 99 seats",
+      "dtTop": 372,
+      "numTop": 410
+     },
+     {
+      "txt": "Projected yea in committee",
+      "dtTop": 461,
+      "numTop": 500
+     },
+     {
+      "txt": "Your schedule4slots left t",
+      "dtTop": 461,
+      "numTop": 500
+     }
+    ]
+   }
+  },
+  {
+   "name": "[1280x720-ts125] base Chamber figure labels push numbers out of line proven",
+   "ok": true,
+   "detail": {
+    "numSpread": 19,
+    "cards": [
+     {
+      "txt": "Seats9932 D · 67 R",
+      "dtTop": 412,
+      "numTop": 431
+     },
+     {
+      "txt": "Majority50of 99 seats",
+      "dtTop": 412,
+      "numTop": 431
+     },
+     {
+      "txt": "Projected yea in committee",
+      "dtTop": 412,
+      "numTop": 450
+     },
+     {
+      "txt": "Your schedule4slots left t",
+      "dtTop": 540,
+      "numTop": 559
+     }
+    ]
+   }
+  },
+  {
+   "name": "[1280x720-ts125] Draft suggestion chips stay above the bottom bar in the first screen",
+   "ok": true,
+   "detail": {
+    "chips": 10,
+    "rows": [
+     6,
+     4
+    ],
+    "minH": 26,
+    "firstTop": 610,
+    "lastBottom": 663,
+    "mainBottom": 669,
+    "allInVp": true,
+    "hintVisible": false
+   }
+  },
+  {
+   "name": "[1280x720-ts125] base Draft suggestion rows are cut by the bottom bar proven",
+   "ok": true,
+   "detail": {
+    "chips": 10,
+    "rows": [
+     6,
+     4
+    ],
+    "minH": 34,
+    "firstTop": 831,
+    "lastBottom": 904,
+    "mainBottom": 669,
+    "allInVp": false,
+    "hintVisible": true
+   }
+  },
+  {
+   "name": "[1280x720-ts125] every Legislature disclosure summary meets the 24px target floor",
+   "ok": true,
+   "detail": [
+    {
+     "t": "History (1 event)",
+     "h": 33.4,
+     "vis": true
+    },
+    {
+     "t": "Names by recorded vote",
+     "h": 25.4,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 27.2,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 27.2,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 27.2,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 27.2,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 27.2,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 27.2,
+     "vis": true
+    },
+    {
+     "t": "Recently resolved and the legislative record",
+     "h": 26,
+     "vis": true
+    },
+    {
+     "t": "Full legislative record",
+     "h": 25.4,
+     "vis": true
+    },
+    {
+     "t": "Routine business in the State House1 bill ha",
+     "h": 26,
+     "vis": true
+    },
+    {
+     "t": "History (1 event)",
+     "h": 33.4,
+     "vis": true
+    }
+   ]
+  },
+  {
+   "name": "[1280x720-ts125] base Legislature record and history summaries fall below 24px proven",
+   "ok": true,
+   "detail": [
+    {
+     "t": "History (1 event)",
+     "h": 25.4,
+     "vis": true
+    },
+    {
+     "t": "Names by recorded vote",
+     "h": 17.4,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 19.2,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 19.2,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 19.2,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 19.2,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 19.2,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 19.2,
+     "vis": true
+    },
+    {
+     "t": "Recently resolved and the legislative record",
+     "h": 18,
+     "vis": true
+    },
+    {
+     "t": "Full legislative record",
+     "h": 17.4,
+     "vis": true
+    },
+    {
+     "t": "Routine business in the State House1 bill ha",
+     "h": 18,
+     "vis": true
+    },
+    {
+     "t": "History (1 event)",
+     "h": 25.4,
+     "vis": true
+    }
+   ]
+  },
+  {
+   "name": "[1280x720-ts125] History summary reads \"1 event\", not \"1 events\"",
+   "ok": true,
+   "detail": [
+    {
+     "t": "History (1 event)",
+     "h": 33.4,
+     "vis": true
+    },
+    {
+     "t": "History (1 event)",
+     "h": 33.4,
+     "vis": true
+    }
+   ]
+  },
+  {
+   "name": "[1280x720-ts125] Laws evidence disclosure meets the 24px target floor",
+   "ok": true,
+   "detail": [
+    {
+     "t": "What limits the evidence?",
+     "h": 34.3,
+     "vis": true
+    }
+   ]
+  },
+  {
    "name": "[1280x720-ts125] The Chamber figure cards sit inside their column in balanced rows",
    "ok": true,
    "detail": {
@@ -3908,7 +4453,31 @@
     "balanced": true,
     "inside": true,
     "projText": "Projected yea in committee16Classroom Capacity Act… · 17 of 33 needed",
-    "projClean": true
+    "projClean": true,
+    "numSpread": 0,
+    "aligned": true,
+    "cardsDetail": [
+     {
+      "txt": "Seats9932 D · 67 R",
+      "dtTop": 372,
+      "numTop": 410
+     },
+     {
+      "txt": "Majority50of 99 seats",
+      "dtTop": 372,
+      "numTop": 410
+     },
+     {
+      "txt": "Projected yea in committee",
+      "dtTop": 461,
+      "numTop": 500
+     },
+     {
+      "txt": "Your schedule4slots left t",
+      "dtTop": 461,
+      "numTop": 500
+     }
+    ]
    }
   },
   {
@@ -4718,7 +5287,7 @@
      ],
      [
       "filed",
-      "55c25d79"
+      "670737ca"
      ],
      [
       "final",
@@ -4736,7 +5305,7 @@
      ],
      [
       "filed",
-      "55c25d79"
+      "670737ca"
      ],
      [
       "final",
@@ -4762,15 +5331,15 @@
     "btns": [
      {
       "txt": "Open",
-      "top": 1013,
-      "bottom": 1050,
+      "top": 937,
+      "bottom": 974,
       "left": 908,
       "right": 973
      },
      {
       "txt": "Delete",
-      "top": 1013,
-      "bottom": 1050,
+      "top": 937,
+      "bottom": 974,
       "left": 976,
       "right": 1050
      }
@@ -4791,15 +5360,15 @@
      "btns": [
       {
        "txt": "Open",
-       "top": 502,
-       "bottom": 539,
+       "top": 501,
+       "bottom": 538,
        "left": 908,
        "right": 973
       },
       {
        "txt": "Delete",
-       "top": 502,
-       "bottom": 539,
+       "top": 501,
+       "bottom": 538,
        "left": 976,
        "right": 1050
       }
@@ -4815,15 +5384,15 @@
      "btns": [
       {
        "txt": "Open",
-       "top": 558,
-       "bottom": 595,
+       "top": 557,
+       "bottom": 594,
        "left": 908,
        "right": 973
       },
       {
        "txt": "Delete",
-       "top": 558,
-       "bottom": 595,
+       "top": 557,
+       "bottom": 594,
        "left": 976,
        "right": 1050
       }
@@ -4853,11 +5422,11 @@
     },
     "tx": {
      "top": 567,
-     "bottom": 792,
+     "bottom": 776,
      "left": 224,
      "right": 1068,
      "w": 844,
-     "h": 225
+     "h": 209
     },
     "actions": {
      "top": 328,
@@ -4950,15 +5519,15 @@
      "btns": [
       {
        "txt": "Open",
-       "top": 558,
-       "bottom": 595,
+       "top": 557,
+       "bottom": 594,
        "left": 908,
        "right": 973
       },
       {
        "txt": "Delete",
-       "top": 558,
-       "bottom": 595,
+       "top": 557,
+       "bottom": 594,
        "left": 976,
        "right": 1050
       }
@@ -5051,15 +5620,15 @@
      "btns": [
       {
        "txt": "Open",
-       "top": 1013,
-       "bottom": 1050,
+       "top": 937,
+       "bottom": 974,
        "left": 908,
        "right": 973
       },
       {
        "txt": "Delete",
-       "top": 1013,
-       "bottom": 1050,
+       "top": 937,
+       "bottom": 974,
        "left": 976,
        "right": 1050
       }
@@ -5075,15 +5644,15 @@
      "btns": [
       {
        "txt": "Open",
-       "top": 1069,
-       "bottom": 1106,
+       "top": 993,
+       "bottom": 1030,
        "left": 908,
        "right": 973
       },
       {
        "txt": "Delete",
-       "top": 1069,
-       "bottom": 1106,
+       "top": 993,
+       "bottom": 1030,
        "left": 976,
        "right": 1050
       }
@@ -5783,27 +6352,27 @@
      "badges": 1,
      "items": [
       {
-       "cardTop": 1280,
-       "mlTop": 1461,
-       "mlBottom": 1485,
+       "cardTop": 1288,
+       "mlTop": 1469,
+       "mlBottom": 1493,
        "badge": false
       },
       {
-       "cardTop": 1280,
-       "mlTop": 1461,
-       "mlBottom": 1485,
+       "cardTop": 1288,
+       "mlTop": 1469,
+       "mlBottom": 1493,
        "badge": false
       },
       {
-       "cardTop": 1280,
-       "mlTop": 1461,
-       "mlBottom": 1485,
+       "cardTop": 1288,
+       "mlTop": 1469,
+       "mlBottom": 1493,
        "badge": true
       },
       {
-       "cardTop": 1280,
-       "mlTop": 1461,
-       "mlBottom": 1485,
+       "cardTop": 1288,
+       "mlTop": 1469,
+       "mlBottom": 1493,
        "badge": false
       }
      ]
@@ -5814,15 +6383,15 @@
      "badges": 0,
      "items": [
       {
-       "cardTop": 1495,
-       "mlTop": 1664,
-       "mlBottom": 1688,
+       "cardTop": 1503,
+       "mlTop": 1672,
+       "mlBottom": 1696,
        "badge": false
       },
       {
-       "cardTop": 1495,
-       "mlTop": 1664,
-       "mlBottom": 1688,
+       "cardTop": 1503,
+       "mlTop": 1672,
+       "mlBottom": 1696,
        "badge": false
       }
      ]
@@ -6027,6 +6596,271 @@
    }
   },
   {
+   "name": "[1440x900-ts100] Chamber figure numbers align on one baseline within each row",
+   "ok": true,
+   "detail": {
+    "rows": [
+     4
+    ],
+    "numSpread": 0,
+    "cards": [
+     {
+      "txt": "Seats9932 D · 67 R",
+      "dtTop": 577,
+      "numTop": 607
+     },
+     {
+      "txt": "Majority50of 99 seats",
+      "dtTop": 577,
+      "numTop": 607
+     },
+     {
+      "txt": "Projected yea in committee",
+      "dtTop": 577,
+      "numTop": 607
+     },
+     {
+      "txt": "Your schedule4slots left t",
+      "dtTop": 577,
+      "numTop": 607
+     }
+    ]
+   }
+  },
+  {
+   "name": "[1440x900-ts100] base Chamber figure labels push numbers out of line proven",
+   "ok": true,
+   "detail": {
+    "numSpread": 15,
+    "cards": [
+     {
+      "txt": "Seats9932 D · 67 R",
+      "dtTop": 622,
+      "numTop": 637
+     },
+     {
+      "txt": "Majority50of 99 seats",
+      "dtTop": 622,
+      "numTop": 637
+     },
+     {
+      "txt": "Projected yea in committee",
+      "dtTop": 622,
+      "numTop": 652
+     },
+     {
+      "txt": "Your schedule4slots left t",
+      "dtTop": 622,
+      "numTop": 637
+     }
+    ]
+   }
+  },
+  {
+   "name": "[1440x900-ts100] Draft suggestion chips stay above the bottom bar in the first screen",
+   "ok": true,
+   "detail": {
+    "chips": 10,
+    "rows": [
+     8,
+     2
+    ],
+    "minH": 26,
+    "firstTop": 782,
+    "lastBottom": 835,
+    "mainBottom": 851,
+    "allInVp": true,
+    "hintVisible": false
+   }
+  },
+  {
+   "name": "[1440x900-ts100] base Draft suggestion rows are cut by the bottom bar proven",
+   "ok": true,
+   "detail": {
+    "chips": 10,
+    "rows": [
+     7,
+     3
+    ],
+    "minH": 34,
+    "firstTop": 808,
+    "lastBottom": 881,
+    "mainBottom": 851,
+    "allInVp": false,
+    "hintVisible": true
+   }
+  },
+  {
+   "name": "[1440x900-ts100] every Legislature disclosure summary meets the 24px target floor",
+   "ok": true,
+   "detail": [
+    {
+     "t": "History (1 event)",
+     "h": 28.3,
+     "vis": true
+    },
+    {
+     "t": "Names by recorded vote",
+     "h": 25.4,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 24,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 24,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 24,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 24,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 24,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 24,
+     "vis": true
+    },
+    {
+     "t": "Recently resolved and the legislative record",
+     "h": 26,
+     "vis": true
+    },
+    {
+     "t": "Full legislative record",
+     "h": 25.4,
+     "vis": true
+    },
+    {
+     "t": "Routine business in the State House1 bill ha",
+     "h": 26,
+     "vis": true
+    },
+    {
+     "t": "History (1 event)",
+     "h": 28.3,
+     "vis": true
+    }
+   ]
+  },
+  {
+   "name": "[1440x900-ts100] base Legislature record and history summaries fall below 24px proven",
+   "ok": true,
+   "detail": [
+    {
+     "t": "History (1 event)",
+     "h": 20.3,
+     "vis": true
+    },
+    {
+     "t": "Names by recorded vote",
+     "h": 17.4,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 15.4,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 15.4,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 15.4,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 15.4,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 15.4,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 15.4,
+     "vis": true
+    },
+    {
+     "t": "Recently resolved and the legislative record",
+     "h": 18,
+     "vis": true
+    },
+    {
+     "t": "Full legislative record",
+     "h": 17.4,
+     "vis": true
+    },
+    {
+     "t": "Routine business in the State House1 bill ha",
+     "h": 18,
+     "vis": true
+    },
+    {
+     "t": "History (1 event)",
+     "h": 20.3,
+     "vis": true
+    }
+   ]
+  },
+  {
+   "name": "[1440x900-ts100] History summary reads \"1 event\", not \"1 events\"",
+   "ok": true,
+   "detail": [
+    {
+     "t": "History (1 event)",
+     "h": 28.3,
+     "vis": true
+    },
+    {
+     "t": "History (1 event)",
+     "h": 28.3,
+     "vis": true
+    }
+   ]
+  },
+  {
+   "name": "[1440x900-ts100] Laws evidence disclosure meets the 24px target floor",
+   "ok": true,
+   "detail": [
+    {
+     "t": "What limits the evidence?",
+     "h": 29,
+     "vis": true
+    }
+   ]
+  },
+  {
+   "name": "[1440x900-ts100] base Laws evidence disclosure falls below 24px proven",
+   "ok": true,
+   "detail": [
+    {
+     "t": "What limits the evidence?",
+     "h": 21,
+     "vis": true
+    }
+   ]
+  },
+  {
    "name": "[1440x900-ts100] The Chamber figure cards sit inside their column in balanced rows",
    "ok": true,
    "detail": {
@@ -6038,7 +6872,31 @@
     "balanced": true,
     "inside": true,
     "projText": "Projected yea in committee16Classroom Capacity Act… · 17 of 33 needed",
-    "projClean": true
+    "projClean": true,
+    "numSpread": 0,
+    "aligned": true,
+    "cardsDetail": [
+     {
+      "txt": "Seats9932 D · 67 R",
+      "dtTop": 577,
+      "numTop": 607
+     },
+     {
+      "txt": "Majority50of 99 seats",
+      "dtTop": 577,
+      "numTop": 607
+     },
+     {
+      "txt": "Projected yea in committee",
+      "dtTop": 577,
+      "numTop": 607
+     },
+     {
+      "txt": "Your schedule4slots left t",
+      "dtTop": 577,
+      "numTop": 607
+     }
+    ]
    }
   },
   {
@@ -6704,7 +7562,7 @@
      ],
      [
       "filed",
-      "55c25d79"
+      "670737ca"
      ],
      [
       "final",
@@ -6722,7 +7580,7 @@
      ],
      [
       "filed",
-      "55c25d79"
+      "670737ca"
      ],
      [
       "final",
@@ -6748,15 +7606,15 @@
     "btns": [
      {
       "txt": "Open",
-      "top": 1053,
-      "bottom": 1096,
+      "top": 938,
+      "bottom": 980,
       "left": 887,
       "right": 961
      },
      {
       "txt": "Delete",
-      "top": 1053,
-      "bottom": 1096,
+      "top": 938,
+      "bottom": 980,
       "left": 965,
       "right": 1050
      }
@@ -6777,14 +7635,14 @@
      "btns": [
       {
        "txt": "Open",
-       "top": 456,
+       "top": 457,
        "bottom": 499,
        "left": 887,
        "right": 961
       },
       {
        "txt": "Delete",
-       "top": 456,
+       "top": 457,
        "bottom": 499,
        "left": 965,
        "right": 1050
@@ -6839,11 +7697,11 @@
     },
     "tx": {
      "top": 606,
-     "bottom": 831,
+     "bottom": 775,
      "left": 224,
      "right": 1068,
      "w": 844,
-     "h": 225
+     "h": 169
     },
     "actions": {
      "top": 349,
@@ -6944,14 +7802,14 @@
      "btns": [
       {
        "txt": "Open",
-       "top": 507,
+       "top": 508,
        "bottom": 550,
        "left": 887,
        "right": 961
       },
       {
        "txt": "Delete",
-       "top": 507,
+       "top": 508,
        "bottom": 550,
        "left": 965,
        "right": 1050
@@ -7045,15 +7903,15 @@
      "btns": [
       {
        "txt": "Open",
-       "top": 1053,
-       "bottom": 1096,
+       "top": 938,
+       "bottom": 980,
        "left": 887,
        "right": 961
       },
       {
        "txt": "Delete",
-       "top": 1053,
-       "bottom": 1096,
+       "top": 938,
+       "bottom": 980,
        "left": 965,
        "right": 1050
       }
@@ -7069,15 +7927,15 @@
      "btns": [
       {
        "txt": "Open",
-       "top": 1115,
-       "bottom": 1157,
+       "top": 999,
+       "bottom": 1041,
        "left": 887,
        "right": 961
       },
       {
        "txt": "Delete",
-       "top": 1115,
-       "bottom": 1157,
+       "top": 999,
+       "bottom": 1041,
        "left": 965,
        "right": 1050
       }
@@ -7778,27 +8636,27 @@
      "badges": 1,
      "items": [
       {
-       "cardTop": 1385,
-       "mlTop": 1574,
-       "mlBottom": 1601,
+       "cardTop": 1393,
+       "mlTop": 1582,
+       "mlBottom": 1609,
        "badge": false
       },
       {
-       "cardTop": 1385,
-       "mlTop": 1574,
-       "mlBottom": 1601,
+       "cardTop": 1393,
+       "mlTop": 1582,
+       "mlBottom": 1609,
        "badge": false
       },
       {
-       "cardTop": 1385,
-       "mlTop": 1574,
-       "mlBottom": 1601,
+       "cardTop": 1393,
+       "mlTop": 1582,
+       "mlBottom": 1609,
        "badge": true
       },
       {
-       "cardTop": 1385,
-       "mlTop": 1574,
-       "mlBottom": 1601,
+       "cardTop": 1393,
+       "mlTop": 1582,
+       "mlBottom": 1609,
        "badge": false
       }
      ]
@@ -7809,15 +8667,15 @@
      "badges": 0,
      "items": [
       {
-       "cardTop": 1611,
-       "mlTop": 1784,
-       "mlBottom": 1811,
+       "cardTop": 1619,
+       "mlTop": 1792,
+       "mlBottom": 1819,
        "badge": false
       },
       {
-       "cardTop": 1611,
-       "mlTop": 1784,
-       "mlBottom": 1811,
+       "cardTop": 1619,
+       "mlTop": 1792,
+       "mlBottom": 1819,
        "badge": false
       }
      ]
@@ -8034,6 +8892,260 @@
    }
   },
   {
+   "name": "[1440x900-ts125] Chamber figure numbers align on one baseline within each row",
+   "ok": true,
+   "detail": {
+    "rows": [
+     4
+    ],
+    "numSpread": 0,
+    "cards": [
+     {
+      "txt": "Seats9932 D · 67 R",
+      "dtTop": 539,
+      "numTop": 577
+     },
+     {
+      "txt": "Majority50of 99 seats",
+      "dtTop": 539,
+      "numTop": 577
+     },
+     {
+      "txt": "Projected yea in committee",
+      "dtTop": 539,
+      "numTop": 577
+     },
+     {
+      "txt": "Your schedule4slots left t",
+      "dtTop": 539,
+      "numTop": 577
+     }
+    ]
+   }
+  },
+  {
+   "name": "[1440x900-ts125] base Chamber figure labels push numbers out of line proven",
+   "ok": true,
+   "detail": {
+    "numSpread": 19,
+    "cards": [
+     {
+      "txt": "Seats9932 D · 67 R",
+      "dtTop": 604,
+      "numTop": 623
+     },
+     {
+      "txt": "Majority50of 99 seats",
+      "dtTop": 604,
+      "numTop": 623
+     },
+     {
+      "txt": "Projected yea in committee",
+      "dtTop": 604,
+      "numTop": 642
+     },
+     {
+      "txt": "Your schedule4slots left t",
+      "dtTop": 604,
+      "numTop": 623
+     }
+    ]
+   }
+  },
+  {
+   "name": "[1440x900-ts125] Draft suggestion chips stay above the bottom bar in the first screen",
+   "ok": true,
+   "detail": {
+    "chips": 10,
+    "rows": [
+     8,
+     2
+    ],
+    "minH": 26,
+    "firstTop": 782,
+    "lastBottom": 835,
+    "mainBottom": 849,
+    "allInVp": true,
+    "hintVisible": false
+   }
+  },
+  {
+   "name": "[1440x900-ts125] base Draft suggestion rows are cut by the bottom bar proven",
+   "ok": true,
+   "detail": {
+    "chips": 10,
+    "rows": [
+     7,
+     3
+    ],
+    "minH": 34,
+    "firstTop": 848,
+    "lastBottom": 921,
+    "mainBottom": 849,
+    "allInVp": false,
+    "hintVisible": true
+   }
+  },
+  {
+   "name": "[1440x900-ts125] every Legislature disclosure summary meets the 24px target floor",
+   "ok": true,
+   "detail": [
+    {
+     "t": "History (1 event)",
+     "h": 33.4,
+     "vis": true
+    },
+    {
+     "t": "Names by recorded vote",
+     "h": 25.4,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 27.2,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 27.2,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 27.2,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 27.2,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 27.2,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 27.2,
+     "vis": true
+    },
+    {
+     "t": "Recently resolved and the legislative record",
+     "h": 26,
+     "vis": true
+    },
+    {
+     "t": "Full legislative record",
+     "h": 25.4,
+     "vis": true
+    },
+    {
+     "t": "Routine business in the State House1 bill ha",
+     "h": 26,
+     "vis": true
+    },
+    {
+     "t": "History (1 event)",
+     "h": 33.4,
+     "vis": true
+    }
+   ]
+  },
+  {
+   "name": "[1440x900-ts125] base Legislature record and history summaries fall below 24px proven",
+   "ok": true,
+   "detail": [
+    {
+     "t": "History (1 event)",
+     "h": 25.4,
+     "vis": true
+    },
+    {
+     "t": "Names by recorded vote",
+     "h": 17.4,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 19.2,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 19.2,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 19.2,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 19.2,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 19.2,
+     "vis": true
+    },
+    {
+     "t": "Members (33)",
+     "h": 19.2,
+     "vis": true
+    },
+    {
+     "t": "Recently resolved and the legislative record",
+     "h": 18,
+     "vis": true
+    },
+    {
+     "t": "Full legislative record",
+     "h": 17.4,
+     "vis": true
+    },
+    {
+     "t": "Routine business in the State House1 bill ha",
+     "h": 18,
+     "vis": true
+    },
+    {
+     "t": "History (1 event)",
+     "h": 25.4,
+     "vis": true
+    }
+   ]
+  },
+  {
+   "name": "[1440x900-ts125] History summary reads \"1 event\", not \"1 events\"",
+   "ok": true,
+   "detail": [
+    {
+     "t": "History (1 event)",
+     "h": 33.4,
+     "vis": true
+    },
+    {
+     "t": "History (1 event)",
+     "h": 33.4,
+     "vis": true
+    }
+   ]
+  },
+  {
+   "name": "[1440x900-ts125] Laws evidence disclosure meets the 24px target floor",
+   "ok": true,
+   "detail": [
+    {
+     "t": "What limits the evidence?",
+     "h": 34.3,
+     "vis": true
+    }
+   ]
+  },
+  {
    "name": "[1440x900-ts125] The Chamber figure cards sit inside their column in balanced rows",
    "ok": true,
    "detail": {
@@ -8045,7 +9157,31 @@
     "balanced": true,
     "inside": true,
     "projText": "Projected yea in committee16Classroom Capacity Act… · 17 of 33 needed",
-    "projClean": true
+    "projClean": true,
+    "numSpread": 0,
+    "aligned": true,
+    "cardsDetail": [
+     {
+      "txt": "Seats9932 D · 67 R",
+      "dtTop": 539,
+      "numTop": 577
+     },
+     {
+      "txt": "Majority50of 99 seats",
+      "dtTop": 539,
+      "numTop": 577
+     },
+     {
+      "txt": "Projected yea in committee",
+      "dtTop": 539,
+      "numTop": 577
+     },
+     {
+      "txt": "Your schedule4slots left t",
+      "dtTop": 539,
+      "numTop": 577
+     }
+    ]
    }
   },
   {
@@ -8711,7 +9847,7 @@
      ],
      [
       "filed",
-      "55c25d79"
+      "670737ca"
      ],
      [
       "final",
@@ -8729,7 +9865,7 @@
      ],
      [
       "filed",
-      "55c25d79"
+      "670737ca"
      ],
      [
       "final",
@@ -9173,7 +10309,7 @@
       "saveLen": 683195,
       "saveHash": "ad8fa1b5",
       "rng": 171745182,
-      "viewHash": "55c25d79",
+      "viewHash": "670737ca",
       "tab": "Legislature"
      },
      {
@@ -9355,6 +10491,19 @@
       "w": 700,
       "h": 32
      }
+    },
+    "tplGeom": {
+     "chips": 10,
+     "rows": [
+      6,
+      4
+     ],
+     "minH": 34,
+     "firstTop": 763,
+     "lastBottom": 836,
+     "mainBottom": 671,
+     "allInVp": false,
+     "hintVisible": true
     },
     "savedRows": [
      {
@@ -9721,7 +10870,31 @@
      "balanced": false,
      "inside": true,
      "projText": "Projected yea in committee16Classroom Capacity Act… · 17 of 33 needed",
-     "projClean": true
+     "projClean": true,
+     "numSpread": 15,
+     "aligned": false,
+     "cardsDetail": [
+      {
+       "txt": "Seats9932 D · 67 R",
+       "dtTop": 471,
+       "numTop": 486
+      },
+      {
+       "txt": "Majority50of 99 seats",
+       "dtTop": 471,
+       "numTop": 486
+      },
+      {
+       "txt": "Projected yea in committee",
+       "dtTop": 471,
+       "numTop": 501
+      },
+      {
+       "txt": "Your schedule4slots left t",
+       "dtTop": 564,
+       "numTop": 579
+      }
+     ]
     },
     "chamberCue": {
      "id": "lgx-tab-SH",
@@ -9822,6 +10995,68 @@
      "open": true,
      "rows": 1
     },
+    "lgxSummaries": [
+     {
+      "t": "History (1 event)",
+      "h": 20.3,
+      "vis": true
+     },
+     {
+      "t": "Names by recorded vote",
+      "h": 17.4,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 15.4,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 15.4,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 15.4,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 15.4,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 15.4,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 15.4,
+      "vis": true
+     },
+     {
+      "t": "Recently resolved and the legislative record",
+      "h": 18,
+      "vis": true
+     },
+     {
+      "t": "Full legislative record",
+      "h": 17.4,
+      "vis": true
+     },
+     {
+      "t": "Routine business in the State House1 bill ha",
+      "h": 18,
+      "vis": true
+     },
+     {
+      "t": "History (1 event)",
+      "h": 20.3,
+      "vis": true
+     }
+    ],
     "stgAll": [
      {
       "title": "Classroom Capacity Act of the Current Se",
@@ -10057,6 +11292,13 @@
      "activeTag": "SUMMARY",
      "activeTxt": "Measured outcomes and laws passed withou"
     },
+    "lawsTargets": [
+     {
+      "t": "What limits the evidence?",
+      "h": 21,
+      "vis": true
+     }
+    ],
     "tabLawsGo": "Legislature",
     "savedRowsAfterSave": [
      {
@@ -10619,7 +11861,7 @@
       "saveLen": 683195,
       "saveHash": "ad8fa1b5",
       "rng": 171745182,
-      "viewHash": "55c25d79",
+      "viewHash": "670737ca",
       "tab": "Legislature"
      },
      {
@@ -10747,11 +11989,11 @@
      },
      "tx": {
       "top": 398,
-      "bottom": 578,
+      "bottom": 562,
       "left": 208,
       "right": 932,
       "w": 724,
-      "h": 180
+      "h": 164
      },
      "txFont": 15,
      "labelFont": 12,
@@ -10802,6 +12044,19 @@
       "h": 28
      }
     },
+    "tplGeom": {
+     "chips": 10,
+     "rows": [
+      6,
+      4
+     ],
+     "minH": 26,
+     "firstTop": 568,
+     "lastBottom": 621,
+     "mainBottom": 671,
+     "allInVp": true,
+     "hintVisible": false
+    },
     "savedRows": [
      {
       "openNow": true,
@@ -10809,15 +12064,15 @@
       "btns": [
        {
         "txt": "Open",
-        "top": 799,
-        "bottom": 836,
+        "top": 723,
+        "bottom": 760,
         "left": 772,
         "right": 837
        },
        {
         "txt": "Delete",
-        "top": 799,
-        "bottom": 836,
+        "top": 723,
+        "bottom": 760,
         "left": 840,
         "right": 914
        }
@@ -10833,15 +12088,15 @@
       "btns": [
        {
         "txt": "Open",
-        "top": 855,
-        "bottom": 892,
+        "top": 779,
+        "bottom": 816,
         "left": 772,
         "right": 837
        },
        {
         "txt": "Delete",
-        "top": 855,
-        "bottom": 892,
+        "top": 779,
+        "bottom": 816,
         "left": 840,
         "right": 914
        }
@@ -11015,27 +12270,27 @@
       "badges": 1,
       "items": [
        {
-        "cardTop": 1312,
-        "mlTop": 1510,
-        "mlBottom": 1534,
+        "cardTop": 1320,
+        "mlTop": 1518,
+        "mlBottom": 1542,
         "badge": false
        },
        {
-        "cardTop": 1312,
-        "mlTop": 1510,
-        "mlBottom": 1534,
+        "cardTop": 1320,
+        "mlTop": 1518,
+        "mlBottom": 1542,
         "badge": false
        },
        {
-        "cardTop": 1312,
-        "mlTop": 1510,
-        "mlBottom": 1534,
+        "cardTop": 1320,
+        "mlTop": 1518,
+        "mlBottom": 1542,
         "badge": true
        },
        {
-        "cardTop": 1312,
-        "mlTop": 1510,
-        "mlBottom": 1534,
+        "cardTop": 1320,
+        "mlTop": 1518,
+        "mlBottom": 1542,
         "badge": false
        }
       ]
@@ -11046,15 +12301,15 @@
       "badges": 0,
       "items": [
        {
-        "cardTop": 1544,
-        "mlTop": 1713,
-        "mlBottom": 1737,
+        "cardTop": 1552,
+        "mlTop": 1721,
+        "mlBottom": 1745,
         "badge": false
        },
        {
-        "cardTop": 1544,
-        "mlTop": 1713,
-        "mlBottom": 1737,
+        "cardTop": 1552,
+        "mlTop": 1721,
+        "mlBottom": 1745,
         "badge": false
        }
       ]
@@ -11163,7 +12418,31 @@
      "balanced": true,
      "inside": true,
      "projText": "Projected yea in committee16Classroom Capacity Act… · 17 of 33 needed",
-     "projClean": true
+     "projClean": true,
+     "numSpread": 0,
+     "aligned": true,
+     "cardsDetail": [
+      {
+       "txt": "Seats9932 D · 67 R",
+       "dtTop": 426,
+       "numTop": 456
+      },
+      {
+       "txt": "Majority50of 99 seats",
+       "dtTop": 426,
+       "numTop": 456
+      },
+      {
+       "txt": "Projected yea in committee",
+       "dtTop": 504,
+       "numTop": 534
+      },
+      {
+       "txt": "Your schedule4slots left t",
+       "dtTop": 504,
+       "numTop": 534
+      }
+     ]
     },
     "chamberCue": {
      "id": "lgx-tab-SH",
@@ -11264,6 +12543,68 @@
      "open": true,
      "rows": 1
     },
+    "lgxSummaries": [
+     {
+      "t": "History (1 event)",
+      "h": 28.3,
+      "vis": true
+     },
+     {
+      "t": "Names by recorded vote",
+      "h": 25.4,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 24,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 24,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 24,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 24,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 24,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 24,
+      "vis": true
+     },
+     {
+      "t": "Recently resolved and the legislative record",
+      "h": 26,
+      "vis": true
+     },
+     {
+      "t": "Full legislative record",
+      "h": 25.4,
+      "vis": true
+     },
+     {
+      "t": "Routine business in the State House1 bill ha",
+      "h": 26,
+      "vis": true
+     },
+     {
+      "t": "History (1 event)",
+      "h": 28.3,
+      "vis": true
+     }
+    ],
     "stgAll": [
      {
       "title": "Classroom Capacity Act of the Current Se",
@@ -11495,6 +12836,13 @@
      "activeTag": "SUMMARY",
      "activeTxt": "Measured outcomes and laws passed withou"
     },
+    "lawsTargets": [
+     {
+      "t": "What limits the evidence?",
+      "h": 29,
+      "vis": true
+     }
+    ],
     "tabLawsGo": "Legislature",
     "savedRowsAfterSave": [
      {
@@ -12059,7 +13407,7 @@
       "saveLen": 683195,
       "saveHash": "ad8fa1b5",
       "rng": 171745182,
-      "viewHash": "55c25d79",
+      "viewHash": "670737ca",
       "tab": "Legislature"
      },
      {
@@ -12241,6 +13589,19 @@
       "w": 700,
       "h": 32
      }
+    },
+    "tplGeom": {
+     "chips": 10,
+     "rows": [
+      6,
+      4
+     ],
+     "minH": 34,
+     "firstTop": 831,
+     "lastBottom": 904,
+     "mainBottom": 669,
+     "allInVp": false,
+     "hintVisible": true
     },
     "savedRows": [
      {
@@ -12608,7 +13969,31 @@
      "balanced": false,
      "inside": true,
      "projText": "Projected yea in committee16Classroom Capacity Act… · 17 of 33 needed",
-     "projClean": true
+     "projClean": true,
+     "numSpread": 19,
+     "aligned": false,
+     "cardsDetail": [
+      {
+       "txt": "Seats9932 D · 67 R",
+       "dtTop": 412,
+       "numTop": 431
+      },
+      {
+       "txt": "Majority50of 99 seats",
+       "dtTop": 412,
+       "numTop": 431
+      },
+      {
+       "txt": "Projected yea in committee",
+       "dtTop": 412,
+       "numTop": 450
+      },
+      {
+       "txt": "Your schedule4slots left t",
+       "dtTop": 540,
+       "numTop": 559
+      }
+     ]
     },
     "chamberCue": {
      "id": "lgx-tab-SH",
@@ -12709,6 +14094,68 @@
      "open": true,
      "rows": 1
     },
+    "lgxSummaries": [
+     {
+      "t": "History (1 event)",
+      "h": 25.4,
+      "vis": true
+     },
+     {
+      "t": "Names by recorded vote",
+      "h": 17.4,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 19.2,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 19.2,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 19.2,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 19.2,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 19.2,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 19.2,
+      "vis": true
+     },
+     {
+      "t": "Recently resolved and the legislative record",
+      "h": 18,
+      "vis": true
+     },
+     {
+      "t": "Full legislative record",
+      "h": 17.4,
+      "vis": true
+     },
+     {
+      "t": "Routine business in the State House1 bill ha",
+      "h": 18,
+      "vis": true
+     },
+     {
+      "t": "History (1 event)",
+      "h": 25.4,
+      "vis": true
+     }
+    ],
     "stgAll": [
      {
       "title": "Classroom Capacity Act of the Current Se",
@@ -12949,6 +14396,13 @@
      "activeTag": "SUMMARY",
      "activeTxt": "Measured outcomes and laws passed withou"
     },
+    "lawsTargets": [
+     {
+      "t": "What limits the evidence?",
+      "h": 26.3,
+      "vis": true
+     }
+    ],
     "tabLawsGo": "Legislature",
     "savedRowsAfterSave": [
      {
@@ -13511,7 +14965,7 @@
       "saveLen": 683195,
       "saveHash": "ad8fa1b5",
       "rng": 171745182,
-      "viewHash": "55c25d79",
+      "viewHash": "670737ca",
       "tab": "Legislature"
      },
      {
@@ -13639,11 +15093,11 @@
      },
      "tx": {
       "top": 453,
-      "bottom": 633,
+      "bottom": 603,
       "left": 208,
       "right": 932,
       "w": 724,
-      "h": 180
+      "h": 150
      },
      "txFont": 15,
      "labelFont": 15,
@@ -13694,6 +15148,19 @@
       "h": 28
      }
     },
+    "tplGeom": {
+     "chips": 10,
+     "rows": [
+      6,
+      4
+     ],
+     "minH": 26,
+     "firstTop": 610,
+     "lastBottom": 663,
+     "mainBottom": 669,
+     "allInVp": true,
+     "hintVisible": false
+    },
     "savedRows": [
      {
       "openNow": true,
@@ -13701,15 +15168,15 @@
       "btns": [
        {
         "txt": "Open",
-        "top": 855,
-        "bottom": 897,
+        "top": 765,
+        "bottom": 807,
         "left": 751,
         "right": 825
        },
        {
         "txt": "Delete",
-        "top": 855,
-        "bottom": 897,
+        "top": 765,
+        "bottom": 807,
         "left": 829,
         "right": 914
        }
@@ -13725,15 +15192,15 @@
       "btns": [
        {
         "txt": "Open",
-        "top": 926,
-        "bottom": 969,
+        "top": 837,
+        "bottom": 879,
         "left": 751,
         "right": 825
        },
        {
         "txt": "Delete",
-        "top": 926,
-        "bottom": 969,
+        "top": 837,
+        "bottom": 879,
         "left": 829,
         "right": 914
        }
@@ -13907,27 +15374,27 @@
       "badges": 1,
       "items": [
        {
-        "cardTop": 1417,
-        "mlTop": 1623,
-        "mlBottom": 1650,
+        "cardTop": 1425,
+        "mlTop": 1631,
+        "mlBottom": 1658,
         "badge": false
        },
        {
-        "cardTop": 1417,
-        "mlTop": 1623,
-        "mlBottom": 1650,
+        "cardTop": 1425,
+        "mlTop": 1631,
+        "mlBottom": 1658,
         "badge": false
        },
        {
-        "cardTop": 1417,
-        "mlTop": 1623,
-        "mlBottom": 1650,
+        "cardTop": 1425,
+        "mlTop": 1631,
+        "mlBottom": 1658,
         "badge": true
        },
        {
-        "cardTop": 1417,
-        "mlTop": 1623,
-        "mlBottom": 1650,
+        "cardTop": 1425,
+        "mlTop": 1631,
+        "mlBottom": 1658,
         "badge": false
        }
       ]
@@ -13938,15 +15405,15 @@
       "badges": 0,
       "items": [
        {
-        "cardTop": 1660,
-        "mlTop": 1833,
-        "mlBottom": 1860,
+        "cardTop": 1668,
+        "mlTop": 1841,
+        "mlBottom": 1868,
         "badge": false
        },
        {
-        "cardTop": 1660,
-        "mlTop": 1833,
-        "mlBottom": 1860,
+        "cardTop": 1668,
+        "mlTop": 1841,
+        "mlBottom": 1868,
         "badge": false
        }
       ]
@@ -14055,7 +15522,31 @@
      "balanced": true,
      "inside": true,
      "projText": "Projected yea in committee16Classroom Capacity Act… · 17 of 33 needed",
-     "projClean": true
+     "projClean": true,
+     "numSpread": 0,
+     "aligned": true,
+     "cardsDetail": [
+      {
+       "txt": "Seats9932 D · 67 R",
+       "dtTop": 372,
+       "numTop": 410
+      },
+      {
+       "txt": "Majority50of 99 seats",
+       "dtTop": 372,
+       "numTop": 410
+      },
+      {
+       "txt": "Projected yea in committee",
+       "dtTop": 461,
+       "numTop": 500
+      },
+      {
+       "txt": "Your schedule4slots left t",
+       "dtTop": 461,
+       "numTop": 500
+      }
+     ]
     },
     "chamberCue": {
      "id": "lgx-tab-SH",
@@ -14156,6 +15647,68 @@
      "open": true,
      "rows": 1
     },
+    "lgxSummaries": [
+     {
+      "t": "History (1 event)",
+      "h": 33.4,
+      "vis": true
+     },
+     {
+      "t": "Names by recorded vote",
+      "h": 25.4,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 27.2,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 27.2,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 27.2,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 27.2,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 27.2,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 27.2,
+      "vis": true
+     },
+     {
+      "t": "Recently resolved and the legislative record",
+      "h": 26,
+      "vis": true
+     },
+     {
+      "t": "Full legislative record",
+      "h": 25.4,
+      "vis": true
+     },
+     {
+      "t": "Routine business in the State House1 bill ha",
+      "h": 26,
+      "vis": true
+     },
+     {
+      "t": "History (1 event)",
+      "h": 33.4,
+      "vis": true
+     }
+    ],
     "stgAll": [
      {
       "title": "Classroom Capacity Act of the Current Se",
@@ -14387,6 +15940,13 @@
      "activeTag": "SUMMARY",
      "activeTxt": "Measured outcomes and laws passed withou"
     },
+    "lawsTargets": [
+     {
+      "t": "What limits the evidence?",
+      "h": 34.3,
+      "vis": true
+     }
+    ],
     "tabLawsGo": "Legislature",
     "savedRowsAfterSave": [
      {
@@ -14420,14 +15980,14 @@
        {
         "txt": "Open",
         "top": 327,
-        "bottom": 369,
+        "bottom": 370,
         "left": 751,
         "right": 825
        },
        {
         "txt": "Delete",
         "top": 327,
-        "bottom": 369,
+        "bottom": 370,
         "left": 829,
         "right": 914
        }
@@ -14497,15 +16057,15 @@
       "btns": [
        {
         "txt": "Open",
-        "top": 327,
-        "bottom": 369,
+        "top": 298,
+        "bottom": 340,
         "left": 751,
         "right": 825
        },
        {
         "txt": "Delete",
-        "top": 327,
-        "bottom": 369,
+        "top": 298,
+        "bottom": 340,
         "left": 829,
         "right": 914
        }
@@ -14951,7 +16511,7 @@
       "saveLen": 683195,
       "saveHash": "ad8fa1b5",
       "rng": 171745182,
-      "viewHash": "55c25d79",
+      "viewHash": "670737ca",
       "tab": "Legislature"
      },
      {
@@ -15133,6 +16693,19 @@
       "w": 844,
       "h": 32
      }
+    },
+    "tplGeom": {
+     "chips": 10,
+     "rows": [
+      7,
+      3
+     ],
+     "minH": 34,
+     "firstTop": 808,
+     "lastBottom": 881,
+     "mainBottom": 851,
+     "allInVp": false,
+     "hintVisible": true
     },
     "savedRows": [
      {
@@ -15498,7 +17071,31 @@
      "balanced": true,
      "inside": true,
      "projText": "Projected yea in committee16Classroom Capacity Act… · 17 of 33 needed",
-     "projClean": true
+     "projClean": true,
+     "numSpread": 15,
+     "aligned": false,
+     "cardsDetail": [
+      {
+       "txt": "Seats9932 D · 67 R",
+       "dtTop": 622,
+       "numTop": 637
+      },
+      {
+       "txt": "Majority50of 99 seats",
+       "dtTop": 622,
+       "numTop": 637
+      },
+      {
+       "txt": "Projected yea in committee",
+       "dtTop": 622,
+       "numTop": 652
+      },
+      {
+       "txt": "Your schedule4slots left t",
+       "dtTop": 622,
+       "numTop": 637
+      }
+     ]
     },
     "chamberCue": {
      "id": "lgx-tab-SH",
@@ -15599,6 +17196,68 @@
      "open": true,
      "rows": 1
     },
+    "lgxSummaries": [
+     {
+      "t": "History (1 event)",
+      "h": 20.3,
+      "vis": true
+     },
+     {
+      "t": "Names by recorded vote",
+      "h": 17.4,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 15.4,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 15.4,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 15.4,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 15.4,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 15.4,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 15.4,
+      "vis": true
+     },
+     {
+      "t": "Recently resolved and the legislative record",
+      "h": 18,
+      "vis": true
+     },
+     {
+      "t": "Full legislative record",
+      "h": 17.4,
+      "vis": true
+     },
+     {
+      "t": "Routine business in the State House1 bill ha",
+      "h": 18,
+      "vis": true
+     },
+     {
+      "t": "History (1 event)",
+      "h": 20.3,
+      "vis": true
+     }
+    ],
     "stgAll": [
      {
       "title": "Classroom Capacity Act of the Current Se",
@@ -15834,6 +17493,13 @@
      "activeTag": "SUMMARY",
      "activeTxt": "Measured outcomes and laws passed withou"
     },
+    "lawsTargets": [
+     {
+      "t": "What limits the evidence?",
+      "h": 21,
+      "vis": true
+     }
+    ],
     "tabLawsGo": "Legislature",
     "savedRowsAfterSave": [
      {
@@ -16396,7 +18062,7 @@
       "saveLen": 683195,
       "saveHash": "ad8fa1b5",
       "rng": 171745182,
-      "viewHash": "55c25d79",
+      "viewHash": "670737ca",
       "tab": "Legislature"
      },
      {
@@ -16524,11 +18190,11 @@
      },
      "tx": {
       "top": 567,
-      "bottom": 792,
+      "bottom": 776,
       "left": 224,
       "right": 1068,
       "w": 844,
-      "h": 225
+      "h": 209
      },
      "txFont": 15,
      "labelFont": 12,
@@ -16579,6 +18245,19 @@
       "h": 32
      }
     },
+    "tplGeom": {
+     "chips": 10,
+     "rows": [
+      8,
+      2
+     ],
+     "minH": 26,
+     "firstTop": 782,
+     "lastBottom": 835,
+     "mainBottom": 851,
+     "allInVp": true,
+     "hintVisible": false
+    },
     "savedRows": [
      {
       "openNow": true,
@@ -16586,15 +18265,15 @@
       "btns": [
        {
         "txt": "Open",
-        "top": 1013,
-        "bottom": 1050,
+        "top": 937,
+        "bottom": 974,
         "left": 908,
         "right": 973
        },
        {
         "txt": "Delete",
-        "top": 1013,
-        "bottom": 1050,
+        "top": 937,
+        "bottom": 974,
         "left": 976,
         "right": 1050
        }
@@ -16610,15 +18289,15 @@
       "btns": [
        {
         "txt": "Open",
-        "top": 1069,
-        "bottom": 1106,
+        "top": 993,
+        "bottom": 1030,
         "left": 908,
         "right": 973
        },
        {
         "txt": "Delete",
-        "top": 1069,
-        "bottom": 1106,
+        "top": 993,
+        "bottom": 1030,
         "left": 976,
         "right": 1050
        }
@@ -16792,27 +18471,27 @@
       "badges": 1,
       "items": [
        {
-        "cardTop": 1280,
-        "mlTop": 1461,
-        "mlBottom": 1485,
+        "cardTop": 1288,
+        "mlTop": 1469,
+        "mlBottom": 1493,
         "badge": false
        },
        {
-        "cardTop": 1280,
-        "mlTop": 1461,
-        "mlBottom": 1485,
+        "cardTop": 1288,
+        "mlTop": 1469,
+        "mlBottom": 1493,
         "badge": false
        },
        {
-        "cardTop": 1280,
-        "mlTop": 1461,
-        "mlBottom": 1485,
+        "cardTop": 1288,
+        "mlTop": 1469,
+        "mlBottom": 1493,
         "badge": true
        },
        {
-        "cardTop": 1280,
-        "mlTop": 1461,
-        "mlBottom": 1485,
+        "cardTop": 1288,
+        "mlTop": 1469,
+        "mlBottom": 1493,
         "badge": false
        }
       ]
@@ -16823,15 +18502,15 @@
       "badges": 0,
       "items": [
        {
-        "cardTop": 1495,
-        "mlTop": 1664,
-        "mlBottom": 1688,
+        "cardTop": 1503,
+        "mlTop": 1672,
+        "mlBottom": 1696,
         "badge": false
        },
        {
-        "cardTop": 1495,
-        "mlTop": 1664,
-        "mlBottom": 1688,
+        "cardTop": 1503,
+        "mlTop": 1672,
+        "mlBottom": 1696,
         "badge": false
        }
       ]
@@ -16939,7 +18618,31 @@
      "balanced": true,
      "inside": true,
      "projText": "Projected yea in committee16Classroom Capacity Act… · 17 of 33 needed",
-     "projClean": true
+     "projClean": true,
+     "numSpread": 0,
+     "aligned": true,
+     "cardsDetail": [
+      {
+       "txt": "Seats9932 D · 67 R",
+       "dtTop": 577,
+       "numTop": 607
+      },
+      {
+       "txt": "Majority50of 99 seats",
+       "dtTop": 577,
+       "numTop": 607
+      },
+      {
+       "txt": "Projected yea in committee",
+       "dtTop": 577,
+       "numTop": 607
+      },
+      {
+       "txt": "Your schedule4slots left t",
+       "dtTop": 577,
+       "numTop": 607
+      }
+     ]
     },
     "chamberCue": {
      "id": "lgx-tab-SH",
@@ -17040,6 +18743,68 @@
      "open": true,
      "rows": 1
     },
+    "lgxSummaries": [
+     {
+      "t": "History (1 event)",
+      "h": 28.3,
+      "vis": true
+     },
+     {
+      "t": "Names by recorded vote",
+      "h": 25.4,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 24,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 24,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 24,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 24,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 24,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 24,
+      "vis": true
+     },
+     {
+      "t": "Recently resolved and the legislative record",
+      "h": 26,
+      "vis": true
+     },
+     {
+      "t": "Full legislative record",
+      "h": 25.4,
+      "vis": true
+     },
+     {
+      "t": "Routine business in the State House1 bill ha",
+      "h": 26,
+      "vis": true
+     },
+     {
+      "t": "History (1 event)",
+      "h": 28.3,
+      "vis": true
+     }
+    ],
     "stgAll": [
      {
       "title": "Classroom Capacity Act of the Current Se",
@@ -17271,6 +19036,13 @@
      "activeTag": "SUMMARY",
      "activeTxt": "Measured outcomes and laws passed withou"
     },
+    "lawsTargets": [
+     {
+      "t": "What limits the evidence?",
+      "h": 29,
+      "vis": true
+     }
+    ],
     "tabLawsGo": "Legislature",
     "savedRowsAfterSave": [
      {
@@ -17279,15 +19051,15 @@
       "btns": [
        {
         "txt": "Open",
-        "top": 502,
-        "bottom": 539,
+        "top": 501,
+        "bottom": 538,
         "left": 908,
         "right": 973
        },
        {
         "txt": "Delete",
-        "top": 502,
-        "bottom": 539,
+        "top": 501,
+        "bottom": 538,
         "left": 976,
         "right": 1050
        }
@@ -17303,15 +19075,15 @@
       "btns": [
        {
         "txt": "Open",
-        "top": 558,
-        "bottom": 595,
+        "top": 557,
+        "bottom": 594,
         "left": 908,
         "right": 973
        },
        {
         "txt": "Delete",
-        "top": 558,
-        "bottom": 595,
+        "top": 557,
+        "bottom": 594,
         "left": 976,
         "right": 1050
        }
@@ -17381,15 +19153,15 @@
       "btns": [
        {
         "txt": "Open",
-        "top": 558,
-        "bottom": 595,
+        "top": 557,
+        "bottom": 594,
         "left": 908,
         "right": 973
        },
        {
         "txt": "Delete",
-        "top": 558,
-        "bottom": 595,
+        "top": 557,
+        "bottom": 594,
         "left": 976,
         "right": 1050
        }
@@ -17835,7 +19607,7 @@
       "saveLen": 683195,
       "saveHash": "ad8fa1b5",
       "rng": 171745182,
-      "viewHash": "55c25d79",
+      "viewHash": "670737ca",
       "tab": "Legislature"
      },
      {
@@ -18017,6 +19789,19 @@
       "w": 844,
       "h": 32
      }
+    },
+    "tplGeom": {
+     "chips": 10,
+     "rows": [
+      7,
+      3
+     ],
+     "minH": 34,
+     "firstTop": 848,
+     "lastBottom": 921,
+     "mainBottom": 849,
+     "allInVp": false,
+     "hintVisible": true
     },
     "savedRows": [
      {
@@ -18383,7 +20168,31 @@
      "balanced": true,
      "inside": true,
      "projText": "Projected yea in committee16Classroom Capacity Act… · 17 of 33 needed",
-     "projClean": true
+     "projClean": true,
+     "numSpread": 19,
+     "aligned": false,
+     "cardsDetail": [
+      {
+       "txt": "Seats9932 D · 67 R",
+       "dtTop": 604,
+       "numTop": 623
+      },
+      {
+       "txt": "Majority50of 99 seats",
+       "dtTop": 604,
+       "numTop": 623
+      },
+      {
+       "txt": "Projected yea in committee",
+       "dtTop": 604,
+       "numTop": 642
+      },
+      {
+       "txt": "Your schedule4slots left t",
+       "dtTop": 604,
+       "numTop": 623
+      }
+     ]
     },
     "chamberCue": {
      "id": "lgx-tab-SH",
@@ -18484,6 +20293,68 @@
      "open": true,
      "rows": 1
     },
+    "lgxSummaries": [
+     {
+      "t": "History (1 event)",
+      "h": 25.4,
+      "vis": true
+     },
+     {
+      "t": "Names by recorded vote",
+      "h": 17.4,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 19.2,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 19.2,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 19.2,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 19.2,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 19.2,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 19.2,
+      "vis": true
+     },
+     {
+      "t": "Recently resolved and the legislative record",
+      "h": 18,
+      "vis": true
+     },
+     {
+      "t": "Full legislative record",
+      "h": 17.4,
+      "vis": true
+     },
+     {
+      "t": "Routine business in the State House1 bill ha",
+      "h": 18,
+      "vis": true
+     },
+     {
+      "t": "History (1 event)",
+      "h": 25.4,
+      "vis": true
+     }
+    ],
     "stgAll": [
      {
       "title": "Classroom Capacity Act of the Current Se",
@@ -18720,6 +20591,13 @@
      "activeTag": "SUMMARY",
      "activeTxt": "Measured outcomes and laws passed withou"
     },
+    "lawsTargets": [
+     {
+      "t": "What limits the evidence?",
+      "h": 26.3,
+      "vis": true
+     }
+    ],
     "tabLawsGo": "Legislature",
     "savedRowsAfterSave": [
      {
@@ -19282,7 +21160,7 @@
       "saveLen": 683195,
       "saveHash": "ad8fa1b5",
       "rng": 171745182,
-      "viewHash": "55c25d79",
+      "viewHash": "670737ca",
       "tab": "Legislature"
      },
      {
@@ -19410,11 +21288,11 @@
      },
      "tx": {
       "top": 606,
-      "bottom": 831,
+      "bottom": 775,
       "left": 224,
       "right": 1068,
       "w": 844,
-      "h": 225
+      "h": 169
      },
      "txFont": 15,
      "labelFont": 15,
@@ -19465,6 +21343,19 @@
       "h": 32
      }
     },
+    "tplGeom": {
+     "chips": 10,
+     "rows": [
+      8,
+      2
+     ],
+     "minH": 26,
+     "firstTop": 782,
+     "lastBottom": 835,
+     "mainBottom": 849,
+     "allInVp": true,
+     "hintVisible": false
+    },
     "savedRows": [
      {
       "openNow": true,
@@ -19472,15 +21363,15 @@
       "btns": [
        {
         "txt": "Open",
-        "top": 1053,
-        "bottom": 1096,
+        "top": 938,
+        "bottom": 980,
         "left": 887,
         "right": 961
        },
        {
         "txt": "Delete",
-        "top": 1053,
-        "bottom": 1096,
+        "top": 938,
+        "bottom": 980,
         "left": 965,
         "right": 1050
        }
@@ -19496,15 +21387,15 @@
       "btns": [
        {
         "txt": "Open",
-        "top": 1115,
-        "bottom": 1157,
+        "top": 999,
+        "bottom": 1041,
         "left": 887,
         "right": 961
        },
        {
         "txt": "Delete",
-        "top": 1115,
-        "bottom": 1157,
+        "top": 999,
+        "bottom": 1041,
         "left": 965,
         "right": 1050
        }
@@ -19678,27 +21569,27 @@
       "badges": 1,
       "items": [
        {
-        "cardTop": 1385,
-        "mlTop": 1574,
-        "mlBottom": 1601,
+        "cardTop": 1393,
+        "mlTop": 1582,
+        "mlBottom": 1609,
         "badge": false
        },
        {
-        "cardTop": 1385,
-        "mlTop": 1574,
-        "mlBottom": 1601,
+        "cardTop": 1393,
+        "mlTop": 1582,
+        "mlBottom": 1609,
         "badge": false
        },
        {
-        "cardTop": 1385,
-        "mlTop": 1574,
-        "mlBottom": 1601,
+        "cardTop": 1393,
+        "mlTop": 1582,
+        "mlBottom": 1609,
         "badge": true
        },
        {
-        "cardTop": 1385,
-        "mlTop": 1574,
-        "mlBottom": 1601,
+        "cardTop": 1393,
+        "mlTop": 1582,
+        "mlBottom": 1609,
         "badge": false
        }
       ]
@@ -19709,15 +21600,15 @@
       "badges": 0,
       "items": [
        {
-        "cardTop": 1611,
-        "mlTop": 1784,
-        "mlBottom": 1811,
+        "cardTop": 1619,
+        "mlTop": 1792,
+        "mlBottom": 1819,
         "badge": false
        },
        {
-        "cardTop": 1611,
-        "mlTop": 1784,
-        "mlBottom": 1811,
+        "cardTop": 1619,
+        "mlTop": 1792,
+        "mlBottom": 1819,
         "badge": false
        }
       ]
@@ -19825,7 +21716,31 @@
      "balanced": true,
      "inside": true,
      "projText": "Projected yea in committee16Classroom Capacity Act… · 17 of 33 needed",
-     "projClean": true
+     "projClean": true,
+     "numSpread": 0,
+     "aligned": true,
+     "cardsDetail": [
+      {
+       "txt": "Seats9932 D · 67 R",
+       "dtTop": 539,
+       "numTop": 577
+      },
+      {
+       "txt": "Majority50of 99 seats",
+       "dtTop": 539,
+       "numTop": 577
+      },
+      {
+       "txt": "Projected yea in committee",
+       "dtTop": 539,
+       "numTop": 577
+      },
+      {
+       "txt": "Your schedule4slots left t",
+       "dtTop": 539,
+       "numTop": 577
+      }
+     ]
     },
     "chamberCue": {
      "id": "lgx-tab-SH",
@@ -19926,6 +21841,68 @@
      "open": true,
      "rows": 1
     },
+    "lgxSummaries": [
+     {
+      "t": "History (1 event)",
+      "h": 33.4,
+      "vis": true
+     },
+     {
+      "t": "Names by recorded vote",
+      "h": 25.4,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 27.2,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 27.2,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 27.2,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 27.2,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 27.2,
+      "vis": true
+     },
+     {
+      "t": "Members (33)",
+      "h": 27.2,
+      "vis": true
+     },
+     {
+      "t": "Recently resolved and the legislative record",
+      "h": 26,
+      "vis": true
+     },
+     {
+      "t": "Full legislative record",
+      "h": 25.4,
+      "vis": true
+     },
+     {
+      "t": "Routine business in the State House1 bill ha",
+      "h": 26,
+      "vis": true
+     },
+     {
+      "t": "History (1 event)",
+      "h": 33.4,
+      "vis": true
+     }
+    ],
     "stgAll": [
      {
       "title": "Classroom Capacity Act of the Current Se",
@@ -20157,6 +22134,13 @@
      "activeTag": "SUMMARY",
      "activeTxt": "Measured outcomes and laws passed withou"
     },
+    "lawsTargets": [
+     {
+      "t": "What limits the evidence?",
+      "h": 34.3,
+      "vis": true
+     }
+    ],
     "tabLawsGo": "Legislature",
     "savedRowsAfterSave": [
      {
@@ -20165,14 +22149,14 @@
       "btns": [
        {
         "txt": "Open",
-        "top": 456,
+        "top": 457,
         "bottom": 499,
         "left": 887,
         "right": 961
        },
        {
         "txt": "Delete",
-        "top": 456,
+        "top": 457,
         "bottom": 499,
         "left": 965,
         "right": 1050
@@ -20267,14 +22251,14 @@
       "btns": [
        {
         "txt": "Open",
-        "top": 507,
+        "top": 508,
         "bottom": 550,
         "left": 887,
         "right": 961
        },
        {
         "txt": "Delete",
-        "top": 507,
+        "top": 508,
         "bottom": 550,
         "left": 965,
         "right": 1050

@@ -253,6 +253,15 @@ async function runMode(browser, cfg, mode) {
       actions: R(".draft-actions"), btns, dst: R("#dst")
     };
   });
+  /* Draft suggestion chips: all ten buttons and both rows stay above the
+     bottom bar in the first screen. */
+  res.tplGeom = await p.evaluate(() => {
+    const b = [...document.querySelectorAll('main.view button.s[data-tpl]')], m = document.querySelector(".main").getBoundingClientRect();
+    const hint = [...document.querySelectorAll("main.view .draft-editor small.m")].find(x => /Suggestions insert/.test(x.textContent));
+    const rects = b.map(x => x.getBoundingClientRect()), rows = new Map();
+    for (const r of rects) { const k = Math.round(r.top); rows.set(k, (rows.get(k) || 0) + 1); }
+    return { chips: b.length, rows: [...rows.values()], minH: rects.length ? Math.round(Math.min(...rects.map(r => r.height)) * 10) / 10 : null, firstTop: rects.length ? Math.round(Math.min(...rects.map(r => r.top))) : null, lastBottom: rects.length ? Math.round(Math.max(...rects.map(r => r.bottom))) : null, mainBottom: Math.round(m.bottom), allInVp: rects.length > 0 && rects.every(r => r.top >= m.top - 1 && r.bottom <= m.bottom - 2), hintVisible: !!(hint && hint.getClientRects().length) };
+  });
   await shot(p, mode, cfg, "draft-editor");
   res.savedRows = await savedRowsFn(p);
   res.clips.draftEditor = await scanClipsFn(p);
@@ -359,15 +368,17 @@ async function runMode(browser, cfg, mode) {
     const dl = document.querySelector("main.view .lgx-figures"); if (!dl) return null;
     const R = e => { const r = e.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom, w: r.width }; };
     const cards = [...dl.children].map(c => {
-      const cr = R(c), sm = c.querySelector("dd small"), dt = c.querySelector("dt");
-      const sr = sm ? R(sm) : null, dr = dt ? R(dt) : null;
-      return { txt: (c.textContent || "").replace(/\s+/g, " ").trim(), r: cr, smOver: sr ? (sr.r > cr.r + 1 || sr.l < cr.l - 1) : false, dtOver: dr ? (dr.r > cr.r + 1 || dr.l < cr.l - 1) : false, top: Math.round(cr.t) };
+      const cr = R(c), sm = c.querySelector("dd small"), dt = c.querySelector("dt"), nm = c.querySelector("dd b");
+      const sr = sm ? R(sm) : null, dr = dt ? R(dt) : null, nr = nm ? R(nm) : null;
+      return { txt: (c.textContent || "").replace(/\s+/g, " ").trim(), r: cr, smOver: sr ? (sr.r > cr.r + 1 || sr.l < cr.l - 1) : false, dtOver: dr ? (dr.r > cr.r + 1 || dr.l < cr.l - 1) : false, top: Math.round(cr.t), dtTop: dr ? Math.round(dr.t) : null, numTop: nr ? Math.round(nr.t) : null };
     });
     const rows = new Map(); for (const c of cards) rows.set(c.top, (rows.get(c.top) || 0) + 1);
     const counts = [...rows.values()], dr = R(dl);
+    const byRow = new Map(); for (const c of cards) { const k = Math.round(c.r.t); if (!byRow.has(k)) byRow.set(k, []); byRow.get(k).push(c); }
+    const numSpread = Math.max(...[...byRow.values()].map(g => Math.max(...g.map(c => c.numTop)) - Math.min(...g.map(c => c.numTop))));
     const proj = cards.find(c => /^projected/i.test(c.txt));
     const projText = proj ? proj.txt : "";
-    return { cols: getComputedStyle(dl).gridTemplateColumns.split(" ").length, cards: cards.length, rows: counts, balanced: counts.every(n => n === counts[0]), inside: cards.every(c => c.r.l >= dr.l - 1 && c.r.r <= dr.r + 1 && !c.smOver && !c.dtOver), projText, projClean: !!proj && /… ·/.test(projText) && !/ of th ·/.test(projText) && !/\s(of|and|the|to|for|in|on|a|an)…/.test(projText) };
+    return { cols: getComputedStyle(dl).gridTemplateColumns.split(" ").length, cards: cards.length, rows: counts, balanced: counts.every(n => n === counts[0]), inside: cards.every(c => c.r.l >= dr.l - 1 && c.r.r <= dr.r + 1 && !c.smOver && !c.dtOver), projText, projClean: !!proj && /… ·/.test(projText) && !/ of th ·/.test(projText) && !/\s(of|and|the|to|for|in|on|a|an)…/.test(projText), numSpread, aligned: numSpread <= 1, cardsDetail: cards.map(c => ({ txt: c.txt.slice(0, 26), dtTop: c.dtTop, numTop: c.numTop })) };
   });
   /* Selected chamber tab must not rely on colour alone; disclosure toggles must
      meet the 24px pointer target floor; panel headings and notes must not be
@@ -424,6 +435,9 @@ async function runMode(browser, cfg, mode) {
   // routine details + recorded division
   res.routine = await p.evaluate(() => { const s = [...document.querySelectorAll("main.view details.lgx-routine > summary")][0]; if (!s) return null; s.scrollIntoView({ block: "center" }); s.focus(); return s.textContent.trim().slice(0, 40); });
   if (res.routine !== null) { await p.keyboard.press("Enter"); await p.waitForTimeout(250); res.routineFocus = await activeFn(p); res.routineOpen = await p.evaluate(() => { const d = document.querySelector("main.view details.lgx-routine"); const body = d && d.querySelector(".lgx-cards"); return { open: !!(d && d.open), rows: body ? body.children.length : 0 }; }); }
+  /* Every disclosure summary in the Legislature (including "Full legislative
+     record" and the routine bill's "History" line) must meet the 24px floor. */
+  res.lgxSummaries = await p.evaluate(() => [...document.querySelectorAll("main.view .lgx details > summary")].map(e => { const r = e.getBoundingClientRect(); return { t: (e.textContent || "").replace(/\s+/g, " ").trim().slice(0, 44), h: Math.round(r.height * 10) / 10, vis: r.width > 0 && r.height > 0 }; }).filter(x => x.vis));
   res.stgAll = await p.evaluate(() => [...document.querySelectorAll("main.view .lgx-bill-card")].filter(c => c.querySelector(".stg")).map(card => {
     const stg = card.querySelector(".stg"), cr = card.getBoundingClientRect();
     const spans = [...stg.querySelectorAll("span")].map(s => { const q = s.getBoundingClientRect(); return { t: s.textContent.trim(), y: Math.round(q.top), x: Math.round(q.left), r: Math.round(q.right), cw: s.clientWidth, sw: s.scrollWidth }; });
@@ -484,7 +498,7 @@ async function runMode(browser, cfg, mode) {
   res.lawsRowState = await p.evaluate(() => { const d = [...document.querySelectorAll("main.view .ch67-detail")].find(x => !x.hidden); return { title: d ? d.querySelector("h2").textContent.trim() : null, activeLaw: document.activeElement.getAttribute && document.activeElement.getAttribute("data-law") }; });
   // details summary
   res.lawsMore = await p.evaluate(() => { const s = document.querySelector("main.view details.ch67-more > summary"); if (!s) return null; s.scrollIntoView({ block: "center" }); s.focus(); return s.textContent.trim(); });
-  if (res.lawsMore !== null) { await p.keyboard.press("Enter"); await p.waitForTimeout(250); res.lawsMoreState = await p.evaluate(() => { const d = document.querySelector("main.view details.ch67-more"); return { open: !!(d && d.open), activeTag: document.activeElement.tagName, activeTxt: (document.activeElement.textContent || "").trim().slice(0, 40) }; }); await p.keyboard.press("Enter"); await p.waitForTimeout(200); }
+  if (res.lawsMore !== null) { await p.keyboard.press("Enter"); await p.waitForTimeout(250); res.lawsMoreState = await p.evaluate(() => { const d = document.querySelector("main.view details.ch67-more"); return { open: !!(d && d.open), activeTag: document.activeElement.tagName, activeTxt: (document.activeElement.textContent || "").trim().slice(0, 40) }; }); res.lawsTargets = await p.evaluate(() => [...document.querySelectorAll("main.view .policy-outcome > details > summary")].map(e => { const r = e.getBoundingClientRect(); return { t: (e.textContent || "").replace(/\s+/g, " ").trim().slice(0, 40), h: Math.round(r.height * 10) / 10, vis: r.width > 0 && r.height > 0 }; }).filter(x => x.vis)); await p.keyboard.press("Enter"); await p.waitForTimeout(200); }
   await p.evaluate(() => { const m = document.querySelector(".main"); m.scrollTop = m.scrollHeight; });
   await p.waitForTimeout(200);
   await shot(p, mode, cfg, "laws-detail-bottom");
@@ -615,6 +629,15 @@ async function runMode(browser, cfg, mode) {
       check(`[${k}] base Recorded division count labels overflow or wrap proven`, !!B.votes && B.votes.cells.some(c => c.sw > c.cw + 1 || c.lines > 1 || !c.inside || c.csSW > c.csCW + 1), B.votes);
       check(`[${k}] "Before you file" committee name stays on one line inside its card`, !!A.gateGeom && A.gateGeom.smallLines === 1 && A.gateGeom.smallInside, A.gateGeom);
       if (k === "1280x720-ts125" || k === "1440x900-ts125") check(`[${k}] base committee name breaks across two lines proven`, !!B.gateGeom && B.gateGeom.smallLines >= 2, B.gateGeom);
+      check(`[${k}] Chamber figure numbers align on one baseline within each row`, !!A.figures && A.figures.aligned === true, A.figures && { rows: A.figures.rows, numSpread: A.figures.numSpread, cards: A.figures.cardsDetail });
+      check(`[${k}] base Chamber figure labels push numbers out of line proven`, !!B.figures && B.figures.aligned === false, B.figures && { numSpread: B.figures.numSpread, cards: B.figures.cardsDetail });
+      check(`[${k}] Draft suggestion chips stay above the bottom bar in the first screen`, !!A.tplGeom && A.tplGeom.chips === 10 && A.tplGeom.allInVp === true && A.tplGeom.minH >= 24 && A.tplGeom.rows.length >= 1, A.tplGeom);
+      check(`[${k}] base Draft suggestion rows are cut by the bottom bar proven`, !!B.tplGeom && B.tplGeom.allInVp === false, B.tplGeom);
+      check(`[${k}] every Legislature disclosure summary meets the 24px target floor`, Array.isArray(A.lgxSummaries) && A.lgxSummaries.length >= 3 && A.lgxSummaries.every(t => t.h >= 24), A.lgxSummaries);
+      check(`[${k}] base Legislature record and history summaries fall below 24px proven`, Array.isArray(B.lgxSummaries) && B.lgxSummaries.some(t => t.h < 24), B.lgxSummaries);
+      check(`[${k}] History summary reads "1 event", not "1 events"`, Array.isArray(A.lgxSummaries) && A.lgxSummaries.some(t => /^History \(1 event\)$/.test(t.t)) && !A.lgxSummaries.some(t => /\b1 events\b/.test(t.t)), A.lgxSummaries.filter(t => /^History/.test(t.t)));
+      check(`[${k}] Laws evidence disclosure meets the 24px target floor`, Array.isArray(A.lawsTargets) && A.lawsTargets.length >= 1 && A.lawsTargets.every(t => t.h >= 24), A.lawsTargets);
+      if (k === "1280x720-ts100" || k === "1440x900-ts100") check(`[${k}] base Laws evidence disclosure falls below 24px proven`, Array.isArray(B.lawsTargets) && B.lawsTargets.length >= 1 && B.lawsTargets.some(t => t.h < 24), B.lawsTargets);
       check(`[${k}] The Chamber figure cards sit inside their column in balanced rows`, !!A.figures && A.figures.cards === 4 && A.figures.balanced && A.figures.inside, A.figures);
       if (k === "1280x720-ts100" || k === "1280x720-ts125") check(`[${k}] base Chamber figures leave an orphan card proven`, !!B.figures && !B.figures.balanced, B.figures && B.figures.rows);
       check(`[${k}] Projected yea bill name ends on a word boundary with an ellipsis`, !!A.figures && A.figures.projClean, A.figures && A.figures.projText);
