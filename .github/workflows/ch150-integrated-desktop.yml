@@ -24,6 +24,12 @@ jobs:
           for name in ch150-campaign-opponent ch150-player-seat-class ch150-cloture-offer ch150-archive-visibility hourly-npc-seat-class ch149-action-lifecycle hourly-grassroots-endorsement ch147-campaign-message-lifecycle ch148-poll-lifecycle poll-snapshot campaign-contact independent-state-ads presidential-map petition-plan citizen-election-path long-career-continuity hourly-higher-petition-window hourly-petition-action-window hourly-network-invitation-lifecycle hourly-independent-contest-init ch147-independent-save-purity ch132-poll-save ch136-poll-district election-playback; do
             node "candidate-qa/$name.cjs" desktop-preview
           done
+      - name: Legacy political-system regression sweep
+        run: |
+          for suite in candidate-qa/hourly-*.cjs; do
+            echo "Running $suite"
+            node "$suite" desktop-preview
+          done
   desktop:
     if: github.head_ref == 'chatgpt/ch150-integrated-desktop-1222'
     runs-on: ubuntu-latest
