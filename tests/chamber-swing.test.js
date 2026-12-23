@@ -36,3 +36,34 @@ test("a chamber that changes hands is announced and explained to the player", { 
     assert.ok(!c.news.some(t => /take control of the/.test(t)) && !/changed hands/.test(c.cons), "no swing, no announcement");
   } finally { await b.close(); }
 });
+
+test("a governor is told what a chamber change means for the budget and appointments", { skip: pw ? false : "playwright is not installed", timeout: 240000 }, async () => {
+  const b = await pw.chromium.launch();
+  try {
+    const p = await b.newPage({ viewport: { width: 1280, height: 720 } });
+    p.setDefaultTimeout(10000);
+    await p.goto(pathToFileURL(path.join(ROOT, "desktop-preview/index.html")).href);
+    await p.locator('button[onclick="mnNew()"]').click();
+    const fresh = p.locator('button[onclick="startFresh()"]');
+    await p.locator('button[onclick="startFresh()"], #pfg, #ng-nm').first().waitFor({ state: "visible" });
+    if (await fresh.isVisible()) { await fresh.click(); await p.locator("#pfg, #ng-nm").first().waitFor({ state: "visible" }); }
+    if (await p.locator("#pfg").isVisible()) { await p.locator('#pfg button[data-g="pid"]').first().click(); await p.locator("#wnext").click(); }
+    await p.locator("#ng-nm").fill("Dana Whitfield"); await p.locator("#wnext").click();
+    await p.click('[data-g="pa"][data-v="D"]'); await p.click("#wnext"); await p.click('[data-g="bg"][data-v="owner"]'); await p.click("#wnext");
+    await p.locator('[data-g="start"][data-v="office"]').click(); await p.locator("#ng-st").selectOption("MI"); await p.locator("#wnext").click();
+    await p.locator("#ng-sd").fill("81"); await p.locator("#wnext").click();
+    await p.locator("#main-content").waitFor({ state: "visible" });
+    const step = async () => { await p.click("#bar button.big"); await p.waitForTimeout(250); for (let k = 0; k < 4; k++) { const c = p.getByRole("button", { name: /^(Continue|Close|Got it|Skip to results|Next report)/ }); if (await c.first().isVisible().catch(() => 0)) { await c.first().click().catch(() => { }); await p.waitForTimeout(80); } else break; } };
+    await p.evaluate(() => { G.off = 1; syncSeat(); setExec("gov", G.me); render(); });
+    for (let i = 0; i < 3; i++) await step();
+    await p.evaluate(() => { G.leg.filter(m => m.p == "D" && !m.P).sort((a, b) => a.dl - b.dl).slice(0, 12).forEach(m => { m.dl = -12; }); });
+    for (let i = 0; i < 6 && await p.evaluate(() => G.ld.SH.maj == "D"); i++) await step();
+    const r = await p.evaluate(() => ({ maj: G.ld.SH.maj, off: G.off, it: G.inbox.find(x => x.sub == "swing") || null }));
+    assert.equal(r.maj, "R"); assert.equal(r.off, 1, "the governor is still in office");
+    assert.ok(r.it, "an item tells the governor");
+    assert.equal(r.it.t, "Republicans take control of the State House");
+    assert.match(r.it.body, /now has a Republican majority under .+, 51 Democrats to 59 Republicans/);
+    assert.match(r.it.body, /your bills, budget and appointments now depend on winning over that caucus/);
+    assert.match(r.it.body, /Your open budget draft stands at 51 of 110 Yeas there \(short of a majority\)/);
+  } finally { await b.close(); }
+});
