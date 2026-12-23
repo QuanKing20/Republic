@@ -237,6 +237,10 @@ function chairNote(b,chair,C){if(G.off<0||!chair||chair.P)return null;const P=b.
  return post("chair",{key:"ch"+b.id,mid:chair.id,bill:b.id,ch:b.ch,t:`Chair ${chair.nm} will not schedule “${b.t}”`,
   body:`${chair.nm} (${chair.p}), chair of the ${C.nm} Committee, has declined to hold a hearing on your ${b.t}. ${why} Until the chair acts the bill cannot reach a vote, and it dies after about ${left} more quarters of inaction.`,
   why:"A chair weighs what the bill does, the relationship and the bill's momentum. Meet the chair, or change the bill to answer the objection.",dl:3,opts:[{id:"talk",l:"Meet the chair"},{id:"ok",l:"Noted"}]})}
+function idleNote(b,chair,C){if(G.off<0||!chair||chair.P)return null;const left=Math.max(1,9-(b.age||0));
+ return post("chair",{key:"ci"+b.id,mid:chair.id,bill:b.id,ch:b.ch,t:`“${b.t}” is waiting in committee`,
+  body:`Chair ${chair.nm} (${chair.p}) of the ${C.nm} Committee has not scheduled your ${b.t}. Nobody has pressed for it lately, so it sits behind the chair's own priorities. It dies after about ${left} more quarters of inaction.`,
+  why:"A chair schedules the bills members are asking about. Meeting the chair or the committee's members keeps yours in view.",dl:3,opts:[{id:"talk",l:"Meet the chair"},{id:"ok",l:"Noted"}]})}
 function tradeStuck(m){return G.bills.some(x=>x.sp.id==m.id&&x.st!="dead"&&x.st!="law"&&bottled(x))}
 function amend(b,aid,by,mid){const ch=b.ch,P=b.ver[ch]||b.p,a=amendOpts(b,P).find(x=>x.id==aid);if(!a)return null;const Q=a.fn(P);b.ver[ch]=Q;b.am=(b.am||0)+1;
  for(const k of Object.keys(b.cmt||{}))if(b.cmt[k]>0&&k!=mid&&dist(b,P,Q)>.25)delete b.cmt[k];
