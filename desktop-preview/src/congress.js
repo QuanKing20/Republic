@@ -256,7 +256,12 @@ function conference(b){const a=b.ver[b.org],o=oth(b.org),B=b.ver[o],Cs=[b.org,o]
   log(b,c,"conference vote",`Conference report adopted by the ${CHN[c]}: Yeas ${r.y}, Nays ${r.n}${rcNote(r)} (${ts(r.t)}).`)}
  b.fin=final;b.ver[b.ch]=final;b.st="exec"}
 // ---- executive
-const exOf=b=>b.lvl=="F"?G.prs:G.gov,vetoes=(x,b,bb)=>Math.abs(x.ideo-bb.i)>1.15||(x.p!=b.sp.p&&Math.abs(x.ideo-bb.i)>.8);
+const exOf=b=>b.lvl=="F"?G.prs:G.gov,vetoes=(x,b,bb)=>Math.abs(x.ideo-bb.i)>1.4||(x.p!=b.sp.p&&Math.abs(x.ideo-bb.i)>1.0),
+ // An executive does not pick a fight that the last roll call in every chamber already shows would be lost: the passage vote cleared the override threshold by more than
+ // the band within which members could still change their minds (the same band the signature desk's override forecast calls "close").
+ ovSafe=b=>{const f=b.lvl=="F",cs=chs(f).filter(c=>members(c).length);if(!cs.length)return false;
+  return cs.every(c=>{const r=[...(b.rc||[])].filter(z=>z.ch==c&&z.kind!="override").pop();if(!r)return false;const [a,d,bs]=ovRule(c),len=r.y+r.n+(r.p||0)+(r.nv||0),band=Math.max(3,Math.round(len*.03));
+   if(bs=="p")return r.y*d>=(r.y+r.n)*a+band*d;return r.y>=(a==1?Math.floor(len/2)+1:Math.ceil(len*a/d))+band})};
 // The executive desk: what signing or vetoing does to the people who carried a bill. A promise to sign someone's bill (a "sign" deal) is kept or broken here, and the
 // sponsor remembers the decision. Only the player's own decisions are recorded; the sponsor of an executive request is the leadership carrying it, not a grievance.
 function deskTell(b,sign){const sp=b.sp&&b.sp.id?who(b.sp.id):null;
@@ -265,7 +270,7 @@ function deskTell(b,sign){const sp=b.sp&&b.sp.id?who(b.sp.id):null;
  if(sp&&!sp.P&&!b.req){if(sign)remember(sp,"help",2.5,`you signed their ${b.t}`,b.id);else remember(sp,"slight",-5,`you vetoed their ${b.t}`,b.id)}}
 function execStep(b){const f=b.lvl=="F",x=exOf(b),P=b.fin,bb=bv(b,P),mine=G.off==(f?2:1),a=G.act["x"+b.id];let sign;
  if(mine){if(a===undefined&&!b.wait){b.wait=1;log(b,b.ch,"exec",`Awaiting your decision as ${f?"President":"Governor"}.`);return}sign=a!==undefined?a==1:vote(G.me,bb)>0;deskTell(b,sign)}
- else{const prom=G.dl.find(d=>d.st=="open"&&d.k=="sign"&&d.bill==b.id&&d.by=="them");sign=prom?true:!vetoes(x,b,bb);if(prom)closeDeal(prom,true,"signed as the executive promised")}
+ else{const prom=G.dl.find(d=>d.st=="open"&&d.k=="sign"&&d.bill==b.id&&d.by=="them");sign=prom?true:!(vetoes(x,b,bb)&&!ovSafe(b));if(prom)closeDeal(prom,true,"signed as the executive promised")}
  if(sign)return lawOf(b,false);
  log(b,b.ch,"veto",`${f?"President":"Governor"} ${mine?"you":x.nm} (${mine?G.me.p:x.p}) vetoed the bill (ideology gap ${f2(Math.abs(x.ideo-bb.i))}).`);
  const cs=chs(f).filter(c=>members(c).length),rs=cs.map(c=>chamberVote(b,c,P,"override"));
