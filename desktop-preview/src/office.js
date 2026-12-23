@@ -203,11 +203,19 @@ function talk(mid,bid){const b=G.bills.find(x=>x.id==bid),m=who(mid);if(!b||!m||
   if(!fx.length||!fx.some(f=>f.ok)&&v<-.5){say(`${m.nm}: “${o.txt} Nothing you could add to this bill answers that; it isn’t something I can square with my district.”`);cv.opts.push({id:"soft",l:"Ask them not to work against it"},{id:"leave",l:"Leave it there"});cv.fx=[]}
   else{const best=fx.find(f=>f.ok)||fx[0];say(`${m.nm}: “${o.txt}${best.ok?` If ${best.a.d.charAt(0).toLowerCase()+best.a.d.slice(1)} I could vote yes.`:" I’d need to see real changes."}”`);
    cv.fx=fx.slice(0,6).map(f=>({id:f.a.id,l:f.a.l,d:f.a.d,ok:f.ok,gain:f.gain}));
-   const tr=tradeFor(m);cv.tr=tr?{b:tr.id,t:tr.t}:null;
+   const tr=tradeFor(m);cv.tr=tr?{b:tr.id,t:tr.t}:null;if(!tr&&tradeStuck(m))say(`${m.nm}: “I would trade votes, but my own bill is stuck in committee and nothing you could vote on would help it until the chair moves it.”`);
    cv.opts.push(...(best.ok?[{id:"fix:"+best.a.id,l:`Accept: ${best.a.l}`}]:[]),{id:"counter",l:"Counteroffer…"},...(tr?[{id:"trade",l:exLv()?`Promise to sign their “${tr.t}” if they back yours`:`Trade: back their “${tr.t}” if they back yours`}]:[]),{id:"leave",l:"Leave it there"})}}
  {const cx=ctxLines(m,b,bb);if(cx.length)cv.lines.splice(1,0,`${m.nm}: “${cx.join(" ")}”`)}
  G.cv=cv;render();const am=typeof appMain=="function"?appMain():null;if(am)am.scrollTop=0;else if(typeof scrollTo=="function")scrollTo(0,0)}
-function tradeFor(m){return G.bills.find(x=>x.sp.id==m.id&&x.st!="dead"&&x.st!="law")}
+// A bill whose committee chair has refused a hearing cannot reach any vote, so a promise about the floor vote on it can never be tested.
+// It is judged on the chair's own test (chairOK), not only on a refusal already recorded: the chair has not yet said no to a bill they will never hear.
+const bottled=b=>{if(b.st!="committee"||b.hd||b.hn)return false;if((b.hs||0)>0)return true;
+ if(b.pass&&b.pass[b.org]&&b.ch!=b.org)return false;const C=cmte(b.ch,b.cm),chair=C&&who(C.chair);return !!chair&&!chair.P&&!chairOK(chair,b,0)};
+// A trade is only worth making over a bill the player could actually vote on, or sign, and that can still reach a vote. The partner's best such bill is chosen
+// (on the calendar before in committee); a legislator in another chamber, or one whose only bills are bottled up, offers no trade.
+function tradeFor(m){const xs=!!exLv(),mine=ch=>xs||members(ch).some(y=>y.P),rank=b=>b.st=="calendar"?(b.sched?0:1):b.st=="conference"||b.st=="exec"?(xs?1:9):b.hd||b.hn?2:3;
+ return G.bills.filter(x=>x.sp.id==m.id&&x.st!="dead"&&x.st!="law"&&!bottled(x)&&rank(x)<9&&mine(x.ch)).sort((a,c)=>rank(a)-rank(c)||a.id-c.id)[0]}
+function tradeStuck(m){return G.bills.some(x=>x.sp.id==m.id&&x.st!="dead"&&x.st!="law"&&bottled(x))}
 function amend(b,aid,by,mid){const ch=b.ch,P=b.ver[ch]||b.p,a=amendOpts(b,P).find(x=>x.id==aid);if(!a)return null;const Q=a.fn(P);b.ver[ch]=Q;b.am=(b.am||0)+1;
  for(const k of Object.keys(b.cmt||{}))if(b.cmt[k]>0&&k!=mid&&dist(b,P,Q)>.25)delete b.cmt[k];
  log(b,ch,"amend",`${by} amendment: ${a.d}`);if(b.sp.id==0){b.att=cl((b.att||0)+.25,0,1);b.pq=G.n.q}
@@ -391,7 +399,7 @@ function chambersMine(){const c=pch();return c?[c]:[]}
 function genAsk(){const c=pch();if(!c||G.off>=1&&G.off<=2||G.inbox.filter(i=>i.k=="ask"&&i.st=="open").length>=2)return;const M=members(c).filter(m=>!m.P);if(!M.length)return;
  const yr=2027+Math.floor(G.n.q/4),cand=M.filter(m=>mdBest(m)&&G.home&&(yr%2==1||G.n.q%4>=2)&&!G.dl.some(d=>d.k=="endorse"&&d.mid==m.id)&&!G.inbox.some(i=>i.mid==m.id&&i.k=="ask"&&i.st=="open")).sort((a,b)=>b.amb-a.amb);
  if(cand.length&&(G.n.q%2==0)&&rnd()<.5){const m=cand[0];post("ask",{key:"en"+m.id,mid:m.id,sub:"endorse",yr:NEXTY(),t:`${m.nm} wants your endorsement`,body:`${m.nm} (${m.p}, ${FNAME(m.fac)}), ${m.job}, ${mdAim(m)}. ${m.rel>=15?"You have worked well together.":m.rel<=-15?"Relations have been strained.":"You don’t know each other well."}`,why:"An endorsement ties your name to theirs. If they win higher office, they remember who helped; if they stumble, you share the embarrassment.",dl:3,opts:[{id:"yes",l:"Endorse them"},{id:"no",l:"Decline politely"}],pri:1});return}
- const bs=G.bills.filter(b=>b.sp.id!=0&&b.sp.id>0&&b.ch==c&&!G.inbox.some(i=>i.mid==b.sp.id&&i.st=="open")&&b.st!="dead"&&b.st!="law"&&who(b.sp.id)&&!who(b.sp.id).P&&!G.inbox.some(i=>i.bill==b.id&&i.k=="ask"));
+ const bs=G.bills.filter(b=>b.sp.id!=0&&b.sp.id>0&&b.ch==c&&!G.inbox.some(i=>i.mid==b.sp.id&&i.st=="open")&&b.st!="dead"&&b.st!="law"&&!bottled(b)&&who(b.sp.id)&&!who(b.sp.id).P&&!G.inbox.some(i=>i.bill==b.id&&i.k=="ask"));
  if(bs.length&&rnd()<.55){const b=bs.sort((p,q)=>(who(q.sp.id).amb)-(who(p.sp.id).amb))[0],m=who(b.sp.id),own=V(G.me,bv(b,b.ver[b.ch]||b.p));
   post("ask",{key:"tr"+b.id,mid:m.id,bill:b.id,ch:b.ch,sub:"trade",t:`${m.nm} asks you to back “${b.t}”`,body:`${m.nm} (${m.p}, ${FNAME(m.fac)}) is sponsoring “${b.t}” (${b.p.map(p=>D(p,h0(),b.lvl=="F")).join("; ")}) and is counting votes. Your own instinct: ${own>.3?"you like it":own>-.2?"you’re undecided":"you’d normally oppose it"}.`,why:`A promise to vote Yea is binding: keep it and ${m.nm} remembers; break it and word gets around. You can also ask for a trade on your own bills.`,dl:2,opts:[{id:"yes",l:"Promise your vote"},{id:"swap",l:"Agree if they back your bill"},{id:"no",l:"Decline"}]})}}
 function genOut(){if(G.me.cit&&!G.me.held)return;if(G.n.q%2||rnd()<.35||G.inbox.some(i=>i.k=="run"&&i.st=="open"))return;if(!filingOpen())return;const h=h0();
@@ -439,7 +447,7 @@ function genCon(){if(G.off<0)return;if(G.inbox.filter(i=>i.k=="con"&&i.st=="open
 // and their current relationship (no random numbers, nothing saved).
 function grpBody(g,nm,b,x){const relW=G.grp[g].rel>=20?"strong":G.grp[g].rel<=-20?"poor":"neutral",ph=Math.floor(hn(b.id*7+g.length,5)*3)%3,bd=`${x.gs[g]>0?"support":"oppose"} “${b.t}”`,rs=x.bad[g]||"what the bill does";
  return ph==0?`The ${nm} is ${x.gs[g]>0?"for":"against"} “${b.t}”; it points to ${rs}. It rates its relationship with you ${relW}, and it will count the vote.`:ph==1?`Position from the ${nm} on “${b.t}”: ${x.gs[g]>0?"for":"against"}. Reason given: ${rs}. On you: ${relW}. A yes or no on this bill will be remembered.`:`The ${nm} wants you to ${bd}, citing ${rs}. Your standing with the group is ${relW}; its lobbyists will be in the gallery for the roll call.`}
-function genGrp(){const c=pch();if(!c||G.inbox.some(i=>i.k=="grp"&&i.st=="open"))return;const bs=G.bills.filter(b=>b.ch==c&&(b.st=="committee"||b.st=="calendar")&&!G.dl.some(d=>d.bill==b.id&&d.grp)&&!G.inbox.some(i=>i.bill==b.id&&i.k=="grp"));
+function genGrp(){const c=pch();if(!c||G.inbox.some(i=>i.k=="grp"&&i.st=="open"))return;const bs=G.bills.filter(b=>b.ch==c&&(b.st=="committee"||b.st=="calendar")&&!bottled(b)&&!G.dl.some(d=>d.bill==b.id&&d.grp)&&!G.inbox.some(i=>i.bill==b.id&&i.k=="grp"));
    for(const b of bs){const x=bx(bv(b,b.ver[b.ch]||b.p));for(const[g,nm]of GROUPS){if(Math.abs(x.gs[g])>=.7&&rnd()<.6){
   post("grp",{key:"g"+g+b.id,g,side:x.gs[g]>0?1:-1,bill:b.id,ch:b.ch,t:`The ${nm}’s position on “${b.t}”`,body:grpBody(g,nm,b,x),why:"Groups endorse and fund candidates they trust. A public pledge wins their backing and binds you to the vote.",dl:2,opts:[{id:"pledge",l:`Pledge to ${x.gs[g]>0?"support":"oppose"} it`},{id:"hear",l:"Hear them out, no promise"},{id:"ign",l:"Ignore"}]});return}}}}
 // reintroduce a failed bill (BL-033). Returns the result line that closes the prompt, or null when the schedule has no room (the prompt stays open and nothing is filed).
