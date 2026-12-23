@@ -290,7 +290,7 @@ STY.ald={gap:10,title:s=>`${sxWho(s,"a").nm} is under attack for backing you`,
    {her:`${m.nm} is catching heat for standing with ${me.nm}.`,dis:`${m.nm}’s opponents say ${me.nm} has captured them.`});
   sxLog(t,`The attack on ${m.nm} began after “${e.t}”.`);return t},
  urgent:()=>false,
- step(s){const d=s.d,a=who(s.cast.a.id),age=G.n.q-s.t0;if(!a||!PLLEG()||!members(d.ch).includes(a)){sxEnd(s,"The matter passed.");return}
+ step(s){const d=s.d,a=who(s.cast.a.id),age=G.n.q-s.t0;if(!a||!PLLEG()||!members(d.ch).includes(a)){sxEnd(s,!a?"The matter passed.":!PLLEG()?`You left the legislature before ${a.nm}’s fight was settled.`:`${a.nm} left the chamber before the fight was settled.`);return}
   if(d.st==2){sxEnd(s,`${a.nm} took the silence as an answer.`);return}
   if(!d.st&&age>=3){remember(a,"slight",-3,"you said nothing while they were attacked for backing you",0);sxEnd(s,`${a.nm} weathered the attack without you. They noticed.`);return}
   if(d.st==1&&age>=(d.at||0)+2){const bl=G.bills.find(b=>b.sp.id==0&&!b.req&&b.ch==d.ch&&(b.st=="committee"||b.st=="calendar")&&!(b.cmt&&b.cmt[a.id]));
