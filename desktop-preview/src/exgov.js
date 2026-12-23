@@ -98,7 +98,8 @@ const xgPerf = a => `<span class="xg-perf" role="img" aria-label="Performance ${
 // opened it earlier) is built now. `XGV.open` survives re-renders; the closures do not outlive the render that made them.
 function xgAcc(X, key, label, hint, build) {
   if (!build) return `<div class="xg-acc xg-acc-off"><div class="xg-acc-s"><span>${label}</span><small>${hint}</small></div></div>`;
-  const open = !!XGV.open[key]; if (!open) X.lazy[key] = build;
+  // While a budget is being drafted or negotiated the Budget section starts open (until the player closes it), so "Open the budget desk" on a decision actually shows the desk.
+  const open = XGV.open[key] !== undefined ? !!XGV.open[key] : (key === "bud" && xgBudgetOpen(X) && X.E.bud.st !== "done"); if (!open) X.lazy[key] = build;
   return `<details class="xg-acc"${open ? " open" : ""} ontoggle="xgTog('${key}',this)"><summary><span>${label}</span><small>${hint}</small></summary><div class="xg-acc-b" data-xg-lazy="${open ? "" : key}">${open ? xgSafe(label, build) : ""}</div></details>`;
 }
 let XGLAZY = {};
@@ -111,7 +112,9 @@ function xgNomH(n, l) {
   return `<div class="xg-nom"><b>${xgE(AGT[l][n.ag])}</b>${n.cands.map((m, i) => { const r = n.proj[i];
     return `<div class="cand">${portrait(m, 44)}<div><b>${xgE(m.nm)}</b> ${PB(m.p)} <small class="m">${xgE(m.job)}</small><br><small class="m">${m.cmp > 0.68 ? "highly capable" : m.cmp < 0.45 ? "thin résumé" : "capable"} · ${m.int > 0.65 ? "clean record" : m.int < 0.4 ? "ethics questions" : "ordinary record"} · ${xgIdeoW(m.ideo)}${i === 2 ? " · bipartisan pick" : ""}</small><br><small class="${r.ok ? "xg-ok" : "xg-no"}">Chamber outlook ${r.y}–${r.n}: ${r.ok ? "likely confirmed" : "likely rejected"}</small></div><button class="${i ? "s" : ""}" onclick="xNom(${n.id},${i})">Nominate</button></div>`; }).join("")}</div>`;
 }
-const xgOpts = it => `<div class="xg-act">${it.opts.map((o, i) => `<button class="${i ? "s" : ""}" onclick="inboxAct(${it.id},'${o.id}')">${xgE(o.l)}</button>`).join("")}</div>`;
+const xgOpts = it => `<div class="xg-act">${it.opts.map((o, i) => `<button class="${i ? "s" : ""}" onclick="${it.sub === "bud" && o.id === "go" ? `xgBudgetGo(${it.id})` : `inboxAct(${it.id},'${o.id}')`}">${xgE(o.l)}</button>`).join("")}</div>`;
+// "Open the budget desk": resolve the decision, open the Budget section and bring it into view.
+function xgBudgetGo(id) { XGV.open.bud = true; inboxAct(id, "go"); setTimeout(() => { const e = document.querySelector(".xg-levers .xg-acc[open]") || document.querySelector(".xg-levers"); if (e && e.scrollIntoView) e.scrollIntoView({ block: "start" }); }, 60); }
 function xgBillRow(X, b) {
   const ch = G.act["x" + b.id], sp = b.sp && b.sp.id ? who(b.sp.id) : null;
   return `<li class="xg-q hot"><div class="xg-q-h">${sp ? xgPf(sp, 40) : ""}<div><small class="xg-tag">Bill awaiting your signature${sp ? " · carried by " + xgE(sp.nm) : ""}</small><b>${xgE(b.t)}</b></div><span class="xg-due hot">This quarter</span></div>
