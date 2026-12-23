@@ -185,7 +185,12 @@ STY.crt={title:s=>`The ruling on ${s.d.law}`,
   // Only consume the ruling once the scheduler has actually created its follow-up.
   G.sx.seen["c"+L.id]=1;return t},
  urgent:()=>false,
- step(s){const age=G.n.q-s.t0,L=(G.S[G.home].laws||[]).find(l=>l.id==s.d.lid);if(age>=4||!L||L.st=="repealed"||!L.items.some(i=>i.st=="enj"||i.st=="void")){sxEnd(s,!L||!L.items.some(i=>i.st=="enj"||i.st=="void")?"The provision is back in force or gone for good.":"Agencies adjusted to the ruling.")}},
+ step(s){const d=s.d,age=G.n.q-s.t0,L=(G.S[G.home].laws||[]).find(l=>l.id==d.lid),a=agOf(d.fed?"F":"S",s.cast.a.id);
+  if(d.b0==null&&a)d.b0=a.bk;
+  const live=L&&L.st!="repealed"&&L.items.some(i=>i.st=="enj"||i.st=="void");
+  if(live&&a&&!d.wd&&age>=1&&age<4&&a.bk<10)a.bk=Math.min(10,a.bk+1.2);
+  if(age>=4||!live){const nm=agNm(d.fed?"F":"S",s.cast.a.id),n=a?Math.round(a.bk*12):0,m=a&&d.b0!=null?Math.round((a.bk-d.b0)*12):0;
+   sxEnd(s,!live?"The provision is back in force or gone for good.":!a?"Agencies adjusted to the ruling.":d.wd?`Agencies adjusted under your transition guidance; ${nm} has ${n} unresolved cases.`:m>0?`With no guidance, enrollees waited and the ${nm} backlog grew by ${m} to ${n} unresolved cases.`:`Agencies adjusted to the ruling.`)}},
  ask(s){if(G.off<0)return null;const d=s.d,e=sxExec(),opts=[];opts.push({id:"fix",l:"Draft a narrower replacement bill",lock:sxLock(PLLEG()||PLGOV(),"you hold no lawmaking office")});
   opts.push({id:"wind",l:"Order an orderly wind-down (1 slot)",lock:sxLock(PLGOV()||G.off==2,"only an executive can")||sxLock(!d.wd,"already done")});opts.push({id:"say",l:"Defend the ruling and the courts"});opts.push({id:"att",l:"Attack the ruling as judicial overreach"});opts.push({id:"ign",l:"Let the agencies handle it"});
   return{t:`A court ruling creates an administrative problem`,body:`${s.why} Transition costs ${sxM(d.cost)}.`,why:"Court decisions change the real rules at once. Agencies need guidance; people who relied on the program need answers; the legislature can write a narrower law.",dl:3,opts}},
