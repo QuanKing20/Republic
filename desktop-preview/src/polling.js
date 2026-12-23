@@ -7,9 +7,10 @@ const PWF=[["Tri-County Research",1.2],["Capitol Survey Group",-1.0],["Midlands 
 const pwSeed=()=>G.home.charCodeAt(0)*31+G.home.charCodeAt(1)*7+((G.me&&G.me.nm)||"").length;
 const pwJob=()=>G.off>=0;
 const pwNum=(k)=>{const q=G.n.q,s=pwSeed();return hn(s+k,q*3.1)+hn(s+k*2,q*5.7+1)-1};
-function pwNid(){const C=G.camp,me=G.me;return cl(C&&!C.dead&&C.k?cs(C,me).nid:(me.nid!=null?me.nid:fame()),1,99)}
+const pwStock=()=>{const C=G.camp;return C&&!C.dead&&C.k?C.cs?.[G.me.id]:null};
+function pwNid(){const me=G.me,s=pwStock();return cl(s?s.nid:(me.nid!=null?me.nid:fame()),1,99)}
 // favorability among those who know you: reputation, groups, the district's partisanship, and (for office holders) job performance
-function pwFavAmong(){const me=G.me,C=G.camp,f=C&&!C.dead&&C.k?cs(C,me).fav:(me.fav||0),gr=Object.values(G.grp||{}),mean=gr.length?gr.reduce((a,g)=>a+g.rel,0)/gr.length:0,dl=me.dst&&Number.isFinite(me.dst.dl)?me.dst.dl:h0().lean,al=cl((me.p=="D"?1:-1)*dl*.1,-3,3);
+function pwFavAmong(){const me=G.me,s=pwStock(),f=s?s.fav:(me.fav||0),gr=Object.values(G.grp||{}),mean=gr.length?gr.reduce((a,g)=>a+g.rel,0)/gr.length:0,dl=me.dst&&Number.isFinite(me.dst.dl)?me.dst.dl:h0().lean,al=cl((me.p=="D"?1:-1)*dl*.1,-3,3);
  return cl(50+f*.5+mean*.12+al+(pwJob()?(appr()-50)*.5:0),20,82)}
 function pwTrue(){const nid=pwNid(),fa=pwFavAmong();return{nid,fav:nid*fa/100,unf:nid*(100-fa)/100,nev:100-nid,favA:fa,job:pwJob()?appr():null}}
 // ---- which race a poll measures: office, election year, constituency and phase are kept apart (a poll of one race is never averaged with another)

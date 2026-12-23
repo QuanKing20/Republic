@@ -66,7 +66,7 @@ async function openCareer(browser, width, height, sc, ts) {
             viewOverflow: v.scrollWidth - v.clientWidth,
             nav: { clientHeight: nav.clientHeight, scrollHeight: nav.scrollHeight, scrollTop: nav.scrollTop, top: nr.y, bottom: nr.b, minRowH: Math.min(...items.map(i => i.h)),
               hidden: items.filter(i => { const r = num(nav); return i.y < r.y - 1 || i.b > r.b + 1; }).map(i => i.label), items: items.map(i => ({ label: i.label, y: i.y, b: i.b, h: i.h })) },
-            bar: { ...num(bar), nx: { ...num(nx), scrollWidth: nx.scrollWidth, clientWidth: nx.clientWidth, text: nx.textContent } },
+            bar: { ...num(bar), nx: { ...num(nx), scrollWidth: nx.scrollWidth, clientWidth: nx.clientWidth, scrollHeight: nx.scrollHeight, clientHeight: nx.clientHeight, text: nx.textContent } },
             controls, smallText: small, seatCount: v.querySelectorAll(".seat").length,
             seating: seating ? num(seating) : null, plan: plan ? num(plan) : null,
             board: board ? { ...num(board), cols: [...board.children].map(e => num(e)) } : null,
@@ -93,6 +93,9 @@ async function openCareer(browser, width, height, sc, ts) {
           assert(after.rootOverflow <= 3, `document overflow ${after.rootOverflow} on ${tabName} ${width}x${height} sc${sc} ts${ts}`);
           assert(after.viewOverflow <= 3, `view overflow ${after.viewOverflow} on ${tabName} ${width}x${height} sc${sc} ts${ts}`);
           assert(after.bar.nx.scrollWidth <= after.bar.nx.clientWidth + 1, `next-election line clipped ${after.bar.nx.scrollWidth}/${after.bar.nx.clientWidth} on ${tabName} ${width}x${height} sc${sc} ts${ts}`);
+          assert(after.bar.nx.scrollHeight <= after.bar.nx.clientHeight + 1, "next-election text clipped vertically");
+          assert(after.bar.nx.y >= after.bar.y - 1 && after.bar.nx.b <= after.bar.b + 1, "next-election text exceeds command bar");
+
           assert.equal(after.nav.items.length, 15, "rail destination count changed");
           assert.equal(after.nav.items.length, before.nav.items.length, "rail destination list changed");
           assert(after.nav.minRowH >= 29.5, `rail row height too small: ${after.nav.minRowH} at ${width}x${height} sc${sc} ts${ts}`);

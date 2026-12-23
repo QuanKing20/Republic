@@ -24,6 +24,12 @@ body[data-shell="a"] .rail { container: ch146rail / size; }
 @media (max-width: 1360px) {
   body[data-shell="a"] #bar.cmd { gap: 5px; padding-inline: 8px; }
   body[data-shell="a"] #bar.cmd > button { padding-inline: 10px; }
+  /* Font metrics vary across Windows/Linux. Let the schedule label use two
+     lines rather than depend on a one-line width estimate. */
+  body[data-shell="a"] #bar.cmd .nx {
+    white-space: normal; overflow: visible; overflow-wrap: anywhere;
+    text-overflow: clip; line-height: 1.12;
+  }
 }
 
 /* 3. Legislature floor board (CH70 B): when the content column is narrow
