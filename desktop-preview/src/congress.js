@@ -364,7 +364,17 @@ function unseat(ch){const M=members(ch);const i=M.findIndex(m=>m.P);if(i>=0&&ch!
 function seatSH(){const me=G.me,i=G.leg.findIndex(m=>m.P);
  if(G.off==0&&i<0){const j=G.leg.map((m,k)=>[Math.abs(m.dl-me.dl),k]).sort((a,b)=>a[0]-b[0])[0][1];{const old=G.leg[j];if(old&&!old.P&&old.id&&!(pool()[old.id]&&pool()[old.id].out))retire(old,"retired",`Gave up the House seat when ${me.nm} took it`);G.leg[j]=retainSeatClass(me,old,"SH");IX=null}}
  else if(G.off!=0&&i>=0){G.leg[i]=retainSeatClass(Object.assign(nmem(me.dl,me.p),{yrs:0}),G.leg[i],"SH");IX=null}}
-function abandonBills(){const c=pch(),lost=G.bills.filter(b=>b.sp.id==0&&!b.req&&b.st!="exec"&&c!=b.org&&b.st!="law"&&b.st!="dead");for(const b of lost)kill(b,b.ch,"The bill lost its sponsor when you left that chamber.");if(lost.length){G.bills=G.bills.filter(b=>!lost.includes(b));for(const b of lost)G.done.unshift(b)}}
+// A bill does not die because its sponsor changes chambers: a co-sponsor still serving in the bill's own chamber carries it (the same party first, then the warmest tie), and the
+// player stays on as a co-sponsor, so the work, the commitments and the deals made on it survive. With no such colleague the bill lost its sponsor and dies.
+function handOff(b){if(!b.cos||!b.cos.length)return false;
+ const ms=members(b.org),cand=b.cos.filter(id=>id).map(id=>ms.find(m=>m.id==id&&!m.P)).filter(Boolean);if(!cand.length)return false;
+ cand.sort((x,y)=>((y.p==G.me.p)-(x.p==G.me.p))||(y.rel||0)-(x.rel||0)||x.id-y.id);const m=cand[0];
+ b.cos=b.cos.filter(id=>id!=m.id);b.cos.push(0);b.sp={id:m.id,p:m.p};
+ for(const it of G.inbox)if(it.st=="open"&&it.bill===b.id){it.st="expired";it.end=G.n.q;it.res=`${m.nm} now carries this bill.`}
+ remember(m,"ally",2,`took over your ${b.t} when you left the ${CHN[b.org]}`,b.id);
+ log(b,b.ch,"handoff",`You left the ${CHN[b.org]}, so ${m.nm} (${m.p}), a co-sponsor, took over sponsorship. You remain on the bill as a co-sponsor.`);
+ digest(`${m.nm} took over your ${b.t} when you left the ${CHN[b.org]}.`);return true}
+function abandonBills(){const c=pch(),lost=G.bills.filter(b=>b.sp.id==0&&!b.req&&b.st!="exec"&&c!=b.org&&b.st!="law"&&b.st!="dead"&&!handOff(b));for(const b of lost)kill(b,b.ch,"The bill lost its sponsor when you left that chamber.");if(lost.length){G.bills=G.bills.filter(b=>!lost.includes(b));for(const b of lost)G.done.unshift(b)}}
 function syncSeat(){seatSH();abandonBills();const c=pch();if(c!=="SH")delete G.me.calClass;for(const ch of ["SS","USH","USS"])if(ch!=c)unseat(ch);
  if(c&&c!="SH"&&!members(c).some(m=>m.P)){const me=G.me,pool=members(c).filter(m=>c=="SS"||m.st==G.home).sort((a,b)=>Math.abs(a.dl-me.dl)-Math.abs(b.dl-me.dl));if(pool[0])seatPlayer(c,pool[0])}
  const pm=c&&members(c).find(m=>m.P);if(pm){const me=G.me;Object.assign(pm,{p:me.p,ideo:me.ideo,loy:me.loy,int:me.int,amb:me.amb,nm:me.nm,yrs:me.yrs})}IX=null;refreshDist();CHALL.forEach(organize)}
