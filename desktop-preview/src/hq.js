@@ -28,7 +28,7 @@ function campaignBriefH(C,pwhy){
  if(primary&&gap?.k==="end")add("Pursue endorsements","Open campaign activities to ask available political and community backers.","jumpCamp()");
  if(primary&&gap?.k==="ad")add("Buy record advertising","Exposure can improve recognition; it fades each quarter.","adBuy('rec',0)",G.cash<cost);
  if(!C.debated&&q<=b+2&&q>=b&&s.prep<2)add("Prepare for the debate","Each preparation session costs one schedule slot.","prepDebate()",G.cap<1);
- add("Meet voters",outreachDesc(C),"outreach()",G.cap<1);
+ add("Meet voters",outreachDesc(C,1),"outreach()",G.cap<1);
  add("Review your campaign","Compare activities, staff costs, endorsements and the current race.","jumpCamp()");
  const categories={"Raise campaign funds":"Fundraising","Strengthen field organization":"Field organization","Pursue endorsements":"Endorsements","Buy record advertising":"Advertising","Prepare for the debate":"Debate preparation","Meet voters":"Voter outreach","Review your campaign":"Campaign overview"};
  const rows=choices.slice(0,4).map(x=>`<div class="career-task"><div><b>${esc(categories[x.t]||x.t)}</b><small>${esc(x.d)}</small></div><button class="s" data-action-kind="${x.action==="jumpCamp()"?"inspect":"commit"}" onclick="${x.action}" ${x.disabled?"disabled":""}>${esc(x.t)}</button></div>`).join("");
@@ -179,7 +179,8 @@ function formerH(){const ex=[G.gov,G.prs].filter(x=>x&&!x.P),C=G.camp,cands=C?[.
 function outreachNext(C){if(!C)return null;const me=G.me,dk=DK.find(x=>x.k==(me.dst&&me.dst.ar))||DK[1],n0=C.th||0,k=dk.pri[n0%dk.pri.length],nm=CATS[k],
   laws=(me.acc||[]).filter(a=>a.iss.includes(k)).length,filed=[...G.bills,...G.done].some(b=>b.sp.id==0&&!b.req&&bx(b).iss.has(k)),pledged=(G.plat||[]).includes(k);
  return{k,nm,laws,filed,pledged,f:laws?4.5:filed?2.5:pledged?-2:1}}
-function outreachDesc(C){const o=outreachNext(C);if(!o)return"";const n=o.nm;
+function outreachDesc(C,short){const o=outreachNext(C);if(!o)return"";const n=o.nm;
+ if(short&&o.pledged&&!o.laws&&!o.filed)return`Next town hall: ${n}. A promise with no bill or law yet costs 2 points of favorability and gives your opponent 1.2.`;
  if(o.laws)return`Next town hall: ${n}. You can point to ${o.laws} law${o.laws>1?"s":""} you passed (+4.5 campaign favorability).`;
  if(o.filed)return`Next town hall: ${n}. You have a bill moving but no law yet (+2.5 campaign favorability).`;
  if(o.pledged)return`Next town hall: ${n}, a platform promise with no bill or law behind it (−2 campaign favorability; your opponent gains 1.2). Door-to-door petition work or appearances build recognition without that penalty.`;
