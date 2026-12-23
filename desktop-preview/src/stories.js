@@ -105,7 +105,9 @@ STY.hou={gap:6,title:s=>`${sn(s.sc)} housing costs hit ${f2(G.S[s.sc].h)}× inco
   return{t:`Housing: ${s.stg==1?"tenants are rallying":"costs keep climbing"} in ${sn(s.sc)}`,body:s.why,why:"Supply takes years to arrive; a rent cap helps tenants now but can choke new building. Whatever you do becomes a real law with real effects in the housing market model.",dl:2,opts}},
  act(s,oid){const d=s.d;if(oid=="sup")return sxDraft(`Build ${Math.max(3000,Math.round(G.S[s.sc].pop*4000/100)*100)} homes over 4 years; loosen zoning regulation by 2 points`);if(oid=="cap")return sxDraft("Cap rent increases at 4 percent");
   if(oid=="fast")return xOrder("permit",null)?"The order is signed; permits move faster.":false;
-  if(oid=="hear"){if(!sxSlot())return false;d.hr=1;sxRem(s.cast.t,"help",3,"");sxRem(s.cast.r,"note",1,"");return"Tenants described eviction notices; builders described permit queues of 14 months. Both sides were heard."}
+  if(oid=="hear"){if(!sxSlot())return false;d.hr=1;sxRem(s.cast.t,"help",3,"");sxRem(s.cast.r,"note",1,"");
+   const a=agOf("S","hou"),n=a?Math.min(Math.round(a.bk*12),24):0;if(a){a.bk=Math.max(0,a.bk-2);a.hx=(a.hx||0)+4;a.ov=(a.ov||0)+1}
+   return`Tenants described eviction notices; builders described permit queues of 14 months. Both sides were heard.${n?` The Housing department committed to clearing ${n} backlogged cases.`:" The Housing department had no backlog to clear."}`}
   if(oid=="visit"){if(!sxSlot())return false;d.vi=1;sxRem(s.cast.t,"help",6,"");sxRem(s.cast.r,"slight",-1,"");return"You walked rent-burdened blocks. The Tenants Union noticed."}
   return"You waited."},auto:()=>"The crisis continued without you."};
 // ============================================================ corruption and misuse of public money
