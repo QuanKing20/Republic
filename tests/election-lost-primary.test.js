@@ -71,26 +71,19 @@ test("the office grid offers no withdrawal and records no sit-out after a lost p
   assert.match(liveGrid, /Setting aside your filed campaign/, "a live filed campaign can still be set aside");
 });
 
-test("a lost primary stops new hires but lets the player release the staff it still charges for", () => {
+test("a lost primary stops new hires and dismisses the staff without further salary (CH151)", () => {
   const g = primaryGame(false).g;
   g.run(`G.cash=500;CD.sel="gov";hqHire("mgr",true)`);
   assert.equal(g.run("!!G.hq.mgr"), true, "fixture: a campaign manager is hired");
-  const sal = g.run("hqPayroll(G.camp)");
-  assert.ok(sal > 0, "the manager carries a salary");
-  // lose the primary: payroll keeps running until November
   g.run(`(()=>{const C=G.camp;const s=cs(C,G.me);s.nid=0;s.fav=-60;s.ad=0;s.gnd=0;s.end=0;primResolve(C)})()`);
   assert.equal(g.run("inRace(G.camp)"), false);
   const cash0 = g.run("G.cash");
   g.run("hqPay(G.camp)");
-  assert.ok(Math.abs(g.run("G.cash") - (cash0 - sal)) < 1e-6, "the salary is still charged");
+  assert.equal(g.run("G.cash"), cash0, "no salary is charged after the loss");
+  assert.equal(g.run("!!G.hq.mgr"), false, "the manager has been let go");
   const refused = g.run(`(hqHire("mgr",true),msg)`);
   assert.match(String(refused), /cannot hire/i, "hiring is closed once the race is over");
-  assert.equal(g.run("!!G.hq.mgr"), true, "the refused hire changed nothing");
-  g.run(`hqHire("mgr",false)`);
-  assert.equal(g.run("!!G.hq.mgr"), false, "releasing staff is allowed");
-  const cash1 = g.run("G.cash");
-  g.run("hqPay(G.camp)");
-  assert.equal(g.run("G.cash"), cash1, "no salary is charged after release");
+  assert.equal(g.run("G.cash"), cash0, "the refused hire cost nothing");
 });
 
 test("an independent who lost the primary sees the independent's share, not the party nominee's", () => {
