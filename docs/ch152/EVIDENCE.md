@@ -34,3 +34,10 @@ These are local VM measurements, not GPU/FPS estimates. A separate test of the p
 - First CH152 checkpoint passed hosted 15 view/configuration density comparisons and the existing all-15-tabs / 10-configuration regression step. Expanded gate includes Office/Energy/Economy/Courts/History/Laws x 5 configurations with CSS before/after parity, screenshot receipts, overflow and control/heading visibility.
 
 All portraits/assets preserved. Final hosted checks and independent acceptance required before any merge. No production merge authorized.
+
+## Subsequent checkpoints
+- Second checkpoint e6fb68d passed targeted simulation and hosted durability, but an older court harness without parser.js exposed the new wage-limit dependency (18 failures). Shared MW_POLICY_RANGE fixes this; the unchanged local court suite now passes 18/18.
+- Browser screenshot evidence 17662487394 verified the Court briefing and History grid at 1280x720/100% (first five tabs in expanded gate passed). The Laws gate caught the active CH67 Lawbook overlay not using the original renderer's receipt. Both Lawbook variants now display the shared receipt; browser test explicitly selects the clipped law, verifies ordinary law has no invented receipt, and checks both variants against identical save/RNG.
+- NPC refiling after a wide defeat preserves the reduced absolute wage/tax target rather than the original one. 11/11 focused tests, including actual kill/learnFrom/refiles flow (baseline 2/10 direct controls).
+- A delayed permanent state tax or wage absolute target records the actual delta when the prior rate changes. Repeal and real save/load restore the pre-activation value, and actual court ctSet suspend/restore recalculates. 16/16 focused cases.
+- The original 72/72 clamp, 12/12 prison, 32/32 wage, updated 15/15 receipt UI, 48 unclipped control hashes and realism suite remain green locally.

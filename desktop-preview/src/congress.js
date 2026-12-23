@@ -334,7 +334,14 @@ function failCause(b,why){const w=String(why||"");
  const r=/Yeas (\d+), Nays (\d+)/.exec(w);if(r){const y=+r[1],n=+r[2],t=y+n,mg=t?(n-y)/t:1;return{k:mg<=.08?"narrow":"wide",mg:+mg.toFixed(2)}}
  return{k:"other"}}
 function learnFrom(b){const sp=who(b.sp.id);if(!sp||sp.P||!sp.id||(b.rn||0)>=3||!b.org||!b.p||!b.p.some(p=>typeof p.d=="number"&&p.d!=0)||!members(b.org).some(m=>m.id==sp.id))return;const c=failCause(b,b.why),ex=b.lvl=="F"?G.prs:G.gov;sp.try={t:b.t,p:b.p.map(x=>({...x})),ag:b.ag,def:b.def,ch:b.org,q:G.n.q,n:(b.rn||0)+1,c,ex:ex&&(ex.id!=null?ex.id:ex.nm),lv:b.lvl}}
-function narrower(P,f){return f>=1?P.map(p=>({...p})):P.map(p=>{if(typeof p.d!="number"||p.d==0)return{...p};const d=p.d*f;return{...p,d:Math.abs(p.d)>=10?Math.round(d):+d.toFixed(2)}})}
+function narrower(P,f){return f>=1?P.map(p=>({...p})):P.map(p=>{
+ if(typeof p.d!="number"||p.d==0)return{...p};
+ const d=p.d*f,q={...p,d:Math.abs(p.d)>=10?Math.round(d):+d.toFixed(2)};
+ // An absolute target must shrink along with the advertised change.
+ // Otherwise the refiling votes on a smaller proposal but enacts the old level.
+ if(q.lvl!=null){const start=p.lvl-p.d,lo=q.t==="mw"?LIM.mw[0]:0;q.lvl=Math.max(lo,+(start+q.d).toFixed(2));q.d=+(q.lvl-start).toFixed(2)}
+ return q;
+})}
 // the response to each cause: quarters before trying again, how much of the bill to keep, and how likely the sponsor is to try at all
 const RFC={stall:{wait:8,f:1,pr:.8,say:"unchanged, after it never got a hearing"},cmte:{wait:4,f:.85,fix:1,say:"reworked to answer the committee’s objections"},narrow:{wait:3,f:1,pr:2.2,say:"unchanged: it fell only a few votes short"},wide:{wait:8,f:.5,pr:.6,say:"in a pared-down form after a heavy defeat"},cloture:{wait:4,f:.75,bip:1,say:"to win 60 votes"},veto:{wait:6,f:1,exec:1,say:"now that the executive has changed"},other:{wait:3,f:.6,say:"in a narrower form"}};
 function refiles(){const out=[];for(const ch of CHALL){const M=members(ch);for(const m of M){const t=m.try;if(!m.id||m.P||!t||t.ch!=ch)continue;if(G.n.q-t.q>24){delete m.try;continue}

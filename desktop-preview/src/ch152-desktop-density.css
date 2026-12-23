@@ -181,7 +181,7 @@ html[data-graphics-sprint="1"] main.view[data-screen="History"] .ch70-ledger {
 
 /* Notify players when a delayed provision's actual application was smaller
    than its statutory wording. It is not a forecast or a new status badge. */
-html[data-graphics-sprint="1"] main.view[data-screen="Laws"] .law-record-applied {
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Laws"] .law-record-applied {
   display: block; color: #e6c78f; font-size: calc(12px * var(--ts,1));
   line-height: 1.4; padding: 5px 8px; margin: 4px 0 7px;
   border-left: 2px solid #bca06d; background: #241f1755;

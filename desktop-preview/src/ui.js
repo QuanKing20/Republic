@@ -115,8 +115,9 @@ function lawRecordInfo(L,it){
 // Distinguish the scheduled wording from the change that actually took
 // effect. Receipts are historical facts, not estimates of broader outcomes.
 function lawRecordBoundedNote(it){
- const r=it.rt||{},p=it.p||{};let amount,unit;
- if(Number.isFinite(r.taxDelta)&&p.t==="tax"){amount=r.taxDelta;unit="percentage points"}
+ const r=it.rt||{},p=it.p||{};let amount,unit,absolute=false;
+ if(Number.isFinite(r.absoluteDelta)&&["tax","mw"].includes(p.t)){amount=r.absoluteDelta;unit=p.t==="tax"?"percentage points":"dollars per hour";absolute=true}
+ else if(Number.isFinite(r.taxDelta)&&p.t==="tax"){amount=r.taxDelta;unit="percentage points"}
  else if(Number.isFinite(r.bedDelta)&&p.t==="prison"){amount=r.bedDelta;unit="beds"}
  else if(Number.isFinite(r.boundedRatio)&&p.t==="defense"){amount=(r.boundedRatio-1)*100;unit="%"}
  else if(Number.isFinite(r.boundedDelta)){
@@ -125,7 +126,7 @@ function lawRecordBoundedNote(it){
  if(unit==null||!Number.isFinite(amount))return "";
  const val=Math.abs(amount).toLocaleString("en-US",{maximumFractionDigits:2});
  const signed=amount>0?"+"+val:amount<0?"−"+val:val;
- return "Last activation: "+signed+(unit==="%"?"%":" "+unit)+" applied; limited by the policy bounds.";
+ return "Last activation: "+signed+(unit==="%"?"%":" "+unit)+" applied; "+(absolute?"target was set against the rate then in force.":"limited by the policy bounds.");
 }
 function lawRecordCounts(L){const counts={};for(const it of L.items){const k=lawRecordInfo(L,it)[0];counts[k]=(counts[k]||0)+1}return counts}
 let LR_SEARCH="",LR_STATUS="all",LR_HOME=null;

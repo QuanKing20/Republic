@@ -2,7 +2,7 @@
 // Bill parser v3: plain English -> validated provisions. Nothing is silently ignored:
 // anything not understood goes to `bad` with a reason; modeling gaps go to `warn`/p.note.
 // Mechanism-specific parsers live in policy.js (PARSERS); this file handles text, numbers, dates and validation.
-const LIM={tax:{inc:[0,20],sal:[0,12],corp:[0,15],prop:[0,4]},taxStep:10,mw:[7.25,30],mwStep:15,regStep:5,spMult:3,maxProv:12,progPC:1200,maxQ:40,maxLen:2000},LIMF={inc:[5,45],sal:[0,10],corp:[5,40],prop:[0,5]},LIMT=(s,k)=>s.$fed?LIMF[k]:LIM.tax[k];
+const LIM={tax:{inc:[0,20],sal:[0,12],corp:[0,15],prop:[0,4]},taxStep:10,mw:MW_POLICY_RANGE,mwStep:15,regStep:5,spMult:3,maxProv:12,progPC:1200,maxQ:40,maxLen:2000},LIMF={inc:[5,45],sal:[0,10],corp:[5,40],prop:[0,5]},LIMT=(s,k)=>s.$fed?LIMF[k]:LIM.tax[k];
 const NUMW={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,twelve:12,fifteen:15,twenty:20};
 const NEG=/\b(do not|does not|did not|don't|doesn't|shall not|must not|should not|cannot|can't|never|no longer|not|without|except|unless|prohibit\w*|forbid\w*|forbidden|outlaw\w*|disallow\w*|halt|prevent\w*|moratorium|ban|bans|banned|stop)\b|\bno (?:new|more|further)\b/;
 const MONTHS="january february march april may june july august september october november december".split(" ");

@@ -35,15 +35,15 @@ const boundedUndo=(it,key,fallback)=>Number.isFinite(it.rt?.[key])?it.rt[key]:fa
 function apStateItem(s,it,sg){
  const p=it.p;
  if(p.t==="tax"){
-  if(sg<0)return ap(s,{...p,d:-boundedUndo(it,"taxDelta",p.d)});
+  if(sg<0)return ap(s,{...p,d:-boundedUndo(it,"absoluteDelta",boundedUndo(it,"taxDelta",p.d))});
   const before=s.tx[p.k];boundedReceipt(it,"taxDelta",before+p.d<0,-before);return ap(s,p);
  }
- if(sg<0)return ap(s,{...p,d:-boundedUndo(it,"boundedDelta",p.d)});
+ if(sg<0)return ap(s,{...p,d:-boundedUndo(it,"absoluteDelta",boundedUndo(it,"boundedDelta",p.d))});
  // The parser's wage limits are evaluated at filing; delayed laws must
  // respect that range again on activation. A legacy out-of-range starting
  // rate may move toward the allowed range, but is never moved backwards.
  if(p.t==="mw"){
-  const before=s.mw,target=before+p.d,lo=Math.min(before,LIM.mw[0]),hi=Math.max(before,LIM.mw[1]);
+  const before=s.mw,target=before+p.d,lo=Math.min(before,MW_POLICY_RANGE[0]),hi=Math.max(before,MW_POLICY_RANGE[1]);
   s.mw=cl(target,lo,hi);boundedReceipt(it,"boundedDelta",target<lo||target>hi,s.mw-before);return;
  }
  const before=p.t==="sp"?s.sp[p.k]:s.reg;
@@ -73,7 +73,7 @@ function apFItem(s,it,sg){
  if(target<0||target>60)(it.rt||(it.rt={})).taxDelta=s.ftx[k]-before;
  else if(it.rt)delete it.rt.taxDelta;
 }
-const leg=(t,o)=>PROV[t]=Object.assign({sup:"full",val:()=>null,lean:p=>Math.sign(p.d)*.5,on:(s,it)=>{const p=it.p;if(it.fed&&(p.t=="tax"||p.t=="sp"))return apFItem(s,it,1);if(p.lvl!=null&&it.end==null&&(p.t=="tax"||p.t=="mw")){supersede(s,it);if(p.t=="tax")s.tx[p.k]=p.lvl;else s.mw=p.lvl}else{apStateItem(s,it,1);if(p.t=="mw"&&p.at==null)p.at=+s.mw.toFixed(2)}},off:(s,it)=>it.fed&&(it.p.t=="tax"||it.p.t=="sp")?apFItem(s,it,-1):apStateItem(s,it,-1),desc:Dleg},o);
+const leg=(t,o)=>PROV[t]=Object.assign({sup:"full",val:()=>null,lean:p=>Math.sign(p.d)*.5,on:(s,it)=>{const p=it.p;if(it.fed&&(p.t=="tax"||p.t=="sp"))return apFItem(s,it,1);if(p.lvl!=null&&it.end==null&&(p.t=="tax"||p.t=="mw")){supersede(s,it);const before=p.t==="tax"?s.tx[p.k]:s.mw,actual=p.lvl-before;boundedReceipt(it,"absoluteDelta",Math.abs(actual-p.d)>1e-9,actual);if(p.t=="tax")s.tx[p.k]=p.lvl;else s.mw=p.lvl}else{apStateItem(s,it,1);if(p.t=="mw"&&p.at==null)p.at=+s.mw.toFixed(2)}},off:(s,it)=>it.fed&&(it.p.t=="tax"||it.p.t=="sp")?apFItem(s,it,-1):apStateItem(s,it,-1),desc:Dleg},o);
 leg("tax",{stat:(s,p)=>-p.d/100*y(s)*RF[p.k]});leg("mw",{stat:()=>0});leg("reg",{stat:()=>0});
 leg("sp",{stat:(s,p)=>p.d,lean:p=>p.k=="inf"?0:Math.sign(p.d)*.5});
 // Contractor wage floor: a NARROW provision; it covers only the workforce employed on government contracts (gcs), never the whole labor market.

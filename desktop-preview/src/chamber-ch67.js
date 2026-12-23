@@ -126,9 +126,9 @@
     const h = G.S[G.home], L = l.L;
     return L.items.map(it => { const c = CH52.itemCat(L, it), why = CH52.itemWhy(L, it);
       const when = [it.st === "pending" && it.start != null ? "starts " + Q(it.start) : "", it.end != null && it.st !== "ended" ? "until " + Q(it.end) : ""].filter(Boolean).join(" · ");
-      const out = Object.keys(it.out || {}).map(k => (OUTL[k] || k) + " " + big(it.out[k])).join(" · ") || "no measurable outcomes yet";
+      const applied = lawRecordBoundedNote(it), out = Object.keys(it.out || {}).map(k => (OUTL[k] || k) + " " + big(it.out[k])).join(" · ") || (applied ? "no other outcomes recorded" : "no measurable outcomes yet");
       const cases = (it.blk || []).map(x => "case #" + x.c + (x.m === "void" ? " (struck)" : " (paused)")).join(", ");
-      return `<li class="ch67-prov" data-k="${c}"><div class="ch67-ptop">${chip(c, lab(c))}<span class="ch67-kind">${badge(it.p)}</span>${when ? `<small class="ch67-when">${E(when)}</small>` : ""}</div><p>${D(it.p, h, it.fed)}</p>${why ? `<small class="ch67-why">${E(why)}</small>` : ""}<small class="ch67-out">${E(out)}${cases ? " · court record: " + E(cases) : ""}</small></li>`; }).join("");
+      return `<li class="ch67-prov" data-k="${c}"><div class="ch67-ptop">${chip(c, lab(c))}<span class="ch67-kind">${badge(it.p)}</span>${when ? `<small class="ch67-when">${E(when)}</small>` : ""}</div><p>${D(it.p, h, it.fed)}</p>${why ? `<small class="ch67-why">${E(why)}</small>` : ""}${applied ? `<small class="law-record-applied">${E(applied)}</small>` : ""}<small class="ch67-out">${E(out)}${cases ? " · court record: " + E(cases) : ""}</small></li>`; }).join("");
   }
   function history(l) {
     const L = l.L, ev = [`<li><time>${E(Q(L.q))}</time><span>Enacted as a ${E(lvl(L).toLowerCase())}${L.ord ? "; created by executive order" : ""}.</span></li>`];
