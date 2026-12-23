@@ -1,0 +1,14 @@
+"use strict";
+const {runtime}=require("./long-career-continuity.cjs");
+const assert=require("node:assert/strict");
+const g=runtime(process.argv[2]||"desktop-preview");
+g(`render=()=>{};startFresh();newGame({st:"OH",pt:"D",sd:21,nm:"Legacy QA",age:35,start:"office"});MN.on=0;G.intro=0;
+ const m=G.leg.find(x=>!x.P&&x.id);G.dl.push({id:G.did++,q:0,st:"void",k:"trade",by:"me",mid:m.id,bill:424242,t:"vote for Old Act"});
+ G.dl.push({id:G.did++,q:0,st:"void",k:"trade",by:"me",mid:m.id,bill:424243,t:"kept reason",end:3,why:"Original reason."})`);
+const old=g("saveText()");
+assert.equal(g("saveText()"),old);
+g("for(let q=0;q<4;q++)tick(1)");
+const a=JSON.parse(g(`JSON.stringify(G.dl.filter(d=>d.t=="vote for Old Act")[0])`)),b=JSON.parse(g(`JSON.stringify(G.dl.filter(d=>d.t=="kept reason")[0])`));
+assert.equal(a.st,"void");assert.equal(typeof a.end,"number");assert.match(a.why,/left the docket without the required vote/);
+assert.equal(b.end,3);assert.equal(b.why,"Original reason.");
+console.log("Legacy void promises gain an end quarter and reason once; recorded reasons are untouched");
