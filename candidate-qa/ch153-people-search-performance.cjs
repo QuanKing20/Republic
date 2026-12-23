@@ -1,0 +1,181 @@
+"use strict";
+// CH153 People search responsiveness on the packaged desktop (CH80 desk, ?ch80=1).
+// Reproduces keystroke jank on the 435-member U.S. House roster: each search key
+// rebuilt the hidden legacy card grid (#people-cards, 435 cards and portraits) and
+// the visible roster. This verifies search/filter/sort results, focus, save/RNG
+// parity and per-keystroke paint time. Timing is input-to-2*rAF paint time, not FPS.
+// Usage: node candidate-qa/ch153-people-search-performance.cjs [root=desktop-preview] [out.json]
+const fs = require("node:fs"), path = require("node:path"), assert = require("node:assert/strict"), { chromium } = require("playwright");
+const root = path.resolve(process.argv[2] || "desktop-preview");
+const out = process.argv[3] ? path.resolve(process.argv[3]) : null;
+const server = require(path.join(root, "tools/runtime-profile/launch.cjs")).start(root, { desktop: true, testPort: 48054 });
+const median = a => { const s = [...a].sort((x, y) => x - y); return +s[Math.floor(s.length / 2)].toFixed(2); };
+(async () => {
+  await server.listen();
+  const browser = await chromium.launch({ headless: true });
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const p = await ctx.newPage(), errors = [];
+  p.on("pageerror", e => errors.push(String(e)));
+  p.on("dialog", d => d.accept());
+  try {
+    await p.goto(server.url + "?ch80=1", { waitUntil: "load" });
+    await p.waitForFunction(() => typeof newGame === "function" && SB.ready && !SB.busy && !SB.pending);
+    await p.evaluate(() => {
+      newGame({ st: "OH", pt: "D", sd: 42, nm: "Search Perf QA", start: "office", age: 35 });
+      G.intro = 0; MN.on = 0; tab = "People"; render();
+    });
+    await p.waitForFunction(() => document.querySelectorAll(".r80-row").length > 0);
+    const startState = await p.evaluate(() => ({ q: G.n.q, r: R, save: saveText() }));
+    await p.evaluate(() => { const b = [...document.querySelectorAll("main button")].find(x => (x.textContent || "").trim() === "U.S. House"); if (!b) throw Error("U.S. House tab missing"); b.click(); });
+    await p.waitForFunction(() => document.querySelectorAll(".r80-row").length === 435);
+    await p.waitForTimeout(400);
+    // Fast typing with per-key paint time: 4 keys, 70 ms apart, then wait for the final result.
+    const typing = await p.evaluate(async () => {
+      const inp = document.querySelector("#people-search"); inp.focus();
+      const raf2 = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const keyTimes = [];
+      let lastKey = 0;
+      for (const ch of ["a", "n", "n", "a"]) {
+        const t0 = performance.now();
+        inp.value = inp.value + ch; inp.dispatchEvent(new Event("input", { bubbles: true }));
+        await raf2();
+        keyTimes.push(+(performance.now() - t0).toFixed(2));
+        lastKey = performance.now();
+        await new Promise(r => setTimeout(r, 70));
+      }
+      const expected = window.S80snap().shown, tSettle = performance.now();
+      while (document.querySelectorAll(".r80-row").length !== expected && performance.now() - tSettle < 3000) await new Promise(r => requestAnimationFrame(r));
+      await raf2();
+      return { keyTimes, settleAfterLastKey: +(performance.now() - lastKey).toFixed(2), rows: document.querySelectorAll(".r80-row").length, snap: window.S80snap(), status: (document.querySelector(".r80-status") || {}).textContent, focus: document.activeElement && document.activeElement.id, value: inp.value };
+    });
+    assert.equal(typing.rows, 5, "search 'anna' shows 5 matching U.S. House colleagues");
+    assert.deepEqual(typing.snap, { shown: 5, all: 435, grp: { k: "all", id: null }, hist: "all", sort: "role" }, "visible roster state matches results");
+    assert.equal(typing.status, "5 of 435 colleagues match · U.S. House", "status announces the filtered count");
+    assert.equal(typing.focus, "people-search", "search keeps keyboard focus while typing");
+    assert.equal(typing.value, "anna", "input keeps the typed text");
+    assert.ok(median(typing.keyTimes) < 70, `median per-key paint ${median(typing.keyTimes)} ms must be under 70 ms`);
+    // Real keyboard path: clear search, type again, then clear to restore all 435 rows.
+    await p.evaluate(() => { const inp = document.querySelector("#people-search"); inp.value = ""; inp.dispatchEvent(new Event("input", { bubbles: true })); });
+    await p.waitForFunction(() => document.querySelectorAll(".r80-row").length === 435);
+    await p.locator("#people-search").focus();
+    await p.keyboard.type("anna", { delay: 40 });
+    await p.waitForFunction(() => document.querySelectorAll(".r80-row").length === 5);
+    assert.equal(await p.locator("#people-search").inputValue(), "anna");
+    assert.equal(await p.evaluate(() => document.activeElement && document.activeElement.id), "people-search", "typed keys keep focus in the search box");
+    assert.equal(await p.locator(".r80-status").textContent(), "5 of 435 colleagues match · U.S. House");
+    const tClear = await p.evaluate(async () => {
+      const t0 = performance.now(), inp = document.querySelector("#people-search");
+      inp.value = ""; inp.dispatchEvent(new Event("input", { bubbles: true }));
+      while (document.querySelectorAll(".r80-row").length !== 435 && performance.now() - t0 < 3000) await new Promise(r => requestAnimationFrame(r));
+      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      return +(performance.now() - t0).toFixed(2);
+    });
+    assert.equal(await p.evaluate(() => window.S80snap().shown), 435, "clearing search restores all 435 rows");
+    assert.equal(await p.evaluate(() => document.activeElement && document.activeElement.id), "people-search", "clearing search keeps focus");
+    // Roster interactions (sort, party filter): the first painted frame must come at once;
+    // the rest of the long roster fills over the next frames and stays complete.
+    // First painted frame = the next frame plus one task after its paint.
+    const measureSort = () => p.evaluate(async () => {
+      const fp = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
+      const btn = document.querySelector('[data-r80-col="name"]'); btn.focus();
+      const t0 = performance.now(); btn.click(); await fp();
+      const first = +(performance.now() - t0).toFixed(1), atPaint = document.querySelectorAll(".r80-row").length;
+      while (document.querySelectorAll(".r80-row").length !== 435 && performance.now() - t0 < 3000) await new Promise(r => requestAnimationFrame(r));
+      return { first, total: +(performance.now() - t0).toFixed(1), atPaint, rows: document.querySelectorAll(".r80-row").length, focus: document.activeElement && document.activeElement.getAttribute("data-r80-col"), sort: window.S80snap().sort, first_name: document.querySelector(".r80-row .r80-who b").textContent };
+    });
+    const sort2 = await measureSort();
+    assert.equal(sort2.rows, 435, "sort keeps all 435 rows after the fill finishes");
+    assert.equal(sort2.sort, "name", "column click changes the sort");
+    assert.equal(sort2.focus, "name", "sort keeps keyboard focus on the column button");
+    assert.ok(sort2.first < 90, `first painted frame after a sort click ${sort2.first} ms must be under 90 ms`);
+    const measureSelect = async (value, expectedRows) => p.evaluate(async ({ value, expectedRows }) => {
+      const fp = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
+      const sel = document.querySelector("#people-party"); sel.focus();
+      const t0 = performance.now(); sel.value = value; sel.dispatchEvent(new Event("change", { bubbles: true })); await fp();
+      const first = +(performance.now() - t0).toFixed(1), atPaint = document.querySelectorAll(".r80-row").length;
+      while (document.querySelectorAll(".r80-row").length !== window.S80snap().shown && performance.now() - t0 < 3000) await new Promise(r => requestAnimationFrame(r));
+      const rows = [...document.querySelectorAll(".r80-row")];
+      return { first, total: +(performance.now() - t0).toFixed(1), atPaint, rows: rows.length, focus: document.activeElement && document.activeElement.id, allD: value === "D" ? rows.every(r => (who(Number(r.dataset.r80Row)) || {}).p === "D") : true };
+    }, { value, expectedRows });
+    const partyD2 = await measureSelect("D", 225);
+    assert.ok(partyD2.rows > 0 && partyD2.rows < 435, "party filter reduces the roster");
+    assert.equal(partyD2.allD, true, "only Democratic colleagues remain after the fill");
+    assert.equal(partyD2.focus, "people-party", "party filter keeps focus on the select");
+    assert.ok(partyD2.first < 90, `first painted frame after a party filter ${partyD2.first} ms must be under 90 ms`);
+    const partyAll2 = await measureSelect("all", 435);
+    assert.equal(partyAll2.rows, 435, "clearing the party filter restores all 435 rows");
+    assert.ok(partyAll2.first < 90, `first painted frame after clearing the filter ${partyAll2.first} ms must be under 90 ms`);
+    // Keyboard End reaches the last row once the roster has filled.
+    const endFocus = await p.evaluate(async () => {
+      const first = document.querySelector(".r80-row"); first.focus();
+      first.dispatchEvent(new KeyboardEvent("keydown", { key: "End", bubbles: true, cancelable: true }));
+      const rows = [...document.querySelectorAll(".r80-row")];
+      return { active: document.activeElement && document.activeElement.getAttribute("data-r80-row"), last: rows[rows.length - 1].getAttribute("data-r80-row") };
+    });
+    assert.equal(endFocus.active, endFocus.last, "End moves focus to the last colleague");
+    await p.evaluate(() => document.querySelector(".r80-row").focus());
+    // Party filter updates the visible desk roster through peopleRefresh().
+    await p.selectOption("#people-party", "D");
+    await p.waitForFunction(() => { const n = window.S80snap().shown; return n > 0 && n < 435 && document.querySelectorAll(".r80-row").length === n; });
+    const filtered = await p.evaluate(() => {
+      const rows = [...document.querySelectorAll(".r80-row")], snap = window.S80snap();
+      return { rows: rows.length, snap, allD: rows.every(r => (who(Number(r.dataset.r80Row)) || {}).p === "D"), status: document.querySelector(".r80-status").textContent };
+    });
+    assert.ok(filtered.rows > 0 && filtered.rows < 435, "party filter reduces the roster");
+    assert.equal(filtered.rows, filtered.snap.shown, "visible rows match filtered count");
+    assert.equal(filtered.allD, true, "only Democratic colleagues remain");
+    assert.equal(filtered.status, `${filtered.rows} of 435 colleagues match · U.S. House`);
+    await p.selectOption("#people-party", "all");
+    await p.waitForFunction(() => document.querySelectorAll(".r80-row").length === 435);
+    // Column sort button and sort select still work after the refresh change.
+    await p.locator('[data-r80-col="role"]').click();
+    await p.waitForFunction(() => window.S80snap().sort === "role" && document.querySelectorAll(".r80-row").length === 435);
+    assert.equal(await p.locator("#people-sort").inputValue(), "role", "column sort updates the sort select");
+    await p.locator('[data-r80-col="name"]').click();
+    await p.waitForFunction(() => window.S80snap().sort === "name" && document.querySelectorAll(".r80-row").length === 435);
+    assert.equal(await p.locator("#people-sort").inputValue(), "name", "column sort updates the sort select");
+    await p.selectOption("#people-sort", "role");
+    await p.waitForFunction(() => window.S80snap().sort === "role");
+    // No-match state still appears and clears.
+    await p.evaluate(() => { const inp = document.querySelector("#people-search"); inp.value = "zzzz-no-such-member"; inp.dispatchEvent(new Event("input", { bubbles: true })); });
+    await p.waitForFunction(() => document.querySelectorAll(".r80-row").length === 0 && !!document.querySelector(".r80-empty"));
+    await p.evaluate(() => { const inp = document.querySelector("#people-search"); inp.value = ""; inp.dispatchEvent(new Event("input", { bubbles: true })); });
+    await p.waitForFunction(() => document.querySelectorAll(".r80-row").length === 435);
+    // Clear filters: the empty-state button and the bar button clear in place, keep focus and restore all rows.
+    await p.evaluate(() => { const inp = document.querySelector("#people-search"); inp.value = "zzzz-no-such-member"; inp.dispatchEvent(new Event("input", { bubbles: true })); });
+    await p.waitForFunction(() => !!document.querySelector(".r80-empty [data-r80-clear]"));
+    await p.locator(".r80-empty [data-r80-clear]").click();
+    await p.waitForFunction(() => document.querySelectorAll(".r80-row").length === 435, null, { timeout: 6000 });
+    const clearEmpty = await p.evaluate(() => {
+      const ae = document.activeElement, v = s => { const e = document.querySelector(s); return e ? e.value : null; }, sn = window.S80snap();
+      return { rows: document.querySelectorAll(".r80-row").length, activeRow: ae && ae.getAttribute && ae.getAttribute("data-r80-row"), focusRow: ae && ae.dataset ? ae.dataset.r80Row || null : null, q: v("#people-search"), party: v("#people-party"), trust: v("#people-trust"), sort: v("#people-sort"), hist: sn.hist, grp: sn.grp, status: (document.querySelector(".r80-status") || {}).textContent };
+    });
+    assert.equal(clearEmpty.rows, 435, "the empty-state Clear filters button restores all 435 rows");
+    assert.deepEqual([clearEmpty.q, clearEmpty.party, clearEmpty.trust, clearEmpty.sort, clearEmpty.hist], ["", "all", "all", "role", "all"], "empty-state Clear filters resets the controls");
+    assert.deepEqual(clearEmpty.grp, { k: "all", id: null }, "empty-state Clear filters resets the group filter");
+    assert.equal(clearEmpty.status, "435 of 435 colleagues · U.S. House", "empty-state Clear filters updates the count");
+    assert.ok(clearEmpty.focusRow && clearEmpty.focusRow === clearEmpty.activeRow, `empty-state Clear filters moves focus to the first colleague (${clearEmpty.focusRow} !== ${clearEmpty.activeRow})`);
+    // Bar Clear filters with the party filter active (party R).
+    await p.selectOption("#people-party", "R");
+    await p.waitForFunction(() => { const n = window.S80snap().shown; return n > 0 && n < 435; });
+    const barBtn = p.locator(".people-filters button.s", { hasText: "Clear filters" });
+    await barBtn.click();
+    await p.waitForFunction(() => document.querySelectorAll(".r80-row").length === 435, null, { timeout: 6000 });
+    const clearBar = await p.evaluate(() => {
+      const ae = document.activeElement, v = s => { const e = document.querySelector(s); return e ? e.value : null; }, sn = window.S80snap();
+      return { rows: document.querySelectorAll(".r80-row").length, focusText: ae ? (ae.textContent || "").trim() : "", focusInFilters: !!(ae && ae.closest && ae.closest(".people-filters")), q: v("#people-search"), party: v("#people-party"), trust: v("#people-trust"), sort: v("#people-sort"), hist: sn.hist, status: (document.querySelector(".r80-status") || {}).textContent };
+    });
+    assert.equal(clearBar.rows, 435, "the bar Clear filters button restores all 435 rows");
+    assert.deepEqual([clearBar.q, clearBar.party, clearBar.trust, clearBar.sort, clearBar.hist], ["", "all", "all", "role", "all"], "bar Clear filters resets the controls");
+    assert.equal(clearBar.status, "435 of 435 colleagues · U.S. House", "bar Clear filters updates the count");
+    assert.ok(clearBar.focusInFilters && /Clear filters/.test(clearBar.focusText), `bar Clear filters keeps focus on its button (${clearBar.focusText})`);
+    const endState = await p.evaluate(() => ({ q: G.n.q, r: R, save: saveText() }));
+    assert.deepEqual(endState, startState, "People search, filter and sort do not change save or RNG");
+    assert.deepEqual(errors, [], "no page errors");
+    const receipt = { schema: "republic.ch153.people-search-performance/1", root, viewport: "1440x900", typing, medianKeyPaintMs: median(typing.keyTimes), clearPaintedMs: tClear, sortClick: sort2, partyD: partyD2, partyAll: partyAll2, endFocus, filtered, clearEmpty, clearBar, saveRngParity: true, errors };
+    if (out) { fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, JSON.stringify(receipt, null, 2) + "\n"); }
+    console.log("PASS", JSON.stringify({ medianKeyPaintMs: receipt.medianKeyPaintMs, keyTimes: typing.keyTimes, settleAfterLastKey: typing.settleAfterLastKey, clearPaintedMs: tClear, sortClick: { first: sort2.first, total: sort2.total, atPaint: sort2.atPaint, focus: sort2.focus }, partyD: { first: partyD2.first, total: partyD2.total, rows: partyD2.rows }, partyAll: { first: partyAll2.first, total: partyAll2.total }, filteredRows: filtered.rows, clearEmptyFocus: clearEmpty.focusRow, clearBarFocus: clearBar.focusText, saveRngParity: true, errors }));
+  } finally {
+    await ctx.close(); await browser.close(); await new Promise(r => server.server.close(r));
+  }
+})().catch(e => { console.error(e.stack || e); process.exitCode = 1; });
