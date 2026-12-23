@@ -1,0 +1,11 @@
+"use strict";
+const {runtime}=require("./long-career-continuity.cjs");
+const assert=require("node:assert/strict");
+const g=runtime(process.argv[2]||"desktop-preview");
+g(`render=()=>{};startFresh();newGame({st:"OH",pt:"D",sd:42,nm:"Hearing QA",start:"office",age:40,se:"safe"});MN.on=0;G.intro=0;G.sx||sxInit&&sxInit();G.cap=3`);
+const run=(bk)=>JSON.parse(g(`(()=>{const a=agOf("S","hou");a.bk=${bk};a.hx=0;a.ov=0;const s=STY.hou.mk(G.home);const r=STY.hou.act(s,"hear");return JSON.stringify({r,bk:a.bk,hx:a.hx,ov:a.ov})})()`));
+const busy=run(5);
+assert.equal(busy.bk,3,"a hearing clears two points of backlog: "+busy.bk);assert.equal(busy.hx,4,"and adds staff capacity");assert.equal(busy.ov,1);
+assert.match(busy.r,/committed to clearing 24 backlogged cases/,busy.r);
+const idle=run(0);assert.equal(idle.bk,0);assert.match(idle.r,/had no backlog to clear/,idle.r);
+console.log("Housing hearing checks passed:",busy.r);
