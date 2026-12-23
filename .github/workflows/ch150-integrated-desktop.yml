@@ -21,7 +21,7 @@ jobs:
         run: |
           node -e "const l=require('./desktop-preview/tools/runtime-profile/launch.cjs'),p=require('path'),r=p.resolve('desktop-preview');console.log(l.snapshot(r,p.join(r,'tools/runtime-profile')).receipt)"
           node --test tests/realism-ch149.test.js
-          for name in ch150-player-seat-class ch150-cloture-offer ch150-archive-visibility hourly-npc-seat-class ch149-action-lifecycle hourly-grassroots-endorsement ch147-campaign-message-lifecycle ch148-poll-lifecycle poll-snapshot campaign-contact independent-state-ads presidential-map petition-plan citizen-election-path long-career-continuity hourly-higher-petition-window hourly-petition-action-window hourly-network-invitation-lifecycle hourly-independent-contest-init ch147-independent-save-purity ch132-poll-save ch136-poll-district election-playback; do
+          for name in ch150-campaign-opponent ch150-player-seat-class ch150-cloture-offer ch150-archive-visibility hourly-npc-seat-class ch149-action-lifecycle hourly-grassroots-endorsement ch147-campaign-message-lifecycle ch148-poll-lifecycle poll-snapshot campaign-contact independent-state-ads presidential-map petition-plan citizen-election-path long-career-continuity hourly-higher-petition-window hourly-petition-action-window hourly-network-invitation-lifecycle hourly-independent-contest-init ch147-independent-save-purity ch132-poll-save ch136-poll-district election-playback; do
             node "candidate-qa/$name.cjs" desktop-preview
           done
   desktop:
