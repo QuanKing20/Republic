@@ -3,7 +3,10 @@
 // Runs every desktop tab at 1280x720, 1440x900, 1920x1080 and 2560x1440 with
 // normal (100%) and enlarged (125%) text, plus 125% interface zoom at 1280x720
 // and 1440x900. Each config opens the SAME fixture twice: "before" (CH149
-// stylesheet disabled, CH149 focus script skipped) and "after" (normal build),
+// stylesheet disabled, CH149 focus script skipped; CH151 stylesheet also
+// disabled and CH151 focus script skipped where present, because CH151 fixes
+// the same Draft textarea clipping and the base proof must stay valid) and
+// "after" (normal build),
 // so the receipt holds exact before/after geometry, screenshots, defects proven
 // in the base, and presentation-only parity (save text, RNG state, view text,
 // control counts). No gameplay state is changed by the refinement.
@@ -99,7 +102,7 @@ async function shot(p, mode, cfg, tag) {
 
 async function openCareer(browser, cfg, mode) {
   const ctx = await browser.newContext({ viewport: { width: cfg.W, height: cfg.H } });
-  if (mode === "before") await ctx.addInitScript(() => { window.__ch149Focus = true; });
+  if (mode === "before") await ctx.addInitScript(() => { window.__ch149Focus = true; window.__ch151Focus = true; });
   const p = await ctx.newPage();
   const errors = [];
   p.on("pageerror", e => errors.push(String(e)));
@@ -131,16 +134,21 @@ async function openCareer(browser, cfg, mode) {
       const sheet = [...document.styleSheets].find(s => s.href && new URL(s.href).pathname.endsWith("/src/ch149-interface-refinement.css"));
       if (!sheet) throw Error("CH149 stylesheet missing");
       sheet.disabled = true;
-      return { disabled: sheet.disabled, focusFlag: window.__ch149Focus === true, script: !!document.querySelector('script[src="src/ch149-interface-refinement.js"]') };
+      const c151 = [...document.styleSheets].find(s => s.href && new URL(s.href).pathname.endsWith("/src/ch151-focus.css"));
+      if (c151) c151.disabled = true;
+      return { disabled: sheet.disabled, focusFlag: window.__ch149Focus === true, script: !!document.querySelector('script[src="src/ch149-interface-refinement.js"]'), ch151Present: !!c151, ch151Disabled: c151 ? c151.disabled : null };
     });
     assert.equal(st.disabled, true); assert.equal(st.focusFlag, true); assert.equal(st.script, true);
+    if (st.ch151Present) assert.equal(st.ch151Disabled, true);
     await p.waitForTimeout(120);
   } else {
     const st = await p.evaluate(() => {
       const sheet = [...document.styleSheets].find(s => s.href && new URL(s.href).pathname.endsWith("/src/ch149-interface-refinement.css"));
-      return { sheet: !!sheet, enabled: sheet ? !sheet.disabled : false, focusFlag: window.__ch149Focus === true, script: !!document.querySelector('script[src="src/ch149-interface-refinement.js"]') };
+      const c151 = [...document.styleSheets].find(s => s.href && new URL(s.href).pathname.endsWith("/src/ch151-focus.css"));
+      return { sheet: !!sheet, enabled: sheet ? !sheet.disabled : false, focusFlag: window.__ch149Focus === true, script: !!document.querySelector('script[src="src/ch149-interface-refinement.js"]'), ch151Enabled: c151 ? !c151.disabled : null };
     });
-    assert.deepEqual(st, { sheet: true, enabled: true, focusFlag: true, script: true });
+    assert.equal(st.sheet, true); assert.equal(st.enabled, true); assert.equal(st.focusFlag, true); assert.equal(st.script, true);
+    if (st.ch151Enabled !== null) assert.equal(st.ch151Enabled, true);
   }
   return { ctx, p, errors };
 }
