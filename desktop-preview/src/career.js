@@ -271,9 +271,42 @@ function mkNight(C,ex,R,yr,out){const en={yr,fr:[],sum:[],seen:0,t:0},c=C||ex.fi
 function consq(C,r){if(!C)return"";const me=G.me,w=r.winner,won=w===me,k=contestOffice(C),nx=NEXTY();
  if(won)return k=="pres"?"You are President of the United States. Congress, the press and the world are now watching every decision you make.":`You are sworn in as ${OFFN()}. The campaign account is spent; your donors expect to be heard, and your opponents will be back.`;
  const mine=C.nom[me.p]===me||C.ind===me;return `${mine?"You lost":"You were eliminated before November"}. ${G.off<0?`Your record, relationships and name recognition carry into your next campaign. The next election is ${nx}: rebuild, raise money, and run again.`:`You keep your current office. ${w.nm} is the new face to watch.`}`}
-function enSkip(){if(G.en){G.en.t=99;render()}}function enClose(){if(G.en){G.en.seen=1;tab="Elections";render()}}
-function electionReportStep(){if(G&&G.en&&!G.en.seen&&G.en.t<G.en.fr.length){G.en.t++;render()}}
+// Playback state is local to an election screen. Timer ticks must not alter saves.
+const electionPlayback=new WeakMap();
+let ENT=null,reportNight=null;
+function electionReportCursor(en){return Math.max(en.t||0,electionPlayback.get(en)||0)}
+function stopElectionPlayback(){
+ if(ENT!=null)clearInterval(ENT);
+ ENT=null;reportNight=null;
+}
+function enSkip(){if(G.en){stopElectionPlayback();G.en.t=99;render()}}
+function enClose(){if(G.en){
+ stopElectionPlayback();G.en.t=electionReportCursor(G.en);G.en.seen=1;tab="Elections";render();
+}}
+function electionReportStep(){
+ const night=G&&G.en;
+ if(!night||night.seen||electionReportCursor(night)>=night.fr.length)return;
+ night.t=electionReportCursor(night)+1;
+ if(night.t>=night.fr.length)stopElectionPlayback();
+ render();
+}
 function enManual(){return (typeof ST!=="undefined"&&ST&&(ST.rm||!ST.fx))||(typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches)}
-let ENT=null;function enTimer(){if(ENT||typeof setInterval!="function"||enManual())return;const night=G.en;ENT=setInterval(()=>{if(!G||G.en!==night||night.seen||night.t>=night.fr.length||enManual()){clearInterval(ENT);ENT=null;return}if(typeof document!=="undefined"&&document.hidden)return;electionReportStep()},1500)}
+function enTimer(){
+ const night=G&&G.en;
+ if(reportNight!==night)stopElectionPlayback();
+ if(!night||night.seen||enManual()||electionReportCursor(night)>=night.fr.length){stopElectionPlayback();return}
+ if(ENT!=null||typeof setInterval!=="function")return;
+ reportNight=night;
+ const id=setInterval(()=>{
+  if(ENT!==id)return;
+  if(!G||G.en!==night||night.seen||enManual()){stopElectionPlayback();return}
+  if(typeof document!=="undefined"&&document.hidden)return;
+  const next=electionReportCursor(night)+1;
+  electionPlayback.set(night,next);
+  if(next>=night.fr.length)stopElectionPlayback();
+  render();
+ },1500);
+ ENT=id;
+}
 // ---- calendar entries for an active campaign
 function campCal(q){const C=G.camp;if(!C||C.dead)return[];const b=(C.yr-2027)*4,o=[];if(C.ph=="prim")o.push([b+1,C.hop.D.length+C.hop.R.length>2?"Primary elections":"Nomination decided","prim"]);o.push([b+2,"General election debate","deb"]);if(C.ph=="prim"&&q<=b)o.push([b,"Filing deadline for this year’s election","file"]);return o.filter(x=>x[0]>=q)}

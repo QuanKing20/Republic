@@ -249,6 +249,12 @@ const OFFK=["ask","grp","obj","vote","hear","floor","fail","sto","carry","sign"]
 function post(k,o){if(G.off<0&&OFFK.includes(k))return null;if(o.key&&G.inbox.some(i=>i.key==o.key&&i.st=="open"))return null;const it={id:G.iid++,k,q:G.n.q,due:G.n.q+(o.dl||2),st:"open",...o};if(!Array.isArray(it.opts)||!it.opts.length)it.opts=[{id:"ok",l:"Noted"}];if(it.why==null)it.why="";G.inbox.push(it);if(G.inbox.length>60)G.inbox=G.inbox.filter(i=>i.st=="open").concat(G.inbox.filter(i=>i.st!="open").slice(-20));return it}
 const visibleOpenItem=i=>i.st=="open"&&!(G.off<0&&OFFK.includes(i.k));
 const openI=()=>G.inbox.filter(visibleOpenItem).sort((a,b)=>(b.pri||0)-(a.pri||0)||a.due-b.due);
+function expiredInvitation(it,m){
+ return it.k==="ask"&&["mentee","stump","endorse"].includes(it.sub)&&(!m||m.P||m.out?.how==="died");
+}
+function slotInvitation(it){
+ return it.k==="ask"&&["mentee","stump","summit","deleg"].includes(it.sub);
+}
 function inboxAct(id,oid){const it=G.inbox.find(i=>i.id==id);if(!it||it.st!="open")return;const m=it.mid?who(it.mid):null,b=it.bill?(G.bills.find(x=>x.id==it.bill)||G.done.find(x=>x.id==it.bill)||(G.arch||[]).find(x=>x.id==it.bill)):null;let res="";
  const done=t=>{it.st="done";it.res=t||res;it.end=G.n.q};
  if(it.k=="sx"){return sxInbox(it,oid,done)}
@@ -268,8 +274,15 @@ function inboxAct(id,oid){const it=G.inbox.find(i=>i.id==id);if(!it||it.st!="ope
   else {done("Noted.");msg="Noted on your record."}}
  else if(it.k=="vote"){if(!pch()){done("You do not sit in that chamber, so there is no vote to cast.");msg=it.res;render();return}if(oid=="y"||oid=="n"||oid=="p")G.act["v"+it.bill]=oid=="y"?1:oid=="p"?2:0;done(oid=="auto"?"You left it to your own judgment.":`You decided to vote ${oid=="y"?"Yea":oid=="p"?"Present":"Nay"}.`)}
  else if(it.k=="ask"){
-  if(it.sub=="mentee")return wrMentee(it,oid,m,done);
-  if(["stump","summit","deleg"].includes(it.sub))return wrAskAct(it,oid,m,done);
+  if(expiredInvitation(it,m)){done("That invitation is no longer available.");msg=it.res;return render()}
+  if(slotInvitation(it)){
+   // Check capacity before initializing relationship data or starting a meeting cooldown.
+   if(oid==="yes"&&G.cap<1){msg="Your schedule is full this quarter.";return render()}
+   if(it.sub==="mentee")wrMentee(it,oid,m,done);
+   else wrAskAct(it,oid,m,done);
+   if(it.st==="done"){msg=it.res;render()}
+   return;
+  }
   if(oid=="yes"){if(it.sub=="trade"&&b){mkDeal({k:"trade",by:"me",mid:m.id,bill:b.id,t:`vote for ${b.t}`,side:1});if(it.ob)obSettle(it.ob,true);remember(m,"help",3,`you agreed to back their ${b.t}`,b.id);done(`You promised to vote for ${b.t}.`)}
     else if(it.sub=="endorse"){mkDeal({k:"endorse",by:"me",mid:m.id,yr:it.yr,fromOffice:m.now||"",fromMove:m.mv??null,t:`endorse ${m.nm}`});remember(m,"help",5,"you endorsed their campaign",0);done("You endorsed them.")}}
   else if(oid=="swap"&&b){const mine=G.bills.filter(x=>x.sp.id==0&&x.st!="dead"&&x.st!="law"&&x.ch==b.ch).sort((p,q)=>V(m,bv(q,q.ver[q.ch]||q.p))-V(m,bv(p,p.ver[p.ch]||p.p)))[0];
@@ -320,7 +333,7 @@ function staleInbox(){for(const it of G.inbox){if(it.st!="open")continue;const g
 function expireInbox(){staleInbox();const said=[];
  for(const it of G.inbox){if(it.st!="open"||it.due>G.n.q)continue;it.st="expired";it.end=G.n.q;
   const b=it.bill?(G.bills.find(x=>x.id==it.bill)||G.done.find(x=>x.id==it.bill)||(G.arch||[]).find(x=>x.id==it.bill)):null,bt=b?`“${b.t}”`:"the bill";
-  if(it.k=="ask"){const m=who(it.mid);if(m)remember(m,"slight",-1,`you never answered their request (${it.t})`,0);if(it.ob){const ob=(G.ob||[]).find(x=>x.id==it.ob);if(ob&&ob.st=="open")ob.st="lapsed"}it.res="You never answered; they noticed."}
+  if(it.k=="ask"){const m=who(it.mid);if(expiredInvitation(it,m)){it.res="That invitation is no longer available.";continue}if(m)remember(m,"slight",-1,`you never answered their request (${it.t})`,0);if(it.ob){const ob=(G.ob||[]).find(x=>x.id==it.ob);if(ob&&ob.st=="open")ob.st="lapsed"}it.res="You never answered; they noticed."}
   else if(it.k=="con"){const c=G.con.find(x=>x.id==it.cid);if(c&&(G.sal[c.iss]||0)>1)pub("silence",-.5,`${c.nm} wrote about ${CATS[c.iss]} and heard nothing`);it.res=c?`You did not answer ${c.nm} of ${c.town}; the letter went unanswered.`:"Left unanswered."}
   else if(it.k=="grp"||it.k=="ecn"){G.grp[it.g].rel=cl(G.grp[it.g].rel-1,-100,100);it.res=`You left the ${GNAME(it.g)} unanswered; they read it as a snub.`}
   else if(it.k=="sx"){sxExpire(it);it.res=it.res||"Left unanswered."}

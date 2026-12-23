@@ -60,7 +60,7 @@
 
   function normalize(en) {
     const fr = Array.isArray(en.fr) ? en.fr : [];
-    const rawT = Math.floor(Number(en.t));
+    const rawT = Math.floor(Number(typeof electionReportCursor==="function"?electionReportCursor(en):en.t));
     const t = Number.isFinite(rawT) && rawT > 0 ? rawT : 0;
     const T = Math.min(t, fr.length);
     const fin = T >= fr.length;

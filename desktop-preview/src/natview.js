@@ -137,7 +137,7 @@ function nvMix(E){const H=(E.h||[]).slice(-40),n=H.length;if(n<2)return`<p class
  const W=560,L=48,R=84,T=22,AH=170,GAP=36,PHt=64,B=24,Ht=T+AH+GAP+PHt+B,pw=W-L-R,X=i=>L+pw*i/(n-1),tot=H.map(x=>x.slice(0,6).reduce((a,b)=>a+b,0)),tk=nvNice(0,Math.max(...tot),3),mx=tk[tk.length-1],Y=v=>T+AH-AH*v/mx,
   pr=H.map(x=>x[6]),pt=nvNice(0,Math.max(...pr),2),pmn=pt[0],pmx=pt[pt.length-1],p0=T+AH+GAP,PY=v=>p0+PHt-PHt*(v-pmn)/Math.max(1e-6,pmx-pmn),q0=G.n.q-n+1;
  let base=H.map(()=>0),areas="",ends=[];
- ENS.forEach((k,j)=>{const top=H.map((x,i)=>base[i]+x[j]),up=top.map((v,i)=>`${X(i).toFixed(1)},${Y(v).toFixed(1)}`),dn=base.map((v,i)=>`${X(i).toFixed(1)},${Y(v).toFixed(1)}`).reverse();
+ ENS.forEach((k,j)=>{if(H.every(x=>x[j]===0))return;const top=H.map((x,i)=>base[i]+x[j]),up=top.map((v,i)=>`${X(i).toFixed(1)},${Y(v).toFixed(1)}`),dn=base.map((v,i)=>`${X(i).toFixed(1)},${Y(v).toFixed(1)}`).reverse();
   areas+=`<polygon points="${up.join(" ")} ${dn.join(" ")}" fill="${ENC[k]}" opacity=".9"><title>${esc(ENN[k])}</title></polygon>`;
   if(H[n-1][j]>mx*.03)ends.push([Y((base[n-1]+top[n-1])/2)+4,k]);base=top});
  const ly=nvSpread(ends.map(e=>e[0]),13),lbl=ends.map((e,i)=>`<text class="nv-end" x="${W-R+8}" y="${ly[i].toFixed(1)}"><tspan fill="${ENC[e[1]]}">■</tspan> ${esc(ENN[e[1]])}</text>`).join("");

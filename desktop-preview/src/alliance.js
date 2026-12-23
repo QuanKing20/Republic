@@ -76,7 +76,10 @@ function mtMeet(){const A=wrS(),m=A.mt&&who(A.mt.id);if(!m||m.out?.how==="died")
  msg=`You spent an afternoon with ${m.nm}.${t}`;render()}
 function mtEnd(why){const A=wrS();if(!A.mt)return;const m=who(A.mt.id);A.mt=null;if(why)digest(m?`${m.nm} is no longer your mentor: ${why}`:"Your mentor is no longer available. You can ask another colleague after the usual waiting period.")}
 // the junior colleague who asks you to take them on
-function wrMentee(it,oid,m,done){const A=wrS();if(oid=="yes"){if(G.cap<1){msg="Your schedule is full this quarter.";return render()}G.cap--;A.pr=(A.pr||[]).concat(m.id);remember(m,"mentor",4,"you agreed to mentor them",0);chron(m,`Was mentored by ${G.me.nm}`);return done(`You took ${m.nm} on. They will remember who gave them a start.`)}
+function wrMentee(it,oid,m,done){
+ // Historical people remain resolvable by who(); an unavailable inviter cannot accept a new commitment.
+ if(!m||m.P||m.out?.how==="died")return done("That mentorship invitation is no longer available.");
+ const A=wrS();if(oid=="yes"){if(G.cap<1){msg="Your schedule is full this quarter.";return render()}G.cap--;A.pr=(A.pr||[]).concat(m.id);remember(m,"mentor",4,"you agreed to mentor them",0);chron(m,`Was mentored by ${G.me.nm}`);return done(`You took ${m.nm} on. They will remember who gave them a start.`)}
  remember(m,"note",-.4,"you turned them down when they asked for guidance",0);done("You declined.")}
 function wrTick(){const me=G.me,A=me.al;if(A)A.xp=+(A.xp*.985).toFixed(2);
  // The historical pool keeps deceased people resolvable; close the active tie even between offices.
@@ -145,13 +148,15 @@ function wrRound(){const A=wrS();if(G.off<0)return;if(A.rd==G.n.q){msg="You alre
 // opportunities that arrive on their own: an old colleague asks you to appear with them, the party's governors meet, the delegation wants a meeting
 function wrAsk(){const me=G.me;if(G.off<0||hn(me.id||1,G.n.q+311)>.24||G.inbox.filter(i=>i.k=="ask"&&i.st=="open").length>=2)return;
  const T=wrTies(),exec=G.off>=1&&G.off<=2,k=hn(me.id||1,G.n.q*3+7);
- if(exec&&k<.35){if(G.inbox.some(i=>i.sub=="summit"&&i.st=="open")||G.n.q-(wrS().sm||-9)<6)return;const gv=T.filter(x=>x.role=="gov"||x.role=="ldr").length;
+ if(exec&&k<.35){if(G.inbox.some(i=>i.sub=="summit"&&i.st=="open")||G.n.q-(wrS().sm??-9)<6)return;const gv=T.filter(x=>x.role=="gov"||x.role=="ldr").length;
   return post("ask",{key:"sm"+G.n.q,sub:"summit",t:exec&&G.off==2?"The party’s leaders meet at the national committee":"The party’s governors meet",body:`Your party’s ${G.off==2?"leaders":"governors"} and the national committee are gathering for two days. The sessions that matter happen over dinner. ${gv} of the people there already know you.`,why:"Staying away costs nothing now and is noticed later; a tie that is never renewed fades. Attending takes a slot.",dl:3,opts:[{id:"yes",l:"Attend (1 slot)"},{id:"no",l:"Send a deputy"}],pri:1})}
- if(exec&&k<.6){const d=members("USH").concat(members("USS")).filter(m=>!m.P&&m.st==G.home&&relPeek(m)>=-5);if(d.length<2||G.n.q-(wrS().dg||-9)<6)return;
+ if(exec&&k<.6){const d=members("USH").concat(members("USS")).filter(m=>!m.P&&m.st==G.home&&relPeek(m)>=-5);if(d.length<2||G.n.q-(wrS().dg??-9)<6)return;
   return post("ask",{key:"dg"+G.n.q,sub:"deleg",t:"Your congressional delegation asks for a meeting",body:`${d.length} members of Congress from ${sn(G.home)} want a working session on federal money and pending bills. Hosting them in the mansion is a courtesy that pays off the next time you need a vote or an endorsement.`,why:"Taking the meeting renews ties with the people who speak for your state in Washington. Declining costs nothing immediately.",dl:3,opts:[{id:"yes",l:"Host them (1 slot)"},{id:"no",l:"Decline"}],pri:1})}
  const c=T.filter(x=>x.m.p==me.p&&x.r>=12&&!x.cool&&!G.inbox.some(i=>i.mid==x.m.id&&i.st=="open")&&typeof mdBest=="function"&&mdBest(x.m)&&(!pch()||chOf(x.m)!=pch())).sort((a,b)=>b.s-a.s)[0];
  if(c)post("ask",{key:"st"+c.m.id,mid:c.m.id,sub:"stump",t:`${c.m.nm} asks you to campaign with them`,body:`${c.m.nm} (${c.m.p}), ${c.m.job||"an old colleague"}, is running for ${MDN[mdBest(c.m).k]||"higher office"} and wants you at their side. ${c.r>=30?"You are close.":"You have worked together."}`,why:"An appearance costs a slot and ties your name to theirs; they remember who showed up. A letter is the lighter way to help.",dl:3,opts:[{id:"yes",l:"Appear with them (1 slot)"},{id:"letter",l:"Send a letter of support"},{id:"no",l:"Decline"}],pri:1})}
-function wrAskAct(it,oid,m,done){const A=wrS();
+function wrAskAct(it,oid,m,done){
+ if(it.sub==="stump"&&(!m||m.P||m.out?.how==="died"))return done("That campaign invitation is no longer available.");
+ const A=wrS();
  if(it.sub=="stump"&&m){if(oid=="yes"){if(G.cap<1){msg="Your schedule is full this quarter.";return render()}G.cap--;remember(m,"ally",4,"you campaigned at their side",0);pub("press",.15,`You campaigned with ${m.nm}`);return done(`You appeared with ${m.nm}. They will not forget it.`)}
   if(oid=="letter"){remember(m,"ally",1.4,"you wrote to support their campaign",0);return done("You sent a letter of support.")}
   if(relPeek(m)>=10)remember(m,"slight",-.8,"you declined to campaign with them",0);return done("You declined.")}

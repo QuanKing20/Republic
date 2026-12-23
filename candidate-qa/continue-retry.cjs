@@ -32,11 +32,14 @@ return async name=>{
   assert.equal(await saveBrowserWrite("A",1),false);assert((await Promise.all(writes)).every(Boolean));
   assert(SBUnsavedAutosaves.has(G));assert.match(saveBrowserStatusH(),/not saved/i);
   assert(await saveBrowserWrite("1",1));assert(!SBUnsavedAutosaves.has(G));assert.doesNotMatch(saveBrowserStatusH(),/not saved/i);
+ }else if(name==="navigate"){
+  MN.v="main";const pending=saveBrowserContinue();MN.v="settings";
+  assert.equal(await pending,false);assert.equal(loads,0);assert.equal(frames.at(-1),"");
  }else if(name==="manual"){
   G={};SB.pending=3;assert.equal(await saveBrowserWrite("2",1),false);assert(!SBUnsavedAutosaves.has(G));
  }
  assert.equal(SB.busy,"");
 }`);
-(async()=>{for(const name of ["retry","continue","race","relabel","full","drain","manual"]){
+(async()=>{for(const name of ["retry","continue","race","relabel","full","drain","navigate","manual"]){
  try{await make(assert)(name);console.log("PASS",name)}catch(e){console.error("FAIL",name,e.message);process.exitCode=1}
 }})();

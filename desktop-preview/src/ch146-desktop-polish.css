@@ -1,0 +1,38 @@
+/* CH146 desktop polish: presentation only. Three proven layout defects at narrow
+   desktop widths and enlarged text, fixed without touching content or controls.
+   Loaded after ch144-refinement.css so it only adds targeted corrections. */
+
+/* 1. Short fixed rail (e.g. 1280x720 at 125%): the rail is shorter than the
+   fifteen destinations, so Energy, Press and History were cut off below the
+   visible rail. The rail is a size container; when its own box cannot hold the
+   full list, rows and group headings tighten just enough to show every
+   destination without a hidden scroll. */
+body[data-shell="a"] .rail { container: ch146rail / size; }
+@container ch146rail (max-height: 620px) {
+  body[data-shell="a"] .rail .brand { padding-bottom: 5px; margin-bottom: 2px; }
+  body[data-shell="a"] .rail nav { padding-block: 0; }
+  body[data-shell="a"] .rail .ng { margin: 3px 6px 0; }
+  body[data-shell="a"] .rail .nv { min-block-size: 24px; padding-block: 2px; }
+  body[data-shell="a"] .rail .foot { padding-top: 4px; margin-top: 3px; gap: 1px; }
+  body[data-shell="a"] .rail .foot .nv { min-block-size: 30px; padding-block: 3px; }
+}
+
+/* 2. Command bar at narrow desktop widths: the next-election line was clipped
+   to "Next: General election · Q4 ..." at 1280x720 and 125%. Tighter gaps and
+   button padding at 1360px and below let the full text fit without hiding
+   controls or changing the bar height. */
+@media (max-width: 1360px) {
+  body[data-shell="a"] #bar.cmd { gap: 5px; padding-inline: 8px; }
+  body[data-shell="a"] #bar.cmd > button { padding-inline: 10px; }
+}
+
+/* 3. Legislature floor board (CH70 B): when the content column is narrow
+   (1280x720 or 1440x900 at 125%), the fixed 300px and 270px side columns
+   crushed the seating plan to 203-343px. At 960px container width or less,
+   use two columns and let the business and division column span the full board
+   in two columns, so the chamber plan stays readable and clickable. */
+main.view[data-screen="Legislature"] .lgx { container: ch146leg / inline-size; }
+@container ch146leg (max-width: 960px) {
+  .ch70-board.ch70-b { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+  .ch70-board.ch70-b > .ch70-col.ch70-r { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+}
