@@ -127,8 +127,8 @@ function alAgenda(st,m,s){const A=alInit(),L=alLeg(st,1),sp=who(L.sp),div=L.p!=m
  // the opposite side's law in the same area is amended away first: a real repeal in the lawbook and in the engine
  const old=alActive(st).find(e=>e.a==key&&e.sd!=side);if(old){if(old.lid)repealLaw(s,old.lid);old.st="repealed";old.rq=G.n.q;alog("state",`${me}: the legislature repeals the ${old.t} to make way for the ${T.t}.`,{w:1,st,ids:[pr.id]})}
  const law=enact(s,{t:T.t,p:P,dl:0},T.t,G.n.q);lawE.lid=law.id;lawE.r=own&&pr.p!=m.p&&Y>=N*2/3?"override":"signed";lawE.t=T.t;lawE.x=T.x;alNote(st,lawE);
- const t=`${pr.p==m.p?gov+" signs":Y>=N*2/3&&own?"Speaker "+pr.nm+"’s":gov+" signs"} the ${T.t} in ${me}, ${Y}–${N-Y}; it ${T.x}.`;
- rec("law",`${T.t} — ${POL[a][1]}`);alog("state",own&&pr.p!=m.p?`${me}: the ${T.t} ${sg}, ${Y}–${N-Y}; it ${T.x}.`:t,{w:(key=="crime"||ALT[key])&&s.pop>10?2:1,st,ids:own?[m.id,pr.id]:[m.id]});news(lawHeadline(me,T.t,A.lid),t);chron(m,`Signed the ${T.t}`);if(own)chron(pr,`Carried the ${T.t}`);
+ const t=`${pr.p==m.p?gov+" signs":Y>=N*2/3&&own?"Speaker "+pr.nm+" overrides "+gov+"’s veto of":gov+" signs"} the ${T.t} in ${me}, ${Y}–${N-Y}; it ${T.x}.`;
+ rec("law",`${T.t} — ${POL[a][1]}`);alog("state",own&&pr.p!=m.p?`${me}: the ${T.t} ${sg}, ${Y}–${N-Y}; it ${T.x}.`:t,{w:(key=="crime"||ALT[key])&&s.pop>10?2:1,st,ids:own?[m.id,pr.id]:[m.id]});news(lawHeadline(me,T.t,A.lid),t);chron(m,lawE.r==="override"?`Vetoed the ${T.t}; the legislature overrode it`:`Signed the ${T.t}`);if(own)chron(pr,`Carried the ${T.t}`);
  m.rec=m.rec||[];m.rec.push([a,side]);if(m.rec.length>12)m.rec.shift()}
 // legislatures are re-elected every two years and swing with the national mood, the governor's record and their own margin
 // Each state's legislature is decided when its lower house is on the ballot (calendar.js: every two years in most states, every four in AL LA MD MS ND, odd years in NJ VA); careers
@@ -315,9 +315,20 @@ function wordDeadline(d){
  const left=d.due-G.n.q;
  return left<0?"Past due":left===0?"Due this quarter":left===1?"Due next quarter":"Due "+qlab(d.due);
 }
+// What colleagues have promised the player: a vote on the player's bill, or a favor owed. Shown with the member, the state of the promise and the reason it ended.
+function owedH(){
+ const ds=(G.dl||[]).filter(d=>d.by==="them"&&d.t&&(d.k==="vote"||d.k==="favor")).reverse();
+ if(!ds.length)return "";
+ const open=ds.filter(d=>d.st==="open"),closed=ds.filter(d=>d.st!=="open").sort((a,b)=>(b.end??b.q)-(a.end??a.q)).slice(0,5);
+ const row=d=>{const m=d.mid?who(d.mid):null,tone=d.st==="kept"?"up":d.st==="broken"?"dn":"m";
+  const what=d.k==="favor"?`${m?m.nm:"A colleague"} owes you a favor for ${String(d.t).replace(/^return the favor for /,"")}`:`${m?m.nm:"A colleague"} promised a vote on ${d.t}`;
+  return `<div class="word-row"><div><b>${esc(what)}</b><small class="${tone}">${esc(wordStatus(d))}</small></div><small class="m">${esc([qlab(d.q),d.end==null?"":"Closed "+qlab(d.end)].filter(Boolean).join(" · "))}</small>${d.why?`<p>${esc(d.why)}</p>`:""}</div>`};
+ return `<section class="c career-owed"><h3>${ic("quill",14)} Owed to you <small>${open.length} open</small></h3>
+ <p class="m">Votes colleagues promised on your bills and favors they owe. The roll call settles a vote; a favor is collected in conversation.</p>${open.map(row).join("")}${closed.map(row).join("")}</section>`;
+}
 function careerWordH(){
  const mine=(G.dl||[]).filter(d=>d.by==="me"&&d.t).reverse();
- if(!mine.length)return "";
+ if(!mine.length)return owedH();
  const open=mine.filter(d=>d.st==="open").sort((a,b)=>(a.due??Infinity)-(b.due??Infinity));
  const closed=mine.filter(d=>d.st!=="open").sort((a,b)=>(b.end??b.q)-(a.end??a.q));
  const row=d=>{
@@ -332,7 +343,7 @@ function careerWordH(){
  return `<section class="c career-word"><h3>${ic("quill",14)} Your word <small>${open.length} open</small></h3>
  <p class="m">Roll calls decide voting promises. Endorsements affect your relationships and press coverage.</p>
  ${open.map(row).join("")}${closed.slice(0,recent).map(row).join("")}
- ${closed.length>recent?`<details><summary>Earlier outcomes (${closed.length-recent})</summary>${closed.slice(recent).map(row).join("")}</details>`:""}</section>`;
+ ${closed.length>recent?`<details><summary>Earlier outcomes (${closed.length-recent})</summary>${closed.slice(recent).map(row).join("")}</details>`:""}</section>${owedH()}`;
 }
 function vRec(){const me=G.me,rec=recOf(me),vs=me.vs||[0,0,0,0],tot=vs[0]+vs[1]+vs[2]+vs[3],vu=me.vu||[0,0],att=tot?Math.round(100*(tot-vs[3])/tot):null,un=vu[0]+vu[1]?Math.round(100*vu[0]/(vu[0]+vu[1])):null;
  const mine=[...G.bills,...G.done,...(G.arch||[])].filter(b=>b.sp&&b.sp.id==0&&!b.req),laws=(me.acc||[]).slice().reverse(),snap=s=>(G.snap||[]).find(x=>x.t==s.t&&x.q==s.q),k=G.rep||{k:0,b:0};

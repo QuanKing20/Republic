@@ -53,7 +53,7 @@
   // =============================================== HISTORY =====================================================
   const qn = s => { const m = /Q([1-4])\s+(\d{4})/.exec(String(s)); return m ? (+m[2] - 2027) * 4 + (+m[1] - 1) : null; };
   const ql = n => typeof qlab === "function" ? qlab(n) : "Q" + (((n % 4) + 4) % 4 + 1) + " " + (2027 + Math.floor(n / 4));
-  const nextElection = () => { for (const e of document.querySelectorAll("body *")) if (!e.children.length && /^Next:/.test(e.textContent.trim())) return e.textContent.trim().replace(/^Next:\s*/, ""); return ""; };
+  const nextElection = () => (() => { try { const e = calendar().find(x => x.k === "elect"); return e ? e.t + " · " + e.lab : ""; } catch (err) { return ""; } })();
   // The record as stored: nothing is invented, a quarter is shown only where the engine stored one.
   function feed() {
     const me = G.me, out = [], seen = new Set();

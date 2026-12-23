@@ -114,13 +114,22 @@ function consequences(k){const nx=NEXTY(),o=[],c=pch(),C=G.camp,up=G.off>=0&&sea
  if(C&&!C.dead&&C.k!=k&&k!="none"&&inRace(C))o.push(`Your campaign for ${kn(contestOffice(C))} is set aside.${filingOpen()?" You may return to it until the filing deadline.":" After the filing deadline you cannot return to it."}`);
  if(k=="none"){const sy=G.off>=0?seatYr():nx;if(G.off>=0){o.push(`This applies to the ${sy} election for your ${G.off==1?"governorship":G.off==2?"presidency":"seat"}. It stays in force through every other election until then, and you may reverse it by declaring again before the filing deadline.`);o.push(`Your term ends in January after the ${sy} election and a successor is chosen. You keep your office until then.`)}else{if(C&&!C.dead&&inRace(C))o.push(`You withdraw from the ${kn(contestOffice(C))} race. The campaign you filed is set aside, and petition signatures or a filing fee already spent are not returned.`);o.push("You will spend the year building your record and relationships.")}return o}
  if(k!="seat"&&up&&G.off!=1&&G.off!=2)o.push(`Your ${c?CHN[c]:"current"} seat is on the same ballot. You cannot run for both, so a successor will hold it whatever happens in this race.`);
+ if(k!="seat"&&k!="none"&&G.off>=0&&G.off!=1&&G.off!=2&&typeof leaveRisk=="function"){const L=leaveRisk();if(L.lost.length)o.push(`${up?"Your term in":"If you win, you leave"} the ${CHN[L.ch]}${up?" ends in January whether you win or lose this race":""}, and ${L.lost.length==1?"this bill has no co-sponsor there to take it over and will die":L.lost.length+" of your bills have no co-sponsor there to take them over and will die"}: ${L.lost.slice(0,3).map(t=>"“"+t+"”").join(", ")}${L.lost.length>3?", and others":""}. Ask a colleague to co-sponsor first.${L.safe?` ${L.safe} more ${L.safe==1?"has a co-sponsor who would carry it":"have co-sponsors who would carry them"}.`:""}`);else if(L.safe)o.push(`${up?"When your term ends":"If you win"}, your ${L.safe==1?"bill in the "+CHN[L.ch]+" passes":L.safe+" bills in the "+CHN[L.ch]+" pass"} to ${L.safe==1?"a co-sponsor":"co-sponsors"} and you stay on as a co-sponsor.`)}
  if(k!="seat"&&(G.off==1||G.off==2)&&k!=G.run)o.push("You keep your current office until the election is decided.");
  if(r.s<.65&&k!="seat")o.push(`Voters and party leaders will see a ${r.lbl.toLowerCase()}. You can still win, but the race will be uphill until you build recognition, money and endorsements.`);
  {const ba=balRoute(k);if(ba.route=="fee")o.push(`Filing fee: ${balMon(ba.fee)}, paid from your campaign funds the moment you file${ba.short>0?` (you have ${balMon(Math.max(0,G.cash))}, so your party committee covers ${balMon(ba.short)})`:""}. It is not refunded if you withdraw.`);else if(ba.route=="petition")o.push("Your candidate petition qualifies you; no filing fee is due.")}
  o.push(`Campaigning takes schedule slots away from your office${k=="seat"?"":"; absences are noticed at home"}.`);if(k!="seat")o.push(`Money matters: a modest advertising buy for this race costs about $${Math.round(TIERS[0]*UNT(k,G.home))}k.`);
  return o}
-function cdSel(k){CD.sel=k;CD.ask=null;render()}
-function cdAsk(k){CD.sel=k;CD.ask=k;render()}
+// The office brief (and the declare/confirm step) is rendered below the race cards, often a screen or more below the card just clicked.
+// Bring it into view so the click visibly does something, and give keyboard focus back: the re-render replaces the clicked button, which
+// used to drop focus to the top of the page. Selecting moves it to the office brief heading and asking to the confirmation heading, so the next Tab reaches the actions.
+function cdReveal(ask){if(typeof setTimeout!=="function"||typeof document==="undefined")return;setTimeout(()=>{
+ const c=document.querySelector(".el-confirm"),e=c||document.querySelector(".el-detail");
+ if(e&&e.scrollIntoView)e.scrollIntoView({block:"start",behavior:"instant"});
+ const t=ask&&c?c.querySelector("h3"):document.getElementById("el-detail-title");
+ if(t&&t.focus){if(t.tagName!=="BUTTON"&&!t.hasAttribute("tabindex"))t.setAttribute("tabindex","-1");t.focus({preventScroll:true})}},0)}
+function cdSel(k){CD.sel=k;CD.ask=null;render();cdReveal(false)}
+function cdAsk(k){CD.sel=k;CD.ask=k;render();cdReveal(true)}
 function cdCancel(){CD.ask=null;render()}
 function cdFile(k){CD.ask=null;setRun(k)}
 // the declared-candidate card is where a player looks for the campaign; bring the campaign tools into view instead of saying "below"
@@ -203,3 +212,11 @@ function cdView(){const nx=NEXTY();if(!CD.sel||!OFC[CD.sel])CD.sel=G.run&&G.run!
  return`<div class="c"><h3>${ic("ballot",14)} The ${nx} election</h3><p class="m">Choose a path. You may explore offices freely. Eligibility, election timing and filing deadlines govern declaration; how far you get depends on the campaign you build.</p>
  ${calOn()?`<p class="m"><small>${esc(calNote(G.home))}</small></p>`:""}
  <div class="g candidacy-grid">${CDO.map(k=>candCard(k,nx)).join("")}${none}</div>${G.camp&&!G.camp.dead?outC?`<p class="m" style="margin:10px 0 0">Your campaign for the ${esc(kn(contestOffice(C)))} is over; you are not on the November ballot. Your record and relationships carry into the next race.</p>`:`<p class="m" style="margin:10px 0 0"><button class="s" onclick="cdOpen()">Back to the campaign</button> Your filed campaign is still running.</p>`:""}</div>${conf}${detailH(CD.sel,nx)}`}
+
+// The first-day card is long and its "Continue to your desk" / "Close briefing" buttons sit far down the page. Closing it shrinks the page
+// but the render keeps the old scroll offset, so a new player landed about 500 px down the Office screen, past their own header and desk.
+// Return to the top when the card is dismissed. Presentation only.
+if(typeof document!=="undefined"&&document.addEventListener&&!window.__ch153Briefing){window.__ch153Briefing=1;
+ document.addEventListener("click",e=>{const b=e.target&&e.target.closest?e.target.closest("button"):null;
+  if(!b||!/^\s*(Continue to your desk|Close briefing)\s*$/.test(b.textContent))return;
+  setTimeout(()=>{const m=document.querySelector(".main");if(m&&m.scrollTo)m.scrollTo(0,0)},0)})}

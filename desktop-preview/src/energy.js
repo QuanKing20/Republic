@@ -66,8 +66,14 @@ function enDisp(s,E,P,N,w,init){const pop=s.pop,cap=E.c,yr=enYr(),q=G.n.q,sd=E.s
  const abt=cl(rg/10,0,1),PI=gc*(1-.6*abt)+gg*.12*(1-.4*abt),PIpc=PI/pop,aq=25+110*(1-Math.exp(-PIpc/3)),deaths=9*PI;
  return{D,peak,firm,rm,g,cur,pw,mcc,mcg,fuelc,RRn,co2,H,aq,PI,PIpc,deaths,imp,ue,U,hot,cp,sub,subT,carbon,vc,fixed,fuel,td,env,impc,cfw,cfs}}
 // merge state policy (px.en) and federal policy (enF): subsidies and prices add, rules take the stricter or faster setting
+// Coal closure and emissions reduction are independent obligations. Preserve the old primary field and its earliest-year ordering for single-rule saves and readers.
+function enAddStandard(o,r){if(!r)return;if(!o.std){o.std=r;return}
+ if(o.std.kind===r.kind){if(r.yr<o.std.yr)o.std=r;return}
+ if(o.stdOther&&o.stdOther.kind===r.kind&&o.stdOther.yr<=r.yr)return;
+ if(r.yr<o.std.yr){o.stdOther=o.std;o.std=r}else o.stdOther=r}
+const enStandard=(P,kind)=>P.std&&P.std.kind===kind?P.std:P.stdOther&&P.stdOther.kind===kind?P.stdOther:null;
 function enMerge(a,b){const o=enBlank();for(const x of[a,b]){if(!x)continue;for(const k in x.sub)o.sub[k]=(o.sub[k]||0)+x.sub[k];o.ct+=x.ct||0;o.gi+=x.gi||0;o.ef+=x.ef||0;o.ab+=x.ab||0;o.eqs+=x.eqs||0;
-  if(x.rps&&(!o.rps||x.rps.pct>o.rps.pct))o.rps=x.rps;if(x.std&&(!o.std||x.std.yr<o.std.yr))o.std=x.std;if(x.rc!=null)o.rc=o.rc==null?x.rc:Math.min(o.rc,x.rc);
+  if(x.rps&&(!o.rps||x.rps.pct>o.rps.pct))o.rps=x.rps;enAddStandard(o,x.std);enAddStandard(o,x.stdOther);if(x.rc!=null)o.rc=o.rc==null?x.rc:Math.min(o.rc,x.rc);
   for(const k in x.ps)o.ps[k]=Math.max(o.ps[k]||-9,x.ps[k]);for(const k in x.pf)o.pf[k]=Math.max(o.pf[k]||-9,x.pf[k])}return o}
 const enFuelSnapshot=()=>G.nrg||{g:3.5,c:2.3,gm:0,cum:0,ci:0,ev:[]};
 function enPreviewGrid(s){if(s.en)return s;const copy=JSON.parse(JSON.stringify(s)),N=enFuelSnapshot();enInit(copy,N);enStep(copy,G.n,N);return copy}
@@ -80,7 +86,7 @@ function enStep(s,n,N=enNat()){const E=s.en||enInit(s,N),real=G&&G.S&&G.S[s.id]=
  // renewable portfolio: the shadow price of a credit rises with the shortfall; a retirement rule or emissions cap raises a carbon-like cost until it is met
  E.rps=P.rps;if(P.rps){const t=P.rps.pct*enPolicyProgress(P.rps,q),sh=enSh(E.g||{},0,P.rps.clean?["win","sol","hyd","nuc"]:["win","sol","hyd"])*100;E.rsf=Math.max(0,(t-sh)/Math.max(5,t));P.rec={win:0,sol:0,hyd:0,nuc:0};const v=45*Math.min(1,E.rsf*3);for(const k of P.rps.clean?["win","sol","hyd","nuc"]:["win","sol","hyd"])P.rec[k]=v}else{E.rsf=0;P.rec=null}
  // A zero target is satisfied at zero emissions; positive emissions still drive the price to its existing cap.
- if(P.std&&P.std.kind=="cut"){const t=(E.co20||1)*(1-P.std.pct/100*enPolicyProgress(P.std,q)),emissions=E.co2??E.co20,excess=t>0?emissions/t-1:emissions>0?Infinity:-1;E.lam=cl((E.lam||0)+.35*excess*20,0,160)}else E.lam=Math.max(0,(E.lam||0)*.8-.5);
+ const cut=enStandard(P,"cut");if(cut){const t=(E.co20||1)*(1-cut.pct/100*enPolicyProgress(cut,q)),emissions=E.co2??E.co20,excess=t>0?emissions/t-1:emissions>0?Infinity:-1;E.lam=cl((E.lam||0)+.35*excess*20,0,160)}else E.lam=Math.max(0,(E.lam||0)*.8-.5);
  E.esc=Math.min(1.5,(E.esc||1)*1.0012);E.hf*=1+.0015-.0012*Math.min(3,(P.ef||0)/20);E.gq+=.06*(cl(.6+.4*Math.min(1.1,E.cr)+.6*Math.tanh((P.gi||0)/25),.5,1.6)-E.gq);E.tr*=1+.001*Math.max(0,(P.gi||0))/10;
  const R=enDisp(s,E,P,N,w);E.P=P;E.g=R.g;E.rm=R.rm;E.co2=R.co2;E.H=R.H;E.aq+=.3*(R.aq-E.aq);E.deaths=R.deaths;E.pw=R.pw;E.D=R.D;E.cur=R.cur;E.hot=R.hot;E.imp=R.imp;E.ue=R.ue;E.PIpc=R.PIpc;E.sb=R.subT;E.ctr=P.ct*(R.g.coal*.95+R.g.gas*.4);
  // rate making: the fuel clause follows fuel and carbon costs at once; everything else changes only through a rate case
@@ -115,7 +121,7 @@ function enTick(){const N=enNat(),q=G.n.q,X=G.sx;let cum=0;
   const g=E.g||{},hzc=.006*(1+cl(((E.mgc||0)),0,3)),cap=E.c;E.pubq=0;
   // The target year ends in its fourth quarter. Retire the remaining coal stock
   // over the remaining quarters; the statutory deadline is not an optional economic retirement.
-  const coalLeft=P.std&&P.std.kind=="coal"?Math.max(1,(P.std.yr-2027+1)*4-q):null,
+  const coal=enStandard(P,"coal"),coalLeft=coal?Math.max(1,(coal.yr-2027+1)*4-q):null,
    coalDeadline=coalLeft===1;
   if(coalDeadline){for(const j of E.pj){if(j.src!="coal"||j.st=="dead"||j.st=="done")continue;
    if(j.st=="build"&&j.tb<j.tb0&&typeof sxJobs=="function"&&j.gw>.15)sxJobs(id,2,-Math.round(j.cost/.2/Math.max(1,j.tb0/4)));
@@ -172,7 +178,7 @@ PROV.erps={sup:"full",stat:()=>0,lean:()=>-.5,desc:p=>`require ${p.pct} percent 
  tk(s,it,X){const E=enT(s,X,it);const r={...it.p,fromQ:it.start};if(!E.rps||r.pct>E.rps.pct)E.rps=r},
  msg:(p,s)=>`Utilities must meet the target by building or buying ${p.clean?"clean":"renewable"} power; a shortfall raises the price of credits, which pays developers and is passed to customers. Today ${Math.round(enShare(s,p.clean?["win","sol","hyd","nuc"]:["win","sol","hyd"])*100)}% qualifies. Wind and solar farms take one to two years to permit and build; nuclear takes much longer.`};
 PROV.estd={sup:"full",stat:()=>0,lean:()=>-.6,desc:p=>p.kind=="coal"?`close every coal plant by ${p.yr}`:`cut power-sector carbon dioxide ${p.pct} percent below today by ${p.yr}`,val:(p,x)=>{if(p.yr<2028||p.yr>2060)return"the target year must be between 2028 and 2060";if(p.kind=="cut"&&!(p.pct>0&&p.pct<=100))return"the cut must be between 1 and 100 percent";if(x.es)return"only one emissions rule per bill";x.es=1;return null},
- tk(s,it,X){const E=enT(s,X,it);if(!E.std||it.p.yr<E.std.yr)E.std={...it.p,fromQ:it.start}},
+ tk(s,it,X){const E=enT(s,X,it);enAddStandard(E,{...it.p,fromQ:it.start})},
  msg:(p,s)=>p.kind=="coal"?`Coal plants retire on a schedule whatever their cost, and their capacity must be replaced. Today coal is ${Math.round(enShare(s,["coal"])*100)}% of generation; if replacements are not permitted and built in time, the reserve margin falls and outages rise.`:`Utilities face a rising hidden carbon cost until emissions reach the path, which retires coal, then gas, and pays for replacements through rates. Reliability depends on what gets built.`};
 PROV.epermit={sup:"full",stat:()=>0,lean:p=>p.d>0?.45:-.4,desc:p=>`${p.d>0?"streamline":"add review to"} permitting for ${p.srcs.map(k=>ENN[k].toLowerCase()).join(", ")} projects (${Math.round(Math.abs(p.d)*100)}% ${p.d>0?"faster":"slower"})`,val:(p,x)=>Math.abs(p.d)>.7?"permit times can change by at most 70% in one bill":null,
  tk(s,it,X){const E=enT(s,X,it),p=it.p;for(const k of p.srcs){const t=it.fed?E.pf:E.ps;t[k]=Math.max(t[k]!=null?t[k]:-9,p.d)}},
