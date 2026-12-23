@@ -532,7 +532,7 @@ const qlab=q=>"Q"+(((q%4)+4)%4+1)+" "+(2027+Math.floor(q/4));
 // a memorable moment: a full-screen dossier card for the achievements that matter (laws, leadership, saved jobs), with the concrete consequences
 function moment(k,kicker,title,lines){G.mm=G.mm||[];if(G.mm.some(x=>x.k==k))return;G.mm.push({k,kicker,title,lines:lines.filter(Boolean),q:dt()})}
 function mmNext(){if(G.mm&&G.mm.length)G.mm.shift();render()}
-function momentH(){const m=G&&G.mm&&G.mm[0];if(!m)return"";return`<div class="mm" role="dialog" aria-label="${esc(m.kicker)}"><div class="mmc">${momentScene(m)}<small class="kick">${esc(m.kicker)} · ${esc(m.q)}</small><h2>${esc(m.title)}</h2>${m.lines.map(l=>`<p><b>${esc(l[0])}</b> ${esc(l[1])}</p>`).join("")}<button class="big" onclick="mmNext()">${G.mm.length>1?`Continue (${G.mm.length-1} more)`:"Continue"}</button></div></div>`}
+function momentH(){const m=G&&G.mm&&G.mm[0];if(!m)return"";return`<div class="mm" role="dialog" aria-label="${esc(m.kicker)}"><div class="mmc">${momentScene(m)}<small class="kick">${esc(m.kicker)} · ${esc(m.q)}</small><h2>${esc(m.title)}</h2>${m.lines.map(l=>typeof l==="string"?`<p>${esc(l)}</p>`:`<p><b>${esc(l[0])}</b> ${esc(l[1])}</p>`).join("")}<button class="big" onclick="mmNext()">${G.mm.length>1?`Continue (${G.mm.length-1} more)`:"Continue"}</button></div></div>`}
 function milestone(k,t){if(G.ms.some(x=>x.k==k))return;G.ms.push({k,q:dt(),t});alog("people",t+".",{w:2,ids:[0]});news(t,"A career milestone, recorded in your history and on the record your rivals will run against.");digest(t)}
 // History uses dt() labels. Keep the old bill-date fallback for undated saves.
 function pledgeEventInWindow(d,e){
@@ -546,18 +546,20 @@ function voidDeals(){
  let live,closed;const ended=[];
  for(const d of G.dl||[])if(d.st==="open"&&d.k==="favor"&&d.by==="them"&&G.n.q-d.q>=16){d.st="void";d.end=G.n.q;d.why="You never called the favor in, and it lapsed after four years."}
  for(const d of G.dl||[]){
-  if(d.st!=="open"||!d.bill)continue;
+  if(!d.bill||(d.st!=="open"&&!(d.st==="void"&&d.end==null&&!d.why)))continue;
   if(!live)live=new Set(G.bills.map(b=>String(b.id)));
   if(live.has(String(d.bill)))continue;
   if(!closed){
    closed=new Map();
    for(const list of [G.done,G.arch||[]])for(const b of list)if(!closed.has(String(b.id)))closed.set(String(b.id),b);
   }
-  const b=closed.get(String(d.bill));if(!b)continue;
-  d.st="void";d.end=G.n.q;
-  d.why=b.st==="law"?"The bill became law without the vote this promise required.":
+  const b=closed.get(String(d.bill));
+  // A void promise saved before reasons were recorded gets its end quarter and a reason now; an unknown bill still explains itself.
+  if(!b&&d.st!=="void")continue;
+  const wasOpen=d.st==="open";d.st="void";d.end=G.n.q;
+  d.why=!b?"The bill left the docket without the required vote.":b.st==="law"?"The bill became law without the vote this promise required.":
    b.st==="dead"?`The bill died before the vote this promise required (${String(b.why||"").split(/(?<=[.;:])\s/)[0].replace(/[.;:]+$/,"").replace(/^./,c=>c.toLowerCase())||"it never reached the floor"}).`:"The bill left the docket without the required vote.";
-  ended.push(d);
+  if(wasOpen)ended.push(d);
  }
  voidNote(ended);
 }
