@@ -9,13 +9,13 @@
 
 CH152 changed the Laws workspace to mount only the selected detail pane (`chamber-ch67.js`) and added `src/ch152-desktop-density.css`. The same CH151 stylesheet and focus script are loaded after `ch152-desktop-density.css` and after `ch149-interface-refinement.js`; no CH152 or CH150 code was changed. The runtime inventory now has **2089** entries (CH152's 2087 plus the two CH151 files).
 
-The carry-forward commit `718e8222d` re-ran the full harness on the CH152 build: **282 checks, 0 failures, 40 screenshots**, including the carried-forward Laws selection check against the lazy detail pane. The later desktop polish batches (sections 5 to 8 below) raised the harness to **323 checks, 0 failures, 52 screenshots** on the same base.
+The carry-forward commit `718e8222d` re-ran the full harness on the CH152 build: **282 checks, 0 failures, 40 screenshots**, including the carried-forward Laws selection check against the lazy detail pane. The later desktop polish batches (sections 5 to 10 below) raised the harness to **340 checks, 0 failures, 60 screenshots** on the same base.
 
 ## What was done
 
 1. Audited the **Draft**, **Laws** and **Legislature** tabs at 1280x720 and 1440x900 with 100% and 125% text, using a populated fixture (six state laws in force/scheduled/expired/enjoined/repealed, saved drafts, an analyzed and filed player bill, a recorded division, routine business).
-2. Proved and fixed nine defects with one last-loaded stylesheet (`desktop-preview/src/ch151-focus.css`) and one presentation-only focus script (`desktop-preview/src/ch151-focus.js`). No gameplay script was edited.
-3. Added `candidate-qa/ch151-draft-laws-legislature.cjs`: each config opens the same fixture twice — "before" (CH151 stylesheet disabled, CH151 script skipped) and "after" (the build) — and compares geometry, keyboard behavior, parity and screenshots. **323 checks, 0 failures, 52 screenshots.**
+2. Proved and fixed eleven defects with one last-loaded stylesheet (`desktop-preview/src/ch151-focus.css`) and one presentation-only focus script (`desktop-preview/src/ch151-focus.js`). No gameplay script was edited.
+3. Added `candidate-qa/ch151-draft-laws-legislature.cjs`: each config opens the same fixture twice — "before" (CH151 stylesheet disabled, CH151 script skipped) and "after" (the build) — and compares geometry, keyboard behavior, parity and screenshots. **340 checks, 0 failures, 60 screenshots.**
 4. Focused regressions pass: `tests/drafting.test.js`, `tests/chamber-ch67-workspaces.test.js`, `tests/chamber-ch70-desktop.test.js`, `tests/realism-ch149.test.js`, `tests/desktop-successor.test.js`, `tests/tech-desktop.test.js`. The existing desktop interface gate `candidate-qa/ch149-interface-refinement.cjs` also passes on this build: **1238 checks, 0 failures, 35 screenshots**. Its "before" mode now also disables the CH151 stylesheet and focus script where present, because CH151 fixes the same Draft textarea clipping that CH149 proved; without that, the CH149 base-defect proof no longer reproduced (the 1 failing check was the old clipping proof, and all "after" checks still passed). No CH149 assertion was removed or loosened.
 
 ## Defects found and corrected
@@ -130,6 +130,34 @@ No header cell, date cell, level cell or status chip overflows (`scrollWidth == 
 
 The focus script reads no game state, save data, RNG or content; parity at every checkpoint is unchanged (section below). Screenshots of the analysis state now exist for all four configs in both modes.
 
+### 9. Legislature: Recorded division count labels overlapped or wrapped in the narrow rail
+In the CH70 B right rail the four count cells of the Recorded division panel are 67–70 px wide. `Not voting` wrapped to two lines at every tested size. At 125% text `Present` is 67 px wide in a 49–51 px box: its text ran 18 px past the cell (cell `scrollWidth` 77 vs 67 at 1280x720) and into the next label (`Present` ended at x 1199 and `Not voting` started at x 1200, so the headers read "PRESENTNOT VOTING").
+
+**Fix:** in the narrow CH70 B rail the counts use a 2×2 grid (`repeat(2, minmax(0, 1fr))`, 4 px row gap), with the left divider and padding kept only on the right-hand cell of each row. Every label now sits on one line inside its own cell; the top rules, numbers and order (Yea, Nay, Present, Not voting) are unchanged.
+
+| Config | Base text box vs cell (Present / Not voting) | After cells and labels |
+|---|---|---|
+| 1280x720, 100% | Present 54 in 49 px; Not voting 2 lines | 135/134 px cells; Present 127 in 127, Not voting 116 in 116, one line each |
+| 1280x720, 125% | Present 67 in 49 px (cell 77/67); Not voting 56 in 49, 2 lines | 135/134 px cells; Present 127 in 127, Not voting 116 in 116, one line each |
+| 1440x900, 100% | Present 54 in 51 px; Not voting 2 lines | 139.5 px cells; Present 132 in 132, Not voting 121 in 121, one line each |
+| 1440x900, 125% | Present 67 in 51 px (cell 77/69); Not voting 56 in 51, 2 lines | 139.5 px cells; Present 132 in 132, Not voting 121 in 121, one line each |
+
+Label overlaps: 1 at 1280x720/125% before, **0** after in all four configs; every label fits its cell (`scrollWidth == clientWidth`) and every cell fits its grid track in all four configs.
+
+### 10. Draft: Final check before filing landed without its heading (and its buttons below the screen on the base)
+After **Review for introduction**, the final-check card appears in the right column and is taller than the card it replaces. When the player clicks Review from the top of the Draft page, that card now extends below the viewport; the old landing focused **File this bill** and let the browser scroll just enough to show the button, which pushed the heading "Final check before filing" above the top edge (measured with the earlier head: card top −94, heading −78…−50, scroll 560 at 1280x720/125%). On the CH152 base without the CH151 script, the same click lost focus to `<body>` and left both action buttons below the visible screen (File this bill 824–869 / Return to editing 869–907 against a view ending at 671 at 1280x720/100%; 957–1045 against 669 at 125%). At 1280x720/125% the Review button itself also sat under the command bar at the top of the page (639–684 against a view ending at 669).
+
+**Fix:** Review for introduction keeps focus on **File this bill** but now scrolls the final-check heading to the top of the view (`scroll-margin-top: 10px`, same pattern as the analysis landing and the campaign jump), so the heading and both buttons are on screen together in every tested config. The heading is scrolled, not put in the Tab order.
+
+| Config | Base after Review: card / File + Return (view end) | After: card / heading / File + Return |
+|---|---|---|
+| 1280x720, 100% | 518–929 / 824–907 (671) — buttons below | 62–473 / 78–106 / 368–451 — all visible |
+| 1280x720, 125% | 583–1067 / 957–1045 (669) — buttons below | 57–542 / 73–101 / 431–520 — all visible |
+| 1440x900, 100% | 518–929 / 824–907 (851) — buttons below | 61–472 / 77–105 / 367–450 — all visible |
+| 1440x900, 125% | 583–1067 / 957–1045 (849) — buttons below | 58–542 / 74–102 / 432–520 — all visible |
+
+In all four configs after the fix: heading and both buttons inside the viewport, focus on **File this bill** with the visible focus ring, and no change to the text sizes or the card's content. Before/after screenshots of the division state now exist for all four configs (`legislature-division`).
+
 ## Keyboard navigation and controls (verified unchanged/working)
 
 - Tab walks (focus ring, inside the main viewport, clear of the command bar) with **0 bad stops** in every config: Draft editor 20 stops, Draft analysis 21, Draft final check 22, Laws 16, Legislature after filing 32, Legislature with routine business and division names open 36. The base also passed these walks; the fix keeps them. The analysis heading is a programmatic focus target (`tabindex="-1"`), so it is not added to the Tab order.
@@ -164,8 +192,8 @@ node tests/chamber-ch70-desktop.test.js
 
 ## Evidence
 
-- `receipt.json` — 323 checks, 0 failures, full before/after measurements for all four configs.
-- `shots/before/` and `shots/after/` — 52 screenshots (Draft editor/saved drafts/analysis at all four configs/final check, Legislature after filing / campaign open / profile drawer, Laws top and detail bottom).
+- `receipt.json` — 340 checks, 0 failures, full before/after measurements for all four configs.
+- `shots/before/` and `shots/after/` — 60 screenshots (Draft editor/saved drafts/analysis at all four configs/final check, Legislature after filing / recorded division / campaign open / profile drawer, Laws top and detail bottom).
 - `SHA256SUMS.txt` — checksums of the evidence files.
 
 ## Notes and limits
@@ -174,4 +202,6 @@ node tests/chamber-ch70-desktop.test.js
 - The CH151 stylesheet and script are loaded last in `desktop-preview/index.html`; both new files are in the runtime inventory and the launcher pin in `desktop-preview/tools/runtime-profile/launch.cjs` was refreshed (2089 entries).
 - The Draft banner subtitle ("Draft, analyze and introduce bills. Every provision is explained, costed and counted.") is hidden only at short desktop heights (up to 820 px), the same treatment the Stories banner already uses; it returns at 1440x900. The banner title, kicker and painting stay visible.
 - Observed but not edited (shared shell, owned by another lane): the floating "Open your desk" button from `shellDecH` overlaps the bottom-left of the Laws list and other screens at 1280x720 with 125% text. It belongs to the shared command bar, so it was left for its owner.
+- Observed but not edited (content text, owned by the Laws/chamber code): a Laws provision reads "raise income tax by 1 pts on incomes over $200,000" (singular/plural). The small dot after each provision's status chip is the intended support-level badge (● fully supported) from `badge()`, not an artifact.
+- The harness accepts `CH151_PORT` (default 48051) so it can run beside another lane's copy of the same harness; all evidence in this report was produced on port 48059 with the default behaviour otherwise unchanged.
 - Not merged; draft PR only. Owner review and merge decision remain with the owner.

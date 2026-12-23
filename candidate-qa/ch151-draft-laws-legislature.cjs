@@ -10,7 +10,8 @@ const fs = require("node:fs"), path = require("node:path"), { chromium } = requi
 const root = path.resolve(process.argv[2] || "desktop-preview");
 const out = path.resolve(process.argv[3] || "docs/ch151-draft-laws-legislature/shots");
 const receiptPath = path.resolve(process.argv[4] || "docs/ch151-draft-laws-legislature/receipt.json");
-const server = require(path.join(root, "tools/runtime-profile/launch.cjs")).start(root, { desktop: true, testPort: 48051 });
+const PORT = Number(process.env.CH151_PORT || 48051);
+const server = require(path.join(root, "tools/runtime-profile/launch.cjs")).start(root, { desktop: true, testPort: PORT });
 const CONFIGS = [
   { W: 1280, H: 720, ts: 100 },
   { W: 1280, H: 720, ts: 125 },
@@ -19,10 +20,10 @@ const CONFIGS = [
 ];
 const keyOf = c => `${c.W}x${c.H}-ts${c.ts}`;
 const SHOTS = {
-  "1280x720-ts100": { before: ["draft-editor", "draft-saved", "draft-analysis", "draft-review", "legislature-after-file", "laws"], after: ["draft-editor", "draft-saved", "draft-analysis", "draft-review", "legislature-after-file", "laws"] },
-  "1280x720-ts125": { before: ["draft-editor", "draft-saved", "draft-analysis", "draft-review", "legislature-after-file", "legislature-campaign", "legislature-profile", "laws", "laws-detail-bottom"], after: ["draft-editor", "draft-saved", "draft-analysis", "draft-review", "legislature-after-file", "legislature-campaign", "legislature-profile", "laws", "laws-detail-bottom"] },
-  "1440x900-ts100": { before: ["draft-editor", "draft-analysis", "draft-review", "legislature-after-file", "laws"], after: ["draft-editor", "draft-analysis", "draft-review", "legislature-after-file", "laws"] },
-  "1440x900-ts125": { before: ["draft-editor", "draft-analysis", "draft-review", "legislature-after-file", "laws", "laws-detail-bottom"], after: ["draft-editor", "draft-analysis", "draft-review", "legislature-after-file", "laws", "laws-detail-bottom"] }
+  "1280x720-ts100": { before: ["draft-editor", "draft-saved", "draft-analysis", "draft-review", "legislature-after-file", "legislature-division", "laws"], after: ["draft-editor", "draft-saved", "draft-analysis", "draft-review", "legislature-after-file", "legislature-division", "laws"] },
+  "1280x720-ts125": { before: ["draft-editor", "draft-saved", "draft-analysis", "draft-review", "legislature-after-file", "legislature-division", "legislature-campaign", "legislature-profile", "laws", "laws-detail-bottom"], after: ["draft-editor", "draft-saved", "draft-analysis", "draft-review", "legislature-after-file", "legislature-division", "legislature-campaign", "legislature-profile", "laws", "laws-detail-bottom"] },
+  "1440x900-ts100": { before: ["draft-editor", "draft-analysis", "draft-review", "legislature-after-file", "legislature-division", "laws"], after: ["draft-editor", "draft-analysis", "draft-review", "legislature-after-file", "legislature-division", "laws"] },
+  "1440x900-ts125": { before: ["draft-editor", "draft-analysis", "draft-review", "legislature-after-file", "legislature-division", "laws", "laws-detail-bottom"], after: ["draft-editor", "draft-analysis", "draft-review", "legislature-after-file", "legislature-division", "laws", "laws-detail-bottom"] }
 };
 const checks = [], failures = [], shots = [], results = {};
 function check(name, cond, detail) {
@@ -287,7 +288,21 @@ async function runMode(browser, cfg, mode) {
   await shot(p, mode, cfg, "draft-review");
   res.walks.draftReview = await walk(p, "draft-review");
   res.focus.draftReturn = await press(p, "$Return to editing");
-  res.focus.draftReview2 = await press(p, "#dbtn");
+  /* Player flow: scroll to the top of the Draft page and click Review where the
+     button sits. The final check must land with its heading and both buttons
+     on screen, and focus stays on File this bill. */
+  await p.evaluate(() => { const m = document.querySelector(".main"); m.scrollTop = 0; });
+  await p.waitForTimeout(180);
+  res.reviewReady = await p.evaluate(() => { const m = document.querySelector(".main").getBoundingClientRect(), b = document.getElementById("dbtn"); if (!b) return null; const r = b.getBoundingClientRect(); return { btn: [Math.round(r.top), Math.round(r.bottom)], main: [Math.round(m.top), Math.round(m.bottom)], inVp: r.top >= m.top - 1 && r.bottom <= m.bottom + 1, x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
+  await p.mouse.click(res.reviewReady.x, res.reviewReady.y);
+  await p.waitForTimeout(650);
+  res.focus.draftReview2 = await activeFn(p);
+  res.reviewBottomGeom = await p.evaluate(() => {
+    const m = document.querySelector(".main").getBoundingClientRect(), c = document.querySelector("main.view .dfconf"), h = c && c.querySelector("h3"), fb = c && c.querySelector("button.big"), rt = c && c.querySelector("button.s");
+    const R = e => { if (!e) return null; const r = e.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.bottom)]; };
+    const inVp = e => { if (!e) return false; const r = e.getBoundingClientRect(); return r.top >= m.top - 1 && r.bottom <= m.bottom + 1; };
+    return { main: [Math.round(m.top), Math.round(m.bottom)], card: R(c), head: R(h), fileBtn: R(fb), retBtn: R(rt), headInVp: inVp(h), btnsInVp: inVp(fb) && inVp(rt), focused: !!fb && document.activeElement === fb, focusTxt: document.activeElement ? (document.activeElement.textContent || "").trim().slice(0, 30) : null, scroll: Math.round(document.querySelector(".main").scrollTop) };
+  });
   res.focus.draftFile = await press(p, "$File this bill", "Enter", 900);
   res.tabAfterFile = await p.evaluate(() => tab);
   res.playerBills = await p.evaluate(() => G.bills.filter(b => b.sp.id === 0).map(b => ({ id: b.id, t: b.t, st: b.st })));
@@ -313,6 +328,20 @@ async function runMode(browser, cfg, mode) {
     const mr = m ? m.getBoundingClientRect() : null, br = b ? b.getBoundingClientRect() : null;
     return { rowW: Math.round(rr.width), mainW: mr ? Math.round(mr.width) : null, mainH: mr ? Math.round(mr.height) : null, mainBottom: mr ? Math.round(mr.bottom) : null, btnTop: br ? Math.round(br.top) : null, btnRight: br ? Math.round(br.right) : null, rowRight: Math.round(rr.right), btnBelow: !!(mr && br && br.top >= mr.bottom - 1), overlaps: !!(mr && br && br.left < mr.right - 1 && br.top < mr.bottom - 1) };
   }));
+  /* Recorded division count cells: each label fits its cell on one line. */
+  await p.evaluate(() => { const d = document.querySelector("main.view .lgx-division"); if (d) d.scrollIntoView({ block: "center" }); });
+  await p.waitForTimeout(220);
+  res.votes = await p.evaluate(() => {
+    const wrap = document.querySelector("main.view .lgx-division .lgx-vote-totals"); if (!wrap) return null;
+    const cells = [...wrap.querySelectorAll(".lgx-vote-total")].map(c => {
+      const s = c.querySelector("small"), cr = c.getBoundingClientRect(), sr = s.getBoundingClientRect(), lh = parseFloat(getComputedStyle(s).lineHeight);
+      return { label: s.textContent.trim(), top: Math.round(sr.top), col: [Math.round(cr.left), Math.round(cr.right)], small: [Math.round(sr.left), Math.round(sr.right)], cw: s.clientWidth, sw: s.scrollWidth, lines: lh ? Math.round(sr.height / lh) : null, inside: sr.left >= cr.left - 1 && sr.right <= cr.right + 1, csSW: c.scrollWidth, csCW: c.clientWidth };
+    });
+    let collide = 0; for (let i = 0; i < cells.length; i++) for (let j = i + 1; j < cells.length; j++) if (Math.abs(cells[i].top - cells[j].top) <= 3 && Math.min(cells[i].small[1], cells[j].small[1]) - Math.max(cells[i].small[0], cells[j].small[0]) > 1) collide++;
+    const wr = wrap.getBoundingClientRect();
+    return { wrapW: Math.round(wr.width), wrapH: Math.round(wr.height), grid: getComputedStyle(wrap).gridTemplateColumns, cells, collide };
+  });
+  await shot(p, mode, cfg, "legislature-division");
   await p.evaluate(() => { const m = document.querySelector(".main"); m.scrollTop = 0; });
   await p.waitForTimeout(160);
   await shot(p, mode, cfg, "legislature-after-file");
@@ -500,6 +529,9 @@ async function runMode(browser, cfg, mode) {
       check(`[${k}] Draft File this bill opens the Legislature with focus on main`, A.tabAfterFile === "Legislature" && A.focus.fileMain && A.focus.fileMain.id === "main-content" && A.playerBills.length === 1, { tab: A.tabAfterFile, f: A.focus.fileMain && A.focus.fileMain.id, bills: A.playerBills });
       check(`[${k}] Draft file parity (same bill, same slot)`, JSON.stringify(B.playerBills) === JSON.stringify(A.playerBills) && B.tabAfterFile === A.tabAfterFile, { b: B.playerBills, a: A.playerBills });
       check(`[${k}] Draft review card buttons fit`, !!A.reviewGeom && A.reviewGeom.btns.length === 2 && A.reviewGeom.inMain && A.reviewGeom.btns.every(b => b.h >= 24), A.reviewGeom);
+      check(`[${k}] Draft final check after Review (clicked at the top of the Draft page) shows its heading and both buttons with focus on File this bill`, !!A.reviewBottomGeom && A.reviewBottomGeom.headInVp === true && A.reviewBottomGeom.btnsInVp === true && A.reviewBottomGeom.focused === true && okFocus(A.focus.draftReview2, a => a.tag === "BUTTON" && a.txt === "File this bill" && a.inMain && a.fv && a.ring && a.inVp), { g: A.reviewBottomGeom, f: A.focus.draftReview2 });
+      check(`[${k}] base Draft final check leaves the file and return buttons below the screen after Review proven`, !!B.reviewBottomGeom && B.reviewBottomGeom.btnsInVp === false, B.reviewBottomGeom);
+      if (k === "1280x720-ts125") check(`[${k}] base Review button is cut by the command bar at the top of the Draft page proven`, !!B.reviewReady && B.reviewReady.btn[1] > B.reviewReady.main[1], B.reviewReady);
       check(`[${k}] base Draft Save loses focus proven`, B.focus.draftSave && B.focus.draftSave.tag === "BODY", B.focus.draftSave && B.focus.draftSave.tag);
       check(`[${k}] Draft Save focuses the saved draft Open button`, okFocus(A.focus.draftSave, a => a.tag === "BUTTON" && a.txt === "Open" && a.inMain && a.fv && a.ring && a.inVp), A.focus.draftSave);
       check(`[${k}] base Draft Open loses focus proven`, B.focus.draftOpen && B.focus.draftOpen.tag === "BODY", B.focus.draftOpen && B.focus.draftOpen.tag);
@@ -537,6 +569,8 @@ async function runMode(browser, cfg, mode) {
       if (k === "1280x720-ts125") check(`[${k}] base committee rows misalign Members disclosure proven`, Array.isArray(B.commAlign) && B.commAlign.some(r => r.badges > 0 && r.spread > 10), B.commAlign);
       check(`[${k}] Chamber business rows give title and sponsor the full width with Project vote below`, Array.isArray(A.bizRows) && A.bizRows.length >= 1 && A.bizRows.every(r => r.mainW >= r.rowW - 2 && r.btnBelow && !r.overlaps && r.btnRight <= r.rowRight + 1), A.bizRows);
       if (k === "1280x720-ts125") check(`[${k}] base Chamber business row squeezes the sponsor beside the button proven`, Array.isArray(B.bizRows) && B.bizRows.some(r => r.mainW < r.rowW - 30 && !r.btnBelow), B.bizRows);
+      check(`[${k}] Recorded division count labels fit inside their cells on one line with no overlap`, !!A.votes && A.votes.cells.length === 4 && A.votes.cells.map(c => c.label).join(",") === "Yea,Nay,Present,Not voting" && A.votes.cells.every(c => c.inside && c.sw <= c.cw + 1 && c.lines === 1 && c.csSW <= c.csCW + 1) && A.votes.collide === 0, A.votes);
+      check(`[${k}] base Recorded division count labels overflow or wrap proven`, !!B.votes && B.votes.cells.some(c => c.sw > c.cw + 1 || c.lines > 1 || !c.inside || c.csSW > c.csCW + 1), B.votes);
       check(`[${k}] recorded division opens and keeps focus on its summary`, !!(A.divisionFocus && A.divisionLoaded && A.divisionLoaded.open && A.divisionLoaded.search && A.divisionLoaded.names > 0 && A.divisionFocus.tag === "SUMMARY"), { f: A.divisionFocus, d: A.divisionLoaded });
       check(`[${k}] division name search filters in place and keeps focus`, !!A.voteSearch && A.voteSearch.active === true && A.voteSearch.shown > 0 && A.voteSearch.shown < (A.divisionLoaded ? A.divisionLoaded.names : 0), A.voteSearch);
       /* Laws */

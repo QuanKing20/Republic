@@ -32,8 +32,10 @@
 
 /* 8. Draft analysis: the heading is a programmatic focus target so the view can
    land on the results after Analyze bill. It keeps the shared visible focus
-   ring and a small scroll margin under the top bar. */
-.view[data-screen="Draft"] .draft-analysis-title { scroll-margin-top: 10px; }
+   ring and a small scroll margin under the top bar. The final-check heading is
+   the scroll anchor for Review for introduction, with the same margin. */
+.view[data-screen="Draft"] .draft-analysis-title,
+.view[data-screen="Draft"] .dfconf > h3 { scroll-margin-top: 10px; }
 
 /* 4. Draft editor: usable working space on short desktop heights (<= 820px,
    which also covers 1440x900 at 125% browser zoom and 1280x720). The painted
@@ -106,4 +108,18 @@ html[data-graphics-sprint="1"] main.view[data-screen="Laws"] .ch67-reg-head,
 html[data-graphics-sprint="1"] main.view[data-screen="Laws"] .ch67-row {
   grid-template-columns: minmax(0, 2.4fr) 64px 46px minmax(0, 1.1fr);
   gap: 8px;
+}
+
+/* 9. Legislature, Recorded division in the narrow right rail (CH70 B): the four
+   count cells are 67-70px wide. At 100% text "Not voting" wrapped to two lines;
+   at 125% "Present" (67px) overflowed its 49-51px box and ran into "Not voting"
+   ("PRESENTNOT VOTING" at 1280x720). A 2x2 counts grid gives each label a cell
+   wide enough for one line, with the same top rules and dividers as before. */
+main.view[data-screen="Legislature"] .ch70-board.ch70-b .lgx-vote-totals {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  row-gap: 4px;
+}
+main.view[data-screen="Legislature"] .ch70-board.ch70-b .lgx-vote-total:nth-child(odd) {
+  padding-left: 0;
+  border-left: 0;
 }

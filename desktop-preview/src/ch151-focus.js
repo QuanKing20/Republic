@@ -35,6 +35,10 @@
     var top = m ? m.getBoundingClientRect().top : 0, bottom = m ? Math.min(m.getBoundingClientRect().bottom, innerHeight) : innerHeight;
     return r.top >= top - 1 && r.bottom <= bottom + 1 && r.left >= -1 && r.right <= innerWidth + 1;
   }
+  function scrollStart(el) {
+    try { el.scrollIntoView({ block: "start", inline: "nearest", behavior: "instant" }); }
+    catch (e) { try { el.scrollIntoView({ block: "start" }); } catch (x) {} }
+  }
 
   /* A control is described the way it can be found again after render. */
   function describe(el) {
@@ -96,7 +100,9 @@
       }
       if (before.id === "dbtn" || /dfReview\s*\(/.test(oc)) {
         e = v.querySelector(".dfconf button.big");
-        if (e) return { el: e, scroll: true };
+        /* Focus stays on File this bill, and the view lands on the final-check
+           heading so the player reads the check before the buttons. */
+        if (e) return { el: e, scroll: true, anchor: v.querySelector(".dfconf > h3") || v.querySelector(".dfconf") };
       } else if (/DRC\s*=\s*0/.test(oc) || /dfAccept\s*\(/.test(oc)) {
         e = v.querySelector("#dbtn");
         if (e && !e.disabled) return { el: e, scroll: false };
@@ -151,7 +157,9 @@
     if (!t || !t.el) { if (Date.now() > pending.until - 500) cancel(); return; }
     var a = document.activeElement;
     if (a === t.el && a.isConnected) {
-      if (!inViewport(a)) {
+      if (t.anchor) {
+        if (!inViewport(t.anchor)) scrollStart(t.anchor);
+      } else if (!inViewport(a)) {
         try { a.scrollIntoView({ block: "nearest", inline: "nearest" }); } catch (e) {}
         if (!inViewport(a)) focusQuiet(a, true);
       }
@@ -162,10 +170,8 @@
     pending.el = t.el;
     if (focusQuiet(t.el, scroll)) {
       pending.focused = true; pending.scrolled = true;
-      if (t.top) {
-        try { t.el.scrollIntoView({ block: "start", inline: "nearest", behavior: "instant" }); }
-        catch (e) { try { t.el.scrollIntoView({ block: "start" }); } catch (x) {} }
-      }
+      if (t.top) scrollStart(t.el);
+      else if (t.anchor) scrollStart(t.anchor);
     }
   }
 

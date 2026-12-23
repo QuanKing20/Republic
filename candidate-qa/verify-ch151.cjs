@@ -39,9 +39,9 @@ assert.equal(receipt.base, "b76f931125477db4f5e2cbd51a1f94b59eca430a");
 assert.deepEqual(receipt.configs, ["1280x720-ts100", "1280x720-ts125", "1440x900-ts100", "1440x900-ts125"]);
 assert.equal(receipt.failureCount, 0, "receipt has no failures");
 assert.equal(receipt.failures.length, 0);
-assert(receipt.checkCount >= 240, "receipt check count");
+assert(receipt.checkCount >= 336, "receipt check count");
 const shotsDir = path.join(path.dirname(receiptFile), "shots");
-assert.equal(receipt.screenshots.length, 52, "before/after screenshots recorded");
+assert.equal(receipt.screenshots.length, 60, "before/after screenshots recorded");
 for (const s of receipt.screenshots) assert(fs.existsSync(path.join(shotsDir, s.file)), "missing screenshot " + s.file);
 // Defects proven on the base and closed in the build (measured in the receipt itself).
 const focusActions = ["draftAnalyze", "draftReview", "draftReturn", "draftSave", "draftOpen", "draftDelete", "draftNew", "draftAccept", "projectVote", "campaignOpen", "campaignClose", "filterTrust", "drawerCloseEsc", "drawerCloseX"];
@@ -83,6 +83,9 @@ for (const k of receipt.configs) {
   assert(before.editorGeom.txFont === EG.txFont && before.editorGeom.labelFont === EG.labelFont, `${k} base text sizes kept`);
   assert(Array.isArray(after.commAlign) && after.commAlign.length >= 1 && after.commAlign.every(r => r.n >= 2 && r.spread <= 1), `${k} committee disclosure alignment`);
   assert(Array.isArray(after.bizRows) && after.bizRows.length >= 1 && after.bizRows.every(r => r.mainW >= r.rowW - 2 && r.btnBelow && !r.overlaps && r.btnRight <= r.rowRight + 1), `${k} Chamber business rows`);
+  assert(after.votes && after.votes.cells.length === 4 && after.votes.cells.map(c => c.label).join(",") === "Yea,Nay,Present,Not voting" && after.votes.cells.every(c => c.inside && c.sw <= c.cw + 1 && c.lines === 1 && c.csSW <= c.csCW + 1) && after.votes.collide === 0, `${k} Recorded division count labels fit their cells`);
+  assert(before.votes && before.votes.cells.some(c => c.sw > c.cw + 1 || c.lines > 1 || !c.inside || c.csSW > c.csCW + 1), `${k} base Recorded division count labels overflow`);
+  assert(after.reviewBottomGeom && after.reviewBottomGeom.headInVp && after.reviewBottomGeom.btnsInVp && after.reviewBottomGeom.focused && after.focus.draftReview2 && after.focus.draftReview2.txt === "File this bill" && after.focus.draftReview2.inVp && after.focus.draftReview2.fv && after.focus.draftReview2.ring, `${k} final check heading and buttons visible after Review`);
   assert(Array.isArray(after.lawsRows) && after.lawsRows.length >= 6 && after.lawsRows.every(r => r.lines === 1 && r.cellOver === 0) && after.lawsHeadOver === 0, `${k} Laws register single-line titles`);
   assert(before.analysisGeom && before.analysisGeom.inVp === false && before.analysisGeom.focused === false, `${k} base analysis lands below the screen`);
   assert(after.analysisGeom && after.analysisGeom.inVp === true && after.analysisGeom.focused === true && after.analysisGeom.activeTag === "DIV", `${k} Analyze lands on the analysis heading`);
@@ -102,4 +105,6 @@ const lawsB = receipt.results["1280x720-ts125"].before.lawsGeom;
 assert(lawsB.top.innerScroll && lawsB.top.clippedInWrap.includes("Open the Legislature"), "base 1280x720 125% Laws inner-scroll clip proven");
 assert.equal(receipt.results["1280x720-ts125"].before.savedRows.find(r => r.openNow).sameLine, false, "base 1280x720 125% saved-draft stack proven");
 assert(receipt.results["1280x720-ts125"].before.savedRows.find(r => r.openNow).metaLines >= 2, "base 1280x720 125% saved-draft meta split proven");
+for (const k of receipt.configs) assert(receipt.results[k].before.reviewBottomGeom && receipt.results[k].before.reviewBottomGeom.btnsInVp === false, k + " base final check buttons below screen after Review");
+assert(receipt.results["1280x720-ts125"].before.reviewReady && receipt.results["1280x720-ts125"].before.reviewReady.btn[1] > receipt.results["1280x720-ts125"].before.reviewReady.main[1], "base 1280x720 125% Review button cut by the command bar");
 console.log(`Verified all 2089 runtime files, launcher pin, CH151 links, and ${receipt.checkCount} checks / ${receipt.screenshots.length} screenshots in the receipt.`);

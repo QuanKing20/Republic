@@ -1,6 +1,6 @@
 {
  "harness": "candidate-qa/ch151-draft-laws-legislature.cjs",
- "generatedAt": "2026-12-23T17:35:53.103Z",
+ "generatedAt": "2026-12-23T18:45:48.607Z",
  "base": "b76f931125477db4f5e2cbd51a1f94b59eca430a",
  "configs": [
   "1280x720-ts100",
@@ -8,7 +8,7 @@
   "1440x900-ts100",
   "1440x900-ts125"
  ],
- "checkCount": 323,
+ "checkCount": 340,
  "failureCount": 0,
  "failures": [],
  "screenshots": [
@@ -35,6 +35,12 @@
    "cfg": "1280x720-ts100",
    "tag": "draft-review",
    "file": "before/1280x720-ts100-draft-review.png"
+  },
+  {
+   "mode": "before",
+   "cfg": "1280x720-ts100",
+   "tag": "legislature-division",
+   "file": "before/1280x720-ts100-legislature-division.png"
   },
   {
    "mode": "before",
@@ -75,6 +81,12 @@
   {
    "mode": "after",
    "cfg": "1280x720-ts100",
+   "tag": "legislature-division",
+   "file": "after/1280x720-ts100-legislature-division.png"
+  },
+  {
+   "mode": "after",
+   "cfg": "1280x720-ts100",
    "tag": "legislature-after-file",
    "file": "after/1280x720-ts100-legislature-after-file.png"
   },
@@ -107,6 +119,12 @@
    "cfg": "1280x720-ts125",
    "tag": "draft-review",
    "file": "before/1280x720-ts125-draft-review.png"
+  },
+  {
+   "mode": "before",
+   "cfg": "1280x720-ts125",
+   "tag": "legislature-division",
+   "file": "before/1280x720-ts125-legislature-division.png"
   },
   {
    "mode": "before",
@@ -165,6 +183,12 @@
   {
    "mode": "after",
    "cfg": "1280x720-ts125",
+   "tag": "legislature-division",
+   "file": "after/1280x720-ts125-legislature-division.png"
+  },
+  {
+   "mode": "after",
+   "cfg": "1280x720-ts125",
    "tag": "legislature-after-file",
    "file": "after/1280x720-ts125-legislature-after-file.png"
   },
@@ -213,6 +237,12 @@
   {
    "mode": "before",
    "cfg": "1440x900-ts100",
+   "tag": "legislature-division",
+   "file": "before/1440x900-ts100-legislature-division.png"
+  },
+  {
+   "mode": "before",
+   "cfg": "1440x900-ts100",
    "tag": "legislature-after-file",
    "file": "before/1440x900-ts100-legislature-after-file.png"
   },
@@ -243,6 +273,12 @@
   {
    "mode": "after",
    "cfg": "1440x900-ts100",
+   "tag": "legislature-division",
+   "file": "after/1440x900-ts100-legislature-division.png"
+  },
+  {
+   "mode": "after",
+   "cfg": "1440x900-ts100",
    "tag": "legislature-after-file",
    "file": "after/1440x900-ts100-legislature-after-file.png"
   },
@@ -269,6 +305,12 @@
    "cfg": "1440x900-ts125",
    "tag": "draft-review",
    "file": "before/1440x900-ts125-draft-review.png"
+  },
+  {
+   "mode": "before",
+   "cfg": "1440x900-ts125",
+   "tag": "legislature-division",
+   "file": "before/1440x900-ts125-legislature-division.png"
   },
   {
    "mode": "before",
@@ -305,6 +347,12 @@
    "cfg": "1440x900-ts125",
    "tag": "draft-review",
    "file": "after/1440x900-ts125-draft-review.png"
+  },
+  {
+   "mode": "after",
+   "cfg": "1440x900-ts125",
+   "tag": "legislature-division",
+   "file": "after/1440x900-ts125-legislature-division.png"
   },
   {
    "mode": "after",
@@ -788,18 +836,98 @@
       "txt": "File this bill",
       "w": 130,
       "h": 45,
-      "top": 503,
-      "bottom": 548
+      "top": 368,
+      "bottom": 413
      },
      {
       "txt": "Return to editing",
       "w": 143,
       "h": 38,
-      "top": 548,
-      "bottom": 586
+      "top": 413,
+      "bottom": 451
      }
     ],
     "inMain": true
+   }
+  },
+  {
+   "name": "[1280x720-ts100] Draft final check after Review (clicked at the top of the Draft page) shows its heading and both buttons with focus on File this bill",
+   "ok": true,
+   "detail": {
+    "g": {
+     "main": [
+      0,
+      671
+     ],
+     "card": [
+      62,
+      473
+     ],
+     "head": [
+      78,
+      106
+     ],
+     "fileBtn": [
+      368,
+      413
+     ],
+     "retBtn": [
+      413,
+      451
+     ],
+     "headInVp": true,
+     "btnsInVp": true,
+     "focused": true,
+     "focusTxt": "File this bill",
+     "scroll": 346
+    },
+    "f": {
+     "tag": "BUTTON",
+     "id": "",
+     "cls": "big",
+     "aria": null,
+     "txt": "File this bill",
+     "inMain": true,
+     "inRail": false,
+     "inDialog": false,
+     "fv": true,
+     "ring": true,
+     "connected": true,
+     "inVp": true,
+     "underBar": false,
+     "screen": "Draft"
+    }
+   }
+  },
+  {
+   "name": "[1280x720-ts100] base Draft final check leaves the file and return buttons below the screen after Review proven",
+   "ok": true,
+   "detail": {
+    "main": [
+     0,
+     671
+    ],
+    "card": [
+     518,
+     929
+    ],
+    "head": [
+     534,
+     562
+    ],
+    "fileBtn": [
+     824,
+     869
+    ],
+    "retBtn": [
+     869,
+     907
+    ],
+    "headInVp": true,
+    "btnsInVp": false,
+    "focused": false,
+    "focusTxt": "Skip to main contentRepublicPo",
+    "scroll": 0
    }
   },
   {
@@ -1364,6 +1492,174 @@
      "overlaps": false
     }
    ]
+  },
+  {
+   "name": "[1280x720-ts100] Recorded division count labels fit inside their cells on one line with no overlap",
+   "ok": true,
+   "detail": {
+    "wrapW": 270,
+    "wrapH": 123,
+    "grid": "135px 135px",
+    "cells": [
+     {
+      "label": "Yea",
+      "top": 297,
+      "col": [
+       986,
+       1121
+      ],
+      "small": [
+       986,
+       1113
+      ],
+      "cw": 127,
+      "sw": 127,
+      "lines": 1,
+      "inside": true,
+      "csSW": 135,
+      "csCW": 135
+     },
+     {
+      "label": "Nay",
+      "top": 297,
+      "col": [
+       1121,
+       1256
+      ],
+      "small": [
+       1132,
+       1248
+      ],
+      "cw": 116,
+      "sw": 116,
+      "lines": 1,
+      "inside": true,
+      "csSW": 134,
+      "csCW": 134
+     },
+     {
+      "label": "Present",
+      "top": 359,
+      "col": [
+       986,
+       1121
+      ],
+      "small": [
+       986,
+       1113
+      ],
+      "cw": 127,
+      "sw": 127,
+      "lines": 1,
+      "inside": true,
+      "csSW": 135,
+      "csCW": 135
+     },
+     {
+      "label": "Not voting",
+      "top": 359,
+      "col": [
+       1121,
+       1256
+      ],
+      "small": [
+       1132,
+       1248
+      ],
+      "cw": 116,
+      "sw": 116,
+      "lines": 1,
+      "inside": true,
+      "csSW": 134,
+      "csCW": 134
+     }
+    ],
+    "collide": 0
+   }
+  },
+  {
+   "name": "[1280x720-ts100] base Recorded division count labels overflow or wrap proven",
+   "ok": true,
+   "detail": {
+    "wrapW": 270,
+    "wrapH": 76,
+    "grid": "67.5px 67.5px 67.5px 67.5px",
+    "cells": [
+     {
+      "label": "Yea",
+      "top": 320,
+      "col": [
+       986,
+       1054
+      ],
+      "small": [
+       986,
+       1046
+      ],
+      "cw": 60,
+      "sw": 60,
+      "lines": 1,
+      "inside": true,
+      "csSW": 68,
+      "csCW": 68
+     },
+     {
+      "label": "Nay",
+      "top": 320,
+      "col": [
+       1054,
+       1121
+      ],
+      "small": [
+       1065,
+       1113
+      ],
+      "cw": 49,
+      "sw": 49,
+      "lines": 1,
+      "inside": true,
+      "csSW": 67,
+      "csCW": 67
+     },
+     {
+      "label": "Present",
+      "top": 320,
+      "col": [
+       1121,
+       1189
+      ],
+      "small": [
+       1132,
+       1181
+      ],
+      "cw": 49,
+      "sw": 54,
+      "lines": 1,
+      "inside": true,
+      "csSW": 67,
+      "csCW": 67
+     },
+     {
+      "label": "Not voting",
+      "top": 320,
+      "col": [
+       1189,
+       1256
+      ],
+      "small": [
+       1200,
+       1248
+      ],
+      "cw": 49,
+      "sw": 49,
+      "lines": 2,
+      "inside": true,
+      "csSW": 67,
+      "csCW": 67
+     }
+    ],
+    "collide": 0
+   }
   },
   {
    "name": "[1280x720-ts100] recorded division opens and keeps focus on its summary",
@@ -2445,18 +2741,115 @@
       "txt": "File this bill",
       "w": 130,
       "h": 45,
-      "top": 280,
-      "bottom": 326
+      "top": 431,
+      "bottom": 477
      },
      {
       "txt": "Return to editing",
       "w": 171,
       "h": 43,
-      "top": 326,
-      "bottom": 369
+      "top": 477,
+      "bottom": 520
      }
     ],
     "inMain": true
+   }
+  },
+  {
+   "name": "[1280x720-ts125] Draft final check after Review (clicked at the top of the Draft page) shows its heading and both buttons with focus on File this bill",
+   "ok": true,
+   "detail": {
+    "g": {
+     "main": [
+      0,
+      669
+     ],
+     "card": [
+      57,
+      542
+     ],
+     "head": [
+      73,
+      101
+     ],
+     "fileBtn": [
+      431,
+      477
+     ],
+     "retBtn": [
+      477,
+      520
+     ],
+     "headInVp": true,
+     "btnsInVp": true,
+     "focused": true,
+     "focusTxt": "File this bill",
+     "scroll": 409
+    },
+    "f": {
+     "tag": "BUTTON",
+     "id": "",
+     "cls": "big",
+     "aria": null,
+     "txt": "File this bill",
+     "inMain": true,
+     "inRail": false,
+     "inDialog": false,
+     "fv": true,
+     "ring": true,
+     "connected": true,
+     "inVp": true,
+     "underBar": false,
+     "screen": "Draft"
+    }
+   }
+  },
+  {
+   "name": "[1280x720-ts125] base Draft final check leaves the file and return buttons below the screen after Review proven",
+   "ok": true,
+   "detail": {
+    "main": [
+     0,
+     669
+    ],
+    "card": [
+     583,
+     1067
+    ],
+    "head": [
+     599,
+     627
+    ],
+    "fileBtn": [
+     957,
+     1002
+    ],
+    "retBtn": [
+     1002,
+     1045
+    ],
+    "headInVp": true,
+    "btnsInVp": false,
+    "focused": false,
+    "focusTxt": "Skip to main contentRepublicPo",
+    "scroll": 0
+   }
+  },
+  {
+   "name": "[1280x720-ts125] base Review button is cut by the command bar at the top of the Draft page proven",
+   "ok": true,
+   "detail": {
+    "btn": [
+     639,
+     684
+    ],
+    "main": [
+     0,
+     669
+    ],
+    "inVp": false,
+    "x": 1081.2890625,
+    "y": 661.359375
    }
   },
   {
@@ -3095,6 +3488,174 @@
      "overlaps": false
     }
    ]
+  },
+  {
+   "name": "[1280x720-ts125] Recorded division count labels fit inside their cells on one line with no overlap",
+   "ok": true,
+   "detail": {
+    "wrapW": 270,
+    "wrapH": 130,
+    "grid": "135px 135px",
+    "cells": [
+     {
+      "label": "Yea",
+      "top": 306,
+      "col": [
+       986,
+       1121
+      ],
+      "small": [
+       986,
+       1113
+      ],
+      "cw": 127,
+      "sw": 127,
+      "lines": 1,
+      "inside": true,
+      "csSW": 135,
+      "csCW": 135
+     },
+     {
+      "label": "Nay",
+      "top": 306,
+      "col": [
+       1121,
+       1256
+      ],
+      "small": [
+       1132,
+       1248
+      ],
+      "cw": 116,
+      "sw": 116,
+      "lines": 1,
+      "inside": true,
+      "csSW": 134,
+      "csCW": 134
+     },
+     {
+      "label": "Present",
+      "top": 372,
+      "col": [
+       986,
+       1121
+      ],
+      "small": [
+       986,
+       1113
+      ],
+      "cw": 127,
+      "sw": 127,
+      "lines": 1,
+      "inside": true,
+      "csSW": 135,
+      "csCW": 135
+     },
+     {
+      "label": "Not voting",
+      "top": 372,
+      "col": [
+       1121,
+       1256
+      ],
+      "small": [
+       1132,
+       1248
+      ],
+      "cw": 116,
+      "sw": 116,
+      "lines": 1,
+      "inside": true,
+      "csSW": 134,
+      "csCW": 134
+     }
+    ],
+    "collide": 0
+   }
+  },
+  {
+   "name": "[1280x720-ts125] base Recorded division count labels overflow or wrap proven",
+   "ok": true,
+   "detail": {
+    "wrapW": 270,
+    "wrapH": 83,
+    "grid": "67.5px 67.5px 67.5px 67.5px",
+    "cells": [
+     {
+      "label": "Yea",
+      "top": 330,
+      "col": [
+       986,
+       1054
+      ],
+      "small": [
+       986,
+       1046
+      ],
+      "cw": 60,
+      "sw": 60,
+      "lines": 1,
+      "inside": true,
+      "csSW": 68,
+      "csCW": 68
+     },
+     {
+      "label": "Nay",
+      "top": 330,
+      "col": [
+       1054,
+       1121
+      ],
+      "small": [
+       1065,
+       1113
+      ],
+      "cw": 49,
+      "sw": 49,
+      "lines": 1,
+      "inside": true,
+      "csSW": 67,
+      "csCW": 67
+     },
+     {
+      "label": "Present",
+      "top": 330,
+      "col": [
+       1121,
+       1189
+      ],
+      "small": [
+       1132,
+       1181
+      ],
+      "cw": 49,
+      "sw": 67,
+      "lines": 1,
+      "inside": true,
+      "csSW": 77,
+      "csCW": 67
+     },
+     {
+      "label": "Not voting",
+      "top": 330,
+      "col": [
+       1189,
+       1256
+      ],
+      "small": [
+       1200,
+       1248
+      ],
+      "cw": 49,
+      "sw": 56,
+      "lines": 2,
+      "inside": true,
+      "csSW": 67,
+      "csCW": 67
+     }
+    ],
+    "collide": 0
+   }
   },
   {
    "name": "[1280x720-ts125] recorded division opens and keeps focus on its summary",
@@ -4188,18 +4749,98 @@
       "txt": "File this bill",
       "w": 130,
       "h": 45,
-      "top": 626,
-      "bottom": 671
+      "top": 367,
+      "bottom": 412
      },
      {
       "txt": "Return to editing",
       "w": 143,
       "h": 38,
-      "top": 671,
-      "bottom": 709
+      "top": 412,
+      "bottom": 450
      }
     ],
     "inMain": true
+   }
+  },
+  {
+   "name": "[1440x900-ts100] Draft final check after Review (clicked at the top of the Draft page) shows its heading and both buttons with focus on File this bill",
+   "ok": true,
+   "detail": {
+    "g": {
+     "main": [
+      0,
+      851
+     ],
+     "card": [
+      61,
+      472
+     ],
+     "head": [
+      77,
+      105
+     ],
+     "fileBtn": [
+      367,
+      412
+     ],
+     "retBtn": [
+      412,
+      450
+     ],
+     "headInVp": true,
+     "btnsInVp": true,
+     "focused": true,
+     "focusTxt": "File this bill",
+     "scroll": 457
+    },
+    "f": {
+     "tag": "BUTTON",
+     "id": "",
+     "cls": "big",
+     "aria": null,
+     "txt": "File this bill",
+     "inMain": true,
+     "inRail": false,
+     "inDialog": false,
+     "fv": true,
+     "ring": true,
+     "connected": true,
+     "inVp": true,
+     "underBar": false,
+     "screen": "Draft"
+    }
+   }
+  },
+  {
+   "name": "[1440x900-ts100] base Draft final check leaves the file and return buttons below the screen after Review proven",
+   "ok": true,
+   "detail": {
+    "main": [
+     0,
+     851
+    ],
+    "card": [
+     518,
+     929
+    ],
+    "head": [
+     534,
+     562
+    ],
+    "fileBtn": [
+     824,
+     869
+    ],
+    "retBtn": [
+     869,
+     907
+    ],
+    "headInVp": true,
+    "btnsInVp": false,
+    "focused": false,
+    "focusTxt": "Skip to main contentRepublicPo",
+    "scroll": 0
    }
   },
   {
@@ -4764,6 +5405,174 @@
      "overlaps": false
     }
    ]
+  },
+  {
+   "name": "[1440x900-ts100] Recorded division count labels fit inside their cells on one line with no overlap",
+   "ok": true,
+   "detail": {
+    "wrapW": 279,
+    "wrapH": 123,
+    "grid": "139.5px 139.5px",
+    "cells": [
+     {
+      "label": "Yea",
+      "top": 378,
+      "col": [
+       1137,
+       1277
+      ],
+      "small": [
+       1137,
+       1269
+      ],
+      "cw": 132,
+      "sw": 132,
+      "lines": 1,
+      "inside": true,
+      "csSW": 140,
+      "csCW": 140
+     },
+     {
+      "label": "Nay",
+      "top": 378,
+      "col": [
+       1277,
+       1416
+      ],
+      "small": [
+       1288,
+       1408
+      ],
+      "cw": 121,
+      "sw": 121,
+      "lines": 1,
+      "inside": true,
+      "csSW": 139,
+      "csCW": 139
+     },
+     {
+      "label": "Present",
+      "top": 440,
+      "col": [
+       1137,
+       1277
+      ],
+      "small": [
+       1137,
+       1269
+      ],
+      "cw": 132,
+      "sw": 132,
+      "lines": 1,
+      "inside": true,
+      "csSW": 140,
+      "csCW": 140
+     },
+     {
+      "label": "Not voting",
+      "top": 440,
+      "col": [
+       1277,
+       1416
+      ],
+      "small": [
+       1288,
+       1408
+      ],
+      "cw": 121,
+      "sw": 121,
+      "lines": 1,
+      "inside": true,
+      "csSW": 139,
+      "csCW": 139
+     }
+    ],
+    "collide": 0
+   }
+  },
+  {
+   "name": "[1440x900-ts100] base Recorded division count labels overflow or wrap proven",
+   "ok": true,
+   "detail": {
+    "wrapW": 279,
+    "wrapH": 76,
+    "grid": "69.75px 69.75px 69.75px 69.75px",
+    "cells": [
+     {
+      "label": "Yea",
+      "top": 401,
+      "col": [
+       1137,
+       1207
+      ],
+      "small": [
+       1137,
+       1199
+      ],
+      "cw": 62,
+      "sw": 62,
+      "lines": 1,
+      "inside": true,
+      "csSW": 70,
+      "csCW": 70
+     },
+     {
+      "label": "Nay",
+      "top": 401,
+      "col": [
+       1207,
+       1277
+      ],
+      "small": [
+       1218,
+       1269
+      ],
+      "cw": 51,
+      "sw": 51,
+      "lines": 1,
+      "inside": true,
+      "csSW": 69,
+      "csCW": 69
+     },
+     {
+      "label": "Present",
+      "top": 401,
+      "col": [
+       1277,
+       1346
+      ],
+      "small": [
+       1288,
+       1338
+      ],
+      "cw": 51,
+      "sw": 54,
+      "lines": 1,
+      "inside": true,
+      "csSW": 69,
+      "csCW": 69
+     },
+     {
+      "label": "Not voting",
+      "top": 401,
+      "col": [
+       1346,
+       1416
+      ],
+      "small": [
+       1357,
+       1408
+      ],
+      "cw": 51,
+      "sw": 51,
+      "lines": 2,
+      "inside": true,
+      "csSW": 69,
+      "csCW": 69
+     }
+    ],
+    "collide": 0
+   }
   },
   {
    "name": "[1440x900-ts100] recorded division opens and keeps focus on its summary",
@@ -5729,18 +6538,98 @@
       "txt": "File this bill",
       "w": 130,
       "h": 45,
-      "top": 678,
-      "bottom": 723
+      "top": 432,
+      "bottom": 477
      },
      {
       "txt": "Return to editing",
       "w": 171,
       "h": 43,
-      "top": 723,
-      "bottom": 766
+      "top": 477,
+      "bottom": 520
      }
     ],
     "inMain": true
+   }
+  },
+  {
+   "name": "[1440x900-ts125] Draft final check after Review (clicked at the top of the Draft page) shows its heading and both buttons with focus on File this bill",
+   "ok": true,
+   "detail": {
+    "g": {
+     "main": [
+      0,
+      849
+     ],
+     "card": [
+      58,
+      542
+     ],
+     "head": [
+      74,
+      102
+     ],
+     "fileBtn": [
+      432,
+      477
+     ],
+     "retBtn": [
+      477,
+      520
+     ],
+     "headInVp": true,
+     "btnsInVp": true,
+     "focused": true,
+     "focusTxt": "File this bill",
+     "scroll": 525
+    },
+    "f": {
+     "tag": "BUTTON",
+     "id": "",
+     "cls": "big",
+     "aria": null,
+     "txt": "File this bill",
+     "inMain": true,
+     "inRail": false,
+     "inDialog": false,
+     "fv": true,
+     "ring": true,
+     "connected": true,
+     "inVp": true,
+     "underBar": false,
+     "screen": "Draft"
+    }
+   }
+  },
+  {
+   "name": "[1440x900-ts125] base Draft final check leaves the file and return buttons below the screen after Review proven",
+   "ok": true,
+   "detail": {
+    "main": [
+     0,
+     849
+    ],
+    "card": [
+     583,
+     1067
+    ],
+    "head": [
+     599,
+     627
+    ],
+    "fileBtn": [
+     957,
+     1002
+    ],
+    "retBtn": [
+     1002,
+     1045
+    ],
+    "headInVp": true,
+    "btnsInVp": false,
+    "focused": false,
+    "focusTxt": "Skip to main contentRepublicPo",
+    "scroll": 0
    }
   },
   {
@@ -6306,6 +7195,174 @@
      "overlaps": false
     }
    ]
+  },
+  {
+   "name": "[1440x900-ts125] Recorded division count labels fit inside their cells on one line with no overlap",
+   "ok": true,
+   "detail": {
+    "wrapW": 279,
+    "wrapH": 130,
+    "grid": "139.5px 139.5px",
+    "cells": [
+     {
+      "label": "Yea",
+      "top": 370,
+      "col": [
+       1137,
+       1277
+      ],
+      "small": [
+       1137,
+       1269
+      ],
+      "cw": 132,
+      "sw": 132,
+      "lines": 1,
+      "inside": true,
+      "csSW": 140,
+      "csCW": 140
+     },
+     {
+      "label": "Nay",
+      "top": 370,
+      "col": [
+       1277,
+       1416
+      ],
+      "small": [
+       1288,
+       1408
+      ],
+      "cw": 121,
+      "sw": 121,
+      "lines": 1,
+      "inside": true,
+      "csSW": 139,
+      "csCW": 139
+     },
+     {
+      "label": "Present",
+      "top": 436,
+      "col": [
+       1137,
+       1277
+      ],
+      "small": [
+       1137,
+       1269
+      ],
+      "cw": 132,
+      "sw": 132,
+      "lines": 1,
+      "inside": true,
+      "csSW": 140,
+      "csCW": 140
+     },
+     {
+      "label": "Not voting",
+      "top": 436,
+      "col": [
+       1277,
+       1416
+      ],
+      "small": [
+       1288,
+       1408
+      ],
+      "cw": 121,
+      "sw": 121,
+      "lines": 1,
+      "inside": true,
+      "csSW": 139,
+      "csCW": 139
+     }
+    ],
+    "collide": 0
+   }
+  },
+  {
+   "name": "[1440x900-ts125] base Recorded division count labels overflow or wrap proven",
+   "ok": true,
+   "detail": {
+    "wrapW": 279,
+    "wrapH": 83,
+    "grid": "69.75px 69.75px 69.75px 69.75px",
+    "cells": [
+     {
+      "label": "Yea",
+      "top": 393,
+      "col": [
+       1137,
+       1207
+      ],
+      "small": [
+       1137,
+       1199
+      ],
+      "cw": 62,
+      "sw": 62,
+      "lines": 1,
+      "inside": true,
+      "csSW": 70,
+      "csCW": 70
+     },
+     {
+      "label": "Nay",
+      "top": 393,
+      "col": [
+       1207,
+       1277
+      ],
+      "small": [
+       1218,
+       1269
+      ],
+      "cw": 51,
+      "sw": 51,
+      "lines": 1,
+      "inside": true,
+      "csSW": 69,
+      "csCW": 69
+     },
+     {
+      "label": "Present",
+      "top": 393,
+      "col": [
+       1277,
+       1346
+      ],
+      "small": [
+       1288,
+       1338
+      ],
+      "cw": 51,
+      "sw": 67,
+      "lines": 1,
+      "inside": true,
+      "csSW": 77,
+      "csCW": 69
+     },
+     {
+      "label": "Not voting",
+      "top": 393,
+      "col": [
+       1346,
+       1416
+      ],
+      "small": [
+       1357,
+       1408
+      ],
+      "cw": 51,
+      "sw": 56,
+      "lines": 2,
+      "inside": true,
+      "csSW": 69,
+      "csCW": 69
+     }
+    ],
+    "collide": 0
+   }
   },
   {
    "name": "[1440x900-ts125] recorded division opens and keeps focus on its summary",
@@ -7516,6 +8573,46 @@
      ],
      "inMain": true
     },
+    "reviewReady": {
+     "btn": [
+      574,
+      619
+     ],
+     "main": [
+      0,
+      671
+     ],
+     "inVp": true,
+     "x": 1081.2890625,
+     "y": 596.6875
+    },
+    "reviewBottomGeom": {
+     "main": [
+      0,
+      671
+     ],
+     "card": [
+      518,
+      929
+     ],
+     "head": [
+      534,
+      562
+     ],
+     "fileBtn": [
+      824,
+      869
+     ],
+     "retBtn": [
+      869,
+      907
+     ],
+     "headInVp": true,
+     "btnsInVp": false,
+     "focused": false,
+     "focusTxt": "Skip to main contentRepublicPo",
+     "scroll": 0
+    },
     "tabAfterFile": "Legislature",
     "playerBills": [
      {
@@ -7664,6 +8761,86 @@
       "overlaps": false
      }
     ],
+    "votes": {
+     "wrapW": 270,
+     "wrapH": 76,
+     "grid": "67.5px 67.5px 67.5px 67.5px",
+     "cells": [
+      {
+       "label": "Yea",
+       "top": 320,
+       "col": [
+        986,
+        1054
+       ],
+       "small": [
+        986,
+        1046
+       ],
+       "cw": 60,
+       "sw": 60,
+       "lines": 1,
+       "inside": true,
+       "csSW": 68,
+       "csCW": 68
+      },
+      {
+       "label": "Nay",
+       "top": 320,
+       "col": [
+        1054,
+        1121
+       ],
+       "small": [
+        1065,
+        1113
+       ],
+       "cw": 49,
+       "sw": 49,
+       "lines": 1,
+       "inside": true,
+       "csSW": 67,
+       "csCW": 67
+      },
+      {
+       "label": "Present",
+       "top": 320,
+       "col": [
+        1121,
+        1189
+       ],
+       "small": [
+        1132,
+        1181
+       ],
+       "cw": 49,
+       "sw": 54,
+       "lines": 1,
+       "inside": true,
+       "csSW": 67,
+       "csCW": 67
+      },
+      {
+       "label": "Not voting",
+       "top": 320,
+       "col": [
+        1189,
+        1256
+       ],
+       "small": [
+        1200,
+        1248
+       ],
+       "cw": 49,
+       "sw": 49,
+       "lines": 2,
+       "inside": true,
+       "csSW": 67,
+       "csCW": 67
+      }
+     ],
+     "collide": 0
+    },
     "chvAfterTab": "SS",
     "drawerLink": {
      "txt": "Tamika Patel",
@@ -8736,18 +9913,58 @@
        "txt": "File this bill",
        "w": 130,
        "h": 45,
-       "top": 503,
-       "bottom": 548
+       "top": 368,
+       "bottom": 413
       },
       {
        "txt": "Return to editing",
        "w": 143,
        "h": 38,
-       "top": 548,
-       "bottom": 586
+       "top": 413,
+       "bottom": 451
       }
      ],
      "inMain": true
+    },
+    "reviewReady": {
+     "btn": [
+      464,
+      509
+     ],
+     "main": [
+      0,
+      671
+     ],
+     "inVp": true,
+     "x": 1081.2890625,
+     "y": 486.34375
+    },
+    "reviewBottomGeom": {
+     "main": [
+      0,
+      671
+     ],
+     "card": [
+      62,
+      473
+     ],
+     "head": [
+      78,
+      106
+     ],
+     "fileBtn": [
+      368,
+      413
+     ],
+     "retBtn": [
+      413,
+      451
+     ],
+     "headInVp": true,
+     "btnsInVp": true,
+     "focused": true,
+     "focusTxt": "File this bill",
+     "scroll": 346
     },
     "tabAfterFile": "Legislature",
     "playerBills": [
@@ -8893,6 +10110,86 @@
       "overlaps": false
      }
     ],
+    "votes": {
+     "wrapW": 270,
+     "wrapH": 123,
+     "grid": "135px 135px",
+     "cells": [
+      {
+       "label": "Yea",
+       "top": 297,
+       "col": [
+        986,
+        1121
+       ],
+       "small": [
+        986,
+        1113
+       ],
+       "cw": 127,
+       "sw": 127,
+       "lines": 1,
+       "inside": true,
+       "csSW": 135,
+       "csCW": 135
+      },
+      {
+       "label": "Nay",
+       "top": 297,
+       "col": [
+        1121,
+        1256
+       ],
+       "small": [
+        1132,
+        1248
+       ],
+       "cw": 116,
+       "sw": 116,
+       "lines": 1,
+       "inside": true,
+       "csSW": 134,
+       "csCW": 134
+      },
+      {
+       "label": "Present",
+       "top": 359,
+       "col": [
+        986,
+        1121
+       ],
+       "small": [
+        986,
+        1113
+       ],
+       "cw": 127,
+       "sw": 127,
+       "lines": 1,
+       "inside": true,
+       "csSW": 135,
+       "csCW": 135
+      },
+      {
+       "label": "Not voting",
+       "top": 359,
+       "col": [
+        1121,
+        1256
+       ],
+       "small": [
+        1132,
+        1248
+       ],
+       "cw": 116,
+       "sw": 116,
+       "lines": 1,
+       "inside": true,
+       "csSW": 134,
+       "csCW": 134
+      }
+     ],
+     "collide": 0
+    },
     "chvAfterTab": "SS",
     "drawerLink": {
      "txt": "Tamika Patel",
@@ -9976,6 +11273,46 @@
      ],
      "inMain": true
     },
+    "reviewReady": {
+     "btn": [
+      639,
+      684
+     ],
+     "main": [
+      0,
+      669
+     ],
+     "inVp": false,
+     "x": 1081.2890625,
+     "y": 661.359375
+    },
+    "reviewBottomGeom": {
+     "main": [
+      0,
+      669
+     ],
+     "card": [
+      583,
+      1067
+     ],
+     "head": [
+      599,
+      627
+     ],
+     "fileBtn": [
+      957,
+      1002
+     ],
+     "retBtn": [
+      1002,
+      1045
+     ],
+     "headInVp": true,
+     "btnsInVp": false,
+     "focused": false,
+     "focusTxt": "Skip to main contentRepublicPo",
+     "scroll": 0
+    },
     "tabAfterFile": "Legislature",
     "playerBills": [
      {
@@ -10125,6 +11462,86 @@
       "overlaps": false
      }
     ],
+    "votes": {
+     "wrapW": 270,
+     "wrapH": 83,
+     "grid": "67.5px 67.5px 67.5px 67.5px",
+     "cells": [
+      {
+       "label": "Yea",
+       "top": 330,
+       "col": [
+        986,
+        1054
+       ],
+       "small": [
+        986,
+        1046
+       ],
+       "cw": 60,
+       "sw": 60,
+       "lines": 1,
+       "inside": true,
+       "csSW": 68,
+       "csCW": 68
+      },
+      {
+       "label": "Nay",
+       "top": 330,
+       "col": [
+        1054,
+        1121
+       ],
+       "small": [
+        1065,
+        1113
+       ],
+       "cw": 49,
+       "sw": 49,
+       "lines": 1,
+       "inside": true,
+       "csSW": 67,
+       "csCW": 67
+      },
+      {
+       "label": "Present",
+       "top": 330,
+       "col": [
+        1121,
+        1189
+       ],
+       "small": [
+        1132,
+        1181
+       ],
+       "cw": 49,
+       "sw": 67,
+       "lines": 1,
+       "inside": true,
+       "csSW": 77,
+       "csCW": 67
+      },
+      {
+       "label": "Not voting",
+       "top": 330,
+       "col": [
+        1189,
+        1256
+       ],
+       "small": [
+        1200,
+        1248
+       ],
+       "cw": 49,
+       "sw": 56,
+       "lines": 2,
+       "inside": true,
+       "csSW": 67,
+       "csCW": 67
+      }
+     ],
+     "collide": 0
+    },
     "chvAfterTab": "SS",
     "drawerLink": {
      "txt": "Tamika Patel",
@@ -11202,18 +12619,58 @@
        "txt": "File this bill",
        "w": 130,
        "h": 45,
-       "top": 280,
-       "bottom": 326
+       "top": 431,
+       "bottom": 477
       },
       {
        "txt": "Return to editing",
        "w": 171,
        "h": 43,
-       "top": 326,
-       "bottom": 369
+       "top": 477,
+       "bottom": 520
       }
      ],
      "inMain": true
+    },
+    "reviewReady": {
+     "btn": [
+      522,
+      567
+     ],
+     "main": [
+      0,
+      669
+     ],
+     "inVp": true,
+     "x": 1081.2890625,
+     "y": 544.8125
+    },
+    "reviewBottomGeom": {
+     "main": [
+      0,
+      669
+     ],
+     "card": [
+      57,
+      542
+     ],
+     "head": [
+      73,
+      101
+     ],
+     "fileBtn": [
+      431,
+      477
+     ],
+     "retBtn": [
+      477,
+      520
+     ],
+     "headInVp": true,
+     "btnsInVp": true,
+     "focused": true,
+     "focusTxt": "File this bill",
+     "scroll": 409
     },
     "tabAfterFile": "Legislature",
     "playerBills": [
@@ -11359,6 +12816,86 @@
       "overlaps": false
      }
     ],
+    "votes": {
+     "wrapW": 270,
+     "wrapH": 130,
+     "grid": "135px 135px",
+     "cells": [
+      {
+       "label": "Yea",
+       "top": 306,
+       "col": [
+        986,
+        1121
+       ],
+       "small": [
+        986,
+        1113
+       ],
+       "cw": 127,
+       "sw": 127,
+       "lines": 1,
+       "inside": true,
+       "csSW": 135,
+       "csCW": 135
+      },
+      {
+       "label": "Nay",
+       "top": 306,
+       "col": [
+        1121,
+        1256
+       ],
+       "small": [
+        1132,
+        1248
+       ],
+       "cw": 116,
+       "sw": 116,
+       "lines": 1,
+       "inside": true,
+       "csSW": 134,
+       "csCW": 134
+      },
+      {
+       "label": "Present",
+       "top": 372,
+       "col": [
+        986,
+        1121
+       ],
+       "small": [
+        986,
+        1113
+       ],
+       "cw": 127,
+       "sw": 127,
+       "lines": 1,
+       "inside": true,
+       "csSW": 135,
+       "csCW": 135
+      },
+      {
+       "label": "Not voting",
+       "top": 372,
+       "col": [
+        1121,
+        1256
+       ],
+       "small": [
+        1132,
+        1248
+       ],
+       "cw": 116,
+       "sw": 116,
+       "lines": 1,
+       "inside": true,
+       "csSW": 134,
+       "csCW": 134
+      }
+     ],
+     "collide": 0
+    },
     "chvAfterTab": "SS",
     "drawerLink": {
      "txt": "Tamika Patel",
@@ -12442,6 +13979,46 @@
      ],
      "inMain": true
     },
+    "reviewReady": {
+     "btn": [
+      574,
+      619
+     ],
+     "main": [
+      0,
+      851
+     ],
+     "inVp": true,
+     "x": 1241.2890625,
+     "y": 596.6875
+    },
+    "reviewBottomGeom": {
+     "main": [
+      0,
+      851
+     ],
+     "card": [
+      518,
+      929
+     ],
+     "head": [
+      534,
+      562
+     ],
+     "fileBtn": [
+      824,
+      869
+     ],
+     "retBtn": [
+      869,
+      907
+     ],
+     "headInVp": true,
+     "btnsInVp": false,
+     "focused": false,
+     "focusTxt": "Skip to main contentRepublicPo",
+     "scroll": 0
+    },
     "tabAfterFile": "Legislature",
     "playerBills": [
      {
@@ -12590,6 +14167,86 @@
       "overlaps": false
      }
     ],
+    "votes": {
+     "wrapW": 279,
+     "wrapH": 76,
+     "grid": "69.75px 69.75px 69.75px 69.75px",
+     "cells": [
+      {
+       "label": "Yea",
+       "top": 401,
+       "col": [
+        1137,
+        1207
+       ],
+       "small": [
+        1137,
+        1199
+       ],
+       "cw": 62,
+       "sw": 62,
+       "lines": 1,
+       "inside": true,
+       "csSW": 70,
+       "csCW": 70
+      },
+      {
+       "label": "Nay",
+       "top": 401,
+       "col": [
+        1207,
+        1277
+       ],
+       "small": [
+        1218,
+        1269
+       ],
+       "cw": 51,
+       "sw": 51,
+       "lines": 1,
+       "inside": true,
+       "csSW": 69,
+       "csCW": 69
+      },
+      {
+       "label": "Present",
+       "top": 401,
+       "col": [
+        1277,
+        1346
+       ],
+       "small": [
+        1288,
+        1338
+       ],
+       "cw": 51,
+       "sw": 54,
+       "lines": 1,
+       "inside": true,
+       "csSW": 69,
+       "csCW": 69
+      },
+      {
+       "label": "Not voting",
+       "top": 401,
+       "col": [
+        1346,
+        1416
+       ],
+       "small": [
+        1357,
+        1408
+       ],
+       "cw": 51,
+       "sw": 51,
+       "lines": 2,
+       "inside": true,
+       "csSW": 69,
+       "csCW": 69
+      }
+     ],
+     "collide": 0
+    },
     "chvAfterTab": "SS",
     "drawerLink": {
      "txt": "Tamika Patel",
@@ -13662,18 +15319,58 @@
        "txt": "File this bill",
        "w": 130,
        "h": 45,
-       "top": 626,
-       "bottom": 671
+       "top": 367,
+       "bottom": 412
       },
       {
        "txt": "Return to editing",
        "w": 143,
        "h": 38,
-       "top": 671,
-       "bottom": 709
+       "top": 412,
+       "bottom": 450
       }
      ],
      "inMain": true
+    },
+    "reviewReady": {
+     "btn": [
+      574,
+      619
+     ],
+     "main": [
+      0,
+      851
+     ],
+     "inVp": true,
+     "x": 1241.2890625,
+     "y": 596.6875
+    },
+    "reviewBottomGeom": {
+     "main": [
+      0,
+      851
+     ],
+     "card": [
+      61,
+      472
+     ],
+     "head": [
+      77,
+      105
+     ],
+     "fileBtn": [
+      367,
+      412
+     ],
+     "retBtn": [
+      412,
+      450
+     ],
+     "headInVp": true,
+     "btnsInVp": true,
+     "focused": true,
+     "focusTxt": "File this bill",
+     "scroll": 457
     },
     "tabAfterFile": "Legislature",
     "playerBills": [
@@ -13819,6 +15516,86 @@
       "overlaps": false
      }
     ],
+    "votes": {
+     "wrapW": 279,
+     "wrapH": 123,
+     "grid": "139.5px 139.5px",
+     "cells": [
+      {
+       "label": "Yea",
+       "top": 378,
+       "col": [
+        1137,
+        1277
+       ],
+       "small": [
+        1137,
+        1269
+       ],
+       "cw": 132,
+       "sw": 132,
+       "lines": 1,
+       "inside": true,
+       "csSW": 140,
+       "csCW": 140
+      },
+      {
+       "label": "Nay",
+       "top": 378,
+       "col": [
+        1277,
+        1416
+       ],
+       "small": [
+        1288,
+        1408
+       ],
+       "cw": 121,
+       "sw": 121,
+       "lines": 1,
+       "inside": true,
+       "csSW": 139,
+       "csCW": 139
+      },
+      {
+       "label": "Present",
+       "top": 440,
+       "col": [
+        1137,
+        1277
+       ],
+       "small": [
+        1137,
+        1269
+       ],
+       "cw": 132,
+       "sw": 132,
+       "lines": 1,
+       "inside": true,
+       "csSW": 140,
+       "csCW": 140
+      },
+      {
+       "label": "Not voting",
+       "top": 440,
+       "col": [
+        1277,
+        1416
+       ],
+       "small": [
+        1288,
+        1408
+       ],
+       "cw": 121,
+       "sw": 121,
+       "lines": 1,
+       "inside": true,
+       "csSW": 139,
+       "csCW": 139
+      }
+     ],
+     "collide": 0
+    },
     "chvAfterTab": "SS",
     "drawerLink": {
      "txt": "Tamika Patel",
@@ -14902,6 +16679,46 @@
      ],
      "inMain": true
     },
+    "reviewReady": {
+     "btn": [
+      639,
+      684
+     ],
+     "main": [
+      0,
+      849
+     ],
+     "inVp": true,
+     "x": 1241.2890625,
+     "y": 661.359375
+    },
+    "reviewBottomGeom": {
+     "main": [
+      0,
+      849
+     ],
+     "card": [
+      583,
+      1067
+     ],
+     "head": [
+      599,
+      627
+     ],
+     "fileBtn": [
+      957,
+      1002
+     ],
+     "retBtn": [
+      1002,
+      1045
+     ],
+     "headInVp": true,
+     "btnsInVp": false,
+     "focused": false,
+     "focusTxt": "Skip to main contentRepublicPo",
+     "scroll": 0
+    },
     "tabAfterFile": "Legislature",
     "playerBills": [
      {
@@ -15051,6 +16868,86 @@
       "overlaps": false
      }
     ],
+    "votes": {
+     "wrapW": 279,
+     "wrapH": 83,
+     "grid": "69.75px 69.75px 69.75px 69.75px",
+     "cells": [
+      {
+       "label": "Yea",
+       "top": 393,
+       "col": [
+        1137,
+        1207
+       ],
+       "small": [
+        1137,
+        1199
+       ],
+       "cw": 62,
+       "sw": 62,
+       "lines": 1,
+       "inside": true,
+       "csSW": 70,
+       "csCW": 70
+      },
+      {
+       "label": "Nay",
+       "top": 393,
+       "col": [
+        1207,
+        1277
+       ],
+       "small": [
+        1218,
+        1269
+       ],
+       "cw": 51,
+       "sw": 51,
+       "lines": 1,
+       "inside": true,
+       "csSW": 69,
+       "csCW": 69
+      },
+      {
+       "label": "Present",
+       "top": 393,
+       "col": [
+        1277,
+        1346
+       ],
+       "small": [
+        1288,
+        1338
+       ],
+       "cw": 51,
+       "sw": 67,
+       "lines": 1,
+       "inside": true,
+       "csSW": 77,
+       "csCW": 69
+      },
+      {
+       "label": "Not voting",
+       "top": 393,
+       "col": [
+        1346,
+        1416
+       ],
+       "small": [
+        1357,
+        1408
+       ],
+       "cw": 51,
+       "sw": 56,
+       "lines": 2,
+       "inside": true,
+       "csSW": 69,
+       "csCW": 69
+      }
+     ],
+     "collide": 0
+    },
     "chvAfterTab": "SS",
     "drawerLink": {
      "txt": "Tamika Patel",
@@ -16124,18 +18021,58 @@
        "txt": "File this bill",
        "w": 130,
        "h": 45,
-       "top": 678,
-       "bottom": 723
+       "top": 432,
+       "bottom": 477
       },
       {
        "txt": "Return to editing",
        "w": 171,
        "h": 43,
-       "top": 723,
-       "bottom": 766
+       "top": 477,
+       "bottom": 520
       }
      ],
      "inMain": true
+    },
+    "reviewReady": {
+     "btn": [
+      639,
+      684
+     ],
+     "main": [
+      0,
+      849
+     ],
+     "inVp": true,
+     "x": 1241.2890625,
+     "y": 661.359375
+    },
+    "reviewBottomGeom": {
+     "main": [
+      0,
+      849
+     ],
+     "card": [
+      58,
+      542
+     ],
+     "head": [
+      74,
+      102
+     ],
+     "fileBtn": [
+      432,
+      477
+     ],
+     "retBtn": [
+      477,
+      520
+     ],
+     "headInVp": true,
+     "btnsInVp": true,
+     "focused": true,
+     "focusTxt": "File this bill",
+     "scroll": 525
     },
     "tabAfterFile": "Legislature",
     "playerBills": [
@@ -16281,6 +18218,86 @@
       "overlaps": false
      }
     ],
+    "votes": {
+     "wrapW": 279,
+     "wrapH": 130,
+     "grid": "139.5px 139.5px",
+     "cells": [
+      {
+       "label": "Yea",
+       "top": 370,
+       "col": [
+        1137,
+        1277
+       ],
+       "small": [
+        1137,
+        1269
+       ],
+       "cw": 132,
+       "sw": 132,
+       "lines": 1,
+       "inside": true,
+       "csSW": 140,
+       "csCW": 140
+      },
+      {
+       "label": "Nay",
+       "top": 370,
+       "col": [
+        1277,
+        1416
+       ],
+       "small": [
+        1288,
+        1408
+       ],
+       "cw": 121,
+       "sw": 121,
+       "lines": 1,
+       "inside": true,
+       "csSW": 139,
+       "csCW": 139
+      },
+      {
+       "label": "Present",
+       "top": 436,
+       "col": [
+        1137,
+        1277
+       ],
+       "small": [
+        1137,
+        1269
+       ],
+       "cw": 132,
+       "sw": 132,
+       "lines": 1,
+       "inside": true,
+       "csSW": 140,
+       "csCW": 140
+      },
+      {
+       "label": "Not voting",
+       "top": 436,
+       "col": [
+        1277,
+        1416
+       ],
+       "small": [
+        1288,
+        1408
+       ],
+       "cw": 121,
+       "sw": 121,
+       "lines": 1,
+       "inside": true,
+       "csSW": 139,
+       "csCW": 139
+      }
+     ],
+     "collide": 0
+    },
     "chvAfterTab": "SS",
     "drawerLink": {
      "txt": "Tamika Patel",
