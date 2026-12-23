@@ -379,6 +379,16 @@ function handOff(b){if(!b.cos||!b.cos.length)return false;
  remember(m,"ally",2,`took over your ${b.t} when you left the ${CHN[b.org]}`,b.id);
  log(b,b.ch,"handoff",`You left the ${CHN[b.org]}, so ${m.nm} (${m.p}), a co-sponsor, took over sponsorship. You remain on the bill as a co-sponsor.`);
  digest(`${m.nm} took over your ${b.t} when you left the ${CHN[b.org]}.`);return true}
+// A chair weighs the sponsor's party (chairOK). When a bill is stuck behind a chair of the other party, the sponsor can ask a willing colleague in the chair's party
+// to carry it. The player stays on as a co-sponsor, but the colleague is now the sponsor: the credit, and the later decisions about the bill, are theirs.
+function handOverOK(b,m,v){if(!b||!m||m.P||b.sp.id!=0||b.req||b.st!="committee"||pch()!=b.ch||!bottled(b))return false;
+ const C=cmte(b.ch,b.cm),chair=C&&who(C.chair);if(!chair||chair.P||chair.id==m.id||m.p!=chair.p||m.p==b.sp.p)return false;
+ if(!members(b.ch).some(y=>y.id==m.id)||v<=.05)return false;return chairOK(chair,{...b,sp:{id:m.id,p:m.p}},0)}
+function handOver(b,m){const old=b.sp.p;b.cos=(b.cos||[]).filter(id=>id!=m.id);if(!b.cos.includes(0))b.cos.push(0);b.sp={id:m.id,p:m.p};b.hs=0;b.ix=0;
+ for(const it of G.inbox)if(it.st=="open"&&it.bill===b.id){it.st="expired";it.end=G.n.q;it.res=`${m.nm} now sponsors this bill.`}
+ remember(m,"ally",2,`agreed to sponsor your ${b.t} so the committee chair would hear it`,b.id);
+ log(b,b.ch,"handover",`You asked ${m.nm} (${m.p}) to sponsor the bill, because Chair ${who(cmte(b.ch,b.cm).chair).nm} (${who(cmte(b.ch,b.cm).chair).p}) would not hear it from a ${old} sponsor. ${m.nm} is now the sponsor and you remain a co-sponsor.`);
+ digest(`${m.nm} now sponsors your ${b.t}; you remain a co-sponsor.`)}
 function abandonBills(){const c=pch(),lost=G.bills.filter(b=>b.sp.id==0&&!b.req&&b.st!="exec"&&c!=b.org&&b.st!="law"&&b.st!="dead"&&!handOff(b));for(const b of lost)kill(b,b.ch,"The bill lost its sponsor when you left that chamber.");if(lost.length){G.bills=G.bills.filter(b=>!lost.includes(b));for(const b of lost)G.done.unshift(b)}}
 function syncSeat(){seatSH();abandonBills();const c=pch();if(c!=="SH")delete G.me.calClass;for(const ch of ["SS","USH","USS"])if(ch!=c)unseat(ch);
  if(c&&c!="SH"&&!members(c).some(m=>m.P)){const me=G.me,pool=members(c).filter(m=>c=="SS"||m.st==G.home).sort((a,b)=>Math.abs(a.dl-me.dl)-Math.abs(b.dl-me.dl));if(pool[0])seatPlayer(c,pool[0])}
