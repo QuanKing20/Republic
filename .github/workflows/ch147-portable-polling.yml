@@ -20,6 +20,7 @@ jobs:
       - name: Actual launcher integrity and focused simulation regressions
         run: |
           node -e "const l=require('./desktop-preview/tools/runtime-profile/launch.cjs'),p=require('path'),r=p.resolve('desktop-preview');console.log(l.snapshot(r,p.join(r,'tools/runtime-profile')).receipt)"
+          node candidate-qa/hourly-grassroots-endorsement.cjs desktop-preview
           node candidate-qa/ch149-action-lifecycle.cjs desktop-preview
           node candidate-qa/hourly-network-invitation-lifecycle.cjs desktop-preview
           node candidate-qa/ch137-confirmation-save.cjs desktop-preview
