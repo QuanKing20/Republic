@@ -1,0 +1,12 @@
+"use strict";
+const {runtime}=require("./long-career-continuity.cjs");
+const assert=require("node:assert/strict");
+const g=runtime(process.argv[2]||"desktop-preview");
+g(`render=()=>{};startFresh();newGame({st:"OH",pt:"D",sd:42,nm:"Housing QA",start:"office",age:35});MN.on=0;G.intro=0;G.sx||sxInit&&sxInit()`);
+const run=(acts)=>JSON.parse(g(`(()=>{const S=G.S[G.home];const s=STY.hou.mk(G.home);s.stg=1;s.t0=G.n.q-6;
+ for(const l of ${JSON.stringify(acts)})s.act.push({q:G.n.q,d:"",t:l,r:"done",stage:1,id:/^Wait/.test(l)?"ign":"x"});
+ STY.hou.step(s);return JSON.stringify({open:s.open,out:G.sx.hist[0]&&G.sx.hist[0].out})})()`));
+const none=run([]);assert.equal(none.open,0);assert.match(none.out,/ You took no action\.$/,none.out);
+const w=run(["Wait for the numbers to improve"]);assert.match(w.out,/ You took no action\.$/,"waiting is not a step: "+w.out);const two=run(["Hold a hearing with tenants and builders (1 slot)","Draft a rent cap"]);
+assert.match(two.out,/ Your steps: hold a hearing with tenants and builders; draft a rent cap\.$/,two.out);
+console.log("Housing ending checks passed:",none.out,"|",two.out);
