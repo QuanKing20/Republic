@@ -41,7 +41,7 @@ assert.equal(receipt.failureCount, 0, "receipt has no failures");
 assert.equal(receipt.failures.length, 0);
 assert(receipt.checkCount >= 240, "receipt check count");
 const shotsDir = path.join(path.dirname(receiptFile), "shots");
-assert.equal(receipt.screenshots.length, 40, "before/after screenshots recorded");
+assert.equal(receipt.screenshots.length, 46, "before/after screenshots recorded");
 for (const s of receipt.screenshots) assert(fs.existsSync(path.join(shotsDir, s.file)), "missing screenshot " + s.file);
 // Defects proven on the base and closed in the build (measured in the receipt itself).
 const focusActions = ["draftAnalyze", "draftReview", "draftReturn", "draftSave", "draftOpen", "draftDelete", "draftNew", "draftAccept", "projectVote", "campaignOpen", "campaignClose", "filterTrust", "drawerCloseEsc", "drawerCloseX"];
@@ -74,7 +74,24 @@ for (const k of receipt.configs) {
   assert(after.clips.lawsNoMatch && after.clips.lawsNoMatch.own.length === 0 && after.clips.lawsNoMatch.anc.length === 0, `${k} Laws no-match clips`);
   assert(after.deleteSteps && after.deleteSteps.length >= 1 && after.deleteSteps[after.deleteSteps.length - 1].left === 0 && after.deleteSteps[after.deleteSteps.length - 1].focus.txt === "New draft", `${k} delete last saved draft focus`);
   assert(Array.isArray(after.stgAll) && after.stgAll.length >= 1 && after.stgAll.every(c => c.spans === 5 && c.clipped.length === 0 && c.overlap === 0 && c.inCard), `${k} all stage trackers`);
+  const EG = after.editorGeom;
+  assert(EG && EG.ttl.top >= EG.main.top - 1 && EG.ttl.bottom <= EG.main.bottom - 2, `${k} title in first screen`);
+  assert(EG.tx.top >= EG.main.top - 1 && EG.tx.bottom <= EG.main.bottom - 2 && EG.tx.h >= 150, `${k} legislative text box fully in first screen`);
+  assert(EG.actions.bottom <= EG.main.bottom - 2 && EG.btns.length === 4 && EG.btns.every(b => b.inVp && b.h >= 28), `${k} action bar in first screen`);
+  assert(EG.dst.bottom <= EG.main.bottom - 2, `${k} status line in first screen`);
+  assert(EG.bannerTitle && EG.bannerTitle.visible && EG.bannerTitle.t === "Write the law" && EG.banner.h >= 30 && EG.banner.h <= 145, `${k} banner title visible`);
+  assert(before.editorGeom.txFont === EG.txFont && before.editorGeom.labelFont === EG.labelFont, `${k} base text sizes kept`);
+  assert(Array.isArray(after.commAlign) && after.commAlign.length >= 1 && after.commAlign.every(r => r.n >= 2 && r.spread <= 1), `${k} committee disclosure alignment`);
+  assert(Array.isArray(after.bizRows) && after.bizRows.length >= 1 && after.bizRows.every(r => r.mainW >= r.rowW - 2 && r.btnBelow && !r.overlaps && r.btnRight <= r.rowRight + 1), `${k} Chamber business rows`);
 }
+const r125 = receipt.results["1280x720-ts125"];
+assert(r125.before.commAlign.some(r => r.badges > 0 && r.spread > 10), "base committee rows misalign");
+assert(r125.before.bizRows.some(r => r.mainW < r.rowW - 30 && !r.btnBelow), "base business row squeezes sponsor");
+const fs100 = receipt.results["1280x720-ts100"].after.editorGeom.bannerTitle.fs, fs125 = r125.after.editorGeom.bannerTitle.fs;
+assert(Math.abs(fs125 / fs100 - 1.25) < 0.01, "banner headline scales with text size");
+assert(receipt.results["1280x720-ts125"].before.editorGeom.tx.bottom > receipt.results["1280x720-ts125"].before.editorGeom.main.bottom + 20, "base text box cut off at 1280x720 125%");
+assert(receipt.results["1280x720-ts100"].before.editorGeom.tx.bottom > receipt.results["1280x720-ts100"].before.editorGeom.main.bottom + 20, "base text box cut off at 1280x720 100%");
+assert.equal(receipt.results["1440x900-ts100"].after.editorGeom.banner.h, 128, "1440x900 keeps the full banner");
 const lawsB = receipt.results["1280x720-ts125"].before.lawsGeom;
 assert(lawsB.top.innerScroll && lawsB.top.clippedInWrap.includes("Open the Legislature"), "base 1280x720 125% Laws inner-scroll clip proven");
 assert.equal(receipt.results["1280x720-ts125"].before.savedRows.find(r => r.openNow).sameLine, false, "base 1280x720 125% saved-draft stack proven");

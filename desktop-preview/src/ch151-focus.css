@@ -1,4 +1,4 @@
-/* CH151 — Draft, Laws and Legislature interface fixes (presentation only).
+/* CH151/CH153 — Draft, Laws and Legislature interface fixes (presentation only).
    No game state, save data, RNG, content or rules are read or changed.
    1. Legislature bill card: the stage tracker splits its five fixed-width cells
       so "Hearing", "Markup", "Other chamber" and "Signature" are no longer cut
@@ -6,7 +6,11 @@
    2. Laws: the detail pane no longer traps its action buttons below a nested
       scroll area; the card keeps its natural height and the page scrolls.
    3. Draft: the saved-draft rows keep Open and Delete together on one line so
-      the buttons do not stack or drift when the row title is long. */
+      the buttons do not stack or drift when the row title is long.
+   4. Draft editor (short desktop heights, including browser zoom and 125%
+      text): tighten the painted banner into one title row and trim decorative
+      spacing so the title, legislative text box and action bar all fit in the
+      first screen. Font sizes still follow the player's text-size setting. */
 
 /* 1. Legislature bill cards: stage tracker */
 .view[data-screen="Legislature"] .bc .stg { flex-wrap: wrap; gap: 4px; }
@@ -22,3 +26,65 @@
 .view[data-screen="Draft"] .row.n:has(button[onclick^="dfOpen("]) { align-items: flex-start; }
 .view[data-screen="Draft"] .row.n:has(button[onclick^="dfOpen("]) > span:first-child { flex: 1 1 auto; min-width: 0; }
 .view[data-screen="Draft"] .row.n:has(button[onclick^="dfOpen("]) > span:last-child { flex: 0 0 auto; white-space: nowrap; }
+
+/* 4. Draft editor: usable working space on short desktop heights (<= 820px,
+   which also covers 1440x900 at 125% browser zoom and 1280x720). The painted
+   banner stays as the screen identity, as a compact one-row masthead. The
+   text-size setting (--ts) still scales every font. */
+@media (max-height: 820px) and (min-width: 1000px) {
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] { padding-top: 12px; }
+  /* ch97 sets the banner minimum height and margin with !important; this compact
+     rule is loaded later and must win to give the height back to the editor. */
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] > header.scene { min-height: 0 !important; height: auto; margin-bottom: 8px !important; padding: 0 !important; }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] > header.scene > .cap {
+    min-height: 0; padding: 6px 16px; align-items: center; gap: 10px;
+  }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] > header.scene .scene-heading {
+    display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 12px; padding: 0 !important;
+  }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] > header.scene .scene-heading small { margin: 0; line-height: 1.25; }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] > header.scene .scene-heading h2 {
+    font-size: calc(23px * var(--ts, 1)) !important; line-height: 1.1 !important; margin: 0 !important;
+  }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] > header.scene .scene-heading p { display: none; }
+
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-command.draft-toolbar {
+    padding: 5px 12px; margin-bottom: 8px; gap: 6px 10px;
+  }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-toolbar .draft-workspace-state { padding: 3px 7px; }
+
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-columns { grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-editor.doc { padding-top: 10px; }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-editor > .ch { padding-bottom: 6px; margin-bottom: 8px; }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-actions {
+    padding: 5px 10px; margin-top: 4px; gap: 6px 10px;
+  }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-actions > button,
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-actions > select {
+    min-height: 32px; padding-top: 4px; padding-bottom: 4px;
+  }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-editor > #dst {
+    margin: 4px 0 2px; padding: 4px 10px;
+  }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-editor .dfl { margin-top: 8px; margin-bottom: 3px; }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-editor > p.m { line-height: 1.35; margin-bottom: 4px !important; }
+}
+
+/* 5. Legislature alignment on the CH70 floor board:
+   - Committee cards in one row keep their "Members (N)" disclosure on the same
+     bottom edge even when one card also carries a seat badge.
+   - In the narrow "Chamber business" column (CH70 B) the bill title and sponsor
+     get the full row width; stage and projection share the next row and the
+     Project vote button sits below them, so the sponsor line no longer wraps
+     into a three-line sliver beside the button at 125% text. */
+html[data-graphics-sprint="1"] main.view[data-screen="Legislature"] .lgx .lgx-committee > .lgx-member-list {
+  margin-top: auto;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Legislature"] .lgx.cir-refined .ch70-board.ch70-b .lgx-biz-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "main main" "stage proj" "btn btn";
+  gap: 4px 8px;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Legislature"] .lgx.cir-refined .ch70-board.ch70-b .lgx-biz-row .lgx-btn {
+  justify-self: start;
+}

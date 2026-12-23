@@ -1,6 +1,6 @@
 {
  "harness": "candidate-qa/ch151-draft-laws-legislature.cjs",
- "generatedAt": "2026-12-23T14:15:57.877Z",
+ "generatedAt": "2026-12-23T14:38:25.464Z",
  "base": "b76f931125477db4f5e2cbd51a1f94b59eca430a",
  "configs": [
   "1280x720-ts100",
@@ -8,10 +8,16 @@
   "1440x900-ts100",
   "1440x900-ts125"
  ],
- "checkCount": 282,
+ "checkCount": 308,
  "failureCount": 0,
  "failures": [],
  "screenshots": [
+  {
+   "mode": "before",
+   "cfg": "1280x720-ts100",
+   "tag": "draft-editor",
+   "file": "before/1280x720-ts100-draft-editor.png"
+  },
   {
    "mode": "before",
    "cfg": "1280x720-ts100",
@@ -35,6 +41,12 @@
    "cfg": "1280x720-ts100",
    "tag": "laws",
    "file": "before/1280x720-ts100-laws.png"
+  },
+  {
+   "mode": "after",
+   "cfg": "1280x720-ts100",
+   "tag": "draft-editor",
+   "file": "after/1280x720-ts100-draft-editor.png"
   },
   {
    "mode": "after",
@@ -171,6 +183,12 @@
   {
    "mode": "before",
    "cfg": "1440x900-ts100",
+   "tag": "draft-editor",
+   "file": "before/1440x900-ts100-draft-editor.png"
+  },
+  {
+   "mode": "before",
+   "cfg": "1440x900-ts100",
    "tag": "draft-review",
    "file": "before/1440x900-ts100-draft-review.png"
   },
@@ -189,6 +207,12 @@
   {
    "mode": "after",
    "cfg": "1440x900-ts100",
+   "tag": "draft-editor",
+   "file": "after/1440x900-ts100-draft-editor.png"
+  },
+  {
+   "mode": "after",
+   "cfg": "1440x900-ts100",
    "tag": "draft-review",
    "file": "after/1440x900-ts100-draft-review.png"
   },
@@ -203,6 +227,12 @@
    "cfg": "1440x900-ts100",
    "tag": "laws",
    "file": "after/1440x900-ts100-laws.png"
+  },
+  {
+   "mode": "before",
+   "cfg": "1440x900-ts125",
+   "tag": "draft-editor",
+   "file": "before/1440x900-ts125-draft-editor.png"
   },
   {
    "mode": "before",
@@ -227,6 +257,12 @@
    "cfg": "1440x900-ts125",
    "tag": "laws-detail-bottom",
    "file": "before/1440x900-ts125-laws-detail-bottom.png"
+  },
+  {
+   "mode": "after",
+   "cfg": "1440x900-ts125",
+   "tag": "draft-editor",
+   "file": "after/1440x900-ts125-draft-editor.png"
   },
   {
    "mode": "after",
@@ -271,17 +307,17 @@
     "btns": [
      {
       "txt": "Open",
-      "top": 968,
-      "bottom": 1005,
-      "left": 748,
-      "right": 813
+      "top": 799,
+      "bottom": 836,
+      "left": 772,
+      "right": 837
      },
      {
       "txt": "Delete",
-      "top": 968,
-      "bottom": 1005,
-      "left": 816,
-      "right": 890
+      "top": 799,
+      "bottom": 836,
+      "left": 840,
+      "right": 914
      }
     ],
     "sameLine": true,
@@ -300,15 +336,15 @@
        "txt": "Open",
        "top": 300,
        "bottom": 337,
-       "left": 748,
-       "right": 813
+       "left": 772,
+       "right": 837
       },
       {
        "txt": "Delete",
        "top": 300,
        "bottom": 337,
-       "left": 816,
-       "right": 890
+       "left": 840,
+       "right": 914
       }
      ],
      "sameLine": true,
@@ -322,21 +358,144 @@
        "txt": "Open",
        "top": 356,
        "bottom": 393,
-       "left": 748,
-       "right": 813
+       "left": 772,
+       "right": 837
       },
       {
        "txt": "Delete",
        "top": 356,
        "bottom": 393,
-       "left": 816,
-       "right": 890
+       "left": 840,
+       "right": 914
       }
      ],
      "sameLine": true,
      "insideRow": true
     }
    ]
+  },
+  {
+   "name": "[1280x720-ts100] Draft editor shows the title, the whole legislative text box and the action bar in the first screen",
+   "ok": true,
+   "detail": {
+    "main": {
+     "top": 0,
+     "bottom": 671
+    },
+    "ttl": {
+     "top": 304,
+     "bottom": 347,
+     "left": 208,
+     "right": 932,
+     "w": 724,
+     "h": 43
+    },
+    "tx": {
+     "top": 398,
+     "bottom": 578,
+     "left": 208,
+     "right": 932,
+     "w": 724,
+     "h": 180
+    },
+    "actions": {
+     "top": 201,
+     "bottom": 245,
+     "left": 208,
+     "right": 932,
+     "w": 724,
+     "h": 44
+    },
+    "dst": {
+     "top": 249,
+     "bottom": 277,
+     "left": 208,
+     "right": 932,
+     "w": 724,
+     "h": 28
+    },
+    "btns": [
+     {
+      "t": "State House",
+      "top": 207,
+      "bottom": 239,
+      "h": 32,
+      "inVp": true
+     },
+     {
+      "t": "Analyze bill",
+      "top": 207,
+      "bottom": 239,
+      "h": 32,
+      "inVp": true
+     },
+     {
+      "t": "Save draft",
+      "top": 207,
+      "bottom": 239,
+      "h": 32,
+      "inVp": true
+     },
+     {
+      "t": "New draft",
+      "top": 207,
+      "bottom": 239,
+      "h": 32,
+      "inVp": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "[1280x720-ts100] Draft banner keeps its painted title visible in the compact layout",
+   "ok": true,
+   "detail": {
+    "banner": {
+     "top": 69,
+     "bottom": 108,
+     "left": 208,
+     "right": 1256,
+     "w": 1048,
+     "h": 39
+    },
+    "title": {
+     "t": "Write the law",
+     "fs": 23,
+     "visible": true
+    }
+   }
+  },
+  {
+   "name": "[1280x720-ts100] Draft editor keeps the base text sizes (before = after)",
+   "ok": true,
+   "detail": {
+    "b": [
+     15,
+     12
+    ],
+    "a": [
+     15,
+     12
+    ]
+   }
+  },
+  {
+   "name": "[1280x720-ts100] base Draft editor cuts off the legislative text box proven",
+   "ok": true,
+   "detail": {
+    "main": {
+     "top": 0,
+     "bottom": 671
+    },
+    "tx": {
+     "top": 567,
+     "bottom": 747,
+     "left": 208,
+     "right": 908,
+     "w": 700,
+     "h": 180
+    }
+   }
   },
   {
    "name": "[1280x720-ts100] Draft saved-draft rows with a long title keep actions on one line without overflow",
@@ -350,15 +509,15 @@
        "txt": "Open",
        "top": 351,
        "bottom": 388,
-       "left": 748,
-       "right": 813
+       "left": 772,
+       "right": 837
       },
       {
        "txt": "Delete",
        "top": 351,
        "bottom": 388,
-       "left": 816,
-       "right": 890
+       "left": 840,
+       "right": 914
       }
      ],
      "sameLine": true,
@@ -505,15 +664,15 @@
       "txt": "File this bill",
       "w": 130,
       "h": 45,
-      "top": 504,
-      "bottom": 549
+      "top": 503,
+      "bottom": 548
      },
      {
       "txt": "Return to editing",
       "w": 143,
       "h": 38,
-      "top": 549,
-      "bottom": 587
+      "top": 548,
+      "bottom": 586
      }
     ],
     "inMain": true
@@ -1006,6 +1165,79 @@
      "clipped": [],
      "overlap": 0,
      "inCard": true
+    }
+   ]
+  },
+  {
+   "name": "[1280x720-ts100] committee cards in each row align their Members disclosure on one bottom edge",
+   "ok": true,
+   "detail": [
+    {
+     "n": 4,
+     "spread": 0,
+     "badges": 1,
+     "items": [
+      {
+       "cardTop": 1312,
+       "mlTop": 1510,
+       "mlBottom": 1526,
+       "badge": false
+      },
+      {
+       "cardTop": 1312,
+       "mlTop": 1510,
+       "mlBottom": 1526,
+       "badge": false
+      },
+      {
+       "cardTop": 1312,
+       "mlTop": 1510,
+       "mlBottom": 1526,
+       "badge": true
+      },
+      {
+       "cardTop": 1312,
+       "mlTop": 1510,
+       "mlBottom": 1526,
+       "badge": false
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "spread": 0,
+     "badges": 0,
+     "items": [
+      {
+       "cardTop": 1536,
+       "mlTop": 1705,
+       "mlBottom": 1720,
+       "badge": false
+      },
+      {
+       "cardTop": 1536,
+       "mlTop": 1705,
+       "mlBottom": 1720,
+       "badge": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "[1280x720-ts100] Chamber business rows give title and sponsor the full width with Project vote below",
+   "ok": true,
+   "detail": [
+    {
+     "rowW": 270,
+     "mainW": 270,
+     "mainH": 38,
+     "mainBottom": 350,
+     "btnTop": 377,
+     "btnRight": 1075,
+     "rowRight": 1256,
+     "btnBelow": true,
+     "overlaps": false
     }
    ]
   },
@@ -1519,17 +1751,17 @@
     "btns": [
      {
       "txt": "Open",
-      "top": 1036,
-      "bottom": 1078,
-      "left": 727,
-      "right": 801
+      "top": 855,
+      "bottom": 897,
+      "left": 751,
+      "right": 825
      },
      {
       "txt": "Delete",
-      "top": 1036,
-      "bottom": 1078,
-      "left": 805,
-      "right": 890
+      "top": 855,
+      "bottom": 897,
+      "left": 829,
+      "right": 914
      }
     ],
     "sameLine": true,
@@ -1546,17 +1778,17 @@
      "btns": [
       {
        "txt": "Open",
-       "top": 267,
-       "bottom": 309,
-       "left": 727,
-       "right": 801
+       "top": 266,
+       "bottom": 308,
+       "left": 751,
+       "right": 825
       },
       {
        "txt": "Delete",
-       "top": 267,
-       "bottom": 309,
-       "left": 805,
-       "right": 890
+       "top": 266,
+       "bottom": 308,
+       "left": 829,
+       "right": 914
       }
      ],
      "sameLine": true,
@@ -1568,23 +1800,154 @@
      "btns": [
       {
        "txt": "Open",
-       "top": 328,
-       "bottom": 370,
-       "left": 727,
-       "right": 801
+       "top": 327,
+       "bottom": 369,
+       "left": 751,
+       "right": 825
       },
       {
        "txt": "Delete",
-       "top": 328,
-       "bottom": 370,
-       "left": 805,
-       "right": 890
+       "top": 327,
+       "bottom": 369,
+       "left": 829,
+       "right": 914
       }
      ],
      "sameLine": true,
      "insideRow": true
     }
    ]
+  },
+  {
+   "name": "[1280x720-ts125] Draft editor shows the title, the whole legislative text box and the action bar in the first screen",
+   "ok": true,
+   "detail": {
+    "main": {
+     "top": 0,
+     "bottom": 669
+    },
+    "ttl": {
+     "top": 327,
+     "bottom": 370,
+     "left": 208,
+     "right": 932,
+     "w": 724,
+     "h": 43
+    },
+    "tx": {
+     "top": 453,
+     "bottom": 633,
+     "left": 208,
+     "right": 932,
+     "w": 724,
+     "h": 180
+    },
+    "actions": {
+     "top": 215,
+     "bottom": 263,
+     "left": 208,
+     "right": 932,
+     "w": 724,
+     "h": 48
+    },
+    "dst": {
+     "top": 267,
+     "bottom": 295,
+     "left": 208,
+     "right": 932,
+     "w": 724,
+     "h": 28
+    },
+    "btns": [
+     {
+      "t": "State House",
+      "top": 221,
+      "bottom": 257,
+      "h": 36,
+      "inVp": true
+     },
+     {
+      "t": "Analyze bill",
+      "top": 223,
+      "bottom": 255,
+      "h": 32,
+      "inVp": true
+     },
+     {
+      "t": "Save draft",
+      "top": 223,
+      "bottom": 255,
+      "h": 32,
+      "inVp": true
+     },
+     {
+      "t": "New draft",
+      "top": 223,
+      "bottom": 255,
+      "h": 32,
+      "inVp": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "[1280x720-ts125] Draft banner keeps its painted title visible in the compact layout",
+   "ok": true,
+   "detail": {
+    "banner": {
+     "top": 69,
+     "bottom": 115,
+     "left": 208,
+     "right": 1256,
+     "w": 1048,
+     "h": 46
+    },
+    "title": {
+     "t": "Write the law",
+     "fs": 28.75,
+     "visible": true
+    }
+   }
+  },
+  {
+   "name": "[1280x720-ts125] Draft editor keeps the base text sizes (before = after)",
+   "ok": true,
+   "detail": {
+    "b": [
+     15,
+     15
+    ],
+    "a": [
+     15,
+     15
+    ]
+   }
+  },
+  {
+   "name": "[1280x720-ts125] base Draft editor cuts off the legislative text box proven",
+   "ok": true,
+   "detail": {
+    "main": {
+     "top": 0,
+     "bottom": 669
+    },
+    "tx": {
+     "top": 633,
+     "bottom": 813,
+     "left": 208,
+     "right": 908,
+     "w": 700,
+     "h": 180
+    }
+   }
+  },
+  {
+   "name": "[1280x720-ts125] Draft banner headline still follows the text-size setting (125/100 = 1.25)",
+   "ok": true,
+   "detail": {
+    "fs125": 28.75,
+    "fs100": 23
+   }
   },
   {
    "name": "[1280x720-ts125] Draft saved-draft rows with a long title keep actions on one line without overflow",
@@ -1596,17 +1959,17 @@
      "btns": [
       {
        "txt": "Open",
-       "top": 328,
-       "bottom": 370,
-       "left": 727,
-       "right": 801
+       "top": 327,
+       "bottom": 369,
+       "left": 751,
+       "right": 825
       },
       {
        "txt": "Delete",
-       "top": 328,
-       "bottom": 370,
-       "left": 805,
-       "right": 890
+       "top": 327,
+       "bottom": 369,
+       "left": 829,
+       "right": 914
       }
      ],
      "sameLine": true,
@@ -1753,15 +2116,15 @@
       "txt": "File this bill",
       "w": 130,
       "h": 45,
-      "top": 282,
-      "bottom": 327
+      "top": 280,
+      "bottom": 326
      },
      {
       "txt": "Return to editing",
       "w": 171,
       "h": 43,
-      "top": 327,
-      "bottom": 370
+      "top": 326,
+      "bottom": 369
      }
     ],
     "inMain": true
@@ -2255,6 +2618,152 @@
      "clipped": [],
      "overlap": 0,
      "inCard": true
+    }
+   ]
+  },
+  {
+   "name": "[1280x720-ts125] committee cards in each row align their Members disclosure on one bottom edge",
+   "ok": true,
+   "detail": [
+    {
+     "n": 4,
+     "spread": 0,
+     "badges": 1,
+     "items": [
+      {
+       "cardTop": 1417,
+       "mlTop": 1623,
+       "mlBottom": 1642,
+       "badge": false
+      },
+      {
+       "cardTop": 1417,
+       "mlTop": 1623,
+       "mlBottom": 1642,
+       "badge": false
+      },
+      {
+       "cardTop": 1417,
+       "mlTop": 1623,
+       "mlBottom": 1642,
+       "badge": true
+      },
+      {
+       "cardTop": 1417,
+       "mlTop": 1623,
+       "mlBottom": 1642,
+       "badge": false
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "spread": 0,
+     "badges": 0,
+     "items": [
+      {
+       "cardTop": 1652,
+       "mlTop": 1825,
+       "mlBottom": 1844,
+       "badge": false
+      },
+      {
+       "cardTop": 1652,
+       "mlTop": 1825,
+       "mlBottom": 1844,
+       "badge": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "[1280x720-ts125] base committee rows misalign Members disclosure proven",
+   "ok": true,
+   "detail": [
+    {
+     "n": 4,
+     "spread": 50,
+     "badges": 1,
+     "items": [
+      {
+       "cardTop": 1405,
+       "mlTop": 1578,
+       "mlBottom": 1597,
+       "badge": false
+      },
+      {
+       "cardTop": 1405,
+       "mlTop": 1561,
+       "mlBottom": 1580,
+       "badge": false
+      },
+      {
+       "cardTop": 1405,
+       "mlTop": 1611,
+       "mlBottom": 1630,
+       "badge": true
+      },
+      {
+       "cardTop": 1405,
+       "mlTop": 1578,
+       "mlBottom": 1597,
+       "badge": false
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "spread": 17,
+     "badges": 0,
+     "items": [
+      {
+       "cardTop": 1640,
+       "mlTop": 1813,
+       "mlBottom": 1832,
+       "badge": false
+      },
+      {
+       "cardTop": 1640,
+       "mlTop": 1796,
+       "mlBottom": 1815,
+       "badge": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "[1280x720-ts125] Chamber business rows give title and sponsor the full width with Project vote below",
+   "ok": true,
+   "detail": [
+    {
+     "rowW": 270,
+     "mainW": 270,
+     "mainH": 68,
+     "mainBottom": 385,
+     "btnTop": 416,
+     "btnRight": 1092,
+     "rowRight": 1256,
+     "btnBelow": true,
+     "overlaps": false
+    }
+   ]
+  },
+  {
+   "name": "[1280x720-ts125] base Chamber business row squeezes the sponsor beside the button proven",
+   "ok": true,
+   "detail": [
+    {
+     "rowW": 270,
+     "mainW": 156,
+     "mainH": 94,
+     "mainBottom": 410,
+     "btnTop": 346,
+     "btnRight": 1256,
+     "rowRight": 1256,
+     "btnBelow": false,
+     "overlaps": false
     }
    ]
   },
@@ -2902,6 +3411,111 @@
      "insideRow": true
     }
    ]
+  },
+  {
+   "name": "[1440x900-ts100] Draft editor shows the title, the whole legislative text box and the action bar in the first screen",
+   "ok": true,
+   "detail": {
+    "main": {
+     "top": 0,
+     "bottom": 851
+    },
+    "ttl": {
+     "top": 464,
+     "bottom": 506,
+     "left": 224,
+     "right": 1068,
+     "w": 844,
+     "h": 43
+    },
+    "tx": {
+     "top": 567,
+     "bottom": 792,
+     "left": 224,
+     "right": 1068,
+     "w": 844,
+     "h": 225
+    },
+    "actions": {
+     "top": 328,
+     "bottom": 389,
+     "left": 224,
+     "right": 1068,
+     "w": 844,
+     "h": 61
+    },
+    "dst": {
+     "top": 397,
+     "bottom": 429,
+     "left": 224,
+     "right": 1068,
+     "w": 844,
+     "h": 32
+    },
+    "btns": [
+     {
+      "t": "State House",
+      "top": 339,
+      "bottom": 378,
+      "h": 39,
+      "inVp": true
+     },
+     {
+      "t": "Analyze bill",
+      "top": 341,
+      "bottom": 377,
+      "h": 36,
+      "inVp": true
+     },
+     {
+      "t": "Save draft",
+      "top": 341,
+      "bottom": 377,
+      "h": 36,
+      "inVp": true
+     },
+     {
+      "t": "New draft",
+      "top": 341,
+      "bottom": 377,
+      "h": 36,
+      "inVp": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "[1440x900-ts100] Draft banner keeps its painted title visible in the compact layout",
+   "ok": true,
+   "detail": {
+    "banner": {
+     "top": 79,
+     "bottom": 207,
+     "left": 224,
+     "right": 1416,
+     "w": 1192,
+     "h": 128
+    },
+    "title": {
+     "t": "Write the law",
+     "fs": 30,
+     "visible": true
+    }
+   }
+  },
+  {
+   "name": "[1440x900-ts100] Draft editor keeps the base text sizes (before = after)",
+   "ok": true,
+   "detail": {
+    "b": [
+     15,
+     12
+    ],
+    "a": [
+     15,
+     12
+    ]
+   }
   },
   {
    "name": "[1440x900-ts100] Draft saved-draft rows with a long title keep actions on one line without overflow",
@@ -3575,6 +4189,79 @@
    ]
   },
   {
+   "name": "[1440x900-ts100] committee cards in each row align their Members disclosure on one bottom edge",
+   "ok": true,
+   "detail": [
+    {
+     "n": 4,
+     "spread": 0,
+     "badges": 1,
+     "items": [
+      {
+       "cardTop": 1280,
+       "mlTop": 1461,
+       "mlBottom": 1476,
+       "badge": false
+      },
+      {
+       "cardTop": 1280,
+       "mlTop": 1461,
+       "mlBottom": 1476,
+       "badge": false
+      },
+      {
+       "cardTop": 1280,
+       "mlTop": 1461,
+       "mlBottom": 1476,
+       "badge": true
+      },
+      {
+       "cardTop": 1280,
+       "mlTop": 1461,
+       "mlBottom": 1476,
+       "badge": false
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "spread": 0,
+     "badges": 0,
+     "items": [
+      {
+       "cardTop": 1486,
+       "mlTop": 1655,
+       "mlBottom": 1671,
+       "badge": false
+      },
+      {
+       "cardTop": 1486,
+       "mlTop": 1655,
+       "mlBottom": 1671,
+       "badge": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "[1440x900-ts100] Chamber business rows give title and sponsor the full width with Project vote below",
+   "ok": true,
+   "detail": [
+    {
+     "rowW": 279,
+     "mainW": 279,
+     "mainH": 38,
+     "mainBottom": 318,
+     "btnTop": 345,
+     "btnRight": 1226,
+     "rowRight": 1416,
+     "btnBelow": true,
+     "overlaps": false
+    }
+   ]
+  },
+  {
    "name": "[1440x900-ts100] recorded division opens and keeps focus on its summary",
    "ok": true,
    "detail": {
@@ -4124,6 +4811,119 @@
      "insideRow": true
     }
    ]
+  },
+  {
+   "name": "[1440x900-ts125] Draft editor shows the title, the whole legislative text box and the action bar in the first screen",
+   "ok": true,
+   "detail": {
+    "main": {
+     "top": 0,
+     "bottom": 849
+    },
+    "ttl": {
+     "top": 493,
+     "bottom": 536,
+     "left": 224,
+     "right": 1068,
+     "w": 844,
+     "h": 43
+    },
+    "tx": {
+     "top": 606,
+     "bottom": 831,
+     "left": 224,
+     "right": 1068,
+     "w": 844,
+     "h": 225
+    },
+    "actions": {
+     "top": 349,
+     "bottom": 415,
+     "left": 224,
+     "right": 1068,
+     "w": 844,
+     "h": 66
+    },
+    "dst": {
+     "top": 423,
+     "bottom": 454,
+     "left": 224,
+     "right": 1068,
+     "w": 844,
+     "h": 32
+    },
+    "btns": [
+     {
+      "t": "State House",
+      "top": 360,
+      "bottom": 404,
+      "h": 44,
+      "inVp": true
+     },
+     {
+      "t": "Analyze bill",
+      "top": 364,
+      "bottom": 400,
+      "h": 36,
+      "inVp": true
+     },
+     {
+      "t": "Save draft",
+      "top": 364,
+      "bottom": 400,
+      "h": 36,
+      "inVp": true
+     },
+     {
+      "t": "New draft",
+      "top": 364,
+      "bottom": 400,
+      "h": 36,
+      "inVp": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "[1440x900-ts125] Draft banner keeps its painted title visible in the compact layout",
+   "ok": true,
+   "detail": {
+    "banner": {
+     "top": 79,
+     "bottom": 219,
+     "left": 224,
+     "right": 1416,
+     "w": 1192,
+     "h": 140
+    },
+    "title": {
+     "t": "Write the law",
+     "fs": 37.5,
+     "visible": true
+    }
+   }
+  },
+  {
+   "name": "[1440x900-ts125] Draft editor keeps the base text sizes (before = after)",
+   "ok": true,
+   "detail": {
+    "b": [
+     15,
+     15
+    ],
+    "a": [
+     15,
+     15
+    ]
+   }
+  },
+  {
+   "name": "[1440x900-ts125] Draft banner headline still follows the text-size setting at 1440x900 (125/100 = 1.25)",
+   "ok": true,
+   "detail": {
+    "fs125": 37.5,
+    "fs100": 30
+   }
   },
   {
    "name": "[1440x900-ts125] Draft saved-draft rows with a long title keep actions on one line without overflow",
@@ -4794,6 +5594,79 @@
      "clipped": [],
      "overlap": 0,
      "inCard": true
+    }
+   ]
+  },
+  {
+   "name": "[1440x900-ts125] committee cards in each row align their Members disclosure on one bottom edge",
+   "ok": true,
+   "detail": [
+    {
+     "n": 4,
+     "spread": 0,
+     "badges": 1,
+     "items": [
+      {
+       "cardTop": 1385,
+       "mlTop": 1574,
+       "mlBottom": 1593,
+       "badge": false
+      },
+      {
+       "cardTop": 1385,
+       "mlTop": 1574,
+       "mlBottom": 1593,
+       "badge": false
+      },
+      {
+       "cardTop": 1385,
+       "mlTop": 1574,
+       "mlBottom": 1593,
+       "badge": true
+      },
+      {
+       "cardTop": 1385,
+       "mlTop": 1574,
+       "mlBottom": 1593,
+       "badge": false
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "spread": 0,
+     "badges": 0,
+     "items": [
+      {
+       "cardTop": 1603,
+       "mlTop": 1776,
+       "mlBottom": 1795,
+       "badge": false
+      },
+      {
+       "cardTop": 1603,
+       "mlTop": 1776,
+       "mlBottom": 1795,
+       "badge": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "[1440x900-ts125] Chamber business rows give title and sponsor the full width with Project vote below",
+   "ok": true,
+   "detail": [
+    {
+     "rowW": 279,
+     "mainW": 279,
+     "mainH": 68,
+     "mainBottom": 352,
+     "btnTop": 384,
+     "btnRight": 1243,
+     "rowRight": 1416,
+     "btnBelow": true,
+     "overlaps": false
     }
    ]
   },
@@ -5799,6 +6672,89 @@
       "anc": []
      }
     },
+    "editorGeom": {
+     "main": {
+      "top": 0,
+      "bottom": 671
+     },
+     "banner": {
+      "top": 79,
+      "bottom": 207,
+      "left": 208,
+      "right": 1256,
+      "w": 1048,
+      "h": 128
+     },
+     "bannerTitle": {
+      "t": "Write the law",
+      "fs": 30,
+      "visible": true
+     },
+     "ttl": {
+      "top": 464,
+      "bottom": 506,
+      "left": 208,
+      "right": 908,
+      "w": 700,
+      "h": 43
+     },
+     "tx": {
+      "top": 567,
+      "bottom": 747,
+      "left": 208,
+      "right": 908,
+      "w": 700,
+      "h": 180
+     },
+     "txFont": 15,
+     "labelFont": 12,
+     "actions": {
+      "top": 328,
+      "bottom": 389,
+      "left": 208,
+      "right": 908,
+      "w": 700,
+      "h": 61
+     },
+     "btns": [
+      {
+       "t": "State House",
+       "top": 339,
+       "bottom": 378,
+       "h": 39,
+       "inVp": true
+      },
+      {
+       "t": "Analyze bill",
+       "top": 341,
+       "bottom": 377,
+       "h": 36,
+       "inVp": true
+      },
+      {
+       "t": "Save draft",
+       "top": 341,
+       "bottom": 377,
+       "h": 36,
+       "inVp": true
+      },
+      {
+       "t": "New draft",
+       "top": 341,
+       "bottom": 377,
+       "h": 36,
+       "inVp": true
+      }
+     ],
+     "dst": {
+      "top": 397,
+      "bottom": 429,
+      "left": 208,
+      "right": 908,
+      "w": 700,
+      "h": 32
+     }
+    },
     "savedRows": [
      {
       "openNow": true,
@@ -5947,6 +6903,71 @@
      "overlap": 0,
      "inCard": true
     },
+    "commAlign": [
+     {
+      "n": 4,
+      "spread": 47,
+      "badges": 1,
+      "items": [
+       {
+        "cardTop": 1300,
+        "mlTop": 1469,
+        "mlBottom": 1484,
+        "badge": false
+       },
+       {
+        "cardTop": 1300,
+        "mlTop": 1452,
+        "mlBottom": 1467,
+        "badge": false
+       },
+       {
+        "cardTop": 1300,
+        "mlTop": 1498,
+        "mlBottom": 1514,
+        "badge": true
+       },
+       {
+        "cardTop": 1300,
+        "mlTop": 1469,
+        "mlBottom": 1484,
+        "badge": false
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "spread": 17,
+      "badges": 0,
+      "items": [
+       {
+        "cardTop": 1524,
+        "mlTop": 1693,
+        "mlBottom": 1708,
+        "badge": false
+       },
+       {
+        "cardTop": 1524,
+        "mlTop": 1675,
+        "mlBottom": 1691,
+        "badge": false
+       }
+      ]
+     }
+    ],
+    "bizRows": [
+     {
+      "rowW": 270,
+      "mainW": 173,
+      "mainH": 58,
+      "mainBottom": 370,
+      "btnTop": 324,
+      "btnRight": 1256,
+      "rowRight": 1256,
+      "btnBelow": false,
+      "overlaps": false
+     }
+    ],
     "chvAfterTab": "SS",
     "drawerLink": {
      "txt": "Tamika Patel",
@@ -6825,6 +7846,89 @@
       "anc": []
      }
     },
+    "editorGeom": {
+     "main": {
+      "top": 0,
+      "bottom": 671
+     },
+     "banner": {
+      "top": 69,
+      "bottom": 108,
+      "left": 208,
+      "right": 1256,
+      "w": 1048,
+      "h": 39
+     },
+     "bannerTitle": {
+      "t": "Write the law",
+      "fs": 23,
+      "visible": true
+     },
+     "ttl": {
+      "top": 304,
+      "bottom": 347,
+      "left": 208,
+      "right": 932,
+      "w": 724,
+      "h": 43
+     },
+     "tx": {
+      "top": 398,
+      "bottom": 578,
+      "left": 208,
+      "right": 932,
+      "w": 724,
+      "h": 180
+     },
+     "txFont": 15,
+     "labelFont": 12,
+     "actions": {
+      "top": 201,
+      "bottom": 245,
+      "left": 208,
+      "right": 932,
+      "w": 724,
+      "h": 44
+     },
+     "btns": [
+      {
+       "t": "State House",
+       "top": 207,
+       "bottom": 239,
+       "h": 32,
+       "inVp": true
+      },
+      {
+       "t": "Analyze bill",
+       "top": 207,
+       "bottom": 239,
+       "h": 32,
+       "inVp": true
+      },
+      {
+       "t": "Save draft",
+       "top": 207,
+       "bottom": 239,
+       "h": 32,
+       "inVp": true
+      },
+      {
+       "t": "New draft",
+       "top": 207,
+       "bottom": 239,
+       "h": 32,
+       "inVp": true
+      }
+     ],
+     "dst": {
+      "top": 249,
+      "bottom": 277,
+      "left": 208,
+      "right": 932,
+      "w": 724,
+      "h": 28
+     }
+    },
     "savedRows": [
      {
       "openNow": true,
@@ -6832,17 +7936,17 @@
       "btns": [
        {
         "txt": "Open",
-        "top": 968,
-        "bottom": 1005,
-        "left": 748,
-        "right": 813
+        "top": 799,
+        "bottom": 836,
+        "left": 772,
+        "right": 837
        },
        {
         "txt": "Delete",
-        "top": 968,
-        "bottom": 1005,
-        "left": 816,
-        "right": 890
+        "top": 799,
+        "bottom": 836,
+        "left": 840,
+        "right": 914
        }
       ],
       "sameLine": true,
@@ -6854,17 +7958,17 @@
       "btns": [
        {
         "txt": "Open",
-        "top": 1024,
-        "bottom": 1061,
-        "left": 748,
-        "right": 813
+        "top": 855,
+        "bottom": 892,
+        "left": 772,
+        "right": 837
        },
        {
         "txt": "Delete",
-        "top": 1024,
-        "bottom": 1061,
-        "left": 816,
-        "right": 890
+        "top": 855,
+        "bottom": 892,
+        "left": 840,
+        "right": 914
        }
       ],
       "sameLine": true,
@@ -6877,15 +7981,15 @@
        "txt": "File this bill",
        "w": 130,
        "h": 45,
-       "top": 504,
-       "bottom": 549
+       "top": 503,
+       "bottom": 548
       },
       {
        "txt": "Return to editing",
        "w": 143,
        "h": 38,
-       "top": 549,
-       "bottom": 587
+       "top": 548,
+       "bottom": 586
       }
      ],
      "inMain": true
@@ -6969,6 +8073,71 @@
      "overlap": 0,
      "inCard": true
     },
+    "commAlign": [
+     {
+      "n": 4,
+      "spread": 0,
+      "badges": 1,
+      "items": [
+       {
+        "cardTop": 1312,
+        "mlTop": 1510,
+        "mlBottom": 1526,
+        "badge": false
+       },
+       {
+        "cardTop": 1312,
+        "mlTop": 1510,
+        "mlBottom": 1526,
+        "badge": false
+       },
+       {
+        "cardTop": 1312,
+        "mlTop": 1510,
+        "mlBottom": 1526,
+        "badge": true
+       },
+       {
+        "cardTop": 1312,
+        "mlTop": 1510,
+        "mlBottom": 1526,
+        "badge": false
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "spread": 0,
+      "badges": 0,
+      "items": [
+       {
+        "cardTop": 1536,
+        "mlTop": 1705,
+        "mlBottom": 1720,
+        "badge": false
+       },
+       {
+        "cardTop": 1536,
+        "mlTop": 1705,
+        "mlBottom": 1720,
+        "badge": false
+       }
+      ]
+     }
+    ],
+    "bizRows": [
+     {
+      "rowW": 270,
+      "mainW": 270,
+      "mainH": 38,
+      "mainBottom": 350,
+      "btnTop": 377,
+      "btnRight": 1075,
+      "rowRight": 1256,
+      "btnBelow": true,
+      "overlaps": false
+     }
+    ],
     "chvAfterTab": "SS",
     "drawerLink": {
      "txt": "Tamika Patel",
@@ -7197,15 +8366,15 @@
         "txt": "Open",
         "top": 300,
         "bottom": 337,
-        "left": 748,
-        "right": 813
+        "left": 772,
+        "right": 837
        },
        {
         "txt": "Delete",
         "top": 300,
         "bottom": 337,
-        "left": 816,
-        "right": 890
+        "left": 840,
+        "right": 914
        }
       ],
       "sameLine": true,
@@ -7219,15 +8388,15 @@
         "txt": "Open",
         "top": 356,
         "bottom": 393,
-        "left": 748,
-        "right": 813
+        "left": 772,
+        "right": 837
        },
        {
         "txt": "Delete",
         "top": 356,
         "bottom": 393,
-        "left": 816,
-        "right": 890
+        "left": 840,
+        "right": 914
        }
       ],
       "sameLine": true,
@@ -7295,15 +8464,15 @@
         "txt": "Open",
         "top": 351,
         "bottom": 388,
-        "left": 748,
-        "right": 813
+        "left": 772,
+        "right": 837
        },
        {
         "txt": "Delete",
         "top": 351,
         "bottom": 388,
-        "left": 816,
-        "right": 890
+        "left": 840,
+        "right": 914
        }
       ],
       "sameLine": true,
@@ -7845,6 +9014,89 @@
       "anc": []
      }
     },
+    "editorGeom": {
+     "main": {
+      "top": 0,
+      "bottom": 669
+     },
+     "banner": {
+      "top": 79,
+      "bottom": 219,
+      "left": 208,
+      "right": 1256,
+      "w": 1048,
+      "h": 140
+     },
+     "bannerTitle": {
+      "t": "Write the law",
+      "fs": 37.5,
+      "visible": true
+     },
+     "ttl": {
+      "top": 493,
+      "bottom": 536,
+      "left": 208,
+      "right": 908,
+      "w": 700,
+      "h": 43
+     },
+     "tx": {
+      "top": 633,
+      "bottom": 813,
+      "left": 208,
+      "right": 908,
+      "w": 700,
+      "h": 180
+     },
+     "txFont": 15,
+     "labelFont": 15,
+     "actions": {
+      "top": 349,
+      "bottom": 415,
+      "left": 208,
+      "right": 908,
+      "w": 700,
+      "h": 66
+     },
+     "btns": [
+      {
+       "t": "State House",
+       "top": 360,
+       "bottom": 404,
+       "h": 44,
+       "inVp": true
+      },
+      {
+       "t": "Analyze bill",
+       "top": 364,
+       "bottom": 400,
+       "h": 36,
+       "inVp": true
+      },
+      {
+       "t": "Save draft",
+       "top": 364,
+       "bottom": 400,
+       "h": 36,
+       "inVp": true
+      },
+      {
+       "t": "New draft",
+       "top": 364,
+       "bottom": 400,
+       "h": 36,
+       "inVp": true
+      }
+     ],
+     "dst": {
+      "top": 423,
+      "bottom": 454,
+      "left": 208,
+      "right": 908,
+      "w": 700,
+      "h": 32
+     }
+    },
     "savedRows": [
      {
       "openNow": true,
@@ -7994,6 +9246,71 @@
      "overlap": 0,
      "inCard": true
     },
+    "commAlign": [
+     {
+      "n": 4,
+      "spread": 50,
+      "badges": 1,
+      "items": [
+       {
+        "cardTop": 1405,
+        "mlTop": 1578,
+        "mlBottom": 1597,
+        "badge": false
+       },
+       {
+        "cardTop": 1405,
+        "mlTop": 1561,
+        "mlBottom": 1580,
+        "badge": false
+       },
+       {
+        "cardTop": 1405,
+        "mlTop": 1611,
+        "mlBottom": 1630,
+        "badge": true
+       },
+       {
+        "cardTop": 1405,
+        "mlTop": 1578,
+        "mlBottom": 1597,
+        "badge": false
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "spread": 17,
+      "badges": 0,
+      "items": [
+       {
+        "cardTop": 1640,
+        "mlTop": 1813,
+        "mlBottom": 1832,
+        "badge": false
+       },
+       {
+        "cardTop": 1640,
+        "mlTop": 1796,
+        "mlBottom": 1815,
+        "badge": false
+       }
+      ]
+     }
+    ],
+    "bizRows": [
+     {
+      "rowW": 270,
+      "mainW": 156,
+      "mainH": 94,
+      "mainBottom": 410,
+      "btnTop": 346,
+      "btnRight": 1256,
+      "rowRight": 1256,
+      "btnBelow": false,
+      "overlaps": false
+     }
+    ],
     "chvAfterTab": "SS",
     "drawerLink": {
      "txt": "Tamika Patel",
@@ -8877,6 +10194,89 @@
       "anc": []
      }
     },
+    "editorGeom": {
+     "main": {
+      "top": 0,
+      "bottom": 669
+     },
+     "banner": {
+      "top": 69,
+      "bottom": 115,
+      "left": 208,
+      "right": 1256,
+      "w": 1048,
+      "h": 46
+     },
+     "bannerTitle": {
+      "t": "Write the law",
+      "fs": 28.75,
+      "visible": true
+     },
+     "ttl": {
+      "top": 327,
+      "bottom": 370,
+      "left": 208,
+      "right": 932,
+      "w": 724,
+      "h": 43
+     },
+     "tx": {
+      "top": 453,
+      "bottom": 633,
+      "left": 208,
+      "right": 932,
+      "w": 724,
+      "h": 180
+     },
+     "txFont": 15,
+     "labelFont": 15,
+     "actions": {
+      "top": 215,
+      "bottom": 263,
+      "left": 208,
+      "right": 932,
+      "w": 724,
+      "h": 48
+     },
+     "btns": [
+      {
+       "t": "State House",
+       "top": 221,
+       "bottom": 257,
+       "h": 36,
+       "inVp": true
+      },
+      {
+       "t": "Analyze bill",
+       "top": 223,
+       "bottom": 255,
+       "h": 32,
+       "inVp": true
+      },
+      {
+       "t": "Save draft",
+       "top": 223,
+       "bottom": 255,
+       "h": 32,
+       "inVp": true
+      },
+      {
+       "t": "New draft",
+       "top": 223,
+       "bottom": 255,
+       "h": 32,
+       "inVp": true
+      }
+     ],
+     "dst": {
+      "top": 267,
+      "bottom": 295,
+      "left": 208,
+      "right": 932,
+      "w": 724,
+      "h": 28
+     }
+    },
     "savedRows": [
      {
       "openNow": true,
@@ -8884,17 +10284,17 @@
       "btns": [
        {
         "txt": "Open",
-        "top": 1036,
-        "bottom": 1078,
-        "left": 727,
-        "right": 801
+        "top": 855,
+        "bottom": 897,
+        "left": 751,
+        "right": 825
        },
        {
         "txt": "Delete",
-        "top": 1036,
-        "bottom": 1078,
-        "left": 805,
-        "right": 890
+        "top": 855,
+        "bottom": 897,
+        "left": 829,
+        "right": 914
        }
       ],
       "sameLine": true,
@@ -8906,17 +10306,17 @@
       "btns": [
        {
         "txt": "Open",
-        "top": 1107,
-        "bottom": 1149,
-        "left": 727,
-        "right": 801
+        "top": 926,
+        "bottom": 969,
+        "left": 751,
+        "right": 825
        },
        {
         "txt": "Delete",
-        "top": 1107,
-        "bottom": 1149,
-        "left": 805,
-        "right": 890
+        "top": 926,
+        "bottom": 969,
+        "left": 829,
+        "right": 914
        }
       ],
       "sameLine": true,
@@ -8929,15 +10329,15 @@
        "txt": "File this bill",
        "w": 130,
        "h": 45,
-       "top": 282,
-       "bottom": 327
+       "top": 280,
+       "bottom": 326
       },
       {
        "txt": "Return to editing",
        "w": 171,
        "h": 43,
-       "top": 327,
-       "bottom": 370
+       "top": 326,
+       "bottom": 369
       }
      ],
      "inMain": true
@@ -9021,6 +10421,71 @@
      "overlap": 0,
      "inCard": true
     },
+    "commAlign": [
+     {
+      "n": 4,
+      "spread": 0,
+      "badges": 1,
+      "items": [
+       {
+        "cardTop": 1417,
+        "mlTop": 1623,
+        "mlBottom": 1642,
+        "badge": false
+       },
+       {
+        "cardTop": 1417,
+        "mlTop": 1623,
+        "mlBottom": 1642,
+        "badge": false
+       },
+       {
+        "cardTop": 1417,
+        "mlTop": 1623,
+        "mlBottom": 1642,
+        "badge": true
+       },
+       {
+        "cardTop": 1417,
+        "mlTop": 1623,
+        "mlBottom": 1642,
+        "badge": false
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "spread": 0,
+      "badges": 0,
+      "items": [
+       {
+        "cardTop": 1652,
+        "mlTop": 1825,
+        "mlBottom": 1844,
+        "badge": false
+       },
+       {
+        "cardTop": 1652,
+        "mlTop": 1825,
+        "mlBottom": 1844,
+        "badge": false
+       }
+      ]
+     }
+    ],
+    "bizRows": [
+     {
+      "rowW": 270,
+      "mainW": 270,
+      "mainH": 68,
+      "mainBottom": 385,
+      "btnTop": 416,
+      "btnRight": 1092,
+      "rowRight": 1256,
+      "btnBelow": true,
+      "overlaps": false
+     }
+    ],
     "chvAfterTab": "SS",
     "drawerLink": {
      "txt": "Tamika Patel",
@@ -9247,17 +10712,17 @@
       "btns": [
        {
         "txt": "Open",
-        "top": 267,
-        "bottom": 309,
-        "left": 727,
-        "right": 801
+        "top": 266,
+        "bottom": 308,
+        "left": 751,
+        "right": 825
        },
        {
         "txt": "Delete",
-        "top": 267,
-        "bottom": 309,
-        "left": 805,
-        "right": 890
+        "top": 266,
+        "bottom": 308,
+        "left": 829,
+        "right": 914
        }
       ],
       "sameLine": true,
@@ -9269,17 +10734,17 @@
       "btns": [
        {
         "txt": "Open",
-        "top": 328,
-        "bottom": 370,
-        "left": 727,
-        "right": 801
+        "top": 327,
+        "bottom": 369,
+        "left": 751,
+        "right": 825
        },
        {
         "txt": "Delete",
-        "top": 328,
-        "bottom": 370,
-        "left": 805,
-        "right": 890
+        "top": 327,
+        "bottom": 369,
+        "left": 829,
+        "right": 914
        }
       ],
       "sameLine": true,
@@ -9345,17 +10810,17 @@
       "btns": [
        {
         "txt": "Open",
-        "top": 328,
-        "bottom": 370,
-        "left": 727,
-        "right": 801
+        "top": 327,
+        "bottom": 369,
+        "left": 751,
+        "right": 825
        },
        {
         "txt": "Delete",
-        "top": 328,
-        "bottom": 370,
-        "left": 805,
-        "right": 890
+        "top": 327,
+        "bottom": 369,
+        "left": 829,
+        "right": 914
        }
       ],
       "sameLine": true,
@@ -9897,6 +11362,89 @@
       "anc": []
      }
     },
+    "editorGeom": {
+     "main": {
+      "top": 0,
+      "bottom": 851
+     },
+     "banner": {
+      "top": 79,
+      "bottom": 207,
+      "left": 224,
+      "right": 1416,
+      "w": 1192,
+      "h": 128
+     },
+     "bannerTitle": {
+      "t": "Write the law",
+      "fs": 30,
+      "visible": true
+     },
+     "ttl": {
+      "top": 464,
+      "bottom": 506,
+      "left": 224,
+      "right": 1068,
+      "w": 844,
+      "h": 43
+     },
+     "tx": {
+      "top": 567,
+      "bottom": 792,
+      "left": 224,
+      "right": 1068,
+      "w": 844,
+      "h": 225
+     },
+     "txFont": 15,
+     "labelFont": 12,
+     "actions": {
+      "top": 328,
+      "bottom": 389,
+      "left": 224,
+      "right": 1068,
+      "w": 844,
+      "h": 61
+     },
+     "btns": [
+      {
+       "t": "State House",
+       "top": 339,
+       "bottom": 378,
+       "h": 39,
+       "inVp": true
+      },
+      {
+       "t": "Analyze bill",
+       "top": 341,
+       "bottom": 377,
+       "h": 36,
+       "inVp": true
+      },
+      {
+       "t": "Save draft",
+       "top": 341,
+       "bottom": 377,
+       "h": 36,
+       "inVp": true
+      },
+      {
+       "t": "New draft",
+       "top": 341,
+       "bottom": 377,
+       "h": 36,
+       "inVp": true
+      }
+     ],
+     "dst": {
+      "top": 397,
+      "bottom": 429,
+      "left": 224,
+      "right": 1068,
+      "w": 844,
+      "h": 32
+     }
+    },
     "savedRows": [
      {
       "openNow": true,
@@ -10045,6 +11593,71 @@
      "overlap": 0,
      "inCard": true
     },
+    "commAlign": [
+     {
+      "n": 4,
+      "spread": 65,
+      "badges": 1,
+      "items": [
+       {
+        "cardTop": 1268,
+        "mlTop": 1420,
+        "mlBottom": 1435,
+        "badge": false
+       },
+       {
+        "cardTop": 1268,
+        "mlTop": 1384,
+        "mlBottom": 1399,
+        "badge": false
+       },
+       {
+        "cardTop": 1268,
+        "mlTop": 1449,
+        "mlBottom": 1464,
+        "badge": true
+       },
+       {
+        "cardTop": 1268,
+        "mlTop": 1420,
+        "mlBottom": 1435,
+        "badge": false
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "spread": 54,
+      "badges": 0,
+      "items": [
+       {
+        "cardTop": 1474,
+        "mlTop": 1643,
+        "mlBottom": 1659,
+        "badge": false
+       },
+       {
+        "cardTop": 1474,
+        "mlTop": 1590,
+        "mlBottom": 1605,
+        "badge": false
+       }
+      ]
+     }
+    ],
+    "bizRows": [
+     {
+      "rowW": 279,
+      "mainW": 182,
+      "mainH": 58,
+      "mainBottom": 338,
+      "btnTop": 292,
+      "btnRight": 1416,
+      "rowRight": 1416,
+      "btnBelow": false,
+      "overlaps": false
+     }
+    ],
     "chvAfterTab": "SS",
     "drawerLink": {
      "txt": "Tamika Patel",
@@ -10923,6 +12536,89 @@
       "anc": []
      }
     },
+    "editorGeom": {
+     "main": {
+      "top": 0,
+      "bottom": 851
+     },
+     "banner": {
+      "top": 79,
+      "bottom": 207,
+      "left": 224,
+      "right": 1416,
+      "w": 1192,
+      "h": 128
+     },
+     "bannerTitle": {
+      "t": "Write the law",
+      "fs": 30,
+      "visible": true
+     },
+     "ttl": {
+      "top": 464,
+      "bottom": 506,
+      "left": 224,
+      "right": 1068,
+      "w": 844,
+      "h": 43
+     },
+     "tx": {
+      "top": 567,
+      "bottom": 792,
+      "left": 224,
+      "right": 1068,
+      "w": 844,
+      "h": 225
+     },
+     "txFont": 15,
+     "labelFont": 12,
+     "actions": {
+      "top": 328,
+      "bottom": 389,
+      "left": 224,
+      "right": 1068,
+      "w": 844,
+      "h": 61
+     },
+     "btns": [
+      {
+       "t": "State House",
+       "top": 339,
+       "bottom": 378,
+       "h": 39,
+       "inVp": true
+      },
+      {
+       "t": "Analyze bill",
+       "top": 341,
+       "bottom": 377,
+       "h": 36,
+       "inVp": true
+      },
+      {
+       "t": "Save draft",
+       "top": 341,
+       "bottom": 377,
+       "h": 36,
+       "inVp": true
+      },
+      {
+       "t": "New draft",
+       "top": 341,
+       "bottom": 377,
+       "h": 36,
+       "inVp": true
+      }
+     ],
+     "dst": {
+      "top": 397,
+      "bottom": 429,
+      "left": 224,
+      "right": 1068,
+      "w": 844,
+      "h": 32
+     }
+    },
     "savedRows": [
      {
       "openNow": true,
@@ -11067,6 +12763,71 @@
      "overlap": 0,
      "inCard": true
     },
+    "commAlign": [
+     {
+      "n": 4,
+      "spread": 0,
+      "badges": 1,
+      "items": [
+       {
+        "cardTop": 1280,
+        "mlTop": 1461,
+        "mlBottom": 1476,
+        "badge": false
+       },
+       {
+        "cardTop": 1280,
+        "mlTop": 1461,
+        "mlBottom": 1476,
+        "badge": false
+       },
+       {
+        "cardTop": 1280,
+        "mlTop": 1461,
+        "mlBottom": 1476,
+        "badge": true
+       },
+       {
+        "cardTop": 1280,
+        "mlTop": 1461,
+        "mlBottom": 1476,
+        "badge": false
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "spread": 0,
+      "badges": 0,
+      "items": [
+       {
+        "cardTop": 1486,
+        "mlTop": 1655,
+        "mlBottom": 1671,
+        "badge": false
+       },
+       {
+        "cardTop": 1486,
+        "mlTop": 1655,
+        "mlBottom": 1671,
+        "badge": false
+       }
+      ]
+     }
+    ],
+    "bizRows": [
+     {
+      "rowW": 279,
+      "mainW": 279,
+      "mainH": 38,
+      "mainBottom": 318,
+      "btnTop": 345,
+      "btnRight": 1226,
+      "rowRight": 1416,
+      "btnBelow": true,
+      "overlaps": false
+     }
+    ],
     "chvAfterTab": "SS",
     "drawerLink": {
      "txt": "Tamika Patel",
@@ -11943,6 +13704,89 @@
       "anc": []
      }
     },
+    "editorGeom": {
+     "main": {
+      "top": 0,
+      "bottom": 849
+     },
+     "banner": {
+      "top": 79,
+      "bottom": 219,
+      "left": 224,
+      "right": 1416,
+      "w": 1192,
+      "h": 140
+     },
+     "bannerTitle": {
+      "t": "Write the law",
+      "fs": 37.5,
+      "visible": true
+     },
+     "ttl": {
+      "top": 493,
+      "bottom": 536,
+      "left": 224,
+      "right": 1068,
+      "w": 844,
+      "h": 43
+     },
+     "tx": {
+      "top": 606,
+      "bottom": 831,
+      "left": 224,
+      "right": 1068,
+      "w": 844,
+      "h": 225
+     },
+     "txFont": 15,
+     "labelFont": 15,
+     "actions": {
+      "top": 349,
+      "bottom": 415,
+      "left": 224,
+      "right": 1068,
+      "w": 844,
+      "h": 66
+     },
+     "btns": [
+      {
+       "t": "State House",
+       "top": 360,
+       "bottom": 404,
+       "h": 44,
+       "inVp": true
+      },
+      {
+       "t": "Analyze bill",
+       "top": 364,
+       "bottom": 400,
+       "h": 36,
+       "inVp": true
+      },
+      {
+       "t": "Save draft",
+       "top": 364,
+       "bottom": 400,
+       "h": 36,
+       "inVp": true
+      },
+      {
+       "t": "New draft",
+       "top": 364,
+       "bottom": 400,
+       "h": 36,
+       "inVp": true
+      }
+     ],
+     "dst": {
+      "top": 423,
+      "bottom": 454,
+      "left": 224,
+      "right": 1068,
+      "w": 844,
+      "h": 32
+     }
+    },
     "savedRows": [
      {
       "openNow": true,
@@ -12092,6 +13936,71 @@
      "overlap": 0,
      "inCard": true
     },
+    "commAlign": [
+     {
+      "n": 4,
+      "spread": 69,
+      "badges": 1,
+      "items": [
+       {
+        "cardTop": 1373,
+        "mlTop": 1529,
+        "mlBottom": 1548,
+        "badge": false
+       },
+       {
+        "cardTop": 1373,
+        "mlTop": 1493,
+        "mlBottom": 1512,
+        "badge": false
+       },
+       {
+        "cardTop": 1373,
+        "mlTop": 1562,
+        "mlBottom": 1581,
+        "badge": true
+       },
+       {
+        "cardTop": 1373,
+        "mlTop": 1529,
+        "mlBottom": 1548,
+        "badge": false
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "spread": 53,
+      "badges": 0,
+      "items": [
+       {
+        "cardTop": 1591,
+        "mlTop": 1764,
+        "mlBottom": 1783,
+        "badge": false
+       },
+       {
+        "cardTop": 1591,
+        "mlTop": 1710,
+        "mlBottom": 1730,
+        "badge": false
+       }
+      ]
+     }
+    ],
+    "bizRows": [
+     {
+      "rowW": 279,
+      "mainW": 165,
+      "mainH": 68,
+      "mainBottom": 352,
+      "btnTop": 301,
+      "btnRight": 1416,
+      "rowRight": 1416,
+      "btnBelow": false,
+      "overlaps": false
+     }
+    ],
     "chvAfterTab": "SS",
     "drawerLink": {
      "txt": "Tamika Patel",
@@ -12971,6 +14880,89 @@
       "anc": []
      }
     },
+    "editorGeom": {
+     "main": {
+      "top": 0,
+      "bottom": 849
+     },
+     "banner": {
+      "top": 79,
+      "bottom": 219,
+      "left": 224,
+      "right": 1416,
+      "w": 1192,
+      "h": 140
+     },
+     "bannerTitle": {
+      "t": "Write the law",
+      "fs": 37.5,
+      "visible": true
+     },
+     "ttl": {
+      "top": 493,
+      "bottom": 536,
+      "left": 224,
+      "right": 1068,
+      "w": 844,
+      "h": 43
+     },
+     "tx": {
+      "top": 606,
+      "bottom": 831,
+      "left": 224,
+      "right": 1068,
+      "w": 844,
+      "h": 225
+     },
+     "txFont": 15,
+     "labelFont": 15,
+     "actions": {
+      "top": 349,
+      "bottom": 415,
+      "left": 224,
+      "right": 1068,
+      "w": 844,
+      "h": 66
+     },
+     "btns": [
+      {
+       "t": "State House",
+       "top": 360,
+       "bottom": 404,
+       "h": 44,
+       "inVp": true
+      },
+      {
+       "t": "Analyze bill",
+       "top": 364,
+       "bottom": 400,
+       "h": 36,
+       "inVp": true
+      },
+      {
+       "t": "Save draft",
+       "top": 364,
+       "bottom": 400,
+       "h": 36,
+       "inVp": true
+      },
+      {
+       "t": "New draft",
+       "top": 364,
+       "bottom": 400,
+       "h": 36,
+       "inVp": true
+      }
+     ],
+     "dst": {
+      "top": 423,
+      "bottom": 454,
+      "left": 224,
+      "right": 1068,
+      "w": 844,
+      "h": 32
+     }
+    },
     "savedRows": [
      {
       "openNow": true,
@@ -13115,6 +15107,71 @@
      "overlap": 0,
      "inCard": true
     },
+    "commAlign": [
+     {
+      "n": 4,
+      "spread": 0,
+      "badges": 1,
+      "items": [
+       {
+        "cardTop": 1385,
+        "mlTop": 1574,
+        "mlBottom": 1593,
+        "badge": false
+       },
+       {
+        "cardTop": 1385,
+        "mlTop": 1574,
+        "mlBottom": 1593,
+        "badge": false
+       },
+       {
+        "cardTop": 1385,
+        "mlTop": 1574,
+        "mlBottom": 1593,
+        "badge": true
+       },
+       {
+        "cardTop": 1385,
+        "mlTop": 1574,
+        "mlBottom": 1593,
+        "badge": false
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "spread": 0,
+      "badges": 0,
+      "items": [
+       {
+        "cardTop": 1603,
+        "mlTop": 1776,
+        "mlBottom": 1795,
+        "badge": false
+       },
+       {
+        "cardTop": 1603,
+        "mlTop": 1776,
+        "mlBottom": 1795,
+        "badge": false
+       }
+      ]
+     }
+    ],
+    "bizRows": [
+     {
+      "rowW": 279,
+      "mainW": 279,
+      "mainH": 68,
+      "mainBottom": 352,
+      "btnTop": 384,
+      "btnRight": 1243,
+      "rowRight": 1416,
+      "btnBelow": true,
+      "overlaps": false
+     }
+    ],
     "chvAfterTab": "SS",
     "drawerLink": {
      "txt": "Tamika Patel",

@@ -1,4 +1,4 @@
-# CH151 — Draft, Laws and Legislature interface audit (Freebuff)
+# CH151/CH153 — Draft, Laws and Legislature interface audit and desktop polish (Freebuff)
 
 - **Repository:** `QuanKing20/Republic`
 - **Base:** `b76f931125477db4f5e2cbd51a1f94b59eca430a`
@@ -7,14 +7,16 @@
 
 ## Carry-forward onto CH152
 
-CH152 changed the Laws workspace to mount only the selected detail pane (`chamber-ch67.js`) and added `src/ch152-desktop-density.css`. The same CH151 stylesheet and focus script are loaded after `ch152-desktop-density.css` and after `ch149-interface-refinement.js`; no CH152 or CH150 code was changed. The runtime inventory now has **2089** entries (CH152's 2087 plus the two CH151 files). The full harness was re-run on the CH152 build: **282 checks, 0 failures, 40 screenshots**, including the carried-forward Laws selection check against the lazy detail pane.
+CH152 changed the Laws workspace to mount only the selected detail pane (`chamber-ch67.js`) and added `src/ch152-desktop-density.css`. The same CH151 stylesheet and focus script are loaded after `ch152-desktop-density.css` and after `ch149-interface-refinement.js`; no CH152 or CH150 code was changed. The runtime inventory now has **2089** entries (CH152's 2087 plus the two CH151 files).
+
+The carry-forward commit `718e8222d` re-ran the full harness on the CH152 build: **282 checks, 0 failures, 40 screenshots**, including the carried-forward Laws selection check against the lazy detail pane. The later desktop polish batch (sections 5 and 6 below) raised the harness to **308 checks, 0 failures, 46 screenshots** on the same base.
 
 ## What was done
 
 1. Audited the **Draft**, **Laws** and **Legislature** tabs at 1280x720 and 1440x900 with 100% and 125% text, using a populated fixture (six state laws in force/scheduled/expired/enjoined/repealed, saved drafts, an analyzed and filed player bill, a recorded division, routine business).
-2. Proved and fixed four defects with one last-loaded stylesheet (`desktop-preview/src/ch151-focus.css`) and one presentation-only focus script (`desktop-preview/src/ch151-focus.js`). No gameplay script was edited.
-3. Added `candidate-qa/ch151-draft-laws-legislature.cjs`: each config opens the same fixture twice — "before" (CH151 stylesheet disabled, CH151 script skipped) and "after" (the build) — and compares geometry, keyboard behavior, parity and screenshots. **282 checks, 0 failures, 40 screenshots.**
-4. Focused regressions pass: `tests/drafting.test.js`, `tests/chamber-ch67-workspaces.test.js`, `tests/chamber-ch70-desktop.test.js`, `tests/realism-ch149.test.js`, `tests/desktop-successor.test.js`, `tests/tech-desktop.test.js`. The existing desktop interface gate `candidate-qa/ch149-interface-refinement.cjs` also passes unchanged on this build: **1216 checks, 0 failures, 35 screenshots**.
+2. Proved and fixed six defects with one last-loaded stylesheet (`desktop-preview/src/ch151-focus.css`) and one presentation-only focus script (`desktop-preview/src/ch151-focus.js`). No gameplay script was edited.
+3. Added `candidate-qa/ch151-draft-laws-legislature.cjs`: each config opens the same fixture twice — "before" (CH151 stylesheet disabled, CH151 script skipped) and "after" (the build) — and compares geometry, keyboard behavior, parity and screenshots. **308 checks, 0 failures, 46 screenshots.**
+4. Focused regressions pass: `tests/drafting.test.js`, `tests/chamber-ch67-workspaces.test.js`, `tests/chamber-ch70-desktop.test.js`, `tests/realism-ch149.test.js`, `tests/desktop-successor.test.js`, `tests/tech-desktop.test.js`. The existing desktop interface gate `candidate-qa/ch149-interface-refinement.cjs` also passes on this build: **1238 checks, 0 failures, 35 screenshots**. Its "before" mode now also disables the CH151 stylesheet and focus script where present, because CH151 fixes the same Draft textarea clipping that CH149 proved; without that, the CH149 base-defect proof no longer reproduced (the 1 failing check was the old clipping proof, and all "after" checks still passed). No CH149 assertion was removed or loosened.
 
 ## Defects found and corrected
 
@@ -72,6 +74,33 @@ In the "open now" row the extra status text squeezed the button group, so Open a
 
 All restored controls are inside `main.view`, carry `:focus-visible` and the focus ring, and are inside the main viewport (verified in all four configs).
 
+### 5. Draft editor hid its legislative text box below the fold on short desktop screens
+At 1280x720 the painted banner (128-140 px), a second command toolbar and generous top spacing pushed the editor down: at 125% text the bill title sat at y 493, the action bar at 349-415, and the legislative text box at y 633-813, while the visible scroll column ended at y 669. Only 36 px of the text box showed; at 100% text 104 px of the 180 px box showed. Browser zoom at 1440x900/125% produces the same 720 px tall column.
+
+**Fix (short heights up to 820 px, width 1000 px and up):** the painted banner keeps its painting and title as a one-row masthead (kicker + "Write the law"), the duplicate subtitle hides as it already does on the Stories screen at short heights, padding and gaps tighten, the Draft columns use a 24 px gap, and the Draft saved-draft rows keep their earlier fix. Font sizes still follow the player's text-size setting (banner title 23 px × text scale: 23 px at 100%, 28.75 px at 125%; the text box and labels keep their base sizes). At 1440x900 the full banner and spacing are unchanged.
+
+| Config | Base banner / text box (visible column) | After banner / text box | Result |
+|---|---|---|---|
+| 1280x720, 100% | 128 px / 567-747 (end 671) | 39 px / 398-578 | whole title, text box, status and action bar visible |
+| 1280x720, 125% | 140 px / 633-813 (end 669) | 46 px / 453-633 | whole title, text box, status and action bar visible |
+| 1440x900, 100% | 128 px / 567-792 (end 851) | unchanged | already fit; kept |
+| 1440x900, 125% | 140 px / 606-831 (end 849) | unchanged | already fit; kept |
+
+At 1280x720/125% the title is now at y 327-370, the status line at 267-295 and the action bar at 215-263, all inside the first screen. The banner remains visible with its painting and the title "Write the law".
+
+### 6. Legislature: misaligned committee rows and a squeezed sponsor line in Chamber business
+- **Committees:** each card is a flex column with its "Members (N)" disclosure directly after the content. When one card in the row also carried a "You sit on this committee" badge, its disclosure dropped below the others. At 1280x720/125% the first row spread was 50 px; at 1440x900/125% it was 69 px (and 53 px in the second row).
+- **Chamber business (CH70 B):** the narrow side column used a two-column grid with the **Project vote** button beside the title, leaving only 156 px for the bill name and sponsor. At 125% text "Maya Walker (R) · Labor & Human Services" wrapped into a three-line sliver (94 px tall at 1280x720, 68 px at 1440x900), and the stage chip sat under it while the button floated at the top right.
+
+**Fix:** the committee card's Members disclosure takes the remaining space above it (`margin-top: auto`), so every card in a row keeps its disclosure on the same bottom edge. In the CH70 B business row the title and sponsor take the full row width; stage and projection share the next row and **Project vote** sits below them, left-aligned.
+
+| Config | Committee Members spread (base -> after) | Business row main width (base -> after) | Button below title |
+|---|---|---|---|
+| 1280x720, 100% | 47 px / 17 px -> 0 / 0 px | 173 -> 270 px (row 270) | yes |
+| 1280x720, 125% | 50 px / 17 px -> 0 / 0 px | 156 -> 270 px (row 270) | yes |
+| 1440x900, 100% | 65 px / 54 px -> 0 / 0 px | 182 -> 279 px (row 279) | yes |
+| 1440x900, 125% | 69 px / 53 px -> 0 / 0 px | 165 -> 279 px (row 279) | yes |
+
 ## Keyboard navigation and controls (verified unchanged/working)
 
 - Tab walks (focus ring, inside the main viewport, clear of the command bar) with **0 bad stops** in every config: Draft editor 20 stops, Draft analysis 21, Draft final check 22, Laws 16, Legislature after filing 32, Legislature with routine business and division names open 36. The base also passed these walks; the fix keeps them.
@@ -90,9 +119,9 @@ The same keyboard action sequence runs in "before" and "after". At every checkpo
 | Fixture | 682706 | `26fee7d8` | 171745182 | `ba64f77f` |
 | Draft analyzed | 682706 | `26fee7d8` | 171745182 | `af381be4` |
 | Bill filed | 683195 | `ad8fa1b5` | 171745182 | `9856ee02` |
-| Final (saved drafts, accepted revision) | 683255 | `8a8a6c94` | 171745182 | `5e4a9748` |
+| Final (saved drafts removed, accepted revision) | 683109 | `674adaa1` | 171745182 | `e43fe0f2` |
 
-These values are identical in all four configs and in both before/after runs. The fix is presentation-only. The extra long-title save check runs after the final checkpoint and uses the same actions in both modes.
+These values are identical in all four configs and in both before/after runs. The fix is presentation-only. The extra delete-last and long-title save checks run after the final checkpoint and use the same actions in both modes.
 
 ## How to reproduce
 
@@ -106,12 +135,14 @@ node tests/chamber-ch70-desktop.test.js
 
 ## Evidence
 
-- `receipt.json` — 282 checks, 0 failures, full before/after measurements for all four configs.
-- `shots/before/` and `shots/after/` — 40 screenshots (Draft editor/saved drafts/analysis/final check, Legislature after filing / campaign open / profile drawer, Laws top and detail bottom).
+- `receipt.json` — 308 checks, 0 failures, full before/after measurements for all four configs.
+- `shots/before/` and `shots/after/` — 46 screenshots (Draft editor/saved drafts/analysis/final check, Legislature after filing / campaign open / profile drawer, Laws top and detail bottom).
 - `SHA256SUMS.txt` — checksums of the evidence files.
 
 ## Notes and limits
 
 - Shared navigation, History, Courts and Energy were not edited. CH149's `snap()/restore()` and `ch149-interface-refinement.*` were not modified; the CH151 script wraps `render()` after CH149 and only acts on the three owned screens.
 - The CH151 stylesheet and script are loaded last in `desktop-preview/index.html`; both new files are in the runtime inventory and the launcher pin in `desktop-preview/tools/runtime-profile/launch.cjs` was refreshed (2089 entries).
+- The Draft banner subtitle ("Draft, analyze and introduce bills. Every provision is explained, costed and counted.") is hidden only at short desktop heights (up to 820 px), the same treatment the Stories banner already uses; it returns at 1440x900. The banner title, kicker and painting stay visible.
+- Observed but not edited (shared shell, owned by another lane): the floating "Open your desk" button from `shellDecH` overlaps the bottom-left of the Laws list and other screens at 1280x720 with 125% text. It belongs to the shared command bar, so it was left for its owner.
 - Not merged; draft PR only. Owner review and merge decision remain with the owner.

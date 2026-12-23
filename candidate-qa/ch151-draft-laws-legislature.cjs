@@ -19,10 +19,10 @@ const CONFIGS = [
 ];
 const keyOf = c => `${c.W}x${c.H}-ts${c.ts}`;
 const SHOTS = {
-  "1280x720-ts100": { before: ["draft-saved", "draft-review", "legislature-after-file", "laws"], after: ["draft-saved", "draft-review", "legislature-after-file", "laws"] },
+  "1280x720-ts100": { before: ["draft-editor", "draft-saved", "draft-review", "legislature-after-file", "laws"], after: ["draft-editor", "draft-saved", "draft-review", "legislature-after-file", "laws"] },
   "1280x720-ts125": { before: ["draft-editor", "draft-saved", "draft-analysis", "draft-review", "legislature-after-file", "legislature-campaign", "legislature-profile", "laws", "laws-detail-bottom"], after: ["draft-editor", "draft-saved", "draft-analysis", "draft-review", "legislature-after-file", "legislature-campaign", "legislature-profile", "laws", "laws-detail-bottom"] },
-  "1440x900-ts100": { before: ["draft-review", "legislature-after-file", "laws"], after: ["draft-review", "legislature-after-file", "laws"] },
-  "1440x900-ts125": { before: ["draft-review", "legislature-after-file", "laws", "laws-detail-bottom"], after: ["draft-review", "legislature-after-file", "laws", "laws-detail-bottom"] }
+  "1440x900-ts100": { before: ["draft-editor", "draft-review", "legislature-after-file", "laws"], after: ["draft-editor", "draft-review", "legislature-after-file", "laws"] },
+  "1440x900-ts125": { before: ["draft-editor", "draft-review", "legislature-after-file", "laws", "laws-detail-bottom"], after: ["draft-editor", "draft-review", "legislature-after-file", "laws", "laws-detail-bottom"] }
 };
 const checks = [], failures = [], shots = [], results = {};
 function check(name, cond, detail) {
@@ -239,6 +239,19 @@ async function runMode(browser, cfg, mode) {
   await sig("fixture");
 
   /* ---------------- Draft: editor ---------------- */
+  res.editorGeom = await p.evaluate(() => {
+    const R = s => { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(); return { top: Math.round(r.top), bottom: Math.round(r.bottom), left: Math.round(r.left), right: Math.round(r.right), w: Math.round(r.width), h: Math.round(r.height) }; };
+    const m = document.querySelector(".main").getBoundingClientRect();
+    const banner = document.querySelector("main.view > header.scene"), h2 = banner && banner.querySelector(".scene-heading h2"), tx = document.querySelector("#tx"), ldf = document.querySelector(".draft-editor .dfl");
+    const btns = [...document.querySelectorAll(".draft-actions button, .draft-actions select")].map(b => { const r = b.getBoundingClientRect(); return { t: (b.textContent || "").trim().replace(/\s+/g, " ").slice(0, 24) || b.getAttribute("aria-label") || "", top: Math.round(r.top), bottom: Math.round(r.bottom), h: Math.round(r.height), inVp: r.top >= m.top - 1 && r.bottom <= m.bottom + 1 && r.width > 0 }; });
+    const h2s = h2 ? getComputedStyle(h2) : null;
+    return {
+      main: { top: Math.round(m.top), bottom: Math.round(m.bottom) }, banner: R("main.view > header.scene"),
+      bannerTitle: h2 ? { t: h2.textContent.trim(), fs: parseFloat(h2s.fontSize), visible: getComputedStyle(h2).display !== "none" && getComputedStyle(h2).visibility !== "hidden" && !!h2.getClientRects().length } : null,
+      ttl: R("#ttl"), tx: R("#tx"), txFont: tx ? parseFloat(getComputedStyle(tx).fontSize) : null, labelFont: ldf ? parseFloat(getComputedStyle(ldf).fontSize) : null,
+      actions: R(".draft-actions"), btns, dst: R("#dst")
+    };
+  });
   await shot(p, mode, cfg, "draft-editor");
   res.savedRows = await savedRowsFn(p);
   res.clips.draftEditor = await scanClipsFn(p);
@@ -279,6 +292,21 @@ async function runMode(browser, cfg, mode) {
   /* ---------------- Legislature: after filing ---------------- */
   await p.waitForTimeout(450);
   res.stg = await stgFn(p);
+  res.commAlign = await p.evaluate(() => {
+    const rows = new Map();
+    for (const c of document.querySelectorAll("main.view .lgx-committee")) {
+      const d = c.querySelector(".lgx-member-list"); if (!d || !d.getClientRects().length || d.closest("[hidden]")) continue;
+      const cr = c.getBoundingClientRect(), dr = d.getBoundingClientRect(), k = Math.round(cr.top / 5);
+      if (!rows.has(k)) rows.set(k, []);
+      rows.get(k).push({ cardTop: Math.round(cr.top), mlTop: Math.round(dr.top), mlBottom: Math.round(dr.bottom), badge: !!c.querySelector(".lgx-badge") });
+    }
+    return [...rows.values()].map(items => ({ n: items.length, spread: Math.max(...items.map(x => x.mlBottom)) - Math.min(...items.map(x => x.mlBottom)), badges: items.filter(x => x.badge).length, items }));
+  });
+  res.bizRows = await p.evaluate(() => [...document.querySelectorAll("main.view .lgx-biz-row")].map(r => {
+    const rr = r.getBoundingClientRect(), m = r.querySelector(".lgx-biz-main"), b = r.querySelector(".lgx-btn");
+    const mr = m ? m.getBoundingClientRect() : null, br = b ? b.getBoundingClientRect() : null;
+    return { rowW: Math.round(rr.width), mainW: mr ? Math.round(mr.width) : null, mainH: mr ? Math.round(mr.height) : null, mainBottom: mr ? Math.round(mr.bottom) : null, btnTop: br ? Math.round(br.top) : null, btnRight: br ? Math.round(br.right) : null, rowRight: Math.round(rr.right), btnBelow: !!(mr && br && br.top >= mr.bottom - 1), overlaps: !!(mr && br && br.left < mr.right - 1 && br.top < mr.bottom - 1) };
+  }));
   await p.evaluate(() => { const m = document.querySelector(".main"); m.scrollTop = 0; });
   await p.waitForTimeout(160);
   await shot(p, mode, cfg, "legislature-after-file");
@@ -439,6 +467,13 @@ async function runMode(browser, cfg, mode) {
       if (k === "1280x720-ts125") check(`[${k}] base saved-draft actions stack proven`, !!openRowB && openRowB.sameLine === false, openRowB);
       check(`[${k}] Draft saved-draft actions stay on one line`, !!openRowA && openRowA.sameLine === true && openRowA.insideRow && openRowA.btns.length === 2, openRowA);
       check(`[${k}] Draft saved-draft rows after Save keep actions on one line`, (A.savedRowsAfterSave || []).every(r => r.sameLine && r.insideRow), A.savedRowsAfterSave);
+      const EG = A.editorGeom, inMain = (r, pad) => !!r && !!EG && r.top >= EG.main.top - 1 && r.bottom <= EG.main.bottom - pad;
+      check(`[${k}] Draft editor shows the title, the whole legislative text box and the action bar in the first screen`, !!EG && inMain(EG.ttl, 2) && inMain(EG.tx, 2) && EG.tx.h >= 150 && inMain(EG.actions, 2) && inMain(EG.dst, 2) && EG.btns.length === 4 && EG.btns.every(b => b.inVp && b.h >= 28), EG && { main: EG.main, ttl: EG.ttl, tx: EG.tx, actions: EG.actions, dst: EG.dst, btns: EG.btns });
+      check(`[${k}] Draft banner keeps its painted title visible in the compact layout`, !!EG && !!EG.bannerTitle && EG.bannerTitle.visible && EG.bannerTitle.t === "Write the law" && EG.banner && EG.banner.h >= 30 && EG.banner.h <= 145, EG && { banner: EG.banner, title: EG.bannerTitle });
+      check(`[${k}] Draft editor keeps the base text sizes (before = after)`, !!B.editorGeom && !!EG && B.editorGeom.txFont === EG.txFont && B.editorGeom.labelFont === EG.labelFont, { b: B.editorGeom && [B.editorGeom.txFont, B.editorGeom.labelFont], a: EG && [EG.txFont, EG.labelFont] });
+      if (k === "1280x720-ts100" || k === "1280x720-ts125") check(`[${k}] base Draft editor cuts off the legislative text box proven`, !!B.editorGeom && B.editorGeom.tx.bottom > B.editorGeom.main.bottom + 20, B.editorGeom && { main: B.editorGeom.main, tx: B.editorGeom.tx });
+      if (k === "1280x720-ts125") check(`[${k}] Draft banner headline still follows the text-size setting (125/100 = 1.25)`, Math.abs(EG.bannerTitle.fs / results["1280x720-ts100"].after.editorGeom.bannerTitle.fs - 1.25) < 0.01, { fs125: EG.bannerTitle.fs, fs100: results["1280x720-ts100"].after.editorGeom.bannerTitle.fs });
+      if (k === "1440x900-ts125") check(`[${k}] Draft banner headline still follows the text-size setting at 1440x900 (125/100 = 1.25)`, Math.abs(EG.bannerTitle.fs / results["1440x900-ts100"].after.editorGeom.bannerTitle.fs - 1.25) < 0.01, { fs125: EG.bannerTitle.fs, fs100: results["1440x900-ts100"].after.editorGeom.bannerTitle.fs });
       check(`[${k}] Draft saved-draft rows with a long title keep actions on one line without overflow`, (A.longSavedRows || []).length >= 1 && A.longSavedRows.every(r => r.sameLine && r.insideRow), A.longSavedRows);
       check(`[${k}] Draft Save with a long title focuses the new saved draft Open button`, okFocus(A.longSavedFocus, a => a.tag === "BUTTON" && a.txt === "Open" && a.inMain && a.fv && a.ring && a.inVp), A.longSavedFocus);
       /* Draft focus recovery */
@@ -484,6 +519,10 @@ async function runMode(browser, cfg, mode) {
       /* Legislature: details and division */
       check(`[${k}] Routine business toggles and keeps focus`, !!(A.routineFocus && A.routineOpen && A.routineOpen.open && A.routineFocus.tag === "SUMMARY" && A.routineOpen.rows > 0), { f: A.routineFocus, s: A.routineOpen });
       check(`[${k}] every bill card stage tracker is fully visible (no clipping, no overlap)`, Array.isArray(A.stgAll) && A.stgAll.length >= 1 && A.stgAll.every(c => c.spans === 5 && c.clipped.length === 0 && c.overlap === 0 && c.inCard), A.stgAll);
+      check(`[${k}] committee cards in each row align their Members disclosure on one bottom edge`, Array.isArray(A.commAlign) && A.commAlign.length >= 1 && A.commAlign.every(r => r.n >= 2 && r.spread <= 1), A.commAlign);
+      if (k === "1280x720-ts125") check(`[${k}] base committee rows misalign Members disclosure proven`, Array.isArray(B.commAlign) && B.commAlign.some(r => r.badges > 0 && r.spread > 10), B.commAlign);
+      check(`[${k}] Chamber business rows give title and sponsor the full width with Project vote below`, Array.isArray(A.bizRows) && A.bizRows.length >= 1 && A.bizRows.every(r => r.mainW >= r.rowW - 2 && r.btnBelow && !r.overlaps && r.btnRight <= r.rowRight + 1), A.bizRows);
+      if (k === "1280x720-ts125") check(`[${k}] base Chamber business row squeezes the sponsor beside the button proven`, Array.isArray(B.bizRows) && B.bizRows.some(r => r.mainW < r.rowW - 30 && !r.btnBelow), B.bizRows);
       check(`[${k}] recorded division opens and keeps focus on its summary`, !!(A.divisionFocus && A.divisionLoaded && A.divisionLoaded.open && A.divisionLoaded.search && A.divisionLoaded.names > 0 && A.divisionFocus.tag === "SUMMARY"), { f: A.divisionFocus, d: A.divisionLoaded });
       check(`[${k}] division name search filters in place and keeps focus`, !!A.voteSearch && A.voteSearch.active === true && A.voteSearch.shown > 0 && A.voteSearch.shown < (A.divisionLoaded ? A.divisionLoaded.names : 0), A.voteSearch);
       /* Laws */
