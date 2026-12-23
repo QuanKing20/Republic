@@ -227,7 +227,7 @@ function bOpen(){const l=exLv();if(!l)return;const E=G.ex;E.bd=E.bd||{};if(E.bd[
 function bsup(m,req,l){const c=chief(l),P=[],steps=BAREA.map(k=>req[k]),net=steps.reduce((a,x)=>a+x,0),left=m.ideo<0;
  P.push(["Party",m.p==c.p?.8*(.6+m.loy*.8):-.5]);P.push(["Priorities",BAREA.reduce((a,k)=>a+(k=="inf"?.08:left?.16:-.16)*req[k],0)]);
  const pe=m.cat&&req[m.cat]!=null?(req[m.cat]>0?.5*Math.min(req[m.cat],2):req[m.cat]<0?.7*req[m.cat]:0):0;P.push(["Their pet issue",pe]);
- P.push(["Deficit worries",left?0:-.22*Math.max(0,net-1)]);if(c.P)P.push(["Your standing with them",cl(m.rel/55,-1,1)]);P.push(["Local politics",(hn(m.id,G.n.q)-.5)*.5]);
+ P.push(["Deficit worries",left?0:-.22*Math.max(0,net)]);if(c.P)P.push(["Your standing with them",cl(m.rel/55,-1,1)]);P.push(["Local politics",(hn(m.id,G.n.q)-.5)*.5]);
  return{x:P.reduce((a,t)=>a+t[1],0),P}}
 // Nebraska has one chamber. A state budget is voted in the chambers the state actually has; the federal budget uses both.
 function bTally(){const B=G.ex.bud,l=B.l,r={ch:{},ok:true,hold:[]};for(const ch of chs(l==="F")){const M=members(ch).filter(m=>!m.P),z=M.map(m=>[m,bsup(m,B.req,l).x]);const y=z.filter(x=>x[1]>0).length+(G.off>=0&&pch()==ch?1:0);r.ch[ch]={y,n:M.length-y,tot:M.length,ok:y>M.length/2};if(!r.ch[ch].ok)r.ok=false;
