@@ -1,0 +1,533 @@
+"use strict";
+// CH151 Draft, Laws and Legislature interface verifier.
+// Runs every requested desktop size (1280x720, 1440x900) with normal (100%)
+// and enlarged (125%) text. Each config opens the SAME fixture twice:
+// "before" (CH151 stylesheet disabled, CH151 focus script skipped) and "after"
+// (the build), so the receipt holds exact before/after geometry, keyboard
+// behavior, screenshots, defects proven in the base, and presentation-only
+// parity (save text, RNG state and view text after the same action sequence).
+const fs = require("node:fs"), path = require("node:path"), { chromium } = require("playwright");
+const root = path.resolve(process.argv[2] || "desktop-preview");
+const out = path.resolve(process.argv[3] || "docs/ch151-draft-laws-legislature/shots");
+const receiptPath = path.resolve(process.argv[4] || "docs/ch151-draft-laws-legislature/receipt.json");
+const server = require(path.join(root, "tools/runtime-profile/launch.cjs")).start(root, { desktop: true, testPort: 48051 });
+const CONFIGS = [
+  { W: 1280, H: 720, ts: 100 },
+  { W: 1280, H: 720, ts: 125 },
+  { W: 1440, H: 900, ts: 100 },
+  { W: 1440, H: 900, ts: 125 }
+];
+const keyOf = c => `${c.W}x${c.H}-ts${c.ts}`;
+const SHOTS = {
+  "1280x720-ts100": { before: ["draft-saved", "draft-review", "legislature-after-file", "laws"], after: ["draft-saved", "draft-review", "legislature-after-file", "laws"] },
+  "1280x720-ts125": { before: ["draft-editor", "draft-saved", "draft-analysis", "draft-review", "legislature-after-file", "legislature-campaign", "legislature-profile", "laws", "laws-detail-bottom"], after: ["draft-editor", "draft-saved", "draft-analysis", "draft-review", "legislature-after-file", "legislature-campaign", "legislature-profile", "laws", "laws-detail-bottom"] },
+  "1440x900-ts100": { before: ["draft-review", "legislature-after-file", "laws"], after: ["draft-review", "legislature-after-file", "laws"] },
+  "1440x900-ts125": { before: ["draft-review", "legislature-after-file", "laws", "laws-detail-bottom"], after: ["draft-review", "legislature-after-file", "laws", "laws-detail-bottom"] }
+};
+const checks = [], failures = [], shots = [], results = {};
+function check(name, cond, detail) {
+  checks.push({ name, ok: !!cond, ...(detail !== undefined ? { detail } : {}) });
+  if (!cond) { failures.push({ name, detail }); console.log("FAIL", name, detail !== undefined ? JSON.stringify(detail).slice(0, 500) : ""); }
+}
+
+const FIXTURE = c => {
+  newGame({ st: "OH", pt: "D", sd: 45123, ix: -40, se: "comp", nm: "CH151 QA", start: "office", pri: ["edu", "hlt"] });
+  G.intro = 0; MN.on = 0; G.n.q = 20;
+  const h = G.S[G.home];
+  const mk = (text, title, o) => {
+    o = o || {};
+    const pr = parse(text, h, false);
+    if (pr.bad.length) throw Error("bad parse " + title + ": " + JSON.stringify(pr.bad));
+    if (o.mod) o.mod(pr.P);
+    const L = enact(h, { p: pr.P, dl: o.dl || 0 }, title, o.q == null ? G.n.q : o.q);
+    if (o.after) o.after(L);
+    return L;
+  };
+  const L1 = mk("Spend $200 million on education. Raise the minimum wage by $1.", "Classroom Capacity and Wage Act", { q: 17 });
+  const L2 = mk("Spend $100 million on education in 2 years.", "School Construction Bond Act", { q: 19 });
+  const L3 = mk("Pay $500 a year to every veteran.", "Veterans Benefit Act", { q: 13, mod: P => { P[0].len = 6; } });
+  const L4 = mk("Cap rent increases at 3%.", "Tenant Stability Act", { q: 18, after: L => { L.items[0].st = "enj"; L.items[0].blk = [{ c: 1, m: "enj" }]; } });
+  const L5 = mk("Spend $20 million on infrastructure.", "Groundwater Protection Act", { q: 12, after: L => repealLaw(h, L.id) });
+  const L6 = mk("Raise the income tax by 1 point on incomes over $200,000. Spend $150 million on healthcare.", "Fair Share Health Act", { q: 16 });
+  try { sched(h, G.n.q); } catch (e) {}
+  L4.items[0].st = "enj"; L4.items[0].blk = [{ c: 1, m: "enj" }];
+  G.snap = [{ q: 17, t: "Classroom Capacity and Wage Act", iss: ["edu"], u: h.u, pov: h.pov, h: h.h, nu: G.n.u, id: 9001, scope: "S", state: G.home, lawRef: L1.id, w: 0.4, rx: [], lg: { 6: { du: -0.2, dp: 0.1, dh: -0.02, ev: { n: 1, why: ["Small sample."] } } } }];
+  G.nlaws = [{ q: 16, t: "Fair Share Health Act", iss: ["hlt"], u: h.u, pov: h.pov, h: h.h, nu: G.n.u, id: 9003, scope: "S", state: G.home, lawRef: L6.id, w: -0.2, rx: ["Business groups objected."], lg: {} }];
+  G.drafts = [
+    { id: 1, t: "Classroom Capacity Act of the Current Session", x: "Spend $200 million on education. Raise the minimum wage by $1.", ch: "SH", q: 18 },
+    { id: 2, t: "Rural Transit Authority Act", x: "Spend $40 million on infrastructure.", ch: "SH", q: 19 }
+  ];
+  try {
+    const m = members("SH"), y = m.slice(0, 52).map(x => x.id), n = m.slice(52, 95).map(x => x.id), nv = m.slice(95).map(x => x.id), b = G.bills[0];
+    if (b) { b.rcl = { q: qlab(G.n.q - 1), ch: "SH", kind: "Passage", y, n, p: [], nv }; b.rc = [{ q: qlab(G.n.q - 1), ch: "SH", kind: "Passage" }]; }
+  } catch (e) {}
+  stSet("sc", 100, true); stSet("ts", c.ts, true);
+  TTL = "Classroom Capacity Act of the Current Session"; TXT = "Spend $200 million on education. Raise the minimum wage by $1."; DR = null; DRC = 0; DFID = 1; TTLX = 0;
+  tab = "Draft"; PRO = null; HLP = 0; MNU = 0; render();
+};
+
+async function openCareer(browser, cfg, mode) {
+  const ctx = await browser.newContext({ viewport: { width: cfg.W, height: cfg.H } });
+  if (mode === "before") await ctx.addInitScript(() => { window.__ch151Focus = true; });
+  const p = await ctx.newPage();
+  const errors = [];
+  p.on("pageerror", e => errors.push(String(e)));
+  p.on("response", r => { if (r.status() >= 400) errors.push(r.status() + " " + r.url()); });
+  await p.goto(server.url);
+  await p.waitForFunction(() => typeof newGame === "function" && (typeof SB === "undefined" || !SB.enabled || (SB.ready && !SB.pending && !SB.busy)));
+  await p.evaluate(FIXTURE, { ts: cfg.ts });
+  await p.evaluate(() => document.fonts.ready);
+  await p.waitForTimeout(400);
+  if (mode === "before") {
+    const st = await p.evaluate(() => {
+      const sheet = [...document.styleSheets].find(s => s.href && new URL(s.href).pathname.endsWith("/src/ch151-focus.css"));
+      if (!sheet) throw Error("CH151 stylesheet missing");
+      sheet.disabled = true;
+      return { disabled: sheet.disabled, flag: window.__ch151Focus === true, script: !!document.querySelector('script[src="src/ch151-focus.js"]') };
+    });
+    if (!st.disabled || !st.flag || !st.script) throw Error("before setup failed: " + JSON.stringify(st));
+    await p.waitForTimeout(150);
+  } else {
+    const st = await p.evaluate(() => {
+      const sheet = [...document.styleSheets].find(s => s.href && new URL(s.href).pathname.endsWith("/src/ch151-focus.css"));
+      return { sheet: !!sheet, enabled: sheet ? !sheet.disabled : false, flag: window.__ch151Focus === true, script: !!document.querySelector('script[src="src/ch151-focus.js"]') };
+    });
+    if (!st.sheet || !st.enabled || !st.flag || !st.script) throw Error("after setup failed: " + JSON.stringify(st));
+  }
+  return { ctx, p, errors };
+}
+
+const activeFn = p => p.evaluate(() => {
+  const a = document.activeElement, m = document.querySelector(".main"), mr = m ? m.getBoundingClientRect() : null, bar = document.getElementById("bar"), br = bar ? bar.getBoundingClientRect() : null, v = document.querySelector("main.view");
+  if (!a) return null;
+  const s = getComputedStyle(a), r = a.getBoundingClientRect();
+  const txt = (a.getAttribute("aria-label") || a.textContent || "").trim().replace(/\s+/g, " ").slice(0, 60);
+  const ring = (s.outlineStyle !== "none" && parseFloat(s.outlineWidth) >= 1.2) || s.boxShadow !== "none";
+  return {
+    tag: a.tagName, id: a.id, cls: String(a.className).slice(0, 40), aria: a.getAttribute("aria-label"), txt,
+    inMain: !!(a.closest && a.closest("main.view")), inRail: !!(a.closest && a.closest(".rail")), inDialog: !!(a.closest && a.closest(".drawer, dialog")),
+    fv: a.matches(":focus-visible"), ring, connected: a.isConnected,
+    inVp: !!(mr && r.top >= mr.top - 1 && r.bottom <= mr.bottom + 1 && r.left >= mr.left - 1 && r.right <= mr.right + 1),
+    underBar: !!(br && mr && br.height > 0 && r.bottom > br.top + 1 && r.top < br.bottom - 1 && r.bottom > mr.top),
+    screen: v ? v.dataset.screen : null
+  };
+});
+
+async function press(p, sel, key = "Enter", wait = 450) {
+  const ok = await p.evaluate(s => {
+    const e = s.startsWith("$") ? [...document.querySelectorAll("main.view button")].find(b => (b.textContent || "").replace(/\s+/g, " ").trim() === s.slice(1) && b.getClientRects().length && getComputedStyle(b).visibility !== "hidden" && !b.closest("[hidden]")) : document.querySelector(s);
+    if (!e) return false;
+    e.scrollIntoView({ block: "center" });
+    e.focus();
+    return true;
+  }, sel);
+  if (!ok) throw Error("missing control " + sel);
+  await p.keyboard.press(key);
+  await p.waitForTimeout(wait);
+  return activeFn(p);
+}
+
+const stateSigma = p => p.evaluate(() => {
+  const h = s => { let x = 0x811c9dc5; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 0x01000193); } return (x >>> 0).toString(16); };
+  const s = saveText(), v = document.querySelector("main.view");
+  return { saveLen: s.length, saveHash: h(s), rng: typeof R !== "undefined" ? R : null, viewHash: h((v ? v.textContent : "").replace(/\s+/g, " ").trim()), tab: typeof tab !== "undefined" ? tab : null };
+});
+
+async function shot(p, mode, cfg, tag) {
+  const k = keyOf(cfg), m = SHOTS[k];
+  if (!m || !m[mode] || !m[mode].includes(tag)) return;
+  const dir = path.join(out, mode);
+  fs.mkdirSync(dir, { recursive: true });
+  const file = path.join(dir, `${k}-${tag}.png`);
+  await p.screenshot({ path: file });
+  shots.push({ mode, cfg: k, tag, file: `${mode}/${path.basename(file)}` });
+}
+
+async function walk(p, label) {
+  await p.evaluate(() => { const m = document.getElementById("main-content"); if (m) { m.focus(); m.scrollIntoView({ block: "start" }); } });
+  await p.waitForTimeout(140);
+  const stops = [];
+  for (let i = 0; i < 140; i++) {
+    await p.keyboard.press("Tab");
+    await p.waitForTimeout(14);
+    const a = await activeFn(p);
+    if (!a) break;
+    if (!a.inMain) { stops.push({ out: true, ...a }); break; }
+    stops.push(a);
+  }
+  const inMain = stops.filter(s => !s.out);
+  const bad = inMain.filter(s => !s.ring || !s.inVp || s.underBar);
+  return { label, stops: inMain.length, bad: bad.slice(0, 5), badCount: bad.length };
+}
+
+/* Clipping scan: horizontally clipped controls/text, view overflow. */
+const scanClipsFn = p => p.evaluate(() => {
+  const v = document.querySelector("main.view"), m = document.querySelector(".main"), mainOver = m.scrollWidth - m.clientWidth, viewOver = v.scrollWidth - v.clientWidth;
+  const vis = e => { const s = getComputedStyle(e), r = e.getBoundingClientRect(); return s.display !== "none" && s.visibility !== "hidden" && r.width > 0 && r.height > 0; };
+  const out = { mainOver, viewOver, own: [], anc: [] };
+  for (const e of v.querySelectorAll("*")) {
+    if (!vis(e) || e.closest("[hidden]") || e.closest("svg") || ["PATH", "SVG", "IMG", "CANVAS"].includes(e.tagName)) continue;
+    const s = getComputedStyle(e), r = e.getBoundingClientRect();
+    if ((s.overflowX === "hidden" || s.overflowX === "clip") && e.scrollWidth > e.clientWidth + 1 && !e.matches("input, textarea, select")) {
+      out.own.push({ tag: e.tagName, cls: String(e.className).slice(0, 36), cw: e.clientWidth, sw: e.scrollWidth, txt: (e.textContent || "").trim().replace(/\s+/g, " ").slice(0, 50) });
+    }
+    if (e.matches("button, a[href], summary, span, b, p, small, label, h2, h3, h4, li, td, dt, dd")) {
+      let a = e.parentElement;
+      while (a && a !== v && a !== document.body) {
+        const as = getComputedStyle(a);
+        if (as.overflowX !== "visible") {
+          const ar = a.getBoundingClientRect();
+          const scrollableX = (as.overflowX === "auto" || as.overflowX === "scroll") && a.scrollWidth > a.clientWidth + 1;
+          if (!scrollableX && (r.right > ar.right + 1 || r.left < ar.left - 1)) {
+            out.anc.push({ by: a.tagName + "." + String(a.className).slice(0, 24), tag: e.tagName, cls: String(e.className).slice(0, 30), txt: (e.textContent || "").trim().replace(/\s+/g, " ").slice(0, 40), r: [Math.round(r.left), Math.round(r.right)], ar: [Math.round(ar.left), Math.round(ar.right)] });
+            break;
+          }
+        }
+        a = a.parentElement;
+      }
+    }
+  }
+  return out;
+});
+
+const savedRowsFn = p => p.evaluate(() => {
+  const rows = [...document.querySelectorAll("main.view .row.n")].filter(r => r.querySelector('button[onclick^="dfOpen("]'));
+  const c = document.querySelector("main.view .c:has(.row.n)");
+  return rows.map(r => {
+    const btns = [...r.querySelectorAll("button")].map(b => { const q = b.getBoundingClientRect(); return { txt: b.textContent.trim(), top: Math.round(q.top), bottom: Math.round(q.bottom), left: Math.round(q.left), right: Math.round(q.right) }; });
+    const rr = r.getBoundingClientRect();
+    return { openNow: /open now/.test(r.textContent || ""), rowH: Math.round(rr.height), btns, sameLine: btns.length >= 2 && Math.max(...btns.map(b => b.top)) - Math.min(...btns.map(b => b.top)) <= 2, insideRow: btns.every(b => b.right <= rr.right + 1 && b.left >= rr.left - 1) };
+  });
+});
+
+const stgFn = p => p.evaluate(() => {
+  const card = document.querySelector("main.view .lgx-own .lgx-bill-card") || document.querySelector("main.view .lgx-bill-card");
+  if (!card) return null;
+  const stg = card.querySelector(".stg"); if (!stg) return null;
+  const cr = card.getBoundingClientRect();
+  const spans = [...stg.querySelectorAll("span")].map(s => { const q = s.getBoundingClientRect(), cs = getComputedStyle(s); return { t: s.textContent.trim(), x: Math.round(q.left), y: Math.round(q.top), r: Math.round(q.right), b: Math.round(q.bottom), w: Math.round(q.width), h: Math.round(q.height), cw: s.clientWidth, sw: s.scrollWidth, fs: cs.fontSize }; });
+  const clipped = spans.filter(s => s.sw > s.cw + 1).map(s => s.t);
+  let overlap = 0;
+  for (let i = 0; i < spans.length; i++) for (let j = i + 1; j < spans.length; j++) {
+    const a = spans[i], b = spans[j];
+    const sameRow = Math.abs(a.y - b.y) <= 3 && Math.abs(a.b - b.b) <= 3;
+    if (sameRow && Math.min(a.r, b.r) - Math.max(a.x, b.x) > 1) overlap++;
+  }
+  return { card: [Math.round(cr.left), Math.round(cr.right)], spans, clipped, overlap, inCard: spans.every(s => s.x >= cr.left - 1 && s.r <= cr.right + 1) };
+});
+
+const lawsGeomFn = p => p.evaluate(async () => {
+  const main = document.querySelector(".main"), wrap = document.querySelector("main.view .ch67-detail-wrap"), det = [...document.querySelectorAll("main.view .ch67-detail")].find(d => !d.hidden);
+  if (!wrap || !det) return null;
+  const get = () => {
+    const wr = wrap.getBoundingClientRect(), dr = det.getBoundingClientRect(), mr = main.getBoundingClientRect(), cs = getComputedStyle(wrap);
+    const btns = [...det.querySelectorAll(".ch67-actions button")].map(b => { const q = b.getBoundingClientRect(); return { txt: b.textContent.trim(), top: Math.round(q.top), bottom: Math.round(q.bottom), left: Math.round(q.left), right: Math.round(q.right) }; });
+    return { wrap: [Math.round(wr.top), Math.round(wr.bottom)], det: [Math.round(dr.top), Math.round(dr.bottom)], main: [Math.round(mr.top), Math.round(mr.bottom)], btns, overflowY: cs.overflowY, pos: cs.position, clientH: wrap.clientHeight, scrollH: wrap.scrollHeight, innerScroll: wrap.scrollHeight > wrap.clientHeight + 1, clippedInWrap: btns.filter(b => b.bottom > wr.bottom + 1 || b.right > wr.right + 1 || b.left < wr.left - 1).map(b => b.txt), clippedInDet: btns.filter(b => b.bottom > dr.bottom + 1 || b.right > dr.right + 1).map(b => b.txt) };
+  };
+  main.scrollTop = 0; await new Promise(r => setTimeout(r, 140));
+  const top = get();
+  main.scrollTop = main.scrollHeight; await new Promise(r => setTimeout(r, 160));
+  const bottom = get();
+  const visibleAtBottom = bottom.btns.every(b => b.top >= bottom.main[0] - 1 && b.bottom <= bottom.main[1] + 1);
+  return { top, bottom, visibleAtBottom };
+});
+
+async function runMode(browser, cfg, mode) {
+  const ui = await openCareer(browser, cfg, mode);
+  const p = ui.p, errors = ui.errors, k = keyOf(cfg), res = { cfg: k, mode, errors, focus: {}, sig: [], walks: {}, clips: {} };
+  const sig = async label => { res.sig.push({ label, ...(await stateSigma(p)) }); };
+  await sig("fixture");
+
+  /* ---------------- Draft: editor ---------------- */
+  await shot(p, mode, cfg, "draft-editor");
+  res.savedRows = await savedRowsFn(p);
+  res.clips.draftEditor = await scanClipsFn(p);
+  res.walks.draftEditor = await walk(p, "draft-editor");
+  await p.evaluate(() => { const m = document.querySelector(".main"); m.scrollTop = 0; });
+  await p.evaluate(() => { const r = [...document.querySelectorAll("main.view .row.n")].find(x => /open now|saved/.test(x.textContent || "")); if (r) r.scrollIntoView({ block: "center" }); });
+  await p.waitForTimeout(160);
+  await shot(p, mode, cfg, "draft-saved");
+
+  /* ---------------- Draft: analyze ---------------- */
+  res.focus.draftAnalyze = await press(p, "$Analyze bill", "Enter", 500);
+  res.clips.draftAnalysis = await scanClipsFn(p);
+  await shot(p, mode, cfg, "draft-analysis");
+  await sig("draftAnalyzed");
+  res.walks.draftAnalysis = await walk(p, "draft-analysis");
+  await p.evaluate(() => { const m = document.querySelector(".main"); m.scrollTop = 0; });
+
+  /* ---------------- Draft: review, return, file ---------------- */
+  res.focus.draftReview = await press(p, "#dbtn");
+  res.clips.draftReview = await scanClipsFn(p);
+  res.reviewGeom = await p.evaluate(() => {
+    const c = document.querySelector("main.view .dfconf"); if (!c) return null;
+    const btns = [...c.querySelectorAll("button")].map(b => { const q = b.getBoundingClientRect(); return { txt: b.textContent.trim(), w: Math.round(q.width), h: Math.round(q.height), top: Math.round(q.top), bottom: Math.round(q.bottom) }; });
+    const m = document.querySelector(".main").getBoundingClientRect();
+    return { btns, inMain: btns.every(b => b.top >= m.top - 1 && b.top < m.bottom && b.h >= 24) };
+  });
+  await shot(p, mode, cfg, "draft-review");
+  res.walks.draftReview = await walk(p, "draft-review");
+  res.focus.draftReturn = await press(p, "$Return to editing");
+  res.focus.draftReview2 = await press(p, "#dbtn");
+  res.focus.draftFile = await press(p, "$File this bill", "Enter", 900);
+  res.tabAfterFile = await p.evaluate(() => tab);
+  res.playerBills = await p.evaluate(() => G.bills.filter(b => b.sp.id === 0).map(b => ({ id: b.id, t: b.t, st: b.st })));
+  res.focus.fileMain = await activeFn(p);
+  await sig("filed");
+  res.clips.legislatureAfterFile = await scanClipsFn(p);
+
+  /* ---------------- Legislature: after filing ---------------- */
+  await p.waitForTimeout(450);
+  res.stg = await stgFn(p);
+  await p.evaluate(() => { const m = document.querySelector(".main"); m.scrollTop = 0; });
+  await p.waitForTimeout(160);
+  await shot(p, mode, cfg, "legislature-after-file");
+  res.walks.legislature = await walk(p, "legislature");
+  // chamber tab
+  res.focus.chamberTab = await press(p, "#lgx-tab-SS", "Enter", 500);
+  res.chvAfterTab = await p.evaluate(() => CHV);
+  res.focus.chamberTabBack = await press(p, "#lgx-tab-SH", "Enter", 500);
+  // filter select (decorator rebuilds the node)
+  await p.evaluate(() => { const s = document.querySelector("#lgx-filter"); s.scrollIntoView({ block: "center" }); s.focus(); });
+  await p.selectOption("#lgx-filter", "trust");
+  await p.waitForTimeout(600);
+  res.focus.filterTrust = await activeFn(p);
+  await p.selectOption("#lgx-filter", "party");
+  await p.waitForTimeout(600);
+  res.focus.filterParty = await activeFn(p);
+  // project vote
+  res.focus.projectVote = await press(p, "$Project vote", "Enter", 550);
+  // campaign toggle
+  res.focus.campaignOpen = await press(p, "$Run the campaign", "Enter", 600);
+  await p.evaluate(() => { const c = document.querySelector("main.view .lgx-own .lgx-bill-card"); if (c) c.scrollIntoView({ block: "start" }); });
+  await p.waitForTimeout(200);
+  res.clips.legislatureCampaign = await scanClipsFn(p);
+  await shot(p, mode, cfg, "legislature-campaign");
+  res.focus.campaignClose = await press(p, "$Close campaign", "Enter", 600);
+  // profile drawer: member link open -> Escape
+  res.drawerLink = await p.evaluate(() => { const b = [...document.querySelectorAll("main.view .lgx-link")].find(x => /openPro\(/.test(x.getAttribute("onclick") || "")); if (!b) return null; b.scrollIntoView({ block: "center" }); b.focus(); return { txt: b.textContent.trim(), oc: b.getAttribute("onclick") }; });
+  await p.keyboard.press("Enter"); await p.waitForTimeout(500);
+  res.focus.drawerOpen = await activeFn(p);
+  await p.waitForTimeout(200);
+  await shot(p, mode, cfg, "legislature-profile");
+  await p.keyboard.press("Escape"); await p.waitForTimeout(600);
+  res.focus.drawerCloseEsc = await activeFn(p);
+  // profile drawer: Open profile button -> Enter open -> X close
+  res.memberOpt = await p.evaluate(() => { const s = document.getElementById("lgx-member"); if (!s) return null; const o = [...s.options].find(x => x.value); s.value = o.value; return o.value; });
+  await press(p, "#lgx-profile", "Enter", 500);
+  res.focus.drawerOpenBtn = await activeFn(p);
+  res.focus.drawerCloseX = await press(p, ".drawer .x", "Enter", 600);
+  // routine details + recorded division
+  res.routine = await p.evaluate(() => { const s = [...document.querySelectorAll("main.view details.lgx-routine > summary")][0]; if (!s) return null; s.scrollIntoView({ block: "center" }); s.focus(); return s.textContent.trim().slice(0, 40); });
+  if (res.routine !== null) { await p.keyboard.press("Enter"); await p.waitForTimeout(250); res.routineFocus = await activeFn(p); res.routineOpen = await p.evaluate(() => { const d = document.querySelector("main.view details.lgx-routine"); const body = d && d.querySelector(".lgx-cards"); return { open: !!(d && d.open), rows: body ? body.children.length : 0 }; }); }
+  res.stgAll = await p.evaluate(() => [...document.querySelectorAll("main.view .lgx-bill-card")].filter(c => c.querySelector(".stg")).map(card => {
+    const stg = card.querySelector(".stg"), cr = card.getBoundingClientRect();
+    const spans = [...stg.querySelectorAll("span")].map(s => { const q = s.getBoundingClientRect(); return { t: s.textContent.trim(), y: Math.round(q.top), x: Math.round(q.left), r: Math.round(q.right), cw: s.clientWidth, sw: s.scrollWidth }; });
+    let ov = 0;
+    for (let i = 0; i < spans.length; i++) for (let j = i + 1; j < spans.length; j++) { const a = spans[i], b = spans[j]; if (Math.abs(a.y - b.y) <= 3 && Math.min(a.r, b.r) - Math.max(a.x, b.x) > 1) ov++; }
+    return { title: ((card.querySelector("h3,b,h4") || {}).textContent || "").trim().replace(/\s+/g, " ").slice(0, 40), spans: spans.length, clipped: spans.filter(s => s.sw > s.cw + 1).map(s => s.t), overlap: ov, inCard: spans.every(s => s.x >= cr.left - 1 && s.r <= cr.right + 1) };
+  }));
+  res.division = await p.evaluate(() => { const d = document.querySelector("main.view details.lgx-breakdown"); const s = d && d.querySelector("summary"); if (!s) return null; s.scrollIntoView({ block: "center" }); s.focus(); return s.textContent.trim(); });
+  if (res.division !== null) {
+    await p.keyboard.press("Enter"); await p.waitForTimeout(350);
+    res.divisionFocus = await activeFn(p);
+    res.divisionLoaded = await p.evaluate(() => { const d = document.querySelector("main.view details.lgx-breakdown"); const inp = d && d.querySelector(".lgx-vote-search"); return { open: !!(d && d.open), search: !!inp, names: d ? d.querySelectorAll(".lgx-names span").length : 0 }; });
+    if (res.divisionLoaded.search) {
+      await p.evaluate(() => { const i = document.querySelector("main.view details.lgx-breakdown .lgx-vote-search"); i.scrollIntoView({ block: "center" }); i.focus(); });
+      const nm = await p.evaluate(() => { const i = document.querySelector("main.view details.lgx-breakdown .lgx-vote-search"); return i.getAttribute("placeholder") || ""; });
+      await p.keyboard.type("Pat"); await p.waitForTimeout(250);
+      res.voteSearch = await p.evaluate(() => { const d = document.querySelector("main.view details.lgx-breakdown"), a = document.activeElement, st = d && d.querySelector("[role=status]"); return { active: a && a.classList.contains("lgx-vote-search"), status: st ? st.textContent : "", shown: d ? [...d.querySelectorAll(".lgx-names span")].filter(x => !x.hidden).length : -1 }; });
+      await p.keyboard.press("Control+A"); await p.keyboard.press("Backspace"); await p.waitForTimeout(200);
+    }
+  }
+  res.focus.drawerClosedEnd = await activeFn(p);
+  res.walks.legislatureEnd = await walk(p, "legislature-end");
+  await p.evaluate(() => { const m = document.querySelector(".main"); m.scrollTop = 0; });
+
+  /* ---------------- Laws ---------------- */
+  await p.evaluate(() => { tab = "Laws"; PRO = null; render(); const m = document.querySelector(".main"); if (m) m.scrollTop = 0; });
+  await p.waitForTimeout(500);
+  res.lawsGeom = await lawsGeomFn(p);
+  await p.evaluate(() => { const m = document.querySelector(".main"); m.scrollTop = 0; });
+  await p.waitForTimeout(200);
+  await shot(p, mode, cfg, "laws");
+  res.clips.laws = await scanClipsFn(p);
+  res.walks.laws = await walk(p, "laws");
+  await p.evaluate(() => { const m = document.querySelector(".main"); m.scrollTop = 0; });
+  // search
+  await p.evaluate(() => { const i = document.querySelector("#ch67-q"); i.scrollIntoView({ block: "center" }); i.focus(); });
+  await p.keyboard.type("health"); await p.waitForTimeout(300);
+  res.lawsSearch = await p.evaluate(() => { const i = document.querySelector("#ch67-q"), rows = [...document.querySelectorAll("main.view .ch67-row")].filter(r => !r.hidden && !r.closest("[hidden]")); return { val: i.value, focusId: document.activeElement.id, count: rows.length, status: (document.querySelector(".ch67-count") || {}).textContent || "", active: document.activeElement === i }; });
+  await p.keyboard.press("Control+A"); await p.keyboard.press("Backspace"); await p.waitForTimeout(300);
+  res.lawsSearchCleared = await p.evaluate(() => ({ val: document.querySelector("#ch67-q").value, focusId: document.activeElement.id, rows: [...document.querySelectorAll("main.view .ch67-row")].filter(r => !r.hidden && !r.closest("[hidden]")).length }));
+  await p.keyboard.type("zzzz"); await p.waitForTimeout(300);
+  res.lawsNoMatch = await p.evaluate(() => { const i = document.querySelector("#ch67-q"), rows = [...document.querySelectorAll("main.view .ch67-row")].filter(r => !r.hidden && !r.closest("[hidden]")); return { val: i.value, active: document.activeElement === i, count: rows.length, status: (document.querySelector(".ch67-count") || {}).textContent || "" }; });
+  res.clips.lawsNoMatch = await scanClipsFn(p);
+  await p.keyboard.press("Control+A"); await p.keyboard.press("Backspace"); await p.waitForTimeout(300);
+  // chip
+  res.lawsChip = await press(p, 'main.view .ch67-fc[data-f="susp"]', "Enter", 350);
+  res.lawsChipState = await p.evaluate(() => ({ on: document.querySelector('main.view .ch67-fc[data-f="susp"]').getAttribute("aria-pressed"), rows: [...document.querySelectorAll("main.view .ch67-row")].filter(r => !r.hidden && !r.closest("[hidden]")).map(r => r.textContent.replace(/\s+/g, " ").trim().slice(0, 30)), activeF: document.activeElement.getAttribute && document.activeElement.getAttribute("data-f") }));
+  await p.keyboard.press("Enter"); await p.waitForTimeout(300);
+  res.lawsChipOff = await p.evaluate(() => ({ on: document.querySelector('main.view .ch67-fc[data-f="susp"]').getAttribute("aria-pressed"), rows: [...document.querySelectorAll("main.view .ch67-row")].filter(r => !r.hidden && !r.closest("[hidden]")).length }));
+  // row select
+  res.lawsRow = await press(p, 'main.view .ch67-row[data-law="4"]', "Enter", 350);
+  res.lawsRowState = await p.evaluate(() => { const d = [...document.querySelectorAll("main.view .ch67-detail")].find(x => !x.hidden); return { title: d ? d.querySelector("h2").textContent.trim() : null, activeLaw: document.activeElement.getAttribute && document.activeElement.getAttribute("data-law") }; });
+  // details summary
+  res.lawsMore = await p.evaluate(() => { const s = document.querySelector("main.view details.ch67-more > summary"); if (!s) return null; s.scrollIntoView({ block: "center" }); s.focus(); return s.textContent.trim(); });
+  if (res.lawsMore !== null) { await p.keyboard.press("Enter"); await p.waitForTimeout(250); res.lawsMoreState = await p.evaluate(() => { const d = document.querySelector("main.view details.ch67-more"); return { open: !!(d && d.open), activeTag: document.activeElement.tagName, activeTxt: (document.activeElement.textContent || "").trim().slice(0, 40) }; }); await p.keyboard.press("Enter"); await p.waitForTimeout(200); }
+  await p.evaluate(() => { const m = document.querySelector(".main"); m.scrollTop = m.scrollHeight; });
+  await p.waitForTimeout(200);
+  await shot(p, mode, cfg, "laws-detail-bottom");
+  // screen-changing action from Laws detail
+  res.focus.lawsToLegislature = await press(p, "$Open the Legislature", "Enter", 700);
+  res.tabLawsGo = await p.evaluate(() => tab);
+
+  /* ---------------- Draft: saved drafts, accept revised ---------------- */
+  await p.evaluate(() => { tab = "Draft"; PRO = null; render(); const m = document.querySelector(".main"); if (m) m.scrollTop = 0; });
+  await p.waitForTimeout(500);
+  res.focus.draftSave = await press(p, 'button[onclick="dfSave()"]', "Enter", 500);
+  res.savedRowsAfterSave = await savedRowsFn(p);
+  res.focus.draftOpen = await press(p, 'button[onclick="dfOpen(1)"]', "Enter", 500);
+  res.focus.draftDelete = await press(p, 'button[onclick="dfDel(2)"]', "Enter", 500);
+  // Delete every remaining saved draft; the last delete must land on New draft.
+  const leftIds = await p.evaluate(() => (G.drafts || []).map(d => d.id));
+  res.deleteSteps = [];
+  for (const id of leftIds) {
+    const exists = await p.evaluate(i => { const b = document.querySelector(`button[onclick="dfDel(${i})"]`); if (!b) return false; b.scrollIntoView({ block: "center" }); b.focus(); return true; }, id);
+    if (!exists) continue;
+    await p.keyboard.press("Enter"); await p.waitForTimeout(500);
+    res.deleteSteps.push({ id, focus: await activeFn(p), left: await p.evaluate(() => (G.drafts || []).length) });
+  }
+  res.focus.draftDeleteLast = res.deleteSteps[res.deleteSteps.length - 1] || null;
+  res.focus.draftNew = await press(p, 'button[onclick="dfNew()"]', "Enter", 400);
+  await p.evaluate(() => { TTL = ""; TXT = "Spend $200 million on education. Declare pizza the state vegetable."; DR = null; DRC = 0; DFID = 0; render(); });
+  await p.waitForTimeout(400);
+  await press(p, "$Analyze bill", "Enter", 500);
+  res.acceptPresent = await p.evaluate(() => { const b = [...document.querySelectorAll("main.view button")].find(x => /Accept the revised bill/.test(x.textContent || "")); return !!b; });
+  res.focus.draftAccept = res.acceptPresent ? await press(p, "$Accept the revised bill", "Enter", 500) : null;
+  res.acceptState = await p.evaluate(() => ({ bad: DR && DR.bad ? DR.bad.length : null, acc: DR && DR.acc ? 1 : 0, dbtn: !!document.getElementById("dbtn") && !document.getElementById("dbtn").disabled }));
+  await sig("final");
+  res.finalSig = res.sig[res.sig.length - 1];
+  /* Long saved-draft title: rows keep their actions on one line without overflow. */
+  await p.evaluate(() => { TTL = "Statewide Rural Transit Authority and Capital Funding Act"; TXT = "Spend $40 million on infrastructure."; DR = null; DRC = 0; DFID = 0; render(); });
+  await p.waitForTimeout(400);
+  res.longSavedFocus = await press(p, 'button[onclick="dfSave()"]', "Enter", 500);
+  res.longSavedRows = await savedRowsFn(p);
+  res.clips.draftLongSaved = await scanClipsFn(p);
+  res.errors = errors;
+  await ui.ctx.close();
+  return res;
+}
+
+(async () => {
+  fs.mkdirSync(out, { recursive: true });
+  fs.mkdirSync(path.dirname(receiptPath), { recursive: true });
+  await server.listen();
+  const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM_EXECUTABLE || undefined, args: ["--no-sandbox"] });
+  try {
+    for (const cfg of CONFIGS) {
+      const k = keyOf(cfg);
+      console.log("== " + k);
+      const before = await runMode(browser, cfg, "before");
+      const after = await runMode(browser, cfg, "after");
+      results[k] = { before, after };
+      const B = before, A = after;
+      const okFocus = (a, pred) => !!a && a.tag !== "BODY" && pred(a);
+      check(`[${k}] no page errors`, B.errors.length === 0 && A.errors.length === 0, { b: B.errors, a: A.errors });
+      /* Draft saved rows */
+      const openRowB = (B.savedRows || []).find(r => r.openNow), openRowA = (A.savedRows || []).find(r => r.openNow);
+      if (k === "1280x720-ts125") check(`[${k}] base saved-draft actions stack proven`, !!openRowB && openRowB.sameLine === false, openRowB);
+      check(`[${k}] Draft saved-draft actions stay on one line`, !!openRowA && openRowA.sameLine === true && openRowA.insideRow && openRowA.btns.length === 2, openRowA);
+      check(`[${k}] Draft saved-draft rows after Save keep actions on one line`, (A.savedRowsAfterSave || []).every(r => r.sameLine && r.insideRow), A.savedRowsAfterSave);
+      check(`[${k}] Draft saved-draft rows with a long title keep actions on one line without overflow`, (A.longSavedRows || []).length >= 1 && A.longSavedRows.every(r => r.sameLine && r.insideRow), A.longSavedRows);
+      check(`[${k}] Draft Save with a long title focuses the new saved draft Open button`, okFocus(A.longSavedFocus, a => a.tag === "BUTTON" && a.txt === "Open" && a.inMain && a.fv && a.ring && a.inVp), A.longSavedFocus);
+      /* Draft focus recovery */
+      check(`[${k}] base Draft Analyze loses focus proven`, B.focus.draftAnalyze && B.focus.draftAnalyze.tag === "BODY", B.focus.draftAnalyze && B.focus.draftAnalyze.tag);
+      check(`[${k}] Draft Analyze keeps focus on the button`, okFocus(A.focus.draftAnalyze, a => a.tag === "BUTTON" && a.txt === "Analyze bill" && a.inMain && a.fv && a.ring && a.inVp), A.focus.draftAnalyze);
+      check(`[${k}] base Draft Review loses focus proven`, B.focus.draftReview && B.focus.draftReview.tag === "BODY", B.focus.draftReview && B.focus.draftReview.tag);
+      check(`[${k}] Draft Review focuses File this bill`, okFocus(A.focus.draftReview, a => a.tag === "BUTTON" && a.txt === "File this bill" && a.inMain && a.fv && a.ring && a.inVp), A.focus.draftReview);
+      check(`[${k}] base Draft Return to editing loses focus proven`, B.focus.draftReturn && B.focus.draftReturn.tag === "BODY", B.focus.draftReturn && B.focus.draftReturn.tag);
+      check(`[${k}] Draft Return to editing focuses Review for introduction`, okFocus(A.focus.draftReturn, a => a.id === "dbtn" && a.txt === "Review for introduction" && a.inMain && a.fv && a.ring && a.inVp), A.focus.draftReturn);
+      check(`[${k}] Draft File this bill opens the Legislature with focus on main`, A.tabAfterFile === "Legislature" && A.focus.fileMain && A.focus.fileMain.id === "main-content" && A.playerBills.length === 1, { tab: A.tabAfterFile, f: A.focus.fileMain && A.focus.fileMain.id, bills: A.playerBills });
+      check(`[${k}] Draft file parity (same bill, same slot)`, JSON.stringify(B.playerBills) === JSON.stringify(A.playerBills) && B.tabAfterFile === A.tabAfterFile, { b: B.playerBills, a: A.playerBills });
+      check(`[${k}] Draft review card buttons fit`, !!A.reviewGeom && A.reviewGeom.btns.length === 2 && A.reviewGeom.inMain && A.reviewGeom.btns.every(b => b.h >= 24), A.reviewGeom);
+      check(`[${k}] base Draft Save loses focus proven`, B.focus.draftSave && B.focus.draftSave.tag === "BODY", B.focus.draftSave && B.focus.draftSave.tag);
+      check(`[${k}] Draft Save focuses the saved draft Open button`, okFocus(A.focus.draftSave, a => a.tag === "BUTTON" && a.txt === "Open" && a.inMain && a.fv && a.ring && a.inVp), A.focus.draftSave);
+      check(`[${k}] base Draft Open loses focus proven`, B.focus.draftOpen && B.focus.draftOpen.tag === "BODY", B.focus.draftOpen && B.focus.draftOpen.tag);
+      check(`[${k}] Draft Open keeps focus on the opened row Open button`, okFocus(A.focus.draftOpen, a => a.tag === "BUTTON" && a.txt === "Open" && a.inMain && a.fv && a.ring && a.inVp), A.focus.draftOpen);
+      check(`[${k}] base Draft Delete loses focus proven`, B.focus.draftDelete && B.focus.draftDelete.tag === "BODY", B.focus.draftDelete && B.focus.draftDelete.tag);
+      check(`[${k}] Draft Delete focuses the next saved draft Open button`, okFocus(A.focus.draftDelete, a => a.tag === "BUTTON" && a.txt === "Open" && a.inMain && a.fv && a.ring && a.inVp), A.focus.draftDelete);
+      check(`[${k}] base Draft New draft loses focus proven`, B.focus.draftNew && B.focus.draftNew.tag === "BODY", B.focus.draftNew && B.focus.draftNew.tag);
+      check(`[${k}] Deleting the last saved draft focuses New draft`, !!(A.focus.draftDeleteLast && A.deleteSteps && A.deleteSteps.length >= 1 && A.deleteSteps[A.deleteSteps.length - 1].left === 0) && okFocus(A.focus.draftDeleteLast.focus, a => a.tag === "BUTTON" && a.txt === "New draft" && a.inMain && a.fv && a.ring && a.inVp), A.focus.draftDeleteLast);
+      check(`[${k}] Draft New draft focuses the title field`, okFocus(A.focus.draftNew, a => a.tag === "INPUT" && a.id === "ttl" && a.inMain && a.fv && a.ring && a.inVp), A.focus.draftNew);
+      check(`[${k}] base Draft Accept revised loses focus proven`, !!(B.focus.draftAccept && B.focus.draftAccept.tag === "BODY"), B.focus.draftAccept && B.focus.draftAccept.tag);
+      check(`[${k}] Draft Accept revised focuses Review for introduction`, okFocus(A.focus.draftAccept, a => a.id === "dbtn" && a.txt === "Review for introduction" && a.inMain && a.fv && a.ring && a.inVp) && A.acceptState.bad === 1 && A.acceptState.acc === 1 && A.acceptState.dbtn, { f: A.focus.draftAccept, st: A.acceptState });
+      /* Legislature: stage tracker */
+      check(`[${k}] base bill-card stage labels clipped proven`, !!B.stg && B.stg.clipped.length >= 2, B.stg && B.stg.clipped);
+      check(`[${k}] bill-card stage labels fully visible (no clipping, no overlap)`, !!A.stg && A.stg.spans.length === 5 && A.stg.clipped.length === 0 && A.stg.overlap === 0 && A.stg.inCard, A.stg && { clipped: A.stg.clipped, overlap: A.stg.overlap, inCard: A.stg.inCard, spans: A.stg.spans.map(s => [s.t, s.w, s.cw, s.sw, s.y]) });
+      /* Legislature: focus recoveries */
+      check(`[${k}] base filter select loses focus after decorator proven`, B.focus.filterTrust && B.focus.filterTrust.tag === "BODY", B.focus.filterTrust && B.focus.filterTrust.tag);
+      check(`[${k}] filter select keeps focus after decorator`, okFocus(A.focus.filterTrust, a => a.tag === "SELECT" && a.id === "lgx-filter" && a.inMain && a.fv && a.ring && a.inVp), A.focus.filterTrust);
+      check(`[${k}] filter select keeps focus when reset to party`, okFocus(A.focus.filterParty, a => a.tag === "SELECT" && a.id === "lgx-filter" && a.fv && a.ring), A.focus.filterParty);
+      check(`[${k}] base Project vote loses focus proven`, B.focus.projectVote && B.focus.projectVote.tag === "BODY", B.focus.projectVote && B.focus.projectVote.tag);
+      check(`[${k}] Project vote keeps focus on the Project vote button`, okFocus(A.focus.projectVote, a => a.tag === "BUTTON" && /^Project vote/.test(a.aria || a.txt || "") && a.inMain && a.fv && a.ring && a.inVp), A.focus.projectVote);
+      check(`[${k}] base Run the campaign loses focus proven`, B.focus.campaignOpen && B.focus.campaignOpen.tag === "BODY", B.focus.campaignOpen && B.focus.campaignOpen.tag);
+      check(`[${k}] Run the campaign focuses Close campaign`, okFocus(A.focus.campaignOpen, a => a.tag === "BUTTON" && a.txt === "Close campaign" && a.inMain && a.fv && a.ring && a.inVp), A.focus.campaignOpen);
+      check(`[${k}] base Close campaign loses focus proven`, B.focus.campaignClose && B.focus.campaignClose.tag === "BODY", B.focus.campaignClose && B.focus.campaignClose.tag);
+      check(`[${k}] Close campaign focuses Run the campaign`, okFocus(A.focus.campaignClose, a => a.tag === "BUTTON" && /^(Run the campaign|Open campaign)$/.test(a.txt) && a.inMain && a.fv && a.ring && a.inVp), A.focus.campaignClose);
+      check(`[${k}] chamber tabs keep focus`, okFocus(A.focus.chamberTab, a => a.id === "lgx-tab-SS" && a.inMain && a.fv && a.ring && a.inVp) && A.chvAfterTab === "SS" && okFocus(A.focus.chamberTabBack, a => a.id === "lgx-tab-SH" && a.fv && a.ring), { a: A.focus.chamberTab, chv: A.chvAfterTab, back: A.focus.chamberTabBack });
+      /* Legislature: profile drawer */
+      check(`[${k}] profile drawer opens with focus inside`, A.focus.drawerOpen && A.focus.drawerOpen.inDialog && A.focus.drawerOpen.tag === "BUTTON", A.focus.drawerOpen);
+      check(`[${k}] base profile drawer close loses focus proven`, B.focus.drawerCloseEsc && B.focus.drawerCloseEsc.tag === "BODY", B.focus.drawerCloseEsc && B.focus.drawerCloseEsc.tag);
+      check(`[${k}] profile drawer Escape returns focus to the member link`, okFocus(A.focus.drawerCloseEsc, a => a.tag === "BUTTON" && a.cls.includes("lgx-link") && a.txt === (A.drawerLink && A.drawerLink.txt) && a.inMain && a.fv && a.ring && a.inVp), { f: A.focus.drawerCloseEsc, opener: A.drawerLink });
+      check(`[${k}] Open profile drawer closes back to Open profile`, A.focus.drawerOpenBtn && A.focus.drawerOpenBtn.inDialog && okFocus(A.focus.drawerCloseX, a => a.id === "lgx-profile" && a.inMain && a.fv && a.ring && a.inVp), { open: A.focus.drawerOpenBtn && A.focus.drawerOpenBtn.tag, close: A.focus.drawerCloseX });
+      /* Legislature: details and division */
+      check(`[${k}] Routine business toggles and keeps focus`, !!(A.routineFocus && A.routineOpen && A.routineOpen.open && A.routineFocus.tag === "SUMMARY" && A.routineOpen.rows > 0), { f: A.routineFocus, s: A.routineOpen });
+      check(`[${k}] every bill card stage tracker is fully visible (no clipping, no overlap)`, Array.isArray(A.stgAll) && A.stgAll.length >= 1 && A.stgAll.every(c => c.spans === 5 && c.clipped.length === 0 && c.overlap === 0 && c.inCard), A.stgAll);
+      check(`[${k}] recorded division opens and keeps focus on its summary`, !!(A.divisionFocus && A.divisionLoaded && A.divisionLoaded.open && A.divisionLoaded.search && A.divisionLoaded.names > 0 && A.divisionFocus.tag === "SUMMARY"), { f: A.divisionFocus, d: A.divisionLoaded });
+      check(`[${k}] division name search filters in place and keeps focus`, !!A.voteSearch && A.voteSearch.active === true && A.voteSearch.shown > 0 && A.voteSearch.shown < (A.divisionLoaded ? A.divisionLoaded.names : 0), A.voteSearch);
+      /* Laws */
+      if (k === "1280x720-ts125") check(`[${k}] base Laws detail pane traps buttons in inner scroll proven`, !!B.lawsGeom && B.lawsGeom.top.innerScroll && B.lawsGeom.top.clippedInWrap.length > 0, B.lawsGeom && { innerScroll: B.lawsGeom.top.innerScroll, sh: B.lawsGeom.top.scrollH, ch: B.lawsGeom.top.clientH, clipTop: B.lawsGeom.top.clippedInWrap, clipBottom: B.lawsGeom.bottom.clippedInWrap, visBottom: B.lawsGeom.visibleAtBottom, top: B.lawsGeom.top, bottom: B.lawsGeom.bottom });
+      check(`[${k}] Laws detail pane has no inner scroll and never clips its buttons`, !!A.lawsGeom && !A.lawsGeom.top.innerScroll && A.lawsGeom.top.overflowY === "visible" && A.lawsGeom.top.clippedInWrap.length === 0 && A.lawsGeom.top.clippedInDet.length === 0 && A.lawsGeom.bottom.clippedInWrap.length === 0 && A.lawsGeom.bottom.clippedInDet.length === 0 && A.lawsGeom.visibleAtBottom === true, A.lawsGeom && { top: A.lawsGeom.top, bottom: A.lawsGeom.bottom, vis: A.lawsGeom.visibleAtBottom });
+      check(`[${k}] Laws search filters in place and keeps focus`, A.lawsSearch && A.lawsSearch.active && A.lawsSearch.focusId === "ch67-q" && A.lawsSearch.val === "health" && A.lawsSearch.count === 1 && /Showing 1 of/.test(A.lawsSearch.status), A.lawsSearch);
+      check(`[${k}] Laws search clears back to the full register`, A.lawsSearchCleared && A.lawsSearchCleared.val === "" && A.lawsSearchCleared.focusId === "ch67-q" && A.lawsSearchCleared.rows === (A.lawsSearchCleared.rows | 0) && A.lawsSearchCleared.rows >= 6, A.lawsSearchCleared);
+      check(`[${k}] Laws search with no match keeps focus and reports zero of six`, !!(A.lawsNoMatch && A.lawsNoMatch.active === true && A.lawsNoMatch.val === "zzzz" && A.lawsNoMatch.count === 0 && /Showing 0 of/.test(A.lawsNoMatch.status)), A.lawsNoMatch);
+      check(`[${k}] Laws status chip filters and keeps focus`, A.lawsChip && A.lawsChip.tag === "BUTTON" && A.lawsChip.aria === null && A.lawsChipState && A.lawsChipState.on === "true" && A.lawsChipState.activeF === "susp" && A.lawsChipState.rows.length === 1 && /Tenant Stability Act/.test(A.lawsChipState.rows[0]), { f: A.lawsChip, s: A.lawsChipState });
+      check(`[${k}] Laws status chip toggles off and restores rows`, A.lawsChipOff && A.lawsChipOff.on === "false" && A.lawsChipOff.rows >= 6, A.lawsChipOff);
+      check(`[${k}] Laws row selection shows the detail and keeps focus on the row`, A.lawsRow && A.lawsRow.tag === "BUTTON" && A.lawsRowState && A.lawsRowState.title === "Tenant Stability Act" && A.lawsRowState.activeLaw === "4", { f: A.lawsRow, s: A.lawsRowState });
+      check(`[${k}] Laws evidence details toggles with Enter and keeps focus`, !!(A.lawsMoreState && A.lawsMoreState.open && A.lawsMoreState.activeTag === "SUMMARY"), A.lawsMoreState);
+      check(`[${k}] Laws screen action opens the Legislature with focus on main`, A.tabLawsGo === "Legislature" && A.focus.lawsToLegislature && A.focus.lawsToLegislature.id === "main-content", { tab: A.tabLawsGo, f: A.focus.lawsToLegislature && A.focus.lawsToLegislature.id });
+      /* Clipping scans */
+      for (const [name, c] of Object.entries(A.clips)) {
+        check(`[${k}] ${name} no horizontal overflow or clipped controls/text`, c && c.mainOver <= 1 && c.viewOver <= 1 && c.own.length === 0 && c.anc.length === 0, c && { mainOver: c.mainOver, viewOver: c.viewOver, own: c.own.slice(0, 3), anc: c.anc.slice(0, 3) });
+      }
+      /* Tab walks */
+      for (const [name, w] of Object.entries(A.walks)) {
+        check(`[${k}] tab walk ${name}: ring, viewport and clearance`, w && w.stops >= 5 && w.badCount === 0 && (B.walks[name] ? B.walks[name].badCount === 0 : true), w);
+      }
+      /* Parity */
+      check(`[${k}] save/RNG parity at every checkpoint (before = after)`, B.sig.length === A.sig.length && B.sig.every((s, i) => s.saveHash === A.sig[i].saveHash && s.saveLen === A.sig[i].saveLen && s.rng === A.sig[i].rng && s.label === A.sig[i].label), { b: B.sig.map(s => [s.label, s.saveLen, s.saveHash, s.rng]), a: A.sig.map(s => [s.label, s.saveLen, s.saveHash, s.rng]) });
+      check(`[${k}] view text parity at every checkpoint (before = after)`, B.sig.length === A.sig.length && B.sig.every((s, i) => s.viewHash === A.sig[i].viewHash), { b: B.sig.map(s => [s.label, s.viewHash]), a: A.sig.map(s => [s.label, s.viewHash]) });
+    }
+  } finally {
+    await browser.close();
+    if (typeof server.close === "function") server.close();
+  }
+  const receipt = {
+    harness: "candidate-qa/ch151-draft-laws-legislature.cjs",
+    generatedAt: new Date().toISOString(),
+    base: "b2e7df0482694631cc87c12320ae9c01d3ae0cd9",
+    configs: CONFIGS.map(keyOf),
+    checkCount: checks.length,
+    failureCount: failures.length,
+    failures,
+    screenshots: shots,
+    checks,
+    results
+  };
+  fs.writeFileSync(receiptPath, JSON.stringify(receipt, null, 1));
+  console.log(`\nCH151 Draft/Laws/Legislature: ${checks.length} checks, ${failures.length} failures, ${shots.length} screenshots`);
+  console.log("receipt:", receiptPath);
+  if (failures.length) { console.log(JSON.stringify(failures.slice(0, 15), null, 1)); process.exit(1); }
+  process.exit(0);
+})().catch(e => { console.error(e); process.exit(1); });
