@@ -58,8 +58,8 @@ test("a budget that passes says so and what it changed", { skip: pw ? false : "p
   const b = await pw.chromium.launch();
   try {
     const p = await game(b, "OH", "D", 80);
-    const r = await p.evaluate(() => { const r0 = render; let m = ""; render = () => { m = msg; }; try { bSet("inf", 1); bSubmit(); } finally { render = r0; } return { m, st: G.ex.bud.st }; });
+    const r = await p.evaluate(() => { const r0 = render; let m = ""; render = () => { m = msg; }; try { bSet("inf", 1); bSet("edu", -1); bSubmit(); } finally { render = r0; } return { m, st: G.ex.bud.st }; });
     assert.equal(r.st, "done");
-    assert.match(r.m, /Your FY\d{4} budget passed: infrastructure \+4%/); assert.match(r.m, /It is law/);
+    assert.match(r.m, /Your FY\d{4} budget passed: education -4%, infrastructure \+4%\. It is law/); // a paid-for step: passes whether or not unfunded steps carry a deficit penalty
   } finally { await b.close(); }
 });
