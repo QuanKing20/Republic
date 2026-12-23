@@ -1660,3 +1660,5 @@ Deal payoff, batch 7: the player is told when a chair refuses a hearing on their
 - Batch 8: a chair who leaves a player's bill unscheduled for lack of momentum now tells the player once (inbox, kind chair), instead of only a line in the bill history. tests/deal-chair.test.js.
 
 - Batch 9: the favor call-in is only offered when the member could back the current bill; otherwise they say so and the favor stays open (QA lane observation on #654). tests/deal-favor.test.js.
+
+- Batch 10: declaring for an office that takes the player out of their chamber (U.S. House/Senate, governor, president) now warns which live bills have no co-sponsor and would die, and which a co-sponsor would carry (leaveRisk in congress.js, consequences in candidacy.js). tests/deal-leave.test.js.
