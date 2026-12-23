@@ -1,13 +1,12 @@
 {
   "schema": 2,
   "kind": "republic-kaggle-collector",
-  "observedAt": "2026-12-23T18:49:20.824112+00:00",
+  "observedAt": "2026-12-23T18:59:20.794112+00:00",
   "source": "local",
   "jobs": {
     "office-art-v1": {
       "version": 1,
-      "status": "error",
-      "errorClass": "logs-unavailable"
+      "status": "unavailable"
     }
   },
   "benchmarks": {
@@ -18,35 +17,10 @@
       "status": "unavailable"
     }
   },
-  "quota": {
-    "gpu": {
-      "used": 0.0,
-      "remaining": 30.0,
-      "total": 30.0,
-      "refreshAt": "2026-12-26T00:00:00+00:00"
-    },
-    "tpu": {
-      "used": 0.0,
-      "remaining": 20.0,
-      "total": 20.0,
-      "refreshAt": "2026-12-26T00:00:00+00:00"
-    },
-    "daily": {
-      "used": 0.0,
-      "remaining": 10.0,
-      "total": 10.0,
-      "refreshAt": null
-    },
-    "monthly": {
-      "used": 0.13,
-      "remaining": 99.87,
-      "total": 100.0,
-      "refreshAt": "2027-01-05T19:10:42.896000"
-    }
-  },
+  "quota": {},
   "discovery": {
-    "kernels": "available",
-    "tasks": "available"
+    "kernels": "unavailable",
+    "tasks": "unavailable"
   },
   "discoveredKernels": {},
   "discoveredTasks": {}
