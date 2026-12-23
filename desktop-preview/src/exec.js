@@ -229,6 +229,12 @@ function bsup(m,req,l){const c=chief(l),P=[],steps=BAREA.map(k=>req[k]),net=step
  const pe=m.cat&&req[m.cat]!=null?(req[m.cat]>0?.5*Math.min(req[m.cat],2):req[m.cat]<0?.7*req[m.cat]:0):0;P.push(["Their pet issue",pe]);
  P.push(["Deficit worries",left?0:-.22*Math.max(0,net-1)]);if(c.P)P.push(["Your standing with them",cl(m.rel/55,-1,1)]);P.push(["Local politics",(hn(m.id,G.n.q)-.5)*.5]);
  return{x:P.reduce((a,t)=>a+t[1],0),P}}
+// Why a chamber would not pass the draft as it stands: the vote model's own terms (bsup), averaged over the chamber's members.
+// Pure: reads state only, uses no random numbers and changes nothing.
+const BWHY={"Party":["party loyalty","Most members belong to the other party; only spending that serves their own priorities or pet issues will move them."],"Priorities":["spending priorities","Members of this chamber want a different mix of spending; shift steps toward what they favor."],"Their pet issue":["their pet issues","Members care about specific areas; meeting a holdout's pet issue wins that vote."],"Deficit worries":["worry about the deficit","The draft spends more than revenue allows; trim the net increase."],"Your standing with them":["your standing with them","Members who know and trust you are easier to move; build relationships before the vote."],"Local politics":["local politics","Home-district pressure is the one term you cannot change."]};
+function bWhy(ch){const B=G.ex.bud;if(!B||B.st==="done")return null;const M=members(ch).filter(m=>!m.P);if(!M.length)return null;const sum={};for(const m of M)for(const [k,v] of bsup(m,B.req,B.l).P)sum[k]=(sum[k]||0)+v/M.length;
+ const t=Object.entries(sum).sort((a,b)=>a[1]-b[1]),worst=t[0],best=t[t.length-1];if(!worst||worst[1]>=0)return null;
+ return{drag:BWHY[worst[0]]||[worst[0],""],help:best&&best[1]>0?(BWHY[best[0]]||[best[0],""])[0]:null,key:worst[0]}}
 // Nebraska has one chamber. A state budget is voted in the chambers the state actually has; the federal budget uses both.
 function bTally(){const B=G.ex.bud,l=B.l,r={ch:{},ok:true,hold:[]};for(const ch of chs(l==="F")){const M=members(ch).filter(m=>!m.P),z=M.map(m=>[m,bsup(m,B.req,l).x]);const y=z.filter(x=>x[1]>0).length+(G.off>=0&&pch()==ch?1:0);r.ch[ch]={y,n:M.length-y,tot:M.length,ok:y>M.length/2};if(!r.ch[ch].ok)r.ok=false;
   r.hold.push(...z.filter(x=>x[1]<=0&&x[1]>-1.3).sort((a,b)=>(b[0].yrs+(G.ld[ch].lead==b[0].id?9:0))-(a[0].yrs+(G.ld[ch].lead==a[0].id?9:0))).slice(0,3).map(x=>[x[0].id,x[1],ch]))}
