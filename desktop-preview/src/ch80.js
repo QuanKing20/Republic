@@ -144,7 +144,7 @@
       const h = e.target.closest && e.target.closest("[data-r80-hist]"); if (h) { S.hist = h.dataset.r80Hist; return tick(true); }
       if (e.target.closest && e.target.closest("[data-r80-clear]")) { PPF = "all"; PRF = "all"; PSORT = "role"; PQ = ""; S.hist = "all"; S.grp = { k: "all", id: null }; render(); return; }
       const c = e.target.closest && e.target.closest("[data-r80-col]");
-      if (c) { PSORT = c.dataset.r80Col; const s = ws.querySelector("#people-sort"); if (s) s.value = PSORT; if (typeof peopleRefresh === "function") peopleRefresh(); return tick(true); }
+      if (c) { PSORT = c.dataset.r80Col; const s = ws.querySelector("#people-sort"); if (s) s.value = PSORT; return tick(true); }
     });
     ws.addEventListener("keydown", e => {
       const row = e.target.closest && e.target.closest(".r80-row"); if (!row) return;
@@ -186,5 +186,38 @@
   }
   window.S80open = id => { S.refocus = id; openPro(id); };
   window.S80snap = () => { const d = results(); return { shown: d.L.length, all: d.all.length, grp: S.grp, hist: S.hist, sort: PSORT }; };
+  /* When the desk is mounted, the production peopleRefresh() also rebuilds the
+     hidden legacy card grid (#people-cards, one card and portrait per member).
+     On the 435-member U.S. House roster that doubled the DOM work for every
+     search or filter keystroke while the hidden grid is never displayed. Keep
+     the visible roster in sync directly and skip the hidden rebuild. Search
+     typing is coalesced for 110 ms so each key stays responsive on a long
+     roster; filter and sort changes still update at once. */
+  let searchTyping = false, searchTimer = 0;
+  document.addEventListener("input", e => {
+    if (e.target && e.target.id === "people-search") {
+      searchTyping = true;
+      setTimeout(() => { searchTyping = false; }, 0);
+    }
+  }, true);
+  const legacyRefresh = window.peopleRefresh;
+  if (typeof legacyRefresh === "function") {
+    window.peopleRefresh = function () {
+      if (typeof tab !== "undefined" && tab === "People" && document.querySelector("main.view[data-screen='People'] .r80-ws")) {
+        const inp = searchTyping ? document.querySelector("#people-search") : null;
+        if (inp && inp.value !== "") {
+          clearTimeout(searchTimer);
+          searchTimer = setTimeout(() => {
+            searchTyping = false;
+            if (typeof tab !== "undefined" && tab === "People" && document.querySelector("main.view[data-screen='People'] .r80-ws")) tick(true);
+          }, 110);
+        } else {
+          clearTimeout(searchTimer); searchTyping = false; tick(false);
+        }
+        return;
+      }
+      return legacyRefresh.apply(this, arguments);
+    };
+  }
   new MutationObserver(() => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; tick(false); }); }).observe(document.body, { childList: true, subtree: true });
 })();
