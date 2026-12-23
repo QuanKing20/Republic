@@ -185,7 +185,12 @@ function nq(k){
   }
   let count=0,last=0;
   for(const item of G.inbox)if(officeInboxItem(item)){count++;if(item.due===G.n.q+1)last++}
-  const inbox=count?count+" item"+(count===1?"":"s")+" in your inbox."+(last?" "+last+" will expire on advance.":""):"Your inbox is clear.";
+  // The bar counts story decisions and bills awaiting a signature too, so the message must not call the desk clear while it says decisions wait.
+  // Same count as officeWork().total without sorting the inbox on every advance.
+  let desk=count;try{if(typeof sxOpen==="function"){desk+=sxOpen().filter(s=>s.sc==G.home&&!(s.k==="out"&&G.off>=0)&&sxStatus(s).k=="decide").length}
+   desk+=(G.bills||[]).filter(b=>b.st=="exec"&&G.off===(b.lvl=="F"?2:1)).length}catch(e){desk=count}
+  const wait=desk>count?(count?" "+desk+" decisions are waiting in all.":desk+(desk===1?" decision is":" decisions are")+" waiting on your desk."):"";
+  const inbox=count?count+" item"+(count===1?"":"s")+" in your inbox."+(last?" "+last+" will expire on advance.":"")+wait:wait||"Your inbox is clear.";
   msg=dt()+(k>1?" (after "+k+" quarters)":"")+": "+[...headlines,inbox].join(" ");
  }
  render();
