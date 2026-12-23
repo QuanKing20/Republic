@@ -152,10 +152,18 @@
     return w;
   }
   const hay = (l, d) => (l.L.title + " " + l.badge + " " + Q(l.L.q) + " " + lvl(l.L) + " " + d.textContent).toLowerCase();
-  function wire(ws, data) {
+  function wire(ws, data, lazyDetails = false) {
     const rows = [...ws.querySelectorAll("[data-law]")], dets = new Map([...ws.querySelectorAll(".ch67-detail")].map(d => [d.dataset.id, d]));
-    const byId = new Map(data.map(l => [String(l.L.id), l]));
-    const hs = new Map(); for (const l of data) hs.set(String(l.L.id), hay(l, dets.get(String(l.L.id)) || rows.find(r => r.dataset.law === String(l.L.id))));
+    const byId = new Map(data.map(l => [String(l.L.id), l])), rowById = new Map(rows.map(r => [r.dataset.law,r]));
+    // Search indexes the exact same detail text, but inactive details never
+    // need to be attached to the live document or retained between selections.
+    const hs = new Map();
+    for (const l of data) {
+      const id=String(l.L.id), detail=dets.get(id)||(lazyDetails?lawDetail(l):rowById.get(id));
+      hs.set(id, hay(l, detail));
+    }
+    const detailWrap=lazyDetails?ws.querySelector(".ch67-detail-wrap"):null;
+    let mountedId=null;
     const count = ws.querySelector(".ch67-count"), sub = ws.querySelectorAll(".ch67-group");
     function apply() {
       const q = LQ.trim().toLowerCase(); let shown = 0, firstId = null;
@@ -163,7 +171,15 @@
       for (const g of sub) g.hidden = ![...g.querySelectorAll("[data-law]")].some(r => !r.hidden);
       if (selL == null || !rows.some(r => r.dataset.law === String(selL) && !r.hidden)) selL = firstId;
       for (const r of rows) { const on = String(selL) === r.dataset.law; r.classList.toggle("on", on); if (r.matches("button")) r.setAttribute("aria-pressed", on); if (r.matches("details.ch67-law") && ws.classList.contains("ch67-lb") && q && !r.hidden && shown <= 6) r.open = true; }
-      dets.forEach((d, id) => { d.hidden = String(selL) !== id; });
+      if(detailWrap){
+        const id=selL==null?null:String(selL);
+        if(id!==mountedId){
+          const l=id==null?null:byId.get(id);
+          if(l){const d=lawDetail(l);d.hidden=false;detailWrap.replaceChildren(d)}
+          else detailWrap.replaceChildren();
+          mountedId=id;
+        }
+      }else dets.forEach((d, id) => { d.hidden = String(selL) !== id; });
       for (const b of ws.querySelectorAll(".ch67-fc")) b.setAttribute("aria-pressed", b.dataset.f === LF);
       if (count) count.textContent = "Showing " + shown + " of " + data.length + " law" + (data.length === 1 ? "" : "s") + (LF === "all" ? "" : " · status: " + lab(LF)) + (q ? " · search: “" + LQ.trim() + "”" : "");
       const none = ws.querySelector(".ch67-none"); if (none) none.hidden = shown > 0;
@@ -195,8 +211,11 @@
     data.forEach(l => { const b = el("button", "ch67-row"); b.type = "button"; b.dataset.law = l.L.id;
       b.innerHTML = `<span class="ch67-t">${E(l.L.title)}${l.L.ord ? " <small>(order)</small>" : ""}</span><span>${E(Q(l.L.q))}</span><span>${E(lvl(l.L).replace(" law", ""))}</span><span>${l.cats.length ? l.cats.map(k => chip(k, lab(k))).join(" ") : chip("none", "No provisions")}${l.cats.length > 1 ? "" : ""}</span>`; reg.append(b); });
     reg.append(el("p", "m ch67-none", "No law matches. Clear the search or choose All laws.")); reg.querySelector(".ch67-none").hidden = true;
-    const det = el("div", "ch67-detail-wrap"); data.forEach(l => det.append(lawDetail(l)));
-    body.append(reg, det); ws.append(body); const o = outcomes(orig); if (o) ws.append(o); queueMicrotask(() => wire(ws, data)); return ws;
+    const det = el("div", "ch67-detail-wrap");
+    // The eager path is retained only as a paired browser benchmark control.
+    const lazyDetails=!window.__ch152EagerLawbook;
+    if(!lazyDetails)data.forEach(l => det.append(lawDetail(l)));
+    body.append(reg, det); ws.append(body); const o = outcomes(orig); if (o) ws.append(o); queueMicrotask(() => wire(ws, data, lazyDetails)); return ws;
   }
 
   // ---- Laws B: statute book (chapters by year, each law an expandable entry; provisions in place)

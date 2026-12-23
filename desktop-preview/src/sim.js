@@ -140,14 +140,15 @@ function importSave(inp){
  }catch(e){failed()}
 }
 // events that need the player stop a multi-quarter advance: a decision with a deadline, a vote or hearing on your business, an emergency, a campaign or court moment
-function nqStop(){
+function nqStop(onlyDue=false){
  const all=typeof ST!="undefined"&&ST.nt=="all";
  let best=null;
  for(const i of G.inbox){
   if(!officeInboxItem(i))continue;
   const urgent=(i.pri||0)>=4||i.k=="vote"||i.k=="floor"||i.k=="hear";
   // A previously posted decision can reach its last playable quarter mid-year.
-  if(!(i.q==G.n.q&&(all||urgent))&&!(urgent&&i.due===G.n.q+1))continue;
+  if(onlyDue){if(!(urgent&&i.due===G.n.q+1))continue}
+  else if(!(i.q==G.n.q&&(all||urgent))&&!(urgent&&i.due===G.n.q+1))continue;
   if(!best||inboxOrder(i,best)<0)best=i;
  }
  if(!best)return null;
@@ -155,6 +156,10 @@ function nqStop(){
 }
 function nq(k){
  if(typeof saveBrowserQueueFull==="function"&&saveBrowserQueueFull()){saveBrowserQueueNotice();return}
+ // A year skip should not silently expire an urgent item that is already
+ // on its final playable quarter. A deliberate one-quarter advance remains.
+ const warning=k>1?nqStop(true):null;
+ if(warning){msg=dt()+": advance stopped — "+warning.t+" (0 of "+k+" quarters). Resolve it or advance one quarter to let it expire.";render();return}
  G.intro=0;
  // The digest prepends entries and drops old ones at 40. Its length can stay flat.
  const previous=(G.dig||[])[0],en0=G.en;

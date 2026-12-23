@@ -21,7 +21,7 @@ jobs:
         run: |
           node -e "const l=require('./desktop-preview/tools/runtime-profile/launch.cjs'),p=require('path'),r=p.resolve('desktop-preview');console.log(l.snapshot(r,p.join(r,'tools/runtime-profile')).receipt)"
           node --test tests/realism-ch149.test.js
-          for name in advance-summary ch152-policy-clamps ch152-prison-capacity ch152-wage-schedule ch152-law-receipt-ui ch152-refile-levels ch152-absolute-repeal ch150-campaign-opponent ch150-player-seat-class ch150-cloture-offer ch150-archive-visibility hourly-npc-seat-class ch149-action-lifecycle hourly-grassroots-endorsement ch147-campaign-message-lifecycle ch148-poll-lifecycle poll-snapshot campaign-contact independent-state-ads presidential-map petition-plan citizen-election-path long-career-continuity hourly-higher-petition-window hourly-petition-action-window hourly-network-invitation-lifecycle hourly-independent-contest-init ch147-independent-save-purity ch132-poll-save ch136-poll-district election-playback; do
+          for name in advance-summary ch152-advance-preflight ch152-policy-clamps ch152-prison-capacity ch152-wage-schedule ch152-law-receipt-ui ch152-refile-levels ch152-absolute-repeal ch150-campaign-opponent ch150-player-seat-class ch150-cloture-offer ch150-archive-visibility hourly-npc-seat-class ch149-action-lifecycle hourly-grassroots-endorsement ch147-campaign-message-lifecycle ch148-poll-lifecycle poll-snapshot campaign-contact independent-state-ads presidential-map petition-plan citizen-election-path long-career-continuity hourly-higher-petition-window hourly-petition-action-window hourly-network-invitation-lifecycle hourly-independent-contest-init ch147-independent-save-purity ch132-poll-save ch136-poll-district election-playback; do
             node "candidate-qa/$name.cjs" desktop-preview
           done
       - name: Legacy political-system regression sweep
@@ -47,7 +47,10 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/republic-browser" --no-save --ignore-scripts playwright@1.62.1
           echo "NODE_PATH=$RUNNER_TEMP/republic-browser/node_modules" >> "$GITHUB_ENV"
           node "$RUNNER_TEMP/republic-browser/node_modules/playwright/cli.js" install --with-deps chromium
+      - name: CH152 large Lawbook live DOM and parity
+        run: node candidate-qa/ch152-lawbook-performance.cjs desktop-preview ch152-lawbook
       - name: CH152 settled desktop density and visual parity
+        if: ${{ !cancelled() }}
         run: node candidate-qa/ch152-desktop-density.cjs desktop-preview ch152-shots
       - name: All 15 views, ten desktop configurations, focus and parity
         if: ${{ !cancelled() }}
@@ -66,6 +69,7 @@ jobs:
           path: |
             ch150-shots
             ch152-shots
+            ch152-lawbook
             ch150-interface-receipt.json
             ch150-desktop-ui.json
   durability:

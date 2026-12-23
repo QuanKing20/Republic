@@ -48,3 +48,9 @@ Exact #633 head d2c352e30c5c89afb9363078b2d585ed7a66228c, hosted run 51329886912
 - #633 includes a narrow desktop adaptation of Claude #634 campaign staff lifecycle changes, not the oversized 7,092-file PR against main.
 - Local advance-summary 8/8, candidate campaign staff test, deceased-contact 16/16, NPC bounded adjustment 24/24, and Office deadline test passed against the combined source.
 - Third checkpoint 8299724bad1846723c8d953d19d651de46bdb9ab passed expanded hosted density/receipt visual gate (30 view/config pairs plus Lawbook variants); combined #633 head requires the full rerun.
+
+## Combined follow-up
+- Merge commit 9a9653ad8168f00feceb2939014bfc77d6d5e2d5 includes #633 as second parent. Hosted 30-pair expanded visual gate passed again on the combined commit (51333124649).
+- Local combined 80-quarter natural career replay passed OH, TX, NE, NV, totaling 320 distinct quarters (8-quarter deterministic checkpoint repetitions). Save sizes 4.14–4.53MB at Q80. Local VM timing is not a GPU benchmark.
+- A final-eligible urgent item already present when the year button is clicked now stops before any time passes. The one-quarter action remains a deliberate skip. 5/5 new preflight tests (4/5 before); earlier advance-summary 8/8 and deadline tests remain green.
+- Large Lawbook experiment: materialize only the selected detail while indexing exactly the old search text; all law rows remain available. Browser benchmark checks 240-law search/status/selection, visible content, controls, save/RNG parity, no-match, and live DOM counts side-by-side with the eager control. Do not claim measured browser improvement until this gate completes.
