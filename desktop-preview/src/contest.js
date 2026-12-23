@@ -63,7 +63,7 @@ function buildContest(k,yr,o={}){const me=G.me,h=h0(),C={id:G.cid=(G.cid||0)+1,k
   if(!o.npc&&hd&&hd.P&&me.p==p&&me.aff!="I")L.push(me);
   if(!o.npc&&me.p==p&&me.aff!="I"&&!L.includes(me))L.push(me);
   const need=(k=="gov"||k=="pres")?(L.length?0:2):(L.length?0:1);
-  if(k=="gov"||k=="pres"){for(const x of hopefuls(k,p,3)){if(L.length>=(L.includes(me)||p!=me.p?3:3))break;if(!L.includes(x)&&!(hd&&hd.P&&x===hd))L.push(x)}}
+  if(k=="gov"||k=="pres"){for(const x of hopefuls(k,p,!runs&&hd&&hd.p===p?4:3)){if(L.length>=3)break;if(!L.includes(x)&&!(hd&&hd.P&&x===hd)&&!(!runs&&hd&&x.id===hd.id))L.push(x)}}
   else{for(let i=0;i<need;i++){const ex=p!=(hd&&hd.p)||!hd?mdChallenger(C.ch,p,hd&&hd.P?me:hd):null;if(ex){ex.w.cq=Y0();L.push(ex.w);continue}const cb=comebacks(p,C.ch,C.st);const c=cb.length&&rnd()<.3?(cb[0].q=.45+cb[0].amb*.4,cb[0]):freshFor(C.ch,C.dl,p);L.push(c)}
    if(L.length==1&&hd&&L[0]===hd&&hn(hd.id,yr+9)<(.1+(hd.sc?.3:0)+Math.abs(hd.ideo)*.1))L.push(freshFor(C.ch,C.dl,p))}
   // An open seat draws a field: a first-time candidate is not simply handed the party's nomination because the seat is
