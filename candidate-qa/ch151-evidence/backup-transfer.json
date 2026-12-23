@@ -1,0 +1,96 @@
+{
+  "schema": "republic.ch151.backup-transfer/1",
+  "root": "D:\\Documents\\Republic\\Republic-worktrees\\freebuff-ch151-save-regression\\desktop-preview",
+  "generatedAt": "2026-12-23T14:01:23.816Z",
+  "platform": "win32",
+  "node": "v26.14.0",
+  "package": {
+    "root": "D:\\Documents\\Republic\\Republic-worktrees\\freebuff-ch151-save-regression\\desktop-preview",
+    "inventoryPin": "23712515e142628a7cd6d8cd8adf8cf71be6d6717ae949ea72989d29fc58b58c",
+    "inventoryPinValid": true,
+    "inventoryEntries": 2086,
+    "staleInventoryEntries": [],
+    "files": {
+      "index.html": "6f3841e1d74b9ef437eddb36a3494e8209fad080ccef197562bc41c754b9a0d7",
+      "src/sim.js": "2bcb95fe6156858be35011e6900ae9cfe4edc6f73710dffce1e8abbfe0390f5e",
+      "src/save-store.js": "eae6dc9a7073709779caacb215b9a22db58a94033c984aafe4ae96b8adf27d1f",
+      "src/save-browser.js": "64419b60f9f3e80b9e5c1ae08e33bdca2143d56b544c1c86c9868922465ec857",
+      "src/save-worker.js": "173838c4a8d05604b6f8f497cac5efbcf7ece040add598df20fa0ffa547dac18",
+      "src/pack.js": "7ff6203198ec325e922b591447c5447511ccdb32bd6d2044dec6d4405d8e778c",
+      "src/menu.js": "947bb0daea01092af2b317b68b1dec55344f26c6e7794652c8a80f57abdc147a",
+      "src/main.js": "355cb835ad92c074a614ed08872931127b2b0d1c23f21feb658e37d6a4fca903"
+    }
+  },
+  "scenarios": {
+    "exportFreshImportAndReload": {
+      "ok": true,
+      "result": {
+        "exportExact": true,
+        "invalidMessage": "That save could not be read; your current game is untouched.",
+        "autoRevision": 1,
+        "reloadExact": true
+      },
+      "ms": 2950
+    },
+    "activeCareerImportFlows": {
+      "ok": true,
+      "result": {
+        "cancelKept": true,
+        "importedExact": true,
+        "warningCleared": true,
+        "slot2Revision": 1,
+        "reloadExact": true
+      },
+      "ms": 3339
+    },
+    "saveCurrentThenContinueImport": {
+      "ok": true,
+      "result": {
+        "slot1SavedRev": 1,
+        "slot1Exact": true,
+        "importedExact": true
+      },
+      "ms": 2764
+    },
+    "legacyV10AndUnicodeBomImport": {
+      "ok": true,
+      "result": {
+        "v10Upgraded": 11,
+        "v10AutoRevision": 1,
+        "bomUnicodeName": "José 🗳️ O’Brien",
+        "bomExact": true
+      },
+      "ms": 4527
+    },
+    "invalidBackupsKeepCurrentCareer": {
+      "ok": true,
+      "result": {
+        "rejected": {
+          "future": "That save is from a newer version of the game.",
+          "noversion": "That save has no valid version number. Your current game is untouched.",
+          "damaged": "That save is damaged; your current game is untouched."
+        },
+        "careerUntouched": true,
+        "autosaveRevision": 1,
+        "reloadExact": true
+      },
+      "ms": 3867
+    },
+    "importRenderDuringRead": {
+      "ok": false,
+      "error": "valid backup import was silently dropped when the load screen re-rendered during file read: {\"hasG\":false,\"q\":null,\"view\":\"load\",\"on\":1,\"err\":\"\",\"busy\":\"\",\"pending\":0,\"metas\":{\"1\":null,\"2\":null,\"3\":null,\"A\":null}}",
+      "ms": 2554
+    },
+    "staleErrorFromReplacedCareer": {
+      "ok": false,
+      "error": "previous career autosave error persists after replacement: after import SB.errors.A=\"Save failed. The previous committed save is preserved. Export the current career or retry.\" alert=true | after manual save SB.errors.A=\"Save failed. The previous committed save is preserved. Export the current career or retry.\" alert=true",
+      "ms": 2760
+    },
+    "zeroRngBackupImport": {
+      "ok": false,
+      "error": "backup import with R=0 must keep RNG state 0\n\n1 !== 0\n",
+      "ms": 2160
+    }
+  },
+  "ok": false
+}
