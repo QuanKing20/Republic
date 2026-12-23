@@ -40,16 +40,24 @@ test("People shows a colleague portrait above the quarter bar at 1152x720", { sk
     assert.ok(m.top < m.bar - 150, `first portrait starts at ${m.top}px; quarter bar at ${m.bar}px`);
   } finally { await b.close(); }
 });
-test("Chamber 'Open profile' is disabled until a member is chosen, then opens the dossier", { skip: pw ? false : "playwright is not installed", timeout: 120000 }, async () => {
+test("Chamber 'Open profile' looks inactive until a member is chosen, keeps focus after the dossier closes, and opens the dossier", { skip: pw ? false : "playwright is not installed", timeout: 120000 }, async () => {
   const b = await pw.chromium.launch(), p = await b.newPage({ viewport: { width: 1440, height: 900 } });
   try {
     p.setDefaultTimeout(10000); await startCareer(p);
     await p.locator(".rail nav").getByRole("button", { name: /Chamber/ }).click();
     const btn = p.locator("#lgx-profile");
-    assert.equal(await btn.isDisabled(), true, "button must not look live with no member chosen");
+    assert.equal(await btn.getAttribute("aria-disabled"), "true", "button must not look live with no member chosen");
+    await btn.click({ force: true }); await p.waitForTimeout(150);
+    assert.equal(await p.evaluate(() => document.activeElement && document.activeElement.id), "lgx-member", "clicking with no member chosen moves to the member list");
+    assert.equal(await p.evaluate(() => PRO == null), true, "no dossier may open without a member");
     await p.selectOption("#lgx-member", { index: 3 });
-    assert.equal(await btn.isEnabled(), true);
+    assert.equal(await btn.getAttribute("aria-disabled"), "false");
     await btn.click(); await p.waitForTimeout(300);
     assert.ok(await p.evaluate(() => PRO != null), "dossier did not open");
+    await p.locator(".drawer .x").first().click(); await p.waitForTimeout(300);
+    assert.equal(await p.evaluate(() => PRO == null), true, "dossier did not close");
+    assert.ok(await btn.count() === 1, "the opener must exist after the drawer closes (it is re-rendered)");
+    await btn.focus();
+    assert.equal(await p.evaluate(() => document.activeElement && document.activeElement.id), "lgx-profile", "the opener must be focusable after the drawer closes, so focus can return to it");
   } finally { await b.close(); }
 });

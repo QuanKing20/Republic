@@ -200,3 +200,6 @@ html[data-graphics-sprint="1"] .shell main.view[data-screen="Laws"] .law-record-
   html[data-graphics-sprint="1"] .shell main.view[data-screen="People"] .people-summary h3 { font-size: calc(20px * var(--ts,1)) !important; margin: 0 0 4px !important; }
   html[data-graphics-sprint="1"] .shell main.view[data-screen="People"] .relationship-bar-note { display: none; }
 }
+
+/* "Open profile" stays focusable (aria-disabled) so focus can return to it when the dossier closes; it looks inactive until a member is chosen. */
+.lgx .lgx-btn[aria-disabled="true"],.lgx.cir-refined .lgx-btn[aria-disabled="true"]{background:#26313d;color:#c9d3dd;border-color:#5b6978;cursor:not-allowed;filter:none;opacity:1}

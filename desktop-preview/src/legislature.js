@@ -179,7 +179,7 @@ const LGX = (() => {
   function memberFinder(st) {
     const M = members(st.ch).slice().sort((a, b) => String(a.nm).localeCompare(String(b.nm)));
     const fname = m => (typeof FNAME === "function" && m.fac != null ? FNAME(m.fac) : "");
-    return `<div class="lgx-finder"><label for="lgx-member">Find a member</label><select id="lgx-member" aria-label="Find a member by name" onchange="LGX.memberPicked(this)"><option value="">Find a member…</option>${M.map(m => `<option value="${m.id}">${E(m.nm)} · ${E(m.p)}${fname(m) ? " · " + E(fname(m)) : ""}${m.st ? " · " + E(m.st) : ""}</option>`).join("")}</select><button type="button" id="lgx-profile" class="lgx-btn secondary small" onclick="LGX.openMember()" disabled title="Choose a member first">Open profile</button></div>`;
+    return `<div class="lgx-finder"><label for="lgx-member">Find a member</label><select id="lgx-member" aria-label="Find a member by name" onchange="LGX.memberPicked(this)"><option value="">Find a member…</option>${M.map(m => `<option value="${m.id}">${E(m.nm)} · ${E(m.p)}${fname(m) ? " · " + E(fname(m)) : ""}${m.st ? " · " + E(m.st) : ""}</option>`).join("")}</select><button type="button" id="lgx-profile" class="lgx-btn secondary small" onclick="LGX.openMember()" aria-disabled="true" title="Choose a member first">Open profile</button></div>`;
   }
 
   function seatingMarkup(st, mode, b) {
@@ -526,7 +526,7 @@ const LGX = (() => {
     render(variant) { return variant === "A" ? X.A() : X.B(); },
     memberPicked(sel) {
       const b = typeof document !== "undefined" ? document.getElementById("lgx-profile") : null;
-      if (b) { b.disabled = !sel.value; b.title = sel.value ? "" : "Choose a member first"; }
+      if (b) { b.setAttribute("aria-disabled", sel.value ? "false" : "true"); b.title = sel.value ? "" : "Choose a member first"; }
     },
     openMember() {
       const el = typeof document !== "undefined" ? document.getElementById("lgx-member") : null;
