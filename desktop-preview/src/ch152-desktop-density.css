@@ -187,3 +187,16 @@ html[data-graphics-sprint="1"] .shell main.view[data-screen="Laws"] .law-record-
   border-left: 2px solid #bca06d; background: #241f1755;
   overflow-wrap: anywhere;
 }
+
+/* CH153 — People roster on short desktop windows (720 px high, or 125% browser zoom on a 900 px screen).
+   The masthead and relationship summary used to fill the first screen, leaving only the top edge of the first
+   portraits. They shrink to one band each so colleagues are visible without scrolling. Same content, same assets. */
+@media (min-width: 1000px) and (max-height: 820px) {
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="People"] > header.scene { min-height: 0 !important; height: auto !important; margin-bottom: 10px !important; }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="People"] > header.scene .cap { min-height: 78px !important; padding-block: 10px !important; }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="People"] > header.scene .scene-heading p { display: none; }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="People"] > header.scene h2 { font-size: calc(26px * var(--ts,1)) !important; margin-block: 2px 0 !important; }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="People"] .people-summary { padding-block: 8px !important; gap: 14px !important; margin-bottom: 8px !important; }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="People"] .people-summary h3 { font-size: calc(20px * var(--ts,1)) !important; margin: 0 0 4px !important; }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="People"] .relationship-bar-note { display: none; }
+}
