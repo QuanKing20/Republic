@@ -1,0 +1,21 @@
+/* CH151 — Draft, Laws and Legislature interface fixes (presentation only).
+   No game state, save data, RNG, content or rules are read or changed.
+   1. Legislature bill card: the stage tracker splits its five fixed-width cells
+      so "Hearing", "Markup", "Other chamber" and "Signature" are no longer cut
+      off by the neighbouring cell's background at 100% and 125% text.
+   2. Laws: the detail pane no longer traps its action buttons below a nested
+      scroll area; the card keeps its natural height and the page scrolls.
+   3. Draft: the saved-draft rows keep Open and Delete together on one line so
+      the buttons do not stack or drift when the row title is long. */
+
+/* 1. Legislature bill cards: stage tracker */
+.view[data-screen="Legislature"] .bc .stg { flex-wrap: wrap; gap: 4px; }
+.view[data-screen="Legislature"] .bc .stg span { flex: 1 1 auto; min-width: max-content; padding-left: 6px; padding-right: 6px; white-space: nowrap; overflow-wrap: normal; }
+
+/* 2. Laws detail pane: no clipped inner scroll area */
+.view[data-screen="Laws"] .ch67-detail-wrap { position: static; max-height: none; overflow: visible; }
+
+/* 3. Draft saved drafts: keep each row's actions on one line */
+.view[data-screen="Draft"] .row.n { align-items: flex-start; }
+.view[data-screen="Draft"] .row.n > span:first-child { flex: 1 1 auto; min-width: 0; }
+.view[data-screen="Draft"] .row.n > span:last-child { flex: 0 0 auto; white-space: nowrap; }
