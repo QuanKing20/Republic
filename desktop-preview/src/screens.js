@@ -137,7 +137,9 @@ function rollcallDeskH(ch){
 }
 // Follow the player’s chamber on an office transition; preserve manual selection otherwise.
 let CHVO=null;
-function chvSync(all,po){if(CHVO!==po){CHVO=po;if(po&&all.includes(po))CHV=po}if(!all.includes(CHV))CHV=all[0];return CHV}
+// The chamber a screen opens on: your own seat, else the legislature you deal with (a governor, the state house; a president, Congress).
+const homeCh=()=>pch()||(G.off==2?"USH":G.off==1?"SH":null);
+function chvSync(all,po){po=po||homeCh();if(CHVO!==po){CHVO=po;if(po&&all.includes(po))CHV=po}if(!all.includes(CHV))CHV=all[0];return CHV}
 function vL(){const all=CHALL.filter(c=>members(c).length);chvSync(all,pch());const ch=CHV,M=members(ch),ld=G.ld[ch],d=M.filter(m=>m.p=="D").length,pl=pch(),lead=who(ld.lead),mn=who(ld.min);
  const BL2=G.bills.filter(b=>b.ch==ch),mine=BL2.filter(b=>b.sp.id==0&&!b.req),other=BL2.filter(b=>!(b.sp.id==0&&!b.req)),DN=G.done.filter(b=>b.org==ch||b.ch==ch).slice(0,8),rule=ch=="USS"?"Cloture needs 60 of 100; fiscal bills may use budget reconciliation (51 votes) once a year; the Vice President’s party breaks ties.":FEDQ(ch)?"The Speaker controls the floor; the majority usually needs most of its own caucus.":"Simple majority; the governor may veto and 2/3 of each chamber overrides.";
  const exAw=G.bills.filter(b=>b.st=="exec"&&G.off==(b.lvl=="F"?2:1)),hb=HM[0]=="b"?BL2.find(b=>"b"+b.id==HM):null,mode=HM=="trust"?"trust":"party";
@@ -539,7 +541,7 @@ function peopleSummaryH(M,ch){const counts={friendly:0,neutral:0,wary:0};M.forEa
  share=k=>Math.round(counts[k]/n*100),top=["friendly","neutral","wary"].sort((a,b)=>counts[b]-counts[a])[0],
  label=`Friendly ${counts.friendly}, neutral ${counts.neutral}, wary ${counts.wary} of ${M.length} colleague${M.length===1?"":"s"}`;
  return `<div class="people-summary c" aria-label="Chamber relationships"><div><small class="command-kicker">Relationships · ${esc(CHN[ch])}</small><h3>${M.length} colleagues</h3><div class="relationship-distribution" role="img" aria-label="${esc(label)}">${["friendly","neutral","wary"].map(k=>`<span class="${k}" style="width:${counts[k]/n*100}%"></span>`).join("")}${M.length?`<b class="relationship-bar-read" aria-hidden="true">${share(top)}% ${top}</b>`:""}</div><div class="relationship-labels">${["friendly","neutral","wary"].map(k=>`<span><i class="${k}"></i>${k[0].toUpperCase()+k.slice(1)} ${counts[k]} <small>${share(k)}%</small></span>`).join("")}</div><p class="relationship-bar-note">${M.length?(counts[top]===M.length?`Nobody in this chamber is a friend or a rival yet. The bar fills only as you deal with people.`:`The bar shows the share of each kind of relationship, not progress toward a goal.`):"No colleagues yet."}</p></div><div class="people-summary-note">Relationships reflect actual trust. Friendly ≥15 · wary ≤−15. Open a dossier to learn what each politician remembers.</div></div>`}
-function peopleResults(){const all=CHALL.filter(c=>members(c).length),ch=PCH&&all.includes(PCH)?PCH:(pch()&&all.includes(pch())?pch():all[0]);PCH=ch;const q=PQ.trim().toLowerCase(),cats=G.cm[ch],ld=G.ld[ch];
+function peopleResults(){const all=CHALL.filter(c=>members(c).length),ch=PCH&&all.includes(PCH)?PCH:(homeCh()&&all.includes(homeCh())?homeCh():all[0]);PCH=ch;const q=PQ.trim().toLowerCase(),cats=G.cm[ch],ld=G.ld[ch];
  const role=m=>m.id==ld.lead?LEADN[ch]:m.id==ld.min?"Minority leader":(cats.find(c=>c.chair==m.id)?"Chair, "+esc(cats.find(c=>c.chair==m.id).nm):"");
  const chamber=members(ch).filter(m=>!m.P),matches=chamber.filter(m=>(PPF==="all"||(m.aff==="I"?"I":m.p)===PPF)&&(PRF==="all"||personTrust(m)===PRF)&&(!q||m.nm.toLowerCase().includes(q)||(m.job||"").toLowerCase().includes(q)||FNAME(m.fac).toLowerCase().includes(q)));
  const compare=(a,b)=>PSORT==="trust"?b.rel-a.rel:PSORT==="seniority"?b.yrs-a.yrs:PSORT==="name"?a.nm.localeCompare(b.nm):(b.id==ld.lead)-(a.id==ld.lead)||(!!role(b)-!!role(a))||Math.abs(b.rel)-Math.abs(a.rel)||b.yrs-a.yrs;
