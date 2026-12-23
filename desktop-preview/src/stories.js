@@ -4,7 +4,7 @@
 const sxDraft=txt=>{TTL="";DFID=0;TXT=txt;ICH=introOpts()[0]||"";DR=null;tab="Draft";return`The drafting desk is open with “${txt}”. Nothing changes until a bill passes.`},
  sxJobs=(st,i,d)=>{const s=G.S[st],z=s.ec.ind[i],emp=Math.max(1000,s.pop*1e6*s.ls*(1-s.u/100)*z.sh),f=Math.max(.05,1+d/emp);z.f=cl(z.f*rPower(f,1/.35),30,200)},
  sxPay=(st,M)=>{const s=G.S[st];s.res-=M/s.pop},sxRes=st=>G.S[st].res*G.S[st].pop,
- sxAct=s=>s.act.filter(a=>a.r).length;
+ sxAct=s=>s.act.filter(a=>a.r&&a.id!=="ign").length;
 // the main reason an industry in a state is struggling, from the same numbers the economy uses
 function sxDrv(st,i){const s=G.S[st],z=s.ec.ind[i],r=IND[i],n=G.n,m=s.mw/(s.w*1000/2080*.8);
  return[["labor",Math.max(0,m-.45)*3*r[7]*4,`the wage floor is ${Math.round(m*100)}% of the median wage and ${r[1].toLowerCase()} employs many low-wage workers`],["rates",Math.max(0,n.mr-6.8)*.5*r[6],`mortgage and business borrowing rates are ${f1(n.mr)}%`],
@@ -97,7 +97,7 @@ STY.hou={gap:6,title:s=>`${sn(s.sc)} housing costs hit ${f2(G.S[s.sc].h)}× inco
  urgent:()=>false,
  step(s){const S=G.S[s.sc],age=G.n.q-s.t0;
   if(s.stg==0&&age>=3){sxStage(s,1);sxLog(s,`Two years of rent growth later, ${sn(s.sc)} tenants rally at the capitol.`);sxCover(s,`Tenants rally for rent relief in ${sn(s.sc)}`,`${S.why.h}`,"","");if(s.sc==G.home&&!sxAct(s)&&G.off>=0)pub("housing",-.5,"Housing costs rose and you took no action")}
-  else if(s.stg==1&&age>=5){const dh=S.h-s.d.h0;const did=[...new Set(s.act.filter(a=>a.r).map(a=>a.t.replace(/ \(.*\)$/,"").replace(/^./,c=>c.toLowerCase())))],yrs=did.length?` Your steps: ${did.join("; ")}.`:" You took no action.";sxEnd(s,(dh<-.15?`Housing costs eased to ${f2(S.h)}× income.`:dh>.15?`Costs kept climbing to ${f2(S.h)}× income.`:`Costs held near ${f2(S.h)}× income.`)+(s.sc==G.home&&G.off>=0?yrs:""));if(s.sc==G.home&&G.off>=0){const mine=sxAct(s)>0;pub("housing",mine?(dh<-.1?1.3:dh>.15?-.6:.2):(dh>.15?-.9:0),dh<-.1?"Housing costs fell after you acted":dh>.15?"Housing costs kept rising":"Housing costs held steady");if(dh<-.1&&mine)sxRem(s.cast.t,"help",4,"")}}},
+  else if(s.stg==1&&age>=5){const dh=S.h-s.d.h0;const did=[...new Set(s.act.filter(a=>a.r&&a.id!=="ign").map(a=>a.t.replace(/ \(.*\)$/,"").replace(/^./,c=>c.toLowerCase())))],yrs=did.length?` Your steps: ${did.join("; ")}.`:" You took no action.";sxEnd(s,(dh<-.15?`Housing costs eased to ${f2(S.h)}× income.`:dh>.15?`Costs kept climbing to ${f2(S.h)}× income.`:`Costs held near ${f2(S.h)}× income.`)+(s.sc==G.home&&G.off>=0?yrs:""));if(s.sc==G.home&&G.off>=0){const mine=sxAct(s)>0;pub("housing",mine?(dh<-.1?1.3:dh>.15?-.6:.2):(dh>.15?-.9:0),dh<-.1?(mine?"Housing costs fell after you acted":"Housing costs fell"):dh>.15?"Housing costs kept rising":"Housing costs held steady");if(dh<-.1&&mine)sxRem(s.cast.t,"help",4,"")}}},
  ask(s){if(s.sc!=G.home||s.stg>1||G.off<0)return null;const e=sxExec(),opts=[],S=G.S[s.sc];
   opts.push({id:"sup",l:"Draft a supply bill (homes + looser zoning)",lock:sxLock(PLLEG()||PLGOV(),"you hold no lawmaking office")});opts.push({id:"cap",l:"Draft a rent cap",lock:sxLock(PLLEG()||PLGOV(),"you hold no lawmaking office")});
   opts.push({id:"fast",l:"Order fast-track permits (1 slot)",lock:sxLock(PLGOV()||G.off==2,"only an executive can issue the order")||sxLock(sxExec()&&G.cap>=1,"no schedule slot left")});
