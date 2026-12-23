@@ -36,3 +36,14 @@ test("the inbox action 'Meet the chair' opens the conversation with that chair a
   assert.equal(r.cv, true);
   assert.equal(r.st, "done");
 });
+test("a chair who has not scheduled a bill for lack of momentum tells the player once, with a way to act", () => {
+  const g = setup();
+  const r = J(g, `(()=>{${PREP}chair.p=G.me.p;chair.ideo=b.i;chair.rel=0;b.att=0;b.pq=null;b.pressed=0;
+    stepCommittee(b);const it=G.inbox.filter(i=>i.k=="chair");stepCommittee(b);
+    return {n:it.length,ix:b.ix,body:it[0]&&it[0].body,opts:it[0]&&it[0].opts.map(o=>o.id),again:G.inbox.filter(i=>i.k=="chair").length}})()`);
+  assert.equal(r.ix >= 1, true, "scenario reached the no-momentum branch");
+  assert.equal(r.n, 1);
+  assert.ok(/has not scheduled/.test(r.body) && /more quarters/.test(r.body));
+  assert.deepEqual(r.opts, ["talk", "ok"]);
+  assert.equal(r.again, 1);
+});
