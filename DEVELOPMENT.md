@@ -1658,3 +1658,5 @@ Deal payoff, batch 6: favors and promises owed TO the player. History > Your car
 Deal payoff, batch 7: the player is told when a chair refuses a hearing on their own bill. Measured on 8 scripted careers x 36 quarters: 19 of 40 of the player's bills were refused a hearing and nothing told the player until the bill died two years later. `chairNote` (office.js, called from `stepCommittee` on the first refusal) posts one "Committee chair" inbox item with the chair, their objection to the text (`objOf`), party, the quarters left, and "Meet the chair" (opens the conversation) or "Noted". Tests: `tests/deal-chair.test.js` (3, 2 fail without the change, the control passes both ways).
 
 - Batch 8: a chair who leaves a player's bill unscheduled for lack of momentum now tells the player once (inbox, kind chair), instead of only a line in the bill history. tests/deal-chair.test.js.
+
+- Batch 9: the favor call-in is only offered when the member could back the current bill; otherwise they say so and the favor stays open (QA lane observation on #654). tests/deal-favor.test.js.
