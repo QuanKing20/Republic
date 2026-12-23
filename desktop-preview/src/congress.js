@@ -260,10 +260,19 @@ function conference(b){const a=b.ver[b.org],o=oth(b.org),B=b.ver[o],Cs=[b.org,o]
 const exOf=b=>b.lvl=="F"?G.prs:G.gov,xgap=(x,bb)=>Math.abs(x.ideo-(bb.iz==null?bb.i:bb.iz)),vetoes=(x,b,bb)=>xgap(x,bb)>1.15||(x.p!=b.sp.p&&xgap(x,bb)>.8);
 // The executive desk: what signing or vetoing does to the people who carried a bill. A promise to sign someone's bill (a "sign" deal) is kept or broken here, and the
 // sponsor remembers the decision. Only the player's own decisions are recorded; the sponsor of an executive request is the leadership carrying it, not a grievance.
+// What a governor's or President's decision does beyond the bill itself: the members who voted on its last roll call remember whether the executive
+// signed or vetoed what they voted for or against, and the groups the bill is about move the way they would for a legislator's own vote (grpVote).
+// Weights are below the sponsor's. Nothing here touches approval directly: it reaches later votes through V() and elections through group standing.
+function deskEcho(b,sign){const L=b.rcl;if(!L||b.req)return;let ny=0,nn=0;
+ const say=(ids,w,t)=>{let n=0;for(const id of ids||[]){if(id==0||id==(b.sp&&b.sp.id))continue;const m=who(id);if(!m||m.P)continue;remember(m,"vote",w,t,b.id);n++}return n};
+ ny=say(L.y,sign?.5:-1.5,sign?`you signed ${b.t}, which they voted for`:`you vetoed ${b.t}, which they voted for`);
+ nn=say(L.n,sign?-.5:.8,sign?`you signed ${b.t}, which they voted against`:`you vetoed ${b.t}, which they voted against`);
+ const x=bx(bv(b,b.fin)),gl=[];for(const g in x.gs){const st=x.gs[g];if(Math.abs(st)>=.5&&G.grp[g]){const d=(sign==(st>0)?2:-2)*Math.abs(st);G.grp[g].rel=cl(G.grp[g].rel+d,-100,100);gl.push(`${GNAME(g)} ${d>0?"gained":"lost"} standing with you`)}}
+ digest(`${sign?"You signed":"You vetoed"} ${b.t}: ${ny} members who voted for it and ${nn} who voted against it will remember that${gl.length?`; ${gl.slice(0,2).join("; ")}`:""}.`)}
 function deskTell(b,sign){const sp=b.sp&&b.sp.id?who(b.sp.id):null;
  for(const d of G.dl.filter(x=>x.st=="open"&&x.k=="sign"&&x.bill==b.id&&x.by=="me"))closeDeal(d,sign,sign?"":"vetoed");
  if(sign&&b.vt){pub("press",-.3,`You signed ${b.t} after threatening a veto`);if(sp&&!sp.P)remember(sp,"note",1,"you backed down from your veto threat",b.id)}
- if(sp&&!sp.P&&!b.req){if(sign)remember(sp,"help",2.5,`you signed their ${b.t}`,b.id);else remember(sp,"slight",-5,`you vetoed their ${b.t}`,b.id)}}
+ if(sp&&!sp.P&&!b.req){if(sign)remember(sp,"help",2.5,`you signed their ${b.t}`,b.id);else remember(sp,"slight",-5,`you vetoed their ${b.t}`,b.id)};deskEcho(b,sign)}
 function execStep(b){const f=b.lvl=="F",x=exOf(b),P=b.fin,bb=bv(b,P),mine=G.off==(f?2:1),a=G.act["x"+b.id];let sign;
  if(mine){if(a===undefined&&!b.wait){b.wait=1;log(b,b.ch,"exec",`Awaiting your decision as ${f?"President":"Governor"}.`);return}sign=a!==undefined?a==1:vote(G.me,bb)>0;deskTell(b,sign)}
  else{const prom=G.dl.find(d=>d.st=="open"&&d.k=="sign"&&d.bill==b.id&&d.by=="them");sign=prom?true:!vetoes(x,b,bb);if(prom)closeDeal(prom,true,"signed as the executive promised")}
