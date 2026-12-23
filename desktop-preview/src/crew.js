@@ -148,7 +148,9 @@ function crewTick(){if(!crewOn())return;const c=G.me.crew;if(oo().org<3&&!(c&&c.
  crewOffer();crewEv()}
 // ---- the desk panel
 function crewH(){if(!crewOn())return"";const c=G.me.crew||{ld:[],riv:null,hist:[]},mx=crewMax(),o=oo();
- const rows=PRGO.map((p,i)=>{const l=c.ld.find(x=>x.pr==p);
+ // With no leader and no capacity yet, four identical "another leader needs…" lines were wrong (there is no first leader) and told a new player nothing to do.
+ const none=!c.ld.length&&mx===0,
+ rows=none?`<div class="row n"><span><b>No program has a leader yet</b><br><small class="m">${PRGO.map(p=>PRG[p].n).join(", ")} wait for a leader. The first can step up once your volunteer organization reaches 3 (now ${Math.round(o.org)}); knock doors and host house meetings to build it.</small></span></div>`:PRGO.map((p,i)=>{const l=c.ld.find(x=>x.pr==p);
   if(l)return`<div class="row n" style="align-items:flex-start;gap:10px"><span style="display:flex;gap:10px;align-items:flex-start"><span style="flex:none">${portrait(l.m,40)}</span><span><b>${PRG[p].n}</b> <small class="m">${esc(l.ar=="vet"?"veteran":l.ar=="fri"?"friend":"rising organizer")}</small><br>${esc(l.m.nm)} · age ${ageOf(l.m)} · <small class="m">${crewSk(l)}, ${crewLoy(l)}, ${crewFat(l)}${c.cm==l.m.id?" · campaign manager":""}</small><br><small class="m">${esc(l.y||PRG[p].d)}</small></span></span></div>`;
   return`<div class="row n"><span><b>${PRG[p].n}</b><br><small class="m">${c.ld.length<mx?"No one runs it yet.":"Another leader needs a larger volunteer organization ("+[3,7,12,18][Math.min(3,c.ld.length)]+"+; now "+Math.round(o.org)+")."}</small></span></div>`}).join("");
  const r=c.riv&&!c.riv.gone?c.riv:null,offers=c.cd&&c.ld.length<mx?c.cd.l.filter(x=>!c.ld.find(l=>l.pr==x.pr)):[],
