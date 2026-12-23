@@ -285,6 +285,18 @@ async function runMode(browser, cfg, mode) {
     const m = document.querySelector(".main").getBoundingClientRect();
     return { btns, inMain: btns.every(b => b.top >= m.top - 1 && b.top < m.bottom && b.h >= 24) };
   });
+  /* "Before you file": the committee parenthetical after the bold heading must
+     stay on one line inside its card (no "(Education" / "Committee)" split). */
+  res.gateGeom = await p.evaluate(() => {
+    const gate = [...document.querySelectorAll("main.view .n")].find(n => /^The committee gate/.test((n.textContent || "").trim()));
+    if (!gate) return null;
+    const b = gate.querySelector("b"), s = b && b.nextElementSibling && b.nextElementSibling.tagName === "SMALL" ? b.nextElementSibling : null;
+    if (!b || !s) return null;
+    const gr = gate.getBoundingClientRect(), sr = s.getBoundingClientRect();
+    const rng = document.createRange(); rng.selectNodeContents(s);
+    const lines = new Set([...rng.getClientRects()].filter(r => r.width > 0).map(r => Math.round(r.top))).size;
+    return { smallTxt: s.textContent.trim(), smallLines: lines, smallInside: sr.left >= gr.left - 1 && sr.right <= gr.right + 1, cardW: Math.round(gr.width), cardRight: Math.round(gr.right), smallRight: Math.round(sr.right) };
+  });
   await shot(p, mode, cfg, "draft-review");
   res.walks.draftReview = await walk(p, "draft-review");
   res.focus.draftReturn = await press(p, "$Return to editing");
@@ -340,6 +352,22 @@ async function runMode(browser, cfg, mode) {
     let collide = 0; for (let i = 0; i < cells.length; i++) for (let j = i + 1; j < cells.length; j++) if (Math.abs(cells[i].top - cells[j].top) <= 3 && Math.min(cells[i].small[1], cells[j].small[1]) - Math.max(cells[i].small[0], cells[j].small[0]) > 1) collide++;
     const wr = wrap.getBoundingClientRect();
     return { wrapW: Math.round(wr.width), wrapH: Math.round(wr.height), grid: getComputedStyle(wrap).gridTemplateColumns, cells, collide };
+  });
+  /* THE CHAMBER figures: four cards must stay in balanced rows inside the column
+     and the projected bill title must end on a word boundary, not mid-word. */
+  res.figures = await p.evaluate(() => {
+    const dl = document.querySelector("main.view .lgx-figures"); if (!dl) return null;
+    const R = e => { const r = e.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom, w: r.width }; };
+    const cards = [...dl.children].map(c => {
+      const cr = R(c), sm = c.querySelector("dd small"), dt = c.querySelector("dt");
+      const sr = sm ? R(sm) : null, dr = dt ? R(dt) : null;
+      return { txt: (c.textContent || "").replace(/\s+/g, " ").trim(), r: cr, smOver: sr ? (sr.r > cr.r + 1 || sr.l < cr.l - 1) : false, dtOver: dr ? (dr.r > cr.r + 1 || dr.l < cr.l - 1) : false, top: Math.round(cr.t) };
+    });
+    const rows = new Map(); for (const c of cards) rows.set(c.top, (rows.get(c.top) || 0) + 1);
+    const counts = [...rows.values()], dr = R(dl);
+    const proj = cards.find(c => /^projected/i.test(c.txt));
+    const projText = proj ? proj.txt : "";
+    return { cols: getComputedStyle(dl).gridTemplateColumns.split(" ").length, cards: cards.length, rows: counts, balanced: counts.every(n => n === counts[0]), inside: cards.every(c => c.r.l >= dr.l - 1 && c.r.r <= dr.r + 1 && !c.smOver && !c.dtOver), projText, projClean: !!proj && /… ·/.test(projText) && !/ of th ·/.test(projText) && !/\s(of|and|the|to|for|in|on|a|an)…/.test(projText) };
   });
   await shot(p, mode, cfg, "legislature-division");
   await p.evaluate(() => { const m = document.querySelector(".main"); m.scrollTop = 0; });
@@ -420,6 +448,7 @@ async function runMode(browser, cfg, mode) {
     return { title: t ? t.textContent.trim().slice(0, 40) : "", lines: tr && lh ? Math.round(tr.height / lh) : null, box: tr ? Math.round(tr.width) : null, cellOver: [...r.children].filter(c => c.scrollWidth > c.clientWidth + 1).length };
   }));
   res.lawsHeadOver = await p.evaluate(() => [...document.querySelectorAll(".ch67-reg-head > *")].filter(c => c.scrollWidth > c.clientWidth + 1).length);
+  res.lawsDetailText = await p.evaluate(() => { const d = [...document.querySelectorAll("main.view .ch67-detail")].find(x => !x.hidden) || document.querySelector("main.view .ch67-detail-wrap"); return d ? d.textContent.replace(/\s+/g, " ").trim() : ""; });
   res.walks.laws = await walk(p, "laws");
   await p.evaluate(() => { const m = document.querySelector(".main"); m.scrollTop = 0; });
   // search
@@ -571,6 +600,11 @@ async function runMode(browser, cfg, mode) {
       if (k === "1280x720-ts125") check(`[${k}] base Chamber business row squeezes the sponsor beside the button proven`, Array.isArray(B.bizRows) && B.bizRows.some(r => r.mainW < r.rowW - 30 && !r.btnBelow), B.bizRows);
       check(`[${k}] Recorded division count labels fit inside their cells on one line with no overlap`, !!A.votes && A.votes.cells.length === 4 && A.votes.cells.map(c => c.label).join(",") === "Yea,Nay,Present,Not voting" && A.votes.cells.every(c => c.inside && c.sw <= c.cw + 1 && c.lines === 1 && c.csSW <= c.csCW + 1) && A.votes.collide === 0, A.votes);
       check(`[${k}] base Recorded division count labels overflow or wrap proven`, !!B.votes && B.votes.cells.some(c => c.sw > c.cw + 1 || c.lines > 1 || !c.inside || c.csSW > c.csCW + 1), B.votes);
+      check(`[${k}] "Before you file" committee name stays on one line inside its card`, !!A.gateGeom && A.gateGeom.smallLines === 1 && A.gateGeom.smallInside, A.gateGeom);
+      if (k === "1280x720-ts125" || k === "1440x900-ts125") check(`[${k}] base committee name breaks across two lines proven`, !!B.gateGeom && B.gateGeom.smallLines >= 2, B.gateGeom);
+      check(`[${k}] The Chamber figure cards sit inside their column in balanced rows`, !!A.figures && A.figures.cards === 4 && A.figures.balanced && A.figures.inside, A.figures);
+      if (k === "1280x720-ts100" || k === "1280x720-ts125") check(`[${k}] base Chamber figures leave an orphan card proven`, !!B.figures && !B.figures.balanced, B.figures && B.figures.rows);
+      check(`[${k}] Projected yea bill name ends on a word boundary with an ellipsis`, !!A.figures && A.figures.projClean, A.figures && A.figures.projText);
       check(`[${k}] recorded division opens and keeps focus on its summary`, !!(A.divisionFocus && A.divisionLoaded && A.divisionLoaded.open && A.divisionLoaded.search && A.divisionLoaded.names > 0 && A.divisionFocus.tag === "SUMMARY"), { f: A.divisionFocus, d: A.divisionLoaded });
       check(`[${k}] division name search filters in place and keeps focus`, !!A.voteSearch && A.voteSearch.active === true && A.voteSearch.shown > 0 && A.voteSearch.shown < (A.divisionLoaded ? A.divisionLoaded.names : 0), A.voteSearch);
       /* Laws */
@@ -581,6 +615,7 @@ async function runMode(browser, cfg, mode) {
       check(`[${k}] Laws search with no match keeps focus and reports zero of six`, !!(A.lawsNoMatch && A.lawsNoMatch.active === true && A.lawsNoMatch.val === "zzzz" && A.lawsNoMatch.count === 0 && /Showing 0 of/.test(A.lawsNoMatch.status)), A.lawsNoMatch);
       check(`[${k}] Laws register keeps every law title on one line without clipping header or cells`, Array.isArray(A.lawsRows) && A.lawsRows.length >= 6 && A.lawsRows.every(r => r.lines === 1 && r.cellOver === 0) && A.lawsHeadOver === 0, { rows: A.lawsRows, headOver: A.lawsHeadOver });
       if (k === "1280x720-ts125" || k === "1280x720-ts100") check(`[${k}] base Laws register wraps law titles proven`, Array.isArray(B.lawsRows) && B.lawsRows.filter(r => r.lines >= 2).length >= 2, B.lawsRows);
+      check(`[${k}] Laws provision reads "1 point", not "1 pts"`, /raise income tax by 1 point on incomes over \$200,000/.test(A.lawsDetailText || "") && !/\b1 pts\b/.test(A.lawsDetailText || ""), (A.lawsDetailText || "").slice(0, 180));
       check(`[${k}] Laws status chip filters and keeps focus`, A.lawsChip && A.lawsChip.tag === "BUTTON" && A.lawsChip.aria === null && A.lawsChipState && A.lawsChipState.on === "true" && A.lawsChipState.activeF === "susp" && A.lawsChipState.rows.length === 1 && /Tenant Stability Act/.test(A.lawsChipState.rows[0]), { f: A.lawsChip, s: A.lawsChipState });
       check(`[${k}] Laws status chip toggles off and restores rows`, A.lawsChipOff && A.lawsChipOff.on === "false" && A.lawsChipOff.rows >= 6, A.lawsChipOff);
       check(`[${k}] Laws row selection shows the detail and keeps focus on the row`, A.lawsRow && A.lawsRow.tag === "BUTTON" && A.lawsRowState && A.lawsRowState.title === "Tenant Stability Act" && A.lawsRowState.activeLaw === "4", { f: A.lawsRow, s: A.lawsRowState });

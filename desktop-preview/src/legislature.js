@@ -235,11 +235,14 @@ const LGX = (() => {
 
   function figuresA(st, b) {
     const p = b ? projected(b, st.ch) : null;
+    /* Presentation: a long bill title ends on a word boundary with an ellipsis
+       instead of being cut mid-word ("... Act of th"). Same 28-character cap. */
+    const tn = b ? (b.t.length > 26 ? b.t.slice(0, 26).replace(/\s+\S*$/, "").replace(/\s+(of|and|the|to|for|in|on|a|an)$/, "") + "…" : b.t) : "";
     return `<dl class="lgx-figures">
       <div><dt>Seats</dt><dd><b>${st.M.length}</b><small>${st.d} D · ${st.M.length - st.d} R</small></dd></div>
       <div><dt>Majority</dt><dd><b>${need(st.ch)}</b><small>of ${st.M.length} seats</small></dd></div>
       ${st.ch === "USS" ? `<div><dt>Cloture</dt><dd><b>60</b><small>Yeas to end debate</small></dd></div>` : ""}
-      <div><dt>Projected ${p && p.committee ? "yea in committee" : "yea"}</dt><dd><b>${p ? p.y : "—"}</b><small>${p ? `${E(b.t.slice(0, 28))} · ${p.need} of ${p.tot} needed` : "no bill in focus"}</small></dd></div>
+      <div><dt>Projected ${p && p.committee ? "yea in committee" : "yea"}</dt><dd><b>${p ? p.y : "—"}</b><small>${p ? `${E(tn)} · ${p.need} of ${p.tot} needed` : "no bill in focus"}</small></dd></div>
       ${st.mine ? `<div><dt>Your schedule</dt><dd><b>${slots()}</b><small>slot${slots() === 1 ? "" : "s"} left this quarter</small></dd></div>` : ""}
     </dl>`;
   }

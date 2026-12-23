@@ -9,14 +9,14 @@
 
 CH152 changed the Laws workspace to mount only the selected detail pane (`chamber-ch67.js`) and added `src/ch152-desktop-density.css`. The same CH151 stylesheet and focus script are loaded after `ch152-desktop-density.css` and after `ch149-interface-refinement.js`; no CH152 or CH150 code was changed. The runtime inventory now has **2089** entries (CH152's 2087 plus the two CH151 files).
 
-The carry-forward commit `718e8222d` re-ran the full harness on the CH152 build: **282 checks, 0 failures, 40 screenshots**, including the carried-forward Laws selection check against the lazy detail pane. The later desktop polish batches (sections 5 to 10 below) raised the harness to **340 checks, 0 failures, 60 screenshots** on the same base.
+The carry-forward commit `718e8222d` re-ran the full harness on the CH152 build: **282 checks, 0 failures, 40 screenshots**, including the carried-forward Laws selection check against the lazy detail pane. The later desktop polish batches (sections 5 to 13 below) raised the harness to **360 checks, 0 failures, 60 screenshots** on the same base.
 
 ## What was done
 
 1. Audited the **Draft**, **Laws** and **Legislature** tabs at 1280x720 and 1440x900 with 100% and 125% text, using a populated fixture (six state laws in force/scheduled/expired/enjoined/repealed, saved drafts, an analyzed and filed player bill, a recorded division, routine business).
-2. Proved and fixed eleven defects with one last-loaded stylesheet (`desktop-preview/src/ch151-focus.css`) and one presentation-only focus script (`desktop-preview/src/ch151-focus.js`). No gameplay script was edited.
-3. Added `candidate-qa/ch151-draft-laws-legislature.cjs`: each config opens the same fixture twice — "before" (CH151 stylesheet disabled, CH151 script skipped) and "after" (the build) — and compares geometry, keyboard behavior, parity and screenshots. **340 checks, 0 failures, 60 screenshots.**
-4. Focused regressions pass: `tests/drafting.test.js`, `tests/chamber-ch67-workspaces.test.js`, `tests/chamber-ch70-desktop.test.js`, `tests/realism-ch149.test.js`, `tests/desktop-successor.test.js`, `tests/tech-desktop.test.js`. The existing desktop interface gate `candidate-qa/ch149-interface-refinement.cjs` also passes on this build: **1238 checks, 0 failures, 35 screenshots**. Its "before" mode now also disables the CH151 stylesheet and focus script where present, because CH151 fixes the same Draft textarea clipping that CH149 proved; without that, the CH149 base-defect proof no longer reproduced (the 1 failing check was the old clipping proof, and all "after" checks still passed). No CH149 assertion was removed or loosened.
+2. Proved and fixed thirteen visual and text defects with one last-loaded stylesheet (`desktop-preview/src/ch151-focus.css`) and one presentation-only focus script (`desktop-preview/src/ch151-focus.js`), plus two player-facing text fixes in rendering code: the projected bill title in the Chamber figures (`desktop-preview/src/legislature.js`) and the income-tax provision wording (`desktop-preview/src/policy.js`). Neither text fix changes rules, state, ids or RNG; no gameplay mechanic was edited.
+3. Added `candidate-qa/ch151-draft-laws-legislature.cjs`: each config opens the same fixture twice — "before" (CH151 stylesheet disabled, CH151 script skipped) and "after" (the build) — and compares geometry, keyboard behavior, parity and screenshots. **360 checks, 0 failures, 60 screenshots.**
+4. Focused regressions pass: `tests/drafting.test.js`, `tests/chamber-ch67-workspaces.test.js`, `tests/chamber-ch70-desktop.test.js`, `tests/realism-ch149.test.js`, `tests/desktop-successor.test.js`, `tests/tech-desktop.test.js`, plus `tests/m5.test.js`, `tests/m8.test.js`, `tests/m9.test.js` and `tests/m15.test.js` after the provision wording fix (129 tests, 0 failures). The existing desktop interface gate `candidate-qa/ch149-interface-refinement.cjs` also passes on this build: **1238 checks, 0 failures, 35 screenshots**. Its "before" mode now also disables the CH151 stylesheet and focus script where present, because CH151 fixes the same Draft textarea clipping that CH149 proved; without that, the CH149 base-defect proof no longer reproduced (the 1 failing check was the old clipping proof, and all "after" checks still passed). No CH149 assertion was removed or loosened.
 
 ## Defects found and corrected
 
@@ -158,6 +158,38 @@ After **Review for introduction**, the final-check card appears in the right col
 
 In all four configs after the fix: heading and both buttons inside the viewport, focus on **File this bill** with the visible focus ring, and no change to the text sizes or the card's content. Before/after screenshots of the division state now exist for all four configs (`legislature-division`).
 
+### 11. Draft: the "Before you file" committee name split inside its own parentheses
+In the final check side card the heading is bold text followed by an inline small parenthetical: "The committee gate (Education Committee)". At 125% text the bold heading leaves less room than the parenthetical needs on the first line, so the parenthetical broke inside itself: "(Education" stayed on the heading line while "Committee)" dropped to the next line (both 1280x720 and 1440x900; at 100% it already fit on one line).
+
+**Fix:** the classless body `small` directly after the bold heading in a `.n` row gets `white-space: nowrap`, so it moves whole to the next line when it does not fit beside the heading. Other `.n` rows (`<small class="m">` metadata, history rows) are not matched.
+
+| Config | Base parenthetical lines -> after | Inside card after |
+|---|---|---|
+| 1280x720, 100% | 1 -> 1 | yes |
+| 1280x720, 125% | **2 -> 1** | yes |
+| 1440x900, 100% | 1 -> 1 | yes |
+| 1440x900, 125% | **2 -> 1** | yes |
+
+### 12. Legislature: THE CHAMBER figures left an orphan card and cut the bill name mid-word
+- **Orphan card:** at 1280x720 the centre column is 454px wide. The CH70 auto-fit grid (118px minimum, 12px gap) fits three cards per row, so the fourth card ("Your schedule") sat alone on a second row as a 3 + 1 layout at both 100% and 125% text.
+- **Mid-word cut:** the projected-bill line printed `b.t.slice(0, 28)`, which cut "Classroom Capacity Act of the Current Session" to "Classroom Capacity Act of th" — an unmarked mid-word stop on every size and text scale ("Classroom Capacity Act of th · 17 of 33 needed").
+
+**Fix:** a four-card figure set in the CH70 board uses a balanced 2x2 grid below 1400px (five-card sets such as U.S. Senate with Cloture, and the 1440x900 four-across row, keep the existing grid). The projected bill name now uses the same 28-character cap but ends on a word boundary with an ellipsis and drops a dangling short word ("of", "and", …): "Classroom Capacity Act… · 17 of 33 needed".
+
+| Config | Base figure rows -> after | Grid columns after | Projected bill line after |
+|---|---|---|---|
+| 1280x720, 100% | 3 + 1 -> **2 + 2** | 2 | Classroom Capacity Act… · 17 of 33 needed |
+| 1280x720, 125% | 3 + 1 -> **2 + 2** | 2 | Classroom Capacity Act… · 17 of 33 needed |
+| 1440x900, 100% | 4 -> 4 | 4 | Classroom Capacity Act… · 17 of 33 needed |
+| 1440x900, 125% | 4 -> 4 | 4 | Classroom Capacity Act… · 17 of 33 needed |
+
+Every card stays inside its column and every label and sub-line stays inside its card in all four configs. The 2x2 property is proven in the receipt on the base (3 + 1 at 1280x720, 100% and 125%); the ellipsis text is a rendering-code fix and therefore present in both modes.
+
+### 13. Laws: a single-point tax change read "1 pts"
+The provision line for a one-point bracket change read "raise income tax by 1 pts on incomes over $200,000".
+
+**Fix:** the shared bracket provision description uses `point` / `points` (all other values keep the same wording with "points"). The Laws detail now reads "raise income tax by 1 point on incomes over $200,000". No rule, rate or parse changed; the wording is also correct in the Draft analysis, bill impact panels and the lawbook.
+
 ## Keyboard navigation and controls (verified unchanged/working)
 
 - Tab walks (focus ring, inside the main viewport, clear of the command bar) with **0 bad stops** in every config: Draft editor 20 stops, Draft analysis 21, Draft final check 22, Laws 16, Legislature after filing 32, Legislature with routine business and division names open 36. The base also passed these walks; the fix keeps them. The analysis heading is a programmatic focus target (`tabindex="-1"`), so it is not added to the Tab order.
@@ -192,7 +224,7 @@ node tests/chamber-ch70-desktop.test.js
 
 ## Evidence
 
-- `receipt.json` — 340 checks, 0 failures, full before/after measurements for all four configs.
+- `receipt.json` — 360 checks, 0 failures, full before/after measurements for all four configs.
 - `shots/before/` and `shots/after/` — 60 screenshots (Draft editor/saved drafts/analysis at all four configs/final check, Legislature after filing / recorded division / campaign open / profile drawer, Laws top and detail bottom).
 - `SHA256SUMS.txt` — checksums of the evidence files.
 
@@ -202,6 +234,6 @@ node tests/chamber-ch70-desktop.test.js
 - The CH151 stylesheet and script are loaded last in `desktop-preview/index.html`; both new files are in the runtime inventory and the launcher pin in `desktop-preview/tools/runtime-profile/launch.cjs` was refreshed (2089 entries).
 - The Draft banner subtitle ("Draft, analyze and introduce bills. Every provision is explained, costed and counted.") is hidden only at short desktop heights (up to 820 px), the same treatment the Stories banner already uses; it returns at 1440x900. The banner title, kicker and painting stay visible.
 - Observed but not edited (shared shell, owned by another lane): the floating "Open your desk" button from `shellDecH` overlaps the bottom-left of the Laws list and other screens at 1280x720 with 125% text. It belongs to the shared command bar, so it was left for its owner.
-- Observed but not edited (content text, owned by the Laws/chamber code): a Laws provision reads "raise income tax by 1 pts on incomes over $200,000" (singular/plural). The small dot after each provision's status chip is the intended support-level badge (● fully supported) from `badge()`, not an artifact.
+- Two text-only rendering changes are included beyond the stylesheet and focus script: `src/legislature.js` (projected bill title ellipsis) and `src/policy.js` ("point" / "points" in the income-tax provision description). Their runtime inventory hashes and the launcher pin were refreshed with `src/ch151-focus.css` (still 2089 entries); the gameplay suites listed above pass. The small dot after each provision's status chip is the intended support-level badge (● fully supported) from `badge()`, not an artifact.
 - The harness accepts `CH151_PORT` (default 48051) so it can run beside another lane's copy of the same harness; all evidence in this report was produced on port 48059 with the default behaviour otherwise unchanged.
 - Not merged; draft PR only. Owner review and merge decision remain with the owner.

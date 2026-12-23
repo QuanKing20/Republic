@@ -1,6 +1,6 @@
 {
  "harness": "candidate-qa/ch151-draft-laws-legislature.cjs",
- "generatedAt": "2026-12-23T18:45:48.607Z",
+ "generatedAt": "2026-12-23T21:00:01.009Z",
  "base": "b76f931125477db4f5e2cbd51a1f94b59eca430a",
  "configs": [
   "1280x720-ts100",
@@ -8,7 +8,7 @@
   "1440x900-ts100",
   "1440x900-ts125"
  ],
- "checkCount": 340,
+ "checkCount": 360,
  "failureCount": 0,
  "failures": [],
  "screenshots": [
@@ -1662,6 +1662,47 @@
    }
   },
   {
+   "name": "[1280x720-ts100] \"Before you file\" committee name stays on one line inside its card",
+   "ok": true,
+   "detail": {
+    "smallTxt": "(Education Committee)",
+    "smallLines": 1,
+    "smallInside": true,
+    "cardW": 264,
+    "cardRight": 1238,
+    "smallRight": 1235
+   }
+  },
+  {
+   "name": "[1280x720-ts100] The Chamber figure cards sit inside their column in balanced rows",
+   "ok": true,
+   "detail": {
+    "cols": 2,
+    "cards": 4,
+    "rows": [
+     2,
+     2
+    ],
+    "balanced": true,
+    "inside": true,
+    "projText": "Projected yea in committee16Classroom Capacity Act… · 17 of 33 needed",
+    "projClean": true
+   }
+  },
+  {
+   "name": "[1280x720-ts100] base Chamber figures leave an orphan card proven",
+   "ok": true,
+   "detail": [
+    3,
+    1
+   ]
+  },
+  {
+   "name": "[1280x720-ts100] Projected yea bill name ends on a word boundary with an ellipsis",
+   "ok": true,
+   "detail": "Projected yea in committee16Classroom Capacity Act… · 17 of 33 needed"
+  },
+  {
    "name": "[1280x720-ts100] recorded division opens and keeps focus on its summary",
    "ok": true,
    "detail": {
@@ -1894,6 +1935,11 @@
      "cellOver": 0
     }
    ]
+  },
+  {
+   "name": "[1280x720-ts100] Laws provision reads \"1 point\", not \"1 pts\"",
+   "ok": true,
+   "detail": "State law · enacted Q1 2031Fair Share Health ActIn forceProvisions (2)In force◐raise income tax by 1 point on incomes over $200,000no measurable outcomes yetIn force●add about $150"
   },
   {
    "name": "[1280x720-ts100] Laws status chip filters and keeps focus",
@@ -2188,7 +2234,7 @@
      ],
      [
       "filed",
-      "9856ee02"
+      "55c25d79"
      ],
      [
       "final",
@@ -2206,7 +2252,7 @@
      ],
      [
       "filed",
-      "9856ee02"
+      "55c25d79"
      ],
      [
       "final",
@@ -3658,6 +3704,59 @@
    }
   },
   {
+   "name": "[1280x720-ts125] \"Before you file\" committee name stays on one line inside its card",
+   "ok": true,
+   "detail": {
+    "smallTxt": "(Education Committee)",
+    "smallLines": 1,
+    "smallInside": true,
+    "cardW": 264,
+    "cardRight": 1238,
+    "smallRight": 1131
+   }
+  },
+  {
+   "name": "[1280x720-ts125] base committee name breaks across two lines proven",
+   "ok": true,
+   "detail": {
+    "smallTxt": "(Education Committee)",
+    "smallLines": 2,
+    "smallInside": true,
+    "cardW": 264,
+    "cardRight": 1238,
+    "smallRight": 1216
+   }
+  },
+  {
+   "name": "[1280x720-ts125] The Chamber figure cards sit inside their column in balanced rows",
+   "ok": true,
+   "detail": {
+    "cols": 2,
+    "cards": 4,
+    "rows": [
+     2,
+     2
+    ],
+    "balanced": true,
+    "inside": true,
+    "projText": "Projected yea in committee16Classroom Capacity Act… · 17 of 33 needed",
+    "projClean": true
+   }
+  },
+  {
+   "name": "[1280x720-ts125] base Chamber figures leave an orphan card proven",
+   "ok": true,
+   "detail": [
+    3,
+    1
+   ]
+  },
+  {
+   "name": "[1280x720-ts125] Projected yea bill name ends on a word boundary with an ellipsis",
+   "ok": true,
+   "detail": "Projected yea in committee16Classroom Capacity Act… · 17 of 33 needed"
+  },
+  {
    "name": "[1280x720-ts125] recorded division opens and keeps focus on its summary",
    "ok": true,
    "detail": {
@@ -3986,6 +4085,11 @@
    ]
   },
   {
+   "name": "[1280x720-ts125] Laws provision reads \"1 point\", not \"1 pts\"",
+   "ok": true,
+   "detail": "State law · enacted Q1 2031Fair Share Health ActIn forceProvisions (2)In force◐raise income tax by 1 point on incomes over $200,000no measurable outcomes yetIn force●add about $150"
+  },
+  {
    "name": "[1280x720-ts125] Laws status chip filters and keeps focus",
    "ok": true,
    "detail": {
@@ -4278,7 +4382,7 @@
      ],
      [
       "filed",
-      "9856ee02"
+      "55c25d79"
      ],
      [
       "final",
@@ -4296,7 +4400,7 @@
      ],
      [
       "filed",
-      "9856ee02"
+      "55c25d79"
      ],
      [
       "final",
@@ -5575,6 +5679,38 @@
    }
   },
   {
+   "name": "[1440x900-ts100] \"Before you file\" committee name stays on one line inside its card",
+   "ok": true,
+   "detail": {
+    "smallTxt": "(Education Committee)",
+    "smallLines": 1,
+    "smallInside": true,
+    "cardW": 264,
+    "cardRight": 1398,
+    "smallRight": 1395
+   }
+  },
+  {
+   "name": "[1440x900-ts100] The Chamber figure cards sit inside their column in balanced rows",
+   "ok": true,
+   "detail": {
+    "cols": 4,
+    "cards": 4,
+    "rows": [
+     4
+    ],
+    "balanced": true,
+    "inside": true,
+    "projText": "Projected yea in committee16Classroom Capacity Act… · 17 of 33 needed",
+    "projClean": true
+   }
+  },
+  {
+   "name": "[1440x900-ts100] Projected yea bill name ends on a word boundary with an ellipsis",
+   "ok": true,
+   "detail": "Projected yea in committee16Classroom Capacity Act… · 17 of 33 needed"
+  },
+  {
    "name": "[1440x900-ts100] recorded division opens and keeps focus on its summary",
    "ok": true,
    "detail": {
@@ -5765,6 +5901,11 @@
     ],
     "headOver": 0
    }
+  },
+  {
+   "name": "[1440x900-ts100] Laws provision reads \"1 point\", not \"1 pts\"",
+   "ok": true,
+   "detail": "State law · enacted Q1 2031Fair Share Health ActIn forceProvisions (2)In force◐raise income tax by 1 point on incomes over $200,000no measurable outcomes yetIn force●add about $150"
   },
   {
    "name": "[1440x900-ts100] Laws status chip filters and keeps focus",
@@ -6059,7 +6200,7 @@
      ],
      [
       "filed",
-      "9856ee02"
+      "55c25d79"
      ],
      [
       "final",
@@ -6077,7 +6218,7 @@
      ],
      [
       "filed",
-      "9856ee02"
+      "55c25d79"
      ],
      [
       "final",
@@ -7365,6 +7506,50 @@
    }
   },
   {
+   "name": "[1440x900-ts125] \"Before you file\" committee name stays on one line inside its card",
+   "ok": true,
+   "detail": {
+    "smallTxt": "(Education Committee)",
+    "smallLines": 1,
+    "smallInside": true,
+    "cardW": 264,
+    "cardRight": 1398,
+    "smallRight": 1291
+   }
+  },
+  {
+   "name": "[1440x900-ts125] base committee name breaks across two lines proven",
+   "ok": true,
+   "detail": {
+    "smallTxt": "(Education Committee)",
+    "smallLines": 2,
+    "smallInside": true,
+    "cardW": 264,
+    "cardRight": 1398,
+    "smallRight": 1376
+   }
+  },
+  {
+   "name": "[1440x900-ts125] The Chamber figure cards sit inside their column in balanced rows",
+   "ok": true,
+   "detail": {
+    "cols": 4,
+    "cards": 4,
+    "rows": [
+     4
+    ],
+    "balanced": true,
+    "inside": true,
+    "projText": "Projected yea in committee16Classroom Capacity Act… · 17 of 33 needed",
+    "projClean": true
+   }
+  },
+  {
+   "name": "[1440x900-ts125] Projected yea bill name ends on a word boundary with an ellipsis",
+   "ok": true,
+   "detail": "Projected yea in committee16Classroom Capacity Act… · 17 of 33 needed"
+  },
+  {
    "name": "[1440x900-ts125] recorded division opens and keeps focus on its summary",
    "ok": true,
    "detail": {
@@ -7555,6 +7740,11 @@
     ],
     "headOver": 0
    }
+  },
+  {
+   "name": "[1440x900-ts125] Laws provision reads \"1 point\", not \"1 pts\"",
+   "ok": true,
+   "detail": "State law · enacted Q1 2031Fair Share Health ActIn forceProvisions (2)In force◐raise income tax by 1 point on incomes over $200,000no measurable outcomes yetIn force●add about $150"
   },
   {
    "name": "[1440x900-ts125] Laws status chip filters and keeps focus",
@@ -7849,7 +8039,7 @@
      ],
      [
       "filed",
-      "9856ee02"
+      "55c25d79"
      ],
      [
       "final",
@@ -7867,7 +8057,7 @@
      ],
      [
       "filed",
-      "9856ee02"
+      "55c25d79"
      ],
      [
       "final",
@@ -8311,7 +8501,7 @@
       "saveLen": 683195,
       "saveHash": "ad8fa1b5",
       "rng": 171745182,
-      "viewHash": "9856ee02",
+      "viewHash": "55c25d79",
       "tab": "Legislature"
      },
      {
@@ -8572,6 +8762,14 @@
       }
      ],
      "inMain": true
+    },
+    "gateGeom": {
+     "smallTxt": "(Education Committee)",
+     "smallLines": 1,
+     "smallInside": true,
+     "cardW": 264,
+     "cardRight": 1238,
+     "smallRight": 1235
     },
     "reviewReady": {
      "btn": [
@@ -8841,6 +9039,18 @@
      ],
      "collide": 0
     },
+    "figures": {
+     "cols": 3,
+     "cards": 4,
+     "rows": [
+      3,
+      1
+     ],
+     "balanced": false,
+     "inside": true,
+     "projText": "Projected yea in committee16Classroom Capacity Act… · 17 of 33 needed",
+     "projClean": true
+    },
     "chvAfterTab": "SS",
     "drawerLink": {
      "txt": "Tamika Patel",
@@ -9031,6 +9241,7 @@
      }
     ],
     "lawsHeadOver": 0,
+    "lawsDetailText": "State law · enacted Q1 2031Fair Share Health ActIn forceProvisions (2)In force◐raise income tax by 1 point on incomes over $200,000no measurable outcomes yetIn force●add about $150M a year for healthcareno measurable outcomes yetHistory in the recordQ1 2031Enacted as a state law.Q1 2032Now: In force.Draft a repeal or amendmentOpen the Legislature",
     "lawsSearch": {
      "val": "health",
      "focusId": "ch67-q",
@@ -9664,7 +9875,7 @@
       "saveLen": 683195,
       "saveHash": "ad8fa1b5",
       "rng": 171745182,
-      "viewHash": "9856ee02",
+      "viewHash": "55c25d79",
       "tab": "Legislature"
      },
      {
@@ -9925,6 +10136,14 @@
       }
      ],
      "inMain": true
+    },
+    "gateGeom": {
+     "smallTxt": "(Education Committee)",
+     "smallLines": 1,
+     "smallInside": true,
+     "cardW": 264,
+     "cardRight": 1238,
+     "smallRight": 1235
     },
     "reviewReady": {
      "btn": [
@@ -10190,6 +10409,18 @@
      ],
      "collide": 0
     },
+    "figures": {
+     "cols": 2,
+     "cards": 4,
+     "rows": [
+      2,
+      2
+     ],
+     "balanced": true,
+     "inside": true,
+     "projText": "Projected yea in committee16Classroom Capacity Act… · 17 of 33 needed",
+     "projClean": true
+    },
     "chvAfterTab": "SS",
     "drawerLink": {
      "txt": "Tamika Patel",
@@ -10376,6 +10607,7 @@
      }
     ],
     "lawsHeadOver": 0,
+    "lawsDetailText": "State law · enacted Q1 2031Fair Share Health ActIn forceProvisions (2)In force◐raise income tax by 1 point on incomes over $200,000no measurable outcomes yetIn force●add about $150M a year for healthcareno measurable outcomes yetHistory in the recordQ1 2031Enacted as a state law.Q1 2032Now: In force.Draft a repeal or amendmentOpen the Legislature",
     "lawsSearch": {
      "val": "health",
      "focusId": "ch67-q",
@@ -11011,7 +11243,7 @@
       "saveLen": 683195,
       "saveHash": "ad8fa1b5",
       "rng": 171745182,
-      "viewHash": "9856ee02",
+      "viewHash": "55c25d79",
       "tab": "Legislature"
      },
      {
@@ -11272,6 +11504,14 @@
       }
      ],
      "inMain": true
+    },
+    "gateGeom": {
+     "smallTxt": "(Education Committee)",
+     "smallLines": 2,
+     "smallInside": true,
+     "cardW": 264,
+     "cardRight": 1238,
+     "smallRight": 1216
     },
     "reviewReady": {
      "btn": [
@@ -11542,6 +11782,18 @@
      ],
      "collide": 0
     },
+    "figures": {
+     "cols": 3,
+     "cards": 4,
+     "rows": [
+      3,
+      1
+     ],
+     "balanced": false,
+     "inside": true,
+     "projText": "Projected yea in committee16Classroom Capacity Act… · 17 of 33 needed",
+     "projClean": true
+    },
     "chvAfterTab": "SS",
     "drawerLink": {
      "txt": "Tamika Patel",
@@ -11737,6 +11989,7 @@
      }
     ],
     "lawsHeadOver": 0,
+    "lawsDetailText": "State law · enacted Q1 2031Fair Share Health ActIn forceProvisions (2)In force◐raise income tax by 1 point on incomes over $200,000no measurable outcomes yetIn force●add about $150M a year for healthcareno measurable outcomes yetHistory in the recordQ1 2031Enacted as a state law.Q1 2032Now: In force.Draft a repeal or amendmentOpen the Legislature",
     "lawsSearch": {
      "val": "health",
      "focusId": "ch67-q",
@@ -12370,7 +12623,7 @@
       "saveLen": 683195,
       "saveHash": "ad8fa1b5",
       "rng": 171745182,
-      "viewHash": "9856ee02",
+      "viewHash": "55c25d79",
       "tab": "Legislature"
      },
      {
@@ -12631,6 +12884,14 @@
       }
      ],
      "inMain": true
+    },
+    "gateGeom": {
+     "smallTxt": "(Education Committee)",
+     "smallLines": 1,
+     "smallInside": true,
+     "cardW": 264,
+     "cardRight": 1238,
+     "smallRight": 1131
     },
     "reviewReady": {
      "btn": [
@@ -12896,6 +13157,18 @@
      ],
      "collide": 0
     },
+    "figures": {
+     "cols": 2,
+     "cards": 4,
+     "rows": [
+      2,
+      2
+     ],
+     "balanced": true,
+     "inside": true,
+     "projText": "Projected yea in committee16Classroom Capacity Act… · 17 of 33 needed",
+     "projClean": true
+    },
     "chvAfterTab": "SS",
     "drawerLink": {
      "txt": "Tamika Patel",
@@ -13082,6 +13355,7 @@
      }
     ],
     "lawsHeadOver": 0,
+    "lawsDetailText": "State law · enacted Q1 2031Fair Share Health ActIn forceProvisions (2)In force◐raise income tax by 1 point on incomes over $200,000no measurable outcomes yetIn force●add about $150M a year for healthcareno measurable outcomes yetHistory in the recordQ1 2031Enacted as a state law.Q1 2032Now: In force.Draft a repeal or amendmentOpen the Legislature",
     "lawsSearch": {
      "val": "health",
      "focusId": "ch67-q",
@@ -13717,7 +13991,7 @@
       "saveLen": 683195,
       "saveHash": "ad8fa1b5",
       "rng": 171745182,
-      "viewHash": "9856ee02",
+      "viewHash": "55c25d79",
       "tab": "Legislature"
      },
      {
@@ -13978,6 +14252,14 @@
       }
      ],
      "inMain": true
+    },
+    "gateGeom": {
+     "smallTxt": "(Education Committee)",
+     "smallLines": 1,
+     "smallInside": true,
+     "cardW": 264,
+     "cardRight": 1398,
+     "smallRight": 1395
     },
     "reviewReady": {
      "btn": [
@@ -14247,6 +14529,17 @@
      ],
      "collide": 0
     },
+    "figures": {
+     "cols": 4,
+     "cards": 4,
+     "rows": [
+      4
+     ],
+     "balanced": true,
+     "inside": true,
+     "projText": "Projected yea in committee16Classroom Capacity Act… · 17 of 33 needed",
+     "projClean": true
+    },
     "chvAfterTab": "SS",
     "drawerLink": {
      "txt": "Tamika Patel",
@@ -14437,6 +14730,7 @@
      }
     ],
     "lawsHeadOver": 0,
+    "lawsDetailText": "State law · enacted Q1 2031Fair Share Health ActIn forceProvisions (2)In force◐raise income tax by 1 point on incomes over $200,000no measurable outcomes yetIn force●add about $150M a year for healthcareno measurable outcomes yetHistory in the recordQ1 2031Enacted as a state law.Q1 2032Now: In force.Draft a repeal or amendmentOpen the Legislature",
     "lawsSearch": {
      "val": "health",
      "focusId": "ch67-q",
@@ -15070,7 +15364,7 @@
       "saveLen": 683195,
       "saveHash": "ad8fa1b5",
       "rng": 171745182,
-      "viewHash": "9856ee02",
+      "viewHash": "55c25d79",
       "tab": "Legislature"
      },
      {
@@ -15331,6 +15625,14 @@
       }
      ],
      "inMain": true
+    },
+    "gateGeom": {
+     "smallTxt": "(Education Committee)",
+     "smallLines": 1,
+     "smallInside": true,
+     "cardW": 264,
+     "cardRight": 1398,
+     "smallRight": 1395
     },
     "reviewReady": {
      "btn": [
@@ -15596,6 +15898,17 @@
      ],
      "collide": 0
     },
+    "figures": {
+     "cols": 4,
+     "cards": 4,
+     "rows": [
+      4
+     ],
+     "balanced": true,
+     "inside": true,
+     "projText": "Projected yea in committee16Classroom Capacity Act… · 17 of 33 needed",
+     "projClean": true
+    },
     "chvAfterTab": "SS",
     "drawerLink": {
      "txt": "Tamika Patel",
@@ -15782,6 +16095,7 @@
      }
     ],
     "lawsHeadOver": 0,
+    "lawsDetailText": "State law · enacted Q1 2031Fair Share Health ActIn forceProvisions (2)In force◐raise income tax by 1 point on incomes over $200,000no measurable outcomes yetIn force●add about $150M a year for healthcareno measurable outcomes yetHistory in the recordQ1 2031Enacted as a state law.Q1 2032Now: In force.Draft a repeal or amendmentOpen the Legislature",
     "lawsSearch": {
      "val": "health",
      "focusId": "ch67-q",
@@ -16417,7 +16731,7 @@
       "saveLen": 683195,
       "saveHash": "ad8fa1b5",
       "rng": 171745182,
-      "viewHash": "9856ee02",
+      "viewHash": "55c25d79",
       "tab": "Legislature"
      },
      {
@@ -16678,6 +16992,14 @@
       }
      ],
      "inMain": true
+    },
+    "gateGeom": {
+     "smallTxt": "(Education Committee)",
+     "smallLines": 2,
+     "smallInside": true,
+     "cardW": 264,
+     "cardRight": 1398,
+     "smallRight": 1376
     },
     "reviewReady": {
      "btn": [
@@ -16948,6 +17270,17 @@
      ],
      "collide": 0
     },
+    "figures": {
+     "cols": 4,
+     "cards": 4,
+     "rows": [
+      4
+     ],
+     "balanced": true,
+     "inside": true,
+     "projText": "Projected yea in committee16Classroom Capacity Act… · 17 of 33 needed",
+     "projClean": true
+    },
     "chvAfterTab": "SS",
     "drawerLink": {
      "txt": "Tamika Patel",
@@ -17139,6 +17472,7 @@
      }
     ],
     "lawsHeadOver": 0,
+    "lawsDetailText": "State law · enacted Q1 2031Fair Share Health ActIn forceProvisions (2)In force◐raise income tax by 1 point on incomes over $200,000no measurable outcomes yetIn force●add about $150M a year for healthcareno measurable outcomes yetHistory in the recordQ1 2031Enacted as a state law.Q1 2032Now: In force.Draft a repeal or amendmentOpen the Legislature",
     "lawsSearch": {
      "val": "health",
      "focusId": "ch67-q",
@@ -17772,7 +18106,7 @@
       "saveLen": 683195,
       "saveHash": "ad8fa1b5",
       "rng": 171745182,
-      "viewHash": "9856ee02",
+      "viewHash": "55c25d79",
       "tab": "Legislature"
      },
      {
@@ -18033,6 +18367,14 @@
       }
      ],
      "inMain": true
+    },
+    "gateGeom": {
+     "smallTxt": "(Education Committee)",
+     "smallLines": 1,
+     "smallInside": true,
+     "cardW": 264,
+     "cardRight": 1398,
+     "smallRight": 1291
     },
     "reviewReady": {
      "btn": [
@@ -18298,6 +18640,17 @@
      ],
      "collide": 0
     },
+    "figures": {
+     "cols": 4,
+     "cards": 4,
+     "rows": [
+      4
+     ],
+     "balanced": true,
+     "inside": true,
+     "projText": "Projected yea in committee16Classroom Capacity Act… · 17 of 33 needed",
+     "projClean": true
+    },
     "chvAfterTab": "SS",
     "drawerLink": {
      "txt": "Tamika Patel",
@@ -18484,6 +18837,7 @@
      }
     ],
     "lawsHeadOver": 0,
+    "lawsDetailText": "State law · enacted Q1 2031Fair Share Health ActIn forceProvisions (2)In force◐raise income tax by 1 point on incomes over $200,000no measurable outcomes yetIn force●add about $150M a year for healthcareno measurable outcomes yetHistory in the recordQ1 2031Enacted as a state law.Q1 2032Now: In force.Draft a repeal or amendmentOpen the Legislature",
     "lawsSearch": {
      "val": "health",
      "focusId": "ch67-q",
