@@ -1935,3 +1935,7 @@ img.pt.pf[src$="/cast108b.webp"],
 img.pt.pf[src$="/cast108c.webp"],
 img.pt.pf[src$="/cast108d.webp"],
 img.pt.pf[src$="/cast108e.webp"]{object-view-box:inset(0%)}
+
+/* CH153: the rail digits are keyboard shortcuts, not counts: show them only while the rail is hovered or focused so they are not read as unread numbers. */
+body[data-shell="a"] .nv[data-key]:not([data-key=""])::after{opacity:0;transition:opacity .15s}
+body[data-shell="a"] .rail:hover .nv[data-key]:not([data-key=""])::after,body[data-shell="a"] .rail:focus-within .nv[data-key]:not([data-key=""])::after{opacity:.8}
