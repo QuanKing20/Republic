@@ -1,0 +1,12 @@
+"use strict";
+const {runtime}=require("./long-career-continuity.cjs");
+const assert=require("node:assert/strict");
+const g=runtime(process.argv[2]||"desktop-preview");
+g(`render=()=>{};startFresh();newGame({st:"OH",pt:"D",sd:42,nm:"Story QA",start:"office",age:35});MN.on=0;G.intro=0;G.sx||sxInit&&sxInit()`);
+const run=(cut)=>g(`(()=>{const S=G.S[G.home];const k=Object.keys(CATS)[0];S.fg0[k]=Math.max(S.fg0[k],10);S.fg[k]=S.fg0[k]*${cut};
+ const s=STY.fed.mk(k,1-${cut});if(!s)return "no story";s.t0=G.n.q-7;STY.fed.step(s);return JSON.stringify({open:s.open,out:G.sx.hist[0]&&G.sx.hist[0].out,k:CATS[k]})})()`);
+const cut=JSON.parse(run(.7));
+assert.equal(cut.open,0);assert.match(cut.out,/^The dispute faded with \$?[\d.,]+ ?\w* of federal .+ money still cut\.$/,cut.out);
+const g2=JSON.parse(run(1));
+assert.equal(g2.open,0);assert.match(g2.out,/^The dispute faded; federal .+ money is back at its baseline\.$/,g2.out);
+console.log("Story ending checks passed:",cut.out);
