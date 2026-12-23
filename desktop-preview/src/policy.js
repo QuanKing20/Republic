@@ -22,7 +22,18 @@ const FTK={inc:"inc",sal:"exc",corp:"corp",prop:"prop"},apF=(s,p,sg)=>{const d=(
 // State and federal taxes write different rate tables; wage-floor changes still share s.mw.
 const supersede=(s,it)=>{for(const L of s.laws)for(const j of L.items)if(j!==it&&j.st=="active"&&j.end!=null&&j.p.t==it.p.t&&j.p.k==it.p.k&&(it.p.t!="tax"||!!j.fed===!!it.fed)){j.st="ended";j.out.superseded=1}};
 // A delayed state tax cut can hit the zero floor after another law passes. Undo only the applied delta; older receipts without it keep their legacy behavior.
-const leg=(t,o)=>PROV[t]=Object.assign({sup:"full",val:()=>null,lean:p=>Math.sign(p.d)*.5,on:(s,it)=>{const p=it.p;if(it.fed&&(p.t=="tax"||p.t=="sp"))return apF(s,p,1);if(p.lvl!=null&&it.end==null&&(p.t=="tax"||p.t=="mw")){supersede(s,it);if(p.t=="tax")s.tx[p.k]=p.lvl;else s.mw=p.lvl}else{if(p.t=="tax"){const before=s.tx[p.k];if(before+p.d<0)(it.rt||(it.rt={})).taxDelta=-before;else if(it.rt)delete it.rt.taxDelta}ap(s,p);if(p.t=="mw"&&p.at==null)p.at=+s.mw.toFixed(2)}},off:(s,it)=>it.fed&&(it.p.t=="tax"||it.p.t=="sp")?apF(s,it.p,-1):ap(s,{...it.p,d:-(it.p.t=="tax"&&Number.isFinite(it.rt?.taxDelta)?it.rt.taxDelta:it.p.d)}),desc:Dleg},o);
+// A federal law may reach different rates in each state when its delayed start arrives.
+// Undo only the tax delta actually applied at the statutory clamp, not the requested delta.
+function apFItem(s,it,sg){
+ const p=it.p,k=p.t==="tax"?FTK[p.k]:null;
+ if(!k)return apF(s,p,sg);
+ if(sg<0)return apF(s,Number.isFinite(it.rt?.taxDelta)?{...p,d:it.rt.taxDelta}:p,sg);
+ const before=s.ftx[k],target=before+p.d;
+ apF(s,p,sg);
+ if(target<0||target>60)(it.rt||(it.rt={})).taxDelta=s.ftx[k]-before;
+ else if(it.rt)delete it.rt.taxDelta;
+}
+const leg=(t,o)=>PROV[t]=Object.assign({sup:"full",val:()=>null,lean:p=>Math.sign(p.d)*.5,on:(s,it)=>{const p=it.p;if(it.fed&&(p.t=="tax"||p.t=="sp"))return apFItem(s,it,1);if(p.lvl!=null&&it.end==null&&(p.t=="tax"||p.t=="mw")){supersede(s,it);if(p.t=="tax")s.tx[p.k]=p.lvl;else s.mw=p.lvl}else{if(p.t=="tax"){const before=s.tx[p.k];if(before+p.d<0)(it.rt||(it.rt={})).taxDelta=-before;else if(it.rt)delete it.rt.taxDelta}ap(s,p);if(p.t=="mw"&&p.at==null)p.at=+s.mw.toFixed(2)}},off:(s,it)=>it.fed&&(it.p.t=="tax"||it.p.t=="sp")?apFItem(s,it,-1):ap(s,{...it.p,d:-(it.p.t=="tax"&&Number.isFinite(it.rt?.taxDelta)?it.rt.taxDelta:it.p.d)}),desc:Dleg},o);
 leg("tax",{stat:(s,p)=>-p.d/100*y(s)*RF[p.k]});leg("mw",{stat:()=>0});leg("reg",{stat:()=>0});
 leg("sp",{stat:(s,p)=>p.d,lean:p=>p.k=="inf"?0:Math.sign(p.d)*.5});
 // Contractor wage floor: a NARROW provision; it covers only the workforce employed on government contracts (gcs), never the whole labor market.

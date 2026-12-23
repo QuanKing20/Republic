@@ -61,7 +61,7 @@ function favPaid(f,b,sp,c){const i=G.fav.indexOf(f);if(i>=0)G.fav.splice(i,1);c.
 // bill); a debtor who refuses breaks their word: the creditor stops trusting them (mdMark, c.wb), their credibility (c.int) falls, and the
 // creditor withdraws from the debtor's live bills, which can reopen the credit problem the co-sponsorship had solved. The player's debts
 // arrive as an ordinary request in the inbox (sub "trade", it.ob) and are settled by the same roll-call deal machinery as any promise.
-function obMake(cr,db,b,kind){if(!cr||cr.P||!b||cr.id==null)return null;G.ob=G.ob||[];const dbid=db&&db.id!=null?db.id:0;if(G.ob.some(o=>o.cr==cr.id&&o.db==dbid&&o.st=="open"))return null;
+function obMake(cr,db,b,kind){if(!cr||cr.P||cr.out?.how==="died"||db?.out?.how==="died"||!b||cr.id==null)return null;G.ob=G.ob||[];const dbid=db&&db.id!=null?db.id:0;if(G.ob.some(o=>o.cr==cr.id&&o.db==dbid&&o.st=="open"))return null;
  const o={id:(G.obId=(G.obId||0)+1),cr:cr.id,db:dbid,q:G.n.q,bill:b.id,kind:kind||"cosponsor",st:"open"};G.ob.push(o);if(G.ob.length>80)G.ob=G.ob.filter(x=>x.st=="open").concat(G.ob.filter(x=>x.st!="open").slice(-30));return o}
 function obBreak(o,why){const cr=who(o.cr),db=o.db?who(o.db):G.me;o.st="broken";o.end=G.n.q;if(!cr||!db)return;
  if(o.db&&!db.P){db.wb=(db.wb||0)+1;db.int=cl((db.int||.5)-.07,.05,.95);mdMark(cr,db,-.65,"broke their word after a co-sponsorship");G.favBroken=(G.favBroken||0)+1;chron(cr,`${db.nm} did not return a co-sponsorship`)}
@@ -71,9 +71,17 @@ function obBreak(o,why){const cr=who(o.cr),db=o.db?who(o.db):G.me;o.st="broken";
  if(n)buzz("deal",`${nm2(cr)} withdraws support from ${o.db?nm2(db):"you"} after a co-sponsorship was not returned.`,[cr.id,o.db||0])}
 function obKept(o){const cr=who(o.cr);o.st="kept";o.end=G.n.q;if(!cr)return;const db=o.db?who(o.db):null;if(db&&!db.P){db.kept=(db.kept||0)+1;mdMark(cr,db,.3,"returned a co-sponsorship")}else remember(cr,"help",3,"you returned their co-sponsorship",o.bill)}
 function obTick(){G.ob=G.ob||[];
+ // Historical people remain resolvable by who(), but death ends unfulfilled personal debts.
+ for(const o of G.ob){if(o.st!=="open")continue;const cr=who(o.cr),db=o.db?who(o.db):G.me;
+  if(cr?.out?.how!=="died"&&db?.out?.how!=="died")continue;
+  o.st="lapsed";o.end=G.n.q;
+  for(const it of G.inbox||[])if(it.st==="open"&&it.k==="ask"&&it.sub==="trade"&&it.ob===o.id){
+   it.st="done";it.end=G.n.q;it.res="The co-sponsorship obligation ended because a participant died.";
+  }
+ }
  // 1) NPC sponsors in the minority recruit a majority co-sponsor, the same way the player can
  let made=0;
- for(const b of G.bills){if(made>=2)break;if(b.sp.id<=0||b.req||b.st!="committee"||b.hn||!G.ld[b.ch]||(b.cos||[]).length>=COSMAX)continue;const ld=G.ld[b.ch],sp=who(b.sp.id);if(!sp||sp.P||sp.p==ld.maj)continue;
+ for(const b of G.bills){if(made>=2)break;if(b.sp.id<=0||b.req||b.st!="committee"||b.hn||!G.ld[b.ch]||(b.cos||[]).length>=COSMAX)continue;const ld=G.ld[b.ch],sp=who(b.sp.id);if(!sp||sp.P||sp.out?.how==="died"||sp.p==ld.maj)continue;
   if((b.cos||[]).some(i=>{const x=who(i);return x&&x.p==ld.maj}))continue;if(hn(b.id,G.n.q+41)>.3)continue;
   const bb=bv(b,b.ver[b.ch]||b.p),pool=members(b.ch).filter(m=>!m.P&&m.p==ld.maj&&m.id!=sp.id&&!G.ob.some(o=>o.cr==m.id&&o.db==sp.id&&o.st=="open")).map(m=>({m,v:V(m,bb)+mdTie(m,sp)[0]*.5})).filter(x=>x.v>.3).sort((a,c)=>c.v-a.v||a.m.id-c.m.id);
   if(!pool.length)continue;const m=pool[0].m;b.cos=(b.cos||[]).concat([m.id]);obMake(m,sp,b,"cosponsor");made++;log(b,b.ch,"cosp",`${m.nm} (${m.p}) signed on as a co-sponsor, sharing the credit with the majority.`)}

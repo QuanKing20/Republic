@@ -1,12 +1,12 @@
 name: CH150 integrated desktop qualification
 on:
   pull_request:
-    branches: [chatgpt/ch149-action-lifecycle-1222]
+    branches: [chatgpt/ch149-action-lifecycle-1222, chatgpt/ch150-integrated-desktop-1222]
 permissions:
   contents: read
 jobs:
   simulation:
-    if: github.head_ref == 'chatgpt/ch150-integrated-desktop-1222'
+    if: github.head_ref == 'chatgpt/ch150-integrated-desktop-1222' || github.head_ref == 'chatgpt/ch151-report-integration-1223'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -31,7 +31,7 @@ jobs:
             node "$suite" desktop-preview
           done
   desktop:
-    if: github.head_ref == 'chatgpt/ch150-integrated-desktop-1222'
+    if: github.head_ref == 'chatgpt/ch150-integrated-desktop-1222' || github.head_ref == 'chatgpt/ch151-report-integration-1223'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -65,7 +65,7 @@ jobs:
             ch150-interface-receipt.json
             ch150-desktop-ui.json
   durability:
-    if: github.head_ref == 'chatgpt/ch150-integrated-desktop-1222'
+    if: github.head_ref == 'chatgpt/ch150-integrated-desktop-1222' || github.head_ref == 'chatgpt/ch151-report-integration-1223'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:

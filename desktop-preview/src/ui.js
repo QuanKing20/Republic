@@ -189,7 +189,19 @@ function shellDecH(ni){if(!(+ST.shell))return"";const w=ni?ni+(ni==1?" decision 
 /* Dispatch rail: the icon rail opens on hover; this button keeps it open (or shut) and the choice is remembered. Wide windows open it by default. */
 function railOpenNow(){return ST.rail===1||(ST.rail!==0&&innerWidth>=1700)}
 function shellPinH(){if(+ST.shell!==2)return"";const o=railOpenNow();return`<button class="nv rail-pin" aria-pressed="${o}" aria-label="${o?"Collapse the menu to icons":"Keep the menu open with names"}" data-t="${o?"Collapse the menu to icons":"Keep the menu open with names"}" onclick="stSet('rail',railOpenNow()?0:1)">${ic("pin",19)}<span>${o?"Collapse menu":"Keep menu open"}</span></button>`}
-function render(){const s=snap();render0();restore(s);hdrPad()}
+function render(){
+ const s=snap();render0();
+ // Finish report layout before restoring scroll and measuring the header.
+ // The observers also handle changes made outside the normal render path.
+ if(tab==="History"||tab==="Energy"){
+  const view=document.getElementById("main-content");
+  if(view?.dataset?.screen===tab){
+   if(tab==="History")window.CH70?.decorate?.();
+   window.CH59?.decorate?.()
+  }
+ }
+ restore(s);hdrPad()
+}
 // TECH-FIVE: keep only unchanged shell regions; always regenerate view and dialogs.
 // Fallback on unexpected shell structure, menu/transition or disabled flag.
 const TF_UI_ON=typeof location!=="undefined"&&new URLSearchParams(location.search).get("tfui")==="1";

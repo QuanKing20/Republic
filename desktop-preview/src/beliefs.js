@@ -72,7 +72,7 @@ function pvOf(P,pc){const v=new Array(POLN).fill(0),add=(k,x)=>{v[POLX[k]]+=x},m
   else if(t=="egrid"||t=="eeff"){add("env",-.25);add("spend",-.2)}
   else if(t=="eenv"){add("env",p.d>0?-.55:.55);add("reg",p.d>0?-.3:.3)}
   else if(t=="erate"){add("reg",-.45);add("labor",-.1)}
-  else if(t=="prison"){add("crime",p.beds>0?.5:-.5);add("spend",p.beds>0?.15:-.15)}
+  else if(t=="prison"){add("crime",p.beds>0?.5:-.5);if(p.beds>0)add("spend",-.15)} // construction costs money; closing beds alone saves nothing
   else if(t=="sent"){add("crime",p.m>1?.6:-.6);add("civil",p.m>1?.2:-.2)}
   else if(t=="mand"){add("crime",p.rm?-.6:.6);add("civil",p.rm?-.25:.25)}
   else if(t=="decrim"){add("crime",-.55);add("civil",-.5)}

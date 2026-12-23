@@ -41,7 +41,20 @@ function check(name, cond, detail) {
   if (!cond) { failures.push({ name, detail }); console.log("FAIL", name, detail !== undefined ? JSON.stringify(detail).slice(0, 400) : ""); }
 }
 
+// Sample the requested view after browser paint, including outstanding report
+// images. Assert load and screen identity separately from the visibility checks.
+async function readyView(p, screen) {
+  await p.evaluate(async expected => {
+    const root=document.querySelector("main.view");
+    if(!root||root.dataset.screen!==expected)throw Error("Wrong tab for "+expected);
+    await document.fonts.ready;
+    await Promise.all([...root.querySelectorAll(".report-hero img.scene-paint")].map(img=>img.decode()));
+    await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(done))));
+    if(!root.isConnected||root.dataset.screen!==expected)throw Error("View replaced while measuring "+expected);
+  },screen);
+}
 async function heroData(p) {
+  await readyView(p,await p.evaluate(()=>tab));
   return p.evaluate(() => {
     const v = document.querySelector("main.view");
     const h = v.querySelector(".report-hero");
@@ -315,7 +328,7 @@ async function runPage(browser, cfg, mode) {
         render();
         const m = document.querySelector(".main"); if (m) m.scrollTop = 0;
       }, t);
-      await p.waitForTimeout(160);
+      await readyView(p,t);
       const d = await p.evaluate(() => {
         const v = document.querySelector("main.view"), m = document.querySelector(".main");
         const vis = e => { const s = getComputedStyle(e), r = e.getBoundingClientRect(); return s.display !== "none" && s.visibility !== "hidden" && +s.opacity !== 0 && r.width > 0 && r.height > 0; };
