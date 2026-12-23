@@ -1,12 +1,12 @@
 name: CH147 portable polling and desktop qualification
 on:
   pull_request:
-    branches: [chatgpt/roll-calls-1222]
+    branches: [chatgpt/roll-calls-1222, chatgpt/ch147-polling-portable-1222]
 permissions:
   contents: read
 jobs:
   chromium:
-    if: github.head_ref == 'chatgpt/ch147-polling-portable-1222'
+    if: github.head_ref == 'chatgpt/ch147-polling-portable-1222' || github.head_ref == 'chatgpt/ch147-campaign-messages-1222'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -20,6 +20,7 @@ jobs:
       - name: Actual launcher integrity and focused simulation regressions
         run: |
           node -e "const l=require('./desktop-preview/tools/runtime-profile/launch.cjs'),p=require('path'),r=p.resolve('desktop-preview');console.log(l.snapshot(r,p.join(r,'tools/runtime-profile')).receipt)"
+          node candidate-qa/ch147-campaign-message-lifecycle.cjs desktop-preview
           node candidate-qa/hourly-independent-contest-init.cjs desktop-preview
           node candidate-qa/ch147-independent-save-purity.cjs desktop-preview
           node candidate-qa/hourly-state-tax-clamp.cjs desktop-preview
