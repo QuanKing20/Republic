@@ -141,7 +141,8 @@ PARSERS.unshift(function justice(c,ctx){const{cur}=ctx,pol=/\b(police|policing|o
  const J=cur.jx||jxInit(cur),a=money(c),n=c.match(/(\d[\d.]*)\s*(thousand|k)?\s*(?:new\s+|more\s+|additional\s+|extra\s+)?(?:police\s+|prison\s+|jail\s+)?(officers?|beds?|cells?|judges?|inmates|prisoners|spaces)/),
   cnt=n?+n[1]*(n[2]?1e3:1):null,dn=ctx.dn,pp=cur.pop*1e6;
  if(dec){const hard=/\b(hard drugs?|cocaine|crack|heroin|opioids?|fentanyl|methamphetamine|meth|ecstasy|lsd|psychedelics?|mushrooms|amphetamines?)\b/.test(c),mj=/\b(marijuana|cannabis|pot|weed)\b/.test(c),named=/\b(cocaine|crack|heroin|opioids?|fentanyl|methamphetamine|meth|ecstasy|lsd|psychedelics?|mushrooms|amphetamines?)\b/.test(c);
-  if(/\b(sale|selling|distribution|trafficking|dealing|dealers?|manufactur\w*|production)\b/.test(c)&&!/\bpossession\b/.test(c))return{why:"only possession can be decriminalized here; sale, distribution and trafficking stay crimes"};
+  // A mixed proposal must not silently become a possession-only law.
+  if(/\b(sales?|selling|distribution|trafficking|dealing|dealers?|manufactur\w*|production)\b/.test(c))return{why:"only possession can be decriminalized here; sale, distribution and trafficking stay crimes"};
   if(named&&!/\bhard drugs?\b/.test(c))return{why:"the model separates marijuana from all other (hard) drugs and cannot tell cocaine, heroin or methamphetamine apart; say “hard drugs” (or “all drugs”) instead"};
   return{P:[{t:"decrim",sub:mj&&!hard?"m":hard&&!mj&&!/\b(all|any) (?:illegal )?drugs?\b/.test(c)?"h":"all"}],W:[]}}
  if(sen){const cats=jusCats(c),mm=/mandatory minimum/.test(c);if(!cats.length)return{why:`name the offense category for the ${mm?"mandatory minimum":"sentencing change"} (violent, property or drug offenses)`};
