@@ -184,12 +184,18 @@ function outreachDesc(C){const o=outreachNext(C);if(!o)return"";const n=o.nm;
  if(o.filed)return`Next town hall: ${n}. You have a bill moving but no law yet (+2.5 campaign favorability).`;
  if(o.pledged)return`Next town hall: ${n}, a platform promise with no bill or law behind it (−2 campaign favorability; your opponent gains 1.2). Door-to-door petition work or appearances build recognition without that penalty.`;
  return`Next town hall: ${n}. No record on it yet; you listen and take notes (+1 campaign favorability; your opponent gains 1.2).`}
+// The first election an office is on the ballot that a player with no race can still enter: this cycle while filing is open, else the next cycle it appears.
+// One rule for every screen, so the hero, the bar and the Elections tab agree (a default of "the year after" skipped a cycle in two-year chambers).
+function enterYr(k){if(!calOn())return null;const ey=NEXTY(),m=k=="seat"||k=="ss"?calSeatM(k,ey):null,y=calNext(k,m,ey);return y===ey&&!filingOpen()?nextBallotYr(k):y}
 calendar=function(){const e=[],q=G.n.q;
  for(const b of G.bills.filter(x=>x.sp.id==0&&!x.req)){if(b.hd&&b.hd>=q&&!b.hn)e.push([b.hd,`Hearing on ${b.t}`,"hear"]);if(b.fv&&b.fv>=q&&b.st=="calendar")e.push([b.fv,`Floor vote on ${b.t}`,"floor"]);if(b.st=="exec")e.push([q,`${b.t} awaits signature`,"exec"])}
  for(const d of G.dl)if(d.st=="open"&&d.due)e.push([d.due,`Promise due: ${d.t}`,"deal"]);
  const ey=NEXTY(),out=G.camp&&!G.camp.dead&&!inRace(G.camp);
- if(out){const k=contestOffice(G.camp),ny=nextBallotYr(k)||ey+2;e.push([(ny-2027)*4+3,`Next election you can enter: ${OFC[k]?OFC[k].t:"State legislative seat"}, November ${ny}`,"elect"])}
- else if(!G.camp&&G.run==="none"&&G.off<0&&G.n.q%4>=1){const ny=nextBallotYr("seat")||ey+2;e.push([(ny-2027)*4+3,`Next election you can enter: State legislative seat, November ${ny}`,"elect"])}
+ if(out){const k=contestOffice(G.camp),ny=enterYr(k)||ey+2;e.push([(ny-2027)*4+3,`Next election you can enter: ${OFC[k]?OFC[k].t:"State legislative seat"}, November ${ny}`,"elect"])}
+ else if(!G.camp&&G.run==="none"&&G.off<0&&(G.n.q%4>=1||(calOn()&&!seatUpC(G.home,"SH",ey,calSeatM("seat",ey))))){
+  // The first election the seat is on the ballot and filing is still open: the coming one, else the next cycle (never a date that flips with the quarter).
+  const ny=enterYr("seat")||ey+2;
+  e.push([(ny-2027)*4+3,ny===ey?`General election, November ${ey}`:`Next election you can enter: State legislative seat, November ${ny}`,"elect"])}
  else e.push([(ey-2027)*4+3,`General election, November ${ey}`,"elect"]);
  for(const s of G.snap)if(!s.done)e.push([s.q+6,`Voters judge your ${s.t}`,"review"]);
  return e.sort((a,b)=>a[0]-b[0]).slice(0,10).map(x=>({q:x[0],t:x[1],k:x[2],lab:x[0]<=q?"this quarter":qlab(x[0])}))};
