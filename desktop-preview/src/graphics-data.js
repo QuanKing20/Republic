@@ -99,6 +99,7 @@
   function schedule() {
     if (!frame) frame = requestAnimationFrame(apply);
   }
+  window.graphicsDataLayout = {apply};
   observer = new MutationObserver(schedule);
   if (document.body) observer.observe(document.body, {childList: true, subtree: true});
   schedule();

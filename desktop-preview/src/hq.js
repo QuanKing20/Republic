@@ -129,10 +129,9 @@ function hqRetainedH(C){
  const plan=hqPlan(C);
  if(!plan.roles.length)return "";
  return `<section class="c payroll-retained" aria-label="Retained campaign staff">
-  <h3>Campaign staff still on payroll</h3>
-  <p>Leaving the race did not release your staff. You have ${hqMoney(G.cash)} available and owe ${hqMoney(plan.total)} per campaign quarter. Releasing staff costs nothing.</p>
-  ${hqForecastH(C,plan)}
-  ${plan.roles.map((r,i)=>`<div class="payroll-row"><span><b>${esc(HQN[r][0])}</b><small>${hqMoney(plan.salaries[i])} / quarter</small></span>
+  <h3>Campaign payroll ended</h3>
+  <p>No further salaries are due. Remaining staff will leave automatically when you advance. You can also release them now for free.</p>
+  ${plan.roles.map(r=>`<div class="payroll-row"><span><b>${esc(HQN[r][0])}</b><small>No salary due</small></span>
    <button class="s" type="button" aria-label="Release ${esc(HQN[r][0])}" onclick="hqHire('${r}',false)">Release</button></div>`).join("")}
  </section>`;
 }

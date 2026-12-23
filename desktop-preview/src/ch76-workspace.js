@@ -62,6 +62,7 @@
     }
   }
   function schedule(){if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;apply();});}
+  window.CH76Workspace = {apply};
   new MutationObserver(schedule).observe(document.documentElement,{childList:true,subtree:true});
   schedule();
 })();
