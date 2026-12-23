@@ -369,6 +369,19 @@ async function runMode(browser, cfg, mode) {
     const projText = proj ? proj.txt : "";
     return { cols: getComputedStyle(dl).gridTemplateColumns.split(" ").length, cards: cards.length, rows: counts, balanced: counts.every(n => n === counts[0]), inside: cards.every(c => c.r.l >= dr.l - 1 && c.r.r <= dr.r + 1 && !c.smOver && !c.dtOver), projText, projClean: !!proj && /… ·/.test(projText) && !/ of th ·/.test(projText) && !/\s(of|and|the|to|for|in|on|a|an)…/.test(projText) };
   });
+  /* Selected chamber tab must not rely on colour alone; disclosure toggles must
+     meet the 24px pointer target floor; panel headings and notes must not be
+     deferred with a 340px placeholder. */
+  res.chamberCue = await p.evaluate(() => {
+    const b = document.querySelector("main.view .lgx-chambers button.lgx-chamber.on"); if (!b) return null;
+    const cs = getComputedStyle(b);
+    return { id: b.id, cls: b.className, weight: +cs.fontWeight, bgImg: cs.backgroundImage, bg: cs.backgroundColor, shadow: cs.boxShadow, color: cs.color, bottom: cs.borderBottomColor };
+  });
+  res.lgxTargets = await p.evaluate(() => {
+    const pick = (sel, name) => [...document.querySelectorAll("main.view " + sel)].map(e => { const r = e.getBoundingClientRect(); return { name, txt: (e.textContent || "").replace(/\s+/g, " ").trim().slice(0, 34), h: Math.round(r.height * 10) / 10 }; });
+    return [].concat(pick(".lgx-breakdown > summary", "breakdown"), pick(".lgx-record-all > summary", "record"), pick(".lgx-routine > summary", "routine"), pick(".lgx-committee > .lgx-member-list > summary", "members"));
+  });
+  res.panelDefer = await p.evaluate(() => [...document.querySelectorAll("main.view .lgx .lgx-panel > :is(h2,h3,p,header,footer,.lgx-note)")].map(e => getComputedStyle(e).contentVisibility));
   await shot(p, mode, cfg, "legislature-division");
   await p.evaluate(() => { const m = document.querySelector(".main"); m.scrollTop = 0; });
   await p.waitForTimeout(160);
@@ -605,6 +618,12 @@ async function runMode(browser, cfg, mode) {
       check(`[${k}] The Chamber figure cards sit inside their column in balanced rows`, !!A.figures && A.figures.cards === 4 && A.figures.balanced && A.figures.inside, A.figures);
       if (k === "1280x720-ts100" || k === "1280x720-ts125") check(`[${k}] base Chamber figures leave an orphan card proven`, !!B.figures && !B.figures.balanced, B.figures && B.figures.rows);
       check(`[${k}] Projected yea bill name ends on a word boundary with an ellipsis`, !!A.figures && A.figures.projClean, A.figures && A.figures.projText);
+      check(`[${k}] selected chamber tab is marked by a filled background and bold weight, not colour alone`, !!A.chamberCue && /gradient/.test(A.chamberCue.bgImg || "") && A.chamberCue.weight >= 700, A.chamberCue);
+      check(`[${k}] base selected chamber tab relies on colour alone proven`, !!B.chamberCue && B.chamberCue.weight < 700 && !/gradient/.test(B.chamberCue.bgImg || ""), B.chamberCue);
+      check(`[${k}] Legislature disclosure toggles meet the 24px pointer target floor`, Array.isArray(A.lgxTargets) && A.lgxTargets.length >= 2 && A.lgxTargets.every(t => t.h >= 24), A.lgxTargets);
+      check(`[${k}] base Legislature disclosure toggles fall below 24px proven`, Array.isArray(B.lgxTargets) && B.lgxTargets.length >= 2 && B.lgxTargets.some(t => t.h < 24), B.lgxTargets);
+      check(`[${k}] Legislature panel headings and notes are not deferred with a placeholder height`, Array.isArray(A.panelDefer) && A.panelDefer.length >= 1 && A.panelDefer.every(v => v === "visible"), A.panelDefer);
+      check(`[${k}] base Legislature panel headings and notes are deferred proven`, Array.isArray(B.panelDefer) && B.panelDefer.some(v => v === "auto"), B.panelDefer);
       check(`[${k}] recorded division opens and keeps focus on its summary`, !!(A.divisionFocus && A.divisionLoaded && A.divisionLoaded.open && A.divisionLoaded.search && A.divisionLoaded.names > 0 && A.divisionFocus.tag === "SUMMARY"), { f: A.divisionFocus, d: A.divisionLoaded });
       check(`[${k}] division name search filters in place and keeps focus`, !!A.voteSearch && A.voteSearch.active === true && A.voteSearch.shown > 0 && A.voteSearch.shown < (A.divisionLoaded ? A.divisionLoaded.names : 0), A.voteSearch);
       /* Laws */

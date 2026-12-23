@@ -1,6 +1,6 @@
 {
  "harness": "candidate-qa/ch151-draft-laws-legislature.cjs",
- "generatedAt": "2026-12-23T21:00:01.009Z",
+ "generatedAt": "2026-12-23T21:27:22.669Z",
  "base": "b76f931125477db4f5e2cbd51a1f94b59eca430a",
  "configs": [
   "1280x720-ts100",
@@ -8,7 +8,7 @@
   "1440x900-ts100",
   "1440x900-ts125"
  ],
- "checkCount": 360,
+ "checkCount": 384,
  "failureCount": 0,
  "failures": [],
  "screenshots": [
@@ -1432,25 +1432,25 @@
       {
        "cardTop": 1312,
        "mlTop": 1510,
-       "mlBottom": 1526,
+       "mlBottom": 1534,
        "badge": false
       },
       {
        "cardTop": 1312,
        "mlTop": 1510,
-       "mlBottom": 1526,
+       "mlBottom": 1534,
        "badge": false
       },
       {
        "cardTop": 1312,
        "mlTop": 1510,
-       "mlBottom": 1526,
+       "mlBottom": 1534,
        "badge": true
       },
       {
        "cardTop": 1312,
        "mlTop": 1510,
-       "mlBottom": 1526,
+       "mlBottom": 1534,
        "badge": false
       }
      ]
@@ -1461,15 +1461,15 @@
      "badges": 0,
      "items": [
       {
-       "cardTop": 1536,
-       "mlTop": 1705,
-       "mlBottom": 1720,
+       "cardTop": 1544,
+       "mlTop": 1713,
+       "mlBottom": 1737,
        "badge": false
       },
       {
-       "cardTop": 1536,
-       "mlTop": 1705,
-       "mlBottom": 1720,
+       "cardTop": 1544,
+       "mlTop": 1713,
+       "mlBottom": 1737,
        "badge": false
       }
      ]
@@ -1503,7 +1503,7 @@
     "cells": [
      {
       "label": "Yea",
-      "top": 297,
+      "top": 293,
       "col": [
        986,
        1121
@@ -1521,7 +1521,7 @@
      },
      {
       "label": "Nay",
-      "top": 297,
+      "top": 293,
       "col": [
        1121,
        1256
@@ -1539,7 +1539,7 @@
      },
      {
       "label": "Present",
-      "top": 359,
+      "top": 355,
       "col": [
        986,
        1121
@@ -1557,7 +1557,7 @@
      },
      {
       "label": "Not voting",
-      "top": 359,
+      "top": 355,
       "col": [
        1121,
        1256
@@ -1701,6 +1701,174 @@
    "name": "[1280x720-ts100] Projected yea bill name ends on a word boundary with an ellipsis",
    "ok": true,
    "detail": "Projected yea in committee16Classroom Capacity Act… · 17 of 33 needed"
+  },
+  {
+   "name": "[1280x720-ts100] selected chamber tab is marked by a filled background and bold weight, not colour alone",
+   "ok": true,
+   "detail": {
+    "id": "lgx-tab-SH",
+    "cls": "lgx-chamber on ch79-readable",
+    "weight": 700,
+    "bgImg": "linear-gradient(rgba(244, 205, 133, 0.24), rgba(244, 205, 133, 0.1))",
+    "bg": "rgba(0, 0, 0, 0)",
+    "shadow": "rgb(244, 205, 133) 0px -3px 0px 0px inset",
+    "color": "rgb(244, 205, 133)",
+    "bottom": "rgb(244, 205, 133)"
+   }
+  },
+  {
+   "name": "[1280x720-ts100] base selected chamber tab relies on colour alone proven",
+   "ok": true,
+   "detail": {
+    "id": "lgx-tab-SH",
+    "cls": "lgx-chamber on ch79-readable",
+    "weight": 600,
+    "bgImg": "none",
+    "bg": "rgba(244, 205, 133, 0.08)",
+    "shadow": "none",
+    "color": "rgb(244, 205, 133)",
+    "bottom": "rgb(244, 205, 133)"
+   }
+  },
+  {
+   "name": "[1280x720-ts100] Legislature disclosure toggles meet the 24px pointer target floor",
+   "ok": true,
+   "detail": [
+    {
+     "name": "breakdown",
+     "txt": "Names by recorded vote",
+     "h": 25.4
+    },
+    {
+     "name": "record",
+     "txt": "Recently resolved and the legislat",
+     "h": 26
+    },
+    {
+     "name": "routine",
+     "txt": "Routine business in the State Hous",
+     "h": 26
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 24
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 24
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 24
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 24
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 24
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 24
+    }
+   ]
+  },
+  {
+   "name": "[1280x720-ts100] base Legislature disclosure toggles fall below 24px proven",
+   "ok": true,
+   "detail": [
+    {
+     "name": "breakdown",
+     "txt": "Names by recorded vote",
+     "h": 17.4
+    },
+    {
+     "name": "record",
+     "txt": "Recently resolved and the legislat",
+     "h": 18
+    },
+    {
+     "name": "routine",
+     "txt": "Routine business in the State Hous",
+     "h": 18
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 15.4
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 15.4
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 15.4
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 15.4
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 15.4
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 15.4
+    }
+   ]
+  },
+  {
+   "name": "[1280x720-ts100] Legislature panel headings and notes are not deferred with a placeholder height",
+   "ok": true,
+   "detail": [
+    "visible",
+    "visible",
+    "visible",
+    "visible",
+    "visible",
+    "visible",
+    "visible",
+    "visible",
+    "visible",
+    "visible",
+    "visible",
+    "visible",
+    "visible"
+   ]
+  },
+  {
+   "name": "[1280x720-ts100] base Legislature panel headings and notes are deferred proven",
+   "ok": true,
+   "detail": [
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto"
+   ]
   },
   {
    "name": "[1280x720-ts100] recorded division opens and keeps focus on its summary",
@@ -3401,25 +3569,25 @@
       {
        "cardTop": 1417,
        "mlTop": 1623,
-       "mlBottom": 1642,
+       "mlBottom": 1650,
        "badge": false
       },
       {
        "cardTop": 1417,
        "mlTop": 1623,
-       "mlBottom": 1642,
+       "mlBottom": 1650,
        "badge": false
       },
       {
        "cardTop": 1417,
        "mlTop": 1623,
-       "mlBottom": 1642,
+       "mlBottom": 1650,
        "badge": true
       },
       {
        "cardTop": 1417,
        "mlTop": 1623,
-       "mlBottom": 1642,
+       "mlBottom": 1650,
        "badge": false
       }
      ]
@@ -3430,15 +3598,15 @@
      "badges": 0,
      "items": [
       {
-       "cardTop": 1652,
-       "mlTop": 1825,
-       "mlBottom": 1844,
+       "cardTop": 1660,
+       "mlTop": 1833,
+       "mlBottom": 1860,
        "badge": false
       },
       {
-       "cardTop": 1652,
-       "mlTop": 1825,
-       "mlBottom": 1844,
+       "cardTop": 1660,
+       "mlTop": 1833,
+       "mlBottom": 1860,
        "badge": false
       }
      ]
@@ -3545,7 +3713,7 @@
     "cells": [
      {
       "label": "Yea",
-      "top": 306,
+      "top": 302,
       "col": [
        986,
        1121
@@ -3563,7 +3731,7 @@
      },
      {
       "label": "Nay",
-      "top": 306,
+      "top": 302,
       "col": [
        1121,
        1256
@@ -3581,7 +3749,7 @@
      },
      {
       "label": "Present",
-      "top": 372,
+      "top": 368,
       "col": [
        986,
        1121
@@ -3599,7 +3767,7 @@
      },
      {
       "label": "Not voting",
-      "top": 372,
+      "top": 368,
       "col": [
        1121,
        1256
@@ -3755,6 +3923,174 @@
    "name": "[1280x720-ts125] Projected yea bill name ends on a word boundary with an ellipsis",
    "ok": true,
    "detail": "Projected yea in committee16Classroom Capacity Act… · 17 of 33 needed"
+  },
+  {
+   "name": "[1280x720-ts125] selected chamber tab is marked by a filled background and bold weight, not colour alone",
+   "ok": true,
+   "detail": {
+    "id": "lgx-tab-SH",
+    "cls": "lgx-chamber on ch79-readable",
+    "weight": 700,
+    "bgImg": "linear-gradient(rgba(244, 205, 133, 0.24), rgba(244, 205, 133, 0.1))",
+    "bg": "rgba(0, 0, 0, 0)",
+    "shadow": "rgb(244, 205, 133) 0px -3px 0px 0px inset",
+    "color": "rgb(244, 205, 133)",
+    "bottom": "rgb(244, 205, 133)"
+   }
+  },
+  {
+   "name": "[1280x720-ts125] base selected chamber tab relies on colour alone proven",
+   "ok": true,
+   "detail": {
+    "id": "lgx-tab-SH",
+    "cls": "lgx-chamber on ch79-readable",
+    "weight": 600,
+    "bgImg": "none",
+    "bg": "rgba(244, 205, 133, 0.08)",
+    "shadow": "none",
+    "color": "rgb(244, 205, 133)",
+    "bottom": "rgb(244, 205, 133)"
+   }
+  },
+  {
+   "name": "[1280x720-ts125] Legislature disclosure toggles meet the 24px pointer target floor",
+   "ok": true,
+   "detail": [
+    {
+     "name": "breakdown",
+     "txt": "Names by recorded vote",
+     "h": 25.4
+    },
+    {
+     "name": "record",
+     "txt": "Recently resolved and the legislat",
+     "h": 26
+    },
+    {
+     "name": "routine",
+     "txt": "Routine business in the State Hous",
+     "h": 26
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 27.2
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 27.2
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 27.2
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 27.2
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 27.2
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 27.2
+    }
+   ]
+  },
+  {
+   "name": "[1280x720-ts125] base Legislature disclosure toggles fall below 24px proven",
+   "ok": true,
+   "detail": [
+    {
+     "name": "breakdown",
+     "txt": "Names by recorded vote",
+     "h": 17.4
+    },
+    {
+     "name": "record",
+     "txt": "Recently resolved and the legislat",
+     "h": 18
+    },
+    {
+     "name": "routine",
+     "txt": "Routine business in the State Hous",
+     "h": 18
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 19.2
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 19.2
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 19.2
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 19.2
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 19.2
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 19.2
+    }
+   ]
+  },
+  {
+   "name": "[1280x720-ts125] Legislature panel headings and notes are not deferred with a placeholder height",
+   "ok": true,
+   "detail": [
+    "visible",
+    "visible",
+    "visible",
+    "visible",
+    "visible",
+    "visible",
+    "visible",
+    "visible",
+    "visible",
+    "visible",
+    "visible",
+    "visible",
+    "visible"
+   ]
+  },
+  {
+   "name": "[1280x720-ts125] base Legislature panel headings and notes are deferred proven",
+   "ok": true,
+   "detail": [
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto"
+   ]
   },
   {
    "name": "[1280x720-ts125] recorded division opens and keeps focus on its summary",
@@ -5449,25 +5785,25 @@
       {
        "cardTop": 1280,
        "mlTop": 1461,
-       "mlBottom": 1476,
+       "mlBottom": 1485,
        "badge": false
       },
       {
        "cardTop": 1280,
        "mlTop": 1461,
-       "mlBottom": 1476,
+       "mlBottom": 1485,
        "badge": false
       },
       {
        "cardTop": 1280,
        "mlTop": 1461,
-       "mlBottom": 1476,
+       "mlBottom": 1485,
        "badge": true
       },
       {
        "cardTop": 1280,
        "mlTop": 1461,
-       "mlBottom": 1476,
+       "mlBottom": 1485,
        "badge": false
       }
      ]
@@ -5478,15 +5814,15 @@
      "badges": 0,
      "items": [
       {
-       "cardTop": 1486,
-       "mlTop": 1655,
-       "mlBottom": 1671,
+       "cardTop": 1495,
+       "mlTop": 1664,
+       "mlBottom": 1688,
        "badge": false
       },
       {
-       "cardTop": 1486,
-       "mlTop": 1655,
-       "mlBottom": 1671,
+       "cardTop": 1495,
+       "mlTop": 1664,
+       "mlBottom": 1688,
        "badge": false
       }
      ]
@@ -5520,7 +5856,7 @@
     "cells": [
      {
       "label": "Yea",
-      "top": 378,
+      "top": 374,
       "col": [
        1137,
        1277
@@ -5538,7 +5874,7 @@
      },
      {
       "label": "Nay",
-      "top": 378,
+      "top": 374,
       "col": [
        1277,
        1416
@@ -5556,7 +5892,7 @@
      },
      {
       "label": "Present",
-      "top": 440,
+      "top": 436,
       "col": [
        1137,
        1277
@@ -5574,7 +5910,7 @@
      },
      {
       "label": "Not voting",
-      "top": 440,
+      "top": 436,
       "col": [
        1277,
        1416
@@ -5709,6 +6045,174 @@
    "name": "[1440x900-ts100] Projected yea bill name ends on a word boundary with an ellipsis",
    "ok": true,
    "detail": "Projected yea in committee16Classroom Capacity Act… · 17 of 33 needed"
+  },
+  {
+   "name": "[1440x900-ts100] selected chamber tab is marked by a filled background and bold weight, not colour alone",
+   "ok": true,
+   "detail": {
+    "id": "lgx-tab-SH",
+    "cls": "lgx-chamber on ch79-readable",
+    "weight": 700,
+    "bgImg": "linear-gradient(rgba(244, 205, 133, 0.24), rgba(244, 205, 133, 0.1))",
+    "bg": "rgba(0, 0, 0, 0)",
+    "shadow": "rgb(244, 205, 133) 0px -3px 0px 0px inset",
+    "color": "rgb(244, 205, 133)",
+    "bottom": "rgb(244, 205, 133)"
+   }
+  },
+  {
+   "name": "[1440x900-ts100] base selected chamber tab relies on colour alone proven",
+   "ok": true,
+   "detail": {
+    "id": "lgx-tab-SH",
+    "cls": "lgx-chamber on ch79-readable",
+    "weight": 600,
+    "bgImg": "none",
+    "bg": "rgba(244, 205, 133, 0.08)",
+    "shadow": "none",
+    "color": "rgb(244, 205, 133)",
+    "bottom": "rgb(244, 205, 133)"
+   }
+  },
+  {
+   "name": "[1440x900-ts100] Legislature disclosure toggles meet the 24px pointer target floor",
+   "ok": true,
+   "detail": [
+    {
+     "name": "breakdown",
+     "txt": "Names by recorded vote",
+     "h": 25.4
+    },
+    {
+     "name": "record",
+     "txt": "Recently resolved and the legislat",
+     "h": 26
+    },
+    {
+     "name": "routine",
+     "txt": "Routine business in the State Hous",
+     "h": 26
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 24
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 24
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 24
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 24
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 24
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 24
+    }
+   ]
+  },
+  {
+   "name": "[1440x900-ts100] base Legislature disclosure toggles fall below 24px proven",
+   "ok": true,
+   "detail": [
+    {
+     "name": "breakdown",
+     "txt": "Names by recorded vote",
+     "h": 17.4
+    },
+    {
+     "name": "record",
+     "txt": "Recently resolved and the legislat",
+     "h": 18
+    },
+    {
+     "name": "routine",
+     "txt": "Routine business in the State Hous",
+     "h": 18
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 15.4
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 15.4
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 15.4
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 15.4
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 15.4
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 15.4
+    }
+   ]
+  },
+  {
+   "name": "[1440x900-ts100] Legislature panel headings and notes are not deferred with a placeholder height",
+   "ok": true,
+   "detail": [
+    "visible",
+    "visible",
+    "visible",
+    "visible",
+    "visible",
+    "visible",
+    "visible",
+    "visible",
+    "visible",
+    "visible",
+    "visible",
+    "visible",
+    "visible"
+   ]
+  },
+  {
+   "name": "[1440x900-ts100] base Legislature panel headings and notes are deferred proven",
+   "ok": true,
+   "detail": [
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto"
+   ]
   },
   {
    "name": "[1440x900-ts100] recorded division opens and keeps focus on its summary",
@@ -7276,25 +7780,25 @@
       {
        "cardTop": 1385,
        "mlTop": 1574,
-       "mlBottom": 1593,
+       "mlBottom": 1601,
        "badge": false
       },
       {
        "cardTop": 1385,
        "mlTop": 1574,
-       "mlBottom": 1593,
+       "mlBottom": 1601,
        "badge": false
       },
       {
        "cardTop": 1385,
        "mlTop": 1574,
-       "mlBottom": 1593,
+       "mlBottom": 1601,
        "badge": true
       },
       {
        "cardTop": 1385,
        "mlTop": 1574,
-       "mlBottom": 1593,
+       "mlBottom": 1601,
        "badge": false
       }
      ]
@@ -7305,15 +7809,15 @@
      "badges": 0,
      "items": [
       {
-       "cardTop": 1603,
-       "mlTop": 1776,
-       "mlBottom": 1795,
+       "cardTop": 1611,
+       "mlTop": 1784,
+       "mlBottom": 1811,
        "badge": false
       },
       {
-       "cardTop": 1603,
-       "mlTop": 1776,
-       "mlBottom": 1795,
+       "cardTop": 1611,
+       "mlTop": 1784,
+       "mlBottom": 1811,
        "badge": false
       }
      ]
@@ -7347,7 +7851,7 @@
     "cells": [
      {
       "label": "Yea",
-      "top": 370,
+      "top": 366,
       "col": [
        1137,
        1277
@@ -7365,7 +7869,7 @@
      },
      {
       "label": "Nay",
-      "top": 370,
+      "top": 366,
       "col": [
        1277,
        1416
@@ -7383,7 +7887,7 @@
      },
      {
       "label": "Present",
-      "top": 436,
+      "top": 432,
       "col": [
        1137,
        1277
@@ -7401,7 +7905,7 @@
      },
      {
       "label": "Not voting",
-      "top": 436,
+      "top": 432,
       "col": [
        1277,
        1416
@@ -7548,6 +8052,174 @@
    "name": "[1440x900-ts125] Projected yea bill name ends on a word boundary with an ellipsis",
    "ok": true,
    "detail": "Projected yea in committee16Classroom Capacity Act… · 17 of 33 needed"
+  },
+  {
+   "name": "[1440x900-ts125] selected chamber tab is marked by a filled background and bold weight, not colour alone",
+   "ok": true,
+   "detail": {
+    "id": "lgx-tab-SH",
+    "cls": "lgx-chamber on ch79-readable",
+    "weight": 700,
+    "bgImg": "linear-gradient(rgba(244, 205, 133, 0.24), rgba(244, 205, 133, 0.1))",
+    "bg": "rgba(0, 0, 0, 0)",
+    "shadow": "rgb(244, 205, 133) 0px -3px 0px 0px inset",
+    "color": "rgb(244, 205, 133)",
+    "bottom": "rgb(244, 205, 133)"
+   }
+  },
+  {
+   "name": "[1440x900-ts125] base selected chamber tab relies on colour alone proven",
+   "ok": true,
+   "detail": {
+    "id": "lgx-tab-SH",
+    "cls": "lgx-chamber on ch79-readable",
+    "weight": 600,
+    "bgImg": "none",
+    "bg": "rgba(244, 205, 133, 0.08)",
+    "shadow": "none",
+    "color": "rgb(244, 205, 133)",
+    "bottom": "rgb(244, 205, 133)"
+   }
+  },
+  {
+   "name": "[1440x900-ts125] Legislature disclosure toggles meet the 24px pointer target floor",
+   "ok": true,
+   "detail": [
+    {
+     "name": "breakdown",
+     "txt": "Names by recorded vote",
+     "h": 25.4
+    },
+    {
+     "name": "record",
+     "txt": "Recently resolved and the legislat",
+     "h": 26
+    },
+    {
+     "name": "routine",
+     "txt": "Routine business in the State Hous",
+     "h": 26
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 27.2
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 27.2
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 27.2
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 27.2
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 27.2
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 27.2
+    }
+   ]
+  },
+  {
+   "name": "[1440x900-ts125] base Legislature disclosure toggles fall below 24px proven",
+   "ok": true,
+   "detail": [
+    {
+     "name": "breakdown",
+     "txt": "Names by recorded vote",
+     "h": 17.4
+    },
+    {
+     "name": "record",
+     "txt": "Recently resolved and the legislat",
+     "h": 18
+    },
+    {
+     "name": "routine",
+     "txt": "Routine business in the State Hous",
+     "h": 18
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 19.2
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 19.2
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 19.2
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 19.2
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 19.2
+    },
+    {
+     "name": "members",
+     "txt": "Members (33)",
+     "h": 19.2
+    }
+   ]
+  },
+  {
+   "name": "[1440x900-ts125] Legislature panel headings and notes are not deferred with a placeholder height",
+   "ok": true,
+   "detail": [
+    "visible",
+    "visible",
+    "visible",
+    "visible",
+    "visible",
+    "visible",
+    "visible",
+    "visible",
+    "visible",
+    "visible",
+    "visible",
+    "visible",
+    "visible"
+   ]
+  },
+  {
+   "name": "[1440x900-ts125] base Legislature panel headings and notes are deferred proven",
+   "ok": true,
+   "detail": [
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto"
+   ]
   },
   {
    "name": "[1440x900-ts125] recorded division opens and keeps focus on its summary",
@@ -9051,6 +9723,78 @@
      "projText": "Projected yea in committee16Classroom Capacity Act… · 17 of 33 needed",
      "projClean": true
     },
+    "chamberCue": {
+     "id": "lgx-tab-SH",
+     "cls": "lgx-chamber on ch79-readable",
+     "weight": 600,
+     "bgImg": "none",
+     "bg": "rgba(244, 205, 133, 0.08)",
+     "shadow": "none",
+     "color": "rgb(244, 205, 133)",
+     "bottom": "rgb(244, 205, 133)"
+    },
+    "lgxTargets": [
+     {
+      "name": "breakdown",
+      "txt": "Names by recorded vote",
+      "h": 17.4
+     },
+     {
+      "name": "record",
+      "txt": "Recently resolved and the legislat",
+      "h": 18
+     },
+     {
+      "name": "routine",
+      "txt": "Routine business in the State Hous",
+      "h": 18
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 15.4
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 15.4
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 15.4
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 15.4
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 15.4
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 15.4
+     }
+    ],
+    "panelDefer": [
+     "auto",
+     "auto",
+     "auto",
+     "auto",
+     "auto",
+     "auto",
+     "auto",
+     "auto",
+     "auto",
+     "auto",
+     "auto",
+     "auto",
+     "auto"
+    ],
     "chvAfterTab": "SS",
     "drawerLink": {
      "txt": "Tamika Patel",
@@ -10273,25 +11017,25 @@
        {
         "cardTop": 1312,
         "mlTop": 1510,
-        "mlBottom": 1526,
+        "mlBottom": 1534,
         "badge": false
        },
        {
         "cardTop": 1312,
         "mlTop": 1510,
-        "mlBottom": 1526,
+        "mlBottom": 1534,
         "badge": false
        },
        {
         "cardTop": 1312,
         "mlTop": 1510,
-        "mlBottom": 1526,
+        "mlBottom": 1534,
         "badge": true
        },
        {
         "cardTop": 1312,
         "mlTop": 1510,
-        "mlBottom": 1526,
+        "mlBottom": 1534,
         "badge": false
        }
       ]
@@ -10302,15 +11046,15 @@
       "badges": 0,
       "items": [
        {
-        "cardTop": 1536,
-        "mlTop": 1705,
-        "mlBottom": 1720,
+        "cardTop": 1544,
+        "mlTop": 1713,
+        "mlBottom": 1737,
         "badge": false
        },
        {
-        "cardTop": 1536,
-        "mlTop": 1705,
-        "mlBottom": 1720,
+        "cardTop": 1544,
+        "mlTop": 1713,
+        "mlBottom": 1737,
         "badge": false
        }
       ]
@@ -10336,7 +11080,7 @@
      "cells": [
       {
        "label": "Yea",
-       "top": 297,
+       "top": 293,
        "col": [
         986,
         1121
@@ -10354,7 +11098,7 @@
       },
       {
        "label": "Nay",
-       "top": 297,
+       "top": 293,
        "col": [
         1121,
         1256
@@ -10372,7 +11116,7 @@
       },
       {
        "label": "Present",
-       "top": 359,
+       "top": 355,
        "col": [
         986,
         1121
@@ -10390,7 +11134,7 @@
       },
       {
        "label": "Not voting",
-       "top": 359,
+       "top": 355,
        "col": [
         1121,
         1256
@@ -10421,6 +11165,78 @@
      "projText": "Projected yea in committee16Classroom Capacity Act… · 17 of 33 needed",
      "projClean": true
     },
+    "chamberCue": {
+     "id": "lgx-tab-SH",
+     "cls": "lgx-chamber on ch79-readable",
+     "weight": 700,
+     "bgImg": "linear-gradient(rgba(244, 205, 133, 0.24), rgba(244, 205, 133, 0.1))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "shadow": "rgb(244, 205, 133) 0px -3px 0px 0px inset",
+     "color": "rgb(244, 205, 133)",
+     "bottom": "rgb(244, 205, 133)"
+    },
+    "lgxTargets": [
+     {
+      "name": "breakdown",
+      "txt": "Names by recorded vote",
+      "h": 25.4
+     },
+     {
+      "name": "record",
+      "txt": "Recently resolved and the legislat",
+      "h": 26
+     },
+     {
+      "name": "routine",
+      "txt": "Routine business in the State Hous",
+      "h": 26
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 24
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 24
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 24
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 24
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 24
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 24
+     }
+    ],
+    "panelDefer": [
+     "visible",
+     "visible",
+     "visible",
+     "visible",
+     "visible",
+     "visible",
+     "visible",
+     "visible",
+     "visible",
+     "visible",
+     "visible",
+     "visible",
+     "visible"
+    ],
     "chvAfterTab": "SS",
     "drawerLink": {
      "txt": "Tamika Patel",
@@ -11794,6 +12610,78 @@
      "projText": "Projected yea in committee16Classroom Capacity Act… · 17 of 33 needed",
      "projClean": true
     },
+    "chamberCue": {
+     "id": "lgx-tab-SH",
+     "cls": "lgx-chamber on ch79-readable",
+     "weight": 600,
+     "bgImg": "none",
+     "bg": "rgba(244, 205, 133, 0.08)",
+     "shadow": "none",
+     "color": "rgb(244, 205, 133)",
+     "bottom": "rgb(244, 205, 133)"
+    },
+    "lgxTargets": [
+     {
+      "name": "breakdown",
+      "txt": "Names by recorded vote",
+      "h": 17.4
+     },
+     {
+      "name": "record",
+      "txt": "Recently resolved and the legislat",
+      "h": 18
+     },
+     {
+      "name": "routine",
+      "txt": "Routine business in the State Hous",
+      "h": 18
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 19.2
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 19.2
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 19.2
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 19.2
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 19.2
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 19.2
+     }
+    ],
+    "panelDefer": [
+     "auto",
+     "auto",
+     "auto",
+     "auto",
+     "auto",
+     "auto",
+     "auto",
+     "auto",
+     "auto",
+     "auto",
+     "auto",
+     "auto",
+     "auto"
+    ],
     "chvAfterTab": "SS",
     "drawerLink": {
      "txt": "Tamika Patel",
@@ -13021,25 +13909,25 @@
        {
         "cardTop": 1417,
         "mlTop": 1623,
-        "mlBottom": 1642,
+        "mlBottom": 1650,
         "badge": false
        },
        {
         "cardTop": 1417,
         "mlTop": 1623,
-        "mlBottom": 1642,
+        "mlBottom": 1650,
         "badge": false
        },
        {
         "cardTop": 1417,
         "mlTop": 1623,
-        "mlBottom": 1642,
+        "mlBottom": 1650,
         "badge": true
        },
        {
         "cardTop": 1417,
         "mlTop": 1623,
-        "mlBottom": 1642,
+        "mlBottom": 1650,
         "badge": false
        }
       ]
@@ -13050,15 +13938,15 @@
       "badges": 0,
       "items": [
        {
-        "cardTop": 1652,
-        "mlTop": 1825,
-        "mlBottom": 1844,
+        "cardTop": 1660,
+        "mlTop": 1833,
+        "mlBottom": 1860,
         "badge": false
        },
        {
-        "cardTop": 1652,
-        "mlTop": 1825,
-        "mlBottom": 1844,
+        "cardTop": 1660,
+        "mlTop": 1833,
+        "mlBottom": 1860,
         "badge": false
        }
       ]
@@ -13084,7 +13972,7 @@
      "cells": [
       {
        "label": "Yea",
-       "top": 306,
+       "top": 302,
        "col": [
         986,
         1121
@@ -13102,7 +13990,7 @@
       },
       {
        "label": "Nay",
-       "top": 306,
+       "top": 302,
        "col": [
         1121,
         1256
@@ -13120,7 +14008,7 @@
       },
       {
        "label": "Present",
-       "top": 372,
+       "top": 368,
        "col": [
         986,
         1121
@@ -13138,7 +14026,7 @@
       },
       {
        "label": "Not voting",
-       "top": 372,
+       "top": 368,
        "col": [
         1121,
         1256
@@ -13169,6 +14057,78 @@
      "projText": "Projected yea in committee16Classroom Capacity Act… · 17 of 33 needed",
      "projClean": true
     },
+    "chamberCue": {
+     "id": "lgx-tab-SH",
+     "cls": "lgx-chamber on ch79-readable",
+     "weight": 700,
+     "bgImg": "linear-gradient(rgba(244, 205, 133, 0.24), rgba(244, 205, 133, 0.1))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "shadow": "rgb(244, 205, 133) 0px -3px 0px 0px inset",
+     "color": "rgb(244, 205, 133)",
+     "bottom": "rgb(244, 205, 133)"
+    },
+    "lgxTargets": [
+     {
+      "name": "breakdown",
+      "txt": "Names by recorded vote",
+      "h": 25.4
+     },
+     {
+      "name": "record",
+      "txt": "Recently resolved and the legislat",
+      "h": 26
+     },
+     {
+      "name": "routine",
+      "txt": "Routine business in the State Hous",
+      "h": 26
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 27.2
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 27.2
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 27.2
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 27.2
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 27.2
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 27.2
+     }
+    ],
+    "panelDefer": [
+     "visible",
+     "visible",
+     "visible",
+     "visible",
+     "visible",
+     "visible",
+     "visible",
+     "visible",
+     "visible",
+     "visible",
+     "visible",
+     "visible",
+     "visible"
+    ],
     "chvAfterTab": "SS",
     "drawerLink": {
      "txt": "Tamika Patel",
@@ -14540,6 +15500,78 @@
      "projText": "Projected yea in committee16Classroom Capacity Act… · 17 of 33 needed",
      "projClean": true
     },
+    "chamberCue": {
+     "id": "lgx-tab-SH",
+     "cls": "lgx-chamber on ch79-readable",
+     "weight": 600,
+     "bgImg": "none",
+     "bg": "rgba(244, 205, 133, 0.08)",
+     "shadow": "none",
+     "color": "rgb(244, 205, 133)",
+     "bottom": "rgb(244, 205, 133)"
+    },
+    "lgxTargets": [
+     {
+      "name": "breakdown",
+      "txt": "Names by recorded vote",
+      "h": 17.4
+     },
+     {
+      "name": "record",
+      "txt": "Recently resolved and the legislat",
+      "h": 18
+     },
+     {
+      "name": "routine",
+      "txt": "Routine business in the State Hous",
+      "h": 18
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 15.4
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 15.4
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 15.4
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 15.4
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 15.4
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 15.4
+     }
+    ],
+    "panelDefer": [
+     "auto",
+     "auto",
+     "auto",
+     "auto",
+     "auto",
+     "auto",
+     "auto",
+     "auto",
+     "auto",
+     "auto",
+     "auto",
+     "auto",
+     "auto"
+    ],
     "chvAfterTab": "SS",
     "drawerLink": {
      "txt": "Tamika Patel",
@@ -15762,25 +16794,25 @@
        {
         "cardTop": 1280,
         "mlTop": 1461,
-        "mlBottom": 1476,
+        "mlBottom": 1485,
         "badge": false
        },
        {
         "cardTop": 1280,
         "mlTop": 1461,
-        "mlBottom": 1476,
+        "mlBottom": 1485,
         "badge": false
        },
        {
         "cardTop": 1280,
         "mlTop": 1461,
-        "mlBottom": 1476,
+        "mlBottom": 1485,
         "badge": true
        },
        {
         "cardTop": 1280,
         "mlTop": 1461,
-        "mlBottom": 1476,
+        "mlBottom": 1485,
         "badge": false
        }
       ]
@@ -15791,15 +16823,15 @@
       "badges": 0,
       "items": [
        {
-        "cardTop": 1486,
-        "mlTop": 1655,
-        "mlBottom": 1671,
+        "cardTop": 1495,
+        "mlTop": 1664,
+        "mlBottom": 1688,
         "badge": false
        },
        {
-        "cardTop": 1486,
-        "mlTop": 1655,
-        "mlBottom": 1671,
+        "cardTop": 1495,
+        "mlTop": 1664,
+        "mlBottom": 1688,
         "badge": false
        }
       ]
@@ -15825,7 +16857,7 @@
      "cells": [
       {
        "label": "Yea",
-       "top": 378,
+       "top": 374,
        "col": [
         1137,
         1277
@@ -15843,7 +16875,7 @@
       },
       {
        "label": "Nay",
-       "top": 378,
+       "top": 374,
        "col": [
         1277,
         1416
@@ -15861,7 +16893,7 @@
       },
       {
        "label": "Present",
-       "top": 440,
+       "top": 436,
        "col": [
         1137,
         1277
@@ -15879,7 +16911,7 @@
       },
       {
        "label": "Not voting",
-       "top": 440,
+       "top": 436,
        "col": [
         1277,
         1416
@@ -15909,6 +16941,78 @@
      "projText": "Projected yea in committee16Classroom Capacity Act… · 17 of 33 needed",
      "projClean": true
     },
+    "chamberCue": {
+     "id": "lgx-tab-SH",
+     "cls": "lgx-chamber on ch79-readable",
+     "weight": 700,
+     "bgImg": "linear-gradient(rgba(244, 205, 133, 0.24), rgba(244, 205, 133, 0.1))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "shadow": "rgb(244, 205, 133) 0px -3px 0px 0px inset",
+     "color": "rgb(244, 205, 133)",
+     "bottom": "rgb(244, 205, 133)"
+    },
+    "lgxTargets": [
+     {
+      "name": "breakdown",
+      "txt": "Names by recorded vote",
+      "h": 25.4
+     },
+     {
+      "name": "record",
+      "txt": "Recently resolved and the legislat",
+      "h": 26
+     },
+     {
+      "name": "routine",
+      "txt": "Routine business in the State Hous",
+      "h": 26
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 24
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 24
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 24
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 24
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 24
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 24
+     }
+    ],
+    "panelDefer": [
+     "visible",
+     "visible",
+     "visible",
+     "visible",
+     "visible",
+     "visible",
+     "visible",
+     "visible",
+     "visible",
+     "visible",
+     "visible",
+     "visible",
+     "visible"
+    ],
     "chvAfterTab": "SS",
     "drawerLink": {
      "txt": "Tamika Patel",
@@ -17281,6 +18385,78 @@
      "projText": "Projected yea in committee16Classroom Capacity Act… · 17 of 33 needed",
      "projClean": true
     },
+    "chamberCue": {
+     "id": "lgx-tab-SH",
+     "cls": "lgx-chamber on ch79-readable",
+     "weight": 600,
+     "bgImg": "none",
+     "bg": "rgba(244, 205, 133, 0.08)",
+     "shadow": "none",
+     "color": "rgb(244, 205, 133)",
+     "bottom": "rgb(244, 205, 133)"
+    },
+    "lgxTargets": [
+     {
+      "name": "breakdown",
+      "txt": "Names by recorded vote",
+      "h": 17.4
+     },
+     {
+      "name": "record",
+      "txt": "Recently resolved and the legislat",
+      "h": 18
+     },
+     {
+      "name": "routine",
+      "txt": "Routine business in the State Hous",
+      "h": 18
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 19.2
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 19.2
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 19.2
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 19.2
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 19.2
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 19.2
+     }
+    ],
+    "panelDefer": [
+     "auto",
+     "auto",
+     "auto",
+     "auto",
+     "auto",
+     "auto",
+     "auto",
+     "auto",
+     "auto",
+     "auto",
+     "auto",
+     "auto",
+     "auto"
+    ],
     "chvAfterTab": "SS",
     "drawerLink": {
      "txt": "Tamika Patel",
@@ -18504,25 +19680,25 @@
        {
         "cardTop": 1385,
         "mlTop": 1574,
-        "mlBottom": 1593,
+        "mlBottom": 1601,
         "badge": false
        },
        {
         "cardTop": 1385,
         "mlTop": 1574,
-        "mlBottom": 1593,
+        "mlBottom": 1601,
         "badge": false
        },
        {
         "cardTop": 1385,
         "mlTop": 1574,
-        "mlBottom": 1593,
+        "mlBottom": 1601,
         "badge": true
        },
        {
         "cardTop": 1385,
         "mlTop": 1574,
-        "mlBottom": 1593,
+        "mlBottom": 1601,
         "badge": false
        }
       ]
@@ -18533,15 +19709,15 @@
       "badges": 0,
       "items": [
        {
-        "cardTop": 1603,
-        "mlTop": 1776,
-        "mlBottom": 1795,
+        "cardTop": 1611,
+        "mlTop": 1784,
+        "mlBottom": 1811,
         "badge": false
        },
        {
-        "cardTop": 1603,
-        "mlTop": 1776,
-        "mlBottom": 1795,
+        "cardTop": 1611,
+        "mlTop": 1784,
+        "mlBottom": 1811,
         "badge": false
        }
       ]
@@ -18567,7 +19743,7 @@
      "cells": [
       {
        "label": "Yea",
-       "top": 370,
+       "top": 366,
        "col": [
         1137,
         1277
@@ -18585,7 +19761,7 @@
       },
       {
        "label": "Nay",
-       "top": 370,
+       "top": 366,
        "col": [
         1277,
         1416
@@ -18603,7 +19779,7 @@
       },
       {
        "label": "Present",
-       "top": 436,
+       "top": 432,
        "col": [
         1137,
         1277
@@ -18621,7 +19797,7 @@
       },
       {
        "label": "Not voting",
-       "top": 436,
+       "top": 432,
        "col": [
         1277,
         1416
@@ -18651,6 +19827,78 @@
      "projText": "Projected yea in committee16Classroom Capacity Act… · 17 of 33 needed",
      "projClean": true
     },
+    "chamberCue": {
+     "id": "lgx-tab-SH",
+     "cls": "lgx-chamber on ch79-readable",
+     "weight": 700,
+     "bgImg": "linear-gradient(rgba(244, 205, 133, 0.24), rgba(244, 205, 133, 0.1))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "shadow": "rgb(244, 205, 133) 0px -3px 0px 0px inset",
+     "color": "rgb(244, 205, 133)",
+     "bottom": "rgb(244, 205, 133)"
+    },
+    "lgxTargets": [
+     {
+      "name": "breakdown",
+      "txt": "Names by recorded vote",
+      "h": 25.4
+     },
+     {
+      "name": "record",
+      "txt": "Recently resolved and the legislat",
+      "h": 26
+     },
+     {
+      "name": "routine",
+      "txt": "Routine business in the State Hous",
+      "h": 26
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 27.2
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 27.2
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 27.2
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 27.2
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 27.2
+     },
+     {
+      "name": "members",
+      "txt": "Members (33)",
+      "h": 27.2
+     }
+    ],
+    "panelDefer": [
+     "visible",
+     "visible",
+     "visible",
+     "visible",
+     "visible",
+     "visible",
+     "visible",
+     "visible",
+     "visible",
+     "visible",
+     "visible",
+     "visible",
+     "visible"
+    ],
     "chvAfterTab": "SS",
     "drawerLink": {
      "txt": "Tamika Patel",

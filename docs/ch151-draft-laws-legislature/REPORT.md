@@ -9,13 +9,13 @@
 
 CH152 changed the Laws workspace to mount only the selected detail pane (`chamber-ch67.js`) and added `src/ch152-desktop-density.css`. The same CH151 stylesheet and focus script are loaded after `ch152-desktop-density.css` and after `ch149-interface-refinement.js`; no CH152 or CH150 code was changed. The runtime inventory now has **2089** entries (CH152's 2087 plus the two CH151 files).
 
-The carry-forward commit `718e8222d` re-ran the full harness on the CH152 build: **282 checks, 0 failures, 40 screenshots**, including the carried-forward Laws selection check against the lazy detail pane. The later desktop polish batches (sections 5 to 13 below) raised the harness to **360 checks, 0 failures, 60 screenshots** on the same base.
+The carry-forward commit `718e8222d` re-ran the full harness on the CH152 build: **282 checks, 0 failures, 40 screenshots**, including the carried-forward Laws selection check against the lazy detail pane. The later desktop polish batches (sections 5 to 16 below) raised the harness to **384 checks, 0 failures, 60 screenshots** on the same base. The official visual audit (`tools/qa/visual-audit.js`) was also run on the built preview; see "Official visual audit" below.
 
 ## What was done
 
 1. Audited the **Draft**, **Laws** and **Legislature** tabs at 1280x720 and 1440x900 with 100% and 125% text, using a populated fixture (six state laws in force/scheduled/expired/enjoined/repealed, saved drafts, an analyzed and filed player bill, a recorded division, routine business).
-2. Proved and fixed thirteen visual and text defects with one last-loaded stylesheet (`desktop-preview/src/ch151-focus.css`) and one presentation-only focus script (`desktop-preview/src/ch151-focus.js`), plus two player-facing text fixes in rendering code: the projected bill title in the Chamber figures (`desktop-preview/src/legislature.js`) and the income-tax provision wording (`desktop-preview/src/policy.js`). Neither text fix changes rules, state, ids or RNG; no gameplay mechanic was edited.
-3. Added `candidate-qa/ch151-draft-laws-legislature.cjs`: each config opens the same fixture twice — "before" (CH151 stylesheet disabled, CH151 script skipped) and "after" (the build) — and compares geometry, keyboard behavior, parity and screenshots. **360 checks, 0 failures, 60 screenshots.**
+2. Proved and fixed sixteen visual and text defects with one last-loaded stylesheet (`desktop-preview/src/ch151-focus.css`) and one presentation-only focus script (`desktop-preview/src/ch151-focus.js`), plus two player-facing text fixes in rendering code: the projected bill title in the Chamber figures (`desktop-preview/src/legislature.js`) and the income-tax provision wording (`desktop-preview/src/policy.js`). Neither text fix changes rules, state, ids or RNG; no gameplay mechanic was edited.
+3. Added `candidate-qa/ch151-draft-laws-legislature.cjs`: each config opens the same fixture twice — "before" (CH151 stylesheet disabled, CH151 script skipped) and "after" (the build) — and compares geometry, keyboard behavior, parity and screenshots. **384 checks, 0 failures, 60 screenshots.**
 4. Focused regressions pass: `tests/drafting.test.js`, `tests/chamber-ch67-workspaces.test.js`, `tests/chamber-ch70-desktop.test.js`, `tests/realism-ch149.test.js`, `tests/desktop-successor.test.js`, `tests/tech-desktop.test.js`, plus `tests/m5.test.js`, `tests/m8.test.js`, `tests/m9.test.js` and `tests/m15.test.js` after the provision wording fix (129 tests, 0 failures). The existing desktop interface gate `candidate-qa/ch149-interface-refinement.cjs` also passes on this build: **1238 checks, 0 failures, 35 screenshots**. Its "before" mode now also disables the CH151 stylesheet and focus script where present, because CH151 fixes the same Draft textarea clipping that CH149 proved; without that, the CH149 base-defect proof no longer reproduced (the 1 failing check was the old clipping proof, and all "after" checks still passed). No CH149 assertion was removed or loosened.
 
 ## Defects found and corrected
@@ -190,6 +190,48 @@ The provision line for a one-point bracket change read "raise income tax by 1 pt
 
 **Fix:** the shared bracket provision description uses `point` / `points` (all other values keep the same wording with "points"). The Laws detail now reads "raise income tax by 1 point on incomes over $200,000". No rule, rate or parse changed; the wording is also correct in the Draft analysis, bill impact panels and the lawbook.
 
+### 14. Legislature: the selected chamber tab differed only by colour
+The official visual audit (`state.colour-only`, low) found `#lgx-tab-SH` ("State House · your chamber") selected only by text and rule colour: in the CH70 B build the selected tab measured font-weight 600 with no fill, and variant A changed only the accent colour and the underline colour. A colour-blind or low-contrast viewer could not tell which chamber was active.
+
+**Fix:** the selected tab now has a filled tinted background (a gold gradient), bold weight (700) and a 3px inset underline. Variant B already keeps the gold fill, so the rule is scoped to the selected tab only and leaves idle and hover tabs unchanged.
+
+| Config | Base selected tab (weight, fill) | After |
+|---|---|---|
+| 1280x720, 100% | 600, none | **700, gradient fill + 3px underline** |
+| 1280x720, 125% | 600, none | **700, gradient fill + 3px underline** |
+| 1440x900, 100% | 600, none | **700, gradient fill + 3px underline** |
+| 1440x900, 125% | 600, none | **700, gradient fill + 3px underline** |
+
+### 15. Legislature: disclosure toggles below the 24px pointer target floor
+The official visual audit reported nine `target.small` findings: "Names by recorded vote" (17.4px tall), "Recently resolved and the legislative record" (16-18px), "Routine business in the State House" (16-18px) and each committee's "Members (33)" line (15.4-16.7px).
+
+**Fix:** these four disclosure summaries get `min-height: 24px; padding-block: 4px` with border-box sizing, so each target measures 24-26px without moving the committee card's bottom alignment or the disclosure marker.
+
+| Config | Base heights | After |
+|---|---|---|
+| 1280x720, 100% | 17.4 / 18 / 18 / 15.4 | **25.4 / 26 / 26 / 24** |
+| 1280x720, 125% | 17.4 / 18 / 18 / 15.4 | **25.4 / 26 / 26 / 24** |
+| 1440x900, 100% | 17.4 / 18 / 18 / 15.4 | **25.4 / 26 / 26 / 24** |
+| 1440x900, 125% | 17.4 / 18 / 18 / 15.4 | **25.4 / 26 / 26 / 24** |
+
+### 16. Legislature (variant A): panel headings and one-line notes were deferred with a 340px placeholder
+`comparison-v8.css` gives every direct child of a `.lgx-panel` `content-visibility: auto; contain-intrinsic-size: auto 340px` for off-screen deferral. On the empty Caucuses panel, the `<h2>` and the one-line note are themselves direct children, so off-screen they reserved 340px each (680px) until scrolled into view. The official visual audit flagged the Caucuses heading as an empty section (`section.empty`, medium) at 125% and 150% text, and the same heading moved by 35px between collections as the placeholder collapsed.
+
+**Fix:** in the Legislature screen, panel headings, notes, headers and footers paint normally (`content-visibility: visible; contain-intrinsic-size: none`); real list bodies keep the deferral. After the fix the Caucuses heading reports its note in every audit view and the audit finding is gone.
+
+## Official visual audit
+
+The repository's objective audit (`tools/qa/visual-audit.js`) was extended with `draft` and `laws` scenarios in `tools/qa/visual/scenarios.js` (Draft with two saved drafts, Laws with three enacted state laws) so the same system checks all three owned screens. Command:
+
+```
+NODE_PATH=<node_modules with playwright> node tools/qa/visual-audit.js --game --root=desktop-preview --scenarios=draft,laws,legislature --views=desktop --out=<dir>
+```
+
+- **Before** (`audit/before-legislature-findings.json`, Legislature only, 4 views): 16 findings — 5 high `clip.text` on the shared rail footer labels, 1 medium `section.empty` on the Caucuses heading, 1 low `state.colour-only` on the selected chamber tab, 9 low `target.small` on the disclosure summaries.
+- **After** (`audit/after-findings.json`, Draft + Laws + Legislature, 18 views: 1440, 1920, 2560, 125% and 150% text, panes): 18 views, **18 findings, 0 for review**: 0 `state.colour-only`, 0 `target.small`, 0 `section.empty`, 0 contrast or overflow findings on the three screens. The 18 remaining findings are all in the shared shell and owned by another lane: 15 high `clip.text` on the five rail footer labels (`lg-paper.css` visually-hidden `span` labels inside icon buttons that already carry `aria-label` and `title` — the audit treats the 1px clipped screen-reader text as cut text) and 3 medium `clip.text` where the shared command bar `#bar .nx` clips "Next: General election · Q4 2028" by 2.2px at 2560 (`ch146-desktop-polish.css`). Neither shared file was edited.
+
+Audit screenshots are kept as `audit/before-legislature-w1440.png` and `audit/after-legislature-w1440.png`, `after-legislature-text125.png`, `after-draft-w1440.png`, `after-laws-w1440.png`.
+
 ## Keyboard navigation and controls (verified unchanged/working)
 
 - Tab walks (focus ring, inside the main viewport, clear of the command bar) with **0 bad stops** in every config: Draft editor 20 stops, Draft analysis 21, Draft final check 22, Laws 16, Legislature after filing 32, Legislature with routine business and division names open 36. The base also passed these walks; the fix keeps them. The analysis heading is a programmatic focus target (`tabindex="-1"`), so it is not added to the Tab order.
@@ -224,7 +266,8 @@ node tests/chamber-ch70-desktop.test.js
 
 ## Evidence
 
-- `receipt.json` — 360 checks, 0 failures, full before/after measurements for all four configs.
+- `receipt.json` — 384 checks, 0 failures, full before/after measurements for all four configs.
+- `audit/` — official visual-audit before/after findings (JSON) and screenshots for Draft, Laws and Legislature.
 - `shots/before/` and `shots/after/` — 60 screenshots (Draft editor/saved drafts/analysis at all four configs/final check, Legislature after filing / recorded division / campaign open / profile drawer, Laws top and detail bottom).
 - `SHA256SUMS.txt` — checksums of the evidence files.
 
@@ -236,4 +279,5 @@ node tests/chamber-ch70-desktop.test.js
 - Observed but not edited (shared shell, owned by another lane): the floating "Open your desk" button from `shellDecH` overlaps the bottom-left of the Laws list and other screens at 1280x720 with 125% text. It belongs to the shared command bar, so it was left for its owner.
 - Two text-only rendering changes are included beyond the stylesheet and focus script: `src/legislature.js` (projected bill title ellipsis) and `src/policy.js` ("point" / "points" in the income-tax provision description). Their runtime inventory hashes and the launcher pin were refreshed with `src/ch151-focus.css` (still 2089 entries); the gameplay suites listed above pass. The small dot after each provision's status chip is the intended support-level badge (● fully supported) from `badge()`, not an artifact.
 - The harness accepts `CH151_PORT` (default 48051) so it can run beside another lane's copy of the same harness; all evidence in this report was produced on port 48059 with the default behaviour otherwise unchanged.
+- Official visual audit (section "Official visual audit"): the only findings left after the fixes are shared-shell artifacts outside this lane — the rail footer's visually-hidden screen-reader labels (buttons already have `aria-label` and `title`) and a 2.2px clip on the command bar's next-election line at 2560px. They are recorded here and left for the shared-shell owner. `tools/qa/visual/scenarios.js` is QA tooling, not a runtime file, so it is outside the runtime inventory.
 - Not merged; draft PR only. Owner review and merge decision remain with the owner.

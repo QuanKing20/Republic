@@ -143,3 +143,35 @@ html[data-graphics-sprint="1"] main.view[data-screen="Draft"] .n > b:first-child
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* 14. Legislature chamber tabs: the selected chamber differed only by text and
+   rule colour. Add a filled tint, heavier type and a 3px rule so the selected
+   tab does not rely on colour alone. */
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Legislature"] .lgx .cir-mast .lgx-chambers button.lgx-chamber.on {
+  background: linear-gradient(180deg, rgba(244, 205, 133, .24), rgba(244, 205, 133, .10)) !important;
+  font-weight: 700 !important;
+  box-shadow: inset 0 -3px 0 #f4cd85 !important;
+}
+
+/* 15. Legislature disclosure toggles (Names by recorded vote, Recently
+   resolved and the legislative record, Routine business, committee Members)
+   were 16-17px text lines, below the 24px pointer target floor. Give each a
+   25-27px target without moving any card alignment or the disclosure marker. */
+html[data-graphics-sprint="1"] main.view[data-screen="Legislature"] .lgx .lgx-breakdown > summary,
+html[data-graphics-sprint="1"] main.view[data-screen="Legislature"] .lgx .lgx-record-all > summary,
+html[data-graphics-sprint="1"] main.view[data-screen="Legislature"] .lgx .lgx-routine > summary,
+html[data-graphics-sprint="1"] main.view[data-screen="Legislature"] .lgx .lgx-committee > .lgx-member-list > summary {
+  min-height: 24px;
+  padding-block: 4px;
+  box-sizing: border-box;
+}
+
+/* 16. Variant A marks every panel child for off-screen deferral with a 340px
+   placeholder height (comparison-v8.css). On a panel that holds a heading and
+   one-line note, an empty Caucuses panel reserved 680px until scrolled in, so
+   the heading looked empty to the audit and the page shifted on scroll. Keep
+   headings, notes and headers painting normally; real list bodies stay lazy. */
+html[data-graphics-sprint="1"] main.view[data-screen="Legislature"] .lgx .lgx-panel > :is(h2, h3, p, header, footer, .lgx-note) {
+  content-visibility: visible !important;
+  contain-intrinsic-size: none !important;
+}
