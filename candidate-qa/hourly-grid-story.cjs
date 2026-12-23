@@ -1,0 +1,16 @@
+"use strict";
+const {runtime}=require("./long-career-continuity.cjs");
+const assert=require("node:assert/strict");
+const g=runtime(process.argv[2]||"desktop-preview");
+g(`render=()=>{};startFresh();newGame({st:"OH",pt:"D",sd:42,nm:"Grid QA",start:"office",age:40,se:"safe"});MN.on=0;G.intro=0;G.sx||sxInit&&sxInit();for(let i=0;i<6;i++){G.cap=3;tick(1)}`);
+const r=JSON.parse(g(`(()=>{const E=enHome();E.pj=[{src:"gas",st:"permit",tp:6}];G.cap=3;const s=STY.grid.mk();
+ const o=STY.grid.ask(s).opts.find(x=>x.id=="hurry");const lockedWhen=o.lock;
+ const res=STY.grid.act(s,"hurry");const tp=E.pj[0].tp;E.rm=.2;s.t0=G.n.q-3;STY.grid.step(s);const done=G.sx.hist[0].out;
+ E.pj=[];const s2=STY.grid.mk();const lockNone=STY.grid.ask(s2).opts.find(x=>x.id=="hurry").lock;E.rm=.2;s2.t0=G.n.q-3;STY.grid.step(s2);
+ return JSON.stringify({lockedWhen,res,tp,done,lockNone,none:G.sx.hist[0].out})})()`));
+assert.equal(r.lockedWhen,null,"a legislator may press the commission when a permit waits");
+assert.equal(r.tp,3,"the permit clock halves: "+r.tp);
+assert.match(r.done,/^Spare capacity recovered to \d+%\. Your steps: pressed the commission on pending permits\.$/,r.done);
+assert.match(r.lockNone,/no plant is waiting on a permit/);
+assert.match(r.none,/^Spare capacity recovered to \d+%\. You took no action\.$/,r.none);
+console.log("Grid story checks passed:",r.done);
