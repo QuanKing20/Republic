@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "kind": "republic-kaggle-collector",
-  "observedAt": "2026-12-23T06:29:21.229739+00:00",
+  "observedAt": "2026-12-23T06:49:21.073830+00:00",
   "source": "local",
   "jobs": {
     "office-art-v1": {
@@ -14,7 +14,18 @@
       "status": "unavailable"
     },
     "republic-office-source-trace-v2": {
-      "status": "unavailable"
+      "version": 1,
+      "models": {
+        "gemini-3.8-flash": {
+          "status": "completed"
+        },
+        "gpt-6.2-astra": {
+          "status": "completed"
+        },
+        "claude-opus-5-5-default": {
+          "status": "completed"
+        }
+      }
     }
   },
   "quota": {},
