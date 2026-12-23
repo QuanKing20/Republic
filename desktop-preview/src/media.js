@@ -120,8 +120,8 @@
   }
   function read(){
     const race=pwRace(),polls=G.pw||[],here=pwHere(race),last=here.at(-1),latest=last;
-    const b=last?null:pwDisplayBallot(pwBallot());
-    const field=last?((pw106On()&&Array.isArray(last.f)||last.f?.length)?last.f.map(([nm,p,sh,you])=>({nm,p,sh,you})):
+    const b=last?null:pwDisplayBallot(pwBallot(race));
+    const field=last?(Array.isArray(last.f)?last.f.map(([nm,p,sh,you])=>({nm,p,sh,you})):
       [{nm:G.me.nm,sh:last.you,you:true},{nm:"Opponent",sh:last.opp}]):b.field;
     return {race,polls,here,last,latest,field,und:last?last.und:b.und};
   }
@@ -131,15 +131,15 @@
     return `<div class="c106-balance ${x.accounting===1?"":"c106-legacy"}"><span>${x.accounting===1?"Recorded sample total":"Legacy record · original values retained"}</span><b>${t===null?"Unavailable":t+"%"}</b></div>`;}
   function ballot(d){
     const {last,race,field,und,here}=d;
-    const rating=last&&field.length>1&&here.slice(-3).every(x=>!x.f||x.f.length>1)?pwRating():null;
+    const rating=last&&field.length>1&&here.slice(-3).every(x=>!x.f||x.f.length>1)?pwRating(here):null;
     const bar=(nm,sh,cl,sub="")=>`<div class="mp-vote ${cl}"><span>${safe(nm)}${sub?`<small>${safe(sub)}</small>`:""}</span><strong>${fmt(sh)}</strong>
        <div aria-hidden="true"><i style="width:${Number.isFinite(sh)?clamp(sh):0}%"></i></div></div>`;
     return `<section class="mp-ballot"><div class="mp-kicker">${last?"Published poll":"Ballot estimate"} · ${safe(race.scope)}</div><h3>${raceLabel(race)}</h3>
       ${field.map(c=>bar(c.nm,c.sh,c.you?"mine":"rival",[c.p,c.you?"You":""].filter(Boolean).join(" · "))).join("")}
       ${bar("Undecided",und,"unknown")}
-      <p class="mp-note">${source(last)}</p>${pw106On()?pw106Status(last):""}${pw106On()&&!field.some(c=>c.you)?`<p class="mp-note">You are not listed in this field.</p>`:""}
+      <p class="mp-note">${source(last)}</p>${pw106On()?pw106Status(last):""}${!field.some(c=>c.you)?`<p class="mp-note">You are not listed in this field.</p>`:""}
       ${field.length===1?'<p class="mp-note">Only one candidate is listed in this field.</p>':""}
-      ${rating?`<div class="mp-rating"><b>${safe(rating.lab)}</b>Last ${Math.min(3,here.length)} · ${pwAvg(x=>x.you).toFixed(1)}% vs ${pwAvg(x=>x.opp).toFixed(1)}%</div>`:""}</section>`;
+      ${rating?`<div class="mp-rating"><b>${safe(rating.lab)}</b>Last ${Math.min(3,here.length)} · ${pwAvg(x=>x.you,3,here).toFixed(1)}% vs ${pwAvg(x=>x.opp,3,here).toFixed(1)}%</div>`:""}</section>`;
   }
   const clamp=v=>Math.min(100,Math.max(0,v));
   const measures={you:"Ballot",nid:"Name ID",fav:"Favorable",job:"Approval"};
@@ -215,7 +215,7 @@
       <p class="mp-note">${series!=="job"?"This matchup only.":"Across recorded races."} Up to 16 polls. Gaps indicate missing observations. Changes include sampling noise.</p></div>`;
     const foot=`<details class="mp-method"><summary>How to read these figures</summary>
       <p>Ballot shares include undecided voters. ${pw106On()?"New recorded samples balance to 100%; legacy totals are retained as originally published. Ballot trends omit legacy samples that do not balance.":"Rounded results may not add to 100%."} A dashed line tracks the opponent field, which can change across polls. The rating uses your recent margins against the main opponent, normalized to the two shares. It is not a forecast.</p>
-      <p>${last&&Number.isFinite(last.moe)?`The latest sample has a margin of ±${last.moe} points per share. For a gap, allow roughly ±${(2*last.moe).toFixed(1)} points.`:"Estimates are not surveys and have no reported sampling error."} Approval in the summary is current. The approval chart uses published surveys.</p>
+      <p>${last&&Number.isFinite(last.moe)?`The latest sample has a margin of ±${last.moe} points per share. For a gap, allow roughly ±${(2*last.moe).toFixed(1)} points.`:last?"The latest published poll has no recorded margin of error.":"Estimates are not surveys and have no reported sampling error."} Approval in the summary is current. The approval chart uses published surveys.</p>
       <p>Earlier saves without race identifiers use the office as a match, as in the original report.</p></details>`;
     return header+`<div class="mp-overview">${mode==="B"?trend+ballot(d):ballot(d)+trend}</div>${indicators(d)}${foot}`;
   }

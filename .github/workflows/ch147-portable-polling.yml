@@ -25,6 +25,7 @@ jobs:
           node candidate-qa/hourly-network-invitation-lifecycle.cjs desktop-preview
           node candidate-qa/ch137-confirmation-save.cjs desktop-preview
           node candidate-qa/hourly-emergency-court-moot.cjs desktop-preview
+          node candidate-qa/poll-snapshot.cjs desktop-preview
           node candidate-qa/ch148-poll-lifecycle.cjs desktop-preview
           node candidate-qa/ch147-campaign-message-lifecycle.cjs desktop-preview
           node candidate-qa/hourly-independent-contest-init.cjs desktop-preview
@@ -41,6 +42,12 @@ jobs:
           node "$RUNNER_TEMP/republic-browser/node_modules/playwright/cli.js" install --with-deps chromium
       - name: Six desktop configurations and keyboard focus
         run: node candidate-qa/ch146-desktop-ui.cjs desktop-preview studio-shots/ch147 ch147-desktop-ui.json
+      - name: Campaign inbox action pricing and eligibility
+        if: ${{ !cancelled() }}
+        run: node candidate-qa/campaign-inbox-browser.cjs desktop-preview
+      - name: Published polling snapshot browser validation
+        if: ${{ !cancelled() }}
+        run: node candidate-qa/poll-snapshot-browser.cjs desktop-preview
       - name: Actual roll-call history and member lookup
         if: ${{ !cancelled() }}
         run: node candidate-qa/division-browser.cjs desktop-preview
