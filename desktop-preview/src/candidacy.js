@@ -76,6 +76,14 @@ function legal(k){const it=[],key=k=="seat"?({SS:"ss",USH:"ush",USS:"uss"}[pch()
  return{ok:!bar,bar,items:it}}
 // political viability: what the electorate and your party will see. Never a lock.
 function viab(k){if(k=="seat"&&G.off<0&&G.me.cit&&!G.me.held){const o=oo(),al=ooStand().al,nid=Math.round(G.me.nid!=null?G.me.nid:fame()),it=[{t:"Name recognition (% of voters)",have:nid,need:25},{t:"Volunteer organization",have:Math.round(o.org),need:6},{t:"Party colleagues who back you",have:al,need:3},{t:"Campaign funds ($k)",have:Math.round(G.cash),need:10}],fr=it.map(i=>Math.min(1,i.have/i.need)),s=fr.reduce((a,b)=>a+b,0)/fr.length;return{s,lbl:s>=.9?"Strong challenger":s>=.65?"Credible challenger":s>=.4?"Underdog":"Long shot",items:it.map((i,x)=>({...i,fr:fr[x]}))}}
+ if(k=="seat"&&G.off<0&&(G.yrs||0)>0){
+  // A defeated or retired member is not a newcomer. Voters and party leaders weigh what the record built: recognition that survived the
+  // loss, years served, colleagues who still back the member, a record of keeping promises (word() counts only the last six years, so it
+  // heals), and money in hand. Each item is capped at its need, and the weakest one limits the score, like every other rung.
+  const al=ooStand().al,nid=Math.round(G.me.nid!=null?G.me.nid:fame()),wd=Math.round(word()*100),
+   it=[{t:"Name recognition (% of voters)",have:nid,need:30},{t:"Years of public service",have:Math.round(G.yrs),need:4},{t:"Party colleagues who back you",have:al,need:3},{t:"Record of keeping your word (%)",have:wd,need:50},{t:"Campaign funds ($k)",have:Math.round(G.cash),need:10}],
+   fr=it.map(i=>Math.min(1,i.have/i.need)),avg=fr.reduce((a,b)=>a+b,0)/fr.length,s=Math.min(avg,Math.min(...fr)+.5);
+  return{s,lbl:s>=.9?"Strong comeback":s>=.65?"Credible comeback":s>=.4?"Underdog":"Long shot",items:it.map((i,x)=>({...i,fr:fr[x]}))}}
  if(k=="seat")return{s:G.off>=0?1:.5,lbl:G.off>=0?"Incumbent":"Newcomer",items:[]};
  const n=NEED[k];if(!n)return{s:1,lbl:"Strong contender",items:[]};const r=ready(k),items=r.items.filter(i=>i.t!="Eligibility");
  const fr=items.map(i=>i.need>0?Math.min(1,Number(i.have)/i.need):i.ok?1:0),avg=fr.length?fr.reduce((a,b)=>a+b,0)/fr.length:1,

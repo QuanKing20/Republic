@@ -422,7 +422,7 @@ function officeStandingH(ap,w){
  return`<section class="c office-standing"><h3>Political standing</h3>
   <div class="office-standing-grid">
    <div><small>Name recognition</small><b>${Math.round(nid)}%</b><span class="office-meter" aria-hidden="true"><i style="width:${cl(nid,0,100)}%"></i></span></div>
-   <div><small>Your word</small><b>${G.rep.k+G.rep.b?Math.round(w*100)+"%":"—"}</b><span>${G.rep.k+G.rep.b?`${G.rep.k} kept · ${G.rep.b} broken`:"no promises made yet"}</span></div>
+   <div data-t="Your standing counts promises closed in the last six years. Older ones are forgiven, so a record can be repaired by keeping your word."><small>Your word</small><b>${G.rep.k+G.rep.b?Math.round(w*100)+"%":"—"}</b><span>${G.rep.k+G.rep.b?`${G.rep.k} kept · ${G.rep.b} broken`:"no promises made yet"}</span></div>
    <div><small>Track record</small><b>${sg(G.trk||0)}</b><span>${(G.trk||0)>1?"seen as effective":(G.trk||0)<-1?"failures noticed":"not yet established"}</span></div>
   </div>
   <p class="m office-drivers">${drv.length?`What moves it: ${drv.map(x=>`${esc(OFFICE_DRIVER[x[0]]||x[0])} ${sg(x[1])}`).join(" · ")}.`:"No record yet. Your first votes and promises will shape it."}</p></section>`}
