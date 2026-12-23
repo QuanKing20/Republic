@@ -1,7 +1,7 @@
 "use strict";
 // Local-only development profile. Historical root source/evidence remains untouched.
 const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto"),http=require("node:http"),cp=require("node:child_process"),assert=require("node:assert/strict");
-const MANIFEST_PIN="5fc111229b987c3ad87436100008113d411da6b7692ce77fc16cfc612a8ac5bc";
+const MANIFEST_PIN="e08b62fa9c5a29fee6b379584f4522fe524a86410aa50ef358daa5a61ebfa976";
 const IMPORT_PIN="6af981a84ba3616018970466fd823d3dfa6f8650774416a1e44c5df6ee6f36ae";
 const sha=b=>crypto.createHash("sha256").update(b).digest("hex");
 const gitBlob=b=>crypto.createHash("sha1").update(Buffer.from("blob "+b.length+"\0")).update(b).digest("hex");
@@ -21,7 +21,7 @@ function readSafe(root,relative){
  const rel=path.relative(root,fs.realpathSync(p));if(!rel||rel.startsWith(".."+path.sep)||path.isAbsolute(rel)||!fs.statSync(p).isFile())throw Error("Unsafe profile file: "+relative);
  return fs.readFileSync(p)
 }
-const INVENTORY_SHA="05e02e35d19002cbaa9e9152ec874af4e59a0e5f543471087ad35d8dc793cba9";
+const INVENTORY_SHA="e08b62fa9c5a29fee6b379584f4522fe524a86410aa50ef358daa5a61ebfa976";
 // Included in the portable launcher at build time. All runtime bytes are
 // allowlisted at build time, then rechecked before binding the loopback port.
 function snapshot(root, profileDir) {

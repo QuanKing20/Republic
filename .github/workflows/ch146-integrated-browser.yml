@@ -1,0 +1,53 @@
+name: CH146 integrated desktop browser qualification
+on:
+  push:
+    branches: [chatgpt/ch146-full-integration-1222]
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Package integrity and focused political regressions
+        run: |
+          node -e "const fs=require('fs'),crypto=require('crypto'),p='desktop-preview/',m=JSON.parse(fs.readFileSync(p+'tools/runtime-profile/inventory.json'));for(const [f,h] of Object.entries(m)){if(crypto.createHash('sha256').update(fs.readFileSync(p+f)).digest('hex')!==h)throw Error(f)}console.log(Object.keys(m).length+' files verified')"
+          node --test tests/career-causality-ch145.test.js
+          node candidate-qa/hourly-network-invitation-lifecycle.cjs desktop-preview
+          node candidate-qa/hourly-justice-clearance.cjs desktop-preview
+          node candidate-qa/ch146-coal-deadline.cjs desktop-preview
+          node candidate-qa/hourly-zero-emissions.cjs desktop-preview
+          node candidate-qa/ch146-energy-chart.cjs desktop-preview
+      - name: Install pinned Playwright
+        run: |
+          npm install --prefix "$RUNNER_TEMP/republic-browser" --no-save --ignore-scripts playwright@1.62.1
+          echo "NODE_PATH=$RUNNER_TEMP/republic-browser/node_modules" >> "$GITHUB_ENV"
+          node "$RUNNER_TEMP/republic-browser/node_modules/playwright/cli.js" install --with-deps chromium
+      - name: Desktop UI geometry, focus and save parity
+        run: node candidate-qa/ch146-desktop-ui.cjs desktop-preview studio-shots/ch146 ch146-desktop-ui-receipt.json
+      - name: IndexedDB save reliability and replay
+        if: ${{ !cancelled() }}
+        run: node candidate-qa/ch146-save-reliability.cjs desktop-preview --out=ch146-save-reliability.json
+      - name: Energy chart browser regression
+        if: ${{ !cancelled() }}
+        run: |
+          python3 -m http.server 49123 --bind 127.0.0.1 --directory desktop-preview &
+          SERVER=$!
+          trap 'kill "$SERVER" || true' EXIT
+          for i in {1..15}; do curl -fsS http://127.0.0.1:49123/ >/dev/null && break; sleep 1; done
+          export CHROMIUM_EXECUTABLE="$(node -e "console.log(require('playwright').chromium.executablePath())")"
+          node candidate-qa/ch146-energy-chart-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ch146-integrated-browser-receipts
+          path: |
+            studio-shots
+            ch146-desktop-ui-receipt.json
+            ch146-save-reliability.json
