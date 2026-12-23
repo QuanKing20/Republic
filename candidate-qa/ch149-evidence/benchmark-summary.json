@@ -1,0 +1,2319 @@
+{
+  "schema": "republic.ch149.benchmark-summary/1",
+  "generatedAt": "2026-12-23T05:10:08.755Z",
+  "platform": "win32",
+  "node": "v26.14.0",
+  "labels": {
+    "q50": {
+      "base": {
+        "label": "base-q50",
+        "generatedAt": "2026-12-23T05:01:40.085Z",
+        "runs": 3,
+        "quarters": 50
+      },
+      "after": {
+        "label": "after-q50",
+        "generatedAt": "2026-12-23T05:02:19.397Z",
+        "runs": 3,
+        "quarters": 50
+      }
+    },
+    "q100": {
+      "base": {
+        "label": "base-q100",
+        "generatedAt": "2026-12-23T05:03:39.077Z",
+        "runs": 3,
+        "quarters": 100
+      },
+      "after": {
+        "label": "after-q100",
+        "generatedAt": "2026-12-23T05:04:43.503Z",
+        "runs": 3,
+        "quarters": 100
+      }
+    },
+    "q200": {
+      "base": {
+        "label": "base-q200",
+        "generatedAt": "2026-12-23T05:07:09.717Z",
+        "runs": 3,
+        "quarters": 200
+      },
+      "after": {
+        "label": "after-q200",
+        "generatedAt": "2026-12-23T05:09:04.260Z",
+        "runs": 3,
+        "quarters": 200
+      }
+    }
+  },
+  "comparisons": {
+    "q50": {
+      "baseLabel": "base-q50",
+      "afterLabel": "after-q50",
+      "baseFile": "base-q50.json",
+      "afterFile": "after-q50.json",
+      "baseMedians": {
+        "coldStartupMs": 309.64,
+        "readyAtMs": 310.8,
+        "warmMenuMs": 258.91,
+        "continueMs": 109,
+        "continueSyncMs": 1,
+        "coldIdbOpens": 1,
+        "reloadIdbOpens": 1,
+        "continueIdbOpens": 2,
+        "startHeapMB": 4.49,
+        "endHeapMB": 16.48,
+        "heapDeltaMB": 11.99,
+        "endNodes": 371,
+        "endPlainChars": 3681799,
+        "endRevision": 50,
+        "qmax": 50,
+        "qmaxR": 948810410,
+        "qmaxSaveSha256": "8cd4412b05be588e90c92e82b53293105d5b54fb7fda5a83c7b606da6bc6d5a0",
+        "reloadExact": true,
+        "errors": [],
+        "tabs": {
+          "12": {
+            "totalPainted": 1024,
+            "totalSync": 338,
+            "worstPainted": 103
+          },
+          "50": {
+            "totalPainted": 908,
+            "totalSync": 270,
+            "worstPainted": 103
+          }
+        }
+      },
+      "afterMedians": {
+        "coldStartupMs": 319.88,
+        "readyAtMs": 319.7,
+        "warmMenuMs": 291.6,
+        "continueMs": 87,
+        "continueSyncMs": 1,
+        "coldIdbOpens": 1,
+        "reloadIdbOpens": 1,
+        "continueIdbOpens": 2,
+        "startHeapMB": 4.5,
+        "endHeapMB": 16.49,
+        "heapDeltaMB": 11.99,
+        "endNodes": 371,
+        "endPlainChars": 3681799,
+        "endRevision": 50,
+        "qmax": 50,
+        "qmaxR": 948810410,
+        "qmaxSaveSha256": "8cd4412b05be588e90c92e82b53293105d5b54fb7fda5a83c7b606da6bc6d5a0",
+        "reloadExact": true,
+        "errors": [],
+        "tabs": {
+          "12": {
+            "totalPainted": 1059,
+            "totalSync": 344,
+            "worstPainted": 110
+          },
+          "50": {
+            "totalPainted": 953,
+            "totalSync": 287,
+            "worstPainted": 100
+          }
+        }
+      },
+      "totals": {
+        "base": {
+          "wall": 7656,
+          "sync": 2988,
+          "tick": 1655,
+          "render": 1591,
+          "save": 4447,
+          "renderCalls": 100,
+          "workerTotal": 2001,
+          "idbWrite": 1701
+        },
+        "after": {
+          "wall": 6473,
+          "sync": 3150,
+          "tick": 1616,
+          "render": 832,
+          "save": 3371,
+          "renderCalls": 50,
+          "workerTotal": 1565,
+          "idbWrite": 1757
+        },
+        "delta": {
+          "wall": {
+            "base": 7656,
+            "after": 6473,
+            "abs": -1183,
+            "pct": -15.5
+          },
+          "sync": {
+            "base": 2988,
+            "after": 3150,
+            "abs": 162,
+            "pct": 5.4
+          },
+          "tick": {
+            "base": 1655,
+            "after": 1616,
+            "abs": -39,
+            "pct": -2.4
+          },
+          "render": {
+            "base": 1591,
+            "after": 832,
+            "abs": -759,
+            "pct": -47.7
+          },
+          "save": {
+            "base": 4447,
+            "after": 3371,
+            "abs": -1076,
+            "pct": -24.2
+          },
+          "renderCalls": {
+            "base": 100,
+            "after": 50,
+            "abs": -50,
+            "pct": -50
+          },
+          "workerTotal": {
+            "base": 2001,
+            "after": 1565,
+            "abs": -436,
+            "pct": -21.8
+          },
+          "idbWrite": {
+            "base": 1701,
+            "after": 1757,
+            "abs": 56,
+            "pct": 3.3
+          }
+        }
+      },
+      "savings": {
+        "wallMs": 1183,
+        "wallPct": 15.5,
+        "renderMs": 759,
+        "saveMs": 1076
+      },
+      "tabsAtQmax": {
+        "q": 50,
+        "base": {
+          "totalPainted": 908,
+          "totalSync": 270,
+          "worstPainted": 103
+        },
+        "after": {
+          "totalPainted": 953,
+          "totalSync": 287,
+          "worstPainted": 100
+        },
+        "totalPaintedPct": 5
+      },
+      "startupAndLoad": {
+        "coldStartupMs": {
+          "base": 309.64,
+          "after": 319.88,
+          "abs": 10.2,
+          "pct": 3.3
+        },
+        "readyAtMs": {
+          "base": 310.8,
+          "after": 319.7,
+          "abs": 8.9,
+          "pct": 2.9
+        },
+        "warmMenuMs": {
+          "base": 258.91,
+          "after": 291.6,
+          "abs": 32.7,
+          "pct": 12.6
+        },
+        "continueMs": {
+          "base": 109,
+          "after": 87,
+          "abs": -22,
+          "pct": -20.2
+        },
+        "continueSyncMs": {
+          "base": 1,
+          "after": 1,
+          "abs": 0,
+          "pct": 0
+        }
+      },
+      "memory": {
+        "startHeapMB": {
+          "base": 4.49,
+          "after": 4.5,
+          "abs": 0,
+          "pct": 0.2
+        },
+        "endHeapMB": {
+          "base": 16.48,
+          "after": 16.49,
+          "abs": 0,
+          "pct": 0.1
+        },
+        "heapDeltaMB": {
+          "base": 11.99,
+          "after": 11.99,
+          "abs": 0,
+          "pct": 0
+        },
+        "endHeapTotalMB": {
+          "base": 17.34,
+          "after": 17.09,
+          "abs": -0.2,
+          "pct": -1.4
+        },
+        "endNodes": {
+          "base": 371,
+          "after": 371,
+          "abs": 0,
+          "pct": 0
+        },
+        "endPlainChars": {
+          "base": 3681799,
+          "after": 3681799,
+          "abs": 0,
+          "pct": 0
+        }
+      },
+      "buckets": [
+        {
+          "name": "Q1-12",
+          "from": 1,
+          "to": 12,
+          "quarters": 12,
+          "base": {
+            "wall": 1654,
+            "sync": 696,
+            "tick": 434,
+            "render": 375,
+            "render0": 165,
+            "save": 825,
+            "snapSync": 51,
+            "workerTotal": 317,
+            "idbWrite": 331,
+            "renderCalls": 24,
+            "svCalls": 12,
+            "nqCalls": 12,
+            "stepS": 113,
+            "sxTick": 52,
+            "procTick": 188,
+            "elect": 23,
+            "ecStep": 59
+          },
+          "after": {
+            "wall": 1439,
+            "sync": 697,
+            "tick": 416,
+            "render": 208,
+            "render0": 83,
+            "save": 661,
+            "snapSync": 65,
+            "workerTotal": 327,
+            "idbWrite": 324,
+            "renderCalls": 12,
+            "svCalls": 12,
+            "nqCalls": 12,
+            "stepS": 112,
+            "sxTick": 53,
+            "procTick": 173,
+            "elect": 22,
+            "ecStep": 50
+          },
+          "delta": {
+            "wall": {
+              "base": 1654,
+              "after": 1439,
+              "abs": -215,
+              "pct": -13
+            },
+            "sync": {
+              "base": 696,
+              "after": 697,
+              "abs": 1,
+              "pct": 0.1
+            },
+            "tick": {
+              "base": 434,
+              "after": 416,
+              "abs": -18,
+              "pct": -4.1
+            },
+            "render": {
+              "base": 375,
+              "after": 208,
+              "abs": -167,
+              "pct": -44.5
+            },
+            "save": {
+              "base": 825,
+              "after": 661,
+              "abs": -164,
+              "pct": -19.9
+            },
+            "workerTotal": {
+              "base": 317,
+              "after": 327,
+              "abs": 10,
+              "pct": 3.2
+            },
+            "idbWrite": {
+              "base": 331,
+              "after": 324,
+              "abs": -7,
+              "pct": -2.1
+            },
+            "renderCalls": {
+              "base": 24,
+              "after": 12,
+              "abs": -12,
+              "pct": -50
+            }
+          }
+        },
+        {
+          "name": "Q13-50",
+          "from": 13,
+          "to": 50,
+          "quarters": 38,
+          "base": {
+            "wall": 6002,
+            "sync": 2292,
+            "tick": 1221,
+            "render": 1216,
+            "render0": 805,
+            "save": 3622,
+            "snapSync": 428,
+            "workerTotal": 1684,
+            "idbWrite": 1370,
+            "renderCalls": 76,
+            "svCalls": 38,
+            "nqCalls": 38,
+            "stepS": 257,
+            "sxTick": 162,
+            "procTick": 453,
+            "elect": 82,
+            "ecStep": 110
+          },
+          "after": {
+            "wall": 5034,
+            "sync": 2453,
+            "tick": 1200,
+            "render": 624,
+            "render0": 413,
+            "save": 2710,
+            "snapSync": 601,
+            "workerTotal": 1238,
+            "idbWrite": 1433,
+            "renderCalls": 38,
+            "svCalls": 38,
+            "nqCalls": 38,
+            "stepS": 258,
+            "sxTick": 146,
+            "procTick": 446,
+            "elect": 81,
+            "ecStep": 99
+          },
+          "delta": {
+            "wall": {
+              "base": 6002,
+              "after": 5034,
+              "abs": -968,
+              "pct": -16.1
+            },
+            "sync": {
+              "base": 2292,
+              "after": 2453,
+              "abs": 161,
+              "pct": 7
+            },
+            "tick": {
+              "base": 1221,
+              "after": 1200,
+              "abs": -21,
+              "pct": -1.7
+            },
+            "render": {
+              "base": 1216,
+              "after": 624,
+              "abs": -592,
+              "pct": -48.7
+            },
+            "save": {
+              "base": 3622,
+              "after": 2710,
+              "abs": -912,
+              "pct": -25.2
+            },
+            "workerTotal": {
+              "base": 1684,
+              "after": 1238,
+              "abs": -446,
+              "pct": -26.5
+            },
+            "idbWrite": {
+              "base": 1370,
+              "after": 1433,
+              "abs": 63,
+              "pct": 4.6
+            },
+            "renderCalls": {
+              "base": 76,
+              "after": 38,
+              "abs": -38,
+              "pct": -50
+            }
+          }
+        }
+      ],
+      "checkpoints": [
+        {
+          "q": 12,
+          "base": {
+            "q": 12,
+            "heapMB": 11.73,
+            "plainChars": 1800839,
+            "nodes": 537,
+            "manualSaveMs": 67,
+            "directStringifyMs": 12,
+            "workerId": 13,
+            "lastSnapshotChars": null,
+            "workerEnabled": true,
+            "counts": {
+              "news": 70,
+              "dig": 22,
+              "inbox": 33,
+              "bills": 38,
+              "done": 19,
+              "arch": 0,
+              "laws": 7,
+              "floor": 0,
+              "leg": 99,
+              "pool": 235,
+              "met": 0,
+              "sto": 8,
+              "sxHist": 7,
+              "exNom": 0
+            }
+          },
+          "after": {
+            "q": 12,
+            "heapMB": 11.71,
+            "plainChars": 1800839,
+            "nodes": 537,
+            "manualSaveMs": 46,
+            "directStringifyMs": 8,
+            "workerId": 8,
+            "lastSnapshotChars": 1800839,
+            "workerEnabled": true,
+            "counts": {
+              "news": 70,
+              "dig": 22,
+              "inbox": 33,
+              "bills": 38,
+              "done": 19,
+              "arch": 0,
+              "laws": 7,
+              "floor": 0,
+              "leg": 99,
+              "pool": 235,
+              "met": 0,
+              "sto": 8,
+              "sxHist": 7,
+              "exNom": 0
+            }
+          },
+          "manualSaveMs": {
+            "base": 67,
+            "after": 46,
+            "abs": -21,
+            "pct": -31.3
+          }
+        },
+        {
+          "q": 50,
+          "base": {
+            "q": 50,
+            "heapMB": 17.41,
+            "plainChars": 3681799,
+            "nodes": 386,
+            "manualSaveMs": 101,
+            "directStringifyMs": 22,
+            "workerId": 52,
+            "lastSnapshotChars": null,
+            "workerEnabled": true,
+            "counts": {
+              "news": 70,
+              "dig": 40,
+              "inbox": 27,
+              "bills": 19,
+              "done": 60,
+              "arch": 76,
+              "laws": 31,
+              "floor": 0,
+              "leg": 99,
+              "pool": 684,
+              "met": 0,
+              "sto": 28,
+              "sxHist": 36,
+              "exNom": 1
+            }
+          },
+          "after": {
+            "q": 50,
+            "heapMB": 17.37,
+            "plainChars": 3681799,
+            "nodes": 386,
+            "manualSaveMs": 68,
+            "directStringifyMs": 18,
+            "workerId": 8,
+            "lastSnapshotChars": 3681799,
+            "workerEnabled": true,
+            "counts": {
+              "news": 70,
+              "dig": 40,
+              "inbox": 27,
+              "bills": 19,
+              "done": 60,
+              "arch": 76,
+              "laws": 31,
+              "floor": 0,
+              "leg": 99,
+              "pool": 684,
+              "met": 0,
+              "sto": 28,
+              "sxHist": 36,
+              "exNom": 1
+            }
+          },
+          "manualSaveMs": {
+            "base": 101,
+            "after": 68,
+            "abs": -33,
+            "pct": -32.7
+          }
+        }
+      ],
+      "determinism": {
+        "saveSha256": {
+          "base": "8cd4412b05be588e90c92e82b53293105d5b54fb7fda5a83c7b606da6bc6d5a0",
+          "after": "8cd4412b05be588e90c92e82b53293105d5b54fb7fda5a83c7b606da6bc6d5a0"
+        },
+        "rng": {
+          "base": 948810410,
+          "after": 948810410
+        },
+        "plainChars": {
+          "base": 3681799,
+          "after": 3681799
+        },
+        "saveBytesEqual": true,
+        "allRunsReloadExact": true,
+        "errors": []
+      }
+    },
+    "q100": {
+      "baseLabel": "base-q100",
+      "afterLabel": "after-q100",
+      "baseFile": "base-q100.json",
+      "afterFile": "after-q100.json",
+      "baseMedians": {
+        "coldStartupMs": 312.82,
+        "readyAtMs": 312.7,
+        "warmMenuMs": 251.15,
+        "continueMs": 111,
+        "continueSyncMs": 1,
+        "coldIdbOpens": 1,
+        "reloadIdbOpens": 1,
+        "continueIdbOpens": 2,
+        "startHeapMB": 4.48,
+        "endHeapMB": 19.78,
+        "heapDeltaMB": 15.3,
+        "endNodes": 372,
+        "endPlainChars": 4626869,
+        "endRevision": 100,
+        "qmax": 100,
+        "qmaxR": -1801165534,
+        "qmaxSaveSha256": "13f64f69e47232fb0bc9baaea7a855ca83c744f22bfec997f8eaf1e34aab0b62",
+        "reloadExact": true,
+        "errors": [],
+        "tabs": {
+          "12": {
+            "totalPainted": 969,
+            "totalSync": 297,
+            "worstPainted": 96
+          },
+          "50": {
+            "totalPainted": 869,
+            "totalSync": 251,
+            "worstPainted": 84
+          },
+          "100": {
+            "totalPainted": 879,
+            "totalSync": 240,
+            "worstPainted": 93
+          }
+        }
+      },
+      "afterMedians": {
+        "coldStartupMs": 358.83,
+        "readyAtMs": 358.8,
+        "warmMenuMs": 287.12,
+        "continueMs": 95,
+        "continueSyncMs": 1,
+        "coldIdbOpens": 1,
+        "reloadIdbOpens": 1,
+        "continueIdbOpens": 2,
+        "startHeapMB": 4.51,
+        "endHeapMB": 19.78,
+        "heapDeltaMB": 15.27,
+        "endNodes": 372,
+        "endPlainChars": 4626869,
+        "endRevision": 100,
+        "qmax": 100,
+        "qmaxR": -1801165534,
+        "qmaxSaveSha256": "13f64f69e47232fb0bc9baaea7a855ca83c744f22bfec997f8eaf1e34aab0b62",
+        "reloadExact": true,
+        "errors": [],
+        "tabs": {
+          "12": {
+            "totalPainted": 999,
+            "totalSync": 317,
+            "worstPainted": 101
+          },
+          "50": {
+            "totalPainted": 913,
+            "totalSync": 277,
+            "worstPainted": 88
+          },
+          "100": {
+            "totalPainted": 954,
+            "totalSync": 288,
+            "worstPainted": 107
+          }
+        }
+      },
+      "totals": {
+        "base": {
+          "wall": 16002,
+          "sync": 5698,
+          "tick": 2818,
+          "render": 2903,
+          "save": 10210,
+          "renderCalls": 200,
+          "workerTotal": 5091,
+          "idbWrite": 3630
+        },
+        "after": {
+          "wall": 13378,
+          "sync": 6283,
+          "tick": 2794,
+          "render": 1492,
+          "save": 7638,
+          "renderCalls": 100,
+          "workerTotal": 3505,
+          "idbWrite": 4037
+        },
+        "delta": {
+          "wall": {
+            "base": 16002,
+            "after": 13378,
+            "abs": -2624,
+            "pct": -16.4
+          },
+          "sync": {
+            "base": 5698,
+            "after": 6283,
+            "abs": 585,
+            "pct": 10.3
+          },
+          "tick": {
+            "base": 2818,
+            "after": 2794,
+            "abs": -24,
+            "pct": -0.9
+          },
+          "render": {
+            "base": 2903,
+            "after": 1492,
+            "abs": -1411,
+            "pct": -48.6
+          },
+          "save": {
+            "base": 10210,
+            "after": 7638,
+            "abs": -2572,
+            "pct": -25.2
+          },
+          "renderCalls": {
+            "base": 200,
+            "after": 100,
+            "abs": -100,
+            "pct": -50
+          },
+          "workerTotal": {
+            "base": 5091,
+            "after": 3505,
+            "abs": -1586,
+            "pct": -31.2
+          },
+          "idbWrite": {
+            "base": 3630,
+            "after": 4037,
+            "abs": 407,
+            "pct": 11.2
+          }
+        }
+      },
+      "savings": {
+        "wallMs": 2624,
+        "wallPct": 16.4,
+        "renderMs": 1411,
+        "saveMs": 2572
+      },
+      "tabsAtQmax": {
+        "q": 100,
+        "base": {
+          "totalPainted": 879,
+          "totalSync": 240,
+          "worstPainted": 93
+        },
+        "after": {
+          "totalPainted": 954,
+          "totalSync": 288,
+          "worstPainted": 107
+        },
+        "totalPaintedPct": 8.5
+      },
+      "startupAndLoad": {
+        "coldStartupMs": {
+          "base": 312.82,
+          "after": 358.83,
+          "abs": 46,
+          "pct": 14.7
+        },
+        "readyAtMs": {
+          "base": 312.7,
+          "after": 358.8,
+          "abs": 46.1,
+          "pct": 14.7
+        },
+        "warmMenuMs": {
+          "base": 251.15,
+          "after": 287.12,
+          "abs": 36,
+          "pct": 14.3
+        },
+        "continueMs": {
+          "base": 111,
+          "after": 95,
+          "abs": -16,
+          "pct": -14.4
+        },
+        "continueSyncMs": {
+          "base": 1,
+          "after": 1,
+          "abs": 0,
+          "pct": 0
+        }
+      },
+      "memory": {
+        "startHeapMB": {
+          "base": 4.48,
+          "after": 4.51,
+          "abs": 0,
+          "pct": 0.7
+        },
+        "endHeapMB": {
+          "base": 19.78,
+          "after": 19.78,
+          "abs": 0,
+          "pct": 0
+        },
+        "heapDeltaMB": {
+          "base": 15.3,
+          "after": 15.27,
+          "abs": 0,
+          "pct": -0.2
+        },
+        "endHeapTotalMB": {
+          "base": 20.64,
+          "after": 20.64,
+          "abs": 0,
+          "pct": 0
+        },
+        "endNodes": {
+          "base": 372,
+          "after": 372,
+          "abs": 0,
+          "pct": 0
+        },
+        "endPlainChars": {
+          "base": 4626869,
+          "after": 4626869,
+          "abs": 0,
+          "pct": 0
+        }
+      },
+      "buckets": [
+        {
+          "name": "Q1-12",
+          "from": 1,
+          "to": 12,
+          "quarters": 12,
+          "base": {
+            "wall": 1540,
+            "sync": 631,
+            "tick": 398,
+            "render": 341,
+            "render0": 152,
+            "save": 788,
+            "snapSync": 45,
+            "workerTotal": 302,
+            "idbWrite": 317,
+            "renderCalls": 24,
+            "svCalls": 12,
+            "nqCalls": 12,
+            "stepS": 102,
+            "sxTick": 48,
+            "procTick": 163,
+            "elect": 21,
+            "ecStep": 53
+          },
+          "after": {
+            "wall": 1394,
+            "sync": 660,
+            "tick": 406,
+            "render": 193,
+            "render0": 78,
+            "save": 614,
+            "snapSync": 58,
+            "workerTotal": 302,
+            "idbWrite": 308,
+            "renderCalls": 12,
+            "svCalls": 12,
+            "nqCalls": 12,
+            "stepS": 106,
+            "sxTick": 48,
+            "procTick": 175,
+            "elect": 22,
+            "ecStep": 54
+          },
+          "delta": {
+            "wall": {
+              "base": 1540,
+              "after": 1394,
+              "abs": -146,
+              "pct": -9.5
+            },
+            "sync": {
+              "base": 631,
+              "after": 660,
+              "abs": 29,
+              "pct": 4.6
+            },
+            "tick": {
+              "base": 398,
+              "after": 406,
+              "abs": 8,
+              "pct": 2
+            },
+            "render": {
+              "base": 341,
+              "after": 193,
+              "abs": -148,
+              "pct": -43.4
+            },
+            "save": {
+              "base": 788,
+              "after": 614,
+              "abs": -174,
+              "pct": -22.1
+            },
+            "workerTotal": {
+              "base": 302,
+              "after": 302,
+              "abs": 0,
+              "pct": 0
+            },
+            "idbWrite": {
+              "base": 317,
+              "after": 308,
+              "abs": -9,
+              "pct": -2.8
+            },
+            "renderCalls": {
+              "base": 24,
+              "after": 12,
+              "abs": -12,
+              "pct": -50
+            }
+          }
+        },
+        {
+          "name": "Q13-50",
+          "from": 13,
+          "to": 50,
+          "quarters": 38,
+          "base": {
+            "wall": 5916,
+            "sync": 2196,
+            "tick": 1156,
+            "render": 1165,
+            "render0": 766,
+            "save": 3572,
+            "snapSync": 415,
+            "workerTotal": 1636,
+            "idbWrite": 1336,
+            "renderCalls": 76,
+            "svCalls": 38,
+            "nqCalls": 38,
+            "stepS": 250,
+            "sxTick": 147,
+            "procTick": 447,
+            "elect": 75,
+            "ecStep": 112
+          },
+          "after": {
+            "wall": 4968,
+            "sync": 2350,
+            "tick": 1140,
+            "render": 587,
+            "render0": 387,
+            "save": 2722,
+            "snapSync": 599,
+            "workerTotal": 1210,
+            "idbWrite": 1486,
+            "renderCalls": 38,
+            "svCalls": 38,
+            "nqCalls": 38,
+            "stepS": 260,
+            "sxTick": 145,
+            "procTick": 435,
+            "elect": 75,
+            "ecStep": 104
+          },
+          "delta": {
+            "wall": {
+              "base": 5916,
+              "after": 4968,
+              "abs": -948,
+              "pct": -16
+            },
+            "sync": {
+              "base": 2196,
+              "after": 2350,
+              "abs": 154,
+              "pct": 7
+            },
+            "tick": {
+              "base": 1156,
+              "after": 1140,
+              "abs": -16,
+              "pct": -1.4
+            },
+            "render": {
+              "base": 1165,
+              "after": 587,
+              "abs": -578,
+              "pct": -49.6
+            },
+            "save": {
+              "base": 3572,
+              "after": 2722,
+              "abs": -850,
+              "pct": -23.8
+            },
+            "workerTotal": {
+              "base": 1636,
+              "after": 1210,
+              "abs": -426,
+              "pct": -26
+            },
+            "idbWrite": {
+              "base": 1336,
+              "after": 1486,
+              "abs": 150,
+              "pct": 11.2
+            },
+            "renderCalls": {
+              "base": 76,
+              "after": 38,
+              "abs": -38,
+              "pct": -50
+            }
+          }
+        },
+        {
+          "name": "Q51-100",
+          "from": 51,
+          "to": 100,
+          "quarters": 50,
+          "base": {
+            "wall": 8546,
+            "sync": 2871,
+            "tick": 1264,
+            "render": 1397,
+            "render0": 944,
+            "save": 5850,
+            "snapSync": 893,
+            "workerTotal": 3153,
+            "idbWrite": 1977,
+            "renderCalls": 100,
+            "svCalls": 50,
+            "nqCalls": 50,
+            "stepS": 271,
+            "sxTick": 224,
+            "procTick": 292,
+            "elect": 115,
+            "ecStep": 112
+          },
+          "after": {
+            "wall": 7016,
+            "sync": 3273,
+            "tick": 1248,
+            "render": 712,
+            "render0": 477,
+            "save": 4302,
+            "snapSync": 1270,
+            "workerTotal": 1993,
+            "idbWrite": 2243,
+            "renderCalls": 50,
+            "svCalls": 50,
+            "nqCalls": 50,
+            "stepS": 254,
+            "sxTick": 228,
+            "procTick": 298,
+            "elect": 115,
+            "ecStep": 97
+          },
+          "delta": {
+            "wall": {
+              "base": 8546,
+              "after": 7016,
+              "abs": -1530,
+              "pct": -17.9
+            },
+            "sync": {
+              "base": 2871,
+              "after": 3273,
+              "abs": 402,
+              "pct": 14
+            },
+            "tick": {
+              "base": 1264,
+              "after": 1248,
+              "abs": -16,
+              "pct": -1.3
+            },
+            "render": {
+              "base": 1397,
+              "after": 712,
+              "abs": -685,
+              "pct": -49
+            },
+            "save": {
+              "base": 5850,
+              "after": 4302,
+              "abs": -1548,
+              "pct": -26.5
+            },
+            "workerTotal": {
+              "base": 3153,
+              "after": 1993,
+              "abs": -1160,
+              "pct": -36.8
+            },
+            "idbWrite": {
+              "base": 1977,
+              "after": 2243,
+              "abs": 266,
+              "pct": 13.5
+            },
+            "renderCalls": {
+              "base": 100,
+              "after": 50,
+              "abs": -50,
+              "pct": -50
+            }
+          }
+        }
+      ],
+      "checkpoints": [
+        {
+          "q": 12,
+          "base": {
+            "q": 12,
+            "heapMB": 11.71,
+            "plainChars": 1800839,
+            "nodes": 537,
+            "manualSaveMs": 62,
+            "directStringifyMs": 10,
+            "workerId": 13,
+            "lastSnapshotChars": null,
+            "workerEnabled": true,
+            "counts": {
+              "news": 70,
+              "dig": 22,
+              "inbox": 33,
+              "bills": 38,
+              "done": 19,
+              "arch": 0,
+              "laws": 7,
+              "floor": 0,
+              "leg": 99,
+              "pool": 235,
+              "met": 0,
+              "sto": 8,
+              "sxHist": 7,
+              "exNom": 0
+            }
+          },
+          "after": {
+            "q": 12,
+            "heapMB": 11.71,
+            "plainChars": 1800839,
+            "nodes": 537,
+            "manualSaveMs": 49,
+            "directStringifyMs": 9,
+            "workerId": 8,
+            "lastSnapshotChars": 1800839,
+            "workerEnabled": true,
+            "counts": {
+              "news": 70,
+              "dig": 22,
+              "inbox": 33,
+              "bills": 38,
+              "done": 19,
+              "arch": 0,
+              "laws": 7,
+              "floor": 0,
+              "leg": 99,
+              "pool": 235,
+              "met": 0,
+              "sto": 8,
+              "sxHist": 7,
+              "exNom": 0
+            }
+          },
+          "manualSaveMs": {
+            "base": 62,
+            "after": 49,
+            "abs": -13,
+            "pct": -21
+          }
+        },
+        {
+          "q": 50,
+          "base": {
+            "q": 50,
+            "heapMB": 17.43,
+            "plainChars": 3681799,
+            "nodes": 386,
+            "manualSaveMs": 92,
+            "directStringifyMs": 23,
+            "workerId": 52,
+            "lastSnapshotChars": null,
+            "workerEnabled": true,
+            "counts": {
+              "news": 70,
+              "dig": 40,
+              "inbox": 27,
+              "bills": 19,
+              "done": 60,
+              "arch": 76,
+              "laws": 31,
+              "floor": 0,
+              "leg": 99,
+              "pool": 684,
+              "met": 0,
+              "sto": 28,
+              "sxHist": 36,
+              "exNom": 1
+            }
+          },
+          "after": {
+            "q": 50,
+            "heapMB": 17.37,
+            "plainChars": 3681799,
+            "nodes": 386,
+            "manualSaveMs": 64,
+            "directStringifyMs": 18,
+            "workerId": 8,
+            "lastSnapshotChars": 3681799,
+            "workerEnabled": true,
+            "counts": {
+              "news": 70,
+              "dig": 40,
+              "inbox": 27,
+              "bills": 19,
+              "done": 60,
+              "arch": 76,
+              "laws": 31,
+              "floor": 0,
+              "leg": 99,
+              "pool": 684,
+              "met": 0,
+              "sto": 28,
+              "sxHist": 36,
+              "exNom": 1
+            }
+          },
+          "manualSaveMs": {
+            "base": 92,
+            "after": 64,
+            "abs": -28,
+            "pct": -30.4
+          }
+        },
+        {
+          "q": 100,
+          "base": {
+            "q": 100,
+            "heapMB": 19.95,
+            "plainChars": 4626869,
+            "nodes": 391,
+            "manualSaveMs": 131,
+            "directStringifyMs": 35,
+            "workerId": 103,
+            "lastSnapshotChars": null,
+            "workerEnabled": true,
+            "counts": {
+              "news": 70,
+              "dig": 40,
+              "inbox": 34,
+              "bills": 13,
+              "done": 60,
+              "arch": 159,
+              "laws": 40,
+              "floor": 0,
+              "leg": 99,
+              "pool": 1388,
+              "met": 0,
+              "sto": 27,
+              "sxHist": 40,
+              "exNom": 4
+            }
+          },
+          "after": {
+            "q": 100,
+            "heapMB": 19.92,
+            "plainChars": 4626869,
+            "nodes": 391,
+            "manualSaveMs": 79,
+            "directStringifyMs": 28,
+            "workerId": 8,
+            "lastSnapshotChars": 4626869,
+            "workerEnabled": true,
+            "counts": {
+              "news": 70,
+              "dig": 40,
+              "inbox": 34,
+              "bills": 13,
+              "done": 60,
+              "arch": 159,
+              "laws": 40,
+              "floor": 0,
+              "leg": 99,
+              "pool": 1388,
+              "met": 0,
+              "sto": 27,
+              "sxHist": 40,
+              "exNom": 4
+            }
+          },
+          "manualSaveMs": {
+            "base": 131,
+            "after": 79,
+            "abs": -52,
+            "pct": -39.7
+          }
+        }
+      ],
+      "determinism": {
+        "saveSha256": {
+          "base": "13f64f69e47232fb0bc9baaea7a855ca83c744f22bfec997f8eaf1e34aab0b62",
+          "after": "13f64f69e47232fb0bc9baaea7a855ca83c744f22bfec997f8eaf1e34aab0b62"
+        },
+        "rng": {
+          "base": -1801165534,
+          "after": -1801165534
+        },
+        "plainChars": {
+          "base": 4626869,
+          "after": 4626869
+        },
+        "saveBytesEqual": true,
+        "allRunsReloadExact": true,
+        "errors": []
+      }
+    },
+    "q200": {
+      "baseLabel": "base-q200",
+      "afterLabel": "after-q200",
+      "baseFile": "base-q200.json",
+      "afterFile": "after-q200.json",
+      "baseMedians": {
+        "coldStartupMs": 348.39,
+        "readyAtMs": 347.9,
+        "warmMenuMs": 302.32,
+        "continueMs": 112,
+        "continueSyncMs": 1,
+        "coldIdbOpens": 1,
+        "reloadIdbOpens": 1,
+        "continueIdbOpens": 2,
+        "startHeapMB": 4.48,
+        "endHeapMB": 24.6,
+        "heapDeltaMB": 20.12,
+        "endNodes": 468,
+        "endPlainChars": 5968575,
+        "endRevision": 200,
+        "qmax": 200,
+        "qmaxR": -1121878240,
+        "qmaxSaveSha256": "f45308a31cadf7bd83dfdeb82912f9a355cd3ed2ff94d0c8f2e35cdc332e0cea",
+        "reloadExact": true,
+        "errors": [],
+        "tabs": {
+          "12": {
+            "totalPainted": 983,
+            "totalSync": 326,
+            "worstPainted": 110
+          },
+          "50": {
+            "totalPainted": 976,
+            "totalSync": 294,
+            "worstPainted": 95
+          },
+          "100": {
+            "totalPainted": 995,
+            "totalSync": 306,
+            "worstPainted": 139
+          },
+          "200": {
+            "totalPainted": 972,
+            "totalSync": 295,
+            "worstPainted": 129
+          }
+        }
+      },
+      "afterMedians": {
+        "coldStartupMs": 316.67,
+        "readyAtMs": 316.4,
+        "warmMenuMs": 278.14,
+        "continueMs": 112,
+        "continueSyncMs": 1,
+        "coldIdbOpens": 1,
+        "reloadIdbOpens": 1,
+        "continueIdbOpens": 2,
+        "startHeapMB": 4.5,
+        "endHeapMB": 24.6,
+        "heapDeltaMB": 20.1,
+        "endNodes": 468,
+        "endPlainChars": 5968575,
+        "endRevision": 200,
+        "qmax": 200,
+        "qmaxR": -1121878240,
+        "qmaxSaveSha256": "f45308a31cadf7bd83dfdeb82912f9a355cd3ed2ff94d0c8f2e35cdc332e0cea",
+        "reloadExact": true,
+        "errors": [],
+        "tabs": {
+          "12": {
+            "totalPainted": 982,
+            "totalSync": 306,
+            "worstPainted": 106
+          },
+          "50": {
+            "totalPainted": 885,
+            "totalSync": 260,
+            "worstPainted": 87
+          },
+          "100": {
+            "totalPainted": 909,
+            "totalSync": 247,
+            "worstPainted": 99
+          },
+          "200": {
+            "totalPainted": 928,
+            "totalSync": 268,
+            "worstPainted": 117
+          }
+        }
+      },
+      "totals": {
+        "base": {
+          "wall": 36497,
+          "sync": 12928,
+          "tick": 5625,
+          "render": 6016,
+          "save": 24915,
+          "renderCalls": 408,
+          "workerTotal": 13725,
+          "idbWrite": 8272
+        },
+        "after": {
+          "wall": 28298,
+          "sync": 13443,
+          "tick": 5303,
+          "render": 2863,
+          "save": 17118,
+          "renderCalls": 200,
+          "workerTotal": 8141,
+          "idbWrite": 8890
+        },
+        "delta": {
+          "wall": {
+            "base": 36497,
+            "after": 28298,
+            "abs": -8199,
+            "pct": -22.5
+          },
+          "sync": {
+            "base": 12928,
+            "after": 13443,
+            "abs": 515,
+            "pct": 4
+          },
+          "tick": {
+            "base": 5625,
+            "after": 5303,
+            "abs": -322,
+            "pct": -5.7
+          },
+          "render": {
+            "base": 6016,
+            "after": 2863,
+            "abs": -3153,
+            "pct": -52.4
+          },
+          "save": {
+            "base": 24915,
+            "after": 17118,
+            "abs": -7797,
+            "pct": -31.3
+          },
+          "renderCalls": {
+            "base": 408,
+            "after": 200,
+            "abs": -208,
+            "pct": -51
+          },
+          "workerTotal": {
+            "base": 13725,
+            "after": 8141,
+            "abs": -5584,
+            "pct": -40.7
+          },
+          "idbWrite": {
+            "base": 8272,
+            "after": 8890,
+            "abs": 618,
+            "pct": 7.5
+          }
+        }
+      },
+      "savings": {
+        "wallMs": 8199,
+        "wallPct": 22.5,
+        "renderMs": 3153,
+        "saveMs": 7797
+      },
+      "tabsAtQmax": {
+        "q": 200,
+        "base": {
+          "totalPainted": 972,
+          "totalSync": 295,
+          "worstPainted": 129
+        },
+        "after": {
+          "totalPainted": 928,
+          "totalSync": 268,
+          "worstPainted": 117
+        },
+        "totalPaintedPct": -4.5
+      },
+      "startupAndLoad": {
+        "coldStartupMs": {
+          "base": 348.39,
+          "after": 316.67,
+          "abs": -31.7,
+          "pct": -9.1
+        },
+        "readyAtMs": {
+          "base": 347.9,
+          "after": 316.4,
+          "abs": -31.5,
+          "pct": -9.1
+        },
+        "warmMenuMs": {
+          "base": 302.32,
+          "after": 278.14,
+          "abs": -24.2,
+          "pct": -8
+        },
+        "continueMs": {
+          "base": 112,
+          "after": 112,
+          "abs": 0,
+          "pct": 0
+        },
+        "continueSyncMs": {
+          "base": 1,
+          "after": 1,
+          "abs": 0,
+          "pct": 0
+        }
+      },
+      "memory": {
+        "startHeapMB": {
+          "base": 4.48,
+          "after": 4.5,
+          "abs": 0,
+          "pct": 0.4
+        },
+        "endHeapMB": {
+          "base": 24.6,
+          "after": 24.6,
+          "abs": 0,
+          "pct": 0
+        },
+        "heapDeltaMB": {
+          "base": 20.12,
+          "after": 20.1,
+          "abs": 0,
+          "pct": -0.1
+        },
+        "endHeapTotalMB": {
+          "base": 25.54,
+          "after": 25.54,
+          "abs": 0,
+          "pct": 0
+        },
+        "endNodes": {
+          "base": 468,
+          "after": 468,
+          "abs": 0,
+          "pct": 0
+        },
+        "endPlainChars": {
+          "base": 5968575,
+          "after": 5968575,
+          "abs": 0,
+          "pct": 0
+        }
+      },
+      "buckets": [
+        {
+          "name": "Q1-12",
+          "from": 1,
+          "to": 12,
+          "quarters": 12,
+          "base": {
+            "wall": 1590,
+            "sync": 666,
+            "tick": 412,
+            "render": 363,
+            "render0": 165,
+            "save": 802,
+            "snapSync": 47,
+            "workerTotal": 316,
+            "idbWrite": 319,
+            "renderCalls": 24,
+            "svCalls": 12,
+            "nqCalls": 12,
+            "stepS": 103,
+            "sxTick": 51,
+            "procTick": 177,
+            "elect": 23,
+            "ecStep": 47
+          },
+          "after": {
+            "wall": 1394,
+            "sync": 652,
+            "tick": 395,
+            "render": 195,
+            "render0": 77,
+            "save": 631,
+            "snapSync": 58,
+            "workerTotal": 302,
+            "idbWrite": 321,
+            "renderCalls": 12,
+            "svCalls": 12,
+            "nqCalls": 12,
+            "stepS": 108,
+            "sxTick": 47,
+            "procTick": 169,
+            "elect": 21,
+            "ecStep": 49
+          },
+          "delta": {
+            "wall": {
+              "base": 1590,
+              "after": 1394,
+              "abs": -196,
+              "pct": -12.3
+            },
+            "sync": {
+              "base": 666,
+              "after": 652,
+              "abs": -14,
+              "pct": -2.1
+            },
+            "tick": {
+              "base": 412,
+              "after": 395,
+              "abs": -17,
+              "pct": -4.1
+            },
+            "render": {
+              "base": 363,
+              "after": 195,
+              "abs": -168,
+              "pct": -46.3
+            },
+            "save": {
+              "base": 802,
+              "after": 631,
+              "abs": -171,
+              "pct": -21.3
+            },
+            "workerTotal": {
+              "base": 316,
+              "after": 302,
+              "abs": -14,
+              "pct": -4.4
+            },
+            "idbWrite": {
+              "base": 319,
+              "after": 321,
+              "abs": 2,
+              "pct": 0.6
+            },
+            "renderCalls": {
+              "base": 24,
+              "after": 12,
+              "abs": -12,
+              "pct": -50
+            }
+          }
+        },
+        {
+          "name": "Q13-50",
+          "from": 13,
+          "to": 50,
+          "quarters": 38,
+          "base": {
+            "wall": 6049,
+            "sync": 2309,
+            "tick": 1221,
+            "render": 1209,
+            "render0": 807,
+            "save": 3673,
+            "snapSync": 437,
+            "workerTotal": 1714,
+            "idbWrite": 1392,
+            "renderCalls": 76,
+            "svCalls": 38,
+            "nqCalls": 38,
+            "stepS": 268,
+            "sxTick": 158,
+            "procTick": 460,
+            "elect": 89,
+            "ecStep": 105
+          },
+          "after": {
+            "wall": 4865,
+            "sync": 2355,
+            "tick": 1172,
+            "render": 581,
+            "render0": 381,
+            "save": 2622,
+            "snapSync": 591,
+            "workerTotal": 1177,
+            "idbWrite": 1422,
+            "renderCalls": 38,
+            "svCalls": 38,
+            "nqCalls": 38,
+            "stepS": 265,
+            "sxTick": 151,
+            "procTick": 442,
+            "elect": 78,
+            "ecStep": 115
+          },
+          "delta": {
+            "wall": {
+              "base": 6049,
+              "after": 4865,
+              "abs": -1184,
+              "pct": -19.6
+            },
+            "sync": {
+              "base": 2309,
+              "after": 2355,
+              "abs": 46,
+              "pct": 2
+            },
+            "tick": {
+              "base": 1221,
+              "after": 1172,
+              "abs": -49,
+              "pct": -4
+            },
+            "render": {
+              "base": 1209,
+              "after": 581,
+              "abs": -628,
+              "pct": -51.9
+            },
+            "save": {
+              "base": 3673,
+              "after": 2622,
+              "abs": -1051,
+              "pct": -28.6
+            },
+            "workerTotal": {
+              "base": 1714,
+              "after": 1177,
+              "abs": -537,
+              "pct": -31.3
+            },
+            "idbWrite": {
+              "base": 1392,
+              "after": 1422,
+              "abs": 30,
+              "pct": 2.2
+            },
+            "renderCalls": {
+              "base": 76,
+              "after": 38,
+              "abs": -38,
+              "pct": -50
+            }
+          }
+        },
+        {
+          "name": "Q51-100",
+          "from": 51,
+          "to": 100,
+          "quarters": 50,
+          "base": {
+            "wall": 8690,
+            "sync": 2991,
+            "tick": 1302,
+            "render": 1414,
+            "render0": 943,
+            "save": 5927,
+            "snapSync": 935,
+            "workerTotal": 3212,
+            "idbWrite": 2015,
+            "renderCalls": 100,
+            "svCalls": 50,
+            "nqCalls": 50,
+            "stepS": 278,
+            "sxTick": 240,
+            "procTick": 303,
+            "elect": 117,
+            "ecStep": 109
+          },
+          "after": {
+            "wall": 6919,
+            "sync": 3198,
+            "tick": 1241,
+            "render": 694,
+            "render0": 463,
+            "save": 4190,
+            "snapSync": 1232,
+            "workerTotal": 1942,
+            "idbWrite": 2199,
+            "renderCalls": 50,
+            "svCalls": 50,
+            "nqCalls": 50,
+            "stepS": 255,
+            "sxTick": 227,
+            "procTick": 299,
+            "elect": 110,
+            "ecStep": 112
+          },
+          "delta": {
+            "wall": {
+              "base": 8690,
+              "after": 6919,
+              "abs": -1771,
+              "pct": -20.4
+            },
+            "sync": {
+              "base": 2991,
+              "after": 3198,
+              "abs": 207,
+              "pct": 6.9
+            },
+            "tick": {
+              "base": 1302,
+              "after": 1241,
+              "abs": -61,
+              "pct": -4.7
+            },
+            "render": {
+              "base": 1414,
+              "after": 694,
+              "abs": -720,
+              "pct": -50.9
+            },
+            "save": {
+              "base": 5927,
+              "after": 4190,
+              "abs": -1737,
+              "pct": -29.3
+            },
+            "workerTotal": {
+              "base": 3212,
+              "after": 1942,
+              "abs": -1270,
+              "pct": -39.5
+            },
+            "idbWrite": {
+              "base": 2015,
+              "after": 2199,
+              "abs": 184,
+              "pct": 9.1
+            },
+            "renderCalls": {
+              "base": 100,
+              "after": 50,
+              "abs": -50,
+              "pct": -50
+            }
+          }
+        },
+        {
+          "name": "Q101-200",
+          "from": 101,
+          "to": 200,
+          "quarters": 100,
+          "base": {
+            "wall": 20168,
+            "sync": 6962,
+            "tick": 2690,
+            "render": 3030,
+            "render0": 2000,
+            "save": 14513,
+            "snapSync": 2768,
+            "workerTotal": 8483,
+            "idbWrite": 4546,
+            "renderCalls": 208,
+            "svCalls": 100,
+            "nqCalls": 100,
+            "stepS": 516,
+            "sxTick": 624,
+            "procTick": 415,
+            "elect": 333,
+            "ecStep": 228
+          },
+          "after": {
+            "wall": 15120,
+            "sync": 7238,
+            "tick": 2495,
+            "render": 1393,
+            "render0": 923,
+            "save": 9675,
+            "snapSync": 3316,
+            "workerTotal": 4720,
+            "idbWrite": 4948,
+            "renderCalls": 100,
+            "svCalls": 100,
+            "nqCalls": 100,
+            "stepS": 445,
+            "sxTick": 580,
+            "procTick": 363,
+            "elect": 299,
+            "ecStep": 179
+          },
+          "delta": {
+            "wall": {
+              "base": 20168,
+              "after": 15120,
+              "abs": -5048,
+              "pct": -25
+            },
+            "sync": {
+              "base": 6962,
+              "after": 7238,
+              "abs": 276,
+              "pct": 4
+            },
+            "tick": {
+              "base": 2690,
+              "after": 2495,
+              "abs": -195,
+              "pct": -7.2
+            },
+            "render": {
+              "base": 3030,
+              "after": 1393,
+              "abs": -1637,
+              "pct": -54
+            },
+            "save": {
+              "base": 14513,
+              "after": 9675,
+              "abs": -4838,
+              "pct": -33.3
+            },
+            "workerTotal": {
+              "base": 8483,
+              "after": 4720,
+              "abs": -3763,
+              "pct": -44.4
+            },
+            "idbWrite": {
+              "base": 4546,
+              "after": 4948,
+              "abs": 402,
+              "pct": 8.8
+            },
+            "renderCalls": {
+              "base": 208,
+              "after": 100,
+              "abs": -108,
+              "pct": -51.9
+            }
+          }
+        }
+      ],
+      "checkpoints": [
+        {
+          "q": 12,
+          "base": {
+            "q": 12,
+            "heapMB": 11.71,
+            "plainChars": 1800839,
+            "nodes": 537,
+            "manualSaveMs": 64,
+            "directStringifyMs": 13,
+            "workerId": 13,
+            "lastSnapshotChars": null,
+            "workerEnabled": true,
+            "counts": {
+              "news": 70,
+              "dig": 22,
+              "inbox": 33,
+              "bills": 38,
+              "done": 19,
+              "arch": 0,
+              "laws": 7,
+              "floor": 0,
+              "leg": 99,
+              "pool": 235,
+              "met": 0,
+              "sto": 8,
+              "sxHist": 7,
+              "exNom": 0
+            }
+          },
+          "after": {
+            "q": 12,
+            "heapMB": 11.71,
+            "plainChars": 1800839,
+            "nodes": 537,
+            "manualSaveMs": 47,
+            "directStringifyMs": 10,
+            "workerId": 8,
+            "lastSnapshotChars": 1800839,
+            "workerEnabled": true,
+            "counts": {
+              "news": 70,
+              "dig": 22,
+              "inbox": 33,
+              "bills": 38,
+              "done": 19,
+              "arch": 0,
+              "laws": 7,
+              "floor": 0,
+              "leg": 99,
+              "pool": 235,
+              "met": 0,
+              "sto": 8,
+              "sxHist": 7,
+              "exNom": 0
+            }
+          },
+          "manualSaveMs": {
+            "base": 64,
+            "after": 47,
+            "abs": -17,
+            "pct": -26.6
+          }
+        },
+        {
+          "q": 50,
+          "base": {
+            "q": 50,
+            "heapMB": 17.43,
+            "plainChars": 3681799,
+            "nodes": 386,
+            "manualSaveMs": 107,
+            "directStringifyMs": 29,
+            "workerId": 52,
+            "lastSnapshotChars": null,
+            "workerEnabled": true,
+            "counts": {
+              "news": 70,
+              "dig": 40,
+              "inbox": 27,
+              "bills": 19,
+              "done": 60,
+              "arch": 76,
+              "laws": 31,
+              "floor": 0,
+              "leg": 99,
+              "pool": 684,
+              "met": 0,
+              "sto": 28,
+              "sxHist": 36,
+              "exNom": 1
+            }
+          },
+          "after": {
+            "q": 50,
+            "heapMB": 18.03,
+            "plainChars": 3681799,
+            "nodes": 386,
+            "manualSaveMs": 65,
+            "directStringifyMs": 20,
+            "workerId": 8,
+            "lastSnapshotChars": 3681799,
+            "workerEnabled": true,
+            "counts": {
+              "news": 70,
+              "dig": 40,
+              "inbox": 27,
+              "bills": 19,
+              "done": 60,
+              "arch": 76,
+              "laws": 31,
+              "floor": 0,
+              "leg": 99,
+              "pool": 684,
+              "met": 0,
+              "sto": 28,
+              "sxHist": 36,
+              "exNom": 1
+            }
+          },
+          "manualSaveMs": {
+            "base": 107,
+            "after": 65,
+            "abs": -42,
+            "pct": -39.3
+          }
+        },
+        {
+          "q": 100,
+          "base": {
+            "q": 100,
+            "heapMB": 19.97,
+            "plainChars": 4626869,
+            "nodes": 391,
+            "manualSaveMs": 124,
+            "directStringifyMs": 29,
+            "workerId": 103,
+            "lastSnapshotChars": null,
+            "workerEnabled": true,
+            "counts": {
+              "news": 70,
+              "dig": 40,
+              "inbox": 34,
+              "bills": 13,
+              "done": 60,
+              "arch": 159,
+              "laws": 40,
+              "floor": 0,
+              "leg": 99,
+              "pool": 1388,
+              "met": 0,
+              "sto": 27,
+              "sxHist": 40,
+              "exNom": 4
+            }
+          },
+          "after": {
+            "q": 100,
+            "heapMB": 19.97,
+            "plainChars": 4626869,
+            "nodes": 391,
+            "manualSaveMs": 79,
+            "directStringifyMs": 28,
+            "workerId": 8,
+            "lastSnapshotChars": 4626869,
+            "workerEnabled": true,
+            "counts": {
+              "news": 70,
+              "dig": 40,
+              "inbox": 34,
+              "bills": 13,
+              "done": 60,
+              "arch": 159,
+              "laws": 40,
+              "floor": 0,
+              "leg": 99,
+              "pool": 1388,
+              "met": 0,
+              "sto": 27,
+              "sxHist": 40,
+              "exNom": 4
+            }
+          },
+          "manualSaveMs": {
+            "base": 124,
+            "after": 79,
+            "abs": -45,
+            "pct": -36.3
+          }
+        },
+        {
+          "q": 200,
+          "base": {
+            "q": 200,
+            "heapMB": 24.45,
+            "plainChars": 5968575,
+            "nodes": 509,
+            "manualSaveMs": 145,
+            "directStringifyMs": 35,
+            "workerId": 204,
+            "lastSnapshotChars": null,
+            "workerEnabled": true,
+            "counts": {
+              "news": 70,
+              "dig": 40,
+              "inbox": 54,
+              "bills": 8,
+              "done": 60,
+              "arch": 260,
+              "laws": 53,
+              "floor": 0,
+              "leg": 99,
+              "pool": 2903,
+              "met": 0,
+              "sto": 29,
+              "sxHist": 40,
+              "exNom": 1
+            }
+          },
+          "after": {
+            "q": 200,
+            "heapMB": 24.22,
+            "plainChars": 5968575,
+            "nodes": 467,
+            "manualSaveMs": 95,
+            "directStringifyMs": 36,
+            "workerId": 8,
+            "lastSnapshotChars": 5968575,
+            "workerEnabled": true,
+            "counts": {
+              "news": 70,
+              "dig": 40,
+              "inbox": 54,
+              "bills": 8,
+              "done": 60,
+              "arch": 260,
+              "laws": 53,
+              "floor": 0,
+              "leg": 99,
+              "pool": 2903,
+              "met": 0,
+              "sto": 29,
+              "sxHist": 40,
+              "exNom": 1
+            }
+          },
+          "manualSaveMs": {
+            "base": 145,
+            "after": 95,
+            "abs": -50,
+            "pct": -34.5
+          }
+        }
+      ],
+      "determinism": {
+        "saveSha256": {
+          "base": "f45308a31cadf7bd83dfdeb82912f9a355cd3ed2ff94d0c8f2e35cdc332e0cea",
+          "after": "f45308a31cadf7bd83dfdeb82912f9a355cd3ed2ff94d0c8f2e35cdc332e0cea"
+        },
+        "rng": {
+          "base": -1121878240,
+          "after": -1121878240
+        },
+        "plainChars": {
+          "base": 5968575,
+          "after": 5968575
+        },
+        "saveBytesEqual": true,
+        "allRunsReloadExact": true,
+        "errors": []
+      }
+    }
+  },
+  "verification": {
+    "q50": {
+      "saveBytesEqual": true,
+      "allRunsReloadExact": true,
+      "errors": true
+    },
+    "q100": {
+      "saveBytesEqual": true,
+      "allRunsReloadExact": true,
+      "errors": true
+    },
+    "q200": {
+      "saveBytesEqual": true,
+      "allRunsReloadExact": true,
+      "errors": true
+    },
+    "all": true,
+    "q200HashMatchesBaseAnchor": true
+  },
+  "package": {
+    "after": {
+      "root": "D:\\Documents\\Republic\\Republic-worktrees\\freebuff-ch149-performance-reliability\\desktop-preview",
+      "inventoryPin": "95a076971abca3fc1c93b862f79b08cb7fe628eb7cf8fc2a1fe5fe21b6235a74",
+      "inventoryPinValid": true,
+      "inventoryEntries": 2084,
+      "staleInventoryEntries": [],
+      "files": {
+        "index.html": "a2543d2c2edc05328e2a7dde12a4f80d4162a170ad90dcc9bdda4fbd43d6f09a",
+        "src/sim.js": "2bcb95fe6156858be35011e6900ae9cfe4edc6f73710dffce1e8abbfe0390f5e",
+        "src/save-store.js": "adce5db52f2984c8d7f6deabe59bf566ef896e1d96c7b8429d4fcbd4f4f0b8ef",
+        "src/save-browser.js": "0ace71ff5af37cf59faee39a89936e27a49cfafc04d9c56a32174ff6f875d3ee",
+        "src/save-worker.js": "173838c4a8d05604b6f8f497cac5efbcf7ece040add598df20fa0ffa547dac18",
+        "src/pack.js": "7ff6203198ec325e922b591447c5447511ccdb32bd6d2044dec6d4405d8e778c",
+        "src/menu.js": "947bb0daea01092af2b317b68b1dec55344f26c6e7794652c8a80f57abdc147a",
+        "src/main.js": "355cb835ad92c074a614ed08872931127b2b0d1c23f21feb658e37d6a4fca903",
+        "src/ui.js": "1c4f71ac9a18ff85e6c4c56a9c005c2326e7fac0a2850c6b911aae9a2928aea2",
+        "src/helpers.js": "7fd5b2e363cc255a292fb4491bda9eb598e12cf5bc29231958813f60fd1b6437"
+      }
+    },
+    "base": {
+      "root": "C:\\Users\\dquan\\AppData\\Local\\Temp\\ch149-base\\desktop-preview",
+      "inventoryPin": "88f9509ab4d1548cd3db7f5654f3ffbf9fcb20ce9ee1cf6e5c865e402288dc78",
+      "inventoryPinValid": true,
+      "inventoryEntries": 2084,
+      "staleInventoryEntries": [],
+      "files": {
+        "index.html": "a2543d2c2edc05328e2a7dde12a4f80d4162a170ad90dcc9bdda4fbd43d6f09a",
+        "src/sim.js": "2bcb95fe6156858be35011e6900ae9cfe4edc6f73710dffce1e8abbfe0390f5e",
+        "src/save-store.js": "adce5db52f2984c8d7f6deabe59bf566ef896e1d96c7b8429d4fcbd4f4f0b8ef",
+        "src/save-browser.js": "e864a9cfff440a49e5973497311c6c3c323df448274bec338d9fc5e2e15f6503",
+        "src/save-worker.js": "173838c4a8d05604b6f8f497cac5efbcf7ece040add598df20fa0ffa547dac18",
+        "src/pack.js": "7ff6203198ec325e922b591447c5447511ccdb32bd6d2044dec6d4405d8e778c",
+        "src/menu.js": "947bb0daea01092af2b317b68b1dec55344f26c6e7794652c8a80f57abdc147a",
+        "src/main.js": "355cb835ad92c074a614ed08872931127b2b0d1c23f21feb658e37d6a4fca903",
+        "src/ui.js": "1c4f71ac9a18ff85e6c4c56a9c005c2326e7fac0a2850c6b911aae9a2928aea2",
+        "src/helpers.js": "7fd5b2e363cc255a292fb4491bda9eb598e12cf5bc29231958813f60fd1b6437"
+      }
+    }
+  }
+}

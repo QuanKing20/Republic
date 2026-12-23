@@ -1,0 +1,249 @@
+{
+  "schema": "republic.ch149.reliability/1",
+  "root": "D:\\Documents\\Republic\\Republic-worktrees\\freebuff-ch149-performance-reliability\\desktop-preview",
+  "generatedAt": "2026-12-23T04:57:40.527Z",
+  "platform": "win32",
+  "node": "v26.14.0",
+  "scenarios": {
+    "deterministicAdaptive": {
+      "ok": true,
+      "result": {
+        "run1": {
+          "q1": {
+            "q": 1,
+            "r": -577110866,
+            "chars": 986497,
+            "hash": "3ce2383b47b439f4922f4f39838a003ab91479cd5b4f31624a5f4012225f6047",
+            "renders": 1,
+            "nodes": 408,
+            "heapMB": null,
+            "workerId": 1
+          },
+          "workerAt12": 8,
+          "q12": {
+            "q": 12,
+            "r": 1569776679,
+            "chars": 1800839,
+            "hash": "abb23cbed204c9097f7b0aeef4a8b3ccff8d426ef4c943936492b2b2d71eb7fd",
+            "renders": 12,
+            "nodes": 522,
+            "heapMB": null,
+            "workerId": 8
+          },
+          "q50": {
+            "q": 50,
+            "r": 948810410,
+            "chars": 3681799,
+            "hash": "8cd4412b05be588e90c92e82b53293105d5b54fb7fda5a83c7b606da6bc6d5a0",
+            "renders": 50,
+            "nodes": 371,
+            "heapMB": null,
+            "workerId": 8
+          },
+          "q100": {
+            "q": 100,
+            "r": -1801165534,
+            "chars": 4626869,
+            "hash": "13f64f69e47232fb0bc9baaea7a855ca83c744f22bfec997f8eaf1e34aab0b62",
+            "renders": 100,
+            "nodes": 372,
+            "heapMB": null,
+            "workerId": 8
+          },
+          "q200": {
+            "q": 200,
+            "r": -1121878240,
+            "chars": 5968575,
+            "hash": "f45308a31cadf7bd83dfdeb82912f9a355cd3ed2ff94d0c8f2e35cdc332e0cea",
+            "renders": 200,
+            "nodes": 468,
+            "heapMB": null,
+            "workerId": 8
+          },
+          "reloadExact": true,
+          "errors": []
+        },
+        "run2": {
+          "q1": {
+            "q": 1,
+            "r": -577110866,
+            "chars": 986497,
+            "hash": "3ce2383b47b439f4922f4f39838a003ab91479cd5b4f31624a5f4012225f6047",
+            "renders": 1,
+            "nodes": 408,
+            "heapMB": null,
+            "workerId": 1
+          },
+          "workerAt12": 8,
+          "q12": {
+            "q": 12,
+            "r": 1569776679,
+            "chars": 1800839,
+            "hash": "abb23cbed204c9097f7b0aeef4a8b3ccff8d426ef4c943936492b2b2d71eb7fd",
+            "renders": 12,
+            "nodes": 522,
+            "heapMB": null,
+            "workerId": 8
+          },
+          "q50": {
+            "q": 50,
+            "r": 948810410,
+            "chars": 3681799,
+            "hash": "8cd4412b05be588e90c92e82b53293105d5b54fb7fda5a83c7b606da6bc6d5a0",
+            "renders": 50,
+            "nodes": 371,
+            "heapMB": null,
+            "workerId": 8
+          },
+          "q100": {
+            "q": 100,
+            "r": -1801165534,
+            "chars": 4626869,
+            "hash": "13f64f69e47232fb0bc9baaea7a855ca83c744f22bfec997f8eaf1e34aab0b62",
+            "renders": 100,
+            "nodes": 372,
+            "heapMB": null,
+            "workerId": 8
+          },
+          "q200": {
+            "q": 200,
+            "r": -1121878240,
+            "chars": 5968575,
+            "hash": "f45308a31cadf7bd83dfdeb82912f9a355cd3ed2ff94d0c8f2e35cdc332e0cea",
+            "renders": 200,
+            "nodes": 468,
+            "heapMB": null,
+            "workerId": 8
+          },
+          "reloadExact": true,
+          "errors": []
+        },
+        "deterministic": {
+          "checkpoints": [
+            50,
+            100,
+            200
+          ],
+          "identicalAcrossProfiles": true,
+          "baseAnchorQ200": true
+        },
+        "memory": {
+          "domNodes": [
+            371,
+            372,
+            468
+          ],
+          "note": "heap growth is measured in candidate-qa/ch149-performance.cjs"
+        }
+      },
+      "ms": 58863
+    },
+    "statusFailure": {
+      "ok": true,
+      "result": {
+        "pendingInPlace": {
+          "pendingText": "Large-career storage preview · IndexedDB · 1 save pending",
+          "rendersDuringSave": 1,
+          "statusCleared": true,
+          "rendersAfterSave": 1
+        },
+        "quotaRecovery": {
+          "alertShown": true,
+          "previousPreserved": true,
+          "retryRevision": 2,
+          "retryExact": true
+        },
+        "errors": []
+      },
+      "ms": 1929
+    },
+    "workerFailure": {
+      "ok": true,
+      "result": {
+        "workerFailure": {
+          "rejected": true,
+          "notice": "Save failed. Background saving is unavailable. Retry to save the current career directly in this tab.",
+          "retryDirect": true,
+          "retryRevision": 1,
+          "q2Committed": true
+        },
+        "errors": []
+      },
+      "ms": 1639
+    },
+    "interruptedTabClose": {
+      "ok": true,
+      "result": {
+        "interruptedClose": {
+          "committedAfterInterrupt": 1,
+          "reloadedQ": 1,
+          "replayExact": true,
+          "nextRevision": 2
+        },
+        "errors": []
+      },
+      "ms": 1914
+    },
+    "crossTabBroadcast": {
+      "ok": true,
+      "result": {
+        "broadcastMenu": {
+          "continueOffered": true,
+          "label": "ContinuePerf Tester · State Representative · Q2 2027→",
+          "tabARenders": 1
+        },
+        "wizardSafe": {
+          "sameNode": true,
+          "value": "Keep My Typing",
+          "focused": true,
+          "step": 1,
+          "v": "new",
+          "renders": 0
+        },
+        "inGameSafe": {
+          "tab": "Stories",
+          "connected": true,
+          "renders": 0,
+          "textSame": true
+        },
+        "conflictProtection": {
+          "refused": true,
+          "preservedRevision": 2,
+          "notice": "This slot may have changed in another tab. Your current career is still open. Export it or save to another slot before loading the newer save; retrying this slot will not overwrite it."
+        },
+        "errors": []
+      },
+      "ms": 3058
+    },
+    "legacyBackup": {
+      "ok": true,
+      "result": {
+        "export": {
+          "bytes": 1366922,
+          "exact": true
+        },
+        "legacyPacked": {
+          "label": "Packed Legacy",
+          "loadedExact": true,
+          "legacyPreserved": true,
+          "shadowRevision": 1
+        },
+        "legacyV10": {
+          "loaded": true,
+          "cauArray": true,
+          "upgraded": true
+        },
+        "backupRestore": {
+          "fileMatchesLive": true,
+          "restoredQ": 6,
+          "restoredExact": true,
+          "autoSavedRevision": 1,
+          "reloadExact": true
+        },
+        "errors": []
+      },
+      "ms": 3986
+    }
+  },
+  "ok": true
+}
