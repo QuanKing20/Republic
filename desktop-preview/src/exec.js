@@ -235,7 +235,7 @@ function bOpen(){const l=exLv();if(!l)return;const E=G.ex;E.bd=E.bd||{};if(E.bd[
 function bsup(m,req,l){const c=chief(l),P=[],steps=BAREA.map(k=>req[k]),net=steps.reduce((a,x)=>a+x,0),left=m.ideo<0;
  P.push(["Party",m.p==c.p?.8*(.6+m.loy*.8):-.5]);P.push(["Priorities",BAREA.reduce((a,k)=>a+(k=="inf"?.08:left?.16:-.16)*req[k],0)]);
  const pe=m.cat&&req[m.cat]!=null?(req[m.cat]>0?.5*Math.min(req[m.cat],2):req[m.cat]<0?.7*req[m.cat]:0):0;P.push(["Their pet issue",pe]);
- P.push(["Deficit worries",left?0:-.22*Math.max(0,net-1)]);if(c.P)P.push(["Your standing with them",cl(m.rel/55,-1,1)]);P.push(["Local politics",(hn(m.id,G.n.q)-.5)*.5]);
+ P.push(["Deficit worries",left?0:-.22*Math.max(0,net)]);if(c.P)P.push(["Your standing with them",cl(m.rel/55,-1,1)]);P.push(["Local politics",(hn(m.id,G.n.q)-.5)*.5]);
  return{x:P.reduce((a,t)=>a+t[1],0),P}}
 // Why a chamber would not pass the draft as it stands: the vote model's own terms (bsup), averaged over the chamber's members.
 // Pure: reads state only, uses no random numbers and changes nothing.
