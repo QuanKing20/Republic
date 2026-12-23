@@ -1,0 +1,35 @@
+OH D 7 {"q":0,"n":99,"d":0,"gap":0,"stable":true,"stats":{"roster":747,"painted":747,"gaps":0,"distinct":197,"sharedPeople":748,"sharedGroups":198,"library":198,"reused":560,"migrated":0,"gapIds":[]},"err":null}
+OH D 7 {"q":1,"n":99,"d":0,"gap":0,"stable":true,"stats":{"roster":769,"painted":769,"gaps":0,"distinct":197,"sharedPeople":770,"sharedGroups":198,"library":198,"reused":582,"migrated":0,"gapIds":[]},"err":null}
+OH R 19 {"q":0,"n":99,"d":0,"gap":0,"stable":true,"stats":{"roster":747,"painted":747,"gaps":0,"distinct":197,"sharedPeople":748,"sharedGroups":198,"library":198,"reused":560,"migrated":0,"gapIds":[]},"err":null}
+OH R 19 {"q":1,"n":99,"d":0,"gap":0,"stable":true,"stats":{"roster":768,"painted":768,"gaps":0,"distinct":197,"sharedPeople":769,"sharedGroups":198,"library":198,"reused":581,"migrated":0,"gapIds":[]},"err":null}
+TX R 43 {"q":0,"n":150,"d":0,"gap":0,"stable":true,"stats":{"roster":796,"painted":796,"gaps":0,"distinct":197,"sharedPeople":797,"sharedGroups":198,"library":198,"reused":609,"migrated":0,"gapIds":[]},"err":null}
+TX R 43 {"q":1,"n":150,"d":0,"gap":0,"stable":true,"stats":{"roster":816,"painted":816,"gaps":0,"distinct":197,"sharedPeople":817,"sharedGroups":198,"library":198,"reused":629,"migrated":0,"gapIds":[]},"err":null}
+TX D 55 {"q":0,"n":150,"d":0,"gap":0,"stable":true,"stats":{"roster":796,"painted":796,"gaps":0,"distinct":197,"sharedPeople":797,"sharedGroups":198,"library":198,"reused":609,"migrated":0,"gapIds":[]},"err":null}
+TX D 55 {"q":1,"n":150,"d":0,"gap":0,"stable":true,"stats":{"roster":817,"painted":817,"gaps":0,"distinct":197,"sharedPeople":818,"sharedGroups":198,"library":198,"reused":630,"migrated":0,"gapIds":[]},"err":null}
+CA D 17 {"q":0,"n":80,"d":0,"gap":0,"stable":true,"stats":{"roster":735,"painted":735,"gaps":0,"distinct":197,"sharedPeople":736,"sharedGroups":198,"library":198,"reused":548,"migrated":0,"gapIds":[]},"err":null}
+CA D 17 {"q":1,"n":80,"d":0,"gap":0,"stable":true,"stats":{"roster":750,"painted":750,"gaps":0,"distinct":197,"sharedPeople":751,"sharedGroups":198,"library":198,"reused":563,"migrated":0,"gapIds":[]},"err":null}
+CA R 71 {"q":0,"n":80,"d":0,"gap":0,"stable":true,"stats":{"roster":735,"painted":735,"gaps":0,"distinct":197,"sharedPeople":736,"sharedGroups":198,"library":198,"reused":548,"migrated":0,"gapIds":[]},"err":null}
+CA R 71 {"q":1,"n":80,"d":0,"gap":0,"stable":true,"stats":{"roster":752,"painted":752,"gaps":0,"distinct":197,"sharedPeople":753,"sharedGroups":198,"library":198,"reused":565,"migrated":0,"gapIds":[]},"err":null}
+NE R 43 {"q":0,"n":49,"d":0,"gap":0,"stable":true,"stats":{"roster":664,"painted":664,"gaps":0,"distinct":197,"sharedPeople":665,"sharedGroups":198,"library":198,"reused":477,"migrated":0,"gapIds":[]},"err":null}
+NE R 43 {"q":1,"n":49,"d":0,"gap":0,"stable":true,"stats":{"roster":683,"painted":683,"gaps":0,"distinct":197,"sharedPeople":684,"sharedGroups":198,"library":198,"reused":496,"migrated":0,"gapIds":[]},"err":null}
+AL D 95 {"q":0,"n":105,"d":0,"gap":0,"stable":true,"stats":{"roster":755,"painted":755,"gaps":0,"distinct":197,"sharedPeople":756,"sharedGroups":198,"library":198,"reused":568,"migrated":0,"gapIds":[]},"err":null}
+AL D 95 {"q":1,"n":105,"d":0,"gap":0,"stable":true,"stats":{"roster":769,"painted":769,"gaps":0,"distinct":197,"sharedPeople":770,"sharedGroups":198,"library":198,"reused":582,"migrated":0,"gapIds":[]},"err":null}
+Marcus assets/portraits/c102_19b.webp stats {"roster":751,"painted":751,"gaps":0,"distinct":197,"sharedPeople":752,"sharedGroups":198,"library":198,"reused":564,"migrated":0,"gapIds":[]}
+PASS studio0001 3 age stages + player save round-trip
+PASS studio0002 3 age stages + player save round-trip
+PASS studio2001 3 age stages + player save round-trip
+PASS studio2002 3 age stages + player save round-trip
+PASS studio2003 3 age stages + player save round-trip
+PASS studio2004 3 age stages + player save round-trip
+PASS studio2005 3 age stages + player save round-trip
+PASS studio2006 3 age stages + player save round-trip
+PASS studio2007 3 age stages + player save round-trip
+PASS studio2008 3 age stages + player save round-trip
+PASS studio2009 3 age stages + player save round-trip
+PASS studio2010 3 age stages + player save round-trip
+PASS studio2011 3 age stages + player save round-trip
+PASS studio2012 3 age stages + player save round-trip
+PASS preserved 174 existing saved portrait owners
+
+PASS 1076 inventory digest checks, 198 IDs, 890 distinct decoded RGB webps.
+PASS same-identity retry, exhaustion explicit error, no save changes.

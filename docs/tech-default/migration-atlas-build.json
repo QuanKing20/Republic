@@ -1,0 +1,26 @@
+{
+  "input": "c8332613c3495dcacb325e7a888f830f3d540ec46aa8c0fc8d00a7f3ee79b46e",
+  "changed": {
+    "START-TECH.cjs": {
+      "before": "ba0074c27224b8c981e8e54999c24648349c3df1a2ec34a3b036d5524517225d",
+      "after": "b73733612f677d0a5d2e7a6d428867d72b0a4ae45c74de613dfb606d23b66031"
+    },
+    "TECH-INTEGRATED-GAME.json": {
+      "before": "cea1fb32ad4484d97a4c25cd340985bc068192826d5a2a8a6ae8b21e89422de2",
+      "after": "bc2e86321c23a12128c2353e7db9fa545029da70e268b7e9a7573e70c4716f50"
+    },
+    "Game/src/save-browser.js": {
+      "before": "d13da7ec522e35d0d8557497fb7612e31f86e97b582e476f398c600453de5dd0",
+      "after": "fed632a4f094d3386d7eaa07c137cb11d4b8642afb84ac94cb0b2a629e460113"
+    },
+    "Game/src/menu.js": {
+      "before": "2b34efc431bd002eae5f726cf81e4730189152fb2672e88ffd5cc155456fdb34",
+      "after": "c7445c95e988bb9b7e958977b8f45b811794bb46caac935eb477542a329f12eb"
+    },
+    "Game/src/util.js": {
+      "before": "747d39cd3726874ee639270effa049c917d075be6c008cc8acfc2e72d86768d5",
+      "after": "6ad162a6fa23020b25fb1732a6561ec2a4c3ef5c7f1351f1ce674dce9d7dbd81"
+    }
+  },
+  "unchanged": 899
+}

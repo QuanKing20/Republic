@@ -1,0 +1,3014 @@
+{
+  "schema": "republic-ch43-real-zoom/1",
+  "method": "Actual Chromium browser page zoom via chrome.tabs.setZoom (local MV3 helper extension), headed Chromium channel",
+  "game": "D:\\Documents\\Republic\\Republic-worktrees\\chamber-v84-creator-integration\\dist\\ChamberV84\\Game",
+  "sizes": [
+    [
+      1280,
+      720
+    ],
+    [
+      1440,
+      900
+    ],
+    [
+      1920,
+      1080
+    ],
+    [
+      2560,
+      1600
+    ]
+  ],
+  "zooms": [
+    1.25,
+    1.5,
+    2
+  ],
+  "matrix": {
+    "original": [
+      "Elections",
+      "Legislature",
+      "News"
+    ],
+    "foundation": [
+      "Office",
+      "State",
+      "Energy",
+      "History"
+    ]
+  },
+  "rows": [
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 1.25,
+      "group": "original",
+      "screen": "Elections",
+      "expectedCssWidth": 1024,
+      "viewport": {
+        "innerWidth": 1024,
+        "innerHeight": 576,
+        "dpr": 1.25,
+        "clientWidth": 1024
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 506,
+      "stateSame": true,
+      "rndSame": true,
+      "elections": {
+        "count": 4,
+        "minTextWidth": 373.6000061035156,
+        "maxLines": 2,
+        "allInside": true,
+        "allBelow": true
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 1.25,
+      "group": "original",
+      "screen": "Legislature",
+      "expectedCssWidth": 1024,
+      "viewport": {
+        "innerWidth": 1024,
+        "innerHeight": 576,
+        "dpr": 1.25,
+        "clientWidth": 1024
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 506,
+      "stateSame": true,
+      "rndSame": true,
+      "legislature": {
+        "headH": 131.6,
+        "agendaH": 233.7,
+        "floorTop": 583.3,
+        "guidanceVisible": true,
+        "guidanceText": "Work the legislation you have introduced, or draft a new proposal. A vote or signature is never guaranteed."
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 1.25,
+      "group": "original",
+      "screen": "News",
+      "expectedCssWidth": 1024,
+      "viewport": {
+        "innerWidth": 1024,
+        "innerHeight": 576,
+        "dpr": 1.25,
+        "clientWidth": 1024
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 506,
+      "stateSame": true,
+      "rndSame": true,
+      "press": {
+        "grid": "grid",
+        "items": 6,
+        "overlap": 0,
+        "columns": 2,
+        "leadTop": 701.1
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 1.25,
+      "group": "foundation",
+      "screen": "Office",
+      "expectedCssWidth": 1024,
+      "viewport": {
+        "innerWidth": 1024,
+        "innerHeight": 576,
+        "dpr": 1.25,
+        "clientWidth": 1024
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 527,
+      "stateSame": true,
+      "rndSame": true,
+      "office": {
+        "press": [
+          "Prices run 2.7% inflation, −0.1% from migration, −2.0% from mortgage rates (8.0%), −3.5% from the supply of homes (stock index 1.01, vacancy 7.0%), minus pay growth.",
+          "Employment in Hospitality & services grew 10.1% in a year, helped by fat margins. Wages there are rising and skilled workers are scarce."
+        ],
+        "moved": 0,
+        "gapAbs": 205,
+        "allVisible": true
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 1.25,
+      "group": "foundation",
+      "screen": "State",
+      "expectedCssWidth": 1024,
+      "viewport": {
+        "innerWidth": 1024,
+        "innerHeight": 576,
+        "dpr": 1.25,
+        "clientWidth": 1024
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 527,
+      "stateSame": true,
+      "rndSame": true,
+      "national": {
+        "head": true,
+        "painted": true,
+        "headH": 128
+      },
+      "nationalChart": {
+        "overflow": 0,
+        "sample": [],
+        "rankMismatch": 0,
+        "energyViewBox": null,
+        "historyViewBox": null,
+        "units": null
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 1.25,
+      "group": "foundation",
+      "screen": "Energy",
+      "expectedCssWidth": 1024,
+      "viewport": {
+        "innerWidth": 1024,
+        "innerHeight": 576,
+        "dpr": 1.25,
+        "clientWidth": 1024
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 527,
+      "stateSame": true,
+      "rndSame": true,
+      "nationalChart": {
+        "overflow": 0,
+        "sample": [],
+        "rankMismatch": 0,
+        "energyViewBox": "0 0 584 316",
+        "historyViewBox": null,
+        "units": {
+          "generation": true,
+          "price": true,
+          "naturalGas": true
+        }
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 1.25,
+      "group": "foundation",
+      "screen": "History",
+      "expectedCssWidth": 1024,
+      "viewport": {
+        "innerWidth": 1024,
+        "innerHeight": 576,
+        "dpr": 1.25,
+        "clientWidth": 1024
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 527,
+      "stateSame": true,
+      "rndSame": true,
+      "nationalChart": {
+        "overflow": 0,
+        "sample": [],
+        "rankMismatch": 0,
+        "energyViewBox": null,
+        "historyViewBox": "0 0 1000 232",
+        "units": null
+      },
+      "yourRecord": {
+        "present": true,
+        "right": 604.9,
+        "left": 447.2,
+        "vw": 1024,
+        "fits": true
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 1.5,
+      "group": "original",
+      "screen": "Elections",
+      "expectedCssWidth": 853,
+      "viewport": {
+        "innerWidth": 853,
+        "innerHeight": 480,
+        "dpr": 1.5,
+        "clientWidth": 853
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 409,
+      "stateSame": true,
+      "rndSame": true,
+      "elections": {
+        "count": 4,
+        "minTextWidth": 319.8888854980469,
+        "maxLines": 2,
+        "allInside": true,
+        "allBelow": true
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 1.5,
+      "group": "original",
+      "screen": "Legislature",
+      "expectedCssWidth": 853,
+      "viewport": {
+        "innerWidth": 853,
+        "innerHeight": 480,
+        "dpr": 1.5,
+        "clientWidth": 853
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 409,
+      "stateSame": true,
+      "rndSame": true,
+      "legislature": {
+        "headH": 115.7,
+        "agendaH": 264.2,
+        "floorTop": 619.6,
+        "guidanceVisible": true,
+        "guidanceText": "Work the legislation you have introduced, or draft a new proposal. A vote or signature is never guaranteed."
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 1.5,
+      "group": "original",
+      "screen": "News",
+      "expectedCssWidth": 853,
+      "viewport": {
+        "innerWidth": 853,
+        "innerHeight": 480,
+        "dpr": 1.5,
+        "clientWidth": 853
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 409,
+      "stateSame": true,
+      "rndSame": true,
+      "press": {
+        "grid": "grid",
+        "items": 6,
+        "overlap": 0,
+        "columns": 1,
+        "leadTop": 703.1
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 1.5,
+      "group": "foundation",
+      "screen": "Office",
+      "expectedCssWidth": 853,
+      "viewport": {
+        "innerWidth": 853,
+        "innerHeight": 480,
+        "dpr": 1.5,
+        "clientWidth": 853
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 431,
+      "stateSame": true,
+      "rndSame": true,
+      "office": {
+        "press": [
+          "Prices run 2.7% inflation, −0.1% from migration, −2.0% from mortgage rates (8.0%), −3.5% from the supply of homes (stock index 1.01, vacancy 7.0%), minus pay growth.",
+          "Employment in Hospitality & services grew 10.1% in a year, helped by fat margins. Wages there are rising and skilled workers are scarce."
+        ],
+        "moved": 0,
+        "gapAbs": 165,
+        "allVisible": true
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 1.5,
+      "group": "foundation",
+      "screen": "State",
+      "expectedCssWidth": 853,
+      "viewport": {
+        "innerWidth": 853,
+        "innerHeight": 480,
+        "dpr": 1.5,
+        "clientWidth": 853
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 431,
+      "stateSame": true,
+      "rndSame": true,
+      "national": {
+        "head": true,
+        "painted": true,
+        "headH": 143.8
+      },
+      "nationalChart": {
+        "overflow": 0,
+        "sample": [],
+        "rankMismatch": 0,
+        "energyViewBox": null,
+        "historyViewBox": null,
+        "units": null
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 1.5,
+      "group": "foundation",
+      "screen": "Energy",
+      "expectedCssWidth": 853,
+      "viewport": {
+        "innerWidth": 853,
+        "innerHeight": 480,
+        "dpr": 1.5,
+        "clientWidth": 853
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 431,
+      "stateSame": true,
+      "rndSame": true,
+      "nationalChart": {
+        "overflow": 0,
+        "sample": [],
+        "rankMismatch": 0,
+        "energyViewBox": "0 0 584 316",
+        "historyViewBox": null,
+        "units": {
+          "generation": true,
+          "price": true,
+          "naturalGas": true
+        }
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 1.5,
+      "group": "foundation",
+      "screen": "History",
+      "expectedCssWidth": 853,
+      "viewport": {
+        "innerWidth": 853,
+        "innerHeight": 480,
+        "dpr": 1.5,
+        "clientWidth": 853
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 431,
+      "stateSame": true,
+      "rndSame": true,
+      "nationalChart": {
+        "overflow": 0,
+        "sample": [],
+        "rankMismatch": 0,
+        "energyViewBox": null,
+        "historyViewBox": "0 0 1000 232",
+        "units": null
+      },
+      "yourRecord": {
+        "present": true,
+        "right": 802.2,
+        "left": 643.7,
+        "vw": 853,
+        "fits": true
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 2,
+      "group": "original",
+      "screen": "Elections",
+      "expectedCssWidth": 640,
+      "viewport": {
+        "innerWidth": 640,
+        "innerHeight": 360,
+        "dpr": 2,
+        "clientWidth": 640
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 289,
+      "stateSame": true,
+      "rndSame": true,
+      "elections": {
+        "count": 4,
+        "minTextWidth": 490.3333435058594,
+        "maxLines": 2,
+        "allInside": true,
+        "allBelow": true
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 2,
+      "group": "original",
+      "screen": "Legislature",
+      "expectedCssWidth": 640,
+      "viewport": {
+        "innerWidth": 640,
+        "innerHeight": 360,
+        "dpr": 2,
+        "clientWidth": 640
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 289,
+      "stateSame": true,
+      "rndSame": true,
+      "legislature": {
+        "headH": 130,
+        "agendaH": 259.5,
+        "floorTop": 631.5,
+        "guidanceVisible": true,
+        "guidanceText": "Work the legislation you have introduced, or draft a new proposal. A vote or signature is never guaranteed."
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 2,
+      "group": "original",
+      "screen": "News",
+      "expectedCssWidth": 640,
+      "viewport": {
+        "innerWidth": 640,
+        "innerHeight": 360,
+        "dpr": 2,
+        "clientWidth": 640
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 289,
+      "stateSame": true,
+      "rndSame": true,
+      "press": {
+        "grid": "grid",
+        "items": 6,
+        "overlap": 0,
+        "columns": 1,
+        "leadTop": 786.7
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 2,
+      "group": "foundation",
+      "screen": "Office",
+      "expectedCssWidth": 640,
+      "viewport": {
+        "innerWidth": 640,
+        "innerHeight": 360,
+        "dpr": 2,
+        "clientWidth": 640
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 292,
+      "stateSame": true,
+      "rndSame": true,
+      "office": {
+        "press": [
+          "Prices run 2.7% inflation, −0.1% from migration, −2.0% from mortgage rates (8.0%), −3.5% from the supply of homes (stock index 1.01, vacancy 7.0%), minus pay growth.",
+          "Employment in Hospitality & services grew 10.1% in a year, helped by fat margins. Wages there are rising and skilled workers are scarce."
+        ],
+        "moved": 0,
+        "gapAbs": 105,
+        "allVisible": true
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 2,
+      "group": "foundation",
+      "screen": "State",
+      "expectedCssWidth": 640,
+      "viewport": {
+        "innerWidth": 640,
+        "innerHeight": 360,
+        "dpr": 2,
+        "clientWidth": 640
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 292,
+      "stateSame": true,
+      "rndSame": true,
+      "national": {
+        "head": true,
+        "painted": true,
+        "headH": 206
+      },
+      "nationalChart": {
+        "overflow": 0,
+        "sample": [],
+        "rankMismatch": 0,
+        "energyViewBox": null,
+        "historyViewBox": null,
+        "units": null
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 2,
+      "group": "foundation",
+      "screen": "Energy",
+      "expectedCssWidth": 640,
+      "viewport": {
+        "innerWidth": 640,
+        "innerHeight": 360,
+        "dpr": 2,
+        "clientWidth": 640
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 292,
+      "stateSame": true,
+      "rndSame": true,
+      "nationalChart": {
+        "overflow": 0,
+        "sample": [],
+        "rankMismatch": 0,
+        "energyViewBox": "0 0 584 316",
+        "historyViewBox": null,
+        "units": {
+          "generation": true,
+          "price": true,
+          "naturalGas": true
+        }
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "zoom": 2,
+      "group": "foundation",
+      "screen": "History",
+      "expectedCssWidth": 640,
+      "viewport": {
+        "innerWidth": 640,
+        "innerHeight": 360,
+        "dpr": 2,
+        "clientWidth": 640
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 292,
+      "stateSame": true,
+      "rndSame": true,
+      "nationalChart": {
+        "overflow": 0,
+        "sample": [],
+        "rankMismatch": 0,
+        "energyViewBox": null,
+        "historyViewBox": "0 0 1000 232",
+        "units": null
+      },
+      "yourRecord": {
+        "present": true,
+        "right": 247.7,
+        "left": 89,
+        "vw": 640,
+        "fits": true
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 1.25,
+      "group": "original",
+      "screen": "Elections",
+      "expectedCssWidth": 1152,
+      "viewport": {
+        "innerWidth": 1152,
+        "innerHeight": 720,
+        "dpr": 1.25,
+        "clientWidth": 1152
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 650,
+      "stateSame": true,
+      "rndSame": true,
+      "elections": {
+        "count": 4,
+        "minTextWidth": 462.0917053222656,
+        "maxLines": 1,
+        "allInside": true,
+        "allBelow": true
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 1.25,
+      "group": "original",
+      "screen": "Legislature",
+      "expectedCssWidth": 1152,
+      "viewport": {
+        "innerWidth": 1152,
+        "innerHeight": 720,
+        "dpr": 1.25,
+        "clientWidth": 1152
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 650,
+      "stateSame": true,
+      "rndSame": true,
+      "legislature": {
+        "headH": 81,
+        "agendaH": 183.1,
+        "floorTop": 515.6,
+        "guidanceVisible": true,
+        "guidanceText": "Work the legislation you have introduced, or draft a new proposal. A vote or signature is never guaranteed."
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 1.25,
+      "group": "original",
+      "screen": "News",
+      "expectedCssWidth": 1152,
+      "viewport": {
+        "innerWidth": 1152,
+        "innerHeight": 720,
+        "dpr": 1.25,
+        "clientWidth": 1152
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 650,
+      "stateSame": true,
+      "rndSame": true,
+      "press": {
+        "grid": "grid",
+        "items": 6,
+        "overlap": 0,
+        "columns": 2,
+        "leadTop": 687
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 1.25,
+      "group": "foundation",
+      "screen": "Office",
+      "expectedCssWidth": 1152,
+      "viewport": {
+        "innerWidth": 1152,
+        "innerHeight": 720,
+        "dpr": 1.25,
+        "clientWidth": 1152
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 671,
+      "stateSame": true,
+      "rndSame": true,
+      "office": {
+        "press": [
+          "Prices run 2.7% inflation, −0.1% from migration, −2.0% from mortgage rates (8.0%), −3.5% from the supply of homes (stock index 1.01, vacancy 7.0%), minus pay growth.",
+          "Employment in Hospitality & services grew 10.1% in a year, helped by fat margins. Wages there are rising and skilled workers are scarce."
+        ],
+        "moved": 1,
+        "gapAbs": 117,
+        "allVisible": true
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 1.25,
+      "group": "foundation",
+      "screen": "State",
+      "expectedCssWidth": 1152,
+      "viewport": {
+        "innerWidth": 1152,
+        "innerHeight": 720,
+        "dpr": 1.25,
+        "clientWidth": 1152
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 671,
+      "stateSame": true,
+      "rndSame": true,
+      "national": {
+        "head": true,
+        "painted": true,
+        "headH": 128
+      },
+      "nationalChart": {
+        "overflow": 0,
+        "sample": [],
+        "rankMismatch": 0,
+        "energyViewBox": null,
+        "historyViewBox": null,
+        "units": null
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 1.25,
+      "group": "foundation",
+      "screen": "Energy",
+      "expectedCssWidth": 1152,
+      "viewport": {
+        "innerWidth": 1152,
+        "innerHeight": 720,
+        "dpr": 1.25,
+        "clientWidth": 1152
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 671,
+      "stateSame": true,
+      "rndSame": true,
+      "nationalChart": {
+        "overflow": 0,
+        "sample": [],
+        "rankMismatch": 0,
+        "energyViewBox": "0 0 584 316",
+        "historyViewBox": null,
+        "units": {
+          "generation": true,
+          "price": true,
+          "naturalGas": true
+        }
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 1.25,
+      "group": "foundation",
+      "screen": "History",
+      "expectedCssWidth": 1152,
+      "viewport": {
+        "innerWidth": 1152,
+        "innerHeight": 720,
+        "dpr": 1.25,
+        "clientWidth": 1152
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 671,
+      "stateSame": true,
+      "rndSame": true,
+      "nationalChart": {
+        "overflow": 0,
+        "sample": [],
+        "rankMismatch": 0,
+        "energyViewBox": null,
+        "historyViewBox": "0 0 1000 232",
+        "units": null
+      },
+      "yourRecord": {
+        "present": true,
+        "right": 731.3,
+        "left": 573.6,
+        "vw": 1152,
+        "fits": true
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 1.5,
+      "group": "original",
+      "screen": "Elections",
+      "expectedCssWidth": 960,
+      "viewport": {
+        "innerWidth": 960,
+        "innerHeight": 600,
+        "dpr": 1.5,
+        "clientWidth": 960
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 529,
+      "stateSame": true,
+      "rndSame": true,
+      "elections": {
+        "count": 4,
+        "minTextWidth": 373.22222900390625,
+        "maxLines": 2,
+        "allInside": true,
+        "allBelow": true
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 1.5,
+      "group": "original",
+      "screen": "Legislature",
+      "expectedCssWidth": 960,
+      "viewport": {
+        "innerWidth": 960,
+        "innerHeight": 600,
+        "dpr": 1.5,
+        "clientWidth": 960
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 529,
+      "stateSame": true,
+      "rndSame": true,
+      "legislature": {
+        "headH": 81.9,
+        "agendaH": 230.5,
+        "floorTop": 585.8,
+        "guidanceVisible": true,
+        "guidanceText": "Work the legislation you have introduced, or draft a new proposal. A vote or signature is never guaranteed."
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 1.5,
+      "group": "original",
+      "screen": "News",
+      "expectedCssWidth": 960,
+      "viewport": {
+        "innerWidth": 960,
+        "innerHeight": 600,
+        "dpr": 1.5,
+        "clientWidth": 960
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 529,
+      "stateSame": true,
+      "rndSame": true,
+      "press": {
+        "grid": "grid",
+        "items": 6,
+        "overlap": 0,
+        "columns": 2,
+        "leadTop": 697.1
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 1.5,
+      "group": "foundation",
+      "screen": "Office",
+      "expectedCssWidth": 960,
+      "viewport": {
+        "innerWidth": 960,
+        "innerHeight": 600,
+        "dpr": 1.5,
+        "clientWidth": 960
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 551,
+      "stateSame": true,
+      "rndSame": true,
+      "office": {
+        "press": [
+          "Prices run 2.7% inflation, −0.1% from migration, −2.0% from mortgage rates (8.0%), −3.5% from the supply of homes (stock index 1.01, vacancy 7.0%), minus pay growth.",
+          "Employment in Hospitality & services grew 10.1% in a year, helped by fat margins. Wages there are rising and skilled workers are scarce."
+        ],
+        "moved": 0,
+        "gapAbs": 182,
+        "allVisible": true
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 1.5,
+      "group": "foundation",
+      "screen": "State",
+      "expectedCssWidth": 960,
+      "viewport": {
+        "innerWidth": 960,
+        "innerHeight": 600,
+        "dpr": 1.5,
+        "clientWidth": 960
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 551,
+      "stateSame": true,
+      "rndSame": true,
+      "national": {
+        "head": true,
+        "painted": true,
+        "headH": 143.8
+      },
+      "nationalChart": {
+        "overflow": 0,
+        "sample": [],
+        "rankMismatch": 0,
+        "energyViewBox": null,
+        "historyViewBox": null,
+        "units": null
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 1.5,
+      "group": "foundation",
+      "screen": "Energy",
+      "expectedCssWidth": 960,
+      "viewport": {
+        "innerWidth": 960,
+        "innerHeight": 600,
+        "dpr": 1.5,
+        "clientWidth": 960
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 551,
+      "stateSame": true,
+      "rndSame": true,
+      "nationalChart": {
+        "overflow": 0,
+        "sample": [],
+        "rankMismatch": 0,
+        "energyViewBox": "0 0 584 316",
+        "historyViewBox": null,
+        "units": {
+          "generation": true,
+          "price": true,
+          "naturalGas": true
+        }
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 1.5,
+      "group": "foundation",
+      "screen": "History",
+      "expectedCssWidth": 960,
+      "viewport": {
+        "innerWidth": 960,
+        "innerHeight": 600,
+        "dpr": 1.5,
+        "clientWidth": 960
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 551,
+      "stateSame": true,
+      "rndSame": true,
+      "nationalChart": {
+        "overflow": 0,
+        "sample": [],
+        "rankMismatch": 0,
+        "energyViewBox": null,
+        "historyViewBox": "0 0 1000 232",
+        "units": null
+      },
+      "yourRecord": {
+        "present": true,
+        "right": 908.9,
+        "left": 750.3,
+        "vw": 960,
+        "fits": true
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 2,
+      "group": "original",
+      "screen": "Elections",
+      "expectedCssWidth": 720,
+      "viewport": {
+        "innerWidth": 720,
+        "innerHeight": 450,
+        "dpr": 2,
+        "clientWidth": 720
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 379,
+      "stateSame": true,
+      "rndSame": true,
+      "elections": {
+        "count": 4,
+        "minTextWidth": 546.3333740234375,
+        "maxLines": 1,
+        "allInside": true,
+        "allBelow": true
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 2,
+      "group": "original",
+      "screen": "Legislature",
+      "expectedCssWidth": 720,
+      "viewport": {
+        "innerWidth": 720,
+        "innerHeight": 450,
+        "dpr": 2,
+        "clientWidth": 720
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 379,
+      "stateSame": true,
+      "rndSame": true,
+      "legislature": {
+        "headH": 89.1,
+        "agendaH": 218.6,
+        "floorTop": 577.4,
+        "guidanceVisible": true,
+        "guidanceText": "Work the legislation you have introduced, or draft a new proposal. A vote or signature is never guaranteed."
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 2,
+      "group": "original",
+      "screen": "News",
+      "expectedCssWidth": 720,
+      "viewport": {
+        "innerWidth": 720,
+        "innerHeight": 450,
+        "dpr": 2,
+        "clientWidth": 720
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 379,
+      "stateSame": true,
+      "rndSame": true,
+      "press": {
+        "grid": "grid",
+        "items": 6,
+        "overlap": 0,
+        "columns": 1,
+        "leadTop": 788.1
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 2,
+      "group": "foundation",
+      "screen": "Office",
+      "expectedCssWidth": 720,
+      "viewport": {
+        "innerWidth": 720,
+        "innerHeight": 450,
+        "dpr": 2,
+        "clientWidth": 720
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 401,
+      "stateSame": true,
+      "rndSame": true,
+      "office": {
+        "press": [
+          "Prices run 2.7% inflation, −0.1% from migration, −2.0% from mortgage rates (8.0%), −3.5% from the supply of homes (stock index 1.01, vacancy 7.0%), minus pay growth.",
+          "Employment in Hospitality & services grew 10.1% in a year, helped by fat margins. Wages there are rising and skilled workers are scarce."
+        ],
+        "moved": 0,
+        "gapAbs": 226,
+        "allVisible": true
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 2,
+      "group": "foundation",
+      "screen": "State",
+      "expectedCssWidth": 720,
+      "viewport": {
+        "innerWidth": 720,
+        "innerHeight": 450,
+        "dpr": 2,
+        "clientWidth": 720
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 401,
+      "stateSame": true,
+      "rndSame": true,
+      "national": {
+        "head": true,
+        "painted": true,
+        "headH": 206
+      },
+      "nationalChart": {
+        "overflow": 0,
+        "sample": [],
+        "rankMismatch": 0,
+        "energyViewBox": null,
+        "historyViewBox": null,
+        "units": null
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 2,
+      "group": "foundation",
+      "screen": "Energy",
+      "expectedCssWidth": 720,
+      "viewport": {
+        "innerWidth": 720,
+        "innerHeight": 450,
+        "dpr": 2,
+        "clientWidth": 720
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 401,
+      "stateSame": true,
+      "rndSame": true,
+      "nationalChart": {
+        "overflow": 0,
+        "sample": [],
+        "rankMismatch": 0,
+        "energyViewBox": "0 0 584 316",
+        "historyViewBox": null,
+        "units": {
+          "generation": true,
+          "price": true,
+          "naturalGas": true
+        }
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "zoom": 2,
+      "group": "foundation",
+      "screen": "History",
+      "expectedCssWidth": 720,
+      "viewport": {
+        "innerWidth": 720,
+        "innerHeight": 450,
+        "dpr": 2,
+        "clientWidth": 720
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 401,
+      "stateSame": true,
+      "rndSame": true,
+      "nationalChart": {
+        "overflow": 0,
+        "sample": [],
+        "rankMismatch": 0,
+        "energyViewBox": null,
+        "historyViewBox": "0 0 1000 232",
+        "units": null
+      },
+      "yourRecord": {
+        "present": true,
+        "right": 675,
+        "left": 516.3,
+        "vw": 720,
+        "fits": true
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 1.25,
+      "group": "original",
+      "screen": "Elections",
+      "expectedCssWidth": 1536,
+      "viewport": {
+        "innerWidth": 1536,
+        "innerHeight": 864,
+        "dpr": 1.25,
+        "clientWidth": 1536
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 794,
+      "stateSame": true,
+      "rndSame": true,
+      "elections": {
+        "count": 4,
+        "minTextWidth": 328.2166748046875,
+        "maxLines": 2,
+        "allInside": true,
+        "allBelow": true
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 1.25,
+      "group": "original",
+      "screen": "Legislature",
+      "expectedCssWidth": 1536,
+      "viewport": {
+        "innerWidth": 1536,
+        "innerHeight": 864,
+        "dpr": 1.25,
+        "clientWidth": 1536
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 794,
+      "stateSame": true,
+      "rndSame": true,
+      "legislature": {
+        "headH": 54.3,
+        "agendaH": 156.5,
+        "floorTop": 472.7,
+        "guidanceVisible": true,
+        "guidanceText": "Work the legislation you have introduced, or draft a new proposal. A vote or signature is never guaranteed."
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 1.25,
+      "group": "original",
+      "screen": "News",
+      "expectedCssWidth": 1536,
+      "viewport": {
+        "innerWidth": 1536,
+        "innerHeight": 864,
+        "dpr": 1.25,
+        "clientWidth": 1536
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 794,
+      "stateSame": true,
+      "rndSame": true,
+      "press": {
+        "grid": "grid",
+        "items": 6,
+        "overlap": 0,
+        "columns": 2,
+        "leadTop": 668
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 1.25,
+      "group": "foundation",
+      "screen": "Office",
+      "expectedCssWidth": 1536,
+      "viewport": {
+        "innerWidth": 1536,
+        "innerHeight": 864,
+        "dpr": 1.25,
+        "clientWidth": 1536
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 815,
+      "stateSame": true,
+      "rndSame": true,
+      "office": {
+        "press": [
+          "Prices run 2.7% inflation, −0.1% from migration, −2.0% from mortgage rates (8.0%), −3.5% from the supply of homes (stock index 1.01, vacancy 7.0%), minus pay growth.",
+          "Employment in Hospitality & services grew 10.1% in a year, helped by fat margins. Wages there are rising and skilled workers are scarce."
+        ],
+        "moved": 1,
+        "gapAbs": 197,
+        "allVisible": true
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 1.25,
+      "group": "foundation",
+      "screen": "State",
+      "expectedCssWidth": 1536,
+      "viewport": {
+        "innerWidth": 1536,
+        "innerHeight": 864,
+        "dpr": 1.25,
+        "clientWidth": 1536
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 815,
+      "stateSame": true,
+      "rndSame": true,
+      "national": {
+        "head": true,
+        "painted": true,
+        "headH": 128
+      },
+      "nationalChart": {
+        "overflow": 0,
+        "sample": [],
+        "rankMismatch": 0,
+        "energyViewBox": null,
+        "historyViewBox": null,
+        "units": null
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 1.25,
+      "group": "foundation",
+      "screen": "Energy",
+      "expectedCssWidth": 1536,
+      "viewport": {
+        "innerWidth": 1536,
+        "innerHeight": 864,
+        "dpr": 1.25,
+        "clientWidth": 1536
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 815,
+      "stateSame": true,
+      "rndSame": true,
+      "nationalChart": {
+        "overflow": 0,
+        "sample": [],
+        "rankMismatch": 0,
+        "energyViewBox": "0 0 584 316",
+        "historyViewBox": null,
+        "units": {
+          "generation": true,
+          "price": true,
+          "naturalGas": true
+        }
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 1.25,
+      "group": "foundation",
+      "screen": "History",
+      "expectedCssWidth": 1536,
+      "viewport": {
+        "innerWidth": 1536,
+        "innerHeight": 864,
+        "dpr": 1.25,
+        "clientWidth": 1536
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 815,
+      "stateSame": true,
+      "rndSame": true,
+      "nationalChart": {
+        "overflow": 0,
+        "sample": [],
+        "rankMismatch": 0,
+        "energyViewBox": null,
+        "historyViewBox": "0 0 1000 232",
+        "units": null
+      },
+      "yourRecord": {
+        "present": true,
+        "right": 971,
+        "left": 813.3,
+        "vw": 1536,
+        "fits": true
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 1.5,
+      "group": "original",
+      "screen": "Elections",
+      "expectedCssWidth": 1280,
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 720,
+        "dpr": 1.5,
+        "clientWidth": 1280
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 649,
+      "stateSame": true,
+      "rndSame": true,
+      "elections": {
+        "count": 4,
+        "minTextWidth": 539.7152709960938,
+        "maxLines": 1,
+        "allInside": true,
+        "allBelow": true
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 1.5,
+      "group": "original",
+      "screen": "Legislature",
+      "expectedCssWidth": 1280,
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 720,
+        "dpr": 1.5,
+        "clientWidth": 1280
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 649,
+      "stateSame": true,
+      "rndSame": true,
+      "legislature": {
+        "headH": 64.4,
+        "agendaH": 168,
+        "floorTop": 483.1,
+        "guidanceVisible": true,
+        "guidanceText": "Work the legislation you have introduced, or draft a new proposal. A vote or signature is never guaranteed."
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 1.5,
+      "group": "original",
+      "screen": "News",
+      "expectedCssWidth": 1280,
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 720,
+        "dpr": 1.5,
+        "clientWidth": 1280
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 649,
+      "stateSame": true,
+      "rndSame": true,
+      "press": {
+        "grid": "grid",
+        "items": 6,
+        "overlap": 0,
+        "columns": 2,
+        "leadTop": 672.2
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 1.5,
+      "group": "foundation",
+      "screen": "Office",
+      "expectedCssWidth": 1280,
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 720,
+        "dpr": 1.5,
+        "clientWidth": 1280
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 671,
+      "stateSame": true,
+      "rndSame": true,
+      "office": {
+        "press": [
+          "Prices run 2.7% inflation, −0.1% from migration, −2.0% from mortgage rates (8.0%), −3.5% from the supply of homes (stock index 1.01, vacancy 7.0%), minus pay growth.",
+          "Employment in Hospitality & services grew 10.1% in a year, helped by fat margins. Wages there are rising and skilled workers are scarce."
+        ],
+        "moved": 1,
+        "gapAbs": 81,
+        "allVisible": true
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 1.5,
+      "group": "foundation",
+      "screen": "State",
+      "expectedCssWidth": 1280,
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 720,
+        "dpr": 1.5,
+        "clientWidth": 1280
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 671,
+      "stateSame": true,
+      "rndSame": true,
+      "national": {
+        "head": true,
+        "painted": true,
+        "headH": 128
+      },
+      "nationalChart": {
+        "overflow": 0,
+        "sample": [],
+        "rankMismatch": 0,
+        "energyViewBox": null,
+        "historyViewBox": null,
+        "units": null
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 1.5,
+      "group": "foundation",
+      "screen": "Energy",
+      "expectedCssWidth": 1280,
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 720,
+        "dpr": 1.5,
+        "clientWidth": 1280
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 671,
+      "stateSame": true,
+      "rndSame": true,
+      "nationalChart": {
+        "overflow": 0,
+        "sample": [],
+        "rankMismatch": 0,
+        "energyViewBox": "0 0 584 316",
+        "historyViewBox": null,
+        "units": {
+          "generation": true,
+          "price": true,
+          "naturalGas": true
+        }
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 1.5,
+      "group": "foundation",
+      "screen": "History",
+      "expectedCssWidth": 1280,
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 720,
+        "dpr": 1.5,
+        "clientWidth": 1280
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 671,
+      "stateSame": true,
+      "rndSame": true,
+      "nationalChart": {
+        "overflow": 0,
+        "sample": [],
+        "rankMismatch": 0,
+        "energyViewBox": null,
+        "historyViewBox": "0 0 1000 232",
+        "units": null
+      },
+      "yourRecord": {
+        "present": true,
+        "right": 810,
+        "left": 651.4,
+        "vw": 1280,
+        "fits": true
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 2,
+      "group": "original",
+      "screen": "Elections",
+      "expectedCssWidth": 960,
+      "viewport": {
+        "innerWidth": 960,
+        "innerHeight": 540,
+        "dpr": 2,
+        "clientWidth": 960
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 469,
+      "stateSame": true,
+      "rndSame": true,
+      "elections": {
+        "count": 4,
+        "minTextWidth": 374.16668701171875,
+        "maxLines": 2,
+        "allInside": true,
+        "allBelow": true
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 2,
+      "group": "original",
+      "screen": "Legislature",
+      "expectedCssWidth": 960,
+      "viewport": {
+        "innerWidth": 960,
+        "innerHeight": 540,
+        "dpr": 2,
+        "clientWidth": 960
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 469,
+      "stateSame": true,
+      "rndSame": true,
+      "legislature": {
+        "headH": 82,
+        "agendaH": 211.5,
+        "floorTop": 567.4,
+        "guidanceVisible": true,
+        "guidanceText": "Work the legislation you have introduced, or draft a new proposal. A vote or signature is never guaranteed."
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 2,
+      "group": "original",
+      "screen": "News",
+      "expectedCssWidth": 960,
+      "viewport": {
+        "innerWidth": 960,
+        "innerHeight": 540,
+        "dpr": 2,
+        "clientWidth": 960
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 469,
+      "stateSame": true,
+      "rndSame": true,
+      "press": {
+        "grid": "grid",
+        "items": 6,
+        "overlap": 0,
+        "columns": 2,
+        "leadTop": 698.7
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 2,
+      "group": "foundation",
+      "screen": "Office",
+      "expectedCssWidth": 960,
+      "viewport": {
+        "innerWidth": 960,
+        "innerHeight": 540,
+        "dpr": 2,
+        "clientWidth": 960
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 491,
+      "stateSame": true,
+      "rndSame": true,
+      "office": {
+        "press": [
+          "Prices run 2.7% inflation, −0.1% from migration, −2.0% from mortgage rates (8.0%), −3.5% from the supply of homes (stock index 1.01, vacancy 7.0%), minus pay growth.",
+          "Employment in Hospitality & services grew 10.1% in a year, helped by fat margins. Wages there are rising and skilled workers are scarce."
+        ],
+        "moved": 0,
+        "gapAbs": 182,
+        "allVisible": true
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 2,
+      "group": "foundation",
+      "screen": "State",
+      "expectedCssWidth": 960,
+      "viewport": {
+        "innerWidth": 960,
+        "innerHeight": 540,
+        "dpr": 2,
+        "clientWidth": 960
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 491,
+      "stateSame": true,
+      "rndSame": true,
+      "national": {
+        "head": true,
+        "painted": true,
+        "headH": 144
+      },
+      "nationalChart": {
+        "overflow": 0,
+        "sample": [],
+        "rankMismatch": 0,
+        "energyViewBox": null,
+        "historyViewBox": null,
+        "units": null
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 2,
+      "group": "foundation",
+      "screen": "Energy",
+      "expectedCssWidth": 960,
+      "viewport": {
+        "innerWidth": 960,
+        "innerHeight": 540,
+        "dpr": 2,
+        "clientWidth": 960
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 491,
+      "stateSame": true,
+      "rndSame": true,
+      "nationalChart": {
+        "overflow": 0,
+        "sample": [],
+        "rankMismatch": 0,
+        "energyViewBox": "0 0 584 316",
+        "historyViewBox": null,
+        "units": {
+          "generation": true,
+          "price": true,
+          "naturalGas": true
+        }
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "zoom": 2,
+      "group": "foundation",
+      "screen": "History",
+      "expectedCssWidth": 960,
+      "viewport": {
+        "innerWidth": 960,
+        "innerHeight": 540,
+        "dpr": 2,
+        "clientWidth": 960
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 491,
+      "stateSame": true,
+      "rndSame": true,
+      "nationalChart": {
+        "overflow": 0,
+        "sample": [],
+        "rankMismatch": 0,
+        "energyViewBox": null,
+        "historyViewBox": "0 0 1000 232",
+        "units": null
+      },
+      "yourRecord": {
+        "present": true,
+        "right": 911.3,
+        "left": 752.7,
+        "vw": 960,
+        "fits": true
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 1.25,
+      "group": "original",
+      "screen": "Elections",
+      "expectedCssWidth": 2048,
+      "viewport": {
+        "innerWidth": 2048,
+        "innerHeight": 1280,
+        "dpr": 1.25,
+        "clientWidth": 2048
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 1204,
+      "stateSame": true,
+      "rndSame": true,
+      "elections": {
+        "count": 4,
+        "minTextWidth": 474.5333557128906,
+        "maxLines": 2,
+        "allInside": true,
+        "allBelow": true
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 1.25,
+      "group": "original",
+      "screen": "Legislature",
+      "expectedCssWidth": 2048,
+      "viewport": {
+        "innerWidth": 2048,
+        "innerHeight": 1280,
+        "dpr": 1.25,
+        "clientWidth": 2048
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 1204,
+      "stateSame": true,
+      "rndSame": true,
+      "legislature": {
+        "headH": 58.5,
+        "agendaH": 169.4,
+        "floorTop": 514,
+        "guidanceVisible": true,
+        "guidanceText": "Work the legislation you have introduced, or draft a new proposal. A vote or signature is never guaranteed."
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 1.25,
+      "group": "original",
+      "screen": "News",
+      "expectedCssWidth": 2048,
+      "viewport": {
+        "innerWidth": 2048,
+        "innerHeight": 1280,
+        "dpr": 1.25,
+        "clientWidth": 2048
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 1204,
+      "stateSame": true,
+      "rndSame": true,
+      "press": {
+        "grid": "grid",
+        "items": 6,
+        "overlap": 0,
+        "columns": 2,
+        "leadTop": 682.7
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 1.25,
+      "group": "foundation",
+      "screen": "Office",
+      "expectedCssWidth": 2048,
+      "viewport": {
+        "innerWidth": 2048,
+        "innerHeight": 1280,
+        "dpr": 1.25,
+        "clientWidth": 2048
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 1228,
+      "stateSame": true,
+      "rndSame": true,
+      "office": {
+        "press": [
+          "Prices run 2.7% inflation, −0.1% from migration, −2.0% from mortgage rates (8.0%), −3.5% from the supply of homes (stock index 1.01, vacancy 7.0%), minus pay growth.",
+          "Employment in Hospitality & services grew 10.1% in a year, helped by fat margins. Wages there are rising and skilled workers are scarce."
+        ],
+        "moved": 1,
+        "gapAbs": 226,
+        "allVisible": true
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 1.25,
+      "group": "foundation",
+      "screen": "State",
+      "expectedCssWidth": 2048,
+      "viewport": {
+        "innerWidth": 2048,
+        "innerHeight": 1280,
+        "dpr": 1.25,
+        "clientWidth": 2048
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 1228,
+      "stateSame": true,
+      "rndSame": true,
+      "national": {
+        "head": true,
+        "painted": true,
+        "headH": 136.6
+      },
+      "nationalChart": {
+        "overflow": 0,
+        "sample": [],
+        "rankMismatch": 0,
+        "energyViewBox": null,
+        "historyViewBox": null,
+        "units": null
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 1.25,
+      "group": "foundation",
+      "screen": "Energy",
+      "expectedCssWidth": 2048,
+      "viewport": {
+        "innerWidth": 2048,
+        "innerHeight": 1280,
+        "dpr": 1.25,
+        "clientWidth": 2048
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 1228,
+      "stateSame": true,
+      "rndSame": true,
+      "nationalChart": {
+        "overflow": 0,
+        "sample": [],
+        "rankMismatch": 0,
+        "energyViewBox": "0 0 584 316",
+        "historyViewBox": null,
+        "units": {
+          "generation": true,
+          "price": true,
+          "naturalGas": true
+        }
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 1.25,
+      "group": "foundation",
+      "screen": "History",
+      "expectedCssWidth": 2048,
+      "viewport": {
+        "innerWidth": 2048,
+        "innerHeight": 1280,
+        "dpr": 1.25,
+        "clientWidth": 2048
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 1228,
+      "stateSame": true,
+      "rndSame": true,
+      "nationalChart": {
+        "overflow": 0,
+        "sample": [],
+        "rankMismatch": 0,
+        "energyViewBox": null,
+        "historyViewBox": "0 0 1000 232",
+        "units": null
+      },
+      "yourRecord": {
+        "present": true,
+        "right": 1296.9,
+        "left": 1127.3,
+        "vw": 2048,
+        "fits": true
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 1.5,
+      "group": "original",
+      "screen": "Elections",
+      "expectedCssWidth": 1707,
+      "viewport": {
+        "innerWidth": 1706,
+        "innerHeight": 1066,
+        "dpr": 1.5,
+        "clientWidth": 1706
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 996,
+      "stateSame": true,
+      "rndSame": true,
+      "elections": {
+        "count": 4,
+        "minTextWidth": 379.6736145019531,
+        "maxLines": 2,
+        "allInside": true,
+        "allBelow": true
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 1.5,
+      "group": "original",
+      "screen": "Legislature",
+      "expectedCssWidth": 1707,
+      "viewport": {
+        "innerWidth": 1706,
+        "innerHeight": 1066,
+        "dpr": 1.5,
+        "clientWidth": 1706
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 996,
+      "stateSame": true,
+      "rndSame": true,
+      "legislature": {
+        "headH": 54.7,
+        "agendaH": 158.2,
+        "floorTop": 480.6,
+        "guidanceVisible": true,
+        "guidanceText": "Work the legislation you have introduced, or draft a new proposal. A vote or signature is never guaranteed."
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 1.5,
+      "group": "original",
+      "screen": "News",
+      "expectedCssWidth": 1707,
+      "viewport": {
+        "innerWidth": 1706,
+        "innerHeight": 1066,
+        "dpr": 1.5,
+        "clientWidth": 1706
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 996,
+      "stateSame": true,
+      "rndSame": true,
+      "press": {
+        "grid": "grid",
+        "items": 6,
+        "overlap": 0,
+        "columns": 2,
+        "leadTop": 657.4
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 1.5,
+      "group": "foundation",
+      "screen": "Office",
+      "expectedCssWidth": 1707,
+      "viewport": {
+        "innerWidth": 1706,
+        "innerHeight": 1066,
+        "dpr": 1.5,
+        "clientWidth": 1706
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 1018,
+      "stateSame": true,
+      "rndSame": true,
+      "office": {
+        "press": [
+          "Prices run 2.7% inflation, −0.1% from migration, −2.0% from mortgage rates (8.0%), −3.5% from the supply of homes (stock index 1.01, vacancy 7.0%), minus pay growth.",
+          "Employment in Hospitality & services grew 10.1% in a year, helped by fat margins. Wages there are rising and skilled workers are scarce."
+        ],
+        "moved": 1,
+        "gapAbs": 231,
+        "allVisible": true
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 1.5,
+      "group": "foundation",
+      "screen": "State",
+      "expectedCssWidth": 1707,
+      "viewport": {
+        "innerWidth": 1706,
+        "innerHeight": 1066,
+        "dpr": 1.5,
+        "clientWidth": 1706
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 1018,
+      "stateSame": true,
+      "rndSame": true,
+      "national": {
+        "head": true,
+        "painted": true,
+        "headH": 128
+      },
+      "nationalChart": {
+        "overflow": 0,
+        "sample": [],
+        "rankMismatch": 0,
+        "energyViewBox": null,
+        "historyViewBox": null,
+        "units": null
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 1.5,
+      "group": "foundation",
+      "screen": "Energy",
+      "expectedCssWidth": 1707,
+      "viewport": {
+        "innerWidth": 1706,
+        "innerHeight": 1066,
+        "dpr": 1.5,
+        "clientWidth": 1706
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 1018,
+      "stateSame": true,
+      "rndSame": true,
+      "nationalChart": {
+        "overflow": 0,
+        "sample": [],
+        "rankMismatch": 0,
+        "energyViewBox": "0 0 584 316",
+        "historyViewBox": null,
+        "units": {
+          "generation": true,
+          "price": true,
+          "naturalGas": true
+        }
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 1.5,
+      "group": "foundation",
+      "screen": "History",
+      "expectedCssWidth": 1707,
+      "viewport": {
+        "innerWidth": 1706,
+        "innerHeight": 1066,
+        "dpr": 1.5,
+        "clientWidth": 1706
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 1018,
+      "stateSame": true,
+      "rndSame": true,
+      "nationalChart": {
+        "overflow": 0,
+        "sample": [],
+        "rankMismatch": 0,
+        "energyViewBox": null,
+        "historyViewBox": "0 0 1000 232",
+        "units": null
+      },
+      "yourRecord": {
+        "present": true,
+        "right": 1085.7,
+        "left": 927.2,
+        "vw": 1706,
+        "fits": true
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 2,
+      "group": "original",
+      "screen": "Elections",
+      "expectedCssWidth": 1280,
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 800,
+        "dpr": 2,
+        "clientWidth": 1280
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 729,
+      "stateSame": true,
+      "rndSame": true,
+      "elections": {
+        "count": 4,
+        "minTextWidth": 540.828125,
+        "maxLines": 1,
+        "allInside": true,
+        "allBelow": true
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 2,
+      "group": "original",
+      "screen": "Legislature",
+      "expectedCssWidth": 1280,
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 800,
+        "dpr": 2,
+        "clientWidth": 1280
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 729,
+      "stateSame": true,
+      "rndSame": true,
+      "legislature": {
+        "headH": 64.5,
+        "agendaH": 168.5,
+        "floorTop": 484.3,
+        "guidanceVisible": true,
+        "guidanceText": "Work the legislation you have introduced, or draft a new proposal. A vote or signature is never guaranteed."
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 2,
+      "group": "original",
+      "screen": "News",
+      "expectedCssWidth": 1280,
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 800,
+        "dpr": 2,
+        "clientWidth": 1280
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 729,
+      "stateSame": true,
+      "rndSame": true,
+      "press": {
+        "grid": "grid",
+        "items": 6,
+        "overlap": 0,
+        "columns": 2,
+        "leadTop": 673.8
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 2,
+      "group": "foundation",
+      "screen": "Office",
+      "expectedCssWidth": 1280,
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 800,
+        "dpr": 2,
+        "clientWidth": 1280
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 751,
+      "stateSame": true,
+      "rndSame": true,
+      "office": {
+        "press": [
+          "Prices run 2.7% inflation, −0.1% from migration, −2.0% from mortgage rates (8.0%), −3.5% from the supply of homes (stock index 1.01, vacancy 7.0%), minus pay growth.",
+          "Employment in Hospitality & services grew 10.1% in a year, helped by fat margins. Wages there are rising and skilled workers are scarce."
+        ],
+        "moved": 1,
+        "gapAbs": 61,
+        "allVisible": true
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 2,
+      "group": "foundation",
+      "screen": "State",
+      "expectedCssWidth": 1280,
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 800,
+        "dpr": 2,
+        "clientWidth": 1280
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 751,
+      "stateSame": true,
+      "rndSame": true,
+      "national": {
+        "head": true,
+        "painted": true,
+        "headH": 128
+      },
+      "nationalChart": {
+        "overflow": 0,
+        "sample": [],
+        "rankMismatch": 0,
+        "energyViewBox": null,
+        "historyViewBox": null,
+        "units": null
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 2,
+      "group": "foundation",
+      "screen": "Energy",
+      "expectedCssWidth": 1280,
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 800,
+        "dpr": 2,
+        "clientWidth": 1280
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 751,
+      "stateSame": true,
+      "rndSame": true,
+      "nationalChart": {
+        "overflow": 0,
+        "sample": [],
+        "rankMismatch": 0,
+        "energyViewBox": "0 0 584 316",
+        "historyViewBox": null,
+        "units": {
+          "generation": true,
+          "price": true,
+          "naturalGas": true
+        }
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    },
+    {
+      "size": [
+        2560,
+        1600
+      ],
+      "zoom": 2,
+      "group": "foundation",
+      "screen": "History",
+      "expectedCssWidth": 1280,
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 800,
+        "dpr": 2,
+        "clientWidth": 1280
+      },
+      "docOverflow": 0,
+      "mainOverflow": 0,
+      "clipped": 0,
+      "clippedSample": [],
+      "barTop": 751,
+      "stateSame": true,
+      "rndSame": true,
+      "nationalChart": {
+        "overflow": 0,
+        "sample": [],
+        "rankMismatch": 0,
+        "energyViewBox": null,
+        "historyViewBox": "0 0 1000 232",
+        "units": null
+      },
+      "yourRecord": {
+        "present": true,
+        "right": 811.4,
+        "left": 652.8,
+        "vw": 1280,
+        "fits": true
+      },
+      "axe": {
+        "violations": 0,
+        "details": []
+      },
+      "failures": []
+    }
+  ],
+  "failures": 0,
+  "axeViolations": 0,
+  "errors": []
+}

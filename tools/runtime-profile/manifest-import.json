@@ -1,0 +1,8 @@
+{
+  "schema": "republic.import-profile/1",
+  "parentSha256": "5fc111229b987c3ad87436100008113d411da6b7692ce77fc16cfc612a8ac5bc",
+  "overlays": {
+    "src/menu.js": "e446c1bb0f084f998950ffc457fb13339d42ec81b50dfc1acab38a26e9702e4b",
+    "src/save-browser.js": "5edaddfbb4396c07cd4ad966edc7a78bd3adfedcb80059c9d0956230e6b63f0c"
+  }
+}

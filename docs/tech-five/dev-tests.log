@@ -1,0 +1,27 @@
+✔ explicit changed test still selects only that test (2.002193ms)
+✔ delete test is not a successful no-op (0.259656ms)
+✔ machine-readable docs evidence and text source fail closed (0.887158ms)
+✔ prose docs change still bypasses unit suite (0.22207ms)
+✔ non-git working directory forces full suite (13.223994ms)
+✔ unborn git HEAD forces full suite (9.098719ms)
+✔ real tracked deletion forces remaining full suite (20.620625ms)
+✔ real staged rename preserves old and new paths (20.910346ms)
+✔ real clean git tree can still skip (19.811694ms)
+✔ tracked file with non-ASCII name stays intact (26.943903ms)
+✔ topic packet includes only relevant lesson, policy and actual status (2.507442ms)
+✔ scope overlap catches parent and child; no false prefix match (0.482586ms)
+✔ duplicate ids, invalid head and traversal rejected (9.717388ms)
+✔ local receipt must still match actual content (1.47543ms)
+✔ actual module and fixture dependency observation, prioritized not omitted (467.659113ms)
+✔ unmapped or stale graph falls back to all (314.351817ms)
+✔ missing, duplicate or fabricated dependency inventory falls back (191.106732ms)
+✔ collect refuses dirty or failed baseline (161.670464ms)
+✔ actual runner executes impacted first, then all remaining on pass; fails fast on a real regression (1004.081974ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2230.802

@@ -1,0 +1,832 @@
+{
+  "full": "pid75=1&ch80=1&ch79=on&ch76=on&ch70c=B&ch70h=A&ch67l=A&ch67s=B&ch59=on&ch59v=A&elx=1&ofx=1",
+  "errors": [],
+  "cases": [
+    {
+      "w": 1280,
+      "h": 720,
+      "before": {
+        "desk": false,
+        "rows": 0,
+        "above": 0,
+        "oldAbove": 2,
+        "mainOverflow": 0,
+        "docOverflow": 0,
+        "tiny": 0,
+        "tinyExamples": [],
+        "painted": 0,
+        "drawn": 0,
+        "stats": null,
+        "portraitErrors": 0,
+        "clipped": 0,
+        "broken": 0,
+        "screen": "People"
+      },
+      "after": {
+        "desk": true,
+        "rows": 98,
+        "above": 6,
+        "oldAbove": 0,
+        "mainOverflow": 0,
+        "docOverflow": 0,
+        "tiny": 13,
+        "tinyExamples": [
+          {
+            "t": "Party",
+            "size": 0
+          },
+          {
+            "t": "R",
+            "size": 11
+          },
+          {
+            "t": "Republican",
+            "size": 0
+          },
+          {
+            "t": "D",
+            "size": 11
+          },
+          {
+            "t": "Democrat",
+            "size": 0
+          },
+          {
+            "t": "R",
+            "size": 11
+          },
+          {
+            "t": "Republican",
+            "size": 0
+          },
+          {
+            "t": "R",
+            "size": 11
+          },
+          {
+            "t": "Republican",
+            "size": 0
+          },
+          {
+            "t": "R",
+            "size": 11
+          }
+        ],
+        "painted": 75,
+        "drawn": 23,
+        "stats": {
+          "roster": 747,
+          "painted": 99,
+          "gaps": 648,
+          "distinct": 99,
+          "sharedPeople": 0,
+          "sharedGroups": 0,
+          "library": 100,
+          "migrated": 0,
+          "gapIds": [
+            60,
+            63,
+            64,
+            65,
+            67,
+            69,
+            73,
+            74,
+            75,
+            77,
+            80,
+            81,
+            85,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            94,
+            96,
+            97,
+            98,
+            1366,
+            1367,
+            1368,
+            1369,
+            1370,
+            1371,
+            1372,
+            1373,
+            1374,
+            1375,
+            1376,
+            1377,
+            1378,
+            1379,
+            1380,
+            1381,
+            1382,
+            1535,
+            1536,
+            1537,
+            1538,
+            1539,
+            1540,
+            1541,
+            1542,
+            1544,
+            1545
+          ]
+        },
+        "portraitErrors": 0,
+        "clipped": 0,
+        "broken": 0,
+        "screen": "People"
+      }
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "before": {
+        "desk": false,
+        "rows": 0,
+        "above": 0,
+        "oldAbove": 4,
+        "mainOverflow": 0,
+        "docOverflow": 0,
+        "tiny": 0,
+        "tinyExamples": [],
+        "painted": 0,
+        "drawn": 0,
+        "stats": null,
+        "portraitErrors": 0,
+        "clipped": 0,
+        "broken": 0,
+        "screen": "People"
+      },
+      "after": {
+        "desk": true,
+        "rows": 98,
+        "above": 9,
+        "oldAbove": 0,
+        "mainOverflow": 0,
+        "docOverflow": 0,
+        "tiny": 21,
+        "tinyExamples": [
+          {
+            "t": "Party",
+            "size": 0
+          },
+          {
+            "t": "R",
+            "size": 11
+          },
+          {
+            "t": "Republican",
+            "size": 0
+          },
+          {
+            "t": "D",
+            "size": 11
+          },
+          {
+            "t": "Democrat",
+            "size": 0
+          },
+          {
+            "t": "R",
+            "size": 11
+          },
+          {
+            "t": "Republican",
+            "size": 0
+          },
+          {
+            "t": "R",
+            "size": 11
+          },
+          {
+            "t": "Republican",
+            "size": 0
+          },
+          {
+            "t": "R",
+            "size": 11
+          }
+        ],
+        "painted": 75,
+        "drawn": 23,
+        "stats": {
+          "roster": 747,
+          "painted": 99,
+          "gaps": 648,
+          "distinct": 99,
+          "sharedPeople": 0,
+          "sharedGroups": 0,
+          "library": 100,
+          "migrated": 0,
+          "gapIds": [
+            60,
+            63,
+            64,
+            65,
+            67,
+            69,
+            73,
+            74,
+            75,
+            77,
+            80,
+            81,
+            85,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            94,
+            96,
+            97,
+            98,
+            1366,
+            1367,
+            1368,
+            1369,
+            1370,
+            1371,
+            1372,
+            1373,
+            1374,
+            1375,
+            1376,
+            1377,
+            1378,
+            1379,
+            1380,
+            1381,
+            1382,
+            1535,
+            1536,
+            1537,
+            1538,
+            1539,
+            1540,
+            1541,
+            1542,
+            1544,
+            1545
+          ]
+        },
+        "portraitErrors": 0,
+        "clipped": 0,
+        "broken": 0,
+        "screen": "People"
+      }
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "before": {
+        "desk": false,
+        "rows": 0,
+        "above": 0,
+        "oldAbove": 6,
+        "mainOverflow": 0,
+        "docOverflow": 0,
+        "tiny": 2,
+        "tinyExamples": [
+          {
+            "t": "D",
+            "size": 11
+          },
+          {
+            "t": "D",
+            "size": 11
+          }
+        ],
+        "painted": 0,
+        "drawn": 0,
+        "stats": null,
+        "portraitErrors": 0,
+        "clipped": 0,
+        "broken": 0,
+        "screen": "People"
+      },
+      "after": {
+        "desk": true,
+        "rows": 98,
+        "above": 12,
+        "oldAbove": 0,
+        "mainOverflow": 0,
+        "docOverflow": 0,
+        "tiny": 13,
+        "tinyExamples": [
+          {
+            "t": "R",
+            "size": 11
+          },
+          {
+            "t": "D",
+            "size": 11
+          },
+          {
+            "t": "R",
+            "size": 11
+          },
+          {
+            "t": "R",
+            "size": 11
+          },
+          {
+            "t": "R",
+            "size": 11
+          },
+          {
+            "t": "R",
+            "size": 11
+          },
+          {
+            "t": "R",
+            "size": 11
+          },
+          {
+            "t": "D",
+            "size": 11
+          },
+          {
+            "t": "R",
+            "size": 11
+          },
+          {
+            "t": "D",
+            "size": 11
+          }
+        ],
+        "painted": 75,
+        "drawn": 23,
+        "stats": {
+          "roster": 747,
+          "painted": 99,
+          "gaps": 648,
+          "distinct": 99,
+          "sharedPeople": 0,
+          "sharedGroups": 0,
+          "library": 100,
+          "migrated": 0,
+          "gapIds": [
+            60,
+            63,
+            64,
+            65,
+            67,
+            69,
+            73,
+            74,
+            75,
+            77,
+            80,
+            81,
+            85,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            94,
+            96,
+            97,
+            98,
+            1366,
+            1367,
+            1368,
+            1369,
+            1370,
+            1371,
+            1372,
+            1373,
+            1374,
+            1375,
+            1376,
+            1377,
+            1378,
+            1379,
+            1380,
+            1381,
+            1382,
+            1535,
+            1536,
+            1537,
+            1538,
+            1539,
+            1540,
+            1541,
+            1542,
+            1544,
+            1545
+          ]
+        },
+        "portraitErrors": 0,
+        "clipped": 0,
+        "broken": 0,
+        "screen": "People"
+      }
+    },
+    {
+      "w": 2560,
+      "h": 1600,
+      "before": {
+        "desk": false,
+        "rows": 0,
+        "above": 0,
+        "oldAbove": 8,
+        "mainOverflow": 0,
+        "docOverflow": 0,
+        "tiny": 3,
+        "tinyExamples": [
+          {
+            "t": "D",
+            "size": 11
+          },
+          {
+            "t": "D",
+            "size": 11
+          },
+          {
+            "t": "D",
+            "size": 11
+          }
+        ],
+        "painted": 0,
+        "drawn": 0,
+        "stats": null,
+        "portraitErrors": 0,
+        "clipped": 0,
+        "broken": 0,
+        "screen": "People"
+      },
+      "after": {
+        "desk": true,
+        "rows": 98,
+        "above": 14,
+        "oldAbove": 0,
+        "mainOverflow": 0,
+        "docOverflow": 0,
+        "tiny": 15,
+        "tinyExamples": [
+          {
+            "t": "R",
+            "size": 11
+          },
+          {
+            "t": "D",
+            "size": 11
+          },
+          {
+            "t": "R",
+            "size": 11
+          },
+          {
+            "t": "R",
+            "size": 11
+          },
+          {
+            "t": "R",
+            "size": 11
+          },
+          {
+            "t": "R",
+            "size": 11
+          },
+          {
+            "t": "R",
+            "size": 11
+          },
+          {
+            "t": "D",
+            "size": 11
+          },
+          {
+            "t": "R",
+            "size": 11
+          },
+          {
+            "t": "D",
+            "size": 11
+          }
+        ],
+        "painted": 75,
+        "drawn": 23,
+        "stats": {
+          "roster": 747,
+          "painted": 99,
+          "gaps": 648,
+          "distinct": 99,
+          "sharedPeople": 0,
+          "sharedGroups": 0,
+          "library": 100,
+          "migrated": 0,
+          "gapIds": [
+            60,
+            63,
+            64,
+            65,
+            67,
+            69,
+            73,
+            74,
+            75,
+            77,
+            80,
+            81,
+            85,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            94,
+            96,
+            97,
+            98,
+            1366,
+            1367,
+            1368,
+            1369,
+            1370,
+            1371,
+            1372,
+            1373,
+            1374,
+            1375,
+            1376,
+            1377,
+            1378,
+            1379,
+            1380,
+            1381,
+            1382,
+            1535,
+            1536,
+            1537,
+            1538,
+            1539,
+            1540,
+            1541,
+            1542,
+            1544,
+            1545
+          ]
+        },
+        "portraitErrors": 0,
+        "clipped": 0,
+        "broken": 0,
+        "screen": "People"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "name": "desk 1280",
+      "pass": false
+    },
+    {
+      "name": "desk 1440",
+      "pass": false
+    },
+    {
+      "name": "desk 1920",
+      "pass": false
+    },
+    {
+      "name": "desk 2560",
+      "pass": false
+    },
+    {
+      "name": "off  Office",
+      "pass": true
+    },
+    {
+      "name": "off  People",
+      "pass": true
+    },
+    {
+      "name": "off  Chamber",
+      "pass": true
+    },
+    {
+      "name": "off  Elections",
+      "pass": true
+    },
+    {
+      "name": "off  Drafting",
+      "pass": true
+    },
+    {
+      "name": "off  Laws",
+      "pass": true
+    },
+    {
+      "name": "off  Economy",
+      "pass": true
+    },
+    {
+      "name": "off  Press",
+      "pass": true
+    },
+    {
+      "name": "off ch79=on&ch76=on&ch57=B Office",
+      "pass": true
+    },
+    {
+      "name": "off ch79=on&ch76=on&ch57=B People",
+      "pass": true
+    },
+    {
+      "name": "off ch79=on&ch76=on&ch57=B Chamber",
+      "pass": true
+    },
+    {
+      "name": "off ch79=on&ch76=on&ch57=B Elections",
+      "pass": true
+    },
+    {
+      "name": "off ch79=on&ch76=on&ch57=B Drafting",
+      "pass": true
+    },
+    {
+      "name": "off ch79=on&ch76=on&ch57=B Laws",
+      "pass": true
+    },
+    {
+      "name": "off ch79=on&ch76=on&ch57=B Economy",
+      "pass": true
+    },
+    {
+      "name": "off ch79=on&ch76=on&ch57=B Press",
+      "pass": true
+    },
+    {
+      "name": "dossier real click no model mutation",
+      "pass": true,
+      "info": {
+        "pro": 45,
+        "name": "Harold Voss",
+        "btns": [
+          "×",
+          "View"
+        ],
+        "inert": false
+      }
+    },
+    {
+      "name": "dossier keyboard parity",
+      "pass": true
+    },
+    {
+      "name": "no fictitious dealings",
+      "pass": true
+    },
+    {
+      "name": "search empty",
+      "pass": true
+    },
+    {
+      "name": "clear restores roster",
+      "pass": true
+    },
+    {
+      "name": "coexist pid75=1&ch80=1&ch57=B",
+      "pass": true,
+      "stats": {
+        "roster": 747,
+        "painted": 99,
+        "gaps": 648,
+        "distinct": 99,
+        "sharedPeople": 0,
+        "sharedGroups": 0,
+        "library": 100,
+        "migrated": 0,
+        "gapIds": [
+          60,
+          63,
+          64,
+          65,
+          67,
+          69,
+          73,
+          74,
+          75,
+          77,
+          80,
+          81,
+          85,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          94,
+          96,
+          97,
+          98,
+          1366,
+          1367,
+          1368,
+          1369,
+          1370,
+          1371,
+          1372,
+          1373,
+          1374,
+          1375,
+          1376,
+          1377,
+          1378,
+          1379,
+          1380,
+          1381,
+          1382,
+          1535,
+          1536,
+          1537,
+          1538,
+          1539,
+          1540,
+          1541,
+          1542,
+          1544,
+          1545
+        ]
+      }
+    },
+    {
+      "name": "coexist pid75=1&ch80=1&ch57cat=1&ch79=on",
+      "pass": true,
+      "stats": {
+        "roster": 747,
+        "painted": 111,
+        "gaps": 636,
+        "distinct": 111,
+        "sharedPeople": 0,
+        "sharedGroups": 0,
+        "library": 112,
+        "migrated": 0,
+        "gapIds": [
+          69,
+          74,
+          77,
+          80,
+          85,
+          87,
+          90,
+          92,
+          94,
+          96,
+          97,
+          98,
+          1366,
+          1367,
+          1368,
+          1369,
+          1370,
+          1372,
+          1373,
+          1374,
+          1375,
+          1376,
+          1377,
+          1378,
+          1379,
+          1380,
+          1381,
+          1382,
+          1535,
+          1536,
+          1537,
+          1538,
+          1539,
+          1540,
+          1541,
+          1542,
+          1544,
+          1545,
+          1546,
+          1547,
+          1548,
+          1549,
+          1550,
+          1551,
+          1552,
+          1553,
+          1554,
+          1555,
+          1556,
+          1557
+        ]
+      }
+    }
+  ],
+  "pass": false
+}

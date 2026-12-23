@@ -1,0 +1,85 @@
+{
+  "schema": "republic-ch29-negative-control/1",
+  "rows": [
+    {
+      "label": "V8 base (no CH27 CSS)",
+      "dir": "D:\\Documents\\Republic\\Republic-worktrees\\chamber-v8-final",
+      "elections": [
+        {
+          "w": 121.5,
+          "lines": 3,
+          "below": false
+        },
+        {
+          "w": 71.6,
+          "lines": 9,
+          "below": false
+        },
+        {
+          "w": 116.4,
+          "lines": 3,
+          "below": false
+        },
+        {
+          "w": 182.9,
+          "lines": 3,
+          "below": false
+        }
+      ],
+      "legislature": {
+        "agenda": 235.2,
+        "head": 127.2,
+        "floorTop": 549.2,
+        "guidanceDisplay": "block",
+        "guidanceVisible": true
+      },
+      "press": {
+        "grid": "flex",
+        "items": 6,
+        "overlap": 0,
+        "columns": 1,
+        "leadBottom": 856.1
+      }
+    },
+    {
+      "label": "V8.1 integrated",
+      "dir": "D:\\Documents\\Republic\\Republic-worktrees\\chamber-v8-playability\\dist\\ChamberV81\\Game",
+      "elections": [
+        {
+          "w": 301.4,
+          "lines": 1,
+          "below": true
+        },
+        {
+          "w": 301.4,
+          "lines": 2,
+          "below": true
+        },
+        {
+          "w": 301.4,
+          "lines": 1,
+          "below": true
+        },
+        {
+          "w": 301.4,
+          "lines": 2,
+          "below": true
+        }
+      ],
+      "legislature": {
+        "agenda": 168.5,
+        "head": 64.5,
+        "floorTop": 482.6,
+        "guidanceDisplay": "block",
+        "guidanceVisible": true
+      },
+      "press": {
+        "grid": "grid",
+        "items": 6,
+        "overlap": 0,
+        "columns": 2,
+        "leadBottom": 750.5
+      }
+    }
+  ]
+}

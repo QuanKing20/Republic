@@ -1,0 +1,430 @@
+/* CH131 — second-pass desktop presentation refinement.
+   Scoped overlay loaded last (after ch126-graphics.css). It changes
+   presentation only: no state, handlers, saves, RNG, saves schemas,
+   historical gates, assets, JS or existing CSS layers are modified.
+
+   Corrections come from a measured audit of all 15 tabs at 1280/1440/1920
+   and scaled desktop interfaces (125% interface, 120% text):
+   1. Shared screen mastheads used five different title sizes (23-30px).
+   2. Office hero portrait sat at 92x116; enlarged to 104x130 on wide desktops.
+   3. Elections: floating layout switcher, wrapping hero at scaled 1280/1440,
+      over-tall lock banner and three stretched panes with up to 681px of
+      empty space inside the middle pane; chart labels at 11px.
+   4. People: roster column headings scrolled away on a 98-row list; empty
+      dossier used small heading and 34px quick buttons.
+   5. Executive: masthead 23px; side cards were not sticky and "Orders and
+      inquiries" wrapped at 125% interface; cabinet portraits only 62x78.
+   6. Economy/Energy: peer section titles 19px vs 21.6px; report title 25/30.
+   7. Stories: 24px title in a 64px bar with hidden kicker; chronology rail
+      drew a 406px card beside a 1191px agenda.
+*/
+html[data-graphics-sprint="1"] .shell main.view {
+  --g131-serif: var(--serif, "Republic Serif", Georgia, serif);
+  --g131-sans: var(--sans, "IBM Plex Sans", "Segoe UI", sans-serif);
+  --g131-soft: #c1cfdb;
+  --g131-line: #314454;
+  --g131-gold: #e2c58c;
+}
+
+/* =====================================================================
+   1. TYPOGRAPHY — consistent shared screen masthead ramp
+   People already used 30px/700. Stories (24), Laws (24), Draft (26) and
+   Executive (23) used the same header.scene pattern at smaller sizes.
+   ===================================================================== */
+html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Stories"],[data-screen="Laws"],[data-screen="Draft"],[data-screen="People"]) > header.scene .scene-heading h2 {
+  font-size: calc(30px * var(--ts, 1)) !important;
+  line-height: 1.15 !important;
+  font-weight: 700 !important;
+  letter-spacing: -.02em !important;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Executive"]:has(.xg.cir-exec.graphics-exec) > header.scene .scene-heading h2 {
+  font-size: calc(30px * var(--ts, 1)) !important;
+  line-height: 1.15 !important;
+  font-weight: 700 !important;
+  letter-spacing: -.02em !important;
+  color: #f2e9d7 !important;
+}
+html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Stories"],[data-screen="Laws"],[data-screen="Draft"],[data-screen="People"]) > header.scene .scene-heading small,
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Executive"]:has(.xg.cir-exec.graphics-exec) > header.scene .scene-heading small {
+  display: block !important;
+  font-size: calc(12px * var(--ts, 1)) !important;
+  line-height: 1.3 !important;
+  letter-spacing: .11em;
+  color: var(--g131-gold);
+}
+
+/* =====================================================================
+   2. OFFICE — larger hero portrait frame (92x116 -> 104x130, +26.7% area)
+   ===================================================================== */
+@container office-graphics (min-width: 1000px) {
+  html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-face {
+    width: 104px;
+    height: 130px;
+    flex: 0 0 104px;
+    border-radius: 4px;
+    box-shadow: 0 0 0 5px #c6a66b14, 0 8px 22px #0006;
+  }
+}
+
+/* =====================================================================
+   3. ELECTIONS
+   ===================================================================== */
+
+/* 3a. The layout switcher becomes a full-width toolbar band instead of a
+   448px control floating in empty space on the right. */
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv > .rk-switch {
+  display: flex;
+  flex-wrap: nowrap;
+  width: 100%;
+  box-sizing: border-box;
+  justify-content: flex-end;
+  align-self: stretch;
+  padding: 4px;
+  border: 1px solid #32434f;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #0d172000 0%, #0d1720cc 38%, #101c26 100%);
+  box-shadow: inset 0 1px 0 #ffffff08;
+}
+
+/* 3b. Hero: 3-column grid that cannot wrap or collide at 125% interface
+   and 120% text. Title 27px -> 30/32px, separated stat groups. */
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv-a .rk-bar-head {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto auto !important;
+  align-items: center !important;
+  column-gap: clamp(16px, 2vw, 30px) !important;
+  row-gap: 8px !important;
+  padding: 10px 18px !important;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv-a .rk-bar-head > div:first-child {
+  min-width: 0 !important;
+  flex: none !important;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv-a .rk-bar-head > div:first-child > small {
+  display: block;
+  font-size: calc(12px * var(--ts, 1)) !important;
+  line-height: 1.4 !important;
+  letter-spacing: .09em !important;
+  color: #e0c58e !important;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv-a .rk-bar-head h2 {
+  margin: 4px 0 0 !important;
+  font: 500 calc(clamp(21px, 2.1vw, 31px) * var(--ts, 1)) / 1.12 var(--g131-serif) !important;
+  letter-spacing: -.015em;
+  color: #f7efe0;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv-a .rk-bar-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: max-content;
+  padding-left: clamp(12px, 1.4vw, 22px);
+  border-left: 1px solid #ffffff1f;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv-a .rk-bar-left b {
+  font: 600 calc(clamp(30px, 2.2vw, 36px) * var(--ts, 1)) / 1 var(--g131-serif);
+  color: #f4e6ca;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv-a .rk-wallet {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  gap: clamp(14px, 1.6vw, 24px);
+  min-width: max-content;
+  padding-left: clamp(12px, 1.4vw, 22px);
+  border-left: 1px solid #ffffff1f;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv-a .rk-wallet > span {
+  gap: 2px;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv-a .rk-wallet small {
+  font-size: calc(11px * var(--ts, 1)) !important;
+  line-height: 1.3 !important;
+  white-space: nowrap;
+  color: #c3cfd8;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv-a .rk-wallet b {
+  font: 600 calc(21px * var(--ts, 1)) / 1.15 var(--g131-serif);
+}
+
+/* 3c. Lock banner: two-column composition. Description on the left, actions
+   on the right, withdrawal note below a rule. Only applies when the banner
+   carries its 3 paragraphs (the active campaign notice). */
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv > .rk-cd {
+  padding: 0 18px;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv > .rk-cd .c:has(> p:nth-of-type(3)) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: clamp(18px, 2.4vw, 36px);
+  align-items: center;
+  padding: 10px 0 12px;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv > .rk-cd .c:has(> p:nth-of-type(3)) > h3 {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  margin: 0 0 4px;
+  font-size: calc(12px * var(--ts, 1)) !important;
+  line-height: 1.45 !important;
+  letter-spacing: .07em;
+  color: #e0c38c !important;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv > .rk-cd .c:has(> p:nth-of-type(3)) > p:nth-of-type(1) {
+  grid-column: 1;
+  grid-row: 2;
+  margin: 0;
+  font-size: calc(13.5px * var(--ts, 1));
+  line-height: 1.55;
+  color: #c7d2db;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv > .rk-cd .c:has(> p:nth-of-type(3)) > p:nth-of-type(2) {
+  grid-column: 2;
+  grid-row: 2;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+  align-self: center;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv > .rk-cd .c:has(> p:nth-of-type(3)) > p:nth-of-type(3) {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  margin: 5px 0 0;
+  padding-top: 6px;
+  border-top: 1px solid #ffffff12;
+  font-size: calc(12.5px * var(--ts, 1));
+  line-height: 1.5;
+  color: #a9bcc9;
+}
+
+/* 3d. Race board: Where you stand + The field stack in the left column;
+   This quarter's moves spans the full right column. Removes the stretched
+   939px panes that hid 318px (left) and 681px (middle) of empty space. */
+@media (min-width: 1000px) {
+  html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv-a .rk-board {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr) !important;
+    grid-template-areas: "stand moves" "field moves";
+    align-items: start;
+  }
+  html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv-a .rk-board > .rk-pane.rk-stand {
+    grid-area: stand;
+  }
+  html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv-a .rk-board > .rk-pane.rk-fieldp {
+    grid-area: field;
+    border-left: 0 !important;
+    border-top: 1px solid #354654;
+  }
+  html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv-a .rk-board > .rk-pane.rk-moves {
+    grid-area: moves;
+    border-left: 1px solid #354654 !important;
+  }
+}
+
+/* 3e. Polling chart labels: 11px -> 12px with brighter ink. */
+html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv .viz-chart svg text {
+  font-size: 12px !important;
+  fill: #d3dde4 !important;
+}
+
+/* =====================================================================
+   4. PEOPLE — sticky roster headings and clearer empty dossier
+   ===================================================================== */
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-ws .r80-head {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  background: linear-gradient(180deg, #1d2c37, #182631) !important;
+  border-bottom: 1px solid #35505f;
+  box-shadow: 0 8px 16px #00000059;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-doss .r80-nodoss {
+  padding: 18px 17px 16px;
+  background: radial-gradient(circle at 88% 8%, #c6a66b1f, transparent 46%);
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-doss .r80-nodoss > b {
+  display: block;
+  font: 600 calc(21px * var(--ts, 1)) / 1.2 var(--g131-serif);
+  letter-spacing: -.015em;
+  color: #f2e7d3;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-doss .r80-nodoss > p {
+  margin: 8px 0 12px;
+  font-size: calc(13.5px * var(--ts, 1));
+  line-height: 1.6;
+  color: #bdc9d3;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-doss .r80-nodoss .r80-kick {
+  margin: 14px 0 6px;
+  font-size: calc(12px * var(--ts, 1));
+  letter-spacing: .11em;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-doss .r80-quick {
+  min-height: 38px;
+  padding: 8px 11px !important;
+  font-size: calc(14px * var(--ts, 1)) !important;
+  line-height: 1.35;
+  border-color: #364856 !important;
+}
+html[data-graphics-sprint="1"] main.view[data-screen="People"] .r80-doss .r80-quick b {
+  color: #f0d8a5;
+}
+
+/* =====================================================================
+   5. EXECUTIVE — sticky side cards, one-line side titles, larger portraits
+   ===================================================================== */
+html[data-graphics-sprint="1"] main.view[data-screen="Executive"] .graphics-exec .xg-side .xg-sh h3 {
+  font-size: calc(20px * var(--ts, 1)) !important;
+  line-height: 1.25 !important;
+}
+@container executive-graphics (min-width: 1061px) {
+  html[data-graphics-sprint="1"] main.view[data-screen="Executive"] .graphics-exec .xg-side {
+    position: sticky !important;
+    top: 12px;
+    align-self: start;
+  }
+  html[data-graphics-sprint="1"] main.view[data-screen="Executive"] .graphics-exec .xg-pf {
+    width: 72px !important;
+    height: 90px !important;
+    flex: 0 0 72px !important;
+    border-radius: 4px !important;
+    box-shadow: 0 6px 16px #0000004d;
+  }
+}
+html[data-graphics-sprint="1"] main.view[data-screen="Executive"] .graphics-exec .xhero .ht .m {
+  padding-left: 14px;
+  border-left: 1px solid #ffffff2b;
+  color: #efe4cc;
+}
+
+/* =====================================================================
+   6. ECONOMY / ENERGY — one peer section-heading size and report-title cap
+   ===================================================================== */
+html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .economic-report .ch76-head h3 {
+  font-size: calc(clamp(25px, 1.9vw, 27px) * var(--ts, 1)) !important;
+  line-height: 1.2 !important;
+}
+html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .economic-report .c > h3,
+html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .economic-report .gd-history > summary h3 {
+  font-size: calc(clamp(21px, 1.5vw, 23px) * var(--ts, 1)) !important;
+  line-height: 1.25 !important;
+}
+
+/* =====================================================================
+   7. STORIES — composed masthead and full-height chronology rail
+   ===================================================================== */
+html[data-graphics-sprint="1"] #main-content[data-screen="Stories"] > header.scene {
+  height: auto !important;
+  min-height: 0 !important;
+  margin-bottom: 5px !important;
+  padding: 13px 20px !important;
+  border: 1px solid #3a4b57 !important;
+  border-top: 2px solid #a78e5b !important;
+  border-radius: 6px;
+  background: linear-gradient(115deg, #1c2b36 0%, #15232e 58%, #101b24 100%) !important;
+  overflow: visible !important;
+}
+html[data-graphics-sprint="1"] #main-content[data-screen="Stories"] > header.scene .cap {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+html[data-graphics-sprint="1"] #main-content[data-screen="Stories"] > header.scene .scene-heading {
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Stories"] .ch67-feed {
+  display: flex;
+  flex-direction: column;
+  min-height: max(420px, calc(100vh - 360px));
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Stories"] .ch67-feed .ch67-more {
+  margin-top: auto;
+}
+
+/* 3f. Narrow desktop (effective width <=1200, incl. 125% interface at 1280/1440):
+   kicker becomes a full-width overline, title and stat groups share one row;
+   the lock banner stacks description, actions and note in three full-width rows. */
+@container campaign (max-width: 1020px) {
+  html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv-a .rk-bar-head {
+    grid-template-columns: minmax(0, 1fr) auto auto !important;
+    grid-template-areas: "kick kick kick" "title left wallet";
+    column-gap: 12px !important;
+    row-gap: 5px !important;
+    padding: 9px 16px !important;
+  }
+  html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv-a .rk-bar-head > div:first-child {
+    display: contents !important;
+  }
+  html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv-a .rk-bar-head > div:first-child > small {
+    grid-area: kick;
+    white-space: nowrap;
+    font-size: calc(11px * var(--ts, 1)) !important;
+    letter-spacing: .08em !important;
+  }
+  html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv-a .rk-bar-head > div:first-child > h2 {
+    grid-area: title;
+    margin: 0 !important;
+    font-size: calc(23px * var(--ts, 1)) !important;
+  }
+  html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv-a .rk-bar-left {
+    grid-area: left;
+    padding-left: 12px;
+  }
+  html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv-a .rk-bar-left b {
+    font-size: calc(clamp(27px, 2.2vw, 32px) * var(--ts, 1));
+  }
+  html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv-a .rk-wallet {
+    grid-area: wallet;
+    gap: 12px;
+    padding-left: 12px;
+  }
+  html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv-a .rk-wallet b {
+    font-size: calc(19px * var(--ts, 1));
+  }
+  html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv > .rk-cd .c:has(> p:nth-of-type(3)) {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+    align-items: start;
+    padding: 8px 0 10px;
+  }
+  html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv > .rk-cd .c:has(> p:nth-of-type(3)) > p:nth-of-type(1) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv > .rk-cd .c:has(> p:nth-of-type(3)) > p:nth-of-type(2) {
+    grid-column: 1;
+    grid-row: 3;
+    justify-content: flex-start;
+    margin-top: 5px;
+  }
+  html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv > .rk-cd .c:has(> p:nth-of-type(3)) > p:nth-of-type(3) {
+    grid-column: 1;
+    grid-row: 4;
+    margin-top: 4px;
+    padding-top: 5px;
+  }
+}
+@container campaign (min-width: 900px) and (max-width: 1020px) {
+  html[data-graphics-sprint="1"] main.view[data-screen="Elections"] .rkv-a .rk-bar-head > div:first-child > h2 {
+    font-size: calc(26px * var(--ts, 1)) !important;
+  }
+}
+
+/* Short-height desktops (<=830px tall, e.g. 1280x800): ui4 hides the Stories
+   masthead title. The CH131 masthead composes the kicker and 30px title in a
+   bordered panel, so keep both visible at desktop widths. */
+@media (min-width: 1000px) {
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Stories"] > header.scene .scene-heading small,
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Stories"] > header.scene .scene-heading h2 {
+    display: block !important;
+  }
+}

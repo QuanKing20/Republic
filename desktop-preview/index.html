@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Republic: Political Sandbox</title>
+<link rel="stylesheet" href="src/style.css">
+<link rel="stylesheet" href="src/ui2.css">
+<link rel="stylesheet" href="src/ui3.css">
+<link rel="stylesheet" href="src/interface.css">
+<link rel="stylesheet" href="src/ui4.css" media="(min-width: 1000px)">
+<!-- Opt-in Executive desk (preview). Scoped to .xp-* markup, so it changes nothing until the setting is on. -->
+<link rel="stylesheet" href="src/exdesk.css">
+<link rel="stylesheet" href="src/exgov.css">
+<link rel="stylesheet" href="src/natview.css">
+<link rel="stylesheet" href="src/lg-floor.css">
+<link rel="stylesheet" href="src/lg-paper.css">
+<link rel="stylesheet" href="src/legislature.css">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="src/proto.css">
+<link rel="stylesheet" href="src/opening.css">
+<link rel="stylesheet" href="src/elections.css">
+<link rel="stylesheet" href="src/media.css">
+<link rel="stylesheet" href="src/night.css">
+<link rel="stylesheet" href="src/chamber-foundation.css">
+<link rel="stylesheet" href="src/chamber01.css">
+<link rel="stylesheet" href="src/chamber-art.css">
+<link rel="stylesheet" href="src/people-courts.css">
+<link rel="stylesheet" href="src/stories-laws.css">
+<link rel="stylesheet" href="src/chamber-institutional.css">
+<link rel="stylesheet" href="src/chamber-office-national.css">
+<link rel="stylesheet" href="src/chamber-v83-charts.css">
+<link rel="stylesheet" href="src/chamber-ch40.css">
+<link rel="stylesheet" href="src/chamber-ch42.css">
+<link rel="stylesheet" href="src/chamber-ch42-info.css">
+<link rel="stylesheet" href="src/ch56.css">
+<link rel="stylesheet" href="src/chamber-ch58.css">
+<link rel="stylesheet" href="src/chamber-ch59.css">
+<link rel="stylesheet" href="src/chamber-ch52.css">
+<link rel="stylesheet" href="src/chamber-ch63.css">
+<link rel="stylesheet" href="src/chamber-ch67.css">
+<link rel="stylesheet" href="src/chamber-ch70.css">
+<link rel="stylesheet" href="src/chamber-ch73.css">
+<link rel="stylesheet" href="src/preview.css">
+<link rel="stylesheet" href="src/comparison-v8.css">
+<script src="src/chamber-lanes.js"></script>
+<script src="src/preview.js"></script><link rel="stylesheet" href="src/chamber-ch57-people.css">
+<link rel="stylesheet" href="src/ch61-r1.css">
+<link rel="stylesheet" href="src/ch65-r1.css">
+<link rel="stylesheet" href="src/ch76-workspace.css">
+<link rel="stylesheet" href="src/ch79-editorial.css">
+<link rel="stylesheet" href="src/pid75.css">
+<link rel="stylesheet" href="src/ch80.css">
+<link rel="stylesheet" href="src/ch89-office.css">
+<link rel="stylesheet" href="src/ch92-people.css">
+<script>if(new URLSearchParams(location.search).get("ch92")==="1")document.documentElement.dataset.ch92="1";</script>
+<link rel="stylesheet" href="src/ch94-typography.css">
+<script>if(new URLSearchParams(location.search).get("ch94")==="1")document.documentElement.dataset.ch94="1";</script>
+<link rel="stylesheet" href="src/ch95-office.css">
+<script>if(new URLSearchParams(location.search).get("ch95")==="1")document.documentElement.dataset.ch95="1";</script>
+<link rel="stylesheet" href="src/ch96-people.css">
+<script>if(new URLSearchParams(location.search).get("ch96")==="1")document.documentElement.dataset.ch96="1";</script>
+<link rel="stylesheet" href="src/ch97-draft.css">
+<script>if(new URLSearchParams(location.search).get("ch97")==="1")document.documentElement.dataset.ch97="1";</script>
+<script>if(new URLSearchParams(location.search).get("ch98")==="1")document.documentElement.dataset.ch98="1";</script>
+<script>if(new URLSearchParams(location.search).get("ch100")==="1")document.documentElement.dataset.ch100="1";</script>
+<link rel="stylesheet" href="src/ch101-visual.css"><script>if(new URLSearchParams(location.search).get("ch101")==="1")document.documentElement.dataset.ch101="1";</script>
+<link rel="stylesheet" href="src/ch102-visual.css"><script>if(new URLSearchParams(location.search).get("ch102")==="1")document.documentElement.dataset.ch102="1";</script>
+<link rel="stylesheet" href="src/ch103-nation.css"><script>if(new URLSearchParams(location.search).get("ch103")==="1")document.documentElement.dataset.ch103="1";</script>
+<link rel="stylesheet" href="src/ch104-archive.css"><script>if(new URLSearchParams(location.search).get("ch104")==="1")document.documentElement.dataset.ch104="1";</script>
+<link rel="stylesheet" href="src/ch105-press.css"><script>if(new URLSearchParams(location.search).get("ch105")==="1")document.documentElement.dataset.ch105="1";</script>
+<link rel="stylesheet" href="src/ch106-poll.css"><script>if(new URLSearchParams(location.search).get("ch106")==="1")document.documentElement.dataset.ch106="1";</script>
+<link rel="stylesheet" href="src/ch107-energy.css"><script>if(new URLSearchParams(location.search).get("ch107")==="1")document.documentElement.dataset.ch107="1";</script>
+<link rel="stylesheet" href="src/ch109-justice.css"><script>if(new URLSearchParams(location.search).get("ch109")==="1")document.documentElement.dataset.ch109="1";</script>
+<script>if(new URLSearchParams(location.search).get("graphics")!=="off")document.documentElement.dataset.graphicsSprint="1";</script>
+<link rel="stylesheet" href="src/graphics-office.css">
+<link rel="stylesheet" href="src/graphics-people.css">
+<link rel="stylesheet" href="src/graphics-data.css">
+<link rel="stylesheet" href="src/ch110-graphics.css">
+<link rel="stylesheet" href="src/ch111-graphics.css">
+<link rel="stylesheet" href="src/ch112-graphics.css">
+<link rel="stylesheet" href="src/ch126-graphics.css">
+<link rel="stylesheet" href="src/ch131-refinement.css">
+<link rel="stylesheet" href="src/ch138-report-refinement.css">
+<link rel="stylesheet" href="src/ch140-refinement.css">
+<link rel="stylesheet" href="src/ch143-civic-refinement.css">
+<link rel="stylesheet" href="src/ch144-refinement.css">
+<link rel="stylesheet" href="src/ch146-desktop-polish.css">
+<link rel="stylesheet" href="src/ch149-interface-refinement.css">
+</head><body>
+<div id="app"></div><div class="bar" id="bar"></div>
+<script src="src/util.js"></script>
+<script src="src/pack.js"></script>
+<script src="src/data.js"></script>
+<script src="src/mapdata.js"></script>
+<script src="src/helpers.js"></script>
+<script src="src/parser.js"></script>
+<script src="src/policy.js"></script>
+<script src="src/economy.js"></script><script src="src/econ.js"></script><script src="src/macro.js"></script><script src="src/fiscal.js"></script>
+<script src="src/justice.js"></script>
+<script src="src/energy.js"></script>
+<script src="src/politics.js"></script>
+<script src="src/congress.js"></script>
+<script src="src/calendar.js"></script>
+<script src="src/office.js"></script>
+<script src="src/alliance.js"></script>
+<script src="src/sim.js"></script>
+<script src="src/art.js"></script>
+<script src="src/look.js"></script>
+<script src="src/paint.js"></script>
+<script src="assets/portraits/index.js"></script>
+<script src="src/pface.js"></script>
+<script src="src/beliefs.js"></script>
+<script src="src/world.js"></script>
+<script src="src/mind.js"></script>
+<script src="src/campaign.js"></script>
+<script src="src/contest.js"></script>
+<script src="src/career.js"></script>
+<script src="src/candidacy.js"></script>
+<script src="src/exec.js"></script>
+<script src="src/courts.js"></script>
+<script src="src/ui.js"></script>
+<script src="src/drafting.js"></script>
+<script src="src/screens.js"></script>
+<script src="src/hq.js"></script>
+<script src="src/nightview.js"></script>
+<script src="src/story.js"></script><script src="src/stories.js"></script><script src="src/govui.js"></script><script src="src/econui.js"></script>
+<script src="src/justui.js"></script><script src="src/storyui.js"></script>
+<script src="src/grassroots.js"></script>
+<script src="src/crew.js"></script>
+<script src="src/projects.js"></script>
+<script src="src/energyui.js"></script>
+<script src="src/foreign.js"></script>
+<script src="src/polling.js"></script>
+<script src="src/pollwatch.js"></script>
+<script src="src/help.js"></script>
+<script src="src/encyc.js"></script>
+<script src="src/almanac.js"></script>
+<script src="src/natview.js"></script>
+<script src="assets/scenes/index.js"></script>
+<script src="src/scenes.js"></script>
+<script src="src/menu.js"></script>
+<script src="src/legview.js"></script>
+<script src="src/legislature.js"></script>
+<script src="src/exdesk.js"></script>
+<script src="src/exview.js"></script>
+<script src="src/raceview.js"></script>
+<script src="src/deskview.js"></script>
+<script src="src/exgov.js"></script>
+<script src="src/save-store.js"></script>
+<script src="src/save-browser.js"></script>
+<script src="src/capture.js"></script><script src="src/opening.js"></script>
+<script src="src/elections.js"></script>
+<script src="src/media.js"></script>
+<script src="src/chamber-adapter.js"></script>
+<script src="src/install.js"></script>
+<script src="src/chamber-institutional.js"></script>
+<script src="src/chamber-art.js"></script>
+<script src="src/chamber-office-national.js"></script>
+<script src="src/chamber-v83-charts.js"></script>
+<script src="src/chamber-ch40.js"></script>
+<script src="src/chamber-ch42.js"></script>
+<script src="src/chamber-v84-a11y.js"></script>
+<script src="src/chamber-ch58.js"></script>
+<script src="src/chamber-ch59.js"></script>
+<script src="src/chamber-ch52.js"></script>
+<script src="src/chamber-ch63.js"></script>
+<script src="src/chamber-ch67.js"></script>
+<script src="src/chamber-ch70.js"></script>
+<script src="src/chamber-ch73.js"></script>
+<script src="src/chamber-ch57-catalog.js"></script>
+<script src="src/chamber-ch57-people.js"></script>
+<script src="src/ch61-r1.js"></script>
+<script src="src/ch65-r1.js"></script>
+<script src="src/ch76-workspace.js"></script>
+<script src="src/ch79-editorial.js"></script>
+<script src="src/graphics-office.js"></script>
+<script src="src/main.js"></script>
+<script src="src/ch102-art-catalog.js"></script>
+<script src="src/pid75.js"></script>
+<script src="src/ch80.js"></script>
+<script src="assets/portraits/overlay-catalog.js"></script>
+<script src="src/portrait-overlay.js"></script>
+<script src="src/graphics-data.js"></script>
+<script src="src/ch149-interface-refinement.js"></script>
+</body></html>

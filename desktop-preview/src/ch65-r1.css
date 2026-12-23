@@ -1,0 +1,48 @@
+/* CH65-R1 corrective overlay (package copy only; loaded last after CH61-R1).
+   Fixes the Elections selected-office/candidacy cards (.k.s.cdc.on, button[aria-pressed="true"]) in the
+   foundation/dusk theme, where the selected card has a dark gradient (#262e37 -> #1c242d) but src/ui3.css
+   forced dark #241a09/#241d10 ink through the high-specificity rule
+   ".shell .view[data-screen=Elections] button.s.on:not(:disabled) b/small/.m/.candidacy-reason"
+   (measured ~1.2:1). Under original/chamber-a/chamber-b the selected card is gold (#f0cb78), and the
+   dark source inks already measure 10.7-11:1, so those themes are deliberately left untouched.
+   Foundation/dusk keeps its dark gradient and border; inks are light with >= 7:1 contrast against the
+   lighter gradient stop #262e37. Scope: Elections screen, foundation theme, all CH56 variants and states.
+   No state, storage, or layout change. */
+html[data-ch-theme="foundation"] .shell .view[data-screen="Elections"][data-screen] button.cdc.on[aria-pressed="true"] b,
+html[data-ch-theme="foundation"] .shell .view[data-screen="Elections"] button.cdc[aria-pressed="false"] b,
+html[data-ch-theme="foundation"] .view[data-screen="Elections"] button.cdc[aria-pressed] b {
+  color: #f1e5d0 !important;
+}
+html[data-ch-theme="foundation"] .shell .view[data-screen="Elections"][data-screen] button.cdc.on[aria-pressed="true"] small,
+html[data-ch-theme="foundation"] .shell .view[data-screen="Elections"] button.cdc[aria-pressed="false"] small,
+html[data-ch-theme="foundation"] .shell .view[data-screen="Elections"][data-screen] button.cdc.on[aria-pressed="true"] .m,
+html[data-ch-theme="foundation"] .shell .view[data-screen="Elections"] button.cdc[aria-pressed="false"] .m,
+html[data-ch-theme="foundation"] .view[data-screen="Elections"] button.cdc[aria-pressed] small,
+html[data-ch-theme="foundation"] .view[data-screen="Elections"] button.cdc[aria-pressed] .m {
+  color: #d2dbe6 !important;
+}
+html[data-ch-theme="foundation"] .shell .view[data-screen="Elections"][data-screen] button.cdc.on[aria-pressed="true"] .candidacy-reason,
+html[data-ch-theme="foundation"] .shell .view[data-screen="Elections"] button.cdc[aria-pressed="false"] .candidacy-reason,
+html[data-ch-theme="foundation"] .view[data-screen="Elections"] button.cdc[aria-pressed] .candidacy-reason {
+  color: #dbd3c6 !important;
+}
+html[data-ch-theme="foundation"] .shell .view[data-screen="Elections"][data-screen] button.cdc.on[aria-pressed="true"] .tag,
+html[data-ch-theme="foundation"] .shell .view[data-screen="Elections"] button.cdc[aria-pressed="false"] .tag,
+html[data-ch-theme="foundation"] .view[data-screen="Elections"] button.cdc[aria-pressed] .tag {
+  color: #f4dcaa !important;
+}
+html[data-ch-theme="foundation"] .shell .view[data-screen="Elections"][data-screen] button.cdc.on[aria-pressed="true"] .candidacy-status.st-run,
+html[data-ch-theme="foundation"] .shell .view[data-screen="Elections"] button.cdc[aria-pressed="false"] .candidacy-status.st-run { color: #8fdcaa !important; }
+html[data-ch-theme="foundation"] .shell .view[data-screen="Elections"][data-screen] button.cdc.on[aria-pressed="true"] .candidacy-status.st-off,
+html[data-ch-theme="foundation"] .shell .view[data-screen="Elections"] button.cdc[aria-pressed="false"] .candidacy-status.st-off { color: #d2dbe6 !important; }
+html[data-ch-theme="foundation"] .shell .view[data-screen="Elections"][data-screen] button.cdc.on[aria-pressed="true"] .candidacy-status.st-sig,
+html[data-ch-theme="foundation"] .shell .view[data-screen="Elections"] button.cdc[aria-pressed="false"] .candidacy-status.st-sig { color: #f4dcaa !important; }
+html[data-ch-theme="foundation"] .shell .view[data-screen="Elections"][data-screen] button.cdc.on[aria-pressed="true"] .candidacy-status.st-bar,
+html[data-ch-theme="foundation"] .shell .view[data-screen="Elections"] button.cdc[aria-pressed="false"] .candidacy-status.st-bar { color: #ffa79b !important; }
+/* Original and Chamber A/B themes: the selected candidacy card is gold (#f0cb78). Its status/tag
+   inherited light gold ink from these themes (measured 1.03:1). Keep the gold card and use the
+   same dark proof ink as the title (10.7:1). */
+html:not([data-ch-theme="foundation"]) .shell .view[data-screen="Elections"][data-screen] button.cdc.on[aria-pressed="true"] .candidacy-status,
+html:not([data-ch-theme="foundation"]) .shell .view[data-screen="Elections"][data-screen] button.cdc.on[aria-pressed="true"] .tag {
+  color: #241d10 !important;
+}

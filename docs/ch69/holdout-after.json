@@ -1,0 +1,231 @@
+{
+ "schema": "republic-ch69-holdout-after/1",
+ "exactSnapshotsNode22VsNode26": true,
+ "heldNode22": 3,
+ "heldNode26": 3,
+ "requiredHolding": 2,
+ "totalWins": 15,
+ "totalLosses": 6,
+ "runs": [
+  {
+   "node": "22",
+   "job": {
+    "strategy": "cautious",
+    "st": "OH",
+    "pt": "D",
+    "sd": 301,
+    "q": 64
+   },
+   "held": 0,
+   "won": 4,
+   "lost": 1,
+   "elections": 5,
+   "first": {
+    "State House": 1,
+    "Citizen": 39
+   },
+   "top": "State House",
+   "cash": 0,
+   "age": 52,
+   "errors": 0
+  },
+  {
+   "node": "22",
+   "job": {
+    "strategy": "chaos",
+    "st": "TX",
+    "pt": "R",
+    "sd": 302,
+    "q": 64
+   },
+   "held": 1,
+   "won": 5,
+   "lost": 3,
+   "elections": 8,
+   "first": {
+    "State House": 1,
+    "Citizen": 7
+   },
+   "top": "State House",
+   "cash": 30,
+   "age": 55,
+   "errors": 0
+  },
+  {
+   "node": "22",
+   "job": {
+    "strategy": "idle",
+    "st": "NE",
+    "pt": "D",
+    "sd": 303,
+    "q": 64
+   },
+   "held": 0,
+   "won": 0,
+   "lost": 1,
+   "elections": 1,
+   "first": {
+    "State House": 1,
+    "Citizen": 7
+   },
+   "top": "State House",
+   "cash": 0,
+   "age": 39,
+   "errors": 0
+  },
+  {
+   "node": "22",
+   "job": {
+    "strategy": "statesman",
+    "st": "KY",
+    "pt": "R",
+    "sd": 304,
+    "q": 64
+   },
+   "held": 1,
+   "won": 3,
+   "lost": 1,
+   "elections": 4,
+   "first": {
+    "State House": 1,
+    "Citizen": 23
+   },
+   "top": "State House",
+   "cash": 18,
+   "age": 61,
+   "errors": 0
+  },
+  {
+   "node": "22",
+   "job": {
+    "strategy": "grassroots",
+    "st": "VT",
+    "pt": "D",
+    "sd": 305,
+    "q": 64
+   },
+   "held": 1,
+   "won": 3,
+   "lost": 0,
+   "elections": 3,
+   "first": {
+    "Citizen": 1,
+    "State House": 45
+   },
+   "top": "State House",
+   "cash": 0,
+   "age": 44,
+   "errors": 0
+  },
+  {
+   "node": "26",
+   "job": {
+    "strategy": "cautious",
+    "st": "OH",
+    "pt": "D",
+    "sd": 301,
+    "q": 64
+   },
+   "held": 0,
+   "won": 4,
+   "lost": 1,
+   "elections": 5,
+   "first": {
+    "State House": 1,
+    "Citizen": 39
+   },
+   "top": "State House",
+   "cash": 0,
+   "age": 52,
+   "errors": 0
+  },
+  {
+   "node": "26",
+   "job": {
+    "strategy": "chaos",
+    "st": "TX",
+    "pt": "R",
+    "sd": 302,
+    "q": 64
+   },
+   "held": 1,
+   "won": 5,
+   "lost": 3,
+   "elections": 8,
+   "first": {
+    "State House": 1,
+    "Citizen": 7
+   },
+   "top": "State House",
+   "cash": 30,
+   "age": 55,
+   "errors": 0
+  },
+  {
+   "node": "26",
+   "job": {
+    "strategy": "idle",
+    "st": "NE",
+    "pt": "D",
+    "sd": 303,
+    "q": 64
+   },
+   "held": 0,
+   "won": 0,
+   "lost": 1,
+   "elections": 1,
+   "first": {
+    "State House": 1,
+    "Citizen": 7
+   },
+   "top": "State House",
+   "cash": 0,
+   "age": 39,
+   "errors": 0
+  },
+  {
+   "node": "26",
+   "job": {
+    "strategy": "statesman",
+    "st": "KY",
+    "pt": "R",
+    "sd": 304,
+    "q": 64
+   },
+   "held": 1,
+   "won": 3,
+   "lost": 1,
+   "elections": 4,
+   "first": {
+    "State House": 1,
+    "Citizen": 23
+   },
+   "top": "State House",
+   "cash": 18,
+   "age": 61,
+   "errors": 0
+  },
+  {
+   "node": "26",
+   "job": {
+    "strategy": "grassroots",
+    "st": "VT",
+    "pt": "D",
+    "sd": 305,
+    "q": 64
+   },
+   "held": 1,
+   "won": 3,
+   "lost": 0,
+   "elections": 3,
+   "first": {
+    "Citizen": 1,
+    "State House": 45
+   },
+   "top": "State House",
+   "cash": 0,
+   "age": 44,
+   "errors": 0
+  }
+ ]
+}

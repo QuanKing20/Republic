@@ -1,0 +1,206 @@
+[
+  {
+    "kind": "CH110",
+    "state": "OH",
+    "width": 1280,
+    "before": 220,
+    "after": 223,
+    "medianMs": 66.70000000018626,
+    "tabs": 15,
+    "fault": [],
+    "projection": {
+      "members": 435,
+      "ms": 19.5,
+      "bytes": 276913
+    },
+    "errors": [],
+    "missing": []
+  },
+  {
+    "kind": "combined",
+    "state": "OH",
+    "width": 1280,
+    "before": 220,
+    "after": 0,
+    "medianMs": 68.89999999990687,
+    "tabs": 15,
+    "fault": [],
+    "projection": {
+      "members": 435,
+      "ms": 23.100000000093132,
+      "bytes": 276913
+    },
+    "errors": [],
+    "missing": []
+  },
+  {
+    "kind": "CH110",
+    "state": "OH",
+    "width": 1440,
+    "before": 220,
+    "after": 223,
+    "medianMs": 65.60000000009313,
+    "tabs": 15,
+    "fault": [],
+    "projection": {
+      "members": 435,
+      "ms": 23,
+      "bytes": 276913
+    },
+    "errors": [],
+    "missing": []
+  },
+  {
+    "kind": "combined",
+    "state": "OH",
+    "width": 1440,
+    "before": 220,
+    "after": 0,
+    "medianMs": 73.60000000009313,
+    "tabs": 15,
+    "fault": [],
+    "projection": {
+      "members": 435,
+      "ms": 15.199999999720603,
+      "bytes": 276913
+    },
+    "errors": [],
+    "missing": []
+  },
+  {
+    "kind": "CH110",
+    "state": "OH",
+    "width": 1920,
+    "before": 220,
+    "after": 223,
+    "medianMs": 64.89999999990687,
+    "tabs": 15,
+    "fault": [],
+    "projection": {
+      "members": 435,
+      "ms": 18.299999999813735,
+      "bytes": 276913
+    },
+    "errors": [],
+    "missing": []
+  },
+  {
+    "kind": "combined",
+    "state": "OH",
+    "width": 1920,
+    "before": 220,
+    "after": 0,
+    "medianMs": 70.89999999990687,
+    "tabs": 15,
+    "fault": [],
+    "projection": {
+      "members": 435,
+      "ms": 15.100000000093132,
+      "bytes": 276913
+    },
+    "errors": [],
+    "missing": []
+  },
+  {
+    "kind": "CH110",
+    "state": "CA",
+    "width": 1280,
+    "before": 220,
+    "after": 220,
+    "medianMs": 77.5,
+    "tabs": 15,
+    "fault": [],
+    "projection": {
+      "members": 435,
+      "ms": 17.799999999813735,
+      "bytes": 276999
+    },
+    "errors": [],
+    "missing": []
+  },
+  {
+    "kind": "combined",
+    "state": "CA",
+    "width": 1280,
+    "before": 220,
+    "after": 0,
+    "medianMs": 83,
+    "tabs": 15,
+    "fault": [],
+    "projection": {
+      "members": 435,
+      "ms": 10.299999999813735,
+      "bytes": 276999
+    },
+    "errors": [],
+    "missing": []
+  },
+  {
+    "kind": "CH110",
+    "state": "CA",
+    "width": 1440,
+    "before": 220,
+    "after": 220,
+    "medianMs": 77.3000000002794,
+    "tabs": 15,
+    "fault": [],
+    "projection": {
+      "members": 435,
+      "ms": 18.899999999906868,
+      "bytes": 276999
+    },
+    "errors": [],
+    "missing": []
+  },
+  {
+    "kind": "combined",
+    "state": "CA",
+    "width": 1440,
+    "before": 220,
+    "after": 0,
+    "medianMs": 74.89999999990687,
+    "tabs": 15,
+    "fault": [],
+    "projection": {
+      "members": 435,
+      "ms": 13.100000000093132,
+      "bytes": 276999
+    },
+    "errors": [],
+    "missing": []
+  },
+  {
+    "kind": "CH110",
+    "state": "CA",
+    "width": 1920,
+    "before": 220,
+    "after": 220,
+    "medianMs": 87.29999999981374,
+    "tabs": 15,
+    "fault": [],
+    "projection": {
+      "members": 435,
+      "ms": 34.700000000186265,
+      "bytes": 276999
+    },
+    "errors": [],
+    "missing": []
+  },
+  {
+    "kind": "combined",
+    "state": "CA",
+    "width": 1920,
+    "before": 220,
+    "after": 0,
+    "medianMs": 82.20000000018626,
+    "tabs": 15,
+    "fault": [],
+    "projection": {
+      "members": 435,
+      "ms": 18.100000000093132,
+      "bytes": 276999
+    },
+    "errors": [],
+    "missing": []
+  }
+]

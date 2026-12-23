@@ -1,0 +1,34 @@
+/* CH34 — Chamber visual coherence: Office balance + restrained painted layer for the national A/B screens.
+   Loaded only inside the comparison package, after the Chamber foundation. Scoped to the foundation theme.
+   Uses only approved plates already in assets/scenes (national-atlas, economic-office, power-grid, archives) and the
+   same procedural justice backdrop the default Justice report already uses. No new art, no redesign of the data below. */
+
+/* ---- Office: clean excerpt clamps (never a mid-word "…") ---- */
+html[data-ch-theme="foundation"] .office-press article p{margin:4px 0 0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-clamp:4;overflow:hidden}
+html[data-ch-theme="foundation"] .office-press article .office-press-more{display:inline-block;margin-top:5px;padding:0;min-height:0;background:none;border:0;box-shadow:none;color:var(--ch-accent,#f4cd85);font:600 12px/1.4 var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+html[data-ch-theme="foundation"] .office-press article .office-press-more:hover{color:#fff4d9}
+/* Rebalanced columns: no stretch, no void under the shorter one (see chamber-office-national.js). */
+html[data-ch-theme="foundation"] .office-front>.office-main>[data-balanced],html[data-ch-theme="foundation"] .office-front>.office-rail>[data-balanced]{margin:0}
+
+/* ---- National A/B: one restrained painted band on the typographic header ---- */
+html[data-ch-theme="foundation"] .nvr>.nv-head{position:relative;isolation:isolate;overflow:hidden;min-height:128px;align-items:flex-end;padding:20px 24px 16px;border:1px solid var(--ln);border-left:3px solid var(--br);border-radius:5px;background-color:#10151c}
+html[data-ch-theme="foundation"] .nvr>.nv-head::before{content:"";position:absolute;inset:0;z-index:-2;background-repeat:no-repeat;background-position:right center;background-size:cover;opacity:.92}
+html[data-ch-theme="foundation"] .nvr>.nv-head::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#10151c 0%,#10151cf5 38%,#10151c9e 66%,#10151c4d 100%),linear-gradient(0deg,#10151c 0%,transparent 46%)}
+html[data-ch-theme="foundation"] .nv-nation>.nv-head::before{background-image:url("../assets/scenes/national-atlas.webp")}
+html[data-ch-theme="foundation"] .nv-eco>.nv-head::before{background-image:url("../assets/scenes/economic-office.webp")}
+html[data-ch-theme="foundation"] .nv-energy>.nv-head::before{background-image:url("../assets/scenes/power-grid.webp");opacity:1;filter:brightness(1.18) contrast(1.05)}
+html[data-ch-theme="foundation"] .nv-hist>.nv-head::before{background-image:url("../assets/scenes/archives.webp")}
+/* Justice has no approved plate: reuse the quiet procedural backdrop the default Justice report ships with. */
+html[data-ch-theme="foundation"] .nv-just>.nv-head::before{background-image:repeating-linear-gradient(90deg,#ffffff14 0 4px,transparent 4px 54px),radial-gradient(120% 120% at 84% 132%,#35597a 0%,#16283a 44%,#070e15 78%);opacity:1}
+html[data-ch-theme="foundation"] .nvr>.nv-head .nv-head-t h2{text-shadow:0 1px 10px #10151c}
+html[data-ch-theme="foundation"] .nvr>.nv-head .nv-tabs{padding:5px;border-radius:999px;background:#10151cd9;border:1px solid #59554e}
+@media (max-width:760px){html[data-ch-theme="foundation"] .nvr>.nv-head{min-height:0}}
+
+/* Energy "Your grid": the plant pictogram is data (one icon per plant), so it stays. The title used to sit on top of the
+   smokestacks; it now has its own painted band above the pictogram, so nothing collides.
+   CH37 independent correction: band and offset are 86px (not 78px) so the title stays above the pictogram under the
+   2560 desktop auto-zoom (1.333), where subpixel rounding made the title overlap the pictogram top by ~1.6px. */
+html[data-ch-theme="foundation"] .nv-skywrap{isolation:isolate;border-left:3px solid var(--br)}
+html[data-ch-theme="foundation"] .nv-skywrap::before{content:"";position:absolute;left:0;right:0;top:0;height:86px;z-index:-1;background:linear-gradient(90deg,#10151c 0%,#10151cf5 38%,#10151c9e 66%,#10151c4d 100%),url("../assets/scenes/power-grid.webp") right 38%/cover no-repeat;border-bottom:1px solid var(--ln)}
+html[data-ch-theme="foundation"] .nv-skywrap>.nv-sky{margin-top:86px;height:clamp(120px,15vh,160px)}
+html[data-ch-theme="foundation"] .nv-sky-ov{top:14px}

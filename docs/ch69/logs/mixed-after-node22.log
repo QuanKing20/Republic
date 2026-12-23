@@ -1,0 +1,238 @@
+TAP version 13
+# Subtest: after a defeat no campaign opens by itself, and declining 'Supporters urge you to run again' leaves the player out
+ok 1 - after a defeat no campaign opens by itself, and declining 'Supporters urge you to run again' leaves the player out
+  ---
+  duration_ms: 1288.9261
+  type: 'test'
+  ...
+# Subtest: accepting the same prompt still announces the comeback once the challenger qualifies for the ballot
+ok 2 - accepting the same prompt still announces the comeback once the challenger qualifies for the ballot
+  ---
+  duration_ms: 828.4969
+  type: 'test'
+  ...
+# Subtest: the ladder strategies take the State Senate rung and go on to Congress or the presidency (the other bots rarely or never do)
+ok 3 - the ladder strategies take the State Senate rung and go on to Congress or the presidency (the other bots rarely or never do)
+  ---
+  duration_ms: 11754.9691
+  type: 'test'
+  ...
+# Subtest: the control bot that never campaigns spends no campaign funds
+ok 4 - the control bot that never campaigns spends no campaign funds
+  ---
+  duration_ms: 2337.5728
+  type: 'test'
+  ...
+# Subtest: frozen overlay copies match their exact source pins
+ok 5 - frozen overlay copies match their exact source pins
+  ---
+  duration_ms: 74.9603
+  type: 'test'
+  ...
+# Subtest: production source, index, gates and approved assets remain untouched on this branch
+ok 6 - production source, index, gates and approved assets remain untouched on this branch
+  ---
+  duration_ms: 1.7719
+  type: 'test'
+  ...
+# Subtest: base portrait catalog v1 stays frozen and catalog v2 is append-only 12 x 5 stages
+ok 7 - base portrait catalog v1 stays frozen and catalog v2 is append-only 12 x 5 stages
+  ---
+  duration_ms: 353.9857
+  type: 'test'
+  ...
+# Subtest: CH57 People overlay is default-off, read-only and keeps saves and legacy v1 frozen
+ok 8 - CH57 People overlay is default-off, read-only and keeps saves and legacy v1 frozen
+  ---
+  duration_ms: 0.9785
+  type: 'test'
+  ...
+# Subtest: CH56 Elections/Office overlays are default-off and keep the real handlers
+ok 9 - CH56 Elections/Office overlays are default-off and keep the real handlers
+  ---
+  duration_ms: 1.8504
+  type: 'test'
+  ...
+# Subtest: CH58 overlay remains default-off and scoped to its own attribute
+ok 10 - CH58 overlay remains default-off and scoped to its own attribute
+  ---
+  duration_ms: 20.4628
+  type: 'test'
+  ...
+# Subtest: build script freezes production and rejects conflicts, missing anchors and overwrites
+ok 11 - build script freezes production and rejects conflicts, missing anchors and overwrites
+  ---
+  duration_ms: 0.7085
+  type: 'test'
+  ...
+# Subtest: committed CH61 evidence manifests are present, labeled internal and match frozen overlay hashes
+ok 12 - committed CH61 evidence manifests are present, labeled internal and match frozen overlay hashes
+  ---
+  duration_ms: 6.321
+  type: 'test'
+  ...
+# Subtest: CH61 package metadata records one extraction ZIP, checksum and internal-only label
+ok 13 - CH61 package metadata records one extraction ZIP, checksum and internal-only label
+  ---
+  duration_ms: 7.3652
+  type: 'test'
+  ...
+# Subtest: CH61 audit evidence records all tabs, four sizes, sparse/dense/citizen, journeys, parity and axe
+ok 14 - CH61 audit evidence records all tabs, four sizes, sparse/dense/citizen, journeys, parity and axe
+  ---
+  duration_ms: 20.7145
+  type: 'test'
+  ...
+# Subtest: V8 source integrity validates LF and complete CRLF checkouts of every pinned V7/V8 source
+ok 15 - V8 source integrity validates LF and complete CRLF checkouts of every pinned V7/V8 source
+  ---
+  duration_ms: 66.1619
+  type: 'test'
+  ...
+# Subtest: V8 source-integrity manifest records the exact upstream pins and the three minimal CH19 hook deltas
+ok 16 - V8 source-integrity manifest records the exact upstream pins and the three minimal CH19 hook deltas
+  ---
+  duration_ms: 23.3361
+  type: 'test'
+  ...
+# Subtest: V8 CH19 changes only the recorded hooks relative to the pinned V7 base in ui.js, menu.js and index.html
+ok 17 - V8 CH19 changes only the recorded hooks relative to the pinned V7 base in ui.js, menu.js and index.html
+  ---
+  duration_ms: 3.637
+  type: 'test'
+  ...
+# Subtest: V8 pinned source files carry -text attributes so fresh Windows and Linux checkouts preserve the LF blob
+ok 18 - V8 pinned source files carry -text attributes so fresh Windows and Linux checkouts preserve the LF blob
+  ---
+  duration_ms: 0.4316
+  type: 'test'
+  ...
+# Subtest: V8 source integrity rejects changed content, mixed endings, lone CR, invalid UTF-8 and wrong Git blobs
+ok 19 - V8 source integrity rejects changed content, mixed endings, lone CR, invalid UTF-8 and wrong Git blobs
+  ---
+  duration_ms: 14.9008
+  type: 'test'
+  ...
+# Subtest: CH43 V8.3 is a separate package that preserves V8.2 and wires its overlay last
+ok 20 - CH43 V8.3 is a separate package that preserves V8.2 and wires its overlay last
+  ---
+  duration_ms: 46.9613
+  type: 'test'
+  ...
+# Subtest: CH43 overlay CSS corrects the foundation Office decision contrast cause without hiding content
+ok 21 - CH43 overlay CSS corrects the foundation Office decision contrast cause without hiding content
+  ---
+  duration_ms: 0.3346
+  type: 'test'
+  ...
+# Subtest: CH43 overlay JS is pure post-render DOM/attribute correction for demonstrated defects
+ok 22 - CH43 overlay JS is pure post-render DOM/attribute correction for demonstrated defects
+  ---
+  duration_ms: 0.2394
+  type: 'test'
+  ...
+# Subtest: CH43 preserves the original national default, unique guidance and approved assets
+ok 23 - CH43 preserves the original national default, unique guidance and approved assets
+  ---
+  duration_ms: 0.5347
+  type: 'test'
+  ...
+# Subtest: CH43 leaves national chart data, units and numeric tables intact
+ok 24 - CH43 leaves national chart data, units and numeric tables intact
+  ---
+  duration_ms: 591.0108
+  type: 'test'
+  ...
+# Subtest: CH43 V8.3 build and verification pin the snapshot source identity and new evidence
+ok 25 - CH43 V8.3 build and verification pin the snapshot source identity and new evidence
+  ---
+  duration_ms: 0.376
+  type: 'test'
+  ...
+# Subtest: CH47 V8.4 is a separate package that preserves V8.3 and wires CH40/CH42 overlays last, default off
+ok 26 - CH47 V8.4 is a separate package that preserves V8.3 and wires CH40/CH42 overlays last, default off
+  ---
+  duration_ms: 2.4852
+  type: 'test'
+  ...
+# Subtest: CH47 transfers the exact \#326 overlays and \#321 CH40 dependency
+ok 27 - CH47 transfers the exact \#326 overlays and \#321 CH40 dependency
+  ---
+  duration_ms: 1.9241
+  type: 'test'
+  ...
+# Subtest: CH47 overlays are default-off, scoped, read-only and use approved existing art only
+ok 28 - CH47 overlays are default-off, scoped, read-only and use approved existing art only
+  ---
+  duration_ms: 0.8069
+  type: 'test'
+  ...
+# Subtest: CH47 preserves V8.3 corrections, presets, national default and unique legislative guidance
+ok 29 - CH47 preserves V8.3 corrections, presets, national default and unique legislative guidance
+  ---
+  duration_ms: 0.4026
+  type: 'test'
+  ...
+# Subtest: CH47 extracted verification covers creator A/B, R info, default off, independent switches and CH43
+ok 30 - CH47 extracted verification covers creator A/B, R info, default off, independent switches and CH43
+  ---
+  duration_ms: 0.2456
+  type: 'test'
+  ...
+# Subtest: CH51 V8.4.1 is a separate package that preserves V8.4 tooling and pins
+ok 31 - CH51 V8.4.1 is a separate package that preserves V8.4 tooling and pins
+  ---
+  duration_ms: 2.6368
+  type: 'test'
+  ...
+# Subtest: CH51 copies the V8.4 overlays byte-exact and adds only the a11y overlay
+ok 32 - CH51 copies the V8.4 overlays byte-exact and adds only the a11y overlay
+  ---
+  duration_ms: 16.9847
+  type: 'test'
+  ...
+# Subtest: CH51 overlay is default-off, scoped, read-only, and adds tabindex only while a region scrolls
+ok 33 - CH51 overlay is default-off, scoped, read-only, and adds tabindex only while a region scrolls
+  ---
+  duration_ms: 0.5914
+  type: 'test'
+  ...
+# Subtest: CH51 package metadata, README and START HERE describe V8.4.1 and preserve V8.4
+ok 34 - CH51 package metadata, README and START HERE describe V8.4.1 and preserve V8.4
+  ---
+  duration_ms: 1.0605
+  type: 'test'
+  ...
+# Subtest: CH51 leaves production source and approved national files untouched
+ok 35 - CH51 leaves production source and approved national files untouched
+  ---
+  duration_ms: 2.0337
+  type: 'test'
+  ...
+# Subtest: a player who leaves office with a nomination unanswered does not strand the federal bench
+ok 36 - a player who leaves office with a nomination unanswered does not strand the federal bench
+  ---
+  duration_ms: 15180.0922
+  type: 'test'
+  ...
+# Subtest: answered nominations fill the bench after any final-quarter departure
+ok 37 - answered nominations fill the bench after any final-quarter departure
+  ---
+  duration_ms: 14407.7318
+  type: 'test'
+  ...
+# Subtest: a stale, missing, orphaned or unfilled vacancy cannot pass as a departure
+ok 38 - a stale, missing, orphaned or unfilled vacancy cannot pass as a departure
+  ---
+  duration_ms: 1.5203
+  type: 'test'
+  ...
+1..38
+# tests 38
+# suites 0
+# pass 38
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 29755.8003

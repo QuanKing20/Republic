@@ -1,0 +1,35 @@
+{"schema": 1, "archiveSha256": "ca05065c58cec1db0526449dab59cc6a15c1e45f7320e89418479c1080661af3", "inputEntries": 892, "changed": {"Game/src/ui.js": {"before": "81e28f9382dbdc899c01c1cb596473117078a059e1d82999cb28e90171eeb48f", "after": "acb0aa53413d73aa81c5ababdb3a46a38503a7bc636ba8d62c524388a5144a0a"}, "Game/src/util.js": {"before": "c200f5bdc9ba74fccfe165401807f8d883ae9562abc8f379ab5b15692d59f576", "after": "496fa27612c6cdb755f707d464f82e8db15415b02efef76db4abb76b1d354473"}}, "unchanged": 890, "flags": ["tfui=1", "tfpower=1"], "scope": "isolated opt-in exact CH106 overlay, no save or asset edits"}
+{"schema": 1, "archiveSha256": "ca05065c58cec1db0526449dab59cc6a15c1e45f7320e89418479c1080661af3", "inputEntries": 892, "changed": {"Game/src/ui.js": {"before": "81e28f9382dbdc899c01c1cb596473117078a059e1d82999cb28e90171eeb48f", "after": "acb0aa53413d73aa81c5ababdb3a46a38503a7bc636ba8d62c524388a5144a0a"}, "Game/src/util.js": {"before": "c200f5bdc9ba74fccfe165401807f8d883ae9562abc8f379ab5b15692d59f576", "after": "4d8b165acffd36c2afc972d824ae89fe55672c610b7e0d51487e29eb12ab343e"}}, "unchanged": 890, "flags": ["tfui=1", "tfpower=1"], "scope": "isolated profile-guided cache successor; shell unchanged from #409", "parentUtil": "496fa27612c6cdb755f707d464f82e8db15415b02efef76db4abb76b1d354473"}
+{"schema": 1, "archiveSha256": "ca05065c58cec1db0526449dab59cc6a15c1e45f7320e89418479c1080661af3", "inputEntries": 892, "changed": {"Game/src/ui.js": {"before": "81e28f9382dbdc899c01c1cb596473117078a059e1d82999cb28e90171eeb48f", "after": "acb0aa53413d73aa81c5ababdb3a46a38503a7bc636ba8d62c524388a5144a0a"}, "Game/src/util.js": {"before": "c200f5bdc9ba74fccfe165401807f8d883ae9562abc8f379ab5b15692d59f576", "after": "496fa27612c6cdb755f707d464f82e8db15415b02efef76db4abb76b1d354473"}}, "unchanged": 890, "flags": ["tfui=1", "tfpower=1"], "scope": "isolated opt-in exact CH106 overlay, no save or asset edits"}
+{"schema": 1, "archiveSha256": "ca05065c58cec1db0526449dab59cc6a15c1e45f7320e89418479c1080661af3", "inputEntries": 892, "changed": {"Game/src/ui.js": {"before": "81e28f9382dbdc899c01c1cb596473117078a059e1d82999cb28e90171eeb48f", "after": "acb0aa53413d73aa81c5ababdb3a46a38503a7bc636ba8d62c524388a5144a0a"}, "Game/src/util.js": {"before": "c200f5bdc9ba74fccfe165401807f8d883ae9562abc8f379ab5b15692d59f576", "after": "49968aa5cbcf1758bed8328f24885faf905c0d74f5250227af211af9b8c8e93d"}}, "unchanged": 890, "flags": ["tfui=1", "tfpower=1"], "scope": "isolated exact scalar arithmetic candidate, no result cache", "parentUtil": "496fa27612c6cdb755f707d464f82e8db15415b02efef76db4abb76b1d354473"}
+{
+  "schema": "republic.tech-integrated/1",
+  "archive": "133a4073e587193b0e0c8afd416ab1400671ce70792f4be029e8b04de3e115a5",
+  "sourceArchive": "ca05065c58cec1db0526449dab59cc6a15c1e45f7320e89418479c1080661af3",
+  "changed": {
+    "Game/src/ui.js": {
+      "before": "81e28f9382dbdc899c01c1cb596473117078a059e1d82999cb28e90171eeb48f",
+      "after": "acb0aa53413d73aa81c5ababdb3a46a38503a7bc636ba8d62c524388a5144a0a"
+    },
+    "Game/src/util.js": {
+      "before": "c200f5bdc9ba74fccfe165401807f8d883ae9562abc8f379ab5b15692d59f576",
+      "after": "747d39cd3726874ee639270effa049c917d075be6c008cc8acfc2e72d86768d5"
+    },
+    "START-CH108.cjs": {
+      "before": "fb83e22aee405b98a81df46a9b79f4812a36305d4a0b62490f5689ddc029459b",
+      "after": "6111a7f51b620d694d229b5a2a6741599328533ac7888a3043497ecff4b99837"
+    },
+    "START-CH108.txt": {
+      "before": "3c59d562c565432a0c0cdf194eaadd032f119d1a07ed42178429e307a74367c1",
+      "after": "9be889573bc57c651ac9fffce30a895ed5ec0cd88ac1d7bebbc64b64a1528aad"
+    }
+  },
+  "added": [
+    "START-TECH-EXPERIMENTAL.cmd",
+    "START-TECH.cjs",
+    "START-TECH.cmd",
+    "START-TECH.txt",
+    "TECH-INTEGRATED-GAME.json"
+  ],
+  "unchanged": 894
+}

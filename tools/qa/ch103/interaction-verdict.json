@@ -1,0 +1,48 @@
+{
+  "pass": true,
+  "cases": [
+    {
+      "width": 1280,
+      "state_parity": true,
+      "disabled_parity": true,
+      "keyboard_focus_fixed": true,
+      "state_sync": true,
+      "all_7_metrics": true,
+      "18_delta_values_correct": true,
+      "overflow": 0
+    },
+    {
+      "width": 1440,
+      "state_parity": true,
+      "disabled_parity": true,
+      "keyboard_focus_fixed": true,
+      "state_sync": true,
+      "all_7_metrics": true,
+      "18_delta_values_correct": true,
+      "overflow": 0
+    },
+    {
+      "width": 1920,
+      "state_parity": true,
+      "disabled_parity": true,
+      "keyboard_focus_fixed": true,
+      "state_sync": true,
+      "all_7_metrics": true,
+      "18_delta_values_correct": true,
+      "overflow": 0
+    },
+    {
+      "width": 2560,
+      "state_parity": true,
+      "disabled_parity": true,
+      "keyboard_focus_fixed": true,
+      "state_sync": true,
+      "all_7_metrics": true,
+      "18_delta_values_correct": true,
+      "overflow": 0
+    }
+  ],
+  "screenshots": 24,
+  "delta_checks": 72,
+  "metric_checks": 28
+}

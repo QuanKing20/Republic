@@ -1,0 +1,5 @@
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(r.header&&r.bar&&r.rail)
+
+    at /workspace/scratch/c23cedd102b6/tech-five/runtime-test.cjs:17:772

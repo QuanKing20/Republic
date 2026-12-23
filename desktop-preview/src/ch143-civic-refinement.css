@@ -1,0 +1,32 @@
+/* CH143 People masthead and directory control legibility, desktop only.
+   Preserve the familiar Chamber palette, without introducing decorative art. */
+html[data-graphics-sprint="1"][data-ch80] .shell main.view[data-screen="People"] > header.scene {
+  border-color: #65583d !important;
+  background: linear-gradient(105deg,#1b2730 0%,#12202a 55%,#11171e 100%) !important;
+}
+html[data-graphics-sprint="1"][data-ch80] .shell main.view[data-screen="People"] > header.scene .cap {
+  padding: 10px 16px !important;
+}
+html[data-graphics-sprint="1"][data-ch80] .shell main.view[data-screen="People"] > header.scene .scene-heading {
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 16px;
+  row-gap: 4px;
+  min-width: 0;
+}
+html[data-graphics-sprint="1"][data-ch80] .shell main.view[data-screen="People"] > header.scene .scene-heading h2 {
+  order: -1;
+  color: #f2e9d7 !important;
+}
+html[data-graphics-sprint="1"][data-ch80] .shell main.view[data-screen="People"] .r80-bar :is(.people-filter span,.r80-seg-l) {
+  font-size: calc(12px * var(--ts,1)) !important;
+  color: #c9d3da !important;
+  line-height: 1.35;
+}
+html[data-graphics-sprint="1"][data-ch80] .shell main.view[data-screen="People"] .r80-bar :is(select,input,button) {
+  min-height: 36px;
+}
+html[data-graphics-sprint="1"][data-ch80] .shell main.view[data-screen="People"] .r80-ws :is(button,input,select):focus-visible {
+  outline: 2px solid #e5bd72 !important;
+  outline-offset: 2px;
+}

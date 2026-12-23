@@ -1,0 +1,15 @@
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),crypto=require('crypto'),{pathToFileURL}=require('url'),panel=require('./panel.json');
+const [base,next,out,shots]=process.argv.slice(2),H=s=>crypto.createHash('sha256').update(s).digest('hex'),rows=[],errors=[];fs.mkdirSync(shots,{recursive:true});
+(async()=>{let b=await chromium.launch({executablePath:'/tmp/chromium',args:['--no-sandbox']});const results=[];
+for(const [kind,entry,query] of [['old',base,panel.query.replace('&ch102=1','')],['off',next,panel.query.replace('&ch102=1','')],['on',next,panel.query]]){
+ let c=await b.newContext({viewport:{width:1440,height:900},offline:true}),p=await c.newPage();p.on('pageerror',e=>errors.push(String(e)));p.on('requestfailed',r=>errors.push(r.url()));await p.goto(pathToFileURL(path.resolve(entry)).href+query);await p.evaluate(()=>{newGame({st:'OH',pt:'D',sd:7,ix:-40,se:'comp',nm:'Dana Whitfield',start:'office',pri:['edu','hlt']});G.intro=0;MN.on=0;PRO=null;tab='Office';render()});let cases=[];
+ for(const qt of [0,1]){if(qt){await p.locator('nav button.nv').filter({hasText:'Office'}).first().click();await p.getByRole('button',{name:/Advance a quarter/}).click()}for(const [route,label] of panel.routes){await p.locator('nav button.nv').filter({hasText:label}).first().click();await p.waitForTimeout(300);let row=await p.evaluate(()=>{const m=document.querySelector('main.view'),g=JSON.parse(JSON.stringify(G));delete g.pf75;delete g.cat102;let controls=[...m.querySelectorAll('button,input,select,textarea,a[href]')].map(e=>({tag:e.tagName,handler:e.getAttribute('onclick'),id:e.id,aria:e.getAttribute('aria-label'),txt:e.innerText?.trim(),href:e.getAttribute('href')}));return{route:m.dataset.screen,q:G.n.q,controls,state:JSON.stringify([g,R])}});row.state=H(row.state);row.controls=H(JSON.stringify(row.controls));cases.push(row);
+ if(qt===1&&route==='People'&&kind!=='off'){
+  const target=kind==='on'?p.locator('.r80-row:has(img[src*="c102_"])').first():p.locator('.r80-row:has(.r80-drawn)').first();
+  if(await target.count()){await target.scrollIntoViewIfNeeded();await p.waitForTimeout(200);await p.screenshot({path:path.join(shots,'roster-'+kind+'.png')});await p.evaluate(()=>document.querySelector('main.view').scrollTop=0)}
+ }
+ if(qt===1&&route==='Executive'&&kind!=='off'){await p.locator('.xg.cir-exec .xg-sh').filter({hasText:'The cabinet'}).scrollIntoViewIfNeeded();await p.waitForTimeout(150);await p.screenshot({path:path.join(shots,'cabinet-'+kind+'.png')})}
+ }}results.push(cases);await c.close()
+}
+for(let i=0;i<results[0].length;i++){const [a,o,n]=results.map(x=>x[i]);rows.push({route:a.route,q:a.q,off:JSON.stringify(a)===JSON.stringify(o),on:JSON.stringify(a)===JSON.stringify(n)})}
+await b.close();fs.writeFileSync(out,JSON.stringify({rows,errors,pass:rows.every(x=>x.off&&x.on)&&!errors.length},null,2));console.log(rows.filter(x=>!x.off||!x.on),errors,rows.length);if(rows.some(x=>!x.off||!x.on)||errors.length)process.exitCode=1})().catch(e=>{console.error(e);process.exit(1)});

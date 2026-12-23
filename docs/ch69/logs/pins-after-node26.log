@@ -1,0 +1,39 @@
+✔ frozen overlay copies match their exact source pins (9.0477ms)
+✔ production source, index, gates and approved assets remain untouched on this branch (1.9093ms)
+✔ base portrait catalog v1 stays frozen and catalog v2 is append-only 12 x 5 stages (63.87ms)
+✔ CH57 People overlay is default-off, read-only and keeps saves and legacy v1 frozen (1.415ms)
+✔ CH56 Elections/Office overlays are default-off and keep the real handlers (2.3097ms)
+✔ CH58 overlay remains default-off and scoped to its own attribute (1.5299ms)
+✔ build script freezes production and rejects conflicts, missing anchors and overwrites (0.4748ms)
+✔ committed CH61 evidence manifests are present, labeled internal and match frozen overlay hashes (1.2321ms)
+✔ CH61 package metadata records one extraction ZIP, checksum and internal-only label (6.8899ms)
+✔ CH61 audit evidence records all tabs, four sizes, sparse/dense/citizen, journeys, parity and axe (6.0522ms)
+✔ V8 source integrity validates LF and complete CRLF checkouts of every pinned V7/V8 source (18.6423ms)
+✔ V8 source-integrity manifest records the exact upstream pins and the three minimal CH19 hook deltas (1.7255ms)
+✔ V8 CH19 changes only the recorded hooks relative to the pinned V7 base in ui.js, menu.js and index.html (3.4781ms)
+✔ V8 pinned source files carry -text attributes so fresh Windows and Linux checkouts preserve the LF blob (0.9686ms)
+✔ V8 source integrity rejects changed content, mixed endings, lone CR, invalid UTF-8 and wrong Git blobs (12.4041ms)
+✔ CH43 V8.3 is a separate package that preserves V8.2 and wires its overlay last (5.9143ms)
+✔ CH43 overlay CSS corrects the foundation Office decision contrast cause without hiding content (0.328ms)
+✔ CH43 overlay JS is pure post-render DOM/attribute correction for demonstrated defects (0.3796ms)
+✔ CH43 preserves the original national default, unique guidance and approved assets (0.3299ms)
+✔ CH43 leaves national chart data, units and numeric tables intact (378.0797ms)
+✔ CH43 V8.3 build and verification pin the snapshot source identity and new evidence (0.4021ms)
+✔ CH47 V8.4 is a separate package that preserves V8.3 and wires CH40/CH42 overlays last, default off (4.6805ms)
+✔ CH47 transfers the exact #326 overlays and #321 CH40 dependency (2.7217ms)
+✔ CH47 overlays are default-off, scoped, read-only and use approved existing art only (0.6683ms)
+✔ CH47 preserves V8.3 corrections, presets, national default and unique legislative guidance (0.3594ms)
+✔ CH47 extracted verification covers creator A/B, R info, default off, independent switches and CH43 (0.1227ms)
+✔ CH51 V8.4.1 is a separate package that preserves V8.4 tooling and pins (2.2552ms)
+✔ CH51 copies the V8.4 overlays byte-exact and adds only the a11y overlay (10.0498ms)
+✔ CH51 overlay is default-off, scoped, read-only, and adds tabindex only while a region scrolls (0.3013ms)
+✔ CH51 package metadata, README and START HERE describe V8.4.1 and preserve V8.4 (0.6688ms)
+✔ CH51 leaves production source and approved national files untouched (1.7381ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 480.7927

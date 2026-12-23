@@ -1,0 +1,131 @@
+{
+  "review": {
+    "pr": 217,
+    "candidate": "d6b75b6362e140ae88a8cfbfc33584e4b22cae4f",
+    "candidateBase": "53d2620b74f30faf434df04aa1d1fa345883a5f9",
+    "verdict": "accepted in substance"
+  },
+  "successor": {
+    "branch": "freebuff/tooling-hardening-217",
+    "base": "44290682ccc82a391f35aafb104a05752198f446",
+    "revision": "52ee4af019adff3727843f5178ef001c40397bd5"
+  },
+  "environment": {
+    "os": "Windows",
+    "node": "v26.14.0",
+    "playwright": "1.65.2",
+    "chromium": "159.0.8154.6"
+  },
+  "focusedTests": {
+    "tests": 80,
+    "pass": 80,
+    "fail": 0,
+    "skipped": 0
+  },
+  "negativeControls": {
+    "damaged": 81,
+    "detected": 81,
+    "falseSuccessBefore": 35,
+    "falseDefeatBefore": 13,
+    "before": {
+      "interaction-failure": 12,
+      "coverage-gap": 21,
+      "legislative-slice-reached": 35,
+      "political-defeat": 13
+    },
+    "after": {
+      "interaction-failure": 12,
+      "coverage-gap": 27,
+      "integrity-failure": 42
+    },
+    "matchesPublished": true
+  },
+  "holdout": {
+    "cases": 12,
+    "consistent": 12,
+    "full": 7,
+    "defeats": 5,
+    "byState": {
+      "CA": {
+        "n": 6,
+        "signed": 6,
+        "full": 6,
+        "defeats": 0
+      },
+      "OH": {
+        "n": 6,
+        "signed": 1,
+        "full": 1,
+        "defeats": 5
+      }
+    },
+    "matchesPublished": true,
+    "releaseAuthority": false
+  },
+  "replay36": {
+    "rows": 36,
+    "changedClassifications": 0,
+    "wins": 21,
+    "defeats": 15
+  },
+  "candidateCareers": {
+    "accepted": false,
+    "CA": [
+      "win",
+      "win",
+      "win"
+    ],
+    "OH": [
+      "veto-defeat",
+      "veto-defeat",
+      "veto-defeat"
+    ],
+    "note": "inherited from the #206 base; gameplay tree identical to the base"
+  },
+  "successorCareers": {
+    "accepted": true,
+    "cases": []
+  },
+  "fullSuite": {
+    "tests": 1477,
+    "pass": 1477,
+    "fail": 0,
+    "skipped": 0,
+    "seconds": 183.6
+  },
+  "holdoutOnSuccessor": {
+    "refused": true,
+    "reason": "registered base 53d2620b does not match the #216 gameplay tree; no re-registration performed"
+  },
+  "frozenContract": {
+    "blob": "49ee215f4aeaf9f8bfe469f1c6a2fc0de615b5c9",
+    "sameAs216Gate": true
+  },
+  "portedFiles": 19,
+  "gameplayFilesChanged": 0,
+  "candidateFullSuite": {
+    "tests": 1478,
+    "pass": 1476,
+    "fail": 2,
+    "skipped": 0,
+    "failures": [
+      "M14b state-owned plants are paid by the state; utility plants by ratepayers",
+      "render stays short enough for a vision prompt and mentions closed offices and the route"
+    ]
+  },
+  "baseComparison": {
+    "revision": "53d2620b74f30faf434df04aa1d1fa345883a5f9",
+    "twoFiles": {
+      "tests": 26,
+      "pass": 24,
+      "fail": 2,
+      "sameFailures": true
+    },
+    "successorTwoFiles": {
+      "tests": 26,
+      "pass": 26,
+      "fail": 0
+    }
+  },
+  "redGateCause": "inherited #206 gameplay: candidate src/assets/index.html are byte-identical to the base; the frozen judge also returns political-defeat for all three OH rows"
+}

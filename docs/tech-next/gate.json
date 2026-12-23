@@ -1,0 +1,18 @@
+{
+  "scope": "local receipt/source consistency, not independent release acceptance",
+  "negativeControls": 8,
+  "pixelExact": 16,
+  "mathComparisons": 126171,
+  "walk": {
+    "actions": 117,
+    "quarters": 12,
+    "choices": 14,
+    "views": 24
+  },
+  "hashes": {
+    "perf.json": "83cfadc4181b4a552fdba85decb6f625ed2425c3aa632b7822123a5d2dffd85d",
+    "scalar.json": "632755c1c4d78340899bb62785dbf687924324fe4ee66d77bc4528db775a3538",
+    "natural-walk.json": "b9d3bb8ce70b95c474c67d657080282d6767f2f9e957dcb1f568f8a2b453c68c",
+    "natural-replay.json": "8b1289bda3735886809241d6af8a9421dc4e2e2f029109fdbc7f63de4a5fed02"
+  }
+}

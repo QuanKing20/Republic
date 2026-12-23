@@ -1,0 +1,10 @@
+Worker clock correction and tie restored latest slot, original Q0 preserved
+Rollback clock correction and tie restored latest slot, original Q0 preserved
+Worker occupied import protected, original preserved, manual Continue and fresh autosave exact
+Rollback occupied import protected, original preserved, manual Continue and fresh autosave exact
+Worker legacy conflict, retry and exact Continue passed
+Rollback legacy conflict, retry and exact Continue passed
+Worker blocked unsaved reload, kept Q3 autosave and resumed Q2 manual slot exactly
+Rollback blocked unsaved reload, kept Q3 autosave and resumed Q2 manual slot exactly
+Prior, failed, retry revisions: 1 1 2
+Recovered exact Q1 via Continue and saved Q2 with a real worker after reload.

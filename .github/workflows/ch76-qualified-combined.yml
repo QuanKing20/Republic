@@ -1,0 +1,58 @@
+name: ch76-qualified-combined
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+permissions:
+  contents: read
+concurrency:
+  group: ch76-combined-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  package:
+    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'freebuff/ch76-qualified-combined-1219'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          filter: blob:none
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: 22 }
+      - name: Pin preflight including base CH73 (fail-closed bounded acquisition)
+        env:
+          GIT_NO_LAZY_FETCH: "1"
+        run: node tools/qa/ch76/pin-preflight.js --fetch
+      - name: Build genuine CH65->CH68->CH71->CH73 historical chain and independent CH76 package on corrected runtime
+        env:
+          GIT_NO_LAZY_FETCH: "1"
+        run: node tools/qa/ch76/ci-package-gate.js --prepare
+      - name: Record package receipts and manifests
+        run: |
+          mkdir -p qa-report
+          cp docs/ch76/package.json qa-report/ch76-package.json
+          cp docs/ch76/manifest.json qa-report/ch76-manifest.json
+          cp docs/ch73/package.json qa-report/ch73-package.json
+          cp docs/ch71/package.json qa-report/ch71-package.json
+      - name: Package gate check (fail-closed package receipt/hash verification)
+        run: node tools/qa/ch76/ci-package-gate.js --check
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: republic-ch76-qualified-combined-1219
+          path: |
+            dist/Republic-CH76-Qualified-Combined-1219.zip
+            dist/Republic-CH73-Package-Gate-Keyboard-1219.zip
+            dist/Republic-CH71-Combined-CH70-1218.zip
+            docs/ch76/package.json
+            docs/ch76/manifest.json
+            docs/ch76/verify.json
+            docs/ch76/shots/
+            docs/ch73/package.json
+            docs/ch71/package.json
+            dist/ChamberV850/CH76-MANIFEST.json
+            dist/ChamberV850/LAUNCH.html
+          retention-days: 14
+      - name: Focused CH76/CH73/CH71/CH70/CH68/CH67/CH65/CH66 plus regression tests
+        run: node --test tests/chamber-ch76.test.js tests/chamber-ch73.test.js tests/chamber-ch71-combined.test.js tests/chamber-ch70-desktop.test.js tests/chamber-ch68-combined.test.js tests/chamber-ch67-workspaces.test.js tests/chamber-ch65-consolidated.test.js tests/chamber-ch63-institutional.test.js tests/chamber-ch59-analytic-layouts.test.js tests/chamber-ch61-consolidated.test.js tests/ch66-election-lifecycle.test.js tests/campaign-lifecycle.test.js tests/save-gov-integrity.test.js tests/election-lost-primary.test.js tests/m6.test.js tests/career-holdout.test.js tests/m14b.test.js tests/productivity-ceiling.test.js tests/nominee-save.test.js

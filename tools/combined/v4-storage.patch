@@ -1,0 +1,122 @@
+--- a/src/menu.js
++++ b/src/menu.js
+@@ -250,7 +250,7 @@
+ function metaPort(m,sz){const pi=m.app&&pfImg({id:0,P:1,app:m.app,agx:m.age||45,p:m.p,nm:m.nm},sz,"");if(pi)return pi;return lkSvg(m.app||lkRand(3,2),{age:m.age||45,sz,p:m.p,nm:m.nm})}
+ function slotC(k,btn){const m=slotMeta(k),lab=k=="A"?"Autosave":"Slot "+k;if(!m)return`<div class="slotc empty"><div class="t"><b>${lab}</b><small class="m">Empty</small></div>${G?btn:""}</div>`;if(m.bad){const own=!(typeof SB!=="undefined"&&SB.enabled);return`<div class="slotc"><div class="t"><b>${lab}</b><small class="m">This save could not be read.${own&&G?" Saving here replaces it.":""}</small></div>${own&&G?btn:""}</div>`}
+  return`<div class="slotc">${metaPort(m,46)}<div class="t"><b>${esc(m.nm)}</b><small class="m">${esc(m.off||"")} · ${sn(m.home)} · ${esc(m.when||"")}${m.ap!=null?" · "+m.ap+"% approval":""}</small><small class="m" style="display:block">${lab}${m.ts?" · saved "+new Date(m.ts).toLocaleDateString():""}</small></div>${btn}</div>`}
+-const mnGo=v=>{MN.importError="";MN.on=1;MN.v=v;render()};
++const mnGo=v=>{MN.importError="";MN.on=1;MN.v=v;render();if(v==="load"&&!G&&typeof SB!=="undefined"&&SB.enabled)return saveBrowserRefreshArchive()};
+ function mnClose(){MN.saveError="";if(G){MN.on=0}else MN.v="main";render()}
+ function mnLoad(k,ok){if(G&&ok!==1){MN.v="ask";MN.ask="load";MN.arg=k;render();return}if(typeof SB!=="undefined"&&SB.enabled)return saveBrowserLoad(k);const raw=slotRaw(k);if(raw==null){msg="That slot is empty.";render();return}const t=unpackText(raw);if(t==null){msg="That save could not be read; your current game is untouched.";render();return}if(loadText(t)){MN.on=0;tab="Office";PRO=null;msg="Loaded "+(k=="A"?"autosave":"slot "+k)+"."}render()}
+ function mnExit(){if(typeof SB!=="undefined"&&SB.enabled)return saveBrowserExit();if(G){if(!sv("A",1)){msg="Save failed. Your career remains open.";render();return false}G=null}MN.on=1;MN.v="bye";render();return true}
+@@ -268,7 +268,7 @@
+ const mbtn=(ico,t,sub,on,cls)=>`<button class="${cls||"s"} menu-action" onclick="${on}"><span class="menu-action-icon">${ic(ico,22)}</span><span class="menu-action-copy">${t}${sub?`<small>${sub}</small>`:""}</span><span class="menu-chevron" aria-hidden="true">›</span></button>`;
+ function mainH(){const b=bestSlot();
+  return`<div class="mn mn-title" role="main">${scenePaintH("legislative-office","sky menu-paint")}<div class="title-frame" aria-hidden="true"></div><div class="box"><div class="title-identity"><div class="title-kicker">The American political experience</div><svg class="seal" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="#c9a24e" stroke-width="1.600"/><circle cx="20" cy="20" r="14" fill="#151d28" stroke="#c9a24e" stroke-width=".8"/><path d="M20 9l2.700 6.500 7 .6-5.300 4.600 1.600 6.900L20 24l-6 3.600 1.600-6.900-5.300-4.600 7-.6z" fill="#c9a24e"/></svg><h1>Republic</h1><div class="title-rule" aria-hidden="true"><i></i><span>✦</span><i></i></div><div class="tag-l">Power is earned. Every choice leaves a record.</div><p class="m title-description">Begin as a citizen, build a coalition, serve in the legislature and shape the nation. Your promises, alliances and decisions become part of its history.</p><div class="title-chapters" role="group" aria-label="Political career possibilities"><span>Citizen</span><i></i><span>Legislator</span><i></i><span>National leader</span></div></div>
+- <div class="menu"><div class="menu-section-title"><small>Republic</small><h2>Your political career</h2></div>${G?mbtn("office","Resume career",esc(G.me.nm)+" · "+esc(OFF())+" · "+dt(),"mnClose()","")+mbtn("save","Save game","Slots A, 1, 2 and 3","mnGo('load')"):b?mbtn("office","Continue",esc(b[1].nm)+" · "+esc(b[1].off||"")+" · "+esc(b[1].when||""),"mnLoad('"+b[0]+"')",""):""}
++ <div class="menu"><div class="menu-section-title"><small>Republic</small><h2>Your political career</h2></div>${G?mbtn("office","Resume career",esc(G.me.nm)+" · "+esc(OFF())+" · "+dt(),"mnClose()","")+mbtn("save","Save game","Slots A, 1, 2 and 3","mnGo('load')"):b?mbtn("office","Continue",esc(b[1].nm)+" · "+esc(b[1].off||"")+" · "+esc(b[1].when||""),(typeof SB!=="undefined"&&SB.enabled?"saveBrowserContinue()":"mnLoad('"+b[0]+"')"),""):""}
+  ${(MN.wip?mbtn("quill","Resume character creation",esc(NG.nm||"Unnamed character")+" · step "+(MN.step+1)+" of 6","mnGo('new')","s"):"")+mbtn("flag","New career","Create a character and enter politics","mnNew()",G||b?"s":"")}${mbtn("laws","Load career","Slots, autosave and save files","mnGo('load')")}${mbtn("fire","Settings","Display, accessibility, notifications, shortcuts","mnGo('set')")}${G?mbtn("save","Save and quit","Saves your career and ends the session","mnExit()"):mbtn("clock","Exit","Saves your career and says goodbye","mnExit()")}</div></div><div class="ver">Political sandbox <span aria-hidden="true">·</span> Offline career simulation</div></div>`}
+ function byeH(){return`<div class="mn"><div class="box" style="grid-template-columns:1fr;text-align:center;justify-items:center"><div><h1 style="font-size:clamp(30px,4vw,52px)">Until next time</h1><div class="tag-l">Your career has been saved. You can close this tab.</div><button class="big" onclick="mnGo('main')">Return to the menu</button></div></div></div>`}
+ function loadH(){return`<div class="mn" role="main"><button class="s back" onclick="mnGo('main')">← Back</button><div class="pane menu-pane"><div class="pane-eyebrow">Career archive</div><h2>Load career</h2><p class="m">Saves live in this browser. Export a file to keep or move a career; imports keep your character’s look.</p>
+--- a/src/opening.js
++++ b/src/opening.js
+@@ -48,7 +48,7 @@
+     const b=G?null:bestSlot(), m=G?metaOf():b?.[1];
+     const action=(label,fn,sub="")=>`<button type="button" class="op-act" onclick="${fn}"><span>${label}${sub?`<small>${sub}</small>`:""}</span><span aria-hidden="true">→</span></button>`;
+     const play=`<div class="op-play">
+-      ${m?action(G?"Resume career":"Continue",G?"mnClose()":`mnLoad('${b[0]}')`,[m.nm,m.off,m.when].filter(Boolean).map(esc).join(" · ")):""}
++      ${m?action(G?"Resume career":"Continue",G?"mnClose()":typeof SB!=="undefined"&&SB.enabled?"saveBrowserContinue()":`mnLoad('${b[0]}')`,[m.nm,m.off,m.when].filter(Boolean).map(esc).join(" · ")):""}
+       ${MN.wip?action("Resume character creation","mnGo('new')",esc(NG.nm||"New candidate")+" · "+(MN.step+1)+" of 6"):""}
+       ${action("New career","mnNew()")}${action(G?"Save & load":"Load career","mnGo('load')")}
+       </div>`;
+--- a/src/save-browser.js
++++ b/src/save-browser.js
+@@ -12,11 +12,12 @@
+ function saveBrowserBusyH(){return '<div class="mn"><div class="pane" role="status" aria-live="polite"><h2>'+esc(SB.busy)+'</h2><p>Waiting for browser storage. Do not close this tab.</p></div></div>'}
+ function saveBrowserStatusH(){const problems=Object.entries(SB.errors),pending=SB.pending;
+  const unsaved=SBUnsavedImports.has(G);
++ const refreshed=SB.continueNotice?'<p role="status">'+esc(SB.continueNotice)+'</p>':"";
+  const notice=unsaved?'<div class="c" role="status" style="margin:8px 12px"><b>Imported career is not saved in this browser.</b> Save it to a slot before closing. '+
+   (MN.on?"":'<button class="s" onclick="mnGo(\'load\')">Choose a save slot</button>')+"</div>":"";
+  // Only expose storage status in the archive/menu or while a write/error needs attention.
+  if(G&&!MN.on&&!pending&&!problems.length)return notice;
+- return notice+'<div class="c" role="'+(problems.length?"alert":"status")+'" style="margin:8px 12px"><small>Large-career storage preview · IndexedDB'+(pending?" · "+pending+" save"+(pending===1?"":"s")+" pending":" · No pending writes")+'</small>'+problems.map(([k,m])=>'<p><b>'+esc(k==="A"?"Autosave":"Slot "+k)+':</b> '+esc(m)+'</p>').join("")+(problems.length&&G?'<button class="s" onclick="exportSave()">Export current career</button>':'')+'</div>'}
++ return notice+refreshed+'<div class="c" role="'+(problems.length?"alert":"status")+'" style="margin:8px 12px"><small>Large-career storage preview · IndexedDB'+(pending?" · "+pending+" save"+(pending===1?"":"s")+" pending":" · No pending writes")+'</small>'+problems.map(([k,m])=>'<p><b>'+esc(k==="A"?"Autosave":"Slot "+k)+':</b> '+esc(m)+'</p>').join("")+(problems.length&&G?'<button class="s" onclick="exportSave()">Export current career</button>':'')+'</div>'}
+ function saveBrowserRemember(k,record){SB.metas[k]=record?saveMetaFrom(record.text,record.meta):null}
+ async function saveBrowserInit(){
+  if(!SB.enabled)return;
+@@ -108,7 +109,35 @@
+   return false;
+  }finally{SB.pending--;if(!SB.busy)render()}
+ }
+-async function saveBrowserLoad(k){
++// Continue is offered from menu metadata. Re-read all slots before acting on it.
++async function saveBrowserRefreshArchive(){
++ if(G||SB.busy||SB.pending||!SB.ready||!SB.store)return null;
++ SB.busy="Refreshing saved careers";render();
++ const records=Object.create(null);let failed=false;
++ try{
++  await Promise.all(["A","1","2","3"].map(async k=>{
++   try{records[k]=await SB.store.peek(k);saveBrowserRemember(k,records[k]);delete SB.errors[k]}
++   catch(e){failed=true;SB.metas[k]={bad:1};SB.errors[k]="Storage could not be read. Retry before continuing."}
++  }));
++  if(failed){SB.continueNotice="The archive could not be refreshed. Retry from Load career before continuing.";return null}
++  return records;
++ }finally{SB.busy="";render()}
++}
++async function saveBrowserContinue(){
++ if(G||SB.busy||SB.pending)return false;
++ const shown=bestSlot(),before=shown&&JSON.stringify(shown);
++ const records=await saveBrowserRefreshArchive();
++ if(!records)return false;
++ const newest=bestSlot();
++ if(!newest){SB.continueNotice="No readable saved career was found.";render();return false}
++ if(JSON.stringify(newest)!==before){
++  SB.continueNotice="Newer saved career or changed archive found. Review the updated label and select Continue again.";
++  render();return false;
++ }
++ SB.continueNotice="";
++ return saveBrowserLoad(newest[0],records[newest[0]]);
++}
++async function saveBrowserLoad(k,expected){
+  k=String(k);if(SB.busy||!SB.ready||!SB.store)return false;
+  // A worker can still be serializing a save which has not entered the IDB queue.
+  // Do not read the previous committed snapshot while that newer save is pending.
+@@ -117,9 +146,10 @@
+  try{
+   const record=await SB.store.read(k,{observe:false});
+   if(!record){SB.store.forget(k);SB.metas[k]=null;SB.errors[k]="That slot is empty.";return false}
++  if(expected&&(record.text!==expected.text||record.revision!==expected.revision||JSON.stringify(record.meta)!==JSON.stringify(expected.meta))){SB.store.forget(k);saveBrowserRemember(k,record);SB.continueNotice="Saved career changed again. Review the updated label and select Continue again.";return false}
+   if(!loadText(record.text)){SB.store.forget(k);SB.errors[k]="That save could not be read; your current career is untouched.";return false}
+   SB.store.acknowledge(k,record);
+-  saveBrowserRemember(k,record);delete SB.errors[k];MN.on=0;tab="Office";PRO=null;MNU=0;msg="Loaded "+(k==="A"?"autosave":"slot "+k)+".";return true;
++  saveBrowserRemember(k,record);delete SB.errors[k];SB.continueNotice="";MN.on=0;tab="Office";PRO=null;MNU=0;msg="Loaded "+(k==="A"?"autosave":"slot "+k)+".";return true;
+  }catch(e){SB.store.forget(k);SB.errors[k]="Storage could not be read; no older save was silently substituted.";return false}
+  finally{SB.busy="";render()}
+ }
+--- a/src/save-store.js
++++ b/src/save-store.js
+@@ -115,13 +115,22 @@
+     }catch(e){observed.delete(k);throw e}
+    });
+   }
++  // Refresh menu labels without granting this tab permission to overwrite a slot.
++  function peek(k){
++   k=validSlot(k);
++   return queue(async()=>{
++    const value=await transaction("readonly",s=>s.get(k));
++    revisionOf(value);
++    return value===undefined?decodeSlot(k,legacyRaw(k)):{...value,source:"indexeddb"};
++   });
++  }
+   function acknowledge(k,record){
+    k=validSlot(k);const pending=pendingReads.get(k);
+    if(!pending||pending.record!==record)throw conflict();
+    pendingReads.delete(k);observed.set(k,{revision:pending.revision,raw:pending.raw});
+   }
+   function forget(k){k=validSlot(k);pendingReads.delete(k);observed.delete(k)}
+-  return {write,read,readLegacy,acknowledge,forget};
++  return {write,read,peek,readLegacy,acknowledge,forget};
+  }
+  return {create};
+ })();

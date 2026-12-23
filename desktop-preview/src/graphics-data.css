@@ -1,0 +1,394 @@
+/* Scoped desktop presentation. Load after the established CH graphics layers. */
+@media (min-width: 1000px) {
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) {
+    --gd-paper: #122025;
+    --gd-panel: #172b30;
+    --gd-line: #3a5559;
+    --gd-ink: #edf1e8;
+    --gd-muted: #bdcdc9;
+    --gd-accent: #8cc7ad;
+  }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] {
+    --gd-paper: #162126;
+    --gd-panel: #1d2c31;
+    --gd-line: #52605b;
+    --gd-accent: #dfbd79;
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .economic-report {
+    columns: 1 !important;
+    column-gap: 0 !important;
+    min-width: 0;
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .ch59-dateline {
+    padding: 18px 22px !important;
+    margin-bottom: 14px !important;
+    border: 1px solid var(--gd-line) !important;
+    border-left: 4px solid var(--gd-accent) !important;
+    border-radius: 3px;
+    background: linear-gradient(105deg, var(--gd-panel), #101b22 78%) !important;
+    gap: 6px 18px !important;
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .ch59-dateline > span {
+    font-size: calc(clamp(25px, 2.05vw, 34px) * var(--ts, 1)) !important;
+    font-weight: 600;
+    line-height: 1.18 !important;
+    letter-spacing: -.02em;
+    color: var(--gd-ink);
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .ch59-dateline > b {
+    color: var(--gd-accent) !important;
+    font-size: calc(12px * var(--ts, 1)) !important;
+    letter-spacing: .10em !important;
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .subnav {
+    padding: 0 0 10px;
+    gap: 8px;
+    border-bottom: 1px solid var(--gd-line);
+    margin-bottom: 16px !important;
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .subnav button {
+    min-height: 38px;
+    padding: 9px 15px;
+    border-radius: 3px;
+    font: 600 calc(14px * var(--ts, 1))/1.3 var(--sans, system-ui, sans-serif);
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .subnav button.on {
+    color: #11221e;
+    background: var(--gd-accent);
+    border-color: var(--gd-accent);
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .ch76-workspace {
+    padding: 20px !important;
+    margin: 0 0 20px !important;
+    background: var(--gd-paper) !important;
+    border: 1px solid var(--gd-line) !important;
+    border-top: 3px solid var(--gd-accent) !important;
+    border-radius: 5px;
+    box-shadow: 0 8px 26px #0002;
+    color: var(--gd-ink);
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .ch76-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 20px;
+    flex-wrap: wrap;
+    margin: 0 0 17px;
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .ch76-head h3 {
+    font: 600 calc(25px * var(--ts, 1))/1.2 var(--serif, Georgia, serif) !important;
+    color: var(--gd-ink);
+    letter-spacing: -.015em;
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .ch76-head > span {
+    font: 400 calc(12px * var(--ts, 1))/1.5 var(--sans, system-ui, sans-serif) !important;
+    color: var(--gd-muted);
+    max-width: 44ch;
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .ch76-grid {
+    gap: 14px;
+    align-items: stretch;
+  }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Economy"] .ch76-four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Economy"] .ch76-three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) :is(.ch76-trend,.ch76-bars) {
+    border: 1px solid var(--gd-line) !important;
+    background: linear-gradient(135deg, var(--gd-panel), var(--gd-paper)) !important;
+    padding: 16px 18px !important;
+    border-radius: 4px;
+    min-width: 0;
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) :is(.ch76-trend,.ch76-bars) h4 {
+    font: 600 calc(15px * var(--ts, 1))/1.35 var(--sans, system-ui, sans-serif) !important;
+    letter-spacing: .005em;
+    text-transform: none;
+    color: #e1d3b0;
+    margin: 0 0 9px;
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .ch76-reading {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 14px;
+    flex-wrap: wrap;
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .ch76-reading strong {
+    font: 600 calc(clamp(27px, 2.2vw, 35px) * var(--ts, 1))/1.1 var(--sans, system-ui, sans-serif) !important;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -.03em;
+    color: var(--gd-ink);
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .ch76-reading > span {
+    font: 400 calc(12px * var(--ts, 1))/1.45 var(--sans, system-ui, sans-serif) !important;
+    color: var(--gd-muted);
+    max-width: 25ch;
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .ch76-trend > svg {
+    display: block;
+    width: 100%;
+    height: auto !important;
+    min-height: 72px;
+    max-height: none;
+    margin: 13px 0 7px;
+    overflow: visible;
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .ch76-trend > svg :is(line,circle) {
+    vector-effect: non-scaling-stroke;
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) :is(.ch76-axis,.ch76-range) {
+    font: 400 calc(12px * var(--ts, 1))/1.4 var(--sans, system-ui, sans-serif) !important;
+    font-variant-numeric: tabular-nums;
+    color: var(--gd-muted);
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .ch76-range {
+    margin-top: 4px;
+    text-align: left;
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .ch76-empty {
+    min-height: 91px;
+    padding: 10px;
+    border: 1px dashed var(--gd-line);
+    background: #0c171c55;
+    font: 400 calc(13px * var(--ts, 1))/1.5 var(--sans, system-ui, sans-serif);
+    color: var(--gd-muted);
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .ch76-bar {
+    grid-template-columns: minmax(110px, 1.15fr) minmax(40px, 1fr) auto;
+    gap: 10px;
+    margin: 11px 0;
+    font: 400 calc(13px * var(--ts, 1))/1.4 var(--sans, system-ui, sans-serif) !important;
+    color: #dbe6df;
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .ch76-bar b {
+    font: 600 calc(14px * var(--ts, 1))/1.4 var(--sans, system-ui, sans-serif) !important;
+    font-variant-numeric: tabular-nums;
+    color: var(--gd-ink);
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .ch76-track {
+    height: 9px;
+    border-radius: 2px;
+    background: #07151c;
+    box-shadow: inset 0 0 0 1px #ffffff14;
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .ch76-bars > p {
+    font: 400 calc(12px * var(--ts, 1))/1.5 var(--sans, system-ui, sans-serif) !important;
+    color: var(--gd-muted);
+  }
+  /* Energy keeps the six actual generation shares together above three plots. */
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .ch76-energy {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .ch76-energy .ch76-reading {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 6px;
+  }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .ch76-energy .ch76-reading > span {
+    max-width: none;
+    min-height: 2.9em;
+    width: 100%;
+  }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .ch76-energy > .ch76-bars {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3px 28px;
+    border-top: 2px solid var(--gd-accent) !important;
+  }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .ch76-energy > .ch76-bars > :is(h4,p) {
+    grid-column: 1 / -1;
+  }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .ch76-bar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 10px;
+    margin: 5px 0;
+  }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .ch76-bar .ch76-track {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .ch76-bar b {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  /* A consolidated KPI retains its original contextual subtitle and warning. */
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .gd-context-kpi {
+    display: block !important;
+    border: 0 !important;
+    border-top: 1px solid var(--gd-line) !important;
+    background: transparent !important;
+    padding: 8px 0 0 !important;
+    margin-top: 8px;
+    min-width: 0 !important;
+    color: var(--gd-muted);
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .gd-context-kpi > :is(b,small:first-child) {
+    display: none !important;
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .gd-context-kpi > :is(span,.ch59-yr) {
+    display: block;
+    font: 400 calc(12px * var(--ts, 1))/1.5 var(--sans, system-ui, sans-serif) !important;
+    color: var(--gd-muted);
+    text-align: left !important;
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .ch76-trend:has(.gd-context-kpi.bad) {
+    border-left: 3px solid #cf8d7c !important;
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .kpis.gd-summary-strip {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) !important;
+    gap: 0 !important;
+    margin: 16px 0 0 !important;
+    border: 1px solid var(--gd-line) !important;
+    border-radius: 3px;
+    background: #0b171d;
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .kpis.gd-summary-strip > .kp {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    align-items: baseline;
+    padding: 11px 15px !important;
+    min-width: 0 !important;
+    border: 0 !important;
+    border-right: 1px solid var(--gd-line) !important;
+    background: transparent !important;
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .kpis.gd-summary-strip > .kp > small {
+    font: 600 calc(13px * var(--ts, 1))/1.4 var(--sans, system-ui, sans-serif) !important;
+    color: #d6dfd9;
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .kpis.gd-summary-strip > .kp > b {
+    font: 600 calc(21px * var(--ts, 1))/1.25 var(--sans, system-ui, sans-serif) !important;
+    font-variant-numeric: tabular-nums;
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .kpis.gd-summary-strip > .kp > span {
+    grid-column: 1 / -1;
+    font: 400 calc(12px * var(--ts, 1))/1.4 var(--sans, system-ui, sans-serif) !important;
+    color: var(--gd-muted);
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .ch59-etop {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px;
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .ch59-etop > .gd-history-card:only-child {
+    grid-column: 1 / -1 !important;
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .economic-report .cols {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) !important;
+    gap: 16px;
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .economic-report .cols > div {
+    display: block !important;
+    min-width: 0;
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .economic-report .c {
+    border-color: var(--gd-line);
+    padding: 18px;
+    margin-bottom: 16px;
+    min-width: 0;
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .economic-report .c > h3 {
+    font: 600 calc(22px * var(--ts, 1))/1.25 var(--serif, Georgia, serif) !important;
+    margin-bottom: 12px;
+    letter-spacing: -.01em;
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .economic-report .c p {
+    font-size: calc(14px * var(--ts, 1));
+    line-height: 1.6;
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .economic-report .gd-history-card {
+    padding: 0 !important;
+    border-color: var(--gd-line);
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .gd-history > summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    cursor: pointer;
+    padding: 15px 18px;
+    list-style: none;
+    background: #122128;
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .gd-history > summary::-webkit-details-marker { display: none; }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .gd-history > summary::before {
+    content: "+";
+    font: 400 calc(24px * var(--ts, 1))/1 var(--sans, system-ui, sans-serif);
+    color: var(--gd-accent);
+    width: 16px;
+    text-align: center;
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .gd-history[open] > summary::before { content: "−"; }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .gd-history > summary h3 {
+    margin: 0;
+    font: 600 calc(19px * var(--ts, 1))/1.3 var(--serif, Georgia, serif) !important;
+    flex: 1 1 auto;
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .gd-history-label {
+    font: 400 calc(12px * var(--ts, 1))/1.4 var(--sans, system-ui, sans-serif);
+    color: var(--gd-muted);
+  }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .gd-history-body { padding: 18px; }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) :is(button,summary,select):focus-visible {
+    outline: 2px solid var(--gd-accent);
+    outline-offset: 3px;
+  }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .energy-policy-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .energy-policy-card {
+    padding: 20px;
+    background: linear-gradient(145deg, #243439, #162229);
+    border: 1px solid #54605a;
+    border-top: 3px solid var(--gd-accent);
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .energy-policy-card h4 {
+    font: 600 calc(23px * var(--ts, 1))/1.2 var(--serif, Georgia, serif) !important;
+    color: #f0e5ca;
+  }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .energy-policy-card .energy-policy-text {
+    padding: 12px 14px;
+    background: #0d191f99;
+    border-left: 2px solid #bca16c;
+    font-size: calc(15px * var(--ts, 1)) !important;
+    line-height: 1.55 !important;
+    color: #e3e7df;
+  }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .energy-policy-card button {
+    margin-top: auto;
+    min-height: 40px;
+    align-self: flex-start;
+    padding: 10px 16px;
+    font: 600 calc(14px * var(--ts, 1))/1.4 var(--sans, system-ui, sans-serif);
+  }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .c107-table {
+    font: 400 calc(14px * var(--ts, 1))/1.4 var(--sans, system-ui, sans-serif);
+    font-variant-numeric: tabular-nums;
+  }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .c107-table :is(th,td) { padding: 12px 7px; }
+}
+@media (min-width: 1000px) and (max-width: 1399px) {
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .ch76-workspace { padding: 15px !important; }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) :is(.ch76-trend,.ch76-bars) { padding: 13px !important; }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .ch76-energy { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Economy"] .ch76-three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Economy"] .ch76-three > .ch76-bars { grid-column: 1 / -1; }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .ch76-bar { grid-template-columns: minmax(90px, 1.1fr) minmax(35px, .8fr) auto; }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .ch76-bar { grid-template-columns: minmax(0, 1fr) auto; }
+  html[data-graphics-sprint="1"] .shell main.view:is([data-screen="Economy"],[data-screen="Energy"]) .economic-report .cols { grid-template-columns: minmax(0, 1fr) !important; }
+}

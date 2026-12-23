@@ -1,0 +1,8 @@
+/* CH93 evidence-scoped proposed fix, not automatically installed. Content determines height. */
+html[data-ch79="on"] .shell .view[data-screen="Executive"]:has(.xg.cir-exec)>header.scene{
+  height:auto!important;min-height:84px!important;
+}
+html[data-ch79="on"] .shell .view[data-screen="Executive"]:has(.xg.cir-exec)>header.scene .cap{
+  position:relative!important;inset:auto!important;height:auto!important;min-height:84px!important;
+  box-sizing:border-box!important; padding:10px 20px!important;
+}

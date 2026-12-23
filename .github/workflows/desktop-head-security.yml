@@ -1,0 +1,87 @@
+name: desktop-head-security
+on:
+  pull_request:
+    branches: [freebuff/player-experience-232, work/closure-233, work/checkpoint-guard-234, work/desktop-integration-e496, work/desktop-next-1214]
+permissions:
+  contents: read
+jobs:
+  counts:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: read
+    steps:
+      - name: Read aggregate counts only when available
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu -o pipefail
+          for kind in code-scanning secret-scanning dependabot; do
+            if n=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/$kind/alerts?state=open&per_page=100" 2>/dev/null | jq 'map(length) | add') && [[ "$n" =~ ^[0-9]+$ ]]; then
+              echo "$kind open=$n"
+            else
+              echo "::warning::$kind visibility unavailable"
+            fi
+          done
+  scan:
+    strategy:
+      fail-fast: false
+      matrix:
+        revision: ["${{ github.event.pull_request.head.sha }}"]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          ref: ${{ matrix.revision }}
+      - run: git rev-parse HEAD && test "$(git rev-parse HEAD)" = ${{ matrix.revision }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - name: Fetch all advertised refs for the full scan
+        run: |
+          git fetch --no-tags origin '+refs/*:refs/secret-scan-origin/*'
+          git for-each-ref --format='%(refname)' refs/secret-scan-origin/ | wc -l
+      - name: Scanner self-test
+        run: node --test tests/qa-secret-scan.test.js
+      - name: Tracked files
+        run: node tools/qa/secret-scan.js
+      - name: Full history
+        run: node tools/qa/secret-scan.js --history
+
+  analyze:
+    name: analyze (${{ matrix.language }}) ${{ matrix.revision }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        revision: ["${{ github.event.pull_request.head.sha }}"]
+        language: [javascript-typescript, python]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          ref: ${{ matrix.revision }}
+      - run: git rev-parse HEAD && test "$(git rev-parse HEAD)" = ${{ matrix.revision }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+          config-file: ./.github/codeql/codeql-config.yml
+      - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          category: /language:${{ matrix.language }}
+          upload: false
+          output: codeql-results
+      - name: Print results into the log (readable without Code scanning API access)
+        if: always()
+        run: node tools/qa/sarif-summary.js codeql-results --max=100 --require-clean

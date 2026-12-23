@@ -1,0 +1,57 @@
+{
+  "base": "ba4ab52e731f0fecc562e9857f1c2c71b49c4e77",
+  "method": "Reference-guided native age progression correction; original remains untouched pending independent review.",
+  "proposals": [
+    {
+      "file": "studio2035g.webp",
+      "target": "desktop-preview/assets/portraits/studio2035g.webp",
+      "original_sha256": "4f1c16885f30f5e167dbb9919bddeb192339ae868888529e8c11a730022f17fd",
+      "reference": "assets/portraits/studio2035f.webp",
+      "reference_sha256": "d5e2cb8eae3b85254fac955d86a95c0ebe3108af1c8faebd3471503ffbd922f2",
+      "source_png": "exec-dbb1007f-15a5-4ef0-a2da-b7cead4385f0.png",
+      "source_sha256": "2add07e03f71d0a6cf549f9aad6480b0268a2500f85ae7754fa85f57a0cebe49",
+      "width": 1120,
+      "height": 1400,
+      "bytes": 196644,
+      "sha256": "e8fe338400b2480d6f2369143dda11fb6211a4afbd5c5e865f3b7726afa87141",
+      "target_age": 83,
+      "band": "75+",
+      "crop": "center 1120x1400 from native 1122x1402, WebP q88, no upscaling",
+      "status": "staged, independent review required"
+    },
+    {
+      "file": "studio2036g.webp",
+      "target": "desktop-preview/assets/portraits/studio2036g.webp",
+      "original_sha256": "89acc71dad414bab1e2a35c2303be88228de67f648eddfe1ad96b79ba345ed16",
+      "reference": "assets/portraits/studio2036f.webp",
+      "reference_sha256": "30532702c09498c1dda848393861abc60782bfa9093e3add089275a20d1ce55b",
+      "source_png": "exec-98d757aa-d388-49f4-a978-bbaef8ba6cd9.png",
+      "source_sha256": "e7c1c445df2ec6b0bdf2bef640d1e7818da10a8ff7d66dccf9001c5d1e5f1541",
+      "width": 1120,
+      "height": 1400,
+      "bytes": 162580,
+      "sha256": "b76f134fb659843ef2780433790ab0b63ebad78f78358ff0dfa6fb58d08eaa06",
+      "target_age": 83,
+      "band": "75+",
+      "crop": "center 1120x1400 from native 1122x1402, WebP q88, no upscaling",
+      "status": "staged, independent review required"
+    },
+    {
+      "file": "studio2037e.webp",
+      "target": "desktop-preview/assets/portraits/studio2037e.webp",
+      "original_sha256": "9c2fb546a05ae625e77ccab2b97d81a1266f441c238a931519e1ccdabdc4b8d2",
+      "reference": "assets/portraits/studio2037d.webp",
+      "reference_sha256": "c2f552980d4ab96c7c0b084310a7508fd85be3fd62ec2ee458a2783cf1827ac0",
+      "source_png": "exec-43ea14f0-3d01-46f5-b7f3-d76abaf18242.png",
+      "source_sha256": "486435ca533aaf6350dfbed404e9e6ce0372036adb753e8e78d4b52546ae5dfd",
+      "width": 1120,
+      "height": 1400,
+      "bytes": 198150,
+      "sha256": "c972804f639fab98dd7720ef742a6e9c4c7ec91240783da44dd9b14e06ad75b9",
+      "target_age": 61,
+      "band": "55\u201364",
+      "crop": "center 1120x1400 from native 1122x1402, WebP q88, no upscaling",
+      "status": "staged, independent review required"
+    }
+  ]
+}

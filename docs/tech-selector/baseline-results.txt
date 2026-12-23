@@ -1,0 +1,182 @@
+✔ explicit changed test still selects only that test (1.827083ms)
+✖ delete test is not a successful no-op (1.129988ms)
+✖ machine-readable docs evidence and text source fail closed (0.373455ms)
+✔ prose docs change still bypasses unit suite (0.212656ms)
+✖ non-git working directory forces full suite (6.240577ms)
+✖ unborn git HEAD forces full suite (10.058566ms)
+✖ real tracked deletion forces remaining full suite (21.965332ms)
+✖ real staged rename preserves old and new paths (19.251387ms)
+✔ real clean git tree can still skip (16.612799ms)
+✖ tracked file with non-ASCII name stays intact (28.70876ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 3
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 209.435255
+
+✖ failing tests:
+
+test at tests/dev-selector-failclosed.test.js:9:1
+✖ delete test is not a successful no-op (1.129988ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (/workspace/scratch/c23cedd102b6/tech-select/original/tests/dev-selector-failclosed.test.js:9:118)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/dev-selector-failclosed.test.js:10:1
+✖ machine-readable docs evidence and text source fail closed (0.373455ms)
+  AssertionError [ERR_ASSERTION]: docs/receipts/save.json
+  
+  false !== true
+  
+      at TestContext.<anonymous> (/workspace/scratch/c23cedd102b6/tech-select/original/tests/dev-selector-failclosed.test.js:10:188)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/dev-selector-failclosed.test.js:12:1
+✖ non-git working directory forces full suite (6.240577ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at /workspace/scratch/c23cedd102b6/tech-select/original/tests/dev-selector-failclosed.test.js:12:78
+      at fixture (/workspace/scratch/c23cedd102b6/tech-select/original/tests/dev-selector-failclosed.test.js:7:294)
+      at TestContext.<anonymous> (/workspace/scratch/c23cedd102b6/tech-select/original/tests/dev-selector-failclosed.test.js:12:56)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests/dev-selector-failclosed.test.js:13:1
+✖ unborn git HEAD forces full suite (10.058566ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at /workspace/scratch/c23cedd102b6/tech-select/original/tests/dev-selector-failclosed.test.js:13:90
+      at fixture (/workspace/scratch/c23cedd102b6/tech-select/original/tests/dev-selector-failclosed.test.js:7:294)
+      at TestContext.<anonymous> (/workspace/scratch/c23cedd102b6/tech-select/original/tests/dev-selector-failclosed.test.js:13:46)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/dev-selector-failclosed.test.js:14:1
+✖ real tracked deletion forces remaining full suite (21.965332ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at /workspace/scratch/c23cedd102b6/tech-select/original/tests/dev-selector-failclosed.test.js:14:184
+      at fixture (/workspace/scratch/c23cedd102b6/tech-select/original/tests/dev-selector-failclosed.test.js:7:294)
+      at TestContext.<anonymous> (/workspace/scratch/c23cedd102b6/tech-select/original/tests/dev-selector-failclosed.test.js:14:62)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/dev-selector-failclosed.test.js:15:1
+✖ real staged rename preserves old and new paths (19.251387ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  -   'tests/alpha.test.js',
+      'tests/renamed.test.js'
+    ]
+  
+      at /workspace/scratch/c23cedd102b6/tech-select/original/tests/dev-selector-failclosed.test.js:15:150
+      at fixture (/workspace/scratch/c23cedd102b6/tech-select/original/tests/dev-selector-failclosed.test.js:7:294)
+      at TestContext.<anonymous> (/workspace/scratch/c23cedd102b6/tech-select/original/tests/dev-selector-failclosed.test.js:15:59)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'tests/renamed.test.js' ],
+    expected: [ 'tests/alpha.test.js', 'tests/renamed.test.js' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/dev-selector-failclosed.test.js:17:1
+✖ tracked file with non-ASCII name stays intact (28.70876ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   '"src//346/270/254/350/251/246 data.txt"'
+  -   'src/測試 data.txt'
+    ]
+  
+      at /workspace/scratch/c23cedd102b6/tech-select/original/tests/dev-selector-failclosed.test.js:17:257
+      at fixture (/workspace/scratch/c23cedd102b6/tech-select/original/tests/dev-selector-failclosed.test.js:7:294)
+      at TestContext.<anonymous> (/workspace/scratch/c23cedd102b6/tech-select/original/tests/dev-selector-failclosed.test.js:17:58)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '"src//346/270/254/350/251/246 data.txt"' ],
+    expected: [ 'src/測試 data.txt' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

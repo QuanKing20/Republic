@@ -1,0 +1,102 @@
+name: CH150 integrated desktop qualification
+on:
+  pull_request:
+    branches: [chatgpt/ch149-action-lifecycle-1222]
+permissions:
+  contents: read
+jobs:
+  simulation:
+    if: github.head_ref == 'chatgpt/ch150-integrated-desktop-1222'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Actual package, targeted regressions and natural careers
+        run: |
+          node -e "const l=require('./desktop-preview/tools/runtime-profile/launch.cjs'),p=require('path'),r=p.resolve('desktop-preview');console.log(l.snapshot(r,p.join(r,'tools/runtime-profile')).receipt)"
+          node --test tests/realism-ch149.test.js
+          for name in ch150-campaign-opponent ch150-player-seat-class ch150-cloture-offer ch150-archive-visibility hourly-npc-seat-class ch149-action-lifecycle hourly-grassroots-endorsement ch147-campaign-message-lifecycle ch148-poll-lifecycle poll-snapshot campaign-contact independent-state-ads presidential-map petition-plan citizen-election-path long-career-continuity hourly-higher-petition-window hourly-petition-action-window hourly-network-invitation-lifecycle hourly-independent-contest-init ch147-independent-save-purity ch132-poll-save ch136-poll-district election-playback; do
+            node "candidate-qa/$name.cjs" desktop-preview
+          done
+      - name: Legacy political-system regression sweep
+        run: |
+          for suite in candidate-qa/hourly-*.cjs; do
+            echo "Running $suite"
+            node "$suite" desktop-preview
+          done
+  desktop:
+    if: github.head_ref == 'chatgpt/ch150-integrated-desktop-1222'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned Chromium tooling
+        run: |
+          npm install --prefix "$RUNNER_TEMP/republic-browser" --no-save --ignore-scripts playwright@1.62.1
+          echo "NODE_PATH=$RUNNER_TEMP/republic-browser/node_modules" >> "$GITHUB_ENV"
+          node "$RUNNER_TEMP/republic-browser/node_modules/playwright/cli.js" install --with-deps chromium
+      - name: All 15 views, ten desktop configurations, focus and parity
+        run: node candidate-qa/ch149-interface-refinement.cjs desktop-preview ch150-shots ch150-interface-receipt.json
+      - name: Previous desktop layout, campaign and map gates
+        if: ${{ !cancelled() }}
+        run: |
+          node candidate-qa/ch146-desktop-ui.cjs desktop-preview ch150-shots/previous ch150-desktop-ui.json
+          for name in campaign-inbox-browser poll-snapshot-browser campaign-payroll-browser filing-browser map-browser division-browser; do
+            node "candidate-qa/$name.cjs" desktop-preview
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ch150-desktop-evidence
+          path: |
+            ch150-shots
+            ch150-interface-receipt.json
+            ch150-desktop-ui.json
+  durability:
+    if: github.head_ref == 'chatgpt/ch150-integrated-desktop-1222'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned Chromium tooling
+        run: |
+          npm install --prefix "$RUNNER_TEMP/republic-browser" --no-save --ignore-scripts playwright@1.62.1
+          echo "NODE_PATH=$RUNNER_TEMP/republic-browser/node_modules" >> "$GITHUB_ENV"
+          node "$RUNNER_TEMP/republic-browser/node_modules/playwright/cli.js" install --with-deps chromium
+      - name: Long-career replay and durability on actual launcher
+        run: node candidate-qa/ch149-reliability.cjs desktop-preview --combined-gameplay --out=ch150-reliability.json
+      - name: Archive revision, timeout, recovery, and same-slot contention
+        if: ${{ !cancelled() }}
+        run: |
+          node candidate-qa/ch146-save-reliability.cjs desktop-preview --out=ch150-save-reliability.json
+          node candidate-qa/continue-retry.cjs desktop-preview
+          node candidate-qa/archive-revision-browser.cjs desktop-preview
+          node candidate-qa/archive-timeout-browser.cjs desktop-preview
+          node candidate-qa/ch148-two-tab-save-review.cjs desktop-preview --head=${{ github.event.pull_request.head.sha }} --out=ch150-two-tab.json
+          node candidate-qa/career-restart-browser.cjs desktop-preview
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ch150-save-evidence
+          path: |
+            ch150-reliability.json
+            ch150-save-reliability.json
+            ch150-two-tab.json

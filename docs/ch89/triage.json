@@ -1,0 +1,692 @@
+{
+  "cases": [
+    {
+      "w": 1280,
+      "H": 720,
+      "q": 0,
+      "before": {
+        "quarter": 0,
+        "queue": 0,
+        "selected": "DESK CLEAR\nNothing waits on your answer.\n\nNo staff yet, so the routine is yours. This is the work you can start.\n\nDraft a bill\nWrite the text, check its cost, then file it.\nfree\nHire a staffer\nAdds a ",
+        "actions": [
+          [
+            "Draft a bill\nWrite the text, check its cost, then file it.\nfree",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Hire a staffer\nAdds a schedule slot; 5k a quarter.\n5k/qtr",
+            "hire()",
+            false
+          ],
+          [
+            "Open the Chamber\nCommittees, the calendar and the floor.\nfree",
+            "tab='Legislature';render()",
+            false
+          ],
+          [
+            "Elections\nYour seat, the cycle and the campaign.\nfree",
+            "tab='Elections';render()",
+            false
+          ]
+        ],
+        "visible": 0,
+        "readingTop": 619.8125,
+        "queueTop": 426.6875,
+        "readingBottom": 863.859375,
+        "bar": 671,
+        "listWidth": 1048,
+        "readWidth": 1048,
+        "blank": 0,
+        "icons": 0,
+        "overflow": 0,
+        "docOverflow": 0
+      },
+      "after": {
+        "quarter": 0,
+        "queue": 0,
+        "selected": "DESK CLEAR\nNothing waits on your answer.\n\nNo staff yet, so the routine is yours. This is the work you can start.\n\nDraft a bill\nWrite the text, check its cost, then file it.\nfree\nHire a staffer\nAdds a ",
+        "actions": [
+          [
+            "Draft a bill\nWrite the text, check its cost, then file it.\nfree",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Hire a staffer\nAdds a schedule slot; 5k a quarter.\n5k/qtr",
+            "hire()",
+            false
+          ],
+          [
+            "Open the Chamber\nCommittees, the calendar and the floor.\nfree",
+            "tab='Legislature';render()",
+            false
+          ],
+          [
+            "Elections\nYour seat, the cycle and the campaign.\nfree",
+            "tab='Elections';render()",
+            false
+          ]
+        ],
+        "visible": 4,
+        "readingTop": 335.328125,
+        "queueTop": 335.328125,
+        "readingBottom": 659.375,
+        "bar": 671,
+        "listWidth": 262.859375,
+        "readWidth": 773.140625,
+        "blank": 0,
+        "icons": 0,
+        "overflow": 0,
+        "docOverflow": 0
+      },
+      "stateEqual": true
+    },
+    {
+      "w": 1280,
+      "H": 720,
+      "q": 1,
+      "before": {
+        "quarter": 1,
+        "queue": 2,
+        "selected": "INTEREST GROUPThe Chamber of Commerce’s position on “Housing Supply Reform Act”\n2 quarters left\n\nThe Chamber of Commerce wants you to support “Housing Supply Reform Act”, citing less regulation. Your ",
+        "actions": [
+          [
+            "Pledge to support it",
+            "inboxAct(1,'pledge')",
+            false
+          ],
+          [
+            "Hear them out, no promise",
+            "inboxAct(1,'hear')",
+            false
+          ],
+          [
+            "Ignore",
+            "inboxAct(1,'ign')",
+            false
+          ]
+        ],
+        "visible": 0,
+        "readingTop": 728.375,
+        "queueTop": 426.6875,
+        "readingBottom": 1001.625,
+        "bar": 671,
+        "listWidth": 1048,
+        "readWidth": 1048,
+        "blank": 2,
+        "icons": 0,
+        "overflow": 0,
+        "docOverflow": 0
+      },
+      "after": {
+        "quarter": 1,
+        "queue": 2,
+        "selected": "INTEREST GROUPThe Chamber of Commerce’s position on “Housing Supply Reform Act”\n2 quarters left\n\nThe Chamber of Commerce wants you to support “Housing Supply Reform Act”, citing less regulation. Your ",
+        "actions": [
+          [
+            "Pledge to support it",
+            "inboxAct(1,'pledge')",
+            false
+          ],
+          [
+            "Hear them out, no promise",
+            "inboxAct(1,'hear')",
+            false
+          ],
+          [
+            "Ignore",
+            "inboxAct(1,'ign')",
+            false
+          ]
+        ],
+        "visible": 3,
+        "readingTop": 335.328125,
+        "queueTop": 335.328125,
+        "readingBottom": 596.578125,
+        "bar": 671,
+        "listWidth": 262.859375,
+        "readWidth": 773.140625,
+        "blank": 0,
+        "icons": 2,
+        "overflow": 0,
+        "docOverflow": 0
+      },
+      "stateEqual": true
+    },
+    {
+      "w": 1440,
+      "H": 900,
+      "q": 0,
+      "before": {
+        "quarter": 0,
+        "queue": 0,
+        "selected": "DESK CLEAR\nNothing waits on your answer.\n\nNo staff yet, so the routine is yours. This is the work you can start.\n\nDraft a bill\nWrite the text, check its cost, then file it.\nfree\nHire a staffer\nAdds a ",
+        "actions": [
+          [
+            "Draft a bill\nWrite the text, check its cost, then file it.\nfree",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Hire a staffer\nAdds a schedule slot; 5k a quarter.\n5k/qtr",
+            "hire()",
+            false
+          ],
+          [
+            "Open the Chamber\nCommittees, the calendar and the floor.\nfree",
+            "tab='Legislature';render()",
+            false
+          ],
+          [
+            "Elections\nYour seat, the cycle and the campaign.\nfree",
+            "tab='Elections';render()",
+            false
+          ]
+        ],
+        "visible": 4,
+        "readingTop": 343.328125,
+        "queueTop": 343.328125,
+        "readingBottom": 663.015625,
+        "bar": 851,
+        "listWidth": 320,
+        "readWidth": 854,
+        "blank": 0,
+        "icons": 0,
+        "overflow": 0,
+        "docOverflow": 0
+      },
+      "after": {
+        "quarter": 0,
+        "queue": 0,
+        "selected": "DESK CLEAR\nNothing waits on your answer.\n\nNo staff yet, so the routine is yours. This is the work you can start.\n\nDraft a bill\nWrite the text, check its cost, then file it.\nfree\nHire a staffer\nAdds a ",
+        "actions": [
+          [
+            "Draft a bill\nWrite the text, check its cost, then file it.\nfree",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Hire a staffer\nAdds a schedule slot; 5k a quarter.\n5k/qtr",
+            "hire()",
+            false
+          ],
+          [
+            "Open the Chamber\nCommittees, the calendar and the floor.\nfree",
+            "tab='Legislature';render()",
+            false
+          ],
+          [
+            "Elections\nYour seat, the cycle and the campaign.\nfree",
+            "tab='Elections';render()",
+            false
+          ]
+        ],
+        "visible": 4,
+        "readingTop": 343.328125,
+        "queueTop": 343.328125,
+        "readingBottom": 663.015625,
+        "bar": 851,
+        "listWidth": 320,
+        "readWidth": 854,
+        "blank": 0,
+        "icons": 0,
+        "overflow": 0,
+        "docOverflow": 0
+      },
+      "stateEqual": true
+    },
+    {
+      "w": 1440,
+      "H": 900,
+      "q": 1,
+      "before": {
+        "quarter": 1,
+        "queue": 2,
+        "selected": "INTEREST GROUPThe Chamber of Commerce’s position on “Housing Supply Reform Act”\n2 quarters left\n\nThe Chamber of Commerce wants you to support “Housing Supply Reform Act”, citing less regulation. Your ",
+        "actions": [
+          [
+            "Pledge to support it",
+            "inboxAct(1,'pledge')",
+            false
+          ],
+          [
+            "Hear them out, no promise",
+            "inboxAct(1,'hear')",
+            false
+          ],
+          [
+            "Ignore",
+            "inboxAct(1,'ign')",
+            false
+          ]
+        ],
+        "visible": 3,
+        "readingTop": 343.328125,
+        "queueTop": 343.328125,
+        "readingBottom": 616.578125,
+        "bar": 851,
+        "listWidth": 320,
+        "readWidth": 854,
+        "blank": 2,
+        "icons": 0,
+        "overflow": 0,
+        "docOverflow": 0
+      },
+      "after": {
+        "quarter": 1,
+        "queue": 2,
+        "selected": "INTEREST GROUPThe Chamber of Commerce’s position on “Housing Supply Reform Act”\n2 quarters left\n\nThe Chamber of Commerce wants you to support “Housing Supply Reform Act”, citing less regulation. Your ",
+        "actions": [
+          [
+            "Pledge to support it",
+            "inboxAct(1,'pledge')",
+            false
+          ],
+          [
+            "Hear them out, no promise",
+            "inboxAct(1,'hear')",
+            false
+          ],
+          [
+            "Ignore",
+            "inboxAct(1,'ign')",
+            false
+          ]
+        ],
+        "visible": 3,
+        "readingTop": 343.328125,
+        "queueTop": 343.328125,
+        "readingBottom": 616.578125,
+        "bar": 851,
+        "listWidth": 320,
+        "readWidth": 854,
+        "blank": 0,
+        "icons": 2,
+        "overflow": 0,
+        "docOverflow": 0
+      },
+      "stateEqual": true
+    },
+    {
+      "w": 1920,
+      "H": 1080,
+      "q": 0,
+      "before": {
+        "quarter": 0,
+        "queue": 0,
+        "selected": "DESK CLEAR\nNothing waits on your answer.\n\nNo staff yet, so the routine is yours. This is the work you can start.\n\nDraft a bill\nWrite the text, check its cost, then file it.\nfree\nHire a staffer\nAdds a ",
+        "actions": [
+          [
+            "Draft a bill\nWrite the text, check its cost, then file it.\nfree",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Hire a staffer\nAdds a schedule slot; 5k a quarter.\n5k/qtr",
+            "hire()",
+            false
+          ],
+          [
+            "Open the Chamber\nCommittees, the calendar and the floor.\nfree",
+            "tab='Legislature';render()",
+            false
+          ],
+          [
+            "Elections\nYour seat, the cycle and the campaign.\nfree",
+            "tab='Elections';render()",
+            false
+          ]
+        ],
+        "visible": 4,
+        "readingTop": 347.328125,
+        "queueTop": 347.328125,
+        "readingBottom": 591.375,
+        "bar": 1031,
+        "listWidth": 320,
+        "readWidth": 1294,
+        "blank": 0,
+        "icons": 0,
+        "overflow": 0,
+        "docOverflow": 0
+      },
+      "after": {
+        "quarter": 0,
+        "queue": 0,
+        "selected": "DESK CLEAR\nNothing waits on your answer.\n\nNo staff yet, so the routine is yours. This is the work you can start.\n\nDraft a bill\nWrite the text, check its cost, then file it.\nfree\nHire a staffer\nAdds a ",
+        "actions": [
+          [
+            "Draft a bill\nWrite the text, check its cost, then file it.\nfree",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Hire a staffer\nAdds a schedule slot; 5k a quarter.\n5k/qtr",
+            "hire()",
+            false
+          ],
+          [
+            "Open the Chamber\nCommittees, the calendar and the floor.\nfree",
+            "tab='Legislature';render()",
+            false
+          ],
+          [
+            "Elections\nYour seat, the cycle and the campaign.\nfree",
+            "tab='Elections';render()",
+            false
+          ]
+        ],
+        "visible": 4,
+        "readingTop": 347.328125,
+        "queueTop": 347.328125,
+        "readingBottom": 591.375,
+        "bar": 1031,
+        "listWidth": 320,
+        "readWidth": 1294,
+        "blank": 0,
+        "icons": 0,
+        "overflow": 0,
+        "docOverflow": 0
+      },
+      "stateEqual": true
+    },
+    {
+      "w": 1920,
+      "H": 1080,
+      "q": 1,
+      "before": {
+        "quarter": 1,
+        "queue": 2,
+        "selected": "INTEREST GROUPThe Chamber of Commerce’s position on “Housing Supply Reform Act”\n2 quarters left\n\nThe Chamber of Commerce wants you to support “Housing Supply Reform Act”, citing less regulation. Your ",
+        "actions": [
+          [
+            "Pledge to support it",
+            "inboxAct(1,'pledge')",
+            false
+          ],
+          [
+            "Hear them out, no promise",
+            "inboxAct(1,'hear')",
+            false
+          ],
+          [
+            "Ignore",
+            "inboxAct(1,'ign')",
+            false
+          ]
+        ],
+        "visible": 3,
+        "readingTop": 347.328125,
+        "queueTop": 347.328125,
+        "readingBottom": 620.578125,
+        "bar": 1031,
+        "listWidth": 320,
+        "readWidth": 1294,
+        "blank": 2,
+        "icons": 0,
+        "overflow": 0,
+        "docOverflow": 0
+      },
+      "after": {
+        "quarter": 1,
+        "queue": 2,
+        "selected": "INTEREST GROUPThe Chamber of Commerce’s position on “Housing Supply Reform Act”\n2 quarters left\n\nThe Chamber of Commerce wants you to support “Housing Supply Reform Act”, citing less regulation. Your ",
+        "actions": [
+          [
+            "Pledge to support it",
+            "inboxAct(1,'pledge')",
+            false
+          ],
+          [
+            "Hear them out, no promise",
+            "inboxAct(1,'hear')",
+            false
+          ],
+          [
+            "Ignore",
+            "inboxAct(1,'ign')",
+            false
+          ]
+        ],
+        "visible": 3,
+        "readingTop": 347.328125,
+        "queueTop": 347.328125,
+        "readingBottom": 620.578125,
+        "bar": 1031,
+        "listWidth": 320,
+        "readWidth": 1294,
+        "blank": 0,
+        "icons": 2,
+        "overflow": 0,
+        "docOverflow": 0
+      },
+      "stateEqual": true
+    },
+    {
+      "w": 2560,
+      "H": 1600,
+      "q": 0,
+      "before": {
+        "quarter": 0,
+        "queue": 0,
+        "selected": "DESK CLEAR\nNothing waits on your answer.\n\nNo staff yet, so the routine is yours. This is the work you can start.\n\nDraft a bill\nWrite the text, check its cost, then file it.\nfree\nHire a staffer\nAdds a ",
+        "actions": [
+          [
+            "Draft a bill\nWrite the text, check its cost, then file it.\nfree",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Hire a staffer\nAdds a schedule slot; 5k a quarter.\n5k/qtr",
+            "hire()",
+            false
+          ],
+          [
+            "Open the Chamber\nCommittees, the calendar and the floor.\nfree",
+            "tab='Legislature';render()",
+            false
+          ],
+          [
+            "Elections\nYour seat, the cycle and the campaign.\nfree",
+            "tab='Elections';render()",
+            false
+          ]
+        ],
+        "visible": 4,
+        "readingTop": 446.09375,
+        "queueTop": 446.09375,
+        "readingBottom": 777.828125,
+        "bar": 1535.015625,
+        "listWidth": 426.546875,
+        "readWidth": 1720.25,
+        "blank": 0,
+        "icons": 0,
+        "overflow": 0,
+        "docOverflow": 0
+      },
+      "after": {
+        "quarter": 0,
+        "queue": 0,
+        "selected": "DESK CLEAR\nNothing waits on your answer.\n\nNo staff yet, so the routine is yours. This is the work you can start.\n\nDraft a bill\nWrite the text, check its cost, then file it.\nfree\nHire a staffer\nAdds a ",
+        "actions": [
+          [
+            "Draft a bill\nWrite the text, check its cost, then file it.\nfree",
+            "tab='Draft';render()",
+            false
+          ],
+          [
+            "Hire a staffer\nAdds a schedule slot; 5k a quarter.\n5k/qtr",
+            "hire()",
+            false
+          ],
+          [
+            "Open the Chamber\nCommittees, the calendar and the floor.\nfree",
+            "tab='Legislature';render()",
+            false
+          ],
+          [
+            "Elections\nYour seat, the cycle and the campaign.\nfree",
+            "tab='Elections';render()",
+            false
+          ]
+        ],
+        "visible": 4,
+        "readingTop": 446.09375,
+        "queueTop": 446.09375,
+        "readingBottom": 777.828125,
+        "bar": 1535.015625,
+        "listWidth": 426.546875,
+        "readWidth": 1720.25,
+        "blank": 0,
+        "icons": 0,
+        "overflow": 0,
+        "docOverflow": 0
+      },
+      "stateEqual": true
+    },
+    {
+      "w": 2560,
+      "H": 1600,
+      "q": 1,
+      "before": {
+        "quarter": 1,
+        "queue": 2,
+        "selected": "INTEREST GROUPThe Chamber of Commerce’s position on “Housing Supply Reform Act”\n2 quarters left\n\nThe Chamber of Commerce wants you to support “Housing Supply Reform Act”, citing less regulation. Your ",
+        "actions": [
+          [
+            "Pledge to support it",
+            "inboxAct(1,'pledge')",
+            false
+          ],
+          [
+            "Hear them out, no promise",
+            "inboxAct(1,'hear')",
+            false
+          ],
+          [
+            "Ignore",
+            "inboxAct(1,'ign')",
+            false
+          ]
+        ],
+        "visible": 3,
+        "readingTop": 446.09375,
+        "queueTop": 446.09375,
+        "readingBottom": 816.96875,
+        "bar": 1535.015625,
+        "listWidth": 426.546875,
+        "readWidth": 1720.25,
+        "blank": 2,
+        "icons": 0,
+        "overflow": 0,
+        "docOverflow": 0
+      },
+      "after": {
+        "quarter": 1,
+        "queue": 2,
+        "selected": "INTEREST GROUPThe Chamber of Commerce’s position on “Housing Supply Reform Act”\n2 quarters left\n\nThe Chamber of Commerce wants you to support “Housing Supply Reform Act”, citing less regulation. Your ",
+        "actions": [
+          [
+            "Pledge to support it",
+            "inboxAct(1,'pledge')",
+            false
+          ],
+          [
+            "Hear them out, no promise",
+            "inboxAct(1,'hear')",
+            false
+          ],
+          [
+            "Ignore",
+            "inboxAct(1,'ign')",
+            false
+          ]
+        ],
+        "visible": 3,
+        "readingTop": 446.09375,
+        "queueTop": 446.09375,
+        "readingBottom": 816.96875,
+        "bar": 1535.015625,
+        "listWidth": 426.546875,
+        "readWidth": 1720.25,
+        "blank": 0,
+        "icons": 2,
+        "overflow": 0,
+        "docOverflow": 0
+      },
+      "stateEqual": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "1280 Q0",
+      "pass": true
+    },
+    {
+      "name": "1280 Q1",
+      "pass": true
+    },
+    {
+      "name": "1280 actual selection and action parity",
+      "pass": true,
+      "action": [
+        "Pledge to support it",
+        "inboxAct(1,'pledge')",
+        false
+      ]
+    },
+    {
+      "name": "1440 Q0",
+      "pass": true
+    },
+    {
+      "name": "1440 Q1",
+      "pass": true
+    },
+    {
+      "name": "1440 actual selection and action parity",
+      "pass": true,
+      "action": [
+        "Pledge to support it",
+        "inboxAct(1,'pledge')",
+        false
+      ]
+    },
+    {
+      "name": "1920 Q0",
+      "pass": true
+    },
+    {
+      "name": "1920 Q1",
+      "pass": true
+    },
+    {
+      "name": "1920 actual selection and action parity",
+      "pass": true,
+      "action": [
+        "Pledge to support it",
+        "inboxAct(1,'pledge')",
+        false
+      ]
+    },
+    {
+      "name": "2560 Q0",
+      "pass": true
+    },
+    {
+      "name": "2560 Q1",
+      "pass": true
+    },
+    {
+      "name": "2560 actual selection and action parity",
+      "pass": true,
+      "action": [
+        "Pledge to support it",
+        "inboxAct(1,'pledge')",
+        false
+      ]
+    }
+  ],
+  "errors": [],
+  "pass": true
+}

@@ -1,0 +1,48 @@
+name: Desktop generations qualification
+on:
+  pull_request:
+    branches: [chatgpt/petition-poll-1221]
+    paths: ['.github/workflows/generations.yml']
+permissions:
+  contents: read
+concurrency:
+  group: generations-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  chromium:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Confirm exact generations runtime tree
+        shell: bash
+        run: test "$(git rev-parse HEAD:desktop-preview)" = "40ef3118b6a481e226a250cadd2a84719be157dd"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact candidate before browser installation
+        run: node candidate-qa/verify-generations.cjs desktop-preview
+      - name: Install pinned Playwright in runner temporary directory
+        shell: bash
+        run: |
+          npm install --prefix "$RUNNER_TEMP/republic-browser" --no-save --ignore-scripts playwright@1.62.1
+          echo "NODE_PATH=$RUNNER_TEMP/republic-browser/node_modules" >> "$GITHUB_ENV"
+          if [ "$RUNNER_OS" = "Linux" ]; then
+            node "$RUNNER_TEMP/republic-browser/node_modules/playwright/cli.js" install --with-deps chromium
+          else
+            node "$RUNNER_TEMP/republic-browser/node_modules/playwright/cli.js" install chromium
+          fi
+      - name: Qualify decoded portraits and all desktop tabs
+        run: node candidate-qa/browser-studio.cjs desktop-preview browser-receipt.json
+      - name: Exercise desktop layouts and save parity
+        run: node candidate-qa/graphics-showcase/graphics-review.cjs desktop-preview graphics-receipt.json
+      - name: Verify the age slider and organizer route
+        run: node candidate-qa/generations-browser.cjs desktop-preview
+      - name: Recover the same portrait through all seven paintings
+        run: node candidate-qa/portrait-recovery.cjs desktop-preview patched
