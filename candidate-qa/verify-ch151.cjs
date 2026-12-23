@@ -41,7 +41,7 @@ assert.equal(receipt.failureCount, 0, "receipt has no failures");
 assert.equal(receipt.failures.length, 0);
 assert(receipt.checkCount >= 240, "receipt check count");
 const shotsDir = path.join(path.dirname(receiptFile), "shots");
-assert.equal(receipt.screenshots.length, 46, "before/after screenshots recorded");
+assert.equal(receipt.screenshots.length, 52, "before/after screenshots recorded");
 for (const s of receipt.screenshots) assert(fs.existsSync(path.join(shotsDir, s.file)), "missing screenshot " + s.file);
 // Defects proven on the base and closed in the build (measured in the receipt itself).
 const focusActions = ["draftAnalyze", "draftReview", "draftReturn", "draftSave", "draftOpen", "draftDelete", "draftNew", "draftAccept", "projectVote", "campaignOpen", "campaignClose", "filterTrust", "drawerCloseEsc", "drawerCloseX"];
@@ -84,6 +84,9 @@ for (const k of receipt.configs) {
   assert(Array.isArray(after.commAlign) && after.commAlign.length >= 1 && after.commAlign.every(r => r.n >= 2 && r.spread <= 1), `${k} committee disclosure alignment`);
   assert(Array.isArray(after.bizRows) && after.bizRows.length >= 1 && after.bizRows.every(r => r.mainW >= r.rowW - 2 && r.btnBelow && !r.overlaps && r.btnRight <= r.rowRight + 1), `${k} Chamber business rows`);
   assert(Array.isArray(after.lawsRows) && after.lawsRows.length >= 6 && after.lawsRows.every(r => r.lines === 1 && r.cellOver === 0) && after.lawsHeadOver === 0, `${k} Laws register single-line titles`);
+  assert(before.analysisGeom && before.analysisGeom.inVp === false && before.analysisGeom.focused === false, `${k} base analysis lands below the screen`);
+  assert(after.analysisGeom && after.analysisGeom.inVp === true && after.analysisGeom.focused === true && after.analysisGeom.activeTag === "DIV", `${k} Analyze lands on the analysis heading`);
+  assert(after.savedRows.every(r => r.metaLines === 1), `${k} saved-draft meta stays on one line`);
 }
 const r125 = receipt.results["1280x720-ts125"];
 assert(r125.before.commAlign.some(r => r.badges > 0 && r.spread > 10), "base committee rows misalign");
@@ -98,4 +101,5 @@ assert.equal(receipt.results["1440x900-ts100"].after.editorGeom.banner.h, 128, "
 const lawsB = receipt.results["1280x720-ts125"].before.lawsGeom;
 assert(lawsB.top.innerScroll && lawsB.top.clippedInWrap.includes("Open the Legislature"), "base 1280x720 125% Laws inner-scroll clip proven");
 assert.equal(receipt.results["1280x720-ts125"].before.savedRows.find(r => r.openNow).sameLine, false, "base 1280x720 125% saved-draft stack proven");
+assert(receipt.results["1280x720-ts125"].before.savedRows.find(r => r.openNow).metaLines >= 2, "base 1280x720 125% saved-draft meta split proven");
 console.log(`Verified all 2089 runtime files, launcher pin, CH151 links, and ${receipt.checkCount} checks / ${receipt.screenshots.length} screenshots in the receipt.`);

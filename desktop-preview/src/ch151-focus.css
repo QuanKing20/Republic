@@ -22,10 +22,18 @@
 .view[data-screen="Laws"] .ch67-detail-wrap { position: static; max-height: none; overflow: visible; }
 
 /* 3. Draft saved drafts: keep each row's actions on one line. Scoped to rows
-   that hold saved-draft buttons so the analysis rows keep their own layout. */
+   that hold saved-draft buttons so the analysis rows keep their own layout.
+   The meta ("saved Q3 2031 · open now") stays together: it moves to the next
+   line as a unit instead of splitting after the middle dot. */
 .view[data-screen="Draft"] .row.n:has(button[onclick^="dfOpen("]) { align-items: flex-start; }
 .view[data-screen="Draft"] .row.n:has(button[onclick^="dfOpen("]) > span:first-child { flex: 1 1 auto; min-width: 0; }
+.view[data-screen="Draft"] .row.n:has(button[onclick^="dfOpen("]) > span:first-child small { white-space: nowrap; }
 .view[data-screen="Draft"] .row.n:has(button[onclick^="dfOpen("]) > span:last-child { flex: 0 0 auto; white-space: nowrap; }
+
+/* 8. Draft analysis: the heading is a programmatic focus target so the view can
+   land on the results after Analyze bill. It keeps the shared visible focus
+   ring and a small scroll margin under the top bar. */
+.view[data-screen="Draft"] .draft-analysis-title { scroll-margin-top: 10px; }
 
 /* 4. Draft editor: usable working space on short desktop heights (<= 820px,
    which also covers 1440x900 at 125% browser zoom and 1280x720). The painted

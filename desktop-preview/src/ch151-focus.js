@@ -85,6 +85,15 @@
     if (!v || v.dataset.screen !== s) return null;
     var oc = before.onclick || "", e, row;
     if (s === "Draft") {
+      /* Analyze bill appends the analysis below the editor. On short windows it
+         is off screen, so move focus and the view to the analysis heading. */
+      if (/^an\s*\(/.test(oc)) {
+        e = v.querySelector(".draft-analysis-title");
+        if (e) {
+          if (!e.hasAttribute("tabindex")) e.setAttribute("tabindex", "-1");
+          return { el: e, scroll: true, top: true };
+        }
+      }
       if (before.id === "dbtn" || /dfReview\s*\(/.test(oc)) {
         e = v.querySelector(".dfconf button.big");
         if (e) return { el: e, scroll: true };
@@ -151,7 +160,13 @@
     if (a && a !== document.body && a.isConnected) { cancel(); return; }
     var scroll = t.scroll || !inViewport(t.el);
     pending.el = t.el;
-    if (focusQuiet(t.el, scroll)) { pending.focused = true; pending.scrolled = true; }
+    if (focusQuiet(t.el, scroll)) {
+      pending.focused = true; pending.scrolled = true;
+      if (t.top) {
+        try { t.el.scrollIntoView({ block: "start", inline: "nearest", behavior: "instant" }); }
+        catch (e) { try { t.el.scrollIntoView({ block: "start" }); } catch (x) {} }
+      }
+    }
   }
 
   function schedule(before, closing) {

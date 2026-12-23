@@ -19,10 +19,10 @@ const CONFIGS = [
 ];
 const keyOf = c => `${c.W}x${c.H}-ts${c.ts}`;
 const SHOTS = {
-  "1280x720-ts100": { before: ["draft-editor", "draft-saved", "draft-review", "legislature-after-file", "laws"], after: ["draft-editor", "draft-saved", "draft-review", "legislature-after-file", "laws"] },
+  "1280x720-ts100": { before: ["draft-editor", "draft-saved", "draft-analysis", "draft-review", "legislature-after-file", "laws"], after: ["draft-editor", "draft-saved", "draft-analysis", "draft-review", "legislature-after-file", "laws"] },
   "1280x720-ts125": { before: ["draft-editor", "draft-saved", "draft-analysis", "draft-review", "legislature-after-file", "legislature-campaign", "legislature-profile", "laws", "laws-detail-bottom"], after: ["draft-editor", "draft-saved", "draft-analysis", "draft-review", "legislature-after-file", "legislature-campaign", "legislature-profile", "laws", "laws-detail-bottom"] },
-  "1440x900-ts100": { before: ["draft-editor", "draft-review", "legislature-after-file", "laws"], after: ["draft-editor", "draft-review", "legislature-after-file", "laws"] },
-  "1440x900-ts125": { before: ["draft-editor", "draft-review", "legislature-after-file", "laws", "laws-detail-bottom"], after: ["draft-editor", "draft-review", "legislature-after-file", "laws", "laws-detail-bottom"] }
+  "1440x900-ts100": { before: ["draft-editor", "draft-analysis", "draft-review", "legislature-after-file", "laws"], after: ["draft-editor", "draft-analysis", "draft-review", "legislature-after-file", "laws"] },
+  "1440x900-ts125": { before: ["draft-editor", "draft-analysis", "draft-review", "legislature-after-file", "laws", "laws-detail-bottom"], after: ["draft-editor", "draft-analysis", "draft-review", "legislature-after-file", "laws", "laws-detail-bottom"] }
 };
 const checks = [], failures = [], shots = [], results = {};
 function check(name, cond, detail) {
@@ -195,8 +195,8 @@ const savedRowsFn = p => p.evaluate(() => {
   const c = document.querySelector("main.view .c:has(.row.n)");
   return rows.map(r => {
     const btns = [...r.querySelectorAll("button")].map(b => { const q = b.getBoundingClientRect(); return { txt: b.textContent.trim(), top: Math.round(q.top), bottom: Math.round(q.bottom), left: Math.round(q.left), right: Math.round(q.right) }; });
-    const rr = r.getBoundingClientRect();
-    return { openNow: /open now/.test(r.textContent || ""), rowH: Math.round(rr.height), btns, sameLine: btns.length >= 2 && Math.max(...btns.map(b => b.top)) - Math.min(...btns.map(b => b.top)) <= 2, insideRow: btns.every(b => b.right <= rr.right + 1 && b.left >= rr.left - 1) };
+    const rr = r.getBoundingClientRect(), sm = r.querySelector("small.m"), sr = sm ? sm.getBoundingClientRect() : null, slh = sm ? parseFloat(getComputedStyle(sm).lineHeight) : 0;
+    return { openNow: /open now/.test(r.textContent || ""), rowH: Math.round(rr.height), btns, sameLine: btns.length >= 2 && Math.max(...btns.map(b => b.top)) - Math.min(...btns.map(b => b.top)) <= 2, insideRow: btns.every(b => b.right <= rr.right + 1 && b.left >= rr.left - 1), meta: sm ? sm.textContent.trim() : null, metaLines: sr && slh ? Math.round(sr.height / slh) : null };
   });
 });
 
@@ -263,6 +263,12 @@ async function runMode(browser, cfg, mode) {
 
   /* ---------------- Draft: analyze ---------------- */
   res.focus.draftAnalyze = await press(p, "$Analyze bill", "Enter", 500);
+  res.analysisGeom = await p.evaluate(() => {
+    const m = document.querySelector(".main").getBoundingClientRect(), a = document.querySelector("main.view .draft-analysis-title"), act = document.activeElement;
+    if (!a) return null;
+    const r = a.getBoundingClientRect();
+    return { top: Math.round(r.top), bottom: Math.round(r.bottom), mainTop: Math.round(m.top), mainBottom: Math.round(m.bottom), inVp: r.top >= m.top - 1 && r.top < m.bottom - 60, focused: act === a, activeTag: act ? act.tagName : null, txt: (a.textContent || "").trim().replace(/\s+/g, " ").slice(0, 48) };
+  });
   res.clips.draftAnalysis = await scanClipsFn(p);
   await shot(p, mode, cfg, "draft-analysis");
   await sig("draftAnalyzed");
@@ -483,7 +489,10 @@ async function runMode(browser, cfg, mode) {
       check(`[${k}] Draft Save with a long title focuses the new saved draft Open button`, okFocus(A.longSavedFocus, a => a.tag === "BUTTON" && a.txt === "Open" && a.inMain && a.fv && a.ring && a.inVp), A.longSavedFocus);
       /* Draft focus recovery */
       check(`[${k}] base Draft Analyze loses focus proven`, B.focus.draftAnalyze && B.focus.draftAnalyze.tag === "BODY", B.focus.draftAnalyze && B.focus.draftAnalyze.tag);
-      check(`[${k}] Draft Analyze keeps focus on the button`, okFocus(A.focus.draftAnalyze, a => a.tag === "BUTTON" && a.txt === "Analyze bill" && a.inMain && a.fv && a.ring && a.inVp), A.focus.draftAnalyze);
+      check(`[${k}] base Draft analysis lands below the visible screen proven`, !!B.analysisGeom && B.analysisGeom.inVp === false && B.analysisGeom.focused === false, B.analysisGeom);
+      check(`[${k}] Draft Analyze brings the analysis heading into view with focus`, !!A.analysisGeom && A.analysisGeom.inVp === true && A.analysisGeom.focused === true && A.analysisGeom.activeTag === "DIV" && A.focus.draftAnalyze && A.focus.draftAnalyze.cls.includes("draft-analysis-title") && A.focus.draftAnalyze.inMain, { geom: A.analysisGeom, f: A.focus.draftAnalyze });
+      check(`[${k}] Draft saved-draft meta stays together on one line`, (A.savedRows || []).every(r => r.metaLines === 1), A.savedRows);
+      if (k === "1280x720-ts125") check(`[${k}] base saved-draft meta splits after the middle dot proven`, !!openRowB && openRowB.metaLines >= 2, openRowB);
       check(`[${k}] base Draft Review loses focus proven`, B.focus.draftReview && B.focus.draftReview.tag === "BODY", B.focus.draftReview && B.focus.draftReview.tag);
       check(`[${k}] Draft Review focuses File this bill`, okFocus(A.focus.draftReview, a => a.tag === "BUTTON" && a.txt === "File this bill" && a.inMain && a.fv && a.ring && a.inVp), A.focus.draftReview);
       check(`[${k}] base Draft Return to editing loses focus proven`, B.focus.draftReturn && B.focus.draftReturn.tag === "BODY", B.focus.draftReturn && B.focus.draftReturn.tag);

@@ -9,13 +9,13 @@
 
 CH152 changed the Laws workspace to mount only the selected detail pane (`chamber-ch67.js`) and added `src/ch152-desktop-density.css`. The same CH151 stylesheet and focus script are loaded after `ch152-desktop-density.css` and after `ch149-interface-refinement.js`; no CH152 or CH150 code was changed. The runtime inventory now has **2089** entries (CH152's 2087 plus the two CH151 files).
 
-The carry-forward commit `718e8222d` re-ran the full harness on the CH152 build: **282 checks, 0 failures, 40 screenshots**, including the carried-forward Laws selection check against the lazy detail pane. The later desktop polish batches (sections 5 to 7 below) raised the harness to **314 checks, 0 failures, 46 screenshots** on the same base.
+The carry-forward commit `718e8222d` re-ran the full harness on the CH152 build: **282 checks, 0 failures, 40 screenshots**, including the carried-forward Laws selection check against the lazy detail pane. The later desktop polish batches (sections 5 to 8 below) raised the harness to **323 checks, 0 failures, 52 screenshots** on the same base.
 
 ## What was done
 
 1. Audited the **Draft**, **Laws** and **Legislature** tabs at 1280x720 and 1440x900 with 100% and 125% text, using a populated fixture (six state laws in force/scheduled/expired/enjoined/repealed, saved drafts, an analyzed and filed player bill, a recorded division, routine business).
-2. Proved and fixed seven defects with one last-loaded stylesheet (`desktop-preview/src/ch151-focus.css`) and one presentation-only focus script (`desktop-preview/src/ch151-focus.js`). No gameplay script was edited.
-3. Added `candidate-qa/ch151-draft-laws-legislature.cjs`: each config opens the same fixture twice — "before" (CH151 stylesheet disabled, CH151 script skipped) and "after" (the build) — and compares geometry, keyboard behavior, parity and screenshots. **314 checks, 0 failures, 46 screenshots.**
+2. Proved and fixed nine defects with one last-loaded stylesheet (`desktop-preview/src/ch151-focus.css`) and one presentation-only focus script (`desktop-preview/src/ch151-focus.js`). No gameplay script was edited.
+3. Added `candidate-qa/ch151-draft-laws-legislature.cjs`: each config opens the same fixture twice — "before" (CH151 stylesheet disabled, CH151 script skipped) and "after" (the build) — and compares geometry, keyboard behavior, parity and screenshots. **323 checks, 0 failures, 52 screenshots.**
 4. Focused regressions pass: `tests/drafting.test.js`, `tests/chamber-ch67-workspaces.test.js`, `tests/chamber-ch70-desktop.test.js`, `tests/realism-ch149.test.js`, `tests/desktop-successor.test.js`, `tests/tech-desktop.test.js`. The existing desktop interface gate `candidate-qa/ch149-interface-refinement.cjs` also passes on this build: **1238 checks, 0 failures, 35 screenshots**. Its "before" mode now also disables the CH151 stylesheet and focus script where present, because CH151 fixes the same Draft textarea clipping that CH149 proved; without that, the CH149 base-defect proof no longer reproduced (the 1 failing check was the old clipping proof, and all "after" checks still passed). No CH149 assertion was removed or loosened.
 
 ## Defects found and corrected
@@ -56,7 +56,7 @@ In the "open now" row the extra status text squeezed the button group, so Open a
 
 | Action (Enter unless noted) | Base | After |
 |---|---|---|
-| Draft **Analyze bill** | `BODY` | **Analyze bill** button |
+| Draft **Analyze bill** | `BODY`, results below the fold | **Analysis heading** (focused and scrolled into view) |
 | Draft **Review for introduction** | `BODY` | **File this bill** (final check) |
 | Draft **Return to editing** | `BODY` | **Review for introduction** |
 | Draft **Save draft** | `BODY` | **Open** of the saved/open-now draft (in view) |
@@ -115,9 +115,24 @@ The register grid gave the date column 84 px, the level column 66 px and 10 px g
 
 No header cell, date cell, level cell or status chip overflows (`scrollWidth == clientWidth`), and the status chips (including "Expired or ended") stay inside the 115 px status column at 1280x720/125%.
 
+### 8. Draft: Analyze bill left the results below the fold, and the saved-draft meta split at its dot
+- **Analyze bill:** clicking **Analyze bill** appends the analysis below the editor. At every tested size the heading landed below the visible screen (top y 1053 at 1280x720/100%, 1149 at 1280x720/125%, 1147 at 1440x900/100%, 1198 at 1440x900/125%; the visible scroll column ends at y 671 / 669 / 851 / 849), so the player saw only the status line "The analysis below matches this draft" and no results. Focus also fell to `<body>`.
+- **Saved-draft meta:** at 1280x720/125% the long open-now row broke `saved Q3 2031 · open now` after the middle dot, leaving "open now" alone on the next line.
+
+**Fix:** the focus script treats **Analyze bill** like an in-page jump: it puts `tabindex="-1"` on the existing analysis heading, focuses it and scrolls it to the top of the view (the shared visible focus ring stays on the heading, matching the app's campaign jump pattern in `candidacy.js`). Recorded menus are untouched. The saved-draft meta is kept on one line (`white-space: nowrap`) so it moves as a unit under a long title.
+
+| Config | Base analysis heading top (visible end) | After heading top | Focused | Base meta lines -> after |
+|---|---|---|---|---|
+| 1280x720, 100% | 1053 (671) | 79 | heading | 1 -> 1 |
+| 1280x720, 125% | 1149 (669) | 79 | heading | 2 -> 1 |
+| 1440x900, 100% | 1147 (851) | 79 | heading | 1 -> 1 |
+| 1440x900, 125% | 1198 (849) | 79 | heading | 1 -> 1 |
+
+The focus script reads no game state, save data, RNG or content; parity at every checkpoint is unchanged (section below). Screenshots of the analysis state now exist for all four configs in both modes.
+
 ## Keyboard navigation and controls (verified unchanged/working)
 
-- Tab walks (focus ring, inside the main viewport, clear of the command bar) with **0 bad stops** in every config: Draft editor 20 stops, Draft analysis 21, Draft final check 22, Laws 16, Legislature after filing 32, Legislature with routine business and division names open 36. The base also passed these walks; the fix keeps them.
+- Tab walks (focus ring, inside the main viewport, clear of the command bar) with **0 bad stops** in every config: Draft editor 20 stops, Draft analysis 21, Draft final check 22, Laws 16, Legislature after filing 32, Legislature with routine business and division names open 36. The base also passed these walks; the fix keeps them. The analysis heading is a programmatic focus target (`tabindex="-1"`), so it is not added to the Tab order.
 - Laws: search (`#ch67-q`) filters in place and keeps focus; status chips toggle with Enter, keep focus and restore rows; law rows switch the detail pane and keep focus on the row; "Measured outcomes and laws passed without you" opens with Enter and keeps focus on its summary.
 - Legislature: chamber tabs keep focus and switch chambers; "Routine business" and "Names by recorded vote" open with Enter and keep focus on their summary; the division name search filters in place and keeps focus; the drawer opens with focus on its Close button.
 - No horizontal overflow (`main.scrollWidth - clientWidth <= 1`), no clipped controls or clipped text in the Draft editor, Draft analysis/check states, Draft saved drafts (including a long title), Laws (full list, filtered, and no-match search), or Legislature after filing / with the campaign open. Every bill-card stage tracker in the Legislature (including the cards loaded under Routine business) shows five unclipped, non-overlapping stages inside its card.
@@ -149,8 +164,8 @@ node tests/chamber-ch70-desktop.test.js
 
 ## Evidence
 
-- `receipt.json` — 314 checks, 0 failures, full before/after measurements for all four configs.
-- `shots/before/` and `shots/after/` — 46 screenshots (Draft editor/saved drafts/analysis/final check, Legislature after filing / campaign open / profile drawer, Laws top and detail bottom).
+- `receipt.json` — 323 checks, 0 failures, full before/after measurements for all four configs.
+- `shots/before/` and `shots/after/` — 52 screenshots (Draft editor/saved drafts/analysis at all four configs/final check, Legislature after filing / campaign open / profile drawer, Laws top and detail bottom).
 - `SHA256SUMS.txt` — checksums of the evidence files.
 
 ## Notes and limits

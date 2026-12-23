@@ -1,6 +1,6 @@
 {
  "harness": "candidate-qa/ch151-draft-laws-legislature.cjs",
- "generatedAt": "2026-12-23T14:58:47.149Z",
+ "generatedAt": "2026-12-23T17:35:53.103Z",
  "base": "b76f931125477db4f5e2cbd51a1f94b59eca430a",
  "configs": [
   "1280x720-ts100",
@@ -8,7 +8,7 @@
   "1440x900-ts100",
   "1440x900-ts125"
  ],
- "checkCount": 314,
+ "checkCount": 323,
  "failureCount": 0,
  "failures": [],
  "screenshots": [
@@ -23,6 +23,12 @@
    "cfg": "1280x720-ts100",
    "tag": "draft-saved",
    "file": "before/1280x720-ts100-draft-saved.png"
+  },
+  {
+   "mode": "before",
+   "cfg": "1280x720-ts100",
+   "tag": "draft-analysis",
+   "file": "before/1280x720-ts100-draft-analysis.png"
   },
   {
    "mode": "before",
@@ -53,6 +59,12 @@
    "cfg": "1280x720-ts100",
    "tag": "draft-saved",
    "file": "after/1280x720-ts100-draft-saved.png"
+  },
+  {
+   "mode": "after",
+   "cfg": "1280x720-ts100",
+   "tag": "draft-analysis",
+   "file": "after/1280x720-ts100-draft-analysis.png"
   },
   {
    "mode": "after",
@@ -189,6 +201,12 @@
   {
    "mode": "before",
    "cfg": "1440x900-ts100",
+   "tag": "draft-analysis",
+   "file": "before/1440x900-ts100-draft-analysis.png"
+  },
+  {
+   "mode": "before",
+   "cfg": "1440x900-ts100",
    "tag": "draft-review",
    "file": "before/1440x900-ts100-draft-review.png"
   },
@@ -213,6 +231,12 @@
   {
    "mode": "after",
    "cfg": "1440x900-ts100",
+   "tag": "draft-analysis",
+   "file": "after/1440x900-ts100-draft-analysis.png"
+  },
+  {
+   "mode": "after",
+   "cfg": "1440x900-ts100",
    "tag": "draft-review",
    "file": "after/1440x900-ts100-draft-review.png"
   },
@@ -233,6 +257,12 @@
    "cfg": "1440x900-ts125",
    "tag": "draft-editor",
    "file": "before/1440x900-ts125-draft-editor.png"
+  },
+  {
+   "mode": "before",
+   "cfg": "1440x900-ts125",
+   "tag": "draft-analysis",
+   "file": "before/1440x900-ts125-draft-analysis.png"
   },
   {
    "mode": "before",
@@ -263,6 +293,12 @@
    "cfg": "1440x900-ts125",
    "tag": "draft-editor",
    "file": "after/1440x900-ts125-draft-editor.png"
+  },
+  {
+   "mode": "after",
+   "cfg": "1440x900-ts125",
+   "tag": "draft-analysis",
+   "file": "after/1440x900-ts125-draft-analysis.png"
   },
   {
    "mode": "after",
@@ -321,7 +357,9 @@
      }
     ],
     "sameLine": true,
-    "insideRow": true
+    "insideRow": true,
+    "meta": "saved Q3 2031 · open now",
+    "metaLines": 1
    }
   },
   {
@@ -348,7 +386,9 @@
       }
      ],
      "sameLine": true,
-     "insideRow": true
+     "insideRow": true,
+     "meta": "saved Q4 2031",
+     "metaLines": 1
     },
     {
      "openNow": true,
@@ -370,7 +410,9 @@
       }
      ],
      "sameLine": true,
-     "insideRow": true
+     "insideRow": true,
+     "meta": "saved Q1 2032 · open now",
+     "metaLines": 1
     }
    ]
   },
@@ -521,7 +563,9 @@
       }
      ],
      "sameLine": true,
-     "insideRow": true
+     "insideRow": true,
+     "meta": "saved Q1 2032 · open now",
+     "metaLines": 1
     }
    ]
   },
@@ -551,24 +595,104 @@
    "detail": "BODY"
   },
   {
-   "name": "[1280x720-ts100] Draft Analyze keeps focus on the button",
+   "name": "[1280x720-ts100] base Draft analysis lands below the visible screen proven",
    "ok": true,
    "detail": {
-    "tag": "BUTTON",
-    "id": "",
-    "cls": "",
-    "aria": null,
-    "txt": "Analyze bill",
-    "inMain": true,
-    "inRail": false,
-    "inDialog": false,
-    "fv": true,
-    "ring": true,
-    "connected": true,
-    "inVp": true,
-    "underBar": false,
-    "screen": "Draft"
+    "top": 1053,
+    "bottom": 1155,
+    "mainTop": 0,
+    "mainBottom": 671,
+    "inVp": false,
+    "focused": false,
+    "activeTag": "BODY",
+    "txt": "Classroom Capacity Act of the Current Session St"
    }
+  },
+  {
+   "name": "[1280x720-ts100] Draft Analyze brings the analysis heading into view with focus",
+   "ok": true,
+   "detail": {
+    "geom": {
+     "top": 79,
+     "bottom": 181,
+     "mainTop": 0,
+     "mainBottom": 671,
+     "inVp": true,
+     "focused": true,
+     "activeTag": "DIV",
+     "txt": "Classroom Capacity Act of the Current Session St"
+    },
+    "f": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "doc dfhead draft-analysis-title",
+     "aria": null,
+     "txt": "Classroom Capacity Act of the Current Session State law · Oh",
+     "inMain": true,
+     "inRail": false,
+     "inDialog": false,
+     "fv": true,
+     "ring": true,
+     "connected": true,
+     "inVp": true,
+     "underBar": false,
+     "screen": "Draft"
+    }
+   }
+  },
+  {
+   "name": "[1280x720-ts100] Draft saved-draft meta stays together on one line",
+   "ok": true,
+   "detail": [
+    {
+     "openNow": true,
+     "rowH": 56,
+     "btns": [
+      {
+       "txt": "Open",
+       "top": 799,
+       "bottom": 836,
+       "left": 772,
+       "right": 837
+      },
+      {
+       "txt": "Delete",
+       "top": 799,
+       "bottom": 836,
+       "left": 840,
+       "right": 914
+      }
+     ],
+     "sameLine": true,
+     "insideRow": true,
+     "meta": "saved Q3 2031 · open now",
+     "metaLines": 1
+    },
+    {
+     "openNow": false,
+     "rowH": 56,
+     "btns": [
+      {
+       "txt": "Open",
+       "top": 855,
+       "bottom": 892,
+       "left": 772,
+       "right": 837
+      },
+      {
+       "txt": "Delete",
+       "top": 855,
+       "bottom": 892,
+       "left": 840,
+       "right": 914
+      }
+     ],
+     "sameLine": true,
+     "insideRow": true,
+     "meta": "saved Q4 2031",
+     "metaLines": 1
+    }
+   ]
   },
   {
    "name": "[1280x720-ts100] base Draft Review loses focus proven",
@@ -1826,7 +1950,9 @@
      }
     ],
     "sameLine": false,
-    "insideRow": true
+    "insideRow": true,
+    "meta": "saved Q3 2031 · open now",
+    "metaLines": 2
    }
   },
   {
@@ -1852,7 +1978,9 @@
      }
     ],
     "sameLine": true,
-    "insideRow": true
+    "insideRow": true,
+    "meta": "saved Q3 2031 · open now",
+    "metaLines": 1
    }
   },
   {
@@ -1879,7 +2007,9 @@
       }
      ],
      "sameLine": true,
-     "insideRow": true
+     "insideRow": true,
+     "meta": "saved Q4 2031",
+     "metaLines": 1
     },
     {
      "openNow": true,
@@ -1901,7 +2031,9 @@
       }
      ],
      "sameLine": true,
-     "insideRow": true
+     "insideRow": true,
+     "meta": "saved Q1 2032 · open now",
+     "metaLines": 1
     }
    ]
   },
@@ -2060,7 +2192,9 @@
       }
      ],
      "sameLine": true,
-     "insideRow": true
+     "insideRow": true,
+     "meta": "saved Q1 2032 · open now",
+     "metaLines": 1
     }
    ]
   },
@@ -2090,23 +2224,131 @@
    "detail": "BODY"
   },
   {
-   "name": "[1280x720-ts125] Draft Analyze keeps focus on the button",
+   "name": "[1280x720-ts125] base Draft analysis lands below the visible screen proven",
    "ok": true,
    "detail": {
-    "tag": "BUTTON",
-    "id": "",
-    "cls": "",
-    "aria": null,
-    "txt": "Analyze bill",
-    "inMain": true,
-    "inRail": false,
-    "inDialog": false,
-    "fv": true,
-    "ring": true,
-    "connected": true,
-    "inVp": true,
-    "underBar": false,
-    "screen": "Draft"
+    "top": 1149,
+    "bottom": 1278,
+    "mainTop": 0,
+    "mainBottom": 669,
+    "inVp": false,
+    "focused": false,
+    "activeTag": "BODY",
+    "txt": "Classroom Capacity Act of the Current Session St"
+   }
+  },
+  {
+   "name": "[1280x720-ts125] Draft Analyze brings the analysis heading into view with focus",
+   "ok": true,
+   "detail": {
+    "geom": {
+     "top": 79,
+     "bottom": 184,
+     "mainTop": 0,
+     "mainBottom": 669,
+     "inVp": true,
+     "focused": true,
+     "activeTag": "DIV",
+     "txt": "Classroom Capacity Act of the Current Session St"
+    },
+    "f": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "doc dfhead draft-analysis-title",
+     "aria": null,
+     "txt": "Classroom Capacity Act of the Current Session State law · Oh",
+     "inMain": true,
+     "inRail": false,
+     "inDialog": false,
+     "fv": true,
+     "ring": true,
+     "connected": true,
+     "inVp": true,
+     "underBar": false,
+     "screen": "Draft"
+    }
+   }
+  },
+  {
+   "name": "[1280x720-ts125] Draft saved-draft meta stays together on one line",
+   "ok": true,
+   "detail": [
+    {
+     "openNow": true,
+     "rowH": 72,
+     "btns": [
+      {
+       "txt": "Open",
+       "top": 855,
+       "bottom": 897,
+       "left": 751,
+       "right": 825
+      },
+      {
+       "txt": "Delete",
+       "top": 855,
+       "bottom": 897,
+       "left": 829,
+       "right": 914
+      }
+     ],
+     "sameLine": true,
+     "insideRow": true,
+     "meta": "saved Q3 2031 · open now",
+     "metaLines": 1
+    },
+    {
+     "openNow": false,
+     "rowH": 61,
+     "btns": [
+      {
+       "txt": "Open",
+       "top": 926,
+       "bottom": 969,
+       "left": 751,
+       "right": 825
+      },
+      {
+       "txt": "Delete",
+       "top": 926,
+       "bottom": 969,
+       "left": 829,
+       "right": 914
+      }
+     ],
+     "sameLine": true,
+     "insideRow": true,
+     "meta": "saved Q4 2031",
+     "metaLines": 1
+    }
+   ]
+  },
+  {
+   "name": "[1280x720-ts125] base saved-draft meta splits after the middle dot proven",
+   "ok": true,
+   "detail": {
+    "openNow": true,
+    "rowH": 104,
+    "btns": [
+     {
+      "txt": "Open",
+      "top": 1036,
+      "bottom": 1078,
+      "left": 739,
+      "right": 813
+     },
+     {
+      "txt": "Delete",
+      "top": 1078,
+      "bottom": 1120,
+      "left": 739,
+      "right": 824
+     }
+    ],
+    "sameLine": false,
+    "insideRow": true,
+    "meta": "saved Q3 2031 · open now",
+    "metaLines": 2
    }
   },
   {
@@ -3533,7 +3775,9 @@
      }
     ],
     "sameLine": true,
-    "insideRow": true
+    "insideRow": true,
+    "meta": "saved Q3 2031 · open now",
+    "metaLines": 1
    }
   },
   {
@@ -3560,7 +3804,9 @@
       }
      ],
      "sameLine": true,
-     "insideRow": true
+     "insideRow": true,
+     "meta": "saved Q4 2031",
+     "metaLines": 1
     },
     {
      "openNow": true,
@@ -3582,7 +3828,9 @@
       }
      ],
      "sameLine": true,
-     "insideRow": true
+     "insideRow": true,
+     "meta": "saved Q1 2032 · open now",
+     "metaLines": 1
     }
    ]
   },
@@ -3715,7 +3963,9 @@
       }
      ],
      "sameLine": true,
-     "insideRow": true
+     "insideRow": true,
+     "meta": "saved Q1 2032 · open now",
+     "metaLines": 1
     }
    ]
   },
@@ -3745,24 +3995,104 @@
    "detail": "BODY"
   },
   {
-   "name": "[1440x900-ts100] Draft Analyze keeps focus on the button",
+   "name": "[1440x900-ts100] base Draft analysis lands below the visible screen proven",
    "ok": true,
    "detail": {
-    "tag": "BUTTON",
-    "id": "",
-    "cls": "",
-    "aria": null,
-    "txt": "Analyze bill",
-    "inMain": true,
-    "inRail": false,
-    "inDialog": false,
-    "fv": true,
-    "ring": true,
-    "connected": true,
-    "inVp": true,
-    "underBar": false,
-    "screen": "Draft"
+    "top": 1147,
+    "bottom": 1249,
+    "mainTop": 0,
+    "mainBottom": 851,
+    "inVp": false,
+    "focused": false,
+    "activeTag": "BODY",
+    "txt": "Classroom Capacity Act of the Current Session St"
    }
+  },
+  {
+   "name": "[1440x900-ts100] Draft Analyze brings the analysis heading into view with focus",
+   "ok": true,
+   "detail": {
+    "geom": {
+     "top": 79,
+     "bottom": 181,
+     "mainTop": 0,
+     "mainBottom": 851,
+     "inVp": true,
+     "focused": true,
+     "activeTag": "DIV",
+     "txt": "Classroom Capacity Act of the Current Session St"
+    },
+    "f": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "doc dfhead draft-analysis-title",
+     "aria": null,
+     "txt": "Classroom Capacity Act of the Current Session State law · Oh",
+     "inMain": true,
+     "inRail": false,
+     "inDialog": false,
+     "fv": true,
+     "ring": true,
+     "connected": true,
+     "inVp": true,
+     "underBar": false,
+     "screen": "Draft"
+    }
+   }
+  },
+  {
+   "name": "[1440x900-ts100] Draft saved-draft meta stays together on one line",
+   "ok": true,
+   "detail": [
+    {
+     "openNow": true,
+     "rowH": 56,
+     "btns": [
+      {
+       "txt": "Open",
+       "top": 1013,
+       "bottom": 1050,
+       "left": 908,
+       "right": 973
+      },
+      {
+       "txt": "Delete",
+       "top": 1013,
+       "bottom": 1050,
+       "left": 976,
+       "right": 1050
+      }
+     ],
+     "sameLine": true,
+     "insideRow": true,
+     "meta": "saved Q3 2031 · open now",
+     "metaLines": 1
+    },
+    {
+     "openNow": false,
+     "rowH": 56,
+     "btns": [
+      {
+       "txt": "Open",
+       "top": 1069,
+       "bottom": 1106,
+       "left": 908,
+       "right": 973
+      },
+      {
+       "txt": "Delete",
+       "top": 1069,
+       "bottom": 1106,
+       "left": 976,
+       "right": 1050
+      }
+     ],
+     "sameLine": true,
+     "insideRow": true,
+     "meta": "saved Q4 2031",
+     "metaLines": 1
+    }
+   ]
   },
   {
    "name": "[1440x900-ts100] base Draft Review loses focus proven",
@@ -4978,7 +5308,9 @@
      }
     ],
     "sameLine": true,
-    "insideRow": true
+    "insideRow": true,
+    "meta": "saved Q3 2031 · open now",
+    "metaLines": 1
    }
   },
   {
@@ -5005,7 +5337,9 @@
       }
      ],
      "sameLine": true,
-     "insideRow": true
+     "insideRow": true,
+     "meta": "saved Q4 2031",
+     "metaLines": 1
     },
     {
      "openNow": true,
@@ -5027,7 +5361,9 @@
       }
      ],
      "sameLine": true,
-     "insideRow": true
+     "insideRow": true,
+     "meta": "saved Q1 2032 · open now",
+     "metaLines": 1
     }
    ]
   },
@@ -5168,7 +5504,9 @@
       }
      ],
      "sameLine": true,
-     "insideRow": true
+     "insideRow": true,
+     "meta": "saved Q1 2032 · open now",
+     "metaLines": 1
     }
    ]
   },
@@ -5198,24 +5536,104 @@
    "detail": "BODY"
   },
   {
-   "name": "[1440x900-ts125] Draft Analyze keeps focus on the button",
+   "name": "[1440x900-ts125] base Draft analysis lands below the visible screen proven",
    "ok": true,
    "detail": {
-    "tag": "BUTTON",
-    "id": "",
-    "cls": "",
-    "aria": null,
-    "txt": "Analyze bill",
-    "inMain": true,
-    "inRail": false,
-    "inDialog": false,
-    "fv": true,
-    "ring": true,
-    "connected": true,
-    "inVp": true,
-    "underBar": false,
-    "screen": "Draft"
+    "top": 1198,
+    "bottom": 1303,
+    "mainTop": 0,
+    "mainBottom": 849,
+    "inVp": false,
+    "focused": false,
+    "activeTag": "BODY",
+    "txt": "Classroom Capacity Act of the Current Session St"
    }
+  },
+  {
+   "name": "[1440x900-ts125] Draft Analyze brings the analysis heading into view with focus",
+   "ok": true,
+   "detail": {
+    "geom": {
+     "top": 79,
+     "bottom": 184,
+     "mainTop": 0,
+     "mainBottom": 849,
+     "inVp": true,
+     "focused": true,
+     "activeTag": "DIV",
+     "txt": "Classroom Capacity Act of the Current Session St"
+    },
+    "f": {
+     "tag": "DIV",
+     "id": "",
+     "cls": "doc dfhead draft-analysis-title",
+     "aria": null,
+     "txt": "Classroom Capacity Act of the Current Session State law · Oh",
+     "inMain": true,
+     "inRail": false,
+     "inDialog": false,
+     "fv": true,
+     "ring": true,
+     "connected": true,
+     "inVp": true,
+     "underBar": false,
+     "screen": "Draft"
+    }
+   }
+  },
+  {
+   "name": "[1440x900-ts125] Draft saved-draft meta stays together on one line",
+   "ok": true,
+   "detail": [
+    {
+     "openNow": true,
+     "rowH": 61,
+     "btns": [
+      {
+       "txt": "Open",
+       "top": 1053,
+       "bottom": 1096,
+       "left": 887,
+       "right": 961
+      },
+      {
+       "txt": "Delete",
+       "top": 1053,
+       "bottom": 1096,
+       "left": 965,
+       "right": 1050
+      }
+     ],
+     "sameLine": true,
+     "insideRow": true,
+     "meta": "saved Q3 2031 · open now",
+     "metaLines": 1
+    },
+    {
+     "openNow": false,
+     "rowH": 61,
+     "btns": [
+      {
+       "txt": "Open",
+       "top": 1115,
+       "bottom": 1157,
+       "left": 887,
+       "right": 961
+      },
+      {
+       "txt": "Delete",
+       "top": 1115,
+       "bottom": 1157,
+       "left": 965,
+       "right": 1050
+      }
+     ],
+     "sameLine": true,
+     "insideRow": true,
+     "meta": "saved Q4 2031",
+     "metaLines": 1
+    }
+   ]
   },
   {
    "name": "[1440x900-ts125] base Draft Review loses focus proven",
@@ -7040,7 +7458,9 @@
        }
       ],
       "sameLine": true,
-      "insideRow": true
+      "insideRow": true,
+      "meta": "saved Q3 2031 · open now",
+      "metaLines": 1
      },
      {
       "openNow": false,
@@ -7062,9 +7482,21 @@
        }
       ],
       "sameLine": true,
-      "insideRow": true
+      "insideRow": true,
+      "meta": "saved Q4 2031",
+      "metaLines": 1
      }
     ],
+    "analysisGeom": {
+     "top": 1053,
+     "bottom": 1155,
+     "mainTop": 0,
+     "mainBottom": 671,
+     "inVp": false,
+     "focused": false,
+     "activeTag": "BODY",
+     "txt": "Classroom Capacity Act of the Current Session St"
+    },
     "reviewGeom": {
      "btns": [
       {
@@ -7515,7 +7947,9 @@
        }
       ],
       "sameLine": true,
-      "insideRow": true
+      "insideRow": true,
+      "meta": "saved Q4 2031",
+      "metaLines": 1
      },
      {
       "openNow": true,
@@ -7537,7 +7971,9 @@
        }
       ],
       "sameLine": true,
-      "insideRow": true
+      "insideRow": true,
+      "meta": "saved Q1 2032 · open now",
+      "metaLines": 1
      }
     ],
     "deleteSteps": [
@@ -7613,7 +8049,9 @@
        }
       ],
       "sameLine": false,
-      "insideRow": true
+      "insideRow": true,
+      "meta": "saved Q1 2032 · open now",
+      "metaLines": 2
      }
     ]
    },
@@ -7623,11 +8061,11 @@
     "errors": [],
     "focus": {
      "draftAnalyze": {
-      "tag": "BUTTON",
+      "tag": "DIV",
       "id": "",
-      "cls": "",
+      "cls": "doc dfhead draft-analysis-title",
       "aria": null,
-      "txt": "Analyze bill",
+      "txt": "Classroom Capacity Act of the Current Session State law · Oh",
       "inMain": true,
       "inRail": false,
       "inDialog": false,
@@ -8253,7 +8691,9 @@
        }
       ],
       "sameLine": true,
-      "insideRow": true
+      "insideRow": true,
+      "meta": "saved Q3 2031 · open now",
+      "metaLines": 1
      },
      {
       "openNow": false,
@@ -8275,9 +8715,21 @@
        }
       ],
       "sameLine": true,
-      "insideRow": true
+      "insideRow": true,
+      "meta": "saved Q4 2031",
+      "metaLines": 1
      }
     ],
+    "analysisGeom": {
+     "top": 79,
+     "bottom": 181,
+     "mainTop": 0,
+     "mainBottom": 671,
+     "inVp": true,
+     "focused": true,
+     "activeTag": "DIV",
+     "txt": "Classroom Capacity Act of the Current Session St"
+    },
     "reviewGeom": {
      "btns": [
       {
@@ -8720,7 +9172,9 @@
        }
       ],
       "sameLine": true,
-      "insideRow": true
+      "insideRow": true,
+      "meta": "saved Q4 2031",
+      "metaLines": 1
      },
      {
       "openNow": true,
@@ -8742,7 +9196,9 @@
        }
       ],
       "sameLine": true,
-      "insideRow": true
+      "insideRow": true,
+      "meta": "saved Q1 2032 · open now",
+      "metaLines": 1
      }
     ],
     "deleteSteps": [
@@ -8818,7 +9274,9 @@
        }
       ],
       "sameLine": true,
-      "insideRow": true
+      "insideRow": true,
+      "meta": "saved Q1 2032 · open now",
+      "metaLines": 1
      }
     ]
    }
@@ -9460,7 +9918,9 @@
        }
       ],
       "sameLine": false,
-      "insideRow": true
+      "insideRow": true,
+      "meta": "saved Q3 2031 · open now",
+      "metaLines": 2
      },
      {
       "openNow": false,
@@ -9482,9 +9942,21 @@
        }
       ],
       "sameLine": true,
-      "insideRow": true
+      "insideRow": true,
+      "meta": "saved Q4 2031",
+      "metaLines": 1
      }
     ],
+    "analysisGeom": {
+     "top": 1149,
+     "bottom": 1278,
+     "mainTop": 0,
+     "mainBottom": 669,
+     "inVp": false,
+     "focused": false,
+     "activeTag": "BODY",
+     "txt": "Classroom Capacity Act of the Current Session St"
+    },
     "reviewGeom": {
      "btns": [
       {
@@ -9941,7 +10413,9 @@
        }
       ],
       "sameLine": true,
-      "insideRow": true
+      "insideRow": true,
+      "meta": "saved Q4 2031",
+      "metaLines": 1
      },
      {
       "openNow": true,
@@ -9963,7 +10437,9 @@
        }
       ],
       "sameLine": false,
-      "insideRow": true
+      "insideRow": true,
+      "meta": "saved Q1 2032 · open now",
+      "metaLines": 2
      }
     ],
     "deleteSteps": [
@@ -10039,7 +10515,9 @@
        }
       ],
       "sameLine": false,
-      "insideRow": true
+      "insideRow": true,
+      "meta": "saved Q1 2032 · open now",
+      "metaLines": 2
      }
     ]
    },
@@ -10049,11 +10527,11 @@
     "errors": [],
     "focus": {
      "draftAnalyze": {
-      "tag": "BUTTON",
+      "tag": "DIV",
       "id": "",
-      "cls": "",
+      "cls": "doc dfhead draft-analysis-title",
       "aria": null,
-      "txt": "Analyze bill",
+      "txt": "Classroom Capacity Act of the Current Session State law · Oh",
       "inMain": true,
       "inRail": false,
       "inDialog": false,
@@ -10679,7 +11157,9 @@
        }
       ],
       "sameLine": true,
-      "insideRow": true
+      "insideRow": true,
+      "meta": "saved Q3 2031 · open now",
+      "metaLines": 1
      },
      {
       "openNow": false,
@@ -10701,9 +11181,21 @@
        }
       ],
       "sameLine": true,
-      "insideRow": true
+      "insideRow": true,
+      "meta": "saved Q4 2031",
+      "metaLines": 1
      }
     ],
+    "analysisGeom": {
+     "top": 79,
+     "bottom": 184,
+     "mainTop": 0,
+     "mainBottom": 669,
+     "inVp": true,
+     "focused": true,
+     "activeTag": "DIV",
+     "txt": "Classroom Capacity Act of the Current Session St"
+    },
     "reviewGeom": {
      "btns": [
       {
@@ -11146,7 +11638,9 @@
        }
       ],
       "sameLine": true,
-      "insideRow": true
+      "insideRow": true,
+      "meta": "saved Q4 2031",
+      "metaLines": 1
      },
      {
       "openNow": true,
@@ -11168,7 +11662,9 @@
        }
       ],
       "sameLine": true,
-      "insideRow": true
+      "insideRow": true,
+      "meta": "saved Q1 2032 · open now",
+      "metaLines": 1
      }
     ],
     "deleteSteps": [
@@ -11244,7 +11740,9 @@
        }
       ],
       "sameLine": true,
-      "insideRow": true
+      "insideRow": true,
+      "meta": "saved Q1 2032 · open now",
+      "metaLines": 1
      }
     ]
    }
@@ -11886,7 +12384,9 @@
        }
       ],
       "sameLine": true,
-      "insideRow": true
+      "insideRow": true,
+      "meta": "saved Q3 2031 · open now",
+      "metaLines": 1
      },
      {
       "openNow": false,
@@ -11908,9 +12408,21 @@
        }
       ],
       "sameLine": true,
-      "insideRow": true
+      "insideRow": true,
+      "meta": "saved Q4 2031",
+      "metaLines": 1
      }
     ],
+    "analysisGeom": {
+     "top": 1147,
+     "bottom": 1249,
+     "mainTop": 0,
+     "mainBottom": 851,
+     "inVp": false,
+     "focused": false,
+     "activeTag": "BODY",
+     "txt": "Classroom Capacity Act of the Current Session St"
+    },
     "reviewGeom": {
      "btns": [
       {
@@ -12361,7 +12873,9 @@
        }
       ],
       "sameLine": true,
-      "insideRow": true
+      "insideRow": true,
+      "meta": "saved Q4 2031",
+      "metaLines": 1
      },
      {
       "openNow": true,
@@ -12383,7 +12897,9 @@
        }
       ],
       "sameLine": true,
-      "insideRow": true
+      "insideRow": true,
+      "meta": "saved Q1 2032 · open now",
+      "metaLines": 1
      }
     ],
     "deleteSteps": [
@@ -12459,7 +12975,9 @@
        }
       ],
       "sameLine": true,
-      "insideRow": true
+      "insideRow": true,
+      "meta": "saved Q1 2032 · open now",
+      "metaLines": 1
      }
     ]
    },
@@ -12469,11 +12987,11 @@
     "errors": [],
     "focus": {
      "draftAnalyze": {
-      "tag": "BUTTON",
+      "tag": "DIV",
       "id": "",
-      "cls": "",
+      "cls": "doc dfhead draft-analysis-title",
       "aria": null,
-      "txt": "Analyze bill",
+      "txt": "Classroom Capacity Act of the Current Session State law · Oh",
       "inMain": true,
       "inRail": false,
       "inDialog": false,
@@ -13099,7 +13617,9 @@
        }
       ],
       "sameLine": true,
-      "insideRow": true
+      "insideRow": true,
+      "meta": "saved Q3 2031 · open now",
+      "metaLines": 1
      },
      {
       "openNow": false,
@@ -13121,9 +13641,21 @@
        }
       ],
       "sameLine": true,
-      "insideRow": true
+      "insideRow": true,
+      "meta": "saved Q4 2031",
+      "metaLines": 1
      }
     ],
+    "analysisGeom": {
+     "top": 79,
+     "bottom": 181,
+     "mainTop": 0,
+     "mainBottom": 851,
+     "inVp": true,
+     "focused": true,
+     "activeTag": "DIV",
+     "txt": "Classroom Capacity Act of the Current Session St"
+    },
     "reviewGeom": {
      "btns": [
       {
@@ -13566,7 +14098,9 @@
        }
       ],
       "sameLine": true,
-      "insideRow": true
+      "insideRow": true,
+      "meta": "saved Q4 2031",
+      "metaLines": 1
      },
      {
       "openNow": true,
@@ -13588,7 +14122,9 @@
        }
       ],
       "sameLine": true,
-      "insideRow": true
+      "insideRow": true,
+      "meta": "saved Q1 2032 · open now",
+      "metaLines": 1
      }
     ],
     "deleteSteps": [
@@ -13664,7 +14200,9 @@
        }
       ],
       "sameLine": true,
-      "insideRow": true
+      "insideRow": true,
+      "meta": "saved Q1 2032 · open now",
+      "metaLines": 1
      }
     ]
    }
@@ -14306,7 +14844,9 @@
        }
       ],
       "sameLine": true,
-      "insideRow": true
+      "insideRow": true,
+      "meta": "saved Q3 2031 · open now",
+      "metaLines": 1
      },
      {
       "openNow": false,
@@ -14328,9 +14868,21 @@
        }
       ],
       "sameLine": true,
-      "insideRow": true
+      "insideRow": true,
+      "meta": "saved Q4 2031",
+      "metaLines": 1
      }
     ],
+    "analysisGeom": {
+     "top": 1198,
+     "bottom": 1303,
+     "mainTop": 0,
+     "mainBottom": 849,
+     "inVp": false,
+     "focused": false,
+     "activeTag": "BODY",
+     "txt": "Classroom Capacity Act of the Current Session St"
+    },
     "reviewGeom": {
      "btns": [
       {
@@ -14783,7 +15335,9 @@
        }
       ],
       "sameLine": true,
-      "insideRow": true
+      "insideRow": true,
+      "meta": "saved Q4 2031",
+      "metaLines": 1
      },
      {
       "openNow": true,
@@ -14805,7 +15359,9 @@
        }
       ],
       "sameLine": true,
-      "insideRow": true
+      "insideRow": true,
+      "meta": "saved Q1 2032 · open now",
+      "metaLines": 1
      }
     ],
     "deleteSteps": [
@@ -14881,7 +15437,9 @@
        }
       ],
       "sameLine": false,
-      "insideRow": true
+      "insideRow": true,
+      "meta": "saved Q1 2032 · open now",
+      "metaLines": 2
      }
     ]
    },
@@ -14891,11 +15449,11 @@
     "errors": [],
     "focus": {
      "draftAnalyze": {
-      "tag": "BUTTON",
+      "tag": "DIV",
       "id": "",
-      "cls": "",
+      "cls": "doc dfhead draft-analysis-title",
       "aria": null,
-      "txt": "Analyze bill",
+      "txt": "Classroom Capacity Act of the Current Session State law · Oh",
       "inMain": true,
       "inRail": false,
       "inDialog": false,
@@ -15521,7 +16079,9 @@
        }
       ],
       "sameLine": true,
-      "insideRow": true
+      "insideRow": true,
+      "meta": "saved Q3 2031 · open now",
+      "metaLines": 1
      },
      {
       "openNow": false,
@@ -15543,9 +16103,21 @@
        }
       ],
       "sameLine": true,
-      "insideRow": true
+      "insideRow": true,
+      "meta": "saved Q4 2031",
+      "metaLines": 1
      }
     ],
+    "analysisGeom": {
+     "top": 79,
+     "bottom": 184,
+     "mainTop": 0,
+     "mainBottom": 849,
+     "inVp": true,
+     "focused": true,
+     "activeTag": "DIV",
+     "txt": "Classroom Capacity Act of the Current Session St"
+    },
     "reviewGeom": {
      "btns": [
       {
@@ -15988,7 +16560,9 @@
        }
       ],
       "sameLine": true,
-      "insideRow": true
+      "insideRow": true,
+      "meta": "saved Q4 2031",
+      "metaLines": 1
      },
      {
       "openNow": true,
@@ -16010,7 +16584,9 @@
        }
       ],
       "sameLine": true,
-      "insideRow": true
+      "insideRow": true,
+      "meta": "saved Q1 2032 · open now",
+      "metaLines": 1
      }
     ],
     "deleteSteps": [
@@ -16086,7 +16662,9 @@
        }
       ],
       "sameLine": true,
-      "insideRow": true
+      "insideRow": true,
+      "meta": "saved Q1 2032 · open now",
+      "metaLines": 1
      }
     ]
    }
