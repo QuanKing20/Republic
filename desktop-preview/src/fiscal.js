@@ -62,7 +62,8 @@ function fedNet(b){
  if(!(pop>0))return 0;
  for(const p of b.p){
   if(p.t==="defense"){
-   const next=cl(df*(1+p.d/100),.6,1.9);
+   // Match nationalBounded activation: prior fiscal agreements can lie outside legislative bounds.
+   const next=cl(df*(1+p.d/100),Math.min(.6,df),Math.max(1.9,df));
    if(F&&Number.isFinite(F.gdp))t+=FSH.def*F.gdp*(next-df)*(1-.6*(F.cons||0))*1000/pop;
    df=next;continue;
   }
