@@ -500,16 +500,18 @@ function pledgeEventInWindow(d,e){
 function voidDeals(){
  let live,closed;
  for(const d of G.dl||[]){
-  if(d.st!=="open"||!d.bill)continue;
+  if(!d.bill||(d.st!=="open"&&!(d.st==="void"&&d.end==null&&!d.why)))continue;
   if(!live)live=new Set(G.bills.map(b=>String(b.id)));
   if(live.has(String(d.bill)))continue;
   if(!closed){
    closed=new Map();
    for(const list of [G.done,G.arch||[]])for(const b of list)if(!closed.has(String(b.id)))closed.set(String(b.id),b);
   }
-  const b=closed.get(String(d.bill));if(!b)continue;
+  const b=closed.get(String(d.bill));
+  // A void promise saved before reasons were recorded gets its end quarter and a reason now; an unknown bill still explains itself.
+  if(!b&&d.st!=="void")continue;
   d.st="void";d.end=G.n.q;
-  d.why=b.st==="law"?"The bill became law without the vote this promise required.":
+  d.why=!b?"The bill left the docket without the required vote.":b.st==="law"?"The bill became law without the vote this promise required.":
    b.st==="dead"?"The bill died before the vote this promise required.":"The bill left the docket without the required vote.";
  }
 }
