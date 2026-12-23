@@ -72,6 +72,48 @@ const median = a => { const s = [...a].sort((x, y) => x - y); return +s[Math.flo
     });
     assert.equal(await p.evaluate(() => window.S80snap().shown), 435, "clearing search restores all 435 rows");
     assert.equal(await p.evaluate(() => document.activeElement && document.activeElement.id), "people-search", "clearing search keeps focus");
+    // Roster interactions (sort, party filter): the first painted frame must come at once;
+    // the rest of the long roster fills over the next frames and stays complete.
+    // First painted frame = the next frame plus one task after its paint.
+    const measureSort = () => p.evaluate(async () => {
+      const fp = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
+      const btn = document.querySelector('[data-r80-col="name"]'); btn.focus();
+      const t0 = performance.now(); btn.click(); await fp();
+      const first = +(performance.now() - t0).toFixed(1), atPaint = document.querySelectorAll(".r80-row").length;
+      while (document.querySelectorAll(".r80-row").length !== 435 && performance.now() - t0 < 3000) await new Promise(r => requestAnimationFrame(r));
+      return { first, total: +(performance.now() - t0).toFixed(1), atPaint, rows: document.querySelectorAll(".r80-row").length, focus: document.activeElement && document.activeElement.getAttribute("data-r80-col"), sort: window.S80snap().sort, first_name: document.querySelector(".r80-row .r80-who b").textContent };
+    });
+    const sort2 = await measureSort();
+    assert.equal(sort2.rows, 435, "sort keeps all 435 rows after the fill finishes");
+    assert.equal(sort2.sort, "name", "column click changes the sort");
+    assert.equal(sort2.focus, "name", "sort keeps keyboard focus on the column button");
+    assert.ok(sort2.first < 90, `first painted frame after a sort click ${sort2.first} ms must be under 90 ms`);
+    const measureSelect = async (value, expectedRows) => p.evaluate(async ({ value, expectedRows }) => {
+      const fp = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
+      const sel = document.querySelector("#people-party"); sel.focus();
+      const t0 = performance.now(); sel.value = value; sel.dispatchEvent(new Event("change", { bubbles: true })); await fp();
+      const first = +(performance.now() - t0).toFixed(1), atPaint = document.querySelectorAll(".r80-row").length;
+      while (document.querySelectorAll(".r80-row").length !== window.S80snap().shown && performance.now() - t0 < 3000) await new Promise(r => requestAnimationFrame(r));
+      const rows = [...document.querySelectorAll(".r80-row")];
+      return { first, total: +(performance.now() - t0).toFixed(1), atPaint, rows: rows.length, focus: document.activeElement && document.activeElement.id, allD: value === "D" ? rows.every(r => (who(Number(r.dataset.r80Row)) || {}).p === "D") : true };
+    }, { value, expectedRows });
+    const partyD2 = await measureSelect("D", 225);
+    assert.ok(partyD2.rows > 0 && partyD2.rows < 435, "party filter reduces the roster");
+    assert.equal(partyD2.allD, true, "only Democratic colleagues remain after the fill");
+    assert.equal(partyD2.focus, "people-party", "party filter keeps focus on the select");
+    assert.ok(partyD2.first < 90, `first painted frame after a party filter ${partyD2.first} ms must be under 90 ms`);
+    const partyAll2 = await measureSelect("all", 435);
+    assert.equal(partyAll2.rows, 435, "clearing the party filter restores all 435 rows");
+    assert.ok(partyAll2.first < 90, `first painted frame after clearing the filter ${partyAll2.first} ms must be under 90 ms`);
+    // Keyboard End reaches the last row once the roster has filled.
+    const endFocus = await p.evaluate(async () => {
+      const first = document.querySelector(".r80-row"); first.focus();
+      first.dispatchEvent(new KeyboardEvent("keydown", { key: "End", bubbles: true, cancelable: true }));
+      const rows = [...document.querySelectorAll(".r80-row")];
+      return { active: document.activeElement && document.activeElement.getAttribute("data-r80-row"), last: rows[rows.length - 1].getAttribute("data-r80-row") };
+    });
+    assert.equal(endFocus.active, endFocus.last, "End moves focus to the last colleague");
+    await p.evaluate(() => document.querySelector(".r80-row").focus());
     // Party filter updates the visible desk roster through peopleRefresh().
     await p.selectOption("#people-party", "D");
     await p.waitForFunction(() => { const n = window.S80snap().shown; return n > 0 && n < 435 && document.querySelectorAll(".r80-row").length === n; });
@@ -86,6 +128,9 @@ const median = a => { const s = [...a].sort((x, y) => x - y); return +s[Math.flo
     await p.selectOption("#people-party", "all");
     await p.waitForFunction(() => document.querySelectorAll(".r80-row").length === 435);
     // Column sort button and sort select still work after the refresh change.
+    await p.locator('[data-r80-col="role"]').click();
+    await p.waitForFunction(() => window.S80snap().sort === "role" && document.querySelectorAll(".r80-row").length === 435);
+    assert.equal(await p.locator("#people-sort").inputValue(), "role", "column sort updates the sort select");
     await p.locator('[data-r80-col="name"]').click();
     await p.waitForFunction(() => window.S80snap().sort === "name" && document.querySelectorAll(".r80-row").length === 435);
     assert.equal(await p.locator("#people-sort").inputValue(), "name", "column sort updates the sort select");
@@ -99,9 +144,9 @@ const median = a => { const s = [...a].sort((x, y) => x - y); return +s[Math.flo
     const endState = await p.evaluate(() => ({ q: G.n.q, r: R, save: saveText() }));
     assert.deepEqual(endState, startState, "People search, filter and sort do not change save or RNG");
     assert.deepEqual(errors, [], "no page errors");
-    const receipt = { schema: "republic.ch153.people-search-performance/1", root, viewport: "1440x900", typing, medianKeyPaintMs: median(typing.keyTimes), clearPaintedMs: tClear, filtered, saveRngParity: true, errors };
+    const receipt = { schema: "republic.ch153.people-search-performance/1", root, viewport: "1440x900", typing, medianKeyPaintMs: median(typing.keyTimes), clearPaintedMs: tClear, sortClick: sort2, partyD: partyD2, partyAll: partyAll2, endFocus, filtered, saveRngParity: true, errors };
     if (out) { fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, JSON.stringify(receipt, null, 2) + "\n"); }
-    console.log("PASS", JSON.stringify({ medianKeyPaintMs: receipt.medianKeyPaintMs, keyTimes: typing.keyTimes, settleAfterLastKey: typing.settleAfterLastKey, clearPaintedMs: tClear, filteredRows: filtered.rows, saveRngParity: true, errors }));
+    console.log("PASS", JSON.stringify({ medianKeyPaintMs: receipt.medianKeyPaintMs, keyTimes: typing.keyTimes, settleAfterLastKey: typing.settleAfterLastKey, clearPaintedMs: tClear, sortClick: { first: sort2.first, total: sort2.total, atPaint: sort2.atPaint, focus: sort2.focus }, partyD: { first: partyD2.first, total: partyD2.total, rows: partyD2.rows }, partyAll: { first: partyAll2.first, total: partyAll2.total }, filteredRows: filtered.rows, saveRngParity: true, errors }));
   } finally {
     await ctx.close(); await browser.close(); await new Promise(r => server.server.close(r));
   }
