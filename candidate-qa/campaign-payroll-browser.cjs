@@ -34,20 +34,27 @@ const server=require(path.join(root,"tools/runtime-profile/launch.cjs")).start(r
       short:main.textContent.includes("short of payroll"),overflow:main.scrollWidth-main.clientWidth,
       visible:main.querySelectorAll(".payroll-alert").length};
     },mode);
+    if(state==="lost")assert(await p.evaluate(()=>document.querySelector(".payroll-retained")?.textContent.includes("No further salaries")));
     rows.push({...row,state});console.log(state,JSON.stringify(row));
+   }
+   if(state==="active"){
+    await p.locator('main.view button[onclick*="hqHire"][onclick*="mgr"]').first().click({timeout:5000});
+    assert(await p.evaluate(()=>G.cash===5&&!G.hq.mgr&&G.hq.pol&&hqPayroll()===4&&!G.hqStaff.mgr));
+    assert(await p.evaluate(()=>{const paid=hqPay(G.camp);return paid===4&&G.cash===1&&G.hq.pol}));
+    await p.evaluate(()=>{G.cash=1000;hqHire("mgr",true);G.cash=5});
    }
   }
   for(const r of rows){
    assert(r.parity,r.mode+" render mutated state");assert.equal(r.releases,2,r.mode+" release count");
    assert.equal(r.waste,0,r.mode+" enabled blocked schedule actions");
    assert.equal(r.unaffordable,0,r.mode+" unpaid ads enabled");
-   assert.equal(r.visible,1,r.mode+" missing payroll forecast");assert(r.short);
+   assert.equal(r.visible,r.state==="lost"?0:1,r.mode+" payroll forecast");assert.equal(r.short,r.state==="active");
    assert(r.overflow<=3,r.mode+" horizontal overflow "+r.overflow);
    if(r.state==="lost")assert.equal(r.hires,0);
   }
   await p.locator('main.view button[onclick*="hqHire"][onclick*="mgr"]').first().click({timeout:5000});
-  assert(await p.evaluate(()=>G.cash===5&&!G.hq.mgr&&G.hq.pol&&hqPayroll()===4&&!G.hqStaff.mgr));
-  assert(await p.evaluate(()=>{const paid=hqPay(G.camp);return paid===4&&G.cash===1&&G.hq.pol}));
+  assert(await p.evaluate(()=>G.cash===5&&!G.hq.mgr&&G.hq.pol&&hqPayroll()===0&&!G.hqStaff.mgr));
+  assert(await p.evaluate(()=>hqPay(G.camp)===0&&G.cash===5&&!G.hq.pol&&!G.hqStaff.pol));
   assert.deepEqual(errors,[]);console.log("PASS 18 active/lost campaign layouts and actual dismissal, budget and payroll");
  }finally{if(browser)await browser.close();await new Promise(done=>server.server.close(done))}
 })().catch(e=>{console.error(e);process.exitCode=1});

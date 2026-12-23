@@ -541,6 +541,11 @@ async function runPage(browser, cfg, mode) {
     await browser.close();
     if (typeof server.close === "function") server.close();
   }
+  for (const tabName of ["History","Energy"]) {
+    const offsets=Object.values(results).map(r=>r.after.tabs.find(row=>row.tab===tabName).scrollCheck.start);
+    console.log("Scroll offsets",tabName,offsets.join(","));
+    check(tabName+" scrolled in at least one desktop configuration",offsets.some(y=>y>0),offsets);
+  }
   const receipt = {
     harness: "candidate-qa/ch149-interface-refinement.cjs",
     generatedAt: new Date().toISOString(),
