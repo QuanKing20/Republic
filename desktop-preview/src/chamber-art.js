@@ -126,8 +126,8 @@
  const caMeasures={you:"Ballot",nid:"Name ID",fav:"Favorable",job:"Approval"};
  function caRead(){
   const race=pwRace(),polls=G.pw||[],here=pwHere(race),last=here.at(-1),latest=last;
-  const b=last?null:pwDisplayBallot(pwBallot());
-  const field=last?(last.f?.length?last.f.map(([nm,p,sh,you])=>({nm,p,sh,you})):[{nm:G.me.nm,sh:last.you,you:true},{nm:"Opponent",sh:last.opp}]):b.field;
+  const b=last?null:pwDisplayBallot(pwBallot(race));
+  const field=last?(Array.isArray(last.f)?last.f.map(([nm,p,sh,you])=>({nm,p,sh,you})):[{nm:G.me.nm,sh:last.you,you:true},{nm:"Opponent",sh:last.opp}]):b.field;
   return {race,polls,here,last,latest,field,und:last?last.und:b.und};
  }
  function caPeriod(){
@@ -185,15 +185,16 @@
  }
  function caBallotH(d){
   const {last,race,field,und,here}=d;
-  const rating=last&&field.length>1&&here.slice(-3).every(x=>!x.f||x.f.length>1)?pwRating():null;
+  const rating=last&&field.length>1&&here.slice(-3).every(x=>!x.f||x.f.length>1)?pwRating(here):null;
   return `<section class="ca-ballot" aria-label="Ballot test">
    <div class="ca-kicker">${last?"Published poll":"Ballot estimate"} · ${safe(race.scope)}</div>
    <h3>${caRaceLabel(race)}</h3>
    ${field.map(c=>caVoteBar(c.nm,c.sh,c.you?"mine":"rival",[c.p,c.you?"You":""].filter(Boolean).join(" · "))).join("")}
    ${caVoteBar("Undecided",und,"unknown")}
    <p class="ca-note">${caSource(last)}</p>
+   ${!field.some(c=>c.you)?'<p class="ca-note">You are not listed in this field.</p>':""}
    ${field.length===1?'<p class="ca-note">Only one candidate is listed in this field.</p>':""}
-   ${rating?`<div class="ca-rating"><b>${safe(rating.lab)}</b><span>Last ${Math.min(3,here.length)} · ${pwAvg(x=>x.you).toFixed(1)}% vs ${pwAvg(x=>x.opp).toFixed(1)}%</span></div>`:""}
+   ${rating?`<div class="ca-rating"><b>${safe(rating.lab)}</b><span>Last ${Math.min(3,here.length)} · ${pwAvg(x=>x.you,3,here).toFixed(1)}% vs ${pwAvg(x=>x.opp,3,here).toFixed(1)}%</span></div>`:""}
   </section>`;
  }
  function caChartH(d,metric,compact=false){
@@ -248,7 +249,7 @@
   const trend=`<section class="ca-panel ca-trend"><nav class="ca-p-subnav" aria-label="Trend measure">${caMetricButtons("metric",Object.entries(caMeasures),caState.series)}</nav>${caChartH(d,caState.series)}<p class="ca-note">${caState.series!=="job"?"This matchup only.":"Across recorded races."} Up to 16 polls. Gaps indicate missing observations. Changes include sampling noise.</p></section>`;
   const foot=`<details class="ca-method"><summary>How to read these figures</summary>
    <p>Ballot shares include undecided voters. Rounded results may not add to 100%. A dashed line tracks the opponent field, which can change across polls. The rating uses your recent margins against the main opponent, normalized to the two shares. It is not a forecast.</p>
-   <p>${d.last&&Number.isFinite(d.last.moe)?`The latest sample has a margin of ±${d.last.moe} points per share. For a gap, allow roughly ±${(2*d.last.moe).toFixed(1)} points.`:"Estimates are not surveys and have no reported sampling error."} Approval in the summary is current. The approval chart uses published surveys.</p>
+   <p>${d.last&&Number.isFinite(d.last.moe)?`The latest sample has a margin of ±${d.last.moe} points per share. For a gap, allow roughly ±${(2*d.last.moe).toFixed(1)} points.`:d.last?"The latest published poll has no recorded margin of error.":"Estimates are not surveys and have no reported sampling error."} Approval in the summary is current. The approval chart uses published surveys.</p>
    <p>Earlier saves without race identifiers use the office as a match, as in the original report.</p></details>`;
   if(mode==="C")return `${caPollHeadline()}${caPollTabs()}<div class="ca-poll-grid ca-poll-gallery"><div class="ca-panel ca-ballot-panel">${caBallotH(d)}</div>${trend}</div>${caFactsH(d)}${foot}`;
   return `${caPollHeadline()}${caPollTabs()}<div class="ca-poll-grid ca-poll-folio">${caBallotH(d)}${trend}</div>${caFactsH(d)}${foot}`;

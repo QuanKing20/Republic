@@ -41,7 +41,7 @@ const pwHere=(R)=>(G.pw||[]).filter(x=>x.rk?x.rk==R.rk:x.k==R.k);
 function pwNationalShares(C){const st={};for(const id of Object.keys(G.S))if(id!=="DC")st[id]=shareOf(C,{st:id,dl:G.S[id].lean,poll:1});st.DC=shareOf(C,{st:"DC",dl:78,poll:1});return contestPopularShares(C,{st})}
 // the field: every candidate with a share of the whole sample, and the undecided
 // A successful independent petition changes the ballot line without changing party membership.
-function pwBallot(){const me=G.me,t=pwTrue(),R=pwRace(),h=h0(),indep=me.aff=="I"||!!(R.C&&R.C.ind===me),sgn=me.p=="D"?1:-1;
+function pwBallot(R=pwRace(),t=pwTrue()){const me=G.me,h=h0(),indep=me.aff=="I"||!!(R.C&&R.C.ind===me),sgn=me.p=="D"?1:-1;
  const dl=R.k=="gov"||R.k=="uss"?G.S[G.home].lean:R.k=="pres"?0:me.dst&&Number.isFinite(me.dst.dl)?me.dst.dl:h.lean,nm=x=>x&&x.nm?x.nm:"";let cands=[],und,src="model",prim=false;
  const nat=R.C&&R.C.k==="pres"&&(R.C.ph!=="prim"||indep);
  if(R.C){const C=R.C,p=nat?{V:pwNationalShares(C)}:pollOf(C,C.k=="pres"?{st:G.home,dl:G.S[G.home].lean}:{});src="race";und=cl((100-t.nid)*.2+3,3,28);
@@ -76,7 +76,7 @@ function pwDisplayBallot(b){
  return {...b,field,und:shares.at(-1),you:mine<0?0:shares[mine],opp:other<0?0:shares[other]};
 }
 // the sample behind a poll
-function pwSample(){const wide=G.off==2||pwRace().k=="gov"||pwRace().k=="pres"||pwRace().k=="uss",n=wide?800:400;return{n,moe:Math.round(196*Math.sqrt(.25/n)*10)/10}}
+function pwSample(race=pwRace()){const wide=G.off==2||["gov","pres","uss"].includes(race.k),n=wide?800:400;return{n,moe:Math.round(196*Math.sqrt(.25/n)*10)/10}}
 // one published poll for this quarter (kept in G.pw, an optional field)
 // CH106: deterministic sample accounting, versioned per newly recorded poll.
 function pw106On(){return typeof document!=="undefined"&&document.documentElement.dataset.ch106==="1"}
@@ -103,13 +103,13 @@ function pw106Contest(x){
 }
 
 function pwRecord(){if(!G||!G.me||!G.home)return;G.pw=G.pw||[];const q=G.n.q;if(G.pw.length&&G.pw[G.pw.length-1].q==q)return;
- const t=pwTrue(),b=pwBallot(),sm=pwSample(),pi=(q+pwSeed())%PWF.length,he=PWF[pi][1],nz=(k)=>pwNum(k)*sm.moe*.9,nzn=(k)=>pwNum(k)*sm.moe*.55;
+ const t=pwTrue(),race=pwRace(),b=pwBallot(race,t),sm=pwSample(race),pi=(q+pwSeed())%PWF.length,he=PWF[pi][1],nz=(k)=>pwNum(k)*sm.moe*.9,nzn=(k)=>pwNum(k)*sm.moe*.55;
  const nid=cl(Math.round(t.nid+nzn(1)),1,99),fa=cl(t.favA+nzn(2)*1.2,10,90),you=cl(b.two+nz(3)+he,2,98),und=cl(b.und+nzn(4),2,45),sc=1-und/100;
  const oth=b.field.filter(c=>!c.you),ot=oth.reduce((x,y)=>x+y.sh,0)||1,f=b.field.map(c=>c.you?[c.nm,c.p,Math.round(you*sc),1]:[c.nm,c.p,Math.round((100-you)*sc*c.sh/ot)]);
  const exact=pw106On()?pw106Allocate(b.field,und,you,b.mainOpp):null;
  G.pw.push({q,p:pi,n:sm.n,moe:sm.moe,nid,fav:Math.round(nid*fa/100),unf:Math.round(nid*(100-fa)/100),job:t.job!=null?cl(Math.round(t.job+nzn(5)),5,95):null,you:Math.round(you*sc),opp:Math.round((100-you)*sc*(b.mainOpp?b.mainOpp.sh/ot:1)),und:Math.round(und),k:b.k,rk:b.rk,yr:b.yr,ph:b.ph,sc:b.scope,f,...(exact||{})});if(G.pw.length>60)G.pw.shift()}
-const pwAvg=(f,n=3)=>{const L=pwHere(pwRace()).slice(-n);return L.length?L.reduce((a,x)=>a+f(x),0)/L.length:null};
+const pwAvg=(f,n=3,rows=pwHere(pwRace()))=>{const L=rows.slice(-n);return L.length?L.reduce((a,x)=>a+f(x),0)/L.length:null};
 // Cook-style race rating from the polling average: the cut points are a documented simplification
-function pwRating(){const P=pwHere(pwRace()).slice(-3);if(!P.length||(pw106On()&&!P.every(pw106Contest)))return null;const und=P.reduce((a,x)=>a+x.und,0)/P.length,m=P.reduce((a,x)=>a+(x.you-x.opp)/Math.max(1,x.you+x.opp)*100,0)/P.length,a=Math.abs(m);let w=a<3?"Toss-up":a<8?"Lean":a<15?"Likely":"Safe";if(w=="Safe"&&und>=20)w="Likely";return{m,a,lab:w=="Toss-up"?"Toss-up":`${w} ${m>=0?"you":"opponent"}`,w,who:m>=0?"you":"your opponent"}}
+function pwRating(rows=pwHere(pwRace())){const P=rows.slice(-3);if(!P.length||P.some(x=>Array.isArray(x.f)&&(x.f.length<2||!x.f.some(c=>c[3])))||(pw106On()&&!P.every(pw106Contest)))return null;const und=P.reduce((a,x)=>a+x.und,0)/P.length,m=P.reduce((a,x)=>a+(x.you-x.opp)/Math.max(1,x.you+x.opp)*100,0)/P.length,a=Math.abs(m);let w=a<3?"Toss-up":a<8?"Lean":a<15?"Likely":"Safe";if(w=="Safe"&&und>=20)w="Likely";return{m,a,lab:w=="Toss-up"?"Toss-up":`${w} ${m>=0?"you":"opponent"}`,w,who:m>=0?"you":"your opponent"}}
 // the job approval line shown wherever approval used to be assumed
 const pwJobTxt=()=>pwJob()?appr()+"%":"No job rating";

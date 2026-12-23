@@ -36,3 +36,10 @@ main.view[data-screen="Legislature"] .lgx { container: ch146leg / inline-size; }
   .ch70-board.ch70-b { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
   .ch70-board.ch70-b > .ch70-col.ch70-r { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
 }
+
+/* Wider font metrics can leave only 143px for a 217px election reminder. */
+body[data-shell="a"] #bar.cmd .nx {
+  white-space: normal;
+  text-wrap: balance;
+  line-height: 1.2;
+}
