@@ -1,0 +1,72 @@
+{
+  "schema": "republic.ch151.two-tab-slots/1",
+  "root": "D:\\Documents\\Republic\\Republic-worktrees\\freebuff-ch151-save-regression\\desktop-preview",
+  "generatedAt": "2026-12-23T12:37:54.469Z",
+  "platform": "win32",
+  "node": "v26.14.0",
+  "package": {
+    "root": "D:\\Documents\\Republic\\Republic-worktrees\\freebuff-ch151-save-regression\\desktop-preview",
+    "inventoryPin": "23712515e142628a7cd6d8cd8adf8cf71be6d6717ae949ea72989d29fc58b58c",
+    "inventoryPinValid": true,
+    "inventoryEntries": 2086,
+    "staleInventoryEntries": [],
+    "files": {
+      "index.html": "6f3841e1d74b9ef437eddb36a3494e8209fad080ccef197562bc41c754b9a0d7",
+      "src/sim.js": "2bcb95fe6156858be35011e6900ae9cfe4edc6f73710dffce1e8abbfe0390f5e",
+      "src/save-store.js": "eae6dc9a7073709779caacb215b9a22db58a94033c984aafe4ae96b8adf27d1f",
+      "src/save-browser.js": "64419b60f9f3e80b9e5c1ae08e33bdca2143d56b544c1c86c9868922465ec857",
+      "src/save-worker.js": "173838c4a8d05604b6f8f497cac5efbcf7ece040add598df20fa0ffa547dac18",
+      "src/pack.js": "7ff6203198ec325e922b591447c5447511ccdb32bd6d2044dec6d4405d8e778c",
+      "src/menu.js": "947bb0daea01092af2b317b68b1dec55344f26c6e7794652c8a80f57abdc147a",
+      "src/main.js": "355cb835ad92c074a614ed08872931127b2b0d1c23f21feb658e37d6a4fca903"
+    }
+  },
+  "scenarios": {
+    "sameLookingConcurrentWriteConflict": {
+      "ok": true,
+      "result": {
+        "winner": "tabA",
+        "conflictNotice": "This slot may have changed in another tab. Your current career is still open. Export it or save to another slot before loading the newer save; retrying this slot will not overwrite it.",
+        "recordRevision": 1,
+        "metadataIdentical": true,
+        "conflictVisible": true,
+        "reloadExact": true
+      },
+      "ms": 2654
+    },
+    "twoTabsImportSameBackup": {
+      "ok": true,
+      "result": {
+        "recordRevision": 1,
+        "tabStates": [
+          {
+            "unsaved": true,
+            "errA": true
+          },
+          {
+            "unsaved": false,
+            "errA": false
+          }
+        ],
+        "reloadExact": true
+      },
+      "ms": 3509
+    },
+    "twoTabsLegacyUpgradeRace": {
+      "ok": true,
+      "result": {
+        "upgradeRevision": 1,
+        "staleConflict": true,
+        "legacyPreserved": true,
+        "reloadExact": true
+      },
+      "ms": 2987
+    },
+    "identicalLookingSlotOrderingTie": {
+      "ok": false,
+      "error": "Continue chose slot 1 (bestSlot 1) instead of the newer identical-looking slot 2: {\"bestSlot\":\"1\",\"loadedSlot\":\"1\",\"oneOrder\":1797688800001,\"twoOrder\":1797688800001,\"oneTs\":1797688800000,\"twoTs\":1797688800000}",
+      "ms": 2267
+    }
+  },
+  "ok": false
+}
