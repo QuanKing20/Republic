@@ -12,10 +12,13 @@
 .view[data-screen="Legislature"] .bc .stg { flex-wrap: wrap; gap: 4px; }
 .view[data-screen="Legislature"] .bc .stg span { flex: 1 1 auto; min-width: max-content; padding-left: 6px; padding-right: 6px; white-space: nowrap; overflow-wrap: normal; }
 
-/* 2. Laws detail pane: no clipped inner scroll area */
+/* 2. Laws detail pane: no clipped inner scroll area. A card taller than the
+   scroll column cannot stay sticky without hiding its bottom, so on Laws the
+   page scrolls to the whole card. */
 .view[data-screen="Laws"] .ch67-detail-wrap { position: static; max-height: none; overflow: visible; }
 
-/* 3. Draft saved drafts: keep each row's actions on one line */
-.view[data-screen="Draft"] .row.n { align-items: flex-start; }
-.view[data-screen="Draft"] .row.n > span:first-child { flex: 1 1 auto; min-width: 0; }
-.view[data-screen="Draft"] .row.n > span:last-child { flex: 0 0 auto; white-space: nowrap; }
+/* 3. Draft saved drafts: keep each row's actions on one line. Scoped to rows
+   that hold saved-draft buttons so the analysis rows keep their own layout. */
+.view[data-screen="Draft"] .row.n:has(button[onclick^="dfOpen("]) { align-items: flex-start; }
+.view[data-screen="Draft"] .row.n:has(button[onclick^="dfOpen("]) > span:first-child { flex: 1 1 auto; min-width: 0; }
+.view[data-screen="Draft"] .row.n:has(button[onclick^="dfOpen("]) > span:last-child { flex: 0 0 auto; white-space: nowrap; }

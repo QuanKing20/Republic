@@ -9,7 +9,7 @@
 
 1. Audited the **Draft**, **Laws** and **Legislature** tabs at 1280x720 and 1440x900 with 100% and 125% text, using a populated fixture (six state laws in force/scheduled/expired/enjoined/repealed, saved drafts, an analyzed and filed player bill, a recorded division, routine business).
 2. Proved and fixed four defects with one last-loaded stylesheet (`desktop-preview/src/ch151-focus.css`) and one presentation-only focus script (`desktop-preview/src/ch151-focus.js`). No gameplay script was edited.
-3. Added `candidate-qa/ch151-draft-laws-legislature.cjs`: each config opens the same fixture twice — "before" (CH151 stylesheet disabled, CH151 script skipped) and "after" (the build) — and compares geometry, keyboard behavior, parity and screenshots. **250 checks, 0 failures, 40 screenshots.**
+3. Added `candidate-qa/ch151-draft-laws-legislature.cjs`: each config opens the same fixture twice — "before" (CH151 stylesheet disabled, CH151 script skipped) and "after" (the build) — and compares geometry, keyboard behavior, parity and screenshots. **282 checks, 0 failures, 40 screenshots.**
 4. Focused regressions pass: `tests/drafting.test.js`, `tests/chamber-ch67-workspaces.test.js`, `tests/chamber-ch70-desktop.test.js`, `tests/realism-ch149.test.js`, `tests/desktop-successor.test.js`, `tests/tech-desktop.test.js`. The existing desktop interface gate `candidate-qa/ch149-interface-refinement.cjs` also passes unchanged on this build: **1216 checks, 0 failures, 35 screenshots**.
 
 ## Defects found and corrected
@@ -31,7 +31,7 @@ At 1280x720 / 125% the full label widths are now 97, 88, 74, 151 and 112 px (`sc
 ### 2. Laws detail pane trapped its action buttons in a hidden inner scroll
 `.ch67-detail-wrap` was sticky with `max-height: calc(100vh - 150px); overflow: auto`. At 1280x720 with 125% text the detail card needed 611 px inside a 570 px pane; the two action buttons wrapped to two rows and "Open the Legislature" was cut by 24 px (bottom 946 vs pane 922). The inner scrollbar was not visible, so the buttons looked broken; keyboard Tab could still reach them but mouse users had to guess.
 
-**Fix:** the Laws detail wrap keeps its natural height (`position: static; max-height: none; overflow: visible`) and the page scrolls. The sticky behaviour is unchanged when the card fits.
+**Fix:** the Laws detail wrap keeps its natural height and is no longer sticky (`position: static; max-height: none; overflow: visible`), so the page scrolls to the whole card and the action buttons stay visible and reachable at every size.
 
 | Config | Base | After |
 |---|---|---|
@@ -73,7 +73,8 @@ All restored controls are inside `main.view`, carry `:focus-visible` and the foc
 - Tab walks (focus ring, inside the main viewport, clear of the command bar) with **0 bad stops** in every config: Draft editor 20 stops, Draft analysis 21, Draft final check 22, Laws 16, Legislature after filing 32, Legislature with routine business and division names open 36. The base also passed these walks; the fix keeps them.
 - Laws: search (`#ch67-q`) filters in place and keeps focus; status chips toggle with Enter, keep focus and restore rows; law rows switch the detail pane and keep focus on the row; "Measured outcomes and laws passed without you" opens with Enter and keeps focus on its summary.
 - Legislature: chamber tabs keep focus and switch chambers; "Routine business" and "Names by recorded vote" open with Enter and keep focus on their summary; the division name search filters in place and keeps focus; the drawer opens with focus on its Close button.
-- No horizontal overflow (`main.scrollWidth - clientWidth <= 1`), no clipped controls or clipped text in the Draft analysis/check states, Laws, or Legislature after filing / with the campaign open.
+- No horizontal overflow (`main.scrollWidth - clientWidth <= 1`), no clipped controls or clipped text in the Draft editor, Draft analysis/check states, Draft saved drafts (including a long title), Laws (full list, filtered, and no-match search), or Legislature after filing / with the campaign open. Every bill-card stage tracker in the Legislature (including the cards loaded under Routine business) shows five unclipped, non-overlapping stages inside its card.
+- Draft saved drafts: deleting the last saved draft with Enter focuses **New draft**; deleting one draft focuses the next saved draft's **Open** button.
 - Newly filed bills appear in the Legislature with the same title, state and stage in both modes.
 
 ## Save and RNG parity
@@ -87,7 +88,7 @@ The same keyboard action sequence runs in "before" and "after". At every checkpo
 | Bill filed | 683195 | `ad8fa1b5` | 171745182 | `9856ee02` |
 | Final (saved drafts, accepted revision) | 683255 | `8a8a6c94` | 171745182 | `5e4a9748` |
 
-These values are identical in all four configs and in both before/after runs. The fix is presentation-only.
+These values are identical in all four configs and in both before/after runs. The fix is presentation-only. The extra long-title save check runs after the final checkpoint and uses the same actions in both modes.
 
 ## How to reproduce
 
@@ -101,7 +102,7 @@ node tests/chamber-ch70-desktop.test.js
 
 ## Evidence
 
-- `receipt.json` — 250 checks, 0 failures, full before/after measurements for all four configs.
+- `receipt.json` — 282 checks, 0 failures, full before/after measurements for all four configs.
 - `shots/before/` and `shots/after/` — 40 screenshots (Draft editor/saved drafts/analysis/final check, Legislature after filing / campaign open / profile drawer, Laws top and detail bottom).
 - `SHA256SUMS.txt` — checksums of the evidence files.
 

@@ -68,6 +68,12 @@ for (const k of receipt.configs) {
     assert.equal(before.sig[i].viewHash, after.sig[i].viewHash, `${k} view text parity ${after.sig[i].label}`);
   }
   for (const [name, w] of Object.entries(after.walks)) assert(w.stops >= 5 && w.badCount === 0, `${k} walk ${name}`);
+  assert(after.clips.draftEditor && after.clips.draftEditor.mainOver <= 1 && after.clips.draftEditor.own.length === 0 && after.clips.draftEditor.anc.length === 0, `${k} Draft editor clips`);
+  assert(after.clips.draftLongSaved && after.clips.draftLongSaved.mainOver <= 1 && after.clips.draftLongSaved.own.length === 0, `${k} Draft long saved clips`);
+  assert(after.lawsNoMatch && after.lawsNoMatch.count === 0 && after.lawsNoMatch.active === true, `${k} Laws no-match search`);
+  assert(after.clips.lawsNoMatch && after.clips.lawsNoMatch.own.length === 0 && after.clips.lawsNoMatch.anc.length === 0, `${k} Laws no-match clips`);
+  assert(after.deleteSteps && after.deleteSteps.length >= 1 && after.deleteSteps[after.deleteSteps.length - 1].left === 0 && after.deleteSteps[after.deleteSteps.length - 1].focus.txt === "New draft", `${k} delete last saved draft focus`);
+  assert(Array.isArray(after.stgAll) && after.stgAll.length >= 1 && after.stgAll.every(c => c.spans === 5 && c.clipped.length === 0 && c.overlap === 0 && c.inCard), `${k} all stage trackers`);
 }
 const lawsB = receipt.results["1280x720-ts125"].before.lawsGeom;
 assert(lawsB.top.innerScroll && lawsB.top.clippedInWrap.includes("Open the Legislature"), "base 1280x720 125% Laws inner-scroll clip proven");

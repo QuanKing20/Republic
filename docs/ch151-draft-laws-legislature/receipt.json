@@ -1,6 +1,6 @@
 {
  "harness": "candidate-qa/ch151-draft-laws-legislature.cjs",
- "generatedAt": "2026-12-23T12:44:50.026Z",
+ "generatedAt": "2026-12-23T14:05:11.904Z",
  "base": "b2e7df0482694631cc87c12320ae9c01d3ae0cd9",
  "configs": [
   "1280x720-ts100",
@@ -8,7 +8,7 @@
   "1440x900-ts100",
   "1440x900-ts125"
  ],
- "checkCount": 250,
+ "checkCount": 282,
  "failureCount": 0,
  "failures": [],
  "screenshots": [
@@ -339,6 +339,54 @@
    ]
   },
   {
+   "name": "[1280x720-ts100] Draft saved-draft rows with a long title keep actions on one line without overflow",
+   "ok": true,
+   "detail": [
+    {
+     "openNow": true,
+     "rowH": 61,
+     "btns": [
+      {
+       "txt": "Open",
+       "top": 351,
+       "bottom": 388,
+       "left": 748,
+       "right": 813
+      },
+      {
+       "txt": "Delete",
+       "top": 351,
+       "bottom": 388,
+       "left": 816,
+       "right": 890
+      }
+     ],
+     "sameLine": true,
+     "insideRow": true
+    }
+   ]
+  },
+  {
+   "name": "[1280x720-ts100] Draft Save with a long title focuses the new saved draft Open button",
+   "ok": true,
+   "detail": {
+    "tag": "BUTTON",
+    "id": "",
+    "cls": "s",
+    "aria": null,
+    "txt": "Open",
+    "inMain": true,
+    "inRail": false,
+    "inDialog": false,
+    "fv": true,
+    "ring": true,
+    "connected": true,
+    "inVp": true,
+    "underBar": false,
+    "screen": "Draft"
+   }
+  },
+  {
    "name": "[1280x720-ts100] base Draft Analyze loses focus proven",
    "ok": true,
    "detail": "BODY"
@@ -550,6 +598,30 @@
    "name": "[1280x720-ts100] base Draft New draft loses focus proven",
    "ok": true,
    "detail": "BODY"
+  },
+  {
+   "name": "[1280x720-ts100] Deleting the last saved draft focuses New draft",
+   "ok": true,
+   "detail": {
+    "id": 1,
+    "focus": {
+     "tag": "BUTTON",
+     "id": "",
+     "cls": "s",
+     "aria": null,
+     "txt": "New draft",
+     "inMain": true,
+     "inRail": false,
+     "inDialog": false,
+     "fv": true,
+     "ring": true,
+     "connected": true,
+     "inVp": true,
+     "underBar": false,
+     "screen": "Draft"
+    },
+    "left": 0
+   }
   },
   {
    "name": "[1280x720-ts100] Draft New draft focuses the title field",
@@ -918,6 +990,26 @@
    }
   },
   {
+   "name": "[1280x720-ts100] every bill card stage tracker is fully visible (no clipping, no overlap)",
+   "ok": true,
+   "detail": [
+    {
+     "title": "Classroom Capacity Act of the Current Se",
+     "spans": 5,
+     "clipped": [],
+     "overlap": 0,
+     "inCard": true
+    },
+    {
+     "title": "Minimum Wage Act",
+     "spans": 5,
+     "clipped": [],
+     "overlap": 0,
+     "inCard": true
+    }
+   ]
+  },
+  {
    "name": "[1280x720-ts100] recorded division opens and keeps focus on its summary",
    "ok": true,
    "detail": {
@@ -1055,6 +1147,16 @@
    }
   },
   {
+   "name": "[1280x720-ts100] Laws search with no match keeps focus and reports zero of six",
+   "ok": true,
+   "detail": {
+    "val": "zzzz",
+    "active": true,
+    "count": 0,
+    "status": "Showing 0 of 6 laws · search: “zzzz”"
+   }
+  },
+  {
    "name": "[1280x720-ts100] Laws status chip filters and keeps focus",
    "ok": true,
    "detail": {
@@ -1135,6 +1237,16 @@
    }
   },
   {
+   "name": "[1280x720-ts100] draftEditor no horizontal overflow or clipped controls/text",
+   "ok": true,
+   "detail": {
+    "mainOver": 0,
+    "viewOver": 0,
+    "own": [],
+    "anc": []
+   }
+  },
+  {
    "name": "[1280x720-ts100] draftAnalysis no horizontal overflow or clipped controls/text",
    "ok": true,
    "detail": {
@@ -1176,6 +1288,26 @@
   },
   {
    "name": "[1280x720-ts100] laws no horizontal overflow or clipped controls/text",
+   "ok": true,
+   "detail": {
+    "mainOver": 0,
+    "viewOver": 0,
+    "own": [],
+    "anc": []
+   }
+  },
+  {
+   "name": "[1280x720-ts100] lawsNoMatch no horizontal overflow or clipped controls/text",
+   "ok": true,
+   "detail": {
+    "mainOver": 0,
+    "viewOver": 0,
+    "own": [],
+    "anc": []
+   }
+  },
+  {
+   "name": "[1280x720-ts100] draftLongSaved no horizontal overflow or clipped controls/text",
    "ok": true,
    "detail": {
     "mainOver": 0,
@@ -1269,8 +1401,8 @@
      ],
      [
       "final",
-      683255,
-      "8a8a6c94",
+      683109,
+      "674adaa1",
       171745182
      ]
     ],
@@ -1295,8 +1427,8 @@
      ],
      [
       "final",
-      683255,
-      "8a8a6c94",
+      683109,
+      "674adaa1",
       171745182
      ]
     ]
@@ -1321,7 +1453,7 @@
      ],
      [
       "final",
-      "5e4a9748"
+      "e43fe0f2"
      ]
     ],
     "a": [
@@ -1339,7 +1471,7 @@
      ],
      [
       "final",
-      "5e4a9748"
+      "e43fe0f2"
      ]
     ]
    }
@@ -1453,6 +1585,54 @@
      "insideRow": true
     }
    ]
+  },
+  {
+   "name": "[1280x720-ts125] Draft saved-draft rows with a long title keep actions on one line without overflow",
+   "ok": true,
+   "detail": [
+    {
+     "openNow": true,
+     "rowH": 72,
+     "btns": [
+      {
+       "txt": "Open",
+       "top": 328,
+       "bottom": 370,
+       "left": 727,
+       "right": 801
+      },
+      {
+       "txt": "Delete",
+       "top": 328,
+       "bottom": 370,
+       "left": 805,
+       "right": 890
+      }
+     ],
+     "sameLine": true,
+     "insideRow": true
+    }
+   ]
+  },
+  {
+   "name": "[1280x720-ts125] Draft Save with a long title focuses the new saved draft Open button",
+   "ok": true,
+   "detail": {
+    "tag": "BUTTON",
+    "id": "",
+    "cls": "s",
+    "aria": null,
+    "txt": "Open",
+    "inMain": true,
+    "inRail": false,
+    "inDialog": false,
+    "fv": true,
+    "ring": true,
+    "connected": true,
+    "inVp": true,
+    "underBar": false,
+    "screen": "Draft"
+   }
   },
   {
    "name": "[1280x720-ts125] base Draft Analyze loses focus proven",
@@ -1666,6 +1846,30 @@
    "name": "[1280x720-ts125] base Draft New draft loses focus proven",
    "ok": true,
    "detail": "BODY"
+  },
+  {
+   "name": "[1280x720-ts125] Deleting the last saved draft focuses New draft",
+   "ok": true,
+   "detail": {
+    "id": 1,
+    "focus": {
+     "tag": "BUTTON",
+     "id": "",
+     "cls": "s",
+     "aria": null,
+     "txt": "New draft",
+     "inMain": true,
+     "inRail": false,
+     "inDialog": false,
+     "fv": true,
+     "ring": true,
+     "connected": true,
+     "inVp": true,
+     "underBar": false,
+     "screen": "Draft"
+    },
+    "left": 0
+   }
   },
   {
    "name": "[1280x720-ts125] Draft New draft focuses the title field",
@@ -2035,6 +2239,26 @@
    }
   },
   {
+   "name": "[1280x720-ts125] every bill card stage tracker is fully visible (no clipping, no overlap)",
+   "ok": true,
+   "detail": [
+    {
+     "title": "Classroom Capacity Act of the Current Se",
+     "spans": 5,
+     "clipped": [],
+     "overlap": 0,
+     "inCard": true
+    },
+    {
+     "title": "Minimum Wage Act",
+     "spans": 5,
+     "clipped": [],
+     "overlap": 0,
+     "inCard": true
+    }
+   ]
+  },
+  {
    "name": "[1280x720-ts125] recorded division opens and keeps focus on its summary",
    "ok": true,
    "detail": {
@@ -2266,6 +2490,16 @@
    }
   },
   {
+   "name": "[1280x720-ts125] Laws search with no match keeps focus and reports zero of six",
+   "ok": true,
+   "detail": {
+    "val": "zzzz",
+    "active": true,
+    "count": 0,
+    "status": "Showing 0 of 6 laws · search: “zzzz”"
+   }
+  },
+  {
    "name": "[1280x720-ts125] Laws status chip filters and keeps focus",
    "ok": true,
    "detail": {
@@ -2346,6 +2580,16 @@
    }
   },
   {
+   "name": "[1280x720-ts125] draftEditor no horizontal overflow or clipped controls/text",
+   "ok": true,
+   "detail": {
+    "mainOver": 0,
+    "viewOver": 0,
+    "own": [],
+    "anc": []
+   }
+  },
+  {
    "name": "[1280x720-ts125] draftAnalysis no horizontal overflow or clipped controls/text",
    "ok": true,
    "detail": {
@@ -2387,6 +2631,26 @@
   },
   {
    "name": "[1280x720-ts125] laws no horizontal overflow or clipped controls/text",
+   "ok": true,
+   "detail": {
+    "mainOver": 0,
+    "viewOver": 0,
+    "own": [],
+    "anc": []
+   }
+  },
+  {
+   "name": "[1280x720-ts125] lawsNoMatch no horizontal overflow or clipped controls/text",
+   "ok": true,
+   "detail": {
+    "mainOver": 0,
+    "viewOver": 0,
+    "own": [],
+    "anc": []
+   }
+  },
+  {
+   "name": "[1280x720-ts125] draftLongSaved no horizontal overflow or clipped controls/text",
    "ok": true,
    "detail": {
     "mainOver": 0,
@@ -2480,8 +2744,8 @@
      ],
      [
       "final",
-      683255,
-      "8a8a6c94",
+      683109,
+      "674adaa1",
       171745182
      ]
     ],
@@ -2506,8 +2770,8 @@
      ],
      [
       "final",
-      683255,
-      "8a8a6c94",
+      683109,
+      "674adaa1",
       171745182
      ]
     ]
@@ -2532,7 +2796,7 @@
      ],
      [
       "final",
-      "5e4a9748"
+      "e43fe0f2"
      ]
     ],
     "a": [
@@ -2550,7 +2814,7 @@
      ],
      [
       "final",
-      "5e4a9748"
+      "e43fe0f2"
      ]
     ]
    }
@@ -2638,6 +2902,54 @@
      "insideRow": true
     }
    ]
+  },
+  {
+   "name": "[1440x900-ts100] Draft saved-draft rows with a long title keep actions on one line without overflow",
+   "ok": true,
+   "detail": [
+    {
+     "openNow": true,
+     "rowH": 56,
+     "btns": [
+      {
+       "txt": "Open",
+       "top": 558,
+       "bottom": 595,
+       "left": 908,
+       "right": 973
+      },
+      {
+       "txt": "Delete",
+       "top": 558,
+       "bottom": 595,
+       "left": 976,
+       "right": 1050
+      }
+     ],
+     "sameLine": true,
+     "insideRow": true
+    }
+   ]
+  },
+  {
+   "name": "[1440x900-ts100] Draft Save with a long title focuses the new saved draft Open button",
+   "ok": true,
+   "detail": {
+    "tag": "BUTTON",
+    "id": "",
+    "cls": "s",
+    "aria": null,
+    "txt": "Open",
+    "inMain": true,
+    "inRail": false,
+    "inDialog": false,
+    "fv": true,
+    "ring": true,
+    "connected": true,
+    "inVp": true,
+    "underBar": false,
+    "screen": "Draft"
+   }
   },
   {
    "name": "[1440x900-ts100] base Draft Analyze loses focus proven",
@@ -2851,6 +3163,30 @@
    "name": "[1440x900-ts100] base Draft New draft loses focus proven",
    "ok": true,
    "detail": "BODY"
+  },
+  {
+   "name": "[1440x900-ts100] Deleting the last saved draft focuses New draft",
+   "ok": true,
+   "detail": {
+    "id": 1,
+    "focus": {
+     "tag": "BUTTON",
+     "id": "",
+     "cls": "s",
+     "aria": null,
+     "txt": "New draft",
+     "inMain": true,
+     "inRail": false,
+     "inDialog": false,
+     "fv": true,
+     "ring": true,
+     "connected": true,
+     "inVp": true,
+     "underBar": false,
+     "screen": "Draft"
+    },
+    "left": 0
+   }
   },
   {
    "name": "[1440x900-ts100] Draft New draft focuses the title field",
@@ -3219,6 +3555,26 @@
    }
   },
   {
+   "name": "[1440x900-ts100] every bill card stage tracker is fully visible (no clipping, no overlap)",
+   "ok": true,
+   "detail": [
+    {
+     "title": "Classroom Capacity Act of the Current Se",
+     "spans": 5,
+     "clipped": [],
+     "overlap": 0,
+     "inCard": true
+    },
+    {
+     "title": "Minimum Wage Act",
+     "spans": 5,
+     "clipped": [],
+     "overlap": 0,
+     "inCard": true
+    }
+   ]
+  },
+  {
    "name": "[1440x900-ts100] recorded division opens and keeps focus on its summary",
    "ok": true,
    "detail": {
@@ -3356,6 +3712,16 @@
    }
   },
   {
+   "name": "[1440x900-ts100] Laws search with no match keeps focus and reports zero of six",
+   "ok": true,
+   "detail": {
+    "val": "zzzz",
+    "active": true,
+    "count": 0,
+    "status": "Showing 0 of 6 laws · search: “zzzz”"
+   }
+  },
+  {
    "name": "[1440x900-ts100] Laws status chip filters and keeps focus",
    "ok": true,
    "detail": {
@@ -3436,6 +3802,16 @@
    }
   },
   {
+   "name": "[1440x900-ts100] draftEditor no horizontal overflow or clipped controls/text",
+   "ok": true,
+   "detail": {
+    "mainOver": 0,
+    "viewOver": 0,
+    "own": [],
+    "anc": []
+   }
+  },
+  {
    "name": "[1440x900-ts100] draftAnalysis no horizontal overflow or clipped controls/text",
    "ok": true,
    "detail": {
@@ -3477,6 +3853,26 @@
   },
   {
    "name": "[1440x900-ts100] laws no horizontal overflow or clipped controls/text",
+   "ok": true,
+   "detail": {
+    "mainOver": 0,
+    "viewOver": 0,
+    "own": [],
+    "anc": []
+   }
+  },
+  {
+   "name": "[1440x900-ts100] lawsNoMatch no horizontal overflow or clipped controls/text",
+   "ok": true,
+   "detail": {
+    "mainOver": 0,
+    "viewOver": 0,
+    "own": [],
+    "anc": []
+   }
+  },
+  {
+   "name": "[1440x900-ts100] draftLongSaved no horizontal overflow or clipped controls/text",
    "ok": true,
    "detail": {
     "mainOver": 0,
@@ -3570,8 +3966,8 @@
      ],
      [
       "final",
-      683255,
-      "8a8a6c94",
+      683109,
+      "674adaa1",
       171745182
      ]
     ],
@@ -3596,8 +3992,8 @@
      ],
      [
       "final",
-      683255,
-      "8a8a6c94",
+      683109,
+      "674adaa1",
       171745182
      ]
     ]
@@ -3622,7 +4018,7 @@
      ],
      [
       "final",
-      "5e4a9748"
+      "e43fe0f2"
      ]
     ],
     "a": [
@@ -3640,7 +4036,7 @@
      ],
      [
       "final",
-      "5e4a9748"
+      "e43fe0f2"
      ]
     ]
    }
@@ -3728,6 +4124,54 @@
      "insideRow": true
     }
    ]
+  },
+  {
+   "name": "[1440x900-ts125] Draft saved-draft rows with a long title keep actions on one line without overflow",
+   "ok": true,
+   "detail": [
+    {
+     "openNow": true,
+     "rowH": 72,
+     "btns": [
+      {
+       "txt": "Open",
+       "top": 507,
+       "bottom": 550,
+       "left": 887,
+       "right": 961
+      },
+      {
+       "txt": "Delete",
+       "top": 507,
+       "bottom": 550,
+       "left": 965,
+       "right": 1050
+      }
+     ],
+     "sameLine": true,
+     "insideRow": true
+    }
+   ]
+  },
+  {
+   "name": "[1440x900-ts125] Draft Save with a long title focuses the new saved draft Open button",
+   "ok": true,
+   "detail": {
+    "tag": "BUTTON",
+    "id": "",
+    "cls": "s",
+    "aria": null,
+    "txt": "Open",
+    "inMain": true,
+    "inRail": false,
+    "inDialog": false,
+    "fv": true,
+    "ring": true,
+    "connected": true,
+    "inVp": true,
+    "underBar": false,
+    "screen": "Draft"
+   }
   },
   {
    "name": "[1440x900-ts125] base Draft Analyze loses focus proven",
@@ -3941,6 +4385,30 @@
    "name": "[1440x900-ts125] base Draft New draft loses focus proven",
    "ok": true,
    "detail": "BODY"
+  },
+  {
+   "name": "[1440x900-ts125] Deleting the last saved draft focuses New draft",
+   "ok": true,
+   "detail": {
+    "id": 1,
+    "focus": {
+     "tag": "BUTTON",
+     "id": "",
+     "cls": "s",
+     "aria": null,
+     "txt": "New draft",
+     "inMain": true,
+     "inRail": false,
+     "inDialog": false,
+     "fv": true,
+     "ring": true,
+     "connected": true,
+     "inVp": true,
+     "underBar": false,
+     "screen": "Draft"
+    },
+    "left": 0
+   }
   },
   {
    "name": "[1440x900-ts125] Draft New draft focuses the title field",
@@ -4310,6 +4778,26 @@
    }
   },
   {
+   "name": "[1440x900-ts125] every bill card stage tracker is fully visible (no clipping, no overlap)",
+   "ok": true,
+   "detail": [
+    {
+     "title": "Classroom Capacity Act of the Current Se",
+     "spans": 5,
+     "clipped": [],
+     "overlap": 0,
+     "inCard": true
+    },
+    {
+     "title": "Minimum Wage Act",
+     "spans": 5,
+     "clipped": [],
+     "overlap": 0,
+     "inCard": true
+    }
+   ]
+  },
+  {
    "name": "[1440x900-ts125] recorded division opens and keeps focus on its summary",
    "ok": true,
    "detail": {
@@ -4447,6 +4935,16 @@
    }
   },
   {
+   "name": "[1440x900-ts125] Laws search with no match keeps focus and reports zero of six",
+   "ok": true,
+   "detail": {
+    "val": "zzzz",
+    "active": true,
+    "count": 0,
+    "status": "Showing 0 of 6 laws · search: “zzzz”"
+   }
+  },
+  {
    "name": "[1440x900-ts125] Laws status chip filters and keeps focus",
    "ok": true,
    "detail": {
@@ -4527,6 +5025,16 @@
    }
   },
   {
+   "name": "[1440x900-ts125] draftEditor no horizontal overflow or clipped controls/text",
+   "ok": true,
+   "detail": {
+    "mainOver": 0,
+    "viewOver": 0,
+    "own": [],
+    "anc": []
+   }
+  },
+  {
    "name": "[1440x900-ts125] draftAnalysis no horizontal overflow or clipped controls/text",
    "ok": true,
    "detail": {
@@ -4568,6 +5076,26 @@
   },
   {
    "name": "[1440x900-ts125] laws no horizontal overflow or clipped controls/text",
+   "ok": true,
+   "detail": {
+    "mainOver": 0,
+    "viewOver": 0,
+    "own": [],
+    "anc": []
+   }
+  },
+  {
+   "name": "[1440x900-ts125] lawsNoMatch no horizontal overflow or clipped controls/text",
+   "ok": true,
+   "detail": {
+    "mainOver": 0,
+    "viewOver": 0,
+    "own": [],
+    "anc": []
+   }
+  },
+  {
+   "name": "[1440x900-ts125] draftLongSaved no horizontal overflow or clipped controls/text",
    "ok": true,
    "detail": {
     "mainOver": 0,
@@ -4661,8 +5189,8 @@
      ],
      [
       "final",
-      683255,
-      "8a8a6c94",
+      683109,
+      "674adaa1",
       171745182
      ]
     ],
@@ -4687,8 +5215,8 @@
      ],
      [
       "final",
-      683255,
-      "8a8a6c94",
+      683109,
+      "674adaa1",
       171745182
      ]
     ]
@@ -4713,7 +5241,7 @@
      ],
      [
       "final",
-      "5e4a9748"
+      "e43fe0f2"
      ]
     ],
     "a": [
@@ -4731,7 +5259,7 @@
      ],
      [
       "final",
-      "5e4a9748"
+      "e43fe0f2"
      ]
     ]
    }
@@ -5096,6 +5624,26 @@
       "underBar": true,
       "screen": "Draft"
      },
+     "draftDeleteLast": {
+      "id": 1,
+      "focus": {
+       "tag": "BODY",
+       "id": "",
+       "cls": "",
+       "aria": null,
+       "txt": "Skip to main contentRepublicPolitical sandboxCareerOfficeSto",
+       "inMain": false,
+       "inRail": false,
+       "inDialog": false,
+       "fv": false,
+       "ring": false,
+       "connected": true,
+       "inVp": false,
+       "underBar": true,
+       "screen": "Draft"
+      },
+      "left": 0
+     },
      "draftNew": {
       "tag": "BODY",
       "id": "",
@@ -5156,10 +5704,10 @@
      },
      {
       "label": "final",
-      "saveLen": 683255,
-      "saveHash": "8a8a6c94",
+      "saveLen": 683109,
+      "saveHash": "674adaa1",
       "rng": 171745182,
-      "viewHash": "5e4a9748",
+      "viewHash": "e43fe0f2",
       "tab": "Draft"
      }
     ],
@@ -5202,6 +5750,12 @@
      }
     },
     "clips": {
+     "draftEditor": {
+      "mainOver": 0,
+      "viewOver": 0,
+      "own": [],
+      "anc": []
+     },
      "draftAnalysis": {
       "mainOver": 0,
       "viewOver": 0,
@@ -5227,6 +5781,18 @@
       "anc": []
      },
      "laws": {
+      "mainOver": 0,
+      "viewOver": 0,
+      "own": [],
+      "anc": []
+     },
+     "lawsNoMatch": {
+      "mainOver": 0,
+      "viewOver": 0,
+      "own": [],
+      "anc": []
+     },
+     "draftLongSaved": {
       "mainOver": 0,
       "viewOver": 0,
       "own": [],
@@ -5408,6 +5974,26 @@
      "open": true,
      "rows": 1
     },
+    "stgAll": [
+     {
+      "title": "Classroom Capacity Act of the Current Se",
+      "spans": 5,
+      "clipped": [
+       "Hearing",
+       "Other chamber",
+       "Signature"
+      ],
+      "overlap": 0,
+      "inCard": true
+     },
+     {
+      "title": "Minimum Wage Act",
+      "spans": 5,
+      "clipped": [],
+      "overlap": 0,
+      "inCard": true
+     }
+    ],
     "division": "Names by recorded vote",
     "divisionFocus": {
      "tag": "SUMMARY",
@@ -5524,6 +6110,12 @@
      "focusId": "ch67-q",
      "rows": 6
     },
+    "lawsNoMatch": {
+     "val": "zzzz",
+     "active": true,
+     "count": 0,
+     "status": "Showing 0 of 6 laws · search: “zzzz”"
+    },
     "lawsChip": {
      "tag": "BUTTON",
      "id": "",
@@ -5624,6 +6216,28 @@
       "insideRow": true
      }
     ],
+    "deleteSteps": [
+     {
+      "id": 1,
+      "focus": {
+       "tag": "BODY",
+       "id": "",
+       "cls": "",
+       "aria": null,
+       "txt": "Skip to main contentRepublicPolitical sandboxCareerOfficeSto",
+       "inMain": false,
+       "inRail": false,
+       "inDialog": false,
+       "fv": false,
+       "ring": false,
+       "connected": true,
+       "inVp": false,
+       "underBar": true,
+       "screen": "Draft"
+      },
+      "left": 0
+     }
+    ],
     "acceptPresent": true,
     "acceptState": {
      "bad": 1,
@@ -5632,12 +6246,52 @@
     },
     "finalSig": {
      "label": "final",
-     "saveLen": 683255,
-     "saveHash": "8a8a6c94",
+     "saveLen": 683109,
+     "saveHash": "674adaa1",
      "rng": 171745182,
-     "viewHash": "5e4a9748",
+     "viewHash": "e43fe0f2",
      "tab": "Draft"
-    }
+    },
+    "longSavedFocus": {
+     "tag": "BODY",
+     "id": "",
+     "cls": "",
+     "aria": null,
+     "txt": "Skip to main contentRepublicPolitical sandboxCareerOfficeSto",
+     "inMain": false,
+     "inRail": false,
+     "inDialog": false,
+     "fv": false,
+     "ring": false,
+     "connected": true,
+     "inVp": false,
+     "underBar": true,
+     "screen": "Draft"
+    },
+    "longSavedRows": [
+     {
+      "openNow": true,
+      "rowH": 93,
+      "btns": [
+       {
+        "txt": "Open",
+        "top": 919,
+        "bottom": 956,
+        "left": 754,
+        "right": 819
+       },
+       {
+        "txt": "Delete",
+        "top": 956,
+        "bottom": 993,
+        "left": 754,
+        "right": 828
+       }
+      ],
+      "sameLine": false,
+      "insideRow": true
+     }
+    ]
    },
    "after": {
     "cfg": "1280x720-ts100",
@@ -5996,6 +6650,26 @@
       "underBar": false,
       "screen": "Draft"
      },
+     "draftDeleteLast": {
+      "id": 1,
+      "focus": {
+       "tag": "BUTTON",
+       "id": "",
+       "cls": "s",
+       "aria": null,
+       "txt": "New draft",
+       "inMain": true,
+       "inRail": false,
+       "inDialog": false,
+       "fv": true,
+       "ring": true,
+       "connected": true,
+       "inVp": true,
+       "underBar": false,
+       "screen": "Draft"
+      },
+      "left": 0
+     },
      "draftNew": {
       "tag": "INPUT",
       "id": "ttl",
@@ -6056,10 +6730,10 @@
      },
      {
       "label": "final",
-      "saveLen": 683255,
-      "saveHash": "8a8a6c94",
+      "saveLen": 683109,
+      "saveHash": "674adaa1",
       "rng": 171745182,
-      "viewHash": "5e4a9748",
+      "viewHash": "e43fe0f2",
       "tab": "Draft"
      }
     ],
@@ -6102,6 +6776,12 @@
      }
     },
     "clips": {
+     "draftEditor": {
+      "mainOver": 0,
+      "viewOver": 0,
+      "own": [],
+      "anc": []
+     },
      "draftAnalysis": {
       "mainOver": 0,
       "viewOver": 0,
@@ -6127,6 +6807,18 @@
       "anc": []
      },
      "laws": {
+      "mainOver": 0,
+      "viewOver": 0,
+      "own": [],
+      "anc": []
+     },
+     "lawsNoMatch": {
+      "mainOver": 0,
+      "viewOver": 0,
+      "own": [],
+      "anc": []
+     },
+     "draftLongSaved": {
       "mainOver": 0,
       "viewOver": 0,
       "own": [],
@@ -6304,6 +6996,22 @@
      "open": true,
      "rows": 1
     },
+    "stgAll": [
+     {
+      "title": "Classroom Capacity Act of the Current Se",
+      "spans": 5,
+      "clipped": [],
+      "overlap": 0,
+      "inCard": true
+     },
+     {
+      "title": "Minimum Wage Act",
+      "spans": 5,
+      "clipped": [],
+      "overlap": 0,
+      "inCard": true
+     }
+    ],
     "division": "Names by recorded vote",
     "divisionFocus": {
      "tag": "SUMMARY",
@@ -6420,6 +7128,12 @@
      "focusId": "ch67-q",
      "rows": 6
     },
+    "lawsNoMatch": {
+     "val": "zzzz",
+     "active": true,
+     "count": 0,
+     "status": "Showing 0 of 6 laws · search: “zzzz”"
+    },
     "lawsChip": {
      "tag": "BUTTON",
      "id": "",
@@ -6520,6 +7234,28 @@
       "insideRow": true
      }
     ],
+    "deleteSteps": [
+     {
+      "id": 1,
+      "focus": {
+       "tag": "BUTTON",
+       "id": "",
+       "cls": "s",
+       "aria": null,
+       "txt": "New draft",
+       "inMain": true,
+       "inRail": false,
+       "inDialog": false,
+       "fv": true,
+       "ring": true,
+       "connected": true,
+       "inVp": true,
+       "underBar": false,
+       "screen": "Draft"
+      },
+      "left": 0
+     }
+    ],
     "acceptPresent": true,
     "acceptState": {
      "bad": 1,
@@ -6528,12 +7264,52 @@
     },
     "finalSig": {
      "label": "final",
-     "saveLen": 683255,
-     "saveHash": "8a8a6c94",
+     "saveLen": 683109,
+     "saveHash": "674adaa1",
      "rng": 171745182,
-     "viewHash": "5e4a9748",
+     "viewHash": "e43fe0f2",
      "tab": "Draft"
-    }
+    },
+    "longSavedFocus": {
+     "tag": "BUTTON",
+     "id": "",
+     "cls": "s",
+     "aria": null,
+     "txt": "Open",
+     "inMain": true,
+     "inRail": false,
+     "inDialog": false,
+     "fv": true,
+     "ring": true,
+     "connected": true,
+     "inVp": true,
+     "underBar": false,
+     "screen": "Draft"
+    },
+    "longSavedRows": [
+     {
+      "openNow": true,
+      "rowH": 61,
+      "btns": [
+       {
+        "txt": "Open",
+        "top": 351,
+        "bottom": 388,
+        "left": 748,
+        "right": 813
+       },
+       {
+        "txt": "Delete",
+        "top": 351,
+        "bottom": 388,
+        "left": 816,
+        "right": 890
+       }
+      ],
+      "sameLine": true,
+      "insideRow": true
+     }
+    ]
    }
   },
   "1280x720-ts125": {
@@ -6894,6 +7670,26 @@
       "underBar": true,
       "screen": "Draft"
      },
+     "draftDeleteLast": {
+      "id": 1,
+      "focus": {
+       "tag": "BODY",
+       "id": "",
+       "cls": "",
+       "aria": null,
+       "txt": "Skip to main contentRepublicPolitical sandboxCareerOfficeSto",
+       "inMain": false,
+       "inRail": false,
+       "inDialog": false,
+       "fv": false,
+       "ring": false,
+       "connected": true,
+       "inVp": false,
+       "underBar": true,
+       "screen": "Draft"
+      },
+      "left": 0
+     },
      "draftNew": {
       "tag": "BODY",
       "id": "",
@@ -6954,10 +7750,10 @@
      },
      {
       "label": "final",
-      "saveLen": 683255,
-      "saveHash": "8a8a6c94",
+      "saveLen": 683109,
+      "saveHash": "674adaa1",
       "rng": 171745182,
-      "viewHash": "5e4a9748",
+      "viewHash": "e43fe0f2",
       "tab": "Draft"
      }
     ],
@@ -7000,6 +7796,12 @@
      }
     },
     "clips": {
+     "draftEditor": {
+      "mainOver": 0,
+      "viewOver": 0,
+      "own": [],
+      "anc": []
+     },
      "draftAnalysis": {
       "mainOver": 0,
       "viewOver": 0,
@@ -7025,6 +7827,18 @@
       "anc": []
      },
      "laws": {
+      "mainOver": 0,
+      "viewOver": 0,
+      "own": [],
+      "anc": []
+     },
+     "lawsNoMatch": {
+      "mainOver": 0,
+      "viewOver": 0,
+      "own": [],
+      "anc": []
+     },
+     "draftLongSaved": {
       "mainOver": 0,
       "viewOver": 0,
       "own": [],
@@ -7207,6 +8021,27 @@
      "open": true,
      "rows": 1
     },
+    "stgAll": [
+     {
+      "title": "Classroom Capacity Act of the Current Se",
+      "spans": 5,
+      "clipped": [
+       "Hearing",
+       "Markup",
+       "Other chamber",
+       "Signature"
+      ],
+      "overlap": 0,
+      "inCard": true
+     },
+     {
+      "title": "Minimum Wage Act",
+      "spans": 5,
+      "clipped": [],
+      "overlap": 0,
+      "inCard": true
+     }
+    ],
     "division": "Names by recorded vote",
     "divisionFocus": {
      "tag": "SUMMARY",
@@ -7327,6 +8162,12 @@
      "focusId": "ch67-q",
      "rows": 6
     },
+    "lawsNoMatch": {
+     "val": "zzzz",
+     "active": true,
+     "count": 0,
+     "status": "Showing 0 of 6 laws · search: “zzzz”"
+    },
     "lawsChip": {
      "tag": "BUTTON",
      "id": "",
@@ -7427,6 +8268,28 @@
       "insideRow": true
      }
     ],
+    "deleteSteps": [
+     {
+      "id": 1,
+      "focus": {
+       "tag": "BODY",
+       "id": "",
+       "cls": "",
+       "aria": null,
+       "txt": "Skip to main contentRepublicPolitical sandboxCareerOfficeSto",
+       "inMain": false,
+       "inRail": false,
+       "inDialog": false,
+       "fv": false,
+       "ring": false,
+       "connected": true,
+       "inVp": false,
+       "underBar": true,
+       "screen": "Draft"
+      },
+      "left": 0
+     }
+    ],
     "acceptPresent": true,
     "acceptState": {
      "bad": 1,
@@ -7435,12 +8298,52 @@
     },
     "finalSig": {
      "label": "final",
-     "saveLen": 683255,
-     "saveHash": "8a8a6c94",
+     "saveLen": 683109,
+     "saveHash": "674adaa1",
      "rng": 171745182,
-     "viewHash": "5e4a9748",
+     "viewHash": "e43fe0f2",
      "tab": "Draft"
-    }
+    },
+    "longSavedFocus": {
+     "tag": "BODY",
+     "id": "",
+     "cls": "",
+     "aria": null,
+     "txt": "Skip to main contentRepublicPolitical sandboxCareerOfficeSto",
+     "inMain": false,
+     "inRail": false,
+     "inDialog": false,
+     "fv": false,
+     "ring": false,
+     "connected": true,
+     "inVp": false,
+     "underBar": true,
+     "screen": "Draft"
+    },
+    "longSavedRows": [
+     {
+      "openNow": true,
+      "rowH": 104,
+      "btns": [
+       {
+        "txt": "Open",
+        "top": 963,
+        "bottom": 1005,
+        "left": 757,
+        "right": 831
+       },
+       {
+        "txt": "Delete",
+        "top": 1005,
+        "bottom": 1047,
+        "left": 757,
+        "right": 842
+       }
+      ],
+      "sameLine": false,
+      "insideRow": true
+     }
+    ]
    },
    "after": {
     "cfg": "1280x720-ts125",
@@ -7799,6 +8702,26 @@
       "underBar": false,
       "screen": "Draft"
      },
+     "draftDeleteLast": {
+      "id": 1,
+      "focus": {
+       "tag": "BUTTON",
+       "id": "",
+       "cls": "s",
+       "aria": null,
+       "txt": "New draft",
+       "inMain": true,
+       "inRail": false,
+       "inDialog": false,
+       "fv": true,
+       "ring": true,
+       "connected": true,
+       "inVp": true,
+       "underBar": false,
+       "screen": "Draft"
+      },
+      "left": 0
+     },
      "draftNew": {
       "tag": "INPUT",
       "id": "ttl",
@@ -7859,10 +8782,10 @@
      },
      {
       "label": "final",
-      "saveLen": 683255,
-      "saveHash": "8a8a6c94",
+      "saveLen": 683109,
+      "saveHash": "674adaa1",
       "rng": 171745182,
-      "viewHash": "5e4a9748",
+      "viewHash": "e43fe0f2",
       "tab": "Draft"
      }
     ],
@@ -7905,6 +8828,12 @@
      }
     },
     "clips": {
+     "draftEditor": {
+      "mainOver": 0,
+      "viewOver": 0,
+      "own": [],
+      "anc": []
+     },
      "draftAnalysis": {
       "mainOver": 0,
       "viewOver": 0,
@@ -7930,6 +8859,18 @@
       "anc": []
      },
      "laws": {
+      "mainOver": 0,
+      "viewOver": 0,
+      "own": [],
+      "anc": []
+     },
+     "lawsNoMatch": {
+      "mainOver": 0,
+      "viewOver": 0,
+      "own": [],
+      "anc": []
+     },
+     "draftLongSaved": {
       "mainOver": 0,
       "viewOver": 0,
       "own": [],
@@ -8107,6 +9048,22 @@
      "open": true,
      "rows": 1
     },
+    "stgAll": [
+     {
+      "title": "Classroom Capacity Act of the Current Se",
+      "spans": 5,
+      "clipped": [],
+      "overlap": 0,
+      "inCard": true
+     },
+     {
+      "title": "Minimum Wage Act",
+      "spans": 5,
+      "clipped": [],
+      "overlap": 0,
+      "inCard": true
+     }
+    ],
     "division": "Names by recorded vote",
     "divisionFocus": {
      "tag": "SUMMARY",
@@ -8223,6 +9180,12 @@
      "focusId": "ch67-q",
      "rows": 6
     },
+    "lawsNoMatch": {
+     "val": "zzzz",
+     "active": true,
+     "count": 0,
+     "status": "Showing 0 of 6 laws · search: “zzzz”"
+    },
     "lawsChip": {
      "tag": "BUTTON",
      "id": "",
@@ -8323,6 +9286,28 @@
       "insideRow": true
      }
     ],
+    "deleteSteps": [
+     {
+      "id": 1,
+      "focus": {
+       "tag": "BUTTON",
+       "id": "",
+       "cls": "s",
+       "aria": null,
+       "txt": "New draft",
+       "inMain": true,
+       "inRail": false,
+       "inDialog": false,
+       "fv": true,
+       "ring": true,
+       "connected": true,
+       "inVp": true,
+       "underBar": false,
+       "screen": "Draft"
+      },
+      "left": 0
+     }
+    ],
     "acceptPresent": true,
     "acceptState": {
      "bad": 1,
@@ -8331,12 +9316,52 @@
     },
     "finalSig": {
      "label": "final",
-     "saveLen": 683255,
-     "saveHash": "8a8a6c94",
+     "saveLen": 683109,
+     "saveHash": "674adaa1",
      "rng": 171745182,
-     "viewHash": "5e4a9748",
+     "viewHash": "e43fe0f2",
      "tab": "Draft"
-    }
+    },
+    "longSavedFocus": {
+     "tag": "BUTTON",
+     "id": "",
+     "cls": "s",
+     "aria": null,
+     "txt": "Open",
+     "inMain": true,
+     "inRail": false,
+     "inDialog": false,
+     "fv": true,
+     "ring": true,
+     "connected": true,
+     "inVp": true,
+     "underBar": false,
+     "screen": "Draft"
+    },
+    "longSavedRows": [
+     {
+      "openNow": true,
+      "rowH": 72,
+      "btns": [
+       {
+        "txt": "Open",
+        "top": 328,
+        "bottom": 370,
+        "left": 727,
+        "right": 801
+       },
+       {
+        "txt": "Delete",
+        "top": 328,
+        "bottom": 370,
+        "left": 805,
+        "right": 890
+       }
+      ],
+      "sameLine": true,
+      "insideRow": true
+     }
+    ]
    }
   },
   "1440x900-ts100": {
@@ -8697,6 +9722,26 @@
       "underBar": true,
       "screen": "Draft"
      },
+     "draftDeleteLast": {
+      "id": 1,
+      "focus": {
+       "tag": "BODY",
+       "id": "",
+       "cls": "",
+       "aria": null,
+       "txt": "Skip to main contentRepublicPolitical sandboxCareerOfficeSto",
+       "inMain": false,
+       "inRail": false,
+       "inDialog": false,
+       "fv": false,
+       "ring": false,
+       "connected": true,
+       "inVp": false,
+       "underBar": true,
+       "screen": "Draft"
+      },
+      "left": 0
+     },
      "draftNew": {
       "tag": "BODY",
       "id": "",
@@ -8757,10 +9802,10 @@
      },
      {
       "label": "final",
-      "saveLen": 683255,
-      "saveHash": "8a8a6c94",
+      "saveLen": 683109,
+      "saveHash": "674adaa1",
       "rng": 171745182,
-      "viewHash": "5e4a9748",
+      "viewHash": "e43fe0f2",
       "tab": "Draft"
      }
     ],
@@ -8803,6 +9848,12 @@
      }
     },
     "clips": {
+     "draftEditor": {
+      "mainOver": 0,
+      "viewOver": 0,
+      "own": [],
+      "anc": []
+     },
      "draftAnalysis": {
       "mainOver": 0,
       "viewOver": 0,
@@ -8828,6 +9879,18 @@
       "anc": []
      },
      "laws": {
+      "mainOver": 0,
+      "viewOver": 0,
+      "own": [],
+      "anc": []
+     },
+     "lawsNoMatch": {
+      "mainOver": 0,
+      "viewOver": 0,
+      "own": [],
+      "anc": []
+     },
+     "draftLongSaved": {
       "mainOver": 0,
       "viewOver": 0,
       "own": [],
@@ -9009,6 +10072,26 @@
      "open": true,
      "rows": 1
     },
+    "stgAll": [
+     {
+      "title": "Classroom Capacity Act of the Current Se",
+      "spans": 5,
+      "clipped": [
+       "Hearing",
+       "Other chamber",
+       "Signature"
+      ],
+      "overlap": 0,
+      "inCard": true
+     },
+     {
+      "title": "Minimum Wage Act",
+      "spans": 5,
+      "clipped": [],
+      "overlap": 0,
+      "inCard": true
+     }
+    ],
     "division": "Names by recorded vote",
     "divisionFocus": {
      "tag": "SUMMARY",
@@ -9125,6 +10208,12 @@
      "focusId": "ch67-q",
      "rows": 6
     },
+    "lawsNoMatch": {
+     "val": "zzzz",
+     "active": true,
+     "count": 0,
+     "status": "Showing 0 of 6 laws · search: “zzzz”"
+    },
     "lawsChip": {
      "tag": "BUTTON",
      "id": "",
@@ -9225,6 +10314,28 @@
       "insideRow": true
      }
     ],
+    "deleteSteps": [
+     {
+      "id": 1,
+      "focus": {
+       "tag": "BODY",
+       "id": "",
+       "cls": "",
+       "aria": null,
+       "txt": "Skip to main contentRepublicPolitical sandboxCareerOfficeSto",
+       "inMain": false,
+       "inRail": false,
+       "inDialog": false,
+       "fv": false,
+       "ring": false,
+       "connected": true,
+       "inVp": false,
+       "underBar": true,
+       "screen": "Draft"
+      },
+      "left": 0
+     }
+    ],
     "acceptPresent": true,
     "acceptState": {
      "bad": 1,
@@ -9233,12 +10344,52 @@
     },
     "finalSig": {
      "label": "final",
-     "saveLen": 683255,
-     "saveHash": "8a8a6c94",
+     "saveLen": 683109,
+     "saveHash": "674adaa1",
      "rng": 171745182,
-     "viewHash": "5e4a9748",
+     "viewHash": "e43fe0f2",
      "tab": "Draft"
-    }
+    },
+    "longSavedFocus": {
+     "tag": "BODY",
+     "id": "",
+     "cls": "",
+     "aria": null,
+     "txt": "Skip to main contentRepublicPolitical sandboxCareerOfficeSto",
+     "inMain": false,
+     "inRail": false,
+     "inDialog": false,
+     "fv": false,
+     "ring": false,
+     "connected": true,
+     "inVp": false,
+     "underBar": true,
+     "screen": "Draft"
+    },
+    "longSavedRows": [
+     {
+      "openNow": true,
+      "rowH": 56,
+      "btns": [
+       {
+        "txt": "Open",
+        "top": 1013,
+        "bottom": 1050,
+        "left": 908,
+        "right": 973
+       },
+       {
+        "txt": "Delete",
+        "top": 1013,
+        "bottom": 1050,
+        "left": 976,
+        "right": 1050
+       }
+      ],
+      "sameLine": true,
+      "insideRow": true
+     }
+    ]
    },
    "after": {
     "cfg": "1440x900-ts100",
@@ -9597,6 +10748,26 @@
       "underBar": false,
       "screen": "Draft"
      },
+     "draftDeleteLast": {
+      "id": 1,
+      "focus": {
+       "tag": "BUTTON",
+       "id": "",
+       "cls": "s",
+       "aria": null,
+       "txt": "New draft",
+       "inMain": true,
+       "inRail": false,
+       "inDialog": false,
+       "fv": true,
+       "ring": true,
+       "connected": true,
+       "inVp": true,
+       "underBar": false,
+       "screen": "Draft"
+      },
+      "left": 0
+     },
      "draftNew": {
       "tag": "INPUT",
       "id": "ttl",
@@ -9657,10 +10828,10 @@
      },
      {
       "label": "final",
-      "saveLen": 683255,
-      "saveHash": "8a8a6c94",
+      "saveLen": 683109,
+      "saveHash": "674adaa1",
       "rng": 171745182,
-      "viewHash": "5e4a9748",
+      "viewHash": "e43fe0f2",
       "tab": "Draft"
      }
     ],
@@ -9703,6 +10874,12 @@
      }
     },
     "clips": {
+     "draftEditor": {
+      "mainOver": 0,
+      "viewOver": 0,
+      "own": [],
+      "anc": []
+     },
      "draftAnalysis": {
       "mainOver": 0,
       "viewOver": 0,
@@ -9728,6 +10905,18 @@
       "anc": []
      },
      "laws": {
+      "mainOver": 0,
+      "viewOver": 0,
+      "own": [],
+      "anc": []
+     },
+     "lawsNoMatch": {
+      "mainOver": 0,
+      "viewOver": 0,
+      "own": [],
+      "anc": []
+     },
+     "draftLongSaved": {
       "mainOver": 0,
       "viewOver": 0,
       "own": [],
@@ -9905,6 +11094,22 @@
      "open": true,
      "rows": 1
     },
+    "stgAll": [
+     {
+      "title": "Classroom Capacity Act of the Current Se",
+      "spans": 5,
+      "clipped": [],
+      "overlap": 0,
+      "inCard": true
+     },
+     {
+      "title": "Minimum Wage Act",
+      "spans": 5,
+      "clipped": [],
+      "overlap": 0,
+      "inCard": true
+     }
+    ],
     "division": "Names by recorded vote",
     "divisionFocus": {
      "tag": "SUMMARY",
@@ -10021,6 +11226,12 @@
      "focusId": "ch67-q",
      "rows": 6
     },
+    "lawsNoMatch": {
+     "val": "zzzz",
+     "active": true,
+     "count": 0,
+     "status": "Showing 0 of 6 laws · search: “zzzz”"
+    },
     "lawsChip": {
      "tag": "BUTTON",
      "id": "",
@@ -10121,6 +11332,28 @@
       "insideRow": true
      }
     ],
+    "deleteSteps": [
+     {
+      "id": 1,
+      "focus": {
+       "tag": "BUTTON",
+       "id": "",
+       "cls": "s",
+       "aria": null,
+       "txt": "New draft",
+       "inMain": true,
+       "inRail": false,
+       "inDialog": false,
+       "fv": true,
+       "ring": true,
+       "connected": true,
+       "inVp": true,
+       "underBar": false,
+       "screen": "Draft"
+      },
+      "left": 0
+     }
+    ],
     "acceptPresent": true,
     "acceptState": {
      "bad": 1,
@@ -10129,12 +11362,52 @@
     },
     "finalSig": {
      "label": "final",
-     "saveLen": 683255,
-     "saveHash": "8a8a6c94",
+     "saveLen": 683109,
+     "saveHash": "674adaa1",
      "rng": 171745182,
-     "viewHash": "5e4a9748",
+     "viewHash": "e43fe0f2",
      "tab": "Draft"
-    }
+    },
+    "longSavedFocus": {
+     "tag": "BUTTON",
+     "id": "",
+     "cls": "s",
+     "aria": null,
+     "txt": "Open",
+     "inMain": true,
+     "inRail": false,
+     "inDialog": false,
+     "fv": true,
+     "ring": true,
+     "connected": true,
+     "inVp": true,
+     "underBar": false,
+     "screen": "Draft"
+    },
+    "longSavedRows": [
+     {
+      "openNow": true,
+      "rowH": 56,
+      "btns": [
+       {
+        "txt": "Open",
+        "top": 558,
+        "bottom": 595,
+        "left": 908,
+        "right": 973
+       },
+       {
+        "txt": "Delete",
+        "top": 558,
+        "bottom": 595,
+        "left": 976,
+        "right": 1050
+       }
+      ],
+      "sameLine": true,
+      "insideRow": true
+     }
+    ]
    }
   },
   "1440x900-ts125": {
@@ -10495,6 +11768,26 @@
       "underBar": true,
       "screen": "Draft"
      },
+     "draftDeleteLast": {
+      "id": 1,
+      "focus": {
+       "tag": "BODY",
+       "id": "",
+       "cls": "",
+       "aria": null,
+       "txt": "Skip to main contentRepublicPolitical sandboxCareerOfficeSto",
+       "inMain": false,
+       "inRail": false,
+       "inDialog": false,
+       "fv": false,
+       "ring": false,
+       "connected": true,
+       "inVp": false,
+       "underBar": true,
+       "screen": "Draft"
+      },
+      "left": 0
+     },
      "draftNew": {
       "tag": "BODY",
       "id": "",
@@ -10555,10 +11848,10 @@
      },
      {
       "label": "final",
-      "saveLen": 683255,
-      "saveHash": "8a8a6c94",
+      "saveLen": 683109,
+      "saveHash": "674adaa1",
       "rng": 171745182,
-      "viewHash": "5e4a9748",
+      "viewHash": "e43fe0f2",
       "tab": "Draft"
      }
     ],
@@ -10601,6 +11894,12 @@
      }
     },
     "clips": {
+     "draftEditor": {
+      "mainOver": 0,
+      "viewOver": 0,
+      "own": [],
+      "anc": []
+     },
      "draftAnalysis": {
       "mainOver": 0,
       "viewOver": 0,
@@ -10626,6 +11925,18 @@
       "anc": []
      },
      "laws": {
+      "mainOver": 0,
+      "viewOver": 0,
+      "own": [],
+      "anc": []
+     },
+     "lawsNoMatch": {
+      "mainOver": 0,
+      "viewOver": 0,
+      "own": [],
+      "anc": []
+     },
+     "draftLongSaved": {
       "mainOver": 0,
       "viewOver": 0,
       "own": [],
@@ -10808,6 +12119,27 @@
      "open": true,
      "rows": 1
     },
+    "stgAll": [
+     {
+      "title": "Classroom Capacity Act of the Current Se",
+      "spans": 5,
+      "clipped": [
+       "Hearing",
+       "Markup",
+       "Other chamber",
+       "Signature"
+      ],
+      "overlap": 0,
+      "inCard": true
+     },
+     {
+      "title": "Minimum Wage Act",
+      "spans": 5,
+      "clipped": [],
+      "overlap": 0,
+      "inCard": true
+     }
+    ],
     "division": "Names by recorded vote",
     "divisionFocus": {
      "tag": "SUMMARY",
@@ -10924,6 +12256,12 @@
      "focusId": "ch67-q",
      "rows": 6
     },
+    "lawsNoMatch": {
+     "val": "zzzz",
+     "active": true,
+     "count": 0,
+     "status": "Showing 0 of 6 laws · search: “zzzz”"
+    },
     "lawsChip": {
      "tag": "BUTTON",
      "id": "",
@@ -11024,6 +12362,28 @@
       "insideRow": true
      }
     ],
+    "deleteSteps": [
+     {
+      "id": 1,
+      "focus": {
+       "tag": "BODY",
+       "id": "",
+       "cls": "",
+       "aria": null,
+       "txt": "Skip to main contentRepublicPolitical sandboxCareerOfficeSto",
+       "inMain": false,
+       "inRail": false,
+       "inDialog": false,
+       "fv": false,
+       "ring": false,
+       "connected": true,
+       "inVp": false,
+       "underBar": true,
+       "screen": "Draft"
+      },
+      "left": 0
+     }
+    ],
     "acceptPresent": true,
     "acceptState": {
      "bad": 1,
@@ -11032,12 +12392,52 @@
     },
     "finalSig": {
      "label": "final",
-     "saveLen": 683255,
-     "saveHash": "8a8a6c94",
+     "saveLen": 683109,
+     "saveHash": "674adaa1",
      "rng": 171745182,
-     "viewHash": "5e4a9748",
+     "viewHash": "e43fe0f2",
      "tab": "Draft"
-    }
+    },
+    "longSavedFocus": {
+     "tag": "BODY",
+     "id": "",
+     "cls": "",
+     "aria": null,
+     "txt": "Skip to main contentRepublicPolitical sandboxCareerOfficeSto",
+     "inMain": false,
+     "inRail": false,
+     "inDialog": false,
+     "fv": false,
+     "ring": false,
+     "connected": true,
+     "inVp": false,
+     "underBar": true,
+     "screen": "Draft"
+    },
+    "longSavedRows": [
+     {
+      "openNow": true,
+      "rowH": 104,
+      "btns": [
+       {
+        "txt": "Open",
+        "top": 1053,
+        "bottom": 1096,
+        "left": 888,
+        "right": 962
+       },
+       {
+        "txt": "Delete",
+        "top": 1096,
+        "bottom": 1138,
+        "left": 888,
+        "right": 973
+       }
+      ],
+      "sameLine": false,
+      "insideRow": true
+     }
+    ]
    },
    "after": {
     "cfg": "1440x900-ts125",
@@ -11396,6 +12796,26 @@
       "underBar": false,
       "screen": "Draft"
      },
+     "draftDeleteLast": {
+      "id": 1,
+      "focus": {
+       "tag": "BUTTON",
+       "id": "",
+       "cls": "s",
+       "aria": null,
+       "txt": "New draft",
+       "inMain": true,
+       "inRail": false,
+       "inDialog": false,
+       "fv": true,
+       "ring": true,
+       "connected": true,
+       "inVp": true,
+       "underBar": false,
+       "screen": "Draft"
+      },
+      "left": 0
+     },
      "draftNew": {
       "tag": "INPUT",
       "id": "ttl",
@@ -11456,10 +12876,10 @@
      },
      {
       "label": "final",
-      "saveLen": 683255,
-      "saveHash": "8a8a6c94",
+      "saveLen": 683109,
+      "saveHash": "674adaa1",
       "rng": 171745182,
-      "viewHash": "5e4a9748",
+      "viewHash": "e43fe0f2",
       "tab": "Draft"
      }
     ],
@@ -11502,6 +12922,12 @@
      }
     },
     "clips": {
+     "draftEditor": {
+      "mainOver": 0,
+      "viewOver": 0,
+      "own": [],
+      "anc": []
+     },
      "draftAnalysis": {
       "mainOver": 0,
       "viewOver": 0,
@@ -11527,6 +12953,18 @@
       "anc": []
      },
      "laws": {
+      "mainOver": 0,
+      "viewOver": 0,
+      "own": [],
+      "anc": []
+     },
+     "lawsNoMatch": {
+      "mainOver": 0,
+      "viewOver": 0,
+      "own": [],
+      "anc": []
+     },
+     "draftLongSaved": {
       "mainOver": 0,
       "viewOver": 0,
       "own": [],
@@ -11704,6 +13142,22 @@
      "open": true,
      "rows": 1
     },
+    "stgAll": [
+     {
+      "title": "Classroom Capacity Act of the Current Se",
+      "spans": 5,
+      "clipped": [],
+      "overlap": 0,
+      "inCard": true
+     },
+     {
+      "title": "Minimum Wage Act",
+      "spans": 5,
+      "clipped": [],
+      "overlap": 0,
+      "inCard": true
+     }
+    ],
     "division": "Names by recorded vote",
     "divisionFocus": {
      "tag": "SUMMARY",
@@ -11820,6 +13274,12 @@
      "focusId": "ch67-q",
      "rows": 6
     },
+    "lawsNoMatch": {
+     "val": "zzzz",
+     "active": true,
+     "count": 0,
+     "status": "Showing 0 of 6 laws · search: “zzzz”"
+    },
     "lawsChip": {
      "tag": "BUTTON",
      "id": "",
@@ -11920,6 +13380,28 @@
       "insideRow": true
      }
     ],
+    "deleteSteps": [
+     {
+      "id": 1,
+      "focus": {
+       "tag": "BUTTON",
+       "id": "",
+       "cls": "s",
+       "aria": null,
+       "txt": "New draft",
+       "inMain": true,
+       "inRail": false,
+       "inDialog": false,
+       "fv": true,
+       "ring": true,
+       "connected": true,
+       "inVp": true,
+       "underBar": false,
+       "screen": "Draft"
+      },
+      "left": 0
+     }
+    ],
     "acceptPresent": true,
     "acceptState": {
      "bad": 1,
@@ -11928,12 +13410,52 @@
     },
     "finalSig": {
      "label": "final",
-     "saveLen": 683255,
-     "saveHash": "8a8a6c94",
+     "saveLen": 683109,
+     "saveHash": "674adaa1",
      "rng": 171745182,
-     "viewHash": "5e4a9748",
+     "viewHash": "e43fe0f2",
      "tab": "Draft"
-    }
+    },
+    "longSavedFocus": {
+     "tag": "BUTTON",
+     "id": "",
+     "cls": "s",
+     "aria": null,
+     "txt": "Open",
+     "inMain": true,
+     "inRail": false,
+     "inDialog": false,
+     "fv": true,
+     "ring": true,
+     "connected": true,
+     "inVp": true,
+     "underBar": false,
+     "screen": "Draft"
+    },
+    "longSavedRows": [
+     {
+      "openNow": true,
+      "rowH": 72,
+      "btns": [
+       {
+        "txt": "Open",
+        "top": 507,
+        "bottom": 550,
+        "left": 887,
+        "right": 961
+       },
+       {
+        "txt": "Delete",
+        "top": 507,
+        "bottom": 550,
+        "left": 965,
+        "right": 1050
+       }
+      ],
+      "sameLine": true,
+      "insideRow": true
+     }
+    ]
    }
   }
  }
