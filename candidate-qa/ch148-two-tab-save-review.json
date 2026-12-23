@@ -1,0 +1,171 @@
+{
+  "schema": "republic.ch148.two-tab-save-review/1",
+  "testedHead": "a01db1d0d9177f42245a530c5608ac7f399e2c2e",
+  "root": "D:\\Documents\\Republic\\Republic-worktrees\\freebuff-ch146-save-performance-1222\\desktop-preview",
+  "package": {
+    "root": "D:\\Documents\\Republic\\Republic-worktrees\\freebuff-ch146-save-performance-1222\\desktop-preview",
+    "inventoryPin": "8bec4904435e83e459e0104193a645a4b8e40e491d58cf87d099b41ab7fc2046",
+    "inventoryPinValid": true,
+    "inventoryEntries": 2083,
+    "staleInventoryEntries": [],
+    "files": {
+      "index.html": "ae2eb8b5481313911fae4b0fb1066e257dde1dba708aff3ff8891b405778a911",
+      "src/sim.js": "35c1c309c805586b594259f374b08b5f86e89b355f4c0f0157bf30860ee05c65",
+      "src/save-store.js": "adce5db52f2984c8d7f6deabe59bf566ef896e1d96c7b8429d4fcbd4f4f0b8ef",
+      "src/save-browser.js": "bc57494e103d80e2b0b26c09e5166e982630ed101d7d59cfcef1c61674729c08",
+      "src/save-worker.js": "173838c4a8d05604b6f8f497cac5efbcf7ece040add598df20fa0ffa547dac18",
+      "src/pack.js": "7ff6203198ec325e922b591447c5447511ccdb32bd6d2044dec6d4405d8e778c",
+      "src/menu.js": "947bb0daea01092af2b317b68b1dec55344f26c6e7794652c8a80f57abdc147a",
+      "src/main.js": "355cb835ad92c074a614ed08872931127b2b0d1c23f21feb658e37d6a4fca903"
+    }
+  },
+  "generatedAt": "2026-12-23T04:26:26.386Z",
+  "platform": "win32",
+  "node": "v26.14.0",
+  "results": {
+    "initial": {
+      "emptyBothTabs": true,
+      "worker": true,
+      "idb": true
+    },
+    "tab1FirstSave": {
+      "autosaveRevision": 1,
+      "slot1Revision": 1,
+      "slot1Hash": "674f9925be64efd5e1572333f53c3ab14632130779acf6cbcd36b1cb55808e1b",
+      "slot1Name": "First Tabber",
+      "tab1Hash": "674f9925be64efd5e1572333f53c3ab14632130779acf6cbcd36b1cb55808e1b",
+      "quarter": 1,
+      "r": -577110866
+    },
+    "archiveRefresh": {
+      "metas": {
+        "1": "First Tabber",
+        "2": null,
+        "A": "First Tabber"
+      },
+      "cards": [
+        "Autosave: First TabberState Representative · Ohio · Q2 2027 · 50% approvalAutosave · saved 12/19/2026",
+        "Slot 1: First TabberState Representative · Ohio · Q2 2027 · 50% approvalSlot 1 · saved 12/19/2026",
+        "Slot 2: Slot 2Empty",
+        "Slot 3: Slot 3Empty"
+      ]
+    },
+    "autosaveConflict": {
+      "refused": true,
+      "notice": "This slot may have changed in another tab. Your current career is still open. Export it or save to another slot before loading the newer save; retrying this slot will not overwrite it.",
+      "previousRecordPreserved": true,
+      "refreshedLabel": "First Tabber",
+      "liveQuarter": 1,
+      "liveHash": "42a022291fef1f58c8daa7affd521009d24634a1d6281640cf76963cf59c19f4"
+    },
+    "sameSlotConflict": {
+      "refused": true,
+      "notice": "This slot may have changed in another tab. Your current career is still open. Export it or save to another slot before loading the newer save; retrying this slot will not overwrite it.",
+      "visibleNotice": "Large-career storage preview · IndexedDB · No pending writesSlot 1: This slot may have changed in another tab. Your current career is still open. Export it or save to another slot before loading the newer save; retrying this slot will not overwrite it.Autosave: This slot may have changed in another tab. Your current career is still open. Export it or save to another slot before loading the newer save; retrying this slot will not overwrite it.Export current career",
+      "refreshedLabel": "First Tabber",
+      "slot1Preserved": true,
+      "liveCareerKept": true
+    },
+    "differentSlotSave": {
+      "slot2Revision": 1,
+      "slot2Name": "Second Tabber",
+      "slot2Hash": "42a022291fef1f58c8daa7affd521009d24634a1d6281640cf76963cf59c19f4",
+      "matchesLiveTab2": true,
+      "autosavePreserved": true,
+      "slot1Preserved": true,
+      "visibleNotice": "Large-career storage preview · IndexedDB · No pending writesSlot 1: This slot may have changed in another tab. Your current career is still open. Export it or save to another slot before loading the newer save; retrying this slot will not overwrite it.Autosave: This slot may have changed in another tab. Your current career is still open. Export it or save to another slot before loading the newer save; retrying this slot will not overwrite it.Export current career"
+    },
+    "tab2ReloadContinue": {
+      "menuLabels": [
+        [
+          "A",
+          "First Tabber"
+        ],
+        [
+          "1",
+          "First Tabber"
+        ],
+        [
+          "2",
+          "Second Tabber"
+        ],
+        [
+          "3",
+          null
+        ]
+      ],
+      "continueButton": "ContinueSecond Tabber · State Representative · Q2 2027→",
+      "loaded": {
+        "q": 1,
+        "name": "Second Tabber",
+        "exact": true,
+        "rng": true
+      }
+    },
+    "reverseConflict": {
+      "refused": true,
+      "notice": "This slot may have changed in another tab. Your current career is still open. Export it or save to another slot before loading the newer save; retrying this slot will not overwrite it.",
+      "refreshedLabel": "Second Tabber",
+      "slot2Preserved": true
+    },
+    "tab1DifferentSlotSave": {
+      "slot3Revision": 1,
+      "slot3Name": "First Tabber",
+      "slot3Hash": "674f9925be64efd5e1572333f53c3ab14632130779acf6cbcd36b1cb55808e1b",
+      "matchesLiveTab1": true,
+      "slot1Preserved": true,
+      "visibleNotice": "Large-career storage preview · IndexedDB · No pending writesSlot 2: This slot may have changed in another tab. Your current career is still open. Export it or save to another slot before loading the newer save; retrying this slot will not overwrite it.Export current career"
+    },
+    "tab1ReloadContinue": {
+      "menuLabels": [
+        [
+          "A",
+          "First Tabber"
+        ],
+        [
+          "1",
+          "First Tabber"
+        ],
+        [
+          "2",
+          "Second Tabber"
+        ],
+        [
+          "3",
+          "First Tabber"
+        ]
+      ],
+      "continueButton": "ContinueFirst Tabber · State Representative · Q2 2027→",
+      "loaded": {
+        "q": 1,
+        "name": "First Tabber",
+        "exact": true,
+        "rng": true
+      }
+    },
+    "finalRecords": {
+      "1": {
+        "revision": 1,
+        "name": "First Tabber",
+        "hash": "674f9925be64efd5e1572333f53c3ab14632130779acf6cbcd36b1cb55808e1b"
+      },
+      "2": {
+        "revision": 1,
+        "name": "Second Tabber",
+        "hash": "42a022291fef1f58c8daa7affd521009d24634a1d6281640cf76963cf59c19f4"
+      },
+      "3": {
+        "revision": 1,
+        "name": "First Tabber",
+        "hash": "674f9925be64efd5e1572333f53c3ab14632130779acf6cbcd36b1cb55808e1b"
+      },
+      "A": {
+        "revision": 1,
+        "name": "First Tabber",
+        "hash": "674f9925be64efd5e1572333f53c3ab14632130779acf6cbcd36b1cb55808e1b"
+      }
+    },
+    "errors": []
+  },
+  "ok": true
+}
