@@ -831,3 +831,9 @@
 .payroll-retained { min-width: 0; overflow-wrap: anywhere; }
 .payroll-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; padding: 9px 0; border-top: 1px solid #657c8e55; }
 .payroll-row small { display: block; font-variant-numeric: tabular-nums; }
+
+/* CH153: the office brief answers "can I run, and what do I do about it?" first. The declare / raise-money / collect-signatures
+   row used to come after every fact and checklist, a screen or more below the heading. It now follows the one-line summary. */
+.elw .el-detail{display:flex;flex-direction:column}
+.elw .el-detail>.el-detail-grid,.elw .el-detail>.el-leader-reply{order:1}
+.elw .el-detail>.el-detail-act{order:0;margin-top:10px;margin-bottom:6px;padding-top:0;border-top:0;padding-bottom:12px;border-bottom:1px solid var(--el-line)}
