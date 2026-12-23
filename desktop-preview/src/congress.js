@@ -303,7 +303,7 @@ function procTick(){G.slots={};
  for(const b of G.bills)if(b.st=="calendar"&&b.carry)carryWhip(b,b.ch);
  dischargeStep();
  CHALL.forEach(schedule);
- for(const b of [...G.bills]){if(b.st=="committee"){b.age++;stepCommittee(b)}else if(b.st=="calendar"){if(b.sched)floor(b);else if(b.fv&&b.fv>G.n.q){}else{b.cal++;if(b.cal==1||b.cal==5)log(b,b.ch,"calendar",`Not scheduled: ${leaderWhy(b)}`);if(b.cal>8)kill(b,b.ch,`Never reached the floor: ${leaderWhy(b)}`)}}
+ for(const b of [...G.bills]){if(b.st=="committee"){b.age++;stepCommittee(b)}else if(b.st=="calendar"){if(b.sched)floor(b);else if(b.fv&&b.fv>G.n.q){}else{b.cal++;if(b.cal==1||b.cal==5)log(b,b.ch,"calendar",`Not scheduled: ${leaderWhy(b)}`);if(b.cal==1&&b.idle&&typeof calendarNote=="function")calendarNote(b);if(b.cal>8)kill(b,b.ch,`Never reached the floor: ${leaderWhy(b)}`)}}
   else if(b.st=="conference")conference(b);else if(b.st=="exec")execStep(b)}
  mergeTwins()
  pruneOtherStateLaws()
