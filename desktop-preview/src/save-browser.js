@@ -21,11 +21,21 @@ function saveBrowserStatusH(){const problems=Object.entries(SB.errors),pending=S
 function saveBrowserRemember(k,record){SB.metas[k]=record?saveMetaFrom(record.text,record.meta):null}
 async function saveBrowserInit(){
  if(!SB.enabled)return;
- SB.busy="Reading saved careers";render();
+ // main.js marks the first paint as busy before this runs; standalone callers still get the busy screen.
+ if(SB.busy!=="Reading saved careers"){SB.busy="Reading saved careers";render();}
  try{
   let legacy=null;try{legacy=globalThis.localStorage}catch(e){}
   SB.store=RepublicSaveStore.create({idb:globalThis.indexedDB,legacy,decodeLegacy:unpackText,requireObserved:true});
-  await Promise.all(["A","1","2","3"].map(async k=>{try{saveBrowserRemember(k,await SB.store.read(k))}catch(e){SB.metas[k]={bad:1};SB.errors[k]="Storage could not be read. Your previous data has not been overwritten."}}));
+  const slots=["A","1","2","3"];
+  if(typeof SB.store.readBatch==="function"){
+   try{
+    const batch=await SB.store.readBatch(slots);
+    for(const k of slots){
+     if(batch.errors[k]){SB.metas[k]={bad:1};SB.errors[k]="Storage could not be read. Your previous data has not been overwritten."}
+     else saveBrowserRemember(k,batch.results[k]);
+    }
+   }catch(e){for(const k of slots){SB.metas[k]={bad:1};SB.errors[k]="Storage could not be read. Your previous data has not been overwritten."}}
+  }else await Promise.all(slots.map(async k=>{try{saveBrowserRemember(k,await SB.store.read(k))}catch(e){SB.metas[k]={bad:1};SB.errors[k]="Storage could not be read. Your previous data has not been overwritten."}}));
  }catch(e){for(const k of ["A","1","2","3"]){SB.metas[k]={bad:1};SB.errors[k]="Storage is unavailable."}}
  finally{SB.ready=true;SB.busy="";render()}
  window.addEventListener("beforeunload",e=>{if(SB.pending||SBUnsavedImports.has(G)||SBUnsavedAutosaves.has(G)){e.preventDefault();e.returnValue=""}});
@@ -110,24 +120,33 @@ async function saveBrowserWrite(k,q){
  }finally{SB.pending--;if(!SB.busy)render()}
 }
 // Continue is offered from menu metadata. Re-read all slots before acting on it.
-async function saveBrowserRefreshArchive(){
+async function saveBrowserRefreshArchive(showBusy=true){
  if(G||SB.busy||SB.pending||!SB.ready||!SB.store)return null;
- SB.busy="Refreshing saved careers";render();
- const records=Object.create(null);let failed=false;
+ SB.busy="Refreshing saved careers";if(showBusy)render();
+ const records=Object.create(null),slots=["A","1","2","3"];let failed=false;
  try{
-  await Promise.all(["A","1","2","3"].map(async k=>{
+  if(typeof SB.store.peekBatch==="function"){
+   try{
+    const batch=await SB.store.peekBatch(slots);
+    for(const k of slots){
+     if(batch.errors[k]){failed=true;SB.metas[k]={bad:1};SB.errors[k]="Storage could not be read. Retry before continuing."}
+     else{records[k]=batch.results[k];saveBrowserRemember(k,records[k]);delete SB.errors[k]}
+    }
+   }catch(e){failed=true;for(const k of slots){SB.metas[k]={bad:1};SB.errors[k]="Storage could not be read. Retry before continuing."}}
+  }else await Promise.all(slots.map(async k=>{
    try{records[k]=await SB.store.peek(k);saveBrowserRemember(k,records[k]);delete SB.errors[k]}
    catch(e){failed=true;SB.metas[k]={bad:1};SB.errors[k]="Storage could not be read. Retry before continuing."}
   }));
   if(failed){SB.continueNotice="The archive could not be refreshed. Retry from Load career before continuing.";return null}
   return records;
- }finally{SB.busy="";render()}
+ }finally{SB.busy="";if(showBusy)render()}
 }
 async function saveBrowserContinue(){
  if(G||SB.busy||SB.pending)return false;
  const shown=bestSlot(),before=shown&&JSON.stringify(shown);
- const records=await saveBrowserRefreshArchive();
- if(!records)return false;
+ // Continue is one load action: keep the menu painted until saveBrowserLoad shows its own busy screen.
+ const records=await saveBrowserRefreshArchive(false);
+ if(!records){render();return false}
  const newest=bestSlot();
  if(!newest){SB.continueNotice="No readable saved career was found.";render();return false}
  if(JSON.stringify(newest)!==before){
