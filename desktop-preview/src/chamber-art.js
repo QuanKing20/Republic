@@ -78,7 +78,7 @@
      ${live?elPrimaryBlock(C):""}
      ${live?elBriefFoldH("D",C,pwhy):""}
      ${live?elEndorseH("D",C):""}
-     ${live?elStaffH("D",C):""}
+     ${live?elStaffH("D",C):hqRetainedH(C)}
     </main>
     <aside class="ca-el-aside" aria-label="Race brief">
      ${live&&!openEdit?elFilingH("D",nx):""}
@@ -108,7 +108,7 @@
      ${live&&!openEdit?elFilingH("E",nx):""}
      ${elRecordH("E")}
      ${live?elEndorseH("E",C):""}
-     ${live?elStaffH("E",C):""}
+     ${live?elStaffH("E",C):hqRetainedH(C)}
      ${live?elContextH("E",C):elContextNoCampH("E")}
     </aside>
    </div>

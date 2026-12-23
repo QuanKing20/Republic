@@ -143,8 +143,8 @@ function elHeadB(C, poll) {
   return `<header class="el-head el-head-b"><div class="el-b-titleblock"><div class="el-overline">The ballot · Elections</div><h1>${live ? esc(elOfficeName(C.k)) : `The ${nx} election`}</h1><p class="el-sub">${esc(me.nm)} · ${live ? elPartyName() : esc(OFF())} · ${esc(sn(G.home))}</p></div><div class="el-b-folio"><div><span>Cycle</span><b>${nx}</b></div><div><span>Status</span><b>${esc(st.label)}</b></div><div><span>Filing</span><b>${filingOpen() ? "Open" : "Closed"}</b></div><div><span>Schedule</span><b>${G.cap} of ${slotMax()} slots</b></div></div></header>`;
 }
 function elHeadC(C, poll) {
-  const me = G.me, nx = NEXTY(), st = elStatus(C, nx), live = elLive(C), payroll = live ? hqPayroll(C) : 0;
-  return `<header class="el-head el-head-c"><div class="el-c-headline"><div><div class="el-overline">Campaign operations · ${nx} cycle · ${esc(sn(G.home))}</div><h1>${live ? esc(elOfficeName(C.k)) : `The ${nx} election`}</h1><p class="el-sub">${esc(me.nm)} · ${live ? elPartyName() : esc(OFF())}</p></div><span class="el-status-pill ${st.tone === "ok" ? "is-live" : ""}"><i aria-hidden="true"></i>${esc(st.label)}</span></div><dl class="el-c-metrics"><div><dt>Cycle</dt><dd>${nx}</dd></div><div><dt>Filing</dt><dd>${filingOpen() ? "Open" : "Closed"}</dd></div><div><dt>Schedule</dt><dd>${G.cap}/${slotMax()}</dd></div><div><dt>Campaign funds</dt><dd>${elMoney(G.cash)}</dd></div><div><dt>Quarterly payroll</dt><dd>${live ? elMoney(payroll) : "—"}</dd></div><div><dt>${C && C.ph === "prim" && C.ind !== me ? "Polling if nominated" : "Polling"}</dt><dd>${poll ? (C.k === "pres" ? `${poll.gp.ev} EV` : f1(poll.sh) + "%") : "—"}</dd></div></dl></header>`;
+  const me = G.me, nx = NEXTY(), st = elStatus(C, nx), live = elLive(C), payroll = C && !C.dead ? hqPayroll(C) : 0;
+  return `<header class="el-head el-head-c"><div class="el-c-headline"><div><div class="el-overline">Campaign operations · ${nx} cycle · ${esc(sn(G.home))}</div><h1>${live ? esc(elOfficeName(C.k)) : `The ${nx} election`}</h1><p class="el-sub">${esc(me.nm)} · ${live ? elPartyName() : esc(OFF())}</p></div><span class="el-status-pill ${st.tone === "ok" ? "is-live" : ""}"><i aria-hidden="true"></i>${esc(st.label)}</span></div><dl class="el-c-metrics"><div><dt>Cycle</dt><dd>${nx}</dd></div><div><dt>Filing</dt><dd>${filingOpen() ? "Open" : "Closed"}</dd></div><div><dt>Schedule</dt><dd>${G.cap}/${slotMax()}</dd></div><div><dt>Campaign funds</dt><dd>${elMoney(G.cash)}</dd></div><div><dt>Quarterly payroll</dt><dd>${live || payroll ? elMoney(payroll) : "—"}</dd></div><div><dt>${C && C.ph === "prim" && C.ind !== me ? "Polling if nominated" : "Polling"}</dt><dd>${poll ? (C.k === "pres" ? `${poll.gp.ev} EV` : f1(poll.sh) + "%") : "—"}</dd></div></dl></header>`;
 }
 function elNavH(v, live) {
   const links = [];
@@ -158,19 +158,18 @@ function elPrimaryBlock(C) {
   const me = G.me, pst = primShares(C, C.hop[me.p], me.p), pwhy = whyPrimary(C, me.p);
   return `<div class="el-primary-block">${primH(C, me, pst, pwhy)}</div>`;
 }
-function elPollH(v, C) {
-  const d = elPollData(C);
+function elPollH(v, C, d = elPollData(C)) {
   if (!d) return "";
   const me = G.me, pr = C.ph === "prim", pe = C.ind === me;
   const mv = (C.mv || []).map(m => `${esc(m[0])} ${m[1] > 0 ? "+" : ""}${f1(m[1])}`).join(" · ");
   let big, unit, sub, meter, label;
-  if (d.pres) { big = d.gp.ev; unit = "EV"; label = C.ind ? "Three-way model: your electoral votes" : pr ? "If nominated: projected electoral votes for your party" : "Projected: your party’s electoral votes"; sub = `${d.gp.tossups} in toss-up states · 270 to win`; meter = cl(d.gp.ev / 538 * 100, 0, 100); }
+  if (d.pres) { big = d.gp.ev; unit = "EV"; label = C.ind ? "Three-way model: your electoral votes" : pr ? "If nominated: projected electoral votes for your party" : "Projected: your party’s electoral votes"; sub = `${d.gp.tossups} in toss-up states · ${d.gp.majority} to win · ${f1(d.gp.nat)}% of decided voters nationwide`; meter = cl(d.gp.ev / d.gp.total * 100, 0, 100); }
   else { big = f1(d.sh) + "%"; unit = ""; label = C.ind ? "Three-way decided-voter model estimate" : pr ? "If you win the nomination: polling against the likely opponent" : "Polling estimate"; sub = C.ind ? "Three-way model · not a published poll" : `±${f1(d.moe)} points · two-party vote`; meter = cl(d.sh, 0, 100); }
-  const win = C.k === "pres" ? d.gp.ev >= 270 : C.ind ? d.sh >= 100 * Math.max(...Object.entries(d.p.V).filter(([k]) => k !== (pe ? "I" : me.p)).map(([, x]) => x)) : d.sh >= 50;
+  const win = C.k === "pres" ? d.gp.ev >= d.gp.majority : C.ind ? d.sh >= 100 * Math.max(...Object.entries(d.p.V).filter(([k]) => k !== (pe ? "I" : me.p)).map(([, x]) => x)) : d.sh >= 50;
   let extra = "";
   if (!C.ind && d.hist.filter(x => Number.isFinite(x[1])).length > 1) { const chartH = lineChart([{ n: "Polling", c: "#e1c17f", d: d.hist }], { min: 30, max: 70, h: 118, labels: d.hist.map(x => qlab(x[0])), title: "Polling trend" }); if (chartH && !/class="(onept|m viz-empty)"/.test(chartH)) extra += chartH; }
   if (C.prim && C.prim[me.p]) extra += `<div class="el-primary-result"><h3 class="el-subhead">${PN(me.p)} primary result</h3>${C.prim[me.p].rounds.map(r => `<div class="el-result-row"><small>${esc(r.n)}</small><span>${r.res.map(x => `${esc((who(x.id) || { nm: "?" }).nm)} ${f1(x.sh)}%`).join(" · ")}${r.drop ? ` <small>(${esc((who(r.drop[0]) || { nm: "" }).nm)} withdraws)</small>` : ""}</span></div>`).join("")}</div>`;
-  if (C.k === "pres" && d.gp) extra += `<div class="el-battlegrounds"><h3 class="el-subhead">Battleground states</h3>${d.gp.close.map(x => `<div class="el-bg-row"><span><b>${esc(sn(x[0]))}</b> <small>${f1(C.ind ? x[1] : me.p === "D" ? x[1] : 100 - x[1])}% · ${G.S[x[0]] ? ev(G.S[x[0]]) : 3} EV</small></span><span class="el-bg-act"><button type="button" class="s" onclick="adBuy('rec',1,'${x[0]}')">Ads $${adAmt(C, 1, x[0])}k</button> <button type="button" class="s" onclick="adBuy('att',0,'${x[0]}')">Attack $${adAmt(C, 0, x[0])}k</button></span></div>`).join("")}</div>`;
+  if (C.k === "pres" && d.gp) extra += `<div class="el-battlegrounds"><h3 class="el-subhead">Battleground states</h3>${d.gp.close.map(x => `<div class="el-bg-row"><span><b>${esc(sn(x[0]))}</b> <small>${f1(C.ind ? x[1] : me.p === "D" ? x[1] : 100 - x[1])}% · ${G.S[x[0]] ? ev(G.S[x[0]]) : 3} EV</small></span><span class="el-bg-act">${campaignAdButton(C,"rec",1,d.opp,x[0],"Ads ")} ${campaignAdButton(C,"att",0,d.opp,x[0],"Attack ")}</span></div>`).join("")}</div>`;
   const whyo = C.ind ? ` See Poll Watch for all candidates and undecided voters. ${esc(why((C.k === "pres" ? shareOf(C, { st: G.home, dl: G.S[G.home].lean, poll: 1 }) : d.p).P, me.p === "D" ? 1 : -1))}` : "";
   const note = C.ind ? "" : (mv ? `Since last quarter: ${mv}.` : "Little has moved since last quarter.");
   return `<section id="polling" class="el-panel el-poll ${elVClass(v)}" aria-labelledby="el-poll-title">${elPanelOpen(v, "el-poll", "The numbers", C.k === "pres" ? "National race" : "Polling", `${pr ? `<span class="el-live-dot">Polling if nominated</span>` : `<span class="el-live-dot ${win ? "is-up" : "is-down"}">${win ? "Ahead" : "Behind"}</span>`}`)}<div class="el-poll-top"><div><span class="el-kicker">${esc(label)}</span><div class="el-poll-figure"><b>${esc(big)}</b>${unit ? `<span>${esc(unit)}</span>` : ""}</div><small>${esc(sub)}</small></div><div class="el-poll-meter" role="img" aria-label="${esc(label)}: ${esc(big)}"><span style="width:${meter.toFixed(1)}%"></span><i style="left:50%"></i></div></div><p class="el-note el-poll-note">${note}${whyo ? " " + whyo : ""} Polls carry a margin of error and cannot see turnout or late deciders.</p>${extra}</section>`;
@@ -193,16 +192,16 @@ function elOpponentsH(v, C) {
   return `<section id="opponents" class="el-panel el-opponents ${elVClass(v)}" aria-labelledby="el-opp-title">${elPanelOpen(v, "el-opp", "The field", title, riv.length ? `${riv.length} named` : "No rivals named")}<div class="el-opp-list">${body}</div></section>`;
 }
 function elActionBlocks(C) {
-  const me = G.me, s = cs(C, me), opp = mainOpp(C), A = t => `$${adAmt(C, t, "nat")}k`;
+  const me = G.me, s = cs(C, me), opp = mainOpp(C), locks = campaignSchedule(C, s);
   const oppName = opp ? (opp.nm.split(" ")[1] || opp.nm) : "your opponent";
   return [
-    { id: "fund", group: "Money", title: "Fundraise", copy: "Calls and dinners · 1 slot. "+rushHint(), buttons: `<button type="button" onclick="fund()">Raise money</button>`, meta: "1 slot" },
-    { id: "rec", group: "Persuasion", title: "Record ads", copy: "Builds favorability; fades each quarter.", buttons: [0, 1, 2].map(t => `<button type="button" class="s" onclick="adBuy('rec',${t})">${A(t)}</button>`).join(""), meta: "Fades each quarter" },
-    { id: "att", group: "Persuasion", title: "Contrast ads", copy: `Hits ${oppName}’s weak point; backfires if none.`, buttons: [0, 1, 2].map(t => `<button type="button" class="s" onclick="adBuy('att',${t})">${A(t)}</button>`).join(""), meta: "Target the opponent" },
+    { id: "fund", group: "Money", title: "Fundraise", copy: "Calls and dinners · 1 slot. "+rushHint(), buttons: `<button type="button" onclick="fund()"${locks.slot}>Raise money</button>`, meta: "1 slot" },
+    { id: "rec", group: "Persuasion", title: "Record ads", copy: "Builds favorability; fades each quarter.", buttons: [0, 1, 2].map(t => campaignAdButton(C, "rec", t, opp)).join(""), meta: "Fades each quarter" },
+    { id: "att", group: "Persuasion", title: "Contrast ads", copy: `Hits ${oppName}’s weak point; backfires if none.`, buttons: [0, 1, 2].map(t => campaignAdButton(C, "att", t, opp)).join(""), meta: "Target the opponent" },
     { id: "field", group: "Field", title: "Field organization", copy: "Immediate ground points; 35% fades each quarter.", buttons: [0, 1, 2].map(t => fieldOfferButton(C,s,t)).join(""), meta: `${f1(s.gnd)} / 100 ground` },
-    { id: "appear", group: "Schedule", title: "Appearances", copy: "A day on trail (1 slot); coverage shown.", buttons: ["u", "s", "r"].map(b => `<button type="button" class="s" onclick="appear('${b}')">${b === "u" ? "City" : b === "s" ? "Suburbs" : "Rural"} <span class="el-cov">${Math.round(s.pr[b] * 100)}%</span></button>`).join(""), meta: "Current coverage" },
-    { id: "halls", group: "Schedule", title: "Town halls", copy: "1 slot: standing and concerns.", buttons: `<button type="button" class="s" onclick="outreach()">Hold town halls</button>`, meta: "Direct voter contact" },
-    { id: "debate", group: "Schedule", title: "Debate preparation", copy: `${s.prep}/2 done; 1 slot each. Q3 debate.`, buttons: `<button type="button" class="s" onclick="prepDebate()">Prepare</button>`, meta: "Debates: Q3" }
+    { id: "appear", group: "Schedule", title: "Appearances", copy: "A day on trail (1 slot); coverage shown.", buttons: ["u", "s", "r"].map(b => `<button type="button" class="s" onclick="appear('${b}')"${locks.slot}>${b === "u" ? "City" : b === "s" ? "Suburbs" : "Rural"} <span class="el-cov">${Math.round(s.pr[b] * 100)}%</span></button>`).join(""), meta: "Current coverage" },
+    { id: "halls", group: "Schedule", title: "Town halls", copy: "1 slot: standing and concerns.", buttons: `<button type="button" class="s" onclick="outreach()"${locks.slot}>Hold town halls</button>`, meta: "Direct voter contact" },
+    { id: "debate", group: "Schedule", title: "Debate preparation", copy: `${s.prep}/2 done; 1 slot each. Q3 debate.`, buttons: `<button type="button" class="s" onclick="prepDebate()"${locks.debate}>Prepare</button>`, meta: "Debates: Q3" }
   ];
 }
 function elActionsH(v, C) {
@@ -231,12 +230,12 @@ function elStaffH(v, C) {
     const q = hqQuote(r, C), on = !!HQ()[r], after = payroll + (on ? 0 : q.salary), can = funds + 1e-9 >= q.hire;
     return `<div class="el-role${on ? " on" : ""}"><div class="el-role-head"><b>${esc(HQN[r][0])}</b>${on ? `<span class="el-tag st-run">On staff</span>` : ""}</div><p>${esc(HQN[r][1])}</p>${hqStaffBio(r)}<dl><div><dt>Hire (one-time)</dt><dd>${elMoney(q.hire)}</dd></div><div><dt>Salary / quarter</dt><dd>${elMoney(q.salary)}</dd></div>${on ? "" : `<div><dt>Funds after hire</dt><dd>${can ? elMoney(funds - q.hire) : "Insufficient"}</dd></div><div><dt>New quarterly payroll</dt><dd>${elMoney(after)}</dd></div>`}</dl><div class="el-role-act"><button type="button" class="s" onclick="hqHire('${r}',${!on})" ${!on && !can ? "disabled" : ""}>${on ? "Let go" : "Hire — " + elMoney(q.hire)}</button>${!on && !can ? `<small class="el-note">Requires ${elMoney(q.hire - funds)} more.</small>` : !on && funds - q.hire < after ? `<small class="el-note el-warn-text">Funds remaining would not cover the next payroll.</small>` : ""}</div></div>`;
   }).join("");
-  return `<section id="finances" class="el-panel el-staff ${elVClass(v)}" aria-labelledby="el-staff-title">${elPanelOpen(v, "el-staff", "Headquarters", "Campaign staff", `${elMoney(payroll)} / quarter`, "ok")}<div class="el-staff-sum"><div><span>Funds available</span><b>${elMoney(funds)}</b></div><div><span>Quarterly payroll</span><b>${elMoney(payroll)}</b></div><div><span>Annualized payroll</span><b>${elMoney(payroll * 4)}</b></div></div><p class="el-note">Hiring costs are one-time charges. Salaries are recurring each quarter. ${payroll ? `Current funds cover ${Math.floor(funds / payroll)} full payroll quarter${Math.floor(funds / payroll) == 1 ? "" : "s"} before other expenses.` : "No recurring staff expenses yet."} Unaffordable staff leave.</p><div class="el-roles">${rows}</div></section>`;
+  return `<section id="finances" class="el-panel el-staff ${elVClass(v)}" aria-labelledby="el-staff-title">${elPanelOpen(v, "el-staff", "Headquarters", "Campaign staff", `${elMoney(payroll)} / quarter`, "ok")}<div class="el-staff-sum"><div><span>Funds available</span><b>${elMoney(funds)}</b></div><div><span>Quarterly payroll</span><b>${elMoney(payroll)}</b></div><div><span>Annualized payroll</span><b>${elMoney(payroll * 4)}</b></div></div><p class="el-note">Hiring costs are one-time charges. Salaries are recurring each quarter. ${payroll ? `Current funds cover ${Math.floor(funds / payroll)} full payroll quarter${Math.floor(funds / payroll) == 1 ? "" : "s"} before other expenses.` : "No recurring staff expenses yet."} Unaffordable staff leave.</p>${hqForecastH(C)}<div class="el-roles">${rows}</div></section>`;
 }
 function elEndorseH(v, C) {
   const s = cs(C, G.me), targets = endTargets();
-  const rows = targets.length ? targets.map(t => { const m = who(t.id); return `<div class="el-endorse-row"><div class="studio-endorser">${m?`<button class="lnk studio-endorser-face" aria-label="Open profile of ${esc(t.nm)}" onclick="openPro(${t.id})">${portrait(m,32)}</button>`:""}<span><b>${esc(t.nm)}</b><small>${esc(t.t)} · ${esc(m ? relLbl(m) : "")} · <span class="${m && endYes(m) ? "el-ok-text" : "el-warn-text"}">${m ? esc(endStatus(m)) : "Unknown"}</span></small></span></div><button type="button" class="s" ${endRival(C,m)?"disabled":""} onclick="askEnd(${t.id})" title="Endorsements add standing with a political network.">Ask</button></div>`; }).join("") : `<p class="el-empty">No one else to ask right now.</p>`;
-  return `<section id="coalition" class="el-panel el-endorse ${elVClass(v)}" aria-labelledby="el-endorse-title">${elPanelOpen(v, "el-endorse", "Coalition", "Endorsements", `${f1(s.end)} points banked`, "ok")}<p class="el-note">Friendly leaders and colleagues can add standing. Ask adds a political network; a refusal can cool the relationship.</p><div class="el-endorse-list">${rows}</div></section>`;
+  const rows = targets.length ? targets.map(t => { const m = who(t.id); return `<div class="el-endorse-row"><div class="studio-endorser">${m?`<button class="lnk studio-endorser-face" aria-label="Open profile of ${esc(t.nm)}" onclick="openPro(${t.id})">${portrait(m,32)}</button>`:""}<span><b>${esc(t.nm)}</b><small>${esc(t.t)} · ${esc(m ? relLbl(m) : "")} · <span class="${m && endYes(m) ? "el-ok-text" : "el-warn-text"}">${m ? esc(endStatus(m)) : "Unknown"}</span></small></span></div>${endAskH(C,t.id)}</div>`; }).join("") : `<p class="el-empty">No one else to ask right now.</p>`;
+  return `<section id="coalition" class="el-panel el-endorse ${elVClass(v)}" aria-labelledby="el-endorse-title">${elPanelOpen(v, "el-endorse", "Coalition", "Endorsements", `${f1(s.end)} points banked`, "ok")}<p class="el-note">Friendly leaders and colleagues can add standing. Close allies take no time. A refusal can cool the relationship.</p><div class="el-endorse-list">${rows}</div></section>`;
 }
 function elRecordH(v) {
   const me = G.me, acc = me.acc || [], pm = promises(), eff = Object.keys(me.eff || {}).filter(k => !acc.some(a => a.iss.includes(k))), first = G.off < 0 && !!me.cit && !me.held;
@@ -284,8 +283,8 @@ function elContextNoCampH(v) {
 }
 function elOfficialTop() { const h = typeof officialH === "function" ? officialH() : ""; return h ? `<div class="el-official">${h}</div>` : ""; }
 function elFinanceC(C) {
-  const live = elLive(C), payroll = live ? hqPayroll(C) : 0, funds = G.cash, runway = payroll > 0 ? Math.floor(funds / payroll) : null;
-  return `<section class="el-panel el-c-finance el-v-c" aria-labelledby="el-finance-title"><header class="el-ph"><div class="el-ph-t"><span class="el-kicker">Resource picture</span><h2 id="el-finance-title">Finances</h2></div></header><dl class="el-c-fin"><div><dt>Cash on hand</dt><dd>${elMoney(funds)}</dd></div><div><dt>Quarterly payroll</dt><dd>${live ? elMoney(payroll) : "—"}</dd></div><div><dt>Payroll runway</dt><dd>${runway == null ? "No staff cost" : runway + " quarter" + (runway === 1 ? "" : "s")}</dd></div><div><dt>Schedule slots</dt><dd>${G.cap} / ${slotMax()}</dd></div></dl><p class="el-note">${live ? "Staff and advertising draw on campaign funds. A paid ad buy costs from " + `$${adAmt(C, 0, "nat")}k.` : "Fundraising builds the campaign account before filing."}</p></section>`;
+  const live = elLive(C), payroll = C && !C.dead ? hqPayroll(C) : 0, funds = G.cash, runway = payroll > 0 ? Math.floor(funds / payroll) : null;
+  return `<section class="el-panel el-c-finance el-v-c" aria-labelledby="el-finance-title"><header class="el-ph"><div class="el-ph-t"><span class="el-kicker">Resource picture</span><h2 id="el-finance-title">Finances</h2></div></header><dl class="el-c-fin"><div><dt>Cash on hand</dt><dd>${elMoney(funds)}</dd></div><div><dt>Quarterly payroll</dt><dd>${live || payroll ? elMoney(payroll) : "—"}</dd></div><div><dt>Payroll runway</dt><dd>${runway == null ? "No staff cost" : runway + " quarter" + (runway === 1 ? "" : "s")}</dd></div><div><dt>Schedule slots</dt><dd>${G.cap} / ${slotMax()}</dd></div></dl><p class="el-note">${live ? "Staff and advertising draw on campaign funds. A paid ad buy costs from " + `$${adAmt(C, 0, "nat")}k.` : payroll ? "Retained staff are still paid. Release them below to reduce costs." : "Fundraising builds the campaign account before filing."}</p></section>`;
 }
 // ---------------------------------------------------------------------------------------------------- three compositions
 function elDesignA() {
@@ -298,12 +297,12 @@ function elDesignA() {
     <main class="el-a-main">
      ${elOfficialTop()}
      ${filingInMain ? elFilingH("A", nx) : ""}
-     ${live ? elPollH("A", C) : ""}
+     ${live ? elPollH("A", C, poll) : ""}
      ${live ? elActionsH("A", C) : ""}
      ${live ? elPrimaryBlock(C) : ""}
      ${live ? elBriefFoldH("A", C, pwhy) : ""}
      ${live ? elEndorseH("A", C) : ""}
-     ${live ? elStaffH("A", C) : ""}
+     ${live ? elStaffH("A", C) : hqRetainedH(C)}
     </main>
     <aside class="el-a-aside" aria-label="Race brief">
      ${live ? elOpponentsH("A", C) : ""}
@@ -325,12 +324,12 @@ function elDesignB() {
      <main class="el-b-reading">
       ${elOfficialTop()}
       ${filingInMain ? elFilingH("B", nx) : ""}
-      ${live ? `<div class="el-b-spread">${elPollH("B", C)}${elOpponentsH("B", C)}</div>` : ""}
+      ${live ? `<div class="el-b-spread">${elPollH("B", C, poll)}${elOpponentsH("B", C)}</div>` : ""}
       ${live ? elPrimaryBlock(C) : ""}
       ${live ? elActionsH("B", C) : ""}
       ${live ? elBriefFoldH("B", C, pwhy) : ""}
       ${live ? elEndorseH("B", C) : ""}
-      ${live ? elStaffH("B", C) : ""}
+      ${live ? elStaffH("B", C) : hqRetainedH(C)}
      </main>
      <aside class="el-b-rail" aria-label="Ballot and record">
       ${live && !openEdit ? elFilingH("B", nx) : ""}
@@ -351,7 +350,7 @@ function elDesignC() {
     <main class="el-c-main">
      ${elOfficialTop()}
      ${filingInMain ? elFilingH("C", nx) : ""}
-     ${live ? `<div class="el-c-duo">${elPollH("C", C)}${elOpponentsH("C", C)}</div>` : ""}
+     ${live ? `<div class="el-c-duo">${elPollH("C", C, poll)}${elOpponentsH("C", C)}</div>` : ""}
      ${live ? elActionsH("C", C) : ""}
      ${live ? elPrimaryBlock(C) : ""}
      ${live ? elBriefFoldH("C", C, pwhy) : ""}
@@ -361,7 +360,7 @@ function elDesignC() {
      ${live && !openEdit ? elFilingH("C", nx) : ""}
      ${elFinanceC(C)}
      ${live ? elEndorseH("C", C) : ""}
-     ${live ? elStaffH("C", C) : ""}
+     ${live ? elStaffH("C", C) : hqRetainedH(C)}
      ${elRecordH("C")}
     </aside>
    </div>

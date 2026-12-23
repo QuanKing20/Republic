@@ -19,7 +19,28 @@ function saveBrowserStatusH(){const problems=Object.entries(SB.errors),pending=S
  // Only expose storage status in the archive/menu or while a write/error needs attention.
  if(G&&!MN.on&&!pending&&!problems.length)return notice;
  return notice+refreshed+'<div class="c" role="'+(problems.length?"alert":"status")+'" style="margin:8px 12px"><small>Large-career storage preview · IndexedDB'+(pending?" · "+pending+" save"+(pending===1?"":"s")+" pending":" · No pending writes")+'</small>'+problems.map(([k,m])=>'<p><b>'+esc(k==="A"?"Autosave":"Slot "+k)+':</b> '+esc(m)+'</p>').join("")+(problems.length&&G?'<button class="s" onclick="exportSave()">Export current career</button>':'')+'</div>'}
-function saveBrowserRemember(k,record){SB.metas[k]=record?saveMetaFrom(record.text,record.meta):null}
+// Bind menu choices to the displayed storage revision. Keep large snapshots out
+// of the menu cache. A failed semantic load only excludes that exact revision.
+const SBDisplayed=Object.create(null),SBUnreadable=Object.create(null);
+function saveBrowserVersion(record){
+ return !record?null:record.source==="legacy"?"legacy":(record.revision??0);
+}
+function saveBrowserRemember(k,record){
+ const version=saveBrowserVersion(record);
+ SBDisplayed[k]=version;
+ if(SBUnreadable[k]!==undefined&&SBUnreadable[k]===version){
+  SB.metas[k]={bad:1};return;
+ }
+ delete SBUnreadable[k];
+ SB.metas[k]=record?saveMetaFrom(record.text,record.meta):null;
+}
+function saveBrowserRejectLoad(k,reason){
+ SB.errors[k]=reason;
+ if(G&&MN.v==="ask"&&MN.ask==="load"){
+  MN.v="load";MN.ask=null;MN.saveError="";
+ }
+ return false;
+}
 async function saveBrowserInit(){
  if(!SB.enabled)return;
  // main.js marks the first paint as busy before this runs; standalone callers still get the busy screen.
@@ -98,11 +119,13 @@ async function saveBrowserWrite(k,q){
  SB.latest[k]=request;SB.pending++;
  try{
   const meta=JSON.parse(JSON.stringify(metaOf()));
-  await saveBrowserCommit(k,meta);
+  const committed=await saveBrowserCommit(k,meta);
   SBUnsavedImports.delete(career);
   const outstanding=SBUnsavedAutosaves.get(career);
   if(outstanding!==undefined&&request>=outstanding)SBUnsavedAutosaves.delete(career);
   SB.metas[k]=meta;
+  if(Number.isSafeInteger(committed?.revision))SBDisplayed[k]=committed.revision;
+  delete SBUnreadable[k];
   if(SB.latest[k]===request){delete SB.errors[k];if(k==="A"&&career===G){SVWARN=0;SVFAIL=""}if(!q&&career===G)msg="Saved to slot "+k+"."}
   return true;
  }catch(e){
@@ -132,11 +155,11 @@ async function saveBrowserRefreshArchive(showBusy=true){
     const batch=await SB.store.peekBatch(slots);
     for(const k of slots){
      if(batch.errors[k]){failed=true;SB.metas[k]={bad:1};SB.errors[k]="Storage could not be read. Retry before continuing."}
-     else{records[k]=batch.results[k];saveBrowserRemember(k,records[k]);delete SB.errors[k]}
+     else{records[k]=batch.results[k];saveBrowserRemember(k,records[k]);if(!SB.metas[k]?.bad)delete SB.errors[k]}
     }
    }catch(e){failed=true;for(const k of slots){SB.metas[k]={bad:1};SB.errors[k]="Storage could not be read. Retry before continuing."}}
   }else await Promise.all(slots.map(async k=>{
-   try{records[k]=await SB.store.peek(k);saveBrowserRemember(k,records[k]);delete SB.errors[k]}
+   try{records[k]=await SB.store.peek(k);saveBrowserRemember(k,records[k]);if(!SB.metas[k]?.bad)delete SB.errors[k]}
    catch(e){failed=true;SB.metas[k]={bad:1};SB.errors[k]="Storage could not be read. Retry before continuing."}
   }));
   if(failed){SB.continueNotice="The archive could not be refreshed. Retry from Load career before continuing.";return null}
@@ -146,7 +169,7 @@ async function saveBrowserRefreshArchive(showBusy=true){
 }
 async function saveBrowserContinue(){
  if(G||SB.busy||SB.pending)return false;
- const view=MN.v,shown=bestSlot(),before=shown&&JSON.stringify(shown);
+ const view=MN.v,shown=bestSlot(),before=shown&&JSON.stringify(shown),version=shown&&SBDisplayed[shown[0]];
  // Continue is one load action: keep the menu painted until saveBrowserLoad shows its own busy screen.
  const records=await saveBrowserRefreshArchive(false);
  if(!records){render();return false}
@@ -154,7 +177,7 @@ async function saveBrowserContinue(){
  if(G||MN.v!==view||SB.pending||SB.busy){render();return false}
  const newest=bestSlot();
  if(!newest){SB.continueNotice="No readable saved career was found.";render();return false}
- if(JSON.stringify(newest)!==before){
+ if(JSON.stringify(newest)!==before||(version!==undefined&&version!==SBDisplayed[newest[0]])){
   SB.continueNotice="Newer saved career or changed archive found. Review the updated label and select Continue again.";
   render();return false;
  }
@@ -169,12 +192,23 @@ async function saveBrowserLoad(k,expected){
  SB.busy="Loading career";render();
  try{
   const record=await SB.store.read(k,{observe:false});
-  if(!record){SB.store.forget(k);SB.metas[k]=null;SB.errors[k]="That slot is empty.";return false}
+  if(!record){SB.store.forget(k);saveBrowserRemember(k,null);return saveBrowserRejectLoad(k,"That slot is empty.")}
   if(expected&&(record.text!==expected.text||record.revision!==expected.revision||JSON.stringify(record.meta)!==JSON.stringify(expected.meta))){SB.store.forget(k);saveBrowserRemember(k,record);SB.continueNotice="Saved career changed again. Review the updated label and select Continue again.";return false}
-  if(!loadText(record.text)){SB.store.forget(k);SB.errors[k]="That save could not be read; your current career is untouched.";return false}
+  if(!expected&&SBDisplayed[k]!==undefined&&
+     (SBDisplayed[k]!==saveBrowserVersion(record)||
+      (!SB.metas[k]?.bad&&JSON.stringify(SB.metas[k])!==JSON.stringify(saveMetaFrom(record.text,record.meta))))){
+   SB.store.forget(k);saveBrowserRemember(k,record);
+   return saveBrowserRejectLoad(k,"This slot changed. Check the updated career and choose Load again. Nothing was replaced.");
+  }
+  if(!loadText(record.text)){
+   SB.store.forget(k);
+   if(Number.isSafeInteger(record.revision))SBUnreadable[k]=record.revision;
+   SB.metas[k]={bad:1};
+   return saveBrowserRejectLoad(k,"That save could not be opened. It is still stored. Choose a different save or import a backup.");
+  }
   SB.store.acknowledge(k,record);
   saveBrowserRemember(k,record);delete SB.errors[k];SB.continueNotice="";MN.on=0;tab="Office";PRO=null;MNU=0;msg="Loaded "+(k==="A"?"autosave":"slot "+k)+".";return true;
- }catch(e){SB.store.forget(k);SB.errors[k]="Storage could not be read; no older save was silently substituted.";return false}
+ }catch(e){SB.store.forget(k);return saveBrowserRejectLoad(k,"Storage could not be read. Your current career is unchanged.")}
  finally{SB.busy="";render()}
 }
 async function saveBrowserThenProceed(k){
