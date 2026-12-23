@@ -1,5 +1,7 @@
 "use strict";
 stApply();
+// Mark the first paint busy so startup does not paint the menu twice before saved careers load.
+if(typeof SB!=="undefined"&&SB.enabled&&!SB.ready)SB.busy="Reading saved careers";
 render();
 saveBrowserInit();
 document.addEventListener("keydown",onKey);
