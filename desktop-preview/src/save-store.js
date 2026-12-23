@@ -13,7 +13,9 @@ const RepublicSaveStore=(()=>{
     if(!idb){reject(Error("IndexedDB unavailable"));return}
     let done=false,req;
     const fail=e=>{if(!done){done=true;clearTimeout(timer);reject(e)}};
-    const timer=setTimeout(()=>fail(Error("Save database open timed out")),5000);
+    const timer=setTimeout(()=>{
+     const e=Error("Save database open timed out");e.name="SaveOpenTimeout";fail(e)
+    },5000);
     try{req=idb.open(name,1)}catch(e){fail(e);return}
     req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains("slots"))req.result.createObjectStore("slots")};
     req.onerror=()=>fail(req.error||Error("Save database could not open"));
