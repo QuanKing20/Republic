@@ -21,7 +21,7 @@ function readSafe(root,relative){
  const rel=path.relative(root,fs.realpathSync(p));if(!rel||rel.startsWith(".."+path.sep)||path.isAbsolute(rel)||!fs.statSync(p).isFile())throw Error("Unsafe profile file: "+relative);
  return fs.readFileSync(p)
 }
-const INVENTORY_SHA="52984b122ba6824a4d3dba55bf59f835a3a10f2d913171c52714dfe89e515638";
+const INVENTORY_SHA="a109ecf2c256813bb17a1add2201ca41ca9072d217e6cd8f1ed58fc80cf8b11a";
 // Included in the portable launcher at build time. All runtime bytes are
 // allowlisted at build time, then rechecked before binding the loopback port.
 function snapshot(root, profileDir) {
