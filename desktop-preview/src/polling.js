@@ -7,9 +7,10 @@ const PWF=[["Tri-County Research",1.2],["Capitol Survey Group",-1.0],["Midlands 
 const pwSeed=()=>G.home.charCodeAt(0)*31+G.home.charCodeAt(1)*7+((G.me&&G.me.nm)||"").length;
 const pwJob=()=>G.off>=0;
 const pwNum=(k)=>{const q=G.n.q,s=pwSeed();return hn(s+k,q*3.1)+hn(s+k*2,q*5.7+1)-1};
-function pwNid(){const C=G.camp,me=G.me;return cl(C&&!C.dead&&C.k?cs(C,me).nid:(me.nid!=null?me.nid:fame()),1,99)}
+const pwStock=()=>{const C=G.camp;return C&&C.k&&inRace(C)?C.cs?.[G.me.id]:null};
+function pwNid(){const me=G.me,s=pwStock();return cl(s?s.nid:(me.nid!=null?me.nid:fame()),1,99)}
 // favorability among those who know you: reputation, groups, the district's partisanship, and (for office holders) job performance
-function pwFavAmong(){const me=G.me,C=G.camp,f=C&&!C.dead&&C.k?cs(C,me).fav:(me.fav||0),gr=Object.values(G.grp||{}),mean=gr.length?gr.reduce((a,g)=>a+g.rel,0)/gr.length:0,dl=me.dst&&Number.isFinite(me.dst.dl)?me.dst.dl:h0().lean,al=cl((me.p=="D"?1:-1)*dl*.1,-3,3);
+function pwFavAmong(){const me=G.me,s=pwStock(),f=s?s.fav:(me.fav||0),gr=Object.values(G.grp||{}),mean=gr.length?gr.reduce((a,g)=>a+g.rel,0)/gr.length:0,dl=me.dst&&Number.isFinite(me.dst.dl)?me.dst.dl:h0().lean,al=cl((me.p=="D"?1:-1)*dl*.1,-3,3);
  return cl(50+f*.5+mean*.12+al+(pwJob()?(appr()-50)*.5:0),20,82)}
 function pwTrue(){const nid=pwNid(),fa=pwFavAmong();return{nid,fav:nid*fa/100,unf:nid*(100-fa)/100,nev:100-nid,favA:fa,job:pwJob()?appr():null}}
 // ---- which race a poll measures: office, election year, constituency and phase are kept apart (a poll of one race is never averaged with another)
@@ -44,10 +45,10 @@ function pwNationalShares(C){const st={};for(const id of Object.keys(G.S))if(id!
 function pwBallot(R=pwRace(),t=pwTrue()){const me=G.me,h=h0(),indep=me.aff=="I"||!!(R.C&&R.C.ind===me),sgn=me.p=="D"?1:-1;
  const dl=R.k=="gov"||R.k=="uss"?G.S[G.home].lean:R.k=="pres"?0:me.dst&&Number.isFinite(me.dst.dl)?me.dst.dl:h.lean,nm=x=>x&&x.nm?x.nm:"";let cands=[],und,src="model",prim=false;
  const nat=R.C&&R.C.k==="pres"&&(R.C.ph!=="prim"||indep);
- if(R.C){const C=R.C,p=nat?{V:pwNationalShares(C)}:pollOf(C,C.k=="pres"?{st:G.home,dl:G.S[G.home].lean}:{});src="race";und=cl((100-t.nid)*.2+3,3,28);
+ if(R.C){const C=R.C;src="race";und=cl((100-t.nid)*.2+3,3,28);
   if(C.ph=="prim"&&!indep){const L=C.hop[me.p]||[],sc=L.map(c=>[c,pScore(C,c,me.p)]),T=sc.reduce((x,y)=>x+Math.exp(y[1]/1.5),0)||1;prim=true;und=cl(und+10,12,38);
    cands=sc.map(x=>({id:x[0].id,nm:nm(x[0]),p:x[0].p,aff:x[0].aff,you:x[0]===me,sh:100*Math.exp(x[1]/1.5)/T}))}
-  else{const V=p.V||{D:p.sh/100,R:1-p.sh/100,I:0},D=cand(C,"D"),Rr=cand(C,"R");
+  else{const p=nat?{V:pwNationalShares(C)}:pollOf(C,C.k=="pres"?{st:G.home,dl:G.S[G.home].lean}:{}),V=p.V||{D:p.sh/100,R:1-p.sh/100,I:0},D=cand(C,"D"),Rr=cand(C,"R");
    if(D)cands.push({id:D.id,nm:nm(D),p:"D",you:D===me,sh:V.D*100});if(Rr)cands.push({id:Rr.id,nm:nm(Rr),p:"R",you:Rr===me,sh:V.R*100});if(C.ind)cands.push({id:C.ind.id,nm:nm(C.ind),p:"I",you:C.ind===me,sh:V.I*100})}}
  else{const inc=R.opp,mi=G.off>=0&&!inc,n=t.nid/100,oNid=mi?22:inc?cl(60+(inc.yrs||2)*3,60,92):85,oFav=mi?50:inc?cl(52+(inc.rel!=null?inc.rel*.1:0)+Math.min(6,(inc.yrs||2)*.6),40,70):55,jobAdj=mi&&pwJob()?(appr()-50)*.2:0;
   und=cl((100-t.nid)*.3+4,4,40);
@@ -76,7 +77,7 @@ function pwDisplayBallot(b){
  return {...b,field,und:shares.at(-1),you:mine<0?0:shares[mine],opp:other<0?0:shares[other]};
 }
 // the sample behind a poll
-function pwSample(race=pwRace()){const wide=G.off==2||["gov","pres","uss"].includes(race.k),n=wide?800:400;return{n,moe:Math.round(196*Math.sqrt(.25/n)*10)/10}}
+function pwSample(R=pwRace()){const wide=["gov","pres","uss"].includes(R.k),n=wide?800:400;return{n,moe:Math.round(196*Math.sqrt(.25/n)*10)/10}}
 // one published poll for this quarter (kept in G.pw, an optional field)
 // CH106: deterministic sample accounting, versioned per newly recorded poll.
 function pw106On(){return typeof document!=="undefined"&&document.documentElement.dataset.ch106==="1"}

@@ -158,14 +158,20 @@ function resolvedH(DN){return`<div class="c"><h3>Recently resolved</h3>${DN.leng
 const KT={ask:"var(--br)",con:"var(--ok)",grp:"var(--D)",sto:"var(--R)",hear:"var(--ok)",obj:"var(--br)",floor:"var(--R)",fail:"var(--mut)",vote:"var(--R)",exec:"var(--ac)",sx:"var(--br)"};
 function itemH(it){const m=it.mid?who(it.mid):null,left=it.due-G.n.q;
  // An action that needs an office is not offered to someone who holds none (inboxAct refuses it too).
- const closed=expiredInvitation(it,m),full=!closed&&slotInvitation(it)&&G.cap<1;
+ const campaign=it.k==="camp",stale=campaign&&campaignMessageClosed(it);
+ const ad=campaign&&!stale&&["atk","gaf"].includes(it.sub)?campaignAdCost(it,G.camp):null;
+ const closed=stale||expiredInvitation(it,m),full=!closed&&slotInvitation(it)&&G.cap<1;
  const outside=it.k==="con"&&G.off<0;
  const opts=closed?[{id:"dismiss",l:"Dismiss"}]:it.opts.filter(o=>!(outside&&(o.id==="help"||o.id==="pledge")));
  return`<div class="it" style="border-left-color:${KT[it.k]||"var(--br)"}"><div class="row"><span class="pf" style="gap:10px;align-items:flex-start">${m?`<button class="lnk" onclick="openPro(${m.id})" aria-label="Open profile">${portrait(m,40)}</button>`:""}<span><small class="tag">${KIND[it.k]||"Note"}</small><b>${esc(it.t)}</b></span></span><small class="m">${left<=0?"decide this quarter":left==1?"by next quarter":left+" quarters left"}</small></div>
  <p>${esc(it.body)}</p>${m?`<small class="m">${esc(m.job)} · ${relLbl(m)}${m.rv?" · your rival":""}</small>`:""}${it.why?`<p class="why"><b>Why it matters:</b> ${esc(it.why)}</p>`:""}
- ${closed?'<p class="m">This invitation is no longer available. Dismissing it has no cost.</p>':full?'<p class="m">Your schedule is full. You can still choose a free response.</p>':""}
+ ${stale?'<p class="m">This campaign request no longer applies. Dismiss it at no cost.</p>':closed?'<p class="m">This invitation is no longer available. Dismissing it has no cost.</p>':full?'<p class="m">Your schedule is full. You can still choose a free response.</p>':""}
  ${outside&&opts.length<it.opts.length?'<p class="m">Casework and legislative pledges require elected office.</p>':""}
- <div>${opts.map((o,i)=>`<button class="${i?"s":""}" ${full&&o.id==="yes"?"disabled":""} onclick="inboxAct(${it.id},'${o.id}')">${esc(o.l)}</button>`).join(" ")}</div></div>`}
+ ${ad!=null?`<p class="m">Campaign funds ${hqMoney(G.cash)} · Ad cost ${hqMoney(ad)}${G.cash<ad?" · Insufficient funds":""}${it.sub==="atk"&&G.cap<1?" · No town hall slots":""}</p>`:""}
+ <div>${opts.map((o,i)=>{
+  const blocked=(full&&o.id==="yes")||(ad!=null&&((o.id==="ad"&&G.cash<ad)||(o.id==="town"&&G.cap<1)));
+  return `<button class="${i?"s":""}" ${blocked?"disabled":""} onclick="inboxAct(${it.id},'${o.id}')">${esc(o.l)}</button>`;
+ }).join(" ")}</div></div>`}
 function briefSource(){if(G.off<0)return G.me.cit===2?"from your organizing notes":"from your own notes";if(G.off===2)return G.stf?"from your chief of staff":"from your own desk";if(G.off===1)return G.stf?"from your chief of staff":"from your own desk";return G.stf?"from your legislative director":"from your own desk"}
 function briefing(){const h=h0(),H=h.hist||[],pv=H.length>1?H[H.length-2]:null,du=pv?h.u-pv[0]:0,P=[],mine=G.bills.filter(b=>b.sp.id==0&&!b.req),fed=G.off===2;
  if(fed){const n=G.n||{};P.push(`Nationally, unemployment is ${f1(n.u)}%, inflation ${f1(n.inf)}% and growth ${f1(n.gg)}% a year. ${n.u>=6?"Jobs are the country’s first complaint.":n.inf>=4?"Prices are the country’s first complaint.":"The economy is steady enough that other questions dominate Washington."}`)}

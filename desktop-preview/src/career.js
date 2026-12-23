@@ -86,18 +86,42 @@ function debateRun(C){const me=G.me;C.debated=1;const pf=(c,s)=>(c.int-.5)*1.4+(
  C.log.unshift({q:G.n.q,t:`debate: ${w.nm} is judged the winner; the exchange on ${top} decided it`});
  if(inRace(C)){const won=(w===me);post("camp",{key:"deb"+C.id,sub:"info",t:won?"You won the debate":C.nom[me.p]===me?"You lost the debate":"Debate night",body:`${w.nm} took the debate by ${f1(Math.abs(x))} points of spin: ${won?`your preparation (${cs(C,me).prep} session${cs(C,me).prep==1?"":"s"}) and command of ${top} showed`:`${l.nm} was less ready on ${top}`}. Commentators ${Math.abs(x)>1.4?"called it decisive":"called it narrow"}.`,why:"Debates move undecided voters but rarely decide a race alone; preparation, your record and temperament matter.",opts:[{id:"ok",l:"Noted"}],dl:1});}}
 function campEvents(C){const me=G.me;if(!inRace(C)||rnd()>.38)return;const opp=mainOpp(C);if(!opp)return;
- if(C.atk&&C.abs>=2){C.atk=0;post("camp",{key:"atk"+G.n.q,sub:"atk",t:"Attack ad: “Where is "+me.nm.split(" ")[0]+"?”",body:`${opp.nm}'s campaign is running an ad about your ${C.abs} days away from the ${CHN[pch()||"SH"]} to campaign. It is ${weak(C,me)[0]>.5?"landing":"getting some traction"}.`,why:"Campaigning costs schedule slots; opponents notice when you miss work.",opts:[{id:"ad",l:"Answer with an ad buy"},{id:"town",l:"Explain it at a town hall (1 slot)"},{id:"ign",l:"Ignore it"}],dl:1,pri:4})}
- else if(rnd()<.4&&C.ph=="gen"){const g=GROUPS.filter(g=>G.grp[g[0]].rel>=10&&!(C.eg||[]).includes(g[0]))[0];if(g)post("camp",{key:"eg"+g[0],sub:"eg",g:g[0],t:`${g[1]} offers its endorsement`,body:`The ${g[1]} will back you publicly and turn out members, and will expect to be heard on its issues afterwards.`,why:"Endorsements help with their members and signal viability, but you become associated with their agenda.",opts:[{id:"yes",l:"Accept"},{id:"no",l:"Politely decline"}],dl:2})}
- else if(opp&&(opp.sc||opp.rsk>.7)&&rnd()<.5){post("camp",{key:"gaf"+G.n.q,sub:"gaf",t:`${opp.nm} stumbles`,body:`${opp.nm} ${opp.sc?"is dogged by new questions about an ethics probe":"made an off-hand remark that a tracker filmed"}. Your staff asks whether to go after it.`,why:"A contrast ad lands only when the weakness is real; otherwise voters see a cheap shot.",opts:[{id:"ad",l:"Run a contrast ad"},{id:"high",l:"Stay above it"}],dl:1})}}
-function campAct(it,oid){const C=G.camp,me=G.me,done=t=>{it.st="done";it.res=t;it.end=G.n.q},s=it.sub!=="ind"&&C&&cs(C,me);
+ if(C.atk&&C.abs>=2){C.atk=0;post("camp",{key:"atk"+C.id+":"+G.n.q,race:C.id,sub:"atk",t:"Attack ad: “Where is "+me.nm.split(" ")[0]+"?”",body:`${opp.nm}'s campaign is running an ad about your ${C.abs} days away from the ${CHN[pch()||"SH"]} to campaign. It is ${weak(C,me)[0]>.5?"landing":"getting some traction"}.`,why:"Campaigning costs schedule slots; opponents notice when you miss work.",opts:[{id:"ad",l:"Answer with an ad buy"},{id:"town",l:"Explain it at a town hall (1 slot)"},{id:"ign",l:"Ignore it"}],dl:1,pri:4})}
+ else if(rnd()<.4&&C.ph=="gen"){const g=GROUPS.filter(g=>G.grp[g[0]].rel>=10&&!(C.eg||[]).includes(g[0]))[0];if(g)post("camp",{key:"eg"+C.id+":"+g[0],race:C.id,sub:"eg",g:g[0],t:`${g[1]} offers its endorsement`,body:`The ${g[1]} will back you publicly and turn out members, and will expect to be heard on its issues afterwards.`,why:"Endorsements help with their members and signal viability, but you become associated with their agenda.",opts:[{id:"yes",l:"Accept"},{id:"no",l:"Politely decline"}],dl:2})}
+ else if(opp&&(opp.sc||opp.rsk>.7)&&rnd()<.5){post("camp",{key:"gaf"+C.id+":"+G.n.q,race:C.id,sub:"gaf",t:`${opp.nm} stumbles`,body:`${opp.nm} ${opp.sc?"is dogged by new questions about an ethics probe":"made an off-hand remark that a tracker filmed"}. Your staff asks whether to go after it.`,why:"A contrast ad lands only when the weakness is real; otherwise voters see a cheap shot.",opts:[{id:"ad",l:"Run a contrast ad"},{id:"high",l:"Stay above it"}],dl:1})}}
+// Use the same eligibility rules for display, reply and deadline resolution.
+function campaignMessageClosed(it,C=G.camp){
+ if(it.sub==="ind")return !C||C.dead||G.run==="none"||it.key!=="ind"+C.id||C.ph!=="gen"||C.out!=="primary";
+ if(!["atk","eg","gaf"].includes(it.sub))return false;
+ if(!C||G.run==="none"||!inRace(C))return true;
+ if(it.race!=null){if(it.race!==C.id)return true}
+ else{
+  // Legacy messages predate contest IDs. Only reject when a newer declaration is known.
+  const opened=C.log?.find(x=>typeof x.t==="string"&&x.t.startsWith("you open a campaign for "));
+  if(opened&&it.q<opened.q)return true;
+ }
+ return it.sub==="eg"&&(C.ph!=="gen"||!G.grp?.[it.g]||(C.eg||[]).includes(it.g));
+}
+function campaignAdCost(it,C){
+ return Math.round(TIERS[it.sub==="atk"?1:0]*UNT(contestOffice(C),C.st)*(C.k==="pres"?totPop()*.12:1));
+}
+function campAct(it,oid){if(it.st!=="open")return;const C=G.camp,me=G.me,done=t=>{it.st="done";it.res=t;it.end=G.n.q};
+ if(campaignMessageClosed(it,C)){
+  done("This campaign message is no longer applicable. No campaign resources or standing changed.");return render()}
+ const action=["atk","eg","gaf"].includes(it.sub);
+ const ad=action&&oid==="ad"&&it.sub!=="eg"?campaignAdCost(it,C):0;
+ if(ad>G.cash&&ad>0){msg="This ad costs "+hqMoney(ad)+". Choose another response or raise funds before the deadline.";return render()}
+ if(it.sub==="atk"&&oid==="town"&&G.cap<1){msg="A town hall needs one open schedule slot. Choose another response before the deadline.";return render()}
+ const s=action?cs(C,me):null;
  if(it.sub=="ind"){if(oid=="yes"){
-  if(!C||C.dead||G.run==="none"||it.key!=="ind"+C.id||C.ph!=="gen"||C.out!=="primary"){done("That independent ballot offer is no longer available.");return render()}
   const u=UNT(contestOffice(C),C.st)*2;if(!(G.cash>=u)){msg=`The petition costs $${Math.round(u)}k in campaign funds. You cannot afford it yet.`;return render()}
   C.ind=me;C.indN="Independent";C.out=null;G.cash-=u;CHALL.flatMap(members).forEach(m=>{if(!m.P&&m.p==me.p)remember(m,"sw",-4*(.5+m.loy),"you ran against their party’s nominee",0)});C.log.unshift({q:G.n.q,t:"you petition onto the ballot as an independent"});news(`${me.nm} will run as an independent`,`After losing the primary, ${me.nm} qualified for the November ballot. Party officials are furious.`);done("You petitioned onto the ballot.")}else done("You conceded.")}
- else if(it.sub=="atk"&&C){if(oid=="ad"){const a=Math.round(TIERS[1]*UNT(contestOffice(C),C.st)*(C.k=="pres"?totPop()*.12:1));if(G.cash>=a){G.cash-=a;buyAds(C,me,a,"nat");s.fav=cl(s.fav+3,-60,60);done("You answered with an ad.")}else{s.fav=cl(s.fav-4,-60,60);done("You could not afford an answer; the attack stood.")}}
-  else if(oid=="town"){if(G.cap>=1){G.cap--;s.fav=cl(s.fav+3.5,-60,60);C.abs=Math.max(0,C.abs-1);done("A town hall softened the attack.")}else{s.fav=cl(s.fav-4,-60,60);done("Your schedule was full; the attack stood.")}}else{s.fav=cl(s.fav-4,-60,60);done("You ignored it; it stuck.")}}
+ else if(it.sub=="atk"&&C){
+  if(oid=="ad"){G.cash-=ad;buyAds(C,me,ad,"nat");s.fav=cl(s.fav+3,-60,60);done("You answered with an ad.")}
+  else if(oid=="town"){G.cap--;s.fav=cl(s.fav+3.5,-60,60);C.abs=Math.max(0,C.abs-1);done("A town hall softened the attack.")}
+  else{s.fav=cl(s.fav-4,-60,60);done("You ignored it; it stuck.")}}
  else if(it.sub=="eg"&&C){if(oid=="yes"){s.end=Math.min(3,s.end+.55);C.eg=(C.eg||[]).concat(it.g);G.grp[it.g].rel=cl(G.grp[it.g].rel+3,-100,100);done(`The ${GNAME(it.g)} endorsed you.`)}else done("You declined.")}
- else if(it.sub=="gaf"&&C){const opp=mainOpp(C);if(oid=="ad"&&opp){const a=Math.round(TIERS[0]*UNT(contestOffice(C),C.st)*(C.k=="pres"?totPop()*.12:1));if(G.cash>=a){G.cash-=a;buyAds(C,me,a,"nat");const r=hit(C,me,opp,.9*(1+.25*HQ().com));done(r.back?"The attack looked petty and cost you favorability.":"The ad landed.")}else done("You could not pay for an ad.")}else{s.fav=cl(s.fav+1,-60,60);done("You stayed above it; voters noticed.")}}
+ else if(it.sub=="gaf"&&C){const opp=mainOpp(C);if(oid=="ad"&&opp){G.cash-=ad;buyAds(C,me,ad,"nat");const r=hit(C,me,opp,.9*(1+.25*HQ().com));done(r.back?"The attack looked petty and cost you favorability.":"The ad landed.")}else{s.fav=cl(s.fav+1,-60,60);done("You stayed above it; voters noticed.")}}
    else if(it.sub=="info")done("Noted. The exchange is part of the campaign story now; its effect shows in the next poll.");
   else done("Noted.");render()}
 // ---- player activities (every one costs money, schedule slots, or both)
