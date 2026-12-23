@@ -1662,3 +1662,5 @@ Deal payoff, batch 7: the player is told when a chair refuses a hearing on their
 - Batch 9: the favor call-in is only offered when the member could back the current bill; otherwise they say so and the favor stays open (QA lane observation on #654). tests/deal-favor.test.js.
 
 - Batch 10: declaring for an office that takes the player out of their chamber (U.S. House/Senate, governor, president) now warns which live bills have no co-sponsor and would die, and which a co-sponsor would carry (leaveRisk in congress.js, consequences in candidacy.js). tests/deal-leave.test.js.
+
+- Batch 11: a bill stuck behind a chair of the other party can be handed to a willing colleague in the chair's party (only offered when the party swap alone makes chairOK true); the player stays a co-sponsor, the credit becomes the colleague's, and the option text says so. handOverOK/handOver in congress.js, option in talk()/cvAct. tests/deal-handover.test.js.
