@@ -31,7 +31,9 @@ test("the Elections tab tells the player what low experience costs before filing
     assert.match(r.one, /^Experience: after 1 year of public service, voters mark you down 3\.7 points in the national race; the penalty ends at about 13 years\.$/);
     assert.match(r.two, /after 2 years .* 3\.4 points/); assert.match(r.eight, /after 8 years .* 1\.6 points/);
     assert.match(r.fourteen, /with 14 years of public service, voters no longer mark you down and it adds 0\.2 points/);
-    const txt = await p.evaluate(() => { for (let i = 0; i < 12; i++) fund(); G.cap = 9; cdAsk("pres"); cdFile("pres"); G.yrs = 0.5; tab = "Elections"; render(); return document.body.innerText; });
-    assert.match(txt, /Experience: after 0 years of public service, voters mark you down 3\.9 points/, txt.slice(txt.indexOf("National race"), txt.indexOf("National race") + 600));
+    await p.evaluate(() => { G.me.age0 = 50; for (let i = 0; i < 12; i++) fund(); G.cap = 9; cdAsk("pres"); cdFile("pres"); globalThis.__m = msg + "|" + (G.camp && G.camp.k) + "|" + G.cash; G.yrs = 0.5; tab = "Elections"; render(); });
+    await p.waitForFunction(() => /Experience: after/.test(document.body.innerText), null, { timeout: 5000 }).catch(() => {});
+    const txt2 = await p.evaluate(() => document.body.innerText);
+    const txt = txt2; assert.ok(await p.evaluate(() => !!(G.camp && G.camp.k == "pres")), "filing failed: " + await p.evaluate(() => globalThis.__m)); assert.match(txt, /Experience: after 0 years of public service, voters mark you down 3\.9 points/, txt.slice(txt.indexOf("National race"), txt.indexOf("National race") + 600));
   } finally { await b.close(); }
 });
