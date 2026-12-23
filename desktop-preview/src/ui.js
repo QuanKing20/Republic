@@ -112,6 +112,21 @@ function lawRecordInfo(L,it){
  if(it.st==="ended")return ["ended",it.end!=null&&it.end<=G.n.q?"Scheduled end "+qlab(it.end):"End cause not recorded"];
  return ["unres","No recorded cause for this status"];
 }
+// Distinguish the scheduled wording from the change that actually took
+// effect. Receipts are historical facts, not estimates of broader outcomes.
+function lawRecordBoundedNote(it){
+ const r=it.rt||{},p=it.p||{};let amount,unit;
+ if(Number.isFinite(r.taxDelta)&&p.t==="tax"){amount=r.taxDelta;unit="percentage points"}
+ else if(Number.isFinite(r.bedDelta)&&p.t==="prison"){amount=r.bedDelta;unit="beds"}
+ else if(Number.isFinite(r.boundedRatio)&&p.t==="defense"){amount=(r.boundedRatio-1)*100;unit="%"}
+ else if(Number.isFinite(r.boundedDelta)){
+  amount=r.boundedDelta;unit={mw:"dollars per hour",sp:"dollars per resident",reg:"regulation points",tariff:"percentage points",immig:"percentage points"}[p.t];
+ }
+ if(unit==null||!Number.isFinite(amount))return "";
+ const val=Math.abs(amount).toLocaleString("en-US",{maximumFractionDigits:2});
+ const signed=amount>0?"+"+val:amount<0?"−"+val:val;
+ return "Last activation: "+signed+(unit==="%"?"%":" "+unit)+" applied; limited by the policy bounds.";
+}
 function lawRecordCounts(L){const counts={};for(const it of L.items){const k=lawRecordInfo(L,it)[0];counts[k]=(counts[k]||0)+1}return counts}
 let LR_SEARCH="",LR_STATUS="all",LR_HOME=null;
 function lawRecordMatch(L,query,status,h){return (status==="all"||Object.hasOwn(lawRecordCounts(L),status))&&(!query||((L.title+" #"+L.id+" "+L.items.map(it=>D(it.p,h,it.fed)).join(" ")).toLowerCase().includes(query.toLowerCase())))}
@@ -136,7 +151,7 @@ function vLaws(){const h=G.S[G.home],qn=q=>qlab(q),big=n=>n>=1e6?(n/1e6).toFixed
  const docs=L.map(l=>{const counts=lawRecordCounts(l),total=l.items.length;
  return `<div class="doc law-record" data-law-id="${l.id}" ${!overlay&&!lawRecordMatch(l,LR_SEARCH,LR_STATUS,h)?"hidden":""}><h3>${esc(l.title)} <small class="m">#${l.id} · ${l.ord?"Executive order":l.fed?"Federal law":"State law"} · ${qn(l.q)}</small></h3>
  ${total?`<div class="law-record-distribution" role="img" aria-label="${esc(Object.entries(counts).map(([k,n])=>n+" "+LR_LABEL[k]).join(", "))}">${Object.entries(counts).map(([k,n])=>`<i data-law-cat="${k}" style="flex:${n}"></i>`).join("")}</div><div class="law-record-legend">${Object.entries(counts).map(([k,n])=>`<span><i data-law-cat="${k}"></i>${n} ${LR_LABEL[k]}</span>`).join("")}</div>`:""}
- ${l.items.map(it=>{const [k,why]=lawRecordInfo(l,it);const outputs=Object.entries(it.out||{}).filter(([key,n])=>key!=="superseded"&&Number.isFinite(n));return `<div class="n law-record-provision" data-law-cat="${k}"><small>${badge(it.p)} ${LR_LABEL[k]}${why?" · "+esc(why):""}${it.st==="active"&&it.end!=null?" · scheduled end "+qn(it.end):""}</small><p>${esc(D(it.p,h,it.fed))}</p><small class="m">${outputs.map(([key,n])=>esc((OUTL[key]||key)+" "+big(n))).join(" · ")||"No measurable outcomes recorded"}</small></div>`}).join("")}</div>`}).join("");
+ ${l.items.map(it=>{const [k,why]=lawRecordInfo(l,it);const applied=lawRecordBoundedNote(it),outputs=Object.entries(it.out||{}).filter(([key,n])=>key!=="superseded"&&Number.isFinite(n));return `<div class="n law-record-provision" data-law-cat="${k}"><small>${badge(it.p)} ${LR_LABEL[k]}${why?" · "+esc(why):""}${it.st==="active"&&it.end!=null?" · scheduled end "+qn(it.end):""}</small><p>${esc(D(it.p,h,it.fed))}</p>${applied?'<small class="law-record-applied">'+esc(applied)+'</small>':""}<small class="m">${outputs.map(([key,n])=>esc((OUTL[key]||key)+" "+big(n))).join(" · ")||(applied?"No other outcomes recorded":"No measurable outcomes recorded")}</small></div>`}).join("")}</div>`}).join("");
  const empty='<div class="c"><p class="m">No laws enacted yet. Draft a bill and carry it through the legislature.</p></div>',reports=policyPortfolioH()+npcLawsH();
  return overlay?reports+head+(L.length?docs:empty):head+(L.length?docs:empty)+reports;
 }

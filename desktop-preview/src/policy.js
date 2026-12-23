@@ -39,10 +39,17 @@ function apStateItem(s,it,sg){
   const before=s.tx[p.k];boundedReceipt(it,"taxDelta",before+p.d<0,-before);return ap(s,p);
  }
  if(sg<0)return ap(s,{...p,d:-boundedUndo(it,"boundedDelta",p.d)});
- const before=p.t==="mw"?s.mw:p.t==="sp"?s.sp[p.k]:s.reg;
- const lo=0,hi=p.t==="mw"?Infinity:p.t==="sp"?LIM.spMult*s.b[p.k]:10,target=before+p.d;
+ // The parser's wage limits are evaluated at filing; delayed laws must
+ // respect that range again on activation. A legacy out-of-range starting
+ // rate may move toward the allowed range, but is never moved backwards.
+ if(p.t==="mw"){
+  const before=s.mw,target=before+p.d,lo=Math.min(before,LIM.mw[0]),hi=Math.max(before,LIM.mw[1]);
+  s.mw=cl(target,lo,hi);boundedReceipt(it,"boundedDelta",target<lo||target>hi,s.mw-before);return;
+ }
+ const before=p.t==="sp"?s.sp[p.k]:s.reg;
+ const lo=0,hi=p.t==="sp"?LIM.spMult*s.b[p.k]:10,target=before+p.d;
  ap(s,p);
- const after=p.t==="mw"?s.mw:p.t==="sp"?s.sp[p.k]:s.reg;
+ const after=p.t==="sp"?s.sp[p.k]:s.reg;
  boundedReceipt(it,"boundedDelta",target<lo||target>hi,after-before);
 }
 function nationalBounded(s,it,key,lo,hi,sg,multiply=false){
