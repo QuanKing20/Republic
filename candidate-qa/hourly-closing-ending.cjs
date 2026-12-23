@@ -1,0 +1,13 @@
+"use strict";
+const {runtime}=require("./long-career-continuity.cjs");
+const assert=require("node:assert/strict");
+const g=runtime(process.argv[2]||"desktop-preview");
+g(`render=()=>{};startFresh();newGame({st:"OH",pt:"D",sd:42,nm:"Closing QA",start:"office",age:40,se:"safe"});MN.on=0;G.intro=0;G.sx||sxInit&&sxInit();for(let i=0;i<4;i++){G.cap=3;tick(1)}`);
+const end=(k,acts)=>g(`(()=>{const b=G.sx.biz.find(x=>x.st==G.home)||sxNewBiz(G.home,1);const s=sxMake("clo",G.home,{b:{k:"b",id:b.id},g:{k:"p",id:G.gov.id},u:{k:"g",id:"lab"}},{i:0,jobs:1000,drv:"tax",inc:0,meet:0,pr:0,need:20,res:{k:${JSON.stringify(k)},lost:${k=="down"?400:1000},dst:"TX",x:0,rel:0}},"w");s.stg=1;s.t0=G.n.q-5;
+ for(const t of ${JSON.stringify(acts)})s.act.push({q:G.n.q,d:"",t,r:"done",stage:0});STY.clo.step(s);return G.sx.hist.find(h=>h.id===s.id).out})()`);
+const a=end("stay",["Meet the CEO (1 slot)","Offer a $20 million incentive package (state funds)"]);
+assert.match(a,/^.+ kept its 1,000 jobs\. Your steps: meet the CEO; offer a \$20 million incentive package\. Aftermath: Ohio unemployment [\d.]+%\. The company kept its word for now\.$/,a);
+assert.match(end("down",[]),/ cut 400 of 1,000 jobs\. You took no action\. Aftermath:/);
+assert.match(end("move",[]),/ moved 1,000 jobs to Texas\. You took no action\./);
+assert.match(end("close",["Stand with the workers (1 slot)"]),/ closed, ending 1,000 jobs\. Your steps: stand with the workers\. Aftermath:.+The workers are still looking\.$/);
+console.log("Closing ending checks passed:",a);
