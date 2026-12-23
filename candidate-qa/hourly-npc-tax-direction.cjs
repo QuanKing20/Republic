@@ -23,6 +23,8 @@ for(const [home,p] of [["OH","D"],["TX","R"]]){
  check(home+" upper bands clamp only a rate being increased",()=>{fixture(home,p,1,true,[{inc:49.9,corp:44.9,pay:33.9},{inc:50,corp:45,pay:34}]);fedPolitics();controls.push(snap());return eq(rates(),[[50,45,34],[50,45,34]])});
  check(home+" packed save reload replays tax adjustment and RNG",()=>{fixture(home,p,1,true,[{inc:55,corp:55,pay:40},{inc:15,corp:20,pay:20}]);const save=packText(snap());fedPolitics();const first=snap(),r=rnd();const z=JSON.parse(unpackText(save));G=z.G;R=z.R;fedPolitics();return snap()===first&&rnd()===r&&rates()[0][0]===55});
  check(home+" already resolved federal budget remains untouched",()=>{fixture(home,p,1,true,[{inc:55},{inc:2}]);G.ex={bd:{F2028:1}};const a=snap();fedPolitics();controls.push(snap());return snap()===a});
+ check(home+" above-band cut stays at 0.4 points",()=>{fixture(home,p,4,false,[{inc:60},{inc:41}]);fedPolitics();return same(rates()[0][0],59.6)&&same(rates()[1][0],40.6)});
+ check(home+" below-band increases stay proportional",()=>{fixture(home,p,1,true,[{inc:0,corp:0,pay:0},{inc:1,corp:2,pay:3}]);const pre=rates();fedPolitics();return rates().every((row,i)=>row.every((v,j)=>same(v,pre[i][j]+[2.5,1.5,.4][j]*5.5/6)))});
  check(home+" off-cycle quarter remains unchanged",()=>{fixture(home,p,4,false,[{inc:2},{inc:0}]);G.n.q=5;const a=snap();fedPolitics();controls.push(snap());return snap()===a});
 }
 return {results,controls,metrics};

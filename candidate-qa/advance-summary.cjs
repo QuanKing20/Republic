@@ -8,6 +8,7 @@ const run=new Function("opts",[
  sim.slice(sim.indexOf("function nqStop("),sim.indexOf("function stress(")),
  `let G={n:{q:0},off:opts.off??0,inbox:opts.inbox||[],dig:Array.from({length:opts.old??40},()=>({t:"STALE"}))};
  let msg="",saves=0,paints=0;
+ function pch(){return G.off===0?"SH":null}
  function dt(){return "Q"+G.n.q}
  function sv(k){if(k!=="A")throw Error(k);saves++}
  function render(){paints++}

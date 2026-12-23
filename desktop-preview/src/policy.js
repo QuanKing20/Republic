@@ -24,39 +24,100 @@ const supersede=(s,it)=>{for(const L of s.laws)for(const j of L.items)if(j!==it&
 // A delayed state tax cut can hit the zero floor after another law passes. Undo only the applied delta; older receipts without it keep their legacy behavior.
 // A federal law may reach different rates in each state when its delayed start arrives.
 // Undo only the tax delta actually applied at the statutory clamp, not the requested delta.
+// Store a receipt only for clipped changes, so ordinary laws and historical saves
+// retain their existing bytes and reversal behavior. Re-enabling a blocked law
+// replaces (rather than reuses) the receipt against the current statutory rate.
+function boundedReceipt(it,key,clipped,value){
+ if(clipped)(it.rt||(it.rt={}))[key]=value;
+ else if(it.rt)delete it.rt[key];
+}
+const boundedUndo=(it,key,fallback)=>Number.isFinite(it.rt?.[key])?it.rt[key]:fallback;
+// Rate bounds also apply when a provision expires or is repealed. Preserve
+// a legitimate historical outside-range starting value without forcing any
+// new change farther away from the permitted range.
+const rateRange=p=>p.t==="mw"?MW_POLICY_RANGE:(STATE_TAX_POLICY_RANGE[p.k]||[0,Infinity]);
+function rateActivationBounds(it,before,lo,hi){
+ boundedReceipt(it,"activationMin",before<lo,before);boundedReceipt(it,"activationMax",before>hi,before);
+}
+function apStateRate(s,it,sg){
+ const p=it.p,mw=p.t==="mw",before=mw?s.mw:s.tx[p.k],key=mw?"boundedDelta":"taxDelta";
+ let [lo,hi]=rateRange(p),target;
+ if(sg<0){
+  lo=Math.min(lo,before,boundedUndo(it,"activationMin",lo));hi=Math.max(hi,before,boundedUndo(it,"activationMax",hi));
+  target=before-boundedUndo(it,"absoluteDelta",boundedUndo(it,key,p.d));
+ }else{
+  rateActivationBounds(it,before,lo,hi);lo=Math.min(lo,before);hi=Math.max(hi,before);target=before+p.d;
+ }
+ const after=cl(target,lo,hi);
+ if(mw)s.mw=after;else s.tx[p.k]=after;
+ if(sg>0)boundedReceipt(it,key,target<lo||target>hi,after-before);
+}
+function apStateItem(s,it,sg){
+ const p=it.p;
+ if(p.t==="tax"||p.t==="mw")return apStateRate(s,it,sg);
+ if(sg<0)return ap(s,{...p,d:-boundedUndo(it,"boundedDelta",p.d)});
+ const before=p.t==="sp"?s.sp[p.k]:s.reg;
+ const lo=0,hi=p.t==="sp"?LIM.spMult*s.b[p.k]:10,target=before+p.d;
+ ap(s,p);
+ const after=p.t==="sp"?s.sp[p.k]:s.reg;
+ boundedReceipt(it,"boundedDelta",target<lo||target>hi,after-before);
+}
+function nationalBounded(s,it,key,lo,hi,sg,multiply=false){
+ if(!it.fed||s!==G.S[G.home]||!G.F)return;
+ const before=multiply?G.F[key]:(G.F[key]||0),delta=multiply?1+it.p.d/100:it.p.d;
+ // Fiscal agreements can legitimately move defense to 0.55, below the
+ // ordinary legislative 0.60 floor. A cut must never increase that value,
+ // and a temporary boost must be able to return to its actual starting rate.
+ if(multiply){
+  if(sg<0){lo=Math.min(lo,before,boundedUndo(it,"activationMin",lo));hi=Math.max(hi,before,boundedUndo(it,"activationMax",hi))}
+  else{boundedReceipt(it,"activationMin",before<lo,before);boundedReceipt(it,"activationMax",before>hi,before);lo=Math.min(lo,before);hi=Math.max(hi,before)}
+ }
+ if(sg<0){const actual=boundedUndo(it,multiply?"boundedRatio":"boundedDelta",delta);G.F[key]=cl(multiply?before/actual:before-actual,lo,hi);return}
+ const target=multiply?before*delta:before+delta,after=cl(target,lo,hi);
+ G.F[key]=after;boundedReceipt(it,multiply?"boundedRatio":"boundedDelta",target<lo||target>hi,multiply?after/before:after-before);
+}
 function apFItem(s,it,sg){
  const p=it.p,k=p.t==="tax"?FTK[p.k]:null;
- if(!k)return apF(s,p,sg);
+ if(!k){
+  if(p.t!=="sp"||s.fg[p.k]==null)return apF(s,p,sg);
+  if(sg<0)return apF(s,{...p,d:boundedUndo(it,"boundedDelta",p.d)},sg);
+  const before=s.fg[p.k],target=before+p.d;
+  apF(s,p,sg);boundedReceipt(it,"boundedDelta",target<.5*s.fg0[p.k]||target>1.7*s.fg0[p.k],s.fg[p.k]-before);return;
+ }
  if(sg<0)return apF(s,Number.isFinite(it.rt?.taxDelta)?{...p,d:it.rt.taxDelta}:p,sg);
  const before=s.ftx[k],target=before+p.d;
  apF(s,p,sg);
  if(target<0||target>60)(it.rt||(it.rt={})).taxDelta=s.ftx[k]-before;
  else if(it.rt)delete it.rt.taxDelta;
 }
-const leg=(t,o)=>PROV[t]=Object.assign({sup:"full",val:()=>null,lean:p=>Math.sign(p.d)*.5,on:(s,it)=>{const p=it.p;if(it.fed&&(p.t=="tax"||p.t=="sp"))return apFItem(s,it,1);if(p.lvl!=null&&it.end==null&&(p.t=="tax"||p.t=="mw")){supersede(s,it);if(p.t=="tax")s.tx[p.k]=p.lvl;else s.mw=p.lvl}else{if(p.t=="tax"){const before=s.tx[p.k];if(before+p.d<0)(it.rt||(it.rt={})).taxDelta=-before;else if(it.rt)delete it.rt.taxDelta}ap(s,p);if(p.t=="mw"&&p.at==null)p.at=+s.mw.toFixed(2)}},off:(s,it)=>it.fed&&(it.p.t=="tax"||it.p.t=="sp")?apFItem(s,it,-1):ap(s,{...it.p,d:-(it.p.t=="tax"&&Number.isFinite(it.rt?.taxDelta)?it.rt.taxDelta:it.p.d)}),desc:Dleg},o);
+const leg=(t,o)=>PROV[t]=Object.assign({sup:"full",val:()=>null,lean:p=>Math.sign(p.d)*.5,on:(s,it)=>{const p=it.p;if(it.fed&&(p.t=="tax"||p.t=="sp"))return apFItem(s,it,1);if(p.lvl!=null&&it.end==null&&(p.t=="tax"||p.t=="mw")){supersede(s,it);const before=p.t==="tax"?s.tx[p.k]:s.mw,actual=p.lvl-before;rateActivationBounds(it,before,...rateRange(p));boundedReceipt(it,"absoluteDelta",Math.abs(actual-p.d)>1e-9,actual);if(p.t=="tax")s.tx[p.k]=p.lvl;else s.mw=p.lvl}else{apStateItem(s,it,1);if(p.t=="mw"&&p.at==null)p.at=+s.mw.toFixed(2)}},off:(s,it)=>it.fed&&(it.p.t=="tax"||it.p.t=="sp")?apFItem(s,it,-1):apStateItem(s,it,-1),desc:Dleg},o);
 leg("tax",{stat:(s,p)=>-p.d/100*y(s)*RF[p.k]});leg("mw",{stat:()=>0});leg("reg",{stat:()=>0});
 leg("sp",{stat:(s,p)=>p.d,lean:p=>p.k=="inf"?0:Math.sign(p.d)*.5});
 // Contractor wage floor: a NARROW provision; it covers only the workforce employed on government contracts (gcs), never the whole labor market.
 const gcs=s=>.045+((s.id.charCodeAt(0)+s.id.charCodeAt(1))%7)*.004,cmwCov=s=>.48*gcs(s)*s.lw,cmwCost=(s,d)=>cmwCov(s)*d*2080;
 PROV.cmw={sup:"full",val:(p,x)=>{const nv=(x.cmw||0)+p.d;if(p.d<=0)return"a contractor wage floor change must be a raise above the general minimum wage";if(nv>10)return"a contractor wage floor may not exceed $10 an hour above the minimum wage";x.cmw=nv;return null},lean:p=>-.5,stat:(s,p)=>cmwCost(s,p.d),
  desc:(p,s)=>`require government contractors to pay at least $${f2(p.d)} an hour above the minimum wage (covers about ${f1(cmwCov(s)/.48*100)}% of workers, those on public contracts)`,
- on:(s,it)=>{s.cmw=(s.cmw||0)+it.p.d},off:(s,it)=>{s.cmw=Math.max(0,(s.cmw||0)-it.p.d)},tk:(s,it,X)=>{X.cost+=cmwCost(s,it.p.d);X.cw=(X.cw||0)+it.p.d}};
+ // A delayed raise may overlap another enacted floor. Charge and reverse
+ // only the dollars actually applied; do not worsen a legacy excess.
+ on:(s,it)=>{const before=s.cmw||0,target=before+it.p.d,after=cl(target,0,Math.max(10,before));s.cmw=after;boundedReceipt(it,"boundedDelta",target!==after,after-before)},
+ off:(s,it)=>{s.cmw=Math.max(0,(s.cmw||0)-boundedUndo(it,"boundedDelta",it.p.d))},
+ tk:(s,it,X)=>{const actual=boundedUndo(it,"boundedDelta",it.p.d);X.cost+=cmwCost(s,actual);X.cw=(X.cw||0)+actual}};
 // Tariffs: a FEDERAL provision. The effective tariff rate (G.F.tar) feeds prices, retaliation, import competition, protected industries and customs revenue (macro.js/econ.js/fiscal.js).
 PROV.tariff={sup:"full",val:(p,x)=>{const nv=(x.tar||0)+p.d;if(Math.abs(p.d)>25)return"a tariff change may not exceed 25 points in one provision";if(Math.abs(nv)>25)return"tariff changes in one bill may not total more than 25 points";x.tar=nv;return null},lean:p=>p.d>0?.5:-.5,stat:()=>0,
  desc:p=>`${p.d>0?"raise":"cut"} the average tariff on imports by ${Math.abs(p.d)} points`,
- on:(s,it)=>{if(it.fed&&s===G.S[G.home]&&G.F)G.F.tar=cl((G.F.tar||0)+it.p.d,-2.5,45)},off:(s,it)=>{if(it.fed&&s===G.S[G.home]&&G.F)G.F.tar=cl((G.F.tar||0)-it.p.d,-2.5,45)},
+ on:(s,it)=>nationalBounded(s,it,"tar",-2.5,45,1),off:(s,it)=>nationalBounded(s,it,"tar",-2.5,45,-1),
  tk:(s,it)=>{if(s===G.S[G.home]){it.out.rate=+(G.n.tf||0).toFixed(1);it.out.retaliation=+(G.n.rt||0).toFixed(2)}},
  msg:(p,s,A,B)=>`A ${p.d>0?"higher":"lower"} tariff ${p.d>0?"shields import-competing industries and raises customs revenue, but":"lowers prices and import costs, but exposes"} ${p.d>0?"raises prices, invites retaliation against exporters and makes inputs dearer":"protected industries"}. Here: pay ${sg(B.w-A.w)}k, unemployment ${sg(B.u-A.u)} points.`};
 // Immigration: a FEDERAL provision. Legal immigration levels (G.F.imm, percent change from today's level, smoothed into G.n.im) scale net migration in every state (econ.js), so wages, housing, tax receipts and population respond.
 PROV.immig={sup:"full",val:(p,x)=>{const nv=(x.imm||0)+p.d;if(Math.abs(p.d)>100)return"legal immigration may not change by more than 100 percent in one provision";if(nv<-100||nv>200)return"immigration levels in one bill may not total below −100 or above +200 percent of today’s";x.imm=nv;return null},lean:p=>p.d>0?-.4:.4,stat:()=>0,
  desc:p=>`${p.d>0?"raise":"cut"} legal immigration levels by ${Math.abs(p.d)} percent`,
- on:(s,it)=>{if(it.fed&&s===G.S[G.home]&&G.F)G.F.imm=cl((G.F.imm||0)+it.p.d,-100,200)},off:(s,it)=>{if(it.fed&&s===G.S[G.home]&&G.F)G.F.imm=cl((G.F.imm||0)-it.p.d,-100,200)},
+ on:(s,it)=>nationalBounded(s,it,"imm",-100,200,1),off:(s,it)=>nationalBounded(s,it,"imm",-100,200,-1),
  tk:(s,it)=>{if(s===G.S[G.home])it.out.level=+((G.n.im||0)).toFixed(1)},
  msg:(p,s,A,B)=>`${p.d>0?"More newcomers fill jobs, raise demand for housing and widen the tax base, but compete with some workers for wages and strain local services":"Fewer newcomers tighten the labor market and ease housing demand, but slow population growth and the tax base"}. Here: pay ${sg(B.w-A.w)}k, unemployment ${sg(B.u-A.u)} points, population ${sg((B.pop/A.pop-1)*100)}%.`};
 // Defense: a FEDERAL provision. It moves the defense spending index (G.F.dfx), which builds readiness (G.fr.rd, foreign.js) and costs money in the federal ledger.
 PROV.defense={sup:"full",val:(p,x)=>{const nv=(x.dfx||0)+p.d;if(Math.abs(p.d)>40)return"defense spending may not change by more than 40 percent in one provision";if(Math.abs(nv)>60)return"defense changes in one bill may not total more than 60 percent";x.dfx=nv;return null},lean:p=>p.d>0?.4:-.4,stat:()=>0,
  desc:p=>`${p.d>0?"raise":"cut"} defense spending by ${Math.abs(p.d)} percent`,
- on:(s,it)=>{if(it.fed&&s===G.S[G.home]&&G.F)G.F.dfx=cl(G.F.dfx*(1+it.p.d/100),.6,1.9)},off:(s,it)=>{if(it.fed&&s===G.S[G.home]&&G.F)G.F.dfx=cl(G.F.dfx/(1+it.p.d/100),.6,1.9)},
+ on:(s,it)=>nationalBounded(s,it,"dfx",.6,1.9,1,true),off:(s,it)=>nationalBounded(s,it,"dfx",.6,1.9,-1,true),
  tk:(s,it)=>{if(s===G.S[G.home]&&G.F)it.out.index=+G.F.dfx.toFixed(2)},
  msg:(p,s,A,B)=>`${p.d>0?"More defense spending builds readiness and deters crises over several years, and raises federal borrowing unless offset":"Less defense spending saves federal money, but readiness slowly erodes and crises can become more dangerous"}. It does not change this state's economy directly; contractors and bases feel it through federal outlays.`};
 const D=(p,s,f)=>PROV[p.t].desc(p,f?natView(s):s)+(p.aud?", with audits and enforcement":"");

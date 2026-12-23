@@ -140,9 +140,26 @@ function importSave(inp){
  }catch(e){failed()}
 }
 // events that need the player stop a multi-quarter advance: a decision with a deadline, a vote or hearing on your business, an emergency, a campaign or court moment
-function nqStop(){const all=typeof ST!="undefined"&&ST.nt=="all",it=openI().find(i=>i.q==G.n.q&&(all||(i.pri||0)>=4||i.k=="vote"||i.k=="floor"||i.k=="hear")&&i.k!="sx");return it?{t:it.t||it.sub||"something needs your decision"}:null}
+function nqStop(onlyDue=false){
+ const all=typeof ST!="undefined"&&ST.nt=="all";
+ let best=null;
+ for(const i of G.inbox){
+  if(!officeInboxItem(i))continue;
+  const urgent=(i.pri||0)>=4||i.k=="vote"||i.k=="floor"||i.k=="hear";
+  // A previously posted decision can reach its last playable quarter mid-year.
+  if(onlyDue){if(!(urgent&&i.due===G.n.q+1))continue}
+  else if(!(i.q==G.n.q&&(all||urgent))&&!(urgent&&i.due===G.n.q+1))continue;
+  if(!best||inboxOrder(i,best)<0)best=i;
+ }
+ if(!best)return null;
+ return {t:(best.t||best.sub||"something needs your decision")+(best.due===G.n.q+1?" — decide before advancing":"")};
+}
 function nq(k){
  if(typeof saveBrowserQueueFull==="function"&&saveBrowserQueueFull()){saveBrowserQueueNotice();return}
+ // A year skip should not silently expire an urgent item that is already
+ // on its final playable quarter. A deliberate one-quarter advance remains.
+ const warning=k>1?nqStop(true):null;
+ if(warning){msg=dt()+": advance stopped — "+warning.t+" (0 of "+k+" quarters). Resolve it or advance one quarter to let it expire.";render();return}
  G.intro=0;
  // The digest prepends entries and drops old ones at 40. Its length can stay flat.
  const previous=(G.dig||[])[0],en0=G.en;
@@ -166,9 +183,9 @@ function nq(k){
    headlines.push(entry.t);
    if(headlines.length===(k>1?4:5))break;
   }
-  let count=0;
-  for(const item of G.inbox)if(visibleOpenItem(item))count++;
-  const inbox=count?count+" item"+(count===1?"":"s")+" in your inbox.":"Your inbox is clear.";
+  let count=0,last=0;
+  for(const item of G.inbox)if(officeInboxItem(item)){count++;if(item.due===G.n.q+1)last++}
+  const inbox=count?count+" item"+(count===1?"":"s")+" in your inbox."+(last?" "+last+" will expire on advance.":""):"Your inbox is clear.";
   msg=dt()+(k>1?" (after "+k+" quarters)":"")+": "+[...headlines,inbox].join(" ");
  }
  render();

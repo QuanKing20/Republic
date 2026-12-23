@@ -49,6 +49,14 @@ async function readyView(p, screen) {
     if(!root||root.dataset.screen!==expected)throw Error("Wrong tab for "+expected);
     await document.fonts.ready;
     await Promise.all([...root.querySelectorAll(".report-hero img.scene-paint")].map(img=>img.decode()));
+    // Only decode portraits actually within the scroll viewport before evidence capture.
+    // The three first cabinet portraits are prioritized; deeper rows stay lazy-loaded.
+    const viewport=document.querySelector(".main").getBoundingClientRect();
+    const visible=[...root.querySelectorAll("img.pt.pf")].filter(img=>{const r=img.getBoundingClientRect();return r.width>0&&r.height>0&&r.top<viewport.bottom&&r.bottom>viewport.top&&r.left<viewport.right&&r.right>viewport.left});
+    const decoded=await Promise.allSettled(visible.map(img=>img.decode()));
+    if(expected==="Executive")for(let i=0;i<visible.length;i++){
+      const img=visible[i];if(decoded[i].status!=="fulfilled"||!img.naturalWidth)throw Error("Visible cabinet portrait failed to decode: "+img.alt);
+    }
     await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(done))));
     if(!root.isConnected||root.dataset.screen!==expected)throw Error("View replaced while measuring "+expected);
   },screen);
@@ -354,6 +362,22 @@ async function runPage(browser, cfg, mode) {
           heading: h2 ? h2.textContent.trim().slice(0, 60) : null
         };
       });
+      if (mode === "after" && (t === "History" || t === "Energy")) {
+        const start = await p.evaluate(() => {
+          const m = document.querySelector(".main");
+          m.scrollTop = Math.min(240, m.scrollHeight - m.clientHeight);
+          const y = m.scrollTop;
+          render();
+          return y;
+        });
+        await readyView(p,t);
+        const end = await p.evaluate(() => {
+          const m = document.querySelector(".main"), y = m.scrollTop;
+          m.scrollTop = 0;
+          return y;
+        });
+        d.scrollCheck = {start, end};
+      }
       res.tabs.push({ tab: t, ...d });
       if (mode === "after" && k === TAB_SHOT_CFG) await shot(p, mode, cfg, `tab-${t}`);
     }
@@ -470,6 +494,10 @@ async function runPage(browser, cfg, mode) {
         check(`[${k}] tooltip visible and clamped on focus`, after.tip.on && after.tip.inside && after.tip.text.length > 0, after.tip);
         check(`[${k}] tooltip hides on blur`, after.tipHidden === true);
       } else check(`[${k}] tooltip element exists on focus`, false);
+      for(const row of after.tabs.filter(r=>r.scrollCheck)){
+        const {start,end}=row.scrollCheck;
+        check(`[${k}] ${row.tab} retains scroll on rerender`, (row.scrollY<=row.clientY || start>0) && Math.abs(start-end)<=1, row.scrollCheck);
+      }
       // Keyboard continuity
       if (KBD.has(k)) {
         const B = before.kbd, A = after.kbd;
@@ -520,6 +548,11 @@ async function runPage(browser, cfg, mode) {
   } finally {
     await browser.close();
     if (typeof server.close === "function") server.close();
+  }
+  for (const tabName of ["History","Energy"]) {
+    const offsets=Object.values(results).map(r=>r.after.tabs.find(row=>row.tab===tabName).scrollCheck.start);
+    console.log("Scroll offsets",tabName,offsets.join(","));
+    check(tabName+" scrolled in at least one desktop configuration",offsets.some(y=>y>0),offsets);
   }
   const receipt = {
     harness: "candidate-qa/ch149-interface-refinement.cjs",

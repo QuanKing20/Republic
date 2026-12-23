@@ -1,0 +1,189 @@
+/* CH152 — make the first desktop screen useful at short display heights.
+   Keep the existing assets, text scale, controls and game state. */
+
+/* The entire view faded from low opacity after each navigation. Disable
+   that one effect on the desktop graphic shell, not election playback,
+   dialogs or other feedback animations. */
+html[data-graphics-sprint="1"] .shell main.view.fx { animation: none !important; }
+
+@media (max-height: 900px) {
+  html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dkv { gap: 10px; }
+  html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-id {
+    min-height: 0; padding: 13px 20px; gap: 16px;
+  }
+  html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-face {
+    width: 76px; height: 95px; flex: 0 0 76px;
+  }
+  html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-id-t { max-width: none; }
+  html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-id h2 {
+    margin: 3px 0 5px; line-height: 1.12; font-size: calc(29px * var(--ts,1));
+    overflow-wrap: anywhere;
+  }
+  html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-id p {
+    line-height: 1.42; max-width: 85ch;
+  }
+  html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-meters:not(.dk-inline)>div {
+    padding: 8px 12px; gap: 2px;
+  }
+  html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-meters:not(.dk-inline) b {
+    font-size: calc(22px * var(--ts,1)); line-height: 1.15;
+  }
+  html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-meters:not(.dk-inline) span { line-height: 1.3; }
+  html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-main { gap: 12px; }
+  html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-read { padding: 16px 20px; }
+  html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-read>.dk-kick { margin-bottom: 8px; }
+  html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-read :is(h3,h4) { margin-bottom: 8px; }
+  html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-read>p {
+    margin: 7px 0 11px; line-height: 1.45;
+  }
+  html[data-graphics-sprint="1"] main.view[data-screen="Office"] .dk-clear .dk-powers button {
+    padding: 10px 12px; min-height: 72px;
+  }
+}
+
+/* The economy and grid headers already have approved paintings, icons,
+   titles and periods, but CH59 hid the whole semantic masthead. Restore
+   those elements rather than creating another header or new art. */
+html[data-ch59="on"][data-graphics-sprint="1"] main.view:is([data-screen="Economy"],[data-screen="Energy"]) .economic-report {
+  container: ch152-report / inline-size;
+}
+html[data-ch59="on"][data-graphics-sprint="1"] main.view:is([data-screen="Economy"],[data-screen="Energy"]) .economic-report > .ch59-dateline {
+  display: none !important;
+}
+html[data-ch59="on"][data-graphics-sprint="1"] main.view:is([data-screen="Economy"],[data-screen="Energy"]) .economic-report > .report-hero {
+  display: grid !important; grid-template-columns: auto minmax(0,1fr) auto !important;
+  height: auto !important; min-height: 0 !important; column-span: all !important;
+  padding: calc(11px * var(--ts,1)) calc(19px * var(--ts,1)) !important;
+  gap: calc(15px * var(--ts,1)) !important; margin: 0 0 12px !important;
+  border: 1px solid #586b70 !important; border-left: 4px solid #bca06d !important;
+  background-color: #14232d !important;
+  background-image: linear-gradient(110deg,#14232d,#213b40) !important;
+}
+html[data-ch59="on"][data-graphics-sprint="1"] main.view:is([data-screen="Economy"],[data-screen="Energy"]) .report-hero > .scene-paint {
+  display: block !important;
+}
+html[data-ch59="on"][data-graphics-sprint="1"] main.view:is([data-screen="Economy"],[data-screen="Energy"]) .report-hero > .report-hero-emblem {
+  display: grid !important; width: calc(42px * var(--ts,1)) !important; height: calc(42px * var(--ts,1)) !important;
+  transform: none !important;
+}
+html[data-ch59="on"][data-graphics-sprint="1"] main.view:is([data-screen="Economy"],[data-screen="Energy"]) .report-hero-emblem svg {
+  width: calc(23px * var(--ts,1)) !important; height: calc(23px * var(--ts,1)) !important;
+}
+html[data-ch59="on"][data-graphics-sprint="1"] main.view:is([data-screen="Economy"],[data-screen="Energy"]) .report-hero > .report-hero-heading {
+  display: block !important; min-width: 0 !important;
+}
+html[data-ch59="on"][data-graphics-sprint="1"] main.view:is([data-screen="Economy"],[data-screen="Energy"]) .report-hero-heading small {
+  display: block !important; color: #e4c68f !important; letter-spacing: .11em;
+  font: 700 calc(11px * var(--ts,1))/1.35 var(--sans, sans-serif) !important; text-transform: uppercase;
+}
+html[data-ch59="on"][data-graphics-sprint="1"] main.view:is([data-screen="Economy"],[data-screen="Energy"]) .report-hero h2 {
+  position: static !important; width: auto !important; height: auto !important; overflow: visible !important;
+  clip-path: none !important; margin: 3px 0 0 !important; overflow-wrap: anywhere;
+  font: 600 calc(26px * var(--ts,1))/1.18 var(--serif,Georgia,serif) !important;
+  color: #f3e7d2 !important; text-shadow: 0 1px 8px #0008;
+}
+html[data-ch59="on"][data-graphics-sprint="1"] main.view:is([data-screen="Economy"],[data-screen="Energy"]) .report-hero-heading p,
+html[data-ch59="on"][data-graphics-sprint="1"] main.view:is([data-screen="Economy"],[data-screen="Energy"]) .report-issue span { display: none !important; }
+html[data-ch59="on"][data-graphics-sprint="1"] main.view:is([data-screen="Economy"],[data-screen="Energy"]) .report-hero > .report-issue {
+  display: flex !important; position: static !important; flex-direction: column; gap: 2px; max-width: none;
+  border: 0; border-left: 1px solid #8f7955; padding: 2px 0 2px 12px; background: none !important;
+}
+html[data-ch59="on"][data-graphics-sprint="1"] main.view:is([data-screen="Economy"],[data-screen="Energy"]) .report-issue small {
+  display: block !important; color: #c6d2dc; font: 700 calc(10px * var(--ts,1))/1.35 var(--sans,sans-serif);
+  white-space: nowrap; letter-spacing: .08em; text-transform: uppercase;
+}
+html[data-ch59="on"][data-graphics-sprint="1"] main.view:is([data-screen="Economy"],[data-screen="Energy"]) .report-issue time {
+  font: 600 calc(18px * var(--ts,1))/1.2 var(--serif,Georgia,serif) !important;
+  white-space: nowrap; color: #eee0c6;
+}
+@container ch152-report (max-width: 650px) {
+  html[data-ch59="on"][data-graphics-sprint="1"] main.view:is([data-screen="Economy"],[data-screen="Energy"]) .economic-report > .report-hero {
+    grid-template-columns: auto minmax(0,1fr) !important;
+  }
+  html[data-ch59="on"][data-graphics-sprint="1"] main.view:is([data-screen="Economy"],[data-screen="Energy"]) .report-hero > .report-issue {
+    grid-column: 1/-1; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 10px;
+    border-left: 0; border-top: 1px solid #8f7955; padding: 6px 0 0;
+  }
+}
+
+/* Give the longest grid explanation a wider cell; compact vertical spacing
+   without reducing the player's selected text size. At high interface zoom
+   use a predictable three-column grid instead of squashing six cards. */
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .economic-report > .kpis:has(>.kp:nth-child(6):last-child),
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .economic-report .ch59-etop > .kpis:has(>.kp:nth-child(6):last-child) {
+  grid-template-columns: repeat(5,minmax(0,1fr)) minmax(0,1.55fr) !important;
+  gap: 4px !important; padding: 4px 0 !important;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .economic-report :is(.kpis,.gd-summary-strip) > .kp {
+  padding: 7px 9px !important; min-width: 0;
+}
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .economic-report .kpis > .kp > span {
+  line-height: 1.35 !important; overflow-wrap: anywhere;
+}
+@container ch152-report (max-width: 840px) {
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .economic-report > .kpis:has(>.kp:nth-child(6):last-child),
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Energy"] .economic-report .ch59-etop > .kpis:has(>.kp:nth-child(6):last-child) {
+    grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+  }
+}
+
+/* At short desktop heights, let the Court's caseload summary occupy one
+   shallow band on a wide pane, so the actual bench starts much sooner.
+   When interface zoom narrows the pane, keep the stacked arrangement. */
+@media (max-height: 900px) {
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Courts"] .court-strip {
+    padding: 12px 16px; gap: 12px; margin-block: 10px 12px;
+  }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Courts"] .cs-stat {
+    padding-inline: 8px;
+  }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Courts"] .cs-stat b {
+    font-size: calc(25px * var(--ts,1)); line-height: 1.1;
+  }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Courts"] .court-report .c.judicial-bench > h3 {
+    margin-bottom: 10px;
+  }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Courts"] .judicial-alignment {
+    margin-bottom: 12px;
+  }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="Courts"] .judicial-band {
+    padding: 7px 10px; gap: 4px 8px;
+  }
+  @container graphics-courts (min-width: 930px) {
+    html[data-graphics-sprint="1"] .shell main.view[data-screen="Courts"] .court-strip {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+    }
+    html[data-graphics-sprint="1"] .shell main.view[data-screen="Courts"] .court-strip-stats {
+      border-top: 0; border-left: 1px solid #3b4b57; padding: 0 0 0 6px;
+      grid-template-columns: repeat(4,minmax(0,1fr));
+    }
+  }
+}
+
+/* History's filter bar should not strand one control on a nearly empty
+   second row. Use the available ledger width rather than the viewport. */
+html[data-graphics-sprint="1"] main.view[data-screen="History"] .ch70-ledger {
+  container: ch152-ledger / inline-size;
+}
+@container ch152-ledger (max-width: 690px) {
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="History"] .ch70-chips {
+    display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 5px;
+  }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="History"] .ch70-chips > .ch70-chip {
+    grid-column: span 2; padding-inline: 5px; min-width: 0;
+    white-space: normal; overflow-wrap: anywhere;
+    line-height: 1.25;
+  }
+  html[data-graphics-sprint="1"] .shell main.view[data-screen="History"] .ch70-chips > .ch70-chip:nth-last-child(-n+2) {
+    grid-column: span 3;
+  }
+}
+
+/* Notify players when a delayed provision's actual application was smaller
+   than its statutory wording. It is not a forecast or a new status badge. */
+html[data-graphics-sprint="1"] .shell main.view[data-screen="Laws"] .law-record-applied {
+  display: block; color: #e6c78f; font-size: calc(12px * var(--ts,1));
+  line-height: 1.4; padding: 5px 8px; margin: 4px 0 7px;
+  border-left: 2px solid #bca06d; background: #241f1755;
+  overflow-wrap: anywhere;
+}

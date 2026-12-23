@@ -3,7 +3,19 @@
 // substantive amendments, negotiation (deals/commitments), hearings with testimony, inbox, stories, consequences.
 // ---- memory: every relationship is the decayed sum of things that actually happened
 const HL={vote:10,help:12,slight:12,betray:30,kept:20,sw:20,end:12,note:8,met:6,breach:14};
-const decay=e=>rPower(.5,(G.n.q-e.q)/(HL[e.k]||10)),wt=e=>e.w*decay(e);
+// Relationship memories repeatedly use the same half-life exponent. Memoize
+// exact results only; no approximation, no save fields and bounded across careers.
+const memoryDecayPower=new Map(),MEMORY_DECAY_LIMIT=512;
+function decay(e){
+ const exponent=(G.n.q-e.q)/(HL[e.k]||10);
+ if(!Number.isFinite(exponent))return rPower(.5,exponent);
+ const hit=memoryDecayPower.get(exponent);
+ if(hit!==undefined)return hit;
+ const value=rPower(.5,exponent);
+ if(memoryDecayPower.size>=MEMORY_DECAY_LIMIT)memoryDecayPower.delete(memoryDecayPower.keys().next().value);
+ memoryDecayPower.set(exponent,value);return value;
+}
+const wt=e=>e.w*decay(e);
 // the same standing as relOf, without storing it: for screens, which must not change the game
 function relPeek(m){let s=0;for(const e of m.mem||[])s+=wt(e);return cl(Math.round(s),-100,100)}
 function relOf(m){let s=0;for(const e of m.mem||[])s+=wt(e);m.rel=cl(Math.round(s),-100,100);return m.rel}
@@ -261,7 +273,9 @@ function initOffice(){G.me=G.me||G.leg.find(m=>m.P)||G.leg[0];Object.assign(G,{p
 const OFFK=["ask","grp","obj","vote","hear","floor","fail","sto","carry","sign"];
 function post(k,o){if(G.off<0&&OFFK.includes(k))return null;if(o.key&&G.inbox.some(i=>i.key==o.key&&i.st=="open"))return null;const it={id:G.iid++,k,q:G.n.q,due:G.n.q+(o.dl||2),st:"open",...o};if(k==="exec"&&it.l==null&&it.sub!=="cvote"&&it.sub!=="ctarg"&&typeof exLv==="function")it.l=exLv();if(!Array.isArray(it.opts)||!it.opts.length)it.opts=[{id:"ok",l:"Noted"}];if(it.why==null)it.why="";G.inbox.push(it);if(G.inbox.length>60)G.inbox=G.inbox.filter(i=>i.st=="open").concat(G.inbox.filter(i=>i.st!="open").slice(-20));return it}
 const visibleOpenItem=i=>i.st=="open"&&!(G.off<0&&OFFK.includes(i.k));
-const openI=()=>G.inbox.filter(visibleOpenItem).sort((a,b)=>(b.pri||0)-(a.pri||0)||a.due-b.due);
+const inboxOrder=(a,b)=>(b.pri||0)-(a.pri||0)||a.due-b.due;
+const officeInboxItem=i=>visibleOpenItem(i)&&i.k!="sx"&&!(i.k=="vote"&&!pch())&&!(i.ch&&i.ch!==pch()&&i.k!=="carry")&&!(i.k=="run"&&G.off>=0)&&!(i.off!=null&&i.off!==G.off);
+const openI=()=>G.inbox.filter(visibleOpenItem).sort(inboxOrder);
 function expiredInvitation(it,m){
  return it.k==="ask"&&["mentee","stump","endorse"].includes(it.sub)&&(!m||m.P||m.out?.how==="died");
 }
