@@ -49,3 +49,14 @@ test("an uncollected favor lapses after four years with a reason", () => {
   assert.equal(r.st, "void");
   assert.match(r.why, /never called the favor in/);
 });
+test("a member who could never vote for the bill does not offer the favor call, and says why", () => {
+  const g = setup();
+  const r = J(g, `(()=>{G.dl=[];for(const b of G.bills){const c=b.ch;for(const m of members(c).filter(x=>!x.P&&x.id)){
+      if(V(m,bv(b,b.ver[b.ch]||b.p))>-.9||m.rv&&m.rel<-30)continue;
+      mkDeal({k:"favor",by:"them",mid:m.id,t:"return the favor for backing them"});G.met={};G.cap=9;m.rel=0;G.cv=null;talk(m.id,b.id);
+      return {found:1,has:!!G.cv&&G.cv.opts.some(o=>o.id=="callfav"),said:G.cv&&G.cv.lines.some(l=>/could not vote for this bill even to settle it/.test(l))}}}
+    return {found:0}})()`);
+  assert.equal(r.found, 1, "the seed has a bitter opponent of some bill");
+  assert.equal(r.has, false);
+  assert.equal(r.said, true);
+});
