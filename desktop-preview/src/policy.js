@@ -97,7 +97,11 @@ leg("sp",{stat:(s,p)=>p.d,lean:p=>p.k=="inf"?0:Math.sign(p.d)*.5});
 const gcs=s=>.045+((s.id.charCodeAt(0)+s.id.charCodeAt(1))%7)*.004,cmwCov=s=>.48*gcs(s)*s.lw,cmwCost=(s,d)=>cmwCov(s)*d*2080;
 PROV.cmw={sup:"full",val:(p,x)=>{const nv=(x.cmw||0)+p.d;if(p.d<=0)return"a contractor wage floor change must be a raise above the general minimum wage";if(nv>10)return"a contractor wage floor may not exceed $10 an hour above the minimum wage";x.cmw=nv;return null},lean:p=>-.5,stat:(s,p)=>cmwCost(s,p.d),
  desc:(p,s)=>`require government contractors to pay at least $${f2(p.d)} an hour above the minimum wage (covers about ${f1(cmwCov(s)/.48*100)}% of workers, those on public contracts)`,
- on:(s,it)=>{s.cmw=(s.cmw||0)+it.p.d},off:(s,it)=>{s.cmw=Math.max(0,(s.cmw||0)-it.p.d)},tk:(s,it,X)=>{X.cost+=cmwCost(s,it.p.d);X.cw=(X.cw||0)+it.p.d}};
+ // A delayed raise may overlap another enacted floor. Charge and reverse
+ // only the dollars actually applied; do not worsen a legacy excess.
+ on:(s,it)=>{const before=s.cmw||0,target=before+it.p.d,after=cl(target,0,Math.max(10,before));s.cmw=after;boundedReceipt(it,"boundedDelta",target!==after,after-before)},
+ off:(s,it)=>{s.cmw=Math.max(0,(s.cmw||0)-boundedUndo(it,"boundedDelta",it.p.d))},
+ tk:(s,it,X)=>{const actual=boundedUndo(it,"boundedDelta",it.p.d);X.cost+=cmwCost(s,actual);X.cw=(X.cw||0)+actual}};
 // Tariffs: a FEDERAL provision. The effective tariff rate (G.F.tar) feeds prices, retaliation, import competition, protected industries and customs revenue (macro.js/econ.js/fiscal.js).
 PROV.tariff={sup:"full",val:(p,x)=>{const nv=(x.tar||0)+p.d;if(Math.abs(p.d)>25)return"a tariff change may not exceed 25 points in one provision";if(Math.abs(nv)>25)return"tariff changes in one bill may not total more than 25 points";x.tar=nv;return null},lean:p=>p.d>0?.5:-.5,stat:()=>0,
  desc:p=>`${p.d>0?"raise":"cut"} the average tariff on imports by ${Math.abs(p.d)} points`,

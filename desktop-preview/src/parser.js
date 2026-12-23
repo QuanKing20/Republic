@@ -103,7 +103,7 @@ function parse(t,s,fed){if(fed)s=natView(s);const bad=[],warn=[],all=[];let gdl=
  {const ES="(?:solar|wind|nuclear|natural gas|gas|coal|hydro\\w*|renewables?|geothermal)";for(let i=0;i<4;i++)t=t.replace(new RegExp("\\b("+ES+")(?:\\s+(?:power|energy|plants?|farms?|projects?))?\\s*(?:,\\s*and\\s+|,\\s*|\\s+and\\s+|\\s+or\\s+)(?="+ES+"\\b)","g"),"$1 plus ");
   // a target year in an energy rule ("by 2040") is not an effective date
   t=t.split(/([;\n]|\.(?!\d))/).map(z=>/\b(coal|renewables?|clean|carbon|emissions?)\b/.test(z)&&/\b(require\w*|phase|close|retire|shut|cut|reduce|standard|mandate|limit)\b/.test(z)?z.replace(/\bby\s+(20\d\d)\b/g,"target $1"):z).join("")}
- const x={tx:{...s.tx},mw:s.mw,reg:s.reg,sp:{...s.sp},dbr:0,pc:0,ex:{},rc:0},cur0=()=>Object.assign(Object.create(s),{tx:x.tx,mw:x.mw,reg:x.reg,sp:x.sp});
+ const x={tx:{...s.tx},mw:s.mw,reg:s.reg,sp:{...s.sp},cmw:s.cmw||0,dbr:0,pc:0,ex:{},rc:0},cur0=()=>Object.assign(Object.create(s),{tx:x.tx,mw:x.mw,reg:x.reg,sp:x.sp});
  const go=(txt,isFund)=>{
   txt.split(/[;\n]|\.(?!\d)/).map(q=>q.trim()).filter(Boolean).forEach(cl=>{
    const rm=cl.match(/,?\s*\b(?:from|using|out of|drawn from)\s+(?:the\s+)?(?:state\s+)?(?:reserve|rainy.day fund|surplus)\b/);if(rm){res=hasFund=true;cl=cl.replace(rm[0],"")}

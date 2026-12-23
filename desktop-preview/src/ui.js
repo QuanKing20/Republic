@@ -121,7 +121,7 @@ function lawRecordBoundedNote(it){
  else if(Number.isFinite(r.bedDelta)&&p.t==="prison"){amount=r.bedDelta;unit="beds"}
  else if(Number.isFinite(r.boundedRatio)&&p.t==="defense"){amount=(r.boundedRatio-1)*100;unit="%"}
  else if(Number.isFinite(r.boundedDelta)){
-  amount=r.boundedDelta;unit={mw:"dollars per hour",sp:"dollars per resident",reg:"regulation points",tariff:"percentage points",immig:"percentage points"}[p.t];
+  amount=r.boundedDelta;unit={mw:"dollars per hour",cmw:"dollars per hour",sp:"dollars per resident",reg:"regulation points",tariff:"percentage points",immig:"percentage points"}[p.t];
  }
  if(unit==null||!Number.isFinite(amount))return "";
  const val=Math.abs(amount).toLocaleString("en-US",{maximumFractionDigits:2});
