@@ -38,7 +38,11 @@ function cfV(n,l,jud,pv=n.pv){const C=members(confirmationCh(l)),r={y:0,n:0,opp:
   if(v>0)r.y++;else{r.n++;if(!m.P&&r.opp.length<3)r.opp.push(m.id)}}r.ok=r.y>C.length/2;r.tot=C.length;return r}
 function vacate(l,a,how,why){const h=headOf(a);if(h){h.out={q:G.n.q,how};delete h.now;chron(h,`${how=="dismissed"?"Dismissed as":"Left as"} ${AGT[l][a.id]}${why?` (${why})`:""}`);if(how=="dismissed")remember(h,"slight",-9,"you dismissed them",0)}a.head=null;a.mor=Math.max(0,a.mor-8);IX=null;
  const c=chief(l);if(c.P)openNom(l,a);else npcAppoint(l,a)}
-function npcAppoint(l,a){if(G.ex.nom.some(n=>!n.jud&&n.l===l&&n.ag===a.id&&n.st==="vote"))return;const c=chief(l),cs3=[0,1,2].map(i=>xcand(l,a.id,i==2&&rnd()<.3?(c.p=="D"?"R":"D"):c.p)),n=cs3.sort((x,y)=>y.cmp*.6+y.int*.2-Math.abs(y.ideo-c.ideo)*.3-(x.cmp*.6+x.int*.2-Math.abs(x.ideo-c.ideo)*.3))[0];
+function npcAppoint(l,a){if(G.ex.nom.some(n=>!n.jud&&n.l===l&&n.ag===a.id&&n.st==="vote"))return;const c=chief(l),cs3=[0,1,2].map(i=>xcand(l,a.id,i==2&&rnd()<.3?(c.p=="D"?"R":"D"):c.p)),pf=m=>m.cmp*.6+m.int*.2-Math.abs(m.ideo-c.ideo)*.3;
+ // A President (or governor) does not send up a name the chamber is sure to refuse: nominees are cleared with the confirming chamber first. When it is controlled by the other party, the third
+ // name is a consensus pick (the chamber's majority party, its median ideology) and the first of the three that would win the vote is named; only if none would, the preferred name goes up and may fail.
+ {const up=confirmationCh(l),M=members(up)||[],maj=(G.ld[up]||{}).maj;if(!c.P&&M.length&&maj&&maj!=c.p){const med=M.map(m=>m.ideo==null?0:m.ideo).sort((x,y)=>x-y)[Math.floor(M.length/2)],k=cs3[2];k.p=maj;k.ideo=cl(med,-1,1)}}
+ cs3.sort((x,y)=>pf(y)-pf(x));const n=!c.P&&cs3.find(m=>cfV(m,l).ok)||cs3[0];
  if(canConfirmationVote(l)){const pending={id:G.ex.nid++,l,ag:a.id,cands:[n],st:"pick",q:G.n.q,npc:1};G.ex.nom.push(pending);appoint(pending.id,0);return}
  npcConfirm(l,a,n,cfV(n,l));}
 function npcConfirm(l,a,n,r){
