@@ -33,9 +33,33 @@ test("the budget desk explains a failing chamber and stays quiet when the draft 
     const hostile = await game(b, "OH", "D", 80); // both chambers held by the other party
     const h = await hostile.evaluate(() => ({ fail: Object.entries(bTally().ch).filter(([c, x]) => !x.ok).length, why: [...document.querySelectorAll(".bud-why")].map(e => e.textContent) }));
     assert.ok(h.fail >= 1); assert.ok(h.why.length >= 1 && h.why.join(" ").includes("State House") && h.why.join(" ").includes("State Senate"), "every failing chamber must be explained");
-    assert.match(h.why[0], /pulling hardest against you is party loyalty/); assert.match(h.why[0], /other party/);
+    assert.match(h.why[0], /pulling hardest against you is party loyalty/); assert.match(h.why[0], /other party/); assert.match(h.why.join(" "), /one step at a time/);
     const friendly = await game(b, "CA", "D", 82);
     const f = await friendly.evaluate(() => ({ fail: Object.entries(bTally().ch).filter(([c, x]) => !x.ok).length, why: document.querySelectorAll(".bud-why").length }));
     assert.equal(f.fail, 0); assert.equal(f.why, 0);
+  } finally { await b.close(); }
+});
+
+test("each demand in the negotiation says what accepting it would do, and that matches what happens", { skip: pw ? false : "playwright is not installed", timeout: 240000 }, async () => {
+  const b = await pw.chromium.launch();
+  try {
+    const p = await game(b, "OH", "D", 80);
+    await p.evaluate(() => { const r0 = render; render = () => { }; try { bSubmit(); } finally { render = r0; } XGV.open = { bud: true }; render(); });
+    await p.waitForTimeout(300);
+    const shown = await p.evaluate(() => [...document.querySelectorAll(".bud-fx")].map(e => e.textContent));
+    assert.ok(shown.length >= 1, "every demand must show its effect");
+    assert.match(shown[0], /If you accept: State House (\+\d+|-\d+|no change) Yea, State Senate/);
+    const real = await p.evaluate(() => { const B = G.ex.bud, was = Object.fromEntries(Object.entries(bTally().ch).map(([c, x]) => [c, x.y])), e = bDemandFx(0).fx.map(x => x.c + ":" + x.d).join(","); const r0 = render; render = () => { }; try { bAccept(0); } finally { render = r0; } const now = bTally(); return { e, a: Object.entries(now.ch).map(([c, x]) => c + ":" + (x.y - was[c])).join(",") }; });
+    assert.equal(real.e, real.a, "the preview must equal the real change");
+  } finally { await b.close(); }
+});
+
+test("a budget that passes says so and what it changed", { skip: pw ? false : "playwright is not installed", timeout: 240000 }, async () => {
+  const b = await pw.chromium.launch();
+  try {
+    const p = await game(b, "OH", "D", 80);
+    const r = await p.evaluate(() => { const r0 = render; let m = ""; render = () => { m = msg; }; try { bSet("inf", 1); bSubmit(); } finally { render = r0; } return { m, st: G.ex.bud.st }; });
+    assert.equal(r.st, "done");
+    assert.match(r.m, /Your FY\d{4} budget passed: infrastructure \+4%/); assert.match(r.m, /It is law/);
   } finally { await b.close(); }
 });
