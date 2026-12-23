@@ -1,0 +1,50 @@
+name: CH147 portable polling and desktop qualification
+on:
+  pull_request:
+    branches: [chatgpt/roll-calls-1222]
+permissions:
+  contents: read
+jobs:
+  chromium:
+    if: github.head_ref == 'chatgpt/ch147-polling-portable-1222'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Actual launcher integrity and focused simulation regressions
+        run: |
+          node -e "const l=require('./desktop-preview/tools/runtime-profile/launch.cjs'),p=require('path'),r=p.resolve('desktop-preview');console.log(l.snapshot(r,p.join(r,'tools/runtime-profile')).receipt)"
+          node candidate-qa/hourly-independent-contest-init.cjs desktop-preview
+          node candidate-qa/ch147-independent-save-purity.cjs desktop-preview
+          node candidate-qa/hourly-state-tax-clamp.cjs desktop-preview
+          node candidate-qa/ch132-poll-save.cjs desktop-preview
+          node candidate-qa/ch136-poll-district.cjs desktop-preview
+          node candidate-qa/hourly-poll-race-office.cjs desktop-preview
+          node candidate-qa/election-playback.cjs desktop-preview
+      - name: Install pinned Playwright
+        run: |
+          npm install --prefix "$RUNNER_TEMP/republic-browser" --no-save --ignore-scripts playwright@1.62.1
+          echo "NODE_PATH=$RUNNER_TEMP/republic-browser/node_modules" >> "$GITHUB_ENV"
+          node "$RUNNER_TEMP/republic-browser/node_modules/playwright/cli.js" install --with-deps chromium
+      - name: Six desktop configurations and keyboard focus
+        run: node candidate-qa/ch146-desktop-ui.cjs desktop-preview studio-shots/ch147 ch147-desktop-ui.json
+      - name: Actual roll-call history and member lookup
+        if: ${{ !cancelled() }}
+        run: node candidate-qa/division-browser.cjs desktop-preview
+      - name: IndexedDB recovery and deterministic save/replay
+        if: ${{ !cancelled() }}
+        run: node candidate-qa/ch146-save-reliability.cjs desktop-preview --out=ch147-save-reliability.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ch147-portable-receipts
+          path: |
+            studio-shots
+            ch147-desktop-ui.json
+            ch147-save-reliability.json
