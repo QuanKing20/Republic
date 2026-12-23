@@ -197,7 +197,14 @@ function render(){
   const view=document.getElementById("main-content");
   if(view?.dataset?.screen===tab){
    if(tab==="History")window.CH70?.decorate?.();
-   window.CH59?.decorate?.()
+   window.CH59?.decorate?.();
+   if(tab==="Energy"){
+    // The workspace inserts charts and moves readings above the fold.
+    // Complete both passes before restore(), without a second browser anchor adjustment.
+    view.style.overflowAnchor="none";
+    window.CH76Workspace?.apply();
+    window.graphicsDataLayout?.apply()
+   }
   }
  }
  restore(s);hdrPad()

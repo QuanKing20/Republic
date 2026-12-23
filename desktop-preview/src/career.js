@@ -68,6 +68,7 @@ function hqPlan(C, cash=G.cash){
 }
 // Employment belongs to this campaign. Release records and role flags together.
 function campStaffEnd(){
+ if(!G.hq&&!G.hqStaff)return;
  for(const role of Object.keys(HQN)){
   if(G.hq?.[role])G.hq[role]=0;
   if(G.hqStaff)delete G.hqStaff[role];
