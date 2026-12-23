@@ -203,3 +203,11 @@ function cdView(){const nx=NEXTY();if(!CD.sel||!OFC[CD.sel])CD.sel=G.run&&G.run!
  return`<div class="c"><h3>${ic("ballot",14)} The ${nx} election</h3><p class="m">Choose a path. You may explore offices freely. Eligibility, election timing and filing deadlines govern declaration; how far you get depends on the campaign you build.</p>
  ${calOn()?`<p class="m"><small>${esc(calNote(G.home))}</small></p>`:""}
  <div class="g candidacy-grid">${CDO.map(k=>candCard(k,nx)).join("")}${none}</div>${G.camp&&!G.camp.dead?outC?`<p class="m" style="margin:10px 0 0">Your campaign for the ${esc(kn(contestOffice(C)))} is over; you are not on the November ballot. Your record and relationships carry into the next race.</p>`:`<p class="m" style="margin:10px 0 0"><button class="s" onclick="cdOpen()">Back to the campaign</button> Your filed campaign is still running.</p>`:""}</div>${conf}${detailH(CD.sel,nx)}`}
+
+// The first-day card is long and its "Continue to your desk" / "Close briefing" buttons sit far down the page. Closing it shrinks the page
+// but the render keeps the old scroll offset, so a new player landed about 500 px down the Office screen, past their own header and desk.
+// Return to the top when the card is dismissed. Presentation only.
+if(typeof document!=="undefined"&&document.addEventListener&&!window.__ch153Briefing){window.__ch153Briefing=1;
+ document.addEventListener("click",e=>{const b=e.target&&e.target.closest?e.target.closest("button"):null;
+  if(!b||!/^\s*(Continue to your desk|Close briefing)\s*$/.test(b.textContent))return;
+  setTimeout(()=>{const m=document.querySelector(".main");if(m&&m.scrollTo)m.scrollTo(0,0)},0)})}
