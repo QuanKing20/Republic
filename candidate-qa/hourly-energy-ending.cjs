@@ -1,0 +1,10 @@
+"use strict";
+const {runtime}=require("./long-career-continuity.cjs");
+const assert=require("node:assert/strict");
+const g=runtime(process.argv[2]||"desktop-preview");
+g(`render=()=>{};startFresh();newGame({st:"OH",pt:"D",sd:42,nm:"Energy QA",start:"office",age:40,se:"safe"});MN.on=0;G.intro=0;G.sx||sxInit&&sxInit();for(let i=0;i<6;i++){G.cap=3;tick(1)}`);
+const end=(how,ix)=>g(`(()=>{const b=G.sx.biz.find(x=>x.st==G.home)||sxNewBiz(G.home,1);const s=STY.ind.mk(b);if(${JSON.stringify(how)}){s.d.ok=1;s.d.how=${JSON.stringify(how)}}enHome().ix=${ix};s.t0=G.n.q-7;STY.ind.step(s);return G.sx.hist[0].out})()`);
+assert.match(end("on its special rate, which other customers are covering",1),/ stays on its special rate, which other customers are covering\.$/);
+assert.match(end("",.2),/ stays because the grid improved without any action from you\.$/);
+assert.match(end("",1),/ cut [\d,]+ jobs; nothing was done about its power costs\.$/);
+console.log("Energy ending checks passed");
