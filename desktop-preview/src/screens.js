@@ -11,7 +11,7 @@ function rbar(r, standalone=true){
  return `<span class="rb2" ${access}><u></u><i style="${r>=0?`left:50%;width:${r/2}%`:`right:50%;width:${-r/2}%`};background:${r>=15?"var(--ok)":r<=-15?"var(--no)":"#7b8ca6"}"></i></span>`;
 }
 const lines=a=>a.map(x=>`<div class="n"><small>${x.q}</small> ${esc(x.t)}</div>`).join("");
-const setAct=(k,v)=>{G.act[k]=v;msg="Recorded.";render()};
+const setAct=(k,v)=>{G.act[k]=v;if(/^x\d+$/.test(k))return xSet(+k.slice(1),v);msg="Recorded.";render()};
 function discharge(id){const b=G.bills.find(x=>x.id==id),ld=who(G.ld[b?b.ch:"SH"].lead);if(ld&&!ld.P)remember(ld,"slight",-6,"you went around them with a discharge petition",id);G.act["d"+id]=1;msg="You circulated a discharge petition; it succeeds only if a majority would vote yes.";render()}
 function setPcm(i,v){G.pcm=G.pcm||[];G.pcm[i]=v;G.pcm=[...new Set(G.pcm.filter(Boolean))].slice(0,2);CHALL.forEach(organize);msg="Committee requests updated (seniority and party quotas still apply).";render()}
 const nameL=ids=>ids.slice(0,14).map(i=>{const m=who(i);return m?`${esc(m.nm)} (${esc(m.p)})`:"?"}).join(", ");

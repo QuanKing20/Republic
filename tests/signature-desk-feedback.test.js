@@ -30,6 +30,9 @@ test("the signature desk says what Sign and Veto will do", { skip: pw ? false : 
     const run = v => p.evaluate(([id, v]) => { const r0 = render; let m = ""; render = () => { m = msg; r0(); }; try { xSet(id, v); } finally { render = r0; } return { m, a: G.act["x" + id] }; }, [bid, v]);
     const s = await run(1); assert.equal(s.a, 1); assert.match(s.m, /You will sign/); assert.match(s.m, /becomes law when the quarter ends/);
     const v = await run(0); assert.equal(v.a, 0); assert.match(v.m, /You will veto/); assert.match(v.m, /override/);
+    // the older setAct entry point (used by the Executive screens) gives the same explanation
+    const w = await p.evaluate(id => { const r0 = render; let m = ""; render = () => { m = msg; r0(); }; try { setAct("x" + id, 1); } finally { render = r0; } return m; }, bid); assert.match(w, /You will sign/);
+    await run(0);
     // the pressed choice is visible on the desk
     await p.evaluate(() => { tab = "Legislature"; G.foc = null; render(); });
     const marks = await p.evaluate(() => [...document.querySelectorAll(".main button")].map(b => b.textContent.trim()).filter(t => /^(Sign|Veto) ✓$/.test(t)));
