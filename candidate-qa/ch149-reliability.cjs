@@ -6,6 +6,7 @@ const fs = require("node:fs"), os = require("node:os"), path = require("node:pat
 const { chromium } = require("playwright");
 const args = process.argv.slice(2), root = path.resolve(args.find(a => !a.startsWith("--")) || "desktop-preview");
 const opt = n => { const a = args.find(x => x.startsWith("--" + n + "=")); return a ? a.slice(n.length + 3) : null; };
+const COMBINED = args.includes("--combined-gameplay");
 const OUT = opt("out"), ORIGIN = "http://127.0.0.1:47725";
 const sha = s => crypto.createHash("sha256").update(s).digest("hex");
 const CFG = { st: "OH", pt: "D", sd: 42, nm: "Perf Tester", ix: -40, start: "office", se: "comp", pri: ["edu", "hlt"], age: 35 };
@@ -55,7 +56,7 @@ async function advanceClick1(p) {
   const expect = await p.evaluate(() => { const b = document.querySelector('#bar button[onclick="nq(1)"]'), q0 = G.n.q; if (!b) throw Error("Missing Advance button"); b.click(); return q0 + 1; });
   await p.waitForFunction(q => G.n.q >= q && SB.ready && !SB.busy && !SB.pending, expect);
 }
-async function freshCtx(tag) { const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ch149-" + tag + "-")); const ctx = await chromium.launchPersistentContext(dir, { executablePath: process.env.CHROMIUM_EXECUTABLE || undefined, viewport: { width: 1440, height: 900 } }); return { dir, ctx }; }
+async function freshCtx(tag) { const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ch149-" + tag + "-")); const ctx = await chromium.launchPersistentContext(dir, { executablePath: process.env.CHROMIUM_EXECUTABLE || undefined, viewport: { width: 1440, height: 900 }, ...(COMBINED ? {reducedMotion:"reduce"} : {}) }); return { dir, ctx }; }
 
 async function scenarioDeterministicAndAdaptive() {
   const results = {};
@@ -66,7 +67,7 @@ async function scenarioDeterministicAndAdaptive() {
       p.on("pageerror", e => errors.push(String(e))); p.on("dialog", d => d.accept());
       await installRawIdb(p); await p.goto(ORIGIN + "/", { waitUntil: "load" }); await ready(p);
       await startCareer(p);
-      await p.evaluate(() => { window.__ch149Renders = 0; const r0 = render; render = function () { window.__ch149Renders++; return r0(); }; });
+      await p.evaluate(() => { window.__ch149Renders = 0; window.__ch149RenderSources = {}; const r0 = render; render = function () { window.__ch149Renders++; const caller=(new Error().stack||"").split("\n")[2]||"unknown";window.__ch149RenderSources[caller]=(window.__ch149RenderSources[caller]||0)+1;return r0(); }; });
       const cp = {};
       let advanced = 0;
       for (const q of [1, 12, 50, 100, 200]) {
@@ -75,7 +76,8 @@ async function scenarioDeterministicAndAdaptive() {
         const d = await digest(p), renders = await p.evaluate(() => window.__ch149Renders);
         const raw = await p.evaluate(() => __rawGet("A"));
         assert.equal(d.q, q, tag + " Q" + q); assert.equal(d.statusEl, false, tag + " status node cleared after autosave at Q" + q);
-        assert.equal(renders, q, tag + " exactly one render per quarter (no completion render) at Q" + q);
+        const sources=await p.evaluate(()=>window.__ch149RenderSources);
+        assert.equal(renders, q, tag + " exactly one render per quarter (no completion render) at Q" + q+" callers "+JSON.stringify(sources));
         assert.equal(raw.revision, q, tag + " autosave revision at Q" + q);
         if (q === 1) assert.ok(d.workerId >= 1, tag + " small save uses the worker");
         if (q === 12) { assert.ok(d.lastChars >= 1500000, tag + " snapshot crossed direct threshold"); cp.workerAt12 = d.workerId; }
@@ -101,7 +103,7 @@ async function scenarioDeterministicAndAdaptive() {
     // The original performance-only PR's exact historical Q200 anchor is
     // retained by default. Integrated gameplay intentionally changes outcomes;
     // in that mode require two exact fresh-profile replays and exact reload instead.
-    const combined = args.includes("--combined-gameplay");
+    const combined = COMBINED;
     if (!combined) {
       assert.equal(a.q200.hash, ANCHOR_Q200.hash, "Q200 deterministic anchor matches the base build");
       assert.equal(a.q200.r, ANCHOR_Q200.r, "Q200 RNG anchor matches the base build");
@@ -120,7 +122,7 @@ async function scenarioStatusAndFailureRecovery() {
     const p = bundle.ctx.pages()[0] || await bundle.ctx.newPage(), errors = [];
     p.on("pageerror", e => errors.push(String(e))); p.on("dialog", d => d.accept());
     await installRawIdb(p); await p.goto(ORIGIN + "/", { waitUntil: "load" }); await ready(p); await startCareer(p);
-    await p.evaluate(() => { window.__ch149Renders = 0; const r0 = render; render = function () { window.__ch149Renders++; return r0(); }; });
+    await p.evaluate(() => { window.__ch149Renders = 0; window.__ch149RenderSources = {}; const r0 = render; render = function () { window.__ch149Renders++; const caller=(new Error().stack||"").split("\n")[2]||"unknown";window.__ch149RenderSources[caller]=(window.__ch149RenderSources[caller]||0)+1;return r0(); }; });
     // Pending indicator is painted in place and removed without a second full render.
     await p.evaluate(() => {
       const orig = SB.store.write.bind(SB.store);
@@ -245,8 +247,16 @@ async function scenarioCrossTabBroadcast() {
     const wizAfter = await b.evaluate(() => { const inp = document.querySelector('#stp input'); return { sameNode: inp === window.__wizNode, value: inp && inp.value, focused: document.activeElement === inp, step: MN.step, v: MN.v, renders: window.__wizRenders }; });
     assert.equal(wizAfter.sameNode, true, "wizard DOM not replaced by cross-tab save"); assert.equal(wizAfter.value, "Keep My Typing"); assert.equal(wizAfter.focused, true); assert.equal(wizAfter.step, 1); assert.equal(wizAfter.v, "new"); assert.equal(wizAfter.renders, 0, "wizard did not re-render on broadcast");
     results.wizardSafe = wizAfter;
-    // Tab B loads slot 1 revision 2 (observed), then tab A commits a newer revision.
-    const bLoaded = await b.evaluate(async () => { const ok = await saveBrowserLoad("1"); return { ok, q: G.n.q, r: R, text: saveText(), meta: SB.metas["1"] }; });
+    // The wizard deliberately cannot refresh its archive. On the combined
+    // revision-aware game the first stale selection is refused, then the
+    // refreshed label may be selected deliberately. No career was opened.
+    if(COMBINED){
+      const stale=await b.evaluate(async()=>{MN.v="load";render();const ok=await saveBrowserLoad("1");return {ok,empty:G===null,note:SB.errors["1"],version:SBDisplayed["1"]}});
+      assert.equal(stale.ok,false,"unseen revision must not load");assert.equal(stale.empty,true);assert.match(stale.note,/slot changed/i);assert.ok(Number.isSafeInteger(stale.version));
+      results.staleArchiveRefusal=stale;
+    }
+    // Tab B explicitly loads the refreshed slot, then A commits a newer revision.
+    const bLoaded = await b.evaluate(async () => { const ok = await saveBrowserLoad("1"); return { ok, q: G?.n.q, r: R, text: G?saveText():null, meta: SB.metas["1"] }; });
     assert.equal(bLoaded.ok, true); assert.equal(bLoaded.q, 1, "slot 1 from tab A is at Q1");
     // Tab B is in-game and switches tab; tab A advances to Q2. B must not be re-rendered or moved.
     await b.evaluate(() => { tab = "Stories"; PRO = null; render(); window.__inGameNode = document.querySelector('main.view'); window.__inGameRenders = 0; const r0 = render; render = function () { window.__inGameRenders++; return r0(); }; window.__before = saveText(); });
