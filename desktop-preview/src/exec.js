@@ -206,7 +206,7 @@ function ethicsSubject(c){
  return matches.length===1?matches[0].mid:null;
 }
 function exCr(){const E=G.ex,q=G.n.q,keep=[];for(const c of E.cr){if(c.due>q){keep.push(c);continue}
-  if(c.k=="out"){const l=c.l,hp=agOf(l,"hlt").perf,f={man:.45,fund:.7,min:1}[c.resp||"min"],sp=c.sv*f*(1.2-hp/190),sts=l=="F"?Object.keys(G.S):[G.home];for(const id of sts)G.S[id].sh+=sp*(c.resp=="man"?1.1:1.6)*(c.resp=="min"?1.2:1);
+  if(c.k=="out"){const l=c.l,hp=agOf(l,"hlt").perf,f={man:.45,fund:.7,min:1}[c.resp||"min"],sp=c.sv*f*(1.2-hp/190),sts=l=="F"?Object.keys(G.S):[G.home];for(const id of sts)G.S[id].sh+=sp*(c.resp=="man"?1.6:1.1)*(c.resp=="min"?1.2:1);
    const c2=chief(l);news(sp<.5?"The outbreak is contained":sp<.9?"The outbreak leaves a mark":"A severe wave strikes",`${c.resp=="man"?"Mandates":c.resp=="fund"?"Testing and hospital funding":"Voluntary precautions"} shaped the outcome; the ${lvN(l)} health department’s capacity (${Math.round(hp)}/100) mattered. Job losses lifted unemployment about ${f1(sp*1.5)} points.`);if(c2.P)pub("crisis",sp<.5?1.6:sp<.9?-.4:-2.4,"Your handling of the outbreak");continue}
   if(c.k=="case"){const a=agOf(c.l,"jus"),win=hn(c.off[0].length,q)<c.ev,amt=Math.round(rev(h0())*.003);if(win){h0().res+=amt;G.grp[c.off[1]].rel=cl(G.grp[c.off[1]].rel+4,-100,100);G.grp[c.off[2]].rel=cl(G.grp[c.off[2]].rel-3,-100,100);news(`Prosecutors win: ${c.off[0]}`,`A court ordered $${amt}m in penalties and new compliance rules.`);if(chief(c.l).P)pub("enf",.8,"Your prosecutors won a major case")}
    else{a.mor=Math.max(0,a.mor-6);news(`Prosecutors lose: ${c.off[0]}`,"The case collapsed for lack of evidence.");if(chief(c.l).P)pub("enf",-1,"Your prosecutors lost a major case")}continue}
