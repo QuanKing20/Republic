@@ -51,7 +51,16 @@ async function saveBrowserInit(){
   const slots=["A","1","2","3"];
   if(typeof SB.store.readBatch==="function"){
    try{
-    const batch=await SB.store.readBatch(slots);
+    // A slow first IndexedDB open can hide every valid save on the title screen.
+    // Retry only this startup read and only once. Never replay a write, approve
+    // an unseen slot or fall back to stale local storage on an IDB failure.
+    let batch;
+    try{batch=await SB.store.readBatch(slots)}
+    catch(e){
+     if(e?.name!=="SaveOpenTimeout")throw e;
+     SB.busy="Storage is taking longer than usual. Retrying saved careers…";render();
+     batch=await SB.store.readBatch(slots);
+    }
     for(const k of slots){
      if(batch.errors[k]){SB.metas[k]={bad:1};SB.errors[k]="Storage could not be read. Your previous data has not been overwritten."}
      else saveBrowserRemember(k,batch.results[k]);
