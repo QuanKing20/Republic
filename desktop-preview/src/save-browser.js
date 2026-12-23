@@ -10,6 +10,7 @@ const SBUnsavedImports=new WeakSet();
 // protection. Only an equally recent or newer commit for this career counts.
 const SBUnsavedAutosaves=new WeakMap();
 function saveBrowserBusyH(){return '<div class="mn"><div class="pane" role="status" aria-live="polite"><h2>'+esc(SB.busy)+'</h2><p>Waiting for browser storage. Do not close this tab.</p></div></div>'}
+function saveBrowserPendingText(pending){return "Large-career storage preview · IndexedDB"+(pending?" · "+pending+" save"+(pending===1?"":"s")+" pending":" · No pending writes")}
 function saveBrowserStatusH(){const problems=Object.entries(SB.errors),pending=SB.pending;
  const unsaved=SBUnsavedImports.has(G);
  const refreshed=SB.continueNotice?'<p role="status">'+esc(SB.continueNotice)+'</p>':"";
@@ -18,7 +19,7 @@ function saveBrowserStatusH(){const problems=Object.entries(SB.errors),pending=S
   (MN.on?"":'<button class="s" onclick="mnGo(\'load\')">Choose a save slot</button>')+"</div>":"";
  // Only expose storage status in the archive/menu or while a write/error needs attention.
  if(G&&!MN.on&&!pending&&!problems.length)return notice;
- return notice+refreshed+'<div class="c" role="'+(problems.length?"alert":"status")+'" style="margin:8px 12px"><small>Large-career storage preview · IndexedDB'+(pending?" · "+pending+" save"+(pending===1?"":"s")+" pending":" · No pending writes")+'</small>'+problems.map(([k,m])=>'<p><b>'+esc(k==="A"?"Autosave":"Slot "+k)+':</b> '+esc(m)+'</p>').join("")+(problems.length&&G?'<button class="s" onclick="exportSave()">Export current career</button>':'')+'</div>'}
+ return notice+refreshed+'<div class="c" id="sb-status" role="'+(problems.length?"alert":"status")+'" style="margin:8px 12px"><small>'+saveBrowserPendingText(pending)+'</small>'+problems.map(([k,m])=>'<p><b>'+esc(k==="A"?"Autosave":"Slot "+k)+':</b> '+esc(m)+'</p>').join("")+(problems.length&&G?'<button class="s" onclick="exportSave()">Export current career</button>':'')+'</div>'}
 // Bind menu choices to the displayed storage revision. Keep large snapshots out
 // of the menu cache. A failed semantic load only excludes that exact revision.
 const SBDisplayed=Object.create(null),SBUnreadable=Object.create(null);
@@ -68,8 +69,60 @@ async function saveBrowserInit(){
    }catch(e){for(const k of slots){SB.metas[k]={bad:1};SB.errors[k]="Storage could not be read. Your previous data has not been overwritten."}}
   }else await Promise.all(slots.map(async k=>{try{saveBrowserRemember(k,await SB.store.read(k))}catch(e){SB.metas[k]={bad:1};SB.errors[k]="Storage could not be read. Your previous data has not been overwritten."}}));
  }catch(e){for(const k of ["A","1","2","3"]){SB.metas[k]={bad:1};SB.errors[k]="Storage is unavailable."}}
- finally{SB.ready=true;SB.busy="";render()}
+ finally{SB.ready=true;SB.busy="";render();saveBrowserSetupSync()}
  window.addEventListener("beforeunload",e=>{if(SB.pending||SBUnsavedImports.has(G)||SBUnsavedAutosaves.has(G)){e.preventDefault();e.returnValue=""}});
+}
+// Long careers keep the archive usable in other tabs: announce committed slots
+// and re-read labels when the tab is shown again. This never grants overwrite
+// permission; IDB's observed-revision conflict check remains authoritative.
+const SBTabId=typeof crypto!=="undefined"&&typeof crypto.randomUUID==="function"?crypto.randomUUID():"tab-"+Date.now()+"-"+Math.random();
+let SBChannel=null,SBArchiveSyncing=false,SBLastSnapshotChars=0;
+function saveBrowserSetupSync(){
+ try{
+  if(!SBChannel&&typeof BroadcastChannel==="function"){
+   SBChannel=new BroadcastChannel("republic-save-v1");
+   SBChannel.onmessage=e=>{const d=e&&e.data;if(!d||d.type!=="committed"||d.from===SBTabId)return;saveBrowserSyncArchive()};
+  }
+ }catch(e){SBChannel=null}
+ if(typeof document!=="undefined"&&!saveBrowserSetupSync.bound){saveBrowserSetupSync.bound=1;document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")saveBrowserSyncArchive()})}
+}
+function saveBrowserAnnounce(k){if(!SBChannel)return;try{SBChannel.postMessage({type:"committed",slot:String(k),from:SBTabId})}catch(e){}}
+// Refresh menu labels from IDB without showing the busy screen or touching a
+// career in progress. Skip while the player types, is in a wizard/dialog, or
+// another write/load is active.
+async function saveBrowserSyncArchive(){
+ if(!SB.enabled||!SB.ready||!SB.store||SB.busy||SB.pending||SBArchiveSyncing||G||!MN.on)return false;
+ if(MN.v!=="main"&&MN.v!=="load")return false;
+ const slots=["A","1","2","3"];let batch;
+ SBArchiveSyncing=true;
+ try{
+  if(typeof SB.store.peekBatch==="function")batch=await SB.store.peekBatch(slots);
+  else{
+   batch={results:Object.create(null),errors:Object.create(null)};
+   for(const k of slots){try{batch.results[k]=await SB.store.peek(k)}catch(e){batch.errors[k]=e}}
+  }
+ }catch(e){return false}
+ finally{SBArchiveSyncing=false}
+ if(!SB.enabled||!SB.ready||!SB.store||SB.busy||SB.pending||G||!MN.on||(MN.v!=="main"&&MN.v!=="load"))return false;
+ if(Object.keys(batch.errors).length)return false;
+ let changed=false;
+ for(const k of slots){
+  const before=JSON.stringify(SB.metas[k]),record=batch.results[k]||null;
+  // A revision with the same label must still trigger the foreground
+  // confirmation. Background notifications cannot acknowledge it.
+  const previous=SBDisplayed[k];
+  saveBrowserRemember(k,record);
+  if(JSON.stringify(SB.metas[k])!==before)changed=true;
+  else SBDisplayed[k]=previous;
+ }
+ if(!changed)return false;
+ if(typeof document!=="undefined"){
+  if(document.querySelector&&document.querySelector('.dw[role="dialog"],[role="dialog"]'))return changed;
+  const a=document.activeElement;
+  if(a&&a.matches&&a.matches("input:not([type=hidden]):not([type=file]),textarea,select"))return changed;
+ }
+ render();
+ return true;
 }
 // Default worker only inside the existing hosted IndexedDB preview; saveworker=0 rolls back.
 // Ordinary and offline/file storage remain unchanged.
@@ -87,13 +140,21 @@ function saveWorkerUnavailable(w,message){
  error.name="SaveWorkerError";
  saveWorkerReset(w,error);
 }
+// Structured-cloning a large career into the worker and copying its JSON string
+// back costs more than serializing it directly (both block the main thread for
+// a similar time). Keep the worker for small snapshots; switch to direct
+// serialization once the last snapshot reached this size. The produced text,
+// schema, RNG and durability are identical.
+const TECH_DIRECT_SNAPSHOT_CHARS=1500000;
+function saveBrowserDirectText(){const text=saveText();SBLastSnapshotChars=text.length;return text}
 function saveWorkerSnapshot(){
- if(!saveWorkerEnabled())return Promise.resolve(saveText());
+ if(!saveWorkerEnabled())return Promise.resolve(saveBrowserDirectText());
+ if(SBLastSnapshotChars>=TECH_DIRECT_SNAPSHOT_CHARS)return Promise.resolve(saveBrowserDirectText());
  let w=SBWorker;
  if(!w){
-  try{w=new Worker("src/save-worker.js")}catch(e){return Promise.resolve(saveText())}
+  try{w=new Worker("src/save-worker.js")}catch(e){return Promise.resolve(saveBrowserDirectText())}
   SBWorker=w;
-  w.onmessage=e=>{const p=SBWorkerPending.get(e.data?.id);if(!p||p.worker!==w)return;clearTimeout(p.timer);SBWorkerPending.delete(e.data.id);if(typeof e.data.text==="string"&&e.data.text.length)p.resolve(e.data.text);else p.reject(Error("Snapshot serialization failed"))};
+  w.onmessage=e=>{const p=SBWorkerPending.get(e.data?.id);if(!p||p.worker!==w)return;clearTimeout(p.timer);SBWorkerPending.delete(e.data.id);if(typeof e.data.text==="string"&&e.data.text.length){SBLastSnapshotChars=e.data.text.length;p.resolve(e.data.text)}else p.reject(Error("Snapshot serialization failed"))};
   w.onerror=()=>saveWorkerUnavailable(w,"Snapshot worker failed");
   w.onmessageerror=()=>saveWorkerUnavailable(w,"Snapshot response could not be decoded");
  }
@@ -102,7 +163,7 @@ function saveWorkerSnapshot(){
   const timer=setTimeout(()=>saveWorkerUnavailable(w,"Snapshot worker timed out"),30000);
   SBWorkerPending.set(id,{worker:w,resolve,reject,timer});
   try{w.postMessage({id,snapshot:{app:"republic",v:SAVE_VER,G,R}})}
-  catch(e){clearTimeout(timer);SBWorkerPending.delete(id);try{resolve(saveText())}catch(err){reject(err)}}
+  catch(e){clearTimeout(timer);SBWorkerPending.delete(id);try{resolve(saveBrowserDirectText())}catch(err){reject(err)}}
  });
 }
 function saveBrowserCommit(k,meta){
@@ -117,7 +178,27 @@ function saveBrowserCommit(k,meta){
 const TECH_RUNTIME_PENDING_LIMIT=3;
 function saveBrowserQueueFull(){return SB.enabled&&SB.pending>=TECH_RUNTIME_PENDING_LIMIT}
 function saveBrowserQueueNotice(){msg="Three saves are still pending. Wait for storage to finish, then try again.";render()}
+// Update the pending indicator in place after a successful autosave on the live
+// game screen. A full render would rebuild every panel only to remove this
+// status node, so skip it when no warning, error or notice needs attention.
+function saveBrowserLiveStatus(){
+ if(typeof document==="undefined"||!SB.enabled||!G||MN.on||SB.busy||SB.continueNotice)return false;
+ if(SBUnsavedImports.has(G)||SBUnsavedAutosaves.has(G)||Object.keys(SB.errors).length)return false;
+ const el=document.getElementById("sb-status");
+ if(!el||el.getAttribute("role")!=="status")return false;
+ if(!SB.pending){
+  if(saveBrowserStatusH()!=="")return false;
+  if(el.parentNode)el.remove();
+  return true;
+ }
+ const small=el.querySelector("small");
+ if(!small)return false;
+ small.textContent=saveBrowserPendingText(SB.pending);
+ return true;
+}
 async function saveBrowserWrite(k,q){
+ const priorWarning=Object.keys(SB.errors).length>0||(typeof SVWARN!=="undefined"&&(SVWARN||SVFAIL));
+ let completed=false;
  k=String(k);
  if(!G||!["A","1","2","3"].includes(k))return false;
  const career=G,request=++SB.seq;
@@ -129,6 +210,7 @@ async function saveBrowserWrite(k,q){
  try{
   const meta=JSON.parse(JSON.stringify(metaOf()));
   const committed=await saveBrowserCommit(k,meta);
+  completed=true;saveBrowserAnnounce(k);
   SBUnsavedImports.delete(career);
   const outstanding=SBUnsavedAutosaves.get(career);
   if(outstanding!==undefined&&request>=outstanding)SBUnsavedAutosaves.delete(career);
@@ -151,7 +233,7 @@ async function saveBrowserWrite(k,q){
    if(!q&&career===G)msg=reason;
   }
   return false;
- }finally{SB.pending--;if(!SB.busy)render()}
+ }finally{SB.pending--;if(!SB.busy&&!(completed&&q&&!priorWarning&&saveBrowserLiveStatus()))render()}
 }
 // Continue is offered from menu metadata. Re-read all slots before acting on it.
 async function saveBrowserRefreshArchive(showBusy=true){
@@ -216,6 +298,7 @@ async function saveBrowserLoad(k,expected){
    return saveBrowserRejectLoad(k,"That save could not be opened. It is still stored. Choose a different save or import a backup.");
   }
   SB.store.acknowledge(k,record);
+  SBLastSnapshotChars=record.text.length;
   saveBrowserRemember(k,record);delete SB.errors[k];SB.continueNotice="";MN.on=0;tab="Office";PRO=null;MNU=0;msg="Loaded "+(k==="A"?"autosave":"slot "+k)+".";return true;
  }catch(e){SB.store.forget(k);return saveBrowserRejectLoad(k,"Storage could not be read. Your current career is unchanged.")}
  finally{SB.busy="";render()}
