@@ -156,7 +156,8 @@ function scenePaintH(key,cls="scene-paint"){
  if(!["citizen-office","legislative-office","governor-office","president-office",...OPTIONAL_SCENE_KEYS].includes(key)||!asset||asset.file!==key+".webp")return"";
  // `--scene-w` is the picture's own width from the approved manifest. A plate never draws it wider than that, so the
  // browser does not enlarge an 830 px painting to fill a 1184 px column (see `.scene>.scene-paint` in ui3.css).
- return `<img class="${cls}" data-scene="${key}" style="--scene-w:${asset.width}px" src="assets/scenes/${key}.webp" alt="" aria-hidden="true" decoding="async" draggable="false" onload="this.classList.add('is-ready')" onerror="this.remove()">`;
+ const priority=["judicial-chamber","archives","power-grid"].includes(key)?' fetchpriority="high"':"";
+ return `<img class="${cls}" data-scene="${key}"${priority} style="--scene-w:${asset.width}px" src="assets/scenes/${key}.webp" alt="" aria-hidden="true" decoding="async" draggable="false" onload="this.classList.add('is-ready')" onerror="this.remove()">`;
 }
 function officeSceneH(off,kind,seed){return scenePaintH(officeSceneKey(off))}
 // Keep the retired vector renderer available solely as a negative calibration fixture.

@@ -77,7 +77,7 @@ const blkSt=it=>it.blk.some(x=>x.m=="void")?"void":"enj";
 function ctSet(c,idx,mode){for(const[sid,lid]of c.refs){const s=G.S[sid],L=s&&(s.laws||[]).find(x=>x.id==lid);if(!L)continue;for(const i of idx){const it=L.items[i];if(!it)continue;it.blk=it.blk||[];
   if(mode=="act"){const had=it.blk.length;it.blk=it.blk.filter(x=>x.c!=c.id);if(!had||it.st!="enj"&&it.st!="void")continue;
    if(it.blk.length){it.st=blkSt(it);continue}
-   const w=it.was;it.was=null;if(L.st=="repealed"||it.rep){it.st="ended"}else if(w=="active"&&!(it.end!=null&&G.n.q>=it.end)){it.st="active";PROV[it.p.t].on?.(s,it)}else it.st=w=="pending"?"pending":"ended"}
+   const w=it.was;it.was=null;if(L.st=="repealed"||it.rep){it.st="ended"}else if(w=="active"&&!(it.end!=null&&G.n.q>=it.end)){it.st="active";PROV[it.p.t].on?.(s,it)}else it.st=w=="pending"&&!(it.end!=null&&G.n.q>=it.end)?"pending":"ended"}
   else{if(L.st=="repealed"||it.rep||it.st=="ended"||it.st=="done")continue;
    if(it.st=="active")PROV[it.p.t].off?.(s,it);if(it.st=="active"||it.st=="pending")it.was=it.st;
    it.blk=it.blk.filter(x=>x.c!=c.id);it.blk.push({c:c.id,m:mode});it.st=blkSt(it)}}
