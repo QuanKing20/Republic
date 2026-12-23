@@ -59,6 +59,11 @@ function pathH(b){if(!(b.st=="committee"||b.st=="calendar"||b.st=="exec"||b.st==
  return`<div class="path"><small class="pk">Where it stands</small>${r.L.map(t=>`<div>${esc(t)}</div>`).join("")}${r.nx.length?`<small class="pk">Next step</small>${r.nx.map(t=>`<div class="nx">${esc(t)}</div>`).join("")}`:""}</div>`}
 // The executive desk for a bill awaiting the player's signature: who carried it, how it passed against the override threshold, promises tied to it, and what the
 // decision will cost or earn with the people who worked on it. Pure; uses no random numbers.
+// Whether the recorded passage margins would carry an override in every chamber; null when no roll call is on record.
+function ovProj(b){const f=b.lvl=="F";let any=false,all=true;for(const c of chs(f)){const r=[...(b.rc||[])].reverse().find(x=>x.ch==c&&x.kind!="override");if(!r)continue;any=true;const[a,d,bs]=ovRule(c),len=r.y+r.n+(r.p||0)+(r.nv||0),need=bs=="p"?Math.ceil((r.y+r.n)*a/d):(a==1?Math.floor(len/2)+1:Math.ceil(len*a/d)),ok=bs=="p"?r.y*d>=(r.y+r.n)*a:r.y>=need;if(!ok)all=false}return any?all:null}
+// The Sign and Veto buttons on the executive desk. The choice is applied when the quarter ends, so say so, and say what a veto is likely to meet.
+function xSet(id,v){const b=G.bills.find(x=>x.id==id);G.act["x"+id]=v;if(!b){msg="Recorded.";return render()}const f=b.lvl=="F",o=ovProj(b);
+ msg=v==1?`You will sign “${b.t}”. It becomes law when the quarter ends; you can change your mind until then.`:`You will veto “${b.t}” when the quarter ends. ${o===true?`It passed by enough to override you in each chamber, so expect it to become law anyway.`:o===false?`It passed by too little to override, so a veto should hold.`:`The legislature then votes on overriding you (${ovLab(chs(f)[0])} needed in each chamber).`} You can change your mind until then.`;render()}
 function deskH(b){const f=b.lvl=="F",L=[],xs=[];
  const sp=b.sp&&b.sp.id?who(b.sp.id):null;
  if(sp&&!b.req)L.push(`Carried by ${sp.nm} (${sp.p}). Signing it earns their goodwill; a veto will be remembered.`);else if(b.req)L.push(`Your own request, carried by ${sp?sp.nm:"the leadership"}.`);
@@ -103,7 +108,7 @@ function bCard(b){const ch=b.ch,pl=pch(),mine=b.sp.id==0&&!b.req,C=b.cm&&G.cm[ch
    if(b.vt&&(b.st=="committee"||b.st=="calendar"))B.push(`<small class="m">You have threatened a veto.</small>`);
   // a bill in the other chamber faces an executive signature you do not control: ask what that signature would cost
   if(mine&&!b.req&&b.ch!=b.org&&(b.st=="committee"||b.st=="calendar")&&G.off!=(b.lvl=="F"?2:1)&&!G.dl.some(d=>d.st=="open"&&d.k=="sign"&&d.bill==b.id))B.push(`<button class="s" onclick="signAsk(${b.id})" title="The executive names a condition; accepting it amends the bill and earns a promise to sign.">Ask the ${b.lvl=="F"?"President":"Governor"} to sign (1 slot)</button>`);
- if(b.st=="exec"&&G.off==(b.lvl=="F"?2:1))B.push(`<button onclick="setAct('x${b.id}',1)">Sign</button> <button class="s" onclick="setAct('x${b.id}',0)">Veto</button>`);
+ if(b.st=="exec"&&G.off==(b.lvl=="F"?2:1)){const xa=a["x"+b.id];B.push(`<button class="${xa===0?"s":""}" aria-pressed="${xa===1}" onclick="xSet(${b.id},1)">Sign${xa===1?" ✓":""}</button> <button class="s" aria-pressed="${xa===0}" onclick="xSet(${b.id},0)">Veto${xa===0?" ✓":""}</button>`)};
  const open=G.foc==b.id||(mine&&G.foc==null&&false),att=mine?Math.round((b.att||0)*100):null;
  return`<div class="bc p${b.sp.p}"><div class="row"><span class="pf" style="gap:10px">${portrait(who(b.sp.id)||G.me,34)}<b>${esc(b.t)}</b></span><small>${b.lvl=="F"?"federal":"state"} · ${b.sp.id==0?"yours":esc(nmOf(b.sp.id)+" ("+b.sp.p+")")}${b.req?" · executive request":""}${b.cm?" · "+esc(cmName(b.cm)):""}${b.carry?" · carried by "+esc(nmOf(b.carry)):""}</small></div>
 ${stages(b)}<small class="m">${b.p.map(p=>D(p,h0(),b.lvl=="F")).join("; ")}.</small><p class="st">${esc(statusOf(b))}${mine&&(b.st=="committee"||b.st=="calendar")?` <span class="mo ${att>=55?"hi":att>=30?"mid":"lo"}" title="Momentum fades each quarter unless you work the bill.">momentum ${att>=55?"strong":att>=30?"fair":"fading"}</span>`:""}</p>
