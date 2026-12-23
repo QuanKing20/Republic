@@ -11,7 +11,7 @@
   // An explicit CH57 layout (?ch57=A|B|C) owns the People tab; the desk yields instead of fighting it for the same DOM.
   if (params.get("ch57") || params.get("ch53")) { html.dataset.ch80Yield = "ch57"; return; }
   html.dataset.ch80 = "1";
-  const S = { grp: { k: "all", id: null }, hist: "all", refocus: null, sig: "" };
+  const S = { grp: { k: "all", id: null }, hist: "all", refocus: null, scrollY: null, sig: "" };
   let raf = 0;
   const safe = s => esc(s == null ? "" : s);
   const party = m => m && m.aff === "I" ? "I" : (m && m.p === "R" ? "R" : "D");
@@ -147,6 +147,20 @@
       if (!b || !/^\s*Clear filters\s*$/.test(b.textContent || "")) return;
       e.preventDefault(); e.stopPropagation(); clearDesk(ws); tick(true);
     }, true);
+    /* Closing the pinned dossier with its close button stays on the desk: remove the drawer in place so
+       the roster keeps its scroll position, rows and focus instead of rebuilding all 435 rows. */
+    ws.addEventListener("click", e => {
+      const x = e.target.closest && e.target.closest(".r80-doss .drawer .x");
+      if (!x) return;
+      e.preventDefault(); e.stopPropagation();
+      closeDesk(ws);
+    }, true);
+    ws.addEventListener("keydown", e => {
+      const slot = ws.querySelector('[data-r80-dyn="doss"]');
+      if (e.key !== "Escape" || !slot || slot.dataset.mode !== "drawer") return;
+      e.preventDefault(); e.stopPropagation();
+      closeDesk(ws);
+    }, true);
     ws.addEventListener("click", e => {
       const g = e.target.closest && e.target.closest("[data-r80-grp]");
       if (g) { const k = g.dataset.r80Grp, id = g.dataset.gid == null ? null : g.dataset.gid; S.grp = (S.grp.k === k && String(S.grp.id) === String(id)) || (k === "lead" && S.grp.k === "lead") ? { k: "all", id: null } : { k, id }; return tick(true); }
@@ -172,7 +186,9 @@
   function stopFill() { fillSeq++; if (fillRaf) cancelAnimationFrame(fillRaf); fillRaf = 0; clearTimeout(fillTimer); fillTimer = 0; }
   function update(dir, ws) {
     const d = results(), sel = typeof PRO !== "undefined" && PRO != null && who(PRO) && !who(PRO).P ? PRO : null;
-    const sig = JSON.stringify([d.ch, PQ, PPF, PRF, PSORT, S.hist, S.grp, sel, G.q == null ? "" : G.q, d.L.map(m => m.id + ":" + (m.rel || 0) + ":" + history(m)).join(","), (document.querySelector("#app > .drawer") ? 1 : 0)]);
+    // Use the selected person, not the transient drawer location: update() moves the drawer out of #app,
+    // so a location flag made the next tick see a new signature and rebuild the roster a second time.
+    const sig = JSON.stringify([d.ch, PQ, PPF, PRF, PSORT, S.hist, S.grp, sel, G.q == null ? "" : G.q, d.L.map(m => m.id + ":" + (m.rel || 0) + ":" + history(m)).join(","), sel != null ? 1 : 0]);
     if (ws.dataset.r80Sig === sig) return; ws.dataset.r80Sig = sig;
     if (S.grp.k === "cm" && !(G.cm[d.ch] || []).some(c => String(c.id) === String(S.grp.id))) S.grp = { k: "all", id: null };
     const fresh = ws.dataset.r80Fresh === "1"; if (fresh) delete ws.dataset.r80Fresh;
@@ -216,17 +232,34 @@
         fillRaf = requestAnimationFrame(later);
       }
     }
+    /* The dossier slot keeps the empty hint (hidden while a dossier is open) next to the drawer.
+       Closing toggles the hidden attribute and parks the drawer instead of removing nodes, so the
+       close stays off the childList observers and the roster is never rebuilt. */
     const slot = ws.querySelector('[data-r80-dyn="doss"]'), ext = extDrawer(), sm = sel != null ? who(sel) : null;
+    const eh = emptyDossier(d);
+    let hint = slot.querySelector(".r80-nodoss");
+    if (!hint) { slot.insertAdjacentHTML("afterbegin", eh); cache.doss = eh; hint = slot.querySelector(".r80-nodoss"); }
+    else if (cache.doss !== eh) { hint.outerHTML = eh; cache.doss = eh; hint = slot.querySelector(".r80-nodoss"); }
     if (ext && sm) {
       if (!(slot.dataset.r80Sel === String(sm.id) && slot.querySelector(".drawer"))) {
-        if (!slot.querySelector(".drawer")) { slot.innerHTML = ""; cache.doss = null; slot.append(ext); }
-        const dr = slot.querySelector(".drawer"); dr.setAttribute("role", "region"); dr.removeAttribute("aria-modal"); dr.setAttribute("aria-label", "Pinned dossier: " + sm.nm);
-        let gl = slot.querySelector(".r80-glance"); if (gl) gl.remove(); const idn = dr.querySelector(".profile-identity"); if (idn) idn.insertAdjacentHTML("afterend", glanceHtml(sm, d.ch)); else dr.insertAdjacentHTML("afterbegin", glanceHtml(sm, d.ch)); slot.dataset.mode = "drawer";
+        const parked = slot.querySelector(".r80-drawer-parked"); if (parked) parked.remove();
+        if (!slot.querySelector(".drawer")) slot.append(ext);
+        const dr = slot.querySelector(".drawer"); dr.hidden = false; dr.setAttribute("role", "region"); dr.removeAttribute("aria-modal"); dr.setAttribute("aria-label", "Pinned dossier: " + sm.nm);
+        let gl = slot.querySelector(".r80-glance"); if (gl) gl.remove(); const idn = dr.querySelector(".profile-identity"); if (idn) idn.insertAdjacentHTML("afterend", glanceHtml(sm, d.ch)); else dr.insertAdjacentHTML("afterbegin", glanceHtml(sm, d.ch));
       }
-      slot.dataset.r80Sel = String(sm.id); release();
-    } else if (!slot.querySelector(".drawer")) {
-      const eh = emptyDossier(d); if (cache.doss !== eh) { slot.innerHTML = eh; cache.doss = eh; }
+      const dr = slot.querySelector(".drawer"); if (dr) dr.hidden = false;
+      if (hint) hint.hidden = true;
+      slot.dataset.mode = "drawer"; slot.dataset.r80Sel = String(sm.id); release();
+    } else {
+      if (hint) hint.hidden = false;
       slot.dataset.mode = "empty"; delete slot.dataset.r80Sel;
+    }
+    // Put the roster back where the player opened the dossier once the rows exist; restoring the
+    // scroll before the fresh mount clamps it to the short empty view.
+    if (S.scrollY != null) {
+      const am = typeof appMain === "function" ? appMain() : document.querySelector(".shell > .main");
+      if (am) am.scrollTop = S.scrollY;
+      S.scrollY = null;
     }
     if (S.refocus != null) {
       const q = `[data-r80-row="${S.refocus}"]`, b = ws.querySelector(q);
@@ -242,12 +275,41 @@
     PPF = "all"; PRF = "all"; PSORT = "role"; PQ = ""; S.hist = "all"; S.grp = { k: "all", id: null };
     for (const [sel, v] of [["#people-search", ""], ["#people-party", "all"], ["#people-trust", "all"], ["#people-sort", "role"]]) { const c = ws.querySelector(sel); if (c && c.value !== v) c.value = v; }
   }
+  /* Close the pinned dossier in place: clear PRO and remove the drawer without render(), so the
+     roster keeps its scroll position, rows and focus. Sync the desk signature so the next tick
+     is a no-op instead of rebuilding the list. */
+  function closeDesk(ws) {
+    const slot = ws.querySelector('[data-r80-dyn="doss"]'), dr = slot && slot.querySelector(".drawer"), hint = slot && slot.querySelector(".r80-nodoss");
+    if (!dr || !hint) { if (typeof closeDw === "function") closeDw(); return; }
+    const id = slot.dataset.r80Sel;
+    // Focus the row before changing the DOM: focus() flushes pending layout, so do it while the
+    // layout is clean; then the drawer and selection updates do not block the next paint.
+    const b = id != null ? ws.querySelector(`[data-r80-row="${id}"]`) : null;
+    if (b) {
+      const tabbable = ws.querySelectorAll('.r80-row[tabindex="0"]');
+      for (const r of tabbable) if (r !== b) r.tabIndex = -1;
+      b.tabIndex = 0; b.focus({ preventScroll: true });
+    }
+    PRO = null;
+    // Attribute-only changes: hide and park the drawer, show the hint, so no childList observer runs.
+    dr.classList.remove("drawer"); dr.classList.add("r80-drawer-parked"); dr.hidden = true;
+    hint.hidden = false;
+    delete slot.dataset.r80Sel; slot.dataset.mode = "empty";
+    const d = results();
+    ws.querySelectorAll(".r80-row.on").forEach(r => { r.classList.remove("on"); r.setAttribute("aria-pressed", "false"); });
+    release();
+    ws.dataset.r80Sig = JSON.stringify([d.ch, PQ, PPF, PRF, PSORT, S.hist, S.grp, null, G.q == null ? "" : G.q, d.L.map(m => m.id + ":" + (m.rel || 0) + ":" + history(m)).join(","), 0]);
+  }
   function tick(force) {
     const dir = document.querySelector("main.view[data-screen='People'] .people-directory"); if (!dir) return;
     if (!dir.querySelector(".r80-ws")) mount(dir);
     const ws = dir.querySelector(".r80-ws"); if (force) ws.dataset.r80Sig = ""; update(dir, ws);
   }
-  window.S80open = id => { S.refocus = id; openPro(id); };
+  window.S80open = id => {
+    const am = typeof appMain === "function" ? appMain() : document.querySelector(".shell > .main");
+    S.scrollY = am ? am.scrollTop : 0;
+    S.refocus = id; openPro(id);
+  };
   window.S80snap = () => { const d = results(); return { shown: d.L.length, all: d.all.length, grp: S.grp, hist: S.hist, sort: PSORT }; };
   /* When the desk is mounted, the production peopleRefresh() also rebuilds the
      hidden legacy card grid (#people-cards, one card and portrait per member).
