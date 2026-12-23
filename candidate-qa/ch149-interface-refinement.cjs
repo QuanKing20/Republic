@@ -41,7 +41,19 @@ function check(name, cond, detail) {
   if (!cond) { failures.push({ name, detail }); console.log("FAIL", name, detail !== undefined ? JSON.stringify(detail).slice(0, 400) : ""); }
 }
 
+// The report decorators run on animation frames. A fixed delay can sample
+// an unfinished tab under CPU load. Preserve the same text, controls and
+// image checks after fonts, image decoding and the scheduled frames settle.
+async function reportReady(p) {
+  await p.evaluate(async () => {
+    await document.fonts.ready;
+    await Promise.all([...document.querySelectorAll("main.view .report-hero img")].map(img=>img.decode().catch(()=>{})));
+    await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(done))));
+  });
+}
+
 async function heroData(p) {
+  await reportReady(p);
   return p.evaluate(() => {
     const v = document.querySelector("main.view");
     const h = v.querySelector(".report-hero");
@@ -315,7 +327,7 @@ async function runPage(browser, cfg, mode) {
         render();
         const m = document.querySelector(".main"); if (m) m.scrollTop = 0;
       }, t);
-      await p.waitForTimeout(160);
+      await reportReady(p);
       const d = await p.evaluate(() => {
         const v = document.querySelector("main.view"), m = document.querySelector(".main");
         const vis = e => { const s = getComputedStyle(e), r = e.getBoundingClientRect(); return s.display !== "none" && s.visibility !== "hidden" && +s.opacity !== 0 && r.width > 0 && r.height > 0; };

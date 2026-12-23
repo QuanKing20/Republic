@@ -65,6 +65,9 @@ async function scenarioDeterministicAndAdaptive() {
       const p = bundle.ctx.pages()[0] || await bundle.ctx.newPage(), errors = [];
       p.on("pageerror", e => errors.push(String(e))); p.on("dialog", d => d.accept());
       await installRawIdb(p); await p.goto(ORIGIN + "/", { waitUntil: "load" }); await ready(p);
+      // The 1.5-second election-night animation renders independently of a save.
+      // Freeze that playback for this exact quarter-render count only.
+      await p.emulateMedia({reducedMotion:"reduce"});
       await startCareer(p);
       await p.evaluate(() => { window.__ch149Renders = 0; const r0 = render; render = function () { window.__ch149Renders++; return r0(); }; });
       const cp = {};
@@ -239,7 +242,11 @@ async function scenarioCrossTabBroadcast() {
     const wizAfter = await b.evaluate(() => { const inp = document.querySelector('#stp input'); return { sameNode: inp === window.__wizNode, value: inp && inp.value, focused: document.activeElement === inp, step: MN.step, v: MN.v, renders: window.__wizRenders }; });
     assert.equal(wizAfter.sameNode, true, "wizard DOM not replaced by cross-tab save"); assert.equal(wizAfter.value, "Keep My Typing"); assert.equal(wizAfter.focused, true); assert.equal(wizAfter.step, 1); assert.equal(wizAfter.v, "new"); assert.equal(wizAfter.renders, 0, "wizard did not re-render on broadcast");
     results.wizardSafe = wizAfter;
-    // Tab B loads slot 1 revision 2 (observed), then tab A commits a newer revision.
+    // The wizard still shows the older archive. A first load must refuse a
+    // changed slot, then a fresh, explicit selection loads its current revision.
+    const stale = await b.evaluate(async () => ({ ok: await saveBrowserLoad("1"), active: !!G, notice: SB.errors["1"] }));
+    assert.equal(stale.ok,false);assert.equal(stale.active,false);assert.match(stale.notice,/slot changed/i);
+    await b.evaluate(()=>mnGo("load"));await ready(b);
     const bLoaded = await b.evaluate(async () => { const ok = await saveBrowserLoad("1"); return { ok, q: G.n.q, r: R, text: saveText(), meta: SB.metas["1"] }; });
     assert.equal(bLoaded.ok, true); assert.equal(bLoaded.q, 1, "slot 1 from tab A is at Q1");
     // Tab B is in-game and switches tab; tab A advances to Q2. B must not be re-rendered or moved.
