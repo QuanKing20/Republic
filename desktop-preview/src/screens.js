@@ -11,7 +11,7 @@ function rbar(r, standalone=true){
  return `<span class="rb2" ${access}><u></u><i style="${r>=0?`left:50%;width:${r/2}%`:`right:50%;width:${-r/2}%`};background:${r>=15?"var(--ok)":r<=-15?"var(--no)":"#7b8ca6"}"></i></span>`;
 }
 const lines=a=>a.map(x=>`<div class="n"><small>${x.q}</small> ${esc(x.t)}</div>`).join("");
-const setAct=(k,v)=>{G.act[k]=v;msg="Recorded.";render()};
+const setAct=(k,v)=>{G.act[k]=v;if(/^x\d+$/.test(k))return xSet(+k.slice(1),v);msg="Recorded.";render()};
 function discharge(id){const b=G.bills.find(x=>x.id==id),ld=who(G.ld[b?b.ch:"SH"].lead);if(ld&&!ld.P)remember(ld,"slight",-6,"you went around them with a discharge petition",id);G.act["d"+id]=1;msg="You circulated a discharge petition; it succeeds only if a majority would vote yes.";render()}
 function setPcm(i,v){G.pcm=G.pcm||[];G.pcm[i]=v;G.pcm=[...new Set(G.pcm.filter(Boolean))].slice(0,2);CHALL.forEach(organize);msg="Committee requests updated (seniority and party quotas still apply).";render()}
 const nameL=ids=>ids.slice(0,14).map(i=>{const m=who(i);return m?`${esc(m.nm)} (${esc(m.p)})`:"?"}).join(", ");
@@ -59,6 +59,11 @@ function pathH(b){if(!(b.st=="committee"||b.st=="calendar"||b.st=="exec"||b.st==
  return`<div class="path"><small class="pk">Where it stands</small>${r.L.map(t=>`<div>${esc(t)}</div>`).join("")}${r.nx.length?`<small class="pk">Next step</small>${r.nx.map(t=>`<div class="nx">${esc(t)}</div>`).join("")}`:""}</div>`}
 // The executive desk for a bill awaiting the player's signature: who carried it, how it passed against the override threshold, promises tied to it, and what the
 // decision will cost or earn with the people who worked on it. Pure; uses no random numbers.
+// How the recorded passage votes compare with an override in every chamber: "yes", "no", "close" (within a few votes in some chamber, since members vote again on an override), or null when no roll call is on record.
+function ovProj(b){const f=b.lvl=="F";let any=false,all=true,close=false;for(const c of chs(f)){const r=[...(b.rc||[]).filter(x=>x.ch==c&&x.kind!="override")].pop();if(!r)continue;any=true;const[a,d,bs]=ovRule(c),len=r.y+r.n+(r.p||0)+(r.nv||0),need=bs=="p"?Math.ceil((r.y+r.n)*a/d):(a==1?Math.floor(len/2)+1:Math.ceil(len*a/d)),ok=bs=="p"?r.y*d>=(r.y+r.n)*a:r.y>=need;if(!ok)all=false;if(Math.abs(r.y-need)<=Math.max(3,Math.round(len*.03)))close=true}return !any?null:close?"close":all?"yes":"no"}
+// The Sign and Veto buttons on the executive desk. The choice is applied when the quarter ends, so say so, and say what a veto is likely to meet.
+function xSet(id,v){const b=G.bills.find(x=>x.id==id);G.act["x"+id]=v;if(!b){msg="Recorded.";return render()}const f=b.lvl=="F",o=ovProj(b);
+ msg=v==1?`You will sign “${b.t}”. It becomes law when the quarter ends; you can change your mind until then.`:`You will veto “${b.t}” when the quarter ends. ${o==="yes"?`Its passage vote was enough to override you in each chamber, so expect it to become law anyway.`:o==="no"?`Its passage vote fell short of an override, so a veto will probably hold.`:o==="close"?`Its passage vote was within a few votes of an override in at least one chamber, and members vote again, so it could go either way.`:`The legislature then votes on overriding you (${ovLab(chs(f)[0])} needed in each chamber).`} You can change your mind until then.`;render()}
 function deskH(b){const f=b.lvl=="F",L=[],xs=[];
  const sp=b.sp&&b.sp.id?who(b.sp.id):null;
  if(sp&&!b.req)L.push(`Carried by ${sp.nm} (${sp.p}). Signing it earns their goodwill; a veto will be remembered.`);else if(b.req)L.push(`Your own request, carried by ${sp?sp.nm:"the leadership"}.`);
@@ -103,7 +108,7 @@ function bCard(b){const ch=b.ch,pl=pch(),mine=b.sp.id==0&&!b.req,C=b.cm&&G.cm[ch
    if(b.vt&&(b.st=="committee"||b.st=="calendar"))B.push(`<small class="m">You have threatened a veto.</small>`);
   // a bill in the other chamber faces an executive signature you do not control: ask what that signature would cost
   if(mine&&!b.req&&b.ch!=b.org&&(b.st=="committee"||b.st=="calendar")&&G.off!=(b.lvl=="F"?2:1)&&!G.dl.some(d=>d.st=="open"&&d.k=="sign"&&d.bill==b.id))B.push(`<button class="s" onclick="signAsk(${b.id})" title="The executive names a condition; accepting it amends the bill and earns a promise to sign.">Ask the ${b.lvl=="F"?"President":"Governor"} to sign (1 slot)</button>`);
- if(b.st=="exec"&&G.off==(b.lvl=="F"?2:1))B.push(`<button onclick="setAct('x${b.id}',1)">Sign</button> <button class="s" onclick="setAct('x${b.id}',0)">Veto</button>`);
+ if(b.st=="exec"&&G.off==(b.lvl=="F"?2:1)){const xa=a["x"+b.id];B.push(`<button class="${xa===0?"s":""}" aria-pressed="${xa===1}" onclick="xSet(${b.id},1)">Sign${xa===1?" ✓":""}</button> <button class="s" aria-pressed="${xa===0}" onclick="xSet(${b.id},0)">Veto${xa===0?" ✓":""}</button>`)};
  const open=G.foc==b.id||(mine&&G.foc==null&&false),att=mine?Math.round((b.att||0)*100):null;
  return`<div class="bc p${b.sp.p}"><div class="row"><span class="pf" style="gap:10px">${portrait(who(b.sp.id)||G.me,34)}<b>${esc(b.t)}</b></span><small>${b.lvl=="F"?"federal":"state"} · ${b.sp.id==0?"yours":esc(nmOf(b.sp.id)+" ("+b.sp.p+")")}${b.req?" · executive request":""}${b.cm?" · "+esc(cmName(b.cm)):""}${b.carry?" · carried by "+esc(nmOf(b.carry)):""}</small></div>
 ${stages(b)}<small class="m">${b.p.map(p=>D(p,h0(),b.lvl=="F")).join("; ")}.</small><p class="st">${esc(statusOf(b))}${mine&&(b.st=="committee"||b.st=="calendar")?` <span class="mo ${att>=55?"hi":att>=30?"mid":"lo"}" title="Momentum fades each quarter unless you work the bill.">momentum ${att>=55?"strong":att>=30?"fair":"fading"}</span>`:""}</p>
