@@ -141,12 +141,40 @@ const median = a => { const s = [...a].sort((x, y) => x - y); return +s[Math.flo
     await p.waitForFunction(() => document.querySelectorAll(".r80-row").length === 0 && !!document.querySelector(".r80-empty"));
     await p.evaluate(() => { const inp = document.querySelector("#people-search"); inp.value = ""; inp.dispatchEvent(new Event("input", { bubbles: true })); });
     await p.waitForFunction(() => document.querySelectorAll(".r80-row").length === 435);
+    // Clear filters: the empty-state button and the bar button clear in place, keep focus and restore all rows.
+    await p.evaluate(() => { const inp = document.querySelector("#people-search"); inp.value = "zzzz-no-such-member"; inp.dispatchEvent(new Event("input", { bubbles: true })); });
+    await p.waitForFunction(() => !!document.querySelector(".r80-empty [data-r80-clear]"));
+    await p.locator(".r80-empty [data-r80-clear]").click();
+    await p.waitForFunction(() => document.querySelectorAll(".r80-row").length === 435, null, { timeout: 6000 });
+    const clearEmpty = await p.evaluate(() => {
+      const ae = document.activeElement, v = s => { const e = document.querySelector(s); return e ? e.value : null; }, sn = window.S80snap();
+      return { rows: document.querySelectorAll(".r80-row").length, activeRow: ae && ae.getAttribute && ae.getAttribute("data-r80-row"), focusRow: ae && ae.dataset ? ae.dataset.r80Row || null : null, q: v("#people-search"), party: v("#people-party"), trust: v("#people-trust"), sort: v("#people-sort"), hist: sn.hist, grp: sn.grp, status: (document.querySelector(".r80-status") || {}).textContent };
+    });
+    assert.equal(clearEmpty.rows, 435, "the empty-state Clear filters button restores all 435 rows");
+    assert.deepEqual([clearEmpty.q, clearEmpty.party, clearEmpty.trust, clearEmpty.sort, clearEmpty.hist], ["", "all", "all", "role", "all"], "empty-state Clear filters resets the controls");
+    assert.deepEqual(clearEmpty.grp, { k: "all", id: null }, "empty-state Clear filters resets the group filter");
+    assert.equal(clearEmpty.status, "435 of 435 colleagues · U.S. House", "empty-state Clear filters updates the count");
+    assert.ok(clearEmpty.focusRow && clearEmpty.focusRow === clearEmpty.activeRow, `empty-state Clear filters moves focus to the first colleague (${clearEmpty.focusRow} !== ${clearEmpty.activeRow})`);
+    // Bar Clear filters with the party filter active (party R).
+    await p.selectOption("#people-party", "R");
+    await p.waitForFunction(() => { const n = window.S80snap().shown; return n > 0 && n < 435; });
+    const barBtn = p.locator(".people-filters button.s", { hasText: "Clear filters" });
+    await barBtn.click();
+    await p.waitForFunction(() => document.querySelectorAll(".r80-row").length === 435, null, { timeout: 6000 });
+    const clearBar = await p.evaluate(() => {
+      const ae = document.activeElement, v = s => { const e = document.querySelector(s); return e ? e.value : null; }, sn = window.S80snap();
+      return { rows: document.querySelectorAll(".r80-row").length, focusText: ae ? (ae.textContent || "").trim() : "", focusInFilters: !!(ae && ae.closest && ae.closest(".people-filters")), q: v("#people-search"), party: v("#people-party"), trust: v("#people-trust"), sort: v("#people-sort"), hist: sn.hist, status: (document.querySelector(".r80-status") || {}).textContent };
+    });
+    assert.equal(clearBar.rows, 435, "the bar Clear filters button restores all 435 rows");
+    assert.deepEqual([clearBar.q, clearBar.party, clearBar.trust, clearBar.sort, clearBar.hist], ["", "all", "all", "role", "all"], "bar Clear filters resets the controls");
+    assert.equal(clearBar.status, "435 of 435 colleagues · U.S. House", "bar Clear filters updates the count");
+    assert.ok(clearBar.focusInFilters && /Clear filters/.test(clearBar.focusText), `bar Clear filters keeps focus on its button (${clearBar.focusText})`);
     const endState = await p.evaluate(() => ({ q: G.n.q, r: R, save: saveText() }));
     assert.deepEqual(endState, startState, "People search, filter and sort do not change save or RNG");
     assert.deepEqual(errors, [], "no page errors");
-    const receipt = { schema: "republic.ch153.people-search-performance/1", root, viewport: "1440x900", typing, medianKeyPaintMs: median(typing.keyTimes), clearPaintedMs: tClear, sortClick: sort2, partyD: partyD2, partyAll: partyAll2, endFocus, filtered, saveRngParity: true, errors };
+    const receipt = { schema: "republic.ch153.people-search-performance/1", root, viewport: "1440x900", typing, medianKeyPaintMs: median(typing.keyTimes), clearPaintedMs: tClear, sortClick: sort2, partyD: partyD2, partyAll: partyAll2, endFocus, filtered, clearEmpty, clearBar, saveRngParity: true, errors };
     if (out) { fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, JSON.stringify(receipt, null, 2) + "\n"); }
-    console.log("PASS", JSON.stringify({ medianKeyPaintMs: receipt.medianKeyPaintMs, keyTimes: typing.keyTimes, settleAfterLastKey: typing.settleAfterLastKey, clearPaintedMs: tClear, sortClick: { first: sort2.first, total: sort2.total, atPaint: sort2.atPaint, focus: sort2.focus }, partyD: { first: partyD2.first, total: partyD2.total, rows: partyD2.rows }, partyAll: { first: partyAll2.first, total: partyAll2.total }, filteredRows: filtered.rows, saveRngParity: true, errors }));
+    console.log("PASS", JSON.stringify({ medianKeyPaintMs: receipt.medianKeyPaintMs, keyTimes: typing.keyTimes, settleAfterLastKey: typing.settleAfterLastKey, clearPaintedMs: tClear, sortClick: { first: sort2.first, total: sort2.total, atPaint: sort2.atPaint, focus: sort2.focus }, partyD: { first: partyD2.first, total: partyD2.total, rows: partyD2.rows }, partyAll: { first: partyAll2.first, total: partyAll2.total }, filteredRows: filtered.rows, clearEmptyFocus: clearEmpty.focusRow, clearBarFocus: clearBar.focusText, saveRngParity: true, errors }));
   } finally {
     await ctx.close(); await browser.close(); await new Promise(r => server.server.close(r));
   }

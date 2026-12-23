@@ -138,11 +138,20 @@
     const layout = dir.querySelector(".people-layout"), side = layout && layout.children[1];
     const ledger = el("section", "r80-ledger"); ledger.setAttribute("aria-label", "Relationship ledger"); if (side) ledger.append(side);
     ws.append(bar, grid, ledger); dir.append(ws); dir.dataset.r80Mounted = "1"; ws.dataset.r80Fresh = "1";
+    /* The production Clear filters button sits in the bar and calls render() inline, which rebuilds the whole
+       screen, the hidden legacy card grid and all 435 rows. Clear the same filters in place and refill the
+       roster over the next frames, as a sort or filter change already does. Runs in capture so the inline
+       onclick does not fire; focus stays on the button. */
+    ws.addEventListener("click", e => {
+      const b = e.target.closest && e.target.closest(".people-filters button.s");
+      if (!b || !/^\s*Clear filters\s*$/.test(b.textContent || "")) return;
+      e.preventDefault(); e.stopPropagation(); clearDesk(ws); tick(true);
+    }, true);
     ws.addEventListener("click", e => {
       const g = e.target.closest && e.target.closest("[data-r80-grp]");
       if (g) { const k = g.dataset.r80Grp, id = g.dataset.gid == null ? null : g.dataset.gid; S.grp = (S.grp.k === k && String(S.grp.id) === String(id)) || (k === "lead" && S.grp.k === "lead") ? { k: "all", id: null } : { k, id }; return tick(true); }
       const h = e.target.closest && e.target.closest("[data-r80-hist]"); if (h) { S.hist = h.dataset.r80Hist; return tick(true); }
-      if (e.target.closest && e.target.closest("[data-r80-clear]")) { PPF = "all"; PRF = "all"; PSORT = "role"; PQ = ""; S.hist = "all"; S.grp = { k: "all", id: null }; render(); return; }
+      if (e.target.closest && e.target.closest("[data-r80-clear]")) { clearDesk(ws); const f = results().L[0]; S.refocus = f ? f.id : null; tick(true); return; }
       const c = e.target.closest && e.target.closest("[data-r80-col]");
       if (c) { PSORT = c.dataset.r80Col; const s = ws.querySelector("#people-sort"); if (s) s.value = PSORT; return tick(true); }
     });
@@ -228,6 +237,10 @@
       const b = ws.querySelector(q);
       if (b && b.dataset.r80Row) focusRow(b); else if (b) b.focus({ preventScroll: true }); else if (keep[0] === "row" && fillRaf) pendingFocus = q;
     }
+  }
+  function clearDesk(ws) {
+    PPF = "all"; PRF = "all"; PSORT = "role"; PQ = ""; S.hist = "all"; S.grp = { k: "all", id: null };
+    for (const [sel, v] of [["#people-search", ""], ["#people-party", "all"], ["#people-trust", "all"], ["#people-sort", "role"]]) { const c = ws.querySelector(sel); if (c && c.value !== v) c.value = v; }
   }
   function tick(force) {
     const dir = document.querySelector("main.view[data-screen='People'] .people-directory"); if (!dir) return;
