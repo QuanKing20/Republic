@@ -1,0 +1,92 @@
+{
+  "schema": "republic.ch146.save-reliability/1",
+  "root": "D:\\Documents\\Republic\\Republic-worktrees\\freebuff-ch146-save-performance-1222\\desktop-preview",
+  "generatedAt": "2026-12-22T23:56:57.399Z",
+  "platform": "win32",
+  "node": "v26.14.0",
+  "scenarios": {
+    "deterministic": {
+      "ok": true,
+      "result": {
+        "replayFromQ6Exact": true,
+        "reloadQ12Exact": true,
+        "q12Hash": "abb23cbed204c9097f7b0aeef4a8b3ccff8d426ef4c943936492b2b2d71eb7fd",
+        "q12Chars": 1800839,
+        "q12R": 1569776679,
+        "errors": [],
+        "freshProfileQ12Exact": true
+      },
+      "ms": 5926
+    },
+    "quotaAndAbort": {
+      "ok": true,
+      "result": {
+        "quotaFailure": {
+          "reported": true,
+          "guarded": true,
+          "previousPreserved": true
+        },
+        "reloadAfterFailure": {
+          "q": 1,
+          "exact": true,
+          "rng": true
+        },
+        "retryRecovered": {
+          "q": 2,
+          "revision": 2,
+          "exactDeterministic": true,
+          "noticeCleared": true
+        },
+        "abortedWrite": {
+          "rejected": true,
+          "slotEmpty": true,
+          "notice": "Save failed. The previous committed save is preserved. Export the current career or retry."
+        },
+        "errors": []
+      },
+      "ms": 2052
+    },
+    "corruptOlderLegacy": {
+      "ok": true,
+      "result": {
+        "legacyPlainLoad": {
+          "loaded": true,
+          "exact": true
+        },
+        "corruptIdbRefused": true,
+        "corruptLegacyRefused": true,
+        "olderVersionMigrated": {
+          "loaded": true,
+          "cauArray": true,
+          "upgradedVersion": true
+        },
+        "crossTabLegacyConflict": {
+          "conflict": true,
+          "legacyPreserved": true
+        },
+        "crossTabIdbConflict": {
+          "refused": true,
+          "newerRetained": true,
+          "notice": "This slot may have changed in another tab. Your current career is still open. Export it or save to another slot before loading the newer save; retrying this slot will not overwrite it."
+        },
+        "errors": []
+      },
+      "ms": 1878
+    },
+    "storageUnavailable": {
+      "ok": true,
+      "result": {
+        "storageUnavailable": {
+          "menuShown": true,
+          "slotsReported": 4,
+          "careerKept": true,
+          "failureReported": true,
+          "exportable": true
+        },
+        "errors": []
+      },
+      "ms": 977
+    }
+  },
+  "ok": true
+}

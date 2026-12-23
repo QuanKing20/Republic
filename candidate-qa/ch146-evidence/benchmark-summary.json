@@ -1,0 +1,1349 @@
+{
+  "schema": "republic-ch146-save-performance-summary-v1",
+  "generatedAt": "2026-12-23T00:01:48.297Z",
+  "baseCommit": "aa9614abc6947886206272fddb882d678404b88d",
+  "branch": "freebuff/ch146-save-performance-1222",
+  "method": "Actual packaged desktop-preview launcher (desktop.cjs --no-open), fresh Chromium persistent profile per run, viewport 1440x900, fixed clock 2026-12-19T14:00:00Z, 15-tab navigation, 12 fixed-seed quarters (OH/D/sd42) via real UI buttons, reload+Continue, CDP Runtime.getHeapUsage after GC. Base and after runs interleaved in 3 pairs (base-1, after-1, base-2, after-2, base-3, after-3), each invocation --runs=1; 3-run medians below.",
+  "basePackage": {
+    "root": "D:\\Documents\\Republic\\Republic-worktrees\\freebuff-ch145-coverage-art-1222\\desktop-preview",
+    "launcher": "tools/runtime-profile/desktop.cjs",
+    "inventoryPin": "05e02e35d19002cbaa9e9152ec874af4e59a0e5f543471087ad35d8dc793cba9",
+    "inventoryPinValid": true,
+    "inventoryEntries": 2083,
+    "staleInventoryEntries": [],
+    "files": {
+      "index.html": "ae2eb8b5481313911fae4b0fb1066e257dde1dba708aff3ff8891b405778a911",
+      "src/sim.js": "35c1c309c805586b594259f374b08b5f86e89b355f4c0f0157bf30860ee05c65",
+      "src/save-store.js": "022078a119314ada5fb4dbef485492bad8e910c22e08f6840608b9e6d54baa4a",
+      "src/save-browser.js": "f7106858e26fffb2e56f6d0c3af91228cbcd1f26194bd5aa7af7011f67962139",
+      "src/save-worker.js": "173838c4a8d05604b6f8f497cac5efbcf7ece040add598df20fa0ffa547dac18",
+      "src/pack.js": "7ff6203198ec325e922b591447c5447511ccdb32bd6d2044dec6d4405d8e778c",
+      "src/menu.js": "947bb0daea01092af2b317b68b1dec55344f26c6e7794652c8a80f57abdc147a",
+      "src/ui.js": "1c4f71ac9a18ff85e6c4c56a9c005c2326e7fac0a2850c6b911aae9a2928aea2",
+      "src/office.js": "711a0cd72a3cdde0536469daafd04b05acb1cc9780419e5dc1ce27fdefea69cf",
+      "src/util.js": "109a9ef157ea4841438a29d61e48a7e55c88dd5729f730e9ddd3a842e9daffa0"
+    }
+  },
+  "afterPackage": {
+    "root": "D:\\Documents\\Republic\\Republic-worktrees\\freebuff-ch146-save-performance-1222\\desktop-preview",
+    "launcher": "tools/runtime-profile/desktop.cjs",
+    "inventoryPin": "8bec4904435e83e459e0104193a645a4b8e40e491d58cf87d099b41ab7fc2046",
+    "inventoryPinValid": true,
+    "inventoryEntries": 2083,
+    "staleInventoryEntries": [],
+    "files": {
+      "index.html": "ae2eb8b5481313911fae4b0fb1066e257dde1dba708aff3ff8891b405778a911",
+      "src/sim.js": "35c1c309c805586b594259f374b08b5f86e89b355f4c0f0157bf30860ee05c65",
+      "src/save-store.js": "adce5db52f2984c8d7f6deabe59bf566ef896e1d96c7b8429d4fcbd4f4f0b8ef",
+      "src/save-browser.js": "bc57494e103d80e2b0b26c09e5166e982630ed101d7d59cfcef1c61674729c08",
+      "src/save-worker.js": "173838c4a8d05604b6f8f497cac5efbcf7ece040add598df20fa0ffa547dac18",
+      "src/pack.js": "7ff6203198ec325e922b591447c5447511ccdb32bd6d2044dec6d4405d8e778c",
+      "src/menu.js": "947bb0daea01092af2b317b68b1dec55344f26c6e7794652c8a80f57abdc147a",
+      "src/ui.js": "1c4f71ac9a18ff85e6c4c56a9c005c2326e7fac0a2850c6b911aae9a2928aea2",
+      "src/office.js": "711a0cd72a3cdde0536469daafd04b05acb1cc9780419e5dc1ce27fdefea69cf",
+      "src/util.js": "109a9ef157ea4841438a29d61e48a7e55c88dd5729f730e9ddd3a842e9daffa0"
+    }
+  },
+  "packageDelta": "Only src/main.js, src/save-browser.js, src/save-store.js and the runtime-profile pins (inventory.json, launch.cjs) differ between base and after. Save schema, RNG, sim.js, save-worker.js and all other served files are byte-identical.",
+  "scriptHashes": {
+    "performance": "4d594f208253c07e6c499652b5f94a555099550f23dd40acca89a7e097a6617d",
+    "reliability": "b054e5b31638b9effaa7e0f1a1059c967326fd6681f70e83b0e98ee67756229e"
+  },
+  "metrics": {
+    "base": {
+      "coldStartupMs": {
+        "values": [
+          282.59,
+          307.19,
+          297.22
+        ],
+        "median": 297.22
+      },
+      "warmMenuMs": {
+        "values": [
+          183.32,
+          226.5,
+          234.06
+        ],
+        "median": 226.5
+      },
+      "continueMs": {
+        "values": [
+          178,
+          157,
+          159
+        ],
+        "median": 159
+      },
+      "coldIdbOpens": {
+        "values": [
+          4,
+          4,
+          4
+        ],
+        "median": 4
+      },
+      "coldIdbOpenMs": {
+        "values": [
+          59,
+          76.8,
+          26.6
+        ],
+        "median": 59
+      },
+      "reloadIdbOpens": {
+        "values": [
+          4,
+          4,
+          4
+        ],
+        "median": 4
+      },
+      "reloadIdbOpenMs": {
+        "values": [
+          20,
+          20,
+          6
+        ],
+        "median": 20
+      },
+      "continueIdbOpens": {
+        "values": [
+          5,
+          5,
+          5
+        ],
+        "median": 5
+      },
+      "continueIdbOpenMs": {
+        "values": [
+          30,
+          3,
+          0
+        ],
+        "median": 3
+      },
+      "tabTotalSyncMs": {
+        "values": [
+          159,
+          162,
+          162
+        ],
+        "median": 162
+      },
+      "tabWorstSyncMs": {
+        "values": [
+          18,
+          24,
+          22
+        ],
+        "median": 22
+      },
+      "tabTotalPaintedMs": {
+        "values": [
+          690,
+          699,
+          726
+        ],
+        "median": 699
+      },
+      "tabWorstPaintedMs": {
+        "values": [
+          82,
+          86,
+          92
+        ],
+        "median": 86
+      },
+      "quarterWallMs": {
+        "values": [
+          1465,
+          1476,
+          1467
+        ],
+        "median": 1467
+      },
+      "quarterSaveMs": {
+        "values": [
+          732,
+          743,
+          733
+        ],
+        "median": 733
+      },
+      "quarterSyncMs": {
+        "values": [
+          568,
+          568,
+          582
+        ],
+        "median": 568
+      },
+      "quarterTickMs": {
+        "values": [
+          362,
+          356,
+          372
+        ],
+        "median": 362
+      },
+      "quarterRenderMs": {
+        "values": [
+          309,
+          316,
+          312
+        ],
+        "median": 312
+      },
+      "quarterWallWorstMs": {
+        "values": [
+          156,
+          155,
+          158
+        ],
+        "median": 156
+      },
+      "quarterSaveWorstMs": {
+        "values": [
+          73,
+          85,
+          83
+        ],
+        "median": 83
+      },
+      "heapStartMB": {
+        "values": [
+          4.48,
+          4.48,
+          4.48
+        ],
+        "median": 4.48
+      },
+      "heapEndMB": {
+        "values": [
+          14.86,
+          14.85,
+          14.84
+        ],
+        "median": 14.85
+      },
+      "heapDeltaMB": {
+        "values": [
+          10.38,
+          10.37,
+          10.36
+        ],
+        "median": 10.37
+      },
+      "domEnd": {
+        "values": [
+          521,
+          521,
+          521
+        ],
+        "median": 521
+      },
+      "totalIdbOpens": {
+        "values": [
+          17,
+          17,
+          17
+        ],
+        "median": 17
+      },
+      "totalIdbOpenMs": {
+        "values": [
+          64,
+          84.8,
+          37.6
+        ],
+        "median": 64
+      },
+      "plainSaveChars": {
+        "values": [
+          1800839,
+          1800839,
+          1800839
+        ],
+        "median": 1800839
+      },
+      "storedSaveChars": {
+        "values": [
+          1800839,
+          1800839,
+          1800839
+        ],
+        "median": 1800839
+      },
+      "q12R": {
+        "values": [
+          1569776679,
+          1569776679,
+          1569776679
+        ],
+        "median": 1569776679
+      },
+      "q12SaveSha256": {
+        "values": [
+          "abb23cbed204c9097f7b0aeef4a8b3ccff8d426ef4c943936492b2b2d71eb7fd",
+          "abb23cbed204c9097f7b0aeef4a8b3ccff8d426ef4c943936492b2b2d71eb7fd",
+          "abb23cbed204c9097f7b0aeef4a8b3ccff8d426ef4c943936492b2b2d71eb7fd"
+        ],
+        "median": "abb23cbed204c9097f7b0aeef4a8b3ccff8d426ef4c943936492b2b2d71eb7fd"
+      },
+      "reloadExact": {
+        "values": [
+          true,
+          true,
+          true
+        ],
+        "median": true
+      },
+      "errorsCount": {
+        "values": [
+          0,
+          0,
+          0
+        ],
+        "median": 0
+      },
+      "quartersRaw": [
+        [
+          {
+            "q": 1
+          },
+          {
+            "q": 2
+          },
+          {
+            "q": 3
+          },
+          {
+            "q": 4
+          },
+          {
+            "q": 5
+          },
+          {
+            "q": 6
+          },
+          {
+            "q": 7
+          },
+          {
+            "q": 8
+          },
+          {
+            "q": 9
+          },
+          {
+            "q": 10
+          },
+          {
+            "q": 11
+          },
+          {
+            "q": 12
+          }
+        ],
+        [
+          {
+            "q": 1
+          },
+          {
+            "q": 2
+          },
+          {
+            "q": 3
+          },
+          {
+            "q": 4
+          },
+          {
+            "q": 5
+          },
+          {
+            "q": 6
+          },
+          {
+            "q": 7
+          },
+          {
+            "q": 8
+          },
+          {
+            "q": 9
+          },
+          {
+            "q": 10
+          },
+          {
+            "q": 11
+          },
+          {
+            "q": 12
+          }
+        ],
+        [
+          {
+            "q": 1
+          },
+          {
+            "q": 2
+          },
+          {
+            "q": 3
+          },
+          {
+            "q": 4
+          },
+          {
+            "q": 5
+          },
+          {
+            "q": 6
+          },
+          {
+            "q": 7
+          },
+          {
+            "q": 8
+          },
+          {
+            "q": 9
+          },
+          {
+            "q": 10
+          },
+          {
+            "q": 11
+          },
+          {
+            "q": 12
+          }
+        ]
+      ],
+      "tabsRaw": [
+        [
+          {
+            "tab": "Office",
+            "sync": 8,
+            "painted": 28
+          },
+          {
+            "tab": "Stories",
+            "sync": 7,
+            "painted": 40
+          },
+          {
+            "tab": "People",
+            "sync": 8,
+            "painted": 82
+          },
+          {
+            "tab": "Elections",
+            "sync": 18,
+            "painted": 46
+          },
+          {
+            "tab": "Legislature",
+            "sync": 15,
+            "painted": 77
+          },
+          {
+            "tab": "Draft",
+            "sync": 8,
+            "painted": 32
+          },
+          {
+            "tab": "Laws",
+            "sync": 7,
+            "painted": 32
+          },
+          {
+            "tab": "Executive",
+            "sync": 15,
+            "painted": 47
+          },
+          {
+            "tab": "Courts",
+            "sync": 10,
+            "painted": 49
+          },
+          {
+            "tab": "Justice",
+            "sync": 11,
+            "painted": 46
+          },
+          {
+            "tab": "State",
+            "sync": 13,
+            "painted": 41
+          },
+          {
+            "tab": "Economy",
+            "sync": 12,
+            "painted": 51
+          },
+          {
+            "tab": "Energy",
+            "sync": 8,
+            "painted": 46
+          },
+          {
+            "tab": "News",
+            "sync": 13,
+            "painted": 42
+          },
+          {
+            "tab": "History",
+            "sync": 6,
+            "painted": 31
+          }
+        ],
+        [
+          {
+            "tab": "Office",
+            "sync": 8,
+            "painted": 29
+          },
+          {
+            "tab": "Stories",
+            "sync": 7,
+            "painted": 36
+          },
+          {
+            "tab": "People",
+            "sync": 8,
+            "painted": 86
+          },
+          {
+            "tab": "Elections",
+            "sync": 24,
+            "painted": 52
+          },
+          {
+            "tab": "Legislature",
+            "sync": 15,
+            "painted": 74
+          },
+          {
+            "tab": "Draft",
+            "sync": 8,
+            "painted": 33
+          },
+          {
+            "tab": "Laws",
+            "sync": 5,
+            "painted": 35
+          },
+          {
+            "tab": "Executive",
+            "sync": 10,
+            "painted": 46
+          },
+          {
+            "tab": "Courts",
+            "sync": 10,
+            "painted": 50
+          },
+          {
+            "tab": "Justice",
+            "sync": 11,
+            "painted": 44
+          },
+          {
+            "tab": "State",
+            "sync": 14,
+            "painted": 44
+          },
+          {
+            "tab": "Economy",
+            "sync": 12,
+            "painted": 52
+          },
+          {
+            "tab": "Energy",
+            "sync": 9,
+            "painted": 47
+          },
+          {
+            "tab": "News",
+            "sync": 15,
+            "painted": 41
+          },
+          {
+            "tab": "History",
+            "sync": 6,
+            "painted": 30
+          }
+        ],
+        [
+          {
+            "tab": "Office",
+            "sync": 9,
+            "painted": 36
+          },
+          {
+            "tab": "Stories",
+            "sync": 7,
+            "painted": 40
+          },
+          {
+            "tab": "People",
+            "sync": 9,
+            "painted": 92
+          },
+          {
+            "tab": "Elections",
+            "sync": 22,
+            "painted": 48
+          },
+          {
+            "tab": "Legislature",
+            "sync": 15,
+            "painted": 79
+          },
+          {
+            "tab": "Draft",
+            "sync": 9,
+            "painted": 30
+          },
+          {
+            "tab": "Laws",
+            "sync": 5,
+            "painted": 31
+          },
+          {
+            "tab": "Executive",
+            "sync": 11,
+            "painted": 50
+          },
+          {
+            "tab": "Courts",
+            "sync": 10,
+            "painted": 50
+          },
+          {
+            "tab": "Justice",
+            "sync": 11,
+            "painted": 47
+          },
+          {
+            "tab": "State",
+            "sync": 15,
+            "painted": 38
+          },
+          {
+            "tab": "Economy",
+            "sync": 11,
+            "painted": 57
+          },
+          {
+            "tab": "Energy",
+            "sync": 8,
+            "painted": 47
+          },
+          {
+            "tab": "News",
+            "sync": 14,
+            "painted": 49
+          },
+          {
+            "tab": "History",
+            "sync": 6,
+            "painted": 32
+          }
+        ]
+      ]
+    },
+    "after": {
+      "coldStartupMs": {
+        "values": [
+          303.97,
+          250.56,
+          293.16
+        ],
+        "median": 293.16
+      },
+      "warmMenuMs": {
+        "values": [
+          235.33,
+          185.02,
+          220.26
+        ],
+        "median": 220.26
+      },
+      "continueMs": {
+        "values": [
+          143,
+          203,
+          144
+        ],
+        "median": 144
+      },
+      "coldIdbOpens": {
+        "values": [
+          1,
+          1,
+          1
+        ],
+        "median": 1
+      },
+      "coldIdbOpenMs": {
+        "values": [
+          82.8,
+          32.2,
+          73.4
+        ],
+        "median": 73.4
+      },
+      "reloadIdbOpens": {
+        "values": [
+          1,
+          1,
+          1
+        ],
+        "median": 1
+      },
+      "reloadIdbOpenMs": {
+        "values": [
+          21,
+          6,
+          74
+        ],
+        "median": 21
+      },
+      "continueIdbOpens": {
+        "values": [
+          2,
+          2,
+          2
+        ],
+        "median": 2
+      },
+      "continueIdbOpenMs": {
+        "values": [
+          0,
+          38,
+          2
+        ],
+        "median": 2
+      },
+      "tabTotalSyncMs": {
+        "values": [
+          158,
+          160,
+          161
+        ],
+        "median": 160
+      },
+      "tabWorstSyncMs": {
+        "values": [
+          16,
+          19,
+          17
+        ],
+        "median": 17
+      },
+      "tabTotalPaintedMs": {
+        "values": [
+          703,
+          705,
+          689
+        ],
+        "median": 703
+      },
+      "tabWorstPaintedMs": {
+        "values": [
+          90,
+          84,
+          77
+        ],
+        "median": 84
+      },
+      "quarterWallMs": {
+        "values": [
+          1507,
+          1449,
+          1482
+        ],
+        "median": 1482
+      },
+      "quarterSaveMs": {
+        "values": [
+          751,
+          719,
+          748
+        ],
+        "median": 748
+      },
+      "quarterSyncMs": {
+        "values": [
+          614,
+          585,
+          592
+        ],
+        "median": 592
+      },
+      "quarterTickMs": {
+        "values": [
+          391,
+          371,
+          371
+        ],
+        "median": 371
+      },
+      "quarterRenderMs": {
+        "values": [
+          339,
+          309,
+          319
+        ],
+        "median": 319
+      },
+      "quarterWallWorstMs": {
+        "values": [
+          189,
+          162,
+          159
+        ],
+        "median": 162
+      },
+      "quarterSaveWorstMs": {
+        "values": [
+          96,
+          78,
+          83
+        ],
+        "median": 83
+      },
+      "heapStartMB": {
+        "values": [
+          4.48,
+          4.47,
+          4.48
+        ],
+        "median": 4.48
+      },
+      "heapEndMB": {
+        "values": [
+          14.86,
+          14.86,
+          14.84
+        ],
+        "median": 14.86
+      },
+      "heapDeltaMB": {
+        "values": [
+          10.38,
+          10.39,
+          10.36
+        ],
+        "median": 10.38
+      },
+      "domEnd": {
+        "values": [
+          521,
+          521,
+          521
+        ],
+        "median": 521
+      },
+      "totalIdbOpens": {
+        "values": [
+          14,
+          14,
+          14
+        ],
+        "median": 14
+      },
+      "totalIdbOpenMs": {
+        "values": [
+          95.8,
+          43.2,
+          79.4
+        ],
+        "median": 79.4
+      },
+      "plainSaveChars": {
+        "values": [
+          1800839,
+          1800839,
+          1800839
+        ],
+        "median": 1800839
+      },
+      "storedSaveChars": {
+        "values": [
+          1800839,
+          1800839,
+          1800839
+        ],
+        "median": 1800839
+      },
+      "q12R": {
+        "values": [
+          1569776679,
+          1569776679,
+          1569776679
+        ],
+        "median": 1569776679
+      },
+      "q12SaveSha256": {
+        "values": [
+          "abb23cbed204c9097f7b0aeef4a8b3ccff8d426ef4c943936492b2b2d71eb7fd",
+          "abb23cbed204c9097f7b0aeef4a8b3ccff8d426ef4c943936492b2b2d71eb7fd",
+          "abb23cbed204c9097f7b0aeef4a8b3ccff8d426ef4c943936492b2b2d71eb7fd"
+        ],
+        "median": "abb23cbed204c9097f7b0aeef4a8b3ccff8d426ef4c943936492b2b2d71eb7fd"
+      },
+      "reloadExact": {
+        "values": [
+          true,
+          true,
+          true
+        ],
+        "median": true
+      },
+      "errorsCount": {
+        "values": [
+          0,
+          0,
+          0
+        ],
+        "median": 0
+      },
+      "quartersRaw": [
+        [
+          {
+            "q": 1
+          },
+          {
+            "q": 2
+          },
+          {
+            "q": 3
+          },
+          {
+            "q": 4
+          },
+          {
+            "q": 5
+          },
+          {
+            "q": 6
+          },
+          {
+            "q": 7
+          },
+          {
+            "q": 8
+          },
+          {
+            "q": 9
+          },
+          {
+            "q": 10
+          },
+          {
+            "q": 11
+          },
+          {
+            "q": 12
+          }
+        ],
+        [
+          {
+            "q": 1
+          },
+          {
+            "q": 2
+          },
+          {
+            "q": 3
+          },
+          {
+            "q": 4
+          },
+          {
+            "q": 5
+          },
+          {
+            "q": 6
+          },
+          {
+            "q": 7
+          },
+          {
+            "q": 8
+          },
+          {
+            "q": 9
+          },
+          {
+            "q": 10
+          },
+          {
+            "q": 11
+          },
+          {
+            "q": 12
+          }
+        ],
+        [
+          {
+            "q": 1
+          },
+          {
+            "q": 2
+          },
+          {
+            "q": 3
+          },
+          {
+            "q": 4
+          },
+          {
+            "q": 5
+          },
+          {
+            "q": 6
+          },
+          {
+            "q": 7
+          },
+          {
+            "q": 8
+          },
+          {
+            "q": 9
+          },
+          {
+            "q": 10
+          },
+          {
+            "q": 11
+          },
+          {
+            "q": 12
+          }
+        ]
+      ],
+      "tabsRaw": [
+        [
+          {
+            "tab": "Office",
+            "sync": 9,
+            "painted": 40
+          },
+          {
+            "tab": "Stories",
+            "sync": 8,
+            "painted": 38
+          },
+          {
+            "tab": "People",
+            "sync": 8,
+            "painted": 90
+          },
+          {
+            "tab": "Elections",
+            "sync": 16,
+            "painted": 44
+          },
+          {
+            "tab": "Legislature",
+            "sync": 16,
+            "painted": 76
+          },
+          {
+            "tab": "Draft",
+            "sync": 8,
+            "painted": 34
+          },
+          {
+            "tab": "Laws",
+            "sync": 5,
+            "painted": 30
+          },
+          {
+            "tab": "Executive",
+            "sync": 10,
+            "painted": 43
+          },
+          {
+            "tab": "Courts",
+            "sync": 10,
+            "painted": 38
+          },
+          {
+            "tab": "Justice",
+            "sync": 11,
+            "painted": 45
+          },
+          {
+            "tab": "State",
+            "sync": 14,
+            "painted": 44
+          },
+          {
+            "tab": "Economy",
+            "sync": 11,
+            "painted": 52
+          },
+          {
+            "tab": "Energy",
+            "sync": 11,
+            "painted": 55
+          },
+          {
+            "tab": "News",
+            "sync": 15,
+            "painted": 45
+          },
+          {
+            "tab": "History",
+            "sync": 6,
+            "painted": 29
+          }
+        ],
+        [
+          {
+            "tab": "Office",
+            "sync": 9,
+            "painted": 42
+          },
+          {
+            "tab": "Stories",
+            "sync": 7,
+            "painted": 43
+          },
+          {
+            "tab": "People",
+            "sync": 9,
+            "painted": 84
+          },
+          {
+            "tab": "Elections",
+            "sync": 19,
+            "painted": 54
+          },
+          {
+            "tab": "Legislature",
+            "sync": 16,
+            "painted": 73
+          },
+          {
+            "tab": "Draft",
+            "sync": 9,
+            "painted": 39
+          },
+          {
+            "tab": "Laws",
+            "sync": 5,
+            "painted": 29
+          },
+          {
+            "tab": "Executive",
+            "sync": 11,
+            "painted": 43
+          },
+          {
+            "tab": "Courts",
+            "sync": 9,
+            "painted": 39
+          },
+          {
+            "tab": "Justice",
+            "sync": 13,
+            "painted": 44
+          },
+          {
+            "tab": "State",
+            "sync": 13,
+            "painted": 42
+          },
+          {
+            "tab": "Economy",
+            "sync": 11,
+            "painted": 51
+          },
+          {
+            "tab": "Energy",
+            "sync": 9,
+            "painted": 46
+          },
+          {
+            "tab": "News",
+            "sync": 14,
+            "painted": 43
+          },
+          {
+            "tab": "History",
+            "sync": 6,
+            "painted": 33
+          }
+        ],
+        [
+          {
+            "tab": "Office",
+            "sync": 9,
+            "painted": 42
+          },
+          {
+            "tab": "Stories",
+            "sync": 9,
+            "painted": 42
+          },
+          {
+            "tab": "People",
+            "sync": 9,
+            "painted": 75
+          },
+          {
+            "tab": "Elections",
+            "sync": 17,
+            "painted": 48
+          },
+          {
+            "tab": "Legislature",
+            "sync": 15,
+            "painted": 77
+          },
+          {
+            "tab": "Draft",
+            "sync": 9,
+            "painted": 34
+          },
+          {
+            "tab": "Laws",
+            "sync": 5,
+            "painted": 33
+          },
+          {
+            "tab": "Executive",
+            "sync": 11,
+            "painted": 43
+          },
+          {
+            "tab": "Courts",
+            "sync": 10,
+            "painted": 38
+          },
+          {
+            "tab": "Justice",
+            "sync": 13,
+            "painted": 38
+          },
+          {
+            "tab": "State",
+            "sync": 13,
+            "painted": 48
+          },
+          {
+            "tab": "Economy",
+            "sync": 11,
+            "painted": 55
+          },
+          {
+            "tab": "Energy",
+            "sync": 9,
+            "painted": 48
+          },
+          {
+            "tab": "News",
+            "sync": 14,
+            "painted": 37
+          },
+          {
+            "tab": "History",
+            "sync": 7,
+            "painted": 31
+          }
+        ]
+      ]
+    }
+  },
+  "mediansOnly": {
+    "base": {
+      "coldStartupMs": 297.22,
+      "warmMenuMs": 226.5,
+      "continueMs": 159,
+      "coldIdbOpens": 4,
+      "coldIdbOpenMs": 59,
+      "reloadIdbOpens": 4,
+      "reloadIdbOpenMs": 20,
+      "continueIdbOpens": 5,
+      "continueIdbOpenMs": 3,
+      "tabTotalSyncMs": 162,
+      "tabWorstSyncMs": 22,
+      "tabTotalPaintedMs": 699,
+      "tabWorstPaintedMs": 86,
+      "quarterWallMs": 1467,
+      "quarterSaveMs": 733,
+      "quarterSyncMs": 568,
+      "quarterTickMs": 362,
+      "quarterRenderMs": 312,
+      "quarterWallWorstMs": 156,
+      "quarterSaveWorstMs": 83,
+      "heapStartMB": 4.48,
+      "heapEndMB": 14.85,
+      "heapDeltaMB": 10.37,
+      "domEnd": 521,
+      "totalIdbOpens": 17,
+      "totalIdbOpenMs": 64,
+      "plainSaveChars": 1800839,
+      "storedSaveChars": 1800839,
+      "q12R": 1569776679,
+      "q12SaveSha256": "abb23cbed204c9097f7b0aeef4a8b3ccff8d426ef4c943936492b2b2d71eb7fd",
+      "reloadExact": true,
+      "errorsCount": 0
+    },
+    "after": {
+      "coldStartupMs": 293.16,
+      "warmMenuMs": 220.26,
+      "continueMs": 144,
+      "coldIdbOpens": 1,
+      "coldIdbOpenMs": 73.4,
+      "reloadIdbOpens": 1,
+      "reloadIdbOpenMs": 21,
+      "continueIdbOpens": 2,
+      "continueIdbOpenMs": 2,
+      "tabTotalSyncMs": 160,
+      "tabWorstSyncMs": 17,
+      "tabTotalPaintedMs": 703,
+      "tabWorstPaintedMs": 84,
+      "quarterWallMs": 1482,
+      "quarterSaveMs": 748,
+      "quarterSyncMs": 592,
+      "quarterTickMs": 371,
+      "quarterRenderMs": 319,
+      "quarterWallWorstMs": 162,
+      "quarterSaveWorstMs": 83,
+      "heapStartMB": 4.48,
+      "heapEndMB": 14.86,
+      "heapDeltaMB": 10.38,
+      "domEnd": 521,
+      "totalIdbOpens": 14,
+      "totalIdbOpenMs": 79.4,
+      "plainSaveChars": 1800839,
+      "storedSaveChars": 1800839,
+      "q12R": 1569776679,
+      "q12SaveSha256": "abb23cbed204c9097f7b0aeef4a8b3ccff8d426ef4c943936492b2b2d71eb7fd",
+      "reloadExact": true,
+      "errorsCount": 0
+    }
+  },
+  "reliability": {
+    "baseOk": true,
+    "afterOk": true
+  },
+  "conclusions": [
+    "No save corruption or data-loss defect confirmed on base: all 4 reliability scenarios passed before and after.",
+    "IDB connection/transaction count reduced deterministically: cold start 4->1, reload 4->1, Continue 5->2, total 17->14 for the benchmark path.",
+    "Startup paints 2 screens instead of 3 (menu busy screen first), and Continue paints 2 instead of 4 (quiet archive refresh before load busy screen).",
+    "Deterministic gameplay preserved: Q12 RNG 1569776679 and Q12 save SHA-256 abb23cbed204c9097f7b0aeef4a8b3ccff8d426ef4c943936492b2b2d71eb7fd identical base/after and across runs; reload+Continue Q12 exact; errors [].",
+    "Quarter advancement and tab navigation work is unchanged; host timing noise is about +/-5-10%, so cold/warm/Continue end-to-end deltas here are modest (-1% to -9%) while the removed operations are deterministic."
+  ]
+}
