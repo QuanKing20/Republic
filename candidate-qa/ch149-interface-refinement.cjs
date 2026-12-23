@@ -354,6 +354,22 @@ async function runPage(browser, cfg, mode) {
           heading: h2 ? h2.textContent.trim().slice(0, 60) : null
         };
       });
+      if (mode === "after" && (t === "History" || t === "Energy")) {
+        const start = await p.evaluate(() => {
+          const m = document.querySelector(".main");
+          m.scrollTop = Math.min(240, m.scrollHeight - m.clientHeight);
+          const y = m.scrollTop;
+          render();
+          return y;
+        });
+        await readyView(p,t);
+        const end = await p.evaluate(() => {
+          const m = document.querySelector(".main"), y = m.scrollTop;
+          m.scrollTop = 0;
+          return y;
+        });
+        d.scrollCheck = {start, end};
+      }
       res.tabs.push({ tab: t, ...d });
       if (mode === "after" && k === TAB_SHOT_CFG) await shot(p, mode, cfg, `tab-${t}`);
     }
@@ -470,6 +486,10 @@ async function runPage(browser, cfg, mode) {
         check(`[${k}] tooltip visible and clamped on focus`, after.tip.on && after.tip.inside && after.tip.text.length > 0, after.tip);
         check(`[${k}] tooltip hides on blur`, after.tipHidden === true);
       } else check(`[${k}] tooltip element exists on focus`, false);
+      for(const row of after.tabs.filter(r=>r.scrollCheck)){
+        const {start,end}=row.scrollCheck;
+        check(`[${k}] ${row.tab} retains scroll on rerender`, (row.scrollY<=row.clientY || start>0) && Math.abs(start-end)<=1, row.scrollCheck);
+      }
       // Keyboard continuity
       if (KBD.has(k)) {
         const B = before.kbd, A = after.kbd;

@@ -32,7 +32,7 @@ function dkQueue(W){
  const exec=(G.off===1||G.off===2)?officeExecDeskH():"";
  if(exec)q.push({k:"x",tag:"Only you",t:"A nomination or order is yours to make",due:"",hi:1,h:exec,rawExec:1});
  if(W.brk)q.push({k:"s"+W.brk.id,tag:"Breaking",t:W.brk.t,due:"",hi:1,h:officeStoryRow(W.brk)});
- for(const it of W.inbox)if(!cab.includes(it)){const left=it.due-G.n.q;q.push({k:"i"+it.id,tag:KIND[it.k]||"Note",t:it.t,due:left<=0?"this quarter":left==1?"next quarter":left+" quarters",h:itemH(it),face:it.mid?who(it.mid):null})}
+ for(const it of W.inbox)if(!cab.includes(it)){const left=it.due-G.n.q;q.push({k:"i"+it.id,tag:KIND[it.k]||"Note",t:it.t,due:left<=1?"before advancing":left+" quarters",h:itemH(it),face:it.mid?who(it.mid):null})}
  for(const s of W.dec)if(s!==W.brk)q.push({k:"s"+s.id,tag:(SXC[s.k]||SXC.gen)[2],t:s.t||(SXC[s.k]||SXC.gen)[2],due:"",h:officeStoryRow(s)});
  for(const b of W.sig)q.push({k:"b"+b.id,tag:"Signature",t:b.t,due:"",h:officeSignatureRow(b)});
  return q}
