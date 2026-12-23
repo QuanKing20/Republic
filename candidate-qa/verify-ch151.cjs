@@ -83,10 +83,13 @@ for (const k of receipt.configs) {
   assert(before.editorGeom.txFont === EG.txFont && before.editorGeom.labelFont === EG.labelFont, `${k} base text sizes kept`);
   assert(Array.isArray(after.commAlign) && after.commAlign.length >= 1 && after.commAlign.every(r => r.n >= 2 && r.spread <= 1), `${k} committee disclosure alignment`);
   assert(Array.isArray(after.bizRows) && after.bizRows.length >= 1 && after.bizRows.every(r => r.mainW >= r.rowW - 2 && r.btnBelow && !r.overlaps && r.btnRight <= r.rowRight + 1), `${k} Chamber business rows`);
+  assert(Array.isArray(after.lawsRows) && after.lawsRows.length >= 6 && after.lawsRows.every(r => r.lines === 1 && r.cellOver === 0) && after.lawsHeadOver === 0, `${k} Laws register single-line titles`);
 }
 const r125 = receipt.results["1280x720-ts125"];
 assert(r125.before.commAlign.some(r => r.badges > 0 && r.spread > 10), "base committee rows misalign");
 assert(r125.before.bizRows.some(r => r.mainW < r.rowW - 30 && !r.btnBelow), "base business row squeezes sponsor");
+assert(receipt.results["1280x720-ts125"].before.lawsRows.filter(r => r.lines >= 2).length >= 2, "base Laws titles wrap");
+assert(receipt.results["1280x720-ts100"].before.lawsRows.filter(r => r.lines >= 2).length >= 2, "base Laws titles wrap at 100%");
 const fs100 = receipt.results["1280x720-ts100"].after.editorGeom.bannerTitle.fs, fs125 = r125.after.editorGeom.bannerTitle.fs;
 assert(Math.abs(fs125 / fs100 - 1.25) < 0.01, "banner headline scales with text size");
 assert(receipt.results["1280x720-ts125"].before.editorGeom.tx.bottom > receipt.results["1280x720-ts125"].before.editorGeom.main.bottom + 20, "base text box cut off at 1280x720 125%");

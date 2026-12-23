@@ -380,6 +380,11 @@ async function runMode(browser, cfg, mode) {
   await p.waitForTimeout(200);
   await shot(p, mode, cfg, "laws");
   res.clips.laws = await scanClipsFn(p);
+  res.lawsRows = await p.evaluate(() => [...document.querySelectorAll("main.view .ch67-row")].map(r => {
+    const t = r.querySelector(".ch67-t"), tr = t ? t.getBoundingClientRect() : null, lh = t ? parseFloat(getComputedStyle(t).lineHeight) : 0;
+    return { title: t ? t.textContent.trim().slice(0, 40) : "", lines: tr && lh ? Math.round(tr.height / lh) : null, box: tr ? Math.round(tr.width) : null, cellOver: [...r.children].filter(c => c.scrollWidth > c.clientWidth + 1).length };
+  }));
+  res.lawsHeadOver = await p.evaluate(() => [...document.querySelectorAll(".ch67-reg-head > *")].filter(c => c.scrollWidth > c.clientWidth + 1).length);
   res.walks.laws = await walk(p, "laws");
   await p.evaluate(() => { const m = document.querySelector(".main"); m.scrollTop = 0; });
   // search
@@ -531,6 +536,8 @@ async function runMode(browser, cfg, mode) {
       check(`[${k}] Laws search filters in place and keeps focus`, A.lawsSearch && A.lawsSearch.active && A.lawsSearch.focusId === "ch67-q" && A.lawsSearch.val === "health" && A.lawsSearch.count === 1 && /Showing 1 of/.test(A.lawsSearch.status), A.lawsSearch);
       check(`[${k}] Laws search clears back to the full register`, A.lawsSearchCleared && A.lawsSearchCleared.val === "" && A.lawsSearchCleared.focusId === "ch67-q" && A.lawsSearchCleared.rows === (A.lawsSearchCleared.rows | 0) && A.lawsSearchCleared.rows >= 6, A.lawsSearchCleared);
       check(`[${k}] Laws search with no match keeps focus and reports zero of six`, !!(A.lawsNoMatch && A.lawsNoMatch.active === true && A.lawsNoMatch.val === "zzzz" && A.lawsNoMatch.count === 0 && /Showing 0 of/.test(A.lawsNoMatch.status)), A.lawsNoMatch);
+      check(`[${k}] Laws register keeps every law title on one line without clipping header or cells`, Array.isArray(A.lawsRows) && A.lawsRows.length >= 6 && A.lawsRows.every(r => r.lines === 1 && r.cellOver === 0) && A.lawsHeadOver === 0, { rows: A.lawsRows, headOver: A.lawsHeadOver });
+      if (k === "1280x720-ts125" || k === "1280x720-ts100") check(`[${k}] base Laws register wraps law titles proven`, Array.isArray(B.lawsRows) && B.lawsRows.filter(r => r.lines >= 2).length >= 2, B.lawsRows);
       check(`[${k}] Laws status chip filters and keeps focus`, A.lawsChip && A.lawsChip.tag === "BUTTON" && A.lawsChip.aria === null && A.lawsChipState && A.lawsChipState.on === "true" && A.lawsChipState.activeF === "susp" && A.lawsChipState.rows.length === 1 && /Tenant Stability Act/.test(A.lawsChipState.rows[0]), { f: A.lawsChip, s: A.lawsChipState });
       check(`[${k}] Laws status chip toggles off and restores rows`, A.lawsChipOff && A.lawsChipOff.on === "false" && A.lawsChipOff.rows >= 6, A.lawsChipOff);
       check(`[${k}] Laws row selection shows the detail and keeps focus on the row`, A.lawsRow && A.lawsRow.tag === "BUTTON" && A.lawsRowState && A.lawsRowState.title === "Tenant Stability Act" && A.lawsRowState.activeLaw === "4", { f: A.lawsRow, s: A.lawsRowState });

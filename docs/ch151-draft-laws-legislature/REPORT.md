@@ -9,13 +9,13 @@
 
 CH152 changed the Laws workspace to mount only the selected detail pane (`chamber-ch67.js`) and added `src/ch152-desktop-density.css`. The same CH151 stylesheet and focus script are loaded after `ch152-desktop-density.css` and after `ch149-interface-refinement.js`; no CH152 or CH150 code was changed. The runtime inventory now has **2089** entries (CH152's 2087 plus the two CH151 files).
 
-The carry-forward commit `718e8222d` re-ran the full harness on the CH152 build: **282 checks, 0 failures, 40 screenshots**, including the carried-forward Laws selection check against the lazy detail pane. The later desktop polish batch (sections 5 and 6 below) raised the harness to **308 checks, 0 failures, 46 screenshots** on the same base.
+The carry-forward commit `718e8222d` re-ran the full harness on the CH152 build: **282 checks, 0 failures, 40 screenshots**, including the carried-forward Laws selection check against the lazy detail pane. The later desktop polish batches (sections 5 to 7 below) raised the harness to **314 checks, 0 failures, 46 screenshots** on the same base.
 
 ## What was done
 
 1. Audited the **Draft**, **Laws** and **Legislature** tabs at 1280x720 and 1440x900 with 100% and 125% text, using a populated fixture (six state laws in force/scheduled/expired/enjoined/repealed, saved drafts, an analyzed and filed player bill, a recorded division, routine business).
-2. Proved and fixed six defects with one last-loaded stylesheet (`desktop-preview/src/ch151-focus.css`) and one presentation-only focus script (`desktop-preview/src/ch151-focus.js`). No gameplay script was edited.
-3. Added `candidate-qa/ch151-draft-laws-legislature.cjs`: each config opens the same fixture twice — "before" (CH151 stylesheet disabled, CH151 script skipped) and "after" (the build) — and compares geometry, keyboard behavior, parity and screenshots. **308 checks, 0 failures, 46 screenshots.**
+2. Proved and fixed seven defects with one last-loaded stylesheet (`desktop-preview/src/ch151-focus.css`) and one presentation-only focus script (`desktop-preview/src/ch151-focus.js`). No gameplay script was edited.
+3. Added `candidate-qa/ch151-draft-laws-legislature.cjs`: each config opens the same fixture twice — "before" (CH151 stylesheet disabled, CH151 script skipped) and "after" (the build) — and compares geometry, keyboard behavior, parity and screenshots. **314 checks, 0 failures, 46 screenshots.**
 4. Focused regressions pass: `tests/drafting.test.js`, `tests/chamber-ch67-workspaces.test.js`, `tests/chamber-ch70-desktop.test.js`, `tests/realism-ch149.test.js`, `tests/desktop-successor.test.js`, `tests/tech-desktop.test.js`. The existing desktop interface gate `candidate-qa/ch149-interface-refinement.cjs` also passes on this build: **1238 checks, 0 failures, 35 screenshots**. Its "before" mode now also disables the CH151 stylesheet and focus script where present, because CH151 fixes the same Draft textarea clipping that CH149 proved; without that, the CH149 base-defect proof no longer reproduced (the 1 failing check was the old clipping proof, and all "after" checks still passed). No CH149 assertion was removed or loosened.
 
 ## Defects found and corrected
@@ -101,6 +101,20 @@ At 1280x720/125% the title is now at y 327-370, the status line at 267-295 and t
 | 1440x900, 100% | 65 px / 54 px -> 0 / 0 px | 182 -> 279 px (row 279) | yes |
 | 1440x900, 125% | 69 px / 53 px -> 0 / 0 px | 165 -> 279 px (row 279) | yes |
 
+### 7. Laws register wrapped two law titles at 1280x720
+The register grid gave the date column 84 px, the level column 66 px and 10 px gaps, leaving the law title only 197 px inside the 527 px list. "School Construction Bond Act" (198 px natural width) and "Classroom Capacity and Wage Act" (227 px) wrapped to two lines at both 100% and 125% text, while the 84 px date column and 66 px level column had spare room.
+
+**Fix:** the register header and rows now use `minmax(0, 2.4fr) 64px 46px minmax(0, 1.1fr)` with an 8 px gap. The title column grows to 253 px at 1280x720, so all six sample titles stay on one line; the date, level and status cells and the column headers still fit with no clipped text.
+
+| Config | Title column (base -> after) | Titles on two lines (base -> after) |
+|---|---|---|
+| 1280x720, 100% | 197 -> 253 px | 2 -> 0 |
+| 1280x720, 125% | 197 -> 253 px | 2 -> 0 |
+| 1440x900, 100% | 242 -> 303 px | 0 -> 0 |
+| 1440x900, 125% | 242 -> 303 px | 0 -> 0 |
+
+No header cell, date cell, level cell or status chip overflows (`scrollWidth == clientWidth`), and the status chips (including "Expired or ended") stay inside the 115 px status column at 1280x720/125%.
+
 ## Keyboard navigation and controls (verified unchanged/working)
 
 - Tab walks (focus ring, inside the main viewport, clear of the command bar) with **0 bad stops** in every config: Draft editor 20 stops, Draft analysis 21, Draft final check 22, Laws 16, Legislature after filing 32, Legislature with routine business and division names open 36. The base also passed these walks; the fix keeps them.
@@ -135,7 +149,7 @@ node tests/chamber-ch70-desktop.test.js
 
 ## Evidence
 
-- `receipt.json` — 308 checks, 0 failures, full before/after measurements for all four configs.
+- `receipt.json` — 314 checks, 0 failures, full before/after measurements for all four configs.
 - `shots/before/` and `shots/after/` — 46 screenshots (Draft editor/saved drafts/analysis/final check, Legislature after filing / campaign open / profile drawer, Laws top and detail bottom).
 - `SHA256SUMS.txt` — checksums of the evidence files.
 

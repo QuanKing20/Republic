@@ -1,6 +1,6 @@
 {
  "harness": "candidate-qa/ch151-draft-laws-legislature.cjs",
- "generatedAt": "2026-12-23T14:38:25.464Z",
+ "generatedAt": "2026-12-23T14:58:47.149Z",
  "base": "b76f931125477db4f5e2cbd51a1f94b59eca430a",
  "configs": [
   "1280x720-ts100",
@@ -8,7 +8,7 @@
   "1440x900-ts100",
   "1440x900-ts125"
  ],
- "checkCount": 308,
+ "checkCount": 314,
  "failureCount": 0,
  "failures": [],
  "screenshots": [
@@ -1387,6 +1387,93 @@
     "count": 0,
     "status": "Showing 0 of 6 laws · search: “zzzz”"
    }
+  },
+  {
+   "name": "[1280x720-ts100] Laws register keeps every law title on one line without clipping header or cells",
+   "ok": true,
+   "detail": {
+    "rows": [
+     {
+      "title": "Fair Share Health Act",
+      "lines": 1,
+      "box": 253,
+      "cellOver": 0
+     },
+     {
+      "title": "Groundwater Protection Act",
+      "lines": 1,
+      "box": 253,
+      "cellOver": 0
+     },
+     {
+      "title": "Tenant Stability Act",
+      "lines": 1,
+      "box": 253,
+      "cellOver": 0
+     },
+     {
+      "title": "Veterans Benefit Act",
+      "lines": 1,
+      "box": 253,
+      "cellOver": 0
+     },
+     {
+      "title": "School Construction Bond Act",
+      "lines": 1,
+      "box": 253,
+      "cellOver": 0
+     },
+     {
+      "title": "Classroom Capacity and Wage Act",
+      "lines": 1,
+      "box": 253,
+      "cellOver": 0
+     }
+    ],
+    "headOver": 0
+   }
+  },
+  {
+   "name": "[1280x720-ts100] base Laws register wraps law titles proven",
+   "ok": true,
+   "detail": [
+    {
+     "title": "Fair Share Health Act",
+     "lines": 1,
+     "box": 197,
+     "cellOver": 0
+    },
+    {
+     "title": "Groundwater Protection Act",
+     "lines": 1,
+     "box": 197,
+     "cellOver": 0
+    },
+    {
+     "title": "Tenant Stability Act",
+     "lines": 1,
+     "box": 197,
+     "cellOver": 0
+    },
+    {
+     "title": "Veterans Benefit Act",
+     "lines": 1,
+     "box": 197,
+     "cellOver": 0
+    },
+    {
+     "title": "School Construction Bond Act",
+     "lines": 2,
+     "box": 197,
+     "cellOver": 0
+    },
+    {
+     "title": "Classroom Capacity and Wage Act",
+     "lines": 2,
+     "box": 197,
+     "cellOver": 0
+    }
+   ]
   },
   {
    "name": "[1280x720-ts100] Laws status chip filters and keeps focus",
@@ -3009,6 +3096,93 @@
    }
   },
   {
+   "name": "[1280x720-ts125] Laws register keeps every law title on one line without clipping header or cells",
+   "ok": true,
+   "detail": {
+    "rows": [
+     {
+      "title": "Fair Share Health Act",
+      "lines": 1,
+      "box": 253,
+      "cellOver": 0
+     },
+     {
+      "title": "Groundwater Protection Act",
+      "lines": 1,
+      "box": 253,
+      "cellOver": 0
+     },
+     {
+      "title": "Tenant Stability Act",
+      "lines": 1,
+      "box": 253,
+      "cellOver": 0
+     },
+     {
+      "title": "Veterans Benefit Act",
+      "lines": 1,
+      "box": 253,
+      "cellOver": 0
+     },
+     {
+      "title": "School Construction Bond Act",
+      "lines": 1,
+      "box": 253,
+      "cellOver": 0
+     },
+     {
+      "title": "Classroom Capacity and Wage Act",
+      "lines": 1,
+      "box": 253,
+      "cellOver": 0
+     }
+    ],
+    "headOver": 0
+   }
+  },
+  {
+   "name": "[1280x720-ts125] base Laws register wraps law titles proven",
+   "ok": true,
+   "detail": [
+    {
+     "title": "Fair Share Health Act",
+     "lines": 1,
+     "box": 197,
+     "cellOver": 0
+    },
+    {
+     "title": "Groundwater Protection Act",
+     "lines": 1,
+     "box": 197,
+     "cellOver": 0
+    },
+    {
+     "title": "Tenant Stability Act",
+     "lines": 1,
+     "box": 197,
+     "cellOver": 0
+    },
+    {
+     "title": "Veterans Benefit Act",
+     "lines": 1,
+     "box": 197,
+     "cellOver": 0
+    },
+    {
+     "title": "School Construction Bond Act",
+     "lines": 2,
+     "box": 197,
+     "cellOver": 0
+    },
+    {
+     "title": "Classroom Capacity and Wage Act",
+     "lines": 2,
+     "box": 197,
+     "cellOver": 0
+    }
+   ]
+  },
+  {
    "name": "[1280x720-ts125] Laws status chip filters and keeps focus",
    "ok": true,
    "detail": {
@@ -4406,6 +4580,51 @@
     "active": true,
     "count": 0,
     "status": "Showing 0 of 6 laws · search: “zzzz”"
+   }
+  },
+  {
+   "name": "[1440x900-ts100] Laws register keeps every law title on one line without clipping header or cells",
+   "ok": true,
+   "detail": {
+    "rows": [
+     {
+      "title": "Fair Share Health Act",
+      "lines": 1,
+      "box": 303,
+      "cellOver": 0
+     },
+     {
+      "title": "Groundwater Protection Act",
+      "lines": 1,
+      "box": 303,
+      "cellOver": 0
+     },
+     {
+      "title": "Tenant Stability Act",
+      "lines": 1,
+      "box": 303,
+      "cellOver": 0
+     },
+     {
+      "title": "Veterans Benefit Act",
+      "lines": 1,
+      "box": 303,
+      "cellOver": 0
+     },
+     {
+      "title": "School Construction Bond Act",
+      "lines": 1,
+      "box": 303,
+      "cellOver": 0
+     },
+     {
+      "title": "Classroom Capacity and Wage Act",
+      "lines": 1,
+      "box": 303,
+      "cellOver": 0
+     }
+    ],
+    "headOver": 0
    }
   },
   {
@@ -5818,6 +6037,51 @@
    }
   },
   {
+   "name": "[1440x900-ts125] Laws register keeps every law title on one line without clipping header or cells",
+   "ok": true,
+   "detail": {
+    "rows": [
+     {
+      "title": "Fair Share Health Act",
+      "lines": 1,
+      "box": 303,
+      "cellOver": 0
+     },
+     {
+      "title": "Groundwater Protection Act",
+      "lines": 1,
+      "box": 303,
+      "cellOver": 0
+     },
+     {
+      "title": "Tenant Stability Act",
+      "lines": 1,
+      "box": 303,
+      "cellOver": 0
+     },
+     {
+      "title": "Veterans Benefit Act",
+      "lines": 1,
+      "box": 303,
+      "cellOver": 0
+     },
+     {
+      "title": "School Construction Bond Act",
+      "lines": 1,
+      "box": 303,
+      "cellOver": 0
+     },
+     {
+      "title": "Classroom Capacity and Wage Act",
+      "lines": 1,
+      "box": 303,
+      "cellOver": 0
+     }
+    ],
+    "headOver": 0
+   }
+  },
+  {
    "name": "[1440x900-ts125] Laws status chip filters and keeps focus",
    "ok": true,
    "detail": {
@@ -7119,6 +7383,45 @@
      },
      "visibleAtBottom": true
     },
+    "lawsRows": [
+     {
+      "title": "Fair Share Health Act",
+      "lines": 1,
+      "box": 197,
+      "cellOver": 0
+     },
+     {
+      "title": "Groundwater Protection Act",
+      "lines": 1,
+      "box": 197,
+      "cellOver": 0
+     },
+     {
+      "title": "Tenant Stability Act",
+      "lines": 1,
+      "box": 197,
+      "cellOver": 0
+     },
+     {
+      "title": "Veterans Benefit Act",
+      "lines": 1,
+      "box": 197,
+      "cellOver": 0
+     },
+     {
+      "title": "School Construction Bond Act",
+      "lines": 2,
+      "box": 197,
+      "cellOver": 0
+     },
+     {
+      "title": "Classroom Capacity and Wage Act",
+      "lines": 2,
+      "box": 197,
+      "cellOver": 0
+     }
+    ],
+    "lawsHeadOver": 0,
     "lawsSearch": {
      "val": "health",
      "focusId": "ch67-q",
@@ -8285,6 +8588,45 @@
      },
      "visibleAtBottom": true
     },
+    "lawsRows": [
+     {
+      "title": "Fair Share Health Act",
+      "lines": 1,
+      "box": 253,
+      "cellOver": 0
+     },
+     {
+      "title": "Groundwater Protection Act",
+      "lines": 1,
+      "box": 253,
+      "cellOver": 0
+     },
+     {
+      "title": "Tenant Stability Act",
+      "lines": 1,
+      "box": 253,
+      "cellOver": 0
+     },
+     {
+      "title": "Veterans Benefit Act",
+      "lines": 1,
+      "box": 253,
+      "cellOver": 0
+     },
+     {
+      "title": "School Construction Bond Act",
+      "lines": 1,
+      "box": 253,
+      "cellOver": 0
+     },
+     {
+      "title": "Classroom Capacity and Wage Act",
+      "lines": 1,
+      "box": 253,
+      "cellOver": 0
+     }
+    ],
+    "lawsHeadOver": 0,
     "lawsSearch": {
      "val": "health",
      "focusId": "ch67-q",
@@ -9467,6 +9809,45 @@
      },
      "visibleAtBottom": true
     },
+    "lawsRows": [
+     {
+      "title": "Fair Share Health Act",
+      "lines": 1,
+      "box": 197,
+      "cellOver": 0
+     },
+     {
+      "title": "Groundwater Protection Act",
+      "lines": 1,
+      "box": 197,
+      "cellOver": 0
+     },
+     {
+      "title": "Tenant Stability Act",
+      "lines": 1,
+      "box": 197,
+      "cellOver": 0
+     },
+     {
+      "title": "Veterans Benefit Act",
+      "lines": 1,
+      "box": 197,
+      "cellOver": 0
+     },
+     {
+      "title": "School Construction Bond Act",
+      "lines": 2,
+      "box": 197,
+      "cellOver": 0
+     },
+     {
+      "title": "Classroom Capacity and Wage Act",
+      "lines": 2,
+      "box": 197,
+      "cellOver": 0
+     }
+    ],
+    "lawsHeadOver": 0,
     "lawsSearch": {
      "val": "health",
      "focusId": "ch67-q",
@@ -10633,6 +11014,45 @@
      },
      "visibleAtBottom": true
     },
+    "lawsRows": [
+     {
+      "title": "Fair Share Health Act",
+      "lines": 1,
+      "box": 253,
+      "cellOver": 0
+     },
+     {
+      "title": "Groundwater Protection Act",
+      "lines": 1,
+      "box": 253,
+      "cellOver": 0
+     },
+     {
+      "title": "Tenant Stability Act",
+      "lines": 1,
+      "box": 253,
+      "cellOver": 0
+     },
+     {
+      "title": "Veterans Benefit Act",
+      "lines": 1,
+      "box": 253,
+      "cellOver": 0
+     },
+     {
+      "title": "School Construction Bond Act",
+      "lines": 1,
+      "box": 253,
+      "cellOver": 0
+     },
+     {
+      "title": "Classroom Capacity and Wage Act",
+      "lines": 1,
+      "box": 253,
+      "cellOver": 0
+     }
+    ],
+    "lawsHeadOver": 0,
     "lawsSearch": {
      "val": "health",
      "focusId": "ch67-q",
@@ -11809,6 +12229,45 @@
      },
      "visibleAtBottom": true
     },
+    "lawsRows": [
+     {
+      "title": "Fair Share Health Act",
+      "lines": 1,
+      "box": 242,
+      "cellOver": 0
+     },
+     {
+      "title": "Groundwater Protection Act",
+      "lines": 1,
+      "box": 242,
+      "cellOver": 0
+     },
+     {
+      "title": "Tenant Stability Act",
+      "lines": 1,
+      "box": 242,
+      "cellOver": 0
+     },
+     {
+      "title": "Veterans Benefit Act",
+      "lines": 1,
+      "box": 242,
+      "cellOver": 0
+     },
+     {
+      "title": "School Construction Bond Act",
+      "lines": 1,
+      "box": 242,
+      "cellOver": 0
+     },
+     {
+      "title": "Classroom Capacity and Wage Act",
+      "lines": 1,
+      "box": 242,
+      "cellOver": 0
+     }
+    ],
+    "lawsHeadOver": 0,
     "lawsSearch": {
      "val": "health",
      "focusId": "ch67-q",
@@ -12975,6 +13434,45 @@
      },
      "visibleAtBottom": true
     },
+    "lawsRows": [
+     {
+      "title": "Fair Share Health Act",
+      "lines": 1,
+      "box": 303,
+      "cellOver": 0
+     },
+     {
+      "title": "Groundwater Protection Act",
+      "lines": 1,
+      "box": 303,
+      "cellOver": 0
+     },
+     {
+      "title": "Tenant Stability Act",
+      "lines": 1,
+      "box": 303,
+      "cellOver": 0
+     },
+     {
+      "title": "Veterans Benefit Act",
+      "lines": 1,
+      "box": 303,
+      "cellOver": 0
+     },
+     {
+      "title": "School Construction Bond Act",
+      "lines": 1,
+      "box": 303,
+      "cellOver": 0
+     },
+     {
+      "title": "Classroom Capacity and Wage Act",
+      "lines": 1,
+      "box": 303,
+      "cellOver": 0
+     }
+    ],
+    "lawsHeadOver": 0,
     "lawsSearch": {
      "val": "health",
      "focusId": "ch67-q",
@@ -14153,6 +14651,45 @@
      },
      "visibleAtBottom": true
     },
+    "lawsRows": [
+     {
+      "title": "Fair Share Health Act",
+      "lines": 1,
+      "box": 242,
+      "cellOver": 0
+     },
+     {
+      "title": "Groundwater Protection Act",
+      "lines": 1,
+      "box": 242,
+      "cellOver": 0
+     },
+     {
+      "title": "Tenant Stability Act",
+      "lines": 1,
+      "box": 242,
+      "cellOver": 0
+     },
+     {
+      "title": "Veterans Benefit Act",
+      "lines": 1,
+      "box": 242,
+      "cellOver": 0
+     },
+     {
+      "title": "School Construction Bond Act",
+      "lines": 1,
+      "box": 242,
+      "cellOver": 0
+     },
+     {
+      "title": "Classroom Capacity and Wage Act",
+      "lines": 1,
+      "box": 242,
+      "cellOver": 0
+     }
+    ],
+    "lawsHeadOver": 0,
     "lawsSearch": {
      "val": "health",
      "focusId": "ch67-q",
@@ -15319,6 +15856,45 @@
      },
      "visibleAtBottom": true
     },
+    "lawsRows": [
+     {
+      "title": "Fair Share Health Act",
+      "lines": 1,
+      "box": 303,
+      "cellOver": 0
+     },
+     {
+      "title": "Groundwater Protection Act",
+      "lines": 1,
+      "box": 303,
+      "cellOver": 0
+     },
+     {
+      "title": "Tenant Stability Act",
+      "lines": 1,
+      "box": 303,
+      "cellOver": 0
+     },
+     {
+      "title": "Veterans Benefit Act",
+      "lines": 1,
+      "box": 303,
+      "cellOver": 0
+     },
+     {
+      "title": "School Construction Bond Act",
+      "lines": 1,
+      "box": 303,
+      "cellOver": 0
+     },
+     {
+      "title": "Classroom Capacity and Wage Act",
+      "lines": 1,
+      "box": 303,
+      "cellOver": 0
+     }
+    ],
+    "lawsHeadOver": 0,
     "lawsSearch": {
      "val": "health",
      "focusId": "ch67-q",

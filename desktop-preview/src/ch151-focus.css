@@ -88,3 +88,14 @@ html[data-graphics-sprint="1"] main.view[data-screen="Legislature"] .lgx.cir-ref
 html[data-graphics-sprint="1"] main.view[data-screen="Legislature"] .lgx.cir-refined .ch70-board.ch70-b .lgx-biz-row .lgx-btn {
   justify-self: start;
 }
+
+/* 6. Laws register: give the law title the spare column width. The 84px and
+   66px date/level columns and 10px gaps squeezed titles to 197px at 1280x720
+   (100% and 125%), wrapping "School Construction Bond Act" and "Classroom
+   Capacity and Wage Act" to two lines. Tighter date, level and gap columns
+   keep every title on one line without clipping any header or status chip. */
+html[data-graphics-sprint="1"] main.view[data-screen="Laws"] .ch67-reg-head,
+html[data-graphics-sprint="1"] main.view[data-screen="Laws"] .ch67-row {
+  grid-template-columns: minmax(0, 2.4fr) 64px 46px minmax(0, 1.1fr);
+  gap: 8px;
+}
