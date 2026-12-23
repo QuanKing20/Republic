@@ -3,7 +3,19 @@
 // substantive amendments, negotiation (deals/commitments), hearings with testimony, inbox, stories, consequences.
 // ---- memory: every relationship is the decayed sum of things that actually happened
 const HL={vote:10,help:12,slight:12,betray:30,kept:20,sw:20,end:12,note:8,met:6,breach:14};
-const decay=e=>rPower(.5,(G.n.q-e.q)/(HL[e.k]||10)),wt=e=>e.w*decay(e);
+// Relationship memories repeatedly use the same half-life exponent. Memoize
+// exact results only; no approximation, no save fields and bounded across careers.
+const memoryDecayPower=new Map(),MEMORY_DECAY_LIMIT=512;
+function decay(e){
+ const exponent=(G.n.q-e.q)/(HL[e.k]||10);
+ if(!Number.isFinite(exponent))return rPower(.5,exponent);
+ const hit=memoryDecayPower.get(exponent);
+ if(hit!==undefined)return hit;
+ const value=rPower(.5,exponent);
+ if(memoryDecayPower.size>=MEMORY_DECAY_LIMIT)memoryDecayPower.delete(memoryDecayPower.keys().next().value);
+ memoryDecayPower.set(exponent,value);return value;
+}
+const wt=e=>e.w*decay(e);
 // the same standing as relOf, without storing it: for screens, which must not change the game
 function relPeek(m){let s=0;for(const e of m.mem||[])s+=wt(e);return cl(Math.round(s),-100,100)}
 function relOf(m){let s=0;for(const e of m.mem||[])s+=wt(e);m.rel=cl(Math.round(s),-100,100);return m.rel}

@@ -111,8 +111,8 @@ PROV.prison={sup:"full",stat:(s,p)=>p.beds>0?p.beds*jxBed(s)/((p.len||8)/4)/(s.p
  desc:p=>p.beds>0?`build ${p.beds.toLocaleString("en-US")} new prison beds (ready after two years)`:`close ${Math.abs(p.beds).toLocaleString("en-US")} prison beds`,
  val:(p,x,s)=>{const J=s.jx||jxInit(s);x.pb=(x.pb||0)+p.beds;if(x.pb>.6*J.cap0)return"a bill may add at most 60% of the current prison capacity";if(x.pb<-.5*J.cap0)return"a bill may close at most half of the current prison capacity";return null},
  tk(s,it,X){if(it.p.beds>0)X.cost+=it.p.beds*jxBed(s)/((it.p.len||8)/4)/(s.pop*1e6)},
- on(s,it){const J=s.jx||jxInit(s);if(it.p.beds<0&&!it.rt.ap){J.cap=Math.max(1,J.cap+it.p.beds);it.rt.ap=1}},
- off(s,it){const J=s.jx||jxInit(s),p=it.p;if(p.beds<0){if(it.rt.ap){J.cap-=p.beds;it.rt.ap=0}}else if(it.end!=null&&G.n.q>=it.end&&!it.rt.done){J.cap+=p.beds;it.rt.done=1;if(G&&G.S&&G.S[s.id]===s)alog("state",`${sn(s.id)}: ${p.beds.toLocaleString("en-US")} new prison beds open.`,{w:1,st:s.id})}},
+ on(s,it){const J=s.jx||jxInit(s);if(it.p.beds<0&&!it.rt.ap){const before=J.cap,target=before+it.p.beds;J.cap=Math.max(1,target);boundedReceipt(it,"bedDelta",target<1,J.cap-before);it.rt.ap=1}},
+ off(s,it){const J=s.jx||jxInit(s),p=it.p;if(p.beds<0){if(it.rt.ap){J.cap-=boundedUndo(it,"bedDelta",p.beds);it.rt.ap=0}}else if(it.end!=null&&G.n.q>=it.end&&!it.rt.done){J.cap+=p.beds;it.rt.done=1;if(G&&G.S&&G.S[s.id]===s)alog("state",`${sn(s.id)}: ${p.beds.toLocaleString("en-US")} new prison beds open.`,{w:1,st:s.id})}},
  msg:(p,s,A,B)=>p.beds>0?`New beds open after two years and cost ${usd(p.beds*jxBed(s))} to build (spread over construction). ${jxMsg(A,B)}`:`Closing beds saves nothing on its own: prisoners stay unless sentences or admissions fall, so crowding rises. ${jxMsg(A,B)}`};
 PROV.sent={sup:"full",stat:()=>0,lean:p=>p.m>1?.5:-.5,desc:p=>`${p.m>1?"lengthen":"shorten"} sentences for ${JCAT[p.cat]} by ${Math.round(Math.abs(p.m-1)*100)}%`,
  val:(p,x)=>{x.sn=x.sn||{v:1,p:1,d:1};const nv=x.sn[p.cat]*p.m;if(nv<.4||nv>2)return"sentences for one category may change by at most 60% down or 100% up";x.sn[p.cat]=nv;return null},

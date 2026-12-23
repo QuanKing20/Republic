@@ -181,7 +181,11 @@ function dischargeStep(){const M=members("USH");if(!M.length)return;const need=M
    buzz("discharge",`A discharge petition forced “${b.t}” onto the ${CHN.USH} floor with ${b.dp.s.length} signatures${L&&!L.P?`, over ${nm2(L)}’s objection`:``}.`,[b.sp.id,...(L&&!L.P?[L.id]:[])])}}}
 // ---- floor
 function schedule(ch){const cal=G.bills.filter(b=>b.st=="calendar"&&b.ch==ch);if(!cal.length)return;const ld=G.ld[ch],L=who(ld.lead),M=members(ch),maj=M.filter(m=>m.p==ld.maj),out=[];
- for(const b of cal){const bb=bv(b,b.ver[ch]||b.p),all=M.filter(m=>!m.P&&vote(m,bb)>0).length/Math.max(1,M.length),ym=maj.filter(m=>!m.P&&vote(m,bb)>0).length/Math.max(1,maj.length),lv=L.P?vote(G.me,bb):vote(L,bb);
+ for(const b of cal){const bb=bv(b,b.ver[ch]||b.p);let yes=0,majorityYes=0;
+  // Vote strength is deterministic and does not change between these counts.
+  // Count the entire chamber and its majority caucus in the same traversal.
+  for(const m of M){if(!m.P&&vote(m,bb)>0){yes++;if(m.p==ld.maj)majorityYes++}}
+  const all=yes/Math.max(1,M.length),ym=majorityYes/Math.max(1,maj.length),lv=L.P?vote(G.me,bb):vote(L,bb);
   // Model a majority-backed calendar call-up outside the U.S. House; its separate petition still requires signatures.
   const disch=G.act["d"+b.id]&&all>=.5||!!b.disch||(ch!="USH"&&b.cal>=6&&all>=.6),a=L.P?G.act["f"+b.id]:undefined;
   // A broadly supported bill is not "abandoned" because its sponsor took a quarter off: the leader's urgency test applies only
