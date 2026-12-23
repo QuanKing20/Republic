@@ -1,0 +1,11 @@
+"use strict";
+const {runtime}=require("./long-career-continuity.cjs");
+const assert=require("node:assert/strict");
+const g=runtime(process.argv[2]||"desktop-preview");
+g(`render=()=>{};startFresh();newGame({st:"OH",pt:"D",sd:42,nm:"Plant QA",start:"office",age:40,se:"safe"});MN.on=0;G.intro=0;G.sx||sxInit&&sxInit();for(let i=0;i<6;i++){G.cap=3;tick(1)}`);
+let N=0;const run=(oid,end)=>g(`(()=>{const E=enHome();const j={id:9100+${++N},nm:"Test Gas Plant",src:"gas",gw:.5,cost:900,st:"permit",tp:6,opp:.5,lit:0};E.pj.push(j);G.cap=3;const s=STY.plant.mk(j.id);
+ ${oid?`STY.plant.act(s,${JSON.stringify(oid)});`:""}j.st=${JSON.stringify(end)};STY.plant.step(s);return G.sx.hist.find(h=>h.id===s.id).out})()`);
+assert.match(run("meet","built"),/^Test Gas Plant cleared its permits with \d+% of the community opposed\. Your steps: brokered a community benefits agreement\.$/);
+assert.match(run("","built"),/ You took no action\.$/);
+assert.match(run("side","dead"),/^Test Gas Plant was denied a permit\. Your steps: sided with the opponents\.$/);
+console.log("Plant ending checks passed");
