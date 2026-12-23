@@ -1,0 +1,3484 @@
+{
+  "schema": "republic.ch149.performance/1",
+  "label": "base-q50",
+  "generatedAt": "2026-12-23T05:01:40.085Z",
+  "platform": "win32",
+  "node": "v26.14.0",
+  "root": "C:\\Users\\dquan\\AppData\\Local\\Temp\\ch149-base\\desktop-preview",
+  "package": {
+    "root": "C:\\Users\\dquan\\AppData\\Local\\Temp\\ch149-base\\desktop-preview",
+    "inventoryPin": "88f9509ab4d1548cd3db7f5654f3ffbf9fcb20ce9ee1cf6e5c865e402288dc78",
+    "inventoryPinValid": true,
+    "inventoryEntries": 2084,
+    "staleInventoryEntries": [],
+    "files": {
+      "index.html": "a2543d2c2edc05328e2a7dde12a4f80d4162a170ad90dcc9bdda4fbd43d6f09a",
+      "src/sim.js": "2bcb95fe6156858be35011e6900ae9cfe4edc6f73710dffce1e8abbfe0390f5e",
+      "src/save-store.js": "adce5db52f2984c8d7f6deabe59bf566ef896e1d96c7b8429d4fcbd4f4f0b8ef",
+      "src/save-browser.js": "e864a9cfff440a49e5973497311c6c3c323df448274bec338d9fc5e2e15f6503",
+      "src/save-worker.js": "173838c4a8d05604b6f8f497cac5efbcf7ece040add598df20fa0ffa547dac18",
+      "src/pack.js": "7ff6203198ec325e922b591447c5447511ccdb32bd6d2044dec6d4405d8e778c",
+      "src/menu.js": "947bb0daea01092af2b317b68b1dec55344f26c6e7794652c8a80f57abdc147a",
+      "src/main.js": "355cb835ad92c074a614ed08872931127b2b0d1c23f21feb658e37d6a4fca903",
+      "src/ui.js": "1c4f71ac9a18ff85e6c4c56a9c005c2326e7fac0a2850c6b911aae9a2928aea2",
+      "src/helpers.js": "7fd5b2e363cc255a292fb4491bda9eb598e12cf5bc29231958813f60fd1b6437"
+    }
+  },
+  "config": {
+    "runs": 3,
+    "quarters": 50,
+    "viewport": "1440x900",
+    "career": {
+      "st": "OH",
+      "pt": "D",
+      "sd": 42,
+      "nm": "Perf Tester",
+      "ix": -40,
+      "start": "office",
+      "se": "comp",
+      "pri": [
+        "edu",
+        "hlt"
+      ],
+      "age": 35
+    },
+    "tabs": [
+      "Office",
+      "Stories",
+      "People",
+      "Elections",
+      "Legislature",
+      "Draft",
+      "Laws",
+      "Executive",
+      "Courts",
+      "Justice",
+      "State",
+      "Economy",
+      "Energy",
+      "News",
+      "History"
+    ],
+    "directSerializationOverride": false,
+    "storage": "IndexedDB + adaptive save snapshot (worker below 1.5M chars, direct above)"
+  },
+  "medians": {
+    "coldStartupMs": 309.64,
+    "readyAtMs": 310.8,
+    "domContentLoadedMs": 186.4,
+    "loadMs": 186.4,
+    "firstContentfulPaintMs": 196,
+    "coldIdbOpens": 1,
+    "warmMenuMs": 258.91,
+    "reloadIdbOpens": 1,
+    "continueMs": 109,
+    "continueSyncMs": 1,
+    "continueIdbOpens": 2,
+    "startHeapMB": 4.49,
+    "endHeapMB": 16.48,
+    "heapDeltaMB": 11.99,
+    "endHeapTotalMB": 17.34,
+    "startNodes": 370,
+    "endNodes": 371,
+    "endPlainChars": 3681799,
+    "endStoredChars": 3681799,
+    "endRevision": 50,
+    "qmax": 50,
+    "qmaxR": 948810410,
+    "qmaxSaveSha256": "8cd4412b05be588e90c92e82b53293105d5b54fb7fda5a83c7b606da6bc6d5a0",
+    "qmaxSaveExactAcrossRuns": true,
+    "reloadExact": true,
+    "buckets": {
+      "Q1-12": {
+        "wall": 1654,
+        "sync": 696,
+        "tick": 434,
+        "render": 375,
+        "render0": 165,
+        "save": 825,
+        "svSync": 53,
+        "snapSync": 51,
+        "workerTotal": 317,
+        "idbWrite": 331,
+        "saveText": 0,
+        "metaOf": 0,
+        "news": 0,
+        "agg": 1,
+        "natStep": 1,
+        "natAgg": 0,
+        "fedStep": 2,
+        "fedPolitics": 0,
+        "worldTick": 36,
+        "officeTick": 12,
+        "procTick": 188,
+        "exTick": 3,
+        "ctTick": 3,
+        "sxTick": 52,
+        "campTick": 6,
+        "lbills": 6,
+        "appr": 0,
+        "openI": 0,
+        "dateCareer": 0,
+        "stepS": 113,
+        "sched": 3,
+        "pol_pre": 4,
+        "ecStep": 59,
+        "genBill": 1,
+        "alBg": 0,
+        "elect": 23,
+        "econEvents": 0,
+        "svCalls": 12,
+        "renderCalls": 24,
+        "nqCalls": 12
+      },
+      "Q13-50": {
+        "wall": 6002,
+        "sync": 2292,
+        "tick": 1221,
+        "render": 1216,
+        "render0": 805,
+        "save": 3622,
+        "svSync": 429,
+        "snapSync": 428,
+        "workerTotal": 1684,
+        "idbWrite": 1370,
+        "saveText": 0,
+        "metaOf": 2,
+        "news": 0,
+        "agg": 2,
+        "natStep": 3,
+        "natAgg": 0,
+        "fedStep": 4,
+        "fedPolitics": 0,
+        "worldTick": 128,
+        "officeTick": 38,
+        "procTick": 453,
+        "exTick": 12,
+        "ctTick": 9,
+        "sxTick": 162,
+        "campTick": 9,
+        "lbills": 22,
+        "appr": 0,
+        "openI": 0,
+        "dateCareer": 0,
+        "stepS": 257,
+        "sched": 18,
+        "pol_pre": 39,
+        "ecStep": 110,
+        "genBill": 4,
+        "alBg": 2,
+        "elect": 82,
+        "econEvents": 1,
+        "svCalls": 38,
+        "renderCalls": 76,
+        "nqCalls": 38
+      }
+    },
+    "tabs": {
+      "12": {
+        "totalPainted": 1024,
+        "totalSync": 338,
+        "worstPainted": 103
+      },
+      "50": {
+        "totalPainted": 908,
+        "totalSync": 270,
+        "worstPainted": 103
+      }
+    },
+    "checkpoints": [
+      {
+        "q": 12,
+        "heapMB": 11.73,
+        "plainChars": 1800839,
+        "nodes": 537,
+        "manualSaveMs": 67,
+        "directStringifyMs": 12,
+        "directStringifyEquals": true,
+        "workerId": 13,
+        "lastSnapshotChars": null,
+        "workerEnabled": true,
+        "counts": {
+          "news": 70,
+          "dig": 22,
+          "inbox": 33,
+          "bills": 38,
+          "done": 19,
+          "arch": 0,
+          "laws": 7,
+          "floor": 0,
+          "leg": 99,
+          "pool": 235,
+          "met": 0,
+          "sto": 8,
+          "sxHist": 7,
+          "exNom": 0
+        },
+        "top": {
+          "S": 801783,
+          "USH": 267707,
+          "pool": 140614,
+          "bills": 115404,
+          "done": 89797,
+          "al": 55964,
+          "leg": 53943,
+          "USS": 53630,
+          "sx": 31378,
+          "nlaws": 28315,
+          "inbox": 23656,
+          "pf75": 23334,
+          "sen": 19193,
+          "ct": 17519,
+          "news": 14372
+        },
+        "states": {
+          "OH": {
+            "laws": 10,
+            "hist": 12,
+            "pend": 0,
+            "size": 18613
+          },
+          "NC": {
+            "laws": 5,
+            "hist": 12,
+            "pend": 0,
+            "size": 16775
+          },
+          "MO": {
+            "laws": 5,
+            "hist": 12,
+            "pend": 0,
+            "size": 16709
+          },
+          "MS": {
+            "laws": 4,
+            "hist": 12,
+            "pend": 0,
+            "size": 16688
+          },
+          "MI": {
+            "laws": 5,
+            "hist": 12,
+            "pend": 0,
+            "size": 16588
+          }
+        }
+      },
+      {
+        "q": 50,
+        "heapMB": 17.41,
+        "plainChars": 3681799,
+        "nodes": 386,
+        "manualSaveMs": 101,
+        "directStringifyMs": 22,
+        "directStringifyEquals": true,
+        "workerId": 52,
+        "lastSnapshotChars": null,
+        "workerEnabled": true,
+        "counts": {
+          "news": 70,
+          "dig": 40,
+          "inbox": 27,
+          "bills": 19,
+          "done": 60,
+          "arch": 76,
+          "laws": 31,
+          "floor": 0,
+          "leg": 99,
+          "pool": 684,
+          "met": 0,
+          "sto": 28,
+          "sxHist": 36,
+          "exNom": 1
+        },
+        "top": {
+          "S": 1651734,
+          "pool": 528915,
+          "USH": 410553,
+          "done": 302173,
+          "al": 199726,
+          "USS": 79700,
+          "nlaws": 67194,
+          "leg": 61717,
+          "sx": 52376,
+          "bills": 49772,
+          "arch": 39059,
+          "pf75": 36545,
+          "sen": 28918,
+          "inbox": 27891,
+          "ct": 23437
+        },
+        "states": {
+          "OH": {
+            "laws": 38,
+            "hist": 50,
+            "pend": 0,
+            "size": 37246
+          },
+          "PA": {
+            "laws": 26,
+            "hist": 50,
+            "pend": 0,
+            "size": 34228
+          },
+          "TX": {
+            "laws": 27,
+            "hist": 50,
+            "pend": 0,
+            "size": 34009
+          },
+          "MI": {
+            "laws": 28,
+            "hist": 50,
+            "pend": 0,
+            "size": 33911
+          },
+          "MO": {
+            "laws": 26,
+            "hist": 50,
+            "pend": 0,
+            "size": 33911
+          }
+        }
+      }
+    ],
+    "errors": []
+  },
+  "runs": [
+    {
+      "run": 1,
+      "coldStartupMs": 309.64,
+      "cold": {
+        "readyAt": 310.8,
+        "domContentLoaded": 188.4,
+        "load": 188.4,
+        "firstContentfulPaint": 200,
+        "resources": 176,
+        "scripts": 119
+      },
+      "coldIdb": 1,
+      "startState": {
+        "q": 0,
+        "r": -644382860,
+        "home": "OH",
+        "mode": {
+          "idb": true,
+          "worker": true,
+          "ui": true
+        },
+        "plainChars": 679566,
+        "nodes": 370
+      },
+      "startHeap": {
+        "heapMB": 4.48,
+        "heapTotalMB": 4.82
+      },
+      "checkpoints": [
+        {
+          "q": 12,
+          "heap": {
+            "heapMB": 11.74,
+            "heapTotalMB": 12.57
+          },
+          "state": {
+            "q": 12,
+            "r": 1569776679,
+            "plainChars": 1800839,
+            "nodes": 537,
+            "top": {
+              "S": 801783,
+              "USH": 267707,
+              "pool": 140614,
+              "bills": 115404,
+              "done": 89797,
+              "al": 55964,
+              "leg": 53943,
+              "USS": 53630,
+              "sx": 31378,
+              "nlaws": 28315,
+              "inbox": 23656,
+              "pf75": 23334,
+              "sen": 19193,
+              "ct": 17519,
+              "news": 14372
+            },
+            "states": {
+              "OH": {
+                "laws": 10,
+                "hist": 12,
+                "pend": 0,
+                "size": 18613
+              },
+              "NC": {
+                "laws": 5,
+                "hist": 12,
+                "pend": 0,
+                "size": 16775
+              },
+              "MO": {
+                "laws": 5,
+                "hist": 12,
+                "pend": 0,
+                "size": 16709
+              },
+              "MS": {
+                "laws": 4,
+                "hist": 12,
+                "pend": 0,
+                "size": 16688
+              },
+              "MI": {
+                "laws": 5,
+                "hist": 12,
+                "pend": 0,
+                "size": 16588
+              }
+            },
+            "counts": {
+              "news": 70,
+              "dig": 22,
+              "inbox": 33,
+              "bills": 38,
+              "done": 19,
+              "arch": 0,
+              "laws": 7,
+              "floor": 0,
+              "leg": 99,
+              "pool": 235,
+              "met": 0,
+              "sto": 8,
+              "sxHist": 7,
+              "exNom": 0
+            },
+            "memAvg": 0.1
+          },
+          "manualSave": {
+            "ms": 73,
+            "ok": true,
+            "chars": 1800839,
+            "idbOpens": 14
+          },
+          "directStringify": {
+            "ms": 12,
+            "chars": 1800839,
+            "equalsSaveText": true
+          },
+          "adaptive": {
+            "workerId": 13,
+            "lastSnapshotChars": null,
+            "workerEnabled": true
+          }
+        },
+        {
+          "q": 50,
+          "heap": {
+            "heapMB": 17.41,
+            "heapTotalMB": 18.32
+          },
+          "state": {
+            "q": 50,
+            "r": 948810410,
+            "plainChars": 3681799,
+            "nodes": 386,
+            "top": {
+              "S": 1651734,
+              "pool": 528915,
+              "USH": 410553,
+              "done": 302173,
+              "al": 199726,
+              "USS": 79700,
+              "nlaws": 67194,
+              "leg": 61717,
+              "sx": 52376,
+              "bills": 49772,
+              "arch": 39059,
+              "pf75": 36545,
+              "sen": 28918,
+              "inbox": 27891,
+              "ct": 23437
+            },
+            "states": {
+              "OH": {
+                "laws": 38,
+                "hist": 50,
+                "pend": 0,
+                "size": 37246
+              },
+              "PA": {
+                "laws": 26,
+                "hist": 50,
+                "pend": 0,
+                "size": 34228
+              },
+              "TX": {
+                "laws": 27,
+                "hist": 50,
+                "pend": 0,
+                "size": 34009
+              },
+              "MI": {
+                "laws": 28,
+                "hist": 50,
+                "pend": 0,
+                "size": 33911
+              },
+              "MO": {
+                "laws": 26,
+                "hist": 50,
+                "pend": 0,
+                "size": 33911
+              }
+            },
+            "counts": {
+              "news": 70,
+              "dig": 40,
+              "inbox": 27,
+              "bills": 19,
+              "done": 60,
+              "arch": 76,
+              "laws": 31,
+              "floor": 0,
+              "leg": 99,
+              "pool": 684,
+              "met": 0,
+              "sto": 28,
+              "sxHist": 36,
+              "exNom": 1
+            },
+            "memAvg": 0.1
+          },
+          "manualSave": {
+            "ms": 103,
+            "ok": true,
+            "chars": 3681799,
+            "idbOpens": 53
+          },
+          "directStringify": {
+            "ms": 22,
+            "chars": 3681799,
+            "equalsSaveText": true
+          },
+          "adaptive": {
+            "workerId": 52,
+            "lastSnapshotChars": null,
+            "workerEnabled": true
+          }
+        }
+      ],
+      "buckets": [
+        {
+          "name": "Q1-12",
+          "from": 1,
+          "to": 12,
+          "quarters": 12,
+          "wall": 1654,
+          "sync": 696,
+          "tick": 434,
+          "render": 363,
+          "render0": 158,
+          "save": 843,
+          "svSync": 54,
+          "snapSync": 53,
+          "workerTotal": 335,
+          "idbWrite": 347,
+          "saveText": 0,
+          "metaOf": 0,
+          "news": 0,
+          "agg": 1,
+          "natStep": 0,
+          "natAgg": 2,
+          "fedStep": 0,
+          "fedPolitics": 0,
+          "worldTick": 42,
+          "officeTick": 12,
+          "procTick": 188,
+          "exTick": 2,
+          "ctTick": 3,
+          "sxTick": 52,
+          "campTick": 6,
+          "lbills": 6,
+          "appr": 0,
+          "openI": 0,
+          "dateCareer": 0,
+          "stepS": 124,
+          "sched": 3,
+          "pol_pre": 4,
+          "ecStep": 61,
+          "genBill": 1,
+          "alBg": 1,
+          "elect": 23,
+          "econEvents": 1,
+          "svCalls": 12,
+          "renderCalls": 24,
+          "nqCalls": 12,
+          "calls": {
+            "natStepCalls": 12,
+            "schedCalls": 1385,
+            "ecStepCalls": 1112,
+            "stepSCalls": 1112,
+            "aggCalls": 12,
+            "fedPoliticsCalls": 12,
+            "fedStepCalls": 12,
+            "natAggCalls": 12,
+            "pol_preCalls": 1054,
+            "procTickCalls": 12,
+            "officeTickCalls": 12,
+            "econEventsCalls": 12,
+            "worldTickCalls": 12,
+            "exTickCalls": 12,
+            "ctTickCalls": 12,
+            "sxTickCalls": 12,
+            "campTickCalls": 12,
+            "genBillCalls": 112,
+            "lbillsCalls": 12,
+            "tickCalls": 12,
+            "metaOfCalls": 12,
+            "saveBrowserCommitCalls": 12,
+            "svCalls": 12,
+            "snapCalls": 24,
+            "render0Calls": 24,
+            "restoreCalls": 24,
+            "hdrPadCalls": 24,
+            "renderCalls": 24,
+            "nqCalls": 12,
+            "idbWriteCalls": 12,
+            "alBgCalls": 19,
+            "refreshDistCalls": 2,
+            "electCalls": 1
+          }
+        },
+        {
+          "name": "Q13-50",
+          "from": 13,
+          "to": 50,
+          "quarters": 38,
+          "wall": 6363,
+          "sync": 2547,
+          "tick": 1290,
+          "render": 1342,
+          "render0": 877,
+          "save": 3913,
+          "svSync": 524,
+          "snapSync": 520,
+          "workerTotal": 1914,
+          "idbWrite": 1370,
+          "saveText": 0,
+          "metaOf": 4,
+          "news": 0,
+          "agg": 2,
+          "natStep": 6,
+          "natAgg": 0,
+          "fedStep": 3,
+          "fedPolitics": 0,
+          "worldTick": 140,
+          "officeTick": 38,
+          "procTick": 479,
+          "exTick": 13,
+          "ctTick": 9,
+          "sxTick": 172,
+          "campTick": 12,
+          "lbills": 22,
+          "appr": 0,
+          "openI": 0,
+          "dateCareer": 0,
+          "stepS": 282,
+          "sched": 18,
+          "pol_pre": 37,
+          "ecStep": 122,
+          "genBill": 4,
+          "alBg": 2,
+          "elect": 88,
+          "econEvents": 0,
+          "svCalls": 38,
+          "renderCalls": 76,
+          "nqCalls": 38,
+          "calls": {
+            "natStepCalls": 38,
+            "schedCalls": 4234,
+            "pol_preCalls": 3004,
+            "ecStepCalls": 3004,
+            "stepSCalls": 3004,
+            "aggCalls": 38,
+            "fedPoliticsCalls": 38,
+            "fedStepCalls": 38,
+            "natAggCalls": 38,
+            "procTickCalls": 38,
+            "officeTickCalls": 38,
+            "econEventsCalls": 38,
+            "worldTickCalls": 38,
+            "exTickCalls": 38,
+            "ctTickCalls": 38,
+            "sxTickCalls": 38,
+            "campTickCalls": 38,
+            "genBillCalls": 317,
+            "lbillsCalls": 38,
+            "tickCalls": 38,
+            "metaOfCalls": 38,
+            "saveBrowserCommitCalls": 38,
+            "svCalls": 38,
+            "snapCalls": 76,
+            "render0Calls": 76,
+            "restoreCalls": 76,
+            "hdrPadCalls": 76,
+            "renderCalls": 76,
+            "nqCalls": 38,
+            "idbWriteCalls": 38,
+            "refreshDistCalls": 7,
+            "electCalls": 5,
+            "alBgCalls": 48
+          }
+        }
+      ],
+      "tabs": [
+        {
+          "q": 12,
+          "totalPainted": 1060,
+          "totalSync": 367,
+          "worstPainted": 103,
+          "rows": [
+            {
+              "tab": "Office",
+              "painted": 46,
+              "sync": 15
+            },
+            {
+              "tab": "Stories",
+              "painted": 93,
+              "sync": 29
+            },
+            {
+              "tab": "People",
+              "painted": 103,
+              "sync": 16
+            },
+            {
+              "tab": "Elections",
+              "painted": 90,
+              "sync": 51
+            },
+            {
+              "tab": "Legislature",
+              "painted": 96,
+              "sync": 27
+            },
+            {
+              "tab": "Draft",
+              "painted": 40,
+              "sync": 14
+            },
+            {
+              "tab": "Laws",
+              "painted": 89,
+              "sync": 36
+            },
+            {
+              "tab": "Executive",
+              "painted": 46,
+              "sync": 17
+            },
+            {
+              "tab": "Courts",
+              "painted": 47,
+              "sync": 20
+            },
+            {
+              "tab": "Justice",
+              "painted": 79,
+              "sync": 18
+            },
+            {
+              "tab": "State",
+              "painted": 45,
+              "sync": 21
+            },
+            {
+              "tab": "Economy",
+              "painted": 72,
+              "sync": 16
+            },
+            {
+              "tab": "Energy",
+              "painted": 80,
+              "sync": 21
+            },
+            {
+              "tab": "News",
+              "painted": 77,
+              "sync": 49
+            },
+            {
+              "tab": "History",
+              "painted": 57,
+              "sync": 17
+            }
+          ]
+        },
+        {
+          "q": 50,
+          "totalPainted": 1062,
+          "totalSync": 329,
+          "worstPainted": 116,
+          "rows": [
+            {
+              "tab": "Office",
+              "painted": 45,
+              "sync": 20
+            },
+            {
+              "tab": "Stories",
+              "painted": 110,
+              "sync": 33
+            },
+            {
+              "tab": "People",
+              "painted": 105,
+              "sync": 17
+            },
+            {
+              "tab": "Elections",
+              "painted": 50,
+              "sync": 22
+            },
+            {
+              "tab": "Legislature",
+              "painted": 77,
+              "sync": 14
+            },
+            {
+              "tab": "Draft",
+              "painted": 47,
+              "sync": 15
+            },
+            {
+              "tab": "Laws",
+              "painted": 116,
+              "sync": 34
+            },
+            {
+              "tab": "Executive",
+              "painted": 47,
+              "sync": 20
+            },
+            {
+              "tab": "Courts",
+              "painted": 67,
+              "sync": 26
+            },
+            {
+              "tab": "Justice",
+              "painted": 72,
+              "sync": 28
+            },
+            {
+              "tab": "State",
+              "painted": 53,
+              "sync": 20
+            },
+            {
+              "tab": "Economy",
+              "painted": 61,
+              "sync": 18
+            },
+            {
+              "tab": "Energy",
+              "painted": 92,
+              "sync": 24
+            },
+            {
+              "tab": "News",
+              "painted": 57,
+              "sync": 23
+            },
+            {
+              "tab": "History",
+              "painted": 63,
+              "sync": 15
+            }
+          ]
+        }
+      ],
+      "quartersSampled": [
+        {
+          "q": 1,
+          "wall": 155,
+          "sync": 71,
+          "tick": 51,
+          "render": 25,
+          "save": 77,
+          "r": -577110866
+        },
+        {
+          "q": 2,
+          "wall": 138,
+          "sync": 60,
+          "tick": 40,
+          "render": 26,
+          "save": 61,
+          "r": -167403987
+        },
+        {
+          "q": 3,
+          "wall": 129,
+          "sync": 59,
+          "tick": 36,
+          "render": 31,
+          "save": 62,
+          "r": 2130233602
+        },
+        {
+          "q": 4,
+          "wall": 129,
+          "sync": 55,
+          "tick": 35,
+          "render": 27,
+          "save": 56,
+          "r": 794130059
+        },
+        {
+          "q": 5,
+          "wall": 134,
+          "sync": 53,
+          "tick": 35,
+          "render": 23,
+          "save": 65,
+          "r": -1098046154
+        },
+        {
+          "q": 6,
+          "wall": 113,
+          "sync": 43,
+          "tick": 28,
+          "render": 20,
+          "save": 61,
+          "r": -1399268742
+        },
+        {
+          "q": 7,
+          "wall": 174,
+          "sync": 88,
+          "tick": 54,
+          "render": 43,
+          "save": 87,
+          "r": 368545151
+        },
+        {
+          "q": 8,
+          "wall": 141,
+          "sync": 67,
+          "tick": 41,
+          "render": 36,
+          "save": 75,
+          "r": -1824853650
+        },
+        {
+          "q": 9,
+          "wall": 145,
+          "sync": 54,
+          "tick": 33,
+          "render": 38,
+          "save": 84,
+          "r": 1296443200
+        },
+        {
+          "q": 10,
+          "wall": 123,
+          "sync": 48,
+          "tick": 29,
+          "render": 28,
+          "save": 65,
+          "r": 1017949512
+        },
+        {
+          "q": 11,
+          "wall": 135,
+          "sync": 50,
+          "tick": 27,
+          "render": 31,
+          "save": 64,
+          "r": -516639216
+        },
+        {
+          "q": 12,
+          "wall": 138,
+          "sync": 48,
+          "tick": 25,
+          "render": 35,
+          "save": 86,
+          "r": 1569776679
+        },
+        {
+          "q": 13,
+          "wall": 149,
+          "sync": 77,
+          "tick": 31,
+          "render": 56,
+          "save": 86,
+          "r": 1404012785
+        },
+        {
+          "q": 14,
+          "wall": 152,
+          "sync": 69,
+          "tick": 38,
+          "render": 45,
+          "save": 81,
+          "r": -1800623365
+        },
+        {
+          "q": 15,
+          "wall": 186,
+          "sync": 95,
+          "tick": 64,
+          "render": 43,
+          "save": 85,
+          "r": -1931647279
+        },
+        {
+          "q": 16,
+          "wall": 153,
+          "sync": 66,
+          "tick": 35,
+          "render": 39,
+          "save": 79,
+          "r": -1410125312
+        },
+        {
+          "q": 17,
+          "wall": 167,
+          "sync": 61,
+          "tick": 37,
+          "render": 42,
+          "save": 97,
+          "r": -1184665724
+        },
+        {
+          "q": 18,
+          "wall": 140,
+          "sync": 54,
+          "tick": 31,
+          "render": 28,
+          "save": 87,
+          "r": -523439560
+        },
+        {
+          "q": 19,
+          "wall": 159,
+          "sync": 56,
+          "tick": 28,
+          "render": 33,
+          "save": 97,
+          "r": -625262257
+        },
+        {
+          "q": 20,
+          "wall": 144,
+          "sync": 60,
+          "tick": 34,
+          "render": 31,
+          "save": 85,
+          "r": -1242860033
+        },
+        {
+          "q": 21,
+          "wall": 143,
+          "sync": 62,
+          "tick": 26,
+          "render": 38,
+          "save": 91,
+          "r": -2006823600
+        },
+        {
+          "q": 22,
+          "wall": 156,
+          "sync": 61,
+          "tick": 31,
+          "render": 33,
+          "save": 92,
+          "r": 98990398
+        },
+        {
+          "q": 23,
+          "wall": 160,
+          "sync": 74,
+          "tick": 41,
+          "render": 38,
+          "save": 90,
+          "r": -253247601
+        },
+        {
+          "q": 24,
+          "wall": 160,
+          "sync": 67,
+          "tick": 32,
+          "render": 40,
+          "save": 101,
+          "r": 1294664315
+        },
+        {
+          "q": 25,
+          "wall": 173,
+          "sync": 71,
+          "tick": 34,
+          "render": 44,
+          "save": 104,
+          "r": 929500530
+        },
+        {
+          "q": 26,
+          "wall": 160,
+          "sync": 68,
+          "tick": 38,
+          "render": 36,
+          "save": 95,
+          "r": -229017316
+        },
+        {
+          "q": 27,
+          "wall": 189,
+          "sync": 72,
+          "tick": 33,
+          "render": 46,
+          "save": 129,
+          "r": 1779219488
+        },
+        {
+          "q": 28,
+          "wall": 176,
+          "sync": 80,
+          "tick": 39,
+          "render": 39,
+          "save": 103,
+          "r": -1128439577
+        },
+        {
+          "q": 29,
+          "wall": 172,
+          "sync": 66,
+          "tick": 26,
+          "render": 40,
+          "save": 114,
+          "r": 2135892267
+        },
+        {
+          "q": 30,
+          "wall": 158,
+          "sync": 57,
+          "tick": 31,
+          "render": 36,
+          "save": 96,
+          "r": 1169198012
+        },
+        {
+          "q": 31,
+          "wall": 191,
+          "sync": 86,
+          "tick": 51,
+          "render": 37,
+          "save": 107,
+          "r": -1993121858
+        },
+        {
+          "q": 32,
+          "wall": 174,
+          "sync": 67,
+          "tick": 34,
+          "render": 39,
+          "save": 116,
+          "r": 623307010
+        },
+        {
+          "q": 33,
+          "wall": 174,
+          "sync": 78,
+          "tick": 41,
+          "render": 33,
+          "save": 98,
+          "r": -967646615
+        },
+        {
+          "q": 34,
+          "wall": 173,
+          "sync": 74,
+          "tick": 39,
+          "render": 31,
+          "save": 106,
+          "r": 1284533174
+        },
+        {
+          "q": 35,
+          "wall": 174,
+          "sync": 61,
+          "tick": 32,
+          "render": 32,
+          "save": 111,
+          "r": -122173160
+        },
+        {
+          "q": 36,
+          "wall": 157,
+          "sync": 58,
+          "tick": 29,
+          "render": 28,
+          "save": 103,
+          "r": 1452713159
+        },
+        {
+          "q": 37,
+          "wall": 158,
+          "sync": 73,
+          "tick": 38,
+          "render": 33,
+          "save": 94,
+          "r": 1110278274
+        },
+        {
+          "q": 38,
+          "wall": 161,
+          "sync": 57,
+          "tick": 29,
+          "render": 31,
+          "save": 101,
+          "r": -1940415785
+        },
+        {
+          "q": 39,
+          "wall": 207,
+          "sync": 96,
+          "tick": 52,
+          "render": 41,
+          "save": 118,
+          "r": 1986246206
+        },
+        {
+          "q": 40,
+          "wall": 201,
+          "sync": 76,
+          "tick": 40,
+          "render": 34,
+          "save": 127,
+          "r": -15329004
+        },
+        {
+          "q": 41,
+          "wall": 176,
+          "sync": 61,
+          "tick": 24,
+          "render": 38,
+          "save": 121,
+          "r": 2082908694
+        },
+        {
+          "q": 42,
+          "wall": 157,
+          "sync": 53,
+          "tick": 25,
+          "render": 28,
+          "save": 104,
+          "r": -1682045629
+        },
+        {
+          "q": 43,
+          "wall": 176,
+          "sync": 69,
+          "tick": 30,
+          "render": 36,
+          "save": 114,
+          "r": -896267868
+        },
+        {
+          "q": 44,
+          "wall": 172,
+          "sync": 62,
+          "tick": 22,
+          "render": 33,
+          "save": 114,
+          "r": -1570230541
+        },
+        {
+          "q": 45,
+          "wall": 176,
+          "sync": 69,
+          "tick": 33,
+          "render": 28,
+          "save": 119,
+          "r": -1081429865
+        },
+        {
+          "q": 46,
+          "wall": 156,
+          "sync": 52,
+          "tick": 26,
+          "render": 28,
+          "save": 101,
+          "r": -246863507
+        },
+        {
+          "q": 47,
+          "wall": 176,
+          "sync": 70,
+          "tick": 39,
+          "render": 26,
+          "save": 106,
+          "r": -1957019243
+        },
+        {
+          "q": 48,
+          "wall": 172,
+          "sync": 65,
+          "tick": 31,
+          "render": 23,
+          "save": 111,
+          "r": 1889444968
+        },
+        {
+          "q": 49,
+          "wall": 178,
+          "sync": 57,
+          "tick": 27,
+          "render": 25,
+          "save": 116,
+          "r": 298491343
+        },
+        {
+          "q": 50,
+          "wall": 157,
+          "sync": 47,
+          "tick": 19,
+          "render": 31,
+          "save": 114,
+          "r": 948810410
+        }
+      ],
+      "warmMenuMs": 293.52,
+      "reloadIdbOpens": 1,
+      "continueMs": 94,
+      "continueSyncMs": 0,
+      "continueIdbOpens": 2,
+      "end": {
+        "q": 50,
+        "r": 948810410,
+        "plainChars": 3681799,
+        "storedTextChars": 3681799,
+        "storedTextIsPlainJson": true,
+        "revision": 50,
+        "meta": {
+          "nm": "Perf Tester",
+          "off": "Former official",
+          "home": "OH",
+          "when": "Q3 2039",
+          "p": "D",
+          "app": null,
+          "age": 47,
+          "ap": 49,
+          "ts": 1797688800000,
+          "continueOrder": 1797688800050
+        },
+        "usage": 4832157,
+        "quota": 10742250397,
+        "nodes": 371
+      },
+      "endHeap": {
+        "heapMB": 16.48,
+        "heapTotalMB": 17.34
+      },
+      "reload": {
+        "exact": true,
+        "beforeHash": "8cd4412b05be588e90c92e82b53293105d5b54fb7fda5a83c7b606da6bc6d5a0",
+        "afterHash": "8cd4412b05be588e90c92e82b53293105d5b54fb7fda5a83c7b606da6bc6d5a0",
+        "q": 50,
+        "r": 948810410
+      },
+      "errors": []
+    },
+    {
+      "run": 2,
+      "coldStartupMs": 317.05,
+      "cold": {
+        "readyAt": 315.3,
+        "domContentLoaded": 186.4,
+        "load": 186.4,
+        "firstContentfulPaint": 196,
+        "resources": 176,
+        "scripts": 119
+      },
+      "coldIdb": 1,
+      "startState": {
+        "q": 0,
+        "r": -644382860,
+        "home": "OH",
+        "mode": {
+          "idb": true,
+          "worker": true,
+          "ui": true
+        },
+        "plainChars": 679566,
+        "nodes": 370
+      },
+      "startHeap": {
+        "heapMB": 4.49,
+        "heapTotalMB": 4.82
+      },
+      "checkpoints": [
+        {
+          "q": 12,
+          "heap": {
+            "heapMB": 11.73,
+            "heapTotalMB": 12.32
+          },
+          "state": {
+            "q": 12,
+            "r": 1569776679,
+            "plainChars": 1800839,
+            "nodes": 537,
+            "top": {
+              "S": 801783,
+              "USH": 267707,
+              "pool": 140614,
+              "bills": 115404,
+              "done": 89797,
+              "al": 55964,
+              "leg": 53943,
+              "USS": 53630,
+              "sx": 31378,
+              "nlaws": 28315,
+              "inbox": 23656,
+              "pf75": 23334,
+              "sen": 19193,
+              "ct": 17519,
+              "news": 14372
+            },
+            "states": {
+              "OH": {
+                "laws": 10,
+                "hist": 12,
+                "pend": 0,
+                "size": 18613
+              },
+              "NC": {
+                "laws": 5,
+                "hist": 12,
+                "pend": 0,
+                "size": 16775
+              },
+              "MO": {
+                "laws": 5,
+                "hist": 12,
+                "pend": 0,
+                "size": 16709
+              },
+              "MS": {
+                "laws": 4,
+                "hist": 12,
+                "pend": 0,
+                "size": 16688
+              },
+              "MI": {
+                "laws": 5,
+                "hist": 12,
+                "pend": 0,
+                "size": 16588
+              }
+            },
+            "counts": {
+              "news": 70,
+              "dig": 22,
+              "inbox": 33,
+              "bills": 38,
+              "done": 19,
+              "arch": 0,
+              "laws": 7,
+              "floor": 0,
+              "leg": 99,
+              "pool": 235,
+              "met": 0,
+              "sto": 8,
+              "sxHist": 7,
+              "exNom": 0
+            },
+            "memAvg": 0.1
+          },
+          "manualSave": {
+            "ms": 61,
+            "ok": true,
+            "chars": 1800839,
+            "idbOpens": 14
+          },
+          "directStringify": {
+            "ms": 9,
+            "chars": 1800839,
+            "equalsSaveText": true
+          },
+          "adaptive": {
+            "workerId": 13,
+            "lastSnapshotChars": null,
+            "workerEnabled": true
+          }
+        },
+        {
+          "q": 50,
+          "heap": {
+            "heapMB": 17.37,
+            "heapTotalMB": 18.57
+          },
+          "state": {
+            "q": 50,
+            "r": 948810410,
+            "plainChars": 3681799,
+            "nodes": 386,
+            "top": {
+              "S": 1651734,
+              "pool": 528915,
+              "USH": 410553,
+              "done": 302173,
+              "al": 199726,
+              "USS": 79700,
+              "nlaws": 67194,
+              "leg": 61717,
+              "sx": 52376,
+              "bills": 49772,
+              "arch": 39059,
+              "pf75": 36545,
+              "sen": 28918,
+              "inbox": 27891,
+              "ct": 23437
+            },
+            "states": {
+              "OH": {
+                "laws": 38,
+                "hist": 50,
+                "pend": 0,
+                "size": 37246
+              },
+              "PA": {
+                "laws": 26,
+                "hist": 50,
+                "pend": 0,
+                "size": 34228
+              },
+              "TX": {
+                "laws": 27,
+                "hist": 50,
+                "pend": 0,
+                "size": 34009
+              },
+              "MI": {
+                "laws": 28,
+                "hist": 50,
+                "pend": 0,
+                "size": 33911
+              },
+              "MO": {
+                "laws": 26,
+                "hist": 50,
+                "pend": 0,
+                "size": 33911
+              }
+            },
+            "counts": {
+              "news": 70,
+              "dig": 40,
+              "inbox": 27,
+              "bills": 19,
+              "done": 60,
+              "arch": 76,
+              "laws": 31,
+              "floor": 0,
+              "leg": 99,
+              "pool": 684,
+              "met": 0,
+              "sto": 28,
+              "sxHist": 36,
+              "exNom": 1
+            },
+            "memAvg": 0.1
+          },
+          "manualSave": {
+            "ms": 84,
+            "ok": true,
+            "chars": 3681799,
+            "idbOpens": 53
+          },
+          "directStringify": {
+            "ms": 24,
+            "chars": 3681799,
+            "equalsSaveText": true
+          },
+          "adaptive": {
+            "workerId": 52,
+            "lastSnapshotChars": null,
+            "workerEnabled": true
+          }
+        }
+      ],
+      "buckets": [
+        {
+          "name": "Q1-12",
+          "from": 1,
+          "to": 12,
+          "quarters": 12,
+          "wall": 1557,
+          "sync": 650,
+          "tick": 393,
+          "render": 375,
+          "render0": 171,
+          "save": 816,
+          "svSync": 44,
+          "snapSync": 43,
+          "workerTotal": 315,
+          "idbWrite": 327,
+          "saveText": 0,
+          "metaOf": 0,
+          "news": 0,
+          "agg": 2,
+          "natStep": 2,
+          "natAgg": 0,
+          "fedStep": 2,
+          "fedPolitics": 0,
+          "worldTick": 33,
+          "officeTick": 11,
+          "procTick": 168,
+          "exTick": 3,
+          "ctTick": 4,
+          "sxTick": 52,
+          "campTick": 5,
+          "lbills": 6,
+          "appr": 0,
+          "openI": 0,
+          "dateCareer": 0,
+          "stepS": 104,
+          "sched": 1,
+          "pol_pre": 4,
+          "ecStep": 46,
+          "genBill": 1,
+          "alBg": 0,
+          "elect": 21,
+          "econEvents": 0,
+          "svCalls": 12,
+          "renderCalls": 24,
+          "nqCalls": 12,
+          "calls": {
+            "natStepCalls": 12,
+            "schedCalls": 1385,
+            "ecStepCalls": 1112,
+            "stepSCalls": 1112,
+            "aggCalls": 12,
+            "fedPoliticsCalls": 12,
+            "fedStepCalls": 12,
+            "natAggCalls": 12,
+            "pol_preCalls": 1054,
+            "procTickCalls": 12,
+            "officeTickCalls": 12,
+            "econEventsCalls": 12,
+            "worldTickCalls": 12,
+            "exTickCalls": 12,
+            "ctTickCalls": 12,
+            "sxTickCalls": 12,
+            "campTickCalls": 12,
+            "genBillCalls": 112,
+            "lbillsCalls": 12,
+            "tickCalls": 12,
+            "metaOfCalls": 12,
+            "saveBrowserCommitCalls": 12,
+            "svCalls": 12,
+            "snapCalls": 24,
+            "render0Calls": 24,
+            "restoreCalls": 24,
+            "hdrPadCalls": 24,
+            "renderCalls": 24,
+            "nqCalls": 12,
+            "idbWriteCalls": 12,
+            "alBgCalls": 19,
+            "refreshDistCalls": 2,
+            "electCalls": 1
+          }
+        },
+        {
+          "name": "Q13-50",
+          "from": 13,
+          "to": 50,
+          "quarters": 38,
+          "wall": 6002,
+          "sync": 2292,
+          "tick": 1221,
+          "render": 1216,
+          "render0": 805,
+          "save": 3622,
+          "svSync": 428,
+          "snapSync": 425,
+          "workerTotal": 1684,
+          "idbWrite": 1346,
+          "saveText": 0,
+          "metaOf": 2,
+          "news": 0,
+          "agg": 8,
+          "natStep": 1,
+          "natAgg": 0,
+          "fedStep": 4,
+          "fedPolitics": 0,
+          "worldTick": 128,
+          "officeTick": 40,
+          "procTick": 453,
+          "exTick": 10,
+          "ctTick": 10,
+          "sxTick": 162,
+          "campTick": 9,
+          "lbills": 20,
+          "appr": 0,
+          "openI": 0,
+          "dateCareer": 0,
+          "stepS": 256,
+          "sched": 28,
+          "pol_pre": 42,
+          "ecStep": 110,
+          "genBill": 2,
+          "alBg": 1,
+          "elect": 82,
+          "econEvents": 1,
+          "svCalls": 38,
+          "renderCalls": 76,
+          "nqCalls": 38,
+          "calls": {
+            "natStepCalls": 38,
+            "schedCalls": 4234,
+            "pol_preCalls": 3004,
+            "ecStepCalls": 3004,
+            "stepSCalls": 3004,
+            "aggCalls": 38,
+            "fedPoliticsCalls": 38,
+            "fedStepCalls": 38,
+            "natAggCalls": 38,
+            "procTickCalls": 38,
+            "officeTickCalls": 38,
+            "econEventsCalls": 38,
+            "worldTickCalls": 38,
+            "exTickCalls": 38,
+            "ctTickCalls": 38,
+            "sxTickCalls": 38,
+            "campTickCalls": 38,
+            "genBillCalls": 317,
+            "lbillsCalls": 38,
+            "tickCalls": 38,
+            "metaOfCalls": 38,
+            "saveBrowserCommitCalls": 38,
+            "svCalls": 38,
+            "snapCalls": 76,
+            "render0Calls": 76,
+            "restoreCalls": 76,
+            "hdrPadCalls": 76,
+            "renderCalls": 76,
+            "nqCalls": 38,
+            "idbWriteCalls": 38,
+            "refreshDistCalls": 7,
+            "electCalls": 5,
+            "alBgCalls": 48
+          }
+        }
+      ],
+      "tabs": [
+        {
+          "q": 12,
+          "totalPainted": 1024,
+          "totalSync": 338,
+          "worstPainted": 103,
+          "rows": [
+            {
+              "tab": "Office",
+              "painted": 46,
+              "sync": 15
+            },
+            {
+              "tab": "Stories",
+              "painted": 88,
+              "sync": 28
+            },
+            {
+              "tab": "People",
+              "painted": 103,
+              "sync": 14
+            },
+            {
+              "tab": "Elections",
+              "painted": 71,
+              "sync": 41
+            },
+            {
+              "tab": "Legislature",
+              "painted": 93,
+              "sync": 27
+            },
+            {
+              "tab": "Draft",
+              "painted": 45,
+              "sync": 14
+            },
+            {
+              "tab": "Laws",
+              "painted": 61,
+              "sync": 19
+            },
+            {
+              "tab": "Executive",
+              "painted": 53,
+              "sync": 18
+            },
+            {
+              "tab": "Courts",
+              "painted": 67,
+              "sync": 29
+            },
+            {
+              "tab": "Justice",
+              "painted": 75,
+              "sync": 28
+            },
+            {
+              "tab": "State",
+              "painted": 64,
+              "sync": 28
+            },
+            {
+              "tab": "Economy",
+              "painted": 67,
+              "sync": 20
+            },
+            {
+              "tab": "Energy",
+              "painted": 79,
+              "sync": 16
+            },
+            {
+              "tab": "News",
+              "painted": 58,
+              "sync": 26
+            },
+            {
+              "tab": "History",
+              "painted": 54,
+              "sync": 15
+            }
+          ]
+        },
+        {
+          "q": 50,
+          "totalPainted": 891,
+          "totalSync": 265,
+          "worstPainted": 103,
+          "rows": [
+            {
+              "tab": "Office",
+              "painted": 46,
+              "sync": 18
+            },
+            {
+              "tab": "Stories",
+              "painted": 103,
+              "sync": 31
+            },
+            {
+              "tab": "People",
+              "painted": 63,
+              "sync": 11
+            },
+            {
+              "tab": "Elections",
+              "painted": 60,
+              "sync": 33
+            },
+            {
+              "tab": "Legislature",
+              "painted": 85,
+              "sync": 16
+            },
+            {
+              "tab": "Draft",
+              "painted": 42,
+              "sync": 13
+            },
+            {
+              "tab": "Laws",
+              "painted": 75,
+              "sync": 23
+            },
+            {
+              "tab": "Executive",
+              "painted": 38,
+              "sync": 14
+            },
+            {
+              "tab": "Courts",
+              "painted": 51,
+              "sync": 16
+            },
+            {
+              "tab": "Justice",
+              "painted": 64,
+              "sync": 19
+            },
+            {
+              "tab": "State",
+              "painted": 37,
+              "sync": 15
+            },
+            {
+              "tab": "Economy",
+              "painted": 60,
+              "sync": 12
+            },
+            {
+              "tab": "Energy",
+              "painted": 65,
+              "sync": 18
+            },
+            {
+              "tab": "News",
+              "painted": 41,
+              "sync": 15
+            },
+            {
+              "tab": "History",
+              "painted": 61,
+              "sync": 11
+            }
+          ]
+        }
+      ],
+      "quartersSampled": [
+        {
+          "q": 1,
+          "wall": 134,
+          "sync": 60,
+          "tick": 41,
+          "render": 23,
+          "save": 67,
+          "r": -577110866
+        },
+        {
+          "q": 2,
+          "wall": 94,
+          "sync": 38,
+          "tick": 27,
+          "render": 18,
+          "save": 44,
+          "r": -167403987
+        },
+        {
+          "q": 3,
+          "wall": 114,
+          "sync": 43,
+          "tick": 28,
+          "render": 26,
+          "save": 56,
+          "r": 2130233602
+        },
+        {
+          "q": 4,
+          "wall": 108,
+          "sync": 48,
+          "tick": 32,
+          "render": 21,
+          "save": 52,
+          "r": 794130059
+        },
+        {
+          "q": 5,
+          "wall": 126,
+          "sync": 44,
+          "tick": 29,
+          "render": 26,
+          "save": 62,
+          "r": -1098046154
+        },
+        {
+          "q": 6,
+          "wall": 111,
+          "sync": 44,
+          "tick": 29,
+          "render": 22,
+          "save": 54,
+          "r": -1399268742
+        },
+        {
+          "q": 7,
+          "wall": 158,
+          "sync": 83,
+          "tick": 52,
+          "render": 40,
+          "save": 72,
+          "r": 368545151
+        },
+        {
+          "q": 8,
+          "wall": 127,
+          "sync": 54,
+          "tick": 33,
+          "render": 30,
+          "save": 64,
+          "r": -1824853650
+        },
+        {
+          "q": 9,
+          "wall": 130,
+          "sync": 49,
+          "tick": 29,
+          "render": 37,
+          "save": 70,
+          "r": 1296443200
+        },
+        {
+          "q": 10,
+          "wall": 172,
+          "sync": 65,
+          "tick": 33,
+          "render": 50,
+          "save": 104,
+          "r": 1017949512
+        },
+        {
+          "q": 11,
+          "wall": 142,
+          "sync": 66,
+          "tick": 35,
+          "render": 41,
+          "save": 79,
+          "r": -516639216
+        },
+        {
+          "q": 12,
+          "wall": 141,
+          "sync": 56,
+          "tick": 25,
+          "render": 41,
+          "save": 92,
+          "r": 1569776679
+        },
+        {
+          "q": 13,
+          "wall": 135,
+          "sync": 48,
+          "tick": 27,
+          "render": 34,
+          "save": 78,
+          "r": 1404012785
+        },
+        {
+          "q": 14,
+          "wall": 141,
+          "sync": 50,
+          "tick": 26,
+          "render": 35,
+          "save": 87,
+          "r": -1800623365
+        },
+        {
+          "q": 15,
+          "wall": 159,
+          "sync": 76,
+          "tick": 52,
+          "render": 34,
+          "save": 71,
+          "r": -1931647279
+        },
+        {
+          "q": 16,
+          "wall": 145,
+          "sync": 57,
+          "tick": 34,
+          "render": 32,
+          "save": 80,
+          "r": -1410125312
+        },
+        {
+          "q": 17,
+          "wall": 141,
+          "sync": 52,
+          "tick": 32,
+          "render": 31,
+          "save": 80,
+          "r": -1184665724
+        },
+        {
+          "q": 18,
+          "wall": 139,
+          "sync": 52,
+          "tick": 29,
+          "render": 29,
+          "save": 87,
+          "r": -523439560
+        },
+        {
+          "q": 19,
+          "wall": 156,
+          "sync": 53,
+          "tick": 27,
+          "render": 32,
+          "save": 95,
+          "r": -625262257
+        },
+        {
+          "q": 20,
+          "wall": 156,
+          "sync": 65,
+          "tick": 39,
+          "render": 35,
+          "save": 90,
+          "r": -1242860033
+        },
+        {
+          "q": 21,
+          "wall": 144,
+          "sync": 52,
+          "tick": 28,
+          "render": 29,
+          "save": 85,
+          "r": -2006823600
+        },
+        {
+          "q": 22,
+          "wall": 142,
+          "sync": 52,
+          "tick": 28,
+          "render": 32,
+          "save": 86,
+          "r": 98990398
+        },
+        {
+          "q": 23,
+          "wall": 174,
+          "sync": 80,
+          "tick": 55,
+          "render": 30,
+          "save": 90,
+          "r": -253247601
+        },
+        {
+          "q": 24,
+          "wall": 162,
+          "sync": 58,
+          "tick": 33,
+          "render": 29,
+          "save": 96,
+          "r": 1294664315
+        },
+        {
+          "q": 25,
+          "wall": 156,
+          "sync": 55,
+          "tick": 29,
+          "render": 31,
+          "save": 91,
+          "r": 929500530
+        },
+        {
+          "q": 26,
+          "wall": 141,
+          "sync": 54,
+          "tick": 27,
+          "render": 33,
+          "save": 89,
+          "r": -229017316
+        },
+        {
+          "q": 27,
+          "wall": 159,
+          "sync": 51,
+          "tick": 27,
+          "render": 30,
+          "save": 100,
+          "r": 1779219488
+        },
+        {
+          "q": 28,
+          "wall": 157,
+          "sync": 59,
+          "tick": 28,
+          "render": 38,
+          "save": 94,
+          "r": -1128439577
+        },
+        {
+          "q": 29,
+          "wall": 174,
+          "sync": 53,
+          "tick": 26,
+          "render": 37,
+          "save": 113,
+          "r": 2135892267
+        },
+        {
+          "q": 30,
+          "wall": 160,
+          "sync": 63,
+          "tick": 29,
+          "render": 40,
+          "save": 96,
+          "r": 1169198012
+        },
+        {
+          "q": 31,
+          "wall": 190,
+          "sync": 103,
+          "tick": 62,
+          "render": 41,
+          "save": 92,
+          "r": -1993121858
+        },
+        {
+          "q": 32,
+          "wall": 142,
+          "sync": 50,
+          "tick": 26,
+          "render": 26,
+          "save": 90,
+          "r": 623307010
+        },
+        {
+          "q": 33,
+          "wall": 142,
+          "sync": 49,
+          "tick": 25,
+          "render": 25,
+          "save": 93,
+          "r": -967646615
+        },
+        {
+          "q": 34,
+          "wall": 161,
+          "sync": 71,
+          "tick": 36,
+          "render": 38,
+          "save": 99,
+          "r": 1284533174
+        },
+        {
+          "q": 35,
+          "wall": 157,
+          "sync": 59,
+          "tick": 28,
+          "render": 37,
+          "save": 104,
+          "r": -122173160
+        },
+        {
+          "q": 36,
+          "wall": 156,
+          "sync": 72,
+          "tick": 38,
+          "render": 32,
+          "save": 94,
+          "r": 1452713159
+        },
+        {
+          "q": 37,
+          "wall": 158,
+          "sync": 61,
+          "tick": 35,
+          "render": 26,
+          "save": 89,
+          "r": 1110278274
+        },
+        {
+          "q": 38,
+          "wall": 145,
+          "sync": 59,
+          "tick": 32,
+          "render": 31,
+          "save": 88,
+          "r": -1940415785
+        },
+        {
+          "q": 39,
+          "wall": 174,
+          "sync": 83,
+          "tick": 43,
+          "render": 41,
+          "save": 105,
+          "r": 1986246206
+        },
+        {
+          "q": 40,
+          "wall": 175,
+          "sync": 71,
+          "tick": 38,
+          "render": 35,
+          "save": 100,
+          "r": -15329004
+        },
+        {
+          "q": 41,
+          "wall": 171,
+          "sync": 59,
+          "tick": 28,
+          "render": 29,
+          "save": 119,
+          "r": 2082908694
+        },
+        {
+          "q": 42,
+          "wall": 176,
+          "sync": 72,
+          "tick": 37,
+          "render": 34,
+          "save": 104,
+          "r": -1682045629
+        },
+        {
+          "q": 43,
+          "wall": 142,
+          "sync": 57,
+          "tick": 23,
+          "render": 31,
+          "save": 95,
+          "r": -896267868
+        },
+        {
+          "q": 44,
+          "wall": 155,
+          "sync": 48,
+          "tick": 20,
+          "render": 24,
+          "save": 100,
+          "r": -1570230541
+        },
+        {
+          "q": 45,
+          "wall": 179,
+          "sync": 61,
+          "tick": 33,
+          "render": 30,
+          "save": 111,
+          "r": -1081429865
+        },
+        {
+          "q": 46,
+          "wall": 173,
+          "sync": 56,
+          "tick": 27,
+          "render": 29,
+          "save": 110,
+          "r": -246863507
+        },
+        {
+          "q": 47,
+          "wall": 173,
+          "sync": 78,
+          "tick": 39,
+          "render": 39,
+          "save": 104,
+          "r": -1957019243
+        },
+        {
+          "q": 48,
+          "wall": 160,
+          "sync": 49,
+          "tick": 25,
+          "render": 22,
+          "save": 105,
+          "r": 1889444968
+        },
+        {
+          "q": 49,
+          "wall": 175,
+          "sync": 57,
+          "tick": 30,
+          "render": 31,
+          "save": 108,
+          "r": 298491343
+        },
+        {
+          "q": 50,
+          "wall": 157,
+          "sync": 47,
+          "tick": 20,
+          "render": 24,
+          "save": 104,
+          "r": 948810410
+        }
+      ],
+      "warmMenuMs": 246.5,
+      "reloadIdbOpens": 1,
+      "continueMs": 121,
+      "continueSyncMs": 1,
+      "continueIdbOpens": 2,
+      "end": {
+        "q": 50,
+        "r": 948810410,
+        "plainChars": 3681799,
+        "storedTextChars": 3681799,
+        "storedTextIsPlainJson": true,
+        "revision": 50,
+        "meta": {
+          "nm": "Perf Tester",
+          "off": "Former official",
+          "home": "OH",
+          "when": "Q3 2039",
+          "p": "D",
+          "app": null,
+          "age": 47,
+          "ap": 49,
+          "ts": 1797688800000,
+          "continueOrder": 1797688800050
+        },
+        "usage": 4832157,
+        "quota": 10742250397,
+        "nodes": 371
+      },
+      "endHeap": {
+        "heapMB": 16.48,
+        "heapTotalMB": 17.34
+      },
+      "reload": {
+        "exact": true,
+        "beforeHash": "8cd4412b05be588e90c92e82b53293105d5b54fb7fda5a83c7b606da6bc6d5a0",
+        "afterHash": "8cd4412b05be588e90c92e82b53293105d5b54fb7fda5a83c7b606da6bc6d5a0",
+        "q": 50,
+        "r": 948810410
+      },
+      "errors": []
+    },
+    {
+      "run": 3,
+      "coldStartupMs": 297.84,
+      "cold": {
+        "readyAt": 297.9,
+        "domContentLoaded": 169.8,
+        "load": 170,
+        "firstContentfulPaint": 184,
+        "resources": 176,
+        "scripts": 119
+      },
+      "coldIdb": 1,
+      "startState": {
+        "q": 0,
+        "r": -644382860,
+        "home": "OH",
+        "mode": {
+          "idb": true,
+          "worker": true,
+          "ui": true
+        },
+        "plainChars": 679566,
+        "nodes": 370
+      },
+      "startHeap": {
+        "heapMB": 4.49,
+        "heapTotalMB": 4.82
+      },
+      "checkpoints": [
+        {
+          "q": 12,
+          "heap": {
+            "heapMB": 11.7,
+            "heapTotalMB": 12.32
+          },
+          "state": {
+            "q": 12,
+            "r": 1569776679,
+            "plainChars": 1800839,
+            "nodes": 537,
+            "top": {
+              "S": 801783,
+              "USH": 267707,
+              "pool": 140614,
+              "bills": 115404,
+              "done": 89797,
+              "al": 55964,
+              "leg": 53943,
+              "USS": 53630,
+              "sx": 31378,
+              "nlaws": 28315,
+              "inbox": 23656,
+              "pf75": 23334,
+              "sen": 19193,
+              "ct": 17519,
+              "news": 14372
+            },
+            "states": {
+              "OH": {
+                "laws": 10,
+                "hist": 12,
+                "pend": 0,
+                "size": 18613
+              },
+              "NC": {
+                "laws": 5,
+                "hist": 12,
+                "pend": 0,
+                "size": 16775
+              },
+              "MO": {
+                "laws": 5,
+                "hist": 12,
+                "pend": 0,
+                "size": 16709
+              },
+              "MS": {
+                "laws": 4,
+                "hist": 12,
+                "pend": 0,
+                "size": 16688
+              },
+              "MI": {
+                "laws": 5,
+                "hist": 12,
+                "pend": 0,
+                "size": 16588
+              }
+            },
+            "counts": {
+              "news": 70,
+              "dig": 22,
+              "inbox": 33,
+              "bills": 38,
+              "done": 19,
+              "arch": 0,
+              "laws": 7,
+              "floor": 0,
+              "leg": 99,
+              "pool": 235,
+              "met": 0,
+              "sto": 8,
+              "sxHist": 7,
+              "exNom": 0
+            },
+            "memAvg": 0.1
+          },
+          "manualSave": {
+            "ms": 67,
+            "ok": true,
+            "chars": 1800839,
+            "idbOpens": 14
+          },
+          "directStringify": {
+            "ms": 13,
+            "chars": 1800839,
+            "equalsSaveText": true
+          },
+          "adaptive": {
+            "workerId": 13,
+            "lastSnapshotChars": null,
+            "workerEnabled": true
+          }
+        },
+        {
+          "q": 50,
+          "heap": {
+            "heapMB": 17.41,
+            "heapTotalMB": 18.57
+          },
+          "state": {
+            "q": 50,
+            "r": 948810410,
+            "plainChars": 3681799,
+            "nodes": 386,
+            "top": {
+              "S": 1651734,
+              "pool": 528915,
+              "USH": 410553,
+              "done": 302173,
+              "al": 199726,
+              "USS": 79700,
+              "nlaws": 67194,
+              "leg": 61717,
+              "sx": 52376,
+              "bills": 49772,
+              "arch": 39059,
+              "pf75": 36545,
+              "sen": 28918,
+              "inbox": 27891,
+              "ct": 23437
+            },
+            "states": {
+              "OH": {
+                "laws": 38,
+                "hist": 50,
+                "pend": 0,
+                "size": 37246
+              },
+              "PA": {
+                "laws": 26,
+                "hist": 50,
+                "pend": 0,
+                "size": 34228
+              },
+              "TX": {
+                "laws": 27,
+                "hist": 50,
+                "pend": 0,
+                "size": 34009
+              },
+              "MI": {
+                "laws": 28,
+                "hist": 50,
+                "pend": 0,
+                "size": 33911
+              },
+              "MO": {
+                "laws": 26,
+                "hist": 50,
+                "pend": 0,
+                "size": 33911
+              }
+            },
+            "counts": {
+              "news": 70,
+              "dig": 40,
+              "inbox": 27,
+              "bills": 19,
+              "done": 60,
+              "arch": 76,
+              "laws": 31,
+              "floor": 0,
+              "leg": 99,
+              "pool": 684,
+              "met": 0,
+              "sto": 28,
+              "sxHist": 36,
+              "exNom": 1
+            },
+            "memAvg": 0.1
+          },
+          "manualSave": {
+            "ms": 101,
+            "ok": true,
+            "chars": 3681799,
+            "idbOpens": 53
+          },
+          "directStringify": {
+            "ms": 22,
+            "chars": 3681799,
+            "equalsSaveText": true
+          },
+          "adaptive": {
+            "workerId": 52,
+            "lastSnapshotChars": null,
+            "workerEnabled": true
+          }
+        }
+      ],
+      "buckets": [
+        {
+          "name": "Q1-12",
+          "from": 1,
+          "to": 12,
+          "quarters": 12,
+          "wall": 1654,
+          "sync": 709,
+          "tick": 451,
+          "render": 376,
+          "render0": 165,
+          "save": 825,
+          "svSync": 53,
+          "snapSync": 51,
+          "workerTotal": 317,
+          "idbWrite": 331,
+          "saveText": 0,
+          "metaOf": 1,
+          "news": 0,
+          "agg": 1,
+          "natStep": 1,
+          "natAgg": 0,
+          "fedStep": 2,
+          "fedPolitics": 0,
+          "worldTick": 36,
+          "officeTick": 12,
+          "procTick": 204,
+          "exTick": 3,
+          "ctTick": 2,
+          "sxTick": 50,
+          "campTick": 11,
+          "lbills": 6,
+          "appr": 0,
+          "openI": 0,
+          "dateCareer": 0,
+          "stepS": 113,
+          "sched": 5,
+          "pol_pre": 5,
+          "ecStep": 59,
+          "genBill": 1,
+          "alBg": 0,
+          "elect": 26,
+          "econEvents": 0,
+          "svCalls": 12,
+          "renderCalls": 24,
+          "nqCalls": 12,
+          "calls": {
+            "natStepCalls": 12,
+            "schedCalls": 1385,
+            "ecStepCalls": 1112,
+            "stepSCalls": 1112,
+            "aggCalls": 12,
+            "fedPoliticsCalls": 12,
+            "fedStepCalls": 12,
+            "natAggCalls": 12,
+            "pol_preCalls": 1054,
+            "procTickCalls": 12,
+            "officeTickCalls": 12,
+            "econEventsCalls": 12,
+            "worldTickCalls": 12,
+            "exTickCalls": 12,
+            "ctTickCalls": 12,
+            "sxTickCalls": 12,
+            "campTickCalls": 12,
+            "genBillCalls": 112,
+            "lbillsCalls": 12,
+            "tickCalls": 12,
+            "metaOfCalls": 12,
+            "saveBrowserCommitCalls": 12,
+            "svCalls": 12,
+            "snapCalls": 24,
+            "render0Calls": 24,
+            "restoreCalls": 24,
+            "hdrPadCalls": 24,
+            "renderCalls": 24,
+            "nqCalls": 12,
+            "idbWriteCalls": 12,
+            "alBgCalls": 19,
+            "refreshDistCalls": 2,
+            "electCalls": 1
+          }
+        },
+        {
+          "name": "Q13-50",
+          "from": 13,
+          "to": 50,
+          "quarters": 38,
+          "wall": 5874,
+          "sync": 2219,
+          "tick": 1155,
+          "render": 1174,
+          "render0": 795,
+          "save": 3613,
+          "svSync": 429,
+          "snapSync": 428,
+          "workerTotal": 1647,
+          "idbWrite": 1405,
+          "saveText": 0,
+          "metaOf": 1,
+          "news": 0,
+          "agg": 1,
+          "natStep": 3,
+          "natAgg": 1,
+          "fedStep": 4,
+          "fedPolitics": 1,
+          "worldTick": 111,
+          "officeTick": 31,
+          "procTick": 444,
+          "exTick": 12,
+          "ctTick": 9,
+          "sxTick": 152,
+          "campTick": 7,
+          "lbills": 23,
+          "appr": 0,
+          "openI": 0,
+          "dateCareer": 0,
+          "stepS": 257,
+          "sched": 18,
+          "pol_pre": 39,
+          "ecStep": 98,
+          "genBill": 4,
+          "alBg": 4,
+          "elect": 78,
+          "econEvents": 1,
+          "svCalls": 38,
+          "renderCalls": 76,
+          "nqCalls": 38,
+          "calls": {
+            "natStepCalls": 38,
+            "schedCalls": 4234,
+            "pol_preCalls": 3004,
+            "ecStepCalls": 3004,
+            "stepSCalls": 3004,
+            "aggCalls": 38,
+            "fedPoliticsCalls": 38,
+            "fedStepCalls": 38,
+            "natAggCalls": 38,
+            "procTickCalls": 38,
+            "officeTickCalls": 38,
+            "econEventsCalls": 38,
+            "worldTickCalls": 38,
+            "exTickCalls": 38,
+            "ctTickCalls": 38,
+            "sxTickCalls": 38,
+            "campTickCalls": 38,
+            "genBillCalls": 317,
+            "lbillsCalls": 38,
+            "tickCalls": 38,
+            "metaOfCalls": 38,
+            "saveBrowserCommitCalls": 38,
+            "svCalls": 38,
+            "snapCalls": 76,
+            "render0Calls": 76,
+            "restoreCalls": 76,
+            "hdrPadCalls": 76,
+            "renderCalls": 76,
+            "nqCalls": 38,
+            "idbWriteCalls": 38,
+            "refreshDistCalls": 7,
+            "electCalls": 5,
+            "alBgCalls": 48
+          }
+        }
+      ],
+      "tabs": [
+        {
+          "q": 12,
+          "totalPainted": 951,
+          "totalSync": 289,
+          "worstPainted": 97,
+          "rows": [
+            {
+              "tab": "Office",
+              "painted": 43,
+              "sync": 14
+            },
+            {
+              "tab": "Stories",
+              "painted": 85,
+              "sync": 27
+            },
+            {
+              "tab": "People",
+              "painted": 87,
+              "sync": 12
+            },
+            {
+              "tab": "Elections",
+              "painted": 63,
+              "sync": 37
+            },
+            {
+              "tab": "Legislature",
+              "painted": 97,
+              "sync": 26
+            },
+            {
+              "tab": "Draft",
+              "painted": 45,
+              "sync": 13
+            },
+            {
+              "tab": "Laws",
+              "painted": 69,
+              "sync": 20
+            },
+            {
+              "tab": "Executive",
+              "painted": 52,
+              "sync": 17
+            },
+            {
+              "tab": "Courts",
+              "painted": 48,
+              "sync": 17
+            },
+            {
+              "tab": "Justice",
+              "painted": 53,
+              "sync": 19
+            },
+            {
+              "tab": "State",
+              "painted": 55,
+              "sync": 18
+            },
+            {
+              "tab": "Economy",
+              "painted": 80,
+              "sync": 16
+            },
+            {
+              "tab": "Energy",
+              "painted": 63,
+              "sync": 16
+            },
+            {
+              "tab": "News",
+              "painted": 60,
+              "sync": 25
+            },
+            {
+              "tab": "History",
+              "painted": 51,
+              "sync": 12
+            }
+          ]
+        },
+        {
+          "q": 50,
+          "totalPainted": 908,
+          "totalSync": 270,
+          "worstPainted": 97,
+          "rows": [
+            {
+              "tab": "Office",
+              "painted": 30,
+              "sync": 11
+            },
+            {
+              "tab": "Stories",
+              "painted": 76,
+              "sync": 20
+            },
+            {
+              "tab": "People",
+              "painted": 96,
+              "sync": 18
+            },
+            {
+              "tab": "Elections",
+              "painted": 59,
+              "sync": 26
+            },
+            {
+              "tab": "Legislature",
+              "painted": 70,
+              "sync": 14
+            },
+            {
+              "tab": "Draft",
+              "painted": 42,
+              "sync": 14
+            },
+            {
+              "tab": "Laws",
+              "painted": 97,
+              "sync": 27
+            },
+            {
+              "tab": "Executive",
+              "painted": 49,
+              "sync": 16
+            },
+            {
+              "tab": "Courts",
+              "painted": 54,
+              "sync": 22
+            },
+            {
+              "tab": "Justice",
+              "painted": 54,
+              "sync": 19
+            },
+            {
+              "tab": "State",
+              "painted": 41,
+              "sync": 16
+            },
+            {
+              "tab": "Economy",
+              "painted": 53,
+              "sync": 12
+            },
+            {
+              "tab": "Energy",
+              "painted": 85,
+              "sync": 18
+            },
+            {
+              "tab": "News",
+              "painted": 44,
+              "sync": 23
+            },
+            {
+              "tab": "History",
+              "painted": 58,
+              "sync": 14
+            }
+          ]
+        }
+      ],
+      "quartersSampled": [
+        {
+          "q": 1,
+          "wall": 134,
+          "sync": 60,
+          "tick": 42,
+          "render": 25,
+          "save": 65,
+          "r": -577110866
+        },
+        {
+          "q": 2,
+          "wall": 110,
+          "sync": 41,
+          "tick": 27,
+          "render": 21,
+          "save": 52,
+          "r": -167403987
+        },
+        {
+          "q": 3,
+          "wall": 110,
+          "sync": 45,
+          "tick": 28,
+          "render": 24,
+          "save": 55,
+          "r": 2130233602
+        },
+        {
+          "q": 4,
+          "wall": 118,
+          "sync": 48,
+          "tick": 32,
+          "render": 24,
+          "save": 51,
+          "r": 794130059
+        },
+        {
+          "q": 5,
+          "wall": 163,
+          "sync": 80,
+          "tick": 60,
+          "render": 27,
+          "save": 68,
+          "r": -1098046154
+        },
+        {
+          "q": 6,
+          "wall": 130,
+          "sync": 60,
+          "tick": 38,
+          "render": 28,
+          "save": 64,
+          "r": -1399268742
+        },
+        {
+          "q": 7,
+          "wall": 203,
+          "sync": 104,
+          "tick": 67,
+          "render": 54,
+          "save": 99,
+          "r": 368545151
+        },
+        {
+          "q": 8,
+          "wall": 145,
+          "sync": 65,
+          "tick": 41,
+          "render": 35,
+          "save": 71,
+          "r": -1824853650
+        },
+        {
+          "q": 9,
+          "wall": 146,
+          "sync": 63,
+          "tick": 40,
+          "render": 37,
+          "save": 76,
+          "r": 1296443200
+        },
+        {
+          "q": 10,
+          "wall": 139,
+          "sync": 53,
+          "tick": 30,
+          "render": 36,
+          "save": 78,
+          "r": 1017949512
+        },
+        {
+          "q": 11,
+          "wall": 123,
+          "sync": 46,
+          "tick": 25,
+          "render": 30,
+          "save": 64,
+          "r": -516639216
+        },
+        {
+          "q": 12,
+          "wall": 133,
+          "sync": 44,
+          "tick": 21,
+          "render": 35,
+          "save": 82,
+          "r": 1569776679
+        },
+        {
+          "q": 13,
+          "wall": 138,
+          "sync": 55,
+          "tick": 28,
+          "render": 43,
+          "save": 79,
+          "r": 1404012785
+        },
+        {
+          "q": 14,
+          "wall": 135,
+          "sync": 55,
+          "tick": 31,
+          "render": 36,
+          "save": 74,
+          "r": -1800623365
+        },
+        {
+          "q": 15,
+          "wall": 157,
+          "sync": 68,
+          "tick": 44,
+          "render": 32,
+          "save": 80,
+          "r": -1931647279
+        },
+        {
+          "q": 16,
+          "wall": 142,
+          "sync": 62,
+          "tick": 41,
+          "render": 29,
+          "save": 70,
+          "r": -1410125312
+        },
+        {
+          "q": 17,
+          "wall": 147,
+          "sync": 56,
+          "tick": 35,
+          "render": 33,
+          "save": 83,
+          "r": -1184665724
+        },
+        {
+          "q": 18,
+          "wall": 138,
+          "sync": 49,
+          "tick": 26,
+          "render": 30,
+          "save": 90,
+          "r": -523439560
+        },
+        {
+          "q": 19,
+          "wall": 142,
+          "sync": 59,
+          "tick": 26,
+          "render": 35,
+          "save": 95,
+          "r": -625262257
+        },
+        {
+          "q": 20,
+          "wall": 141,
+          "sync": 61,
+          "tick": 34,
+          "render": 34,
+          "save": 72,
+          "r": -1242860033
+        },
+        {
+          "q": 21,
+          "wall": 161,
+          "sync": 65,
+          "tick": 34,
+          "render": 39,
+          "save": 102,
+          "r": -2006823600
+        },
+        {
+          "q": 22,
+          "wall": 160,
+          "sync": 81,
+          "tick": 43,
+          "render": 40,
+          "save": 91,
+          "r": 98990398
+        },
+        {
+          "q": 23,
+          "wall": 172,
+          "sync": 91,
+          "tick": 57,
+          "render": 37,
+          "save": 83,
+          "r": -253247601
+        },
+        {
+          "q": 24,
+          "wall": 141,
+          "sync": 49,
+          "tick": 27,
+          "render": 29,
+          "save": 87,
+          "r": 1294664315
+        },
+        {
+          "q": 25,
+          "wall": 157,
+          "sync": 51,
+          "tick": 28,
+          "render": 32,
+          "save": 94,
+          "r": 929500530
+        },
+        {
+          "q": 26,
+          "wall": 147,
+          "sync": 48,
+          "tick": 24,
+          "render": 30,
+          "save": 90,
+          "r": -229017316
+        },
+        {
+          "q": 27,
+          "wall": 157,
+          "sync": 53,
+          "tick": 27,
+          "render": 31,
+          "save": 96,
+          "r": 1779219488
+        },
+        {
+          "q": 28,
+          "wall": 188,
+          "sync": 74,
+          "tick": 36,
+          "render": 41,
+          "save": 117,
+          "r": -1128439577
+        },
+        {
+          "q": 29,
+          "wall": 146,
+          "sync": 59,
+          "tick": 32,
+          "render": 33,
+          "save": 86,
+          "r": 2135892267
+        },
+        {
+          "q": 30,
+          "wall": 155,
+          "sync": 56,
+          "tick": 24,
+          "render": 35,
+          "save": 97,
+          "r": 1169198012
+        },
+        {
+          "q": 31,
+          "wall": 162,
+          "sync": 79,
+          "tick": 45,
+          "render": 36,
+          "save": 91,
+          "r": -1993121858
+        },
+        {
+          "q": 32,
+          "wall": 177,
+          "sync": 64,
+          "tick": 30,
+          "render": 37,
+          "save": 112,
+          "r": 623307010
+        },
+        {
+          "q": 33,
+          "wall": 170,
+          "sync": 56,
+          "tick": 28,
+          "render": 33,
+          "save": 114,
+          "r": -967646615
+        },
+        {
+          "q": 34,
+          "wall": 144,
+          "sync": 54,
+          "tick": 32,
+          "render": 23,
+          "save": 89,
+          "r": 1284533174
+        },
+        {
+          "q": 35,
+          "wall": 141,
+          "sync": 55,
+          "tick": 26,
+          "render": 29,
+          "save": 82,
+          "r": -122173160
+        },
+        {
+          "q": 36,
+          "wall": 158,
+          "sync": 62,
+          "tick": 29,
+          "render": 29,
+          "save": 96,
+          "r": 1452713159
+        },
+        {
+          "q": 37,
+          "wall": 143,
+          "sync": 55,
+          "tick": 27,
+          "render": 28,
+          "save": 93,
+          "r": 1110278274
+        },
+        {
+          "q": 38,
+          "wall": 157,
+          "sync": 55,
+          "tick": 28,
+          "render": 27,
+          "save": 101,
+          "r": -1940415785
+        },
+        {
+          "q": 39,
+          "wall": 175,
+          "sync": 74,
+          "tick": 45,
+          "render": 29,
+          "save": 102,
+          "r": 1986246206
+        },
+        {
+          "q": 40,
+          "wall": 158,
+          "sync": 59,
+          "tick": 36,
+          "render": 22,
+          "save": 96,
+          "r": -15329004
+        },
+        {
+          "q": 41,
+          "wall": 141,
+          "sync": 47,
+          "tick": 22,
+          "render": 26,
+          "save": 93,
+          "r": 2082908694
+        },
+        {
+          "q": 42,
+          "wall": 160,
+          "sync": 63,
+          "tick": 28,
+          "render": 30,
+          "save": 106,
+          "r": -1682045629
+        },
+        {
+          "q": 43,
+          "wall": 140,
+          "sync": 50,
+          "tick": 21,
+          "render": 27,
+          "save": 97,
+          "r": -896267868
+        },
+        {
+          "q": 44,
+          "wall": 158,
+          "sync": 44,
+          "tick": 18,
+          "render": 25,
+          "save": 105,
+          "r": -1570230541
+        },
+        {
+          "q": 45,
+          "wall": 189,
+          "sync": 58,
+          "tick": 22,
+          "render": 34,
+          "save": 132,
+          "r": -1081429865
+        },
+        {
+          "q": 46,
+          "wall": 161,
+          "sync": 50,
+          "tick": 24,
+          "render": 24,
+          "save": 100,
+          "r": -246863507
+        },
+        {
+          "q": 47,
+          "wall": 159,
+          "sync": 60,
+          "tick": 34,
+          "render": 24,
+          "save": 100,
+          "r": -1957019243
+        },
+        {
+          "q": 48,
+          "wall": 141,
+          "sync": 48,
+          "tick": 24,
+          "render": 23,
+          "save": 96,
+          "r": 1889444968
+        },
+        {
+          "q": 49,
+          "wall": 159,
+          "sync": 51,
+          "tick": 23,
+          "render": 25,
+          "save": 107,
+          "r": 298491343
+        },
+        {
+          "q": 50,
+          "wall": 157,
+          "sync": 43,
+          "tick": 16,
+          "render": 24,
+          "save": 115,
+          "r": 948810410
+        }
+      ],
+      "warmMenuMs": 258.91,
+      "reloadIdbOpens": 1,
+      "continueMs": 109,
+      "continueSyncMs": 1,
+      "continueIdbOpens": 2,
+      "end": {
+        "q": 50,
+        "r": 948810410,
+        "plainChars": 3681799,
+        "storedTextChars": 3681799,
+        "storedTextIsPlainJson": true,
+        "revision": 50,
+        "meta": {
+          "nm": "Perf Tester",
+          "off": "Former official",
+          "home": "OH",
+          "when": "Q3 2039",
+          "p": "D",
+          "app": null,
+          "age": 47,
+          "ap": 49,
+          "ts": 1797688800000,
+          "continueOrder": 1797688800050
+        },
+        "usage": 4832157,
+        "quota": 10742250397,
+        "nodes": 371
+      },
+      "endHeap": {
+        "heapMB": 16.48,
+        "heapTotalMB": 17.09
+      },
+      "reload": {
+        "exact": true,
+        "beforeHash": "8cd4412b05be588e90c92e82b53293105d5b54fb7fda5a83c7b606da6bc6d5a0",
+        "afterHash": "8cd4412b05be588e90c92e82b53293105d5b54fb7fda5a83c7b606da6bc6d5a0",
+        "q": 50,
+        "r": 948810410
+      },
+      "errors": []
+    }
+  ]
+}
