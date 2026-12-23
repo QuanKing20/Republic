@@ -367,6 +367,10 @@ function seatSH(){const me=G.me,i=G.leg.findIndex(m=>m.P);
  else if(G.off!=0&&i>=0){G.leg[i]=retainSeatClass(Object.assign(nmem(me.dl,me.p),{yrs:0}),G.leg[i],"SH");IX=null}}
 // A bill does not die because its sponsor changes chambers: a co-sponsor still serving in the bill's own chamber carries it (the same party first, then the warmest tie), and the
 // player stays on as a co-sponsor, so the work, the commitments and the deals made on it survive. With no such colleague the bill lost its sponsor and dies.
+// the player's own live bills in the current chamber, split by whether a co-sponsor still serving there would carry them if the player left
+function leaveRisk(){const c=pch(),live=G.bills.filter(b=>b.sp.id==0&&!b.req&&c&&b.org==c&&!["law","dead","exec"].includes(b.st));
+ const ok=b=>{const ms=members(b.org);return (b.cos||[]).some(id=>id&&ms.some(m=>m.id==id&&!m.P))};
+ return{ch:c,n:live.length,safe:live.filter(ok).length,lost:live.filter(b=>!ok(b)).map(b=>b.t)}}
 function handOff(b){if(!b.cos||!b.cos.length)return false;
  const ms=members(b.org),cand=b.cos.filter(id=>id).map(id=>ms.find(m=>m.id==id&&!m.P)).filter(Boolean);if(!cand.length)return false;
  cand.sort((x,y)=>((y.p==G.me.p)-(x.p==G.me.p))||(y.rel||0)-(x.rel||0)||x.id-y.id);const m=cand[0];
