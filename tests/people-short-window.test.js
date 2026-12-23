@@ -4,17 +4,7 @@ const test = require("node:test"), assert = require("node:assert/strict"), path 
 const { pathToFileURL } = require("node:url");
 let pw = null; try { pw = require("playwright"); } catch (e) { }
 const ROOT = path.join(__dirname, "..");
-test("density rule ships in the desktop preview and its inventory hash is current", () => {
-  const css = fs.readFileSync(path.join(ROOT, "desktop-preview/src/ch152-desktop-density.css"), "utf8");
-  assert.match(css, /data-screen="People"\] \.people-summary/);
-  const inv = JSON.parse(fs.readFileSync(path.join(ROOT, "desktop-preview/tools/runtime-profile/inventory.json"), "utf8"));
-  const h = require("crypto").createHash("sha256").update(fs.readFileSync(path.join(ROOT, "desktop-preview/src/ch152-desktop-density.css"))).digest("hex");
-  assert.equal(inv["src/ch152-desktop-density.css"], h);
-});
-test("People shows a colleague portrait above the quarter bar at 1152x720", { skip: pw ? false : "playwright is not installed", timeout: 120000 }, async () => {
-  const b = await pw.chromium.launch(), p = await b.newPage({ viewport: { width: 1152, height: 720 } });
-  try {
-    p.setDefaultTimeout(10000);
+async function startCareer(p) {
     await p.goto(pathToFileURL(path.join(ROOT, "desktop-preview/index.html")).href);
     await p.locator('button[onclick="mnNew()"]').click();
     const fresh = p.locator('button[onclick="startFresh()"]');
@@ -26,6 +16,19 @@ test("People shows a colleague portrait above the quarter bar at 1152x720", { sk
     await p.locator('[data-g="start"][data-v="office"]').click(); await p.locator("#ng-st").selectOption("AL"); await p.locator("#wnext").click();
     await p.locator("#ng-sd").fill("21"); await p.locator("#wnext").click();
     await p.locator("#main-content").waitFor({ state: "visible" });
+}
+test("density rule ships in the desktop preview and its inventory hash is current", () => {
+  const css = fs.readFileSync(path.join(ROOT, "desktop-preview/src/ch152-desktop-density.css"), "utf8");
+  assert.match(css, /data-screen="People"\] \.people-summary/);
+  const inv = JSON.parse(fs.readFileSync(path.join(ROOT, "desktop-preview/tools/runtime-profile/inventory.json"), "utf8"));
+  const h = require("crypto").createHash("sha256").update(fs.readFileSync(path.join(ROOT, "desktop-preview/src/ch152-desktop-density.css"))).digest("hex");
+  assert.equal(inv["src/ch152-desktop-density.css"], h);
+});
+test("People shows a colleague portrait above the quarter bar at 1152x720", { skip: pw ? false : "playwright is not installed", timeout: 120000 }, async () => {
+  const b = await pw.chromium.launch(), p = await b.newPage({ viewport: { width: 1152, height: 720 } });
+  try {
+    p.setDefaultTimeout(10000);
+    await startCareer(p);
     await p.locator(".rail nav").getByRole("button", { name: /People/ }).click();
     await p.waitForTimeout(500);
     const m = await p.evaluate(() => {
@@ -35,5 +38,18 @@ test("People shows a colleague portrait above the quarter bar at 1152x720", { sk
     });
     assert.ok(m.top !== null, "no portrait in the People grid");
     assert.ok(m.top < m.bar - 150, `first portrait starts at ${m.top}px; quarter bar at ${m.bar}px`);
+  } finally { await b.close(); }
+});
+test("Chamber 'Open profile' is disabled until a member is chosen, then opens the dossier", { skip: pw ? false : "playwright is not installed", timeout: 120000 }, async () => {
+  const b = await pw.chromium.launch(), p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+  try {
+    p.setDefaultTimeout(10000); await startCareer(p);
+    await p.locator(".rail nav").getByRole("button", { name: /Chamber/ }).click();
+    const btn = p.locator("#lgx-profile");
+    assert.equal(await btn.isDisabled(), true, "button must not look live with no member chosen");
+    await p.selectOption("#lgx-member", { index: 3 });
+    assert.equal(await btn.isEnabled(), true);
+    await btn.click(); await p.waitForTimeout(300);
+    assert.ok(await p.evaluate(() => PRO != null), "dossier did not open");
   } finally { await b.close(); }
 });
