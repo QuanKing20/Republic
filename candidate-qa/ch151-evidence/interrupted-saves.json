@@ -1,7 +1,7 @@
 {
   "schema": "republic.ch151.interrupted-saves/1",
   "root": "D:\\Documents\\Republic\\Republic-worktrees\\freebuff-ch151-save-regression\\desktop-preview",
-  "generatedAt": "2026-12-23T12:36:37.477Z",
+  "generatedAt": "2026-12-23T14:01:56.048Z",
   "platform": "win32",
   "node": "v26.14.0",
   "package": {
@@ -30,7 +30,18 @@
         "revision": 1,
         "exact": true
       },
-      "ms": 1014
+      "ms": 1286
+    },
+    "pendingManualSaveCloseKeepsPrevious": {
+      "ok": true,
+      "result": {
+        "guarded": true,
+        "slot1AfterCloseRevision": 1,
+        "slot1Preserved": true,
+        "retryRevision": 2,
+        "reloadExact": true
+      },
+      "ms": 2920
     },
     "interruptedAutosaveCloseAndReplay": {
       "ok": true,
@@ -40,7 +51,7 @@
         "replayedExact": true,
         "nextRevision": 2
       },
-      "ms": 2205
+      "ms": 2736
     },
     "abortedLegacyUpgradeWrite": {
       "ok": true,
@@ -51,7 +62,7 @@
         "retryRevision": 1,
         "reloadExact": true
       },
-      "ms": 1995
+      "ms": 2428
     },
     "abortedAutosavePreservesPrevious": {
       "ok": true,
@@ -62,7 +73,20 @@
         "retryExact": true,
         "retryRevision": 2
       },
-      "ms": 2120
+      "ms": 2487
+    },
+    "importAutosaveFailureKeepsUnsavedGuard": {
+      "ok": true,
+      "result": {
+        "unsavedOnFailure": true,
+        "guardOnFailure": true,
+        "errorVisible": true,
+        "recoveredQuarter": 2,
+        "recoveredRevision": 1,
+        "guardCleared": true,
+        "reloadExact": true
+      },
+      "ms": 3111
     },
     "interruptedImportAutosave": {
       "ok": true,
@@ -73,7 +97,7 @@
         "retryExact": true,
         "reloadExact": true
       },
-      "ms": 2706
+      "ms": 3535
     }
   },
   "ok": true

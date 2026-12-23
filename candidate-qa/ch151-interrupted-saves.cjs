@@ -27,6 +27,45 @@ async function pendingManualSaveGuardsUnload(){
  }finally{await ctx.close();fs.rmSync(dir,{recursive:true,force:true})}
 }
 
+async function pendingManualSaveCloseKeepsPrevious(){
+ const {dir,ctx}=await H.freshCtx("int-manual-close");const errors=[];
+ try{
+  let p=ctx.pages()[0]||await ctx.newPage();await watch(p,errors);
+  await H.installRawIdb(p);await p.goto(H.ORIGIN+"/",{waitUntil:"load"});await H.ready(p);
+  await H.startCareer(p);await H.advance1(p);
+  const q1=await p.evaluate(async()=>{const ok=await saveBrowserWrite("1",1);return {ok,q:G.n.q,r:R,text:saveText(),recA:await __rawGet("A")}});
+  assert.equal(q1.ok,true);assert.equal(q1.recA.revision,1);assert.equal(q1.recA.text,q1.text);
+  const rec1Before=await p.evaluate(()=>__rawGet("1"));
+  assert.equal(rec1Before.revision,1);assert.equal(rec1Before.text,q1.text);
+  const held=await p.evaluate(()=>{
+   const orig=SB.store.write.bind(SB.store);window.__hold=[];SB.store.write=function(...a){return new Promise((res,rej)=>{window.__hold.push(()=>orig(...a).then(res,rej))})};
+   G.cash+=555;render();
+   saveBrowserWrite("1",1);
+   const ev=new Event("beforeunload",{cancelable:true});window.dispatchEvent(ev);
+   return {guarded:ev.defaultPrevented,pending:SB.pending,text:saveText()};
+  });
+  assert.equal(held.guarded,true,"pending manual overwrite guards unload");assert.equal(held.pending,1);
+  assert.notEqual(held.text,q1.text,"live state differs from the committed slot");
+  await p.waitForFunction(()=>window.__hold.length===1);
+  await p.close({runBeforeUnload:false});
+  p=await ctx.newPage();await watch(p,errors);await H.installRawIdb(p);await p.goto(H.ORIGIN+"/",{waitUntil:"load"});await p.clock.setFixedTime(new Date("2026-12-19T14:00:00Z"));await H.ready(p);
+  const afterClose=await p.evaluate(async()=>({rec1:await __rawGet("1"),recA:await __rawGet("A"),errors:Object.keys(SB.errors)}));
+  assert.equal(afterClose.rec1.revision,1,"interrupted manual overwrite kept the previous revision");
+  assert.equal(afterClose.rec1.text,q1.text,"interrupted manual overwrite kept the previous slot text byte-exact");
+  assert.equal(afterClose.recA.revision,1);assert.equal(afterClose.recA.text,q1.text);assert.deepEqual(afterClose.errors,[]);
+  await H.clickContinue(p);
+  const loaded=await p.evaluate(()=>({q:G.n.q,r:R,text:saveText()}));assert.equal(loaded.q,q1.q);assert.equal(loaded.r,q1.r);assert.equal(loaded.text,q1.text);
+  await H.advance1(p);
+  const retry=await p.evaluate(async()=>{const ok=await saveBrowserWrite("1",1);return {ok,q:G.n.q,r:R,text:saveText(),rec1:await __rawGet("1"),errors:Object.keys(SB.errors)}});
+  assert.equal(retry.ok,true,"retry after interrupted manual overwrite succeeds");
+  assert.equal(retry.rec1.revision,2);assert.equal(retry.rec1.text,retry.text);assert.deepEqual(retry.errors,[]);
+  await H.reloadReady(p);await H.clickContinue(p);
+  const final=await p.evaluate(()=>saveText());assert.equal(final,retry.text);
+  assert.deepEqual(errors,[]);
+  return {guarded:held.guarded,slot1AfterCloseRevision:afterClose.rec1.revision,slot1Preserved:afterClose.rec1.text===q1.text,retryRevision:retry.rec1.revision,reloadExact:final===retry.text};
+ }finally{await ctx.close();fs.rmSync(dir,{recursive:true,force:true})}
+}
+
 async function interruptedAutosaveCloseAndReplay(){
  const {dir,ctx}=await H.freshCtx("int-close");const errors=[];
  try{
@@ -126,6 +165,41 @@ async function abortedAutosavePreservesPrevious(){
  }finally{await ctx.close();fs.rmSync(dir,{recursive:true,force:true})}
 }
 
+async function importAutosaveFailureKeepsUnsavedGuard(){
+ const seed=await H.freshCtx("int-imp-fail-seed"),target=await H.freshCtx("int-imp-fail-target");const file=tmpFile("imp-fail");const errors=[];
+ try{
+  const p=seed.ctx.pages()[0]||await seed.ctx.newPage();await watch(p,errors);
+  await H.installRawIdb(p);await p.goto(H.ORIGIN+"/",{waitUntil:"load"});await H.ready(p);
+  await H.startCareer(p);await H.advance1(p);
+  const q1=await p.evaluate(()=>({q:G.n.q,r:R,text:saveText()}));
+  await H.exportToFile(p,file);
+  const t=target.ctx.pages()[0]||await target.ctx.newPage();const tErrors=[];await watch(t,tErrors);
+  await H.installRawIdb(t);await t.goto(H.ORIGIN+"/",{waitUntil:"load"});await H.ready(t);await t.clock.setFixedTime(new Date("2026-12-19T14:00:00Z"));
+  await H.openLoadScreen(t);
+  await t.evaluate(()=>{const orig=SB.store.write.bind(SB.store);let fail=true;window.__restoreWrite=()=>{SB.store.write=orig};SB.store.write=function(...a){if(fail){fail=false;return Promise.reject(new DOMException("The quota has been exceeded.","QuotaExceededError"))}return orig(...a)}});
+  await t.setInputFiles("#imp",file);
+  await t.waitForFunction(()=>typeof G!=="undefined"&&G&&!MN.on&&!SB.busy&&!SB.pending&&!!SB.errors.A);
+  const failed=await t.evaluate(async()=>{const ev=new Event("beforeunload",{cancelable:true});window.dispatchEvent(ev);return {q:G.n.q,r:R,text:saveText(),unsaved:SBUnsavedImports.has(G),errA:SB.errors.A||"",recA:await __rawGet("A"),guarded:ev.defaultPrevented,alert:/Save failed/i.test(document.body.innerText)}});
+  assert.equal(failed.q,q1.q);assert.equal(failed.r,q1.r);assert.equal(failed.text,q1.text);
+  assert.match(failed.errA,/Save failed/i);
+  assert.equal(failed.unsaved,true,"failed import autosave keeps the unsaved warning");
+  assert.equal(failed.recA,null,"failed import autosave leaves no stored record");
+  assert.equal(failed.guarded,true,"failed import autosave still guards unload");
+  assert.equal(failed.alert,true,"failed import autosave error is visible");
+  await t.evaluate(()=>window.__restoreWrite());
+  await H.advance1(t);
+  const recovered=await t.evaluate(async()=>{const ev=new Event("beforeunload",{cancelable:true});window.dispatchEvent(ev);return {q:G.n.q,r:R,text:saveText(),unsaved:SBUnsavedImports.has(G),errA:SB.errors.A,recA:await __rawGet("A"),guarded:ev.defaultPrevented}});
+  assert.equal(recovered.q,q1.q+1);assert.equal(recovered.unsaved,false,"successful autosave clears the unsaved warning");
+  assert.equal(recovered.errA,undefined,"successful autosave clears the old error");
+  assert.equal(recovered.recA.revision,1);assert.equal(recovered.recA.text,recovered.text);
+  assert.equal(recovered.guarded,false,"successful autosave clears the unload guard");
+  await H.reloadReady(t);await H.clickContinue(t);
+  const final=await t.evaluate(()=>({q:G.n.q,r:R,text:saveText()}));assert.equal(final.q,recovered.q);assert.equal(final.r,recovered.r);assert.equal(final.text,recovered.text);
+  assert.deepEqual(errors,[]);assert.deepEqual(tErrors,[]);
+  return {unsavedOnFailure:failed.unsaved,guardOnFailure:failed.guarded,errorVisible:failed.alert,recoveredQuarter:recovered.q,recoveredRevision:recovered.recA.revision,guardCleared:recovered.guarded===false,reloadExact:final.text===recovered.text};
+ }finally{await seed.ctx.close();await target.ctx.close();fs.rmSync(seed.dir,{recursive:true,force:true});fs.rmSync(target.dir,{recursive:true,force:true});try{fs.unlinkSync(file)}catch(e){}}
+}
+
 async function interruptedImportAutosave(){
  const seed=await H.freshCtx("int-imp-seed"),target=await H.freshCtx("int-imp-target");const file=tmpFile("import-int");const errors=[];
  try{
@@ -163,9 +237,11 @@ H.runSuite({
  schema:"republic.ch151.interrupted-saves/1",
  scenarios:{
   pendingManualSaveGuardsUnload,
+  pendingManualSaveCloseKeepsPrevious,
   interruptedAutosaveCloseAndReplay,
   abortedLegacyUpgradeWrite,
   abortedAutosavePreservesPrevious,
+  importAutosaveFailureKeepsUnsavedGuard,
   interruptedImportAutosave
  }
 }).catch(e=>{console.error(e.stack||e);process.exitCode=2});

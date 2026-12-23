@@ -72,36 +72,51 @@ async function legacyPackedAutosaveUpgrade(){
  }finally{await ctx.close();fs.rmSync(dir,{recursive:true,force:true})}
 }
 
-async function olderVersions7to10LoadAndAdvance(){
+async function olderVersions1to10LoadAndAdvance(){
  const {dir,ctx}=await H.freshCtx("up-vers");try{
   const p=ctx.pages()[0]||await ctx.newPage();const errors=[];
   p.on("pageerror",e=>errors.push(String(e)));p.on("dialog",d=>d.accept());
   await H.installRawIdb(p);await p.goto(H.ORIGIN+"/",{waitUntil:"load"});await H.ready(p);
   await H.startCareer(p);await H.advance1(p);
   const q1=await p.evaluate(()=>({q:G.n.q,r:R,text:saveText()}));
-  const res=await p.evaluate(baseText=>{
-   const strip={
-    10:g=>{delete g.cau},
-    9:g=>{delete g.cau;delete g.cmo;delete g.sx},
-    8:g=>{delete g.cau;delete g.cmo;delete g.sx;delete g.F;delete g.fed;delete g.nrg;for(const id in g.S)delete g.S[id].ec},
-    7:g=>{delete g.cau;delete g.cmo;delete g.sx;delete g.F;delete g.fed;delete g.nrg;for(const id in g.S)delete g.S[id].ec;g.ex=null;g.ct=null}
+  const res=await p.evaluate(({baseText,expectedR})=>{
+   const strip=(g,v)=>{
+    delete g.cau;delete g.cmo;delete g.sx;delete g.F;delete g.fed;delete g.nrg;
+    for(const id in g.S)delete g.S[id].ec;
+    if(v<8){g.ex=null;g.ct=null}
+    if(v<6){delete g.pool;delete g.hq;delete g.cid;delete g.camp}
+    if(v<5){delete g.stf;delete g.fl;delete g.met;delete g.bud;delete g.cap}
+    if(v<3){delete g.floor}
    };
    const out={};
-   for(const v of [10,9,8,7]){
-    const old=JSON.parse(baseText);old.v=v;strip[v](old.G);
-    const before=saveText();let ok=false,played=false,q=null,ver=null,err="";
-    try{ok=loadText(JSON.stringify(old));if(ok){tick(1);tick(1);q=G.n.q;ver=JSON.parse(saveText()).v;played=q===3;}}catch(e){err=String(e&&e.message||e)}
-    out["v"+v]={ok,played,q,ver,err};loadText(before);
+   for(let v=1;v<=10;v++){
+    const old=JSON.parse(baseText);old.v=v;strip(old.G,v);
+    const before=saveText();let ok=false,played=false,q=null,ver=null,r1=null,r2=null,text1="",text2="",err="";
+    try{
+     ok=loadText(JSON.stringify(old));
+     if(ok){
+      r1=R;text1=saveText();
+      loadText(before);
+      loadText(JSON.stringify(old));
+      r2=R;text2=saveText();
+      tick(1);tick(1);q=G.n.q;ver=JSON.parse(saveText()).v;played=q===3;
+     }
+    }catch(e){err=String(e&&e.message||e)}
+    out["v"+v]={ok,played,q,ver,r1,r2,rPreserved:r1===expectedR,sameR:r1===r2,sameText:text1===text2,err};loadText(before);
    }
    return out;
-  },q1.text);
-  for(const v of [10,9,8,7]){
+  },{baseText:q1.text,expectedR:q1.r}).catch(e=>({thrown:String(e&&e.message||e)}));
+  if(res.thrown)throw Error("older version probe threw: "+res.thrown);
+  for(let v=1;v<=10;v++){
    assert.equal(res["v"+v].ok,true,"v"+v+" loads: "+JSON.stringify(res["v"+v]));
+   assert.equal(res["v"+v].sameR,true,"v"+v+" migration is deterministic for RNG: "+JSON.stringify(res["v"+v]));
+   assert.equal(res["v"+v].sameText,true,"v"+v+" migration is deterministic for save text: "+JSON.stringify(res["v"+v]));
+   if(v>=8)assert.equal(res["v"+v].rPreserved,true,"v"+v+" keeps RNG state: "+JSON.stringify(res["v"+v]));
    assert.equal(res["v"+v].played,true,"v"+v+" advances: "+JSON.stringify(res["v"+v]));
-   assert.equal(res["v"+v].ver,11);
+   assert.equal(res["v"+v].ver,11,"v"+v+" saves as version 11");
   }
   assert.deepEqual(errors,[]);
-  return res;
+  return {versions:[...Array(10)].map((_,i)=>{const x=res["v"+(i+1)];return {v:i+1,ok:x.ok,played:x.played,ver:x.ver,rPreserved:x.rPreserved,sameR:x.sameR,sameText:x.sameText}}),migrationDeterministic:true};
  }finally{await ctx.close();fs.rmSync(dir,{recursive:true,force:true})}
 }
 
@@ -124,6 +139,33 @@ async function oldIdbRevisionlessRecordUpgrade(){
   const after=await p.evaluate(()=>({q:G.n.q,r:R,text:saveText()}));assert.equal(after.text,saved.text);assert.equal(after.r,q1.r);
   assert.deepEqual(errors,[]);
   return {displayedRevision:label.displayed,upgradedRevision:saved.rec.revision,reloadExact:after.text===saved.text};
+ }finally{await ctx.close();fs.rmSync(dir,{recursive:true,force:true})}
+}
+
+async function corruptLegacyPackedSlotRejected(){
+ const {dir,ctx}=await H.freshCtx("up-corrupt");try{
+  const p=ctx.pages()[0]||await ctx.newPage();const errors=[];
+  p.on("pageerror",e=>errors.push(String(e)));p.on("dialog",d=>d.accept());
+  await H.installRawIdb(p);await p.goto(H.ORIGIN+"/",{waitUntil:"load"});await H.ready(p);
+  await p.evaluate(()=>{localStorage.setItem("rps1","RPP1:AAAA");localStorage.setItem("rpm1",JSON.stringify({nm:"Broken Pack",off:"State Representative",home:"OH",when:"Q2 2027",p:"D",ts:1700000000000}))});
+  await H.reloadReady(p);
+  const menu=await p.evaluate(()=>({meta:SB.metas["1"],err:SB.errors["1"]||""}));
+  assert.deepEqual(menu.meta,{bad:1},"damaged packed legacy slot shows as unreadable");
+  assert.match(menu.err,/could not be read/i);
+  const blocked=await p.evaluate(async()=>{const ok=await saveBrowserLoad("1");return {ok,hasG:typeof G!=="undefined"&&!!G}});
+  assert.equal(blocked.ok,false,"damaged legacy slot cannot be loaded");assert.equal(blocked.hasG,false);
+  await H.startCareer(p);await H.advance1(p);
+  const current=await p.evaluate(()=>({text:saveText(),legacy:localStorage.getItem("rps1")}));
+  assert.equal(current.legacy,"RPP1:AAAA","damaged legacy payload left untouched");
+  const attempt=await p.evaluate(async()=>{const before=saveText();const ok=await saveBrowserLoad("1");return {ok,before,after:saveText(),nm:G&&G.me.nm,legacy:localStorage.getItem("rps1")}});
+  assert.equal(attempt.ok,false);assert.equal(attempt.after,attempt.before,"failed legacy load keeps the active career untouched");
+  assert.equal(attempt.nm,H.CFG.nm);assert.equal(attempt.legacy,"RPP1:AAAA");
+  await H.openLoadScreen(p);
+  const card=await p.evaluate(()=>{const c=[...document.querySelectorAll(".slotc")].find(x=>/Slot 1/.test(x.textContent));const b=c&&[...c.querySelectorAll("button")].find(x=>/^Load$/.test(x.textContent.trim()));return {found:!!c,hasLoad:!!b,text:c?c.textContent:""}});
+  assert.equal(card.found,true);assert.equal(card.hasLoad,false,"damaged legacy slot offers no Load action");
+  assert.match(card.text,/could not be read/i);
+  assert.deepEqual(errors,[]);
+  return {badMeta:menu.meta,error:menu.err,loadRefused:!blocked.ok,payloadPreserved:current.legacy==="RPP1:AAAA",activeCareerKept:attempt.after===attempt.before,loadActionOffered:card.hasLoad};
  }finally{await ctx.close();fs.rmSync(dir,{recursive:true,force:true})}
 }
 
@@ -168,8 +210,9 @@ H.runSuite({
  scenarios:{
   legacyVersionedSlotsUpgrade,
   legacyPackedAutosaveUpgrade,
-  olderVersions7to10LoadAndAdvance,
+  olderVersions1to10LoadAndAdvance,
   oldIdbRevisionlessRecordUpgrade,
+  corruptLegacyPackedSlotRejected,
   zeroRngRoundTripReload,
   zeroRngLegacySlotUpgrade
  }

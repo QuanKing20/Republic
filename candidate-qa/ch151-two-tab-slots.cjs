@@ -22,9 +22,9 @@ async function sameLookingConcurrentWriteConflict(){
   await a.evaluate(()=>{G.cash+=111;render()});
   await b.evaluate(()=>{G.cash+=222;render()});
   await Promise.all([a,b].map(p=>p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))));
-  const liveA=await a.evaluate(()=>({text:saveText(),r:R,q:G.n.q}));
-  const liveB=await b.evaluate(()=>({text:saveText(),r:R,q:G.n.q}));
-  assert.notEqual(liveA.text,liveB.text,"tabs hold distinguishable hidden state");
+  const liveA=await a.evaluate(()=>({text:saveText(),r:R,q:G.n.q,cash:G.cash}));
+  const liveB=await b.evaluate(()=>({text:saveText(),r:R,q:G.n.q,cash:G.cash}));
+  assert.notEqual(liveA.text,liveB.text,"tabs hold distinguishable hidden state");assert.notEqual(liveA.cash,liveB.cash,"tabs hold different hidden cash");
   const results=await Promise.all([
    a.evaluate(()=>saveBrowserWrite("2",1).then(ok=>({ok,err:SB.errors["2"]||""}),e=>({ok:false,err:String(e&&e.message||e)}))),
    b.evaluate(()=>saveBrowserWrite("2",1).then(ok=>({ok,err:SB.errors["2"]||""}),e=>({ok:false,err:String(e&&e.message||e)})))
@@ -35,7 +35,8 @@ async function sameLookingConcurrentWriteConflict(){
   const winnerLive=winnerIdx===0?liveA:liveB,loserPage=loserIdx===0?a:b,loserLive=loserIdx===0?liveA:liveB;
   const rec=await a.evaluate(()=>__rawGet("2"));
   assert.ok(rec,"slot 2 record exists");assert.equal(rec.revision,1);assert.equal(rec.text,winnerLive.text,"record holds the winning tab snapshot");
-  assert.equal(rec.text.includes("111")||rec.text.includes("222"),true);
+  assert.equal(JSON.parse(rec.text).G.cash,winnerLive.cash,"record holds the winning tab's hidden cash exactly");
+  assert.notEqual(JSON.parse(rec.text).G.cash,loserLive.cash,"record does not hold the losing tab's hidden cash");
   const labels=await Promise.all([a,b].map(p=>p.evaluate(()=>({meta:SB.metas["2"],text:saveText()}))));
   const fields=i=>VISIBLE.map(k=>labels[i].meta&&labels[i].meta[k]);
   assert.deepEqual(fields(0),fields(1),"both tabs expose identical visible metadata for the conflicting slot");
@@ -113,6 +114,35 @@ async function twoTabsLegacyUpgradeRace(){
  }finally{await seed.ctx.close();await target.ctx.close();fs.rmSync(seed.dir,{recursive:true,force:true});fs.rmSync(target.dir,{recursive:true,force:true})}
 }
 
+async function distinctSaveTimesOrderNewerSlot(){
+ const {dir,ctx}=await H.freshCtx("tt-order-clock");const errors=[];
+ try{
+  const a=await ctx.newPage(),b=await ctx.newPage();await watch(a,errors);await watch(b,errors);
+  await H.installRawIdb(a);await H.installRawIdb(b);
+  await a.goto(H.ORIGIN+"/",{waitUntil:"load"});await H.ready(a);await b.goto(H.ORIGIN+"/",{waitUntil:"load"});await H.ready(b);
+  await H.startCareer(a);await H.advance1(a);
+  await H.reloadReady(b);await H.clickContinue(b);
+  await a.clock.setFixedTime(FIXED_TIME);
+  await a.evaluate(()=>{G.cash+=111;render()});await b.evaluate(()=>{G.cash+=222;render()});
+  await Promise.all([a,b].map(p=>p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))));
+  const first=await a.evaluate(async()=>{const ok=await saveBrowserWrite("1",1);return {ok,text:saveText(),meta:SB.metas["1"],cash:G.cash}});
+  // Playwright's clock is shared by pages in one context, so move it forward after the first save committed.
+  await b.clock.setFixedTime(new Date(FIXED_TIME.getTime()+5000));
+  const second=await b.evaluate(async()=>{const ok=await saveBrowserWrite("2",1);return {ok,text:saveText(),meta:SB.metas["2"],cash:G.cash}});
+  assert.equal(first.ok,true);assert.equal(second.ok,true);
+  assert.notEqual(first.text,second.text,"slots hold different hidden state");
+  assert.deepEqual(VISIBLE.map(k=>first.meta[k]),VISIBLE.map(k=>second.meta[k]),"slots have identical visible labels despite different save times");
+  await H.reloadReady(a);
+  const best=await a.evaluate(()=>({slot:bestSlot()&&bestSlot()[0],metas:{one:SB.metas["1"],two:SB.metas["2"]}}));
+  await H.clickContinue(a);
+  const loaded=await a.evaluate(()=>saveText());
+  assert.equal(best.slot,"2","later save time orders slot 2 ahead of slot 1: "+JSON.stringify({metas:best.metas,first:first.meta,second:second.meta}));
+  assert.equal(loaded,second.text,"Continue loads the later save when save times differ");
+  assert.deepEqual(errors,[]);
+  return {bestSlot:best.slot,oneTs:best.metas.one&&best.metas.one.ts,twoTs:best.metas.two&&best.metas.two.ts,oneOrder:(best.metas.one&&best.metas.one.continueOrder)??null,twoOrder:(best.metas.two&&best.metas.two.continueOrder)??null,reloadExact:loaded===second.text};
+ }finally{await ctx.close();fs.rmSync(dir,{recursive:true,force:true})}
+}
+
 async function identicalLookingSlotOrderingTie(){
  const {dir,ctx}=await H.freshCtx("tt-order");const errors=[];
  try{
@@ -150,6 +180,7 @@ H.runSuite({
   sameLookingConcurrentWriteConflict,
   twoTabsImportSameBackup,
   twoTabsLegacyUpgradeRace,
+  distinctSaveTimesOrderNewerSlot,
   identicalLookingSlotOrderingTie
  }
 }).catch(e=>{console.error(e.stack||e);process.exitCode=2});

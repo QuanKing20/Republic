@@ -1,7 +1,7 @@
 {
   "schema": "republic.ch151.backup-transfer/1",
   "root": "D:\\Documents\\Republic\\Republic-worktrees\\freebuff-ch151-save-regression\\desktop-preview",
-  "generatedAt": "2026-12-23T12:36:01.697Z",
+  "generatedAt": "2026-12-23T14:01:23.816Z",
   "platform": "win32",
   "node": "v26.14.0",
   "package": {
@@ -30,7 +30,7 @@
         "autoRevision": 1,
         "reloadExact": true
       },
-      "ms": 2408
+      "ms": 2950
     },
     "activeCareerImportFlows": {
       "ok": true,
@@ -41,7 +41,7 @@
         "slot2Revision": 1,
         "reloadExact": true
       },
-      "ms": 2722
+      "ms": 3339
     },
     "saveCurrentThenContinueImport": {
       "ok": true,
@@ -50,7 +50,7 @@
         "slot1Exact": true,
         "importedExact": true
       },
-      "ms": 2240
+      "ms": 2764
     },
     "legacyV10AndUnicodeBomImport": {
       "ok": true,
@@ -60,22 +60,36 @@
         "bomUnicodeName": "José 🗳️ O’Brien",
         "bomExact": true
       },
-      "ms": 3522
+      "ms": 4527
+    },
+    "invalidBackupsKeepCurrentCareer": {
+      "ok": true,
+      "result": {
+        "rejected": {
+          "future": "That save is from a newer version of the game.",
+          "noversion": "That save has no valid version number. Your current game is untouched.",
+          "damaged": "That save is damaged; your current game is untouched."
+        },
+        "careerUntouched": true,
+        "autosaveRevision": 1,
+        "reloadExact": true
+      },
+      "ms": 3867
     },
     "importRenderDuringRead": {
       "ok": false,
       "error": "valid backup import was silently dropped when the load screen re-rendered during file read: {\"hasG\":false,\"q\":null,\"view\":\"load\",\"on\":1,\"err\":\"\",\"busy\":\"\",\"pending\":0,\"metas\":{\"1\":null,\"2\":null,\"3\":null,\"A\":null}}",
-      "ms": 2144
+      "ms": 2554
     },
     "staleErrorFromReplacedCareer": {
       "ok": false,
       "error": "previous career autosave error persists after replacement: after import SB.errors.A=\"Save failed. The previous committed save is preserved. Export the current career or retry.\" alert=true | after manual save SB.errors.A=\"Save failed. The previous committed save is preserved. Export the current career or retry.\" alert=true",
-      "ms": 2232
+      "ms": 2760
     },
     "zeroRngBackupImport": {
       "ok": false,
       "error": "backup import with R=0 must keep RNG state 0\n\n1 !== 0\n",
-      "ms": 1751
+      "ms": 2160
     }
   },
   "ok": false

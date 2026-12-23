@@ -31,11 +31,12 @@ function packageState(root){
 function startDesktop(root){
  return new Promise((resolve,reject)=>{
   const c=cp.spawn(process.execPath,[path.join(root,"tools/runtime-profile/desktop.cjs"),"--no-open"],{cwd:root,stdio:["ignore","pipe","pipe"],windowsHide:true});
-  let o="",e="";
-  c.stdout.on("data",b=>{o+=b;if(/Snapshot [a-f0-9]{64}/.test(o)&&/http:\/\/127/.test(o))resolve(c)});
+  let o="",e="",settled=false;
+  const finish=(fn,value)=>{if(settled)return;settled=true;clearTimeout(timer);fn(value)};
+  const timer=setTimeout(()=>finish(reject,Error("Launcher timeout: "+o+e)),30000);
+  c.stdout.on("data",b=>{o+=b;if(/Snapshot [a-f0-9]{64}/.test(o)&&/http:\/\/127/.test(o))finish(resolve,c)});
   c.stderr.on("data",b=>e+=b);
-  c.on("exit",x=>{if(!/Snapshot /.test(o))reject(Error("Launcher exited "+x+": "+o+e))});
-  setTimeout(()=>reject(Error("Launcher timeout: "+o+e)),30000);
+  c.on("exit",x=>{if(!/Snapshot /.test(o))finish(reject,Error("Launcher exited "+x+": "+o+e))});
  });
 }
 async function stopDesktop(c){
@@ -47,8 +48,13 @@ async function stopDesktop(c){
 }
 async function freshCtx(tag){
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),"ch151-"+tag+"-"));
- const ctx=await chromium.launchPersistentContext(dir,{executablePath:process.env.CHROMIUM_EXECUTABLE||undefined,viewport:{width:1440,height:900}});
- return {dir,ctx};
+ try{
+  const ctx=await chromium.launchPersistentContext(dir,{executablePath:process.env.CHROMIUM_EXECUTABLE||undefined,viewport:{width:1440,height:900}});
+  return {dir,ctx};
+ }catch(e){
+  fs.rmSync(dir,{recursive:true,force:true});
+  throw e;
+ }
 }
 async function ready(p){
  await p.waitForFunction(()=>typeof SB!=="undefined"&&SB.ready&&!SB.busy&&!SB.pending&&typeof render==="function");

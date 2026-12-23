@@ -1,7 +1,7 @@
 {
   "schema": "republic.ch151.two-tab-slots/1",
   "root": "D:\\Documents\\Republic\\Republic-worktrees\\freebuff-ch151-save-regression\\desktop-preview",
-  "generatedAt": "2026-12-23T12:37:54.469Z",
+  "generatedAt": "2026-12-23T14:04:58.528Z",
   "platform": "win32",
   "node": "v26.14.0",
   "package": {
@@ -32,7 +32,7 @@
         "conflictVisible": true,
         "reloadExact": true
       },
-      "ms": 2654
+      "ms": 2947
     },
     "twoTabsImportSameBackup": {
       "ok": true,
@@ -40,17 +40,17 @@
         "recordRevision": 1,
         "tabStates": [
           {
-            "unsaved": true,
-            "errA": true
-          },
-          {
             "unsaved": false,
             "errA": false
+          },
+          {
+            "unsaved": true,
+            "errA": true
           }
         ],
         "reloadExact": true
       },
-      "ms": 3509
+      "ms": 3702
     },
     "twoTabsLegacyUpgradeRace": {
       "ok": true,
@@ -60,12 +60,24 @@
         "legacyPreserved": true,
         "reloadExact": true
       },
-      "ms": 2987
+      "ms": 3644
+    },
+    "distinctSaveTimesOrderNewerSlot": {
+      "ok": true,
+      "result": {
+        "bestSlot": "2",
+        "oneTs": 1797688800000,
+        "twoTs": 1797688805000,
+        "oneOrder": 1797688800001,
+        "twoOrder": null,
+        "reloadExact": true
+      },
+      "ms": 3029
     },
     "identicalLookingSlotOrderingTie": {
       "ok": false,
       "error": "Continue chose slot 1 (bestSlot 1) instead of the newer identical-looking slot 2: {\"bestSlot\":\"1\",\"loadedSlot\":\"1\",\"oneOrder\":1797688800001,\"twoOrder\":1797688800001,\"oneTs\":1797688800000,\"twoTs\":1797688800000}",
-      "ms": 2267
+      "ms": 2462
     }
   },
   "ok": false

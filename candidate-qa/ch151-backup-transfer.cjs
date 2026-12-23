@@ -132,6 +132,53 @@ async function legacyV10AndUnicodeBomImport(){
  }finally{await seed.ctx.close();await v10Target.ctx.close();await bomTarget.ctx.close();fs.rmSync(seed.dir,{recursive:true,force:true});fs.rmSync(v10Target.dir,{recursive:true,force:true});fs.rmSync(bomTarget.dir,{recursive:true,force:true});for(const f of [v10File,bomFile])try{fs.unlinkSync(f)}catch(e){}}
 }
 
+async function invalidBackupsKeepCurrentCareer(){
+ const seed=await H.freshCtx("bk-invalid-seed"),target=await H.freshCtx("bk-invalid-target");
+ const files={future:tmpFile("future"),noversion:tmpFile("noversion"),damaged:tmpFile("damaged")};const errors=[];
+ try{
+  const p=seed.ctx.pages()[0]||await seed.ctx.newPage();await watch(p,errors);
+  await H.installRawIdb(p);await p.goto(H.ORIGIN+"/",{waitUntil:"load"});await H.ready(p);
+  await H.startCareer(p);await H.advance1(p);
+  const q1=await p.evaluate(()=>saveText());
+  const future=await p.evaluate(t=>{const o=JSON.parse(t);o.v=12;return JSON.stringify(o)},q1);
+  const noversion=await p.evaluate(t=>{const o=JSON.parse(t);delete o.v;return JSON.stringify(o)},q1);
+  const damaged=await p.evaluate(t=>{const o=JSON.parse(t);o.G.n.q=1.5;return JSON.stringify(o)},q1);
+  fs.writeFileSync(files.future,future);fs.writeFileSync(files.noversion,noversion);fs.writeFileSync(files.damaged,damaged);
+  const t=target.ctx.pages()[0]||await target.ctx.newPage();const tErrors=[];await watch(t,tErrors);
+  await H.installRawIdb(t);await t.goto(H.ORIGIN+"/",{waitUntil:"load"});await H.ready(t);await t.clock.setFixedTime(new Date("2026-12-19T14:00:00Z"));
+  await H.startCareer(t,{...H.CFG,sd:77,nm:"Current Player"});await H.advance1(t);
+  const current=await t.evaluate(async()=>({text:saveText(),recA:await __rawGet("A"),metas:JSON.parse(JSON.stringify(SB.metas))}));
+  const cases=[
+   {name:"future",file:files.future,expect:/newer version/i},
+   {name:"noversion",file:files.noversion,expect:/no valid version/i},
+   {name:"damaged",file:files.damaged,expect:/damaged/i}
+  ];
+  const seen={};
+  for(const c of cases){
+   await H.openLoadScreen(t);
+   await t.setInputFiles("#imp",c.file);
+   await t.waitForFunction(()=>MN.v==="ask"&&MN.ask==="imp"&&!SB.busy&&!SB.pending);
+   assert.equal(await t.evaluate(()=>saveText()),current.text,c.name+" replacement prompt keeps the current career");
+   await t.evaluate(()=>{const b=[...document.querySelectorAll("button")].find(x=>/Import this file without saving/.test(x.textContent));if(!b)throw Error("Missing import proceed button");b.click()});
+   await t.waitForFunction(()=>MN.on===1&&MN.v==="load"&&!!MN.importError&&!SB.busy&&!SB.pending);
+   const st=await t.evaluate(async()=>({text:saveText(),nm:G&&G.me.nm,importError:MN.importError||"",body:document.body.innerText,recA:await __rawGet("A"),metas:JSON.parse(JSON.stringify(SB.metas)),errors:Object.keys(SB.errors)}));
+   assert.equal(st.text,current.text,c.name+" backup does not replace the current career");
+   assert.equal(st.nm,"Current Player",c.name+" backup keeps the live career active");
+   assert.match(st.importError,c.expect,c.name+" backup reports the reason");
+   assert.equal(st.body.includes(st.importError),true,c.name+" error is visible on the load screen");
+   assert.equal(st.recA.revision,current.recA.revision,c.name+" backup leaves autosave revision unchanged");
+   assert.equal(st.recA.text,current.recA.text,c.name+" backup leaves autosave text unchanged");
+   assert.deepEqual(st.metas,current.metas,c.name+" backup leaves archive metadata unchanged");
+   assert.deepEqual(st.errors,[],c.name+" backup adds no storage error");
+   seen[c.name]=st.importError;
+  }
+  await H.reloadReady(t);await H.clickContinue(t);
+  const final=await t.evaluate(()=>saveText());assert.equal(final,current.text,"Continue after rejected backups loads the untouched current career");
+  assert.deepEqual(errors,[]);assert.deepEqual(tErrors,[]);
+  return {rejected:seen,careerUntouched:true,autosaveRevision:current.recA.revision,reloadExact:final===current.text};
+ }finally{await seed.ctx.close();await target.ctx.close();fs.rmSync(seed.dir,{recursive:true,force:true});fs.rmSync(target.dir,{recursive:true,force:true});for(const f of Object.values(files))try{fs.unlinkSync(f)}catch(e){}}
+}
+
 async function importRenderDuringRead(){
  const seed=await H.freshCtx("bk-race-seed"),target=await H.freshCtx("bk-race-target");const file=tmpFile("race");
  const errors=[];
@@ -214,6 +261,7 @@ H.runSuite({
   activeCareerImportFlows,
   saveCurrentThenContinueImport,
   legacyV10AndUnicodeBomImport,
+  invalidBackupsKeepCurrentCareer,
   importRenderDuringRead,
   staleErrorFromReplacedCareer,
   zeroRngBackupImport

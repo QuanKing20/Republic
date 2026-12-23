@@ -1,7 +1,7 @@
 {
   "schema": "republic.ch151.save-upgrades/1",
   "root": "D:\\Documents\\Republic\\Republic-worktrees\\freebuff-ch151-save-regression\\desktop-preview",
-  "generatedAt": "2026-12-23T12:35:26.462Z",
+  "generatedAt": "2026-12-23T14:09:16.435Z",
   "platform": "win32",
   "node": "v26.14.0",
   "package": {
@@ -30,7 +30,7 @@
         "legacyPreserved": true,
         "reloadExact": true
       },
-      "ms": 2333
+      "ms": 2259
     },
     "legacyPackedAutosaveUpgrade": {
       "ok": true,
@@ -40,41 +40,106 @@
         "legacyPreserved": true,
         "reloadExact": true
       },
-      "ms": 2035
+      "ms": 2106
     },
-    "olderVersions7to10LoadAndAdvance": {
+    "olderVersions1to10LoadAndAdvance": {
       "ok": true,
       "result": {
-        "v10": {
-          "ok": true,
-          "played": true,
-          "q": 3,
-          "ver": 11,
-          "err": ""
-        },
-        "v9": {
-          "ok": true,
-          "played": true,
-          "q": 3,
-          "ver": 11,
-          "err": ""
-        },
-        "v8": {
-          "ok": true,
-          "played": true,
-          "q": 3,
-          "ver": 11,
-          "err": ""
-        },
-        "v7": {
-          "ok": true,
-          "played": true,
-          "q": 3,
-          "ver": 11,
-          "err": ""
-        }
+        "versions": [
+          {
+            "v": 1,
+            "ok": true,
+            "played": true,
+            "ver": 11,
+            "rPreserved": false,
+            "sameR": true,
+            "sameText": true
+          },
+          {
+            "v": 2,
+            "ok": true,
+            "played": true,
+            "ver": 11,
+            "rPreserved": false,
+            "sameR": true,
+            "sameText": true
+          },
+          {
+            "v": 3,
+            "ok": true,
+            "played": true,
+            "ver": 11,
+            "rPreserved": false,
+            "sameR": true,
+            "sameText": true
+          },
+          {
+            "v": 4,
+            "ok": true,
+            "played": true,
+            "ver": 11,
+            "rPreserved": false,
+            "sameR": true,
+            "sameText": true
+          },
+          {
+            "v": 5,
+            "ok": true,
+            "played": true,
+            "ver": 11,
+            "rPreserved": false,
+            "sameR": true,
+            "sameText": true
+          },
+          {
+            "v": 6,
+            "ok": true,
+            "played": true,
+            "ver": 11,
+            "rPreserved": false,
+            "sameR": true,
+            "sameText": true
+          },
+          {
+            "v": 7,
+            "ok": true,
+            "played": true,
+            "ver": 11,
+            "rPreserved": false,
+            "sameR": true,
+            "sameText": true
+          },
+          {
+            "v": 8,
+            "ok": true,
+            "played": true,
+            "ver": 11,
+            "rPreserved": true,
+            "sameR": true,
+            "sameText": true
+          },
+          {
+            "v": 9,
+            "ok": true,
+            "played": true,
+            "ver": 11,
+            "rPreserved": true,
+            "sameR": true,
+            "sameText": true
+          },
+          {
+            "v": 10,
+            "ok": true,
+            "played": true,
+            "ver": 11,
+            "rPreserved": true,
+            "sameR": true,
+            "sameText": true
+          }
+        ],
+        "migrationDeterministic": true
       },
-      "ms": 1342
+      "ms": 1991
     },
     "oldIdbRevisionlessRecordUpgrade": {
       "ok": true,
@@ -83,17 +148,31 @@
         "upgradedRevision": 1,
         "reloadExact": true
       },
-      "ms": 1771
+      "ms": 1826
+    },
+    "corruptLegacyPackedSlotRejected": {
+      "ok": true,
+      "result": {
+        "badMeta": {
+          "bad": 1
+        },
+        "error": "Storage could not be read. Your previous data has not been overwritten.",
+        "loadRefused": true,
+        "payloadPreserved": true,
+        "activeCareerKept": true,
+        "loadActionOffered": false
+      },
+      "ms": 1390
     },
     "zeroRngRoundTripReload": {
       "ok": false,
       "error": "RNG state 0 must survive reload\n\n1 !== 0\n",
-      "ms": 922
+      "ms": 873
     },
     "zeroRngLegacySlotUpgrade": {
       "ok": false,
       "error": "legacy v11 save with R=0 must keep RNG state 0\n\n1 !== 0\n",
-      "ms": 1225
+      "ms": 1271
     }
   },
   "ok": false
