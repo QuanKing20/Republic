@@ -124,13 +124,67 @@ const RepublicSaveStore=(()=>{
     return value===undefined?decodeSlot(k,legacyRaw(k)):{...value,source:"indexeddb"};
    });
   }
+  // Read several slots in one readonly transaction: startup and archive refresh
+  // must not open one database connection per slot.
+  async function readValues(ks){
+   const db=await open();
+   try{
+    return await new Promise((resolve,reject)=>{
+     let tx;
+     try{
+      tx=begin(db,"readonly");
+      const s=tx.objectStore("slots"),out={};
+      tx.oncomplete=()=>resolve(out);
+      tx.onabort=()=>reject(tx.error||Error("Save transaction aborted"));
+      tx.onerror=()=>{};
+      for(const k of ks){const r=s.get(k);r.onsuccess=()=>{out[k]=r.result}}
+     }catch(e){if(tx)try{tx.abort()}catch(_){}reject(e)}
+    });
+   }finally{db.close()}
+  }
+  const batchKeys=keys=>Array.isArray(keys)?keys.map(validSlot):[...slots];
+  // Batch read keeps the same per-slot validation and observation semantics as read().
+  function readBatch(keys,{observe=true}={}){
+   const ks=batchKeys(keys);
+   return queue(async()=>{
+    for(const k of ks){pendingReads.delete(k);if(!observe)observed.delete(k);}
+    let values;
+    try{values=await readValues(ks)}catch(e){for(const k of ks)observed.delete(k);throw e}
+    const results={},errors={};
+    for(const k of ks){
+     try{
+      const value=values[k],revision=revisionOf(value);
+      const raw=value===undefined?legacyRaw(k):null;
+      const result=value===undefined?decodeSlot(k,raw):{...value,source:"indexeddb"};
+      if(observe)observed.set(k,{revision,raw});
+      else if(result)pendingReads.set(k,{record:result,revision,raw});
+      results[k]=result;
+     }catch(e){observed.delete(k);errors[k]=e}
+    }
+    return {results,errors};
+   });
+  }
+  // Batch peek refreshes archive labels without granting overwrite permission.
+  function peekBatch(keys){
+   const ks=batchKeys(keys);
+   return queue(async()=>{
+    const values=await readValues(ks),results={},errors={};
+    for(const k of ks){
+     try{
+      const value=values[k];revisionOf(value);
+      results[k]=value===undefined?decodeSlot(k,legacyRaw(k)):{...value,source:"indexeddb"};
+     }catch(e){errors[k]=e}
+    }
+    return {results,errors};
+   });
+  }
   function acknowledge(k,record){
    k=validSlot(k);const pending=pendingReads.get(k);
    if(!pending||pending.record!==record)throw conflict();
    pendingReads.delete(k);observed.set(k,{revision:pending.revision,raw:pending.raw});
   }
   function forget(k){k=validSlot(k);pendingReads.delete(k);observed.delete(k)}
-  return {write,read,peek,readLegacy,acknowledge,forget};
+  return {write,read,peek,readBatch,peekBatch,readLegacy,acknowledge,forget};
  }
  return {create};
 })();
