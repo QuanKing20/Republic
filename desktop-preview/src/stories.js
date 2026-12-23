@@ -188,7 +188,7 @@ STY.crt={title:s=>`The ruling on ${s.d.law}`,
  step(s){const d=s.d,age=G.n.q-s.t0,L=(G.S[G.home].laws||[]).find(l=>l.id==d.lid),a=agOf(d.fed?"F":"S",s.cast.a.id);
   if(d.b0==null&&a)d.b0=a.bk;
   const live=L&&L.st!="repealed"&&L.items.some(i=>i.st=="enj"||i.st=="void");
-  if(live&&a&&!d.wd&&age>=1&&age<4)a.bk=Math.min(40,a.bk+1.2);
+  if(live&&a&&!d.wd&&age>=1&&age<4&&a.bk<10)a.bk=Math.min(10,a.bk+1.2);
   if(age>=4||!live){const nm=agNm(d.fed?"F":"S",s.cast.a.id),n=a?Math.round(a.bk*12):0,m=a&&d.b0!=null?Math.round((a.bk-d.b0)*12):0;
    sxEnd(s,!live?"The provision is back in force or gone for good.":!a?"Agencies adjusted to the ruling.":d.wd?`Agencies adjusted under your transition guidance; ${nm} has ${n} unresolved cases.`:m>0?`With no guidance, enrollees waited and the ${nm} backlog grew by ${m} to ${n} unresolved cases.`:`Agencies adjusted to the ruling.`)}},
  ask(s){if(G.off<0)return null;const d=s.d,e=sxExec(),opts=[];opts.push({id:"fix",l:"Draft a narrower replacement bill",lock:sxLock(PLLEG()||PLGOV(),"you hold no lawmaking office")});
