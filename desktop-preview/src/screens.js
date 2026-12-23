@@ -1,7 +1,7 @@
 "use strict";
 // Screens for the office layer: Office (inbox, calendar, commitments), Legislature (bill campaigns), People.
 const STG={committee:"in committee",calendar:"on the calendar",conference:"in conference",exec:"awaiting signature",dead:"failed",law:"became law"},LEADN={SH:"Speaker",USH:"Speaker",SS:"Majority Leader",USS:"Majority Leader"};
-const KIND={hear:"Hearing",obj:"Objections",floor:"Floor vote",ask:"Request",con:"Constituent",grp:"Interest group",vote:"Your vote",sto:"Developing story",fail:"Setback",run:"Comeback",exec:"Executive",camp:"Campaign",sx:"Developing story"};
+const KIND={chair:"Committee chair",hear:"Hearing",obj:"Objections",floor:"Floor vote",ask:"Request",con:"Constituent",grp:"Interest group",vote:"Your vote",sto:"Developing story",fail:"Setback",run:"Comeback",exec:"Executive",camp:"Campaign",sx:"Developing story"};
 const PB=p=>`<span class="pb p${p}">${p}</span>`;
 const trustValue=r=>`Trust ${r>0?"+":""}${Math.round(r)}`;
 const trustLabel=r=>`${trustValue(r)} on a scale from −100 to +100`;
@@ -155,7 +155,7 @@ function vL(){const all=CHALL.filter(c=>members(c).length);chvSync(all,pch());co
 function resolvedH(DN){return`<div class="c"><h3>Recently resolved</h3>${DN.length?DN.map(b=>`<div class="n"><b>${esc(b.t)}</b> <small class="m">${STG[b.st]} · ${b.sp.id==0?"yours":esc(nmOf(b.sp.id))+" ("+b.sp.p+")"}</small><p class="m">${esc(b.why||"")}</p>${histH(b)}</div>`).join(""):"<p class='m'>None yet.</p>"}
  <details><summary class="m">Full legislative record (${G.done.length+G.arch.length} bill${G.done.length+G.arch.length==1?"":"s"})</summary>${G.done.slice(8).concat(G.arch).slice(0,200).map(b=>`<div class="n"><b>${esc(b.t)}</b> <small class="m">${esc(b.q0||"")} · ${esc(STG[b.st]||b.st)} · ${b.sp.id==0?"yours":esc(nmOf(b.sp.id))}</small><br><small class="m">${esc(b.why||"")}</small>${b.slim?"":histH(b)}</div>`).join("")}</details></div>`}
 // ---- Office
-const KT={ask:"var(--br)",con:"var(--ok)",grp:"var(--D)",sto:"var(--R)",hear:"var(--ok)",obj:"var(--br)",floor:"var(--R)",fail:"var(--mut)",vote:"var(--R)",exec:"var(--ac)",sx:"var(--br)"};
+const KT={chair:"var(--br)",ask:"var(--br)",con:"var(--ok)",grp:"var(--D)",sto:"var(--R)",hear:"var(--ok)",obj:"var(--br)",floor:"var(--R)",fail:"var(--mut)",vote:"var(--R)",exec:"var(--ac)",sx:"var(--br)"};
 function itemH(it){const m=it.mid?who(it.mid):null,left=it.due-G.n.q;
  // An action that needs an office is not offered to someone who holds none (inboxAct refuses it too).
  const campaign=it.k==="camp",stale=campaign&&campaignMessageClosed(it);
