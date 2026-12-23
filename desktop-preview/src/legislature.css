@@ -259,3 +259,12 @@
   .lgx .lgx-panel{padding:12px}
   .lgx .lgx-a-mast,.lgx .lgx-b-mast{padding:14px}
 }
+
+.lgx .lgx-my-vote { margin: 6px 0; color: #f0d9a8; }
+.lgx .lgx-previous, .lgx .lgx-vote-search {
+  display: block; box-sizing: border-box; width: 100%; min-width: 0; max-width: 100%;
+  margin: 7px 0; padding: 7px; text-overflow: ellipsis;
+  background: #122233; color: #edf3f7; border: 1px solid #587080; border-radius: 5px;
+}
+.lgx .lgx-names[hidden], .lgx .lgx-names span[hidden] { display: none; }
+.lgx [data-previous-result] .lgx-div-title { overflow-wrap: anywhere; }

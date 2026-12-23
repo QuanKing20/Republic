@@ -64,7 +64,7 @@ const LGX = (() => {
     if (!b.cm) return "";
     try { return typeof cmName === "function" ? cmName(b.cm) : String(b.cm); } catch (e) { return String(b.cm); }
   };
-  const qOfLast = b => String(((b.rc || []).slice(-1)[0] || {}).q || "");
+  const qOfLast = b => String(b.rc?.at(-1)?.q || "");
   const qNum = q => { const m = String(q || "").match(/Q([1-4])\s+(\d{4})/); return m ? +m[2] * 4 + +m[1] : 0; };
   const nmOfId = id => { const m = who(id); return m && m.nm ? m.nm : "Member " + id; };
 
@@ -74,7 +74,7 @@ const LGX = (() => {
     const ch = typeof chvSync === "function" ? chvSync(all, my) : (all.includes(CHV) ? CHV : (all.includes(my) ? my : all[0]));
     const M = members(ch);
     const ld = (G.ld && G.ld[ch]) || { maj: "D", lead: null, min: null };
-    return { all, ch, M, my, ld, d: M.filter(m => m.p === "D").length, mine: my === ch && M.some(m => m.P) };
+    return { all, ch, M, my, ld, records: divisions(ch), d: M.filter(m => m.p === "D").length, mine: my === ch && M.some(m => m.P) };
   }
   function modeOf() {
     const m = (typeof HM !== "undefined" && HM) ? HM : "party";
@@ -129,9 +129,28 @@ const LGX = (() => {
 
   function divisions(ch) {
     const list = [...(G.bills || []), ...(G.done || [])].filter(b => b.rcl && b.rcl.ch === ch && Array.isArray(b.rcl.y) && Array.isArray(b.rcl.n));
-    return list.sort((a, b) => qNum(qOfLast(b)) - qNum(qOfLast(a)) || b.id - a.id);
+    // Snapshot once per chamber render. Never keep bill references across turns or loads.
+    return list.map(bill => {
+      const date = qOfLast(bill);
+      return { bill, date, quarter: qNum(date) };
+    })
+      .sort((a, b) => b.quarter - a.quarter || b.bill.id - a.bill.id);
   }
-  const divisionCount = ch => divisions(ch).length;
+
+  const voteGroups = r => [["y", "Yea", r.y], ["n", "Nay", r.n], ["p", "Present", r.p], ["nv", "Not voting", r.nv]]
+    .map(([key, label, ids]) => [key, label, Array.isArray(ids) ? ids : []]);
+  function personalVote(groups) {
+    const vote = groups.find(([, , ids]) => ids.some(id => id === 0 || id === "0"));
+    return vote ? `<p class="lgx-my-vote">Your vote · <b>${vote[1]}</b></p>` : "";
+  }
+  function recordedBill(el) {
+    const id = el.dataset.bill ?? el.value;
+    const match = x => String(x.id) === id && x.rcl?.ch === el.dataset.ch;
+    return (G.bills || []).find(match) || (G.done || []).find(match);
+  }
+  function voteDetails(b) {
+    return `<details class="lgx-breakdown" data-bill="${E(String(b.id))}" data-ch="${E(b.rcl.ch)}" ontoggle="LGX.openBreakdown(this)"><summary>Names by recorded vote</summary><div data-lgx-body></div></details>`;
+  }
 
   function chamberTabs(st) {
     return `<nav class="lgx-chambers" aria-label="Chambers">${st.all.map(c => {
@@ -226,19 +245,27 @@ const LGX = (() => {
   }
 
   function divisionPanel(st, full) {
-    const ch = st.ch, b = divisions(ch)[0];
+    const ch = st.ch, b = st.records[0]?.bill;
     if (!b) return `<section class="lgx-panel lgx-division" aria-label="Recorded division"><h2>Recorded division</h2><p class="lgx-note">No division has been recorded in the ${E(CHN[ch])} yet. The seating plan shows current alignment, not a recorded vote.</p></section>`;
     const r = b.rcl, y = Array.isArray(r.y) ? r.y : [], n = Array.isArray(r.n) ? r.n : [], p = Array.isArray(r.p) ? r.p : [], nv = Array.isArray(r.nv) ? r.nv : [];
     const total = y.length + n.length + p.length + nv.length;
-    const groups = [["y", "Yea", y], ["n", "Nay", n], ["p", "Present", p], ["nv", "Not voting", nv]];
-    const prev = divisions(ch).slice(1, 4);
+    const groups = voteGroups(r), prev = st.records.slice(1);
     return `<section class="lgx-panel lgx-division" aria-label="Recorded division">
       <header class="lgx-panel-head"><h2>Recorded division</h2><span class="lgx-stamp">${E(r.kind || "Roll call")}</span></header>
       <h3 class="lgx-div-title">${E(b.t)}</h3>
-      <p class="lgx-sub">${E(qOfLast(b))} · ${total} members recorded · ${E(votingText(y.length, n.length, p.length, nv.length))} · grouped by the vote, not by party.</p>
+      <p class="lgx-sub">${E(st.records[0].date)} · ${total} members recorded · ${E(votingText(y.length, n.length, p.length, nv.length))} · grouped by the vote, not by party.</p>
       <div class="lgx-vote-totals">${groups.map(([k, label, ids]) => `<div class="lgx-vote-total v-${k}"><small>${label}</small><b>${ids.length}</b></div>`).join("")}</div>
-      ${full ? `<details class="lgx-breakdown" data-bill="${b.id}" ontoggle="LGX.openBreakdown(this)"><summary>Names by recorded vote</summary><div data-lgx-body></div></details>` : ""}
-      ${prev.length ? `<div class="lgx-div-recent"><small>Earlier recorded divisions</small><ol class="lgx-div-list">${prev.map(x => `<li><span>${E(x.t)}</span><small>${E(qOfLast(x))} · ${E(x.rcl.kind || "division")}</small><b>${x.rcl.y.length}–${x.rcl.n.length}</b></li>`).join("")}</ol></div>` : ""}
+      ${personalVote(groups)}${full ? voteDetails(b) : ""}
+      ${prev.length ? `<div class="lgx-div-recent">
+        <label>Earlier recorded divisions
+          <select class="lgx-previous" data-ch="${E(ch)}" onchange="LGX.previous(this)">
+            <option value="">Choose a bill (${prev.length})</option>
+            ${prev.map(({ bill: x, date }) => `<option value="${E(String(x.id))}">${E(date)} · ${E(x.t)} · ${x.rcl.y.length}–${x.rcl.n.length}</option>`).join("")}
+          </select>
+        </label>
+        <small>Latest retained roll call per bill in this chamber.</small>
+        <div data-previous-result></div>
+      </div>` : ""}
     </section>`;
   }
 
@@ -344,7 +371,7 @@ const LGX = (() => {
     const icH = typeof ic === "function" ? ic("chamber", 30) : "";
     return `<header class="lgx-a-mast">
       <div class="lgx-a-top"><span>Legislature · ${E(place())}</span><span>${E(qlabSafe(G.n.q))}</span></div>
-      <div class="lgx-a-head"><div><h1>${E(CHN[st.ch])}</h1><p class="lgx-a-desc">${st.M.length} seats · ${E(maj)} majority ${hi}–${lo} · ${billsIn(st.ch).length} bill${billsIn(st.ch).length === 1 ? "" : "s"} before the chamber · ${divisionCount(st.ch)} division${divisionCount(st.ch) === 1 ? "" : "s"} recorded</p></div><div class="lgx-a-seal" aria-hidden="true">${icH}</div></div>
+      <div class="lgx-a-head"><div><h1>${E(CHN[st.ch])}</h1><p class="lgx-a-desc">${st.M.length} seats · ${E(maj)} majority ${hi}–${lo} · ${billsIn(st.ch).length} bill${billsIn(st.ch).length === 1 ? "" : "s"} before the chamber · ${st.records.length} division${st.records.length === 1 ? "" : "s"} recorded</p></div><div class="lgx-a-seal" aria-hidden="true">${icH}</div></div>
       ${chamberTabs(st)}
       ${st.mine ? "" : `<p class="lgx-visitor">${E(membershipLine(st))}</p>`}
     </header>`;
@@ -362,14 +389,14 @@ const LGX = (() => {
 
   function kpisB(st) {
     const own = ownBills(st), cal = own.filter(b => b.st === "calendar").length, com = own.filter(b => b.st === "committee").length;
-    const last = divisions(st.ch)[0];
+    const last = st.records[0];
     const hi = Math.max(st.d, st.M.length - st.d), lo = Math.min(st.d, st.M.length - st.d);
     return `<section class="lgx-b-kpis" aria-label="Chamber at a glance">
       <div class="lgx-b-kpi"><small>Seats</small><b>${st.M.length}</b><span>${st.d} D · ${st.M.length - st.d} R · ${hi}–${lo} split</span></div>
       <div class="lgx-b-kpi"><small>${st.ch === "USS" ? "Cloture" : "Majority needs"}</small><b>${st.ch === "USS" ? 60 : need(st.ch)}</b><span>${st.ch === "USS" ? "Yeas to end debate" : `${need(st.ch)} of ${st.M.length} seats`}</span></div>
       <div class="lgx-b-kpi"><small>Your bills in motion</small><b>${st.mine ? own.length : "—"}</b><span>${st.mine ? `${cal} on the calendar · ${com} in committee` : "no seat in this chamber"}</span></div>
       <div class="lgx-b-kpi"><small>Your schedule</small><b>${slots()}</b><span>${st.mine ? "slot" + (slots() === 1 ? "" : "s") + " left this quarter" : "not a member here"}</span></div>
-      <div class="lgx-b-kpi"><small>Recorded divisions</small><b>${divisionCount(st.ch)}</b><span>${last ? "Latest " + E(qOfLast(last)) : "No roll call recorded"}</span></div>
+      <div class="lgx-b-kpi"><small>Recorded divisions</small><b>${st.records.length}</b><span>${last ? "Latest " + E(last.date) : "No roll call recorded"}</span></div>
     </section>`;
   }
 
@@ -504,15 +531,40 @@ const LGX = (() => {
       const id = Number(el.value);
       if (Number.isFinite(id)) openPro(id);
     },
+    previous(el) {
+      const box = el.closest(".lgx-div-recent").querySelector("[data-previous-result]");
+      if (!el.value) { box.replaceChildren(); return; }
+      const b = recordedBill(el);
+      if (!b) { box.textContent = "This vote is no longer available."; return; }
+      const groups = voteGroups(b.rcl);
+      box.innerHTML = `<div role="status"><h3 class="lgx-div-title">${E(b.t)}</h3>
+        <p class="lgx-sub">${E(qOfLast(b))} · ${E(b.rcl.kind || "Roll call")}</p>
+        <p class="lgx-sub">${groups.map(([, label, ids]) => label + " " + ids.length).join(" · ")}</p>
+        ${personalVote(groups)}</div>${voteDetails(b)}`;
+    },
+    filterVotes(el) {
+      const body = el.closest("[data-lgx-body]"), query = el.value.trim().toLowerCase();
+      let count = 0;
+      for (const group of body.querySelectorAll(".lgx-names")) {
+        let hits = 0;
+        for (const name of group.querySelectorAll("span")) {
+          name.hidden = !name.textContent.toLowerCase().includes(query);
+          if (!name.hidden) hits++;
+        }
+        group.hidden = query !== "" && !hits;
+        count += hits;
+      }
+      body.querySelector("[role=status]").textContent = !query ? "" : count ? count + (count === 1 ? " match" : " matches") : "No matching members.";
+    },
     openBreakdown(el) {
       if (!el || !el.open || el.dataset.loaded) return;
       const body = el.querySelector("[data-lgx-body]");
       if (!body) return;
+      const b = recordedBill(el);
+      if (!b) { body.textContent = "That division record is no longer available."; return; }
       el.dataset.loaded = "1";
-      const b = [...(G.bills || []), ...(G.done || [])].find(x => x.id === Number(el.dataset.bill));
-      if (!b || !b.rcl) { body.innerHTML = `<p class="lgx-note">That division record is no longer available.</p>`; return; }
-      const r = b.rcl, groups = [["y", "Yea", Array.isArray(r.y) ? r.y : []], ["n", "Nay", Array.isArray(r.n) ? r.n : []], ["p", "Present", Array.isArray(r.p) ? r.p : []], ["nv", "Not voting", Array.isArray(r.nv) ? r.nv : []]];
-      body.innerHTML = groups.map(([k, label, ids]) => `<div class="lgx-names"><small>${E(label)} · ${ids.length}</small><div>${ids.map(id => `<span>${E(nmOfId(id))}</span>`).join("")}</div></div>`).join("");
+      body.innerHTML = `<input class="lgx-vote-search" type="search" aria-label="Find a member in this vote" placeholder="Find a member" oninput="LGX.filterVotes(this)"><small role="status"></small>` +
+        voteGroups(b.rcl).map(([, label, ids]) => `<div class="lgx-names"><small>${label} · ${ids.length} total</small><div>${ids.map(id => `<span>${E(nmOfId(id))}</span>`).join("")}</div></div>`).join("");
     },
     openRoutine(el) {
       if (!el || !el.open || el.dataset.loaded) return;
