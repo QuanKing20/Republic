@@ -20,12 +20,12 @@ const pwStack=(L)=>`<div class="stk" role="img" aria-label="${L.map(x=>x[2]+" "+
 const pwPhase=ph=>ph=="prim"?"primary":ph=="gen"?"general election":"election";
 const pwRaceName=R=>(R.k=="seat"?(G.off>=0&&pwKey()=="seat"?"your legislative seat":"the legislative seat in your district"):KN[R.k])+", "+R.yr+" "+pwPhase(R.ph);
 const pwWho=(m)=>m?esc(m.nm)+" ("+m.p+")":"an unnamed opponent";
-function pollWatchH(){const me=G.me,h=h0(),job=pwJob(),P=G.pw||[],t=pwTrue(),B=pwDisplayBallot(pwBallot()),rt=pwRating(),R=pwRace(),sm=pwSample(),
+function pollWatchH(){const me=G.me,h=h0(),job=pwJob(),P=G.pw||[],R=pwRace(),RP=pwHere(R),t=pwTrue(),B=pwDisplayBallot(pwBallot(R,t)),rt=pwRating(RP),sm=pwSample(R),
  H=(G.apH||[]).slice(-40),dr=pwDrivers(),mx=Math.max(1,...dr.map(x=>Math.abs(x[1]))),ev=(G.pub||[]).filter(e=>Math.abs(wt(e))>=.4&&e.t).slice(0,6),
  dl=R.k==="pres"?null:R.k==="gov"||R.k==="uss"?h.lean:R.C&&Number.isFinite(R.C.dl)?R.C.dl:me.dst&&Number.isFinite(me.dst.dl)?me.dst.dl:h.lean,scope=R.scope,lean=dl>=0?"Democratic":"Republican",
  edge=me.aff=="I"?"as measured on the two-party scale":(me.p=="D")==(dl>0)?"in your party’s favor":"against your party",
  iss=Object.keys(CATS).map(k=>{const mail=(G.con||[]).filter(c=>c.iss==k).length,sal=(G.sal||{})[k]||0,laws=(me.acc||[]).filter(x=>x.iss&&x.iss.includes(k)).length;return{k,v:mail+sal*2+(G.plat||[]).includes(k)*.5,mail,laws,plat:(G.plat||[]).includes(k)}}).sort((x,y)=>y.v-x.v),imx=Math.max(1,...iss.map(x=>x.v));
- const RP=pwHere(R),Lr=RP[RP.length-1],inc=R.C?R.C.seat:R.opp,held=R.C?!!(inc&&inc.P):G.off>=0&&!inc,vb=held?null:viab(R.k),lab=x=>qlab(x.q),avg=pwAvg(x=>x.you),avgO=pwAvg(x=>x.opp),moeG=Math.round(sm.moe*2*10)/10;
+ const Lr=RP[RP.length-1],inc=R.C?R.C.seat:R.opp,held=R.C?!!(inc&&inc.P):G.off>=0&&!inc,vb=held?null:viab(R.k),lab=x=>qlab(x.q),avg=pwAvg(x=>x.you,3,RP),avgO=pwAvg(x=>x.opp,3,RP),moeG=Math.round(sm.moe*2*10)/10;
  const fld=Lr?(Array.isArray(Lr.f)&&Lr.f.length?Lr.f.map(x=>({nm:x[0],p:x[1],sh:x[2],you:!!x[3]})):[{nm:me.nm,p:me.p,sh:Lr.you,you:true},{nm:"Opponent",p:me.p==="D"?"R":"D",sh:Lr.opp}]):B.field,fund=Lr?Lr.und:B.und;
  const nidL=Lr?Lr.nid:Math.round(t.nid),favL=Lr?Lr.fav:Math.round(t.fav),unfL=Lr?Lr.unf:Math.round(t.unf);
  const weak=vb&&vb.items&&vb.items.length?vb.items.slice().sort((a,b)=>a.fr-b.fr)[0]:null;
