@@ -169,12 +169,63 @@ const median = a => { const s = [...a].sort((x, y) => x - y); return +s[Math.flo
     assert.deepEqual([clearBar.q, clearBar.party, clearBar.trust, clearBar.sort, clearBar.hist], ["", "all", "all", "role", "all"], "bar Clear filters resets the controls");
     assert.equal(clearBar.status, "435 of 435 colleagues · U.S. House", "bar Clear filters updates the count");
     assert.ok(clearBar.focusInFilters && /Clear filters/.test(clearBar.focusText), `bar Clear filters keeps focus on its button (${clearBar.focusText})`);
+    // Pinned dossier from a scrolled roster: opening and closing keep the roster position, the rows and
+    // focus. Closing must not rebuild the list; the close button and Escape both work.
+    const dossier = await p.evaluate(async () => {
+      const fp = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
+      const scroller = () => document.querySelector(".shell > .main");
+      const row = document.querySelectorAll(".r80-row")[200];
+      const id = Number(row.dataset.r80Row);
+      row.scrollIntoView({ block: "center" });
+      await fp();
+      const y0 = scroller().scrollTop;
+      const t0 = performance.now(); row.click(); await fp();
+      const openMs = +(performance.now() - t0).toFixed(1);
+      const r1 = document.querySelector(`[data-r80-row="${id}"]`).getBoundingClientRect();
+      const hintOf = () => document.querySelector(".r80-nodoss");
+      const opened = { ms: openMs, y: scroller().scrollTop, visible: r1.top < innerHeight && r1.bottom > 0, drawer: !!document.querySelector(".r80-doss .drawer"), hintHidden: hintOf() ? hintOf().hidden : null, focusRow: document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute("data-r80-row") };
+      await fp();
+      const x = document.querySelector(".r80-doss .drawer .x");
+      const t1 = performance.now(); x.click(); await fp();
+      const closeMs = +(performance.now() - t1).toFixed(1);
+      const ae = document.activeElement, r2 = document.querySelector(`[data-r80-row="${id}"]`).getBoundingClientRect(), rowEl = document.querySelector(`[data-r80-row="${id}"]`);
+      const closed = { ms: closeMs, y: scroller().scrollTop, visible: r2.top < innerHeight && r2.bottom > 0, drawer: !!document.querySelector(".r80-doss .drawer"), nodoss: !!document.querySelector(".r80-nodoss"), hintHidden: hintOf() ? hintOf().hidden : null, focusRow: ae && ae.getAttribute && ae.getAttribute("data-r80-row"), stillOn: rowEl.classList.contains("on"), pressed: rowEl.getAttribute("aria-pressed"), rows: document.querySelectorAll(".r80-row").length };
+      await fp();
+      document.querySelector(`[data-r80-row="${id}"]`).click(); await fp();
+      const yBefore = scroller().scrollTop, ae2 = document.activeElement;
+      (ae2 || document.body).dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true })); await fp();
+      const ae3 = document.activeElement;
+      const esc = { drawer: !!document.querySelector(".r80-doss .drawer"), nodoss: !!document.querySelector(".r80-nodoss"), hintHidden: hintOf() ? hintOf().hidden : null, y: scroller().scrollTop, yBefore, focusRow: ae3 && ae3.getAttribute && ae3.getAttribute("data-r80-row"), rows: document.querySelectorAll(".r80-row").length };
+      return { id, y0, opened, closed, esc };
+    });
+    assert.ok(dossier.y0 > 1000, `the scrolled roster starts below the top (${dossier.y0})`);
+    assert.equal(dossier.opened.drawer, true, "row click opens the pinned dossier");
+    assert.ok(Math.abs(dossier.opened.y - dossier.y0) <= 2, `opening a dossier keeps the roster scroll position (${dossier.opened.y} vs ${dossier.y0})`);
+    assert.equal(dossier.opened.visible, true, "the chosen row stays on screen after the dossier opens");
+    assert.equal(dossier.opened.focusRow, String(dossier.id), "opening keeps focus on the colleague row");
+    assert.equal(dossier.opened.hintHidden, true, "the open dossier hides the empty hint");
+    assert.equal(dossier.closed.drawer, false, "the close button removes the pinned dossier");
+    assert.equal(dossier.closed.nodoss, true, "the close button restores the empty dossier hint");
+    assert.equal(dossier.closed.hintHidden, false, "the close button shows the empty dossier hint");
+    assert.ok(Math.abs(dossier.closed.y - dossier.y0) <= 2, `closing a dossier keeps the roster scroll position (${dossier.closed.y} vs ${dossier.y0})`);
+    assert.equal(dossier.closed.visible, true, "the chosen row stays on screen after closing");
+    assert.equal(dossier.closed.focusRow, String(dossier.id), "the close button returns focus to the colleague row");
+    assert.equal(dossier.closed.stillOn, false, "the closed row is no longer marked selected");
+    assert.equal(dossier.closed.pressed, "false", "the closed row is not pressed");
+    assert.equal(dossier.closed.rows, 435, "closing keeps all 435 rows");
+    assert.ok(dossier.closed.ms < 60, `closing a dossier painted in ${dossier.closed.ms} ms, must be under 60 ms`);
+    assert.equal(dossier.esc.drawer, false, "Escape closes the pinned dossier");
+    assert.equal(dossier.esc.nodoss, true, "Escape restores the empty dossier hint");
+    assert.equal(dossier.esc.hintHidden, false, "Escape shows the empty dossier hint");
+    assert.ok(Math.abs(dossier.esc.y - dossier.esc.yBefore) <= 2, `Escape close keeps the roster scroll position (${dossier.esc.y} vs ${dossier.esc.yBefore})`);
+    assert.equal(dossier.esc.focusRow, String(dossier.id), "Escape close returns focus to the colleague row");
+    assert.equal(dossier.esc.rows, 435, "Escape close keeps all 435 rows");
     const endState = await p.evaluate(() => ({ q: G.n.q, r: R, save: saveText() }));
     assert.deepEqual(endState, startState, "People search, filter and sort do not change save or RNG");
     assert.deepEqual(errors, [], "no page errors");
-    const receipt = { schema: "republic.ch153.people-search-performance/1", root, viewport: "1440x900", typing, medianKeyPaintMs: median(typing.keyTimes), clearPaintedMs: tClear, sortClick: sort2, partyD: partyD2, partyAll: partyAll2, endFocus, filtered, clearEmpty, clearBar, saveRngParity: true, errors };
+    const receipt = { schema: "republic.ch153.people-search-performance/1", root, viewport: "1440x900", typing, medianKeyPaintMs: median(typing.keyTimes), clearPaintedMs: tClear, sortClick: sort2, partyD: partyD2, partyAll: partyAll2, endFocus, filtered, clearEmpty, clearBar, dossier, saveRngParity: true, errors };
     if (out) { fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, JSON.stringify(receipt, null, 2) + "\n"); }
-    console.log("PASS", JSON.stringify({ medianKeyPaintMs: receipt.medianKeyPaintMs, keyTimes: typing.keyTimes, settleAfterLastKey: typing.settleAfterLastKey, clearPaintedMs: tClear, sortClick: { first: sort2.first, total: sort2.total, atPaint: sort2.atPaint, focus: sort2.focus }, partyD: { first: partyD2.first, total: partyD2.total, rows: partyD2.rows }, partyAll: { first: partyAll2.first, total: partyAll2.total }, filteredRows: filtered.rows, clearEmptyFocus: clearEmpty.focusRow, clearBarFocus: clearBar.focusText, saveRngParity: true, errors }));
+    console.log("PASS", JSON.stringify({ medianKeyPaintMs: receipt.medianKeyPaintMs, keyTimes: typing.keyTimes, settleAfterLastKey: typing.settleAfterLastKey, clearPaintedMs: tClear, sortClick: { first: sort2.first, total: sort2.total, atPaint: sort2.atPaint, focus: sort2.focus }, partyD: { first: partyD2.first, total: partyD2.total, rows: partyD2.rows }, partyAll: { first: partyAll2.first, total: partyAll2.total }, filteredRows: filtered.rows, clearEmptyFocus: clearEmpty.focusRow, clearBarFocus: clearBar.focusText, dossier: { openMs: dossier.opened.ms, openY: dossier.opened.y, closeMs: dossier.closed.ms, closeY: dossier.closed.y, closeFocus: dossier.closed.focusRow, escFocus: dossier.esc.focusRow }, saveRngParity: true, errors }));
   } finally {
     await ctx.close(); await browser.close(); await new Promise(r => server.server.close(r));
   }
