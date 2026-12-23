@@ -89,11 +89,16 @@ function campEvents(C){const me=G.me;if(!inRace(C)||rnd()>.38)return;const opp=m
  if(C.atk&&C.abs>=2){C.atk=0;post("camp",{key:"atk"+C.id+":"+G.n.q,race:C.id,sub:"atk",t:"Attack ad: “Where is "+me.nm.split(" ")[0]+"?”",body:`${opp.nm}'s campaign is running an ad about your ${C.abs} days away from the ${CHN[pch()||"SH"]} to campaign. It is ${weak(C,me)[0]>.5?"landing":"getting some traction"}.`,why:"Campaigning costs schedule slots; opponents notice when you miss work.",opts:[{id:"ad",l:"Answer with an ad buy"},{id:"town",l:"Explain it at a town hall (1 slot)"},{id:"ign",l:"Ignore it"}],dl:1,pri:4})}
  else if(rnd()<.4&&C.ph=="gen"){const g=GROUPS.filter(g=>G.grp[g[0]].rel>=10&&!(C.eg||[]).includes(g[0]))[0];if(g)post("camp",{key:"eg"+C.id+":"+g[0],race:C.id,sub:"eg",g:g[0],t:`${g[1]} offers its endorsement`,body:`The ${g[1]} will back you publicly and turn out members, and will expect to be heard on its issues afterwards.`,why:"Endorsements help with their members and signal viability, but you become associated with their agenda.",opts:[{id:"yes",l:"Accept"},{id:"no",l:"Politely decline"}],dl:2})}
  else if(opp&&(opp.sc||opp.rsk>.7)&&rnd()<.5){post("camp",{key:"gaf"+C.id+":"+G.n.q,race:C.id,sub:"gaf",t:`${opp.nm} stumbles`,body:`${opp.nm} ${opp.sc?"is dogged by new questions about an ethics probe":"made an off-hand remark that a tracker filmed"}. Your staff asks whether to go after it.`,why:"A contrast ad lands only when the weakness is real; otherwise voters see a cheap shot.",opts:[{id:"ad",l:"Run a contrast ad"},{id:"high",l:"Stay above it"}],dl:1})}}
+// Shared by manual replies and automatic expiry: a consequence belongs to its original contest.
+function campMessageApplies(it,C=G.camp){
+ const opened=C&&C.log&&C.log.find(x=>typeof x.t==="string"&&x.t.startsWith("you open a campaign for "));
+ return !!(C&&G.run!=="none"&&inRace(C)&&(it.race!=null?it.race===C.id:!opened||it.q>=opened.q)&&
+  (it.sub!=="eg"||(C.ph==="gen"&&!(C.eg||[]).includes(it.g)&&G.grp[it.g])));
+}
 function campAct(it,oid){if(it.st!=="open")return;const C=G.camp,me=G.me,done=t=>{it.st="done";it.res=t;it.end=G.n.q};
- // A message from a replaced, conceded or ended contest cannot affect today's campaign.
  // Older messages have no race ID; preserve valid ones unless a recorded declaration postdates them.
- const action=["atk","eg","gaf"].includes(it.sub),opened=C&&C.log&&C.log.find(x=>typeof x.t==="string"&&x.t.startsWith("you open a campaign for "));
- if(action&&(!C||G.run==="none"||!inRace(C)||(it.race!=null?it.race!==C.id:opened&&it.q<opened.q)||(it.sub==="eg"&&(C.ph!=="gen"||(C.eg||[]).includes(it.g))))){
+ const action=["atk","eg","gaf"].includes(it.sub);
+ if(action&&!campMessageApplies(it,C)){
   done("This campaign message is no longer applicable. No campaign resources or standing changed.");return render()}
  const s=action?cs(C,me):null;
  if(it.sub=="ind"){if(oid=="yes"){
