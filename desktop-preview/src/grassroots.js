@@ -20,15 +20,17 @@ const grInc=()=>{try{return incOf("seat",NEXTY())}catch(e){return null}};
 const grDone=k=>!!grS().ev[k];
 // called each quarter from the story tick
 function grTick(){if(!grCit())return;const g=grS(),q=G.n.q,o=oo(),st=ooStand(),open=k=>sxOpen().some(s=>s.k==k),go=(k,T,quiet)=>{if(g.ev[k]||open(k))return;const t=STY[k].mk();if(t){g.ev[k]=q+1;if(!quiet)sxAsk(t,0)}};
- if(open("grd"))g.sig=Math.round((g.sig||0)+o.org*.6);
+ if(open("grd")&&grCanCollect())g.sig=Math.round((g.sig||0)+o.org*.6);
  if(!open("gra")&&(g.ev.gra||0)<4&&(!g.ev.gra||q-(g.gend||0)>=2)){const t=STY.gra.mk();if(t){g.ev.gra=(g.ev.gra||0)+1;sxAsk(t,0)}}
  if(q>=3&&(st.al>=1||o.org>=5))go("grb");
  if(q>=4&&(Math.round(G.me.nid||fame())>=14))go("grc");
- if(q>=2&&G.run!="seat"&&filingSoon()&&grSigNeed()>(g.sig||0))go("grd",0,1);
+ if(q>=2&&filingSoon()&&grCanCollect())go("grd",0,1);
  const C=G.camp;if(C&&!C.dead&&inRace(C)&&G.run=="seat"){if(!g.ev["gre"+C.yr]&&!open("gre")&&C.ph=="gen"){g.ev["gre"+C.yr]=1;const t=STY.gre.mk();if(t)sxAsk(t,0)}
   if(!g.ev["grf"+C.yr]&&!open("grf")){g.ev["grf"+C.yr]=1;const t=STY.grf.mk();if(t)sxAsk(t,0)}}}
 // quarters left before the filing deadline (the end of the first quarter of the election year); null when no window is open
 function filingLeft(){if(!filingOpen()||!seatUpC(G.home,"SH",NEXTY(),calSeatM("seat",NEXTY())))return null;return(NEXTY()-2027)*4-G.n.q}
+// Passive collection obeys the same ballot deadline and qualification as manual collection.
+function grCanCollect(){const left=filingLeft();return left!=null&&left>=0&&G.run!=="seat"&&grSigNeed()>petHave("seat")&&balRoute("seat").route!=="filed"}
 const filingSoon=()=>{const l=filingLeft();return l!=null&&l>=0&&l<=4};
 // ---- Ballot access is an Elections workflow, not a story: the rule, the count and the
 // filing window live with the office you want. The story file reports it and hands over.
