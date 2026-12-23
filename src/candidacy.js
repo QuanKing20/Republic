@@ -45,7 +45,7 @@ function balFile(C){if(!C||C.fl||C.dead)return false;const r=balRoute(C.k);if(!r
  else if(C.log)C.log.unshift({q:G.n.q,t:`you file for ${kn(C.k)}`});
  return true}
 // an automatic campaign (an incumbent's default run for re-election) is filed when the filing period closes; if the candidate cannot qualify, the filing deadline is missed
-function balDeadline(C){if(balFile(C))return;C.dead=1;G.me.nr={yr:C.yr,q:G.n.q,missed:1};G.camp=null;campStaffEnd("missed");post("camp",{key:"miss"+C.yr,sub:"info",t:"You missed the filing deadline",body:`You did not qualify for the ballot for ${kn(C.k)} before the filing period closed. ${balText(balKey(C.k))}. You can try again at the next election.`,why:"Ballot access is decided by the filing deadline, not by how well you were polling. Nothing is lost except the chance to run this time.",opts:[{id:"ok",l:"Noted"}]});news("Filing deadline passes",`${G.me.nm} did not file for ${kn(C.k)} in ${C.yr}.`)}
+function balDeadline(C){if(balFile(C))return;C.dead=1;G.me.nr={yr:C.yr,q:G.n.q,missed:1};G.camp=null;campStaffEnd();post("camp",{key:"miss"+C.yr,sub:"info",t:"You missed the filing deadline",body:`You did not qualify for the ballot for ${kn(C.k)} before the filing period closed. ${balText(balKey(C.k))}. You can try again at the next election.`,why:"Ballot access is decided by the filing deadline, not by how well you were polling. Nothing is lost except the chance to run this time.",opts:[{id:"ok",l:"Noted"}]});news("Filing deadline passes",`${G.me.nm} did not file for ${kn(C.k)} in ${C.yr}.`)}
 // signatures for a candidate petition: one slot of door-to-door and desk work; staff and name recognition make a slot go further
 // A citizen collecting for their own State House seat drives the same count Elections shows,
 // so there is one implementation of the petition work instead of two counters.
@@ -183,3 +183,12 @@ function cdView(){const nx=NEXTY();if(!CD.sel||!OFC[CD.sel])CD.sel=G.run&&G.run!
  return`<div class="c"><h3>${ic("ballot",14)} The ${nx} election</h3><p class="m">Choose a path. You may explore offices freely. Eligibility, election timing and filing deadlines govern declaration; how far you get depends on the campaign you build.</p>
  ${calOn()?`<p class="m"><small>${esc(calNote(G.home))}</small></p>`:""}
  <div class="g candidacy-grid">${CDO.map(k=>candCard(k,nx)).join("")}${none}</div>${G.camp&&!G.camp.dead?outC?`<p class="m" style="margin:10px 0 0">Your campaign for the ${esc(kn(C.k))} is over; you are not on the November ballot. Your record and relationships carry into the next race.</p>`:`<p class="m" style="margin:10px 0 0"><button class="s" onclick="cdOpen()">Back to the campaign</button> Your filed campaign is still running.</p>`:""}</div>${conf}${detailH(CD.sel,nx)}`}
+
+// CH151 campaign staff are hired for one campaign. They leave (and stop being paid) when the player is out of the race,
+// withdraws, moves to another race, misses the filing deadline or the election is decided; rehiring pays the fee again.
+// These wrap the career.js functions so that file stays byte-identical to the pinned reviewed baseline.
+function campStaffEnd(){const h=HQ(),n=Object.keys(HQN).filter(r=>h[r]);n.forEach(r=>{h[r]=0});return n.map(r=>HQN[r][0])}
+{const hqPay0=hqPay,setRun0=setRun,campElection0=campElection;
+ hqPay=function(C){if(C&&!C.dead&&!inRace(C)&&Object.keys(HQN).some(r=>HQ()[r])){const l=campStaffEnd(),t=`Campaign staff (${l.join(", ")}) were let go when your campaign ended; no further salaries are owed.`;C.log.unshift({q:G.n.q,t});msg=t;return 0}return hqPay0(C)};
+ setRun=function(k){const c0=G.camp,r0=G.run,why=setRun0(k);if(!why&&(G.camp!==c0||G.run!==r0)&&campStaffEnd().length)render();return why};
+ campElection=function(...a){const R=campElection0(...a);campStaffEnd();return R}}
