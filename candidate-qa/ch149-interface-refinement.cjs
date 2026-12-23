@@ -49,6 +49,14 @@ async function readyView(p, screen) {
     if(!root||root.dataset.screen!==expected)throw Error("Wrong tab for "+expected);
     await document.fonts.ready;
     await Promise.all([...root.querySelectorAll(".report-hero img.scene-paint")].map(img=>img.decode()));
+    // Only decode portraits actually within the scroll viewport before evidence capture.
+    // The three first cabinet portraits are prioritized; deeper rows stay lazy-loaded.
+    const viewport=document.querySelector(".main").getBoundingClientRect();
+    const visible=[...root.querySelectorAll("img.pt.pf")].filter(img=>{const r=img.getBoundingClientRect();return r.width>0&&r.height>0&&r.top<viewport.bottom&&r.bottom>viewport.top&&r.left<viewport.right&&r.right>viewport.left});
+    const decoded=await Promise.allSettled(visible.map(img=>img.decode()));
+    if(expected==="Executive")for(let i=0;i<visible.length;i++){
+      const img=visible[i];if(decoded[i].status!=="fulfilled"||!img.naturalWidth)throw Error("Visible cabinet portrait failed to decode: "+img.alt);
+    }
     await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(done))));
     if(!root.isConnected||root.dataset.screen!==expected)throw Error("View replaced while measuring "+expected);
   },screen);

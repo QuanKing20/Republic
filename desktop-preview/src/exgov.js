@@ -90,7 +90,7 @@ function xgHero(X) {
   return `<div class="xhero">${scene}<div class="ht"><div><small>At your desk</small><h2>${l == "F" ? "The Oval Office" : "The Governor’s Mansion"}</h2></div><div class="m">${facts.join(" · ")}</div></div></div>`;
 }
 const xgNm = h => `<button class="lnk xg-nm" onclick="openPro(${h.id})">${xgE(h.nm)}</button>`;
-const xgPf = (h, sz) => (h ? `<button class="lnk xg-pf" onclick="openPro(${h.id})" aria-label="Open profile of ${xgE(h.nm)}">${portrait(h, sz)}</button>` : `<span class="xg-pf xg-empty" style="width:${sz}px;height:${sz}px" aria-hidden="true">?</span>`);
+const xgPf = (h, sz, priority=false) => (h ? `<button class="lnk xg-pf" onclick="openPro(${h.id})" aria-label="Open profile of ${xgE(h.nm)}">${portrait(h, sz,priority?"priority":"")}</button>` : `<span class="xg-pf xg-empty" style="width:${sz}px;height:${sz}px" aria-hidden="true">?</span>`);
 const xgPfStatic = (h, sz) => (h ? `<span class="xg-pf">${portrait(h, sz)}</span>` : `<span class="xg-pf xg-empty" style="width:${sz}px;height:${sz}px" aria-hidden="true">?</span>`);
 const xgFl = fl => fl.map(f => `<span class="xg-fl${f[1] ? " bad" : ""}">${xgE(f[0])}</span>`).join("");
 const xgPerf = a => `<span class="xg-perf" role="img" aria-label="Performance ${Math.round(a.perf)} of 100, ${xgPerfW(a.perf)}"><span class="xg-bar"><i style="width:${cl(a.perf, 0, 100)}%" class="${a.perf < 45 ? "lo" : a.perf < 62 ? "md" : ""}"></i></span><b>${Math.round(a.perf)}</b></span>`;
@@ -151,8 +151,8 @@ const xgOrdersActive = X => X.E.ord.filter(o => o.st === "active" && o.l === X.l
 function xgCabTable(X) {
   const { l, show, rows } = X, anyHist = rows.some(r => r.h && (r.h.mem || []).length);
   return `<table class="xg-tbl"><caption class="sr">Cabinet departments, their heads and performance</caption><thead><tr><th scope="col">Department</th><th scope="col">Head</th>${anyHist ? '<th scope="col">Standing with you</th>' : ""}<th scope="col">Performance</th><th scope="col">Watch</th>${l ? '<th scope="col"><span class="sr">Action</span></th>' : ""}</tr></thead><tbody>
-    ${rows.map(r => `<tr class="${r.attn >= 3 ? "attn" : ""}"><th scope="row"><b>${xgE(r.dept)}</b><small>${xgE(r.title)}</small></th>
-      <td>${r.h ? `<div class="xg-who">${xgPf(r.h, 36)}<div>${xgNm(r.h)} ${PB(r.h.p)}<small>${r.h.cmp > 0.68 ? "highly capable" : r.h.cmp < 0.45 ? "inexperienced" : "capable"}${r.h.int > 0.65 ? ", clean record" : ""}</small></div></div>` : `<div class="xg-who">${xgPf(null, 36)}<div>Acting head<small>No confirmed ${xgE(r.title.toLowerCase())}</small></div></div>`}</td>
+    ${rows.map((r,i) => `<tr class="${r.attn >= 3 ? "attn" : ""}"><th scope="row"><b>${xgE(r.dept)}</b><small>${xgE(r.title)}</small></th>
+      <td>${r.h ? `<div class="xg-who">${xgPf(r.h, 36,i<3)}<div>${xgNm(r.h)} ${PB(r.h.p)}<small>${r.h.cmp > 0.68 ? "highly capable" : r.h.cmp < 0.45 ? "inexperienced" : "capable"}${r.h.int > 0.65 ? ", clean record" : ""}</small></div></div>` : `<div class="xg-who">${xgPf(null, 36)}<div>Acting head<small>No confirmed ${xgE(r.title.toLowerCase())}</small></div></div>`}</td>
       ${anyHist ? `<td>${r.h ? xgE(relLbl(r.h)) : "—"}</td>` : ""}
       <td>${xgPerf(r.a)}<small>${xgPerfW(r.a.perf)}${r.eff != null && Math.abs(r.eff) >= 0.5 ? ` · ${r.eff >= 0 ? "+" : "−"}${Math.abs(r.eff)}% ${CATS[r.a.iss]}` : ""}</small></td>
       <td>${xgFl(r.fl) || '<span class="xg-calm" aria-label="Nothing to watch">—</span>'}</td>
@@ -205,7 +205,7 @@ function xgBDetail(X, r) {
   const pend = X.byAg[r.id] || [], nom = X.noms.filter(n => n.ag === r.id), probes = X.probes.filter(p => p.ag === r.id);
   const B = E.bud, bud = xgBudgetOpen(X) && B.st !== "done" && B.req && CATS[a.iss] && B.req[a.iss] != null;
   const stat = (k, v, s) => `<div class="xg-stat"><small>${k}</small><b>${v}</b>${s ? `<span>${s}</span>` : ""}</div>`;
-  return `<header class="xg-dh">${xgPf(h, 64)}<div><h3>${xgE(r.dept)}</h3><p>${h ? `${xgE(r.title)} ${xgNm(h)} ${PB(h.p)}` : `${xgE(r.title)}: vacant, run by an acting official`}</p>${r.fl.length ? `<p>${xgFl(r.fl)}</p>` : ""}</div>
+  return `<header class="xg-dh">${xgPf(h, 64,true)}<div><h3>${xgE(r.dept)}</h3><p>${h ? `${xgE(r.title)} ${xgNm(h)} ${PB(h.p)}` : `${xgE(r.title)}: vacant, run by an acting official`}</p>${r.fl.length ? `<p>${xgFl(r.fl)}</p>` : ""}</div>
     <div class="xg-dact">${l && h ? `<button class="s" onclick="xFire('${show}','${r.id}')">Replace</button>` : ""}${l && CATS[a.iss] ? `<button class="s" onclick="XSEL='${a.iss}';xgGo('orders')">Order on ${CATS[a.iss]}</button>` : ""}</div></header>
     ${pend.length ? `<div class="xg-dsec"><h4>Waiting on you</h4><ol class="xg-list compact">${pend.map(i => xgItem(X, { kind: "item", it: i, left: i.due - G.n.q, bill: i.bill ? G.bills.find(b => b.id == i.bill) : null }, true)).join("")}</ol></div>` : ""}
     ${nom.length ? `<div class="xg-dsec"><h4>Nominees</h4>${nom.map(n => xgNomH(n, l)).join("")}</div>` : ""}
