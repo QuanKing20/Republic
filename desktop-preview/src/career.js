@@ -23,7 +23,7 @@ function promises(){const me=G.me;return(G.plat||[]).map(k=>({k,st:(me.acc||[]).
 // election, and ends only when that election has passed or the player declares again.
 function seatYr(){const y0=NEXTY(),o=G.off;for(let y=y0;y<y0+12;y++){if(o==1?govUpC(G.home,y):o==2?y%4==0:o>=0&&seatUp(o,y))return y}return y0}
 const sitOut=yr=>!!(G.me&&G.me.nr&&G.me.nr.yr==yr&&G.off>=0);
-function kindFor(yr){let k=G.run;if(sitOut(yr)&&(k=="seat"||k=="none"))return"none";if(G.off==1&&govUpC(G.home,yr)&&k=="seat")k="gov";if(G.off==2&&yr%4==0&&k=="seat")k="pres";if((k=="gov"&&!govUpC(G.home,yr))||(k=="pres"&&yr%4!=0))k="seat";if(k=="ss"&&!seatUpC(G.home,"SS",yr,G.me))k="seat";
+function kindFor(yr){let k=G.run;if(sitOut(yr)&&(k=="seat"||k=="none"))return"none";if(G.off==1&&govUpC(G.home,yr)&&k=="seat")k="gov";if(G.off==2&&yr%4==0&&k=="seat")k="pres";if((k=="gov"&&!govUpC(G.home,yr))||(k=="pres"&&yr%4!=0))k="seat";if(k=="ss"&&!seatUpC(G.home,"SS",yr,calSeatM("ss",yr)))k="seat";
  if(k=="seat"&&G.off>=1&&G.off<=2)return"none";if(k=="seat"&&G.off>=3&&!seatUp(G.off,yr))return"none";if(k=="seat"&&G.off==0&&!seatUp(0,yr))return"none";if(k=="seat"&&G.off<0&&!seatUpC(G.home,"SH",yr,calSeatM("seat",yr)))return"none";return k}
 function ensureCamp(explicit){const yr=NEXTY();let k=kindFor(yr);if(k=="none"||!G.me){G.camp=null;return}if(G.camp&&G.camp.yr==yr&&G.camp.k==k&&!G.camp.dead)return;if(eligP(k)){G.run=k=G.off==0||G.off<0?"seat":"none";if(k=="none"||eligP(k)){G.camp=null;G.run="none";return}}
  G.camp=buildContest(k,yr);const C=G.camp;crewRivalEnter(C);const s=cs(C,G.me);s.nid=cl(G.me.nid||fame(),4,97);wrSlate(C,s);s.cash=0;s.fav=cl(G.me.fav||0,-60,60);if(G.me.oo){s.gnd=cl(s.gnd+(G.me.oo.gnd||0),0,100);s.end=Math.min(3,s.end+(G.me.oo.end||0));G.me.oo.gnd=0;G.me.oo.end=0}G.me.eff=G.me.eff||{};C.hist=[];C.snap=null;C.fl=0;C.log.unshift({q:G.n.q,t:`you open a campaign for ${kn(contestOffice(C))}`});if(explicit)balFile(C);[...C.hop.D,...C.hop.R].forEach(c=>{if(c!==G.me&&c.out&&c.out.how=="defeated")C.log.push({q:G.n.q,t:`${c.nm}, who lost office in ${2027+Math.floor(c.out.q/4)}, is running again`})})}
@@ -54,7 +54,29 @@ function hqStaffBio(r){
 function hqQuote(r,C=G.camp){if(!Object.hasOwn(HQN,r))return null;const salary=Math.round(HQN[r][2]*Math.max(1,(FS[C&&C.ch?contestOffice(C):C?C.k:"seat"]||1)*.6)*1000)/1000;return{salary,hire:salary*2}}
 function hqPayroll(C=G.camp){return Object.keys(HQN).filter(r=>HQ()[r]).reduce((a,r)=>a+hqQuote(r,C).salary,0)}
 const hqMoney=k=>"$"+Math.round(k*1000).toLocaleString("en-US");
-function hqPay(C){let sal=hqPayroll(C),dismissed=[];while(sal>G.cash+1e-9){const r=Object.keys(HQN).find(r=>HQ()[r]);if(!r)break;HQ()[r]=0;if(G.hqStaff)delete G.hqStaff[r];dismissed.push(HQN[r][0]);sal=hqPayroll(C)}G.cash=Math.max(0,G.cash-sal);if(dismissed.length){const t=`Campaign payroll: ${dismissed.join(", ")} ${dismissed.length==1?"left":"left"} because campaign funds could not cover salaries.`;C.log.unshift({q:G.n.q,t});msg=t}return sal}
+// Preserve the existing departure order. Quote once per role and use the same
+// computation in the finance panel and at settlement, including fractional pay.
+function hqPlan(C, cash=G.cash){
+ const roles=Object.keys(HQN).filter(r=>G.hq?.[r]);
+ const salaries=roles.map(r=>hqQuote(r,C).salary);
+ const sumFrom=i=>salaries.slice(i).reduce((n,x)=>n+x,0);
+ const total=sumFrom(0);
+ let cut=0,paid=total;
+ while(cut<roles.length&&paid>cash+1e-9)paid=sumFrom(++cut);
+ return {roles,salaries,total,paid,shortfall:Math.max(0,total-cash),
+  departing:roles.slice(0,cut),remaining:Math.max(0,cash-paid)};
+}
+function hqPay(C){
+ const plan=hqPlan(C);
+ for(const r of plan.departing){G.hq[r]=0;if(G.hqStaff)delete G.hqStaff[r]}
+ G.cash=plan.remaining;
+ if(plan.departing.length){
+  const names=plan.departing.map(r=>HQN[r][0]).join(", ");
+  msg=`Campaign payroll: ${names} left because campaign funds could not cover salaries.`;
+  C.log.unshift({q:G.n.q,t:msg});
+ }
+ return plan.paid
+}
 function campTick(){const me=G.me,yr=Y0(),q=G.n.q;me.nid=cl((me.nid||fame())+(fame()-(me.nid||fame()))*.12,3,98);if(G.off>=0)me.hi=Math.max(me.hi||0,{0:0,3:1,4:1,5:2,1:2,2:3}[G.off]||0);
  if(G.cash<0)G.cash=0;ensureCamp();const C=G.camp;if(!C)return;
  const ey=C.yr==yr,qy=q%4;if(ey&&qy>=1&&C.fl===0&&!C.dead){
@@ -62,7 +84,7 @@ function campTick(){const me=G.me,yr=Y0(),q=G.n.q;me.nid=cl((me.nid||fame())+(fa
   // Failed filing ends this campaign before polling, primaries or payroll.
   if(C.dead||G.camp!==C)return;
  }
- C.mv=moved(C);C.snap=snapTerms(C);C.hist.push([G.n.q,pollOf(C,C.k=="pres"?{st:G.home,dl:G.S[G.home].lean}:{}).sh]);if(C.hist.length>14)C.hist.shift();
+ C.mv=moved(C);C.snap=snapTerms(C);(C.hist??=[]).push([G.n.q,pollOf(C,C.k=="pres"?{st:G.home,dl:G.S[G.home].lean}:{}).sh]);if(C.hist.length>14)C.hist.shift();
  if(C.ph==="prim"&&inRace(C))endMarket(C);
  if(C.ph=="prim"&&ey&&qy==1)primResolve(C);
  if(C.ph=="gen"&&ey&&qy==2)debateRun(C);
@@ -86,9 +108,16 @@ function debateRun(C){const me=G.me;C.debated=1;const pf=(c,s)=>(c.int-.5)*1.4+(
  C.log.unshift({q:G.n.q,t:`debate: ${w.nm} is judged the winner; the exchange on ${top} decided it`});
  if(inRace(C)){const won=(w===me);post("camp",{key:"deb"+C.id,sub:"info",t:won?"You won the debate":C.nom[me.p]===me?"You lost the debate":"Debate night",body:`${w.nm} took the debate by ${f1(Math.abs(x))} points of spin: ${won?`your preparation (${cs(C,me).prep} session${cs(C,me).prep==1?"":"s"}) and command of ${top} showed`:`${l.nm} was less ready on ${top}`}. Commentators ${Math.abs(x)>1.4?"called it decisive":"called it narrow"}.`,why:"Debates move undecided voters but rarely decide a race alone; preparation, your record and temperament matter.",opts:[{id:"ok",l:"Noted"}],dl:1});}}
 function campEvents(C){const me=G.me;if(!inRace(C)||rnd()>.38)return;const opp=mainOpp(C);if(!opp)return;
- if(C.atk&&C.abs>=2){C.atk=0;post("camp",{key:"atk"+C.id+":"+G.n.q,race:C.id,sub:"atk",t:"Attack ad: “Where is "+me.nm.split(" ")[0]+"?”",body:`${opp.nm}'s campaign is running an ad about your ${C.abs} days away from the ${CHN[pch()||"SH"]} to campaign. It is ${weak(C,me)[0]>.5?"landing":"getting some traction"}.`,why:"Campaigning costs schedule slots; opponents notice when you miss work.",opts:[{id:"ad",l:"Answer with an ad buy"},{id:"town",l:"Explain it at a town hall (1 slot)"},{id:"ign",l:"Ignore it"}],dl:1,pri:4})}
+ if(C.atk&&C.abs>=2){C.atk=0;post("camp",{key:"atk"+C.id+":"+G.n.q,race:C.id,opp:opp.id,sub:"atk",t:"Attack ad: “Where is "+me.nm.split(" ")[0]+"?”",body:`${opp.nm}'s campaign is running an ad about your ${C.abs} days away from the ${CHN[pch()||"SH"]} to campaign. It is ${weak(C,me)[0]>.5?"landing":"getting some traction"}.`,why:"Campaigning costs schedule slots; opponents notice when you miss work.",opts:[{id:"ad",l:"Answer with an ad buy"},{id:"town",l:"Explain it at a town hall (1 slot)"},{id:"ign",l:"Ignore it"}],dl:1,pri:4})}
  else if(rnd()<.4&&C.ph=="gen"){const g=GROUPS.filter(g=>G.grp[g[0]].rel>=10&&!(C.eg||[]).includes(g[0]))[0];if(g)post("camp",{key:"eg"+C.id+":"+g[0],race:C.id,sub:"eg",g:g[0],t:`${g[1]} offers its endorsement`,body:`The ${g[1]} will back you publicly and turn out members, and will expect to be heard on its issues afterwards.`,why:"Endorsements help with their members and signal viability, but you become associated with their agenda.",opts:[{id:"yes",l:"Accept"},{id:"no",l:"Politely decline"}],dl:2})}
- else if(opp&&(opp.sc||opp.rsk>.7)&&rnd()<.5){post("camp",{key:"gaf"+C.id+":"+G.n.q,race:C.id,sub:"gaf",t:`${opp.nm} stumbles`,body:`${opp.nm} ${opp.sc?"is dogged by new questions about an ethics probe":"made an off-hand remark that a tracker filmed"}. Your staff asks whether to go after it.`,why:"A contrast ad lands only when the weakness is real; otherwise voters see a cheap shot.",opts:[{id:"ad",l:"Run a contrast ad"},{id:"high",l:"Stay above it"}],dl:1})}}
+ else if(opp&&(opp.sc||opp.rsk>.7)&&rnd()<.5){post("camp",{key:"gaf"+C.id+":"+G.n.q,race:C.id,opp:opp.id,sub:"gaf",t:`${opp.nm} stumbles`,body:`${opp.nm} ${opp.sc?"is dogged by new questions about an ethics probe":"made an off-hand remark that a tracker filmed"}. Your staff asks whether to go after it.`,why:"A contrast ad lands only when the weakness is real; otherwise voters see a cheap shot.",opts:[{id:"ad",l:"Run a contrast ad"},{id:"high",l:"Stay above it"}],dl:1})}}
+// The subject of a pending campaign message is the person in the message,
+ // not whoever happens to lead a poll when the player opens it.
+function campaignMessageOpponent(it,C){
+ if(it.opp==null)return mainOpp(C);
+ const me=G.me,roster=C.ph==="prim"?(me.aff==="I"?[...(C.hop.D||[]),...(C.hop.R||[])]:C.hop[me.p]||[]):[C.nom.D,C.nom.R,C.ind];
+ return roster.find(m=>m&&!m.P&&m.id===it.opp)||null;
+}
 // Use the same eligibility rules for display, reply and deadline resolution.
 function campaignMessageClosed(it,C=G.camp){
  if(it.sub==="ind")return !C||C.dead||G.run==="none"||it.key!=="ind"+C.id||C.ph!=="gen"||C.out!=="primary";
@@ -100,6 +129,7 @@ function campaignMessageClosed(it,C=G.camp){
   const opened=C.log?.find(x=>typeof x.t==="string"&&x.t.startsWith("you open a campaign for "));
   if(opened&&it.q<opened.q)return true;
  }
+ if(it.opp!=null&&["atk","gaf"].includes(it.sub)&&!campaignMessageOpponent(it,C))return true;
  return it.sub==="eg"&&(C.ph!=="gen"||!G.grp?.[it.g]||(C.eg||[]).includes(it.g));
 }
 function campaignAdCost(it,C){
@@ -108,6 +138,8 @@ function campaignAdCost(it,C){
 function campAct(it,oid){if(it.st!=="open")return;const C=G.camp,me=G.me,done=t=>{it.st="done";it.res=t;it.end=G.n.q};
  if(campaignMessageClosed(it,C)){
   done("This campaign message is no longer applicable. No campaign resources or standing changed.");return render()}
+ const options={atk:["ad","town","ign"],eg:["yes","no"],gaf:["ad","high"],ind:["yes","no"]};
+ if(options[it.sub]&&!options[it.sub].includes(oid))return;
  const action=["atk","eg","gaf"].includes(it.sub);
  const ad=action&&oid==="ad"&&it.sub!=="eg"?campaignAdCost(it,C):0;
  if(ad>G.cash&&ad>0){msg="This ad costs "+hqMoney(ad)+". Choose another response or raise funds before the deadline.";return render()}
@@ -121,16 +153,26 @@ function campAct(it,oid){if(it.st!=="open")return;const C=G.camp,me=G.me,done=t=
   else if(oid=="town"){G.cap--;s.fav=cl(s.fav+3.5,-60,60);C.abs=Math.max(0,C.abs-1);done("A town hall softened the attack.")}
   else{s.fav=cl(s.fav-4,-60,60);done("You ignored it; it stuck.")}}
  else if(it.sub=="eg"&&C){if(oid=="yes"){s.end=Math.min(3,s.end+.55);C.eg=(C.eg||[]).concat(it.g);G.grp[it.g].rel=cl(G.grp[it.g].rel+3,-100,100);done(`The ${GNAME(it.g)} endorsed you.`)}else done("You declined.")}
- else if(it.sub=="gaf"&&C){const opp=mainOpp(C);if(oid=="ad"&&opp){G.cash-=ad;buyAds(C,me,ad,"nat");const r=hit(C,me,opp,.9*(1+.25*HQ().com));done(r.back?"The attack looked petty and cost you favorability.":"The ad landed.")}else{s.fav=cl(s.fav+1,-60,60);done("You stayed above it; voters noticed.")}}
+ else if(it.sub=="gaf"&&C){const opp=campaignMessageOpponent(it,C);if(oid=="ad"&&opp){G.cash-=ad;buyAds(C,me,ad,"nat");const r=hit(C,me,opp,.9*(1+.25*HQ().com));done(r.back?"The attack looked petty and cost you favorability.":"The ad landed.")}else{s.fav=cl(s.fav+1,-60,60);done("You stayed above it; voters noticed.")}}
    else if(it.sub=="info")done("Noted. The exchange is part of the campaign story now; its effect shows in the next poll.");
   else done("Noted.");render()}
 // ---- player activities (every one costs money, schedule slots, or both)
 const inC=()=>{const C=G.camp;if(!C||G.run=="none"){msg="Declare a campaign first.";render();return null}if(!inRace(C)){msg="You are no longer in the race.";render();return null}return C};
 const adAmt=(C,t,scope)=>Math.round(TIERS[t]*(C.k=="pres"?(scope&&scope!="nat"?UNT("pres",scope):totPop()*2.5*.3):UNT(contestOffice(C),C.st)));
 const campSlot=C=>{if(G.cap<1){msg="Your schedule is full this quarter.";render();return false}G.cap--;if(pch()&&G.off>=0){C.abs++;}return true};
-function adBuy(kind,t,scope){const C=inC();if(!C)return;const me=G.me,a=adAmt(C,t,scope);if(G.cash<a){msg=`That buy costs $${a}k; you have $${Math.round(G.cash)}k. Fundraise first.`;return render()}
- const target=kind==="rec"?null:mainOpp(C);
- if(kind!=="rec"&&!target){msg="There is no opponent to contrast yet. No money spent.";return render()}
+function campaignAdQuote(C,kind,t,scope,target){
+ if(!["rec","att"].includes(kind)||!Number.isInteger(t)||t<0||t>=TIERS.length||
+   (scope&&scope!=="nat"&&(C.k!=="pres"||!Object.hasOwn(G.S,scope))))return {reason:"Invalid ad buy."};
+ const cost=adAmt(C,t,scope);
+ const reason=!Number.isFinite(cost)||cost<=0?"Invalid ad buy.":
+  kind==="att"&&!target?"There is no opponent to contrast yet. No money spent.":
+  G.cash<cost?`That buy costs $${cost}k; you have $${Math.round(G.cash)}k. Fundraise first.`:"";
+ return {cost,reason};
+}
+function adBuy(kind,t,scope){const C=inC();if(!C)return;
+ const me=G.me,target=kind==="rec"?null:mainOpp(C),offer=campaignAdQuote(C,kind,t,scope,target);
+ if(offer.reason){msg=offer.reason;return render()}
+ const a=offer.cost;
  G.cash-=a;const s=cs(C,me),u=buyAds(C,me,a,scope),th=theme(),mu=1+.25*HQ().com;
  if(kind=="rec"){s.fav=cl(s.fav+4*u*th.cred*mu*(C.k=="pres"&&scope&&scope!="nat"?.3:1),-60,60);msg=`Ad buy ($${a}k) built around ${th.t}${th.kind=="delivered"?", which voters can check":th.kind=="tried"?", though you have little to show for it yet":"; with no record behind it, it barely registers"}.`}
  else{const o=target,r=hit(C,me,o,u*mu);msg=r.back?`The contrast ad ($${a}k) backfired: voters saw no real weakness in ${o.nm}.`:`Contrast ad ($${a}k) on ${o.nm}'s weakness: ${r.w[1]||"their record"}.`}
@@ -163,7 +205,7 @@ function trailShift(b){
  C.log.unshift({q:G.n.q,t:msg});
  render()
 }
-function appear(b){const C=inC();if(!C||!campSlot(C))return;const me=G.me,s=cs(C,me);s.pr[b]=cl(s.pr[b]+.4,0,1);s.nid=cl(s.nid+3,0,100);s.fav=cl(s.fav+1.5,-60,60);let t=`You spent a day with ${BLN[b]}.`;
+function appear(b){if(!["u","s","r"].includes(b))return;const C=inC();if(!C||!campSlot(C))return;const me=G.me,s=cs(C,me);s.pr[b]=cl(s.pr[b]+.4,0,1);s.nid=cl(s.nid+3,0,100);s.fav=cl(s.fav+1.5,-60,60);let t=`You spent a day with ${BLN[b]}.`;
  if(rnd()<.09+(me.rsk-.5)*.1-(HQ().mgr?.05:0)){s.fav=cl(s.fav-6,-60,60);t+=" A stray remark was clipped and circulated; it will cost you.";C.log.unshift({q:G.n.q,t:"a gaffe on the trail hurts you"})}msg=t;render()}
 // a town hall takes up one concern of the district; how it goes depends on what you actually did about it
 function outreach(){const C=inC();if(!C||!campSlot(C))return;const me=G.me,s=cs(C,me),dk=DK.find(x=>x.k==(me.dst&&me.dst.ar))||DK[1],n0=C.th||0,k=dk.pri[n0%dk.pri.length],nm=CATS[k],
@@ -208,12 +250,18 @@ function debateClosed(C){
  return C.debated?"The debate has already taken place.":C.ind===G.me?"Only the two party nominees take part in this debate.":""
 }
 function prepDebate(){const C=inC();if(!C)return;const why=debateClosed(C);if(why){msg=why;return render()}const s=cs(C,G.me);if(s.prep>=2){msg="Your team says you are as ready as you can be.";return render()}if(!campSlot(C))return;s.prep++;msg=`Debate preparation session ${s.prep} of 2 done.`;render()}
-function endTargets(){const me=G.me,C=G.camp,have=C?.cs?.[me.id]?.el||[],out=[];if(G.gov&&!G.gov.P&&G.gov.p==me.p)out.push({id:G.gov.id,nm:G.gov.nm,t:"Governor",v:1.2});
+function endTargets(){const me=G.me,C=G.camp,available=id=>String(endBacking(C,id))!==String(me.id),out=[];if(G.gov&&!G.gov.P&&G.gov.p==me.p)out.push({id:G.gov.id,nm:G.gov.nm,t:"Governor",v:1.2});
  for(const c of CHALL){const l=G.ld[c];if(l){const m=who(l.maj==me.p?l.lead:l.min);if(m&&!m.P)out.push({id:m.id,nm:m.nm,t:`${CHN[c]} ${l.maj==me.p?LEADN[c]:"minority leader"}`,v:.8})}}
- CHALL.flatMap(members).filter(m=>!m.P&&m.p==me.p&&m.rel>=8&&!out.some(o=>o.id==m.id)).sort((a,b)=>b.rel-a.rel).slice(0,2).forEach(m=>out.push({id:m.id,nm:m.nm,t:"Colleague",v:.4}));return out.filter((o,i)=>!have.some(id=>String(id)===String(o.id))&&out.findIndex(x=>x.id===o.id)===i).slice(0,5)}
+ CHALL.flatMap(members).filter(m=>!m.P&&m.p==me.p&&m.rel>=8&&available(m.id)&&!out.some(o=>o.id==m.id)).sort((a,b)=>b.rel-a.rel).slice(0,2).forEach(m=>out.push({id:m.id,nm:m.nm,t:"Colleague",v:.4}));return out.filter((o,i)=>available(o.id)&&out.findIndex(x=>x.id===o.id)===i).slice(0,5)}
 // Same eligibility rule used by the visible endorsement prediction and actual request.
 function endYes(m){const me=G.me;if(endRival(G.camp,m))return false;return m.rel>=15||(m.p==me.p&&m.rel>=3&&Math.abs(m.ideo-me.ideo)<.45&&!(m.fd==0))}
 function endStatus(m){const rival=endRival(G.camp,m);return rival?"already endorsed "+rival.nm:endYes(m)?"would say yes":"unlikely to say yes yet"}
+function endAskH(C,id){
+ const m=who(id),free=m&&m.rel>=30,blocked=!m||endRival(C,m)||(!free&&G.cap<1);
+ const label=free?"Ask · Free":"Ask · 1 slot";
+ const hint=!m?"Unavailable":endRival(C,m)?"Already committed":!free&&G.cap<1?"Your schedule is full this quarter.":free?"A close ally needs no time on your schedule.":"A refusal can cool this relationship.";
+ return '<button type="button" class="s" '+(blocked?"disabled":"")+' onclick="askEnd('+id+')" title="'+hint+'">'+label+'</button>'
+}
 function askEnd(id){const C=inC();if(!C)return;const m=who(id),me=G.me,s=cs(C,me),t=endTargets().find(x=>x.id==id);if(!m||!t)return;const rival=endRival(C,m);if(rival){msg=m.nm+" has already endorsed "+rival.nm+" in this race.";return render()}const free=m.rel>=30;if(!free&&!campSlot(C))return;
  const yes=endYes(m);if(yes){s.end=Math.min(3,s.end+t.v);s.el=(s.el||[]).concat(id);endLedger(C)[id]=me.id;remember(m,"help",2,"endorsed your campaign",0);msg=`${m.nm} endorses you (${t.t}).`}
  else{remember(m,"slight",-.8,"you asked for an endorsement they were unwilling to give",0);msg=`${m.nm} declines to endorse you${m.rel<0?"; the relationship is too strained":"; you have not given them enough reason yet"}.`}render()}
@@ -232,11 +280,11 @@ function applyContest(C,out){const me=G.me,res=C.res,w=res.winner,pl=C.player,wo
  const losers=[C.nom.D,C.nom.R,C.ind].filter(c=>c&&c!==w&&!c.P);
  for(const c of[...C.hop.D,...C.hop.R,C.ind].filter(Boolean)){if(c.P)continue;const x=pool()[c.id];if(x&&x.out&&x.out.how=="candidate"&&c!==w)x.out={q:G.n.q,how:"defeated"};if(c===C.nom.D||c===C.nom.R||c===C.ind){if(c!==w)chron(c,`Lost the race for ${kn(k)}`)}}
  if(pl)endSettle(C,w);
- if(pl)for(const c of losers.concat(C.seat&&!C.seat.P&&C.seat!==w?[C.seat]:[]).concat(w&&!w.P&&!won?[w]:[]))if(c&&!c.P){remember(c,"rival",won?-4:-1,`you ${won?"defeated them":"ran against them"} for ${kn(k)}`,0);c.rv=1}
+ if(pl)for(const c of losers.concat(C.seat&&!C.seat.P&&C.seat!==w?[C.seat]:[]).concat(w&&!w.P&&!won?[w]:[]))if(c&&!c.P){remember(c,"rival",won?-4:-1,`you ${won?"defeated them":"ran against them"} for ${kn(k)}`,0);c.rv=1;c.rvq=G.n.q}
  if(["seat","ss","ush","uss"].includes(k)){seatNow(C);const M=members(C.ch),i=C.seat&&C.seat.P?M.findIndex(m=>m.P):M.indexOf(C.seat),sc=i>=0&&M[i]?M[i]:C.seat,s={st:sc&&sc.st,dist:sc&&sc.dist,cls:sc&&sc.cls,dl:sc&&sc.dl}; // the seat's own record (the player's contest seat is G.me, which carries no state or district)
  
   if(w===C.seat){if(!w.P){w.yrs+=2;w.sc=0}}
-  else if(won){if(G.off==1&&G.gov&&G.gov.P)setExec("gov",mkExec("Governor",me.p,h0().lean),"resigned");/* a governor who wins a seat in Congress leaves the governorship: nobody holds two offices (the party fields a successor) */if(C.seat&&!C.seat.P)retire(C.seat,C.runs===false?"retired":"defeated",C.runs===false?`Left the ${CHN[C.ch]} seat open; ${me.nm} won it`:`Lost the ${CHN[C.ch]} seat to ${me.nm}`);if(C.ch=="SH"){const j=G.leg.indexOf(C.seat);if(j>=0)G.leg[j]=me;G.off=0}else{seatPlayer(C.ch,C.seat);G.off=CHOFF[C.ch]}}
+  else if(won){if(G.off==1&&G.gov&&G.gov.P)setExec("gov",mkExec("Governor",me.p,h0().lean),"resigned");/* a governor who wins a seat in Congress leaves the governorship: nobody holds two offices (the party fields a successor) */if(C.seat&&!C.seat.P)retire(C.seat,C.runs===false?"retired":"defeated",C.runs===false?`Left the ${CHN[C.ch]} seat open; ${me.nm} won it`:`Lost the ${CHN[C.ch]} seat to ${me.nm}`);if(C.ch=="SH"){const j=G.leg.indexOf(C.seat);if(j>=0)G.leg[j]=retainSeatClass(me,C.seat,"SH");G.off=0}else{seatPlayer(C.ch,C.seat);G.off=CHOFF[C.ch]}}
   else if(i>=0){if(C.seat.P)G.off=-1;else retire(C.seat,C.runs===false?"retired":"defeated",C.runs===false?`Left the ${CHN[C.ch]} seat open; ${w.nm} won it`:`Lost the ${CHN[C.ch]} seat to ${w.nm}`);
    // a candidate who already won a seat in the same year's chamber elections cannot hold two: the party fields a newcomer
    const lo=w&&!w.P&&chOf(w)&&chOf(w)!=C.ch&&w.mv!=Y0()?{ch:chOf(w)}:null; /* a state legislator who wins a higher seat leaves the lower one */seatIn(M,i,{w:w&&!w.P&&chOf(w)&&!lo?freshFor(C.ch,s.dl,w.p):w,from:lo},s,C.ch)}

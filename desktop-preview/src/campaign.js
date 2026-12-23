@@ -8,7 +8,7 @@ function tierOf(m){const c=chOf(m);return m.now=="President"?3:m.now=="Governor"
 function retire(m,how,t,now){if(!m||m.P||!m.id)return;if(typeof mdEvent=="function")mdEvent(m,how,chOf(m));m.hi=Math.max(m.hi||0,tierOf(m),now=="Governor"?2:now=="President"?3:0);m.lv=chOf(m)||m.lv;m.out={q:G.n.q,how};if(now)m.now=now;else delete m.now;pool()[m.id]=m;chron(m,t||how);IX=null}
 function reinstate(m){delete pool()[m.id];delete m.out;delete m.now;IX=null;return m}
 function mkExec(now,p,dl){const e=Object.assign(nmem(dl,p),{now,yrs:2+Math.floor(rnd()*6),tm:1,amb:.55+rnd()*.4,hi:now=="President"?3:2});pool()[e.id]=e;return e}
-function heir(o,ch){const ap=ch=='USS'&&o.st==G.home&&G.gov&&G.gov!==o&&!G.gov.P?G.gov.p:o.p,f=freshFor(ch,o.dl,ap);if(ap!=o.p)f.appt=1;if(o.st!==undefined)f.st=o.st;if(o.dist!==undefined)f.dist=o.dist;if(o.cls!==undefined)f.cls=o.cls;return f}
+function heir(o,ch){const ap=ch=='USS'&&o.st==G.home&&G.gov&&G.gov!==o&&!G.gov.P?G.gov.p:o.p,f=freshFor(ch,o.dl,ap);if(ap!=o.p)f.appt=1;if(o.st!==undefined)f.st=o.st;if(o.dist!==undefined)f.dist=o.dist;if(o.cls!==undefined)f.cls=o.cls;const sc=calSeatClass(o,ch);if(sc!==undefined)f.calClass=sc;return f}
 // Strategic entry, for the unknown candidate used when nobody on the rung below wants the race: a seat that favors a
 // party draws that party's experienced figures, while a hopeless seat draws novices (Bond, Fleisher and Talbert 1997;
 // UC Davis 2010 Congressional Election Study). Quality therefore follows party-seat fit, not a flat random draw.
@@ -55,8 +55,8 @@ function nominee(ch,p,s,out){const c=[],bad=x=>x.P||x.mv==Y0()||x==out||conteste
  c.push({w:freshFor(ch,s.dl,p)});if(rnd()<.5)c.push({w:freshFor(ch,s.dl,p)});
  return c.map(x=>[x,primScore(x.w,p)+(x.w.rising && ageOf(x.w)<35 ? .12 : 0)]).sort((a,b)=>b[1]-a[1])[0][0]}
 // A promotion creates a vacancy in the source chamber too. Refresh that chamber once after the move.
-function seatIn(M,i,w,s,ch){const o=w.w;let vacated=null;if(w.from){const L=members(w.from.ch),j=L.indexOf(o);if(j>=0){L[j]=heir(o,w.from.ch);vacated=w.from.ch}chron(o,`Moved up from the ${CHN[w.from.ch]}`)}
- if(pool()[o.id])reinstate(o);o.mv=Y0();M[i]=noUndef(Object.assign(o,s));IX=null;chron(o,w.back?`Comeback: won the ${CHN[ch]} seat`:`Elected to the ${CHN[ch]}`);if(vacated&&vacated!==ch)organize(vacated)}
+function seatIn(M,i,w,s,ch){const o=w.w,sc=calSeatClass(M[i],ch);let vacated=null;if(w.from){const L=members(w.from.ch),j=L.indexOf(o);if(j>=0){L[j]=heir(o,w.from.ch);vacated=w.from.ch}chron(o,`Moved up from the ${CHN[w.from.ch]}`)}
+ if(pool()[o.id])reinstate(o);o.mv=Y0();M[i]=noUndef(Object.assign(o,s));if(sc!==undefined)o.calClass=sc;else delete o.calClass;IX=null;chron(o,w.back?`Comeback: won the ${CHN[ch]} seat`:`Elected to the ${CHN[ch]}`);if(vacated&&vacated!==ch)organize(vacated)}
 function chamberRace(ch,mood,ps,filt){const M=members(ch),t={D:0,R:0},ev=[];let ret=0,def=0,back=0,up=0;
  for(let i=0;i<M.length;i++){const m=M[i];if(m.P||(filt&&!filt(m)))continue;const d=m.p=="D",s={st:m.st,dist:m.dist,cls:m.cls,dl:m.dl},mo=mood(m),pr=retirePr(m),dead=diesIn(m),lead=G.ld[ch]&&(G.ld[ch].lead==m.id||G.ld[ch].min==m.id);
   if(rnd()<pr||dead){const a=nominee(ch,"D",s,m),b=nominee(ch,"R",s,m),x=vs({dl:s.dl,ci:a.w.ideo,oi:b.w.ideo,mood:mo,ps,sD:a.w.cash||30,sR:b.w.cash||30,ex:[]}),w=x.sh>50?a:b;

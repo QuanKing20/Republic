@@ -3,7 +3,7 @@
 // Uses the desktop runtime modules and seeded NPC fixtures; no browser or mocked vote function.
 const fs=require("node:fs"),path=require("node:path"),vm=require("node:vm");
 const root=process.argv[2]||"desktop-preview";
-const modules=["util","data","helpers","politics","congress","office","art","world","mind","campaign"];
+const modules=["util","data","helpers","politics","congress","office","art","world","calendar","mind","campaign"];
 const suite=function suite(){
  const results=[];function test(n,f){try{if(!f())throw Error("assertion failed");results.push([n,true])}catch(e){results.push([n,false,String(e)])}}
  function fixture(st,p,seed,former){

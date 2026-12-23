@@ -2,7 +2,7 @@
 // Office layer: persistent relationships built from remembered behavior, factions, interest groups,
 // substantive amendments, negotiation (deals/commitments), hearings with testimony, inbox, stories, consequences.
 // ---- memory: every relationship is the decayed sum of things that actually happened
-const HL={vote:10,help:12,slight:12,betray:30,kept:20,sw:20,end:12,note:8,met:6};
+const HL={vote:10,help:12,slight:12,betray:30,kept:20,sw:20,end:12,note:8,met:6,breach:14};
 const decay=e=>rPower(.5,(G.n.q-e.q)/(HL[e.k]||10)),wt=e=>e.w*decay(e);
 // the same standing as relOf, without storing it: for screens, which must not change the game
 function relPeek(m){let s=0;for(const e of m.mem||[])s+=wt(e);return cl(Math.round(s),-100,100)}
@@ -13,7 +13,9 @@ function remember(m,k,w,t,b){if(!m||m.P)return;if(!t){if(!w)return;t=w<0?"someth
 const relLbl=m=>m.bt&&m.rel<0?"feels betrayed by you":m.rel>=40?"close ally":m.rel>=15?"friendly":m.rel>-15?(m.mem&&m.mem.length?"cordial":"has not dealt with you"):m.rel>-40?"wary of you":"hostile to you";
 function pub(k,w,t){G.pub=G.pub||[];G.pub.unshift({q:G.n.q,k,w,t});if(G.pub.length>150)G.pub.length=150}
 const appr=()=>cl(Math.round(50+(G.pub||[]).reduce((a,e)=>a+wt(e),0)),5,95);
-const word=()=>{const r=G.rep||{k:0,b:0};return(r.k+1)/(r.k+r.b*2+2)};
+// Standing for keeping promises counts only the last six years (credOf), the same window colleagues use when they decide whether to trust a commitment.
+// The lifetime tally G.rep is kept for the record, but it must not follow a member forever: a record repaired by keeping your word is repaired.
+const word=()=>{const c=credOf();return(c.k+1)/(c.k+c.b*2+2)};
 function digest(t){G.dig=G.dig||[];G.dig.unshift({q:dt(),t});if(G.dig.length>40)G.dig.length=40}
 // ---- people: occupations, factions, objectives
 const facOf=m=>m.p=="D"?(m.ideo<-.62?"prg":m.ideo<-.3?"mnd":"bld"):(m.ideo>.62?"frd":m.ideo>.3?"mnr":"mod");
@@ -93,10 +95,18 @@ function V(m,b,out){const x=bx(b),sp=b.sp;_v=0;_o=out||null;
  if(m.fd!=null&&m.fd==sp.id)add("feud",-.55,"their feud with the sponsor");
  if(sp.id==0&&G.me.exp&&x.iss.has(G.me.exp))add("expert",.15,()=>`your background in ${CATS[G.me.exp]}`);
  if(b.tst&&b.tst[m.id])add("hearing",b.tst[m.id],"testimony at the hearing");
- if(m.rv&&sp.id==0)add("rival",-.5,"their rivalry with you");
+ if(m.rv&&sp.id==0)add("rival",-.5*rivalHeat(m),()=>(m.rel||0)<=-20?"their rivalry with you":"a lingering rivalry from the campaign");
  add("noise",(hn(m.id,b.id)-.5)*.3,"personal judgment");
  return _v}
 const vote=(m,b)=>V(m,b);
+// A rivalry is as hot as the relationship under it. A campaign opponent starts as a rival, but the mark is only a grudge: it cools with the
+// memory behind it (rel), lapses after two years once nothing hostile is left (rivalLapse), and never outlasts a repaired relationship.
+const rivalHeat=m=>cl(.4+Math.max(0,-(m.rel||0))/40,.4,1);
+function rivalLapse(){const open=new Set((G.sx&&sxOpen?sxOpen():[]).filter(s=>s.k=="rvl"&&s.cast&&s.cast.r).map(s=>s.cast.r.id));
+ const all=[...Object.values(pool()),...CHALL.flatMap(members),G.gov,G.prs];
+ for(const m of all){if(!m||!m.rv||m.P||open.has(m.id))continue;
+  if(m.rvq==null){m.rvq=G.n.q;continue}                      // a mark from an older save: its age starts now
+  if(G.n.q-m.rvq>=8&&relOf(m)>-20){m.rv=0;delete m.rvq;chron(m,"The campaign rivalry with the player faded")}}}
 // ---- substantive amendments: each one edits real provisions (never just "scale the whole bill")
 const sc1=(p,f)=>scaleP([p],f)[0];
 function amendOpts(b,P){const s=h0(),o=[],name=p=>D(p,s).replace(/^./,c=>c.toUpperCase()),T=["program","credit","grant","housing","sp","exempt"];
@@ -142,9 +152,12 @@ function promiseAudience(d,m){
 // are the ones whose requests get answered (Harbridge-Yong, Volden and Wiseman on reciprocity in cosponsorship; Thomson et al. 2017 on pledge
 // fulfilment). It decays: only deals closed in the last 24 quarters count, so a broken record can be repaired by keeping your word.
 function credOf(){let k=0,b=0;for(const d of G.dl||[]){if(d.by!="me"||(d.end!=null&&G.n.q-d.end>24))continue;if(d.st=="kept")k++;else if(d.st=="broken")b++}return{k,b,c:(k+1)/(k+b+2)}}
+// A vote trade or a promised signature is a private understanding: colleagues hear of a breach (promiseAudience), but it is not a public scandal.
+// Public pledges to constituents, groups or the electorate keep the full public cost.
+const PRIVDEAL=new Set(["trade","vote","sign","favor"]);
 function closeDeal(d,ok,why){if(d.st!="open")return;d.st=ok?"kept":"broken";d.end=G.n.q;d.why=why||"";const m=d.mid?who(d.mid):null;
  if(d.by=="me"){G.rep=G.rep||{k:0,b:0};if(ok){G.rep.k++;if(m)remember(m,"kept",6,`you kept your word: ${d.t}`,d.bill);pub("kept",.8,`You kept your word: ${d.t}`);digest(`You kept your word: ${d.t}.`)}
-  else{G.rep.b++;if(m)remember(m,"betray",-14,`you broke your word: ${d.t}`,d.bill);pub("betray",-3,`You broke your word: ${d.t}`);
+  else{G.rep.b++;if(m)remember(m,"betray",-14,`you broke your word: ${d.t}`,d.bill);pub(PRIVDEAL.has(d.k)?"breach":"betray",PRIVDEAL.has(d.k)?-1:-3,`You broke your word: ${d.t}`);
    const rum=promiseAudience(d,m);rum.forEach(({x,w})=>remember(x,"slight",w,`heard that you broke your word to ${m?m.nm:"a constituency"}`,d.bill));
    if(d.grp)G.grp[d.grp].rel=cl(G.grp[d.grp].rel-12,-100,100);digest(`You broke a commitment: ${d.t}.${rum.length?` Word reached ${rum.length} politically connected colleague${rum.length===1?"":"s"}.`:" No connected colleague has reacted yet."}`)}}
  else if(m){if(ok){m.kept=(m.kept||0)+1}else{m.wb=(m.wb||0)+1;remember(m,"betray",-8,`broke their promise on your ${d.t}`,d.bill);digest(`${m.nm} broke their commitment to vote for your bill.`)}}}
@@ -255,9 +268,15 @@ function expiredInvitation(it,m){
 function slotInvitation(it){
  return it.k==="ask"&&["mentee","stump","summit","deleg"].includes(it.sub);
 }
+// A compromise applies only to the live Senate text and the proposal the
+// player actually received; a replacement or dead bill cannot be amended.
+function clotureOfferClosed(it,b){if(it.k!=="floor"||it.sub!=="clot")return false;
+ const d=b?.cdoffer;return !b||!G.bills.includes(b)||b.ch!=="USS"||b.st!=="calendar"||b.clo||b.cdeal||b.sp?.id!==0||!d||
+  (it.attempt!=null&&it.attempt!==d.attempt)||(d.base!=null&&d.base!==JSON.stringify(b.ver?.[b.ch]||b.p))}
 function inboxAct(id,oid){const it=G.inbox.find(i=>i.id==id);if(!it||it.st!="open")return;const m=it.mid?who(it.mid):null,b=it.bill?(G.bills.find(x=>x.id==it.bill)||G.done.find(x=>x.id==it.bill)||(G.arch||[]).find(x=>x.id==it.bill)):null;let res="";
  const done=t=>{it.st="done";it.res=t||res;it.end=G.n.q};
  const pending=b&&G.bills.includes(b)&&["committee","calendar","conference"].includes(b.st);
+ if(clotureOfferClosed(it,b)){done("That cloture compromise is no longer available.");msg=it.res;return render()}
  if((it.k==="vote"&&(!pending||b.st!=="calendar"||pch()!==b.ch||it.ch&&it.ch!==b.ch))||
     (it.k==="ask"&&it.sub==="trade"&&(!pending||!m||m.P||m.out?.how==="died"||pch()!==b.ch||it.ch&&it.ch!==b.ch))||
     (it.k==="grp"&&(!pending||!G.grp[it.g]||pch()!==b.ch||it.ch&&it.ch!==b.ch))){
@@ -346,7 +365,7 @@ function expireInbox(){staleInbox();const said=[];
   else if(it.k=="hear"){it.res="Your staff chose the witnesses."}
   else if(it.k=="vote"){it.res=b?`You left the vote on ${bt} to your own judgment; the roll call records it as you would have voted.`:"You left the vote to your own judgment; the roll call records it."}
   else if(it.k=="obj"){it.res=b?`You filed no objection to ${bt}; the chair goes ahead and the markup stays on the calendar.`:"You filed no objection; the chair goes ahead."}
-  else if(it.k=="floor"){it.res=b?`You let ${bt} ride; the floor vote is held on the schedule you left it with.`:"You let it ride; the vote is held on schedule."}
+  else if(it.k=="floor"){if(clotureOfferClosed(it,b)){it.res="That cloture compromise is no longer available.";continue}it.res=b?`You let ${bt} ride; the floor vote is held on the schedule you left it with.`:"You let it ride; the vote is held on schedule."}
   else if(it.k=="fail"){it.res=b?`You did not act on ${bt}. It stays dead, and the failure stays on your record.`:"You did not act, and the failure stays on your record."}
   else if(it.k=="carry"){it.res=b?`You did not take up carrying ${bt}; it stays with its sponsor.`:"You left the bill with its sponsor."}
   else if(it.k=="sign"){it.res=b?`You did not decide on ${bt} in time; it is signed or vetoed under the ordinary rule, and the record shows it as yours.`:"You did not decide in time; the ordinary rule decides."}
@@ -670,7 +689,7 @@ function officeTick(){if(G.off<0)G.inbox.forEach(i=>{if(i.st=="open"&&OFFK.inclu
  const h=h0(),old=h.hist[h.hist.length-5]||h.hist[0],bump={hou:h.h-old[4],wel:(h.pov-old[3])/2,inf:h.u-old[0]};
  for(const k of Object.keys(CATS))G.sal[k]=cl((G.sal[k]||0)*.85+Math.max(0,bump[k]||0)*1.2+(k=="hou"&&h.h>6?.15:0)+(k=="wel"&&h.pov>14?.15:0)+(k=="inf"&&h.u>6.5?.2:0),0,3);
  for(const b of G.bills)if(b.sp.id==0)b.att=(b.att||0)*.6;
- objTick();pledgesDue();lawReview();npcLawReview();npcLawTwelve();expireInbox();storyTick();
+ objTick();pledgesDue();rivalLapse();lawReview();npcLawReview();npcLawTwelve();expireInbox();storyTick();
  if(G.off>=0){genAsk();wrAsk();genCon();genGrp()}else genOut()
  const gm=members("SH").filter(m=>!m.P);if(pch()&&G.cm[pch()])for(const c of G.cm[pch()])if(c.chair==0)milestone("chair"+c.id,`You became chair of the ${c.nm} Committee`);
  if(G.ld[pch()]&&G.ld[pch()].lead==0)milestone("leader","You were chosen to lead your chamber");

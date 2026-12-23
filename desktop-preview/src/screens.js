@@ -160,12 +160,13 @@ function itemH(it){const m=it.mid?who(it.mid):null,left=it.due-G.n.q;
  // An action that needs an office is not offered to someone who holds none (inboxAct refuses it too).
  const campaign=it.k==="camp",stale=campaign&&campaignMessageClosed(it);
  const ad=campaign&&!stale&&["atk","gaf"].includes(it.sub)?campaignAdCost(it,G.camp):null;
- const closed=stale||expiredInvitation(it,m),full=!closed&&slotInvitation(it)&&G.cap<1;
+ const clot=it.k==="floor"&&it.sub==="clot"&&clotureOfferClosed(it,G.bills.find(b=>b.id===it.bill));
+ const closed=stale||clot||expiredInvitation(it,m),full=!closed&&slotInvitation(it)&&G.cap<1;
  const outside=it.k==="con"&&G.off<0;
  const opts=closed?[{id:"dismiss",l:"Dismiss"}]:it.opts.filter(o=>!(outside&&(o.id==="help"||o.id==="pledge")));
  return`<div class="it" style="border-left-color:${KT[it.k]||"var(--br)"}"><div class="row"><span class="pf" style="gap:10px;align-items:flex-start">${m?`<button class="lnk" onclick="openPro(${m.id})" aria-label="Open profile">${portrait(m,40)}</button>`:""}<span><small class="tag">${KIND[it.k]||"Note"}</small><b>${esc(it.t)}</b></span></span><small class="m">${left<=0?"decide this quarter":left==1?"by next quarter":left+" quarters left"}</small></div>
  <p>${esc(it.body)}</p>${m?`<small class="m">${esc(m.job)} · ${relLbl(m)}${m.rv?" · your rival":""}</small>`:""}${it.why?`<p class="why"><b>Why it matters:</b> ${esc(it.why)}</p>`:""}
- ${stale?'<p class="m">This campaign request no longer applies. Dismiss it at no cost.</p>':closed?'<p class="m">This invitation is no longer available. Dismissing it has no cost.</p>':full?'<p class="m">Your schedule is full. You can still choose a free response.</p>':""}
+ ${stale?'<p class="m">This campaign request no longer applies. Dismiss it at no cost.</p>':clot?'<p class="m">This cloture compromise no longer applies. Dismiss it at no cost.</p>':closed?'<p class="m">This invitation is no longer available. Dismissing it has no cost.</p>':full?'<p class="m">Your schedule is full. You can still choose a free response.</p>':""}
  ${outside&&opts.length<it.opts.length?'<p class="m">Casework and legislative pledges require elected office.</p>':""}
  ${ad!=null?`<p class="m">Campaign funds ${hqMoney(G.cash)} · Ad cost ${hqMoney(ad)}${G.cash<ad?" · Insufficient funds":""}${it.sub==="atk"&&G.cap<1?" · No town hall slots":""}</p>`:""}
  <div>${opts.map((o,i)=>{
@@ -428,7 +429,7 @@ function officeStandingH(ap,w){
  return`<section class="c office-standing"><h3>Political standing</h3>
   <div class="office-standing-grid">
    <div><small>Name recognition</small><b>${Math.round(nid)}%</b><span class="office-meter" aria-hidden="true"><i style="width:${cl(nid,0,100)}%"></i></span></div>
-   <div><small>Your word</small><b>${G.rep.k+G.rep.b?Math.round(w*100)+"%":"—"}</b><span>${G.rep.k+G.rep.b?`${G.rep.k} kept · ${G.rep.b} broken`:"no promises made yet"}</span></div>
+   <div data-t="Your standing counts promises closed in the last six years. Older ones are forgiven, so a record can be repaired by keeping your word."><small>Your word</small><b>${G.rep.k+G.rep.b?Math.round(w*100)+"%":"—"}</b><span>${G.rep.k+G.rep.b?`${G.rep.k} kept · ${G.rep.b} broken`:"no promises made yet"}</span></div>
    <div><small>Track record</small><b>${sg(G.trk||0)}</b><span>${(G.trk||0)>1?"seen as effective":(G.trk||0)<-1?"failures noticed":"not yet established"}</span></div>
   </div>
   <p class="m office-drivers">${drv.length?`What moves it: ${drv.map(x=>`${esc(OFFICE_DRIVER[x[0]]||x[0])} ${sg(x[1])}`).join(" · ")}.`:"No record yet. Your first votes and promises will shape it."}</p></section>`}

@@ -35,44 +35,54 @@ const filingSoon=()=>{const l=filingLeft();return l!=null&&l>=0&&l<=4};
 const GRD_WHY="A first-time candidate has to qualify for the ballot. The rule is legal and local: some states ask for a filing fee, some for a petition, some allow either. Doing the work yourself builds name recognition and an organization; a petition firm is faster, and voters notice paid circulators. About one name in five is ruled invalid, so a cushion matters.";
 // Candidate field actions share one projection with the spending path.
 const grWalkYield=org=>Math.round(22+org*1.4);
+const grTeamYield=org=>Math.round(org*3.2),grRallyYield=org=>Math.round(30+org*2);
 function grFieldMoves(){
  const org=oo().org;
  return [
   ["walk","Door to door",grWalkYield(org),1,0,"Build recognition and recruit locally."],
-  ["rally","Petition rally",Math.round(30+org*2),1,1,org>=40?"Volunteer team at capacity.":"Grow your volunteer team.",org>=40?0:Math.min(1,40-org)],
-  ["vol","Volunteer teams",Math.round(org*3.2),1,0,"Send your team across the district."],
+  ["rally","Petition rally",grRallyYield(org),1,1,org>=40?"Volunteer team at capacity.":"Grow your volunteer team.",org>=40?0:Math.min(1,40-org)],
+  ["vol","Volunteer teams",grTeamYield(org),1,0,"Send your team across the district."],
   ["firm","Petition firm",60,0,6,"Save time but lose favorability."]
  ].map(([id,title,n,slots,cash,note,growth])=>{
   const lock=id==="vol"&&org<4?"Needs 4 volunteers":G.cap<slots?"Schedule full":G.cash<cash?"Need "+balMon(cash-G.cash)+" more":"";
   return {id,title,n,slots,cash,note,lock,growth}
  })
 }
-// Project only the current quarter. Each walk recruits before the next shift.
+// Compare legal shifts in order. Recruit between shifts, pay a firm only for the
+// remaining gap. Prefer the lowest cash cost, then the fewest schedule slots.
+function grFieldRoute(gap){
+ const cap=Math.min(8,Math.floor(G.cap)),ids=[];
+ let best=null;
+ function visit(org,remaining,spent){
+  const firms=Math.max(0,Math.ceil(remaining/60)),cash=spent+6*firms;
+  if(cash<=G.cash&&(!best||cash<best.cash||cash===best.cash&&ids.length<best.ids.length))
+   best={cash,ids:ids.slice(),firms};
+  if(remaining<=0||ids.length>=cap||(best&&(spent>best.cash||spent===best.cash&&ids.length+1>=best.ids.length)))return;
+  function shift(id,n,growth,cost){
+   if(spent+cost>G.cash)return;
+   ids.push(id);
+   visit(Math.min(40,org+growth),remaining-n,spent+cost);
+   ids.pop()
+  }
+  shift("walk",grWalkYield(org),.6,0);
+  if(org>=4)shift("vol",grTeamYield(org),.4,0);
+  shift("rally",grRallyYield(org),1,1)
+ }
+ visit(oo().org,gap,0);
+ return best
+}
 function grFieldPlan(gap,moves){
- const walk=(shifts,org=oo().org)=>{
-  let n=0;
-  for(let i=0;i<shifts;i++){n+=grWalkYield(org);org=Math.min(40,org+.6)}
-  return n
- };
- const rally=moves.find(m=>m.id==="rally");
- const short=gap-walk(Math.max(0,Math.floor(G.cap)));
- if(G.cap<1)return "No slots left this quarter.";
- if(short<=0){
-  let shifts=1;
-  while(shifts<G.cap&&walk(shifts)<gap)shifts++;
-  return `Door to door can finish in ${shifts} slot${shifts===1?"":"s"} without spending money.`
- }
- if(!rally.lock){
-  const org=Math.min(40,oo().org+rally.growth);let n=rally.n,extra=0;
-  while(n<gap&&extra<G.cap-1){extra++;n=rally.n+walk(extra,org)}
-  if(n>=gap)return `Walking alone leaves you ${short} short. A rally${extra?" and "+extra+" walking shift"+(extra===1?"":"s"):""} can finish this quarter.`
- }
- return `Walking alone leaves you ${short} short this quarter.`
+ const plan=grFieldRoute(gap);
+ if(!plan)return (G.cap<1?"No slots left. ":"")+"You can’t finish this quarter with the time and cash available.";
+ const steps=plan.ids.map(id=>moves.find(m=>m.id===id).title);
+ if(plan.firms)steps.push("Petition firm"+(plan.firms>1?" × "+plan.firms:""));
+ const n=plan.ids.length;
+ return "Finish this quarter for "+(plan.cash?balMon(plan.cash):"free")+" in "+n+" slot"+(n===1?"":"s")+". "+steps.join(" → ")+(plan.firms?". Paid collectors lower favorability.":".")
 }
 function grPetitionH(){
  if(!grCit())return "";
- const {b,have}=balRoute("seat"),need=b.sig;
- if(!need||G.run==="seat")return "";
+ const {b,have,route}=balRoute("seat"),need=b.sig;
+ if(!need||route==="filed"||G.run==="seat")return "";
  const left=filingLeft(),gap=Math.max(0,need-have),pct=Math.min(100,100*have/need);
  const timing=left==null||left<0?"Filing closed":left===0?"Last quarter to file":"File by Q1 "+NEXTY();
  const moves=grFieldMoves();
@@ -93,15 +103,15 @@ function grPetitionH(){
   <div class="fd-line" role="status"><strong>${have} / ${need}</strong><span>${gap?gap+" still needed":"Target reached"}</span></div>
   <div class="fd-track" role="progressbar" aria-label="Valid signatures" aria-valuenow="${Math.min(have,need)}" aria-valuemax="${need}"><div style="width:${pct}%"></div></div>
   <div class="fd-res">${G.cap} slots · ${balMon(G.cash)} · ${Math.floor(oo().org)} volunteers</div>
-  ${gap?`<div class="fd-plan">${grFieldPlan(gap,moves)}</div><div class="fd-grid">${moves.map(row).join("")}</div>`:`<p>You have enough signatures. Review the office requirements before filing.</p>`}
-  <div class="fd-foot">Valid candidate signatures only. ${b.fee?"You may instead pay "+balMon(b.fee)+" at filing. ":""}${b.v?"":"This state uses an estimated game rule."}</div>
+  ${left==null||left<0?'<p class="fd-plan">Collection is closed for this election.</p>':gap?`<div class="fd-plan">${grFieldPlan(gap,moves)}</div><div class="fd-grid">${moves.map(row).join("")}</div>`:`<p>You have enough signatures. Review the office requirements before filing.</p>`}
+  <div class="fd-foot">Valid candidate signatures only. ${left!=null&&left>=0&&b.fee?"You may instead pay "+balMon(b.fee)+" at filing. ":""}${b.v?"":"This state uses an estimated game rule."}</div>
  </section>`
 }
 function grPetition(oid){
  if(!grCit()||!grSigNeed())return;
  const left=filingLeft();
  if(left==null||left<0){msg="The filing period is closed.";return render()}
- if(G.run==="seat"||petHave("seat")>=grSigNeed())return;
+ if(G.run==="seat"||petHave("seat")>=grSigNeed()||balRoute("seat").route==="filed")return;
  const m=grFieldMoves().find(x=>x.id===oid);
  if(!m)return;
  const g=grS();

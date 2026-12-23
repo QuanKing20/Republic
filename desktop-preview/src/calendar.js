@@ -19,12 +19,17 @@ const calOn=()=>!!(G&&G.cal);
 const calLegacy=()=>!!(G&&G.cal===1);
 function calOf(st){const lo=CAL_LOW4[st]?[4,CAL_LOW4[st]]:CAL_LOWODD.includes(st)?[2,"o"]:[2,"e"],up=calLegacy()&&CAL_LEG[st]?CAL_LEG[st]:CAL_UP2.includes(st)?[2,"e"]:CAL_UPALL[st]?[4,CAL_UPALL[st]]:[4,"s"],gv=CAL_GOV2.includes(st)?[2,"e"]:[4,CAL_GODD[st]||(CAL_GP.includes(st)?"p":"m")];return{lo,up,gv,odd:CAL_ODD.includes(st)}}
 // the class (0 or 1) of a seat in a staggered chamber: fixed by the member's id and the state
-const calCls=(m,st)=>(((m&&m.id)|0)+(st||G.home).charCodeAt(1))&1;
+// Untagged careers keep the class already implied by the current seat holder.
+// Once that NPC seat changes hands, retain its class instead of recalculating from the new identity.
+const calCls=(m,st)=>m&&(m.calClass===0||m.calClass===1)?m.calClass:(((m&&m.id)|0)+(st||G.home).charCodeAt(1))&1;
+function calSeatClass(m,ch){if(!calOn()||(ch!=="SH"&&ch!=="SS"))return undefined;const c=calOf(G.home);return (ch==="SH"?c.lo:c.up)[1]==="s"?calCls(m,G.home):undefined}
+// Transfer the calendar identity of the seat, not of its incoming occupant.
+function retainSeatClass(target,source,ch){const sc=calSeatClass(source,ch);if(sc===undefined)delete target.calClass;else target.calClass=sc;return target}
 const calPat=(p,yr,cls)=>p=="e"?yr%2==0:p=="m"?yr%4==2:p=="p"?yr%4==0:p=="o"?yr%2!=0:p=="o3"?yr%4==3:p=="o1"?yr%4==1:yr%2!=0?false:(cls==0?yr%4==0:yr%4==2);
 // does this state hold any state-level election in the odd-numbered year yr? (federal races are never held in odd years)
 const calOdd=(st,yr)=>{if(!calOn()||yr%2==0)return false;const c=calOf(st);return calPat(c.lo[1],yr,0)||calPat(c.up[1],yr,0)||calPat(c.gv[1],yr,0)};
 // is this member's seat on the ballot in yr? (legacy calendar: House every even year, Senate in presidential years)
-function seatUpC(st,ch,yr,m){if(!calOn())return ch=="SS"?yr%4==0:true;const c=calOf(st),p=ch=="SS"?c.up[1]:c.lo[1];return calPat(p,yr,calCls(m,st))}
+function seatUpC(st,ch,yr,m){if(!calOn())return ch=="SS"?yr%4==0:true;const c=calOf(st),p=ch=="SS"?c.up[1]:c.lo[1];const actual=m===G.me&&ch==="SS"&&G.off===3?(G.sen.find(x=>x.P)||m):m;return calPat(p,yr,calCls(actual,st))}
 // does the chamber hold any election in yr?
 function chUpC(st,ch,yr){if(!calOn())return ch=="SS"?yr%4==0:true;const c=calOf(st),p=ch=="SS"?c.up[1]:c.lo[1];return p=="s"?yr%2==0:calPat(p,yr,0)}
 function govUpC(st,yr){if(!calOn())return yr%4==2;return calPat(calOf(st).gv[1],yr,0)}
