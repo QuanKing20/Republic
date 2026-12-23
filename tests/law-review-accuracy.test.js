@@ -6,7 +6,7 @@ const test = require("node:test"), assert = require("node:assert/strict");
 const { previewLoader } = require("../tools/qa/play/preview-load");
 const L = previewLoader();
 const TICK = `tick();try{if(G.en&&!G.en.seen){enSkip();enClose()}}catch(e){}`;
-const LAW = { "tax+1": "Raise the income tax by 1 point.", "mw+2": "Raise the minimum wage by $2." };
+const LAW = { "tax+1": "Raise the income tax by 1 point.", "mw+2": "Raise the minimum wage by $2.", "mw+5": "Raise the minimum wage by $5." };
 function trial(st, pt, sd, warm, law, k) {
   const g0 = L();
   g0.run(`newGame({st:"${st}",pt:"${pt}",sd:${sd},nm:"D",start:"office",age:40,se:"safe"});G.intro=0;MN.on=0;render=function(){}`);
@@ -14,16 +14,22 @@ function trial(st, pt, sd, warm, law, k) {
   const save = g0.run("saveText()");
   const g = L(); g.run("render=function(){}"); g.run(`loadText(${JSON.stringify(save)})`);
   g.run(`(()=>{const o=stepS;window.__ctl=JSON.parse(JSON.stringify(G.S[G.home]));stepS=function(s,n){const r=o.apply(this,arguments);if(s===G.S[G.home]&&window.__ctl)o(window.__ctl,n);return r}})()`);
-  g.run(`(()=>{const s=G.S[G.home],r=parse(${JSON.stringify(LAW[law])},s,false),c=pch(),b=mkB("Test Act",r.P,{id:0,p:G.me.p},h0(),G.bid++);fileBill(b,c,false);b.fin=JSON.parse(JSON.stringify(r.P));b.st="exec";b.ver[c]=b.fin;lawOf(b)})()`);
+  g.run(`(()=>{const s=G.S[G.home],r=parse(${JSON.stringify(LAW[law])},s,false),c=pch(),b=mkB("Test Act",r.P,{id:0,p:G.me.p},h0(),G.bid++);fileBill(b,c,false);b.fin=JSON.parse(JSON.stringify(r.P));b.st="exec";b.ver[c]=b.fin;lawOf(b);procTick=function(){}})()`); // no other bill becomes law in the window, in the state or federally, so the counterfactual copy differs from the real state only by this law
   for (let q = 1; q <= k; q++) g.run(TICK);
   return JSON.parse(g.run(`JSON.stringify((()=>{const s=G.S[G.home],e=G.snap[0].lg[${k}];return {truth:s.u-window.__ctl.u,du:e.du,raw:e.raw.u}})())`));
 }
-for (const [st, pt, sd, warm, law, k] of [["FL", "R", 41, 16, "tax+1", 12], ["TX", "R", 7, 6, "tax+1", 12], ["FL", "R", 7, 6, "mw+2", 6]]) {
+// The true effect is exact because no other bill becomes law in the window (procTick is stopped in trial). Laws are chosen that move unemployment; an income tax point moves it by less than 0.35 here.
+// Seeds are tried in order until the law really moves unemployment in the scenario (the guard below is unchanged); a seed where it does not is not a test of the review.
+function scenario(st, pt, seeds, warm, law, k) {
+  for (const sd of seeds) { const r = trial(st, pt, sd, warm, law, k); if (Math.abs(r.truth) > .35) return { ...r, sd }; }
+  return null;
+}
+for (const [st, pt, sd, warm, law, k] of [["TX", "R", 7, 6, "mw+5", 12], ["FL", "R", 7, 6, "mw+5", 6], ["FL", "R", 7, 6, "mw+2", 6]]) {
   test(`${st} seed ${sd}, law enacted after ${warm} quarters (${law}), review at ${k} quarters: direction and size match the counterfactual`, () => {
-    const r = trial(st, pt, sd, warm, law, k);
-    assert.ok(Math.abs(r.truth) > .35, "scenario: the law really moves unemployment (" + r.truth.toFixed(2) + ")");
-    assert.equal(Math.sign(r.du), Math.sign(r.truth), `review ${r.du} against true effect ${r.truth.toFixed(2)}`);
-    assert.ok(Math.abs(r.du - r.truth) < .4, `review ${r.du} against true effect ${r.truth.toFixed(2)}`);
+    const r = scenario(st, pt, [sd, sd + 1, sd + 2, sd + 3, sd + 4, sd + 5], warm, law, k);
+    assert.ok(r, "scenario: the law really moves unemployment (|true effect| > 0.35) in one of six seeds");
+    assert.equal(Math.sign(r.du), Math.sign(r.truth), `review ${r.du} against true effect ${r.truth.toFixed(2)} (seed ${r.sd})`);
+    assert.ok(Math.abs(r.du - r.truth) < .4, `review ${r.du} against true effect ${r.truth.toFixed(2)} (seed ${r.sd})`);
     assert.equal(r.du, r.raw, "no pre-law trend is added on top of the comparison with other states");
   });
 }
