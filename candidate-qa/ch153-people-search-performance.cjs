@@ -220,6 +220,32 @@ const median = a => { const s = [...a].sort((x, y) => x - y); return +s[Math.flo
     assert.ok(Math.abs(dossier.esc.y - dossier.esc.yBefore) <= 2, `Escape close keeps the roster scroll position (${dossier.esc.y} vs ${dossier.esc.yBefore})`);
     assert.equal(dossier.esc.focusRow, String(dossier.id), "Escape close returns focus to the colleague row");
     assert.equal(dossier.esc.rows, 435, "Escape close keeps all 435 rows");
+    // Choosing a second colleague while a dossier is open swaps the dossier in place: one drawer,
+    // new glance, mark moves, roster and scroll stay put, focus follows the chosen row.
+    const switching = await p.evaluate(async () => {
+      const fp = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
+      const scroller = () => document.querySelector(".shell > .main"), rows = document.querySelectorAll(".r80-row");
+      const a = Number(rows[10].dataset.r80Row), b = Number(rows[11].dataset.r80Row);
+      rows[10].click(); await fp();
+      const y = scroller().scrollTop;
+      rows[11].click(); await fp();
+      const ae = document.activeElement, drawer = document.querySelector(".r80-doss .drawer"), hint = document.querySelector(".r80-nodoss");
+      const res = { a, b, scrollDelta: Math.abs(scroller().scrollTop - y), drawers: document.querySelectorAll(".r80-doss .drawer").length, glance: drawer ? drawer.querySelector(".r80-glance")?.getAttribute("data-r80-glance") : null, role: drawer ? drawer.getAttribute("role") : null, label: drawer ? drawer.getAttribute("aria-label") : null, aOn: document.querySelector(`[data-r80-row="${a}"]`).classList.contains("on"), bOn: document.querySelector(`[data-r80-row="${b}"]`).classList.contains("on"), bPressed: document.querySelector(`[data-r80-row="${b}"]`).getAttribute("aria-pressed"), focusRow: ae && ae.getAttribute && ae.getAttribute("data-r80-row"), hintHidden: hint ? hint.hidden : null, rows: document.querySelectorAll(".r80-row").length, mode: document.querySelector('[data-r80-dyn="doss"]').dataset.mode };
+      const x = document.querySelector(".r80-doss .drawer .x"); if (x) { x.click(); await fp(); }
+      return res;
+    });
+    assert.equal(switching.drawers, 1, "switching colleague keeps one pinned drawer");
+    assert.equal(switching.glance, String(switching.b), "switching colleague shows the new glance");
+    assert.equal(switching.role, "region", "the pinned dossier stays a region");
+    assert.ok(/^Pinned dossier: /.test(switching.label || ""), `the pinned dossier label names the person (${switching.label})`);
+    assert.equal(switching.aOn, false, "the first colleague is no longer marked selected");
+    assert.equal(switching.bOn, true, "the second colleague is marked selected");
+    assert.equal(switching.bPressed, "true", "the second colleague is pressed");
+    assert.equal(switching.focusRow, String(switching.b), "focus follows the second colleague");
+    assert.ok(switching.scrollDelta <= 2, `switching colleague keeps the roster scroll (delta ${switching.scrollDelta})`);
+    assert.equal(switching.hintHidden, true, "switching colleague keeps the hint hidden");
+    assert.equal(switching.rows, 435, "switching colleague keeps all 435 rows");
+    assert.equal(switching.mode, "drawer", "the dossier slot stays in drawer mode after switching");
     // An open dossier stays visible when the roster is sorted; the hint stays hidden and the
     // selected row keeps its mark.
     const keepOpen = await p.evaluate(async () => {
@@ -282,7 +308,7 @@ const median = a => { const s = [...a].sort((x, y) => x - y); return +s[Math.flo
     assert.deepEqual(errors, [], "no page errors");
     const receipt = { schema: "republic.ch153.people-search-performance/1", root, viewport: "1440x900", typing, medianKeyPaintMs: median(typing.keyTimes), clearPaintedMs: tClear, sortClick: sort2, partyD: partyD2, partyAll: partyAll2, endFocus, filtered, clearEmpty, clearBar, dossier, keepOpen, chamber, saveRngParity: true, errors };
     if (out) { fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, JSON.stringify(receipt, null, 2) + "\n"); }
-    console.log("PASS", JSON.stringify({ medianKeyPaintMs: receipt.medianKeyPaintMs, keyTimes: typing.keyTimes, settleAfterLastKey: typing.settleAfterLastKey, clearPaintedMs: tClear, sortClick: { first: sort2.first, total: sort2.total, atPaint: sort2.atPaint, focus: sort2.focus }, partyD: { first: partyD2.first, total: partyD2.total, rows: partyD2.rows }, partyAll: { first: partyAll2.first, total: partyAll2.total }, filteredRows: filtered.rows, clearEmptyFocus: clearEmpty.focusRow, clearBarFocus: clearBar.focusText, dossier: { openMs: dossier.opened.ms, openY: dossier.opened.y, closeMs: dossier.closed.ms, closeY: dossier.closed.y, closeFocus: dossier.closed.focusRow, escFocus: dossier.esc.focusRow }, keepOpen: { rows: keepOpen.rows, drawer: keepOpen.drawer, hintHidden: keepOpen.hintHidden, focusCol: keepOpen.focusCol }, chamber: { shFirst: chamber.sh.first, shFocus: chamber.sh.focusText, houseFirst: chamber.house.first, houseFocus: chamber.house.focusText }, saveRngParity: true, errors }));
+    console.log("PASS", JSON.stringify({ medianKeyPaintMs: receipt.medianKeyPaintMs, keyTimes: typing.keyTimes, settleAfterLastKey: typing.settleAfterLastKey, clearPaintedMs: tClear, sortClick: { first: sort2.first, total: sort2.total, atPaint: sort2.atPaint, focus: sort2.focus }, partyD: { first: partyD2.first, total: partyD2.total, rows: partyD2.rows }, partyAll: { first: partyAll2.first, total: partyAll2.total }, filteredRows: filtered.rows, clearEmptyFocus: clearEmpty.focusRow, clearBarFocus: clearBar.focusText, dossier: { openMs: dossier.opened.ms, openY: dossier.opened.y, closeMs: dossier.closed.ms, closeY: dossier.closed.y, closeFocus: dossier.closed.focusRow, escFocus: dossier.esc.focusRow }, switching: { drawers: switching.drawers, focusRow: switching.focusRow === String(switching.b), scrollDelta: switching.scrollDelta }, keepOpen: { rows: keepOpen.rows, drawer: keepOpen.drawer, hintHidden: keepOpen.hintHidden, focusCol: keepOpen.focusCol }, chamber: { shFirst: chamber.sh.first, shFocus: chamber.sh.focusText, houseFirst: chamber.house.first, houseFocus: chamber.house.focusText }, saveRngParity: true, errors }));
   } finally {
     await ctx.close(); await browser.close(); await new Promise(r => server.server.close(r));
   }
