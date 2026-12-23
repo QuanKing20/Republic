@@ -54,3 +54,11 @@ Exact #633 head d2c352e30c5c89afb9363078b2d585ed7a66228c, hosted run 51329886912
 - Local combined 80-quarter natural career replay passed OH, TX, NE, NV, totaling 320 distinct quarters (8-quarter deterministic checkpoint repetitions). Save sizes 4.14–4.53MB at Q80. Local VM timing is not a GPU benchmark.
 - A final-eligible urgent item already present when the year button is clicked now stops before any time passes. The one-quarter action remains a deliberate skip. 5/5 new preflight tests (4/5 before); earlier advance-summary 8/8 and deadline tests remain green.
 - Large Lawbook experiment: materialize only the selected detail while indexing exactly the old search text; all law rows remain available. Browser benchmark checks 240-law search/status/selection, visible content, controls, save/RNG parity, no-match, and live DOM counts side-by-side with the eager control. Do not claim measured browser improvement until this gate completes.
+
+## Rate overlap follow-up and qualification
+- Hosted 51332554011 (third checkpoint) and 51333124649 (combined #633 merge) completed simulation, desktop, and durability successfully.
+- All 50 states completed local 12-quarter natural-career/replay checks (600 distinct quarters, 100 checkpoints; 6-quarter replay comparisons). The 80-quarter stress and 50-state sweep ran against the combined head and did not exercise year-button UI.
+- The 240-law paired eager/lazy browser gate passed on 429ead51 / run 51333960248, including exact visible state, search/filter/selection, controls, saves and RNG.
+- Existing fiscal policy can lower defense spending below the legislative floor. Preserve the actual prior defense index and prevent a cut from increasing it. 18/18 focused cases (4/18 baseline).
+- Shared state-tax and wage bounds now apply on activation and reversal, including overlapping laws. 22/22 tests covering four tax types, wage boundaries, actual court suspension/restoration, save/load, ordinary controls, and legacy outside-range data. Earlier 16-case subset was 6/16 before correction. Existing 72/72 clamps, 32/32 wage, 16/16 absolute, 18/18 unchanged court, 24/24 federal-tax and 11/11 refile tests passed.
+- Unclipped-policy 48 snapshot hash remains identical to baseline; realism 8/8 passed. Final exact-head hosted gates pending.

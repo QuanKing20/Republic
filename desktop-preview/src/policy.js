@@ -32,20 +32,30 @@ function boundedReceipt(it,key,clipped,value){
  else if(it.rt)delete it.rt[key];
 }
 const boundedUndo=(it,key,fallback)=>Number.isFinite(it.rt?.[key])?it.rt[key]:fallback;
+// Rate bounds also apply when a provision expires or is repealed. Preserve
+// a legitimate historical outside-range starting value without forcing any
+// new change farther away from the permitted range.
+const rateRange=p=>p.t==="mw"?MW_POLICY_RANGE:(STATE_TAX_POLICY_RANGE[p.k]||[0,Infinity]);
+function rateActivationBounds(it,before,lo,hi){
+ boundedReceipt(it,"activationMin",before<lo,before);boundedReceipt(it,"activationMax",before>hi,before);
+}
+function apStateRate(s,it,sg){
+ const p=it.p,mw=p.t==="mw",before=mw?s.mw:s.tx[p.k],key=mw?"boundedDelta":"taxDelta";
+ let [lo,hi]=rateRange(p),target;
+ if(sg<0){
+  lo=Math.min(lo,before,boundedUndo(it,"activationMin",lo));hi=Math.max(hi,before,boundedUndo(it,"activationMax",hi));
+  target=before-boundedUndo(it,"absoluteDelta",boundedUndo(it,key,p.d));
+ }else{
+  rateActivationBounds(it,before,lo,hi);lo=Math.min(lo,before);hi=Math.max(hi,before);target=before+p.d;
+ }
+ const after=cl(target,lo,hi);
+ if(mw)s.mw=after;else s.tx[p.k]=after;
+ if(sg>0)boundedReceipt(it,key,target<lo||target>hi,after-before);
+}
 function apStateItem(s,it,sg){
  const p=it.p;
- if(p.t==="tax"){
-  if(sg<0)return ap(s,{...p,d:-boundedUndo(it,"absoluteDelta",boundedUndo(it,"taxDelta",p.d))});
-  const before=s.tx[p.k];boundedReceipt(it,"taxDelta",before+p.d<0,-before);return ap(s,p);
- }
- if(sg<0)return ap(s,{...p,d:-boundedUndo(it,"absoluteDelta",boundedUndo(it,"boundedDelta",p.d))});
- // The parser's wage limits are evaluated at filing; delayed laws must
- // respect that range again on activation. A legacy out-of-range starting
- // rate may move toward the allowed range, but is never moved backwards.
- if(p.t==="mw"){
-  const before=s.mw,target=before+p.d,lo=Math.min(before,MW_POLICY_RANGE[0]),hi=Math.max(before,MW_POLICY_RANGE[1]);
-  s.mw=cl(target,lo,hi);boundedReceipt(it,"boundedDelta",target<lo||target>hi,s.mw-before);return;
- }
+ if(p.t==="tax"||p.t==="mw")return apStateRate(s,it,sg);
+ if(sg<0)return ap(s,{...p,d:-boundedUndo(it,"boundedDelta",p.d)});
  const before=p.t==="sp"?s.sp[p.k]:s.reg;
  const lo=0,hi=p.t==="sp"?LIM.spMult*s.b[p.k]:10,target=before+p.d;
  ap(s,p);
@@ -55,6 +65,13 @@ function apStateItem(s,it,sg){
 function nationalBounded(s,it,key,lo,hi,sg,multiply=false){
  if(!it.fed||s!==G.S[G.home]||!G.F)return;
  const before=multiply?G.F[key]:(G.F[key]||0),delta=multiply?1+it.p.d/100:it.p.d;
+ // Fiscal agreements can legitimately move defense to 0.55, below the
+ // ordinary legislative 0.60 floor. A cut must never increase that value,
+ // and a temporary boost must be able to return to its actual starting rate.
+ if(multiply){
+  if(sg<0){lo=Math.min(lo,before,boundedUndo(it,"activationMin",lo));hi=Math.max(hi,before,boundedUndo(it,"activationMax",hi))}
+  else{boundedReceipt(it,"activationMin",before<lo,before);boundedReceipt(it,"activationMax",before>hi,before);lo=Math.min(lo,before);hi=Math.max(hi,before)}
+ }
  if(sg<0){const actual=boundedUndo(it,multiply?"boundedRatio":"boundedDelta",delta);G.F[key]=cl(multiply?before/actual:before-actual,lo,hi);return}
  const target=multiply?before*delta:before+delta,after=cl(target,lo,hi);
  G.F[key]=after;boundedReceipt(it,multiply?"boundedRatio":"boundedDelta",target<lo||target>hi,multiply?after/before:after-before);
@@ -73,7 +90,7 @@ function apFItem(s,it,sg){
  if(target<0||target>60)(it.rt||(it.rt={})).taxDelta=s.ftx[k]-before;
  else if(it.rt)delete it.rt.taxDelta;
 }
-const leg=(t,o)=>PROV[t]=Object.assign({sup:"full",val:()=>null,lean:p=>Math.sign(p.d)*.5,on:(s,it)=>{const p=it.p;if(it.fed&&(p.t=="tax"||p.t=="sp"))return apFItem(s,it,1);if(p.lvl!=null&&it.end==null&&(p.t=="tax"||p.t=="mw")){supersede(s,it);const before=p.t==="tax"?s.tx[p.k]:s.mw,actual=p.lvl-before;boundedReceipt(it,"absoluteDelta",Math.abs(actual-p.d)>1e-9,actual);if(p.t=="tax")s.tx[p.k]=p.lvl;else s.mw=p.lvl}else{apStateItem(s,it,1);if(p.t=="mw"&&p.at==null)p.at=+s.mw.toFixed(2)}},off:(s,it)=>it.fed&&(it.p.t=="tax"||it.p.t=="sp")?apFItem(s,it,-1):apStateItem(s,it,-1),desc:Dleg},o);
+const leg=(t,o)=>PROV[t]=Object.assign({sup:"full",val:()=>null,lean:p=>Math.sign(p.d)*.5,on:(s,it)=>{const p=it.p;if(it.fed&&(p.t=="tax"||p.t=="sp"))return apFItem(s,it,1);if(p.lvl!=null&&it.end==null&&(p.t=="tax"||p.t=="mw")){supersede(s,it);const before=p.t==="tax"?s.tx[p.k]:s.mw,actual=p.lvl-before;rateActivationBounds(it,before,...rateRange(p));boundedReceipt(it,"absoluteDelta",Math.abs(actual-p.d)>1e-9,actual);if(p.t=="tax")s.tx[p.k]=p.lvl;else s.mw=p.lvl}else{apStateItem(s,it,1);if(p.t=="mw"&&p.at==null)p.at=+s.mw.toFixed(2)}},off:(s,it)=>it.fed&&(it.p.t=="tax"||it.p.t=="sp")?apFItem(s,it,-1):apStateItem(s,it,-1),desc:Dleg},o);
 leg("tax",{stat:(s,p)=>-p.d/100*y(s)*RF[p.k]});leg("mw",{stat:()=>0});leg("reg",{stat:()=>0});
 leg("sp",{stat:(s,p)=>p.d,lean:p=>p.k=="inf"?0:Math.sign(p.d)*.5});
 // Contractor wage floor: a NARROW provision; it covers only the workforce employed on government contracts (gcs), never the whole labor market.
