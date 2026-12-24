@@ -383,7 +383,8 @@ function inboxAct(id,oid){const it=G.inbox.find(i=>i.id==id);if(!it||it.st!="ope
   if(oid=="pledge"){const sv=it.lawId!=null?(G.snap||[]).concat(G.nlaws||[]).find(x=>x.id==it.lawId):null;
    if(sv){mkDeal({k:"pledge",by:"me",mid:0,cid:c.id,iss:c.iss,t:`amend the ${sv.t} for ${c.nm}`,due:G.n.q+6});pub("pledge",.6,`You promised ${c.nm} to amend the ${sv.t}`);c.mood+=.5;done(`You promised to amend the ${sv.t} within a year and a half.`);if(typeof lgFollow=="function")return lgFollow(sv.id,"amend")}
    else{mkDeal({k:"pledge",by:"me",mid:0,cid:c.id,iss:c.iss,t:`act on ${CATS[c.iss]} for ${c.nm}`,due:G.n.q+6});pub("pledge",.6,`You promised ${c.nm} action on ${CATS[c.iss]}`);c.mood+=1;done(`You pledged action on ${CATS[c.iss]} within a year and a half.`)}}
-  else if(oid=="help"){if(G.off<0){done("You hold no office, so there is no office to take the case.");msg="No office to act.";render();return}c.mood+=.5;pub("service",.4,`Your office helped ${c.nm} of ${c.town}`);done("Your office took the case.")}
+  else if(oid=="help"){if(G.off<0){done("You hold no office, so there is no office to take the case.");msg="No office to act.";render();return}if(c.cs){done("Your office is already working on their case.");msg=it.res;return render()}c.cs={q:G.n.q};c.mood+=.5;pub("service",.4,`Your office took up ${c.nm}’s case in ${c.town}`);done("Your office took the case. Expect a report on it next quarter.")}
+  else if(oid=="seen"){done("Filed.")}
   else{c.mood-=.3;done("No reply sent.")}}
  else if(it.k=="ecn"){ecnAns(it,oid,done)}
  else if(it.k=="grp"){const g=it.g,side=it.side;
@@ -423,6 +424,7 @@ function expireInbox(){staleInbox();const said=[];
  for(const it of G.inbox){if(it.st!="open"||it.due>G.n.q)continue;it.st="expired";it.end=G.n.q;
   const b=it.bill?(G.bills.find(x=>x.id==it.bill)||G.done.find(x=>x.id==it.bill)||(G.arch||[]).find(x=>x.id==it.bill)):null,bt=b?`“${b.t}”`:"the bill";
   if(it.k=="ask"){const m=who(it.mid);if(expiredInvitation(it,m)){it.res="That invitation is no longer available.";continue}if(m)remember(m,"slight",-1,`you never answered their request (${it.t})`,0);if(it.ob){const ob=(G.ob||[]).find(x=>x.id==it.ob);if(ob&&ob.st=="open")ob.st="lapsed"}it.res="You never answered; they noticed."}
+  else if(it.k=="con"&&it.sub=="res")it.res="Filed without comment.";
   else if(it.k=="con"){const c=G.con.find(x=>x.id==it.cid);if(c&&(G.sal[c.iss]||0)>1)pub("silence",-.5,`${c.nm} wrote about ${CATS[c.iss]} and heard nothing`);it.res=c?`You did not answer ${c.nm} of ${c.town}; the letter went unanswered.`:"Left unanswered."}
   else if(it.k=="grp"||it.k=="ecn"){if(!G.grp[it.g]||it.k==="grp"&&(!b||!G.bills.includes(b)||!["committee","calendar","conference"].includes(b.st)||pch()!==b.ch||it.ch&&it.ch!==b.ch)){it.res="That group request is no longer applicable.";continue}G.grp[it.g].rel=cl(G.grp[it.g].rel-1,-100,100);it.res=`You left the ${GNAME(it.g)} unanswered; they read it as a snub.`}
   else if(it.k=="sx"){sxExpire(it);it.res=it.res||"Left unanswered."}
@@ -473,11 +475,23 @@ function conLawQ(c,L){const s=L.s,st=L.st,k=st.v&&st.v.k,mine=L.mine!==0;
  if(k=="good")return`The ${s.t} was meant to help with ${CATS[c.iss]}. From where I sit, ${conDot((st.g||[])[0])||"it is making a difference."} I did not expect to say that.`;
  if(k=="bad")return`The ${s.t} was supposed to fix ${CATS[c.iss]}. Instead ${conDot((st.b||[])[0])||"nothing I can see has changed."}`;
  return`The ${s.t} passed, but I cannot tell yet whether it reached ${c.town}. People here are still asking when it will.`}
+// A case the office took up is worked for a quarter and then reported on. Staff decide how often the agency answers; nothing is a flat bonus: a
+// closed case moves that resident's mood, and a stalled one is reported as stalled and left open for one more quarter.
+const CASEV={hou:["a rent-assistance application stuck in review","a landlord dispute with the housing authority"],wel:["a benefits claim the agency had lost","a food-assistance recertification that was denied by mistake"],edu:["a school transfer that had been refused for a missing form","a student’s services plan that had never been filed"],hlt:["an appointment the clinic had cancelled twice","a coverage denial that was reversed on review"],inf:["a pothole report the county had closed unfixed","a bridge-closure complaint that had never been logged"]};
+function caseTick(){if(G.off<0)return;for(const c of G.con||[]){if(!c.cs||G.n.q<=c.cs.q)continue;
+ const v=CASEV[c.iss]||CASEV.inf,w=v[Math.floor(hn(c.id,c.cs.q)*v.length)],ok=hn(c.id,c.cs.q+31)<.5+.12*(G.stf||0)+(c.cs.again?.25:0);
+ if(ok){c.mood+=1;pub("service",.8,`Your office solved ${c.nm}’s problem in ${c.town}`);
+  post("con",{key:"cr"+c.id+"q"+G.n.q,cid:c.id,sub:"res",t:`Case closed: ${c.nm} of ${c.town}`,body:`Your office finished the case: ${w}. ${c.nm}, a ${c.job} in ${c.town}, has been told.`,why:"Casework is one of the few things a legislator can finish in a single quarter. A resident remembers it at the next election.",dl:3,opts:[{id:"seen",l:"Noted"}]});
+  if(typeof milestone=="function")milestone("case1","Your office closed its first constituent case");delete c.cs}
+ else if(!c.cs.again){c.cs.again=1;post("con",{key:"cr"+c.id+"q"+G.n.q,cid:c.id,sub:"res",t:`Case stalled: ${c.nm} of ${c.town}`,body:`The agency has not answered your office about ${w}. Your staff will press again next quarter; more staff means more answers.`,why:"Agencies answer slowly. The case stays open one more quarter.",dl:3,opts:[{id:"seen",l:"Noted"}]})}
+ else{c.mood+=.2;delete c.cs;post("con",{key:"cr"+c.id+"q"+G.n.q,cid:c.id,sub:"res",t:`Case dropped: ${c.nm} of ${c.town}`,body:`The agency never moved on ${w}. Your office told ${c.nm} so plainly, which counts for something.`,why:"Not every case can be won.",dl:3,opts:[{id:"seen",l:"Noted"}]})}}}
 // A constituent who wrote in the last eight quarters is less likely to write again, so letters spread across the district.
 // A different law on their concern since the last letter is a new reason to write and costs far less.
 function conRecent(c){if(c.lq==null)return 0;const age=G.n.q-c.lq;if(age>=8)return 0;const L=conLaw(c),same=(L?L.s.id:null)===(c.ll==null?null:c.ll);return(same?1.6:.4)*(1-age/8)}
 function genCon(){if(G.off<0)return;if(G.inbox.filter(i=>i.k=="con"&&i.st=="open").length>=2)return;const h=h0();let best=null,bw=-1;for(const c of G.con){const w=rnd()*(.6+(G.sal[c.iss]||0)+(G.dl.some(d=>d.cid==c.id&&d.st=="open")?-.5:0))+(conLaw(c)?1.2:0)-conRecent(c);if(w>bw){bw=w;best=c}}
- const c=best;if(!c||rnd()>.5)return;
+ const c=best;if(!c)return;
+ // A new officeholder hears from a resident within their first two quarters in office: the first letter is certain by the second.
+ {const first=!G.inbox.some(i=>i.k=="con")&&!(G.con||[]).some(x=>x.cs);G.fc=first?(G.fc||0)+1:0;if(rnd()>.5&&!(first&&G.fc>=2))return}
  const CL=conLaw(c);c.lq=G.n.q;c.ll=CL?CL.s.id:null;
  // Three letters per concern, chosen by the constituent's own id and the quarter: the tenth letter about
  // welfare must not be the first one printed again.
@@ -763,7 +777,7 @@ function officeTick(){if(G.off<0)G.inbox.forEach(i=>{if(i.st=="open"&&OFFK.inclu
  for(const k of Object.keys(CATS))G.sal[k]=cl((G.sal[k]||0)*.85+Math.max(0,bump[k]||0)*1.2+(k=="hou"&&h.h>6?.15:0)+(k=="wel"&&h.pov>14?.15:0)+(k=="inf"&&h.u>6.5?.2:0),0,3);
  for(const b of G.bills)if(b.sp.id==0)b.att=(b.att||0)*.6;
  objTick();pledgesDue();rivalLapse();lawReview();npcLawReview();npcLawTwelve();expireInbox();storyTick();
- if(G.off>=0){genAsk();wrAsk();genCon();genGrp()}else genOut()
+ if(G.off>=0){genAsk();wrAsk();caseTick();genCon();genGrp()}else genOut()
  const gm=members("SH").filter(m=>!m.P);if(pch()&&G.cm[pch()])for(const c of G.cm[pch()])if(c.chair==0)milestone("chair"+c.id,`You became chair of the ${c.nm} Committee`);
  if(G.ld[pch()]&&G.ld[pch()].lead==0)milestone("leader","You were chosen to lead your chamber");
  if(G.rep.k>=5)milestone("word5","Five promises kept: colleagues call you a person of your word")}
