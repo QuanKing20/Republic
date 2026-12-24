@@ -35,3 +35,14 @@ test("taking a case produces a reported outcome", () => {
   assert.ok(outcomes["Case closed"] >= 1, JSON.stringify(outcomes));
   assert.ok(milestones >= 1);
 });
+test("a new officeholder gets a first constituent letter within two quarters", () => {
+  let n = 0;
+  for (const [st, sd] of [["OH", 92], ["NC", 96], ["GA", 95], ["CA", 91], ["TX", 93], ["FL", 94], ["PA", 97], ["MI", 98]]) {
+    const g = load();
+    g.run(`newGame({st:"${st}",pt:"D",sd:${sd},nm:"QA",start:"office",age:40});G.intro=0;MN.on=0`);
+    g.run("tick()"); g.run("tick()");
+    assert.ok(J(g, `G.inbox.some(i=>i.k=="con"&&!i.sub)`), `${st} ${sd}: no letter after two quarters`);
+    n++;
+  }
+  assert.equal(n, 8);
+});
