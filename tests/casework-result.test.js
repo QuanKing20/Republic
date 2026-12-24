@@ -56,3 +56,22 @@ test("the Casework panel counts a case the office is working as in progress", ()
   const text = g.run("officeCaseH()").replace(/<[^>]+>/g, " ");
   assert.match(text, /1 in progress/, text);
 });
+
+test("a stalled report is closed once the case is closed or dropped", () => {
+  let seen = 0;
+  for (const [st, sd] of [["CA", 92], ["NY", 93], ["IL", 94], ["WA", 95], ["OH", 91], ["TX", 93], ["FL", 94]]) {
+    const g = load();
+    g.run(`newGame({st:"${st}",pt:"D",sd:${sd},nm:"QA",start:"office",age:40});G.intro=0;MN.on=0`);
+    let it = null;
+    for (let q = 0; q < 8 && !it; q++) { g.run("tick()"); it = J(g, `(G.inbox.find(i=>i.k=="con"&&i.st=="open"&&!i.sub)||null)`); }
+    if (!it) continue;
+    g.run(`inboxAct(${it.id},"help")`);
+    for (let q = 0; q < 4; q++) g.run("tick()");
+    const items = J(g, `G.inbox.filter(i=>i.sub=="res"&&i.cid==${it.cid}).map(i=>[i.t.split(":")[0],i.st])`);
+    if (items.some(x => x[0] == "Case stalled") && items.some(x => /closed|dropped/.test(x[0]))) {
+      seen++;
+      assert.ok(items.filter(x => x[0] == "Case stalled").every(x => x[1] != "open"), JSON.stringify(items));
+    }
+  }
+  assert.ok(seen >= 1, "no stalled-then-resolved case in the sample");
+});
