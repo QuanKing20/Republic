@@ -126,7 +126,7 @@ function amendOpts(b,P){const s=h0(),o=[],name=p=>D(p,s).replace(/^./,c=>c.toUpp
   if(c>0||t=="rentcap"||t=="mw"){for(const f of[.75,.5])o.push({id:`sc${i}:${f}`,kind:"scale",i,l:`Reduce #${i+1} to ${f*100}% of its size`,d:`“${dn}” is cut to ${f*100}% of its size.`,fn:Q=>Q.map((q,j)=>j==i?sc1(q,f):q)})}
   if((t=="program"||t=="credit"||t=="exempt")&&(!p.cap||p.cap>30000)&&c>0)o.push({id:`mt${i}`,kind:"means",i,l:`Means-test #${i+1} (households under $40,000)`,d:`Eligibility for “${dn}” is limited to households earning under $40,000.`,fn:Q=>Q.map((q,j)=>j==i?{...q,cap:40000}:q)});
   if(["program","credit","grant","housing"].includes(t)&&!p.aud)o.push({id:`au${i}`,kind:"audit",i,l:`Add audits and anti-fraud enforcement to #${i+1}`,d:`“${dn}” gains an audit and enforcement office (extra administration, fewer improper payments).`,fn:Q=>Q.map((q,j)=>j==i?{...q,aud:1}:q)});
-  if(t!="housing"&&t!="repeal"&&p.len==null&&p.until==null&&(c>0||t=="tax"||t=="mw"||t=="rentcap"))o.push({id:`su${i}`,kind:"sunset",i,l:`Make #${i+1} a two-year pilot`,d:`“${dn}” expires after two years unless renewed.`,fn:Q=>Q.map((q,j)=>j==i?{...q,len:8}:q)});
+  if(t!="housing"&&t!="repeal"&&p.len==null&&p.until==null&&(c>0||t=="tax"||t=="mw"||t=="rentcap"))o.push({id:`su${i}`,kind:"sunset",i,l:`Make #${i+1} a two-year pilot`,d:`“${dn}” expires after two years unless renewed.`,fn:Q=>Q.map((q,j)=>j==i?{...q,len:8,pil:1}:q)});
   if((c>0||t=="tax"&&p.d>0)&&!(p.dl>=4))o.push({id:`dl${i}`,kind:"delay",i,l:`Phase in #${i+1} one year later`,d:`“${dn}” starts a year later.`,fn:Q=>Q.map((q,j)=>j==i?{...q,dl:(q.dl||0)+4}:q)});
   if(P.length>1&&(!p.o||P.filter(q=>q.o).length>1))o.push({id:`st${i}`,kind:"strike",i,l:`Strike #${i+1}`,d:`“${dn}” is struck from the bill.`,fn:Q=>Q.filter((_,j)=>j!=i)})});
  const def=stat(s,P)/rev(s);if(stat(s,P)>.004*rev(s)){const k=["sal","inc"].map(kk=>{const one=-stat(s,[{t:"tax",k:kk,d:1}]),d=Math.min(3,Math.ceil(stat(s,P)/one*20)/20);return{kk,d}});
@@ -270,7 +270,7 @@ function initOffice(){G.me=G.me||G.leg.find(m=>m.P)||G.leg[0];Object.assign(G,{p
   m.mem=(m.mem||[]).map(e=>typeof e=="string"?{q:G.n.q,k:"old",w:0,t:e,b:0}:e);if(m.mem.length)relOf(m)}
  G.of=1}
 // ---- the inbox: only things that need a decision are posted; routine business happens by itself
-const OFFK=["ask","grp","obj","vote","hear","floor","fail","sto","carry","sign"];
+const OFFK=["ask","grp","obj","vote","hear","floor","fail","sto","carry","sign","vetow"];
 function post(k,o){if(G.off<0&&OFFK.includes(k))return null;if(o.key&&G.inbox.some(i=>i.key==o.key&&i.st=="open"))return null;const it={id:G.iid++,k,q:G.n.q,due:G.n.q+(o.dl||2),st:"open",...o};if(k==="exec"&&it.l==null&&it.sub!=="cvote"&&it.sub!=="ctarg"&&typeof exLv==="function")it.l=exLv();if(!Array.isArray(it.opts)||!it.opts.length)it.opts=[{id:"ok",l:"Noted"}];if(it.why==null)it.why="";G.inbox.push(it);if(G.inbox.length>60)G.inbox=G.inbox.filter(i=>i.st=="open").concat(G.inbox.filter(i=>i.st!="open").slice(-20));return it}
 const visibleOpenItem=i=>i.st=="open"&&!(G.off<0&&OFFK.includes(i.k));
 const inboxOrder=(a,b)=>(b.pri||0)-(a.pri||0)||a.due-b.due;
@@ -296,6 +296,7 @@ function inboxAct(id,oid){const it=G.inbox.find(i=>i.id==id);if(!it||it.st!="ope
     (it.k==="grp"&&(!pending||!G.grp[it.g]||pch()!==b.ch||it.ch&&it.ch!==b.ch))){
   done("This legislative decision is no longer available.");msg=it.res;return render()}
  if(it.k=="sx"){return sxInbox(it,oid,done)}
+ if(oid=="signask"&&b){it.st="done";it.res="You asked the executive’s office what it would take.";tab="Legislature";CHV=b.ch;G.foc=b.id;return signAsk(b.id)}
  if(oid=="talk"&&b&&it.mid&&who(it.mid)){it.st="done";it.res=`You went to speak with ${who(it.mid).nm}.`;tab="Legislature";CHV=b.ch;G.foc=b.id;return talk(it.mid,b.id)}
  if(oid=="go"){it.st="done";it.res="You took it up.";if(it.tab){tab=it.tab;return render()}if(b){tab="Legislature";CHV=b.ch;G.foc=b.id}return render()}
  if(it.k=="hear"){if(oid=="staff")done("Your staff will choose witnesses.")}
@@ -763,6 +764,16 @@ function carryAct(it,oid){const b=G.bills.find(x=>x.id==it.bill);if(!b||!["commi
 // The executive’s price for a signature, asked before the bill reaches the desk. The answer is a real amendment to the
 // provisions the executive objects to, and a promise to sign once it is in the text. A promise is not a gift: it is paid for
 // with policy, and it lapses if the bill is rewritten again (amend() voids it).
+// When a bill of the player's reaches its last chamber and the executive would veto it as it stands, the player is told at once, while a signature can still be bought with an amendment
+// (signAsk), instead of learning it from the veto. It uses the veto rule itself (vetoes), so it never warns of a veto that would not happen.
+// What the margin already says about the veto: an executive does not take a fight the vote has already lost (ovSafe), so a wide enough vote in every chamber makes a price unnecessary.
+function ovHint(b,ch,ex){const f=b.lvl=="F",lab=ovLab(chs(f)[0]),m=ovMar(b,ch);
+ return m!==null&&m>=0?`The ${CHN[ch]} already passed it by more than that, with votes to spare; if the other chamber does too, the ${ex.toLowerCase()} will sign it rather than lose the fight.`:`If every chamber passes it by more than ${lab}, with a few votes to spare, the ${ex.toLowerCase()} will sign it rather than lose the fight.`}
+function vetoNote(b,ch){if(G.off<0||b.sp.id!=0||b.req)return null;const f=b.lvl=="F",x=f?G.prs:G.gov;if(!x||x.P||G.off==(f?2:1))return null;
+ const P=b.ver[ch]||b.p,bb=bv(b,P);if(!vetoes(x,b,bb))return null;const gap=xgap(x,bb),ex=f?"President":"Governor";
+ return post("vetow",{key:"vw"+b.id,bill:b.id,t:`${ex} ${x.nm} is likely to veto “${b.t}”`,
+  body:`${x.nm} (${x.p}) would not sign “${b.t}” as it stands: it sits ${f2(gap)} ${bb.iz<0?"to the left":"to the right"} of where the ${ex.toLowerCase()} is willing to go. A veto can be overridden only by ${ovLab(chs(f)[0])} in each chamber. ${ovHint(b,b.org,ex)}`,
+  why:"A signature is paid for in policy before the final vote. Asking costs one schedule slot and names an amendment that would earn it, or says that none would.",dl:3,opts:[{id:"signask",l:"Ask what it would take"},{id:"ok",l:"Noted"}]})}
 function signAsk(bid){const b=myBill(bid);if(!b||b.req)return;
  const f=b.lvl=="F",x=f?G.prs:G.gov;if(!x){msg="There is no executive to ask.";return render()}
  if(G.off==(f?2:1)){msg="It is your own signature to give or refuse.";return render()}
@@ -773,13 +784,13 @@ function signAsk(bid){const b=myBill(bid);if(!b||b.req)return;
  const P=b.ver[b.ch]||b.p,bb=bv(b,P);
  if(!vetoes(x,b,bb)){msg=`The ${f?"President":"Governor"} is expected to sign it as it stands. There is nothing to negotiate.`;return render()}
  G.cap--;
- const gap=Math.abs(x.ideo-bb.i),obj=`the bill is ${bb.i<0?"well to the left":"well to the right"} of where ${x.nm} is willing to go, by ${f2(gap)} on the chamber’s own scale`;
- const alts=amendOpts(b,P).map(a=>{const Q=a.fn(P),q=bv(b,Q);return{a:a.id,l:a.l,d:a.d,Q,gap:Math.abs(x.ideo-q.i)}})
+ const gap=xgap(x,bb),obj=`the bill is ${bb.iz<0?"well to the left":"well to the right"} of where ${x.nm} is willing to go, by ${f2(gap)} on the chamber’s own scale`;
+ const alts=amendOpts(b,P).map(a=>{const Q=a.fn(P),q=bv(b,Q);return{a:a.id,l:a.l,d:a.d,Q,gap:xgap(x,q)}})
   .filter(o=>gap-o.gap>.1).sort((p,q)=>(gap-p.gap)-(gap-q.gap)||dist(b,P,p.Q)-dist(b,P,q.Q)).slice(0,2)
   .map(o=>({a:o.a,l:o.l,d:o.d,gain:+(gap-o.gap).toFixed(2)}));
  if(!alts.length){msg=`The ${f?"President":"Governor"}’s office says no amendment legislative counsel can draft from this bill would earn a signature.`;
   post("sto",{key:"sgx"+b.id,bill:b.id,t:`The ${f?"President":"Governor"} will veto “${b.t}”`,body:`The executive’s office says ${obj}. The bill can still be voted on: a veto may be overridden, and the roll call shows who will fight with you.`,why:"A veto threat is not the end of a bill. Two thirds can override it, and the vote itself is a record that the next campaign can use.",dl:2,opts:[{id:"ok",l:"Noted"}],pri:2});return render()}
- post("sign",{key:"sg"+b.id,bill:b.id,lv:b.lvl,offerCh:b.ch,offerText:JSON.stringify(P),offerExec:x.id,t:`The ${f?"President":"Governor"}’s price for “${b.t}”`,body:`${x.nm} (${x.p}) will not sign “${b.t}” as it stands: ${obj}. The executive’s office will accept one of the changes below and will sign the bill once it is in the text.`,why:"A signature is paid for with policy, not with a promise. The amendment changes what the law does; the offer lapses if the bill is rewritten again.",alts,opts:alts.map((a,i)=>({id:"a"+i,l:a.l})).concat([{id:"no",l:"Withdraw the request"}]),dl:2,pri:3});
+ post("sign",{key:"sg"+b.id,bill:b.id,lv:b.lvl,offerCh:b.ch,offerText:JSON.stringify(P),offerExec:x.id,t:`The ${f?"President":"Governor"}’s price for “${b.t}”`,body:`${x.nm} (${x.p}) will not sign “${b.t}” as it stands: ${obj}. The executive’s office will accept one of the changes below and will sign the bill once it is in the text. ${ovHint(b,b.org||b.ch,f?"President":"Governor")}`,why:"A signature is paid for with policy, not with a promise. The amendment changes what the law does; the offer lapses if the bill is rewritten again.",alts,opts:alts.map((a,i)=>({id:"a"+i,l:a.l})).concat([{id:"no",l:"Withdraw the request"}]),dl:2,pri:3});
  msg=`You asked the ${f?"President":"Governor"}’s office what a signature would take.`;render()}
 function signAct(it,oid){const b=G.bills.find(x=>x.id==it.bill);if(!b||!["committee","calendar","conference"].includes(b.st))return"The bill is no longer pending.";
  const x=b.lvl==="F"?G.prs:G.gov;

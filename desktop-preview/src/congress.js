@@ -36,10 +36,10 @@ function organize(ch){const M=members(ch);if(!M.length){G.ld[ch]=null;G.cm[ch]=[
   return{id,nm,mem:a.concat(b).map(m=>m.id),chair:sxChairs(ch,id,a,(ch0||{}).id),rank:(rk||{}).id}})}
 const isIn=(ch,C,id)=>C.mem.includes(id);
 // ---- bills
-const bv=(b,P)=>({...b,p:P,i:bi(P),def:stat(h0(),P)/rev(h0())});
+const bv=(b,P)=>({...b,p:P,i:bi(P),iz:bz(P),def:stat(h0(),P)/rev(h0())});
 function scaleP(P,f){return P.map(p=>{const q={...p};if(f==1)return q;
  for(const k of NUMF)if(typeof q[k]=="number"&&k!="cap"&&k!="lvl")q[k]=+(q[k]*f).toFixed(2);
- if(q.t=="housing")q.units=Math.max(1,Math.round(q.units*f));if(q.t=="rentcap")q.cap=Math.min(15,+(q.cap/f).toFixed(1));
+ q.sz=+((p.sz==null?1:p.sz)*f).toFixed(3);if(q.t=="housing")q.units=Math.max(1,Math.round(q.units*f));if(q.t=="rentcap")q.cap=Math.min(15,+(q.cap/f).toFixed(1));
  if(q.lvl!=null&&p.d!=null){const a=p.lvl-p.d,lo=q.t=="mw"?LIM.mw[0]:0;q.lvl=Math.max(lo,+(a+q.d).toFixed(2));q.d=+(q.lvl-a).toFixed(2)}return q})}
 function commOf(b){const c={};b.p.forEach(p=>{const k=TYCOM[p.t]||CAT2COM[p.k||p.area]||"fin";c[k]=(c[k]||0)+1});return Object.keys(c).sort((a,b2)=>c[b2]-c[a]||(a<b2?-1:1))[0]}
 const log=(b,ch,ev,t)=>{b.hist.push({q:dt(),ch,ev,t});if(b.sp.id==0&&!b.req&&!["intro","rally","amend","conference vote"].includes(ev))digest(`${b.t}: ${t.length>230?t.slice(0,227)+"…":t}`)};
@@ -226,7 +226,7 @@ function floor(b){const ch=b.ch,V=b.ver[ch]||b.p,ld=G.ld[ch],path=fpath(b);b.sch
  if(!pass){kill(b,ch,`Failed on the ${CHN[ch]} floor: Yeas ${r.y}, Nays ${r.n}${rcNote(r)} (${ts(r.t)}).${vpTie(ch,r,b)?" The Vice President voted Nay on the tie.":quorum(r)||!isFedCh(ch)?"":" No quorum was present."}${b.sp.id==0?" Your colleagues rejected your bill.":""}`);return}
  log(b,ch,"passage",`Passed the ${CHN[ch]}${isFedCh(ch)?"":" on third reading"}${path=="susp"?" under suspension of the rules (40 minutes of debate, no amendments, two thirds needed)":path=="rule"?" under a special rule from the Rules Committee":""}: Yeas ${r.y}, Nays ${r.n}${rcNote(r)} (${ts(r.t)}).${tie&&!carried(ch,r)?" The Vice President voted Yea to break the tie.":""}${b.disch?(ch=="USH"?" Brought up by discharge petition.":" Brought up over the leadership’s objection."):""}`);afterPass(b,ch,V)}
 function afterPass(b,ch,V){b.pass[ch]=1;b.ver[ch]=V;const o=oth(ch);
- if(ch==b.org&&o&&members(o).length){delete G.act["v"+b.id];b.ch=o;b.st="committee";b.age=0;b.hn=0;b.hd=0;b.fv=0;b.ix=0;b.clo=0;b.cf=0;b.ver[o]=V.map(p=>({...p}));b.cmt={};b.tst={};log(b,o,"transfer",`Sent to the ${CHN[o]}.`);
+ if(ch==b.org&&o&&members(o).length){delete G.act["v"+b.id];b.ch=o;b.st="committee";b.age=0;b.hn=0;b.hd=0;b.fv=0;b.ix=0;b.clo=0;b.cf=0;b.ver[o]=V.map(p=>({...p}));b.cmt={};b.tst={};log(b,o,"transfer",`Sent to the ${CHN[o]}.`);if(typeof vetoNote=="function")vetoNote(b,o);
   // a companion bill with identical provisions already waiting in that chamber is set aside: the chamber takes up the bill the other chamber passed
   {const mine=b.sp.id==0&&!b.req,done=G.bills.find(x=>x!==b&&x.st=="exec"&&(provNear(x.p,V)||provNear((x.ver&&x.ver[x.ch])||x.p,V)));
    if(done&&!mine){kill(b,o,`Set aside: an identical bill has already passed both chambers (${done.t}).`);return}
@@ -256,12 +256,13 @@ function conference(b){const a=b.ver[b.org],o=oth(b.org),B=b.ver[o],Cs=[b.org,o]
   log(b,c,"conference vote",`Conference report adopted by the ${CHN[c]}: Yeas ${r.y}, Nays ${r.n}${rcNote(r)} (${ts(r.t)}).`)}
  b.fin=final;b.ver[b.ch]=final;b.st="exec"}
 // ---- executive
-const exOf=b=>b.lvl=="F"?G.prs:G.gov,vetoes=(x,b,bb)=>Math.abs(x.ideo-bb.i)>1.4||(x.p!=b.sp.p&&Math.abs(x.ideo-bb.i)>1.0),
+const exOf=b=>b.lvl=="F"?G.prs:G.gov,xgap=(x,bb)=>Math.abs(x.ideo-(bb.iz==null?bb.i:bb.iz)),vetoes=(x,b,bb)=>xgap(x,bb)>1.4||(x.p!=b.sp.p&&xgap(x,bb)>1.0),
  // An executive does not pick a fight that the last roll call in every chamber already shows would be lost: the passage vote cleared the override threshold by more than
  // the band within which members could still change their minds (the same band the signature desk's override forecast calls "close").
- ovSafe=b=>{const f=b.lvl=="F",cs=chs(f).filter(c=>members(c).length);if(!cs.length)return false;
-  return cs.every(c=>{const r=[...(b.rc||[])].filter(z=>z.ch==c&&z.kind!="override").pop();if(!r)return false;const [a,d,bs]=ovRule(c),len=r.y+r.n+(r.p||0)+(r.nv||0),band=Math.max(3,Math.round(len*.03));
-   if(bs=="p")return r.y*d>=(r.y+r.n)*a+band*d;return r.y>=(a==1?Math.floor(len/2)+1:Math.ceil(len*a/d))+band})};
+ // Votes to spare over the override threshold plus the band, in one chamber on its last passage roll call (negative: short of it, null: no roll call yet).
+ ovMar=(b,c)=>{const r=[...(b.rc||[])].filter(z=>z.ch==c&&z.kind!="override").pop();if(!r)return null;const [a,d,bs]=ovRule(c),len=r.y+r.n+(r.p||0)+(r.nv||0),band=Math.max(3,Math.round(len*.03));
+  return bs=="p"?r.y-((r.y+r.n)*a/d+band):r.y-((a==1?Math.floor(len/2)+1:Math.ceil(len*a/d))+band)},
+ ovSafe=b=>{const f=b.lvl=="F",cs=chs(f).filter(c=>members(c).length);if(!cs.length)return false;return cs.every(c=>{const m=ovMar(b,c);return m!==null&&m>=0})};
 // The executive desk: what signing or vetoing does to the people who carried a bill. A promise to sign someone's bill (a "sign" deal) is kept or broken here, and the
 // sponsor remembers the decision. Only the player's own decisions are recorded; the sponsor of an executive request is the leadership carrying it, not a grievance.
 function deskTell(b,sign){const sp=b.sp&&b.sp.id?who(b.sp.id):null;
@@ -272,7 +273,7 @@ function execStep(b){const f=b.lvl=="F",x=exOf(b),P=b.fin,bb=bv(b,P),mine=G.off=
  if(mine){if(a===undefined&&!b.wait){b.wait=1;log(b,b.ch,"exec",`Awaiting your decision as ${f?"President":"Governor"}.`);return}sign=a!==undefined?a==1:vote(G.me,bb)>0;deskTell(b,sign)}
  else{const prom=G.dl.find(d=>d.st=="open"&&d.k=="sign"&&d.bill==b.id&&d.by=="them");sign=prom?true:!(vetoes(x,b,bb)&&!ovSafe(b));if(prom)closeDeal(prom,true,"signed as the executive promised")}
  if(sign)return lawOf(b,false);
- log(b,b.ch,"veto",`${f?"President":"Governor"} ${mine?"you":x.nm} (${mine?G.me.p:x.p}) vetoed the bill (ideology gap ${f2(Math.abs(x.ideo-bb.i))}).`);
+ log(b,b.ch,"veto",`${f?"President":"Governor"} ${mine?"you":x.nm} (${mine?G.me.p:x.p}) vetoed the bill (ideology gap ${f2(xgap(x,bb))}).`);
  const cs=chs(f).filter(c=>members(c).length),rs=cs.map(c=>chamberVote(b,c,P,"override"));
  if(rs.every((r,i)=>overrides(cs[i],r))){log(b,b.ch,"override",`Veto overridden: ${rs.map((r,i)=>CHN[cs[i]]+", Yeas "+r.y+", Nays "+r.n).join("; ")} (${ovLab(cs[0])} needed in each chamber).`);lawOf(b,true)}
  else{kill(b,b.ch,`Veto sustained: override failed (${rs.map((r,i)=>CHN[cs[i]]+", Yeas "+r.y+", Nays "+r.n).join("; ")}; ${ovLab(cs[0])} needed in each chamber).`);news(`${b.t} vetoed`,b.why)}}
