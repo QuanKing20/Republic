@@ -28,13 +28,19 @@ test("a platform promise you keep ignoring escalates and is never repeated word 
   assert.ok(new Set(L.map(x => x.t + "|" + x.b)).size === L.length, "no exact repeats at all in a career");
 });
 
-test("the same court ruling is not presented again within three years", () => {
-  const L = career("gov", "TX", 305, 80).filter(x => /court ruling creates/.test(x.t));
-  assert.ok(L.length >= 3, "rulings appear: " + L.length);
-  const seen = {};
-  for (const x of L) { const law = x.b.replace(/ \(.*$/, ""); if (seen[law] && seen[law].sid !== x.sid) assert.ok(x.q - seen[law].q >= 12, "a second story on the same ruling after " + (x.q - seen[law].q) + " quarters: " + law); if (!seen[law]) seen[law] = { q: x.q, sid: x.sid }; }
-  assert.ok(L.some(x => /Rule:/.test(x.b) ? /businesses it covers/.test(x.b) : true), "rules name businesses, not enrollees");
-  assert.ok(!L.some(x => /Rule:/.test(x.b) && /already enrolled/.test(x.b)), "a regulation does not enrol anyone");
+test("the same court ruling is not presented again as a new problem within three years", () => {
+  // The ruling is set up directly: an enacted rule is enjoined and presented, then a rule with the same title is enjoined again.
+  const run = runtime(ROOT), mkL = "(()=>{const r=parse('Raise income tax by 1 point',G.S.OH);const L=enact(G.S.OH,{p:r.P,t:'Rule: Tax rule'},'Rule: Tax rule',G.n.q);L.items[0].st='enj';return L})()";
+  run("render=()=>{};startFresh();newGame(" + JSON.stringify({ st: "OH", pt: "D", sd: 305, nm: "Bal", start: "office", age: 40, se: "comp" }) + ");G.intro=0;MN.on=0;G.en=null");
+  run("var __L1=" + mkL + ";var __t=STY.crt.mk(__L1)");
+  assert.equal(run("!!__t"), true, "the first ruling becomes a story");
+  run("var __L2=" + mkL);
+  assert.equal(run("STY.crt.scan().filter(o=>o.key=='crt'+__L2.id).length"), 0, "no second story for the same ruling within three years");
+  run("G.n.q+=13");
+  assert.equal(run("STY.crt.scan().filter(o=>o.key=='crt'+__L2.id).length"), 1, "after three years it may be presented again");
+  const why = run("G.sx.st.find(x=>x.id==__t.id||x===__t).why");
+  assert.match(why, /businesses it covers/, "a rule names businesses, not enrollees: " + why);
+  assert.ok(!/already enrolled/.test(why), "a regulation does not enrol anyone");
 });
 
 test("an endorsement request from the same person is not repeated within four years", () => {
