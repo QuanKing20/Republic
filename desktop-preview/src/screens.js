@@ -416,11 +416,11 @@ function officeCaseH(){
  if(G.off<0)return"";
  const ids=[...new Set((G.inbox||[]).filter(i=>i.k==="con").map(i=>i.cid))],C=ids.map(id=>(G.con||[]).find(c=>c.id===id)).filter(Boolean);
  if(!C.length)return`<section class="c office-casework" aria-label="Constituency casework"><h3>Casework</h3><p class="m">Nobody has written to the office yet this term. Letters arrive when a resident has a problem they think you can fix.</p></section>`;
- const helped=C.filter(c=>(c.mood||0)>=1).length,upset=C.filter(c=>(c.mood||0)<=-1).length,waiting=C.length-helped-upset;
+ const helped=C.filter(c=>(c.mood||0)>=1).length,upset=C.filter(c=>(c.mood||0)<=-1).length,working=C.filter(c=>c.cs&&(c.mood||0)<1&&(c.mood||0)>-1).length,waiting=C.length-helped-upset-working;
  const iss={};C.forEach(c=>iss[c.iss]=(iss[c.iss]||0)+1);
  const top=Object.entries(iss).sort((a,b)=>b[1]-a[1])[0];
  return`<section class="c office-casework" aria-label="Constituency casework"><h3>Casework</h3>
-  <p class="m">${helped?`${helped} resident${helped===1?"":"s"} helped`:"No case taken up yet"}${waiting?` · ${waiting} still waiting`:""}${upset?` · ${upset} disappointed`:""}.${top?` Most letters concern ${CATS[top[0]]}.`:""}</p>
+  <p class="m">${helped?`${helped} resident${helped===1?"":"s"} helped`:"No case taken up yet"}${working?` · ${working} in progress`:""}${waiting?` · ${waiting} still waiting`:""}${upset?` · ${upset} disappointed`:""}.${top?` Most letters concern ${CATS[top[0]]}.`:""}</p>
   <p class="m office-work-foot">Taking a case is a favor a resident remembers; a pledge is binding for six quarters. Letters that go unanswered are noticed.</p></section>`}
 function officeStandingH(ap,w){
  const dr={};for(const e of G.pub)dr[e.k]=(dr[e.k]||0)+wt(e);

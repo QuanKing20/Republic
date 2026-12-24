@@ -46,3 +46,13 @@ test("a new officeholder gets a first constituent letter within two quarters", (
   }
   assert.equal(n, 8);
 });
+test("the Casework panel counts a case the office is working as in progress", () => {
+  const g = load();
+  g.run(`newGame({st:"CA",pt:"D",sd:92,nm:"QA",start:"office",age:40});G.intro=0;MN.on=0`);
+  let it = null;
+  for (let q = 0; q < 8 && !it; q++) { g.run("tick()"); it = J(g, `(G.inbox.find(i=>i.k=="con"&&i.st=="open"&&!i.sub)||null)`); }
+  assert.ok(it, "a letter arrived");
+  g.run(`inboxAct(${it.id},"help")`);
+  const text = g.run("officeCaseH()").replace(/<[^>]+>/g, " ");
+  assert.match(text, /1 in progress/, text);
+});
