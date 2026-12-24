@@ -37,48 +37,48 @@
 .view[data-screen="Draft"] .draft-analysis-title,
 .view[data-screen="Draft"] .dfconf > h3 { scroll-margin-top: 10px; }
 
-/* 4. Draft editor: usable working space on short desktop heights (<= 820px,
-   which also covers 1440x900 at 125% browser zoom and 1280x720). The painted
+/* 4. Draft editor: usable working space on short desktop heights. The painted
    banner stays as the screen identity, as a compact one-row masthead. The
-   text-size setting (--ts) still scales every font. */
-@media (max-height: 820px) and (min-width: 1000px) {
-  html[data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] { padding-top: 12px; }
-  /* ch97 sets the banner minimum height and margin with !important; this compact
-     rule is loaded later and must win to give the height back to the editor. */
-  html[data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] > header.scene { min-height: 0 !important; height: auto; margin-bottom: 8px !important; padding: 0 !important; }
-  html[data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] > header.scene > .cap {
-    min-height: 0; padding: 6px 16px; align-items: center; gap: 10px;
-  }
-  html[data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] > header.scene .scene-heading {
-    display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 12px; padding: 0 !important;
-  }
-  html[data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] > header.scene .scene-heading small { margin: 0; line-height: 1.25; }
-  html[data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] > header.scene .scene-heading h2 {
-    font-size: calc(23px * var(--ts, 1)) !important; line-height: 1.1 !important; margin: 0 !important;
-  }
-  html[data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] > header.scene .scene-heading p { display: none; }
-
-  html[data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-command.draft-toolbar {
-    padding: 5px 12px; margin-bottom: 8px; gap: 6px 10px;
-  }
-  html[data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-toolbar .draft-workspace-state { padding: 3px 7px; }
-
-  html[data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-columns { grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; }
-  html[data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-editor.doc { padding-top: 10px; }
-  html[data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-editor > .ch { padding-bottom: 6px; margin-bottom: 8px; }
-  html[data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-actions {
-    padding: 5px 10px; margin-top: 4px; gap: 6px 10px;
-  }
-  html[data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-actions > button,
-  html[data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-actions > select {
-    min-height: 32px; padding-top: 4px; padding-bottom: 4px;
-  }
-  html[data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-editor > #dst {
-    margin: 4px 0 2px; padding: 4px 10px;
-  }
-  html[data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-editor .dfl { margin-top: 8px; margin-bottom: 3px; }
-  html[data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-editor > p.m { line-height: 1.35; margin-bottom: 4px !important; }
+   text-size setting (--ts) still scales every font. ch151-focus.js marks the
+   root when the effective window height (after the interface scale in
+   Settings) is short, so the layout also holds at 125-150% scale and with
+   enlarged text. */
+html[data-ch151-compact="1"][data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] { padding-top: 10px; }
+/* ch97 sets the banner minimum height and margin with !important; this compact
+   rule is loaded later and must win to give the height back to the editor. */
+html[data-ch151-compact="1"][data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] > header.scene { min-height: 0 !important; height: auto; margin-bottom: 6px !important; padding: 0 !important; }
+html[data-ch151-compact="1"][data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] > header.scene > .cap {
+  min-height: 0; padding: 5px 16px; align-items: center; gap: 10px;
 }
+html[data-ch151-compact="1"][data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] > header.scene .scene-heading {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 12px; padding: 0 !important;
+}
+html[data-ch151-compact="1"][data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] > header.scene .scene-heading small { margin: 0; line-height: 1.25; }
+html[data-ch151-compact="1"][data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] > header.scene .scene-heading h2 {
+  font-size: calc(23px * var(--ts, 1)) !important; line-height: 1.1 !important; margin: 0 !important;
+}
+html[data-ch151-compact="1"][data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] > header.scene .scene-heading p { display: none; }
+
+html[data-ch151-compact="1"][data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-command.draft-toolbar {
+  padding: 4px 12px; margin-bottom: 6px; gap: 6px 10px;
+}
+html[data-ch151-compact="1"][data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-toolbar .draft-workspace-state { padding: 3px 7px; }
+
+html[data-ch151-compact="1"][data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-columns { grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; }
+html[data-ch151-compact="1"][data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-editor.doc { padding-top: 8px; }
+html[data-ch151-compact="1"][data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-editor > .ch { padding-bottom: 4px; margin-bottom: 6px; }
+html[data-ch151-compact="1"][data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-actions {
+  padding: 4px 10px; margin-top: 2px; gap: 6px 10px;
+}
+html[data-ch151-compact="1"][data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-actions > button,
+html[data-ch151-compact="1"][data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-actions > select {
+  min-height: 32px; padding-top: 4px; padding-bottom: 4px;
+}
+html[data-ch151-compact="1"][data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-editor > #dst {
+  margin: 2px 0; padding: 4px 10px;
+}
+html[data-ch151-compact="1"][data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-editor .dfl { margin-top: 6px; margin-bottom: 2px; }
+html[data-ch151-compact="1"][data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-editor > p.m { line-height: 1.35; margin-bottom: 2px !important; }
 
 /* 5. Legislature alignment on the CH70 floor board:
    - Committee cards in one row keep their "Members (N)" disclosure on the same
@@ -106,8 +106,8 @@ html[data-graphics-sprint="1"] main.view[data-screen="Legislature"] .lgx.cir-ref
    keep every title on one line without clipping any header or status chip. */
 html[data-graphics-sprint="1"] main.view[data-screen="Laws"] .ch67-reg-head,
 html[data-graphics-sprint="1"] main.view[data-screen="Laws"] .ch67-row {
-  grid-template-columns: minmax(0, 2.4fr) 64px 46px minmax(0, 1.1fr);
-  gap: 8px;
+  grid-template-columns: minmax(0, 2.4fr) calc(62px + 54px * (var(--ts, 1) - 1)) calc(37px + 23px * (var(--ts, 1) - 1)) minmax(116px, 1.1fr);
+  gap: 6px;
 }
 
 /* 9. Legislature, Recorded division in the narrow right rail (CH70 B): the four
@@ -136,12 +136,11 @@ html[data-graphics-sprint="1"] main.view[data-screen="Draft"] .n > b:first-child
 /* 11. Legislature, THE CHAMBER figures: at 1280x720 the centre column is 454px
    wide, so four cards at the CH70 118px minimum sit 3 + 1 and leave "Your
    schedule" alone on a second row. A four-card set (State House / Senate) keeps
-   a balanced 2x2 grid below 1400px; five-card sets (U.S. Senate, with Cloture)
-   and the 1440x900 four-across row are unchanged. */
-@media (max-width: 1400px) and (min-width: 1000px) {
-  html[data-graphics-sprint="1"] main.view[data-screen="Legislature"] .ch70-board .lgx-figures:has(> div:nth-child(4):last-child) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+   a balanced 2x2 grid when the effective width is <= 1400px (including the
+   interface scale); five-card sets (U.S. Senate, with Cloture) and the
+   1440x900 four-across row are unchanged. */
+html[data-ch151-narrow="1"][data-graphics-sprint="1"] main.view[data-screen="Legislature"] .ch70-board .lgx-figures:has(> div:nth-child(4):last-child) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 /* 14. Legislature chamber tabs: the selected chamber differed only by text and
@@ -176,32 +175,37 @@ html[data-graphics-sprint="1"] main.view[data-screen="Legislature"] .lgx .lgx-pa
   contain-intrinsic-size: none !important;
 }
 
-/* 17. Draft editor suggestion chips: at short desktop heights (<= 900px) the
+/* 17. Draft editor suggestion chips: at short effective heights the
    quick-suggestion buttons wrapped to a second row that started under the
-   bottom bar: at 1280x720 with 125% text the first row was cut to 21 of 34px,
-   and at 1440x900 the second row left a 4px sliver above the bar (and at 125%
-   text the first row started at y 848 behind the bar at 849). Keep the text box
-   height following the text-size setting, make the chips a 28px target (still
-   above the 24px floor), tighten their margins and hide the helper sentence
-   below them so both chip rows sit above the bottom bar. */
-@media (max-height: 900px) and (min-width: 1000px) {
-  html[data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-editor #tx {
-    height: clamp(150px, calc(25vh - 16px - 160px * (var(--ts, 1) - 1)), 240px);
-    min-height: 150px;
-  }
-  html[data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-editor > div:has(> button.s[data-tpl]) {
-    display: flex; flex-wrap: wrap; gap: 1px 4px; align-items: center;
-    margin: 0 0 4px !important;
-  }
-  html[data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-editor button.s[data-tpl] {
-    min-height: 26px !important;
-    padding: 2px 10px !important;
-    margin: 0 !important;
-  }
-  html[data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-editor > div:has(> button.s[data-tpl]) > small.m {
-    display: none !important;
-  }
+   bottom bar. ch151-focus.js marks the root when the effective height is short
+   (including the interface scale). The text box height follows the effective
+   height and the text size; its floor drops with the interface scale so every
+   suggestion stays above the bottom bar. The chip wrapper is a flex row, the
+   helper sentence under the chips hides, and the suggestions themselves stay. */
+html[data-ch151-short="1"][data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-editor #tx {
+  height: clamp(max(110px, calc(190px - 40px * var(--z, 1))), calc(100vh / var(--z, 1) / 4 - 16px - 190px * (var(--ts, 1) - 1)), 240px);
+  min-height: max(110px, calc(190px - 40px * var(--z, 1)));
 }
+html[data-ch151-short="1"][data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-editor > div:has(> button.s[data-tpl]) {
+  display: flex; flex-wrap: wrap; gap: 1px; align-items: center;
+  margin: 0 0 4px !important;
+}
+html[data-ch151-short="1"][data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-editor button.s[data-tpl] {
+  min-height: 26px !important;
+  padding: 2px 5px !important;
+  margin: 0 !important;
+}
+html[data-ch151-short="1"][data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-editor > div:has(> button.s[data-tpl]) > small.m {
+  display: none !important;
+}
+/* Very short effective windows (for example 150% interface scale on a 720p
+   screen): the editor keeps a usable text box and gives the guidance line back
+   to the chips so they still sit above the bottom bar. */
+html[data-ch151-tiny="1"][data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-editor #tx {
+  height: clamp(80px, calc(100vh / var(--z, 1) / 4 - 40px - 190px * (var(--ts, 1) - 1)), 240px);
+  min-height: 80px;
+}
+html[data-ch151-tiny="1"][data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-editor > p.m { display: none; }
 
 /* 18. Chamber figures: a label that wraps to two lines ("Projected yea in
    committee") pushed its number 15-19px below the other cards in the same row.
@@ -221,3 +225,12 @@ html[data-graphics-sprint="1"] main.view:is([data-screen="Laws"], [data-screen="
   padding-block: 4px;
   box-sizing: border-box;
 }
+
+/* 21. Settings scale: when the interface is zoomed or the text is enlarged and
+   the main content column is narrow, the Draft side cards and the Laws detail
+   pane move below the main content so the editor and the register keep their
+   full width. The editor action bar and the suggestion chips no longer wrap to
+   extra rows, and the register keeps one-line law titles. */
+html[data-ch151-stack="1"][data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-columns { grid-template-columns: minmax(0, 1fr); }
+html[data-ch151-snug="1"][data-graphics-sprint="1"] .shell main.view[data-screen="Draft"] .draft-columns { grid-template-columns: minmax(0, 1fr) 240px; gap: 16px; }
+html[data-ch151-tight="1"][data-graphics-sprint="1"] main.view[data-screen="Laws"] .ch67-la-body { grid-template-columns: minmax(0, 1fr); }
