@@ -712,3 +712,13 @@
 /* Nine seats read as a bench, not as a grid that reflows by width: three columns are the composition. */
 .view[data-screen="Courts"] .judicial-bench .bench{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(min-width:1800px){.view[data-screen="Courts"] .judicial-bench .bench{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Graphics pass: lit chamber and relief map */
+.lgs-M2 .hemi-deco{display:none}
+.chamber-plan{background:radial-gradient(ellipse at 50% 100%,#3a4a52,#101a24 70%)}
+.seat-tile{filter:drop-shadow(0 1.2px .8px #05090dcc)}
+.seat.me .seat-tile{filter:drop-shadow(0 0 3px #f2d18d)}
+.atlas-map .atlas-water{fill:url(#mpSea)!important}
+
+.atlas-map .st:hover{filter:brightness(1.25) drop-shadow(0 0 6px #f2d18d88)}
+.atlas-map .atlas-states{filter:url(#mpRelief)}
