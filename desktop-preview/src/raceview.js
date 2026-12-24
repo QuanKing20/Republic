@@ -52,9 +52,9 @@ function rkStandH(d,big){const s=rkStand(d),P=s.prim;
 function rkMoves(d){
  const {C,s}=d,out=[],cash=G.cash,cap=G.cap,add=(o)=>out.push(o),slotWhy=cap<1?"No schedule slot is left this quarter.":"";
  add({k:"fund",grp:"Money",t:"Fundraise",d:"A slot of calls and dinners; raises campaign funds. "+rushHint(),price:"1 slot",act:"fund()",off:cap<1,why:slotWhy});
- for(const [k,t0,dsc] of [["rec","Record ads","Build favorability on your record; exposure fades each quarter."],["att","Contrast ads",`Hit ${d.opp?esc(d.opp.nm.split(" ").slice(-1)[0]):"your opponent"}’s weak point; it backfires if there is none.`],["fld","Field organization","Ground points gained immediately; 35% of organization fades each quarter."]]){
+ for(const [k,t0,dsc] of [["rec","Record ads","Build favorability on your record; half of the exposure fades each quarter. Buttons show points gained now → on election day."],["att","Contrast ads",`Hit ${d.opp?esc(d.opp.nm.split(" ").slice(-1)[0]):"your opponent"}’s weak point; it backfires if there is none.`],["fld","Field organization","Ground points gained immediately; 35% of organization fades each quarter, so late money counts most."]]){
   const blocked=k==="att"&&!d.opp;
-  const row=[0,1,2].map(t=>{if(k==="fld"){const p=fieldOffer(C,s,t);return {lab:fieldOfferLabel(p),act:`fieldBuy(${t})`,off:!!p.reason,why:p.reason}}return {lab:"$"+d.A(t)+"k",act:`adBuy('${k}',${t})`,off:blocked||cash<d.A(t),why:blocked?"No opponent to target.":cash<d.A(t)?`You have ${Math.round(cash)}k in hand.`:""}});
+  const row=[0,1,2].map(t=>{if(k==="fld"){const p=fieldOffer(C,s,t);return {lab:fieldOfferLabel(p),act:`fieldBuy(${t})`,off:!!p.reason,why:p.reason,tip:p.reason?"":outlookTip(fieldOutlook(C,t)).trim()}}return {lab:"$"+d.A(t)+"k"+(blocked||cash<d.A(t)?"":" · "+outlookShort(adOutlook(C,k,t,"nat",d.opp))+" pts"),act:`adBuy('${k}',${t})`,off:blocked||cash<d.A(t),why:blocked?"No opponent to target.":cash<d.A(t)?`You have ${Math.round(cash)}k in hand.`:"",tip:blocked?"":outlookTip(adOutlook(C,k,t,"nat",d.opp)).trim()}});
   add({k,grp:"Money",t:t0,d:blocked?"No opponent to target.":dsc,price:"money",tiers:row})}
  if(s){
   add({k:"town",grp:"Time",t:"Town halls",d:"Listen to voters; standing, and what they care about.",price:"1 slot",act:"outreach()",off:cap<1,why:slotWhy});
@@ -65,7 +65,7 @@ function rkEnds(d){try{return endTargets().map(t=>{const m=who(t.id);return{t,m,
 const rkEndRow=e=>`<div class="rk-end"><span class="studio-endorser">${e.m?`<button class="lnk studio-endorser-face" aria-label="Open profile of ${esc(e.t.nm)}" onclick="openPro(${e.t.id})">${portrait(e.m,32)}</button>`:""}<span><b>${esc(e.t.nm)}</b><small>${esc(e.t.t)}${e.line?" · "+esc(e.line):""}</small></span></span>${endAskH(G.camp,e.t.id)}</div>`;
 function rkEndBlock(d,n){const L=rkEnds(d),k=n||4;if(!L.length)return`<p class="m rk-fine">No one else to ask right now.</p>`;
  return L.slice(0,k).map(rkEndRow).join("")+(L.length>k?`<details class="rk-more"><summary>${L.length-k} more you could ask</summary>${L.slice(k).map(rkEndRow).join("")}</details>`:"")}
-const rkBtn=(x,cls="s")=>`<button class="${cls}" onclick="${x.act}" ${x.off?`disabled title="${esc(x.why)}"`:""}>${esc(x.lab)}</button>`;
+const rkBtn=(x,cls="s")=>`<button class="${cls}" onclick="${x.act}" ${x.off?`disabled title="${esc(x.why)}"`:x.tip?` title="${esc(x.tip)}"`:""}>${esc(x.lab)}</button>`;
 function rkFace(c,sz){return c?portrait(c,sz):""}
 function rkCandInfo(d,c){const w=weak(d.C,c),st=strengths(d.C,c);
  return{st:st.length?"Strengths: "+st.join(", "):"",wk:d.known?(w[1]?"Weak point: "+w[1]:"No obvious weakness"):"Weak point unknown (town halls or a pollster reveal it)"}}
