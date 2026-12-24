@@ -1,6 +1,6 @@
 {
  "harness": "candidate-qa/ch151-draft-laws-legislature.cjs",
- "generatedAt": "2026-12-24T20:40:33.779Z",
+ "generatedAt": "2026-12-24T21:35:51.036Z",
  "base": "b76f931125477db4f5e2cbd51a1f94b59eca430a",
  "configs": [
   "1280x720-ts100",
@@ -8,7 +8,7 @@
   "1440x900-ts100",
   "1440x900-ts125"
  ],
- "checkCount": 488,
+ "checkCount": 506,
  "failureCount": 0,
  "failures": [],
  "screenshots": [
@@ -47,6 +47,12 @@
    "cfg": "1280x720-ts100",
    "tag": "legislature-after-file",
    "file": "before/1280x720-ts100-legislature-after-file.png"
+  },
+  {
+   "mode": "before",
+   "cfg": "1280x720-ts100",
+   "tag": "legislature-house",
+   "file": "before/1280x720-ts100-legislature-house.png"
   },
   {
    "mode": "before",
@@ -93,6 +99,12 @@
   {
    "mode": "after",
    "cfg": "1280x720-ts100",
+   "tag": "legislature-house",
+   "file": "after/1280x720-ts100-legislature-house.png"
+  },
+  {
+   "mode": "after",
+   "cfg": "1280x720-ts100",
    "tag": "laws",
    "file": "after/1280x720-ts100-laws.png"
   },
@@ -131,6 +143,12 @@
    "cfg": "1280x720-ts125",
    "tag": "legislature-after-file",
    "file": "before/1280x720-ts125-legislature-after-file.png"
+  },
+  {
+   "mode": "before",
+   "cfg": "1280x720-ts125",
+   "tag": "legislature-house",
+   "file": "before/1280x720-ts125-legislature-house.png"
   },
   {
    "mode": "before",
@@ -195,6 +213,12 @@
   {
    "mode": "after",
    "cfg": "1280x720-ts125",
+   "tag": "legislature-house",
+   "file": "after/1280x720-ts125-legislature-house.png"
+  },
+  {
+   "mode": "after",
+   "cfg": "1280x720-ts125",
    "tag": "legislature-campaign",
    "file": "after/1280x720-ts125-legislature-campaign.png"
   },
@@ -249,6 +273,12 @@
   {
    "mode": "before",
    "cfg": "1440x900-ts100",
+   "tag": "legislature-house",
+   "file": "before/1440x900-ts100-legislature-house.png"
+  },
+  {
+   "mode": "before",
+   "cfg": "1440x900-ts100",
    "tag": "laws",
    "file": "before/1440x900-ts100-laws.png"
   },
@@ -285,6 +315,12 @@
   {
    "mode": "after",
    "cfg": "1440x900-ts100",
+   "tag": "legislature-house",
+   "file": "after/1440x900-ts100-legislature-house.png"
+  },
+  {
+   "mode": "after",
+   "cfg": "1440x900-ts100",
    "tag": "laws",
    "file": "after/1440x900-ts100-laws.png"
   },
@@ -317,6 +353,12 @@
    "cfg": "1440x900-ts125",
    "tag": "legislature-after-file",
    "file": "before/1440x900-ts125-legislature-after-file.png"
+  },
+  {
+   "mode": "before",
+   "cfg": "1440x900-ts125",
+   "tag": "legislature-house",
+   "file": "before/1440x900-ts125-legislature-house.png"
   },
   {
    "mode": "before",
@@ -363,6 +405,12 @@
   {
    "mode": "after",
    "cfg": "1440x900-ts125",
+   "tag": "legislature-house",
+   "file": "after/1440x900-ts125-legislature-house.png"
+  },
+  {
+   "mode": "after",
+   "cfg": "1440x900-ts125",
    "tag": "laws",
    "file": "after/1440x900-ts125-laws.png"
   },
@@ -371,6 +419,42 @@
    "cfg": "1440x900-ts125",
    "tag": "laws-detail-bottom",
    "file": "after/1440x900-ts125-laws-detail-bottom.png"
+  },
+  {
+   "mode": "before",
+   "cfg": "1280x720-ts125",
+   "tag": "senate-figures",
+   "file": "before/1280x720-ts125-senate-figures.png"
+  },
+  {
+   "mode": "after",
+   "cfg": "1280x720-ts125",
+   "tag": "senate-figures",
+   "file": "after/1280x720-ts125-senate-figures.png"
+  },
+  {
+   "mode": "before",
+   "cfg": "1440x900-ts100",
+   "tag": "senate-figures",
+   "file": "before/1440x900-ts100-senate-figures.png"
+  },
+  {
+   "mode": "after",
+   "cfg": "1440x900-ts100",
+   "tag": "senate-figures",
+   "file": "after/1440x900-ts100-senate-figures.png"
+  },
+  {
+   "mode": "before",
+   "cfg": "1920x1080-ts100",
+   "tag": "senate-figures",
+   "file": "before/1920x1080-ts100-senate-figures.png"
+  },
+  {
+   "mode": "after",
+   "cfg": "1920x1080-ts100",
+   "tag": "senate-figures",
+   "file": "after/1920x1080-ts100-senate-figures.png"
   }
  ],
  "checks": [
@@ -1298,6 +1382,32 @@
      "underBar": false,
      "screen": "Legislature"
     }
+   }
+  },
+  {
+   "name": "[1280x720-ts100] U.S. House seating plan keeps 435 readable, separate seat tiles inside the plan",
+   "ok": true,
+   "detail": {
+    "count": 435,
+    "minW": 4.55,
+    "minH": 4.55,
+    "maxDim": 7.37,
+    "minCentreDist": 8.81,
+    "clearance": 1.44,
+    "inside": true
+   }
+  },
+  {
+   "name": "[1280x720-ts100] base U.S. House seat tiles are too small to read proven",
+   "ok": true,
+   "detail": {
+    "count": 435,
+    "minW": 2.07,
+    "minH": 2.07,
+    "maxDim": 3.35,
+    "minCentreDist": 8.81,
+    "clearance": 5.46,
+    "inside": true
    }
   },
   {
@@ -3750,6 +3860,32 @@
      "underBar": false,
      "screen": "Legislature"
     }
+   }
+  },
+  {
+   "name": "[1280x720-ts125] U.S. House seating plan keeps 435 readable, separate seat tiles inside the plan",
+   "ok": true,
+   "detail": {
+    "count": 435,
+    "minW": 4.55,
+    "minH": 4.55,
+    "maxDim": 7.37,
+    "minCentreDist": 8.81,
+    "clearance": 1.44,
+    "inside": true
+   }
+  },
+  {
+   "name": "[1280x720-ts125] base U.S. House seat tiles are too small to read proven",
+   "ok": true,
+   "detail": {
+    "count": 435,
+    "minW": 2.07,
+    "minH": 2.07,
+    "maxDim": 3.35,
+    "minCentreDist": 8.81,
+    "clearance": 5.46,
+    "inside": true
    }
   },
   {
@@ -6272,6 +6408,32 @@
    }
   },
   {
+   "name": "[1440x900-ts100] U.S. House seating plan keeps 435 readable, separate seat tiles inside the plan",
+   "ok": true,
+   "detail": {
+    "count": 435,
+    "minW": 6.02,
+    "minH": 6.02,
+    "maxDim": 9.75,
+    "minCentreDist": 11.65,
+    "clearance": 1.9,
+    "inside": true
+   }
+  },
+  {
+   "name": "[1440x900-ts100] base U.S. House seat tiles are too small to read proven",
+   "ok": true,
+   "detail": {
+    "count": 435,
+    "minW": 2.74,
+    "minH": 2.74,
+    "maxDim": 4.43,
+    "minCentreDist": 11.65,
+    "clearance": 7.22,
+    "inside": true
+   }
+  },
+  {
    "name": "[1440x900-ts100] profile drawer opens with focus inside",
    "ok": true,
    "detail": {
@@ -8564,6 +8726,32 @@
      "underBar": false,
      "screen": "Legislature"
     }
+   }
+  },
+  {
+   "name": "[1440x900-ts125] U.S. House seating plan keeps 435 readable, separate seat tiles inside the plan",
+   "ok": true,
+   "detail": {
+    "count": 435,
+    "minW": 6.02,
+    "minH": 6.02,
+    "maxDim": 9.75,
+    "minCentreDist": 11.65,
+    "clearance": 1.9,
+    "inside": true
+   }
+  },
+  {
+   "name": "[1440x900-ts125] base U.S. House seat tiles are too small to read proven",
+   "ok": true,
+   "detail": {
+    "count": 435,
+    "minW": 2.74,
+    "minH": 2.74,
+    "maxDim": 4.43,
+    "minCentreDist": 11.65,
+    "clearance": 7.22,
+    "inside": true
    }
   },
   {
@@ -12289,6 +12477,140 @@
    "detail": {
     "n": 4
    }
+  },
+  {
+   "name": "[1280x720-ts125] U.S. Senate member figures show all five cards (Seats, Majority, Cloture, Projected yea, Your schedule)",
+   "ok": true,
+   "detail": {
+    "ch": "USS",
+    "count": 5,
+    "mine": true,
+    "rows": [
+     3,
+     2
+    ],
+    "balanced": true,
+    "inCol": true,
+    "cols": "143.328px 143.328px 143.328px"
+   }
+  },
+  {
+   "name": "[1280x720-ts125] U.S. Senate member figures stay in balanced rows inside the column",
+   "ok": true,
+   "detail": {
+    "ch": "USS",
+    "count": 5,
+    "mine": true,
+    "rows": [
+     3,
+     2
+    ],
+    "balanced": true,
+    "inCol": true,
+    "cols": "143.328px 143.328px 143.328px"
+   }
+  },
+  {
+   "name": "[1280x720-ts125] no page errors in the U.S. Senate member view",
+   "ok": true,
+   "detail": {
+    "b": [],
+    "a": []
+   }
+  },
+  {
+   "name": "[1440x900-ts100] U.S. Senate member figures show all five cards (Seats, Majority, Cloture, Projected yea, Your schedule)",
+   "ok": true,
+   "detail": {
+    "ch": "USS",
+    "count": 5,
+    "mine": true,
+    "rows": [
+     3,
+     2
+    ],
+    "balanced": true,
+    "inCol": true,
+    "cols": "188.328px 188.328px 188.328px"
+   }
+  },
+  {
+   "name": "[1440x900-ts100] U.S. Senate member figures stay in balanced rows inside the column",
+   "ok": true,
+   "detail": {
+    "ch": "USS",
+    "count": 5,
+    "mine": true,
+    "rows": [
+     3,
+     2
+    ],
+    "balanced": true,
+    "inCol": true,
+    "cols": "188.328px 188.328px 188.328px"
+   }
+  },
+  {
+   "name": "[1440x900-ts100] base U.S. Senate member figures leave \"Your schedule\" alone on a second row proven",
+   "ok": true,
+   "detail": {
+    "ch": "USS",
+    "count": 5,
+    "mine": true,
+    "rows": [
+     4,
+     1
+    ],
+    "balanced": false,
+    "inCol": true,
+    "cols": "138.25px 138.25px 138.25px 138.25px"
+   }
+  },
+  {
+   "name": "[1440x900-ts100] no page errors in the U.S. Senate member view",
+   "ok": true,
+   "detail": {
+    "b": [],
+    "a": []
+   }
+  },
+  {
+   "name": "[1920x1080-ts100] U.S. Senate member figures show all five cards (Seats, Majority, Cloture, Projected yea, Your schedule)",
+   "ok": true,
+   "detail": {
+    "ch": "USS",
+    "count": 5,
+    "mine": true,
+    "rows": [
+     5
+    ],
+    "balanced": true,
+    "inCol": true,
+    "cols": "153.344px 153.344px 153.344px 153.344px 153.344px 0px"
+   }
+  },
+  {
+   "name": "[1920x1080-ts100] U.S. Senate member figures stay in balanced rows inside the column",
+   "ok": true,
+   "detail": {
+    "ch": "USS",
+    "count": 5,
+    "mine": true,
+    "rows": [
+     5
+    ],
+    "balanced": true,
+    "inCol": true,
+    "cols": "153.344px 153.344px 153.344px 153.344px 153.344px 0px"
+   }
+  },
+  {
+   "name": "[1920x1080-ts100] no page errors in the U.S. Senate member view",
+   "ok": true,
+   "detail": {
+    "b": [],
+    "a": []
+   }
   }
  ],
  "results": {
@@ -13386,6 +13708,15 @@
      "auto"
     ],
     "chvAfterTab": "SS",
+    "ushSeats": {
+     "count": 435,
+     "minW": 2.07,
+     "minH": 2.07,
+     "maxDim": 3.35,
+     "minCentreDist": 8.81,
+     "clearance": 5.46,
+     "inside": true
+    },
     "drawerLink": {
      "txt": "Tamika Patel",
      "oc": "openPro(91)"
@@ -14947,6 +15278,15 @@
      "visible"
     ],
     "chvAfterTab": "SS",
+    "ushSeats": {
+     "count": 435,
+     "minW": 4.55,
+     "minH": 4.55,
+     "maxDim": 7.37,
+     "minCentreDist": 8.81,
+     "clearance": 1.44,
+     "inside": true
+    },
     "drawerLink": {
      "txt": "Tamika Patel",
      "oc": "openPro(91)"
@@ -16511,6 +16851,15 @@
      "auto"
     ],
     "chvAfterTab": "SS",
+    "ushSeats": {
+     "count": 435,
+     "minW": 2.07,
+     "minH": 2.07,
+     "maxDim": 3.35,
+     "minCentreDist": 8.81,
+     "clearance": 5.46,
+     "inside": true
+    },
     "drawerLink": {
      "txt": "Tamika Patel",
      "oc": "openPro(91)"
@@ -18077,6 +18426,15 @@
      "visible"
     ],
     "chvAfterTab": "SS",
+    "ushSeats": {
+     "count": 435,
+     "minW": 4.55,
+     "minH": 4.55,
+     "maxDim": 7.37,
+     "minCentreDist": 8.81,
+     "clearance": 1.44,
+     "inside": true
+    },
     "drawerLink": {
      "txt": "Tamika Patel",
      "oc": "openPro(91)"
@@ -19639,6 +19997,15 @@
      "auto"
     ],
     "chvAfterTab": "SS",
+    "ushSeats": {
+     "count": 435,
+     "minW": 2.74,
+     "minH": 2.74,
+     "maxDim": 4.43,
+     "minCentreDist": 11.65,
+     "clearance": 7.22,
+     "inside": true
+    },
     "drawerLink": {
      "txt": "Tamika Patel",
      "oc": "openPro(91)"
@@ -21198,6 +21565,15 @@
      "visible"
     ],
     "chvAfterTab": "SS",
+    "ushSeats": {
+     "count": 435,
+     "minW": 6.02,
+     "minH": 6.02,
+     "maxDim": 9.75,
+     "minCentreDist": 11.65,
+     "clearance": 1.9,
+     "inside": true
+    },
     "drawerLink": {
      "txt": "Tamika Patel",
      "oc": "openPro(91)"
@@ -22761,6 +23137,15 @@
      "auto"
     ],
     "chvAfterTab": "SS",
+    "ushSeats": {
+     "count": 435,
+     "minW": 2.74,
+     "minH": 2.74,
+     "maxDim": 4.43,
+     "minCentreDist": 11.65,
+     "clearance": 7.22,
+     "inside": true
+    },
     "drawerLink": {
      "txt": "Tamika Patel",
      "oc": "openPro(91)"
@@ -24321,6 +24706,15 @@
      "visible"
     ],
     "chvAfterTab": "SS",
+    "ushSeats": {
+     "count": 435,
+     "minW": 6.02,
+     "minH": 6.02,
+     "maxDim": 9.75,
+     "minCentreDist": 11.65,
+     "clearance": 1.9,
+     "inside": true
+    },
     "drawerLink": {
      "txt": "Tamika Patel",
      "oc": "openPro(91)"
@@ -25902,6 +26296,15 @@
       "auto"
      ],
      "chvAfterTab": "SS",
+     "ushSeats": {
+      "count": 435,
+      "minW": 2.36,
+      "minH": 2.36,
+      "maxDim": 3.83,
+      "minCentreDist": 10.06,
+      "clearance": 6.23,
+      "inside": true
+     },
      "drawerLink": {
       "txt": "Tamika Patel",
       "oc": "openPro(91)"
@@ -27461,6 +27864,15 @@
       "visible"
      ],
      "chvAfterTab": "SS",
+     "ushSeats": {
+      "count": 435,
+      "minW": 5.2,
+      "minH": 5.2,
+      "maxDim": 8.42,
+      "minCentreDist": 10.06,
+      "clearance": 1.64,
+      "inside": true
+     },
      "drawerLink": {
       "txt": "Tamika Patel",
       "oc": "openPro(91)"
@@ -29034,6 +29446,15 @@
       "auto"
      ],
      "chvAfterTab": "SS",
+     "ushSeats": {
+      "count": 435,
+      "minW": 2.36,
+      "minH": 2.36,
+      "maxDim": 3.83,
+      "minCentreDist": 10.06,
+      "clearance": 6.23,
+      "inside": true
+     },
      "drawerLink": {
       "txt": "Tamika Patel",
       "oc": "openPro(91)"
@@ -30599,6 +31020,15 @@
       "visible"
      ],
      "chvAfterTab": "SS",
+     "ushSeats": {
+      "count": 435,
+      "minW": 5.2,
+      "minH": 5.2,
+      "maxDim": 8.42,
+      "minCentreDist": 10.06,
+      "clearance": 1.64,
+      "inside": true
+     },
      "drawerLink": {
       "txt": "Tamika Patel",
       "oc": "openPro(91)"
@@ -32168,6 +32598,15 @@
       "auto"
      ],
      "chvAfterTab": "SS",
+     "ushSeats": {
+      "count": 435,
+      "minW": 2.73,
+      "minH": 2.73,
+      "maxDim": 4.43,
+      "minCentreDist": 11.64,
+      "clearance": 7.21,
+      "inside": true
+     },
      "drawerLink": {
       "txt": "Tamika Patel",
       "oc": "openPro(91)"
@@ -33727,6 +34166,15 @@
       "visible"
      ],
      "chvAfterTab": "SS",
+     "ushSeats": {
+      "count": 435,
+      "minW": 6.02,
+      "minH": 6.02,
+      "maxDim": 9.74,
+      "minCentreDist": 11.64,
+      "clearance": 1.9,
+      "inside": true
+     },
      "drawerLink": {
       "txt": "Tamika Patel",
       "oc": "openPro(91)"
@@ -35341,6 +35789,15 @@
       "auto"
      ],
      "chvAfterTab": "SS",
+     "ushSeats": {
+      "count": 435,
+      "minW": 3.68,
+      "minH": 3.68,
+      "maxDim": 5.96,
+      "minCentreDist": 15.67,
+      "clearance": 9.71,
+      "inside": true
+     },
      "drawerLink": {
       "txt": "Tamika Patel",
       "oc": "openPro(91)"
@@ -36901,6 +37358,15 @@
       "visible"
      ],
      "chvAfterTab": "SS",
+     "ushSeats": {
+      "count": 435,
+      "minW": 8.1,
+      "minH": 8.1,
+      "maxDim": 13.11,
+      "minCentreDist": 15.67,
+      "clearance": 2.56,
+      "inside": true
+     },
      "drawerLink": {
       "txt": "Tamika Patel",
       "oc": "openPro(91)"
@@ -38466,6 +38932,15 @@
       "auto"
      ],
      "chvAfterTab": "SS",
+     "ushSeats": {
+      "count": 435,
+      "minW": 2.07,
+      "minH": 2.07,
+      "maxDim": 3.35,
+      "minCentreDist": 8.81,
+      "clearance": 5.46,
+      "inside": true
+     },
      "drawerLink": {
       "txt": "Tamika Patel",
       "oc": "openPro(91)"
@@ -40035,6 +40510,15 @@
       "visible"
      ],
      "chvAfterTab": "SS",
+     "ushSeats": {
+      "count": 435,
+      "minW": 4.55,
+      "minH": 4.55,
+      "maxDim": 7.37,
+      "minCentreDist": 8.81,
+      "clearance": 1.44,
+      "inside": true
+     },
      "drawerLink": {
       "txt": "Tamika Patel",
       "oc": "openPro(91)"
@@ -40502,6 +40986,109 @@
        "metaLines": 1
       }
      ]
+    }
+   }
+  }
+ },
+ "chambersExtra": {
+  "configs": [
+   "1280x720-ts125",
+   "1440x900-ts100",
+   "1920x1080-ts100"
+  ],
+  "results": {
+   "1280x720-ts125": {
+    "before": {
+     "fig": {
+      "ch": "USS",
+      "count": 5,
+      "mine": true,
+      "rows": [
+       3,
+       2
+      ],
+      "balanced": true,
+      "inCol": true,
+      "cols": "143.328px 143.328px 143.328px"
+     },
+     "errors": []
+    },
+    "after": {
+     "fig": {
+      "ch": "USS",
+      "count": 5,
+      "mine": true,
+      "rows": [
+       3,
+       2
+      ],
+      "balanced": true,
+      "inCol": true,
+      "cols": "143.328px 143.328px 143.328px"
+     },
+     "errors": []
+    }
+   },
+   "1440x900-ts100": {
+    "before": {
+     "fig": {
+      "ch": "USS",
+      "count": 5,
+      "mine": true,
+      "rows": [
+       4,
+       1
+      ],
+      "balanced": false,
+      "inCol": true,
+      "cols": "138.25px 138.25px 138.25px 138.25px"
+     },
+     "errors": []
+    },
+    "after": {
+     "fig": {
+      "ch": "USS",
+      "count": 5,
+      "mine": true,
+      "rows": [
+       3,
+       2
+      ],
+      "balanced": true,
+      "inCol": true,
+      "cols": "188.328px 188.328px 188.328px"
+     },
+     "errors": []
+    }
+   },
+   "1920x1080-ts100": {
+    "before": {
+     "fig": {
+      "ch": "USS",
+      "count": 5,
+      "mine": true,
+      "rows": [
+       5
+      ],
+      "balanced": true,
+      "inCol": true,
+      "cols": "153.344px 153.344px 153.344px 153.344px 153.344px 0px"
+     },
+     "errors": []
+    },
+    "after": {
+     "fig": {
+      "ch": "USS",
+      "count": 5,
+      "mine": true,
+      "rows": [
+       5
+      ],
+      "balanced": true,
+      "inCol": true,
+      "cols": "153.344px 153.344px 153.344px 153.344px 153.344px 0px"
+     },
+     "errors": []
     }
    }
   }

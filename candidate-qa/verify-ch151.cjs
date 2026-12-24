@@ -41,7 +41,7 @@ assert.equal(receipt.failureCount, 0, "receipt has no failures");
 assert.equal(receipt.failures.length, 0);
 assert(receipt.checkCount >= 418, "receipt check count");
 const shotsDir = path.join(path.dirname(receiptFile), "shots");
-assert.equal(receipt.screenshots.length, 60, "before/after screenshots recorded");
+assert.equal(receipt.screenshots.length, 74, "before/after screenshots recorded");
 for (const s of receipt.screenshots) assert(fs.existsSync(path.join(shotsDir, s.file)), "missing screenshot " + s.file);
 // Defects proven on the base and closed in the build (measured in the receipt itself).
 const focusActions = ["draftAnalyze", "draftReview", "draftReturn", "draftSave", "draftOpen", "draftDelete", "draftNew", "draftAccept", "projectVote", "campaignOpen", "campaignClose", "filterTrust", "drawerCloseEsc", "drawerCloseX"];
@@ -56,6 +56,8 @@ for (const k of receipt.configs) {
   }
   assert(before.stg.clipped.length >= 2, k + " base stage labels clipped");
   assert.equal(after.stg.clipped.length, 0, k + " stage labels visible");
+  assert(after.ushSeats && after.ushSeats.count === 435 && after.ushSeats.minW >= 4.4 && after.ushSeats.minH >= 4.4 && after.ushSeats.minCentreDist > after.ushSeats.maxDim + 0.8 && after.ushSeats.inside === true, `${k} U.S. House seat tiles readable and separate`);
+  assert(before.ushSeats && before.ushSeats.minW <= 3.0 && before.ushSeats.minH <= 3.6, `${k} base U.S. House seat tiles too small`);
   assert.equal(after.stg.overlap, 0, k + " stage labels do not overlap");
   assert(!after.lawsGeom.top.innerScroll && after.lawsGeom.top.clippedInWrap.length === 0 && after.lawsGeom.visibleAtBottom, k + " Laws buttons visible");
   const openRow = after.savedRows.find(r => r.openNow);
@@ -156,4 +158,19 @@ for (const k of ss.configs) {
   for (const n of ["draftEditor", "draftAnalysis", "draftReview", "laws", "draftLongSaved"]) assert(after.clips[n] && after.clips[n].mainOver <= 1 && after.clips[n].viewOver <= 1 && after.clips[n].own.length === 0 && after.clips[n].anc.length === 0, k + " clips " + n);
   assert(before.sig.length === after.sig.length && before.sig.every((s, i) => s.saveHash === after.sig[i].saveHash && s.saveLen === after.sig[i].saveLen && s.rng === after.sig[i].rng && s.viewHash === after.sig[i].viewHash), k + " save and view parity");
 }
-console.log(`Verified all 2089 runtime files, launcher pin, CH151 links, and ${receipt.checkCount} checks / ${receipt.screenshots.length} screenshots in the receipt (including ${ss.configs.length} App Settings scale/text configs).`);
+// U.S. Senate member figures (five cards): separate fixture, seat moved to the U.S. Senate.
+const ce = receipt.chambersExtra;
+assert(ce && Array.isArray(ce.configs), "U.S. Senate member figure matrix recorded");
+assert.deepEqual(ce.configs, ["1280x720-ts125", "1440x900-ts100", "1920x1080-ts100"], "U.S. Senate member figure configs");
+for (const k of ce.configs) {
+  const { before, after } = ce.results[k];
+  assert.equal(before.errors.length, 0, k + " senate before errors");
+  assert.equal(after.errors.length, 0, k + " senate after errors");
+  assert(after.fig && after.fig.ch === "USS" && after.fig.count === 5 && after.fig.mine === true, k + " five U.S. Senate figure cards");
+  assert(after.fig.balanced === true && after.fig.inCol === true, k + " U.S. Senate figures balanced inside the column");
+  if (k === "1920x1080-ts100") assert(after.fig.rows.length === 1 && after.fig.rows[0] === 5, k + " five U.S. Senate figures across on wide screens");
+  else assert(after.fig.rows.length === 2 && after.fig.rows.join(",") === "3,2", k + " U.S. Senate figures 3 + 2 on medium screens");
+}
+const sb = ce.results["1440x900-ts100"].before.fig;
+assert(sb && sb.balanced === false && sb.rows.join(",") === "4,1", "base 1440x900 U.S. Senate figures leave an orphan card");
+console.log(`Verified all 2089 runtime files, launcher pin, CH151 links, and ${receipt.checkCount} checks / ${receipt.screenshots.length} screenshots in the receipt (including ${ss.configs.length} App Settings scale/text configs and ${ce.configs.length} U.S. Senate member configs).`);
