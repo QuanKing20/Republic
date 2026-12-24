@@ -88,7 +88,7 @@ function viab(k){if(k=="seat"&&G.off<0&&G.me.cit&&!G.me.held){const o=oo(),al=oo
  const n=NEED[k];if(!n)return{s:1,lbl:"Strong contender",items:[]};const r=ready(k),items=r.items.filter(i=>i.t!="Eligibility");
  const fr=items.map(i=>i.need>0?Math.min(1,Number(i.have)/i.need):i.ok?1:0),avg=fr.length?fr.reduce((a,b)=>a+b,0)/fr.length:1,
   s=fr.length?Math.min(avg,Math.min(...fr)+.5):1;// one missing requirement cannot be averaged away: this is the standing party leaders act on (stdTerm in contest.js reads it)
- const lbl=s>=.9?"Strong contender":s>=.65?"Competitive":s>=.4?"Underdog":"Long shot";return{s,lbl,items:items.map((i,x)=>({...i,fr:fr[x]}))}}
+ /* Calibrated on 24 careers of 30 years each (balance lane, #65): a first-time US House candidate with a score of 0.2 to 0.4 won about one race in four, so for that office the "Long shot" label starts below 0.2. */const lbl=s>=.9?"Strong contender":s>=.65?"Competitive":s>=(k=="ush"?.2:.4)?"Underdog":"Long shot";return{s,lbl,items:items.map((i,x)=>({...i,fr:fr[x]}))}}
 function filingOpen(){return NEXTY()>Y0()||G.n.q%4<1}
 // The seat this race will actually be run for: buildContest picks it with recruitSeat, so the screen must show the same
 // holder (an incumbent, or the member whose retirement leaves the seat open) rather than a different one.
