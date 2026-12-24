@@ -28,7 +28,7 @@ function fedTick(){const f=G.fed,n=G.n;if(n.q<f.end)return;const old=f.nm,c=fedC
  if(!f.pend)f.pend=hn(n.fsd,n.q)<FEDRE?{re:1,hawk:f.hawk}:c; // the president's choice is made once, at the end of the term
  const nom=f.pend,k=f.pt||0;
  if(fedHold(n,nom,k)){f.pt=k+1;if(!k)news(`${old} stays on as chair pro tempore`,`${old}'s term as chair has ended and the Senate has not yet acted on the ${nom.re?"renomination":"nomination of "+nom.nm}. ${old} keeps running the Federal Reserve until a chair is confirmed.`);return}
- const v=fedVote(nom,n),line=`${v.y}–${v.n}${v.vp?" (Vice President voting Yea to break the tie)":""}`;
+ const v=fedVote(nom,n),line=`${v.y}–${v.n}${v.vp?` (${vpName()} voting Yea to break the tie)`:""}`;
  if(!v.ok){f.pt=k+1;f.pend=c.hawk*nom.hawk>=0?{...c,hawk:+(c.hawk*.4).toFixed(2)}:c; // the Senate rejects the choice; the president returns with a more moderate nominee
   news(`Senate rejects the Federal Reserve chair nominee (${line})`,`The vote fails, and ${old} stays on as chair pro tempore while the White House names another candidate.`);return}
  delete f.pend;delete f.pt;

@@ -69,12 +69,26 @@ function chamberRace(ch,mood,ps,filt){const M=members(ch),t={D:0,R:0},ev=[];let 
   else m.yrs+=2}
  IX=null;return{t,ev:ev.slice(0,3),ret,def,back,up}}
 // ---- executives are people too
+// ---- The Vice President: one computer-run person chosen with each President from the President's party. G.vp holds the person's id (optional: older saves lack it until the first quarter after loading,
+// because loading never creates people). The person breaks Senate ties and takes over when a President leaves. There is no player role. Made on the story random stream, so other seeds stay stable.
+const vpOf=()=>{const id=G.vp;return id!=null&&G.pool?G.pool[id]||null:null};
+const vpName=()=>{const v=vpOf();return v?`Vice President ${v.nm} (${v.p})`:"The Vice President"};
+function vpMake(pr,quiet){if(!pr||!G.sx||!G.sx.pid)return null;const old=vpOf();
+ const m=sxRng(()=>{const x=Object.assign(sxPerson(0,pr.p),{now:"Vice President",hi:2,yrs:2+Math.floor(hs(G.sx.pid,7)*8),amb:.3,cmp:.55,vp:1});bornAt(x,45+Math.floor(hs(x.id,5)*18));x.ideo=cl(((pr.ideo||0)+x.ideo)/2,-1,1);return x});
+ G.pool[m.id]=m;G.vp=m.id;chron(m,"Chosen as Vice President");
+ if(old&&old!==pr&&old.id!==m.id){old.out={q:G.n.q,how:"left"};delete old.now;chron(old,"Left the vice presidency")}
+ if(!quiet)alog("exec",`${m.nm} (${m.p}) is chosen Vice President.`,{w:1,ids:[m.id],lv:"F"});return m}
+function vpEnsure(){if(G.prs&&!vpOf())vpMake(G.prs,true)}
+// A computer-run President can die in office, with the same age hazard as members of Congress (about 1% a year at 70, scaled to a quarter), and the Vice President takes the oath and serves out the term.
+// It never fires in an election year, never for the player, and never while a live presidential race names the President. The roll uses hn, never rnd(), so worlds in which nobody dies stay seed-identical.
+function presExit(){const p=G.prs;if(!p||p.P||!p.id||Y0()%4===0||contested(p)||(G.camp&&!G.camp.dead&&G.camp.k==="pres"))return;const a=ageOf(p);if(a<50)return;const an=Math.min(.5,.0014*Math.exp(.088*(a-50))),q4=1-Math.pow(1-an,.25);if(!(hn(p.id,G.n.q+31)<q4))return;
+ const v=vpOf(),w=v&&v.p===p.p&&v.id!=null?v:mkExec("President",p.p,h0().lean);w.hi=3;news(`President ${p.nm} dies`,`President ${p.nm} (${p.p}) died in office at ${a}. ${w.nm} (${w.p}), the Vice President, took the oath of office and will serve out the term.`);alog("exec",`President ${p.nm} dies in office at ${a}; ${w.nm} succeeds.`,{w:3,ids:[p.id,w.id],lv:"F"});setExec("pres",w,"died")}
 function setExec(k,w,why){const old=k=="gov"?G.gov:G.prs,now=k=="gov"?"Governor":"President";if(k=="gov"&&w&&!w.P&&G.prs&&w!==G.gov&&(G.prs===w||G.prs.id===w.id)&&w.id)w=mkExec("Governor",w.p,h0().lean);/* the President cannot also be governor: the party fields someone else */
  if(old===w){if(!w.P){w.tm=(w.tm||1)+1;if(k=="pres")w.pt=(w.pt||0)+1;if(k=="gov")w.gn=(w.gn||0)+1;chron(w,`Re-elected ${now.toLowerCase()}`)}return}
  if(k=="gov"&&old)gzMark(old);
  if(old&&!old.P){retire(old,w&&why?why:"defeated",`${now==="Governor"?"Governor":"President"} until ${Y0()}`)}
  if(w&&!w.P){w.tm=1;if(k=="pres")w.pt=(w.pt||0)+1;if(k=="gov")w.gn=(w.gn||0)+1;enthrone(w,now);chron(w,`Became ${now.toLowerCase()}`)}
- alExec(k,w,old);if(k=="gov")G.gov=w;else G.prs=w;if(k=="pres"&&w&&G.gov===w)G.gov=mkExec("Governor",w.p,h0().lean);IX=null;
+ alExec(k,w,old);if(k=="gov")G.gov=w;else{G.prs=w;if(w&&w!==old)vpMake(w,old&&old.P)}if(k=="pres"&&w&&G.gov===w)G.gov=mkExec("Governor",w.p,h0().lean);IX=null;
  // A player installed in an executive office answers to the state or the nation from that moment, exactly as a win at the
  // polls does (career.js applyContest). Without this a caller that sets G.off and then installs the player left a
  // governor reading their old legislative district until an election, and a save taken then did not load the same.
