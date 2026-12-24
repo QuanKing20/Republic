@@ -733,6 +733,12 @@
 .case-art .case-art-img.is-ready{opacity:1}
 .case-art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--paper) 0%,#0000 55%),linear-gradient(90deg,#0006,#0000 50%)}
 .case .tab,.case .stamp{z-index:2}
-.chamber-plan:not(.paper){background-image:radial-gradient(ellipse at 50% 100%,#f4d99a30,#0000 60%),linear-gradient(180deg,#0b121b88,#0b121bd0),url(../assets/scenes/legislative-office.webp)!important;background-size:auto,auto,cover!important;background-position:center,center,center 30%!important}
+.chamber-plan:not(.paper){background-image:radial-gradient(ellipse at 50% 100%,#2a3a45,#0d151d 75%)!important}
 .lgs-M2 .chamber-plan{background-image:none!important}
 .seat-edge{stroke:#ffffff55;stroke-width:.9}
+.case-art .case-art-vec{position:absolute;inset:0;width:100%;height:100%;display:block}
+.case-art{margin-top:-18px;margin-bottom:26px}
+.case .tab{top:-24px}
+.case .story-case-meta{position:relative;z-index:3}
+.case-art~h3{margin-top:0}
+.chart .viz-area{opacity:1}.chart .viz-line{stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}.chart .viz-end{filter:drop-shadow(0 0 3px #f3dca066)}
