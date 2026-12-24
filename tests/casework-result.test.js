@@ -66,11 +66,14 @@ test("a stalled report is closed once the case is closed or dropped", () => {
     for (let q = 0; q < 8 && !it; q++) { g.run("tick()"); it = J(g, `(G.inbox.find(i=>i.k=="con"&&i.st=="open"&&!i.sub)||null)`); }
     if (!it) continue;
     g.run(`inboxAct(${it.id},"help")`);
-    for (let q = 0; q < 4; q++) g.run("tick()");
-    const items = J(g, `G.inbox.filter(i=>i.sub=="res"&&i.cid==${it.cid}).map(i=>[i.t.split(":")[0],i.st])`);
-    if (items.some(x => x[0] == "Case stalled") && items.some(x => /closed|dropped/.test(x[0]))) {
-      seen++;
-      assert.ok(items.filter(x => x[0] == "Case stalled").every(x => x[1] != "open"), JSON.stringify(items));
+    for (let q = 0; q < 4; q++) {
+      g.run("tick()");
+      const items = J(g, `G.inbox.filter(i=>i.sub=="res"&&i.cid==${it.cid}).map(i=>[i.t.split(":")[0],i.st])`);
+      if (items.some(x => x[0] == "Case stalled") && items.some(x => /closed|dropped/.test(x[0]))) {
+        seen++;
+        assert.ok(items.filter(x => x[0] == "Case stalled").every(x => x[1] != "open"), JSON.stringify(items));
+        break;
+      }
     }
   }
   assert.ok(seen >= 1, "no stalled-then-resolved case in the sample");
