@@ -94,7 +94,7 @@
     const orders = (G.ex && G.ex.ord ? G.ex.ord : []).filter(o => o.l === l && o.st === "active");
     const cases = (G.ct && G.ct.cs ? G.ct.cs : []).filter(c => c.lv === l && c.st !== "closed");
     const bills = (G.bills || []).filter(b => b.st === "exec" && b.lvl === l);
-    const lines = (arr, fn) => arr.slice(0, 2).map(fn).join("");
+    const lines = (arr, fn) => arr.slice(0, 2).map(fn).join("; ");
     return `<section class="cir-exec-record" aria-label="Standing record">
       <section><h4>Orders in force</h4><b>${orders.length}</b><p>${orders.length ? lines(orders, o => E(o.nm)) : "No order in force."}</p></section>
       <section><h4>Before the court</h4><b>${cases.length}</b><p>${cases.length ? lines(cases, c => E(c.nm)) : "No case pending."}</p></section>
