@@ -220,12 +220,95 @@ const median = a => { const s = [...a].sort((x, y) => x - y); return +s[Math.flo
     assert.ok(Math.abs(dossier.esc.y - dossier.esc.yBefore) <= 2, `Escape close keeps the roster scroll position (${dossier.esc.y} vs ${dossier.esc.yBefore})`);
     assert.equal(dossier.esc.focusRow, String(dossier.id), "Escape close returns focus to the colleague row");
     assert.equal(dossier.esc.rows, 435, "Escape close keeps all 435 rows");
+    // Choosing a second colleague while a dossier is open swaps the dossier in place: one drawer,
+    // new glance, mark moves, roster and scroll stay put, focus follows the chosen row.
+    const switching = await p.evaluate(async () => {
+      const fp = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
+      const scroller = () => document.querySelector(".shell > .main"), rows = document.querySelectorAll(".r80-row");
+      const a = Number(rows[10].dataset.r80Row), b = Number(rows[11].dataset.r80Row);
+      rows[10].click(); await fp();
+      const y = scroller().scrollTop;
+      rows[11].click(); await fp();
+      const ae = document.activeElement, drawer = document.querySelector(".r80-doss .drawer"), hint = document.querySelector(".r80-nodoss");
+      const res = { a, b, scrollDelta: Math.abs(scroller().scrollTop - y), drawers: document.querySelectorAll(".r80-doss .drawer").length, glance: drawer ? drawer.querySelector(".r80-glance")?.getAttribute("data-r80-glance") : null, role: drawer ? drawer.getAttribute("role") : null, label: drawer ? drawer.getAttribute("aria-label") : null, aOn: document.querySelector(`[data-r80-row="${a}"]`).classList.contains("on"), bOn: document.querySelector(`[data-r80-row="${b}"]`).classList.contains("on"), bPressed: document.querySelector(`[data-r80-row="${b}"]`).getAttribute("aria-pressed"), focusRow: ae && ae.getAttribute && ae.getAttribute("data-r80-row"), hintHidden: hint ? hint.hidden : null, rows: document.querySelectorAll(".r80-row").length, mode: document.querySelector('[data-r80-dyn="doss"]').dataset.mode };
+      const x = document.querySelector(".r80-doss .drawer .x"); if (x) { x.click(); await fp(); }
+      return res;
+    });
+    assert.equal(switching.drawers, 1, "switching colleague keeps one pinned drawer");
+    assert.equal(switching.glance, String(switching.b), "switching colleague shows the new glance");
+    assert.equal(switching.role, "region", "the pinned dossier stays a region");
+    assert.ok(/^Pinned dossier: /.test(switching.label || ""), `the pinned dossier label names the person (${switching.label})`);
+    assert.equal(switching.aOn, false, "the first colleague is no longer marked selected");
+    assert.equal(switching.bOn, true, "the second colleague is marked selected");
+    assert.equal(switching.bPressed, "true", "the second colleague is pressed");
+    assert.equal(switching.focusRow, String(switching.b), "focus follows the second colleague");
+    assert.ok(switching.scrollDelta <= 2, `switching colleague keeps the roster scroll (delta ${switching.scrollDelta})`);
+    assert.equal(switching.hintHidden, true, "switching colleague keeps the hint hidden");
+    assert.equal(switching.rows, 435, "switching colleague keeps all 435 rows");
+    assert.equal(switching.mode, "drawer", "the dossier slot stays in drawer mode after switching");
+    // An open dossier stays visible when the roster is sorted; the hint stays hidden and the
+    // selected row keeps its mark.
+    const keepOpen = await p.evaluate(async () => {
+      const fp = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
+      const row = document.querySelectorAll(".r80-row")[5];
+      const id = Number(row.dataset.r80Row);
+      row.click(); await fp();
+      const col = document.querySelector('[data-r80-col="name"]'); col.focus(); const snapT = performance.now(); col.click(); await fp();
+      const snap = window.S80snap();
+      while (document.querySelectorAll(".r80-row").length !== snap.shown && performance.now() - snapT < 3000) await new Promise(r => requestAnimationFrame(r));
+      await fp();
+      const drawer = document.querySelector(".r80-doss .drawer"), hint = document.querySelector(".r80-nodoss");
+      const res = { drawer: !!drawer && !drawer.hidden, hintHidden: hint ? hint.hidden : null, selected: !!document.querySelector(`[data-r80-row="${id}"].on`), focusCol: document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute("data-r80-col"), sort: window.S80snap().sort, rows: document.querySelectorAll(".r80-row").length, mode: document.querySelector('[data-r80-dyn="doss"]').dataset.mode };
+      const x = document.querySelector(".r80-doss .drawer .x"); if (x) { x.click(); await fp(); }
+      const sel = document.querySelector("#people-sort"); sel.focus(); sel.value = "role"; sel.dispatchEvent(new Event("change", { bubbles: true })); await fp();
+      while (document.querySelectorAll(".r80-row").length !== 435) await new Promise(r => requestAnimationFrame(r));
+      await fp();
+      return res;
+    });
+    assert.equal(keepOpen.drawer, true, "sorting keeps the open dossier visible");
+    assert.equal(keepOpen.hintHidden, true, "sorting keeps the empty hint hidden under the dossier");
+    assert.equal(keepOpen.selected, true, "sorting keeps the selected row marked");
+    assert.equal(keepOpen.focusCol, "name", "sorting keeps focus on the sort column");
+    assert.equal(keepOpen.sort, "name", "sorting applies the chosen order");
+    assert.equal(keepOpen.rows, 435, "sorting with an open dossier restores all rows after the fill");
+    assert.equal(keepOpen.mode, "drawer", "the dossier slot stays in drawer mode");
+    // Chamber tabs switch in place: the roster changes, the clicked tab keeps focus and the
+    // roster returns to the top instead of dropping focus to the page.
+    const chamber = await p.evaluate(async () => {
+      const fp = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
+      const scroller = () => document.querySelector(".shell > .main");
+      scroller().scrollTop = 2000; await fp();
+      const clickTab = async name => {
+        const b = [...document.querySelectorAll(".people-tabs button")].find(x => (x.textContent || "").trim() === name);
+        b.focus();
+        const t0 = performance.now(); b.click(); await fp();
+        const first = +(performance.now() - t0).toFixed(1), atPaint = document.querySelectorAll(".r80-row").length, snap = window.S80snap();
+        while (document.querySelectorAll(".r80-row").length !== snap.shown && performance.now() - t0 < 3000) await new Promise(r => requestAnimationFrame(r));
+        await fp();
+        const ae = document.activeElement;
+        return { first, atPaint, rows: document.querySelectorAll(".r80-row").length, snap, scrollTop: scroller().scrollTop, focusTab: !!(ae && ae.closest && ae.closest(".people-tabs")), focusText: ae ? (ae.textContent || "").trim() : "", on: [...document.querySelectorAll(".people-tabs button.on")].map(x => (x.textContent || "").trim()) };
+      };
+      const sh = await clickTab("State House");
+      const house = await clickTab("U.S. House");
+      return { sh, house };
+    });
+    assert.equal(chamber.sh.rows, 98, "the State House tab shows its 98 members");
+    assert.deepEqual(chamber.sh.on, ["State House"], "the State House tab is marked active");
+    assert.equal(chamber.sh.focusTab, true, "the State House tab keeps keyboard focus");
+    assert.equal(chamber.sh.focusText, "State House", "focus stays on the clicked State House tab");
+    assert.equal(chamber.sh.scrollTop, 0, "switching chamber returns the roster to the top");
+    assert.ok(chamber.sh.first < 90, `first painted frame after a chamber switch ${chamber.sh.first} ms must be under 90 ms`);
+    assert.equal(chamber.house.rows, 435, "the U.S. House tab shows its 435 members");
+    assert.deepEqual(chamber.house.on, ["U.S. House"], "the U.S. House tab is marked active");
+    assert.equal(chamber.house.focusTab, true, "the U.S. House tab keeps keyboard focus");
+    assert.equal(chamber.house.focusText, "U.S. House", "focus stays on the clicked U.S. House tab");
+    assert.equal(chamber.house.scrollTop, 0, "switching back to the House returns the roster to the top");
     const endState = await p.evaluate(() => ({ q: G.n.q, r: R, save: saveText() }));
     assert.deepEqual(endState, startState, "People search, filter and sort do not change save or RNG");
     assert.deepEqual(errors, [], "no page errors");
-    const receipt = { schema: "republic.ch153.people-search-performance/1", root, viewport: "1440x900", typing, medianKeyPaintMs: median(typing.keyTimes), clearPaintedMs: tClear, sortClick: sort2, partyD: partyD2, partyAll: partyAll2, endFocus, filtered, clearEmpty, clearBar, dossier, saveRngParity: true, errors };
+    const receipt = { schema: "republic.ch153.people-search-performance/1", root, viewport: "1440x900", typing, medianKeyPaintMs: median(typing.keyTimes), clearPaintedMs: tClear, sortClick: sort2, partyD: partyD2, partyAll: partyAll2, endFocus, filtered, clearEmpty, clearBar, dossier, keepOpen, chamber, saveRngParity: true, errors };
     if (out) { fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, JSON.stringify(receipt, null, 2) + "\n"); }
-    console.log("PASS", JSON.stringify({ medianKeyPaintMs: receipt.medianKeyPaintMs, keyTimes: typing.keyTimes, settleAfterLastKey: typing.settleAfterLastKey, clearPaintedMs: tClear, sortClick: { first: sort2.first, total: sort2.total, atPaint: sort2.atPaint, focus: sort2.focus }, partyD: { first: partyD2.first, total: partyD2.total, rows: partyD2.rows }, partyAll: { first: partyAll2.first, total: partyAll2.total }, filteredRows: filtered.rows, clearEmptyFocus: clearEmpty.focusRow, clearBarFocus: clearBar.focusText, dossier: { openMs: dossier.opened.ms, openY: dossier.opened.y, closeMs: dossier.closed.ms, closeY: dossier.closed.y, closeFocus: dossier.closed.focusRow, escFocus: dossier.esc.focusRow }, saveRngParity: true, errors }));
+    console.log("PASS", JSON.stringify({ medianKeyPaintMs: receipt.medianKeyPaintMs, keyTimes: typing.keyTimes, settleAfterLastKey: typing.settleAfterLastKey, clearPaintedMs: tClear, sortClick: { first: sort2.first, total: sort2.total, atPaint: sort2.atPaint, focus: sort2.focus }, partyD: { first: partyD2.first, total: partyD2.total, rows: partyD2.rows }, partyAll: { first: partyAll2.first, total: partyAll2.total }, filteredRows: filtered.rows, clearEmptyFocus: clearEmpty.focusRow, clearBarFocus: clearBar.focusText, dossier: { openMs: dossier.opened.ms, openY: dossier.opened.y, closeMs: dossier.closed.ms, closeY: dossier.closed.y, closeFocus: dossier.closed.focusRow, escFocus: dossier.esc.focusRow }, switching: { drawers: switching.drawers, focusRow: switching.focusRow === String(switching.b), scrollDelta: switching.scrollDelta }, keepOpen: { rows: keepOpen.rows, drawer: keepOpen.drawer, hintHidden: keepOpen.hintHidden, focusCol: keepOpen.focusCol }, chamber: { shFirst: chamber.sh.first, shFocus: chamber.sh.focusText, houseFirst: chamber.house.first, houseFocus: chamber.house.focusText }, saveRngParity: true, errors }));
   } finally {
     await ctx.close(); await browser.close(); await new Promise(r => server.server.close(r));
   }
