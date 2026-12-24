@@ -111,7 +111,7 @@ const legView = (() => {
     const row = (m, t) => !m ? "" : m.id == null ? `<li class="lg-leader"><span><small>${E(t)}</small><b>${E(m.nm)}</b></span></li>` : `<li class="lg-leader"><button class="lg-face" onclick="openPro(${m.id})" aria-label="Open ${E(m.nm)}">${portrait(m, 40)}</button>
       <span><small>${E(t)}</small><b>${m.P ? "You" : E(m.nm)}</b><em>${E(m.p)}${m.fac != null ? " · " + E(typeof FNAME === "function" ? FNAME(m.fac) : "") : ""}</em></span></li>`;
     const exec = fed(ch) ? G.prs : G.gov;
-    return `<ul class="lg-leaders">${row(typeof who === "function" ? who(ld.lead) : null, (typeof LEADN !== "undefined" && LEADN[ch]) || "Leader")}${row(typeof who === "function" ? who(ld.min) : null, "Minority leader")}${row(exec, fed(ch) ? "President" : "Governor")}</ul>`;
+    return `<ul class="lg-leaders">${row(typeof who === "function" ? who(ld.lead) : null, (typeof LEADN !== "undefined" && LEADN[ch]) || "Leader")}${row(typeof who === "function" ? who(ld.min) : null, "Minority leader")}${row(exec, fed(ch) ? "President" : "Governor")}${ch === "USS" && typeof vpOf === "function" ? row(vpOf(), "Vice President · presides, breaks ties") : ""}</ul>`;
   }
 
   /** The arithmetic of the chamber, from the model. `mine` adds the member's own schedule. */

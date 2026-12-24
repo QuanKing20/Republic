@@ -61,7 +61,7 @@ const tally=(M,yes)=>{const t={D:[0,0],R:[0,0]};M.forEach(m=>{if(m.v===2||m.v===
  carried=(ch,r)=>isFedCh(ch)?(quorum(r)&&r.y>r.n):PASSP[G.home]?(quorum(r)&&r.y>=Math.floor((r.y+r.n+r.p)/2)+1):r.y>=Math.floor(r.M.length/2)+1,
  // Senate: the Vice President votes only on a tie and only when a quorum is present; no tie-break on cloture or overrides
  vpTie=(ch,r,b)=>ch=="USS"&&quorum(r)&&r.y==r.n&&r.y>0,
- vpYea=(b,bb)=>{const gap=Math.abs((G.prs?G.prs.ideo:0)-bb.i);return gap<.45||(b.sp.p==G.n.pp&&gap<1)},
+ vpYea=(b,bb)=>{const v=typeof vpOf=="function"?vpOf():null,gap=Math.abs((v?v.ideo:G.prs?G.prs.ideo:0)-bb.i);return gap<.45||(b.sp.p==(v?v.p:G.n.pp)&&gap<1)},
  ovRule=ch=>isFedCh(ch)?[2,3,"p"]:(OVR[G.home]||[2,3,"e"]),
  ovLab=ch=>{const [a,d,bs]=ovRule(ch);return(a==1?"a majority":a==3?"three-fifths":"two-thirds")+(bs=="p"?" of those present and voting":isFedCh(ch)?"":" of the members elected")},
  overrides=(ch,r)=>{const [a,d,bs]=ovRule(ch);if(bs=="p")return quorum(r)&&r.y+r.n>0&&r.y*d>=(r.y+r.n)*a;const len=r.M.length;return r.y>=(a==1?Math.floor(len/2)+1:Math.ceil(len*a/d))},
@@ -224,7 +224,7 @@ function floor(b){const ch=b.ch,V=b.ver[ch]||b.p,ld=G.ld[ch],path=fpath(b);b.sch
       else{b.cdeal=1;b.ver[ch]=d.P.map(p=>({...p}));log(b,ch,"cloture",`The majority leader accepted an amendment to win cloture: ${clean.join("; ")}.`);pub("floor",.3,`Senate leaders amended ${b.t} to break a filibuster`)}}}
     if(b.cf>=3)kill(b,ch,`Abandoned after ${b.cf} failed cloture votes; the minority could block with 41 votes.`);return}}}
  relUpdate(r.M,b,r.yes);
- if(!pass){kill(b,ch,`Failed on the ${CHN[ch]} floor: Yeas ${r.y}, Nays ${r.n}${rcNote(r)} (${ts(r.t)}).${vpTie(ch,r,b)?" The Vice President voted Nay on the tie.":quorum(r)||!isFedCh(ch)?"":" No quorum was present."}${b.sp.id==0?" Your colleagues rejected your bill.":""}`);return}
+ if(!pass){kill(b,ch,`Failed on the ${CHN[ch]} floor: Yeas ${r.y}, Nays ${r.n}${rcNote(r)} (${ts(r.t)}).${vpTie(ch,r,b)?` ${vpName()} voted Nay on the tie.`:quorum(r)||!isFedCh(ch)?"":" No quorum was present."}${b.sp.id==0?" Your colleagues rejected your bill.":""}`);return}
  log(b,ch,"passage",`Passed the ${CHN[ch]}${isFedCh(ch)?"":" on third reading"}${path=="susp"?" under suspension of the rules (40 minutes of debate, no amendments, two thirds needed)":path=="rule"?" under a special rule from the Rules Committee":""}: Yeas ${r.y}, Nays ${r.n}${rcNote(r)} (${ts(r.t)}).${tie&&!carried(ch,r)?" The Vice President voted Yea to break the tie.":""}${b.disch?(ch=="USH"?" Brought up by discharge petition.":" Brought up over the leadership’s objection."):""}`);afterPass(b,ch,V)}
 function afterPass(b,ch,V){b.pass[ch]=1;b.ver[ch]=V;const o=oth(ch);
  if(ch==b.org&&o&&members(o).length){delete G.act["v"+b.id];b.ch=o;b.st="committee";b.age=0;b.hn=0;b.hd=0;b.fv=0;b.ix=0;b.clo=0;b.cf=0;b.ver[o]=V.map(p=>({...p}));b.cmt={};b.tst={};log(b,o,"transfer",`Sent to the ${CHN[o]}.`);

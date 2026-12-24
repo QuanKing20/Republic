@@ -36,7 +36,7 @@ function wpVote(sv){const f=frInit(),p=wpPres(),q=G.n.q,o={ok:true};
   // A President asking for authorization has the Vice President's support on a tied Senate vote.
   const roll={M,y,n,p:0},vp=vpTie(ch,roll);o[ch]={y,n,by};if(vp)o[ch].vp=1;if(!carried(ch,roll)&&!vp)o.ok=false}
  return o}
-function wpAuthorize(s){const d=s.d,f=frInit(),r=wpVote(d.sev),line=`House ${r.USH.y}–${r.USH.n}, Senate ${r.USS.y}–${r.USS.n}${r.USS.vp?" (Vice President voted Yea to break the tie)":""}`;d.vote=[r.USH.y,r.USH.n,r.USS.y,r.USS.n];
+function wpAuthorize(s){const d=s.d,f=frInit(),r=wpVote(d.sev),line=`House ${r.USH.y}–${r.USH.n}, Senate ${r.USS.y}–${r.USS.n}${r.USS.vp?` (${vpName()} voted Yea to break the tie)`:""}`;d.vote=[r.USH.y,r.USH.n,r.USS.y,r.USS.n];
  if(r.ok){d.wp=2;d.wpd=1;f.al=cl(f.al+3,0,100);pub("foreign",.6,"Congress authorized the use of force");news("Congress authorizes the use of force",`The House and Senate approve the deployment (${line}). The War Powers clock no longer applies.`);alog("foreign",`Congress authorizes a military deployment (${line})`,{w:2});return`Congress authorizes the deployment (${line}).`}
  d.wp=3;pub("foreign",-.8,"Congress refused to authorize the deployment");news("Congress refuses to authorize the deployment",`Lawmakers reject the resolution (${line}). Under the War Powers Resolution the forces must come home unless the President acts on constitutional authority alone.`);alog("foreign",`Congress refuses to authorize a deployment (${line})`,{w:2});
  return`Congress refuses (${line}). You can withdraw the forces or continue without authorization.`}
