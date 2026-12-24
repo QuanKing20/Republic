@@ -218,7 +218,7 @@ const LGX = (() => {
     const myCs = ((G.cm && G.cm[st.ch]) || []).filter(c => (c.mem || []).includes(0));
     return `<section class="lgx-panel lgx-leaders" aria-label="Leadership">
       <h2>Leadership</h2>
-      <div class="lgx-leader-list">${ldrCard(who(st.ld.lead), (typeof LEADN !== "undefined" && LEADN[st.ch]) || "Leader")}${ldrCard(who(st.ld.min), "Minority leader")}${ldrCard(exec, fed(st.ch) ? "President" : "Governor")}</div>
+      <div class="lgx-leader-list">${ldrCard(who(st.ld.lead), (typeof LEADN !== "undefined" && LEADN[st.ch]) || "Leader")}${ldrCard(who(st.ld.min), "Minority leader")}${ldrCard(exec, fed(st.ch) ? "President" : "Governor")}${st.ch === "USS" && typeof vpOf === "function" && vpOf() ? ldrCard(vpOf(), "Vice President · presides, breaks ties") : ""}</div>
       <p class="lgx-rule">${E(ruleOf(st.ch))}</p>
       ${st.mine && !myCs.length ? `<p class="lgx-note">You hold no committee seat in this chamber.</p>` : ""}
     </section>`;
