@@ -1,6 +1,6 @@
+"use strict";
 // The national race marks down a President with little public service (the Experience term in termsOf); this says so in plain words.
 function expLine(){const v=cl(G.yrs||0,0,16)*.3-4,n=Math.floor(G.yrs||0),ys=n+" year"+(n==1?"":"s");return v<-.05?`Experience: after ${ys} of public service, voters mark you down ${Math.abs(v).toFixed(1)} points in the national race; the penalty ends at about 13 years.`:`Experience: with ${ys} of public service, voters no longer mark you down${v>.05?` and it adds ${v.toFixed(1)} points`:""}.`}
-"use strict";
 // Contest engine: every race (player or NPC) is a contest with named candidates, a primary, a general election and real campaign activity.
 // Money is only ever spent on activities (ads, field work, staff). Activities build stocks (exposure, organization, recognition, favorability) that feed the vote model.
 const ISSN={hou:"housing costs",wel:"poverty and welfare",edu:"schools",hlt:"health care",inf:"roads and infrastructure",jobs:"jobs",tax:"taxes"},ISSD={hou:.6,wel:.7,edu:.5,hlt:.6,inf:0,jobs:0,tax:-.7},BLN={u:"urban voters",s:"suburban voters",r:"rural voters"},FS={seat:1,ss:1.4,ush:2,uss:3,gov:3,pres:14},TIERS=[.6,1.6,4];
