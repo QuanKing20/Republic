@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "kind": "republic-kaggle-collector",
-  "observedAt": "2026-12-24T20:29:20.686334+00:00",
+  "observedAt": "2026-12-24T20:39:21.071024+00:00",
   "source": "local",
   "jobs": {
     "office-art-v1": {
@@ -57,11 +57,11 @@
       "used": 0.13,
       "remaining": 99.87,
       "total": 100.0,
-      "refreshAt": "2027-01-05T19:10:42.896000"
+      "refreshAt": "2027-01-05T19:10:42.895000"
     }
   },
   "discovery": {
-    "kernels": "unavailable",
+    "kernels": "available",
     "tasks": "available"
   },
   "discoveredKernels": {},
