@@ -196,22 +196,24 @@ function adBuy(kind,t,scope){const C=inC();if(!C)return;
  else{const o=target,r=e.r;msg=r.back?`The contrast ad ($${a}k) backfired: voters saw no real weakness in ${o.nm}.`:`Contrast ad ($${a}k) on ${o.nm}'s weakness: ${r.w[1]||"their record"}.`}
  render()}
 // Election day is the last tick of the election year: ads lose half their exposure and organization 35% on every tick before it.
-const quartersToElection=C=>Math.max(0,((C.yr-2027)*4+3)-G.n.q);
-// Read-only forecast of a purchase: the change in the player's vote share now, and what is left of it on election day.
+const contestedPrimary=C=>C.ph==="prim"&&((C.hop||{})[G.me.p]||[]).includes(G.me)&&C.hop[G.me.p].length>1;
+const quartersToElection=C=>Math.max(0,((C.yr-2027)*4+(contestedPrimary(C)?1:3))-G.n.q);
+// Read-only forecast of a purchase: the change in the player's vote share now (in a contested primary, the share of the primary vote), and what is left of it on the day voters decide.
 // It works on a copy of the race, creates nobody, draws no random numbers and never touches G.
 function campaignOutlook(C,buy){
  try{const me=G.me,opp=mainOpp(C),ids=[me.id,opp&&opp.id].filter(x=>x!=null);
   if(ids.some(id=>!C.cs[id]))return null;
+  if(contestedPrimary(C)&&C.hop[me.p].some(c=>!C.cs[c.id]))return null;
   const mk=()=>{const X={...C,cs:{...C.cs},sa:C.sa?structuredClone(C.sa):C.sa};for(const id of ids)X.cs[id]=structuredClone(C.cs[id]);return X};
-  const o=C.k=="pres"?{st:G.home,dl:G.S[G.home].lean,poll:1}:{poll:1},A=mk(),B=mk(),sh=X=>shareOf(X,o).sh;
+  const o=C.k=="pres"?{st:G.home,dl:G.S[G.home].lean,poll:1}:{poll:1},A=mk(),B=mk(),prim=contestedPrimary(C),sh=prim?(X=>primShares(X,X.hop[me.p],me.p)[me.id]):(X=>shareOf(X,o).sh);
   const b0=sh(A);buy(B);const now=sh(B)-b0;
   for(let i=0;i<quartersToElection(C);i++)for(const X of[A,B])for(const id of ids){const c=X.cs[id];c.ad*=.5;c.gnd*=.65;c.fav*=.85}
-  return{now,fin:sh(B)-sh(A)}}catch(e){return null}}
+  return{now,fin:sh(B)-sh(A),prim}}catch(e){return null}}
 function adOutlook(C,kind,t,scope,target){const q=campaignAdQuote(C,kind,t,scope,target);if(q.reason&&!/fundraise first/i.test(q.reason))return null;
  return campaignOutlook(C,X=>adEffect(X,kind,q.cost,scope,target))}
 function fieldOutlook(C,t){const p=fieldOffer(C,cs(C,G.me),t);if(!(p.cost>0))return null;return campaignOutlook(C,X=>buyField(X,G.me,p.cost,HQ().fld?.4:0))}
 const outlookShort=o=>o?`${o.now>=0?"+":""}${f1(o.now)} → ${o.fin>=0?"+":""}${f1(o.fin)}`:"";
-const outlookTip=o=>o?` · Expected gain: ${o.now>=0?"+":""}${f1(o.now)} pts now, ${o.fin>=0?"+":""}${f1(o.fin)} by election day; each further buy adds less.`:"";
+const outlookTip=o=>o?` · Expected gain: ${o.now>=0?"+":""}${f1(o.now)} pts ${o.prim?"of the primary vote ":""}now, ${o.fin>=0?"+":""}${f1(o.fin)} by ${o.prim?"the primary":"election day"}; each further buy adds less.`:"";
 // Read-only quote: marginal gain of buyField, including director and 100-point ceiling.
 function fieldOffer(C,s,t){
  if(!s||!Number.isInteger(t)||t<0||t>=TIERS.length)return {cost:0,gain:0,after:s?.gnd||0,reason:"Invalid field purchase."};

@@ -47,3 +47,17 @@ test("a race with no money still forecasts, and a forecast cannot be asked of a 
   assert.ok(run('adOutlook(G.camp,"rec",1)') !== undefined);
   assert.equal(run('campaignOutlook({k:"seat",yr:2028,cs:{}},()=>{})'), null);
 });
+
+test("in a contested US House primary the forecast is in primary vote, matches the real change, and reads no random numbers", () => {
+  const run = runtime(ROOT);
+  run("render=()=>{};startFresh();newGame(" + JSON.stringify({ st: "OH", pt: "D", sd: 602, nm: "Bal", start: "office", age: 40, se: "comp" }) + ");G.intro=0;MN.on=0;G.en=null");
+  for (let q = 0; q < 4; q++) run("tick(1)");
+  run('G.cash=2000;setRun("ush")');
+  const f = JSON.parse(run('(()=>{const C=G.camp,p=G.me.p,ps=()=>primShares(C,C.hop[p],p)[G.me.id],g0=JSON.stringify(G),r0=R,o=adOutlook(C,"rec",1),same=g0===JSON.stringify(G)&&r0===R,b=ps();adBuy("rec",1);const real=ps()-b;return JSON.stringify({o,same,real,ph:C.ph,n:C.hop[p].length,tip:outlookTip(o)})})()'));
+  assert.equal(f.ph, "prim"); assert.ok(f.n > 1, "the primary is contested");
+  assert.equal(f.same, true, "forecasting changes nothing and draws nothing");
+  assert.equal(f.o.prim, true);
+  assert.ok(f.o.now > 3, "money matters a lot in a three-way primary: " + f.o.now);
+  assert.ok(Math.abs(f.o.now - f.real) < 1e-9, "forecast " + f.o.now + " equals the real change " + f.real);
+  assert.match(f.tip, /of the primary vote now, \+[0-9.]+ by the primary/);
+});
