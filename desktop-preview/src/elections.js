@@ -196,9 +196,9 @@ function elActionBlocks(C) {
   const oppName = opp ? (opp.nm.split(" ")[1] || opp.nm) : "your opponent";
   return [
     { id: "fund", group: "Money", title: "Fundraise", copy: "Calls and dinners · 1 slot. "+rushHint(), buttons: `<button type="button" onclick="fund()"${locks.slot}>Raise money</button>`, meta: "1 slot" },
-    { id: "rec", group: "Persuasion", title: "Record ads", copy: "Builds favorability; fades each quarter.", buttons: [0, 1, 2].map(t => campaignAdButton(C, "rec", t, opp)).join(""), meta: "Fades each quarter" },
+    { id: "rec", group: "Persuasion", title: "Record ads", copy: "Builds favorability; half fades each quarter.", buttons: [0, 1, 2].map(t => campaignAdButton(C, "rec", t, opp)).join(""), meta: "Fades each quarter" },
     { id: "att", group: "Persuasion", title: "Contrast ads", copy: `Hits ${oppName}’s weak point; backfires if none.`, buttons: [0, 1, 2].map(t => campaignAdButton(C, "att", t, opp)).join(""), meta: "Target the opponent" },
-    { id: "field", group: "Field", title: "Field organization", copy: "Immediate ground points; 35% fades each quarter.", buttons: [0, 1, 2].map(t => fieldOfferButton(C,s,t)).join(""), meta: `${f1(s.gnd)} / 100 ground` },
+    { id: "field", group: "Field", title: "Field organization", copy: "Immediate ground points; 35% fades each quarter, so late money counts most.", buttons: [0, 1, 2].map(t => fieldOfferButton(C,s,t)).join(""), meta: `${f1(s.gnd)} / 100 ground` },
     { id: "appear", group: "Schedule", title: "Appearances", copy: "A day on trail (1 slot); coverage shown.", buttons: ["u", "s", "r"].map(b => `<button type="button" class="s" onclick="appear('${b}')"${locks.slot}>${b === "u" ? "City" : b === "s" ? "Suburbs" : "Rural"} <span class="el-cov">${Math.round(s.pr[b] * 100)}%</span></button>`).join(""), meta: "Current coverage" },
     { id: "halls", group: "Schedule", title: "Town halls", copy: "1 slot: standing and concerns.", buttons: `<button type="button" class="s" onclick="outreach()"${locks.slot}>Hold town halls</button>`, meta: "Direct voter contact" },
     { id: "debate", group: "Schedule", title: "Debate preparation", copy: `${s.prep}/2 done; 1 slot each. Q3 debate.`, buttons: `<button type="button" class="s" onclick="prepDebate()"${locks.debate}>Prepare</button>`, meta: "Debates: Q3" }

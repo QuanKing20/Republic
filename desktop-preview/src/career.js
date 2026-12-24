@@ -178,14 +178,34 @@ function campaignAdQuote(C,kind,t,scope,target){
   G.cash<cost?`That buy costs $${cost}k; you have $${Math.round(G.cash)}k. Fundraise first.`:"";
  return {cost,reason};
 }
+// The effect of one ad buy on a campaign. adBuy applies it to the real race; adOutlook applies it to a copy.
+function adEffect(C,kind,a,scope,target){const me=G.me,s=cs(C,me),u=buyAds(C,me,a,scope),th=theme(),mu=1+.25*HQ().com;let r=null;
+ if(kind=="rec")s.fav=cl(s.fav+4*u*th.cred*mu*(C.k=="pres"&&scope&&scope!="nat"?.3:1),-60,60);else r=hit(C,me,target,u*mu);
+ return{u,th,r}}
 function adBuy(kind,t,scope){const C=inC();if(!C)return;
  const me=G.me,target=kind==="rec"?null:mainOpp(C),offer=campaignAdQuote(C,kind,t,scope,target);
  if(offer.reason){msg=offer.reason;return render()}
  const a=offer.cost;
- G.cash-=a;const s=cs(C,me),u=buyAds(C,me,a,scope),th=theme(),mu=1+.25*HQ().com;
- if(kind=="rec"){s.fav=cl(s.fav+4*u*th.cred*mu*(C.k=="pres"&&scope&&scope!="nat"?.3:1),-60,60);msg=`Ad buy ($${a}k) built around ${th.t}${th.kind=="delivered"?", which voters can check":th.kind=="tried"?", though you have little to show for it yet":"; with no record behind it, it barely registers"}.`}
- else{const o=target,r=hit(C,me,o,u*mu);msg=r.back?`The contrast ad ($${a}k) backfired: voters saw no real weakness in ${o.nm}.`:`Contrast ad ($${a}k) on ${o.nm}'s weakness: ${r.w[1]||"their record"}.`}
+ G.cash-=a;const e=adEffect(C,kind,a,scope,target),th=e.th;
+ if(kind=="rec")msg=`Ad buy ($${a}k) built around ${th.t}${th.kind=="delivered"?", which voters can check":th.kind=="tried"?", though you have little to show for it yet":"; with no record behind it, it barely registers"}.`;
+ else{const o=target,r=e.r;msg=r.back?`The contrast ad ($${a}k) backfired: voters saw no real weakness in ${o.nm}.`:`Contrast ad ($${a}k) on ${o.nm}'s weakness: ${r.w[1]||"their record"}.`}
  render()}
+// Election day is the last tick of the election year: ads lose half their exposure and organization 35% on every tick before it.
+const quartersToElection=C=>Math.max(0,((C.yr-2027)*4+3)-G.n.q);
+// Read-only forecast of a purchase: the change in the player's vote share now, and what is left of it on election day.
+// It works on a copy of the race, creates nobody, draws no random numbers and never touches G.
+function campaignOutlook(C,buy){
+ try{const me=G.me,opp=mainOpp(C),ids=[me.id,opp&&opp.id].filter(x=>x!=null);
+  if(ids.some(id=>!C.cs[id]))return null;
+  const mk=()=>{const X={...C,cs:{...C.cs},sa:C.sa?structuredClone(C.sa):C.sa};for(const id of ids)X.cs[id]=structuredClone(C.cs[id]);return X};
+  const o=C.k=="pres"?{st:G.home,dl:G.S[G.home].lean,poll:1}:{poll:1},A=mk(),B=mk(),sh=X=>shareOf(X,o).sh;
+  const b0=sh(A);buy(B);const now=sh(B)-b0;
+  for(let i=0;i<quartersToElection(C);i++)for(const X of[A,B])for(const id of ids){const c=X.cs[id];c.ad*=.5;c.gnd*=.65;c.fav*=.85}
+  return{now,fin:sh(B)-sh(A)}}catch(e){return null}}
+function adOutlook(C,kind,t,scope,target){const q=campaignAdQuote(C,kind,t,scope,target);if(q.reason&&!/fundraise first/i.test(q.reason))return null;
+ return campaignOutlook(C,X=>adEffect(X,kind,q.cost,scope,target))}
+function fieldOutlook(C,t){const p=fieldOffer(C,cs(C,G.me),t);if(!(p.cost>0))return null;return campaignOutlook(C,X=>buyField(X,G.me,p.cost,HQ().fld?.4:0))}
+const outlookTip=o=>o?` · Expected gain: ${o.now>=0?"+":""}${f1(o.now)} pts now, ${o.fin>=0?"+":""}${f1(o.fin)} by election day; each further buy adds less.`:"";
 // Read-only quote: marginal gain of buyField, including director and 100-point ceiling.
 function fieldOffer(C,s,t){
  if(!s||!Number.isInteger(t)||t<0||t>=TIERS.length)return {cost:0,gain:0,after:s?.gnd||0,reason:"Invalid field purchase."};
@@ -195,7 +215,7 @@ function fieldOffer(C,s,t){
  return {cost,gain,after,reason}
 }
 const fieldOfferLabel=p=>`$${p.cost}k · +${f1(p.gain)}`;
-function fieldOfferButton(C,s,t){const p=fieldOffer(C,s,t);return `<button type="button" class="s" onclick="fieldBuy(${t})" ${p.reason?"disabled":""} title="${esc(p.reason||"Ground game after purchase: "+f1(p.after)+" / 100")}">${fieldOfferLabel(p)}</button>`}
+function fieldOfferButton(C,s,t){const p=fieldOffer(C,s,t);return `<button type="button" class="s" onclick="fieldBuy(${t})" ${p.reason?"disabled":""} title="${esc((p.reason||"Ground game after purchase: "+f1(p.after)+" / 100")+(p.reason?"":outlookTip(fieldOutlook(C,t))))}">${fieldOfferLabel(p)}</button>`}
 function fieldBuy(t){const C=inC();if(!C)return;const s=cs(C,G.me),p=fieldOffer(C,s,t);if(p.reason){msg=p.reason;return render()}G.cash-=p.cost;buyField(C,G.me,p.cost,HQ().fld?.4:0);msg=`Paid organizers ($${p.cost}k): +${f1(p.gain)} ground, now ${f1(s.gnd)} / 100. Organization decays each quarter.`;render()}
 // A field shift trades exposure for reliable organizing. No extra save fields.
 function trailForecast(s,b){
