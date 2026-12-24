@@ -15,6 +15,7 @@ function sxPartH(s){return s.act.length?`<div class="case-part"><small class="co
 
 function sxPressH(s){const X=G.sx.pr.filter(p=>p.sid==s.id).slice(0,3);return X.length?`<div class="sxpr">${X.map(p=>`<div><small class="tag story-outlet" data-outlet="${esc(p.o)}">${esc(OUT[p.o].n)}</small> <b>${esc(p.h)}</b><br><small class="m">${esc(p.d.slice(0,170))}${p.d.length>170?"…":""}</small></div>`).join("")}</div>`:""}
 // Existing approved environmental illustrations are thematic, never documentary evidence of a story.
+function storyArtH(s){const m={crt:"judicial-chamber",int:"news-room",chr:"campaign-hq",fed:"national-atlas",site:"economic-office",clo:"economic-office",hou:"economic-office",out:"campaign-hq",spe:"campaign-hq",ele:"campaign-hq",rvl:"legislative-office",ald:"legislative-office",con:"citizen-office",agf:"economic-office",gen:"archives",grd:"citizen-office",frc:"national-atlas"};const p=scenePaintH(m[s.k]||"archives","case-art-img");return p?'<div class="case-art" aria-hidden="true">'+p+'</div>':""}
 function storySceneH(s){const key={crt:"judicial-chamber",int:"news-room",chr:"campaign-hq",fed:"national-atlas",site:"economic-office",clo:"economic-office",hou:"economic-office",out:"campaign-hq",spe:"campaign-hq",ele:"campaign-hq",rvl:"legislative-office",ald:"legislative-office",con:"citizen-office",agf:"economic-office",gen:"archives"}[s.k];if(!key)return "";const paint=scenePaintH(key,"story-context-image");return paint?'<figure class="story-context">'+paint+'<figcaption>Illustrative setting · '+esc((SXC[s.k]||SXC.gen)[2])+'</figcaption></figure>':"";}
 // Briefing first, record second. The people involved and what is at stake come before the
 // file's history, because a case file is read to decide something, not to be admired.
@@ -25,7 +26,8 @@ const SXHOME={grd:{line:"The signatures, your state's rule and the filing deadli
 function sxHomeH(s){const h=SXHOME[s.k];if(!h||G.off>=0)return"";return `<div class="case-home"><small class="command-kicker">Where this is handled</small><p>${esc(h.line)}</p><button class="s" onclick="${h.fn}">${esc(h.btn)}</button></div>`}
 function sxCaseH(s,full){const c=SXC[s.k]||SXC.gen,st=sxStatus(s),a=st.a,last=s.log[s.log.length-1]||{};
  return`<article class="case ${s.open?"":"closed"}" style="--k:${c[0]}" data-kind="${esc(s.k)}"><div class="story-case-meta"><div class="tab">${ic(c[1],13)} ${c[2]}</div><span class="stamp ${s.open?"":"res"}">${st.stamp}</span></div>
- <h3>${esc(s.t||"")}</h3><small class="m">${esc(s.k==="frc"?"National":s.sc==G.home?"Your state":sn(s.sc))} · opened ${qlab(s.q)}${s.open?"":" · closed "+qlab(s.end)}</small>
+
+ ${storyArtH(s)} <h3>${esc(s.t||"")}</h3><small class="m">${esc(s.k==="frc"?"National":s.sc==G.home?"Your state":sn(s.sc))} · opened ${qlab(s.q)}${s.open?"":" · closed "+qlab(s.end)}</small>
  ${last.t?`<div class="story-now"><small class="command-kicker">What happened</small><p><small class="m">${esc(last.d||qlab(G.n.q))}</small> ${esc(last.t)}</p></div>`:""}
  ${sxCastH(s)?`<div class="story-cast-row"><span class="story-label">People and institutions</span><div class="cast cast-strip">${sxCastH(s)}</div></div>`:""}
  ${a?`<div class="case-stakes"><small class="command-kicker">What is at stake</small><p>${esc(a.why)}</p></div>`:s.stakes?`<div class="case-stakes"><small class="command-kicker">Why it matters</small><p>${esc(s.stakes)}</p></div>`:""}

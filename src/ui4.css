@@ -722,3 +722,17 @@
 
 .atlas-map .st:hover{filter:brightness(1.25) drop-shadow(0 0 6px #f2d18d88)}
 .atlas-map .atlas-states{filter:url(#mpRelief)}
+
+/* Graphics pass 2: painted scenes carry the report headers and every story file */
+.report-hero{min-height:220px!important;align-items:end!important}
+.report-hero>.scene-paint{object-position:center 38%!important;filter:saturate(1.08) contrast(1.04)}
+.report-hero:has(>.scene-paint.is-ready):before{background:linear-gradient(90deg,#0c1520ee 0%,#0c1520b0 34%,#0c152030 66%,#0c152000 100%),linear-gradient(0deg,#0c1520cc 0%,#0c152000 45%)!important}
+.report-hero .report-hero-heading h2{text-shadow:0 2px 12px #000a}
+.case-art{position:relative;height:138px;margin:-18px -22px 14px;overflow:hidden;border-radius:4px 4px 0 0}
+.case-art .case-art-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;opacity:0;transition:opacity .4s;max-width:none}
+.case-art .case-art-img.is-ready{opacity:1}
+.case-art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--paper) 0%,#0000 55%),linear-gradient(90deg,#0006,#0000 50%)}
+.case .tab,.case .stamp{z-index:2}
+.chamber-plan:not(.paper){background-image:radial-gradient(ellipse at 50% 100%,#f4d99a30,#0000 60%),linear-gradient(180deg,#0b121b88,#0b121bd0),url(../assets/scenes/legislative-office.webp)!important;background-size:auto,auto,cover!important;background-position:center,center,center 30%!important}
+.lgs-M2 .chamber-plan{background-image:none!important}
+.seat-edge{stroke:#ffffff55;stroke-width:.9}
