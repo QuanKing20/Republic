@@ -205,6 +205,7 @@ function campaignOutlook(C,buy){
 function adOutlook(C,kind,t,scope,target){const q=campaignAdQuote(C,kind,t,scope,target);if(q.reason&&!/fundraise first/i.test(q.reason))return null;
  return campaignOutlook(C,X=>adEffect(X,kind,q.cost,scope,target))}
 function fieldOutlook(C,t){const p=fieldOffer(C,cs(C,G.me),t);if(!(p.cost>0))return null;return campaignOutlook(C,X=>buyField(X,G.me,p.cost,HQ().fld?.4:0))}
+const outlookShort=o=>o?`${o.now>=0?"+":""}${f1(o.now)} → ${o.fin>=0?"+":""}${f1(o.fin)}`:"";
 const outlookTip=o=>o?` · Expected gain: ${o.now>=0?"+":""}${f1(o.now)} pts now, ${o.fin>=0?"+":""}${f1(o.fin)} by election day; each further buy adds less.`:"";
 // Read-only quote: marginal gain of buyField, including director and 100-point ceiling.
 function fieldOffer(C,s,t){
@@ -215,7 +216,7 @@ function fieldOffer(C,s,t){
  return {cost,gain,after,reason}
 }
 const fieldOfferLabel=p=>`$${p.cost}k · +${f1(p.gain)}`;
-function fieldOfferButton(C,s,t){const p=fieldOffer(C,s,t);return `<button type="button" class="s" onclick="fieldBuy(${t})" ${p.reason?"disabled":""} title="${esc((p.reason||"Ground game after purchase: "+f1(p.after)+" / 100")+(p.reason?"":outlookTip(fieldOutlook(C,t))))}">${fieldOfferLabel(p)}</button>`}
+function fieldOfferButton(C,s,t){const p=fieldOffer(C,s,t);return `<button type="button" class="s" onclick="fieldBuy(${t})" ${p.reason?"disabled":""} title="${esc((p.reason||"Ground game after purchase: "+f1(p.after)+" / 100")+(p.reason?"":outlookTip(fieldOutlook(C,t))))}">${fieldOfferLabel(p)}${p.reason?"":" · "+outlookShort(fieldOutlook(C,t))+" pts"}</button>`}
 function fieldBuy(t){const C=inC();if(!C)return;const s=cs(C,G.me),p=fieldOffer(C,s,t);if(p.reason){msg=p.reason;return render()}G.cash-=p.cost;buyField(C,G.me,p.cost,HQ().fld?.4:0);msg=`Paid organizers ($${p.cost}k): +${f1(p.gain)} ground, now ${f1(s.gnd)} / 100. Organization decays each quarter.`;render()}
 // A field shift trades exposure for reliable organizing. No extra save fields.
 function trailForecast(s,b){

@@ -38,6 +38,7 @@ test("the forecast equals what the purchase then does, fades by election day, an
 test("the ad and organizer buttons say what the money is expected to do", () => {
   const run = race();
   const h = run('campaignAdButton(G.camp,"rec",1,mainOpp(G.camp))') + run('fieldOfferButton(G.camp,cs(G.camp,G.me),1)');
+  assert.equal((h.match(/\$[0-9]+k(?: · \+[0-9.]+)? · \+[0-9.]+ → \+[0-9.]+ pts/g) || []).length, 2, "the short gain is on the button: " + h);
   assert.equal((h.match(/Expected gain: \+[0-9.]+ pts now, \+[0-9.]+ by election day; each further buy adds less\./g) || []).length, 2, h);
 });
 
