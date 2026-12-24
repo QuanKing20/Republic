@@ -590,18 +590,18 @@ function endorseSettle(yr){for(const d of G.dl||[]){if(d.st!="open"||d.k!="endor
   if(!m){d.st="void";d.end=G.n.q;d.why="The member you endorsed is no longer in the record.";continue}
   const offeredYear=2027+Math.floor(d.q/4);
   const q0=Math.max(offeredYear,d.yr||0);
-  // New offers are pinned to an election. Older saves may lack a target year.
-  if(d.fromOffice!=null&&d.yr!=null&&yr>d.yr){
-   d.st="void";d.end=G.n.q;d.why="The election ended without a recorded result for this endorsement.";continue;
-  }
+  // New offers are pinned to an election; older saves may lack a target year. The result of a pinned election is recorded on election night (Q4), after that
+  // quarter's settlement, so it is read here first and a result is only called missing after the election year is over. Only a result from that election counts.
+  const pinned=d.fromOffice!=null&&d.yr!=null,lim=pinned?d.yr:yr,qLim=(lim-2027)*4+4;
   // An existing title or earlier election in the same year cannot win a new endorsement.
-  const newSeat=m.mv!=null&&m.mv!==d.fromMove&&m.mv>=q0&&m.mv<=yr;
-  const executive=["Governor","President"].includes(m.now)&&yr>=q0&&
+  const newSeat=m.mv!=null&&m.mv!==d.fromMove&&m.mv>=q0&&m.mv<=lim;
+  const executive=["Governor","President"].includes(m.now)&&yr>=q0&&(m.mv==null||m.mv<=lim)&&
     (d.fromOffice!=null?d.fromOffice!==m.now:(m.car||[]).some(x=>x.q>=d.q&&x.t==="Became "+m.now.toLowerCase()));
-  const out=m.out&&m.out.q>=d.q?m.out:null;
+  const out=m.out&&m.out.q>=d.q&&(!pinned||m.out.q<=qLim)?m.out:null;
   if(out&&out.how=="defeated"&&yr>=q0){d.st="lost";d.end=G.n.q;d.why=`${m.nm} lost the race.`;remember(m,"slight",-1.5,"lost the race you endorsed them for",0);pub("endorse",-.5,`${m.nm}, whom you endorsed, lost`);digest(`${m.nm}, whom you endorsed, lost. Their opponents will remember who stood with them.`)}
   else if(out&&(out.how=="retired"||out.how=="died")&&!m.now){d.st="void";d.end=G.n.q;d.why=out.how=="died"?`${m.nm} died before the race was decided.`:`${m.nm} left the race before it was decided.`}
   else if(newSeat||executive){d.st="won";d.end=G.n.q;d.why=`${m.nm} won${executive?` and became ${m.now}`:" the seat"}.`;remember(m,"help",4,"your endorsement helped carry them to victory",0);pub("endorse",.4,`${m.nm}, whom you endorsed, won`);digest(`${m.nm}, whom you endorsed, won. They will remember who stood with them.`)}
+  else if(pinned&&yr>d.yr){d.st="void";d.end=G.n.q;d.why="The election ended without a recorded result for this endorsement."}
   else if(G.n.q>=d.q+20||(d.yr>offeredYear&&yr>d.yr)){d.st="void";d.end=G.n.q;d.why=`${m.nm} never entered a recorded race for this endorsement.`}}}
 // Leaving office (defeat, resignation, retirement) makes a promise that needs a seat impossible to keep: the promise closes as void, with the reason, instead of counting as a lie.
 function pledgesLapse(){if(G.off>=0)return;const ended=[];for(const d of G.dl){if(d.st!="open"||d.by!="me"||!(d.cid||d.bill))continue;d.st="void";d.end=G.n.q;d.why="You left office before this promise came due, so it could not be kept or broken.";ended.push(d)}voidNote(ended)}
