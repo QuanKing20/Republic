@@ -45,7 +45,7 @@ function elStatus(C, nx) {
   if (!C) {
     const sitting = G.me && G.me.nr && G.me.nr.yr === nx;
     const left = typeof filingLeft === "function" ? filingLeft() : null;
-    return { label: sitting ? "Sitting out" : "Not filed", detail: sitting ? `No campaign in ${nx}` : (left != null && left >= 0 ? `Filing open · ${left} quarter${left === 1 ? "" : "s"} left` : "Filing closed"), tone: sitting || left == null ? "muted" : "warn" };
+    return { label: sitting ? "Sitting out" : "Not filed", detail: sitting ? `No campaign in ${nx}` : (left != null && left >= 0 ? `Filing open · ${left} quarter${left === 1 ? "" : "s"} left` : (typeof seatOffCycle === "function" && seatOffCycle() && seatNextYr() ? `Seat next up in ${seatNextYr()}` : "Filing closed")), tone: sitting || left == null ? "muted" : "warn" };
   }
   if (C.dead) return { label: "Race over", detail: `${C.yr} contest settled`, tone: "muted" };
   if (!inRace(C)) return { label: "Not on the November ballot", detail: C.out === "primary" ? "Lost the primary" : "Campaign closed", tone: "muted" };
@@ -68,6 +68,7 @@ function elPollData(C) {
 function elFilingStatusLine(nx) {
   const fl = typeof filingLeft === "function" ? filingLeft() : null;
   if (fl != null && fl >= 0) return `Filing closes in ${fl} quarter${fl === 1 ? "" : "s"} (end of March ${nx}).`;
+  if (typeof seatOffCycle === "function" && seatOffCycle() && seatNextYr()) return `Filing is open until the end of March ${nx} for offices on the ballot this cycle. Your state legislative seat is next up in ${seatNextYr()}.`;
   return filingOpen() ? `Filing is open until the end of March ${nx}.` : `The filing deadline for the ${nx} election has passed.`;
 }
 // ---------------------------------------------------------------------------------------------------- office picker + declaration
